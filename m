@@ -1,34 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CK672-0005K1-Bl
-	for mharc-grub-devel@gnu.org; Tue, 19 Oct 2004 22:22:04 -0400
+	id 1CKAcq-0008Ax-DG
+	for mharc-grub-devel@gnu.org; Wed, 20 Oct 2004 03:11:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CK670-0005Jp-9A
-	for grub-devel@gnu.org; Tue, 19 Oct 2004 22:22:02 -0400
+	id 1CKAco-00089l-TB
+	for grub-devel@gnu.org; Wed, 20 Oct 2004 03:11:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CK66z-0005Jd-T0
-	for grub-devel@gnu.org; Tue, 19 Oct 2004 22:22:02 -0400
+	id 1CKAco-00089D-Bn
+	for grub-devel@gnu.org; Wed, 20 Oct 2004 03:11:10 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CK66z-0005Ja-QO
-	for grub-devel@gnu.org; Tue, 19 Oct 2004 22:22:01 -0400
-Received: from [207.217.120.133] (helo=asmtp-a063f31.pas.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CK5zS-0005SF-5Z
-	for grub-devel@gnu.org; Tue, 19 Oct 2004 22:14:14 -0400
-Received: from user-0vvde2s.cable.mindspring.com ([63.246.184.92]
-	helo=[10.0.0.2])
-	by asmtp-a063f31.pas.sa.earthlink.net with asmtp (Exim 4.34)
-	id 1CK5zR-0001Xq-Lo
-	for grub-devel@gnu.org; Tue, 19 Oct 2004 19:14:13 -0700
-Mime-Version: 1.0 (Apple Message framework v619)
-Content-Transfer-Encoding: 7bit
-Message-Id: <BA753978-223D-11D9-AB55-000A95A0560C@penguinppc.org>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CKAco-000894-8X
+	for grub-devel@gnu.org; Wed, 20 Oct 2004 03:11:10 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CKAVN-0000ro-C4
+	for grub-devel@gnu.org; Wed, 20 Oct 2004 03:03:29 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 2A57A8D8E
+	for <grub-devel@gnu.org>; Wed, 20 Oct 2004 08:57:33 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 06557-06 for <grub-devel@gnu.org>;
+	Wed, 20 Oct 2004 08:57:30 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id A85DD8D88
+	for <grub-devel@gnu.org>; Wed, 20 Oct 2004 08:57:30 +0200 (CEST)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 4E8F9C048
+	for <grub-devel@gnu.org>; Wed, 20 Oct 2004 08:57:30 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Tue, 19 Oct 2004 21:14:10 -0500
-X-Mailer: Apple Mail (2.619)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79fc9c707e5686eb21e6150b3925661332350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.92
-Subject: device syntax
+References: <20041015223500.GA8099@miracle>
+	<A6BCF5FC-2237-11D9-AB55-000A95A0560C@penguinppc.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Wed, 20 Oct 2004 08:57:30 +0000
+In-Reply-To: <A6BCF5FC-2237-11D9-AB55-000A95A0560C@penguinppc.org> (Hollis
+	Blanchard's message of "Tue, 19 Oct 2004 20:30:40 -0500")
+Message-ID: <874qkpsr5x.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Subject: Re: [ppc patch] remove BAT mappings
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,23 +52,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Oct 2004 02:22:02 -0000
+X-List-Received-Date: Wed, 20 Oct 2004 07:11:11 -0000
 
-I was thinking about how GRUB specifies device paths using 
-"(device,partition)/path" syntax. That's a problem because Open 
-Firmware device paths can contain commas. The legal character list is 
-the alphanumerics plus ", . _ + -". My Mac's video card is named 
-"ATY,Rage128y", and I'm pretty sure I've seen disks with commas in 
-their names.
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-I think what we need is architecture-specific functions that can parse 
-a device path into device, partition, and path parts. That would mean 
-different syntaxes for the different ports, but I think this is the way 
-to go. I see there is already a grub_file_get_device_name() function 
-used in a few places; what about also providing 
-grub_file_get_partition() and grub_file_get_path() functions?
+> Any comments on this patch?
 
--Hollis
+I hope Johan can tell us more about this, he wrote this code.
+
+--
+Marco
 
 
 
