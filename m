@@ -1,44 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BYhip-0005DA-Ru
-	for mharc-grub-devel@gnu.org; Fri, 11 Jun 2004 04:49:11 -0400
+	id 1BYlyF-0006BS-RK
+	for mharc-grub-devel@gnu.org; Fri, 11 Jun 2004 09:21:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BYhio-0005D4-AW
-	for grub-devel@gnu.org; Fri, 11 Jun 2004 04:49:10 -0400
+	id 1BYlyE-0006Ad-MR
+	for grub-devel@gnu.org; Fri, 11 Jun 2004 09:21:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BYhim-0005Ck-BX
-	for grub-devel@gnu.org; Fri, 11 Jun 2004 04:49:09 -0400
+	id 1BYlyC-00068T-HK
+	for grub-devel@gnu.org; Fri, 11 Jun 2004 09:21:21 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BYhim-0005Cf-4r
-	for grub-devel@gnu.org; Fri, 11 Jun 2004 04:49:08 -0400
-Received: from [193.77.5.150] (helo=guardian.hermes.si)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BYhi0-00019i-1v
-	for grub-devel@gnu.org; Fri, 11 Jun 2004 04:48:20 -0400
-Received: from primus.hermes.si (primus.hermes.si [193.77.5.98])
-	by guardian.hermes.si (8.9.3/8.9.3) with ESMTP id KAA03061;
-	Fri, 11 Jun 2004 10:48:16 +0200 (METDST)
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by primus.hermes.si (Postfix) with ESMTP
-	id 07B3873C6E; Fri, 11 Jun 2004 10:48:13 +0200 (CEST)
-Received: from primus.hermes.si ([127.0.0.1])
-	by localhost (primus.hermes.si [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 04363-05; Fri, 11 Jun 2004 10:48:12 +0200 (CEST)
-Received: from piramida.hermes.si (piramida.hermes.si [10.49.197.3])
-	by primus.hermes.si (Postfix) with ESMTP
-	id B24C773C6D; Fri, 11 Jun 2004 10:48:12 +0200 (CEST)
-Received: by piramida.hermes.si with Internet Mail Service (5.5.2657.72)
-	id <MT4R7HDK>; Fri, 11 Jun 2004 10:48:14 +0200
-Message-ID: <600B91D5E4B8D211A58C00902724252C01BC06BB@piramida.hermes.si>
-From: David Balazic <david.balazic@hermes.si>
-To: "'grub-devel@gnu.org'" <grub-devel@gnu.org>
-Date: Fri, 11 Jun 2004 10:48:13 +0200
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BYlyC-00068C-CM
+	for grub-devel@gnu.org; Fri, 11 Jun 2004 09:21:20 -0400
+Received: from [213.94.219.177] (helo=corvil.com)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.34) id 1BYlxH-00086m-6w
+	for grub-devel@gnu.org; Fri, 11 Jun 2004 09:20:23 -0400
+Received: from draigBrady.com (pixelbeat.local.corvil.com [172.18.1.170])
+	by corvil.com (8.12.9/8.12.5) with ESMTP id i5BDKGOC022411
+	for <grub-devel@gnu.org>; Fri, 11 Jun 2004 14:20:17 +0100 (IST)
+	(envelope-from P@draigBrady.com)
+Message-ID: <40C9B190.6020500@draigBrady.com>
+Date: Fri, 11 Jun 2004 14:20:16 +0100
+From: P@draigBrady.com
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.6) Gecko/20040124
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-X-Mailer: Internet Mail Service (5.5.2657.72)
-Content-Type: text/plain;
-	charset="ISO-8859-2"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <600B91D5E4B8D211A58C00902724252C01BC06BB@piramida.hermes.si>
+In-Reply-To: <600B91D5E4B8D211A58C00902724252C01BC06BB@piramida.hermes.si>
+Content-Type: text/plain; charset=ISO-8859-2; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by amavisd-new at hermes.si (internal)
-Cc: "'linux-kernel@vger.kernel.org'" <linux-kernel@vger.kernel.org>
-Subject: Grub 1 troubleshooting, linux boot delayed problem
+X-MIME-Autoconverted: from 8bit to quoted-printable by corvil.com id
+	i5BDKGOC022411
+Subject: Re: Grub 1 troubleshooting, linux boot delayed problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -51,81 +44,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Jun 2004 08:49:10 -0000
+X-List-Received-Date: Fri, 11 Jun 2004 13:21:23 -0000
 
-Hi!
+David Balazic wrote:
+> Hi!
+>=20
+> I found no other place, so I'll ask here.
+>=20
+> I have a problem booting linux with grub ( v 0.9.something ).
+>=20
+> I use the commands ( in the grub shell that boots from my HD ):
+> root (hd0,0)
+> kernel /vmlinuz-2.6.xxx ro root=3Ddev/hda2
+> initrd /initrd-2.xxx
+> boot
+>=20
+> After entering the "boot" command, the screen is cleared and then nothi=
+ng
+> happens for 93 seconds.
+> After that linux boot normally
 
-I found no other place, so I'll ask here.
+grub spends ages probing the actual physical devices to use
+if you don't specify a device map. Try doing this first:
 
-I have a problem booting linux with grub ( v 0.9.something ).
+device (hd0) /dev/hda
 
-I use the commands ( in the grub shell that boots from my HD ):
-root (hd0,0)
-kernel /vmlinuz-2.6.xxx ro root=3Ddev/hda2
-initrd /initrd-2.xxx
-boot
+You may also have to specify a geometry?
 
-After entering the "boot" command, the screen is cleared and then =
-nothing
-happens for 93 seconds.
-After that linux boot normally ( beginning with the message =
-"Uncompressing
-linux..." and so on ).
-If I trim the kernel command line to only "kernel /vmlinuz-2.6.xxx ro" =
-,
-then the delay is 10 seconds.
-
-If I change the operating mode of the IDE adapter in BIOS to RAID, then =
-the
-delay is infinite ( I waited
-8 hours ). Note that GRUB still loads andit can browse and "cat" files =
-on
-the disk, so it is not a disk
-access problem.
-
-Can someone tell me how to find out what GRUB is doing after the "boot"
-command ?
-I tried to run "debug on" first, but it makes no change at all.
-
-Maybe this is a linux kernel problem.
-
-Any help appreciated !
-
-Regards,
-David Bala=BEic
-
-P.S.: It is a Fedora Core 2 system, the exact version numbers are
-grub-0.94-5 , kernel-2.6.5-1.358
-
-P.P.S.: I know this is Red Hat related, but my question is general : =
-What is
-happening between
-the GRUB "boot" command and linux printing "Uncompressing linux..." ?
-------------------------------------------------------------------------=
-----
------------
-http://noepatents.org/           Innovation, not litigation !
----
-David Balazic                      mailto:david.balazic@hermes.si
-HERMES Softlab                 http://www.hermes-softlab.com
-Zagrebska cesta 104            Phone: +386 2 450 8851=20
-SI-2000 Maribor
-Slovenija
-------------------------------------------------------------------------=
-----
------------
-"Be excellent to each other." -
-Bill S. Preston, Esq. & "Ted" Theodore Logan
-------------------------------------------------------------------------=
-----
------------
-
-
-
-
-
-
-
-
+P=E1draig.
 
 
