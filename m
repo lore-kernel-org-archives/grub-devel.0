@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DA7a8-0003QI-LC
-	for mharc-grub-devel@gnu.org; Sat, 12 Mar 2005 09:27:08 -0500
+	id 1DA8Mu-0005QB-IW
+	for mharc-grub-devel@gnu.org; Sat, 12 Mar 2005 10:17:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DA7a6-0003Or-N6
-	for grub-devel@gnu.org; Sat, 12 Mar 2005 09:27:06 -0500
+	id 1DA8MT-0005LA-Ao
+	for grub-devel@gnu.org; Sat, 12 Mar 2005 10:17:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DA7UY-0002Qy-QS
-	for grub-devel@gnu.org; Sat, 12 Mar 2005 09:21:26 -0500
+	id 1DA8MK-0005GN-Sb
+	for grub-devel@gnu.org; Sat, 12 Mar 2005 10:16:57 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DA7UU-0002AZ-2u
-	for grub-devel@gnu.org; Sat, 12 Mar 2005 09:21:18 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DA8MK-0005C3-9K
+	for grub-devel@gnu.org; Sat, 12 Mar 2005 10:16:56 -0500
 Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DA6uD-0000qW-1G
-	for grub-devel@gnu.org; Sat, 12 Mar 2005 08:43:49 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DA7tl-0004EY-H1
+	for grub-devel@gnu.org; Sat, 12 Mar 2005 09:47:25 -0500
 Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 10FC28DAC
-	for <grub-devel@gnu.org>; Sat, 12 Mar 2005 14:40:19 +0100 (CET)
+	by mail-cn.han.nl (Postfix) with ESMTP id AF60986B7
+	for <grub-devel@gnu.org>; Sat, 12 Mar 2005 15:43:59 +0100 (CET)
 Received: from mail-cn.han.nl ([145.74.66.11])
 	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 10996-05 for <grub-devel@gnu.org>;
-	Sat, 12 Mar 2005 14:40:17 +0100 (CET)
+	port 10024) with ESMTP id 13735-01 for <grub-devel@gnu.org>;
+	Sat, 12 Mar 2005 15:43:57 +0100 (CET)
 Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 3BB8B8D93
-	for <grub-devel@gnu.org>; Sat, 12 Mar 2005 14:40:17 +0100 (CET)
+	by mail-cn.han.nl (Postfix) with ESMTP id CC3E88611
+	for <grub-devel@gnu.org>; Sat, 12 Mar 2005 15:43:57 +0100 (CET)
 Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 0710BC046
-	for <grub-devel@gnu.org>; Sat, 12 Mar 2005 14:40:17 +0100 (CET)
+	by mail1.han.nl (Postfix) with ESMTP id 9641EC047
+	for <grub-devel@gnu.org>; Sat, 12 Mar 2005 15:43:57 +0100 (CET)
 Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <423173E6.2070602@auto.ucl.ac.be> <871xamqauk.fsf@student.han.nl>
-	<4231FAEF.2060606@auto.ucl.ac.be>
+References: <200503080205.34053.okuji@enbug.org>
 From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 12 Mar 2005 14:40:16 +0100
-In-Reply-To: <4231FAEF.2060606@auto.ucl.ac.be> (Vincent Guffens's message of
-	"Fri, 11 Mar 2005 21:09:19 +0100")
-Message-ID: <877jkdf0e7.fsf@student.han.nl>
+Date: Sat, 12 Mar 2005 15:43:57 +0100
+In-Reply-To: <200503080205.34053.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Tue, 8 Mar 2005 02:05:33 +0100")
+Message-ID: <87wtscexg2.fsf@student.han.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: network support
+Subject: Re: auto-loading of commands
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,21 +51,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Mar 2005 14:27:07 -0000
+X-List-Received-Date: Sat, 12 Mar 2005 15:17:18 -0000
 
-Vincent Guffens <guffens@auto.ucl.ac.be> writes:
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-> yes but I was just thinking about other people who would like to work
-> on it meanwhile. As I have never done that before, it might take some
-> time and I might not be able to do it at all. But, ok it is a good
-> start to have this lspci working. I go back to work and see how it
-> goes.
+> I have added support for automatic loading of commands right
+> now. Next, I'm going to add automatic loading of filesystems.
 
-Yeah, cool.  I am looking forwards to a patch.  If you need any help
-or testers, feel free to contact me over email or IRC.
+Great!
 
---
+Would it be possible to give filesystems priorities for loader and
+detecting?
+
+For example some filesystems like UFS2 probe a lot of blocks to see if
+it has the superblock.  This should have a lower priority than
+filesystems that only load block 0, 1 or 2 because those blocks are
+cached anyway.
+
+Thanks,
 Marco
+
 
 
 
