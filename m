@@ -1,32 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BaCJ1-0002S3-Ng
-	for mharc-grub-devel@gnu.org; Tue, 15 Jun 2004 07:40:43 -0400
+	id 1BaCvA-0004XC-Tc
+	for mharc-grub-devel@gnu.org; Tue, 15 Jun 2004 08:20:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BaCJ0-0002PW-AD
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 07:40:42 -0400
+	id 1BaCvA-0004WN-6l
+	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:20:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BaCIy-0002MA-J2
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 07:40:41 -0400
+	id 1BaCv8-0004UK-II
+	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:20:07 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BaCIy-0002Ln-Ek
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 07:40:40 -0400
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BaCHq-0005Et-OW
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 07:39:31 -0400
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id 18BC841FD; Tue, 15 Jun 2004 13:39:23 +0200 (CEST)
-Date: Tue, 15 Jun 2004 13:39:23 +0200
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BaCv8-0004U3-Fm
+	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:20:06 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BaCu9-0004Sj-Rc
+	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:19:06 -0400
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 8DD46F0D47A2
+	for <grub-devel@gnu.org>; Tue, 15 Jun 2004 07:52:26 -0400 (EDT)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: grub-devel@gnu.org
-Message-ID: <20040615113923.GA5398@artax.karlin.mff.cuni.cz>
-Mail-Followup-To: grub-devel@gnu.org
-References: <20040615113103.GA4639@artax.karlin.mff.cuni.cz>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Date: Tue, 15 Jun 2004 13:56:21 +0200
+User-Agent: KMail/1.6.1
+References: <20040612012857.GA8860@artax.karlin.mff.cuni.cz>
+In-Reply-To: <20040612012857.GA8860@artax.karlin.mff.cuni.cz>
+MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20040615113103.GA4639@artax.karlin.mff.cuni.cz>
-User-Agent: Mutt/1.5.6i
-From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
-Subject: Re: normal/cmdline bug & patch
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200406151356.21353.okuji@enbug.org>
+Subject: Re: grub-setup on unmounted fs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -39,29 +42,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jun 2004 11:40:42 -0000
+X-List-Received-Date: Tue, 15 Jun 2004 12:20:08 -0000
 
-patch of patch:
+On Saturday 12 June 2004 03:28, Tomas Ebenlendr wrote:
+> Here is grub-setup.c patch (diff -u). It implements option '-X'
+> (direct access to disk) which reads boot.img and core.img by grub
+> filesystem and writes first two sectors of core.img by direct writing
+> these sectors to disk. (because grub_disk_write() exists and works)
 
-> --- grub2_x/normal/cmdline.c	2004-06-05 00:20:18.000000000 +0200
-> +++ grub2_patched/normal/cmdline.c	2004-06-15 13:18:59.000000000 +0200
-> @@ -55,8 +55,8 @@
->  	  for (i = 0; i < delsize; i++)
->  	    {
->  	      int pos = hist_end - i;
-> -	      if (pos > hist_size)
-> -		pos -= hist_size;
-> +	      if (pos < hist_size)
-here should be:  if (pos < 0)
+Is it difficult to determine if direct access should be used 
+automatically?
 
-> +		pos += hist_size;
->  	      grub_free (old_hist_lines[pos]);
->  	    }
->  
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.45509698821
-
+Okuji
 
 
