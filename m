@@ -1,41 +1,35 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.34)
-	id 1BRk08-00006x-8m
-	for mharc-grub-devel@gnu.org; Sat, 22 May 2004 23:50:16 -0400
+	id 1BRlVP-0008QS-8Q
+	for mharc-grub-devel@gnu.org; Sun, 23 May 2004 01:26:39 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.34)
-	id 1BRk05-00005t-1p
-	for grub-devel@gnu.org; Sat, 22 May 2004 23:50:13 -0400
+	id 1BRlVJ-0008P6-50
+	for grub-devel@gnu.org; Sun, 23 May 2004 01:26:33 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.34)
-	id 1BRjzX-0008QB-Vh
-	for grub-devel@gnu.org; Sat, 22 May 2004 23:50:11 -0400
-Received: from [199.232.41.8] (helo=mx20.gnu.org)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1BRhPk-00053E-Ej
-	for grub-devel@gnu.org; Sat, 22 May 2004 21:04:32 -0400
-Received: from [129.11.144.2] (helo=csunb0.leeds.ac.uk)
-	by mx20.gnu.org with esmtp (Exim 4.34) id 1BRYc7-0005n3-II
-	for grub-devel@gnu.org; Sat, 22 May 2004 11:40:48 -0400
-Received: from csunix.leeds.ac.uk (cserv1.leeds.ac.uk [129.11.144.20]) by
-	csunb0.leeds.ac.uk (8.9.3/8.6.12) with ESMTP id QAA20340 for
-	<grub-devel@gnu.org>; Sat, 22 May 2004 16:22:39 +0100 (BST)
-Received: from cslin-gps.csunix.comp.leeds.ac.uk (cslin-gps.csunix.comp
-	[129.11.144.9]) by csunix.leeds.ac.uk (8.12.2/) with ESMTP id
-	i4MFMdR2026040 for <grub-devel@gnu.org>;
-	Sat, 22 May 2004 16:22:39 +0100 (BST)
-Received: from localhost (localhost [[UNIX: localhost]])
-	by cslin-gps.csunix.comp.leeds.ac.uk (8.12.8/8.11.2) id i4MFMc07032687
-	for grub-devel@gnu.org; Sat, 22 May 2004 16:22:38 +0100
-From: Timothy Baldwin <timothy.baldwin1@tesco.net>
+	id 1BRlUg-0008EQ-43
+	for grub-devel@gnu.org; Sun, 23 May 2004 01:26:28 -0400
+Received: from [212.250.162.6] (helo=dircache04-winn.maildmz.private.ntl.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BRlUe-0008DW-Gb
+	for grub-devel@gnu.org; Sun, 23 May 2004 01:25:53 -0400
+Received: from bfg.reinhouse.freeserve.co.uk ([217.137.173.112])
+	by dircache03-winn.maildmz.private.ntl.com with SMTP id
+	<20040521145438.FLQO10774.dircache03-winn.maildmz.private.ntl.com@bfg.reinhouse.freeserve.co.uk>
+	for <grub-devel@gnu.org>; Fri, 21 May 2004 15:54:38 +0100
+Received: from tim by bfg.reinhouse.freeserve.co.uk with local (Exim 4.32)
+	id 1BRBPS-0002zb-EB
+	for grub-devel@gnu.org; Fri, 21 May 2004 15:54:06 +0100
+From: Timothy Baldwin <T.E.Baldwin99@members.leeds.ac.uk>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 22 May 2004 16:22:34 +0100
+Date: Fri, 21 May 2004 14:44:47 +0100
 User-Agent: KMail/1.6.2
 References: <87zna0mxir.fsf@marco.marco-g.com>
 In-Reply-To: <87zna0mxir.fsf@marco.marco-g.com>
 MIME-Version: 1.0
+Message-Id: <200405211444.47965.T.E.Baldwin99@members.leeds.ac.uk>
 Content-Type: multipart/signed; protocol="application/pgp-signature";
-	micalg=pgp-sha1; boundary="Boundary-02=_7A3rAt6hrntjcZA";
+	micalg=pgp-sha1; boundary="Boundary-02=_PfgrA4FD9p0Hdx9";
 	charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-Message-Id: <200405221622.35420.timothy.baldwin1@tesco.net>
+Sender: Timothy Baldwin <tim@reinhouse.freeserve.co.uk>
 Subject: Re: PPC Port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -49,10 +43,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 May 2004 03:50:13 -0000
+X-List-Received-Date: Sun, 23 May 2004 05:26:36 -0000
 
 
---Boundary-02=_7A3rAt6hrntjcZA
+--Boundary-02=_PfgrA4FD9p0Hdx9
 Content-Type: text/plain;
   charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
@@ -82,22 +76,18 @@ No to software patents!    No to DRM/EUCD - hands off our computers!
 
 
 
-
-
-
-
---Boundary-02=_7A3rAt6hrntjcZA
+--Boundary-02=_PfgrA4FD9p0Hdx9
 Content-Type: application/pgp-signature
 Content-Description: signature
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.2.4 (GNU/Linux)
 
-iD8DBQBAr3A7jXSPyZ9/z+QRAm4dAJ9JZ9wltye7o3m7i+lILN5eyCFNsACfcXZK
-7tcxW602wdbE4fRC/mFeXR4=
-=xS3w
+iD8DBQBArgfPjXSPyZ9/z+QRAglIAKCkCqChpN6Op2tJkB/J32EB7pe6JwCg11CD
+HH6nZQSx2nArCMciZkiwLbw=
+=1wZI
 -----END PGP SIGNATURE-----
 
---Boundary-02=_7A3rAt6hrntjcZA--
+--Boundary-02=_PfgrA4FD9p0Hdx9--
 
 
