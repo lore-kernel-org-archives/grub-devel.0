@@ -1,41 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CuFXP-0000uP-Er
-	for mharc-grub-devel@gnu.org; Thu, 27 Jan 2005 14:42:43 -0500
+	id 1CuFqa-00030o-My
+	for mharc-grub-devel@gnu.org; Thu, 27 Jan 2005 15:02:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CuFXM-0000t3-VP
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:42:41 -0500
+	id 1CuFqU-0002yJ-0J
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 15:02:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CuFXM-0000sS-4K
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:42:40 -0500
+	id 1CuFqO-0002u4-63
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 15:02:23 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CuFVR-0007P3-Hc
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:40:41 -0500
-Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CuEdB-0003Aa-J2
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 13:44:37 -0500
-Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id A0F2F70119
-	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 20:44:35 +0200 (EET)
-Received: from smtp1.cc.lut.fi ([127.0.0.1])
-	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 24478-06 for <grub-devel@gnu.org>;
-	Thu, 27 Jan 2005 20:44:35 +0200 (EET)
-Received: from [157.24.102.107] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 17B607003F
-	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 20:44:35 +0200 (EET)
-Message-ID: <41F93695.5050906@nic.fi>
-Date: Thu, 27 Jan 2005 20:44:37 +0200
-From: chaac <chaac@nic.fi>
-User-Agent: Mozilla Thunderbird 1.0 (Windows/20041206)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CuFqN-0002sg-Dx
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 15:02:19 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CuFd3-0000sn-Si
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:48:34 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 36F11F93FEE0
+	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 20:48:30 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	27 Jan 05 19:48:29 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <41F923CE.8090107@wp.pl> <41F929B2.90800@list.ru>
-	<87zmyusqdx.fsf@marco.marco-g.com>
-In-Reply-To: <87zmyusqdx.fsf@marco.marco-g.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-X-Virus-Scanned: by lut.fi
-Content-Transfer-Encoding: quoted-printable
+Date: Thu, 27 Jan 2005 20:49:03 +0100
+User-Agent: KMail/1.7.1
+References: <41F923CE.8090107@wp.pl> <87zmyusqdx.fsf@marco.marco-g.com>
+	<41F93695.5050906@nic.fi>
+In-Reply-To: <41F93695.5050906@nic.fi>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200501272049.03853.okuji@enbug.org>
 Subject: Re: diskette boot loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,30 +45,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Jan 2005 19:42:41 -0000
+X-List-Received-Date: Thu, 27 Jan 2005 20:02:27 -0000
 
-Marco Gerards wrote:
-> Serbinenko Vladimir <serbinenko.vova@list.ru> writes:
->=20
->=20
->>P.S. This is *GRUB 2 developpement* list. For the questions like yours
->>there are an irc chanel
->=20
->=20
-> Right.  And normally you can better ask questions about GRUB on
-> bug-grub@gnu.org.  This list is for development of GRUB 2 only.  It's
-> weird that there are this many off-topic email's lately...
+On Thursday 27 January 2005 19:44, chaac wrote:
+> By first looking at grub's web page only list that I can find from
+> there is this one.
 
-It wouldn't hurt about telling about bug-grub mailing list ;)
+I don't think so. Have you looked at the GRUB web site recently? The 
+only way to know grub-devel is to go the section Development of GRUB 2.
 
-By first looking at grub's web page only list that I can find from there=20
-is this one. To find out bug-grub you have to go to development page or=20
-bug reports. There is nowhere (at least easy to spot) instructions where=20
-to get help about using it (other than docs or FAQ).
-
-And I would still stress that grub-help is more easier to spot :)
-
-Thanks,
-Vesa J=E4=E4skel=E4inen
+Okuji
 
 
