@@ -1,45 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Crdq1-0005Mh-IS
-	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2005 10:03:09 -0500
+	id 1Crfuk-0004IG-Nb
+	for mharc-grub-devel@gnu.org; Thu, 20 Jan 2005 12:16:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CrdoM-0004FV-IQ
-	for grub-devel@gnu.org; Thu, 20 Jan 2005 10:01:26 -0500
+	id 1Crfua-0004EJ-OG
+	for grub-devel@gnu.org; Thu, 20 Jan 2005 12:16:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CrdoI-0004CN-FZ
-	for grub-devel@gnu.org; Thu, 20 Jan 2005 10:01:23 -0500
+	id 1CrfuU-0004CH-27
+	for grub-devel@gnu.org; Thu, 20 Jan 2005 12:15:54 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CrdoG-00043H-C5
-	for grub-devel@gnu.org; Thu, 20 Jan 2005 10:01:20 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CrdU2-0004Qx-1E
-	for grub-devel@gnu.org; Thu, 20 Jan 2005 09:40:26 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 329AF8B1F
-	for <grub-devel@gnu.org>; Thu, 20 Jan 2005 15:37:40 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 19726-04 for <grub-devel@gnu.org>;
-	Thu, 20 Jan 2005 15:37:39 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 4630E8D9B
-	for <grub-devel@gnu.org>; Thu, 20 Jan 2005 15:37:39 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 1066AC045
-	for <grub-devel@gnu.org>; Thu, 20 Jan 2005 15:37:39 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <41CB1C53.4000501@yahoo.fr>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 20 Jan 2005 14:37:25 +0000
-In-Reply-To: <41CB1C53.4000501@yahoo.fr> (Vincent Pelletier's message of
-	"Thu, 23 Dec 2004 20:28:19 +0100")
-Message-ID: <874qhcupy2.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CrfuT-00048I-Ug
+	for grub-devel@gnu.org; Thu, 20 Jan 2005 12:15:53 -0500
+Received: from [217.12.11.32] (helo=smtp001.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1Crfc4-0004ni-9G
+	for grub-devel@gnu.org; Thu, 20 Jan 2005 11:56:52 -0500
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.38.248 with
+	plain)
+	by smtp001.mail.ukl.yahoo.com with SMTP; 20 Jan 2005 16:56:51 -0000
+Message-ID: <41EFE2D6.7070302@yahoo.fr>
+Date: Thu, 20 Jan 2005 17:56:54 +0100
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0 (X11/20050116)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: [PATCH] util/i386/pc/grub-setup.c : now sets the config
- partition number
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <41D837A2.7080501@yahoo.fr>
+In-Reply-To: <41D837A2.7080501@yahoo.fr>
+X-Enigmail-Version: 0.90.0.0
+X-Enigmail-Supports: pgp-inline, pgp-mime
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] sun partition map support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,22 +42,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Jan 2005 15:03:07 -0000
+X-List-Received-Date: Thu, 20 Jan 2005 17:16:07 -0000
 
-Vincent Pelletier <subdino2004@yahoo.fr> writes:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-> 2004-12-23  Vincent Pelletier  <subdino2004@yahoo.fr>
->
-> 	* util/i386/pc/grub-setup.c (setup): Add local function
-> 	`find_partition_map'.  Initialize and deinitialize the pc
-> 	partition map support.  Check for `pc_partition_map' instead
-> 	of `pc'.  Correctly access the partition data.
+(up)
 
-This patch fixes a stupid bug I introduced.  Unless someone has a
-problem with this patch, it will be committed on Wednesday.
+Any comments about this patch ?
+Any problems with the code from libparted ?
 
-Thanks,
-Marco
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.2.5 (GNU/Linux)
+Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
 
+iD8DBQFB7+LWFEQoKRQyjtURAnRjAJwJAnQSwoDJdHaLTlo5k8Ha51/FHQCfaepf
+V24cJc12JDTLv/wwAO4S5JY=
+=481o
+-----END PGP SIGNATURE-----
 
 
