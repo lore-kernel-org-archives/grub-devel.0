@@ -1,46 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BrNNK-0005Ha-LR
-	for mharc-grub-devel@gnu.org; Sun, 01 Aug 2004 16:56:10 -0400
+	id 1BrbG8-0004Df-33
+	for mharc-grub-devel@gnu.org; Mon, 02 Aug 2004 07:45:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BrNNI-0005HU-Lf
-	for grub-devel@gnu.org; Sun, 01 Aug 2004 16:56:08 -0400
+	id 1BrbG4-0004DY-4B
+	for grub-devel@gnu.org; Mon, 02 Aug 2004 07:45:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BrNNG-0005HI-QK
-	for grub-devel@gnu.org; Sun, 01 Aug 2004 16:56:08 -0400
+	id 1BrbG2-0004DJ-Cj
+	for grub-devel@gnu.org; Mon, 02 Aug 2004 07:45:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BrNNG-0005HF-Na
-	for grub-devel@gnu.org; Sun, 01 Aug 2004 16:56:06 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BrNJS-0007uv-Is
-	for grub-devel@gnu.org; Sun, 01 Aug 2004 16:52:10 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 740CC82FB
-	for <grub-devel@gnu.org>; Sun,  1 Aug 2004 22:39:47 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 17475-03 for <grub-devel@gnu.org>;
-	Sun,  1 Aug 2004 22:39:45 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id CE31182C8
-	for <grub-devel@gnu.org>; Sun,  1 Aug 2004 22:39:45 +0200 (CEST)
-Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 3D743C047
-	for <grub-devel@gnu.org>; Sun,  1 Aug 2004 21:39:48 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BrbG2-0004DG-8s
+	for grub-devel@gnu.org; Mon, 02 Aug 2004 07:45:34 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BrbCQ-0001kv-58
+	for grub-devel@gnu.org; Mon, 02 Aug 2004 07:41:50 -0400
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 3F8DBF0D47A2
+	for <grub-devel@gnu.org>; Mon,  2 Aug 2004 07:41:48 -0400 (EDT)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Mon, 2 Aug 2004 13:41:54 +0200
+User-Agent: KMail/1.6.1
 References: <200407312032.27650.okuji@enbug.org>
-	<87fz77eqam.fsf@marco.marco-g.com>
-	<200408011300.57636.okuji@enbug.org>
 	<200408011724.55422.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 01 Aug 2004 22:40:07 +0200
-In-Reply-To: <200408011724.55422.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 1 Aug 2004 17:24:55 +0200")
-Message-ID: <87brhuegns.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	<87brhuegns.fsf@marco.marco-g.com>
+In-Reply-To: <87brhuegns.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Content-Disposition: inline
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200408021341.54882.okuji@enbug.org>
 Subject: Re: wiki
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -54,30 +44,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Aug 2004 20:56:08 -0000
+X-List-Received-Date: Mon, 02 Aug 2004 11:45:36 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Sunday 01 August 2004 22:40, Marco Gerards wrote:
+> It works perfectly for me.  I just assume I have all freedom to do
+> what I want.  If you don't agree with something, just change it or
+> bring it up for discussion, ok?  I think that is the best way to work
+> when using a wiki.
 
-> I installed a wiki into my own server using MoinMoin:
->
-> http://enbug.org/grubwiki/
+I'm used to wiki, so don't worry.
 
-It works perfectly for me.  I just assume I have all freedom to do
-what I want.  If you don't agree with something, just change it or
-bring it up for discussion, ok?  I think that is the best way to work
-when using a wiki.
+What I'm afraid of is what happens if many people access it. The machine 
+does not have a lot of memory, so it would be too slow to use it.
 
-I have added a section for bugs.  I think for know it is best to
-maintain bugs in the wiki, instead of in CVS (like we discussed about
-earlier).  If you think this is stupid, just remove it.
+> I have added a section for bugs.  I think for know it is best to
+> maintain bugs in the wiki, instead of in CVS (like we discussed about
+> earlier).  If you think this is stupid, just remove it.
 
-> I put this in my site temporarily. Probably I will move this to another 
-> server.
+It's ok for now. CVS is better, since it is in the well-maintained site 
+(Savannah). Wiki is not very good, since it is in my personal site.
 
-Ok.
+Normally, personal sites cannot be trusted, because they can disappear 
+or stop long suddenly. For example, if I decide to change my 
+appartment, I will have to stop the server, obtain a new internet 
+connection, change the ip address in the dns server, and so on. This 
+may take one week or more, especially if this movement is across 
+countries. If a fast connection is too expensive, I will just give up.
 
-Thanks,
-Marco
+So I'd like to find a more stable place as soon as possible. If you have 
+any idea, let me know.
 
+Okuji
 
 
