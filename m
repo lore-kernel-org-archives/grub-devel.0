@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CnIx7-0006Jr-Co
-	for mharc-grub-devel@gnu.org; Sat, 08 Jan 2005 10:56:33 -0500
+	id 1CnQme-000496-3s
+	for mharc-grub-devel@gnu.org; Sat, 08 Jan 2005 19:18:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CnIr7-0004ug-NF
-	for grub-devel@gnu.org; Sat, 08 Jan 2005 10:50:21 -0500
+	id 1CnQmU-00046b-Tj
+	for grub-devel@gnu.org; Sat, 08 Jan 2005 19:18:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CnIqn-0004pn-38
-	for grub-devel@gnu.org; Sat, 08 Jan 2005 10:50:05 -0500
+	id 1CnQmJ-000415-Su
+	for grub-devel@gnu.org; Sat, 08 Jan 2005 19:18:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CnIqm-0004jv-FM
-	for grub-devel@gnu.org; Sat, 08 Jan 2005 10:50:00 -0500
-Received: from [217.12.11.36] (helo=smtp005.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1CnISk-0003Ur-BC
-	for grub-devel@gnu.org; Sat, 08 Jan 2005 10:25:10 -0500
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.34.92 with
-	plain)
-	by smtp005.mail.ukl.yahoo.com with SMTP; 8 Jan 2005 15:25:09 -0000
-Message-ID: <41DFFB5A.4080909@yahoo.fr>
-Date: Sat, 08 Jan 2005 16:25:14 +0100
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Mozilla Thunderbird 0.9 (X11/20041124)
-X-Accept-Language: fr, en
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <41BEC01B.9020709@yahoo.fr>
-	<200412191622.00337.okuji@enbug.org>	<41C5F65C.4080809@yahoo.fr>
-	<41C5F963.8010908@yahoo.fr>
-In-Reply-To: <41C5F963.8010908@yahoo.fr>
-X-Enigmail-Version: 0.89.0.0
-X-Enigmail-Supports: pgp-inline, pgp-mime
-Content-Type: multipart/mixed; boundary="------------040903080304050900040508"
-Subject: [PATCH v2] grub2 menu : freeze while initial drawing
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CnQmI-0003k5-RK
+	for grub-devel@gnu.org; Sat, 08 Jan 2005 19:17:55 -0500
+Received: from [207.217.121.254] (helo=pop-a065d23.pas.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CnQHb-0003yf-Ok
+	for grub-devel@gnu.org; Sat, 08 Jan 2005 18:46:11 -0500
+Received: from user-0vvde4j.cable.mindspring.com ([63.246.184.147]
+	helo=miracle)
+	by pop-a065d23.pas.sa.earthlink.net with esmtp (Exim 3.33 #1)
+	id 1CnQHV-0002dN-00
+	for grub-devel@gnu.org; Sat, 08 Jan 2005 15:46:05 -0800
+Received: from hollis by miracle with local (Exim 3.36 #1 (Debian))
+	id 1CnPyL-0001rb-00
+	for <grub-devel@gnu.org>; Sat, 08 Jan 2005 17:26:17 -0600
+Date: Sat, 8 Jan 2005 17:26:17 -0600
+To: grub-devel@gnu.org
+Message-ID: <20050108232617.GA7128@miracle>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.6+20040907i
+From: Hollis Blanchard <hollis@penguinppc.org>
+Subject: [ppc] fix and improve grub-mkimage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,145 +42,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Jan 2005 15:56:31 -0000
+X-List-Received-Date: Sun, 09 Jan 2005 00:18:11 -0000
 
-This is a multi-part message in MIME format.
---------------040903080304050900040508
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+PPC grub-mkimage is broken in CVS, as MODULE_BASE was renamed to
+GRUB_IEEE1275_MODULE_BASE. This patch fixes the build break.
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+In addition, this patch improves the CHRP NOTE segment support.
+Currently grub-mkimage expects to find a pre-built file named "note", but
+that's not a good solution (and the build system does not create this
+file). Instead, we can easily create the note data at runtime.
 
-Here is the second version of the patch.
-The result should look closer to what was originally designed.
+This patch has been tested on briQ (the only affected hardware we can
+get our hands on at the moment).
 
-Updated Changelog entry:
-2005-01-08  Vincent Pelletier  <subdino2004@yahoo.fr>
+-Hollis
 
-~    * normal/menu.c: Corrected TERM_TOP_BORDER_Y.
-~    (draw_border): Replaced "while" loop by "for" loop. Number of lines
-~    in rectangle consistent with number of lines displayed in
-~    print_entries. Added a margin below the rectangle.
-~    (print_entry): Entry fits the rectangle client width.
-~    (print_entries): Scroll arrows displayed next to right border.
+2005-01-08  Hollis Blanchard  <hollis@penguinppc.org>
 
-I'm not sure about how the scroll arrows should look like (whether they
-should stick to the right border of the rectangle, be on the border or
-or have an empty char between the border and the arrow). Please correct
-my patch if I'm wrong - I've chosen the first.
+	* util/powerpc/ieee1275/grub-mkimage.c: Include <string.h>.
+	(note_path): Remove variable.
+	(GRUB_IEEE1275_NOTE_NAME): New constant.
+	(GRUB_IEEE1275_NOTE_TYPE): Likewise.
+	(grub_ieee1275_note): New structure.
+	(load_note): Remove `dir' argument. All callers updated. Remove
+	`note_img' and `path'. Do note load a file from `note_path'.
+	Initialize a struct grub_ieee1275_note and write that to `out'.
+	Use GRUB_IEEE1275_MODULE_BASE instead of MODULE_BASE.
 
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.2.5 (GNU/Linux)
-Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
-
-iD8DBQFB3/tZFEQoKRQyjtURAgk9AKChdkYrT4S00/jOUFKaBp3YNKX+AwCfRrEX
-mqjDKP/ewL9Z9gAt7W7sqlo=
-=5ssG
------END PGP SIGNATURE-----
-
---------------040903080304050900040508
-Content-Type: text/plain;
- name="menu.c-2.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="menu.c-2.diff"
-
-Index: menu.c
+Index: util/powerpc/ieee1275/grub-mkimage.c
 ===================================================================
-RCS file: /cvsroot/grub/grub2/normal/menu.c,v
-retrieving revision 1.8
-diff -u -p -r1.8 menu.c
---- menu.c	18 Sep 2004 13:42:05 -0000	1.8
-+++ menu.c	8 Jan 2005 15:03:05 -0000
-@@ -38,7 +38,7 @@
- #define DISP_LR		0x251B
+RCS file: /cvsroot/grub/grub2/util/powerpc/ieee1275/grub-mkimage.c,v
+retrieving revision 1.1
+diff -u -p -r1.1 grub-mkimage.c
+--- util/powerpc/ieee1275/grub-mkimage.c	4 Jan 2005 14:01:45 -0000	1.1
++++ util/powerpc/ieee1275/grub-mkimage.c	8 Jan 2005 23:39:50 -0000
+@@ -23,6 +23,7 @@
+ #include <fcntl.h>
+ #include <getopt.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include <grub/elf.h>
+ #include <grub/util/misc.h>
+ #include <grub/util/resolve.h>
+@@ -32,26 +33,49 @@
+ #define ALIGN_UP(addr, align) ((long)((char *)addr + align - 1) & ~(align - 1))
  
- /* FIXME: These should be dynamically obtained from a terminal.  */
--#define TERM_WIDTH	(80 - 1)
-+#define TERM_WIDTH	80
- #define TERM_HEIGHT	25
+ static char *kernel_path = "grubof";
+-static char *note_path = "note";
  
- /* The number of lines of "GRUB version..." at the top.  */
-@@ -51,7 +51,7 @@
- #define TERM_SCROLL_WIDTH	1
- 
- /* The Y position of the top border.  */
--#define TERM_TOP_BORDER_Y	(TERM_MARGIN + TERM_HEIGHT + TERM_MARGIN)
-+#define TERM_TOP_BORDER_Y	(TERM_MARGIN + TERM_INFO_HEIGHT + TERM_MARGIN)
- 
- /* The X position of the left border.  */
- #define TERM_LEFT_BORDER_X	TERM_MARGIN
-@@ -98,27 +98,24 @@ draw_border (void)
-     grub_putcode (DISP_HLINE);
-   grub_putcode (DISP_UR);
- 
--  i = 1;
--  while (1)
-+  for(i=0;i<(unsigned) TERM_NUM_ENTRIES;i++)
-     {
--      grub_gotoxy (TERM_MARGIN, TERM_TOP_BORDER_Y + i);
--
--      if (i > (unsigned) TERM_NUM_ENTRIES)
--	break;
--
-+      grub_gotoxy (TERM_MARGIN, TERM_TOP_BORDER_Y + i + 1);
-       grub_putcode (DISP_VLINE);
--      grub_gotoxy (TERM_MARGIN + TERM_BORDER_WIDTH - 1, TERM_TOP_BORDER_Y + i);
-+      grub_gotoxy (TERM_MARGIN + TERM_BORDER_WIDTH - 1, TERM_TOP_BORDER_Y + i + 1);
-       grub_putcode (DISP_VLINE);
- 
--      i++;
-     }
- 
-+  grub_gotoxy (TERM_MARGIN, TERM_TOP_BORDER_Y + TERM_NUM_ENTRIES + 1);
-   grub_putcode (DISP_LL);
-   for (i = 0; i < TERM_BORDER_WIDTH - 2; i++)
-     grub_putcode (DISP_HLINE);
-   grub_putcode (DISP_LR);
- 
-   grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
++#define GRUB_IEEE1275_NOTE_NAME "PowerPC"
++#define GRUB_IEEE1275_NOTE_TYPE 0x1275
 +
-+  grub_gotoxy (TERM_MARGIN, TERM_TOP_BORDER_Y + TERM_NUM_ENTRIES + TERM_MARGIN + 1);
++/* See the CHRP binding to IEEE1275, "Client Program Format".  */
++struct grub_ieee1275_note {
++  struct grub_ieee1275_note_hdr {
++    grub_uint32_t namesz;
++    grub_uint32_t descsz;
++    grub_uint32_t type;
++    char name[sizeof (GRUB_IEEE1275_NOTE_NAME)];
++  } header;
++  struct grub_ieee1275_note_desc {
++    grub_uint32_t real_mode;
++    grub_uint32_t real_base;
++    grub_uint32_t real_size;
++    grub_uint32_t virt_base;
++    grub_uint32_t virt_size;
++    grub_uint32_t load_base;
++  } descriptor;
++};
+ 
+ void
+-load_note (Elf32_Phdr *phdr, const char *dir, FILE *out)
++load_note (Elf32_Phdr *phdr, FILE *out)
+ {
+-  char *note_img;
+-  char *path;
+-  int note_size;
++  struct grub_ieee1275_note note;
++  int note_size = sizeof (struct grub_ieee1275_note);
+ 
+   grub_util_info ("adding CHRP NOTE segment");
+ 
+-  path = grub_util_get_path (dir, note_path);
+-  note_size = grub_util_get_image_size (path);
+-  note_img = xmalloc (note_size);
+-  grub_util_load_image (path, note_img);
+-  free (path);
++  note.header.namesz = grub_cpu_to_be32 (sizeof (GRUB_IEEE1275_NOTE_NAME));
++  note.header.descsz = grub_cpu_to_be32 (note_size);
++  note.header.type = grub_cpu_to_be32 (GRUB_IEEE1275_NOTE_TYPE);
++  strcpy (note.header.name, GRUB_IEEE1275_NOTE_NAME);
++  note.descriptor.real_mode = grub_cpu_to_be32 (0xffffffff);
++  note.descriptor.real_base = grub_cpu_to_be32 (0x00c00000);
++  note.descriptor.real_size = grub_cpu_to_be32 (0xffffffff);
++  note.descriptor.virt_base = grub_cpu_to_be32 (0xffffffff);
++  note.descriptor.virt_size = grub_cpu_to_be32 (0xffffffff);
++  note.descriptor.load_base = grub_cpu_to_be32 (0x00004000);
+ 
+   /* Write the note data to the new segment.  */
+-  grub_util_write_image_at (note_img, note_size, phdr->p_offset, out);
++  grub_util_write_image_at (&note, note_size, phdr->p_offset, out);
+ 
+   /* Fill in the rest of the segment header.  */
+   phdr->p_type = PT_NOTE;
+@@ -117,8 +141,8 @@ load_modules (Elf32_Phdr *phdr, const ch
+   phdr->p_type = PT_LOAD;
+   phdr->p_flags = PF_R | PF_W | PF_X;
+   phdr->p_align = sizeof (long);
+-  phdr->p_vaddr = MODULE_BASE;
+-  phdr->p_paddr = MODULE_BASE;
++  phdr->p_vaddr = GRUB_IEEE1275_MODULE_BASE;
++  phdr->p_paddr = GRUB_IEEE1275_MODULE_BASE;
+   phdr->p_filesz = total_module_size;
+   phdr->p_memsz = total_module_size;
  }
+@@ -183,7 +207,7 @@ add_segments (char *dir, FILE *out, int 
+       /* Fill in p_offset so the callees know where to write.  */
+       phdr->p_offset = ALIGN_UP (grub_util_get_fp_size (out), sizeof (long));
  
- static void
-@@ -172,12 +169,12 @@ print_entry (int y, int highlight, grub_
-   grub_gotoxy (TERM_LEFT_BORDER_X + TERM_MARGIN, y);
-   grub_putchar (' ');
-   for (x = TERM_LEFT_BORDER_X + TERM_MARGIN + 1;
--       x < TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH - 1;
-+       x < TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH - TERM_MARGIN;
-        x++)
-     {
--      if (*title && x <= TERM_LEFT_BORDER_X + TERM_ENTRY_WIDTH + 1)
-+      if (*title && x <= TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH - TERM_MARGIN - 1)
- 	{
--	  if (x == TERM_LEFT_BORDER_X + TERM_ENTRY_WIDTH + 1)
-+	  if (x == TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH - TERM_MARGIN - 1)
- 	    grub_putcode (DISP_RIGHT);
- 	  else
- 	    grub_putchar (*title++);
-@@ -196,7 +193,7 @@ print_entries (grub_menu_t menu, int fir
-   grub_menu_entry_t e;
-   int i;
-   
--  grub_gotoxy (TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH + TERM_MARGIN,
-+  grub_gotoxy (TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH,
- 	       TERM_FIRST_ENTRY_Y);
- 
-   if (first)
-@@ -213,7 +210,7 @@ print_entries (grub_menu_t menu, int fir
- 	e = e->next;
+-      load_note (phdr, dir, out);
++      load_note (phdr, out);
      }
  
--  grub_gotoxy (TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH + TERM_MARGIN,
-+  grub_gotoxy (TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH,
- 	       TERM_TOP_BORDER_Y + TERM_NUM_ENTRIES);
- 
-   if (e)
-
---------------040903080304050900040508--
+   /* Don't bother preserving the section headers.  */
 
 
