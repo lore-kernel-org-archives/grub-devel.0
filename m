@@ -1,37 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CskbS-00012E-U1
-	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 11:28:43 -0500
+	id 1CslEf-0002Mv-0O
+	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 12:09:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CskbE-0000uz-Ab
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 11:28:29 -0500
+	id 1CslEc-0002Lc-GE
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 12:09:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Cskb5-0000qy-CA
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 11:28:20 -0500
+	id 1CslEb-0002LG-RX
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 12:09:10 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Cskb4-0000pC-RN
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 11:28:18 -0500
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CskI7-0000NU-SD
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 11:08:44 -0500
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 06385F8E2152
-	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 17:08:42 +0100 (CET)
-Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	23 Jan 05 16:08:41 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 23 Jan 2005 17:09:05 +0100
-User-Agent: KMail/1.7.1
-References: <200501231528.59397.okuji@enbug.org>
-	<87ekgc5gci.fsf@marco.marco-g.com>
-In-Reply-To: <87ekgc5gci.fsf@marco.marco-g.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Csl5b-0000nX-Ko
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 11:59:51 -0500
+Received: from [217.12.11.33] (helo=smtp002.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1CskbO-0001zs-EB
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 11:28:38 -0500
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.38.78 with
+	plain)
+	by smtp002.mail.ukl.yahoo.com with SMTP; 23 Jan 2005 16:28:37 -0000
+Message-ID: <41F3D0B6.8080604@yahoo.fr>
+Date: Sun, 23 Jan 2005 17:28:38 +0100
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0 (X11/20050116)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200501231528.59397.okuji@enbug.org>	<87ekgc5gci.fsf@marco.marco-g.com>
+	<200501231709.05842.okuji@enbug.org>
+In-Reply-To: <200501231709.05842.okuji@enbug.org>
+X-Enigmail-Version: 0.90.0.0
+X-Enigmail-Supports: pgp-inline, pgp-mime
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200501231709.05842.okuji@enbug.org>
 Subject: Re: config file
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,29 +43,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Jan 2005 16:28:35 -0000
+X-List-Received-Date: Sun, 23 Jan 2005 17:09:10 -0000
 
-On Sunday 23 January 2005 16:13, Marco Gerards wrote:
-> It looks nice to me.  How you you want to add the commands that
-> should be run before the menu is shown?  Just the same as it is for
-> GRUB Legacy?
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-They can be put in anywhere:
+Yoshinori K. Okuji wrote:
+| This looks ugly, though.
 
-timeout=10
+What about a special block ?
 
 entry "foo" {
-  ...
+~  ...
 }
 
-splashimage (hd0,0)/boot/image.png
+init {
+~  timeout=10
+~  splashimage (hd0,0)/boot/image.png
+}
 
 entry "bar" {
-  ...
+~  ...
 }
 
-This looks ugly, though.
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.2.5 (GNU/Linux)
+Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
 
-Okuji
+iD8DBQFB89C2FEQoKRQyjtURAnnmAJ9aGxV3qpPeJ25rc3uLbBWu4fYfUwCgrgfI
+IL3+8XjfmZKPrwkEec/RdHI=
+=TCM3
+-----END PGP SIGNATURE-----
 
 
