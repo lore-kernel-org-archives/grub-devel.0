@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D6cL3-00028C-Bv
-	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2005 17:29:05 -0500
+	id 1D8TQK-0003VZ-Td
+	for mharc-grub-devel@gnu.org; Mon, 07 Mar 2005 20:22:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D6cL1-00026W-8B
-	for grub-devel@gnu.org; Wed, 02 Mar 2005 17:29:03 -0500
+	id 1D8TQI-0003Uu-VT
+	for grub-devel@gnu.org; Mon, 07 Mar 2005 20:22:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D6cKz-00025T-K1
-	for grub-devel@gnu.org; Wed, 02 Mar 2005 17:29:02 -0500
+	id 1D8TQG-0003Si-Gc
+	for grub-devel@gnu.org; Mon, 07 Mar 2005 20:22:10 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D6cHa-00010C-Pn
-	for grub-devel@gnu.org; Wed, 02 Mar 2005 17:25:31 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D8TQF-0003S9-TS
+	for grub-devel@gnu.org; Mon, 07 Mar 2005 20:22:07 -0500
 Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D6bgA-0002mq-3l
-	for grub-devel@gnu.org; Wed, 02 Mar 2005 16:46:50 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D8TAF-00025U-5j
+	for grub-devel@gnu.org; Mon, 07 Mar 2005 20:05:35 -0500
 Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 3C4C2FECBB83
-	for <grub-devel@gnu.org>; Wed,  2 Mar 2005 22:46:48 +0100 (CET)
+	by kotoba.storever.com (Postfix) with ESMTP id A6A65FEE6960
+	for <grub-devel@gnu.org>; Tue,  8 Mar 2005 02:05:34 +0100 (CET)
 Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	2 Mar 05 21:46:48 -0000
+	8 Mar 05 01:05:34 -0000
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: grub-devel@gnu.org
-Date: Wed, 2 Mar 2005 22:48:27 +0100
+Date: Tue, 8 Mar 2005 02:05:33 +0100
 User-Agent: KMail/1.7.1
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200503022248.27208.okuji@enbug.org>
-Subject: dist files
+Message-Id: <200503080205.34053.okuji@enbug.org>
+Subject: auto-loading of commands
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,12 +42,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2005 22:29:03 -0000
+X-List-Received-Date: Tue, 08 Mar 2005 01:22:11 -0000
 
-Hmm, I don't know if you know, but Makefile.in records distributed 
-files. Apparently, this list is not maintained at all. Possibly we 
-should consider a better way to define which files should be 
-distributed.
+I have added support for automatic loading of commands right now. Next, I'm 
+going to add automatic loading of filesystems.
 
 Okuji
 
