@@ -1,43 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Cc0eu-0002yC-J0
-	for mharc-grub-devel@gnu.org; Wed, 08 Dec 2004 07:11:04 -0500
+	id 1Cc0te-0005aL-UJ
+	for mharc-grub-devel@gnu.org; Wed, 08 Dec 2004 07:26:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Cc0es-0002xj-6e
-	for grub-devel@gnu.org; Wed, 08 Dec 2004 07:11:02 -0500
+	id 1Cc0td-0005aC-4H
+	for grub-devel@gnu.org; Wed, 08 Dec 2004 07:26:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Cc0er-0002xX-NF
-	for grub-devel@gnu.org; Wed, 08 Dec 2004 07:11:01 -0500
+	id 1Cc0tc-0005Zz-Nf
+	for grub-devel@gnu.org; Wed, 08 Dec 2004 07:26:16 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Cc0er-0002xU-JR
-	for grub-devel@gnu.org; Wed, 08 Dec 2004 07:11:01 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cc0Uy-0006aD-PW
-	for grub-devel@gnu.org; Wed, 08 Dec 2004 07:00:49 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id E14FE9096; Wed,  8 Dec 2004 13:00:47 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 17943-05; Wed,  8 Dec 2004 13:00:46 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 1A98B8D51; Wed,  8 Dec 2004 13:00:46 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP
-	id 925BCC04C; Wed,  8 Dec 2004 13:00:45 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: Johan Rydberg <jrydberg@night.trouble.net>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Cc0tc-0005Zw-K5
+	for grub-devel@gnu.org; Wed, 08 Dec 2004 07:26:16 -0500
+Received: from [193.45.208.6] (helo=griffin.skarpodata.com)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.34) id 1Cc0ja-0000wZ-Cp
+	for grub-devel@gnu.org; Wed, 08 Dec 2004 07:15:55 -0500
+Received: from localhost.localdomain (183.201.216.81.s-s.siw.siwnet.net
+	[81.216.201.183])
+	by griffin.skarpodata.com (8.12.10/8.12.10) with ESMTP id
+	iB8De3ld019624; Wed, 8 Dec 2004 14:40:03 +0100
+To: Marco Gerards <metgerards@student.han.nl>
 References: <87sm6iqs9s.fsf@night.trouble.net>
 	<87acsqp3fe.fsf@marco.marco-g.com> <87k6rtoyrj.fsf@night.trouble.net>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 08 Dec 2004 11:59:43 +0000
-In-Reply-To: <87k6rtoyrj.fsf@night.trouble.net> (Johan Rydberg's message of
-	"Wed, 08 Dec 2004 11:44:16 +0100")
-Message-ID: <87hdmxhufk.fsf@marco.marco-g.com>
+	<87hdmxhufk.fsf@marco.marco-g.com>
+From: Johan Rydberg <jrydberg@night.trouble.net>
+Date: Wed, 08 Dec 2004 13:27:29 +0100
+In-Reply-To: <87hdmxhufk.fsf@marco.marco-g.com> (Marco Gerards's message of
+	"Wed, 08 Dec 2004 11:59:43 +0000")
+Message-ID: <87fz2hotzi.fsf@night.trouble.net>
 User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Cc: The development of GRUB 2 <grub-devel@gnu.org>
 Subject: Re: multiboot
 X-BeenThere: grub-devel@gnu.org
@@ -52,24 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Dec 2004 12:11:02 -0000
+X-List-Received-Date: Wed, 08 Dec 2004 12:26:17 -0000
 
-Johan Rydberg <jrydberg@night.trouble.net> writes:
+Marco Gerards <metgerards@student.han.nl> writes:
 
-> This brings me to the next issue; have someone tried to boot GRUB2/PPC
-> with U-Boot?  It would be a fun experiment to try to run GRUB on a
-> development board like Ebony or Atlantis.
+>> This brings me to the next issue; have someone tried to boot GRUB2/PPC
+>> with U-Boot?  It would be a fun experiment to try to run GRUB on a
+>> development board like Ebony or Atlantis.
+>
+> U-Boot is another PPC firmware, right?  Something like OF, but not
+> compatible?
 
-U-Boot is another PPC firmware, right?  Something like OF, but not
-compatible?
+It's a boot loader that is used to boot GNU/Linux on PPC (and other)
+platforms.  More information can be found at http://ppcboot.sourceforge.net/
 
-> So, what do I need to get going?  A powerpc-elf (or should I use some
-> other target?) cross-compiler?
+I don't think it has a firmware layer at all, so I suppose you must
+implement things like IDE and console in GRUB itself.  Which of course
+can be rather boring and error prune.
 
-You can use a cross-compiler to compile grubof.
+The real question I guess is whether or not things like drivers should
+be included in GRUB2 at all, or should GRUB always depend on an
+underlying layer to provide those facilities?
 
---
-Marco
+>> So, what do I need to get going?  A powerpc-elf (or should I use some
+>> other target?) cross-compiler?
+>
+> You can use a cross-compiler to compile grubof.
+
+I didn't manage to do so.  I'll research it a bit and probably send in
+a patch.
+
+~j
 
 
 
