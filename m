@@ -1,45 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DHgu8-0007wb-O6
-	for mharc-grub-devel@gnu.org; Sat, 02 Apr 2005 06:35:05 -0500
+	id 1DIbfT-0001fj-Vr
+	for mharc-grub-devel@gnu.org; Mon, 04 Apr 2005 20:11:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DHgu1-0007un-M9
-	for grub-devel@gnu.org; Sat, 02 Apr 2005 06:34:58 -0500
+	id 1DIbfQ-0001eH-HU
+	for grub-devel@gnu.org; Mon, 04 Apr 2005 20:11:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DHgtu-0007rQ-Jx
-	for grub-devel@gnu.org; Sat, 02 Apr 2005 06:34:51 -0500
+	id 1DIbfM-0001bX-2l
+	for grub-devel@gnu.org; Mon, 04 Apr 2005 20:11:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DHgtu-0007pM-Cl
-	for grub-devel@gnu.org; Sat, 02 Apr 2005 06:34:50 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DHgka-000584-Oz
-	for grub-devel@gnu.org; Sat, 02 Apr 2005 06:25:13 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id F38219956
-	for <grub-devel@gnu.org>; Sat,  2 Apr 2005 13:24:02 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 32434-08 for <grub-devel@gnu.org>;
-	Sat,  2 Apr 2005 13:24:01 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id F1A7D9955
-	for <grub-devel@gnu.org>; Sat,  2 Apr 2005 13:24:00 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id B4D23C046
-	for <grub-devel@gnu.org>; Sat,  2 Apr 2005 13:24:00 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DIbfK-0001Zj-GO
+	for grub-devel@gnu.org; Mon, 04 Apr 2005 20:11:34 -0400
+Received: from [209.86.89.61] (helo=smtpauth01.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DIc5U-0005Nk-HH
+	for grub-devel@gnu.org; Mon, 04 Apr 2005 20:38:36 -0400
+Received: from [63.246.184.80] (helo=[192.168.0.101])
+	by smtpauth01.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1DIc5P-0004VZ-8M
+	for grub-devel@gnu.org; Mon, 04 Apr 2005 20:38:31 -0400
+Mime-Version: 1.0 (Apple Message framework v619.2)
+Content-Transfer-Encoding: 7bit
+Message-Id: <78d5a6962754dbc4b0f64fb15ffd7b79@penguinppc.org>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <424CF241.3030306@gmail.com> <87mzsio30p.fsf@student.han.nl>
-	<200504011951.32741.okuji@enbug.org> <424DD08C.1090704@gmail.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 02 Apr 2005 13:24:00 +0200
-In-Reply-To: <424DD08C.1090704@gmail.com> (Hanzac Chen's message of "Sat, 02
-	Apr 2005 06:51:56 +0800")
-Message-ID: <87wtrlh167.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: Test GRUB2 compiled by MingW
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Mon, 4 Apr 2005 19:38:29 -0500
+X-Mailer: Apple Mail (2.619.2)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec7939854fc09af813d2989ce4063335cfe6350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.80
+Subject: partition layouts
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,26 +40,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Apr 2005 11:34:59 -0000
+X-List-Received-Date: Tue, 05 Apr 2005 00:11:41 -0000
 
-Hanzac Chen <hanzac@gmail.com> writes:
+I've been thinking about how to install grub2 on an Open Firmware 
+system. Here's one possibility:
+	/boot -- Linux-native filesystem (e.g. ext3)
+		holds kernels, initrd, etc
+	/boot/grub -- firmware-native filesystem (on Mac HFS+, on others FAT, 
+etc)
+		holds grub executable, grub.cfg, modules
 
-> Yes, MingW generates COFF and if using COFF, the GCC/binutils can't use
-> some of GAS's directive, like section switch. (I found GRUB using that
-> in its module loading mechanism.)
->
-> Maybe I still don't understand it well.
->
-> How much else does GRUB 2 depend on ELF?
+The grub ELF file must live on a firmware-native filesystem. When run, 
+it can find out what partition it was booted from, so that is a natural 
+place to load grub.cfg from as well (and why not modules while we're at 
+it?). Thus this is the value of the "prefix" GRUB environment variable.
 
-A lot.  The modules are all ELF files and the core image has an ELF
-loader.  It would be the best if you could somehow produce ELF
-executables.
+When booting kernels from another partition though, we're left with 
+something like this:
+	title Linux
+		linux (hd,7)/vmlinux-foo root=/dev/hda12
+		initrd (hd,7)/initrd-foo
 
-Otherwise another module loader should be implemented for COFF.
+[To summarize:
+(hd,5) -- /boot/grub
+(hd,7) -- /boot
+(hd,11) -- /
+]
 
-Thanks,
-Marco
+Can we have a shortcut to avoid specifying that "(hd,7)/" part 
+repeatedly? I think that was the "root" command in GRUB Legacy, which 
+was replaced by the "prefix" environment variable? But as I mentioned, 
+"prefix" doesn't have the meaning we're looking for here...
+
+The other possibility is to have all of /boot as a firmware-native 
+filesystem. I think that's not ideal though, because those filesystems 
+(HFS+, FAT) might not support features like symlinks or Unix-style 
+permissions, or may not be as well-tested as Linux-native filesystems.
+
+-Hollis
 
 
 
