@@ -1,48 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CEBub-0003bc-Oz
-	for mharc-grub-devel@gnu.org; Sun, 03 Oct 2004 15:20:49 -0400
+	id 1CEFGs-0005ny-7b
+	for mharc-grub-devel@gnu.org; Sun, 03 Oct 2004 18:56:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CEBuZ-0003ah-LM
-	for grub-devel@gnu.org; Sun, 03 Oct 2004 15:20:47 -0400
+	id 1CEFGo-0005md-Os
+	for grub-devel@gnu.org; Sun, 03 Oct 2004 18:56:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CEBuZ-0003aC-5d
-	for grub-devel@gnu.org; Sun, 03 Oct 2004 15:20:47 -0400
+	id 1CEFGn-0005lH-3A
+	for grub-devel@gnu.org; Sun, 03 Oct 2004 18:55:57 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CEBuZ-0003a6-0h
-	for grub-devel@gnu.org; Sun, 03 Oct 2004 15:20:47 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CEBnm-0000Zv-B6
-	for grub-devel@gnu.org; Sun, 03 Oct 2004 15:13:46 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 4801B8DFC
-	for <grub-devel@gnu.org>; Sun,  3 Oct 2004 21:09:54 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 12950-08 for <grub-devel@gnu.org>;
-	Sun,  3 Oct 2004 21:09:51 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 81DB686B6
-	for <grub-devel@gnu.org>; Sun,  3 Oct 2004 21:09:51 +0200 (CEST)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id AFCE9C04B
-	for <grub-devel@gnu.org>; Sun,  3 Oct 2004 21:09:44 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CEFGm-0005ks-PU
+	for grub-devel@gnu.org; Sun, 03 Oct 2004 18:55:56 -0400
+Received: from [207.217.120.254] (helo=invasion.mail.pas.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CEFA9-0008Pk-E1
+	for grub-devel@gnu.org; Sun, 03 Oct 2004 18:49:05 -0400
+Received: from user-0vvde2s.cable.mindspring.com ([63.246.184.92]
+	helo=[10.0.0.2])
+	by invasion.mail.pas.earthlink.net with asmtp (Exim 4.34)
+	id 1CEFA8-0002WU-MV
+	for grub-devel@gnu.org; Sun, 03 Oct 2004 15:49:04 -0700
+Mime-Version: 1.0 (Apple Message framework v619)
+In-Reply-To: <413DB568-06C8-11D9-9FA6-000A95A0560C@penguinppc.org>
+References: <0DAD4FE3-05EC-11D9-8F77-000A95A0560C@penguinppc.org>
+	<87y8jcq2z1.fsf@marco.marco-g.com>
+	<413DB568-06C8-11D9-9FA6-000A95A0560C@penguinppc.org>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <6AA20768-158E-11D9-8D2A-000A95A0560C@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Sun, 3 Oct 2004 17:49:00 -0500
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <Pine.LNX.4.44.0410012051570.11723-100000@localhost.localdomain>
-	<87oejkf974.fsf@marco.marco-g.com>
-	<68697116-1564-11D9-8D2A-000A95A0560C@penguinppc.org>
-	<87zn33ekpv.fsf@marco.marco-g.com>
-	<CC8BD181-156B-11D9-8D2A-000A95A0560C@penguinppc.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 03 Oct 2004 19:09:57 +0000
-In-Reply-To: <CC8BD181-156B-11D9-8D2A-000A95A0560C@penguinppc.org> (Hollis
-	Blanchard's message of "Sun, 3 Oct 2004 13:41:12 -0500")
-Message-ID: <87mzz3ehyy.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: [ppc patch] support SCSI disks
+X-Mailer: Apple Mail (2.619)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec797a9036d45c3e464e552bf18e2dfdc452350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.92
+Subject: Re: [ppc patch] fix grub_ofconsole_cls on Old World
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,32 +45,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Oct 2004 19:20:47 -0000
+X-List-Received-Date: Sun, 03 Oct 2004 22:56:00 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+  static void
+  grub_ofconsole_cls (void)
+  {
+   /* Clear the screen.  */
+-  grub_ofconsole_writeesc ("^L");
++  grub_ofconsole_writeesc ("\e[2J");
++  grub_gotoxy (0, 0);
+  }
 
->>> If a system does turn up later in which some additional searching is
->>> needed, the problem can be resolved then. For now, my preference is
->>> not to write and maintain code that isn't needed, as unneeded code can
->>> only cause bugs.
->>
->> What I mean is not writing unneeded code, just making it a bit more
->> generic.  For example scan from all the childs of aliases for block
->> devices.  In your case scsi/foo will show up.
->
-> Keep in mind that on my New World Mac, I have both an "ide1" and an
-> "hd" devalias. That will mean that GRUB will find and list both "hd"
-> and "ide1/disk" as separate devices, even though they are just
-> different names for the same thing. If you're happy with that then
-> it's ok with me. Just make sure to check for both device_type == "ide"
-> and "ata"; my New World says "ata" but my briQ says "ide".
+I've verified that this patch does not break video console on my New 
+World Mac, and it fixes serial console with some terminal emulators. We 
+already depend on ANSI escape sequences for gotoxy(), so can we commit 
+this patch now and worry about termcap later?
 
-It is not a problem to be able to access one device in multiple ways.
-At least not for me.  It is more important to me to find all block
-devices dynamically.
-
-Thanks,
-Marco
+-Hollis
 
 
 
