@@ -1,31 +1,37 @@
-Received: from list by monty-python.gnu.org with archive (Exim 4.33)
-	id 1BNDoD-0004En-Jq
-	for mharc-grub-devel@gnu.org; Mon, 10 May 2004 12:39:17 -0400
-Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BNDoA-0004Do-NH
-	for grub-devel@gnu.org; Mon, 10 May 2004 12:39:14 -0400
-Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.33)
-	id 1BNDnd-000464-3G
-	for grub-devel@gnu.org; Mon, 10 May 2004 12:39:12 -0400
-Received: from [203.59.3.40] (helo=mail.iinet.net.au)
-	by monty-python.gnu.org with smtp (Exim 4.33) id 1BNDXk-0001ig-KB
-	for grub-devel@gnu.org; Mon, 10 May 2004 12:22:17 -0400
-Received: (qmail 6913 invoked from network); 10 May 2004 16:22:14 -0000
-Received: from unknown (HELO iinet.net.au) (203.217.77.211)
-	by mail.iinet.net.au with SMTP; 10 May 2004 16:22:14 -0000
-Message-ID: <409FAC45.5040601@iinet.net.au>
-Date: Tue, 11 May 2004 02:22:29 +1000
-From: James Buchanan <buchanan@iinet.net.au>
-User-Agent: Mozilla Thunderbird 0.5 (Windows/20040207)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
-To: "M. Gerards" <metgerards@student.han.nl>
+Received: from list by monty-python.gnu.org with archive (Exim 4.34)
+	id 1BNHL5-0007f6-UT
+	for mharc-grub-devel@gnu.org; Mon, 10 May 2004 16:25:28 -0400
+Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.34)
+	id 1BNHL3-0007es-N0
+	for grub-devel@gnu.org; Mon, 10 May 2004 16:25:25 -0400
+Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.34)
+	id 1BNHKX-0007Wc-Ni
+	for grub-devel@gnu.org; Mon, 10 May 2004 16:25:24 -0400
+Received: from [61.1.128.45] (helo=bgl1mr1-a-fixed.sancharnet.in)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BNHKW-0007Vm-TN
+	for grub-devel@gnu.org; Mon, 10 May 2004 16:24:53 -0400
+Received: from conversion-daemon.bgl1mr1-a-fixed.sancharnet.in by
+	bgl1mr1-a-fixed.sancharnet.in
+	(iPlanet Messaging Server 5.2 HotFix 1.17 (built Jun 23 2003))
+	id <0HXI00E01L89N9@bgl1mr1-a-fixed.sancharnet.in> for
+	grub-devel@gnu.org; Tue, 11 May 2004 01:54:29 +0530 (IST)
+Received: from 61.1.74.40 ([61.1.74.40]) by bgl1mr1-a-fixed.sancharnet.in
+	(iPlanet Messaging Server 5.2 HotFix 1.17 (built Jun 23 2003))
+	with ESMTPA id <0HXI008R9LYVAM@bgl1mr1-a-fixed.sancharnet.in> for
+	grub-devel@gnu.org; Tue, 11 May 2004 01:54:28 +0530 (IST)
+Date: Tue, 11 May 2004 01:53:19 +0530
+From: Shivram Khandeparker <shivramk@sancharnet.in>
+In-reply-to: <1084184130.409f5642890af@webmail.han.nl>
+Sender: shivramk@sancharnet.in
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-id: <200405110153.19692.shivramk@sancharnet.in>
+MIME-version: 1.0
+Content-type: text/plain; charset=iso-8859-1
+Content-transfer-encoding: 7BIT
+Content-disposition: inline
+User-Agent: KMail/1.5
 References: <409F4D86.80709@iinet.net.au>
 	<1084184130.409f5642890af@webmail.han.nl>
-In-Reply-To: <1084184130.409f5642890af@webmail.han.nl>
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Transfer-Encoding: 7bit
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
 Subject: Re: Anyone working on graphics console for GRUB 2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -39,21 +45,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 May 2004 16:39:15 -0000
+X-List-Received-Date: Mon, 10 May 2004 20:25:26 -0000
 
-M. Gerards wrote:
+On Monday 10 May 2004 15:45, M. Gerards wrote:
 
-> Using SVGAlib would be evil and a lot of work.
-> 
 > I think the best way to do this is by using VESA.  At the moment there
 > is a VGA framebuffer, but it needs to be fixed.  If you want to work
 > on this, can you fix the VGA framebuffer?
+>
 
-I'll have a go.  I'll post to the list again if I get some results.
+I had written a VESA splashimage patch for grub legacy.
+It was working fine, but i wasnt really able to add more features to it.
+Since the new grub is supposed to have a graphics console i could
+integrate my old patch into it.
 
-Cheers,
-James
+I was wondering if i could start right away or should i wait for the
+new source to mature a bit. Please point me in the right direction.
 
-
+regards
+Shivram
 
 
