@@ -1,30 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BaD0G-0007x0-RJ
-	for mharc-grub-devel@gnu.org; Tue, 15 Jun 2004 08:25:25 -0400
+	id 1BaD4r-0001HK-UR
+	for mharc-grub-devel@gnu.org; Tue, 15 Jun 2004 08:30:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BaD0F-0007wX-00
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:25:23 -0400
+	id 1BaD4p-0001GS-FG
+	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:30:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BaD0D-0007vu-9K
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:25:22 -0400
+	id 1BaD4n-0001FE-OP
+	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:30:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BaD0D-0007vh-6E
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:25:21 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BaD4n-0001F1-BQ
+	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:30:05 -0400
 Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BaCz2-0007ko-Lv
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:24:09 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BaD3P-0003nB-0q
+	for grub-devel@gnu.org; Tue, 15 Jun 2004 08:28:39 -0400
 Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id 821654280; Tue, 15 Jun 2004 14:24:07 +0200 (CEST)
-Date: Tue, 15 Jun 2004 14:24:07 +0200
+	id 5632B429E; Tue, 15 Jun 2004 14:28:38 +0200 (CEST)
+Date: Tue, 15 Jun 2004 14:28:38 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20040615122407.GA12419@artax.karlin.mff.cuni.cz>
+Message-ID: <20040615122838.GA12976@artax.karlin.mff.cuni.cz>
 Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20040612012857.GA8860@artax.karlin.mff.cuni.cz>
 	<200406151356.21353.okuji@enbug.org>
+	<20040615122407.GA12419@artax.karlin.mff.cuni.cz>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200406151356.21353.okuji@enbug.org>
+In-Reply-To: <20040615122407.GA12419@artax.karlin.mff.cuni.cz>
 User-Agent: Mutt/1.5.6i
 From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
 Subject: Re: grub-setup on unmounted fs
@@ -40,28 +41,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jun 2004 12:25:23 -0000
+X-List-Received-Date: Tue, 15 Jun 2004 12:30:08 -0000
 
-> On Saturday 12 June 2004 03:28, Tomas Ebenlendr wrote:
-> > Here is grub-setup.c patch (diff -u). It implements option '-X'
-> > (direct access to disk) which reads boot.img and core.img by grub
-> > filesystem and writes first two sectors of core.img by direct writing
-> > these sectors to disk. (because grub_disk_write() exists and works)
+> > 
+> > Is it difficult to determine if direct access should be used 
+> > automatically?
+> > 
+> > Okuji
 > 
-> Is it difficult to determine if direct access should be used 
-> automatically?
-> 
-> Okuji
+> No, but direct access is 'direct writing to disk' and normal access is
+> writing via fs of operating system. I think direct access can be
+> dangerous in several cases. So I want user knowing which access is
+> used.
 
-No, but direct access is 'direct writing to disk' and normal access is
-writing via fs of operating system. I think direct access can be
-dangerous in several cases. So I want user knowing which access is
-used.
+Also the meaning of 'path to files' is relative to the fs, instead of
+absolute path from root.
 
 -- 
                                  Tomas 'ebi' Ebenlendr
                                  http://get.to/ebik
-                                 PF 2004.45518404675
+                                 PF 2004.45519783445
 
 
 
