@@ -1,34 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Cs2FJ-0005vw-R2
-	for mharc-grub-devel@gnu.org; Fri, 21 Jan 2005 12:06:53 -0500
+	id 1Cs38V-0008P3-Lt
+	for mharc-grub-devel@gnu.org; Fri, 21 Jan 2005 13:03:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Cs2FG-0005v2-C7
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 12:06:50 -0500
+	id 1Cs38U-0008OR-Gz
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 13:03:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Cs2FF-0005uH-43
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 12:06:49 -0500
+	id 1Cs38T-0008O6-Fi
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 13:03:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Cs2FE-0005te-MP
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 12:06:48 -0500
-Received: from [128.252.246.183] (helo=localhost.localdomain)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1Cs21o-0004Ad-Pe
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 11:52:57 -0500
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by localhost.localdomain (8.12.11/8.12.11) with ESMTP id j0LH3oFP016552
-	for <grub-devel@gnu.org>; Fri, 21 Jan 2005 11:03:50 -0600
-Received: (from ssaccone@localhost)
-	by localhost.localdomain (8.12.11/8.12.11/Submit) id j0LH3oP4016551
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 11:03:50 -0600
-From: Scott Saccone <ssaccone@link.wustl.edu>
-To: grub-devel@gnu.org
-Content-Type: text/plain
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Cs32z-00073r-2v
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 12:58:13 -0500
+Received: from [194.67.23.121] (helo=mx1.mail.ru)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cs2Un-0007FU-MI
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 12:22:54 -0500
+Received: from [83.77.33.135] (port=1444 helo=[192.168.1.100])
+	by mx1.mail.ru with esmtp id 1Cs2Ul-000IBk-00
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 20:22:51 +0300
+Message-ID: <41F13A81.8000700@list.ru>
+Date: Fri, 21 Jan 2005 18:23:13 +0100
+From: Serbinenko Vladimir <serbinenko.vova@list.ru>
+User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <E1CpUhp-000IYX-00.grub-devel-bounces+serbinenko-vova=list-ru-gnu-org@mx11.mail.ru>	<87acr5ccq4.fsf@yahoo.it>	<41EFE5F9.2020202@list.ru>
+	<200501201856.47799.okuji@enbug.org>	<41EFF9A9.5080109@list.ru>
+	<EDB2BAAC-6B53-11D9-B730-000A95A0560C@penguinppc.org>
+In-Reply-To: <EDB2BAAC-6B53-11D9-B730-000A95A0560C@penguinppc.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <1106327030.15199.3.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Ximian Evolution 1.4.6 (1.4.6-2) 
-Date: Fri, 21 Jan 2005 11:03:50 -0600
-Subject: RAM detection problem
+X-Spam: Not detected
+Subject: Scripting, partitions and filesystems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,72 +43,167 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Jan 2005 17:06:51 -0000
+X-List-Received-Date: Fri, 21 Jan 2005 18:03:54 -0000
 
+Hollis Blanchard wrote:
 
-I'm having a problem with GRUB 0.94 and was wondering if it is fixed in
-GRUB2. FC2/x86_64 (2.6.5-1.358smp) ran fine with 2GB RAM, but after
-installing another 2GB it only detects 3GB. GRUB 0.94 also only detects
-3GB. I noticed in the source code that GRUB is using int to store
-certain quantities related to RAM. There is also a bug report at
-http://savannah.gnu.org/bugs/?func=detailitem&item_id=9954 related to
-this. Could this my problem? If GRUB has a bug, would this affect linux?
-Can I fix this by simply updating to GRUB2?
-
-From /var/log/dmesg:
-
-BIOS-provided physical RAM map:
- BIOS-e820: 0000000000000000 - 000000000009b800 (usable)
- BIOS-e820: 000000000009b800 - 00000000000a0000 (reserved)
- BIOS-e820: 00000000000e0000 - 0000000000100000 (reserved)
- BIOS-e820: 0000000000100000 - 00000000bff60000 (usable)
- BIOS-e820: 00000000bff60000 - 00000000bff6f000 (ACPI data)
- BIOS-e820: 00000000bff6f000 - 00000000bff80000 (ACPI NVS)
- BIOS-e820: 00000000bff80000 - 00000000c0000000 (reserved)
- BIOS-e820: 00000000e0000000 - 00000000f0000000 (reserved)
- BIOS-e820: 00000000fec00000 - 00000000fec10000 (reserved)
- BIOS-e820: 00000000fee00000 - 00000000fee01000 (reserved)
- BIOS-e820: 00000000ff800000 - 00000000ffc00000 (reserved)
- BIOS-e820: 00000000fffffc00 - 0000000100000000 (reserved)
- BIOS-e820: 0000000100000000 - 0000000140000000 (usable)
+> On Jan 20, 2005, at 12:34 PM, Serbinenko Vladimir wrote:
+>
+> I'm also curious about this. Could you provide some easily understood 
+> examples (in the syntax of your choosing)? What I mean is: if your 
+> ideal script engine were already part of GRUB, what scripts would you 
+> use with it? Don't just describe them; instead put them into an email.
+>
+> -Hollis
+>
+>
+For me scripting is necessary thing to write some features.
+So examples
+if bash:
+#Wake-on-time at 17:02
+if (((s=`time +"%H:%M"`)>="17:00" && s<="17:05")) then
+    default=4;
+    timeout=10;
+else
+    default=0;
+    timeout=-1;
+fi
+if PHP
+//Wake-on-time at 17:02
+if((s=`time +"%H:%M"`)>="17:00" && s<="17:05")
+{
+    $_ENV["default"]=4;
+    $_ENV["timeout"]=10;
+}
+else
+{
+    $_ENV["default"]=0;
+    $_ENV["timeout"]=-1;
+}
+Bad OSes(just like windows)
+togpt <device>
+is a command that moves partition to GRUB Partion table invisible for 
+OSes. In some bootloaders it's called something like many primary 
+partiotions or EMBR
+toprim <number> <device>
+is the inverse <number> is an indication what slot in MBR to use.
+For this feature some modifications are necessary to partition names as 
+it must be independent if part is MBR/GPT/logic. I think that we can 
+have two modules: gpt and pc
+pc- standart pc parts
+gpt- with gpt support and partition names by physical position
+SAVEDBOOLS is array of bools stored in a file
+#bash version
+if((SAVEDBOOLS[0])); then
+    togpt (hd0,4);
+    SAVEDBOOLS[0]=0;
+fi
 ...
-Memory: 3096192k/3145088k available (1879k kernel code,
-0k reserved, 1326k data, 176k init)
+title windows
+toprim 0 (hd0,4);
+SAVEDBOOLS[0]=1;
+...
+//PHP version script file
+if($_SAVEDBOOLS[0])
+{
+    `togpt (hd0,4)`;
+    $_SAVEDBOOLS[0]=0;
+}
+function win1boot(){
+    $_SAVEDBOOLS[0]=1;
+    `toprim 0 (hd0,4)`;
+...
+}
 
-I processed the above:
+menu file:
+....
+script $prefix/scr.grb
+...
+title windows
+eval win1boot()
 
-     start     finish  start-dec finish-dec  dec-width       MB
-         0      9b800          0     636928     636928    0.607 u
-     9b800      a0000     636928     655360      18432    0.018 r
-     e0000     100000     917504    1048576     131072    0.125 r
-    100000   bff60000    1048576 3220570112 3219521536 3070.375 u
-  bff60000   bff6f000 3220570112 3220631552      61440    0.059 r
-  bff6f000   bff80000 3220631552 3220701184      69632    0.066 r
-  bff80000   c0000000 3220701184 3221225472     524288    0.500 r
-  e0000000   f0000000 3758096384 4026531840  268435456  256.000 r
-  fec00000   fec10000 4273995776 4274061312      65536    0.062 r
-  fee00000   fee01000 4276092928 4276097024       4096    0.004 r
-  ff800000   ffc00000 4286578688 4290772992    4194304    4.000 r
-  fffffc00  100000000 4294966272 4294967296       1024    0.001 r
- 100000000  140000000 4294967296 5368709120 1073741824 1024.000 u
-Usable=4293900288 (4094.982421875 MB)
-Not usable=273505280 (260.8349609375 MB)
-Total=4567405568 (4355.8173828125 MB)
+Third example:fso
+exchangefso is a command to exchange FileSystem Objects like
+exchangefso /grubhid/win1/windows /windows
+and /grubhid/win1/windows and /windows will be exchanged just by 
+exchanging directory entries
+#bash example
+#run: win_undo <number> <dir>
+function win_undo()
+{
+    if((SAVEDBOOLS[$0])); then
+       for u in $1/*; do
+           if ((u!="$1\/bsect.bin"))
+           exchangefso $u ${u:$(strlen $1)};
+       done;
+       SAVEDBOOLS[$0]=0;
+    fi
+}
+function winboot()
+{
+       for u in $1/*; do
+           if ((u!="$1\/bsect.bin"))
+           exchangefso $u ${u:$(strlen $1)};
+       done;
+       SAVEDBOOLS[$0]=1;
+       chainloader $1/bsect.bin;
+}
+...
+root <device>
+win_undo 1 /grubhid/win1
+...
+title windows
+root <device>
+winboot 1 /grubhid/win1
+...
+//PHP example
+function win_undo($num,$dir)
+{
+    if($_SAVEDBOOLS[$num])
+    {
+       foreach(glob("$dir/*") as $u)
+           if ($u!="$dir/bsect.bin")
+               shell_execute("exchangefso $u ".substr($u,strlen($dir)));
+       $_SAVEDBOOLS[$num]=0;
+    }
+}
+function winboot()
+{
+       foreach(glob("$dir/*") as $u)
+           if ($u!="$dir/bsect.bin")
+               shell_execute("exchangefso $u ".substr($u,strlen($dir)));
+       $_SAVEDBOOLS[$num]=1;
+       `chainloader $dir/bsect.bin`;
+}
 
-The addresses in the last line exceed 2^32. Why is that? Do some of
-these addresses refer to something besides my RAM?
+menu file:
+..
+script $prefix/w32s.grb
+..
+root <device>
+eval win_undo(1,"/grubhid/win1");
 
-SPECS:
-CPU: 2 x 3.2GHz Xeon Nocona
-MOBO: Tyan Thunder i7525 (S2676)
-RAM: 4GB
- 2 x 1GB Corsair Reg DDR2
- 4 x 512MB Corsair Reg DDR2
-BIOS: S2676 Rev 2.00 (9/28/04)
-Linux: 2.6.5-1.358smp
-Distro: FC2 x86_64
-GRUB: GNU GRUB 0.94
-gcc: 3.3.3 20040412 (Red Hat Linux 3.3.3-7)
+...
+title windows
+root <device>
+eval winboot(1,"/grubhid/win1");
+
+Some questions about future gpt:
+do you think that format of gpt like
+GPT2<4 bytes reserved><records>
+And every record is
+<4 bytes part begin><4 bytes part end><1 byte type>
+And it takes 1 sector. So you can have 56 gpt partitions
+And parts numbers will be in order of physical position.
+About fso exchange I think that exchanging must be without name as in 
+many filesystems name has dynamic sizeor for FAT we will have no 
+problems with long names. OK?
+
+P.S. I haven't had a lot of time to write this letter. Rorry for 
+possible erorrs
+
+
+
 
 
 
