@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BWClc-0006CY-MQ
-	for mharc-grub-devel@gnu.org; Fri, 04 Jun 2004 07:21:44 -0400
+	id 1BWvKn-0004fV-5d
+	for mharc-grub-devel@gnu.org; Sun, 06 Jun 2004 06:57:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BWClb-0006CT-Qn
-	for grub-devel@gnu.org; Fri, 04 Jun 2004 07:21:43 -0400
+	id 1BWvKl-0004f8-IC
+	for grub-devel@gnu.org; Sun, 06 Jun 2004 06:56:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BWClb-0006CH-1e
-	for grub-devel@gnu.org; Fri, 04 Jun 2004 07:21:43 -0400
+	id 1BWvKk-0004ej-6k
+	for grub-devel@gnu.org; Sun, 06 Jun 2004 06:56:58 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BWCla-0006CE-VU
-	for grub-devel@gnu.org; Fri, 04 Jun 2004 07:21:42 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BWCkr-000775-HE
-	for grub-devel@gnu.org; Fri, 04 Jun 2004 07:20:57 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 1D78F15F54840
-	for <grub-devel@gnu.org>; Fri,  4 Jun 2004 07:20:55 -0400 (EDT)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BWvKk-0004eL-43
+	for grub-devel@gnu.org; Sun, 06 Jun 2004 06:56:58 -0400
+Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BWvJA-0005er-5T
+	for grub-devel@gnu.org; Sun, 06 Jun 2004 06:55:21 -0400
+Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
+	id 07CB84380; Sun,  6 Jun 2004 12:55:16 +0200 (CEST)
+Date: Sun, 6 Jun 2004 12:55:16 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 4 Jun 2004 13:24:41 +0200
-User-Agent: KMail/1.5.3
+Message-ID: <20040606105515.GA25078@artax.karlin.mff.cuni.cz>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20040601121704.GA4680@artax.karlin.mff.cuni.cz>
 	<200406031312.39832.okuji@enbug.org>
 	<20040603125006.GA7927@artax.karlin.mff.cuni.cz>
-In-Reply-To: <20040603125006.GA7927@artax.karlin.mff.cuni.cz>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+	<200406041324.42057.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200406041324.42057.okuji@enbug.org>
+In-Reply-To: <200406041324.42057.okuji@enbug.org>
+User-Agent: Mutt/1.5.6i
+From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
 Subject: Re: normal vs. rescue mode commands
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -44,66 +42,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jun 2004 11:21:44 -0000
+X-List-Received-Date: Sun, 06 Jun 2004 10:57:00 -0000
 
-On Thursday 03 June 2004 14:50, Tomas Ebenlendr wrote:
-> I think that loaders will have common code for both modes. And so
-> there can be wrapper (which will be in normal mode) to provide this
-> commands to normal mode. And the loaders themself need not to have
-> normal mode commands if the rescue commands (including their
-> descriptions) will be accessible from normal mode.
+>...
 
-That's right, as long as we can use the same loaders...
+> Indeed, there is an unofficial patch for initrd, which makes an initrd 
+> image dynamically by adding arbitrary kernel modules at run time. This 
+> makes me afraid that anything possible will happen.
 
-> Yes there are some restrictions, for example those commands will not
-> be such fancy as normal mode commands. But should be commands as
-> 'initrd' fancy?
+Wow, that is very nice feature :-).
 
-My experience tells me that users will want to have more than expected. 
-So I won't be surprised when users send feature requests that initrd 
-should do something incredible.
+>...
 
-Indeed, there is an unofficial patch for initrd, which makes an initrd 
-image dynamically by adding arbitrary kernel modules at run time. This 
-makes me afraid that anything possible will happen.
+> 1. Generate two versions for each loader from the same source code.
+> 
+> This case compiles the same source code twice to generate two different 
+> loaders for rescue mode and normal mode. Basically, the version for 
+> rescue mode would be a subset of the version for normal mode. This 
+> makes redundant binary code, but the maintainability is not very bad.
 
-The difficulty in this issue is that most loaders should be identical 
-between the two modes but probably not all loaders can be, due to the 
-size limitation. For example, Multiboot Specification has many optional 
-features now, such as VESA support. If this does not fit to rescue 
-mode, we need to use different loaders for Multiboot. I guess this 
-probablity is quite high.
+This looks like best solution for me, also the 'normal' mode loader may
+depend on 'rescue' mode loader and use some of its functions. This looks
+like most 'clean' way. If we want that users won't be confused by 2
+modules doing the same, we can add 'automatic module load support' which
+will load modules-normal_mode_extensions of loaded loaders to normal mode.
 
-So I'd like to propose some solutions for this:
+> 2. Share the same loaders if possible, and make different soure code if 
+> not possible.
+> 
+> If a loader can be shared between rescue mode and normal mode, we make 
+> it as a rescue mode loader and use it from normal mode as well. If this 
+> is not possible, we make a different loader specific for normal mode. 
+> My intuition is that this is quite unmaintainable, because things are 
+> not consistent.
 
-1. Generate two versions for each loader from the same source code.
+May be. I think that 'normal mode extensions' are somwhere in between
+1. and 2.
 
-This case compiles the same source code twice to generate two different 
-loaders for rescue mode and normal mode. Basically, the version for 
-rescue mode would be a subset of the version for normal mode. This 
-makes redundant binary code, but the maintainability is not very bad.
+> 3. Use only a chainloader in rescue mode. The others require normal 
+> mode.
+> 
+> This is what I thought at the beginning of this project. Because 
+> chainloader can be quite compact and so convenient if you have any 
+> other boot loader installed in your system, chainload might suffice for 
+> rescue purpose. In this case, we just forget sharing loaders. Only 
+> chainloader must be implemented for rescue mode and normal mode.
 
-2. Share the same loaders if possible, and make different soure code if 
-not possible.
+Hmm, I like to boot 'rescue' kernel with 'rescue' initrd and not using
+floppy or CD.
 
-If a loader can be shared between rescue mode and normal mode, we make 
-it as a rescue mode loader and use it from normal mode as well. If this 
-is not possible, we make a different loader specific for normal mode. 
-My intuition is that this is quite unmaintainable, because things are 
-not consistent.
 
-3. Use only a chainloader in rescue mode. The others require normal 
-mode.
+I include here the previously dicussed solution only for completness
+of the list of solutions how loaders can be implemented:
 
-This is what I thought at the beginning of this project. Because 
-chainloader can be quite compact and so convenient if you have any 
-other boot loader installed in your system, chainload might suffice for 
-rescue purpose. In this case, we just forget sharing loaders. Only 
-chainloader must be implemented for rescue mode and normal mode.
-
-Any idea?
-
-Okuji
+4. There is also the solution wich I dislike, that is normal mode
+extensions compiled in loaders. I designed interface wich implements
+client/server module cooperation when modules should be loaded
+independently. My opinion is that this interface does the same work,
+which can do module loader, when client module depends on server module,
+but more complicated way. (I don't understand binutils and module loader,
+so it is done by tables of functions and indirect calls :-(. )
+Also normal mode code is redundant in rescue mode, which should be as
+small as possible.
+-- 
+                                 Tomas 'ebi' Ebenlendr
+                                 http://get.to/ebik
+                                 PF 2004.43038501189
 
 
 
