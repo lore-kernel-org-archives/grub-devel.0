@@ -1,35 +1,38 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1BGH3g-0003Tp-3q
-	for mharc-grub-devel@gnu.org; Wed, 21 Apr 2004 08:42:32 -0400
+	id 1BGIci-0004T8-Sd
+	for mharc-grub-devel@gnu.org; Wed, 21 Apr 2004 10:22:48 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1BGGP3-0005rE-Vn
-	for grub-devel@gnu.org; Wed, 21 Apr 2004 08:00:33 -0400
+	id 1BGIcZ-0004R7-JX
+	for grub-devel@gnu.org; Wed, 21 Apr 2004 10:22:39 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1BGGA4-0003my-9B
-	for grub-devel@gnu.org; Wed, 21 Apr 2004 07:45:35 -0400
-Received: from [213.228.0.169] (helo=postfix3-2.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BGFh3-0008Qh-6W
-	for grub-devel@gnu.org; Wed, 21 Apr 2004 07:15:05 -0400
-Received: from openbrick.enbug.org (boitelle-1-82-66-127-114.fbx.proxad.net
-	[82.66.127.114])
-	by postfix3-2.free.fr (Postfix) with ESMTP id 92D2AC100
-	for <grub-devel@gnu.org>; Wed, 21 Apr 2004 13:15:04 +0200 (CEST)
-Received: from localhost (localhost [127.0.0.1])
-	by openbrick.enbug.org (Postfix) with ESMTP id DF8C5177500
-	for <grub-devel@gnu.org>; Wed, 21 Apr 2004 15:16:02 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 21 Apr 2004 13:18:22 +0200
-User-Agent: KMail/1.5.3
-References: <408417C4.4050907@nic.fi> <87smey39sg.fsf@marco.marco-g.com>
-In-Reply-To: <87smey39sg.fsf@marco.marco-g.com>
+	id 1BGIc0-0004H1-4K
+	for grub-devel@gnu.org; Wed, 21 Apr 2004 10:22:36 -0400
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BGISe-0002bR-Hk
+	for grub-devel@gnu.org; Wed, 21 Apr 2004 10:12:24 -0400
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 3182C70153
+	for <grub-devel@gnu.org>; Wed, 21 Apr 2004 17:11:38 +0300 (EEST)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 05897-02 for <grub-devel@gnu.org>;
+	Wed, 21 Apr 2004 17:11:37 +0300 (EEST)
+Received: from nic.fi (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 0D7057010C
+	for <grub-devel@gnu.org>; Wed, 21 Apr 2004 17:11:37 +0300 (EEST)
+Message-ID: <40868185.2060705@nic.fi>
+Date: Wed, 21 Apr 2004 17:13:25 +0300
+From: chaac <chaac@nic.fi>
+User-Agent: Mozilla Thunderbird 0.5 (Windows/20040419)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200404211318.22050.okuji@enbug.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <408417C4.4050907@nic.fi> <87smey39sg.fsf@marco.marco-g.com>
+	<200404211318.22050.okuji@enbug.org>
+In-Reply-To: <200404211318.22050.okuji@enbug.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+X-Virus-Scanned: at lut.fi
+Content-Transfer-Encoding: quoted-printable
 Subject: Re: Is TODO list up to date?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -43,19 +46,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Apr 2004 12:42:29 -0000
+X-List-Received-Date: Wed, 21 Apr 2004 14:22:46 -0000
 
-On Tuesday 20 April 2004 18:15, Marco Gerards wrote:
-> It is quite up to date.  Multiboot has been implemented for a big
-> part, but some things still need to be done for multiboot AFAIK.  All
-> other items on the TODO list are not worked on yet (well, I am
-> working a bit on normal mode, but feel free to work on that if you
-> want to). But if you think something else is missing you can work on
-> that too, after discussing that here.
+Yoshinori K. Okuji wrote:
 
-I've updated it a bit, so now it should be really up to date. :)
+> On Tuesday 20 April 2004 18:15, Marco Gerards wrote:
+>=20
+>>It is quite up to date.  Multiboot has been implemented for a big
+>>part, but some things still need to be done for multiboot AFAIK.  All
+>>other items on the TODO list are not worked on yet (well, I am
+>>working a bit on normal mode, but feel free to work on that if you
+>>want to). But if you think something else is missing you can work on
+>>that too, after discussing that here.
+>=20
+> I've updated it a bit, so now it should be really up to date. :)
 
-Okuji
+I could work with VGA & VESA support at first. I am having a bit more=20
+time in next month, but could look now a bit what to do then.
+
+That last TODO entry was interesting ;)... Those eye candies can be=20
+worked later on if really needed :)
+
+Is there any requirements that should be filled?
+
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
 
