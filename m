@@ -1,44 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CUi53-0002nb-Pu
-	for mharc-grub-devel@gnu.org; Thu, 18 Nov 2004 03:55:53 -0500
+	id 1CUiiU-0004xJ-Eo
+	for mharc-grub-devel@gnu.org; Thu, 18 Nov 2004 04:36:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CUi51-0002nV-Cn
-	for grub-devel@gnu.org; Thu, 18 Nov 2004 03:55:51 -0500
+	id 1CUiiP-0004vD-BG
+	for grub-devel@gnu.org; Thu, 18 Nov 2004 04:36:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CUi50-0002nJ-5K
-	for grub-devel@gnu.org; Thu, 18 Nov 2004 03:55:50 -0500
+	id 1CUiiM-0004u6-8r
+	for grub-devel@gnu.org; Thu, 18 Nov 2004 04:36:31 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CUi4z-0002nG-Vm
-	for grub-devel@gnu.org; Thu, 18 Nov 2004 03:55:50 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CUhw7-0007zo-D6
-	for grub-devel@gnu.org; Thu, 18 Nov 2004 03:46:39 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 98A72BBB8
-	for <grub-devel@gnu.org>; Thu, 18 Nov 2004 09:16:48 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 12449-03 for <grub-devel@gnu.org>;
-	Thu, 18 Nov 2004 09:16:47 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id EA7AABBA8
-	for <grub-devel@gnu.org>; Thu, 18 Nov 2004 09:16:46 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id ABFA6C046
-	for <grub-devel@gnu.org>; Thu, 18 Nov 2004 09:16:46 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CUiiL-0004u2-BO
+	for grub-devel@gnu.org; Thu, 18 Nov 2004 04:36:29 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CUiZT-0005K5-PB
+	for grub-devel@gnu.org; Thu, 18 Nov 2004 04:27:19 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id EC80BF8AC90A
+	for <grub-devel@gnu.org>; Thu, 18 Nov 2004 10:27:17 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Thu, 18 Nov 2004 10:28:49 +0100
+User-Agent: KMail/1.6.1
 References: <87actg8ehq.fsf@marco.marco-g.com>
-	<FDD576B7-3914-11D9-99D3-000A95A0560C@penguinppc.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 18 Nov 2004 08:16:54 +0000
-In-Reply-To: <FDD576B7-3914-11D9-99D3-000A95A0560C@penguinppc.org> (Hollis
-	Blanchard's message of "Wed, 17 Nov 2004 21:50:30 -0600")
-Message-ID: <87oehv4lmx.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+In-Reply-To: <87actg8ehq.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Content-Disposition: inline
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200411181028.50091.okuji@enbug.org>
 Subject: Re: Partition modules
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,32 +42,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Nov 2004 08:55:51 -0000
+X-List-Received-Date: Thu, 18 Nov 2004 09:36:35 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+On Wednesday 17 November 2004 20:25, Marco Gerards wrote:
+> Can someone please this patch on the PC for me to see if it works?  I
+> don't know when I can do that, I just tried if it compiles correctly
+> on the PC.
 
-> I do have an objection here: members like "bsd_type" don't belong in a
-> generic struct, but rather in grub_partition_bsd_type. I believe
-> grub_partition should be the abstraction, i.e. what defines a
-> partition in the general sense. start, len, and index are obviously
-> good; offset is compensating for a DOS issue, though at least it has
-> (irrelevant) meaning for an Apple map... but ext_offset and these dos_
-> and bsd_ things don't belong here IMHO.
+Don't expect me to test it... I might be able to have time in this 
+weekend, but no guarantee.
 
-Ok.
+> Index: include/grub/pc_partition.h
+> ===================================================================
+> RCS file: include/grub/pc_partition.h
+> diff -N include/grub/pc_partition.h
+> --- /dev/null	1 Jan 1970 00:00:00 -0000
+> +++ include/grub/pc_partition.h	17 Nov 2004 19:12:22 -0000
+> @@ -0,0 +1,190 @@
+[snip]
 
-> Also, there were a number of whitespace-only lines in your patch; a
-> simple regex should show you where.
+The macros defined in this header should use different names, because 
+GRUB_PARTITION_FOO is too generic. Maybe GRUB_PC_PARTITION_FOO?
 
-Ok.
-
-> I'm seeing a crash on both briQ and my G3, so I'm sprinkling printfs
-> now...
-
-Does the PC partition map work on the briQ now?
+The other parts look good for me.
 
 Thanks,
-Marco
-
+Okuji
 
 
