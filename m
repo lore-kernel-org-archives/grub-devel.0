@@ -1,38 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CqvlV-0008T0-GF
-	for mharc-grub-devel@gnu.org; Tue, 18 Jan 2005 10:59:34 -0500
+	id 1CqyZG-0005XO-D9
+	for mharc-grub-devel@gnu.org; Tue, 18 Jan 2005 13:59:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CqvlO-0008Qf-BX
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:59:27 -0500
+	id 1CqyZ4-0005TJ-D0
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 13:58:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CqvlH-0008NM-QU
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:59:20 -0500
+	id 1CqyYv-0005Mv-A3
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 13:58:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CqvlG-0008Hl-Fg
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:59:18 -0500
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CqvOg-0007gz-LY
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:35:59 -0500
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 83851F8D48A1
-	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 16:35:53 +0100 (CET)
-Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	18 Jan 05 15:35:53 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CqyYu-0005Lp-6X
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 13:58:44 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CqyKU-0004XB-7D
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 13:43:50 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 160468E70
+	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 19:37:14 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 13083-03 for <grub-devel@gnu.org>;
+	Tue, 18 Jan 2005 19:37:12 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id C49E98C3D
+	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 19:37:12 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 85001C046
+	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 19:37:12 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 18 Jan 2005 16:36:08 +0100
-User-Agent: KMail/1.7.1
-References: <1D080FCA-64FE-11D9-B21C-000A95A0560C@penguinppc.org>
-	<98B29D3E-6960-11D9-A482-000A95A0560C@penguinppc.org>
-In-Reply-To: <98B29D3E-6960-11D9-A482-000A95A0560C@penguinppc.org>
+References: <6E8C0543-6911-11D9-A482-000A95A0560C@penguinppc.org>
+	<200501181204.10144.okuji@enbug.org>
+	<1A9DE24E-695F-11D9-A482-000A95A0560C@penguinppc.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 18 Jan 2005 18:36:56 +0000
+In-Reply-To: <1A9DE24E-695F-11D9-A482-000A95A0560C@penguinppc.org> (Hollis
+	Blanchard's message of "Tue, 18 Jan 2005 08:41:57 -0600")
+Message-ID: <874qhek2if.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200501181636.09127.okuji@enbug.org>
-Subject: Re: device syntax again
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: internal device representation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,58 +53,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Jan 2005 15:59:29 -0000
+X-List-Received-Date: Tue, 18 Jan 2005 18:58:57 -0000
 
-On Tuesday 18 January 2005 15:52, Hollis Blanchard wrote:
-> For now let's not talk about where aliases are created. What about my
-> original question: grub has just booted, and when it asks what device
-> it was booted from (the /chosen/bootpath property) it gets this:
-> 	/pci@1f,0/pci@1,1/ide@3/disk@0,0
-> (that is the real "disk" device on Vincent's UltraSparc). The next
-> thing we want to do is load a config file from the same device. What
-> value should we put into "prefix"?
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-This has already been discussed. Marco suggested to have a "boot drive" 
-for this.
+> In the netboot case, we can boot like this:
+> 	boot net:192.168.0.1,grubof,192.168.0.2
 
-> Is the only reason you're suggesting this "alias" scheme is to keep
-> the PC-style device syntax?
+What does this mean?  The first IP address is the server, the second
+is our own?
 
-Don't call it "PC-style". This is not accurate. It is GRUB-style as _we_ 
-define the syntax.
+> Inside grub, /chosen/bootpath looks like this:
+> 	/pci@1f,0/pci@1,1/network@1,1
+>
+> [So let's pretend we don't have any problem with commas or syntax (as
+> that is the subject of the other mail), and we set the "prefix"
+> variable to be "net" or "(nd0)" or whatever you like.]
+>
+> Now we want to retrieve grub.conf. However, we can't just stick
+> "grub.conf" on the end of that string and expect it to work:
+> "(nd0)/grub.conf" would become "net:,grub.conf" to the OF driver, and
+> now we have lost the server and client IP addresses.
 
-> 1) complexity and bugs in code to translate between the two,
+For GRUB Legacy there is the ifconfig command to configure the device.
 
-Why? You can simply register a new device with a device path. What is 
-complex?
+> This suggests that we need to preserve a separated device specifier,
+> rather than flattening it into a string. The specifier must keep the
+> device path and device arguments separated, for later recombination
+> with the new filename.
+>
+> struct device {
+> 	char *device_path = "net"
+> 	char *args = ["192.168.0.1", NULL, "192.168.0.2"]
+> }
 
-> 2) frustrating UI requirements ("no no, you have to run 'alias'
-> first"), and
+How about the data member of grub_dev?
 
-GRUB can automatically create aliases.
+> ... and the grub Open Firmware driver knows to insert "filename" into
+> args[1].
 
-> 3) require users to learn yet another syntax.
+It would be nice if it can be kept hidden from the user that OF is
+used and make it work like GRUB Legacy did or so.
 
-We have already discussed this, and I got no objection to my opinion at 
-that time. I'm surprised that you refrain this.
+Thanks,
+Marco
 
-Don't assume that ordinary users know Open Firmware or EFI. Basically, 
-they don't know anything quite technical. So GRUB should provide an 
-unique syntax rule so that users do not have to learn new things when 
-they get new architectures.
-
-And, have you ever asked any ordinary person to 
-type /pci@1f,0/pci@1,1/ide@3/disk@0,0 rather than hd0? I'm sure that 
-she will be scared. In addition, this would make remote assistance very 
-hard. It should be easy to imagine how difficult it is to pronounce the 
-long and mysterios string by phone.
-
-As far as I know, most people use /dev/hda instead 
-of /dev/ide/host0/bus0/target0/lun0/disc on Linux, whenever possible. 
-This is simply because shorter is easier. Ordinary people think "the 
-first IDE disk" instead of "the hard disk attached to the master of the 
-first IDE bus of the main controller". Don't you agree?
-
-Okuji
 
 
