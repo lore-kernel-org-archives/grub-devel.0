@@ -1,34 +1,40 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.34)
-	id 1BRlVP-0008QT-GF
-	for mharc-grub-devel@gnu.org; Sun, 23 May 2004 01:26:39 -0400
+	id 1BRn0y-0002ts-O4
+	for mharc-grub-devel@gnu.org; Sun, 23 May 2004 03:03:20 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.34)
-	id 1BRlVI-0008P4-Oj
-	for grub-devel@gnu.org; Sun, 23 May 2004 01:26:32 -0400
+	id 1BRkGp-0003VW-WD
+	for grub-devel@gnu.org; Sun, 23 May 2004 00:07:32 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.34)
-	id 1BRlUg-0008Ez-UB
-	for grub-devel@gnu.org; Sun, 23 May 2004 01:26:28 -0400
-Received: from [212.250.162.6] (helo=dircache04-winn.maildmz.private.ntl.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BRlUg-0008DW-2P
-	for grub-devel@gnu.org; Sun, 23 May 2004 01:25:54 -0400
+	id 1BRj4D-0005TM-Im
+	for grub-devel@gnu.org; Sat, 22 May 2004 22:50:58 -0400
+Received: from [199.232.41.8] (helo=mx20.gnu.org)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.34) id 1BRhMT-0004Yu-5R
+	for grub-devel@gnu.org; Sat, 22 May 2004 21:01:09 -0400
+Received: from [212.250.162.6] (helo=fep04-winn.maildmz.private.ntl.com)
+	by mx20.gnu.org with esmtp (Exim 4.34) id 1BRVxN-0006qm-VH
+	for grub-devel@gnu.org; Sat, 22 May 2004 08:50:34 -0400
 Received: from bfg.reinhouse.freeserve.co.uk ([217.137.179.35])
-	by fep05-winn.maildmz.private.ntl.com with SMTP id
-	<20040522124745.SIPR13540.fep05-winn.maildmz.private.ntl.com@bfg.reinhouse.freeserve.co.uk>
+	by fep04-winn.maildmz.private.ntl.com with SMTP id
+	<20040522124745.EYMK7088.fep04-winn.maildmz.private.ntl.com@bfg.reinhouse.freeserve.co.uk>
 	for <grub-devel@gnu.org>; Sat, 22 May 2004 13:47:45 +0100
 Received: from tim by bfg.reinhouse.freeserve.co.uk with local (Exim 4.32)
-	id 1BRVtx-0000hP-Sz
+	id 1BRVty-0000hT-6J
 	for grub-devel@gnu.org; Sat, 22 May 2004 13:46:58 +0100
 From: Timothy Baldwin <timothy.baldwin1@tesco.net>
-To: grub-devel@gnu.org
-Date: Sat, 22 May 2004 13:44:47 +0100
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sat, 22 May 2004 13:45:06 +0100
 User-Agent: KMail/1.6.2
+References: <87zna0mxir.fsf@marco.marco-g.com>
+In-Reply-To: <87zna0mxir.fsf@marco.marco-g.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; protocol="application/pgp-signature";
-	micalg=pgp-sha1; boundary="Boundary-02=_At0rA9tUXEuVn+0";
-	charset="us-ascii"
+	micalg=pgp-sha1; boundary="Boundary-02=_Tt0rAgtxt1/XPoa";
+	charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-Message-Id: <200405221344.48097.timothy.baldwin1@tesco.net>
+Message-Id: <200405221345.07359.timothy.baldwin1@tesco.net>
 Sender: Timothy Baldwin <tim@reinhouse.freeserve.co.uk>
-Subject: Fix for rescue mode crashes
+Subject: Re: PPC Port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -41,36 +47,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 May 2004 05:26:36 -0000
+X-List-Received-Date: Sun, 23 May 2004 07:03:18 -0000
 
 
---Boundary-02=_At0rA9tUXEuVn+0
+--Boundary-02=_Tt0rAgtxt1/XPoa
 Content-Type: text/plain;
-  charset="us-ascii"
+  charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
+On Sunday 28 March 2004 23:12, Marco Gerards wrote:
+> Hi,
+>
+> Some minutes ago I've committed the PPC port of GRUB 2.  It is not
+> completely done yet, this mail is to describe some bugs and short
+> comings of it.
+>
 
-Rescue mode crashes when a null string is entered (only sometimes on bochs)=
-=2E=20
-Here is a patch to fix it:
+What configuration of gcc and binutils do I need to compile it?=20
 
-Index: kern/rescue.c
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-RCS file: /cvsroot/grub/grub2/kern/rescue.c,v
-retrieving revision 1.8
-diff -u -r1.8 rescue.c
-=2D-- kern/rescue.c       4 Apr 2004 13:46:02 -0000       1.8
-+++ kern/rescue.c       21 May 2004 09:28:32 -0000
-@@ -676,12 +676,12 @@
-       /* Get a command line.  */
-       grub_rescue_get_command_line ("grub rescue> ");
+> - Johan's ieee1275 functions.
 
-=2D      if (grub_split_cmdline (line, getline, &n, &args))
-+      if (grub_split_cmdline (line, getline, &n, &args) || n < 0)
-        continue;
+Why is all the ieee1272 code under "powerpc" directories? ieee1272 is not P=
+PC=20
+specific.
 
 
 =2D-=20
@@ -82,20 +82,18 @@ No to software patents!    No to DRM/EUCD - hands off our computers!
 
 
 
-
-
---Boundary-02=_At0rA9tUXEuVn+0
+--Boundary-02=_Tt0rAgtxt1/XPoa
 Content-Type: application/pgp-signature
 Content-Description: signature
 
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.2.4 (GNU/Linux)
 
-iD8DBQBAr0tAjXSPyZ9/z+QRArC7AJwL1bhMBrAPelAT33fcq2pRzIuV3QCgyprP
-kq6eYq3hw4BhblRa5l4KyGo=
-=Qho9
+iD8DBQBAr0tTjXSPyZ9/z+QRAiPrAKCshQv+SUHC2QQ2iz6HuBKlE245cQCfWv6m
+g8Dm+I9CAJCCHkFZs/8XFcY=
+=hEAZ
 -----END PGP SIGNATURE-----
 
---Boundary-02=_At0rA9tUXEuVn+0--
+--Boundary-02=_Tt0rAgtxt1/XPoa--
 
 
