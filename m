@@ -1,45 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CegUX-0002Yv-1i
-	for mharc-grub-devel@gnu.org; Wed, 15 Dec 2004 16:15:25 -0500
+	id 1Cg2lZ-0003gq-69
+	for mharc-grub-devel@gnu.org; Sun, 19 Dec 2004 10:14:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CegUQ-0002R7-Fv
-	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:15:18 -0500
+	id 1Cg2lX-0003fH-0Y
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:14:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CegUO-0002OT-OO
-	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:15:17 -0500
+	id 1Cg2lU-0003dx-0e
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:14:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CegUO-0002O5-6Y
-	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:15:16 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CegGT-0008L4-Kq
-	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:00:53 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 009FFA010
-	for <grub-devel@gnu.org>; Wed, 15 Dec 2004 21:57:22 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 14376-09 for <grub-devel@gnu.org>;
-	Wed, 15 Dec 2004 21:57:20 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 6BA639FD4
-	for <grub-devel@gnu.org>; Wed, 15 Dec 2004 21:57:20 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 33BF2C05D
-	for <grub-devel@gnu.org>; Wed, 15 Dec 2004 21:57:20 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Cg2lT-0003du-Sz
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:14:31 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cg2YD-0002XS-J3
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:00:49 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 71423F6A0243
+	for <grub-devel@gnu.org>; Sun, 19 Dec 2004 16:00:47 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	19 Dec 04 15:00:47 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <41C09555.80701@cisco.com> <87mzwf9uq0.fsf@marco.marco-g.com>
-	<41C0A3D4.6090008@cisco.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 15 Dec 2004 20:56:25 +0000
-In-Reply-To: <41C0A3D4.6090008@cisco.com> (Joseph Swaminathan's message of
-	"Wed, 15 Dec 2004 12:51:32 -0800")
-Message-ID: <87fz279t6u.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+Date: Sun, 19 Dec 2004 16:00:47 +0100
+User-Agent: KMail/1.7.1
+References: <87k6rk4qnp.fsf@marco.marco-g.com>
+In-Reply-To: <87k6rk4qnp.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: Newbie Questions
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200412191600.47888.okuji@enbug.org>
+Subject: Re: PPC relocator
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,29 +44,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Dec 2004 21:15:20 -0000
+X-List-Received-Date: Sun, 19 Dec 2004 15:14:35 -0000
 
-Joseph Swaminathan <jswamina@cisco.com> writes:
+On Tuesday 14 December 2004 20:37, Marco Gerards wrote:
+> Here is the relocator for the PPC including a few changes to the
+> build script so modules can be used.  This will not give module
+> support, some other things still need to be done before that is
+> possible.  this is just the first step towards that.
 
-Hi Joseph,
+Good.
 
->      Thanks very much for the reply. By FC HBA I
-> meant Fiber Chanel Host Bus Adapter. Since you
-> mentioned no networking support, I assume FC HBA
-> is also ruled out.
+> The relocation code for REL24 was "stolen" from glibc with a minor
+> modification to make it work for us.  I think that won't be a problem
+> because glibc is copyrighted by the FSF and it's just 5 lines. 
+> Okuji, am I right about this?
 
-Right.
+No problem.
 
-If it is important for you, you could add support to GRUB Legacy.  It
-has networking support.  The disadvantage of doing that is that new
-features are not accepted for GRUB Legacy.  Another disadvantage is
-that it will become obsolete someday.
-
-If you are interested in working on networking support for GRUB 2,
-that would be great...
-
---
-Marco
-
+Okuji
 
 
