@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BaYxK-0002Wh-II
-	for mharc-grub-devel@gnu.org; Wed, 16 Jun 2004 07:51:50 -0400
+	id 1BaZYF-0005Yb-IF
+	for mharc-grub-devel@gnu.org; Wed, 16 Jun 2004 08:29:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BaYxJ-0002WP-UU
-	for grub-devel@gnu.org; Wed, 16 Jun 2004 07:51:49 -0400
+	id 1BaZYD-0005Xw-NM
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:29:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BaYxI-0002Vo-J1
-	for grub-devel@gnu.org; Wed, 16 Jun 2004 07:51:49 -0400
+	id 1BaZYA-0005WR-Qd
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:29:57 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BaYxI-0002Vl-ES
-	for grub-devel@gnu.org; Wed, 16 Jun 2004 07:51:48 -0400
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BaYw9-0001kb-98
-	for grub-devel@gnu.org; Wed, 16 Jun 2004 07:50:37 -0400
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id B80DA4305; Wed, 16 Jun 2004 13:50:34 +0200 (CEST)
-Date: Wed, 16 Jun 2004 13:50:34 +0200
-To: grub-devel@gnu.org
-Message-ID: <20040616115034.GA20649@artax.karlin.mff.cuni.cz>
-Mail-Followup-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BaZYA-0005Vd-NN
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:29:54 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BaZWW-0003H1-VY
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:28:13 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 7F34897B8
+	for <grub-devel@gnu.org>; Wed, 16 Jun 2004 13:37:46 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 05571-04 for <grub-devel@gnu.org>;
+	Wed, 16 Jun 2004 13:37:44 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id AF91B97AC
+	for <grub-devel@gnu.org>; Wed, 16 Jun 2004 13:32:51 +0200 (CEST)
+Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 33503C051
+	for <grub-devel@gnu.org>; Wed, 16 Jun 2004 12:32:50 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20040615113103.GA4639@artax.karlin.mff.cuni.cz>
-	<20040615113923.GA5398@artax.karlin.mff.cuni.cz>
-	<20040615134517.GA19541@artax.karlin.mff.cuni.cz>
-	<87r7sgvrd1.fsf@marco.marco-g.com>
-	<20040615162213.GA1760@artax.karlin.mff.cuni.cz>
-	<87pt80hc8x.fsf@marco.marco-g.com>
-	<20040615191931.GA18736@artax.karlin.mff.cuni.cz>
-	<873c4wh6um.fsf@marco.marco-g.com>
-	<20040616084333.GA17615@artax.karlin.mff.cuni.cz>
-	<87pt7zag0e.fsf@marco.marco-g.com>
-Mime-Version: 1.0
+	<20040615180341.GA11591@artax.karlin.mff.cuni.cz>
+	<87brjkh82n.fsf@marco.marco-g.com>
+	<200406161117.28658.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Wed, 16 Jun 2004 13:32:51 +0200
+In-Reply-To: <200406161117.28658.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Wed, 16 Jun 2004 11:17:28 +0200")
+Message-ID: <87u0xbagbg.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87pt7zag0e.fsf@marco.marco-g.com>
-User-Agent: Mutt/1.5.6i
-From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: normal/cmdline bug & patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -48,32 +54,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Jun 2004 11:51:50 -0000
+X-List-Received-Date: Wed, 16 Jun 2004 12:29:58 -0000
 
-> ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr) writes:
-> 
-> 
-> > I also sugested that if we want users not confused by 2 versions of
-> > modules ve may add automatic loading of 'normal mode module variants' of
-> > each 'rescue mode module variant'. (e.g. _chain.mod is loaded, we load
-> > normal.mod and it automatically loads chain.mod, we then use insmod
-> > _linux.mod and normal.mod will also load linux.mod).
-> 
-> Will this work in a hard-coded way or a flexible way, comparable to
-> module loading (and dependencies) on linux?
-> 
-> I should catch up with my email and read the discussion...
-> 
-> --
-> Marco
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-This was not discussed. I prefer here (in this case) hardcoding. At
-normal mode entrance (rescue cmd normal) and normal mode insmod 
-will be checked if module is named in special way.
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.45785221868
+> On Tuesday 15 June 2004 22:36, Marco Gerards wrote:
+>> Okuji, is it ok for you to apply this patch (and the other bugfixes
+>> Tomas sent in)?
+>
+> Bugfixes are very welcome. :)
+
+Ok, I wanted to make sure if there were issues with copyright
+assignments.  I will apply the patches ASAP.
+
+> As for the direct access patch, I'd like to think about it more.
+
+Direct access patch?
+
+Thanks,
+Marco
 
 
 
