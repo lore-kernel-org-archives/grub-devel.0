@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CAE3w-0002S8-2q
-	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2004 16:50:04 -0400
+	id 1CAEOM-0007Zv-Ps
+	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2004 17:11:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CAE3t-0002RX-RJ
-	for grub-devel@gnu.org; Wed, 22 Sep 2004 16:50:01 -0400
+	id 1CAEOK-0007Yg-Rg
+	for grub-devel@gnu.org; Wed, 22 Sep 2004 17:11:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CAE3s-0002RH-Gf
-	for grub-devel@gnu.org; Wed, 22 Sep 2004 16:50:01 -0400
+	id 1CAEOK-0007YU-74
+	for grub-devel@gnu.org; Wed, 22 Sep 2004 17:11:08 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CAE3s-0002RE-DR
-	for grub-devel@gnu.org; Wed, 22 Sep 2004 16:50:00 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CAEOK-0007YR-4H
+	for grub-devel@gnu.org; Wed, 22 Sep 2004 17:11:08 -0400
 Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CADxj-0007wH-Tk
-	for grub-devel@gnu.org; Wed, 22 Sep 2004 16:43:40 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CAEIF-0003Zv-Ku
+	for grub-devel@gnu.org; Wed, 22 Sep 2004 17:04:52 -0400
 Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id 6D59A4C5D; Wed, 22 Sep 2004 22:43:35 +0200 (CEST)
-Date: Wed, 22 Sep 2004 22:43:35 +0200
+	id 9CD42406C; Wed, 22 Sep 2004 23:04:50 +0200 (CEST)
+Date: Wed, 22 Sep 2004 23:04:50 +0200
 From: Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz>
 To: grub-devel@gnu.org
-Message-ID: <20040922204335.GA13571@artax.karlin.mff.cuni.cz>
+Message-ID: <20040922210450.GA14377@artax.karlin.mff.cuni.cz>
 Mail-Followup-To: grub-devel@gnu.org
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/1.5.6i
-Subject: hostfs patch
+Subject: automagic module loading - normal commands
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -37,572 +37,393 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Sep 2004 20:50:02 -0000
+X-List-Received-Date: Wed, 22 Sep 2004 21:11:09 -0000
 
-So here is the promised hosfs patch. If no comments will occur, I
-commit it cca next friday.
-I rewrote hostdisk to fakedisk, so any such special filesystem can
-register a fakedisk with some name. Now it still resides in util/
-directory. If you know better place, please tell me.
-If you will see any formating (indenting) error, please tell me too.
+I want to do better my autocmd patch. Now it reads file autocmd.lst in
+root directory. (this can be changed via variable 'autocmd'). I have
+following questions:
+    - Do we want to have special file like autocmd.lst? Or
+      to 'probe' all modules: read a module, and read from some special
+      elf section supported commands? Or both? (Or other way to decide
+      which module to load?)
+    - Do we want to have automatic module loading hardcoded? Or should
+      there be a generic interface, so some other module will drive
+      automatic module loading?
+    - If there will be autocmd.lst:
+	- is autocmd.lst good name?
+	- Shoud it be generated from *.rmk files?
+	  Or from *.c (by preprocessing and greping, such as symbols
+	  are from *.h)
+	  Or else way?
 
-Here is the patch:
+I can implement any solution. Just feel free and say your opinion about
+this. (And other things that you like/dislike on the patch.)
 
-Changelog:
-2004-08-08  Tomas Ebenlendr  <ebik@ucw.cz>
+Here is current version: (warning patch may be not aplicable, see date of
+files, to know version of grub).
 
-	Added support for accessing files via host filesystem to
-	grub-emu.
-
-	* conf/i386-pc.rmk (grub_emu_SOURCES): Added util/hostdisk.c
-	and fs/hostfs.c
-	* conf/powerpc-iee1275.rmk (grub_emu_SOURCES): The same.
-	* fs/hostfs.c: New file. Connects grub fs interface and libc file
-	interface.
-	* include/grub/fs.h (grub_hostfs_init, grub_hostfs_fini): New
-	prototypes.
-	* include/grub/fakedisk.h: New file.
-	* util/fakedisk.c: New file, implements fake disks.
-	* util/grub-emu.c (main): Added inicialzation and destruction
-	of hostfs and fakedisk.
-
-	* kern/dl.c: Fixed bug. Nil pointer was derefered.
-
-
-
-diff -rupN -x CVS -x '*.mk' grub2_savannah/conf/i386-pc.rmk grub2_wodiff/conf/i386-pc.rmk
---- grub2_savannah/conf/i386-pc.rmk	2004-09-20 09:23:23.000000000 +0200
-+++ grub2_wodiff/conf/i386-pc.rmk	2004-09-21 19:44:43.000000000 +0200
-@@ -69,7 +69,8 @@ grub_emu_SOURCES = kern/main.c kern/devi
-         kern/misc.c kern/loader.c kern/rescue.c kern/term.c		\
- 	disk/i386/pc/partition.c kern/env.c commands/ls.c		\
- 	commands/terminal.c commands/boot.c commands/cmp.c commands/cat.c		\
--	util/i386/pc/biosdisk.c fs/fat.c fs/ext2.c fs/ufs.c fs/minix.c fs/hfs.c fs/jfs.c\
-+	util/i386/pc/biosdisk.c util/fakedisk.c	fs/fat.c fs/ext2.c	\
-+	fs/ufs.c fs/minix.c fs/hfs.c fs/jfs.c util/hostfs.c		\
- 	normal/cmdline.c normal/command.c normal/main.c normal/menu.c normal/arg.c	\
- 	util/console.c util/grub-emu.c util/misc.c util/i386/pc/getroot.c
- grub_emu_LDFLAGS = -lncurses
-diff -rupN -x CVS -x '*.mk' grub2_savannah/conf/powerpc-ieee1275.rmk grub2_wodiff/conf/powerpc-ieee1275.rmk
---- grub2_savannah/conf/powerpc-ieee1275.rmk	2004-09-20 09:23:23.000000000 +0200
-+++ grub2_wodiff/conf/powerpc-ieee1275.rmk	2004-09-21 19:47:16.000000000 +0200
-@@ -25,8 +25,9 @@ grub_emu_SOURCES = kern/main.c kern/devi
- 	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c		\
-         kern/misc.c kern/loader.c kern/rescue.c kern/term.c		\
- 	disk/powerpc/ieee1275/partition.c fs/fshelp.c			\
--	util/i386/pc/biosdisk.c fs/fat.c fs/ext2.c fs/ufs.c fs/minix.c fs/hfs.c	\
--	fs/jfs.c normal/cmdline.c normal/command.c normal/main.c normal/menu.c	\
-+	util/i386/pc/biosdisk.c util/fakedisk.c	fs/fat.c fs/ext2.c	\
-+	fs/ufs.c fs/minix.c fs/hfs.c fs/jfs.c util/hostfs.c		\
-+	normal/cmdline.c normal/command.c normal/main.c normal/menu.c	\
- 	normal/arg.c	\
- 	util/console.c util/grub-emu.c util/misc.c util/i386/pc/getroot.c \
- 	kern/env.c commands/ls.c		\
-diff -rupN -x CVS -x '*.mk' grub2_savannah/include/grub/disk.h grub2_wodiff/include/grub/disk.h
---- grub2_savannah/include/grub/disk.h	2004-08-24 23:38:50.000000000 +0200
-+++ grub2_wodiff/include/grub/disk.h	2004-08-24 23:51:29.000000000 +0200
-@@ -30,6 +30,7 @@
- enum grub_disk_dev_id
-   {
-     GRUB_DISK_DEVICE_BIOSDISK_ID,
-+    GRUB_DISK_DEVICE_FAKEDISK_ID,
-     GRUB_DISK_DEVICE_OFDISK_ID,
-   };
- 
-diff -rupN -x CVS -x '*.mk' grub2_savannah/include/grub/fakedisk.h grub2_wodiff/include/grub/fakedisk.h
---- grub2_savannah/include/grub/fakedisk.h	1970-01-01 01:00:00.000000000 +0100
-+++ grub2_wodiff/include/grub/fakedisk.h	2004-09-22 09:57:58.000000000 +0200
-@@ -0,0 +1,35 @@
-+/* fakedisk.h - fake disk device */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2004  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation; either version 2 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB; if not, write to the Free Software
-+ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-+ */
-+
-+#ifndef GRUB_FAKEDISK_HEADER
-+#define GRUB_FAKEDISK_HEADER	1
-+
-+/* Initialization and destruction.  */
-+void grub_util_fakedisk_init (void);
-+void grub_util_fakedisk_fini (void);
-+/* Add one fakedisk device.  */
-+grub_err_t grub_fakedisk_register (const char * name);
-+/* Remove one fakedisk device.  */
-+void grub_fakedisk_unregister (const char * name);
-+
-+#include <grub/disk.h>
-+#define GRUB_IS_FAKEDISK(disk) ((disk)->dev->id == GRUB_DISK_DEVICE_FAKEDISK_ID)
-+
-+#endif /* ! GRUB_FAKEDISK_HEADER */
-diff -rupN -x CVS -x '*.mk' grub2_savannah/include/grub/fs.h grub2_wodiff/include/grub/fs.h
---- grub2_savannah/include/grub/fs.h	2004-09-20 09:23:31.000000000 +0200
-+++ grub2_wodiff/include/grub/fs.h	2004-09-21 19:40:25.000000000 +0200
-@@ -74,6 +74,8 @@ void grub_ufs_init (void);
- void grub_ufs_fini (void);
- void grub_minix_init (void);
- void grub_minix_fini (void);
-+void grub_hostfs_init (void);
-+void grub_hostfs_fini (void);
- void grub_hfs_init (void);
- void grub_hfs_fini (void);
- void grub_jfs_init (void);
-diff -rupN -x CVS -x '*.mk' grub2_savannah/kern/dl.c grub2_wodiff/kern/dl.c
---- grub2_savannah/kern/dl.c	2004-08-12 23:39:00.000000000 +0200
-+++ grub2_wodiff/kern/dl.c	2004-08-12 23:48:50.000000000 +0200
-@@ -548,7 +548,8 @@ grub_dl_load_file (const char *filename)
-     goto failed;
- 
-   mod = grub_dl_load_core (core, size);
--  mod->ref_count = 0;
-+  if (mod)
-+    mod->ref_count = 0;
- 
-  failed:
-   grub_file_close (file);
-diff -rupN -x CVS -x '*.mk' grub2_savannah/util/fakedisk.c grub2_wodiff/util/fakedisk.c
---- grub2_savannah/util/fakedisk.c	1970-01-01 01:00:00.000000000 +0100
-+++ grub2_wodiff/util/fakedisk.c	2004-08-25 00:58:29.000000000 +0200
-@@ -0,0 +1,154 @@
-+/* fakedisk.c - fake disk device */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2004  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation; either version 2 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB; if not, write to the Free Software
-+ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-+ */
-+
-+#include <grub/disk.h>
-+#include <grub/types.h>
-+#include <grub/err.h>
-+#include <grub/util/misc.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+
-+#include <grub/fakedisk.h>
-+
-+/* List of devices.  */
-+typedef struct grub_fakedisk_entry *grub_fakedisk_entry_t;
-+struct grub_fakedisk_entry {
-+  char *name;
-+  grub_fakedisk_entry_t next;
-+};
-+static grub_fakedisk_entry_t fakedisks = 0;
-+
-+static int
-+grub_util_fakedisk_iterate (int (*hook) (const char *name))
-+{
-+  grub_fakedisk_entry_t d = fakedisks;
-+  while (d)
-+    {
-+      if (hook (d->name))
-+	return 1;
-+      d = d->next;
-+    }
-+  return 0;
-+}
-+
-+static grub_err_t
-+grub_util_fakedisk_open (const char *name, grub_disk_t disk)
-+{
-+  grub_fakedisk_entry_t d=fakedisks;
-+  while (d && (grub_strcmp (name,d->name) != 0))
-+    d = d->next;
-+  if (!d)
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "unknown disk %s", name);
-+  disk->has_partitions = 0;
-+  /* Id is irrelevant.  */
-+  disk->id = -1;
-+  /* This shoud be much greater than zero. Some fs claims that disk is
-+   * totaly bad while fs-probe if total_sectors to low.  */
-+  disk->total_sectors = 1234;
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_util_fakedisk_read (grub_disk_t disk __attribute__ ((unused)),
-+			 unsigned long sector __attribute__ ((unused)),
-+			 unsigned long size __attribute__ ((unused)),
-+			 char *buf __attribute__ ((unused)))
-+{
-+  /* BAD_FS is here for filesystem probe to work.  */
-+  grub_error (GRUB_ERR_BAD_FS, "cannot read from fakedisk %s", disk->name);
-+  return grub_errno;
-+}
-+
-+
-+static grub_err_t
-+grub_util_fakedisk_write (grub_disk_t disk __attribute__ ((unused)),
-+			  unsigned long sector __attribute__ ((unused)),
-+			  unsigned long size __attribute__ ((unused)),
-+			  const char *buf __attribute__ ((unused)))
-+{
-+  grub_error (GRUB_ERR_BAD_FS, "cannot write to fakedisk %s", disk->name);
-+  return grub_errno;
-+}
-+
-+
-+static struct grub_disk_dev grub_util_fakedisk_dev =
-+  {
-+    .name = "fakedisk",
-+    .id = GRUB_DISK_DEVICE_FAKEDISK_ID,
-+    .iterate = grub_util_fakedisk_iterate,
-+    .open = grub_util_fakedisk_open,
-+    .close = 0,
-+    .read = grub_util_fakedisk_read,
-+    .write = grub_util_fakedisk_write,
-+    .next = 0
-+  };
-+
-+grub_err_t
-+grub_fakedisk_register (const char * name)
-+{
-+  grub_fakedisk_entry_t d = 0;
-+
-+  if (! name || ! name[0])
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid fakedisk registration.");
-+
-+  d = grub_malloc (sizeof (struct grub_fakedisk_entry));
-+  if (! d)
-+    goto nomem;
-+  d->name = grub_strdup (name);
-+  if (! (d->name))
-+    goto nomem;
-+
-+  d->next = fakedisks;
-+  fakedisks = d;
-+
-+  return 0;
-+
-+nomem:
-+  grub_free (d);
-+  return grub_error (GRUB_ERR_OUT_OF_MEMORY, "Not enough memory.");
-+}
-+
-+void
-+grub_fakedisk_unregister (const char * name)
-+{
-+  grub_fakedisk_entry_t d = fakedisks, *p = &fakedisks;
-+
-+  while (d && (grub_strcmp (name, d->name) != 0))
-+    d = *(p = &(d->next));
-+  if (d)
-+    {
-+      *p = d->next;
-+      grub_free (d->name);
-+      grub_free (d);
-+    }
-+}
-+
-+void
-+grub_util_fakedisk_init (void)
-+{
-+  grub_disk_dev_register (&grub_util_fakedisk_dev);
-+}
-+
-+void
-+grub_util_fakedisk_fini (void)
-+{
-+  grub_disk_dev_unregister (&grub_util_fakedisk_dev);
-+}
-+
-diff -rupN -x CVS -x '*.mk' grub2_savannah/util/grub-emu.c grub2_wodiff/util/grub-emu.c
---- grub2_savannah/util/grub-emu.c	2004-09-20 09:23:33.000000000 +0200
-+++ grub2_wodiff/util/grub-emu.c	2004-09-21 19:40:28.000000000 +0200
+diff -rupN -x CVS grub2_x/autocmd.lst grub2_debug/autocmd.lst
+--- grub2_x/autocmd.lst	1970-01-01 01:00:00.000000000 +0100
++++ grub2_debug/autocmd.lst	2004-06-29 01:52:26.000000000 +0200
+@@ -0,0 +1,2 @@
++boot boot
++chainloader chain
+diff -rupN -x CVS grub2_x/include/grub/normal.h grub2_debug/include/grub/normal.h
+--- grub2_x/include/grub/normal.h	2004-06-05 00:20:17.000000000 +0200
++++ grub2_debug/include/grub/normal.h	2004-06-29 03:07:59.000000000 +0200
+@@ -1,7 +1,7 @@
+ /* normal.h - prototypes for the normal mode */
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2002,2003  Free Software Foundation, Inc.
++ *  Copyright (C) 2002,2003,2004  Free Software Foundation, Inc.
+  *
+  *  This program is free software; you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -136,6 +136,7 @@ grub_err_t grub_set_history (int newsize
+ int grub_iterate_commands (int (*iterate) (grub_command_t));
+ int grub_command_execute (char *cmdline);
+ void grub_command_init (void);
++void grub_command_done (void);
+ void grub_normal_init_page (void);
+ int grub_arg_parse (grub_command_t parser, int argc, char **argv,
+ 		    struct grub_arg_list *usr, char ***args, int *argnum);
+diff -rupN -x CVS grub2_x/normal/command.c grub2_debug/normal/command.c
+--- grub2_x/normal/command.c	2004-06-05 00:20:18.000000000 +0200
++++ grub2_debug/normal/command.c	2004-07-01 16:44:07.000000000 +0200
 @@ -1,6 +1,6 @@
  /*
   *  GRUB  --  GRand Unified Bootloader
 - *  Copyright (C) 2003  Free Software Foundation, Inc.
 + *  Copyright (C) 2003,2004  Free Software Foundation, Inc.
   *
-  *  GRUB is free software; you can redistribute it and/or modify
+  *  This program is free software; you can redistribute it and/or modify
   *  it under the terms of the GNU General Public License as published by
-@@ -35,6 +35,8 @@
- #include <grub/util/getroot.h>
+@@ -24,9 +24,21 @@
+ #include <grub/term.h>
  #include <grub/env.h>
- 
-+#include <grub/fakedisk.h>
-+
- #ifdef __NetBSD__
- /* NetBSD uses /boot for its boot block.  */
- # define DEFAULT_DIRECTORY	"/grub"
-@@ -154,7 +156,9 @@ main (int argc, char *argv[])
-   
-   /* XXX: This is a bit unportable.  */
-   grub_util_biosdisk_init (args.dev_map);
-+  grub_util_fakedisk_init ();
- 
-+  grub_hostfs_init ();
-   /* Initialize the default modules.  */
-   grub_fat_init ();
-   grub_ext2_init ();
-@@ -174,6 +178,7 @@ main (int argc, char *argv[])
-   /* Start GRUB!  */
-   grub_main ();
- 
-+  grub_util_fakedisk_fini ();
-   grub_util_biosdisk_fini ();
-   grub_normal_fini ();
-   grub_ufs_fini ();
-@@ -186,6 +191,7 @@ main (int argc, char *argv[])
-   grub_cmp_fini ();
-   grub_cat_fini ();
-   grub_terminal_fini ();
-+  grub_hostfs_fini ();
- 
-   return 0;
- }
-diff -rupN -x CVS -x '*.mk' grub2_savannah/util/hostfs.c grub2_wodiff/util/hostfs.c
---- grub2_savannah/util/hostfs.c	1970-01-01 01:00:00.000000000 +0100
-+++ grub2_wodiff/util/hostfs.c	2004-08-25 00:52:23.000000000 +0200
-@@ -0,0 +1,217 @@
-+/* hostfs.c - host filesystem for grub-emu */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2004  Free Software Foundation, Inc.
-+ *
-+ *  This program is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation; either version 2 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with this program; if not, write to the Free Software
-+ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-+ */
-+
-+#include <grub/err.h>
+ #include <grub/dl.h>
 +#include <grub/file.h>
-+#include <grub/mm.h>
-+#include <grub/misc.h>
-+#include <grub/disk.h>
-+#include <grub/dl.h>
-+#include <grub/types.h>
-+#include <grub/fakedisk.h>
-+
-+#include <sys/types.h>
-+#include <sys/stat.h>
-+#include <unistd.h>
-+#include <errno.h>
-+#include <string.h>
-+#include <fcntl.h>
-+#include <dirent.h>
-+
-+#ifndef GRUB_UTIL
-+# error Cannot live without underlying OS.
-+#endif
-+
-+
-+#define GRUB_HOST_DEVICE_STRING "host"
-+/* FIXME grub consider the fs in utf-8 => use only ascii (0-127) chars.  */
-+
-+static grub_err_t
-+host_mount (grub_device_t device)
+ 
+ static grub_command_t grub_command_list;
+ 
++typedef struct
 +{
-+  if (! (GRUB_IS_FAKEDISK (device->disk))
-+	&& grub_strcmp (device->disk->name, GRUB_HOST_DEVICE_STRING) == 0)
-+    return grub_error (GRUB_ERR_BAD_FS, "not a host filesystem");
-+  return 0;
-+}
++  char * cmdname;
++  char * modulename;
++} grub_autocmd_list_t;
 +
-+/* Maybe not a exact mapping, but at least sufficient.  */
-+static grub_err_t
-+errno2err (void)
-+{
-+  grub_err_t r;
-+  switch (errno)
++static grub_autocmd_list_t * grub_autocmd_list = 0;
++/* Value less than zero disables warnings at start.  */
++static int grub_autocmd_count = -1;
++static char * grub_autocmd_buffer = 0;
++
+ void
+ grub_register_command (const char *name,
+ 		       grub_err_t (*func) (struct grub_arg_list *state,
+@@ -82,6 +94,8 @@ grub_command_find (char *cmdline)
+ {
+   char *first_space;
+   grub_command_t cmd;
++  grub_dl_t mod;
++  int i;
+ 
+   first_space = grub_strchr (cmdline, ' ');
+   if (first_space)
+@@ -91,8 +105,40 @@ grub_command_find (char *cmdline)
+     if (grub_strcmp (cmdline, cmd->name) == 0)
+       break;
+ 
++  /* Automatic module loading.  */
+   if (! cmd)
+-    grub_error (GRUB_ERR_UNKNOWN_COMMAND, "unknown command `%s'", cmdline);
 +    {
-+    case EMFILE:
-+    case ENFILE:
-+    case ENOMEM:
-+      r = GRUB_ERR_OUT_OF_MEMORY;
-+      break;
-+    case ENOTDIR:
-+    case ENOENT:
-+      r = GRUB_ERR_FILE_NOT_FOUND;
-+      break;
-+    case ELOOP:
-+      r = GRUB_ERR_SYMLINK_LOOP;
-+      break;
-+    case EIO:
-+      r = GRUB_ERR_FILE_READ_ERROR;
-+      break;
-+    default:
-+      r = GRUB_ERR_BAD_ARGUMENT;
-+      break;
-+    }
-+  return grub_error (r, strerror (errno));
-+}
-+
-+/* Open a file named NAME and initialize FILE.  */
-+/* File->data will contain retyped filedescriptor.  */
-+static grub_err_t
-+grub_host_open (struct grub_file *file, const char *name)
-+{
-+  struct stat statbuf;
-+
-+  if (host_mount (file->device))
-+    return grub_errno;
-+
-+  file->data = (void *) open (name, O_RDONLY);
-+  if (file->data == (void *) -1)
-+    return errno2err ();
-+  fstat((int) file->data, &statbuf);
-+  file->size = statbuf.st_size;
-+  file->offset = 0;
-+    
-+  return 0;
-+}
-+
-+static grub_err_t
-+grub_host_close (grub_file_t file)
-+{
-+  close ((int) file->data);
-+  file->data = (void *) -1;
-+  return 0;
-+}
-+
-+/* Read LEN bytes data from FILE into BUF.  */
-+static grub_ssize_t
-+grub_host_read (grub_file_t file, char *buf, grub_ssize_t len)
-+{
-+  int rv;
-+
-+  /* Maybe loop to get as most as possible should be here, may be not.  */
-+  rv = read ((int) file->data, buf, len);
-+  if (rv == -1)
-+    return errno2err ();
-+  return rv;
-+}
-+
-+
-+static grub_err_t
-+grub_host_dir (grub_device_t device, const char *path,
-+	       int (*hook) (const char *filename, int dir))
-+{
-+  DIR *dir;
-+  struct dirent *dent;
-+  struct stat stent;
-+  char *pathbuf, *p;
-+  unsigned pathlen;
-+  unsigned maxname = 32;
-+
-+  if (host_mount (device))
-+    return grub_errno;
-+
-+  pathlen = grub_strlen (path) + 1;
-+  pathbuf = grub_malloc (pathlen + maxname);
-+  if (pathbuf == 0)
-+    goto mem_fail;
-+  
-+  grub_strcpy (pathbuf, path);
-+  pathbuf [pathlen - 1] = '/';
-+  pathbuf [pathlen] = 0;
-+  
-+  dir = opendir (pathbuf);
-+  if (dir == 0)
-+    goto errno_fail;
-+
-+  while ((dent = readdir (dir)) != 0)
-+    {
-+      if (grub_strlen (dent->d_name) >= maxname)
++      for (i = 0; i < grub_autocmd_count; i++)
 +	{
-+	  maxname = grub_strlen (dent->d_name);
-+	  p = grub_realloc (pathbuf, pathlen + maxname);
-+	  if (p == 0)
-+	    goto mem_fail;
-+	  pathbuf = p;
++	  if (grub_strcmp (cmdline, grub_autocmd_list[i].cmdname) == 0)
++	    {
++	      mod = grub_dl_load (grub_autocmd_list[i].modulename);
++
++	      if (mod)
++		{
++		  grub_dl_ref (mod);
++		  for (cmd = grub_command_list; cmd; cmd = cmd->next)
++		    if (grub_strcmp (cmdline, cmd->name) == 0)
++		      break;
++
++		  /* Unload module if command was not there.  */
++		  if (!cmd)
++		    {
++		      if (! grub_dl_unref (mod))
++			grub_dl_unload (mod);
++
++		      grub_error(GRUB_ERR_UNKNOWN_COMMAND,
++				 "command `%s' not found in module `%s'",
++				 cmdline, grub_autocmd_list[i].modulename);
++		    }
++		}
++
++	      break;
++	    }
 +	}
-+      grub_strcpy (pathbuf + pathlen, dent->d_name);
-+      lstat (pathbuf, &stent);
-+      hook (dent->d_name, (stent.st_mode & S_IFMT) == S_IFDIR);
++      if (i >= grub_autocmd_count)
++	grub_error (GRUB_ERR_UNKNOWN_COMMAND, "unknown command `%s'", cmdline);
++    }
+   
+   if (first_space)
+     *first_space = ' ';
+@@ -171,6 +217,185 @@ grub_command_execute (char *cmdline)
+   return ret;
+ }
+ 
++
++/* Reads autocmd.lst and sets up list of commands provided by modules.  */
++static grub_err_t
++grub_autocmd_read (const char * name, int silent)
++{
++  grub_file_t file = 0;
++  grub_ssize_t size;
++  int state, i;
++  char *cmdname = 0, *modulename = 0, *pos, *end;
++
++  if ((name != 0) && (name[0] != 0))
++    {
++      file = grub_file_open (name);
++      if (! file)
++	{
++	  if (! silent)
++	    grub_error (grub_errno, "couldn't open file %s", name);
++
++	  /* Not goto failed. Preserve old setting here.  */
++	  return grub_errno;
++	}
 +    }
 +
-+  grub_free (pathbuf);
++  grub_free (grub_autocmd_buffer);
++  grub_autocmd_buffer = 0;
++  grub_free (grub_autocmd_list);
++  grub_autocmd_list = 0;
++  grub_autocmd_count = 0;
++
++  /* Disable autoloading.  */
++  if ((name == 0) || (name[0] == 0))
++    return 0;
++
++  size = grub_file_size (file);
++  grub_autocmd_buffer = grub_malloc(size + 1);
++  if (! grub_autocmd_buffer)
++    goto failed;
++  if (grub_file_read (file, grub_autocmd_buffer, size) != (int) size)
++    goto failed;
++
++  /* Don't allow unfinished line.  */
++  grub_autocmd_buffer[size] = '\n';
++  end = grub_autocmd_buffer + size + 1;
++
++  /* Count number of entries.  */
++  /* Following state machine accepts lines with at least 2 words,
++   * the second word must not contain `/'.  */
++  state = 0;
++  /* State machine for text parsing:
++   * state == 0   begining of line,
++   * state == 1   first word,
++   * state == 2   spaces after first word,
++   * state == 3   rest of the line.
++   * state == 5   error. \0 or / in module name.  */
++  for (pos = grub_autocmd_buffer; pos < end; pos++)
++    switch (*pos)
++      {
++	case '\0':
++	  /* Bad character in text file.  */
++	  state = 5;
++	  break;
++
++	case '\n':
++
++	  /* At least two words.  */
++	  if (state == 3)
++	    grub_autocmd_count++;
++
++	  state = 0;
++	  break;
++
++	case ' ':
++	  if (state == 1)
++	    state = 2;
++	  break;
++
++	case '/':
++	  /* Bad module name.  */
++	  if (state == 3)
++	    state = 5;
++
++	default:
++	  /* Move to state 1 or 3.  */
++	  state |= 1;
++      }
++
++  grub_autocmd_list = grub_malloc(grub_autocmd_count
++				  * sizeof(grub_autocmd_list_t));
++  if (! grub_autocmd_list) goto failed;
++  
++  /* Fill in the list.  */
++  /* The same state machine. It sets pointers to names of commands and
++   * modules. A name is a word separated by ` '.  */
++  i=0; state = 0;
++  for (pos = grub_autocmd_buffer; pos < end; pos++)
++    switch (*pos)
++      {
++	case '\n':
++
++	  /* At least two words.  */
++	  if (state == 3)
++	    {
++	      grub_autocmd_list[i].cmdname = cmdname;
++	      grub_autocmd_list[i].modulename = modulename;
++	      i++;
++	      *pos = 0;
++	    }
++
++	  state = 0;
++	  break;
++
++	case ' ':
++	  /* Terminate the word.  */
++	  *pos = 0;
++	  if (state == 1)
++	    state = 2;
++	  break;
++
++	case '/':
++	case '\0':
++	  /* Bad module name.  */
++	  if (state == 3)
++	    state = 5;
++
++	default:
++	  switch (state)
++	    {
++	      case 0:
++		cmdname = pos;
++		state = 1;
++		break;
++	      case 2:
++		modulename = pos;
++		state = 3;
++		break;
++	    }
++      }
++
++  grub_file_close(file);
 +  return 0;
 +
-+mem_fail:
-+  grub_error (GRUB_ERR_OUT_OF_MEMORY, "Not enough memory.");
-+  goto fail;
++failed:
++  grub_file_close(file);
++  grub_free (grub_autocmd_buffer);
++  grub_autocmd_buffer = 0;
++  grub_free (grub_autocmd_list);
++  grub_autocmd_list = 0;
++  grub_autocmd_count = 0;
 +
-+errno_fail:
-+  errno2err ();
-+
-+fail:
-+  grub_free (pathbuf);
++  if (! silent) grub_error(grub_errno, "not enough memory");
 +  return grub_errno;
 +}
 +
++/* `autocmd' variable write hook */
 +static grub_err_t
-+grub_host_label (grub_device_t device, char **label)
++grub_autocmd_set (struct grub_env_var * env)
 +{
-+  if (host_mount (device))
-+    return grub_errno;
-+  *label = 0;
-+  return 0;
++  char * p;
++  char * prefix = grub_env_get("prefix");
++
++  p = grub_strchr (env->value, '/');
++  if (! p)
++    {
++      p = grub_malloc (grub_strlen (prefix) + 1
++		       + grub_strlen (env->value) + 1);
++      if (p)
++	{
++	  grub_sprintf (p, "%s/%s", prefix, env->value);
++	  grub_autocmd_read (p, grub_autocmd_count < 0);
++	  grub_free (p);
++	}
++      return grub_errno;
++    }
++  else
++    return grub_autocmd_read(env->value, grub_autocmd_count < 0);
 +}
 +
-+
-+static struct grub_fs grub_host_fs =
-+  {
-+    .name = "host",
-+    .dir = grub_host_dir,
-+    .open = grub_host_open,
-+    .read = grub_host_read,
-+    .close = grub_host_close,
-+    .label = grub_host_label,
-+    .next = 0
-+  };
++/* Basic normal mode commands.  */
++
+ static grub_err_t
+ rescue_command (struct grub_arg_list *state __attribute__ ((unused)),
+ 		int argc __attribute__ ((unused)),
+@@ -303,6 +528,8 @@ lsmod_command (struct grub_arg_list *sta
+ void
+ grub_command_init (void)
+ {
++  char * fname;
++
+   /* This is a special command, because this never be called actually.  */
+   grub_register_command ("title", 0, GRUB_COMMAND_FLAG_TITLE, 0, 0, 0);
+ 
+@@ -323,4 +550,24 @@ grub_command_init (void)
+ 
+   grub_register_command ("lsmod", lsmod_command, GRUB_COMMAND_FLAG_BOTH,
+ 			 "lsmod", "Show loaded modules.", 0);
++
++  grub_register_variable_hook("autocmd", 0, grub_autocmd_set);
++
++  fname = grub_env_get("autocmd");
++  /* Provide default value for `autocmd'.  */
++  if ((fname == 0) || (fname[0] == 0))
++    {
++      grub_env_set ("autocmd", "autocmd.lst");
++      if (grub_autocmd_count <= 0)
++	grub_env_set ("autocmd", "");
++    }
++  else
++    grub_env_set("autocmd",fname);
++}
 +
 +void
-+grub_hostfs_init (void)
++grub_command_done (void)
 +{
-+  grub_fakedisk_register (GRUB_HOST_DEVICE_STRING);
-+  grub_fs_register (&grub_host_fs);
-+}
-+
-+void
-+grub_hostfs_fini (void)
-+{
-+  grub_fakedisk_unregister (GRUB_HOST_DEVICE_STRING);
-+  grub_fs_unregister (&grub_host_fs);
-+}
-+
-================== end of patch =====================
++  grub_register_variable_hook("autocmd", 0, 0);
++  grub_autocmd_read(0, 0);
+ }
+diff -rupN -x CVS grub2_x/normal/main.c grub2_debug/normal/main.c
+--- grub2_x/normal/main.c	2004-06-05 00:20:18.000000000 +0200
++++ grub2_debug/normal/main.c	2004-07-01 16:45:38.000000000 +0200
+@@ -1,7 +1,7 @@
+ /* main.c - the normal mode main routine */
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2000,2001,2002,2003  Free Software Foundation, Inc.
++ *  Copyright (C) 2000,2001,2002,2003,2004  Free Software Foundation, Inc.
+  *
+  *  This program is free software; you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -368,12 +368,14 @@ GRUB_MOD_INIT
+   grub_rescue_register_command ("normal", grub_rescue_cmd_normal,
+ 				"enter normal mode");
+ 
+-  /* This registers some built-in commands.  */
++  /* This registers some built-in commands and sets up autoloading
++   * of commands.  */
+   grub_command_init ();
+ }
+ 
+ GRUB_MOD_FINI
+ {
++  grub_command_done ();
+   grub_set_history (0);
+   grub_rescue_unregister_command ("normal");
+ }
 -- 
                                  Tomas 'ebi' Ebenlendr
                                  http://get.to/ebik
-                                 PF 2004.72661967466
+                                 PF 2004.72663172308
 
 
 
