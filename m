@@ -1,39 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Bvvzj-0000cD-I8
-	for mharc-grub-devel@gnu.org; Sat, 14 Aug 2004 06:42:39 -0400
+	id 1BwdlR-0005WT-Iz
+	for mharc-grub-devel@gnu.org; Mon, 16 Aug 2004 05:26:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Bvvzh-0000bv-Vk
-	for grub-devel@gnu.org; Sat, 14 Aug 2004 06:42:38 -0400
+	id 1BwdlQ-0005WN-MX
+	for grub-devel@gnu.org; Mon, 16 Aug 2004 05:26:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Bvvzh-0000bc-7C
-	for grub-devel@gnu.org; Sat, 14 Aug 2004 06:42:37 -0400
+	id 1BwdlO-0005WB-Nz
+	for grub-devel@gnu.org; Mon, 16 Aug 2004 05:26:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Bvvzh-0000bZ-5F
-	for grub-devel@gnu.org; Sat, 14 Aug 2004 06:42:37 -0400
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BvvvJ-0006cG-OP
-	for grub-devel@gnu.org; Sat, 14 Aug 2004 06:38:06 -0400
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id A10A84CD4; Sat, 14 Aug 2004 12:38:04 +0200 (CEST)
-Date: Sat, 14 Aug 2004 12:38:04 +0200
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20040814103804.GA15507@artax.karlin.mff.cuni.cz>
-Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20040808173040.GA11531@artax.karlin.mff.cuni.cz>
-	<87smaxldbe.fsf@marco.marco-g.com>
-	<20040808181720.GA14939@artax.karlin.mff.cuni.cz>
-	<200408082117.56911.okuji@enbug.org>
-	<20040812222119.GA25312@artax.karlin.mff.cuni.cz>
-	<87r7qbmibh.fsf@marco.marco-g.com>
-	<20040814083737.GA7533@artax.karlin.mff.cuni.cz>
-	<87ekmam39f.fsf@marco.marco-g.com>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BwdlO-0005W8-KO
+	for grub-devel@gnu.org; Mon, 16 Aug 2004 05:26:46 -0400
+Received: from [64.4.16.82] (helo=hotmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BwdhG-0000HS-Us
+	for grub-devel@gnu.org; Mon, 16 Aug 2004 05:22:31 -0400
+Received: from mail pickup service by hotmail.com with Microsoft SMTPSVC;
+	Mon, 16 Aug 2004 02:22:29 -0700
+Received: from 194.7.240.2 by by22fd.bay22.hotmail.msn.com with HTTP;
+	Mon, 16 Aug 2004 09:22:29 GMT
+X-Originating-IP: [194.7.240.2]
+X-Originating-Email: [lode_leroy@hotmail.com]
+X-Sender: lode_leroy@hotmail.com
+From: "lode leroy" <lode_leroy@hotmail.com>
+To: grub-devel@gnu.org
+Bcc: 
+Date: Mon, 16 Aug 2004 11:22:29 +0200
 Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87ekmam39f.fsf@marco.marco-g.com>
-User-Agent: Mutt/1.5.6i
-From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
-Subject: Re: bugfix, hostfs
+Content-Type: text/plain; format=flowed
+Message-ID: <BAY22-F32ogxLDp7mvj0004bfc8@hotmail.com>
+X-OriginalArrivalTime: 16 Aug 2004 09:22:29.0471 (UTC)
+	FILETIME=[8D6196F0:01C48372]
+Subject: Re: problems compiling NTFS on GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,39 +42,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Aug 2004 10:42:38 -0000
+X-List-Received-Date: Mon, 16 Aug 2004 09:26:48 -0000
 
-> ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr) writes:
-> 
-> > As worse problem I see utf8 from grub side and 8-bit encoding from libc side
-> > (pathnames). This can be solved with some translation, but I'm not
-> > decided how to tell grub the encoding.
-> > One way is to have device.map entry style:
-> > host	iso8859-2
-> 
-> And you will use iconv for conversion?
+>Ok.  But I assume you have to add something in order to link it to the 
+>library?
+ah, yes indeed...
 
-Probably. I'm not decided yet, because if there will be some conversion
-tool in grub itself, (for 8-bit encoding filesystems) it should be used
-rather than external library. I want to commit hostfs without
-internationalisation and solve this 'same way' as in other filesystems.
++ grub_setup_LDFLAGS = libntfs.a
 
-> > This will also specify that 'host' device will be accessible only if
-> > defined in device.map.
-> 
-> Is that really required?
-> 
++ grub_emu_LDFLAGS = libntfs.a
 
-No. It was just an idea.
+  ntfs.mod: pre-ntfs.o mod-ntfs.o
+      -rm -f $@
+-      $(LD) -r -o $@ $^
++      $(LD) -r -o $@ $^ libntfs.a
+       $(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note 
+-R .comment $@
 
-I fixed all that you commented in previous mail but the disk detection
-(mounting). The disk detection is in fakedisk.h and can be easily
-changed.
+Would you have suggestions on compile flags needed to compile libntfs
+for grub? (now they are -g -O2 -MT -MD -KP -MF )
 
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.61889347425
+>I don't think it is easy and clean to use libntfs.
+
+I figure that libntfs was intended to be " a library to avoid code 
+duplication
+and provide access to NTFS to other GPLed programs " therefore
+I assume that using this effort would result in the better solution.
+
+>But the best way to implement NTFS is by writing it yourself.  It is
+>on my todo already, or do you want to do this?
+
+I have no intention whatsoever to implement an ntfs driver... providing
+the glue between grub and libntfs is/should be a much smaller effort...
+Unless you're telling me trying to do this is a lost effort?
+
+>Another thing to consider is its size.
+ntfs.mod is 74KB . I don't thinks thats insurmountable...
+
+-- lode
+
+_________________________________________________________________
+Don't just search. Find. http://search.msn.be
 
 
 
