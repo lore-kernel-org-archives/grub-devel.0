@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DEt3N-0007of-Ez
-	for mharc-grub-devel@gnu.org; Fri, 25 Mar 2005 12:57:01 -0500
+	id 1DEzL8-0008Im-B2
+	for mharc-grub-devel@gnu.org; Fri, 25 Mar 2005 19:39:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DEt38-0007f3-9c
-	for grub-devel@gnu.org; Fri, 25 Mar 2005 12:56:48 -0500
+	id 1DEzL5-0008HN-0b
+	for grub-devel@gnu.org; Fri, 25 Mar 2005 19:39:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DEt2y-0007a1-Mb
-	for grub-devel@gnu.org; Fri, 25 Mar 2005 12:56:38 -0500
+	id 1DEzL0-0008Es-O3
+	for grub-devel@gnu.org; Fri, 25 Mar 2005 19:39:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DEt2y-0007Ze-Gy
-	for grub-devel@gnu.org; Fri, 25 Mar 2005 12:56:36 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DEsne-0006jW-7y
-	for grub-devel@gnu.org; Fri, 25 Mar 2005 12:40:46 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id C1E3E96E6
-	for <grub-devel@gnu.org>; Fri, 25 Mar 2005 18:40:45 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 07552-08 for <grub-devel@gnu.org>;
-	Fri, 25 Mar 2005 18:40:43 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id BF1A6919E
-	for <grub-devel@gnu.org>; Fri, 25 Mar 2005 18:40:43 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 83924C048
-	for <grub-devel@gnu.org>; Fri, 25 Mar 2005 18:40:43 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DEzL0-0008EF-Bj
+	for grub-devel@gnu.org; Fri, 25 Mar 2005 19:39:38 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DEz49-0005MM-2i
+	for grub-devel@gnu.org; Fri, 25 Mar 2005 19:22:13 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 11F44FF1F111
+	for <grub-devel@gnu.org>; Sat, 26 Mar 2005 01:22:11 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	26 Mar 05 00:22:10 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050324030054.GA21271@miracle> <87wtrwvi09.fsf@student.han.nl>
-	<760297805a8bd800c27a04d97b275c27@penguinppc.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Fri, 25 Mar 2005 18:40:44 +0100
-In-Reply-To: <760297805a8bd800c27a04d97b275c27@penguinppc.org> (Hollis
-	Blanchard's message of "Fri, 25 Mar 2005 08:58:42 -0600")
-Message-ID: <87zmwrsjxf.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+Date: Sat, 26 Mar 2005 01:22:10 +0100
+User-Agent: KMail/1.7.1
+References: <74cfc9a471d7669b38b24a5a89f35538@free.fr>
+	<200503232145.04398.okuji@enbug.org>
+	<1111616923.4241ed9b706fe@imp5-q.free.fr>
+In-Reply-To: <1111616923.4241ed9b706fe@imp5-q.free.fr>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: [patch] PPC build fixes
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200503260122.10488.okuji@enbug.org>
+Subject: Re: Grub2 on Mac OS X
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,49 +46,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Mar 2005 17:56:59 -0000
+X-List-Received-Date: Sat, 26 Mar 2005 00:39:44 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+On Wednesday 23 March 2005 11:28 pm, Antoine Terrienne wrote:
+> Should be possible I'll take a look. But in most cases i found on the web
+> malloc is a good subtitute to memalign.
 
-[...]
+But you must still check if a pointer returned by malloc is aligned correctly.
 
-> Because these commands need to be accessible from grub-emu (that is
-> how you quit).
+> I agree argp is techically superior but adding a library in Grub2 mean
+> keeping it up-to-date with the mainstream distribution. This add a little
+> anoyng work just to add some functionalities that aren't used. If you
+> really want to add it I can do it but I'm not sure it is necessary.
 
-Oh, right.
+Necessary. It is not a big burden anyway.
 
->>> 	* include/grub/powerpc/ieee1275/init.h: Remove inaccurate
->>> 	comment.
->>
->> Can you change the comment to something sane?
->
-> include/grub/i386/pc/init.h has no comment, and I don't know how to
-> describe this anyways:
-> 	void cmain (uint32_t r3, uint32_t r4, uint32_t r5);
-> 	void grub_ofdisk_init (void);
-> 	void grub_console_init (void);
+> I found another glibc specific function : alloca. Used in cmain in
+> boot/powerpc/ieee1275/cmain.c. I repace it by declaring argv as an array of
+> 64 elements : char *arg[64] (should be enouth ?). As the variables are
+> allocated in the stack just like alloca do it should work just the same.
 
-> "A tiny bit of miscellaneous stuff"? "Things related to booting"?
+This kind of functions should be complemented by a library. Look at Gnulib:
 
-Ok, just remove it.  You are right again. :)
+http://www.gnu.org/software/gnulib/
 
->>> 	* util/powerpc/ieee1275/misc.c (grub_reboot): New function.
->>> 	(grub_halt): Likewise.
->>
->> Isn't this just a completely new file?
->
-> Er, yes, sorry. :)
+I think Gnulib contains argp as well.
 
-Can you change these two lines to this:
+> I have another question about -DGRUB_UTIL. Can it be used to distinguish
+> the host compiled part and the build compiled part of grub ?
+> I have to handle types differenty in host and build as the build part
+> doesn't have stdlib.h. But this method fails on
+> boot/powerpc/ieee1275/cmain.c that is compiled with powerpc-elf-gcc (build)
+> and the -DGRUB_UTIL flag.
 
- 	* util/powerpc/ieee1275/misc.c: New file
+I don't understand. Why is stdlib.h related to types?
 
-If you do this, you could commit the patch.  I can also do it if you
-want.  After this we can concentrate on getting that boot-path patch
-committed.  I will fix the initrd problem this weekend.
-
-Thanks,
-Marco
-
+Okuji
 
 
