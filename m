@@ -1,44 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Btv8o-0003xU-OL
-	for mharc-grub-devel@gnu.org; Sun, 08 Aug 2004 17:23:42 -0400
+	id 1Buo4V-0006eh-UL
+	for mharc-grub-devel@gnu.org; Wed, 11 Aug 2004 04:02:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Btv8o-0003xP-0M
-	for grub-devel@gnu.org; Sun, 08 Aug 2004 17:23:42 -0400
+	id 1Buo4T-0006dl-Bo
+	for grub-devel@gnu.org; Wed, 11 Aug 2004 04:02:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Btv8m-0003xD-HD
-	for grub-devel@gnu.org; Sun, 08 Aug 2004 17:23:41 -0400
+	id 1Buo4K-0006cU-Db
+	for grub-devel@gnu.org; Wed, 11 Aug 2004 04:02:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Btv8m-0003xA-Dc
-	for grub-devel@gnu.org; Sun, 08 Aug 2004 17:23:40 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Btv4R-0003IU-6x
-	for grub-devel@gnu.org; Sun, 08 Aug 2004 17:19:11 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id ACF138535
-	for <grub-devel@gnu.org>; Sun,  8 Aug 2004 23:19:10 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 23731-01 for <grub-devel@gnu.org>;
-	Sun,  8 Aug 2004 23:19:09 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id F27CA84B9
-	for <grub-devel@gnu.org>; Sun,  8 Aug 2004 23:19:08 +0200 (CEST)
-Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 7E0CFC045
-	for <grub-devel@gnu.org>; Sun,  8 Aug 2004 22:19:11 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200408082220.08219.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 08 Aug 2004 23:19:32 +0200
-In-Reply-To: <200408082220.08219.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 8 Aug 2004 22:20:08 +0200")
-Message-ID: <87k6w9l44b.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: irc.gnu.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Buo4J-0006cO-Q9
+	for grub-devel@gnu.org; Wed, 11 Aug 2004 04:02:44 -0400
+Received: from [203.254.224.24] (helo=mailout1.samsung.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Buo05-0003TN-W3
+	for grub-devel@gnu.org; Wed, 11 Aug 2004 03:58:22 -0400
+Received: from custom-daemon.mailout1.samsung.com by mailout1.samsung.com
+	(iPlanet Messaging Server 5.2 HotFix 1.17 (built Jun 23 2003))
+	id <0I2900C0GVFPQ0@mailout1.samsung.com> for grub-devel@gnu.org; Wed,
+	11 Aug 2004 16:57:25 +0900 (KST)
+Received: from ep_mmp1 (mailout1.samsung.com [203.254.224.24])
+	by mailout1.samsung.com
+	(iPlanet Messaging Server 5.2 HotFix 1.17 (built Jun 23 2003))
+	with ESMTP id <0I2900AHVVBELF@mailout1.samsung.com> for
+	grub-devel@gnu.org; Wed, 11 Aug 2004 16:54:50 +0900 (KST)
+Received: from [107.108.89.173] by mmp1.samsung.com
+	(iPlanet Messaging Server 5.2 HotFix 1.17 (built Jun 23 2003))
+	with ESMTPSA id <0I290011NVB693@mmp1.samsung.com> for
+	grub-devel@gnu.org; Wed, 11 Aug 2004 16:54:50 +0900 (KST)
+Date: Wed, 11 Aug 2004 13:28:51 +0530
+From: "karthi.bala" <karthik.bala@samsung.com>
+To: grub-devel@gnu.org
+Message-id: <1092205998.5927.6.camel@localhost.localdomain>
+Organization: 
+MIME-version: 1.0
+X-Mailer: Ximian Evolution 1.2.2 (1.2.2-4)
+Content-type: text/plain
+Content-transfer-encoding: 7BIT
+Subject: windows XP , GRUB and Redhat 9.0
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,24 +48,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Aug 2004 21:23:42 -0000
+X-List-Received-Date: Wed, 11 Aug 2004 08:02:54 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+Hi,
+When i select windows in my GRUB menu to enter XP, i am unable to enter.
+where could be the problem ??
+I did get links, but no perfect links. Fedora has told it as a bug
+and given some methods with respect to sfdisk.
+what about Redhat 9.0 and Windows XP with GRUB ?  How to enter into
+my XP with GRUB ? 
 
-> I don't know who, but why did someone change the hostname of the IRC 
-> server from irc.gnu.org to irc.freenode.org on the wiki? irc.gnu.org is 
-> an alias for irc.freenode.net, so irc.gnu.org should be fine.
+I have the problem here.
+It displays --->
+Booting 'WINDOW'
+rootnoverify(hd0,0)
+chainloader+1
+GRUB
 
-Oh, I have changed that.  You put both irc.gnu.org and irc.debian.org
-there.  Both are a part of irc.freenode.org, therefore I changed it.
+and thats all, WINDOWS XP does not boot
+and load - when i select 'WINDOW' in the GRUB menu. I am unable to go
+into XP now.
 
-> BTW, please make your own account on the wiki. It takes less than one 
-> minute, and it is useful to know who changed what.
+How to overcome the problem. Should
+i need to change the GRUB.CONF.
 
-Sure.
 
---
-Marco
+Here is my Grub.conf.....
+
+# grub.conf generated by anaconda
+#
+# Note that you do not have to rerun grub after making changes to this
+file
+# NOTICE:  You have a /boot partition.  This means that
+#          all kernel and initrd paths are relative to /boot/, eg.
+#          root (hd0,4)
+#          kernel /vmlinuz-version ro root=/dev/hda6
+#          initrd /initrd-version.img
+#boot=/dev/hda
+default=0
+timeout=10
+splashimage=(hd0,4)/grub/splash.xpm.gz
+password --md5 $1$KURWDHe9$8WCQX0O8itrSQbJ9bXQyz.
+title LINUX (2.4.20-8bigmem)
+        root (hd0,4)
+        kernel /vmlinuz-2.4.20-8bigmem ro root=LABEL=/
+        initrd /initrd-2.4.20-8bigmem.img
+title LINUX-smp (2.4.20-8smp)
+        root (hd0,4)
+        kernel /vmlinuz-2.4.20-8smp ro root=LABEL=/
+        initrd /initrd-2.4.20-8smp.img
+title WINDOW
+        rootnoverify (hd0,0)
+        chainloader +1
+~
+
+
+It seems OK. how to enter into WINDOWS XP ?
+Should i need to enter makeactive after rootnoverify ?
+Has the GRUB lost the link with Windows XP ?
+
+get me out of this problem,
+regards,
+karthik bala guru
 
 
 
