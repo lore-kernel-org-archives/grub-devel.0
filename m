@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C91JG-0003rA-LC
-	for mharc-grub-devel@gnu.org; Sun, 19 Sep 2004 09:00:56 -0400
+	id 1C92t2-0002Fw-7H
+	for mharc-grub-devel@gnu.org; Sun, 19 Sep 2004 10:41:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C91JA-0003qu-Fu
-	for grub-devel@gnu.org; Sun, 19 Sep 2004 09:00:50 -0400
+	id 1C92t0-0002Fr-RS
+	for grub-devel@gnu.org; Sun, 19 Sep 2004 10:41:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C91J7-0003qM-Cl
-	for grub-devel@gnu.org; Sun, 19 Sep 2004 09:00:47 -0400
+	id 1C92sy-0002Ff-TG
+	for grub-devel@gnu.org; Sun, 19 Sep 2004 10:41:54 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C91J5-0003qI-Mb
-	for grub-devel@gnu.org; Sun, 19 Sep 2004 09:00:44 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C91Cu-0000h2-00
-	for grub-devel@gnu.org; Sun, 19 Sep 2004 08:54:20 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id A6E5F996A
-	for <grub-devel@gnu.org>; Sun, 19 Sep 2004 14:32:30 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 22353-07 for <grub-devel@gnu.org>;
-	Sun, 19 Sep 2004 14:32:29 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id ED6B692B3
-	for <grub-devel@gnu.org>; Sun, 19 Sep 2004 14:32:28 +0200 (CEST)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id B424AC045
-	for <grub-devel@gnu.org>; Sun, 19 Sep 2004 14:32:28 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: grub-devel@gnu.org
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 19 Sep 2004 12:32:33 +0000
-Message-ID: <87vfeal9r2.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C92sy-0002FV-PH
+	for grub-devel@gnu.org; Sun, 19 Sep 2004 10:41:52 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C92mf-0004dZ-PG
+	for grub-devel@gnu.org; Sun, 19 Sep 2004 10:35:22 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 721A3F54FF44
+	for <grub-devel@gnu.org>; Sun, 19 Sep 2004 16:35:19 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 19 Sep 2004 16:35:19 +0200
+User-Agent: KMail/1.6.1
+References: <200409181632.21893.okuji@enbug.org>
+	<87brg2ms9q.fsf@marco.marco-g.com>
+In-Reply-To: <87brg2ms9q.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Dynamic loader
+Content-Disposition: inline
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200409191635.19746.okuji@enbug.org>
+Subject: Re: terminal enhancement
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,45 +43,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Sep 2004 13:00:50 -0000
+X-List-Received-Date: Sun, 19 Sep 2004 14:41:55 -0000
 
-Hi,
+On Sunday 19 September 2004 13:07, Marco Gerards wrote:
+> First of all, why does the terminal has to determine the width? 
 
-As I mentioned earlier I am working on loadable module support for the
-PPC.  I had a lot of problems with this so I decided to play a bit
-with grub-emu to see what is going on.
+Because it is dependent upon the implementation of a terminal. For 
+example, some Japanese characters can be shown both in one-column and 
+two-column. I think this problem has been discussed in a xfree86 
+mailing list.
 
-At the moment this is still a big hack (and a few minutes work), if
-Thomas does not mind I will make it work properly.
+Another problem is that not all Unicode characters may not be shown in a 
+given terminal. For example, some glyphs might be missing in a font. 
+Then, the font manager uses a default glyph. This glyph might use a 
+different width from real ones.
 
-I found a big problem in kern/dl.c.  Two pointers are added and GRUB
-is writing outside memory reserved for it, if I understand it
-correctly.  I really hope Okuji can have a look at this and tell me
-what is going on.  I am not familiar with this code and I am afraid it
-can take a while to understand what is going on for me.
+One way to solve this problem independently is to define standard widths 
+used in GRUB, and terminal drivers and the font manager follow them. 
+I'd like to avoid this, because I want to map some Unicode characters 
+to built-in glyphs in a ROM (for instance, in the PC console driver). 
+Another reason why I am willing to avoid this is that we need to create 
+our own font if any font does not follow our standard.
 
-In `grub_dl_resolve_symbols' the following things are done:
+> Isn't that something generic and how the POSIX function wcwidth
+> (which I could not find...) works?
 
-In the case STT_FUNC the `sym->st_value' has a valid pointer.  After
-that the following thing happens:
+I don't think it is very useful in reality, since Unicode does not 
+define how each character code is displayed.
 
-          sym->st_value += (Elf_Addr) grub_dl_get_section_addr (mod,
-                                                                sym->st_shndx);
+> What I mean is that the character 
+> 'a' always has the same size, unless you are using some ttf-fonts. 
+> Do you have bigger characters in mind?
 
-Another (valid) pointer gets added.  This results in an invalid
-pointer which is used afterwards.  I think this happens consistently
-and that is why nothing seems wrong when using GRUB.  In grub-emu this
-simply means a segfault.  This segfault happens when `mod->init' is
-called, which points to a non-executable region of memory.
+Surely. For example, look at this one:
 
-When I reserve a lot (100 MB is what I used) of memory using mmap and
-make sure it is executable it works because the memory that was
-accidently used was allocated.
+http://yudit.org/images/yudit-2.4.8.gif
 
-Any kind of help is appreciated.
+Even if you don't understand what the characters mean, you should be 
+able to distinguish characters.
 
-Thanks,
-Marco
+> So basically, my question is why POSIX seems to implement it
+> independent of a terminal while we need to integrate it there.  I'm
+> sure you are correct about this, but I want to understand this so I
+> can implement the terminals for the PPC ports properly.
 
+The SUSP v2 says that this function was removed from the final ISO C 
+Amendment 1. So probably they understand that this function is 
+meaningless.
+
+http://www.opengroup.org/onlinepubs/007908799/xsh/wcwidth.html
+
+When implementing a terminal, never assume (the number of bytes) == (the 
+number of columns) or (the number of characters) < (the number of 
+columns). A given character can be one-column or two-column in the 
+current implementation of GRUB. If we want to support Hindi, things 
+will be more complicated.
+
+Okuji
 
 
