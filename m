@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CxU7t-0004x9-FL
-	for mharc-grub-devel@gnu.org; Sat, 05 Feb 2005 12:53:45 -0500
+	id 1CxYwB-0004F4-WA
+	for mharc-grub-devel@gnu.org; Sat, 05 Feb 2005 18:02:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CxU7d-0004oe-TJ
-	for grub-devel@gnu.org; Sat, 05 Feb 2005 12:53:30 -0500
+	id 1CxYw9-0004E8-9e
+	for grub-devel@gnu.org; Sat, 05 Feb 2005 18:01:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CxU7J-0004j0-Nn
-	for grub-devel@gnu.org; Sat, 05 Feb 2005 12:53:12 -0500
+	id 1CxYw7-0004D9-AN
+	for grub-devel@gnu.org; Sat, 05 Feb 2005 18:01:55 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CxU7H-0004fi-Vj
-	for grub-devel@gnu.org; Sat, 05 Feb 2005 12:53:08 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CxTkT-00074W-Fa
-	for grub-devel@gnu.org; Sat, 05 Feb 2005 12:29:33 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id CDDC686EB
-	for <grub-devel@gnu.org>; Sat,  5 Feb 2005 18:24:20 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 03584-06 for <grub-devel@gnu.org>;
-	Sat,  5 Feb 2005 18:24:19 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id B5EED86D7
-	for <grub-devel@gnu.org>; Sat,  5 Feb 2005 18:24:19 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 68A40C046
-	for <grub-devel@gnu.org>; Sat,  5 Feb 2005 18:24:19 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050201045632.GC3969@zulo.hadrons.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 05 Feb 2005 17:24:22 +0000
-In-Reply-To: <20050201045632.GC3969@zulo.hadrons.org> (Guillem Jover's
-	message of "Tue, 1 Feb 2005 05:56:32 +0100")
-Message-ID: <87k6pmrkc9.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CxYw7-0004Cc-4g
+	for grub-devel@gnu.org; Sat, 05 Feb 2005 18:01:55 -0500
+Received: from [62.57.231.123] (helo=pulsar.hadrons.org)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CxYgH-0002NN-TG
+	for grub-devel@gnu.org; Sat, 05 Feb 2005 17:45:34 -0500
+Received: from zulo.hadrons.org ([192.168.1.5])
+	by pulsar.hadrons.org with esmtp (Exim 3.36 #1 (Debian))
+	id 1CxYgJ-0002nO-00
+	for <grub-devel@gnu.org>; Sat, 05 Feb 2005 23:45:35 +0100
+Received: from guillem by zulo.hadrons.org with local (Exim 4.44)
+	id 1CxYgL-000608-Qq
+	for grub-devel@gnu.org; Sat, 05 Feb 2005 23:45:37 +0100
+Date: Sat, 5 Feb 2005 23:45:37 +0100
+From: Guillem Jover <guillem@hadrons.org>
+To: grub-devel@gnu.org
+Message-ID: <20050205224537.GA17984@zulo.hadrons.org>
+References: <20050201044708.GB3969@zulo.hadrons.org>
+	<87brb03qv4.fsf@marco.marco-g.com>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: new ELF loader module
+Content-Disposition: inline
+In-Reply-To: <87brb03qv4.fsf@marco.marco-g.com>
+User-Agent: Mutt/1.5.6+20040907i
+Sender: Guillem Jover <guillem@hadrons.org>
+Subject: Re: consolidate ELF header checks
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,122 +45,302 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Feb 2005 17:53:32 -0000
+X-List-Received-Date: Sat, 05 Feb 2005 23:01:57 -0000
 
-Guillem Jover <guillem@hadrons.org> writes:
+Hi,
 
-Hi Guillem,
+On Fri, Feb 04, 2005 at 10:25:03PM +0000, Marco Gerards wrote:
+> Guillem Jover <guillem@hadrons.org> writes:
+> > This patch merges common ELF header checks. Please test this on PPC
+> > as I've only tested on x86.
+> 
+> I've done that.  I could load linux using this patch after a small
+> change.
 
-> This patch merges some of the ELF static image loading functionality
-> into an independent elf module. Please test on PPC as I've only tested
-> this on x86.
+Thanks! :)
 
-It does not work on the PPC, unfortunately.  it gives the error:
+> As far as I am concerned there are no other issues with this patch.
+> If someone else has problems with this patch, please tell me.
+> Otherwise I will commit it soon, if Guillem can fix these issues... :)
 
-error: Segment doesn't fit in memory reserved for the image
+I've fixed the error messages, the missing & and the unused size
+variable warnings.
 
-I will get back to this later in this email.
-
->
-> 2005-02-01  Guillem Jover  <guillem@hadrons.org>
->
-> 	* conf/i386-pc.rmk (pkg_MODULES): Add `elf.mod'.
-
-I would prefer elf32.mod because we need something similar for 64 bits
-ELFs.  Perhaps some macro magic can be used to use the same sourcecode
-for 64 bits ELFs...?
-
-> diff -Naupr -x CVS grub2.dl/loader/elf.c grub2.elf/loader/elf.c
-> --- grub2.dl/loader/elf.c	1970-01-01 01:00:00.000000000 +0100
-> +++ grub2.elf/loader/elf.c	2005-02-01 05:52:12.000000000 +0100
-
-[...]
-
-> +#if GRUB_HOST_SIZEOF_VOID_P == 4
-> +
-> +typedef Elf32_Addr Elf_Addr;
-> +typedef Elf32_Ehdr Elf_Ehdr;
-> +typedef Elf32_Phdr Elf_Phdr;
-> +
-> +#elif GRUB_HOST_SIZEOF_VOID_P == 8
-> +
-> +typedef Elf64_Addr Elf_Addr;
-> +typedef Elf64_Ehdr Elf_Ehdr;
-> +typedef Elf64_Phdr Elf_Phdr;
-> +
-> +#endif
-
-I think the type of loader should not be dependent of the processor.
-Perhaps we want a 64 bits ELF loader on the PPC.  Or the other way
-around.
-
-> +
-> +Elf_Phdr *
-> +grub_elf_get_phdr (grub_file_t file, Elf_Ehdr *ehdr)
-> +{
-> +  Elf_Phdr *phdr = 0;
-> +
-> +  phdr = (Elf_Phdr *) grub_malloc (ehdr->e_phnum * ehdr->e_phentsize);
-
-You did not check if the allocation was successful.  This can be done
-using:
-
-if (!phdr)
-  return 0;
-
-> +grub_err_t
-> +grub_elf_load_static (grub_file_t file, Elf_Ehdr *ehdr, Elf_Phdr *phdrs,
-> +		      Elf_Addr base_offs,
-> +		      grub_addr_t base_addr, grub_size_t base_size)
-
-Can you explain what all arguments do and which effect they will have?
-I tried fixing this function so it would work for me, but I got
-confused and stopped.
-
-On the PPC base_addr and base_offs are the same.  They are set to the
-address the kernel should be loaded to.  Here you just load to what is
-requested in the ELF, but this is not always the right thing to do.
-For example on the PPC you have to claim memory.  If the memory can
-not be claimed, the linux loader just uses another address to load
-linux to.
-
-Hopefully we can work on this so we can define the right interface
-that can handle all weird requirements we could have and still be
-flexible enough.  It looks nice already so it should not be too much
-work. :)
-
-> --- grub2.dl/loader/powerpc/ieee1275/linux.c	2005-02-01 04:03:26.000000000 +0100
-> +++ grub2.elf/loader/powerpc/ieee1275/linux.c	2005-02-01 04:41:31.000000000 +0100
-
-[...]
-
-> +  if (grub_elf_load_static (file, ehdr, phdrs, entry, linux_addr, linux_size))
-> +    goto fail;
-
-linux_addr and entry are set to the same values at this point.
+regards,
+guillem
 
 
+2005-02-05  Guillem Jover  <guillem@hadrons.org>
 
-When compiling GRUB 2 after committing this patch the following
-warnings are shown:
+	* include/grub/dl.h (grub_dl_check_header): New prototype.
+	(grub_arch_dl_check_header): Change return type to grub_err_t and
+	remove size parameter. Fix all callers.
+	* kern/dl.c (grub_dl_check_header): New function.
+	(grub_dl_load_core): Use grub_dl_check_header instead of
+	grub_arch_dl_check_header. Check ELF type. Check sections to be
+	inside the core.
+	* kern/i386/dl.c (grub_arch_dl_check_header): Remove arch
+	independent ELF header checks.
+	* kern/powerpc/dl.c (grub_arch_dl_check_header): Likewise.
+	* loader/i386/pc/multiboot.c (grub_rescue_cmd_multiboot): Use
+	grub_dl_check_header instead of explicit checks. Check for ELF type.
+	* loader/powerpc/ieee1275/linux.c (grub_rescue_cmd_linux): Use
+	grub_dl_check_header instead of explicit checks. Remove arch specific
+	ELF header checks.
 
-loader/powerpc/ieee1275/linux.c: In function `grub_rescue_cmd_linux':
-loader/powerpc/ieee1275/linux.c:150: warning: implicit declaration of function `grub_elf_get_phdr'
-loader/powerpc/ieee1275/linux.c:150: warning: assignment makes pointer from integer without a cast
-loader/powerpc/ieee1275/linux.c:185: warning: implicit declaration of function `grub_elf_load_static'
-loader/powerpc/ieee1275/linux.c:104: warning: unused variable `offset'
-
-Perhaps this an be fixed by adding prototypes.  I am not sure if elf.h
-would be the right file to add this because it looks like a copy from
-glibc.
-
-Hopefully we can cooperate to fix these remaining issues.  In the
-linux loader on the PPC works and after thinking about how the elf64
-loader can be implemented.  no need to implement it already, I just
-don't want this to make it hard to implement one later.
-
-Thanks,
-Marco
-
+diff -Naupr -x CVS grub2-cvs/include/grub/dl.h grub2.dl/include/grub/dl.h
+--- grub2-cvs/include/grub/dl.h	2005-02-01 04:34:12.000000000 +0100
++++ grub2.dl/include/grub/dl.h	2005-02-01 04:03:26.000000000 +0100
+@@ -70,6 +70,7 @@ struct grub_dl
+ };
+ typedef struct grub_dl *grub_dl_t;
+ 
++grub_err_t EXPORT_FUNC(grub_dl_check_header) (void *ehdr, grub_size_t size);
+ grub_dl_t EXPORT_FUNC(grub_dl_load_file) (const char *filename);
+ grub_dl_t EXPORT_FUNC(grub_dl_load) (const char *name);
+ grub_dl_t grub_dl_load_core (void *addr, grub_size_t size);
+@@ -84,7 +85,7 @@ grub_err_t EXPORT_FUNC(grub_dl_register_
+ 					    grub_dl_t mod);
+ void *EXPORT_FUNC(grub_dl_resolve_symbol) (const char *name);
+ 
+-int grub_arch_dl_check_header (void *ehdr, grub_size_t size);
++grub_err_t grub_arch_dl_check_header (void *ehdr);
+ grub_err_t grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr);
+ 
+ #endif /* ! GRUB_DL_H */
+diff -Naupr -x CVS grub2-cvs/kern/dl.c grub2.dl/kern/dl.c
+--- grub2-cvs/kern/dl.c	2005-02-01 04:34:13.000000000 +0100
++++ grub2.dl/kern/dl.c	2005-02-01 04:05:45.000000000 +0100
+@@ -238,6 +238,29 @@
+   return 0;
+ }
+ 
++/* Check if EHDR is a valid ELF header.  */
++grub_err_t
++grub_dl_check_header (void *ehdr, grub_size_t size)
++{
++  Elf_Ehdr *e = ehdr;
++
++  /* Check the header size.  */
++  if (size < sizeof (Elf_Ehdr))
++    return grub_error (GRUB_ERR_BAD_OS, "ELF header smaller than expected");
++
++  /* Check the magic numbers.  */
++  if (grub_arch_dl_check_header (ehdr)
++      || e->e_ident[EI_MAG0] != ELFMAG0
++      || e->e_ident[EI_MAG1] != ELFMAG1
++      || e->e_ident[EI_MAG2] != ELFMAG2
++      || e->e_ident[EI_MAG3] != ELFMAG3
++      || e->e_ident[EI_VERSION] != EV_CURRENT
++      || e->e_version != EV_CURRENT)
++    return grub_error (GRUB_ERR_BAD_OS, "Invalid arch independent ELF magic");
++
++  return GRUB_ERR_NONE;
++}
++
+ /* Load all segments from memory specified by E.  */
+ static grub_err_t
+ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
+@@ -497,12 +520,25 @@ grub_dl_load_core (void *addr, grub_size
+   grub_dl_t mod;
+   
+   e = addr;
+-  if (! grub_arch_dl_check_header (e, size))
++  if (grub_dl_check_header (e, size))
+     {
+       grub_error (GRUB_ERR_BAD_MODULE, "invalid ELF header");
+       return 0;
+     }
+   
++  if (e->e_type != ET_REL)
++    {
++      grub_error (GRUB_ERR_BAD_MODULE, "Invalid ELF file type\n");
++      return 0;
++    }
++
++  /* Make sure that every section is within the core.  */
++  if (size < e->e_shoff + e->e_shentsize * e->e_shnum)
++    {
++      grub_error (GRUB_ERR_BAD_OS, "ELF sections outside core");
++      return 0;
++    }
++
+   mod = (grub_dl_t) grub_malloc (sizeof (*mod));
+   if (! mod)
+     return 0;
+diff -Naupr -x CVS grub2-cvs/kern/i386/dl.c grub2.dl/kern/i386/dl.c
+--- grub2-cvs/kern/i386/dl.c	2005-02-01 04:34:13.000000000 +0100
++++ grub2.dl/kern/i386/dl.c	2005-02-01 04:03:26.000000000 +0100
+@@ -24,32 +24,18 @@
+ #include <grub/err.h>
+ 
+ /* Check if EHDR is a valid ELF header.  */
+-int
+-grub_arch_dl_check_header (void *ehdr, grub_size_t size)
++grub_err_t
++grub_arch_dl_check_header (void *ehdr)
+ {
+   Elf32_Ehdr *e = ehdr;
+ 
+-  /* Check the header size.  */
+-  if (size < sizeof (Elf32_Ehdr))
+-    return 0;
+-
+   /* Check the magic numbers.  */
+-  if (e->e_ident[EI_MAG0] != ELFMAG0
+-      || e->e_ident[EI_MAG1] != ELFMAG1
+-      || e->e_ident[EI_MAG2] != ELFMAG2
+-      || e->e_ident[EI_MAG3] != ELFMAG3
+-      || e->e_version != EV_CURRENT
+-      || e->e_ident[EI_CLASS] != ELFCLASS32
++  if (e->e_ident[EI_CLASS] != ELFCLASS32
+       || e->e_ident[EI_DATA] != ELFDATA2LSB
+-      || e->e_machine != EM_386
+-      || e->e_type != ET_REL)
+-    return 0;
+-
+-  /* Make sure that every section is within the core.  */
+-  if (size < e->e_shoff + e->e_shentsize * e->e_shnum)
+-    return 0;
++      || e->e_machine != EM_386)
++    return grub_error (GRUB_ERR_BAD_OS, "Invalid arch specific ELF magic");
+ 
+-  return 1;
++  return GRUB_ERR_NONE;
+ }
+ 
+ /* Relocate symbols.  */
+diff -Naupr -x CVS grub2-cvs/kern/powerpc/dl.c grub2.dl/kern/powerpc/dl.c
+--- grub2-cvs/kern/powerpc/dl.c	2005-02-01 04:34:13.000000000 +0100
++++ grub2.dl/kern/powerpc/dl.c	2005-02-01 04:03:26.000000000 +0100
+@@ -24,32 +24,18 @@
+ #include <grub/err.h>
+ 
+ /* Check if EHDR is a valid ELF header.  */
+-int
+-grub_arch_dl_check_header (void *ehdr, grub_size_t size)
++grub_err_t
++grub_arch_dl_check_header (void *ehdr)
+ {
+   Elf32_Ehdr *e = ehdr;
+ 
+-  /* Check the header size.  */
+-  if (size < sizeof (Elf32_Ehdr))
+-    return 0;
+-
+   /* Check the magic numbers.  */
+-  if (!((e->e_ident[EI_MAG0] == ELFMAG0) 
+-	&& (e->e_ident[EI_MAG1] == ELFMAG1)
+-	&& (e->e_ident[EI_MAG2] == ELFMAG2) 
+-	&& (e->e_ident[EI_MAG3] == ELFMAG3)
+-	&& (e->e_ident[EI_CLASS] == ELFCLASS32) 
+-	&& (e->e_ident[EI_DATA] == ELFDATA2MSB)
+-	&& (e->e_ident[EI_VERSION] == EV_CURRENT) 
+-	&& (e->e_type == ET_REL) && (e->e_machine == EM_PPC) 
+-	&& (e->e_version == EV_CURRENT)))
+-    return 0;
+-  
+-  /* Make sure that every section is within the core.  */
+-  if (size < e->e_shoff + e->e_shentsize * e->e_shnum)
+-    return 0;
++  if (e->e_ident[EI_CLASS] != ELFCLASS32
++      || e->e_ident[EI_DATA] != ELFDATA2MSB
++      || e->e_machine != EM_PPC)
++    return grub_error (GRUB_ERR_BAD_OS, "Invalid arch specific ELF magic");
+ 
+-  return 1;
++  return GRUB_ERR_NONE;
+ }
+ 
+ 
+diff -Naupr -x CVS grub2-cvs/loader/i386/pc/multiboot.c grub2.dl/loader/i386/pc/multiboot.c
+--- grub2-cvs/loader/i386/pc/multiboot.c	2005-02-01 04:34:13.000000000 +0100
++++ grub2.dl/loader/i386/pc/multiboot.c	2005-02-01 04:35:25.000000000 +0100
+@@ -140,20 +140,18 @@ grub_rescue_cmd_multiboot (int argc, cha
+ 
+   ehdr = (Elf32_Ehdr *) buffer;
+ 
+-  if (!((ehdr->e_ident[EI_MAG0] == ELFMAG0) 
+-	&& (ehdr->e_ident[EI_MAG1] == ELFMAG1)
+-	&& (ehdr->e_ident[EI_MAG2] == ELFMAG2) 
+-	&& (ehdr->e_ident[EI_MAG3] == ELFMAG3)
+-	&& (ehdr->e_ident[EI_CLASS] == ELFCLASS32) 
+-	&& (ehdr->e_ident[EI_DATA] == ELFDATA2LSB)
+-	&& (ehdr->e_ident[EI_VERSION] == EV_CURRENT) 
+-	&& (ehdr->e_type == ET_EXEC) && (ehdr->e_machine == EM_386) 
+-	&& (ehdr->e_version == EV_CURRENT)))
++  if (grub_dl_check_header (ehdr, sizeof(*ehdr)))
+     {
+       grub_error (GRUB_ERR_UNKNOWN_OS, "No valid ELF header found");
+       goto fail;
+     }
+ 
++  if (ehdr->e_type != ET_EXEC)
++    {
++      grub_error (GRUB_ERR_UNKNOWN_OS, "Invalid ELF file type\n");
++      goto fail;
++    }
++
+   /* FIXME: Should we support program headers at strange locations?  */
+   if (ehdr->e_phoff + ehdr->e_phnum * ehdr->e_phentsize > GRUB_MB_SEARCH)
+     {
+diff -Naupr -x CVS grub2-cvs/loader/powerpc/ieee1275/linux.c grub2.dl/loader/powerpc/ieee1275/linux.c
+--- grub2-cvs/loader/powerpc/ieee1275/linux.c	2005-02-01 04:34:13.000000000 +0100
++++ grub2.dl/loader/powerpc/ieee1275/linux.c	2005-02-01 04:03:26.000000000 +0100
+@@ -124,15 +124,7 @@ grub_rescue_cmd_linux (int argc, char *a
+       goto fail;
+     }
+   
+-  if (!((ehdr.e_ident[EI_MAG0] == ELFMAG0) 
+-	&& (ehdr.e_ident[EI_MAG1] == ELFMAG1)
+-	&& (ehdr.e_ident[EI_MAG2] == ELFMAG2) 
+-	&& (ehdr.e_ident[EI_MAG3] == ELFMAG3)
+-	&& (ehdr.e_ident[EI_CLASS] == ELFCLASS32) 
+-	&& (ehdr.e_ident[EI_DATA] == ELFDATA2MSB)
+-	&& (ehdr.e_ident[EI_VERSION] == EV_CURRENT) 
+-	&& (ehdr.e_type == ET_EXEC) && (ehdr.e_machine == EM_PPC) 
+-	&& (ehdr.e_version == EV_CURRENT)))
++  if (grub_dl_check_header (&ehdr, sizeof(ehdr)))
+     {
+       grub_error (GRUB_ERR_UNKNOWN_OS, "No valid ELF header found");
+       goto fail;
+@@ -145,20 +137,6 @@ grub_rescue_cmd_linux (int argc, char *a
+       goto fail;
+     }
+ 
+-  if (ehdr.e_machine != EM_PPC)
+-    {
+-      grub_error (GRUB_ERR_UNKNOWN_OS,
+-		  "This ELF file is not for the PPC32\n");
+-      goto fail;
+-    }
+-  
+-  if (ehdr.e_version != EV_CURRENT)
+-    {
+-      grub_error (GRUB_ERR_UNKNOWN_OS,
+-		  "Invalid ELF version\n");
+-      goto fail;
+-    }
+-
+   /* Read the sections.  */
+   entry = ehdr.e_entry;
+   if (entry == 0xc0000000)
+diff -Naupr -x CVS grub2-cvs/util/grub-emu.c grub2.dl/util/grub-emu.c
+--- grub2-cvs/util/grub-emu.c	2005-02-01 04:34:13.000000000 +0100
++++ grub2.dl/util/grub-emu.c	2005-02-01 04:03:26.000000000 +0100
+@@ -51,11 +51,10 @@ grub_arch_modules_addr (void)
+   return 0;
+ }
+ 
+-int
+-grub_arch_dl_check_header (void *ehdr, grub_size_t size)
++grub_err_t
++grub_arch_dl_check_header (void *ehdr)
+ {
+   (void) ehdr;
+-  (void) size;
+ 
+   return GRUB_ERR_BAD_MODULE;
+ }
 
 
