@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Cg2lZ-0003gq-69
-	for mharc-grub-devel@gnu.org; Sun, 19 Dec 2004 10:14:37 -0500
+	id 1Cg2xm-0000Se-66
+	for mharc-grub-devel@gnu.org; Sun, 19 Dec 2004 10:27:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Cg2lX-0003fH-0Y
-	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:14:35 -0500
+	id 1Cg2xa-0000R0-UV
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:27:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Cg2lU-0003dx-0e
-	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:14:32 -0500
+	id 1Cg2xX-0000PJ-MM
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:26:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Cg2lT-0003du-Sz
-	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:14:31 -0500
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Cg2xX-0000Ob-Cr
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:26:59 -0500
 Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cg2YD-0002XS-J3
-	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:00:49 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cg2mM-0006bS-K0
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 10:15:26 -0500
 Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 71423F6A0243
-	for <grub-devel@gnu.org>; Sun, 19 Dec 2004 16:00:47 +0100 (CET)
+	by kotoba.storever.com (Postfix) with ESMTP id 0063DF6A0243
+	for <grub-devel@gnu.org>; Sun, 19 Dec 2004 16:15:26 +0100 (CET)
 Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	19 Dec 04 15:00:47 -0000
+	19 Dec 04 15:15:25 -0000
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 19 Dec 2004 16:00:47 +0100
+Date: Sun, 19 Dec 2004 16:15:26 +0100
 User-Agent: KMail/1.7.1
-References: <87k6rk4qnp.fsf@marco.marco-g.com>
-In-Reply-To: <87k6rk4qnp.fsf@marco.marco-g.com>
+References: <41BE9159.7010500@yahoo.fr>
+In-Reply-To: <41BE9159.7010500@yahoo.fr>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200412191600.47888.okuji@enbug.org>
-Subject: Re: PPC relocator
+Message-Id: <200412191615.26966.okuji@enbug.org>
+Subject: Re: [PATCH] normal/cmdline.c : history contains empty lines
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,22 +44,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Dec 2004 15:14:35 -0000
+X-List-Received-Date: Sun, 19 Dec 2004 15:27:03 -0000
 
-On Tuesday 14 December 2004 20:37, Marco Gerards wrote:
-> Here is the relocator for the PPC including a few changes to the
-> build script so modules can be used.  This will not give module
-> support, some other things still need to be done before that is
-> possible.  this is just the first step towards that.
+On Tuesday 14 December 2004 08:08, Vincent Pelletier wrote:
+> 2004-12-13 Vincent Pelletier <subdino2004@yahoo.fr>
+> * grub_history_get : doesn't add empty lines, exits if called with
+> NULL argument
+> * grub_cmdline_get : command is added to history after user hit
+> "return", when pressing "down" arrow when on the most recent item in
+> history an empty line is shown
 
-Good.
+I agree that empty lines should not be added into the history, but I 
+don't think it is a good idea to show an empty line when you go down 
+the history. Because I really like to have compatibility with BASH.
 
-> The relocation code for REL24 was "stolen" from glibc with a minor
-> modification to make it work for us.  I think that won't be a problem
-> because glibc is copyrighted by the FSF and it's just 5 lines. 
-> Okuji, am I right about this?
+I don't know how the current implementation behaves very well, but it 
+should work in the same way as GRUB legacy. It should be like this:
 
-No problem.
+PROMPT        HISTORY
+grub>         []
+foo[RET]
+grub>         ["foo"]
+bar[RET]
+grub>         ["foo", "bar"]
+[RET]
+grub>         ["foo", "bar"]
+[C-p]
+grub> bar     ["foo", "bar"]
+[C-n]
+grub>         ["foo", "bar"]
+[C-p]
+grub> bar     ["foo", "bar"]
+baz[RET]
+grub>         ["foo", "bar", "barbaz"]
 
 Okuji
 
