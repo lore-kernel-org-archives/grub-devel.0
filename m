@@ -1,34 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CAdiS-0004ab-EH
-	for mharc-grub-devel@gnu.org; Thu, 23 Sep 2004 20:13:36 -0400
+	id 1CAm3L-0005X0-DV
+	for mharc-grub-devel@gnu.org; Fri, 24 Sep 2004 05:07:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CAdiQ-0004aW-WB
-	for grub-devel@gnu.org; Thu, 23 Sep 2004 20:13:35 -0400
+	id 1CAm3I-0005Vf-TZ
+	for grub-devel@gnu.org; Fri, 24 Sep 2004 05:07:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CAdiP-0004aK-O6
-	for grub-devel@gnu.org; Thu, 23 Sep 2004 20:13:34 -0400
+	id 1CAm3F-0005Uk-Nc
+	for grub-devel@gnu.org; Fri, 24 Sep 2004 05:07:39 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CAdiP-0004aH-JG
-	for grub-devel@gnu.org; Thu, 23 Sep 2004 20:13:33 -0400
-Received: from [193.45.208.6] (helo=griffin.skarpodata.com)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1CAdbu-0007gF-Sh
-	for grub-devel@gnu.org; Thu, 23 Sep 2004 20:06:51 -0400
-Received: from bushwacker (183.201.216.81.s-s.siw.siwnet.net [81.216.201.183])
-	by griffin.skarpodata.com (8.12.10/8.12.10) with SMTP id
-	i8O1XI8c002117; Fri, 24 Sep 2004 03:33:18 +0200
-Date: Fri, 24 Sep 2004 02:06:44 +0200
-From: Johan Rydberg <jrydberg@night.trouble.net>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CAm3F-0005UA-GE
+	for grub-devel@gnu.org; Fri, 24 Sep 2004 05:07:37 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CAlx5-0000P1-LR
+	for grub-devel@gnu.org; Fri, 24 Sep 2004 05:01:15 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 1FF2B85D5
+	for <grub-devel@gnu.org>; Fri, 24 Sep 2004 11:01:15 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 29679-08 for <grub-devel@gnu.org>;
+	Fri, 24 Sep 2004 11:01:13 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 2FF018351
+	for <grub-devel@gnu.org>; Fri, 24 Sep 2004 11:01:13 +0200 (CEST)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id D2B6CC046
+	for <grub-devel@gnu.org>; Fri, 24 Sep 2004 11:01:12 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-Id: <20040924020644.6c89aa25.jrydberg@night.trouble.net>
-In-Reply-To: <20040923193027.GA20500@artax.karlin.mff.cuni.cz>
 References: <200409231749.01954.lists@egidy.de>
 	<20040923193027.GA20500@artax.karlin.mff.cuni.cz>
-X-Mailer: Sylpheed version 0.9.1 (GTK+ 1.2.10; i386-redhat-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Cc: 
+	<20040924020644.6c89aa25.jrydberg@night.trouble.net>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 24 Sep 2004 09:01:19 +0000
+In-Reply-To: <20040924020644.6c89aa25.jrydberg@night.trouble.net> (Johan
+	Rydberg's message of "Fri, 24 Sep 2004 02:06:44 +0200")
+Message-ID: <87sm98kpls.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: booting another system from running linux (kexec)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -42,22 +53,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Sep 2004 00:13:35 -0000
+X-List-Received-Date: Fri, 24 Sep 2004 09:07:41 -0000
 
-Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz> wrote:
+Johan Rydberg <jrydberg@night.trouble.net> writes:
 
-: Scripting and dhcp are both issues that we want in grub2. [...]
+> Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz> wrote:
+>
+> : Scripting and dhcp are both issues that we want in grub2. [...]
+>
+> Have there been any discussion on how the scripting language will look
+> like?  Will it be a simple language, specific to GRUB2, or will it
+> some other language be re-used.
 
-Have there been any discussion on how the scripting language will look
-like?  Will it be a simple language, specific to GRUB2, or will it
-some other language be re-used.
+No, there was not much discussion about this.
 
-I would love to see a powerful scripting language, something like
-Scheme.  But I'm not sure how usefull it would be.  Scheme is a very
-simple, but yet powerful language that can very well be used for
-scripting.  I'm not sure, though, that it fits into the context of
-GRUB2.
+> I would love to see a powerful scripting language, something like
+> Scheme.  But I'm not sure how usefull it would be.  Scheme is a very
+> simple, but yet powerful language that can very well be used for
+> scripting.  I'm not sure, though, that it fits into the context of
+> GRUB2.
 
-~j
+IMHO something bash-like would be the best.  Everyone knows these kind
+of languages.  And the config file will look a lot like the one of
+GRUB Legacy.
+
+That is the problem of scheme, most people don't know it.  For me it
+is important that someone who wants a simple scripting feature don't
+have to learn a completely new language.  I assume most uses of GRUB
+are not programmers.
+
+Thanks,
+Marco
+
+
+
 
 
