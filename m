@@ -1,43 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D19Qx-0004nM-AQ
-	for mharc-grub-devel@gnu.org; Tue, 15 Feb 2005 15:36:35 -0500
+	id 1D19iS-0002KB-4J
+	for mharc-grub-devel@gnu.org; Tue, 15 Feb 2005 15:54:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D19Qu-0004mM-W2
-	for grub-devel@gnu.org; Tue, 15 Feb 2005 15:36:33 -0500
+	id 1D19hy-00025I-NX
+	for grub-devel@gnu.org; Tue, 15 Feb 2005 15:54:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D19Qt-0004ls-TF
-	for grub-devel@gnu.org; Tue, 15 Feb 2005 15:36:32 -0500
+	id 1D19hr-0001x5-9Q
+	for grub-devel@gnu.org; Tue, 15 Feb 2005 15:54:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D19Ig-00028P-4H
-	for grub-devel@gnu.org; Tue, 15 Feb 2005 15:28:02 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D18bX-0005Db-Fm
-	for grub-devel@gnu.org; Tue, 15 Feb 2005 14:43:27 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 41AF48EB8
-	for <grub-devel@gnu.org>; Tue, 15 Feb 2005 20:41:44 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 21055-07 for <grub-devel@gnu.org>;
-	Tue, 15 Feb 2005 20:41:41 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 2D6DE8D99
-	for <grub-devel@gnu.org>; Tue, 15 Feb 2005 20:41:41 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id C9198C045
-	for <grub-devel@gnu.org>; Tue, 15 Feb 2005 20:41:40 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D19hp-0001jF-EL
+	for grub-devel@gnu.org; Tue, 15 Feb 2005 15:54:01 -0500
+Received: from [217.12.11.35] (helo=smtp004.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1D19Fg-0008St-CN
+	for grub-devel@gnu.org; Tue, 15 Feb 2005 15:24:56 -0500
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.34.250 with
+	plain)
+	by smtp004.mail.ukl.yahoo.com with SMTP; 15 Feb 2005 20:24:55 -0000
+Message-ID: <42125A96.2060402@yahoo.fr>
+Date: Tue, 15 Feb 2005 21:24:54 +0100
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0 (X11/20050116)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <200502142225.36773.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 15 Feb 2005 19:41:56 +0000
-In-Reply-To: <200502142225.36773.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Mon, 14 Feb 2005 22:25:36 +0100")
-Message-ID: <87sm3xy5iz.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+In-Reply-To: <200502142225.36773.okuji@enbug.org>
+X-Enigmail-Version: 0.90.0.0
+X-Enigmail-Supports: pgp-inline, pgp-mime
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Transfer-Encoding: 7bit
 Subject: Re: some design issues
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,31 +42,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Feb 2005 20:36:33 -0000
+X-List-Received-Date: Tue, 15 Feb 2005 20:54:36 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-> I think the name "menu.lst" is really strange, so I don't like it. But I 
-> don't know if grub.cfg is nice. What do you think? I sometimes think 
-> that "grubrc" might be better (like "bashrc").
+Yoshinori K. Okuji wrote:
+| 1. Pass one more argument to each command. This argument would be a
+| pointer to struct context, and contains a pointer to current menu, etc.
 
-I like grub.cfg.
+Isn't it already present ?
+There is a "nested" variable passed to menu main function, that should
+do the trick (leaving a menu which is nested would give back  the
+control to the calling menu, which would redraw itself).
 
-> Next thing. I think it is a bad idea to make the variable for a menu 
-> global, because this is not compatible with having multiple nested 
-> menus. But some commands want to access information on the environment 
-> (such as current menu). I can think of two ways to address this issue:
->
-> 1. Pass one more argument to each command. This argument would be a 
-> pointer to struct context, and contains a pointer to current menu, etc.
->
-> 2. Provide global functions to access information. These functions would 
-> have to use global variables.
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.0 (GNU/Linux)
+Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
 
-With 2 you mean that the function accesses the current menu all the
-time?  Is accessing another menu useful in some cases?
+iD8DBQFCElqWFEQoKRQyjtURAj5tAJ4vbVN/59NQcT3n1o84a+Td8lziagCdEhLY
+zQKMUM0jNWFDCWzLA2lf4/M=
+=K5m+
+-----END PGP SIGNATURE-----
 
-Thanks,
 
 
 
