@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CsNso-0008Ok-OU
-	for mharc-grub-devel@gnu.org; Sat, 22 Jan 2005 11:13:06 -0500
+	id 1CsNwS-0001x8-1s
+	for mharc-grub-devel@gnu.org; Sat, 22 Jan 2005 11:16:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CsNsl-0008NT-0x
-	for grub-devel@gnu.org; Sat, 22 Jan 2005 11:13:03 -0500
+	id 1CsNwP-0001qq-8v
+	for grub-devel@gnu.org; Sat, 22 Jan 2005 11:16:49 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CsNsk-0008NA-8U
-	for grub-devel@gnu.org; Sat, 22 Jan 2005 11:13:02 -0500
+	id 1CsNwO-0001pt-1S
+	for grub-devel@gnu.org; Sat, 22 Jan 2005 11:16:48 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CsNqm-0007yg-5Z
-	for grub-devel@gnu.org; Sat, 22 Jan 2005 11:11:00 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CsMyX-0000UK-46
-	for grub-devel@gnu.org; Sat, 22 Jan 2005 10:14:57 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id E878DA2A4; Sat, 22 Jan 2005 16:13:51 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024)
-	with ESMTP id 16317-07; Sat, 22 Jan 2005 16:13:49 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 2F75DA1ED; Sat, 22 Jan 2005 16:13:49 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP
-	id C32B5C048; Sat, 22 Jan 2005 16:13:48 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CsNqh-0007yg-JQ
+	for grub-devel@gnu.org; Sat, 22 Jan 2005 11:10:55 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CsN1b-0000s2-3j
+	for grub-devel@gnu.org; Sat, 22 Jan 2005 10:18:07 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 4DDABF8E0421
+	for <grub-devel@gnu.org>; Sat, 22 Jan 2005 16:18:05 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	22 Jan 05 15:18:05 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050122143259.GA19529@openbios.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 22 Jan 2005 15:13:37 +0000
-In-Reply-To: <20050122143259.GA19529@openbios.org> (Stefan Reinauer's
-	message of "Sat, 22 Jan 2005 15:32:59 +0100")
-Message-ID: <87oefh5wf2.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+Date: Sat, 22 Jan 2005 16:18:27 +0100
+User-Agent: KMail/1.7.1
+References: <Pine.LNX.4.58.0501121144040.9263@youzen.ext.b2.fi>
+	<873bwt7e8g.fsf@marco.marco-g.com>
+In-Reply-To: <873bwt7e8g.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Cc: duwe@suse.de
-Subject: Re: building grub on AMD64
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200501221618.27972.okuji@enbug.org>
+Subject: Re: Feature suggestion to grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,23 +45,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Jan 2005 16:13:03 -0000
+X-List-Received-Date: Sat, 22 Jan 2005 16:16:50 -0000
 
-Stefan Reinauer <stepan@openbios.org> writes:
-
-> with the attached patch grub2 can be built on AMD64 systems. 
-> It is not completely clean I would say, but it solves the problem with
-> minimum impact. 
-> Please dont tare my head off ;-) 
+On Saturday 22 January 2005 15:03, Marco Gerards wrote:
+> Aki Tossavainen <cmouse@desteem.org> writes:
+> > This is something I've been wondering a while, but would it be
+> > possible to build a "failsafe" system for grub which would work as
+> > follows:
+> >
+> > When grub loads an image and starts it, it'll write into a
+> > well-known location value (say: 0), which means that the boot has
+> > not succeeded. Then the booted system could write using a tool into
+> > the same location a value (say: 1), which means that the boot
+> > succeeded. If the computer is booted before the value has been
+> > changed, grub would choose next option or failsafe
+> > option to boot.
+> >
+> > Does this sound like something that could be made?
 >
-> It is necessary to call autoconf before the code can be used.
+> Scripting is on the TODO, it is likely that for GRUB 2 such things
+> will be made possible.  I have no idea yet how this will work...
 
-Cool.  It looks fine to me, but I have little knowledge of the build
-process, unfortunately.  I hope someone with more clue about autoconf
-have a look.
+GRUB Legacy already has this feature.
 
-Thanks,
-Marco
-
+Okuji
 
 
