@@ -1,35 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CsoJC-0004ZI-DY
-	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 15:26:06 -0500
+	id 1Csorm-0005ET-An
+	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 16:01:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CsoJ4-0004Wi-UN
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:25:59 -0500
+	id 1Csom6-0004Ax-L7
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:55:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CsoIy-0004TZ-Qv
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:25:55 -0500
+	id 1Csolt-00045t-8u
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:55:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CsoIx-0004L7-Ku
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:25:51 -0500
-Received: from [209.86.89.64] (helo=smtpauth04.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Csno0-0000L3-RR
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 14:53:52 -0500
-Received: from [63.246.184.147] (helo=[192.168.0.3])
-	by smtpauth04.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1Csno0-00021A-Gt
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 14:53:52 -0500
-Mime-Version: 1.0 (Apple Message framework v619)
-In-Reply-To: <200501232019.58638.okuji@enbug.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Csols-0003zY-Ud
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:55:45 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CsoHv-0002JO-CC
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:24:47 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 8C5178AFC
+	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 21:18:36 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 21767-10 for <grub-devel@gnu.org>;
+	Sun, 23 Jan 2005 21:18:34 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id ACC89857B
+	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 21:18:34 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 68A82C045
+	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 21:18:34 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20050123182336.GA31323@miracle>
 	<200501232019.58638.okuji@enbug.org>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <80E32375-6D78-11D9-A7B9-000A95A0560C@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Sun, 23 Jan 2005 13:53:51 -0600
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.619)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec793bf2ab9c82268835aa90b9d201142c99350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.147
+	<80E32375-6D78-11D9-A7B9-000A95A0560C@penguinppc.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 23 Jan 2005 20:18:25 +0000
+In-Reply-To: <80E32375-6D78-11D9-A7B9-000A95A0560C@penguinppc.org> (Hollis
+	Blanchard's message of "Sun, 23 Jan 2005 13:53:51 -0600")
+Message-ID: <87wtu3527i.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: iterate return values
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,24 +53,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Jan 2005 20:26:00 -0000
+X-List-Received-Date: Sun, 23 Jan 2005 21:01:48 -0000
 
-On Jan 23, 2005, at 1:19 PM, Yoshinori K. Okuji wrote:
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-> On Sunday 23 January 2005 19:23, Hollis Blanchard wrote:
->> This patch fixed it for me, tested on Apple and DOS partition maps.
+> On Jan 23, 2005, at 1:19 PM, Yoshinori K. Okuji wrote:
 >
-> I vote for not adding an additional function. I think it is simpler to
-> check an error rather than calling "present" functions. I don't want to
-> bloat the API.
+>> On Sunday 23 January 2005 19:23, Hollis Blanchard wrote:
+>>> This patch fixed it for me, tested on Apple and DOS partition maps.
+>>
+>> I vote for not adding an additional function. I think it is simpler to
+>> check an error rather than calling "present" functions. I don't want to
+>> bloat the API.
+>
+> I think "is this partition type present" is a very reasonable API to
+> support...
+>
+> What is the alternative? How would you distinguish between an iterate
+> error (like "wrong partition map type") and a hook returning 1?
 
-I think "is this partition type present" is a very reasonable API to 
-support...
+You could check for the specific error (GRUB_ERR_INCORRECT_PART or
+so).
 
-What is the alternative? How would you distinguish between an iterate 
-error (like "wrong partition map type") and a hook returning 1?
-
--Hollis
+--
+Marco
 
 
 
