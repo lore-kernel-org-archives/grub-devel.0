@@ -1,36 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CJHmo-0005ei-Cb
-	for mharc-grub-devel@gnu.org; Sun, 17 Oct 2004 16:37:50 -0400
+	id 1CJHoO-0006FP-Mt
+	for mharc-grub-devel@gnu.org; Sun, 17 Oct 2004 16:39:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CJHmm-0005ea-Tb
-	for grub-devel@gnu.org; Sun, 17 Oct 2004 16:37:48 -0400
+	id 1CJHoM-0006FJ-Ua
+	for grub-devel@gnu.org; Sun, 17 Oct 2004 16:39:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CJHmm-0005eO-HT
-	for grub-devel@gnu.org; Sun, 17 Oct 2004 16:37:48 -0400
+	id 1CJHoM-0006F7-Hx
+	for grub-devel@gnu.org; Sun, 17 Oct 2004 16:39:26 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CJHmm-0005eL-EQ
-	for grub-devel@gnu.org; Sun, 17 Oct 2004 16:37:48 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CJHfD-000533-Uy
-	for grub-devel@gnu.org; Sun, 17 Oct 2004 16:30:00 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 2BE9FF5EA492
-	for <grub-devel@gnu.org>; Sun, 17 Oct 2004 22:29:59 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CJHoM-0006F4-Fa
+	for grub-devel@gnu.org; Sun, 17 Oct 2004 16:39:26 -0400
+Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CJHgS-0005CK-H4
+	for grub-devel@gnu.org; Sun, 17 Oct 2004 16:31:16 -0400
+Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
+	id 21A25840F; Sun, 17 Oct 2004 22:31:15 +0200 (CEST)
+Date: Sun, 17 Oct 2004 22:31:15 +0200
+From: Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 17 Oct 2004 22:30:34 +0200
-User-Agent: KMail/1.6.1
-References: <20041016004802.GA13232@miracle> <87mzynj9ak.fsf@marco.marco-g.com>
-	<28ED5A02-1F85-11D9-8A15-000A95A0560C@penguinppc.org>
-In-Reply-To: <28ED5A02-1F85-11D9-8A15-000A95A0560C@penguinppc.org>
-MIME-Version: 1.0
+Message-ID: <20041017203115.GA12214@artax.karlin.mff.cuni.cz>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <87pt3kj56d.fsf@marco.marco-g.com>
+	<20041015002042.GB1434@artax.karlin.mff.cuni.cz>
+	<877jpsaiho.fsf@night.trouble.net>
+	<200410151040.13611.okuji@enbug.org>
+	<20041017184953.GA24688@artax.karlin.mff.cuni.cz>
+	<878ya5nncv.fsf@marco.marco-g.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200410172230.34551.okuji@enbug.org>
-Subject: Re: [ppc patch] ASFLAGS and CFLAGS
+In-Reply-To: <878ya5nncv.fsf@marco.marco-g.com>
+User-Agent: Mutt/1.5.6i
+Subject: Re: NESTED_FUNC_ATTR (was: Re: iso9660 support)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,14 +44,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Oct 2004 20:37:49 -0000
+X-List-Received-Date: Sun, 17 Oct 2004 20:39:27 -0000
 
-On Saturday 16 October 2004 17:07, Hollis Blanchard wrote:
-> - COMMON_ASFLAGS contains C-specific flags (-nostdinc -fno-builtin)
+> I really hope install mechanisms will not be added to grub-emu in a
+> way people will all start using it.  But that is just a matter of
+> personal taste.
+> 
 
--fno-builtin is meaningless, but -nostdinc is not. Note that we use cpp 
-for assembly preprocessing.
+Hmm, so you want to have grub-setup, and install mechanism in grub
+(because of some grub rescue floppy, or so). I thought there will be one
+mechanism common for both cases. (This is grub legacy feature, isn't
+it?)
 
-Okuji
+> Thanks,
+> Marco
+
+-- 
+                                 Tomas 'ebi' Ebenlendr
+                                 http://get.to/ebik
+                                 PF 2004.79490620573
+
 
 
