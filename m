@@ -1,34 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C7VUF-0006hR-Hq
-	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2004 04:49:59 -0400
+	id 1C7WI0-0007Hm-4L
+	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2004 05:41:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C7VUC-0006gA-Re
-	for grub-devel@gnu.org; Wed, 15 Sep 2004 04:49:57 -0400
+	id 1C7WHy-0007Hf-7V
+	for grub-devel@gnu.org; Wed, 15 Sep 2004 05:41:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C7VU7-0006em-H9
-	for grub-devel@gnu.org; Wed, 15 Sep 2004 04:49:53 -0400
+	id 1C7WHw-0007HT-Li
+	for grub-devel@gnu.org; Wed, 15 Sep 2004 05:41:21 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C7VU6-0006eg-D7
-	for grub-devel@gnu.org; Wed, 15 Sep 2004 04:49:51 -0400
-Received: from [64.4.16.92] (helo=hotmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C7VOA-0003Yv-Ik
-	for grub-devel@gnu.org; Wed, 15 Sep 2004 04:43:42 -0400
-Received: from mail pickup service by hotmail.com with Microsoft SMTPSVC;
-	Wed, 15 Sep 2004 01:22:36 -0700
-Received: from 194.7.240.2 by by22fd.bay22.hotmail.msn.com with HTTP;
-	Wed, 15 Sep 2004 08:22:35 GMT
-X-Originating-IP: [194.7.240.2]
-X-Originating-Email: [lode_leroy@hotmail.com]
-X-Sender: lode_leroy@hotmail.com
-From: "lode leroy" <lode_leroy@hotmail.com>
-To: grub-devel@gnu.org
-Bcc: 
-Date: Wed, 15 Sep 2004 10:22:35 +0200
-Mime-Version: 1.0
-Content-Type: text/plain; format=flowed
-Message-ID: <BAY22-F422XNH1yUeXE0003ed19@hotmail.com>
-X-OriginalArrivalTime: 15 Sep 2004 08:22:36.0289 (UTC)
-	FILETIME=[28120710:01C49AFD]
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C7WHw-0007HQ-Is
+	for grub-devel@gnu.org; Wed, 15 Sep 2004 05:41:20 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C7WBp-0003ME-JT
+	for grub-devel@gnu.org; Wed, 15 Sep 2004 05:35:01 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 207D7F54F85C
+	for <grub-devel@gnu.org>; Wed, 15 Sep 2004 11:35:01 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Wed, 15 Sep 2004 11:35:18 +0200
+User-Agent: KMail/1.6.1
+References: <200409141612.25330.okuji@enbug.org>
+	<87pt4oq1cw.fsf@marco.marco-g.com>
+In-Reply-To: <87pt4oq1cw.fsf@marco.marco-g.com>
+MIME-Version: 1.0
+Content-Disposition: inline
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200409151135.18142.okuji@enbug.org>
 Subject: Re: editing a menu entry
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -42,23 +43,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Sep 2004 08:49:57 -0000
+X-List-Received-Date: Wed, 15 Sep 2004 09:41:22 -0000
 
->I'd like to hear your opinion about editing a menu entry.
->
->Then, how to boot the entry?
+On Tuesday 14 September 2004 18:09, Marco Gerards wrote:
+> That is nice!  Have you thought about using tab completion here?
 
-how about double-bucky B ?
+Not yet completely. Probably we will want to have a common completion 
+routine shared by menu editing and command-line handling. In the menu 
+interface, I think we can use some different ways to show candidates 
+potentially:
 
-seriously, could you put buttons on the screen, [save] [boot] [return]
-so people could  navigate to the "[boot]" button, and press "enter"?
+1. Show a list of available things (devices/files/commands) at the 
+bottom of the screen (out of the menu box).
 
-and for the advanced users, ctrl-enter ?
+2. Split the menu box temporarily and show a list.
 
--- lode
+3. Overwrite a list on the menu box with the colors flipped (white 
+background and black foreground) temporarily.
 
-_________________________________________________________________
-Xbox: now only € 149,99! http://www.xbox.com/nl-BE
+I think 1 and 3 are zsh-like, and 1 and 2 are Emacs-like. 1 is the 
+easiest to implement, but it can show very few candidates at a time.
 
+> AFAIK emacs has combinations of keys because there are not enough
+> keys for every function.  I don't think GRUB will ever have this
+> problem so an unusual key would be the best IMHO.  It is easier for
+> users and easier to implement.
+
+Actually, we need a key to enter the command-line interface as well as 
+one to boot. So maybe C-c for a command-line and C-x for booting. I 
+don't want to use C-z, C-w or C-q, because the positions are different 
+between QWERTY and AZERTY.
+
+Okuji
 
 
