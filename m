@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BYO3W-0001La-0k
-	for mharc-grub-devel@gnu.org; Thu, 10 Jun 2004 07:49:14 -0400
+	id 1BYhip-0005DA-Ru
+	for mharc-grub-devel@gnu.org; Fri, 11 Jun 2004 04:49:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BYO3U-0001LG-90
-	for grub-devel@gnu.org; Thu, 10 Jun 2004 07:49:12 -0400
+	id 1BYhio-0005D4-AW
+	for grub-devel@gnu.org; Fri, 11 Jun 2004 04:49:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BYO3S-0001Kv-2s
-	for grub-devel@gnu.org; Thu, 10 Jun 2004 07:49:11 -0400
+	id 1BYhim-0005Ck-BX
+	for grub-devel@gnu.org; Fri, 11 Jun 2004 04:49:09 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BYO3S-0001Kj-0o
-	for grub-devel@gnu.org; Thu, 10 Jun 2004 07:49:10 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BYO26-00011f-Ub
-	for grub-devel@gnu.org; Thu, 10 Jun 2004 07:47:47 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BYhim-0005Cf-4r
+	for grub-devel@gnu.org; Fri, 11 Jun 2004 04:49:08 -0400
+Received: from [193.77.5.150] (helo=guardian.hermes.si)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BYhi0-00019i-1v
+	for grub-devel@gnu.org; Fri, 11 Jun 2004 04:48:20 -0400
+Received: from primus.hermes.si (primus.hermes.si [193.77.5.98])
+	by guardian.hermes.si (8.9.3/8.9.3) with ESMTP id KAA03061;
+	Fri, 11 Jun 2004 10:48:16 +0200 (METDST)
 Received: from localhost (localhost.localdomain [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 7534FF0D2C38
-	for <grub-devel@gnu.org>; Thu, 10 Jun 2004 07:47:41 -0400 (EDT)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 10 Jun 2004 13:51:32 +0200
-User-Agent: KMail/1.5.3
-References: <20040601121704.GA4680@artax.karlin.mff.cuni.cz>
-	<200406091622.40030.okuji@enbug.org>
-	<87y8mwkcz0.wl@pc-jeroen.dekkers.cx>
-In-Reply-To: <87y8mwkcz0.wl@pc-jeroen.dekkers.cx>
+	by primus.hermes.si (Postfix) with ESMTP
+	id 07B3873C6E; Fri, 11 Jun 2004 10:48:13 +0200 (CEST)
+Received: from primus.hermes.si ([127.0.0.1])
+	by localhost (primus.hermes.si [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 04363-05; Fri, 11 Jun 2004 10:48:12 +0200 (CEST)
+Received: from piramida.hermes.si (piramida.hermes.si [10.49.197.3])
+	by primus.hermes.si (Postfix) with ESMTP
+	id B24C773C6D; Fri, 11 Jun 2004 10:48:12 +0200 (CEST)
+Received: by piramida.hermes.si with Internet Mail Service (5.5.2657.72)
+	id <MT4R7HDK>; Fri, 11 Jun 2004 10:48:14 +0200
+Message-ID: <600B91D5E4B8D211A58C00902724252C01BC06BB@piramida.hermes.si>
+From: David Balazic <david.balazic@hermes.si>
+To: "'grub-devel@gnu.org'" <grub-devel@gnu.org>
+Date: Fri, 11 Jun 2004 10:48:13 +0200
 MIME-Version: 1.0
+X-Mailer: Internet Mail Service (5.5.2657.72)
 Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200406101351.32692.okuji@enbug.org>
-Subject: Re: normal vs. rescue mode commands
+	charset="ISO-8859-2"
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: by amavisd-new at hermes.si (internal)
+Cc: "'linux-kernel@vger.kernel.org'" <linux-kernel@vger.kernel.org>
+Subject: Grub 1 troubleshooting, linux boot delayed problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -44,44 +51,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Jun 2004 11:49:12 -0000
+X-List-Received-Date: Fri, 11 Jun 2004 08:49:10 -0000
 
-On Wednesday 09 June 2004 16:44, Jeroen Dekkers wrote:
-> The European Parliament voted against software patents last
-> time. There is a good chance they will do it next time too.
+Hi!
 
-Maybe. It depends on the coming election.
+I found no other place, so I'll ask here.
 
-> Yes, but still I don't think that we should obfuscate the module
-> names. Multiboot is already 9 letters, for example.
+I have a problem booting linux with grub ( v 0.9.something ).
 
-Why are abbreviations so bad? In fact, we use "mb" as an abbreviation of 
-multiboot in GRUB Legacy, but there is no problem with this.
+I use the commands ( in the grub shell that boots from my HD ):
+root (hd0,0)
+kernel /vmlinuz-2.6.xxx ro root=3Ddev/hda2
+initrd /initrd-2.xxx
+boot
 
-I agree that abbreviations should be avoided for ordinary users. But the 
-filenames of modules are not for ordinary users. They should be used 
-only by those who know how GRUB works more or less.
+After entering the "boot" command, the screen is cleared and then =
+nothing
+happens for 93 seconds.
+After that linux boot normally ( beginning with the message =
+"Uncompressing
+linux..." and so on ).
+If I trim the kernel command line to only "kernel /vmlinuz-2.6.xxx ro" =
+,
+then the delay is 10 seconds.
 
-The advantage of abbreviations: GRUB is compatible with all filesystems, 
-including popular ones (e.g. FAT, ISO9660, MinixFS, HFS).
+If I change the operating mode of the IDE adapter in BIOS to RAID, then =
+the
+delay is infinite ( I waited
+8 hours ). Note that GRUB still loads andit can browse and "cat" files =
+on
+the disk, so it is not a disk
+access problem.
 
-The disadvantage of them: Sometimes filenames do not tell you what they 
-are clearly.
+Can someone tell me how to find out what GRUB is doing after the "boot"
+command ?
+I tried to run "debug on" first, but it makes no change at all.
 
-For me, the advantage looks much more important, since the disadvantage 
-can be overcome with a good documentation.
+Maybe this is a linux kernel problem.
 
-> > All the essential files fit:
-> >
-> > stage1 -> 5 + 0
-> > stage2 -> 5 + 0
-> > menu.lst -> 4 + 3
->
-> Yes, but stage1.5 files don't.
+Any help appreciated !
 
-So?
+Regards,
+David Bala=BEic
 
-Okuji
+P.S.: It is a Fedora Core 2 system, the exact version numbers are
+grub-0.94-5 , kernel-2.6.5-1.358
+
+P.P.S.: I know this is Red Hat related, but my question is general : =
+What is
+happening between
+the GRUB "boot" command and linux printing "Uncompressing linux..." ?
+------------------------------------------------------------------------=
+----
+-----------
+http://noepatents.org/           Innovation, not litigation !
+---
+David Balazic                      mailto:david.balazic@hermes.si
+HERMES Softlab                 http://www.hermes-softlab.com
+Zagrebska cesta 104            Phone: +386 2 450 8851=20
+SI-2000 Maribor
+Slovenija
+------------------------------------------------------------------------=
+----
+-----------
+"Be excellent to each other." -
+Bill S. Preston, Esq. & "Ted" Theodore Logan
+------------------------------------------------------------------------=
+----
+-----------
+
+
+
+
+
+
+
 
 
 
