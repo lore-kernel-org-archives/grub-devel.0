@@ -1,35 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Br2UZ-0004Hw-St
-	for mharc-grub-devel@gnu.org; Sat, 31 Jul 2004 18:38:15 -0400
+	id 1Br2sp-0001gM-SC
+	for mharc-grub-devel@gnu.org; Sat, 31 Jul 2004 19:03:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Br2UY-0004Hh-5P
-	for grub-devel@gnu.org; Sat, 31 Jul 2004 18:38:14 -0400
+	id 1Br2so-0001gF-LH
+	for grub-devel@gnu.org; Sat, 31 Jul 2004 19:03:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Br2UX-0004HV-K8
-	for grub-devel@gnu.org; Sat, 31 Jul 2004 18:38:13 -0400
+	id 1Br2sl-0001eJ-6O
+	for grub-devel@gnu.org; Sat, 31 Jul 2004 19:03:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Br2UX-0004HS-Fc
-	for grub-devel@gnu.org; Sat, 31 Jul 2004 18:38:13 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Br2Qr-0006VE-PP
-	for grub-devel@gnu.org; Sat, 31 Jul 2004 18:34:26 -0400
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 0D7AFF0D35A2
-	for <grub-devel@gnu.org>; Sat, 31 Jul 2004 18:34:25 -0400 (EDT)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Br2sk-0001dr-QA
+	for grub-devel@gnu.org; Sat, 31 Jul 2004 19:03:14 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Br2p7-0000XM-Se
+	for grub-devel@gnu.org; Sat, 31 Jul 2004 18:59:30 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 5D01E80A8
+	for <grub-devel@gnu.org>; Sun,  1 Aug 2004 00:59:29 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 03560-07 for <grub-devel@gnu.org>;
+	Sun,  1 Aug 2004 00:59:25 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id AFCE18A75
+	for <grub-devel@gnu.org>; Sun,  1 Aug 2004 00:59:24 +0200 (CEST)
+Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id E7F66C047
+	for <grub-devel@gnu.org>; Sat, 31 Jul 2004 23:59:26 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 1 Aug 2004 00:34:30 +0200
-User-Agent: KMail/1.6.1
 References: <200407312032.27650.okuji@enbug.org>
 	<87k6wkdkhf.fsf@marco.marco-g.com>
-In-Reply-To: <87k6wkdkhf.fsf@marco.marco-g.com>
+	<200408010009.38512.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 01 Aug 2004 00:59:45 +0200
+In-Reply-To: <200408010009.38512.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Sun, 1 Aug 2004 00:09:38 +0200")
+Message-ID: <87fz77eqam.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Disposition: inline
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200408010034.30291.okuji@enbug.org>
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: usability
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,73 +53,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Jul 2004 22:38:14 -0000
+X-List-Received-Date: Sat, 31 Jul 2004 23:03:19 -0000
 
-About internationalization:
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-GRUB 2 has a goal of internationalization. Here, i18n means these things 
-(in my definition):
+> We need to discuss more on internationalization... I will post my idea 
+> about this later.
 
-- Messages can be translated
+Please do.  I know very little about this subject and I think that is
+true for many people.  I am Dutch and for Dutch (and English) ASCII
+(or anything ASCII like) is enough.
 
-- Non-ASCII characters can be used in config files
+So I don't know much about it, when it is used, etc.  But don't take
+me wrong, I find this very important.
 
-- Non-ASCII characters can be displayed
+>> If selecting a menu item is not a noop anymore it can be used already
+>> to boot.  I can implement this, if you want me to.
+>
+> I'm sorry, but I don't understand what you mean here.
 
-- Non-ASCII characters can be used in file names
+Ok.  You already implemented a very simple menu.  But when I choose an
+option, nothing happens.  It is easy to change it so it actually boots
+the option you have chosen.
 
-The last one might not be important, because you don't use non-ASCII in 
-OS image files normally (consider /boot/vmlinuz). But I think 
-filesystems should be able to list up file names with non-ASCII 
-characters at least, so that the user can see some useful information 
-on the screen when she types "ls".
+I know you want to work more on this, but I think it is important to
+have something that works in an early stage.  For the Pc and apple
+versions we have almost everything that is required.
 
-The first one should be realized in the same way as gettext, but it is 
-not implemented yet.
+> BTW, if you have any new feature you want in GRUB 2, let me know. I'm 
+> thinking these extensions:
 
-The third is possible in my test environment. I tested it with Japanese, 
-and worked fine.
+I think I told you my opinion in every case and I will continue to do
+so.
 
+> - Labelling entries
 
-When you want i18n, you need to define something about character code 
-and encodings. For now, I select Unicode as the standard character code 
-and use UTF-8 and UCS-4 as the encodings. I think this is a good idea, 
-because Unicode makes things a bit simpler than mixing a lot of code 
-(like ISO2022-JP-2). UTF-8 is used in most places, because it has a 
-good compatibility with ASCII. UCS-4 is used only in the console stuff 
-at the moment. This makes the implementation of a console device 
-easier, because you can represent each character in a fixed size (this 
-is not completely true, because of ligatures).
+What is a label used for?
 
-Therefore, you must assume that UTF-8 is used when you use strings in 
-your code. And, you must not assume that the length of a string is 
-equal to the size of the string on the screen. For example, many 
-European characters are 2-byte in UTF-8, but they are shown as 1-column 
-characters on the screen. So you must distinguish between the length 
-and the column size carefully.
+> - Tree interface
+> I'm not sure about this feature.
 
-In reality, what does the user want to do? I guess she wants to do 
-these:
+I like it.  Currently on my development box I have a boot item called
+"Network menu" (yeah, stupid name).  When I choose that it loads the
+menu.lst from my tftp server.  In that menu.lst some GNU Mach, L4 and
+toy kernels are listed.
 
-- See messages in her own language
+> - User-definable shortcuts
 
-- See titles in the menu in her own language
+Nice.
 
-- Write comments in config files in her own languages
+>> I can commit Thomas' patch for the chainloader.  I could do the other
+>> two as well, if you don't want to.
+>
+> Please. :)
 
-So I'd like to assume that config files are written in UTF-8. Maybe we 
-can support other encodings, but this requires some heuristic methods 
-or an explicit declaration of an used encoding. I feel that this is too 
-much, since people normally do not use UCS-2 or UTF-7 in text files. 
-But some people may want to use "legacy" chracter code, such as 
-ISO-8859-1 and EUC-JP.
+Ok.
 
-I'm not sure if it is better to translate error messages from commands. 
-This should be a bad idea from developers' point of view, but useful 
-for ordinary users. More thoughts are needed.
+> Not only. Currently, GRUB has no way to resolve dependencies 
+> automatically, so I want to implement this feature.
 
-Do you have any idea or question?
+I think Thomas sent in a patch for this, right?  Could you please
+review it?  You have more knowledge about module loading.
 
-Okuji
+>> What would be useful is extending the TODO if you feel important
+>> things are missing.  GRUB 2 is quite an active project (people
+>> already know it and are willing to work on it) and chances are high
+>> people want to work on things you put in the TODO.  Especially when
+>> it is networking related, from what I have noticed people want to
+>> work on it but don't really know what to do.
+>
+> I see. I will do that. But maybe we want to have Wiki? I think Wiki is 
+> very efficient to share some rough ideas, such as a TODO list. What do 
+> you think?
+
+This is a very good idea.  Can you set up a wiki?
+
+Thanks,
+Marco
+
 
 
