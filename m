@@ -1,34 +1,33 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.34)
-	id 1BRx2z-0001iX-HV
-	for mharc-grub-devel@gnu.org; Sun, 23 May 2004 13:46:05 -0400
+	id 1BRx6N-0002Xn-RE
+	for mharc-grub-devel@gnu.org; Sun, 23 May 2004 13:49:35 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.34)
-	id 1BRx2v-0001gj-TX
-	for grub-devel@gnu.org; Sun, 23 May 2004 13:46:02 -0400
+	id 1BRx6L-0002X1-4m
+	for grub-devel@gnu.org; Sun, 23 May 2004 13:49:33 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.34)
-	id 1BRweW-0005hs-0n
-	for grub-devel@gnu.org; Sun, 23 May 2004 13:21:21 -0400
-Received: from [80.190.231.112] (helo=khepri.openbios.org)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1BRweV-0005gz-BN
-	for grub-devel@gnu.org; Sun, 23 May 2004 13:20:47 -0400
-Received: from stepan by khepri.openbios.org with local (Exim 4.22)
-	id 1BRwhj-0003xO-Hs
-	for grub-devel@gnu.org; Sun, 23 May 2004 19:24:07 +0200
-Date: Sun, 23 May 2004 19:24:07 +0200
-From: Stefan Reinauer <stepan@openbios.org>
+	id 1BRx5o-0002Og-Cs
+	for grub-devel@gnu.org; Sun, 23 May 2004 13:49:31 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BRwRq-0002SF-MS
+	for grub-devel@gnu.org; Sun, 23 May 2004 13:07:43 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id BA91A1002FE0A
+	for <grub-devel@gnu.org>; Sun, 23 May 2004 13:07:32 -0400 (EDT)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20040523172407.GA15176@openbios.org>
-References: <200405221621.51788.T.E.Baldwin99@members.leeds.ac.uk>
-	<200405231903.10997.okuji@enbug.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Date: Sun, 23 May 2004 19:11:14 +0200
+User-Agent: KMail/1.5.3
+References: <200405221344.48097.timothy.baldwin1@tesco.net>
+	<871xlblbm8.fsf@marco.marco-g.com>
+In-Reply-To: <871xlblbm8.fsf@marco.marco-g.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <200405231903.10997.okuji@enbug.org>
-X-Operating-System: Linux 2.6.5-12.7-smp on an x86_64
-User-Agent: Mutt/1.5.5.1i
-X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
-	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff, (Düff)
-Subject: Re: RISC OS/ARM port
+Message-Id: <200405231911.14478.okuji@enbug.org>
+Subject: Re: Fix for rescue mode crashes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -41,25 +40,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 May 2004 17:46:04 -0000
+X-List-Received-Date: Sun, 23 May 2004 17:49:34 -0000
 
-* Yoshinori K. Okuji <okuji@enbug.org> [040523 19:03]:
-> On Saturday 22 May 2004 17:21, Timothy Baldwin wrote:
-> > How should console errors be handled? Currently they are fatal, and
-> > won't happen unless the console is redirected (assuming USB drivers
-> > don't complain).
-> 
-> I don't know. Probably there is no other way than treating them as fatal 
-> errors.
+On Sunday 23 May 2004 11:46, Marco Gerards wrote:
+> Nice catch.  Thanks a lot for fixing this.  If it is ok for Okuji I
+> will put this in.
 
-What exactly does this mean for booting? The most fatal thing for a
-bootloader to be used by server machines are error messages like "no
-keyboard found. press f1 to continue". 
+No problem...
 
-Basically, if no console is found by grub, it should continue to boot
-the default operating system. Bailing out is definitely no option.
-
-Stefan.
+Thanks,
+Okuji
 
 
 
