@@ -1,46 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C93Qr-0001il-4v
-	for mharc-grub-devel@gnu.org; Sun, 19 Sep 2004 11:16:53 -0400
+	id 1C9IGN-0001Rr-7D
+	for mharc-grub-devel@gnu.org; Mon, 20 Sep 2004 03:07:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C93Qp-0001ie-1c
-	for grub-devel@gnu.org; Sun, 19 Sep 2004 11:16:51 -0400
+	id 1C9IGL-0001RK-1f
+	for grub-devel@gnu.org; Mon, 20 Sep 2004 03:07:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C93Qn-0001iJ-I6
-	for grub-devel@gnu.org; Sun, 19 Sep 2004 11:16:50 -0400
+	id 1C9IGJ-0001R5-7j
+	for grub-devel@gnu.org; Mon, 20 Sep 2004 03:07:00 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C93Qn-0001i9-GL
-	for grub-devel@gnu.org; Sun, 19 Sep 2004 11:16:49 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C93Ki-0000ds-MN
-	for grub-devel@gnu.org; Sun, 19 Sep 2004 11:10:32 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 1B760A8E9
-	for <grub-devel@gnu.org>; Sun, 19 Sep 2004 16:51:43 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 13718-09 for <grub-devel@gnu.org>;
-	Sun, 19 Sep 2004 16:51:41 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 79A34A45C
-	for <grub-devel@gnu.org>; Sun, 19 Sep 2004 16:51:41 +0200 (CEST)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 32244C047
-	for <grub-devel@gnu.org>; Sun, 19 Sep 2004 16:51:41 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C9IGJ-0001R2-5l
+	for grub-devel@gnu.org; Mon, 20 Sep 2004 03:06:59 -0400
+Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C9IAA-0002PS-Rm
+	for grub-devel@gnu.org; Mon, 20 Sep 2004 03:00:40 -0400
+Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
+	id 6576443BF; Mon, 20 Sep 2004 08:58:46 +0200 (CEST)
+Date: Mon, 20 Sep 2004 08:58:46 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200409181632.21893.okuji@enbug.org>
-	<87brg2ms9q.fsf@marco.marco-g.com>
-	<200409191635.19746.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 19 Sep 2004 14:51:45 +0000
-In-Reply-To: <200409191635.19746.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 19 Sep 2004 16:35:19 +0200")
-Message-ID: <87r7oyl3b2.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
+Message-ID: <20040920065846.GA12554@artax.karlin.mff.cuni.cz>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20040621180005.GA11079@artax.karlin.mff.cuni.cz>
+	<87u0x4c6hq.fsf@marco.marco-g.com>
+	<20040622114156.GB21527@artax.karlin.mff.cuni.cz>
+	<874qp3wda0.fsf@marco.marco-g.com>
+	<20040623115827.GA13787@artax.karlin.mff.cuni.cz>
+	<87hdq3zmbn.fsf@marco.marco-g.com>
+	<20040917184829.GA9846@artax.karlin.mff.cuni.cz>
+	<1095447184.414b32903000e@webmail.han.nl>
+	<20040917193255.GB9846@artax.karlin.mff.cuni.cz>
+	<1095449926.414b3d46a8916@webmail.han.nl>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: terminal enhancement
+Content-Disposition: inline
+In-Reply-To: <1095449926.414b3d46a8916@webmail.han.nl>
+User-Agent: Mutt/1.5.6i
+From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
+Subject: Re: normal mode chainloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,30 +48,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Sep 2004 15:16:51 -0000
+X-List-Received-Date: Mon, 20 Sep 2004 07:07:01 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
->> What I mean is that the character 
->> 'a' always has the same size, unless you are using some ttf-fonts. 
->> Do you have bigger characters in mind?
->
-> Surely. For example, look at this one:
->
-> http://yudit.org/images/yudit-2.4.8.gif
+My current status is following: I can _load_ module (with same grub_arch_dl_relocate_symbols()),
+and with something similar to symlist.c). But I cannot execute it,
+because of i386 specific CFLAGS: -mregparm=3 -mrtd. (calling convetions)
+Posible solutions:  1) use another set of modules
+		    2) don't use -mregparm=3 -mrtd
+		    3) use __atribute__ ((regparm(3), stdcall)) for all
+		    functions that may be in modules.
 
-[...]
+More detail on the third solution:
+int EXPORT_FUNC(foo) (int HOOK(*hook) (int))
+EXPORT_FUNC(x) will expand on HOOK(x), and HOOK(x) will expand on
+    __atribute__ ((regparm(3), stdcall)) x
+when on i386.
+the hook should be also defined as follows:
+int HOOK(my_hook) (int argument) { body; }
+There can be special macros HOOK_A (and EXPORT_FUNC_A) for functions,
+that already have some __attribute__ (e.g., grub_fatal or grub_printf).
 
-> When implementing a terminal, never assume (the number of bytes) == (the 
-> number of columns) or (the number of characters) < (the number of 
-> columns). A given character can be one-column or two-column in the 
-> current implementation of GRUB. If we want to support Hindi, things 
-> will be more complicated.
 
-I understand.
+I tried to do a wrapper (fourth solution), but that is impossible
+because of hooks. (They may originate in grub_emu as well as in module).
 
-Thanks,
-Marco
+PS.: We can distinguish between modules loadable in grub-emu, and
+boottime modules (and modules wich can be used both ways). I propose to
+have some flags (as variable or somewhere in elf header).
 
+> As far as I know you could use normal GRUB modules, no?  so you can use 
+> the same normal.mod as is used boottime.
+> 
+> Would you have a problem with me trying to implement this or do you have too 
+> much already?
+> 
+> I have some problems with the implementation of the relocator for the PPC
+> and I think it is easier to debug if I can use grub-emu for this.
+> 
+> Thanks,
+> Marco
+
+-- 
+                                 Tomas 'ebi' Ebenlendr
+                                 http://get.to/ebik
+                                 PF 2004.71955727586
 
 
