@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CF2dD-00071P-LI
-	for mharc-grub-devel@gnu.org; Tue, 05 Oct 2004 23:38:23 -0400
+	id 1CF63h-00086U-Rh
+	for mharc-grub-devel@gnu.org; Wed, 06 Oct 2004 03:17:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CF2dC-00071K-2e
-	for grub-devel@gnu.org; Tue, 05 Oct 2004 23:38:22 -0400
+	id 1CF63f-00086E-JJ
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 03:17:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CF2dB-00070w-CP
-	for grub-devel@gnu.org; Tue, 05 Oct 2004 23:38:21 -0400
+	id 1CF63e-00085r-Th
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 03:17:55 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CF2dB-00070t-8R
-	for grub-devel@gnu.org; Tue, 05 Oct 2004 23:38:21 -0400
-Received: from [207.217.120.253] (helo=audiogram.mail.pas.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CF2WD-0007kL-1o
-	for grub-devel@gnu.org; Tue, 05 Oct 2004 23:31:09 -0400
-Received: from user-0vvde2s.cable.mindspring.com ([63.246.184.92]
-	helo=[10.0.0.2])
-	by audiogram.mail.pas.earthlink.net with asmtp (Exim 4.34)
-	id 1CF2WB-00036t-ME
-	for grub-devel@gnu.org; Tue, 05 Oct 2004 20:31:07 -0700
-Mime-Version: 1.0 (Apple Message framework v619)
-In-Reply-To: <871xgeu3sz.fsf@marco.marco-g.com>
-References: <Pine.LNX.4.44.0410031802510.888-100000@localhost.localdomain>
-	<871xgeu3sz.fsf@marco.marco-g.com>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <273E2AC0-1748-11D9-B4F2-000A95A0560C@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Tue, 5 Oct 2004 22:31:04 -0500
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CF63e-00085o-RP
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 03:17:54 -0400
+Received: from [80.190.231.112] (helo=khepri.openbios.org)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.34) id 1CF5wW-0005yB-31
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 03:10:32 -0400
+Received: from stepan by khepri.openbios.org with local (Exim 4.22)
+	id 1CF5wT-00084r-W9
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 09:10:29 +0200
+Date: Wed, 6 Oct 2004 09:10:29 +0200
+From: Stefan Reinauer <stepan@openbios.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.619)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec795198a9bceb4e73a3f5e0ad469b1592f4350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.92
-Subject: Re: [ppc patch] support SCSI disks
+Message-ID: <20041006071029.GA31024@openbios.org>
+References: <Pine.LNX.4.44.0410031833410.1068-100000@localhost.localdomain>
+	<87wty6sp3e.fsf@marco.marco-g.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87wty6sp3e.fsf@marco.marco-g.com>
+User-Agent: Mutt/1.4.1i
+X-Operating-System: Linux 2.6.5-7.108-smp on an x86_64
+X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
+	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
+Subject: Re: [ppc patch] soft-float
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,44 +44,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Oct 2004 03:38:22 -0000
+X-List-Received-Date: Wed, 06 Oct 2004 07:17:55 -0000
 
-On Oct 4, 2004, at 6:21 AM, Marco Gerards wrote:
->
-> As far as I am concerned this patch can be committed.  So I will do
-> that when I have the time for that.
+* Marco Gerards <metgerards@student.han.nl> [041004 13:24]:
+> > Our options are either to enable MSR:FP ourselves or to disable this 
+> > behavior. Either is easy enough, but since there is no real reason to use 
+> > FP in GRUB I chose to disable it.
+> 
+> You mean we have to choose between hardware floating point
+> calculations or doing this in software?  If it is possible, it would
+> be nice to do this in hardware, also because this will reduce the code
+> size.
+> 
+> But floating point instructions are not used that much so I will apply
+> this patch.
+ 
+Are there _any_? I would expect that a bootloader gets along nicely
+without FP instructions at all. 
 
-Great!
+I think the patch is valuable not only for those machines with FPU
+disabled, but also for those with no FPU at all..
 
->> +      else if ((! grub_strcmp (alias->type, "scsi"))
->> +	       || (! grub_strcmp (alias->type, "ide"))
->> +	       || (! grub_strcmp (alias->type, "ata")))
->
-> What I meant with my previous email was finding these aliases that
-> function as controller dynamically if possible.  But this is ok for
-> now.
-
-To handle something like USB devices, we would need to fully recurse 
-below each node. The USB bus topology is represented in device tree 
-nodes, so a USB block device could appear N levels deep below a "usb" 
-alias. Firewire may be the same way. While I do have a USB flash 
-device, my B&W G3's firmware doesn't recognize it as a block device, so 
-I can't really test. However, this code supports SCSI for now, so I 
-agree we can address the more general problem later.
-
->> +      /* XXX: Don't use hardcoded path lengths.  */
->> +      char childtype[64];
->> +      char childpath[64];
->> +      char childname[64];
->> +      char fullname[64];
->
-> I assume you tested this length is sufficient.
-
-"Works for me", but as we discussed once I would prefer a get_property 
-function that returns malloc'ed data. There may indeed be systems whose 
-bus topology is so deep that we exhaust these buffers.
-
--Hollis
+Stefan
 
 
 
