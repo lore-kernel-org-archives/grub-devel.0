@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BbpGc-0000UZ-Sa
-	for mharc-grub-devel@gnu.org; Sat, 19 Jun 2004 19:28:58 -0400
+	id 1Bbrgi-0005Hj-VT
+	for mharc-grub-devel@gnu.org; Sat, 19 Jun 2004 22:04:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BbpGb-0000T7-E4
-	for grub-devel@gnu.org; Sat, 19 Jun 2004 19:28:57 -0400
+	id 1Bbrgh-0005Ha-ES
+	for grub-devel@gnu.org; Sat, 19 Jun 2004 22:04:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BbpGY-0000Sl-OJ
-	for grub-devel@gnu.org; Sat, 19 Jun 2004 19:28:57 -0400
+	id 1Bbrgg-0005HO-3t
+	for grub-devel@gnu.org; Sat, 19 Jun 2004 22:04:03 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BbpGY-0000Sb-Mh
-	for grub-devel@gnu.org; Sat, 19 Jun 2004 19:28:54 -0400
-Received: from [212.186.54.30] (helo=blue.net.co.at)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1BbpF6-00059t-L8
-	for grub-devel@gnu.org; Sat, 19 Jun 2004 19:27:25 -0400
-Received: (qmail 12589 invoked from network); 19 Jun 2004 23:27:19 -0000
-Received: from localhost (HELO www.net.co.at) (127.0.0.1)
-	by localhost with SMTP; 19 Jun 2004 23:27:19 -0000
-Received: from red.lan ([192.168.0.11])
-	(SquirrelMail authenticated user wilhelm.moser@demos.at)
-	by www.net.co.at with HTTP; Sun, 20 Jun 2004 01:27:19 +0200 (CEST)
-Message-ID: <1705.192.168.0.11.1087687639.squirrel@www.net.co.at>
-Date: Sun, 20 Jun 2004 01:27:19 +0200 (CEST)
-From: "MOSER, Wilhelm" <wilhelm.moser@demos.at>
-To: grub-devel@gnu.org
-User-Agent: SquirrelMail/1.4.2-1.qvcs.1
-MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
-X-Priority: 3
-Importance: Normal
-Subject: Grub menu.1st - Feature request
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Bbrgf-0005HL-V0
+	for grub-devel@gnu.org; Sat, 19 Jun 2004 22:04:02 -0400
+Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Bbrf7-0000tr-TF
+	for grub-devel@gnu.org; Sat, 19 Jun 2004 22:02:26 -0400
+Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
+	id EC8FC413D; Sun, 20 Jun 2004 04:02:23 +0200 (CEST)
+Date: Sun, 20 Jun 2004 04:02:23 +0200
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20040620020223.GA2381@artax.karlin.mff.cuni.cz>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20040615113103.GA4639@artax.karlin.mff.cuni.cz>
+	<874qp9dled.fsf@marco.marco-g.com>
+	<20040618191411.GA30179@artax.karlin.mff.cuni.cz>
+	<200406191705.01343.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <200406191705.01343.okuji@enbug.org>
+User-Agent: Mutt/1.5.6i
+From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
+Subject: Re: Autoloading WAS: normal/cmdline bug & patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -43,39 +42,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Jun 2004 23:28:57 -0000
+X-List-Received-Date: Sun, 20 Jun 2004 02:04:03 -0000
 
-Hello,
-
-maybe I miss some information. I use Grub 0.93 (as it is patched for
-splashimages - debian)
-
-I use pxegrub and think I am nearly through with config. BUT there is one
-feature I darely miss:
-
-GRUB Start....
 ...
-dhcp...
-YES I have a mac address....
-tftp... OK got it.
-# mymac (best) myhostname, myip (not so good)
-load configfile (nd)/boot/somedir/mymac/menu.1st
-failed?
-ok let us use (nd)/boot/menu.1st instead
+> A. Load all modules at the start-up time.
+> 
+> B. Load modules until a module succeeds to recognize a filesystem.
+> 
+> C. Load an appropriate module using signatures or magic.
 ...
 
-Yes - there is a work around using pxelinux and load Grub from there somehow
-but this is not really homed in - isn't it.
+when we are talking about less than 16 modules of size less than 16k,
+variant B seems to be the best for me. (With already implemented lazy
+unloading of not used modules).
 
-Thank you for comments...
+When this will be done, setup can be then changed to build 'core.img'
+only with root filesystem by default. (Now I mean some 'easy' setup
+which will build image and then install grub by one command.)
+-- 
+                                 Tomas 'ebi' Ebenlendr
+                                 http://get.to/ebik
+                                 PF 2004.46765770467
 
-willi moser
-
-
-p.s:
-Besides the lack of CD support - consider the same procedure as the bios
-uses.
-Try Grub config, if it fails boot as configured with the bios (usually
-floppy,cdrom,hd0, - other devices including usb...
 
 
