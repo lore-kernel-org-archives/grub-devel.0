@@ -1,47 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CaaHS-0003P9-AR
-	for mharc-grub-devel@gnu.org; Sat, 04 Dec 2004 08:48:58 -0500
+	id 1CacWp-0005k4-7v
+	for mharc-grub-devel@gnu.org; Sat, 04 Dec 2004 11:12:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CaaHQ-0003OI-G0
-	for grub-devel@gnu.org; Sat, 04 Dec 2004 08:48:56 -0500
+	id 1CacWm-0005iL-L2
+	for grub-devel@gnu.org; Sat, 04 Dec 2004 11:12:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CaaHP-0003Ns-O6
-	for grub-devel@gnu.org; Sat, 04 Dec 2004 08:48:55 -0500
+	id 1CacWl-0005hV-NK
+	for grub-devel@gnu.org; Sat, 04 Dec 2004 11:12:55 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CaaHP-0003Np-L7
-	for grub-devel@gnu.org; Sat, 04 Dec 2004 08:48:55 -0500
+	by lists.gnu.org with esmtp (Exim 4.33)
+	id 1CacWl-0005hE-Ie; Sat, 04 Dec 2004 11:12:55 -0500
 Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Caa7U-0007X2-G8
-	for grub-devel@gnu.org; Sat, 04 Dec 2004 08:38:40 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.34)
+	id 1CacMd-0007qU-B4; Sat, 04 Dec 2004 11:02:27 -0500
 Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 96D8697F1
-	for <grub-devel@gnu.org>; Sat,  4 Dec 2004 14:15:51 +0100 (CET)
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id 5863EB9CC; Sat,  4 Dec 2004 16:40:12 +0100 (CET)
 Received: from mail-cn.han.nl ([145.74.66.11])
 	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 20564-04 for <grub-devel@gnu.org>;
-	Sat,  4 Dec 2004 14:15:49 +0100 (CET)
+	with ESMTP id 04520-04; Sat,  4 Dec 2004 16:40:10 +0100 (CET)
 Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 0A8DA8F97
-	for <grub-devel@gnu.org>; Sat,  4 Dec 2004 14:15:49 +0100 (CET)
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id A5829B9C4; Sat,  4 Dec 2004 16:40:09 +0100 (CET)
 Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id A7C28C046
-	for <grub-devel@gnu.org>; Sat,  4 Dec 2004 14:15:48 +0100 (CET)
+	by mail1.han.nl (Postfix) with ESMTP
+	id 23A37C05C; Sat,  4 Dec 2004 16:40:09 +0100 (CET)
 Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200411231701.07309.T.E.Baldwin99@members.leeds.ac.uk>
-	<200411270136.33598.T.E.Baldwin99@members.leeds.ac.uk>
-	<87is7jlf04.fsf@marco.marco-g.com>
-	<200412041027.59074.T.E.Baldwin99@members.leeds.ac.uk>
+References: <87actg8ehq.fsf@marco.marco-g.com>
+	<87oehn5a94.fsf@marco.marco-g.com> <87u0r7cjcr.fsf@marco.marco-g.com>
+	<200412031818.45358.okuji@enbug.org>
 From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 04 Dec 2004 13:14:41 +0000
-In-Reply-To: <200412041027.59074.T.E.Baldwin99@members.leeds.ac.uk> (Timothy
-	Baldwin's message of "Sat, 4 Dec 2004 10:27:58 +0000")
-Message-ID: <87653iyzlq.fsf@marco.marco-g.com>
+Date: Sat, 04 Dec 2004 15:39:02 +0000
+In-Reply-To: <200412031818.45358.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Fri, 3 Dec 2004 18:18:45 +0100")
+Message-ID: <874qj2xecp.fsf@marco.marco-g.com>
 User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: RISC OS port
+Cc: savannah-hackers@gnu.org
+Subject: Re: Partition modules
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,43 +53,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Dec 2004 13:48:56 -0000
+X-List-Received-Date: Sat, 04 Dec 2004 16:12:57 -0000
 
-Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-> On Friday 03 Dec 2004 12:53, Marco Gerards wrote:
->> Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
->> 
->> > Instead part of functionality of the stubs is included in 
->> > kern/arm/RISC_OS/startup.S, as such we are free to choose which names we use 
->> > for them. For clairity I suggest we use the standard names, as opposed to 
->> > prefixing the names with grub_RISC_OS_ or simular.
->> 
->> Better use a prefix, right?  I don't see how it will get clearer by
->> not using the prefix.
+> On Tuesday 30 November 2004 18:55, Marco Gerards wrote:
+>> Until now no-one replied.  I will apply this patch next Thursday if
+>> no one reports a problem with it.
 >
-> Using a prefix would suggest that the function was defined in
-> GRUB. Without the prefix the function is instantly recognisable
-> as a system C library function.
+> Sorry. I just forgot to reply. Your patch is ok for me.
 
-I do not agree.  The different names are used so the namespace is not
-messed up easily.  Especially for functions like strcmp, etc that is
-important.
+For some reason I can not commit this patch.  I get the following
+message:
 
-> Using standard names for externally defined functions is established
-> practise in GRUB, but previousally we have not had the choice.
+cvs commit: [15:39:54] waiting for uid65534's lock in /cvsroot/grub/grub2/disk/powerpc/ieee1275
 
-You are wrong.  Just have a look at the functions with the
-"grub_ieee1275_" prefix.  Those functions are calls into the ieee1275
-firmware.
-
->> And the coding style used in GRUB says to use 
->> prefixes, so we can better do that unless it really is not possible.
->
-> It isn't set in stone.
-
-It should be IMHO.  GRUB would become a mess if there was not a single
-coding style.
+Can someone please help me with this problem?
 
 Thanks,
 Marco
