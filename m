@@ -1,37 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CrMd4-00054D-NC
-	for mharc-grub-devel@gnu.org; Wed, 19 Jan 2005 15:40:39 -0500
+	id 1CrNTe-0005f2-LO
+	for mharc-grub-devel@gnu.org; Wed, 19 Jan 2005 16:34:58 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CrMd1-00052B-Ua
-	for grub-devel@gnu.org; Wed, 19 Jan 2005 15:40:36 -0500
+	id 1CrNTc-0005e8-Pt
+	for grub-devel@gnu.org; Wed, 19 Jan 2005 16:34:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CrMd0-00051M-OX
-	for grub-devel@gnu.org; Wed, 19 Jan 2005 15:40:34 -0500
+	id 1CrNTb-0005dX-Vj
+	for grub-devel@gnu.org; Wed, 19 Jan 2005 16:34:56 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CrMaz-0004OG-Uz
-	for grub-devel@gnu.org; Wed, 19 Jan 2005 15:38:30 -0500
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CrM42-0003xN-Ih
-	for grub-devel@gnu.org; Wed, 19 Jan 2005 15:04:26 -0500
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id A67E2F8D7D7C
-	for <grub-devel@gnu.org>; Wed, 19 Jan 2005 21:04:23 +0100 (CET)
-Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	19 Jan 05 20:04:23 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CrNMJ-0003JJ-Na
+	for grub-devel@gnu.org; Wed, 19 Jan 2005 16:27:24 -0500
+Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CrMvl-00006i-9D
+	for grub-devel@gnu.org; Wed, 19 Jan 2005 15:59:57 -0500
+Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
+	id 0EA423FE0; Wed, 19 Jan 2005 21:59:55 +0100 (CET)
+Date: Wed, 19 Jan 2005 21:59:55 +0100
+From: Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 19 Jan 2005 21:04:41 +0100
-User-Agent: KMail/1.7.1
+Message-ID: <20050119205955.GA30440@artax.karlin.mff.cuni.cz>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <E1CpUhp-000IYX-00.grub-devel-bounces+serbinenko-vova=list-ru-gnu-org@mx11.mail.ru>
 	<41ED6964.9010102@list.ru> <87oeflwp1n.fsf@marco.marco-g.com>
-In-Reply-To: <87oeflwp1n.fsf@marco.marco-g.com>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+	<200501192104.41983.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200501192104.41983.okuji@enbug.org>
+In-Reply-To: <200501192104.41983.okuji@enbug.org>
+User-Agent: Mutt/1.5.6i
 Subject: Re: Pre-alpha scripting engine
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,47 +41,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Jan 2005 20:40:37 -0000
+X-List-Received-Date: Wed, 19 Jan 2005 21:34:57 -0000
 
-On Wednesday 19 January 2005 14:01, Marco Gerards wrote:
-> But as I said before, the most important thing that needs to be done
-> is that Okuji agrees with the syntax.
+> So a scripting language should fit into the semantics of the 
+> command-line interface. For example, Lisp is not acceptable, because it 
+> is too difficult to use as a shell. I don't know if PHP-like syntax 
+> fulfills this requirement, but I don't like it very much, because PHP 
+> is really similar to Perl (which is known as a maker of write-only 
+> code).
+> 
+> I'd like to hear others' opinions. I have been thinking this issue for 
+> some years, but I still don't know a good answer.
+> 
+> Okuji
 
-Honestly speaking, I don't know.
+PHP-like thing (or embedding LUA language) seems good to me because it
+can be very small (#lines, #bytes - binary). On the other hand
+shell-like thing will know many people (but it will not be regular bash,
+with command `[', sed, and arrays and many other things that are need, when
+you want to write a complex script), so I don't know if the shell-like
+language will not be confusing because of not exactly same as sh. I'm
+woting for simple shell-like language as primal language, and for
+modules with extended languages, that can `compute' more complicated
+things. I.e. grub-commands are same for both, but in the extended
+language you can simply use asociative arrays and other advanced tools,
+that are not needed in standard (=simple) scenario.
+-- 
+                                 Tomas 'ebi' Ebenlendr
+                                 http://get.to/ebik
+                                 PF 2005.05180384323
 
-I also prefer that it looks more like BASH, but shell scripting is 
-sometimes very ugly (e.g. "i = `expr $i + 1`"). So I don't know what 
-the best is.
-
-But I bet that these should be right:
-
-- GRUB should not distinguish command execution from scripting.
-
-- The language must not enforce users to learn really new things.
-
-- The language should be flexible enough to do many things without 
-writing modules in C.
-
-The first item is a must for GRUB, because the strongest advantage in 
-GRUB is that you can do whatever at run time. Once we accept that 
-scripting can do more than from the command line, we would lose 
-complete control of booting process.
-
-I think the first one suggests that we should not have multiple 
-languages. There is a way to have multiple ones without breaking that 
-policy (i.e. embedding a language in another language), but this sounds 
-overkill to me.
-
-So a scripting language should fit into the semantics of the 
-command-line interface. For example, Lisp is not acceptable, because it 
-is too difficult to use as a shell. I don't know if PHP-like syntax 
-fulfills this requirement, but I don't like it very much, because PHP 
-is really similar to Perl (which is known as a maker of write-only 
-code).
-
-I'd like to hear others' opinions. I have been thinking this issue for 
-some years, but I still don't know a good answer.
-
-Okuji
 
 
