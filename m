@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CU5xv-00025r-Km
-	for mharc-grub-devel@gnu.org; Tue, 16 Nov 2004 11:13:59 -0500
+	id 1CU6mu-0001aD-7S
+	for mharc-grub-devel@gnu.org; Tue, 16 Nov 2004 12:06:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CU5xu-00025g-9a
-	for grub-devel@gnu.org; Tue, 16 Nov 2004 11:13:58 -0500
+	id 1CU6ms-0001Zh-8J
+	for grub-devel@gnu.org; Tue, 16 Nov 2004 12:06:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CU5xt-00025H-JK
-	for grub-devel@gnu.org; Tue, 16 Nov 2004 11:13:57 -0500
+	id 1CU6mr-0001ZH-22
+	for grub-devel@gnu.org; Tue, 16 Nov 2004 12:06:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CU5xt-00025E-Ff
-	for grub-devel@gnu.org; Tue, 16 Nov 2004 11:13:57 -0500
-Received: from [32.97.182.141] (helo=e1.ny.us.ibm.com)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1CU5ok-0001eB-BD
-	for grub-devel@gnu.org; Tue, 16 Nov 2004 11:04:30 -0500
-Received: from d01relay04.pok.ibm.com (d01relay04.pok.ibm.com [9.56.227.236])
-	by e1.ny.us.ibm.com (8.12.10/8.12.10) with ESMTP id iAGG4TFp018581
-	for <grub-devel@gnu.org>; Tue, 16 Nov 2004 11:04:29 -0500
-Received: from d01av02.pok.ibm.com (d01av02.pok.ibm.com [9.56.224.216])
-	by d01relay04.pok.ibm.com (8.12.10/NCO/VER6.6) with ESMTP id
-	iAGG4TJZ276094
-	for <grub-devel@gnu.org>; Tue, 16 Nov 2004 11:04:29 -0500
-Received: from d01av02.pok.ibm.com (loopback [127.0.0.1])
-	by d01av02.pok.ibm.com (8.12.11/8.12.11) with ESMTP id iAGG4TaD022809
-	for <grub-devel@gnu.org>; Tue, 16 Nov 2004 11:04:29 -0500
-Received: from [10.0.0.2] (sig-9-65-60-109.mts.ibm.com [9.65.60.109])
-	by d01av02.pok.ibm.com (8.12.11/8.12.11) with ESMTP id iAGG4SD7022692
-	for <grub-devel@gnu.org>; Tue, 16 Nov 2004 11:04:29 -0500
-Mime-Version: 1.0 (Apple Message framework v619)
-In-Reply-To: <87k6sm9kon.fsf@marco.marco-g.com>
-References: <20041116045636.GA3896@miracle> <87k6sm9kon.fsf@marco.marco-g.com>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <2F450DF8-37E9-11D9-BCDB-000A95A0560C@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Tue, 16 Nov 2004 10:04:24 -0600
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CU6mq-0001Z6-PK
+	for grub-devel@gnu.org; Tue, 16 Nov 2004 12:06:36 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CU6dr-0001xC-8E
+	for grub-devel@gnu.org; Tue, 16 Nov 2004 11:57:19 -0500
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 7638DA121
+	for <grub-devel@gnu.org>; Tue, 16 Nov 2004 17:47:55 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 02023-08 for <grub-devel@gnu.org>;
+	Tue, 16 Nov 2004 17:47:54 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id E39BEA14F
+	for <grub-devel@gnu.org>; Tue, 16 Nov 2004 17:47:53 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id A0425C045
+	for <grub-devel@gnu.org>; Tue, 16 Nov 2004 17:47:53 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.619)
+References: <20041116045636.GA3896@miracle> <87k6sm9kon.fsf@marco.marco-g.com>
+	<2F450DF8-37E9-11D9-BCDB-000A95A0560C@penguinppc.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 16 Nov 2004 16:47:59 +0000
+In-Reply-To: <2F450DF8-37E9-11D9-BCDB-000A95A0560C@penguinppc.org> (Hollis
+	Blanchard's message of "Tue, 16 Nov 2004 10:04:24 -0600")
+Message-ID: <87mzxhzqo0.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: [ppc patch] setjmp/longjmp
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,34 +52,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Nov 2004 16:13:58 -0000
+X-List-Received-Date: Tue, 16 Nov 2004 17:06:39 -0000
 
-On Nov 16, 2004, at 4:01 AM, Marco Gerards wrote:
->
->>   * normal/powerpc/setjmp.S (grub_setjmp): New function.
->>   (grub_longjmp): Likewise.
->
-> You can better say:
->
-> * normal/powerpc/setjmp.S: New file.
->
-> When you make a new file and you did not move old code there saying it
-> is a new file is sufficient.
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-Ok.
+> Yeah, I wasn't even going to include that part of the patch originally
+> since it breaks the build. Then I did, and forgot the changelog
+> entry. Then I didn't bother to reply to myself, since I knew you'd do
+> it for me. ;)
 
->> Index: conf/powerpc-ieee1275.rmk
-> ...
->> +	normal/powerpc/setjmp.S \
->
-> I don't see this change in your changelog entry.
+LOL!
 
-Yeah, I wasn't even going to include that part of the patch originally 
-since it breaks the build. Then I did, and forgot the changelog entry. 
-Then I didn't bother to reply to myself, since I knew you'd do it for 
-me. ;)
+Don't worry.  I will have a look at it and check in your patch myself
+including the required changes.
 
--Hollis
+Feel free to bother me about this when I forget about it.
+
+Thanks,
+Marco
 
 
 
