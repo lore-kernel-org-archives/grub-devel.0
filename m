@@ -1,34 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Con2a-0007o4-ET
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2005 13:16:20 -0500
+	id 1CotrT-00084r-EL
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2005 20:33:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Con2F-0007kf-0c
-	for grub-devel@gnu.org; Wed, 12 Jan 2005 13:15:59 -0500
+	id 1Cotpu-0007Sh-5q
+	for grub-devel@gnu.org; Wed, 12 Jan 2005 20:31:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Con29-0007hJ-Fc
-	for grub-devel@gnu.org; Wed, 12 Jan 2005 13:15:53 -0500
+	id 1Cotpf-0007M7-IS
+	for grub-devel@gnu.org; Wed, 12 Jan 2005 20:31:34 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Con29-0007fF-8q
-	for grub-devel@gnu.org; Wed, 12 Jan 2005 13:15:53 -0500
-Received: from [194.67.23.122] (helo=mx2.mail.ru)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ComlR-0007to-K3
-	for grub-devel@gnu.org; Wed, 12 Jan 2005 12:58:37 -0500
-Received: from [83.76.221.88] (port=1373 helo=[192.168.1.100])
-	by mx2.mail.ru with esmtp id 1ComlP-000Nq3-00
-	for grub-devel@gnu.org; Wed, 12 Jan 2005 20:58:35 +0300
-Message-ID: <41E56556.7030409@list.ru>
-Date: Wed, 12 Jan 2005 18:58:46 +0100
-From: Serbinenko Vova <serbinenko.vova@list.ru>
-User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <E1ColkE-000IdS-00.grub-devel-bounces+serbinenko-vova=list-ru-gnu-org@mx10.mail.ru>
-In-Reply-To: <E1ColkE-000IdS-00.grub-devel-bounces+serbinenko-vova=list-ru-gnu-org@mx10.mail.ru>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Cotpd-0007H2-UE
+	for grub-devel@gnu.org; Wed, 12 Jan 2005 20:31:25 -0500
+Received: from [209.86.89.63] (helo=smtpauth03.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CotJ0-0005t7-Nv
+	for grub-devel@gnu.org; Wed, 12 Jan 2005 19:57:42 -0500
+Received: from [63.246.184.147] (helo=[192.168.0.3])
+	by smtpauth03.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1CotIz-0005aT-A7
+	for grub-devel@gnu.org; Wed, 12 Jan 2005 19:57:41 -0500
+Mime-Version: 1.0 (Apple Message framework v619)
 Content-Transfer-Encoding: 7bit
-X-Spam: Not detected
-Subject: Re: Grub-devel Digest, Vol 11, Issue 11
+Message-Id: <1D080FCA-64FE-11D9-B21C-000A95A0560C@penguinppc.org>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+To: The development of GRUB 2 <grub-devel@gnu.org>
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Wed, 12 Jan 2005 18:57:35 -0600
+X-Mailer: Apple Mail (2.619)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79a9cba8ea18adfdc552c6e85b50b17660350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.147
+Subject: device syntax again
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,45 +40,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Jan 2005 18:16:05 -0000
+X-List-Received-Date: Thu, 13 Jan 2005 01:33:12 -0000
 
+I'd like to discuss device syntax again. Let me start by giving an 
+example. When a client is booted on an OF-based machine, it can find 
+out what the booted device and path was. This is the /chosen/bootpath 
+property. Here is the bootpath property from a briQ I just booted:
+	ok > boot net:,grubof.chrp
+	bootpath = /pci@FF500000/ethernet@7
+I would like to load a config file from the same location, so I should 
+set the GRUB environment variable "prefix".
 
->Date: Wed, 12 Jan 2005 11:44:24 +0200 (EET)
->From: Aki Tossavainen <cmouse@desteem.org>
->Subject: Feature suggestion to grub
->To: grub-devel@gnu.org
->Message-ID: <Pine.LNX.4.58.0501121144040.9263@youzen.ext.b2.fi>
->Content-Type: TEXT/PLAIN; charset=US-ASCII
->
->This is something I've been wondering a while, but would it be possible to
->build a "failsafe" system for grub which would work as follows:
->
->When grub loads an image and starts it, it'll write into a well-known
->location value (say: 0), which means that the boot has not succeeded. Then
->the booted system could write using a tool into the same location a value
->(say: 1), which means that the boot succeeded. If the computer is booted
->before the value has been changed, grub would choose next option or
->failsafe
->option to boot.
->
->Does this sound like something that could be made?
->
->---------------
->Aki Tossavainen
->cmouse@desteem.org
->
->  
->
-Now I'm writing script engine. In beta version(probably as plans are not 
-yet fixed) after I'll write hooks and arrays support. I'll write the 
-savedvars module (variables saved in file) and small C-tool to modify it 
-from OS. You'll be able to use it to do so. Soon(I think Sunday) I'll 
-mail my first(pre-alpha I suppose) version and we'll discuss about 
-priorities for future versions
+(Remember: the original problem I had regarding device syntax was use 
+of the comma in device paths. OF paths sometime contain commas, but 
+that confuses GRUB's parser, which was written when all it had to worry 
+about was the devices on a PC.)
 
--------------
-Vladimir Serbinenko
-serbinenko.vova@list.ru
-vovas at irc.gnu.org#grub
+What should I set prefix to if the bootpath property has a comma in it? 
+It is not possible to ask the user to reboot and create a devalias for 
+this device. Aside from the obvious usability issues, the devalias is 
+actually expanded to its true path for the bootpath property. You'll 
+notice above I used the alias "net", but bootpath was the full 
+"/pci@FF500000/ethernet@7".
+
+-Hollis
+
 
 
