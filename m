@@ -1,44 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D0Oqw-0005dy-OY
-	for mharc-grub-devel@gnu.org; Sun, 13 Feb 2005 13:52:19 -0500
+	id 1D0OvK-0006iZ-Be
+	for mharc-grub-devel@gnu.org; Sun, 13 Feb 2005 13:56:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D0Oqg-0005at-9O
-	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:52:02 -0500
+	id 1D0OvH-0006hI-5I
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:56:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D0OqW-0005VX-3M
-	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:51:53 -0500
+	id 1D0OvD-0006g1-AJ
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:56:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D0OqT-0005PA-RB
-	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:51:50 -0500
-Received: from [213.165.64.20] (helo=mail.gmx.net)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1D0ORY-0007yI-Ia
-	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:26:04 -0500
-Received: (qmail invoked by alias); 13 Feb 2005 18:26:00 -0000
-Received: from p3EE0F442.dip.t-dialin.net (EHLO pc1.trash.bin) (62.224.244.66)
-	by mail.gmx.net (mp025) with SMTP; 13 Feb 2005 19:26:00 +0100
-X-Authenticated: #19855039
-Received: from pc8.trash.bin (pc8.trash.bin [192.168.4.8])
-	by pc1.trash.bin (Postfix) with ESMTP id E79034B99
-	for <grub-devel@gnu.org>; Sun, 13 Feb 2005 19:25:55 +0100 (CET)
-Received: by pc8.trash.bin (Postfix, from userid 500)
-	id 77CB0448DD2; Sun, 13 Feb 2005 19:25:55 +0100 (CET)
-Date: Sun, 13 Feb 2005 19:25:55 +0100
-From: Marc-Jano Knopp <pub_ml_grub-devel@marc-jano.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D0OvC-0006ec-8N
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:56:42 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D0OfQ-0000Hc-LT
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:40:25 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 25AAB9939
+	for <grub-devel@gnu.org>; Sun, 13 Feb 2005 19:40:24 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 04823-06 for <grub-devel@gnu.org>;
+	Sun, 13 Feb 2005 19:40:22 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 5750B8BD6
+	for <grub-devel@gnu.org>; Sun, 13 Feb 2005 19:40:22 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 2447FC048
+	for <grub-devel@gnu.org>; Sun, 13 Feb 2005 19:40:22 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20050213182555.GA1267@mjk.myfqdn.de>
-References: <20050207121011.GC1380@mjk.myfqdn.de>
-	<200502102024.08157.okuji@enbug.org>
-	<20050210215112.GE3832@mjk.myfqdn.de>
-	<200502111038.56290.okuji@enbug.org>
-	<20050211120946.GA1290@mjk.myfqdn.de> <420CC284.1040900@list.ru>
-	<20050211163744.GC1290@mjk.myfqdn.de> <420CE7C7.20407@list.ru>
-Mime-Version: 1.0
+References: <20050213150520.GA4004@miracle>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 13 Feb 2005 18:40:35 +0000
+In-Reply-To: <20050213150520.GA4004@miracle> (Hollis Blanchard's message of
+	"Sun, 13 Feb 2005 09:05:20 -0600")
+Message-ID: <87is4wtiak.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <420CE7C7.20407@list.ru>
-User-Agent: Mutt/1.5.1i
-X-Y-GMX-Trusted: 0
-Subject: Re: [Suggestion] LILO-like direct menu item access && scripting
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: [patch] ls on PPC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,65 +51,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Feb 2005 18:52:09 -0000
+X-List-Received-Date: Sun, 13 Feb 2005 18:56:47 -0000
 
-On Fri, 11 Feb 2005 at 18:13 (+0100), Serbinenko Vladimir wrote:
-> Marc-Jano Knopp wrote:
-> >On Fri, 11 Feb 2005 at 15:34 (+0100), Serbinenko Vladimir wrote:
-> >>Marc-Jano Knopp wrote:
-> >>>On Fri, 11 Feb 2005 at 10:38 (+0100), Yoshinori K. Okuji wrote:
-> >>>>On Thursday 10 February 2005 22:51, Marc-Jano Knopp wrote:
-> >>>>
-> >>>>>But as your mail left a few things open (Select or execute? Normal
-> >>>>>keys or keys with modifier? Single-letter-keys or strings?), the
-> >>>>>discussion about this would have had to be continued anyway. :-)
-> >>>>>
-> >>>>I prefer to execute it when a shortcut key is pressed. Why not?
-> >>>>       
-> >>>Because then it would not be possible to edit menu items blindly.
-> >>>For example, I could not blindly add boot parameters to the Linux
-> >>>kernel (runlevel, root=<whatever>, etc.) to override the default
-> >>>settings (which I do, indeed, e.g. for my SCSI testing machine
-> >>>which varying disks with varying partition layout connected, so that
-> >>>fixed menu items don't help).
-> >>>
-> >>I think the best choice to do it is to bind a key like C-p to add 
-> >>parameters to the entry. Then theese parameters will be accessible as 
-> >>$1, $2, ... ($0 is a label of menu entry)
-> >
-> >Accessible to whom or what?
-> >
-> To the scripts
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-Hm. What would that be good for?
+> Turns out the `ls' module was omitted from PPC's module list. Once I
+> added it, I found it needs one more libgcc export.
 
+Yeah, that's the reason why it was turned off.  Feel free to commit
+this patch.
 
-> >My scenario would be something like this:
-> >
-> >1. Hit 's' to enter select-menu-entry-by-name mode (optional)
-> >2. Type "linux" and hit [Return] to select (not execute) menu item
-> >  "Linux 2.4"
-> >3. Hit 'e' to edit. Now the cursor could be at the end of the line
-> >  by default, so that I just need to type for example:
-> >4. " root=/dev/sdf" [Return]
-> >5. Hit [Return] again (or 'b') to boot.
-> >
-> The problem with this scenario is the determination of line by default 
-> especially for scripts. You can have a script that launches different 
-> kernels depending on condition or it can use function. Which line is the 
-> default one?
+Thanks,
+Marco
 
-Honestly: I don't understand what you mean. How would a script be
-employed in the above scenario?
-
-And why is it so difficult to determine the default line? Both the
-index of the default line (i.e. e.g. menu item number 3) and its
-initial value (like "kernel /boot/vmlinuz root=/dev/sda3") are known
-to GRUB, and so should be known to the scripting engine, too.
-
-
-Best regards
-
-  Marc-Jano
 
 
