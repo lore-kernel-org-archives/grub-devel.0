@@ -1,37 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Bd5Fj-0001cE-Rn
-	for mharc-grub-devel@gnu.org; Wed, 23 Jun 2004 06:45:15 -0400
+	id 1Bd6QD-0006MS-Lu
+	for mharc-grub-devel@gnu.org; Wed, 23 Jun 2004 08:00:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Bd5Fi-0001bx-8B
-	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:45:14 -0400
+	id 1Bd6QB-0006LK-Bw
+	for grub-devel@gnu.org; Wed, 23 Jun 2004 08:00:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Bd5Fh-0001bK-9e
-	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:45:13 -0400
+	id 1Bd6Q9-0006KK-Gm
+	for grub-devel@gnu.org; Wed, 23 Jun 2004 08:00:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Bd5Fh-0001bA-4d
-	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:45:13 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Bd6Q9-0006KD-9d
+	for grub-devel@gnu.org; Wed, 23 Jun 2004 08:00:05 -0400
 Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Bd5EA-0001en-2G
-	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:43:38 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Bd6Ob-0001GG-Ef
+	for grub-devel@gnu.org; Wed, 23 Jun 2004 07:58:30 -0400
 Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id 7B50B41E1; Wed, 23 Jun 2004 12:43:37 +0200 (CEST)
-Date: Wed, 23 Jun 2004 12:43:37 +0200
+	id 9C4DD421E; Wed, 23 Jun 2004 13:58:27 +0200 (CEST)
+Date: Wed, 23 Jun 2004 13:58:27 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20040623104337.GB6327@artax.karlin.mff.cuni.cz>
+Message-ID: <20040623115827.GA13787@artax.karlin.mff.cuni.cz>
 Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20040621180005.GA11079@artax.karlin.mff.cuni.cz>
 	<87u0x4c6hq.fsf@marco.marco-g.com>
 	<20040622114156.GB21527@artax.karlin.mff.cuni.cz>
 	<874qp3wda0.fsf@marco.marco-g.com>
-	<20040623081143.GA22132@artax.karlin.mff.cuni.cz>
-	<87wu1y644z.wl@pc-jeroen.dekkers.cx>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <87wu1y644z.wl@pc-jeroen.dekkers.cx>
+In-Reply-To: <874qp3wda0.fsf@marco.marco-g.com>
 User-Agent: Mutt/1.5.6i
 From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
-Subject: Re: Copyright crap Was: Re: normal mode chainloader
+Subject: Re: normal mode chainloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -44,124 +42,321 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jun 2004 10:45:14 -0000
+X-List-Received-Date: Wed, 23 Jun 2004 12:00:08 -0000
 
-> 
-> You should probably change "this gensymlist.sh" to "this file".
-> 
 
-Yes I should read what I copy.
-
-This should be correct (If the years match).:
+Okay, here is the patch without dependency symbol. (I hope it is GCS
+compliant now.)
 
 Changelog:
-2004-06-23  Tomas Ebenlendr  <ebik@ucw.cz>
+2004-06-21  Tomas Ebenlendr  <ebik@ucw.cz>
 
-	* autogen.sh: Add copyright.
-	* conf/i386-pc.rmk: Likewise.
-	* conf/powerpc-ieee1275.rmk: Likewise.
+	Added normal mode command `chainloader' as module chain.mod,
+	which depends on normal.mod and _chain.mod.
 
-diff -rupN -x CVS grub2_x/autogen.sh grub2_work/autogen.sh
---- grub2_x/autogen.sh	2004-06-05 00:20:17.000000000 +0200
-+++ grub2_work/autogen.sh	2004-06-23 09:59:03.000000000 +0200
-@@ -1,4 +1,15 @@
- #! /bin/sh
-+#
-+# Copyright (C) 2002  Free Software Foundation, Inc.
-+#
-+# This autogen.sh is free software; the author
-+# gives unlimited permission to copy and/or distribute it,
-+# with or without modifications, as long as this notice is preserved.
-+#
-+# This program is distributed in the hope that it will be useful,
-+# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
-+# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-+# PARTICULAR PURPOSE.
- 
- set -e
- 
+	* conf/i386-pc.rmk (pkgdata_MODULES): Add chain.mod
+	(chain_mod_SOURCES, chain_mod_CFLAGS): New module.
+	chain.mod is build from chainloader_normal.c
+	* include/grub/i386/pc/chainloader.h: New file. Exports
+	body of chainloader command.
+	* include/grub/i386/pc/loader.h (grub_rescue_cmd_chainloader):
+	Deleted prototype.
+	* loader/i386/pc/chainloader.c (grub_rescue_cmd_chainloader):
+	all but arguments parsing moved to ...
+	(grub_chainloader_cmd): ... this.
+	* loader/i386/pc/chainloader_normal.c: New file. Defines the
+	command chainloader.
+
+
 diff -rupN -x CVS grub2_x/conf/i386-pc.mk grub2_work/conf/i386-pc.mk
---- grub2_x/conf/i386-pc.mk	2004-06-23 09:58:16.000000000 +0200
-+++ grub2_work/conf/i386-pc.mk	2004-06-23 09:59:43.000000000 +0200
-@@ -1,4 +1,15 @@
- # -*- makefile -*-
-+#
-+# Copyright (C) 2002,2003,2004  Free Software Foundation, Inc.
-+#
-+# This makefile is free software; the author
-+# gives unlimited permission to copy and/or distribute it,
-+# with or without modifications, as long as this notice is preserved.
-+#
-+# This program is distributed in the hope that it will be useful,
-+# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
-+# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-+# PARTICULAR PURPOSE.
+--- grub2_x/conf/i386-pc.mk	2004-06-05 00:20:17.000000000 +0200
++++ grub2_work/conf/i386-pc.mk	2004-06-23 09:36:55.000000000 +0200
+@@ -717,7 +717,7 @@ genmoddep-util_genmoddep.d: util/genmodd
  
- COMMON_ASFLAGS = -nostdinc -fno-builtin
- COMMON_CFLAGS = -fno-builtin -mrtd -mregparm=3
+ # Modules.
+ pkgdata_MODULES = _chain.mod _linux.mod fat.mod ufs.mod ext2.mod minix.mod normal.mod hello.mod \
+-	 vga.mod font.mod _multiboot.mod ls.mod boot.mod cmp.mod cat.mod terminal.mod
++	 vga.mod font.mod _multiboot.mod ls.mod boot.mod cmp.mod cat.mod terminal.mod chain.mod
+ 
+ # For _chain.mod.
+ _chain_mod_SOURCES = loader/i386/pc/chainloader.c
+@@ -758,6 +758,45 @@ _chain_mod-loader_i386_pc_chainloader.d:
+ 
+ _chain_mod_CFLAGS = $(COMMON_CFLAGS)
+ 
++# For chain.mod.
++chain_mod_SOURCES = loader/i386/pc/chainloader_normal.c
++CLEANFILES += chain.mod mod-chain.o mod-chain.c pre-chain.o chain_mod-loader_i386_pc_chainloader_normal.o def-chain.lst und-chain.lst
++MOSTLYCLEANFILES += chain_mod-loader_i386_pc_chainloader_normal.d
++DEFSYMFILES += def-chain.lst
++UNDSYMFILES += und-chain.lst
++
++chain.mod: pre-chain.o mod-chain.o
++	-rm -f $@
++	$(LD) -r -o $@ $^
++	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
++
++pre-chain.o: chain_mod-loader_i386_pc_chainloader_normal.o
++	-rm -f $@
++	$(LD) -r -o $@ $^
++
++mod-chain.o: mod-chain.c
++	$(CC) $(CPPFLAGS) $(CFLAGS) $(chain_mod_CFLAGS) -c -o $@ $<
++
++mod-chain.c: moddep.lst genmodsrc.sh
++	sh $(srcdir)/genmodsrc.sh 'chain' $< > $@ || (rm -f $@; exit 1)
++
++def-chain.lst: pre-chain.o
++	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 chain/' > $@
++
++und-chain.lst: pre-chain.o
++	echo 'chain' > $@
++	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
++
++chain_mod-loader_i386_pc_chainloader_normal.o: loader/i386/pc/chainloader_normal.c
++	$(CC) -Iloader/i386/pc -I$(srcdir)/loader/i386/pc $(CPPFLAGS) $(CFLAGS) $(chain_mod_CFLAGS) -c -o $@ $<
++
++chain_mod-loader_i386_pc_chainloader_normal.d: loader/i386/pc/chainloader_normal.c
++	set -e; 	  $(CC) -Iloader/i386/pc -I$(srcdir)/loader/i386/pc $(CPPFLAGS) $(CFLAGS) $(chain_mod_CFLAGS) -M $< 	  | sed 's,chainloader_normal\.o[ :]*,chain_mod-loader_i386_pc_chainloader_normal.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
++
++-include chain_mod-loader_i386_pc_chainloader_normal.d
++
++chain_mod_CFLAGS = $(COMMON_CFLAGS)
++
+ # For fat.mod.
+ fat_mod_SOURCES = fs/fat.c
+ CLEANFILES += fat.mod mod-fat.o mod-fat.c pre-fat.o fat_mod-fs_fat.o def-fat.lst und-fat.lst
 diff -rupN -x CVS grub2_x/conf/i386-pc.rmk grub2_work/conf/i386-pc.rmk
---- grub2_x/conf/i386-pc.rmk	2004-06-23 09:58:16.000000000 +0200
-+++ grub2_work/conf/i386-pc.rmk	2004-06-23 10:00:47.000000000 +0200
-@@ -1,4 +1,15 @@
- # -*- makefile -*-
-+#
-+# Copyright (C) 2002,2003,2004  Free Software Foundation, Inc.
-+#
-+# This makefile is free software; the author
-+# gives unlimited permission to copy and/or distribute it,
-+# with or without modifications, as long as this notice is preserved.
-+#
-+# This program is distributed in the hope that it will be useful,
-+# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
-+# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-+# PARTICULAR PURPOSE.
+--- grub2_x/conf/i386-pc.rmk	2004-06-05 00:20:17.000000000 +0200
++++ grub2_work/conf/i386-pc.rmk	2004-06-23 09:36:55.000000000 +0200
+@@ -74,12 +74,16 @@ genmoddep_SOURCES = util/genmoddep.c
  
- COMMON_ASFLAGS = -nostdinc -fno-builtin
- COMMON_CFLAGS = -fno-builtin -mrtd -mregparm=3
-diff -rupN -x CVS grub2_x/conf/powerpc-ieee1275.mk grub2_work/conf/powerpc-ieee1275.mk
---- grub2_x/conf/powerpc-ieee1275.mk	2004-06-05 00:20:17.000000000 +0200
-+++ grub2_work/conf/powerpc-ieee1275.mk	2004-06-23 10:00:36.000000000 +0200
-@@ -1,5 +1,15 @@
+ # Modules.
+ pkgdata_MODULES = _chain.mod _linux.mod fat.mod ufs.mod ext2.mod minix.mod normal.mod hello.mod \
+-	 vga.mod font.mod _multiboot.mod ls.mod boot.mod cmp.mod cat.mod terminal.mod
++	 vga.mod font.mod _multiboot.mod ls.mod boot.mod cmp.mod cat.mod terminal.mod chain.mod
+ 
+ # For _chain.mod.
+ _chain_mod_SOURCES = loader/i386/pc/chainloader.c
+ _chain_mod_CFLAGS = $(COMMON_CFLAGS)
+ 
++# For chain.mod.
++chain_mod_SOURCES = loader/i386/pc/chainloader_normal.c
++chain_mod_CFLAGS = $(COMMON_CFLAGS)
++
+ # For fat.mod.
+ fat_mod_SOURCES = fs/fat.c
+ fat_mod_CFLAGS = $(COMMON_CFLAGS)
+diff -rupN -x CVS grub2_x/include/grub/i386/pc/chainloader.h grub2_work/include/grub/i386/pc/chainloader.h
+--- grub2_x/include/grub/i386/pc/chainloader.h	1970-01-01 01:00:00.000000000 +0100
++++ grub2_work/include/grub/i386/pc/chainloader.h	2004-06-23 09:36:55.000000000 +0200
+@@ -0,0 +1,34 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2004  Free Software Foundation, Inc.
++ *
++ *  This program is free software; you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation; either version 2 of the License, or
++ *  (at your option) any later version.
++ *
++ *  This program is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with this program; if not, write to the Free Software
++ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
++ */
++
++#ifndef GRUB_CHAINLOADER_MACHINE_HEADER
++#define GRUB_CHAINLOADER_MACHINE_HEADER	1
++
++#include <grub/dl.h>
++
++/* Common function for normal and rescue mode commands. */
++typedef enum
++  {
++    GRUB_CHAINLOADER_FORCE = 0x1
++  } grub_chainloader_flags_t;
++
++void EXPORT_FUNC(grub_chainloader_cmd) (const char * file,
++					grub_chainloader_flags_t flags);
++
++#endif /* GRUB_CHAINLOADER_MACHINE_HEADER */
+diff -rupN -x CVS grub2_x/include/grub/i386/pc/loader.h grub2_work/include/grub/i386/pc/loader.h
+--- grub2_x/include/grub/i386/pc/loader.h	2004-06-05 00:20:17.000000000 +0200
++++ grub2_work/include/grub/i386/pc/loader.h	2004-06-23 09:48:43.000000000 +0200
+@@ -1,6 +1,6 @@
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2002,2003  Free Software Foundation, Inc.
++ *  Copyright (C) 2002,2003,2004  Free Software Foundation, Inc.
+  *
+  *  This program is free software; you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -41,7 +41,8 @@ void EXPORT_FUNC(grub_multiboot_real_boo
+ 
+ /* It is necessary to export these functions, because normal mode commands
+    reuse rescue mode commands.  */
+-void grub_rescue_cmd_chainloader (int argc, char *argv[]);
++/* FIXME: These commands should be divided to argument parsing and real work,
++   and moved to respective headers.  */
+ void grub_rescue_cmd_linux (int argc, char *argv[]);
+ void grub_rescue_cmd_initrd (int argc, char *argv[]);
+ void grub_rescue_cmd_multiboot (int argc, char *argv[]);
+diff -rupN -x CVS grub2_x/loader/i386/pc/chainloader.c grub2_work/loader/i386/pc/chainloader.c
+--- grub2_x/loader/i386/pc/chainloader.c	2004-06-05 00:20:18.000000000 +0200
++++ grub2_work/loader/i386/pc/chainloader.c	2004-06-23 09:49:04.000000000 +0200
+@@ -1,7 +1,7 @@
+ /* chainloader.c - boot another boot loader */
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2002  Free Software Foundation, Inc.
++ *  Copyright (C) 2002,2004  Free Software Foundation, Inc.
+  *
+  *  This program is free software; you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -20,6 +20,7 @@
+ 
+ #include <grub/loader.h>
+ #include <grub/machine/loader.h>
++#include <grub/machine/chainloader.h>
+ #include <grub/file.h>
+ #include <grub/err.h>
+ #include <grub/device.h>
+@@ -82,28 +83,15 @@ grub_chainloader_unload (void)
+ }
+ 
+ void
+-grub_rescue_cmd_chainloader (int argc, char *argv[])
++grub_chainloader_cmd(const char * filename, grub_chainloader_flags_t flags)
+ {
+   grub_file_t file = 0;
+   grub_uint16_t signature;
+-  int force = 0;
+ 
+   grub_dl_ref (my_mod);
+   
+-  if (argc > 0 && grub_strcmp (argv[0], "--force") == 0)
+-    {
+-      force = 1;
+-      argc--;
+-      argv++;
+-    }
+ 
+-  if (argc == 0)
+-    {
+-      grub_error (GRUB_ERR_BAD_ARGUMENT, "no file specified");
+-      goto fail;
+-    }
 -
- # -*- makefile -*-
-+#
-+# Copyright (C) 2002,2003,2004  Free Software Foundation, Inc.
-+#
-+# This makefile is free software; the author
-+# gives unlimited permission to copy and/or distribute it,
-+# with or without modifications, as long as this notice is preserved.
-+#
-+# This program is distributed in the hope that it will be useful,
-+# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
-+# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-+# PARTICULAR PURPOSE.
+-  file = grub_file_open (argv[0]);
++  file = grub_file_open (filename);
+   if (! file)
+     goto fail;
  
- COMMON_ASFLAGS = -nostdinc -fno-builtin -D__ASSEMBLY__
- COMMON_CFLAGS = -fno-builtin -D__ASSEMBLY__
-diff -rupN -x CVS grub2_x/conf/powerpc-ieee1275.rmk grub2_work/conf/powerpc-ieee1275.rmk
---- grub2_x/conf/powerpc-ieee1275.rmk	2004-06-05 00:20:17.000000000 +0200
-+++ grub2_work/conf/powerpc-ieee1275.rmk	2004-06-23 10:00:07.000000000 +0200
-@@ -1,5 +1,15 @@
--
- # -*- makefile -*-
-+#
-+# Copyright (C) 2002,2003,2004  Free Software Foundation, Inc.
-+#
-+# This makefile is free software; the author
-+# gives unlimited permission to copy and/or distribute it,
-+# with or without modifications, as long as this notice is preserved.
-+#
-+# This program is distributed in the hope that it will be useful,
-+# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
-+# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-+# PARTICULAR PURPOSE.
+@@ -119,7 +107,8 @@ grub_rescue_cmd_chainloader (int argc, c
  
- COMMON_ASFLAGS = -nostdinc -fno-builtin -D__ASSEMBLY__
- COMMON_CFLAGS = -fno-builtin -D__ASSEMBLY__
+   /* Check the signature.  */
+   signature = *((grub_uint16_t *) (0x7C00 + GRUB_DISK_SECTOR_SIZE - 2));
+-  if (signature != grub_le_to_cpu16 (0xaa55) && ! force)
++  if (signature != grub_le_to_cpu16 (0xaa55)
++      && ! (flags & GRUB_CHAINLOADER_FORCE))
+     {
+       grub_error (GRUB_ERR_BAD_OS, "invalid signature");
+       goto fail;
+@@ -137,6 +126,25 @@ grub_rescue_cmd_chainloader (int argc, c
+   grub_dl_unref (my_mod);
+ }
+ 
++static void
++grub_rescue_cmd_chainloader (int argc, char *argv[])
++{
++  grub_chainloader_flags_t flags = 0;
++
++  if (argc > 0 && grub_strcmp (argv[0], "--force") == 0)
++    {
++      flags |= GRUB_CHAINLOADER_FORCE;
++      argc--;
++      argv++;
++    }
++
++  if (argc == 0)
++      grub_error (GRUB_ERR_BAD_ARGUMENT, "no file specified");
++  else
++    grub_chainloader_cmd (argv[0], flags);
++}
++
++
+ static const char loader_name[] = "chainloader";
+ 
+ GRUB_MOD_INIT
+diff -rupN -x CVS grub2_x/loader/i386/pc/chainloader_normal.c grub2_work/loader/i386/pc/chainloader_normal.c
+--- grub2_x/loader/i386/pc/chainloader_normal.c	1970-01-01 01:00:00.000000000 +0100
++++ grub2_work/loader/i386/pc/chainloader_normal.c	2004-06-23 09:41:58.000000000 +0200
+@@ -0,0 +1,56 @@
++/* chainloader_normal.c - boot another boot loader */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2004  Free Software Foundation, Inc.
++ *
++ *  This program is free software; you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation; either version 2 of the License, or
++ *  (at your option) any later version.
++ *
++ *  This program is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with this program; if not, write to the Free Software
++ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
++ */
++
++#include <grub/machine/chainloader.h>
++#include <grub/err.h>
++#include <grub/normal.h>
++#include <grub/dl.h>
++
++static const struct grub_arg_option options[] =
++  {
++    {"force", 'f', 0, "Skip bootsector magic number test.", 0, 0},
++    {0, 0, 0, 0, 0, 0}
++  };
++
++static grub_err_t
++chainloader_command (struct grub_arg_list *state,
++		     int argc, char **args)
++{
++  grub_chainloader_flags_t flags = state[0].set ? GRUB_CHAINLOADER_FORCE : 0 ;
++  if (argc == 0)
++    grub_error (GRUB_ERR_BAD_ARGUMENT, "no file specified");
++  else
++    grub_chainloader_cmd(args[0],flags);
++  return grub_errno;
++}
++
++GRUB_MOD_INIT
++{
++  (void)mod; /*To stop warning */
++  grub_register_command ("chainloader", chainloader_command,
++			  GRUB_COMMAND_FLAG_BOTH,
++			  "chainloader [options] FILE",
++			  "Prepare to boot another boot loader", options);
++}
++
++GRUB_MOD_FINI
++{
++  grub_unregister_command ("chainloader");
++}
 -- 
                                  Tomas 'ebi' Ebenlendr
                                  http://get.to/ebik
-                                 PF 2004.47685289542
+                                 PF 2004.4769815384
 
 
 
