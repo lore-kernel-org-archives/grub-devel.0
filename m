@@ -1,44 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CuEPp-0000MJ-6x
-	for mharc-grub-devel@gnu.org; Thu, 27 Jan 2005 13:30:49 -0500
+	id 1CuFWQ-0000A2-Fc
+	for mharc-grub-devel@gnu.org; Thu, 27 Jan 2005 14:41:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CuEKT-0007cA-Ei
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 13:25:17 -0500
+	id 1CuFWM-00007V-DP
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:41:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CuEKJ-0007YJ-2A
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 13:25:10 -0500
+	id 1CuFWJ-000052-33
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:41:36 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CuEKI-0007O8-By
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 13:25:06 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CuDxL-00074I-Tf
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 13:01:24 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 5867EA894
-	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 19:01:22 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 06867-08 for <grub-devel@gnu.org>;
-	Thu, 27 Jan 2005 19:01:21 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 7339EA87F
-	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 19:01:21 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 3667FC047
-	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 19:01:21 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <41F923CE.8090107@wp.pl> <41F929B2.90800@list.ru>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 27 Jan 2005 18:01:14 +0000
-In-Reply-To: <41F929B2.90800@list.ru> (Serbinenko Vladimir's message of
-	"Thu, 27 Jan 2005 18:49:38 +0100")
-Message-ID: <87zmyusqdx.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CuFVL-0007P3-Bz
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:40:35 -0500
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CuEq4-00046z-Q1
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 13:57:57 -0500
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 2E6407019B
+	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 20:57:56 +0200 (EET)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 25608-15 for <grub-devel@gnu.org>;
+	Thu, 27 Jan 2005 20:57:55 +0200 (EET)
+Received: from [157.24.102.107] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id BB90770198
+	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 20:57:55 +0200 (EET)
+Message-ID: <41F939B5.2040308@nic.fi>
+Date: Thu, 27 Jan 2005 20:57:57 +0200
+From: chaac <chaac@nic.fi>
+User-Agent: Mozilla Thunderbird 1.0 (Windows/20041206)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: diskette boot loader
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200501231528.59397.okuji@enbug.org> <41F3D46E.7060007@nic.fi>
+	<87acr05b00.fsf@marco.marco-g.com>
+In-Reply-To: <87acr05b00.fsf@marco.marco-g.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+X-Virus-Scanned: by lut.fi
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: config file
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,19 +49,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Jan 2005 18:30:47 -0000
+X-List-Received-Date: Thu, 27 Jan 2005 19:41:40 -0000
 
-Serbinenko Vladimir <serbinenko.vova@list.ru> writes:
+Marco Gerards wrote:
+> chaac <chaac@nic.fi> writes:
+>=20
+>>btw. is anyone working with that VESA support? :)... Last time there
+>>were couple of people that stated that they would work on it so as I
+>>had limited time then I didn't start.
+>=20
+> I planned working on it, but feel free to work on it.  Please tell me
+> if you do so.
+>=20
+>>I might be interested working on other GFX topics too.
+>=20
+> What do you have in mind?
 
-> P.S. This is *GRUB 2 developpement* list. For the questions like yours
-> there are an irc chanel
-
-Right.  And normally you can better ask questions about GRUB on
-bug-grub@gnu.org.  This list is for development of GRUB 2 only.  It's
-weird that there are this many off-topic email's lately...
+I haven't checked recently a code base, but better Unicode font support=20
+would be a nice idea. Maybe to add some kind of eye candy when=20
+processing or waiting something. If you look at SuSE's modified version=20
+of GRUB-legacy there are some animations on it and some menus to select=20
+language and help. In help there are some sub help pages with selectable=20
+links.
 
 Thanks,
-Marco
-
+Vesa J=E4=E4skel=E4inen
 
 
