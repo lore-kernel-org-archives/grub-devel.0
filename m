@@ -1,35 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BtbRo-0001Ot-Bq
-	for mharc-grub-devel@gnu.org; Sat, 07 Aug 2004 20:22:00 -0400
+	id 1BtqDS-0001kd-4B
+	for mharc-grub-devel@gnu.org; Sun, 08 Aug 2004 12:08:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BtbRn-0001NF-66
-	for grub-devel@gnu.org; Sat, 07 Aug 2004 20:21:59 -0400
+	id 1BtqDR-0001kA-69
+	for grub-devel@gnu.org; Sun, 08 Aug 2004 12:08:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BtbRl-0001MK-Ja
-	for grub-devel@gnu.org; Sat, 07 Aug 2004 20:21:58 -0400
+	id 1BtqDO-0001ho-A2
+	for grub-devel@gnu.org; Sun, 08 Aug 2004 12:08:08 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BtbRl-0001MH-GC
-	for grub-devel@gnu.org; Sat, 07 Aug 2004 20:21:57 -0400
+	by lists.gnu.org with esmtp (Exim 4.33)
+	id 1BtqDM-0001fg-Dh; Sun, 08 Aug 2004 12:08:04 -0400
 Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BtbNp-0007gP-Sa
-	for grub-devel@gnu.org; Sat, 07 Aug 2004 20:17:54 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34)
+	id 1Btq9J-0000ub-RS; Sun, 08 Aug 2004 12:03:54 -0400
 Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 0BADEF0D47AC
-	for <grub-devel@gnu.org>; Sat,  7 Aug 2004 20:17:52 -0400 (EDT)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by kotoba.storever.com (Postfix) with ESMTP
+	id 5528BF0D47A2; Sun,  8 Aug 2004 12:03:53 -0400 (EDT)
+From: "Yoshinori K. Okuji" <okuji@gnu.org>
+Organization: FSF
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 8 Aug 2004 02:18:04 +0200
+Date: Sun, 8 Aug 2004 18:04:08 +0200
 User-Agent: KMail/1.6.1
-References: <87smazdlik.fsf@marco.marco-g.com>
-In-Reply-To: <87smazdlik.fsf@marco.marco-g.com>
 MIME-Version: 1.0
 Content-Disposition: inline
 Content-Type: text/plain;
-  charset="iso-8859-1"
+  charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Message-Id: <200408080218.05357.okuji@enbug.org>
-Subject: Re: GRUB webpage
+Message-Id: <200408081804.08175.okuji@gnu.org>
+Cc: bug-grub@gnu.org
+Subject: wiki improved a bit
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,35 +41,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Aug 2004 00:21:59 -0000
+X-List-Received-Date: Sun, 08 Aug 2004 16:08:09 -0000
 
-On Saturday 07 August 2004 17:18, Marco Gerards wrote:
-> If someone has another suggestion to prevent confusion, please tell
-> me.  As I know very little about webpages (and because of the lack of
-> interest in webpages) all I will do for the GRUB webpage is updating
-> the text.
->
-> Okuji, can I commit this patch?
+I've filled up more info in the wiki:
 
-No. I don't think it will improve things very much. As I have already 
-said (maybe twice), the cause is the structure rather than the text 
-itself.
+http://www.autistici.org/grub/
 
-Marco, I'd like to note one thing. AFAIK, no programmer is really 
-interested in web pages, especially about the design. Probably this is 
-the nature of most programmers, since they are not technically 
-interesting. But web pages are still good means of assisting 
-development. They reduce the cost of development by directing people to 
-right places and they help development itself by attracting more people 
-to the project.
+I will add more articles later. I have already written a lot about the 
+internals in Japanese, but I must translate them to English, since I 
+may not expect that many people start to study Japanese for GRUB. ;)
 
-Here I don't claim that you should work on web pages, but I claim that 
-*someone* must work on them seriously anyway, and I myself don't want 
-to work on them very much, like you.
-
-This might sound arrogant, but I really want someone but me for this 
-kind of work, because it does not require much knowledge about GRUB and 
-I do a lot of legwork for GRUB already.
+To bug-grub: I don't think there is much interest in this wiki as for 
+GRUB Legacy, since the development is not active any longer. But if 
+anyone wants to have a wiki space for GRUB Legacy, feel free to add 
+text to it. To avoid name conflicts, always use GrubLegacy as a prefix 
+if you make any new wiki tags for GRUB Legacy.
 
 Okuji
 
