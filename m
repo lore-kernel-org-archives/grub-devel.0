@@ -1,44 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Cqz2d-0006K8-VZ
-	for mharc-grub-devel@gnu.org; Tue, 18 Jan 2005 14:29:28 -0500
+	id 1Cqzfy-0006gt-Na
+	for mharc-grub-devel@gnu.org; Tue, 18 Jan 2005 15:10:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Cqz2a-0006IW-Fw
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 14:29:24 -0500
+	id 1Cqzfs-0006en-Ov
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 15:10:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Cqz2V-0006GO-9e
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 14:29:20 -0500
+	id 1Cqzfp-0006dv-UW
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 15:09:58 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Cqz2U-0006Dk-Pn
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 14:29:18 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cqybc-0006D6-S9
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 14:01:33 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 3A6818F1F
-	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 19:56:07 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 14067-08 for <grub-devel@gnu.org>;
-	Tue, 18 Jan 2005 19:56:06 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 117F98D12
-	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 19:56:06 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id C23A9C047
-	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 19:56:05 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <E1CpUhp-000IYX-00.grub-devel-bounces+serbinenko-vova=list-ru-gnu-org@mx11.mail.ru>
-	<41E813E7.9070206@list.ru>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 18 Jan 2005 18:55:50 +0000
-In-Reply-To: <41E813E7.9070206@list.ru> (Serbinenko Vladimir's message of
-	"Fri, 14 Jan 2005 19:48:07 +0100")
-Message-ID: <87zmz6in2h.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Cqzfp-0006dc-Ne
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 15:09:57 -0500
+Received: from [194.67.23.122] (helo=mx2.mail.ru)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CqzQJ-0002E9-HA
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 14:53:55 -0500
+Received: from [81.62.37.121] (port=1332 helo=[192.168.1.100])
+	by mx2.mail.ru with esmtp id 1CqzQH-0009Xv-00
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 22:53:53 +0300
+Message-ID: <41ED6964.9010102@list.ru>
+Date: Tue, 18 Jan 2005 20:54:12 +0100
+From: Serbinenko Vladimir <serbinenko.vova@list.ru>
+User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <E1CpUhp-000IYX-00.grub-devel-bounces+serbinenko-vova=list-ru-gnu-org@mx11.mail.ru>	<41E813E7.9070206@list.ru>
+	<87zmz6in2h.fsf@marco.marco-g.com>
+In-Reply-To: <87zmz6in2h.fsf@marco.marco-g.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam: Not detected
 Subject: Re: Pre-alpha scripting engine
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,39 +42,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Jan 2005 19:29:26 -0000
+X-List-Received-Date: Tue, 18 Jan 2005 20:10:04 -0000
 
-Serbinenko Vladimir <serbinenko.vova@list.ru> writes:
+Marco Gerards wrote:
 
-> Script syntax description:
-> I took PHP-syntax as a base
+>Can you please explain how the parser itself works?  What kind of
+>parser is it, something about the scanner perhaps, etc?
+>
+>  
+>
+It's two times parser. First time it removes comments and creates 
+function list.Then it launches "script_load" function. Real script 
+execution is in script_execute. This function detects what structure is 
+used. IF it's a loop it makes a recursive call. If it's  return, 
+brake,... if return value and status(why exited?) for expressions it 
+uses recursive function script_eval_expr. It checks the type of first 
+token(string,function, variable,...) ,calculates it and stores to cur, 
+then it repeats until end of expression. If it's an operator it can be 
+unary operator only if cur==NULL. Then it determines the part of 
+expression that must be passed as right argument
+Ex: $a+$b*$c When it finds+ cur contains $a so it's binary+ right part 
+is $b*$c as priority of * is bigger than binary+.
+Then it invokes corresponding function(in that case script_arith). There 
+are some special operators like ?:, ||, &&,... that control execution so 
+they must be calculated directly in script_eval_expr and so .func_do=NULL
+Function script_parse_args converts script-like argument to internal 
+format. Function import_args imports arguments to local environment. 
+script_exec_* are made to call different functions. For information 
+about other functions just mail me or wait alpha-beta version where I'll 
+add some comments
 
-Personally I would prefer something like a bash like syntax, but ok...
+>>For now all script files must be made of functions and nothing except
+>>functions. All other will be ignored. Function must be declared as:
+>>function [global] <function
+>>name>([$arg1[=defval1]][,$arg2[=defval2]][,...]){
+>>    <function body here>
+>>}
+>>    
+>>
+>
+>How about grub.cfg?  It would be nice if it would be possible to embed
+>code there.
+>
+>  
+>
+You can just write in grub.cfg
+insmod script
+script <file>
+And there is no mess between  scripts and shell(however shell functions 
+can be used by scripts...will in alpha)
 
-Assuming you want this to applied to CVS, Okuji has to agree with this
-first.  Okuji, what is your opinion on this?
+>>Notes:
+>>    
+>>
+>[...]
+>  
+>
+>>Spaces in (type) are not supported,
+>>    
+>>
+>
+>Sorry, I don't understand this one.
+>
+>  
+>
+in PHP you can write (   int   ), (   int),  (int   ),  (int
+),... and so on but  current version supports only (int), (bool) and (str)
 
-Can you please explain how the parser itself works?  What kind of
-parser is it, something about the scanner perhaps, etc?
-
-> For now all script files must be made of functions and nothing except
-> functions. All other will be ignored. Function must be declared as:
-> function [global] <function
-> name>([$arg1[=defval1]][,$arg2[=defval2]][,...]){
->     <function body here>
-> }
-
-How about grub.cfg?  It would be nice if it would be possible to embed
-code there.
-
-> Notes:
-[...]
-> Spaces in (type) are not supported,
-
-Sorry, I don't understand this one.
-
-Thanks,
-Marco
+>Thanks,
+>Marco
+>
+>
+>
+>_______________________________________________
+>Grub-devel mailing list
+>Grub-devel@gnu.org
+>http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>  
+>
 
 
 
