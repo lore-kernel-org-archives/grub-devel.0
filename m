@@ -1,32 +1,42 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.34)
-	id 1BONq9-0000e7-Lv
-	for mharc-grub-devel@gnu.org; Thu, 13 May 2004 17:34:05 -0400
+	id 1BOOBy-0004C5-77
+	for mharc-grub-devel@gnu.org; Thu, 13 May 2004 17:56:38 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.34)
-	id 1BONq5-0000bE-KZ
-	for grub-devel@gnu.org; Thu, 13 May 2004 17:34:01 -0400
+	id 1BOOBq-0004AW-Iu
+	for grub-devel@gnu.org; Thu, 13 May 2004 17:56:30 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.34)
-	id 1BONpW-0000Li-Gm
-	for grub-devel@gnu.org; Thu, 13 May 2004 17:33:59 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BONe7-0005Us-2p
-	for grub-devel@gnu.org; Thu, 13 May 2004 17:21:39 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 3EB561EACAB51
-	for <grub-devel@gnu.org>; Thu, 13 May 2004 17:21:37 -0400 (EDT)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	id 1BOOBG-0003mR-LJ
+	for grub-devel@gnu.org; Thu, 13 May 2004 17:56:27 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BOOBE-0003jx-4s
+	for grub-devel@gnu.org; Thu, 13 May 2004 17:55:54 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 8020A8483
+	for <grub-devel@gnu.org>; Thu, 13 May 2004 23:53:10 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 32718-02 for <grub-devel@gnu.org>;
+	Thu, 13 May 2004 23:53:09 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 9A9A584A7
+	for <grub-devel@gnu.org>; Thu, 13 May 2004 23:53:08 +0200 (CEST)
+Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 99656C045
+	for <grub-devel@gnu.org>; Thu, 13 May 2004 22:53:03 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 13 May 2004 23:25:13 +0200
-User-Agent: KMail/1.5.3
-References: <200405100340.47184.mjflick@theblob.org>
-In-Reply-To: <200405100340.47184.mjflick@theblob.org>
+References: <87ekpoe3qx.fsf@marco.marco-g.com>
+	<200405132330.45053.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Thu, 13 May 2004 23:55:13 +0200
+In-Reply-To: <200405132330.45053.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Thu, 13 May 2004 23:30:45 +0200")
+Message-ID: <87d658c7r2.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200405132325.13332.okuji@enbug.org>
-Subject: Re: New GRUB web page layout
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Subject: Re: UFS support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -39,76 +49,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 May 2004 21:34:02 -0000
+X-List-Received-Date: Thu, 13 May 2004 21:56:36 -0000
 
-Thank you, Michael.
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-On Monday 10 May 2004 09:40, Michael J. Flickinger wrote:
-> I updated http://www.gnu.org/software/grub/ with a new layout, akin
-> to that of gnu classpath.
-> (just wait for the changes to be pushed from cvs to the webserver)
+> On Thursday 13 May 2004 17:38, Marco Gerards wrote:
+>> - minixfs
+>
+> If you can, please add support for version 2 as well. Currently, GRUB 
+> Legacy supports only version 1 (I have a patch for version 2 locally, 
+> though).
 
-That's great.
+Ok.  That is not hard to do.
 
-> I'd like some feedback on what you all think of it.
-> (As in what you think of the layout and what could be improved upon.)
+>> If I forgot to mention one important filesystem, please tell me.
+>> Requests for less important are of course welcome, but do not expect
+>> anything.
+>
+> Probably these are less important, but some people would want these:
+>
+> - cramfs
+> - squashfs
+> - jffs
+> - jffs2
+> - ntfs
 
-My feeling is that it would be nicer to split the page. For example, the 
-menu could be like this:
+I will keep those in mind, but no promises. (I haven't even heard
+about the first 4).
 
-==============
-GNU GRUB
-
-  Home
-
-GRUB Legacy
-
-  Download
-  FAQ
-  Manual
-  Bug Reports
-  Development
-
-GRUB 2
-
-  Download
-  FAQ
-  Bug Reports
-  Development
-
-Links
-==============
-
-Then, we could split the page into these:
-
-grub.en.html
-grub-legacy.en.html
-grub-legacy-faq.en.html
-grub-2.en.html
-grub-2-faq.en.html
-grub-links.en.html
-
-Or, if you want, these could be more:
-
-grub.en.html
-grub-legacy-download.en.html
-grub-legacy-faq.en.html
-grub-legacy-bugs.en.html
-grub-legacy-devel.en.html
-grub-2-download.en.html
-grub-2-faq.en.html
-grub-2-bugs.en.html
-grub-2-devel.en.html
-grub-links.en.html
-
-I'd like to have many small pages rather than a few big pages, because 
-the menu can be out of your display when you see the bottom of a page.
-
-To split it to many pages, it would be necessary to use a kind of 
-preprocessor for HTML, because all HTML files should share the same 
-menu.
-
-Okuji
+--
+Marco
 
 
 
