@@ -1,39 +1,34 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1BGzU1-0005cF-DX
-	for mharc-grub-devel@gnu.org; Fri, 23 Apr 2004 08:08:41 -0400
+	id 1BH0Wa-0004gp-CK
+	for mharc-grub-devel@gnu.org; Fri, 23 Apr 2004 09:15:24 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1BGzTy-0005bd-UA
-	for grub-devel@gnu.org; Fri, 23 Apr 2004 08:08:38 -0400
+	id 1BH0WJ-0004ZF-AF
+	for grub-devel@gnu.org; Fri, 23 Apr 2004 09:15:07 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1BGzTP-0005SO-5I
-	for grub-devel@gnu.org; Fri, 23 Apr 2004 08:08:35 -0400
-Received: from [213.228.0.80] (helo=postfix2-c.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BGzTG-0005Rs-5X
-	for grub-devel@gnu.org; Fri, 23 Apr 2004 08:07:54 -0400
-Received: from postfix4-2.free.fr (postfix4-2.free.fr [213.228.0.176])
-	by postfix2-c.free.fr (Postfix) with ESMTP id 1334B43A2AE
-	for <grub-devel@gnu.org>; Fri, 23 Apr 2004 13:39:22 +0200 (CEST)
-Received: from openbrick.enbug.org (boitelle-1-82-66-127-114.fbx.proxad.net
-	[82.66.127.114])
-	by postfix4-2.free.fr (Postfix) with ESMTP id 515709241A
-	for <grub-devel@gnu.org>; Fri, 23 Apr 2004 13:38:51 +0200 (CEST)
-Received: from localhost (localhost [127.0.0.1])
-	by openbrick.enbug.org (Postfix) with ESMTP id 446C5177500
-	for <grub-devel@gnu.org>; Fri, 23 Apr 2004 15:39:52 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	id 1BH0Vg-00046i-A7
+	for grub-devel@gnu.org; Fri, 23 Apr 2004 09:15:00 -0400
+Received: from [80.190.231.112] (helo=khepri.openbios.org)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.30) id 1BH0HQ-0007xb-Dg
+	for grub-devel@gnu.org; Fri, 23 Apr 2004 08:59:44 -0400
+Received: from stepan by khepri.openbios.org with local (Exim 4.22)
+	id 1BH0J8-00056V-G2
+	for grub-devel@gnu.org; Fri, 23 Apr 2004 15:01:30 +0200
+Date: Fri, 23 Apr 2004 15:01:30 +0200
+From: Stefan Reinauer <stepan@openbios.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 23 Apr 2004 13:42:10 +0200
-User-Agent: KMail/1.5.3
+Message-ID: <20040423130130.GB18733@openbios.org>
 References: <20040423034250.GA9407@cefala.org>
-In-Reply-To: <20040423034250.GA9407@cefala.org>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	<200404231342.10697.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200404231342.10697.okuji@enbug.org>
-Subject: Re: creating a new ethernet driver
+In-Reply-To: <200404231342.10697.okuji@enbug.org>
+X-Operating-System: Linux 2.6.4-8-smp on an x86_64
+User-Agent: Mutt/1.5.5.1i
+X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
+	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff, (Düff)
+Subject: Re: creating a new driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -46,18 +41,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Apr 2004 12:08:39 -0000
+X-List-Received-Date: Fri, 23 Apr 2004 13:15:10 -0000
 
-On Friday 23 April 2004 05:42, nwerneck@cefala.org wrote:
-> If I adapt a Linux driver for an ethernet card to Etherboot=B4s
-> specifications, how easy is it to make it work with GRUB?  I have 8
-> machines with ASUS a7n8x-e mainboards, and I=B4m willing to try the
-> challange...
+* Yoshinori K. Okuji <okuji@enbug.org> [040423 13:42]:
+> On Friday 23 April 2004 05:42, nwerneck@cefala.org wrote:
+> > If I adapt a Linux driver for an ethernet card to Etherboot?s
+> > specifications, how easy is it to make it work with GRUB?  I have 8
+> > machines with ASUS a7n8x-e mainboards, and I?m willing to try the
+> > challange...
+> 
+> GRUB 2 does not have network support yet, so I'm sure that it would be 
+> hard work.
 
-GRUB 2 does not have network support yet, so I'm sure that it would be=20
-hard work.
+Has there been any discussion with the development folks of other bootloaders?
+It'd sure enough make sense to coordinate such things with etherboot
+and/or filo to prevent duplicate work being done.
 
-Okuji
+I've been reusing the grub filesystem drivers in OpenBIOS and I was
+really happy that it was so easy to get a vfs together to include those
+without changes.
+
+I've started cleaning them up to be both 64bit and big-endian clean, but
+there's some places left that need further fixing. If grub2 aims at
+being more than an x86-only project, it would make sense to include
+these fixes in grub2 as well. Also the grub filesystem driver interface 
+could use some cleanup to make it even simpler. Really rewriting things
+from scratch would be overkill though..
+
+   Regards,
+     Stefan
+
 
 
 
