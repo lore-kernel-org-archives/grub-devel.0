@@ -1,44 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BXyB5-0002EE-2K
-	for mharc-grub-devel@gnu.org; Wed, 09 Jun 2004 04:11:19 -0400
+	id 1BY14n-00067L-QI
+	for mharc-grub-devel@gnu.org; Wed, 09 Jun 2004 07:17:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BXyB3-0002Dt-EJ
-	for grub-devel@gnu.org; Wed, 09 Jun 2004 04:11:17 -0400
+	id 1BY14m-00065j-6o
+	for grub-devel@gnu.org; Wed, 09 Jun 2004 07:17:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BXyB2-0002DT-8D
-	for grub-devel@gnu.org; Wed, 09 Jun 2004 04:11:17 -0400
+	id 1BY14k-00064Z-Vk
+	for grub-devel@gnu.org; Wed, 09 Jun 2004 07:16:59 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BXyB2-0002DQ-54
-	for grub-devel@gnu.org; Wed, 09 Jun 2004 04:11:16 -0400
-Received: from [212.250.162.6] (helo=fep05-winn.mailhost.ntl.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BXyAM-0006tw-IR
-	for grub-devel@gnu.org; Wed, 09 Jun 2004 04:10:34 -0400
-Received: from bfg.majoroak.f2s.com ([217.137.179.28])
-	by fep05-winn.mailhost.ntl.com with SMTP id
-	<20040609081031.POUN4546.fep05-winn.mailhost.ntl.com@bfg.majoroak.f2s.com>
-	for <grub-devel@gnu.org>; Wed, 9 Jun 2004 09:10:31 +0100
-Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.32)
-	id 1BXosf-0003Kq-SD
-	for grub-devel@gnu.org; Tue, 08 Jun 2004 23:15:42 +0100
-Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
-	Tue, 08 Jun 2004 23:15:41 +0100 (BST)
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BY14k-000615-QL
+	for grub-devel@gnu.org; Wed, 09 Jun 2004 07:16:58 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BY13a-0008Qw-M0
+	for grub-devel@gnu.org; Wed, 09 Jun 2004 07:15:47 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 9019315F5281A
+	for <grub-devel@gnu.org>; Wed,  9 Jun 2004 07:15:43 -0400 (EDT)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 8 Jun 2004 16:21:26 +0100
-User-Agent: KMail/1.6.2
-References: <200405221621.51788.T.E.Baldwin99@members.leeds.ac.uk>
-	<200405311209.42401.T.E.Baldwin99@members.leeds.ac.uk>
-	<200406011930.36235.okuji@enbug.org>
-In-Reply-To: <200406011930.36235.okuji@enbug.org>
+Date: Wed, 9 Jun 2004 13:19:34 +0200
+User-Agent: KMail/1.5.3
+References: <20040601121704.GA4680@artax.karlin.mff.cuni.cz>
+	<200406041324.42057.okuji@enbug.org>
+	<20040606105515.GA25078@artax.karlin.mff.cuni.cz>
+In-Reply-To: <20040606105515.GA25078@artax.karlin.mff.cuni.cz>
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature";
-	micalg=pgp-sha1; boundary="Boundary-02=_3ldxA01o9LRppIf";
-	charset="iso-8859-1"
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-Message-Id: <200406081621.27587.T.E.Baldwin99@members.leeds.ac.uk>
-From: Timothy Baldwin <T.E.Baldwin99@members.leeds.ac.uk>
-X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
-Sender: Timothy Baldwin <tim@majoroak.f2s.com>
-Subject: Re: RISC OS/ARM port
+Content-Disposition: inline
+Message-Id: <200406091319.34017.okuji@enbug.org>
+Subject: Re: normal vs. rescue mode commands
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -51,71 +44,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Jun 2004 08:11:17 -0000
+X-List-Received-Date: Wed, 09 Jun 2004 11:17:00 -0000
 
-
---Boundary-02=_3ldxA01o9LRppIf
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-
-On Tuesday 01 June 2004 18:30, Yoshinori K. Okuji wrote:
-> On Monday 31 May 2004 13:09, Timothy Baldwin wrote:
-> > The filing system API is older (before 1982), and well documented,
-> > and has been used by 1000's or more released programs, the newer (1st
-> > version of RISC OS at about 1987, with later revsions) block device
-> > API has been used by about 10 released programs. Any comparisons with
-> > PC BIOSes are irrelevant.
+On Sunday 06 June 2004 12:55, Tomas Ebenlendr wrote:
+> > 1. Generate two versions for each loader from the same source code.
+> >
+> > This case compiles the same source code twice to generate two
+> > different loaders for rescue mode and normal mode. Basically, the
+> > version for rescue mode would be a subset of the version for normal
+> > mode. This makes redundant binary code, but the maintainability is
+> > not very bad.
 >
-> Where is the documentation on the API? Is it possible to get it online?
+> This looks like best solution for me, also the 'normal' mode loader
+> may depend on 'rescue' mode loader and use some of its functions.
+> This looks like most 'clean' way. If we want that users won't be
+> confused by 2 modules doing the same, we can add 'automatic module
+> load support' which will load modules-normal_mode_extensions of
+> loaded loaders to normal mode.
 
-Sorry for the slow replay.
+Ok. As others seem to have no opinion, let's go in this way.
 
-Official documention exists as PDFs on CD-ROM and out of print, slightly ou=
-t=20
-of date books as the RISC OS Programmer's Reference Manual. (PRM)
+Then, how about the naming convention? We need to have a standard way to 
+distinguish between normal mode loaders and rescue mode loaders by file 
+names. That is why I prefixed loaders with '_'. But I don't think an 
+underscore is so good.
 
-Third party documention covering most system calls (SWIs), but no overview,=
- is=20
-available online at:
+And, at the same time, I'd like to make all filenames fit into the 
+DOS-style (8.3 filenames), so that we don't need to use VFAT on FAT 
+filesystems. I think this is better, because Microsoft claims that they 
+have a software patent about the long filename extension... *sigh*
 
-> I'd like to look at it.
+What do you think?
 
-Unfortunately it is in non-standard format and the programs to convert to H=
-TML=20
-seem broken. However it a text based markup language in a continuous=20
-allocation filesystem, so a text file viewer/editor which copes with illega=
-l=20
-characters should suffice.
+Okuji
 
-=46or the block device (except CDs) interface lookup FileCore, for the FS=20
-interface lookup FileSwitch, OS_File, OS_Find, OS_BPut, OS_BGet, OS_Args,=20
-OS_GBPB and OS_FSControl.
-
-I point out that R0 to R15 are CPU registers, and "pointer to FileCore=20
-instance private word" should be "contents of word pointed to by FileCore=20
-instance private word".
-
-=2D-=20
-Member AFFS, WYLUG, SWP (UK), ANL, RESPECT, Leeds SA, Leeds Anti-war coalit=
-ion
-No to software patents!    No to DRM/EUCD - hands off our computers!
-
-
-
---Boundary-02=_3ldxA01o9LRppIf
-Content-Type: application/pgp-signature
-Content-Description: signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.2.4 (GNU/Linux)
-
-iD8DBQBAxdl3jXSPyZ9/z+QRAqLmAKCBozgQIAW+uU/eFsT4iAfDTLEZOACgz0o3
-rOtEksnQI5JmXQD6Bephh8U=
-=C16W
------END PGP SIGNATURE-----
-
---Boundary-02=_3ldxA01o9LRppIf--
 
 
