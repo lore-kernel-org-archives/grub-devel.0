@@ -1,34 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CP3EF-0005oT-Uy
-	for mharc-grub-devel@gnu.org; Tue, 02 Nov 2004 13:18:00 -0500
+	id 1CSxOw-0007hI-Ki
+	for mharc-grub-devel@gnu.org; Sat, 13 Nov 2004 07:53:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CP3EE-0005no-0u
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 13:17:58 -0500
+	id 1CSxOu-0007gb-AN
+	for grub-devel@gnu.org; Sat, 13 Nov 2004 07:53:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CP3EC-0005mp-FG
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 13:17:56 -0500
+	id 1CSxOt-0007gI-Lh
+	for grub-devel@gnu.org; Sat, 13 Nov 2004 07:53:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CP3EC-0005mL-C0
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 13:17:56 -0500
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CP366-00025q-TO
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 13:09:35 -0500
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id 8A03B4266; Tue,  2 Nov 2004 19:09:33 +0100 (CET)
-Date: Tue, 2 Nov 2004 19:09:33 +0100
-From: Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CSxOt-0007g7-Ik
+	for grub-devel@gnu.org; Sat, 13 Nov 2004 07:53:07 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CSxFx-0005DE-A3
+	for grub-devel@gnu.org; Sat, 13 Nov 2004 07:43:53 -0500
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 8520DABEE
+	for <grub-devel@gnu.org>; Sat, 13 Nov 2004 13:32:12 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 29618-03 for <grub-devel@gnu.org>;
+	Sat, 13 Nov 2004 13:32:11 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id F127AAC1E
+	for <grub-devel@gnu.org>; Sat, 13 Nov 2004 13:32:10 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id AD270C04A
+	for <grub-devel@gnu.org>; Sat, 13 Nov 2004 13:32:10 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20041102180933.GA17476@artax.karlin.mff.cuni.cz>
-Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <238F4F30-2C82-11D9-8335-000A95A0560C@penguinppc.org>
-	<20041102065601.GA7820@artax.karlin.mff.cuni.cz>
-	<5B626A3A-2CE1-11D9-8335-000A95A0560C@penguinppc.org>
-Mime-Version: 1.0
+References: <200410091742.27861.T.E.Baldwin99@members.leeds.ac.uk>
+	<20041015000737.GA1434@artax.karlin.mff.cuni.cz>
+	<87hdow1cfo.fsf@marco.marco-g.com>
+	<200410151413.48143.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sat, 13 Nov 2004 12:32:13 +0000
+In-Reply-To: <200410151413.48143.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Fri, 15 Oct 2004 14:13:48 +0200")
+Message-ID: <87654a0w1e.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5B626A3A-2CE1-11D9-8335-000A95A0560C@penguinppc.org>
-User-Agent: Mutt/1.5.6i
-Subject: Re: partition map reorganization
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Subject: Re: [patch] Dynamic Loader Bugs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,30 +54,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Nov 2004 18:17:58 -0000
+X-List-Received-Date: Sat, 13 Nov 2004 12:53:08 -0000
 
-> I don't understand what you mean, can you provide an example of how it 
-> would be used by arch-neutral code? If you're thinking of something 
-> like this:
-> 	switch (p->type) {
-> 		case DOS_PARTITION:
-> 			name = dos_get_name(p);
-> 			break;
-> 		case APPLE_PARTITION:
-> 			name = apple_get_name(p);
-> 			break;
-> 	}
-> ... then that is much better handled by calling through the disk->ops 
-> function pointers:
-> 	name = grub_partition_get_name(p);
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-Ok. This was not clear to me. I saw no connection between ops and
-struct. So, struct type must be "given" together with ops.
+> On Friday 15 October 2004 12:51, Marco Gerards wrote:
+>> I really hope these two patches can be applied ASAP.  AFAIK
+>> assignment papers are not required for bug fixes like these.  Okuji,
+>> am I right about this and can I apply this patch?
+>
+> They are required even for bug fixes. Copyright is independent of the 
+> purpose of text.
 
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.8382375468
+Can I apply the full patch now?  This patch and Tomas' are required to
+get modules loading working on the PPC.  And this is a high priority
+for me at the moment.
+
+Thanks,
+Marco
 
 
 
