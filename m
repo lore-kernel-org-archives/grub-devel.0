@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CibOH-00058d-Vp
-	for mharc-grub-devel@gnu.org; Sun, 26 Dec 2004 11:37:10 -0500
+	id 1CidFR-0006ce-S9
+	for mharc-grub-devel@gnu.org; Sun, 26 Dec 2004 13:36:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CibOG-00058X-RI
-	for grub-devel@gnu.org; Sun, 26 Dec 2004 11:37:08 -0500
+	id 1CidFP-0006cY-W7
+	for grub-devel@gnu.org; Sun, 26 Dec 2004 13:36:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CibOG-00058I-8o
-	for grub-devel@gnu.org; Sun, 26 Dec 2004 11:37:08 -0500
+	id 1CidFP-0006cB-7W
+	for grub-devel@gnu.org; Sun, 26 Dec 2004 13:36:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CibOG-000589-4X
-	for grub-devel@gnu.org; Sun, 26 Dec 2004 11:37:08 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CibDR-0004IE-Ev
-	for grub-devel@gnu.org; Sun, 26 Dec 2004 11:25:57 -0500
-Received: from vscan-ca.han.nl (mars.han.nl [145.74.129.116])
-	by mail-cn.han.nl (Postfix) with ESMTP id 77E6098B2
-	for <grub-devel@gnu.org>; Sun, 26 Dec 2004 17:21:57 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.51])
-	by vscan-ca.han.nl (mars.han.nl [145.74.129.116]) (amavisd-new,
-	port 10024) with LMTP id 09169-05-74 for <grub-devel@gnu.org>;
-	Sun, 26 Dec 2004 17:21:53 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 9EFD598D1
-	for <grub-devel@gnu.org>; Sun, 26 Dec 2004 17:21:53 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 5B6F1C057
-	for <grub-devel@gnu.org>; Sun, 26 Dec 2004 17:21:53 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CidFP-0006c8-4o
+	for grub-devel@gnu.org; Sun, 26 Dec 2004 13:36:07 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cid3l-0006We-6P
+	for grub-devel@gnu.org; Sun, 26 Dec 2004 13:24:05 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id E7CFEF7698C3
+	for <grub-devel@gnu.org>; Sun, 26 Dec 2004 19:24:03 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	26 Dec 04 18:24:03 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 26 Dec 2004 19:24:17 +0100
+User-Agent: KMail/1.7.1
 References: <200412260238.58036.okuji@enbug.org>
-	<87652pl09z.fsf@marco.marco-g.com>
 	<200412261529.42676.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 26 Dec 2004 16:21:11 +0000
-In-Reply-To: <200412261529.42676.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 26 Dec 2004 15:29:42 +0100")
-Message-ID: <87wtv5jaiw.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	<87wtv5jaiw.fsf@marco.marco-g.com>
+In-Reply-To: <87wtv5jaiw.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-ca.han.nl
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200412261924.17096.okuji@enbug.org>
 Subject: Re: fosdem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,48 +46,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Dec 2004 16:37:09 -0000
+X-List-Received-Date: Sun, 26 Dec 2004 18:36:08 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Sunday 26 December 2004 17:21, Marco Gerards wrote:
+> Right, and I know that.  That is the reason why I want to give a talk
+> at the Hurd developers room.  As for a lightning talk, they are too
+> short and I am not a good public speaker.  Perhaps another time,
+> sorry...
 
-> I'd like to describe my idea. The meaning of attending a conference is, 
-> in my definition, to meet people. With this opportunity, you can get 
-> touch with other developers and sometimes they are extremely talented. 
-> So this may give more developers, this may give you enlightenment (such 
-> as really new ideas) or this may give you more good friends. In any 
-> case, this is very useful for your life.
+Ok. I may not force you to do that. :)
 
-Right, and I know that.  That is the reason why I want to give a talk
-at the Hurd developers room.  As for a lightning talk, they are too
-short and I am not a good public speaker.  Perhaps another time,
-sorry...
+I appreciate if someone else is willing.
 
-> I myself don't plan to do this, because I'm not active at the moment, I 
-> think I will have to make one (not for GRUB, though) in LSM/RMLL next 
-> year again, and I'd like someone else to do this. 
+> May I ask what kind of talk you will give there?
 
-May I ask what kind of talk you will give there?
+ERP5. I didn't want to say this here, since it sounds like an 
+advertisement, even if it is Free Software. If you want to know more, 
+please use a search engine. I'm not willing to talk about this in 
+details in this mailing list.
 
-> The last reason is important for me, since becoming a presentator is
-> the only way to obtain public interest on you, if you are not the
-> project maintainer. I personally believe that all developers should
-> be appreciated equally, but people only see maintainers in
-> reality. I feel this is unfair.
+BTW, my talk in RMLL 2004 was not successful... I had assumed that the 
+audience would be mainly computer gurus, so I had made a technical 
+presentation. But the audience was mainly managers, and so they were 
+expecting a more business-oriented presentation. I must have been more 
+like a sales man. The audience of RMLL is truly unpredictable for me. 
+It changes every year.
 
-It does not bother me personally.
+> At Saturday there is a special room for Hurd developers.  We can meet
+> there, if you'd like?  I think most people there will recognize me.
+> What do you think of that?
 
->> Who on this mailing list will go to FOSDEM?  It would be nice if we
->> could meet there so we can see each other in real life. :)
->
-> I'm planning to go, perhaps only one day. It takes only one hour for me 
-> to go to the university, so I have no reason to stay there.
+I hope I will be able to wake up early. It is hard to wake up in the 
+morning on Saturday for me, as it is the first day of a weekend. :(
 
-At Saturday there is a special room for Hurd developers.  We can meet
-there, if you'd like?  I think most people there will recognize me.
-What do you think of that?
-
---
-Marco
-
+Okuji
 
 
