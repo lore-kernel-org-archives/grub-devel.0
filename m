@@ -1,44 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Cuvyw-0001tY-AI
-	for mharc-grub-devel@gnu.org; Sat, 29 Jan 2005 12:01:58 -0500
+	id 1CuxQU-0006eW-Ho
+	for mharc-grub-devel@gnu.org; Sat, 29 Jan 2005 13:34:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Cuvyn-0001nK-UJ
-	for grub-devel@gnu.org; Sat, 29 Jan 2005 12:01:50 -0500
+	id 1CuxKr-0005pc-BG
+	for grub-devel@gnu.org; Sat, 29 Jan 2005 13:28:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Cuvyi-0001kA-LR
-	for grub-devel@gnu.org; Sat, 29 Jan 2005 12:01:44 -0500
+	id 1CuxKj-0005mi-CP
+	for grub-devel@gnu.org; Sat, 29 Jan 2005 13:28:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Cuvyi-0001iI-9K
-	for grub-devel@gnu.org; Sat, 29 Jan 2005 12:01:44 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cuvgi-0007OL-8U
-	for grub-devel@gnu.org; Sat, 29 Jan 2005 11:43:08 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id BFD81A2EF
-	for <grub-devel@gnu.org>; Sat, 29 Jan 2005 17:43:07 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 29437-08 for <grub-devel@gnu.org>;
-	Sat, 29 Jan 2005 17:43:05 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id BDB8DA387
-	for <grub-devel@gnu.org>; Sat, 29 Jan 2005 17:43:05 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 7C87CC04F
-	for <grub-devel@gnu.org>; Sat, 29 Jan 2005 17:43:05 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CuxKj-0005ba-0Z
+	for grub-devel@gnu.org; Sat, 29 Jan 2005 13:28:33 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cuwev-0003IV-FV
+	for grub-devel@gnu.org; Sat, 29 Jan 2005 12:45:21 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 46355F944D85
+	for <grub-devel@gnu.org>; Sat, 29 Jan 2005 18:45:20 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	29 Jan 05 17:45:19 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <41D837A2.7080501@yahoo.fr> <41EFE2D6.7070302@yahoo.fr>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 29 Jan 2005 16:42:59 +0000
-In-Reply-To: <41EFE2D6.7070302@yahoo.fr> (Vincent Pelletier's message of
-	"Thu, 20 Jan 2005 17:56:54 +0100")
-Message-ID: <87sm4kqj8s.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+Date: Sat, 29 Jan 2005 18:45:57 +0100
+User-Agent: KMail/1.7.1
+References: <87mzut3f3c.fsf@marco.marco-g.com>
+	<200501291530.37761.okuji@enbug.org>
+	<87acqss22c.fsf@marco.marco-g.com>
+In-Reply-To: <87acqss22c.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: [PATCH] sun partition map support
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200501291845.57530.okuji@enbug.org>
+Subject: Re: New commands (reboot, halt, help)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,24 +46,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Jan 2005 17:01:54 -0000
+X-List-Received-Date: Sat, 29 Jan 2005 18:34:29 -0000
 
-Vincent Pelletier <subdino2004@yahoo.fr> writes:
+On Saturday 29 January 2005 16:11, Marco Gerards wrote:
+> Right.  What the code does is making sure GRUB_COMMAND_FLAG_CMDLINE
+> and GRUB_COMMAND_FLAG_MENU commands and commands with both set are
+> shown.  I fail to see the redundancy.
+>
+> What do you propose?
 
-> Any comments about this patch ?
-> Any problems with the code from libparted ?
+Help should show only commands available on the command-line interface.
 
-Unfortunately I did not receive this email, but I had a quick look in
-the archives.  The main problems with it are some GCS related things.
+> Is it ok if I add a --description so it works like the patch as it is
+> now?  It's how I like it, that's why I added it this way, but if you
+> don't like it I just remove it.
 
-There is currently a problem with the partition code.  Can you send in
-a new patch after these problems are solved?  After that I will review
-the patch and I make sure it can go in.
+I have no strong objection, but how useful? You could get all 
+information by "help COMMAND".
 
-Thanks,
-Marco
-
-
-
+Okuji
 
 
