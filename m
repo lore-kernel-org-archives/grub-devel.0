@@ -1,35 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BVFdy-000080-BO
-	for mharc-grub-devel@gnu.org; Tue, 01 Jun 2004 16:13:54 -0400
+	id 1BVGBB-0007je-85
+	for mharc-grub-devel@gnu.org; Tue, 01 Jun 2004 16:48:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BVFdv-0008Uj-JI
-	for grub-devel@gnu.org; Tue, 01 Jun 2004 16:13:52 -0400
+	id 1BVGB9-0007h1-59
+	for grub-devel@gnu.org; Tue, 01 Jun 2004 16:48:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BVFdt-0008SL-VG
-	for grub-devel@gnu.org; Tue, 01 Jun 2004 16:13:50 -0400
+	id 1BVGB6-0007dT-NI
+	for grub-devel@gnu.org; Tue, 01 Jun 2004 16:48:10 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BVFdt-0008RT-Qd
-	for grub-devel@gnu.org; Tue, 01 Jun 2004 16:13:49 -0400
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BVFdR-000285-Qx
-	for grub-devel@gnu.org; Tue, 01 Jun 2004 16:13:22 -0400
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id CDE963F9F; Tue,  1 Jun 2004 22:13:20 +0200 (CEST)
-Date: Tue, 1 Jun 2004 22:13:20 +0200
-To: grub-devel@gnu.org
-Message-ID: <20040601201320.GA10705@artax.karlin.mff.cuni.cz>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BVGB6-0007d7-G1
+	for grub-devel@gnu.org; Tue, 01 Jun 2004 16:48:08 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BVGAR-00031v-HN
+	for grub-devel@gnu.org; Tue, 01 Jun 2004 16:47:27 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id 5D2978EE7; Tue,  1 Jun 2004 22:44:31 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 31891-07; Tue,  1 Jun 2004 22:44:28 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id 9E5538EF5; Tue,  1 Jun 2004 22:44:28 +0200 (CEST)
+Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP
+	id 68250C04B; Tue,  1 Jun 2004 21:44:27 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: ebik@ucw.cz
 References: <20040601121704.GA4680@artax.karlin.mff.cuni.cz>
-Mime-Version: 1.0
+	<20040601201320.GA10705@artax.karlin.mff.cuni.cz>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 01 Jun 2004 22:47:10 +0200
+In-Reply-To: <20040601201320.GA10705@artax.karlin.mff.cuni.cz> (Tomas
+	Ebenlendr's message of "Tue, 1 Jun 2004 22:13:20 +0200")
+Message-ID: <87oeo3t38x.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20040601121704.GA4680@artax.karlin.mff.cuni.cz>
-User-Agent: Mutt/1.5.6i
-From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 Subject: Re: ext2 find patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
-Reply-To: ebik@ucw.cz, The development of GRUB 2 <grub-devel@gnu.org>
+Reply-To: The development of GRUB 2 <grub-devel@gnu.org>
 List-Id: The development of GRUB 2 <grub-devel.gnu.org>
 List-Unsubscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=unsubscribe>
@@ -38,117 +52,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jun 2004 20:13:53 -0000
+X-List-Received-Date: Tue, 01 Jun 2004 20:48:11 -0000
 
+ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr) writes:
 
-The same problem was with symlinks, so the new version of patch is here.
+> The same problem was with symlinks, so the new version of patch is here.
+>
+> It does stat every inode (and ignore the info in direntries).
+> There is also small fix in absolute symlinks (chopping the initial '/')
 
-It does stat every inode (and ignore the info in direntries).
-There is also small fix in absolute symlinks (chopping the initial '/')
+Thanks a lot for tracking down these problems and sending in a patch.
+I noticed some problems with my GNU/Hurd ext2 filesystem as well,
+similar to these.  At first I thought it was because of something
+related to the Hurd, now I assume it is the same problem.
 
---------------------------------------------------------------------------
-Index: fs/ext2.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/fs/ext2.c,v
-retrieving revision 1.6
-diff -u -r1.6 ext2.c
---- fs/ext2.c	4 Apr 2004 13:46:00 -0000	1.6
-+++ fs/ext2.c	1 Jun 2004 20:11:28 -0000
-@@ -401,6 +401,11 @@
-   if (name[grub_strlen (name) - 1] =='/')
-     name[grub_strlen (name) - 1] = '\0';
- 
-+  /* Open the file.  */
-+  grub_ext2_read_inode (data, currinode, inode);
-+  if (grub_errno)
-+    goto fail;
-+  
-   while (*name)
-     {
-       unsigned int fpos = 0;
-@@ -417,11 +422,6 @@
- 
-       namesize = grub_strlen (name);
- 
--      /* Open the file.  */
--      grub_ext2_read_inode (data, currinode, inode);
--      if (grub_errno)
--	goto fail;
--      
-       /* Search the file.  */
-       while (fpos < grub_le_to_cpu32 (inode->size))
- 	{
-@@ -451,8 +451,13 @@
- 	      if (dirent.namelen == namesize 
- 		  && !grub_strncmp (name, filename, namesize))
- 		{
-+		  /* Stat the inode.  */
-+		  grub_ext2_read_inode (data, 
-+					grub_le_to_cpu32 (dirent.inode),
-+					inode);
-+
- 		  /* If this is a symlink, follow it.  */
--		  if (dirent.filetype == FILETYPE_SYMLINK)
-+		  if ((grub_le_to_cpu16 (data->inode.mode) &0170000) == 0120000)
- 		    {
- 		      /* XXX: Use malloc instead?  */
- 		      char symlink[blocksize];
-@@ -464,11 +469,6 @@
- 			  goto fail;
- 			}
- 
--		      /* Read the symlink.  */
--		      grub_ext2_read_inode (data, 
--					    grub_le_to_cpu32 (dirent.inode),
--					    inode);
--
- 		      /* If the filesize of the symlink is bigger than
- 			 60 the symlink is stored in a separate block,
- 			 otherwise it is stored in the inode.  */
-@@ -490,7 +490,7 @@
- 		      /* Check if the symlink is absolute or relative.  */
- 		      if (symlink[0] == '/')
- 			{
--			  grub_strncpy (fpath, symlink, EXT2_PATH_MAX);
-+			  grub_strncpy (fpath, symlink + 1, EXT2_PATH_MAX);
- 			  name = fpath;
- 			  currinode = 2;
- 			}
-@@ -517,6 +517,11 @@
- 			    }
- 			}
- 		  
-+		      /* Open the file.  */
-+		      grub_ext2_read_inode (data, currinode, inode);
-+		      if (grub_errno)
-+			goto fail;
-+  
- 		      fpos = 0;
- 		      break;
- 		    }
-@@ -526,7 +531,7 @@
- 		      currinode = grub_le_to_cpu32 (dirent.inode);
- 		      name = next;
- 
--		      if (dirent.filetype != FILETYPE_DIRECTORY)
-+		      if ((grub_le_to_cpu16 (data->inode.mode) &0170000) != 040000)
- 			{
- 			  grub_error (GRUB_ERR_BAD_FILE_TYPE,
- 				      "not a directory");
-@@ -653,7 +658,7 @@
-   if (grub_errno)
-     goto fail;
- 
--  if (!(grub_le_to_cpu16 (data->inode.mode) & 040000))
-+  if ((grub_le_to_cpu16 (data->inode.mode) &0170000) != 040000)
-     {
-       grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
-       goto fail;
---------------------------------------------------------------------------
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.41770257792
+What I want to do is having a look if/how I can separate the code to
+test if it is a directory/symlink, traverse the tree, follow symlinks,
+etc.  Now I just duplicated some code for the 3 filesystems I
+implemented.  I will change the code to use one generic set of helper
+functions, or perhaps changing the interfaces.  I really hate
+duplicated code, it can trigger bugs (as you see here) and it
+increases binary size and it makes maintaining harder.  Tackling this
+problem is very important to me.
+
+Unfortunately I do not have the time to do this now.  I am busy with
+school and some other stuff.  In some weeks I will have a look at
+these more generic problems and the ext2 specific problems.
+
+So, basically, your patch will not be ignored, it will just take quite
+a while before I can properly deal with it in the way I want to. :)
+
+Thanks,
+Marco
 
 
 
