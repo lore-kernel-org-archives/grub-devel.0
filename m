@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BY26g-0007YT-NZ
-	for mharc-grub-devel@gnu.org; Wed, 09 Jun 2004 08:23:02 -0400
+	id 1BY2Cv-0000b1-Me
+	for mharc-grub-devel@gnu.org; Wed, 09 Jun 2004 08:29:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BY26d-0007XA-Uw
-	for grub-devel@gnu.org; Wed, 09 Jun 2004 08:23:00 -0400
+	id 1BY2Cu-0000aN-8h
+	for grub-devel@gnu.org; Wed, 09 Jun 2004 08:29:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BY26c-0007W1-D4
-	for grub-devel@gnu.org; Wed, 09 Jun 2004 08:22:59 -0400
+	id 1BY2Cs-0000Zh-8e
+	for grub-devel@gnu.org; Wed, 09 Jun 2004 08:29:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BY26c-0007Vw-Ac
-	for grub-devel@gnu.org; Wed, 09 Jun 2004 08:22:58 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BY25n-0001Wp-9T
-	for grub-devel@gnu.org; Wed, 09 Jun 2004 08:22:07 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 6B62715F5015C
-	for <grub-devel@gnu.org>; Wed,  9 Jun 2004 08:22:06 -0400 (EDT)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BY2Cs-0000ZX-3n
+	for grub-devel@gnu.org; Wed, 09 Jun 2004 08:29:26 -0400
+Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BY2Bu-0002UZ-Ha
+	for grub-devel@gnu.org; Wed, 09 Jun 2004 08:28:26 -0400
+Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
+	id 3CBB0408A; Wed,  9 Jun 2004 14:28:24 +0200 (CEST)
+Date: Wed, 9 Jun 2004 14:28:24 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 9 Jun 2004 14:25:56 +0200
-User-Agent: KMail/1.5.3
+Message-ID: <20040609122824.GA5800@artax.karlin.mff.cuni.cz>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20040601121704.GA4680@artax.karlin.mff.cuni.cz>
+	<200406041324.42057.okuji@enbug.org>
+	<20040606105515.GA25078@artax.karlin.mff.cuni.cz>
 	<200406091319.34017.okuji@enbug.org>
-	<874qplkk9a.wl@pc-jeroen.dekkers.cx>
-In-Reply-To: <874qplkk9a.wl@pc-jeroen.dekkers.cx>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200406091425.56380.okuji@enbug.org>
+In-Reply-To: <200406091319.34017.okuji@enbug.org>
+User-Agent: Mutt/1.5.6i
+From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
 Subject: Re: normal vs. rescue mode commands
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -44,19 +42,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Jun 2004 12:23:00 -0000
+X-List-Received-Date: Wed, 09 Jun 2004 12:29:28 -0000
 
-On Wednesday 09 June 2004 14:07, Jeroen Dekkers wrote:
-> Well, everything is patented. You can't write much without violating
-> some patent. I think it's better to just ignore those patents.
+> 
+> Ok. As others seem to have no opinion, let's go in this way.
+> 
+> Then, how about the naming convention? We need to have a standard way to 
+> distinguish between normal mode loaders and rescue mode loaders by file 
+> names. That is why I prefixed loaders with '_'. But I don't think an 
+> underscore is so good.
+> 
+> And, at the same time, I'd like to make all filenames fit into the 
+> DOS-style (8.3 filenames), so that we don't need to use VFAT on FAT 
+> filesystems. I think this is better, because Microsoft claims that they 
+> have a software patent about the long filename extension... *sigh*
+> 
+> What do you think?
+> 
+> Okuji
+> 
 
-Not everything, but *nearly* everything. :)
+Moreover we can use iso9660 level 1 naming standard (8.3, restricted alphabet).
+This will let us boot from CD's without Rockridge/Joilet (Once I tried
+to burn grub in Win and I failed because there was no rr).
 
-In this case, however, Microsoft is too aggresive. You know, they are 
-actually sending invoices to several companies. Since FSF is in US, I 
-don't think we can ignore this serious problem.
+here are some proposals
 
-Okuji
+loader_r.mod for rescue mode 
+loader_n.mod for normal mode
+
+or
+
+loader.mod for rescue mode
+loader_n.mod for normal mode
+and normal.mod will try to load '_n' variant of each loaded module (and
+  normal mode insmod will do the same)
+
+I like '_x' because it looks like 'x' variant of module.
+
+PS.: Somebody told me, that M$ has patent about double click.
+-- 
+                                 Tomas 'ebi' Ebenlendr
+                                 http://get.to/ebik
+                                 PF 2004.43877453957
 
 
 
