@@ -1,42 +1,31 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B2FZa-0004VV-7z
-	for mharc-grub-devel@gnu.org; Sat, 13 Mar 2004 15:17:30 -0500
+	id 1B2HAy-0005Zx-O9
+	for mharc-grub-devel@gnu.org; Sat, 13 Mar 2004 17:00:12 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B23lm-0008UZ-GQ
-	for grub-devel@gnu.org; Sat, 13 Mar 2004 02:41:18 -0500
+	id 1B2Gnj-0008Pi-8s
+	for grub-devel@gnu.org; Sat, 13 Mar 2004 16:36:11 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B1VtK-00018V-QJ
-	for grub-devel@gnu.org; Thu, 11 Mar 2004 14:31:21 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B1VXk-00056J-FF
-	for grub-devel@gnu.org; Thu, 11 Mar 2004 14:08:32 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id CD990847F; Thu, 11 Mar 2004 20:07:15 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 32146-05; Thu, 11 Mar 2004 20:07:12 +0100 (CET)
-Received: from mail.han.nl (mail.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 55FC58480; Thu, 11 Mar 2004 20:07:11 +0100 (CET)
-Received: from marco.marco-g.com (1Cust186.tnt35.rtm1.nld.da.uu.net
-	[213.116.164.186]) by mail.han.nl (Postfix) with ESMTP
-	id E55FFC045; Thu, 11 Mar 2004 20:07:04 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: Sergey Matveychuk <sem@ciam.ru>
-References: <404B3E3B.8070403@ciam.ru>
-	<1079003587.405049c3ce1f2@webmail.han.nl> <405089E4.5090303@ciam.ru>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 11 Mar 2004 20:08:30 +0100
-In-Reply-To: <405089E4.5090303@ciam.ru> (Sergey Matveychuk's message of
-	"Thu, 11 Mar 2004 18:46:44 +0300")
-Message-ID: <87wu5rqk0h.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	id 1B2EkH-0003aN-7j
+	for grub-devel@gnu.org; Sat, 13 Mar 2004 14:25:01 -0500
+Received: from [157.24.8.95] (helo=lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B1L22-000760-BE
+	for grub-devel@gnu.org; Thu, 11 Mar 2004 02:55:06 -0500
+Received: from [157.24.102.107] (HELO nic.fi)
+	by lut.fi (CommuniGate Pro SMTP 4.1.3)
+	with ESMTP id 25976872 for grub-devel@gnu.org;
+	Thu, 11 Mar 2004 09:55:00 +0200
+Message-ID: <40501B63.106@nic.fi>
+Date: Thu, 11 Mar 2004 09:55:15 +0200
+From: chaac <chaac@nic.fi>
+User-Agent: Mozilla Thunderbird 0.5 (Windows/20040224)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: grub2 bug and question
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200403071235.50356.okuji@gnu.org>
+In-Reply-To: <200403071235.50356.okuji@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+Subject: Re: from pupa to grub or grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -49,28 +38,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Mar 2004 20:17:26 -0000
+X-List-Received-Date: Sat, 13 Mar 2004 22:00:11 -0000
 
-Sergey Matveychuk <sem@ciam.ru> writes:
+Yoshinori K. Okuji wrote:
+> But I have one question: Which is better, GRUB 2 or GRUB? Since the code 
+> base is quite different, I think the distinction between GRUB and GRUB 
+> 2 is a good thing, although I prefer GRUB to GRUB 2 as a software name.
+> 
+> For now, I call it sometimes GRUB 2, and sometimes just GRUB. IMO, it is 
+> better to have a good guideline which specifies which name should be 
+> used in a given situation. Do you have any idea?
+> 
+> Okuji
 
-Hi Sergey,
+Hi,
 
-> M. Gerards wrote:
->> Thanks for the report.  I will have a look at this problem in the weekend.
->> Can you descibe how I can reproduce your problem?
->
-> I'm waiting for your "normal mode patch" to confirm this problem if it
-> will be staied there.
+Maybe GRUB could be the base name and number 2 would then be just mean 
+version 2(.xx). It is not unusual that major rewrite is done between 
+major versions of software.
 
-Okuji told me it would be ok to check this patch in.  I am quite busy
-this week so I did not have the time to have a look at the patch, make
-one required modification and commit it.
+If you speak with name GRUB then what version you are speaking could 
+probably be detected from context.
 
-Hopefully I will commit the patch this evening, otherwise it will be
-tomorrow evening.
+If it is official context you could just say GRUB 2.0 (or whatever is 
+current version numbering scheme). Or by short GRUB 2 if referring to 
+something that is only in newest version.
 
---
-Marco
+Just my thoughs.
 
+Thanks,
+Vesa J‰‰skel‰inen
 
 
