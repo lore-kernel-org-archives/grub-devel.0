@@ -1,31 +1,36 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B3t6K-00013N-Pe
-	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2004 03:42:04 -0500
+	id 1B3wgz-0003er-Uw
+	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2004 07:32:09 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B3t69-00010D-RT
-	for grub-devel@gnu.org; Thu, 18 Mar 2004 03:41:53 -0500
+	id 1B3wgx-0003eS-6Q
+	for grub-devel@gnu.org; Thu, 18 Mar 2004 07:32:07 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B3t5c-0000mh-Bq
-	for grub-devel@gnu.org; Thu, 18 Mar 2004 03:41:51 -0500
-Received: from [213.147.57.66] (helo=mail.ciam.ru)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.30) id 1B3t44-0000LR-4b
-	for grub-devel@gnu.org; Thu, 18 Mar 2004 03:39:44 -0500
-Received: from ppp136-8.dialup.mtu-net.ru ([62.118.136.8] helo=ciam.ru)
-	by mail.ciam.ru with esmtp (Exim 4.x) id 1B3t3n-000N95-7b
-	for grub-devel@gnu.org; Thu, 18 Mar 2004 11:39:27 +0300
-Message-ID: <4059603F.2080507@ciam.ru>
-Date: Thu, 18 Mar 2004 11:39:27 +0300
-From: Sergey Matveychuk <sem@ciam.ru>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.6) Gecko/20040113
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	id 1B3wdw-0003AP-W3
+	for grub-devel@gnu.org; Thu, 18 Mar 2004 07:29:33 -0500
+Received: from [213.228.0.62] (helo=postfix4-1.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B3wdw-00039v-4d
+	for grub-devel@gnu.org; Thu, 18 Mar 2004 07:29:00 -0500
+Received: from openbrick.enbug.org (boitelle-1-82-66-127-114.fbx.proxad.net
+	[82.66.127.114])
+	by postfix4-1.free.fr (Postfix) with ESMTP id B4586D3EA4
+	for <grub-devel@gnu.org>; Thu, 18 Mar 2004 13:28:53 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by openbrick.enbug.org (Postfix) with ESMTP id 53056177500
+	for <grub-devel@gnu.org>; Thu, 18 Mar 2004 15:29:09 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Date: Thu, 18 Mar 2004 13:31:51 +0100
+User-Agent: KMail/1.5.3
+References: <40595AA3.6000800@ciam.ru>
+In-Reply-To: <40595AA3.6000800@ciam.ru>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-X-Spam-Score: 2.6 (++)
-Subject: GRUB2 hangs on boot from floppy
+Content-Disposition: inline
+Message-Id: <200403181331.51694.okuji@enbug.org>
+Subject: Re: GRUB2: *BSD and more patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -38,46 +43,138 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Mar 2004 08:42:02 -0000
+X-List-Received-Date: Thu, 18 Mar 2004 12:32:08 -0000
 
-Hello!
+On Thursday 18 March 2004 09:15, Sergey Matveychuk wrote:
+> diff -ruN grub2/util/i386/pc/biosdisk.c 
+grub2.devel/util/i386/pc/biosdisk.c
+> --- grub2/util/i386/pc/biosdisk.c       Tue Mar 16 02:24:00 2004
+> +++ grub2.devel/util/i386/pc/biosdisk.c Tue Mar 16 04:25:21 2004
+> @@ -37,6 +37,17 @@
+>  #include <errno.h>
+>  #include <limits.h>
+>  
+> +#if defined(__FreeBSD__) || defined(__NetBSD__) || 
+defined(__OpenBSD__)
+> +# include <sys/ioctl.h>                /* ioctl */
+> +# include <sys/disklabel.h>
+> +#if defined(__FreeBSD__)
+> +#include <sys/param.h>
+> +#if __FreeBSD_version >= 500040
+> +#include <sys/disk.h>
+> +#endif
+> +#endif
+> +#endif /* __FreeBSD__ || __NetBSD__ || __OpenBSD__ */
+> +
 
-I've made a floppy as described in README file.
-It start booting with message:
-PUPA loadind kernel
+This part should be indented appropriately, according to the GNU Coding 
+Standards. Please take a look at how I applied your patch to GRUB 
+legacy.
 
-clears screen and hangs with three flashed color chars in random positions.
+> +#if !defined(__FreeBSD__)
+> +    if (fstat (fd, &st) < 0 || ! S_ISBLK (st.st_mode))
+> +#else
+> +    if (fstat (fd, &st) < 0)
+> +#endif
 
-When I press a reset button I can't boot with BIOS beeping. I need to 
-turn off my computer on a few seconds and turn on again for the normal 
-operation.
+I think this part can omit the check using S_ISBLK regardless of the OS.
 
-I have Epox 8RDA3+ motherboad with nForce2 Ultra400 chipset. Builtin 
-ATA133 controller and two Maxtor disks.
+> +#if !defined(__FreeBSD__) || __FreeBSD_version < 500040
+> +    if (ioctl (fd, DIOCGDINFO, &hdg))
+> +      goto fail;
+> +    
+> +    disk->total_sectors = hdg.d_secperunit;
+> +#else
+> +    u_int    u, secsize;
+> +    off_t    mediasize;
+> +
+> +    if(ioctl(fd, DIOCGSECTORSIZE, &secsize) != 0)
+> +       secsize = 512;
+> +
+> +    if (ioctl(fd, DIOCGMEDIASIZE, &mediasize) != 0)
+> +       goto fail;
+> +
+> +    hdg.d_secperunit = mediasize / secsize;
+> +
+> +    if (ioctl(fd, DIOCGFWSECTORS, &u) == 0)
+> +           hdg.d_nsectors = u;
+> +    else
+> +           hdg.d_nsectors = 63;
+> +    if (ioctl(fd, DIOCGFWHEADS, &u) == 0)
+> +           hdg.d_ntracks = u;
+> +    else if (hdg.d_secperunit <= 63*1*1024)
+> +           hdg.d_ntracks = 1;
+> +    else if (hdg.d_secperunit <= 63*16*1024)
+> +           hdg.d_ntracks = 16;
+> +    else
+> +           hdg.d_ntracks = 255;
+> +    hdg.d_secpercyl = hdg.d_ntracks * hdg.d_nsectors;
+> +    hdg.d_ncylinders = hdg.d_secperunit / hdg.d_secpercyl;
+> +
+> +    disk->total_sectors = hdg.d_secperunit;
+> +
+> +#endif
 
-Need you more info about my hardware?
+I prefer not using hdg here. Again, look at my way in GRUB legacy.
 
-I've build GRUB2 on FreeBSD. But I've write core.img on my floppy I've 
-got this message:
+> diff -ruN grub2/util/i386/pc/getroot.c 
+grub2.devel/util/i386/pc/getroot.c
+> --- grub2/util/i386/pc/getroot.c        Sun Mar 14 05:44:20 2004
+> +++ grub2.devel/util/i386/pc/getroot.c  Tue Mar 16 03:20:05 2004
+> @@ -1,7 +1,7 @@
+>  /* getroot.c - Get root device */
+>  /*
+>   *  PUPA  --  Preliminary Universal Programming Architecture for GRUB
+> - *  Copyright (C) 1999,2000,2001,2002,2003  Free Software Foundation, 
+Inc.
+> + *  Copyright (C) 1999,2000,2001,2002,2003,2004  Free Software 
+Foundation, Inc.
+>   *
+>   *  PUPA is free software; you can redistribute it and/or modify
+>   *  it under the terms of the GNU General Public License as published 
+by
+> @@ -177,8 +177,12 @@
+>               return res;
+>             }
+>         }
+> -
+> +      /* On last FreeBSDs there are no block devices */
+> +#if !defined(__FreeBSD__)
+>        if (S_ISBLK (st.st_mode) && st.st_rdev == dev)
+> +#else
+> +      if (st.st_rdev == dev)
+> +#endif
 
-# dd if=core.img of=/dev/fd0 bs=512 seek=1
-dd: /dev/fd0: Invalid argument
-41+1 records in
-41+0 records out
-20992 bytes transferred in 1.038010 secs (20223 bytes/sec)
+I think this can be generic, too. The check for a block device is not 
+very important.
 
-I've tried different floppy disks to be sure they are good. With all of 
-them I've got that message.
+> diff -ruN grub2/util/misc.c grub2.devel/util/misc.c
+> --- grub2/util/misc.c   Sun Mar 14 05:44:20 2004
+> +++ grub2.devel/util/misc.c     Mon Mar 15 20:14:40 2004
+> @@ -24,7 +24,9 @@
+>  #include <sys/types.h>
+>  #include <sys/stat.h>
+>  #include <sys/times.h>
+> +#if !defined(__FreeBSD__)
+>  #include <malloc.h>
+> +#endif
 
-# ls -la boot.img core.img
--rwxr-xr-x  1 root  wheel    512 Mar 16 10:10 boot.img
--rw-r--r--  1 root  wheel  21256 Mar 16 10:11 core.img
+I think this should be probed by the configure script.
 
-It looks like dd can't write full core.img? Why?
-How can I fix it?
+> +#if !defined(__FreeBSD__)
+>    p = memalign (align, size);
+> +#else
+> +  p = malloc(size);
+> +#endif
 
-(GRUB1 boots well for me)
--- 
-Sem.
+Hmm, FreeBSD doesn't have memalign? Since memalign is different from 
+malloc, it is not good to just replace memalign with malloc.
+
+BTW, have you signed a copyright assignment for GRUB? I'm sorry, but I 
+don't remember well. If not, I'd like you to do that.
+
+Regards,
+Okuji
+
 
 
