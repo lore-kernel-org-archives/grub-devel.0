@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D1LP9-0005y2-Ke
-	for mharc-grub-devel@gnu.org; Wed, 16 Feb 2005 04:23:32 -0500
+	id 1D1Rxm-0007BG-0f
+	for mharc-grub-devel@gnu.org; Wed, 16 Feb 2005 11:23:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D1LP4-0005x8-NE
-	for grub-devel@gnu.org; Wed, 16 Feb 2005 04:23:27 -0500
+	id 1D1Rxj-00079a-0j
+	for grub-devel@gnu.org; Wed, 16 Feb 2005 11:23:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D1LP2-0005wn-GI
-	for grub-devel@gnu.org; Wed, 16 Feb 2005 04:23:25 -0500
+	id 1D1Rxd-00077F-S2
+	for grub-devel@gnu.org; Wed, 16 Feb 2005 11:23:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D1LNl-0005jD-6v
-	for grub-devel@gnu.org; Wed, 16 Feb 2005 04:22:05 -0500
-Received: from [208.186.28.7] (helo=mail.nebonet.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D1Kyq-0006ko-G1
-	for grub-devel@gnu.org; Wed, 16 Feb 2005 03:56:20 -0500
-Received: from localhost (scanner.nebonet.com [208.186.28.8])
-	by mail.nebonet.com (Postfix) with ESMTP id 9034C19DD22
-	for <grub-devel@gnu.org>; Wed, 16 Feb 2005 01:56:19 -0700 (MST)
-Received: from mail.nebonet.com ([208.186.28.7])
-	by localhost (scanner [208.186.28.8]) (amavisd-new, port 10024)
-	with LMTP id 27389-01-4 for <grub-devel@gnu.org>;
-	Wed, 16 Feb 2005 01:56:17 -0700 (MST)
-Received: from [127.0.0.1] (f4s.dsl.xmission.com [166.70.40.38])
-	by mail.nebonet.com (Postfix) with ESMTP id DC31419DD21
-	for <grub-devel@gnu.org>; Wed, 16 Feb 2005 01:56:16 -0700 (MST)
-Message-ID: <42130AAA.7030500@omniflux.com>
-Date: Wed, 16 Feb 2005 01:56:10 -0700
-From: Omniflux <omniflux+lists@omniflux.com>
-User-Agent: Mozilla Thunderbird 1.0 (Windows/20041206)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D1Rxd-00074K-JZ
+	for grub-devel@gnu.org; Wed, 16 Feb 2005 11:23:33 -0500
+Received: from [194.67.23.121] (helo=mx1.mail.ru)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D1RbJ-00045I-VO
+	for grub-devel@gnu.org; Wed, 16 Feb 2005 11:00:30 -0500
+Received: from [83.77.2.143] (port=1358 helo=[192.168.1.100])
+	by mx1.mail.ru with esmtp id 1D1RbI-0006w4-00
+	for grub-devel@gnu.org; Wed, 16 Feb 2005 19:00:28 +0300
+Message-ID: <42136E4D.9090709@list.ru>
+Date: Wed, 16 Feb 2005 17:01:17 +0100
+From: Serbinenko Vladimir <serbinenko.vova@list.ru>
+User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
 X-Accept-Language: en-us, en
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------020305010802010600040503"
-X-Virus-Scanned: by amavisd-new-20030616-p10 (Debian) at nebonet.com
-Subject: fs/fat.c assumes that 0UL is the same for 32bit and 64bit archs
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200502142225.36773.okuji@enbug.org> <42125A96.2060402@yahoo.fr>
+	<200502152323.09524.okuji@enbug.org>
+In-Reply-To: <200502152323.09524.okuji@enbug.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam: Not detected
+Subject: Re: some design issues
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,71 +42,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Feb 2005 09:23:28 -0000
+X-List-Received-Date: Wed, 16 Feb 2005 16:23:40 -0000
 
-This is a multi-part message in MIME format.
---------------020305010802010600040503
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Yoshinori K. Okuji wrote:
 
-fs/fat.c assumes that 0UL is the same for 32bit and 64bit archs, but it
-is not.
+>On Tuesday 15 February 2005 21:24, Vincent Pelletier wrote:
+>  
+>
+>>Isn't it already present ?
+>>    
+>>
+>
+>No.
+>
+>  
+>
+>>There is a "nested" variable passed to menu main function, that
+>>should do the trick (leaving a menu which is nested would give back 
+>>the control to the calling menu, which would redraw itself).
+>>    
+>>
+>
+>It is a different thing. The question is, for example, how to add a new 
+>menu entry into current menu. Suppose this command:
+>
+>entry "foo" {
+>}
+>
+>The command "entry" should be an ordinary command. I don't want to make 
+>it special like "title" in GRUB Legacy. Then, this command must be able 
+>to access a menu variable. So, one way is to define the function like 
+>this:
+>
+>grub_err_t 
+>grub_cmd_entry (struct grub_arg_list *state, int argc, char **args, 
+>grub_context_t context)
+>{
+>  grub_menu_add_entry (context->menu, ...);
+>  ...
+>}
+>
+>Another way is:
+>
+>grub_err_t 
+>grub_cmd_entry (struct grub_arg_list *state, int argc, char **args)
+>{
+>  grub_context_t context = grub_get_context ();
+>
+>  grub_menu_add_entry (context->menu, ...);
+>  ...
+>}
+>
+>  
+>
+In my scripting engine entry is parsed the same way that function. Only 
+difference is where contents stored but it's not written as a normal 
+function because it changes a bit the way the input parsed (no 
+expanding, ...) What do you think about it?
 
-There are four locations in fs/fat.c where a 32bit unsigned int is set
-equal to 0UL. This causes warnings when compiling on 64bit architectures
-   as 0UL is 0xffffffffffffffff (64bits) there.
-
--- 
-Omniflux
-
---------------020305010802010600040503
-Content-Type: text/plain;
- name="0UL-fix.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="0UL-fix.diff"
-
---- grub2/fs/fat.c	2004-08-28 07:14:29.000000000 -0600
-+++ grub2.modified/fs/fat.c	2005-02-16 00:39:25.271409504 -0700
-@@ -243,7 +243,7 @@
-   else
-     {
-       /* FAT12 or FAT16.  */
--      data->root_cluster = ~0UL;
-+      data->root_cluster = 0xffffffff;
- 
-       if (data->num_clusters <= 4085 + 2)
- 	{
-@@ -293,7 +293,7 @@
- 
-   /* Start from the root directory.  */
-   data->file_cluster = data->root_cluster;
--  data->cur_cluster_num = ~0UL;
-+  data->cur_cluster_num = 0xffffffff;
-   data->attr = GRUB_FAT_ATTR_DIRECTORY;
-   return data;
- 
-@@ -318,7 +318,7 @@
-   
-   /* This is a special case. FAT12 and FAT16 doesn't have the root directory
-      in clusters.  */
--  if (data->file_cluster == ~0UL)
-+  if (data->file_cluster == 0xffffffff)
-     {
-       size = (data->num_root_sectors << GRUB_DISK_SECTOR_BITS) - offset;
-       if (size > len)
-@@ -613,7 +613,7 @@
-   data->file_size = grub_le_to_cpu32 (dir.file_size);
-   data->file_cluster = ((grub_le_to_cpu16 (dir.first_cluster_high) << 16)
- 			| grub_le_to_cpu16 (dir.first_cluster_low));
--  data->cur_cluster_num = ~0UL;
-+  data->cur_cluster_num = 0xffffffff;
-   
-   return dirp;
- }
-
-
---------------020305010802010600040503--
+>Okuji
+>
+>
+>  
+>
+>_______________________________________________
+>Grub-devel mailing list
+>Grub-devel@gnu.org
+>http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>  
+>
 
 
 
