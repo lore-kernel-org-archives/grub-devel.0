@@ -1,38 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DB33K-0003Mr-2c
-	for mharc-grub-devel@gnu.org; Mon, 14 Mar 2005 22:49:06 -0500
+	id 1DBbwa-00022Q-5x
+	for mharc-grub-devel@gnu.org; Wed, 16 Mar 2005 12:04:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DB33E-0003LY-IK
-	for grub-devel@gnu.org; Mon, 14 Mar 2005 22:49:00 -0500
+	id 1DBbwU-000200-IC
+	for grub-devel@gnu.org; Wed, 16 Mar 2005 12:04:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DB311-0002tn-Nj
-	for grub-devel@gnu.org; Mon, 14 Mar 2005 22:46:58 -0500
+	id 1DBbwO-0001xM-Sm
+	for grub-devel@gnu.org; Wed, 16 Mar 2005 12:04:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DB30t-0002sa-SX
-	for grub-devel@gnu.org; Mon, 14 Mar 2005 22:46:35 -0500
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DB2UY-0005cr-0B
-	for grub-devel@gnu.org; Mon, 14 Mar 2005 22:13:10 -0500
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id E77DBFEFA3C4
-	for <grub-devel@gnu.org>; Tue, 15 Mar 2005 04:13:05 +0100 (CET)
-Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	15 Mar 05 03:13:05 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DBbwO-0001wx-PG
+	for grub-devel@gnu.org; Wed, 16 Mar 2005 12:04:16 -0500
+Received: from [193.96.115.65] (helo=relay.materna.de)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DBbh4-0006Qz-Ph
+	for grub-devel@gnu.org; Wed, 16 Mar 2005 11:48:26 -0500
+Received: from ganymed.materna.de (ganymed.materna.de [139.2.34.141])
+	by relay.materna.de (Postfix) with ESMTP id 0E90C6800
+	for <grub-devel@gnu.org>; Wed, 16 Mar 2005 17:48:25 +0100 (MET)
+Received: from ganymed.materna.de (localhost [127.0.0.1])
+	by mail.materna.de (Postfix) with ESMTP id D4DBD2452F
+	for <grub-devel@gnu.org>; Wed, 16 Mar 2005 17:48:24 +0100 (MET)
+Received: from seven.materna.de (seven.materna.de [139.2.152.163])
+	by mail.materna.de (Postfix) with ESMTP id B8727242FB
+	for <grub-devel@gnu.org>; Wed, 16 Mar 2005 17:48:24 +0100 (MET)
+From: Tobias Wollgam <tobias.wollgam@materna.de>
+Organization: Materna GmbH
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 15 Mar 2005 04:13:04 +0100
-User-Agent: KMail/1.7.1
-References: <200503080205.34053.okuji@enbug.org>
-	<87wtscexg2.fsf@student.han.nl>
-In-Reply-To: <87wtscexg2.fsf@student.han.nl>
+Date: Wed, 16 Mar 2005 17:48:24 +0100
+User-Agent: KMail/1.7.2
+References: <200503101935.08626.tobias.wollgam@materna.de>
+	<1110594440.12230.11.camel@localhost.localdomain>
+In-Reply-To: <1110594440.12230.11.camel@localhost.localdomain>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200503150413.05027.okuji@enbug.org>
-Subject: Re: auto-loading of commands
+Message-Id: <200503161748.24462.tobias.wollgam@materna.de>
+Subject: Re: Questions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,25 +49,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Mar 2005 03:49:01 -0000
+X-List-Received-Date: Wed, 16 Mar 2005 17:04:25 -0000
 
-On Saturday 12 March 2005 03:43 pm, Marco Gerards wrote:
-> Would it be possible to give filesystems priorities for loader and
-> detecting?
+
+> On Thu, 2005-03-10 at 19:35 +0100, Tobias Wollgam wrote:
+> > Hi.
+> >
+> > If I google for grub2 I find some places where it seams that grub2
+> > is used in distributions like Fedora and SuSE. Could this be true?
 >
-> For example some filesystems like UFS2 probe a lot of blocks to see if
-> it has the superblock.  This should have a lower priority than
-> filesystems that only load block 0, 1 or 2 because those blocks are
-> cached anyway.
+> Fedora and RHEL certainly don't, though we are monitoring development
+> fairly closely and do plan on using it in the future.  Is there
+> something we've done that's giving the impression that we're using
+> grub2 now?  I'd certainly like to stop any misinformation along those
+> lines, so let me know.
 
-Possible, but I suspect that it has no good effect. When you load filesystem 
-modules, GRUB will access several blocks even if caching is efficient. The 
-overhead of trying to mount UFS2 is only 4 accesses. So my feeling is that 
-this would be negligible.
+The misinformation is not directly from RedHat, but have a look at:
 
-Anyway, I will implement a simple one first. If it looks too slow, we can 
-improve it later.
+http://www.linuxquestions.org/questions/archive/39/2004/07/3/207616
 
-Okuji
 
 
