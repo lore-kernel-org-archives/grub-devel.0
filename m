@@ -1,46 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DInzG-0006fs-Ep
-	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2005 09:20:58 -0400
+	id 1DIpfS-0006yz-8N
+	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2005 11:08:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DInzE-0006fN-I6
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 09:20:56 -0400
+	id 1DIpfM-0006wU-26
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 11:08:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DInzB-0006e5-M4
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 09:20:56 -0400
+	id 1DIpfE-0006so-NT
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 11:08:25 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DInzB-0006dF-FG
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 09:20:53 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DIoRq-0000lb-2s
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 09:50:30 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id B63039255
-	for <grub-devel@gnu.org>; Tue,  5 Apr 2005 15:50:17 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 23941-06 for <grub-devel@gnu.org>;
-	Tue,  5 Apr 2005 15:50:15 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id C9EFD8E42
-	for <grub-devel@gnu.org>; Tue,  5 Apr 2005 15:50:15 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 8725CC045
-	for <grub-devel@gnu.org>; Tue,  5 Apr 2005 15:50:15 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DIpfE-0006pJ-7M
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 11:08:24 -0400
+Received: from [32.97.110.130] (helo=e32.co.us.ibm.com)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1DIq8P-0001mF-RL
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 11:38:34 -0400
+Received: from westrelay03.boulder.ibm.com (westrelay03.boulder.ibm.com
+	[9.17.195.12])
+	by e32.co.us.ibm.com (8.12.10/8.12.9) with ESMTP id j35FcE5j703992
+	for <grub-devel@gnu.org>; Tue, 5 Apr 2005 11:38:14 -0400
+Received: from d03av01.boulder.ibm.com (d03av01.boulder.ibm.com [9.17.195.167])
+	by westrelay03.boulder.ibm.com (8.12.10/NCO/VER6.6) with ESMTP id
+	j35FcDCK168682
+	for <grub-devel@gnu.org>; Tue, 5 Apr 2005 09:38:13 -0600
+Received: from d03av01.boulder.ibm.com (loopback [127.0.0.1])
+	by d03av01.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
+	j35FcDew008839
+	for <grub-devel@gnu.org>; Tue, 5 Apr 2005 09:38:13 -0600
+Received: from [192.168.0.101] (sig-9-65-60-217.mts.ibm.com [9.65.60.217])
+	by d03av01.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
+	j35FcDQ7008826
+	for <grub-devel@gnu.org>; Tue, 5 Apr 2005 09:38:13 -0600
+Mime-Version: 1.0 (Apple Message framework v619.2)
+In-Reply-To: <87sm25aes8.fsf@student.han.nl>
 References: <78d5a6962754dbc4b0f64fb15ffd7b79@penguinppc.org>
-	<42521A4A.6040409@mauery.com> <87oectaeoz.fsf@student.han.nl>
-	<4252953F.7020003@mauery.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 05 Apr 2005 15:50:16 +0200
-In-Reply-To: <4252953F.7020003@mauery.com> (Vernon Mauery's message of "Tue,
-	05 Apr 2005 06:40:15 -0700")
-Message-ID: <87hdil9vtz.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: partition layouts
+	<87sm25aes8.fsf@student.han.nl>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <fe73d799c2648a8440de50177a22dcac@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Tue, 5 Apr 2005 10:38:11 -0500
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.619.2)
+Subject: Re: partition layouts - symlinks
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,31 +54,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Apr 2005 13:20:57 -0000
+X-List-Received-Date: Tue, 05 Apr 2005 15:08:33 -0000
 
-Vernon Mauery <vernon-grub@mauery.com> writes:
+On Apr 5, 2005, at 2:00 AM, Marco Gerards wrote:
 
->> The discussion is about automatically setting prefix.
+> Hollis Blanchard <hollis@penguinppc.org> writes:
 >
-> But if prefix is what root used to be (the location of the kernels,
-> initrds, etc.) then I don't see how having a grub partition helps in
-> setting this.  It will help locate the grub binaries, but not the
-> kernels (as I see it).
+>> The other possibility is to have all of /boot as a firmware-native
+>> filesystem. I think that's not ideal though, because those filesystems
+>> (HFS+, FAT) might not support features like symlinks or Unix-style
+>> permissions, or may not be as well-tested as Linux-native filesystems.
+>
+> HFS+ supports symlinks, FAT does not (unless you use UMSDOS, which is
+> not supported).  For every symlink capable filesystem GRUB 2 supports,
+> symlink support was implemented.
 
-Prefix *is* for locating the GRUB modules and grub.cfg and for nothing
-else.
+I think you misunderstand this point. I am not worried about GRUB's 
+filesystem support. I am worried about how some Linux distributions 
+like to install several kernels (e.g. vmlinux-foo-smp, vmlinux-foo) and 
+then create a plain "vmlinux" symlink to the default. That cannot work 
+on FAT.
 
-There is no GRUB partition.  The partition we are talking about is a
-partition the firmware can access to load GRUB from.  Because this
-partition has to be created anyway, it is quite convenient to use it
-for the modules as well.
+Similarly, reliance on Unix file permissions in /boot will not work 
+with FAT. Admittedly this may be less important, as non-root users 
+probably have no business in /boot at all, so mount-specified 
+permissions may be adequate.
 
-For locating the kernels you need to set root.  If this partition for
-the firmware is mounted on /boot, prefix==root.  Which would be nice,
-but not a requirement IMO.
+What about fsck on /boot? Aren't these all good reasons to keep /boot 
+as a Linux-native filesystem?
 
---
-Marco
+-Hollis
 
 
 
