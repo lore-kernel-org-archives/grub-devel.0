@@ -1,38 +1,32 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.34)
-	id 1BOITW-0008L0-BS
-	for mharc-grub-devel@gnu.org; Thu, 13 May 2004 11:50:22 -0400
+	id 1BONk2-0006ch-Cd
+	for mharc-grub-devel@gnu.org; Thu, 13 May 2004 17:27:46 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.34)
-	id 1BOITS-0008JW-Ub
-	for grub-devel@gnu.org; Thu, 13 May 2004 11:50:19 -0400
+	id 1BONk0-0006cY-LP
+	for grub-devel@gnu.org; Thu, 13 May 2004 17:27:44 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.34)
-	id 1BOIJ4-00051Z-7D
-	for grub-devel@gnu.org; Thu, 13 May 2004 11:40:06 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BOIGj-0004Fp-H8
-	for grub-devel@gnu.org; Thu, 13 May 2004 11:37:09 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 964368B23
-	for <grub-devel@gnu.org>; Thu, 13 May 2004 17:36:35 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 22096-10 for <grub-devel@gnu.org>;
-	Thu, 13 May 2004 17:36:33 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id BDCDA87BE
-	for <grub-devel@gnu.org>; Thu, 13 May 2004 17:36:33 +0200 (CEST)
-Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 5F754C048
-	for <grub-devel@gnu.org>; Thu, 13 May 2004 16:36:33 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: grub-devel@gnu.org
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 13 May 2004 17:38:46 +0200
-Message-ID: <87ekpoe3qx.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	id 1BONjU-0006XN-LW
+	for grub-devel@gnu.org; Thu, 13 May 2004 17:27:43 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BONjU-0006X1-27
+	for grub-devel@gnu.org; Thu, 13 May 2004 17:27:12 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id F1B9C1EACAB51
+	for <grub-devel@gnu.org>; Thu, 13 May 2004 17:27:08 -0400 (EDT)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Thu, 13 May 2004 23:30:45 +0200
+User-Agent: KMail/1.5.3
+References: <87ekpoe3qx.fsf@marco.marco-g.com>
+In-Reply-To: <87ekpoe3qx.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: UFS support
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200405132330.45053.okuji@enbug.org>
+Subject: Re: UFS support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -45,40 +39,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 May 2004 15:50:20 -0000
+X-List-Received-Date: Thu, 13 May 2004 21:27:45 -0000
 
-Hi,
+On Thursday 13 May 2004 17:38, Marco Gerards wrote:
+> - minixfs
 
-Just to to prevent someone else will do the same (and thus double)
-work.
+If you can, please add support for version 2 as well. Currently, GRUB 
+Legacy supports only version 1 (I have a patch for version 2 locally, 
+though).
 
-I am working on UFS/UFS2 support for GRUB 2 (and it is almost
-finished).  After that I will work on some other filesystems:
+> If I forgot to mention one important filesystem, please tell me.
+> Requests for less important are of course welcome, but do not expect
+> anything.
 
-- minixfs
-- hfs / hfs+
-- jfs
-- reiserfs (3 and 4)
-- xfs
-- bfs
-- ext3
-(most likely inn that order)
+Probably these are less important, but some people would want these:
 
-Jeroen is working on iso9660fs now, so I will not do that.
+- cramfs
+- squashfs
+- jffs
+- jffs2
+- ntfs
 
-If I do not send any email about this, please assume I am working on
-it.  But if someone else wants to work on one of these things please
-tell me.
-
-All these filesystems will be written from scratch (because I want to
-learn about the filesystems and I just like doing this work -- a lot).
-
-If I forgot to mention one important filesystem, please tell me.
-Requests for less important are of course welcome, but do not expect
-anything.
-
-Thanks,
-Marco
+Regards,
+Okuji
 
 
 
