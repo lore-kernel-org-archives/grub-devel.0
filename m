@@ -1,36 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CkEzx-0005OX-E7
-	for mharc-grub-devel@gnu.org; Fri, 31 Dec 2004 00:06:49 -0500
+	id 1CkqOL-0001QM-2B
+	for mharc-grub-devel@gnu.org; Sat, 01 Jan 2005 16:02:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CkEzt-0005Mq-PW
-	for grub-devel@gnu.org; Fri, 31 Dec 2004 00:06:45 -0500
+	id 1CkqO9-0001Ks-9R
+	for grub-devel@gnu.org; Sat, 01 Jan 2005 16:02:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CkEzq-0005JP-Oe
-	for grub-devel@gnu.org; Fri, 31 Dec 2004 00:06:43 -0500
+	id 1CkqO7-0001JT-NM
+	for grub-devel@gnu.org; Sat, 01 Jan 2005 16:02:16 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CkEzo-0005HV-NA
-	for grub-devel@gnu.org; Fri, 31 Dec 2004 00:06:40 -0500
-Received: from [205.152.59.70] (helo=imf22aec.mail.bellsouth.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CkElY-0004l4-3C
-	for grub-devel@gnu.org; Thu, 30 Dec 2004 23:51:56 -0500
-Received: from steve ([208.60.233.144]) by imf22aec.mail.bellsouth.net
-	(InterMail vM.5.01.06.11 201-253-122-130-111-20040605) with ESMTP
-	id <20041231045154.UIIM2069.imf22aec.mail.bellsouth.net@steve>
-	for <grub-devel@gnu.org>; Thu, 30 Dec 2004 23:51:54 -0500
-From: "Steve Croom III" <stevec3@bellsouth.net>
-To: <grub-devel@gnu.org>
-Date: Thu, 30 Dec 2004 23:51:52 -0500
-Message-ID: <000001c4eef4$7322ade0$410a0a0a@steve>
-MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="US-ASCII"
-Content-Transfer-Encoding: 7bit
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.2627
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2800.1106
-Importance: Normal
-Subject: GRUB2 Reading floppy but not HD
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CkqO7-0001Hw-Es
+	for grub-devel@gnu.org; Sat, 01 Jan 2005 16:02:15 -0500
+Received: from [209.86.89.69] (helo=smtpauth09.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CkqBK-0003ul-Gl
+	for grub-devel@gnu.org; Sat, 01 Jan 2005 15:49:02 -0500
+Received: from [63.246.184.147] (helo=[192.168.0.3])
+	by smtpauth09.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1CkqBJ-0006PW-76
+	for grub-devel@gnu.org; Sat, 01 Jan 2005 15:49:01 -0500
+Mime-Version: 1.0 (Apple Message framework v619)
+In-Reply-To: <A7D4F8A0-59BC-11D9-BAFD-000A95A0560C@penguinppc.org>
+References: <87brceni14.fsf@marco.marco-g.com>
+	<19294A70-595C-11D9-842B-000A95A0560C@penguinppc.org>
+	<87acrxjqq2.fsf@marco.marco-g.com>
+	<A7D4F8A0-59BC-11D9-BAFD-000A95A0560C@penguinppc.org>
+Content-Type: multipart/mixed; boundary=Apple-Mail-10--396187274
+Message-Id: <94D2F302-5C36-11D9-96F9-000A95A0560C@penguinppc.org>
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Sat, 1 Jan 2005 14:49:07 -0600
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.619)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79e7a30b675343d6d059875a3ecbee64cd350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.147
+Subject: Re: Claim on IEEE1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,80 +44,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Dec 2004 05:06:46 -0000
-
-Hello,
-
-I am having a small problem with GRUB2 reading my HD.
-Mr. Gerards ask me to post it here, what we were talking on IRC
-Here is the info as to what I have and then what is going on:
-12/29/04 CVS GRUB2 checkout..
-P5-266 with a 2.5 HD, grub2 on floppy (fd0)   
-
-I built GRUB2 with no errors and loaded it on an floppy w/ all the mod's
-After booting off the floppy I get this screen and do the following
-commands
-And you can see what happens:
-------------------------------------------------------------------------
----------------------------------------
-                         GNU GRUB  version 1.90
-
- [ Minimal BASH-like line editing is supported. For the first word, TAB
-   lists possible command completions. Anywhere else TAB lists possible
-   device/file completions. ]
-
-grub> insmod boot
-grub> insmod linux
-grub> insmod ls
-grub> ls
-(fd0) (hd0)
-grub> ls /
-grub/ vmlinuz initrd-2.4.23.img
-grub> ls (fd0)/
-grub/ vmlinuz initrd-2.4.23.img
-grub>ls (hd0,0)/
-alloc magic is broken at 0x97ff0
-------------------------------------------------------------------------
---------------------------------------
-I put my vmlinuz and initrd on the floppy and I can load from the floppy
-with no problems.
-But I can not read off the HD... Grub leg has no problems doing this.
-Here is the cmd line
-/vmlinuz-2.4.23 ro root=LABEL=/ idebus=66
-
-I added this small patch to boot.S so it would look the same as Leg grub
-and still
-Same results..
---- old-boot.S  2004-12-30 16:41:51.000000000 -0500
-+++ boot.S      2004-12-30 17:14:06.000000000 -0500
-@@ -108,6 +108,15 @@
- /* general setup */
-        cli             /* we're not safe here! */
-
-+        /*
-+         * This is a workaround for buggy BIOSes which don't pass boot
-+         * drive correctly. If GRUB is installed into a HDD, do
-+         * "orb $0x80, %dl", otherwise "orb $0x00, %dl" (i.e. nop).
-+         */
-+        .byte   0x80, 0xca
-+boot_drive_mask:
-+        .byte   0x00
-+
-        /*
-         * ljmp to the next instruction because some bogus BIOSes
-         * jump to 07C0:0000 instead of 0000:7C00.
-
-I see where the "alloc is broken." message is in mm.c and dealing with 
-"get_header_from_pointer(void *ptr, grub_mm_header_t *p,
-grub_mm_region_t *r)"
-I am trying to look at this to see what is going on...??????????
+X-List-Received-Date: Sat, 01 Jan 2005 21:02:18 -0000
 
 
-Thank you
-Steve
+--Apple-Mail-10--396187274
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+	charset=US-ASCII;
+	format=flowed
+
+On Dec 29, 2004, at 11:11 AM, Hollis Blanchard wrote:
+>
+>>> There is a "real-mode?" configuration variable, but I think that just
+>>> specifies OF's translation mode, independent of the client's mode 
+>>> (see
+>>> the IEEE1275 PowerPC and CHRP bindings). Knowing the value of that
+>>> variable might be interesting but I wouldn't recommend changing it, 
+>>> as
+>>> Apple firmware in particular is known to die a horrible death by
+>>> mucking with one of those settings (I'm pretty sure it's 
+>>> "real-mode?").
+>>
+>> On my powerbook it is set to false, while it is set to true on the
+>> pegasos.  So what do you suggest?  Using map when it is set to false?
+>
+> You said that both the PowerBook and the Pegasos work without the map 
+> call, so if the briQ works too then I think we should use the approach 
+> described above.
+
+The briQ works without the map, and fails just like the Pegasos with it 
+(which shouldn't be surprising given their firmware was written by the 
+same people).
+
+I've tested this patch (attached to prevent line-wrapping) on the briQ, 
+but there's some other problem (not caused by the patch) that hangs 
+after "boot". I'm not going to test Old World now, as there are some 
+more fundamental problems there.
+
+The real issue may be that Apple firmware (on your PowerBook) returns 
+success when a mapping is requested for an existing translation, but 
+Codegen firmware (on the briQ and Pegasos) returns an error. It would 
+be interesting to re-implement the "suspend" command we talked about a 
+while ago and examine the processor node's "translations" property.
+
+-Hollis
+
+2005-01-01  Hollis Blanchard	 <hollis@penguinppc.org>
+	* boot/powerpc/ieee1275/cmain.c (cmain): Set the
+	GRUB_IEEE1275_MAP_CLAIM bit in grub_ieee1275_flags.
+	* include/grub/powerpc/ieee1275/ieee1275.h (GRUB_IEEE1275_MAP_CLAIM):
+	New constant.
+	* kern/powerpc/ieee1275/openfw.c (grub_claimmap): Only call grub_map 
+if the
+	GRUB_IEEE1275_MAP_CLAIM bit is set in grub_ieee1275_flags.
 
 
+--Apple-Mail-10--396187274
+Content-Transfer-Encoding: quoted-printable
+Content-Type: application/octet-stream; x-unix-mode=0644; name="map-claim.diff"
+Content-Disposition: attachment;
+	filename=map-claim.diff
 
+?=20.vimrc=0A?=20build=0A?=20cscope.in.out=0A?=20cscope.out=0A?=20=
+cscope.po.out=0A?=20map-claim.diff=0AIndex:=20=
+boot/powerpc/ieee1275/cmain.c=0A=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0ARCS=20file:=20=
+/cvsroot/grub/grub2/boot/powerpc/ieee1275/cmain.c,v=0Aretrieving=20=
+revision=201.5=0Adiff=20-u=20-p=20-r1.5=20cmain.c=0A---=20=
+boot/powerpc/ieee1275/cmain.c=0927=20Dec=202004=2013:46:20=20-0000=091.5=0A=
++++=20boot/powerpc/ieee1275/cmain.c=091=20Jan=202005=2019:53:29=20-0000=0A=
+@@=20-56,7=20+56,8=20@@=20cmain=20(uint32_t=20r3,=20uint32_t=20r4=20=
+__attrib=0A=20=0A=20=20=20=20=20=20=20grub_ieee1275_entry_fn=20=3D=20=
+(intptr_t=20(*)(void=20*))=20r3;=0A=20=0A-=20=20=20=20=20=20=
+grub_ieee1275_flags=20=3D=20GRUB_IEEE1275_NO_PARTITION_0;=0A+=20=20=20=20=
+=20=20grub_ieee1275_flags=20=3D=20GRUB_IEEE1275_NO_PARTITION_0=0A+=09=09=09=
+=20=20=20=20|=20GRUB_IEEE1275_MAP_CLAIM;=0A=20=0A=20=20=20=20=20=20=20/*=20=
+Old=20World=20Open=20Firmware=20may=20use=204M-5M=20without=20claiming=20=
+it.=20=20*/=0A=20=20=20=20=20=20=20grub_ieee1275_claim=20(0x00400000,=20=
+0x00100000,=200,=200);=0AIndex:=20=
+include/grub/powerpc/ieee1275/ieee1275.h=0A=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0ARCS=20file:=20=
+/cvsroot/grub/grub2/include/grub/powerpc/ieee1275/ieee1275.h,v=0A=
+retrieving=20revision=201.10=0Adiff=20-u=20-p=20-r1.10=20ieee1275.h=0A=
+---=20include/grub/powerpc/ieee1275/ieee1275.h=0927=20Dec=202004=20=
+13:46:20=20-0000=091.10=0A+++=20include/grub/powerpc/ieee1275/ieee1275.h=09=
+1=20Jan=202005=2019:53:30=20-0000=0A@@=20-69,6=20+69,8=20@@=20extern=20=
+grub_uint32_t=20grub_ieee1275_flags=0A=20=0A=20/*=20Old=20World=20=
+firmware=20fails=20seek=20when=20"dev:0"=20is=20opened.=20=20*/=0A=20=
+#define=20GRUB_IEEE1275_NO_PARTITION_0=200x1=0A+/*=20Is=20"map"=20=
+required=20after=20"claim"?=20=20*/=0A+#define=20GRUB_IEEE1275_MAP_CLAIM=20=
+0x2=0A=20=0A=20=0C=0A=20=0AIndex:=20kern/powerpc/ieee1275/openfw.c=0A=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0ARCS=20file:=20=
+/cvsroot/grub/grub2/kern/powerpc/ieee1275/openfw.c,v=0Aretrieving=20=
+revision=201.6=0Adiff=20-u=20-p=20-r1.6=20openfw.c=0A---=20=
+kern/powerpc/ieee1275/openfw.c=0927=20Dec=202004=2013:46:20=20-0000=09=
+1.6=0A+++=20kern/powerpc/ieee1275/openfw.c=091=20Jan=202005=2019:53:32=20=
+-0000=0A@@=20-189,7=20+189,9=20@@=20grub_claimmap=20(grub_addr_t=20addr,=20=
+grub_si=0A=20{=0A=20=20=20if=20(grub_ieee1275_claim=20(addr,=20size,=20=
+0,=200))=0A=20=20=20=20=20return=20-1;=0A-=20=20if=20(grub_map=20(addr,=20=
+addr,=20size,=200x00))=0A+=0A+=20=20if=20((grub_ieee1275_flags=20&=20=
+GRUB_IEEE1275_MAP_CLAIM)=0A+=20=20=20=20=20=20&&=20grub_map=20(addr,=20=
+addr,=20size,=200x00))=0A=20=20=20=20=20{=0A=20=20=20=20=20=20=20=
+grub_ieee1275_release=20(addr,=20size);=0A=20=20=20=20=20=20=20return=20=
+-1;=0A=
+
+--Apple-Mail-10--396187274--
 
 
 
