@@ -1,41 +1,37 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B56Se-0006Im-S6
-	for mharc-grub-devel@gnu.org; Sun, 21 Mar 2004 12:10:08 -0500
+	id 1B56iZ-0005v0-Ut
+	for mharc-grub-devel@gnu.org; Sun, 21 Mar 2004 12:26:35 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B56SW-0006GV-4I
-	for grub-devel@gnu.org; Sun, 21 Mar 2004 12:10:00 -0500
+	id 1B56iX-0005uh-81
+	for grub-devel@gnu.org; Sun, 21 Mar 2004 12:26:33 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B56Rx-00063Q-IK
-	for grub-devel@gnu.org; Sun, 21 Mar 2004 12:09:57 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B56Qm-0005jB-Ek
-	for grub-devel@gnu.org; Sun, 21 Mar 2004 12:08:12 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 6C767830E
-	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 18:08:14 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 03256-06 for <grub-devel@gnu.org>;
-	Sun, 21 Mar 2004 18:08:12 +0100 (CET)
-Received: from mail.han.nl (mail.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 601AA82B9
-	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 18:08:12 +0100 (CET)
-Received: from marco.marco-g.com (1Cust103.tnt49.rtm1.nld.da.uu.net
-	[213.117.16.103]) by mail.han.nl (Postfix) with ESMTP id 07DA0C04A
-	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 18:08:05 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	id 1B56i0-0005rQ-65
+	for grub-devel@gnu.org; Sun, 21 Mar 2004 12:26:31 -0500
+Received: from [213.228.0.62] (helo=postfix4-1.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B56hz-0005rN-VH
+	for grub-devel@gnu.org; Sun, 21 Mar 2004 12:26:00 -0500
+Received: from openbrick.enbug.org (boitelle-1-82-66-127-114.fbx.proxad.net
+	[82.66.127.114])
+	by postfix4-1.free.fr (Postfix) with ESMTP id 5A0C8D71EC
+	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 18:25:53 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by openbrick.enbug.org (Postfix) with ESMTP id E7E69177500
+	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 20:26:13 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 21 Mar 2004 18:28:55 +0100
+User-Agent: KMail/1.5.3
 References: <871xnocv87.fsf@marco.marco-g.com>
 	<200403211744.57977.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 21 Mar 2004 18:09:40 +0100
-In-Reply-To: <200403211744.57977.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 21 Mar 2004 17:44:57 +0100")
-Message-ID: <87wu5egm97.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	<87wu5egm97.fsf@marco.marco-g.com>
+In-Reply-To: <87wu5egm97.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200403211828.55256.okuji@enbug.org>
 Subject: Re: Bug tracker
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -49,21 +45,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Mar 2004 17:10:02 -0000
+X-List-Received-Date: Sun, 21 Mar 2004 17:26:33 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Sunday 21 March 2004 18:09, Marco Gerards wrote:
+> That is fine for me.  Do we keep changelogs for BUGS?
 
-> So I think the oldest method is the best: just having a file named BUGS. 
-> If you want to refer to mails related to a bug, you can write a URL of 
-> the list archive. If you use YAML <http://yaml.org/> as the format, it 
-> would be easy to write a helper application for it.
->
-> What do you think?
+It's not necessary, because the CVS does it instead of you. :)
 
-That is fine for me.  Do we keep changelogs for BUGS?
-
---
-Marco
+Okuji
 
 
 
