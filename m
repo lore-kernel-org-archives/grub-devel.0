@@ -1,36 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CypK5-0002I9-7t
-	for mharc-grub-devel@gnu.org; Wed, 09 Feb 2005 05:43:53 -0500
+	id 1CzK6f-0006e6-Nl
+	for mharc-grub-devel@gnu.org; Thu, 10 Feb 2005 14:36:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CypBl-0001bc-Oc
-	for grub-devel@gnu.org; Wed, 09 Feb 2005 05:35:20 -0500
+	id 1CzK6d-0006cI-A2
+	for grub-devel@gnu.org; Thu, 10 Feb 2005 14:36:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CypBc-0001aj-50
-	for grub-devel@gnu.org; Wed, 09 Feb 2005 05:35:11 -0500
+	id 1CzK6b-0006au-2n
+	for grub-devel@gnu.org; Thu, 10 Feb 2005 14:36:02 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CypBT-0001a1-LN
-	for grub-devel@gnu.org; Wed, 09 Feb 2005 05:35:02 -0500
-Received: from [194.67.23.121] (helo=mx1.mail.ru)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cyoy2-00028v-NG
-	for grub-devel@gnu.org; Wed, 09 Feb 2005 05:21:06 -0500
-Received: from [83.77.2.52] (port=1823 helo=[192.168.1.100])
-	by mx1.mail.ru with esmtp id 1Cyoy1-0001em-00
-	for grub-devel@gnu.org; Wed, 09 Feb 2005 13:21:05 +0300
-Message-ID: <4209E434.2020806@list.ru>
-Date: Wed, 09 Feb 2005 11:21:41 +0100
-From: Serbinenko Vladimir <serbinenko.vova@list.ru>
-User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CzK6a-0006aF-Ol
+	for grub-devel@gnu.org; Thu, 10 Feb 2005 14:36:00 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CzJri-0000fe-6O
+	for grub-devel@gnu.org; Thu, 10 Feb 2005 14:20:38 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 4D6C2FA98F61
+	for <grub-devel@gnu.org>; Thu, 10 Feb 2005 20:20:33 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	10 Feb 05 19:20:33 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050207121011.GC1380@mjk.myfqdn.de>
-	<42077EA1.5090403@list.ru>	<87is54tgum.fsf@marco.marco-g.com>	<20050207232414.GG1380@mjk.myfqdn.de>	<87zmyek9j8.fsf@marco.marco-g.com>
-	<20050208225132.GK5907@mjk.myfqdn.de>
-In-Reply-To: <20050208225132.GK5907@mjk.myfqdn.de>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Date: Thu, 10 Feb 2005 20:21:33 +0100
+User-Agent: KMail/1.7.1
+References: <20050201044708.GB3969@zulo.hadrons.org>
+	<200502081354.01411.okuji@enbug.org>
+	<20050209071006.GA9670@zulo.hadrons.org>
+In-Reply-To: <20050209071006.GA9670@zulo.hadrons.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-X-Spam: Not detected
-Subject: Re: [Suggestion] LILO-like direct menu item access && scripting
+Content-Disposition: inline
+Message-Id: <200502102021.33225.okuji@enbug.org>
+Subject: Re: consolidate ELF header checks
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,107 +46,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Feb 2005 10:43:51 -0000
+X-List-Received-Date: Thu, 10 Feb 2005 19:36:03 -0000
 
-Marc-Jano Knopp wrote:
+On Wednesday 09 February 2005 08:10, Guillem Jover wrote:
+> I just sent a mail to assign@gnu.org and followed the instructions
+> and used the templates received.
 
->On Tue, 08 Feb 2005 at 21:48 (+0000), Marco Gerards wrote:
->  
->
->>Marc-Jano Knopp <pub_ml_grub-devel@marc-jano.de> writes:
->>    
->>
->>>On Mon, 07 Feb 2005 at 17:33 (+0000), Marco Gerards wrote:
->>>      
->>>
->[...]
->
->I see that the whole problem is a misunderstanding about what we
->mean by LILO menu mode - I'm sorry if I explained it too ambiguously
->and I will hereby not just clarify, but simplify this issue *a lot*:
->
->
->In GRUB, one should be able to move the selection bar absolutely
->to a specific menu item by means of hotkeys (or "hotstrings").
->
->I propose to have the single-letter command 's' (I hope it's not
->bound yet) for choosing a specific menu item by hotkey.
->
->Usage:
->
->  1. Hit 's'
->  
->
-I would prefer that all keys with special meaning will be
-C-something (with ctrl). And then all normal keys will be
-for choice only. So there is no need for 's'
+I see.
 
->  2. Hit hotkey of wanted menu item (e.g. 'l' for Linux)
->
->  The wanted menu item is now selected (not executed).
->
->If one wants to use "hotstrings" to select a specific menu item,
->step 2 needs pressing [Return] after entering the string.
->
->That's all!
->
->Now *that* should be easy to code (for a GRUB developer :-).
->
->
->[...]
->  
->
->>>>But it would be nice, IMHO, if it was clear which entry has which
->>>>hotkey.  Perhaps the title can be followed by the key in some
->>>>different color or so?
->>>>        
->>>>
->>>Hmm... I think the other way round would be nicer, as that's the
->>>usual way to do it (and everything is naturally aligned nicely then).
->>>(I think in LILO menus the order is the same, i.e. first letters, then
->>>name of the menu item).
->>>      
->>>
->>The other way around?  Can you describe that please?
->>    
->>
->
->Suggested way:
->
->  menuitemtitle1 hotkey1
->  menuitemtitle2 hotkey2
->  menuitemtitle3 hotkey3
->
->My (and LILO's (and Carlito's)) way:
->
->  hotkey1 menuitemtitle1
->  hotkey2 menuitemtitle2
->  hotkey3 menuitemtitle3
->
->  
->
-Have you read about current GRUB2 menu syntax?
-I think the best syntax will be:
-entry "SuSE Linux" sequence="suse"
-{
-    ....
-}
-Other thing that I would like to discuss is how to clear entered string.
-E.g. if I entered "win32" but then I thought that it must die and want 
-linux.
-How can I clear it fast without using backspace to enter "mdk"
-
->I guess a run-time-interpreted format string for menu item formatting
->would be best.
->
->
->  
->
-I'll write syntax interpreting and perhaps whole thing because menu 
-parsing is
-integrated with scripting and nobody knows it better then me
-
-P.S. What is your opinion about scripting(till now I've heard no comments)?
-
+Okuji
 
 
