@@ -1,37 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CryOk-0003Ad-V2
-	for mharc-grub-devel@gnu.org; Fri, 21 Jan 2005 08:00:23 -0500
+	id 1CryWX-0005gp-0J
+	for mharc-grub-devel@gnu.org; Fri, 21 Jan 2005 08:08:25 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CryOh-00039m-H4
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 08:00:19 -0500
+	id 1CryWN-0005eL-UN
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 08:08:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CryNq-0002u3-9F
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 07:59:31 -0500
+	id 1CryWL-0005cr-6w
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 08:08:14 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CryNm-0002kc-Py
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 07:59:22 -0500
-Received: from [213.94.219.177] (helo=corvil.com)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1Cry3h-0003w7-HH
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 07:38:38 -0500
-Received: from draigBrady.com (pixelbeat.local.corvil.com [172.18.1.170])
-	by corvil.com (8.12.9/8.12.5) with ESMTP id j0LCcZwS056280
-	for <grub-devel@gnu.org>; Fri, 21 Jan 2005 12:38:35 GMT
-	(envelope-from P@draigBrady.com)
-Message-ID: <41F0F7CB.5010201@draigBrady.com>
-Date: Fri, 21 Jan 2005 12:38:35 +0000
-From: P@draigBrady.com
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.6) Gecko/20040124
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CryWK-0005c4-8j
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 08:08:12 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CryJY-0005tp-Si
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 07:55:01 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 1D32F9C88
+	for <grub-devel@gnu.org>; Fri, 21 Jan 2005 13:55:00 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024)
+	with ESMTP id 18312-02; Fri, 21 Jan 2005 13:54:58 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id 31C139881; Fri, 21 Jan 2005 13:54:58 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP
+	id C5EFCC045; Fri, 21 Jan 2005 13:54:57 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87mzv3vdvt.fsf@marco.marco-g.com>
-In-Reply-To: <87mzv3vdvt.fsf@marco.marco-g.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by corvil.com id
-	j0LCcZwS056280
-Subject: Re: Loopback device
+References: <41D837A2.7080501@yahoo.fr> <41EFE2D6.7070302@yahoo.fr>
+	<200501201833.29491.okuji@enbug.org>
+	<87r7kfvozr.fsf@marco.marco-g.com>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 21 Jan 2005 12:54:45 +0000
+In-Reply-To: <87r7kfvozr.fsf@marco.marco-g.com> (Marco Gerards's message of
+	"Thu, 20 Jan 2005 20:12:40 +0000")
+Message-ID: <87r7kfeycq.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Cc: 
+Subject: Re: [PATCH] sun partition map support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,27 +54,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Jan 2005 13:00:19 -0000
+X-List-Received-Date: Fri, 21 Jan 2005 13:08:20 -0000
 
-Marco Gerards wrote:
-> Hi,
->=20
-> Here is a patch to add loopback support to GRUB.  Although a lot of
-> people told me they would find it useful, I just wrote it out of
-> boredom without thinking about its use, just to figure out how hard it
-> would be.
->=20
-> I could commit it if anyone really wants it.  Can I commit it?
+Marco Gerards <metgerards@student.han.nl> writes:
 
-Thanks, that's handy.
+> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
+>
+>> On Thursday 20 January 2005 17:56, Vincent Pelletier wrote:
+>>> Any comments about this patch ?
+>>> Any problems with the code from libparted ?
+>>
+>> No problem.
+>>
+>> BTW, I think it is better to give you a write permission to the CVS, 
+>> because your assignment is finished. Marco, would you like to do this?
+>
+> Sure.
 
-Note I'm not sure it's completely necessary though
-as I have been using grub on a file for
-ages by just doing `losetup /dev/loop0 disk.img`
-before running grub.
+Done.  Welcome on board Vincent. :)
 
---=20
-P=E1draig Brady - http://www.pixelbeat.org
 --
+Marco
+
 
 
