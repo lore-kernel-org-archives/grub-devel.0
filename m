@@ -1,36 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D4Ruj-0000Ko-Vx
-	for mharc-grub-devel@gnu.org; Thu, 24 Feb 2005 17:56:58 -0500
+	id 1D4SKH-0006Mv-UW
+	for mharc-grub-devel@gnu.org; Thu, 24 Feb 2005 18:23:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D4Ruh-0000Js-6O
-	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:56:55 -0500
+	id 1D4SGz-0005b6-5j
+	for grub-devel@gnu.org; Thu, 24 Feb 2005 18:19:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D4Rud-0000I1-F0
-	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:56:53 -0500
+	id 1D4SGl-0005Sz-3C
+	for grub-devel@gnu.org; Thu, 24 Feb 2005 18:19:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D4Rud-0000Hv-An
-	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:56:51 -0500
-Received: from [217.12.11.35] (helo=smtp004.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1D4RgS-00021B-99
-	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:42:12 -0500
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.35.173 with
-	plain)
-	by smtp004.mail.ukl.yahoo.com with SMTP; 24 Feb 2005 22:42:11 -0000
-Message-ID: <421E5842.4050205@yahoo.fr>
-Date: Thu, 24 Feb 2005 23:42:10 +0100
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0 (X11/20050116)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D4SGj-0005P2-IF
+	for grub-devel@gnu.org; Thu, 24 Feb 2005 18:19:42 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D4RyB-0002vf-PR
+	for grub-devel@gnu.org; Thu, 24 Feb 2005 18:00:31 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 67D598B2A
+	for <grub-devel@gnu.org>; Thu, 24 Feb 2005 23:55:57 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 08529-02 for <grub-devel@gnu.org>;
+	Thu, 24 Feb 2005 23:55:55 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 88DBE8AC2
+	for <grub-devel@gnu.org>; Thu, 24 Feb 2005 23:55:55 +0100 (CET)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 4B817C045
+	for <grub-devel@gnu.org>; Thu, 24 Feb 2005 23:55:55 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <421A4CEA.5030603@yahoo.fr>	<4ecefea8af9852b4ed0a0b046d73e9ee@penguinppc.org>	<421D89FF.9010508@yahoo.fr>
-	<200502242030.04298.okuji@enbug.org>
-In-Reply-To: <200502242030.04298.okuji@enbug.org>
-X-Enigmail-Version: 0.90.0.0
-X-Enigmail-Supports: pgp-inline, pgp-mime
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] dprintf implementation
+References: <87d5upaehm.fsf@student.han.nl>
+	<200502242336.34868.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Thu, 24 Feb 2005 23:55:57 +0100
+In-Reply-To: <200502242336.34868.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Thu, 24 Feb 2005 23:36:34 +0100")
+Message-ID: <878y5da7pe.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: FOSDEM presentation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,34 +52,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Feb 2005 22:56:56 -0000
+X-List-Received-Date: Thu, 24 Feb 2005 23:23:20 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-Yoshinori K. Okuji wrote:
-| Actually, strstr is not appropriate, because it does not consider word
-| boundaries.
+> On Thursday 24 February 2005 21:29, Marco Gerards wrote:
+>> During FOSDEM I will not read my email and I won't work on GRUB.  I
+>> will get back on Monday or Tuesday.
+>
+> I think there was a free wifi network in last FOSDEM. Isn't it
+> available this year?
 
-I think I'll write some function to find a word in a string... There is
-an algorithm I would like to test.
+Yes, there was.  I just won't bring my laptop. :)
 
-| Strings are much better because of the flexibility.
-
-I agree now that I exactly understand what you were talking about :).
-
-I'm working on it.
-
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.0 (GNU/Linux)
-Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
-
-iD8DBQFCHlhCFEQoKRQyjtURAhcoAJ9JSnbFh4jon7SNRbPMs52WcpR6lwCcD5qJ
-zDVkYGnPV6kL0DJR/4bg9FQ=
-=BTYg
------END PGP SIGNATURE-----
-
+Thanks,
+Marco
 
 
 
