@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C79K8-0001sA-Br
-	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2004 05:10:04 -0400
+	id 1C7BPb-0004uC-8e
+	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2004 07:23:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C79K7-0001s5-10
-	for grub-devel@gnu.org; Tue, 14 Sep 2004 05:10:03 -0400
+	id 1C7BPY-0004ty-KI
+	for grub-devel@gnu.org; Tue, 14 Sep 2004 07:23:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C79K5-0001rm-6g
-	for grub-devel@gnu.org; Tue, 14 Sep 2004 05:10:02 -0400
+	id 1C7BPW-0004sw-Km
+	for grub-devel@gnu.org; Tue, 14 Sep 2004 07:23:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C79K5-0001rj-3I
-	for grub-devel@gnu.org; Tue, 14 Sep 2004 05:10:01 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C79EA-00011r-QJ
-	for grub-devel@gnu.org; Tue, 14 Sep 2004 05:03:55 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 40C81F54F744
-	for <grub-devel@gnu.org>; Tue, 14 Sep 2004 11:03:54 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C7BPW-0004sk-FU
+	for grub-devel@gnu.org; Tue, 14 Sep 2004 07:23:46 -0400
+Received: from [80.190.231.112] (helo=khepri.openbios.org)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.34) id 1C7BJb-00089D-6a
+	for grub-devel@gnu.org; Tue, 14 Sep 2004 07:17:39 -0400
+Received: from stepan by khepri.openbios.org with local (Exim 4.22)
+	id 1C7BJZ-00074q-1U
+	for grub-devel@gnu.org; Tue, 14 Sep 2004 13:17:37 +0200
+Date: Tue, 14 Sep 2004 13:17:37 +0200
+From: Stefan Reinauer <stepan@openbios.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 14 Sep 2004 11:04:09 +0200
-User-Agent: KMail/1.6.1
-References: <29337B5F-05EB-11D9-8F77-000A95A0560C@penguinppc.org>
-In-Reply-To: <29337B5F-05EB-11D9-8F77-000A95A0560C@penguinppc.org>
-MIME-Version: 1.0
+Message-ID: <20040914111736.GB27081@openbios.org>
+References: <5001D8BF-05E9-11D9-8F77-000A95A0560C@penguinppc.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Type: text/plain;
-  charset="iso-2022-jp"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200409141104.09818.okuji@enbug.org>
-Subject: Re: [ppc patch] add "enter" command
+In-Reply-To: <5001D8BF-05E9-11D9-8F77-000A95A0560C@penguinppc.org>
+User-Agent: Mutt/1.4.1i
+X-Operating-System: Linux 2.6.5-7.108-smp on an x86_64
+X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
+	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff, (Düff)
+Subject: Re: [ppc patch] shrink grubof build
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,17 +43,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Sep 2004 09:10:03 -0000
+X-List-Received-Date: Tue, 14 Sep 2004 11:23:49 -0000
 
-On Tuesday 14 September 2004 03:12, Hollis Blanchard wrote:
-> This command allows one to drop from the Grub prompt to the Open
-> Firmware prompt, then resume Grub again. This is very very useful to
-> inspect the state of the device tree, or run the "reset-all" command
-> (reboot).
+* Hollis Blanchard <hollis@penguinppc.org> [040914 02:59]:
+> This patch shrinks the size of the 'grubof' binary from >300K to ~60K
+> 
+> 2004-09-13	Hollis Blanchard	<hollis@penguinppc.org>
+> 
+> 	* conf/powerpc-ieee1275.rmk (grubof_LDFLAGS): add -N and -S
 
-I feel that "enter" is too generic. Is there any better name? 
-"openfirmware"?
+I see that -S makes sense (stripping debugger symbols), but -N (setting
+text sections to writable) I don't fully understand...
 
-Okuji
+Stefan
+
 
 
