@@ -1,47 +1,35 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1BE8lG-00027D-VS
-	for mharc-grub-devel@gnu.org; Thu, 15 Apr 2004 11:26:42 -0400
+	id 1BE8PP-0002fP-C6
+	for mharc-grub-devel@gnu.org; Thu, 15 Apr 2004 11:04:07 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1BE8lC-000256-JR
-	for grub-devel@gnu.org; Thu, 15 Apr 2004 11:26:38 -0400
+	id 1BE8EI-0008UZ-6N
+	for grub-devel@gnu.org; Thu, 15 Apr 2004 10:52:38 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1BE8ke-0001nP-Ju
-	for grub-devel@gnu.org; Thu, 15 Apr 2004 11:26:35 -0400
-Received: from [12.25.1.128] (helo=gtfw2.enterasys.com)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BE8hL-0000OH-6G
-	for grub-devel@gnu.org; Thu, 15 Apr 2004 11:22:39 -0400
-Received: from NHROCAVG2.ets.enterasys.com (nhrocavg2.enterasys.com
-	[134.141.79.124])
-	by gtfw2.enterasys.com (0.25.1/8.12.6) with ESMTP id i3FFMWTD022074
-	for <grub-devel@gnu.org>; Thu, 15 Apr 2004 11:22:32 -0400 (EDT)
-Received: from NHROCCNC1.ets.enterasys.com ([134.141.79.124]) by
-	134.141.79.124 with InterScan Messaging Security Suite;
-	Thu, 15 Apr 2004 11:22:32 -0400
-Received: from source ([134.141.77.90]) by host ([134.141.79.124]) with SMTP; 
-	Thu, 15 Apr 2004 11:22:32 -0400
-Received: from maandmbx1 ([134.141.93.30]) by NHROCCNC1.ets.enterasys.com with
-	Microsoft SMTPSVC(5.0.2195.6713); Thu, 15 Apr 2004 11:22:32 -0400
-Content-class: urn:content-classes:message
+	id 1BE7nF-0001kS-3J
+	for grub-devel@gnu.org; Thu, 15 Apr 2004 10:25:12 -0400
+Received: from [212.227.126.183] (helo=moutng.kundenserver.de)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BE7nE-0001js-Dt
+	for grub-devel@gnu.org; Thu, 15 Apr 2004 10:24:40 -0400
+Received: from [212.227.126.209] (helo=mrelayng.kundenserver.de)
+	by moutng.kundenserver.de with esmtp (Exim 3.35 #1)
+	id 1BE7nD-0003Up-00
+	for grub-devel@gnu.org; Thu, 15 Apr 2004 16:24:39 +0200
+Received: from [62.245.178.2] (helo=paceblade.com)
+	by mrelayng.kundenserver.de with asmtp (TLSv1:RC4-MD5:128)
+	(Exim 3.35 #1) id 1BE7nD-0003fo-00
+	for grub-devel@gnu.org; Thu, 15 Apr 2004 16:24:39 +0200
+Message-ID: <407E9C0A.8040509@paceblade.com>
+Date: Thu, 15 Apr 2004 16:28:26 +0200
+From: Robert Woerle <robert@paceblade.com>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; de-AT; rv:1.6) Gecko/20040113
+X-Accept-Language: de, en, de-at, en-us
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-X-MimeOLE: Produced By Microsoft Exchange V6.5.6944.0
-Date: Thu, 15 Apr 2004 11:22:31 -0400
-Message-ID: <C28780ABC637504896EB86B4FB75FFBF98C0D8@MAANDMBX1.ets.enterasys.com>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: grub fails to tftp a file with more than 64K blocks
-Thread-Index: AcQi3xv6a9r7wwCYQR624VsMUIoUPQAHZrPQ
-From: "Guzovsky, Eduard" <eguzovsk@enterasys.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-X-OriginalArrivalTime: 15 Apr 2004 15:22:32.0184 (UTC)
-	FILETIME=[78CABF80:01C422FD]
-X-pstn-version: pmps:sps_win32_1_1_0c1 pase:2.5
-X-pstn-levels: (C:92.2131 M:98.9599 P:95.9108 R:95.9108 S:94.5226 )
-X-pstn-settings: 4 (0.2500:0.2500) p:13 m:13 c:14 r:13
-X-pstn-addresses: from <eguzovsk@enterasys.com> forward (org good) 
-Subject: RE: grub fails to tftp a file with more than 64K blocks
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: kundenserver.de abuse@kundenserver.de
+	auth:b4ac6117e991eeeca15f2be66d9fb0df
+Subject: additional keycodes under grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -54,51 +42,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Apr 2004 15:26:40 -0000
+X-List-Received-Date: Thu, 15 Apr 2004 15:04:05 -0000
 
-Thanks. I did not realize the bug-grub mailing list is for the patches.
-I'll follow the rules next time.
+Hi
 
--Ed
+i am developer for our Tablet PC which we now ship with Linux ...
 
+So this will be a unit without keyboard ( only touchscreen ) and i need 
+to have grub understand some more keycodes ..
 
------Original Message-----
-From: grub-devel-bounces+eguzovsk=3Denterasys.com@gnu.org
-[mailto:grub-devel-bounces+eguzovsk=3Denterasys.com@gnu.org] On Behalf =
-Of
-Yoshinori K. Okuji
-Sent: Thursday, April 15, 2004 7:37 AM
-To: The development of GRUB 2
-Subject: Re: grub fails to tftp a file with more than 64K blocks
+by this i can then use 3 keys which are at the Tablet to do Arrow 
+up/down and enter .
 
-On Wednesday 14 April 2004 04:39, Guzovsky, Eduard wrote:
-> Grub version 0.94 with (or without) "grub-0[1].94-diskless-1.patch"
-> fails to tftp a file with more than 64K blocks. Bellow is a fix. Note
-> that the bug exists in buf_fill() function.
+So then someone can choose at the grub menu also without keyboard ...
 
-Thanks for your contribution, but this is not the right place to send=20
-your patch. grub-devel is used for GRUB 2 but not for GRUB legacy.=20
-bug-grub is used for patches against GRUB legacy instead.
+Where do i ve to implement my keycodes/ scancode ??
 
-This time, I accept your patch here, but please use bug-grub rather than
+Robert
+-- 
+____________________________________
+*Robert Woerle
+*
+*Technical Product Manager
+Linux Development
 
-grub-devel from now on.
-
-Also, I'd like you to read the instructions on how to send patches in=20
-the manual. It should say that:
-
-1. Unified format is desirable as a diff format.
-2. Reverse patches are not good.
-3. You should write a ChangeLog entry for your change.
-
-Okuji
+2L Computers BV*
+*
+*Niederlassung Deutschland*
+*Pace/Blade/ /- /Commodore - Conceptronic*
+** 
+*
+phone: 	+49 89 552 999 34
+fax: 	+49 89 552 999 10
+email: 	robert@paceblade.com <mailto:robert@paceblade.com>
+web: 	http://www.paceblade.com <http://www.paceblade.com/>
+_____________________________________
 
 
 
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-http://mail.gnu.org/mailman/listinfo/grub-devel
+
+
 
 
 
