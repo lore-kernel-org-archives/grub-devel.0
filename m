@@ -1,31 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DIiXY-0004cC-6Q
-	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2005 03:32:03 -0400
+	id 1DInoi-0008WF-43
+	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2005 09:10:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DIiXP-0004Xb-V8
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 03:31:53 -0400
+	id 1DInoc-0008U9-Bl
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 09:09:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DIiXK-0004Th-7R
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 03:31:49 -0400
+	id 1DInoT-0008O3-Qh
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 09:09:53 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DIiXI-0004MF-Is
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 03:31:45 -0400
-Received: from [212.71.128.78] (helo=drak.ucw.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DIixQ-0004jK-1D
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 03:58:44 -0400
-Received: by drak.ucw.cz (Postfix, from userid 1015)
-	id 1BA607C; Tue,  5 Apr 2005 09:58:06 +0200 (CEST)
-Date: Tue, 5 Apr 2005 09:58:06 +0200
-From: Tomas 'Ebik' Ebenlendr <ebik@artax.karlin.mff.cuni.cz>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DInoR-0008NJ-E0
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 09:09:47 -0400
+Received: from [64.146.134.43] (helo=localhost.localdomain)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DIoFr-00085h-B4
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 09:38:07 -0400
+Received: from [10.0.0.202] (wbar5.lax1-4.14.105.130.lax1.dsl-verizon.net
+	[4.14.105.130])
+	by localhost.localdomain (Postfix) with ESMTP id 8AE4B670D1
+	for <grub-devel@gnu.org>; Tue,  5 Apr 2005 06:37:44 -0700 (PDT)
+Message-ID: <4252953F.7020003@mauery.com>
+Date: Tue, 05 Apr 2005 06:40:15 -0700
+From: Vernon Mauery <vernon-grub@mauery.com>
+User-Agent: Debian Thunderbird 1.0 (X11/20050116)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20050405075806.GB5941@drak.ucw.cz>
-Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <78d5a6962754dbc4b0f64fb15ffd7b79@penguinppc.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <78d5a6962754dbc4b0f64fb15ffd7b79@penguinppc.org>
-User-Agent: Mutt/1.5.6+20040907i
+References: <78d5a6962754dbc4b0f64fb15ffd7b79@penguinppc.org>	<42521A4A.6040409@mauery.com>
+	<87oectaeoz.fsf@student.han.nl>
+In-Reply-To: <87oectaeoz.fsf@student.han.nl>
+X-Enigmail-Version: 0.90.0.0
+X-Enigmail-Supports: pgp-inline, pgp-mime
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Subject: Re: partition layouts
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -39,41 +44,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Apr 2005 07:31:56 -0000
+X-List-Received-Date: Tue, 05 Apr 2005 13:09:59 -0000
 
-> I've been thinking about how to install grub2 on an Open Firmware 
-> system. Here's one possibility:
-> 	/boot -- Linux-native filesystem (e.g. ext3)
-> 		holds kernels, initrd, etc
-> 	/boot/grub -- firmware-native filesystem (on Mac HFS+, on others 
-> 	FAT, etc)
-> 		holds grub executable, grub.cfg, modules
-> 
-> The grub ELF file must live on a firmware-native filesystem. When run, 
-> it can find out what partition it was booted from, so that is a natural 
-> place to load grub.cfg from as well (and why not modules while we're at 
-> it?). Thus this is the value of the "prefix" GRUB environment variable.
-> 
-> When booting kernels from another partition though, we're left with 
-> something like this:
-> 	title Linux
-> 		linux (hd,7)/vmlinux-foo root=/dev/hda12
-> 		initrd (hd,7)/initrd-foo
-> 
-> [To summarize:
-> (hd,5) -- /boot/grub
-> (hd,7) -- /boot
-> (hd,11) -- /
-> ]
-> 
+Marco Gerards wrote:
+> Vernon Mauery <vernon-grub@mauery.com> writes:
 
-Just simple question. Why /boot is separated partition now? (Well, in
-cases that / is readable by grub). We can recommend users not to use
-/boot as separate partition to not confuse themselves and
-to not partition drive too much.
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 
+>>If all it gains us is that we know where we booted from, we still
+>>need to know where /boot is.  I don't see what this gains us -- the
+>>root command or prefix variable is still required.  It sounds to me
+>>that if you want to have a firmware native partition type, having
+>>all of /boot be that type would be preferred.
+> 
+> 
+> The discussion is about automatically setting prefix.
+
+But if prefix is what root used to be (the location of the kernels, initrds, etc.) then I don't see how having a grub partition helps in setting this.  It will help locate the grub binaries, but not the kernels (as I see it).
+
+--Vernon
 
 
