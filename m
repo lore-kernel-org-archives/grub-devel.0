@@ -1,34 +1,29 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B1F28-0002GI-C8
-	for mharc-grub-devel@gnu.org; Wed, 10 Mar 2004 20:30:48 -0500
+	id 1B1FDA-0004k8-K3
+	for mharc-grub-devel@gnu.org; Wed, 10 Mar 2004 20:42:12 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1AzwXL-00055y-Le
-	for grub-devel@gnu.org; Sun, 07 Mar 2004 06:33:39 -0500
+	id 1B007E-0000FT-70
+	for grub-devel@gnu.org; Sun, 07 Mar 2004 10:22:56 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1AzwWn-00051u-Am
-	for grub-devel@gnu.org; Sun, 07 Mar 2004 06:33:36 -0500
-Received: from [213.228.0.176] (helo=postfix4-2.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1AzwWm-00051k-IC
-	for grub-devel@gnu.org; Sun, 07 Mar 2004 06:33:04 -0500
-Received: from openbrick.enbug.org (boitelle-1-82-66-127-114.fbx.proxad.net
-	[82.66.127.114])
-	by postfix4-2.free.fr (Postfix) with ESMTP id C97CB80EAF
-	for <grub-devel@gnu.org>; Sun,  7 Mar 2004 12:32:59 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by openbrick.enbug.org (Postfix) with ESMTP id 4F244177500
-	for <grub-devel@gnu.org>; Sun,  7 Mar 2004 14:33:02 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@gnu.org>
-Organization: FSF
-To: grub-devel@gnu.org
-Date: Sun, 7 Mar 2004 12:35:48 +0100
-User-Agent: KMail/1.5.3
+	id 1B006h-0008U3-Jt
+	for grub-devel@gnu.org; Sun, 07 Mar 2004 10:22:54 -0500
+Received: from [195.34.32.123] (helo=hueymiccailhuitl.mtu.ru)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B006h-0008To-Af
+	for grub-devel@gnu.org; Sun, 07 Mar 2004 10:22:23 -0500
+Received: from ciam.ru (ppp136-106.dialup.mtu-net.ru [62.118.136.106])
+	by hueymiccailhuitl.mtu.ru (Postfix) with ESMTP id 06DB7F8FAD
+	for <grub-devel@gnu.org>; Sun,  7 Mar 2004 18:22:17 +0300 (MSK)
+	(envelope-from sem@ciam.ru)
+Message-ID: <404B3E3B.8070403@ciam.ru>
+Date: Sun, 07 Mar 2004 18:22:35 +0300
+From: Sergey Matveychuk <sem@ciam.ru>
+User-Agent: Mozilla/5.0 (X11; U; FreeBSD i386; en-US; rv:1.6) Gecko/20040227
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="us-ascii"
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200403071235.50356.okuji@gnu.org>
-Subject: from pupa to grub or grub2
+Subject: grub2 bug and question
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -41,24 +36,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 Mar 2004 11:33:41 -0000
+X-List-Received-Date: Sun, 07 Mar 2004 15:22:57 -0000
 
-Now this list is functional. There seems to be some trouble in the GNU 
-mail server, though.
+Hello.
 
-I started to replace pupa with grub or grub2. It still contains PUPA in 
-many places, but I'd like to remove all PUPA names from GRUB 2, so that 
-the user wouldn't be confused with the mixture of project names.
+I've begun work with grub2 sources. There is some progress.
 
-But I have one question: Which is better, GRUB 2 or GRUB? Since the code 
-base is quite different, I think the distinction between GRUB and GRUB 
-2 is a good thing, although I prefer GRUB to GRUB 2 as a software name.
+I've found a bug:
+util/pupa-emu.c:main() - grub2 can't guess a root device because 
+pupa_guess_root_device() called before pupa_util_biosdisk_init().
 
-For now, I call it sometimes GRUB 2, and sometimes just GRUB. IMO, it is 
-better to have a good guideline which specifies which name should be 
-used in a given situation. Do you have any idea?
+pupa_guess_root_device() use map[] before it's filled in 
+pupa_util_biosdisk_init().
 
-Okuji
+Question: it's looks like a root command get only disk name (root (hd0)) 
+and don't understand old syntax: root (hd0,1,a)?
 
+---
+Sem.
 
 
