@@ -1,33 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Bj5eS-0000MW-HK
-	for mharc-grub-devel@gnu.org; Fri, 09 Jul 2004 20:23:36 -0400
+	id 1BjQ3V-0005Ni-FR
+	for mharc-grub-devel@gnu.org; Sat, 10 Jul 2004 18:10:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Bj5eQ-0000MQ-91
-	for grub-devel@gnu.org; Fri, 09 Jul 2004 20:23:34 -0400
+	id 1BjQ3U-0005NP-Ms
+	for grub-devel@gnu.org; Sat, 10 Jul 2004 18:10:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Bj5eP-0000ME-Pu
-	for Grub-devel@gnu.org; Fri, 09 Jul 2004 20:23:34 -0400
+	id 1BjQ3T-0005ND-4O
+	for grub-devel@gnu.org; Sat, 10 Jul 2004 18:10:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Bj5eP-0000MB-MD
-	for Grub-devel@gnu.org; Fri, 09 Jul 2004 20:23:33 -0400
-Received: from [213.165.64.20] (helo=mail.gmx.net)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1Bj5cA-0004wW-TW
-	for Grub-devel@gnu.org; Fri, 09 Jul 2004 20:21:15 -0400
-Received: (qmail 19948 invoked by uid 65534); 10 Jul 2004 00:21:13 -0000
-Received: from pD9E056DA.dip.t-dialin.net (EHLO [192.168.1.107])
-	(217.224.86.218)
-	by mail.gmx.net (mp025) with SMTP; 10 Jul 2004 02:21:13 +0200
-X-Authenticated: #929500
-From: Mario Ohnewald <mario.ohnewald@gmx.de>
-To: Grub-devel@gnu.org
-Content-Type: text/plain
-Message-Id: <1089419162.31382.8.camel@linux.site>
-Mime-Version: 1.0
-X-Mailer: Ximian Evolution 1.4.6 
-Date: Sat, 10 Jul 2004 02:26:03 +0200
-Content-Transfer-Encoding: 7bit
-Cc: 
-Subject: stage2_eltorito
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BjQ3T-0005NA-1k
+	for grub-devel@gnu.org; Sat, 10 Jul 2004 18:10:47 -0400
+Received: from [198.178.132.31] (helo=triton.iwu.edu)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BjQ14-000796-Fn
+	for grub-devel@gnu.org; Sat, 10 Jul 2004 18:08:18 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by postfilter.iwu.edu (Postfix) with ESMTP id 2B85D4C8D9
+	for <grub-devel@gnu.org>; Sat, 10 Jul 2004 17:08:13 -0500 (CDT)
+Received: from triton.iwu.edu ([127.0.0.1])
+	by localhost (triton [127.0.0.1]) (amavisd-new, port 10024) with ESMTP
+	id 21574-08 for <grub-devel@gnu.org>;
+	Sat, 10 Jul 2004 17:08:11 -0500 (CDT)
+Received: from sun.iwu.edu (sun.iwu.edu [198.178.132.10])
+	by triton.iwu.edu (Postfix) with ESMTP id AAA634C83F
+	for <grub-devel@gnu.org>; Sat, 10 Jul 2004 17:08:11 -0500 (CDT)
+Date: Sat, 10 Jul 2004 17:08:14 -0500 (CDT)
+From: Pat Riehecky <prieheck@iwu.edu>
+To: grub-devel@gnu.org
+Message-ID: <Pine.GSO.4.56.0407101703450.20585@sun.iwu.edu>
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; charset=US-ASCII
+X-Virus-Scanned: by amavisd-new at iwu.edu
+Subject: This is a question regarding other bootable devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,32 +43,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Jul 2004 00:23:34 -0000
+X-List-Received-Date: Sat, 10 Jul 2004 22:10:48 -0000
 
-Hello List!
-It might be a bit OT but i didnt know where else to go to get a little
-hint about my problem...
+I just recently found out about the existance of grub and read all the
+docs I could find, and was left with this question. Will grub2 support
+adding a cdrom to the list of bootable devices? As you can currently tell
+grub to boot from a scsi harddrive or ide harddrive in the same conf, I
+was wondering if grub2 would allow to set a cd device as a bootable media.
 
-I would like to do this:
-http://www.gnu.org/software/grub/manual/html_node/Making-a-GRUB-bootable-CD-ROM.html#fn-1
+I hope that wasn't too confusing.
+pat
 
-Questions:
-1.) Do i need grub0.92 or grub2 (cvs) for that?
-2.) where do i get the stage2_eltorito file from? I googled a lot, but
-could never find out where or what creates stage2_eltorito. Do you need
-to compile grub0.92 from source to get that stage2_eltorito file? Is
-there a binary one downloadable?
-3.) I will be happy to test such a CD-Boot feature in the grub2 cvs
-version, if you tell me where i can find more information about it.
-
-"grep -r eltorito *" didnt find anything in the sources of grub0.92 and
-grub2 cvs.
-Did you maybe rename it?
-
-More infos/links would be great.
-Sorry for bothering the devel list for that!
-
-Cheers, Mario
-
+-----------------------------------------------------------------------------
+The lines which your eye falls on first here were written last.  Their
+purpose is to make yet another attempt to force into the form of a letter
+the detailed investigation which is sent to you herewith.  These lines
+correspond, then, with the last lines and together they form an envelope,
+thus indicating in an external way what interal proofs in many ways will
+convince you of, that this is a letter you are reading.
+~Kierkegaard
 
 
