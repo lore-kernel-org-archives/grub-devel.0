@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Clpgu-00080P-H8
-	for mharc-grub-devel@gnu.org; Tue, 04 Jan 2005 09:29:44 -0500
+	id 1CmBaE-0000Ha-Gf
+	for mharc-grub-devel@gnu.org; Wed, 05 Jan 2005 08:52:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Clpgr-0007zy-QK
-	for grub-devel@gnu.org; Tue, 04 Jan 2005 09:29:42 -0500
+	id 1CmBaA-0000Ei-9z
+	for grub-devel@gnu.org; Wed, 05 Jan 2005 08:52:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Clpgp-0007zJ-Uk
-	for grub-devel@gnu.org; Tue, 04 Jan 2005 09:29:40 -0500
+	id 1CmBa7-0000Cj-NB
+	for grub-devel@gnu.org; Wed, 05 Jan 2005 08:52:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Clpgp-0007zG-R4
-	for grub-devel@gnu.org; Tue, 04 Jan 2005 09:29:39 -0500
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CmBa6-0000Ba-Mb
+	for grub-devel@gnu.org; Wed, 05 Jan 2005 08:52:10 -0500
 Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ClpU5-0005pA-Bp
-	for grub-devel@gnu.org; Tue, 04 Jan 2005 09:16:29 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CmBMj-00012F-Kf
+	for grub-devel@gnu.org; Wed, 05 Jan 2005 08:38:21 -0500
 Received: from vscan-ca.han.nl (mars.han.nl [145.74.129.116])
-	by mail-cn.han.nl (Postfix) with ESMTP id 15D308521
-	for <grub-devel@gnu.org>; Tue,  4 Jan 2005 15:10:29 +0100 (CET)
+	by mail-cn.han.nl (Postfix) with ESMTP id CC6149845
+	for <grub-devel@gnu.org>; Wed,  5 Jan 2005 14:36:41 +0100 (CET)
 Received: from mail-cn.han.nl ([145.74.66.51])
 	by vscan-ca.han.nl (mars.han.nl [145.74.129.116]) (amavisd-new,
 	port 10024)
-	with LMTP id 06542-01-90; Tue,  4 Jan 2005 15:10:26 +0100 (CET)
+	with LMTP id 03175-02-27; Wed,  5 Jan 2005 14:36:38 +0100 (CET)
 Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
 	by mail-cn.han.nl (Postfix) with ESMTP
-	id 0711E8AD6; Tue,  4 Jan 2005 15:10:26 +0100 (CET)
+	id DD9839722; Wed,  5 Jan 2005 14:36:38 +0100 (CET)
 Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
 	by mail1.han.nl (Postfix) with ESMTP
-	id 9FDE7C05B; Tue,  4 Jan 2005 15:10:25 +0100 (CET)
+	id 79C37C058; Wed,  5 Jan 2005 14:36:38 +0100 (CET)
 Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20050103031209.GA28369@miracle> <87is6e7j52.fsf@marco.marco-g.com>
 From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 04 Jan 2005 14:09:55 +0000
+Date: Wed, 05 Jan 2005 13:36:10 +0000
 In-Reply-To: <87is6e7j52.fsf@marco.marco-g.com> (Marco Gerards's message of
 	"Mon, 03 Jan 2005 13:10:49 +0000")
-Message-ID: <87pt0ljnf0.fsf@marco.marco-g.com>
+Message-ID: <87mzvof16d.fsf@marco.marco-g.com>
 User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
@@ -52,7 +52,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Jan 2005 14:29:42 -0000
+X-List-Received-Date: Wed, 05 Jan 2005 13:52:15 -0000
 
 Marco Gerards <metgerards@student.han.nl> writes:
 
@@ -65,15 +65,13 @@ Marco Gerards <metgerards@student.han.nl> writes:
 >
 > There are still a few issues with this patch, but all of those are
 > quite small.  I will review it once again and commit this patch.
->
+
+Committed.
+
 > In the meanwhile I will try to fix the PC port, if it was broken.
 > Hopefully I have time to do this today, otherwise it will be tomorrow.
 
-I have committed the patch, even without testing.  The PC port is for
-the moment officially broken. :)
-
-I will fix this today and perhaps tomorrow if it takes a bit more
-time, so don't worry about that.
+Fixed and committed.
 
 Thanks,
 Marco
