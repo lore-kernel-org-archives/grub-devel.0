@@ -1,36 +1,36 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B2ZJ9-00043j-E3
-	for mharc-grub-devel@gnu.org; Sun, 14 Mar 2004 12:21:51 -0500
+	id 1B2ZOV-0005v9-2x
+	for mharc-grub-devel@gnu.org; Sun, 14 Mar 2004 12:27:23 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B2ZJ4-00041e-Vo
-	for grub-devel@gnu.org; Sun, 14 Mar 2004 12:21:47 -0500
+	id 1B2ZOS-0005tS-AY
+	for grub-devel@gnu.org; Sun, 14 Mar 2004 12:27:20 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B2ZIX-0003rx-PX
-	for grub-devel@gnu.org; Sun, 14 Mar 2004 12:21:44 -0500
-Received: from [213.228.0.169] (helo=postfix3-2.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B2Z1W-0008Br-Bm
-	for grub-devel@gnu.org; Sun, 14 Mar 2004 12:03:38 -0500
+	id 1B2ZNp-0005eS-IG
+	for grub-devel@gnu.org; Sun, 14 Mar 2004 12:27:12 -0500
+Received: from [213.228.0.62] (helo=postfix4-1.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B2ZNp-0005eI-50
+	for grub-devel@gnu.org; Sun, 14 Mar 2004 12:26:41 -0500
 Received: from openbrick.enbug.org (boitelle-1-82-66-127-114.fbx.proxad.net
 	[82.66.127.114])
-	by postfix3-2.free.fr (Postfix) with ESMTP id 2CE01C1E8
-	for <grub-devel@gnu.org>; Sun, 14 Mar 2004 18:03:32 +0100 (CET)
+	by postfix4-1.free.fr (Postfix) with ESMTP id 75364D6775
+	for <grub-devel@gnu.org>; Sun, 14 Mar 2004 18:26:36 +0100 (CET)
 Received: from localhost (localhost [127.0.0.1])
-	by openbrick.enbug.org (Postfix) with ESMTP id 53B37177500
-	for <grub-devel@gnu.org>; Sun, 14 Mar 2004 20:03:43 +0100 (CET)
+	by openbrick.enbug.org (Postfix) with ESMTP id C16CC177500
+	for <grub-devel@gnu.org>; Sun, 14 Mar 2004 20:26:47 +0100 (CET)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 14 Mar 2004 18:06:28 +0100
+Date: Sun, 14 Mar 2004 18:29:32 +0100
 User-Agent: KMail/1.5.3
-References: <200403071235.50356.okuji@gnu.org> <40501B63.106@nic.fi>
-In-Reply-To: <40501B63.106@nic.fi>
+References: <20040314115054.GA16146@dekkers.cx>
+In-Reply-To: <20040314115054.GA16146@dekkers.cx>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200403141806.28402.okuji@enbug.org>
-Subject: Re: from pupa to grub or grub2
+Message-Id: <200403141829.32769.okuji@enbug.org>
+Subject: Re: Small cleanup patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -43,20 +43,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 Mar 2004 17:21:48 -0000
+X-List-Received-Date: Sun, 14 Mar 2004 17:27:21 -0000
 
-So, let's use grub mainly, and use grub2 only if it is required.
+On Sunday 14 March 2004 12:50, Jeroen Dekkers wrote:
+>       * fs/fat.c (log2): Change name to grub_log2. All callers 
+changed.
 
-Marco, can I ask Savannah hackers to rename files now? I can wait, if 
-you want to apply your patch.
+This should be written like this:
 
-We need to change these file names:
+        * fs/fat.c (log2): Renamed to ...
+        (grub_log2): ... this.
+        All callers changed.
 
-./include/pupa
-./util/i386/pc/pupa-mkimage.c
-./util/i386/pc/pupa-setup.c
-./util/pupa-emu.c
+This is the traditional in GRUB.
 
+BTW, I think this function should be named fat_log2 rather than
+grub_log2, because it's local. Or, is it better to define this globally
+in somewhere else?
+
+The other changes are very good.
+
+Thanks,
 Okuji
 
 
