@@ -1,43 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C5syI-0005NQ-RQ
-	for mharc-grub-devel@gnu.org; Fri, 10 Sep 2004 17:30:18 -0400
+	id 1C5tEI-0000P2-Vb
+	for mharc-grub-devel@gnu.org; Fri, 10 Sep 2004 17:46:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C5syF-0005Ml-6J
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:30:15 -0400
+	id 1C5tEH-0000Nh-2T
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:46:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C5syC-0005Lx-OU
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:30:14 -0400
+	id 1C5tEF-0000MT-H7
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:46:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C5syC-0005Ln-G9
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:30:12 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C5ssU-0003wI-Sq
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:24:19 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 980F58CA4
-	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:24:17 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 23967-08 for <grub-devel@gnu.org>;
-	Fri, 10 Sep 2004 23:24:14 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id CBDDE8C89
-	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:24:14 +0200 (CEST)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 6940CC045
-	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:24:14 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C5tEF-0000MK-Dj
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:46:47 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C5t8P-0006rE-PG
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:40:46 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 483D8F54A0E2
+	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:40:45 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Fri, 10 Sep 2004 23:40:58 +0200
+User-Agent: KMail/1.6.1
 References: <200409102249.52916.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Fri, 10 Sep 2004 21:24:22 +0000
-In-Reply-To: <200409102249.52916.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Fri, 10 Sep 2004 22:49:52 +0200")
-Message-ID: <87fz5pvmux.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	<87fz5pvmux.fsf@marco.marco-g.com>
+In-Reply-To: <87fz5pvmux.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Content-Disposition: inline
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200409102340.58376.okuji@enbug.org>
 Subject: Re: menu enchancement
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,54 +43,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Sep 2004 21:30:15 -0000
+X-List-Received-Date: Fri, 10 Sep 2004 21:46:49 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Friday 10 September 2004 23:24, Marco Gerards wrote:
+> > - Saving a boot entry
+>
+> Was this possible on GRUB Legacy?  How does this work?
 
-> I've implemented some important features in the menu interface. That is, 
-> timeout and booting. Please test it. It should be now possible to boot 
-> an OS from the menu interface.
+Oh, you don't know? I'm really surprised, since it was discussed many 
+times on bug-grub.
 
-I noticed (I love the commit-grub mailinglist :)).  I will test it on
-both PC and PPC.
+The current implementation uses a file on a filesystem as a storage to 
+record an entry. Please take a look at the section "How to make your 
+system robust" in the manual. It should be interesting, IMO.
 
-> However, there are still several missing features which can be found in 
-> GRUB Legacy:
+> > - Graphical interface
+>
+> I hope the user interface will be modular some way.  Of course this
+> means I am willing to work on this.
 
-[...]
+I agree. But, honestly, I don't know how to make it better. ;)
 
-> - Saving a boot entry
+> This is something that is important to me.  The console on the
+> powerbook I have is a lot bigger than 80x25.  So this is on my
+> personal todo already.
 
-Was this possible on GRUB Legacy?  How does this work?
+If yours is larger, there should be no problem... Do you want to use it 
+from corner to corner? It sounds "too much" for me...
 
-> - Coloring (this is useless, IMHO)
+BTW, I wrote a summary of commands in the wiki. If you find out anything 
+wrong, please fix it!
 
-I agree.
+http://www.autistici.org/grub/CommandList?action=show
 
-> - Graphical interface
-
-I hope the user interface will be modular some way.  Of course this
-means I am willing to work on this.
-
-> - Support for different geometries
-
-[...]
-
-> Probably support for different geometries is difficult, because the 
-> current code assumes that the screen is at least 80x25. If you want to 
-> support smaller one, you need to adjust the messages as well as the 
-> hardcoded coordinates.
-
-This is something that is important to me.  The console on the
-powerbook I have is a lot bigger than 80x25.  So this is on my
-personal todo already.
-
-> Next, I will work on editing a boot entry and password support.
-
-Cool!
-
-Thanks,
-Marco
-
+Okuji
 
 
