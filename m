@@ -1,45 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D6bYo-0006dK-SC
-	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2005 16:39:14 -0500
+	id 1D6bfk-0000Zx-FX
+	for mharc-grub-devel@gnu.org; Wed, 02 Mar 2005 16:46:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D6bYm-0006cR-Nt
-	for grub-devel@gnu.org; Wed, 02 Mar 2005 16:39:12 -0500
+	id 1D6bfg-0000Xj-O2
+	for grub-devel@gnu.org; Wed, 02 Mar 2005 16:46:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D6bYk-0006bc-Ra
-	for grub-devel@gnu.org; Wed, 02 Mar 2005 16:39:12 -0500
+	id 1D6bff-0000Wx-Kn
+	for grub-devel@gnu.org; Wed, 02 Mar 2005 16:46:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D6bYk-0006aG-IR
-	for grub-devel@gnu.org; Wed, 02 Mar 2005 16:39:10 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D6bHB-0000iL-WF
-	for grub-devel@gnu.org; Wed, 02 Mar 2005 16:21:02 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 615428E75
-	for <grub-devel@gnu.org>; Wed,  2 Mar 2005 22:20:59 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 16907-06 for <grub-devel@gnu.org>;
-	Wed,  2 Mar 2005 22:20:57 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 4E3038AAE
-	for <grub-devel@gnu.org>; Wed,  2 Mar 2005 22:20:57 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 15F7FC04F
-	for <grub-devel@gnu.org>; Wed,  2 Mar 2005 22:20:57 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D6bff-0000Wi-EJ
+	for grub-devel@gnu.org; Wed, 02 Mar 2005 16:46:19 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D6bRV-0001Vi-E2
+	for grub-devel@gnu.org; Wed, 02 Mar 2005 16:31:41 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 81F75FF0B4CF
+	for <grub-devel@gnu.org>; Wed,  2 Mar 2005 22:31:39 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	2 Mar 05 21:31:39 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42130AAA.7030500@omniflux.com>
-	<200503022201.24046.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 02 Mar 2005 22:20:58 +0100
-In-Reply-To: <200503022201.24046.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Wed, 2 Mar 2005 22:01:23 +0100")
-Message-ID: <87mztloibp.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+Date: Wed, 2 Mar 2005 22:33:18 +0100
+User-Agent: KMail/1.7.1
+References: <4219D62D.3000109@omniflux.com>
+In-Reply-To: <4219D62D.3000109@omniflux.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: fs/fat.c assumes that 0UL is the same for 32bit and 64bit archs
+Content-Type: text/plain;
+  charset="iso-2022-jp"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200503022233.18661.okuji@enbug.org>
+Subject: Re: x86 serial support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,31 +44,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Mar 2005 21:39:13 -0000
+X-List-Received-Date: Wed, 02 Mar 2005 21:46:21 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+Sorry, I forgot to send a reply.
 
-> On Wednesday 16 February 2005 09:56, Omniflux wrote:
->> fs/fat.c assumes that 0UL is the same for 32bit and 64bit archs, but
->> it is not.
->>
->> There are four locations in fs/fat.c where a 32bit unsigned int is
->> set equal to 0UL. This causes warnings when compiling on 64bit
->> architectures as 0UL is 0xffffffffffffffff (64bits) there.
->
-> Marco, did you look at this patch?
+On Monday 21 February 2005 13:38, Omniflux wrote:
+> Here is a patch to add serial support to x86.
 
-Yes.  Sorry, I forgot to reply after I got back. :)
+Great.
 
-The patch looked fine to me.  I have encountered this problem as well
-on 64 bits archs but I ddi not test the patch yet myself, I can't at
-the moment.
+> If this is headed in the right direction, and likely to be accepted
+> for merging with a little more work, I'll keep working on it.
 
-Because this seems to be the only way to fix this problem, I don't
-think there are copyright issues and the patch can be applied.  Right?
+I think this is a good way. But some problems must be solved:
 
-Thanks,
-Marco
+- Naming issues. Since you copied the code from GRUB Legacy, some names 
+are not appropriate in GRUB 2. For example, the global function 
+declared in terminfo.h do not use the prefix 'grub_' at all.
 
+- Module separation. I think it would be better to have a separate 
+module for terminfo, because we might be able to use it for other 
+terminals as well as serial console, say, parallel console.
+
+- ChangeLog. Please write ChangeLog entries for your changes.
+
+BTW, do you have any suggestion about the so-called "dumb terminal"? 
+Because supporting dumb terminal is horrible, I hesitate to support it 
+in GRUB 2, if there is no clean way to do it.
+
+Okuji
 
 
