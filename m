@@ -1,40 +1,46 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.34)
-	id 1BR8PI-0004Vk-BA
-	for mharc-grub-devel@gnu.org; Fri, 21 May 2004 07:41:44 -0400
+	id 1BRDMp-0005Ew-OH
+	for mharc-grub-devel@gnu.org; Fri, 21 May 2004 12:59:31 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.34)
-	id 1BR8Lb-0003pS-6X
-	for grub-devel@gnu.org; Fri, 21 May 2004 07:37:55 -0400
+	id 1BRDMn-0005EK-By
+	for grub-devel@gnu.org; Fri, 21 May 2004 12:59:29 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.34)
-	id 1BR7VR-0004LJ-3n
-	for grub-devel@gnu.org; Fri, 21 May 2004 06:44:32 -0400
-Received: from [200.142.250.8] (helo=powerdroid.ns1.com.br)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BR6zK-0006bH-It
-	for grub-devel@gnu.org; Fri, 21 May 2004 06:10:51 -0400
-Received: from 200.162.240.13 (jaina-master.ns1.com.br [200.142.250.22])
-	by powerdroid.ns1.com.br (8.12.10/8.12.10) with ESMTP id i4LA8J9c010080
-	for <grub-devel@gnu.org>; Fri, 21 May 2004 07:08:20 -0300 (BRT)
-	(envelope-from jaimedias@paralelo27.com.br)
-X-Authentication-Warning: powerdroid.ns1.com.br: Host jaina-master.ns1.com.br
-	[200.142.250.22] claimed to be 200.162.240.13
-Received: from phpmailer ([200.162.240.13]) 
-	by 200.162.240.13 with HTTP (UebiMiau);
-	Fri, 21 May 2004 07:08:18 -0300
-Date: Fri, 21 May 2004 07:08:18 -0300
-To: grub-devel@gnu.org
-From: Jotinha <jaimedias@paralelo27.com.br>
-Message-ID: <2bf1806a490d95dbb267036a1c833f8c@200.162.240.13>
-X-Priority: 3
-X-Mailer: UebiMiau [PHPMailer version 1.70]
+	id 1BRDMG-00054N-7l
+	for grub-devel@gnu.org; Fri, 21 May 2004 12:59:28 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BRDMF-000546-JO
+	for grub-devel@gnu.org; Fri, 21 May 2004 12:58:55 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id 27BD8887D; Fri, 21 May 2004 18:57:58 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 07281-06; Fri, 21 May 2004 18:57:54 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id 268EF8E8A; Fri, 21 May 2004 18:18:50 +0200 (CEST)
+Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP
+	id A2892C04C; Fri, 21 May 2004 17:18:48 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: Jotinha <jaimedias@paralelo27.com.br>
+References: <2bf1806a490d95dbb267036a1c833f8c@200.162.240.13>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 21 May 2004 18:21:13 +0200
+In-Reply-To: <2bf1806a490d95dbb267036a1c833f8c@200.162.240.13>
+	(jaimedias@paralelo27.com.br's
+	message of "Fri, 21 May 2004 07:08:18 -0300")
+Message-ID: <873c5t7nuu.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="iso-8859-1"
-X-AntiVirus: checked by AntiVir Milter 1.0.6; AVE 6.25.0.59; VDF 6.25.0.73
-Subject: Amiga FFS
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: Amiga FFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
-Reply-To: Jotinha <jaimedias@paralelo27.com.br>,
-	The development of GRUB 2 <grub-devel@gnu.org>
+Reply-To: The development of GRUB 2 <grub-devel@gnu.org>
 List-Id: The development of GRUB 2 <grub-devel.gnu.org>
 List-Unsubscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=unsubscribe>
@@ -43,44 +49,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 May 2004 11:41:42 -0000
+X-List-Received-Date: Fri, 21 May 2004 16:59:29 -0000
 
-Hi Marco,
+> i didnt get any response of you about your opinion on the project
+> www.aros.org anyway as i said before they are using a hacked grub1 to
+> support amiga-ffs and rdb-partition.
 
-i didnt get any response of you about your opinion on the project
-www.aros.org anyway as i said before they are using a hacked grub1 to
-support amiga-ffs and rdb-partition.
+Well, I told you that I was willing to implement affs and rdb
+partition support for GRUB 2.  It will not happens immediately, but I
+will do so eventually.
 
-linux kernel had for sometime a-ffs support, and do have rdb support, so i
-think we have enough resources
+> linux kernel had for sometime a-ffs support, and do have rdb support, so i
+> think we have enough resources
 
-AROS is supposed to be multiplataform (x86, ppc and m68k), but now it only
-works native on x86, there is also sfs and a-ffs2 (amigaos4 and morphos on
-ppc arch), but i had no info about those. (if you want i could try to get
-some)
+I'm not worried about that.
 
-if you like the idea is also possible to make changes on the aros boot
-design to meet better some grub2 specification. (any ideia!?!?)
+> AROS is supposed to be multiplataform (x86, ppc and m68k), but now it only
+> works native on x86, there is also sfs and a-ffs2 (amigaos4 and morphos on
+> ppc arch), but i had no info about those. (if you want i could try to get
+> some)
 
-i think the AROS team also could help about the hardware specification of
-the  M68K port of grub2, even without a M68K port of AROS itself. (little
-darkness humor   dont have a 68k port of it) =o)
+Documentation will make my life easier and an implementation more
+likely.  I don't even know what sfs and affs2 are, so I need to do
+some reading about that.
 
-On other hand, i would like to know if grub2 is stable enough to be the
-default boo-loader of AROS. (or if not be the deault, to be usefull for beta
-testing)
+> if you like the idea is also possible to make changes on the aros boot
+> design to meet better some grub2 specification. (any ideia!?!?)
 
-If you need anything about a-ffs, rdb partitions, M68K specs, aros or
-relateds, please let me know that i will try to help!
+Currently there is only multiboot support, it is in Legacy GRUB and
+you can use that already.  It is only usable on the PC.  I will work
+on making it portable.
 
-best regards, for you and all grub2 team,
+> i think the AROS team also could help about the hardware specification of
+> the  M68K port of grub2, even without a M68K port of AROS itself. (little
+> darkness humor   dont have a 68k port of it) =o)
 
-jaime dias
+Ok, that would be useful.  Please understand I will not work on this
+right away, so I will get back to you on this.
 
-PS1: you answer me in private messenger, should i use the list or your
-email?
-PS2: is grub2 allready supporting splash-boot-images?
+> On other hand, i would like to know if grub2 is stable enough to be the
+> default boo-loader of AROS. (or if not be the deault, to be usefull for beta
+> testing)
 
+Not at the moment.  At the moment you can better use Legacy GRUB until
+GRUB 2 has more features.  At the moment it can't even do whatever
+Legacy GRUB can do.
+
+> If you need anything about a-ffs, rdb partitions, M68K specs, aros or
+> relateds, please let me know that i will try to help!
+
+I will let you know.  Thanks for the offer.
+
+> PS1: you answer me in private messenger, should i use the list or your
+> email?
+
+Last time I sent a wide reply.  Perhaps something went wrong?
+
+> PS2: is grub2 allready supporting splash-boot-images?
+
+No, not yet.  But that will go into GRUB 2.
+
+Thanks,
+Marco
 
 
 
