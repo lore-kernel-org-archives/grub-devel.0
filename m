@@ -1,38 +1,41 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1BGIci-0004T8-Sd
-	for mharc-grub-devel@gnu.org; Wed, 21 Apr 2004 10:22:48 -0400
+	id 1BGKnz-0000Xt-LT
+	for mharc-grub-devel@gnu.org; Wed, 21 Apr 2004 12:42:35 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1BGIcZ-0004R7-JX
-	for grub-devel@gnu.org; Wed, 21 Apr 2004 10:22:39 -0400
+	id 1BGKni-0000RQ-Ph
+	for grub-devel@gnu.org; Wed, 21 Apr 2004 12:42:18 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1BGIc0-0004H1-4K
-	for grub-devel@gnu.org; Wed, 21 Apr 2004 10:22:36 -0400
-Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BGISe-0002bR-Hk
-	for grub-devel@gnu.org; Wed, 21 Apr 2004 10:12:24 -0400
-Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 3182C70153
-	for <grub-devel@gnu.org>; Wed, 21 Apr 2004 17:11:38 +0300 (EEST)
-Received: from smtp1.cc.lut.fi ([127.0.0.1])
-	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 05897-02 for <grub-devel@gnu.org>;
-	Wed, 21 Apr 2004 17:11:37 +0300 (EEST)
-Received: from nic.fi (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 0D7057010C
-	for <grub-devel@gnu.org>; Wed, 21 Apr 2004 17:11:37 +0300 (EEST)
-Message-ID: <40868185.2060705@nic.fi>
-Date: Wed, 21 Apr 2004 17:13:25 +0300
-From: chaac <chaac@nic.fi>
-User-Agent: Mozilla Thunderbird 0.5 (Windows/20040419)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	id 1BGKly-00087H-Up
+	for grub-devel@gnu.org; Wed, 21 Apr 2004 12:41:08 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BGKly-00086c-Hw
+	for grub-devel@gnu.org; Wed, 21 Apr 2004 12:40:30 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 8DD5285CA
+	for <grub-devel@gnu.org>; Wed, 21 Apr 2004 18:40:29 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 30139-08 for <grub-devel@gnu.org>;
+	Wed, 21 Apr 2004 18:40:28 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 184748540
+	for <grub-devel@gnu.org>; Wed, 21 Apr 2004 18:40:28 +0200 (CEST)
+Received: from marco.marco-g.com (81.94.174.86.friaco.nl [81.94.174.86])
+	by mail1.han.nl (Postfix) with ESMTP id 756C6C045
+	for <grub-devel@gnu.org>; Wed, 21 Apr 2004 18:40:27 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <408417C4.4050907@nic.fi> <87smey39sg.fsf@marco.marco-g.com>
-	<200404211318.22050.okuji@enbug.org>
-In-Reply-To: <200404211318.22050.okuji@enbug.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-X-Virus-Scanned: at lut.fi
-Content-Transfer-Encoding: quoted-printable
+	<200404211318.22050.okuji@enbug.org> <40868185.2060705@nic.fi>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Wed, 21 Apr 2004 18:42:22 +0200
+In-Reply-To: <40868185.2060705@nic.fi> (chaac@nic.fi's message of "Wed, 21
+	Apr 2004 17:13:25 +0300")
+Message-ID: <87r7uh8eq9.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: Is TODO list up to date?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -46,31 +49,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Apr 2004 14:22:46 -0000
+X-List-Received-Date: Wed, 21 Apr 2004 16:42:34 -0000
 
-Yoshinori K. Okuji wrote:
+chaac <chaac@nic.fi> writes:
 
-> On Tuesday 20 April 2004 18:15, Marco Gerards wrote:
->=20
->>It is quite up to date.  Multiboot has been implemented for a big
->>part, but some things still need to be done for multiboot AFAIK.  All
->>other items on the TODO list are not worked on yet (well, I am
->>working a bit on normal mode, but feel free to work on that if you
->>want to). But if you think something else is missing you can work on
->>that too, after discussing that here.
->=20
-> I've updated it a bit, so now it should be really up to date. :)
+> I could work with VGA & VESA support at first. I am having a bit more
+> time in next month, but could look now a bit what to do then.
 
-I could work with VGA & VESA support at first. I am having a bit more=20
-time in next month, but could look now a bit what to do then.
+Great.
 
-That last TODO entry was interesting ;)... Those eye candies can be=20
-worked later on if really needed :)
+> That last TODO entry was interesting ;)... Those eye candies can be
+> worked later on if really needed :)
 
-Is there any requirements that should be filled?
+Yes.  My idea was to make the user interface modular, just like
+everything else.
+
+> Is there any requirements that should be filled?
+
+Did you read the GCS?
+
+http://www.gnu.org/prep/standards_toc.html
 
 Thanks,
-Vesa J=E4=E4skel=E4inen
+Marco
 
 
 
