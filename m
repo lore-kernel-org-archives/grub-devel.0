@@ -1,33 +1,28 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B1x6H-00067B-Ib
-	for mharc-grub-devel@gnu.org; Fri, 12 Mar 2004 19:34:01 -0500
+	id 1B1zWl-0007wF-BH
+	for mharc-grub-devel@gnu.org; Fri, 12 Mar 2004 22:09:31 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B1x6A-00064E-Cr
-	for grub-devel@gnu.org; Fri, 12 Mar 2004 19:33:54 -0500
+	id 1B1uTD-0005a8-UQ
+	for grub-devel@gnu.org; Fri, 12 Mar 2004 16:45:31 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B1x5P-0005rR-Ef
-	for grub-devel@gnu.org; Fri, 12 Mar 2004 19:33:39 -0500
-Received: from [213.147.57.66] (helo=mail.ciam.ru)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.30) id 1B1x5O-0005r3-Us
-	for grub-devel@gnu.org; Fri, 12 Mar 2004 19:33:07 -0500
-Received: from ppp144-166.dialup.mtu-net.ru ([62.118.144.166] helo=ciam.ru)
-	by mail.ciam.ru with esmtp (Exim 4.x) id 1B1x5D-000KVr-PJ
-	for grub-devel@gnu.org; Sat, 13 Mar 2004 03:32:56 +0300
-Message-ID: <405256C3.4010700@ciam.ru>
-Date: Sat, 13 Mar 2004 03:33:07 +0300
-From: Sergey Matveychuk <sem@ciam.ru>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.6) Gecko/20040113
-X-Accept-Language: en-us, en
+	id 1B1aX5-0005nu-Q0
+	for grub-devel@gnu.org; Thu, 11 Mar 2004 19:28:42 -0500
+Received: from [66.153.99.105] (helo=l1.bsrd.net)
+	by monty-python.gnu.org with smtp (Exim 4.30) id 1B1a7L-0001uG-SX
+	for grub-devel@gnu.org; Thu, 11 Mar 2004 19:01:36 -0500
+Received: (qmail 2925 invoked by uid 1001); 12 Mar 2004 00:01:17 -0000
+From: "Jeff Sheinberg" <jeff@bsrd.net>
+Mail-Followup-To: grub-devel@gnu.org
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200403121915.32621.okuji@enbug.org>
-In-Reply-To: <200403121915.32621.okuji@enbug.org>
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-Spam-Score: 2.6 (++)
-Subject: Re: irc
+Message-ID: <16464.64973.707466.185096@l1.bsrd.net>
+Date: Thu, 11 Mar 2004 19:01:17 -0500
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <200403071235.50356.okuji@gnu.org>
+References: <200403071235.50356.okuji@gnu.org>
+X-Mailer: VM 7.18 under Emacs 21.3.1
+Subject: Re: from pupa to grub or grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -40,18 +35,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Mar 2004 00:33:58 -0000
+X-List-Received-Date: Sat, 13 Mar 2004 03:09:28 -0000
 
-Yoshinori K. Okuji wrote:
-> We are talking mostly in IRC now (#grub at irc.gnu.org), because the 
-> mail system has almost stopped. But I prefer the mailing list actually, 
-> since it supports archiving and MUA is normally better than IRC 
-> clients. If this mail is delivered smoothly, I will use this mailing 
-> list mainly.
+Yoshinori K. Okuji writes:
+ > But I have one question: Which is better, GRUB 2 or GRUB?
 
-I'll be there some day. I use nick Sem_gnu there.
+GRUB.
+
+The version numbers belong in the source repository.
 
 -- 
-Sem.
+Jeff Sheinberg
+
 
 
