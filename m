@@ -1,46 +1,35 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.34)
-	id 1BOWyR-0007ag-MJ
-	for mharc-grub-devel@gnu.org; Fri, 14 May 2004 03:19:15 -0400
+	id 1BP5Bu-0002j3-QZ
+	for mharc-grub-devel@gnu.org; Sat, 15 May 2004 15:51:26 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.34)
-	id 1BOWyN-0007Xu-Nh
-	for grub-devel@gnu.org; Fri, 14 May 2004 03:19:11 -0400
+	id 1BP5Bs-0002h2-6L
+	for grub-devel@gnu.org; Sat, 15 May 2004 15:51:24 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.34)
-	id 1BOWxp-0007IC-SS
-	for grub-devel@gnu.org; Fri, 14 May 2004 03:19:09 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BOWui-0006ER-88
-	for grub-devel@gnu.org; Fri, 14 May 2004 03:15:24 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id ACCBA858F; Fri, 14 May 2004 09:15:19 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 13805-01; Fri, 14 May 2004 09:15:17 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id A6703844D; Fri, 14 May 2004 09:15:17 +0200 (CEST)
-Received: from india.han.nl (india.han.nl [145.74.103.15])
-	by mail1.han.nl (Postfix) with ESMTP
-	id 67649C047; Fri, 14 May 2004 08:15:17 +0200 (CEST)
-Received: by india.han.nl (Postfix, from userid 48)
-	id C8A897865; Fri, 14 May 2004 09:15:17 +0200 (CEST)
-Received: from 145.74.169.60 ( [145.74.169.60])
-	as user metgerards@localhost by webmail.han.nl with HTTP;
-	Fri, 14 May 2004 09:15:17 +0200
-Message-ID: <1084518917.40a47205a7209@webmail.han.nl>
-Date: Fri, 14 May 2004 09:15:17 +0200
-From: "M. Gerards" <metgerards@student.han.nl>
-To: Shudong Zhou <szhou@billybob.eng.sun.com>
-References: <200405132225.i4DMP46t149973@billybob.eng.sun.com>
-In-Reply-To: <200405132225.i4DMP46t149973@billybob.eng.sun.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-User-Agent: Internet Messaging Program (IMP) 3.1
-X-Originating-IP: 145.74.169.60
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Cc: grub-devel@gnu.org
-Subject: Re: UFS support
+	id 1BP5BL-0002Pp-7W
+	for grub-devel@gnu.org; Sat, 15 May 2004 15:51:23 -0400
+Received: from [61.1.128.45] (helo=bgl1mr1-a-fixed.sancharnet.in)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BP5BK-0002Ot-Au
+	for grub-devel@gnu.org; Sat, 15 May 2004 15:50:51 -0400
+Received: from conversion-daemon.bgl1mr1-a-fixed.sancharnet.in by
+	bgl1mr1-a-fixed.sancharnet.in
+	(iPlanet Messaging Server 5.2 HotFix 1.17 (built Jun 23 2003))
+	id <0HXR00H01SNFJ8@bgl1mr1-a-fixed.sancharnet.in> for
+	grub-devel@gnu.org; Sun, 16 May 2004 01:20:20 +0530 (IST)
+Received: from 61.1.74.252 ([61.1.74.252]) by bgl1mr1-a-fixed.sancharnet.in
+	(iPlanet Messaging Server 5.2 HotFix 1.17 (built Jun 23 2003))
+	with ESMTPA id <0HXR00FX6TQE7H@bgl1mr1-a-fixed.sancharnet.in> for
+	grub-devel@gnu.org; Sun, 16 May 2004 01:20:20 +0530 (IST)
+Date: Sun, 16 May 2004 01:19:10 +0530
+From: Shivram Khandeparker <shivramk@sancharnet.in>
+Sender: shivramk@sancharnet.in
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-id: <200405160119.11048.shivramk@sancharnet.in>
+MIME-version: 1.0
+Content-type: text/plain; charset=us-ascii
+Content-transfer-encoding: 7BIT
+Content-disposition: inline
+User-Agent: KMail/1.5
+Subject: Issues in implementing VESA support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -53,34 +42,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 May 2004 07:19:13 -0000
+X-List-Received-Date: Sat, 15 May 2004 19:51:25 -0000
 
-Quoting Shudong Zhou <szhou@billybob.eng.sun.com>:
+hi
 
-> I'm an engineer at Sun. We are looking at making Solaris x86
-> Multiboot compliant and use GRUB to boot Solaris.
+Here are some issues i encountered in implementing a VESA console
+for grub2
 
-That is really nice to hear.  At the moment I am thinking about changing
-the multiboot protocol, or writing multiboot v2 or so.  At the moment
-multiboot is PC only, GRUB will be ported to other architectures, GNU/Hurd
-will and we need multiboot support on those architectures as well.
-(Don't take this as something official, we still need to discuss this more)
+1. What happened to get_vbe_controller_info and get_vbe_mode_info?
+  They dont seem to be there in grub2. Which means il have to rewrite them.
+  Which should be just a copy paste from grub legacy.. right?
+  If i do write them then where do i put theses functions. In my own files
+  or in say startup.s (like vga does) ?
 
-I will work on this during my summer vacation.  Of course I will discuss that
-on this list, help will be welcome.
+2. In my pacth i was using custom a font which was compiled into grub.
+   Since the new grub has a font manager i would like to use that instead.
+   Could somebody please provide me more info on using this font manager,
+   like the kind of font file it uses, does it use bitmap fonts . And how do
+   i access the font data once the font file is loaded.
 
-But you can start using multiboot right away, GRUB will continue to have
-multiboot support (AFAIK).
+3. If i have more than one file then should i put them in a separate
+   driectory? If yes where (under term ) ?
 
-> I have developed UFS module based on GRUB legacy 0.93 and also
-> have it understand Solaris VTOC. I'll be happy to share what
-> I have. I haven't had a chance to look at GRUB 2 yet.
 
-It would be nice to know what the differences are compared to the UFS as it
-is used by BSD.  It would be useful to have some documentation about this
-and a test filesystem.  If you can send me that, it will help me a lot.
-
-Thanks,
-Marco
+regards
+Shivram
+   
 
 
