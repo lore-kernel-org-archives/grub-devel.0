@@ -1,44 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1COuDQ-0005w4-CV
-	for mharc-grub-devel@gnu.org; Tue, 02 Nov 2004 03:40:32 -0500
+	id 1CP0Ab-0003yE-RK
+	for mharc-grub-devel@gnu.org; Tue, 02 Nov 2004 10:02:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1COuDN-0005ue-Li
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 03:40:30 -0500
+	id 1CP0Aa-0003xd-2W
+	for grub-devel@gnu.org; Tue, 02 Nov 2004 10:02:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1COuDM-0005tx-Tt
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 03:40:29 -0500
+	id 1CP0AZ-0003wv-7E
+	for grub-devel@gnu.org; Tue, 02 Nov 2004 10:01:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1COuDM-0005tG-98
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 03:40:28 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1COu5I-0002tA-IF
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 03:32:08 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id CDF208446
-	for <grub-devel@gnu.org>; Tue,  2 Nov 2004 09:25:32 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 24849-06 for <grub-devel@gnu.org>;
-	Tue,  2 Nov 2004 09:25:29 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 445278BFE
-	for <grub-devel@gnu.org>; Tue,  2 Nov 2004 09:25:27 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 30869C047
-	for <grub-devel@gnu.org>; Tue,  2 Nov 2004 09:25:26 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CP0AZ-0003wp-2M
+	for grub-devel@gnu.org; Tue, 02 Nov 2004 10:01:59 -0500
+Received: from [209.86.89.67] (helo=smtpauth07.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CP02S-00028g-VR
+	for grub-devel@gnu.org; Tue, 02 Nov 2004 09:53:37 -0500
+Received: from [63.246.184.92] (helo=[10.0.0.2])
+	by smtpauth07.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1CP02S-0005bz-IZ
+	for grub-devel@gnu.org; Tue, 02 Nov 2004 09:53:36 -0500
+Mime-Version: 1.0 (Apple Message framework v619)
+In-Reply-To: <87y8hkehma.fsf@marco.marco-g.com>
+References: <FB6B44E7-2C9A-11D9-8335-000A95A0560C@penguinppc.org>
+	<87y8hkehma.fsf@marco.marco-g.com>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <F7CA7D0E-2CDE-11D9-8335-000A95A0560C@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Tue, 2 Nov 2004 08:53:33 -0600
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <238F4F30-2C82-11D9-8335-000A95A0560C@penguinppc.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 02 Nov 2004 09:25:28 +0000
-In-Reply-To: <238F4F30-2C82-11D9-8335-000A95A0560C@penguinppc.org> (Hollis
-	Blanchard's message of "Mon, 1 Nov 2004 21:49:03 -0600")
-Message-ID: <87u0s8eh6f.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: partition map reorganization
+X-Mailer: Apple Mail (2.619)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec790d18eb8d0d3f39e4fac2f0dbd2bc10b8350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.92
+Subject: Re: [ppc patch] fix keyboard read
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,44 +43,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Nov 2004 08:40:30 -0000
+X-List-Received-Date: Tue, 02 Nov 2004 15:02:00 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+On Nov 2, 2004, at 3:15 AM, Marco Gerards wrote:
 
-> I'm working on supporting more than one partition map per
-> architecture. Currently, x86 builds use disk/i386/pc/partition.c, and
-> PPC builds use disk/powerpc/ieee1275/partition.c. Both provide
-> identically-named functions for architecture-neutral code
-> (e.g. grub_partition_iterate). Additionally, Apple partition code
-> deals with things it shouldn't (e.g. dos_type), so we can see that
-> some abstraction is needed here.
+> Hollis Blanchard <hollis@penguinppc.org> writes:
+>
+>> This patch fixes keyboard input on the briQ; with the existing code it
+>> tends to loop forever printing the same character. The "read" method
+>> returns 0 *or* a negative number on failure. Apparently CodeGen uses
+>> negative numbers in their firmware, while I guess Apple does not (or
+>> we would have seen this problem long ago).
+>
+> Did you test the patch on both the old world and new world
+> macintoshes?
 
-Thanks for working on this.  I planned to do this, but as you might
-have noticed I did not have much time for working on GRUB 2 lately.
-At the moment I do not have time to read your entire email and comment
-on that, I will do that this evening.
+No I didn't. I would certainly hope that no firmware would return a 
+negative number to indicate success, but I will test this evening.
 
-Please make sure that for every partition type the endian is converted
-to the host endian.
+>> 2004-11-02  Hollis Blanchard  <hollis@penguinppc.org>
+>>
+>>          * term/powerpc/ieee1275/ofconsole.c (grub_ofconsole_readkey):
+>> Test
+>>          `actual' for negativity.
+>
+> The changelog does not seem to be formatted correctly, or why does it
+> looks messed up here?
 
-> In order to support both partition types (and potentially more, should
-> the need arise) in the same binary, I'm introducing a "partition_ops"
-> structure to struct grub_disk, which contains a couple function
-> pointers that are set as appropriate at grub_disk_open time. There is
-> one ops structure per partition map type (i.e. DOS and Apple right
-> now).
+My mailer line-wrapped it.
 
-Does this mean it will be possible to create modules for partitions?
-For example applepartmap.mod or so.  This is really important to me.
-
-> It's not all ready for submission yet, but the struct division could
-> go in first, to try to commit smaller incremental patches rather than
-> one massive one. Is this ok?
-
-Both ways are fine to me.
-
-Thanks,
-Marco
+-Hollis
 
 
 
