@@ -1,39 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Csorn-0005FS-TU
-	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 16:01:51 -0500
+	id 1CtnjO-0002GI-P4
+	for mharc-grub-devel@gnu.org; Wed, 26 Jan 2005 09:01:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Csom6-0004B0-MZ
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:56:00 -0500
+	id 1Ctnj8-0002DK-BA
+	for grub-devel@gnu.org; Wed, 26 Jan 2005 09:00:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Csolt-00045X-1h
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:55:45 -0500
+	id 1Ctnix-0002AT-7q
+	for grub-devel@gnu.org; Wed, 26 Jan 2005 09:00:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Csols-0003zY-Pe
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:55:44 -0500
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CsoJV-0002P2-OG
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 15:26:25 -0500
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 3D633F8E2948
-	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 21:26:25 +0100 (CET)
-Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	23 Jan 05 20:26:25 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 23 Jan 2005 21:26:49 +0100
-User-Agent: KMail/1.7.1
-References: <20050123182336.GA31323@miracle>
-	<200501232019.58638.okuji@enbug.org>
-	<80E32375-6D78-11D9-A7B9-000A95A0560C@penguinppc.org>
-In-Reply-To: <80E32375-6D78-11D9-A7B9-000A95A0560C@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ctniv-00025d-EH
+	for grub-devel@gnu.org; Wed, 26 Jan 2005 09:00:45 -0500
+Received: from [207.115.63.101] (helo=pimout2-ext.prodigy.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CtnOd-0008O1-99
+	for grub-devel@gnu.org; Wed, 26 Jan 2005 08:39:47 -0500
+Received: from [192.168.1.125] (adsl-66-142-226-17.dsl.kscymo.swbell.net
+	[66.142.226.17])
+	by pimout2-ext.prodigy.net (8.12.10 milter /8.12.10) with ESMTP id
+	j0QDdgdc212532
+	for <grub-devel@gnu.org>; Wed, 26 Jan 2005 08:39:46 -0500
+Message-ID: <41F79D9D.8090909@mail.fsix.com>
+Date: Wed, 26 Jan 2005 07:39:41 -0600
+From: Carlos Knowlton <cknowlton@mail.fsix.com>
+User-Agent: Mozilla Thunderbird 0.9 (X11/20041127)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200501232126.49553.okuji@enbug.org>
-Subject: Re: iterate return values
+Subject: grub with GPT problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,22 +40,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Jan 2005 21:01:50 -0000
+X-List-Received-Date: Wed, 26 Jan 2005 14:01:03 -0000
 
-On Sunday 23 January 2005 20:53, Hollis Blanchard wrote:
-> I think "is this partition type present" is a very reasonable API to
-> support...
+Hi,
 
-Then, the filesystem also must have a function for "if this file is 
-present". This is overkill.
+I've got a 3Ware 9500 12 Harware RAID controller that is full of 25GB
+S-ATA drives (total storage = 2.75TB).  To my 64bit FC3 box, this looks
+like a single huge SCSI disk (/dev/sda).  I used parted to create GPT
+partitions on it, (because nothing else would work on a volume that
+big).  This seems to work fine, except that grub doesn't seem to
+recognize GPT partitions.
+So here's my question:  Does anyone know a way to boot from huge volumes
+(where "huge" =  >2TB)?   even if it doesn't involve grub, or GPT, I'm
+open to suggestions.  Any clues?
 
-> What is the alternative? How would you distinguish between an iterate
-> error (like "wrong partition map type") and a hook returning 1?
 
-So I said that iterate functions should not return non-zero on errors. 
-They should return zero instead. Then, you can check if it was because 
-of an error or not.
+Thanks!
+Carlos Knowlton
 
-Okuji
 
 
