@@ -1,33 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CotrT-00084r-EL
-	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2005 20:33:19 -0500
+	id 1CpQ7U-0005vf-NL
+	for mharc-grub-devel@gnu.org; Fri, 14 Jan 2005 07:00:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Cotpu-0007Sh-5q
-	for grub-devel@gnu.org; Wed, 12 Jan 2005 20:31:42 -0500
+	id 1CpQ7O-0005uK-IA
+	for grub-devel@gnu.org; Fri, 14 Jan 2005 06:59:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Cotpf-0007M7-IS
-	for grub-devel@gnu.org; Wed, 12 Jan 2005 20:31:34 -0500
+	id 1CpQ7G-0005rX-Ev
+	for grub-devel@gnu.org; Fri, 14 Jan 2005 06:59:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Cotpd-0007H2-UE
-	for grub-devel@gnu.org; Wed, 12 Jan 2005 20:31:25 -0500
-Received: from [209.86.89.63] (helo=smtpauth03.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CotJ0-0005t7-Nv
-	for grub-devel@gnu.org; Wed, 12 Jan 2005 19:57:42 -0500
-Received: from [63.246.184.147] (helo=[192.168.0.3])
-	by smtpauth03.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1CotIz-0005aT-A7
-	for grub-devel@gnu.org; Wed, 12 Jan 2005 19:57:41 -0500
-Mime-Version: 1.0 (Apple Message framework v619)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CpQ7F-0005p6-8o
+	for grub-devel@gnu.org; Fri, 14 Jan 2005 06:59:45 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CpPqM-000715-QL
+	for grub-devel@gnu.org; Fri, 14 Jan 2005 06:42:21 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id DA0CDF8CB0E1
+	for <grub-devel@gnu.org>; Fri, 14 Jan 2005 12:41:58 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	14 Jan 05 11:41:58 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: grub-devel@gnu.org
+Date: Fri, 14 Jan 2005 12:42:07 +0100
+User-Agent: KMail/1.7.1
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Message-Id: <1D080FCA-64FE-11D9-B21C-000A95A0560C@penguinppc.org>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-To: The development of GRUB 2 <grub-devel@gnu.org>
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Wed, 12 Jan 2005 18:57:35 -0600
-X-Mailer: Apple Mail (2.619)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79a9cba8ea18adfdc552c6e85b50b17660350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.147
-Subject: device syntax again
+Content-Disposition: inline
+Message-Id: <200501141242.07288.okuji@enbug.org>
+Subject: new co-maintainer
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,30 +42,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Jan 2005 01:33:12 -0000
+X-List-Received-Date: Fri, 14 Jan 2005 11:59:57 -0000
 
-I'd like to discuss device syntax again. Let me start by giving an 
-example. When a client is booted on an OF-based machine, it can find 
-out what the booted device and path was. This is the /chosen/bootpath 
-property. Here is the bootpath property from a briQ I just booted:
-	ok > boot net:,grubof.chrp
-	bootpath = /pci@FF500000/ethernet@7
-I would like to load a config file from the same location, so I should 
-set the GRUB environment variable "prefix".
+I don't know if Marco has said this or not, but Marco became a 
+co-maintainer of GNU GRUB. I have set him as a maintainer on savannah 
+as well. We discussed this some weeks ago by irc.
 
-(Remember: the original problem I had regarding device syntax was use 
-of the comma in device paths. OF paths sometime contain commas, but 
-that confuses GRUB's parser, which was written when all it had to worry 
-about was the devices on a PC.)
+Basically, Marco can do the same as me. But, meanwhile, Marco will use 
+his position only for speeding up the development, and I think I will 
+be in more charge of legal issues and final decisions of technical 
+problems, as I've been done before.
 
-What should I set prefix to if the bootpath property has a comma in it? 
-It is not possible to ask the user to reboot and create a devalias for 
-this device. Aside from the obvious usability issues, the devalias is 
-actually expanded to its true path for the bootpath property. You'll 
-notice above I used the alias "net", but bootpath was the full 
-"/pci@FF500000/ethernet@7".
-
--Hollis
-
+Okuji
 
 
