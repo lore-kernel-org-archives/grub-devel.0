@@ -1,48 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BaKhB-00025i-3W
-	for mharc-grub-devel@gnu.org; Tue, 15 Jun 2004 16:38:13 -0400
+	id 1BaW6o-0003DP-MZ
+	for mharc-grub-devel@gnu.org; Wed, 16 Jun 2004 04:49:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BaKh9-000240-Qf
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 16:38:11 -0400
+	id 1BaW6n-0003BU-0X
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 04:49:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BaKh8-00021x-Ae
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 16:38:11 -0400
+	id 1BaW6l-0003AX-Nj
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 04:49:24 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BaKh7-00021q-Pv
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 16:38:10 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BaKg0-0000NN-RR
-	for grub-devel@gnu.org; Tue, 15 Jun 2004 16:37:01 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 520DE86FB
-	for <grub-devel@gnu.org>; Tue, 15 Jun 2004 22:36:50 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 01017-01 for <grub-devel@gnu.org>;
-	Tue, 15 Jun 2004 22:36:49 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id E62398437
-	for <grub-devel@gnu.org>; Tue, 15 Jun 2004 22:36:48 +0200 (CEST)
-Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 5F0F8C050
-	for <grub-devel@gnu.org>; Tue, 15 Jun 2004 21:36:47 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BaW6l-0003AQ-Iy
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 04:49:23 -0400
+Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BaW5U-0007aD-1s
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 04:48:04 -0400
+Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
+	id AF56D4193; Wed, 16 Jun 2004 10:48:02 +0200 (CEST)
+Date: Wed, 16 Jun 2004 10:48:02 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20040616084802.GA18807@artax.karlin.mff.cuni.cz>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20040615113103.GA4639@artax.karlin.mff.cuni.cz>
 	<20040615113923.GA5398@artax.karlin.mff.cuni.cz>
 	<20040615134517.GA19541@artax.karlin.mff.cuni.cz>
 	<87r7sgvrd1.fsf@marco.marco-g.com>
 	<20040615162213.GA1760@artax.karlin.mff.cuni.cz>
 	<20040615180341.GA11591@artax.karlin.mff.cuni.cz>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 15 Jun 2004 22:36:48 +0200
-In-Reply-To: <20040615180341.GA11591@artax.karlin.mff.cuni.cz> (Tomas
-	Ebenlendr's message of "Tue, 15 Jun 2004 20:03:41 +0200")
-Message-ID: <87brjkh82n.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
+	<87brjkh82n.fsf@marco.marco-g.com>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Content-Disposition: inline
+In-Reply-To: <87brjkh82n.fsf@marco.marco-g.com>
+User-Agent: Mutt/1.5.6i
+From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
 Subject: Re: normal/cmdline bug & patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -56,26 +45,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jun 2004 20:38:12 -0000
+X-List-Received-Date: Wed, 16 Jun 2004 08:49:25 -0000
 
-ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr) writes:
 
-> Oh sorry, another bug found. I will wait at least one hour before
-> submitting any patch, so I won't post too many messages.
+If you applied some of patches in this thread before this patch, please
+undo them this is the only and final patch.
 
-[...]
+> ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr) writes:
+> 
+> > Oh sorry, another bug found. I will wait at least one hour before
+> > submitting any patch, so I won't post too many messages.
+> 
+> [...]
+> 
+> The patch looks ok to me.  Unfortunately I can't apply it, patch
+> rejects the patch.
+> 
+> Perhaps this is a problem with my mailclient, or Thomas' mailclient
+> screwed things up... Can someone else test this?
+> 
+> Okuji, is it ok for you to apply this patch (and the other bugfixes
+> Tomas sent in)?
+> 
+> --
+> Marco
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-The patch looks ok to me.  Unfortunately I can't apply it, patch
-rejects the patch.
-
-Perhaps this is a problem with my mailclient, or Thomas' mailclient
-screwed things up... Can someone else test this?
-
-Okuji, is it ok for you to apply this patch (and the other bugfixes
-Tomas sent in)?
-
---
-Marco
+-- 
+                                 Tomas 'ebi' Ebenlendr
+                                 http://get.to/ebik
+                                 PF 2004.45751122622
 
 
 
