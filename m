@@ -1,40 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CuWRJ-0004vj-EJ
-	for mharc-grub-devel@gnu.org; Fri, 28 Jan 2005 08:45:33 -0500
+	id 1CuXWn-0000VH-Tr
+	for mharc-grub-devel@gnu.org; Fri, 28 Jan 2005 09:55:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CuWRD-0004uW-6N
-	for grub-devel@gnu.org; Fri, 28 Jan 2005 08:45:31 -0500
+	id 1CuXWT-0000QE-Ej
+	for grub-devel@gnu.org; Fri, 28 Jan 2005 09:54:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CuWR2-0004tq-GE
-	for grub-devel@gnu.org; Fri, 28 Jan 2005 08:45:18 -0500
+	id 1CuXWM-0000N0-4g
+	for grub-devel@gnu.org; Fri, 28 Jan 2005 09:54:50 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CuWPm-0004RA-VD
-	for grub-devel@gnu.org; Fri, 28 Jan 2005 08:43:59 -0500
-Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CuVcA-0002AS-TK
-	for grub-devel@gnu.org; Fri, 28 Jan 2005 07:52:43 -0500
-Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 279D170098
-	for <grub-devel@gnu.org>; Fri, 28 Jan 2005 14:52:42 +0200 (EET)
-Received: from smtp1.cc.lut.fi ([127.0.0.1])
-	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 07983-12 for <grub-devel@gnu.org>;
-	Fri, 28 Jan 2005 14:52:41 +0200 (EET)
-Received: from [157.24.102.107] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 8EF8070016
-	for <grub-devel@gnu.org>; Fri, 28 Jan 2005 14:52:41 +0200 (EET)
-Message-ID: <41FA359D.5050507@nic.fi>
-Date: Fri, 28 Jan 2005 14:52:45 +0200
-From: chaac <chaac@nic.fi>
-User-Agent: Mozilla Thunderbird 1.0 (Windows/20041206)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CuXWL-0000Ia-UU
+	for grub-devel@gnu.org; Fri, 28 Jan 2005 09:54:49 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CuXBw-0004KQ-0e
+	for grub-devel@gnu.org; Fri, 28 Jan 2005 09:33:44 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 5FCDF8F2E
+	for <grub-devel@gnu.org>; Fri, 28 Jan 2005 15:33:26 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 01666-05 for <grub-devel@gnu.org>;
+	Fri, 28 Jan 2005 15:33:24 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 6F5C78B27
+	for <grub-devel@gnu.org>; Fri, 28 Jan 2005 15:33:24 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 267EFC045
+	for <grub-devel@gnu.org>; Fri, 28 Jan 2005 15:33:24 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87mzut3f3c.fsf@marco.marco-g.com>
-In-Reply-To: <87mzut3f3c.fsf@marco.marco-g.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-X-Virus-Scanned: by lut.fi
-Content-Transfer-Encoding: quoted-printable
+References: <87mzut3f3c.fsf@marco.marco-g.com> <41FA359D.5050507@nic.fi>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 28 Jan 2005 14:33:17 +0000
+In-Reply-To: <41FA359D.5050507@nic.fi> (chaac@nic.fi's message of "Fri, 28
+	Jan 2005 14:52:45 +0200")
+Message-ID: <877jlx39oy.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: New commands (reboot, halt, help)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,21 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Jan 2005 13:45:31 -0000
+X-List-Received-Date: Fri, 28 Jan 2005 14:55:08 -0000
 
-Marco Gerards wrote:
-> Hi,
->=20
-> Here is a patch to add the commands reboot, halt (i386/pc) and reboot
-> (i386/pc).  The halt and reboot commands for the PPC will follow
-> later.
->=20
-> I will commit this patch on Monday, if there are no problems with it.
+chaac <chaac@nic.fi> writes:
 
-Just a suggestion, halt is quite unixish way for saying shutdown. So=20
-would shutdown command be more intuitive to non unix users?
+> Marco Gerards wrote:
+>> Hi,
+>> Here is a patch to add the commands reboot, halt (i386/pc) and reboot
+>> (i386/pc).  The halt and reboot commands for the PPC will follow
+>> later.
+>> I will commit this patch on Monday, if there are no problems with it.
+>
+> Just a suggestion, halt is quite unixish way for saying shutdown. So
+> would shutdown command be more intuitive to non unix users?
 
-Thanks,
-Vesa J=E4=E4skel=E4inen
+Perhaps.  On GRUB Legacy the command was halt so I just used that.  It
+doesn't really matter to me what will be used.  Shutdown sounds to me
+like a lot needs to be done before the system will stop.  And halt is
+what people are used to.
+
+--
+Marco
+
 
 
