@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Bd5Ce-00017d-Ky
-	for mharc-grub-devel@gnu.org; Wed, 23 Jun 2004 06:42:04 -0400
+	id 1Bd5Fj-0001cE-Rn
+	for mharc-grub-devel@gnu.org; Wed, 23 Jun 2004 06:45:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Bd5Cd-00017Y-9v
-	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:42:03 -0400
+	id 1Bd5Fi-0001bx-8B
+	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:45:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Bd5Cb-00017L-L1
-	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:42:02 -0400
+	id 1Bd5Fh-0001bK-9e
+	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:45:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Bd5Cb-00017I-EL
-	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:42:01 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Bd5Fh-0001bA-4d
+	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:45:13 -0400
 Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Bd5At-00076p-AU
-	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:40:15 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Bd5EA-0001en-2G
+	for grub-devel@gnu.org; Wed, 23 Jun 2004 06:43:38 -0400
 Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id 67EE241F5; Wed, 23 Jun 2004 12:40:14 +0200 (CEST)
-Date: Wed, 23 Jun 2004 12:40:14 +0200
+	id 7B50B41E1; Wed, 23 Jun 2004 12:43:37 +0200 (CEST)
+Date: Wed, 23 Jun 2004 12:43:37 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20040623104014.GA6327@artax.karlin.mff.cuni.cz>
+Message-ID: <20040623104337.GB6327@artax.karlin.mff.cuni.cz>
 Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20040621180005.GA11079@artax.karlin.mff.cuni.cz>
-	<87eko7wetu.fsf@marco.marco-g.com>
-	<20040623071008.GB18914@artax.karlin.mff.cuni.cz>
-	<200406231234.44326.okuji@enbug.org>
+	<87u0x4c6hq.fsf@marco.marco-g.com>
+	<20040622114156.GB21527@artax.karlin.mff.cuni.cz>
+	<874qp3wda0.fsf@marco.marco-g.com>
+	<20040623081143.GA22132@artax.karlin.mff.cuni.cz>
+	<87wu1y644z.wl@pc-jeroen.dekkers.cx>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200406231234.44326.okuji@enbug.org>
+In-Reply-To: <87wu1y644z.wl@pc-jeroen.dekkers.cx>
 User-Agent: Mutt/1.5.6i
 From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
-Subject: Re: normal mode chainloader
+Subject: Re: Copyright crap Was: Re: normal mode chainloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -42,32 +44,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jun 2004 10:42:03 -0000
+X-List-Received-Date: Wed, 23 Jun 2004 10:45:14 -0000
 
 > 
-> If you cannot load boot.mod for a reason, what you get is the same as 
-> when a loader module cannot be loaded: The difference is only that you 
-> cannot execute boot or, say, linux. For ordinary users, these look 
-> identical. The only solution for these cases is to go back to the 
-> rescue mode and boot something from it. Then, there is no way to 
-> provide a good interface anyway.
-> 
-> If autoloading is off (although I'm not sure if it is better to allow 
-> the user to turn it off), the user should know what he/she does. He/She 
-> should load all required modules explicitly. This means that this 
-> person knows how GRUB works. For this person, it is no problem to load 
-> boot.mod manually.
-> 
-> Okuji
+> You should probably change "this gensymlist.sh" to "this file".
 > 
 
-Okay, I have no other arguments for it, so
-I will post next patch without the dependency symbol. 
+Yes I should read what I copy.
 
+This should be correct (If the years match).:
+
+Changelog:
+2004-06-23  Tomas Ebenlendr  <ebik@ucw.cz>
+
+	* autogen.sh: Add copyright.
+	* conf/i386-pc.rmk: Likewise.
+	* conf/powerpc-ieee1275.rmk: Likewise.
+
+diff -rupN -x CVS grub2_x/autogen.sh grub2_work/autogen.sh
+--- grub2_x/autogen.sh	2004-06-05 00:20:17.000000000 +0200
++++ grub2_work/autogen.sh	2004-06-23 09:59:03.000000000 +0200
+@@ -1,4 +1,15 @@
+ #! /bin/sh
++#
++# Copyright (C) 2002  Free Software Foundation, Inc.
++#
++# This autogen.sh is free software; the author
++# gives unlimited permission to copy and/or distribute it,
++# with or without modifications, as long as this notice is preserved.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
++# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
++# PARTICULAR PURPOSE.
+ 
+ set -e
+ 
+diff -rupN -x CVS grub2_x/conf/i386-pc.mk grub2_work/conf/i386-pc.mk
+--- grub2_x/conf/i386-pc.mk	2004-06-23 09:58:16.000000000 +0200
++++ grub2_work/conf/i386-pc.mk	2004-06-23 09:59:43.000000000 +0200
+@@ -1,4 +1,15 @@
+ # -*- makefile -*-
++#
++# Copyright (C) 2002,2003,2004  Free Software Foundation, Inc.
++#
++# This makefile is free software; the author
++# gives unlimited permission to copy and/or distribute it,
++# with or without modifications, as long as this notice is preserved.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
++# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
++# PARTICULAR PURPOSE.
+ 
+ COMMON_ASFLAGS = -nostdinc -fno-builtin
+ COMMON_CFLAGS = -fno-builtin -mrtd -mregparm=3
+diff -rupN -x CVS grub2_x/conf/i386-pc.rmk grub2_work/conf/i386-pc.rmk
+--- grub2_x/conf/i386-pc.rmk	2004-06-23 09:58:16.000000000 +0200
++++ grub2_work/conf/i386-pc.rmk	2004-06-23 10:00:47.000000000 +0200
+@@ -1,4 +1,15 @@
+ # -*- makefile -*-
++#
++# Copyright (C) 2002,2003,2004  Free Software Foundation, Inc.
++#
++# This makefile is free software; the author
++# gives unlimited permission to copy and/or distribute it,
++# with or without modifications, as long as this notice is preserved.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
++# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
++# PARTICULAR PURPOSE.
+ 
+ COMMON_ASFLAGS = -nostdinc -fno-builtin
+ COMMON_CFLAGS = -fno-builtin -mrtd -mregparm=3
+diff -rupN -x CVS grub2_x/conf/powerpc-ieee1275.mk grub2_work/conf/powerpc-ieee1275.mk
+--- grub2_x/conf/powerpc-ieee1275.mk	2004-06-05 00:20:17.000000000 +0200
++++ grub2_work/conf/powerpc-ieee1275.mk	2004-06-23 10:00:36.000000000 +0200
+@@ -1,5 +1,15 @@
+-
+ # -*- makefile -*-
++#
++# Copyright (C) 2002,2003,2004  Free Software Foundation, Inc.
++#
++# This makefile is free software; the author
++# gives unlimited permission to copy and/or distribute it,
++# with or without modifications, as long as this notice is preserved.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
++# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
++# PARTICULAR PURPOSE.
+ 
+ COMMON_ASFLAGS = -nostdinc -fno-builtin -D__ASSEMBLY__
+ COMMON_CFLAGS = -fno-builtin -D__ASSEMBLY__
+diff -rupN -x CVS grub2_x/conf/powerpc-ieee1275.rmk grub2_work/conf/powerpc-ieee1275.rmk
+--- grub2_x/conf/powerpc-ieee1275.rmk	2004-06-05 00:20:17.000000000 +0200
++++ grub2_work/conf/powerpc-ieee1275.rmk	2004-06-23 10:00:07.000000000 +0200
+@@ -1,5 +1,15 @@
+-
+ # -*- makefile -*-
++#
++# Copyright (C) 2002,2003,2004  Free Software Foundation, Inc.
++#
++# This makefile is free software; the author
++# gives unlimited permission to copy and/or distribute it,
++# with or without modifications, as long as this notice is preserved.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
++# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
++# PARTICULAR PURPOSE.
+ 
+ COMMON_ASFLAGS = -nostdinc -fno-builtin -D__ASSEMBLY__
+ COMMON_CFLAGS = -fno-builtin -D__ASSEMBLY__
 -- 
                                  Tomas 'ebi' Ebenlendr
                                  http://get.to/ebik
-                                 PF 2004.47684872116
+                                 PF 2004.47685289542
 
 
 
