@@ -1,43 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Csjgb-0004iP-Cm
-	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 10:29:57 -0500
+	id 1Csk8Q-00035t-BE
+	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 10:58:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Csjez-0004Nu-MO
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 10:28:17 -0500
+	id 1Csk8L-00034k-69
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 10:58:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Csjef-0004Bn-2G
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 10:27:58 -0500
+	id 1Csk8D-00030v-Ci
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 10:58:30 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Csjee-0004Az-DN
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 10:27:56 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CsjQQ-0004sc-1l
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 10:13:14 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 9ED00A14E
-	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 16:13:13 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 08224-05 for <grub-devel@gnu.org>;
-	Sun, 23 Jan 2005 16:13:11 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id BB1739063
-	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 16:13:11 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 75B9BC046
-	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 16:13:11 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200501231528.59397.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 23 Jan 2005 15:13:01 +0000
-In-Reply-To: <200501231528.59397.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 23 Jan 2005 15:28:59 +0100")
-Message-ID: <87ekgc5gci.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Csk89-0002rb-OW
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 10:58:25 -0500
+Received: from [217.12.11.32] (helo=smtp001.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1CsjdE-00065K-9k
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 10:26:28 -0500
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.38.78 with
+	plain)
+	by smtp001.mail.ukl.yahoo.com with SMTP; 23 Jan 2005 15:26:27 -0000
+Message-ID: <41F3C223.7050204@yahoo.fr>
+Date: Sun, 23 Jan 2005 16:26:27 +0100
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0 (X11/20050116)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200501231528.59397.okuji@enbug.org> <41F3BD77.8040706@list.ru>
+In-Reply-To: <41F3BD77.8040706@list.ru>
+X-Enigmail-Version: 0.90.0.0
+X-Enigmail-Supports: pgp-inline, pgp-mime
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Subject: Re: config file
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,34 +42,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Jan 2005 15:29:56 -0000
+X-List-Received-Date: Sun, 23 Jan 2005 15:58:38 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-> In GRUB Legacy, the structure of menu.lst is ugly, because it has a 
-> strange state when interpretting it. The semantics is that commands are 
-> executed until the first "title" is encounterred. Afterwards, commands 
-> are only "remembered" as boot entries. I think it would be more 
-> straightforward if commands are always executed.
->
-> I'd like to redesign it in GRUB 2. One example is to write a boot entry 
-> like this:
->
-> entry "GNU/Hurd" {
->   root=(hd0,0)
->   multiboot /boot/gnumach
->   module /boot/serverboot
->   ...
-> }
->
-> This idea is to make a boot entry a kind of shell function.
+Serbinenko Vladimir wrote:
+| Let me please realise it as now I'm writing scripting and there is
+| nearly no difference between functions and menu entries
 
-It looks nice to me.  How you you want to add the commands that should
-be run before the menu is shown?  Just the same as it is for GRUB
-Legacy?
+Maybe menu entries could be "exported functions", like entry points in
+modules, which could call "private" entries which would automate some
+tasks and could be shared among entries.
 
-Thanks,
-Marco
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.2.5 (GNU/Linux)
+Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
 
+iD8DBQFB88IjFEQoKRQyjtURAiHMAJ0f4og5Zh7in8ejxOcPGac4m5CFCACgiLxS
+ue7QpSYIuva0hS5Q/HBlaEA=
+=gxBq
+-----END PGP SIGNATURE-----
 
 
