@@ -1,44 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CITxf-00057P-Rt
-	for mharc-grub-devel@gnu.org; Fri, 15 Oct 2004 11:25:43 -0400
+	id 1CIU6d-0007f6-5P
+	for mharc-grub-devel@gnu.org; Fri, 15 Oct 2004 11:34:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CITxe-000570-Bw
-	for grub-devel@gnu.org; Fri, 15 Oct 2004 11:25:42 -0400
+	id 1CIU6a-0007dz-Pw
+	for grub-devel@gnu.org; Fri, 15 Oct 2004 11:34:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CITxc-000569-TY
-	for grub-devel@gnu.org; Fri, 15 Oct 2004 11:25:41 -0400
+	id 1CIU6Z-0007cn-0q
+	for grub-devel@gnu.org; Fri, 15 Oct 2004 11:34:55 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CITxc-000565-Lm
-	for grub-devel@gnu.org; Fri, 15 Oct 2004 11:25:40 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CITq8-000355-Gd
-	for grub-devel@gnu.org; Fri, 15 Oct 2004 11:17:56 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 7899E9093
-	for <grub-devel@gnu.org>; Fri, 15 Oct 2004 17:15:46 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 15719-04 for <grub-devel@gnu.org>;
-	Fri, 15 Oct 2004 17:15:43 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id C9AA5908C
-	for <grub-devel@gnu.org>; Fri, 15 Oct 2004 17:15:43 +0200 (CEST)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 7B51BC048
-	for <grub-devel@gnu.org>; Fri, 15 Oct 2004 17:15:43 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CIU6Y-0007cY-SI
+	for grub-devel@gnu.org; Fri, 15 Oct 2004 11:34:54 -0400
+Received: from [193.45.208.6] (helo=griffin.skarpodata.com)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.34) id 1CITzF-0004n2-BG
+	for grub-devel@gnu.org; Fri, 15 Oct 2004 11:27:21 -0400
+Received: from localhost.localdomain (183.201.216.81.s-s.siw.siwnet.net
+	[81.216.201.183])
+	by griffin.skarpodata.com (8.12.10/8.12.10) with ESMTP id
+	i9FGtqvR020570; Fri, 15 Oct 2004 18:55:56 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <878ya8144h.fsf@marco.marco-g.com> <416FDAB3.9020504@ogun.org>
 	<874qkw1251.fsf@marco.marco-g.com> <416FE160.7070707@ogun.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Fri, 15 Oct 2004 15:15:45 +0000
-In-Reply-To: <416FE160.7070707@ogun.org> (Johan Grip's message of "Fri, 15
-	Oct 2004 16:40:32 +0200")
-Message-ID: <87zn2oypum.fsf@marco.marco-g.com>
+	<87zn2oypum.fsf@marco.marco-g.com>
+From: Johan Rydberg <jrydberg@night.trouble.net>
+Date: Fri, 15 Oct 2004 17:28:59 +0200
+In-Reply-To: <87zn2oypum.fsf@marco.marco-g.com> (Marco Gerards's message of
+	"Fri, 15 Oct 2004 15:15:45 +0000")
+Message-ID: <87k6ts80g4.fsf@night.trouble.net>
 User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Cc: 
 Subject: Re: Framebuffer
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,24 +44,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Oct 2004 15:25:43 -0000
+X-List-Received-Date: Fri, 15 Oct 2004 15:34:57 -0000
 
-Johan Grip <ogun@ogun.org> writes:
+Marco Gerards <metgerards@student.han.nl> writes:
 
-> I think our code does not follow the multiboot spec though, as we want
-> to be able to select a screenmode from the grub menu. The multiboot
-> spec states that the kernel image should have info in it regarding
-> screen mode etc.
+> But I will come back with ideas for an improved multiboot spec, one
+> that is portable, another time.
 
-And IMHO that sucks.  It would be better to improve the multiboot spec
-at this point.  It would be better if it was possible somehow for the
-user to configure all kinds of things.
+Actually, wouldn't this be the perfect time to start discussing
+a multi-architecture Multiboot standard proposal?  GRUB2 is now
+running on both IA-32 and PPC.
 
-But I will come back with ideas for an improved multiboot spec, one
-that is portable, another time.
-
-Thanks,
-Marco
+~j
 
 
 
