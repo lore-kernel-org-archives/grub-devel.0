@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CI2ee-0002yK-FP
-	for mharc-grub-devel@gnu.org; Thu, 14 Oct 2004 06:16:16 -0400
+	id 1CI3lc-0001bA-Uz
+	for mharc-grub-devel@gnu.org; Thu, 14 Oct 2004 07:27:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CI2eY-0002xJ-GA
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 06:16:12 -0400
+	id 1CI3la-0001b2-Tb
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:27:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CI2eV-0002wC-Nl
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 06:16:08 -0400
+	id 1CI3lW-0001ai-W5
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:27:27 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CI2eV-0002w2-IJ
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 06:16:07 -0400
-Received: from [193.45.208.6] (helo=griffin.skarpodata.com)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1CI2XK-0004Q5-5J
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 06:08:42 -0400
-Received: from localhost.localdomain (183.201.216.81.s-s.siw.siwnet.net
-	[81.216.201.183])
-	by griffin.skarpodata.com (8.12.10/8.12.10) with ESMTP id
-	i9EBbRvR009793
-	for <grub-devel@gnu.org>; Thu, 14 Oct 2004 13:37:28 +0200
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CI3lW-0001ae-Nv
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:27:26 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CI3eG-0000dF-8Z
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:19:57 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 8CEBDFF9F3DD
+	for <grub-devel@gnu.org>; Thu, 14 Oct 2004 13:19:51 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20041014033756.GA6157@miracle>
-From: Johan Rydberg <jrydberg@night.trouble.net>
-Date: Thu, 14 Oct 2004 12:10:09 +0200
-In-Reply-To: <20041014033756.GA6157@miracle> (Hollis Blanchard's message of
-	"Wed, 13 Oct 2004 22:37:56 -0500")
-Message-ID: <87pt3lvce6.fsf@night.trouble.net>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+Date: Thu, 14 Oct 2004 13:20:20 +0200
+User-Agent: KMail/1.6.1
+References: <6C8637B2-1C58-11D9-AD2F-000A95A0560C@penguinppc.org>
+	<0224E79D-1C82-11D9-A7DE-000A95A0560C@penguinppc.org>
+	<87vfdfhg3v.fsf@night.trouble.net>
+In-Reply-To: <87vfdfhg3v.fsf@night.trouble.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Subject: Re: [ppc patch] heap memory allocation
+Content-Disposition: inline
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200410141320.21964.okuji@enbug.org>
+Subject: Re: ChangeLogs?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,51 +44,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Oct 2004 10:16:13 -0000
+X-List-Received-Date: Thu, 14 Oct 2004 11:27:31 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+I'd like to describe additional information on this topic.
 
-> [...]
-> I've tested this by getting to the GRUB command line on Old World Mac, New
-> World Mac, and CodeGen firmware (briQ).
->
-> Ok?
+The ChangeLog has two different purposes: information for tracking bugs 
+and information on copyright. For the latter, it is very important to 
+record who did what at when. "Why" does not matter here.
 
-I won't address the technical issues in this mail.
+Suppose that you are a contributor to GNU Project and you are hired by a 
+company (or maybe under the control of an university). If you forget to 
+get a disclaimer from your company or the disclaimer is not signed by a 
+proper person, your company might claim that GNU Project is not allowed 
+to use your code. Then, we must detect which part of the code is owned 
+by your company. If you provide only patches, it is too difficult to 
+track all changes made by you.
 
-> -Hollis
->
-> 2004-10-13  Hollis Blanchard  <hollis@penguinppc.org>
->
->     * include/grub/powerpc/ieee1275/ieee1275.h (abort): Add function
->     prototype.
->     * kern/powerpc/ieee1275/init.c (grub_machine_init): Call
->     grub_console_init first.
->     Change the memory range used for grub_ieee1275_claim and
->     grub_mm_init_region.
->     Print an error message if the claim fails.
+For example, when we have a good ChangeLog, if you made a new function 
+and another person rewrote the function from scratch afterwards, we can 
+just grep the function name and get a conclusion that we don't have to 
+drop the function in one minute. If we don't have any good ChangeLog... 
+you should be able to imagine terrible work.
 
-Looking good Hollis in respect to GCS.  There's just one thing:
+So, we must have a good ChangeLog always. It does not matter whether you 
+use comments with a version control system or a plain-text file. 
+Personally I believe that a plain-text file has more advatanges, but if 
+you need to write logs anyway, is there any reason that you don't want 
+to use the file ChangeLog?
 
-> +  /* Apple OF 3.1.1 reserves an extra 0x1000 bytes below the load address
-> +   * of an ELF file.  */
-> +  heap_len = (grub_addr_t) &_start - 0x1000 - heap_start;
+I myself do this:
 
-Comments are written without extra prefix stars on new lines.
-Like this:
+1. Write a change log.
 
-  /* Apple OF 3.1.1 reserves an extra 0x1000 bytes below the load address
-     of an ELF file.  */
+2. Copy the log.
 
-Other than that, it looks fine to me.  But it's up to the others
-to accept the patch.  
+3. Commit my changes to the CVS with a comment pasted.
 
-I'm pretty sure Marco could make this little change himself if he
-chooses to accept the patch.
-
-Best Regards.
-
-~j
-
+Okuji
 
 
