@@ -1,36 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CegHu-0002IV-Po
-	for mharc-grub-devel@gnu.org; Wed, 15 Dec 2004 16:02:22 -0500
+	id 1CegUX-0002Yv-1i
+	for mharc-grub-devel@gnu.org; Wed, 15 Dec 2004 16:15:25 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CegHp-0002Dh-UX
-	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:02:18 -0500
+	id 1CegUQ-0002R7-Fv
+	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:15:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CegHn-0002Bn-FP
-	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:02:15 -0500
+	id 1CegUO-0002OT-OO
+	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:15:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CegHn-0002B0-0Q
-	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:02:15 -0500
-Received: from [171.71.176.72] (helo=sj-iport-3.cisco.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ceg7T-000528-EF
-	for grub-devel@gnu.org; Wed, 15 Dec 2004 15:51:35 -0500
-Received: from sj-core-2.cisco.com (171.71.177.254)
-	by sj-iport-3.cisco.com with ESMTP; 15 Dec 2004 13:58:19 +0000
-X-BrightmailFiltered: true
-X-Brightmail-Tracker: AAAAAA==
-Received: from cisco.com (dhcp-171-71-47-144.cisco.com [171.71.47.144])
-	by sj-core-2.cisco.com (8.12.10/8.12.6) with ESMTP id iBFKpRMI022871;
-	Wed, 15 Dec 2004 12:51:28 -0800 (PST)
-Message-ID: <41C0A3D4.6090008@cisco.com>
-Date: Wed, 15 Dec 2004 12:51:32 -0800
-From: Joseph Swaminathan <jswamina@cisco.com>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.0; en-US;
-	rv:1.0.2) Gecko/20030208 Netscape/7
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CegUO-0002O5-6Y
+	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:15:16 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CegGT-0008L4-Kq
+	for grub-devel@gnu.org; Wed, 15 Dec 2004 16:00:53 -0500
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 009FFA010
+	for <grub-devel@gnu.org>; Wed, 15 Dec 2004 21:57:22 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 14376-09 for <grub-devel@gnu.org>;
+	Wed, 15 Dec 2004 21:57:20 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 6BA639FD4
+	for <grub-devel@gnu.org>; Wed, 15 Dec 2004 21:57:20 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 33BF2C05D
+	for <grub-devel@gnu.org>; Wed, 15 Dec 2004 21:57:20 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <41C09555.80701@cisco.com> <87mzwf9uq0.fsf@marco.marco-g.com>
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Transfer-Encoding: 7bit
+	<41C0A3D4.6090008@cisco.com>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Wed, 15 Dec 2004 20:56:25 +0000
+In-Reply-To: <41C0A3D4.6090008@cisco.com> (Joseph Swaminathan's message of
+	"Wed, 15 Dec 2004 12:51:32 -0800")
+Message-ID: <87fz279t6u.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: Newbie Questions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -44,68 +52,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Dec 2004 21:02:19 -0000
+X-List-Received-Date: Wed, 15 Dec 2004 21:15:20 -0000
 
-Marco,
+Joseph Swaminathan <jswamina@cisco.com> writes:
 
-     Thanks very much for the reply. By FC HBA I
-meant Fiber Chanel Host Bus Adapter. Since you
-mentioned no networking support, I assume FC HBA
-is also ruled out.
+Hi Joseph,
 
-thanks
-Joseph
+>      Thanks very much for the reply. By FC HBA I
+> meant Fiber Chanel Host Bus Adapter. Since you
+> mentioned no networking support, I assume FC HBA
+> is also ruled out.
 
-Marco Gerards wrote:
-> Joseph Swaminathan <jswamina@cisco.com> writes:
-> 
-> 
->>    Iam new to grub. I have few basic questions.
->>Please let me know if this not the right forum
->>for such questions.
-> 
-> 
-> For GRUB 2, it is.
-> 
-> 
->>    1. Does Grub/Grub 2, support iSCSI / FC HBA,
->>       for loading from SAN.
-> 
-> 
-> 
-> For iSCSI: GRUB 2 does not have networking support yet.  I have no
-> knowledge about FC HBA, I don't even know what it is, but it is save
-> to assume it is not supported by GRUB 2.
-> 
-> 
->>    2. Is there a document on Grub 2.
-> 
-> 
-> Only the wiki, documentation has to be written and it is an important
-> item on the todo list.
-> 
-> 
->>    3. I couldnt access the GRUB wiki page,
->>       http://www.autistici.org/grub, given
->>       in the GNU Grub web site. It says
->>       connection refused. Is this site down,
->>       or I need some access permission to
->>       visit this site.
-> 
-> 
-> Right, it seems to be down.  AFAIK you do not need special
-> permission...
-> 
-> --
-> Marco
-> 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+Right.
+
+If it is important for you, you could add support to GRUB Legacy.  It
+has networking support.  The disadvantage of doing that is that new
+features are not accepted for GRUB Legacy.  Another disadvantage is
+that it will become obsolete someday.
+
+If you are interested in working on networking support for GRUB 2,
+that would be great...
+
+--
+Marco
 
 
 
