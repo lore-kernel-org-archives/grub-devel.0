@@ -1,37 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Bfzln-0005mT-Ub
-	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2004 07:30:24 -0400
+	id 1Bg0AV-0007kO-83
+	for mharc-grub-devel@gnu.org; Thu, 01 Jul 2004 07:55:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Bfzln-0005mO-01
-	for grub-devel@gnu.org; Thu, 01 Jul 2004 07:30:23 -0400
+	id 1Bg0AT-0007k8-VN
+	for grub-devel@gnu.org; Thu, 01 Jul 2004 07:55:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Bfzll-0005mA-8V
-	for grub-devel@gnu.org; Thu, 01 Jul 2004 07:30:22 -0400
+	id 1Bg0AS-0007jp-2d
+	for grub-devel@gnu.org; Thu, 01 Jul 2004 07:55:53 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Bfzll-0005m0-7E
-	for grub-devel@gnu.org; Thu, 01 Jul 2004 07:30:21 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Bfzjx-0000Tl-Gc
-	for grub-devel@gnu.org; Thu, 01 Jul 2004 07:28:29 -0400
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id DA221FFC30D0
-	for <grub-devel@gnu.org>; Thu,  1 Jul 2004 07:28:28 -0400 (EDT)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Bg0AS-0007jm-08
+	for grub-devel@gnu.org; Thu, 01 Jul 2004 07:55:52 -0400
+Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Bg083-0008Fa-QR
+	for grub-devel@gnu.org; Thu, 01 Jul 2004 07:53:24 -0400
+Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
+	id 84EE341BC; Thu,  1 Jul 2004 13:53:21 +0200 (CEST)
+Date: Thu, 1 Jul 2004 13:53:21 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 1 Jul 2004 13:32:42 +0200
-User-Agent: KMail/1.6.1
-References: <BAY22-F7wA19mzRjo2E00013d98@hotmail.com>
-	<200406281125.03655.okuji@enbug.org>
-	<87fz8ezjo9.fsf@marco.marco-g.com>
-In-Reply-To: <87fz8ezjo9.fsf@marco.marco-g.com>
-MIME-Version: 1.0
+Message-ID: <20040701115321.GA21964@artax.karlin.mff.cuni.cz>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20040621180005.GA11079@artax.karlin.mff.cuni.cz>
+	<20040624165104.GA19623@artax.karlin.mff.cuni.cz>
+	<87lli49ewg.fsf@marco.marco-g.com>
+	<200407011317.58621.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200407011332.42252.okuji@enbug.org>
-Subject: Re: calling UNDI API
+In-Reply-To: <200407011317.58621.okuji@enbug.org>
+User-Agent: Mutt/1.5.6i
+From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
+Subject: Re: normal mode chainloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -44,45 +42,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Jul 2004 11:30:23 -0000
+X-List-Received-Date: Thu, 01 Jul 2004 11:55:54 -0000
 
-On Tuesday 29 June 2004 13:29, Marco Gerards wrote:
-> What is the best way to implement network support?  We can access the
-> raw interfaces using UNDI.  I think the same is possible (in such a
-> way) when using Open Firmware.
+> 
+> Using depmod.lst is the right way to resolve dependencies among modules. 
+> But, before applying his patch, I'd like to wait until his copyright 
+> assignment is finished.
+> 
+> Okuji
+> 
 
-If you look at the header file include/grub/net.h, you can see what I 
-had in my mind. Basically, network devices should provide a generic 
-interface to network protocols.
+ad copyright:
+I will send the copyright snail-mail at this friday. Then I'm leaving to
+Norway for one month.
 
-> How will we support the other cards?  By using etherboot (or whatever
-> it was used in GRUB Legacy)?  What I would prefer is to have our own
-> TCP/IP stack that is platform independent.
+ad modules:
+In fact the dependencies are written somewhere in elf format and
+depmod.lst is only for user to see what depends on what.
 
-In GRUB Legacy, we use our own implementation for network protocols. The 
-source code is derived from etherboot, but we have modified it to adapt 
-it to the GRUB semantics. So, in principle, we only use the ethernet 
-drivers in etherboot.
+autoloading:
+I wrote simple cmd-autoloading patch, but it triggers some mm-bug which I hunt
+now. Moreover my network card in my laptop (where I hack for grub) is broken,
+so I will post the patch when I return.
 
-For network drivers, there are some candidates: Etherboot, OSKit, and 
-drivers in Linux, FreeBSD, NetBSD and OpenBSD. If we want to steal 
-drivers from operating systems, this is not easy, because this requires 
-support for interruptions by hardware. GRUB doesn't assume that 
-hardware interrupts occur during normal execution, since this makes the 
-implementation very complex, due to the switch between real mode and 
-protected mode on i386. So I prefer the polling approach to the 
-interruption-based approach. For this, Etherboot fits gracefully.
+ad normal mode chainloader:
+Consider moving loader/i386/pc/chainloader_normal.c to
+commands/chainloader.c. I don't know which placement is better. (This
+file will not contain any architecture dependent code as long as
+arguments passed to command chainloader will be same for all
+architectures.)
+-- 
+                                 Tomas 'ebi' Ebenlendr
+                                 http://get.to/ebik
+                                 PF 2004.49882529473
 
-If my understanding is correct, Etherboot is now being ported to other 
-architectures, although it was only for i386 like GRUB Legacy. This 
-looks very interesting to us.
-
-BTW, do you really need TCP in GRUB? I know some people want to use TCP 
-protocols for netboot, such as HTTP and FTP. But I feel this is 
-overkill. If you need only UDP, it's quite easy to implement. You can 
-just copy the code from GRUB Legacy with a few modifications for 
-portability.
-
-Okuji
 
 
