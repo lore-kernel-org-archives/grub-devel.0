@@ -1,32 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DFDjW-0006OD-QO
-	for mharc-grub-devel@gnu.org; Sat, 26 Mar 2005 11:01:54 -0500
+	id 1DFHYJ-00079E-Te
+	for mharc-grub-devel@gnu.org; Sat, 26 Mar 2005 15:06:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DFDjU-0006Nt-Qf
-	for grub-devel@gnu.org; Sat, 26 Mar 2005 11:01:52 -0500
+	id 1DFHYF-00077h-Jm
+	for grub-devel@gnu.org; Sat, 26 Mar 2005 15:06:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DFDg7-0005w3-Rx
-	for grub-devel@gnu.org; Sat, 26 Mar 2005 10:58:25 -0500
+	id 1DFHYB-00075G-Me
+	for grub-devel@gnu.org; Sat, 26 Mar 2005 15:06:29 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DFDg0-0005fP-38
-	for grub-devel@gnu.org; Sat, 26 Mar 2005 10:58:16 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DFD5m-00057A-GH
-	for grub-devel@gnu.org; Sat, 26 Mar 2005 10:20:50 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 0BE2A9591
-	for <grub-devel@gnu.org>; Sat, 26 Mar 2005 16:20:50 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 06720-02 for <grub-devel@gnu.org>;
-	Sat, 26 Mar 2005 16:20:48 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id F3FEB93F7
-	for <grub-devel@gnu.org>; Sat, 26 Mar 2005 16:20:47 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id BE585C045
-	for <grub-devel@gnu.org>; Sat, 26 Mar 2005 16:20:47 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DFHYB-00074y-Fo
+	for grub-devel@gnu.org; Sat, 26 Mar 2005 15:06:27 -0500
+Received: from [213.228.0.176] (helo=postfix4-2.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DFHI6-0003jD-4B
+	for grub-devel@gnu.org; Sat, 26 Mar 2005 14:49:50 -0500
+Received: from imp6-q.free.fr (imp6-q.free.fr [212.27.42.6])
+	by postfix4-2.free.fr (Postfix) with ESMTP id A7A2E2ECA87
+	for <grub-devel@gnu.org>; Sat, 26 Mar 2005 20:49:49 +0100 (CET)
+Received: by imp6-q.free.fr (Postfix, from userid 33)
+	id 909442143C; Sat, 26 Mar 2005 20:49:49 +0100 (MET)
+Received: from m131.net81-67-132.noos.fr (m131.net81-67-132.noos.fr
+	[81.67.132.131]) by imp6-q.free.fr (IMP) with HTTP 
+	for <antoine.terrienne@imap.free.fr>; Sat, 26 Mar 2005 20:49:49 +0100
+Message-ID: <1111866589.4245bcdd80826@imp6-q.free.fr>
+Date: Sat, 26 Mar 2005 20:49:49 +0100
+From: Antoine Terrienne <antoine.terrienne@free.fr>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <74cfc9a471d7669b38b24a5a89f35538@free.fr>
 	<200503232145.04398.okuji@enbug.org>
@@ -35,15 +32,13 @@ References: <74cfc9a471d7669b38b24a5a89f35538@free.fr>
 	<1111838991.4245510f6e902@imp6-q.free.fr>
 	<87eke2qztz.fsf@student.han.nl>
 	<1111848950.424577f63f35d@imp6-q.free.fr>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 26 Mar 2005 16:20:50 +0100
-In-Reply-To: <1111848950.424577f63f35d@imp6-q.free.fr> (Antoine Terrienne's
-	message of "Sat, 26 Mar 2005 15:55:50 +0100")
-Message-ID: <878y4aqvql.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	<878y4aqvql.fsf@student.han.nl>
+In-Reply-To: <878y4aqvql.fsf@student.han.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Content-Type: multipart/mixed;
+	boundary="-MOQ1111866589248a1cba361556596a753c94041a9abd"
+User-Agent: Internet Messaging Program (IMP) 3.2.5
+X-Originating-IP: 81.67.132.131
 Subject: Re: Grub2 on Mac OS X
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -57,54 +52,196 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Mar 2005 16:01:53 -0000
+X-List-Received-Date: Sat, 26 Mar 2005 20:06:33 -0000
 
-Antoine Terrienne <antoine.terrienne@free.fr> writes:
+This message is in MIME format.
 
-Hi Antoine,
+---MOQ1111866589248a1cba361556596a753c94041a9abd
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 
->> If that is used, you could replace int32_t by grub_uint32_t, etc.
-> ok I was wondering if here were a specific reason for using both grub_int32_t
-> and int32_t types like one for the host part and one for the build part. But if
-> we can always use grub_xxx types it will make it a lot easier.
+Selon Marco Gerards <metgerards@student.han.nl>:
 
-The reason was that this code was part of another project.  It has
-been put into GRUB 2 and I think I missed these int32_t thingies.
-
->> I thought GRUBOF was not used anymore, but I see you replaced it.  I
->> hope I can find some time to have a look at your patch soon, but
->> please understand if it will take a while.
->>
 >
-> Yes GRUBOF have been removed from everywere exept in one .h file in the powerpc
-> part. Must have been forgotten. In fact many little problems like this one
-> seems to come from some great improvements made to Grub2-i386 that have not
-> been ported to the powerpc part.
-
-What kind of things do you think there are missing for the PPC port?
-It should be quite complete by now.  It does not compile at the
-moment, but this will be fixed in CVS really soon.
-
->>
->> Cool!  please check if your modification did not add any warnings or
->> so, we would like to keep GRUB quite clean.
->>
+> What kind of things do you think there are missing for the PPC port?
+> It should be quite complete by now.  It does not compile at the
+> moment, but this will be fixed in CVS really soon.
 >
-> most warnings come from the memcpy function that conflicts with the gcc builtin.
 
-Can you show us?
+for exemple the gub_loader_boot function in kern/loader.c uses
+grub_machine_fini. This function is defined in kern/i386/pc/init.c but no=
+t in
+kern/powerpc/ieee1275/init.c. Same problem with include/grub/i386/pc/init=
+.h and
+include/powerpc/ieee1275/init.h. As powerpc par uses somme i386 parts the=
+re are
+somme missing declarations in powerpc. It just looks like the powerpc par=
+t is
+not up to date with the i386 one.
+Well I fix must of these litte problems in the patch in a way to comile b=
+ut I'm
+not sure it is fully fonctionnal.
 
->> A complete review has to follow... sorry...
->>
+> >
+> > most warnings come from the memcpy function that conflicts with the g=
+cc
+> builtin.
 >
-> No problem there's no rush.
-> By the way I will probably put a more complete patch in a few days with all your
-> remarks.
+> Can you show us?
+>
 
-Cool.
+Yes of course, I join a file with all the warnings I get at compilation.
 
-Thanks,
-Marco
 
+--
+--
+  ____
+ /    \  / antoine.terrienne@free.fr
+|  o o | - http://antoine.terrienne.free.fr
+|   o  | \ #153026466
+\  V V /
+ \_/\_/
+---MOQ1111866589248a1cba361556596a753c94041a9abd
+Content-Type: application/octet-stream; name="errors.log"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="errors.log"
+
+SW4gZmlsZSBpbmNsdWRlZCBmcm9tIC4uL2dydWIyL2NvbW1hbmRzL2Jvb3QuYzoyNDoKLi4vZ3J1
+YjIvaW5jbHVkZS9ncnViL21pc2MuaDo0MTogd2FybmluZzogY29uZmxpY3RpbmcgdHlwZXMgZm9y
+IGJ1aWx0LWluIGZ1bmN0aW9uIGBtZW1jcHknCkluIGZpbGUgaW5jbHVkZWQgZnJvbSAuLi9ncnVi
+Mi9jb21tYW5kcy9jYXQuYzoyNzoKLi4vZ3J1YjIvaW5jbHVkZS9ncnViL21pc2MuaDo0MTogd2Fy
+bmluZzogY29uZmxpY3RpbmcgdHlwZXMgZm9yIGJ1aWx0LWluIGZ1bmN0aW9uIGBtZW1jcHknCklu
+IGZpbGUgaW5jbHVkZWQgZnJvbSAuLi9ncnViMi9jb21tYW5kcy9jbXAuYzoyNDoKLi4vZ3J1YjIv
+aW5jbHVkZS9ncnViL21pc2MuaDo0MTogd2FybmluZzogY29uZmxpY3RpbmcgdHlwZXMgZm9yIGJ1
+aWx0LWluIGZ1bmN0aW9uIGBtZW1jcHknCkluIGZpbGUgaW5jbHVkZWQgZnJvbSAuLi9ncnViMi9j
+b21tYW5kcy9jb25maWdmaWxlLmM6MjU6Ci4uL2dydWIyL2luY2x1ZGUvZ3J1Yi9taXNjLmg6NDE6
+IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1pbiBmdW5jdGlvbiBgbWVtY3B5
+JwpJbiBmaWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1YjIvY29tbWFuZHMvZGVmYXVsdC5jOjIyOgou
+Li9ncnViMi9pbmNsdWRlL2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBjb25mbGljdGluZyB0eXBl
+cyBmb3IgYnVpbHQtaW4gZnVuY3Rpb24gYG1lbWNweScKSW4gZmlsZSBpbmNsdWRlZCBmcm9tIC4u
+L2dydWIyL2NvbW1hbmRzL2hlbHAuYzoyNDoKLi4vZ3J1YjIvaW5jbHVkZS9ncnViL21pc2MuaDo0
+MTogd2FybmluZzogY29uZmxpY3RpbmcgdHlwZXMgZm9yIGJ1aWx0LWluIGZ1bmN0aW9uIGBtZW1j
+cHknCkluIGZpbGUgaW5jbHVkZWQgZnJvbSAuLi9ncnViMi9jb21tYW5kcy90ZXJtaW5hbC5jOjI0
+OgouLi9ncnViMi9pbmNsdWRlL2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBjb25mbGljdGluZyB0
+eXBlcyBmb3IgYnVpbHQtaW4gZnVuY3Rpb24gYG1lbWNweScKSW4gZmlsZSBpbmNsdWRlZCBmcm9t
+IC4uL2dydWIyL2NvbW1hbmRzL2xzLmM6MjI6Ci4uL2dydWIyL2luY2x1ZGUvZ3J1Yi9taXNjLmg6
+NDE6IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1pbiBmdW5jdGlvbiBgbWVt
+Y3B5JwpJbiBmaWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1YjIvY29tbWFuZHMvdGltZW91dC5jOjIy
+OgouLi9ncnViMi9pbmNsdWRlL2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBjb25mbGljdGluZyB0
+eXBlcyBmb3IgYnVpbHQtaW4gZnVuY3Rpb24gYG1lbWNweScKLi4vZ3J1YjIvY29tbWFuZHMvaTM4
+Ni9wYy9yZWJvb3QuYzogSW4gZnVuY3Rpb24gYGdydWJfY21kX3JlYm9vdCc6Ci4uL2dydWIyL2Nv
+bW1hbmRzL2kzODYvcGMvcmVib290LmM6MzI6IHdhcm5pbmc6IGltcGxpY2l0IGRlY2xhcmF0aW9u
+IG9mIGZ1bmN0aW9uIGBncnViX3JlYm9vdCcKSW4gZmlsZSBpbmNsdWRlZCBmcm9tIC4uL2dydWIy
+L2Rpc2svbG9vcGJhY2suYzoyNDoKLi4vZ3J1YjIvaW5jbHVkZS9ncnViL21pc2MuaDo0MTogd2Fy
+bmluZzogY29uZmxpY3RpbmcgdHlwZXMgZm9yIGJ1aWx0LWluIGZ1bmN0aW9uIGBtZW1jcHknCklu
+IGZpbGUgaW5jbHVkZWQgZnJvbSAuLi9ncnViMi9mcy9leHQyLmM6NDU6Ci4uL2dydWIyL2luY2x1
+ZGUvZ3J1Yi9taXNjLmg6NDE6IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1p
+biBmdW5jdGlvbiBgbWVtY3B5JwpJbiBmaWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1YjIvZnMvZmF0
+LmM6MjU6Ci4uL2dydWIyL2luY2x1ZGUvZ3J1Yi9taXNjLmg6NDE6IHdhcm5pbmc6IGNvbmZsaWN0
+aW5nIHR5cGVzIGZvciBidWlsdC1pbiBmdW5jdGlvbiBgbWVtY3B5JwpJbiBmaWxlIGluY2x1ZGVk
+IGZyb20gLi4vZ3J1YjIvZnMvZnNoZWxwLmM6MjM6Ci4uL2dydWIyL2luY2x1ZGUvZ3J1Yi9taXNj
+Lmg6NDE6IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1pbiBmdW5jdGlvbiBg
+bWVtY3B5JwpJbiBmaWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1YjIvZnMvaGZzLmM6MjQ6Ci4uL2dy
+dWIyL2luY2x1ZGUvZ3J1Yi9taXNjLmg6NDE6IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZv
+ciBidWlsdC1pbiBmdW5jdGlvbiBgbWVtY3B5JwpJbiBmaWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1
+YjIvZnMvaXNvOTY2MC5jOjI1OgouLi9ncnViMi9pbmNsdWRlL2dydWIvbWlzYy5oOjQxOiB3YXJu
+aW5nOiBjb25mbGljdGluZyB0eXBlcyBmb3IgYnVpbHQtaW4gZnVuY3Rpb24gYG1lbWNweScKSW4g
+ZmlsZSBpbmNsdWRlZCBmcm9tIC4uL2dydWIyL2ZzL2pmcy5jOjI0OgouLi9ncnViMi9pbmNsdWRl
+L2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBjb25mbGljdGluZyB0eXBlcyBmb3IgYnVpbHQtaW4g
+ZnVuY3Rpb24gYG1lbWNweScKSW4gZmlsZSBpbmNsdWRlZCBmcm9tIC4uL2dydWIyL2ZzL21pbml4
+LmM6MjQ6Ci4uL2dydWIyL2luY2x1ZGUvZ3J1Yi9taXNjLmg6NDE6IHdhcm5pbmc6IGNvbmZsaWN0
+aW5nIHR5cGVzIGZvciBidWlsdC1pbiBmdW5jdGlvbiBgbWVtY3B5JwpJbiBmaWxlIGluY2x1ZGVk
+IGZyb20gLi4vZ3J1YjIvZnMvdWZzLmM6MjQ6Ci4uL2dydWIyL2luY2x1ZGUvZ3J1Yi9taXNjLmg6
+NDE6IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1pbiBmdW5jdGlvbiBgbWVt
+Y3B5JwpJbiBmaWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1YjIva2Vybi9kZXZpY2UuYzoyNjoKLi4v
+Z3J1YjIvaW5jbHVkZS9ncnViL21pc2MuaDo0MTogd2FybmluZzogY29uZmxpY3RpbmcgdHlwZXMg
+Zm9yIGJ1aWx0LWluIGZ1bmN0aW9uIGBtZW1jcHknCkluIGZpbGUgaW5jbHVkZWQgZnJvbSAuLi9n
+cnViMi9rZXJuL2Rpc2suYzoyNToKLi4vZ3J1YjIvaW5jbHVkZS9ncnViL21pc2MuaDo0MTogd2Fy
+bmluZzogY29uZmxpY3RpbmcgdHlwZXMgZm9yIGJ1aWx0LWluIGZ1bmN0aW9uIGBtZW1jcHknCklu
+IGZpbGUgaW5jbHVkZWQgZnJvbSAuLi9ncnViMi9rZXJuL2RsLmM6MjQ6Ci4uL2dydWIyL2luY2x1
+ZGUvZ3J1Yi9taXNjLmg6NDE6IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1p
+biBmdW5jdGlvbiBgbWVtY3B5JwpJbiBmaWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1YjIva2Vybi9l
+bnYuYzoyMjoKLi4vZ3J1YjIvaW5jbHVkZS9ncnViL21pc2MuaDo0MTogd2FybmluZzogY29uZmxp
+Y3RpbmcgdHlwZXMgZm9yIGJ1aWx0LWluIGZ1bmN0aW9uIGBtZW1jcHknCkluIGZpbGUgaW5jbHVk
+ZWQgZnJvbSAuLi9ncnViMi9rZXJuL2Vyci5jOjIyOgouLi9ncnViMi9pbmNsdWRlL2dydWIvbWlz
+Yy5oOjQxOiB3YXJuaW5nOiBjb25mbGljdGluZyB0eXBlcyBmb3IgYnVpbHQtaW4gZnVuY3Rpb24g
+YG1lbWNweScKSW4gZmlsZSBpbmNsdWRlZCBmcm9tIC4uL2dydWIyL2tlcm4vZmlsZS5jOjIxOgou
+Li9ncnViMi9pbmNsdWRlL2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBjb25mbGljdGluZyB0eXBl
+cyBmb3IgYnVpbHQtaW4gZnVuY3Rpb24gYG1lbWNweScKSW4gZmlsZSBpbmNsdWRlZCBmcm9tIC4u
+L2dydWIyL2tlcm4vZnMuYzoyNjoKLi4vZ3J1YjIvaW5jbHVkZS9ncnViL21pc2MuaDo0MTogd2Fy
+bmluZzogY29uZmxpY3RpbmcgdHlwZXMgZm9yIGJ1aWx0LWluIGZ1bmN0aW9uIGBtZW1jcHknCklu
+IGZpbGUgaW5jbHVkZWQgZnJvbSAuLi9ncnViMi9rZXJuL2xvYWRlci5jOjIxOgouLi9ncnViMi9p
+bmNsdWRlL2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBjb25mbGljdGluZyB0eXBlcyBmb3IgYnVp
+bHQtaW4gZnVuY3Rpb24gYG1lbWNweScKSW4gZmlsZSBpbmNsdWRlZCBmcm9tIC4uL2dydWIyL2tl
+cm4vbWFpbi5jOjIyOgouLi9ncnViMi9pbmNsdWRlL2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBj
+b25mbGljdGluZyB0eXBlcyBmb3IgYnVpbHQtaW4gZnVuY3Rpb24gYG1lbWNweScKSW4gZmlsZSBp
+bmNsdWRlZCBmcm9tIC4uL2dydWIyL2tlcm4vbWlzYy5jOjIxOgouLi9ncnViMi9pbmNsdWRlL2dy
+dWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBjb25mbGljdGluZyB0eXBlcyBmb3IgYnVpbHQtaW4gZnVu
+Y3Rpb24gYG1lbWNweScKLi4vZ3J1YjIva2Vybi9taXNjLmM6NDk6IHdhcm5pbmc6IGFsaWFzIGRl
+ZmluaXRpb25zIG5vdCBzdXBwb3J0ZWQgaW4gdGhpcyBjb25maWd1cmF0aW9uOyBpZ25vcmVkCi4u
+L2dydWIyL2tlcm4vbWlzYy5jOjUyOiB3YXJuaW5nOiBhbGlhcyBkZWZpbml0aW9ucyBub3Qgc3Vw
+cG9ydGVkIGluIHRoaXMgY29uZmlndXJhdGlvbjsgaWdub3JlZAouLi9ncnViMi9rZXJuL21pc2Mu
+YzoxNTk6IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1pbiBmdW5jdGlvbiBg
+bWVtY21wJwouLi9ncnViMi9rZXJuL21pc2MuYzoxNTk6IHdhcm5pbmc6IGFsaWFzIGRlZmluaXRp
+b25zIG5vdCBzdXBwb3J0ZWQgaW4gdGhpcyBjb25maWd1cmF0aW9uOyBpZ25vcmVkCi4uL2dydWIy
+L2tlcm4vbWlzYy5jOjM4Nzogd2FybmluZzogY29uZmxpY3RpbmcgdHlwZXMgZm9yIGJ1aWx0LWlu
+IGZ1bmN0aW9uIGBtZW1zZXQnCi4uL2dydWIyL2tlcm4vbWlzYy5jOjM4Nzogd2FybmluZzogYWxp
+YXMgZGVmaW5pdGlvbnMgbm90IHN1cHBvcnRlZCBpbiB0aGlzIGNvbmZpZ3VyYXRpb247IGlnbm9y
+ZWQKSW4gZmlsZSBpbmNsdWRlZCBmcm9tIC4uL2dydWIyL2tlcm4vcmVzY3VlLmM6MjQ6Ci4uL2dy
+dWIyL2luY2x1ZGUvZ3J1Yi9taXNjLmg6NDE6IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZv
+ciBidWlsdC1pbiBmdW5jdGlvbiBgbWVtY3B5JwpJbiBmaWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1
+YjIva2Vybi90ZXJtLmM6MjM6Ci4uL2dydWIyL2luY2x1ZGUvZ3J1Yi9taXNjLmg6NDE6IHdhcm5p
+bmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1pbiBmdW5jdGlvbiBgbWVtY3B5JwpJbiBm
+aWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1YjIvbm9ybWFsL2FyZy5jOjIyOgouLi9ncnViMi9pbmNs
+dWRlL2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBjb25mbGljdGluZyB0eXBlcyBmb3IgYnVpbHQt
+aW4gZnVuY3Rpb24gYG1lbWNweScKSW4gZmlsZSBpbmNsdWRlZCBmcm9tIC4uL2dydWIyL25vcm1h
+bC9jbWRsaW5lLmM6MjE6Ci4uL2dydWIyL2luY2x1ZGUvZ3J1Yi9taXNjLmg6NDE6IHdhcm5pbmc6
+IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1pbiBmdW5jdGlvbiBgbWVtY3B5JwpJbiBmaWxl
+IGluY2x1ZGVkIGZyb20gLi4vZ3J1YjIvbm9ybWFsL2NvbW1hbmQuYzoyMToKLi4vZ3J1YjIvaW5j
+bHVkZS9ncnViL21pc2MuaDo0MTogd2FybmluZzogY29uZmxpY3RpbmcgdHlwZXMgZm9yIGJ1aWx0
+LWluIGZ1bmN0aW9uIGBtZW1jcHknCkluIGZpbGUgaW5jbHVkZWQgZnJvbSAuLi9ncnViMi9ub3Jt
+YWwvbWFpbi5jOjI1OgouLi9ncnViMi9pbmNsdWRlL2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBj
+b25mbGljdGluZyB0eXBlcyBmb3IgYnVpbHQtaW4gZnVuY3Rpb24gYG1lbWNweScKSW4gZmlsZSBp
+bmNsdWRlZCBmcm9tIC4uL2dydWIyL25vcm1hbC9tZW51LmM6MjI6Ci4uL2dydWIyL2luY2x1ZGUv
+Z3J1Yi9taXNjLmg6NDE6IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1pbiBm
+dW5jdGlvbiBgbWVtY3B5JwpJbiBmaWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1YjIvbm9ybWFsL21l
+bnVfZW50cnkuYzoyMjoKLi4vZ3J1YjIvaW5jbHVkZS9ncnViL21pc2MuaDo0MTogd2FybmluZzog
+Y29uZmxpY3RpbmcgdHlwZXMgZm9yIGJ1aWx0LWluIGZ1bmN0aW9uIGBtZW1jcHknCkluIGZpbGUg
+aW5jbHVkZWQgZnJvbSAuLi9ncnViMi9wYXJ0bWFwL2FtaWdhLmM6MjI6Ci4uL2dydWIyL2luY2x1
+ZGUvZ3J1Yi9taXNjLmg6NDE6IHdhcm5pbmc6IGNvbmZsaWN0aW5nIHR5cGVzIGZvciBidWlsdC1p
+biBmdW5jdGlvbiBgbWVtY3B5JwpJbiBmaWxlIGluY2x1ZGVkIGZyb20gLi4vZ3J1YjIvcGFydG1h
+cC9hcHBsZS5jOjIyOgouLi9ncnViMi9pbmNsdWRlL2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBj
+b25mbGljdGluZyB0eXBlcyBmb3IgYnVpbHQtaW4gZnVuY3Rpb24gYG1lbWNweScKSW4gZmlsZSBp
+bmNsdWRlZCBmcm9tIC4uL2dydWIyL3BhcnRtYXAvcGMuYzoyNToKLi4vZ3J1YjIvaW5jbHVkZS9n
+cnViL21pc2MuaDo0MTogd2FybmluZzogY29uZmxpY3RpbmcgdHlwZXMgZm9yIGJ1aWx0LWluIGZ1
+bmN0aW9uIGBtZW1jcHknCkluIGZpbGUgaW5jbHVkZWQgZnJvbSAuLi9ncnViMi9wYXJ0bWFwL3N1
+bi5jOjI0OgouLi9ncnViMi9pbmNsdWRlL2dydWIvbWlzYy5oOjQxOiB3YXJuaW5nOiBjb25mbGlj
+dGluZyB0eXBlcyBmb3IgYnVpbHQtaW4gZnVuY3Rpb24gYG1lbWNweScKLi4vZ3J1YjIvdXRpbC9n
+cnViLWVtdS5jOiBJbiBmdW5jdGlvbiBgZ3J1Yl9tYWNoaW5lX2ZpbmknOgouLi9ncnViMi91dGls
+L2dydWItZW11LmM6ODk6IHdhcm5pbmc6IGltcGxpY2l0IGRlY2xhcmF0aW9uIG9mIGZ1bmN0aW9u
+IGBncnViX2NvbnNvbGVfZmluaScKLi4vZ3J1YjIvdXRpbC9taXNjLmM6IEluIGZ1bmN0aW9uIGBn
+cnViX21lbWFsaWduJzoKLi4vZ3J1YjIvdXRpbC9taXNjLmM6MjMyOiB3YXJuaW5nOiB1bnVzZWQg
+cGFyYW1ldGVyIGBhbGlnbicKLi4vZ3J1YjIvdXRpbC9pMzg2L3BjL2Jpb3NkaXNrLmM6MTk4OjM6
+IHdhcm5pbmc6ICN3YXJuaW5nICJObyBzcGVjaWFsIHJvdXRpbmUgdG8gZ2V0IHRoZSBzaXplIG9m
+IGEgYmxvY2sgZGV2aWNlIGlzIGltcGxlbWVudGVkIGZvciB5b3VyIE9TLiBUaGlzIGlzIG5vdCBw
+b3NzaWJseSBmYXRhbC4iCi4uL2dydWIyL3V0aWwvaTM4Ni9wYy9iaW9zZGlzay5jOjY3NTozOiB3
+YXJuaW5nOiAjd2FybmluZyAiVGhlIGZ1bmN0aW9uIGBnZXRfb3NfZGlzaycgbWlnaHQgbm90IHdv
+cmsgb24geW91ciBPUyBjb3JyZWN0bHkuIgouLi9ncnViMi91dGlsL2kzODYvcGMvYmlvc2Rpc2su
+YzogSW4gZnVuY3Rpb24gYGdldF9vc19kaXNrJzoKLi4vZ3J1YjIvdXRpbC9pMzg2L3BjL2Jpb3Nk
+aXNrLmM6NjA2OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgYHBhdGgnCi4uL2dydWIyL3V0aWwv
+aTM4Ni9wYy9iaW9zZGlzay5jOjYwNjogd2FybmluZzogdW51c2VkIHZhcmlhYmxlIGBwJwouLi9n
+cnViMi91dGlsL2kzODYvcGMvYmlvc2Rpc2suYzo4NTU6Mzogd2FybmluZzogI3dhcm5pbmcgIlRo
+ZSBmdW5jdGlvbiBgZ3J1Yl91dGlsX2Jpb3NkaXNrX2dldF9ncnViX2RldicgbWlnaHQgbm90IHdv
+cmsgb24geW91ciBPUyBjb3JyZWN0bHkuIgouLi9ncnViMi91dGlsL21pc2MuYzogSW4gZnVuY3Rp
+b24gYGdydWJfbWVtYWxpZ24nOgouLi9ncnViMi91dGlsL21pc2MuYzoyMzI6IHdhcm5pbmc6IHVu
+dXNlZCBwYXJhbWV0ZXIgYGFsaWduJwouLi9ncnViMi9mcy91ZnMuYzogSW4gZnVuY3Rpb24gYGdy
+dWJfdWZzX2ZpbmRfZmlsZSc6Ci4uL2dydWIyL2ZzL3Vmcy5jOjQ3NDogd2FybmluZzogZGVjbGFy
+YXRpb24gb2YgYF94JyBzaGFkb3dzIGEgcHJldmlvdXMgbG9jYWwKLi4vZ3J1YjIvZnMvdWZzLmM6
+NDc0OiB3YXJuaW5nOiBzaGFkb3dlZCBkZWNsYXJhdGlvbiBpcyBoZXJlCi4uL2dydWIyL2ZzL3Vm
+cy5jOjQ3NDogd2FybmluZzogZGVjbGFyYXRpb24gb2YgYF94JyBzaGFkb3dzIGEgcHJldmlvdXMg
+bG9jYWwKLi4vZ3J1YjIvZnMvdWZzLmM6NDc0OiB3YXJuaW5nOiBzaGFkb3dlZCBkZWNsYXJhdGlv
+biBpcyBoZXJlCg==
+
+---MOQ1111866589248a1cba361556596a753c94041a9abd--
 
 
