@@ -1,44 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CxCBA-0007l2-FM
-	for mharc-grub-devel@gnu.org; Fri, 04 Feb 2005 17:43:56 -0500
+	id 1CxCBC-0007lo-14
+	for mharc-grub-devel@gnu.org; Fri, 04 Feb 2005 17:43:58 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CxCB7-0007jS-3r
-	for grub-devel@gnu.org; Fri, 04 Feb 2005 17:43:53 -0500
+	id 1CxCB9-0007kV-Di
+	for grub-devel@gnu.org; Fri, 04 Feb 2005 17:43:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CxCB1-0007gY-12
-	for grub-devel@gnu.org; Fri, 04 Feb 2005 17:43:48 -0500
+	id 1CxCB5-0007iD-Sp
+	for grub-devel@gnu.org; Fri, 04 Feb 2005 17:43:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CxCB0-0007cQ-5j
-	for grub-devel@gnu.org; Fri, 04 Feb 2005 17:43:46 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CxBsu-0006bv-Ra
-	for grub-devel@gnu.org; Fri, 04 Feb 2005 17:25:05 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 525DE8D96
-	for <grub-devel@gnu.org>; Fri,  4 Feb 2005 23:25:04 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 31294-02 for <grub-devel@gnu.org>;
-	Fri,  4 Feb 2005 23:25:01 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 56A97971B
-	for <grub-devel@gnu.org>; Fri,  4 Feb 2005 23:25:01 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 0AC82C045
-	for <grub-devel@gnu.org>; Fri,  4 Feb 2005 23:25:01 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CxCB3-0007cQ-Ss
+	for grub-devel@gnu.org; Fri, 04 Feb 2005 17:43:49 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CxBrW-0006VS-Io
+	for grub-devel@gnu.org; Fri, 04 Feb 2005 17:23:38 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 1C93CF9D9C7D
+	for <grub-devel@gnu.org>; Fri,  4 Feb 2005 23:23:38 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	4 Feb 05 22:23:37 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050201044708.GB3969@zulo.hadrons.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Fri, 04 Feb 2005 22:25:03 +0000
-In-Reply-To: <20050201044708.GB3969@zulo.hadrons.org> (Guillem Jover's
-	message of "Tue, 1 Feb 2005 05:47:08 +0100")
-Message-ID: <87brb03qv4.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+Date: Fri, 4 Feb 2005 23:24:25 +0100
+User-Agent: KMail/1.7.1
+References: <20050204061115.GA20463@miracle>
+	<200502042143.27144.okuji@enbug.org>
+	<87fz0c3tsq.fsf@marco.marco-g.com>
+In-Reply-To: <87fz0c3tsq.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: consolidate ELF header checks
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200502042324.26136.okuji@enbug.org>
+Subject: Re: iterate return values
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,55 +46,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Feb 2005 22:43:54 -0000
+X-List-Received-Date: Fri, 04 Feb 2005 22:43:56 -0000
 
-Guillem Jover <guillem@hadrons.org> writes:
-
-Hi,
-
-> I've spoken with Marco about creating a new elf helper loader module
-> so other loaders can share common functions. Maybe later we can add
-> a.out or coff helper modules... Or maybe even move most of the
-> functionality from dl to the elf module.
+On Friday 04 February 2005 22:21, Marco Gerards wrote:
+> > For me, it is fine to include ChangeLog entries in a patch. What is
+> > wrong?
 >
-> This patch merges common ELF header checks. Please test this on PPC
-> as I've only tested on x86.
+> When you apply the patch it can not be applied when the changelog was
+> changed by another commit.
 
-I've done that.  I could load linux using this patch after a small
-change.
+In that case, you just get it from ChangeLog.rej, no?
 
-> +  if (size < sizeof (Elf_Ehdr))
-> +    return grub_error (GRUB_ERR_BAD_OS, "ELF size");
+I think our opinions are different because I rarely use the command 
+"patch" to apply patches for development. I usually apply patches by 
+hand, since I always want to modify patches more or less before 
+applying them. This might be solved if I start complaining a lot in 
+order to let contributors modify patches as I wish, but I think most of 
+them would be merely scared and rush way...
 
-Please use a more descriptive error message.
+> Perhaps I am just confused.  I was under the impression the GCS
+> forces you to use spaces, but I can't find anything about it.  And
+> emacs creates tabs too when indenting.  So it seems I was just very
+> wrong.
 
-> +    return grub_error (GRUB_ERR_BAD_OS, "Generic ELF magic");
+But you are right actually, since tabs are mostly useless and rather 
+confusing.
 
-Same here.
-
-> -  /* Make sure that every section is within the core.  */
-> -  if (size < e->e_shoff + e->e_shentsize * e->e_shnum)
-> -    return 0;
-> +      || e->e_machine != EM_386)
-> +    return grub_error (GRUB_ERR_BAD_OS, "Arch ELF magic");
-
-And here.
-
-> diff -Naupr -x CVS grub2-cvs/loader/powerpc/ieee1275/linux.c grub2.dl/loader/powerpc/ieee1275/linux.c
-> --- grub2-cvs/loader/powerpc/ieee1275/linux.c	2005-02-01 04:34:13.000000000 +0100
-> +++ grub2.dl/loader/powerpc/ieee1275/linux.c	2005-02-01 04:03:26.000000000 +0100
-
-
-> +  if (grub_dl_check_header (ehdr, sizeof(ehdr)))
-
-The first ehdr should be &ehdr.
-
-As far as I am concerned there are no other issues with this patch.
-If someone else has problems with this patch, please tell me.
-Otherwise I will commit it soon, if Guillem can fix these issues... :)
-
-Thanks,
-Marco
-
+Okuji
 
 
