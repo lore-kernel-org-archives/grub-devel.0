@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Cg8cw-00040u-4J
-	for mharc-grub-devel@gnu.org; Sun, 19 Dec 2004 16:30:06 -0500
+	id 1Cg93x-0007dD-Hx
+	for mharc-grub-devel@gnu.org; Sun, 19 Dec 2004 16:58:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Cg8ct-00040E-HF
-	for grub-devel@gnu.org; Sun, 19 Dec 2004 16:30:03 -0500
+	id 1Cg93u-0007bs-5n
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 16:57:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Cg8cr-0003zV-Ic
-	for grub-devel@gnu.org; Sun, 19 Dec 2004 16:30:02 -0500
+	id 1Cg93s-0007ar-JE
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 16:57:56 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Cg8cq-0003z6-V1
-	for grub-devel@gnu.org; Sun, 19 Dec 2004 16:30:01 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cg8Rx-0005Vg-7R
-	for grub-devel@gnu.org; Sun, 19 Dec 2004 16:18:45 -0500
-Received: from vscan-ca.han.nl (mars.han.nl [145.74.129.116])
-	by mail-cn.han.nl (Postfix) with ESMTP id BE3E899BA
-	for <grub-devel@gnu.org>; Sun, 19 Dec 2004 22:18:14 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.51])
-	by vscan-ca.han.nl (mars.han.nl [145.74.129.116]) (amavisd-new,
-	port 10024) with LMTP id 22661-01-63 for <grub-devel@gnu.org>;
-	Sun, 19 Dec 2004 22:18:10 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id ACD0F9138
-	for <grub-devel@gnu.org>; Sun, 19 Dec 2004 22:18:10 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 980D6C04C
-	for <grub-devel@gnu.org>; Sun, 19 Dec 2004 22:18:09 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: grub-devel@gnu.org
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 19 Dec 2004 21:17:19 +0000
-Message-ID: <87r7lm0yzk.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Cg93s-0007ao-FJ
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 16:57:56 -0500
+Received: from [217.12.11.34] (helo=smtp003.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1Cg8rQ-0004EP-09
+	for grub-devel@gnu.org; Sun, 19 Dec 2004 16:45:04 -0500
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.35.37 with
+	plain)
+	by smtp003.mail.ukl.yahoo.com with SMTP; 19 Dec 2004 21:45:00 -0000
+Message-ID: <41C5F65C.4080809@yahoo.fr>
+Date: Sun, 19 Dec 2004 22:45:00 +0100
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Mozilla Thunderbird 0.9 (X11/20041124)
+X-Accept-Language: fr, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-ca.han.nl
-Subject: Module support for the PPC
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <41BEC01B.9020709@yahoo.fr> <200412191622.00337.okuji@enbug.org>
+In-Reply-To: <200412191622.00337.okuji@enbug.org>
+X-Enigmail-Version: 0.89.0.0
+X-Enigmail-Supports: pgp-inline, pgp-mime
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enigA0BDA5F318E1A8DD80414A1F"
+Subject: [PATCH] Re: [BUG] grub2 menu : freeze while initial drawing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,679 +43,526 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Dec 2004 21:30:03 -0000
+X-List-Received-Date: Sun, 19 Dec 2004 21:57:59 -0000
 
-Hi,
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigA0BDA5F318E1A8DD80414A1F
+Content-Type: multipart/mixed; boundary="------------080009060707010006020007"
 
-Here is a patch to add module loading support to the PPC.  There is
-still a small problem with the alignment, but perhaps Timothy's patch
-will fix that, I have not tried that yet.
+This is a multi-part message in MIME format.
+--------------080009060707010006020007
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 
-After this patch is committed grubof will be really minimal and will
-be able to load modules.  With the upcoming patch from Hollis it will
-be possible to add a note section and extra modules to it.
+Yoshinori K. Okuji a écrit :
+> If you can test this more, please do it.
 
-Although this patch is not fully tested yet and there are still
-problems, I still want to commit it ASAP because this makes it easier
-for us all to debug and develop GRUB 2 for the PPC.
+Done :).
+Menu tested to work with 2 entries. Vertical scrolling not tested (when 
+there are too many entries to fit on screen).
 
-There might be some problems that I caused for the PC port because I
-moved around some code, but that will all be solved before I commit
-the patch.  I just want to send this patch in this evening so it can
-be reviewed.
+Please let me know if the coding style and Changelog are ok.
 
-One thing that will seem a bit funny is
-grub/include/powerpc/libgcc.h.  This file contains all symbols from
-libgcc (that is where they come from, right) that are included in
-grubof.  Or would it be better to remove this and link every module to
-libgcc?
+Vincent Pelletier
 
-Please let me know what you think about it.
+2004-12-19  Vincent Pelletier  <subdino2004@yahoo.fr>
 
-Thanks,
-Marco
+	* normal/menu.c: corrected bug which caused menu to be displayed
+	outside of the screen
+	(#define TERM_TOP_BORDER_Y): changed TERM_HEIGHT to
+	TERM_INFO_HEIGHT
+	(draw_border): make the right border stick the right border,
+	replaced while loop by for loop, number of line in rectangle
+	consistent with number of line displayed in print_entries
+	added a margin below the rectangle
+	(print_entry): entry fits the rectangle horizontaly
+	(print_entries): vertical line displayed in case no arrow is
+	displayed
 
+--------------080009060707010006020007
+Content-Type: text/x-csrc;
+ name="menu.c"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="menu.c"
 
-2004-12-19  Marco Gerards  <metgerards@student.han.nl>
+/*
+ *  GRUB  --  GRand Unified Bootloader
+ *  Copyright (C) 2003,2004  Free Software Foundation, Inc.
+ *
+ *  This program is free software; you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation; either version 2 of the License, or
+ *  (at your option) any later version.
+ *
+ *  This program is distributed in the hope that it will be useful,
+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *  GNU General Public License for more details.
+ *
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program; if not, write to the Free Software
+ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
 
-	* genmk.rb: Handle the `Program' class in the main loop.  Written
-	by Johan Rydberg <jrydberg@night.trouble.net>.
-	(Program): New class.
-	* boot/powerpc/ieee1275/cmain.c: Include <grub/machine/ieee1275.h>
-	instead of "grub/machine/ieee1275.h".  Include <grub/kernel.h>
-	instead of "grub/kernel.h".  Include <grub/machine/init.h>.
-	(help_arch): Function removed.
-	* conf/powerpc-ieee1275.rmk (grubof_HEADERS): Add
-	`powerpc/libgcc.h' and `loader.h'.
-	(pkgdata_PROGRAMS): New variable.
-	(sbin_UTILITIES): Variable removed.
-	(grub_emu_SOURCES): Added kern/powerpc/cache.S.
-	(grubof_SOURCES): Variable re-defined so it only includes the
-	core functionality.
-	(grubof_CFLAGS): Remove `-DGRUBOF'.
-	(pkgdata_MODULES, fshelp_mod_SOURCES, fshelp_mod_CFLAGS,
-	(fat_mod_SOURCES, fat_mod_CFLAGS, ext2_mod_SOURCES)
-	(ext2_mod_CFLAGS, ufs_mod_SOURCES, ufs_mod_CFLAGS)
-	(minix_mod_SOURCES, minix_mod_CFLAGS, hfs_mod_SOURCES)
-	(hfs_mod_CFLAGS, jfs_mod_SOURCES, jfs_mod_CFLAGS)
-	(iso9660_mod_SOURCES, iso9660_mod_CFLAGS, _linux_mod_SOURCES)
-	(_linux_mod_CFLAGS, linux_mod_SOURCES, linux_mod_CFLAGS)
-	(normal_mod_SOURCES, normal_mod_CFLAGS, normal_mod_ASFLAGS)
-	(hello_mod_SOURCES, hello_mod_CFLAGS, boot_mod_SOURCES)
-	(boot_mod_CFLAGS, terminal_mod_SOURCES, terminal_mod_CFLAGS)
-	(ls_mod_SOURCES, ls_mod_CFLAGS, cmp_mod_SOURCES, cmp_mod_CFLAGS)
-	(cat_mod_SOURCES, cat_mod_CFLAGS, font_mod_SOURCES)
-	(font_mod_CFLAGS, amiga_mod_SOURCES, amiga_mod_CFLAGS)
-	(apple_mod_SOURCES, apple_mod_CFLAGS, pc_mod_SOURCES)
-	(pc_mod_CFLAGS): New variables.
-	* disk/powerpc/ieee1275/ofdisk.c: Include <grub/machine/init.h>.
-	(grub_ofdisk_iterate): Add a prototype for `dev_iterate'.
-	* include/grub/dl.h (grub_arch_dl_sync_caches): New prototype.
-	* include/grub/loader.h (grub_os_area_addr, grub_os_area_size):
-	Moved from here...
-	* include/grub/i386/pc/init.h (grub_os_area_addr)
-	(rub_os_area_size): ... to here.
-	* include/grub/powerpc/ieee1275/ieee1275.h
-	(grub_ieee1275_entry_fn): Export symbol.
-	* include/grub/powerpc/ieee1275/init.h: New file.
-	* include/grub/powerpc/libgcc.h: Likewise.
-	* kern/powerpc/cache.S: Likewise.  Written by Hollis Blanchard
-	<hollis@penguinppc.org>.
-	* kern/dl.c (grub_dl_flush_cache): New function.
-	(grub_dl_load_core): Call `grub_dl_flush_cache' to flush the cache
-	for this module.
-	* kern/powerpc/ieee1275/init.c (grub_ofdisk_init)
-	(grub_console_init): Removed prototypes.
-	(grub_machine_init): Don't initialize the modules anymore.
-	* kern/powerpc/ieee1275/openfw.c (grub_map): Make the function
-	static.
+#include <grub/normal.h>
+#include <grub/term.h>
+#include <grub/misc.h>
+#include <grub/loader.h>
+#include <grub/mm.h>
+#include <grub/machine/time.h>
 
+/* FIXME: These below are all runaround.  */
 
+#define DISP_LEFT	0x2190
+#define DISP_UP		0x2191
+#define DISP_RIGHT	0x2192
+#define DISP_DOWN	0x2193
+#define DISP_HLINE	0x2501
+#define DISP_VLINE	0x2503
+#define DISP_UL		0x250F
+#define DISP_UR		0x2513
+#define DISP_LL		0x2517
+#define DISP_LR		0x251B
 
+/* FIXME: These should be dynamically obtained from a terminal.  */
+#define TERM_WIDTH	(80 - 1)
+#define TERM_HEIGHT	25
 
+/* The number of lines of "GRUB version..." at the top.  */
+#define TERM_INFO_HEIGHT	1
 
+/* The number of columns/lines between messages/borders/etc.  */
+#define TERM_MARGIN	1
 
-Index: genmk.rb
-===================================================================
-RCS file: /cvsroot/grub/grub2/genmk.rb,v
-retrieving revision 1.8
-diff -u -p -r1.8 genmk.rb
---- genmk.rb	4 Apr 2004 13:45:59 -0000	1.8
-+++ genmk.rb	19 Dec 2004 21:15:01 -0000
-@@ -205,9 +205,55 @@ MOSTLYCLEANFILES += #{deps_str}
-   end
- end
- 
-+class Program
-+  def initialize(dir, name)
-+    @dir = dir
-+    @name = name
-+  end
-+  attr_reader :dir, :name
-+
-+  def rule(sources)
-+    prefix = @name.to_var
-+    objs = sources.collect do |src|
-+      raise "unknown source file `#{src}'" if /\.[cS]$/ !~ src
-+      prefix + '-' + src.to_obj
-+    end
-+    objs_str = objs.join(' ');
-+    deps = objs.collect {|obj| obj.suffix('d')}
-+    deps_str = deps.join(' ');
-+
-+    "CLEANFILES += #{@name} #{objs_str}
-+MOSTLYCLEANFILES += #{deps_str}
-+
-+#{@name}: #{objs_str}
-+	$(BUILD_CC) -o $@ $^ $(BUILD_LDFLAGS) $(#{prefix}_LDFLAGS)
-+
-+" + objs.collect_with_index do |obj, i|
-+      src = sources[i]
-+      fake_obj = File.basename(src).suffix('o')
-+      dep = deps[i]
-+      dir = File.dirname(src)
-+
-+      "#{obj}: #{src}
-+	$(CC) -I#{dir} -I$(srcdir)/#{dir} $(CPPFLAGS) $(CFLAGS) -DGRUB_UTIL=1 $(#{prefix}_CFLAGS) -c -o $@ $<
-+
-+#{dep}: #{src}
-+	set -e; \
-+	  $(CC) -I#{dir} -I$(srcdir)/#{dir} $(CPPFLAGS) $(CFLAGS) -DGRUB_UTIL=1 $(#{prefix}_CFLAGS) -M $< \
-+	  | sed 's,#{Regexp.quote(fake_obj)}[ :]*,#{obj} $@ : ,g' > $@; \
-+	  [ -s $@ ] || rm -f $@
-+
-+-include #{dep}
-+
-+"
-+    end.join('')
-+  end
-+end
-+
- images = []
- utils = []
- pmodules = []
-+programs = []
- 
- cont = false
- s = nil
-@@ -245,6 +291,11 @@ while l = gets
- 	    Utility.new(prefix, util)
- 	  end
- 
-+	when 'PROGRAMS'
-+	  programs += args.split(/\s+/).collect do |util|
-+	    Program.new(prefix, util)
-+	  end
-+
- 	when 'SOURCES'
- 	  if img = images.detect() {|i| i.name.to_var == prefix}
- 	    print img.rule(args.split(/\s+/))
-@@ -252,6 +303,8 @@ while l = gets
- 	    print pmod.rule(args.split(/\s+/))
- 	  elsif util = utils.detect() {|u| u.name.to_var == prefix}
- 	    print util.rule(args.split(/\s+/))
-+	  elsif program = programs.detect() {|u| u.name.to_var == prefix}
-+	    print program.rule(args.split(/\s+/))
- 	  end
- 	end
-       end
-Index: boot/powerpc/ieee1275/cmain.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/boot/powerpc/ieee1275/cmain.c,v
-retrieving revision 1.4
-diff -u -p -r1.4 cmain.c
---- boot/powerpc/ieee1275/cmain.c	29 Oct 2004 02:45:14 -0000	1.4
-+++ boot/powerpc/ieee1275/cmain.c	19 Dec 2004 21:15:01 -0000
-@@ -21,8 +21,9 @@
- #include <alloca.h>
- #include <stdint.h>
- 
--#include "grub/machine/ieee1275.h"
--#include "grub/kernel.h"
-+#include <grub/machine/ieee1275.h>
-+#include <grub/kernel.h>
-+#include <grub/machine/init.h>
- 
- struct module_info
- {
-@@ -38,15 +39,6 @@ intptr_t (*grub_ieee1275_entry_fn) (void
- grub_uint32_t grub_ieee1275_flags;
- 
- 
--/* Return a help text for this architecture.  */
--const char *
--help_arch (void)
--{
--  /* No special information.  */
--  return "";
--}
--
--
- /* Setup the argument vector and pass control over to the main
-    function.  */
- void
-Index: conf/powerpc-ieee1275.rmk
-===================================================================
-RCS file: /cvsroot/grub/grub2/conf/powerpc-ieee1275.rmk,v
-retrieving revision 1.16
-diff -u -p -r1.16 powerpc-ieee1275.rmk
---- conf/powerpc-ieee1275.rmk	19 Dec 2004 20:35:06 -0000	1.16
-+++ conf/powerpc-ieee1275.rmk	19 Dec 2004 21:15:01 -0000
-@@ -11,7 +11,7 @@ DEFSYMFILES += kernel_syms.lst
- 
- grubof_HEADERS = arg.h boot.h device.h disk.h dl.h elf.h env.h err.h \
- 	file.h fs.h kernel.h misc.h mm.h net.h rescue.h symbol.h \
--	term.h types.h machine/biosdisk.h  \
-+	term.h types.h machine/biosdisk.h powerpc/libgcc.h loader.h \
- 	partition.h pc_partition.h machine/time.h machine/ieee1275.h
- 
- grubof_symlist.c: $(addprefix include/grub/,$(grubof_HEADERS)) gensymlist.sh
-@@ -20,8 +20,10 @@ grubof_symlist.c: $(addprefix include/gr
- kernel_syms.lst: $(addprefix include/grub/,$(grubof_HEADERS)) genkernsyms.sh
- 	sh $(srcdir)/genkernsyms.sh $(filter %h,$^) > $@
- 
-+# Programs
-+pkgdata_PROGRAMS = grubof
-+
- # Utilities.
--sbin_UTILITIES = grubof
- bin_UTILITIES = grub-emu
- noinst_UTILITIES = genmoddep
- 
-@@ -36,23 +38,20 @@ grub_emu_SOURCES = kern/main.c kern/devi
- 	normal/arg.c kern/partition.c	\
- 	util/console.c util/grub-emu.c util/misc.c util/i386/pc/getroot.c \
- 	kern/env.c commands/ls.c		\
--	commands/terminal.c commands/boot.c commands/cmp.c commands/cat.c
-+	commands/terminal.c commands/boot.c commands/cmp.c commands/cat.c \
-+	kern/powerpc/cache.S
- grub_emu_LDFLAGS = -lncurses
- 
- grubof_SOURCES = boot/powerpc/ieee1275/crt0.S boot/powerpc/ieee1275/cmain.c \
- 	boot/powerpc/ieee1275/ieee1275.c kern/main.c kern/device.c \
--	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c fs/fshelp.c \
-+	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c \
- 	kern/misc.c kern/mm.c kern/loader.c kern/rescue.c kern/term.c \
- 	kern/powerpc/ieee1275/init.c term/powerpc/ieee1275/ofconsole.c \
--	kern/powerpc/ieee1275/openfw.c fs/ext2.c fs/ufs.c fs/minix.c fs/hfs.c \
--	fs/jfs.c normal/cmdline.c normal/command.c normal/main.c normal/menu.c \
--	disk/powerpc/ieee1275/ofdisk.c partmap/amiga.c partmap/pc.c \
--	partmap/apple.c kern/partition.c \
--	kern/env.c normal/arg.c loader/powerpc/ieee1275/linux.c \
--	loader/powerpc/ieee1275/linux_normal.c commands/boot.c \
--	normal/powerpc/setjmp.S kern/powerpc/dl.c grubof_symlist.c
-+	kern/powerpc/ieee1275/openfw.c disk/powerpc/ieee1275/ofdisk.c \
-+	kern/partition.c kern/env.c kern/powerpc/dl.c grubof_symlist.c \
-+	kern/powerpc/cache.S
- grubof_HEADERS = grub/powerpc/ieee1275/ieee1275.h
--grubof_CFLAGS = $(COMMON_CFLAGS) -DGRUBOF
-+grubof_CFLAGS = $(COMMON_CFLAGS)
- grubof_ASFLAGS = $(COMMON_ASFLAGS)
- grubof_LDFLAGS = -nostdlib -static-libgcc -lgcc -Wl,-N,-S,-Ttext,0x200000,-Bstatic
- 
-@@ -60,3 +59,92 @@ grubof_LDFLAGS = -nostdlib -static-libgc
- genmoddep_SOURCES = util/genmoddep.c
- 
- # Modules.
-+pkgdata_MODULES = _linux.mod linux.mod fat.mod ufs.mod ext2.mod minix.mod \
-+	hfs.mod jfs.mod normal.mod hello.mod font.mod \
-+	boot.mod cmp.mod cat.mod terminal.mod fshelp.mod amiga.mod apple.mod pc.mod
-+
-+# For fshelp.mod.
-+fshelp_mod_SOURCES = fs/fshelp.c
-+fshelp_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For fat.mod.
-+fat_mod_SOURCES = fs/fat.c
-+fat_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For ext2.mod.
-+ext2_mod_SOURCES = fs/ext2.c
-+ext2_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For ufs.mod.
-+ufs_mod_SOURCES = fs/ufs.c
-+ufs_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For minix.mod.
-+minix_mod_SOURCES = fs/minix.c
-+minix_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For hfs.mod.
-+hfs_mod_SOURCES = fs/hfs.c
-+hfs_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For jfs.mod.
-+jfs_mod_SOURCES = fs/jfs.c
-+jfs_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For iso9660.mod.
-+iso9660_mod_SOURCES = fs/iso9660.c
-+iso9660_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For _linux.mod.
-+_linux_mod_SOURCES = loader/powerpc/ieee1275/linux.c
-+_linux_mod_CFLAGS = $(COMMON_CFLAGS)
-+ 
-+# For linux.mod.
-+linux_mod_SOURCES = loader/powerpc/ieee1275/linux_normal.c
-+linux_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For normal.mod.
-+normal_mod_SOURCES = normal/cmdline.c normal/command.c normal/main.c \
-+	normal/menu.c normal/arg.c normal/powerpc/setjmp.S
-+normal_mod_CFLAGS = $(COMMON_CFLAGS)
-+normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
-+
-+# For hello.mod.
-+hello_mod_SOURCES = hello/hello.c
-+hello_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For boot.mod.
-+boot_mod_SOURCES = commands/boot.c
-+boot_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For terminal.mod.
-+terminal_mod_SOURCES = commands/terminal.c
-+terminal_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For ls.mod.
-+ls_mod_SOURCES = commands/ls.c
-+ls_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For cmp.mod.
-+cmp_mod_SOURCES = commands/cmp.c
-+cmp_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For cat.mod.
-+cat_mod_SOURCES = commands/cat.c
-+cat_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For font.mod.
-+font_mod_SOURCES = font/manager.c
-+font_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For amiga.mod
-+amiga_mod_SOURCES = partmap/amiga.c
-+amiga_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For apple.mod
-+apple_mod_SOURCES = partmap/apple.c
-+apple_mod_CFLAGS = $(COMMON_CFLAGS)
-+
-+# For pc.mod
-+pc_mod_SOURCES = partmap/pc.c
-+pc_mod_CFLAGS = $(COMMON_CFLAGS)
-Index: disk/powerpc/ieee1275/ofdisk.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/disk/powerpc/ieee1275/ofdisk.c,v
-retrieving revision 1.5
-diff -u -p -r1.5 ofdisk.c
---- disk/powerpc/ieee1275/ofdisk.c	15 Oct 2004 20:04:28 -0000	1.5
-+++ disk/powerpc/ieee1275/ofdisk.c	19 Dec 2004 21:15:01 -0000
-@@ -22,10 +22,13 @@
- #include <grub/disk.h>
- #include <grub/mm.h>
- #include <grub/machine/ieee1275.h>
-+#include <grub/machine/init.h>
- 
- static int
- grub_ofdisk_iterate (int (*hook) (const char *name))
- {
-+  auto int dev_iterate (struct grub_ieee1275_devalias *alias);
-+  
-   int dev_iterate (struct grub_ieee1275_devalias *alias)
-     {
-       if (! grub_strcmp (alias->type, "block"))
-Index: include/grub/dl.h
-===================================================================
-RCS file: /cvsroot/grub/grub2/include/grub/dl.h,v
-retrieving revision 1.6
-diff -u -p -r1.6 dl.h
---- include/grub/dl.h	4 Apr 2004 13:46:00 -0000	1.6
-+++ include/grub/dl.h	19 Dec 2004 21:15:02 -0000
-@@ -85,6 +85,7 @@ grub_err_t EXPORT_FUNC(grub_dl_register_
- void *EXPORT_FUNC(grub_dl_resolve_symbol) (const char *name);
- 
- int grub_arch_dl_check_header (void *ehdr, grub_size_t size);
-+void grub_arch_dl_sync_caches (void *address, grub_size_t len);
- grub_err_t grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr);
- 
- #endif /* ! GRUB_DL_H */
-Index: include/grub/loader.h
-===================================================================
-RCS file: /cvsroot/grub/grub2/include/grub/loader.h,v
-retrieving revision 1.6
-diff -u -p -r1.6 loader.h
---- include/grub/loader.h	10 Sep 2004 20:31:55 -0000	1.6
-+++ include/grub/loader.h	19 Dec 2004 21:15:02 -0000
-@@ -26,9 +26,6 @@
- #include <grub/err.h>
- #include <grub/types.h>
- 
--extern grub_addr_t EXPORT_VAR(grub_os_area_addr);
--extern grub_size_t EXPORT_VAR(grub_os_area_size);
--
- int EXPORT_FUNC(grub_loader_is_loaded) (void);
- void EXPORT_FUNC(grub_loader_set) (grub_err_t (*boot) (void),
- 				   grub_err_t (*unload) (void));
-Index: include/grub/i386/pc/init.h
-===================================================================
-RCS file: /cvsroot/grub/grub2/include/grub/i386/pc/init.h,v
-retrieving revision 1.4
-diff -u -p -r1.4 init.h
---- include/grub/i386/pc/init.h	4 Apr 2004 13:46:01 -0000	1.4
-+++ include/grub/i386/pc/init.h	19 Dec 2004 21:15:02 -0000
-@@ -27,6 +27,9 @@
- extern grub_size_t EXPORT_VAR(grub_lower_mem);
- extern grub_size_t EXPORT_VAR(grub_upper_mem);
- 
-+extern grub_addr_t EXPORT_VAR(grub_os_area_addr);
-+extern grub_size_t EXPORT_VAR(grub_os_area_size);
-+
- /* Get the memory size in KB. If EXTENDED is zero, return conventional
-    memory, otherwise return extended memory.  */
- grub_uint16_t grub_get_memsize (int extended);
-Index: include/grub/powerpc/libgcc.h
-===================================================================
-RCS file: include/grub/powerpc/libgcc.h
-diff -N include/grub/powerpc/libgcc.h
---- /dev/null	1 Jan 1970 00:00:00 -0000
-+++ include/grub/powerpc/libgcc.h	19 Dec 2004 21:15:02 -0000
-@@ -0,0 +1,42 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2004  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation; either version 2 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB; if not, write to the Free Software
-+ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-+ */
-+
-+void EXPORT_FUNC (memset) (void);
-+void EXPORT_FUNC (__adddf3) (void);
-+void EXPORT_FUNC (__addsf3) (void);
-+void EXPORT_FUNC (__ashldi3) (void);
-+void EXPORT_FUNC (__bss_start) (void);
-+void EXPORT_FUNC (__extendsfdf2) (void);
-+void EXPORT_FUNC (__fixunsdfsi) (void);
-+void EXPORT_FUNC (__floatsidf) (void);
-+void EXPORT_FUNC (__floatsisf) (void);
-+void EXPORT_FUNC (__lshrdi3) (void);
-+void EXPORT_FUNC (__make_dp) (void);
-+void EXPORT_FUNC (__make_fp) (void);
-+void EXPORT_FUNC (__muldf3) (void);
-+void EXPORT_FUNC (__pack_d) (void);
-+void EXPORT_FUNC (__pack_f) (void);
-+void EXPORT_FUNC (__subdf3) (void);
-+void EXPORT_FUNC (__subsf3) (void);
-+void EXPORT_FUNC (__thenan_df) (void);
-+void EXPORT_FUNC (__thenan_sf) (void);
-+void EXPORT_FUNC (__trampoline_setup) (void);
-+void EXPORT_FUNC (__truncdfsf2) (void);
-+void EXPORT_FUNC (__unpack_d) (void);
-+void EXPORT_FUNC (__unpack_f) (void);
-Index: include/grub/powerpc/ieee1275/ieee1275.h
-===================================================================
-RCS file: /cvsroot/grub/grub2/include/grub/powerpc/ieee1275/ieee1275.h,v
-retrieving revision 1.9
-diff -u -p -r1.9 ieee1275.h
---- include/grub/powerpc/ieee1275/ieee1275.h	29 Oct 2004 02:45:14 -0000	1.9
-+++ include/grub/powerpc/ieee1275/ieee1275.h	19 Dec 2004 21:15:02 -0000
-@@ -39,7 +39,7 @@ struct grub_ieee1275_mem_region 
-   unsigned int size;
- };
- 
--extern intptr_t (*grub_ieee1275_entry_fn) (void *);
-+extern intptr_t(* EXPORT_VAR(grub_ieee1275_entry_fn)) (void *);
- 
- #ifndef IEEE1275_CALL_ENTRY_FN
- #define IEEE1275_CALL_ENTRY_FN(args) (*grub_ieee1275_entry_fn) (args)
-Index: include/grub/powerpc/ieee1275/init.h
-===================================================================
-RCS file: include/grub/powerpc/ieee1275/init.h
-diff -N include/grub/powerpc/ieee1275/init.h
---- /dev/null	1 Jan 1970 00:00:00 -0000
-+++ include/grub/powerpc/ieee1275/init.h	19 Dec 2004 21:15:02 -0000
-@@ -0,0 +1,28 @@
-+/* ieee1275.h - Access the Open Firmware client interface.  */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2004  Free Software Foundation, Inc.
-+ *
-+ *  This program is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation; either version 2 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with this program; if not, write to the Free Software
-+ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-+ */
-+
-+#ifndef GRUB_INIT_MACHINE_HEADER
-+#define GRUB_INIT_MACHINE_HEADER	1
-+
-+void cmain (uint32_t r3, uint32_t r4 __attribute__((unused)), uint32_t r5);
-+void grub_ofdisk_init (void);
-+void grub_console_init (void);
-+
-+#endif /* ! GRUB_INIT_MACHINE_HEADER */
-Index: kern/dl.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/kern/dl.c,v
-retrieving revision 1.7
-diff -u -p -r1.7 dl.c
---- kern/dl.c	4 Apr 2004 13:46:01 -0000	1.7
-+++ kern/dl.c	19 Dec 2004 21:15:02 -0000
-@@ -479,6 +479,20 @@ grub_dl_unref (grub_dl_t mod)
-   return --mod->ref_count;
- }
- 
-+static void
-+grub_dl_flush_cache (grub_dl_t mod)
-+{
-+  grub_dl_segment_t seg;
-+  grub_dl_segment_t segn;
-+  
-+  for (seg = mod->segment; seg; seg = segn)
-+    {
-+      segn = seg->next;
-+      grub_free (seg->addr);
-+      grub_arch_dl_sync_caches (seg->addr, seg->size);
-+    }
-+}
-+
- /* Load a module from core memory.  */
- grub_dl_t
- grub_dl_load_core (void *addr, grub_size_t size)
-@@ -515,6 +529,8 @@ grub_dl_load_core (void *addr, grub_size
-       return 0;
-     }
- 
-+  grub_dl_flush_cache (mod);
-+  
-   grub_dl_call_init (mod);
-   
-   if (grub_dl_add (mod))
-Index: kern/powerpc/cache.S
-===================================================================
-RCS file: kern/powerpc/cache.S
-diff -N kern/powerpc/cache.S
---- /dev/null	1 Jan 1970 00:00:00 -0000
-+++ kern/powerpc/cache.S	19 Dec 2004 21:15:02 -0000
-@@ -0,0 +1,45 @@
-+/* cache.S - Flush the processor cache for a specific region.  */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2004  Free Software Foundation, Inc.
-+ *
-+ *  This program is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation; either version 2 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with this program; if not, write to the Free Software
-+ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-+ */
-+
-+#define CACHE_LINE_BYTES 32
-+
-+	         .text
-+
-+	         .align 2
-+	         .globl grub_arch_dl_sync_caches
-+grub_arch_dl_sync_caches:
-+	/* Force the dcache lines to memory.  */
-+	li 5, 0
-+1:	dcbst 5, 3
-+	addi 5, 5, CACHE_LINE_BYTES
-+	cmpw 5, 4
-+	blt 1b
-+	sync            /* Force all dcbsts to complete.  */
-+
-+	/* Invalidate the icache lines.  */
-+	li 5, 0
-+1:	icbi 5, 3
-+	addi 5, 5, CACHE_LINE_BYTES
-+	cmpw 5, 4
-+	blt 1b
-+	sync            /* Force all icbis to complete.  */
-+	isync           /* Discard partially executed instructions that were
-+		           loaded from the invalid icache.  */
-+	blr
-Index: kern/powerpc/ieee1275/init.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/kern/powerpc/ieee1275/init.c,v
-retrieving revision 1.10
-diff -u -p -r1.10 init.c
---- kern/powerpc/ieee1275/init.c	19 Dec 2004 20:35:06 -0000	1.10
-+++ kern/powerpc/ieee1275/init.c	19 Dec 2004 21:15:02 -0000
-@@ -29,10 +29,8 @@
- #include <grub/setjmp.h>
- #include <grub/env.h>
- #include <grub/misc.h>
--
--void grub_ofdisk_init (void);
--void grub_console_init (void);
--
-+#include <grub/machine/init.h>
-+#include <grub/machine/time.h>
- 
- /* XXX: Modules are not yet supported.  */
- grub_addr_t grub_end_addr = -1;
-@@ -73,14 +71,6 @@ grub_machine_init (void)
-   /* XXX: Loadable modules are not supported.  */
-   grub_env_set ("prefix", "");
- 
--  grub_ext2_init ();
--  grub_normal_init ();
--  grub_boot_init ();
--  grub_linux_init ();
--  grub_linux_normal_init ();
--  grub_pc_partition_map_init ();
--  grub_amiga_partition_map_init ();
--  grub_apple_partition_map_init ();
-   grub_ofdisk_init ();
- }
- 
-Index: kern/powerpc/ieee1275/openfw.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/kern/powerpc/ieee1275/openfw.c,v
-retrieving revision 1.5
-diff -u -p -r1.5 openfw.c
---- kern/powerpc/ieee1275/openfw.c	16 Nov 2004 21:59:11 -0000	1.5
-+++ kern/powerpc/ieee1275/openfw.c	19 Dec 2004 21:15:03 -0000
-@@ -144,7 +144,7 @@ grub_devalias_iterate (int (*hook) (stru
- }
- 
- /* Call the "map" method of /chosen/mmu.  */
--int
-+static int
- grub_map (grub_addr_t phys, grub_addr_t virt, grub_uint32_t size,
- 		   grub_uint8_t mode)
- {
+/* The number of columns of scroll information.  */
+#define TERM_SCROLL_WIDTH	1
 
+/* The Y position of the top border.  */
+#define TERM_TOP_BORDER_Y	(TERM_MARGIN + TERM_INFO_HEIGHT + TERM_MARGIN)
+
+/* The X position of the left border.  */
+#define TERM_LEFT_BORDER_X	TERM_MARGIN
+
+/* The width of the border.  */
+#define TERM_BORDER_WIDTH	(TERM_WIDTH \
+                                 - TERM_MARGIN * 3 \
+				 - TERM_SCROLL_WIDTH)
+
+/* The number of lines of messages at the bottom.  */
+#define TERM_MESSAGE_HEIGHT	8
+
+/* The height of the border.  */
+#define TERM_BORDER_HEIGHT	(TERM_HEIGHT \
+                                 - TERM_TOP_BORDER_Y \
+                                 - TERM_MESSAGE_HEIGHT)
+
+/* The number of entries shown at a time.  */
+#define TERM_NUM_ENTRIES	(TERM_BORDER_HEIGHT - 2)
+
+/* The Y position of the first entry.  */
+#define TERM_FIRST_ENTRY_Y	(TERM_TOP_BORDER_Y + 1)
+
+/* The max column number of an entry. The last "-1" is for a
+   continuation marker.  */
+#define TERM_ENTRY_WIDTH	(TERM_BORDER_WIDTH - 2 - TERM_MARGIN * 2 - 1)
+
+/* The standard X position of the cursor.  */
+#define TERM_CURSOR_X		(TERM_LEFT_BORDER_X \
+                                 + TERM_BORDER_WIDTH \
+                                 - TERM_MARGIN \
+                                 - 1)
+
+static void
+draw_border (void)
+{
+  unsigned i;
+  
+  grub_setcolorstate (GRUB_TERM_COLOR_NORMAL);
+  
+  grub_gotoxy (TERM_MARGIN, TERM_TOP_BORDER_Y);
+  grub_putcode (DISP_UL);
+  for (i = 0; i < TERM_BORDER_WIDTH; i++)
+    grub_putcode (DISP_HLINE);
+  grub_putcode (DISP_UR);
+
+  for(i=0;i<(unsigned) TERM_NUM_ENTRIES;i++)
+    {
+      grub_gotoxy (TERM_MARGIN, TERM_TOP_BORDER_Y + i + 1);
+      grub_putcode (DISP_VLINE);
+      grub_gotoxy (TERM_MARGIN + TERM_BORDER_WIDTH + 1, TERM_TOP_BORDER_Y + i + 1);
+      grub_putcode (DISP_VLINE);
+
+    }
+
+  grub_gotoxy (TERM_MARGIN, TERM_TOP_BORDER_Y + TERM_NUM_ENTRIES + 1);
+  grub_putcode (DISP_LL);
+  for (i = 0; i < TERM_BORDER_WIDTH; i++)
+    grub_putcode (DISP_HLINE);
+  grub_putcode (DISP_LR);
+
+  grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
+
+  grub_gotoxy (TERM_MARGIN, TERM_TOP_BORDER_Y + TERM_NUM_ENTRIES + TERM_MARGIN +1 );
+}
+
+static void
+print_message (int nested, int edit)
+{
+  if (edit)
+    {
+      grub_printf ("\n\
+      Minimum Emacs-like screen editing is supported. TAB lists\n\
+      available completions. Press C-x (\'x\' with Ctrl) to boot,\n\
+      C-c (\'c\' with Ctrl) for a command-line or ESC to return menu.");
+    }
+  else
+    {
+      grub_printf ("\n\
+      Use the %C and %C keys to select which entry is highlighted.\n",
+		   (grub_uint32_t) DISP_UP, (grub_uint32_t) DISP_DOWN);
+      grub_printf ("\
+      Press enter to boot the selected OS, \'e\' to edit the\n\
+      commands before booting or \'c\' for a command-line.");
+      if (nested)
+	grub_printf ("\n\
+      ESC to return previous menu.");
+    }
+  
+}
+
+static grub_menu_entry_t
+get_entry (grub_menu_t menu, int no)
+{
+  grub_menu_entry_t e;
+
+  for (e = menu->entry_list; e && no > 0; e = e->next, no--)
+    ;
+
+  return e;
+}
+
+static void
+print_entry (int y, int highlight, grub_menu_entry_t entry)
+{
+  int x;
+  const char *title;
+
+  title = entry ? entry->title : "";
+  
+  grub_setcolorstate (highlight
+		      ? GRUB_TERM_COLOR_HIGHLIGHT
+		      : GRUB_TERM_COLOR_NORMAL);
+
+  grub_gotoxy (TERM_LEFT_BORDER_X + TERM_MARGIN, y);
+  grub_putchar (' ');
+  for (x = TERM_LEFT_BORDER_X + TERM_MARGIN + 1;
+       x < TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH + 1;
+       x++)
+    {
+      if (*title && x <= TERM_LEFT_BORDER_X + TERM_ENTRY_WIDTH + 1)
+	{
+	  if (x == TERM_LEFT_BORDER_X + TERM_ENTRY_WIDTH + 1)
+	    grub_putcode (DISP_RIGHT);
+	  else
+	    grub_putchar (*title++);
+	}
+      else
+	grub_putchar (' ');
+    }
+  grub_gotoxy (TERM_CURSOR_X, y);
+
+  grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
+}
+
+static void
+print_entries (grub_menu_t menu, int first, int offset)
+{
+  grub_menu_entry_t e;
+  int i;
+  
+  grub_gotoxy (TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH + TERM_MARGIN,
+	       TERM_FIRST_ENTRY_Y);
+
+  if (first)
+    grub_putcode (DISP_UP);
+  else
+    grub_putcode (DISP_VLINE);
+
+  e = get_entry (menu, first);
+
+  for (i = 0; i < TERM_NUM_ENTRIES; i++)
+    {
+      print_entry (TERM_FIRST_ENTRY_Y + i, offset == i, e);
+      if (e)
+	e = e->next;
+    }
+
+  grub_gotoxy (TERM_LEFT_BORDER_X + TERM_BORDER_WIDTH + TERM_MARGIN,
+	       TERM_TOP_BORDER_Y + TERM_NUM_ENTRIES);
+
+  if (e)
+    grub_putcode (DISP_DOWN);
+  else
+    grub_putcode (DISP_VLINE);
+
+  grub_gotoxy (TERM_CURSOR_X, TERM_FIRST_ENTRY_Y + offset);
+}
+
+static void
+init_page (int nested, int edit)
+{
+  grub_normal_init_page ();
+  draw_border ();
+  print_message (nested, edit);
+}
+
+/* Edit a menu entry with an Emacs-like interface.  */
+static void
+edit_menu_entry (grub_menu_entry_t entry)
+{
+  /* Not yet implemented.  */
+}
+
+static int
+run_menu (grub_menu_t menu, int nested)
+{
+  int first, offset;
+  unsigned long saved_time;
+  
+  first = 0;
+  offset = menu->default_entry;
+  if (offset > TERM_NUM_ENTRIES - 1)
+    {
+      first = offset - (TERM_NUM_ENTRIES - 1);
+      offset = TERM_NUM_ENTRIES - 1;
+    }
+
+  /* Initialize the time.  */
+  saved_time = grub_get_rtc ();
+
+ refresh:
+  grub_setcursor (0);
+  init_page (nested, 0);
+  print_entries (menu, first, offset);
+  grub_refresh ();
+
+  while (1)
+    {
+      int c;
+
+      if (menu->timeout > 0)
+	{
+	  unsigned long current_time;
+
+	  current_time = grub_get_rtc ();
+	  if (current_time - saved_time >= GRUB_TICKS_PER_SECOND)
+	    {
+	      menu->timeout--;
+	      saved_time = current_time;
+	    }
+	  
+	  grub_gotoxy (0, TERM_HEIGHT - 3);
+	  /* NOTE: Do not remove the trailing space characters.
+	     They are required to clear the line.  */
+	  grub_printf ("\
+   The highlighted entry will be booted automatically in %d seconds.    ",
+		       menu->timeout);
+	  grub_gotoxy (TERM_CURSOR_X, TERM_FIRST_ENTRY_Y + offset);
+	  grub_refresh ();
+	}
+
+      if (menu->timeout == 0)
+	return menu->default_entry;
+      
+      if (grub_checkkey () >= 0 || menu->timeout < 0)
+	{
+	  c = GRUB_TERM_ASCII_CHAR (grub_getkey ());
+	  
+	  if (menu->timeout >= 0)
+	    {
+	      grub_gotoxy (0, TERM_HEIGHT - 3);
+              grub_printf ("\
+                                                                        ");
+              menu->timeout = -1;
+              menu->fallback_entry = -1;
+	      grub_gotoxy (TERM_CURSOR_X, TERM_FIRST_ENTRY_Y + offset);
+	    }
+	  
+	  switch (c)
+	    {
+	    case 16:
+	    case '^':
+	      if (offset > 0)
+		{
+		  print_entry (TERM_FIRST_ENTRY_Y + offset, 0,
+			       get_entry (menu, first + offset));
+		  offset--;
+		  print_entry (TERM_FIRST_ENTRY_Y + offset, 1,
+			       get_entry (menu, first + offset));
+		}
+	      else if (first > 0)
+		{
+		  first--;
+		  print_entries (menu, first, offset);
+		}
+	      break;
+	      
+	    case 14:
+	    case 'v':
+	      if (menu->size > first + offset + 1)
+		{
+		  if (offset < TERM_NUM_ENTRIES - 1)
+		    {
+		      print_entry (TERM_FIRST_ENTRY_Y + offset, 0,
+				   get_entry (menu, first + offset));
+		      offset++;
+		      print_entry (TERM_FIRST_ENTRY_Y + offset, 1,
+				   get_entry (menu, first + offset));
+		    }
+		  else
+		    {
+		      first++;
+		      print_entries (menu, first, offset);
+		    }
+		}
+	      break;
+	      
+	    case '\n':
+	    case '\r':
+	    case 6:
+	      grub_setcursor (1);
+	      return first + offset;
+	      
+	    case '\e':
+	      if (nested)
+		{
+		  grub_setcursor (1);
+		  return -1;
+		}
+	      break;
+	      
+	    case 'c':
+	      grub_setcursor (1);
+	      grub_cmdline_run (1);
+	      goto refresh;
+
+	    case 'e':
+	      edit_menu_entry (get_entry (menu, first + offset));
+	      goto refresh;
+	      
+	    default:
+	      break;
+	    }
+	  
+	  grub_refresh ();
+	}
+    }
+
+  /* Never reach here.  */
+  return -1;
+}
+
+/* Run a menu entry.  */
+static void
+run_menu_entry (grub_menu_entry_t entry)
+{
+  grub_command_list_t cl;
+
+  for (cl = entry->command_list; cl != 0; cl = cl->next)
+    {
+      grub_command_t c;
+
+      if (cl->command[0] == '\0')
+	/* Ignore an empty command line.  */
+	continue;
+      
+      c = grub_command_find (cl->command);
+      if (! c)
+	break;
+      
+      if (! (c->flags & GRUB_COMMAND_FLAG_CMDLINE))
+	{
+	  grub_error (GRUB_ERR_INVALID_COMMAND,
+		      "invalid command `%s'",
+		      cl->command);
+	  break;
+	}
+      
+      if (! (c->flags & GRUB_COMMAND_FLAG_NO_ECHO))
+	grub_printf ("%s\n", cl->command);
+      
+      if (grub_command_execute (cl->command) != 0)
+	break;
+    }
+  
+  if (grub_errno == GRUB_ERR_NONE && grub_loader_is_loaded ())
+    /* Implicit execution of boot, only if something is loaded.  */
+    grub_command_execute ("boot");
+}
+
+void
+grub_menu_run (grub_menu_t menu, int nested)
+{
+  while (1)
+    {
+      int boot_entry;
+      grub_menu_entry_t e;
+      
+      boot_entry = run_menu (menu, nested);
+      if (boot_entry < 0)
+	break;
+
+      grub_cls ();
+      grub_setcursor (1);
+
+      e = get_entry (menu, boot_entry);
+      grub_printf ("  Booting \'%s\'\n\n", e->title);
+  
+      run_menu_entry (e);
+
+      /* Deal with a fallback entry.  */
+      /* FIXME: Multiple fallback entries like GRUB Legacy.  */
+      if (menu->fallback_entry >= 0)
+	{
+	  grub_print_error ();
+	  grub_errno = GRUB_ERR_NONE;
+	  
+	  e = get_entry (menu, menu->fallback_entry);
+	  menu->fallback_entry = -1;
+	  grub_printf ("\n  Falling back to \'%s\'\n\n", e->title);
+	  run_menu_entry (e);
+	}
+
+      if (grub_errno != GRUB_ERR_NONE)
+	{
+	  grub_print_error ();
+	  grub_errno = GRUB_ERR_NONE;
+
+	  /* Wait until the user pushes any key so that the user
+	     can see what happened.  */
+	  grub_printf ("\nPress any key to continue...");
+	  (void) grub_getkey ();
+	}
+    }
+}
+
+--------------080009060707010006020007--
+
+--------------enigA0BDA5F318E1A8DD80414A1F
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.2.5 (GNU/Linux)
+Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
+
+iD8DBQFBxfZhFEQoKRQyjtURAhoKAKCsi12L2ypajBT1CyEWC8XBkmgufwCgmda5
+lzJm2Mi3xQusyxkXkEsnk4M=
+=dEEk
+-----END PGP SIGNATURE-----
+
+--------------enigA0BDA5F318E1A8DD80414A1F--
 
 
