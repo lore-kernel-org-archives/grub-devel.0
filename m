@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CKDaz-0006Dk-Ht
-	for mharc-grub-devel@gnu.org; Wed, 20 Oct 2004 06:21:30 -0400
+	id 1CKFFu-0002L3-UI
+	for mharc-grub-devel@gnu.org; Wed, 20 Oct 2004 08:07:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CKDav-00069S-0m
-	for grub-devel@gnu.org; Wed, 20 Oct 2004 06:21:25 -0400
+	id 1CKFFt-0002JU-5F
+	for grub-devel@gnu.org; Wed, 20 Oct 2004 08:07:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CKDas-00066y-HD
-	for grub-devel@gnu.org; Wed, 20 Oct 2004 06:21:23 -0400
+	id 1CKFFs-0002Ih-4S
+	for grub-devel@gnu.org; Wed, 20 Oct 2004 08:07:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CKDaq-00066S-Fd
-	for grub-devel@gnu.org; Wed, 20 Oct 2004 06:21:21 -0400
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CKDTP-0000vL-4U
-	for grub-devel@gnu.org; Wed, 20 Oct 2004 06:13:39 -0400
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id CB57179A5; Wed, 20 Oct 2004 12:13:37 +0200 (CEST)
-Date: Wed, 20 Oct 2004 12:13:37 +0200
-From: Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CKFFA-0001x6-8t
+	for grub-devel@gnu.org; Wed, 20 Oct 2004 08:07:04 -0400
+Received: from [193.45.208.6] (helo=griffin.skarpodata.com)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.34) id 1CKF7h-0007J9-HZ
+	for grub-devel@gnu.org; Wed, 20 Oct 2004 07:59:22 -0400
+Received: from localhost.localdomain (183.201.216.81.s-s.siw.siwnet.net
+	[81.216.201.183])
+	by griffin.skarpodata.com (8.12.10/8.12.10) with ESMTP id
+	i9KDS9GE024725; Wed, 20 Oct 2004 15:28:09 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20041020101337.GA12033@artax.karlin.mff.cuni.cz>
-Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <BA753978-223D-11D9-AB55-000A95A0560C@penguinppc.org>
-	<87zn2hrcj3.fsf@marco.marco-g.com>
-	<20041020073346.GB4375@artax.karlin.mff.cuni.cz>
-	<87r7ntraai.fsf@marco.marco-g.com>
-Mime-Version: 1.0
+References: <20041015223500.GA8099@miracle>
+	<A6BCF5FC-2237-11D9-AB55-000A95A0560C@penguinppc.org>
+	<874qkpsr5x.fsf@marco.marco-g.com>
+From: Johan Rydberg <jrydberg@night.trouble.net>
+Date: Wed, 20 Oct 2004 14:02:04 +0200
+In-Reply-To: <874qkpsr5x.fsf@marco.marco-g.com> (Marco Gerards's message of
+	"Wed, 20 Oct 2004 08:57:30 +0000")
+Message-ID: <87brexa98j.fsf@night.trouble.net>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87r7ntraai.fsf@marco.marco-g.com>
-User-Agent: Mutt/1.5.6i
-Subject: Re: device syntax
+Cc: 
+Subject: Re: [ppc patch] remove BAT mappings
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,33 +44,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Oct 2004 10:21:26 -0000
+X-List-Received-Date: Wed, 20 Oct 2004 12:07:50 -0000
 
-> Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz> writes:
-> 
-> > Does any 'device' in any port contain '(' or ')'? If so, I propose
-> > escaping or translating to other characters.
-> 
-> On some architecture, who knows?
-> 
-> > The problem with comma can be solved by escaping also, or by searching
-> > for last comma, followed only by digits (provided that we specify
-> > partitions only by numbers).
-> 
-> No, we don't.  AFAIK for BSD slices the following in possible:
-> (hd0,4,a)
-> 
+Marco Gerards <metgerards@student.han.nl> writes:
 
-Then I propose escaping. I think that if we pass device name to
-firmware/bios and if we get device name from there, we must deal with
-chars '(',')' and ','. So I propose to escape these, such that grub may
-ignore them in device name. We gain then consistency, instead of
-arch-specific syntax.
+> Hollis Blanchard <hollis@penguinppc.org> writes:
+>
+>> Any comments on this patch?
+>
+> I hope Johan can tell us more about this, he wrote this code.
 
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.80193106785
+No, I do not have any comments.  I just added the mappings to have a
+known state when entering my OS (where the code originally came from.)
+
+If removing them enables us to boot Linux?  Good.  Make them go away.
+
+~j
 
 
 
