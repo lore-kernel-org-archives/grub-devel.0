@@ -1,36 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Cs0MZ-0006AK-0D
-	for mharc-grub-devel@gnu.org; Fri, 21 Jan 2005 10:06:15 -0500
+	id 1Cs1RU-0002f0-MA
+	for mharc-grub-devel@gnu.org; Fri, 21 Jan 2005 11:15:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Cs0MP-00067i-7F
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 10:06:05 -0500
+	id 1Cs1RL-0002cX-7R
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 11:15:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Cs0MK-00065P-Gl
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 10:06:00 -0500
+	id 1Cs1RD-0002YX-FP
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 11:15:09 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Cs0MK-00064U-Ef
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 10:06:00 -0500
-Received: from [217.12.11.33] (helo=smtp002.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1Cs07H-0001c9-0o
-	for grub-devel@gnu.org; Fri, 21 Jan 2005 09:50:27 -0500
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.37.168 with
-	plain)
-	by smtp002.mail.ukl.yahoo.com with SMTP; 21 Jan 2005 14:50:26 -0000
-Message-ID: <41F116B4.30402@yahoo.fr>
-Date: Fri, 21 Jan 2005 15:50:28 +0100
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0 (X11/20050116)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Cs1RC-0002Xl-CS
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 11:15:06 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cs1Cq-0007ey-PF
+	for grub-devel@gnu.org; Fri, 21 Jan 2005 11:00:16 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 40AADF8DE7E5
+	for <grub-devel@gnu.org>; Fri, 21 Jan 2005 17:00:16 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	21 Jan 05 16:00:16 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87mzv3vdvt.fsf@marco.marco-g.com>	<200501211432.54494.okuji@enbug.org>
-	<87is5qg9jc.fsf@marco.marco-g.com>
-In-Reply-To: <87is5qg9jc.fsf@marco.marco-g.com>
-X-Enigmail-Version: 0.90.0.0
-X-Enigmail-Supports: pgp-inline, pgp-mime
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Date: Fri, 21 Jan 2005 17:00:37 +0100
+User-Agent: KMail/1.7.1
+References: <1D080FCA-64FE-11D9-B21C-000A95A0560C@penguinppc.org>
+	<87y8enezue.fsf@marco.marco-g.com>
+	<23A561F0-6BBA-11D9-B02D-000A95A0560C@penguinppc.org>
+In-Reply-To: <23A561F0-6BBA-11D9-B02D-000A95A0560C@penguinppc.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-Subject: Re: Loopback device
+Content-Disposition: inline
+Message-Id: <200501211700.37394.okuji@enbug.org>
+Subject: Re: device syntax again
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,35 +46,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Jan 2005 15:06:06 -0000
+X-List-Received-Date: Fri, 21 Jan 2005 16:15:17 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+On Friday 21 January 2005 15:38, Hollis Blanchard wrote:
+> Yes, we're impacting users because doing the right thing would be
+> difficult.
 
-Marco Gerards wrote:
-| I could add an argument for that.  Such thing is not hard.  But I
-| don't have a harddisk image around to test this.
-|
-| Can someone suggest a good image (bochs or so) that has multiple
-| partitions and filesystems so I can test this?  I prefer ext2.
+I disagree strongly. How do you define what is the right thing? For me, 
+the right thing is consistency in GRUB. I think you stick to your 
+firmware too much.
 
-That could be easily be generated :
-$ dd if=/dev/zero of=your_image bs=512 count=...
-$ /sbin/parted your_image
-mklabel ("help mklabel" to see the available types of partition table
-available)
-mkpartfs
+You must consider the balance. How much does it impact users in reality? 
+If you cannot do something because of this, I would agree with you. 
+But, in this case, you just need one more step and it must be rarely 
+required.
 
-I used that a lot to test grub support for SPT & SUN partition tables.
+> I agree that a non-trivial amount of code would need to change, but
+> there is perhaps a simpler alternative: choosing a separator
+> character for each architecture that is guaranteed by spec to be ok.
+> For example: #define GRUB_DEVICE_SEPARATOR ',' // x86
+> 	#define GRUB_DEVICE_SEPARATOR '|' // Open Firmware
 
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.2.5 (GNU/Linux)
-Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
+Don't do it, please.
 
-iD8DBQFB8Ra0FEQoKRQyjtURAqK1AJ9bMNXbRZGSsKuCUbUwqudtY6TDWgCgtlcg
-4tKcWdW+dFcy85Rd9vtu9jM=
-=o8fC
------END PGP SIGNATURE-----
+Hollis, I feel that your way of thinking is "GRUB should be a convenient 
+way to wrap Open Firmware". However, I have heard that many people want 
+to see GRUB in other architectures and their way of thinking is "I want 
+the same features and the same interface on my architecture". 
+Basically, they are interested in the user-visible part of GRUB. If 
+GRUB provides a different interface for each architecture, what would 
+they feel? I'm sure that they would be surprised and complain.
+
+Okuji
 
 
