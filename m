@@ -1,36 +1,42 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.34)
-	id 1BTYNk-0004Vv-Gb
-	for mharc-grub-devel@gnu.org; Thu, 27 May 2004 23:50:08 -0400
+	id 1BTipk-0007q0-Mi
+	for mharc-grub-devel@gnu.org; Fri, 28 May 2004 10:59:44 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.34)
-	id 1BTXdn-0003YQ-Bj
-	for grub-devel@gnu.org; Thu, 27 May 2004 23:02:39 -0400
+	id 1BTipi-0007pY-ET
+	for grub-devel@gnu.org; Fri, 28 May 2004 10:59:42 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.34)
-	id 1BTWQa-00063J-HI
-	for grub-devel@gnu.org; Thu, 27 May 2004 21:45:27 -0400
-Received: from [212.250.162.6] (helo=dircache01-winn.maildmz.private.ntl.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BTVtN-0007os-MD
-	for grub-devel@gnu.org; Thu, 27 May 2004 21:10:47 -0400
-Received: from bfg.reinhouse.freeserve.co.uk ([217.137.173.8])
-	by dircache01-winn.maildmz.private.ntl.com with SMTP id
-	<20040528011033.PJN9657.dircache01-winn.maildmz.private.ntl.com@bfg.reinhouse.freeserve.co.uk>
-	for <grub-devel@gnu.org>; Fri, 28 May 2004 02:10:33 +0100
-Received: from tim by bfg.reinhouse.freeserve.co.uk with local (Exim 4.32)
-	id 1BTUQH-0002tz-9n
-	for grub-devel@gnu.org; Fri, 28 May 2004 00:36:29 +0100
-From: Timothy Baldwin <T.E.Baldwin99@members.leeds.ac.uk>
+	id 1BTipC-0007mz-3O
+	for grub-devel@gnu.org; Fri, 28 May 2004 10:59:41 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BTiit-00079n-5A
+	for grub-devel@gnu.org; Fri, 28 May 2004 10:52:39 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id CC7EE879C
+	for <grub-devel@gnu.org>; Fri, 28 May 2004 16:46:24 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 30972-08 for <grub-devel@gnu.org>;
+	Fri, 28 May 2004 16:46:22 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id B8EAE82BE
+	for <grub-devel@gnu.org>; Fri, 28 May 2004 16:46:21 +0200 (CEST)
+Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id B40B6C045
+	for <grub-devel@gnu.org>; Fri, 28 May 2004 15:46:20 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 27 May 2004 23:22:28 +0100
-User-Agent: KMail/1.6.2
 References: <200405221621.51788.T.E.Baldwin99@members.leeds.ac.uk>
 	<200405231903.10997.okuji@enbug.org>
-In-Reply-To: <200405231903.10997.okuji@enbug.org>
+	<200405272322.41029.T.E.Baldwin99@members.leeds.ac.uk>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 28 May 2004 16:48:56 +0200
+In-Reply-To: <200405272322.41029.T.E.Baldwin99@members.leeds.ac.uk> (Timothy
+	Baldwin's message of "Thu, 27 May 2004 23:22:28 +0100")
+Message-ID: <87r7t438vb.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature";
-	micalg=pgp-sha1; boundary="Boundary-03=_xomtAe4Jh2rF2BH";
-	charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200405272322.41029.T.E.Baldwin99@members.leeds.ac.uk>
-Sender: Timothy Baldwin <tim@reinhouse.freeserve.co.uk>
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: RISC OS/ARM port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -44,183 +50,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 May 2004 03:50:06 -0000
+X-List-Received-Date: Fri, 28 May 2004 14:59:43 -0000
 
+Timothy Baldwin <T.E.Baldwin99@members.leeds.ac.uk> writes:
 
---Boundary-03=_xomtAe4Jh2rF2BH
-Content-Type: multipart/mixed;
-  boundary="Boundary-01=_komtAy6JSk3X8V6"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
---Boundary-01=_komtAy6JSk3X8V6
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-
-On Sunday 23 May 2004 18:03, Yoshinori K. Okuji wrote:
-> On Saturday 22 May 2004 17:21, Timothy Baldwin wrote:
-
-> > Currently in the design of GRUB 2 there is an incorrect asumption
-> > that filing systems are either based on disks or networks. I propose
-> > to rectify this whilst keeping code size down by:
-> >
-> > Creating a struct grub_fs_device_driver, which contains a pointer to
-> > either struct grub_disk_dev or struct grub_net_dev, and maintain a
-> > single linked list of disk drivers, net drivers, and standalone
-> > filing systems.
-> >
-> > Convert struct grub_device from pointers to a unoin to simplify the
-> > code by removing memory allocations.
+> I intend to add to the RISC OS port I am working on support for the native 
+> RISC OS filing system API, with paths such as:
 >
-> Could you elaborate on your idea more? What is "standalone filing
-> systems"? How do they work?
+> (native)ADFS::0/$/boot/grub/normal.mod
+> (native_untranslated)ADFS::0.$.boot.grub.normal/mod
+> (native)<foobar$Dir>/boot/grub/normal.mod
+> (native_untranslated)<foobar$Dir>.boot.grub.normal/mod
 
-By "standalone filing systems" I was refering to filing systems which do no=
-t=20
-use the Grub disk or network interfaces, the example which concerns me at=20
-present is an interface to the filing system API of a (ROM-resident) host=20
-operating system.=20
+Personally I do not like this too much.  That means GRUB works
+different on every architecture.  For the PPC port I worked hard on
+keeping sane device name.
 
-Currently Grub supports it own filing systems on disks supported by externa=
-l=20
-drivers, with paths such as:
-(fd0)/boot/grub/normal.mod
-(ADFS::0)/normal.mod
+On the apple there are aliases that can be used to lookup the
+open firmware device.  Some of these aliases are: hd, cd, zip, ata0
+(IIRC).  I like that much more than the device paths for open firmware
+that are used by yaboot:
+/pci@80000000/mac-io@10/ata0@20000/disk@0,0
 
-The structure is there to support network filing system, again with paths=20
-identifying network devices, with filing systems determined by the network=
-=20
-device. It may make more sense to have the filing system in the path.
+You can not expect a user to type that all the time, it sucks! :)
 
-I intend to add to the RISC OS port I am working on support for the native=
-=20
-RISC OS filing system API, with paths such as:
+Of course it should be possible to use the full device path on the
+PPC.
 
-(native)ADFS::0/$/boot/grub/normal.mod
-(native_untranslated)ADFS::0.$.boot.grub.normal/mod
-(native)<foobar$Dir>/boot/grub/normal.mod
-(native_untranslated)<foobar$Dir>.boot.grub.normal/mod
+How about RISC OS?  Can't you just do the same?  Is it, for example,
+possible to enumerate the devices?  If it is not, can you please keep
+the syntax like: ($DEVICE)/$PATH?
 
-I propose that instead of having seperate lists of network device drivers a=
-nd=20
-disk drivers, we would have a unified list.=20
+I assume that ADFS is the filesystem of RISC OS.  Can't you access the
+raw disk and write a filesystem for GRUB to access the filesystem?  I
+like that better because BIOSes are often limited or buggy and it
+becomes easier to use older BIOSes without this fancy support, etc.
 
-The name and next members are removed from struct grub_disk_dev and struct=
-=20
-grub_net_dev. A linked list is keep of a new sructure:
+Perhaps I am just misunderstanding the issue, I have never used RISC
+OS, I don't even know what it is.  But what I want to say is that we
+should keep things consistent.
 
-struct grub_dev_driver
-{
-  const char *name;
+> The member "fs" is moved from "struct grub_net" to "struct grub_device", to 
+> allow for filing systems which don't use grub's disk or network support.
 
-  /* Open the device named NAME, and set up DEV.  */
-  grub_err_t (*open) (const char *name, struct grub_dev *dev);
+Why is this required?  Normally you can just write a filesystem to
+access the disk.  But this is just what I said above.
 
-  struct grub_dev_driver *next;
-  union
-  {
-    struct grub_disk_dev disk;
-    struct grub_net_dev net;
-    void *data;
-  };
-};
+> My RISC OS port now has support for discs, modules and both rescue mode and 
+> normal mode command prompts work, except some console problems.
 
-Disk drivers would have a modified grub_disk_open as their open function. T=
-he=20
-list list walking code in grub_disk_open would be moved to grub_device_open=
-,=20
-and the register/dergister functions moved from disk.c to device.c.
+This is really nice!
 
-struct grub_device
-{
-  /* The binding filesystem.  */
-  struct grub_fs *fs;
+What are the console problems?  Doesn't the console support something
+similar like ANSI or VT100 or such?
 
-  struct grub_disk *disk;
-  struct grub_net *net;
-};
+> To deal with variable console sizes I propose creating a new member in "struct 
+> grub_term", and removing asumptions:
 
-The member "fs" is moved from "struct grub_net" to "struct grub_device", to=
-=20
-allow for filing systems which don't use grub's disk or network support.
+Absolutely, that assumption should be changed.  And it should be
+possible to resize the terminal.
 
-My RISC OS port now has support for discs, modules and both rescue mode and=
-=20
-normal mode command prompts work, except some console problems.
+> grub_uint16_t (*getsize) (void);
 
-To deal with variable console sizes I propose creating a new member in "str=
-uct=20
-grub_term", and removing asumptions:
+Shouldn't that be:
+void (*getxy) (grub_uint16_t *width, grub_uint16_t *height);
 
-grub_uint16_t (*getsize) (void);
+> The width of the terminal croodinates should be increased as they are in 
+> danger of overflowing, I suggest to 16 bits.
 
-The width of the terminal croodinates should be increased as they are in=20
-danger of overflowing, I suggest to 16 bits.
+I agree.  The same is true for `getxy', I think this interface would
+be better:
 
+void (*getxy) (grub_uint16_t *x, grub_uint16_t *y);
 
-And finally a fix for a couple of (almost) null pointer derefrences, patch=
-=20
-attached.
+> And finally a fix for a couple of (almost) null pointer derefrences, patch 
+> attached.
 
-	* kern/dl.c (grub_dl_load_file): Check for null pointer returned
-	from grub_dl_load_core.
-	* genmk.rb (PModule): Allocate storage to common symbols
-	when linking modules.
+That's great.  Unfortunately I don't have much time next weeks to do
+everything I planned to do.  After that I can work almost full time on
+Free Software projects during my summer vacation.
 
+Hopefully someone else can have a look at your patch and check it in
+if it is correct, it doesn't seem to be much work.
 
-=2D-=20
-Member AFFS, WYLUG, SWP (UK), ANL, RESPECT, Leeds SA, Leeds Anti-war coalit=
-ion
-No to software patents!    No to DRM/EUCD - hands off our computers!
+Thanks,
+Marco
 
---Boundary-01=_komtAy6JSk3X8V6
-Content-Type: text/x-diff;
-  charset="iso-8859-1";
-  name="patch2.diff"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline;
-	filename="patch2.diff"
-
-=2D-- grub2.orig/kern/dl.c	2004-04-04 14:46:01.000000000 +0100
-+++ grub2/kern/dl.c	2004-05-26 21:09:44.000000000 +0100
-@@ -548,6 +548,8 @@
-     goto failed;
-=20
-   mod =3D grub_dl_load_core (core, size);
-+  if (! mod) goto failed;
-+ =20
-   mod->ref_count =3D 0;
-=20
-  failed:
-=2D-- grub2.orig/genmk.rb	2004-04-04 14:45:59.000000000 +0100
-+++ grub2/genmk.rb	2004-05-27 00:37:19.000000000 +0100
-@@ -117,7 +117,7 @@
-=20
- #{@name}: #{pre_obj} #{mod_obj}
- 	-rm -f $@
-=2D	$(LD) -r -o $@ $^
-+	$(LD) -r -d -o $@ $^
- 	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .=
-comment $@
-=20
- #{pre_obj}: #{objs_str}
-
---Boundary-01=_komtAy6JSk3X8V6--
-
---Boundary-03=_xomtAe4Jh2rF2BH
-Content-Type: application/pgp-signature
-Content-Description: signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.2.4 (GNU/Linux)
-
-iD8DBQBAtmowjXSPyZ9/z+QRAmssAJ9bTfTFjvr+O7UogmDiLwzuOoEpygCghQkr
-Bei5u4bQpmGWhXtOpRhFEes=
-=zeyU
------END PGP SIGNATURE-----
-
---Boundary-03=_xomtAe4Jh2rF2BH--
 
 
