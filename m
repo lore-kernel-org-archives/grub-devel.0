@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CydED-0001uX-8H
-	for mharc-grub-devel@gnu.org; Tue, 08 Feb 2005 16:49:01 -0500
+	id 1CydZm-0001U0-EM
+	for mharc-grub-devel@gnu.org; Tue, 08 Feb 2005 17:11:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CydEA-0001th-DD
-	for grub-devel@gnu.org; Tue, 08 Feb 2005 16:48:58 -0500
+	id 1CydZg-0001QW-2i
+	for grub-devel@gnu.org; Tue, 08 Feb 2005 17:11:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CydE8-0001tF-Vs
-	for grub-devel@gnu.org; Tue, 08 Feb 2005 16:48:57 -0500
+	id 1CydZY-0001NC-RK
+	for grub-devel@gnu.org; Tue, 08 Feb 2005 17:11:06 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Cycod-0007kY-6p
-	for grub-devel@gnu.org; Tue, 08 Feb 2005 16:22:35 -0500
-Received: from [213.165.64.20] (helo=mail.gmx.net)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1CycPn-0005WT-1D
-	for grub-devel@gnu.org; Tue, 08 Feb 2005 15:56:55 -0500
-Received: (qmail invoked by alias); 08 Feb 2005 20:56:52 -0000
-Received: from p3EE0FFC0.dip.t-dialin.net (EHLO pc1.trash.bin) (62.224.255.192)
-	by mail.gmx.net (mp026) with SMTP; 08 Feb 2005 21:56:52 +0100
-X-Authenticated: #19855039
-Received: from pc8.trash.bin (pc8.trash.bin [192.168.4.8])
-	by pc1.trash.bin (Postfix) with ESMTP id CCEC74B99
-	for <grub-devel@gnu.org>; Tue,  8 Feb 2005 21:56:49 +0100 (CET)
-Received: by pc8.trash.bin (Postfix, from userid 500)
-	id 80650465911; Tue,  8 Feb 2005 21:56:49 +0100 (CET)
-Date: Tue, 8 Feb 2005 21:56:49 +0100
-From: Marc-Jano Knopp <pub_ml_grub-devel@marc-jano.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CydZY-0001LS-4L
+	for grub-devel@gnu.org; Tue, 08 Feb 2005 17:11:04 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CydJQ-0001tg-7C
+	for grub-devel@gnu.org; Tue, 08 Feb 2005 16:54:24 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id BD70692D6
+	for <grub-devel@gnu.org>; Tue,  8 Feb 2005 22:54:23 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 08157-02 for <grub-devel@gnu.org>;
+	Tue,  8 Feb 2005 22:54:22 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id E1CD68CE4
+	for <grub-devel@gnu.org>; Tue,  8 Feb 2005 22:54:22 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id B0AF1C045
+	for <grub-devel@gnu.org>; Tue,  8 Feb 2005 22:54:22 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20050208205649.GG5907@mjk.myfqdn.de>
 References: <20050207121011.GC1380@mjk.myfqdn.de> <42077EA1.5090403@list.ru>
 	<87is54tgum.fsf@marco.marco-g.com>
 	<20050207232414.GG1380@mjk.myfqdn.de> <42089381.4040302@list.ru>
-Mime-Version: 1.0
+	<20050208205649.GG5907@mjk.myfqdn.de>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 08 Feb 2005 21:54:30 +0000
+In-Reply-To: <20050208205649.GG5907@mjk.myfqdn.de> (Marc-Jano Knopp's
+	message of "Tue, 8 Feb 2005 21:56:49 +0100")
+Message-ID: <87vf92k99l.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <42089381.4040302@list.ru>
-User-Agent: Mutt/1.5.1i
-X-Y-GMX-Trusted: 0
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: [Suggestion] LILO-like direct menu item access && scripting
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,33 +54,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Feb 2005 21:48:59 -0000
+X-List-Received-Date: Tue, 08 Feb 2005 22:11:14 -0000
 
-On Tue, 08 Feb 2005 at 11:25 (+0100), Serbinenko Vladimir wrote:
+Marc-Jano Knopp <pub_ml_grub-devel@marc-jano.de> writes:
 
-> What if additionally make a command "runentry" And then you could 
-> blindly go to console and execute
-> grub>runentry suse
+> Still, no-one has told me yet why implementing a LILO menu mode is a
+> problem. Is it a technical problem? Then refactor your code. ;-) Is
+> it an ergonomical problem, does it introduce something the user does
+> not expect?
 
-Not good, I think. What if I want to append a boot parameter to a
-menu entry (like Linux runlevel)? Then I have to select the entry
-first, not directly run it.
+For me that would be:
 
-Now please don't suggest a command "selectentry". :-}
+1) GRUB is not lilo.  It can have similar features, but that does not
+   mean it should work perfectly the same.
 
-There's no problem which such commands, except that they are a little
-too long IMHO. If there was a shortcut of some kind...
+2) Who will work on this?  I won't write lilo menu mode, that's for
+   sure :).  GRUB is really modular, you could just write a module for
+   this, I guess.  Even if it would be written, it won't automatically
+   mean it is what we want (see #1).
 
-Still, no-one has told me yet why implementing a LILO menu mode is a
-problem. Is it a technical problem? Then refactor your code. ;-) Is
-it an ergonomical problem, does it introduce something the user does
-not expect?
+3) Why writing more code, even a new menu, if it can be perfectly
+   added to the current menu?
 
-Please talk to me! :-)
+--
+Marco
 
-
-Best regards
-
-  Marc-Jano
 
 
