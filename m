@@ -1,35 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CoNt9-0008J1-6O
-	for mharc-grub-devel@gnu.org; Tue, 11 Jan 2005 10:24:55 -0500
+	id 1CofOM-0005f5-RY
+	for mharc-grub-devel@gnu.org; Wed, 12 Jan 2005 05:06:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CoNrn-0007ux-Fr
-	for grub-devel@gnu.org; Tue, 11 Jan 2005 10:23:31 -0500
+	id 1CofOH-0005ev-QD
+	for grub-devel@gnu.org; Wed, 12 Jan 2005 05:06:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CoNrZ-0007oj-A7
-	for grub-devel@gnu.org; Tue, 11 Jan 2005 10:23:19 -0500
+	id 1CofJi-0005Kh-7J
+	for grub-devel@gnu.org; Wed, 12 Jan 2005 05:02:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CoNrY-0007ii-3J
-	for grub-devel@gnu.org; Tue, 11 Jan 2005 10:23:16 -0500
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CoNPo-0008LI-DP
-	for grub-devel@gnu.org; Tue, 11 Jan 2005 09:54:36 -0500
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id AD43CF8C4701
-	for <grub-devel@gnu.org>; Tue, 11 Jan 2005 15:54:35 +0100 (CET)
-Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	11 Jan 05 14:54:34 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CofJg-0005In-3l
+	for grub-devel@gnu.org; Wed, 12 Jan 2005 05:01:28 -0500
+Received: from [193.65.45.232] (helo=youzen.ext.b2.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Cof3C-00006Q-Ev
+	for grub-devel@gnu.org; Wed, 12 Jan 2005 04:44:26 -0500
+Received: from cmouse (helo=localhost)
+	by youzen.ext.b2.fi with local-esmtp (Exim 3.35 #1 (Debian))
+	id 1Cof3A-0002Pv-00
+	for <grub-devel@gnu.org>; Wed, 12 Jan 2005 11:44:24 +0200
+Date: Wed, 12 Jan 2005 11:44:24 +0200 (EET)
+From: Aki Tossavainen <cmouse@desteem.org>
+X-X-Sender: cmouse@youzen.ext.b2.fi
 To: grub-devel@gnu.org
-Date: Tue, 11 Jan 2005 15:54:41 +0100
-User-Agent: KMail/1.7.1
+Message-ID: <Pine.LNX.4.58.0501121144040.9263@youzen.ext.b2.fi>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200501111554.41529.okuji@enbug.org>
-Subject: mail lost
+Content-Type: TEXT/PLAIN; charset=US-ASCII
+Sender: Aki Tossavainen <cmouse@youzen.ext.b2.fi>
+Subject: Feature suggestion to grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,13 +38,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Jan 2005 15:24:53 -0000
+X-List-Received-Date: Wed, 12 Jan 2005 10:06:16 -0000
 
-I guess I didn't get mail between the 5th and the 10th. I don't know why 
-yet. I'm checking log files. If you send any important mail to me and 
-you have no reply from me, please resend your message. Sorry for 
-inconvenience.
+This is something I've been wondering a while, but would it be possible to
+build a "failsafe" system for grub which would work as follows:
 
-Okuji
+When grub loads an image and starts it, it'll write into a well-known
+location value (say: 0), which means that the boot has not succeeded. Then
+the booted system could write using a tool into the same location a value
+(say: 1), which means that the boot succeeded. If the computer is booted
+before the value has been changed, grub would choose next option or
+failsafe
+option to boot.
+
+Does this sound like something that could be made?
+
+---------------
+Aki Tossavainen
+cmouse@desteem.org
 
 
