@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BnHRu-0002Rs-LI
-	for mharc-grub-devel@gnu.org; Wed, 21 Jul 2004 09:47:58 -0400
+	id 1Bnipp-0004De-Fc
+	for mharc-grub-devel@gnu.org; Thu, 22 Jul 2004 15:02:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BnHRs-0002RZ-UT
-	for grub-devel@gnu.org; Wed, 21 Jul 2004 09:47:57 -0400
+	id 1Bnipo-0004DZ-HC
+	for grub-devel@gnu.org; Thu, 22 Jul 2004 15:02:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BnHRs-0002RN-9u
-	for grub-devel@gnu.org; Wed, 21 Jul 2004 09:47:56 -0400
+	id 1Bnipm-0004DN-CK
+	for grub-devel@gnu.org; Thu, 22 Jul 2004 15:02:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BnHRs-0002RK-6k
-	for grub-devel@gnu.org; Wed, 21 Jul 2004 09:47:56 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BnHOf-00007i-AM
-	for grub-devel@gnu.org; Wed, 21 Jul 2004 09:44:37 -0400
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id C3FCAF0D35A1
-	for <grub-devel@gnu.org>; Wed, 21 Jul 2004 09:44:31 -0400 (EDT)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 21 Jul 2004 15:44:25 +0200
-User-Agent: KMail/1.6.1
-References: <FJENINNJFNDFNAAOMDGIIEELCAAA.solar@rootdirectory.de>
-In-Reply-To: <FJENINNJFNDFNAAOMDGIIEELCAAA.solar@rootdirectory.de>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Bnipm-0004DK-Aa
+	for grub-devel@gnu.org; Thu, 22 Jul 2004 15:02:26 -0400
+Received: from [212.227.126.249] (helo=moutvdomng.kundenserver.de)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Bnimq-0005UC-8i
+	for grub-devel@gnu.org; Thu, 22 Jul 2004 14:59:24 -0400
+Received: from [212.227.126.221] (helo=mrvdomng.kundenserver.de)
+	by moutvdomng.kundenserver.de with esmtp (Exim 3.35 #1)
+	id 1Bnimp-0000WR-00
+	for grub-devel@gnu.org; Thu, 22 Jul 2004 20:59:23 +0200
+Received: from [80.128.211.96] (helo=Inbox)
+	by mrvdomng.kundenserver.de with smtp (Exim 3.35 #1)
+	id 1Bnimn-0003l3-00
+	for grub-devel@gnu.org; Thu, 22 Jul 2004 20:59:21 +0200
+From: <solar@rootdirectory.de>
+Cc: 
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+Date: Thu, 22 Jul 2004 19:00 +0000
 MIME-Version: 1.0
-Content-Disposition: inline
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200407211544.25663.okuji@enbug.org>
-Subject: Re: Status of GRUB / GRUB2?
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <E1Bnimn-0003l3-00@mrvdomng.kundenserver.de>
+Subject: AW: Re: Status of GRUB / GRUB2?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,33 +42,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Jul 2004 13:47:57 -0000
+X-List-Received-Date: Thu, 22 Jul 2004 19:02:28 -0000
 
-On Wednesday 21 July 2004 06:13, Martin Baute wrote:
-> How can there be a GRUB *2* if there never was a GRUB *1*
-> to speak of? I'd expect at least a 1.0 file release - however
-> incomplete and inferor that version might feel for you - that
-> people can use and rely upon until that GRUB 2 materializes.
+Thanks for your answers.
 
-Since Macro answered other questions, I reply only to this question.
+>Why is that a problem?  GRUB Legacy bugs will be fixed, etc.
 
-1.0 will never be released. This is because GRUB Legacy has missing 
-features to be 1.0 but it is not worth developing any further. So we do 
-only bugfixes and beta releases. IMHO, it is much more efficient to 
-create a better boot loader (i.e. GRUB 2).
+OK, then we have a significantly different understanding
+on release handling.
 
-I know some people worry about version numbers too much. But what do you 
-get from version numbers really? Nothing. That's why GRUB Legacy is 
-used widely by many people and vendors, although the version is the 
-horrible "0.9x". GRUB Legacy is not released publicly yet. So what? 
-Most people do not care about version numbers anyway. They just care 
-about if the software is really usable or not.
+It just doesn't quite fit (IMHO) to have something versioned
+as 0.9x, named "alpha", "discontinued", "legacy", and "not
+publically released", yet still working on a 2.x successor (to
+what?) and maintaining it (fixing bugs).
 
-For me, version numbers are just like "date + compatibility 
-information". If the major version is different, it means that 
-compatibility is not perfect. If the minor version is different, it 
-means that it's released at a different time.
+But of course you're free to use any versioning scheme you
+like. Just know that some people are confused by it. ;-)
 
-Okuji
+Regards,
+--
+Martin Baute
+solar@rootdirectory.de
+
 
 
