@@ -1,47 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CFE2I-0007jx-LG
-	for mharc-grub-devel@gnu.org; Wed, 06 Oct 2004 11:49:02 -0400
+	id 1CFGd7-00025u-1s
+	for mharc-grub-devel@gnu.org; Wed, 06 Oct 2004 14:35:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CFE2H-0007jm-ER
-	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:49:01 -0400
+	id 1CFGd5-00025o-KB
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 14:35:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CFE2G-0007jS-Rx
-	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:49:01 -0400
+	id 1CFGd5-00025c-7Y
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 14:35:11 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CFE2G-0007jI-Od
-	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:49:00 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CFGd5-00025Z-5M
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 14:35:11 -0400
 Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CFDvN-0008SP-7F
-	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:41:53 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CFGVr-0007Uz-Mi
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 14:27:43 -0400
 Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 8387587C7
-	for <grub-devel@gnu.org>; Wed,  6 Oct 2004 17:41:52 +0200 (CEST)
+	by mail-cn.han.nl (Postfix) with ESMTP id 2ECEE8735
+	for <grub-devel@gnu.org>; Wed,  6 Oct 2004 20:27:43 +0200 (CEST)
 Received: from mail-cn.han.nl ([145.74.66.11])
 	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 06768-03 for <grub-devel@gnu.org>;
-	Wed,  6 Oct 2004 17:41:50 +0200 (CEST)
+	with ESMTP id 08531-07 for <grub-devel@gnu.org>;
+	Wed,  6 Oct 2004 20:27:41 +0200 (CEST)
 Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 46CCC86CE
-	for <grub-devel@gnu.org>; Wed,  6 Oct 2004 17:41:48 +0200 (CEST)
+	by mail-cn.han.nl (Postfix) with ESMTP id 377248637
+	for <grub-devel@gnu.org>; Wed,  6 Oct 2004 20:27:41 +0200 (CEST)
 Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id AA3BCC081
-	for <grub-devel@gnu.org>; Wed,  6 Oct 2004 17:41:34 +0200 (CEST)
+	by mail1.han.nl (Postfix) with ESMTP id EA7A4C047
+	for <grub-devel@gnu.org>; Wed,  6 Oct 2004 20:27:40 +0200 (CEST)
 Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200410060329.44046.tim.lists@majoroak.f2s.com>
-	<200410061055.38925.okuji@enbug.org>
-	<200410061618.45255.tim.lists@majoroak.f2s.com>
+References: <Pine.LNX.4.44.0410031347460.22703-100000@localhost.localdomain>
 From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 06 Oct 2004 15:41:48 +0000
-In-Reply-To: <200410061618.45255.tim.lists@majoroak.f2s.com> (Timothy
-	Baldwin's message of "Wed, 6 Oct 2004 16:18:39 +0100")
-Message-ID: <87brff97lv.fsf@marco.marco-g.com>
+Date: Wed, 06 Oct 2004 18:27:54 +0000
+In-Reply-To: <Pine.LNX.4.44.0410031347460.22703-100000@localhost.localdomain>
+	(Hollis
+	Blanchard's message of "Sun, 3 Oct 2004 13:59:38 -0500 (CDT)")
+Message-ID: <877jq38zx1.fsf@marco.marco-g.com>
 User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: [patch] Widening terminal coordinates, and reading terminal
- size.
+Subject: Re: [ppc patch] Old World Mac booting
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,46 +52,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Oct 2004 15:49:01 -0000
+X-List-Received-Date: Wed, 06 Oct 2004 18:35:11 -0000
 
-Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
->> I agree with your idea, but the name `getsizexy' is not very good, since
->> the return values are not coordinates. getsize or getgeometry might be
->> better. What do you think?
->
-> grub_getsize is ambiguous (size of what?) and grub_getgeometry suggests a 
-> function to get the geometry of a GUI window, grub_get_term_size is better. 
-> What do you think?
+> This patch allows GRUB to boot via quik's stage1. Marco doesn't believe we 
+> should depend on quik for a stage1 long-term, but for now it's working 
+> great.
 
-How about getdimensions?  That is the term that is used in the Hurd.
+Right.  A stage1 would be something for the todo list.  Do you want to
+work on that?
 
-> Would it be better for grub_getxy and grub_getsizexy (or whatever it is 
-> called) to handle the case of null pointers, rather than the terminal 
-> drivers?
+> There are still other patches needed to GRUB functional on Old World,
+> notably claiming memory for memory management, and using grub_of_flags in
+> ofdisk.c (after the SCSI patch is committed). But this gets us closer.
+> Please apply.
 
-The case of null pointers?  I think when you have a nullpointer this
-is a bug, no?
+Ok.  I will apply this patch ASAP.  Can you send us a changelog entry?
 
->  (grub_getxy): Returns via pointers to unsigned, instead of packed
->  into a 16-bit value, all callers updated.
->  (struct grub_term): Added a new member `grub_getsizexy', arguments
->  to `grub_gotoxy' changed to unsigned, `grub_getxy' returns values
->  via pointers to unsigned as above.
+> Index: include/grub/powerpc/ieee1275/ieee1275.h
+> ===================================================================
+> RCS file: /cvsroot/grub/grub2/include/grub/powerpc/ieee1275/ieee1275.h,v
+> retrieving revision 1.5
+> diff -u -r1.5 ieee1275.h
+> --- include/grub/powerpc/ieee1275/ieee1275.h	3 Oct 2004 09:19:10 -0000	1.5
+> +++ include/grub/powerpc/ieee1275/ieee1275.h	3 Oct 2004 18:43:40 -0000
+> @@ -44,6 +44,11 @@
+>  typedef intptr_t grub_ieee1275_phandle_t;
+>  
+>  extern intptr_t (*grub_ieee1275_entry_fn) (void *);
+> +extern grub_uint32_t grub_of_flags;
 
-As above is very confusing.  In that case I would do:
+I would prefer the prefix "grub_ieee1275_", so better use
+"grub_ieee1275_flags" or so.
 
- (grub_getxy): Returns via pointers to unsigned, instead of packed
- into a 16-bit value, all callers updated.
- (grub_getxy): Likewise.
- (struct grub_term): Likewise for `grub_getxy'.  Added a new member
- `grub_getsizexy', arguments to `grub_gotoxy' changed to unsigned,
- `grub_getxy'.
-
-So you can better reorder things or duplicate the text IMHO.
-
---
+Thanks,
 Marco
+
+
 
 
 
