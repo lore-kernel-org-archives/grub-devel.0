@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D0qxV-00022A-Md
-	for mharc-grub-devel@gnu.org; Mon, 14 Feb 2005 19:52:57 -0500
+	id 1D0r4M-00044q-Hw
+	for mharc-grub-devel@gnu.org; Mon, 14 Feb 2005 20:00:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D0qxT-000218-Rb
-	for grub-devel@gnu.org; Mon, 14 Feb 2005 19:52:55 -0500
+	id 1D0r4L-00044D-3E
+	for grub-devel@gnu.org; Mon, 14 Feb 2005 20:00:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D0qxT-00020f-6H
-	for grub-devel@gnu.org; Mon, 14 Feb 2005 19:52:55 -0500
+	id 1D0r4K-00043y-G1
+	for grub-devel@gnu.org; Mon, 14 Feb 2005 20:00:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D0qwx-0001Yv-DX
-	for grub-devel@gnu.org; Mon, 14 Feb 2005 19:52:23 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D0qwg-0001Yv-3t
+	for grub-devel@gnu.org; Mon, 14 Feb 2005 19:52:06 -0500
 Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D0qMb-00018r-6y
-	for grub-devel@gnu.org; Mon, 14 Feb 2005 19:14:49 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D0qVK-0001dg-Tw
+	for grub-devel@gnu.org; Mon, 14 Feb 2005 19:23:51 -0500
 Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id B65C1FE9DE07
-	for <grub-devel@gnu.org>; Tue, 15 Feb 2005 01:14:48 +0100 (CET)
+	by kotoba.storever.com (Postfix) with ESMTP id 433FFFE9DE1D
+	for <grub-devel@gnu.org>; Tue, 15 Feb 2005 01:23:50 +0100 (CET)
 Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	15 Feb 05 00:14:48 -0000
+	15 Feb 05 00:23:48 -0000
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
-To: grub-devel@gnu.org
-Date: Tue, 15 Feb 2005 01:15:56 +0100
+Date: Tue, 15 Feb 2005 01:24:58 +0100
 User-Agent: KMail/1.7.1
+To: grub-devel@gnu.org
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="us-ascii"
+  charset="iso-2022-jp"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200502150115.56867.okuji@enbug.org>
-Subject: grub_machine_fini
+Message-Id: <200502150124.58574.okuji@enbug.org>
+Subject: Re: grub ./ChangeLog include/grub/dl.h kern/dl.c ke...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,21 +42,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Feb 2005 00:52:56 -0000
+X-List-Received-Date: Tue, 15 Feb 2005 01:00:01 -0000
 
-I added a new function grub_machine_fini which is an arch-specific 
-function. This function is not called automatically, and used only for 
-grub-emu at the moment. I implemented this function for grub-emu and 
-PC.
+On Monday 14 February 2005 19:41, Marco Gerards wrote:
+> 	2005-02-14  Guillem Jover  <guillem@hadrons.org>
+>
+> 	* include/grub/dl.h (grub_dl_check_header): New prototype.
+> 	(grub_arch_dl_check_header): Change return type to grub_err_t,
+> 	remove size parameter and export function.  Update all callers.
+> 	* kern/dl.c (grub_dl_check_header): New function.
+> 	(grub_dl_load_core): Use `grub_dl_check_header' instead of
+> 	`grub_arch_dl_check_header'.  Check ELF type.  Check if sections
+> 	are inside the core.
+> 	* kern/i386/dl.c (grub_arch_dl_check_header): Remove arch
+> 	independent ELF header checks.
+> 	* kern/powerpc/dl.c (grub_arch_dl_check_header): Likewise.
+> 	* loader/i386/pc/multiboot.c (grub_rescue_cmd_multiboot): Use
+> 	`grub_dl_check_header' instead of explicit checks.  Check for the
+> 	ELF type.
+> 	* loader/powerpc/ieee1275/linux.c (grub_rescue_cmd_linux): Use
+> 	`grub_dl_check_header' instead of explicit checks.  Remove arch
+> 	specific ELF header checks.
 
-This function should be implemented for all architectures, and should be 
-called before GRUB exits. I think it is unnecessary to call this 
-function from reboot or halt, because the machine should be reset 
-completely in this case. So this should be called maybe only from boot.
-
-BTW, I disabled SIGINT in grub-emu, because I wanted to let grub-emu 
-catch C-c. When you want to quit grub-emu, you can use halt or reboot 
-(or C-\).
+You forgot to mention util/grub-emu.c in ChangeLog. I fixed it at the
+same time as I checked in my change.
 
 Okuji
 
