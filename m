@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CD55r-0001HL-IV
-	for mharc-grub-devel@gnu.org; Thu, 30 Sep 2004 13:51:51 -0400
+	id 1CDP8N-0004jx-B4
+	for mharc-grub-devel@gnu.org; Fri, 01 Oct 2004 11:15:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CD55q-0001HB-E5
-	for grub-devel@gnu.org; Thu, 30 Sep 2004 13:51:50 -0400
+	id 1CDP8L-0004jA-0r
+	for grub-devel@gnu.org; Fri, 01 Oct 2004 11:15:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CD55p-0001Gj-Ko
-	for grub-devel@gnu.org; Thu, 30 Sep 2004 13:51:49 -0400
+	id 1CDP8I-0004hp-Gh
+	for grub-devel@gnu.org; Fri, 01 Oct 2004 11:15:42 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CD55p-0001Gg-9r
-	for grub-devel@gnu.org; Thu, 30 Sep 2004 13:51:49 -0400
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CD4zC-00008D-8Y
-	for grub-devel@gnu.org; Thu, 30 Sep 2004 13:44:58 -0400
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id C27325332; Thu, 30 Sep 2004 19:44:56 +0200 (CEST)
-Date: Thu, 30 Sep 2004 19:44:56 +0200
-From: Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CDP8I-0004hY-A6
+	for grub-devel@gnu.org; Fri, 01 Oct 2004 11:15:42 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CDP1d-00052l-PL
+	for grub-devel@gnu.org; Fri, 01 Oct 2004 11:08:49 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id A3325F57736E
+	for <grub-devel@gnu.org>; Fri,  1 Oct 2004 17:08:47 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20040930174456.GC31587@artax.karlin.mff.cuni.cz>
-Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Fri, 1 Oct 2004 17:09:03 +0200
+User-Agent: KMail/1.6.1
 References: <20040928190544.GA24852@artax.karlin.mff.cuni.cz>
-	<200409291702.16894.okuji@enbug.org>
-	<20040929213801.GC30478@artax.karlin.mff.cuni.cz>
 	<200409301533.28151.okuji@enbug.org>
 	<871xgjg5ll.fsf@marco.marco-g.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 In-Reply-To: <871xgjg5ll.fsf@marco.marco-g.com>
-User-Agent: Mutt/1.5.6i
+MIME-Version: 1.0
+Content-Disposition: inline
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200410011709.03394.okuji@enbug.org>
 Subject: Re: Automagic command loading
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,64 +44,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Sep 2004 17:51:50 -0000
+X-List-Received-Date: Fri, 01 Oct 2004 15:15:45 -0000
 
-> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
-> 
-> > On Wednesday 29 September 2004 23:38, Tomas Ebenlendr wrote:
-> >> Disadvantage: current solution slowly reads the contens of directory.
-> >> This is probably caused by opening files by /full/ path, where we
-> >> principially have opened directory (and resolved path to it.).
-> >
-> > I think this is a critical problem. For example, if the user has a 
-> > broken module which may crash GRUB, the user can easily break GRUB by 
-> > trying a non-existent command.
-> 
-> As far as I understood what Tomas said, the modules are loaded and
-> only the new section is checked.  So it will not be initialized.
-> 
-> > Also, if my understanding is correct, the list of modules is stored in a 
-> > binary form. This means that the user cannot (easily) modify the list 
-> > after building GRUB.
-> 
-> Every module contains the list of commands it exports, AFAIK.  So the
-> is no single big central list.
-> 
-> > The advantage of autocmd.lst is that it makes customization much easier. 
-> > Suppose that the user wants to add a new command and build his own 
-> > module. Then, how to autoload this command?
-> 
-> The new module will contain this specific section as well.
-> 
+My intuition is that this is not a good solution. So I think of another 
+example.
 
-Yes, exactly. The section name is ".uinfo.norm_cmds" and command "command_name" is
-stored there when NORMAL_COMMAND("command_name") occurs in file from
-command_name_mod_SOURCES.
+The user does not like the behavior of, say, ls. So he writes his own 
+module for an exhanced version of ls. Then, which does GRUB load?
 
-So typical use should be:
+I do not like this undeterministic behavior. You may think that the user 
+can simply remove the original module and add his own. This is true, 
+but I don't think this is a clean way.
 
-#ifdef GRUB_UTIL
-module_name_init (...) {
-    grub_register_command("command_name", ...)
-}
+One more example. Suppose that GRUB supports 100 commands and 100 
+filesystems. Probably the overhead of loading all modules would be 
+negligible on Pentium4, but isn't it significant on 486? We should not 
+forget that some people still use very old computers.
 
-#else
-MODULE_INIT
-{
-    grub_register_command(NORMAL_COMMAND("command_name"), ...)
-}
-#endif
+I don't see any serious disadvantage in autocmd.lst. Generating this 
+file is as easy as embedding command names in modules. Editing this 
+file is not difficult at all for users who can write their own modules.
 
-The first line with grub_register_command() does not affect module code.
-So no NORMAL_COMMAND should be used. On the other hand, the second
-line with grub_register_command() is code that occurs in module. So
-using NORMAL_COMMAND ensures, that the "command_name" also occurs in the
-special elf section.
+Generally speaking, text-based approaches are better than binary-based 
+approaches. For example, if the user wants to know what modules 
+contains a given command, he can just grep autocmd.lst instead of 
+reading the source code or using readelf.
 
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.74813635271
+BTW, I think it would be useful to investigate why loading all modules 
+takes 5 seconds on bochs. Even on bochs, I feel this is too much. There 
+might be a bug in the disk cache system. Tomas, could you look at the 
+cache efficiency when loading all modules? You can get this information 
+by the function grub_disk_cache_get_performance. To enable this 
+function, you need to change kern/disk.c, because I disable this by #if 
+0 ... #endif.
 
+Okuji
 
 
