@@ -1,38 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CGLwn-0000YL-Fd
-	for mharc-grub-devel@gnu.org; Sat, 09 Oct 2004 14:28:01 -0400
+	id 1CGiv6-0004oy-2B
+	for mharc-grub-devel@gnu.org; Sun, 10 Oct 2004 14:59:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CGLwl-0000Uo-RM
-	for grub-devel@gnu.org; Sat, 09 Oct 2004 14:27:59 -0400
+	id 1CGiv3-0004oM-LD
+	for grub-devel@gnu.org; Sun, 10 Oct 2004 14:59:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CGLwl-0000UA-A7
-	for grub-devel@gnu.org; Sat, 09 Oct 2004 14:27:59 -0400
+	id 1CGiv2-0004nz-6L
+	for grub-devel@gnu.org; Sun, 10 Oct 2004 14:59:44 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CGLwl-0000U5-7z
-	for grub-devel@gnu.org; Sat, 09 Oct 2004 14:27:59 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CGLpk-0003Sc-RM
-	for grub-devel@gnu.org; Sat, 09 Oct 2004 14:20:45 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id ECCBCF5777C4
-	for <grub-devel@gnu.org>; Sat,  9 Oct 2004 20:20:42 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 9 Oct 2004 20:21:09 +0200
-User-Agent: KMail/1.6.1
-References: <200410060329.44046.tim.lists@majoroak.f2s.com>
-	<200410071122.21554.okuji@enbug.org>
-	<200410091203.39901.tim.lists@majoroak.f2s.com>
-In-Reply-To: <200410091203.39901.tim.lists@majoroak.f2s.com>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CGiv2-0004np-3J
+	for grub-devel@gnu.org; Sun, 10 Oct 2004 14:59:44 -0400
+Received: from [207.217.120.49] (helo=scaup.mail.pas.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CGinr-0001uq-KW
+	for grub-devel@gnu.org; Sun, 10 Oct 2004 14:52:20 -0400
+Received: from user-0vvde2s.cable.mindspring.com ([63.246.184.92]
+	helo=[192.168.0.2])
+	by scaup.mail.pas.earthlink.net with esmtp (Exim 3.33 #1)
+	id 1CGinp-0002do-00
+	for grub-devel@gnu.org; Sun, 10 Oct 2004 11:52:17 -0700
+Date: Sun, 10 Oct 2004 13:54:35 -0500 (CDT)
+From: Hollis Blanchard <hollis@penguinppc.org>
+X-X-Sender: hollis@localhost.localdomain
+To: grub-devel@gnu.org
+Message-ID: <Pine.LNX.4.44.0410101348580.15447-100000@localhost.localdomain>
 MIME-Version: 1.0
-Content-Disposition: inline
-Content-Type: text/plain;
-  charset="iso-2022-jp"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200410092021.09255.okuji@enbug.org>
-Subject: Re: [patch] Widening terminal coordinates,
-	and reading terminal size.
+Content-Type: TEXT/PLAIN; charset=US-ASCII
+Subject: [ppc patch] grub_ieee1275_claim error checking
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,19 +38,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Oct 2004 18:28:00 -0000
+X-List-Received-Date: Sun, 10 Oct 2004 18:59:46 -0000
 
-On Saturday 09 October 2004 13:03, Timothy Baldwin wrote:
->  (grub_getxy): Returns via pointers to unsigned, instead of packed
->  into a 16-bit value, all callers updated.
+Calling "claim" could fail in two different ways:
+1) the "claim" word did not exist
+2) the address range overlapped with an existing claim
 
-Although you say unsigned here, you use int in your patch.
+Right now grub_ieee1275_claim just checks for condition 1, leaving it up
+to callers to check condition 2. (The only current caller,
+grub_load_linux, does not in fact check condition 2.) This is a bit
+awkward, so I think both checks should be done here. Ok?
 
-> PS. I haven't signed any copyright forms.
+2004-10-10  Hollis Blanchard  hollis@penguinppc.org
 
-Oh, I forgot it! Thank you for pointing it out. I'll send a template of 
-the request form later.
+	* boot/powerpc/ieee1275/ieee1275.c (grub_ieee1275_claim):
+	return -1 if args.base was -1.
 
-Okuji
+Index: boot/powerpc/ieee1275/ieee1275.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/boot/powerpc/ieee1275/ieee1275.c,v
+retrieving revision 1.5
+diff -u -r1.5 ieee1275.c
+--- boot/powerpc/ieee1275/ieee1275.c	3 Oct 2004 09:19:10 -0000	1.5
++++ boot/powerpc/ieee1275/ieee1275.c	10 Oct 2004 18:46:44 -0000
+@@ -420,6 +420,9 @@
+   if (result)
+     *result = args.base;
+ 
++  if (args.base == (grub_addr_t)-1)
++    return -1;
++
+   return 0;
+ }
+ 
+
 
 
