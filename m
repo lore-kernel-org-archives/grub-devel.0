@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CiXZE-0000jH-7J
-	for mharc-grub-devel@gnu.org; Sun, 26 Dec 2004 07:32:12 -0500
+	id 1CiZZg-00075Z-Qd
+	for mharc-grub-devel@gnu.org; Sun, 26 Dec 2004 09:40:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CiXZC-0000j2-2L
-	for grub-devel@gnu.org; Sun, 26 Dec 2004 07:32:10 -0500
+	id 1CiZZe-00074b-0A
+	for grub-devel@gnu.org; Sun, 26 Dec 2004 09:40:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CiXZ9-0000iY-51
-	for grub-devel@gnu.org; Sun, 26 Dec 2004 07:32:07 -0500
+	id 1CiZZZ-00072h-Tr
+	for grub-devel@gnu.org; Sun, 26 Dec 2004 09:40:42 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CiXZ8-0000iV-W6
-	for grub-devel@gnu.org; Sun, 26 Dec 2004 07:32:07 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CiXNm-00009y-GR
-	for grub-devel@gnu.org; Sun, 26 Dec 2004 07:20:22 -0500
-Received: from vscan-ca.han.nl (mars.han.nl [145.74.129.116])
-	by mail-cn.han.nl (Postfix) with ESMTP id 20EFEA3B0
-	for <grub-devel@gnu.org>; Sun, 26 Dec 2004 13:20:21 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.51])
-	by vscan-ca.han.nl (mars.han.nl [145.74.129.116]) (amavisd-new,
-	port 10024) with LMTP id 17872-01-90 for <grub-devel@gnu.org>;
-	Sun, 26 Dec 2004 13:20:18 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 328F88445
-	for <grub-devel@gnu.org>; Sun, 26 Dec 2004 13:20:18 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id DBBF0C04A
-	for <grub-devel@gnu.org>; Sun, 26 Dec 2004 13:20:17 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CiZZZ-00072X-QB
+	for grub-devel@gnu.org; Sun, 26 Dec 2004 09:40:41 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CiZOk-00043t-Ng
+	for grub-devel@gnu.org; Sun, 26 Dec 2004 09:29:31 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 298A2F7698D0
+	for <grub-devel@gnu.org>; Sun, 26 Dec 2004 15:29:30 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	26 Dec 04 14:29:30 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 26 Dec 2004 15:29:42 +0100
+User-Agent: KMail/1.7.1
 References: <200412260238.58036.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 26 Dec 2004 12:19:36 +0000
-In-Reply-To: <200412260238.58036.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 26 Dec 2004 02:38:57 +0100")
-Message-ID: <87652pl09z.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	<87652pl09z.fsf@marco.marco-g.com>
+In-Reply-To: <87652pl09z.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-ca.han.nl
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200412261529.42676.okuji@enbug.org>
 Subject: Re: fosdem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,24 +45,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Dec 2004 12:32:10 -0000
+X-List-Received-Date: Sun, 26 Dec 2004 14:40:46 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Sunday 26 December 2004 13:19, Marco Gerards wrote:
+> I considered giving a talk about the internals of GRUB 2 in the Hurd
+> developers room, although I'm not sure if that talk will take place.
+> I am way too shy to give such public talk, sorry...
 
-> Does anybody want to present a lightening talk in FOSDEM:
->
-> http://www.fosdem.org/2005/index/news/visitors
+IHMO, you are the best one for such a talk, since you are the most 
+active developer currently (sorry that it's not me).
 
-I considered giving a talk about the internals of GRUB 2 in the Hurd
-developers room, although I'm not sure if that talk will take place.
-I am way too shy to give such public talk, sorry...
+I'd like to describe my idea. The meaning of attending a conference is, 
+in my definition, to meet people. With this opportunity, you can get 
+touch with other developers and sometimes they are extremely talented. 
+So this may give more developers, this may give you enlightenment (such 
+as really new ideas) or this may give you more good friends. In any 
+case, this is very useful for your life.
 
-Who on this mailing list will go to FOSDEM?  It would be nice if we
-could meet there so we can see each other in real life. :)
+And, the most effective way to begin talking with people is to make a 
+presentation, because people recognize how you look, your name, your 
+interest, etc., thus it becomes easier to speak something to you at the 
+first time.
 
-Thanks,
-Marco
+I understand that you hesitate. I had the same feeling when I was 
+younger. But it is not shameful to do a public talk at all. In 
+particular, if you make a good (or not bad) presentation, you would 
+feel satisfied. Even if it is a failure, you could grow thanks to this 
+experience, and you would definitely be able to make a better one next 
+time.
 
+I myself don't plan to do this, because I'm not active at the moment, I 
+think I will have to make one (not for GRUB, though) in LSM/RMLL next 
+year again, and I'd like someone else to do this. The last reason is 
+important for me, since becoming a presentator is the only way to 
+obtain public interest on you, if you are not the project maintainer. I 
+personally believe that all developers should be appreciated equally, 
+but people only see maintainers in reality. I feel this is unfair.
 
+> Who on this mailing list will go to FOSDEM?  It would be nice if we
+> could meet there so we can see each other in real life. :)
+
+I'm planning to go, perhaps only one day. It takes only one hour for me 
+to go to the university, so I have no reason to stay there.
+
+Okuji
 
 
