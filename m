@@ -1,47 +1,30 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B21P9-00048H-Ki
-	for mharc-grub-devel@gnu.org; Sat, 13 Mar 2004 00:09:47 -0500
+	id 1B23DJ-00019h-3v
+	for mharc-grub-devel@gnu.org; Sat, 13 Mar 2004 02:05:41 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B1hZP-0003Cr-B5
-	for grub-devel@gnu.org; Fri, 12 Mar 2004 02:59:03 -0500
+	id 1B238P-00005b-SP
+	for grub-devel@gnu.org; Sat, 13 Mar 2004 02:00:37 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B1QYo-00016I-BN
-	for grub-devel@gnu.org; Thu, 11 Mar 2004 08:49:49 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B1O7m-00033J-Qp
-	for grub-devel@gnu.org; Thu, 11 Mar 2004 06:13:14 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id BC37082F9; Thu, 11 Mar 2004 12:13:15 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 15327-09; Thu, 11 Mar 2004 12:13:14 +0100 (CET)
-Received: from mail.han.nl (mail.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 8744D8373; Thu, 11 Mar 2004 12:13:13 +0100 (CET)
-Received: from india.han.nl (india.han.nl [145.74.103.15])
-	by mail.han.nl (Postfix) with ESMTP
-	id 3C3DBC046; Thu, 11 Mar 2004 12:13:08 +0100 (CET)
-Received: by india.han.nl (Postfix, from userid 48)
-	id 1F8CB7865; Thu, 11 Mar 2004 12:13:07 +0100 (CET)
-Received: from 145.74.169.175 ( [145.74.169.175])
-	as user metgerards@localhost by webmail.han.nl with HTTP;
-	Thu, 11 Mar 2004 12:13:07 +0100
-Message-ID: <1079003587.405049c3ce1f2@webmail.han.nl>
-Date: Thu, 11 Mar 2004 12:13:07 +0100
-From: "M. Gerards" <metgerards@student.han.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>,
-	Sergey Matveychuk <sem@ciam.ru>
-References: <404B3E3B.8070403@ciam.ru>
-In-Reply-To: <404B3E3B.8070403@ciam.ru>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-User-Agent: Internet Messaging Program (IMP) 3.1
-X-Originating-IP: 145.74.169.175
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Cc: grub-devel@gnu.org
-Subject: Re: grub2 bug and question
+	id 1B1RLY-0000uB-2S
+	for grub-devel@gnu.org; Thu, 11 Mar 2004 09:40:11 -0500
+Received: from [193.45.208.6] (helo=griffin.skarpodata.com)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.30) id 1B1PmF-0004Wq-Be; Thu, 11 Mar 2004 07:59:07 -0500
+Received: from bushwacker (h227n3c1o1044.bredband.skanova.com [81.225.50.227])
+	by griffin.skarpodata.com (8.12.10/8.12.10) with SMTP id
+	i2BCruHQ027384; Thu, 11 Mar 2004 13:53:57 +0100
+Date: Thu, 11 Mar 2004 13:58:55 +0100
+From: Johan Rydberg <jrydberg@night.trouble.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-Id: <20040311135855.52a00682.jrydberg@night.trouble.net>
+In-Reply-To: <200403071235.50356.okuji@gnu.org>
+References: <200403071235.50356.okuji@gnu.org>
+X-Mailer: Sylpheed version 0.9.1 (GTK+ 1.2.10; i386-redhat-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Cc: 
+Subject: Re: from pupa to grub or grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -54,37 +37,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Mar 2004 05:09:46 -0000
+X-List-Received-Date: Sat, 13 Mar 2004 07:05:39 -0000
 
-Quoting Sergey Matveychuk <sem@ciam.ru>:
+"Yoshinori K. Okuji" <okuji@gnu.org> wrote:
 
-> Hello.
-> 
-> I've begun work with grub2 sources. There is some progress.
-> 
-> I've found a bug:
-> util/pupa-emu.c:main() - grub2 can't guess a root device because 
-> pupa_guess_root_device() called before pupa_util_biosdisk_init().
-> 
-> pupa_guess_root_device() use map[] before it's filled in 
-> pupa_util_biosdisk_init().
+: But I have one question: Which is better, GRUB 2 or GRUB? Since the code 
+: base is quite different, I think the distinction between GRUB and GRUB 
+: 2 is a good thing, although I prefer GRUB to GRUB 2 as a software name.
 
+Simpluy GRUB.  PUPA, or GRUB 2, as I see it, just version 2 of GRUB but
+the name is still GRUB.  I do not want to see any grub2_ prefixes in the
+code :)
 
-Thanks for the report.  I will have a look at this problem in the weekend.
-Can you descibe how I can reproduce your problem?
+-- 
+Johan Rydberg, Free Software Developer, Sweden
+http://rtmk.sf.net | http://www.nongnu.org/guss/
 
-> Question: it's looks like a root command get only disk name (root (hd0)) 
-> and don't understand old syntax: root (hd0,1,a)?
-
-My guess is that no one worked on BSD support.  There is something there, but I
-am not sure if it is tested.
-
-The root command will be removed and variables will be used instead.  For 
-example:
-
-root=(hd0,1)
-
---
-Marco
+Playing Uminski - Harder, Better, Faster, Stronger
 
 
