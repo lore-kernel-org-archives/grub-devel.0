@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Ch706-0002gt-Uu
-	for mharc-grub-devel@gnu.org; Wed, 22 Dec 2004 08:58:03 -0500
+	id 1Ch712-00031f-Ny
+	for mharc-grub-devel@gnu.org; Wed, 22 Dec 2004 08:59:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Ch703-0002gG-Kg
-	for grub-devel@gnu.org; Wed, 22 Dec 2004 08:57:59 -0500
+	id 1Ch710-00031J-7z
+	for grub-devel@gnu.org; Wed, 22 Dec 2004 08:58:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Ch701-0002fG-FY
-	for grub-devel@gnu.org; Wed, 22 Dec 2004 08:57:57 -0500
+	id 1Ch70y-00030W-Fw
+	for grub-devel@gnu.org; Wed, 22 Dec 2004 08:58:56 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Ch701-0002f6-5L
-	for grub-devel@gnu.org; Wed, 22 Dec 2004 08:57:57 -0500
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Ch70y-00030T-CO
+	for grub-devel@gnu.org; Wed, 22 Dec 2004 08:58:56 -0500
 Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ch6pH-0005H2-2f
-	for grub-devel@gnu.org; Wed, 22 Dec 2004 08:46:51 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ch6nd-0004jP-UI
+	for grub-devel@gnu.org; Wed, 22 Dec 2004 08:45:10 -0500
 Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 905F3F6A7260
-	for <grub-devel@gnu.org>; Wed, 22 Dec 2004 14:46:50 +0100 (CET)
+	by kotoba.storever.com (Postfix) with ESMTP id 378ABF6A7260
+	for <grub-devel@gnu.org>; Wed, 22 Dec 2004 14:45:08 +0100 (CET)
 Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	22 Dec 04 13:46:49 -0000
+	22 Dec 04 13:45:07 -0000
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 22 Dec 2004 14:46:54 +0100
+Date: Wed, 22 Dec 2004 14:45:10 +0100
 User-Agent: KMail/1.7.1
-References: <20041221183026.GA24393@ebed.etf.cuni.cz>
-	<20041222080752.GA17249@artax.karlin.mff.cuni.cz>
-	<20041222115107.GB1813@ebed.etf.cuni.cz>
-In-Reply-To: <20041222115107.GB1813@ebed.etf.cuni.cz>
+References: <41BEC01B.9020709@yahoo.fr> <41C5F65C.4080809@yahoo.fr>
+	<41C5F963.8010908@yahoo.fr>
+In-Reply-To: <41C5F963.8010908@yahoo.fr>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="iso-8859-1"
+  charset="iso-2022-jp"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200412221446.55084.okuji@enbug.org>
-Subject: Re: Grub and IR remote control?
+Message-Id: <200412221445.11392.okuji@enbug.org>
+Subject: Re: [PATCH] Re: [BUG] grub2 menu : freeze while initial drawing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,17 +45,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Dec 2004 13:58:00 -0000
+X-List-Received-Date: Wed, 22 Dec 2004 13:58:58 -0000
 
-On Wednesday 22 December 2004 12:51, Petr Tomasek wrote:
-> OK, but how long could it take until the grub2 will be included
-> in main linux distros (and be stable of course;)?
+On Sunday 19 December 2004 22:57, Vincent Pelletier wrote:
+> Here is the patch. :$
 
-You should ask that question to them rather than to us. We ourselves 
-don't make distributions.
+Thank you very much.
 
-It is undoubtful, however, that it would be faster if you contribute to 
-GRUB 2. We need more manpower.
+BTW, have you already assigned your copyright to the FSF? Probably I 
+will have to send the template of the request form.
 
 Okuji
 
