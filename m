@@ -1,36 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BjQ3V-0005Ni-FR
-	for mharc-grub-devel@gnu.org; Sat, 10 Jul 2004 18:10:49 -0400
+	id 1BjdN9-0006NT-DY
+	for mharc-grub-devel@gnu.org; Sun, 11 Jul 2004 08:23:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BjQ3U-0005NP-Ms
-	for grub-devel@gnu.org; Sat, 10 Jul 2004 18:10:48 -0400
+	id 1BjdN7-0006Jy-Mn
+	for grub-devel@gnu.org; Sun, 11 Jul 2004 08:23:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BjQ3T-0005ND-4O
-	for grub-devel@gnu.org; Sat, 10 Jul 2004 18:10:48 -0400
+	id 1BjdN5-0006Fq-PL
+	for grub-devel@gnu.org; Sun, 11 Jul 2004 08:23:57 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BjQ3T-0005NA-1k
-	for grub-devel@gnu.org; Sat, 10 Jul 2004 18:10:47 -0400
-Received: from [198.178.132.31] (helo=triton.iwu.edu)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BjQ14-000796-Fn
-	for grub-devel@gnu.org; Sat, 10 Jul 2004 18:08:18 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by postfilter.iwu.edu (Postfix) with ESMTP id 2B85D4C8D9
-	for <grub-devel@gnu.org>; Sat, 10 Jul 2004 17:08:13 -0500 (CDT)
-Received: from triton.iwu.edu ([127.0.0.1])
-	by localhost (triton [127.0.0.1]) (amavisd-new, port 10024) with ESMTP
-	id 21574-08 for <grub-devel@gnu.org>;
-	Sat, 10 Jul 2004 17:08:11 -0500 (CDT)
-Received: from sun.iwu.edu (sun.iwu.edu [198.178.132.10])
-	by triton.iwu.edu (Postfix) with ESMTP id AAA634C83F
-	for <grub-devel@gnu.org>; Sat, 10 Jul 2004 17:08:11 -0500 (CDT)
-Date: Sat, 10 Jul 2004 17:08:14 -0500 (CDT)
-From: Pat Riehecky <prieheck@iwu.edu>
-To: grub-devel@gnu.org
-Message-ID: <Pine.GSO.4.56.0407101703450.20585@sun.iwu.edu>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BjdN5-0006Fh-Kg
+	for grub-devel@gnu.org; Sun, 11 Jul 2004 08:23:55 -0400
+Received: from [213.153.32.151] (helo=smtp.salzburg-online.at)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.34) id 1BjdKK-0003En-Hh
+	for grub-devel@gnu.org; Sun, 11 Jul 2004 08:21:04 -0400
+Received: from [213.153.47.141] (helo=[10.145.62.44])
+	by smtp.salzburg-online.at with esmtp (Exim 4.33) id 1BjdKI-0002b1-Us
+	for grub-devel@gnu.org; Sun, 11 Jul 2004 14:21:03 +0200
+Message-ID: <40F13123.9010700@iname.com>
+Date: Sun, 11 Jul 2004 14:22:59 +0200
+From: "zuhans@iname.com" <zuhans@iname.com>
+User-Agent: Thunderbird 0.7.1 (Windows/20040626)
+X-Accept-Language: de-DE, de, en-us, en
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII
-X-Virus-Scanned: by amavisd-new at iwu.edu
-Subject: This is a question regarding other bootable devices
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: grub - multiboot - configuration-feature request
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,24 +39,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Jul 2004 22:10:48 -0000
+X-List-Received-Date: Sun, 11 Jul 2004 12:23:57 -0000
 
-I just recently found out about the existance of grub and read all the
-docs I could find, and was left with this question. Will grub2 support
-adding a cdrom to the list of bootable devices? As you can currently tell
-grub to boot from a scsi harddrive or ide harddrive in the same conf, I
-was wondering if grub2 would allow to set a cd device as a bootable media.
+hello,
 
-I hope that wasn't too confusing.
-pat
+now since years i try to co-work on linux (focus is still win xp) i had 
+lots of troubles with lilo and therefore came to grub. all the troubles 
+were gone!
 
------------------------------------------------------------------------------
-The lines which your eye falls on first here were written last.  Their
-purpose is to make yet another attempt to force into the form of a letter
-the detailed investigation which is sent to you herewith.  These lines
-correspond, then, with the last lines and together they form an envelope,
-thus indicating in an external way what interal proofs in many ways will
-convince you of, that this is a letter you are reading.
-~Kierkegaard
+all? no: one not so fine trouble is still here, and maybe with this new 
+version of grub could be cleared:
+
+installation of grub is e.g on my mandrake-linux-system. if i now want 
+to try another linux-distribution, every configuration-work is away. 
+although my windows-partition is still there.
+
+so my wish: the configuration-settings (and splash-files, and all other 
+important things, that i don't know of...) should be there on every (!) 
+partition of my computer. so if one partition has changed (maybe once 
+win xp ;-) ) my settings are still there (maybe with one info: os xy has 
+gone - or similar).
+
+would this be easy to be integrated?
+
+greetings from austria/europe
+hans horwath
+
 
 
