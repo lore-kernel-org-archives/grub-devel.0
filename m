@@ -1,47 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CaGjK-0005DW-MW
-	for mharc-grub-devel@gnu.org; Fri, 03 Dec 2004 11:56:26 -0500
+	id 1CaGs2-0008U9-8E
+	for mharc-grub-devel@gnu.org; Fri, 03 Dec 2004 12:05:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CaGjJ-0005D2-35
-	for grub-devel@gnu.org; Fri, 03 Dec 2004 11:56:25 -0500
+	id 1CaGrz-0008Rq-UJ
+	for grub-devel@gnu.org; Fri, 03 Dec 2004 12:05:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CaGjH-0005Cb-TX
-	for grub-devel@gnu.org; Fri, 03 Dec 2004 11:56:24 -0500
+	id 1CaGrz-0008R6-4v
+	for grub-devel@gnu.org; Fri, 03 Dec 2004 12:05:23 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CaGjH-0005CH-P2
-	for grub-devel@gnu.org; Fri, 03 Dec 2004 11:56:23 -0500
-Received: from [32.97.110.131] (helo=e33.co.us.ibm.com)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1CaGZX-0003E6-Dy
-	for grub-devel@gnu.org; Fri, 03 Dec 2004 11:46:19 -0500
-Received: from westrelay03.boulder.ibm.com (westrelay03.boulder.ibm.com
-	[9.17.195.12])
-	by e33.co.us.ibm.com (8.12.10/8.12.9) with ESMTP id iB3GkHDr422982
-	for <grub-devel@gnu.org>; Fri, 3 Dec 2004 11:46:17 -0500
-Received: from d03av01.boulder.ibm.com (d03av01.boulder.ibm.com [9.17.195.167])
-	by westrelay03.boulder.ibm.com (8.12.10/NCO/VER6.6) with ESMTP id
-	iB3Gk2jl217470
-	for <grub-devel@gnu.org>; Fri, 3 Dec 2004 09:46:17 -0700
-Received: from d03av01.boulder.ibm.com (loopback [127.0.0.1])
-	by d03av01.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
-	iB3Gk245015867
-	for <grub-devel@gnu.org>; Fri, 3 Dec 2004 09:46:02 -0700
-Received: from [10.0.0.2] (sig-9-65-60-112.mts.ibm.com [9.65.60.112])
-	by d03av01.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
-	iB3Gk1A7015852
-	for <grub-devel@gnu.org>; Fri, 3 Dec 2004 09:46:02 -0700
-Mime-Version: 1.0 (Apple Message framework v619)
-In-Reply-To: <871xe7l5ve.fsf@marco.marco-g.com>
-References: <20041203053646.GA22463@miracle> <87mzwvlf4o.fsf@marco.marco-g.com>
-	<95B8E280-453E-11D9-A999-000A95A0560C@penguinppc.org>
-	<871xe7l5ve.fsf@marco.marco-g.com>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <CEBF73DC-454A-11D9-A999-000A95A0560C@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Fri, 3 Dec 2004 10:45:58 -0600
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.619)
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CaGry-0008Qu-Uo
+	for grub-devel@gnu.org; Fri, 03 Dec 2004 12:05:23 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CaGi5-00056w-As
+	for grub-devel@gnu.org; Fri, 03 Dec 2004 11:55:09 -0500
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id DA255B072; Fri,  3 Dec 2004 17:14:39 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 29344-06; Fri,  3 Dec 2004 17:14:38 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id 22619B024; Fri,  3 Dec 2004 17:14:38 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP
+	id C75DDC04A; Fri,  3 Dec 2004 17:14:37 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
+To: Johan Rydberg <jrydberg@night.trouble.net>
+References: <20041203053646.GA22463@miracle>
+	<87mzwvlf4o.fsf@marco.marco-g.com> <87fz2ntrtc.fsf@night.trouble.net>
+	<87acsvlb8y.fsf@marco.marco-g.com> <877jnztnx2.fsf@night.trouble.net>
+	<87653jl86n.fsf@marco.marco-g.com> <87r7m7s70b.fsf@night.trouble.net>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 03 Dec 2004 16:13:29 +0000
+In-Reply-To: <87r7m7s70b.fsf@night.trouble.net> (Johan Rydberg's message of
+	"Fri, 03 Dec 2004 17:04:20 +0100")
+Message-ID: <87wtvzjr6e.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 Subject: Re: [ppc patch] grub-mkimage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -55,37 +54,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Dec 2004 16:56:25 -0000
+X-List-Received-Date: Fri, 03 Dec 2004 17:05:24 -0000
 
-On Dec 3, 2004, at 10:10 AM, Marco Gerards wrote:
+Johan Rydberg <jrydberg@night.trouble.net> writes:
+
+> Marco Gerards <metgerards@student.han.nl> writes:
 >
->>> AS Hollis said, I'm working on the relocator for PPC at the moment.
->>> It is quite easy, but PPC_REL24 is a bit more complex.  It is used 
->>> for
->>> relative jumps.  That means the module should be loaded close to
->>> grubof, which IMHO really sucks...
->>
->> 24-bit offsets give you a 16 MiB range, is that really a problem?
+>> Isn't that impossible because GRUB has its own GOT?  I mean: GRUB has
+>> to lookup all symbols itself, etc.  If I am wrong, I have no idea how
+>> to do it.
 >
-> The modules are loaded into the free memory of grubof.  And grubof is
-> loaded to where it is linked, IIRC.  So I think that would cause
-> problems. :)
+> As I said to you off-line, the GOT-track might not be worth even
+> exploring.  Instead, at least in my opinion, move the modules within
+> the calling range of the "b" insn ; thus eliminating chances of
+> overflows.
 
-I don't understand this. By "free memory of grubof" do you mean the 
-heap? Right now, grubof is linked and loaded at 0x200000 (size is 
-~100KiB right now), and uses memory from 0x4000 to 0x200000 as heap 
-space. That means the heap is well within the 16MiB 24-bit offset 
-range.
+Right, but that is quite difficult.
 
-Above grubof, we don't have much to worry about (on any system I know 
-of) until 0x400000, which leaves about 1.5 MiB of totally unused space 
-just above us. That space also falls well within the 24-bit offset 
-range.
+grubof is loaded by open firmware.  The module is loaded to malloc'ed
+memory which can be completely somewhere else.  But I will think about
+how to get those in each other's reach.
 
-So why is there a problem finding a place to put modules that's close 
-to grubof?
-
--Hollis
+Thanks,
+Marco
 
 
 
