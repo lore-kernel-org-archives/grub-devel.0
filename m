@@ -1,44 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CAF80-0001uA-5k
-	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2004 17:58:20 -0400
+	id 1CAFck-0000g0-N9
+	for mharc-grub-devel@gnu.org; Wed, 22 Sep 2004 18:30:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CAF7x-0001te-V0
-	for grub-devel@gnu.org; Wed, 22 Sep 2004 17:58:18 -0400
+	id 1CAFcf-0000cO-W0
+	for grub-devel@gnu.org; Wed, 22 Sep 2004 18:30:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CAF7x-0001tL-CC
-	for grub-devel@gnu.org; Wed, 22 Sep 2004 17:58:17 -0400
+	id 1CAFcd-0000bT-Vd
+	for grub-devel@gnu.org; Wed, 22 Sep 2004 18:30:01 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CAF7x-0001tI-86
-	for grub-devel@gnu.org; Wed, 22 Sep 2004 17:58:17 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CAF1Z-0004C1-Sz
-	for grub-devel@gnu.org; Wed, 22 Sep 2004 17:51:42 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 6EE9B84B1
-	for <grub-devel@gnu.org>; Wed, 22 Sep 2004 23:51:41 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 08504-05 for <grub-devel@gnu.org>;
-	Wed, 22 Sep 2004 23:51:39 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 3D9F384A9
-	for <grub-devel@gnu.org>; Wed, 22 Sep 2004 23:51:39 +0200 (CEST)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id E332AC046
-	for <grub-devel@gnu.org>; Wed, 22 Sep 2004 23:51:38 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: grub-devel@gnu.org
-References: <20040922210450.GA14377@artax.karlin.mff.cuni.cz>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 22 Sep 2004 21:51:45 +0000
-In-Reply-To: <20040922210450.GA14377@artax.karlin.mff.cuni.cz> (Tomas
-	Ebenlendr's message of "Wed, 22 Sep 2004 23:04:50 +0200")
-Message-ID: <87llf2m0pa.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CAFcd-0000b1-Qw
+	for grub-devel@gnu.org; Wed, 22 Sep 2004 18:29:59 -0400
+Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CAFWc-0002Lh-CK
+	for grub-devel@gnu.org; Wed, 22 Sep 2004 18:23:46 -0400
+Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
+	id 2BFE54152; Thu, 23 Sep 2004 00:22:19 +0200 (CEST)
+Date: Thu, 23 Sep 2004 00:22:19 +0200
+From: Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20040922222219.GB20249@artax.karlin.mff.cuni.cz>
+Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20040922204335.GA13571@artax.karlin.mff.cuni.cz>
+	<87u0tqm1wb.fsf@marco.marco-g.com>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: automagic module loading - normal commands
+Content-Disposition: inline
+In-Reply-To: <87u0tqm1wb.fsf@marco.marco-g.com>
+User-Agent: Mutt/1.5.6i
+Subject: Re: hostfs patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,101 +40,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Sep 2004 21:58:18 -0000
+X-List-Received-Date: Wed, 22 Sep 2004 22:30:05 -0000
 
-Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz> writes:
-
-> I want to do better my autocmd patch. Now it reads file autocmd.lst in
-> root directory. (this can be changed via variable 'autocmd'). I have
-> following questions:
->     - Do we want to have special file like autocmd.lst? Or
->       to 'probe' all modules: read a module, and read from some special
->       elf section supported commands? Or both? (Or other way to decide
->       which module to load?)
-
-I think a autocmd.lst file is not that nice.  In that case you would
-have to add every module manually to it.
-
-Here are some comments.  I did not read the patch in detail so I
-missed a lot I wanted to ask you about, I guess.
-
-Did you make sure commands that did not get autoloaded won't we
-automatically removed?  Or doesn't that ever happen?
-
->     - Do we want to have automatic module loading hardcoded? Or should
->       there be a generic interface, so some other module will drive
->       automatic module loading?
-
-I don't understand what you mean.
-
-> 	  Or from *.c (by preprocessing and greping, such as symbols
-> 	  are from *.h)
-> 	  Or else way?
-
-Perhaps by grepping for register_command or so?  But as I said IMHO
-autocmd.lst is not the right thing to do.
-
-> I can implement any solution. Just feel free and say your opinion about
-> this. (And other things that you like/dislike on the patch.)
-
-Cool!
-
-> Here is current version: (warning patch may be not aplicable, see date of
-> files, to know version of grub).
+> I don't see this change in the changelog.  Please put every change you
+> make in the changelog and please make sure everything you describe in
+> the changelog entry can be found in that patch.
 
 Ok.
 
-> +static grub_autocmd_list_t * grub_autocmd_list = 0;
+> > diff -rupN -x CVS -x '*.mk' grub2_savannah/kern/dl.c grub2_wodiff/kern/dl.c
+> > --- grub2_savannah/kern/dl.c	2004-08-12 23:39:00.000000000 +0200
+> > +++ grub2_wodiff/kern/dl.c	2004-08-12 23:48:50.000000000 +0200
+> > @@ -548,7 +548,8 @@ grub_dl_load_file (const char *filename)
+> >      goto failed;
+> >  
+> >    mod = grub_dl_load_core (core, size);
+> > -  mod->ref_count = 0;
+> > +  if (mod)
+> > +    mod->ref_count = 0;
+> 
+> Perhaps an error code should be returned as well, no?
+>
 
-Can you remove the space for grub_autocmd_list?
+I think that error code and return value is correct, there was only
+segfault in error case (in grub-emu).
 
-> +  char *cmdname = 0, *modulename = 0, *pos, *end;
+> > +      if (hook (d->name))
+> > +	return 1;
+> 
+> This looks funny... Is my mailclient or brain screwing things up or is
+> this a tab?
+> 
+Yes there is ascii 9 character, should there be spaces?
 
-Can you split this up?
+> > +  disk->total_sectors = 1234;
+> 
+> Why 1234?  Can't it be set to 0?  If I fill in a bogus value, I
+> usually use -1 because it is so obvious it is bogus...
+> 
+Hmm, I probably forgot comment there. Some other fs considers disk bad,
+if it is too small and cannot read some sectors at beginning of it. This
+will stop fs autodetection too early to probe hostfs. This may be a bug,
+but that you will know better than me. (If other error than
+GRUB_ERR_BAD_FS is returned by fs, autodetection stops, So i implemented
+grub_util_fakedisk_read, to return GRUB_ERR_BAD_FS. grub_disk_read() or
+how is the correct name, will first look if sector is in range and then
+runs grub_<disk_driver>_read(), otherwise returns some error different
+form BAD_FS and filesystem will only propagate it.)
 
-> +	  /* Not goto failed. Preserve old setting here.  */
 
-After 'failed.' two spaces.  We use spacing as used in the USE (AFAIK).
+> > +/* FIXME grub consider the fs in utf-8 => use only ascii (0-127) chars.  */
+> 
+> GRUB uses UTF-8 for filesystems.  So in that case everything can be
+> used (0-255), no?
+> 
+One must have utf-8 locale, or something similar set. Otherwise (as in my case)
+file names are in iso-8859-2, or other charset. That is very
+incompatible with utf-8, because 128-255 means that it is not one-byte
+character in utf-8. So such character can mangle next charactes as well.
+I didn't tried to fix this, because grub is not considered to access
+files with non ascii characters.
 
-> +grub_autocmd_set (struct grub_env_var * env)
 
-The space before env.
+> > +  /* Maybe loop to get as most as possible should be here, may be not.  */
+> > +  rv = read ((int) file->data, buf, len);
+> 
+> I think you should loop when using read because it can return with not
+> all requested data read.  But I am not a POSIX expert so I can be
+> wrong here.
+> 
+Okay, I will fix it. This was just first implementation, and it worked.
+(I guess that every file is regular file on local filesystem, then this
+works perfectly. I will probably choose to return error on EAGAIN,
+because we don't need to support this. (anyway, POSIX should not return
+EAGAIN if O_NONBLOCK is not set).
 
-> +  char * prefix = grub_env_get("prefix");
+> > +  while ((dent = readdir (dir)) != 0)
+> 
+> [...]
+> 
+> > +      lstat (pathbuf, &stent);
+> 
+> Can these functions fail?
+Don't know. I will read manpages, and try to figure it out.
 
-char *prefix = grub_env_get ("prefix");
+I agree all other comments, and I will fix the patch in that way.
 
-> +
-> +  p = grub_strchr (env->value, '/');
-
-Is this to look up filenames / devices?  In that case see the patch I
-applied today and the discussion about slashes in device names.   In
-that case you should do the same to make sure it works on all machines.
-
-> +    return grub_autocmd_read(env->value, grub_autocmd_count < 0);
-
-Missing space.
-
-> +  char * fname;
-
-char *fname;
-
-> +  grub_register_variable_hook("autocmd", 0, grub_autocmd_set);
-
-> +    grub_env_set("autocmd",fname);
-
-Missing space.
-
-> +  grub_register_variable_hook("autocmd", 0, 0);
-
-...
-
-> +  grub_autocmd_read(0, 0);
-
-...
-
-Thanks,
-Marco
+-- 
+                                 Tomas 'ebi' Ebenlendr
+                                 http://get.to/ebik
+                                 PF 2004.72675739349
 
 
 
