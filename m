@@ -1,35 +1,36 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1BE8PP-0002fP-C6
-	for mharc-grub-devel@gnu.org; Thu, 15 Apr 2004 11:04:07 -0400
+	id 1BFdzl-0001pj-S0
+	for mharc-grub-devel@gnu.org; Mon, 19 Apr 2004 14:59:53 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1BE8EI-0008UZ-6N
-	for grub-devel@gnu.org; Thu, 15 Apr 2004 10:52:38 -0400
+	id 1BFdzi-0001oQ-Ma
+	for grub-devel@gnu.org; Mon, 19 Apr 2004 14:59:50 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1BE7nF-0001kS-3J
-	for grub-devel@gnu.org; Thu, 15 Apr 2004 10:25:12 -0400
-Received: from [212.227.126.183] (helo=moutng.kundenserver.de)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BE7nE-0001js-Dt
-	for grub-devel@gnu.org; Thu, 15 Apr 2004 10:24:40 -0400
-Received: from [212.227.126.209] (helo=mrelayng.kundenserver.de)
-	by moutng.kundenserver.de with esmtp (Exim 3.35 #1)
-	id 1BE7nD-0003Up-00
-	for grub-devel@gnu.org; Thu, 15 Apr 2004 16:24:39 +0200
-Received: from [62.245.178.2] (helo=paceblade.com)
-	by mrelayng.kundenserver.de with asmtp (TLSv1:RC4-MD5:128)
-	(Exim 3.35 #1) id 1BE7nD-0003fo-00
-	for grub-devel@gnu.org; Thu, 15 Apr 2004 16:24:39 +0200
-Message-ID: <407E9C0A.8040509@paceblade.com>
-Date: Thu, 15 Apr 2004 16:28:26 +0200
-From: Robert Woerle <robert@paceblade.com>
-User-Agent: Mozilla/5.0 (X11; U; Linux i686; de-AT; rv:1.6) Gecko/20040113
-X-Accept-Language: de, en, de-at, en-us
+	id 1BFdz8-0001dV-K0
+	for grub-devel@gnu.org; Mon, 19 Apr 2004 14:59:47 -0400
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BFdJx-0001XV-C1
+	for grub-devel@gnu.org; Mon, 19 Apr 2004 14:16:41 -0400
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 116B370024
+	for <grub-devel@gnu.org>; Mon, 19 Apr 2004 21:16:02 +0300 (EEST)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 03370-01 for <grub-devel@gnu.org>;
+	Mon, 19 Apr 2004 21:16:01 +0300 (EEST)
+Received: from nic.fi (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id BDAB47009B
+	for <grub-devel@gnu.org>; Mon, 19 Apr 2004 21:15:56 +0300 (EEST)
+Message-ID: <408417C4.4050907@nic.fi>
+Date: Mon, 19 Apr 2004 21:17:40 +0300
+From: chaac <chaac@nic.fi>
+User-Agent: Mozilla Thunderbird 0.5 (Windows/20040414)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-To: grub-devel@gnu.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: kundenserver.de abuse@kundenserver.de
-	auth:b4ac6117e991eeeca15f2be66d9fb0df
-Subject: additional keycodes under grub
+X-Virus-Scanned: at lut.fi
+Content-Transfer-Encoding: quoted-printable
+Subject: Is TODO list up to date?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -42,47 +43,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Apr 2004 15:04:05 -0000
+X-List-Received-Date: Mon, 19 Apr 2004 18:59:51 -0000
 
-Hi
+Hi,
 
-i am developer for our Tablet PC which we now ship with Linux ...
+I might have some interest to help coding grub2, so I was wondering=20
+where I could best put my skills. Is TODO list up to date?
 
-So this will be a unit without keyboard ( only touchscreen ) and i need 
-to have grub understand some more keycodes ..
-
-by this i can then use 3 keys which are at the Tablet to do Arrow 
-up/down and enter .
-
-So then someone can choose at the grub menu also without keyboard ...
-
-Where do i ve to implement my keycodes/ scancode ??
-
-Robert
--- 
-____________________________________
-*Robert Woerle
-*
-*Technical Product Manager
-Linux Development
-
-2L Computers BV*
-*
-*Niederlassung Deutschland*
-*Pace/Blade/ /- /Commodore - Conceptronic*
-** 
-*
-phone: 	+49 89 552 999 34
-fax: 	+49 89 552 999 10
-email: 	robert@paceblade.com <mailto:robert@paceblade.com>
-web: 	http://www.paceblade.com <http://www.paceblade.com/>
-_____________________________________
-
-
-
-
-
-
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
 
