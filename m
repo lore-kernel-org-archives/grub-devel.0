@@ -1,33 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DGi2B-0006hm-Dg
-	for mharc-grub-devel@gnu.org; Wed, 30 Mar 2005 13:35:19 -0500
+	id 1DHGZN-0006BG-Dx
+	for mharc-grub-devel@gnu.org; Fri, 01 Apr 2005 02:27:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DGi29-0006hA-65
-	for grub-devel@gnu.org; Wed, 30 Mar 2005 13:35:17 -0500
+	id 1DHGZE-00067y-91
+	for grub-devel@gnu.org; Fri, 01 Apr 2005 02:27:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DGhzg-00060B-30
-	for grub-devel@gnu.org; Wed, 30 Mar 2005 13:32:53 -0500
+	id 1DHGZ5-00065x-4J
+	for grub-devel@gnu.org; Fri, 01 Apr 2005 02:27:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DGhzX-0005w4-4d
-	for grub-devel@gnu.org; Wed, 30 Mar 2005 13:32:35 -0500
-Received: from [194.158.229.33] (helo=mail-fs.sunrise.ch)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DGhhX-000355-DP
-	for grub-devel@gnu.org; Wed, 30 Mar 2005 13:13:59 -0500
-Received: from perle (62.167.133.41) by mail-fs.sunrise.ch (7.0.042)
-	id 422D8D2C007FFF09 for grub-devel@gnu.org;
-	Wed, 30 Mar 2005 20:13:58 +0200
-Message-ID: <422D8D2C007FFF09@mta-fs-be-04.sunrise.ch> (added by
-	postmaster@sunrise.ch)
-From: "Nicolas Weidmann" <weidmann@acm.org>
-To: <grub-devel@gnu.org>
-Date: Wed, 30 Mar 2005 20:13:53 +0200
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DHGZ3-0005zz-OM
+	for grub-devel@gnu.org; Fri, 01 Apr 2005 02:27:33 -0500
+Received: from [64.233.170.206] (helo=rproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DHGCN-0002V3-Qd
+	for grub-devel@gnu.org; Fri, 01 Apr 2005 02:04:07 -0500
+Received: by rproxy.gmail.com with SMTP id c16so707080rne
+	for <grub-devel@gnu.org>; Thu, 31 Mar 2005 23:04:07 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:user-agent:x-accept-language:mime-version:to:subject:content-type:content-transfer-encoding;
+	b=K4rTEGDuRxSmwx2ByUOK2+/WYgauz9maA4bfVni4Y9+Z7YCv3Hi/ufc8eV148goJ5H5fUjTKw39nVtoN9AgPFuSUCosJKPSCdp7Ljqr3EDs8NeBae4x7KbU2HZmeJsFnAaXxDpI5C2wvReN4YLe6ODhCrtbOp9dOeyrnBVjbb0I=
+Received: by 10.39.1.30 with SMTP id d30mr1586617rni;
+	Thu, 31 Mar 2005 23:04:06 -0800 (PST)
+Received: from ?218.9.121.249? ([218.9.121.249])
+	by mx.gmail.com with ESMTP id h18sm494649rnb.2005.03.31.23.04.04;
+	Thu, 31 Mar 2005 23:04:06 -0800 (PST)
+Message-ID: <424CF241.3030306@gmail.com>
+Date: Fri, 01 Apr 2005 15:03:29 +0800
+From: Hanzac Chen <hanzac@gmail.com>
+User-Agent: Mozilla Thunderbird 1.0 (Windows/20041206)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----=_NextPart_000_0000_01C53565.00CD7100"
-X-Mailer: Microsoft Office Outlook, Build 11.0.5510
-Thread-Index: AcU1VDsqxEb0yPGcSAmSjQC0C0iA3Q==
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180
-Subject: Will there be some memory available below 640Kb for the loaded OS
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: Test GRUB2 compiled by MingW
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,220 +45,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Mar 2005 18:35:17 -0000
-
-This is a multi-part message in MIME format.
-
-------=_NextPart_000_0000_01C53565.00CD7100
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+X-List-Received-Date: Fri, 01 Apr 2005 07:27:47 -0000
 
 Hi,
 
- 
+After I get the GRUB2 successfully compiled by MingW (since it now can
+handle binary output with its latest version of binutils), I can't boot
+it after making the image according to the README.
 
-I would like to know if the Grub2 will leave some predefined memory area
-below the 640Kb?
+1. boot it with QEMU, got "GRUB loading kernel..." then it seemed to be
+dead.
+2. boot it with Bochs, got a little bit further and displayed "no upper
+memory".
 
- 
+BTW: When generate the kernel_syms.lst, every symbol should have a
+underline at the beginning when compiling with some kind of compiler
+like MingW.
 
-I asked this question long ago for the first version of Grub and got no
-positive answer to it.
-
- 
-
-The reason I ask is that I have an OS, in ELF format, that relies on the
-physical pages to be loaded and not on the virtual pages.
-
- 
-
-It allows me to have a full ELF executable that has the most part of the
-code above 1Mb and that is located above 3Gb in virtual memory.
-
-I also have the SMP boot code below the 640Kb. This SMP boot code has its
-virtual pages matching the physical pages.
-
- 
-
-I am interested in using a grub (grub2) but I don't want to mess around.
-
- 
-
-(I know that grub currently does not load executables based on the physical
-pages).
-
- 
-
-Will there be an area of those first 640Kb of memory that grub will not use?
-
- 
-
-Thank you,
-
- 
-
- 
-
-Nicolas
-
-
-------=_NextPart_000_0000_01C53565.00CD7100
-Content-Type: text/html;
-	charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
-xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns=3D"http://www.w3.org/TR/REC-html40">
-
-<head>
-<META HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
-charset=3Dus-ascii">
-<meta name=3DGenerator content=3D"Microsoft Word 11 (filtered medium)">
-<style>
-<!--
- /* Style Definitions */
- p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0cm;
-	margin-bottom:.0001pt;
-	font-size:12.0pt;
-	font-family:"Times New Roman";}
-a:link, span.MsoHyperlink
-	{color:blue;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{color:purple;
-	text-decoration:underline;}
-span.EmailStyle17
-	{mso-style-type:personal-compose;
-	font-family:Arial;
-	color:windowtext;}
-@page Section1
-	{size:595.3pt 841.9pt;
-	margin:70.85pt 70.85pt 70.85pt 70.85pt;}
-div.Section1
-	{page:Section1;}
--->
-</style>
-
-</head>
-
-<body lang=3DFR link=3Dblue vlink=3Dpurple>
-
-<div class=3DSection1>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DFR-CH =
-style=3D'font-size:
-10.0pt;font-family:Arial'>Hi,<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DFR-CH =
-style=3D'font-size:
-10.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'>I would like to know if the Grub2 will leave =
-some
-predefined memory area below the 640Kb?<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'>I asked this question long ago for the first =
-version
-of Grub and got no positive answer to it.<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'>The reason I ask is that I have an OS, in ELF =
-format,
-that relies on the physical pages to be loaded and not on the virtual =
-pages.<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'>It allows me to have a full ELF executable =
-that has
-the most part of the code above 1Mb and that is located above 3Gb in =
-virtual
-memory.<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'>I also have the SMP boot code below the 640Kb. =
-This
-SMP boot code has its virtual pages matching the physical =
-pages.<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'>I am interested in using a grub (grub2) but I =
-don&#8217;t
-want to mess around.<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'>(I know that grub currently does not load =
-executables
-based on the physical pages).<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'>Will there be an area of those first 640Kb of =
-memory that
-grub will not use?<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'>Thank you,<o:p></o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'><o:p>&nbsp;</o:p></span></font></p>
-
-<p class=3DMsoNormal><font size=3D2 face=3DArial><span lang=3DEN-US =
-style=3D'font-size:
-10.0pt;font-family:Arial'>Nicolas<o:p></o:p></span></font></p>
-
-</div>
-
-</body>
-
-</html>
-
-------=_NextPart_000_0000_01C53565.00CD7100--
+Bye,
+Hanzac
 
 
 
