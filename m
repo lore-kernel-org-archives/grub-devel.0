@@ -1,36 +1,29 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1BI5ws-00040o-V9
-	for mharc-grub-devel@gnu.org; Mon, 26 Apr 2004 09:15:02 -0400
+	id 1BI6W7-0006Yr-K2
+	for mharc-grub-devel@gnu.org; Mon, 26 Apr 2004 09:51:27 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1BI5wq-0003zn-15
-	for grub-devel@gnu.org; Mon, 26 Apr 2004 09:15:00 -0400
+	id 1BI6HH-0001Ng-Gq
+	for grub-devel@gnu.org; Mon, 26 Apr 2004 09:36:07 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1BI4ZQ-0006Dn-Cx
-	for grub-devel@gnu.org; Mon, 26 Apr 2004 07:47:15 -0400
-Received: from [213.228.0.62] (helo=postfix4-1.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BI4Sh-0004BP-Pt
-	for grub-devel@gnu.org; Mon, 26 Apr 2004 07:39:47 -0400
-Received: from openbrick.enbug.org (boitelle-1-82-66-127-114.fbx.proxad.net
-	[82.66.127.114])
-	by postfix4-1.free.fr (Postfix) with ESMTP id 51865FE88B
-	for <grub-devel@gnu.org>; Mon, 26 Apr 2004 13:39:47 +0200 (CEST)
-Received: from localhost (localhost [127.0.0.1])
-	by openbrick.enbug.org (Postfix) with ESMTP id B9EC7177500
-	for <grub-devel@gnu.org>; Mon, 26 Apr 2004 15:40:52 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	id 1BI6GV-00017o-3L
+	for grub-devel@gnu.org; Mon, 26 Apr 2004 09:35:50 -0400
+Received: from [212.123.84.93] (helo=mail-relay-3.tiscali.i)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BI6Ah-0008ER-Ji
+	for grub-devel@gnu.org; Mon, 26 Apr 2004 09:29:19 -0400
+Received: from localhost (82.84.233.246) by mail-relay-3.tiscali.i (7.0.027)
+	id 408C9090000142A2 for grub-devel@gnu.org;
+	Mon, 26 Apr 2004 15:29:18 +0200
+Date: Mon, 26 Apr 2004 15:29:11 +0200
+From: Daniele Bellucci <belch@linux.it>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 26 Apr 2004 13:43:08 +0200
-User-Agent: KMail/1.5.3
+Message-ID: <20040426132910.GA9541@charlie.minidns.net>
 References: <Pine.LNX.4.58.0404252247270.6024@firda.uninett.no>
 	<20040426074821.GA2298@charlie.minidns.net>
-In-Reply-To: <20040426074821.GA2298@charlie.minidns.net>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+	<200404261343.08121.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200404261343.08121.okuji@enbug.org>
+In-Reply-To: <200404261343.08121.okuji@enbug.org>
 Subject: Re: simple telnet/ssh frontend?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -44,16 +37,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Apr 2004 13:15:01 -0000
+X-List-Received-Date: Mon, 26 Apr 2004 13:51:25 -0000
 
-On Monday 26 April 2004 09:48, Daniele Bellucci wrote:
-> At the moment we only have a netpoll based UDP stack .. no TCP ..
-> btw, it would be fine to have a netconsole over UDP
+On Mon, Apr 26, 2004 at 01:43:08PM +0200, Yoshinori K. Okuji wrote:
+|On Monday 26 April 2004 09:48, Daniele Bellucci wrote:
+|> At the moment we only have a netpoll based UDP stack .. no TCP ..
+|> btw, it would be fine to have a netconsole over UDP
+|
+|No, we don't have even UDP for now. Why are you talking about GRUB 
+|legacy in GRUB 2 mailing list?
 
-No, we don't have even UDP for now. Why are you talking about GRUB 
-legacy in GRUB 2 mailing list?
+whoops, sorry :(
+i get confused with GRUB 1
 
-Okuji
 
+
+-- 
+
+[Daniele]
 
 
