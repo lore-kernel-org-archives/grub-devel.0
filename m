@@ -1,44 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CI40B-0004Nn-AN
-	for mharc-grub-devel@gnu.org; Thu, 14 Oct 2004 07:42:35 -0400
+	id 1CI71B-0005GZ-HU
+	for mharc-grub-devel@gnu.org; Thu, 14 Oct 2004 10:55:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CI409-0004NQ-FK
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:42:33 -0400
+	id 1CI71A-0005GR-Br
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 10:55:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CI408-0004Mo-DL
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:42:32 -0400
+	id 1CI719-0005GF-V1
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 10:55:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CI408-0004Ml-BN
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:42:32 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CI3sk-0003K8-76
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:34:54 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id B97248DB0
-	for <grub-devel@gnu.org>; Thu, 14 Oct 2004 13:34:53 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 28050-02 for <grub-devel@gnu.org>;
-	Thu, 14 Oct 2004 13:34:52 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 019648C6F
-	for <grub-devel@gnu.org>; Thu, 14 Oct 2004 13:34:52 +0200 (CEST)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 624D9C045
-	for <grub-devel@gnu.org>; Thu, 14 Oct 2004 13:34:49 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CI719-0005GC-R2
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 10:55:47 -0400
+Received: from [207.217.120.253] (helo=audiogram.mail.pas.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CI6u2-0006KG-A8
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 10:48:26 -0400
+Received: from bi01p1.co.us.ibm.com ([32.97.110.142] helo=[10.0.0.2])
+	by audiogram.mail.pas.earthlink.net with asmtp (Exim 4.34)
+	id 1CI6u1-0006hb-M8
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:48:25 -0700
+Mime-Version: 1.0 (Apple Message framework v619)
+In-Reply-To: <D718362E-1C05-11D9-AD2F-000A95A0560C@penguinppc.org>
+References: <D718362E-1C05-11D9-AD2F-000A95A0560C@penguinppc.org>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <17BF93EC-1DF0-11D9-84B9-000A95A0560C@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Thu, 14 Oct 2004 09:48:21 -0500
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200410091742.27861.T.E.Baldwin99@members.leeds.ac.uk>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 14 Oct 2004 11:34:48 +0000
-In-Reply-To: <200410091742.27861.T.E.Baldwin99@members.leeds.ac.uk> (Timothy
-	Baldwin's message of "Sat, 9 Oct 2004 17:42:20 +0100")
-Message-ID: <87655djzxj.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: [patch] Dynamic Loader Bugs
+X-Mailer: Apple Mail (2.619)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79399151e190de41b22386e1e4f69b01e0350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 32.97.110.142
+Subject: Re: [ppc] ASFLAGS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,40 +42,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Oct 2004 11:42:33 -0000
+X-List-Received-Date: Thu, 14 Oct 2004 14:55:48 -0000
 
-Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
+On Oct 11, 2004, at 11:18 PM, Hollis Blanchard wrote:
 
-> 1. Gcc 3.4 will delete the module initialization and finalisation functions as 
-> they appear to be unused.
-
-Why do you use the used attribute here?  Isn't that what is default?
-
-> 2. grub_dl_load_file contains a null pointer dereference.
-
-Right.  I have seen this bug too.
-
-> 3. The modules contain common symbols, which the dynamic loader can't handle.
-
-What does this mean?  Can you give an example about this.
-
-> 4. The dynamic loader uses the size of common symbols as their address, 
-> instead of returning an error.
+> I'm noticing that COMMON_ASFLAGS in conf/powerpc-ieee1275.rmk is never 
+> used (in the .mk file). crt0.S is compiled using CFLAGS just like all 
+> the .c files. genmk.rb seems to have code to account for .c vs .S, but 
+> it's not working.
 >
-> Attached is a patch which fixes points 1 to 3.
+> It currently reads like this:
+> 	COMMON_ASFLAGS = -nostdinc -fno-builtin -D__ASSEMBLY__
+>
+> The first two flags are inappropriate for assembly files, and nothing 
+> uses __ASSEMBLY__ at all... Should COMMON_ASFLAGS be removed entirely?
 
-This patch fixes 2 as well, right?
+Okujisan, do you know why genmk.rb isn't using ASFLAGS? It's using 
+CFLAGS even for boot/powerpc/ieee1275/crt0.S ... (search for 
+"grubof-boot_powerpc_ieee1275_crt0.o:" in conf/powerpc-ieee1275.mk).
 
-Can you fix bug #4 as well?
-
-I hope someone else with more knowledge about modules can reply as
-well.  The patch seems ok to me at first sight, but I am not too sure.
-
-Can you please use "diff -up" next time when making a patch?  That
-makes it easier to read.
-
-Thanks,
-Marco
+-Hollis
 
 
 
