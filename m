@@ -1,47 +1,41 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.33)
-	id 1BN7qy-0002oC-Cn
-	for mharc-grub-devel@gnu.org; Mon, 10 May 2004 06:17:44 -0400
+	id 1BNBvy-0005LT-5Q
+	for mharc-grub-devel@gnu.org; Mon, 10 May 2004 10:39:10 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BN7qu-0002mI-Ba
-	for grub-devel@gnu.org; Mon, 10 May 2004 06:17:40 -0400
+	id 1BNBvm-0005K7-LT
+	for grub-devel@gnu.org; Mon, 10 May 2004 10:38:58 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.33)
-	id 1BN7qM-0002d5-LV
-	for grub-devel@gnu.org; Mon, 10 May 2004 06:17:38 -0400
+	id 1BNBvE-0005Cy-H4
+	for grub-devel@gnu.org; Mon, 10 May 2004 10:38:56 -0400
 Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.33) id 1BN7qL-0002bj-JL
-	for grub-devel@gnu.org; Mon, 10 May 2004 06:17:05 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.33) id 1BNBvD-0005CK-IS
+	for grub-devel@gnu.org; Mon, 10 May 2004 10:38:23 -0400
 Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id F0422877B; Mon, 10 May 2004 12:17:04 +0200 (CEST)
+	by mail-cn.han.nl (Postfix) with ESMTP id 5FF238DE5
+	for <grub-devel@gnu.org>; Mon, 10 May 2004 16:34:33 +0200 (CEST)
 Received: from mail-cn.han.nl ([145.74.66.11])
 	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 06584-03; Mon, 10 May 2004 12:17:03 +0200 (CEST)
+	with ESMTP id 25388-05 for <grub-devel@gnu.org>;
+	Mon, 10 May 2004 16:34:31 +0200 (CEST)
 Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id E9EE5876D; Mon, 10 May 2004 12:15:30 +0200 (CEST)
-Received: from india.han.nl (india.han.nl [145.74.103.15])
-	by mail1.han.nl (Postfix) with ESMTP
-	id D54EFC046; Mon, 10 May 2004 12:15:30 +0200 (CEST)
-Received: by india.han.nl (Postfix, from userid 48)
-	id AFB667865; Mon, 10 May 2004 12:15:30 +0200 (CEST)
-Received: from 145.74.169.119 ( [145.74.169.119])
-	as user metgerards@localhost by webmail.han.nl with HTTP;
-	Mon, 10 May 2004 12:15:30 +0200
-Message-ID: <1084184130.409f5642890af@webmail.han.nl>
-Date: Mon, 10 May 2004 12:15:30 +0200
-From: "M. Gerards" <metgerards@student.han.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>,
-	James Buchanan <buchanan@iinet.net.au>
-References: <409F4D86.80709@iinet.net.au>
-In-Reply-To: <409F4D86.80709@iinet.net.au>
+	by mail-cn.han.nl (Postfix) with ESMTP id 96A0E8C16
+	for <grub-devel@gnu.org>; Mon, 10 May 2004 16:30:19 +0200 (CEST)
+Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 3920CC046
+	for <grub-devel@gnu.org>; Mon, 10 May 2004 16:30:19 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200405100340.47184.mjflick@theblob.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Mon, 10 May 2004 16:32:28 +0200
+In-Reply-To: <200405100340.47184.mjflick@theblob.org> (Michael J.
+	Flickinger's message of "Mon, 10 May 2004 03:40:46 -0400")
+Message-ID: <87brkw73pf.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
-User-Agent: Internet Messaging Program (IMP) 3.1
-X-Originating-IP: 145.74.169.119
+Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Cc: 
-Subject: Re: Anyone working on graphics console for GRUB 2?
+Subject: Re: New GRUB web page layout
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -54,27 +48,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 May 2004 10:17:42 -0000
+X-List-Received-Date: Mon, 10 May 2004 14:39:08 -0000
 
-Quoting James Buchanan <buchanan@iinet.net.au>:
+"Michael J. Flickinger" <mjflick@theblob.org> writes:
 
-> If someone has started on this, how will the graphics be done?  Will 
-> it use a standalone SVGAlib, maybe a "generic" SVGA framebuffer, 
+> I'd like some feedback on what you all think of it.
+> (As in what you think of the layout and what could be improved upon.)
 
-Using SVGAlib would be evil and a lot of work.
+It looks really nice!
 
-I think the best way to do this is by using VESA.  At the moment there
-is a VGA framebuffer, but it needs to be fixed.  If you want to work
-on this, can you fix the VGA framebuffer?
+How about making it a bit more clear that the grub-devel mailinglist
+is not for questions/discussion about GRUB Legacy.  I am not sure how
+to do this, I just noticed people sending emails about GRUB Legacy to
+this list.
 
-> working to the VESA BIOS Extensions v3 or somesuch?  The RedHat Grub 
-> screen is very nice.  Not sure how they did it.  Has a nice clean set 
-> of widgets.  How would Unicode characters be drawn on the screen, 
-> would there be a lookup table of bitmap font outlines or something?
-
-AFAIK a bitmap font is used for GRUB 2.  Just have a look at the sourcecode.
-
---
+Thanks,
 Marco
+
 
 
