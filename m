@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D4Rqe-0006kz-BU
-	for mharc-grub-devel@gnu.org; Thu, 24 Feb 2005 17:52:44 -0500
+	id 1D4Ruj-0000Ko-Vx
+	for mharc-grub-devel@gnu.org; Thu, 24 Feb 2005 17:56:58 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D4RqR-0006bp-I2
-	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:52:31 -0500
+	id 1D4Ruh-0000Js-6O
+	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:56:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D4RqE-0006VH-VR
-	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:52:22 -0500
+	id 1D4Rud-0000I1-F0
+	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:56:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D4RqE-0006SV-Pr
-	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:52:18 -0500
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D4RZa-0001L2-T4
-	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:35:07 -0500
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 6A921FEBD83E
-	for <grub-devel@gnu.org>; Thu, 24 Feb 2005 23:35:06 +0100 (CET)
-Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	24 Feb 05 22:35:06 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 24 Feb 2005 23:36:34 +0100
-User-Agent: KMail/1.7.1
-References: <87d5upaehm.fsf@student.han.nl>
-In-Reply-To: <87d5upaehm.fsf@student.han.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D4Rud-0000Hv-An
+	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:56:51 -0500
+Received: from [217.12.11.35] (helo=smtp004.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1D4RgS-00021B-99
+	for grub-devel@gnu.org; Thu, 24 Feb 2005 17:42:12 -0500
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.35.173 with
+	plain)
+	by smtp004.mail.ukl.yahoo.com with SMTP; 24 Feb 2005 22:42:11 -0000
+Message-ID: <421E5842.4050205@yahoo.fr>
+Date: Thu, 24 Feb 2005 23:42:10 +0100
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0 (X11/20050116)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <421A4CEA.5030603@yahoo.fr>	<4ecefea8af9852b4ed0a0b046d73e9ee@penguinppc.org>	<421D89FF.9010508@yahoo.fr>
+	<200502242030.04298.okuji@enbug.org>
+In-Reply-To: <200502242030.04298.okuji@enbug.org>
+X-Enigmail-Version: 0.90.0.0
+X-Enigmail-Supports: pgp-inline, pgp-mime
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200502242336.34868.okuji@enbug.org>
-Subject: Re: FOSDEM presentation
+Subject: Re: [PATCH] dprintf implementation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,17 +43,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Feb 2005 22:52:36 -0000
+X-List-Received-Date: Thu, 24 Feb 2005 22:56:56 -0000
 
-On Thursday 24 February 2005 21:29, Marco Gerards wrote:
-> During FOSDEM I will not read my email and I won't work on GRUB.  I
-> will get back on Monday or Tuesday.
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-I think there was a free wifi network in last FOSDEM. Isn't it available 
-this year?
+Yoshinori K. Okuji wrote:
+| Actually, strstr is not appropriate, because it does not consider word
+| boundaries.
 
-BTW, I added a new section into the GRUB Wiki.
+I think I'll write some function to find a word in a string... There is
+an algorithm I would like to test.
 
-Okuji
+| Strings are much better because of the flexibility.
+
+I agree now that I exactly understand what you were talking about :).
+
+I'm working on it.
+
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.0 (GNU/Linux)
+Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
+
+iD8DBQFCHlhCFEQoKRQyjtURAhcoAJ9JSnbFh4jon7SNRbPMs52WcpR6lwCcD5qJ
+zDVkYGnPV6kL0DJR/4bg9FQ=
+=BTYg
+-----END PGP SIGNATURE-----
+
+
 
 
