@@ -1,34 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C7Pv9-0001sw-1v
-	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2004 22:53:23 -0400
+	id 1C7QfY-00032k-6p
+	for mharc-grub-devel@gnu.org; Tue, 14 Sep 2004 23:41:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C7Pv6-0001sr-Cd
-	for grub-devel@gnu.org; Tue, 14 Sep 2004 22:53:20 -0400
+	id 1C7QfV-00032O-NO
+	for grub-devel@gnu.org; Tue, 14 Sep 2004 23:41:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C7Pv5-0001se-Ht
-	for grub-devel@gnu.org; Tue, 14 Sep 2004 22:53:19 -0400
+	id 1C7QfU-000323-17
+	for grub-devel@gnu.org; Tue, 14 Sep 2004 23:41:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C7Pv5-0001sb-EE
-	for grub-devel@gnu.org; Tue, 14 Sep 2004 22:53:19 -0400
-Received: from [207.217.120.253] (helo=audiogram.mail.pas.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C7Poz-00010P-RI
-	for grub-devel@gnu.org; Tue, 14 Sep 2004 22:47:02 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C7QfT-000320-Uq
+	for grub-devel@gnu.org; Tue, 14 Sep 2004 23:41:15 -0400
+Received: from [207.217.120.131] (helo=asmtp-a063f29.pas.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C7QZe-000863-8t
+	for grub-devel@gnu.org; Tue, 14 Sep 2004 23:35:14 -0400
 Received: from user-0vvde2s.cable.mindspring.com ([63.246.184.92]
 	helo=[10.0.0.2])
-	by audiogram.mail.pas.earthlink.net with asmtp (Exim 4.34)
-	id 1C7Poy-0008C5-ED
-	for grub-devel@gnu.org; Tue, 14 Sep 2004 19:47:00 -0700
+	by asmtp-a063f29.pas.sa.earthlink.net with asmtp (Exim 4.34)
+	id 1C7QZd-0007OJ-Kx
+	for grub-devel@gnu.org; Tue, 14 Sep 2004 20:35:13 -0700
 Mime-Version: 1.0 (Apple Message framework v619)
-Content-Transfer-Encoding: 7bit
-Message-Id: <84427FD2-06C1-11D9-9FA6-000A95A0560C@penguinppc.org>
+In-Reply-To: <87y8jcq2z1.fsf@marco.marco-g.com>
+References: <0DAD4FE3-05EC-11D9-8F77-000A95A0560C@penguinppc.org>
+	<87y8jcq2z1.fsf@marco.marco-g.com>
 Content-Type: text/plain; charset=US-ASCII; format=flowed
-To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-Id: <413DB568-06C8-11D9-9FA6-000A95A0560C@penguinppc.org>
+Content-Transfer-Encoding: 7bit
 From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Tue, 14 Sep 2004 21:47:00 -0500
+Date: Tue, 14 Sep 2004 22:35:14 -0500
+To: The development of GRUB 2 <grub-devel@gnu.org>
 X-Mailer: Apple Mail (2.619)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79d19957095b1f0eb846e364d67bc3214b350badd9bab72f9c350badd9bab72f9c
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec7964cefb3b7e38c89d3406b0594cdb4051350badd9bab72f9c350badd9bab72f9c
 X-Originating-IP: 63.246.184.92
-Subject: [ppc patch] change link order
+Subject: Re: [ppc patch] fix grub_ofconsole_cls on Old World
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,43 +44,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Sep 2004 02:53:20 -0000
+X-List-Received-Date: Wed, 15 Sep 2004 03:41:18 -0000
 
-I forgot this important one: When I objcopy -O binary, I lose little 
-details like the ELF entry point. So we really want crt0.o to be linked 
-first, so that _start is at offset 0 in the binary.
+On Sep 14, 2004, at 10:34 AM, Marco Gerards wrote:
 
-The below inline patch will likely line-wrap, but it is easy enough to 
-apply by hand.
+> Hollis Blanchard <hollis@penguinppc.org> writes:
+>
+>> 	(grub_ofconsole_cls): instead of ^L, use an ANSI escape sequence and
+>> 	grub_gotoxy(0,0) manually.
+>
+> What I did is correct according to IEEE 1275, IIRC.
 
-2004-09-14	Hollis Blanchard	<hollis@penguinppc.org>
+Remember that there is no guarantee any particular IEEE1275 
+implementation has followed all of the IEEE1275 spec. *Particularly* on 
+Old World Macintosh.
 
-	* conf/powerpc-ieee1275.rmk (grubof_SOURCES): list crt0.S first
+> I assume you are
+> using a terminal emulator that connects to your mac using a serial
+> line.  So in this case we are fixing GRUB to behave like what your
+> terminal emulator expects, instead of the ANSI subset used by IEEE
+> 1275.  Am I correct?
+
+Hrm, it seems you are correct.
+
+When I enter ^L in a bash shell and log the output, I see that it has 
+really emitted "^[[H^[[J". When I print ^L from GRUB, I see that it has 
+really emitted ^L.
+
+'screen' is the only convenient terminal emulator for me, and when it 
+receives ^L it apparently doesn't do anything (it does correctly 
+interpret the ANSI sequence above). However, when I use minicom, the 
+screen clears correctly with ^L. I'm willing to bet that minicom also 
+correctly interprets the ANSI sequence.
+
+> It would be better to have something like a simple termcap database in
+> GRUB.  It could be very simple, I think.
+[snip]
+> Is this idea I have crazy and is there another way to do this?
+
+You're scaring me. :) It would be nice to allow screen to work, but at 
+the cost of implementing termcap in a bootloader? I think it could be 
+put on the "known bugs" list and addressed later.
+
+Isn't it worth it to require ANSI support for now, which increases the 
+number of working terminal emulators? We already depend on ANSI for 
+moving the cursor at least. If you do end up implementing a termcap 
+(which I do think is extreme), all ANSI dependencies could be fixed at 
+once.
 
 -Hollis
-
-Index: conf/powerpc-ieee1275.rmk
-===================================================================
-RCS file: /cvsroot/grub/grub2/conf/powerpc-ieee1275.rmk,v
-retrieving revision 1.8
-diff -u -r1.8 powerpc-ieee1275.rmk
---- conf/powerpc-ieee1275.rmk   11 Sep 2004 11:42:43 -0000      1.8
-+++ conf/powerpc-ieee1275.rmk   15 Sep 2004 02:38:47 -0000
-@@ -33,8 +33,8 @@
-         commands/terminal.c commands/boot.c commands/cmp.c 
-commands/cat.c
-  grub_emu_LDFLAGS = -lncurses
-
--grubof_SOURCES = boot/powerpc/ieee1275/cmain.c 
-boot/powerpc/ieee1275/ieee1275.c \
--       boot/powerpc/ieee1275/crt0.S kern/main.c kern/device.c \
-+grubof_SOURCES = boot/powerpc/ieee1275/crt0.S 
-boot/powerpc/ieee1275/cmain.c \
-+       boot/powerpc/ieee1275/ieee1275.c kern/main.c kern/device.c \
-         kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c 
-fs/fshelp.c \
-         kern/misc.c kern/mm.c kern/loader.c kern/rescue.c kern/term.c \
-         kern/powerpc/ieee1275/init.c term/powerpc/ieee1275/ofconsole.c \
 
 
 
