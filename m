@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DIqKA-0004br-9E
-	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2005 11:50:42 -0400
+	id 1DIqkq-00044s-5d
+	for mharc-grub-devel@gnu.org; Tue, 05 Apr 2005 12:18:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DIqK8-0004bJ-Lr
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 11:50:40 -0400
+	id 1DIqko-00042W-4u
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 12:18:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DIqK6-0004aQ-QX
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 11:50:40 -0400
+	id 1DIqkm-00040y-7j
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 12:18:12 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DIqH1-0003e2-Co
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 11:47:27 -0400
-Received: from [32.97.110.133] (helo=e35.co.us.ibm.com)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1DIqJv-0002o0-MW
-	for grub-devel@gnu.org; Tue, 05 Apr 2005 11:50:28 -0400
-Received: from westrelay03.boulder.ibm.com (westrelay03.boulder.ibm.com
-	[9.17.195.12])
-	by e35.co.us.ibm.com (8.12.10/8.12.9) with ESMTP id j35FoCLg387296
-	for <grub-devel@gnu.org>; Tue, 5 Apr 2005 11:50:12 -0400
-Received: from d03av01.boulder.ibm.com (d03av01.boulder.ibm.com [9.17.195.167])
-	by westrelay03.boulder.ibm.com (8.12.10/NCO/VER6.6) with ESMTP id
-	j35FoCCK218154
-	for <grub-devel@gnu.org>; Tue, 5 Apr 2005 09:50:12 -0600
-Received: from d03av01.boulder.ibm.com (loopback [127.0.0.1])
-	by d03av01.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
-	j35FoCDJ009765
-	for <grub-devel@gnu.org>; Tue, 5 Apr 2005 09:50:12 -0600
-Received: from [192.168.0.101] (sig-9-65-60-217.mts.ibm.com [9.65.60.217])
-	by d03av01.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
-	j35FoCWY009752
-	for <grub-devel@gnu.org>; Tue, 5 Apr 2005 09:50:12 -0600
-Mime-Version: 1.0 (Apple Message framework v619.2)
-In-Reply-To: <87oectaeoz.fsf@student.han.nl>
-References: <78d5a6962754dbc4b0f64fb15ffd7b79@penguinppc.org>
-	<42521A4A.6040409@mauery.com> <87oectaeoz.fsf@student.han.nl>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <7fde1e59c9cda26aff5ecf3a0eb86507@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Tue, 5 Apr 2005 10:50:10 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DIqkl-0003zO-Ry
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 12:18:11 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DIrBg-00079K-3x
+	for grub-devel@gnu.org; Tue, 05 Apr 2005 12:46:00 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 87A919D2D
+	for <grub-devel@gnu.org>; Tue,  5 Apr 2005 18:45:45 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 02483-05 for <grub-devel@gnu.org>;
+	Tue,  5 Apr 2005 18:45:43 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 97DE59D3C
+	for <grub-devel@gnu.org>; Tue,  5 Apr 2005 18:45:43 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 66571C045
+	for <grub-devel@gnu.org>; Tue,  5 Apr 2005 18:45:43 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.619.2)
+References: <78d5a6962754dbc4b0f64fb15ffd7b79@penguinppc.org>
+	<200504050741.17929.okuji@enbug.org>
+	<586cd7c33d0accab0a0305828b8a41fb@penguinppc.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 05 Apr 2005 18:45:44 +0200
+In-Reply-To: <586cd7c33d0accab0a0305828b8a41fb@penguinppc.org> (Hollis
+	Blanchard's message of "Tue, 5 Apr 2005 11:01:13 -0500")
+Message-ID: <87oectxjd3.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: partition layouts
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -54,28 +53,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Apr 2005 15:50:41 -0000
+X-List-Received-Date: Tue, 05 Apr 2005 16:18:14 -0000
 
-On Apr 5, 2005, at 2:02 AM, Marco Gerards wrote:
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-> Vernon Mauery <vernon-grub@mauery.com> writes:
+>> root is not a command but a variable in GRUB 2.
 >
->> Putting a restraint that says /boot/grub must be a separate
->> partition doesn't sound like a good idea.  It just clutters the
->> partition table with another small partition.
->
-> For the apple this was always the case already.  It is something we
-> can not change.
+> Actually, I see now that it is a command: grub_rescue_cmd_root() in
+> kern/rescue.c. Is that only a rescue mode thing? That seems to be
+> exactly what I need... aside from the very confusing use of "root"
+> meaning where GRUB finds the kernel and "root" meaning where Linux
+> finds /sbin/init.
 
-As I have described in the thread "set prefix on PPC", this is not 
-correct. We are not constrained by ybin's behavior. We can create 
-whatever partitioning layout we see fit, as long as firmware and OS can 
-support it.
+Personally I do not care about if GRUB is confusing for linux users.
+As I see it, GRUB is not only a linux loader.
 
-There is no hard requirement to have a separate /boot/grub, but I think 
-the arguments I've raised point us in that direction.
+> I cannot find any grub_env_get("root") callers.
 
--Hollis
+I thought I have changed the command to the variable.  But perhaps
+this was only done for prefix (although that would be weird...).  In
+that case we need a `root' variable.  It is high on my todo list now,
+but don't rely too much on me and my todo list and please write it if
+you need it.  It is the right thing to do it this way.
+
+--
+Marco
 
 
 
