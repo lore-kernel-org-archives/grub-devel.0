@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BrIGD-0007tg-1D
-	for mharc-grub-devel@gnu.org; Sun, 01 Aug 2004 11:28:29 -0400
+	id 1BrIsv-0002tU-0I
+	for mharc-grub-devel@gnu.org; Sun, 01 Aug 2004 12:08:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BrIGB-0007ta-Gw
-	for grub-devel@gnu.org; Sun, 01 Aug 2004 11:28:27 -0400
+	id 1BrIst-0002t9-Bf
+	for grub-devel@gnu.org; Sun, 01 Aug 2004 12:08:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BrIG9-0007tM-S9
-	for grub-devel@gnu.org; Sun, 01 Aug 2004 11:28:27 -0400
+	id 1BrIsr-0002sx-No
+	for Grub-devel@gnu.org; Sun, 01 Aug 2004 12:08:27 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BrIG9-0007tJ-Ot
-	for grub-devel@gnu.org; Sun, 01 Aug 2004 11:28:25 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BrICf-0004Nv-Hq
-	for grub-devel@gnu.org; Sun, 01 Aug 2004 11:24:49 -0400
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 0E20EF0D35A3
-	for <grub-devel@gnu.org>; Sun,  1 Aug 2004 11:24:49 -0400 (EDT)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 1 Aug 2004 17:24:55 +0200
-User-Agent: KMail/1.6.1
-References: <200407312032.27650.okuji@enbug.org>
-	<87fz77eqam.fsf@marco.marco-g.com>
-	<200408011300.57636.okuji@enbug.org>
-In-Reply-To: <200408011300.57636.okuji@enbug.org>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BrIsr-0002su-KN
+	for Grub-devel@gnu.org; Sun, 01 Aug 2004 12:08:25 -0400
+Received: from [66.70.117.40] (helo=marmalade.cyberjellyfish.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BrIpR-0000Yv-9I
+	for Grub-devel@gnu.org; Sun, 01 Aug 2004 12:04:53 -0400
+Received: from ciel.cyberjellyfish.net (ciel.cyberjellyfish.net
+	[66.186.20.150])
+	by marmalade.cyberjellyfish.com (8.10.2/8.10.2) with ESMTP id
+	i71G4oD20513; Sun, 1 Aug 2004 09:04:50 -0700
+Received: from winxp.digitalinfra.co.jp (l209145.ppp.asahi-net.or.jp
+	[218.219.209.145])
+	by ciel.cyberjellyfish.net (8.11.6/8.11.6) with SMTP id i71G2Xt24474;
+	Sun, 1 Aug 2004 09:02:33 -0700
+Message-Id: <200408011604.AA01658@winxp.digitalinfra.co.jp>
+Date: Mon, 02 Aug 2004 01:04:51 +0900
+To: Peter Stuge <stuge@cdy.org>
+From: "Digital Infra, Inc." <okajima@digitalinfra.co.jp>
+In-Reply-To: <20040731220943.GA9045@foo.birdnet.se>
+References: <20040731220943.GA9045@foo.birdnet.se>
 MIME-Version: 1.0
-Content-Disposition: inline
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200408011724.55422.okuji@enbug.org>
-Subject: wiki
+X-Mailer: AL-Mail32 Version 1.13
+Content-Type: text/plain; charset=us-ascii
+Cc: Grub-devel@gnu.org, matt@rolec.ltd.uk
+Subject: Re: Linux from NTLDR
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,15 +44,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Aug 2004 15:28:27 -0000
+X-List-Received-Date: Sun, 01 Aug 2004 16:08:27 -0000
 
-I installed a wiki into my own server using MoinMoin:
 
-http://enbug.org/grubwiki/
 
-I put this in my site temporarily. Probably I will move this to another 
-server.
+Of course, current NTFS driver can write very poorly. But no problem.
+First, please check Topologi Linux.
+http://www.topologilinux.com/
+In short, we solved this already. How we done is like this:
 
-Okuji
+[WinNT] $ dd -infile=/dev/zero -size=1G > c:\aaa.ext2
+-----------
+[Linux] # insmod ntfs.o
+[Linux] # mount -t ntfs /dev/hdc /mnt
+[Linux] # mkext2fs /mnt/aaa.ext2
+[Linux] # mount -t ext2 -o loop /mnt/aaa.ext2 /mnt2
+
+Then, you can write /mnt2 freely.
+And you can access a virtual loop back partition file from Windows with
+some utilities like Explore2fs.
+http://uranus.it.swin.edu.au/~jn/linux/explore2fs.htm
+This util can handle a file as a partition.
+
+
+                    --- Okajima. Tokyo, Japan.
+
+
+
+>On Sun, Aug 01, 2004 at 05:53:51AM +0900, Digital Infra, Inc. wrote:
+>> What we has been committing is,
+>>    1. Install Linux partitiln as a very big file on NTFS.
+>>       In other words, you can install Linux without creating
+>>       a new partition dedicated to Linux.
+>>    2. Boot Linux from that big file by NTLDR.
+>
+>I see.
+>
+>In theory this could be done with an initrd that mounted the filesystem
+>from the NTFS partition. However, I am quite unsure if the Linux NTFS
+>driver really is safe to use for read-write operation.
+>
+>
+>//Peter
+>
 
 
