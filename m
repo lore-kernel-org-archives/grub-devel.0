@@ -1,27 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BlIMo-0001HR-2Z
-	for mharc-grub-devel@gnu.org; Thu, 15 Jul 2004 22:22:30 -0400
+	id 1BlRNw-0003X2-Os
+	for mharc-grub-devel@gnu.org; Fri, 16 Jul 2004 08:00:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BlIMm-0001HL-Ak
-	for grub-devel@gnu.org; Thu, 15 Jul 2004 22:22:28 -0400
+	id 1BlRNq-0003W6-9Z
+	for grub-devel@gnu.org; Fri, 16 Jul 2004 08:00:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BlIMk-0001GL-OR
-	for grub-devel@gnu.org; Thu, 15 Jul 2004 22:22:28 -0400
+	id 1BlRNn-0003VG-Mi
+	for grub-devel@gnu.org; Fri, 16 Jul 2004 08:00:08 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BlIMk-0001GA-Ka
-	for grub-devel@gnu.org; Thu, 15 Jul 2004 22:22:26 -0400
-Received: from [216.136.226.41] (helo=web20104.mail.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1BlIJj-0006hY-KG
-	for grub-devel@gnu.org; Thu, 15 Jul 2004 22:19:19 -0400
-Message-ID: <20040716021919.2831.qmail@web20104.mail.yahoo.com>
-Received: from [202.153.38.106] by web20104.mail.yahoo.com via HTTP;
-	Thu, 15 Jul 2004 19:19:19 PDT
-Date: Thu, 15 Jul 2004 19:19:19 -0700 (PDT)
-From: mathan gopal <mvgpal1@yahoo.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.33)
+	id 1BlRNh-0003U9-UK; Fri, 16 Jul 2004 08:00:01 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34)
+	id 1BlRKt-0003HK-Tp; Fri, 16 Jul 2004 07:57:08 -0400
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP
+	id 4D650FFC30D0; Fri, 16 Jul 2004 07:57:07 -0400 (EDT)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+Date: Fri, 16 Jul 2004 13:57:13 +0200
+User-Agent: KMail/1.6.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Subject: a security bug..........
+Content-Disposition: inline
+To: bug-grub@gnu.org, grub-devel@gnu.org
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200407161357.13552.okuji@enbug.org>
+Cc: 
+Subject: website update required
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -34,44 +41,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Jul 2004 02:22:28 -0000
+X-List-Received-Date: Fri, 16 Jul 2004 12:00:13 -0000
 
-Hello everyone,
-               Actually i'm using grub-0.93 version.As
-a matter of security,i tried to password protect my
-grub.conf by adding a line password=<mypasswd> to the
-kernel definition in the grub.conf file.Now i thought
-everyhting is o.k.But when i rebooted my system and
-pressed 'e' on the grub interface,the entire
-definition of my kernel image,along with the line
-password was diplayed!!!!!!!!!!!Now,anyone can read
-the password and use tht passwd to pass kernel
-paramaeters.
-Although,there is one way to password protect the menu
-itself,i feel tht it'd be better if we can protect the
-password of the kernel definition from being diplayed
-on the interface.
+Can anyone work on updating the website? I described how to do this some 
+months ago:
 
-Hope someone would hav found this mistake already.
-i have not worked with the updated versions of grub.
-do anyone know whether this mitake was rectified in
-the latest version??????????
+http://lists.gnu.org/archive/html/grub-devel/2004-05/msg00010.html
 
-Also i had gone thru' the source code of grub0.93.
-We can modify it to rectify this mistake by modifying
-the print_entries() funtion of stage2.c file.
-
-If not,pls do the change in th GRUB 2.0.
-Hope,i'll get a reply from someone regarding this. 
-
-with regards
-mathan
-
-
-		
-__________________________________
-Do you Yahoo!?
-Yahoo! Mail - 50x more storage than other providers!
-http://promotions.yahoo.com/new_mail
+Okuji
 
 
