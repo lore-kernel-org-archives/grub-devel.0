@@ -1,45 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CquwS-0007DP-Tu
-	for mharc-grub-devel@gnu.org; Tue, 18 Jan 2005 10:06:48 -0500
+	id 1CqvlV-0008T0-GF
+	for mharc-grub-devel@gnu.org; Tue, 18 Jan 2005 10:59:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CquwP-00079q-DY
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:06:45 -0500
+	id 1CqvlO-0008Qf-BX
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:59:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CquwM-00078K-CE
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:06:42 -0500
+	id 1CqvlH-0008NM-QU
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:59:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CquwM-00077V-4z
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:06:42 -0500
-Received: from [32.97.110.129] (helo=e31.co.us.ibm.com)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1Cquix-0002BO-LR
-	for grub-devel@gnu.org; Tue, 18 Jan 2005 09:52:51 -0500
-Received: from westrelay02.boulder.ibm.com (westrelay02.boulder.ibm.com
-	[9.17.195.11])
-	by e31.co.us.ibm.com (8.12.10/8.12.9) with ESMTP id j0IEqom4367062
-	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 09:52:50 -0500
-Received: from d03av02.boulder.ibm.com (d03av02.boulder.ibm.com [9.17.195.168])
-	by westrelay02.boulder.ibm.com (8.12.10/NCO/VER6.6) with ESMTP id
-	j0IEqo95295112
-	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 07:52:50 -0700
-Received: from d03av02.boulder.ibm.com (loopback [127.0.0.1])
-	by d03av02.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
-	j0IEqokQ014629
-	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 07:52:50 -0700
-Received: from [192.168.0.3] (sig-9-65-60-117.mts.ibm.com [9.65.60.117])
-	by d03av02.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
-	j0IEqooh014598
-	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 07:52:50 -0700
-Mime-Version: 1.0 (Apple Message framework v619)
-In-Reply-To: <1D080FCA-64FE-11D9-B21C-000A95A0560C@penguinppc.org>
-References: <1D080FCA-64FE-11D9-B21C-000A95A0560C@penguinppc.org>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <98B29D3E-6960-11D9-A482-000A95A0560C@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Tue, 18 Jan 2005 08:52:38 -0600
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CqvlG-0008Hl-Fg
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:59:18 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CqvOg-0007gz-LY
+	for grub-devel@gnu.org; Tue, 18 Jan 2005 10:35:59 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 83851F8D48A1
+	for <grub-devel@gnu.org>; Tue, 18 Jan 2005 16:35:53 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	18 Jan 05 15:35:53 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.619)
+Date: Tue, 18 Jan 2005 16:36:08 +0100
+User-Agent: KMail/1.7.1
+References: <1D080FCA-64FE-11D9-B21C-000A95A0560C@penguinppc.org>
+	<98B29D3E-6960-11D9-A482-000A95A0560C@penguinppc.org>
+In-Reply-To: <98B29D3E-6960-11D9-A482-000A95A0560C@penguinppc.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200501181636.09127.okuji@enbug.org>
 Subject: Re: device syntax again
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,51 +45,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Jan 2005 15:06:46 -0000
+X-List-Received-Date: Tue, 18 Jan 2005 15:59:29 -0000
 
-On Jan 18, 2005, at 5:04 AM, Yoshinori K. Okuji wrote:
+On Tuesday 18 January 2005 15:52, Hollis Blanchard wrote:
+> For now let's not talk about where aliases are created. What about my
+> original question: grub has just booted, and when it asks what device
+> it was booted from (the /chosen/bootpath property) it gets this:
+> 	/pci@1f,0/pci@1,1/ide@3/disk@0,0
+> (that is the real "disk" device on Vincent's UltraSparc). The next
+> thing we want to do is load a config file from the same device. What
+> value should we put into "prefix"?
 
-> On Tuesday 18 January 2005 06:25, Hollis Blanchard wrote:
->> Nobody has replied to my previous mail about device syntax, so I will
->> assume that means you all agree that I'm right about requiring
->> different device syntaxes for different architectures. ;)
->
-> You assume that aliases are made by a firmware, but I actually meant
-> that GRUB could make arbitrary aliases in itself, since GRUB has its
-> own device drivers. For example:
->
-> alias hd0 /path/to/a/device
->
-> This does not have to call Open Firmware, because GRUB itself can map
-> "hd0" to "/path/to/a/device" transparently.
+This has already been discussed. Marco suggested to have a "boot drive" 
+for this.
 
-(Your mail above is actually regarding device syntax, so I will reply 
-to this thread instead.)
+> Is the only reason you're suggesting this "alias" scheme is to keep
+> the PC-style device syntax?
 
-For now let's not talk about where aliases are created. What about my 
-original question: grub has just booted, and when it asks what device 
-it was booted from (the /chosen/bootpath property) it gets this:
-	/pci@1f,0/pci@1,1/ide@3/disk@0,0
-(that is the real "disk" device on Vincent's UltraSparc). The next 
-thing we want to do is load a config file from the same device. What 
-value should we put into "prefix"?
+Don't call it "PC-style". This is not accurate. It is GRUB-style as _we_ 
+define the syntax.
 
-Is the only reason you're suggesting this "alias" scheme is to keep the 
-PC-style device syntax? Please remember that PC BIOS has no native 
-syntax, so grub had to create its own. That is fine, but other systems 
-(like OpenBoot/Open Firmware and EFI) *do* have a native syntax, and 
-one that does not easily fit into the manufactured syntax. Please do 
-not try to unnaturally conform the native syntaxes to a primitive PC 
-syntax. That will cause
-1) complexity and bugs in code to translate between the two,
-2) frustrating UI requirements ("no no, you have to run 'alias' 
-first"), and
-3) require users to learn yet another syntax.
+> 1) complexity and bugs in code to translate between the two,
 
-If you don't agree with any of those three points, please let me know 
-and I will provide examples.
+Why? You can simply register a new device with a device path. What is 
+complex?
 
--Hollis
+> 2) frustrating UI requirements ("no no, you have to run 'alias'
+> first"), and
 
+GRUB can automatically create aliases.
+
+> 3) require users to learn yet another syntax.
+
+We have already discussed this, and I got no objection to my opinion at 
+that time. I'm surprised that you refrain this.
+
+Don't assume that ordinary users know Open Firmware or EFI. Basically, 
+they don't know anything quite technical. So GRUB should provide an 
+unique syntax rule so that users do not have to learn new things when 
+they get new architectures.
+
+And, have you ever asked any ordinary person to 
+type /pci@1f,0/pci@1,1/ide@3/disk@0,0 rather than hd0? I'm sure that 
+she will be scared. In addition, this would make remote assistance very 
+hard. It should be easy to imagine how difficult it is to pronounce the 
+long and mysterios string by phone.
+
+As far as I know, most people use /dev/hda instead 
+of /dev/ide/host0/bus0/target0/lun0/disc on Linux, whenever possible. 
+This is simply because shorter is easier. Ordinary people think "the 
+first IDE disk" instead of "the hard disk attached to the master of the 
+first IDE bus of the main controller". Don't you agree?
+
+Okuji
 
 
