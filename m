@@ -1,44 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Br0GB-0004tQ-6V
-	for mharc-grub-devel@gnu.org; Sat, 31 Jul 2004 16:15:15 -0400
+	id 1Br0vq-0005ZR-QB
+	for mharc-grub-devel@gnu.org; Sat, 31 Jul 2004 16:58:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Br0GA-0004tL-8h
-	for grub-devel@gnu.org; Sat, 31 Jul 2004 16:15:14 -0400
+	id 1Br0vo-0005ZK-SW
+	for grub-devel@gnu.org; Sat, 31 Jul 2004 16:58:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Br0G9-0004t9-BQ
-	for grub-devel@gnu.org; Sat, 31 Jul 2004 16:15:14 -0400
+	id 1Br0vn-0005Z8-7n
+	for Grub-devel@gnu.org; Sat, 31 Jul 2004 16:58:16 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Br0G9-0004t6-8W
-	for grub-devel@gnu.org; Sat, 31 Jul 2004 16:15:13 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Br0Cf-0007iD-SN
-	for grub-devel@gnu.org; Sat, 31 Jul 2004 16:11:38 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id EC2858B51
-	for <grub-devel@gnu.org>; Sat, 31 Jul 2004 21:50:17 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 11640-02 for <grub-devel@gnu.org>;
-	Sat, 31 Jul 2004 21:50:15 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id A984C8B5B
-	for <grub-devel@gnu.org>; Sat, 31 Jul 2004 21:50:15 +0200 (CEST)
-Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id BD8ACC045
-	for <grub-devel@gnu.org>; Sat, 31 Jul 2004 20:50:17 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200407312032.27650.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 31 Jul 2004 21:50:36 +0200
-In-Reply-To: <200407312032.27650.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sat, 31 Jul 2004 20:32:27 +0200")
-Message-ID: <87k6wkdkhf.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Br0vn-0005Z5-5w
+	for Grub-devel@gnu.org; Sat, 31 Jul 2004 16:58:15 -0400
+Received: from [66.70.117.40] (helo=marmalade.cyberjellyfish.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Br0rg-0003VT-74
+	for Grub-devel@gnu.org; Sat, 31 Jul 2004 16:54:00 -0400
+Received: from ciel.cyberjellyfish.net (ciel.cyberjellyfish.net
+	[66.186.20.150])
+	by marmalade.cyberjellyfish.com (8.10.2/8.10.2) with ESMTP id
+	i6VKrsD17962; Sat, 31 Jul 2004 13:53:54 -0700
+Received: from winxp.digitalinfra.co.jp (l209145.ppp.asahi-net.or.jp
+	[218.219.209.145])
+	by ciel.cyberjellyfish.net (8.11.6/8.11.6) with SMTP id i6VKq0t32374;
+	Sat, 31 Jul 2004 13:52:00 -0700
+Message-Id: <200407312053.AA01655@winxp.digitalinfra.co.jp>
+Date: Sun, 01 Aug 2004 05:53:51 +0900
+To: Peter Stuge <stuge-linuxbios@cdy.org>, matt@rolec.ltd.uk
+From: "Digital Infra, Inc." <okajima@digitalinfra.co.jp>
+In-Reply-To: <20040730154015.GA26882@foo.birdnet.se>
+References: <20040730154015.GA26882@foo.birdnet.se>
 MIME-Version: 1.0
+X-Mailer: AL-Mail32 Version 1.13
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: usability
+Cc: Grub-devel@gnu.org, Linuxbios@clustermatic.org
+Subject: Re: Linux from NTLDR
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,93 +44,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Jul 2004 20:15:14 -0000
+X-List-Received-Date: Sat, 31 Jul 2004 20:58:17 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-> I have stopped my work on GRUB 2 for a while, but I now would like to 
-> restart it again.
+Thank you Stuge, Jarvis, for replying me.
 
-Nice!  Welcome back!
+Sorry, I lost very imporant point in the previous mail.
 
-> My initial goal is to make it possible to use GRUB 2 for real purpose 
-> (e.g. on my computer with which I write this mail). This is the most 
-> important for me, since it is really tiring to maintain both GRUB 
-> Legacy and GRUB 2. I don't think this will be feature-rich in near 
-> future, and I intend to focus on very fundamental things. I will do 
-> these as the first step:
+What we has been committing is,
+   1. Install Linux partitiln as a very big file on NTFS.
+      In other words, you can install Linux without creating
+      a new partition dedicated to Linux.
+   2. Boot Linux from that big file by NTLDR.
 
-This is very important.  The sooner people can use GRUB 2, the sooner
-we can expect patches, testers, etc.
+What you told me is right and useful but it is not I am disucussing.
+It is about booting Linux from Linux partition with NTLDR.
+What I am seeking is, booting from NTFS partition.
 
-> - Implement the menu interface with Unicode awared. I have a prototype 
-> but this is very poor, especially about Unicode handling. I address 
-> this issue first.
 
-Could you please inform us what that means for other parts of GRUB 2?
-Especially the console and filesystems.  If special care should be
-taken, I can already keep the issues in mind.
+First, We ( Okajima and Topologi Linux guys ) believe that current Linux
+distribution has a fault for newbies. It requies a new partition and
+Grub (or Lilo) installed to their MBR. You can understand how much this
+is painful for newbies?
+Then, we started creating a newbie friendily Linux.
 
-If selecting a menu item is not a noop anymore it can be used already
-to boot.  I can implement this, if you want me to.
+We has succeeded for some degree. We has booted Linux by Grub. And there has been 
+MLD which is a very similar commercial distribution using Lilo.
+Both technology is almost same. They map absolute sector numbers of stage2
+to stage1. This works if you dont defrag. But if someone defrag? it does not boot.
 
-> - Support a config file. I can just port the support from GRUB Legacy, 
-> but I will consider if it could be improved. At least, I want to 
-> include support for including a portion of a config file from another 
-> file, and support for specifying a label to a title, so that you can 
-> use a label instead of a number to specify an entry.
+We did has been wanting to eliminate this problem.
+And it comes.
+A hacker named Tinybit solves. His boot loader can load Grub stage2
+on NTFS without sector mapping.  Good......Thanks, Tinybit.
 
-I think including config files is an important feature.  
+But even his great code still has a problem. Grub can not understand all of NTFS.
+Even with his code, some NTFS partition does not boot.
+I am seeking solving this problem.
+My proposal is this.
+  1. We already succeeded to boot Grub stage2 from NTLDR directly.
+  2. The format of grub2 we used is same as .com file of MSDOS.
+  3. Then, if we have vmlinux.com, I think we can boot vmlinux directly.
+  4. If it boots, we can boot any vmlinux on NTFS/IDE drive which current
+     linux can handle. Because, if once we boot any linux, we can use kexec
+     to boot another linux.
 
-> - Implement some loaders on i386-pc for the normal mode (such as linux 
-> and multiboot). This should be very easy.
+Huuuah. Tired with writing long (wrong?) English.
 
-I can commit Thomas' patch for the chainloader.  I could do the other
-two as well, if you don't want to.
+Okay? So I want your opinion.
 
-> - Implement autoload. This should be very easy.
+1. What do you think about my project?
+2. Can you give me any hints?
+3. Do you know something like vmlinux.com?
 
-autoload?  Is this the thing we discussed to automatically load
-commands?
 
-> - Make it possible to call a hook when a variable is read/written. This 
-> would require some consideration about the API design.
+Sorry for LinuxBIOS guys. This seems to be not related to an embedded matter.
+But, If you are a cluster computing guy, making Linux newbie friendly would be 
+your profit. More people come to Linux, you get more grid node automatically.
 
-We discussed this a long time ago and it is already implemented.
-Perhaps you have forgotten about this.  But just have a look at
-env.[ch] or ask me when it is not clear.
+FYI, check these URLs.
+http://www.topologilinux.com/
+http://www.mlb.co.jp/linux/support-mld7/hwtest.html
+ftp://www.mlb.co.jp/pub/linux/mld7/mld7hwtest.exe  (Free Sample version of MLD)
+http://denbbs.angelskyarea.com/YaBB.cgi?board=discuss;action=display;num=
+1087892282;start=195
 
-> - Implement some basic variables and commands (such as root and boot).
 
-Done already.  You told me `root' should not be a command, but a
-variable.  Boot is implemented already.  This went into CVS together
-with the variable stuff.
+                    --- Okajima. Tokyo, Japan.
 
-It seems that you can't remember all things we discussed and that I
-have changed.  If there is something not clear, please ask me.  It
-would be a waste of time if you would implement things that are there
-already, etc.
 
-> Probably I won't be very fast, because it is very hard for me to work in 
-> weekdays. If you are willing to work on any of them, let me know, so 
-> that we won't waste time due to duplicated work.
+---------------------------------------------------------------------
 
-Just see what I just said.  Other than that I will focus on making the
-PPC port functional and adding filesystems.
-
-As you might have noticed I am not that active all the time.  I have
-several projects I work on and to prevent myself from being bored I
-switch projects weekly.
-
-What would be useful is extending the TODO if you feel important
-things are missing.  GRUB 2 is quite an active project (people already
-know it and are willing to work on it) and chances are high people
-want to work on things you put in the TODO.  Especially when it is
-networking related, from what I have noticed people want to work on it
-but don't really know what to do.
-
-Thanks,
-Marco
-
+>On Fri, Jul 30, 2004 at 04:07:58PM +0100, Matt Jarvis wrote:
+>> A cursory google throws up loads of stuff about doing this :
+>> 
+>> http://www.devhood.com/tutorials/tutorial_details.aspx?tutorial_id=313
+>> 
+>> http://jaeger.morpheus.net/linux/ntldr.html
+>> 
+>> Personally I would use grub, but each to their own...
+>
+>Without reading any of the above, this is what I do:
+>
+># in Linux
+>dd if=/dev/hda of=/boot/bootsect.lix bs=512 count=1
+>cat << EOF > /etc/lilo.conf
+>lba32
+>boot=/boot/bootsect.lix
+>root=/dev/hda2
+>read-only
+>image=/usr/src/linux-2.6.7/arch/i386/boot/bzImage
+>  label=lix267
+>EOF
+>lilo
+>
+># then copy /boot/bootsect.lix to wherever Windows thinks is C:\
+># and add this line to C:\boot.ini in the appropriate section.
+>C:\bootsect.lix=Linux
+>
+>I can see how using GRUB would be especially beneficial under these
+>circumstances but I much prefer LILO anyway. Call me old-fashioned
+>if you like. :)
+>
+>
+>//Peter
+>_______________________________________________
+>Linuxbios mailing list
+>Linuxbios@clustermatic.org
+>http://www.clustermatic.org/mailman/listinfo/linuxbios
+>
 
 
