@@ -1,33 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D5g8f-0003Ql-HW
-	for mharc-grub-devel@gnu.org; Mon, 28 Feb 2005 03:20:25 -0500
+	id 1D5pX0-0006aS-UM
+	for mharc-grub-devel@gnu.org; Mon, 28 Feb 2005 13:22:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D5g8c-0003PY-H9
-	for grub-devel@gnu.org; Mon, 28 Feb 2005 03:20:22 -0500
+	id 1D5pWv-0006Tw-U3
+	for grub-devel@gnu.org; Mon, 28 Feb 2005 13:22:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D5g8W-0003N2-RR
-	for grub-devel@gnu.org; Mon, 28 Feb 2005 03:20:18 -0500
+	id 1D5pWo-0006QE-O9
+	for grub-devel@gnu.org; Mon, 28 Feb 2005 13:22:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D5g8W-0003Ll-2A
-	for grub-devel@gnu.org; Mon, 28 Feb 2005 03:20:16 -0500
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D5fq2-0001Nh-AD
-	for grub-devel@gnu.org; Mon, 28 Feb 2005 03:01:10 -0500
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id 5BD393FF8; Mon, 28 Feb 2005 09:01:06 +0100 (CET)
-Date: Mon, 28 Feb 2005 09:01:06 +0100
-From: Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D5pWo-0006PJ-Eo
+	for grub-devel@gnu.org; Mon, 28 Feb 2005 13:21:58 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D5pIN-0004uq-WA
+	for grub-devel@gnu.org; Mon, 28 Feb 2005 13:07:04 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id AE2C88AFF
+	for <grub-devel@gnu.org>; Mon, 28 Feb 2005 19:05:16 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 25753-04 for <grub-devel@gnu.org>;
+	Mon, 28 Feb 2005 19:05:14 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 8FE658907
+	for <grub-devel@gnu.org>; Mon, 28 Feb 2005 19:05:14 +0100 (CET)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 4CFDBC065
+	for <grub-devel@gnu.org>; Mon, 28 Feb 2005 19:05:10 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20050228080106.GA12245@artax.karlin.mff.cuni.cz>
-Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200502192209.26660.okuji@enbug.org>
-	<200502272234.12759.okuji@enbug.org>
-Mime-Version: 1.0
+References: <200502272256.59221.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Mon, 28 Feb 2005 19:05:14 +0100
+In-Reply-To: <200502272256.59221.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Sun, 27 Feb 2005 22:56:59 +0100")
+Message-ID: <87mztor25h.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <200502272234.12759.okuji@enbug.org>
-User-Agent: Mutt/1.5.6i
-Subject: Re: menu entry editor
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: grub-emu on ppc
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,24 +51,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Feb 2005 08:20:23 -0000
+X-List-Received-Date: Mon, 28 Feb 2005 18:22:08 -0000
 
-> 
-> What is really missing now is automatic module loading. I think there 
-> was an implementation by Tomas, but I completely forget why it is not 
-> applied. I will take a look at the archive.
-> 
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-The problem is that I'm busy with school and other things. I didn't
-finish the patch fixing because of my hdd broke down (half year ago),
-and I didn't set up my system for grub hacking yet. I will have no time
-to do this now, but I'll have time to explain any questions about my
-patches.
+> Currently grub-emu is compiled with PC-specific files even on PowerPC. 
+> Is this good?
 
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2005.15992652841
+It is using biosdisk, etc.  AFAIK it does not contain i386 specific
+code.  I know it looks awkward, but this works and I didn't want to
+move the file around yet without notice.  But I think we can, no?
+
+Thanks,
+Marco
+
 
 
 
