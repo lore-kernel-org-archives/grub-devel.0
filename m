@@ -1,47 +1,27 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BkVxD-0000Bv-Mr
-	for mharc-grub-devel@gnu.org; Tue, 13 Jul 2004 18:40:51 -0400
+	id 1BlIMo-0001HR-2Z
+	for mharc-grub-devel@gnu.org; Thu, 15 Jul 2004 22:22:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BkVxB-0000Bm-PO
-	for grub-devel@gnu.org; Tue, 13 Jul 2004 18:40:49 -0400
+	id 1BlIMm-0001HL-Ak
+	for grub-devel@gnu.org; Thu, 15 Jul 2004 22:22:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BkVx9-0000Ba-0h
-	for grub-devel@gnu.org; Tue, 13 Jul 2004 18:40:49 -0400
+	id 1BlIMk-0001GL-OR
+	for grub-devel@gnu.org; Thu, 15 Jul 2004 22:22:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BkVx8-0000BX-Tx
-	for grub-devel@gnu.org; Tue, 13 Jul 2004 18:40:46 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BkVuT-0004ox-1G
-	for grub-devel@gnu.org; Tue, 13 Jul 2004 18:38:01 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id CA38382DA; Wed, 14 Jul 2004 00:37:58 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 05963-07; Wed, 14 Jul 2004 00:37:57 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 5F934830F; Wed, 14 Jul 2004 00:37:57 +0200 (CEST)
-Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP
-	id 1EF7DC047; Tue, 13 Jul 2004 23:37:57 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: Jeroen Dekkers <jeroen@dekkers.cx>
-References: <87n023rgd9.fsf@marco.marco-g.com>
-	<87k6x723my.wl@pc-jeroen.dekkers.cx>
-	<87iscrraqa.fsf@marco.marco-g.com>
-	<87d62z1sq7.wl@pc-jeroen.dekkers.cx>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 14 Jul 2004 00:38:10 +0200
-In-Reply-To: <87d62z1sq7.wl@pc-jeroen.dekkers.cx> (Jeroen Dekkers's message
-	of "Tue, 13 Jul 2004 23:51:12 +0200")
-Message-ID: <87acy3r0rx.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BlIMk-0001GA-Ka
+	for grub-devel@gnu.org; Thu, 15 Jul 2004 22:22:26 -0400
+Received: from [216.136.226.41] (helo=web20104.mail.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1BlIJj-0006hY-KG
+	for grub-devel@gnu.org; Thu, 15 Jul 2004 22:19:19 -0400
+Message-ID: <20040716021919.2831.qmail@web20104.mail.yahoo.com>
+Received: from [202.153.38.106] by web20104.mail.yahoo.com via HTTP;
+	Thu, 15 Jul 2004 19:19:19 PDT
+Date: Thu, 15 Jul 2004 19:19:19 -0700 (PDT)
+From: mathan gopal <mvgpal1@yahoo.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: Linux loader for the PPC
+Subject: a security bug..........
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,27 +34,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jul 2004 22:40:49 -0000
+X-List-Received-Date: Fri, 16 Jul 2004 02:22:28 -0000
 
-Jeroen Dekkers <jeroen@dekkers.cx> writes:
+Hello everyone,
+               Actually i'm using grub-0.93 version.As
+a matter of security,i tried to password protect my
+grub.conf by adding a line password=<mypasswd> to the
+kernel definition in the grub.conf file.Now i thought
+everyhting is o.k.But when i rebooted my system and
+pressed 'e' on the grub interface,the entire
+definition of my kernel image,along with the line
+password was diplayed!!!!!!!!!!!Now,anyone can read
+the password and use tht passwd to pass kernel
+paramaeters.
+Although,there is one way to password protect the menu
+itself,i feel tht it'd be better if we can protect the
+password of the kernel definition from being diplayed
+on the interface.
 
->> > Why don't you just use grub_load_linux as argument to
->> > grub_rescue_register_command()?
->> 
->> Because that will make it harder to change the interface of
->> grub_load_linux afterwards.
->
-> Why? It's in the same file as the register command. If it gets a
-> different interface, you can update the register call with it to
-> point to some new function that wraps is.
+Hope someone would hav found this mistake already.
+i have not worked with the updated versions of grub.
+do anyone know whether this mitake was rectified in
+the latest version??????????
 
-Well, ok.  I have no strong opinion about it.  I can change this
-before committing the patch.
+Also i had gone thru' the source code of grub0.93.
+We can modify it to rectify this mistake by modifying
+the print_entries() funtion of stage2.c file.
 
-Anything else? :)
+If not,pls do the change in th GRUB 2.0.
+Hope,i'll get a reply from someone regarding this. 
 
---
-Marco
+with regards
+mathan
 
+
+		
+__________________________________
+Do you Yahoo!?
+Yahoo! Mail - 50x more storage than other providers!
+http://promotions.yahoo.com/new_mail
 
 
