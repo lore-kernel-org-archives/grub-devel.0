@@ -1,45 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1ClEkj-0007e1-I2
-	for mharc-grub-devel@gnu.org; Sun, 02 Jan 2005 18:03:13 -0500
+	id 1ClIVv-0000au-CF
+	for mharc-grub-devel@gnu.org; Sun, 02 Jan 2005 22:04:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1ClEkf-0007bz-LS
-	for grub-devel@gnu.org; Sun, 02 Jan 2005 18:03:09 -0500
+	id 1ClIVk-0000ZG-Us
+	for grub-devel@gnu.org; Sun, 02 Jan 2005 22:04:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1ClEke-0007Zz-36
-	for grub-devel@gnu.org; Sun, 02 Jan 2005 18:03:08 -0500
+	id 1ClIVj-0000Ym-QB
+	for grub-devel@gnu.org; Sun, 02 Jan 2005 22:03:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1ClEkd-0007ZL-QY
-	for grub-devel@gnu.org; Sun, 02 Jan 2005 18:03:07 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ClEYL-0000pJ-Qu
-	for grub-devel@gnu.org; Sun, 02 Jan 2005 17:50:26 -0500
-Received: from vscan-ca.han.nl (mars.han.nl [145.74.129.116])
-	by mail-cn.han.nl (Postfix) with ESMTP id AE4989570
-	for <grub-devel@gnu.org>; Sun,  2 Jan 2005 23:46:31 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.51])
-	by vscan-ca.han.nl (mars.han.nl [145.74.129.116]) (amavisd-new,
-	port 10024) with LMTP id 07138-01-3 for <grub-devel@gnu.org>;
-	Sun,  2 Jan 2005 23:46:28 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id BAB9C92B6
-	for <grub-devel@gnu.org>; Sun,  2 Jan 2005 23:46:28 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 86F73C057
-	for <grub-devel@gnu.org>; Sun,  2 Jan 2005 23:46:28 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1ClIVj-0000Y9-La
+	for grub-devel@gnu.org; Sun, 02 Jan 2005 22:03:59 -0500
+Received: from [209.86.89.61] (helo=smtpauth01.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ClIHU-0006Ur-G3
+	for grub-devel@gnu.org; Sun, 02 Jan 2005 21:49:16 -0500
+Received: from [63.246.184.147] (helo=[192.168.0.3])
+	by smtpauth01.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1ClIHU-00035J-6Y
+	for grub-devel@gnu.org; Sun, 02 Jan 2005 21:49:16 -0500
+Mime-Version: 1.0 (Apple Message framework v619)
+In-Reply-To: <87acrrqwka.fsf@marco.marco-g.com>
 References: <20050102190204.GA27325@miracle> <87ekh3r17y.fsf@marco.marco-g.com>
 	<F584CEB0-5D0C-11D9-96F9-000A95A0560C@penguinppc.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 02 Jan 2005 22:45:57 +0000
-In-Reply-To: <F584CEB0-5D0C-11D9-96F9-000A95A0560C@penguinppc.org> (Hollis
-	Blanchard's message of "Sun, 2 Jan 2005 16:23:42 -0600")
-Message-ID: <87acrrqwka.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-ca.han.nl
-Subject: Re: grub-mkimage and module loading
+	<87acrrqwka.fsf@marco.marco-g.com>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <11631365-5D32-11D9-96F9-000A95A0560C@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Sun, 2 Jan 2005 20:49:20 -0600
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.619)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79375b10f56c0aa68d9dd5f30e8015f328350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.147
+Subject: Re: Pentium II boot failure
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,38 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Jan 2005 23:03:10 -0000
+X-List-Received-Date: Mon, 03 Jan 2005 03:04:01 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+On Jan 2, 2005, at 4:45 PM, Marco Gerards wrote:
 
-> I suggested the same thing. But I'd really rather have someone who
-> understands the PC side to make such changes. I don't have the
-> equipment or the interest to rework the PC code. This patch has almost
-> no impact on the PC side; sharing the code will be more invasive.
-
-Ok. I can do that, no problem.  In that case, please don't move the
-function out of kern/main.c but just write the PPC parts.  In that
-case breaking the PC port is not a problem because I will immediately
-start fixing.  I can apply the patches short after each other so there
-will not be any problem.
-
->> Anyway, I'd prefer this to work the same on every machine and this
->> code to be shared.
+> Hollis Blanchard <hollis@penguinppc.org> writes:
 >
-> I understand. I will see what I can do.
-
-Leave that to me as well if that is more comfortable for you.
-
->> I assume you will make a changelog entry when the patch is more or
->> less ok?  It's easier to review a patch using a changelog entry.
+>> I suggested the same thing. But I'd really rather have someone who
+>> understands the PC side to make such changes. I don't have the
+>> equipment or the interest to rework the PC code. This patch has almost
+>> no impact on the PC side; sharing the code will be more invasive.
 >
-> Yes, but there was no sense in me making a changelog description when
-> the patch was just going to be ripped apart anyways. :)
+> Ok. I can do that, no problem.  In that case, please don't move the
+> function out of kern/main.c but just write the PPC parts.  In that
+> case breaking the PC port is not a problem because I will immediately
+> start fixing.  I can apply the patches short after each other so there
+> will not be any problem.
 
-LOL!
+I pulled a Pentium II out of the closet for testing, but unfortunately 
+even stock CVS failed to boot to the GRUB prompt. I did a build, then
+	./grub-mkimage -d . -o image *.mod
+	dd if=image of=/dev/fd0
+	reboot
+That should work, right? This system just hangs with nothing on the 
+screen except for the last BIOS messages, and the floppy light goes 
+off. The same thing happens when I use kernel.img without adding 
+modules.
 
-Thanks,
-Marco
+At least I could compile-test... I hope to send the updated patch out 
+in a few minutes.
+
+-Hollis
 
 
 
