@@ -1,44 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1Cda8J-0002Q1-6v
-	for mharc-grub-devel@gnu.org; Sun, 12 Dec 2004 15:15:55 -0500
+	id 1Ce6xS-00061i-RR
+	for mharc-grub-devel@gnu.org; Tue, 14 Dec 2004 02:18:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1Cda8F-0002NZ-8r
-	for grub-devel@gnu.org; Sun, 12 Dec 2004 15:15:51 -0500
+	id 1Ce6xR-00061I-14
+	for grub-devel@gnu.org; Tue, 14 Dec 2004 02:18:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1Cda8E-0002N1-AV
-	for grub-devel@gnu.org; Sun, 12 Dec 2004 15:15:50 -0500
+	id 1Ce6xQ-00060g-1G
+	for Grub-devel@gnu.org; Tue, 14 Dec 2004 02:18:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1Cda8E-0002My-8D
-	for grub-devel@gnu.org; Sun, 12 Dec 2004 15:15:50 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CdZxo-0001AB-Vs
-	for grub-devel@gnu.org; Sun, 12 Dec 2004 15:05:05 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 5AAEB8CE4
-	for <grub-devel@gnu.org>; Sun, 12 Dec 2004 20:58:12 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 11249-10 for <grub-devel@gnu.org>;
-	Sun, 12 Dec 2004 20:58:09 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 8844A8B48
-	for <grub-devel@gnu.org>; Sun, 12 Dec 2004 20:58:09 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 47994C057
-	for <grub-devel@gnu.org>; Sun, 12 Dec 2004 20:58:09 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <41BCA01E.7090305@yahoo.fr>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 12 Dec 2004 19:57:10 +0000
-In-Reply-To: <41BCA01E.7090305@yahoo.fr> (Vincent Pelletier's message of
-	"Sun, 12 Dec 2004 20:46:38 +0100")
-Message-ID: <87oegzffxl.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.33) id 1Ce6xP-00060d-Uo
+	for Grub-devel@gnu.org; Tue, 14 Dec 2004 02:18:52 -0500
+Received: from [217.12.11.32] (helo=smtp001.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1Ce6nA-0002kc-VW
+	for Grub-devel@gnu.org; Tue, 14 Dec 2004 02:08:17 -0500
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.33.228 with
+	plain)
+	by smtp001.mail.ukl.yahoo.com with SMTP; 14 Dec 2004 07:08:15 -0000
+Message-ID: <41BE9159.7010500@yahoo.fr>
+Date: Tue, 14 Dec 2004 08:08:09 +0100
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Mozilla Thunderbird 0.9 (X11/20041124)
+X-Accept-Language: fr, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: SPT& &bugreport about ext2
+To: Grub-devel@gnu.org
+X-Enigmail-Version: 0.89.0.0
+X-Enigmail-Supports: pgp-inline, pgp-mime
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enig223C4DE6FE4F6A68ED9D67A8"
+Cc: 
+Subject: [PATCH] normal/cmdline.c : history contains empty lines
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,27 +42,158 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Dec 2004 20:15:51 -0000
+X-List-Received-Date: Tue, 14 Dec 2004 07:18:53 -0000
 
-Vincent Pelletier <subdino2004@yahoo.fr> writes:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enig223C4DE6FE4F6A68ED9D67A8
+Content-Type: multipart/mixed; boundary="------------010607030502010407060001"
 
-Hi Vincent,
+This is a multi-part message in MIME format.
+--------------010607030502010407060001
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thanks a lot for your bug report.
+Hi.
+Here is my first patch to grub2 :) .
 
-> I found that it cames from a grub_free call in the last lines of
-> grub_ext2_dir function, and caused by "grub_ext2_iterate_dir (fdiro,
-> iterate);".
+Changelog :
 
-Ok, I will have a look at this and fix this ASAP.
+2004-12-13 Vincent Pelletier <subdino2004@yahoo.fr>
+* grub_history_get : doesn't add empty lines, exits if called with NULL
+argument
+* grub_cmdline_get : command is added to history after user hit
+"return", when pressing "down" arrow when on the most recent item in
+history an empty line is shown
 
-> Moreover, the "fail" label is reached when data malloc fails, so it
-> tries to free an unallocated area in case of problem.
+Vincent "Subdino" Pelletier
 
-It is no problem to call grub_free when the pointer is a null pointer.
 
-Thanks,
-Marco
+--------------010607030502010407060001
+Content-Type: text/plain;
+ name="normal_cmdline_history_fixes.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="normal_cmdline_history_fixes.diff"
 
+Index: cmdline.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/normal/cmdline.c,v
+retrieving revision 1.10
+diff -p -u -r1.10 cmdline.c
+--- cmdline.c	13 Dec 2004 17:26:17 -0000	1.10
++++ cmdline.c	13 Dec 2004 22:35:46 -0000
+@@ -102,26 +102,30 @@ grub_history_get (int pos)
+ static void
+ grub_history_add (char *s)
+ {
+-  /* Remove the oldest entry in the history to make room for a new
+-     entry.  */
+-  if (hist_used + 1 > hist_size)
+-    {
+-      hist_end--;
+-      if (hist_end < 0)
+-	hist_end = hist_size + hist_end;
++  /* avoid inserting empty lines & protect from mistakes */
++  if(s && grub_strlen(s))
++    {
++      /* Remove the oldest entry in the history to make room for a new
++         entry.  */
++      if (hist_used + 1 > hist_size)
++        {
++          hist_end--;
++          if (hist_end < 0)
++            hist_end = hist_size + hist_end;
+ 
+-      grub_free (hist_lines[hist_end]);
+-    }
+-  else
+-    hist_used++;
++          grub_free (hist_lines[hist_end]);
++        }
++      else
++        hist_used++;
+ 
+-  /* Move to the next position.  */
+-  hist_pos--;
+-  if (hist_pos < 0)
+-    hist_pos = hist_size + hist_pos;
++      /* Move to the next position.  */
++      hist_pos--;
++      if (hist_pos < 0)
++        hist_pos = hist_size + hist_pos;
+ 
+-  /* Insert into history.  */
+-  hist_lines[hist_pos] = grub_strdup (s);
++      /* Insert into history.  */
++      hist_lines[hist_pos] = grub_strdup (s);
++    }
+ }
+ 
+ /* Replace the history entry on position POS with the string S.  */
+@@ -475,6 +479,7 @@ grub_cmdline_get (const char *prompt, ch
+   auto void cl_delete (unsigned len);
+   auto void cl_print (int pos, int c);
+   auto void cl_set_pos (void);
++  const char empty_line[] = "";
+ 
+   void cl_set_pos (void)
+     {
+@@ -556,8 +561,6 @@ grub_cmdline_get (const char *prompt, ch
+   
+   cl_insert (cmdline);
+ 
+-  grub_history_add (buf);
+-
+   while ((key = GRUB_TERM_ASCII_CHAR (grub_getkey ())) != '\n' && key != '\r')
+     {
+       if (readline)
+@@ -640,12 +643,16 @@ grub_cmdline_get (const char *prompt, ch
+ 
+ 		lpos = 0;
+ 
++		cl_delete (llen);
+ 		if (histpos > 0)
+-		  histpos--;
++                  {
++		    histpos--;
++		    hist = grub_history_get (histpos);
++                  }
++                else
++                  hist = empty_line;
+ 
+-		cl_delete (llen);
+-		hist = grub_history_get (histpos);
+-		cl_insert (hist);
++                cl_insert (hist);
+ 
+ 		break;
+ 	      }
+@@ -726,6 +733,7 @@ grub_cmdline_get (const char *prompt, ch
+ 
+       grub_history_replace (histpos, buf);
+     }
++  grub_history_add (buf);
+ 
+   grub_putchar ('\n');
+   grub_refresh ();
+
+
+--------------010607030502010407060001--
+
+--------------enig223C4DE6FE4F6A68ED9D67A8
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.2.5 (GNU/Linux)
+Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
+
+iD8DBQFBvpFeFEQoKRQyjtURArY0AJsGaA7Gd9XU1GFkHXOxUJk21W+t1gCglZ+G
+k6muKHGlts7pWL2OlMz6bGQ=
+=30+G
+-----END PGP SIGNATURE-----
+
+--------------enig223C4DE6FE4F6A68ED9D67A8--
 
 
