@@ -1,34 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CyAK7-0006pC-Rv
-	for mharc-grub-devel@gnu.org; Mon, 07 Feb 2005 09:57:12 -0500
+	id 1CyCqe-00061j-QY
+	for mharc-grub-devel@gnu.org; Mon, 07 Feb 2005 12:38:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CyAK4-0006no-UZ
-	for grub-devel@gnu.org; Mon, 07 Feb 2005 09:57:09 -0500
+	id 1CyCqb-00060b-R5
+	for grub-devel@gnu.org; Mon, 07 Feb 2005 12:38:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CyAK0-0006kh-4B
-	for grub-devel@gnu.org; Mon, 07 Feb 2005 09:57:06 -0500
+	id 1CyCqU-0005x1-Mo
+	for grub-devel@gnu.org; Mon, 07 Feb 2005 12:38:50 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CyAJz-0006kR-R2
-	for grub-devel@gnu.org; Mon, 07 Feb 2005 09:57:03 -0500
-Received: from [194.67.23.121] (helo=mx1.mail.ru)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CyA6b-0005B4-8O
-	for grub-devel@gnu.org; Mon, 07 Feb 2005 09:43:13 -0500
-Received: from [62.203.7.187] (port=3182 helo=[192.168.1.100])
-	by mx1.mail.ru with esmtp id 1CyA6Z-0002JP-00
-	for grub-devel@gnu.org; Mon, 07 Feb 2005 17:43:11 +0300
-Message-ID: <42077EA1.5090403@list.ru>
-Date: Mon, 07 Feb 2005 15:43:45 +0100
-From: Serbinenko Vladimir <serbinenko.vova@list.ru>
-User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CyCqT-0005v3-T5
+	for grub-devel@gnu.org; Mon, 07 Feb 2005 12:38:45 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CyCYv-0005lR-Ao
+	for grub-devel@gnu.org; Mon, 07 Feb 2005 12:20:37 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 19D50927C
+	for <grub-devel@gnu.org>; Mon,  7 Feb 2005 18:20:35 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 21284-07 for <grub-devel@gnu.org>;
+	Mon,  7 Feb 2005 18:20:33 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 33A8887C0
+	for <grub-devel@gnu.org>; Mon,  7 Feb 2005 18:20:33 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id F21E5C045
+	for <grub-devel@gnu.org>; Mon,  7 Feb 2005 18:20:32 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20050207121011.GC1380@mjk.myfqdn.de>
-In-Reply-To: <20050207121011.GC1380@mjk.myfqdn.de>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam: Not detected
-Subject: Re: [Suggestion] LILO-like direct menu item access && scripting 
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Mon, 07 Feb 2005 17:20:38 +0000
+In-Reply-To: <20050207121011.GC1380@mjk.myfqdn.de> (Marc-Jano Knopp's
+	message of "Mon, 7 Feb 2005 13:10:11 +0100")
+Message-ID: <87mzugthg9.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: [Suggestion] LILO-like direct menu item access
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,98 +51,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Feb 2005 14:57:10 -0000
+X-List-Received-Date: Mon, 07 Feb 2005 17:38:54 -0000
 
-Marc-Jano Knopp wrote:
+Marc-Jano Knopp <pub_ml_grub-devel@marc-jano.de> writes:
 
->Hi all!
+> Hi all!
 >
->I'm only an end user, but didn't find another way to suggest something
->for GRUB 2 except for this mailing list, so here we go:
->
->There is one reason I do not employ GRUB everywhere: With LILO, you
->can blindly select a specific menu item, which you cannot with GRUB
->(at least with GRUB 0.92).
->
->I can assign numbers or different letters to the LILO menu items and so
->directly and blindly access them, independently from the current
->selection bar position, not having to switch on a monitor (or even
->actually have one attached). And at least a year ago or so, I could not
->find anything in the GRUB documentation to make this work.
->
->Now, while you're at it, could you add such a feature to GRUB 2?
->Especially having letters to select menu items would be very helpful
->(l = Linux, f = FreeBSD, n = NetBSD, d = DOS, ...).
->
->Maybe this could be done by introducing a LILO-menu-mode acting
->the way I described, with e.g. special escape- or control-key-
->sequences to directly select LILO-menu- and GRUB-mode (ESC-g/l or
->whatever), with the default mode being definable in /etc/grub.conf,
->errrr, /boot/grub/menu.lst or whatever.
->
->  
->
-It will be better if when you press the buttons GRUB highlight
-the corresponding entries. Like it's done in some indexes. The
-problem are the touchs 'c' and 'e'. Perhaps it's good idea to  move to
-C-c  and  C-e
+> I'm only an end user, but didn't find another way to suggest something
+> for GRUB 2 except for this mailing list, so here we go:
 
->Oh, and... while this might be possible using some kind of script
->(just read shortly about a pre-alpha scripting engine),
->
-About engine:
-I made it GCS compatible, commented it and reorganized.
-Main current problem is a lack of testing. So if you find a bug or have
-a suggestion don't hesitate to contact me by this list or in private.
-The other problem is the mails: the patch is quite big and is blocked
-somewhere (I sent it to grub-devel but haven't received). If somebody
-is interested he can send me private e-email and I'll send the patch in 
-private
+This is the right list for anything related to GRUB 2. :)
 
-> a touch of
->user-friendliness like a simple grub.conf entry like "key", e.g.
+> There is one reason I do not employ GRUB everywhere: With LILO, you
+> can blindly select a specific menu item, which you cannot with GRUB
+> (at least with GRUB 0.92).
 >
->  title SuSE 7.3 (2.4.29)
->  root (hd0,2)
->  kernel /boot/vmlinuz root=/dev/sda1 vga=extended rootflags=data=journal
->  key l
+> I can assign numbers or different letters to the LILO menu items and so
+> directly and blindly access them, independently from the current
+> selection bar position, not having to switch on a monitor (or even
+> actually have one attached). And at least a year ago or so, I could not
+> find anything in the GRUB documentation to make this work.
 >
->would be nice. :-)
->
->  
->
-Not at all because this syntax will mean that key is executed
-before choosing entry that I don't like. I propose the following
-syntaxes (I'm waiting for your suggestions which to use):
-entry "SuSE 7.3 (2.4.29)":l
-{
-    root (hd0,2)
-    kernel /boot/vmlinuz root=/dev/sda1 vga=extended rootflags=data=journal
-}
-When you press 'l' it highlights  this entry
-entry "SuSE 7.3 (2.4.29)":suse
-{
-    root (hd0,2)
-    kernel /boot/vmlinuz root=/dev/sda1 vga=extended rootflags=data=journal
-}
-When you type suse it highlights it
+> Now, while you're at it, could you add such a feature to GRUB 2?
+> Especially having letters to select menu items would be very helpful
+> (l = Linux, f = FreeBSD, n = NetBSD, d = DOS, ...).
 
->Best regards
->
->  Marc-Jano
->
->P.S.: If this behavior is already possible with GRUB legacy, please let
->      me know how!
->
->
->_______________________________________________
->Grub-devel mailing list
->Grub-devel@gnu.org
->http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->  
->
+It's a nice feature to have, but perhaps this can be made more
+generic.  For example, people have requested support for other ways to
+control the menu and select an item.  For example it could be made
+possible to use a remote control or so.
+
+The remote control is a silly example (ehm, right?) but the keyboard
+should not be the only way to select a menu entry directly.  So I hope
+the feature can be made a bit more generic *somehow*.
+
+It's a feature I would personally like and I have seen requests for
+such feature or features like this before.  If no one does not like
+the feature, I will add it on the todo on the wiki later this week.
+
+Thanks,
+Marco
 
 
 
