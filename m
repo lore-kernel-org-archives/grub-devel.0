@@ -1,38 +1,47 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B4sXu-0005jM-9f
-	for mharc-grub-devel@gnu.org; Sat, 20 Mar 2004 21:18:38 -0500
+	id 1B4tez-0005A9-Dr
+	for mharc-grub-devel@gnu.org; Sat, 20 Mar 2004 22:30:01 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B4sXs-0005j1-10
-	for grub-devel@gnu.org; Sat, 20 Mar 2004 21:18:36 -0500
+	id 1B4tes-00059J-2x
+	for grub-devel@gnu.org; Sat, 20 Mar 2004 22:29:54 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B4sXL-0005Jv-8w
-	for grub-devel@gnu.org; Sat, 20 Mar 2004 21:18:35 -0500
-Received: from [213.147.57.66] (helo=mail.ciam.ru)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.30) id 1B4sXK-0005JW-Qr
-	for grub-devel@gnu.org; Sat, 20 Mar 2004 21:18:03 -0500
-Received: from ppp8-232.pppoe.mtu-net.ru ([81.195.8.232] helo=ciam.ru)
-	by mail.ciam.ru with esmtp (Exim 4.x) id 1B4sXE-000II8-74
-	for grub-devel@gnu.org; Sun, 21 Mar 2004 05:17:56 +0300
-Message-ID: <405CFB5D.3050507@ciam.ru>
-Date: Sun, 21 Mar 2004 05:18:05 +0300
-From: Sergey Matveychuk <sem@ciam.ru>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.6) Gecko/20040113
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	id 1B4teL-0004z0-4n
+	for grub-devel@gnu.org; Sat, 20 Mar 2004 22:29:52 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B4teK-0004ys-RD
+	for grub-devel@gnu.org; Sat, 20 Mar 2004 22:29:20 -0500
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id C80B18283
+	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 04:29:22 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 19619-09 for <grub-devel@gnu.org>;
+	Sun, 21 Mar 2004 04:29:21 +0100 (CET)
+Received: from mail.han.nl (mail.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id B57F4871E
+	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 04:29:21 +0100 (CET)
+Received: from marco.marco-g.com (1Cust154.tnt29.rtm1.nld.da.uu.net
+	[213.116.152.154]) by mail.han.nl (Postfix) with ESMTP id 79A22C045
+	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 04:29:14 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <40595AA3.6000800@ciam.ru>
-	<200403181331.51694.okuji@enbug.org>	<405B64FB.4020109@ciam.ru>
-	<87ish0cy4z.fsf@marco.marco-g.com>	<405B6C8E.8070108@ciam.ru>
-	<87ad2ccwaf.fsf@marco.marco-g.com>	<405B812C.7080301@ciam.ru>
-	<87wu5gbddz.fsf@marco.marco-g.com>	<405B942B.4000001@ciam.ru>
-	<20040320102929.GA1525@dekkers.cx>	<405C8DAF.5050705@ciam.ru>
-	<87brmr1eyq.fsf@marco.marco-g.com>	<405CED3B.4090407@ciam.ru>
-	<877jxf0y7m.fsf@marco.marco-g.com>
-In-Reply-To: <877jxf0y7m.fsf@marco.marco-g.com>
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <40595AA3.6000800@ciam.ru> <200403181331.51694.okuji@enbug.org>
+	<405B64FB.4020109@ciam.ru> <87ish0cy4z.fsf@marco.marco-g.com>
+	<405B6C8E.8070108@ciam.ru> <87ad2ccwaf.fsf@marco.marco-g.com>
+	<405B812C.7080301@ciam.ru> <87wu5gbddz.fsf@marco.marco-g.com>
+	<405B942B.4000001@ciam.ru> <20040320102929.GA1525@dekkers.cx>
+	<405C8DAF.5050705@ciam.ru> <87brmr1eyq.fsf@marco.marco-g.com>
+	<405CED3B.4090407@ciam.ru> <877jxf0y7m.fsf@marco.marco-g.com>
+	<405CFB5D.3050507@ciam.ru>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 21 Mar 2004 04:30:49 +0100
+In-Reply-To: <405CFB5D.3050507@ciam.ru> (Sergey Matveychuk's message of
+	"Sun, 21 Mar 2004 05:18:05 +0300")
+Message-ID: <873c8227x2.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: GRUB2: *BSD and more patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -46,28 +55,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Mar 2004 02:18:36 -0000
+X-List-Received-Date: Sun, 21 Mar 2004 03:29:55 -0000
 
-Marco Gerards wrote:
+Sergey Matveychuk <sem@ciam.ru> writes:
 
->>>Does pupa-emu work for you after this patch is applied?
->>
->>Oops. A little typo in the last patch (#ifdev instead of #ifdef).
->>It's all right now.
-> 
-> 
-> Was that a reply to my question if pupa-emu works or not? :)
+>> Was that a reply to my question if pupa-emu works or not? :)
+>
+> :)
+> What did you mean "works"? Of course it works! Why I would sent patch
+> made pupa-emu does not work. ;)
 
-:)
-What did you mean "works"? Of course it works! Why I would sent patch 
-made pupa-emu does not work. ;)
+Well, you asked a lot about booting GRUB on real hardware and not much
+about pupa-emu.  But I agree, it still was a stupid question, thinking
+of some files you hacked. :)
 
-OK. May be I've checked not all functions. But it runs, does not 
-crashed, right guess a root device, and right detects fat and ext2 FSs. 
-That's all I've fixed.
-So I guess it works :)
+And I was just curious how well it works on FreeBSD.
 
--- 
-Sem.
+> OK. May be I've checked not all functions. But it runs, does not
+> crashed, right guess a root device, and right detects fat and ext2
+> FSs. That's all I've fixed.
+> So I guess it works :)
+
+Great!
+
+Thanks,
+Marco
+
 
 
