@@ -1,39 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CFDg5-0000wM-HF
-	for mharc-grub-devel@gnu.org; Wed, 06 Oct 2004 11:26:05 -0400
+	id 1CFE2I-0007jx-LG
+	for mharc-grub-devel@gnu.org; Wed, 06 Oct 2004 11:49:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CFDg4-0000wD-CR
-	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:26:04 -0400
+	id 1CFE2H-0007jm-ER
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:49:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CFDg3-0000vu-GJ
-	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:26:03 -0400
+	id 1CFE2G-0007jS-Rx
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:49:01 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CFDg3-0000vk-7Q
-	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:26:03 -0400
-Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1CFDZ7-0004tm-Ka
-	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:18:53 -0400
-Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
-	[195.137.1.136])
-	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
-	i96FIknG026811
-	(version=TLSv1/SSLv3 cipher=RC4-MD5 bits=128 verify=NO)
-	for <grub-devel@gnu.org>; Wed, 6 Oct 2004 16:18:52 +0100
-From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CFE2G-0007jI-Od
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:49:00 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CFDvN-0008SP-7F
+	for grub-devel@gnu.org; Wed, 06 Oct 2004 11:41:53 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 8387587C7
+	for <grub-devel@gnu.org>; Wed,  6 Oct 2004 17:41:52 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 06768-03 for <grub-devel@gnu.org>;
+	Wed,  6 Oct 2004 17:41:50 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 46CCC86CE
+	for <grub-devel@gnu.org>; Wed,  6 Oct 2004 17:41:48 +0200 (CEST)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id AA3BCC081
+	for <grub-devel@gnu.org>; Wed,  6 Oct 2004 17:41:34 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 6 Oct 2004 16:18:39 +0100
-User-Agent: KMail/1.7
 References: <200410060329.44046.tim.lists@majoroak.f2s.com>
 	<200410061055.38925.okuji@enbug.org>
-In-Reply-To: <200410061055.38925.okuji@enbug.org>
+	<200410061618.45255.tim.lists@majoroak.f2s.com>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Wed, 06 Oct 2004 15:41:48 +0000
+In-Reply-To: <200410061618.45255.tim.lists@majoroak.f2s.com> (Timothy
+	Baldwin's message of "Wed, 6 Oct 2004 16:18:39 +0100")
+Message-ID: <87brff97lv.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart1634089.k549ni2MmI";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <200410061618.45255.tim.lists@majoroak.f2s.com>
-Subject: Re: [patch] Widening terminal coordinates,
-	and reading terminal size.
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Subject: Re: [patch] Widening terminal coordinates, and reading terminal
+ size.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,77 +54,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Oct 2004 15:26:04 -0000
+X-List-Received-Date: Wed, 06 Oct 2004 15:49:01 -0000
 
---nextPart1634089.k549ni2MmI
-Content-Type: text/plain;
-  charset="iso-2022-jp"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
 
-On Wednesday 06 Oct 2004 09:55, Yoshinori K. Okuji wrote:
-> On Wednesday 06 October 2004 04:29, Timothy Baldwin wrote:
-> > Here is a patch to widen terminal coordinates from grub_uint8_t to
-> > unsigned, change grub_getxy to return values via pointers. I have
-> > also added grub_getsizexy to read the terminal size. The PPC
-> > implementation is a dummy function, an the PC version assumes a
-> > height of 25. Improvements would be welcome.
+>> I agree with your idea, but the name `getsizexy' is not very good, since
+>> the return values are not coordinates. getsize or getgeometry might be
+>> better. What do you think?
 >
-> I agree with your idea, but the name `getsizexy' is not very good, since
-> the return values are not coordinates. getsize or getgeometry might be
-> better. What do you think?
+> grub_getsize is ambiguous (size of what?) and grub_getgeometry suggests a 
+> function to get the geometry of a GUI window, grub_get_term_size is better. 
+> What do you think?
 
-grub_getsize is ambiguous (size of what?) and grub_getgeometry suggests a=20
-function to get the geometry of a GUI window, grub_get_term_size is better.=
-=20
-What do you think?
+How about getdimensions?  That is the term that is used in the Hurd.
 
-Would it be better for grub_getxy and grub_getsizexy (or whatever it is=20
-called) to handle the case of null pointers, rather than the terminal=20
-drivers?
+> Would it be better for grub_getxy and grub_getsizexy (or whatever it is 
+> called) to handle the case of null pointers, rather than the terminal 
+> drivers?
 
-I also noticed I omitted to change term/i386/pc/vga.c. I will fix this.
+The case of null pointers?  I think when you have a nullpointer this
+is a bug, no?
 
+>  (grub_getxy): Returns via pointers to unsigned, instead of packed
+>  into a 16-bit value, all callers updated.
+>  (struct grub_term): Added a new member `grub_getsizexy', arguments
+>  to `grub_gotoxy' changed to unsigned, `grub_getxy' returns values
+>  via pointers to unsigned as above.
 
-2004-10-03  Timothy Baldwin  <T.E.Baldwin99@members.leeds.ac.uk>
+As above is very confusing.  In that case I would do:
 
- * include/grub/term.h=20
- (grub_getsizexy): New prototype.
- (grub_gotoxy): Arguments changed to unsigned.
  (grub_getxy): Returns via pointers to unsigned, instead of packed
  into a 16-bit value, all callers updated.
- (struct grub_term): Added a new member `grub_getsizexy', arguments
- to `grub_gotoxy' changed to unsigned, `grub_getxy' returns values
- via pointers to unsigned as above.
- * kern/term.c (grub_getsizexy): New function.
- (grub_getxy): Changed arguments as above.
- * kern/i386/pc/startup.S (grub_console_getsizexy): New function.
- (grub_console_getxy): Changed arguments as above.
- * include/grub/i386/pc/console.h (grub_console_getsizexy): New prototype
- (grub_console_getxy): Changed arguments as above.
- * term/i386/pc/console.c: (grub_console_term): Added grub_console_getsizex=
-y.
- * term/powerpc/ieee1275/ofconsole.c (grub_ofconsole_getsizexy): New functi=
-on.
- (grub_ofconsole_getxy): Changed arguments as above.
- (grub_ofconsole_term): Added grub_ofconsole_getsizexy. =20
- * util/console.c (grub_ncurses_getsizexy): New function.
- (grub_ncurses_getxy): Changed arguments as above.
- (grub_ncurses_term): Added grub_ncurses_getsizexy.
- =20
-=20
+ (grub_getxy): Likewise.
+ (struct grub_term): Likewise for `grub_getxy'.  Added a new member
+ `grub_getsizexy', arguments to `grub_gotoxy' changed to unsigned,
+ `grub_getxy'.
 
---nextPart1634089.k549ni2MmI
-Content-Type: application/pgp-signature
+So you can better reorder things or duplicate the text IMHO.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.2.5 (GNU/Linux)
+--
+Marco
 
-iD8DBQBBZAzVjXSPyZ9/z+QRAqfmAJ90YWXv81+0HK6SxTq3fUec6YK8WQCfXayZ
-pu0DlcKb2sRdVy8JrSEJsuI=
-=NjV/
------END PGP SIGNATURE-----
-
---nextPart1634089.k549ni2MmI--
 
 
