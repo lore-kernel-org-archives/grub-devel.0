@@ -1,35 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C2AaY-0000Ef-RN
-	for mharc-grub-devel@gnu.org; Tue, 31 Aug 2004 11:30:27 -0400
+	id 1C2NGG-0001Km-C1
+	for mharc-grub-devel@gnu.org; Wed, 01 Sep 2004 01:02:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C2AaW-0000EZ-Ln
-	for grub-devel@gnu.org; Tue, 31 Aug 2004 11:30:24 -0400
+	id 1C2NGF-0001KV-3e
+	for grub-devel@gnu.org; Wed, 01 Sep 2004 01:02:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C2AaV-0000EB-A7
-	for grub-devel@gnu.org; Tue, 31 Aug 2004 11:30:24 -0400
+	id 1C2NGE-0001KC-CF
+	for grub-devel@gnu.org; Wed, 01 Sep 2004 01:02:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C2AaV-0000E8-6e
-	for grub-devel@gnu.org; Tue, 31 Aug 2004 11:30:23 -0400
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C2AV5-0005hd-Ga
-	for grub-devel@gnu.org; Tue, 31 Aug 2004 11:24:47 -0400
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id F2519456E; Tue, 31 Aug 2004 17:23:37 +0200 (CEST)
-Date: Tue, 31 Aug 2004 17:23:37 +0200
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20040831152337.GA30274@artax.karlin.mff.cuni.cz>
-Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87vffat3zq.fsf@marco.marco-g.com>
-	<87zn4f17fl.fsf@marco.marco-g.com>
-	<200408301222.55861.okuji@enbug.org>
-	<87pt58wrq1.fsf@marco.marco-g.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87pt58wrq1.fsf@marco.marco-g.com>
-User-Agent: Mutt/1.5.6i
-From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
-Subject: Re: JFS support (PATCH) and filesystem improvements
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C2NGE-0001K9-6d
+	for grub-devel@gnu.org; Wed, 01 Sep 2004 01:02:18 -0400
+Received: from [207.217.120.131] (helo=asmtp-a063f29.pas.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C2NB4-0006kr-Hs
+	for grub-devel@gnu.org; Wed, 01 Sep 2004 00:56:58 -0400
+Received: from user-0vvde38.cable.mindspring.com ([63.246.184.104]
+	helo=[192.168.0.6])
+	by asmtp-a063f29.pas.sa.earthlink.net with asmtp (Exim 4.34)
+	id 1C2NB0-0004Mk-PN
+	for grub-devel@gnu.org; Tue, 31 Aug 2004 21:56:54 -0700
+Mime-Version: 1.0 (Apple Message framework v619)
+Content-Transfer-Encoding: 7bit
+Message-Id: <4F695FE2-FBD3-11D8-806D-000A95A0560C@penguinppc.org>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+To: grub-devel@gnu.org
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Tue, 31 Aug 2004 23:56:39 -0500
+X-Mailer: Apple Mail (2.619)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79707e435dc9c03308c63bb8493a2c81ed350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.104
+Subject: slash in device name
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,21 +41,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Aug 2004 15:30:25 -0000
+X-List-Received-Date: Wed, 01 Sep 2004 05:02:19 -0000
 
-> > So I think they should be in a module rather than the kernel. fshelp.mod 
-> > sounds good for me.
-> 
-> This is a good idea.  Is it possible to do this already?  How do I
-> make a filesystem depend on fshelp.mod?  I assume by using one of its
-> symbols.  Is the dependancy code in CVS already?
+On Open Firmware systems our device paths have slashes in them. This is 
+not true in the case that there's a predefined alias to the device, 
+which is how grub2 has been working on New World Power Mac so far. 
+However, in the general case we have slashes.
 
-Yes it is. It is there all the time since I know grub2.
+Accordingly, this patch is needed to get ls to get the filename from 
+after the close-paren of the device specifier.
 
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.66591204336
+-Hollis
+
+Index: commands/ls.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/commands/ls.c,v
+retrieving revision 1.2
+diff -u -r1.2 ls.c
+--- commands/ls.c       4 Apr 2004 13:46:00 -0000       1.2
++++ commands/ls.c       1 Sep 2004 04:50:06 -0000
+@@ -177,7 +177,8 @@
+      goto fail;
+
+    fs = grub_fs_probe (dev);
+-  path = grub_strchr (dirname, '/');
++  path = grub_strchr (dirname, ')');
++  path = grub_strchr (path, '/');
+
+    if (! path && ! device_name)
+      {
 
 
 
