@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D8mor-0006o8-Bq
-	for mharc-grub-devel@gnu.org; Tue, 08 Mar 2005 17:04:49 -0500
+	id 1D8nxW-0005v9-5n
+	for mharc-grub-devel@gnu.org; Tue, 08 Mar 2005 18:17:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D8mok-0006lY-3X
-	for grub-devel@gnu.org; Tue, 08 Mar 2005 17:04:43 -0500
+	id 1D8nxN-0005qg-20
+	for grub-devel@gnu.org; Tue, 08 Mar 2005 18:17:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D8mof-0006kC-Ew
-	for grub-devel@gnu.org; Tue, 08 Mar 2005 17:04:38 -0500
+	id 1D8nxI-0005oP-Of
+	for grub-devel@gnu.org; Tue, 08 Mar 2005 18:17:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D8mod-0006fh-PN
-	for grub-devel@gnu.org; Tue, 08 Mar 2005 17:04:35 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D8maD-0007wS-3k
-	for grub-devel@gnu.org; Tue, 08 Mar 2005 16:49:41 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id A9CED85EE
-	for <grub-devel@gnu.org>; Tue,  8 Mar 2005 22:49:40 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024)
-	with ESMTP id 08277-03; Tue,  8 Mar 2005 22:49:38 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id B55238FC0; Tue,  8 Mar 2005 22:49:38 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP
-	id 64A13C045; Tue,  8 Mar 2005 22:49:38 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D8nxI-0005mL-IQ
+	for grub-devel@gnu.org; Tue, 08 Mar 2005 18:17:36 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D8nci-0003iS-9q
+	for grub-devel@gnu.org; Tue, 08 Mar 2005 17:56:20 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 62D8CFEE83C1
+	for <grub-devel@gnu.org>; Tue,  8 Mar 2005 23:56:17 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	8 Mar 05 22:56:17 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87d5upaehm.fsf@student.han.nl>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 08 Mar 2005 22:49:40 +0100
-In-Reply-To: <87d5upaehm.fsf@student.han.nl> (Marco Gerards's message of
-	"Thu, 24 Feb 2005 21:29:25 +0100")
-Message-ID: <87ekeplsej.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+Date: Tue, 8 Mar 2005 23:56:16 +0100
+User-Agent: KMail/1.7.1
+References: <200503022248.27208.okuji@enbug.org>
+	<87mztdlv91.fsf@student.han.nl>
+In-Reply-To: <87mztdlv91.fsf@student.han.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Cc: 
-Subject: Re: FOSDEM presentation
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200503082356.17005.okuji@enbug.org>
+Subject: Re: dist files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,33 +45,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Mar 2005 22:04:46 -0000
+X-List-Received-Date: Tue, 08 Mar 2005 23:17:46 -0000
 
-Marco Gerards <metgerards@student.han.nl> writes:
+On Tuesday 08 March 2005 09:48 pm, Marco Gerards wrote:
+> Unfortunately I know little about building processes.  I see that it
+> was not updated and I also think automating this process would be
+> wise.  Does no one have any idea how to do this?
 
-> At FOSDEM I will give a small presentation about GRUB 2 for Hurd
-> developers.  It will be a technical talk.  I put the presentation
-> online:
->
-> www.xs4all.nl/~mgerards/grub2.mgp
+As far as I know, there are three ways to do this:
 
-A recording of this talk was made and can be downloaded from:
+1. Automake determines if a file should be distributed based on Makefile.am 
+and some special rules (such as configure). It is difficult for us to use, 
+because we have arch-specific makefiles (this might be feasible if I make 
+genmk.rb to generate another piece of makefile which specifies all 
+distributed files).
 
-http://people.debian.org/~neal/FOSDEM-2005/
+2. A combination of CVS and a small tool can generate a distribution fairly 
+easily. I can simply export files in the CVS and regenerate some files if 
+necessary.
 
-Scroll all the way down.
+3. A file called MANIFEST is used in many projects. This is basically the same 
+as our way. The file lists all files (sometimes with wildcards).
 
-
-
-The talk is hard to follow without the slides, I think.  And my
-English is not that good, sorry for that.  The talk was for a
-technical audience.
-
-If any of you have suggestions for future talks, please tell me about
-it.
-
-Thanks,
-Marco
-
+Okuji
 
 
