@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D9hH6-0007FM-EA
-	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2005 05:21:44 -0500
+	id 1D9hjJ-0007ue-NE
+	for mharc-grub-devel@gnu.org; Fri, 11 Mar 2005 05:50:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D9hH4-0007EX-L9
-	for grub-devel@gnu.org; Fri, 11 Mar 2005 05:21:42 -0500
+	id 1D9hjC-0007tZ-0Q
+	for grub-devel@gnu.org; Fri, 11 Mar 2005 05:50:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D9hFb-0006pw-80
-	for grub-devel@gnu.org; Fri, 11 Mar 2005 05:20:12 -0500
+	id 1D9hj8-0007t2-6y
+	for grub-devel@gnu.org; Fri, 11 Mar 2005 05:50:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D9hFa-0006YN-I8
-	for grub-devel@gnu.org; Fri, 11 Mar 2005 05:20:10 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D9hil-0007nq-Kp
+	for grub-devel@gnu.org; Fri, 11 Mar 2005 05:50:20 -0500
 Received: from [130.104.239.239] (helo=sprbodj.inma.ucl.ac.be)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D9gdl-0004W6-Hj
-	for grub-devel@gnu.org; Fri, 11 Mar 2005 04:41:06 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D9hSH-0007ku-IO
+	for grub-devel@gnu.org; Fri, 11 Mar 2005 05:33:17 -0500
 Received: from [130.104.239.234] (pc-babaorom.inma.ucl.ac.be [130.104.239.234])
-	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id 64ECC19C81FE
-	for <grub-devel@gnu.org>; Fri, 11 Mar 2005 10:40:59 +0100 (CET)
-Message-ID: <423167A8.9070708@auto.ucl.ac.be>
-Date: Fri, 11 Mar 2005 10:40:56 +0100
+	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id C5EED19C81A5;
+	Fri, 11 Mar 2005 11:33:13 +0100 (CET)
+Message-ID: <423173E6.2070602@auto.ucl.ac.be>
+Date: Fri, 11 Mar 2005 11:33:10 +0100
 From: Vincent Guffens <guffens@auto.ucl.ac.be>
 User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.7.3) Gecko/20040913
 X-Accept-Language: en
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4225D5CE.4050909@auto.ucl.ac.be>
-	<87is41lu26.fsf@student.han.nl>	<422EC152.2060106@auto.ucl.ac.be>
-	<200503102122.42050.okuji@enbug.org>
-In-Reply-To: <200503102122.42050.okuji@enbug.org>
 Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Transfer-Encoding: 7bit
 X-ucl-inma-MailScanner-Information: Please contact the ISP for more information
 X-ucl-inma-MailScanner: Found to be clean
 X-MailScanner-From: guffens@auto.ucl.ac.be
-Subject: Re: compiling with 2.95
+Cc: 
+Subject: network support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,35 +42,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Mar 2005 10:21:43 -0000
+X-List-Received-Date: Fri, 11 Mar 2005 10:50:49 -0000
 
-[...]
->>so I have also replaced in gencmdlist.sh the following line:
->>
->>#grep -v "^#" | sed -ne "/grub_register_command *( *\"/{s/.*(
->>*\"\([^\"]*\)\".*/\1: $module/;p}"
->>grep -v "^#" | grep -e "grub_register_command *( *\"" | sed -ne
->>"s/.*grub_register_command *( *\"\([^,\"]*\).*/\1: $module/;p"
-> 
-> 
-> Oh, really? This is a very standard sed expression, I think. Ummh... What 
-> should I do?
-> 
+Hi,
 
-It looks like the problem comes from the braces in the expression, if I 
-try a simple one like this:
+I started to integrate network support into grub2 using the code from 
+etherboot 5.3.14.
 
-$ cat test | sed -e "/grub_register/{s/register/test/;p}"
-sed: -e expression #1, char 35: Extra characters after command
+Although it is still very basic, I sent it now as I saw the post 
+"question" about network support, so it might be time to discuss about it.
 
-So I split the expression in two parts. From my understanding of it, the 
-following is equivalent to the original sed expression:
+What I've done so far is simply to add a "lspci" command as a grub 
+module, which seems to work on my pc. Because it uses the pci code from 
+etherboot, it should be a good starting point to start porting all their 
+drivers.
 
-grep -v "^#" | grep -e "grub_register_command *( *\"" | sed -ne "s/.*( 
-*\"\([^\"]*\)\".*/\1: $module/;p"
+I was thinking that it could be a good idea to be able to use their 
+drivers with no modification at all so that future management would be 
+easier. New driver in grub would also mean new drivers in etherboot and 
+the other way around.
 
-which is not the same line than the one I sent in the previous mail 
-(although they give the same command.lst)
+In grub legacy, there was this problem when compiling a lot of drivers 
+in. How do we avoid it here ? I was thinking that it could be possible 
+to use the lspci to find out the device id and initialize only the right 
+driver, but maybe it is not practical ? Is it done anywhere else like 
+that or do they probe the card by trying the iniliazation routine of the 
+driver ?
+
+Also, if we add a tftp command, what should we do with the downloaded 
+file. Maybe it would be convenient to have some kind of ramfs to be able 
+to copy the files there ?
+
+What should I do now ? It is not practical to send a patch as they are 
+many news files coming directly from etherboot. Would it be an idea to 
+have a new netboot branch in the cvs so that it would be possible to 
+experiment with it without breaking anything else ?
+
+
+
 
 
 -- 
