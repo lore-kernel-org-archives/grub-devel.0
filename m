@@ -1,32 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C71lC-0002VP-Qr
-	for mharc-grub-devel@gnu.org; Mon, 13 Sep 2004 21:05:30 -0400
+	id 1C71q7-0002dW-Vy
+	for mharc-grub-devel@gnu.org; Mon, 13 Sep 2004 21:10:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C71lA-0002VJ-Ud
-	for grub-devel@gnu.org; Mon, 13 Sep 2004 21:05:29 -0400
+	id 1C71q6-0002dM-F5
+	for grub-devel@gnu.org; Mon, 13 Sep 2004 21:10:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C71l8-0002V6-Ov
-	for grub-devel@gnu.org; Mon, 13 Sep 2004 21:05:28 -0400
+	id 1C71q2-0002dA-P8
+	for grub-devel@gnu.org; Mon, 13 Sep 2004 21:10:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C71l8-0002V3-KE
-	for grub-devel@gnu.org; Mon, 13 Sep 2004 21:05:26 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C71q2-0002d7-M3
+	for grub-devel@gnu.org; Mon, 13 Sep 2004 21:10:30 -0400
 Received: from [207.217.120.228] (helo=mynah.mail.pas.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C71fG-0002YW-P6
-	for grub-devel@gnu.org; Mon, 13 Sep 2004 20:59:22 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C71kH-0003ND-DY
+	for grub-devel@gnu.org; Mon, 13 Sep 2004 21:04:33 -0400
 Received: from bi01p1.co.us.ibm.com ([32.97.110.142] helo=[10.0.0.2])
 	by mynah.mail.pas.earthlink.net with asmtp (Exim 4.34)
-	id 1C71fG-000682-DL
-	for grub-devel@gnu.org; Mon, 13 Sep 2004 17:59:22 -0700
+	id 1C71kG-00029Q-VW
+	for grub-devel@gnu.org; Mon, 13 Sep 2004 18:04:33 -0700
 Mime-Version: 1.0 (Apple Message framework v619)
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-Id: <5001D8BF-05E9-11D9-8F77-000A95A0560C@penguinppc.org>
-Content-Type: multipart/mixed; boundary=Apple-Mail-15-852244257
+Message-Id: <092956E4-05EA-11D9-8F77-000A95A0560C@penguinppc.org>
+Content-Type: multipart/mixed; boundary=Apple-Mail-18-852554895
 From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Mon, 13 Sep 2004 19:59:21 -0500
+Date: Mon, 13 Sep 2004 20:04:31 -0500
 X-Mailer: Apple Mail (2.619)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec794af7f058b50c450b1c468b4a8f396b4f350badd9bab72f9c350badd9bab72f9c
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec797848f4669b406b5ee190331d0e382bbc350badd9bab72f9c350badd9bab72f9c
 X-Originating-IP: 32.97.110.142
-Subject: [ppc patch] shrink grubof build
+Subject: [ppc patch] correct get_property prototype
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,48 +39,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Sep 2004 01:05:29 -0000
+X-List-Received-Date: Tue, 14 Sep 2004 01:10:34 -0000
 
 
---Apple-Mail-15-852244257
+--Apple-Mail-18-852554895
 Content-Transfer-Encoding: 7bit
 Content-Type: text/plain;
 	charset=US-ASCII;
 	format=flowed
 
-This patch shrinks the size of the 'grubof' binary from >300K to ~60K
+Adjust a parameter type to be a bit more accurate. It won't cause 
+compile changes, but knowing the proper/expected type would have saved 
+me some debugging time when I was passing in the wrong value.
 
 2004-09-13	Hollis Blanchard	<hollis@penguinppc.org>
 
-	* conf/powerpc-ieee1275.rmk (grubof_LDFLAGS): add -N and -S
+	* boot/powerpc/ieee1275/ieee1275.c (grub_ieee1275_get_property): 
+change "int
+	handle" to "grub_ieee1275_phandle_t handle"
+	* include/grub/powerpc/ieee1275/ieee1275.h 
+(grub_ieee1275_get_property): Likewise.
 
 -Hollis
 
---Apple-Mail-15-852244257
+--Apple-Mail-18-852554895
 Content-Transfer-Encoding: 7bit
 Content-Type: application/octet-stream; x-unix-mode=0644;
-	name="04-ppc-shrink.diff"
+	name="02-ppc-get_property.diff"
 Content-Disposition: attachment;
-	filename=04-ppc-shrink.diff
+	filename=02-ppc-get_property.diff
 
-Index: conf/powerpc-ieee1275.rmk
+Index: boot/powerpc/ieee1275/ieee1275.c
 ===================================================================
-RCS file: /cvsroot/grub/grub2/conf/powerpc-ieee1275.rmk,v
-retrieving revision 1.8
-diff -u -r1.8 powerpc-ieee1275.rmk
---- conf/powerpc-ieee1275.rmk	11 Sep 2004 11:42:43 -0000	1.8
-+++ conf/powerpc-ieee1275.rmk	14 Sep 2004 00:35:44 -0000
-@@ -46,7 +46,7 @@
- grubof_HEADERS = grub/powerpc/ieee1275/ieee1275.h
- grubof_CFLAGS = $(COMMON_CFLAGS)
- grubof_ASFLAGS = $(COMMON_ASFLAGS)
--grubof_LDFLAGS = -nostdlib -static-libgcc -lgcc -Wl,-Ttext,0x200000,-Bstatic
-+grubof_LDFLAGS = -nostdlib -static-libgcc -lgcc -Wl,-N,-S,-Ttext,0x200000,-Bstatic
+RCS file: /cvsroot/grub/grub2/boot/powerpc/ieee1275/ieee1275.c,v
+retrieving revision 1.3
+diff -u -r1.3 ieee1275.c
+--- boot/powerpc/ieee1275/ieee1275.c	27 Jul 2004 17:47:37 -0000	1.3
++++ boot/powerpc/ieee1275/ieee1275.c	14 Sep 2004 00:23:40 -0000
+@@ -75,7 +75,8 @@
+ }
  
- # For genmoddep.
- genmoddep_SOURCES = util/genmoddep.c
+ int
+-grub_ieee1275_get_property (int handle, const char *property, void *buf,
++grub_ieee1275_get_property (grub_ieee1275_phandle_t handle,
++			    const char *property, void *buf,
+ 			    grub_size_t size, grub_size_t *actual)
+ {
+   struct get_property_args {
+Index: include/grub/powerpc/ieee1275/ieee1275.h
+===================================================================
+RCS file: /cvsroot/grub/grub2/include/grub/powerpc/ieee1275/ieee1275.h,v
+retrieving revision 1.3
+diff -u -r1.3 ieee1275.h
+--- include/grub/powerpc/ieee1275/ieee1275.h	27 Jul 2004 17:47:37 -0000	1.3
++++ include/grub/powerpc/ieee1275/ieee1275.h	14 Sep 2004 00:23:40 -0000
+@@ -49,8 +49,9 @@
+ uint32_t EXPORT_FUNC(grub_ieee1275_decode_int_4) (unsigned char *p);
+ int EXPORT_FUNC(grub_ieee1275_finddevice) (char *name,
+ 					   grub_ieee1275_phandle_t *phandlep);
+-int EXPORT_FUNC(grub_ieee1275_get_property) (int handle, const char *property,
+-					     void *buf, grub_size_t size,
++int EXPORT_FUNC(grub_ieee1275_get_property) (grub_ieee1275_phandle_t handle,
++					     const char *property, void *buf,
++					     grub_size_t size,
+ 					     grub_size_t *actual);
+ int EXPORT_FUNC(grub_ieee1275_next_property) (int handle, char *prev_prop,
+ 					      char *prop, int *flags);
 
---Apple-Mail-15-852244257--
+--Apple-Mail-18-852554895--
 
 
 
