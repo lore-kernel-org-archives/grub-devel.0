@@ -1,48 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CJKWG-0004uZ-R8
-	for mharc-grub-devel@gnu.org; Sun, 17 Oct 2004 19:32:56 -0400
+	id 1CJRc5-0005jR-HM
+	for mharc-grub-devel@gnu.org; Mon, 18 Oct 2004 03:07:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CJKWD-0004sB-Vv
-	for grub-devel@gnu.org; Sun, 17 Oct 2004 19:32:54 -0400
+	id 1CJRc3-0005jM-NB
+	for grub-devel@gnu.org; Mon, 18 Oct 2004 03:07:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CJKWA-0004qg-7k
-	for grub-devel@gnu.org; Sun, 17 Oct 2004 19:32:50 -0400
+	id 1CJRc3-0005jA-8v
+	for grub-devel@gnu.org; Mon, 18 Oct 2004 03:07:23 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CJKWA-0004qI-2W
-	for grub-devel@gnu.org; Sun, 17 Oct 2004 19:32:50 -0400
-Received: from [199.232.41.8] (helo=mx20.gnu.org)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.34) id 1CJKOn-0000YH-4T
-	for grub-devel@gnu.org; Sun, 17 Oct 2004 19:25:13 -0400
-Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
-	by mx20.gnu.org with esmtp (Exim 4.34) id 1CJKBg-0007Nk-6c
-	for grub-devel@gnu.org; Sun, 17 Oct 2004 19:11:40 -0400
-Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
-	[195.137.1.136])
-	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
-	i9HNBbnG014065
-	(version=TLSv1/SSLv3 cipher=RC4-SHA bits=128 verify=NO)
-	for <grub-devel@gnu.org>; Mon, 18 Oct 2004 00:11:38 +0100
-Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.34)
-	id 1CJKBd-0003xy-Rp
-	for grub-devel@gnu.org; Mon, 18 Oct 2004 00:11:38 +0100
-Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
-	Mon, 18 Oct 2004 00:11:37 +0100 (BST)
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CJRc3-0005j7-6J
+	for grub-devel@gnu.org; Mon, 18 Oct 2004 03:07:23 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CJRUS-0003wt-Ih
+	for grub-devel@gnu.org; Mon, 18 Oct 2004 02:59:32 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id E86A29460
+	for <grub-devel@gnu.org>; Mon, 18 Oct 2004 08:56:11 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 27536-03 for <grub-devel@gnu.org>;
+	Mon, 18 Oct 2004 08:56:09 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 858879451
+	for <grub-devel@gnu.org>; Mon, 18 Oct 2004 08:56:07 +0200 (CEST)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 0721DC046
+	for <grub-devel@gnu.org>; Mon, 18 Oct 2004 08:56:07 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 18 Oct 2004 00:11:31 +0100
-User-Agent: KMail/1.7
-References: <200410091742.27861.T.E.Baldwin99@members.leeds.ac.uk>
-	<20041015000737.GA1434@artax.karlin.mff.cuni.cz>
-In-Reply-To: <20041015000737.GA1434@artax.karlin.mff.cuni.cz>
+References: <87pt3kj56d.fsf@marco.marco-g.com>
+	<200410172237.05155.okuji@enbug.org>
+	<87vfd9m5pn.fsf@marco.marco-g.com>
+	<200410172342.16896.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Mon, 18 Oct 2004 06:56:10 +0000
+In-Reply-To: <200410172342.16896.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Sun, 17 Oct 2004 23:42:16 +0200")
+Message-ID: <87y8i4pl9x.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart1304813.qyfWIHt5o1";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <200410180011.34388.T.E.Baldwin99@members.leeds.ac.uk>
-From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
-X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
-Sender: Timothy Baldwin <tim@majoroak.f2s.com>
-Subject: Re: [patch] Dynamic Loader Bugs
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Subject: Re: NESTED_FUNC_ATTR (was: Re: iso9660 support)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,65 +54,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Oct 2004 23:32:54 -0000
+X-List-Received-Date: Mon, 18 Oct 2004 07:07:23 -0000
 
---nextPart1304813.qyfWIHt5o1
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-On Friday 15 Oct 2004 01:07, Tomas Ebenlendr wrote:
-> This patch is nice, after aplying this patch, and fixing the
-> mregparm=3D3 stuff, grub-emu can be changed to load the modules dynamical=
-ly,
-> instead of statically linking.
+> On Sunday 17 October 2004 22:48, Marco Gerards wrote:
+>> Do you remember how much is gained by doing this?
 >
-> I have just few questions, because I want to know how it works.
->
-> > 1. Gcc 3.4 will delete the module initialization and finalisation
-> > functions as they appear to be unused.
->
-> It is deleted before objcopy -K ... aplies ? Or -K is just ignored?
+> I don't remember well, but my paper in Japanese says that it was about 
+> 2KB. Since the kernel has grown a bit more since that time, I guess the 
+> gain could be about 3KB in the current implementation. -mregparm=3 has 
+> a significant effect on functions with a few arguments.
 
-Yes, it is not included in the assembler output of gcc 3.4.
+Nice.  Is there more interesting information like this in the Japanese
+paper you wrote?  I know this is a really vague question. :/
 
-> > 3. The modules contain common symbols, which the dynamic loader can't
-> > handle.
->
-> Yes I saw one variable somwhere in normal.mod that was not
-> preinitialized, and so gcc assumes, that dynamic loader will aloccate
-> appropriate space.(And it doesn't.) Is this what you mean?
+Thanks,
+Marco
 
-Yes
-
->
-> > 4. The dynamic loader uses the size of common symbols as their address,
-> > instead of returning an error.
-
-Sorry, it uses the alignment of the sysmbol.
-
->
-> If I understand it well, it thinks that the symbol lives at address 0x4.
-
-Or whatever the alignment is.
-
-=2D-=20
-Member AFFS, WYLUG, SWP (UK), ANL, RESPECT, Leeds SA, Leeds Anti-war coalit=
-ion
-No to software patents!    Victory to the iraqi resistance!
-
---nextPart1304813.qyfWIHt5o1
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.2.5 (GNU/Linux)
-
-iD8DBQBBcvwmjXSPyZ9/z+QRAri+AKCUiAE6qpZNh5PNlL8Nd6c7m7GOCgCgmJek
-bIqrBp9j3CFIiG9syoXcsBc=
-=O78F
------END PGP SIGNATURE-----
-
---nextPart1304813.qyfWIHt5o1--
 
 
