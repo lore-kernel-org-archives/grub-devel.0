@@ -1,47 +1,36 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B4tez-0005A9-Dr
-	for mharc-grub-devel@gnu.org; Sat, 20 Mar 2004 22:30:01 -0500
+	id 1B55Vz-00068X-VX
+	for mharc-grub-devel@gnu.org; Sun, 21 Mar 2004 11:09:31 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B4tes-00059J-2x
-	for grub-devel@gnu.org; Sat, 20 Mar 2004 22:29:54 -0500
+	id 1B55Vx-00068I-RM
+	for grub-devel@gnu.org; Sun, 21 Mar 2004 11:09:29 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B4teL-0004z0-4n
-	for grub-devel@gnu.org; Sat, 20 Mar 2004 22:29:52 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B4teK-0004ys-RD
-	for grub-devel@gnu.org; Sat, 20 Mar 2004 22:29:20 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id C80B18283
-	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 04:29:22 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 19619-09 for <grub-devel@gnu.org>;
-	Sun, 21 Mar 2004 04:29:21 +0100 (CET)
-Received: from mail.han.nl (mail.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id B57F4871E
-	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 04:29:21 +0100 (CET)
-Received: from marco.marco-g.com (1Cust154.tnt29.rtm1.nld.da.uu.net
-	[213.116.152.154]) by mail.han.nl (Postfix) with ESMTP id 79A22C045
-	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 04:29:14 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	id 1B55VR-00061E-4l
+	for grub-devel@gnu.org; Sun, 21 Mar 2004 11:09:28 -0500
+Received: from [213.228.0.44] (helo=postfix3-1.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B55VQ-0005zt-SR
+	for grub-devel@gnu.org; Sun, 21 Mar 2004 11:08:56 -0500
+Received: from openbrick.enbug.org (boitelle-1-82-66-127-114.fbx.proxad.net
+	[82.66.127.114])
+	by postfix3-1.free.fr (Postfix) with ESMTP id 3B196C4236
+	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 17:08:51 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by openbrick.enbug.org (Postfix) with ESMTP id 3C408177500
+	for <grub-devel@gnu.org>; Sun, 21 Mar 2004 19:09:11 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <40595AA3.6000800@ciam.ru> <200403181331.51694.okuji@enbug.org>
-	<405B64FB.4020109@ciam.ru> <87ish0cy4z.fsf@marco.marco-g.com>
-	<405B6C8E.8070108@ciam.ru> <87ad2ccwaf.fsf@marco.marco-g.com>
-	<405B812C.7080301@ciam.ru> <87wu5gbddz.fsf@marco.marco-g.com>
-	<405B942B.4000001@ciam.ru> <20040320102929.GA1525@dekkers.cx>
-	<405C8DAF.5050705@ciam.ru> <87brmr1eyq.fsf@marco.marco-g.com>
-	<405CED3B.4090407@ciam.ru> <877jxf0y7m.fsf@marco.marco-g.com>
-	<405CFB5D.3050507@ciam.ru>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 21 Mar 2004 04:30:49 +0100
-In-Reply-To: <405CFB5D.3050507@ciam.ru> (Sergey Matveychuk's message of
-	"Sun, 21 Mar 2004 05:18:05 +0300")
-Message-ID: <873c8227x2.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+Date: Sun, 21 Mar 2004 17:11:52 +0100
+User-Agent: KMail/1.5.3
+References: <40595AA3.6000800@ciam.ru> <87brmr1eyq.fsf@marco.marco-g.com>
+	<405CED3B.4090407@ciam.ru>
+In-Reply-To: <405CED3B.4090407@ciam.ru>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200403211711.52377.okuji@enbug.org>
 Subject: Re: GRUB2: *BSD and more patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -55,31 +44,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Mar 2004 03:29:55 -0000
+X-List-Received-Date: Sun, 21 Mar 2004 16:09:30 -0000
 
-Sergey Matveychuk <sem@ciam.ru> writes:
+On Sunday 21 March 2004 02:17, Sergey Matveychuk wrote:
+> @@ -716,9 +773,6 @@ pupa_util_biosdisk_get_pupa_dev (const c
+>        return 0;
+>      }
+>    
+> -  if (! S_ISBLK (st.st_mode))
+> -    return make_device_name (drive, -1, -1);
+> - 
 
->> Was that a reply to my question if pupa-emu works or not? :)
->
-> :)
-> What did you mean "works"? Of course it works! Why I would sent patch
-> made pupa-emu does not work. ;)
+This part is not good. The problem here is that we want to support 
+installing GRUB into a normal file as well as a device file.
 
-Well, you asked a lot about booting GRUB on real hardware and not much
-about pupa-emu.  But I agree, it still was a stupid question, thinking
-of some files you hacked. :)
+So what I said to you was wrong. The check about a block device is 
+sometimes very important. In FreeBSD, what is the right way to 
+distinguish a device file from a normal file?
 
-And I was just curious how well it works on FreeBSD.
+> +#ifdef HAVE_MEMALIGN
+>    p = memalign (align, size);
+> +#else
+> +  p = malloc(size);
+> +#endif
 
-> OK. May be I've checked not all functions. But it runs, does not
-> crashed, right guess a root device, and right detects fat and ext2
-> FSs. That's all I've fixed.
-> So I guess it works :)
+I don't agree on this one. Please implement memalign correctly. It's not 
+so difficult. Probably it can be like this (not tested):
 
-Great!
+p = malloc((size + align - 1) & ~(align - 1));
+if (! p)
+  return 0;
+return (p + align - 1) & ~(align - 1);
 
-Thanks,
-Marco
+It might be possible to find a better implementation, if you see glibc.
+
+BTW, I confirmed that you haven't assigned your copyright on GRUB to the 
+FSF yet. For a GNU project, it is a custom to assign your copyright to 
+the FSF, so that the FSF can fight instead of you in a court when 
+someone claims that our software is illegal. Also, this step of a 
+copyright assignment makes sure that your contribution will be free in 
+freedom forever. So, would you like to sign a copyright assignment for 
+GRUB? If you need more information, don't hesitate to ask me. We can 
+talk privately if you want.
+
+Okuji
 
 
 
