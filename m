@@ -1,46 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C7bCe-0007PU-O2
-	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2004 10:56:12 -0400
+	id 1C7bMo-0001gZ-El
+	for mharc-grub-devel@gnu.org; Wed, 15 Sep 2004 11:06:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C7bCc-0007Oo-W6
-	for grub-devel@gnu.org; Wed, 15 Sep 2004 10:56:11 -0400
+	id 1C7bMm-0001eq-JR
+	for grub-devel@gnu.org; Wed, 15 Sep 2004 11:06:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C7bCa-0007Nn-US
-	for grub-devel@gnu.org; Wed, 15 Sep 2004 10:56:10 -0400
+	id 1C7bMj-0001eD-Fr
+	for grub-devel@gnu.org; Wed, 15 Sep 2004 11:06:40 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C7bCa-0007Nj-RA
-	for grub-devel@gnu.org; Wed, 15 Sep 2004 10:56:08 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C7b6W-0001U4-3O
-	for grub-devel@gnu.org; Wed, 15 Sep 2004 10:49:52 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 9DBF7977C
-	for <grub-devel@gnu.org>; Wed, 15 Sep 2004 16:46:38 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 08675-08 for <grub-devel@gnu.org>;
-	Wed, 15 Sep 2004 16:46:35 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id AAECFA119
-	for <grub-devel@gnu.org>; Wed, 15 Sep 2004 16:46:35 +0200 (CEST)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 6B441C047
-	for <grub-devel@gnu.org>; Wed, 15 Sep 2004 16:46:35 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C7bMj-0001dw-C4
+	for grub-devel@gnu.org; Wed, 15 Sep 2004 11:06:37 -0400
+Received: from [207.217.120.131] (helo=asmtp-a063f29.pas.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C7bGQ-0003HS-QZ
+	for grub-devel@gnu.org; Wed, 15 Sep 2004 11:00:07 -0400
+Received: from user-0vvde2s.cable.mindspring.com ([63.246.184.92]
+	helo=[10.0.0.2])
+	by asmtp-a063f29.pas.sa.earthlink.net with asmtp (Exim 4.34)
+	id 1C7bGM-0007Uj-Gg
+	for grub-devel@gnu.org; Wed, 15 Sep 2004 08:00:02 -0700
+Mime-Version: 1.0 (Apple Message framework v619)
+Content-Transfer-Encoding: 7bit
+Message-Id: <EC0C498B-0727-11D9-9BF3-000A95A0560C@penguinppc.org>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <0DAD4FE3-05EC-11D9-8F77-000A95A0560C@penguinppc.org>
-	<87y8jcq2z1.fsf@marco.marco-g.com>
-	<200409151150.00889.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 15 Sep 2004 14:46:35 +0000
-In-Reply-To: <200409151150.00889.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Wed, 15 Sep 2004 11:50:00 +0200")
-Message-ID: <87sm9jh9o4.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: [ppc patch] fix grub_ofconsole_cls on Old World
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Wed, 15 Sep 2004 10:00:02 -0500
+X-Mailer: Apple Mail (2.619)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec7906e8aa4e396ec15609a0ab13f3fc5124350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.92
+Subject: [ppc patch] claim/release prototypes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,24 +41,160 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Sep 2004 14:56:11 -0000
+X-List-Received-Date: Wed, 15 Sep 2004 15:06:41 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+I noticed that all the callers of grub_ieee1275_claim/release had to 
+unnaturally cast arguments to void *. The arguments in fact are not 
+void *; they are addresses.
 
-> On Tuesday 14 September 2004 17:34, Marco Gerards wrote:
->> It would be better to have something like a simple termcap database
->> in GRUB.  It could be very simple, I think.  If it is not easy to
->> implement this using simple termcaps, for example when it is not
->> possible to move the cursor directly and only relatively (I can think
->> of the possibility such terminal exists) we should work with modules.
->
-> GRUB Legacy already has terminfo support. So it is not difficult.
+2004-09-15	Hollis Blanchard	<hollis@penguinppc.org>
 
-Wow.  I did not know this and missed it when I had a look.  I will
-have a look at it.
+	* boot/powerpc/ieee1275/ieee1275.c (grub_ieee1275_claim): change void *
+	arguments to grub_addr_t.
+	All callers updated.
+	Also make the `result' argument optional.
+	(grub_ieee1275_release): change void * arguments to grub_addr_t.
+	All callers updated.
 
-Thanks,
-Marco
+-Hollis
+
+Index: boot/powerpc/ieee1275/ieee1275.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/boot/powerpc/ieee1275/ieee1275.c,v
+retrieving revision 1.3
+diff -u -r1.3 ieee1275.c
+--- boot/powerpc/ieee1275/ieee1275.c    27 Jul 2004 17:47:37 -0000      
+1.3
++++ boot/powerpc/ieee1275/ieee1275.c    13 Sep 2004 02:54:59 -0000
+@@ -397,39 +412,42 @@
+  }
+
+  int
+-grub_ieee1275_claim (void *p, grub_size_t size,
+-                    unsigned int align, void **result)
++grub_ieee1275_claim (grub_addr_t addr, grub_size_t size, unsigned int 
+align,
++                    grub_addr_t *result)
+  {
+    struct claim_args {
+      struct grub_ieee1275_common_hdr common;
+-    void *p;
++    grub_addr_t addr;
+      grub_size_t size;
+      unsigned int align;
+-    void *addr;
++    grub_addr_t base;
+    } args;
+
+    INIT_IEEE1275_COMMON (&args.common, "claim", 3, 1);
+-  args.p = p;
++  args.addr = addr;
+    args.size = size;
+    args.align = align;
+
+    if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+      return -1;
+-  *result = args.addr;
++
++  if (result)
++    *result = args.base;
++
+    return 0;
+  }
+
+  int
+-grub_ieee1275_release (void *p, grub_size_t size)
++grub_ieee1275_release (grub_addr_t addr, grub_size_t size)
+  {
+   struct release_args {
+      struct grub_ieee1275_common_hdr common;
+-    void *p;
++    grub_addr_t addr;
+      grub_size_t size;
+   } args;
+
+    INIT_IEEE1275_COMMON (&args.common, "release", 2, 0);
+-  args.p = p;
++  args.addr = addr;
+    args.size = size;
+
+    if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
+Index: loader/powerpc/ieee1275/linux.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/loader/powerpc/ieee1275/linux.c,v
+retrieving revision 1.2
+diff -u -r1.2 linux.c
+--- loader/powerpc/ieee1275/linux.c     2 Aug 2004 10:28:11 -0000       
+1.2
++++ loader/powerpc/ieee1275/linux.c     15 Sep 2004 14:42:51 -0000
+@@ -76,7 +76,7 @@
+    grub_free (linux_args);
+    linux_args = 0;
+
+-  if (linux_addr && grub_ieee1275_release ((void *) linux_addr, 
+linux_size))
++  if (linux_addr && grub_ieee1275_release (linux_addr, linux_size))
+      return grub_error (GRUB_ERR_OUT_OF_MEMORY, "Can not release 
+memory");
+
+    linux_addr = 0;
+@@ -188,7 +188,7 @@
+    /* Reserve memory for the kernel.  */
+    linux_size += 0x100000;
+
+-  if (grub_ieee1275_claim ((void *) entry, linux_size, 0, (void *) 
+&linux_addr) == -1)
++  if (grub_ieee1275_claim (entry, linux_size, 0, &linux_addr) == -1)
+      {
+        grub_error (GRUB_ERR_OUT_OF_MEMORY, "Can not claim memory");
+        goto fail;
+Index: kern/powerpc/ieee1275/init.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/kern/powerpc/ieee1275/init.c,v
+retrieving revision 1.5
+diff -u -r1.5 init.c
+--- kern/powerpc/ieee1275/init.c        14 Sep 2004 21:21:12 -0000      
+1.5
++++ kern/powerpc/ieee1275/init.c        15 Sep 2004 14:44:35 -0000
+@@ -49,9 +49,7 @@
+  void
+  grub_machine_init (void)
+  {
+-  void *mem;
+-
+-  if (grub_ieee1275_claim ((void *) 0x300000, 0x150000, 0, &mem) == -1)
++  if (grub_ieee1275_claim (0x300000, 0x150000, 0, 0) == -1)
+      abort (); /* Damn, we are in trouble!  */
+
+    /* The memory allocations were copied from yaboot.  */
+Index: include/grub/powerpc/ieee1275/ieee1275.h
+===================================================================
+RCS file: /cvsroot/grub/grub2/include/grub/powerpc/ieee1275/ieee1275.h,v
+retrieving revision 1.4
+diff -u -r1.4 ieee1275.h
+--- include/grub/powerpc/ieee1275/ieee1275.h    14 Sep 2004 08:56:51 
+-0000     1.4
++++ include/grub/powerpc/ieee1275/ieee1275.h    15 Sep 2004 14:44:35 
+-0000
+@@ -83,9 +83,9 @@
+  int EXPORT_FUNC(grub_ieee1275_open) (char *node,
+                                      grub_ieee1275_ihandle_t *result);
+  int EXPORT_FUNC(grub_ieee1275_close) (grub_ieee1275_ihandle_t ihandle);
+-int EXPORT_FUNC(grub_ieee1275_claim) (void *p, grub_size_t size, 
+unsigned int align,
+-                                     void **result);
+-int EXPORT_FUNC(grub_ieee1275_release) (void *p, grub_size_t size);
++int EXPORT_FUNC(grub_ieee1275_claim) (grub_addr_t addr, grub_size_t 
+size,
++                                     unsigned int align, grub_addr_t 
+*result);
++int EXPORT_FUNC(grub_ieee1275_release) (grub_addr_t addr, grub_size_t 
+size);
+  int EXPORT_FUNC(grub_ieee1275_set_property) (grub_ieee1275_phandle_t 
+phandle,
+                                              const char *propname, void 
+*buf,
+                                              grub_size_t size,
 
 
 
