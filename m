@@ -1,31 +1,40 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B3xlD-0006YJ-Fd
-	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2004 08:40:35 -0500
+	id 1B41BJ-0002u5-0L
+	for mharc-grub-devel@gnu.org; Thu, 18 Mar 2004 12:19:45 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B3xl8-0006XE-8S
-	for grub-devel@gnu.org; Thu, 18 Mar 2004 08:40:30 -0500
+	id 1B41B9-0002sS-F4
+	for grub-devel@gnu.org; Thu, 18 Mar 2004 12:19:35 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B3xkY-0006Q1-Pu
-	for grub-devel@gnu.org; Thu, 18 Mar 2004 08:40:26 -0500
-Received: from [213.147.57.66] (helo=mail.ciam.ru)
-	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.30) id 1B3xNu-0003ny-CF
-	for grub-devel@gnu.org; Thu, 18 Mar 2004 08:16:32 -0500
-Received: from sem.ciam.ru ([192.168.45.10] helo=ciam.ru)
-	by mail.ciam.ru with esmtp (Exim 4.x) id 1B3xNW-0002qj-0o
-	for grub-devel@gnu.org; Thu, 18 Mar 2004 16:16:06 +0300
-Message-ID: <4059A155.5040102@ciam.ru>
-Date: Thu, 18 Mar 2004 16:17:09 +0300
-From: Sergey Matveychuk <sem@ciam.ru>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.6) Gecko/20040113
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	id 1B41Ab-0002cu-Sl
+	for grub-devel@gnu.org; Thu, 18 Mar 2004 12:19:34 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B41Aa-0002bk-Dc
+	for grub-devel@gnu.org; Thu, 18 Mar 2004 12:19:00 -0500
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id AFA788B75
+	for <grub-devel@gnu.org>; Thu, 18 Mar 2004 18:16:37 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 16401-03 for <grub-devel@gnu.org>;
+	Thu, 18 Mar 2004 18:16:35 +0100 (CET)
+Received: from mail.han.nl (mail.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id AC9808B5D
+	for <grub-devel@gnu.org>; Thu, 18 Mar 2004 18:16:35 +0100 (CET)
+Received: from marco.marco-g.com (1Cust116.tnt38.rtm1.nld.da.uu.net
+	[213.116.170.116]) by mail.han.nl (Postfix) with ESMTP id 8D221C045
+	for <grub-devel@gnu.org>; Thu, 18 Mar 2004 18:16:28 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <4059603F.2080507@ciam.ru> <200403181334.28323.okuji@enbug.org>
-In-Reply-To: <200403181334.28323.okuji@enbug.org>
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Transfer-Encoding: 7bit
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Thu, 18 Mar 2004 18:18:00 +0100
+In-Reply-To: <200403181334.28323.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Thu, 18 Mar 2004 13:34:28 +0100")
+Message-ID: <87brmu3whj.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: GRUB2 hangs on boot from floppy
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -39,36 +48,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Mar 2004 13:40:33 -0000
+X-List-Received-Date: Thu, 18 Mar 2004 17:19:43 -0000
 
-Yoshinori K. Okuji wrote:
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-> On Thursday 18 March 2004 09:39, Sergey Matveychuk wrote:
-> 
->># dd if=core.img of=/dev/fd0 bs=512 seek=1
->>dd: /dev/fd0: Invalid argument
->>41+1 records in
->>41+0 records out
->>20992 bytes transferred in 1.038010 secs (20223 bytes/sec)
->>
->>I've tried different floppy disks to be sure they are good. With all
->>of them I've got that message.
->>
->># ls -la boot.img core.img
->>-rwxr-xr-x  1 root  wheel    512 Mar 16 10:10 boot.img
->>-rw-r--r--  1 root  wheel  21256 Mar 16 10:11 core.img
->>
->>It looks like dd can't write full core.img? Why?
->>How can I fix it?
-> 
-> 
+>> It looks like dd can't write full core.img? Why?
+>> How can I fix it?
+>
 > Apparently, dd fails in your environment. Doesn't your FreeBSD support 
 > seeking on a floppy device?
 
-Hmmm. I'm not sure. But I wrote GRUB1 floppy this way and it works.
-May be we need something like sector align? I don't know dd deeply.
+That would be weird, but it looks like it.
 
--- 
-Sem.
+Sergey, can you write to a file first and write that file to disk?
+
+--
+Marco
+
 
 
