@@ -1,29 +1,38 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1BI0rf-0004k5-75
-	for mharc-grub-devel@gnu.org; Mon, 26 Apr 2004 03:49:19 -0400
+	id 1BI4jz-0007VC-JA
+	for mharc-grub-devel@gnu.org; Mon, 26 Apr 2004 07:57:39 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1BI0rV-0004gH-MD
-	for grub-devel@gnu.org; Mon, 26 Apr 2004 03:49:09 -0400
+	id 1BI4Xa-0005ia-Nl
+	for grub-devel@gnu.org; Mon, 26 Apr 2004 07:44:50 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1BI0qx-0004Wz-Us
-	for grub-devel@gnu.org; Mon, 26 Apr 2004 03:49:07 -0400
-Received: from [212.123.84.91] (helo=mail-relay-1.tiscali.it)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BI0qx-0004Ws-Gj
-	for grub-devel@gnu.org; Mon, 26 Apr 2004 03:48:35 -0400
-Received: from localhost (82.84.233.246) by mail-relay-1.tiscali.it (7.0.027)
-	id 408C8F6A00002F66 for grub-devel@gnu.org;
-	Mon, 26 Apr 2004 09:48:35 +0200
-Date: Mon, 26 Apr 2004 09:48:21 +0200
-From: Daniele Bellucci <belch@linux.it>
+	id 1BI4Tf-0004Un-FD
+	for grub-devel@gnu.org; Mon, 26 Apr 2004 07:41:18 -0400
+Received: from [213.228.0.176] (helo=postfix4-2.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BI4Rk-0003mp-W5
+	for grub-devel@gnu.org; Mon, 26 Apr 2004 07:38:49 -0400
+Received: from openbrick.enbug.org (boitelle-1-82-66-127-114.fbx.proxad.net
+	[82.66.127.114])
+	by postfix4-2.free.fr (Postfix) with ESMTP id C9AFC940C4
+	for <grub-devel@gnu.org>; Mon, 26 Apr 2004 13:38:45 +0200 (CEST)
+Received: from localhost (localhost [127.0.0.1])
+	by openbrick.enbug.org (Postfix) with ESMTP id 39D77177500
+	for <grub-devel@gnu.org>; Mon, 26 Apr 2004 15:39:51 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20040426074821.GA2298@charlie.minidns.net>
-References: <Pine.LNX.4.58.0404252247270.6024@firda.uninett.no>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Date: Mon, 26 Apr 2004 13:42:06 +0200
+User-Agent: KMail/1.5.3
+References: <20040423034250.GA9407@cefala.org>
+	<200404231342.10697.okuji@enbug.org>
+	<20040423130130.GB18733@openbios.org>
+In-Reply-To: <20040423130130.GB18733@openbios.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <Pine.LNX.4.58.0404252247270.6024@firda.uninett.no>
-Content-Transfer-Encoding: Quoted-Printable
-Subject: Re: simple telnet/ssh frontend?
+Message-Id: <200404261342.06229.okuji@enbug.org>
+Subject: Re: creating a new driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -36,25 +45,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Apr 2004 07:49:16 -0000
+X-List-Received-Date: Mon, 26 Apr 2004 11:57:23 -0000
 
+On Friday 23 April 2004 15:01, Stefan Reinauer wrote:
+> Has there been any discussion with the development folks of other
+> bootloaders? It'd sure enough make sense to coordinate such things
+> with etherboot and/or filo to prevent duplicate work being done.
 
-On Sun, Apr 25, 2004 at 10:51:12PM +0200, Kolbj=F8rn Barmen wrote:
-|
-|Hello,
-|
-|I'm quite fresh to this list, and I'm just curious...
-|
-|Are there any plans to integrate a tiny telnet (or better yet, ssh)
-|service into grub? Would be very handy for boot manipulation of remote
-|machines (along with the serial console support)  :)
+We have already done. Ken Yap, the author of Etherboot, does not have 
+any interest in disk-based boot loaders. So there is no point where we 
+can collaborate. We send patches to Ken Yap, but we cannot expect that 
+he does anything for GRUB.
 
-At the moment we only have a netpoll based UDP stack .. no TCP ..
-btw, it would be fine to have a netconsole over UDP
+FILO? It uses GRUB code, but I have never been touched by the author.
 
+> I've started cleaning them up to be both 64bit and big-endian clean,
+> but there's some places left that need further fixing. If grub2 aims
+> at being more than an x86-only project, it would make sense to
+> include these fixes in grub2 as well. Also the grub filesystem driver
+> interface could use some cleanup to make it even simpler. Really
+> rewriting things from scratch would be overkill though..
 
---=20
+Haven't you read this page:
+http://www.nongnu.org/pupa/
 
-[Daniele]
+As Joroen pointed out, we have been writing it from scratch.
+
+Okuji
+
 
 
