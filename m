@@ -1,23 +1,23 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Csmye-0006Pc-ID
-	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 14:00:48 -0500
+	id 1Csn02-0007La-Jd
+	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 14:02:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Csmug-0005pD-S7
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:56:43 -0500
+	id 1Csn01-0007LB-De
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 14:02:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CsmuZ-0005ls-7W
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:56:39 -0500
+	id 1Csn00-0007Ks-Ob
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 14:02:12 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CsmuX-0005cU-G7
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:56:33 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Csmui-0005cU-Ls
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:56:44 -0500
 Received: from [194.67.23.121] (helo=mx1.mail.ru)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CsmPu-0001nP-TS
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:24:55 -0500
-Received: from [83.76.38.191] (port=2241 helo=[192.168.1.100])
-	by mx1.mail.ru with esmtp id 1CsmPu-000Jk5-00
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 21:24:54 +0300
-Message-ID: <41F3EC0D.6060507@list.ru>
-Date: Sun, 23 Jan 2005 19:25:17 +0100
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CsmM5-0001Zs-KK
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:20:57 -0500
+Received: from [83.76.38.191] (port=2237 helo=[192.168.1.100])
+	by mx1.mail.ru with esmtp id 1CsmM4-000IjY-00
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 21:20:56 +0300
+Message-ID: <41F3EB1F.4000604@list.ru>
+Date: Sun, 23 Jan 2005 19:21:19 +0100
 From: Serbinenko Vladimir <serbinenko.vova@list.ru>
 User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
 X-Accept-Language: en-us, en
@@ -41,28 +41,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Jan 2005 19:00:47 -0000
+X-List-Received-Date: Sun, 23 Jan 2005 19:02:13 -0000
 
-P.S. You can do debug with bit mask like
-#define DEBUG_COMMANDS 1
-#define DEBUG_FILESYSTEM 2
-#define DEBUG_OTHER 4
-and then
-int grub_debug_printf (int level,const char *fmt, ...)
-{
-    va_list ap;
-    int ret;
-    char*end;
+Hollis Blanchard wrote:
 
-    if (! grub_env_get("debug") || 
-!(grub_strtoul(grub_env_get("debug"),&end,0)&level))
-        return;
-    grub_printf("Debug level %d:",level);
-    va_start (ap, fmt);
-    ret = grub_vprintf (fmt, ap);
-    va_end (ap);
-    return ret;
-}
-
+> What would you guys think of something like this:
+>
+> int grub_debug;
+> int grub_debug_printf (const char *fmt, ...)
+> {
+>     va_list ap;
+>     int ret;
+>
+>     if (! grub_debug)
+>         return;
+>     va_start (ap, fmt);
+>     ret = grub_vprintf (fmt, ap);
+>     va_end (ap);
+>     return ret;
+> }
+>
+> Then grub_debug can be set at runtime to enable debugging messages, 
+> which could be quite helpful. If we wanted to get fancy, we could turn 
+> grub_debug into a set of flags (e.g. FILESYSTEM, PARTITION, DISK, 
+> LINUX, MEMORY) to selectively debug specific systems.
+>
+I would suggest that you use environment variable like
+if(!grub_env_get("debug") || grub_strcmp(grub_env_get("debug"),"1"))
+    return;
 
 
