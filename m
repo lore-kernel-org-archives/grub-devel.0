@@ -1,47 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CcOwA-0003Zb-VS
-	for mharc-grub-devel@gnu.org; Thu, 09 Dec 2004 09:06:31 -0500
+	id 1CdZqL-0004FP-EB
+	for mharc-grub-devel@gnu.org; Sun, 12 Dec 2004 14:57:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CcOw8-0003ZN-U6
-	for grub-devel@gnu.org; Thu, 09 Dec 2004 09:06:29 -0500
+	id 1CdZqJ-0004FC-Gi
+	for grub-devel@gnu.org; Sun, 12 Dec 2004 14:57:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CcOw8-0003ZB-Ad
-	for grub-devel@gnu.org; Thu, 09 Dec 2004 09:06:28 -0500
+	id 1CdZqI-0004Ef-GW
+	for grub-devel@gnu.org; Sun, 12 Dec 2004 14:57:18 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CcOw8-0003Z8-85
-	for grub-devel@gnu.org; Thu, 09 Dec 2004 09:06:28 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CcOlx-0001Ug-AR
-	for grub-devel@gnu.org; Thu, 09 Dec 2004 08:55:57 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 7D8238899
-	for <grub-devel@gnu.org>; Thu,  9 Dec 2004 14:52:28 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 10407-03 for <grub-devel@gnu.org>;
-	Thu,  9 Dec 2004 14:52:25 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 52AB68D22
-	for <grub-devel@gnu.org>; Thu,  9 Dec 2004 14:52:25 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id EC880C058
-	for <grub-devel@gnu.org>; Thu,  9 Dec 2004 14:52:24 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87sm6iqs9s.fsf@night.trouble.net>
-	<87d5xlhtcb.fsf@marco.marco-g.com> <87brd4q5wq.fsf@night.trouble.net>
-	<200412090316.04926.okuji@enbug.org>
-	<87vfbbofzr.fsf@night.trouble.net>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 09 Dec 2004 13:51:23 +0000
-In-Reply-To: <87vfbbofzr.fsf@night.trouble.net> (Johan Rydberg's message of
-	"Thu, 09 Dec 2004 12:42:00 +0100")
-Message-ID: <874qivbmw4.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CdZqI-0004EV-Du
+	for grub-devel@gnu.org; Sun, 12 Dec 2004 14:57:18 -0500
+Received: from [217.12.11.34] (helo=smtp003.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1CdZfw-0005jO-56
+	for grub-devel@gnu.org; Sun, 12 Dec 2004 14:46:37 -0500
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.40.105 with
+	plain)
+	by smtp003.mail.ukl.yahoo.com with SMTP; 12 Dec 2004 19:46:32 -0000
+Message-ID: <41BCA01E.7090305@yahoo.fr>
+Date: Sun, 12 Dec 2004 20:46:38 +0100
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Mozilla Thunderbird 0.9 (X11/20041124)
+X-Accept-Language: fr, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: multiboot
+To: grub-devel@gnu.org
+X-Enigmail-Version: 0.89.0.0
+X-Enigmail-Supports: pgp-inline, pgp-mime
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: SPT& &bugreport about ext2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,41 +40,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Dec 2004 14:06:29 -0000
+X-List-Received-Date: Sun, 12 Dec 2004 19:57:19 -0000
 
-Johan Rydberg <jrydberg@night.trouble.net> writes:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
->
->>> That brings us the next issue; BUILD_CC is used to build
->>> _everything_, including the host-specific object files, and since
->>> BUILD_CC is set to /usr/bin/gcc in my cross-compiler environment it
->>> will try to compile PPC assembler sources with a i386 compiler.  Not
->>> good.
->>
->> Why? Host-specific objects are compiled by CC instead of BUILD_CC.
->
-> Not for the powerpc target, where everything is "utilities" including
-> grubof.
+Hi.
+I'm the main developer of the SPT project, aimed at replacing the
+current DOS partition system, and maybe to offer a unified and
+open-sourced partitioning system. (more details on http://spt.sysif.net/ )
 
-Right, but that is just a "bug" that should be fixed after module
-loading works.
+I've integrated my system to the grub 2 current cvs version (see CVSweb
+at cvs.sysif.net, "spt_base" module, "grub2" folder), and I have met
+some problems in its integration that I would like to mention here.
 
-As for module loading.  It already works, but in grubof it crashes
-when jumping into the module.  This is most likely a problem with the
-protection of the memory.  Johan told me to have a look at the ibat
-registers, etc.  I'll do that.
+1) My test computer wasn't able to boot grub 2 when booting from disk,
+but it was ok when booting from a floppy. It was because that piece of
+code was removed in boot/i386/pc/boot.S compared to legacy's stage 1 :
+(line 111)
+	/*
+	 * This is a workaround for buggy BIOSes which don't pass boot
+	 * drive correctly. If GRUB is installed into a HDD, do
+	 * "orb $0x80, %dl", otherwise "orb $0x00, %dl" (i.e. nop).
+	 */
+	.byte	0x80, 0xca
+boot_drive_mask:
+	.byte	0x00
+(the last byte has to be set to 0x80 to make it work)
 
-I can check in the kern/powerpc/dl.c + powerpc-ieee1275.rmk changes so
-it becomes easy for Hollis to finish grub-mkimage, IIRC he still
-wanted to do some things there, although it worked fine for me.
+Why was it removed ?
 
-That way we can get module loading quite soon and fix the problem with
-utilities as well...  Hacking around this problem while it is not
-crucial does not seem right to me.
+2) I am now stuck at a memory allocation problem. When I set the dos
+partition number to make grub2 read the grub.cfg file, it results in
+"alloc magic is broken at 0x1f640".
+More details:
+- -disk partitioned in SPT format
+- -4 partitions (1 swap, 3 ext2 all fsck'ed)
+- -/boot/grub exists in 2nd partition (1st ext2), but not the config file
+(when the config file is present, the menu is partialy drawn and the
+computer freezes)
+- -dos partition number : 01 00 00 00 (big endian)
+- -bsd partition number : FF FF FF FF (big endian)
+- -makes qemu segfaults, bochs works fine
+- -works fine with partitions 2 & 3 (prefix variable is correctly set and
+I get the prompt)
 
-Thanks,
-Marco
+I found that it cames from a grub_free call in the last lines of
+grub_ext2_dir function, and caused by "grub_ext2_iterate_dir (fdiro,
+iterate);".
+By the way, I noticed that a freed memory area is accessed :
+fail:
+~  grub_free (data);
+~  if (fdiro != &(data->diropen))
+~    grub_free (fdiro);
+Moreover, the "fail" label is reached when data malloc fails, so it
+tries to free an unallocated area in case of problem.
 
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.2.5 (GNU/Linux)
+Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
+
+iD8DBQFBvKAeFEQoKRQyjtURAlSTAJ9zGiVR/K5LCP1dy1pCqAVD5pMrewCcDFBc
+U+TcX3cxQLyvJmlZzqN6yNQ=
+=wlrY
+-----END PGP SIGNATURE-----
 
 
