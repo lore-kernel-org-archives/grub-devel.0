@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CzjBG-0003wD-62
-	for mharc-grub-devel@gnu.org; Fri, 11 Feb 2005 17:22:30 -0500
+	id 1D0M8k-0007xc-VM
+	for mharc-grub-devel@gnu.org; Sun, 13 Feb 2005 10:58:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CzjAz-0003sZ-6Y
-	for grub-devel@gnu.org; Fri, 11 Feb 2005 17:22:14 -0500
+	id 1D0M8f-0007tu-90
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 10:58:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CzjAo-0003mB-IO
-	for grub-devel@gnu.org; Fri, 11 Feb 2005 17:22:03 -0500
+	id 1D0M8Y-0007rh-Qb
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 10:58:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CzjAm-0003jE-Ty
-	for grub-devel@gnu.org; Fri, 11 Feb 2005 17:22:00 -0500
-Received: from [194.67.23.122] (helo=mx2.mail.ru)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CziqG-0003LC-Tw
-	for grub-devel@gnu.org; Fri, 11 Feb 2005 17:00:49 -0500
-Received: from [83.77.8.238] (port=1480 helo=[192.168.1.100])
-	by mx2.mail.ru with esmtp id 1CziqF-000Hxz-00
-	for grub-devel@gnu.org; Sat, 12 Feb 2005 01:00:47 +0300
-Message-ID: <420D2B3B.9040702@list.ru>
-Date: Fri, 11 Feb 2005 23:01:31 +0100
-From: Serbinenko Vladimir <serbinenko.vova@list.ru>
-User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050207121011.GC1380@mjk.myfqdn.de>
-	<42077EA1.5090403@list.ru>	<200502081420.43561.okuji@enbug.org>
-	<4208E717.9040205@list.ru> <87650yonaj.fsf@marco.marco-g.com>
-In-Reply-To: <87650yonaj.fsf@marco.marco-g.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spam: Not detected
-Subject: Scripting
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D0M8Y-0007rd-Hv
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 10:58:18 -0500
+Received: from [207.217.121.252] (helo=pop-a065d14.pas.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D0Lv2-0006c6-QW
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 10:44:21 -0500
+Received: from user-0vvde2g.cable.mindspring.com ([63.246.184.80] helo=miracle)
+	by pop-a065d14.pas.sa.earthlink.net with esmtp (Exim 3.33 #1)
+	id 1D0Lv1-0005Mz-00
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 07:44:19 -0800
+Received: from hollis by miracle with local (Exim 3.36 #1 (Debian))
+	id 1D0LWO-00013W-00
+	for <grub-devel@gnu.org>; Sun, 13 Feb 2005 09:18:52 -0600
+Date: Sun, 13 Feb 2005 09:18:51 -0600
+To: grub-devel@gnu.org
+Message-ID: <20050213151851.GA4056@miracle>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.6+20040907i
+From: Hollis Blanchard <hollis@penguinppc.org>
+Subject: [patch] configfile
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,90 +41,125 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Feb 2005 22:22:21 -0000
+X-List-Received-Date: Sun, 13 Feb 2005 15:58:28 -0000
 
-Marco Gerards wrote:
+While working on setting prefix correctly, I found it useful to have the
+`configfile' command like GRUB Legacy.
 
->I had a quick look at the patch for now.  Can you please explain in a
->new thread how the patch globally works?  I will reply about the other
->issues there as well.
->
->There are still some things I would like to know:
->
->- Why does everything happen with strings?
->
->  
->
-Because environment variables are the strings and it's not really
-needed to convert them (excluding the calculating)
+I haven't tested on i386. I'm not sure about the `nested' parameter to
+grub_normal_execute, but this code seems to be working fine.
 
->- Why are that many functions duplicated? (for example
->  grub_bash_dupstr).
->
->  
->
-In this case I just forgot about grub_strdup. But some other functions
-have (nerly) the same names that string function but are adapted for
-scripting (ex: grub_bash_strchr)
+2005-02-13  Hollis Blanchard  <hollis@penguinppc.org>
 
->- What is that huge table with operators?  
->
-It's used to determinate which operator to execute (see
-grub_bash_find_oper and grub_bash_eval_arith)
+	* conf/i386-pc.rmk (pkgdata_MODULES): Add configfile.mod.
+	* conf/powerpc-ieee1275.rmk (pkgdata_MODULES): Likewise.
+	* commands/configfile.mod: New file.
 
->What kind of parser is it?
->  
->
-It's a direct parser with aritmetic subparser. Main parser is
-grub_bash_execute, arithmetic subparser is grub_bash_eval_arith.
-grub_bash_execute determinates the special cases (loops,conditions,
-functions,...) for other cases (commands,assignments, function calling)
-it calls grub_bash_split_tokens, grub_bash_expand_braces and
-grub_bash_expand_dollar
-
->  I have never seen this in a top-down or bottom-up parser I have
->  studied.
->
->  
->
-I don't like to write the things reffering every time to algorithm.
-Genereally I take some ideas and I write myself, at my own.
-
->- How does the parser in general work?  
->
-grub_bash_execute parses a line. If it detectes that end of the line is
-not the end of command it calls getline function
-
->So can you explain what
->  happens when executing a script?  First you load the file.  Do you
->  parse it, make pcode of it, run it directly?
->
-For the files I use grub_bash_exec_file. Only thing it does is
-reading a file line by line and calling grub_bash_execute
-
->  How about error
->  handling?
->
->  
->
-For now the problem is that not all posiible syntax errors are handled
-correctly and more return checks have to be written. But first I'll write
-line counting (only grub_bash_execute, grub_bash_list_execute and
-grub_command_execute are affected)
-
->Thanks,
->Marco
->
->
->
->_______________________________________________
->Grub-devel mailing list
->Grub-devel@gnu.org
->http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->  
->
-
+Index: conf/i386-pc.rmk
+===================================================================
+RCS file: /cvsroot/grub/grub2/conf/i386-pc.rmk,v
+retrieving revision 1.25
+diff -u -p -r1.25 i386-pc.rmk
+--- conf/i386-pc.rmk	31 Jan 2005 21:40:25 -0000	1.25
++++ conf/i386-pc.rmk	13 Feb 2005 15:39:37 -0000
+@@ -84,7 +84,8 @@ genmoddep_SOURCES = util/genmoddep.c
+ pkgdata_MODULES = _chain.mod _linux.mod linux.mod fat.mod ufs.mod ext2.mod minix.mod \
+ 	hfs.mod jfs.mod normal.mod hello.mod vga.mod font.mod _multiboot.mod ls.mod \
+ 	boot.mod cmp.mod cat.mod terminal.mod fshelp.mod chain.mod multiboot.mod \
+-	amiga.mod apple.mod pc.mod loopback.mod reboot.mod halt.mod help.mod
++	amiga.mod apple.mod pc.mod loopback.mod reboot.mod halt.mod help.mod \
++	configfile.mod
+ 
+ # For _chain.mod.
+ _chain_mod_SOURCES = loader/i386/pc/chainloader.c
+Index: conf/powerpc-ieee1275.rmk
+===================================================================
+RCS file: /cvsroot/grub/grub2/conf/powerpc-ieee1275.rmk,v
+retrieving revision 1.23
+diff -u -p -r1.23 powerpc-ieee1275.rmk
+--- conf/powerpc-ieee1275.rmk	31 Jan 2005 21:40:25 -0000	1.23
++++ conf/powerpc-ieee1275.rmk	13 Feb 2005 15:39:37 -0000
+@@ -65,7 +65,8 @@ genmoddep_SOURCES = util/genmoddep.c
+ pkgdata_MODULES = _linux.mod linux.mod fat.mod ufs.mod ext2.mod minix.mod \
+ 	hfs.mod jfs.mod normal.mod hello.mod font.mod \
+ 	boot.mod cmp.mod cat.mod terminal.mod fshelp.mod amiga.mod apple.mod \
+-	pc.mod suspend.mod loopback.mod help.mod reboot.mod halt.mod
++	pc.mod suspend.mod loopback.mod help.mod reboot.mod halt.mod \
++	configfile.mod
+ 
+ # For fshelp.mod.
+ fshelp_mod_SOURCES = fs/fshelp.c
+--- /dev/null	2004-12-18 12:15:49.000000000 -0600
++++ commands/configfile.c	2005-02-13 09:11:41.166390400 -0600
+@@ -0,0 +1,69 @@
++/* configfile.c - command to manually load config file  */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2005  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software; you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation; either version 2 of the License, or
++ *  (at your option) any later version.
++ *
++ *  This program is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB; if not, write to the Free Software
++ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
++ */
++
++#include <grub/normal.h>
++#include <grub/dl.h>
++#include <grub/arg.h>
++#include <grub/term.h>
++#include <grub/misc.h>
++
++static grub_err_t
++grub_cmd_configfile (struct grub_arg_list *state __attribute__ ((unused)),
++	      int argc, char **args)
++
++{
++  if (argc != 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "file name required");
++
++  grub_cls ();
++  grub_normal_execute (args[0], 1);
++
++  return 0;
++}
++
++
++#ifdef GRUB_UTIL
++void
++grub_configfile_init (void)
++{
++  grub_register_command ("configfile", grub_cmd_configfile,
++			 GRUB_COMMAND_FLAG_BOTH, "configfile FILE",
++			 "Load config file", 0);
++}
++
++void
++grub_configfile_fini (void)
++{
++  grub_unregister_command ("configfile");
++}
++#else /* ! GRUB_UTIL */
++GRUB_MOD_INIT
++{
++  (void)mod;			/* To stop warning. */
++  grub_register_command ("configfile", grub_cmd_configfile,
++			 GRUB_COMMAND_FLAG_BOTH, "configfile FILE",
++			 "Load config file", 0);
++}
++
++GRUB_MOD_FINI
++{
++  grub_unregister_command ("configfile");
++}
++#endif /* ! GRUB_UTIL */
 
 
