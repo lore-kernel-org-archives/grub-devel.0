@@ -1,33 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C5sQW-0005zD-Mt
-	for mharc-grub-devel@gnu.org; Fri, 10 Sep 2004 16:55:24 -0400
+	id 1C5syI-0005NQ-RQ
+	for mharc-grub-devel@gnu.org; Fri, 10 Sep 2004 17:30:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C5sQV-0005yu-1y
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 16:55:23 -0400
+	id 1C5syF-0005Ml-6J
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:30:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C5sQU-0005yb-Bu
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 16:55:22 -0400
+	id 1C5syC-0005Lx-OU
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:30:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C5sQU-0005yR-8o
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 16:55:22 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C5sL3-0006Sg-Ds
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 16:49:45 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id DEB4CF54A0E2
-	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 22:49:39 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C5syC-0005Ln-G9
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:30:12 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C5ssU-0003wI-Sq
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:24:19 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 980F58CA4
+	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:24:17 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 23967-08 for <grub-devel@gnu.org>;
+	Fri, 10 Sep 2004 23:24:14 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id CBDDE8C89
+	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:24:14 +0200 (CEST)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 6940CC045
+	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:24:14 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 10 Sep 2004 22:49:52 +0200
-User-Agent: KMail/1.6.1
+References: <200409102249.52916.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 10 Sep 2004 21:24:22 +0000
+In-Reply-To: <200409102249.52916.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Fri, 10 Sep 2004 22:49:52 +0200")
+Message-ID: <87fz5pvmux.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Disposition: inline
-Content-Type: text/plain;
-  charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200409102249.52916.okuji@enbug.org>
-Subject: menu enchancement
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Subject: Re: menu enchancement
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,43 +51,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Sep 2004 20:55:23 -0000
+X-List-Received-Date: Fri, 10 Sep 2004 21:30:15 -0000
 
-I've implemented some important features in the menu interface. That is, 
-timeout and booting. Please test it. It should be now possible to boot 
-an OS from the menu interface.
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-However, there are still several missing features which can be found in 
-GRUB Legacy:
+> I've implemented some important features in the menu interface. That is, 
+> timeout and booting. Please test it. It should be now possible to boot 
+> an OS from the menu interface.
 
-- Editing a boot entry
+I noticed (I love the commit-grub mailinglist :)).  I will test it on
+both PC and PPC.
 
-- Password
+> However, there are still several missing features which can be found in 
+> GRUB Legacy:
 
-- Multiple fallback entries
+[...]
 
-- Saving a boot entry
+> - Saving a boot entry
 
-- Coloring (this is useless, IMHO)
+Was this possible on GRUB Legacy?  How does this work?
 
-But one good thing is that GRUB 2 supports nested menus, although this 
-is not usable until we implement the command "configfile".
+> - Coloring (this is useless, IMHO)
 
-I wish to see these features:
+I agree.
 
-- Graphical interface
+> - Graphical interface
 
-- Support for different geometries
+I hope the user interface will be modular some way.  Of course this
+means I am willing to work on this.
 
-- Message translation
+> - Support for different geometries
 
-Probably support for different geometries is difficult, because the 
-current code assumes that the screen is at least 80x25. If you want to 
-support smaller one, you need to adjust the messages as well as the 
-hardcoded coordinates.
+[...]
 
-Next, I will work on editing a boot entry and password support.
+> Probably support for different geometries is difficult, because the 
+> current code assumes that the screen is at least 80x25. If you want to 
+> support smaller one, you need to adjust the messages as well as the 
+> hardcoded coordinates.
 
-Okuji
+This is something that is important to me.  The console on the
+powerbook I have is a lot bigger than 80x25.  So this is on my
+personal todo already.
+
+> Next, I will work on editing a boot entry and password support.
+
+Cool!
+
+Thanks,
+Marco
+
 
 
