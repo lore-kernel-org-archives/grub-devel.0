@@ -1,32 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1COsil-0008Jm-0o
-	for mharc-grub-devel@gnu.org; Tue, 02 Nov 2004 02:04:47 -0500
+	id 1COu1B-0002qE-Mv
+	for mharc-grub-devel@gnu.org; Tue, 02 Nov 2004 03:27:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1COsih-0008GW-Ql
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 02:04:44 -0500
+	id 1COu18-0002pk-5o
+	for grub-devel@gnu.org; Tue, 02 Nov 2004 03:27:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1COsif-0008E0-0H
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 02:04:41 -0500
+	id 1COu17-0002pR-GE
+	for grub-devel@gnu.org; Tue, 02 Nov 2004 03:27:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1COsie-0008CT-Pw
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 02:04:40 -0500
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1COsaJ-0004A6-G0
-	for grub-devel@gnu.org; Tue, 02 Nov 2004 01:56:03 -0500
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id 4DFDC4199; Tue,  2 Nov 2004 07:56:01 +0100 (CET)
-Date: Tue, 2 Nov 2004 07:56:01 +0100
-From: Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz>
+	by lists.gnu.org with esmtp (Exim 4.33) id 1COu17-0002pG-CX
+	for grub-devel@gnu.org; Tue, 02 Nov 2004 03:27:49 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1COtsk-0000nx-CG
+	for grub-devel@gnu.org; Tue, 02 Nov 2004 03:19:10 -0500
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 5F612984C
+	for <grub-devel@gnu.org>; Tue,  2 Nov 2004 09:15:58 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 23775-01 for <grub-devel@gnu.org>;
+	Tue,  2 Nov 2004 09:15:56 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 358F39848
+	for <grub-devel@gnu.org>; Tue,  2 Nov 2004 09:15:56 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id E5565C046
+	for <grub-devel@gnu.org>; Tue,  2 Nov 2004 09:15:55 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20041102065601.GA7820@artax.karlin.mff.cuni.cz>
-Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <238F4F30-2C82-11D9-8335-000A95A0560C@penguinppc.org>
-Mime-Version: 1.0
+References: <FB6B44E7-2C9A-11D9-8335-000A95A0560C@penguinppc.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 02 Nov 2004 09:15:57 +0000
+In-Reply-To: <FB6B44E7-2C9A-11D9-8335-000A95A0560C@penguinppc.org> (Hollis
+	Blanchard's message of "Tue, 2 Nov 2004 00:46:53 -0600")
+Message-ID: <87y8hkehma.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <238F4F30-2C82-11D9-8335-000A95A0560C@penguinppc.org>
-User-Agent: Mutt/1.5.6i
-Subject: Re: partition map reorganization
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Subject: Re: [ppc patch] fix keyboard read
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,45 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Nov 2004 07:04:45 -0000
+X-List-Received-Date: Tue, 02 Nov 2004 08:27:50 -0000
 
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-I have just two questions. (I didn't see the code for a long time, so
-I'm sory if I misunderstand something.)
+> This patch fixes keyboard input on the briQ; with the existing code it
+> tends to loop forever printing the same character. The "read" method
+> returns 0 *or* a negative number on failure. Apparently CodeGen uses
+> negative numbers in their firmware, while I guess Apple does not (or
+> we would have seen this problem long ago).
 
-> struct grub_partition_ops {
-> 	grub_err_t (*iterate) (struct grub_disk *disk,
-> 					int (*hook) (const grub_partition_t 
-> 					partition));
-> 	grub_partition_t (*probe) (struct grub_disk *disk, const char *str);
-> 	char * (*get_name) (const grub_partition_t p);
-> };
-> 
-> Impact to existing code can be minimized with wrappers like this:
-> 
-> static inline char *
-> grub_partition_get_name (const grub_partition_t p)
-> {
-> 	return p->disk->ops->get_name (p);
-> }
+Did you test the patch on both the old world and new world
+macintoshes?
 
-Do you want partition ops to be member of disk structure?
+> 2004-11-02  Hollis Blanchard  <hollis@penguinppc.org>
+>
+>          * term/powerpc/ieee1275/ofconsole.c (grub_ofconsole_readkey):
+> Test
+>          `actual' for negativity.
 
-> struct grub_partition {
-> 	unsigned long start;
-> 	unsigned long len;
-> 	unsigned int index;
-> 	struct grub_disk_t disk;
-> };
+The changelog does not seem to be formatted correctly, or why does it
+looks messed up here?
 
-Umm, what about 'type' field? (To be sure that some generic partition is
-the dos one.)
-
-
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.83695513307
+Thanks,
+Marco
 
 
 
