@@ -1,34 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D0O3r-0004e7-Sz
-	for mharc-grub-devel@gnu.org; Sun, 13 Feb 2005 13:01:36 -0500
+	id 1D0ONe-0004ya-Iv
+	for mharc-grub-devel@gnu.org; Sun, 13 Feb 2005 13:22:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D0O0W-0003Kd-6P
-	for grub-devel@gnu.org; Sun, 13 Feb 2005 12:58:08 -0500
+	id 1D0ONU-0004tq-K0
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:21:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D0O0J-0003G5-Sd
-	for grub-devel@gnu.org; Sun, 13 Feb 2005 12:57:56 -0500
+	id 1D0ONK-0004q4-40
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:21:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D0O0J-0003Av-Gj
-	for grub-devel@gnu.org; Sun, 13 Feb 2005 12:57:55 -0500
-Received: from [207.217.121.249] (helo=pop-a065d05.pas.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D0NQ3-00045A-Nf
-	for grub-devel@gnu.org; Sun, 13 Feb 2005 12:20:28 -0500
-Received: from user-0vvde2g.cable.mindspring.com ([63.246.184.80] helo=miracle)
-	by pop-a065d05.pas.sa.earthlink.net with esmtp (Exim 3.33 #1)
-	id 1D0NQ2-0003D6-00
-	for grub-devel@gnu.org; Sun, 13 Feb 2005 09:20:26 -0800
-Received: from hollis by miracle with local (Exim 3.36 #1 (Debian))
-	id 1D0N1J-0001DM-00
-	for <grub-devel@gnu.org>; Sun, 13 Feb 2005 10:54:53 -0600
-Date: Sun, 13 Feb 2005 10:54:52 -0600
-To: grub-devel@gnu.org
-Message-ID: <20050213165452.GA4503@miracle>
-Mime-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D0ONJ-0004mB-TP
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 13:21:41 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D0Nzn-0006Oe-CH
+	for grub-devel@gnu.org; Sun, 13 Feb 2005 12:57:23 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id A9C4F8CB0
+	for <grub-devel@gnu.org>; Sun, 13 Feb 2005 18:52:49 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 02573-02 for <grub-devel@gnu.org>;
+	Sun, 13 Feb 2005 18:52:47 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id AF67A8AB8
+	for <grub-devel@gnu.org>; Sun, 13 Feb 2005 18:52:47 +0100 (CET)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 80304C046
+	for <grub-devel@gnu.org>; Sun, 13 Feb 2005 18:52:47 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20050213151851.GA4056@miracle>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 13 Feb 2005 17:53:00 +0000
+In-Reply-To: <20050213151851.GA4056@miracle> (Hollis Blanchard's message of
+	"Sun, 13 Feb 2005 09:18:51 -0600")
+Message-ID: <87r7jktkhv.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.6+20040907i
-From: Hollis Blanchard <hollis@penguinppc.org>
-Subject: [patch] set prefix on PPC
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: [patch] configfile
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,301 +51,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Feb 2005 18:01:34 -0000
+X-List-Received-Date: Sun, 13 Feb 2005 18:21:57 -0000
 
-Any comments on this patch?
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-This code sets the GRUB "prefix" environment variable from the OF
-/chosen/bootpath property. It must therefore translate between the two
-syntaxes.
+> 2005-02-13  Hollis Blanchard  <hollis@penguinppc.org>
+>
+> 	* conf/i386-pc.rmk (pkgdata_MODULES): Add configfile.mod.
+> 	* conf/powerpc-ieee1275.rmk (pkgdata_MODULES): Likewise.
+> 	* commands/configfile.mod: New file.
 
-I believe most of this code could be moved to a kern/ieee1275/device.c
-file, but that can wait until there is another supported OF platform.
+Could you please add it to grub-emu as well?
 
-I have verified that this works (a config file is loaded) from disk, and
-netbooting is not broken. The subdirectory stuff works as well.
+> While working on setting prefix correctly, I found it useful to have the
+> `configfile' command like GRUB Legacy.
 
--Hollis
+Great! :)
 
-2005-02-13  Hollis Blanchard  <hollis@penguinppc.org>
+> --- /dev/null	2004-12-18 12:15:49.000000000 -0600
+> +++ commands/configfile.c	2005-02-13 09:11:41.166390400 -0600
 
-	* include/grub/powerpc/ieee1275/ieee1275.h
-	(grub_ieee1275_get_dev_encoding): New prototype.
-	(grub_ieee1275_get_filename): Likewise.
-	* kern/powerpc/ieee1275/init.c (translate_path): New function.
-	(grub_set_prefix): Likewise.
-	(grub_machine_init): Call grub_set_prefix.
-	* kern/powerpc/ieee1275/openfw.c (GRUB_PARSE_FILENAME): New
-	constant.
-	(GRUB_PARSE_PARTITION): Likewise.
-	(grub_ieee1275_get_devargs): New function.
-	(grub_ieee1275_get_devname): Likewise.
-	(grub_ieee1275_parse_args): Likewise.
-	(grub_ieee1275_get_filename): Likewise.
-	(grub_ieee1275_get_dev_encoding): Likewise.
+[...]
 
-Index: include/grub/powerpc/ieee1275/ieee1275.h
-===================================================================
-RCS file: /cvsroot/grub/grub2/include/grub/powerpc/ieee1275/ieee1275.h,v
-retrieving revision 1.14
-diff -u -p -r1.14 ieee1275.h
---- include/grub/powerpc/ieee1275/ieee1275.h	31 Jan 2005 21:28:34 -0000	1.14
-+++ include/grub/powerpc/ieee1275/ieee1275.h	13 Feb 2005 17:16:17 -0000
-@@ -132,5 +132,8 @@ int EXPORT_FUNC(grub_claimmap) (grub_add
- 
- void EXPORT_FUNC(abort) (void);
- 
-+char *EXPORT_FUNC(grub_ieee1275_get_dev_encoding) (const char *path);
-+char *EXPORT_FUNC(grub_ieee1275_get_filename) (const char *path);
-+
- 
- #endif /* ! GRUB_IEEE1275_MACHINE_HEADER */
-Index: kern/powerpc/ieee1275/init.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/kern/powerpc/ieee1275/init.c,v
-retrieving revision 1.13
-diff -u -p -r1.13 init.c
---- kern/powerpc/ieee1275/init.c	4 Jan 2005 14:01:45 -0000	1.13
-+++ kern/powerpc/ieee1275/init.c	13 Feb 2005 17:16:17 -0000
-@@ -42,6 +42,68 @@ abort (void)
-   for (;;);
- }
- 
-+/* Translate an OF filesystem path (separated by backslashes), into a GRUB
-+   path (separated by forward slashes).  */
-+static void
-+translate_path (char *filepath)
-+{
-+  char *backslash;
-+
-+  backslash = grub_strchr (filepath, '\\');
-+  while (backslash != 0)
-+    {
-+      *backslash = '/';
-+      backslash = grub_strchr (filepath, '\\');
-+    }
-+}
-+
-+static void
-+grub_set_prefix (void)
-+{
-+  char bootpath[64]; /* XXX check length */
-+  char *filename;
-+  char *prefix;
-+  grub_ieee1275_phandle_t chosen;
-+
-+  grub_ieee1275_finddevice ("/chosen", &chosen);
-+  if (grub_ieee1275_get_property (chosen, "bootpath", &bootpath,
-+				  sizeof (bootpath), 0))
-+    { 
-+      /* Should never happen.  */
-+      grub_printf ("/chosen/bootpath property missing!\n");
-+      grub_env_set ("prefix", "");
-+    }
-+
-+  /* Transform an OF device path to a GRUB path.  */
-+
-+  prefix = grub_ieee1275_get_dev_encoding (bootpath);
-+
-+  filename = grub_ieee1275_get_filename (bootpath);
-+  if (filename)
-+    {
-+      char *newprefix;
-+      char *lastslash = grub_strrchr (filename, '\\');
-+
-+      /* Truncate at last directory.  */
-+      if (lastslash)
-+        {
-+	  *lastslash = '\0';
-+	  translate_path (filename);
-+
-+	  newprefix = grub_malloc (grub_strlen (prefix)
-+				   + grub_strlen (filename));
-+	  grub_sprintf (newprefix, "%s%s", prefix, filename);
-+	  grub_free (prefix);
-+	  prefix = newprefix;
-+	}
-+    }
-+
-+  grub_env_set ("prefix", prefix);
-+
-+  grub_free (filename);
-+  grub_free (prefix);
-+}
-+
- void
- grub_machine_init (void)
- {
-@@ -65,7 +127,7 @@ grub_machine_init (void)
-     }
-   grub_mm_init_region ((void *) heap_start, heap_len);
- 
--  grub_env_set ("prefix", "");
-+  grub_set_prefix ();
- 
-   grub_ofdisk_init ();
- }
-Index: kern/powerpc/ieee1275/openfw.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/kern/powerpc/ieee1275/openfw.c,v
-retrieving revision 1.7
-diff -u -p -r1.7 openfw.c
---- kern/powerpc/ieee1275/openfw.c	3 Jan 2005 17:44:25 -0000	1.7
-+++ kern/powerpc/ieee1275/openfw.c	13 Feb 2005 17:16:17 -0000
-@@ -23,6 +23,11 @@
- #include <grub/mm.h>
- #include <grub/machine/ieee1275.h>
- 
-+enum {
-+  GRUB_PARSE_FILENAME,
-+  GRUB_PARSE_PARTITION,
-+};
-+
- /* Walk children of 'devpath', calling hook for each.  */
- grub_err_t
- grub_children_iterate (char *devpath,
-@@ -64,7 +69,7 @@ grub_children_iterate (char *devpath,
-       if (actual == -1)
- 	continue;
- 
--      grub_sprintf(fullname, "%s/%s", devpath, childname);
-+      grub_sprintf (fullname, "%s/%s", devpath, childname);
- 
-       alias.type = childtype;
-       alias.path = childpath;
-@@ -199,3 +204,133 @@ grub_claimmap (grub_addr_t addr, grub_si
- 
-   return 0;
- }
-+
-+/* Get the device arguments of the Open Firmware device specifier `path'.  */
-+static char *
-+grub_ieee1275_get_devargs (const char *path)
-+{
-+  char *colon = grub_strchr (path, ':');
-+  char *end;
-+
-+  if (! colon)
-+    return 0;
-+
-+  end = colon + grub_strlen (colon);
-+
-+  return grub_strndup (colon + 1, end - colon);
-+}
-+
-+/* Get the device path of the Open Firmware device specifier `path'.  */
-+static char *
-+grub_ieee1275_get_devname (const char *path)
-+{
-+  char *colon = grub_strchr (path, ':');
-+
-+  if (! colon)
-+    return grub_strdup (path);
-+
-+  return grub_strndup (path, (grub_size_t)(colon - path));
-+}
-+
-+static char *
-+grub_ieee1275_parse_args (const char *path, int field)
-+{
-+  char type[64]; /* XXX check size.  */
-+  char *device = grub_ieee1275_get_devname (path);
-+  char *args = grub_ieee1275_get_devargs (path);
-+  char *ret = 0;
-+  grub_ieee1275_phandle_t dev;
-+
-+  if (!args)
-+    /* Shouldn't happen.  */
-+    return 0;
-+
-+  /* We need to know what type of device it is in order to parse the full
-+     file path properly.  */
-+  if (grub_ieee1275_finddevice (device, &dev))
-+    {
-+      grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Device %s not found\n", device);
-+      goto out;
-+    }
-+  if (grub_ieee1275_get_property (dev, "device_type", &type, sizeof type, 0))
-+    {
-+      grub_error (GRUB_ERR_UNKNOWN_DEVICE,
-+		  "Device %s lacks a device_type property\n", device);
-+      goto out;
-+    }
-+
-+  if (!grub_strcmp ("block", type))
-+    {
-+      /* Example: "disk:<partition number>,<file name>".  */
-+      char *comma = grub_strchr (args, ',');
-+
-+      if (field == GRUB_PARSE_FILENAME)
-+	{
-+	  if (comma)
-+	    {
-+	      char *filepath = comma + 1;
-+
-+	      ret = grub_malloc (grub_strlen (filepath) + 1);
-+	      /* Make sure filepath has leading backslash.  */
-+	      if (filepath[0] != '\\')
-+		grub_sprintf (ret, "\\%s", filepath);
-+	      else
-+		grub_strcpy (ret, filepath);
-+	    }
-+	}
-+      else if (field == GRUB_PARSE_PARTITION)
-+        {
-+	  if (!comma)
-+	    ret = grub_strdup (args);
-+	  else
-+	    ret = grub_strndup (args, (grub_size_t)(comma - args));
-+	}
-+    }
-+  else
-+    {
-+      /* XXX Handle net devices by configuring & registering a grub_net_dev
-+	 here, then return its name?
-+	 Example path: "net:<server ip>,<file name>,<client ip>,<gateway
-+	 ip>,<bootp retries>,<tftp retries>".  */
-+      grub_printf ("Unsupported type %s for device %s\n", type, device);
-+    }
-+
-+out:
-+  grub_free (device);
-+  grub_free (args);
-+  return ret;
-+}
-+
-+char *
-+grub_ieee1275_get_filename (const char *path)
-+{
-+  return grub_ieee1275_parse_args (path, GRUB_PARSE_FILENAME);
-+}
-+
-+char *
-+grub_ieee1275_get_dev_encoding (const char *path)
-+{
-+  char *device = grub_ieee1275_get_devname (path);
-+  char *partition = grub_ieee1275_parse_args (path, GRUB_PARSE_PARTITION);
-+  char *encoding;
-+
-+  if (partition)
-+    {
-+      unsigned int partno = grub_strtoul (partition, 0, 0);
-+      partno--; /* GRUB partition numbering is 0-based.  */
-+
-+      /* XXX Assume partno will only require two bytes? */
-+      encoding = grub_malloc (grub_strlen (device) + 5);
-+      grub_sprintf (encoding, "(%s,%d)", device, partno);
-+    }
-+  else
-+    {
-+      encoding = grub_malloc (grub_strlen (device) + 2);
-+      grub_sprintf (encoding, "(%s)", device);
-+    }
-+
-+  grub_free (partition);
-+  grub_free (device);
-+
-+  return encoding;
-+}
+> +static grub_err_t
+> +grub_cmd_configfile (struct grub_arg_list *state __attribute__ ((unused)),
+> +	      int argc, char **args)
+> +
+> +{
+> +  if (argc != 1)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "file name required");
+> +
+> +  grub_cls ();
+> +  grub_normal_execute (args[0], 1);
+
+When this is called from normal mode, by running a command this means
+that another normal mode will be started again.  If you run this
+command a few times, you would see a lot normal modes running when
+examining the stack, right?
+
+This is the main reason I have not implemented this command yet.  To
+me it would seem better to update the data in the already running
+normal mode.
+
+Please correct me if I am wrong.
+
+Thanks,
+Marco
+
 
 
