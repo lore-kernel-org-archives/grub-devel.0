@@ -1,37 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1ClWmv-0007zI-FY
-	for mharc-grub-devel@gnu.org; Mon, 03 Jan 2005 13:18:41 -0500
+	id 1ClXPC-0003p1-4R
+	for mharc-grub-devel@gnu.org; Mon, 03 Jan 2005 13:58:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1ClWmt-0007ys-4x
-	for grub-devel@gnu.org; Mon, 03 Jan 2005 13:18:39 -0500
+	id 1ClXP9-0003n3-13
+	for grub-devel@gnu.org; Mon, 03 Jan 2005 13:58:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1ClWmr-0007y4-Ku
-	for grub-devel@gnu.org; Mon, 03 Jan 2005 13:18:38 -0500
+	id 1ClXP6-0003lo-OE
+	for grub-devel@gnu.org; Mon, 03 Jan 2005 13:58:09 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1ClWmr-0007xj-Af
-	for grub-devel@gnu.org; Mon, 03 Jan 2005 13:18:37 -0500
-Received: from [209.86.89.66] (helo=smtpauth06.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ClWbO-0006yy-4X
-	for grub-devel@gnu.org; Mon, 03 Jan 2005 13:06:46 -0500
-Received: from [63.246.184.147] (helo=[192.168.0.3])
-	by smtpauth06.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1ClWbN-0005F6-Py
-	for grub-devel@gnu.org; Mon, 03 Jan 2005 13:06:45 -0500
-Mime-Version: 1.0 (Apple Message framework v619)
-In-Reply-To: <41D94604.40208@yahoo.fr>
-References: <20050102190204.GA27325@miracle>
-	<87ekh3r17y.fsf@marco.marco-g.com>	<F584CEB0-5D0C-11D9-96F9-000A95A0560C@penguinppc.org>	<87acrrqwka.fsf@marco.marco-g.com>	<11631365-5D32-11D9-96F9-000A95A0560C@penguinppc.org>
-	<87mzvq7jx7.fsf@marco.marco-g.com> <41D94604.40208@yahoo.fr>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Message-Id: <3F2A1DE6-5DB2-11D9-B7A9-000A95A0560C@penguinppc.org>
-Content-Transfer-Encoding: quoted-printable
+	by lists.gnu.org with esmtp (Exim 4.33) id 1ClXP5-0003kX-Kp
+	for grub-devel@gnu.org; Mon, 03 Jan 2005 13:58:07 -0500
+Received: from [207.217.121.184] (helo=pop-a065c10.pas.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ClXAC-0000Z0-3J
+	for grub-devel@gnu.org; Mon, 03 Jan 2005 13:42:44 -0500
+Received: from user-0vvde4j.cable.mindspring.com ([63.246.184.147]
+	helo=miracle)
+	by pop-a065c10.pas.sa.earthlink.net with esmtp (Exim 3.33 #1)
+	id 1ClXAB-0002YY-00
+	for grub-devel@gnu.org; Mon, 03 Jan 2005 10:42:43 -0800
+Received: from hollis by miracle with local (Exim 3.36 #1 (Debian))
+	id 1ClWro-0007x4-00
+	for <grub-devel@gnu.org>; Mon, 03 Jan 2005 12:23:44 -0600
+Date: Mon, 3 Jan 2005 12:23:44 -0600
+To: grub-devel@gnu.org
+Message-ID: <20050103182344.GA30549@miracle>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.6+20040907i
 From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Mon, 3 Jan 2005 12:06:52 -0600
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.619)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79a50ed94e34a8500a274775dece2147f3350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.147
-Subject: Re: Pentium II boot failure
+Subject: suspend command patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,41 +42,168 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Jan 2005 18:18:39 -0000
+X-List-Received-Date: Mon, 03 Jan 2005 18:58:12 -0000
 
-On Jan 3, 2005, at 7:17 AM, Vincent Pelletier wrote:
+Now that module support is within reach, this patch implements the Open
+Firmware "enter" command, which allows us to get back to the interactive
+OF prompt after loading a client program (GRUB).
 
-> Marco Gerards a =E9crit :
->> Hollis Blanchard <hollis@penguinppc.org> writes:
->>> I pulled a Pentium II out of the closet for testing, but=20
->>> unfortunately
->>> even stock CVS failed to boot to the GRUB prompt. I did a build, =
-then
->>> 	./grub-mkimage -d . -o image *.mod
->>> 	dd if=3Dimage of=3D/dev/fd0
->>> 	reboot
->>> That should work, right? This system just hangs with nothing on the
->>> screen except for the last BIOS messages, and the floppy light goes
->>> off. The same thing happens when I use kernel.img without adding
->>> modules.
->> This sounds like a problem Vincent has.  Anyway, it does not matter
->> that much.  At least it compiles, I can test if it also works.
->
-> Actually, the problem I had was that grub2 gives that error during=20
-> stage 1 :
-> GRUB Read Error
-> and is because an asm instruction was removed in stage 1 which was a
-> workaround for buggy BIOSes like mine.
->
-> Does your computer works with grub legacy ? there are not much changes
-> between legacy's stage 1 and grub 2's one.
+As discussed previously, the GRUB command name is "suspend", and the
+file is in a new commands/ieee1275 directory, as it should work on all
+Open Firmware architectures.
 
-GRUB Legacy, i.e. ftp://alpha.gnu.org/gnu/grub/grub-0.95-i386-pc.ext2fs=20=
-
-, does boot. It could be a problem with my compiler I guess... it's a=20
-stock Debian compiler though.
+I have successfully tested this on my G3. The briQ seems to have an
+unfortunate bug: "enter" works, but running "go" to resume GRUB results
+in GRUB being re-entered from its entry point. I wonder if this bug
+still affects later Codegen releases (i.e the Pegasos)...
 
 -Hollis
 
+2005-01-03  Hollis Blanchard  <hollis@penguinppc.org>
+
+	* boot/powerpc/ieee1275/ieee1275.c (grub_ieee1275_enter): New
+	function.
+	* conf/powerpc-ieee1275.rmk (pkgdata_MODULES): Add suspend.mod.
+	(suspend_mod_SOURCES): New variable.
+	(suspend_mod_CFLAGS): Likewise.
+	* include/grub/powerpc/ieee1275/ieee1275.h (grub_ieee1275_enter):
+	New prototype.
+	* commands/ieee1275/suspend.c: New file.
+
+Index: boot/powerpc/ieee1275/ieee1275.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/boot/powerpc/ieee1275/ieee1275.c,v
+retrieving revision 1.8
+diff -u -p -r1.8 ieee1275.c
+--- boot/powerpc/ieee1275/ieee1275.c	29 Oct 2004 02:45:14 -0000	1.8
++++ boot/powerpc/ieee1275/ieee1275.c	3 Jan 2005 18:09:19 -0000
+@@ -332,6 +332,20 @@ grub_ieee1275_parent (grub_ieee1275_phan
+ }
+ 
+ int
++grub_ieee1275_enter (void)
++{
++  struct enter_args {
++    struct grub_ieee1275_common_hdr common;
++  } args;
++
++  INIT_IEEE1275_COMMON (&args.common, "enter", 0, 0);
++
++  if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
++    return -1;
++  return 0;
++}
++
++int
+ grub_ieee1275_exit (void)
+ {
+   struct exit_args {
+Index: conf/powerpc-ieee1275.rmk
+===================================================================
+RCS file: /cvsroot/grub/grub2/conf/powerpc-ieee1275.rmk,v
+retrieving revision 1.18
+diff -u -p -r1.18 powerpc-ieee1275.rmk
+--- conf/powerpc-ieee1275.rmk	28 Dec 2004 22:43:37 -0000	1.18
++++ conf/powerpc-ieee1275.rmk	3 Jan 2005 18:09:21 -0000
+@@ -60,7 +60,8 @@ genmoddep_SOURCES = util/genmoddep.c
+ # Modules.
+ pkgdata_MODULES = _linux.mod linux.mod fat.mod ufs.mod ext2.mod minix.mod \
+ 	hfs.mod jfs.mod normal.mod hello.mod font.mod \
+-	boot.mod cmp.mod cat.mod terminal.mod fshelp.mod amiga.mod apple.mod pc.mod
++	boot.mod cmp.mod cat.mod terminal.mod fshelp.mod amiga.mod apple.mod \
++	pc.mod suspend.mod
+ 
+ # For fshelp.mod.
+ fshelp_mod_SOURCES = fs/fshelp.c
+@@ -147,3 +148,7 @@ apple_mod_CFLAGS = $(COMMON_CFLAGS)
+ # For pc.mod
+ pc_mod_SOURCES = partmap/pc.c
+ pc_mod_CFLAGS = $(COMMON_CFLAGS)
++
++# For suspend.mod
++suspend_mod_SOURCES = commands/ieee1275/suspend.c
++suspend_mod_CFLAGS = $(COMMON_CFLAGS)
+Index: include/grub/powerpc/ieee1275/ieee1275.h
+===================================================================
+RCS file: /cvsroot/grub/grub2/include/grub/powerpc/ieee1275/ieee1275.h,v
+retrieving revision 1.11
+diff -u -p -r1.11 ieee1275.h
+--- include/grub/powerpc/ieee1275/ieee1275.h	3 Jan 2005 17:44:25 -0000	1.11
++++ include/grub/powerpc/ieee1275/ieee1275.h	3 Jan 2005 18:09:22 -0000
+@@ -106,6 +106,7 @@ int EXPORT_FUNC(grub_ieee1275_child) (gr
+ 				      grub_ieee1275_phandle_t *result);
+ int EXPORT_FUNC(grub_ieee1275_parent) (grub_ieee1275_phandle_t node,
+ 				       grub_ieee1275_phandle_t *result);
++int EXPORT_FUNC(grub_ieee1275_enter) (void);
+ int EXPORT_FUNC(grub_ieee1275_exit) (void);
+ int EXPORT_FUNC(grub_ieee1275_open) (char *node,
+ 				     grub_ieee1275_ihandle_t *result);
+--- /dev/null	2004-12-18 12:15:49.000000000 -0600
++++ commands/ieee1275/suspend.c	2005-01-03 11:48:59.252239312 -0600
+@@ -0,0 +1,64 @@
++/* suspend.c - command to suspend GRUB and return to Open Firmware  */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2005  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software; you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation; either version 2 of the License, or
++ *  (at your option) any later version.
++ *
++ *  This program is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB; if not, write to the Free Software
++ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
++ */
++
++#include <grub/normal.h>
++#include <grub/dl.h>
++#include <grub/misc.h>
++#include <grub/machine/ieee1275.h>
++
++static grub_err_t
++grub_cmd_suspend (struct grub_arg_list *state, int argc, char **args)
++{
++  (void)state;
++  (void)argc;
++  (void)args;
++
++  grub_printf("Run 'go' to resume GRUB.\n");
++  grub_ieee1275_enter();
++  return 0;
++}
++
++
++#ifdef GRUB_UTIL
++void
++grub_suspend_init (void)
++{
++  grub_register_command ("suspend", grub_cmd_suspend, GRUB_COMMAND_FLAG_BOTH,
++			 "suspend", "Return to Open Firmware prompt", 0);
++}
++
++void
++grub_suspend_fini (void)
++{
++  grub_unregister_command ("suspend");
++}
++#else /* ! GRUB_UTIL */
++GRUB_MOD_INIT
++{
++  (void)mod;			/* To stop warning. */
++  grub_register_command ("suspend", grub_cmd_suspend, GRUB_COMMAND_FLAG_BOTH,
++			 "suspend", "Return to Open Firmware prompt", 0);
++}
++
++GRUB_MOD_FINI
++{
++  grub_unregister_command ("suspend");
++}
++#endif /* ! GRUB_UTIL */
 
 
