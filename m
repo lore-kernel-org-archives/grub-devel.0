@@ -1,40 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CzMiP-00039l-5T
-	for mharc-grub-devel@gnu.org; Thu, 10 Feb 2005 17:23:13 -0500
+	id 1CzXTU-0001HJ-3E
+	for mharc-grub-devel@gnu.org; Fri, 11 Feb 2005 04:52:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CzMiN-00038l-Hs
-	for grub-devel@gnu.org; Thu, 10 Feb 2005 17:23:11 -0500
+	id 1CzXTM-0001DS-17
+	for grub-devel@gnu.org; Fri, 11 Feb 2005 04:52:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CzMiK-00037V-JR
-	for grub-devel@gnu.org; Thu, 10 Feb 2005 17:23:10 -0500
+	id 1CzXT3-0001CH-AM
+	for grub-devel@gnu.org; Fri, 11 Feb 2005 04:52:08 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CzMi4-0002g1-Gx
-	for grub-devel@gnu.org; Thu, 10 Feb 2005 17:22:52 -0500
-Received: from [213.165.64.20] (helo=mail.gmx.net)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1CzMDV-0003yY-MN
-	for grub-devel@gnu.org; Thu, 10 Feb 2005 16:51:18 -0500
-Received: (qmail invoked by alias); 10 Feb 2005 21:51:16 -0000
-Received: from p3EE0ED96.dip.t-dialin.net (EHLO pc1.trash.bin) (62.224.237.150)
-	by mail.gmx.net (mp006) with SMTP; 10 Feb 2005 22:51:16 +0100
-X-Authenticated: #19855039
-Received: from pc8.trash.bin (pc8.trash.bin [192.168.4.8])
-	by pc1.trash.bin (Postfix) with ESMTP id 293B64B99
-	for <grub-devel@gnu.org>; Thu, 10 Feb 2005 22:51:13 +0100 (CET)
-Received: by pc8.trash.bin (Postfix, from userid 500)
-	id D02C3464AD9; Thu, 10 Feb 2005 22:51:12 +0100 (CET)
-Date: Thu, 10 Feb 2005 22:51:12 +0100
-From: Marc-Jano Knopp <pub_ml_grub-devel@marc-jano.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CzXT0-0001Bg-KM
+	for grub-devel@gnu.org; Fri, 11 Feb 2005 04:52:03 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CzXFL-0005iC-SE
+	for grub-devel@gnu.org; Fri, 11 Feb 2005 04:37:56 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 2073CFA982D8
+	for <grub-devel@gnu.org>; Fri, 11 Feb 2005 10:37:55 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	11 Feb 05 09:37:54 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20050210215112.GE3832@mjk.myfqdn.de>
+Date: Fri, 11 Feb 2005 10:38:56 +0100
+User-Agent: KMail/1.7.1
 References: <20050207121011.GC1380@mjk.myfqdn.de>
-	<20050208225132.GK5907@mjk.myfqdn.de>
-	<4209E434.2020806@list.ru> <200502102024.08157.okuji@enbug.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	<200502102024.08157.okuji@enbug.org>
+	<20050210215112.GE3832@mjk.myfqdn.de>
+In-Reply-To: <20050210215112.GE3832@mjk.myfqdn.de>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <200502102024.08157.okuji@enbug.org>
-User-Agent: Mutt/1.5.1i
-X-Y-GMX-Trusted: 0
+Message-Id: <200502111038.56290.okuji@enbug.org>
 Subject: Re: [Suggestion] LILO-like direct menu item access && scripting
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,35 +46,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Feb 2005 22:23:12 -0000
+X-List-Received-Date: Fri, 11 Feb 2005 09:52:29 -0000
 
-On Thu, 10 Feb 2005 at 20:24 (+0100), Yoshinori K. Okuji wrote:
-> I think I have already described my idea about shortcut keys in this 
-> list. Please search the archive before starting a new discussion.
+On Thursday 10 February 2005 22:51, Marc-Jano Knopp wrote:
+> But as your mail left a few things open (Select or execute? Normal
+> keys or keys with modifier? Single-letter-keys or strings?), the
+> discussion about this would have had to be continued anyway. :-)
 
-I'm sorry, I had searched for "hotkeys" before, yielding no results.
-Now that I see you call them shortcut keys, I've found your mail in
-the archive:
+I prefer to execute it when a shortcut key is pressed. Why not?
 
-,----[ http://lists.gnu.org/archive/html/grub-devel/2004-07/msg00043.html ]---
-| - User-definable shortcuts
-| 
-| You can define a keymap for shortcuts:
-| 
-| title --key=1 Debian GNU/Hurd
-| ...
-| 
-| title --key=2 Debian GNU/Linux
-| ...
-`----
+I don't think strings are very useful. The purpose of shortcut keys is 
+to select something instantly, then it should be a single key press.
 
-But as your mail left a few things open (Select or execute? Normal
-keys or keys with modifier? Single-letter-keys or strings?), the
-discussion about this would have had to be continued anyway. :-)
+All possible keys should be able to be assigned shortcuts. But, my idea 
+is not only for shortcuts. The functions of keys are hardcoded in the 
+current implementation, but they should be configurable. For instance, 
+if the user wants to use C-c to enter the command-line interface and 
+use c to select a menu entry, this should be supported.
 
-
-Best regards
-
-  Marc-Jano
+Okuji
 
 
