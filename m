@@ -1,24 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BbI91-0001w2-RU
-	for mharc-grub-devel@gnu.org; Fri, 18 Jun 2004 08:06:55 -0400
+	id 1BbJo4-0004X9-Fh
+	for mharc-grub-devel@gnu.org; Fri, 18 Jun 2004 09:53:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BbI90-0001vl-Ha
-	for grub-devel@gnu.org; Fri, 18 Jun 2004 08:06:54 -0400
+	id 1BbJo3-0004X3-1b
+	for grub-devel@gnu.org; Fri, 18 Jun 2004 09:53:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BbI8z-0001vV-SW
-	for grub-devel@gnu.org; Fri, 18 Jun 2004 08:06:54 -0400
+	id 1BbJo1-0004Wr-Cn
+	for grub-devel@gnu.org; Fri, 18 Jun 2004 09:53:22 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BbI8z-0001vI-P7
-	for grub-devel@gnu.org; Fri, 18 Jun 2004 08:06:53 -0400
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BbI6R-0001sX-SZ
-	for grub-devel@gnu.org; Fri, 18 Jun 2004 08:04:16 -0400
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id B4AC8426D; Fri, 18 Jun 2004 14:04:11 +0200 (CEST)
-Date: Fri, 18 Jun 2004 14:04:11 +0200
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BbJo1-0004Wo-9k
+	for grub-devel@gnu.org; Fri, 18 Jun 2004 09:53:21 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BbJmf-0006kv-4r
+	for grub-devel@gnu.org; Fri, 18 Jun 2004 09:51:57 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 982E383AF
+	for <grub-devel@gnu.org>; Fri, 18 Jun 2004 15:51:56 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 32654-08 for <grub-devel@gnu.org>;
+	Fri, 18 Jun 2004 15:51:52 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id EAE238105
+	for <grub-devel@gnu.org>; Fri, 18 Jun 2004 15:51:37 +0200 (CEST)
+Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 865A3C050
+	for <grub-devel@gnu.org>; Fri, 18 Jun 2004 14:51:36 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20040618120411.GA20750@artax.karlin.mff.cuni.cz>
-Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20040615113103.GA4639@artax.karlin.mff.cuni.cz>
 	<87pt7zag0e.fsf@marco.marco-g.com>
 	<20040616115034.GA20649@artax.karlin.mff.cuni.cz>
@@ -26,12 +35,16 @@ References: <20040615113103.GA4639@artax.karlin.mff.cuni.cz>
 	<87brjh5e9u.fsf@marco.marco-g.com>
 	<20040618113824.GA17328@artax.karlin.mff.cuni.cz>
 	<87659p5bw2.fsf@marco.marco-g.com>
-Mime-Version: 1.0
+	<20040618120411.GA20750@artax.karlin.mff.cuni.cz>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 18 Jun 2004 15:51:38 +0200
+In-Reply-To: <20040618120411.GA20750@artax.karlin.mff.cuni.cz> (Tomas
+	Ebenlendr's message of "Fri, 18 Jun 2004 14:04:11 +0200")
+Message-ID: <874qp9dled.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87659p5bw2.fsf@marco.marco-g.com>
-User-Agent: Mutt/1.5.6i
-From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: Autoloading WAS: normal/cmdline bug & patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -45,43 +58,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Jun 2004 12:06:54 -0000
+X-List-Received-Date: Fri, 18 Jun 2004 13:53:23 -0000
 
-> >
-> > linux.mod cmd linux
-> > ext2.mod fs /"file" like magic-recognition pattern (may have whitespaces)/
-> 
-> How do you know which filesystem to use?  For example when accessing a
-> ufs filesystem?
+ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr) writes:
 
-Do you tried unix command 'file' on some partition?
-e.g.:
+> I think every fs can be identified using some "magic". This was what i
+> mean by "file" like recognition pattern.
 
-$ file -sk /dev/hda1
-/dev/hda1: x86 boot sector, code offset 0x58, OEM-ID "MSWIN4.1",
-sectors/cluster 8, Media descriptor 0xf8, heads 240, hidden sectors
-1164303, sectors 10251297 (volumes > 32 MB) , FAT (32 bit), sectors/FAT
-9993, rootdir cluster 655, reserved3 0x800000, serial number 0x164d1002,
-label: "WIN        "
-$ file -sk /dev/hda2
-/dev/hda2: x86 boot sector, code offset 0x48\012- Linux rev 0.0 ext2
-filesystem data (mounted or unclean)
+Well, I know that.  It is how GRUB detects the filesystem type.
 
-I think every fs can be identified using some "magic". This was what i
-mean by "file" like recognition pattern.
+The problem is that the filesystem type can not be determined in a
+uniform way.  You will have to include all tests in the core module.
+That removes the flexibility.
 
-> How about loading all filesystems explicitly in grub.conf?
+Consider reiserfs.  If you want to detect if this module has to be
+loaded, you need some reiserfs specific code to do that.  But what if
+a user want to add another module?
 
-yes this is much simper (and with less bugs be here), but user must know
-which fs he uses. But he can have comfort when booting grub from CD, not
-to load every fs module by grub.conf and also not to type insmod.
-(Ok, in grub.conf will be specified something like fs-auto.mod which
-will implement domain 'fs' for module autoloader.)
+>> How about loading all filesystems explicitly in grub.conf?
+>
+> yes this is much simper (and with less bugs be here), but user must know
+> which fs he uses. But he can have comfort when booting grub from CD, not
+> to load every fs module by grub.conf and also not to type insmod.
+> (Ok, in grub.conf will be specified something like fs-auto.mod which
+> will implement domain 'fs' for module autoloader.)
 
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.46332982316
+How about just loading every module that is sane for that
+architecture?  For example all linux specific filesystems, fat on the
+PC/alpha, hfs[+] on the apple, etc.
+
+What do you mean with fs-auto, unfortunately I do not understand.
+An example would help.
+
+Thanks,
+Marco
 
 
 
