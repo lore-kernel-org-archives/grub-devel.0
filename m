@@ -1,36 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BaZdP-0006y9-Bt
-	for mharc-grub-devel@gnu.org; Wed, 16 Jun 2004 08:35:19 -0400
+	id 1BaZff-0000CP-DB
+	for mharc-grub-devel@gnu.org; Wed, 16 Jun 2004 08:37:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BaZdL-0006x6-JQ
-	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:35:15 -0400
+	id 1BaZfd-00007H-Cr
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:37:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BaZdK-0006w8-3Y
-	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:35:15 -0400
+	id 1BaZfb-00005H-Q5
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:37:36 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BaZdK-0006w4-0k
-	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:35:14 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BaZfb-0008VW-Kn
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:37:35 -0400
 Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BaZc2-0008O5-WC
-	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:33:55 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BaZeR-0002YK-6T
+	for grub-devel@gnu.org; Wed, 16 Jun 2004 08:36:24 -0400
 Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id 1F345422D; Wed, 16 Jun 2004 14:33:54 +0200 (CEST)
-Date: Wed, 16 Jun 2004 14:33:54 +0200
+	id 11A694247; Wed, 16 Jun 2004 14:36:21 +0200 (CEST)
+Date: Wed, 16 Jun 2004 14:36:21 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20040616123354.GA26489@artax.karlin.mff.cuni.cz>
+Message-ID: <20040616123621.GA26910@artax.karlin.mff.cuni.cz>
 Mail-Followup-To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20040615113103.GA4639@artax.karlin.mff.cuni.cz>
 	<20040615180341.GA11591@artax.karlin.mff.cuni.cz>
 	<87brjkh82n.fsf@marco.marco-g.com>
 	<200406161117.28658.okuji@enbug.org>
 	<87u0xbagbg.fsf@marco.marco-g.com>
+	<20040616123354.GA26489@artax.karlin.mff.cuni.cz>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <87u0xbagbg.fsf@marco.marco-g.com>
+In-Reply-To: <20040616123354.GA26489@artax.karlin.mff.cuni.cz>
 User-Agent: Mutt/1.5.6i
 From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
-Subject: Marco Gerards <metgerards@student.han.nl>
+Subject: sorry
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
@@ -43,17 +44,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Jun 2004 12:35:15 -0000
+X-List-Received-Date: Wed, 16 Jun 2004 12:37:38 -0000
 
-> > As for the direct access patch, I'd like to think about it more.
-> 
-> Direct access patch?
-
-Subject is 'grub-setup on unmounted fs' or similar.
+I'm very sorry. The marco's mail address should go to 'To:' field. Not
+to 'Subject:'
 -- 
                                  Tomas 'ebi' Ebenlendr
                                  http://get.to/ebik
-                                 PF 2004.45793987806
+                                 PF 2004.45794455829
 
 
 
