@@ -1,47 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CUmz2-00053r-HU
-	for mharc-grub-devel@gnu.org; Thu, 18 Nov 2004 09:10:00 -0500
+	id 1CWG8U-0004KN-Mu
+	for mharc-grub-devel@gnu.org; Mon, 22 Nov 2004 10:29:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CUmz0-00053l-Kn
-	for grub-devel@gnu.org; Thu, 18 Nov 2004 09:09:58 -0500
+	id 1CWG8S-0004K9-HV
+	for grub-devel@gnu.org; Mon, 22 Nov 2004 10:29:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CUmz0-00053Z-5s
-	for grub-devel@gnu.org; Thu, 18 Nov 2004 09:09:58 -0500
+	id 1CWG8R-0004Jk-Mx
+	for grub-devel@gnu.org; Mon, 22 Nov 2004 10:29:48 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CUmz0-00053W-30
-	for grub-devel@gnu.org; Thu, 18 Nov 2004 09:09:58 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CUmq3-0003ek-6u
-	for grub-devel@gnu.org; Thu, 18 Nov 2004 09:00:45 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id C6B16E264
-	for <grub-devel@gnu.org>; Thu, 18 Nov 2004 14:58:15 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 24223-03 for <grub-devel@gnu.org>;
-	Thu, 18 Nov 2004 14:58:13 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id E7CE2E2B1
-	for <grub-devel@gnu.org>; Thu, 18 Nov 2004 14:58:07 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 88F80C045
-	for <grub-devel@gnu.org>; Thu, 18 Nov 2004 14:58:07 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CWG8R-0004JQ-Gx
+	for grub-devel@gnu.org; Mon, 22 Nov 2004 10:29:47 -0500
+Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
+	by monty-python.gnu.org with esmtp (TLSv1:DES-CBC3-SHA:168)
+	(Exim 4.34) id 1CWFyB-0000dF-HU
+	for grub-devel@gnu.org; Mon, 22 Nov 2004 10:19:11 -0500
+Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
+	[195.137.1.136])
+	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
+	iAMFJ8nG024011
+	(version=TLSv1/SSLv3 cipher=RC4-SHA bits=128 verify=NO)
+	for <grub-devel@gnu.org>; Mon, 22 Nov 2004 15:19:09 GMT
+Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.34)
+	id 1CWFy6-00019S-Ah
+	for grub-devel@gnu.org; Mon, 22 Nov 2004 15:19:06 +0000
+Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
+	Mon, 22 Nov 2004 15:19:05 +0000 (GMT)
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87actg8ehq.fsf@marco.marco-g.com>
-	<200411181032.10290.okuji@enbug.org>
-	<8765434epy.fsf@marco.marco-g.com>
-	<200411181220.04322.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 18 Nov 2004 13:58:14 +0000
-In-Reply-To: <200411181220.04322.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Thu, 18 Nov 2004 12:20:04 +0100")
-Message-ID: <87llcz45u1.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+Date: Mon, 22 Nov 2004 15:18:53 +0000
+User-Agent: KMail/1.7
+References: <87u0x4c6hq.fsf@marco.marco-g.com>
+	<20040921082219.GA911@artax.karlin.mff.cuni.cz>
+	<87ekis8os9.fsf@marco.marco-g.com>
+In-Reply-To: <87ekis8os9.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: Partition modules
+Content-Type: multipart/signed; boundary="nextPart1165410.yz882fG1Wo";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200411221519.01780.T.E.Baldwin99@members.leeds.ac.uk>
+From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
+X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
+Sender: Timothy Baldwin <tim@majoroak.f2s.com>
+Subject: Re: Module loading - grub-emu, bug in kern/dl.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,39 +53,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Nov 2004 14:09:58 -0000
+X-List-Received-Date: Mon, 22 Nov 2004 15:29:48 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+--nextPart1165410.yz882fG1Wo
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-> On Thursday 18 November 2004 11:46, Marco Gerards wrote:
->> The BSD disklabel is a weird special case.  Perhaps we need some kind
->> of nested partitions or so.  I don't know if that will make sense
->> because I have no knowledge about BSD slices and how they are used.
+On Wednesday 17 Nov 2004 15:43, Marco Gerards wrote:
+> Tomas Ebenlendr <ebik@artax.karlin.mff.cuni.cz> writes:
+> > If anyone have read and understands elf specification, please tell how
+> > it should be fixed correctly. Otherwise I will learn how to fix it in
+> > one month (maybe earlier).
 >
-> Take a look at this:
->
-> http://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/disk-organization.html
->
-> Note that you can make a BSD disklabel without any PC partition, if you 
-> wish. This is not supported by GRUB legacy (except for floppies).
+> What is the status of this?  On the powerpc the missing module loader
+> is becoming a big problem and this is something I'd like to solve
+> ASAP.  Is it possible to make a clean patch of what you have so far or
+> can I work on module loading for grub-emu?
 
-Thanks a lot for this information.
+My patch fixes that bug.
 
-If I understand the GRUB 2 partition code correctly, such partition is
-identified with only a command, right?  For example: (hd0,,a).  Am I
-right about this?
+=2D-=20
+Member AFFS, WYLUG, SWP (UK), ANL, RESPECT, Leeds SA, Leeds Anti-war coalit=
+ion
+No to software patents!    Victory to the iraqi resistance!
 
-At the moment the partition (slice) type is checked to figure out if
-there is a BSD partition.  If so, the BSD partitions are iterated.
-How about the apple, amiga, etc?  Does it work the same?  Otherwise
-code might be shared.
+--nextPart1165410.yz882fG1Wo
+Content-Type: application/pgp-signature
 
-Because I do not have *BSD installed on any system I can not work on
-this, but it might be worthwhile to think about this and make it a
-todo item related to the PPC port.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.2.5 (GNU/Linux)
 
-Thanks,
-Marco
+iD8DBQBBogNljXSPyZ9/z+QRAqwkAJ4gWt0GwiM+ZWBWwcmnypB1oyAdhACdE8SQ
+Pg5PziHfZkP+EzHPFkvlMCU=
+=AVT1
+-----END PGP SIGNATURE-----
 
+--nextPart1165410.yz882fG1Wo--
 
 
