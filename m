@@ -1,43 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CsmwW-0005wo-M5
-	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 13:58:36 -0500
+	id 1Csmye-0006Pc-ID
+	for mharc-grub-devel@gnu.org; Sun, 23 Jan 2005 14:00:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CsmwU-0005w9-KQ
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:58:34 -0500
+	id 1Csmug-0005pD-S7
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:56:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CsmwS-0005vS-Tx
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:58:33 -0500
+	id 1CsmuZ-0005ls-7W
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:56:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CsmwS-0005up-Q5
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:58:32 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Csmip-0002vD-HB
-	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:44:27 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 450E1A100
-	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 19:39:23 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 16965-05 for <grub-devel@gnu.org>;
-	Sun, 23 Jan 2005 19:39:21 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 5D93CA0F7
-	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 19:39:21 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 14593C046
-	for <grub-devel@gnu.org>; Sun, 23 Jan 2005 19:39:21 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CsmuX-0005cU-G7
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:56:33 -0500
+Received: from [194.67.23.121] (helo=mx1.mail.ru)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CsmPu-0001nP-TS
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 13:24:55 -0500
+Received: from [83.76.38.191] (port=2241 helo=[192.168.1.100])
+	by mx1.mail.ru with esmtp id 1CsmPu-000Jk5-00
+	for grub-devel@gnu.org; Sun, 23 Jan 2005 21:24:54 +0300
+Message-ID: <41F3EC0D.6060507@list.ru>
+Date: Sun, 23 Jan 2005 19:25:17 +0100
+From: Serbinenko Vladimir <serbinenko.vova@list.ru>
+User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <195A45C3-6D6A-11D9-A7B9-000A95A0560C@penguinppc.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 23 Jan 2005 18:39:11 +0000
-In-Reply-To: <195A45C3-6D6A-11D9-A7B9-000A95A0560C@penguinppc.org> (Hollis
-	Blanchard's message of "Sun, 23 Jan 2005 12:10:44 -0600")
-Message-ID: <871xcc56sw.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+In-Reply-To: <195A45C3-6D6A-11D9-A7B9-000A95A0560C@penguinppc.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam: Not detected
 Subject: Re: debug prints
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,25 +41,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Jan 2005 18:58:35 -0000
+X-List-Received-Date: Sun, 23 Jan 2005 19:00:47 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+P.S. You can do debug with bit mask like
+#define DEBUG_COMMANDS 1
+#define DEBUG_FILESYSTEM 2
+#define DEBUG_OTHER 4
+and then
+int grub_debug_printf (int level,const char *fmt, ...)
+{
+    va_list ap;
+    int ret;
+    char*end;
 
-> Then grub_debug can be set at runtime to enable debugging messages,
-> which could be quite helpful. If we wanted to get fancy, we could turn
-> grub_debug into a set of flags (e.g. FILESYSTEM, PARTITION, DISK,
-> LINUX, MEMORY) to selectively debug specific systems.
-
-I would like this.  Especially if it is specific to a part of GRUB.
-But I think if there was such facility it should be possible to turn
-it on or off at configure time.  When it is turned off It should not
-occupy any space in the binary.  And by default this should be turned
-off.
-
-What do you think?
-
---
-Marco
+    if (! grub_env_get("debug") || 
+!(grub_strtoul(grub_env_get("debug"),&end,0)&level))
+        return;
+    grub_printf("Debug level %d:",level);
+    va_start (ap, fmt);
+    ret = grub_vprintf (fmt, ap);
+    va_end (ap);
+    return ret;
+}
 
 
 
