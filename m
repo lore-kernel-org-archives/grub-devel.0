@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1D1UNE-00066y-T3
-	for mharc-grub-devel@gnu.org; Wed, 16 Feb 2005 13:58:08 -0500
+	id 1D1WKX-0000yj-7n
+	for mharc-grub-devel@gnu.org; Wed, 16 Feb 2005 16:03:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1D1UND-00066A-2M
-	for grub-devel@gnu.org; Wed, 16 Feb 2005 13:58:07 -0500
+	id 1D1WKV-0000xc-Lj
+	for grub-devel@gnu.org; Wed, 16 Feb 2005 16:03:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1D1UGl-0004sp-MG
-	for grub-devel@gnu.org; Wed, 16 Feb 2005 13:51:32 -0500
+	id 1D1WKS-0000uO-V3
+	for grub-devel@gnu.org; Wed, 16 Feb 2005 16:03:27 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1D1UGi-0004hz-54
-	for grub-devel@gnu.org; Wed, 16 Feb 2005 13:51:24 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D1Tco-0006VY-CJ
-	for grub-devel@gnu.org; Wed, 16 Feb 2005 13:10:10 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 428888C47
-	for <grub-devel@gnu.org>; Wed, 16 Feb 2005 19:05:11 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 01789-05 for <grub-devel@gnu.org>;
-	Wed, 16 Feb 2005 19:05:10 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 6A3C58906
-	for <grub-devel@gnu.org>; Wed, 16 Feb 2005 19:05:10 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 263AFC045
-	for <grub-devel@gnu.org>; Wed, 16 Feb 2005 19:05:10 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1D1WKS-0000tU-Mn
+	for grub-devel@gnu.org; Wed, 16 Feb 2005 16:03:24 -0500
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1D1W6C-0001f5-HT
+	for grub-devel@gnu.org; Wed, 16 Feb 2005 15:48:40 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id AC9AFFEA852F
+	for <grub-devel@gnu.org>; Wed, 16 Feb 2005 21:48:39 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	16 Feb 05 20:48:39 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Wed, 16 Feb 2005 21:49:50 +0100
+User-Agent: KMail/1.7.1
 References: <200502142225.36773.okuji@enbug.org>
-	<87sm3xy5iz.fsf@marco.marco-g.com>
 	<200502152317.17747.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 16 Feb 2005 18:05:27 +0000
-In-Reply-To: <200502152317.17747.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Tue, 15 Feb 2005 23:17:17 +0100")
-Message-ID: <87ll9o4byw.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	<87ll9o4byw.fsf@marco.marco-g.com>
+In-Reply-To: <87ll9o4byw.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200502162149.51421.okuji@enbug.org>
 Subject: Re: some design issues
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,22 +46,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Feb 2005 18:58:07 -0000
+X-List-Received-Date: Wed, 16 Feb 2005 21:03:28 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Wednesday 16 February 2005 19:05, Marco Gerards wrote:
+> What I meant is that when not passing a pointer for the context the
+> functions can only access the current menu, right?
 
-> On Tuesday 15 February 2005 20:41, Marco Gerards wrote:
->> With 2 you mean that the function accesses the current menu all the
->> time?  Is accessing another menu useful in some cases?
->
-> I don't understand the first question. As for the second question, I 
-> have no idea.
+I don't think so. It depends on an implementation. For example, it is 
+possible to make a linked list of menus... I don't know how useful this 
+can be, though.
 
-What I meant is that when not passing a pointer for the context the
-functions can only access the current menu, right?
-
---
-Marco
-
+Okuji
 
 
