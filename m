@@ -1,45 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BfGqT-0006LX-NN
-	for mharc-grub-devel@gnu.org; Tue, 29 Jun 2004 07:32:13 -0400
+	id 1BfK6H-0000t2-RL
+	for mharc-grub-devel@gnu.org; Tue, 29 Jun 2004 11:00:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BfGqR-0006Ke-FA
-	for grub-devel@gnu.org; Tue, 29 Jun 2004 07:32:11 -0400
+	id 1BfK6D-0000r1-LJ
+	for grub-devel@gnu.org; Tue, 29 Jun 2004 11:00:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BfGqP-0006Jv-AG
-	for grub-devel@gnu.org; Tue, 29 Jun 2004 07:32:10 -0400
+	id 1BfK6B-0000pL-LC
+	for grub-devel@gnu.org; Tue, 29 Jun 2004 11:00:41 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BfGqP-0006Js-7G
-	for grub-devel@gnu.org; Tue, 29 Jun 2004 07:32:09 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BfGo3-0006uq-Pt
-	for grub-devel@gnu.org; Tue, 29 Jun 2004 07:29:45 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 553A9809F
-	for <grub-devel@gnu.org>; Tue, 29 Jun 2004 13:29:39 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 14331-08 for <grub-devel@gnu.org>;
-	Tue, 29 Jun 2004 13:29:36 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 9A41581A4
-	for <grub-devel@gnu.org>; Tue, 29 Jun 2004 13:29:35 +0200 (CEST)
-Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 0E1AEC046
-	for <grub-devel@gnu.org>; Tue, 29 Jun 2004 12:29:35 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <BAY22-F7wA19mzRjo2E00013d98@hotmail.com>
-	<873c4h42ny.fsf@marco.marco-g.com>
-	<200406281125.03655.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 29 Jun 2004 13:29:42 +0200
-In-Reply-To: <200406281125.03655.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Mon, 28 Jun 2004 11:25:03 +0200")
-Message-ID: <87fz8ezjo9.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BfK6B-0000p8-H0
+	for grub-devel@gnu.org; Tue, 29 Jun 2004 11:00:39 -0400
+Received: from [194.251.242.242] (helo=fep17.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BfK49-0001hP-Ri
+	for grub-devel@gnu.org; Tue, 29 Jun 2004 10:58:34 -0400
+Received: from [80.221.219.92] by fep17.inet.fi with ESMTP
+	id <20040629145831.FUPL2301.fep17.inet.fi@[80.221.219.92]>
+	for <grub-devel@gnu.org>; Tue, 29 Jun 2004 17:58:31 +0300
+Message-ID: <40E183CF.7080504@nic.fi>
+Date: Tue, 29 Jun 2004 17:59:27 +0300
+From: chaac <chaac@nic.fi>
+User-Agent: Mozilla Thunderbird 0.7 (Windows/20040616)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <BAY22-F7wA19mzRjo2E00013d98@hotmail.com>	<873c4h42ny.fsf@marco.marco-g.com>	<200406281125.03655.okuji@enbug.org>
+	<87fz8ezjo9.fsf@marco.marco-g.com>
+In-Reply-To: <87fz8ezjo9.fsf@marco.marco-g.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
 Subject: Re: calling UNDI API
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -53,31 +41,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jun 2004 11:32:12 -0000
+X-List-Received-Date: Tue, 29 Jun 2004 15:00:42 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+Marco Gerards wrote:
+> How will we support the other cards?  By using etherboot (or whatever
+> it was used in GRUB Legacy)?  What I would prefer is to have our own
+> TCP/IP stack that is platform independent.
 
-> On Sunday 27 June 2004 14:16, Marco Gerards wrote:
->> "lode leroy" <lode_leroy@hotmail.com> writes:
->> > does anyone have code to call UNDI functions from withing GRUB?
->>
->> Can you please explain what this is and why you need it?
->
-> UNDI is a part of PXE, and it provides a raw ethernet interface. If we 
-> can UNDI from GRUB, it fits into our framework, since it works in a 
-> similar way as etherboot drivers.
+There are many TCP/IP implementations that are free to use. I don't 
+recommend to build one from scratch if it isn't really necessary.
 
-What is the best way to implement network support?  We can access the
-raw interfaces using UNDI.  I think the same is possible (in such a
-way) when using Open Firmware.
+I don't know how they collide with GRUB's license but here is link to 
+one of them, even in "local" server:
 
-How will we support the other cards?  By using etherboot (or whatever
-it was used in GRUB Legacy)?  What I would prefer is to have our own
-TCP/IP stack that is platform independent.
+http://savannah.nongnu.org/projects/lwip/
 
---
-Marco
+This one is mainly for embedded systems, but has also x86 port.
 
-
+Thanks,
+Vesa J‰‰skel‰inen
 
 
