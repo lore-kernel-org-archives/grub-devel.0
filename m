@@ -1,49 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BVYMG-0005G3-Of
-	for mharc-grub-devel@gnu.org; Wed, 02 Jun 2004 12:12:52 -0400
+	id 1BVq2D-000312-A3
+	for mharc-grub-devel@gnu.org; Thu, 03 Jun 2004 07:05:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BVYMF-0005Fy-2P
-	for grub-devel@gnu.org; Wed, 02 Jun 2004 12:12:51 -0400
+	id 1BVq2B-00030s-VE
+	for grub-devel@gnu.org; Thu, 03 Jun 2004 07:05:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BVYMD-0005Fm-IW
-	for grub-devel@gnu.org; Wed, 02 Jun 2004 12:12:50 -0400
+	id 1BVq28-00030g-0Q
+	for grub-devel@gnu.org; Thu, 03 Jun 2004 07:05:19 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BVYMD-0005Fj-FS
-	for grub-devel@gnu.org; Wed, 02 Jun 2004 12:12:49 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BVYLU-0000HG-1Y
-	for grub-devel@gnu.org; Wed, 02 Jun 2004 12:12:05 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 633369205
-	for <grub-devel@gnu.org>; Wed,  2 Jun 2004 18:07:43 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 28156-05 for <grub-devel@gnu.org>;
-	Wed,  2 Jun 2004 18:07:39 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id C84F791F5
-	for <grub-devel@gnu.org>; Wed,  2 Jun 2004 18:07:39 +0200 (CEST)
-Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id A845DC045
-	for <grub-devel@gnu.org>; Wed,  2 Jun 2004 17:07:38 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BVq27-00030d-Ud
+	for grub-devel@gnu.org; Thu, 03 Jun 2004 07:05:15 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BVq1a-0001rf-2I
+	for grub-devel@gnu.org; Thu, 03 Jun 2004 07:04:42 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 7405B15F526EF
+	for <grub-devel@gnu.org>; Thu,  3 Jun 2004 07:04:39 -0400 (EDT)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Thu, 3 Jun 2004 13:08:25 +0200
+User-Agent: KMail/1.5.3
 References: <20040601121704.GA4680@artax.karlin.mff.cuni.cz>
-	<20040601201320.GA10705@artax.karlin.mff.cuni.cz>
-	<87oeo3t38x.fsf@marco.marco-g.com>
-	<20040602100915.GA1629@artax.karlin.mff.cuni.cz>
 	<1086176188.40bdbbbc4d86d@webmail.han.nl>
 	<20040602144303.GA2376@artax.karlin.mff.cuni.cz>
-	<20040602151116.GA6309@artax.karlin.mff.cuni.cz>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 02 Jun 2004 18:10:22 +0200
-In-Reply-To: <20040602151116.GA6309@artax.karlin.mff.cuni.cz> (Tomas
-	Ebenlendr's message of "Wed, 2 Jun 2004 17:11:16 +0200")
-Message-ID: <871xky2b69.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+In-Reply-To: <20040602144303.GA2376@artax.karlin.mff.cuni.cz>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200406031308.26011.okuji@enbug.org>
 Subject: Re: normal vs. rescue mode commands
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -57,21 +44,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jun 2004 16:12:51 -0000
+X-List-Received-Date: Thu, 03 Jun 2004 11:05:20 -0000
 
-ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr) writes:
+On Wednesday 02 June 2004 16:43, Tomas Ebenlendr wrote:
+> And what about enabling rescue mode commands in normal mode?
 
->     - lazy - patch normal mode searching and executing command
-> 	(I prefer this way)
+I don't think it would be very useful. Even the command 'unset' will be 
+implemented in a different way, say, to support set/unset hooks for 
+special variables.
 
-That's the same as what I had in mind.  Personally I prefer this
-solution.
+> If it is not good idea, what about command 'rescuecmd' which will
+> execute one command of rescue mode?
 
-Okuji, you told me a while ago that you wanted to think about this.
-What is your opinion?
+Why do you want this?
 
-Thanks,
-Marco
+Okuji
 
 
 
