@@ -1,30 +1,46 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B2HAy-0005Zx-O9
-	for mharc-grub-devel@gnu.org; Sat, 13 Mar 2004 17:00:12 -0500
+	id 1B2LMK-0007Yk-9N
+	for mharc-grub-devel@gnu.org; Sat, 13 Mar 2004 21:28:12 -0500
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B2Gnj-0008Pi-8s
-	for grub-devel@gnu.org; Sat, 13 Mar 2004 16:36:11 -0500
+	id 1B2L6D-0002uc-BJ
+	for grub-devel@gnu.org; Sat, 13 Mar 2004 21:11:33 -0500
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B2EkH-0003aN-7j
-	for grub-devel@gnu.org; Sat, 13 Mar 2004 14:25:01 -0500
-Received: from [157.24.8.95] (helo=lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B1L22-000760-BE
-	for grub-devel@gnu.org; Thu, 11 Mar 2004 02:55:06 -0500
-Received: from [157.24.102.107] (HELO nic.fi)
-	by lut.fi (CommuniGate Pro SMTP 4.1.3)
-	with ESMTP id 25976872 for grub-devel@gnu.org;
-	Thu, 11 Mar 2004 09:55:00 +0200
-Message-ID: <40501B63.106@nic.fi>
-Date: Thu, 11 Mar 2004 09:55:15 +0200
-From: chaac <chaac@nic.fi>
-User-Agent: Mozilla Thunderbird 0.5 (Windows/20040224)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	id 1B1O4R-0002Pk-IL
+	for grub-devel@gnu.org; Thu, 11 Mar 2004 06:10:19 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.30)
+	id 1B1O4Q-0002PL-Q2; Thu, 11 Mar 2004 06:09:46 -0500
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id 9B9D5839B; Thu, 11 Mar 2004 12:09:47 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 14198-04; Thu, 11 Mar 2004 12:09:45 +0100 (CET)
+Received: from mail.han.nl (mail.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id 826FC8290; Thu, 11 Mar 2004 12:09:45 +0100 (CET)
+Received: from india.han.nl (india.han.nl [145.74.103.15])
+	by mail.han.nl (Postfix) with ESMTP
+	id 3A499C046; Thu, 11 Mar 2004 12:09:40 +0100 (CET)
+Received: by india.han.nl (Postfix, from userid 48)
+	id 2B2B07865; Thu, 11 Mar 2004 12:09:40 +0100 (CET)
+Received: from 145.74.169.175 ( [145.74.169.175])
+	as user metgerards@localhost by webmail.han.nl with HTTP;
+	Thu, 11 Mar 2004 12:09:39 +0100
+Message-ID: <1079003379.405048f3f3078@webmail.han.nl>
+Date: Thu, 11 Mar 2004 12:09:39 +0100
+From: "M. Gerards" <metgerards@student.han.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>,
+	"Yoshinori K. Okuji" <okuji@gnu.org>
 References: <200403071235.50356.okuji@gnu.org>
 In-Reply-To: <200403071235.50356.okuji@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 8bit
+User-Agent: Internet Messaging Program (IMP) 3.1
+X-Originating-IP: 145.74.169.175
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Cc: grub-devel@gnu.org
 Subject: Re: from pupa to grub or grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -38,35 +54,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Mar 2004 22:00:11 -0000
+X-List-Received-Date: Sun, 14 Mar 2004 02:28:03 -0000
 
-Yoshinori K. Okuji wrote:
+Quoting "Yoshinori K. Okuji" <okuji@gnu.org>:
+
+> I started to replace pupa with grub or grub2. It still contains PUPA in 
+> many places, but I'd like to remove all PUPA names from GRUB 2, so that 
+> the user wouldn't be confused with the mixture of project names.
+
+That is nice.  Can you please wait until I applied my patches?  There
+are two big patched I'd like to apply this week.
+
 > But I have one question: Which is better, GRUB 2 or GRUB? Since the code 
 > base is quite different, I think the distinction between GRUB and GRUB 
 > 2 is a good thing, although I prefer GRUB to GRUB 2 as a software name.
-> 
+
+Both are fine for me.  But the best thing is to make sure people will not
+get confused, with the reasoning GRUB 2 would be better.  Personally
+I do like GRUB better because is looks nicer.
+
 > For now, I call it sometimes GRUB 2, and sometimes just GRUB. IMO, it is 
 > better to have a good guideline which specifies which name should be 
 > used in a given situation. Do you have any idea?
-> 
-> Okuji
 
-Hi,
+It would be better to use it GRUB 2 all the time.  
 
-Maybe GRUB could be the base name and number 2 would then be just mean 
-version 2(.xx). It is not unusual that major rewrite is done between 
-major versions of software.
-
-If you speak with name GRUB then what version you are speaking could 
-probably be detected from context.
-
-If it is official context you could just say GRUB 2.0 (or whatever is 
-current version numbering scheme). Or by short GRUB 2 if referring to 
-something that is only in newest version.
-
-Just my thoughs.
-
-Thanks,
-Vesa J‰‰skel‰inen
+--
+Marco
 
 
