@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CuFWQ-0000A2-Fc
-	for mharc-grub-devel@gnu.org; Thu, 27 Jan 2005 14:41:43 -0500
+	id 1CuFXP-0000uP-Er
+	for mharc-grub-devel@gnu.org; Thu, 27 Jan 2005 14:42:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CuFWM-00007V-DP
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:41:39 -0500
+	id 1CuFXM-0000t3-VP
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:42:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CuFWJ-000052-33
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:41:36 -0500
+	id 1CuFXM-0000sS-4K
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:42:40 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1CuFVL-0007P3-Bz
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:40:35 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CuFVR-0007P3-Hc
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 14:40:41 -0500
 Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CuEq4-00046z-Q1
-	for grub-devel@gnu.org; Thu, 27 Jan 2005 13:57:57 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CuEdB-0003Aa-J2
+	for grub-devel@gnu.org; Thu, 27 Jan 2005 13:44:37 -0500
 Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 2E6407019B
-	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 20:57:56 +0200 (EET)
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id A0F2F70119
+	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 20:44:35 +0200 (EET)
 Received: from smtp1.cc.lut.fi ([127.0.0.1])
 	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 25608-15 for <grub-devel@gnu.org>;
-	Thu, 27 Jan 2005 20:57:55 +0200 (EET)
+	with ESMTP id 24478-06 for <grub-devel@gnu.org>;
+	Thu, 27 Jan 2005 20:44:35 +0200 (EET)
 Received: from [157.24.102.107] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id BB90770198
-	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 20:57:55 +0200 (EET)
-Message-ID: <41F939B5.2040308@nic.fi>
-Date: Thu, 27 Jan 2005 20:57:57 +0200
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 17B607003F
+	for <grub-devel@gnu.org>; Thu, 27 Jan 2005 20:44:35 +0200 (EET)
+Message-ID: <41F93695.5050906@nic.fi>
+Date: Thu, 27 Jan 2005 20:44:37 +0200
 From: chaac <chaac@nic.fi>
 User-Agent: Mozilla Thunderbird 1.0 (Windows/20041206)
 X-Accept-Language: en-us, en
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200501231528.59397.okuji@enbug.org> <41F3D46E.7060007@nic.fi>
-	<87acr05b00.fsf@marco.marco-g.com>
-In-Reply-To: <87acr05b00.fsf@marco.marco-g.com>
+References: <41F923CE.8090107@wp.pl> <41F929B2.90800@list.ru>
+	<87zmyusqdx.fsf@marco.marco-g.com>
+In-Reply-To: <87zmyusqdx.fsf@marco.marco-g.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 X-Virus-Scanned: by lut.fi
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: config file
+Subject: Re: diskette boot loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,28 +49,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Jan 2005 19:41:40 -0000
+X-List-Received-Date: Thu, 27 Jan 2005 19:42:41 -0000
 
 Marco Gerards wrote:
-> chaac <chaac@nic.fi> writes:
+> Serbinenko Vladimir <serbinenko.vova@list.ru> writes:
 >=20
->>btw. is anyone working with that VESA support? :)... Last time there
->>were couple of people that stated that they would work on it so as I
->>had limited time then I didn't start.
 >=20
-> I planned working on it, but feel free to work on it.  Please tell me
-> if you do so.
+>>P.S. This is *GRUB 2 developpement* list. For the questions like yours
+>>there are an irc chanel
 >=20
->>I might be interested working on other GFX topics too.
 >=20
-> What do you have in mind?
+> Right.  And normally you can better ask questions about GRUB on
+> bug-grub@gnu.org.  This list is for development of GRUB 2 only.  It's
+> weird that there are this many off-topic email's lately...
 
-I haven't checked recently a code base, but better Unicode font support=20
-would be a nice idea. Maybe to add some kind of eye candy when=20
-processing or waiting something. If you look at SuSE's modified version=20
-of GRUB-legacy there are some animations on it and some menus to select=20
-language and help. In help there are some sub help pages with selectable=20
-links.
+It wouldn't hurt about telling about bug-grub mailing list ;)
+
+By first looking at grub's web page only list that I can find from there=20
+is this one. To find out bug-grub you have to go to development page or=20
+bug reports. There is nowhere (at least easy to spot) instructions where=20
+to get help about using it (other than docs or FAQ).
+
+And I would still stress that grub-help is more easier to spot :)
 
 Thanks,
 Vesa J=E4=E4skel=E4inen
