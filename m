@@ -1,46 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CIb1p-0002WD-6S
-	for mharc-grub-devel@gnu.org; Fri, 15 Oct 2004 18:58:29 -0400
+	id 1CIcxo-0000JZ-Ff
+	for mharc-grub-devel@gnu.org; Fri, 15 Oct 2004 21:02:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CIb1i-0002RQ-9o
-	for grub-devel@gnu.org; Fri, 15 Oct 2004 18:58:22 -0400
+	id 1CIcxm-0000IG-C4
+	for grub-devel@gnu.org; Fri, 15 Oct 2004 21:02:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CIb1h-0002Qv-PA
-	for grub-devel@gnu.org; Fri, 15 Oct 2004 18:58:21 -0400
+	id 1CIcxl-0000HU-Gh
+	for grub-devel@gnu.org; Fri, 15 Oct 2004 21:02:25 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CIb1h-0002Qh-JW
-	for grub-devel@gnu.org; Fri, 15 Oct 2004 18:58:21 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CIauD-0000zh-IH
-	for grub-devel@gnu.org; Fri, 15 Oct 2004 18:50:37 -0400
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 260958FB0
-	for <grub-devel@gnu.org>; Sat, 16 Oct 2004 00:49:36 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 08597-08 for <grub-devel@gnu.org>;
-	Sat, 16 Oct 2004 00:49:33 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id AC6438EC0
-	for <grub-devel@gnu.org>; Sat, 16 Oct 2004 00:49:33 +0200 (CEST)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 6DB48C045
-	for <grub-devel@gnu.org>; Sat, 16 Oct 2004 00:49:33 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <878ya8144h.fsf@marco.marco-g.com> <416FE160.7070707@ogun.org>
-	<87zn2oypum.fsf@marco.marco-g.com>
-	<200410151732.45230.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Fri, 15 Oct 2004 22:49:35 +0000
-In-Reply-To: <200410151732.45230.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Fri, 15 Oct 2004 17:32:45 +0200")
-Message-ID: <87oej3zjeo.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CIcxl-0000HQ-BL
+	for grub-devel@gnu.org; Fri, 15 Oct 2004 21:02:25 -0400
+Received: from [207.217.121.183] (helo=pop-a065c05.pas.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CIcq2-0002Wc-7R
+	for grub-devel@gnu.org; Fri, 15 Oct 2004 20:54:26 -0400
+Received: from user-0vvde2s.cable.mindspring.com ([63.246.184.92] helo=miracle)
+	by pop-a065c05.pas.sa.earthlink.net with esmtp (Exim 3.33 #1)
+	id 1CIcq1-0007cp-00
+	for grub-devel@gnu.org; Fri, 15 Oct 2004 17:54:25 -0700
+Received: from hollis by miracle with local (Exim 3.36 #1 (Debian))
+	id 1CIcjq-0003Rm-00
+	for <grub-devel@gnu.org>; Fri, 15 Oct 2004 19:48:02 -0500
+Date: Fri, 15 Oct 2004 19:48:02 -0500
+To: grub-devel@gnu.org
+Message-ID: <20041016004802.GA13232@miracle>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: Framebuffer
+Content-Disposition: inline
+User-Agent: Mutt/1.5.6+20040722i
+From: Hollis Blanchard <hollis@penguinppc.org>
+Subject: [ppc patch] ASFLAGS and CFLAGS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,20 +41,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Oct 2004 22:58:22 -0000
+X-List-Received-Date: Sat, 16 Oct 2004 01:02:26 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+This patch adds -msoft-float to CFLAGS as discussed previously, and
+replaces -fno-builtin with -ffreestanding (which according to gcc docs
+implies -fno-builtin).
 
-> On Friday 15 October 2004 17:15, Marco Gerards wrote:
->> And IMHO that sucks.
->
-> What sucks? Could you elaborate on that?
+It also removes 2 flags from ASFLAGS that are meaningless for assembly
+files.
 
-That the mode is stored in the binary.  IMHO it would be nice if it
-would be possible for the user to choose it somehow.
+I haven't yet resolved the genmk.rb issues with listing grubof in
+sbin_UTILITIES. We don't want grubof to be an "IMAGE", as that does an
+objcopy -O binary. So I think a new class is required in genmk.rb...
+perhaps called pkgdata_ELF or so.
 
-Thanks,
-Marco
+-Hollis
 
+2004-10-15  Hollis Blanchard  <hollis@penguinppc.org>
+
+	* conf/powerpc-ieee1275.rmk (COMMON_ASFLAGS): Remove -nostdinc
+	and -fno-builtin.
+	(COMMON_CFLAGS): Remove -D__ASSEMBLY__ and -fno-builtin; add
+	-ffreestanding and -msoft-float.
+
+Index: conf/powerpc-ieee1275.rmk
+===================================================================
+RCS file: /cvsroot/grub/grub2/conf/powerpc-ieee1275.rmk,v
+retrieving revision 1.10
+diff -u -p -r1.10 powerpc-ieee1275.rmk
+--- conf/powerpc-ieee1275.rmk	22 Sep 2004 18:26:16 -0000	1.10
++++ conf/powerpc-ieee1275.rmk	16 Oct 2004 00:08:14 -0000
+@@ -1,8 +1,8 @@
+ 
+ # -*- makefile -*-
+ 
+-COMMON_ASFLAGS = -nostdinc -fno-builtin -D__ASSEMBLY__
+-COMMON_CFLAGS = -fno-builtin -D__ASSEMBLY__
++COMMON_ASFLAGS = -D__ASSEMBLY__
++COMMON_CFLAGS = -ffreestanding -msoft-float
+ 
+ # Images.
+ 
 
 
