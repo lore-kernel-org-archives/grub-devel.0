@@ -1,35 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C5tEI-0000P2-Vb
-	for mharc-grub-devel@gnu.org; Fri, 10 Sep 2004 17:46:51 -0400
+	id 1C5tMR-0002gp-Ox
+	for mharc-grub-devel@gnu.org; Fri, 10 Sep 2004 17:55:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C5tEH-0000Nh-2T
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:46:49 -0400
+	id 1C5tMQ-0002ge-2C
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:55:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C5tEF-0000MT-H7
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:46:48 -0400
+	id 1C5tMO-0002gK-Dz
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:55:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C5tEF-0000MK-Dj
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:46:47 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C5t8P-0006rE-PG
-	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:40:46 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 483D8F54A0E2
-	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:40:45 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C5tMO-0002gA-9Z
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:55:12 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C5tGx-0008K3-8I
+	for grub-devel@gnu.org; Fri, 10 Sep 2004 17:49:35 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id EF0388CEC
+	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:49:14 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 00557-06 for <grub-devel@gnu.org>;
+	Fri, 10 Sep 2004 23:49:13 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id C548C8CE1
+	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:49:13 +0200 (CEST)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 79022C045
+	for <grub-devel@gnu.org>; Fri, 10 Sep 2004 23:49:13 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 10 Sep 2004 23:40:58 +0200
-User-Agent: KMail/1.6.1
 References: <200409102249.52916.okuji@enbug.org>
 	<87fz5pvmux.fsf@marco.marco-g.com>
-In-Reply-To: <87fz5pvmux.fsf@marco.marco-g.com>
+	<200409102340.58376.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 10 Sep 2004 21:49:21 +0000
+In-Reply-To: <200409102340.58376.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Fri, 10 Sep 2004 23:40:58 +0200")
+Message-ID: <87brgdvlpa.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Disposition: inline
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200409102340.58376.okuji@enbug.org>
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
 Subject: Re: menu enchancement
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,39 +53,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Sep 2004 21:46:49 -0000
+X-List-Received-Date: Fri, 10 Sep 2004 21:55:14 -0000
 
-On Friday 10 September 2004 23:24, Marco Gerards wrote:
-> > - Saving a boot entry
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+
+> On Friday 10 September 2004 23:24, Marco Gerards wrote:
+>> > - Saving a boot entry
+>>
+>> Was this possible on GRUB Legacy?  How does this work?
 >
-> Was this possible on GRUB Legacy?  How does this work?
-
-Oh, you don't know? I'm really surprised, since it was discussed many 
-times on bug-grub.
-
-The current implementation uses a file on a filesystem as a storage to 
-record an entry. Please take a look at the section "How to make your 
-system robust" in the manual. It should be interesting, IMO.
-
-> > - Graphical interface
+> Oh, you don't know? I'm really surprised, since it was discussed many 
+> times on bug-grub.
 >
-> I hope the user interface will be modular some way.  Of course this
-> means I am willing to work on this.
+> The current implementation uses a file on a filesystem as a storage to 
+> record an entry. Please take a look at the section "How to make your 
+> system robust" in the manual. It should be interesting, IMO.
 
-I agree. But, honestly, I don't know how to make it better. ;)
+Sure, I will do that.  I think that was around a period I was very
+busy and did not read all the emails there in detail.
 
-> This is something that is important to me.  The console on the
-> powerbook I have is a lot bigger than 80x25.  So this is on my
-> personal todo already.
+>> > - Graphical interface
+>>
+>> I hope the user interface will be modular some way.  Of course this
+>> means I am willing to work on this.
+>
+> I agree. But, honestly, I don't know how to make it better. ;)
 
-If yours is larger, there should be no problem... Do you want to use it 
-from corner to corner? It sounds "too much" for me...
+That is something to think about.  It will be fun. :)
 
-BTW, I wrote a summary of commands in the wiki. If you find out anything 
-wrong, please fix it!
+>> This is something that is important to me.  The console on the
+>> powerbook I have is a lot bigger than 80x25.  So this is on my
+>> personal todo already.
+>
+> If yours is larger, there should be no problem... Do you want to use it 
+> from corner to corner? It sounds "too much" for me...
 
-http://www.autistici.org/grub/CommandList?action=show
+No, but it just has to work properly.  I think an interface to get the
+dimensions is the best.
 
-Okuji
+> BTW, I wrote a summary of commands in the wiki. If you find out anything 
+> wrong, please fix it!
+
+Sure!
+
+Thanks,
+Marco
+
 
 
