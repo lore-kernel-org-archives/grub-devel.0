@@ -1,45 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1CzhbJ-0006Zc-Ic
-	for mharc-grub-devel@gnu.org; Fri, 11 Feb 2005 15:41:17 -0500
+	id 1CzjBG-0003wD-62
+	for mharc-grub-devel@gnu.org; Fri, 11 Feb 2005 17:22:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1CzhbF-0006XZ-4R
-	for grub-devel@gnu.org; Fri, 11 Feb 2005 15:41:13 -0500
+	id 1CzjAz-0003sZ-6Y
+	for grub-devel@gnu.org; Fri, 11 Feb 2005 17:22:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1CzhbA-0006Uv-4O
-	for grub-devel@gnu.org; Fri, 11 Feb 2005 15:41:09 -0500
+	id 1CzjAo-0003mB-IO
+	for grub-devel@gnu.org; Fri, 11 Feb 2005 17:22:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Czhb9-0006UX-Uv
-	for grub-devel@gnu.org; Fri, 11 Feb 2005 15:41:08 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CzhNL-0005DE-11
-	for grub-devel@gnu.org; Fri, 11 Feb 2005 15:26:51 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 822BB9D5C
-	for <grub-devel@gnu.org>; Fri, 11 Feb 2005 21:26:50 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 25164-04 for <grub-devel@gnu.org>;
-	Fri, 11 Feb 2005 21:26:48 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 7F7379A8C
-	for <grub-devel@gnu.org>; Fri, 11 Feb 2005 21:26:48 +0100 (CET)
-Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 42A77C04A
-	for <grub-devel@gnu.org>; Fri, 11 Feb 2005 21:26:48 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050207121011.GC1380@mjk.myfqdn.de> <42077EA1.5090403@list.ru>
-	<200502081420.43561.okuji@enbug.org> <4208E717.9040205@list.ru>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Fri, 11 Feb 2005 20:27:00 +0000
-In-Reply-To: <4208E717.9040205@list.ru> (Serbinenko Vladimir's message of
-	"Tue, 08 Feb 2005 17:21:43 +0100")
-Message-ID: <87650yonaj.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1CzjAm-0003jE-Ty
+	for grub-devel@gnu.org; Fri, 11 Feb 2005 17:22:00 -0500
+Received: from [194.67.23.122] (helo=mx2.mail.ru)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CziqG-0003LC-Tw
+	for grub-devel@gnu.org; Fri, 11 Feb 2005 17:00:49 -0500
+Received: from [83.77.8.238] (port=1480 helo=[192.168.1.100])
+	by mx2.mail.ru with esmtp id 1CziqF-000Hxz-00
+	for grub-devel@gnu.org; Sat, 12 Feb 2005 01:00:47 +0300
+Message-ID: <420D2B3B.9040702@list.ru>
+Date: Fri, 11 Feb 2005 23:01:31 +0100
+From: Serbinenko Vladimir <serbinenko.vova@list.ru>
+User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: [Suggestion] LILO-like direct menu item access && scripting
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20050207121011.GC1380@mjk.myfqdn.de>
+	<42077EA1.5090403@list.ru>	<200502081420.43561.okuji@enbug.org>
+	<4208E717.9040205@list.ru> <87650yonaj.fsf@marco.marco-g.com>
+In-Reply-To: <87650yonaj.fsf@marco.marco-g.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spam: Not detected
+Subject: Scripting
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,53 +43,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Feb 2005 20:41:14 -0000
+X-List-Received-Date: Fri, 11 Feb 2005 22:22:21 -0000
 
-Serbinenko Vladimir <serbinenko.vova@list.ru> writes:
+Marco Gerards wrote:
 
-> Yoshinori K. Okuji wrote:
+>I had a quick look at the patch for now.  Can you please explain in a
+>new thread how the patch globally works?  I will reply about the other
+>issues there as well.
 >
->>On Monday 07 February 2005 15:43, Serbinenko Vladimir wrote:
->>  
->>
->>>private. The other problem is the mails: the patch is quite big and
->>>is blocked somewhere (I sent it to grub-devel but haven't received).
->>>If somebody is interested he can send me private e-email and I'll
->>>send the patch in private
->>>    
->>>
->>
->>Please don't send it by e-mail here. Is it difficult for you to put the 
->>patch somewhere? If you have no public place yourself, you can use 
->>Savannah.
->>
->>  
->>
-> Here it is http://phcoder.narod.ru/bash.diff. I know that it's slow
-> hosting but I haven't received the confirmation e-mail from faster one yet
+>There are still some things I would like to know:
+>
+>- Why does everything happen with strings?
+>
+>  
+>
+Because environment variables are the strings and it's not really
+needed to convert them (excluding the calculating)
 
-I had a quick look at the patch for now.  Can you please explain in a
-new thread how the patch globally works?  I will reply about the other
-issues there as well.
+>- Why are that many functions duplicated? (for example
+>  grub_bash_dupstr).
+>
+>  
+>
+In this case I just forgot about grub_strdup. But some other functions
+have (nerly) the same names that string function but are adapted for
+scripting (ex: grub_bash_strchr)
 
-There are still some things I would like to know:
+>- What is that huge table with operators?  
+>
+It's used to determinate which operator to execute (see
+grub_bash_find_oper and grub_bash_eval_arith)
 
-- Why does everything happen with strings?
+>What kind of parser is it?
+>  
+>
+It's a direct parser with aritmetic subparser. Main parser is
+grub_bash_execute, arithmetic subparser is grub_bash_eval_arith.
+grub_bash_execute determinates the special cases (loops,conditions,
+functions,...) for other cases (commands,assignments, function calling)
+it calls grub_bash_split_tokens, grub_bash_expand_braces and
+grub_bash_expand_dollar
 
-- Why are that many functions duplicated? (for example
-  grub_bash_dupstr).
+>  I have never seen this in a top-down or bottom-up parser I have
+>  studied.
+>
+>  
+>
+I don't like to write the things reffering every time to algorithm.
+Genereally I take some ideas and I write myself, at my own.
 
-- What is that huge table with operators?  What kind of parser is it?
-  I have never seen this in a top-down or bottom-up parser I have
-  studied.
+>- How does the parser in general work?  
+>
+grub_bash_execute parses a line. If it detectes that end of the line is
+not the end of command it calls getline function
 
-- How does the parser in general work?  So can you explain what
-  happens when executing a script?  First you load the file.  Do you
-  parse it, make pcode of it, run it directly?  How about error
-  handling?
+>So can you explain what
+>  happens when executing a script?  First you load the file.  Do you
+>  parse it, make pcode of it, run it directly?
+>
+For the files I use grub_bash_exec_file. Only thing it does is
+reading a file line by line and calling grub_bash_execute
 
-Thanks,
-Marco
+>  How about error
+>  handling?
+>
+>  
+>
+For now the problem is that not all posiible syntax errors are handled
+correctly and more return checks have to be written. But first I'll write
+line counting (only grub_bash_execute, grub_bash_list_execute and
+grub_command_execute are affected)
+
+>Thanks,
+>Marco
+>
+>
+>
+>_______________________________________________
+>Grub-devel mailing list
+>Grub-devel@gnu.org
+>http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>  
+>
 
 
 
