@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DHGZN-0006BG-Dx
-	for mharc-grub-devel@gnu.org; Fri, 01 Apr 2005 02:27:54 -0500
+	id 1DHPbF-0002Rm-NV
+	for mharc-grub-devel@gnu.org; Fri, 01 Apr 2005 12:06:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DHGZE-00067y-91
-	for grub-devel@gnu.org; Fri, 01 Apr 2005 02:27:44 -0500
+	id 1DHPbC-0002Nz-3z
+	for grub-devel@gnu.org; Fri, 01 Apr 2005 12:06:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DHGZ5-00065x-4J
-	for grub-devel@gnu.org; Fri, 01 Apr 2005 02:27:39 -0500
+	id 1DHPb8-0002L8-QN
+	for grub-devel@gnu.org; Fri, 01 Apr 2005 12:06:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DHGZ3-0005zz-OM
-	for grub-devel@gnu.org; Fri, 01 Apr 2005 02:27:33 -0500
-Received: from [64.233.170.206] (helo=rproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DHGCN-0002V3-Qd
-	for grub-devel@gnu.org; Fri, 01 Apr 2005 02:04:07 -0500
-Received: by rproxy.gmail.com with SMTP id c16so707080rne
-	for <grub-devel@gnu.org>; Thu, 31 Mar 2005 23:04:07 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:user-agent:x-accept-language:mime-version:to:subject:content-type:content-transfer-encoding;
-	b=K4rTEGDuRxSmwx2ByUOK2+/WYgauz9maA4bfVni4Y9+Z7YCv3Hi/ufc8eV148goJ5H5fUjTKw39nVtoN9AgPFuSUCosJKPSCdp7Ljqr3EDs8NeBae4x7KbU2HZmeJsFnAaXxDpI5C2wvReN4YLe6ODhCrtbOp9dOeyrnBVjbb0I=
-Received: by 10.39.1.30 with SMTP id d30mr1586617rni;
-	Thu, 31 Mar 2005 23:04:06 -0800 (PST)
-Received: from ?218.9.121.249? ([218.9.121.249])
-	by mx.gmail.com with ESMTP id h18sm494649rnb.2005.03.31.23.04.04;
-	Thu, 31 Mar 2005 23:04:06 -0800 (PST)
-Message-ID: <424CF241.3030306@gmail.com>
-Date: Fri, 01 Apr 2005 15:03:29 +0800
-From: Hanzac Chen <hanzac@gmail.com>
-User-Agent: Mozilla Thunderbird 1.0 (Windows/20041206)
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DHPb8-0002KA-KS
+	for grub-devel@gnu.org; Fri, 01 Apr 2005 12:06:18 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DHPLN-0001Oc-9l
+	for grub-devel@gnu.org; Fri, 01 Apr 2005 11:50:01 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 987E59718
+	for <grub-devel@gnu.org>; Fri,  1 Apr 2005 18:49:59 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 04524-06 for <grub-devel@gnu.org>;
+	Fri,  1 Apr 2005 18:49:57 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 8F5F9971B
+	for <grub-devel@gnu.org>; Fri,  1 Apr 2005 18:49:57 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 28A13C048
+	for <grub-devel@gnu.org>; Fri,  1 Apr 2005 18:49:57 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <424CF241.3030306@gmail.com>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 01 Apr 2005 18:49:58 +0200
+In-Reply-To: <424CF241.3030306@gmail.com> (Hanzac Chen's message of "Fri, 01
+	Apr 2005 15:03:29 +0800")
+Message-ID: <87mzsio30p.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Subject: Test GRUB2 compiled by MingW
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: Test GRUB2 compiled by MingW
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,25 +51,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Apr 2005 07:27:47 -0000
+X-List-Received-Date: Fri, 01 Apr 2005 17:06:22 -0000
 
-Hi,
+Hanzac Chen <hanzac@gmail.com> writes:
 
-After I get the GRUB2 successfully compiled by MingW (since it now can
-handle binary output with its latest version of binutils), I can't boot
-it after making the image according to the README.
+Hi Hanzac,
 
-1. boot it with QEMU, got "GRUB loading kernel..." then it seemed to be
-dead.
-2. boot it with Bochs, got a little bit further and displayed "no upper
-memory".
+> After I get the GRUB2 successfully compiled by MingW (since it now can
+> handle binary output with its latest version of binutils), I can't boot
+> it after making the image according to the README.
+>
+> 1. boot it with QEMU, got "GRUB loading kernel..." then it seemed to be
+> dead.
+> 2. boot it with Bochs, got a little bit further and displayed "no upper
+> memory".
 
-BTW: When generate the kernel_syms.lst, every symbol should have a
-underline at the beginning when compiling with some kind of compiler
-like MingW.
+This is not normal.  Perhaps there is still a problem with the
+compiler or linker or so.  MingW is just a modified gcc, right?
 
-Bye,
-Hanzac
+> BTW: When generate the kernel_syms.lst, every symbol should have a
+> underline at the beginning when compiling with some kind of compiler
+> like MingW.
+
+Is there a way to fix this so everything remains working on the
+supported OS'es and making things work on MingW as well?
+
+--
+Marco
 
 
 
