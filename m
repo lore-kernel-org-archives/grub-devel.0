@@ -1,40 +1,36 @@
 Received: from list by monty-python.gnu.org with archive (Exim 4.30)
-	id 1B8QRp-0001Ma-Tm
-	for mharc-grub-devel@gnu.org; Tue, 30 Mar 2004 16:07:01 -0500
+	id 1BA47k-0005dS-Si
+	for mharc-grub-devel@gnu.org; Sun, 04 Apr 2004 05:41:04 -0400
 Received: from list by monty-python.gnu.org with tmda-scanned (Exim 4.30)
-	id 1B8QRj-0001Lu-Ci
-	for grub-devel@gnu.org; Tue, 30 Mar 2004 16:06:55 -0500
+	id 1BA47i-0005bR-9C
+	for grub-devel@gnu.org; Sun, 04 Apr 2004 05:41:02 -0400
 Received: from mail by monty-python.gnu.org with spam-scanned (Exim 4.30)
-	id 1B8QN4-0000CH-AD
-	for grub-devel@gnu.org; Tue, 30 Mar 2004 16:02:37 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.30) id 1B8QN3-0000Bo-Gn
-	for grub-devel@gnu.org; Tue, 30 Mar 2004 16:02:05 -0500
-Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 38C46AD5A
-	for <grub-devel@gnu.org>; Tue, 30 Mar 2004 23:02:02 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 28106-07; Tue, 30 Mar 2004 23:02:00 +0200 (CEST)
-Received: from mail.han.nl (mail.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 129D5AD59; Tue, 30 Mar 2004 23:02:00 +0200 (CEST)
-Received: from marco.marco-g.com (1Cust125.tnt32.rtm1.nld.da.uu.net
-	[213.116.158.125]) by mail.han.nl (Postfix) with ESMTP
-	id 537DFC04F; Tue, 30 Mar 2004 23:01:59 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	id 1BA47B-0005A1-NR
+	for grub-devel@gnu.org; Sun, 04 Apr 2004 05:41:00 -0400
+Received: from [213.228.0.169] (helo=postfix3-2.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.30) id 1BA47B-00059U-7r
+	for grub-devel@gnu.org; Sun, 04 Apr 2004 05:40:29 -0400
+Received: from openbrick.enbug.org (boitelle-1-82-66-127-114.fbx.proxad.net
+	[82.66.127.114])
+	by postfix3-2.free.fr (Postfix) with ESMTP id C406DC54E
+	for <grub-devel@gnu.org>; Sun,  4 Apr 2004 11:40:28 +0200 (CEST)
+Received: from localhost (localhost [127.0.0.1])
+	by openbrick.enbug.org (Postfix) with ESMTP id 58EF7177500
+	for <grub-devel@gnu.org>; Sun,  4 Apr 2004 13:41:06 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 4 Apr 2004 11:43:40 +0200
+User-Agent: KMail/1.5.3
 References: <87zna0mxir.fsf@marco.marco-g.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 30 Mar 2004 23:03:43 +0200
-In-Reply-To: <87zna0mxir.fsf@marco.marco-g.com> (Marco Gerards's message of
-	"Mon, 29 Mar 2004 00:12:28 +0200")
-Message-ID: <87y8pim4i8.fsf@marco.marco-g.com>
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
+	<87y8pim4i8.fsf@marco.marco-g.com>
+In-Reply-To: <87y8pim4i8.fsf@marco.marco-g.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Cc: 
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200404041143.40009.okuji@enbug.org>
 Subject: Re: PPC Port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
@@ -48,21 +44,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://mail.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Mar 2004 21:06:56 -0000
+X-List-Received-Date: Sun, 04 Apr 2004 09:41:03 -0000
 
-Marco Gerards <metgerards@student.han.nl> writes:
+On Tuesday 30 March 2004 23:03, Marco Gerards wrote:
+> Something I forgot to mention in this last mail was that I have
+> committed all my patches now.  From my side it is ok to change all
+> "pupa_" prefixes to "grub_".
 
+So I sent a request to Savannah hackers.
 
-> Some minutes ago I've committed the PPC port of GRUB 2.  It is not
-> completely done yet, this mail is to describe some bugs and short
-> comings of it.
-
-Something I forgot to mention in this last mail was that I have
-committed all my patches now.  From my side it is ok to change all
-"pupa_" prefixes to "grub_".
-
---
-Marco
+Okuji
 
 
 
