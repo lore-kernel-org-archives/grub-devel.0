@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CI3lc-0001bA-Uz
-	for mharc-grub-devel@gnu.org; Thu, 14 Oct 2004 07:27:33 -0400
+	id 1CI3pA-0002Dr-Av
+	for mharc-grub-devel@gnu.org; Thu, 14 Oct 2004 07:31:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CI3la-0001b2-Tb
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:27:31 -0400
+	id 1CI3p8-0002Di-QZ
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:31:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CI3lW-0001ai-W5
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:27:27 -0400
+	id 1CI3p8-0002DT-86
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:31:10 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CI3lW-0001ae-Nv
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:27:26 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CI3eG-0000dF-8Z
-	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:19:57 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 8CEBDFF9F3DD
-	for <grub-devel@gnu.org>; Thu, 14 Oct 2004 13:19:51 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CI3p8-0002DF-4A
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:31:10 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CI3hx-0001HF-GE
+	for grub-devel@gnu.org; Thu, 14 Oct 2004 07:23:45 -0400
+Received: from localhost (charlie.han.nl [145.74.66.9])
+	by mail-cn.han.nl (Postfix) with ESMTP id 184BD8E95
+	for <grub-devel@gnu.org>; Thu, 14 Oct 2004 13:23:44 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
+	with ESMTP id 26105-04 for <grub-devel@gnu.org>;
+	Thu, 14 Oct 2004 13:23:41 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id BF31D8D38
+	for <grub-devel@gnu.org>; Thu, 14 Oct 2004 13:23:40 +0200 (CEST)
+Received: from marco.marco-g.com (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 08B06C046
+	for <grub-devel@gnu.org>; Thu, 14 Oct 2004 13:23:38 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 14 Oct 2004 13:20:20 +0200
-User-Agent: KMail/1.6.1
-References: <6C8637B2-1C58-11D9-AD2F-000A95A0560C@penguinppc.org>
-	<0224E79D-1C82-11D9-A7DE-000A95A0560C@penguinppc.org>
-	<87vfdfhg3v.fsf@night.trouble.net>
-In-Reply-To: <87vfdfhg3v.fsf@night.trouble.net>
+References: <20041014033756.GA6157@miracle>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Thu, 14 Oct 2004 11:23:33 +0000
+In-Reply-To: <20041014033756.GA6157@miracle> (Hollis Blanchard's message of
+	"Wed, 13 Oct 2004 22:37:56 -0500")
+Message-ID: <87acupk0ga.fsf@marco.marco-g.com>
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Disposition: inline
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200410141320.21964.okuji@enbug.org>
-Subject: Re: ChangeLogs?
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
+Subject: Re: [ppc patch] heap memory allocation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,42 +51,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Oct 2004 11:27:31 -0000
+X-List-Received-Date: Thu, 14 Oct 2004 11:31:11 -0000
 
-I'd like to describe additional information on this topic.
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-The ChangeLog has two different purposes: information for tracking bugs 
-and information on copyright. For the latter, it is very important to 
-record who did what at when. "Why" does not matter here.
+> Ok, this is much simpler than the last patch; it just changes which
+> hardcoded region of memory we use. These are the areas I think we
+> need to watch out for (from memory, so not authoritative):
+>
+> 0-16 KB     exception handlers
+> 4-5 MB      Old World Mac firmware
+> 8-? MB      some older RS/6000
+> 12-20 MB    newer RS/6000 / pSeries
+> 20+-32 MB   other bits on pSeries, like NVRAM
+>
+> Our link base was chosen at 2MB, which is working fine. This patch uses
+> all the memory from the exception handlers (which may or may not be
+> claimed by firmware) to the link base. That should give us plenty of
+> room for the GRUB heap, while also leaving as much as possible open for
+> the OSs to be loaded at.
 
-Suppose that you are a contributor to GNU Project and you are hired by a 
-company (or maybe under the control of an university). If you forget to 
-get a disclaimer from your company or the disclaimer is not signed by a 
-proper person, your company might claim that GNU Project is not allowed 
-to use your code. Then, we must detect which part of the code is owned 
-by your company. If you provide only patches, it is too difficult to 
-track all changes made by you.
+This is better then what is done now.
 
-For example, when we have a good ChangeLog, if you made a new function 
-and another person rewrote the function from scratch afterwards, we can 
-just grep the function name and get a conclusion that we don't have to 
-drop the function in one minute. If we don't have any good ChangeLog... 
-you should be able to imagine terrible work.
+>     * kern/powerpc/ieee1275/init.c (grub_machine_init): Call
+>     grub_console_init first.
+>     Change the memory range used for grub_ieee1275_claim and
+>     grub_mm_init_region.
+>     Print an error message if the claim fails.
 
-So, we must have a good ChangeLog always. It does not matter whether you 
-use comments with a version control system or a plain-text file. 
-Personally I believe that a plain-text file has more advatanges, but if 
-you need to write logs anyway, is there any reason that you don't want 
-to use the file ChangeLog?
+You forgot to mention that grub/misc.h is included.  Can you add
+"Include <grub/misc.h>." here?
 
-I myself do this:
+If you make the change that Johan mentioned, it can go in as far as I
+am concerned.
 
-1. Write a change log.
+Thanks,
+Marco
 
-2. Copy the log.
-
-3. Commit my changes to the CVS with a comment pasted.
-
-Okuji
 
 
