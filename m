@@ -1,46 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1C1oWT-000172-Nl
-	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2004 11:56:45 -0400
+	id 1C1ozB-0002hM-Ng
+	for mharc-grub-devel@gnu.org; Mon, 30 Aug 2004 12:26:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1C1oWR-00016w-91
-	for grub-devel@gnu.org; Mon, 30 Aug 2004 11:56:43 -0400
+	id 1C1oz9-0002gZ-Dz
+	for grub-devel@gnu.org; Mon, 30 Aug 2004 12:26:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1C1oWP-00016k-JW
-	for grub-devel@gnu.org; Mon, 30 Aug 2004 11:56:43 -0400
+	id 1C1oz7-0002f1-3j
+	for grub-devel@gnu.org; Mon, 30 Aug 2004 12:26:22 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1C1oWP-00016h-H1
-	for grub-devel@gnu.org; Mon, 30 Aug 2004 11:56:41 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1C1oz6-0002eZ-Qd
+	for grub-devel@gnu.org; Mon, 30 Aug 2004 12:26:20 -0400
 Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C1oRW-0005y2-U1
-	for grub-devel@gnu.org; Mon, 30 Aug 2004 11:51:39 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1C1ou9-0002Wh-Lo
+	for grub-devel@gnu.org; Mon, 30 Aug 2004 12:21:13 -0400
 Received: from localhost (charlie.han.nl [145.74.66.9])
-	by mail-cn.han.nl (Postfix) with ESMTP id 4A73F8B1A
-	for <grub-devel@gnu.org>; Mon, 30 Aug 2004 17:50:03 +0200 (CEST)
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id E3402880C; Mon, 30 Aug 2004 18:17:32 +0200 (CEST)
 Received: from mail-cn.han.nl ([145.74.66.11])
 	by localhost (charlie.han.nl [145.74.66.9]) (amavisd-new, port 10024)
-	with ESMTP id 30879-03 for <grub-devel@gnu.org>;
-	Mon, 30 Aug 2004 17:50:01 +0200 (CEST)
+	with ESMTP id 03858-02; Mon, 30 Aug 2004 18:17:31 +0200 (CEST)
 Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 9370E84E6
-	for <grub-devel@gnu.org>; Mon, 30 Aug 2004 17:50:01 +0200 (CEST)
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id 180108BAA; Mon, 30 Aug 2004 18:17:31 +0200 (CEST)
 Received: from marco.marco-g.com (a82-92-27-129.adsl.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 5D6AAC048
-	for <grub-devel@gnu.org>; Mon, 30 Aug 2004 17:50:01 +0200 (CEST)
+	by mail1.han.nl (Postfix) with ESMTP
+	id 83FA5C047; Mon, 30 Aug 2004 18:17:30 +0200 (CEST)
 Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87vffat3zq.fsf@marco.marco-g.com>
-	<87zn4f17fl.fsf@marco.marco-g.com>
-	<200408301222.55861.okuji@enbug.org>
+To: Hollis Blanchard <hollis@penguinppc.org>
+References: <842B9E25-FA16-11D8-A0F6-000A95A0560C@penguinppc.org>
 From: Marco Gerards <metgerards@student.han.nl>
-Date: Mon, 30 Aug 2004 15:49:58 +0000
-In-Reply-To: <200408301222.55861.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Mon, 30 Aug 2004 12:22:55 +0200")
-Message-ID: <87pt58wrq1.fsf@marco.marco-g.com>
+Date: Mon, 30 Aug 2004 16:17:23 +0000
+In-Reply-To: <842B9E25-FA16-11D8-A0F6-000A95A0560C@penguinppc.org> (Hollis
+	Blanchard's message of "Sun, 29 Aug 2004 18:52:42 -0500")
+Message-ID: <87llfwwqgc.fsf@marco.marco-g.com>
 User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by amavisd-new@vscan-cn.han.nl
-Subject: Re: JFS support (PATCH) and filesystem improvements
+Cc: grub-devel@gnu.org
+Subject: Re: patch for PPC Old World Macintosh
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,31 +51,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Aug 2004 15:56:43 -0000
+X-List-Received-Date: Mon, 30 Aug 2004 16:26:24 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
->> To avoid code duplication I wrote kern/fshelp.c, which has the
->> following two functions:
->
-> That is a good idea, but why are the functions in the kernel? Imagine 
-> that GRUB 2 supports TFTP and the user uses GRUB as a network-based 
-> loader. Probably the user does not have to compile the helper 
-> functions, because network-based filesystems are very different at the 
-> implementation level.
+> Seeing that Marco did the hard work of porting grub2 to New World
+> Power Mac, I though I'd try to support Old World (i.e. Macs with sucky
+> Open Firmware).
 
-True.
+This is really great!
 
-> So I think they should be in a module rather than the kernel. fshelp.mod 
-> sounds good for me.
+Did you had the chance to test your code on a new world mac?  If not,
+I will do so.
 
-This is a good idea.  Is it possible to do this already?  How do I
-make a filesystem depend on fshelp.mod?  I assume by using one of its
-symbols.  Is the dependancy code in CVS already?
+I see that you are claiming all memory available.  This is really nice
+but we need to consider two things when doing this.
 
-I will change this and make the changes suggested by Thomas before
-committing this.  I have some ideas to make things more efficient for
-some kinds of filesystems, I will implemented this as well.
+1) It all needs to be freed.  Currently I did not free the claimed
+   memory (shame on me).
+2) The linux loader claims some memory and want it to be mapped on the
+   address on which the kernel was linked.  If all memory is claimed
+   already this will not work.
+
+Do you have any ideas how this can be resolved?
 
 Thanks,
 Marco
