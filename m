@@ -1,31 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1CEFVo-0000jq-GA
-	for mharc-grub-devel@gnu.org; Sun, 03 Oct 2004 19:11:28 -0400
+	id 1CEG8N-0000BP-6B
+	for mharc-grub-devel@gnu.org; Sun, 03 Oct 2004 19:51:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1CEFVk-0000iO-J1
-	for grub-devel@gnu.org; Sun, 03 Oct 2004 19:11:24 -0400
+	id 1CEG8M-0000BH-Da
+	for grub-devel@gnu.org; Sun, 03 Oct 2004 19:51:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1CEFVi-0000hj-W9
-	for grub-devel@gnu.org; Sun, 03 Oct 2004 19:11:23 -0400
+	id 1CEG8M-0000B5-02
+	for grub-devel@gnu.org; Sun, 03 Oct 2004 19:51:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1CEFVi-0000hZ-NY
-	for grub-devel@gnu.org; Sun, 03 Oct 2004 19:11:22 -0400
-Received: from [207.217.120.62] (helo=snipe.mail.pas.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CEFOi-0001j9-MJ
-	for grub-devel@gnu.org; Sun, 03 Oct 2004 19:04:09 -0400
+	by lists.gnu.org with esmtp (Exim 4.33) id 1CEG8L-0000B2-U1
+	for grub-devel@gnu.org; Sun, 03 Oct 2004 19:51:17 -0400
+Received: from [207.217.120.12] (helo=harrier.mail.pas.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1CEG1Z-00068Y-W3
+	for grub-devel@gnu.org; Sun, 03 Oct 2004 19:44:18 -0400
 Received: from user-0vvde2s.cable.mindspring.com ([63.246.184.92]
 	helo=[192.168.0.2])
-	by snipe.mail.pas.earthlink.net with esmtp (Exim 3.33 #1)
-	id 1CEFOh-0007lm-00
-	for grub-devel@gnu.org; Sun, 03 Oct 2004 16:04:07 -0700
-Date: Sun, 3 Oct 2004 18:06:24 -0500 (CDT)
+	by harrier.mail.pas.earthlink.net with esmtp (Exim 3.33 #1)
+	id 1CEG1Z-00072r-00
+	for grub-devel@gnu.org; Sun, 03 Oct 2004 16:44:17 -0700
+Date: Sun, 3 Oct 2004 18:46:33 -0500 (CDT)
 From: Hollis Blanchard <hollis@penguinppc.org>
 X-X-Sender: hollis@localhost.localdomain
 To: grub-devel@gnu.org
-Message-ID: <Pine.LNX.4.44.0410031802510.888-100000@localhost.localdomain>
+Message-ID: <Pine.LNX.4.44.0410031833410.1068-100000@localhost.localdomain>
 MIME-Version: 1.0
 Content-Type: TEXT/PLAIN; charset=US-ASCII
-Subject: Re: [ppc patch] support SCSI disks
+Subject: [ppc patch] soft-float
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -38,184 +38,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Oct 2004 23:11:25 -0000
+X-List-Received-Date: Sun, 03 Oct 2004 23:51:18 -0000
 
-I've tested this patch on a B&W G3, and as expected it listed both "hd" 
-and "ide1/disk" as present disks. Please apply.
+This patch allows the Total Impact briQ
+(http://www.totalimpact.com/products/the_briq/the_briq.html) to boot GRUB.  
+The briQ's firmware does not set MSR:FP; however, floating point registers
+are used as per the PPC SVR4 ABI to pass variable argument lists. This
+results in a fatal exception.
 
-2004-10-01	Hollis Blanchard	<hollis@penguinppc.org>
+Our options are either to enable MSR:FP ourselves or to disable this 
+behavior. Either is easy enough, but since there is no real reason to use 
+FP in GRUB I chose to disable it.
 
-	* disk/powerpc/ieee1275/ofdisk.c (grub_ofdisk_iterate):
-	call grub_children_iterate for device nodes of type `scsi',
-	`ide', or `ata'.
-	(grub_ofdisk_open): remove manual device alias resolution.
-	Fix memory leak when device cannot be opened.
-	Fix error checking after grub_ieee1275_get_property.
-	* include/grub/powerpc/ieee1275/ieee1275.h 
-	(grub_children_iterate): new prototype.
-	* kern/powerpc/ieee1275/openfw.c (grub_children_iterate):
-	new function.
+I also noticed that __ASSEMBLY__ was being defined in CFLAGS, which is 
+incorrect.
 
-Index: disk/powerpc/ieee1275/ofdisk.c
+2004-10-03	Hollis Blanchard	<hollis@penguinppc.org>
+
+	* conf/powerpc-ieee1275.mk (COMMON_CFLAGS): remove -D__ASSEMBLY__.
+	Add -msoft-float.
+	* conf/powerpc-ieee1275.rmk (COMMON_CFLAGS): remove
+	-D__ASSEMBLY__.
+	Add -msoft-float.
+
+Index: conf/powerpc-ieee1275.mk
 ===================================================================
-RCS file: /cvsroot/grub/grub2/disk/powerpc/ieee1275/ofdisk.c,v
-retrieving revision 1.3
-diff -u -r1.3 ofdisk.c
---- disk/powerpc/ieee1275/ofdisk.c	21 Aug 2004 13:54:22 -0000	1.3
-+++ disk/powerpc/ieee1275/ofdisk.c	3 Oct 2004 22:54:59 -0000
-@@ -30,6 +30,11 @@
-     {
-       if (! grub_strcmp (alias->type, "block"))
- 	hook (alias->name);
-+      else if ((! grub_strcmp (alias->type, "scsi"))
-+	       || (! grub_strcmp (alias->type, "ide"))
-+	       || (! grub_strcmp (alias->type, "ata")))
-+	/* Search for block-type children of these bus controllers.  */
-+	grub_children_iterate (alias->name, dev_iterate);
-       return 0;
-     }
+RCS file: /cvsroot/grub/grub2/conf/powerpc-ieee1275.mk,v
+retrieving revision 1.9
+diff -u -r1.9 powerpc-ieee1275.mk
+--- conf/powerpc-ieee1275.mk	14 Sep 2004 21:21:12 -0000	1.9
++++ conf/powerpc-ieee1275.mk	3 Oct 2004 23:31:01 -0000
+@@ -2,7 +2,7 @@
+ # -*- makefile -*-
  
-@@ -40,31 +45,25 @@
- static grub_err_t
- grub_ofdisk_open (const char *name, grub_disk_t disk)
- {
--  grub_ieee1275_phandle_t devalias;
-   grub_ieee1275_phandle_t dev;
-   grub_ieee1275_ihandle_t dev_ihandle = 0;
-   char *devpath = 0;
-   /* XXX: This should be large enough for any possible case.  */
-   char prop[64];
--  grub_size_t pathlen;
-   int actual;
+ COMMON_ASFLAGS = -nostdinc -fno-builtin -D__ASSEMBLY__
+-COMMON_CFLAGS = -fno-builtin -D__ASSEMBLY__
++COMMON_CFLAGS = -fno-builtin -msoft-float
  
--  if (grub_ieee1275_finddevice ("/aliases", &devalias))
--    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Can't read the aliases");
--  
--  grub_ieee1275_get_property_length (devalias, name, &pathlen);
--  devpath = grub_malloc (pathlen);
-+  devpath = grub_strndup (name, grub_strlen (devpath) + 2);
-   if (! devpath)
-     return grub_errno;
+ # Images.
  
--  if (grub_ieee1275_get_property (devalias, name, devpath, pathlen, &actual))
--    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "No such device alias");
--
-   /* To access the complete disk add `:0'.  */
-   grub_strcat (devpath, ":0");
-   grub_ieee1275_open (devpath, &dev_ihandle);
-   if (! dev_ihandle)
--    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Can't open device");
-+    {
-+      grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Can't open device");
-+      goto fail;
-+    }
-   
-   if (grub_ieee1275_finddevice (devpath, &dev))
-     {
-@@ -72,8 +71,9 @@
-       goto fail;
-     }
- 
--  if (grub_ieee1275_get_property (dev, "device_type", prop, sizeof (prop),
--				  &actual))
-+  grub_ieee1275_get_property (dev, "device_type", prop, sizeof (prop),
-+				  &actual);
-+  if (actual == -1)
-     {
-       grub_error (GRUB_ERR_BAD_DEVICE, "Can't read the device type");
-       goto fail;
-@@ -99,7 +99,7 @@
-   disk->data = (void *) dev_ihandle;
- 
-  fail:
--  if (grub_errno)
-+  if (grub_errno && dev_ihandle)
-     grub_ieee1275_close (dev_ihandle);
-   grub_free (devpath);
-   return grub_errno;
-Index: include/grub/powerpc/ieee1275/ieee1275.h
+Index: conf/powerpc-ieee1275.rmk
 ===================================================================
-RCS file: /cvsroot/grub/grub2/include/grub/powerpc/ieee1275/ieee1275.h,v
-retrieving revision 1.5
-diff -u -r1.5 ieee1275.h
---- include/grub/powerpc/ieee1275/ieee1275.h	3 Oct 2004 09:19:10 -0000	1.5
-+++ include/grub/powerpc/ieee1275/ieee1275.h	3 Oct 2004 22:54:59 -0000
-@@ -96,6 +96,8 @@
+RCS file: /cvsroot/grub/grub2/conf/powerpc-ieee1275.rmk,v
+retrieving revision 1.10
+diff -u -r1.10 powerpc-ieee1275.rmk
+--- conf/powerpc-ieee1275.rmk	22 Sep 2004 18:26:16 -0000	1.10
++++ conf/powerpc-ieee1275.rmk	3 Oct 2004 23:31:01 -0000
+@@ -2,7 +2,7 @@
+ # -*- makefile -*-
  
- grub_err_t EXPORT_FUNC(grub_devalias_iterate)
-      (int (*hook) (struct grub_ieee1275_devalias *alias));
-+grub_err_t EXPORT_FUNC(grub_children_iterate) (char *devpath,
-+     int (*hook) (struct grub_ieee1275_devalias *alias));
+ COMMON_ASFLAGS = -nostdinc -fno-builtin -D__ASSEMBLY__
+-COMMON_CFLAGS = -fno-builtin -D__ASSEMBLY__
++COMMON_CFLAGS = -fno-builtin -msoft-float
  
+ # Images.
  
- #endif /* ! GRUB_IEEE1275_MACHINE_HEADER */
-Index: kern/powerpc/ieee1275/openfw.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/kern/powerpc/ieee1275/openfw.c,v
-retrieving revision 1.2
-diff -u -r1.2 openfw.c
---- kern/powerpc/ieee1275/openfw.c	4 Apr 2004 13:46:02 -0000	1.2
-+++ kern/powerpc/ieee1275/openfw.c	3 Oct 2004 22:54:59 -0000
-@@ -23,6 +23,59 @@
- #include <grub/mm.h>
- #include <grub/machine/ieee1275.h>
- 
-+/* Walk children of 'devpath', calling hook for each.  */
-+grub_err_t
-+grub_children_iterate (char *devpath,
-+		  int (*hook) (struct grub_ieee1275_devalias *alias))
-+{
-+  grub_ieee1275_phandle_t dev;
-+  grub_ieee1275_phandle_t child;
-+
-+  grub_ieee1275_finddevice (devpath, &dev);
-+  if (dev == -1)
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Unknown device");
-+
-+  grub_ieee1275_child (dev, &child);
-+  if (child == -1)
-+    return grub_error (GRUB_ERR_BAD_DEVICE, "Device has no children");
-+
-+  do
-+    {
-+      /* XXX: Don't use hardcoded path lengths.  */
-+      char childtype[64];
-+      char childpath[64];
-+      char childname[64];
-+      char fullname[64];
-+      struct grub_ieee1275_devalias alias;
-+      int actual;
-+
-+      grub_ieee1275_get_property (child, "device_type", &childtype,
-+				  sizeof childtype, &actual);
-+      if (actual == -1)
-+	continue;
-+
-+      grub_ieee1275_package_to_path (child, childpath, sizeof childpath,
-+      				     &actual);
-+      if (actual == -1)
-+	continue;
-+
-+      grub_ieee1275_get_property (child, "name", &childname,
-+				  sizeof childname, &actual);
-+      if (actual == -1)
-+	continue;
-+
-+      grub_sprintf(fullname, "%s/%s", devpath, childname);
-+
-+      alias.type = childtype;
-+      alias.path = childpath;
-+      alias.name = fullname;
-+      hook (&alias);
-+    }
-+  while (grub_ieee1275_peer (child, &child));
-+
-+  return 0;
-+}
-+
- /* Iterate through all device aliasses.  Thisfunction can be used to
-    find a device of a specific type.  */
- grub_err_t
 
 
 
