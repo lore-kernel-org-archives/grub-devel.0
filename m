@@ -1,33 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.33)
-	id 1BV8Cv-0006jA-UN
-	for mharc-grub-devel@gnu.org; Tue, 01 Jun 2004 08:17:30 -0400
+	id 1BVD37-0002it-7G
+	for mharc-grub-devel@gnu.org; Tue, 01 Jun 2004 13:27:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.33)
-	id 1BV8Cu-0006gc-3Y
-	for grub-devel@gnu.org; Tue, 01 Jun 2004 08:17:28 -0400
+	id 1BVD35-0002iV-3e
+	for grub-devel@gnu.org; Tue, 01 Jun 2004 13:27:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.33)
-	id 1BV8Cs-0006eZ-67
-	for grub-devel@gnu.org; Tue, 01 Jun 2004 08:17:27 -0400
+	id 1BVD33-0002iI-D5
+	for grub-devel@gnu.org; Tue, 01 Jun 2004 13:27:38 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.33) id 1BV8Cs-0006e6-3P
-	for grub-devel@gnu.org; Tue, 01 Jun 2004 08:17:26 -0400
-Received: from [195.113.31.125] (helo=artax.karlin.mff.cuni.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BV8CY-0007Ny-UE
-	for grub-devel@gnu.org; Tue, 01 Jun 2004 08:17:07 -0400
-Received: by artax.karlin.mff.cuni.cz (Postfix, from userid 17122)
-	id E8E664031; Tue,  1 Jun 2004 14:17:04 +0200 (CEST)
-Date: Tue, 1 Jun 2004 14:17:04 +0200
-To: grub-devel@gnu.org
-Message-ID: <20040601121704.GA4680@artax.karlin.mff.cuni.cz>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	by lists.gnu.org with esmtp (Exim 4.33) id 1BVD33-0002iF-95
+	for grub-devel@gnu.org; Tue, 01 Jun 2004 13:27:37 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1BVD2L-0005Qi-N0
+	for grub-devel@gnu.org; Tue, 01 Jun 2004 13:26:53 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id D1E3DF0950B8
+	for <grub-devel@gnu.org>; Tue,  1 Jun 2004 13:26:50 -0400 (EDT)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Tue, 1 Jun 2004 19:30:36 +0200
+User-Agent: KMail/1.5.3
+References: <200405221621.51788.T.E.Baldwin99@members.leeds.ac.uk>
+	<87r7t438vb.fsf@marco.marco-g.com>
+	<200405311209.42401.T.E.Baldwin99@members.leeds.ac.uk>
+In-Reply-To: <200405311209.42401.T.E.Baldwin99@members.leeds.ac.uk>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-User-Agent: Mutt/1.5.6i
-From: ebik@artax.karlin.mff.cuni.cz (Tomas Ebenlendr)
-Subject: ext2 find patch
+Message-Id: <200406011930.36235.okuji@enbug.org>
+Subject: Re: RISC OS/ARM port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.4
 Precedence: list
-Reply-To: ebik@ucw.cz, The development of GRUB 2 <grub-devel@gnu.org>
+Reply-To: The development of GRUB 2 <grub-devel@gnu.org>
 List-Id: The development of GRUB 2 <grub-devel.gnu.org>
 List-Unsubscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=unsubscribe>
@@ -36,61 +44,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jun 2004 12:17:28 -0000
+X-List-Received-Date: Tue, 01 Jun 2004 17:27:39 -0000
 
+On Monday 31 May 2004 13:09, Timothy Baldwin wrote:
+> The filing system API is older (before 1982), and well documented,
+> and has been used by 1000's or more released programs, the newer (1st
+> version of RISC OS at about 1987, with later revsions) block device
+> API has been used by about 10 released programs. Any comparisons with
+> PC BIOSes are irrelevant.
 
-I don't understand the ext2 fs very well, but when I tried to install
-grub2 on my computer, I had no access to files in subdirectories.
+Where is the documentation on the API? Is it possible to get it online?
+I'd like to look at it.
 
-I installed bochs and tried to find what happened. And I found a strange
-thing: newly created ext2 haven't this problem. So I use ext2resize to
-get from real filesystem smaller image (1.44M floppy). It is ext2,
-e2fsck tells it is clean, but dirent.filetype == 0 even for directories.
-So I moved the directory check to another place, and changed it to test
-inode.mode. Here is the patch (cvs diff -u):
-
-----------------------------------------------------------------------------
-Index: fs/ext2.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/fs/ext2.c,v
-retrieving revision 1.6
-diff -u -r1.6 ext2.c
---- fs/ext2.c	4 Apr 2004 13:46:00 -0000	1.6
-+++ fs/ext2.c	1 Jun 2004 12:12:19 -0000
-@@ -422,6 +422,15 @@
-       if (grub_errno)
-    goto fail;
-       
-+      /* Check if it is directory */
-+      /* NOTE: dirent.filetype==FILETYPE_DIRECTORY check sometimes fails,
-+       * (I don't know why,) but this will not */
-+      if (!(grub_le_to_cpu16 (inode->mode) & 040000))
-+	{
-+	   grub_error (GRUB_ERR_BAD_FILE_TYPE, "not a directory");
-+	   goto fail;
-+	}
-+
-       /* Search the file.  */
-       while (fpos < grub_le_to_cpu32 (inode->size))
-    {
-@@ -526,12 +535,6 @@
-	      currinode = grub_le_to_cpu32 (dirent.inode);
-	      name = next;
- 
--		      if (dirent.filetype != FILETYPE_DIRECTORY)
--			{
--			  grub_error (GRUB_ERR_BAD_FILE_TYPE,
--				      "not a directory");
--			  goto fail;
--			}
-	      break;
-	    }
-	  else /* Found it!  */
-----------------------------------------------------------------------------
--- 
-                                 Tomas 'ebi' Ebenlendr
-                                 http://get.to/ebik
-                                 PF 2004.41690175319
+Okuji
 
 
 
