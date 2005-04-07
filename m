@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DJKBd-0007be-28
-	for mharc-grub-devel@gnu.org; Wed, 06 Apr 2005 19:43:53 -0400
+	id 1DJXN9-0006fr-04
+	for mharc-grub-devel@gnu.org; Thu, 07 Apr 2005 09:48:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DJKBV-0007Yp-E4
-	for grub-devel@gnu.org; Wed, 06 Apr 2005 19:43:49 -0400
+	id 1DJXN4-0006e6-Vm
+	for grub-devel@gnu.org; Thu, 07 Apr 2005 09:48:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DJKBT-0007SH-8O
-	for grub-devel@gnu.org; Wed, 06 Apr 2005 19:43:43 -0400
-Received: from [209.86.89.67] (helo=smtpauth07.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DJKUU-0002ab-7w
-	for grub-devel@gnu.org; Wed, 06 Apr 2005 20:03:22 -0400
-Received: from [63.246.184.80] (helo=[192.168.0.101])
-	by smtpauth07.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1DJKTy-0003fm-8w
-	for grub-devel@gnu.org; Wed, 06 Apr 2005 20:02:50 -0400
-Mime-Version: 1.0 (Apple Message framework v619.2)
-In-Reply-To: <1112802181.42540385e191c@imp1-q.free.fr>
-References: <78d5a6962754dbc4b0f64fb15ffd7b79@penguinppc.org>
-	<200504050741.17929.okuji@enbug.org>
-	<586cd7c33d0accab0a0305828b8a41fb@penguinppc.org>
-	<87oectxjd3.fsf@student.han.nl>
-	<91c22e6070f38158827c1d28b16e13d9@penguinppc.org>
-	<87u0mkbek0.fsf@student.han.nl>
-	<baf8e15921c5a4ffcb07c911907cfe1a@penguinppc.org>
-	<1112802181.42540385e191c@imp1-q.free.fr>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <09d5e0fe0d7b9a8fff11646ce127b650@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Wed, 6 Apr 2005 19:02:50 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DJXN4-0006di-Nu
+	for grub-devel@gnu.org; Thu, 07 Apr 2005 09:48:34 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DJXpS-0000fQ-Us
+	for grub-devel@gnu.org; Thu, 07 Apr 2005 10:17:55 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 5897BFF9F3F7
+	for <grub-devel@gnu.org>; Thu,  7 Apr 2005 16:17:12 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	7 Apr 05 14:17:12 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.619.2)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec798a0de497d347b9ce0220f69f73afd242350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.80
+Date: Thu, 7 Apr 2005 16:17:11 +0200
+User-Agent: KMail/1.7.1
+References: <78d5a6962754dbc4b0f64fb15ffd7b79@penguinppc.org>
+	<1112802181.42540385e191c@imp1-q.free.fr>
+	<09d5e0fe0d7b9a8fff11646ce127b650@penguinppc.org>
+In-Reply-To: <09d5e0fe0d7b9a8fff11646ce127b650@penguinppc.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200504071617.11721.okuji@enbug.org>
 Subject: Re: partition layouts - "root"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,45 +43,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Apr 2005 23:43:51 -0000
+X-List-Received-Date: Thu, 07 Apr 2005 13:48:36 -0000
 
-On Apr 6, 2005, at 10:43 AM, Antoine Terrienne wrote:
+On Thursday 07 April 2005 02:02 am, Hollis Blanchard wrote:
+> It's clear to you and I, but seeing "root=foo" "root=bar" is obviously
+> not very friendly and in general should be avoided.
 
-> Selon Hollis Blanchard <hollis@penguinppc.org>:
->>
->> Okuji? Hmm, what about "device"?
->> 	title foo
->> 		set device=bar
->> 		multiboot /kernel root=baz
->>
->> I would like to avoid this:
->> 	title foo
->> 		set root=bar
->> 		multiboot /kernel root=baz
->> ... because here we are specifying two unrelated "root" variables.
->
-> The first root variable is a Grub variable but se second is a Linux 
-> kernel
-> argument. I think changing the Grub notation just beacause it can 
-> confuse with
-> the kernel argument is not that good. Linux uses "root" but we cannot 
-> garanteed
-> that a another system (*BSD, L4, Mac OS, AmigaOS, etc...) will not use 
-> "device".
+I understand your point. But I don't like "device", because it is too generic.
 
-Agreed. However, we know right now that several OSs do this, and that 
-by far covers the greatest number of GRUB users.
+The advantage of "root" is that all GRUB Legacy users understand it.
 
-> So whaterver the name we use for the Grub variables/function we cannot 
-> be sure
-> it will not be used by the system we boot.
-> I think keeping "root" is a good choice as the user is supposed to 
-> know the
-> arguments of the kernel he wants to boot and how to invoque it.
+One radical change would be to introduce the concept of "current working 
+device" or "current working directory":
 
-It's clear to you and I, but seeing "root=foo" "root=bar" is obviously 
-not very friendly and in general should be avoided.
+grub> cd (hd0)
+grub> pwd
+(hd0)
 
--Hollis
+This is consistent with Bash, but users would expect that they can do "cd 
+(hd0,0)/boot". Then the behavior of "ls" or TAB is inconsistent.
 
+Okuji
 
