@@ -1,47 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DJuRn-0005H2-Oj
-	for mharc-grub-devel@gnu.org; Fri, 08 Apr 2005 10:26:59 -0400
+	id 1DJuaJ-0001vR-VJ
+	for mharc-grub-devel@gnu.org; Fri, 08 Apr 2005 10:35:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DJuRh-0005Fa-9Z
-	for grub-devel@gnu.org; Fri, 08 Apr 2005 10:26:53 -0400
+	id 1DJuaC-0001tY-4f
+	for grub-devel@gnu.org; Fri, 08 Apr 2005 10:35:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DJuRT-00057S-SX
-	for grub-devel@gnu.org; Fri, 08 Apr 2005 10:26:48 -0400
+	id 1DJua8-0001pm-8j
+	for grub-devel@gnu.org; Fri, 08 Apr 2005 10:35:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DJuRM-00054Q-FX
-	for grub-devel@gnu.org; Fri, 08 Apr 2005 10:26:32 -0400
-Received: from [32.97.182.141] (helo=e1.ny.us.ibm.com)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1DJuq3-00054b-O4
-	for grub-devel@gnu.org; Fri, 08 Apr 2005 10:52:03 -0400
-Received: from d01relay04.pok.ibm.com (d01relay04.pok.ibm.com [9.56.227.236])
-	by e1.ny.us.ibm.com (8.12.11/8.12.11) with ESMTP id j38Ep8MA014746
-	for <grub-devel@gnu.org>; Fri, 8 Apr 2005 10:51:08 -0400
-Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
-	by d01relay04.pok.ibm.com (8.12.10/NCO/VER6.6) with ESMTP id
-	j38Ep8JL248596
-	for <grub-devel@gnu.org>; Fri, 8 Apr 2005 10:51:08 -0400
-Received: from d01av04.pok.ibm.com (loopback [127.0.0.1])
-	by d01av04.pok.ibm.com (8.12.11/8.12.11) with ESMTP id j38Ep8tx030829
-	for <grub-devel@gnu.org>; Fri, 8 Apr 2005 10:51:08 -0400
-Received: from [192.168.0.101] (sig-9-65-60-119.mts.ibm.com [9.65.60.119])
-	by d01av04.pok.ibm.com (8.12.11/8.12.11) with ESMTP id j38Ep5HO030516
-	for <grub-devel@gnu.org>; Fri, 8 Apr 2005 10:51:08 -0400
-Mime-Version: 1.0 (Apple Message framework v619.2)
-In-Reply-To: <87fyy1o3x7.fsf@student.han.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DJua4-0001oA-TU
+	for grub-devel@gnu.org; Fri, 08 Apr 2005 10:35:32 -0400
+Received: from [213.146.113.242] (helo=scice.schottelius.org)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1DJv0V-00067m-4m
+	for grub-devel@gnu.org; Fri, 08 Apr 2005 11:02:51 -0400
+Received: (qmail 29121 invoked by uid 1000); 8 Apr 2005 15:03:55 -0000
+Date: Fri, 8 Apr 2005 17:03:55 +0200
+From: Nico -telmich- Schottelius <nico-linux-grub@schottelius.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20050408150355.GI23464@schottelius.org>
 References: <20050407214610.GF5211@schottelius.org>
 	<a17d9b7003484414a0e52fc2e84f847f@penguinppc.org>
 	<20050408100102.GC23464@schottelius.org>
 	<87k6ndo9fd.fsf@student.han.nl>
 	<20050408120327.GE23464@schottelius.org>
 	<87fyy1o3x7.fsf@student.han.nl>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <5318c8b2c8a625e5d356bc1ba81538f1@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Fri, 8 Apr 2005 09:51:03 -0500
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.619.2)
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="K1SnTjlYS/YgcDEx"
+Content-Disposition: inline
+In-Reply-To: <87fyy1o3x7.fsf@student.han.nl>
+User-Agent: echo $message | gpg -e $sender  -s | netcat mailhost 25
+X-Linux-Info: http://linux.schottelius.org/
+X-Operating-System: Linux 2.6.11.6
+X-Confmrm-Reading-To: nico-vs-devk@schottelius.org
 Subject: Re: [BUG+Experiences] grub2 on ppc
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -55,38 +46,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Apr 2005 14:26:54 -0000
+X-List-Received-Date: Fri, 08 Apr 2005 14:35:41 -0000
 
-On Apr 8, 2005, at 7:20 AM, Marco Gerards wrote:
 
+--K1SnTjlYS/YgcDEx
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+Marco Gerards [Fri, Apr 08, 2005 at 02:20:52PM +0200]:
 > Nico -telmich- Schottelius <nico-linux-grub@schottelius.org> writes:
->
->>> This is only the case when using rescue mode, right?  IIRC normal 
->>> code
->>> clears the screen before showing the welcome message.
->>
->> "I don't know".
->>
->> All what I did was loaded grubof.modules from hd,3. The system was
->> in a 'normal' state before.
->>
->> What do you mean with rescue mode? No, I didn't enable anything like
->> that in grub, nor did grub use a menu (seems to be a wrong formated
->> grub.cfg).
->
+> >> This is only the case when using rescue mode, right?  IIRC normal code
+> >> clears the screen before showing the welcome message.
+> >
+> > "I don't know".
+> >
+> > All what I did was loaded grubof.modules from hd,3. The system was
+> > in a 'normal' state before.
+> >
+> > What do you mean with rescue mode? No, I didn't enable anything like
+> > that in grub, nor did grub use a menu (seems to be a wrong formated
+> > grub.cfg).
+>=20
 > Did you add normal.mod using grub-mkimage or was it automatically
 > loaded?
->
+
+well, I added *.mod, as described in the wiki.
+So I assume it is added.
+
 > You can check this easily.  After normal.mod is loaded you will have
 > both tab completion and a history buffer.
->
+
+Yes, that was possible.
+
 > How did you load GRUB?  By going to OF from yaboot and loading GRUB
 > there?
 
-He built and booted as described at 
-http://autistici.org/grub/moin.cgi/TestingOnPowerPC .
+Yes and one time I also went there with apple+alt+o+f.
+But that does not make any difference imho, does it?
 
--Hollis
+Nico
 
+--=20
+Keep it simple & stupid, use what's available.
+Please use pgp encryption: 8D0E 27A4 is my id.
+http://nico.schotteli.us | http://linux.schottelius.org
+
+--K1SnTjlYS/YgcDEx
+Content-Type: application/pgp-signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.0 (GNU/Linux)
+
+iQIVAwUBQladWLOTBMvCUbrlAQIWTg/+PyT6XHcbCibTCNnICAywdSaXcNJ4Ye0N
+PTMCY6x0NY9bvEX7A9G/dNoZfZ2LQxYJOQ3pTPOjw8F2E6BYaXiAG+Sb3OiSrl04
+q+oEe9EZ821K5ZATWpQJrnVr6Gj5cjVHuK276O302I/chqhY/1hlFbnUIcWNqkYz
+eIH+q9zjeyS7CG7+HY1ICA1A1txxQMD+EsVLd0CuAGisYiv0fUiPDBPGq0wEC/4i
+JDa3ofL0My6US5nYaYVUkVDabOSQACie+jDbOlqkYI7FkE5T6roTdvirwtP8QTQF
+LwnDkcnLqS4a56dcU/+25RCaII76TnnpK4JkzOyuvmIwtrzLxgHXQQhK1s5we8oA
+24d2r44SewzPaQmcZ2Yqk2Ym2O6e+IWDguqtaUG9sg13BW+ZUgDZVsP/N30f+4XQ
+4bbmaff9R4w4WzQribvx8Um+GGV1dJvoRqPxxbEyaVfP76lTXp7zy10lN5qY5k96
+qIbzdXeLspnb/z8HPFlBRPkivNGcun+mcprO4amRUjhnmzB96ac3NcfGYRtVU9Xo
+dUYQJNJWNXcTTXWugVn1bs/ZJ31989+luzfnPil999ggvO3pQQIq8xZsHKH28+Ix
+YhSrjCJQNEo85DgjJNoHzNf7eJdqOiIVRU2+3ah9P00fHJAkzPGbSBa3qvsmhur+
+j+e200gaaHk=
+=d8BZ
+-----END PGP SIGNATURE-----
+
+--K1SnTjlYS/YgcDEx--
 
 
