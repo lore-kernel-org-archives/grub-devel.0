@@ -1,38 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DJuaJ-0001vR-VJ
-	for mharc-grub-devel@gnu.org; Fri, 08 Apr 2005 10:35:48 -0400
+	id 1DJviL-0004DC-7L
+	for mharc-grub-devel@gnu.org; Fri, 08 Apr 2005 11:48:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DJuaC-0001tY-4f
-	for grub-devel@gnu.org; Fri, 08 Apr 2005 10:35:40 -0400
+	id 1DJviJ-0004CK-5c
+	for grub-devel@gnu.org; Fri, 08 Apr 2005 11:48:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DJua8-0001pm-8j
-	for grub-devel@gnu.org; Fri, 08 Apr 2005 10:35:37 -0400
+	id 1DJviD-0004AH-UR
+	for grub-devel@gnu.org; Fri, 08 Apr 2005 11:48:03 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DJua4-0001oA-TU
-	for grub-devel@gnu.org; Fri, 08 Apr 2005 10:35:32 -0400
-Received: from [213.146.113.242] (helo=scice.schottelius.org)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1DJv0V-00067m-4m
-	for grub-devel@gnu.org; Fri, 08 Apr 2005 11:02:51 -0400
-Received: (qmail 29121 invoked by uid 1000); 8 Apr 2005 15:03:55 -0000
-Date: Fri, 8 Apr 2005 17:03:55 +0200
-From: Nico -telmich- Schottelius <nico-linux-grub@schottelius.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DJviD-00049r-Pm
+	for grub-devel@gnu.org; Fri, 08 Apr 2005 11:48:01 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DJwAo-0003BD-L0
+	for grub-devel@gnu.org; Fri, 08 Apr 2005 12:17:34 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 2C3F1A100
+	for <grub-devel@gnu.org>; Fri,  8 Apr 2005 18:11:25 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 29980-01 for <grub-devel@gnu.org>;
+	Fri,  8 Apr 2005 18:11:23 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 1E85F9898
+	for <grub-devel@gnu.org>; Fri,  8 Apr 2005 18:11:23 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id DACD6C046
+	for <grub-devel@gnu.org>; Fri,  8 Apr 2005 18:11:22 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20050408150355.GI23464@schottelius.org>
 References: <20050407214610.GF5211@schottelius.org>
 	<a17d9b7003484414a0e52fc2e84f847f@penguinppc.org>
 	<20050408100102.GC23464@schottelius.org>
 	<87k6ndo9fd.fsf@student.han.nl>
 	<20050408120327.GE23464@schottelius.org>
 	<87fyy1o3x7.fsf@student.han.nl>
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="K1SnTjlYS/YgcDEx"
-Content-Disposition: inline
-In-Reply-To: <87fyy1o3x7.fsf@student.han.nl>
-User-Agent: echo $message | gpg -e $sender  -s | netcat mailhost 25
-X-Linux-Info: http://linux.schottelius.org/
-X-Operating-System: Linux 2.6.11.6
-X-Confmrm-Reading-To: nico-vs-devk@schottelius.org
+	<20050408150355.GI23464@schottelius.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Fri, 08 Apr 2005 18:11:24 +0200
+In-Reply-To: <20050408150355.GI23464@schottelius.org>
+	(nico-linux-grub@schottelius.org's
+	message of "Fri, 8 Apr 2005 17:03:55 +0200")
+Message-ID: <87d5t58d03.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: [BUG+Experiences] grub2 on ppc
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,74 +58,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Apr 2005 14:35:41 -0000
+X-List-Received-Date: Fri, 08 Apr 2005 15:48:07 -0000
 
+Nico -telmich- Schottelius <nico-linux-grub@schottelius.org> writes:
 
---K1SnTjlYS/YgcDEx
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+>> How did you load GRUB?  By going to OF from yaboot and loading GRUB
+>> there?
+>
+> Yes and one time I also went there with apple+alt+o+f.
+> But that does not make any difference imho, does it?
 
-Marco Gerards [Fri, Apr 08, 2005 at 02:20:52PM +0200]:
-> Nico -telmich- Schottelius <nico-linux-grub@schottelius.org> writes:
-> >> This is only the case when using rescue mode, right?  IIRC normal code
-> >> clears the screen before showing the welcome message.
-> >
-> > "I don't know".
-> >
-> > All what I did was loaded grubof.modules from hd,3. The system was
-> > in a 'normal' state before.
-> >
-> > What do you mean with rescue mode? No, I didn't enable anything like
-> > that in grub, nor did grub use a menu (seems to be a wrong formated
-> > grub.cfg).
->=20
-> Did you add normal.mod using grub-mkimage or was it automatically
-> loaded?
+It shouldn't.  But your email looked like it did.  And when I run it
+like this (apple+alt+o+f) I don't see anything weird.  But I will try
+again.
 
-well, I added *.mod, as described in the wiki.
-So I assume it is added.
+--
+Marco
 
-> You can check this easily.  After normal.mod is loaded you will have
-> both tab completion and a history buffer.
-
-Yes, that was possible.
-
-> How did you load GRUB?  By going to OF from yaboot and loading GRUB
-> there?
-
-Yes and one time I also went there with apple+alt+o+f.
-But that does not make any difference imho, does it?
-
-Nico
-
---=20
-Keep it simple & stupid, use what's available.
-Please use pgp encryption: 8D0E 27A4 is my id.
-http://nico.schotteli.us | http://linux.schottelius.org
-
---K1SnTjlYS/YgcDEx
-Content-Type: application/pgp-signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.0 (GNU/Linux)
-
-iQIVAwUBQladWLOTBMvCUbrlAQIWTg/+PyT6XHcbCibTCNnICAywdSaXcNJ4Ye0N
-PTMCY6x0NY9bvEX7A9G/dNoZfZ2LQxYJOQ3pTPOjw8F2E6BYaXiAG+Sb3OiSrl04
-q+oEe9EZ821K5ZATWpQJrnVr6Gj5cjVHuK276O302I/chqhY/1hlFbnUIcWNqkYz
-eIH+q9zjeyS7CG7+HY1ICA1A1txxQMD+EsVLd0CuAGisYiv0fUiPDBPGq0wEC/4i
-JDa3ofL0My6US5nYaYVUkVDabOSQACie+jDbOlqkYI7FkE5T6roTdvirwtP8QTQF
-LwnDkcnLqS4a56dcU/+25RCaII76TnnpK4JkzOyuvmIwtrzLxgHXQQhK1s5we8oA
-24d2r44SewzPaQmcZ2Yqk2Ym2O6e+IWDguqtaUG9sg13BW+ZUgDZVsP/N30f+4XQ
-4bbmaff9R4w4WzQribvx8Um+GGV1dJvoRqPxxbEyaVfP76lTXp7zy10lN5qY5k96
-qIbzdXeLspnb/z8HPFlBRPkivNGcun+mcprO4amRUjhnmzB96ac3NcfGYRtVU9Xo
-dUYQJNJWNXcTTXWugVn1bs/ZJ31989+luzfnPil999ggvO3pQQIq8xZsHKH28+Ix
-YhSrjCJQNEo85DgjJNoHzNf7eJdqOiIVRU2+3ah9P00fHJAkzPGbSBa3qvsmhur+
-j+e200gaaHk=
-=d8BZ
------END PGP SIGNATURE-----
-
---K1SnTjlYS/YgcDEx--
 
 
