@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DLv7a-00058h-7A
-	for mharc-grub-devel@gnu.org; Wed, 13 Apr 2005 23:34:26 -0400
+	id 1DLvVI-0006O3-TX
+	for mharc-grub-devel@gnu.org; Wed, 13 Apr 2005 23:58:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DLv7T-00055D-Hq
-	for grub-devel@gnu.org; Wed, 13 Apr 2005 23:34:20 -0400
+	id 1DLvV8-0006LK-Vb
+	for grub-devel@gnu.org; Wed, 13 Apr 2005 23:58:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DLv7O-000521-5I
-	for grub-devel@gnu.org; Wed, 13 Apr 2005 23:34:16 -0400
+	id 1DLvUx-0006Gu-2i
+	for grub-devel@gnu.org; Wed, 13 Apr 2005 23:58:36 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DLv7M-0004wT-DZ
-	for grub-devel@gnu.org; Wed, 13 Apr 2005 23:34:12 -0400
-Received: from [209.86.89.67] (helo=smtpauth07.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DLv5R-0007ur-VD
-	for grub-devel@gnu.org; Wed, 13 Apr 2005 23:32:14 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DLvUv-0006E1-JP
+	for grub-devel@gnu.org; Wed, 13 Apr 2005 23:58:33 -0400
+Received: from [209.86.89.69] (helo=smtpauth09.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DLvJY-00009u-Tk
+	for grub-devel@gnu.org; Wed, 13 Apr 2005 23:46:49 -0400
 Received: from [63.246.184.80] (helo=[192.168.0.101])
-	by smtpauth07.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1DLv4v-0007nJ-V2
-	for grub-devel@gnu.org; Wed, 13 Apr 2005 23:31:42 -0400
+	by smtpauth09.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1DLvJ2-0005Do-MH
+	for grub-devel@gnu.org; Wed, 13 Apr 2005 23:46:16 -0400
 Mime-Version: 1.0 (Apple Message framework v619.2)
-In-Reply-To: <200502251812.04315.okuji@enbug.org>
-References: <421A4CEA.5030603@yahoo.fr> <421F118C.5000504@yahoo.fr>
-	<5118c6fb99a015e564cf60860935ce8d@penguinppc.org>
-	<200502251812.04315.okuji@enbug.org>
+In-Reply-To: <87d5t5pyb1.fsf@student.han.nl>
+References: <78d5a6962754dbc4b0f64fb15ffd7b79@penguinppc.org>
+	<200504071617.11721.okuji@enbug.org>
+	<87oecqfyac.fsf@student.han.nl>
+	<200504071846.37030.okuji@enbug.org>
+	<87d5t5pyb1.fsf@student.han.nl>
 Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <a6f3036e78c2b3459321f524ec84b59a@penguinppc.org>
+Message-Id: <e76c902244df471d5bbd07bd1a8dd6f2@penguinppc.org>
 Content-Transfer-Encoding: 7bit
 From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Wed, 13 Apr 2005 22:31:40 -0500
+Date: Wed, 13 Apr 2005 22:46:15 -0500
 To: The development of GRUB 2 <grub-devel@gnu.org>
 X-Mailer: Apple Mail (2.619.2)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec7917edfa7b54bccdc048cdc70c2aeeb7bf350badd9bab72f9c350badd9bab72f9c
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79c0704cd780abf8f4e171e7717c8453e2350badd9bab72f9c350badd9bab72f9c
 X-Originating-IP: 63.246.184.80
-Subject: Re: [PATCHv2] dprintf implementation
+Subject: Re: partition layouts - "root"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,74 +46,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Apr 2005 03:34:21 -0000
+X-List-Received-Date: Thu, 14 Apr 2005 03:58:51 -0000
 
-On Feb 25, 2005, at 11:12 AM, Yoshinori K. Okuji wrote:
+On Apr 8, 2005, at 1:39 AM, Marco Gerards wrote:
+
+> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
 >
-> grub_strword ("filesystem", "file") returns 0 in your implementation.
+>>> This should not be the case.  Not if both tab, ls, linux, etc work
+>>> from pwd.  In that case you can cd somewhere and everything you use 
+>>> is
+>>> in the current dir.  And there are relative (../foo) and absolute
+>>> (/foo) paths.
+>>
+>> The question is how to "ls" devices. For TAB, you could prefix '(' for
+>> completion. For "ls", "ls (" looks very strange for me.
 >
-> If I write this function, I use grub_strstr and check if the previous
-> character and the next character are boundaries.
+> We could make a switch for this (`ls --devices', or `ls -d') or a new
+> command called `lsdev'.  If we do this everything will work like
+> expected, I think.
 
-This is a very good idea. The standalone testcase below works for me:
+I think I like this idea a lot. It would also be nice if the various 
+file-based commands (like cat and cmp) also looked at the current 
+working directory as well.
 
-int
-grub_isspace (int c)
-{
-     return (c == '\n' || c == '\r' || c == ' ' || c == '\t');
-}
-
-int
-grub_iswordseparator (int c)
-{
-     return (grub_isspace (c) || c == ',' || c == ';' || c == '|' || c 
-== '&');
-}
-
-int
-grub_strword(const char *haystack, const char *needle)
-{
-     char *match;
-     char *end;
-
-     match = strstr (haystack, needle);
-
-     if (match == NULL)
-         return 0;
-     if ((match > haystack) && (!grub_iswordseparator (match[-1])))
-         return 0;
-
-     end = match + strlen(needle)+1;
-     if (*end && !grub_iswordseparator (*end))
-         return 0;
-
-     return 1;
-}
-
-int main(void)
-{
-     int i;
-     char *list[][2] = {
-         { "foo", "bar" },
-         { "file", "file" },
-         { "filesystem", "file" },
-         { NULL, NULL},
-     };
-
-     for (i=0; list[i][0] != NULL; i++) {
-         if (grub_strword (list[i][0], list[i][1]))
-             printf ("%s/%s matched\n", list[i][0], list[i][1]);
-         else
-             printf ("%s/%s didn't match\n", list[i][0], list[i][1]);
-     }
-     return 0;
-}
-
-I would like to make sure Vincent's patch gets in soon, so that as I 
-debug I can leave conditional debug printfs in the code where they're 
-needed. I believe grub_strword was the only subject of conversation in 
-his patch; are there any other comments? If so please speak up soon... 
-:)
+lsdev (or lsdisk?) also makes a lot of sense to me.
 
 -Hollis
 
