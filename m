@@ -1,44 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DM7y4-0004bp-L1
-	for mharc-grub-devel@gnu.org; Thu, 14 Apr 2005 13:17:29 -0400
+	id 1DMA5n-0001yj-HR
+	for mharc-grub-devel@gnu.org; Thu, 14 Apr 2005 15:33:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DM7y3-0004bC-8C
-	for grub-devel@gnu.org; Thu, 14 Apr 2005 13:17:27 -0400
+	id 1DMA5k-0001y5-2K
+	for grub-devel@gnu.org; Thu, 14 Apr 2005 15:33:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DM7xx-0004YY-4E
-	for grub-devel@gnu.org; Thu, 14 Apr 2005 13:17:22 -0400
+	id 1DMA5g-0001wW-W7
+	for grub-devel@gnu.org; Thu, 14 Apr 2005 15:33:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DM7xu-0004Xd-MY
-	for grub-devel@gnu.org; Thu, 14 Apr 2005 13:17:20 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DM7vF-0006SV-Ff
-	for grub-devel@gnu.org; Thu, 14 Apr 2005 13:14:33 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id E0546861E
-	for <grub-devel@gnu.org>; Thu, 14 Apr 2005 19:13:33 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 20474-06 for <grub-devel@gnu.org>;
-	Thu, 14 Apr 2005 19:13:31 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 84D4385CE
-	for <grub-devel@gnu.org>; Thu, 14 Apr 2005 19:13:31 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 4955DC045
-	for <grub-devel@gnu.org>; Thu, 14 Apr 2005 19:13:31 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050414023823.GA24293@miracle>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 14 Apr 2005 19:13:32 +0200
-In-Reply-To: <20050414023823.GA24293@miracle> (Hollis Blanchard's message of
-	"Wed, 13 Apr 2005 21:38:23 -0500")
-Message-ID: <877jj5ffib.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: [patch] set prefix on PPC
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DMA5g-0001vh-KQ
+	for grub-devel@gnu.org; Thu, 14 Apr 2005 15:33:28 -0400
+Received: from [64.233.184.195] (helo=wproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DMA65-0000BU-TE
+	for grub-devel@gnu.org; Thu, 14 Apr 2005 15:33:54 -0400
+Received: by wproxy.gmail.com with SMTP id 36so602845wra
+	for <grub-devel@gnu.org>; Thu, 14 Apr 2005 12:33:12 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:reply-to:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=H9i6boikqt6uCjWT3ZZf/7mcsXymhXtP8PCqZ3GL9w8X00V3r6djS3rQsSEudkYWVxk8R8YuPYnYOIvOb61ikFEgwFNbgzQHmyxNNYqHqKjFMg3JdlJZcdQBYa0y4DVE+DGq3p7Qv0G46vNMHokANvAACbEPOHl5PmX1XeJ6f84=
+Received: by 10.54.94.4 with SMTP id r4mr167899wrb;
+	Thu, 14 Apr 2005 12:33:12 -0700 (PDT)
+Received: by 10.54.8.13 with HTTP; Thu, 14 Apr 2005 12:33:11 -0700 (PDT)
+Message-ID: <9c2aabaf05041412337e37fb63@mail.gmail.com>
+Date: Thu, 14 Apr 2005 15:33:11 -0400
+From: Michael Hirsch <mdhirsch@gmail.com>
+To: grub-devel@gnu.org
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Subject: installing grub to another disk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,43 +42,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Apr 2005 17:17:27 -0000
+X-List-Received-Date: Thu, 14 Apr 2005 19:33:34 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+I'm confused as to how to install grub on a disk residing in one place
+in the drive order so that it can boot later from another place in the
+drive order.  Hmm--that sounds confusing.  Let me explain.
 
-> Marco, I believe I addressed all your comments in my mail on 23 Feb
-> 2005. I have implemented your suggestions, with the exception of
-> checking the device node property lengths, as this requires modifying
-> many callers elsewhere in the code.
+Here's my situation.  I'm writing a disk duplicator.  Suppose the disk
+to duplicate is /dev/hda to linux or (hd0) to grub, and I want to
+duplicate it to a new drive located at /dev/hdc (hd2).  After the
+duplication process I expect to be able to take the new drive out,
+stick it in another system as /dev/hda (hd0) and boot it up.
 
-Ok.  I will test the patch on both of my machines to see if it works
-for me.
+I can do all the partitioning and copying, but I'm not sure how to
+install grub on the new drive.  It is something like "grub-install
+/dev/hdc" but I'm worried that when it actually tries to boot it will
+look for stage2 in /dev/hdc but it is now in /dev/hda.
 
-> I will commit this in a couple days if I don't hear any complaints.
+When I did something similar with lilo I could pass lilo some
+parameters to tell it that the drive now at hdc will be at hda when
+boot time comes along.  Does grub offer something similar?  Or do I
+even need to worry about this?  I can't quite figure out from the docs
+whether this will be a real issue or not.
 
-Ok.
+I hope I've made myself clear--it is a somewhat confusing situation.=20
+Please ask me for any clarifications.
 
-> Index: loader/powerpc/ieee1275/linux.c
-> ===================================================================
-> RCS file: /cvsroot/grub/grub2/loader/powerpc/ieee1275/linux.c,v
-> retrieving revision 1.6
-> diff -u -p -r1.6 linux.c
-> --- loader/powerpc/ieee1275/linux.c	14 Feb 2005 18:41:33 -0000	1.6
-> +++ loader/powerpc/ieee1275/linux.c	14 Apr 2005 02:57:01 -0000
-> @@ -55,7 +55,7 @@ grub_linux_boot (void)
->    /* Set the command line arguments.  */
->    grub_ieee1275_set_property (chosen, "bootargs", linux_args,
->  			      grub_strlen (linux_args) + 1, &actual);
-> -  
-> +
->    /* Boot the kernel.  */
->    linuxmain = (kernel_entry_t) linux_addr;
->    linuxmain ((void *) initrd_addr, initrd_size, grub_ieee1275_entry_fn, 0, 0);
+Thanks,
 
-Can you fix this? :)
-
---
-Marco
-
+Michael
 
 
