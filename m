@@ -1,49 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DNF0r-0003YO-T0
-	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2005 15:00:58 -0400
+	id 1DNF1s-00040C-LJ
+	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2005 15:02:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DNEzm-0003Fs-W5
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:59:51 -0400
+	id 1DNF1r-0003yx-1v
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:01:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DNEzR-00034R-4E
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:59:37 -0400
+	id 1DNEzd-0003Bc-Qe
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:59:44 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DNEzP-00032g-Mm
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:59:27 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DNEya-00014r-Vp
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:58:37 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 813BF9EFB
-	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 20:57:13 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 23788-06 for <grub-devel@gnu.org>;
-	Sun, 17 Apr 2005 20:57:10 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 477E99E97
-	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 20:57:08 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 04970C045
-	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 20:57:08 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DNEzb-00032g-F0
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:59:39 -0400
+Received: from [209.86.89.69] (helo=smtpauth09.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DNEkL-0000b2-VY
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:43:54 -0400
+Received: from [63.246.184.80] (helo=[192.168.0.101])
+	by smtpauth09.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1DNEj0-0000zG-QW
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:42:30 -0400
+Mime-Version: 1.0 (Apple Message framework v619.2)
+In-Reply-To: <87br8fkcu4.fsf@student.han.nl>
+References: <20050414023823.GA24293@miracle> <87br8fkcu4.fsf@student.han.nl>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <1749395574fb7306baf244c6d5d146bb@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Sun, 17 Apr 2005 13:42:29 -0500
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050213165452.GA4503@miracle> <874qg5pwju.fsf@student.han.nl>
-	<612fe64ec525dea867c45362eb985354@penguinppc.org>
-	<87br8hffvf.fsf@student.han.nl>
-	<0c5e52fe3d2654cb915852cd96d0d7ca@penguinppc.org>
-	<8764yl8fi6.fsf@student.han.nl>
-	<9462cb437966802c2fb51c95b8c0a907@penguinppc.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 17 Apr 2005 20:57:08 +0200
-In-Reply-To: <9462cb437966802c2fb51c95b8c0a907@penguinppc.org> (Hollis
-	Blanchard's message of "Sun, 17 Apr 2005 13:23:48 -0500")
-Message-ID: <871x998c57.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: partition numbering
+X-Mailer: Apple Mail (2.619.2)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79c56be4d03741b39564b3b22c7da76a54350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.80
+Subject: Re: [patch] set prefix on PPC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,48 +42,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Apr 2005 19:00:54 -0000
+X-List-Received-Date: Sun, 17 Apr 2005 19:01:59 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
-
-> On Apr 17, 2005, at 12:44 PM, Marco Gerards wrote:
+On Apr 15, 2005, at 3:24 PM, Marco Gerards wrote:
+> When booting on the pegasosII I see the following problem:
 >
->> Hollis Blanchard <hollis@penguinppc.org> writes:
->>>
->>> If GRUB counts partition numbers different than Open Firmware, I
->>> consider this a bug that must be fixed. 0-based partition numbers are
->>> quite confusing enough.
->>
->> And I do not consider that a bug.  We can not confirm to the way every
->> OS/firmware implementation numbers its partitions.  This is *not*
->> about 0-basic partition numbers, but about how the same things can be
->> handled differently.  We can adapt to the most popular
->> implementations.  But I am sure things will fail someday.
+> grub> set
+> prefix=(/pci@80000000/ide@C,1/disk@0,0,3)
 >
-> I agree we cannot match OS device names and numbering, though it would
-> make users' lives much happier if we did. Actually, to brainstorm for
-> a minute, what if we could install GRUB with a different device naming
-> scheme per OS? Booting different OSs would then be a problem, but what
-> about making each scheme easily distinguishable? For example, use
-> "(linux:hda3)" or "(bsd:disk1s2)"?
+> That is when I am booting using `boot hd:4 grub)'.
+>
+> The prefix contains an OF device name which will not work in GRUB,
+> mainly because of the comma's.
 
-That is not possible.  You can not say hda is the same as hd0.  In
-GRUB on the PC hd0 means the first harddisk as the BIOS sees it AFAIK.
-On linux hda means the primary master disk on an IDE controller.
+What, a disk name with a comma in it?! Gee, I wish somebody had 
+realized this would be a problem.</sarcasm>
 
-I think it is too much work to do this and not worth the effort.  And
-it will cause more problems than convenience.  Of course you can write
-a module that makes it possible what you propose...
+> Would it be possible to lookup the OF
+> path in /aliases and set the prefix to the alias?  That will be
+> something that will work and is more user friendly I think.
 
-> Anyways, GRUB, as a bootloader that uses firmware services, surely
-> must match firmware names and numbering. For example, on x86 you
-> identify disks as "hd0" and "hd1" because this is how the firmware
-> enumerates them.
+I agree, using the alias is much more user-friendly, and that's the 
+only reason I'm comfortable doing it. I will send the revised patch in 
+a moment.
 
-Not for partitions, as I see it.
+Interestingly, as Nico mentioned before, there are often multiple 
+aliases to the same device. In my case, when I boot from "hd", prefix 
+is set to "ultra0", because that comes first in the /aliases property 
+list. Everything works, but it could be a source of user confusion.
 
---
-Marco
+> Another thing we could do, but which is a bit more ugly, is creating
+> an alias.  I am not sure if it is possible to create an OF alias from
+> GRUB, but I assume it will be.
+
+It is quite rude to unexpectedly clobber a user's devalias. With that 
+in mind, what is the exact algorithm you're proposing?
+
+> Shouldn't the prefix end with a `/' like you mentioned in one of your
+> other emails.  So in this case:
+>
+> prefix=(/pci@80000000/ide@C,1/disk@0,0,3)/
+
+The slash was removed when the path was truncated to the directory.
+
+-Hollis
 
 
 
