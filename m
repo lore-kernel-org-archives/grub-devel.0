@@ -1,35 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DNF1s-00040C-LJ
-	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2005 15:02:00 -0400
+	id 1DNFbZ-0005dP-2y
+	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2005 15:38:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DNF1r-0003yx-1v
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:01:59 -0400
+	id 1DNFVp-0004us-JH
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:33:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DNEzd-0003Bc-Qe
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:59:44 -0400
+	id 1DNFVa-0004ls-MN
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:32:46 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DNEzb-00032g-F0
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:59:39 -0400
-Received: from [209.86.89.69] (helo=smtpauth09.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DNEkL-0000b2-VY
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:43:54 -0400
-Received: from [63.246.184.80] (helo=[192.168.0.101])
-	by smtpauth09.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1DNEj0-0000zG-QW
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 14:42:30 -0400
-Mime-Version: 1.0 (Apple Message framework v619.2)
-In-Reply-To: <87br8fkcu4.fsf@student.han.nl>
-References: <20050414023823.GA24293@miracle> <87br8fkcu4.fsf@student.han.nl>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <1749395574fb7306baf244c6d5d146bb@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DNFVY-0004i6-Pu
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:32:40 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DNFOn-0002md-T5
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:25:42 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id B0D57FF9F3F7
+	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:24:16 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
+	17 Apr 05 19:24:16 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: grub-devel@gnu.org
+Date: Sun, 17 Apr 2005 21:24:15 +0200
+User-Agent: KMail/1.7.1
+References: <20050213165452.GA4503@miracle> <8764yl8fi6.fsf@student.han.nl>
+	<9462cb437966802c2fb51c95b8c0a907@penguinppc.org>
+In-Reply-To: <9462cb437966802c2fb51c95b8c0a907@penguinppc.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Sun, 17 Apr 2005 13:42:29 -0500
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.619.2)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79c56be4d03741b39564b3b22c7da76a54350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.80
-Subject: Re: [patch] set prefix on PPC
+Content-Disposition: inline
+Message-Id: <200504172124.16089.okuji@enbug.org>
+Subject: Re: partition numbering
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,50 +45,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Apr 2005 19:01:59 -0000
+X-List-Received-Date: Sun, 17 Apr 2005 19:38:51 -0000
 
-On Apr 15, 2005, at 3:24 PM, Marco Gerards wrote:
-> When booting on the pegasosII I see the following problem:
->
-> grub> set
-> prefix=(/pci@80000000/ide@C,1/disk@0,0,3)
->
-> That is when I am booting using `boot hd:4 grub)'.
->
-> The prefix contains an OF device name which will not work in GRUB,
-> mainly because of the comma's.
+On Sunday 17 April 2005 08:23 pm, Hollis Blanchard wrote:
+> Anyways, GRUB, as a bootloader that uses firmware services, surely must
+> match firmware names and numbering. For example, on x86 you identify
+> disks as "hd0" and "hd1" because this is how the firmware enumerates
+> them.
 
-What, a disk name with a comma in it?! Gee, I wish somebody had 
-realized this would be a problem.</sarcasm>
+Not true. It counts "128" and "129". The user interface wraps firmware for 
+convenince. The view from GRUB is not always identical to what firmware 
+gives.
 
-> Would it be possible to lookup the OF
-> path in /aliases and set the prefix to the alias?  That will be
-> something that will work and is more user friendly I think.
+What we must respect is what kind of view is convenient for the user, but not 
+how a given firmwqare counts things.
 
-I agree, using the alias is much more user-friendly, and that's the 
-only reason I'm comfortable doing it. I will send the revised patch in 
-a moment.
-
-Interestingly, as Nico mentioned before, there are often multiple 
-aliases to the same device. In my case, when I boot from "hd", prefix 
-is set to "ultra0", because that comes first in the /aliases property 
-list. Everything works, but it could be a source of user confusion.
-
-> Another thing we could do, but which is a bit more ugly, is creating
-> an alias.  I am not sure if it is possible to create an OF alias from
-> GRUB, but I assume it will be.
-
-It is quite rude to unexpectedly clobber a user's devalias. With that 
-in mind, what is the exact algorithm you're proposing?
-
-> Shouldn't the prefix end with a `/' like you mentioned in one of your
-> other emails.  So in this case:
->
-> prefix=(/pci@80000000/ide@C,1/disk@0,0,3)/
-
-The slash was removed when the path was truncated to the directory.
-
--Hollis
-
+Okuji
 
 
