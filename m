@@ -1,39 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DNFfI-0007EI-7P
-	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2005 15:42:44 -0400
+	id 1DNFhD-00007y-LR
+	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2005 15:44:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DNFfB-0007BF-8y
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:42:38 -0400
+	id 1DNFVt-0004va-9o
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:33:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DNFf7-00079J-EW
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:42:34 -0400
+	id 1DNFVb-0004mv-8s
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:32:45 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DNFf7-00078Y-8v
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:42:33 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DNFVa-0004i6-03
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:32:42 -0400
 Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DNFeo-0003zI-SY
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:42:15 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DNFOa-0002ln-4H
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:25:28 -0400
 Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 5FF3D9C04
-	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:38:18 +0200 (CEST)
+	by mail-cn.han.nl (Postfix) with ESMTP id 716189C3D
+	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:23:54 +0200 (CEST)
 Received: from mail-cn.han.nl ([145.74.66.11])
 	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 01683-08 for <grub-devel@gnu.org>;
-	Sun, 17 Apr 2005 21:38:16 +0200 (CEST)
+	port 10024) with ESMTP id 30248-07 for <grub-devel@gnu.org>;
+	Sun, 17 Apr 2005 21:23:52 +0200 (CEST)
 Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id D88739BFA
-	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:38:16 +0200 (CEST)
+	by mail-cn.han.nl (Postfix) with ESMTP id 44906A589
+	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:23:39 +0200 (CEST)
 Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id A39E7C04A
-	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:38:16 +0200 (CEST)
+	by mail1.han.nl (Postfix) with ESMTP id DFCE0C046
+	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:23:38 +0200 (CEST)
 Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050417183350.GA30191@miracle>
+References: <20050414023823.GA24293@miracle> <87br8fkcu4.fsf@student.han.nl>
+	<1749395574fb7306baf244c6d5d146bb@penguinppc.org>
 From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 17 Apr 2005 21:38:16 +0200
-In-Reply-To: <20050417183350.GA30191@miracle> (Hollis Blanchard's message of
-	"Sun, 17 Apr 2005 13:33:50 -0500")
-Message-ID: <87r7h96vo7.fsf@student.han.nl>
+Date: Sun, 17 Apr 2005 21:23:39 +0200
+In-Reply-To: <1749395574fb7306baf244c6d5d146bb@penguinppc.org> (Hollis
+	Blanchard's message of "Sun, 17 Apr 2005 13:42:29 -0500")
+Message-ID: <87wtr16wck.fsf@student.han.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
@@ -51,26 +52,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Apr 2005 19:42:42 -0000
+X-List-Received-Date: Sun, 17 Apr 2005 19:44:39 -0000
 
 Hollis Blanchard <hollis@penguinppc.org> writes:
 
-> Updated patch which uses devaliases.
+> Interestingly, as Nico mentioned before, there are often multiple
+> aliases to the same device. In my case, when I boot from "hd", prefix
+> is set to "ultra0", because that comes first in the /aliases property
+> list. Everything works, but it could be a source of user confusion.
 
-On my pegasos the devalias is looked up perfectly for both ethernet
-and the harddisk. :)
+Right.  This sucks, I agree.
 
-> +  if (partition)
-> +    {
-> +      unsigned int partno = grub_strtoul (partition, 0, 0);
-> +      partno--; /* GRUB partition numbering is 0-based.  */
+>> Another thing we could do, but which is a bit more ugly, is creating
+>> an alias.  I am not sure if it is possible to create an OF alias from
+>> GRUB, but I assume it will be.
+>
+> It is quite rude to unexpectedly clobber a user's devalias. With that
+> in mind, what is the exact algorithm you're proposing?
 
-On my pegasos the partition numbering is 0-based as well.  So when I
-run `boot hd:4 grub2', I get `prefix=(hd,3)'.  This should be
-`prefix=(hd,4)'.  So my pegasos has proven me right already about what
-I said about firmware. :-/
+Is this a problem if you do not store it?
 
-Thanks,
+--
 Marco
 
 
