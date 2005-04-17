@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DNFbZ-0005dP-2y
-	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2005 15:38:53 -0400
+	id 1DNFfI-0007EI-7P
+	for mharc-grub-devel@gnu.org; Sun, 17 Apr 2005 15:42:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DNFVp-0004us-JH
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:33:00 -0400
+	id 1DNFfB-0007BF-8y
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:42:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DNFVa-0004ls-MN
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:32:46 -0400
+	id 1DNFf7-00079J-EW
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:42:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DNFVY-0004i6-Pu
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:32:40 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DNFOn-0002md-T5
-	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:25:42 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id B0D57FF9F3F7
-	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:24:16 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=localhost) by ASSP-nospam ;
-	17 Apr 05 19:24:16 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: grub-devel@gnu.org
-Date: Sun, 17 Apr 2005 21:24:15 +0200
-User-Agent: KMail/1.7.1
-References: <20050213165452.GA4503@miracle> <8764yl8fi6.fsf@student.han.nl>
-	<9462cb437966802c2fb51c95b8c0a907@penguinppc.org>
-In-Reply-To: <9462cb437966802c2fb51c95b8c0a907@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DNFf7-00078Y-8v
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:42:33 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DNFeo-0003zI-SY
+	for grub-devel@gnu.org; Sun, 17 Apr 2005 15:42:15 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 5FF3D9C04
+	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:38:18 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 01683-08 for <grub-devel@gnu.org>;
+	Sun, 17 Apr 2005 21:38:16 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id D88739BFA
+	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:38:16 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id A39E7C04A
+	for <grub-devel@gnu.org>; Sun, 17 Apr 2005 21:38:16 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20050417183350.GA30191@miracle>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 17 Apr 2005 21:38:16 +0200
+In-Reply-To: <20050417183350.GA30191@miracle> (Hollis Blanchard's message of
+	"Sun, 17 Apr 2005 13:33:50 -0500")
+Message-ID: <87r7h96vo7.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200504172124.16089.okuji@enbug.org>
-Subject: Re: partition numbering
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: [patch] set prefix on PPC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,21 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Apr 2005 19:38:51 -0000
+X-List-Received-Date: Sun, 17 Apr 2005 19:42:42 -0000
 
-On Sunday 17 April 2005 08:23 pm, Hollis Blanchard wrote:
-> Anyways, GRUB, as a bootloader that uses firmware services, surely must
-> match firmware names and numbering. For example, on x86 you identify
-> disks as "hd0" and "hd1" because this is how the firmware enumerates
-> them.
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-Not true. It counts "128" and "129". The user interface wraps firmware for 
-convenince. The view from GRUB is not always identical to what firmware 
-gives.
+> Updated patch which uses devaliases.
 
-What we must respect is what kind of view is convenient for the user, but not 
-how a given firmwqare counts things.
+On my pegasos the devalias is looked up perfectly for both ethernet
+and the harddisk. :)
 
-Okuji
+> +  if (partition)
+> +    {
+> +      unsigned int partno = grub_strtoul (partition, 0, 0);
+> +      partno--; /* GRUB partition numbering is 0-based.  */
+
+On my pegasos the partition numbering is 0-based as well.  So when I
+run `boot hd:4 grub2', I get `prefix=(hd,3)'.  This should be
+`prefix=(hd,4)'.  So my pegasos has proven me right already about what
+I said about firmware. :-/
+
+Thanks,
+Marco
+
 
 
