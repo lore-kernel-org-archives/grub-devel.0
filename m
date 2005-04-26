@@ -1,44 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DPktp-0001m6-S6
-	for mharc-grub-devel@gnu.org; Sun, 24 Apr 2005 13:28:06 -0400
+	id 1DQY5O-0000iT-Ds
+	for mharc-grub-devel@gnu.org; Tue, 26 Apr 2005 17:59:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DPktn-0001lH-OZ
-	for grub-devel@gnu.org; Sun, 24 Apr 2005 13:28:04 -0400
+	id 1DQY5L-0000hN-MC
+	for grub-devel@gnu.org; Tue, 26 Apr 2005 17:59:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DPktl-0001ka-UR
-	for grub-devel@gnu.org; Sun, 24 Apr 2005 13:28:03 -0400
+	id 1DQY5H-0000dt-6s
+	for grub-devel@gnu.org; Tue, 26 Apr 2005 17:59:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DPktl-0000f4-Pt
-	for grub-devel@gnu.org; Sun, 24 Apr 2005 13:28:01 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DPks3-0002E7-Ix
-	for grub-devel@gnu.org; Sun, 24 Apr 2005 13:26:15 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 91DA3A2FB
-	for <grub-devel@gnu.org>; Sun, 24 Apr 2005 19:23:04 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 32032-09 for <grub-devel@gnu.org>;
-	Sun, 24 Apr 2005 19:23:02 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id AC8D9A2F4
-	for <grub-devel@gnu.org>; Sun, 24 Apr 2005 19:23:02 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 7FB41C047
-	for <grub-devel@gnu.org>; Sun, 24 Apr 2005 19:23:02 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050422035122.GA12337@miracle>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 24 Apr 2005 19:23:03 +0200
-In-Reply-To: <20050422035122.GA12337@miracle> (Hollis Blanchard's message of
-	"Thu, 21 Apr 2005 22:51:22 -0500")
-Message-ID: <87pswkrsw8.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: [patch] PPC cleanups
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DQY5G-0007uU-Vi
+	for grub-devel@gnu.org; Tue, 26 Apr 2005 17:59:11 -0400
+Received: from [217.72.192.225] (helo=smtp07.web.de)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1DQXtk-0002V0-SS
+	for grub-devel@gnu.org; Tue, 26 Apr 2005 17:47:17 -0400
+Received: from [84.58.18.187] (helo=bauerbob.hirsch.lan)
+	by smtp07.web.de with esmtp (TLSv1:RC4-MD5:128) (WEB.DE 4.105 #275)
+	id 1DQXqC-00031U-00
+	for grub-devel@gnu.org; Tue, 26 Apr 2005 23:43:37 +0200
+From: Thorsten Hirsch <t.hirsch@web.de>
+To: grub-devel@gnu.org
+Content-Type: text/plain
+Date: Tue, 26 Apr 2005 23:40:26 +0200
+Message-Id: <1114551626.14788.14.camel@bauerbob.hirsch.lan>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.0.4 
+Content-Transfer-Encoding: 7bit
+Sender: t.hirsch@web.de
+X-Sender: t.hirsch@web.de
+Subject: invalid storage class for some functions in grub_ls_list_files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,36 +41,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Apr 2005 17:28:04 -0000
+X-List-Received-Date: Tue, 26 Apr 2005 21:59:16 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+Hi,
 
-Hi Hollis,
+I couldn't find much in the archive about that one, so here's a
+compilation error of grub2 (gcc (GCC) 4.0.0 (Gentoo Linux 4.0.0)):
 
-Here is my final report.  I have tested your patch on the PegasosII.
-I assume you properly tested it on the G3.  You can check in your
-patch if you make the changes I proposed in this and my previous
-email.  Please update the copyright years of the files you changes, if
-they are not set correctly.
+gcc -Icommands -I./commands -I. -Iinclude -I./include -Wall -W
+-DGRUB_DATADIR=\"/opt/grub2/share/grub/i386-pc\" -g -O2 -DGRUB_UTIL=1
+-c -o grub_emu-commands_ls.o commands/ls.c
+commands/ls.c: In function 'grub_ls_list_files':
+commands/ls.c:107: error: invalid storage class for function
+'print_files'
+commands/ls.c:115: error: invalid storage class for function
+'print_files_long'
+commands/ls.c: In function 'grub_cmd_ls':
+commands/ls.c:223: error: invalid storage class for function
+'grub_ls_print_files'
+make: *** [grub_emu-commands_ls.o] Error 1
 
-> +  grub_ieee1275_finddevice ("/openprom", &openprom);
-> +  smartfw = grub_ieee1275_get_property (openprom, "SmartFirmware-version",
-> +			       0, 0, 0);
 
-Please align the make sure `0, 0, 0' are properly aligned with
-`openprom, "SmartF...'.
-
-> +  if (smartfw)
-> +    grub_ieee1275_set_flag (GRUB_IEEE1275_0_BASED_PARTITIONS);
-
-This did not work on the PegasosII.  I fixed this by changing this
-test to:
-
-if (smartfw == 0)
-  grub_ieee1275_set_flag (GRUB_IEEE1275_0_BASED_PARTITIONS);
-
-Thanks,
-Marco
+Regards,
+Thorsten
 
 
 
