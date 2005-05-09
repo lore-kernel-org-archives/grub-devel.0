@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DUypQ-0000nK-5E
-	for mharc-grub-devel@gnu.org; Sun, 08 May 2005 23:21:08 -0400
+	id 1DV0VR-000882-3J
+	for mharc-grub-devel@gnu.org; Mon, 09 May 2005 01:08:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DUypO-0000mg-O1
-	for grub-devel@gnu.org; Sun, 08 May 2005 23:21:06 -0400
+	id 1DV0VL-00083x-Vl
+	for grub-devel@gnu.org; Mon, 09 May 2005 01:08:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DUypO-0000mU-BY
-	for grub-devel@gnu.org; Sun, 08 May 2005 23:21:06 -0400
+	id 1DV0VK-00082W-6n
+	for grub-devel@gnu.org; Mon, 09 May 2005 01:08:30 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DUye4-00077F-Vk
-	for grub-devel@gnu.org; Sun, 08 May 2005 23:09:25 -0400
-Received: from [207.217.121.247] (helo=pop-a065c32.pas.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DUyHL-0001TH-ME
-	for grub-devel@gnu.org; Sun, 08 May 2005 22:45:56 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DV0VK-00082M-1q
+	for grub-devel@gnu.org; Mon, 09 May 2005 01:08:30 -0400
+Received: from [207.217.121.183] (helo=pop-a065c05.pas.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DV0Ze-0000pO-52
+	for grub-devel@gnu.org; Mon, 09 May 2005 01:12:59 -0400
 Received: from user-0vvde2g.cable.mindspring.com ([63.246.184.80] helo=miracle)
-	by pop-a065c32.pas.sa.earthlink.net with esmtp (Exim 3.36 #10)
-	id 1DUyBS-00020O-00
-	for grub-devel@gnu.org; Sun, 08 May 2005 19:39:50 -0700
+	by pop-a065c05.pas.sa.earthlink.net with esmtp (Exim 3.36 #10)
+	id 1DV0Tk-0000Ax-00
+	for grub-devel@gnu.org; Sun, 08 May 2005 22:06:52 -0700
 Received: from hollis by miracle with local (Exim 3.36 #1 (Debian))
-	id 1DUyA4-0004aC-00
-	for <grub-devel@gnu.org>; Sun, 08 May 2005 21:38:24 -0500
-Date: Sun, 8 May 2005 21:38:24 -0500
+	id 1DV0SN-0004oc-00
+	for <grub-devel@gnu.org>; Mon, 09 May 2005 00:05:27 -0500
+Date: Mon, 9 May 2005 00:05:26 -0500
 To: grub-devel@gnu.org
-Message-ID: <20050509023824.GA17587@miracle>
+Message-ID: <20050509050526.GA18510@miracle>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/1.5.6+20040907i
 From: Hollis Blanchard <hollis@penguinppc.org>
-Subject: [patch] small PPC cleanups
+Subject: [ppc] [patch] set environment from commandline
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,25 +41,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 May 2005 03:21:07 -0000
+X-List-Received-Date: Mon, 09 May 2005 05:08:35 -0000
 
-This patch corrects a couple of small issues I've come across in the PPC
-code:
-- struct module_info is unused
-- we're declaring space for a stack but not using it
-- GRUB_IEEE1275_MODULE_BASE is a 7-char address; add the missing 0
+We're doing a lot of useless work in cmain().
 
-I've tested the stack change on briQ and G3. If there are no comments I
-will commit this patch in a couple days.
+Also, this patch allows you to boot from the OF commandline, overriding
+the defaults. Example:
+    boot enet:,grubof prefix=foo; debug=bar
+
+Comments?
 
 -Hollis
-
-2005-05-08  Hollis Blanchard  <hollis@penguinppc.org>
-
-	* boot/powerpc/ieee1275/cmain.c	(module_info): Remove struct.
-	* boot/powerpc/ieee1275/crt0.S (_start): Use init_stack.
-	* include/grub/powerpc/ieee1275/kernel.h (GRUB_IEEE1275_MODULE_BASE):
-	Correct cosmetic typo.
 
 Index: boot/powerpc/ieee1275/cmain.c
 ===================================================================
@@ -67,50 +59,152 @@ RCS file: /cvsroot/grub/grub2/boot/powerpc/ieee1275/cmain.c,v
 retrieving revision 1.7
 diff -u -p -r1.7 cmain.c
 --- boot/powerpc/ieee1275/cmain.c	1 May 2005 03:45:35 -0000	1.7
-+++ boot/powerpc/ieee1275/cmain.c	9 May 2005 02:29:56 -0000
-@@ -24,12 +24,6 @@
- #include <grub/machine/ieee1275.h>
- #include <grub/kernel.h>
++++ boot/powerpc/ieee1275/cmain.c	9 May 2005 05:01:07 -0000
+@@ -71,15 +71,9 @@ grub_ieee1275_find_options (void)
+ }
  
--struct module_info
--{
--  uint32_t start;
--  uint32_t end;
--};
+ void cmain (uint32_t r3, uint32_t r4, uint32_t r5);
+-/* Setup the argument vector and pass control over to the main
+-   function.  */
+ void
+ cmain (uint32_t r3, uint32_t r4 __attribute__((unused)), uint32_t r5)
+ {
+-  char **argv, args[256];
+-  grub_ieee1275_phandle_t chosen;
+-  int argc = 0, actual;
 -
- /* OpenFirmware entry point passed to us from the real bootloader.  */
- intptr_t (*grub_ieee1275_entry_fn) (void *);
+   if (r5 == 0xdeadbeef)
+     {
+       /* Entered from Old World stage1.  */
+@@ -106,70 +100,7 @@ cmain (uint32_t r3, uint32_t r4 __attrib
  
-Index: boot/powerpc/ieee1275/crt0.S
+   grub_ieee1275_find_options ();
+ 
+-  /* If any argument was passed to the kernel (us), they are
+-     put in the bootargs property of /chosen.  The string can
+-     be null (just the nul-character), so check that the size
+-     is actually greater than one.  */
+-
+-  grub_ieee1275_finddevice ("/chosen", &chosen);
+-  if (grub_ieee1275_get_property (chosen, "bootargs", args,
+-				  sizeof args, &actual) == 0
+-      && actual > 1)
+-    {
+-      /* A command line was passed.  */
+-      char *str = args;
+-      int nr = 1;
+-
+-      /* First time around we count the number of arguments.  */
+-      argc = 2;
+-      while (*str && *str == ' ')
+-	str++;
+-
+-      while (*str)
+-	if (*(str++) == ' ')
+-	  {
+-	    while (*str && *str == ' ')
+-	      str++;
+-	    if (*str)
+-	      argc++;
+-	  }
+-      argv = alloca (sizeof (char *) * (argc + 2));
+-
+-      /* The bootargs property does not contain the program
+-	 name, just the arguments.  */
+-      argv[0] = "grub";
+-
+-      /* Second time around we fill in the argv.  */
+-      str = args;
+-
+-      while (*str && *str == ' ')
+-	str++;
+-      argv[nr++] = str;
+-
+-      while (*str)
+-	{
+-	  if (*str == ' ')
+-	    {
+-	      *(str++) = '\0';
+-	      while (*str && *str == ' ')
+-		str++;
+-	      if (*str)
+-		argv[nr++] = str;
+-	    }
+-	  else
+-	    str++;
+-	}
+-      argv[nr] = 0;
+-    }
+-  else
+-    {
+-      argv = alloca (sizeof (char *) * 2);
+-      argv[0] = "grub";
+-      argv[1] = 0;
+-      argc = 1;
+-    }
+   /* Now invoke the main function.  */
+-  /* XXX: grub_main does not parse arguments yet.  */
+   grub_main ();
+ 
+   /* Never reached.  */
+Index: kern/powerpc/ieee1275/init.c
 ===================================================================
-RCS file: /cvsroot/grub/grub2/boot/powerpc/ieee1275/crt0.S,v
-retrieving revision 1.5
-diff -u -p -r1.5 crt0.S
---- boot/powerpc/ieee1275/crt0.S	4 Jan 2005 14:01:45 -0000	1.5
-+++ boot/powerpc/ieee1275/crt0.S	9 May 2005 02:29:56 -0000
-@@ -25,6 +25,8 @@
- 	.align	2
- 	.globl	_start
- _start:	
-+	lis	2, init_stack@h
-+	ori	1, 2, init_stack@l
- 	li      2, 0
- 	li      13, 0
+RCS file: /cvsroot/grub/grub2/kern/powerpc/ieee1275/init.c,v
+retrieving revision 1.17
+diff -u -p -r1.17 init.c
+--- kern/powerpc/ieee1275/init.c	1 May 2005 03:45:36 -0000	1.17
++++ kern/powerpc/ieee1275/init.c	9 May 2005 05:01:13 -0000
+@@ -113,6 +113,9 @@ grub_set_prefix (void)
+ void
+ grub_machine_init (void)
+ {
++  char args[256];
++  grub_ieee1275_phandle_t chosen;
++  int actual;
+   extern char _start;
  
-Index: include/grub/powerpc/ieee1275/kernel.h
-===================================================================
-RCS file: /cvsroot/grub/grub2/include/grub/powerpc/ieee1275/kernel.h,v
-retrieving revision 1.1
-diff -u -p -r1.1 kernel.h
---- include/grub/powerpc/ieee1275/kernel.h	4 Jan 2005 14:01:45 -0000	1.1
-+++ include/grub/powerpc/ieee1275/kernel.h	9 May 2005 02:29:59 -0000
-@@ -21,6 +21,6 @@
- #define GRUB_KERNEL_MACHINE_HEADER	1
+   grub_console_init ();
+@@ -132,6 +135,41 @@ grub_machine_init (void)
+   grub_set_prefix ();
  
- /* Where grub-mkimage places the core modules in memory.  */
--#define GRUB_IEEE1275_MODULE_BASE 0x0300000
-+#define GRUB_IEEE1275_MODULE_BASE 0x00300000
+   grub_ofdisk_init ();
++
++  /* Process commandline. */
++  grub_ieee1275_finddevice ("/chosen", &chosen);
++  if (grub_ieee1275_get_property (chosen, "bootargs", &args,
++				  sizeof args, &actual) == 0
++      && actual > 1)
++    {
++      int i = 0;
++
++      while (i < actual)
++	{
++	  char *command = &args[i];
++	  char *end;
++	  char *val;
++
++	  end = grub_strchr (command, ';');
++	  if (end == 0)
++	    i = actual; /* No more commands after this one.  */
++	  else
++	    {
++	      *end = '\0';
++	      i += end - command + 1;
++	      while (grub_isspace(args[i]))
++		i++;
++	    }
++
++	  /* Process command.  */
++	  val = grub_strchr (command, '=');
++	  if (val)
++	    {
++	      *val = '\0';
++	      grub_env_set (command, val + 1);
++	    }
++	}
++    }
+ }
  
- #endif /* ! GRUB_KERNEL_MACHINE_HEADER */
+ void
 
 
