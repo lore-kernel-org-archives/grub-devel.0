@@ -1,36 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DVQbY-0002xh-1p
-	for mharc-grub-devel@gnu.org; Tue, 10 May 2005 05:00:41 -0400
+	id 1DVRIu-0006qO-9L
+	for mharc-grub-devel@gnu.org; Tue, 10 May 2005 05:45:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DVQbL-0002xD-TG
-	for grub-devel@gnu.org; Tue, 10 May 2005 05:00:29 -0400
+	id 1DVRIp-0006on-5M
+	for grub-devel@gnu.org; Tue, 10 May 2005 05:45:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DVQat-0002oB-1j
-	for grub-devel@gnu.org; Tue, 10 May 2005 05:00:24 -0400
+	id 1DVRIl-0006nR-I4
+	for grub-devel@gnu.org; Tue, 10 May 2005 05:45:19 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DVQTq-0002Dc-RR
-	for grub-devel@gnu.org; Tue, 10 May 2005 04:52:44 -0400
-Received: from [211.150.96.25] (helo=smtp.263.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DVQYR-0004ti-3u
-	for grub-devel@gnu.org; Tue, 10 May 2005 04:57:32 -0400
-Received: from coly-win (mta5 [127.0.0.1]) by smtp.263.net (Postfix) with ESMTP
-	id DEF762FAC4; Tue, 10 May 2005 16:50:58 +0800 (CST)
-	(envelope-from colyli@263.net)
-Received: from coly-win (unknown [218.247.242.98])
-	by antispam-4 (Coremail:263(050316)) with SMTP id sxC+Aet1gEK8EvJi.3
-	for <alfred.hitch@gmail.com>; Tue, 10 May 2005 16:51:01 +0800 (CST)
-X-TEBIE-Originating-IP: [218.247.242.98]
-Date: Tue, 10 May 2005 16:50:51 +0800
-From: "coly li" <colyli@263.net>
-To: "alfred hitch" <alfred.hitch@gmail.com>
-X-mailer: Foxmail 5.0 [cn]
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="gb2312"
-Content-Transfer-Encoding: base64
-Message-Id: <20050510085058.DEF762FAC4@smtp.263.net>
-Cc: grub-devel <grub-devel@gnu.org>
-Subject: Re: Re: Fwd: memory probing
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DVREV-0004sa-OZ
+	for grub-devel@gnu.org; Tue, 10 May 2005 05:40:55 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DVR64-0004DO-RZ
+	for grub-devel@gnu.org; Tue, 10 May 2005 05:32:13 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id AE01D90C0; Tue, 10 May 2005 11:24:59 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024)
+	with ESMTP id 11668-07; Tue, 10 May 2005 11:24:57 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id C1E988FF6; Tue, 10 May 2005 11:24:57 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP
+	id 7B716C052; Tue, 10 May 2005 11:24:57 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20050510085058.DEF762FAC4@smtp.263.net>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 10 May 2005 11:24:57 +0200
+In-Reply-To: <20050510085058.DEF762FAC4@smtp.263.net> (coly li's message of
+	"Tue, 10 May 2005 16:50:51 +0800")
+Message-ID: <87y8an4emu.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Cc: 
+Subject: Re: Fwd: memory probing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,81 +52,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 May 2005 09:00:32 -0000
+X-List-Received-Date: Tue, 10 May 2005 09:45:26 -0000
 
-YWxmcmVkIGhpdGNoOg0KDQpCaW9zIGNhbiBwcm92aWRlIHVzIGEgbWVtb3J5IG1hcCB0YWJsZSwg
-Zm9yIGl0IGtub3dzIHRoZSBpbml0aWFsIGFkZHJlc3Mgc3BhY2UgbGF5b3V0LCB3aHkgaXQga25v
-d3MsIGJlY2F1c2UgYmlvcyBpdHNlbGYgZG9lcyB0aGUgaW5pdGlhbCBtYXBwaW5nIGZvciBhZGRy
-ZXNzIHNwYWNlLg0KDQpJbiBhIG5vbi1iaW9zIGVudmlvcm5tZW50LCB3ZSBjYW4ndCBnZXQgdGhl
-IG1lbW9yeSBtYXAgdGFibGUgYnkgY2FsbGluZyBiaW9zIHNlcnZpY2UsIHNvLCB3ZSBoYXZlIHRv
-IGRldGVjdCB0aGUgc2l6ZSBvZiBtZW1vcnkgYnkgb3Vyc2VsdmVzLg0KDQp3cml0ZSBhbmQgdmVy
-aWZ5IG1lYW5zOiB5b3UgcmVhZCB0aGUgY29udGVudCBmcm9tIGxvY2F0aW9uIFgsIGFuZCBjaGFu
-Z2UgdGhlIHZhbHVlLCB0aGVuIHdyaXRlIGJhY2sgdG8gbG9jYXRpb24gWDsgdGhlbiByZS1yZWFk
-IHRoZSBjb250ZW50IGZyb20gWCwgaWYgdGhlIHZhbHVlIGlzIHdoYXQgeW91IHdyaXRlLCB0aGUg
-bG9jYXRpb24gWCBpcyB2YWxpZDsgb3RoZXJ3aXNlLCBtYXliZSB0aGUgbG9jYXRpb24gWCBpcyBp
-bnZhbGlkLg0KDQphcyBhIHRyaWNrLCB5b3UgbmVlZCBub3QgdmVyaWZ5IHRoZSBtZW1vcnkgbGlu
-ZWFybHksIHlvdSBjYW4gdmVyaWZ5IGl0IGluIHRoZSBwb3dlci1vZi10d28sIG9ubHkgcGVyZm9y
-bSBsaW5lYXJseSBkZWN0ZWN0aW5nIGFmdGVyIHRoZSBwcmlvciBkZXRlY3RpbmcgZmFpbGVkLiAN
-CgkJCQkgDQqhoaGhoaGhoaGhoaGhoaGhY29seSBsaQ0KoaGhoaGhoaGhoaGhoaGhoWNvbHlsaUAy
-NjMubmV0DQqhoaGhoaGhoaGhoaGhoaGhoaGhoTIwMDUtMDUtMTANCg0KDQo9PT09PT09IDIwMDUt
-MDUtMTAgMTY6MzM6MjUgb3JpZ2luYWwgbWVzc2FnZXOjuj09PT09PT0NCg0KPnRoYW5rcywNCj5i
-dXQgd2hhdCBkaWQgdSBtZWFuIHdyaXRlIGFuZCB2ZXJpZnksIA0KPkkgdGhob3QgZ3J1YiBkZXBl
-bmRzIGhlYXZpbGx5IG9uIGJpb3MgY2FsbHMgZm9yIGFsbCB0aGlzIC4uIA0KPg0KPkFsZnJlZA0K
-Pg0KPk9uIDUvMTAvMDUsIGNvbHkgbGkgPGNvbHlsaUAyNjMubmV0PiB3cm90ZToNCj4+IGFsZnJl
-ZCBoaXRjaDoNCj4+IA0KPj4gSXQncyBub3Qgc28gZWFzeSB0byBnZXQgdGhlIHByb3BlciBhbnN3
-ZXIuIGl0IGRlcGVuZHMgb24geW91ciBoYXJkd2FyZS4gZm9yIEknbSBub3QgZmFtaWxpYXIgd2l0
-aCBlbWJlZGRlZCBlbnZpb3JubW5ldCwgSSBjYW4gb25seSBnaXZlIHlvdSBzb21lIGlkZWEgZm9y
-IHg4NiBwbGF0Zm9ybS4NCj4+IA0KPj4geW91IHNob3VsZCBrbm93IHlvdXIgbWVtb3J5IGFkZHJl
-c3Mgc3BhY2UgbGF5b3V0cy4gd2hpY2ggcmFuZ2UgaXMgZm9yIG90aGVyIHBlcmlwaGVyYWwsIHdo
-aWNoIHJhbmdlIGlzIGZvciByZWFsIG1lbW9yeS4gZGlmZmVyZW50IHJhbmdlIHVzZSBkaWZmZXJl
-bmNlIGRldGVjdGluZyBzY2hlbWUuIGZvciB0aGUgcmFuZ2Ugb2YgcmVhbCBtZW1vcnksIHRoZSBz
-aW1wbGVzdCBtZXRob2QgaXMgIndyaXRlIGFuZCB2ZXJpZnkiLg0KPj4gDQo+PiBidXQsIGZvciBJ
-J20gbm90IGEgZW1iZWRkZWQgcHJvZ3JhbW1lciwgSSBjYW4ndCBnaXZlIHlvdSBtb3JlIGluZm9y
-bWF0aW9uIGZvciBub24teDg2LiBGWUkuDQo+PiANCj4+IGNvbHkgbGkNCj4+IGNvbHlsaUAyNjMu
-bmV0DQo+PiAyMDA1LTA1LTEwDQo+PiANCj4+ID09PT09PT0gMjAwNS0wNS0xMCAxNDozNjo1MSBv
-cmlnaW5hbCBtZXNzYWdlc6O6PT09PT09PQ0KPj4gDQo+PiA+LS0tLS0tLS0tLSBGb3J3YXJkZWQg
-bWVzc2FnZSAtLS0tLS0tLS0tDQo+PiA+RnJvbTogYWxmcmVkIGhpdGNoIDxhbGZyZWQuaGl0Y2hA
-Z21haWwuY29tPg0KPj4gPkRhdGU6IE1heSAxMCwgMjAwNSAyOjEzIEFNDQo+PiA+U3ViamVjdDog
-UmU6IG1lbW9yeSBwcm9iaW5nDQo+PiA+VG86IFRoZSBkZXZlbG9wbWVudCBvZiBHUlVCIDIgPGdy
-dWItZGV2ZWxAZ251Lm9yZz4NCj4+ID4NCj4+ID4NCj4+ID5IaSwNCj4+ID4NCj4+ID50aGFua3Mg
-Zm9yIHlvdXIgcmVzcG9uc2UsDQo+PiA+YWN0dWFsbHkgd2hhdCBJIGFtIGxvb2tpbmcgZm9yIGlz
-IHRoYXQgZG9lcyBncnViIGFuZCBhbGwgdXNlIGJpb3MNCj4+ID5jYWxscyB0byBmaW5kIG91dCB0
-aGUgbWVtb3J5IHNpemUgPw0KPj4gPm9uIG15IHN5c3RlbSB0aGVyZSBpcyBubyBiaW9zLCBpeGRw
-NDI1IGJhc2VkIHBsYXR0Zm9ybSwNCj4+ID50aGVuIGNhbiBJIHNvbWVob3cgcHJvYmUgYW1vdW50
-IG9mIG1lbW9yeSBhbmQgbm90IHVzZSBhICNkZWZpbmUnZWQgb25lID8NCj4+ID4NCj4+ID5DaGVl
-cnMsDQo+PiA+QWxmcmVkDQo+PiA+DQo+PiA+T24gNS8xMC8wNSwgY29seSBsaSA8Y29seWxpQDI2
-My5uZXQ+IHdyb3RlOg0KPj4gPj4gYWxmcmVkIGhpdGNoOg0KPj4gPj4NCj4+ID4+IGhpISBJIGd1
-ZXNzIHdoYXQgeW91IHdhbnQgdG8ga25vdyBtb3JlIGlzIHRoZSBpbml0aWFsaXphdGlvbiBmb3Ig
-bGludXgga2VybmVsLg0KPj4gPj4gSSBrbm93IGEgZ3V5IHdobyB3aXJ0ZXMgYSBwZXJmZWN0IHRl
-eHQgbmFtZWQgImkzODYgbGludXggYm9vdCBob3d0byIsIHlvdSBjYW4gZmluZCBvdXQgdGhpcyB0
-ZXh0IG9uIHd3dy50bGRwLm9yZy4NCj4+ID4+IGFsc28sIEkgc3VnZXN0IHlvdSByZWFkIHRoZSBs
-aW51eCBib290IHByb3RvY29sLCB5b3UgY2FuIGZpbmQgdGhpcyB0ZXh0IGluIGxpbnV4IGtlbnJl
-bCBzb3VyY2UgY29kZS4gbWF5YmUgdGhlIG5hbWUgaXMgYm9vdC50eHQuDQo+PiA+Pg0KPj4gPj4g
-Z29vZCBsdWNrOy0pDQo+PiA+Pg0KPj4gPj4gY29seSBsaQ0KPj4gPj4gY29seWxpQDI2My5uZXQN
-Cj4+ID4+IDIwMDUtMDUtMTANCj4+ID4+DQo+PiA+PiA9PT09PT09IDIwMDUtMDUtMTAgMTI6MDg6
-NTQgb3JpZ2luYWwgbWVzc2FnZXOjuj09PT09PT0NCj4+ID4+DQo+PiA+PiA+SGkgQWxsLA0KPj4g
-Pj4gPg0KPj4gPj4gPkkgYW0gdHJ5aW5nIHRvIHVuZGVyc3RhbmQgd29ya2luZyBvZiBib290bG9h
-ZGVycyBhbmQgaGF2ZSBhIHF1ZXN0aW9uDQo+PiA+PiA+KHdoaWNoIG1pZ2h0IGJlIHZlcnkgZWxl
-bWVudGFyeSBwZXJoYXBzKS4NCj4+ID4+ID4NCj4+ID4+ID5JIHdhbnRlZCB0byB1bmRlcnN0YW5k
-IGhvdyBkb2VzIGJvb3Rsb2FkZXJzIHByb2JlIG1lbW9yeSBpbnN0YWxsZWQgb24NCj4+ID4+ID5z
-eXN0ZW0gYW5kIHRodXMgcGFzcyB0aGUgY29ycmVjdCBtZW0gb3B0aW9uIGFjcm9zcyB0byBsaW51
-eCBrZXJuZWwNCj4+ID4+ID5zYXkuDQo+PiA+PiA+DQo+PiA+PiA+Q2FuIHNvbWVvbmUgcGxlYXNl
-IGV4cGxhaW4gaWYgdGhpcyBpcyBkZXBlbmRhbnQgb24gYmlvcyBuZWNlc3NhcmlsbHksDQo+PiA+
-PiA+YXMgSSBhbSBsb29raW5nIGZvciBkb2luZyBzb21ldGhpbmcgc2ltaWxhciBvbiBpeGRwNDI1
-IHBsYXR0Zm9ybS4NCj4+ID4+ID4NCj4+ID4+ID5DYW4gdSBwbGVhc2UgcG9pbnQgbWUgdG8gc29t
-ZSByZWxhdmFudCBkb2MgLyBjb2RlIC4uDQo+PiA+PiA+DQo+PiA+PiA+Q2hlZXJzLA0KPj4gPj4g
-PkFsZnJlZA0KPj4gPj4gPg0KPj4gPj4gPg0KPj4gPj4gPl9fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fDQo+PiA+PiA+R3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3QN
-Cj4+ID4+ID5HcnViLWRldmVsQGdudS5vcmcNCj4+ID4+ID5odHRwOi8vbGlzdHMuZ251Lm9yZy9t
-YWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWwNCj4+ID4+DQo+PiA+PiA9ID0gPSA9ID0gPSA9ID0g
-PSA9ID0gPSA9ID0gPSA9ID0gPSA9ID0NCj4+ID4+DQo+PiA+Pg0KPj4gPj4gX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18NCj4+ID4+IEdydWItZGV2ZWwgbWFp
-bGluZyBsaXN0DQo+PiA+PiBHcnViLWRldmVsQGdudS5vcmcNCj4+ID4+IGh0dHA6Ly9saXN0cy5n
-bnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbA0KPj4gPj4NCj4+ID4+DQo+PiA+Pg0K
-Pj4gPg0KPj4gPg0KPj4gDQo+PiA9ID0gPSA9ID0gPSA9ID0gPSA9ID0gPSA9ID0gPSA9ID0gPSA9
-ID0NCj4+IA0KPj4NCg0KPSA9ID0gPSA9ID0gPSA9ID0gPSA9ID0gPSA9ID0gPSA9ID0gPSA9DQoJ
-DQo=
+"coly li" <colyli@263.net> writes:
 
+> write and verify means: you read the content from location X, and
+> change the value, then write back to location X; then re-read the
+> content from X, if the value is what you write, the location X is
+> valid; otherwise, maybe the location X is invalid.
+
+This sounds dangerous to me, what if you are writing to memory mapped
+I/O?  I think you can get the amount of memory from the processor, no?
+
+--
+Marco
 
 
 
