@@ -1,46 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DVZYz-00078Z-5K
-	for mharc-grub-devel@gnu.org; Tue, 10 May 2005 14:34:37 -0400
+	id 1DVZxh-0007he-DM
+	for mharc-grub-devel@gnu.org; Tue, 10 May 2005 15:00:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DVZSb-0004g7-4v
-	for grub-devel@gnu.org; Tue, 10 May 2005 14:28:01 -0400
+	id 1DVZxZ-0007ew-JL
+	for grub-devel@gnu.org; Tue, 10 May 2005 15:00:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DVZSR-0004dQ-Qw
-	for grub-devel@gnu.org; Tue, 10 May 2005 14:27:52 -0400
+	id 1DVZxU-0007al-2H
+	for grub-devel@gnu.org; Tue, 10 May 2005 14:59:56 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DVZSP-0004SB-DS
-	for grub-devel@gnu.org; Tue, 10 May 2005 14:27:49 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DVZQG-0005lt-So
-	for grub-devel@gnu.org; Tue, 10 May 2005 14:25:37 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 3A5D5A2DA
-	for <grub-devel@gnu.org>; Tue, 10 May 2005 20:16:19 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 17893-07 for <grub-devel@gnu.org>;
-	Tue, 10 May 2005 20:16:18 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id AF954A059
-	for <grub-devel@gnu.org>; Tue, 10 May 2005 20:16:12 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 820FFC048
-	for <grub-devel@gnu.org>; Tue, 10 May 2005 20:16:12 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DVZxS-0007ZP-Mu
+	for grub-devel@gnu.org; Tue, 10 May 2005 14:59:54 -0400
+Received: from [66.187.233.31] (helo=mx1.redhat.com)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1DVa0a-0004Y1-KK
+	for grub-devel@gnu.org; Tue, 10 May 2005 15:03:08 -0400
+Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
+	[172.16.52.254])
+	by mx1.redhat.com (8.12.11/8.12.11) with ESMTP id j4AIufLD031795
+	for <grub-devel@gnu.org>; Tue, 10 May 2005 14:56:41 -0400
+Received: from mail.boston.redhat.com (mail.boston.redhat.com [172.16.76.12])
+	by int-mx1.corp.redhat.com (8.11.6/8.11.6) with ESMTP id j4AIueO22349
+	for <grub-devel@gnu.org>; Tue, 10 May 2005 14:56:40 -0400
+Received: from dhcp83-64.boston.redhat.com (dhcp83-64.boston.redhat.com
+	[172.16.83.64])
+	by mail.boston.redhat.com (8.12.8/8.12.8) with ESMTP id j4AIueBA008828
+	for <grub-devel@gnu.org>; Tue, 10 May 2005 14:56:40 -0400
+From: Paul Nasrat <pnasrat@redhat.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <87psvzosk2.fsf@student.han.nl>
 References: <20050509050526.GA18510@miracle>
-	<1115748344.3528.22.camel@enki.eridu>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 10 May 2005 20:16:13 +0200
-In-Reply-To: <1115748344.3528.22.camel@enki.eridu> (Paul Nasrat's message of
-	"Tue, 10 May 2005 14:05:44 -0400")
-Message-ID: <87psvzosk2.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+	<1115748344.3528.22.camel@enki.eridu> <87psvzosk2.fsf@student.han.nl>
+Content-Type: text/plain
+Organization: Red Hat, Inc.
+Date: Tue, 10 May 2005 14:56:45 -0400
+Message-Id: <1115751405.3528.31.camel@enki.eridu>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.2.2 (2.2.2-3) 
+Content-Transfer-Encoding: 7bit
 Subject: Re: non boot-device was Re: [ppc] [patch] set environment from
- commandline
+	commandline
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,29 +51,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 May 2005 18:34:35 -0000
+X-List-Received-Date: Tue, 10 May 2005 19:00:03 -0000
 
-Paul Nasrat <pnasrat@redhat.com> writes:
+On Tue, 2005-05-10 at 20:16 +0200, Marco Gerards wrote:
+> Paul Nasrat <pnasrat@redhat.com> writes:
+> 
+> > 0 > boot hd:2,\grubof.modules load-size=2e220 adler32=e04b6e6d
+> 
+> What are load-size and adler32 used for?  Don't you need a `;' here?
 
-> 0 > boot hd:2,\grubof.modules load-size=2e220 adler32=e04b6e6d
+They were auto added to console by OF - not me. Hold on let me retry
+with just HEAD as it's broken for me with boot-device now without
+telnet.
 
-What are load-size and adler32 used for?  Don't you need a `;' here?
+It's an imac DV SE.
 
-> Loading ELF
-> method <color!> not found; ihandle=ffbc6f80 phandle=ff848300 method
-> <color!> not found; ihandle=ffbc6f80 phandle=ff848300 method <color!>
-> not found; ihandle=ffbc6f80 phandle=ff848300 method <color!> not found;
-> ihandle=ffbc6f80 phandle=ff848300 method <color!> not found;
-> ihandle=ffbc6f80 phandle=ff848300 method <color!> not found;
-> ihandle=ffbc6f80 phandle=ff848300 method <color!> not found;
-> ihandle=ffbc6f80 phandle=ff848300
-> Welcome to GRUB!
-
-What kind of box are you using?  Which modules are added to
-grub.modules?
-
-Thanks,
-Marco
+Paul
 
 
 
