@@ -1,32 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DVUgZ-0000ws-EF
-	for mharc-grub-devel@gnu.org; Tue, 10 May 2005 09:22:07 -0400
+	id 1DVZ6r-0001Jr-2f
+	for mharc-grub-devel@gnu.org; Tue, 10 May 2005 14:05:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DVUgW-0000uH-ES
-	for grub-devel@gnu.org; Tue, 10 May 2005 09:22:04 -0400
+	id 1DVZ6p-0001Ie-7D
+	for grub-devel@gnu.org; Tue, 10 May 2005 14:05:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DVUer-0000A2-Vt
-	for grub-devel@gnu.org; Tue, 10 May 2005 09:20:23 -0400
+	id 1DVZ6n-0001IF-RV
+	for grub-devel@gnu.org; Tue, 10 May 2005 14:05:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DVUeo-0008PU-Oj
-	for grub-devel@gnu.org; Tue, 10 May 2005 09:20:18 -0400
-Received: from [213.146.113.242] (helo=ei.schottelius.org)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1DVUUR-00084e-6Z
-	for grub-devel@gnu.org; Tue, 10 May 2005 09:09:35 -0400
-Received: (qmail 27322 invoked by uid 501); 10 May 2005 12:58:58 -0000
-Date: Tue, 10 May 2005 14:58:58 +0200
-From: Nico -telmich- Schottelius <nico-linux-grub@schottelius.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DVZ6n-0001I1-OI
+	for grub-devel@gnu.org; Tue, 10 May 2005 14:05:29 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DVZBX-0003LF-N9
+	for grub-devel@gnu.org; Tue, 10 May 2005 14:10:23 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 01D549F9B
+	for <grub-devel@gnu.org>; Tue, 10 May 2005 20:03:57 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 17256-08 for <grub-devel@gnu.org>;
+	Tue, 10 May 2005 20:03:56 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id E85CB9FAE
+	for <grub-devel@gnu.org>; Tue, 10 May 2005 20:03:55 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id A8772C048
+	for <grub-devel@gnu.org>; Tue, 10 May 2005 20:03:55 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20050510125858.GO30884@schottelius.org>
 References: <d456a1813c95294609881feade861238@penguinppc.org>
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="By57YlnFViWR/M0S"
-Content-Disposition: inline
-In-Reply-To: <d456a1813c95294609881feade861238@penguinppc.org>
-User-Agent: echo $message | gpg -e $sender  -s | netcat mailhost 25
-X-Linux-Info: http://linux.schottelius.org/
-X-Operating-System: Linux 2.6.11.6
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 10 May 2005 20:03:57 +0200
+In-Reply-To: <d456a1813c95294609881feade861238@penguinppc.org> (Hollis
+	Blanchard's message of "Sun, 8 May 2005 22:02:06 -0500")
+Message-ID: <87y8anot4i.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: PPC executable name
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -40,51 +51,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 May 2005 13:22:05 -0000
+X-List-Received-Date: Tue, 10 May 2005 18:05:32 -0000
 
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
---By57YlnFViWR/M0S
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-Hollis Blanchard [Sun, May 08, 2005 at 10:02:06PM -0500]:
-> I'd like to rename the PPC executable from "grubof" to "grub". If=20
-> nothing else, it will avoid the question "is it grubof.cfg or=20
+> I'd like to rename the PPC executable from "grubof" to "grub". If
+> nothing else, it will avoid the question "is it grubof.cfg or
 > grub.cfg?". Thoughts?
 
-grub.cfg, as a user I am not interesed it "oh there is openfirmware",
-but I simply assume:
+What I would prefer is _grub or so.  To make clear it is not usable
+just like this.  We don't want people loading this file directly.
+Adding a "_" might make it clear this is a file that is weird in a way
+and users should not use it directly.  The name `grubof' is not *that*
+bad either.  People do not use it directly, right?
 
-   config =3D packagename.cfg
+For any arch the config file should be called grub.cfg, IMO.
 
-and if I know grub(x86) I assume grub(ppc) and grub(sparc) use
-the same config with similar syntax.
+Thanks,
+Marco
 
-Nico
-
---By57YlnFViWR/M0S
-Content-Type: application/pgp-signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.1 (GNU/Linux)
-
-iQIVAwUBQoCwELOTBMvCUbrlAQKFzw/+OhiNTkD7EQAUfgi5DcBmdtQDcp//zl+r
-SvLUTZ1d8rKFrZ8Efvo2RZ2mlwPZ2xdFj5qSgArdirjJVQnQ2ObFxx+aEXxWsfRW
-5qhc5dTIX/l3TR804kWbcIjw2iL0QzlKSOYlEt8RXG+5+Mkjs27FR3QAJ+rQ7Hon
-uNc9vju7g48zrwF4PCiFw6+uOQdZ3jwvLxpCMdMQvQvA4K49uwbdqb4HMiSrHble
-xcWKmiftc//dmFas0PIL85HD/npvOaPF6jMLBcA4M9jjs27lI+bohr2Iz7QJ+gFh
-FPiOaW2hN1RwC1J8+xgfnFtL1wpuJtlxCM4DDQw7/n5A+hE1dm6U5CPnL99VXR4/
-sTfnM2ex6xjF8wyohmV1AZRoEcDUYCE+mZTkQ1jRgNbKnmUA+mRjxEW1ipiTX3yj
-oYaaX5N/8RQgLT59zU8uInVYQgaSei0kzkw/8WkeJBcbVGgRtx2cGfAAspg6/nyX
-fxR65XLuuDN5X+YNtuG5mPvE6L6KKeFnm7LNKwIaYJb22oqPSbVcCw3+3Badb9uD
-eUyYGgYbOux8VDsuYvpGiWb1iN6MHpa3RNV3Bf5HJGuGv+NQH8olhQRZQsVHiFYO
-1H3XUteeCgowy7gNhm/8GJUutodyqTklYwzdoUjnwbZaV6x+PQkDlNDpGlEKTbR+
-E/vlbyzU6M0=
-=bkPy
------END PGP SIGNATURE-----
-
---By57YlnFViWR/M0S--
 
 
