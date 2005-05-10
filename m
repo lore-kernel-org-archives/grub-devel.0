@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DVS9C-0001ZO-8s
-	for mharc-grub-devel@gnu.org; Tue, 10 May 2005 06:39:30 -0400
+	id 1DVTnH-0007jS-CE
+	for mharc-grub-devel@gnu.org; Tue, 10 May 2005 08:25:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DVS99-0001Y2-4g
-	for grub-devel@gnu.org; Tue, 10 May 2005 06:39:27 -0400
+	id 1DVTnB-0007g2-7g
+	for grub-devel@gnu.org; Tue, 10 May 2005 08:24:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DVS97-0001XS-Of
-	for grub-devel@gnu.org; Tue, 10 May 2005 06:39:26 -0400
+	id 1DVTn8-0007dw-4S
+	for grub-devel@gnu.org; Tue, 10 May 2005 08:24:50 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DVS4O-0007oM-Vr
-	for grub-devel@gnu.org; Tue, 10 May 2005 06:34:33 -0400
-Received: from [64.233.184.198] (helo=wproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DVRzO-0007mV-S6
-	for grub-devel@gnu.org; Tue, 10 May 2005 06:29:23 -0400
-Received: by wproxy.gmail.com with SMTP id 36so2241975wra
-	for <grub-devel@gnu.org>; Tue, 10 May 2005 03:23:00 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:reply-to:to:subject:cc:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=qoltNZrZ6OMuGlKFGqQojeUprOvZ+Ftl54naVs82NXUkGNUt8Rz6KngCZVJUhmUGslGrUm5AzMzp2SybjldGmg+Eu9aQ2MEhaKO9cZMAf7Mdwcz4d2qOq2YCIXXSAhv7dmcndx8QXnZbajftZwr4LOi6jNknaLJAIUgo4DCSn8s=
-Received: by 10.54.14.3 with SMTP id 3mr431073wrn;
-	Tue, 10 May 2005 03:23:00 -0700 (PDT)
-Received: by 10.54.34.79 with HTTP; Tue, 10 May 2005 03:23:00 -0700 (PDT)
-Message-ID: <29f91651050510032358cc2370@mail.gmail.com>
-Date: Tue, 10 May 2005 06:23:00 -0400
-From: alfred hitch <alfred.hitch@gmail.com>
-To: Marco Gerards <metgerards@student.han.nl>
-In-Reply-To: <87y8an4emu.fsf@student.han.nl>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DVTn7-0007V0-Nl
+	for grub-devel@gnu.org; Tue, 10 May 2005 08:24:49 -0400
+Received: from [80.190.231.112] (helo=khepri.openbios.org)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1DVTie-0005zS-QE
+	for grub-devel@gnu.org; Tue, 10 May 2005 08:20:12 -0400
+Received: from stepan by khepri.openbios.org with local (Exim 4.50)
+	id 1DVTcS-0003eH-2b
+	for grub-devel@gnu.org; Tue, 10 May 2005 14:13:48 +0200
+Date: Tue, 10 May 2005 14:13:48 +0200
+From: Stefan Reinauer <stepan@openbios.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20050510121347.GA13949@openbios.org>
 References: <20050510085058.DEF762FAC4@smtp.263.net>
 	<87y8an4emu.fsf@student.han.nl>
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
+	<29f91651050510032358cc2370@mail.gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <29f91651050510032358cc2370@mail.gmail.com>
+X-Operating-System: Linux 2.6.11.1-20050305105929-smp on an x86_64
+User-Agent: Mutt/1.5.6i
+X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
+	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
 Subject: Re: Fwd: memory probing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,40 +45,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 May 2005 10:39:28 -0000
+X-List-Received-Date: Tue, 10 May 2005 12:24:55 -0000
 
-I agree with u,=20
-if there are holes and all in the area being scanned also with this fail ?
+* alfred hitch <alfred.hitch@gmail.com> [050510 12:23]:
+> anyways, how can u get this from processor also ? 
 
-anyways, how can u get this from processor also ?=20
-I vaguely remember see'ing some code where someone on a i386 based
-plattform but WITHOUT bios, used smbus protocol to talk to a device
-across PIIX4 to get the info.
+The processor has little to nothing to do with this.. it's dependent on
+the northbridge and southbridge.
 
-I am not familiar with PC architecture, so can someone tell me if
-there is some standard chip  (memory controller? ?) where one can read
-this on PC type arch. atleast ?
+> I vaguely remember see'ing some code where someone on a i386 based
+> plattform but WITHOUT bios, used smbus protocol to talk to a device
+> across PIIX4 to get the info.
+ 
+Which might work on one motherboard and fail on another. Even if they
+both have a PIIX4.
 
-I am on  a IXDP425 plattform, and so far I cannot see any such
-register on the data sheets ..
+> I am not familiar with PC architecture, so can someone tell me if
+> there is some standard chip  (memory controller? ?) where one can read
+> this on PC type arch. atleast ?
 
-Cheers,
-Alfred
+No. Not in a portable way. That's why BIOS provides the e820 table.
 
-On 5/10/05, Marco Gerards <metgerards@student.han.nl> wrote:
-> "coly li" <colyli@263.net> writes:
->=20
-> > write and verify means: you read the content from location X, and
-> > change the value, then write back to location X; then re-read the
-> > content from X, if the value is what you write, the location X is
-> > valid; otherwise, maybe the location X is invalid.
->=20
-> This sounds dangerous to me, what if you are writing to memory mapped
-> I/O?  I think you can get the amount of memory from the processor, no?
->=20
-> --
-> Marco
->=20
->
+> I am on  a IXDP425 plattform, and so far I cannot see any such
+> register on the data sheets ..
+ 
+They are usually not disclosed in publically available datasheets.
+
+  Stefan
 
 
