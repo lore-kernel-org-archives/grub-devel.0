@@ -1,47 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DVupl-0002FJ-43
-	for mharc-grub-devel@gnu.org; Wed, 11 May 2005 13:17:21 -0400
+	id 1DWA0O-0007FV-8M
+	for mharc-grub-devel@gnu.org; Thu, 12 May 2005 05:29:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DVupN-00027Y-Ha
-	for grub-devel@gnu.org; Wed, 11 May 2005 13:16:58 -0400
+	id 1DW9yP-0006Zu-B4
+	for grub-devel@gnu.org; Thu, 12 May 2005 05:27:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DVupI-00025h-2B
-	for grub-devel@gnu.org; Wed, 11 May 2005 13:16:52 -0400
+	id 1DW9jP-0003eZ-AA
+	for grub-devel@gnu.org; Thu, 12 May 2005 05:11:47 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DVupG-00021I-Ps
-	for grub-devel@gnu.org; Wed, 11 May 2005 13:16:51 -0400
-Received: from [68.164.221.210] (helo=mailgate.ka8zrt.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DVupa-0000xk-Uq
-	for grub-devel@gnu.org; Wed, 11 May 2005 13:17:11 -0400
-Received: from pell.home.ka8zrt.com (pell.home.ka8zrt.com [192.168.0.2])
-	by mailgate.ka8zrt.com (8.13.3/8.12.10) with ESMTP id j4BH9uoI004287
-	for <grub-devel@gnu.org>; Wed, 11 May 2005 13:09:56 -0400 (EDT)
-Received: from pell.home.ka8zrt.com (localhost [127.0.0.1])
-	by pell.home.ka8zrt.com (8.12.10/8.12.10) with ESMTP id j4BH9uvx002812
-	for <grub-devel@gnu.org>; Wed, 11 May 2005 13:09:56 -0400 (EDT)
-Received: (from cinnion@localhost)
-	by pell.home.ka8zrt.com (8.12.10/8.12.10/Submit) id j4BH9uZv002811
-	for grub-devel@gnu.org; Wed, 11 May 2005 13:09:56 -0400 (EDT)
-Date: Wed, 11 May 2005 13:09:56 -0400
-From: Douglas Wade Needham <site.grub@ka8zrt.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DW9be-0000lR-2c
+	for grub-devel@gnu.org; Thu, 12 May 2005 05:03:46 -0400
+Received: from [213.146.113.242] (helo=ei.schottelius.org)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1DW9YP-0007I9-3L
+	for grub-devel@gnu.org; Thu, 12 May 2005 05:00:25 -0400
+Received: (qmail 2849 invoked by uid 501); 12 May 2005 08:49:01 -0000
+Date: Thu, 12 May 2005 10:49:00 +0200
+From: Nico -telmich- Schottelius <nico-linux-grub@schottelius.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20050511170956.GA2756@pell.home.ka8zrt.com>
-References: <20050510085058.DEF762FAC4@smtp.263.net>
-	<87y8an4emu.fsf@student.han.nl>
-	<29f91651050510032358cc2370@mail.gmail.com>
-	<20050510121347.GA13949@openbios.org>
-	<29f916510505101911649ac1b7@mail.gmail.com>
-	<20050511043914.GA29115@pell.home.ka8zrt.com>
-	<29f91651050511004745b261aa@mail.gmail.com>
+Message-ID: <20050512084900.GG31136@schottelius.org>
+References: <d456a1813c95294609881feade861238@penguinppc.org>
+	<87y8anot4i.fsf@student.han.nl>
 Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="yQbNiKLmgenwUfTN"
 Content-Disposition: inline
-In-Reply-To: <29f91651050511004745b261aa@mail.gmail.com>
-User-Agent: Mutt/1.4.2i
-X-Mailer-Info: http://www.math.fu-berlin.de/~guckes/mutt/
-X-Editor: Emacs 20.7.1
-X-Loop: cinnion@ka8zrt.com
-Subject: Re: Fwd: memory probing
+In-Reply-To: <87y8anot4i.fsf@student.han.nl>
+User-Agent: echo $message | gpg -e $sender  -s | netcat mailhost 25
+X-Linux-Info: http://linux.schottelius.org/
+X-Operating-System: Linux 2.6.11.6
+Subject: Re: PPC executable name
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,108 +41,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 May 2005 17:17:04 -0000
+X-List-Received-Date: Thu, 12 May 2005 09:29:16 -0000
 
-Quoting alfred hitch (alfred.hitch@gmail.com):
-> Hi Doug,
-> 
-> thanks a lot for your explanation, it explains quite well now to me
-> the x86 arch.
 
-It is not just the x86, but the same is true of other architectures
-such as the PPC (PREP/CHRP or not), 68K, VAX or any other CPU
-architecture.  You have a CPU core, and connected to it via some
-processor specific bus you have a memory controller and some form of
-logic to convert from that processor specific bus to a more open bus
-architecture such as PCI (or ISA/EISA, MCA, VME, etc.).  And indeed,
-this is true even in cases where the CPU chip/module incorporates the
-memory controller and perhaps even presents just a bus such as PCI.  I
-have dealt with so many different CPU architectures over the years,
-and have seen such a case.  This is because space on a board and
-routing the signals costs money.  So just like the NB and SB chips are
-sometimes combined, sometimes the process goes to the extreme and
-everything is on a single chip.
+--yQbNiKLmgenwUfTN
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-BTW...if you want to learn more about computer architecture at this
-level, you can find all sorts of stuff in books and in data sheets on
-the web.
+Marco Gerards [Tue, May 10, 2005 at 08:03:57PM +0200]:
+> Hollis Blanchard <hollis@penguinppc.org> writes:
+>=20
+> > I'd like to rename the PPC executable from "grubof" to "grub". If
+> > nothing else, it will avoid the question "is it grubof.cfg or
+> > grub.cfg?". Thoughts?
+>=20
+> What I would prefer is _grub or so.  To make clear it is not usable
+> just like this.  We don't want people loading this file directly.
+> Adding a "_" might make it clear this is a file that is weird in a way
+> and users should not use it directly.  The name `grubof' is not *that*
+> bad either.  People do not use it directly, right?
+>=20
+> For any arch the config file should be called grub.cfg, IMO.
 
-> Ok coming back to the discussion, sau bios reads this info from north
-> bridge, north bridge gets this across reboots from memory module using
-> i2c.
-> 
-> so, basically the info is coming from the memory chip ?
-> We are using micron chips /banks and I just checked their data sheet,
-> I dont see any such register there ..
-> I see only memory init sequences etc .. 
+Oh, I misunderstood hollis, if that's true. I thought grubof will later
+be the 'call it with a configuration, wait some seconds, and grub is
+installed'-tool.
 
-This is correct.  If you see terms like serial presence-detect, SPD or
-other names, this is what is being referred to.  Indeed, even the old
-100-pin DIMMs had this functionallity.  Just take a look at this page,
-and go to the data sheets...
+Btw, what will the way you advise,
+   a) like yaboot, mount the bootstrap partiton only when writing config
+   b) or mount it as /boot, modifiy grub.cfg on it?
 
-    http://www.micron.com/products/modules/sdram/partlist.aspx
+I would like the later option, because as far as I understood, making
+changes to grub.cfg does not need any command execution, as grub
+(the binary, which can be loaded by of) didn't change.
 
-And in case you are wondering, the old 72 and 36 pin DIMMs had
-dedicated pins which were either at voltage or ground, and through
-pull-up or pull-down circuits were connected to the memory controller
-logic to tell what size/speed a module was.  They had learned from not
-knowing on the 30-pin DIMMs that they needed something, but they also
-learned that 4-8 pins of "presence detect" and the associated logic
-was too expensive, and so they went to the I2C bus solution.
+Or is this assumption wrong?
 
-Oh, I forgot to mention one trick which was done way back when and is
-still occasionally done.  Bus transactions generally have the remote
-end ACK or NACK the R/W transaction, and some memory controllers and
-bus bridges were smart enough to have a timeout which would kick in
-after so many ns.  So in the process of your POST, where the firmware
-(BIOS) was doing writes to initialize for ECC/parity, this code would
-do a trick.  It knew where the ROM was located, and would set a
-timeout timer for some value (say 500ns), which was longer than any
-memory should take to respond.  Then it would proceed to scan for RAM,
-perhaps by doing reads every 64k.  Then having done this, it would
-know how much RAM there was, and could go back and do the writes to
-initialize for ECC/Parity, then start treating those errors as error
-conditions.
+Nico
 
-> In IXP data sheet memory controller section mentions only one register
-> saying size and that is being overwritten by value from bootloader
-> (hard coded compile time #define)
-> 2 other registes are to talk to / initiate state machine of dram init
-> seq, etc ..
+--=20
+Keep it simple & stupid, use what's available.
+Please use pgp encryption: 8D0E 27A4 is my id.
+http://nico.schotteli.us | http://linux.schottelius.org
 
-You might want to dig through the data sheets and see if that register
-is pre-initialized and instead should be read.  Or perhaps you are
-dealing with a register where it has a base address and length, and
-the memory controller maps the memory bus where you tell it, and the
-PCI (or other bus) into another area, etc.  If you want to see how
-some of this works, I would suggest looking at the docs for the
-MCP-750.  You can find info about it at:
+--yQbNiKLmgenwUfTN
+Content-Type: application/pgp-signature
+Content-Disposition: inline
 
-    https://mcg.motorola.com/cfm/templates/product.cfm?PageID=895&ProductID=22&PageTypeID=1
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
 
-The best doc here would be the MCP750A/PG6, where on page 1-4 (page 30
-in the PDF), you will see how these bridges come together, and it will
-talk about some of the register settings on the Falcon memory
-controller and Raven PCI bridge later in that section.  BTW...on that
-doc, the Falcon/Raven combo would essentially be the northbridge of a
-x86 machine, and the peripheral bus controller and PCI-to-PCI bridge
-would be the southbridge.
+iQIVAwUBQoMYerOTBMvCUbrlAQIsUA//RWGVK0Sec7wHEVWr//68tQt2t/nAVGeB
+1e+dhQchW8qMDW6+b+mj9O7CaQF+5h3dEw1WwZpAdSt2zcgRUKitvmqASsjZO/wW
+BCO86A1+CFVqGNGa5tH7ntA6FWyZu7mjgYC1yu7h1Dxu6Y7T6IzwzabgqxJDPdJG
+PCJ8fytkVK1G4C84hraA0kkKgQ7HVFqXHqC04J4DybCHUw0efISNsWDB08a/T9NR
+Zfyu8pLgglm4uwuqFbjTSqso40/A9flpL8B6/wOFTqnlX4upc4WHFvOiOtuleU5y
+FkAGCsjJ0vFObxVJJK1HYK5xllX4K6oTGrtcih5VMhzq6RBn0oMeSqdxEGhI47It
+mvS4//WTrFZc/xW68gCgDy2gqPrriFxVgJjZfZ4EPRI2uhuS+06vJ4lLxqR8SgG2
+XpXHkmLvujDmeZY+hQBrfvEk3lq1g9Spk+2V+1tLiJJOR4oXMH2mBAVF+ooPbLCL
+xgC3u3aWyvhI5/VGgQGHKxKGygusIpttM5Y9XAG/t+XxJw9990TFD6fIqNcGDzin
++CO28i25JrvZ9ciW8ZKyMAjQHZOr/9mspQaGRZBHdne/Qpuw0ffEIIsP3US6ksey
+T65jfaab/hyngy4zIToA9GnIhB8N+qa09vlWcs4sRAaKN6osKASCbeQGJdewJGtX
+KU3OZ2LRQZg=
+=IbsW
+-----END PGP SIGNATURE-----
 
-> Seem to me a dead wall ahead -;)
-
-No.  Just some work getting the right person to talk to at the
-vendors, getting management to get the NDA in place, and then lots of
-reading.  I should know, as my group at my employer is doing the same
-thing with some Intel HW for a network switch.
-
-- Doug
-
--- 
-Douglas Wade Needham - KA8ZRT        UN*X Consultant & UW/BSD kernel programmer
-Email:  cinnion @ ka8zrt . com       http://cinnion.ka8zrt.com
-Disclaimer: My opinions are my own.  Since I don't want them, why
-            should my employer, or anybody else for that matter! 
-
+--yQbNiKLmgenwUfTN--
 
 
