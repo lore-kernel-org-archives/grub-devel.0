@@ -1,47 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DWBs3-0004jQ-Vn
-	for mharc-grub-devel@gnu.org; Thu, 12 May 2005 07:28:52 -0400
+	id 1DWYOE-0008Pz-5b
+	for mharc-grub-devel@gnu.org; Fri, 13 May 2005 07:31:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DWBry-0004hQ-NV
-	for grub-devel@gnu.org; Thu, 12 May 2005 07:28:46 -0400
+	id 1DWYO8-0008NQ-Sa
+	for grub-devel@gnu.org; Fri, 13 May 2005 07:31:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DWBrt-0004e9-2l
-	for grub-devel@gnu.org; Thu, 12 May 2005 07:28:41 -0400
+	id 1DWYO4-0008LN-CF
+	for grub-devel@gnu.org; Fri, 13 May 2005 07:31:24 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DWBrs-0004bJ-4o
-	for grub-devel@gnu.org; Thu, 12 May 2005 07:28:40 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DWBun-0006SN-UA
-	for grub-devel@gnu.org; Thu, 12 May 2005 07:31:42 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 5E9C9875A
-	for <grub-devel@gnu.org>; Thu, 12 May 2005 13:21:05 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 09488-08 for <grub-devel@gnu.org>;
-	Thu, 12 May 2005 13:21:03 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 2D2888CBB
-	for <grub-devel@gnu.org>; Thu, 12 May 2005 13:21:03 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id DDD1DC046
-	for <grub-devel@gnu.org>; Thu, 12 May 2005 13:21:02 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <d456a1813c95294609881feade861238@penguinppc.org>
-	<87y8anot4i.fsf@student.han.nl>
-	<20050512084900.GG31136@schottelius.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 12 May 2005 13:21:03 +0200
-In-Reply-To: <20050512084900.GG31136@schottelius.org>
-	(nico-linux-grub@schottelius.org's
-	message of "Thu, 12 May 2005 10:49:00 +0200")
-Message-ID: <87d5rwbsgw.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DWYO1-00084j-44
+	for grub-devel@gnu.org; Fri, 13 May 2005 07:31:21 -0400
+Received: from [66.163.171.108] (helo=web14224.mail.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1DWYO2-0001bZ-EE
+	for grub-devel@gnu.org; Fri, 13 May 2005 07:31:22 -0400
+Received: (qmail 98483 invoked by uid 60001); 13 May 2005 11:24:15 -0000
+Comment: DomainKeys? See http://antispam.yahoo.com/domainkeys
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	b=SpcpfAdcU3FPUZc9iVfxSLTez9CrW7tp293FGOXEXsbSYrv4JaP/3R4TJ+2TYKlzOco65MKV9sOSVP8vtZcuSrMup3gdn+H7VZxA6PJDp4caMELVVNCRTOVOQcq3jr/FD7HNCv94/CWWoKoPjbIEYlqjSJNHesRY/k9I+XszlNg=
+	; 
+Message-ID: <20050513112415.98481.qmail@web14224.mail.yahoo.com>
+Received: from [221.218.145.123] by web14224.mail.yahoo.com via HTTP;
+	Fri, 13 May 2005 04:24:15 PDT
+Date: Fri, 13 May 2005 04:24:15 -0700 (PDT)
+From: Hong Li <cefs99@yahoo.com>
+To: grub-devel@gnu.org
+In-Reply-To: 6667
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: PPC executable name
+Subject: install 2 grub-bootable disk for linux servre
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,25 +40,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 May 2005 11:28:49 -0000
+X-List-Received-Date: Fri, 13 May 2005 11:31:31 -0000
 
-Nico -telmich- Schottelius <nico-linux-grub@schottelius.org> writes:
+Hi,
 
-> Btw, what will the way you advise,
->    a) like yaboot, mount the bootstrap partiton only when writing config
->    b) or mount it as /boot, modifiy grub.cfg on it?
->
-> I would like the later option, because as far as I understood, making
-> changes to grub.cfg does not need any command execution, as grub
-> (the binary, which can be loaded by of) didn't change.
+I'd encountered a weird problem. I have installed RH
+EL3 on one server which has one IDE disk (Disk
+A)connected to the IDE0 interface. then I want to plug
+another IDE disk (DISK B)to IDE1 interface, and this
+disk is a bootable disk from another Linux server runs
+RH EL3 tool. Both two disk use GRUB as boot loader.
 
-Right, this (b) is what I would prefer as well.  GRUB loads grub.cfg
-from the path configured by prefix (a GRUB variable).  This variable
-is set automatically to the place grub (the OF binary) is loaded from,
-and can be overridden in OF (if Hollis applies his patch).
+Weird is, when I connect these 2 disks to IDE cable
+and boot server, the server is using the GRUB on Disk
+B instead of Disk A, and display lots "can't find ...
+error" since it seems seek boot files from Disk A.
 
---
-Marco
+What suprise me mostly is, when I deleted the boot
+partition on Disk B, to prevent use GRUB on DISK B, it
+doesn't works.
 
+How can I tell GRUB to boot from specified DISK?
+
+Tks,
+
+Hong
+
+
+		
+Discover Yahoo! 
+Get on-the-go sports scores, stock quotes, news and more. Check it out! 
+http://discover.yahoo.com/mobile.html
 
 
