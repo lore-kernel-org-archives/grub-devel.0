@@ -1,43 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DWb7C-0007yz-VP
-	for mharc-grub-devel@gnu.org; Fri, 13 May 2005 10:26:11 -0400
+	id 1DWb92-0000mN-HS
+	for mharc-grub-devel@gnu.org; Fri, 13 May 2005 10:28:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DWb78-0007vW-Eu
-	for grub-devel@gnu.org; Fri, 13 May 2005 10:26:06 -0400
+	id 1DWb8y-0000iU-IL
+	for grub-devel@gnu.org; Fri, 13 May 2005 10:28:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DWb72-0007tW-02
-	for grub-devel@gnu.org; Fri, 13 May 2005 10:26:00 -0400
+	id 1DWb8w-0000hQ-2u
+	for grub-devel@gnu.org; Fri, 13 May 2005 10:27:58 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DWb71-0007rO-IW
-	for grub-devel@gnu.org; Fri, 13 May 2005 10:25:59 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DWb90-0002cw-S5
-	for grub-devel@gnu.org; Fri, 13 May 2005 10:28:03 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id D0F50916D
-	for <grub-devel@gnu.org>; Fri, 13 May 2005 16:20:54 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 24995-06 for <grub-devel@gnu.org>;
-	Fri, 13 May 2005 16:20:53 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 88EDB93EB
-	for <grub-devel@gnu.org>; Fri, 13 May 2005 16:20:53 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 401E6C046
-	for <grub-devel@gnu.org>; Fri, 13 May 2005 16:20:53 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DWb8v-0000fL-GM
+	for grub-devel@gnu.org; Fri, 13 May 2005 10:27:57 -0400
+Received: from [32.97.110.130] (helo=e32.co.us.ibm.com)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1DWbDy-0003pp-A7
+	for grub-devel@gnu.org; Fri, 13 May 2005 10:33:10 -0400
+Received: from westrelay02.boulder.ibm.com (westrelay02.boulder.ibm.com
+	[9.17.195.11])
+	by e32.co.us.ibm.com (8.12.10/8.12.9) with ESMTP id j4DEQ00c730038
+	for <grub-devel@gnu.org>; Fri, 13 May 2005 10:26:01 -0400
+Received: from d03av01.boulder.ibm.com (d03av01.boulder.ibm.com [9.17.195.167])
+	by westrelay02.boulder.ibm.com (8.12.10/NCO/VER6.6) with ESMTP id
+	j4DEPtS9038146
+	for <grub-devel@gnu.org>; Fri, 13 May 2005 08:26:00 -0600
+Received: from d03av01.boulder.ibm.com (loopback [127.0.0.1])
+	by d03av01.boulder.ibm.com (8.12.11/8.13.3) with ESMTP id
+	j4DEPtCo032678
+	for <grub-devel@gnu.org>; Fri, 13 May 2005 08:25:55 -0600
+Received: from [192.168.0.103] (sig-9-65-60-201.mts.ibm.com [9.65.60.201])
+	by d03av01.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
+	j4DEPsBh032653
+	for <grub-devel@gnu.org>; Fri, 13 May 2005 08:25:55 -0600
+Mime-Version: 1.0 (Apple Message framework v622)
+In-Reply-To: <20050513124307.GA13577@suse.de>
 References: <20050509050526.GA18510@miracle> <20050513124307.GA13577@suse.de>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Fri, 13 May 2005 16:20:54 +0200
-In-Reply-To: <20050513124307.GA13577@suse.de> (Olaf Hering's message of
-	"Fri, 13 May 2005 14:43:07 +0200")
-Message-ID: <87ekcb8awp.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <64f2ea4622d8f5d4cdeafdd5bae03cb7@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Fri, 13 May 2005 09:25:55 -0500
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.622)
 Subject: Re: [ppc] [patch] set environment from commandline
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,22 +53,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 May 2005 14:26:09 -0000
+X-List-Received-Date: Fri, 13 May 2005 14:28:02 -0000
 
-Olaf Hering <olh@suse.de> writes:
+On May 13, 2005, at 7:43 AM, Olaf Hering wrote:
 
->> Also, this patch allows you to boot from the OF commandline, overriding
+>  On Mon, May 09, Hollis Blanchard wrote:
+>>
+>> Also, this patch allows you to boot from the OF commandline, 
+>> overriding
 >> the defaults. Example:
 >>     boot enet:,grubof prefix=foo; debug=bar
 >
 > Can one override essential parts of grub that way?
 > Like loading a different config file?
 
-The configfile is loaded from the path set by prefix.  So it is
-possible by pointing to another directory.
+Yes, the config file is loaded from wherever "prefix" points to. Also, 
+there is a "configfile" command in the GRUB UI to load a config file 
+from anywhere (I've been using that too).
 
---
-Marco
+Do you have any other "essential parts" in mind?
+
+-Hollis
 
 
 
