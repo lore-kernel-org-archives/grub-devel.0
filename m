@@ -1,46 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DaGA1-0007y1-Rv
-	for mharc-grub-devel@gnu.org; Mon, 23 May 2005 12:52:14 -0400
+	id 1DasV9-00052e-A8
+	for mharc-grub-devel@gnu.org; Wed, 25 May 2005 05:48:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DaG9n-0007n2-0c
-	for grub-devel@gnu.org; Mon, 23 May 2005 12:51:59 -0400
+	id 1DasV1-0004zo-A8
+	for grub-devel@gnu.org; Wed, 25 May 2005 05:48:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DaG9i-0007ky-1c
-	for grub-devel@gnu.org; Mon, 23 May 2005 12:51:54 -0400
+	id 1DasUx-0004xA-Hx
+	for grub-devel@gnu.org; Wed, 25 May 2005 05:48:24 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DaG9h-0007gC-Eo
-	for grub-devel@gnu.org; Mon, 23 May 2005 12:51:53 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DaG5I-0005Aq-CT
-	for grub-devel@gnu.org; Mon, 23 May 2005 12:47:20 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id B166D9CA2
-	for <grub-devel@gnu.org>; Mon, 23 May 2005 18:33:17 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 29562-01 for <grub-devel@gnu.org>;
-	Mon, 23 May 2005 18:33:16 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id AA5AA9C8C
-	for <grub-devel@gnu.org>; Mon, 23 May 2005 18:33:16 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 48C01C045
-	for <grub-devel@gnu.org>; Mon, 23 May 2005 18:33:16 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050509050526.GA18510@miracle> <20050513124307.GA13577@suse.de>
-	<64f2ea4622d8f5d4cdeafdd5bae03cb7@penguinppc.org>
-	<20050518195458.GA10996@suse.de>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Mon, 23 May 2005 18:33:17 +0200
-In-Reply-To: <20050518195458.GA10996@suse.de> (Olaf Hering's message of
-	"Wed, 18 May 2005 21:54:58 +0200")
-Message-ID: <87k6lpq4vm.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DasUw-0004ou-WE
+	for grub-devel@gnu.org; Wed, 25 May 2005 05:48:23 -0400
+Received: from [193.96.115.65] (helo=relay.materna.de)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DasFH-00016S-Mh
+	for grub-devel@gnu.org; Wed, 25 May 2005 05:32:11 -0400
+Received: from ganymed.materna.de (ganymed.materna.de [139.2.34.141])
+	by relay.materna.de (Postfix) with ESMTP id 1B0A6680C;
+	Wed, 25 May 2005 11:31:47 +0200 (MEST)
+Received: from ganymed.materna.de (localhost [127.0.0.1])
+	by mail.materna.de (Postfix) with ESMTP id E641B245E7;
+	Wed, 25 May 2005 11:31:46 +0200 (MEST)
+Received: from seven.materna.de (seven.materna.de [139.2.152.163])
+	by mail.materna.de (Postfix) with ESMTP id CE4E924453;
+	Wed, 25 May 2005 11:31:46 +0200 (MEST)
+From: Tobias Wollgam <tobias.wollgam@materna.de>
+Organization: Materna GmbH
+To: Vincent Guffens <guffens@inma.ucl.ac.be>
+Date: Wed, 25 May 2005 11:31:46 +0200
+User-Agent: KMail/1.7.2
+References: <4293032C.3090404@inma.ucl.ac.be>
+In-Reply-To: <4293032C.3090404@inma.ucl.ac.be>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: [ppc] [patch] set environment from commandline
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200505251131.46485.tobias.wollgam@materna.de>
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: network support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,29 +49,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 May 2005 16:52:04 -0000
+X-List-Received-Date: Wed, 25 May 2005 09:48:29 -0000
 
-Olaf Hering <olh@suse.de> writes:
 
->  On Fri, May 13, Hollis Blanchard wrote:
+> Tobias Wollgam wrote:
+> > Hi!
+> >
+> > Is there a patch available? There is still nothing in cvs relative
+> > to networking.
+> >
+> > TIA,
+> >
+> > 	Tobias
 >
->> Do you have any other "essential parts" in mind?
->
-> Showing or hiding images depending on cpu capabilities.
-> Essentially a 'title[64bit] install' and 'title[32bit] install'.
-> There is really no need to show 64bit kernels on my ibook.
-> So if you guys could extend the syntax to provide very simple
-> conditionals, that would be real useful.
+> There is no patch, I've been working on it on my own but I have
+> nothing ready as I had other things to do meanwhile. I have grub
+> sending bootp request and configuring its network interface with the
+> reply. The link between the file system and tftp is being done. I can
+> send you the code if you want to.
 
-Scripting support is planned.  Variable support is there already, but
-default some variables should be set by GRUB, like the processor,
-perhaps the amount of memory, time and date, etc.
-
-The most important thing that needs to be done in adding scripting
-support.
-
---
-Marco
+Yes, I would like to test the code or have a look at it. If it is not 
+too big (around 5MB is ok) you could mail it.
 
 
 
