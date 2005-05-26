@@ -1,35 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Db7JI-0003eF-Vm
-	for mharc-grub-devel@gnu.org; Wed, 25 May 2005 21:37:21 -0400
+	id 1DbCHu-0000WC-J3
+	for mharc-grub-devel@gnu.org; Thu, 26 May 2005 02:56:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Db7JB-0003WG-NR
-	for grub-devel@gnu.org; Wed, 25 May 2005 21:37:14 -0400
+	id 1DbCHl-0000PF-CB
+	for grub-devel@gnu.org; Thu, 26 May 2005 02:56:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Db7J8-0003UA-UT
-	for grub-devel@gnu.org; Wed, 25 May 2005 21:37:12 -0400
+	id 1DbCHi-0000NS-4f
+	for grub-devel@gnu.org; Thu, 26 May 2005 02:56:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Db7J8-0003Se-H8
-	for grub-devel@gnu.org; Wed, 25 May 2005 21:37:10 -0400
-Received: from [209.86.89.68] (helo=smtpauth08.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Db7DO-0000x1-Ft
-	for grub-devel@gnu.org; Wed, 25 May 2005 21:31:14 -0400
-Received: from [63.246.184.80] (helo=[192.168.0.101])
-	by smtpauth08.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1Db7Cr-00073o-EP
-	for grub-devel@gnu.org; Wed, 25 May 2005 21:30:41 -0400
-Mime-Version: 1.0 (Apple Message framework v622)
-In-Reply-To: <87ll63l07p.fsf@yahoo.it>
-References: <87ll63l07p.fsf@yahoo.it>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <cea287ad57bb8b4990c19da7a413d028@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Wed, 25 May 2005 20:30:43 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DbCHf-0000Lj-D5
+	for grub-devel@gnu.org; Thu, 26 May 2005 02:56:00 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DbCDp-0002uD-0i
+	for grub-devel@gnu.org; Thu, 26 May 2005 02:52:01 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 439EE9269
+	for <grub-devel@gnu.org>; Thu, 26 May 2005 08:51:25 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 29419-09 for <grub-devel@gnu.org>;
+	Thu, 26 May 2005 08:51:23 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 26961928A
+	for <grub-devel@gnu.org>; Thu, 26 May 2005 08:51:23 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id D1E37C048
+	for <grub-devel@gnu.org>; Thu, 26 May 2005 08:51:22 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.622)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79bcac76f30b8224f70b8dc51ba6529824350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.80
-Subject: Re: grub on ppc -- a CHRP script
+References: <20050509050526.GA18510@miracle> <20050513124307.GA13577@suse.de>
+	<64f2ea4622d8f5d4cdeafdd5bae03cb7@penguinppc.org>
+	<20050518195458.GA10996@suse.de> <87k6lpq4vm.fsf@student.han.nl>
+	<20050525165834.GA17726@suse.de>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Thu, 26 May 2005 08:51:22 +0200
+In-Reply-To: <20050525165834.GA17726@suse.de> (Olaf Hering's message of
+	"Wed, 25 May 2005 18:58:34 +0200")
+Message-ID: <87k6lma39x.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: [ppc] [patch] set environment from commandline
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,49 +54,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 May 2005 01:37:15 -0000
+X-List-Received-Date: Thu, 26 May 2005 06:56:08 -0000
 
-Hi!
+Olaf Hering <olh@suse.de> writes:
 
-On May 25, 2005, at 11:49 AM, Maurizio Boriani wrote:
+>  On Mon, May 23, Marco Gerards wrote:
 >
-> I tried grub2 on my ppc (apple iBook g3) but I don't
-> like to change openfw boot-device var every time (I use
-> the same laptop for my daily stuff) as suggested in
-> grub wiki.
+>> perhaps the amount of memory, time and date, etc.
 >
-> So written a CHRP script which permit to choose
-> yaboot or GRUB2, here it is:
-<snip>
+> Why would anyone care about that in a bootloader?
 
-Nice... I just wish such scripts could be simpler. :)
+Some people want to boot a specific OS depending on the time.  There
+have been a lot of requests for this.
 
-Personally I don't mind booting to OF and typing "boot hd:6,yaboot" as 
-needed, but that's just me. Perhaps you could add your script to the 
-wiki, maybe on its own page?
-
-> If someone isn't already doing, I'm going to write a reiserfs
-> module (let me know).
-
-There has been at least one request for that already, so I think it 
-would be welcome. Marco has done most of the filesystem stuff so far, 
-but I think is unavailable for further work until July.
-
-> Also what about multiboot specification support in grub2?
-> Is available (on ppc and ia32)? If not why ? :)
-
-The multiboot spec is still x86-specific. There is multiboot loader for 
-x86 in GRUB2, but I don't know how much testing it's seen. I am working 
-on a project which will eventually require multiboot for PPC, but as 
-far as I know there have been no other requests for it...
-
-If you are looking for things to work on, the PPC section of the TODO 
-list (http://www.autistici.org/grub/moin.cgi/TodoList) is up-to-date. I 
-have been working on the devalias filtering. Actually, I think the 
-devalias filtering was misprioritized (my fault), but there are a lot 
-of critical items on that list, some large, some small...
-
--Hollis
+--
+Marco
 
 
 
