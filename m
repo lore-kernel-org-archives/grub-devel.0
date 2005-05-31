@@ -1,43 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DdAGx-00062m-Cv
-	for mharc-grub-devel@gnu.org; Tue, 31 May 2005 13:11:23 -0400
+	id 1DdFoR-0000qe-M6
+	for mharc-grub-devel@gnu.org; Tue, 31 May 2005 19:06:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DdAGv-00061y-Nc
-	for grub-devel@gnu.org; Tue, 31 May 2005 13:11:21 -0400
+	id 1DdFoK-0000n5-Ni
+	for grub-devel@gnu.org; Tue, 31 May 2005 19:06:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DdAGv-00061T-2K
-	for grub-devel@gnu.org; Tue, 31 May 2005 13:11:21 -0400
+	id 1DdFoE-0000ie-1E
+	for grub-devel@gnu.org; Tue, 31 May 2005 19:06:09 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DdAGu-00061D-VF
-	for grub-devel@gnu.org; Tue, 31 May 2005 13:11:21 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DdAG8-0003WO-Ni
-	for grub-devel@gnu.org; Tue, 31 May 2005 13:10:33 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 0ABBA8D5D
-	for <grub-devel@gnu.org>; Tue, 31 May 2005 19:08:39 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 02981-06 for <grub-devel@gnu.org>;
-	Tue, 31 May 2005 18:09:14 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 3B9948DBF
-	for <grub-devel@gnu.org>; Tue, 31 May 2005 19:08:37 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id EF6A7C046
-	for <grub-devel@gnu.org>; Tue, 31 May 2005 19:08:36 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DdFoD-0000TK-9T
+	for grub-devel@gnu.org; Tue, 31 May 2005 19:06:05 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DdFgr-0003iM-3I
+	for grub-devel@gnu.org; Tue, 31 May 2005 18:58:29 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id CCB22FF78295
+	for <grub-devel@gnu.org>; Wed,  1 Jun 2005 00:56:31 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	31 May 05 22:56:31 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <429C6B12.4080608@inma.ucl.ac.be> <429C949E.1080700@inma.ucl.ac.be>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 31 May 2005 19:08:37 +0200
-In-Reply-To: <429C949E.1080700@inma.ucl.ac.be> (Vincent Guffens's message of
-	"Tue, 31 May 2005 18:45:18 +0200")
-Message-ID: <871x7ncoh6.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+Date: Wed, 1 Jun 2005 00:56:30 +0200
+User-Agent: KMail/1.7.2
+References: <429C6B12.4080608@inma.ucl.ac.be>
+In-Reply-To: <429C6B12.4080608@inma.ucl.ac.be>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200506010056.30654.okuji@enbug.org>
 Subject: Re: network support : memory management problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,34 +44,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 May 2005 17:11:22 -0000
+X-List-Received-Date: Tue, 31 May 2005 23:06:15 -0000
 
-Vincent Guffens <guffens@inma.ucl.ac.be> writes:
+On Tuesday 31 May 2005 15:48, Vincent Guffens wrote:
+> but depending on where in the code I free my data blocks, I sometimes
+> get a  "free magic is broken" fatal error msg from grub_free().
 
-> it looks like the problem is gone. I changed the way I allocate the
-> memory to hold a block. I changed from:
->
-> int load_block ()
-> 	char * p = (char *) grub_malloc(len*sizeof(char));
->
-> to
->
-> int load_block ()
-> 	char * p;
-> [...]
-> p = (char *) grub_malloc(len*sizeof(char));
+Usually, it is due to a buffer overrun or underrun.
 
-This code is just the same.  I think the problem is still there but
-just does not show up anymore.  I have seen a similar error before,
-but I did not have the time to debug it.
+> Does someone has an idea ? Is there some documentation available about
+> the mm in grub2 ?
 
-> but still, I would be interested in documentation about the memory
-> layout and the memory management of grub2, if available.
+It is a typical (simple) malloc implementation. You can look at any textbook 
+or web site about heap management to get ideas. The extensions are to always 
+use magic to detect overrun / underrun, and to support multiple 
+non-contiguous free regions. Have a look at the code. It is very small.
 
-AFAIK there is none.  But you can ask specific questions of course.
-
---
-Marco
-
+Okuji
 
 
