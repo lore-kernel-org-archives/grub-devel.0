@@ -1,38 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DgWKa-0003Pr-3L
-	for mharc-grub-devel@gnu.org; Thu, 09 Jun 2005 19:21:00 -0400
+	id 1DhOLR-0005hN-NQ
+	for mharc-grub-devel@gnu.org; Sun, 12 Jun 2005 05:01:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DgWKE-0003KT-55
-	for grub-devel@gnu.org; Thu, 09 Jun 2005 19:20:38 -0400
+	id 1DhOJX-0005b3-7P
+	for grub-devel@gnu.org; Sun, 12 Jun 2005 04:59:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DgWK9-0003Hh-7Y
-	for grub-devel@gnu.org; Thu, 09 Jun 2005 19:20:33 -0400
+	id 1DhOJS-0005a2-QR
+	for grub-devel@gnu.org; Sun, 12 Jun 2005 04:59:27 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DgWJy-0003D6-R9
-	for grub-devel@gnu.org; Thu, 09 Jun 2005 19:20:23 -0400
-Received: from [130.104.239.239] (helo=sprbodj.inma.ucl.ac.be)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DgWAF-0006Ar-3N
-	for grub-devel@gnu.org; Thu, 09 Jun 2005 19:10:19 -0400
-Received: from inma.ucl.ac.be (localhost.localdomain [127.0.0.1])
-	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id 6E16019C8230
-	for <grub-devel@gnu.org>; Fri, 10 Jun 2005 01:09:57 +0200 (CEST)
-From: "Vincent Guffens" <guffens@inma.ucl.ac.be>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 10 Jun 2005 01:09:57 +0200
-Message-Id: <20050609230545.M85450@auto.ucl.ac.be>
-In-Reply-To: <87acm0prkj.fsf@student.han.nl>
-References: <429C6B12.4080608@inma.ucl.ac.be> <429C949E.1080700@inma.ucl.ac.be>
-	<871x7ncoh6.fsf@student.han.nl> <42A41F7E.6040403@inma.ucl.ac.be>
-	<87acm0prkj.fsf@student.han.nl>
-X-Mailer: Open WebMail 2.51 20050228
-X-OriginatingIP: 65.166.121.198 (guffens)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DhOJS-0005UD-Jw
+	for grub-devel@gnu.org; Sun, 12 Jun 2005 04:59:26 -0400
+Received: from [194.67.23.121] (helo=mx1.mail.ru)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DhOFU-00079a-34
+	for grub-devel@gnu.org; Sun, 12 Jun 2005 04:55:20 -0400
+Received: from [83.76.15.210] (port=3344 helo=[192.168.1.100])
+	by mx1.mail.ru with esmtp id 1DhOEf-000E4S-00
+	for grub-devel@gnu.org; Sun, 12 Jun 2005 12:54:29 +0400
+Message-ID: <42ABF841.1050706@list.ru>
+Date: Sun, 12 Jun 2005 10:54:25 +0200
+From: Serbinenko Vladimir <serbinenko.vova@list.ru>
+User-Agent: Mozilla Thunderbird 1.0.2-1.3.2 (X11/20050324)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=iso-8859-1
-X-ucl-inma-MailScanner-Information: Please contact the ISP for more information
-X-ucl-inma-MailScanner: Found to be clean
-X-MailScanner-From: guffens@inma.ucl.ac.be
-Subject: Re: network support : memory management problem
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <429C6B12.4080608@inma.ucl.ac.be>
+	<429C949E.1080700@inma.ucl.ac.be>	<871x7ncoh6.fsf@student.han.nl>
+	<42A41F7E.6040403@inma.ucl.ac.be>	<87acm0prkj.fsf@student.han.nl>
+	<20050609230545.M85450@auto.ucl.ac.be>
+In-Reply-To: <20050609230545.M85450@auto.ucl.ac.be>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Subject: Scripting and keystrokes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,46 +43,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Jun 2005 23:20:40 -0000
+X-List-Received-Date: Sun, 12 Jun 2005 09:01:24 -0000
 
-On Wed, 08 Jun 2005 21:38:20 +0200, Marco Gerards wrote
-> Vincent Guffens <guffens@inma.ucl.ac.be> writes:
-> 
-> > I have tested three different card: Tulip, e1000, nforce2 as well as
-> > three compilers: gcc-2.95, gcc-3.0, gcc-3.3 However, the memory
-> > problem is still there, and I have no idea where it comes from. It
-> > varies depending on the compiler, the optimization flag, and some very
-> > small changes in the code. But it is always possible to find one
-> > combination of these for which the problem appears after loading a
-> > linux kernel or after the command boot or after a cat of a text file
-> > in the loopback device.
-> 
-> It can even be in some other code you did not write...  If you can
-> reproduce this problem easily, it would be very nice.
+Hello all. I'm back. I wrote nothing last time because I was quite busy.
+2 themes I'd like to speak of:
+1) Scripting: how make it: three possibilities
+    a) Hand written
+    b) Bison with 2 branches: one executes directly and other saves the
+commands that are for later execution
+             **UGLY**
+    c) Convert with bison to the structure like
 
-yes, it is easy to reproduce, if you want to try by yourslef, you can find 
-the code here:
+    enum grub_script_cmd_type
+{GRUB_SCRIPT_CMD_TYPE_COMMAND,GRUB_SCRIPT_CMD_TYPE_FOR_IN, <...>};
 
-http://www.auto.ucl.ac.be/~guffens/grub2_netboot/index.html
+    struct grub_script_for_in
+       {
+          char *var;
+          char **list;
+          grub_script_cmd *loop_begin;
+          grub_script_cmd *skip_loop;
+       }
+  
+    struct grub_script_cmd
+        {
+             grub_script_cmd_type type;
+             union
+                {
+                   char *command;
+                   grub_script_for_in for_in;
+                   <...>
+                }
+        }
 
-I will try again next week to find where the problem comes from.
+*GOOD SOLUTION IMHO*
 
-> 
-> --
-> Marco
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Which scripting: I propose to make bash-like scripting and make it so
+close as possible to bash
+
+2) Keystrokes: emulation of keypress: just write keys in buffer before
+booting. I propose to add array of functions grub_preboot that will be
+launched between grub_machine_fini and grub_loader_boot_func and
+functions grub_add_preboot and grub_remove_preboot
+And command syntax like:
+keystroke [<first key> [<second key> [...]]]
+Example
+keystroke h e l l o
+Space is needed because some keys can't be written with one symbol like:
+F1, insert, ...
+ex:
+keystroke F8 down enter
+
+I'm ready to write both scripting and keystroke.
 
 
-
-
---
-         Vincent Guffens
-         UCL/CESAME  +32 10 47 80 30 
-         Euler Building A017
-
+                                                                        
+                                                            Vladimir
+Serbinenko
 
 
