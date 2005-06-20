@@ -1,34 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DkJ45-0003po-Qf
-	for mharc-grub-devel@gnu.org; Mon, 20 Jun 2005 05:59:38 -0400
+	id 1DkK2j-0007Xy-9P
+	for mharc-grub-devel@gnu.org; Mon, 20 Jun 2005 07:02:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DkJ43-0003pE-AV
-	for grub-devel@gnu.org; Mon, 20 Jun 2005 05:59:35 -0400
+	id 1DkK2b-0007Tz-F3
+	for grub-devel@gnu.org; Mon, 20 Jun 2005 07:02:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DkJ41-0003oS-8p
-	for grub-devel@gnu.org; Mon, 20 Jun 2005 05:59:34 -0400
+	id 1DkK2X-0007Rh-KM
+	for grub-devel@gnu.org; Mon, 20 Jun 2005 07:02:07 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DkJ2J-0003QW-6S
-	for grub-devel@gnu.org; Mon, 20 Jun 2005 05:57:47 -0400
-Received: from [62.108.224.101] (helo=elisya)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DkIm0-0003YH-0M
-	for grub-devel@gnu.org; Mon, 20 Jun 2005 05:40:56 -0400
-Received: from localhost.member.fsf.org (localhost [127.0.0.1])
-	by elisya (Postfix) with ESMTP id 751FA131B2
-	for <grub-devel@gnu.org>; Mon, 20 Jun 2005 11:38:51 +0200 (CEST)
-X-From-Line: nobody Mon Jun 20 11:34:22 2005
-From: Maurizio Boriani <baux@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DkK2V-0007L2-S1
+	for grub-devel@gnu.org; Mon, 20 Jun 2005 07:02:04 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DkJxO-0000X2-RK
+	for grub-devel@gnu.org; Mon, 20 Jun 2005 06:56:47 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 3CBC0FA194B3
+	for <grub-devel@gnu.org>; Mon, 20 Jun 2005 12:54:03 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	20 Jun 05 10:54:02 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87ll63l07p.fsf@yahoo.it> <87sm0aa3gb.fsf@student.han.nl>
-	<87ekbutpky.fsf@yahoo.it>
-Date: Mon, 20 Jun 2005 11:34:18 +0200
-In-Reply-To: <87ekbutpky.fsf@yahoo.it> (Maurizio Boriani's message of "Thu,
-	26 May 2005 09:26:53 +0200")
-User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.4 (gnu/linux)
-Content-Type: text/plain; charset=us-ascii
-Message-ID: <87hdftgyfo.fsf@localhost.i-did-not-set--mail-host-address--so-tickle-me>
+Date: Mon, 20 Jun 2005 12:54:00 +0200
+User-Agent: KMail/1.7.2
+References: <87vf4dl4kc.fsf@student.han.nl>
+In-Reply-To: <87vf4dl4kc.fsf@student.han.nl>
 MIME-Version: 1.0
-Subject: Re: grub on ppc -- a CHRP script
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200506201254.00142.okuji@enbug.org>
+Subject: Re: XFS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,28 +44,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Jun 2005 09:59:36 -0000
+X-List-Received-Date: Mon, 20 Jun 2005 11:02:15 -0000
 
->>>>> "Maurizio" == Maurizio Boriani <baux@gnu.org> writes:
+On Friday 17 June 2005 11:23, Marco Gerards wrote:
+> After not hacking for a long time, I am finally back to hacking.
 
-    >>> If someone isn't already doing, I'm going to write a reiserfs
-    >>> module (let me know).
+Very nice!
 
-    Marco> It was on my todo, but I won't have the time for it anytime
-    Marco> soon.  So, feel free to work on this.
+> At the moment I am working on XFS support for GRUB 2.  If someone
+> knows about some good XFS documentation that can not be found on the
+> XFS website, please tell me.
 
-    Maurizio> ok, apply for this :)
+This is an introductory article on XFS:
 
-due to an heavy real life work activity, I will not be able to hack 
-on this until September. So, feel free to work on reiserfs grub module.
+http://www-106.ibm.com/developerworks/linux/library/l-fs9.html
 
-bye
+But I guess only the SGI's web site and the source code meet your purpose. The 
+XFS implementation in GRUB Legacy are also worth seeing, but this depends on 
+i386.
 
+If you finish XFS support, it would be extremely valuable for me, because I 
+use XFS in my laptop, so it is the "last mile" of using GRUB 2 in my real 
+life. I am glad to help testing your code.
 
--- 
-Maurizio Boriani 
-GPG key: 0xCC0FBF8F
- => E429 A37C 5259 763C 9DEE  FC8B 5D61 C796 CC0F BF8F <=
-
+Okuji
 
 
