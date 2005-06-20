@@ -1,33 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DjdpP-0007JM-Pp
-	for mharc-grub-devel@gnu.org; Sat, 18 Jun 2005 09:57:44 -0400
+	id 1DkJ45-0003po-Qf
+	for mharc-grub-devel@gnu.org; Mon, 20 Jun 2005 05:59:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DjdpM-0007Hd-2M
-	for grub-devel@gnu.org; Sat, 18 Jun 2005 09:57:40 -0400
+	id 1DkJ43-0003pE-AV
+	for grub-devel@gnu.org; Mon, 20 Jun 2005 05:59:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DjdpF-0007D8-7H
-	for grub-devel@gnu.org; Sat, 18 Jun 2005 09:57:36 -0400
+	id 1DkJ41-0003oS-8p
+	for grub-devel@gnu.org; Mon, 20 Jun 2005 05:59:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DjdpD-0007Bt-8Y
-	for grub-devel@gnu.org; Sat, 18 Jun 2005 09:57:31 -0400
-Received: from [194.67.23.122] (helo=mx2.mail.ru)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DjdlE-0008J3-Pq
-	for grub-devel@gnu.org; Sat, 18 Jun 2005 09:53:25 -0400
-Received: from [83.77.2.243] (port=3540 helo=[192.168.1.100])
-	by mx2.mail.ru with esmtp id 1Djdj1-0008xE-00
-	for grub-devel@gnu.org; Sat, 18 Jun 2005 17:51:08 +0400
-Message-ID: <42B426C7.5010002@list.ru>
-Date: Sat, 18 Jun 2005 15:51:03 +0200
-From: Serbinenko Vladimir <serbinenko.vova@list.ru>
-User-Agent: Mozilla Thunderbird 1.0.2-1.3.2 (X11/20050324)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DkJ2J-0003QW-6S
+	for grub-devel@gnu.org; Mon, 20 Jun 2005 05:57:47 -0400
+Received: from [62.108.224.101] (helo=elisya)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DkIm0-0003YH-0M
+	for grub-devel@gnu.org; Mon, 20 Jun 2005 05:40:56 -0400
+Received: from localhost.member.fsf.org (localhost [127.0.0.1])
+	by elisya (Postfix) with ESMTP id 751FA131B2
+	for <grub-devel@gnu.org>; Mon, 20 Jun 2005 11:38:51 +0200 (CEST)
+X-From-Line: nobody Mon Jun 20 11:34:22 2005
+From: Maurizio Boriani <baux@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42B36238.8040204@inma.ucl.ac.be>
-In-Reply-To: <42B36238.8040204@inma.ucl.ac.be>
+References: <87ll63l07p.fsf@yahoo.it> <87sm0aa3gb.fsf@student.han.nl>
+	<87ekbutpky.fsf@yahoo.it>
+Date: Mon, 20 Jun 2005 11:34:18 +0200
+In-Reply-To: <87ekbutpky.fsf@yahoo.it> (Maurizio Boriani's message of "Thu,
+	26 May 2005 09:26:53 +0200")
+User-Agent: Gnus/5.1006 (Gnus v5.10.6) Emacs/21.4 (gnu/linux)
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Subject: Ext2fs support bug
+Message-ID: <87hdftgyfo.fsf@localhost.i-did-not-set--mail-host-address--so-tickle-me>
+MIME-Version: 1.0
+Subject: Re: grub on ppc -- a CHRP script
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,37 +41,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Jun 2005 13:57:41 -0000
+X-List-Received-Date: Mon, 20 Jun 2005 09:59:36 -0000
 
-I create grub image like:
-I have: /home/vova/grub/mnt is a mount point of /home/vova/grub/grub.img
-$prefix=/home/vova/grub/inst
+>>>>> "Maurizio" == Maurizio Boriani <baux@gnu.org> writes:
 
-I run:
-from $prefix/sbin:
+    >>> If someone isn't already doing, I'm going to write a reiserfs
+    >>> module (let me know).
 
-../bin/grub-mkimage -v -o ./core.img chain ext2
-mount /home/vova/grub/mnt/
-cp ../share/grub/i386-pc/* ../../mnt/boot/grub/
-cp ./core.img ../../mnt/boot/grub
-umount /home/vova/grub/mnt/
-mount /home/vova/grub/mnt/
-sync && ./grub-setup -m ./device.map --root-device=\(fd0\) \(fd0\) -d
-/home/vova/grub/mnt/boot/grub/ && sync
-umount /home/vova/grub/mnt
+    Marco> It was on my todo, but I won't have the time for it anytime
+    Marco> soon.  So, feel free to work on this.
 
-And from /home/vova/grub:
-qemu -fda ./grub.img
-And I recieve:
-Welcome to GRUB
+    Maurizio> ok, apply for this :)
 
-unaligned pointer 0x7fef8
+due to an heavy real life work activity, I will not be able to hack 
+on this until September. So, feel free to work on reiserfs grub module.
 
-When I reformat my image file like fat and replace ext2 with fat it
-works fine so I suppose it's ext2fs bug.
+bye
 
-Vladimir
 
-P.S. I use GRUB2 CVS
+-- 
+Maurizio Boriani 
+GPG key: 0xCC0FBF8F
+ => E429 A37C 5259 763C 9DEE  FC8B 5D61 C796 CC0F BF8F <=
+
 
 
