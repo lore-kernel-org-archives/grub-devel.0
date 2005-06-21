@@ -1,34 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DkaMO-0007Rr-HA
-	for mharc-grub-devel@gnu.org; Tue, 21 Jun 2005 00:27:41 -0400
+	id 1DkhTm-0003fg-4M
+	for mharc-grub-devel@gnu.org; Tue, 21 Jun 2005 08:03:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DkaM8-0007Nh-Ol
-	for grub-devel@gnu.org; Tue, 21 Jun 2005 00:27:25 -0400
+	id 1DkhTh-0003e1-Pa
+	for grub-devel@gnu.org; Tue, 21 Jun 2005 08:03:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DkaM1-0007KE-7U
-	for grub-devel@gnu.org; Tue, 21 Jun 2005 00:27:18 -0400
+	id 1DkhTe-0003cn-Dq
+	for grub-devel@gnu.org; Tue, 21 Jun 2005 08:03:39 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DkaLz-0007CE-UG
-	for grub-devel@gnu.org; Tue, 21 Jun 2005 00:27:15 -0400
-Received: from [207.69.195.66] (helo=pop-canoe.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Dka76-0007OY-Us
-	for grub-devel@gnu.org; Tue, 21 Jun 2005 00:11:53 -0400
-Received: from user-0vvde2g.cable.mindspring.com ([63.246.184.80] helo=miracle)
-	by pop-canoe.atl.sa.earthlink.net with esmtp (Exim 3.36 #10)
-	id 1Dka4L-0000xa-00
-	for grub-devel@gnu.org; Tue, 21 Jun 2005 00:09:01 -0400
-Received: from hollis by miracle with local (Exim 3.36 #1 (Debian))
-	id 1DkZwJ-0006VN-00
-	for <grub-devel@gnu.org>; Mon, 20 Jun 2005 23:00:43 -0500
-Date: Mon, 20 Jun 2005 23:00:43 -0500
-To: grub-devel@gnu.org
-Message-ID: <20050621040043.GA25005@miracle>
-Mime-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DkhTY-0003cI-Rd
+	for grub-devel@gnu.org; Tue, 21 Jun 2005 08:03:33 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DkhGF-0001vp-7g
+	for grub-devel@gnu.org; Tue, 21 Jun 2005 07:49:47 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id F2CB5877D
+	for <grub-devel@gnu.org>; Tue, 21 Jun 2005 13:46:50 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 06078-08 for <grub-devel@gnu.org>;
+	Tue, 21 Jun 2005 12:50:17 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id D9ADB839B
+	for <grub-devel@gnu.org>; Tue, 21 Jun 2005 13:46:48 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 96994C047
+	for <grub-devel@gnu.org>; Tue, 21 Jun 2005 13:46:48 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <87ll63l07p.fsf@yahoo.it> <87sm0aa3gb.fsf@student.han.nl>
+	<87ekbutpky.fsf@yahoo.it>
+	<74ba2e742aeadc2b294e38a43883ea72@penguinppc.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 21 Jun 2005 13:46:59 +0200
+In-Reply-To: <74ba2e742aeadc2b294e38a43883ea72@penguinppc.org> (Hollis
+	Blanchard's message of "Mon, 20 Jun 2005 21:58:55 -0500")
+Message-ID: <87d5qgexu4.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.6+20040907i
-From: Hollis Blanchard <hollis@penguinppc.org>
-Subject: [patch] printf long format
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: PPC multiboot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,8 +53,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Jun 2005 04:27:29 -0000
+X-List-Received-Date: Tue, 21 Jun 2005 12:03:43 -0000
 
+Hollis Blanchard <hollis@penguinppc.org> writes:
+
+> On May 26, 2005, at 2:26 AM, Maurizio Boriani wrote:
+>>
+>>>> Also what about multiboot specification support in grub2?  Is
+>>>> available (on ppc and ia32)? If not why ? :)
+>>
+>>     Marco> Not yet on the PPC.  This is something I'd like to work on
+>>     Marco> during my summer holidays.
+>>
+>> ok :)
+>
+> Has anybody looked at multiboot for PPC yet? I think I'm getting close
+> to needing it for work, so if not I may just temporarily hack
+> something, using the existing x86-centric data structures.
+
+Not yet.
+
+--
+Marco
 
 
 
