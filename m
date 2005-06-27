@@ -1,46 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DmpN5-0007qX-Ll
-	for mharc-grub-devel@gnu.org; Mon, 27 Jun 2005 04:53:40 -0400
+	id 1Dmsnv-00070x-Fl
+	for mharc-grub-devel@gnu.org; Mon, 27 Jun 2005 08:33:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DmpN0-0007mn-O0
-	for grub-devel@gnu.org; Mon, 27 Jun 2005 04:53:35 -0400
+	id 1Dmsnu-0006yi-12
+	for grub-devel@gnu.org; Mon, 27 Jun 2005 08:33:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DmpMq-0007ef-Kj
-	for grub-devel@gnu.org; Mon, 27 Jun 2005 04:53:25 -0400
+	id 1Dmsm9-00061N-KM
+	for grub-devel@gnu.org; Mon, 27 Jun 2005 08:31:47 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DmpAd-00060n-Tm
-	for grub-devel@gnu.org; Mon, 27 Jun 2005 04:40:48 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DmpDu-0006vr-5n
-	for grub-devel@gnu.org; Mon, 27 Jun 2005 04:44:10 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id EA5BC89CF
-	for <grub-devel@gnu.org>; Mon, 27 Jun 2005 10:39:49 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 13629-08 for <grub-devel@gnu.org>;
-	Mon, 27 Jun 2005 09:44:05 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id D977B8836
-	for <grub-devel@gnu.org>; Mon, 27 Jun 2005 10:39:47 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 7E515C045
-	for <grub-devel@gnu.org>; Mon, 27 Jun 2005 10:39:47 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <2d5a560e06481e7a00c3495609cc49c9@penguinppc.org>
-	<1119355494.3293.23.camel@enki.eridu> <874qbrg1bl.fsf@student.han.nl>
-	<92ba99fdb9609a75ebcff6b6ed96d50b@penguinppc.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Mon, 27 Jun 2005 10:40:13 +0200
-In-Reply-To: <92ba99fdb9609a75ebcff6b6ed96d50b@penguinppc.org> (Hollis
-	Blanchard's message of "Thu, 23 Jun 2005 20:46:45 -0500")
-Message-ID: <87r7eo42he.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Dmsm6-0005cY-Py
+	for grub-devel@gnu.org; Mon, 27 Jun 2005 08:31:42 -0400
+Received: from [130.104.239.239] (helo=sprbodj.inma.ucl.ac.be)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DmsY2-0007mF-Aa
+	for grub-devel@gnu.org; Mon, 27 Jun 2005 08:17:10 -0400
+Received: from [130.104.239.234] (pc-babaorom.inma.ucl.ac.be [130.104.239.234])
+	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id 3802C19C81FE
+	for <grub-devel@gnu.org>; Mon, 27 Jun 2005 14:12:46 +0200 (CEST)
+Message-ID: <42BFED32.9000300@inma.ucl.ac.be>
+Date: Mon, 27 Jun 2005 14:12:34 +0200
+From: Vincent Guffens <guffens@inma.ucl.ac.be>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.7.3) Gecko/20040913
+X-Accept-Language: en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: Apple partition map bug
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ucl-inma-MailScanner-Information: Please contact the ISP for more information
+X-ucl-inma-MailScanner: Found to be clean
+X-MailScanner-From: guffens@inma.ucl.ac.be
+Subject: rmll - grub2 presentation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,30 +41,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Jun 2005 08:53:36 -0000
+X-List-Received-Date: Mon, 27 Jun 2005 12:33:34 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+hi,
 
-> On Jun 21, 2005, at 10:46 AM, Marco Gerards wrote:
->>
->> You can always use the raw disk, in which case it will be detected as
->> iso9660.  So in this case:
->>
->> foo (cd)/
->> instead of:
->> foo (cd,0)/
->
-> I assume you're implying tab-completion here. I just want a command to
-> list all partitions on the CD. It seems there is no such command?
-> Tab-completion feels awkward for this...
+I saw on the wiki that a presentation about grub2 is schedulled during 
+the RMLL.
 
-No, what I mean is that the CDROM can be accessed directly without
-using partitions.
+Do you have more info about that such as when and where ? From here, 
+Dijon is on the way to hollidays so I might possibly go there, and it 
+would be great to meet people involved in grub devel.
 
-For listing disks and partitions you can use the ls command, IIRC.
+Thanks,
 
---
-Marco
 
+-- 
+				Vincent Guffens
+				PhD Student UCL/CESAME
+				tel:   +32 10 47 80 30
+Value your freedom, or you will lose it, teaches history.
+"Don't bother us with politics," respond those who don't want to learn.
+	      	-- Richard M. Stallman
 
 
