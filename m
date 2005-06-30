@@ -1,45 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Dnvtk-0006yn-5n
-	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2005 06:03:56 -0400
+	id 1DnwVy-0008Ii-FH
+	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2005 06:43:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DnvtZ-0006ta-7h
-	for grub-devel@gnu.org; Thu, 30 Jun 2005 06:03:45 -0400
+	id 1DnwVk-0008BN-SH
+	for grub-devel@gnu.org; Thu, 30 Jun 2005 06:43:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DnvtS-0006qr-Ub
-	for grub-devel@gnu.org; Thu, 30 Jun 2005 06:03:41 -0400
+	id 1DnwUq-0007iE-3C
+	for grub-devel@gnu.org; Thu, 30 Jun 2005 06:42:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DnvtS-0006oU-K1
-	for grub-devel@gnu.org; Thu, 30 Jun 2005 06:03:38 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DnvwV-0007Eb-UE
-	for grub-devel@gnu.org; Thu, 30 Jun 2005 06:06:48 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 85A7E8DD6
-	for <grub-devel@gnu.org>; Thu, 30 Jun 2005 12:01:45 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 02714-05 for <grub-devel@gnu.org>;
-	Thu, 30 Jun 2005 11:06:25 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 1C0D78DF1
-	for <grub-devel@gnu.org>; Thu, 30 Jun 2005 12:01:43 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id B175EC047
-	for <grub-devel@gnu.org>; Thu, 30 Jun 2005 12:01:42 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050629083358.250134cc@localhost> <42C2BC69.8080102@yahoo.fr>
-	<42C2C55F.9010203@yahoo.fr>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 30 Jun 2005 12:01:42 +0200
-In-Reply-To: <42C2C55F.9010203@yahoo.fr> (Vincent Pelletier's message of
-	"Wed, 29 Jun 2005 17:59:27 +0200")
-Message-ID: <87irzwf9ix.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DnwNk-0006JK-7X
+	for grub-devel@gnu.org; Thu, 30 Jun 2005 06:34:56 -0400
+Received: from [217.12.11.36] (helo=smtp005.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1DnwL3-0001Nd-07
+	for grub-devel@gnu.org; Thu, 30 Jun 2005 06:32:09 -0400
+Received: (qmail 83530 invoked from network); 30 Jun 2005 10:27:07 -0000
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.188.212 with
+	plain)
+	by smtp005.mail.ukl.yahoo.com with SMTP; 30 Jun 2005 10:27:06 -0000
+Message-ID: <42C3C8FC.6050600@yahoo.fr>
+Date: Thu, 30 Jun 2005 12:27:08 +0200
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20050629083358.250134cc@localhost>
+	<42C2BC69.8080102@yahoo.fr>	<42C2C55F.9010203@yahoo.fr>
+	<87irzwf9ix.fsf@student.han.nl>
+In-Reply-To: <87irzwf9ix.fsf@student.han.nl>
+X-Enigmail-Version: 0.91.0.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: [PATCH] grub2: commands/cmp.c: grub_cmd_cmp()
+Content-Transfer-Encoding: 7bit
+Subject: Re: [Bulk] Re: [PATCH] grub2: commands/cmp.c: grub_cmd_cmp()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,43 +44,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jun 2005 10:03:50 -0000
+X-List-Received-Date: Thu, 30 Jun 2005 10:43:23 -0000
 
-Vincent Pelletier <subdino2004@yahoo.fr> writes:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Hi Vincent,
+Marco Gerards wrote:
+> I think BUFFER_SIZE would be a better name.  Another size can be
+> used.  Perhaps it is better to use a bigger buffer size?
 
-Thanks for your patch.  It looks ok to me.  A few small comments...
+As we read from a block device, I think the best size would be a
+multiple of the block size... But yes, it could be named buffer size.
+And it could even be dynamicaly allocated, to prevent using too much
+space on stack.
 
+> Huh?
 
-> 2005-06-29  Vincent Pelletier  <subdino2004@yahoo.fr>
->
->     * commands/cmp.c
->       (grub_cmd_cmp): Close the right file at the right time.  Compare
->       only data just read.  Don't report files of different size as
->       identical.  (BLOCK_SIZE): New macro.
+Some remains from a change-and-undo... I'll send a new patch with a
+correct changelog :).
 
-The (BLOCK_SIZE) stuff should be put on a new line.
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
 
-I think BUFFER_SIZE would be a better name.  Another size can be
-used.  Perhaps it is better to use a bigger buffer size?
+iD8DBQFCw8j8FEQoKRQyjtURApAVAKCUiOSXjhRmv5Sy/Hkct/9rqZjapwCeNZws
+iYms73xiAlh3TMEgfIoctA4=
+=+ko/
+-----END PGP SIGNATURE-----
 
+	
 
->  
->    if (grub_file_size (file1) != grub_file_size (file2))
-> -    grub_printf ("Differ in size: %d [%s], %d [%s]\n", 
-> -		 grub_file_size (file1), args[0], 
-> -		 grub_file_size (file2), args[1]);
-> +    {
-> +      grub_printf ("Differ in size: %d [%s], %d [%s]\n", 
-> +		   grub_file_size (file1), args[0], 
-> +		   grub_file_size (file2), args[1]);
-> +    }
-
-Huh?
-
-Thanks,
-Marco
+	
+		
+___________________________________________________________________________ 
+Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
+Téléchargez cette version sur http://fr.messenger.yahoo.com
 
 
 
