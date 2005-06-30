@@ -1,34 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Dnf6l-0005wH-6Y
-	for mharc-grub-devel@gnu.org; Wed, 29 Jun 2005 12:08:15 -0400
+	id 1DnmuE-0006zW-IO
+	for mharc-grub-devel@gnu.org; Wed, 29 Jun 2005 20:27:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Dnf6c-0005ra-CY
-	for grub-devel@gnu.org; Wed, 29 Jun 2005 12:08:06 -0400
+	id 1Dnmtq-0006uK-58
+	for grub-devel@gnu.org; Wed, 29 Jun 2005 20:27:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Dnf6T-0005mN-5l
-	for grub-devel@gnu.org; Wed, 29 Jun 2005 12:08:01 -0400
+	id 1Dnmth-0006qq-4S
+	for grub-devel@gnu.org; Wed, 29 Jun 2005 20:27:22 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Dnf6S-0005hp-LI
-	for grub-devel@gnu.org; Wed, 29 Jun 2005 12:07:56 -0400
-Received: from [217.12.11.34] (helo=smtp003.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1Dnf2s-0004rH-80
-	for grub-devel@gnu.org; Wed, 29 Jun 2005 12:04:14 -0400
-Received: (qmail 39771 invoked from network); 29 Jun 2005 15:59:23 -0000
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.164.58 with
-	plain)
-	by smtp003.mail.ukl.yahoo.com with SMTP; 29 Jun 2005 15:59:22 -0000
-Message-ID: <42C2C55F.9010203@yahoo.fr>
-Date: Wed, 29 Jun 2005 17:59:27 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Dnmtf-0006kw-R6
+	for grub-devel@gnu.org; Wed, 29 Jun 2005 20:27:15 -0400
+Received: from [200.19.162.16] (helo=leao.natalnet.br)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1Dnmhu-0007PH-0Y
+	for grub-devel@gnu.org; Wed, 29 Jun 2005 20:15:06 -0400
+Received: from localhost (storm.dca.ufrn.br [10.13.99.250])
+	by leao.natalnet.br (8.12.8/8.12.8) with ESMTP id j5U09sPp031735
+	for <grub-devel@gnu.org>; Wed, 29 Jun 2005 21:09:55 -0300
+Date: Wed, 29 Jun 2005 21:09:53 -0300
+From: Rodrigo =?ISO-8859-1?Q?Steinm=FCller?= Wanderley <rwanderley@natalnet.br>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050629083358.250134cc@localhost> <42C2BC69.8080102@yahoo.fr>
+Message-ID: <20050629210953.33ccb599@localhost>
 In-Reply-To: <42C2BC69.8080102@yahoo.fr>
-X-Enigmail-Version: 0.91.0.0
-Content-Type: multipart/mixed; boundary="------------060501060409010707070301"
-Subject: [PATCH] grub2: commands/cmp.c: grub_cmd_cmp()
+References: <20050629083358.250134cc@localhost>
+	<42C2BC69.8080102@yahoo.fr>
+Organization: NatalNet - UFRN
+X-Mailer: Sylpheed-Claws 1.0.4 (GTK+ 1.2.10; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Natalnet-MailScanner-Information: Please contact the administrator for more
+	information
+X-Natalnet-MailScanner: Found to be clean
+X-Natalnet-MailScanner-SpamCheck: not spam, SpamAssassin (score=-100,
+	required 7, USER_IN_WHITELIST -100.00)
+Subject: Re: [Bulk] grub2: commands/cmp.c: grub_cmd_cmp()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,152 +47,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jun 2005 16:08:08 -0000
+X-List-Received-Date: Thu, 30 Jun 2005 00:27:34 -0000
 
-This is a multi-part message in MIME format.
---------------060501060409010707070301
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Hi Vicent,
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+29/06 as 17:21: Vincent escreveu:
 
-Vincent Pelletier wrote:
-> nb: I haven't tested these changes beyond "make", but I think they are
-> trivial enough to be trusted...
+VP> Please tell me if this
+VP> patch is ok for you.
 
-My baaad...
-There were 2 bugs left :
-- -If the file size isn't a multiple of 512 bytes, we would read
-non-initialised or non-updated memory (so it only affects results on
-files whom size is < 512)
-- -"The files are identical." is displayed when file size differ (was
-corrected in Wanderley's version)
+Looks fine!  thanks.
 
-Reminds me Hagakure :
-"Matters of small concern should be considered seriously".
+Rodrigo Wanderley
 
-I'm not sure if it is right to add a macro definition for block size,
-and wether the name is good.
-
-2005-06-29  Vincent Pelletier  <subdino2004@yahoo.fr>
-
-    * commands/cmp.c
-      (grub_cmd_cmp): Close the right file at the right time.  Compare
-      only data just read.  Don't report files of different size as
-      identical.  (BLOCK_SIZE): New macro.
------BEGIN PGP SIGNATURE-----
+-- 
+-----BEGIN PGP PUBLIC KEY BLOCK-----
 Version: GnuPG v1.4.1 (GNU/Linux)
 
-iD8DBQFCwsVfFEQoKRQyjtURApNOAKC4bO41ca3vX/m64aIy4hIvjIwW1QCgmbyg
-AIn3yvP072FMa0LlDFo1CYM=
-=o8fq
------END PGP SIGNATURE-----
-
---------------060501060409010707070301
-Content-Type: text/plain;
- name="cmp.c.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="cmp.c.diff"
-
-Index: commands/cmp.c
-===================================================================
-RCS file: /cvsroot/grub/grub2/commands/cmp.c,v
-retrieving revision 1.2
-diff -u -p -r1.2 cmp.c
---- commands/cmp.c	4 Apr 2004 13:46:00 -0000	1.2
-+++ commands/cmp.c	29 Jun 2005 15:47:36 -0000
-@@ -24,6 +24,8 @@
- #include <grub/misc.h>
- #include <grub/file.h>
- 
-+#define BLOCK_SIZE 512
-+
- static grub_err_t
- grub_cmd_cmp (struct grub_arg_list *state __attribute__ ((unused)),
- 	      int argc, char **args)
-@@ -44,54 +46,53 @@ grub_cmd_cmp (struct grub_arg_list *stat
-   file2 = grub_file_open (args[1]);
-   if (! file2)
-     {
--      grub_file_close (file2);
-+      grub_file_close (file1);
-       return grub_errno;
-     }
- 
-   if (grub_file_size (file1) != grub_file_size (file2))
--    grub_printf ("Differ in size: %d [%s], %d [%s]\n", 
--		 grub_file_size (file1), args[0], 
--		 grub_file_size (file2), args[1]);
-+    {
-+      grub_printf ("Differ in size: %d [%s], %d [%s]\n", 
-+		   grub_file_size (file1), args[0], 
-+		   grub_file_size (file2), args[1]);
-+    }
-   
-   else
-     {
--      char buf1[512];
--      char buf2[512];
-+      char buf1[BLOCK_SIZE];
-+      char buf2[BLOCK_SIZE];
-       grub_ssize_t rd1, rd2;
-       grub_uint32_t pos = 0;
-      
-       do
- 	{
- 	  int i;
--	  rd1 = grub_file_read (file1, buf1, 512);
--	  rd2 = grub_file_read (file2, buf2, 512);
-+	  rd1 = grub_file_read (file1, buf1, BLOCK_SIZE);
-+	  rd2 = grub_file_read (file2, buf2, BLOCK_SIZE);
- 
- 	  if (rd1 != rd2)
--	    return 0;
-+	    goto cleanup;
- 
--	  for (i = 0; i < 512; i++)
-+	  for (i = 0; i < rd1; i++)
- 	    {
- 	      if (buf1[i] != buf2[i])
- 		{
- 		  grub_printf ("Differ at the offset %d: 0x%x [%s], 0x%x [%s]\n",
- 			       i + pos, buf1[i], args[0],
- 			       buf2[i], args[1]);
--
--		  grub_file_close (file1);
--		  grub_file_close (file2);
--		  return 0;
-+		  goto cleanup;
- 		}
- 	    }
--	  pos += 512;
-+	  pos += BLOCK_SIZE;
- 	  
- 	} while (rd2);
-+      grub_printf ("The files are identical.\n");
-     }
- 
-+cleanup:
-   grub_file_close (file1);
-   grub_file_close (file2);
- 
--  grub_printf ("The files are identical.\n");
--
-   return 0;
- }
- 
-
---------------060501060409010707070301--
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
-
+mQGiBEKJ288RBAD43+VlxMx8V0dLbU+f7TsbhknjBYp2sRMP0a8IkHa8z4DgJTRd
+XRMB0D05Hp5iE/1cA8t3e+g2J4kQhcj1JgUA6KSpYcj/cX6EKb6xhb/GAEQupaXz
+7RYglwf4Sz9WJA3roSLtQuWcCOYR9lys+kifeTE2jnDLzDcuzwa2pEYJbwCg04jF
+uyOmiBd09P1Bgq4VOQhYM78D/j0Iyj0QIstssnRPWcg4QL9l5c7Y8rLRH63qfGOi
+fakmmY6C1JnW/wm4+2iUOc0/DbM+kKS5yXsiRFW7CDeqXLUEF1NIRvNaHkmfRmQf
+shDI8NJCr0ULMbUde3b1U0LKgMRr7uVnVRFb2bPkEFh1mDEaxpy376+2Rpn8uHOu
+GvqYBACJzY7EPP0fFQMMxeSyxHA7A/lxmC9/s1YtRgBHTCniYOQIZ+kwbFrU9XQv
+ExvMeO2DvYAtDNyCgV/PaUm0yLxCAmxSVxQaAMRkOuMSKatyBggLpJVZKQ4WuayL
+3xA+ws2+F2ozC/LHK9DodkGen35lP286QyPXOV2WciE4YciU3bQsUm9kcmlnbyBT
+IFdhbmRlcmxleSA8cndhbmRlcmxleUBuYXRhbG5ldC5icj6IZAQTEQIAJAUCQonb
+zwIbAwUJAeEzgAYLCQgHAwIDFQIDAxYCAQIeAQIXgAAKCRBuM/JKbknmQugDAKC6
+ZfWsa8qone19+oppGBkrX028QACfUfLi9rSs/qxmE77b0P+xa2IrWN25Ag0EQonb
+2xAIANBkeWLFcVSxSCsCQEH8HJ80VhQO18Sy80MpXebf9sj1gwUATZJ/OcxYYw46
+ZrFwNk9raTRULprAcqR5ORKk3TNZ6ZnEl337PZZS5FnELwsHXTm+KVKF3bE2nnB5
+/25SzPwkidsyk8Pe3HYM9/r4dwHNOXE3i0nYsweC/aUE8yg/3Ipweu9K1cj+XbSM
+IpDydOmBpvVhIvv+VOIoevXxgm2hrD7LQ7jnfBaj/bV9GY/tJyl50nWgMM7csaAg
++4H1lG5/FvzNOgudmhzAdMk5lyTMLyRj6wiYkvckvBCXFaC04FgseylRj72NZilQ
+xIstJWNomiATkC6uHYtOKExZ1xcAAwUIALTSG+l21w/W3L9iuEi8QK91n7LyHoO/
+OJpYbj73sJWsui7qG63os8aR+KgbdbKNFGDwkyYfbfildYDd+TOkFWkbT64vq4Wv
+t51Pl2dB0+0cnO/xqRnbxt4II7SBwg5t1u/MHahaULoTcTYslN+bW9FuB9I22ZiJ
+pzFddDWjWApggNQIEapCd+XiuYnED6rV+n0GcmZxpb9Iz0mak7SPCZvN3QzPCI/6
+k2YZlt92I/k4E2GU9NVM/1mXkTgqVgwOwlunPW6JYgcv/3n2Ly1eMNJQioWGRSnZ
+wQyVx7FvBUqMGLrWHTw3+FQRDd6B6pQ2Y4uL0W4LskQrXm97hhW5NuKITwQYEQIA
+DwUCQonb2wIbDAUJAeEzgAAKCRBuM/JKbknmQuXzAKDTa3d+h15/KHHupI6AMkNr
+YKRP3ACggEq09XZBLGulCU2e6+/I0j4iN3U=
+=JhUw
+-----END PGP PUBLIC KEY BLOCK-----
 
 
