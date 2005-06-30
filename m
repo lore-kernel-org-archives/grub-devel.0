@@ -1,28 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DnxBE-0004qC-9H
-	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2005 07:26:04 -0400
+	id 1Dnxbf-0003b3-B4
+	for mharc-grub-devel@gnu.org; Thu, 30 Jun 2005 07:53:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DnxB7-0004nF-1l
-	for grub-devel@gnu.org; Thu, 30 Jun 2005 07:25:58 -0400
+	id 1DnxbH-0003Xu-BS
+	for grub-devel@gnu.org; Thu, 30 Jun 2005 07:53:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DnxAw-0004j1-TX
-	for grub-devel@gnu.org; Thu, 30 Jun 2005 07:25:53 -0400
+	id 1Dnxb0-0003Vi-W4
+	for grub-devel@gnu.org; Thu, 30 Jun 2005 07:52:57 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DnxAt-0004aZ-Ti
-	for grub-devel@gnu.org; Thu, 30 Jun 2005 07:25:44 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Dnxaw-0003Oy-MA
+	for grub-devel@gnu.org; Thu, 30 Jun 2005 07:52:39 -0400
 Received: from [200.19.162.16] (helo=leao.natalnet.br)
 	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1DnxC8-0006ZU-LX
-	for grub-devel@gnu.org; Thu, 30 Jun 2005 07:27:01 -0400
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1Dnxel-0000jG-T4
+	for grub-devel@gnu.org; Thu, 30 Jun 2005 07:56:36 -0400
 Received: from localhost (storm.dca.ufrn.br [10.13.99.250])
-	by leao.natalnet.br (8.12.8/8.12.8) with ESMTP id j5UBLpPp003611
-	for <grub-devel@gnu.org>; Thu, 30 Jun 2005 08:21:51 -0300
-Date: Thu, 30 Jun 2005 08:21:49 -0300
+	by leao.natalnet.br (8.12.8/8.12.8) with ESMTP id j5UBpRPp003843
+	for <grub-devel@gnu.org>; Thu, 30 Jun 2005 08:51:27 -0300
+Date: Thu, 30 Jun 2005 08:51:25 -0300
 From: Rodrigo =?ISO-8859-1?Q?Steinm=FCller?= Wanderley <rwanderley@natalnet.br>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20050630082149.5e7ea0fb@localhost>
-In-Reply-To: <42C2B09C.1050007@yahoo.fr>
+Message-ID: <20050630085125.7c8b9c54@localhost>
+In-Reply-To: <20050630082149.5e7ea0fb@localhost>
 References: <42C2B09C.1050007@yahoo.fr>
+	<20050630082149.5e7ea0fb@localhost>
 Organization: NatalNet - UFRN
 X-Mailer: Sylpheed-Claws 1.0.4 (GTK+ 1.2.10; i686-pc-linux-gnu)
 Mime-Version: 1.0
@@ -46,43 +47,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jun 2005 11:26:00 -0000
+X-List-Received-Date: Thu, 30 Jun 2005 11:53:09 -0000
 
-Hi Vicent,
+Sorry Vicent,
 
-Just one small comment here...  I know its silly, but:
+I was too lazy to look over the hole function and test it, I think there is more wrong in it.
 
-29/06 as 16:30: Vincent escreveu:
+--- misc.orig.c 2005-06-30 08:39:32.000000000 -0300
++++ misc.test.c 2005-06-30 08:44:31.000000000 -0300
+static char *
+grub_itoa (char *str, int c, unsigned n)
+ {
+   unsigned base = (c == 'x') ? 16 : 10, d;
+   char *p;
++
++  p = str;
 
-VP>  static char *
-VP> -grub_itoa (char *str, int c, unsigned n)
-VP> +grub_itoa (char *str, int c, unsigned int n)
-VP>  {
-VP> -  unsigned base = (c == 'x') ? 16 : 10;
-VP> +  unsigned int base = (c == 'x') ? 16 : 10, d;
-VP>    char *p;
-VP>    
-VP>    if ((int) n < 0 && c == 'd')
-VP>      {
-VP> -      n = (unsigned) (-((int) n));
-VP> +      n = (unsigned int) (-((int) n));
-VP>        *str++ = '-';
-VP>      }
-VP>  
-VP>    p = str;
-VP>    do
-VP>      {
-VP> -      unsigned d = n % base;
-VP> +      d = n % base;
-VP>        *p++ = (d > 9) ? d + 'a' - 10 : d + '0';
-VP>      }
+   if ((int) n < 0 && c == 'd')
+     {
+       n = (unsigned int) (-((int) n));
+-      *str++ = '-';
++      *p++ = '-';
+     }
 
-I think p is not necessary.  Specially because we already used str to
-walk through the string in the first if.  What do you think?
+-  p = str;
+   do
+     {
+       d = n % base;
+@@ -49,8 +50,8 @@
+   while (n /= base);
+   *p = 0;
 
-VP>    while (n /= base);
-VP> @@ -500,9 +515,9 @@ grub_itoa (char *str, int c, unsigned n)
-VP>  }
+-  grub_reverse (str);
+-  return p;
++  grub_reverse ((*str == '-') ? str+1 : str);
++  return str;
+ }
+
+ int
+
+What do you think?
+
+Rodrigo
 
 -- 
 -----BEGIN PGP PUBLIC KEY BLOCK-----
