@@ -1,47 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DoT4w-0001tn-T2
-	for mharc-grub-devel@gnu.org; Fri, 01 Jul 2005 17:29:43 -0400
+	id 1DofJe-0002XH-63
+	for mharc-grub-devel@gnu.org; Sat, 02 Jul 2005 06:33:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DoT20-00010n-6l
-	for grub-devel@gnu.org; Fri, 01 Jul 2005 17:26:40 -0400
+	id 1DofJS-0002Se-VU
+	for grub-devel@gnu.org; Sat, 02 Jul 2005 06:33:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DoT1g-0000r2-Qq
-	for grub-devel@gnu.org; Fri, 01 Jul 2005 17:26:21 -0400
+	id 1DofJO-0002Oj-4r
+	for grub-devel@gnu.org; Sat, 02 Jul 2005 06:33:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DoT1g-0000mf-8Z
-	for grub-devel@gnu.org; Fri, 01 Jul 2005 17:26:20 -0400
-Received: from [66.187.233.31] (helo=mx1.redhat.com)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1DoT2e-0002D1-J5
-	for grub-devel@gnu.org; Fri, 01 Jul 2005 17:27:20 -0400
-Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
-	[172.16.52.254])
-	by mx1.redhat.com (8.12.11/8.12.11) with ESMTP id j61LLqaZ010727
-	for <grub-devel@gnu.org>; Fri, 1 Jul 2005 17:21:52 -0400
-Received: from devserv.devel.redhat.com (devserv.devel.redhat.com
-	[172.16.58.1])
-	by int-mx1.corp.redhat.com (8.11.6/8.11.6) with ESMTP id j61LLqu00435
-	for <grub-devel@gnu.org>; Fri, 1 Jul 2005 17:21:52 -0400
-Received: from localhost.localdomain (vpn83-141.boston.redhat.com
-	[172.16.83.141])
-	by devserv.devel.redhat.com (8.12.11/8.12.11) with ESMTP id
-	j61LLqJn005483
-	for <grub-devel@gnu.org>; Fri, 1 Jul 2005 17:21:52 -0400
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by localhost.localdomain (8.13.4/8.13.1) with ESMTP id j61LLrAK005114
-	for <grub-devel@gnu.org>; Fri, 1 Jul 2005 17:21:53 -0400
-From: Peter Jones <pjones@redhat.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DofJN-0002Gm-1w
+	for grub-devel@gnu.org; Sat, 02 Jul 2005 06:33:25 -0400
+Received: from [217.12.11.32] (helo=smtp001.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1DofBr-0005TK-DN
+	for grub-devel@gnu.org; Sat, 02 Jul 2005 06:25:39 -0400
+Received: (qmail 58842 invoked from network); 2 Jul 2005 10:19:31 -0000
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.203.224.64 with
+	plain)
+	by smtp001.mail.ukl.yahoo.com with SMTP; 2 Jul 2005 10:19:31 -0000
+Message-ID: <42C66A33.1090201@yahoo.fr>
+Date: Sat, 02 Jul 2005 12:19:31 +0200
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <871x6iq0f1.fsf@student.han.nl>
-References: <42C410AE.1030707@linbox.com> <42C507F5.4020102@linbox.com>
-	<871x6iq0f1.fsf@student.han.nl>
-Content-Type: text/plain
-Date: Fri, 01 Jul 2005 17:21:52 -0400
-Message-Id: <1120252913.3324.21.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.2.2 (2.2.2-5) 
+References: <20050629083358.250134cc@localhost>	<42C2BC69.8080102@yahoo.fr>	<42C2C55F.9010203@yahoo.fr>	<87irzwf9ix.fsf@student.han.nl>
+	<42C3C8FC.6050600@yahoo.fr>
+In-Reply-To: <42C3C8FC.6050600@yahoo.fr>
+X-Enigmail-Version: 0.91.0.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-Subject: Re: Broken A20 gate handling
+Subject: Re: [Bulk] Re: [Bulk] Re: [PATCH] grub2: commands/cmp.c:
+	grub_cmd_cmp()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,27 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Jul 2005 21:29:39 -0000
+X-List-Received-Date: Sat, 02 Jul 2005 10:33:34 -0000
 
-On Fri, 2005-07-01 at 12:35 +0200, Marco Gerards wrote:
-> Ludovic Drolez <ldrolez@linbox.com> writes:
-> 
-> > Ludovic Drolez wrote:
-> >> I think it's really important to fix grub's code (by stealing code
-> >> from isolinux ?),
-> >
-> > Also, I've just found that for the linux kernel, they also used
-> > sys/isolinux's code.
-> 
-> Didn't syslinux/isolinux use linux code?
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-From setup.S:
-# A20 code ported from SYSLINUX 1.52-1.63 by H. Peter Anvin.
+I haven't changed the BUFFER_SIZE (512). Please do if you think it is
+appropriate.
 
-That being said, he was certainly heavily involved in the Linux parts of
-that anyway.
--- 
-        Peter
+2005-06-29  Vincent Pelletier  <subdino2004@yahoo.fr>
+
+    * commands/cmp.c
+      (BUFFER_SIZE): New macro.
+      (grub_cmd_cmp): Close the right file at the right time.  Compare
+      only data just read.  Don't report files of different size as
+      identical.  Dynamically allocate buffers.  Move variable
+      declarations at the beginning of function.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
+
+iD8DBQFCxmozFEQoKRQyjtURAhgIAJ9lR04VeEhMHnnTe1KJVorjRMzCbwCfYXDT
+7qkbXSTMF7bGi8gaxS35/RI=
+=N0Ed
+-----END PGP SIGNATURE-----
+
+	
+
+	
+		
+___________________________________________________________________________ 
+Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
+Téléchargez cette version sur http://fr.messenger.yahoo.com
 
 
 
