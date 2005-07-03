@@ -1,38 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Dp0K5-0004lW-2Q
-	for mharc-grub-devel@gnu.org; Sun, 03 Jul 2005 04:59:33 -0400
+	id 1Dp1DD-0000on-6d
+	for mharc-grub-devel@gnu.org; Sun, 03 Jul 2005 05:56:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Dp0Jx-0004jY-55
-	for grub-devel@gnu.org; Sun, 03 Jul 2005 04:59:26 -0400
+	id 1Dp1CS-0000W1-TM
+	for grub-devel@gnu.org; Sun, 03 Jul 2005 05:55:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Dp0Js-0004hT-Lk
-	for grub-devel@gnu.org; Sun, 03 Jul 2005 04:59:22 -0400
+	id 1Dp1C8-0000MR-9R
+	for grub-devel@gnu.org; Sun, 03 Jul 2005 05:55:40 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Dp0Jr-0004Vs-EM
-	for grub-devel@gnu.org; Sun, 03 Jul 2005 04:59:19 -0400
-Received: from [64.233.184.205] (helo=wproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Dp059-0007Yc-Qe
-	for grub-devel@gnu.org; Sun, 03 Jul 2005 04:44:07 -0400
-Received: by wproxy.gmail.com with SMTP id 71so582124wri
-	for <grub-devel@gnu.org>; Sun, 03 Jul 2005 01:38:25 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:reply-to:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=tnf3zrhDyGInPIsBMSF9if2tSHLso2xIaNK4EVc1hpGWQLFMbadgdwSstfb2njZclfWxl3xqnFTMK8KGNlUy7eQOaGGpHxYrwearrVEYPSxBe9iqSLydefusqrz4i3IGAn/f7CDK9hHwKGcDS431s07/t70C1XwEPzd4st7BvH4=
-Received: by 10.54.117.16 with SMTP id p16mr2912066wrc;
-	Sun, 03 Jul 2005 01:38:24 -0700 (PDT)
-Received: by 10.54.18.34 with HTTP; Sun, 3 Jul 2005 01:38:24 -0700 (PDT)
-Message-ID: <cad70e53050703013838fd0ee9@mail.gmail.com>
-Date: Sun, 3 Jul 2005 09:38:24 +0100
-From: Jago Pearce <jago25@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Dp1C3-0000EB-5i
+	for grub-devel@gnu.org; Sun, 03 Jul 2005 05:55:20 -0400
+Received: from [217.12.11.35] (helo=smtp004.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1Dp10N-0002QP-El
+	for grub-devel@gnu.org; Sun, 03 Jul 2005 05:43:15 -0400
+Received: (qmail 68203 invoked from network); 3 Jul 2005 09:37:32 -0000
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.203.163.78 with
+	plain)
+	by smtp004.mail.ukl.yahoo.com with SMTP; 3 Jul 2005 09:37:31 -0000
+Message-ID: <42C7B242.9030804@yahoo.fr>
+Date: Sun, 03 Jul 2005 11:39:14 +0200
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <42C795E6.3010704@yahoo.fr>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-References: <cad70e53050702182631ffbc22@mail.gmail.com>
-	<42C795E6.3010704@yahoo.fr>
-Subject: Re: Boot from SCSI, chainload to IDE?
+X-Enigmail-Version: 0.91.0.0
+Content-Type: multipart/mixed; boundary="------------070600000903040901060902"
+Subject: [PATCH] Tiny command line fix
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,48 +39,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jul 2005 08:59:28 -0000
+X-List-Received-Date: Sun, 03 Jul 2005 09:56:29 -0000
 
-Yes. I can't understand why but when I do that it just stops there,
-displaying the boot options with no error messages
+This is a multi-part message in MIME format.
+--------------070600000903040901060902
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
 
-On 7/3/05, Vincent Pelletier <subdino2004@yahoo.fr> wrote:
-> -----BEGIN PGP SIGNED MESSAGE-----
-> Hash: SHA1
->=20
-> Jago Pearce wrote:
-> > Therefore the next drive MBR should be (hd1,0) but that does work if I
-> > chainload to that.
->=20
-> The next whole drive (containing the MBR) should be (hd1).
-> (hd1,0) is the first partition on it.
->=20
-> Vincent Pelletier
-> -----BEGIN PGP SIGNATURE-----
-> Version: GnuPG v1.4.1 (GNU/Linux)
->=20
-> iD8DBQFCx5XmFEQoKRQyjtURAjRLAJ4/HWJV+IR/r+VYs2DCE1R/uDm1GgCfY60R
-> 2NpaP8i6pENZQrJmR+Gnomk=3D
-> =3DqLF0
-> -----END PGP SIGNATURE-----
->=20
-> =09
->=20
-> =09
-> =09=09
-> _________________________________________________________________________=
-__
->=20
-> Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenge=
-r=20
-> T=E9l=E9chargez cette version sur http://fr.messenger.yahoo.com
->=20
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
+
+Here is a patch that fixes "backspace" ('\b') acting as "delete"
+(ctrl-d) when at beginning of line.
+
+2005-07-03  Vincent Pelletier  <subdino2004@yahoo.fr>
+
+    * normal/comandline.c
+      (grub_cmdline_get): Don't fallback on ctrl-d when backspace is
+      pressed at beginning of line.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
+
+iD8DBQFCx7JCFEQoKRQyjtURAsUJAJ9JC9RdJsh5cxiJR1nFK2KReRxbRwCfQhzQ
+WG4cnT+fPtV5BIJfCZrcNN4=
+=eaKt
+-----END PGP SIGNATURE-----
+
+--------------070600000903040901060902
+Content-Type: text/plain;
+ name="cmdline.c.diff"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="cmdline.c.diff"
+
+Index: normal/cmdline.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/normal/cmdline.c,v
+retrieving revision 1.14
+diff -u -p -r1.14 cmdline.c
+--- normal/cmdline.c	8 Mar 2005 01:01:06 -0000	1.14
++++ normal/cmdline.c	3 Jul 2005 09:31:59 -0000
+@@ -717,6 +717,8 @@ grub_cmdline_get (const char *prompt, ch
+ 	      lpos--;
+ 	      cl_set_pos ();
+ 	    }
++          else
++            break;
+ 	  /* fall through */
+ 	  
+ 	case 4:	/* Ctrl-d */
+
+--------------070600000903040901060902--
+
+	
+
+	
+		
+___________________________________________________________________________ 
+Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
+Téléchargez cette version sur http://fr.messenger.yahoo.com
+
 
 
