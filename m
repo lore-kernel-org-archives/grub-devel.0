@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DpaQu-0005RG-48
-	for mharc-grub-devel@gnu.org; Mon, 04 Jul 2005 19:33:00 -0400
+	id 1DphVo-0008IT-UD
+	for mharc-grub-devel@gnu.org; Tue, 05 Jul 2005 03:06:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DpaQi-0005Jz-9j
-	for grub-devel@gnu.org; Mon, 04 Jul 2005 19:32:48 -0400
+	id 1DphVm-0008Gs-9i
+	for grub-devel@gnu.org; Tue, 05 Jul 2005 03:06:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DpaQe-0005HR-8M
-	for grub-devel@gnu.org; Mon, 04 Jul 2005 19:32:46 -0400
+	id 1DphVk-0008En-EZ
+	for grub-devel@gnu.org; Tue, 05 Jul 2005 03:06:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DpaQC-0003yp-3R
-	for grub-devel@gnu.org; Mon, 04 Jul 2005 19:32:16 -0400
-Received: from [217.12.11.34] (helo=smtp003.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1DpaJX-0008DY-DK
-	for grub-devel@gnu.org; Mon, 04 Jul 2005 19:25:23 -0400
-Received: (qmail 45645 invoked from network); 4 Jul 2005 23:19:17 -0000
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.178.101 with
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DphVk-0008EU-2N
+	for grub-devel@gnu.org; Tue, 05 Jul 2005 03:06:28 -0400
+Received: from [217.12.11.36] (helo=smtp005.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1DphZB-0002O2-B3
+	for grub-devel@gnu.org; Tue, 05 Jul 2005 03:10:01 -0400
+Received: (qmail 44248 invoked from network); 5 Jul 2005 07:03:51 -0000
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.40.149 with
 	plain)
-	by smtp003.mail.ukl.yahoo.com with SMTP; 4 Jul 2005 23:19:17 -0000
-Message-ID: <42C9C3FB.9030307@yahoo.fr>
-Date: Tue, 05 Jul 2005 01:19:23 +0200
+	by smtp005.mail.ukl.yahoo.com with SMTP; 5 Jul 2005 07:03:51 -0000
+Message-ID: <42CA30D6.6010707@yahoo.fr>
+Date: Tue, 05 Jul 2005 09:03:50 +0200
 From: Vincent Pelletier <subdino2004@yahoo.fr>
 User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
 X-Accept-Language: en-us, en
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42C85357.20500@yahoo.fr> <200507050105.54961.okuji@enbug.org>
-In-Reply-To: <200507050105.54961.okuji@enbug.org>
+References: <42C84FF8.8020102@yahoo.fr> <42C94B8A.2070709@yahoo.fr>
+	<200507050110.43155.okuji@enbug.org>
+In-Reply-To: <200507050110.43155.okuji@enbug.org>
 X-Enigmail-Version: 0.91.0.0
 Content-Type: text/plain; charset=iso-8859-15
 Content-Transfer-Encoding: 7bit
-Subject: Re: FIXME: These should be dynamically obtained from a terminal.
+Subject: Re: [Bulk] [PATCH] Small unicode problem fix in normal/menu.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,36 +43,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Jul 2005 23:32:49 -0000
+X-List-Received-Date: Tue, 05 Jul 2005 07:06:31 -0000
 
 -----BEGIN PGP SIGNED MESSAGE-----
 Hash: SHA1
 
 Yoshinori K. Okuji wrote:
-> We need to call grub_getwh only once. Possibly in grub_menu_init_page.
+> My feeling is that it is not convenient to use pointers.
 
-So we have to redesign the way sizes are computed to use something else
-than macros.
+Right.
+My first idea was to use a struct as return type :
 
-> BTW, is the VGA terminal working well? Since Marco changed the mode to 0x10 
-> from 0x12, the screen is a bit smaller than before, and I'm not sure if the 
-> menu entry editor works with this.
+struct coords {
+  unsigned char x;
+  unsigned char y;
+};
 
-It wasn't working, and that's why I started studying the getwh idea :) .
-There is one line missing at the bottom of the screen, so when it's
-initialy drawn (frame + comments) it scrolls up one line. Then, when
-entries are drawn, they are drawn at the right absolute place, so one
-line below the top of the menu.
+So it becomes :
 
-Maybe see you tomorr^Wtoday at the LSM :).
+if (grub_getxy () .x)
+
+Or maybe a struct of bitfields...
+
+I feel structs as being cleaner to use compared to shifts. If someday
+we have a terminal that exceeds 255 chars in one or both dimensions, we
+wouldn't have to grep "grub_getxy ()" to find the shifts...
 
 Vincent Pelletier
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.1 (GNU/Linux)
 
-iD8DBQFCycP7FEQoKRQyjtURAvB6AJwMZ1ppB3e+sVxF0o2933WjFunNvgCfcaj0
-ZpJw03aghGX1VP4v81oLvkc=
-=7FD8
+iD8DBQFCyjDWFEQoKRQyjtURAg5+AKCv+0nJXOMzaiiQ/+ePXVAOhuvvlgCeN88f
+40Oy4FUN5ihK0USgAUl7ypE=
+=M1Xj
 -----END PGP SIGNATURE-----
 
 	
