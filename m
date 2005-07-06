@@ -1,36 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Dpun7-0007Xr-QP
-	for mharc-grub-devel@gnu.org; Tue, 05 Jul 2005 17:17:17 -0400
+	id 1DqBaP-0006TS-Ps
+	for mharc-grub-devel@gnu.org; Wed, 06 Jul 2005 11:13:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Dpun5-0007We-Ku
-	for grub-devel@gnu.org; Tue, 05 Jul 2005 17:17:15 -0400
+	id 1DqBaO-0006Sq-2D
+	for grub-devel@gnu.org; Wed, 06 Jul 2005 11:13:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Dpun3-0007VL-VI
-	for grub-devel@gnu.org; Tue, 05 Jul 2005 17:17:14 -0400
+	id 1DqBaM-0006Rx-6d
+	for grub-devel@gnu.org; Wed, 06 Jul 2005 11:13:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Dpulm-0006YV-4F
-	for grub-devel@gnu.org; Tue, 05 Jul 2005 17:15:54 -0400
-Received: from [217.12.11.36] (helo=smtp005.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1Dpu6Z-0004dd-1g
-	for grub-devel@gnu.org; Tue, 05 Jul 2005 16:33:19 -0400
-Received: (qmail 30715 invoked from network); 5 Jul 2005 20:26:38 -0000
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.39.81 with
-	plain)
-	by smtp005.mail.ukl.yahoo.com with SMTP; 5 Jul 2005 20:26:38 -0000
-Message-ID: <42CAECFD.1050907@yahoo.fr>
-Date: Tue, 05 Jul 2005 22:26:37 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DqBZi-00062F-9l
+	for grub-devel@gnu.org; Wed, 06 Jul 2005 11:12:34 -0400
+Received: from [194.251.242.244] (helo=fep19.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DqB1f-0002n4-68
+	for grub-devel@gnu.org; Wed, 06 Jul 2005 10:37:23 -0400
+Received: from [80.222.166.89] by fep19.inet.fi with ESMTP
+	id <20050706143052.RBSY1914.fep19.inet.fi@[80.222.166.89]>
+	for <grub-devel@gnu.org>; Wed, 6 Jul 2005 17:30:52 +0300
+Message-ID: <42CBEB1C.4030609@nic.fi>
+Date: Wed, 06 Jul 2005 17:30:52 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Mozilla Thunderbird  (Windows/20050412)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42BFED32.9000300@inma.ucl.ac.be> <877jg5tfas.fsf@student.han.nl>
-	<200507051832.17241.okuji@enbug.org>
-In-Reply-To: <200507051832.17241.okuji@enbug.org>
-X-Enigmail-Version: 0.91.0.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: 7bit
-Subject: Re: rmll - grub2 presentation
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+Subject: Some issues with VBE support.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,66 +37,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Jul 2005 21:17:16 -0000
+X-List-Received-Date: Wed, 06 Jul 2005 15:13:16 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+Hi,
 
-Yoshinori K. Okuji wrote:
-> I won't go
+I have been working (slowly) on new module for GRUB2 to add support for 
+VBE. I have run to some addressing problems so I though I could ask here 
+if someone can give an advice.
 
-Oh no :( .
-I was planning to make a surprise : I've implemented last night a "play"
-command in grub that plays on the standard buzzer a tune read from an
-on-disk file.
+Running under DPMI host I could use it's services to map frame buffer's 
+physical memory address. (using DPMI function 0x800)
 
-I grabbed some code from hurd's generic-speaker driver, and some from
-grub 2 itself (outb, inb, used skeleton of 'cat' command).
+So how could this be done in grub?
 
-I have 7 tunes this far, most taken from the hurd file :) :
-FSF song
-Indiana Jones theme
-I Feel Pretty
-Summertime
-Star Trek: The Next Generation
-Beverly Hills Cop.
-Tetris theme <- home-made from a mid file
+Otherwise I have already implemented all needed real mode stubs to call 
+VBE. I implemented these to kern/i386/pc/startup.S as there were 
+existing helpers for VGA.
 
-I had the idea when I was talking with Marco who reminded me his idea
-about a tetris module for grub. I asked if the tetris theme would be
-played while gaming, and I realized that it was possible, because of the
-internal speaker...
+Can GRUB_MEMORY_MACHINE_SCRATCH_ADDR be used freely on this context? I 
+need to some low memory addresses to get information from VBE. For now I 
+have used this and it seems to work correctly, but there could be some 
+issues that I don't see now?
 
-To handle the note length, I use grub_get_rtc, so it would be easy to do
-something else while waiting for the timeout (like handling tetris blocs
-:) )
-
-Now I don't know if it is pertinent to submit it as a patch...
-On the one hand, there is no space to loose, and making it a module
-would make it noticeable.
-On the other hand, having the FSF song as an easter egg (and maybe
-others) could be fun.
-
-Another problem would be the portability. Although the hurd code says it
-can be used in a wide range of architectures, I think the won't like my
-inb & outb...
-
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.1 (GNU/Linux)
-
-iD8DBQFCyuz9FEQoKRQyjtURAvbiAKCovyHF5rWviJhDwcSg+R2JJxN8fwCeNDgZ
-ZtmDemX9tQiq1aI+T0AQjRM=
-=LVNE
------END PGP SIGNATURE-----
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
-
+Thanks,
+Vesa Jääskeläinen
 
 
