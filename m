@@ -1,30 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DqBaP-0006TS-Ps
-	for mharc-grub-devel@gnu.org; Wed, 06 Jul 2005 11:13:17 -0400
+	id 1DqkWx-0005j1-8M
+	for mharc-grub-devel@gnu.org; Fri, 08 Jul 2005 00:32:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DqBaO-0006Sq-2D
-	for grub-devel@gnu.org; Wed, 06 Jul 2005 11:13:16 -0400
+	id 1DqkWv-0005iI-2D
+	for grub-devel@gnu.org; Fri, 08 Jul 2005 00:32:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DqBaM-0006Rx-6d
-	for grub-devel@gnu.org; Wed, 06 Jul 2005 11:13:15 -0400
+	id 1DqkWt-0005hg-F2
+	for grub-devel@gnu.org; Fri, 08 Jul 2005 00:32:00 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DqBZi-00062F-9l
-	for grub-devel@gnu.org; Wed, 06 Jul 2005 11:12:34 -0400
-Received: from [194.251.242.244] (helo=fep19.inet.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DqB1f-0002n4-68
-	for grub-devel@gnu.org; Wed, 06 Jul 2005 10:37:23 -0400
-Received: from [80.222.166.89] by fep19.inet.fi with ESMTP
-	id <20050706143052.RBSY1914.fep19.inet.fi@[80.222.166.89]>
-	for <grub-devel@gnu.org>; Wed, 6 Jul 2005 17:30:52 +0300
-Message-ID: <42CBEB1C.4030609@nic.fi>
-Date: Wed, 06 Jul 2005 17:30:52 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Mozilla Thunderbird  (Windows/20050412)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DqkWt-0005hO-Bz
+	for grub-devel@gnu.org; Fri, 08 Jul 2005 00:31:59 -0400
+Received: from [203.59.3.38] (helo=mail.iinet.net.au)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1DqkaW-00083s-IQ
+	for grub-devel@gnu.org; Fri, 08 Jul 2005 00:35:45 -0400
+Received: (qmail 14978 invoked from network); 8 Jul 2005 04:28:14 -0000
+Received: from unknown (HELO ?203.206.51.214?) (203.206.51.214)
+	by mail.iinet.net.au with SMTP; 8 Jul 2005 04:28:13 -0000
+Message-ID: <42CE01B6.8050306@iinet.net.au>
+Date: Fri, 08 Jul 2005 14:31:50 +1000
+From: James Buchanan <jamesb.au@iinet.net.au>
+User-Agent: Mozilla Thunderbird 1.0.2-6 (X11/20050513)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
+To: grub-devel@gnu.org
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-Subject: Some issues with VBE support.
+Content-Transfer-Encoding: 7bit
+Subject: Update Multiboot spec
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -37,29 +38,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Jul 2005 15:13:16 -0000
+X-List-Received-Date: Fri, 08 Jul 2005 04:32:01 -0000
 
-Hi,
+Is anyone working on an updated Multiboot specification?
 
-I have been working (slowly) on new module for GRUB2 to add support for 
-VBE. I have run to some addressing problems so I though I could ask here 
-if someone can give an advice.
+If no, I think we should start one and make a page for it on the GRUB-2 
+devel wiki.  It should have extra options to scan for the MP structure 
+on IA-32 machines, generalize the video options as much as possible 
+(give framebuffer address and device and manufacturer IDs, bus and 
+function number, something like that -- would it work for PowerPC and 
+other machines?), options for detecting all hardware (e.g. linked 
+structures saying I found so-and-so PCI cards, so-and-so type of 
+graphics/sound/ethernet cards, monitor type and ID, this system has 
+ACPI, CPUID for IA-32, things like that.)
 
-Running under DPMI host I could use it's services to map frame buffer's 
-physical memory address. (using DPMI function 0x800)
-
-So how could this be done in grub?
-
-Otherwise I have already implemented all needed real mode stubs to call 
-VBE. I implemented these to kern/i386/pc/startup.S as there were 
-existing helpers for VGA.
-
-Can GRUB_MEMORY_MACHINE_SCRATCH_ADDR be used freely on this context? I 
-need to some low memory addresses to get information from VBE. For now I 
-have used this and it seems to work correctly, but there could be some 
-issues that I don't see now?
+I'm just thinking out loud here.  Does anyone want to help write a new 
+Multiboot spec?
 
 Thanks,
-Vesa J‰‰skel‰inen
+James
 
 
