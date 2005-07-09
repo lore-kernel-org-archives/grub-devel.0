@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Dqttp-0005uX-51
-	for mharc-grub-devel@gnu.org; Fri, 08 Jul 2005 10:32:17 -0400
+	id 1Dr5Wk-0002rl-1c
+	for mharc-grub-devel@gnu.org; Fri, 08 Jul 2005 22:57:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Dqtq2-0004SD-Gw
-	for grub-devel@gnu.org; Fri, 08 Jul 2005 10:28:22 -0400
+	id 1Dr5Wb-0002n0-HS
+	for grub-devel@gnu.org; Fri, 08 Jul 2005 22:57:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Dqtpu-0004NS-PS
-	for grub-devel@gnu.org; Fri, 08 Jul 2005 10:28:16 -0400
+	id 1Dr5WS-0002hg-07
+	for grub-devel@gnu.org; Fri, 08 Jul 2005 22:56:57 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Dqtps-0004CI-W8
-	for grub-devel@gnu.org; Fri, 08 Jul 2005 10:28:13 -0400
-Received: from [217.12.11.34] (helo=smtp003.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1DqthR-0006vS-5F
-	for grub-devel@gnu.org; Fri, 08 Jul 2005 10:19:29 -0400
-Received: (qmail 71606 invoked from network); 8 Jul 2005 14:12:32 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
-	b=oHSba8F8pf9GSoyC3RamhmfJl80HIUGpwZGFDjilQuuKOpJjbm8UDIJOd0OKVbOFK22CXZ/eECprMnsxhnqCHpi7SNeCgolD9Rec7G05B2EHtIhii1wB7LwaPT6chTTjpGjuPHJOnVd5/+xdgA1AXA7qH1klD6iDMMCFeZCTgco=
-	; 
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.191.162 with
-	plain)
-	by smtp003.mail.ukl.yahoo.com with SMTP; 8 Jul 2005 14:12:31 -0000
-Message-ID: <42CE89D4.7080001@yahoo.fr>
-Date: Fri, 08 Jul 2005 16:12:36 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Dr5WR-0002fn-Ro
+	for grub-devel@gnu.org; Fri, 08 Jul 2005 22:56:55 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Dr5WI-00005o-2H
+	for grub-devel@gnu.org; Fri, 08 Jul 2005 22:56:46 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 1FE4CFE99347
+	for <grub-devel@gnu.org>; Sat,  9 Jul 2005 04:49:39 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	9 Jul 05 02:49:38 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42BFED32.9000300@inma.ucl.ac.be>	<200507051832.17241.okuji@enbug.org>
-	<42CAECFD.1050907@yahoo.fr> <200507080730.35483.okuji@enbug.org>
-In-Reply-To: <200507080730.35483.okuji@enbug.org>
-X-Enigmail-Version: 0.91.0.0
-Content-Type: text/plain; charset=iso-8859-1
+Date: Sat, 9 Jul 2005 04:49:23 +0200
+User-Agent: KMail/1.7.2
+References: <42CE01B6.8050306@iinet.net.au>
+	<200507080739.45861.okuji@enbug.org>
+	<42CE23D4.2060202@iinet.net.au>
+In-Reply-To: <42CE23D4.2060202@iinet.net.au>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-Subject: Re: rmll - grub2 presentation
+Content-Disposition: inline
+Message-Id: <200507090449.24206.okuji@enbug.org>
+Subject: Re: Update Multiboot spec
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,73 +46,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Jul 2005 14:32:12 -0000
+X-List-Received-Date: Sat, 09 Jul 2005 02:57:11 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+On Friday 08 July 2005 08:57, James Buchanan wrote:
+> I'd be glad to help if I can.  I'm working on some GRUB-2 code at the
+> moment, studying it and trying to figure out some video card stuff.
 
-Yoshinori K. Okuji wrote:
-> Sorry. This sounds funny.
+I think we need to list up what information must be passed by a boot loader on 
+every architecture and each architecture first. I made two new pages on the 
+wiki:
 
-If you want to test it, you can download an i386 core.img here :
-http://www.sysif.net/~vincent/grub2/core.img
-(built with *.mod)
-And some other related things around it :
+http://www.autistici.org/grub/moin.cgi/MultibootRequirements
+http://www.autistici.org/grub/moin.cgi/MultibootIdeas
 
-$ l grub2/
-total 92
-- -rw-r--r--  1 vincent vincent  5376 2005-07-05 12:35 common.h
-- -rw-r--r--  1 vincent vincent 63372 2005-07-05 12:33 core.img
-- -rw-r--r--  1 vincent vincent  9103 2005-07-05 12:35 main.c
-drwxr-xr-x  2 vincent vincent  4096 2005-07-05 12:35 songs
+Feel free to edit these pages.
 
-common.h & main.c are used to convert the songs (hard-coded in main.c)
-into files readable by the play command.
+I think some survey is required. It would be worth checking how existing 
+systems deal with each architecture (such as Linux, NetBSD and L4KA).
 
-$ l grub2/songs/
-total 28
-- -rw-r--r--  1 vincent vincent 216 2005-07-05 12:35 Beverly Hills Cop.
-- -rw-r--r--  1 vincent vincent 188 2005-07-05 12:35 FSF_Song
-- -rw-r--r--  1 vincent vincent 144 2005-07-05 12:35 I_Feel_Pretty
-- -rw-r--r--  1 vincent vincent 228 2005-07-05 12:35 Indiana_Jones_Theme
-- -rw-r--r--  1 vincent vincent 152 2005-07-05 12:35 Star Trek: The Next
-Generation
-- -rw-r--r--  1 vincent vincent 224 2005-07-05 12:35 Summertime
-- -rw-r--r--  1 vincent vincent 736 2005-07-05 12:35 Tetris_Theme
-
-The songs have to be grub2-readable : on a floppy, on a partition...
-
-Would it enter the grub 2 cvs if I send a patch ?
-Or maybe another project or cvs branch could be started, containing
-less-interesting modules like this one.
-
-> somebody might port it to other architectures
-
-About porting (not especially "play" command), Marco introduced me to
-Jeff Bailey, and we will start porting grub 2 to usparc (aka sparc 64,
-aka sparc v9) architecture. I discussed with some #hurdfr people at the
-LSM and they were interested in such port (Manuel Menal told me l4 works
-on usparc :) ).
-As a reminder of the current port status :
-- - argument-less commands (like "exit") work
-- - others lead to Fast Data Access MMU Miss
-
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.1 (GNU/Linux)
-
-iD8DBQFCzonUFEQoKRQyjtURAt5tAJ0X+7Z6cQ827q7n/x0DUb2WiF6m8ACeJIvH
-p2Ox7SQJmRprLuW4PUr43Hs=
-=p2A2
------END PGP SIGNATURE-----
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
-
+Okuji
 
 
