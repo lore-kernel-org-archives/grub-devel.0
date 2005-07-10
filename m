@@ -1,33 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DrOkl-0008L1-Ii
-	for mharc-grub-devel@gnu.org; Sat, 09 Jul 2005 19:28:59 -0400
+	id 1Drkhp-00068G-H4
+	for mharc-grub-devel@gnu.org; Sun, 10 Jul 2005 18:55:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DrOki-0008KK-Ks
-	for grub-devel@gnu.org; Sat, 09 Jul 2005 19:28:56 -0400
+	id 1DrkgM-0005vl-UG
+	for grub-devel@gnu.org; Sun, 10 Jul 2005 18:53:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DrOkg-0008Id-KP
-	for grub-devel@gnu.org; Sat, 09 Jul 2005 19:28:56 -0400
+	id 1Drkg7-0005on-HA
+	for grub-devel@gnu.org; Sun, 10 Jul 2005 18:53:41 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DrOgE-0006f7-Ga
-	for grub-devel@gnu.org; Sat, 09 Jul 2005 19:24:18 -0400
-Received: from [194.251.242.241] (helo=fep16.inet.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DrOUQ-0001c8-HV
-	for grub-devel@gnu.org; Sat, 09 Jul 2005 19:12:06 -0400
-Received: from [80.222.166.89] by fep16.inet.fi with ESMTP
-	id <20050709230450.RMOQ27755.fep16.inet.fi@[80.222.166.89]>
-	for <grub-devel@gnu.org>; Sun, 10 Jul 2005 02:04:50 +0300
-Message-ID: <42D05818.6080908@nic.fi>
-Date: Sun, 10 Jul 2005 02:04:56 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Mozilla Thunderbird  (Windows/20050412)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Drkg5-0005ie-Uv
+	for grub-devel@gnu.org; Sun, 10 Jul 2005 18:53:38 -0400
+Received: from [209.86.89.68] (helo=smtpauth08.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DrkOd-0006xV-Us
+	for grub-devel@gnu.org; Sun, 10 Jul 2005 18:35:36 -0400
+Received: from [63.246.184.80] (helo=[192.168.0.102])
+	by smtpauth08.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1DrkHO-0005Tc-9F
+	for grub-devel@gnu.org; Sun, 10 Jul 2005 18:28:06 -0400
+Mime-Version: 1.0 (Apple Message framework v622)
+In-Reply-To: <42CF5E7B.6030808@CLLF.COM>
+References: <42CE01B6.8050306@iinet.net.au>	<200507080739.45861.okuji@enbug.org>	<42CE23D4.2060202@iinet.net.au>
+	<200507090449.24206.okuji@enbug.org> <42CF5E7B.6030808@CLLF.COM>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <8bfe121001a94c78277f8818b9db8339@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Sun, 10 Jul 2005 17:28:06 -0500
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42CBEB1C.4030609@nic.fi> <42CFB08A.2000800@nic.fi>
-	<42CFC818.70505@nic.fi>
-In-Reply-To: <42CFC818.70505@nic.fi>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-Subject: Re: Some issues with VBE support.
+X-Mailer: Apple Mail (2.622)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79a28eb60e1348c18112ed2f92027a0930350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.80
+Subject: Re: Update Multiboot spec
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,54 +43,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Jul 2005 23:28:56 -0000
+X-List-Received-Date: Sun, 10 Jul 2005 22:55:24 -0000
 
-Vesa J‰‰skel‰inen wrote:
+On Jul 9, 2005, at 12:19 AM, Cyril Plisko wrote:
 
-> Hmm... I switched from indexed color mode (0x101) to RGB mode (0x111) 
-> and now I seem to get picture from vmware too. It could be that in 
-> vmware, color index table is all black or something like that. I will 
-> diagnose that problem more later on...
+> Yoshinori K. Okuji wrote:
+>> On Friday 08 July 2005 08:57, James Buchanan wrote:
+>>> I'd be glad to help if I can.  I'm working on some GRUB-2 code at the
+>>> moment, studying it and trying to figure out some video card stuff.
+>> I think we need to list up what information must be passed by a boot 
+>> loader on every architecture and each architecture first. I made two 
+>> new pages on the wiki:
+>> http://www.autistici.org/grub/moin.cgi/MultibootRequirements
+>> http://www.autistici.org/grub/moin.cgi/MultibootIdeas
+>> Feel free to edit these pages.
+>> I think some survey is required. It would be worth checking how 
+>> existing systems deal with each architecture (such as Linux, NetBSD 
+>> and L4KA).
+>
+> I am not sure how applicable it is here, but when I read about tags
+> I immediately thought of IEEE1212 directory format. Anyone think
+> that can be useful here ?
 
-After a while, also 0x101 started to work, until I stopped virtual 
-machine for a while and started it :|, need to diagnose why this 
-happened... but not now.
+I haven't heard of IEEE 1212, and of course I can't read it without 
+paying.
 
-> I'll probably publish a test version of it soon, but now I have to do 
-> other tasks.
+The tagged-structure approach is a very good idea here.
 
-I have made simple modification from vga terminal to vesafb terminal. It 
-is far from being good or complete implementation. It is only provided 
-to receive some feedback how it works and for other comments. Formatting 
-of source code is probably not following grub 2 coding conventions.
+-Hollis
 
-Complete source for grub2 and my modifications can found from here:
-http://jumi.lut.fi/~vjaaskel/grub2/grub2-20050710-vesafb.tar.gz
-
-I have modified (at least) following files:
-grub2/conf/i386-pc.rmk
-grub2/kern/i386/startup.S
-grub2/include/grub/machine/vbe.h
-grub2/term/i386/pc/vesafb.c
-
-To test it, run normal process of compiling grub2 (configure ; make ; ...)
-
-After booting up:
-insmod terminal
-insmod vesafb
-vbe_list_modes
-(pick one listed mode)
-set vbe_mode=<picked mode>
-terminal vesafb
-
-On startup.S there are also some VBE calls that are not yet implemented, 
-so if you are going to play with it, check those from there first.
-
-After I have some time to implement those, I could see what needs to be 
-done elsewhere to really start using graphical modes and then start 
-discussion on it.
-
-Thanks,
-Vesa J‰‰skel‰inen
 
 
