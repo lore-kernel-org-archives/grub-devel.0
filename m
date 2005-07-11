@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DrxzU-0000ty-GU
-	for mharc-grub-devel@gnu.org; Mon, 11 Jul 2005 09:06:32 -0400
+	id 1DryJ4-00055X-2y
+	for mharc-grub-devel@gnu.org; Mon, 11 Jul 2005 09:26:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DrxzR-0000ru-Qb
-	for grub-devel@gnu.org; Mon, 11 Jul 2005 09:06:30 -0400
+	id 1DryIw-00050O-Lo
+	for grub-devel@gnu.org; Mon, 11 Jul 2005 09:26:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DrxzP-0000rB-Dk
-	for grub-devel@gnu.org; Mon, 11 Jul 2005 09:06:29 -0400
+	id 1DryIm-0004uo-9W
+	for grub-devel@gnu.org; Mon, 11 Jul 2005 09:26:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DrxuZ-0007jK-0n
-	for grub-devel@gnu.org; Mon, 11 Jul 2005 09:01:27 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DrxxM-0006DS-Bh
-	for grub-devel@gnu.org; Mon, 11 Jul 2005 09:04:20 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 3C59B88E2
-	for <grub-devel@gnu.org>; Mon, 11 Jul 2005 14:56:42 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 32011-04 for <grub-devel@gnu.org>;
-	Mon, 11 Jul 2005 14:02:55 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 229EA83D2
-	for <grub-devel@gnu.org>; Mon, 11 Jul 2005 14:56:40 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id DE02AC045
-	for <grub-devel@gnu.org>; Mon, 11 Jul 2005 14:56:39 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42D26452.3010706@yahoo.fr>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Mon, 11 Jul 2005 14:56:40 +0200
-In-Reply-To: <42D26452.3010706@yahoo.fr> (Vincent Pelletier's message of
-	"Mon, 11 Jul 2005 14:21:38 +0200")
-Message-ID: <87eka5tsaf.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DryIk-0004qY-BL
+	for grub-devel@gnu.org; Mon, 11 Jul 2005 09:26:27 -0400
+Received: from [217.12.11.33] (helo=smtp002.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1DryKQ-00005C-Mk
+	for grub-devel@gnu.org; Mon, 11 Jul 2005 09:28:11 -0400
+Received: (qmail 44163 invoked from network); 11 Jul 2005 13:20:32 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
+	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=AoWu/tms+UaOWKH705yEjMgmqJ6FwsifS8RFujpROaQSuiciaG+3tf4bzlqSjvIQDhESvBA+n5h2dzFqUK5CJmE+87x2odRaIL6ApNVJVYU/R3IZFD6heUkLeGT6ExkvuOEQpr3EShp3P6mVhBsFEdPPLTZ9wyJbuHr5K8OqunA=
+	; 
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.48.80 with
+	plain)
+	by smtp002.mail.ukl.yahoo.com with SMTP; 11 Jul 2005 13:20:32 -0000
+Message-ID: <42D27223.6020801@yahoo.fr>
+Date: Mon, 11 Jul 2005 15:20:35 +0200
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <42D26452.3010706@yahoo.fr> <87eka5tsaf.fsf@student.han.nl>
+In-Reply-To: <87eka5tsaf.fsf@student.han.nl>
+X-Enigmail-Version: 0.91.0.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Content-Transfer-Encoding: 7bit
 Subject: Re: [PATCH] Huge changes in mm.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,26 +46,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Jul 2005 13:06:30 -0000
+X-List-Received-Date: Mon, 11 Jul 2005 13:26:44 -0000
 
-Vincent Pelletier <subdino2004@yahoo.fr> writes:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Hi Vincent,
+Marco Gerards wrote:
+> What do you mean with defragmenting?  I think you mean joining freed
+> regions, which should be done at the time it is freed.  I always
+> thought that was the case already.
 
-> I've added a defrag function that merges consecutive free chunks. It's
-> pretty fast (O(N), N=number of chunks) but I only call it when needed...
-> Maybe could it be interesting to call it on each grub_free().
+I'll add the line, and I might change the defrag function a bit to be
+more efficient when we know which is the freed region, maybe merging it
+with grub_free.
+I'll also wait for okuji's comments to send a changed patch (there are
+always changes ;) ).
+But that code works pretty well both on x86 and on usparc (well tested,
+with debug messages checked...) so I hope there won't be too many.
 
-What do you mean with defragmenting?  I think you mean joining freed
-regions, which should be done at the time it is freed.  I always
-thought that was the case already.
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
 
-For the other changes I will wait for the comments of Okuji, he wrote
-the old code.  But it always works on the PPC and x86, it sounds like
-a 64 bits problem to me...
+iD8DBQFC0nIjFEQoKRQyjtURAvRKAJ4zYQB7+g7+JevDS29AWEPfz7ojhwCffqn4
+V6U6qA2duxJ1c+YOajHmj1s=
+=qq9V
+-----END PGP SIGNATURE-----
 
---
-Marco
+	
+
+	
+		
+___________________________________________________________________________ 
+Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
+Téléchargez cette version sur http://fr.messenger.yahoo.com
 
 
 
