@@ -1,41 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DsS3g-0006Za-4c
-	for mharc-grub-devel@gnu.org; Tue, 12 Jul 2005 17:12:52 -0400
+	id 1DsTIu-0005HY-TI
+	for mharc-grub-devel@gnu.org; Tue, 12 Jul 2005 18:32:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DsS3d-0006Y4-Tj
-	for grub-devel@gnu.org; Tue, 12 Jul 2005 17:12:50 -0400
+	id 1DsTIr-0005GW-Kh
+	for grub-devel@gnu.org; Tue, 12 Jul 2005 18:32:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DsS3V-0006TS-5m
-	for grub-devel@gnu.org; Tue, 12 Jul 2005 17:12:48 -0400
+	id 1DsTIp-0005Fn-SE
+	for grub-devel@gnu.org; Tue, 12 Jul 2005 18:32:36 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DsS0e-0004U1-PH
-	for grub-devel@gnu.org; Tue, 12 Jul 2005 17:09:44 -0400
-Received: from [217.12.11.32] (helo=smtp001.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1DsRoE-0008GP-I1
-	for grub-devel@gnu.org; Tue, 12 Jul 2005 16:56:54 -0400
-Received: (qmail 32629 invoked from network); 12 Jul 2005 20:48:57 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
-	b=ZTtUfvWHhSmn6Q75wv9W4N2LWwXHMMrggkybdaj7GNGMddPRHev+U6vsqX2cSM2dL7QKJgVpsHCogh59+lhBOmqG3yp2y19VquhZyG8dS7oLFmF196FF8QekGf3tpUa7twrNM/VTaGMkQrPi5A4nF5pYvqkFVg8VSevMGCfsFAY=
-	; 
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.179.151 with
-	plain)
-	by smtp001.mail.ukl.yahoo.com with SMTP; 12 Jul 2005 20:48:56 -0000
-Message-ID: <42D42CC1.80301@yahoo.fr>
-Date: Tue, 12 Jul 2005 22:49:05 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DsTBf-0002fH-AL
+	for grub-devel@gnu.org; Tue, 12 Jul 2005 18:25:11 -0400
+Received: from [209.86.89.66] (helo=smtpauth06.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DsTCB-0007IQ-WA
+	for grub-devel@gnu.org; Tue, 12 Jul 2005 18:25:44 -0400
+Received: from [63.246.184.80] (helo=[192.168.0.102])
+	by smtpauth06.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1DsT4V-0004Da-G6
+	for grub-devel@gnu.org; Tue, 12 Jul 2005 18:17:47 -0400
+Mime-Version: 1.0 (Apple Message framework v622)
+In-Reply-To: <42D41013.4040601@yahoo.fr>
 References: <42D26452.3010706@yahoo.fr>
 	<200507121258.40668.okuji@enbug.org>	<42D3B827.4090103@yahoo.fr>
-	<87hdf0p4jy.fsf@student.han.nl>	<42D3C877.3040607@yahoo.fr>	<5b8d0feefaf6717dc015cc834de2da1b@penguinppc.org>	<877jfwowlo.fsf@student.han.nl>
-	<42D41013.4040601@yahoo.fr> <87y88bolt3.fsf@student.han.nl>
-In-Reply-To: <87y88bolt3.fsf@student.han.nl>
-X-Enigmail-Version: 0.91.0.0
-Content-Type: text/plain; charset=us-ascii
+	<87hdf0p4jy.fsf@student.han.nl>	<42D3C877.3040607@yahoo.fr>	<5b8d0feefaf6717dc015cc834de2da1b@penguinppc.org>
+	<877jfwowlo.fsf@student.han.nl> <42D41013.4040601@yahoo.fr>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <e00be9eb71e3b03976ad1fabf0c0d0f6@penguinppc.org>
 Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Tue, 12 Jul 2005 17:17:50 -0500
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.622)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79e99ce80882ad28f0ca4000b438b7bf32350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.80
 Subject: Re: sparc64 port : diffs to powerpc branches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,82 +45,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Jul 2005 21:12:50 -0000
+X-List-Received-Date: Tue, 12 Jul 2005 22:32:38 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+On Jul 12, 2005, at 1:46 PM, Vincent Pelletier wrote:
+> Hi.
+> Here are the diffs powerpc -> usparc, with some comments below.
+> To be used to know which files can be made common.
 
-Marco Gerards wrote:
-> This is an important test.  Please do not remove it so this code can
-> be shared.  Just make sure GRUB_IEEE1275_FLAG_NO_PARTITION_0 is set or
-> not set, depending on how OB works.
+I will see about moving the easily shared files.
 
-No problem, I removed it to show that it isn't needed for usparc.
+> boot:
+> cmain renamed in _start (no asm).
 
-> Can this be done in a way that we can share most (all?) headers
-> related to ieee 1275?
+Sparc will need to provide its own cmain.c and init.c; these files 
+cannot be shared.
 
-I think so, except for some special function, like the term colour one
-(I don't think usparc can change colour... Or at least not the same way
-ppc does.)
+> Special ppc options removed.
+> All the ieee1275 functions use the grub_intn_t type (see includes).
+> Add explicit casts where needed.
 
->>Changed some suspicious "&string" to just "string".
+--- powerpc/ieee1275/ieee1275.c 2005-06-21 04:33:51.000000000 +0200
++++ sparc64/ieee1275/ieee1275.c 2005-07-12 20:05:49.000000000 +0200
+@@ -42,43 +41,43 @@ grub_ieee1275_finddevice (char *name, gr
+   {
+     struct find_device_args {
+       struct grub_ieee1275_common_hdr common;
+-    char *device;
+-    grub_ieee1275_phandle_t phandle;
++    grub_intn_t device;
++    grub_intn_t phandle;
+     } args;
 
-Some function with  void * arguments were actualy receiving char *[].
-There was no warning about it, but I think there was a leak.
-I changed them to char * (dynamically allocated, see next remark :) ).
+As we discussed on IRC, "grub_intn_t" should instead be called 
+"grub_ieee1275_cell_t", defined as 32 bits on PPC and 64 bits on Sparc.
 
->>Added malloc calls when size can be known.
-> Nice!
+> Make "exit" call a "no return".
+>
+> disk:
+> Special ppc test removed.
+> Types changed.
 
-More can be done, I haven't done it everywhere.
+Sparc should provide its own grub_ieee1275_test_flag(), as this is a 
+good and trivially portable abstraction. We will then need a 
+consolidated list of flags (common to all IEEE1275 architectures).
 
-> Can you write the code so it works on both the PPC and sparc so this
-> code can be shared?  Some code you disabled like this has a function
-> on the PPC, IIRC.
+> term:
+> Type changes.
+> Added an environment variable to disable cls (useful to see early 
+> messages).
 
-I think that function works on usparc (not sure though) but as it is not
-used at all, I commented it (to get some remarks about it so I can guess
-what it's used for :) ).
+This is useful, but I believe we should use the already-defined "debug" 
+environment variable for this. After all, if we have set "debug," we 
+probably would like to see the output without the screen being cleared.
 
->>Remove ppc specific partition numbering thing.
-> Can you explain this?
+> util:
+> Brute changes... Like dl, I don't know when it is used, so...
 
-It seems that ppc numbers his partitions a special way (ruled by a flag,
-so we can make it common to both if the flag is correctly set).
+You may very well need a grub-mkimage.c, but you do not need to hack up 
+PowerPC's. :)
 
-> When you implement this, you can support switching from normal to
-> rescue mode and back properly.
+I will look into these applying some of these changes now...
 
-There should be a bug in the x86 implementation, that would explain the
-unaligned pointer I get when switching to rescue mode from normal mode.
-
-> grub-mkimage is used to add modules to grubof.
-
-So this works, sun partition label & ext2 is read.
-
-> Do you want me to fully review the complete patch or was it just a
-> reference for your description?
-
-I think you shouldn't. Once the common parts will have been extracted a
-real patch with changelog will be edited.
-
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.1 (GNU/Linux)
-
-iD8DBQFC1CzBFEQoKRQyjtURAicmAJ9ElgCCIk8uxl5K3CVzxejvt/Tz7QCfTyXC
-qfT6xq2HLEtGILe/ved1JYA=
-=fWNO
------END PGP SIGNATURE-----
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
+-Hollis
 
 
 
