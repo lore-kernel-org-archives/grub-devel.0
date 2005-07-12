@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DsJxO-0008Lk-2X
-	for mharc-grub-devel@gnu.org; Tue, 12 Jul 2005 08:33:50 -0400
+	id 1DsKNt-00080j-Nf
+	for mharc-grub-devel@gnu.org; Tue, 12 Jul 2005 09:01:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DsJxH-0008I3-Uw
-	for grub-devel@gnu.org; Tue, 12 Jul 2005 08:33:44 -0400
+	id 1DsKNm-0007xE-3Z
+	for grub-devel@gnu.org; Tue, 12 Jul 2005 09:01:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DsJx9-0008F5-U9
-	for grub-devel@gnu.org; Tue, 12 Jul 2005 08:33:40 -0400
+	id 1DsKNg-0007ty-DN
+	for grub-devel@gnu.org; Tue, 12 Jul 2005 09:01:01 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DsJx9-0008EM-7m
-	for grub-devel@gnu.org; Tue, 12 Jul 2005 08:33:35 -0400
-Received: from [217.12.11.36] (helo=smtp005.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1DsK2l-00024E-OB
-	for grub-devel@gnu.org; Tue, 12 Jul 2005 08:39:24 -0400
-Received: (qmail 7660 invoked from network); 12 Jul 2005 12:31:32 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
-	b=aZ8HUr9pBBkWlMdwzmiC70M4q6Ch+/ZP65WTamuzcbVS2IO8ZebTn8WfVYdXhgf4oDLoT920XslJ/n4wPqhHalS3FjD+3kaIcSuIBVdDFURvJvG4vXbIR5ZQipPukbzBRtq1vB+yibRar/vK+Gq6G9ydXgz4r0JopHf/odrvLXI=
-	; 
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.179.151 with
-	plain)
-	by smtp005.mail.ukl.yahoo.com with SMTP; 12 Jul 2005 12:31:31 -0000
-Message-ID: <42D3B827.4090103@yahoo.fr>
-Date: Tue, 12 Jul 2005 14:31:35 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DsKNe-0007jY-O2
+	for grub-devel@gnu.org; Tue, 12 Jul 2005 09:00:58 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DsKPq-00043D-F3
+	for grub-devel@gnu.org; Tue, 12 Jul 2005 09:03:14 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 185BC8B42
+	for <grub-devel@gnu.org>; Tue, 12 Jul 2005 14:55:23 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 31563-08 for <grub-devel@gnu.org>;
+	Tue, 12 Jul 2005 14:01:37 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 744D18AFF
+	for <grub-devel@gnu.org>; Tue, 12 Jul 2005 14:55:13 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id DA656C048
+	for <grub-devel@gnu.org>; Tue, 12 Jul 2005 14:55:12 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <42D26452.3010706@yahoo.fr> <200507121258.40668.okuji@enbug.org>
-In-Reply-To: <200507121258.40668.okuji@enbug.org>
-X-Enigmail-Version: 0.91.0.0
-Content-Type: text/plain; charset=iso-2022-jp
-Content-Transfer-Encoding: 7bit
+	<42D3B827.4090103@yahoo.fr>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 12 Jul 2005 14:55:13 +0200
+In-Reply-To: <42D3B827.4090103@yahoo.fr> (Vincent Pelletier's message of
+	"Tue, 12 Jul 2005 14:31:35 +0200")
+Message-ID: <87hdf0p4jy.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: [PATCH] Huge changes in mm.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,55 +52,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Jul 2005 12:33:47 -0000
+X-List-Received-Date: Tue, 12 Jul 2005 13:01:09 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+Vincent Pelletier <subdino2004@yahoo.fr> writes:
 
-Yoshinori K. Okuji wrote:
-> Basically, I do not want huge changes, unless you have a good reason to do it. 
+>> At a quick glance, one trivial bug is that GRUB_MM_ALIGN_LOG2 is set to 8 on 
+>> 64-bit systems. This must be 5.
+>
+> Works 8|...
 
-One of the reasons that made me study mm.c it that I get an unaligned
-pointer when I type "rescue".
-Built from current cvs & tested with :
+So with this change all problems are fixed?  In that case this patch
+needs to be committed.
 
-cvsco && ./configure && make && ./grub-mkimage -v -d . -o core.img *.mod
-&& dd if=core.img of=/dev/fd0 bs=512 seek=1 && qemu -fda /dev/fd0
-
-Tested with debian's gcc 4 and 3.4 .
-
-> Please do not reinvent a wheel only because you do not understand it.
-
-I thought it wasn't reliable because of the error mentioned higher. The
-problem is that for now my implementation gets more errors... :'(
-I found it really difficult to understand (mainly the alignment things)
-I thought that on a maintainer point of view it could be good to rewrite
-it with separate alignment functions.
-I also thought it would be fun to code, but in the end it was more of a
-challenge "I can't believe I can't do that myself !" when it was
-crashing again and again.
-
-> At a quick glance, one trivial bug is that GRUB_MM_ALIGN_LOG2 is set to 8 on 
-> 64-bit systems. This must be 5.
-
-Works 8|...
-
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.1 (GNU/Linux)
-
-iD8DBQFC07gnFEQoKRQyjtURAq1VAJ9EgPXFR7Hl3FKGNnszLtY+VjpXmgCfWByJ
-DiZHotfnwNIRDW7FSgsqK5s=
-=tZKb
------END PGP SIGNATURE-----
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
+--
+Marco
 
 
 
