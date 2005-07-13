@@ -1,48 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DskYj-0003BF-NK
-	for mharc-grub-devel@gnu.org; Wed, 13 Jul 2005 12:58:10 -0400
+	id 1DsoEs-0005Tq-W7
+	for mharc-grub-devel@gnu.org; Wed, 13 Jul 2005 16:53:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DskYW-00032k-Qv
-	for grub-devel@gnu.org; Wed, 13 Jul 2005 12:57:57 -0400
+	id 1DsoEI-0005Gg-R7
+	for grub-devel@gnu.org; Wed, 13 Jul 2005 16:53:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DskYS-0002z1-0T
-	for grub-devel@gnu.org; Wed, 13 Jul 2005 12:57:52 -0400
+	id 1DsoE2-00059m-4L
+	for grub-devel@gnu.org; Wed, 13 Jul 2005 16:53:03 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DskYO-0002rf-GZ
-	for grub-devel@gnu.org; Wed, 13 Jul 2005 12:57:48 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DskVl-0003ub-Rk
-	for grub-devel@gnu.org; Wed, 13 Jul 2005 12:55:06 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 4EA258C93
-	for <grub-devel@gnu.org>; Wed, 13 Jul 2005 18:46:58 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 09711-05 for <grub-devel@gnu.org>;
-	Wed, 13 Jul 2005 17:53:28 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 386158C99
-	for <grub-devel@gnu.org>; Wed, 13 Jul 2005 18:46:56 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id E127DC046
-	for <grub-devel@gnu.org>; Wed, 13 Jul 2005 18:46:55 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <2d5a560e06481e7a00c3495609cc49c9@penguinppc.org>
-	<1119355494.3293.23.camel@enki.eridu> <874qbrg1bl.fsf@student.han.nl>
-	<92ba99fdb9609a75ebcff6b6ed96d50b@penguinppc.org>
-	<87r7eo42he.fsf@student.han.nl>
-	<e0a06f9fcce02d93bc3c794a17fb9491@penguinppc.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 13 Jul 2005 18:46:56 +0200
-In-Reply-To: <e0a06f9fcce02d93bc3c794a17fb9491@penguinppc.org> (Hollis
-	Blanchard's message of "Mon, 27 Jun 2005 19:25:43 -0500")
-Message-ID: <87irze8xhb.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DsoE1-00056i-UA
+	for grub-devel@gnu.org; Wed, 13 Jul 2005 16:53:01 -0400
+Received: from [217.12.11.35] (helo=smtp004.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1DsoB8-0002Cg-2F
+	for grub-devel@gnu.org; Wed, 13 Jul 2005 16:50:02 -0400
+Received: (qmail 82203 invoked from network); 13 Jul 2005 20:40:51 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
+	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=WwWyFnYq0A/tbj9XGXMwrCK9sB9mjXsFrUUvNJME732bONSszHhGbVZIyahyxbut7AW04aYBNDzOna90BxoP3Xk4KgHPtGs3juXw+9B8eHMo/8vgR70nmQfX/tINzgRn3ZluZvn9OWw+UKFrAk2va9Xo7PHafKZ7YdjjpVvW5yU=
+	; 
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.181.220 with
+	plain)
+	by smtp004.mail.ukl.yahoo.com with SMTP; 13 Jul 2005 20:40:50 -0000
+Message-ID: <42D57C51.9080302@yahoo.fr>
+Date: Wed, 13 Jul 2005 22:40:49 +0200
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <42D26452.3010706@yahoo.fr>
+	<200507121258.40668.okuji@enbug.org>	<42D3B827.4090103@yahoo.fr>
+	<87hdf0p4jy.fsf@student.han.nl>	<42D3C877.3040607@yahoo.fr>	<5b8d0feefaf6717dc015cc834de2da1b@penguinppc.org>	<877jfwowlo.fsf@student.han.nl>
+	<42D41013.4040601@yahoo.fr>	<87y88bolt3.fsf@student.han.nl>
+	<42D42CC1.80301@yahoo.fr> <87oe96ae86.fsf@student.han.nl>
+In-Reply-To: <87oe96ae86.fsf@student.han.nl>
+X-Enigmail-Version: 0.91.0.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: Apple partition map bug
+Content-Transfer-Encoding: 7bit
+Subject: Re: sparc64 port : diffs to powerpc branches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,23 +50,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Jul 2005 16:58:03 -0000
+X-List-Received-Date: Wed, 13 Jul 2005 20:53:52 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
->> For listing disks and partitions you can use the ls command, IIRC.
->
-> ls lists *all* the devices present. This output overflows the screen
-> and there is no scrollback. Hence, this is not useful to me.
+Marco Gerards wrote:
+> In that case the usparc port needs a GRUB_IEEE1275_FLAG_... to
+> indicate it is not possible to change colors or that it works
+> differently.
 
-It seems I did not answer this email, or I never received my own reply
-via the list.  Anyway...
+Good idea.
 
-There is a variable (IIRC it is called pager), which you can set so
-GRUB does wait instead of scrolling.
+> Perhaps...  Can you put the bug report on the wiki so we will not
+> forget about it?
 
-Thanks,
-Marco
+Done. Btw, I hope my wiki clean up (pages full of links) is ok. I
+wondered if it was worth the noise it made in the change log...
+
+> You did not load ext2 as a module, but linked it into the binary.
+> I assume you did not use grub-mkimage yet...
+
+Oh, I thought you meant it was used to add them statically in grubof.
+
+> Ok, cool.  I am looking forwards to that patch.
+
+I think patches should be applied in this order :
+- - Apply file moving patch for ieee1275 common files.
+- - Apply the general patchs I sent (so we have a clean status to add the
+sparc64 port, like grub_get_rtc prototype change, the already-applied
+mm.c patch to correct behaviour on 64 bits archs, ...)
+- - Finally apply the sparc64 specific adds (should be only file additions
+at this step, excepts for changes in configure[.ac] and ChangeLog :) ).
+
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
+
+iD8DBQFC1XxRFEQoKRQyjtURAgciAKCYAeqt7PGpx85WOj0iciC4P49FLwCffFMe
+wwtEclilaG6A8+SUUO4KIGQ=
+=NR2U
+-----END PGP SIGNATURE-----
+
+	
+
+	
+		
+___________________________________________________________________________ 
+Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
+Téléchargez cette version sur http://fr.messenger.yahoo.com
 
 
 
