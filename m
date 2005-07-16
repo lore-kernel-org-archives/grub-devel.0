@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Dtrnv-0008Nq-NQ
-	for mharc-grub-devel@gnu.org; Sat, 16 Jul 2005 14:54:27 -0400
+	id 1DttFK-0004IN-0d
+	for mharc-grub-devel@gnu.org; Sat, 16 Jul 2005 16:26:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DtrmK-0007qf-40
-	for grub-devel@gnu.org; Sat, 16 Jul 2005 14:52:48 -0400
+	id 1DttFI-0004Ht-2n
+	for grub-devel@gnu.org; Sat, 16 Jul 2005 16:26:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Dtrm2-0007fB-PA
-	for grub-devel@gnu.org; Sat, 16 Jul 2005 14:52:35 -0400
+	id 1DttDm-0003xj-5w
+	for grub-devel@gnu.org; Sat, 16 Jul 2005 16:25:25 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Dtrm1-0007cJ-7h
-	for grub-devel@gnu.org; Sat, 16 Jul 2005 14:52:29 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DtrlJ-0004yu-4t
-	for grub-devel@gnu.org; Sat, 16 Jul 2005 14:51:45 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id B438F8782
-	for <grub-devel@gnu.org>; Sat, 16 Jul 2005 20:42:53 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 19430-07 for <grub-devel@gnu.org>;
-	Sat, 16 Jul 2005 19:49:50 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id A263F8974
-	for <grub-devel@gnu.org>; Sat, 16 Jul 2005 20:42:51 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 6FAD6C047
-	for <grub-devel@gnu.org>; Sat, 16 Jul 2005 20:42:51 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DttDj-0003uD-Oe
+	for grub-devel@gnu.org; Sat, 16 Jul 2005 16:25:11 -0400
+Received: from [209.86.89.65] (helo=smtpauth05.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Dtt86-0000hM-NV
+	for grub-devel@gnu.org; Sat, 16 Jul 2005 16:19:22 -0400
+Received: from [24.61.140.138] (helo=[192.168.1.103])
+	by smtpauth05.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1DtszW-00050w-FM
+	for grub-devel@gnu.org; Sat, 16 Jul 2005 16:10:30 -0400
+Mime-Version: 1.0 (Apple Message framework v622)
+In-Reply-To: <87vf3aegix.fsf@student.han.nl>
+References: <42D26452.3010706@yahoo.fr> <200507121258.40668.okuji@enbug.org>
+	<42D3B827.4090103@yahoo.fr> <87hdf0p4jy.fsf@student.han.nl>
+	<42D3C877.3040607@yahoo.fr>
+	<5b8d0feefaf6717dc015cc834de2da1b@penguinppc.org>
+	<877jfwowlo.fsf@student.han.nl> <42D41013.4040601@yahoo.fr>
+	<d27594e0ba2eaadbd0015b792c7a1bc5@penguinppc.org>
+	<87k6juadlg.fsf@student.han.nl>
+	<7f2f3597952c64ba8bb70f54ca34379f@penguinppc.org>
+	<87u0ix7lv1.fsf@student.han.nl>
+	<c1cdc484351ac3077d73fd20e075dee8@penguinppc.org>
+	<42D6ED25.4030101@yahoo.fr> <87vf3aegix.fsf@student.han.nl>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <19e92455d45cb240ed564e60a5a76303@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Sat, 16 Jul 2005 16:10:29 -0400
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42D6B0CB.9070208@nic.fi> <87hdex5af3.fsf@student.han.nl>
-	<42D7E8A4.2050109@nic.fi> <200507152055.05319.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 16 Jul 2005 20:43:00 +0200
-In-Reply-To: <200507152055.05319.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Fri, 15 Jul 2005 20:55:05 +0200")
-Message-ID: <87zmsmegnf.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: [PATCH] Kernel support for VESA Bios Extension
+X-Mailer: Apple Mail (2.622)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec790688a13bfebdd3a388216d92c412de42350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 24.61.140.138
+Subject: Re: common ieee1275 code
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,33 +52,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 Jul 2005 18:54:26 -0000
+X-List-Received-Date: Sat, 16 Jul 2005 20:26:48 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Jul 16, 2005, at 2:45 PM, Marco Gerards wrote:
 
-> On Friday 15 July 2005 18:47, Vesa J=E4=E4skel=E4inen wrote:
->> > After the comment add a `.' and two spaces instead of one.  This is
->> > true for all comments.
->>
->> Odd... Especially that two spaces. But I don't want to start another
->> "war" with this ;)... So I try to adapt.
+> Vincent Pelletier <subdino2004@yahoo.fr> writes:
 >
-> According to the GNU Coding Standards, two spaces are useful for Emacs to=
-=20
-> identify the end of a text. I myself do not see any problem without two=20
-> spaces in Emacs, so I agree that it looks strange. But... this is what th=
-e=20
-> GNU Coding Standards says, and I have no problem with this rule, so we fo=
-llow=20
-> it.
+>> Reboot is "reset-all" too, and shutdown is "power-off" (from OB v3
+>> documentation). Tested on U1, U10, Sun blade 150.
+>> Maybe could these be set with #define.
+>
+> It should be detected run-time, I think.  For example there are
+> multiple Open Firmware implementations for the PPC.  One binary should
+> be usable on multiple implementations.  So a flag or so would be
+> better.
 
-I do remember having some problems in emacs if this is not used.  But
-I don't remember what the exact problems are.  To avoid further
-problems and because of the GCS I really prefer two spaces in both
-comments and changelog entries.
+We do not need runtime selection between PPC and Sparc commands. There 
+is no problem with each architecture defining its own grub_reboot() and 
+grub_halt(), in fact you would expect this! Right now each function is 
+a one-liner even...
 
---
-Marco
+AFAIK all PPC implementations use "reset-all" to reboot, so until we 
+know of another command used by some other PPC firmware, no flag is 
+needed.
+
+-Hollis
 
 
 
