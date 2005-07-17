@@ -1,33 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Du0Im-0005HD-Pz
-	for mharc-grub-devel@gnu.org; Sat, 16 Jul 2005 23:58:52 -0400
+	id 1Du4S8-0001Rw-69
+	for mharc-grub-devel@gnu.org; Sun, 17 Jul 2005 04:24:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Du0Ij-0005GF-CE
-	for grub-devel@gnu.org; Sat, 16 Jul 2005 23:58:49 -0400
+	id 1Du4Ry-0001LD-Th
+	for grub-devel@gnu.org; Sun, 17 Jul 2005 04:24:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Du0Id-0005ER-Kz
-	for grub-devel@gnu.org; Sat, 16 Jul 2005 23:58:45 -0400
+	id 1Du4Rv-0001IB-VS
+	for grub-devel@gnu.org; Sun, 17 Jul 2005 04:24:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Du0Id-0005CN-C0
-	for grub-devel@gnu.org; Sat, 16 Jul 2005 23:58:43 -0400
-Received: from [216.148.227.89] (helo=rwcrmhc12.comcast.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Du0K6-0001Tp-He
-	for grub-devel@gnu.org; Sun, 17 Jul 2005 00:00:14 -0400
-Received: from [192.168.1.103]
-	(c-24-61-140-138.hsd1.ma.comcast.net[24.61.140.138])
-	by comcast.net (rwcrmhc14) with SMTP
-	id <20050717035116014009qmuqe>; Sun, 17 Jul 2005 03:51:17 +0000
-Mime-Version: 1.0 (Apple Message framework v622)
-In-Reply-To: <87y8bq8st2.fsf@student.han.nl>
-References: <87y8bq8st2.fsf@student.han.nl>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <6cd15e161417fa5f86398e5eb62d6ecc@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Sat, 16 Jul 2005 17:13:46 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Du4Ru-0000Z0-0c
+	for grub-devel@gnu.org; Sun, 17 Jul 2005 04:24:34 -0400
+Received: from [194.251.242.242] (helo=fep17.inet.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Du4Mr-0002CZ-50
+	for grub-devel@gnu.org; Sun, 17 Jul 2005 04:19:21 -0400
+Received: from [80.222.166.89] by fep17.inet.fi with ESMTP
+	id <20050717081021.EDYT26687.fep17.inet.fi@[80.222.166.89]>
+	for <grub-devel@gnu.org>; Sun, 17 Jul 2005 11:10:21 +0300
+Message-ID: <42DA1275.8030307@nic.fi>
+Date: Sun, 17 Jul 2005 11:10:29 +0300
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Mozilla Thunderbird  (Windows/20050412)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.622)
-Subject: Re: Cross-compiling GRUB
+References: <200507161134.47186.okuji@enbug.org> <42D8F136.1050903@nic.fi>
+	<200507170007.24659.okuji@enbug.org>
+In-Reply-To: <200507170007.24659.okuji@enbug.org>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Subject: Re: gate a20
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,25 +40,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Jul 2005 03:58:51 -0000
+X-List-Received-Date: Sun, 17 Jul 2005 08:24:42 -0000
 
-On Apr 10, 2005, at 1:06 PM, Marco Gerards wrote:
->
-> At the moment I am compiling GRUB on one PPC system and running it on
-> another.  At the moment this is very unproductive for me and making it
-> hard, if not impossible, to do any testing.  So I set up a
-> cross-compiler so I can compile GRUB 2 for the PPC on my AMD64.
+Yoshinori K. Okuji wrote:
+> On Saturday 16 July 2005 13:36, Vesa Jääskeläinen wrote:
+> 
+>>After your change VMWare complains following:
+> 
+> 
+> OK. I tested it with a real machine many times, and I fixed some bugs. Can you 
+> try it again?
 
-I have a powerpc64-unknown-linux-gnu toolchain (which can produce ppc32 
-binaries), but configure is being very annoying. I think I need to be 
-able to specify host and cross-compile prefix separately (like Linux 
-kbuild does). In other words, `configure 
---crosscompiler=powerpc64-unknown-linux-gnu- 
---host=powerpc-unknown-linux-gnu`.
+Now it worked well without modifications on VMWare. I'll test it on 
+other platforms when I have possibility.
 
-How did you run configure?
-
--Hollis
-
+Thanks,
+Vesa Jääskeläinen
 
 
