@@ -1,33 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DuXEm-0005r0-Nh
-	for mharc-grub-devel@gnu.org; Mon, 18 Jul 2005 11:08:56 -0400
+	id 1DuXWA-0000vl-KI
+	for mharc-grub-devel@gnu.org; Mon, 18 Jul 2005 11:26:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DuXEg-0005nu-9w
-	for grub-devel@gnu.org; Mon, 18 Jul 2005 11:08:50 -0400
+	id 1DuXW2-0000sb-Ie
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 11:26:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DuXEa-0005kL-8l
-	for grub-devel@gnu.org; Mon, 18 Jul 2005 11:08:45 -0400
+	id 1DuXVt-0000n3-KD
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 11:26:39 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DuXEZ-0005jQ-Pq
-	for grub-devel@gnu.org; Mon, 18 Jul 2005 11:08:43 -0400
-Received: from [216.148.227.89] (helo=rwcrmhc12.comcast.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DuXKL-0000kF-0b
-	for grub-devel@gnu.org; Mon, 18 Jul 2005 11:14:41 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DuXVt-0000iS-Gq
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 11:26:37 -0400
+Received: from [204.127.202.56] (helo=sccrmhc12.comcast.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DuXWi-0001wG-QR
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 11:27:28 -0400
 Received: from [192.168.1.102]
 	(c-24-61-140-138.hsd1.ma.comcast.net[24.61.140.138])
-	by comcast.net (rwcrmhc14) with SMTP
-	id <20050718150128014009s2k0e>; Mon, 18 Jul 2005 15:01:29 +0000
+	by comcast.net (sccrmhc12) with SMTP
+	id <2005071815180801200hbfade>; Mon, 18 Jul 2005 15:18:11 +0000
 Mime-Version: 1.0 (Apple Message framework v622)
-In-Reply-To: <200507171739.31922.okuji@enbug.org>
-References: <200507171739.31922.okuji@enbug.org>
+In-Reply-To: <20050716225439.96F7A6EEF6@ws1-5.us4.outblaze.com>
+References: <20050716225439.96F7A6EEF6@ws1-5.us4.outblaze.com>
 Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <4cb126a7b4c84b969c8959bf8fb239af@penguinppc.org>
+Message-Id: <11095bcfc8289c38cb4bd5cc613d1347@penguinppc.org>
 Content-Transfer-Encoding: 7bit
 From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Mon, 18 Jul 2005 11:01:10 -0400
+Date: Mon, 18 Jul 2005 11:18:06 -0400
 To: The development of GRUB 2 <grub-devel@gnu.org>
 X-Mailer: Apple Mail (2.622)
-Subject: Re: release planning
+Subject: Re: [PATCH] new ELF64 patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,32 +40,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jul 2005 15:08:51 -0000
+X-List-Received-Date: Mon, 18 Jul 2005 15:26:47 -0000
 
-On Jul 17, 2005, at 11:39 AM, Yoshinori K. Okuji wrote:
+On Jul 16, 2005, at 6:54 PM, Ruslan Nikolaev wrote:
 >
-> If there is no objection, I'd like to release the first version of 
-> GRUB 2 for
-> developers at the beginning of August, whatever status it is in. At the
-> moment, I'm devoting myself into bugfixes and incorporation of 
-> workarounds
-> from GRUB Legacy. I'm also going to implement a simple installer for
-> GNU/Linux within this month.
+> Ok patch for x86_64 ELF64 support was rewritten.
+>
+> diff -urN old/multiboot.c new/multiboot.c
+> --- old/multiboot.c	2005-07-17 02:50:11.978394408 +0400
+> +++ new/multiboot.c	2005-07-17 02:49:41.069093336 +0400
+> @@ -89,7 +89,14 @@
+>    struct grub_multiboot_header *header;
+>    grub_ssize_t len;
+>    int i;
+> -  Elf32_Ehdr *ehdr;
+> +  union {
+> +    Elf32_Ehdr *ehdr32;
+> +    Elf64_Ehdr *ehdr64;
+> +  } hdr;
+> +  union {
+> +    Elf32_Phdr *phdr32;
+> +    Elf64_Phdr *phdr64;
+> +  } seg;
 
-Great!
+I don't like this. I would prefer having grub_rescue_cmd_multiboot() 
+call two functions: grub_load_elf32() and grub_load_elf64():
 
-> After that, I'd like to keep releasing new versions constantly. 
-> Hopefully, one
-> per two or three months. The version numbers will be 1.9x, until we 
-> make GRUB
-> 2 stable enough on PC.
+grub_load_elf32(Elf32_Ehdr *header)
+{
+	if (header->e_ident[EI_CLASS] != ELFCLASS32)
+		return error;
 
-For me, for PowerPC, the question has been first "can we replace 
-current bootloaders?" and second "what features can we add to compel 
-people to switch?" I think releasing GRUB2 without all the features of 
-GRUB 0.9x would be a tough sell... but of course, I'm talking about end 
-users here. Developers and early adopters may find it interesting 
-enough even in its current state.
+	/* load segments */
+	...
+}
 
 -Hollis
 
