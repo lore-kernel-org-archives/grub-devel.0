@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Duccs-00079K-CZ
-	for mharc-grub-devel@gnu.org; Mon, 18 Jul 2005 16:54:10 -0400
+	id 1DueZn-0003vW-U6
+	for mharc-grub-devel@gnu.org; Mon, 18 Jul 2005 18:59:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DuccY-0006s4-F1
-	for grub-devel@gnu.org; Mon, 18 Jul 2005 16:53:53 -0400
+	id 1DueTU-0002ZU-H1
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 18:52:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DuccJ-0006mj-Hl
-	for grub-devel@gnu.org; Mon, 18 Jul 2005 16:53:37 -0400
+	id 1DueTI-0002Tg-Fb
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 18:52:26 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DuccI-0006hk-4Q
-	for grub-devel@gnu.org; Mon, 18 Jul 2005 16:53:34 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DucdJ-0007mH-AO
-	for grub-devel@gnu.org; Mon, 18 Jul 2005 16:54:37 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id C9CFA8BF4
-	for <grub-devel@gnu.org>; Mon, 18 Jul 2005 22:45:16 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 11145-03 for <grub-devel@gnu.org>;
-	Mon, 18 Jul 2005 21:52:30 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 9D2B58B48
-	for <grub-devel@gnu.org>; Mon, 18 Jul 2005 22:45:14 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 5FC84C045
-	for <grub-devel@gnu.org>; Mon, 18 Jul 2005 22:45:14 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200507182240.09558.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Mon, 18 Jul 2005 22:45:28 +0200
-In-Reply-To: <200507182240.09558.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Mon, 18 Jul 2005 22:40:09 +0200")
-Message-ID: <87k6jnonbr.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DueTG-0002NW-Rl
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 18:52:22 -0400
+Received: from [205.158.62.67] (helo=webmail-outgoing.us4.outblaze.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DueLt-0005O3-G2
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 18:44:45 -0400
+Received: from unknown (unknown [192.168.9.180])
+	by webmail-outgoing.us4.outblaze.com (Postfix) with QMQP id
+	38EF718001B4
+	for <grub-devel@gnu.org>; Mon, 18 Jul 2005 22:35:24 +0000 (GMT)
+X-OB-Received: from unknown (205.158.62.49)
+	by wfilter.us4.outblaze.com; 18 Jul 2005 22:35:24 -0000
+Received: by ws1-1.us4.outblaze.com (Postfix, from userid 1001)
+	id 314614BEAD; Mon, 18 Jul 2005 22:35:24 +0000 (GMT)
+Content-Transfer-Encoding: 7bit
+Content-Type: multipart/alternative; boundary="_----------=_1121726124138412"
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: more info on bugs
+Date: Mon, 18 Jul 2005 17:35:24 -0500
+Received: from [84.53.202.16] by ws1-1.us4.outblaze.com with http for
+	nruslan@mail.com; Mon, 18 Jul 2005 17:35:24 -0500
+From: "Ruslan Nikolaev" <nruslan@mail.com>
+To: grub-devel@gnu.org
+X-Originating-Ip: 84.53.202.16
+X-Originating-Server: ws1-1.us4.outblaze.com
+Message-Id: <20050718223524.314614BEAD@ws1-1.us4.outblaze.com>
+Subject: Re: 4Gb memory limit and ELF64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,39 +45,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jul 2005 20:53:54 -0000
+X-List-Received-Date: Mon, 18 Jul 2005 22:59:06 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+This is a multi-part message in MIME format.
 
-> This is mainly to Marco. I'm looking at the "Known Bugs" on the wiki, and I 
-> would like to know more info on some bugs:
->
->   * JFS support does not work on big filesystems.
->
-> Is this about the partition size or the block size? To reproduce this, how big 
-> size do I have to use?
+--_----------=_1121726124138412
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="iso-8859-5"
 
-It was reported to me, but I was not able to reproduce this yet.  If I
-can get a bigger harddisk I will try to fix this bug.
+Hi!
 
->   *  Large files do not work on ext2, this can be tested with loopback and a 
-> hd image.
->
-> How large?
+When I say about 4Gb limit it means 4Gb limit when GRUB passing memory
+information for OS using multiboot specs. I have seen that GRUB doesn't
+want to detect more than 4Gb of RAM. In that case OS gets only 4Gb using
+multiboot specs. Of course GRUB doesn't need more than 4Gb and it's OK,
+but OS can use more than 4Gb of RAM. Isn't it?
 
-A few 100MBs.
+... or I'm wrong?
 
->   *  Some filesystems have regressions, only ext2 has been tested a lot...
->
-> I do not understand this. Is this a bug?
+Thank you for your answers :)
 
-Yes, but not a specific one.  For example there were some bugs in some
-misc.c functions which are used by the filesystems.  They relied on
-broken behavior so there might be some bugs in the other (non-ext2)
-filesystems.  I should do some extensive testing.
+2Yoshinori K. Okuji:
 
---
-Marco
+ChangeLog:
+
+Added support for X86_64 ELF64:
+
+1. Using ELF64 headers when ELF class is 64-bit.
+
+2. Algorigthm is the same as for ELF32 + several validating:
+
+- separate code for validating ELF64 header
+
+- checking that entry_point is less than 0xffffffff
+
+and so on
+
+3. If ELF class isn't ELF64 then using code for ELF32
+
+That's all.
+
+--=20
+___________________________________________________________
+Sign-up for Ads Free at Mail.com
+http://promo.mail.com/adsfreejump.htm
+
+
+--_----------=_1121726124138412
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="iso-8859-5"
+
+<P>Hi!</P>
+<P>When I say about 4Gb limit it means 4Gb limit when GRUB passing memory i=
+nformation for OS using multiboot specs. I have seen that GRUB doesn't want=
+ to detect more than 4Gb of RAM. In&nbsp;that case OS gets only 4Gb using m=
+ultiboot specs. Of course GRUB doesn't need more than 4Gb and it's OK, but =
+OS can use more than 4Gb of RAM. Isn't it?</P>
+<P>... or I'm wrong?</P>
+<P>Thank you for your answers :)</P>
+<P>&nbsp;</P>
+<P>2Yoshinori K. Okuji:</P>
+<P>ChangeLog:</P>
+<P>Added support for X86_64 ELF64:</P>
+<P>1. Using ELF64 headers when&nbsp;ELF class is 64-bit.</P>
+<P>2. Algorigthm is the same as for ELF32 + several validating:</P>
+<P>- separate code for validating ELF64 header</P>
+<P>- checking that entry_point is less than 0xffffffff</P>
+<P>and so on</P>
+<P>3. If ELF class isn't ELF64 then using code for ELF32</P>
+<P>That's all.</P><BR>
+
+--=20
+<p>___________________________________________________________<br>Sign-up f=
+or Ads Free at Mail.com<br>
+<a href=3D"http://mail01.mail.com/scripts/payment/adtracking.cgi?bannercode=
+=3Dadsfreejump01" target=3D"_blank">http://www.mail.com/?sr=3Dsignup</a></p>
+
+--_----------=_1121726124138412--
 
 
 
