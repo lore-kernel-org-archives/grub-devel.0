@@ -1,33 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DuMgL-0006Mt-J0
-	for mharc-grub-devel@gnu.org; Sun, 17 Jul 2005 23:52:41 -0400
+	id 1DuQco-0008SC-Hn
+	for mharc-grub-devel@gnu.org; Mon, 18 Jul 2005 04:05:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DuMgA-0006HI-Pl
-	for grub-devel@gnu.org; Sun, 17 Jul 2005 23:52:32 -0400
+	id 1DuQck-0008Rh-Cz
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 04:05:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DuMfz-0006Av-K1
-	for grub-devel@gnu.org; Sun, 17 Jul 2005 23:52:24 -0400
+	id 1DuQci-0008RI-9Y
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 04:05:12 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DuMfy-00066M-11
-	for grub-devel@gnu.org; Sun, 17 Jul 2005 23:52:18 -0400
-Received: from [216.148.227.89] (helo=rwcrmhc12.comcast.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DuMXP-00072I-63
-	for grub-devel@gnu.org; Sun, 17 Jul 2005 23:43:27 -0400
-Received: from [24.9.31.244] (c-24-9-31-244.hsd1.co.comcast.net[24.9.31.244])
-	by comcast.net (rwcrmhc14) with ESMTP
-	id <2005071803341601400b43nre>; Mon, 18 Jul 2005 03:34:16 +0000
-Message-ID: <42DB2333.7050708@comcast.net>
-Date: Sun, 17 Jul 2005 21:34:11 -0600
-From: Joel Buckley <leojava@comcast.net>
-User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DuQc6-0008Bj-K0
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 04:04:34 -0400
+Received: from [193.96.115.65] (helo=relay.materna.de)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DuQC7-0002aj-M7
+	for grub-devel@gnu.org; Mon, 18 Jul 2005 03:37:43 -0400
+Received: from ganymed.materna.de (ganymed.materna.de [139.2.34.141])
+	by relay.materna.de (Postfix) with ESMTP id 5F1036814
+	for <grub-devel@gnu.org>; Mon, 18 Jul 2005 09:28:29 +0200 (MEST)
+Received: from ganymed.materna.de (localhost [127.0.0.1])
+	by mail.materna.de (Postfix) with ESMTP id 35A6F2481F
+	for <grub-devel@gnu.org>; Mon, 18 Jul 2005 09:28:29 +0200 (MEST)
+Received: from seven.materna.de (seven.materna.de [139.2.152.163])
+	by mail.materna.de (Postfix) with ESMTP id 210692480C
+	for <grub-devel@gnu.org>; Mon, 18 Jul 2005 09:28:29 +0200 (MEST)
+From: Tobias Wollgam <tobias.wollgam@materna.de>
+Organization: Materna GmbH
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050717223204.2E7834BEAD@ws1-1.us4.outblaze.com>
-In-Reply-To: <20050717223204.2E7834BEAD@ws1-1.us4.outblaze.com>
-Content-Type: text/plain; charset=ISO-8859-5; format=flowed
+Date: Mon, 18 Jul 2005 09:28:22 +0200
+User-Agent: KMail/1.8.1
+References: <200507171739.31922.okuji@enbug.org>
+In-Reply-To: <200507171739.31922.okuji@enbug.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] new ELF64 patch
+Content-Disposition: inline
+Message-Id: <200507180928.22511.tobias.wollgam@materna.de>
+Subject: Re: release planning
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,31 +48,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jul 2005 03:52:36 -0000
+X-List-Received-Date: Mon, 18 Jul 2005 08:05:16 -0000
 
-Ruslan Nikolaev wrote:
 
-> I have seen that grub2 has a 4Gb limit when detecting memory size and 
-> mmap. I think that is not good for both x86 and x86_64. i686 for 
-> example can use 64 Gb of RAM. As for x86_64 it is 2^52 bytes. I can 
-> try to fix this... But I also need an answer about ELF64 multiboot.
+> If there is no objection, I'd like to release the first version of
+> GRUB 2 for
+> developers at the beginning of August, whatever status it is in. At
+> the moment, I'm devoting myself into bugfixes and incorporation of
+> workarounds
+> from GRUB Legacy. I'm also going to implement a simple installer for
+> GNU/Linux within this month.
 >
-> Best regards, Ruslan.
->
-Ruslan,
+> After that, I'd like to keep releasing new versions constantly.
+> Hopefully, one
+> per two or three months. The version numbers will be 1.9x, until we
+> make GRUB
+> 2 stable enough on PC.
 
-I can see this would be a problem for the final running kernel.
-However, is 4GB sufficient for kernel loading & kernel memory discovery?
+I agree, I  await eagerly ... then I will start testing on our hardware.
 
-I am interested in situations were 4GB would not be sufficient.
-Say, having grub2 being utilized for full device discovery for a 
-minimalistic kernel...
-Or, having grub2 be the minimalistic kernel...
+> Currently, I believe that PC support is the priority, because people
+> just
+> stick to GRUB Legacy, and do not take part in GRUB 2. I won't push my
+> opinion
+> to others, but I wish others attach importance to the PC support
+> and/or the
+> generic part as well.
 
-Forgive me, I am still learning the Weirding Ways ;)
+full ack
 
-Regards,
-Joel
+Many thanks!
 
+	Tobias
+
+
+-- 
+Tobias Wollgam
+Softwaredevelopment
+Competence Center System Management
+Business Unit Information 
+_________________________________________________
+MATERNA GmbH Information & Communications
+Vosskuhle 37 * 44141 Dortmund  
+http://www.materna.de 
 
 
