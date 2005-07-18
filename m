@@ -1,37 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DuI89-00058I-Qf
-	for mharc-grub-devel@gnu.org; Sun, 17 Jul 2005 19:01:06 -0400
+	id 1DuMgL-0006Mt-J0
+	for mharc-grub-devel@gnu.org; Sun, 17 Jul 2005 23:52:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DuI3h-0003i2-D2
-	for grub-devel@gnu.org; Sun, 17 Jul 2005 18:56:29 -0400
+	id 1DuMgA-0006HI-Pl
+	for grub-devel@gnu.org; Sun, 17 Jul 2005 23:52:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DuI3Z-0003eR-Mj
-	for grub-devel@gnu.org; Sun, 17 Jul 2005 18:56:23 -0400
+	id 1DuMfz-0006Av-K1
+	for grub-devel@gnu.org; Sun, 17 Jul 2005 23:52:24 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DuI3Z-0003Qw-5T
-	for grub-devel@gnu.org; Sun, 17 Jul 2005 18:56:21 -0400
-Received: from [205.158.62.67] (helo=webmail-outgoing.us4.outblaze.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DuHot-0003XN-4v
-	for grub-devel@gnu.org; Sun, 17 Jul 2005 18:41:11 -0400
-Received: from unknown (unknown [192.168.9.180])
-	by webmail-outgoing.us4.outblaze.com (Postfix) with QMQP id
-	3845A1800207
-	for <grub-devel@gnu.org>; Sun, 17 Jul 2005 22:32:04 +0000 (GMT)
-X-OB-Received: from unknown (205.158.62.49)
-	by wfilter.us4.outblaze.com; 17 Jul 2005 22:32:04 -0000
-Received: by ws1-1.us4.outblaze.com (Postfix, from userid 1001)
-	id 2E7834BEAD; Sun, 17 Jul 2005 22:32:04 +0000 (GMT)
-Content-Transfer-Encoding: 7bit
-Content-Type: multipart/alternative; boundary="_----------=_1121639524151470"
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DuMfy-00066M-11
+	for grub-devel@gnu.org; Sun, 17 Jul 2005 23:52:18 -0400
+Received: from [216.148.227.89] (helo=rwcrmhc12.comcast.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DuMXP-00072I-63
+	for grub-devel@gnu.org; Sun, 17 Jul 2005 23:43:27 -0400
+Received: from [24.9.31.244] (c-24-9-31-244.hsd1.co.comcast.net[24.9.31.244])
+	by comcast.net (rwcrmhc14) with ESMTP
+	id <2005071803341601400b43nre>; Mon, 18 Jul 2005 03:34:16 +0000
+Message-ID: <42DB2333.7050708@comcast.net>
+Date: Sun, 17 Jul 2005 21:34:11 -0600
+From: Joel Buckley <leojava@comcast.net>
+User-Agent: Mozilla Thunderbird 1.0 (X11/20041206)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Date: Sun, 17 Jul 2005 17:32:04 -0500
-Received: from [84.53.202.16] by ws1-1.us4.outblaze.com with http for
-	nruslan@mail.com; Sun, 17 Jul 2005 17:32:04 -0500
-From: "Ruslan Nikolaev" <nruslan@mail.com>
-To: grub-devel@gnu.org
-X-Originating-Ip: 84.53.202.16
-X-Originating-Server: ws1-1.us4.outblaze.com
-Message-Id: <20050717223204.2E7834BEAD@ws1-1.us4.outblaze.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20050717223204.2E7834BEAD@ws1-1.us4.outblaze.com>
+In-Reply-To: <20050717223204.2E7834BEAD@ws1-1.us4.outblaze.com>
+Content-Type: text/plain; charset=ISO-8859-5; format=flowed
+Content-Transfer-Encoding: 7bit
 Subject: Re: [PATCH] new ELF64 patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,59 +40,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Jul 2005 23:01:03 -0000
+X-List-Received-Date: Mon, 18 Jul 2005 03:52:36 -0000
 
-This is a multi-part message in MIME format.
+Ruslan Nikolaev wrote:
 
---_----------=_1121639524151470
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="iso-8859-5"
+> I have seen that grub2 has a 4Gb limit when detecting memory size and 
+> mmap. I think that is not good for both x86 and x86_64. i686 for 
+> example can use 64 Gb of RAM. As for x86_64 it is 2^52 bytes. I can 
+> try to fix this... But I also need an answer about ELF64 multiboot.
+>
+> Best regards, Ruslan.
+>
+Ruslan,
 
-Hi!
+I can see this would be a problem for the final running kernel.
+However, is 4GB sufficient for kernel loading & kernel memory discovery?
 
-I sent new patch for mutiboot:
-http://lists.gnu.org/archive/html/grub-devel/2005-07/msg00130.html
+I am interested in situations were 4GB would not be sufficient.
+Say, having grub2 being utilized for full device discovery for a 
+minimalistic kernel...
+Or, having grub2 be the minimalistic kernel...
 
- Is it correct now?
+Forgive me, I am still learning the Weirding Ways ;)
 
-By the way... I have seen that grub2 has a 4Gb limit when detecting
-memory size and mmap. I think that is not good for both x86 and x86_64.
-i686 for example can use 64 Gb of RAM. As for x86_64 it is 2^52 bytes. I
-can try to fix this... But I also need an answer about ELF64 multiboot.
-
-Best regards, Ruslan.
-
---=20
-___________________________________________________________
-Sign-up for Ads Free at Mail.com
-http://promo.mail.com/adsfreejump.htm
-
-
---_----------=_1121639524151470
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/html; charset="iso-8859-5"
-
-<P>Hi!</P>
-<P>I sent new patch for mutiboot: <A href=3D"http://lists.gnu.org/archive/h=
-tml/grub-devel/2005-07/msg00130.html">http://lists.gnu.org/archive/html/gru=
-b-devel/2005-07/msg00130.html</A></P>
-<P>&nbsp;Is it correct now?</P>
-<P>By the way... I have seen that grub2 has a 4Gb limit when detecting memo=
-ry size and mmap. I think that is not good for both x86 and x86_64. i686 fo=
-r example can use 64 Gb of RAM. As for x86_64 it is 2^52 bytes. I can try t=
-o fix this... But I also need an answer about ELF64 multiboot.</P>
-<P>Best regards, Ruslan.</P>
-<P>&nbsp;</P><BR>
-
---=20
-<p>___________________________________________________________<br>Sign-up f=
-or Ads Free at Mail.com<br>
-<a href=3D"http://mail01.mail.com/scripts/payment/adtracking.cgi?bannercode=
-=3Dadsfreejump01" target=3D"_blank">http://www.mail.com/?sr=3Dsignup</a></p>
-
---_----------=_1121639524151470--
+Regards,
+Joel
 
 
 
