@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Dv18i-0007ET-MT
-	for mharc-grub-devel@gnu.org; Tue, 19 Jul 2005 19:04:41 -0400
+	id 1Dv1Vs-0003YD-Se
+	for mharc-grub-devel@gnu.org; Tue, 19 Jul 2005 19:28:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Dv18f-0007CT-Ny
-	for grub-devel@gnu.org; Tue, 19 Jul 2005 19:04:38 -0400
+	id 1Dv1Vo-0003WF-EQ
+	for grub-devel@gnu.org; Tue, 19 Jul 2005 19:28:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Dv18d-0007Af-9K
-	for grub-devel@gnu.org; Tue, 19 Jul 2005 19:04:35 -0400
+	id 1Dv1Vl-0003VA-8F
+	for grub-devel@gnu.org; Tue, 19 Jul 2005 19:28:30 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Dv18a-0007AP-Dw
-	for grub-devel@gnu.org; Tue, 19 Jul 2005 19:04:33 -0400
-Received: from [205.158.62.67] (helo=webmail-outgoing.us4.outblaze.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Dv1Eo-0005j3-Mq
-	for grub-devel@gnu.org; Tue, 19 Jul 2005 19:10:58 -0400
-Received: from unknown (unknown [192.168.9.180])
-	by webmail-outgoing.us4.outblaze.com (Postfix) with QMQP id
-	11C1A18001BA
-	for <grub-devel@gnu.org>; Tue, 19 Jul 2005 23:01:23 +0000 (GMT)
-X-OB-Received: from unknown (205.158.62.49)
-	by wfilter.us4.outblaze.com; 19 Jul 2005 23:01:23 -0000
-Received: by ws1-1.us4.outblaze.com (Postfix, from userid 1001)
-	id F19A64BEAD; Tue, 19 Jul 2005 23:01:22 +0000 (GMT)
-Content-Transfer-Encoding: 7bit
-Content-Type: multipart/alternative; boundary="_----------=_112181408296547"
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Dv1Vk-0003Uz-KD
+	for grub-devel@gnu.org; Tue, 19 Jul 2005 19:28:28 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Dv1cL-0006Zz-IP
+	for grub-devel@gnu.org; Tue, 19 Jul 2005 19:35:17 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id DFA948D18
+	for <grub-devel@gnu.org>; Wed, 20 Jul 2005 01:25:40 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 07245-10 for <grub-devel@gnu.org>;
+	Wed, 20 Jul 2005 00:33:02 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 9190C8DB7
+	for <grub-devel@gnu.org>; Wed, 20 Jul 2005 01:25:37 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 44293C046
+	for <grub-devel@gnu.org>; Wed, 20 Jul 2005 01:25:37 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200507182240.09558.okuji@enbug.org>
+	<87k6jnonbr.fsf@student.han.nl> <200507200034.37604.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Wed, 20 Jul 2005 01:25:54 +0200
+In-Reply-To: <200507200034.37604.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Wed, 20 Jul 2005 00:34:37 +0200")
+Message-ID: <87vf36ml8d.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Date: Tue, 19 Jul 2005 18:01:22 -0500
-Received: from [84.53.202.16] by ws1-1.us4.outblaze.com with http for
-	nruslan@mail.com; Tue, 19 Jul 2005 18:01:22 -0500
-From: "Ruslan Nikolaev" <nruslan@mail.com>
-To: grub-devel@gnu.org
-X-Originating-Ip: 84.53.202.16
-X-Originating-Server: ws1-1.us4.outblaze.com
-Message-Id: <20050719230122.F19A64BEAD@ws1-1.us4.outblaze.com>
-Subject: Re: [PATCH] ELF64 and changelog and 4Gb
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: more info on bugs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,127 +52,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jul 2005 23:04:38 -0000
+X-List-Received-Date: Tue, 19 Jul 2005 23:28:34 -0000
 
-This is a multi-part message in MIME format.
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
---_----------=_112181408296547
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="iso-8859-5"
+> On Monday 18 July 2005 22:45, Marco Gerards wrote:
+>> It was reported to me, but I was not able to reproduce this yet.  If I
+>> can get a bigger harddisk I will try to fix this bug.
+>
+> OK.
+>
+>> A few 100MBs.
+>
+> I tested this, and I got "ext2fs doesn't support tripple indirect blocks". Is 
+> this what you mean? How difficult is it to fix this bug? Isn't it enough to 
+> just add one more read?
 
-> I agree. This is more readable.
-
-I can change it of course... But it is not so bad:
-
-1. if elf class =3D=3D 64 =3D> using ELF64 validate & loading code
-
-2. else:
-
-- validate header by grub_dl_check_header(). Function
-grub_dl_check_header() also will check that elf class is 32-bit.
-
-and so on...
-
-I'm very busy now, but if you want I can update code... As for me I think
-that is no need to check elf class twice (small optimization).
+No, that was not my problem.  I will try to reproduce the bug and send
+in a test for this.
 
 
-> Could you provide us detailed information? What information is passed
-> precisely?
+>> Yes, but not a specific one.  For example there were some bugs in some
+>> misc.c functions which are used by the filesystems.  They relied on
+>> broken behavior so there might be some bugs in the other (non-ext2)
+>> filesystems.  I should do some extensive testing.
+>
+> If you can give me more specific information, I can take a look.
 
-Ok... But first I have a question about grub2. Does it really provide
-"mmap" information for OS as multiboot defined or memory size only?
+Sorry, I do not remember it correctly.  But I will do some testing
+later this week.  So either more information or a patch will follow.
 
-As for 4Gb limit:
-
-1. Memory size variable is a 32-bit. It measures in bytes =3D> max 4Gb.
-When it passes to OS it converts to KB measuring but it's still truncated
-to 4Gb.
-
-2. You can see the following code in file "init.c":
-
- /* Ignore >4GB.  */
- if (entry->addr <=3D 0xFFFFFFFF && entry->type =3D=3D 1)
-{
-grub_addr_t addr;
-grub_size_t len;
-
-addr =3D (grub_addr_t) entry->addr;
-len =3D ((addr + entry->len > 0xFFFFFFFF)
-? 0xFFFFFFFF - addr
-: (grub_size_t) entry->len);
-add_mem_region (addr, len);
-}
-
-Memory regions addr and len also is a 32-bit when BIOS provides it as a
-64-bit numbers.
-
-Of course I can be wrong because I don't know grub code very well.
-
-New ChangeLog:
-
-2005-07-17 Ruslan Nikolaev <nruslan@mail.com>
-
-* multiboot.c (grub_rescue_cmd_multiboot): using ELF64 loading code if
-ELF CLASS is a 64-bit and CPU CLASS is X86_64
-
---=20
-___________________________________________________________
-Sign-up for Ads Free at Mail.com
-http://promo.mail.com/adsfreejump.htm
-
-
---_----------=_112181408296547
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/html; charset="iso-8859-5"
-
-<P>&gt; I agree. This is more readable.</P>
-<P>I can change it of course... But it is not so bad:</P>
-<P>1. if elf class =3D=3D 64 =3D&gt; using ELF64 validate &amp; loading cod=
-e</P>
-<P>2. else:</P>
-<P>- validate header by grub_dl_check_header(). Function grub_dl_check_head=
-er() also will check that elf class is 32-bit.</P>
-<P>and so on...</P>
-<P>I'm very busy now, but if you want I can update code... As for me I thin=
-k that is no need to check elf class twice (small optimization).</P>
-<P><BR>&gt; Could you provide us detailed information? What information is =
-passed <BR>&gt; precisely? </P>
-<P>Ok... But first I have a question about grub2. Does it really provide "m=
-map" information for OS as multiboot defined or memory size only?</P>
-<P>As for 4Gb limit:</P>
-<P>1. Memory size variable is a 32-bit. It measures in bytes =3D&gt; max 4G=
-b. When it passes to OS it converts to KB measuring but it's still truncate=
-d to 4Gb.</P>
-<P>2. You can see the following code in file "init.c":</P>
-<P>&nbsp;/* Ignore &gt;4GB.&nbsp; */<BR>&nbsp;if (entry-&gt;addr &lt;=3D 0x=
-FFFFFFFF &amp;&amp; entry-&gt;type =3D=3D 1)<BR>&nbsp;&nbsp; {<BR>&nbsp;&nb=
-sp;&nbsp;&nbsp; grub_addr_t addr;<BR>&nbsp;&nbsp;&nbsp;&nbsp; grub_size_t l=
-en;</P>
-<P>&nbsp;&nbsp;&nbsp;&nbsp; addr =3D (grub_addr_t) entry-&gt;addr;<BR>&nbsp=
-;&nbsp;&nbsp;&nbsp; len =3D ((addr + entry-&gt;len &gt; 0xFFFFFFFF)<BR>&nbs=
-p;&nbsp;&nbsp;&nbsp; ? 0xFFFFFFFF - addr<BR>&nbsp;&nbsp;&nbsp;&nbsp; : (gru=
-b_size_t) entry-&gt;len);<BR>&nbsp;&nbsp;&nbsp;&nbsp; add_mem_region (addr,=
- len);<BR>&nbsp;&nbsp; } </P>
-<P>Memory regions addr and len also is a 32-bit when BIOS provides it as a =
-64-bit numbers.</P>
-<P>Of course I can be wrong because I don't know grub code very well.</P>
-<P>&nbsp;</P>
-<P>New ChangeLog:</P>
-<P>2005-07-17 Ruslan Nikolaev &lt;<A href=3D"mailto:nruslan@mail.com">nrusl=
-an@mail.com</A>&gt;</P>
-<P>* multiboot.c (grub_rescue_cmd_multiboot): using ELF64 loading code if E=
-LF CLASS is a 64-bit and CPU CLASS is X86_64<BR></P><BR>
-
---=20
-<p>___________________________________________________________<br>Sign-up f=
-or Ads Free at Mail.com<br>
-<a href=3D"http://mail01.mail.com/scripts/payment/adtracking.cgi?bannercode=
-=3Dadsfreejump01" target=3D"_blank">http://www.mail.com/?sr=3Dsignup</a></p>
-
---_----------=_112181408296547--
+--
+Marco
 
 
 
