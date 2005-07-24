@@ -1,44 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Dvj0E-0007uq-T7
-	for mharc-grub-devel@gnu.org; Thu, 21 Jul 2005 17:54:51 -0400
+	id 1DwloU-0005mU-8q
+	for mharc-grub-devel@gnu.org; Sun, 24 Jul 2005 15:07:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Dvj0B-0007rx-4j
-	for grub-devel@gnu.org; Thu, 21 Jul 2005 17:54:47 -0400
+	id 1DwloR-0005lM-MX
+	for grub-devel@gnu.org; Sun, 24 Jul 2005 15:06:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Dvj08-0007pj-96
-	for grub-devel@gnu.org; Thu, 21 Jul 2005 17:54:45 -0400
+	id 1Dwlls-00050T-3K
+	for grub-devel@gnu.org; Sun, 24 Jul 2005 15:04:24 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Dvj07-0007lM-H8
-	for grub-devel@gnu.org; Thu, 21 Jul 2005 17:54:43 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Dvj74-0001DO-2U
-	for grub-devel@gnu.org; Thu, 21 Jul 2005 18:01:54 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 7CBC78D37
-	for <grub-devel@gnu.org>; Thu, 21 Jul 2005 23:51:50 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 00461-05 for <grub-devel@gnu.org>;
-	Thu, 21 Jul 2005 22:59:29 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 2046C8CF7
-	for <grub-devel@gnu.org>; Thu, 21 Jul 2005 23:51:48 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id B76A9C047
-	for <grub-devel@gnu.org>; Thu, 21 Jul 2005 23:51:47 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Dwllo-0004t2-Dp
+	for grub-devel@gnu.org; Sun, 24 Jul 2005 15:04:16 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DwldQ-0004RI-NF
+	for grub-devel@gnu.org; Sun, 24 Jul 2005 14:55:36 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 90DD2FF26F6F
+	for <grub-devel@gnu.org>; Sun, 24 Jul 2005 20:44:52 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	24 Jul 05 18:44:52 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050719230122.F19A64BEAD@ws1-1.us4.outblaze.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 21 Jul 2005 23:51:48 +0200
-In-Reply-To: <20050719230122.F19A64BEAD@ws1-1.us4.outblaze.com> (Ruslan
-	Nikolaev's message of "Tue, 19 Jul 2005 18:01:22 -0500")
-Message-ID: <87br4v6d57.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+Date: Sun, 24 Jul 2005 20:44:19 +0200
+User-Agent: KMail/1.7.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: [PATCH] ELF64 and changelog and 4Gb
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200507242044.19861.okuji@enbug.org>
+Subject: grub-install
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,28 +42,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Jul 2005 21:54:48 -0000
+X-List-Received-Date: Sun, 24 Jul 2005 19:07:00 -0000
 
-"Ruslan Nikolaev" <nruslan@mail.com> writes:
+I have mostly implemented grub-install as a shell script. I just copied it 
+from GRUB Legacy then adapted it to GRUB 2. This script is much simpler in 
+GRUB 2, because grub-setup handles most things.
 
->> I agree. This is more readable.
->
-> I can change it of course... But it is not so bad:
->
-> 1. if elf class == 64 => using ELF64 validate & loading code
->
-> 2. else:
->
-> - validate header by grub_dl_check_header(). Function
-> grub_dl_check_header() also will check that elf class is 32-bit.
+It has one remaining issue, and I'm not sure what is appropriate for this.  
+Since the core image in GRUB 2 is generated dynamically, it is necessary to 
+specify what modules should be included in it. When the user uses 
+grub-install, I believe that they should be automatically determined.
 
-The important thing to remember is that GRUB support more machines
-than the PC and other loaders than just multiboot.  So having a ELF32
-and ELF64 loader like Hollis suggested would be the right thing to
-do.  It will mean more shared code and a clean solution.
+For now, pc.mod and _chain.mod are hardcoded. I think these are good enough 
+for PC. It might be better to add _linux.mod on GNU/Linux, though. I'm not 
+sure.
 
-Thanks,
-Marco
+The issue is how to determine a filesystem module which is needed to load more 
+modules. I think there are three ways:
 
+1. Shell scripting. Probably it is possible to write a shell function which 
+detects a filesystem by using df, mount, etc. I do not like this approach 
+very much, because the installation environment can be very minimalistic 
+(suppose when you install an OS using a floppy), and the behaviors of 
+commands are sometimes not clever enough.
+
+2. Adding an option into grub-mkimage to add a filesystem module 
+automatically, depending on the filesystem of a grub directory. This is not  
+bad, but this makes grub-mkimage a bit complex.
+
+3. Adding a new utility which detects an appropriate filesystem module for a 
+given directory. This is not bad, but this sounds a bit overkill.
+
+What do you think?
+
+Okuji
 
 
