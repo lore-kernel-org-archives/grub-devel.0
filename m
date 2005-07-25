@@ -1,38 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Dwz6l-0003xi-I5
-	for mharc-grub-devel@gnu.org; Mon, 25 Jul 2005 05:18:48 -0400
+	id 1DwzqI-0008S5-Pk
+	for mharc-grub-devel@gnu.org; Mon, 25 Jul 2005 06:05:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Dwz6h-0003vw-Aq
-	for grub-devel@gnu.org; Mon, 25 Jul 2005 05:18:43 -0400
+	id 1Dwzq9-0008R6-Ut
+	for grub-devel@gnu.org; Mon, 25 Jul 2005 06:05:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Dwz6d-0003uc-Aw
-	for grub-devel@gnu.org; Mon, 25 Jul 2005 05:18:41 -0400
+	id 1Dwzq4-0008Q4-OL
+	for grub-devel@gnu.org; Mon, 25 Jul 2005 06:05:39 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Dwz6b-0003lf-23
-	for grub-devel@gnu.org; Mon, 25 Jul 2005 05:18:37 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DwzBC-0006CN-Ot
-	for grub-devel@gnu.org; Mon, 25 Jul 2005 05:23:22 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 9AD6CFF26F6F
-	for <grub-devel@gnu.org>; Mon, 25 Jul 2005 11:12:31 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	25 Jul 05 09:12:31 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 25 Jul 2005 11:11:56 +0200
-User-Agent: KMail/1.7.2
-References: <200507242044.19861.okuji@enbug.org>
-	<b26fbc12845012da894d84a60dc0f2df@penguinppc.org>
-In-Reply-To: <b26fbc12845012da894d84a60dc0f2df@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Dwzpu-0008Hx-LW
+	for grub-devel@gnu.org; Mon, 25 Jul 2005 06:05:28 -0400
+Received: from [203.59.3.38] (helo=mail.iinet.net.au)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1Dwzsn-0000br-BX
+	for grub-devel@gnu.org; Mon, 25 Jul 2005 06:08:26 -0400
+Received: (qmail 5418 invoked from network); 25 Jul 2005 09:57:30 -0000
+Received: from unknown (HELO ?203.173.27.137?) (203.173.27.137)
+	by mail.iinet.net.au with SMTP; 25 Jul 2005 09:57:30 -0000
+Message-ID: <42E4B78A.5040701@iinet.net.au>
+Date: Mon, 25 Jul 2005 19:57:30 +1000
+From: James Buchanan <jamesb.au@iinet.net.au>
+User-Agent: Mozilla Thunderbird 1.0.6-1.1.fc4 (X11/20050720)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200507251111.56217.okuji@enbug.org>
-Subject: Re: grub-install
+Subject: Intel Itanium2 devel for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,35 +38,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Jul 2005 09:18:45 -0000
+X-List-Received-Date: Mon, 25 Jul 2005 10:05:44 -0000
 
-On Monday 25 July 2005 04:04, Hollis Blanchard wrote:
-> Is there a reason not to add all modules all the time?
+Hi list,
 
-I should have written more info in English. This is documented well, but only 
-in Japanese.
+Like I said, I will have an Intel Itanium2 system arriving soon.  I 
+didn't know this when I bid on eBay -- but it's capable of 2 Itanium2 
+CPUs (mine has one CPU installed) and it can take 24GB RAM.  Wow.  (Mine 
+has 2GB installed).  It can also take a 438GB of SCSI disk (mine has 2x 
+36GB Ultra320 SCSI disks).
 
-There are several reasons. In the context of i386-pc:
+Hmm... going to have some fun with this ;-)
 
-- The size problem. We must keep the core image at least 31KB, so that we can 
-embed it into the space right after the MBR. This is the most important 
-reason. Very specific to i386-pc. I have no idea if other architectures have 
-similar restrictions, but probably they do.
+I've downloaded all the IA-64 manuals and EFI docs from Intel, and I'm 
+studying the FreeBSD and Linux Itanium sources.  But I may need some 
+help along the way if anyone here programs the IA-64.
 
-- The loading time. Potentially, the number of modules is infinite in GRUB 2.
-
-- Conflicts. For now, we do not have multiple modules which provide the same 
-functionality, but it is one of the goals of modules to make this possible.
-
-- Runtime slowness. For example, if I load amiga partition map support, this 
-makes apparently it slower to access partitions in QEMU.
-
-- Hardware probing. In particular, probing ISA ethernet devices which are not 
-present in a system frequently causes a system crash or a too long timeout.
-
-Actually, many reasons are the same as "why we don't make initrd with all 
-modules of linux" or "why we don't build all features into linux".
-
-Okuji
+Thanks,
+James
 
 
