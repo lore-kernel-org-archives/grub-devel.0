@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DxUmB-0005Db-73
-	for mharc-grub-devel@gnu.org; Tue, 26 Jul 2005 15:07:39 -0400
+	id 1DxVD9-0004bY-6U
+	for mharc-grub-devel@gnu.org; Tue, 26 Jul 2005 15:35:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DxUm6-0005A4-E6
-	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:07:35 -0400
+	id 1DxVD4-0004XQ-HT
+	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:35:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DxUm3-00058z-H1
-	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:07:32 -0400
+	id 1DxVCv-0004Sm-74
+	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:35:22 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DxUm2-00057V-BN
-	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:07:30 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DxUsR-0002qt-Ty
-	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:14:08 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 422849F5B
-	for <grub-devel@gnu.org>; Tue, 26 Jul 2005 21:02:56 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 12362-06 for <grub-devel@gnu.org>;
-	Tue, 26 Jul 2005 20:11:15 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id B3C5E9F40
-	for <grub-devel@gnu.org>; Tue, 26 Jul 2005 21:02:53 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 7DB4AC046
-	for <grub-devel@gnu.org>; Tue, 26 Jul 2005 21:02:53 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DxVCu-0004OD-Oc
+	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:35:16 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DxVHV-0004XY-6I
+	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:40:01 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 4B3E6FE8AC71
+	for <grub-devel@gnu.org>; Tue, 26 Jul 2005 21:28:48 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	26 Jul 05 19:28:48 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42E4B78A.5040701@iinet.net.au>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 26 Jul 2005 21:02:54 +0200
-In-Reply-To: <42E4B78A.5040701@iinet.net.au> (James Buchanan's message of
-	"Mon, 25 Jul 2005 19:57:30 +1000")
-Message-ID: <877jfdwftt.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+Date: Tue, 26 Jul 2005 21:28:14 +0200
+User-Agent: KMail/1.7.2
+References: <200507242044.19861.okuji@enbug.org>
+	<42E4E543.4060405@draigBrady.com> <42E63711.3030309@draigBrady.com>
+In-Reply-To: <42E63711.3030309@draigBrady.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: Intel Itanium2 devel for GRUB2
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200507262128.14734.okuji@enbug.org>
+Subject: Re: grub-install
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,27 +45,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Jul 2005 19:07:38 -0000
+X-List-Received-Date: Tue, 26 Jul 2005 19:35:27 -0000
 
-James Buchanan <jamesb.au@iinet.net.au> writes:
+On Tuesday 26 July 2005 15:13, P@draigBrady.com wrote:
+> I was wondering about sectors 62 & 63 (counting from 0).
+> On my laptop (that had windows wiped the minute I got it),
+> I notice that there is a MSWIN4.1 boot record in sector 63
+> (I think it actually flows over the next 2 sectors also).
 
-> I've downloaded all the IA-64 manuals and EFI docs from Intel, and I'm
-> studying the FreeBSD and Linux Itanium sources.  But I may need some
-> help along the way if anyone here programs the IA-64.
+It is just a trace of the Windows boot sector. Once you remove Windows, it is 
+a garbage.
 
-It seems there is an EFI implementation available for the PC.  At the
-moment I am working on XFS support for GRUB 2, but this just bothers
-me ATM.  So I will have a look at EFI on the PC so I will have fun
-again. :)
+> Also sector 62 has the following? Is that BIOS suspend
+> to disk info or something, or maybe something left
+> over from the windos install?
 
-James, does that bother you if someone else will work on this as well?
-In that case I will do something else of which I think it is fun.
+I don't know. If you are afraid, you can try to fill that with zero (after 
+making a backup) and see what happens.
 
-If I get things working on the PC, it shouldn't be that hard to get
-things working on the IA64 as well.
-
-Thanks,
-Marco
-
+Okuji
 
 
