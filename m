@@ -1,40 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DxURE-0000hm-3V
-	for mharc-grub-devel@gnu.org; Tue, 26 Jul 2005 14:46:00 -0400
+	id 1DxUmB-0005Db-73
+	for mharc-grub-devel@gnu.org; Tue, 26 Jul 2005 15:07:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DxURB-0000gS-Nd
-	for grub-devel@gnu.org; Tue, 26 Jul 2005 14:45:58 -0400
+	id 1DxUm6-0005A4-E6
+	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:07:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DxUR8-0000fK-Ny
-	for grub-devel@gnu.org; Tue, 26 Jul 2005 14:45:56 -0400
+	id 1DxUm3-00058z-H1
+	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:07:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DxUR8-0000dw-7U
-	for grub-devel@gnu.org; Tue, 26 Jul 2005 14:45:54 -0400
-Received: from [217.12.11.33] (helo=smtp002.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1DxUXx-0001bZ-Dy
-	for grub-devel@gnu.org; Tue, 26 Jul 2005 14:52:57 -0400
-Received: (qmail 26303 invoked from network); 26 Jul 2005 18:41:42 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
-	b=naCeQjfnjV7fc0a8S5OlRVcj9Vr3RaV6OmV+Dl16Y8OZBQFDWVfatE4ezyOj7xAeMFckvY3o4sfNSpYx+zJduJFmQyTLe1/HryDfd1JcQiquX8mlOCXU7Z976o/J9hB6h/OCLMj1FSy/RuJv6JZZAxcMYu8kccQpddodBBrVofc=
-	; 
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.35.231 with
-	plain)
-	by smtp002.mail.ukl.yahoo.com with SMTP; 26 Jul 2005 18:41:42 -0000
-Message-ID: <42E683E5.6040303@yahoo.fr>
-Date: Tue, 26 Jul 2005 20:41:41 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DxUm2-00057V-BN
+	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:07:30 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DxUsR-0002qt-Ty
+	for grub-devel@gnu.org; Tue, 26 Jul 2005 15:14:08 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 422849F5B
+	for <grub-devel@gnu.org>; Tue, 26 Jul 2005 21:02:56 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 12362-06 for <grub-devel@gnu.org>;
+	Tue, 26 Jul 2005 20:11:15 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id B3C5E9F40
+	for <grub-devel@gnu.org>; Tue, 26 Jul 2005 21:02:53 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 7DB4AC046
+	for <grub-devel@gnu.org>; Tue, 26 Jul 2005 21:02:53 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200507242044.19861.okuji@enbug.org>	<798ee839cfbfdb4093c2e9e90b4d861e@penguinppc.org>	<87hdein8r8.fsf@student.han.nl>
-	<200507252116.41699.okuji@enbug.org>
-In-Reply-To: <200507252116.41699.okuji@enbug.org>
-X-Enigmail-Version: 0.91.0.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: 7bit
-Subject: Re: grub-install
+References: <42E4B78A.5040701@iinet.net.au>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 26 Jul 2005 21:02:54 +0200
+In-Reply-To: <42E4B78A.5040701@iinet.net.au> (James Buchanan's message of
+	"Mon, 25 Jul 2005 19:57:30 +1000")
+Message-ID: <877jfdwftt.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: Intel Itanium2 devel for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,39 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Jul 2005 18:45:58 -0000
+X-List-Received-Date: Tue, 26 Jul 2005 19:07:38 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+James Buchanan <jamesb.au@iinet.net.au> writes:
 
-Yoshinori K. Okuji wrote:
-> Well, the bootstrap on i386-pc is complicated, because PC BIOS sucks. On other 
-> architectures, this can be simplified very much.
+> I've downloaded all the IA-64 manuals and EFI docs from Intel, and I'm
+> studying the FreeBSD and Linux Itanium sources.  But I may need some
+> help along the way if anyone here programs the IA-64.
 
-I'm afraid a stage 1 -like thing will be needed on usparc. I have found
-few docs about the actual implementation of the disk boot process on
-usparc, but it sounds like "load the second sector of disk, and run it"
-(the first sectors is filled with the partition table). I still have no
-success in making a bot floppy "by hand" (parted/fdisk + dd). I get a
-magic number error, while the crc in the partition table should be
-correct. I'll check that when I have more time, in 3~4 weeks.
+It seems there is an EFI implementation available for the PC.  At the
+moment I am working on XFS support for GRUB 2, but this just bothers
+me ATM.  So I will have a look at EFI on the PC so I will have fun
+again. :)
 
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.1 (GNU/Linux)
+James, does that bother you if someone else will work on this as well?
+In that case I will do something else of which I think it is fun.
 
-iD8DBQFC5oPlFEQoKRQyjtURAmpjAJ98vU2sF3Gb+P/sLbrxu8lLCkktuACgkGKr
-H5u+iuo/4eX1Ui91mJJxjXw=
-=6LrZ
------END PGP SIGNATURE-----
+If I get things working on the PC, it shouldn't be that hard to get
+things working on the IA64 as well.
 
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
+Thanks,
+Marco
 
 
 
