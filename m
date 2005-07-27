@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DxdIe-00055F-0j
-	for mharc-grub-devel@gnu.org; Wed, 27 Jul 2005 00:13:44 -0400
+	id 1Dxg5H-0001WL-GU
+	for mharc-grub-devel@gnu.org; Wed, 27 Jul 2005 03:12:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DxdH0-0004mT-3T
-	for grub-devel@gnu.org; Wed, 27 Jul 2005 00:12:02 -0400
+	id 1Dxg5D-0001Sy-AO
+	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:12:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DxdGm-0004fi-P4
-	for grub-devel@gnu.org; Wed, 27 Jul 2005 00:11:50 -0400
+	id 1Dxg58-0001Qn-P1
+	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:12:00 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DxdGm-0004be-2o
-	for grub-devel@gnu.org; Wed, 27 Jul 2005 00:11:48 -0400
-Received: from [64.78.119.247] (helo=smtp4.suscom.net)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1DxdEc-0007NS-UT
-	for grub-devel@gnu.org; Wed, 27 Jul 2005 00:09:35 -0400
-Received: from localhost (unknown [127.0.0.1])
-	by smtp4.suscom.net (Postfix) with ESMTP id 77C5315013A
-	for <grub-devel@gnu.org>; Tue, 26 Jul 2005 23:58:16 -0400 (EDT)
-Received: from smtp4.suscom.net ([127.0.0.1])
-	by localhost (smtp4.suscom.net [127.0.0.1]) (amavisd-new, port 10024)
-	with LMTP id 15342-01-7 for <grub-devel@gnu.org>;
-	Tue, 26 Jul 2005 23:58:12 -0400 (EDT)
-Received: from [10.0.1.4] (ip13.194.susc.suscom.net [216.45.194.13])
-	by smtp4.suscom.net (Postfix) with SMTP id 6BE26150135
-	for <grub-devel@gnu.org>; Tue, 26 Jul 2005 23:58:12 -0400 (EDT)
-Mime-Version: 1.0 (Apple Message framework v622)
-In-Reply-To: <42D580AA.90705@yahoo.fr>
-References: <42D4129A.6010802@yahoo.fr> <87fyuiadbf.fsf@student.han.nl>
-	<42D580AA.90705@yahoo.fr>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <f8f79f6ccd6c57e48bd0686311358450@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Tue, 26 Jul 2005 23:58:11 -0400
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.622)
-X-Virus-Scanned: amavisd-new at suscom.net
-Subject: Re: missing prefix not fatal
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Dxg58-0001Pm-3z
+	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:11:58 -0400
+Received: from [194.25.134.85] (helo=mailout11.sul.t-online.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DxgCr-0008Q0-3u
+	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:19:57 -0400
+Received: from fwd21.aul.t-online.de by mailout11.sul.t-online.com with smtp 
+	id 1Dxg1v-0000ka-00; Wed, 27 Jul 2005 09:08:39 +0200
+Received: from localhost
+	(ZY7s1EZrre-FLMx2s6TJaxLMo2aIu-lQD71Pdr726x+ZkP4iB0qW0x@[172.20.101.250])
+	by fwd21.aul.t-online.de
+	with esmtp id 1Dxg1o-1iPeQy0; Wed, 27 Jul 2005 09:08:32 +0200
+MIME-Version: 1.0
+Date: Wed, 27 Jul 2005 09:08:32 +0200
+To: grub-devel@gnu.org
+X-UMS: email
+X-Mailer: TOI Kommunikationscenter V5-1
+From: "marm.mm@t-online.de" <marm.mm@t-online.de>
+Content-Type: multipart/mixed;
+	boundary="=_8c54cf1903433dfd5e3574205f22a4f4"
+Message-ID: <1Dxg1o-1iPeQy0@fwd21.aul.t-online.de>
+X-ID: ZY7s1EZrre-FLMx2s6TJaxLMo2aIu-lQD71Pdr726x+ZkP4iB0qW0x@t-dialin.net
+X-TOI-MSGID: 21ceefe8-f1b7-472e-840f-a67fb674f683
+Subject: grub-install awk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,43 +43,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jul 2005 04:13:42 -0000
+X-List-Received-Date: Wed, 27 Jul 2005 07:12:06 -0000
 
-On Jul 13, 2005, at 4:59 PM, Vincent Pelletier wrote:
->>> Index: kern/dl.c
->>> ===================================================================
->>> RCS file: /cvsroot/grub/grub2/kern/dl.c,v
->>> retrieving revision 1.10
->>> diff -u -p -r1.10 dl.c
->>> --- kern/dl.c	14 Feb 2005 18:41:33 -0000	1.10
->>> +++ kern/dl.c	12 Jul 2005 18:51:52 -0000
->>> @@ -618,7 +618,10 @@ grub_dl_load (const char *name)
->>>     return mod;
->>>
->>>   if (! grub_dl_dir)
->>> -    grub_fatal ("module dir is not initialized yet");
->>> +    {
->>> +      grub_error(0,"module dir is not initialized yet");
->>> +      return 0;
->>> +    }
->>
->>
->> Can you explain this?
->
-> Hollis told me it should have been only an error.
-> I was getting this fatal in the early stages of porting (after I got 
-> the
-> ieee calls working and before I got the mm.c problems).
-> So I left it in the final patch.
-> Hollis, could you confirm / infirm that ?
+--=_8c54cf1903433dfd5e3574205f22a4f4
+Content-Type: text/plain; charset="ISO-8859-1"
+Content-Transfer-Encoding: 7bit
 
-What do you mean "confirm"? This is simply not a fatal error. If you 
-don't have a prefix, you cannot load modules, and that's all.
+Hi,
 
-I need this same change as I've been trying to boot on qemu. It should 
-be committed.
+I'm not a pc expert but I would agree with the option, that writing a
+tool for autochoosing the filesystem module for the core image. Here is
+a little awk script which reads a file containing a mount table and
+picks the file system that is used on the mounted device.
 
--Hollis
+you can use it like this: (The script is attached)
+
+> mount > test1
+> awk -v dis=/path/to/rootdevice -f test2.awk test1
+> maybe outputs e.g. ufs
+
+Here is the source:
+
+BEGIN {}
+{
+if ($1==dis) {
+	match ($4,",")
+	i=RSTART-2
+	t=substr ($4,2,i)
+	print t
+    }
+
+}
+
+END {}
+
+This is surley not what we want for the release grub2, but maybe you can
+use it for another purpose.
+--=_8c54cf1903433dfd5e3574205f22a4f4
+Content-Type: application/octet-stream; name="test2.awk"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="test2.awk"
+
+I0dSVUIyIFByb2plY3QKI0NvcHlyaWdodCBieTogQ2FzcGVyIEdlbnYgMjAwNQojRGlzdHJpYnV0
+ZWQgIEFTOiAiQVMgSVMiIHVuZGVyIHB1YmxpYyBkb21haW4KI3J1biBpdDogaW52b2tlIGF3ayAt
+diBkaXM9L1BBVEgvVE8vUk9PVERFVklDRSAtZiBBV0tTQ1JJUFQgZm9vCiNBcmd1bWVudHM6IGRp
+cyAtLSBncnViMiByb290IGRldmljZSwgZm9vIC0tIGZpbGUgY29udGFpbmluZyBtb3VudCB0YWJs
+ZQojQVdLU0NSSVBUIC0tIGZpbGUgbmFtZSBvZiBhd2sgc2NyaXB0IChtYXliZSB0ZXN0Mi5hd2sg
+PykKQkVHSU4ge30KewppZiAoJDE9PWRpcykgewoJbWF0Y2ggKCQ0LCIsIikKCWk9UlNUQVJULTIK
+CXQ9c3Vic3RyICgkNCwyLGkpCglwcmludCB0CiAgICB9Cgp9CgpFTkQge30KCiNQcm9ibGVtczoK
+I0RvZXMgYWxsIG1vdW50IHRhYmxlcyBoYXZlIHRoZSBzYW1lIHN5bnRheCA/Cg==
+--=_8c54cf1903433dfd5e3574205f22a4f4--
+
 
 
 
