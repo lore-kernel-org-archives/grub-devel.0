@@ -1,36 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Dxg5H-0001WL-GU
-	for mharc-grub-devel@gnu.org; Wed, 27 Jul 2005 03:12:07 -0400
+	id 1DxgVj-0008C1-F0
+	for mharc-grub-devel@gnu.org; Wed, 27 Jul 2005 03:39:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Dxg5D-0001Sy-AO
-	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:12:03 -0400
+	id 1DxgVU-000832-9f
+	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:39:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Dxg58-0001Qn-P1
-	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:12:00 -0400
+	id 1DxgVA-0007yd-BD
+	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:39:03 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Dxg58-0001Pm-3z
-	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:11:58 -0400
-Received: from [194.25.134.85] (helo=mailout11.sul.t-online.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DxgCr-0008Q0-3u
-	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:19:57 -0400
-Received: from fwd21.aul.t-online.de by mailout11.sul.t-online.com with smtp 
-	id 1Dxg1v-0000ka-00; Wed, 27 Jul 2005 09:08:39 +0200
-Received: from localhost
-	(ZY7s1EZrre-FLMx2s6TJaxLMo2aIu-lQD71Pdr726x+ZkP4iB0qW0x@[172.20.101.250])
-	by fwd21.aul.t-online.de
-	with esmtp id 1Dxg1o-1iPeQy0; Wed, 27 Jul 2005 09:08:32 +0200
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DxgV9-0007yP-2Z
+	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:38:51 -0400
+Received: from [217.12.11.32] (helo=smtp001.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1DxgVA-00014I-Qc
+	for grub-devel@gnu.org; Wed, 27 Jul 2005 03:38:53 -0400
+Received: (qmail 98841 invoked from network); 27 Jul 2005 07:27:34 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
+	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=Nw4mthnyX9RbrPQe8HvM5fQlj+cddxtBOd+t9eZ65eTJFXov+xEFj5UKOWt0KHdcCD8Keom08UN1YaGl69DEyTR2tTXivPd/+rWYUG1Z3e5d0yexJ3FK1fOnqsUZ8VD/30a6xRZs1q4hGTgfNe9uOCa8cEGpYsXsqTw4dsfBebg=
+	; 
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.162.82 with
+	plain)
+	by smtp001.mail.ukl.yahoo.com with SMTP; 27 Jul 2005 07:27:34 -0000
+Message-ID: <42E7377C.3000107@yahoo.fr>
+Date: Wed, 27 Jul 2005 09:27:56 +0200
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0.2 (X11/20050602)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Date: Wed, 27 Jul 2005 09:08:32 +0200
-To: grub-devel@gnu.org
-X-UMS: email
-X-Mailer: TOI Kommunikationscenter V5-1
-From: "marm.mm@t-online.de" <marm.mm@t-online.de>
-Content-Type: multipart/mixed;
-	boundary="=_8c54cf1903433dfd5e3574205f22a4f4"
-Message-ID: <1Dxg1o-1iPeQy0@fwd21.aul.t-online.de>
-X-ID: ZY7s1EZrre-FLMx2s6TJaxLMo2aIu-lQD71Pdr726x+ZkP4iB0qW0x@t-dialin.net
-X-TOI-MSGID: 21ceefe8-f1b7-472e-840f-a67fb674f683
-Subject: grub-install awk
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <42D4129A.6010802@yahoo.fr>
+	<87fyuiadbf.fsf@student.han.nl>	<42D580AA.90705@yahoo.fr>
+	<f8f79f6ccd6c57e48bd0686311358450@penguinppc.org>
+In-Reply-To: <f8f79f6ccd6c57e48bd0686311358450@penguinppc.org>
+X-Enigmail-Version: 0.91.0.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Subject: Re: missing prefix not fatal
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,57 +48,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jul 2005 07:12:06 -0000
+X-List-Received-Date: Wed, 27 Jul 2005 07:39:18 -0000
 
---=_8c54cf1903433dfd5e3574205f22a4f4
-Content-Type: text/plain; charset="ISO-8859-1"
-Content-Transfer-Encoding: 7bit
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Hi,
+Hollis Blanchard wrote:
+> What do you mean "confirm"? This is simply not a fatal error. If you
+> don't have a prefix, you cannot load modules, and that's all.
 
-I'm not a pc expert but I would agree with the option, that writing a
-tool for autochoosing the filesystem module for the core image. Here is
-a little awk script which reads a file containing a mount table and
-picks the file system that is used on the mounted device.
+That's what I meant :) .
 
-you can use it like this: (The script is attached)
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
 
-> mount > test1
-> awk -v dis=/path/to/rootdevice -f test2.awk test1
-> maybe outputs e.g. ufs
+iD8DBQFC5zd8FEQoKRQyjtURAhb7AJ4mYVebN4W40vYNaUj8QOsCT7w3wgCfd3xq
+3pvqgl+Hf/qYrf4TJGTvg8Y=
+=K2Dr
+-----END PGP SIGNATURE-----
 
-Here is the source:
+	
 
-BEGIN {}
-{
-if ($1==dis) {
-	match ($4,",")
-	i=RSTART-2
-	t=substr ($4,2,i)
-	print t
-    }
-
-}
-
-END {}
-
-This is surley not what we want for the release grub2, but maybe you can
-use it for another purpose.
---=_8c54cf1903433dfd5e3574205f22a4f4
-Content-Type: application/octet-stream; name="test2.awk"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="test2.awk"
-
-I0dSVUIyIFByb2plY3QKI0NvcHlyaWdodCBieTogQ2FzcGVyIEdlbnYgMjAwNQojRGlzdHJpYnV0
-ZWQgIEFTOiAiQVMgSVMiIHVuZGVyIHB1YmxpYyBkb21haW4KI3J1biBpdDogaW52b2tlIGF3ayAt
-diBkaXM9L1BBVEgvVE8vUk9PVERFVklDRSAtZiBBV0tTQ1JJUFQgZm9vCiNBcmd1bWVudHM6IGRp
-cyAtLSBncnViMiByb290IGRldmljZSwgZm9vIC0tIGZpbGUgY29udGFpbmluZyBtb3VudCB0YWJs
-ZQojQVdLU0NSSVBUIC0tIGZpbGUgbmFtZSBvZiBhd2sgc2NyaXB0IChtYXliZSB0ZXN0Mi5hd2sg
-PykKQkVHSU4ge30KewppZiAoJDE9PWRpcykgewoJbWF0Y2ggKCQ0LCIsIikKCWk9UlNUQVJULTIK
-CXQ9c3Vic3RyICgkNCwyLGkpCglwcmludCB0CiAgICB9Cgp9CgpFTkQge30KCiNQcm9ibGVtczoK
-I0RvZXMgYWxsIG1vdW50IHRhYmxlcyBoYXZlIHRoZSBzYW1lIHN5bnRheCA/Cg==
---=_8c54cf1903433dfd5e3574205f22a4f4--
-
+	
+		
+___________________________________________________________________________ 
+Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
+Téléchargez cette version sur http://fr.messenger.yahoo.com
 
 
 
