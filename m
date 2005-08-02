@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E03FZ-0006IK-Mp
-	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2005 16:20:37 -0400
+	id 1E03HH-00077d-Ao
+	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2005 16:22:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E03FK-00068d-Ta
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 16:20:19 -0400
+	id 1E03G7-0006Sk-5L
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 16:21:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E03FA-00063c-IQ
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 16:20:15 -0400
+	id 1E03FN-00069v-3L
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 16:20:33 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E03F9-0005xr-Hc
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 16:20:07 -0400
-Received: from [65.54.161.25] (helo=hotmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E03DH-0008O1-3l
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 16:18:11 -0400
-Received: from mail pickup service by hotmail.com with Microsoft SMTPSVC;
-	Tue, 2 Aug 2005 13:05:20 -0700
-Message-ID: <BAY106-F1593EDF3330628D4F1AE6080C20@phx.gbl>
-Received: from 65.54.161.207 by by106fd.bay106.hotmail.msn.com with HTTP;
-	Tue, 02 Aug 2005 20:05:20 GMT
-X-Originating-IP: [65.54.161.207]
-X-Originating-Email: [canarias_free@hotmail.com]
-X-Sender: canarias_free@hotmail.com
-From: "asdfsaf asd" <canarias_free@hotmail.com>
-To: grub-devel@gnu.org
-Bcc: 
-Date: Tue, 02 Aug 2005 20:05:20 +0000
-Mime-Version: 1.0
-Content-Type: text/plain; format=flowed
-X-OriginalArrivalTime: 02 Aug 2005 20:05:20.0716 (UTC)
-	FILETIME=[82A0C0C0:01C5979D]
-Subject: Dos in cdrom?
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E03FM-0005xz-Cj
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 16:20:20 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E038E-000816-83
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 16:12:58 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 0C7C81279E79D
+	for <grub-devel@gnu.org>; Tue,  2 Aug 2005 22:00:09 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	2 Aug 05 20:00:08 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Tue, 2 Aug 2005 21:59:26 +0200
+User-Agent: KMail/1.7.2
+References: <200508012239.19691.okuji@enbug.org> <42EF6959.7060407@gmail.com>
+In-Reply-To: <42EF6959.7060407@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200508022159.26366.okuji@enbug.org>
+Subject: Re: grub-probefs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,33 +44,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Aug 2005 20:20:22 -0000
+X-List-Received-Date: Tue, 02 Aug 2005 20:22:18 -0000
 
-Hi there!
+On Tuesday 02 August 2005 14:38, Vladimir Serbinenko wrote:
+> I tested it. As I understand the syntax is
+>
+> ./grub-probefs -m <device map> <GRUB file>
 
-I've been looking for info about this, but I haven't found any though.
+The argument can be a file or a directory.
 
-I've done a linux distro form stcratch, as seen in linux from scratch. Then 
-I've embedded it into cdrom
-using grub-0.95 as a bootloader, with no-emultaion mode as seen in grub's 
-manual pages, andit works fine even whether I've tested as well setting it 
-up with emulation.
+> I have my GRUB floppy image mounted on ../../mnt (from current path)
+> I tried:
+>
+> $ ./grub-probefs -m ./device.map \(fd0\)/boot/grub/core.img
+> grub-probefs: error: Cannot stat `(fd0)/boot/grub/core.img'
+>
+> And also:
+>
+> ./grub-probefs -m ./device.map ../../mnt/boot/grub/core.img
+> cannot find a GRUB device for ../../mnt/boot/grub/core.img.
+>
+> my device.map:
+>
+> (fd0) /home/vova/grub/grub.img
+>
+> my /etc/fstab:
+>
+> ....
+> /home/vova/grub/grub.img /home/vova/grub/mnt auto
+> umask=0,user,iocharset=utf8,noauto,exec,users,loop 0 0
+> ....
 
-But I keep asking myself, if it would be possible to include DOS someway 
-(let's say as an image, or just under any directory) that grub could boot, 
-so I can have linux and dos within the same cdrom.
+Currently, it does not work with loopback. I know this problem but I don't 
+intend to fix it at the moment. This is the same problem as grub-setup cannot 
+guess a root device automatically with loopback.
 
-I'm quite confussed about all of this, I'm not programmer or something like 
-that, so I'm just wondering whether there's someone out there who could 
-point me into the right direction.
-
-Thanks very much, and sorry because of my english!
-
-Kind Regards,
-
-_________________________________________________________________
-Winks & nudges are here - download MSN Messenger 7.0 today! 
-http://messenger.msn.co.uk
-
+Okuji
 
 
