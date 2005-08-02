@@ -1,34 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1DzyOx-0002d1-KE
-	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2005 11:09:55 -0400
+	id 1DzyxZ-0006FG-Di
+	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2005 11:45:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1DzyOr-0002Zj-Rz
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 11:09:50 -0400
+	id 1DzyxY-0006Dy-1V
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 11:45:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1DzyOj-0002VF-Nx
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 11:09:44 -0400
+	id 1DzyxW-0006C5-8f
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 11:45:39 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1DzyOj-0002UB-Dk
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 11:09:41 -0400
-Received: from [130.104.239.239] (helo=sprbodj.inma.ucl.ac.be)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1DzyVK-00031b-PQ
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 11:16:30 -0400
-Received: from [192.168.0.20] (unknown [213.213.238.70])
-	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id EDB4319C8137
-	for <grub-devel@gnu.org>; Tue,  2 Aug 2005 16:41:54 +0200 (CEST)
-Message-ID: <42EF862F.1080306@inma.ucl.ac.be>
-Date: Tue, 02 Aug 2005 16:41:51 +0200
-From: Vincent Guffens <guffens@inma.ucl.ac.be>
-User-Agent: Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)
-X-Accept-Language: en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1DzywE-0005ke-IF
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 11:44:18 -0400
+Received: from [64.233.170.192] (helo=rproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Dzz0h-00059W-HB
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 11:48:55 -0400
+Received: by rproxy.gmail.com with SMTP id c16so1724126rne
+	for <grub-devel@gnu.org>; Tue, 02 Aug 2005 08:36:08 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:disposition-notification-to:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=NJjj8ObkBUzfmIdOlKzQnQCFDpLCMZp6IjK5e7tmZjfs7tO8Gj1prY+j5m71ENpkk7kuBVKTEMyfBasuxs1OrzsF51spjoXLWuZjC9vkBwOAG+JBADohwPZSaNN87BzLWaCTuZmVaEnwWqL1qD/E/kU0x20nTAt+K3rEN0awOXQ=
+Received: by 10.38.12.25 with SMTP id 25mr1640048rnl;
+	Tue, 02 Aug 2005 08:36:08 -0700 (PDT)
+Received: from ?192.168.1.100? ([62.203.2.41])
+	by mx.gmail.com with ESMTP id 63sm335972rna.2005.08.02.08.36.08;
+	Tue, 02 Aug 2005 08:36:08 -0700 (PDT)
+Message-ID: <42EF92E6.4060805@gmail.com>
+Date: Tue, 02 Aug 2005 17:36:06 +0200
+From: Vladimir Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla Thunderbird 1.0.2-1.3.2 (X11/20050324)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=us-ascii; format=flowed
+References: <42EF862F.1080306@inma.ucl.ac.be>
+In-Reply-To: <42EF862F.1080306@inma.ucl.ac.be>
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-ucl-inma-MailScanner-Information: Please contact the ISP for more information
-X-ucl-inma-MailScanner: Found to be clean
-X-MailScanner-From: guffens@inma.ucl.ac.be
-Subject: doc on memory management
+Subject: Re: doc on memory management
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,29 +47,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Aug 2005 15:09:52 -0000
+X-List-Received-Date: Tue, 02 Aug 2005 15:45:40 -0000
 
-hi,
-
-I have written some doc about mm in grub2. I know this is not the most 
-important think to do now but I had it in mind so I thought it would not 
-be lost. The document is in latex, there is a makefile to create a pdf, 
-dvi, ps and html. Let me know if you want to add this document somewhere 
-and you need some other format.
-
-The pdf can be found here : 
-http://www.auto.ucl.ac.be/~guffens/article/grub_mm_doc.pdf
-
-and the tgz with the source :
-http://www.auto.ucl.ac.be/~guffens/article/grub_mm_doc.tgz
-
-
--- 
-				Vincent Guffens
-				PhD Student UCL/CESAME
-				tel:   +32 10 47 80 30
-Value your freedom, or you will lose it, teaches history.
-"Don't bother us with politics," respond those who don't want to learn.
-	      	-- Richard M. Stallman
+You made an error in grub_memalign prototype:
+it's
+void *grub_memalign (grub_size_t align, grub_size_t size);
+Not:
+void grub_memalign (grub_size_t align, grub_size_t size);
+                                                                        
+               Vladimir
 
 
