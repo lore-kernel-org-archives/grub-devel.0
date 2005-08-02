@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E03tr-0002oa-B0
-	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2005 17:02:11 -0400
+	id 1E05h3-0003S9-SZ
+	for mharc-grub-devel@gnu.org; Tue, 02 Aug 2005 18:57:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E03tA-0002aj-GM
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 17:01:28 -0400
+	id 1E05gr-0003Nl-Nh
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 18:56:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E03sq-0002PQ-W4
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 17:01:19 -0400
+	id 1E05gj-0003JR-2W
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 18:56:45 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E03sl-0002Jq-C6
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 17:01:03 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E03mm-0003L2-1S
-	for grub-devel@gnu.org; Tue, 02 Aug 2005 16:54:52 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 776F811ED6365
-	for <grub-devel@gnu.org>; Tue,  2 Aug 2005 22:42:00 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	2 Aug 05 20:41:59 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 2 Aug 2005 22:41:16 +0200
-User-Agent: KMail/1.7.2
-References: <42EF862F.1080306@inma.ucl.ac.be> <42EF9CFB.7040804@yahoo.fr>
-In-Reply-To: <42EF9CFB.7040804@yahoo.fr>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E05gi-0003HJ-LX
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 18:56:44 -0400
+Received: from [205.158.62.67] (helo=webmail-outgoing.us4.outblaze.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E05hV-0001Mh-6E
+	for grub-devel@gnu.org; Tue, 02 Aug 2005 18:57:33 -0400
+Received: from unknown (unknown [192.168.9.180])
+	by webmail-outgoing.us4.outblaze.com (Postfix) with QMQP id
+	7398D1800239
+	for <grub-devel@gnu.org>; Tue,  2 Aug 2005 22:44:41 +0000 (GMT)
+X-OB-Received: from unknown (205.158.62.49)
+	by wfilter.us4.outblaze.com; 2 Aug 2005 22:44:39 -0000
+Received: by ws1-1.us4.outblaze.com (Postfix, from userid 1001)
+	id A04CE4BEAD; Tue,  2 Aug 2005 22:44:39 +0000 (GMT)
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200508022241.16966.okuji@enbug.org>
-Subject: Re: doc on memory management
+Content-Type: multipart/alternative; boundary="_----------=_112302267990993"
+MIME-Version: 1.0
+Date: Tue, 02 Aug 2005 17:44:39 -0500
+Received: from [84.53.202.16] by ws1-1.us4.outblaze.com with http for
+	nruslan@mail.com; Tue, 02 Aug 2005 17:44:39 -0500
+From: "Ruslan Nikolaev" <nruslan@mail.com>
+To: grub-devel@gnu.org
+X-Originating-Ip: 84.53.202.16
+X-Originating-Server: ws1-1.us4.outblaze.com
+Message-Id: <20050802224439.A04CE4BEAD@ws1-1.us4.outblaze.com>
+Subject: mmap question
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,38 +45,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 02 Aug 2005 21:02:10 -0000
+X-List-Received-Date: Tue, 02 Aug 2005 22:57:00 -0000
 
-On Tuesday 02 August 2005 18:19, Vincent Pelletier wrote:
-> I wonder why the region header contains, to me, a useless field : addr.
+This is a multi-part message in MIME format.
 
-It is useful when debugging the code.
+--_----------=_112302267990993
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="iso-8859-5"
 
-> I see a light improvement in grub_mm_init_region :
->   /* If this region is too small, ignore it.  */
->   if (size < GRUB_MM_ALIGN * 2)
->     return;
-> If the region is 2*GRUB_MM_ALIGN, we can put a grub_mm_header_t plus a
-> grub_mm_region_t, and it would be full. Maybe adding 1 byte (or more)
-> might make more sense (but has it any practical impact...).
+OK. Possible I'll get free time next week and can do something :)
 
-That check is put only to avoid a strange error.
+I have some questions:
 
-> My realloc implementation handled the case where the realloc'ed block
-> had enough space after to expand. I might send a patch for this someday
-> if anyone finds it interesting to add.
+1. Memory limit that was argued not long ago. I think that memory size
+variable should be 64-bit size and also full mmap support would come... I
+can try to do it.
 
-I'm not sure if it is really meaningful. Only if you can prove that your 
-implementation improves something (such as memory efficiency), I will 
-incorporate it.
+2. Also I have a question about disk offsets. Now it is 32-bit and it's
+OK for dos and apple maps but doesn't enough for another partitions map
+such as LDM. Of course LDM doesn't available for GRUB now but perhaps it
+will come in future. Replacing to 64-bit offsets seems to be not very
+hard but a complex work. Also it seems that block_list stores block
+number as 32-bit.
 
-> I also implemented a memory defrag that merges successive free chunks in
-> one bigger. Although it relied on the fact both alloc'ed and free chucks
-> are known I think it can be adapted (if h->next != h+h->size*16, don't
-> merge h and h->next) and even a bit faster (as we only see free chunks).
+3. amd64 compilation. It seems to be not available now. One more question
+I have... Linux gets device geometry througth the ioctl call. Does the
+"long" type for "start
+ field in "hd_geometry" struct (that used is util/i386/pc/biosdisk.c) is
+always long type (that means it is 64-bit for amd64) or just 32-bit type?
+I'm not Linux specialist and don't know...
 
-The current implementation merges free regions. What is bad?
+--=20
+___________________________________________________________
+Sign-up for Ads Free at Mail.com
+http://promo.mail.com/adsfreejump.htm
 
-Okuji
+
+--_----------=_112302267990993
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="iso-8859-5"
+
+<P>OK. Possible I'll get free time next week and can do something :)</P>
+<P>I have some questions:</P>
+<P>1. Memory limit that was&nbsp;argued not long ago. I think that memory s=
+ize variable should be 64-bit size and also full mmap support would come...=
+ I can try to do it.</P>
+<P>2. Also I have a question about disk offsets. Now it is 32-bit and it's =
+OK for&nbsp;dos and apple maps&nbsp;but doesn't enough for another partitio=
+ns map such as LDM. Of course LDM doesn't available for GRUB now but perhap=
+s it will come in future. Replacing to 64-bit offsets seems to be not very =
+hard but a complex work. Also it seems that block_list stores block number =
+as 32-bit.</P>
+<P>3. amd64 compilation. It seems to be&nbsp;not available now. One more qu=
+estion I have... Linux gets device geometry througth the ioctl call. Does t=
+he "long" type for "start<BR>&nbsp;field in "hd_geometry" struct&nbsp;(that=
+ used is util/i386/pc/biosdisk.c) is always long type (that means it is 64-=
+bit for amd64)&nbsp;or just 32-bit type? I'm not Linux specialist and don't=
+ know...</P><BR>
+
+--=20
+<p>___________________________________________________________<br>Sign-up f=
+or Ads Free at Mail.com<br>
+<a href=3D"http://mail01.mail.com/scripts/payment/adtracking.cgi?bannercode=
+=3Dadsfreejump01" target=3D"_blank">http://www.mail.com/?sr=3Dsignup</a></p>
+
+--_----------=_112302267990993--
+
 
 
