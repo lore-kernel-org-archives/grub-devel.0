@@ -1,50 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E0kNS-00030F-KV
-	for mharc-grub-devel@gnu.org; Thu, 04 Aug 2005 14:23:34 -0400
+	id 1E1QmJ-0001IQ-AN
+	for mharc-grub-devel@gnu.org; Sat, 06 Aug 2005 11:40:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E0kN3-0002v6-2a
-	for grub-devel@gnu.org; Thu, 04 Aug 2005 14:23:09 -0400
+	id 1E1QmH-0001I2-GX
+	for grub-devel@gnu.org; Sat, 06 Aug 2005 11:40:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E0kMq-0002oy-2w
-	for grub-devel@gnu.org; Thu, 04 Aug 2005 14:22:57 -0400
+	id 1E1QmF-0001HP-LG
+	for grub-devel@gnu.org; Sat, 06 Aug 2005 11:40:00 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E0kMp-0002mP-PE
-	for grub-devel@gnu.org; Thu, 04 Aug 2005 14:22:55 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E0kQI-00069n-BJ
-	for grub-devel@gnu.org; Thu, 04 Aug 2005 14:26:30 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 11E1787EF
-	for <grub-devel@gnu.org>; Thu,  4 Aug 2005 20:13:14 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024)
-	with ESMTP id 10422-09; Thu,  4 Aug 2005 19:22:47 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 9505087E9; Thu,  4 Aug 2005 20:13:11 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP
-	id 4D436C048; Thu,  4 Aug 2005 20:13:11 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E1QkM-00009x-Qt
+	for grub-devel@gnu.org; Sat, 06 Aug 2005 11:38:02 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E1QSK-00035c-Py
+	for grub-devel@gnu.org; Sat, 06 Aug 2005 11:19:24 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 7F656FF96FCB
+	for <grub-devel@gnu.org>; Sat,  6 Aug 2005 17:05:40 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	6 Aug 05 15:05:40 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42C85357.20500@yahoo.fr> <200507050105.54961.okuji@enbug.org>
-	<87y88ltv78.fsf@student.han.nl> <200507051756.44065.okuji@enbug.org>
-	<873bqtte1u.fsf@student.han.nl> <42D422A4.9030801@yahoo.fr>
-	<42D4D367.3030402@yahoo.fr> <87slyi8xr7.fsf@student.han.nl>
-	<42D587CC.7000908@yahoo.fr> <87zmrxlwbt.fsf@student.han.nl>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 04 Aug 2005 20:13:12 +0200
-In-Reply-To: <87zmrxlwbt.fsf@student.han.nl> (Marco Gerards's message of
-	"Thu, 04 Aug 2005 14:29:10 +0200")
-Message-ID: <87psstlgef.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+Date: Sat, 6 Aug 2005 17:04:47 +0200
+User-Agent: KMail/1.7.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Cc: 
-Subject: Re: [PATCHv2] FIXME: These should be dynamically obtained from a
- terminal.
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200508061704.47518.okuji@enbug.org>
+Subject: arch-specific files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,24 +42,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Aug 2005 18:23:14 -0000
+X-List-Received-Date: Sat, 06 Aug 2005 15:40:01 -0000
 
-Marco Gerards <metgerards@student.han.nl> writes:
+Hollis put ieee1275.c under the directory kern directly, and I don't feel 
+comfortable with this. Even if that file is shared by multiple cpu types, it 
+is still arch-dependent.
 
-> Vincent Pelletier <subdino2004@yahoo.fr> writes:
->
-> Hi Vincent,
->
-> Finally I had the time and energy to both proofread and test your
-> patch.  It did work for me after making some changes.
+I'm thinking what directory should be used for this. Usually, we use 
+CPU/PLATFORM, so these are possible:
 
-Hi Vincent,
+generic/ieee1275
+common/ieee1275
+any/ieee1275
 
-I have committed your patch with some changes and some extra code so
-the pager can use the screen height.
+I don't know which is good. What is your opinion?
 
---
-Marco
-
+Okuji
 
 
