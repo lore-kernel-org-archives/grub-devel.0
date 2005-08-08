@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E25wt-0003Xo-Ob
-	for mharc-grub-devel@gnu.org; Mon, 08 Aug 2005 07:37:44 -0400
+	id 1E26Lh-0005Jv-Cy
+	for mharc-grub-devel@gnu.org; Mon, 08 Aug 2005 08:03:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E25wm-0003Sx-8d
-	for grub-devel@gnu.org; Mon, 08 Aug 2005 07:37:36 -0400
+	id 1E26Le-0005J5-0T
+	for grub-devel@gnu.org; Mon, 08 Aug 2005 08:03:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E25wa-0003NL-Bn
-	for grub-devel@gnu.org; Mon, 08 Aug 2005 07:37:29 -0400
+	id 1E26Lb-0005Ic-L7
+	for grub-devel@gnu.org; Mon, 08 Aug 2005 08:03:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E25wZ-0003MY-Uo
-	for grub-devel@gnu.org; Mon, 08 Aug 2005 07:37:24 -0400
-Received: from [217.12.11.34] (helo=smtp003.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1E267E-0006Ze-I5
-	for grub-devel@gnu.org; Mon, 08 Aug 2005 07:48:24 -0400
-Received: (qmail 12328 invoked from network); 8 Aug 2005 11:34:15 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
-	b=g7iL5A5m39lk6yzP5AKvwx35rE51ELalPTUz+qcYc52/ujokTiQXwEqx7ZfHS5QONlyDLKYhwMB64E3w7HpxXToySt92OqAvU4c9bxA7imHUYCALvNXLsPT3mkyvDiML5bspoHgUVyGPR/ETL4KksEUT3Av3Caw4txijBKQIids=
-	; 
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.63.241 with
-	plain)
-	by smtp003.mail.ukl.yahoo.com with SMTP; 8 Aug 2005 11:34:15 -0000
-Message-ID: <42F74338.6040204@yahoo.fr>
-Date: Mon, 08 Aug 2005 13:34:16 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.6 (X11/20050801)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E26KJ-0004bq-UL
+	for grub-devel@gnu.org; Mon, 08 Aug 2005 08:01:56 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E26JV-0007lF-76
+	for grub-devel@gnu.org; Mon, 08 Aug 2005 08:01:05 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 50E5982F6
+	for <grub-devel@gnu.org>; Mon,  8 Aug 2005 13:46:55 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 31199-04 for <grub-devel@gnu.org>;
+	Mon,  8 Aug 2005 12:57:00 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 29FD08932
+	for <grub-devel@gnu.org>; Mon,  8 Aug 2005 13:46:53 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id EF80DC046
+	for <grub-devel@gnu.org>; Mon,  8 Aug 2005 13:46:52 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <42F72A1A.3090605@gmail.com>
-In-Reply-To: <42F72A1A.3090605@gmail.com>
-X-Enigmail-Version: 0.92.0.0
-Content-Type: text/plain; charset=windows-1251
-Content-Transfer-Encoding: 7bit
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Mon, 08 Aug 2005 13:46:58 +0200
+In-Reply-To: <42F72A1A.3090605@gmail.com> (Vladimir Serbinenko's message of
+	"Mon, 08 Aug 2005 11:47:06 +0200")
+Message-ID: <87fytkfy6l.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: [DISCUSSION] Journal playback
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,44 +51,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Aug 2005 11:37:41 -0000
+X-List-Received-Date: Mon, 08 Aug 2005 12:03:18 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+Vladimir Serbinenko <phcoder@gmail.com> writes:
 
-Vladimir Serbinenko wrote:
+> I've seen that journal playback is one of TODO items. I think it's bad
+> idea because:
+>
 > 1) It'll increase the size of FS modules. And fs modules are often embed
 > in core image. So their size is critical
 
-True (on x86).
+The size of a filesystem module is now about 4KB.  We do not know yet
+how much the size will increase when journaling is possible.
 
 > 2) It'll decrease safety because now GRUB doesn't write to FS and then
 > it'll be so the GRUB's bugs could damage FS.
+> 3) It'll be impossible to use resume/resume2 because the fs environment
+> is not more the same as at the hibernation.
 
-I don't think the journal replay would actualy be written to hte FS. As
-I understood the changelog item, it would only be used to read the files
-grub uses with the advantage of journalized FS. Maybe a special module
-could be written to allow actually applying the changes to the FS, to
-recover - say - a broken kernel image.
+The data should not be written to the filesystem.  Instead the
+journal should be played back for the data that is read.  I am not yet
+sure if it is possible, easy and fast enough.  But I do think it is
+worthwhile to consider journaling support.
 
-For 3) I don't know enought about hibernation.
-
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.1 (GNU/Linux)
-
-iD8DBQFC90M4FEQoKRQyjtURAtBdAKCgofsak4i3kxQOmq8owK+zYgM29wCfSRLi
-111CbxnPlfGLUKJJpGH/Ww8=
-=ZsuG
------END PGP SIGNATURE-----
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
+--
+Marco
 
 
 
