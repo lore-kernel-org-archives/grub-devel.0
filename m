@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E2ZDF-00038l-Eb
-	for mharc-grub-devel@gnu.org; Tue, 09 Aug 2005 14:52:33 -0400
+	id 1E2bFC-0006pE-7O
+	for mharc-grub-devel@gnu.org; Tue, 09 Aug 2005 17:02:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E2ZD7-00035D-9p
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 14:52:26 -0400
+	id 1E2bF9-0006oG-90
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 17:02:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E2ZD2-00032I-Kb
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 14:52:21 -0400
+	id 1E2bF6-0006n4-If
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 17:02:38 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E2ZD1-0002wV-Vi
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 14:52:20 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E2ZIA-0005iW-Uu
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 14:57:39 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id A5F2BFFC1FE0
-	for <grub-devel@gnu.org>; Tue,  9 Aug 2005 20:43:12 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	9 Aug 05 18:43:12 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E2bF5-0006mI-Ck
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 17:02:35 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E2bMs-0005Op-0g
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 17:10:38 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 394A4868A
+	for <grub-devel@gnu.org>; Tue,  9 Aug 2005 22:56:10 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 27138-01 for <grub-devel@gnu.org>;
+	Tue,  9 Aug 2005 22:06:26 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 07D8B8663
+	for <grub-devel@gnu.org>; Tue,  9 Aug 2005 22:56:08 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id B96EEC046
+	for <grub-devel@gnu.org>; Tue,  9 Aug 2005 22:56:07 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 9 Aug 2005 20:42:18 +0200
-User-Agent: KMail/1.7.2
 References: <200508071939.45278.okuji@enbug.org>
-	<200508090832.46271.okuji@enbug.org>
 	<68a264cc93143668fe23b0948c24d7b8@penguinppc.org>
-In-Reply-To: <68a264cc93143668fe23b0948c24d7b8@penguinppc.org>
+	<8764ufqjh4.fsf@student.han.nl> <200508092047.46525.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 09 Aug 2005 22:56:08 +0200
+In-Reply-To: <200508092047.46525.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Tue, 9 Aug 2005 20:47:46 +0200")
+Message-ID: <873bpihlsn.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200508092042.18530.okuji@enbug.org>
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: GRUB 1.90 is released
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,56 +53,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Aug 2005 18:52:29 -0000
+X-List-Received-Date: Tue, 09 Aug 2005 21:02:40 -0000
 
-On Tuesday 09 August 2005 15:43, Hollis Blanchard wrote:
-> You mentioned you wanted to release something "in the beginning of
-> August." There was no rush this weekend, and I think it would have been
-> polite to give people time to fix the PPC build before releasing.
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-I'm sorry, but I must insist my own idea about this point.
+> On Tuesday 09 August 2005 16:21, Marco Gerards wrote:
+>> Perhaps it is a good idea to send the announcement to info-gnu as
+>> well, to attract more developers.
+>
+> I thought info-gnu is only for stable versions... Isn't it?
 
-The planning has been written in the wiki. It explicitly said that the date 
-would be 2005-08-07.
+It is not for test releases or releases with bug fixes.  But that is
+not the case.  The list is moderated so if it is not ok, you will
+notice it I guess. :)
 
-Besides that, the next weekend is too late. Since I have very little time in 
-weekdays, if I had given it up on the 7th, I would have to postpone till the 
-13th or 14th. Do you think this is still "the beginning of August"? For me, 
-it is the middle of August.
+Here is the relevant section from the maintainers guide:
 
-I don't think my action was impolite. Because you or anyone else didn't oppose 
-to my proposal of making a release "regardless of the status", I assume that 
-it was an approval. Am I wrong?
+http://www.gnu.org/prep/maintain/html_node/Announcements.html#Announcements
 
-I'd like to describe why I stick to the scheduling. In GRUB Legacy, I was not 
-a release manager at the beginning. Gordon was the official maintainer, and I 
-simply assisted him. After that, I had to manage releases myself, but I 
-couldn't realize the importance of making a release regularly and quickly, 
-since I had no experience. I often missed release points, because I hesitated 
-to do it when I felt that something was not working or missing. That affected 
-the development badly, since many people kept using old versions and didn't 
-try the latest. This is one reason why GRUB Legacy has never been a stable 
-version.
+Thanks,
+Marco
 
-That gave me a lesson that it is sometimes necessary to ignore negative things 
-to obtain more benefits. I do not want to make the same mistake again in GRUB 
-2. If you see successful projects (at the aspect of development), most of 
-them make releases very often or regularly. If you see failing projects, most 
-of them do not make releases very well. I don't think I need to list up 
-examples here.
-
-As long as GRUB 2 is at a developmental phase, I'd like to keep the policy of 
-making releases regularly, regardless of the status. That's because I know 
-that releases can be extremely delayed, once I accept to put a delay.
-
-At the current stage, the purpose of releases is not to provide ready-to-use 
-distributions, but to get more developers interested in GRUB 2, as Marco 
-pointed out. If one does not try to look at the source code only because it 
-is not compilable, he/she won't take part in the development anyway, so we 
-don't have to care.
-
-I hope you would understand my point.
-
-Okuji
 
 
