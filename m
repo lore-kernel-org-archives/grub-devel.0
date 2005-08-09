@@ -1,40 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E2MkP-0004pC-4H
-	for mharc-grub-devel@gnu.org; Tue, 09 Aug 2005 01:33:57 -0400
+	id 1E2NjV-0005kn-KG
+	for mharc-grub-devel@gnu.org; Tue, 09 Aug 2005 02:37:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E2MkC-0004jw-NY
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 01:33:45 -0400
+	id 1E2NjP-0005il-1I
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 02:36:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E2Mk7-0004id-PS
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 01:33:41 -0400
+	id 1E2NjL-0005hM-4s
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 02:36:58 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E2Mk6-0004bi-FT
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 01:33:38 -0400
-Received: from [217.12.11.36] (helo=smtp005.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1E2MnV-00069S-UN
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 01:37:10 -0400
-Received: (qmail 59565 invoked from network); 9 Aug 2005 05:22:51 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
-	b=4M0PlbEHBAHTsdrip8vQ3grSMCxbPEICxAjuDhB0gLe9DaGWDSFmrd9sXEugfip6nwC+jDDmoYBPPz0bNeTYq436qgT0RUgbuPyDTGDHvPthKA5VfzoPaYUnLWy1yF9ZpJbIQVFxCNGdnxUtEBgtthkDJ6Zh4/k7cexhFh+vm8c=
-	; 
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.182.149 with
-	plain)
-	by smtp005.mail.ukl.yahoo.com with SMTP; 9 Aug 2005 05:22:50 -0000
-Message-ID: <42F83DC8.5020301@yahoo.fr>
-Date: Tue, 09 Aug 2005 07:23:20 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.6 (X11/20050801)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E2NjH-0005Vo-Dc
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 02:36:51 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E2Nu4-0001d7-9c
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 02:48:00 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id D534BFFC1FE0
+	for <grub-devel@gnu.org>; Tue,  9 Aug 2005 08:33:40 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	9 Aug 05 06:33:40 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200508082229.56748.okuji@enbug.org> <42F7CD60.2080400@yahoo.fr>
-	<200508090117.25409.okuji@enbug.org>
-In-Reply-To: <200508090117.25409.okuji@enbug.org>
-X-Enigmail-Version: 0.92.0.0
-Content-Type: text/plain; charset=iso-8859-1
+Date: Tue, 9 Aug 2005 08:32:46 +0200
+User-Agent: KMail/1.7.2
+References: <200508071939.45278.okuji@enbug.org>
+	<43323cd6d4a46ccfbe2652a5e4946f94@penguinppc.org>
+In-Reply-To: <43323cd6d4a46ccfbe2652a5e4946f94@penguinppc.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-Subject: Re: savannah
+Content-Disposition: inline
+Message-Id: <200508090832.46271.okuji@enbug.org>
+Subject: Re: GRUB 1.90 is released
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,43 +45,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Aug 2005 05:33:47 -0000
+X-List-Received-Date: Tue, 09 Aug 2005 06:37:00 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+On Tuesday 09 August 2005 05:21, Hollis Blanchard wrote:
+> On Aug 7, 2005, at 12:39 PM, Yoshinori K. Okuji wrote:
+> > I'm happy to announce the release of GRUB 1.90.
+>
+> I'm disappointed that you chose to announce GRUB 1.90 after knowingly
+> breaking the PPC build.
 
-Yoshinori K. Okuji wrote:
-> And they are still talking about LILO vs. GRUB? Completely off-topic. Who on 
-> the earth understands your post? *sigh*
+Do not forget that you broke it right before releasing it. Anyway, I had 
+already mentioned that I would release it regardless of the status, and the 
+PC support is the priority. Don't complain afterwards.
 
-They are asking for a popularity poll between LILO and GRUB.
-And they also report some problems they had with grub legacy :
-- -software raid (not straightforward with grub)
-- -the usual problems with stage 1[.5] not finding stage 2
- (fixed by the grub 2 rescue command line)
-- -"lilo -R"-like functionality (what's that ? an automatic fallback when
-kernel can't be read ?) to make remote kernel changes safer.
-
-What comes up is also that most users just keep the default bootloader
-from their distro. And grub seems to be the default bootloader in a
-growing number of distributions.
-
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.1 (GNU/Linux)
-
-iD8DBQFC+D3IFEQoKRQyjtURAj4UAJ4kUyc40DUiAxVc0ge9CO+cMp9eBQCbBQR2
-XfC+tG2FX2uqsVZZDaFt/ds=
-=txlx
------END PGP SIGNATURE-----
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
-
+Okuji
 
 
