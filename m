@@ -1,37 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E2Ufo-0000ku-Dg
-	for mharc-grub-devel@gnu.org; Tue, 09 Aug 2005 10:01:44 -0400
+	id 1E2Uol-0005Bp-IE
+	for mharc-grub-devel@gnu.org; Tue, 09 Aug 2005 10:10:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E2Ufc-0000gp-T1
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 10:01:33 -0400
+	id 1E2UoM-000567-Kn
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 10:10:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E2UfX-0000e9-Mw
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 10:01:28 -0400
+	id 1E2UoB-0004zV-Lw
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 10:10:25 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E2UfX-0000Qc-4J
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 10:01:27 -0400
-Received: from [209.86.89.68] (helo=smtpauth08.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E2Ubf-0006qy-3F
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 09:57:27 -0400
-Received: from [63.246.184.80] (helo=[192.168.0.103])
-	by smtpauth08.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1E2UNj-0007Pj-FJ
-	for grub-devel@gnu.org; Tue, 09 Aug 2005 09:43:03 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E2Uo8-0004sb-HJ
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 10:10:20 -0400
+Received: from [32.97.182.143] (helo=e3.ny.us.ibm.com)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1E2UxB-0008Ho-I7
+	for grub-devel@gnu.org; Tue, 09 Aug 2005 10:19:41 -0400
+Received: from d01relay02.pok.ibm.com (d01relay02.pok.ibm.com [9.56.227.234])
+	by e3.ny.us.ibm.com (8.12.11/8.12.11) with ESMTP id j79E5H26008482
+	for <grub-devel@gnu.org>; Tue, 9 Aug 2005 10:05:17 -0400
+Received: from d01av03.pok.ibm.com (d01av03.pok.ibm.com [9.56.224.217])
+	by d01relay02.pok.ibm.com (8.12.10/NCO/VERS6.7) with ESMTP id
+	j79E5HRF240316
+	for <grub-devel@gnu.org>; Tue, 9 Aug 2005 10:05:17 -0400
+Received: from d01av03.pok.ibm.com (loopback [127.0.0.1])
+	by d01av03.pok.ibm.com (8.12.11/8.13.3) with ESMTP id j79E5HeW015634
+	for <grub-devel@gnu.org>; Tue, 9 Aug 2005 10:05:17 -0400
+Received: from [192.168.0.103] (sig-9-65-60-194.mts.ibm.com [9.65.60.194])
+	by d01av03.pok.ibm.com (8.12.11/8.12.11) with ESMTP id j79E5DbZ015155
+	for <grub-devel@gnu.org>; Tue, 9 Aug 2005 10:05:13 -0400
 Mime-Version: 1.0 (Apple Message framework v622)
-In-Reply-To: <200508090832.46271.okuji@enbug.org>
-References: <200508071939.45278.okuji@enbug.org>
-	<43323cd6d4a46ccfbe2652a5e4946f94@penguinppc.org>
-	<200508090832.46271.okuji@enbug.org>
+In-Reply-To: <87acjrqm61.fsf@student.han.nl>
+References: <200508061704.47518.okuji@enbug.org>
+	<200508071615.08363.okuji@enbug.org>
+	<857725666e3cacec7ab10a6f1d4c690d@penguinppc.org>
+	<200508090836.30891.okuji@enbug.org>
+	<87acjrqm61.fsf@student.han.nl>
 Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <68a264cc93143668fe23b0948c24d7b8@penguinppc.org>
+Message-Id: <5c20dc6be24afd613fa0e676f4b8fceb@penguinppc.org>
 Content-Transfer-Encoding: 7bit
 From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Tue, 9 Aug 2005 08:43:03 -0500
+Date: Tue, 9 Aug 2005 09:05:10 -0500
 To: The development of GRUB 2 <grub-devel@gnu.org>
 X-Mailer: Apple Mail (2.622)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79df0d071bb99f589ea769a0baf6ca20a2350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.80
-Subject: Re: GRUB 1.90 is released
+Subject: Re: arch-specific files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,30 +54,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Aug 2005 14:01:40 -0000
+X-List-Received-Date: Tue, 09 Aug 2005 14:10:58 -0000
 
-On Aug 9, 2005, at 1:32 AM, Yoshinori K. Okuji wrote:
+On Aug 9, 2005, at 8:23 AM, Marco Gerards wrote:
 
-> On Tuesday 09 August 2005 05:21, Hollis Blanchard wrote:
->> On Aug 7, 2005, at 12:39 PM, Yoshinori K. Okuji wrote:
->>> I'm happy to announce the release of GRUB 1.90.
->>
->> I'm disappointed that you chose to announce GRUB 1.90 after knowingly
->> breaking the PPC build.
+> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
 >
-> Do not forget that you broke it right before releasing it.
+>> On Tuesday 09 August 2005 05:37, Hollis Blanchard wrote:
+>>> Since "of" is a very common English word, it is not a good file or
+>>> variable name. We have standardized on the full "ieee1275" for both, 
+>>> so
+>>> I have renamed this file.
+>>
+>> OK. That makes sense. Just a question: why do we still use "of" in 
+>> some places
+>> then? Like ofconsole.c. Why isn't it just console.c?
+>
+> It can be renamed if you think it is important..  I have chosen this
+> name in case another type of console is required for powerpc/ieee1275.
+> For example on the old world mac there is no console support in open
+> firmware AFAIK.  But the old world port related things do belong in
+> powerpc/ieee1275.
 
-I have not forgotten, and I apologize for breaking the build. However, 
-my break was accidental.
+That's not true; Old World Macs do have some sort of console support. 
+The problems are varied: some systems don't have a working video driver 
+(but if you know what you're doing, you can use the serial ports). 
+Other systems default to the serial ports, so a user expecting an 
+interface on their monitor will be disappointed. But technically these 
+are not console driver issues.
 
-> Anyway, I had
-> already mentioned that I would release it regardless of the status, 
-> and the
-> PC support is the priority. Don't complain afterwards.
-
-You mentioned you wanted to release something "in the beginning of 
-August." There was no rush this weekend, and I think it would have been 
-polite to give people time to fix the PPC build before releasing.
+I agree that "ofconsole" is named inconsistently.
 
 -Hollis
 
