@@ -1,34 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E2xqG-0008A4-06
-	for mharc-grub-devel@gnu.org; Wed, 10 Aug 2005 17:10:28 -0400
+	id 1E2xqI-0008Ai-2z
+	for mharc-grub-devel@gnu.org; Wed, 10 Aug 2005 17:10:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E2xm8-0006pS-EG
+	id 1E2xm8-0006pa-RU
 	for grub-devel@gnu.org; Wed, 10 Aug 2005 17:06:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E2xlv-0006hu-Iq
-	for grub-devel@gnu.org; Wed, 10 Aug 2005 17:06:00 -0400
+	id 1E2xlz-0006kR-Gq
+	for grub-devel@gnu.org; Wed, 10 Aug 2005 17:06:04 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E2xlt-0006cy-LC
-	for grub-devel@gnu.org; Wed, 10 Aug 2005 17:05:57 -0400
-Received: from [64.146.134.43] (helo=localhost.localdomain)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E2xqw-0006mL-9o
-	for grub-devel@gnu.org; Wed, 10 Aug 2005 17:11:10 -0400
-Received: from [9.47.17.61] (bi01p1.co.us.ibm.com [32.97.110.142])
-	by localhost.localdomain (Postfix) with ESMTP id 9EE526713C
-	for <grub-devel@gnu.org>; Wed, 10 Aug 2005 13:56:27 -0700 (PDT)
-Message-ID: <42FA69FA.3080106@mauery.com>
-Date: Wed, 10 Aug 2005 13:56:26 -0700
-From: Vernon Mauery <vernon-grub@mauery.com>
-User-Agent: Debian Thunderbird 1.0.2 (X11/20050331)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E2xly-0006cy-CP
+	for grub-devel@gnu.org; Wed, 10 Aug 2005 17:06:02 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E2xkx-0006X2-Ma
+	for grub-devel@gnu.org; Wed, 10 Aug 2005 17:04:59 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 7BB16FF78295
+	for <grub-devel@gnu.org>; Wed, 10 Aug 2005 22:50:17 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	10 Aug 05 20:50:17 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200508071939.45278.okuji@enbug.org>	<42FA2608.80600@mauery.com>	<42FA377E.5040701@yahoo.fr>	<42FA3BFD.1000208@mauery.com>
-	<42FA5C8D.9090609@gmail.com>
-In-Reply-To: <42FA5C8D.9090609@gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1
+Date: Wed, 10 Aug 2005 22:49:18 +0200
+User-Agent: KMail/1.7.2
+References: <200508082229.56748.okuji@enbug.org>
+	<200508092046.22045.okuji@enbug.org>
+	<87u0hyg6pg.fsf@student.han.nl>
+In-Reply-To: <87u0hyg6pg.fsf@student.han.nl>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-Subject: Re: GRUB 1.90 is released
+Content-Disposition: inline
+Message-Id: <200508102249.18707.okuji@enbug.org>
+Subject: Re: savannah
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,35 +46,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Aug 2005 21:10:24 -0000
+X-List-Received-Date: Wed, 10 Aug 2005 21:10:29 -0000
 
-Vladimir Serbinenko wrote:
+On Tuesday 09 August 2005 23:07, Marco Gerards wrote:
+> What I do is talking to people on IRC, to other developers, etc.  But
+> giving talks helps, so does announcing the release on info-gnu.
+> Perhaps someone can write a kerneltrap article about GRUB2.  So what
+> we need is publicity and enthusiastic developers.
 
-> 
-> Try to make an fsck on this partition and repair the errors if any.
-> If it doesn't work could you send the characteristics of your ext3 FS?
-> (like size)
+Please don't say "someone". Why not you? I myself have already done for 
+freshmeat.
 
-fsck says the filesystem is clean.
-
-bluecow:/home/vhmauery# fdisk -l
-
-Disk /dev/hda: 80.0 GB, 80032038912 bytes
-255 heads, 63 sectors/track, 9730 cylinders
-Units = cylinders of 16065 * 512 = 8225280 bytes
-
-   Device Boot      Start         End      Blocks   Id  System
-/dev/hda1   *           1        1020     8193118+   7  HPFS/NTFS
-/dev/hda2            1021        1033      104422+  83  Linux
-/dev/hda3            1034        2338    10482412+  83  Linux
-/dev/hda4            2339        9730    59376240    f  W95 Ext'd (LBA)
-/dev/hda5            2339        2464     1012063+  82  Linux swap / Solaris
-/dev/hda6            2465        3710    10008463+  83  Linux
-/dev/hda7            3711        4318     4883728+  83  Linux
-/dev/hda8            4319        6142    14651248+  8e  Linux LVM
-/dev/hda9            6143        7966    14651248+  8e  Linux LVM
-/dev/hda10           7967        9730    14169298+  8e  Linux LVM
-
---Vernon
+Okuji
 
 
