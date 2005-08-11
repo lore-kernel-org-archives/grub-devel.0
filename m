@@ -1,47 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E3BKU-00080X-3V
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2005 07:34:34 -0400
+	id 1E3DEY-0006RD-4I
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2005 09:36:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E3BKO-0007wV-MQ
-	for grub-devel@gnu.org; Thu, 11 Aug 2005 07:34:29 -0400
+	id 1E3DET-0006Ol-Oc
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 09:36:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E3BKL-0007uD-NW
-	for grub-devel@gnu.org; Thu, 11 Aug 2005 07:34:26 -0400
+	id 1E3DEP-0006M7-0l
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 09:36:26 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E3BKK-0007bt-NZ
-	for grub-devel@gnu.org; Thu, 11 Aug 2005 07:34:24 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E3BMu-0001lX-4F
-	for grub-devel@gnu.org; Thu, 11 Aug 2005 07:37:04 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id E2E9A8A6F
-	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 13:22:13 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 19125-01 for <grub-devel@gnu.org>;
-	Thu, 11 Aug 2005 12:32:41 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 7F6528A59
-	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 13:22:09 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 07CC7C046
-	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 13:22:09 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E3DEO-0006LQ-Km
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 09:36:24 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E3DPH-0004SV-RJ
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 09:47:40 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 1F00CFF65CA4
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 15:32:48 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	11 Aug 05 13:32:47 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200508071939.45278.okuji@enbug.org> <42FA2608.80600@mauery.com>
-	<42FA377E.5040701@yahoo.fr> <42FA3BFD.1000208@mauery.com>
-	<42FA5C8D.9090609@gmail.com> <42FA6733.2060003@yahoo.fr>
-	<87k6isx27a.fsf@student.han.nl> <42FB2F1A.3010109@yahoo.fr>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 11 Aug 2005 13:22:09 +0200
-In-Reply-To: <42FB2F1A.3010109@yahoo.fr> (Vincent Pelletier's message of
-	"Thu, 11 Aug 2005 12:57:30 +0200")
-Message-ID: <87slxgra5a.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+Date: Thu, 11 Aug 2005 15:31:46 +0200
+User-Agent: KMail/1.7.2
+References: <200508082229.56748.okuji@enbug.org>
+	<200508102249.18707.okuji@enbug.org>
+	<87k6issqim.fsf@student.han.nl>
+In-Reply-To: <87k6issqim.fsf@student.han.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: GRUB 1.90 is released
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200508111531.46447.okuji@enbug.org>
+Subject: Re: savannah
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,32 +46,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2005 11:34:31 -0000
+X-List-Received-Date: Thu, 11 Aug 2005 13:36:32 -0000
 
-Vincent Pelletier <subdino2004@yahoo.fr> writes:
+On Thursday 11 August 2005 12:43, Marco Gerards wrote:
+> Right, I have done that now :).
 
-> Marco Gerards wrote:
->> Can you tell me how to reproduce it?
->
-> I had problems with one of those (damn, I can't remember now) on 720kB
-> floppy (erm... not really important by itself, but couldn't it be a
-> symptom of a deeper bug ?) but it was a while ago - when I was working
-> on the port and on the "play" command.
-> mkfs accepted without error to create the filesystem, linux was able to
-> mount it, store files, fsck passed. But grub displayed unaligned pointer
-> errors.
+Thank you.
 
-Can you send me an image of this floppy?
+> Because I had to choose between Linux and GNU/Hurd applications, I
+> have taken the liberty as poster to post this on GNU/Hurd
+> applications:
 
->> They are, but that should not be any problem.
->
-> I also don't think we could find any file big enough to need 3 levels of
-> indirection.
+Oh, there is no way to specify "for all operating systems" in kerneltrap? 
+There should be "grand unified applications". ;)
 
-It can be a problem if someone uses the loopback command.
+But I think your choice was correct. I guess nearly all GRUB developers are 
+more or less involved with Hurd, even though nearly all GRUB users are Linux 
+users.
 
-Thanks,
-Marco
-
+Okuji
 
 
