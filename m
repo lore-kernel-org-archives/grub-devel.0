@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E2zpK-0006Cx-0M
-	for mharc-grub-devel@gnu.org; Wed, 10 Aug 2005 19:17:38 -0400
+	id 1E39Tj-0005no-AJ
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2005 05:35:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E2zpB-00068g-Np
-	for grub-devel@gnu.org; Wed, 10 Aug 2005 19:17:30 -0400
+	id 1E39Sb-0005Ti-Jz
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 05:34:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E2zp2-00061L-DG
-	for grub-devel@gnu.org; Wed, 10 Aug 2005 19:17:21 -0400
+	id 1E39ST-0005Ok-Ft
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 05:34:44 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E2zp1-0005vb-E7
-	for grub-devel@gnu.org; Wed, 10 Aug 2005 19:17:19 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E2zvV-0006od-KS
-	for grub-devel@gnu.org; Wed, 10 Aug 2005 19:24:01 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id C1D61FF78295
-	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 01:09:18 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	10 Aug 05 23:09:18 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E39SS-0004zb-AC
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 05:34:40 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E39Q0-0000gP-SB
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 05:32:09 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id B36868346
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 11:17:18 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 09690-05 for <grub-devel@gnu.org>;
+	Thu, 11 Aug 2005 10:27:46 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id D3173875E
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 11:17:15 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 9759EC047
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 11:17:15 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 11 Aug 2005 01:08:19 +0200
-User-Agent: KMail/1.7.2
-References: <200508071939.45278.okuji@enbug.org>
-	<200508102256.34012.okuji@enbug.org> <42FA76C1.4030305@mauery.com>
-In-Reply-To: <42FA76C1.4030305@mauery.com>
+References: <200508071939.45278.okuji@enbug.org> <42FA2608.80600@mauery.com>
+	<42FA377E.5040701@yahoo.fr> <42FA3BFD.1000208@mauery.com>
+	<42FA5C8D.9090609@gmail.com> <42FA6733.2060003@yahoo.fr>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Thu, 11 Aug 2005 11:17:13 +0200
+In-Reply-To: <42FA6733.2060003@yahoo.fr> (Vincent Pelletier's message of
+	"Wed, 10 Aug 2005 22:44:35 +0200")
+Message-ID: <87k6isx27a.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200508110108.19534.okuji@enbug.org>
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: GRUB 1.90 is released
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,15 +53,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Aug 2005 23:17:33 -0000
+X-List-Received-Date: Thu, 11 Aug 2005 09:35:57 -0000
 
-On Wednesday 10 August 2005 23:50, Vernon Mauery wrote:
-> the CVS version gives me the "Welcome to GRUB!" banner and then an
-> "unaligned pointer 0x7ff58".  Instant death.
+Vincent Pelletier <subdino2004@yahoo.fr> writes:
 
-Hmmh, strange. I cannot reproduce it. Can you send the file config.log? This 
-might depend on the build environment.
+> Vladimir Serbinenko wrote:
+>> Try to make an fsck on this partition and repair the errors if any.
+>> If it doesn't work could you send the characteristics of your ext3 FS?
+>> (like size)
+>
+> I'm quite sure there is a bug in ext fs handler (and probably fat), but
+> I don't have time to check right now...
 
-Okuji
+Can you tell me how to reproduce it?
+
+> Oh, and aren't 3-indirection level blocks unsupported ?
+
+They are, but that should not be any problem.
+
+--
+Marco
+
 
 
