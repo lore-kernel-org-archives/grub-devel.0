@@ -1,41 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E3AlB-00078c-Od
-	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2005 06:58:05 -0400
+	id 1E3BKU-00080X-3V
+	for mharc-grub-devel@gnu.org; Thu, 11 Aug 2005 07:34:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E3Al3-00073v-9a
-	for grub-devel@gnu.org; Thu, 11 Aug 2005 06:57:58 -0400
+	id 1E3BKO-0007wV-MQ
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 07:34:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E3Aky-00073A-3R
-	for grub-devel@gnu.org; Thu, 11 Aug 2005 06:57:55 -0400
+	id 1E3BKL-0007uD-NW
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 07:34:26 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E3Akw-00070H-ME
-	for grub-devel@gnu.org; Thu, 11 Aug 2005 06:57:51 -0400
-Received: from [217.12.11.96] (helo=smtp007.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1E3AtF-0008Nb-2h
-	for grub-devel@gnu.org; Thu, 11 Aug 2005 07:06:25 -0400
-Received: (qmail 17957 invoked from network); 11 Aug 2005 10:51:34 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
-	b=5v9fA1OhayXaKvfRXJxSvua20hF0uotp68EKZtvq0KPXIKvISmWaKesMBWJt/KrhK+8dTZPBp/gQ35zKeRRHhAPyN0AUfBUdVtSfBS6cHyMLiDdBWz+tJfWjSE+WVgZ6ukN0WG5jptnVRTuLncRt/avZeHzdkD/YzGM50lETT+g=
-	; 
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.203.163.218 with
-	plain)
-	by smtp007.mail.ukl.yahoo.com with SMTP; 11 Aug 2005 10:51:34 -0000
-Message-ID: <42FB2F1A.3010109@yahoo.fr>
-Date: Thu, 11 Aug 2005 12:57:30 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.6 (X11/20050802)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E3BKK-0007bt-NZ
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 07:34:24 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E3BMu-0001lX-4F
+	for grub-devel@gnu.org; Thu, 11 Aug 2005 07:37:04 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id E2E9A8A6F
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 13:22:13 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 19125-01 for <grub-devel@gnu.org>;
+	Thu, 11 Aug 2005 12:32:41 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 7F6528A59
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 13:22:09 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 07CC7C046
+	for <grub-devel@gnu.org>; Thu, 11 Aug 2005 13:22:09 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200508071939.45278.okuji@enbug.org>
-	<42FA2608.80600@mauery.com>	<42FA377E.5040701@yahoo.fr>
-	<42FA3BFD.1000208@mauery.com>	<42FA5C8D.9090609@gmail.com>
-	<42FA6733.2060003@yahoo.fr> <87k6isx27a.fsf@student.han.nl>
-In-Reply-To: <87k6isx27a.fsf@student.han.nl>
-X-Enigmail-Version: 0.92.0.0
+References: <200508071939.45278.okuji@enbug.org> <42FA2608.80600@mauery.com>
+	<42FA377E.5040701@yahoo.fr> <42FA3BFD.1000208@mauery.com>
+	<42FA5C8D.9090609@gmail.com> <42FA6733.2060003@yahoo.fr>
+	<87k6isx27a.fsf@student.han.nl> <42FB2F1A.3010109@yahoo.fr>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Thu, 11 Aug 2005 13:22:09 +0200
+In-Reply-To: <42FB2F1A.3010109@yahoo.fr> (Vincent Pelletier's message of
+	"Thu, 11 Aug 2005 12:57:30 +0200")
+Message-ID: <87slxgra5a.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: GRUB 1.90 is released
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,43 +54,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Aug 2005 10:58:00 -0000
+X-List-Received-Date: Thu, 11 Aug 2005 11:34:31 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+Vincent Pelletier <subdino2004@yahoo.fr> writes:
 
-Marco Gerards wrote:
-> Can you tell me how to reproduce it?
+> Marco Gerards wrote:
+>> Can you tell me how to reproduce it?
+>
+> I had problems with one of those (damn, I can't remember now) on 720kB
+> floppy (erm... not really important by itself, but couldn't it be a
+> symptom of a deeper bug ?) but it was a while ago - when I was working
+> on the port and on the "play" command.
+> mkfs accepted without error to create the filesystem, linux was able to
+> mount it, store files, fsck passed. But grub displayed unaligned pointer
+> errors.
 
-I had problems with one of those (damn, I can't remember now) on 720kB
-floppy (erm... not really important by itself, but couldn't it be a
-symptom of a deeper bug ?) but it was a while ago - when I was working
-on the port and on the "play" command.
-mkfs accepted without error to create the filesystem, linux was able to
-mount it, store files, fsck passed. But grub displayed unaligned pointer
-errors.
+Can you send me an image of this floppy?
 
-> They are, but that should not be any problem.
+>> They are, but that should not be any problem.
+>
+> I also don't think we could find any file big enough to need 3 levels of
+> indirection.
 
-I also don't think we could find any file big enough to need 3 levels of
-indirection.
+It can be a problem if someone uses the loopback command.
 
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.1 (GNU/Linux)
-
-iD8DBQFC+y8aFEQoKRQyjtURAo++AJ9mTZHnwHYQN+Ia1y+2M8qFRC5UAwCgo590
-usDL0+rKStyoX61R8kfRENs=
-=ktBo
------END PGP SIGNATURE-----
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
+Thanks,
+Marco
 
 
 
