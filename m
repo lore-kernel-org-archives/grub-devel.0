@@ -1,45 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E3c6y-0007VF-Jc
-	for mharc-grub-devel@gnu.org; Fri, 12 Aug 2005 12:10:24 -0400
+	id 1E3fsO-0005ss-E1
+	for mharc-grub-devel@gnu.org; Fri, 12 Aug 2005 16:11:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E3c6n-0007N0-56
-	for grub-devel@gnu.org; Fri, 12 Aug 2005 12:10:13 -0400
+	id 1E3fsM-0005rp-56
+	for grub-devel@gnu.org; Fri, 12 Aug 2005 16:11:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E3c6e-0007JV-Rv
-	for grub-devel@gnu.org; Fri, 12 Aug 2005 12:10:06 -0400
+	id 1E3fsJ-0005qR-Al
+	for grub-devel@gnu.org; Fri, 12 Aug 2005 16:11:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E3c6a-0007Co-LP
-	for grub-devel@gnu.org; Fri, 12 Aug 2005 12:10:00 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E3cFE-00083B-Kj
-	for grub-devel@gnu.org; Fri, 12 Aug 2005 12:18:56 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 847FA82FE
-	for <grub-devel@gnu.org>; Fri, 12 Aug 2005 18:01:45 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 22071-04 for <grub-devel@gnu.org>;
-	Fri, 12 Aug 2005 18:01:39 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 5574A8273
-	for <grub-devel@gnu.org>; Fri, 12 Aug 2005 18:01:39 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 19AD4C045
-	for <grub-devel@gnu.org>; Fri, 12 Aug 2005 18:01:39 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E3fsJ-0005q9-6s
+	for grub-devel@gnu.org; Fri, 12 Aug 2005 16:11:31 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E3g3N-0006V0-Ag
+	for grub-devel@gnu.org; Fri, 12 Aug 2005 16:22:57 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 2F748FF65CA4
+	for <grub-devel@gnu.org>; Fri, 12 Aug 2005 22:07:47 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	12 Aug 05 20:07:46 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4219D62D.3000109@omniflux.com>
-	<200503022233.18661.okuji@enbug.org> <42F94D30.7030204@omniflux.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Fri, 12 Aug 2005 18:01:39 +0200
-In-Reply-To: <42F94D30.7030204@omniflux.com> (omniflux+lists@omniflux.com's
-	message of "Tue, 09 Aug 2005 18:41:20 -0600")
-Message-ID: <874q9vm9ek.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+Date: Fri, 12 Aug 2005 22:06:43 +0200
+User-Agent: KMail/1.7.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: x86 serial support
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200508122206.43633.okuji@enbug.org>
+Subject: tab completion rewritten
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,32 +42,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Aug 2005 16:10:20 -0000
+X-List-Received-Date: Fri, 12 Aug 2005 20:11:34 -0000
 
-Omniflux <omniflux+lists@omniflux.com> writes:
+I refactored the tab completion. It is still not friendly with white space in 
+filenames, but this is somehow acceptable.
 
-Hi Omniflux,
+When I worked on this, I found that BSD disklabel support is broken, although 
+it should have worked in PUPA. I don't know why it is broken. For now, BSD 
+support is not my priority, so I myself won't investigate this problem in 
+near future. If you are interested in *BSD, please take a look at it.
 
-> It's been a few months, but here are some updated patches.
->
-> The terminfo patch probably needs to be applied first.
+Next, I will fix some buggy behaviors of the entry editor and add more useful 
+features.
 
-Thanks for your new patch! :)
-
->> BTW, do you have any suggestion about the so-called "dumb terminal"? 
->> Because supporting dumb terminal is horrible, I hesitate to support it 
->> in GRUB 2, if there is no clean way to do it.
->
-> The only thing I can think of is to disable the menu and replace clear
-> screen with a newline, which is what Legacy does IIRC.
-
-Why can't we use a menu?  Is it really that slow to update the menu
-over a serial console?
-
-I'll review your patch ASAP.
-
-Thanks,
-Marco
-
+Okuji
 
 
