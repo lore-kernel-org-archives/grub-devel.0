@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E4hNY-00016b-ET
-	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2005 12:00:00 -0400
+	id 1E4hjQ-0000z2-JE
+	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2005 12:22:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E4hNS-00014g-6o
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 11:59:54 -0400
+	id 1E4heo-0000aX-0x
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 12:17:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E4hNI-00010B-1p
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 11:59:45 -0400
+	id 1E4hec-0000Tz-91
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 12:17:38 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E4hNH-0000gk-U3
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 11:59:43 -0400
-Received: from [64.233.170.196] (helo=rproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E4hLr-0001bC-3B
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 11:58:15 -0400
-Received: by rproxy.gmail.com with SMTP id y7so810834rne
-	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 08:42:26 -0700 (PDT)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E4hea-0000Ji-DH
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 12:17:36 -0400
+Received: from [64.233.170.201] (helo=rproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E4hjg-00039X-KE
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 12:22:52 -0400
+Received: by rproxy.gmail.com with SMTP id y7so814736rne
+	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 09:07:03 -0700 (PDT)
 DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
 	h=received:message-id:disposition-notification-to:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=Jq/EiIPO82khlTmMK2mnBIGDRChumkWKApANP7M+J4HoqPqy93KggvWAYnGNK9VxnIHLtPOltG3RYBgF8T/BNY4NuXgPqgQt5fWLja1tHk90gVdA9pDNeZDljcfZRYByx/O1Tw2Z/bQ6/C5+cMuEjJZCrKdbu0yMEot8sARMSEA=
-Received: by 10.39.3.21 with SMTP id f21mr1990611rni;
-	Mon, 15 Aug 2005 08:42:26 -0700 (PDT)
+	b=soN3m+PWkD0cneRmupOcuhmRDWzmyCtWKYYEflTp1W0ksRlf2CaAyHbQ2HdFFSpx8K483875vXAC9QiV1Np/jovRfJaRRk9dbRNNRwzpFkMRoI7lbIJctzUV5xH3a3CDg4YZXILFcpDh0n58ZJEU5wImRacMJlUmfHR4dmtTZ5I=
+Received: by 10.38.104.32 with SMTP id b32mr1999128rnc;
+	Mon, 15 Aug 2005 09:07:03 -0700 (PDT)
 Received: from ?192.168.1.100? ([62.203.4.51])
-	by mx.gmail.com with ESMTP id 70sm621940rnc.2005.08.15.08.42.24;
-	Mon, 15 Aug 2005 08:42:26 -0700 (PDT)
-Message-ID: <4300B7DC.1070205@gmail.com>
-Date: Mon, 15 Aug 2005 17:42:20 +0200
+	by mx.gmail.com with ESMTP id 73sm1518318rna.2005.08.15.09.07.02;
+	Mon, 15 Aug 2005 09:07:03 -0700 (PDT)
+Message-ID: <4300BD9E.9030708@gmail.com>
+Date: Mon, 15 Aug 2005 18:06:54 +0200
 From: Vladimir Serbinenko <phcoder@gmail.com>
 User-Agent: Mozilla Thunderbird 1.0.2-1.3.2 (X11/20050324)
 X-Accept-Language: en-us, en
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42FF3097.7030904@nic.fi>	<200508141648.00325.okuji@enbug.org>	<42FF6709.40300@nic.fi>	<42FF75B0.8060805@gmail.com>
-	<42FFBC3A.9010708@nic.fi>
-In-Reply-To: <42FFBC3A.9010708@nic.fi>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
+References: <42FF3097.7030904@nic.fi>	<42FF6709.40300@nic.fi>	<42FF75B0.8060805@gmail.com>	<200508142125.56935.okuji@enbug.org>
+	<4300B36B.2000602@yahoo.fr>
+In-Reply-To: <4300B36B.2000602@yahoo.fr>
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
 Subject: Re: vesafb terminal for testing.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,59 +48,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Aug 2005 15:59:58 -0000
+X-List-Received-Date: Mon, 15 Aug 2005 16:22:35 -0000
 
+Vincent Pelletier wrote:
 
->I see four options here:
+> Yoshinori K. Okuji wrote:
 >
->1) design graphics drivers interface and register it when loading
->module. Pros is that it is easy to write new graphics drivers. Cons is
->that we need to have then virtual screen support (not hard to make).
+> >Just to give you some ideas,
 >
->  
 >
-Perhaps the best way
+> Same here :) (from simple to ambitious) :
+> -Pictures corresponding to entries (set a background/in front
+> of/near/instead of)
+> -customisable positions for menu entries (ubuntu could out them in
+> circle over their logo as background, things like that)
+> -Subentries
 
->2) improve terminal interface. Cons for this are that terminal interface
->can grow quite large 
->
->and not all functions are relevant to terminal.
->  
->
-Ir would be possible to add the terminal flag TERM_VIDEO_CAPABLE and
-also write video part of module between #ifdef WITH_VIDEO and so compile
-twice:
-with video and without. Cons: last control for terminal rendering is on the
-terminal driver, so even if they use some common functions like font
-rendering there is
-a risk that the terminals will be different with different video driver -
-bad thing and in this way we must also have virtual screen support
+Exactly the thing that I planned to do the next (it's a part of
+scripting support)
 
->3) implement some generic code in kernel level. Pros is that it is
->easier to interface with it. 
->
-Why?
+> -some generic & skinable widgets (?)
 
->Cons are that kernel size increases.
->
->4) design some helper function interface that could be used to make
->dynamic function calls to module code. Cons are 'What happens then when
->module is unloaded?'.
->
->Perhaps there are other options ?
->
->  
->
-We could do like terminal support, but separate
+We don't need to make the whole thing absolutely skinnable (just the
+basic skins)
+if we make like I proposed (menus like terminals, in modules) because if
+someone wants to
+change completely the look he can just write a new menu module.
 
->Thanks,
->Vesa Jääskeläinen
+> -mouse handling (??)
 >
->
->  
->
+It must not be difficult: we can just port mouse.com from FreeDos or use
+any other
+mouse implementation. But here we also need the general interface because
+there are different mouse types: PS/2, USB, serial (old PC), perhaps
+something else
+exotical. It could be something like
+register_mouse_click_callback (void (*mouse_callback) (int x, int y, int
+flags));
+remove_mouse_click_callback (void (*mouse_callback) (int x, int y, int
+flags));
+and flags are like GRUB_MOUSE_LEFT, GRUB_MOUSE_RIGHT,
+GRUB_MOUSE_DOUBLE,... and callback checks itself we it has to react to
+this click
+but mouse support can be added at any moment. Now the most important
+questions is how
+to make the *general/basic* things to ensure the maximum flexibility in
+the future as
+Yoshinori K. Okuji said in about 6 months we have to block them: don't
+change them anymore.
+The mouse support and fancy menu interface can be written even after but
+now we must decide
+what's the best way to write basic things, so we don't have to create
+any incompatibility and
+in preference without touching kernel code at all: just write the module
+to add fancy
+menu or mouse support or anything else. 
+
+> Vincent Pelletier
+
                                                                         
-                                       Vladimir
-
+                       Vladimir
 
 
