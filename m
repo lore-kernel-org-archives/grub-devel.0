@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E4ikE-0005Gp-Ha
-	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2005 13:27:32 -0400
+	id 1E4inU-0006AB-69
+	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2005 13:30:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E4ik9-0005Bt-8T
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:27:25 -0400
+	id 1E4inQ-000694-HV
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:30:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E4ijx-00056S-RN
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:27:15 -0400
+	id 1E4inO-000684-Ac
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:30:46 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E4ijw-00055B-9O
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:27:12 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E4isT-0000Er-H4
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:36:01 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 0D2D5FF8C102
-	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:20:10 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	15 Aug 05 17:20:09 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E4inM-00063l-Bm
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:30:45 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E4iwQ-0000QD-Gd
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:40:06 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id D014986FF
+	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:24:16 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 16376-04 for <grub-devel@gnu.org>;
+	Mon, 15 Aug 2005 19:24:14 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id D26CB87B9
+	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:24:13 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 8F9FEC047
+	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:24:13 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 15 Aug 2005 19:19:01 +0200
-User-Agent: KMail/1.7.2
-References: <42FF3097.7030904@nic.fi> <4300B36B.2000602@yahoo.fr>
-	<4300BD9E.9030708@gmail.com>
-In-Reply-To: <4300BD9E.9030708@gmail.com>
+References: <42FF3097.7030904@nic.fi>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Mon, 15 Aug 2005 19:24:19 +0200
+In-Reply-To: <42FF3097.7030904@nic.fi> (
+	=?iso-8859-1?q?Vesa_J=E4=E4skel=E4inen's_message_of?= "Sun, 14 Aug 2005
+	14:52:55 +0300")
+Message-ID: <87zmrjxge4.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-15"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200508151919.01579.okuji@enbug.org>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: vesafb terminal for testing.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,54 +53,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Aug 2005 17:27:28 -0000
+X-List-Received-Date: Mon, 15 Aug 2005 17:30:49 -0000
 
-On Monday 15 August 2005 18:06, Vladimir Serbinenko wrote:
-> We don't need to make the whole thing absolutely skinnable (just the
-> basic skins)
-> if we make like I proposed (menus like terminals, in modules) because if
-> someone wants to
-> change completely the look he can just write a new menu module.
+Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
 
-A pluggable menu might sound good, but it's not so easy to maintain multiple 
-menu interfaces. Ideally, we want to have a single implementation which 
-accepts many parameters. I think it would end up with a kind of stylesheet 
-like CSS in HTML.
+Hi Vesa,
 
-> > -mouse handling (??)
+> I have attached patch here that adds simple terminal that uses VESA BIOS
+> Extension 2.0+ for rendering terminal. It is not meant to be included as
+> is in GRUB 2, but I would hope that people would test it, so I could try
+> to improve it for greater compatibility (even though I have tried to
+> follow the standards, there might be some glitches between implementation=
+s).
+
+Nice!  In this email I will propose some suggestions and comments on
+the patch itself.
+
+> There are couple of things that I do not like in this patch.
 >
-> It must not be difficult: we can just port mouse.com from FreeDos or use
-> any other
-> mouse implementation.
+> First one is that there should be common virtual terminal for all arch's
+> and then separate graphics drivers that will do the actual drawing. In
+> this patch this is all implemented in one module and it is not as pretty
+> as it could be.
 
-It is actually difficult, because USB mouse support requires interferences 
-with other USB devices. Most modern BIOSes support USB legacy interfaces, 
-such as USB disks and keyboards. It is not easy not to affect them.
+Right, the video driver should be a new kind of interface.  It should
+have functions to get/put pixels, boxes, whatever to the screen.  I am
+not sure about video interfaces, but they should be simple and
+generic.  In that case I can easily write a framebuffer for the PPC,
+for example.
 
-> Now the most important
-> questions is how
-> to make the *general/basic* things to ensure the maximum flexibility in
-> the future as
-> Yoshinori K. Okuji said in about 6 months we have to block them: don't
-> change them anymore.
+You should keep in mind that there are many depths (1, 4, 8, 16, 24 and
+32 bits) that should be supported.  They all work differently.
 
-Don't take my argument too strictly. It can be in 6 months, in 3 months or in 
-12 months. In principle, I do not want to feature-freeze GRUB 2 until we are 
-satisfied enough with the design. This opportunity -- redesigning everything 
--- is really hard to obtain. Note that I had to wait for 3 years to start 
-GRUB 2. So I wouldn't stop thinking how to improve GRUB very soon.
+> Second one is that this patch uses VGA BIOS fonts to draw characters and
+> it might cause some problems in some cards.
 
-Also, as long as changes do not affect compatibility, we can add more features 
-later. Indeed, I have implemented a number of new features even in GRUB 
-Legacy without losing any bit of compatibility (Do you know that 0.97 is 
-completely backward-compatible with 0.4?). It was quite hard sometimes but 
-feasible.
+We should use the font manager and nothing else IMO.
 
-Anyway, I expect that we will not have to wait too long to see what we want to 
-do with a fancy menu, since Vesa is very fast to implement the code. 
-Hopefully, we will see the first working version in this month or next month. 
-Once it starts working, the discussion will be much easier.
+> Now how to get started on testing:
+> - insmod vesafb
+> - Use vbe_list_modes to find mode number (eg. 0x111) that you want to use.
+> - set vbe_mode varible ('set vbe_mode=3D0x111')
 
-Okuji
+I will test it soon.
+
+
+Some comments on the patch:
+
+>  2005-08-14  Vesa Jaaskelainen  <chaac@nic.fi>
+>=20=20
+> +	* DISTLIST: Added term/i386/pc/vesafb.c
+> +	* term/i386/pc/vesafb: New file.
+
+Can you please split this up to the generic framebuffer terminal?  The
+terminal for framebuffers should be generic and the videodrivers
+should be arch specific.  Or do you want to do that later?
+
+You forgot the ".c" on the last line.
+
+> +
+> +2005-08-14  Vesa Jaaskelainen  <chaac@nic.fi>
+> +
+>  	* DISTLIST: Added include/grub/i386/pc/vbe.h.
+
+Why two changelog entries?  I do not see this change anywhere in the
+patch.
+=20=20
+> +static void
+> +*real2pm(grub_vbe_farptr_t ptr)
+
+The * is a part of the type, can you put it on the previous line?
+
+
+There are some long lines, can you please make them shorter so
+the maximal line length is 78 characters?
+
+You sometimes use C++ style comments.  Can you change your comments so
+they match the style described in the GCS:
+http://www.gnu.org/prep/standards/html_node/Comments.html#Comments
+
+Thanks,
+Marco
+
 
 
