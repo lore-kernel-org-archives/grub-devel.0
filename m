@@ -1,44 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E4iYT-00030j-8C
-	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2005 13:15:21 -0400
+	id 1E4ikE-0005Gp-Ha
+	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2005 13:27:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E4iYQ-0002xi-18
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:15:18 -0400
+	id 1E4ik9-0005Bt-8T
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:27:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E4iYL-0002vB-If
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:15:14 -0400
+	id 1E4ijx-00056S-RN
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:27:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E4iYL-0002sI-Cs
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:15:13 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E4ig1-0007m6-LQ
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:23:09 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 291528924
-	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:07:20 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 15186-03 for <grub-devel@gnu.org>;
-	Mon, 15 Aug 2005 19:07:17 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id D65F9868A
-	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:07:17 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 9E6F6C048
-	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:07:17 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E4ijw-00055B-9O
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:27:12 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E4isT-0000Er-H4
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:36:01 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 0D2D5FF8C102
+	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:20:10 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	15 Aug 05 17:20:09 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42FF3097.7030904@nic.fi> <42FF6709.40300@nic.fi>
-	<42FF75B0.8060805@gmail.com> <200508142125.56935.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Mon, 15 Aug 2005 19:07:23 +0200
-In-Reply-To: <200508142125.56935.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 14 Aug 2005 21:25:56 +0200")
-Message-ID: <874q9ryvqs.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+Date: Mon, 15 Aug 2005 19:19:01 +0200
+User-Agent: KMail/1.7.2
+References: <42FF3097.7030904@nic.fi> <4300B36B.2000602@yahoo.fr>
+	<4300BD9E.9030708@gmail.com>
+In-Reply-To: <4300BD9E.9030708@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Content-Type: text/plain;
+  charset="iso-8859-15"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200508151919.01579.okuji@enbug.org>
 Subject: Re: vesafb terminal for testing.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,33 +45,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Aug 2005 17:15:19 -0000
+X-List-Received-Date: Mon, 15 Aug 2005 17:27:28 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Monday 15 August 2005 18:06, Vladimir Serbinenko wrote:
+> We don't need to make the whole thing absolutely skinnable (just the
+> basic skins)
+> if we make like I proposed (menus like terminals, in modules) because if
+> someone wants to
+> change completely the look he can just write a new menu module.
 
-> On Sunday 14 August 2005 18:47, Vladimir Serbinenko wrote:
->> But we need to let the room for the future growth. One of far-looking
->> plans is
->> "eye-candy" menu interface and we don't know yet what we will put there.
+A pluggable menu might sound good, but it's not so easy to maintain multiple 
+menu interfaces. Ideally, we want to have a single implementation which 
+accepts many parameters. I think it would end up with a kind of stylesheet 
+like CSS in HTML.
+
+> > -mouse handling (??)
 >
-> Good point. Just to give you some ideas, I attach an imaginary screenshot of a 
-> fancy menu interface. Please don't mind my poor sense of art. I can think of 
-> these effects:
+> It must not be difficult: we can just port mouse.com from FreeDos or use
+> any other
+> mouse implementation.
 
-It looks really nice.
+It is actually difficult, because USB mouse support requires interferences 
+with other USB devices. Most modern BIOSes support USB legacy interfaces, 
+such as USB disks and keyboards. It is not easy not to affect them.
 
-> - 3D background under each entry
->
-> - Animation, such as a moving rainbow on a selected title
->
-> - Fading background as the timeout count decreases.
+> Now the most important
+> questions is how
+> to make the *general/basic* things to ensure the maximum flexibility in
+> the future as
+> Yoshinori K. Okuji said in about 6 months we have to block them: don't
+> change them anymore.
 
-Perhaps we can get help and suggestions from designers instead of
-programmers.  Perhaps we can contact Ubuntu, they have designers.
-Perhaps a KDE or gnome team?
+Don't take my argument too strictly. It can be in 6 months, in 3 months or in 
+12 months. In principle, I do not want to feature-freeze GRUB 2 until we are 
+satisfied enough with the design. This opportunity -- redesigning everything 
+-- is really hard to obtain. Note that I had to wait for 3 years to start 
+GRUB 2. So I wouldn't stop thinking how to improve GRUB very soon.
 
---
-Marco
+Also, as long as changes do not affect compatibility, we can add more features 
+later. Indeed, I have implemented a number of new features even in GRUB 
+Legacy without losing any bit of compatibility (Do you know that 0.97 is 
+completely backward-compatible with 0.4?). It was quite hard sometimes but 
+feasible.
 
+Anyway, I expect that we will not have to wait too long to see what we want to 
+do with a fancy menu, since Vesa is very fast to implement the code. 
+Hopefully, we will see the first working version in this month or next month. 
+Once it starts working, the discussion will be much easier.
+
+Okuji
 
 
