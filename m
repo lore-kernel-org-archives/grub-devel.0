@@ -1,39 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E4hm6-0001oN-1x
-	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2005 12:25:22 -0400
+	id 1E4iU8-0000EG-Ar
+	for mharc-grub-devel@gnu.org; Mon, 15 Aug 2005 13:10:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E4hla-0001ec-22
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 12:24:50 -0400
+	id 1E4iU3-0000AY-2V
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:10:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E4hlH-0001aI-Tf
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 12:24:33 -0400
+	id 1E4iTu-00005t-IA
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:10:41 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E4hlH-0001Xj-6R
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 12:24:31 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E4hut-00046E-1Q
-	for grub-devel@gnu.org; Mon, 15 Aug 2005 12:34:27 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 64F75FF8C102
-	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 18:18:38 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	15 Aug 05 16:18:38 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E4iTu-0008Sb-2t
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:10:38 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E4iba-0007L1-Bg
+	for grub-devel@gnu.org; Mon, 15 Aug 2005 13:18:34 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id F2AB48935
+	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:02:42 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 14903-01 for <grub-devel@gnu.org>;
+	Mon, 15 Aug 2005 19:02:40 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 6FFF0873F
+	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:02:40 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 3A576C047
+	for <grub-devel@gnu.org>; Mon, 15 Aug 2005 19:02:40 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 15 Aug 2005 18:17:30 +0200
-User-Agent: KMail/1.7.2
-References: <42FB1DF1.5030400@inma.ucl.ac.be>
-	<d83f949a8d6aa2ca3a0b89be42c73a1e@penguinppc.org>
-	<20050815143155.M53460@auto.ucl.ac.be>
-In-Reply-To: <20050815143155.M53460@auto.ucl.ac.be>
+References: <42FF3097.7030904@nic.fi> <42FF6709.40300@nic.fi>
+	<42FF75B0.8060805@gmail.com> <200508142125.56935.okuji@enbug.org>
+	<4300B36B.2000602@yahoo.fr> <4300BD9E.9030708@gmail.com>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Mon, 15 Aug 2005 19:02:46 +0200
+In-Reply-To: <4300BD9E.9030708@gmail.com> (Vladimir Serbinenko's message of
+	"Mon, 15 Aug 2005 18:06:54 +0200")
+Message-ID: <878xz3yvyh.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200508151817.30595.okuji@enbug.org>
-Subject: Re: [PATCH] set correct gcc version in INSTALL
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: vesafb terminal for testing.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,20 +53,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Aug 2005 16:24:55 -0000
+X-List-Received-Date: Mon, 15 Aug 2005 17:10:48 -0000
 
-On Monday 15 August 2005 16:40, Vincent Guffens wrote:
-> yes it was. In fact I realize that I sent the patch already to the list.
-> The previous post is there :
-> http://lists.gnu.org/archive/html/grub-devel/2005-03/msg00001.html
->
-> Nothing was changed at that time. Maybe having the support for 2.95 isn't
-> worth the change ?
+Vladimir Serbinenko <phcoder@gmail.com> writes:
 
-I'd like to leave this decision to Marco, as he is the author of the files. 
-For me, 2.95 is not important, because most operating systems have migrated 
-to 3.x or 4.0. But 2.95 is still the best version WRT the stability.
+>> -mouse handling (??)
+>>
+> It must not be difficult: we can just port mouse.com from FreeDos or use
+> any other
+> mouse implementation. But here we also need the general interface because
+> there are different mouse types: PS/2, USB, serial (old PC), perhaps
+> something else
+> exotical. It could be something like
+> register_mouse_click_callback (void (*mouse_callback) (int x, int y, int
+> flags));
+> remove_mouse_click_callback (void (*mouse_callback) (int x, int y, int
+> flags));
 
-Okuji
+In that case you expect interrupts.  The best interfaces is a function
+to get X, Y and the pressed mousebuttons, AFAIK.
+
+--
+Marco
+
 
 
