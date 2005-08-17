@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E5UgK-00045k-QG
-	for mharc-grub-devel@gnu.org; Wed, 17 Aug 2005 16:38:41 -0400
+	id 1E5VrB-0000UV-V0
+	for mharc-grub-devel@gnu.org; Wed, 17 Aug 2005 17:53:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E5UgD-00040f-FF
-	for grub-devel@gnu.org; Wed, 17 Aug 2005 16:38:33 -0400
+	id 1E5VrA-0000Td-AC
+	for grub-devel@gnu.org; Wed, 17 Aug 2005 17:53:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E5Ug7-0003xf-KL
-	for grub-devel@gnu.org; Wed, 17 Aug 2005 16:38:29 -0400
+	id 1E5Vkl-0007jX-7w
+	for grub-devel@gnu.org; Wed, 17 Aug 2005 17:47:24 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E5Ug5-0003vR-Hk
-	for grub-devel@gnu.org; Wed, 17 Aug 2005 16:38:25 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E5UnH-00015N-ST
-	for grub-devel@gnu.org; Wed, 17 Aug 2005 16:45:52 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 68EFE86C8; Wed, 17 Aug 2005 22:29:32 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024)
-	with ESMTP id 16347-09; Wed, 17 Aug 2005 22:29:28 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 2793B8AF0; Wed, 17 Aug 2005 22:29:28 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP
-	id A8C94C047; Wed, 17 Aug 2005 22:29:27 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: "adrian15" <adrian15@raulete.net>
-References: <jbm.20050817194333.9e00a699@binefar4-3df24f>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 17 Aug 2005 22:29:28 +0200
-In-Reply-To: <jbm.20050817194333.9e00a699@binefar4-3df24f>
-	(adrian15@raulete.net's
-	message of "Wed, 17 Aug 2005 19:43:33 +0200")
-Message-ID: <87hddo2tp3.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E5Vkh-0007aa-Un
+	for grub-devel@gnu.org; Wed, 17 Aug 2005 17:47:16 -0400
+Received: from [217.12.11.33] (helo=smtp002.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1E5Vk9-0005il-UO
+	for grub-devel@gnu.org; Wed, 17 Aug 2005 17:46:42 -0400
+Received: (qmail 54067 invoked from network); 17 Aug 2005 21:00:48 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
+	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=dnuAGhjz37p7+i+3rvn5y2toS8W9BbsZ1eG7tZ1HIMX+X/yo0UBG83RrFtJC5MvQBKuQ8RAnmuRkRerQYudz8IGwFbcS9bj+SKSNkjbuAQUWhOCImde9Avp7WDKXl/4kw3kmfO0iFMlKGZ0i22JWVoesn1zOXVkLfXWavQ5dbUI=
+	; 
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.164.93 with
+	plain)
+	by smtp002.mail.ukl.yahoo.com with SMTP; 17 Aug 2005 21:00:45 -0000
+Message-ID: <4303A57D.6000503@yahoo.fr>
+Date: Wed, 17 Aug 2005 23:00:45 +0200
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0.6 (X11/20050802)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <jbm.20050817194333.9e00a699@binefar4-3df24f>
+	<87hddo2tp3.fsf@student.han.nl>
+In-Reply-To: <87hddo2tp3.fsf@student.han.nl>
+X-Enigmail-Version: 0.92.0.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Cc: grub-devel@gnu.org
+Content-Transfer-Encoding: 7bit
 Subject: Re: Grub 2 Grub Super Disk WishList
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,149 +47,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Aug 2005 20:38:35 -0000
+X-List-Received-Date: Wed, 17 Aug 2005 21:53:56 -0000
 
-"adrian15" <adrian15@raulete.net> writes:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Hi adrian15,
+Marco Gerards wrote:
+>>title Back to main menu
+>>configfile ../menu.lst
+>>should load: GRUB_DEVICE/grub/es/menu.lst
+>>This should help making complex menus with Grub.
+> Isn't this possible already?  I think something like this is possible
+> already:
+> configfile ${prefix}/..
 
-(posting on grub-devel instead of bug-grub.  You can post on
-grub-devel as well if you subscribe to that list)
+In file ${prefix}/grub/es/menu.lst
+ ${prefix}/../menu
+wouldn't load
+ ${prefix}/grub/menu.lst
+as I think he is expecting. I think it's a good idea.
 
-This is what I think of your proposals.  I hope the other GRUB2
-developers would give their opinions as well.
+>>There is a variable which stores a main title which is displayed
+>>in the place where in GRUB 1.X is shown the grub version and the
+>>free mem.
+> That would be possible, I wonder what the other developers think of
+> that.
 
-> PROPOSAL 1) - Device autodetection
-> ============
-> Grub 2 should be able to autodetect where the
-> main/first menu.lst is. 
-> Grub 2 should be able to store automagically this device
-> into a constant called
-> GRUB_DEVICE
+Good idea to me too.
 
-Is this the same as the prefix variable GRUB 2 uses?
+>>Once we load a configfile if we had already loaded another configfile
+>>the path/filename of this configfile into a variable called:
+>>OLD_CONFIGFILE.
+> I think you can implement this yourself like this:
 
-> Grub Menu Advantadge
-> ====================
-> This option is useful for not having to rewrite menu.lst files
-> that invoke another config files with the configfile command.
->
-> If you develop a floppy disk with menus that invoke other menus
-> like Grub Super Disk you will use commands like this:
->
->
-> title spanish
-> configfile (fd0)/grub/es/menu.lst
->
-> If you want to make the same thing into a cdrom or into a network device
-> you should replace (fd0) and put (cd) or (nd) respectively.
->
-> Why can't we have something like:
->
->
-> title spanish
-> configfile GRUB_DEVICE/grub/es/menu.lst
+I think it already works, as grub2 uses "russian dolls" terminals, if
+one exits it returns control to his parent - and refuses to if it has none.
 
-You could use:
+>>Grub should be ready to show title string that exceed screen width in 
+>>characters if we set it to this behaviour.
 
-configfile ${prefix}/grub/es/menu.lst
+I think such "cosmetics" should be left for more advanced interfaces,
+like the vesa modes or so.
 
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
 
-> the following command:
->
-> title Back to main menu
-> configfile ../menu.lst
->
-> should load: GRUB_DEVICE/grub/es/menu.lst
->
-> This should help making complex menus with Grub.
+iD8DBQFDA6V9FEQoKRQyjtURArmNAJwL2nU9IBTyzohK7vlXHQn+27t1+QCfegnD
+QgsZDAwU8YPDFTtTLUiOpNc=
+=IXZw
+-----END PGP SIGNATURE-----
 
-Isn't this possible already?  I think something like this is possible
-already:
+	
 
-configfile ${prefix}/..
-
->
-> PROPOSAL 3) GRUB_TITLE
-> ========================
-> There is a variable which stores a main title which is displayed
-> in the place where in GRUB 1.X is shown the grub version and the
-> free mem.
->
-> Every menu in Grub 1.x is the Grub menu. This way each menu can
-> have a name of its own.
-
-That would be possible, I wonder what the other developers think of
-that.
-
->
-> PROPOSAL 4) OLD MENU.LST VARIABLE
-> =================================
-> Once we load a configfile if we had already loaded another configfile
-> the path/filename of this configfile into a variable called:
-> OLD_CONFIGFILE.
->
-> This will help to make Previous Menu option easier. Although I think
-> that some sort of global variables among the different configfiles
-> should be used.
->
-> If one menu calls a second one and this second one calls a third one then
-> OLD_CONFIGFILE of the first one and of the second one are lost.
->
-> Having each previously loaded configfile each own OLD_CONFIGFILE should
-> eat resources and maybe Grub developers don't want this.
->
-> Any other similar idea?
-
-I think you can implement this yourself like this:
-
-THISFILE=/grub/es/menu.lst
-
-title foo
-set LAST=$THISFILE
-configfile blah
-
-title bar
-set LAST=$THISFILE
-configfile blah
-
-Right?
-
-
-> PROPOSAL 5) 2-line menu options
-> ================================
-> Grub should be ready to show title string that exceed screen width in 
-> characters if we set it to this behaviour.
->
-> This behaviour should be set with a variable like LINE2YES.
-
-Why would this be useful?  It might be hard to implement and make the
-code obscure.
-
-> PROPOSAL 6) echo command
-> ============================
-> The cat command is very useful to show files but sometimes we need to show
-> text and it doesn't need to be asociated to an option.
->
-> So an echo command is needed (the same basic behaviour as linux one)
-
-I agree that an echo command might be usable, especially when
-scripting is implemented.
-
-> PROPOSAL 7) cat more
-> ==========================
-> The cat command shows files. But with Grub 1.x if you run it within a menu 
-> it doesn't stop at a full screen, even if the PAGER is ON.
-> I think cat should be stoppeable.
-
-set pager=1
-
-Doesn't that work?
-
-Please tell me if I misunderstood one of your proposals.
-
---
-Marco
+	
+		
+___________________________________________________________________________ 
+Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
+Téléchargez cette version sur http://fr.messenger.yahoo.com
 
 
 
