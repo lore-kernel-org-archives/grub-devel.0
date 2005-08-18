@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E5ruo-0002rF-9V
-	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2005 17:27:10 -0400
+	id 1E5tJt-0007NJ-Ld
+	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2005 18:57:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E5ruD-0002fW-FL
-	for grub-devel@gnu.org; Thu, 18 Aug 2005 17:26:33 -0400
+	id 1E5tJS-0007HO-Uk
+	for grub-devel@gnu.org; Thu, 18 Aug 2005 18:56:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E5ru6-0002dF-Jp
-	for grub-devel@gnu.org; Thu, 18 Aug 2005 17:26:27 -0400
+	id 1E5tJP-0007FS-B9
+	for grub-devel@gnu.org; Thu, 18 Aug 2005 18:56:40 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E5ru6-0002bl-Aa
-	for grub-devel@gnu.org; Thu, 18 Aug 2005 17:26:26 -0400
-Received: from [130.104.239.239] (helo=sprbodj.inma.ucl.ac.be)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E5s3e-0005VL-NG
-	for grub-devel@gnu.org; Thu, 18 Aug 2005 17:36:18 -0400
-Received: from [192.168.0.20] (unknown [213.213.238.70])
-	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id 4BF3619C80F2
-	for <grub-devel@gnu.org>; Thu, 18 Aug 2005 23:19:42 +0200 (CEST)
-Message-ID: <4304FB6C.1020600@inma.ucl.ac.be>
-Date: Thu, 18 Aug 2005 23:19:40 +0200
-From: Vincent Guffens <guffens@inma.ucl.ac.be>
-User-Agent: Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)
-X-Accept-Language: en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E5tJO-00079w-Rm
+	for grub-devel@gnu.org; Thu, 18 Aug 2005 18:56:38 -0400
+Received: from [66.163.179.102] (helo=web35308.mail.mud.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1E5tPD-0000Vr-O7
+	for grub-devel@gnu.org; Thu, 18 Aug 2005 19:02:40 -0400
+Received: (qmail 26630 invoked by uid 60001); 18 Aug 2005 22:46:04 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:Received:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	b=MG/mzHF9IlMNcRuXXSJIKIAMTyatUCRxIefVu128WqVHr1JdWc6d36ejgPHQUNUUXtOWdgx8hbm/ZJlveh1+sERSiUB9eBhkSi/cB84YyD/IM2lQ8c5UDqKiiz5JM7/G2/9RLZ2DuarOUaoj/+L/0LSdD/gmlJr2BKhj71kaTmc=
+	; 
+Message-ID: <20050818224604.26628.qmail@web35308.mail.mud.yahoo.com>
+Received: from [84.53.202.39] by web35308.mail.mud.yahoo.com via HTTP;
+	Thu, 18 Aug 2005 15:46:04 PDT
+Date: Thu, 18 Aug 2005 15:46:04 -0700 (PDT)
+From: Ruslan Nikolaev <nruslan_devel@yahoo.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4304EE23.7010206@inma.ucl.ac.be> <87zmrf7yji.fsf@student.han.nl>
-In-Reply-To: <87zmrf7yji.fsf@student.han.nl>
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ucl-inma-MailScanner-Information: Please contact the ISP for more information
-X-ucl-inma-MailScanner: Found to be clean
-X-MailScanner-From: guffens@inma.ucl.ac.be
-Subject: Re: backtrace support
+In-Reply-To: <200508180143.04392.okuji@enbug.org>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="0-1379970575-1124405164=:25519"
+Content-Transfer-Encoding: 8bit
+Subject: [QUESTION] Multiboot again
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,35 +41,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Aug 2005 21:26:38 -0000
+X-List-Received-Date: Thu, 18 Aug 2005 22:56:45 -0000
 
-Marco Gerards wrote:
-> Vincent Guffens <guffens@inma.ucl.ac.be> writes:
-> 
-> Hi Vincent,
-> 
-> 
->>After having searched for the reason of the unaligned pointer caused
->>by the nested functions bug, I thought that it could be interesting to
->>have a backtrace in grub. It would be triggered in grub_fatal and
->>would print the last few function calls that triggered the problem.
-> 
-> 
-> Neat!  I would like to have this in GRUB2 for debugging.  If Okuji
-> likes it too and you can send in a Changelog entry as well, I will
-> proofread the patch so it can be applied ASAP.
+--0-1379970575-1124405164=:25519
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
 
-cool ! I will wait a little bit for your comments and those from Okuji 
-as there are a few changes I made that I'm not sure if they are very 
-clean, especially those in genmk.rb. I used some "cat config.h" and 
-maybe there are some better ways. Also, I did not mention that the 
-debuging symbol list is somehow redundant with the already existing 
-symbol list but that way, it does not modify anything if the backtrace 
-support is not compiled in.
+Yes, in general I agree with you. I think that prevents loading kernel will be better... but it's not a very principal question.
+ 
+I HAVE ANOTHER QUESTION:
+ 
+Kernel usual running in negative virtual address space. For example GRUB Legacy masks entry_point and all memory addresses of program segments with 0xFFFFFF when loading FreeBSD ELF. In contrast for multiboot ELF it loads directly.
+ 
+I have a question: how can I run kernel in negative address space and use multiboot ELF. May be it is a very stupid question... but I really needs to know about it :)
 
-Should the Changelog entries be included in the patch or is it generated 
-with the cvs log and it should then be sent in the mail body ?
+"Yoshinori K. Okuji" <okuji@enbug.org> wrote:
+On Thursday 18 August 2005 00:27, Ruslan Nikolaev wrote:
+> I have a one question. GRUB requires have a kernel as an executable file
+> (at least for ELF). This is not very good from user point. For example user
+> can try to load such kernel at operating system and get something like
+> "Segmentation fault".
+
+I don't understand what is wrong with this. It is normal to get an error when 
+the user executes a binary file which is not supposed to run on an alien 
+environment.
+
+> I think that having kernel as a non-executable file (for example ET_REL for
+> ELF) is better. However we need another "entry" point (special symbol). It
+> is possible to have something like "multiboot_start". ...And doesn't have
+> "_start" or "start" symbols in kernel at all.
+
+I don't agree. From the view of boot loaders, a kernel is truly an executable. 
+So it is natural to use ET_EXEC. Applying ET_REL is very strange, because a 
+kernel is not a relocatable object (who relocates the kernel?).
+
+Okuji
 
 
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+http://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+		
+---------------------------------
+ Start your day with Yahoo! - make it your home page 
+--0-1379970575-1124405164=:25519
+Content-Type: text/html; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
+
+<DIV>Yes, in general I agree with you. I think that prevents loading kernel will be better... but it's not a very principal question.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>I HAVE ANOTHER QUESTION:</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>Kernel usual running in negative virtual address space. For example GRUB Legacy masks entry_point and all memory&nbsp;addresses&nbsp;of program segments with 0xFFFFFF when loading FreeBSD ELF. In contrast for multiboot ELF&nbsp;it loads directly.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>I have a question: how can I run kernel in negative address space and use multiboot ELF. May be it is a very stupid question... but I really needs to know about it :)<BR><BR><B><I>"Yoshinori K. Okuji" &lt;okuji@enbug.org&gt;</I></B> wrote:</DIV>
+<DIV>
+<BLOCKQUOTE class=replbq style="PADDING-LEFT: 5px; MARGIN-LEFT: 5px; BORDER-LEFT: #1010ff 2px solid">On Thursday 18 August 2005 00:27, Ruslan Nikolaev wrote:<BR>&gt; I have a one question. GRUB requires have a kernel as an executable file<BR>&gt; (at least for ELF). This is not very good from user point. For example user<BR>&gt; can try to load such kernel at operating system and get something like<BR>&gt; "Segmentation fault".<BR><BR>I don't understand what is wrong with this. It is normal to get an error when <BR>the user executes a binary file which is not supposed to run on an alien <BR>environment.<BR><BR>&gt; I think that having kernel as a non-executable file (for example ET_REL for<BR>&gt; ELF) is better. However we need another "entry" point (special symbol). It<BR>&gt; is possible to have something like "multiboot_start". ...And doesn't have<BR>&gt; "_start" or "start" symbols in kernel at all.<BR><BR>I don't agree. From the view of boot loaders, a kernel is truly an
+ executable. <BR>So it is natural to use ET_EXEC. Applying ET_REL is very strange, because a <BR>kernel is not a relocatable object (who relocates the kernel?).<BR><BR>Okuji<BR><BR><BR>_______________________________________________<BR>Grub-devel mailing list<BR>Grub-devel@gnu.org<BR>http://lists.gnu.org/mailman/listinfo/grub-devel<BR></BLOCKQUOTE></DIV><p>
+		<hr size=1> <a href="http://us.rd.yahoo.com/evt=34442/*http://www.yahoo.com/r/hs">Start your day with Yahoo! - make it your home page </a>
+--0-1379970575-1124405164=:25519--
 
 
