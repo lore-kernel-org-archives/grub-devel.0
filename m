@@ -1,41 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E5f7Y-0000dg-68
-	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2005 03:47:28 -0400
+	id 1E5hfv-0002AH-6A
+	for mharc-grub-devel@gnu.org; Thu, 18 Aug 2005 06:31:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E5f7Q-0000cb-QN
-	for grub-devel@gnu.org; Thu, 18 Aug 2005 03:47:21 -0400
+	id 1E5hfq-00028h-HH
+	for grub-devel@gnu.org; Thu, 18 Aug 2005 06:31:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E5f7L-0000be-61
-	for grub-devel@gnu.org; Thu, 18 Aug 2005 03:47:17 -0400
+	id 1E5hfo-00028G-RL
+	for grub-devel@gnu.org; Thu, 18 Aug 2005 06:31:01 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E5f7G-0000XK-Kt
-	for grub-devel@gnu.org; Thu, 18 Aug 2005 03:47:11 -0400
-Received: from [64.233.184.204] (helo=wproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E5fJY-0002O8-IL
-	for grub-devel@gnu.org; Thu, 18 Aug 2005 03:59:52 -0400
-Received: by wproxy.gmail.com with SMTP id i23so383741wra
-	for <grub-devel@gnu.org>; Thu, 18 Aug 2005 00:43:26 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:disposition-notification-to:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=amNmMcO/7TJPtGbWPSJjzfgNieTbbmFu2OwY1Wn+SWzOMYM1gzwaQGKXMRSce9iMhzlZH9qtC8mQNbvVRTLvD+dXPJ/FsCCRXiEIGIyORRYOkWqQtIcRlbZzq1veGSnzGXrCZ9LeTxBAGY7V3nykw8S3pb47Zadz9YWoZcKxEBc=
-Received: by 10.54.32.18 with SMTP id f18mr988430wrf;
-	Thu, 18 Aug 2005 00:43:26 -0700 (PDT)
-Received: from ?192.168.1.100? ([83.77.11.22])
-	by mx.gmail.com with ESMTP id 65sm3199220wra.2005.08.18.00.43.24;
-	Thu, 18 Aug 2005 00:43:26 -0700 (PDT)
-Message-ID: <43043C19.5050308@gmail.com>
-Date: Thu, 18 Aug 2005 09:43:21 +0200
-From: Vladimir Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla Thunderbird 1.0.2-1.3.2 (X11/20050324)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <jbm.20050817194333.9e00a699@binefar4-3df24f>
-	<87hddo2tp3.fsf@student.han.nl>
-In-Reply-To: <87hddo2tp3.fsf@student.han.nl>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Subject: Re: Grub 2 Grub Super Disk WishList
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E5heu-0001rB-Le
+	for grub-devel@gnu.org; Thu, 18 Aug 2005 06:30:05 -0400
+Received: from [195.47.215.17] (helo=whiskey.openminds.be)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1E5hbf-0003YM-5B
+	for grub-devel@gnu.org; Thu, 18 Aug 2005 06:26:43 -0400
+Received: (qmail 23828 invoked by uid 1000); 18 Aug 2005 10:10:15 -0000
+Date: Thu, 18 Aug 2005 12:10:15 +0200
+From: Frank Louwers <frank@openminds.be>
+To: grub-devel@gnu.org
+Message-ID: <20050818101015.GF8607@openminds.be>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.3.28i
+Organisation: Openminds - http://www.openminds.be/
+Subject: Devices > 2TB & GPT partitiontables
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,72 +36,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Aug 2005 07:47:23 -0000
+X-List-Received-Date: Thu, 18 Aug 2005 10:31:03 -0000
 
-Marco Gerards wrote:
+Hi,                                                                                                                                           
+                                                                                                                                              
+We are currently rethinking our company's storage and backup servers. I know
+that there is a limit of 2TB in the mbr, and that "gpt" is the way to get
+beyond that limitation.                                         
+                                                                       
+Does grub(2) understand gpt partition tables or is there another way to boot
+from a device that's larger than 2TB?                             
 
->>PROPOSAL 1) - Device autodetection
->>============
->>Grub 2 should be able to autodetect where the
->>main/first menu.lst is. 
->>Grub 2 should be able to store automagically this device
->>into a constant called
->>GRUB_DEVICE
->>    
->>
->
->Is this the same as the prefix variable GRUB 2 uses?
->  
->
-I'm not sure that it's the same idea I had for the some time but
-I thought that GRUB goes to grub rescue if partition map changed.
-So my idea was to write partition module that will autodetect the
-GRUB partition (another question is what parameter to use for
-autodection. But it must be secure: GRUB will not detect other partition
-containing modules at the other case the attacker could boot his own
-modules) and register it like (boot) then GRUB can load the real
-partition map module
+Kind Regards,
+Frank Louwers
 
->
->I think you can implement this yourself like this:
->
->THISFILE=/grub/es/menu.lst
->
->title foo
->set LAST=$THISFILE
->configfile blah
->
->title bar
->set LAST=$THISFILE
->configfile blah
->
->Right?
->
->
->  
->
-T he disadvantage is that it doesn't work with "deep"
-menus (if new menu loads another one)
-
->>PROPOSAL 5) 2-line menu options
->>================================
->>Grub should be ready to show title string that exceed screen width in 
->>characters if we set it to this behaviour.
->>
->>This behaviour should be set with a variable like LINE2YES.
->>    
->>
->
->Why would this be useful?  It might be hard to implement and make the
->code obscure.
->
->  
->
-And why would someone use such a long title?
-
-
-                                                                        
-                     Vladimir
-
+-- 
+Openminds bvba                www.openminds.be
+Tweebruggenstraat 16  -  9000 Gent  -  Belgium
 
 
