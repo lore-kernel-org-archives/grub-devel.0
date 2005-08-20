@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E6UZo-0007WP-3i
-	for mharc-grub-devel@gnu.org; Sat, 20 Aug 2005 10:44:04 -0400
+	id 1E6V12-0007QD-65
+	for mharc-grub-devel@gnu.org; Sat, 20 Aug 2005 11:12:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E6UZi-0007Uo-NN
-	for grub-devel@gnu.org; Sat, 20 Aug 2005 10:43:58 -0400
+	id 1E6V0p-0007LL-Lj
+	for grub-devel@gnu.org; Sat, 20 Aug 2005 11:12:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E6UZg-0007Tz-Pw
-	for grub-devel@gnu.org; Sat, 20 Aug 2005 10:43:58 -0400
+	id 1E6V0k-0007JP-DP
+	for grub-devel@gnu.org; Sat, 20 Aug 2005 11:11:55 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E6UYO-0006gr-AE
-	for grub-devel@gnu.org; Sat, 20 Aug 2005 10:42:36 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E6U34-00020Z-Gt
-	for grub-devel@gnu.org; Sat, 20 Aug 2005 10:10:14 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id AB28F8E00
-	for <grub-devel@gnu.org>; Sat, 20 Aug 2005 16:10:03 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 07908-03 for <grub-devel@gnu.org>;
-	Sat, 20 Aug 2005 16:10:01 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 26B5C8DEE
-	for <grub-devel@gnu.org>; Sat, 20 Aug 2005 16:10:01 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id CC369C047
-	for <grub-devel@gnu.org>; Sat, 20 Aug 2005 16:10:00 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <430716B7.1000806@yahoo.fr>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 20 Aug 2005 16:10:00 +0200
-In-Reply-To: <430716B7.1000806@yahoo.fr> (Vincent Pelletier's message of
-	"Sat, 20 Aug 2005 13:40:39 +0200")
-Message-ID: <877jegits7.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E6V0k-0007J3-6f
+	for grub-devel@gnu.org; Sat, 20 Aug 2005 11:11:54 -0400
+Received: from [217.12.11.32] (helo=smtp001.mail.ukl.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1E6Uww-00053x-IS
+	for grub-devel@gnu.org; Sat, 20 Aug 2005 11:07:58 -0400
+Received: (qmail 43813 invoked from network); 20 Aug 2005 15:07:47 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
+	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
+	b=eEEeLmo6E4VDwBIFvejXOPuQZtrwV6aeGuaGWxCALKEpyjRaONV8R46fu7m4tAgM0jq14C3Bpaj1/OLuM+5JeruJXC9kygyYu9+KffaU7ZZsgMZVVJJ8Wsm4tyvixD+Wcv3qV40jlNguF20cVV8TanSJgqh6pu3l/fJso2JXfO4=
+	; 
+Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.43.80 with
+	plain)
+	by smtp001.mail.ukl.yahoo.com with SMTP; 20 Aug 2005 15:07:47 -0000
+Message-ID: <43074747.4060608@yahoo.fr>
+Date: Sat, 20 Aug 2005 17:07:51 +0200
+From: Vincent Pelletier <subdino2004@yahoo.fr>
+User-Agent: Debian Thunderbird 1.0.6 (X11/20050802)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <430716B7.1000806@yahoo.fr> <877jegits7.fsf@student.han.nl>
+In-Reply-To: <877jegits7.fsf@student.han.nl>
+X-Enigmail-Version: 0.92.0.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Content-Transfer-Encoding: 7bit
 Subject: Re: sparc64 port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,33 +46,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Aug 2005 14:44:02 -0000
+X-List-Received-Date: Sat, 20 Aug 2005 15:12:05 -0000
 
-Vincent Pelletier <subdino2004@yahoo.fr> writes:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Hi Vincent,
+Marco Gerards wrote:
+> Please start sentences with an uppercase letter, same for the other
+> entries.
 
-This is really nice!  Thanks a lot.  You asked me on IRC if I can test
-if it still builds on the PPC.  I will test that (and let you know on
-IRC), after that you can commit the patch if you fix the things I
-mention in my email and Okuji mentioned in his.
+Oops.
 
+> Some files are not GPL'ed (cache.c, for example).  The copyright years
+> are not always correct, like that of ieee1275.h (you wrote it, so it
+> should be (C) 2005 only).
 
-> 	* disk/ieee1275/ofdisk.c (grub_ofdisk_open): use grub_ssize_t
-> 	instead of int.
+(bis repetita).
 
-Please start sentences with an uppercase letter, same for the other
-entries.
+> Can't openfw.c be shared?  I think it can be...
 
+I think too. The worse it that both powerpc and sparc versions are
+conflicting : both have been modified since I originally extracted the
+powerpc version. Going to resolve the problems, and I'll patch a common
+version to be checked in before my port.
 
-Some files are not GPL'ed (cache.c, for example).  The copyright years
-are not always correct, like that of ieee1275.h (you wrote it, so it
-should be (C) 2005 only).
+Vincent Pelletier
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
 
-Can't openfw.c be shared?  I think it can be...
+iD8DBQFDB0dHFEQoKRQyjtURAnYFAJ0e23MrnkEiDua5dsDuzcrF4DNKkQCfeMu1
+vrwwuyXQ/rB1tOtJSNF2J+A=
+=AZqu
+-----END PGP SIGNATURE-----
 
-Thanks,
-Marco
+	
+
+	
+		
+___________________________________________________________________________ 
+Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
+Téléchargez cette version sur http://fr.messenger.yahoo.com
 
 
 
