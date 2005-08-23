@@ -1,46 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E7VM0-0000KO-Td
-	for mharc-grub-devel@gnu.org; Tue, 23 Aug 2005 05:46:01 -0400
+	id 1E7bkU-0003kt-Jw
+	for mharc-grub-devel@gnu.org; Tue, 23 Aug 2005 12:35:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E7VLz-0000Jh-Qb
-	for grub-devel@gnu.org; Tue, 23 Aug 2005 05:45:59 -0400
+	id 1E7bjo-0003dq-PY
+	for grub-devel@gnu.org; Tue, 23 Aug 2005 12:35:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E7VLu-0000Ix-Vl
-	for grub-devel@gnu.org; Tue, 23 Aug 2005 05:45:59 -0400
+	id 1E7bja-0003Vz-VA
+	for grub-devel@gnu.org; Tue, 23 Aug 2005 12:34:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E7VKS-00082C-Dl
-	for grub-devel@gnu.org; Tue, 23 Aug 2005 05:44:24 -0400
-Received: from [195.212.29.151] (helo=mtagate2.de.ibm.com)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1E7Uit-00036Y-3k
-	for grub-devel@gnu.org; Tue, 23 Aug 2005 05:05:35 -0400
-Received: from d12nrmr1607.megacenter.de.ibm.com
-	(d12nrmr1607.megacenter.de.ibm.com [9.149.167.49])
-	by mtagate2.de.ibm.com (8.12.10/8.12.10) with ESMTP id j7N94gd7114150
-	for <grub-devel@gnu.org>; Tue, 23 Aug 2005 09:04:42 GMT
-Received: from d12av04.megacenter.de.ibm.com (d12av04.megacenter.de.ibm.com
-	[9.149.165.229])
-	by d12nrmr1607.megacenter.de.ibm.com (8.12.10/NCO/VERS6.7) with ESMTP
-	id j7N94g6W175062
-	for <grub-devel@gnu.org>; Tue, 23 Aug 2005 11:04:42 +0200
-Received: from d12av04.megacenter.de.ibm.com (loopback [127.0.0.1])
-	by d12av04.megacenter.de.ibm.com (8.12.11/8.13.3) with ESMTP id
-	j7N94gP9019878
-	for <grub-devel@gnu.org>; Tue, 23 Aug 2005 11:04:42 +0200
-Received: from d12ml061.megacenter.de.ibm.com ([9.149.165.51])
-	by d12av04.megacenter.de.ibm.com (8.12.11/8.12.11) with ESMTP id
-	j7N94gXH019874
-	for <grub-devel@gnu.org>; Tue, 23 Aug 2005 11:04:42 +0200
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E7bja-0003UU-JN
+	for grub-devel@gnu.org; Tue, 23 Aug 2005 12:34:46 -0400
+Received: from [212.78.202.217] (helo=lmfilto03.st1.spray.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E7bct-0003Ic-60
+	for grub-devel@gnu.org; Tue, 23 Aug 2005 12:27:51 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by lmfilto03.st1.spray.net (Postfix) with ESMTP id 1B511253C60
+	for <grub-devel@gnu.org>; Tue, 23 Aug 2005 16:26:54 +0000 (GMT)
+Received: from cmcodec06.st1.spray.net ([212.78.203.82])
+	by localhost (lmfilto03.st1.spray.net [212.78.202.32]) (amavisd-new,
+	port 10024) with ESMTP id 28755-08 for <grub-devel@gnu.org>;
+	Tue, 23 Aug 2005 16:26:53 +0000 (GMT)
+Received: from cmcodec06.st1.spray.net (localhost [127.0.0.1])
+	by cmcodec06.st1.spray.net (Postfix) with SMTP id A8C9110D68B
+	for <grub-devel@gnu.org>; Tue, 23 Aug 2005 16:26:53 +0000 (GMT)
+Comment: DomainKeys? See http://antispam.yahoo.com/domainkeys
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=caramail.com;
+	h=From:Subject;
+	b=TdbxHrHx/hMXMMXZWe0t7X1Lb+gCcBff5zb00I0ZguNfT+yky8wN4Q91JbTSSTXK73zxTX9lXw73yI07Pn7mjdy5R34zYeknbGwzg6FsF161I+MHAu7iflhBMVrWg35+jkhZMI7BGOW0jV0oZwuh9MIY6DqG9b3BarRGbLi0kkI=;
+From: "John DOE" <ziteribo@caramail.com>
 To: grub-devel@gnu.org
-X-Mailer: Lotus Notes Release 6.5.1 January 21, 2004
-Message-ID: <OF600D54EE.4F0FE065-ONC1257066.0030A50F-C1257066.0031E09D@de.ibm.com>
-From: Ralf Baerwaldt <BAERWALD@de.ibm.com>
-Date: Tue, 23 Aug 2005 11:04:40 +0200
-X-MIMETrack: Serialize by Router on D12ML061/12/M/IBM(Release 6.53HF247 |
-	January 6, 2005) at 23/08/2005 11:04:42
-MIME-Version: 1.0
-Content-type: text/plain; charset=US-ASCII
-Subject: Booting from LVM / LVM2 ?
+Message-ID: <18191767366713@lycos-europe.com>
+X-Mailer: LycosMail
+X-Priority: 3
+X-Originating-IP: 193.249.100.26
+Mime-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_NextPart_Lycos_67131819176737_ID"
+Date: Tue, 23 Aug 2005 16:26:53 +0000 (GMT)
+X-Virus-Scanned: by amavisd-new at spray.net
+Subject: How to write a grub2 driver  ? Need help for ntfs & reiser4 ;-) !
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,27 +50,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Aug 2005 09:46:00 -0000
+X-List-Received-Date: Tue, 23 Aug 2005 16:35:09 -0000
 
-Hello !
+This message is in MIME format. Since your mail reader does not understand this format, some or all of this message may not be legible.
 
-Is it possible to use grub/grub2 to boot from a LVM Volume ?
+--=_NextPart_Lycos_67131819176737_ID
+Content-Type: text/html; charset="windows-1252"
+Content-Transfer-Encoding: quoted-printable
 
-# fdisk -l
-   Device Boot   Start   End   Blocks   Id   System
-/dev/sda1   *        1  9729  8225280   8e   Linux LVM
+<html><head><style type=3D"text/css">body{font:12px Arial;margin:3px;over=
+flow-y:auto;overflow-x:auto}p{margin:0px;}blockquote, ol, ul{margin-top:0=
+px;margin-bottom:0px;}</style></head>
 
-# cat /etc/fstab
-/dev/root_lvm/root_lv   /      reiserfs    defaults 0 0
-/dev/root_lvm/boot_lv   /boot  ext2        defaults 0 0
-/dev/root_lvm/swap_lv   swap   swap        defaults 0 0
-none                    /proc  proc        defaults 0 0
-none                    /sys   sysfs       defaults 0 0
-
-Please make a CC: to baerwald@de.ibm.com
-
-Best regards,
-Ralf
+<body><div style=3D"DISPLAY: block; FONT-SIZE: 12px; FONT-FAMILY: Arial">=
+<P>Hello all !</P>
+<P>&nbsp;</P>
+<P>I want to write a driver for grub2 for ntfs &amp; reiser4 support. Wha=
+t do I need to write this ? (source code ? , documentation ? )</P>
+<P>&nbsp;</P>
+<P>For ntfs, I have only found this :</P>
+<P><A href=3D"http://www.microsoft.com/technet/prodtechnol/windowsserver2=
+003/library/TechRef/81cc8a8a-bd32-4786-a849-03245d68d8e4.mspx">http://www=
+.microsoft.com/technet/prodtechnol/windowsserver2003/library/TechRef/81cc=
+8a8a-bd32-4786-a849-03245d68d8e4.mspx</A></P>
+<P>&nbsp;</P>
+<P>&amp; a beginning but still not finished ;-) ! :</P>
+<P>&nbsp;</P>
+<P><A href=3D"http://lists.gnu.org/archive/html/grub-devel/2004-08/msg000=
+23.html">http://lists.gnu.org/archive/html/grub-devel/2004-08/msg00023.ht=
+ml</A></P>
+<P>&nbsp;</P>
+<P>When I take a look at your other drivers I see magic_number &amp; othe=
+r things. Where did you find these magic numbers lol ?</P>
+<P>&nbsp;</P>
+<P>I am not a programmer and I have never written a driver,&nbsp;so could=
+ you provide me links or books to start ?</P>
+<P>&nbsp;</P>
+<P>Thank you in advance,</P>
+<P>&nbsp;</P>
+<P>Will</P></br><p style=3D"margin-top:11px;padding-top:3px;background-im=
+age: url(http://mail.lycos.co.uk/Images/Mail/_content/dot.gif);background=
+-repeat: repeat-x;background-position: 0px 0px;"><a href=3D"http://secure=
+.caramail.lycos.fr/services/content/advdetail.jsp?advid=3Dadvprotekon&adv=
+svc=3Dadvsecure&TARGETCODE=3DFR_footermail_link"><img src=3D"http://image=
+s.lycos-europe.com/m/comc/lycos/cont/security/sm_protekon_transpa.gif"></=
+img></a> CaraMail met en oeuvre un nouveau <a href=3D"http://secure.caram=
+ail.lycos.fr/services/content/advdetail.jsp?advid=3Dadvprotekon&advsvc=3D=
+advsecure&TARGETCODE=3DFR_footermail_link" target=3D"_blank"><font color=3D=
+"#CC0000"><b>Concept de S=E9curit=E9 Globale</b></font></a> =E0 partir de=
+ 1,49 euros par mois</div></body></html>
+--=_NextPart_Lycos_67131819176737_ID--
 
 
 
