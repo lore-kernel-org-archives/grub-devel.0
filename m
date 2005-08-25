@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E8DiQ-0000pO-La
-	for mharc-grub-devel@gnu.org; Thu, 25 Aug 2005 05:08:10 -0400
+	id 1E8FL2-0008Pj-R4
+	for mharc-grub-devel@gnu.org; Thu, 25 Aug 2005 06:52:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E8DiM-0000n0-42
-	for grub-devel@gnu.org; Thu, 25 Aug 2005 05:08:02 -0400
+	id 1E8FKu-0008Nm-WE
+	for grub-devel@gnu.org; Thu, 25 Aug 2005 06:51:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E8DiJ-0000lT-Rf
-	for grub-devel@gnu.org; Thu, 25 Aug 2005 05:08:00 -0400
+	id 1E8FBW-0007DZ-J7
+	for grub-devel@gnu.org; Thu, 25 Aug 2005 06:42:49 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E8DiI-0000e2-Vv
-	for grub-devel@gnu.org; Thu, 25 Aug 2005 05:07:59 -0400
-Received: from [217.12.11.32] (helo=smtp001.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1E8DcQ-0004Q6-Tq
-	for grub-devel@gnu.org; Thu, 25 Aug 2005 05:01:55 -0400
-Received: (qmail 49406 invoked from network); 25 Aug 2005 08:26:26 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:X-Enigmail-Version:Content-Type:Content-Transfer-Encoding;
-	b=PvgJt5oQajWlipokoMtX0O/yt2b/rX8xDO70IhIjzGowtzicLZDQSNZnKjuYefa3kYWbN/sYq5KUofV6QI7rxPfbyr/5V+bTeHx8OqXTwdwwMESvi4KupUzE0Nycouzr0m3C+yvyIHuGJtzRG6yYPhUOGCTnXNYzQSZaf0NjTOg=
-	; 
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@83.194.190.198 with
-	plain)
-	by smtp001.mail.ukl.yahoo.com with SMTP; 25 Aug 2005 08:26:21 -0000
-Message-ID: <430D8079.1020103@yahoo.fr>
-Date: Thu, 25 Aug 2005 10:25:29 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.6 (X11/20050802)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E8FBU-0007AA-0Z
+	for grub-devel@gnu.org; Thu, 25 Aug 2005 06:42:12 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E8Eyh-0002nU-1E
+	for grub-devel@gnu.org; Thu, 25 Aug 2005 06:28:59 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 637968644
+	for <grub-devel@gnu.org>; Thu, 25 Aug 2005 12:27:41 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 16544-10 for <grub-devel@gnu.org>;
+	Thu, 25 Aug 2005 12:27:36 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 92AE6861E
+	for <grub-devel@gnu.org>; Thu, 25 Aug 2005 12:27:36 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 5446AC045
+	for <grub-devel@gnu.org>; Thu, 25 Aug 2005 12:27:36 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.92.0.0
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: 7bit
-Subject: Mouse support
+References: <430D79BF.2010405@yahoo.fr>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Thu, 25 Aug 2005 12:27:35 +0200
+In-Reply-To: <430D79BF.2010405@yahoo.fr> (Vincent Pelletier's message of
+	"Thu, 25 Aug 2005 09:56:47 +0200")
+Message-ID: <87br3mxqeg.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: [BUG] Sparc64 rescue mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,45 +51,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Aug 2005 09:08:03 -0000
+X-List-Received-Date: Thu, 25 Aug 2005 10:52:00 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+Vincent Pelletier <subdino2004@yahoo.fr> writes:
 
-I added basic mouse support for ieee1275.
-It's really, really basic :
-- -Only works with serial mice
-- -Only works with Microsoft 2 buttons protocol (might work for 3 buttons
-without wheel)
-- -One has to set the serial speed from OpenFirmware command line
-- -I only use what the mouse give me : button pushed or not, x & y deltas
-(nothing like [double] click handling).
-- -For some reason, the mouse is very choppy, like 3 updates per second,
-and it sometimes has strange moves - but I guess the second is because
-it's an old, old retired mouse.
+> Here is the output I get with ls on my U10 :
+>
+> grub rescue> ls
+> (disk) (disk3) (disk2) Can't read disk label.
+> Can't open disk label package
+> (disk1) (disk0) (ide) (floppy) Can't read disk label.
+> Can't open disk label package
+> (disk) [...]
+>
+> I see 3 bugs :
+> -It loops forever
 
-And for now it doesn't return (I should add a key press detection or
-something...).
+That does not happen on the PPC.
 
-I'm writing a clean patch to add both Mandelbrot & mousetest commands -
-IEEE1275 only for now.
+> -The device list contains devices it shouldn't contain ("ide" at least)
 
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.1 (GNU/Linux)
+Why shouldn't it contain this?  It's a block device...  If you mean
+that it is listed under another alias as well, it happens on the PPC
+as well.
 
-iD8DBQFDDYB4FEQoKRQyjtURAqxKAJ9hwo0cIZ9VNgZQjg0uiS6hrAkziwCgiJ7H
-r5h6IFSQ1F11PhdAhbBfF3Q=
-=kJDp
------END PGP SIGNATURE-----
+> -It makes OpenBoot throw errors - but I'm not sure which device actualy
+> makes it cry, maybe is "net" behind those.
 
-	
+Could you figure that out somehow?
 
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
+--
+Marco
 
 
 
