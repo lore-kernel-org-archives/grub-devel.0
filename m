@@ -1,45 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E9lc7-0008GJ-5v
-	for mharc-grub-devel@gnu.org; Mon, 29 Aug 2005 11:31:59 -0400
+	id 1E9lSh-0004wN-E2
+	for mharc-grub-devel@gnu.org; Mon, 29 Aug 2005 11:22:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E9lc5-0008FF-6O
-	for grub-devel@gnu.org; Mon, 29 Aug 2005 11:31:57 -0400
+	id 1E9lSS-0004r9-Kw
+	for grub-devel@gnu.org; Mon, 29 Aug 2005 11:22:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E9lc2-0008Cg-22
-	for grub-devel@gnu.org; Mon, 29 Aug 2005 11:31:55 -0400
+	id 1E9lSK-0004mj-5K
+	for grub-devel@gnu.org; Mon, 29 Aug 2005 11:21:53 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E9lc1-0008C6-Ny
-	for grub-devel@gnu.org; Mon, 29 Aug 2005 11:31:53 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E9la7-0004IU-1o
-	for grub-devel@gnu.org; Mon, 29 Aug 2005 11:29:55 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id E227E833B
-	for <grub-devel@gnu.org>; Mon, 29 Aug 2005 17:27:37 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 21125-08 for <grub-devel@gnu.org>;
-	Mon, 29 Aug 2005 17:27:34 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 83F3188B7
-	for <grub-devel@gnu.org>; Mon, 29 Aug 2005 17:27:34 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 4F9B6C048
-	for <grub-devel@gnu.org>; Mon, 29 Aug 2005 17:27:34 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1E9lSJ-0004lW-Hq
+	for grub-devel@gnu.org; Mon, 29 Aug 2005 11:21:51 -0400
+Received: from [66.187.233.31] (helo=mx1.redhat.com)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1E9lLf-00032p-4t
+	for grub-devel@gnu.org; Mon, 29 Aug 2005 11:14:59 -0400
+Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
+	[172.16.52.254])
+	by mx1.redhat.com (8.12.11/8.12.11) with ESMTP id j7TFCbhr010947
+	for <grub-devel@gnu.org>; Mon, 29 Aug 2005 11:12:37 -0400
+Received: from devserv.devel.redhat.com (devserv.devel.redhat.com
+	[172.16.58.1])
+	by int-mx1.corp.redhat.com (8.11.6/8.11.6) with ESMTP id j7TFCWV20692
+	for <grub-devel@gnu.org>; Mon, 29 Aug 2005 11:12:32 -0400
+Received: from localhost.localdomain (vroomfondel.boston.redhat.com
+	[172.16.80.154])
+	by devserv.devel.redhat.com (8.12.11/8.12.11) with ESMTP id
+	j7TFCWCj025389
+	for <grub-devel@gnu.org>; Mon, 29 Aug 2005 11:12:32 -0400
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by localhost.localdomain (8.13.4/8.13.1) with ESMTP id j7TFCYTX002507
+	for <grub-devel@gnu.org>; Mon, 29 Aug 2005 11:12:34 -0400
+From: pjones <pjones@redhat.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87r7cg73hs.fsf@student.han.nl>
-	<200508281437.19326.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Mon, 29 Aug 2005 17:27:34 +0200
-In-Reply-To: <200508281437.19326.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 28 Aug 2005 14:37:19 +0200")
-Message-ID: <87hdd8pxuh.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: Completion for arguments
+In-Reply-To: <428B6649.6030303@bxwa.com>
+References: <428540C3.8090408@bxwa.com>
+	<2d091050a84f4224f910d46898aa2442@penguinppc.org>
+	<428B6649.6030303@bxwa.com>
+Content-Type: text/plain
+Organization: Red Hat, Inc.
+Date: Mon, 29 Aug 2005 11:12:33 -0400
+Message-Id: <1125328354.1586.2.camel@localhost.localdomain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.3.8 (2.3.8-2) 
+Content-Transfer-Encoding: 7bit
+Subject: Re: Debugging
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,29 +56,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Aug 2005 15:31:57 -0000
+X-List-Received-Date: Mon, 29 Aug 2005 15:22:03 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Wed, 2005-05-18 at 08:59 -0700, Scott Becker wrote:
+> I'm not familiar with strace (I'm just an imaging app programmer [on doze]).
+> 
+> The patch I'm referring to is on this page:
+> http://i2o.shadowconnect.com/download.php
+> 
+> I believe that since RH now defaults to using I2O_block for raid 
+> controllers instead of dpt_i2o from adaptec, then their shipping version 
+> of grub would have this patch applied.
 
-> On Saturday 27 August 2005 00:11, Marco Gerards wrote:
->> +  /* Add the short arguments.  */
->> +  for (option = cmd->options; option->doc; option++)
->> +    {
->> +      if (!option->shortarg)
->> +	continue;
->
-> This should be:
->
->   if (! grub_isgraph (option->shortarg))
->     continue;
->
-> because we sometimes want to specify non-graph short arguments for 
-> convenience.
+We've got a similar patch, it's not actually this particular one.
 
-You are right, I will fix this next time when I commit a patch.
-
-Thanks,
-Marco
+-- 
+  Peter
 
 
 
