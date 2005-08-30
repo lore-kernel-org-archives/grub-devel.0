@@ -1,33 +1,28 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1E9wI6-0006zG-TX
-	for mharc-grub-devel@gnu.org; Mon, 29 Aug 2005 22:56:03 -0400
+	id 1EABGN-000222-Qv
+	for mharc-grub-devel@gnu.org; Tue, 30 Aug 2005 14:55:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1E9wI4-0006yj-GO
-	for grub-devel@gnu.org; Mon, 29 Aug 2005 22:56:00 -0400
+	id 1EABGJ-00020K-UE
+	for grub-devel@gnu.org; Tue, 30 Aug 2005 14:55:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1E9wI1-0006yF-Me
-	for grub-devel@gnu.org; Mon, 29 Aug 2005 22:56:00 -0400
+	id 1EABD8-0001F3-JX
+	for grub-devel@gnu.org; Tue, 30 Aug 2005 14:51:55 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1E9wHQ-0006hQ-Qu
-	for grub-devel@gnu.org; Mon, 29 Aug 2005 22:55:20 -0400
-Received: from [209.86.89.68] (helo=smtpauth08.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1E9vxr-0005y0-Ao
-	for grub-devel@gnu.org; Mon, 29 Aug 2005 22:35:07 -0400
-Received: from [63.246.184.80] (helo=[192.168.0.101])
-	by smtpauth08.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1E9vvX-000191-NC
-	for grub-devel@gnu.org; Mon, 29 Aug 2005 22:32:43 -0400
-Mime-Version: 1.0 (Apple Message framework v622)
-Content-Transfer-Encoding: 7bit
-Message-Id: <0be140c7461e4d4ba744e16bcc42476b@penguinppc.org>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-To: The development of GRUB 2 <grub-devel@gnu.org>
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Mon, 29 Aug 2005 21:32:48 -0500
-X-Mailer: Apple Mail (2.622)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79333bac6190f66052ecfdc19025d1b392350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.80
-Subject: configs that make my Mac crash
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EABD6-00014D-FK
+	for grub-devel@gnu.org; Tue, 30 Aug 2005 14:51:52 -0400
+Received: from [194.224.100.132] (helo=smtp1.movistar.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EAAsw-0000aV-UX
+	for grub-devel@gnu.org; Tue, 30 Aug 2005 14:31:03 -0400
+Received: from binefar-052219f ([82.213.233.160]) by
+	smtp1.movistar.com (Netscape Messaging Server 4.15 smtp1 Mar 14
+	2002 21:29:48) with ESMTP id IM1SNH02.44F for
+	<grub-devel@gnu.org>; Tue, 30 Aug 2005 20:28:29 +0200 
+Date: Tue, 30 Aug 2005 20:28:29 +0200
+From: "adrian15" <adrian15@raulete.net>
+To: grub-devel@gnu.org
+Message-ID: <jbm.20050830202829.685ad4b8@binefar-052219f>
+X-Mailer: JBMail 3.2
+Subject: gsd grub2 option proposal
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,38 +35,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Aug 2005 02:56:00 -0000
+X-List-Received-Date: Tue, 30 Aug 2005 18:55:14 -0000
 
-Steps to reproduce:
+Well, 
 
-1. cat > small.cfg << EOF
-linux (hd,2)/vmlinuz-2.6.12-1.1447_FC4 root=/dev/VolGroup00/LogVol00
-initrd (hd,2)/initrd-2.6.12-1.1447_FC4.img
-EOF
+	Here I am subscribed to devel grub mailing list.
 
-2. cat > title.cfg << EOF
-title linux
-         linux (hd,2)/vmlinuz-2.6.12-1.1447_FC4 
-root=/dev/VolGroup00/LogVol00
-         initrd (hd,2)/initrd-2.6.12-1.1447_FC4.img
-EOF
+I supposed that my former email
+(grub2 grub super disk proposals, remember?)
+ you have decided that is good idea to implement commands called:
 
-3. start GRUB in rescue mode (i.e. no accessible grub.cfg)
-4. run 'configfile <dev>/small.cfg' and then 'boot'
-	Crash OF.
-5. run 'configfile <dev>/title.cfg'.
-	Worse crash, overwriting my screen with OF garbage. Marco, if you can 
-reproduce on Pegasos perhaps you will be able to capture the full log 
-(try with 'set debug=all').
+grub_title
+echo
 
-I've been messing with these for a couple hours and getting nowhere.
+and some other ideas.
 
-I've just recorded a video clip with a digital camera, and it appears 
-the the crash is occuring after the config file has been completely 
-loaded. I see "GNU GRUB version 1.90" redrawn on the screen, then the 
-crash.
+I wanted to talk about user interaction.
+User Interaction is very important on Grub Super Disk.
 
--Hollis
+I need the user to choose some options some variables.
+
+Just below a option line there has to be a
+command which is neither title
+neither option.
+
+Once every option is read (till next title or till end of file)
+the options are presented (in a menu):
+
+2nd hard disk
+3rd hard disk
+4th hard disk
+
+and once one of them is selected the lines which are
+below the selected option and the next one are
+executed.
+
+In my example when we choose 2nd hard disk
+the line:
+
+swapped_hd_value=(hd1)
+is executed.
+
+
+So I am going to write you a hipotetical grub2 menu.lst
+grub2.cfg you call it now?
+with the option idea and you tell me
+if you have already developed something similar
+or if you're planning to do it.
+
+
+# Default values of swapped disks and devices to boot
+
+swapped_hd=2nd hard disk
+swapped_hd_value=(hd1)
+boot_dev=(fd0)
+
+# grub_title is the variable for showing the grub title (in place of free 
+mem and grub version)
+grub_title=Swap 1st hard disk with $swapped_hd and boot $boot_dev
+
+title Select Swapped hard disk
+option 2nd hard disk
+swapped_hd=2nd hard disk
+swapped_hd_value=(hd1)
+option 3rd hard disk
+swapped_hd=3rd hard disk
+swapped_hd_value=(hd2)
+option 4th hard disk
+swapped_hd_value=(hd3)
+swapped_hd=4th hard disk
+
+title Select device to boot
+option 1st partition 2nd hard disk
+boot_dev=(hd1,0)
+option floppy
+boot_dev=(fd0)
+option cdrom
+boot_dev=(cd)
+
+title Go!
+map (hd0) $swap_hd_value
+map $swap_hd_value (hd0)
+rootnoverify $boot_dev
+boot
+
+
+
+
+That's all folks!
+
+adrian15
 
 
 
