@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EAFua-0003sb-Oh
-	for mharc-grub-devel@gnu.org; Tue, 30 Aug 2005 19:53:05 -0400
+	id 1EAHIM-0001dr-ER
+	for mharc-grub-devel@gnu.org; Tue, 30 Aug 2005 21:21:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EAFuV-0003qS-Pm
-	for grub-devel@gnu.org; Tue, 30 Aug 2005 19:53:00 -0400
+	id 1EAHII-0001bQ-Q8
+	for grub-devel@gnu.org; Tue, 30 Aug 2005 21:21:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EAFuS-0003oi-95
-	for grub-devel@gnu.org; Tue, 30 Aug 2005 19:52:57 -0400
+	id 1EAHID-0001Yz-S5
+	for grub-devel@gnu.org; Tue, 30 Aug 2005 21:21:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EAFuR-0003Zt-SX
-	for grub-devel@gnu.org; Tue, 30 Aug 2005 19:52:56 -0400
-Received: from [209.86.89.69] (helo=smtpauth09.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EAFfr-0000p5-Jd
-	for grub-devel@gnu.org; Tue, 30 Aug 2005 19:37:51 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EAHID-0001Yo-PV
+	for grub-devel@gnu.org; Tue, 30 Aug 2005 21:21:33 -0400
+Received: from [209.86.89.66] (helo=smtpauth06.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EAHGU-00065c-Tx
+	for grub-devel@gnu.org; Tue, 30 Aug 2005 21:19:47 -0400
 Received: from [63.246.184.80] (helo=[192.168.0.101])
-	by smtpauth09.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1EAFdM-0003l9-BT
-	for grub-devel@gnu.org; Tue, 30 Aug 2005 19:35:16 -0400
+	by smtpauth06.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1EAHDy-0001sD-Sj
+	for grub-devel@gnu.org; Tue, 30 Aug 2005 21:17:11 -0400
 Mime-Version: 1.0 (Apple Message framework v622)
-In-Reply-To: <C0AF5979-96CD-4B46-B88E-5B78EB9D9839@charter.net>
-References: <C0AF5979-96CD-4B46-B88E-5B78EB9D9839@charter.net>
+In-Reply-To: <jbm.20050830202829.685ad4b8@binefar-052219f>
+References: <jbm.20050830202829.685ad4b8@binefar-052219f>
 Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <7a75840e7c61058ac62e6ac08de1bddf@penguinppc.org>
+Message-Id: <cede6d2914dbd61677e966ad2f8e3120@penguinppc.org>
 Content-Transfer-Encoding: 7bit
 From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Tue, 30 Aug 2005 18:35:03 -0500
+Date: Tue, 30 Aug 2005 20:17:09 -0500
 To: The development of GRUB 2 <grub-devel@gnu.org>
 X-Mailer: Apple Mail (2.622)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec7916023552c286c234297823b9b28f02c7350badd9bab72f9c350badd9bab72f9c
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec790ee8be5f1faaced92b4d2c7cdc3ed892350badd9bab72f9c350badd9bab72f9c
 X-Originating-IP: 63.246.184.80
-Subject: Re: Creating serial output without losing keyboard control
+Subject: Re: gsd grub2 option proposal
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,49 +42,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Aug 2005 23:53:01 -0000
+X-List-Received-Date: Wed, 31 Aug 2005 01:21:40 -0000
 
-On Aug 25, 2005, at 3:17 PM, Cheryl Homiak wrote:
-
-> When I used lilo, I could use the serial command in the configuration 
-> to allow me to at least see when the boot occurred and to add ctrl-G 
-> to a message file so I also got an auditory beep. I can do this in 
-> grub with the pause command, but if I do that I can never allow the 
-> computer to boot unattended say, after a power failure, because it 
-> will wait for a keypress before continuing. It just occurs to me as I 
-> write this that maybe there is a way to use a timeout variable to 
-> avoid this problem, but I haven't checked that.
-
-What happens if you put a ^G into one of the "titles"? Does it beep 
-when the menu appears?
+On Aug 30, 2005, at 1:28 PM, adrian15 wrote:
 >
-> Is there any possibility of providing an option to separate the output 
-> from the input. I need to be able to receive the output via my braille 
-> or speech equipment through the serial port but maintain input control 
-> at the keyboard so I can respond to that output. Of course to some 
-> extent I can estimate when loading of grub takes place and to some 
-> extent I can just memorize my kernel choices and arrow down with no 
-> feedback, but there are times when these really aren't the best 
-> practices to have to follow.
+> I wanted to talk about user interaction.
+> User Interaction is very important on Grub Super Disk.
 
-After having a quick look at the code, splitting the input and output 
-doesn't seem difficult.
+First you need to define "Grub Super Disk," because I really don't know 
+what you're talking about...
 
-Actually, why shouldn't we just send output to all registered 
-terminals, and accept input from any of them? That doesn't look 
-difficult either.
+> # Default values of swapped disks and devices to boot
+>
+> swapped_hd=2nd hard disk
+> swapped_hd_value=(hd1)
+> boot_dev=(fd0)
+>
+> # grub_title is the variable for showing the grub title (in place of 
+> free
+> mem and grub version)
+> grub_title=Swap 1st hard disk with $swapped_hd and boot $boot_dev
+>
+> title Select Swapped hard disk
+> option 2nd hard disk
+> swapped_hd=2nd hard disk
+> swapped_hd_value=(hd1)
+> option 3rd hard disk
+> swapped_hd=3rd hard disk
+> swapped_hd_value=(hd2)
+> option 4th hard disk
+> swapped_hd_value=(hd3)
+> swapped_hd=4th hard disk
+>
+> title Select device to boot
+> option 1st partition 2nd hard disk
+> boot_dev=(hd1,0)
+> option floppy
+> boot_dev=(fd0)
+> option cdrom
+> boot_dev=(cd)
+>
+> title Go!
+> map (hd0) $swap_hd_value
+> map $swap_hd_value (hd0)
+> rootnoverify $boot_dev
+> boot
 
-> Since it's my understanding that grub legacy is not being actively 
-> developed, it made more sense to me to request this feature in grub2.
+This might even work now, although obviously you would need to select 
+two entries: some hard disk, and then "Go!". Doesn't seem very 
+convenient to me.
 
-Yes, thanks for asking here.
-
-Let me ask you though: is splitting input and output the ideal 
-solution, or just something you can live with? If you could have any 
-solution you can imagine, what would be the best? For example, a 
-different tone playing as you select each title in the menu? I suppose 
-built-in speech synthesis would be the best... and I guess that's not 
-really possible without actual sound drivers?
+If you're just trying to avoid typing that stuff under "Go!", I guess a 
+script function would be useful here.
 
 -Hollis
 
