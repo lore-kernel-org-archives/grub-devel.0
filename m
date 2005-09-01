@@ -1,41 +1,28 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EAZYr-0002nb-Nb
-	for mharc-grub-devel@gnu.org; Wed, 31 Aug 2005 16:51:58 -0400
+	id 1EAtYF-0000Us-5r
+	for mharc-grub-devel@gnu.org; Thu, 01 Sep 2005 14:12:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EAZYe-0002hq-80
-	for grub-devel@gnu.org; Wed, 31 Aug 2005 16:51:44 -0400
+	id 1EAtV6-0008Lj-9k
+	for grub-devel@gnu.org; Thu, 01 Sep 2005 14:09:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EAZYT-0002cN-6A
-	for grub-devel@gnu.org; Wed, 31 Aug 2005 16:51:35 -0400
+	id 1EAtUq-0008ES-MD
+	for grub-devel@gnu.org; Thu, 01 Sep 2005 14:09:12 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EAZYR-0002YL-OD
-	for grub-devel@gnu.org; Wed, 31 Aug 2005 16:51:31 -0400
-Received: from [209.225.28.202] (helo=mxsf02.cluster1.charter.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EAZU7-0007dV-9p
-	for grub-devel@gnu.org; Wed, 31 Aug 2005 16:47:03 -0400
-Received: from mxip08a.cluster1.charter.net (mxip08a.cluster1.charter.net
-	[209.225.28.138])
-	by mxsf02.cluster1.charter.net (8.12.11/8.12.11) with ESMTP id
-	j7VKiCr2028086
-	for <grub-devel@gnu.org>; Wed, 31 Aug 2005 16:44:13 -0400
-Received: from 24-180-186-195.dhcp.mdsn.wi.charter.com (HELO [192.168.2.103])
-	([24.180.186.195])
-	by mxip08a.cluster1.charter.net with ESMTP; 31 Aug 2005 16:44:09 -0400
-X-IronPort-AV: i="3.96,158,1122868800"; 
-	d="scan'208"; a="1332289390:sNHT480186484"
-Mime-Version: 1.0 (Apple Message framework v734)
-In-Reply-To: <8764tludd4.fsf@student.han.nl>
-References: <C0AF5979-96CD-4B46-B88E-5B78EB9D9839@charter.net>
-	<7a75840e7c61058ac62e6ac08de1bddf@penguinppc.org>
-	<8764tludd4.fsf@student.han.nl>
-Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
-Message-Id: <2C4493D5-6D35-48E1-B816-D1F531495706@charter.net>
-Content-Transfer-Encoding: 7bit
-From: Cheryl Homiak <chomiak@charter.net>
-Date: Wed, 31 Aug 2005 15:44:07 -0500
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.734)
-Subject: Re: Creating serial output without losing keyboard control
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EAtUo-00087F-PE
+	for grub-devel@gnu.org; Thu, 01 Sep 2005 14:09:06 -0400
+Received: from [194.224.100.132] (helo=smtp1.movistar.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EAtKx-0001tJ-P1
+	for grub-devel@gnu.org; Thu, 01 Sep 2005 13:58:56 -0400
+Received: from binefar-052219f ([82.213.233.160]) by
+	smtp1.movistar.com (Netscape Messaging Server 4.15 smtp1 Mar 14
+	2002 21:29:48) with ESMTP id IM5GFR02.5FT for
+	<grub-devel@gnu.org>; Thu, 1 Sep 2005 19:55:03 +0200 
+Date: Thu, 01 Sep 2005 19:55:03 +0200
+From: "adrian15" <adrian15@raulete.net>
+To: grub-devel@gnu.org
+Message-ID: <jbm.20050901195503.8e8f4d65@binefar-052219f>
+X-Mailer: JBMail 3.2
+Subject: Re: gsd grub2 option proposal
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,21 +35,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 31 Aug 2005 20:51:50 -0000
+X-List-Received-Date: Thu, 01 Sep 2005 18:12:38 -0000
 
-Actually, the device connected to the serial port in this case does  
-provide either the speech synthesis or the braille, though at least  
-in Grub Legacy you had to be sure you were in ext rather than  
-graphical mode. So at least for my purposes, being able to do  
-keyboard input, including arrowing in the menu as well as keypresses,  
-while still maintaining output to the serial port so I can hear the  
-result of what I'm doing, would be great.
+>First you need to define "Grub Super Disk," because I really don't know 
+> what you're talking about...
 
--- 
-Cheryl
-"Where your treasure is,
-there will your heart be also".
 
+Floppy image of Grub Super Disk:
+http://adrian15.raulete.net/ficheros/gsd_0.87_beta.img
+Cdrom image of Grub Super Disk:
+http://adrian15.raulete.net/ficheros/sdg_087.iso
+Grub Super Disk definition (more or less):
+http://lists.gnu.org/archive/html/bug-grub/2005-06/msg00026.html
+Screenshots of Grub Super Disk:
+http://adrian15.raulete.net/imagenes/sdg/
+
+
+.. code of menu.lst prototype...
+
+
+>This might even work now, although obviously you would need to select two 
+>entries: some hard disk, and then "Go!". Doesn't seem very convenient to 
+me.
+
+But option as a grub command is not implemented in grub2, no?
+
+>If you're just trying to avoid typing that stuff under "Go!", I guess a 
+>script function would be useful here.
+
+So in grub2 I will be able to make functions, great.
+
+-Hollis
+
+My question was the following you're in a menu with 3 or 4 options... and I 
+want to prompt the user to choose between 4 options more... without having 
+to load another configfile (menu.lst), without having to quit the current 
+configfile.
+
+Would it be possible with grub2 easily?
+
+
+adrian15
 
 
 
