@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EBbnY-0002gi-Gs
-	for mharc-grub-devel@gnu.org; Sat, 03 Sep 2005 13:27:24 -0400
+	id 1EBhK6-0002om-NU
+	for mharc-grub-devel@gnu.org; Sat, 03 Sep 2005 19:21:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EBbnX-0002fk-3k
-	for grub-devel@gnu.org; Sat, 03 Sep 2005 13:27:23 -0400
+	id 1EBhJq-0002ke-Dx
+	for grub-devel@gnu.org; Sat, 03 Sep 2005 19:21:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EBbm7-0002LR-Ip
-	for grub-devel@gnu.org; Sat, 03 Sep 2005 13:25:59 -0400
+	id 1EBhJj-0002hi-72
+	for grub-devel@gnu.org; Sat, 03 Sep 2005 19:21:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EBbm5-00029h-QB
-	for grub-devel@gnu.org; Sat, 03 Sep 2005 13:25:54 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EBbZm-00055F-7a
-	for grub-devel@gnu.org; Sat, 03 Sep 2005 13:13:10 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id C6F93FF94DA3
-	for <grub-devel@gnu.org>; Sat,  3 Sep 2005 19:09:42 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	3 Sep 05 17:09:42 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EBhJh-0002f4-Oa
+	for grub-devel@gnu.org; Sat, 03 Sep 2005 19:20:57 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EBhEy-0005jX-Nf
+	for grub-devel@gnu.org; Sat, 03 Sep 2005 19:16:04 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id D2CDA8FC1
+	for <grub-devel@gnu.org>; Sun,  4 Sep 2005 01:12:33 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 19683-10 for <grub-devel@gnu.org>;
+	Sun,  4 Sep 2005 01:12:29 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 18C288FBC
+	for <grub-devel@gnu.org>; Sun,  4 Sep 2005 01:12:29 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id D88B7C04C
+	for <grub-devel@gnu.org>; Sun,  4 Sep 2005 01:12:28 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 3 Sep 2005 19:08:30 +0200
-User-Agent: KMail/1.7.2
 References: <4219D62D.3000109@omniflux.com>
-	<200503022233.18661.okuji@enbug.org>
-	<42F94D30.7030204@omniflux.com>
-In-Reply-To: <42F94D30.7030204@omniflux.com>
+	<200503022233.18661.okuji@enbug.org> <42F94D30.7030204@omniflux.com>
+	<200509031908.30915.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 04 Sep 2005 01:12:38 +0200
+In-Reply-To: <200509031908.30915.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Sat, 3 Sep 2005 19:08:30 +0200")
+Message-ID: <87k6hx9255.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-2022-jp"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200509031908.30915.okuji@enbug.org>
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: x86 serial support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,31 +53,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Sep 2005 17:27:23 -0000
+X-List-Received-Date: Sat, 03 Sep 2005 23:21:10 -0000
 
-On Wednesday 10 August 2005 02:41, Omniflux wrote:
-> It's been a few months, but here are some updated patches.
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-I've checked in your patch with some modification right now. I changed these 
-below:
+> On Wednesday 10 August 2005 02:41, Omniflux wrote:
+>> It's been a few months, but here are some updated patches.
+>
+> I've checked in your patch with some modification right now. I changed these 
+> below:
 
-- I removed EXPORT_FUNC from terminfo.h. EXPORT_FUNC is required only if you 
-want to export symbols from the kernel.
+[...]
 
-- I moved the inline functions in serial.h to serial.c, because they are not 
-used outside.
+Great! :-)
 
-- I fixed bad indentation.
+> vt100. Do you intend to fix this?
 
-- I removed odd const qualifiers to integers.
+It would be nice if we could use terminfo for the open firmware
+console, which is an ANSI console basically.
 
-- I fixed a memory leak in the serial command.
+--
+Marco
 
-I might have changed some other minor things as well.
-
-For now, terminfo.c has code of interpreting terminfo, but supports only 
-vt100. Do you intend to fix this?
-
-Okuji
 
 
