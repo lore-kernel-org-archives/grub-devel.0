@@ -1,39 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EEXrb-00070B-AK
-	for mharc-grub-devel@gnu.org; Sun, 11 Sep 2005 15:51:43 -0400
+	id 1EEY04-00012t-Bj
+	for mharc-grub-devel@gnu.org; Sun, 11 Sep 2005 16:00:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EEXrQ-0006ux-97
-	for grub-devel@gnu.org; Sun, 11 Sep 2005 15:51:32 -0400
+	id 1EEXzx-0000yc-Nm
+	for grub-devel@gnu.org; Sun, 11 Sep 2005 16:00:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EEXrL-0006t7-GJ
-	for grub-devel@gnu.org; Sun, 11 Sep 2005 15:51:30 -0400
+	id 1EEXzj-0000rY-CK
+	for grub-devel@gnu.org; Sun, 11 Sep 2005 16:00:08 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EEXrL-0006ng-1Y
-	for grub-devel@gnu.org; Sun, 11 Sep 2005 15:51:27 -0400
-Received: from [212.43.237.68] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EEXna-0003Ct-19
-	for grub-devel@gnu.org; Sun, 11 Sep 2005 15:47:34 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id B4826FF94DA3
-	for <grub-devel@gnu.org>; Sun, 11 Sep 2005 21:47:00 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	11 Sep 05 19:47:00 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EEXzi-0000oo-C8
+	for grub-devel@gnu.org; Sun, 11 Sep 2005 16:00:06 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EEXwQ-0003gv-Bu
+	for grub-devel@gnu.org; Sun, 11 Sep 2005 15:56:42 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 51B8B8816
+	for <grub-devel@gnu.org>; Sun, 11 Sep 2005 21:56:12 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 08749-04 for <grub-devel@gnu.org>;
+	Sun, 11 Sep 2005 21:56:09 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id C15C08B6C
+	for <grub-devel@gnu.org>; Sun, 11 Sep 2005 21:56:08 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 8ECD7C04C
+	for <grub-devel@gnu.org>; Sun, 11 Sep 2005 21:56:08 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 11 Sep 2005 21:46:59 +0200
-User-Agent: KMail/1.7.2
-References: <4219D62D.3000109@omniflux.com>
-	<200509031908.30915.okuji@enbug.org>
-	<87k6hx9255.fsf@student.han.nl>
-In-Reply-To: <87k6hx9255.fsf@student.han.nl>
+References: <200509031454.31833.okuji@enbug.org>
+	<87oe7992b4.fsf@student.han.nl> <200509112148.51270.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 11 Sep 2005 21:56:09 +0200
+In-Reply-To: <200509112148.51270.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Sun, 11 Sep 2005 21:48:51 +0200")
+Message-ID: <87vf17gyzq.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200509112146.59821.okuji@enbug.org>
-Subject: Re: x86 serial support
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: graphics mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,14 +52,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Sep 2005 19:51:35 -0000
+X-List-Received-Date: Sun, 11 Sep 2005 20:00:25 -0000
 
-On Sunday 04 September 2005 01:12 am, Marco Gerards wrote:
-> It would be nice if we could use terminfo for the open firmware
-> console, which is an ANSI console basically.
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-Isn't it vt100-compatible? vt100 is also based on ANSI.
+> On Sunday 04 September 2005 01:09 am, Marco Gerards wrote:
+>> Does everything (especially scrolling) still work correctly after
+>> changing it?  If it does, I do agree.
+>
+> Why not?
 
-Okuji
+I vaguely remember there was a problem with scrolling.  I do not
+remember anymore what causes the problem.
+
+--
+Marco
+
 
 
