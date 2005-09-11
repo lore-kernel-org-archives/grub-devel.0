@@ -1,42 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EEJzY-00053N-Qa
-	for mharc-grub-devel@gnu.org; Sun, 11 Sep 2005 01:03:00 -0400
+	id 1EEXrT-0006xE-MY
+	for mharc-grub-devel@gnu.org; Sun, 11 Sep 2005 15:51:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EEJzI-0004tY-EC
-	for grub-devel@gnu.org; Sun, 11 Sep 2005 01:02:44 -0400
+	id 1EEXrN-0006tu-Pf
+	for grub-devel@gnu.org; Sun, 11 Sep 2005 15:51:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EEJzB-0004oN-7m
-	for grub-devel@gnu.org; Sun, 11 Sep 2005 01:02:40 -0400
+	id 1EEXrE-0006pT-Ji
+	for grub-devel@gnu.org; Sun, 11 Sep 2005 15:51:22 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EEJz7-0004au-T8
-	for grub-devel@gnu.org; Sun, 11 Sep 2005 01:02:33 -0400
-Received: from [64.246.60.36] (helo=orange.8dg.net)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EEJZd-0000cC-ON
-	for grub-devel@gnu.org; Sun, 11 Sep 2005 00:36:13 -0400
-Received: from p66-178.acedsl.com ([66.114.66.178] helo=[192.168.186.39])
-	by orange.8dg.net with esmtp (Exim 4.44) id 1EEJYm-0008GG-Kf
-	for grub-devel@gnu.org; Sun, 11 Sep 2005 00:35:20 -0400
-Message-ID: <4323B40E.20909@bartgrantham.com>
-Date: Sun, 11 Sep 2005 00:35:26 -0400
-From: Bart Grantham <bart-grubdevel@bartgrantham.com>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.7.8) Gecko/20050511
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EEXrD-0006ng-65
+	for grub-devel@gnu.org; Sun, 11 Sep 2005 15:51:19 -0400
+Received: from [212.43.237.68] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EEXpT-0003Gr-SM
+	for grub-devel@gnu.org; Sun, 11 Sep 2005 15:49:32 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 8B70EFF94DA3
+	for <grub-devel@gnu.org>; Sun, 11 Sep 2005 21:49:02 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	11 Sep 05 19:49:02 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 11 Sep 2005 21:48:51 +0200
+User-Agent: KMail/1.7.2
+References: <200509031454.31833.okuji@enbug.org>
+	<87oe7992b4.fsf@student.han.nl>
+In-Reply-To: <87oe7992b4.fsf@student.han.nl>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - orange.8dg.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [0 0] / [47 12]
-X-AntiAbuse: Sender Address Domain - bartgrantham.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-Subject: GRUB2 Sparc
+Content-Disposition: inline
+Message-Id: <200509112148.51270.okuji@enbug.org>
+Subject: Re: graphics mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,15 +45,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Sep 2005 05:02:45 -0000
+X-List-Received-Date: Sun, 11 Sep 2005 19:51:31 -0000
 
-I am interested in the development of the Sparc port of GRUB2 and was 
-wondering who I could contact about doing some testing, etc.  Would the 
-maintainer please contact me so I could find out current status, if 
-there are any ways that I could help out, etc.
+On Sunday 04 September 2005 01:09 am, Marco Gerards wrote:
+> Does everything (especially scrolling) still work correctly after
+> changing it?  If it does, I do agree.
 
-Thank you,
+Why not?
 
-Bart
+> > The palette optimization is dirty, but required when the color depth is
+> > very small.
+>
+> How does this work?
+
+It supports only XPM format, and XPM defines a palette in the beginning of a 
+file. So it just needs to tweak the VGA palette (up to 14 colors).
+
+Okuji
 
 
