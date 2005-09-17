@@ -1,41 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EFEOs-0001hi-Ky
-	for mharc-grub-devel@gnu.org; Tue, 13 Sep 2005 13:16:54 -0400
+	id 1EGaiK-00058B-Sh
+	for mharc-grub-devel@gnu.org; Sat, 17 Sep 2005 07:18:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EFEOm-0001fd-PI
-	for grub-devel@gnu.org; Tue, 13 Sep 2005 13:16:49 -0400
+	id 1EGaiG-00055S-4C
+	for grub-devel@gnu.org; Sat, 17 Sep 2005 07:18:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EFEOj-0001eJ-DJ
-	for grub-devel@gnu.org; Tue, 13 Sep 2005 13:16:48 -0400
+	id 1EGaiC-00052j-QU
+	for grub-devel@gnu.org; Sat, 17 Sep 2005 07:18:31 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EFEOj-0001e4-7z
-	for grub-devel@gnu.org; Tue, 13 Sep 2005 13:16:45 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EGaiC-0004pJ-4a
+	for grub-devel@gnu.org; Sat, 17 Sep 2005 07:18:28 -0400
 Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EFEOa-0006nw-T8
-	for grub-devel@gnu.org; Tue, 13 Sep 2005 13:16:37 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EGaa4-0007C2-Du
+	for grub-devel@gnu.org; Sat, 17 Sep 2005 07:10:05 -0400
 Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 69A448E00
-	for <grub-devel@gnu.org>; Tue, 13 Sep 2005 19:16:35 +0200 (CEST)
+	by mail-cn.han.nl (Postfix) with ESMTP id EEBC78900
+	for <grub-devel@gnu.org>; Sat, 17 Sep 2005 13:10:02 +0200 (CEST)
 Received: from mail-cn.han.nl ([145.74.66.11])
 	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 26605-08 for <grub-devel@gnu.org>;
-	Tue, 13 Sep 2005 19:16:29 +0200 (CEST)
+	port 10024)
+	with ESMTP id 26525-10; Sat, 17 Sep 2005 13:09:58 +0200 (CEST)
 Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 61A748E9D
-	for <grub-devel@gnu.org>; Tue, 13 Sep 2005 19:16:29 +0200 (CEST)
+	by mail-cn.han.nl (Postfix) with ESMTP
+	id DB1678966; Sat, 17 Sep 2005 13:09:57 +0200 (CEST)
 Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id CCAA1C045
-	for <grub-devel@gnu.org>; Tue, 13 Sep 2005 19:16:28 +0200 (CEST)
+	by mail1.han.nl (Postfix) with ESMTP
+	id 4E810C048; Sat, 17 Sep 2005 13:09:57 +0200 (CEST)
 Mail-Copies-To: metgerards@student.han.nl
-To: grub-devel@gnu.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <87acigople.fsf@student.han.nl>
 From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 13 Sep 2005 19:16:29 +0200
-Message-ID: <87acigople.fsf@student.han.nl>
+Date: Sat, 17 Sep 2005 13:10:00 +0200
+In-Reply-To: <87acigople.fsf@student.han.nl> (Marco Gerards's message of
+	"Tue, 13 Sep 2005 19:16:29 +0200")
+Message-ID: <874q8kar1z.fsf@student.han.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: XFS support
+Cc: 
+Subject: Re: XFS support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,30 +52,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Sep 2005 17:16:50 -0000
+X-List-Received-Date: Sat, 17 Sep 2005 11:18:32 -0000
+
+Marco Gerards <metgerards@student.han.nl> writes:
 
 Hi,
 
-Today I finally had some time to work on XFS support for GRUB 2.
-Because I don't have a XFS filesystem that is really used myself, I
-only tested it with a small test filesystem.  If there are any
-problems, I expect them to be in the aggregrate support and in support
-of the larger files.
+> Today I finally had some time to work on XFS support for GRUB 2.
+> Because I don't have a XFS filesystem that is really used myself, I
+> only tested it with a small test filesystem.  If there are any
+> problems, I expect them to be in the aggregrate support and in support
+> of the larger files.
 
-I still have to do more testing and cleaning up the code, but some
-testing done by people who actually used XFS would be very useful to
-me.  I just included xfs.c inline and not as a patch, making it a
-patch only adds noise for someone who wants to read it.  Just replace
-jfs.c or so with this file and recompile.
+One of these problems was reported by Okuji and I managed to reproduce
+it shortly after that.  XFS btrees are still not supported.  I wonder
+if they are only used in huge files or could we need them for smaller
+files as well?
 
-Soon I will do more testing and cleaning up before I commit all this.
-No need to proofread this code, I know there are some ugly things so
-you might do double work.
+The patch still needs some cleaning, but here is some testing version
+which should replace the previous xfs.c I sent in.
 
 Thanks,
 Marco
-
-
 
 /* xfs.c - XFS.  */
 /*
@@ -119,6 +121,9 @@ struct grub_xfs_sblock
   grub_uint8_t unused3[20];
   grub_uint8_t label[12];
   grub_uint8_t log2_bsize;
+  grub_uint8_t unused4[2];
+  grub_uint8_t log2_inop;
+  grub_uint8_t log2_agblk;
 } __attribute__ ((packed));
 
 struct grub_xfs_dir_header
@@ -192,8 +197,9 @@ struct grub_xfs_data
 #define FILETYPE_INO_DIRECTORY	0040000
 #define FILETYPE_INO_SYMLINK	0120000
 
-#define GRUB_XFS_INO_INOINAG(ino) (grub_be_to_cpu64 (ino) & 0xFFFFFFFFUL)
-#define GRUB_XFS_INO_AG(ino)	  (grub_be_to_cpu64 (ino) >> 32)
+#define GRUB_XFS_INO_AGBITS(data)		((data)->sblock.log2_agblk + (data)->sblock.log2_inop)
+#define GRUB_XFS_INO_INOINAG(data, ino)		(grub_be_to_cpu64 (ino) & ((1 << GRUB_XFS_INO_AGBITS (data)) - 1))
+#define GRUB_XFS_INO_AG(data,ino)		(grub_be_to_cpu64 (ino) >> GRUB_XFS_INO_AGBITS (data))
 
 #define GRUB_XFS_EXTENT_OFFSET(inode,ex) \
 	((grub_be_to_cpu32 ((inode)->data.extents[ex][0]) & ~(1 << 31)) << 23 \
@@ -212,9 +218,9 @@ struct grub_xfs_data
 static inline int grub_xfs_inode_block (struct grub_xfs_data *data,
 					grub_uint64_t ino)
 {
-  int inoag = GRUB_XFS_INO_INOINAG (ino);
-  int ag = GRUB_XFS_INO_AG (ino);
-  int block;
+  long long int inoag = GRUB_XFS_INO_INOINAG (data, ino);
+  long long ag = GRUB_XFS_INO_AG (data, ino);
+  long long block;
 
   block = (inoag >> 4) + ag * data->agsize;
   block <<= 3;
@@ -222,19 +228,19 @@ static inline int grub_xfs_inode_block (struct grub_xfs_data *data,
 }
 
 
-static inline int grub_xfs_inode_offset (grub_uint64_t ino)
+static inline int grub_xfs_inode_offset (struct grub_xfs_data *data, grub_uint64_t ino)
 {
-  int inoag = GRUB_XFS_INO_INOINAG (ino);
+  int inoag = GRUB_XFS_INO_INOINAG (data, ino);
   return (inoag & ((1 << 4) - 1)) << 8;
 }
 
 
 static grub_err_t
-grub_xfs_read_inode (struct grub_xfs_data *data, long ino,
+grub_xfs_read_inode (struct grub_xfs_data *data, grub_uint64_t ino,
 		     struct grub_xfs_inode *inode)
 {
   int block = grub_xfs_inode_block (data, ino);
-  int offset = grub_xfs_inode_offset (ino);
+  int offset = grub_xfs_inode_offset (data, ino);
 
   /* Read the inode.  */
   if (grub_disk_read (data->disk, block, offset,
@@ -265,12 +271,15 @@ grub_xfs_read_block (grub_fshelp_node_t node, int fileblock)
      the block we are looking for.  */
   for (ex = 0; ex < XFS_INODE_EXTENTS; ex++)
     {
-      int start = GRUB_XFS_EXTENT_BLOCK (&node->inode, ex);
+      grub_uint64_t start = GRUB_XFS_EXTENT_BLOCK (&node->inode, ex);
       int offset = GRUB_XFS_EXTENT_OFFSET (&node->inode, ex);
       int size = GRUB_XFS_EXTENT_SIZE (&node->inode, ex);
 
+      unsigned int ag = start >> node->data->sblock.log2_agblk;
+      unsigned int block = start & ((1 << node->data->sblock.log2_agblk) - 1);
+
       if (fileblock < offset + size)
-	return (fileblock - offset + start);
+	return (fileblock - offset + block) + ag * node->data->agsize;
     }
 
   grub_error (GRUB_ERR_FILE_READ_ERROR,
