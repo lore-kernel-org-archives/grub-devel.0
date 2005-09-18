@@ -1,45 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EH3Wn-0006SU-0o
-	for mharc-grub-devel@gnu.org; Sun, 18 Sep 2005 14:04:37 -0400
+	id 1EH6Ie-0006Pq-8F
+	for mharc-grub-devel@gnu.org; Sun, 18 Sep 2005 17:02:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EH3Wk-0006RI-8W
-	for grub-devel@gnu.org; Sun, 18 Sep 2005 14:04:34 -0400
+	id 1EH6Ic-0006Ox-Cn
+	for grub-devel@gnu.org; Sun, 18 Sep 2005 17:02:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EH3Wf-0006Od-0x
-	for grub-devel@gnu.org; Sun, 18 Sep 2005 14:04:30 -0400
+	id 1EH6IY-0006N7-Q8
+	for grub-devel@gnu.org; Sun, 18 Sep 2005 17:02:08 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EH3We-0006OE-Qk
-	for grub-devel@gnu.org; Sun, 18 Sep 2005 14:04:28 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EH3Vz-00024p-QI
-	for grub-devel@gnu.org; Sun, 18 Sep 2005 14:03:47 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 6ABE78C70
-	for <grub-devel@gnu.org>; Sun, 18 Sep 2005 20:03:46 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 15096-06 for <grub-devel@gnu.org>;
-	Sun, 18 Sep 2005 20:03:44 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id D9E048C19
-	for <grub-devel@gnu.org>; Sun, 18 Sep 2005 20:03:43 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 91E36C04A
-	for <grub-devel@gnu.org>; Sun, 18 Sep 2005 20:03:43 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87acigople.fsf@student.han.nl> <874q8kar1z.fsf@student.han.nl>
-	<200509181917.56371.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 18 Sep 2005 20:03:50 +0200
-In-Reply-To: <200509181917.56371.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 18 Sep 2005 19:17:55 +0200")
-Message-ID: <87r7bm9rsp.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EH6IX-0006N0-Bs
+	for grub-devel@gnu.org; Sun, 18 Sep 2005 17:02:06 -0400
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EH6Hc-0003fD-OE
+	for grub-devel@gnu.org; Sun, 18 Sep 2005 17:01:09 -0400
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id F242D7011A
+	for <grub-devel@gnu.org>; Mon, 19 Sep 2005 00:01:05 +0300 (EEST)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 25613-08 for <grub-devel@gnu.org>;
+	Mon, 19 Sep 2005 00:01:05 +0300 (EEST)
+Received: from [157.24.102.107] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 9B7937009B
+	for <grub-devel@gnu.org>; Mon, 19 Sep 2005 00:01:05 +0300 (EEST)
+Message-ID: <432DD623.8050907@nic.fi>
+Date: Mon, 19 Sep 2005 00:03:31 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.0+ (Windows/20050809)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: XFS support
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <42FF3097.7030904@nic.fi> <200508141648.00325.okuji@enbug.org>
+	<200508190248.38363.okuji@enbug.org>
+In-Reply-To: <200508190248.38363.okuji@enbug.org>
+X-Enigmail-Version: 0.92.0.0
+Content-Type: text/plain; charset=ISO-8859-1
+X-Virus-Scanned: by lut.fi
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: vesafb terminal for testing.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,24 +49,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Sep 2005 18:04:35 -0000
+X-List-Received-Date: Sun, 18 Sep 2005 21:02:10 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+Yoshinori K. Okuji wrote:
+> On Sunday 14 August 2005 16:48, Yoshinori K. Okuji wrote:
+>> On Sunday 14 August 2005 13:52, Vesa J=E4=E4skel=E4inen wrote:
+>>> I have attached patch here that adds simple terminal that uses VESA B=
+IOS
+>>> Extension 2.0+ for rendering terminal. It is not meant to be included=
+ as
+>>> is in GRUB 2, but I would hope that people would test it, so I could =
+try
+>>> to improve it for greater compatibility (even though I have tried to
+>>> follow the standards, there might be some glitches between
+>>> implementations).
+>> That's great. I will try once I finish my current task.
+>=20
+> So I tested it and fixed/modified many things.
 
-> On Saturday 17 September 2005 01:10 pm, Marco Gerards wrote:
->> One of these problems was reported by Okuji and I managed to reproduce
->> it shortly after that.  XFS btrees are still not supported.  I wonder
->> if they are only used in huge files or could we need them for smaller
->> files as well?
->
-> I simply do not know. How can I check if they are used?
+Sorry it took a bit longer to check those out, but after returning from
+my vacation it took some time to get back to normal day life.
 
-You will get an error that the inode format is not supported.
+Most of the changes were good ones.
 
-Did XFS support work for you now?
+I would like to know why did you add checking for reserved bit (D1) in
+grub2/commands/i386/pc/vbeinfo.c around line 88. There is some notes
+about this bit in standard (VBE 3.0, page 33, top of page) that tells
+that after VBE 1.2 this field has always contained value 1. In light of
+this I do not see need to verify for this?
 
---
-Marco
+Also there was small semantic change in grub_vbe_probe, now if user
+provides info_block parameter, it will always call VESA BIOS to get
+information even though this would be cached in second run. I have no
+problem with this, but out of curiosity, was there some reason for this
+change?
 
+> I changed the command names to vbeinfo and vbetest. More compatible wit=
+h the=20
+> traditional GRUB's naming scheme.
+
+Ok.
+
+> Also, you needed to use GRUB's error handling. In GRUB 2, the error is =
+not=20
+> only a constant value, but also a message. So, whenever appropriate, yo=
+u=20
+> should use the function grub_error. (This is a big improvement from GRU=
+B=20
+> Legacy, really.)
+
+Thanks for informing me about that.
+
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
