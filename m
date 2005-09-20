@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EHlji-0001lj-6B
-	for mharc-grub-devel@gnu.org; Tue, 20 Sep 2005 13:16:54 -0400
+	id 1EHmpt-0006qQ-OU
+	for mharc-grub-devel@gnu.org; Tue, 20 Sep 2005 14:27:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EHljZ-0001gS-3e
-	for grub-devel@gnu.org; Tue, 20 Sep 2005 13:16:45 -0400
+	id 1EHmps-0006q8-A5
+	for grub-devel@gnu.org; Tue, 20 Sep 2005 14:27:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EHljS-0001bB-3j
-	for grub-devel@gnu.org; Tue, 20 Sep 2005 13:16:38 -0400
+	id 1EHmpX-0006nX-Rp
+	for grub-devel@gnu.org; Tue, 20 Sep 2005 14:27:19 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EHljQ-0001Zm-Df
-	for grub-devel@gnu.org; Tue, 20 Sep 2005 13:16:36 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EHlgj-0003cB-1I
-	for grub-devel@gnu.org; Tue, 20 Sep 2005 13:13:49 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 179AE3C000E61
-	for <grub-devel@gnu.org>; Tue, 20 Sep 2005 21:32:23 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	20 Sep 05 19:32:22 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EHmpX-0006mF-MH
+	for grub-devel@gnu.org; Tue, 20 Sep 2005 14:26:59 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EHmnR-0003b8-6Y
+	for grub-devel@gnu.org; Tue, 20 Sep 2005 14:24:52 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 8B1188C3A
+	for <grub-devel@gnu.org>; Tue, 20 Sep 2005 20:24:37 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 29060-04 for <grub-devel@gnu.org>;
+	Tue, 20 Sep 2005 20:24:27 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id BDA0A8CB3
+	for <grub-devel@gnu.org>; Tue, 20 Sep 2005 20:24:27 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 67C38C048
+	for <grub-devel@gnu.org>; Tue, 20 Sep 2005 20:24:27 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 20 Sep 2005 19:13:45 +0200
-User-Agent: KMail/1.7.2
-References: <42FF3097.7030904@nic.fi> <200509192100.37584.okuji@enbug.org>
-	<432F4599.3020108@nic.fi>
-In-Reply-To: <432F4599.3020108@nic.fi>
+References: <87oe6nlt7j.fsf@student.han.nl>
+	<200509201915.36722.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Tue, 20 Sep 2005 20:24:28 +0200
+In-Reply-To: <200509201915.36722.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Tue, 20 Sep 2005 19:15:36 +0200")
+Message-ID: <87k6hblhr7.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-Id: <200509201913.45556.okuji@enbug.org>
-Subject: Re: vesafb terminal for testing.
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: Building on the AMD64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,24 +52,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Sep 2005 17:16:48 -0000
+X-List-Received-Date: Tue, 20 Sep 2005 18:27:20 -0000
 
-On Tuesday 20 September 2005 01:11 am, Vesa J=E4=E4skel=E4inen wrote:
-> Perhaps you mixed this with vbeinfo code itself? Because in
-> grub_vbe_probe (in video/i386/pc/vbe.c) there has been grub_memcpy to
-> copy this information from scratch to local static variable
-> (controller_info) and then if caller provided non NULL pointer, it would
-> also be copied to caller's variable. And as this information is now
-> copied in static variable controller_info it can be used and cached for
-> later usage.
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-No. It copies only the *pointers* but not the data.
+> On Tuesday 20 September 2005 04:17 pm, Marco Gerards wrote:
+>> Here is a patch to make it possible to build GRUB 2 on the AMD64.  I
+>> hope this is the cleanest way to solve this, but please correct me if
+>> I am wrong; I am not that familiar with autoconf, etc.
+>
+> I thought you were working on pure 64-bit support...
 
-> That is a bit odd I might say. Do you have any more details about this
-> problem? What exactly is wrong? Is there any way to reproduce this?
+No, what made you think that?  I don't see the use of pure 64 bits
+support.  I just want to compile GRUB 2 so I can use it.
 
-I don't know. I hope he can comment on this.
+--
+Marco
 
-Okuji
 
 
