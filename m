@@ -1,32 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EI0KS-0001Hp-TC
-	for mharc-grub-devel@gnu.org; Wed, 21 Sep 2005 04:51:49 -0400
+	id 1EI2wM-0004vk-9z
+	for mharc-grub-devel@gnu.org; Wed, 21 Sep 2005 07:39:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EI0KJ-000177-Sq
-	for grub-devel@gnu.org; Wed, 21 Sep 2005 04:51:40 -0400
+	id 1EI2wI-0004v1-PP
+	for grub-devel@gnu.org; Wed, 21 Sep 2005 07:39:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EI0Ic-0000kp-JT
-	for grub-devel@gnu.org; Wed, 21 Sep 2005 04:50:10 -0400
+	id 1EI2wF-0004tu-M2
+	for grub-devel@gnu.org; Wed, 21 Sep 2005 07:39:01 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EHzwO-0007jW-Su
-	for grub-devel@gnu.org; Wed, 21 Sep 2005 04:26:59 -0400
-Received: from [146.82.138.7] (helo=master.debian.org)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EHzwK-0000vY-Ul
-	for grub-devel@gnu.org; Wed, 21 Sep 2005 04:26:53 -0400
-Received: from guillem by master.debian.org with local (Exim 3.35 1 (Debian))
-	id 1EHzwJ-0001oC-00; Wed, 21 Sep 2005 03:26:51 -0500
-Date: Wed, 21 Sep 2005 11:26:59 +0300
-From: Guillem Jover <guillem@hadrons.org>
-To: grub-devel@gnu.org
-Message-ID: <20050921082659.GA23629@zulo.hadrons.org>
-References: <87oe6nlt7j.fsf@student.han.nl>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EI2wD-0004t7-SQ
+	for grub-devel@gnu.org; Wed, 21 Sep 2005 07:38:58 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EI2vi-000882-6B
+	for grub-devel@gnu.org; Wed, 21 Sep 2005 07:38:26 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 29B0F3C000E62
+	for <grub-devel@gnu.org>; Wed, 21 Sep 2005 15:57:18 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	21 Sep 05 13:57:17 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Wed, 21 Sep 2005 13:38:20 +0200
+User-Agent: KMail/1.7.2
+References: <20050920231059.9516.qmail@web35308.mail.mud.yahoo.com>
+In-Reply-To: <20050920231059.9516.qmail@web35308.mail.mud.yahoo.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-2022-jp"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <87oe6nlt7j.fsf@student.han.nl>
-User-Agent: Mutt/1.5.10i
-Sender: Guillem Jover <guillem@master.debian.org>
-Subject: Re: Building on the AMD64
+Message-Id: <200509211338.20190.okuji@enbug.org>
+Subject: Re: [PATCH] new patch for amd64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,35 +44,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Sep 2005 08:51:45 -0000
+X-List-Received-Date: Wed, 21 Sep 2005 11:39:03 -0000
 
-Hi,
+On Wednesday 21 September 2005 01:10 am, Ruslan Nikolaev wrote:
+> I have seen another patch for amd64 by Marco Gerards. In fact month ago I
+> sent the patch that also allows compiling on x86_64.
 
-On Tue, Sep 20, 2005 at 04:17:04PM +0200, Marco Gerards wrote:
-> What I didn't do is testing the result on an AMD64 box, I will do that
-> later (it means rebooting my desktop, which I prefer not to do that
-> often...).  There are some warnings on the AMD64 that do not show up
-> on the PC.  I have included all warnings in this email.  Especially
-> the warnings about the differ in signedness confuses me, I hope
-> someone else knows where it comes from and how to solve it.
+I have no idea which patch is better, so please decide it with Marco.
 
-The grub_str* functions are taking 'char *' arguments, but in some
-cases in the code they are given 'usigned char *' for example. 'char'
-is not guaranteed to be signed or usigned on a given architecture, so
-for strings it should not be specified.
+However, your assignment is not finished, right? How much time does it take?
 
-> 2005-09-20  Marco Gerards  <mgerards@xs4all.nl>
-
-...
-
-> 	* conf/i386-pc.rmk (COMMON_CFLAGS): Add `-m32'.
-> 	(COMMON_LDFLAGS): New variable.
-> 	(kernel_img_LDFLAGS): Include `COMMON_FLAGS'.
-> 	(_chain_mod_LDFLAGS, fshelp_mod_LDFLAGS, fat_mod_LDFLAGS,
-
-This should end with ')'.
-
-regards,
-guillem
+Okuji
 
 
