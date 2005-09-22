@@ -1,44 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EIVpI-0007gs-6y
-	for mharc-grub-devel@gnu.org; Thu, 22 Sep 2005 14:29:44 -0400
+	id 1EIZwc-0008I1-SR
+	for mharc-grub-devel@gnu.org; Thu, 22 Sep 2005 18:53:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EIVoz-0007ac-6w
-	for grub-devel@gnu.org; Thu, 22 Sep 2005 14:29:25 -0400
+	id 1EIZwQ-0008BV-Tt
+	for grub-devel@gnu.org; Thu, 22 Sep 2005 18:53:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EIVos-0007Wn-9T
-	for grub-devel@gnu.org; Thu, 22 Sep 2005 14:29:18 -0400
+	id 1EIZwL-00088U-Uv
+	for grub-devel@gnu.org; Thu, 22 Sep 2005 18:53:19 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EIVor-0007Pk-UF
-	for grub-devel@gnu.org; Thu, 22 Sep 2005 14:29:18 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EIVcW-0000vH-Mj
-	for grub-devel@gnu.org; Thu, 22 Sep 2005 14:16:33 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 4058F8AD6
-	for <grub-devel@gnu.org>; Thu, 22 Sep 2005 20:16:31 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 31579-10 for <grub-devel@gnu.org>;
-	Thu, 22 Sep 2005 20:16:25 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id D6C158995
-	for <grub-devel@gnu.org>; Thu, 22 Sep 2005 20:16:24 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 8CF19C045
-	for <grub-devel@gnu.org>; Thu, 22 Sep 2005 20:16:24 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EIZwL-00085r-Ce
+	for grub-devel@gnu.org; Thu, 22 Sep 2005 18:53:17 -0400
+Received: from [66.163.179.102] (helo=web35308.mail.mud.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1EIZmz-0003fy-9r
+	for grub-devel@gnu.org; Thu, 22 Sep 2005 18:43:37 -0400
+Received: (qmail 39701 invoked by uid 60001); 22 Sep 2005 22:43:35 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:Received:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	b=XEwm013Eoy/waLCoBR8NQbRxTL4g2KclvyoHxV3UHcR2QMoIuN39IuACzmH+dwuqzBUbMkW0aum1PIfXluWmfUoFQEJWmkPS9DcHiiwo8meHAYSw+8PZG5+8AkGdoLX38JLzoItlmDpbhezZd+LAkkfTK/YAIPF42aBmBtXWZtA=
+	; 
+Message-ID: <20050922224335.39699.qmail@web35308.mail.mud.yahoo.com>
+Received: from [84.53.202.16] by web35308.mail.mud.yahoo.com via HTTP;
+	Thu, 22 Sep 2005 15:43:35 PDT
+Date: Thu, 22 Sep 2005 15:43:35 -0700 (PDT)
+From: Ruslan Nikolaev <nruslan_devel@yahoo.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20050921231005.4190.qmail@web35308.mail.mud.yahoo.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 22 Sep 2005 20:16:24 +0200
-In-Reply-To: <20050921231005.4190.qmail@web35308.mail.mud.yahoo.com> (Ruslan
-	Nikolaev's message of "Wed, 21 Sep 2005 16:10:05 -0700 (PDT)")
-Message-ID: <874q8d2cjr.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+In-Reply-To: <874q8d2cjr.fsf@student.han.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: 2Marco Gerards (new)
+Content-Type: multipart/alternative; boundary="0-835696113-1127429015=:34163"
+Content-Transfer-Encoding: 8bit
+Subject: Re: 2Marco Gerards (important info)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,43 +41,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 22 Sep 2005 18:29:34 -0000
+X-List-Received-Date: Thu, 22 Sep 2005 22:53:28 -0000
 
-Ruslan Nikolaev <nruslan_devel@yahoo.com> writes:
+--0-835696113-1127429015=:34163
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
 
-Hi Ruslan,
+Just want to inform you about other problems.
+ 
+Please note that all other testings (expect for OBJCOPY) during configure _MUST_ BE DONE in 64-bit mode compiling. Otherwise I had problems with Linux w/o 32-bit support (there are problems with building because I haven't 32-bit libraries and so on).
+ 
+OBJCOPY test can be done in 32-bit mode compiling. Otherwise i386 test will fail. There is no problems. It compiles properly in 32-bit mode even if you haven't 32-bit libraries.
+ 
+FOR MORE INFO SEE MY PATCH. IT OVERRIDES CC and keep original value in CC_ARCH (for building utilities as 64-bit files) !!!!!!! AFTER ALL TESTINGS EXPECT "OBJCOPY test".
+ 
+!!!!! It's really too hard to make patch without saving and restoring CC and LD because you also need to make configure tests for x86_64 separately and more routine works.
+That is why my patch just overrides settings and then restores settings for building utilities.
+ 
 
-> Because it requires to build 32-bit file. As I said before this patch
-> will work even the OS can't load 32-bit executables at all. I'm not
-> sure about compiling it as a 64-bit file because it generates another
-> code; moreover x86_64 accepts regparam=6. Perhaps it would detect
-> bug... but who knows?
+		
+---------------------------------
+Yahoo! for Good
+ Click here to donate to the Hurricane Katrina relief effort. 
+--0-835696113-1127429015=:34163
+Content-Type: text/html; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
 
-Well, right.  If we can't test it, we should just assume the worst
-case scenario.  That means we should assume the bug is there if we can
-not test for it.
+<DIV>Just want to inform you about other problems.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>Please note that all other testings (expect for OBJCOPY) during configure _MUST_ BE DONE in 64-bit mode compiling. Otherwise I had problems with Linux w/o 32-bit support (there are problems with building because I haven't&nbsp;32-bit libraries&nbsp;and so on).</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>OBJCOPY test can be done in 32-bit mode compiling. Otherwise i386 test will fail. There is no problems. It compiles properly in 32-bit mode even if you haven't 32-bit libraries.</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>FOR MORE INFO SEE MY PATCH. IT OVERRIDES CC and&nbsp;keep original value in CC_ARCH (for building utilities as 64-bit files) !!!!!!! AFTER ALL TESTINGS EXPECT "OBJCOPY test".</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>!!!!! It's really too hard to make patch without saving and restoring CC and LD because you also need to make configure tests for x86_64 separately and more routine works.</DIV>
+<DIV>That is why my patch just overrides settings and then restores settings for building utilities.</DIV>
+<DIV>&nbsp;</DIV><p>
+		<hr size=1>Yahoo! for Good<br> 
+<a href="http://store.yahoo.com/redcross-donate3/">Click here to donate</a> to the Hurricane Katrina relief effort. 
 
-I can make this change and will commit my patch tomorrow.  Any further
-improvements from that point on are more than welcome.  For me it is
-just important that CVS works because I have some GRUB 2 trees here
-that I want to test and all don't compile so it is making progress
-from my side slow...
-
->> ...  But I am not sure if we want a 64 bits multiboot and what is
->> involved with changing multiboot that way. I leave that to Okuji.
->  
-> I can't understand what you mean. If it is support for ELF64 multiboot
-> then it already presents in GRUB (see multiboot.c file).  If it is
-> ELF64 multiboot & switching to 64-bit mode then it is MISTAKE because
-> it requires enabling paging and it's not clear at all.  If it is
-> 64-bit version of GRUB utilities then my patch already provides it
-
-What I mean is that multiboot is a standard.  I think we can not
-modify GRUB without modifying the standard.  But perhaps I am just
-mistaken because I do not know enough about the subject.
-
---
-Marco
-
+--0-835696113-1127429015=:34163--
 
 
