@@ -1,42 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EJV5s-0004z4-UX
-	for mharc-grub-devel@gnu.org; Sun, 25 Sep 2005 07:55:00 -0400
+	id 1EJWXu-0001mY-SU
+	for mharc-grub-devel@gnu.org; Sun, 25 Sep 2005 09:27:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EJV5q-0004yv-RY
-	for grub-devel@gnu.org; Sun, 25 Sep 2005 07:54:55 -0400
+	id 1EJWXr-0001kb-Eb
+	for grub-devel@gnu.org; Sun, 25 Sep 2005 09:27:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EJV5o-0004yj-ME
-	for grub-devel@gnu.org; Sun, 25 Sep 2005 07:54:54 -0400
+	id 1EJWVW-0000n9-4t
+	for grub-devel@gnu.org; Sun, 25 Sep 2005 09:25:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EJV5L-0004Yx-VO
-	for grub-devel@gnu.org; Sun, 25 Sep 2005 07:54:24 -0400
-Received: from [66.249.82.192] (helo=xproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EJUs5-0001e9-KU
-	for grub-devel@gnu.org; Sun, 25 Sep 2005 07:40:41 -0400
-Received: by xproxy.gmail.com with SMTP id i29so442064wxd
-	for <grub-devel@gnu.org>; Sun, 25 Sep 2005 04:40:40 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:disposition-notification-to:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=hEOTfWo8gC56uTvIlzwVS+gSyFzt4Hap+0Fqjtl457HWh/mo0Fw2+eeMCEqozP1TVgTAWgTU5pxfZa3qz0kPRhZunQ3B43ImsS+HG6mfl6fZri48Lk/9UEssEIS/q/OEMn24cXqqIv5Axe39YIhNZ6LcEssS77TxIu7/pp5H72Y=
-Received: by 10.70.91.18 with SMTP id o18mr1848835wxb;
-	Sun, 25 Sep 2005 04:40:40 -0700 (PDT)
-Received: from ?192.168.1.100? ( [81.62.14.77])
-	by mx.gmail.com with ESMTP id i20sm2184975wxd.2005.09.25.04.40.38;
-	Sun, 25 Sep 2005 04:40:39 -0700 (PDT)
-Message-ID: <43368CB4.6050806@gmail.com>
-Date: Sun, 25 Sep 2005 13:40:36 +0200
-From: Vladimir Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla Thunderbird 1.0.2-1.3.2 (X11/20050324)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EJWU8-0007xR-0d
+	for grub-devel@gnu.org; Sun, 25 Sep 2005 09:24:04 -0400
+Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EJWU7-0000rg-Je
+	for grub-devel@gnu.org; Sun, 25 Sep 2005 09:24:03 -0400
+Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
+	[195.137.1.136])
+	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
+	j8PDO0ci009113
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Sun, 25 Sep 2005 14:24:02 +0100
+Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.52)
+	id 1EJWU3-00088b-Ge
+	for grub-devel@gnu.org; Sun, 25 Sep 2005 14:23:59 +0100
+Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
+	Sun, 25 Sep 2005 14:23:59 +0100 (BST)
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <42FF0C53.1070601@gmail.com>
-	<87vf27xfsq.fsf@student.han.nl>	<430C3FA4.308@gmail.com>
-	<200508281455.32569.okuji@enbug.org>
-In-Reply-To: <200508281455.32569.okuji@enbug.org>
-Content-Type: text/plain; charset=ISO-8859-1
+Date: Sun, 25 Sep 2005 14:23:57 +0100
+User-Agent: KMail/1.8.2
+References: <200509101559.06885.T.E.Baldwin99@members.leeds.ac.uk>
+	<87br2mlb09.fsf@student.han.nl>
+	<200509242234.26330.T.E.Baldwin99@members.leeds.ac.uk>
+In-Reply-To: <200509242234.26330.T.E.Baldwin99@members.leeds.ac.uk>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart3678775.JscOGtdXhz";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
-Subject: Re: [Patch] Scripting engine
+Message-Id: <200509251423.57877.T.E.Baldwin99@members.leeds.ac.uk>
+From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
+X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
+Subject: Re: I'm back (RISC OS port)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,95 +52,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Sep 2005 11:54:55 -0000
+X-List-Received-Date: Sun, 25 Sep 2005 13:27:56 -0000
 
-Unfortunately I haven't had a lot of time to work with GRUB2. I'll have
-some more when my holidays begin in mid October.
+--nextPart3678775.JscOGtdXhz
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+Another bug fix, this time it wasn't working with old, APCS26 only, version=
+s=20
+of the C Library, due to checking for the wrong error number.
+
+diff -purN -x '*.mk' -x '*~' -x autom4te.cache -x configure -x '.#*' -x '*.=
+orig' -x CVS grub2-submitted/kern/arm/RISC_OS/startup.S grub2-arm/kern/arm/=
+RISC_OS/startup.S
+=2D-- grub2-submitted/kern/arm/RISC_OS/startup.S	2005-09-24 21:13:31.000000=
+000 +0100
++++ grub2-arm/kern/arm/RISC_OS/startup.S	2005-09-25 11:01:22.000000000 +0100
+@@ -83,13 +83,13 @@ grub_arm_startup:
+ 	swi	X(SharedCLibrary_LibInitAPCS_32)
+ 	bvc	1f @ Branch if no error
+ =09
+=2D	@ If error was "No Such SWI" and we are in 26-bit PC mode try APCS R,
+=2D	@ otherwise raise error.
++	@ If error was "SWI value out of range for module SharedCLibrary"
++	@ and we are in 26-bit PC mode try APCS R, otherwise raise error.
+ 	teq	pc, pc
+ 	swieq	OS_GenerateError
+ 	ldr	r14, [r0]
+=2D	eor	r14, r14, #ERROR_NO_SUCH_SWI & 0xff00
+=2D	teq	r14, #ERROR_NO_SUCH_SWI & 0x00ff
++	ldr	r13, =3D0x800E85
++	teq	r14, r13
+ 	swine	OS_GenerateError
+ 	adr	r0, stubs
+ 	swi	SharedCLibrary_LibInitAPCS_R
 
 
-Yoshinori K. Okuji wrote:
+=2D-=20
+Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
+No to software patents!    Victory to the iraqi resistance!
 
->
->I'd like to see a kind of "design document", since it is a bit hard for others 
->to understand.
->  
->
-Ok. I send one with this mail. Perhaps it would be good to add a folder for
-developpement docs and standartisize the format. What about /devdocs and
-html?
+--nextPart3678775.JscOGtdXhz
+Content-Type: application/pgp-signature
 
->We must wait until your assignment is finished. How is it going?
->
->  
->
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
 
-It's strange. It's already a month that I sent my assignment and I've
-still nothing received.
+iD8DBQBDNqTtjXSPyZ9/z+QRAhuQAJ0djjS4SDzKD6K5I1ijenTb6G2QPwCeIbQZ
+gxCoSto7kj9ckBo0UHS7nCY=
+=tB8t
+-----END PGP SIGNATURE-----
 
-                                                                        
-               Vladimir
-------------------------------------------------------------------
-
-The scripting engine is separated into 2 parts: parser and executer.
-Parser is wirtten with bison using hand-written yylex. It transforms one
-command into grub_script_commandlist. This structure represents a chain
-of commands in the form of linked list. Every single command is
-represented by grub_script_command. Which has the following fields:
-enum grub_script_command_type type
-which indicates what command it is:
-GRUB_SCRIPT_COMMAND_NORMAL - just a non-scripting command
-GRUB_SCRIPT_COMMAND_FORIN - used for for..in..
-GRUB_SCRIPT_COMMAND_LOOKUP - used for block-end keyword like done, fi
-indicating to interpreter to relaunch or end the loop
-enum grub_script_command_chain
-which indicates how this command is linked with previous: independent,
-with && or with ||.
-flags: command flags. Now only GRUB_SCRIPT_COMMAND_FLAG_NOT (command was
-with !) is defined.
-non-scripting command:
-struct grub_script_superchars *normal - a non-scripting command to execute.
-for...in:
-struct grub_script_superchars *var - a variable to set
-struct grub_script_superchars *vals - the values to set to var
-struct grub_script_commandlist *lookup - where the end of loop is.
-
-grub_script_sueprchar is used to store the strings. char * is
-unappropriated because value of the string is unknown at parsing time.
-it's separated in chunks which are represented in linked list. There are
-4 types of chunks: plain (just a string), variable ($var), arithmethic
-($((expression)))  and command (`cmd` or $(cmd)) to transform to char* 
-superchartostring is used.
-
-grub_script_superchars is used to store array of strings like command
-with arguments a variable list. supercharstostrings is used to transform
-to char**
-
-terminal tokens:
-ENTER: '\n'
-FOR: "for" keyword
-SEMICOLON: ';'
-IN: "in" keyword
-DO: "do" keyword
-DONE: "done" keyword
-NOP: not used
-WORD: any word, that is not a keyword. Represented like superchars
-OR: "||" keyword
-AND: "&&" keyword
-NOT: '!' keyword
-
-other symbols
-out: output
-commandlist  : list of commands
-arglist : list of words (like not scripting command with arguments or
-vallist for for..in)
-command :
-execlist : list of inter-linked (by || or &&) commands
-
-pre_command : solitary command that waits for ||, &&, ; or newline
-cmdend: end of execlist (; or newline)
-
-I hope that this small design document will help. All propositions and
-questions are welcome.
-
+--nextPart3678775.JscOGtdXhz--
 
 
