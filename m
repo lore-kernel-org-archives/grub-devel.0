@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EJvVl-0000Vj-U2
-	for mharc-grub-devel@gnu.org; Mon, 26 Sep 2005 12:07:26 -0400
+	id 1EJymf-0003vX-6c
+	for mharc-grub-devel@gnu.org; Mon, 26 Sep 2005 15:37:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EJvVj-0000UB-I8
-	for grub-devel@gnu.org; Mon, 26 Sep 2005 12:07:23 -0400
+	id 1EJymc-0003uc-MV
+	for grub-devel@gnu.org; Mon, 26 Sep 2005 15:37:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EJvVg-0000Sd-W8
-	for grub-devel@gnu.org; Mon, 26 Sep 2005 12:07:23 -0400
+	id 1EJykf-0003Lp-96
+	for grub-devel@gnu.org; Mon, 26 Sep 2005 15:35:19 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EJvRw-0006TG-Ge
-	for grub-devel@gnu.org; Mon, 26 Sep 2005 12:03:28 -0400
-Received: from [204.127.131.117] (helo=mtiwmhc13.worldnet.att.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EJumg-0005Bl-QQ
-	for grub-devel@gnu.org; Mon, 26 Sep 2005 11:20:50 -0400
-Received: from who7 (h-64-105-74-21.nycmny83.dynamic.covad.net[64.105.74.21])
-	by worldnet.att.net (mtiwmhc13) with SMTP
-	id <2005092615204911300fknr7e>; Mon, 26 Sep 2005 15:20:49 +0000
-From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Mon, 26 Sep 2005 11:21:53 -0400
-Message-ID: <003101c5c2ae$0755f8e0$6401a8c0@who7>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EJykd-0003AW-1f
+	for grub-devel@gnu.org; Mon, 26 Sep 2005 15:34:59 -0400
+Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EJykc-0003Jl-KC
+	for grub-devel@gnu.org; Mon, 26 Sep 2005 15:34:58 -0400
+Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
+	[195.137.1.136])
+	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
+	j8QJYrci030198
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Mon, 26 Sep 2005 20:34:54 +0100
+Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.52)
+	id 1EJykV-0000k7-Tq
+	for grub-devel@gnu.org; Mon, 26 Sep 2005 20:34:51 +0100
+Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
+	Mon, 26 Sep 2005 20:34:51 +0100 (BST)
+To: grub-devel@gnu.org
+Date: Mon, 26 Sep 2005 20:34:50 +0100
+User-Agent: KMail/1.8.2
+References: <200509101559.06885.T.E.Baldwin99@members.leeds.ac.uk>
+	<87br2mlb09.fsf@student.han.nl>
+In-Reply-To: <87br2mlb09.fsf@student.han.nl>
 MIME-Version: 1.0
+Content-Disposition: inline
 Content-Type: text/plain;
-	charset="iso-8859-1"
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.6626
-In-Reply-To: <958959.post@talk.nabble.com>
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2800.1409
-Importance: Normal
-Cc: gaurav_sarode@yahoo.com
-Subject: RE: CSB637
+Message-Id: <200509262034.50845.T.E.Baldwin99@members.leeds.ac.uk>
+From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
+X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
+Subject: Re: I'm back (RISC OS port)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,35 +52,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Sep 2005 16:07:24 -0000
+X-List-Received-Date: Mon, 26 Sep 2005 19:37:03 -0000
 
-Hello from Gregg C Levine
-Please explain exactly what this device is. However here we are
-discussing the development cycles of the next generation of GRUB, the
-boot loader. Your questions could easily be aimed at one of the other
-forums. Also with regards to HTML mail please consider using a
-plaintext format as it is not normally permitted on GNU sponsored
-lists, and come to that practically everywhere else.
------
-Gregg C Levine hansolofalcon@worldnet.att.net
----
-"Remember the Force will be with you. Always." Obi-Wan Kenobi 
------Original Message-----
-From: grub-devel-bounces+hansolofalcon=worldnet.att.net@gnu.org
-[mailto:grub-devel-bounces+hansolofalcon=worldnet.att.net@gnu.org] On
-Behalf Of gaurav sarode (sent by Nabble.com)
-Sent: Monday, September 26, 2005 7:48 AM
-To: grub-devel@gnu.org
-Subject: CSB637
+On Wednesday 21 Sep 2005 16:02, Marco Gerards wrote:
 
-Hi, 
+> I'd like to start working on that this weekend, if I can find the time
+> for that...
 
-I need Linux for my CSB637 board can anyone help me . please reply on
-my email gaurav_sarode@yahoo.com 
+I found some documentation for the RISC OS API online:
+http://www.drobe.co.uk/show_manual.php?manual=/sh-cgi
 
-Bye 
+Most of what GRUB uses is under "OS".
 
-Sent from the Grub - Dev forum at Nabble.com. 
-
+-- 
+Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
+No to software patents!    Victory to the iraqi resistance!
 
 
