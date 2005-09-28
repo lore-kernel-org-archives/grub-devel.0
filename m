@@ -1,46 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EKYz4-0005J7-2U
-	for mharc-grub-devel@gnu.org; Wed, 28 Sep 2005 06:16:18 -0400
+	id 1EKfe2-0002Qi-7R
+	for mharc-grub-devel@gnu.org; Wed, 28 Sep 2005 13:23:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EKYyq-0005Ev-FR
-	for grub-devel@gnu.org; Wed, 28 Sep 2005 06:16:05 -0400
+	id 1EKfdb-0002GI-3M
+	for grub-devel@gnu.org; Wed, 28 Sep 2005 13:22:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EKYym-0005CL-LR
-	for grub-devel@gnu.org; Wed, 28 Sep 2005 06:16:02 -0400
+	id 1EKfdT-0002Bl-RA
+	for grub-devel@gnu.org; Wed, 28 Sep 2005 13:22:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EKYyl-00058U-Tf
-	for grub-devel@gnu.org; Wed, 28 Sep 2005 06:16:00 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EKYvX-0002f9-Fr
-	for grub-devel@gnu.org; Wed, 28 Sep 2005 06:12:39 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 4C7E78B2A
-	for <grub-devel@gnu.org>; Wed, 28 Sep 2005 12:10:02 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024)
-	with ESMTP id 01253-04; Wed, 28 Sep 2005 12:10:01 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 29DC285BD; Wed, 28 Sep 2005 12:10:01 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP
-	id A543FC04F; Wed, 28 Sep 2005 12:10:00 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <874q861b0z.fsf@student.han.nl>
-	<200509280046.41594.okuji@enbug.org> <874q85ei7j.fsf@student.han.nl>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Wed, 28 Sep 2005 12:10:00 +0200
-In-Reply-To: <874q85ei7j.fsf@student.han.nl> (Marco Gerards's message of
-	"Wed, 28 Sep 2005 09:59:12 +0200")
-Message-ID: <87zmpxcxl3.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.3 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EKfdR-0002A5-JM
+	for grub-devel@gnu.org; Wed, 28 Sep 2005 13:22:25 -0400
+Received: from [208.176.144.228] (helo=ns1.pwrseries.com)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EKfaY-0008GR-1t
+	for grub-devel@gnu.org; Wed, 28 Sep 2005 13:19:28 -0400
+Received: from jmd (w238.z208176144.sjc-ca.dsl.cnc.net [208.176.144.238])
+	(authenticated bits=0)
+	by ns1.pwrseries.com (8.12.8/8.12.8) with ESMTP id j8SGuXYu026921
+	(version=TLSv1/SSLv3 cipher=DES-CBC3-SHA bits=168 verify=NO)
+	for <grub-devel@gnu.org>; Wed, 28 Sep 2005 09:56:33 -0700
+From: "Joseph M Dupre (AVAB Inc.)" <dupre@avab.com>
+To: grub-devel@gnu.org
+Date: Wed, 28 Sep 2005 10:19:22 -0700
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Cc: 
-Subject: Re: AFFS support
+Message-ID: <433A6E2A.9923.444F05@localhost>
+Priority: normal
+In-reply-to: <200509281107.j8SB7MYu026483@ns1.pwrseries.com>
+X-mailer: Pegasus Mail for Windows (4.21c)
+Content-type: text/plain; charset=US-ASCII
+Content-transfer-encoding: 7BIT
+Content-description: Mail message body
+Subject: Re: Is Disk-on-Chip (DOC) support planned?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,41 +43,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Sep 2005 10:16:06 -0000
+X-List-Received-Date: Wed, 28 Sep 2005 17:22:38 -0000
 
-Marco Gerards <metgerards@student.han.nl> writes:
+On 28 Sep 2005 at 4:07, grub-devel-request@gnu.org wrote:
 
-> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
->
->> On Tuesday 27 September 2005 11:00 pm, Marco Gerards wrote:
->>> Because I didn't immediately want to continue working on XFS support
->>> and because Jaime (he's CC'ed) asked me about AFFS support, I wrote
->>> AFFS support.
->>
->> Great.
->>
->>> Both the SFS (if it is just as easy to implement as AFFS, I need it
->>> for my pegasos) and XFS filesystem are on my short term to do list.
->>
->> Can you commit xfs.c so that we can share the code? I would like to work on 
->> it.
->
-> Sure.  I will do that real soon, after I finished the part of the code
-> I am working on now.
+> The patch you are talking about is for GRUB Legacy, this mailinglist
+> is about GRUB 2.
+That's right.  I would hope that any work I do now wouldn't become 
+obsolete tomorrow.  Maybe the next day, but not tomorrow! 
+ 
+> Personally I wouldn't mind such support.  Can you please describe what
+> this support means?  I assume it is just a filesystem that needs to be
+> supported?  I don't have the hardware, but implementing the filesystem
+> should be easy if someone can give me an image of a filesystem.
 
-Done. :)
+The Grub Legacy DOC patch did a couple things: first at adds some 
+configuration options regarding DOC support, most importantly an 
+option to bypass the DOC boot code and boot "normally" by holding 
+down the ctrl key while booting.  Secondly it contains code to create 
+a firmware image of grub that is loaded into the "boot sector" of the 
+DOC device. 
 
-Your problem with missing files and that some junk was shown should be
-fixed now.  I cleaned up the sourcecode a bit and fixed some other
-things.
-
-I think the only thing that is missing is support for btrees.  I will
-work on it a bit later (I guess in a week or so...).  But if you want
-to work on it that's also fine, in that case please tell me so we
-don't do double work.
-
---
-Marco
+- Joe 
 
 
 
