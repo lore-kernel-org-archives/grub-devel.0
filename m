@@ -1,39 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EL4MV-0003n0-Bf
-	for mharc-grub-devel@gnu.org; Thu, 29 Sep 2005 15:46:35 -0400
+	id 1EL4cf-0002ZI-OJ
+	for mharc-grub-devel@gnu.org; Thu, 29 Sep 2005 16:03:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EL4Ln-0003TQ-KB
-	for grub-devel@gnu.org; Thu, 29 Sep 2005 15:45:52 -0400
+	id 1EL4cb-0002VW-Nq
+	for grub-devel@gnu.org; Thu, 29 Sep 2005 16:03:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EL4Lc-0003Lh-TW
-	for grub-devel@gnu.org; Thu, 29 Sep 2005 15:45:45 -0400
+	id 1EL4cT-0002SL-TZ
+	for grub-devel@gnu.org; Thu, 29 Sep 2005 16:03:09 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EL4LZ-0003IC-Pg
-	for grub-devel@gnu.org; Thu, 29 Sep 2005 15:45:37 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EL4LZ-0004Oj-7G
-	for grub-devel@gnu.org; Thu, 29 Sep 2005 15:45:37 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id E01833C009648
-	for <grub-devel@gnu.org>; Fri, 30 Sep 2005 00:08:02 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	29 Sep 05 22:08:02 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EL4cT-0002Jf-1L
+	for grub-devel@gnu.org; Thu, 29 Sep 2005 16:03:05 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EL4SC-0005Cl-Dn
+	for grub-devel@gnu.org; Thu, 29 Sep 2005 15:52:28 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id E3FA48CD9
+	for <grub-devel@gnu.org>; Thu, 29 Sep 2005 21:52:09 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 04759-02 for <grub-devel@gnu.org>;
+	Thu, 29 Sep 2005 21:52:09 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 19CB081E9
+	for <grub-devel@gnu.org>; Thu, 29 Sep 2005 21:52:09 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id CDD43C048
+	for <grub-devel@gnu.org>; Thu, 29 Sep 2005 21:52:08 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 29 Sep 2005 21:45:31 +0200
-User-Agent: KMail/1.7.2
 References: <874q861b0z.fsf@student.han.nl>
-	<200509290112.15925.okuji@enbug.org>
-	<E1EKoFw-0004xs-HN@lists.gnu.org>
-In-Reply-To: <E1EKoFw-0004xs-HN@lists.gnu.org>
+	<200509290112.15925.okuji@enbug.org> <87mzlv1zjh.fsf@student.han.nl>
+	<200509292143.49559.okuji@enbug.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Thu, 29 Sep 2005 21:52:08 +0200
+In-Reply-To: <200509292143.49559.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Thu, 29 Sep 2005 21:43:49 +0200")
+Message-ID: <8764sj1wk7.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200509292145.31458.okuji@enbug.org>
-Subject: Re: booting GRUB2 from GRUB Re: AFFS support
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: AFFS support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,17 +53,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Sep 2005 19:46:30 -0000
+X-List-Received-Date: Thu, 29 Sep 2005 20:03:14 -0000
 
-On Thursday 29 September 2005 04:12 am, Brian Sammon wrote:
-> With GRUB1, it could be loaded from another bootloader by installing it on
-> the boot sector of a partition and chainloading it.  Is this not the case
-> with GRUB 2?
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-For chain-loading, one must install a boot loader to somewhere. This is not 
-always feasible. In fact, I have only one XFS partition, so all I can use for 
-boot loaders is the MBR.
+> On Thursday 29 September 2005 08:47 pm, Marco Gerards wrote:
+>> Could you please describe the slowness and where it occurs and where
+>> it does not?  Perhaps it is something I could improve.
+>
+> I'm not sure if this is specific to XFS, but grub-emu with a real disk is very 
+> slow. For example, when I use "ls /etc", I can see that each filename is 
+> printed, one by one. It's like the disk cache is not used at all.
 
-Okuji
+It is not that slow here.
+
+But I have experienced disk slowness myself.  I think I wrote to this
+list about it a while ago.  One example is using cmp for example to
+compare big files.
+
+--
+Marco
+
 
 
