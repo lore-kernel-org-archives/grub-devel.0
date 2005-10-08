@@ -1,46 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EL4cf-0002ZI-OJ
-	for mharc-grub-devel@gnu.org; Thu, 29 Sep 2005 16:03:17 -0400
+	id 1EOCGL-0001sv-FR
+	for mharc-grub-devel@gnu.org; Sat, 08 Oct 2005 06:49:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EL4cb-0002VW-Nq
-	for grub-devel@gnu.org; Thu, 29 Sep 2005 16:03:13 -0400
+	id 1EOC79-0008BK-7l
+	for grub-devel@gnu.org; Sat, 08 Oct 2005 06:39:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EL4cT-0002SL-TZ
-	for grub-devel@gnu.org; Thu, 29 Sep 2005 16:03:09 -0400
+	id 1EOBzo-0005ve-RG
+	for grub-devel@gnu.org; Sat, 08 Oct 2005 06:32:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EL4cT-0002Jf-1L
-	for grub-devel@gnu.org; Thu, 29 Sep 2005 16:03:05 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EL4SC-0005Cl-Dn
-	for grub-devel@gnu.org; Thu, 29 Sep 2005 15:52:28 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id E3FA48CD9
-	for <grub-devel@gnu.org>; Thu, 29 Sep 2005 21:52:09 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 04759-02 for <grub-devel@gnu.org>;
-	Thu, 29 Sep 2005 21:52:09 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 19CB081E9
-	for <grub-devel@gnu.org>; Thu, 29 Sep 2005 21:52:09 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id CDD43C048
-	for <grub-devel@gnu.org>; Thu, 29 Sep 2005 21:52:08 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <874q861b0z.fsf@student.han.nl>
-	<200509290112.15925.okuji@enbug.org> <87mzlv1zjh.fsf@student.han.nl>
-	<200509292143.49559.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 29 Sep 2005 21:52:08 +0200
-In-Reply-To: <200509292143.49559.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Thu, 29 Sep 2005 21:43:49 +0200")
-Message-ID: <8764sj1wk7.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: AFFS support
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EOBzG-0005ev-E3
+	for grub-devel@gnu.org; Sat, 08 Oct 2005 06:31:30 -0400
+Received: from [62.243.165.91] (helo=xayide.jones.dk)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EOBzF-0002Cl-9A
+	for grub-devel@gnu.org; Sat, 08 Oct 2005 06:31:30 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by xayide.jones.dk (Postfix) with ESMTP id A074E11D160
+	for <grub-devel@gnu.org>; Sat,  8 Oct 2005 12:31:29 +0200 (CEST)
+Received: from xayide.jones.dk ([127.0.0.1])
+	by localhost (xayide.jones.dk [127.0.0.1]) (amavisd-new, port 10024)
+	with SMTP id 25165-07 for <grub-devel@gnu.org>;
+	Sat, 8 Oct 2005 12:31:20 +0200 (CEST)
+Received: from localhost.localdomain (unknown [192.168.102.231])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by xayide.jones.dk (Postfix) with ESMTP id 3DC9D11D15D
+	for <grub-devel@gnu.org>; Sat,  8 Oct 2005 12:31:20 +0200 (CEST)
+Received: from auryn.jones.dk (auryn.jones.dk [127.0.0.1])
+	by localhost.localdomain (Postfix) with SMTP id 779B7B9240
+	for <grub-devel@gnu.org>; Sat,  8 Oct 2005 12:31:35 +0200 (CEST)
+Date: Sat, 8 Oct 2005 12:31:35 +0200
+From: Jonas Smedegaard <dr@jones.dk>
+To: grub-devel@gnu.org
+Message-Id: <20051008123135.29b91d63.dr@jones.dk>
+Organization: Spiff ApS
+X-Mailer: Sylpheed version 2.0.1 (GTK+ 2.6.10; powerpc-unknown-linux-gnu)
+X-Face: yvw#o~hz'%$; u|iUBohl)T/ow@lBXi/j&/v4H;
+	'#{E\]pJHQsA0!FKs"='cNj!x=\]NiEsi
+	PWi#:wS|bY F]0)w+?QXNQi={<6HVU5(98,?_#=d!$YOQ"9Vc%Ax-!?lWZUMj7y}m
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: by amavisd-new-20030616-p10 (Debian) at jones.dk
+Subject: affs "misspelled" as xfs in recent CVS commit
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,26 +55,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Sep 2005 20:03:14 -0000
+X-List-Received-Date: Sat, 08 Oct 2005 10:48:45 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-> On Thursday 29 September 2005 08:47 pm, Marco Gerards wrote:
->> Could you please describe the slowness and where it occurs and where
->> it does not?  Perhaps it is something I could improve.
->
-> I'm not sure if this is specific to XFS, but grub-emu with a real disk is very 
-> slow. For example, when I use "ls /etc", I can see that each filename is 
-> printed, one by one. It's like the disk cache is not used at all.
+Hi,
 
-It is not that slow here.
+Grabbed a snapshot of GRUB2 today to test build for Debian on PowerPC,
+and discovered what seems to be simple error when enabling the affs
+code for powerpc: the affs entries in conf/powerpc*.rmk mentions xfs
+instead of affs.
 
-But I have experienced disk slowness myself.  I think I wrote to this
-list about it a while ago.  One example is using cmp for example to
-compare big files.
+The code compiles fine (with some warnings) if adjusted. I haven't
+tried booting the code yet, though (and have no need for AFFS)...
 
---
-Marco
 
+ - Jonas
+
+- --=20
+* Jonas Smedegaard - idealist og Internet-arkitekt
+* Tlf.: +45 40843136  Website: http://dr.jones.dk/
+
+ - Enden er n=E6r: http://www.shibumi.org/eoti.htm
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2 (GNU/Linux)
+
+iD8DBQFDR6AHn7DbMsAkQLgRAp+MAJ9nxvfNZZzdfHNeGzbmN5tZ6ZfyUwCfaO/M
+qSB0M8Sm94VEM+vE1YRPlJ4=3D
+=3DVPCv
+-----END PGP SIGNATURE-----
 
 
