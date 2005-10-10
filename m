@@ -1,42 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EObFF-0008Ol-AM
-	for mharc-grub-devel@gnu.org; Sun, 09 Oct 2005 09:29:41 -0400
+	id 1EOnOV-0003wz-Le
+	for mharc-grub-devel@gnu.org; Sun, 09 Oct 2005 22:28:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EObFC-0008LW-0z
-	for grub-devel@gnu.org; Sun, 09 Oct 2005 09:29:38 -0400
+	id 1EOnOT-0003uD-P0
+	for grub-devel@gnu.org; Sun, 09 Oct 2005 22:28:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EObF8-0008Ib-Id
-	for grub-devel@gnu.org; Sun, 09 Oct 2005 09:29:36 -0400
+	id 1EOnOS-0003sq-4w
+	for grub-devel@gnu.org; Sun, 09 Oct 2005 22:28:01 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EObF8-0008Hx-2i
-	for grub-devel@gnu.org; Sun, 09 Oct 2005 09:29:34 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EObF8-0008RZ-30
-	for grub-devel@gnu.org; Sun, 09 Oct 2005 09:29:34 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 2936288D4; Sun,  9 Oct 2005 15:29:33 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024)
-	with ESMTP id 20771-09; Sun,  9 Oct 2005 15:29:30 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 6D8A98878; Sun,  9 Oct 2005 15:29:30 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP
-	id 21204C048; Sun,  9 Oct 2005 15:29:30 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EOnOR-0003sn-W6
+	for grub-devel@gnu.org; Sun, 09 Oct 2005 22:28:00 -0400
+Received: from [64.233.162.204] (helo=zproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EOnOS-0006lM-2L
+	for grub-devel@gnu.org; Sun, 09 Oct 2005 22:28:00 -0400
+Received: by zproxy.gmail.com with SMTP id x7so575752nzc
+	for <grub-devel@gnu.org>; Sun, 09 Oct 2005 19:27:58 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:mime-version:content-transfer-encoding:message-id:content-type:to:from:subject:date:x-pgp-agent:x-mailer;
+	b=gL7UeDlYUJY76X731wSdFP7bEilE1h5/IClC8pDT9BYy5UxeNHvIfJn/f9eZRahK3XG0u1KGV9ikKY+k9hsU5JoZynGivuMcpXAM8UIEkeNe/SE9Ypu6FEXRRa51rna8/kbC2G8I6/J5xWTIjZcaiSj+jJhYKr40lfVKM9iqydc=
+Received: by 10.36.227.29 with SMTP id z29mr3319774nzg;
+	Sun, 09 Oct 2005 19:27:58 -0700 (PDT)
+Received: from ?192.168.1.100? ( [64.135.199.23])
+	by mx.gmail.com with ESMTP id 5sm3181165nzk.2005.10.09.19.27.56;
+	Sun, 09 Oct 2005 19:27:58 -0700 (PDT)
+Mime-Version: 1.0 (Apple Message framework v734)
+Content-Transfer-Encoding: 7bit
+Message-Id: <DFC6AEC1-38E1-4092-B565-0D03AC2D6FA8@gmail.com>
+Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
 To: grub-devel@gnu.org
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 09 Oct 2005 15:29:30 +0200
-Message-ID: <87y852hl8l.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Cc: jaime.dias@gmail.com
-Subject: SFS support
+From: Andrei Warkentin <andrey.warkentin@gmail.com>
+Date: Sun, 9 Oct 2005 21:28:35 -0500
+X-Pgp-Agent: GPGMail 1.1.1 (Tiger)
+X-Mailer: Apple Mail (2.734)
+Subject: Booting homebrew ELF kernel on NewWorld OpenFirmware 3.0?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,19 +45,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Oct 2005 13:29:39 -0000
+X-List-Received-Date: Mon, 10 Oct 2005 02:28:02 -0000
 
-Hi,
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-A few minutes ago I've added support for the SFS filesystem to CVS.
-It does not support `.'. and `..' yet, so relative symlinks might not
-work in every case.
+Hello,
 
-It was hard to do some good testing, so I hope that people who can
-will test it.  Please report bugs to me so I can fix them.
+I trying to cobble together a simple Hello World ``kernel'' on the  
+mac, and have a question concerning the booting specifics. I  
+understand that OF 3.0 groks ELF, but the ELF file should contain  
+some special information in the note section (and have the PT_NOTE  
+thing). This special information entails the values for load-base and  
+real-base (among other things) that are to be used. Here is where I  
+become confused.
 
-Thanks,
-Marco
+There are plenty of warnings on the web (*BSD sites, usually) to not  
+mess with load-base and real-base in OF 3.0, since doing so can  
+inadvertently result in overwriting OF in flash, thus bricking the  
+computer. I don't want to do that to my new iBook :-). Yet, looking  
+at BSD's ofwboot, yaboot, and NewWorld booting code in Linux, I see  
+that  all of these mess with the load-base in the note descriptor -  
+setting it to 0x4000 (which, interestingly enough is the default load- 
+base in OF 1.0.5, and not a good one for linux at that) or 0x3000. Is  
+there a reason for not leaving this at 0xffffffff thus using whatever  
+the default OF 3.0 one is? (The BSD bootloader sites assure me it's a  
+good one).
 
+I'm sorry if this a tad OT, but I realized this is probably the best  
+place to ask this question (to which I can't find an answer anywhere)  
+since you guys probably eat this stuff for lunch :-).
+
+Thank you very much and have a good day.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.2.4 (Darwin)
+
+iD8DBQFDSdHZY/rXIPQviuERAoqSAJ9CBBGasgGbTP1daGKIhAOjwJoGTQCgmUKt
+hx7Pp0UFf8LtOnx/V9XWNRA=
+=Dlgh
+-----END PGP SIGNATURE-----
 
 
