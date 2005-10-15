@@ -1,41 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EQQfG-0002sk-D2
-	for mharc-grub-devel@gnu.org; Fri, 14 Oct 2005 10:36:06 -0400
+	id 1EQaDN-0001zc-HY
+	for mharc-grub-devel@gnu.org; Fri, 14 Oct 2005 20:47:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EQQfE-0002sb-9j
-	for grub-devel@gnu.org; Fri, 14 Oct 2005 10:36:04 -0400
+	id 1EQaDM-0001zW-1I
+	for grub-devel@gnu.org; Fri, 14 Oct 2005 20:47:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EQQfD-0002sP-QM
-	for grub-devel@gnu.org; Fri, 14 Oct 2005 10:36:04 -0400
+	id 1EQaDK-0001yc-ET
+	for grub-devel@gnu.org; Fri, 14 Oct 2005 20:47:55 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EQQfD-0002sM-Mv
-	for grub-devel@gnu.org; Fri, 14 Oct 2005 10:36:03 -0400
-Received: from [63.237.90.12] (helo=mailgate.witsusa.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1EQQfD-0000tI-Ps
-	for grub-devel@gnu.org; Fri, 14 Oct 2005 10:36:03 -0400
-Received: from annapolis-dc2.witsusa.com ([192.168.70.4])
-	by mailgate.witsusa.com (SMSSMTP 4.0.0.59) with SMTP id
-	M2005101410201122356
-	for <grub-devel@gnu.org>; Fri, 14 Oct 2005 10:20:11 -0400
-Received: from SAVAGE-DC1.witsusa.com ([10.207.10.4]) by
-	annapolis-dc2.witsusa.com with Microsoft SMTPSVC(6.0.3790.211); 
-	Fri, 14 Oct 2005 10:36:12 -0400
-X-MimeOLE: Produced By Microsoft Exchange V6.5.6944.0
-Content-class: urn:content-classes:message
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EQaDK-0001yZ-BL
+	for grub-devel@gnu.org; Fri, 14 Oct 2005 20:47:54 -0400
+Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EQaDK-0002Cn-8Q
+	for grub-devel@gnu.org; Fri, 14 Oct 2005 20:47:54 -0400
+Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
+	[195.137.1.136])
+	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
+	j9F0lnci005437
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Sat, 15 Oct 2005 01:47:51 +0100
+Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.54)
+	id 1EQaDD-0001MH-RS
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 01:47:47 +0100
+Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
+	Sat, 15 Oct 2005 01:47:47 +0100 (BST)
+To: grub-devel@gnu.org
+Date: Sat, 15 Oct 2005 01:47:32 +0100
+User-Agent: KMail/1.8.2
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----_=_NextPart_001_01C5D0CC.9A743419"
-Date: Fri, 14 Oct 2005 10:36:24 -0400
-Message-ID: <BBD490245DA1DD49BB8CF95CBF4872FE0C11BB@SAVAGE-DC1.witsusa.com>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: Grub didn't register 4 gigs of RAM
-Thread-Index: AcXQzKcpYovY8GAyRuipwNeSS5uFtA==
-From: "Jacobs, Brendan D." <bjacobs@witsusa.com>
-To: <grub-devel@gnu.org>
-X-OriginalArrivalTime: 14 Oct 2005 14:36:12.0718 (UTC)
-	FILETIME=[A00F24E0:01C5D0CC]
-Subject: Grub didn't register 4 gigs of RAM
+Content-Type: multipart/signed; boundary="nextPart1413142.WNuX4OiquX";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200510150147.45096.T.E.Baldwin99@members.leeds.ac.uk>
+From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
+X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
+Subject: gzio is broken
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,94 +48,240 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Oct 2005 14:36:04 -0000
+X-List-Received-Date: Sat, 15 Oct 2005 00:47:56 -0000
 
-This is a multi-part message in MIME format.
+--nextPart1413142.WNuX4OiquX
+Content-Type: multipart/mixed;
+  boundary="Boundary-01=_lGFUDeQs4cCFriY"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-------_=_NextPart_001_01C5D0CC.9A743419
+--Boundary-01=_lGFUDeQs4cCFriY
 Content-Type: text/plain;
-	charset="us-ascii"
+  charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-I'm using a RedHat WS v4, and I just upgraded from 3 gigs of RAM to 4
-gigs.  The BIOS recognizes all 4 gigs, but the grub load doesn't seem
-to.  It still thinks there is only 3 gigs in the system.  My Linux and
-Grub versions are:=20
-=20
-Linux dogfish 2.6.9-5.0.3.ELsmp #1 SMP Mon Feb 14 10:03:50 EST 2005 i686
-i686 i386 GNU/Linux
-[root@dogfish ~]# grub --version
-grub (GNU GRUB 0.95)
-[root@dogfish ~]#
 
-I understand that there are some "mem=3D" command line arguments, but =
-I've
-seen that sometimes RedHat Linux needs to subtract 576K from the memory
-count for the kernel.  Can someone please tell me the definitive memory
-command line for grub in order for Linux to recognize all 4 gigs?
-Thanks in advance.=20
-=20
----
-Best Regards,
-Brendan Jacobs
-Senior Software Engineer (HAS-CAB)
-(301) 543-3968
-bjacobs@witsusa.com <blocked::mailto:bjacobs@witsusa.com>=20
-=20
-=20
+Problem 1: In the function test_header, the array buf is accessed via point=
+ers
+to grub_uint32_t and grub_uint16_t without ensuring correct alignment of the
+pointers.  This does not work on ARM.  Fixed by:
 
-------_=_NextPart_001_01C5D0CC.9A743419
-Content-Type: text/html;
-	charset="us-ascii"
+2005-10-15  Timothy Baldwin <T.E.Baldwin99@members.leeds.ac.uk>
+
+	* io/gzio.c (test_header): Align buf.
+
+diff -purN -x '*.mk' -x '*~' -x autom4te.cache -x configure -x '.#*' -x '*.=
+orig' -x CVS grub2-submitted/io/gzio.c grub2-split/io/gzio.c
+=2D-- grub2-submitted/io/gzio.c	2005-08-22 18:28:59.000000000 +0100
++++ grub2-split/io/gzio.c	2005-10-14 22:49:55.000000000 +0100
+@@ -165,7 +165,7 @@ typedef unsigned long ulg;
+ static int
+ test_header (grub_file_t file)
+ {
+=2D  unsigned char buf[10];
++  unsigned char buf[10] __attribute__((aligned));
+   grub_gzio_t gzio =3D file->data;
+=20
+   if (grub_file_tell (gzio->file) !=3D 0)
+
+
+
+Problem 2: Reading gzip files all at once results in corruption of the data.
+It can be exposed by this patch:
+
+diff -purN -x '*.mk' -x '*~' -x autom4te.cache -x configure -x '.#*' -x '*.=
+orig' -x CVS grub2-submitted/commands/cmp.c grub2-split/commands/cmp.c
+=2D-- grub2-submitted/commands/cmp.c	2005-08-26 09:04:11.000000000 +0100
++++ grub2-split/commands/cmp.c	2005-10-15 00:44:12.000000000 +0100
+@@ -26,7 +26,7 @@
+ #include <grub/mm.h>
+ #include <grub/gzio.h>
+=20
+=2D#define BUFFER_SIZE 512
++#define BUFFER_SIZE 1024*1024*4
+=20
+ static grub_err_t
+ grub_cmd_cmp (struct grub_arg_list *state __attribute__ ((unused)),
+
+
+Test file at:
+http://www.majoroak.f2s.com/tim/grub/downloads/grub2-20051007.tar.gz
+
+Valgrind output attached.
+
+=2D-=20
+Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
+No to software patents!    Victory to the iraqi resistance!
+
+--Boundary-01=_lGFUDeQs4cCFriY
+Content-Type: text/plain;
+  charset="us-ascii";
+  name="valgrind"
 Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+	filename="valgrind"
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<HTML><HEAD>
-<META http-equiv=3DContent-Type content=3D"text/html; =
-charset=3Dus-ascii">
-<META content=3D"MSHTML 6.00.2900.2668" name=3DGENERATOR></HEAD>
-<BODY>
-<DIV><FONT face=3DArial size=3D2><SPAN class=3D734062214-14102005>I'm =
-using a RedHat=20
-WS v4, and I just upgraded from 3 gigs of RAM to 4 gigs.&nbsp; The BIOS=20
-recognizes all 4 gigs, but the grub load doesn't seem to.&nbsp; It still =
-thinks=20
-there is only 3 gigs in the system.&nbsp; My Linux and Grub versions =
-are:=20
-</SPAN></FONT></DIV>
-<DIV><FONT face=3DArial size=3D2></FONT>&nbsp;</DIV>
-<DIV><FONT face=3DArial size=3D2>Linux dogfish 2.6.9-5.0.3.ELsmp #1 SMP =
-Mon Feb 14=20
-10:03:50 EST 2005 i686 i686 i386 GNU/Linux<BR>[root@dogfish ~]# grub=20
---version<BR>grub (GNU GRUB 0.95)<BR>[root@dogfish ~]#<BR></FONT></DIV>
-<DIV><FONT face=3DArial size=3D2><SPAN class=3D734062214-14102005>I =
-understand that=20
-there are some "mem=3D" command line arguments, but I've seen that =
-sometimes=20
-RedHat Linux needs to subtract 576K from the memory count for the =
-kernel.&nbsp;=20
-Can someone please tell me the definitive memory command line for grub =
-in order=20
-for Linux to recognize all 4 gigs?&nbsp; Thanks in advance. =
-</SPAN></FONT></DIV>
-<DIV>&nbsp;</DIV>
-<DIV align=3Dleft>
-<DIV align=3Dleft><FONT face=3DArial size=3D2>---</FONT></DIV>
-<DIV align=3Dleft><FONT face=3DArial size=3D2>Best Regards,</FONT></DIV>
-<DIV align=3Dleft><FONT face=3DArial size=3D2>Brendan =
-Jacobs</FONT></DIV>
-<DIV align=3Dleft><FONT face=3DArial><FONT size=3D2><SPAN=20
-class=3D460242812-29082005>Senior </SPAN>Software Engineer=20
-(HAS-CAB)</FONT></FONT></DIV>
-<DIV align=3Dleft><FONT face=3DArial><FONT size=3D2>(<SPAN=20
-class=3D460242812-29082005>301</SPAN>)&nbsp;<SPAN=20
-class=3D460242812-29082005>543-3968</SPAN></FONT></FONT></DIV>
-<DIV align=3Dleft><A=20
-href=3D"blocked::mailto:bjacobs@witsusa.com">bjacobs@witsusa.com</A></DIV=
->
-<DIV align=3Dleft><FONT face=3DArial size=3D2></FONT>&nbsp;</DIV></DIV>
-<DIV>&nbsp;</DIV></BODY></HTML>
+=3D=3D5120=3D=3D Memcheck, a memory error detector.
+=3D=3D5120=3D=3D Copyright (C) 2002-2005, and GNU GPL'd, by Julian Seward e=
+t al.
+=3D=3D5120=3D=3D Using LibVEX rev 1367, a library for dynamic binary transl=
+ation.
+=3D=3D5120=3D=3D Copyright (C) 2004-2005, and GNU GPL'd, by OpenWorks LLP.
+=3D=3D5120=3D=3D Using valgrind-3.0.1, a dynamic binary instrumentation fra=
+mework.
+=3D=3D5120=3D=3D Copyright (C) 2000-2005, and GNU GPL'd, by Julian Seward e=
+t al.
+=3D=3D5120=3D=3D For more details, rerun with: -v
+=3D=3D5120=3D=3D=20
+=2D-5120-- DWARF2 CFI reader: unhandled CFI instruction 0:50
+=2D-5120-- DWARF2 CFI reader: unhandled CFI instruction 0:50
+=3D=3D5120=3D=3D Conditional jump or move depends on uninitialised value(s)
+=3D=3D5120=3D=3D    at 0x1B8EC7D3: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E631C: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8F2BDD: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E7675: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E47C6: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D=20
+=3D=3D5120=3D=3D Conditional jump or move depends on uninitialised value(s)
+=3D=3D5120=3D=3D    at 0x1B8ECB13: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E631C: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8F2BDD: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E7675: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E47C6: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D=20
+=3D=3D5120=3D=3D Conditional jump or move depends on uninitialised value(s)
+=3D=3D5120=3D=3D    at 0x1B8EC6B6: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E6376: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8F2BDD: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E7675: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E47C6: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D=20
+=3D=3D5120=3D=3D Conditional jump or move depends on uninitialised value(s)
+=3D=3D5120=3D=3D    at 0x1B8EC6C2: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E6376: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8F2BDD: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E7675: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E47C6: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D=20
+=3D=3D5120=3D=3D Conditional jump or move depends on uninitialised value(s)
+=3D=3D5120=3D=3D    at 0x1B8EC7D3: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E6376: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8F2BDD: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E7675: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D    by 0x1B8E47C6: (within /lib/ld-2.3.5.so)
+=3D=3D5120=3D=3D Warning: noted but unhandled ioctl 0x1261 with no size/dir=
+ection hints
+=3D=3D5120=3D=3D    This could cause spurious value errors to appear.
+=3D=3D5120=3D=3D    See README_MISSING_SYSCALL_OR_IOCTL for guidance on wri=
+ting a proper wrapper.
+=3D=3D5120=3D=3D Warning: noted but unhandled ioctl 0x1261 with no size/dir=
+ection hints
+=3D=3D5120=3D=3D    This could cause spurious value errors to appear.
+=3D=3D5120=3D=3D    See README_MISSING_SYSCALL_OR_IOCTL for guidance on wri=
+ting a proper wrapper.
+=3D=3D5120=3D=3D Warning: noted but unhandled ioctl 0x1261 with no size/dir=
+ection hints
+=3D=3D5120=3D=3D    This could cause spurious value errors to appear.
+=3D=3D5120=3D=3D    See README_MISSING_SYSCALL_OR_IOCTL for guidance on wri=
+ting a proper wrapper.
+=3D=3D5120=3D=3D=20
+=3D=3D5120=3D=3D Invalid read of size 1
+=3D=3D5120=3D=3D    at 0x80567DA: memcpy (misc.c:42)
+=3D=3D5120=3D=3D    by 0x80534FC: grub_gzio_read (gzio.c:1200)
+=3D=3D5120=3D=3D    by 0x8055FBC: grub_file_read (file.c:125)
+=3D=3D5120=3D=3D    by 0x80498BE: grub_cmd_cmp (cmp.c:69)
+=3D=3D5120=3D=3D    by 0x805A939: grub_command_execute (command.c:249)
+=3D=3D5120=3D=3D    by 0x805A3C3: grub_cmdline_run (cmdline.c:163)
+=3D=3D5120=3D=3D    by 0x805C92D: grub_menu_run (menu.c:327)
+=3D=3D5120=3D=3D    by 0x805BD1E: grub_normal_execute (main.c:485)
+=3D=3D5120=3D=3D    by 0x805BF1D: grub_enter_normal_mode (main.c:302)
+=3D=3D5120=3D=3D    by 0x805BF8D: grub_rescue_cmd_normal (main.c:512)
+=3D=3D5120=3D=3D    by 0x8058A27: grub_enter_rescue_mode (rescue.c:591)
+=3D=3D5120=3D=3D    by 0x805FB14: main (grub-emu.c:226)
+=3D=3D5120=3D=3D  Address 0x1BAEAB8F is 1 bytes before a block of size 4096=
+ alloc'd
+=3D=3D5120=3D=3D    at 0x1B8FF8A6: malloc (vg_replace_malloc.c:149)
+=3D=3D5120=3D=3D    by 0x805FC4E: xmalloc (misc.c:71)
+=3D=3D5120=3D=3D    by 0x805484D: grub_disk_read (disk.c:160)
+=3D=3D5120=3D=3D    by 0x804BB27: grub_fat_read_data (fat.c:421)
+=3D=3D5120=3D=3D    by 0x8055FBC: grub_file_read (file.c:125)
+=3D=3D5120=3D=3D    by 0x80498A6: grub_cmd_cmp (cmp.c:68)
+=3D=3D5120=3D=3D    by 0x805A939: grub_command_execute (command.c:249)
+=3D=3D5120=3D=3D    by 0x805A3C3: grub_cmdline_run (cmdline.c:163)
+=3D=3D5120=3D=3D    by 0x805C92D: grub_menu_run (menu.c:327)
+=3D=3D5120=3D=3D    by 0x805BD1E: grub_normal_execute (main.c:485)
+=3D=3D5120=3D=3D    by 0x805BF1D: grub_enter_normal_mode (main.c:302)
+=3D=3D5120=3D=3D    by 0x805BF8D: grub_rescue_cmd_normal (main.c:512)
+=3D=3D5120=3D=3D=20
+=3D=3D5120=3D=3D Invalid read of size 1
+=3D=3D5120=3D=3D    at 0x80567D0: memcpy (misc.c:43)
+=3D=3D5120=3D=3D    by 0x80534FC: grub_gzio_read (gzio.c:1200)
+=3D=3D5120=3D=3D    by 0x8055FBC: grub_file_read (file.c:125)
+=3D=3D5120=3D=3D    by 0x80498BE: grub_cmd_cmp (cmp.c:69)
+=3D=3D5120=3D=3D    by 0x805A939: grub_command_execute (command.c:249)
+=3D=3D5120=3D=3D    by 0x805A3C3: grub_cmdline_run (cmdline.c:163)
+=3D=3D5120=3D=3D    by 0x805C92D: grub_menu_run (menu.c:327)
+=3D=3D5120=3D=3D    by 0x805BD1E: grub_normal_execute (main.c:485)
+=3D=3D5120=3D=3D    by 0x805BF1D: grub_enter_normal_mode (main.c:302)
+=3D=3D5120=3D=3D    by 0x805BF8D: grub_rescue_cmd_normal (main.c:512)
+=3D=3D5120=3D=3D    by 0x8058A27: grub_enter_rescue_mode (rescue.c:591)
+=3D=3D5120=3D=3D    by 0x805FB14: main (grub-emu.c:226)
+=3D=3D5120=3D=3D  Address 0x1BAEAB8E is 2 bytes before a block of size 4096=
+ alloc'd
+=3D=3D5120=3D=3D    at 0x1B8FF8A6: malloc (vg_replace_malloc.c:149)
+=3D=3D5120=3D=3D    by 0x805FC4E: xmalloc (misc.c:71)
+=3D=3D5120=3D=3D    by 0x805484D: grub_disk_read (disk.c:160)
+=3D=3D5120=3D=3D    by 0x804BB27: grub_fat_read_data (fat.c:421)
+=3D=3D5120=3D=3D    by 0x8055FBC: grub_file_read (file.c:125)
+=3D=3D5120=3D=3D    by 0x80498A6: grub_cmd_cmp (cmp.c:68)
+=3D=3D5120=3D=3D    by 0x805A939: grub_command_execute (command.c:249)
+=3D=3D5120=3D=3D    by 0x805A3C3: grub_cmdline_run (cmdline.c:163)
+=3D=3D5120=3D=3D    by 0x805C92D: grub_menu_run (menu.c:327)
+=3D=3D5120=3D=3D    by 0x805BD1E: grub_normal_execute (main.c:485)
+=3D=3D5120=3D=3D    by 0x805BF1D: grub_enter_normal_mode (main.c:302)
+=3D=3D5120=3D=3D    by 0x805BF8D: grub_rescue_cmd_normal (main.c:512)
+=3D=3D5120=3D=3D=20
+=3D=3D5120=3D=3D More than 30000 total errors detected.  I'm not reporting =
+any more.
+=3D=3D5120=3D=3D Final error counts will be inaccurate.  Go fix your progra=
+m!
+=3D=3D5120=3D=3D Rerun with --error-limit=3Dno to disable this cutoff.  Note
+=3D=3D5120=3D=3D that errors may occur in your program without prior warnin=
+g from
+=3D=3D5120=3D=3D Valgrind, because errors are no longer being displayed.
+=3D=3D5120=3D=3D=20
+=3D=3D5120=3D=3D=20
+=3D=3D5120=3D=3D ERROR SUMMARY: 30000 errors from 7 contexts (suppressed: 0=
+ from 0)
+=3D=3D5120=3D=3D malloc/free: in use at exit: 2874558 bytes in 1196 blocks.
+=3D=3D5120=3D=3D malloc/free: 7013 allocs, 5817 frees, 33235044 bytes alloc=
+ated.
+=3D=3D5120=3D=3D For counts of detected errors, rerun with: -v
+=3D=3D5120=3D=3D searching for pointers to 1196 not-freed blocks.
+=3D=3D5120=3D=3D checked 2965380 bytes.
+=3D=3D5120=3D=3D=20
+=3D=3D5120=3D=3D LEAK SUMMARY:
+=3D=3D5120=3D=3D    definitely lost: 60619 bytes in 85 blocks.
+=3D=3D5120=3D=3D      possibly lost: 1664 bytes in 1 blocks.
+=3D=3D5120=3D=3D    still reachable: 2812275 bytes in 1110 blocks.
+=3D=3D5120=3D=3D         suppressed: 0 bytes in 0 blocks.
+=3D=3D5120=3D=3D Use --leak-check=3Dfull to see details of leaked memory.
 
-------_=_NextPart_001_01C5D0CC.9A743419--
+--Boundary-01=_lGFUDeQs4cCFriY--
+
+--nextPart1413142.WNuX4OiquX
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2 (GNU/Linux)
+
+iD8DBQBDUFGxjXSPyZ9/z+QRAnVrAKCSJw6z6dXpyeQtMjFoMD8/P0XxEgCghe1x
+2S3DdXJ9ePHNR8UjylK28c4=
+=7VJz
+-----END PGP SIGNATURE-----
+
+--nextPart1413142.WNuX4OiquX--
 
 
