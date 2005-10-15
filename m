@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EQpNe-0004JN-WB
-	for mharc-grub-devel@gnu.org; Sat, 15 Oct 2005 12:59:35 -0400
+	id 1EQprk-0000An-Rg
+	for mharc-grub-devel@gnu.org; Sat, 15 Oct 2005 13:30:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EQpNd-0004J0-Gn
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 12:59:33 -0400
+	id 1EQpri-0000Ah-VY
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 13:30:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EQpNc-0004HE-21
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 12:59:33 -0400
+	id 1EQprh-0000AV-GQ
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 13:30:38 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EQpNb-0004HA-Vb
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 12:59:32 -0400
-Received: from [72.14.204.204] (helo=qproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EQpNc-0004fa-7g
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 12:59:32 -0400
-Received: by qproxy.gmail.com with SMTP id e14so526662qbc
-	for <grub-devel@gnu.org>; Sat, 15 Oct 2005 09:59:30 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:reply-to:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=IweF4Dr31Oo2GhVXAqDapXQBo1vpelLQ9FGoRnxA7Upf7ud3WRXiPHndOQkgwHIQRZ1oK2JzCQNahbBvHEbM9Aqxu4sMzwz+K772xxfeBAzOrKsw+7IHc0JsN16yalraqvjvoauyz1h1wD64V3ybB3BY3mCrQj0PHKcQhMczOew=
-Received: by 10.65.145.8 with SMTP id x8mr626866qbn;
-	Sat, 15 Oct 2005 09:59:30 -0700 (PDT)
-Received: by 10.65.154.8 with HTTP; Sat, 15 Oct 2005 09:59:30 -0700 (PDT)
-Message-ID: <a6265da20510150959y378c3040h3ff8e36fef855e74@mail.gmail.com>
-Date: Sat, 15 Oct 2005 12:59:30 -0400
-From: Dennis Clarke <blastwave@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EQprh-0000AS-DA
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 13:30:37 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EQprh-0006JA-EW
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 13:30:37 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 341BD3C006286
+	for <grub-devel@gnu.org>; Sat, 15 Oct 2005 22:00:00 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	15 Oct 05 19:59:59 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <Pine.LNX.4.63.0510151240300.11172@localhost.localdomain>
+Date: Sat, 15 Oct 2005 19:30:34 +0200
+User-Agent: KMail/1.7.2
+References: <874q861b0z.fsf@student.han.nl>
+	<200509290112.15925.okuji@enbug.org>
+	<200510151128.47724.okuji@enbug.org>
+In-Reply-To: <200510151128.47724.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <Pine.LNX.4.63.0510151240300.11172@localhost.localdomain>
-Subject: Re: Fun abusing grub...
+Message-Id: <200510151930.34841.okuji@enbug.org>
+Subject: Re: XFS support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,18 +46,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Oct 2005 16:59:33 -0000
+X-List-Received-Date: Sat, 15 Oct 2005 17:30:39 -0000
 
-T24gMTAvMTUvMDUsIENocmlzdG9waGVyIENhbGR3ZWxsIDxDQ2FsZHdlbGxAc3VzY29tLW1haW5l
-Lm5ldD4gd3JvdGU6Cj4gR3JlZXRpbmdzLAo+Cj4gSSBkaWRuJ3QgdHJ5IHRvIGJyZWFrIGFueSBy
-ZWNvcmRzLCBidXQgSSBkaWQgdHJ5IHRvIG1ha2UgYSBnb29kCj4gcmVmZXJlbmNlIG1hY2hpbmUg
-Zm9yIGVhY2ggb2YgdGhlc2Ugb3BlcmF0aW5nIHN5c3RlbXMgYW5kCj4gZ2V0IHJlYWwgZXhwZXJp
-ZW5jZSBhYm91dCBoYW5kbGluZyByZWFsIGRldmljZXMuCj4KPiBFbmNsb3NlZCwgcmVhZCB0aGUg
-dG91Y2hpbmcgdGFsZSBvZiBteSBhdHRlbXB0cyBhdCBpbnN0YWxsaW5nCj4gOSBkaWZmZXJlbnQg
-b3BlcmF0aW5nIHN5c3RlbXMgdW5kZXIgR3J1Yi4KPgoKVGhpcyBpcyBqdXN0IGEgc3R1bm5pbmcg
-ZXhlcmNpc2UuICBSZWFsbHkuICBJIGFtIGFtYXplZCB0aGF0IHlvdSBoYWQKdGhlIHRpbWUgYW5k
-IHBhdGllbmNlIHRvIGZpZ2h0IHlvdXIgd2F5IHRocm91Z2ggdGhpcyBhbmQgYXMgZmFyIGFzIEkK
-YW0gY29uY2VybmVkIHlvdSBwcm9iYWJseSBoYXZlIHRoZSB3b3JsZCByZWNvcmQgZm9yIG11bHRp
-cGxlIE9TJ3Mgb24gYQpzaW5nbGUgTGFwVG9wLgoKRGVubmlzCg==
+On Saturday 15 October 2005 11:28 am, Yoshinori K. Okuji wrote:
+> grub> cat /home/yo/hobby/grub2/objs/fs-menu.lst
+> error: attempt to seek outside of the file
+>
+> I will take a look at this problem.
+
+Sorry. This problem was not concerned with XFS at all. It was due to a small 
+bug in grub_file_seek. I apologize that I assumed that everything buggy was 
+because of XFS blindly.
+
+Okuji
 
 
