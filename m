@@ -1,47 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EQt2I-0004T9-2E
-	for mharc-grub-devel@gnu.org; Sat, 15 Oct 2005 16:53:46 -0400
+	id 1EQucO-0007DI-TQ
+	for mharc-grub-devel@gnu.org; Sat, 15 Oct 2005 18:35:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EQt2H-0004T3-6e
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 16:53:45 -0400
+	id 1EQucM-0007C7-PJ
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:35:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EQt2F-0004Sr-Le
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 16:53:44 -0400
+	id 1EQucL-0007BO-FF
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:35:05 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EQt2F-0004So-Ir
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 16:53:43 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EQt2F-0006tk-OF
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 16:53:43 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id B7E7C88C6
-	for <grub-devel@gnu.org>; Sat, 15 Oct 2005 22:53:42 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 13556-01 for <grub-devel@gnu.org>;
-	Sat, 15 Oct 2005 22:53:41 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id B200D8891
-	for <grub-devel@gnu.org>; Sat, 15 Oct 2005 22:53:41 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 7746FC04C
-	for <grub-devel@gnu.org>; Sat, 15 Oct 2005 22:53:41 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EQucL-0007BK-9q
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:35:05 -0400
+Received: from [64.233.162.198] (helo=zproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EQucL-0003AQ-CD
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:35:05 -0400
+Received: by zproxy.gmail.com with SMTP id k1so44352nzf
+	for <grub-devel@gnu.org>; Sat, 15 Oct 2005 15:35:04 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:mime-version:in-reply-to:references:x-gpgmail-state:content-type:message-id:content-transfer-encoding:from:subject:date:to:x-mailer;
+	b=Ag8POzhayequwE5gAthnZaibQmYzuJDYW/fbEE8KLGHWA0/jwoUEmxGyGWzUh2gT0RZV1h4Hzf0k+lljkQ3durNuJtChiSgvCjceyxuGpOx5o1dV2iAhMlbcJnEVzkHBFS+pwG4ADMWookgsf0e4fQiIGBuuT97kkPPAz3/JiR0=
+Received: by 10.36.31.6 with SMTP id e6mr2686974nze;
+	Sat, 15 Oct 2005 15:35:04 -0700 (PDT)
+Received: from ?192.168.1.100? ( [64.135.199.23])
+	by mx.gmail.com with ESMTP id c1sm2072844nzd.2005.10.15.15.35.03;
+	Sat, 15 Oct 2005 15:35:03 -0700 (PDT)
+Mime-Version: 1.0 (Apple Message framework v734)
+In-Reply-To: <20051010080833.GA16728@suse.de>
+References: <DFC6AEC1-38E1-4092-B565-0D03AC2D6FA8@gmail.com>
+	<20051010080833.GA16728@suse.de>
+X-Gpgmail-State: !signed
+Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
+Message-Id: <6E73DB97-3B15-4A08-BFA6-3713A5D7830B@gmail.com>
+Content-Transfer-Encoding: 7bit
+From: Andrei Warkentin <andrey.warkentin@gmail.com>
+Date: Sat, 15 Oct 2005 17:35:02 -0500
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200510150147.45096.T.E.Baldwin99@members.leeds.ac.uk>
-	<200510151007.24103.okuji@enbug.org>
-	<200510151934.11795.okuji@enbug.org>
-	<200510152055.13526.T.E.Baldwin99@members.leeds.ac.uk>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sat, 15 Oct 2005 22:53:48 +0200
-In-Reply-To: <200510152055.13526.T.E.Baldwin99@members.leeds.ac.uk> (Timothy
-	Baldwin's message of "Sat, 15 Oct 2005 20:55:13 +0100")
-Message-ID: <877jceh57n.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: gzio is broken
+X-Mailer: Apple Mail (2.734)
+Subject: Re: Booting homebrew ELF kernel on NewWorld OpenFirmware 3.0?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,33 +48,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Oct 2005 20:53:45 -0000
+X-List-Received-Date: Sat, 15 Oct 2005 22:35:07 -0000
 
-Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
+Thanks for your help. Right now I've gotten to the point where I can  
+print ``hello world'' and exit back to OpenFirmware.
+It is interesting though that I cannot ``boot'' it again (or for that  
+matter launch BootX and procede back into OS X) until I reboot the  
+machine.
+When I boot my own kernel again I get a CLAIM Failed. When I boot  
+BootX I get ``illegal instruction executed``. As far as I understand,  
+it is because OF CLAIMed the memory area where it was loading my  
+image, and after my kernel quit, that area was still CLAIMed by OF,  
+so it couldn't CLAIM it again. Is there some way of convincing OF to  
+free up the memory it just gobbled up, after my kernel had exited?
 
-> On Saturday 15 Oct 2005 18:34, Yoshinori K. Okuji wrote:
->> On Saturday 15 October 2005 10:07 am, Yoshinori K. Okuji wrote:
->> > > Problem 2: Reading gzip files all at once results in corruption of the
->> > > data. It can be exposed by this patch:
->> >
->> > Can you investigate this problem?
+Thanks again.
+
+On Oct 10, 2005, at 3:08 AM, Olaf Hering wrote:
+
+>  On Sun, Oct 09, Andrei Warkentin wrote:
+>
+>
+>> I trying to cobble together a simple Hello World ``kernel'' on the
+>> mac, and have a question concerning the booting specifics. I
+>> understand that OF 3.0 groks ELF, but the ELF file should contain
+>> some special information in the note section (and have the PT_NOTE
+>> thing). This special information entails the values for load-base and
+>> real-base (among other things) that are to be used. Here is where I
+>> become confused.
 >>
->> I don't see any problem on my laptop (i386). So this might be specific to
->> ARM.
 >
-> It isn't, the problem shows up on my i386 desktop in grub-emu. On i386 at least,
-> it shows up with a clean source + patch from my last email:
+> Noone except IBM CHRP cares about the PT_NOTE.
+> Proof: yaboot doesnt have one, and yaboot works fine for everyone.
 >
-> grub> cmp /grub2-20051007.tar /grub2-20051007.tar.gz
-> Compare `/grub2-20051007.tar' and `/grub2-20051007.tar.gz':
-> Differ at the offset 65536: 0x63 [/grub2-20051007.tar], 0x0 [/grub2-20051007.tar.gz]
-
-This could even be a filesystem bug or disk bug.  Can you try copying
-these files so two new files are created and compare those.  In that
-case you could see if the difference is on the same position.
-
---
-Marco
+> -- 
+> short story of a lazy sysadmin:
+>  alias appserv=wotan
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
 
