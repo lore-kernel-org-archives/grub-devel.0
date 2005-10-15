@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EQucO-0007DI-TQ
-	for mharc-grub-devel@gnu.org; Sat, 15 Oct 2005 18:35:09 -0400
+	id 1EQurq-0004zB-3R
+	for mharc-grub-devel@gnu.org; Sat, 15 Oct 2005 18:51:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EQucM-0007C7-PJ
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:35:07 -0400
+	id 1EQuro-0004yg-4s
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:51:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EQucL-0007BO-FF
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:35:05 -0400
+	id 1EQurn-0004yQ-JI
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:51:03 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EQucL-0007BK-9q
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:35:05 -0400
-Received: from [64.233.162.198] (helo=zproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EQucL-0003AQ-CD
-	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:35:05 -0400
-Received: by zproxy.gmail.com with SMTP id k1so44352nzf
-	for <grub-devel@gnu.org>; Sat, 15 Oct 2005 15:35:04 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:mime-version:in-reply-to:references:x-gpgmail-state:content-type:message-id:content-transfer-encoding:from:subject:date:to:x-mailer;
-	b=Ag8POzhayequwE5gAthnZaibQmYzuJDYW/fbEE8KLGHWA0/jwoUEmxGyGWzUh2gT0RZV1h4Hzf0k+lljkQ3durNuJtChiSgvCjceyxuGpOx5o1dV2iAhMlbcJnEVzkHBFS+pwG4ADMWookgsf0e4fQiIGBuuT97kkPPAz3/JiR0=
-Received: by 10.36.31.6 with SMTP id e6mr2686974nze;
-	Sat, 15 Oct 2005 15:35:04 -0700 (PDT)
-Received: from ?192.168.1.100? ( [64.135.199.23])
-	by mx.gmail.com with ESMTP id c1sm2072844nzd.2005.10.15.15.35.03;
-	Sat, 15 Oct 2005 15:35:03 -0700 (PDT)
-Mime-Version: 1.0 (Apple Message framework v734)
-In-Reply-To: <20051010080833.GA16728@suse.de>
-References: <DFC6AEC1-38E1-4092-B565-0D03AC2D6FA8@gmail.com>
-	<20051010080833.GA16728@suse.de>
-X-Gpgmail-State: !signed
-Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
-Message-Id: <6E73DB97-3B15-4A08-BFA6-3713A5D7830B@gmail.com>
-Content-Transfer-Encoding: 7bit
-From: Andrei Warkentin <andrey.warkentin@gmail.com>
-Date: Sat, 15 Oct 2005 17:35:02 -0500
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.734)
-Subject: Re: Booting homebrew ELF kernel on NewWorld OpenFirmware 3.0?
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EQurn-0004yH-FG
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:51:03 -0400
+Received: from [66.63.88.58] (helo=localhost.localdomain)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EQurn-0003pY-JO
+	for grub-devel@gnu.org; Sat, 15 Oct 2005 18:51:03 -0400
+Received: from localhost.localdomain (bailey-island [127.0.0.1])
+	by localhost.localdomain (8.13.4/8.13.4) with ESMTP id j9FMoUGf014644; 
+	Sat, 15 Oct 2005 18:50:30 -0400
+Received: (from chris@localhost)
+	by localhost.localdomain (8.13.4/8.13.4/Submit) id j9FMoTIZ014643;
+	Sat, 15 Oct 2005 18:50:29 -0400
+X-Authentication-Warning: localhost.localdomain: chris set sender to
+	CCaldwell@Suscom-Maine.net using -f
+Date: Sat, 15 Oct 2005 18:50:29 -0400 (EDT)
+From: Christopher Caldwell <CCaldwell@Suscom-Maine.net>
+X-X-Sender: chris@localhost.localdomain
+To: "Yoshinori K. Okuji" <okuji@enbug.org>
+In-Reply-To: <200510151935.32540.okuji@enbug.org>
+Message-ID: <Pine.LNX.4.63.0510151844560.14562@localhost.localdomain>
+References: <Pine.LNX.4.63.0510151240300.11172@localhost.localdomain>
+	<a6265da20510150959y378c3040h3ff8e36fef855e74@mail.gmail.com>
+	<200510151935.32540.okuji@enbug.org>
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: Fun abusing grub...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,42 +47,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Oct 2005 22:35:07 -0000
+X-List-Received-Date: Sat, 15 Oct 2005 22:51:04 -0000
 
-Thanks for your help. Right now I've gotten to the point where I can  
-print ``hello world'' and exit back to OpenFirmware.
-It is interesting though that I cannot ``boot'' it again (or for that  
-matter launch BootX and procede back into OS X) until I reboot the  
-machine.
-When I boot my own kernel again I get a CLAIM Failed. When I boot  
-BootX I get ``illegal instruction executed``. As far as I understand,  
-it is because OF CLAIMed the memory area where it was loading my  
-image, and after my kernel quit, that area was still CLAIMed by OF,  
-so it couldn't CLAIM it again. Is there some way of convincing OF to  
-free up the memory it just gobbled up, after my kernel had exited?
+Greetings,
 
-Thanks again.
+The major thing preventing me from installing more was simply the amount
+of disk space on this poor thing.  I wanted to have reasonably full
+installations (since this is a reference machine).  Given smaller
+subsets of the varios OSs, I could surely have done more...
 
-On Oct 10, 2005, at 3:08 AM, Olaf Hering wrote:
+I would like to have installed Solaris, OS2 and perhaps a few more Windows
+like thingies but it wasn't going to happen.
 
->  On Sun, Oct 09, Andrei Warkentin wrote:
->
->
->> I trying to cobble together a simple Hello World ``kernel'' on the
->> mac, and have a question concerning the booting specifics. I
->> understand that OF 3.0 groks ELF, but the ELF file should contain
->> some special information in the note section (and have the PT_NOTE
->> thing). This special information entails the values for load-base and
->> real-base (among other things) that are to be used. Here is where I
->> become confused.
+In any case, to the coders (and contributors) of GRUB, I thank you!
+
+--Chris
+
+On Sat, 15 Oct 2005, Yoshinori K. Okuji wrote:
+
+> On Saturday 15 October 2005 06:59 pm, Dennis Clarke wrote:
+>> On 10/15/05, Christopher Caldwell <CCaldwell@suscom-maine.net> wrote:
+>>> Greetings,
+>>>
+>>> I didn't try to break any records, but I did try to make a good
+>>> reference machine for each of these operating systems and
+>>> get real experience about handling real devices.
+>>>
+>>> Enclosed, read the touching tale of my attempts at installing
+>>> 9 different operating systems under Grub.
 >>
+>> This is just a stunning exercise.  Really.  I am amazed that you had
+>> the time and patience to fight your way through this and as far as I
+>> am concerned you probably have the world record for multiple OS's on a
+>> single LapTop.
 >
-> Noone except IBM CHRP cares about the PT_NOTE.
-> Proof: yaboot doesnt have one, and yaboot works fine for everyone.
+> IIRC, I have seen an article about 12 OSes. This might not have been a laptop,
+> though.
 >
-> -- 
-> short story of a lazy sysadmin:
->  alias appserv=wotan
+> Okuji
 >
 >
 > _______________________________________________
@@ -91,6 +92,5 @@ On Oct 10, 2005, at 3:08 AM, Olaf Hering wrote:
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 >
-
 
 
