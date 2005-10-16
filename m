@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EREBM-0006bo-W2
-	for mharc-grub-devel@gnu.org; Sun, 16 Oct 2005 15:28:33 -0400
+	id 1EREPI-0002l8-51
+	for mharc-grub-devel@gnu.org; Sun, 16 Oct 2005 15:42:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EREBL-0006aG-Vm
-	for grub-devel@gnu.org; Sun, 16 Oct 2005 15:28:32 -0400
+	id 1EREP3-0002fd-5a
+	for grub-devel@gnu.org; Sun, 16 Oct 2005 15:42:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EREBK-0006YY-HE
-	for grub-devel@gnu.org; Sun, 16 Oct 2005 15:28:31 -0400
+	id 1EREOz-0002eu-QT
+	for grub-devel@gnu.org; Sun, 16 Oct 2005 15:42:38 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EREBK-0006YO-Dp
-	for grub-devel@gnu.org; Sun, 16 Oct 2005 15:28:30 -0400
-Received: from [64.233.184.199] (helo=wproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EREBK-0002zl-GK
-	for grub-devel@gnu.org; Sun, 16 Oct 2005 15:28:30 -0400
-Received: by wproxy.gmail.com with SMTP id 71so369260wri
-	for <grub-devel@gnu.org>; Sun, 16 Oct 2005 12:28:29 -0700 (PDT)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EREOw-0002en-NX
+	for grub-devel@gnu.org; Sun, 16 Oct 2005 15:42:34 -0400
+Received: from [72.14.204.199] (helo=qproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EREOw-0003e9-Tt
+	for grub-devel@gnu.org; Sun, 16 Oct 2005 15:42:35 -0400
+Received: by qproxy.gmail.com with SMTP id e14so682146qbc
+	for <grub-devel@gnu.org>; Sun, 16 Oct 2005 12:42:33 -0700 (PDT)
 DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=gK7N+GLO8ZidJ1Lf12FCZe2cM9fliesvqcnXg/FwWWVdTR7t4oMei/r1tskx/pO6EYiCB/KsDPfPHlnhRVeLVn9473d5heWvWLhjnxmYotmUUmv6M90NzeTqB4bhHr5KO5dwhiypj30Q1WUARPxunenN9dMo4OYIKDevaqCxRGg=
-Received: by 10.54.76.12 with SMTP id y12mr1531997wra;
-	Sun, 16 Oct 2005 12:28:29 -0700 (PDT)
-Received: by 10.54.102.16 with HTTP; Sun, 16 Oct 2005 12:28:29 -0700 (PDT)
-Message-ID: <c7dddeaa0510161228m1b4c8977hb80e4b50dda692a0@mail.gmail.com>
-Date: Sun, 16 Oct 2005 21:28:29 +0200
-From: Cyril Plisko <cyril.plisko@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <a6265da20510161217o25c1fc0ye27325b3190e0c13@mail.gmail.com>
+	h=received:message-id:date:from:organization:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=WVdNs0xJ9PdVokjgvoIgs5mcEfHOBP1O/n8rGf0y9yd+REy1sQ9aJahRynjl/A3zKgCxTjuNyDZsvxpzKXgsB4zmWU98pZc637tMn+ekpIPq6kcY/N72ZojdHydaj/YdotNkgYbke2pwiMDlwLpvKeBQjvU/aMZ0hPhQdUMYDGg=
+Received: by 10.65.123.6 with SMTP id a6mr1374940qbn;
+	Sun, 16 Oct 2005 12:42:33 -0700 (PDT)
+Received: from ?192.168.0.130? ( [71.255.85.86])
+	by mx.gmail.com with ESMTP id f16sm993806qba.2005.10.16.12.42.32;
+	Sun, 16 Oct 2005 12:42:33 -0700 (PDT)
+Message-ID: <4352ACF1.8050908@gmail.com>
+Date: Sun, 16 Oct 2005 15:41:37 -0400
+From: Joe Ciccone <jciccone@gmail.com>
+Organization: Crazy Eye Soft
+User-Agent: Mozilla Thunderbird 1.0.6 (X11/20050925)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <200510152015.33096.okuji@enbug.org>
-	<c7dddeaa0510151557q6286bbe2h765a3ddee01bc8d4@mail.gmail.com>
-	<873bn1heag.fsf@student.han.nl>
-	<a6265da20510161217o25c1fc0ye27325b3190e0c13@mail.gmail.com>
-Subject: Re: [SFS breaks PPC build] Re: GRUB 1.91 is released
+In-Reply-To: <200510152015.33096.okuji@enbug.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Subject: Re: GRUB 1.91 is released
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,40 +48,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Oct 2005 19:28:32 -0000
+X-List-Received-Date: Sun, 16 Oct 2005 19:42:42 -0000
 
-On 10/16/05, Dennis Clarke <blastwave@gmail.com> wrote:
-> On 10/16/05, Marco Gerards <metgerards@student.han.nl> wrote:
-> > Cyril Plisko <cyril.plisko@gmail.com> writes:
-> >
-> > > apparently sfs addition breaks PPC build. The attached patch fixed it=
- for me,
-> > > but I am not sure I didn't miss something important.
-> >
-> > Right.  I committed a patch that changed powerpc-ieee1275.rmk, but it
-> > seems that powerpc-ieee1275.mk was not regenerated.  If you had ruby
-> > installed that would've happened automatically.
-> >
-> > I just committed the regenerated powerpc-ieee1275.mk to CVS.
-> >
->
-> Does this mean that I can pull a new download from CVS and then build
-> on PowerPC without issue now ?
+Yoshinori K. Okuji wrote:.
+
+>* Add support for x86_64.
 >
 
-Should work [it did for me :) on Peg with Gentoo]
-
-Cyril
-
-
-> Dennis
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
+I am curious if support for x86_64 still uses -m32 in the build process,
+and if so, why?
 
 
