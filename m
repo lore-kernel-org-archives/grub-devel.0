@@ -1,35 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ERGMv-0004J3-Hd
-	for mharc-grub-devel@gnu.org; Sun, 16 Oct 2005 17:48:37 -0400
+	id 1ERGkk-0005oy-EJ
+	for mharc-grub-devel@gnu.org; Sun, 16 Oct 2005 18:13:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ERGMt-0004Iy-VY
-	for grub-devel@gnu.org; Sun, 16 Oct 2005 17:48:36 -0400
+	id 1ERGkj-0005ot-Hk
+	for grub-devel@gnu.org; Sun, 16 Oct 2005 18:13:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ERGMs-0004Il-A5
-	for grub-devel@gnu.org; Sun, 16 Oct 2005 17:48:35 -0400
+	id 1ERGki-0005og-2F
+	for grub-devel@gnu.org; Sun, 16 Oct 2005 18:13:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ERGMs-0004Ii-73
-	for grub-devel@gnu.org; Sun, 16 Oct 2005 17:48:34 -0400
-Received: from [64.233.184.192] (helo=wproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ERGMs-0002oa-Eh
-	for grub-devel@gnu.org; Sun, 16 Oct 2005 17:48:34 -0400
-Received: by wproxy.gmail.com with SMTP id 71so374342wri
-	for <grub-devel@gnu.org>; Sun, 16 Oct 2005 14:48:33 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=eHIPnaKhS0ggV4fDYp82dsTSP+puD8Wjdh8C50k21ED8Sg4j5aP8RpBED5LTKMkAx0qTClDRMgaWDJnjpWGshFUHvvLOg1ERX5iDasvGxMwHQKZ3bQBFbX1WrUgk/zbN57LUpW2TcFS+d9ZkKYlKCFgCw8HU8LsRpN+BJ4C1YxQ=
-Received: by 10.54.152.7 with SMTP id z7mr1551968wrd;
-	Sun, 16 Oct 2005 14:48:33 -0700 (PDT)
-Received: by 10.54.102.16 with HTTP; Sun, 16 Oct 2005 14:48:33 -0700 (PDT)
-Message-ID: <c7dddeaa0510161448m401a6187nc9a4f11a7a2749e2@mail.gmail.com>
-Date: Sun, 16 Oct 2005 23:48:33 +0200
-From: Cyril Plisko <cyril.plisko@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ERGkh-0005od-UN
+	for grub-devel@gnu.org; Sun, 16 Oct 2005 18:13:12 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ERGkh-0004Ax-RI
+	for grub-devel@gnu.org; Sun, 16 Oct 2005 18:13:12 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 36EE78B38
+	for <grub-devel@gnu.org>; Mon, 17 Oct 2005 00:13:11 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 23417-01 for <grub-devel@gnu.org>;
+	Mon, 17 Oct 2005 00:13:10 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 463988AB9
+	for <grub-devel@gnu.org>; Mon, 17 Oct 2005 00:13:10 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id F1F30C045
+	for <grub-devel@gnu.org>; Mon, 17 Oct 2005 00:13:09 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87vezx9m5e.fsf@student.han.nl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
 References: <200510152015.33096.okuji@enbug.org>
 	<c7dddeaa0510151557q6286bbe2h765a3ddee01bc8d4@mail.gmail.com>
 	<873bn1heag.fsf@student.han.nl>
@@ -38,6 +36,16 @@ References: <200510152015.33096.okuji@enbug.org>
 	<87zmp99nfa.fsf@student.han.nl>
 	<c7dddeaa0510161428j207b094s6229d3f93b992700@mail.gmail.com>
 	<87vezx9m5e.fsf@student.han.nl>
+	<c7dddeaa0510161448m401a6187nc9a4f11a7a2749e2@mail.gmail.com>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Mon, 17 Oct 2005 00:13:20 +0200
+In-Reply-To: <c7dddeaa0510161448m401a6187nc9a4f11a7a2749e2@mail.gmail.com>
+	(Cyril Plisko's message of "Sun, 16 Oct 2005 23:48:33 +0200")
+Message-ID: <87mzl99klb.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: [SFS breaks PPC build] Re: GRUB 1.91 is released
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,61 +59,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Oct 2005 21:48:36 -0000
+X-List-Received-Date: Sun, 16 Oct 2005 22:13:13 -0000
 
-On 10/16/05, Marco Gerards <metgerards@student.han.nl> wrote:
-> Cyril Plisko <cyril.plisko@gmail.com> writes:
->
-> > On 10/16/05, Marco Gerards <metgerards@student.han.nl> wrote:
-> >> Cyril Plisko <cyril.plisko@gmail.com> writes:
-> >>
-> >> >> > I just committed the regenerated powerpc-ieee1275.mk to CVS.
-> >> >> >
-> >> >>
-> >> >> Does this mean that I can pull a new download from CVS and then bui=
-ld
-> >> >> on PowerPC without issue now ?
-> >> >>
-> >> >
-> >> > Should work [it did for me :) on Peg with Gentoo]
-> >>
-> >> How does it work for you on your pegasos and what kind of pegasos do
-> >> you have?  We receive quite little feedback and I don't know many
-> >> people using GRUB 2 on the pegasos.  So I'm quite interested in bug
-> >> reports, missing features, etc. (also for other systems of course)
-> >
-> > It compiles (under Linux) and boots into GRUB prompt. I didn't play
-> > with loading Linux kernel yet. Frankly speaking my primary interest
-> > is loading Solaris (unfortunately we are quite far from it yet), so I n=
-ever
-> > invested too much time into loadin Linux with it.
->
-> How is solaris booted?  Are you a solaris developer?  If so it might
-> be interesting to find a group of people interested in multiboot,
-> assuming solaris developers are interested in that.
->
-
-Marco,
-
-yes I am a Solaris developer. [Open]Solaris x86 uses grub legacy to boot.
-And our plans for Polaris involve using GRUB2 in order to reuse as much
-code as possible. Multiboot naturally is a part of the game. And extending
-it to PPC arch is a necessary step. I heard that there are plans to eventua=
-lly
-migrate SPARC boot to GRUB too.
-
-Cyril
+Cyril Plisko <cyril.plisko@gmail.com> writes:
 
 
-> --
-> Marco
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Hi Cyril,
+
+> yes I am a Solaris developer. [Open]Solaris x86 uses grub legacy to boot.
+> And our plans for Polaris involve using GRUB2 in order to reuse as much
+> code as possible. Multiboot naturally is a part of the game. And extending
+> it to PPC arch is a necessary step. I heard that there are plans to eventually
+> migrate SPARC boot to GRUB too.
+
+As GRUB 2 is ported to the ultra sparc64 it might be wise for us (GRUB
+and solaris developers) to talk about multiboot.  Of course other
+parties might be interested as well (the Hurd uses multiboot, for
+example).
+
+Anyway, what is important for you is that we are thinking about a
+portable multiboot and that there is also a sparc port in the making.
+
+--
+Marco
+
+
 
 
