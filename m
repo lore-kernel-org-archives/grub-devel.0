@@ -1,54 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ERZUp-0002Pe-Nt
-	for mharc-grub-devel@gnu.org; Mon, 17 Oct 2005 14:14:03 -0400
+	id 1ERpxd-0001Ro-2V
+	for mharc-grub-devel@gnu.org; Tue, 18 Oct 2005 07:48:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ERZUo-0002PZ-O1
-	for grub-devel@gnu.org; Mon, 17 Oct 2005 14:14:02 -0400
+	id 1ERpxZ-0001R6-KD
+	for grub-devel@gnu.org; Tue, 18 Oct 2005 07:48:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ERZUn-0002PN-3C
-	for grub-devel@gnu.org; Mon, 17 Oct 2005 14:14:02 -0400
+	id 1ERpxX-0001QB-3Z
+	for grub-devel@gnu.org; Tue, 18 Oct 2005 07:48:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ERZUm-0002PK-VV
-	for grub-devel@gnu.org; Mon, 17 Oct 2005 14:14:01 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ERZUm-0002kD-PA
-	for grub-devel@gnu.org; Mon, 17 Oct 2005 14:14:01 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 4ED0885C0
-	for <grub-devel@gnu.org>; Mon, 17 Oct 2005 20:13:59 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 25463-09 for <grub-devel@gnu.org>;
-	Mon, 17 Oct 2005 20:13:58 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 6A0CC852E
-	for <grub-devel@gnu.org>; Mon, 17 Oct 2005 20:13:58 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 31E76C048
-	for <grub-devel@gnu.org>; Mon, 17 Oct 2005 20:13:58 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200510152015.33096.okuji@enbug.org>
-	<c7dddeaa0510151557q6286bbe2h765a3ddee01bc8d4@mail.gmail.com>
-	<873bn1heag.fsf@student.han.nl>
-	<a6265da20510161217o25c1fc0ye27325b3190e0c13@mail.gmail.com>
-	<c7dddeaa0510161228m1b4c8977hb80e4b50dda692a0@mail.gmail.com>
-	<87zmp99nfa.fsf@student.han.nl>
-	<c7dddeaa0510161428j207b094s6229d3f93b992700@mail.gmail.com>
-	<87vezx9m5e.fsf@student.han.nl>
-	<c7dddeaa0510161448m401a6187nc9a4f11a7a2749e2@mail.gmail.com>
-	<87mzl99klb.fsf@student.han.nl> <43535305.3050002@bartgrantham.com>
-	<4353D881.3090503@yahoo.fr> <4353E6E9.8020105@bartgrantham.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Mon, 17 Oct 2005 20:13:59 +0200
-In-Reply-To: <4353E6E9.8020105@bartgrantham.com> (Bart Grantham's message of
-	"Mon, 17 Oct 2005 14:01:13 -0400")
-Message-ID: <87zmp8xb88.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: Sparc bootblock
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ERpxW-0001Q7-SI
+	for grub-devel@gnu.org; Tue, 18 Oct 2005 07:48:46 -0400
+Received: from [193.144.10.37] (helo=relay3.udl.es)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1ERpxW-0006Bc-Rm
+	for grub-devel@gnu.org; Tue, 18 Oct 2005 07:48:47 -0400
+Received: from jupiter.udl.net (jupiter.udl.net [172.16.2.2])
+	by relay3.udl.es (8.13.4/8.13.4) with ESMTP id j9IBmRZW011183
+	for <grub-devel@gnu.org>; Tue, 18 Oct 2005 13:48:32 +0200
+Received: from eps33-01 (eup33_01 [172.16.2.100])
+	by jupiter.udl.net (8.11.7p1+Sun/8.11.6) with ESMTP id j9IBbIV13654
+	for <grub-devel@gnu.org>; Tue, 18 Oct 2005 13:37:37 +0200 (MET DST)
+Date: Tue, 18 Oct 2005 13:37:36 +0200
+From: "adrian15" <adrian15@raulete.net>
+To: grub-devel@gnu.org
+In-Reply-To: <200510151643.j9FGhN4S019226@dell01.dinaserver.com>
+References: <200510151643.j9FGhN4S019226@dell01.dinaserver.com>
+Message-ID: <jbm.20051018133736.674087c2@eps33-01>
+X-Mailer: JBMail 3.2
+X-Virus-Scanned: ClamAV version 0.86.1,
+	clamav-milter version 0.86 on relay3.udl.es
+X-Virus-Status: Clean
+Subject: Re: Fun abusing grub...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,33 +43,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Oct 2005 18:14:02 -0000
+X-List-Received-Date: Tue, 18 Oct 2005 11:48:50 -0000
 
-Bart Grantham <bart-grubdevel@bartgrantham.com> writes:
+> 
+> Greetings,
+> 
+> I didn't try to break any records, but I did try to make a good
+> reference machine for each of these operating systems and
+> get real experience about handling real devices.
+> 
+> Enclosed, read the touching tale of my attempts at installing 9
+> different operating systems under Grub.
+> 
+> --Chris
 
-> Heh.  I looked into this and I'm definitely going the init-program
-> route.  I don't think that there's a platform independent way of doing
-> relocation and I don't really feel that it's in the spirit of OF
-> anyways.  Besides, writing F-Code is mind-bending enough as it is.  :)
 
-For loading grubof you do not need to relocate anything.
+Hi Chris I am doing a thing called Grub Super Disk and I am very interested 
+on seeing your grub.conf file or menu.lst, the one from Fedora /boot,
+it might give me some hints on how to improve Grub Super Disk.
 
->>>- verify that the code works on PPC, and if not, try to make it work so
->>>that there's a unified bootblock [not sure if this is reasonable as I'm
->>>not as familiar with how PPC OF boots... how similiar is it to Sparc?]
->> I think this one can't be done without making the FCode grow quite
->> big.
->
-> Perhaps.  But I'll try for it anyways because if it's possible, I'd
-> like to have it as a workable alternative for PPC users who aren't
-> using a filesystem their PROM understands.  For example, someone
-> porting ReactOS (NTFS) or HaikuOS (BFS) to PPC.  (Hey!  Don't
-> laugh... it could happen! ;) )
+Can you please send it by email or upload it somewhere... or just paste it 
+in an email?
 
-In that case people usually create a filesystem and put GRUB on it.
 
---
-Marco
+adrian15
 
 
 
