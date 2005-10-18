@@ -1,53 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ERuWO-0002Se-CM
-	for mharc-grub-devel@gnu.org; Tue, 18 Oct 2005 12:41:04 -0400
+	id 1ERynj-0005NH-AW
+	for mharc-grub-devel@gnu.org; Tue, 18 Oct 2005 17:15:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ERuWM-0002SI-R3
-	for grub-devel@gnu.org; Tue, 18 Oct 2005 12:41:02 -0400
+	id 1ERyni-0005N3-0F
+	for grub-devel@gnu.org; Tue, 18 Oct 2005 17:15:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ERuWK-0002Rn-4e
-	for grub-devel@gnu.org; Tue, 18 Oct 2005 12:41:02 -0400
+	id 1ERynh-0005Mo-Fe
+	for grub-devel@gnu.org; Tue, 18 Oct 2005 17:15:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ERuWK-0002Rk-0x
-	for grub-devel@gnu.org; Tue, 18 Oct 2005 12:41:00 -0400
-Received: from [62.243.165.91] (helo=xayide.jones.dk)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1ERuWG-0000yr-Sm
-	for grub-devel@gnu.org; Tue, 18 Oct 2005 12:40:59 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by xayide.jones.dk (Postfix) with ESMTP id F1A2711D169
-	for <grub-devel@gnu.org>; Tue, 18 Oct 2005 18:40:44 +0200 (CEST)
-Received: from xayide.jones.dk ([127.0.0.1])
-	by localhost (xayide.jones.dk [127.0.0.1]) (amavisd-new, port 10024)
-	with SMTP id 01825-09 for <grub-devel@gnu.org>;
-	Tue, 18 Oct 2005 18:40:34 +0200 (CEST)
-Received: from localhost.localdomain (unknown [192.168.102.231])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by xayide.jones.dk (Postfix) with ESMTP id 3FE1511B96E
-	for <grub-devel@gnu.org>; Tue, 18 Oct 2005 18:40:34 +0200 (CEST)
-Received: from auryn.jones.dk (auryn.jones.dk [127.0.0.1])
-	by localhost.localdomain (Postfix) with SMTP id 0254B3399E
-	for <grub-devel@gnu.org>; Tue, 18 Oct 2005 18:40:56 +0200 (CEST)
-Date: Tue, 18 Oct 2005 18:40:55 +0200
-From: Jonas Smedegaard <dr@jones.dk>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ERynh-0005Ml-CN
+	for grub-devel@gnu.org; Tue, 18 Oct 2005 17:15:13 -0400
+Received: from [72.14.204.192] (helo=qproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ERynh-0001Vv-9l
+	for grub-devel@gnu.org; Tue, 18 Oct 2005 17:15:13 -0400
+Received: by qproxy.gmail.com with SMTP id e14so1198534qbc
+	for <grub-devel@gnu.org>; Tue, 18 Oct 2005 14:15:11 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:organization:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=LXRFJ80OnRGJrsAQbGaQ/w73dq/Q4mG8s/zua3C57/snr/7G/2sOnM0xpcb/bLKgLPooLZs9qGb0FT/h0hYqc0iBmzwTM+TyJctcC/jGChybIOmBnF4ryLR1DuqLgdj+/jggIVEgtwPQoxTaJbfx8HPVOUonJ3my6TTvi0GTq38=
+Received: by 10.65.236.5 with SMTP id n5mr54067qbr;
+	Tue, 18 Oct 2005 14:15:11 -0700 (PDT)
+Received: from ?192.168.0.130? ( [71.255.85.86])
+	by mx.gmail.com with ESMTP id d2sm1436875qbc.2005.10.18.14.15.11;
+	Tue, 18 Oct 2005 14:15:11 -0700 (PDT)
+Message-ID: <435565A8.40706@gmail.com>
+Date: Tue, 18 Oct 2005 17:14:16 -0400
+From: Joe Ciccone <jciccone@gmail.com>
+Organization: Crazy Eye Soft
+User-Agent: Mozilla Thunderbird 1.0.6 (X11/20050925)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-Id: <20051018184055.76b2d0f9.dr@jones.dk>
-In-Reply-To: <8764ruhjw6.fsf@student.han.nl>
-References: <20051018133821.987E39000B@www.strato-webmail.de>
-	<87ach6hkxv.fsf@student.han.nl>
-	<20051018181738.3c7e11a6.dr@jones.dk>
-	<8764ruhjw6.fsf@student.han.nl>
-Organization: Spiff ApS
-X-Mailer: Sylpheed version 2.0.1 (GTK+ 2.6.10; powerpc-unknown-linux-gnu)
-X-Face: yvw#o~hz'%$; u|iUBohl)T/ow@lBXi/j&/v4H;
-	'#{E\]pJHQsA0!FKs"='cNj!x=\]NiEsi
-	PWi#:wS|bY F]0)w+?QXNQi={<6HVU5(98,?_#=d!$YOQ"9Vc%Ax-!?lWZUMj7y}m
-Mime-Version: 1.0
+References: <200510152015.33096.okuji@enbug.org> <4352ACF1.8050908@gmail.com>
+	<874q7hb28r.fsf@student.han.nl>
+In-Reply-To: <874q7hb28r.fsf@student.han.nl>
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by amavisd-new-20030616-p10 (Debian) at jones.dk
-Subject: Re: USB kernel driver
+Content-Transfer-Encoding: 7bit
+Subject: Re: GRUB 1.91 is released
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,53 +49,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Oct 2005 16:41:03 -0000
+X-List-Received-Date: Tue, 18 Oct 2005 21:15:14 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+Marco Gerards wrote:
 
-On Tue, 18 Oct 2005 18:25:45 +0200
-Marco Gerards <metgerards@student.han.nl> wrote:
+>Joe Ciccone <jciccone@gmail.com> writes:
+>
+>  
+>
+>>Yoshinori K. Okuji wrote:.
+>>
+>>    
+>>
+>>>* Add support for x86_64.
+>>>
+>>>      
+>>>
+>>I am curious if support for x86_64 still uses -m32 in the build process,
+>>and if so, why?
+>>    
+>>
+>My question: why not?
+>  
+>
+I just created a simply dummy program and tried to compile it with a
+64bit only compiler, cross-compiling or not, the build of grub fails
+with -m32, just as the build of this simple program fails with -m32. Now
+that you have an example of that happens in a Pure64bit enviorment with
+only 64 bit libs available to the compiler. Do you have any ideas on
+what can be done to make grub compile and work under these conditions?
 
-> Jonas Smedegaard <dr@jones.dk> writes:
->=20
-> > How about borrowing from etherboot?
-> >
-> > NIC drivers were borrowed from there in the past - is that (gonna
-> > be) the case with v2 as well?
-> >
-> > Perhaps it would be relevant to share some of their work on getting
-> > USB NICs to work as well?
->=20
-> Etherboot has USB drivers?  Etherboot is easier because it has to
-> function in about the same circumstances as GRUB does.  So that would
-> be possible.
+lfs:~$ echo "int main () {}" > dummy.c
+lfs:~$ $CC -m32 dummy.c
+/home/lfs/cross-tools/bin/../lib/gcc/x86_64-pc-linux-gnu/4.0.2/../../../../x86_64-pc-linux-gnu/bin/ld:
+skipping incompatible
+/home/lfs/cross-tools/bin/../lib/gcc/x86_64-pc-linux-gnu/4.0.2/./libgcc.a
+when searching for -lgcc
+/home/lfs/cross-tools/bin/../lib/gcc/x86_64-pc-linux-gnu/4.0.2/../../../../x86_64-pc-linux-gnu/bin/ld:
+skipping incompatible
+/home/lfs/cross-tools/bin/../lib/gcc/x86_64-pc-linux-gnu/4.0.2/libgcc.a
+when searching for -lgcc
+/home/lfs/cross-tools/bin/../lib/gcc/x86_64-pc-linux-gnu/4.0.2/../../../../x86_64-pc-linux-gnu/bin/ld:
+skipping incompatible
+/cross-tools/lib/gcc/x86_64-pc-linux-gnu/4.0.2/./libgcc.a when searching
+for -lgcc
+/home/lfs/cross-tools/bin/../lib/gcc/x86_64-pc-linux-gnu/4.0.2/../../../../x86_64-pc-linux-gnu/bin/ld:
+skipping incompatible
+/cross-tools/lib/gcc/x86_64-pc-linux-gnu/4.0.2/libgcc.a when searching
+for -lgcc
+/home/lfs/cross-tools/bin/../lib/gcc/x86_64-pc-linux-gnu/4.0.2/../../../../x86_64-pc-linux-gnu/bin/ld:
+cannot find -lgcc
+collect2: ld returned 1 exit status
 
-Arrh - had a quick look just before but looking again it shows that USB
-is only mentioned in a header file of a wireless driver. No support for
-USB busses :-(
-
-
-> I wonder how portable the etherboot drivers are to architectures like
-> the PPC and sparc.
-
-Oh yes - that's right :-)
-
-
- - Jonas
-
-
-- --=20
-* Jonas Smedegaard - idealist og Internet-arkitekt
-* Tlf.: +45 40843136  Website: http://dr.jones.dk/
-
- - Enden er n=E6r: http://www.shibumi.org/eoti.htm
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2 (GNU/Linux)
-
-iD8DBQFDVSWXn7DbMsAkQLgRAlE1AJ4n/SW/xFJRJkUBChDkv7OgqH8XYQCggLVG
-deLqPtqtrTM/puF+YUeTyyM=3D
-=3D2NdX
------END PGP SIGNATURE-----
 
 
