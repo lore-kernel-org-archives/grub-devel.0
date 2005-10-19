@@ -1,28 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ES76e-0004NU-RW
-	for mharc-grub-devel@gnu.org; Wed, 19 Oct 2005 02:07:21 -0400
+	id 1ESNC7-0007Ea-B0
+	for mharc-grub-devel@gnu.org; Wed, 19 Oct 2005 19:18:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ES76b-0004N0-Ec
-	for grub-devel@gnu.org; Wed, 19 Oct 2005 02:07:17 -0400
+	id 1ESNC3-0007DB-K1
+	for grub-devel@gnu.org; Wed, 19 Oct 2005 19:17:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ES76Y-0004MX-Qb
-	for grub-devel@gnu.org; Wed, 19 Oct 2005 02:07:16 -0400
+	id 1ESNC1-0007Cm-2N
+	for grub-devel@gnu.org; Wed, 19 Oct 2005 19:17:58 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ES76Y-0004MO-9b
-	for grub-devel@gnu.org; Wed, 19 Oct 2005 02:07:14 -0400
-Received: from [81.169.145.161] (helo=natfrord.rzone.de)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ES76Y-00048o-18
-	for grub-devel@gnu.org; Wed, 19 Oct 2005 02:07:14 -0400
-Received: from www.strato-webmail.de (salami.rzone.de [81.169.145.14])
-	by post.webmailer.de (8.13.1/8.13.1) with ESMTP id j9J679Xs000162;
-	Wed, 19 Oct 2005 08:07:09 +0200 (MEST)
-From: jochen@mades.net
-To: grub-devel@gnu.org
-X-Mailer: STRATO-Webmail.de, powered by PHlyMail OEM, http://phlymail.com
-X-Sender-IP: 212.126.201.26
-Message-Id: <20051019060709.43E289000A@www.strato-webmail.de>
-Date: Wed, 19 Oct 2005 08:07:09 +0200 (CEST)
-Subject: AW: USB kernel driver
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ESNC0-0007Ch-JQ
+	for grub-devel@gnu.org; Wed, 19 Oct 2005 19:17:56 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ESNC0-0004JR-Gj
+	for grub-devel@gnu.org; Wed, 19 Oct 2005 19:17:56 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id A80863C72B3D1
+	for <grub-devel@gnu.org>; Thu, 20 Oct 2005 03:49:08 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	20 Oct 05 01:49:08 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Thu, 20 Oct 2005 01:17:53 +0200
+User-Agent: KMail/1.7.2
+References: <200510150147.45096.T.E.Baldwin99@members.leeds.ac.uk>
+	<200510151934.11795.okuji@enbug.org>
+	<200510161024.54262.T.E.Baldwin99@members.leeds.ac.uk>
+In-Reply-To: <200510161024.54262.T.E.Baldwin99@members.leeds.ac.uk>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-2022-jp"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200510200117.53400.okuji@enbug.org>
+Subject: Re: gzio is broken (fix)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -35,38 +46,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Oct 2005 06:07:18 -0000
+X-List-Received-Date: Wed, 19 Oct 2005 23:18:00 -0000
 
-> > jochen@mades.net writes:
-> > 
-> > Hi,
-> > 
-> > > can somebody tell me if it is possible to integrate an USB kernel
-> > > driver (f. ex. linux-2.6.0\drivers\usb) into GRUB2 to access USB
-> > > devices?
-> > >
-> > > If possible, it would be great if somebody could tell me what basic
-> > > steps I have to do.
-> > 
-> > I don't think it is possible.  Linux has multitasking, interrupt
-> > handing, a drive framework including the required bus drives, etc.
-> > 
-> > For GRUB we have to write our own drivers, I think.  And besides
-that,
-> > I don't think it is nice to maintain the glue code.
-> 
+On Sunday 16 October 2005 11:24 am, Timothy Baldwin wrote:
+> The patch fixes it:
 
-First of all thanks for your comments!
+Thank you. I have checked it in right now.
 
-So it seems to me the only way is to write it our own. Or are there any
-more ideas where to "borrow" code from?
+> Did you apply my test patch and use a test file with an uncompressed size
+> larger than 32KiB?
 
-Writing a own GRUB USB driver seems to be a complicated task, starting
-with the three standards UHCI, EHCI and OHCI.
+Probably it was too small.
 
-Furthermore I have no experience with GRUB drivers! Is there any
-documentation besides the source code?
-
-Jochen
+Okuji
 
 
