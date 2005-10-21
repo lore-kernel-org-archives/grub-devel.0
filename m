@@ -1,45 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ESf29-0001cF-3H
-	for mharc-grub-devel@gnu.org; Thu, 20 Oct 2005 14:20:57 -0400
+	id 1ESq6X-0002Yy-NT
+	for mharc-grub-devel@gnu.org; Fri, 21 Oct 2005 02:10:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ESf27-0001ZX-Ub
-	for grub-devel@gnu.org; Thu, 20 Oct 2005 14:20:56 -0400
+	id 1ESq6O-0002YM-Kv
+	for grub-devel@gnu.org; Fri, 21 Oct 2005 02:10:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ESf24-0001Uy-2a
-	for grub-devel@gnu.org; Thu, 20 Oct 2005 14:20:55 -0400
+	id 1ESq6K-0002XS-L0
+	for grub-devel@gnu.org; Fri, 21 Oct 2005 02:10:03 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ESf23-0001Uv-U6
-	for grub-devel@gnu.org; Thu, 20 Oct 2005 14:20:51 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ESf23-0002lO-S5
-	for grub-devel@gnu.org; Thu, 20 Oct 2005 14:20:52 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 2D74083FA
-	for <grub-devel@gnu.org>; Thu, 20 Oct 2005 20:20:50 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 11642-07 for <grub-devel@gnu.org>;
-	Thu, 20 Oct 2005 20:20:49 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 6F2E98398
-	for <grub-devel@gnu.org>; Thu, 20 Oct 2005 20:20:49 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 2E8DFC046
-	for <grub-devel@gnu.org>; Thu, 20 Oct 2005 20:20:49 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200510152015.33096.okuji@enbug.org> <4352ACF1.8050908@gmail.com>
-	<874q7hb28r.fsf@student.han.nl> <435565A8.40706@gmail.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 20 Oct 2005 20:20:48 +0200
-In-Reply-To: <435565A8.40706@gmail.com> (Joe Ciccone's message of "Tue,
-	18 Oct 2005 17:14:16 -0400")
-Message-ID: <87r7aggidb.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ESq6I-0002Wz-Fe
+	for grub-devel@gnu.org; Fri, 21 Oct 2005 02:09:59 -0400
+Received: from [81.169.145.166] (helo=natnoddy.rzone.de)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ESq6H-0000pL-6Y
+	for grub-devel@gnu.org; Fri, 21 Oct 2005 02:09:57 -0400
+Received: from www.strato-webmail.de (salami.rzone.de [81.169.145.14])
+	by post.webmailer.de (8.13.1/8.13.1) with ESMTP id j9L69ma7026438;
+	Fri, 21 Oct 2005 08:09:49 +0200 (MEST)
+From: jochen@mades.net
+To: grub-devel@gnu.org
+X-Mailer: STRATO-Webmail.de, powered by PHlyMail OEM, http://phlymail.com
+X-Sender-IP: 212.126.201.26
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: GRUB 1.91 is released
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <20051021060948.A598A90006@www.strato-webmail.de>
+Date: Fri, 21 Oct 2005 08:09:48 +0200 (CEST)
+Subject: AW: USB kernel driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,32 +38,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Oct 2005 18:20:56 -0000
+X-List-Received-Date: Fri, 21 Oct 2005 06:10:07 -0000
 
-Joe Ciccone <jciccone@gmail.com> writes:
+Hi, 
 
->>>I am curious if support for x86_64 still uses -m32 in the build process,
->>>and if so, why?
->>>    
->>>
->>My question: why not?
->>  
->>
-> I just created a simply dummy program and tried to compile it with a
-> 64bit only compiler, cross-compiling or not, the build of grub fails
-> with -m32, just as the build of this simple program fails with -m32. Now
-> that you have an example of that happens in a Pure64bit enviorment with
-> only 64 bit libs available to the compiler. Do you have any ideas on
-> what can be done to make grub compile and work under these conditions?
->
-> lfs:~$ echo "int main () {}" > dummy.c
-> lfs:~$ $CC -m32 dummy.c
+because of not knowing the GRUB 2 architecture very well so far, it would
+be nice if you could give me some tipps about 
+- what does the GRUB development enviroment looks like (means how does
+your test PCs look like, how to put updates on the test PC an so on)
+- ways to debug my code
+- where in source code should I place my test driver
 
-Right, but this is not what I am talking about.  GRUB is not linked to
-any library so your test is not relevant.
+Thx
+Jochen
 
---
-Marco
+ --- Urspr=FCngliche Nachricht --- 
+Datum: 20.10.2005 01:37
+Von: The development of GRUB 2 <grub-devel@gnu.org>
+An: The development of GRUB 2 <grub-devel@gnu.org>
+Betreff: Re: AW: USB kernel driver
+  
+> On Wednesday 19 October 2005 08:07 am, jochen@mades.net wrote:
+> > So it seems to me the only way is to write it our own. Or are there
+any
+> > more ideas where to "borrow" code from?
+> 
+> You can refer to other code for a reference purpose, but it is important
+to 
+> keep it in mind that the operating environment of GRUB is fundamentally
+
+> different from OS. Since OS wants complete control of hardware, it
+usually 
+> reconfigures many parameters and makes use of hardware interrupts for a
+
+> performance reason, while GRUB tries to keep an underlying system as
+intact 
+> as possible for safety. So, in GRUB, interrupt-driven code is
+inappropriate, 
+> and a polling-based approach is often nicer.
+> 
+> > Writing a own GRUB USB driver seems to be a complicated task,
+starting
+> > with the three standards UHCI, EHCI and OHCI.
+> 
+> It is complicated if you attempt to obtain a perfect thing from the
+beginning. 
+> To start a project, the best way is, IMO, to start from what you really
+need 
+> yourself. For example, you should have a system which has one of the USB
+
+> systems, but not all of them. So I'd recommend you implementing "just
+work 
+> for me" code as a first step.
+> 
+> > Furthermore I have no experience with GRUB drivers! Is there any
+> > documentation besides the source code?
+> 
+> No, but you don't need it, since the environment is quite simple. GRUB
+is just 
+> a single task, and there is little concern about security or
+performance.
+> 
+> Okuji
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
 
 
