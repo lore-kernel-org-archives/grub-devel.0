@@ -1,39 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ET4zV-0007V3-Qd
-	for mharc-grub-devel@gnu.org; Fri, 21 Oct 2005 18:03:59 -0400
+	id 1ET5E2-0002le-OG
+	for mharc-grub-devel@gnu.org; Fri, 21 Oct 2005 18:18:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ET4zT-0007UA-T4
-	for grub-devel@gnu.org; Fri, 21 Oct 2005 18:03:56 -0400
+	id 1ET5E2-0002lZ-2n
+	for grub-devel@gnu.org; Fri, 21 Oct 2005 18:18:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ET4zS-0007TD-6m
-	for grub-devel@gnu.org; Fri, 21 Oct 2005 18:03:55 -0400
+	id 1ET5E0-0002lM-EX
+	for grub-devel@gnu.org; Fri, 21 Oct 2005 18:18:57 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ET4zS-0007T9-24
-	for grub-devel@gnu.org; Fri, 21 Oct 2005 18:03:54 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ET4zR-0004ST-Nr
-	for grub-devel@gnu.org; Fri, 21 Oct 2005 18:03:53 -0400
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id BD3943C73207D
-	for <grub-devel@gnu.org>; Sat, 22 Oct 2005 02:35:57 +0200 (CEST)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	22 Oct 05 00:35:57 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ET5E0-0002lJ-CT
+	for grub-devel@gnu.org; Fri, 21 Oct 2005 18:18:56 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ET5E0-0005Or-BS
+	for grub-devel@gnu.org; Fri, 21 Oct 2005 18:18:56 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 09341872E
+	for <grub-devel@gnu.org>; Sat, 22 Oct 2005 00:18:55 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 25706-07 for <grub-devel@gnu.org>;
+	Sat, 22 Oct 2005 00:18:52 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 5B1FE86FE
+	for <grub-devel@gnu.org>; Sat, 22 Oct 2005 00:18:52 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 117FDC045
+	for <grub-devel@gnu.org>; Sat, 22 Oct 2005 00:18:52 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 22 Oct 2005 00:03:51 +0200
-User-Agent: KMail/1.7.2
-References: <877jccim8i.fsf@student.han.nl>
-	<728a1c45fd3b5a659641b66be7468008@penguinppc.org>
-	<200510211804.52479.okuji@enbug.org>
-In-Reply-To: <200510211804.52479.okuji@enbug.org>
+References: <200510211417.41141.T.E.Baldwin99@members.leeds.ac.uk>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sat, 22 Oct 2005 00:18:52 +0200
+In-Reply-To: <200510211417.41141.T.E.Baldwin99@members.leeds.ac.uk> (Timothy
+	Baldwin's message of "Fri, 21 Oct 2005 14:17:40 +0100")
+Message-ID: <87ek6eo6nn.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200510220003.51577.okuji@enbug.org>
-Subject: Re: Wiki
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: [patch] 64 bit disk address support (= 8192EiB disks)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,16 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Oct 2005 22:03:56 -0000
+X-List-Received-Date: Fri, 21 Oct 2005 22:18:58 -0000
 
-On Friday 21 October 2005 06:04 pm, Yoshinori K. Okuji wrote:
-> Anyway, we will migrate to another host. I hope I will have time to set it
-> up in this weekend.
+Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
 
-I have done right now. This is the new one:
+> Only 16EiB on RISC OS, openfirmware and grub-emu. 
+>
+> The Linux block device code in util/biosdisk.c still needs fixing or removing. 
+> I am working on a rewrite of the i386 boot sector code which supports 64bit 
+> disk addresses and understands partition tables (PC and GPT) and some 
+> filesystems (maybe only FAT).
 
-http://grub.enbug.org/
+Cool.
 
-Okuji
+> 	* include/grub/types.h (grub_lba_t): New typedef.
+
+Why did you choose this name?  What about using grub_sector_t instead
+as name?
+
+I still have to look at the RISC OS patches you sent in so far.  I
+hope you can still wait a bit, my own hacking already consumes all
+time I have... :-/.  Sorry for this very long delay.
+
+Thanks,
+Marco
+
 
 
