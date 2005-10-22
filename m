@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ETISs-0000sO-Ls
-	for mharc-grub-devel@gnu.org; Sat, 22 Oct 2005 08:27:11 -0400
+	id 1ETJQp-0007PT-AR
+	for mharc-grub-devel@gnu.org; Sat, 22 Oct 2005 09:29:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ETISn-0000nh-Qu
-	for grub-devel@gnu.org; Sat, 22 Oct 2005 08:27:06 -0400
+	id 1ETJQm-0007P6-NG
+	for grub-devel@gnu.org; Sat, 22 Oct 2005 09:29:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ETISk-0000hU-2w
-	for grub-devel@gnu.org; Sat, 22 Oct 2005 08:27:03 -0400
+	id 1ETJQi-0007Oq-1P
+	for grub-devel@gnu.org; Sat, 22 Oct 2005 09:29:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ETISh-0000gt-Sp
-	for grub-devel@gnu.org; Sat, 22 Oct 2005 08:27:01 -0400
-Received: from [217.12.11.35] (helo=smtp004.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1ETISh-0000i9-1T
-	for grub-devel@gnu.org; Sat, 22 Oct 2005 08:27:00 -0400
-Received: (qmail 40567 invoked from network); 22 Oct 2005 12:24:56 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type;
-	b=K4bCOmjrqEnk+JnrU6SPBwB5nWQWQjlDfKuuxMnpiZv0yNdSWiWlsfh/kvAlDow2SmVSA3hJc/yj3f6R0JAKM6SUKumeQA8RQccZSZLSQfm0x3KAuzZeW+VeQwISFyOqn/ySgSiRziCD4hTAehA5MnXym7jArwGjQBOLq5X7EgA=
-	; 
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@82.127.216.103 with
-	plain)
-	by smtp004.mail.ukl.yahoo.com with SMTP; 22 Oct 2005 12:24:55 -0000
-Message-ID: <435A2F96.7090304@yahoo.fr>
-Date: Sat, 22 Oct 2005 14:24:54 +0200
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.7 (X11/20051017)
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ETJQh-0007On-Hb
+	for grub-devel@gnu.org; Sat, 22 Oct 2005 09:28:59 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ETJQg-00047N-CL
+	for grub-devel@gnu.org; Sat, 22 Oct 2005 09:28:59 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id DA76786B3
+	for <grub-devel@gnu.org>; Sat, 22 Oct 2005 15:28:56 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 25700-05 for <grub-devel@gnu.org>;
+	Sat, 22 Oct 2005 15:28:55 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 35E3A8569
+	for <grub-devel@gnu.org>; Sat, 22 Oct 2005 15:28:55 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 4CD71C045
+	for <grub-devel@gnu.org>; Sat, 22 Oct 2005 15:28:54 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: grub-devel@gnu.org
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sat, 22 Oct 2005 15:28:54 +0200
+Message-ID: <87u0f9u1d5.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <434D4D91.10207@yahoo.fr>
-In-Reply-To: <434D4D91.10207@yahoo.fr>
-X-Enigmail-Version: 0.93.0.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enigE2B4DDE16208B506DE1A685A"
-Subject: Re: [PATCH] DL support on usparc & cls disabling when debugging
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Tab completion bug fixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,77 +48,243 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Oct 2005 12:27:07 -0000
+X-List-Received-Date: Sat, 22 Oct 2005 13:29:05 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigE2B4DDE16208B506DE1A685A
-Content-Type: multipart/mixed; boundary="------------020300060105080105090206"
+Hi,
 
-This is a multi-part message in MIME format.
---------------020300060105080105090206
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: 7bit
+Like I said yesterday, I was fixing tab completion.  Here is a patch
+for that.  It changes the kernel and the command line parsing a lot
+and is a beginning for scripting support (at least for the lexer).  So
+I will not commit it right away.  If I do not receive complaints
+before Monday I will commit it after Monday.
 
-Vincent Pelletier wrote:
-> I'll send a separate patch for the .mk & .rmk files, because I have a
-> lot of dust in those files.
+i removed the old grub_split_cmdline.  It was way too hard to read and
+some parts of it were required by tab completion.  Now I am using a
+state machine:
 
-Here they are, along with cache.S
-I'll commit those tomorrow if nothing is wrong with those
-(conf/sparc64-ieee1275.rmk, conf/sparc64-ieee1275.mk and
-kern/sparc64/dl.c, kern/sparc64/cache.S, -kern/sparc64/cache.c).
+http://www.xs4all.nl/~mgerards/grub_cmd_state.png
 
-2005-10-22  Vincent Pelletier <subdino2004@yahoo.fr>
+As you can see it contains all state transitions, for example:
 
-	* kern/sparc64/cache.S : New file (for sparc64 port).  Replaces
-	kern/sparc64/cache.c.
-	* conf/sparc64-ieee1275.rmk (COMMON_ASFLAGS):
-	(COMMON_CFLAGS): Don't use registers for globals as it' not
-	implemented in dynamic loader.
-	(COMMON_LDFLAGS): Link as elf64.
-	(grubof_HEADERS): Sync with grub progression.
-	(normal_mod_SOURCES): Likewise.
-	(grubof_SOURCES): Revert to ASM file for cache flushing, as it's
-	now implemented.
-	(grubof_LDFLAGS): Don't use register for globals, use the
-	correct parameter to tell linker which model to use (thanks Jeff
-	Bailey).
-	(pkgdata_MODULES): Enable module build - except linux.mod and
-	_linux.mod.
-	(_linux_mod_SOURCES): Commented because module isn't built.
-	(_linux_mod_CFLAGS, linux_mod_SOURCES, linux_mod_CFLAGS):
-	Likewise.
-	(_linux_mod_LDFLAGS): New macro, commented out because module
-	isn't built.
-	(linux_mod_LDFLAGS): Likewise.
-	(fshelp_mod_LDFLAGS): New macro.
-	(fat_mod_LDFLAGS, ext2_mod_LDFLAGS, ufs_mod_LDFLAGS,
-	minix_mod_LDFLAGS, hfs_mod_LDFLAGS, jfs_mod_LDFLAGS,
-	iso9660_mod_LDFLAGS, normal_mod_LDFLAGS, hello_mod_LDFLAGS,
-	boot_mod_LDFLAGS, terminal_mod_LDFLAGS, ls_mod_LDFLAGS,
-	cmp_mod_LDFLAGS, cat_mod_LDFLAGS, font_mod_LDFLAGS,
-	amiga_mod_LDFLAGS, apple_mod_LDFLAGS, pc_mod_LDFLAGS,
-	sun_mod_LDFLAGS, loopback_mod_LDFLAGS, suspend_mod_LDFLAGS,
-	reboot_mod_LDFLAGS, halt_mod_LDFLAGS, help_mod_LDFLAGS,
-	default_mod_LDFLAGS, timeout_mod_LDFLAGS,
-	configfile_mod_LDFLAGS,	search_mod_LDFLAGS): Likewise.
-	* conf/sparc64-ieee1275.mk: Generated from sparc64-ieee1275.rmk.
+foo "bar ${baz}"
+          ^
+          |
 
---------------020300060105080105090206
-Content-Type: text/plain;
- name="dl-cache.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="dl-cache.diff"
+The arrow points to the { before baz.  In the diagram this is the
+transition from qvariable to qvarname2.  The old state was qvarname
+(because of the $) and because of the { the next state is qvarname2.
+In the sourcecode this is described by a table.  This example is
+described by the following entry:
 
-Index: cache.S
+{ GRUB_PARSER_STATE_QVAR, GRUB_PARSER_STATE_QVARNAME2, '{', 0},
+
+The last zero means that the character '{' should be discarded.
+
+This kind of state machine is like how flex works AFAIK.  I have
+written a function to determine the state transitions
+(grub_parser_cmdline_state) and grub_parser_split_cmdline.  The last
+replaces grub_split_cmdline.  Later it should be quite simple to write
+a lexer using grub_parser_cmdline_state without using flex.
+
+Please test these changes if you have the time.  Especially with tab
+completing files with spaces in it.
+
+Thanks,
+Marco
+
+
+2005-10-22  Marco Gerards  <mgerards@xs4all.nl>
+
+	* include/grub/parser.h: New file.
+
+	* kern/parser.c: Likewise.
+
+	* conf/i386-pc.rmk (kernel_img_SOURCES): Add `kern/parser.c'.
+	(grub_setup_SOURCES): Likewise.
+	(grub_probefs_SOURCES): Likewise.
+	(grub_emu_SOURCES): Likewise.
+	(kernel_img_HEADERS): Add `parser.h'.
+
+	* conf/powerpc-ieee1275.rmk (grubof_HEADERS): Add `parser.h'.
+	(grub_emu_SOURCES): Add `kern/parser.c'.
+	(grubof_SOURCES): Likewise.
+
+	* conf/sparc64-ieee1275.rmk (grubof_HEADERS): Add `parser.h'.
+	(grubof_SOURCES): Add `kern/parser.c'.
+
+	* include/grub/misc.h (grub_split_cmdline): Removed prototype.
+
+	* kern/misc.c (grub_split_cmdline): Removed function.
+
+	* kern/rescue.c: Include <grub/parser.h>.
+	(grub_enter_rescue_mode): Use `grub_parser_split_cmdline' instead
+	of `grub_split_cmdline'.
+
+	* normal/command.c: Include <grub/parser.h>.
+	(grub_command_execute):  Use `grub_parser_split_cmdline' instead
+	of `grub_split_cmdline'.
+
+	* normal/completion.c: Include <grub/parser.h>.
+	(cmdline_state): New variable.
+	(iterate_dir): End the filename with a quote depending on the
+	command line state.
+	(get_state): new function.
+	(grub_normal_do_completion): Use `grub_parser_split_cmdline' to
+	split the arguments and determine the current argument.  When the
+	argument string is not quoted, escape all spaces.
+
+
+Index: conf/i386-pc.rmk
 ===================================================================
-RCS file: cache.S
-diff -N cache.S
+RCS file: /cvsroot/grub/grub2/conf/i386-pc.rmk,v
+retrieving revision 1.49
+diff -u -p -u -p -r1.49 i386-pc.rmk
+--- conf/i386-pc.rmk	9 Oct 2005 13:03:53 -0000	1.49
++++ conf/i386-pc.rmk	22 Oct 2005 13:08:33 -0000
+@@ -26,12 +26,12 @@ diskboot_img_LDFLAGS = -nostdlib -Wl,-N,
+ kernel_img_SOURCES = kern/i386/pc/startup.S kern/main.c kern/device.c \
+ 	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c \
+ 	kern/misc.c kern/mm.c kern/loader.c kern/rescue.c kern/term.c \
+-	kern/i386/dl.c kern/i386/pc/init.c kern/partition.c \
++	kern/i386/dl.c kern/i386/pc/init.c kern/parser.c kern/partition.c \
+ 	kern/env.c disk/i386/pc/biosdisk.c \
+ 	term/i386/pc/console.c \
+ 	symlist.c
+ kernel_img_HEADERS = arg.h boot.h device.h disk.h dl.h elf.h env.h err.h \
+-	file.h fs.h kernel.h loader.h misc.h mm.h net.h partition.h \
++	file.h fs.h kernel.h loader.h misc.h mm.h net.h parser.h partition.h \
+ 	pc_partition.h rescue.h symbol.h term.h types.h \
+ 	machine/biosdisk.h machine/boot.h machine/console.h machine/init.h \
+ 	machine/memory.h machine/loader.h machine/time.h machine/vga.h \
+@@ -63,7 +63,7 @@ grub_mkimage_LDFLAGS = $(LIBLZO)
+ grub_setup_SOURCES = util/i386/pc/grub-setup.c util/i386/pc/biosdisk.c \
+ 	util/misc.c util/i386/pc/getroot.c kern/device.c kern/disk.c \
+ 	kern/err.c kern/misc.c fs/fat.c fs/ext2.c fs/xfs.c fs/affs.c  \
+-	fs/sfs.c kern/partition.c partmap/pc.c \
++	fs/sfs.c kern/parser.c kern/partition.c partmap/pc.c \
+ 	fs/ufs.c fs/minix.c fs/hfs.c fs/jfs.c kern/file.c kern/fs.c kern/env.c fs/fshelp.c
+ 
+ # For grub-mkdevicemap.
+@@ -73,9 +73,9 @@ grub_mkdevicemap_SOURCES = util/i386/pc/
+ grub_probefs_SOURCES = util/i386/pc/grub-probefs.c	\
+ 	util/i386/pc/biosdisk.c	util/misc.c util/i386/pc/getroot.c	\
+ 	kern/device.c kern/disk.c kern/err.c kern/misc.c fs/fat.c	\
+-	fs/ext2.c kern/partition.c partmap/pc.c fs/ufs.c fs/minix.c	\
+-	fs/hfs.c fs/jfs.c kern/fs.c kern/env.c fs/fshelp.c fs/xfs.c 	\
+-	fs/affs.c fs/sfs.c
++	fs/ext2.c kern/parser.c kern/partition.c partmap/pc.c fs/ufs.c 	\
++	fs/minix.c fs/hfs.c fs/jfs.c kern/fs.c kern/env.c fs/fshelp.c 	\
++	fs/xfs.c fs/affs.c fs/sfs.c
+ 
+ # For grub-emu.
+ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c 	\
+@@ -89,7 +89,7 @@ grub_emu_SOURCES = commands/boot.c comma
+ 	io/gzio.c							\
+ 	kern/device.c kern/disk.c kern/dl.c kern/env.c kern/err.c 	\
+ 	kern/file.c kern/fs.c kern/loader.c kern/main.c kern/misc.c	\
+-	kern/partition.c kern/rescue.c kern/term.c			\
++	kern/parser.c kern/partition.c kern/rescue.c kern/term.c	\
+ 	normal/arg.c normal/cmdline.c normal/command.c			\
+ 	normal/completion.c normal/context.c normal/main.c		\
+ 	normal/menu.c normal/menu_entry.c normal/misc.c			\
+Index: conf/powerpc-ieee1275.rmk
+===================================================================
+RCS file: /cvsroot/grub/grub2/conf/powerpc-ieee1275.rmk,v
+retrieving revision 1.44
+diff -u -p -u -p -r1.44 powerpc-ieee1275.rmk
+--- conf/powerpc-ieee1275.rmk	9 Oct 2005 13:03:53 -0000	1.44
++++ conf/powerpc-ieee1275.rmk	22 Oct 2005 13:08:33 -0000
+@@ -10,7 +10,7 @@ MOSTLYCLEANFILES += grubof_symlist.c ker
+ DEFSYMFILES += kernel_syms.lst
+ 
+ grubof_HEADERS = arg.h boot.h device.h disk.h dl.h elf.h env.h err.h \
+-	file.h fs.h kernel.h misc.h mm.h net.h rescue.h symbol.h \
++	file.h fs.h kernel.h misc.h mm.h net.h parser.h rescue.h symbol.h \
+ 	term.h types.h powerpc/libgcc.h loader.h \
+ 	partition.h pc_partition.h ieee1275/ieee1275.h machine/time.h \
+ 	machine/kernel.h
+@@ -44,9 +44,9 @@ grub_emu_SOURCES = commands/boot.c comma
+ 	io/gzio.c							\
+ 	kern/device.c kern/disk.c kern/dl.c kern/env.c kern/err.c 	\
+ 	kern/file.c kern/fs.c kern/loader.c kern/main.c kern/misc.c	\
+-	kern/partition.c kern/rescue.c kern/term.c			\
++	kern/parser.c kern/partition.c kern/rescue.c kern/term.c	\
+ 	normal/arg.c normal/cmdline.c normal/command.c			\
+-	normal/completion.c normal/context.c	\
++	normal/completion.c normal/context.c				\
+ 	normal/main.c normal/menu.c normal/menu_entry.c normal/misc.c	\
+ 	partmap/amiga.c	partmap/apple.c partmap/pc.c partmap/sun.c	\
+ 	util/console.c util/grub-emu.c util/misc.c			\
+@@ -56,13 +56,13 @@ grub_emu_SOURCES = commands/boot.c comma
+ grub_emu_LDFLAGS = $(LIBCURSES)
+ 
+ grubof_SOURCES = kern/powerpc/ieee1275/crt0.S kern/powerpc/ieee1275/cmain.c \
+-	kern/ieee1275/ieee1275.c kern/main.c kern/device.c \
+-	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c \
+-	kern/misc.c kern/mm.c kern/loader.c kern/rescue.c kern/term.c \
+-	kern/powerpc/ieee1275/init.c term/ieee1275/ofconsole.c \
+-	kern/powerpc/ieee1275/openfw.c disk/ieee1275/ofdisk.c \
+-	kern/partition.c kern/env.c kern/powerpc/dl.c grubof_symlist.c \
+-	kern/powerpc/cache.S
++	kern/ieee1275/ieee1275.c kern/main.c kern/device.c 		\
++	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c 		\
++	kern/misc.c kern/mm.c kern/loader.c kern/rescue.c kern/term.c 	\
++	kern/powerpc/ieee1275/init.c term/ieee1275/ofconsole.c 		\
++	kern/powerpc/ieee1275/openfw.c disk/ieee1275/ofdisk.c 		\
++	kern/parser.c kern/partition.c kern/env.c kern/powerpc/dl.c 	\
++	grubof_symlist.c kern/powerpc/cache.S
+ grubof_HEADERS = grub/powerpc/ieee1275/ieee1275.h
+ grubof_CFLAGS = $(COMMON_CFLAGS)
+ grubof_ASFLAGS = $(COMMON_ASFLAGS)
+Index: conf/sparc64-ieee1275.rmk
+===================================================================
+RCS file: /cvsroot/grub/grub2/conf/sparc64-ieee1275.rmk,v
+retrieving revision 1.2
+diff -u -p -u -p -r1.2 sparc64-ieee1275.rmk
+--- conf/sparc64-ieee1275.rmk	21 Aug 2005 19:33:14 -0000	1.2
++++ conf/sparc64-ieee1275.rmk	22 Oct 2005 13:08:33 -0000
+@@ -10,7 +10,7 @@ MOSTLYCLEANFILES += grubof_symlist.c ker
+ DEFSYMFILES += kernel_syms.lst
+ 
+ grubof_HEADERS = arg.h boot.h device.h disk.h dl.h elf.h env.h err.h \
+-	file.h fs.h kernel.h misc.h mm.h net.h rescue.h symbol.h \
++	file.h fs.h kernel.h misc.h mm.h net.h parser.h rescue.h symbol.h \
+ 	term.h types.h loader.h \
+ 	partition.h pc_partition.h ieee1275/ieee1275.h machine/time.h
+ 
+@@ -59,7 +59,7 @@ grubof_SOURCES = kern/sparc64/ieee1275/i
+ 	kern/rescue.c kern/term.c term/ieee1275/ofconsole.c \
+ 	kern/sparc64/ieee1275/openfw.c disk/ieee1275/ofdisk.c \
+ 	kern/partition.c kern/env.c kern/sparc64/dl.c grubof_symlist.c \
+-	kern/sparc64/cache.c
++	kern/sparc64/cache.c kern/parser.c
+ grubof_HEADERS = grub/sparc64/ieee1275/ieee1275.h
+ grubof_CFLAGS = $(COMMON_CFLAGS)
+ grubof_ASFLAGS = $(COMMON_ASFLAGS)
+Index: include/grub/misc.h
+===================================================================
+RCS file: /cvsroot/grub/grub2/include/grub/misc.h,v
+retrieving revision 1.16
+diff -u -p -u -p -r1.16 misc.h
+--- include/grub/misc.h	21 Aug 2005 07:22:51 -0000	1.16
++++ include/grub/misc.h	22 Oct 2005 13:08:33 -0000
+@@ -76,8 +76,4 @@ grub_ssize_t EXPORT_FUNC(grub_utf8_to_uc
+ 					     const grub_uint8_t *src,
+ 					     grub_size_t size);
+ 
+-grub_err_t EXPORT_FUNC(grub_split_cmdline) (const char *str, 
+-					    grub_err_t (* getline) (char **),
+-					    int *argc, char ***argv);
+-
+ #endif /* ! GRUB_MISC_HEADER */
+Index: include/grub/parser.h
+===================================================================
+RCS file: include/grub/parser.h
+diff -N include/grub/parser.h
 --- /dev/null	1 Jan 1970 00:00:00 -0000
-+++ cache.S	22 Oct 2005 12:23:18 -0000
-@@ -0,0 +1,44 @@
-+/* cache.S - Flush the processor cache for a specific region.  */
++++ include/grub/parser.h	22 Oct 2005 13:08:33 -0000
+@@ -0,0 +1,68 @@
++/* parser.h - prototypes for the command line parser.  */
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2005  Free Software Foundation, Inc.
@@ -137,2041 +304,768 @@ diff -N cache.S
 + *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 + */
 +
-+#include <grub/symbol.h>
++#ifndef GRUB_PARSER_HEADER
++#define GRUB_PARSER_HEADER	1
 +
-+        .file   "cache.S"
++#include <grub/types.h>
++#include <grub/err.h>
 +
-+        .text
++/* All the states for the command line.  */
++typedef enum
++  {
++    GRUB_PARSER_STATE_TEXT = 1,
++    GRUB_PARSER_STATE_ESC,
++    GRUB_PARSER_STATE_QUOTE,
++    GRUB_PARSER_STATE_DQUOTE,
++    GRUB_PARSER_STATE_VAR,
++    GRUB_PARSER_STATE_VARNAME,
++    GRUB_PARSER_STATE_VARNAME2,
++    GRUB_PARSER_STATE_QVAR,
++    GRUB_PARSER_STATE_QVARNAME,
++    GRUB_PARSER_STATE_QVARNAME2
++  } grub_parser_state_t;
 +
-+/*
-+ * void grub_arch_sync_caches (void *address, grub_size_t len)
-+ */
-+FUNCTION(grub_arch_sync_caches)
-+        save            %o6,    -0xC,  %o6      ! Get a new register window,
-+                                                ! reserve space on stack for
-+                                                ! %i0, %i1, %i2
-+        brz,pn          %i0,    return          ! Return if address == 0.
-+         nop
-+        brz,pn          %i1,    return          ! Return if len == 0.
-+         clr             %i2                    ! index = 0.
-+loop:   flush           %i0 + %i2               ! Flush address + index.
-+        cmp             %i1,    %i2             ! Compare len & index .
-+        bpos,a,pt       %xcc,   loop            ! If len > index, loop.
-+         add            %i2,    8,      %i2     ! Go to next doubleword.
-+return: ret                                     ! Restore caller's register
-+         restore                                ! window and return.
++/* A single state transition.  */
++struct grub_parser_state_transition
++{
++  /* The state that is looked up.  */
++  grub_parser_state_t from_state;
 +
-Index: cache.c
++  /* The next state, determined by FROM_STATE and INPUT.  */
++  grub_parser_state_t to_state;
++
++  /* The input that will determine the next state from FROM_STATE.  */
++  char input;
++
++  /* If set to 1, the input is valid and should be used.  */
++  int keep_value;
++};
++
++/* Determines the state following STATE, determined by C.  */
++grub_parser_state_t
++EXPORT_FUNC (grub_parser_cmdline_state) (grub_parser_state_t state,
++					 char c, char *result);
++
++grub_err_t
++EXPORT_FUNC (grub_parser_split_cmdline) (const char *cmdline,
++					 grub_err_t (*getline) (char **),
++					 int *argc, char ***argv);
++
++#endif /* ! GRUB_PARSER_HEADER */
+Index: kern/misc.c
 ===================================================================
-RCS file: cache.c
-diff -N cache.c
---- cache.c	21 Aug 2005 18:42:55 -0000	1.1
-+++ /dev/null	1 Jan 1970 00:00:00 -0000
-@@ -1,9 +0,0 @@
--#include <grub/types.h>
--
--void grub_arch_sync_caches(void *address __attribute__((unused)),
--                           grub_size_t len __attribute__((unused)));
--void grub_arch_sync_caches(void *address __attribute__((unused)),
--                           grub_size_t len __attribute__((unused)))
--{
--  return;
+RCS file: /cvsroot/grub/grub2/kern/misc.c,v
+retrieving revision 1.23
+diff -u -p -u -p -r1.23 misc.c
+--- kern/misc.c	21 Aug 2005 07:22:51 -0000	1.23
++++ kern/misc.c	22 Oct 2005 13:08:33 -0000
+@@ -1,7 +1,7 @@
+ /* misc.c - definitions of misc functions */
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 1999,2000,2001,2002,2003,2004  Free Software Foundation, Inc.
++ *  Copyright (C) 1999,2000,2001,2002,2003,2004,2005  Free Software Foundation, Inc.
+  *
+  *  GRUB is free software; you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -873,226 +873,4 @@ grub_utf8_to_ucs4 (grub_uint32_t *dest, 
+     }
+ 
+   return p - dest;
 -}
-
---------------020300060105080105090206
-Content-Type: text/plain;
- name="dl-rmk.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="dl-rmk.diff"
-
-Index: sparc64-ieee1275.rmk
+-
+-grub_err_t
+-grub_split_cmdline (const char *cmdline, grub_err_t (*getline) (char **),
+-		    int *argc, char ***argv)
+-{
+-  /* XXX: Fixed size buffer, perhaps this buffer should be dynamically
+-     allocated.  */
+-  char buffer[1024];
+-  char *bp = buffer;
+-  char *rd = (char *) cmdline;
+-  char unputbuf;
+-  int unput = 0;
+-  char *args;
+-  int i;
+-
+-  auto char getchar (void);
+-  auto void unputc (char c);
+-  auto void getenvvar (void);
+-  auto int getarg (void);
+-
+-  /* Get one character from the commandline.  If the caller reads
+-     beyond the end of the string a new line will be read.  This
+-     function will not chech for errors, the caller has to check for
+-     grub_errno.  */
+-  char getchar (void)
+-    {
+-      int c;
+-      if (unput)
+-	{
+-	  unput = 0;
+-	  return unputbuf;
+-	}
+-
+-      if (! rd)
+-	{
+-	  getline (&rd);
+-	  /* Error is ignored here, the caller will check for this
+-	     when it reads beyond the EOL.  */
+-	  c = *(rd)++;
+-	  return c;
+-	}
+-
+-      c = *(rd)++;
+-      if (! c)
+-	{
+-	  rd = 0;
+-	  return '\n';
+-	}
+-
+-      return c;
+-    }
+-
+-  void unputc (char c)
+-    {
+-      unputbuf = c;
+-      unput = 1;
+-    }
+-
+-  /* Read a variable name from the commandline and insert its content
+-     into the buffer.  */
+-  void getenvvar (void)
+-    {
+-      char varname[100];
+-      char *p = varname;
+-      char *val;
+-      char c;
+-
+-      c = getchar ();
+-      if (c == '{')
+-	while ((c = getchar ()) != '}')
+-	  *(p++) = c;
+-      else
+-	{
+-	  /* XXX: An env. variable can have characters and digits in
+-	     its name, are more characters allowed here?  */
+-	  while (c && (grub_isalpha (c) || grub_isdigit (c)))
+-	    {
+-	      *(p++) = c;
+-	      c = getchar ();
+-	    }
+-	  unputc (c);
+-	}
+-      *p = '\0';
+-
+-      /* The variable does not exist.  */
+-      val = grub_env_get (varname);
+-      if (! val)
+-	return;
+-
+-      /* Copy the contents of the variable into the buffer.  */
+-      for (p = val; *p; p++)
+-	*(bp++) = *p;
+-    }
+-
+-  /* Read one argument.  Return 1 if no variables can be read anymore,
+-     otherwise return 0.  If there is an error, return 1, the caller
+-     has to check grub_errno.  */
+-  int getarg (void)
+-    {
+-      char c;
+-
+-      /* Skip all whitespaces before an argument.  */
+-      do {
+-	c = getchar ();
+-      } while (c == ' ' || c == '\t');
+-
+-      do {
+-	switch (c)
+-	  {
+-	  case '"':
+-	    /* Double quote.  */
+-	    while ((c = getchar ()))
+-	      {
+-		if (grub_errno)
+-		  return 1;
+-		/* Read in an escaped character.  */
+-		if (c == '\\')
+-		  {
+-		    c = getchar ();
+-		    *(bp++) = c;
+-		    continue;
+-		  }
+-		else if (c == '"')
+-		  break;
+-		/* Read a variable.  */
+-		if (c == '$')
+-		  {
+-		    getenvvar ();
+-		    continue;
+-		  }
+-		*(bp++) = c;
+-	      }
+-	    break;
+-
+-	  case '\'':
+-	    /* Single quote.  */
+-	    while ((c = getchar ()) != '\'')
+-	      {
+-		if (grub_errno)
+-		  return 1;
+-
+-		*(bp++) = c;
+-	      }
+-	    break;
+-
+-	  case '\n':
+-	    /* This was not a argument afterall.  */
+-	    return 1;
+-
+-	  default:
+-	    /* A normal option.  */
+-	    while (c && (grub_isalpha (c)
+-			 || grub_isdigit (c) || grub_isgraph (c)))
+-	      {
+-		/* Read in an escaped character.  */
+-		if (c == '\\')
+-		  {
+-		    c = getchar ();
+-		    *(bp++) = c;
+-		    c = getchar ();
+-		    continue;
+-		  }
+-		/* Read a variable.  */
+-		if (c == '$')
+-		  {
+-		    getenvvar ();
+-		    c = getchar ();
+-		    continue;
+-		  }
+-		*(bp++) = c;
+-		c = getchar ();
+-	      }
+-	    unputc (c);
+-
+-	    break;
+-	  }
+-      } while (! grub_isspace (c) && c != '\'' && c != '"');
+-
+-      return 0;
+-    }
+-
+-  /* Read in all arguments and count them.  */
+-  *argc = 0;
+-  while (1)
+-    {
+-      if (getarg ())
+-	break;
+-      *(bp++) = '\0';
+-      (*argc)++;
+-    }
+-
+-  /* Check if there were no errors.  */
+-  if (grub_errno)
+-    return grub_errno;
+-
+-  /* Reserve memory for the return values.  */
+-  args = grub_malloc (bp - buffer);
+-  if (! args)
+-    return grub_errno;
+-  grub_memcpy (args, buffer, bp - buffer);
+-  
+-  *argv = grub_malloc (sizeof (char *) * (*argc + 1));
+-  if (! *argv)
+-    {
+-      grub_free (args);
+-      return grub_errno;
+-    }
+-
+-  /* The arguments are separated with 0's, setup argv so it points to
+-     the right values.  */
+-  bp = args;
+-  for (i = 0; i < *argc; i++)
+-    {
+-      (*argv)[i] = bp;
+-      while (*bp)
+-	bp++;
+-      bp++;
+-    }
+-
+-  (*argc)--;
+-  return 0;
+ }
+Index: kern/parser.c
 ===================================================================
-RCS file: /cvsroot/grub/grub2/conf/sparc64-ieee1275.rmk,v
-retrieving revision 1.2
-diff -u -p -r1.2 sparc64-ieee1275.rmk
---- sparc64-ieee1275.rmk	21 Aug 2005 19:33:14 -0000	1.2
-+++ sparc64-ieee1275.rmk	22 Oct 2005 12:21:02 -0000
-@@ -1,8 +1,9 @@
- 
- # -*- makefile -*-
- 
--COMMON_ASFLAGS = -nostdinc
--COMMON_CFLAGS = -ggdb -ffreestanding -m64 -mcpu=v9 -mtune=ultrasparc
-+COMMON_ASFLAGS = -nostdinc -Av9
-+COMMON_CFLAGS = -ggdb -ffreestanding -m64 -mno-app-regs
-+COMMON_LDFLAGS = -melf64_sparc
- 
- # Images.
- 
-@@ -11,8 +12,9 @@ DEFSYMFILES += kernel_syms.lst
- 
- grubof_HEADERS = arg.h boot.h device.h disk.h dl.h elf.h env.h err.h \
- 	file.h fs.h kernel.h misc.h mm.h net.h rescue.h symbol.h \
--	term.h types.h loader.h \
--	partition.h pc_partition.h ieee1275/ieee1275.h machine/time.h
-+	term.h types.h sparc64/libgcc.h loader.h \
-+	partition.h pc_partition.h ieee1275/ieee1275.h machine/time.h \
-+	machine/kernel.h
- 
- grubof_symlist.c: $(addprefix include/grub/,$(grubof_HEADERS)) gensymlist.sh
- 	sh $(srcdir)/gensymlist.sh $(filter %.h,$^) > $@
-@@ -59,146 +61,178 @@ grubof_SOURCES = kern/sparc64/ieee1275/i
- 	kern/rescue.c kern/term.c term/ieee1275/ofconsole.c \
- 	kern/sparc64/ieee1275/openfw.c disk/ieee1275/ofdisk.c \
- 	kern/partition.c kern/env.c kern/sparc64/dl.c grubof_symlist.c \
--	kern/sparc64/cache.c
-+	kern/sparc64/cache.S
- grubof_HEADERS = grub/sparc64/ieee1275/ieee1275.h
- grubof_CFLAGS = $(COMMON_CFLAGS)
- grubof_ASFLAGS = $(COMMON_ASFLAGS)
--grubof_LDFLAGS = -m64 -nostdlib -Wl,-N,-Ttext,0x200000,-Bstatic -Xlinker --oformat -Xlinker elf64-sparc
-+grubof_LDFLAGS = -mno-app-regs -nostdlib -Wl,-N,-Ttext,0x200000,-Bstatic,-melf64_sparc
- 
- # For genmoddep.
- genmoddep_SOURCES = util/genmoddep.c
- 
- # Modules.
--#pkgdata_MODULES = _linux.mod linux.mod fat.mod ufs.mod ext2.mod minix.mod \
--#	hfs.mod jfs.mod normal.mod hello.mod font.mod ls.mod \
--#	boot.mod cmp.mod cat.mod terminal.mod fshelp.mod amiga.mod apple.mod \
--#	pc.mod suspend.mod loopback.mod help.mod reboot.mod halt.mod sun.mod \
--#	default.mod timeout.mod configfile.mod search.mod
-+#_linux.mod linux.mod
-+pkgdata_MODULES = fshelp.mod ext2.mod fat.mod ufs.mod minix.mod \
-+	hfs.mod jfs.mod normal.mod hello.mod font.mod ls.mod \
-+	boot.mod cmp.mod cat.mod terminal.mod amiga.mod apple.mod \
-+	pc.mod suspend.mod loopback.mod help.mod reboot.mod halt.mod sun.mod \
-+	default.mod timeout.mod configfile.mod search.mod
- 
- # For fshelp.mod.
- fshelp_mod_SOURCES = fs/fshelp.c
- fshelp_mod_CFLAGS = $(COMMON_CFLAGS)
-+fshelp_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For fat.mod.
- fat_mod_SOURCES = fs/fat.c
- fat_mod_CFLAGS = $(COMMON_CFLAGS)
-+fat_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For ext2.mod.
- ext2_mod_SOURCES = fs/ext2.c
- ext2_mod_CFLAGS = $(COMMON_CFLAGS)
-+ext2_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For ufs.mod.
- ufs_mod_SOURCES = fs/ufs.c
- ufs_mod_CFLAGS = $(COMMON_CFLAGS)
-+ufs_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For minix.mod.
- minix_mod_SOURCES = fs/minix.c
- minix_mod_CFLAGS = $(COMMON_CFLAGS)
-+minix_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For hfs.mod.
- hfs_mod_SOURCES = fs/hfs.c
- hfs_mod_CFLAGS = $(COMMON_CFLAGS)
-+hfs_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For jfs.mod.
- jfs_mod_SOURCES = fs/jfs.c
- jfs_mod_CFLAGS = $(COMMON_CFLAGS)
-+jfs_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For iso9660.mod.
- iso9660_mod_SOURCES = fs/iso9660.c
- iso9660_mod_CFLAGS = $(COMMON_CFLAGS)
-+iso9660_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For _linux.mod.
--_linux_mod_SOURCES = loader/sparc64/ieee1275/linux.c
--_linux_mod_CFLAGS = $(COMMON_CFLAGS)
-+#_linux_mod_SOURCES = loader/sparc64/ieee1275/linux.c
-+#_linux_mod_CFLAGS = $(COMMON_CFLAGS)
-+#_linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
-  
- # For linux.mod.
--linux_mod_SOURCES = loader/sparc64/ieee1275/linux_normal.c
--linux_mod_CFLAGS = $(COMMON_CFLAGS)
-+#linux_mod_SOURCES = loader/sparc64/ieee1275/linux_normal.c
-+#linux_mod_CFLAGS = $(COMMON_CFLAGS)
-+#linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For normal.mod.
- normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
--	normal/context.c normal/main.c normal/menu.c			\
--	normal/menu_entry.c						\
-+	normal/completion.c normal/context.c normal/main.c		\
-+	normal/menu.c normal/menu_entry.c normal/misc.c			\
- 	normal/sparc64/setjmp.c
- normal_mod_CFLAGS = $(COMMON_CFLAGS)
- normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
-+normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For hello.mod.
- hello_mod_SOURCES = hello/hello.c
- hello_mod_CFLAGS = $(COMMON_CFLAGS)
-+hello_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For boot.mod.
- boot_mod_SOURCES = commands/boot.c
- boot_mod_CFLAGS = $(COMMON_CFLAGS)
-+boot_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For terminal.mod.
- terminal_mod_SOURCES = commands/terminal.c
- terminal_mod_CFLAGS = $(COMMON_CFLAGS)
-+terminal_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For ls.mod.
- ls_mod_SOURCES = commands/ls.c
- ls_mod_CFLAGS = $(COMMON_CFLAGS)
-+ls_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For cmp.mod.
- cmp_mod_SOURCES = commands/cmp.c
- cmp_mod_CFLAGS = $(COMMON_CFLAGS)
-+cmp_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For cat.mod.
- cat_mod_SOURCES = commands/cat.c
- cat_mod_CFLAGS = $(COMMON_CFLAGS)
-+cat_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For font.mod.
- font_mod_SOURCES = font/manager.c
- font_mod_CFLAGS = $(COMMON_CFLAGS)
-+font_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For amiga.mod
- amiga_mod_SOURCES = partmap/amiga.c
- amiga_mod_CFLAGS = $(COMMON_CFLAGS)
-+amiga_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For apple.mod
- apple_mod_SOURCES = partmap/apple.c
- apple_mod_CFLAGS = $(COMMON_CFLAGS)
-+apple_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For pc.mod
- pc_mod_SOURCES = partmap/pc.c
- pc_mod_CFLAGS = $(COMMON_CFLAGS)
-+pc_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For sun.mod
- sun_mod_SOURCES = partmap/sun.c
- sun_mod_CFLAGS = $(COMMON_CFLAGS)
-+sun_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For loopback.mod
- loopback_mod_SOURCES = disk/loopback.c
- loopback_mod_CFLAGS = $(COMMON_CFLAGS)
-+loopback_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For suspend.mod
- suspend_mod_SOURCES = commands/ieee1275/suspend.c
- suspend_mod_CFLAGS = $(COMMON_CFLAGS)
-+suspend_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For reboot.mod
- reboot_mod_SOURCES = commands/ieee1275/reboot.c
- reboot_mod_CFLAGS = $(COMMON_CFLAGS)
-+reboot_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For halt.mod
- halt_mod_SOURCES = commands/ieee1275/halt.c
- halt_mod_CFLAGS = $(COMMON_CFLAGS)
-+halt_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For help.mod.
- help_mod_SOURCES = commands/help.c
- help_mod_CFLAGS = $(COMMON_CFLAGS)
-+help_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For default.mod
- default_mod_SOURCES = commands/default.c
- default_mod_CFLAGS =  $(COMMON_CFLAGS)
-+default_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For timeout.mod
- timeout_mod_SOURCES = commands/timeout.c
- timeout_mod_CFLAGS =  $(COMMON_CFLAGS)
-+timeout_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For configfile.mod
- configfile_mod_SOURCES = commands/configfile.c
- configfile_mod_CFLAGS = $(COMMON_CFLAGS)
-+configfile_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For search.mod.
- search_mod_SOURCES = commands/search.c
- search_mod_CFLAGS = $(COMMON_CFLAGS)
-+search_mod_LDFLAGS = $(COMMON_LDFLAGS)
-Index: sparc64-ieee1275.mk
+RCS file: kern/parser.c
+diff -N kern/parser.c
+--- /dev/null	1 Jan 1970 00:00:00 -0000
++++ kern/parser.c	22 Oct 2005 13:08:33 -0000
+@@ -0,0 +1,230 @@
++/* parser.c - the part of the parser that can return partial tokens */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2005  Free Software Foundation, Inc.
++ *
++ *  This program is free software; you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation; either version 2 of the License, or
++ *  (at your option) any later version.
++ *
++ *  This program is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with this program; if not, write to the Free Software
++ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
++ */
++
++#include <grub/parser.h>
++#include <grub/env.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++
++
++/* All the possible state transitions on the command line.  If a
++   transition can not be found, it is assumed that there is no
++   transition and keep_value is assumed to be 1.  */
++static struct grub_parser_state_transition state_transitions[] =
++{
++  { GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_QUOTE, '\'', 0},
++  { GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_DQUOTE, '\"', 0},
++  { GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_VAR, '$', 0},
++  { GRUB_PARSER_STATE_TEXT, GRUB_PARSER_STATE_ESC, '\\', 0},
++
++  { GRUB_PARSER_STATE_ESC, GRUB_PARSER_STATE_TEXT, 0, 1},
++
++  { GRUB_PARSER_STATE_QUOTE, GRUB_PARSER_STATE_TEXT, '\'', 0},
++
++  { GRUB_PARSER_STATE_DQUOTE, GRUB_PARSER_STATE_TEXT, '\"', 0},
++  { GRUB_PARSER_STATE_DQUOTE, GRUB_PARSER_STATE_QVAR, '$', 0},
++
++  { GRUB_PARSER_STATE_VAR, GRUB_PARSER_STATE_VARNAME2, '{', 0},
++  { GRUB_PARSER_STATE_VAR, GRUB_PARSER_STATE_VARNAME, 0, 1},
++  { GRUB_PARSER_STATE_VARNAME, GRUB_PARSER_STATE_TEXT, ' ', 1},
++  { GRUB_PARSER_STATE_VARNAME2, GRUB_PARSER_STATE_TEXT, '}', 0},
++
++  { GRUB_PARSER_STATE_QVAR, GRUB_PARSER_STATE_QVARNAME2, '{', 0},
++  { GRUB_PARSER_STATE_QVAR, GRUB_PARSER_STATE_QVARNAME, 0, 1},
++  { GRUB_PARSER_STATE_QVARNAME, GRUB_PARSER_STATE_DQUOTE, ' ', 1},
++  { GRUB_PARSER_STATE_QVARNAME, GRUB_PARSER_STATE_TEXT, '\"', 0},
++  { GRUB_PARSER_STATE_QVARNAME2, GRUB_PARSER_STATE_DQUOTE, '}', 0},
++
++  { 0, 0, 0, 0}
++};
++
++
++/* Determines the state following STATE, determined by C.  */
++grub_parser_state_t
++grub_parser_cmdline_state (grub_parser_state_t state, char c, char *result)
++{
++  struct grub_parser_state_transition *transition;
++  struct grub_parser_state_transition *next_match = 0;
++  struct grub_parser_state_transition default_transition;
++  int found = 0;
++
++  default_transition.to_state = state;
++  default_transition.keep_value = 1;
++
++  /* Look for a good translation.  */
++  for (transition = state_transitions; transition->from_state; transition++)
++    {
++      /* An exact match was found, use it.  */
++      if (transition->from_state == state && transition->input == c)
++	{
++	  found = 1;
++	  break;
++	}
++
++      /* A less perfect match was found, use this one if no exact
++	 match can be found.  */
++      if (transition->from_state == state && transition->input == 0)
++	next_match = transition;
++    }
++
++  if (! found)
++    {
++      if (next_match)
++	transition = next_match;
++      else
++	transition = &default_transition;
++    }
++
++  if (transition->keep_value)
++    *result = c;
++  else
++    *result = 0;
++  return transition->to_state;
++}
++
++
++grub_err_t
++grub_parser_split_cmdline (const char *cmdline, grub_err_t (*getline) (char **),
++			   int *argc, char ***argv)
++{
++  grub_parser_state_t state = GRUB_PARSER_STATE_TEXT;
++  /* XXX: Fixed size buffer, perhaps this buffer should be dynamically
++     allocated.  */
++  char buffer[1024];
++  char *bp = buffer;
++  char *rd = (char *) cmdline;
++  char varname[200];
++  char *vp = varname;
++  char *args;
++  int i;
++
++  auto int check_varstate (grub_parser_state_t state);
++
++  int check_varstate (grub_parser_state_t state)
++    {
++      return (state == GRUB_PARSER_STATE_VARNAME
++	      || state == GRUB_PARSER_STATE_VARNAME2
++	      || state == GRUB_PARSER_STATE_QVARNAME
++	      || state == GRUB_PARSER_STATE_QVARNAME2);
++    }
++
++  auto void add_var (grub_parser_state_t newstate);
++
++  void add_var (grub_parser_state_t newstate)
++    {
++      char *val;
++
++      /* Check if a variable was being read in and the end of the name
++	 was reached.  */
++      if (! (check_varstate (state) && !check_varstate (newstate)))
++	return;
++
++      *(vp++) = '\0';
++      val = grub_env_get (varname);
++      vp = varname;
++      if (! val)
++	return;
++      
++      /* Insert the contents of the variable in the buffer.  */
++      for (; *val; val++)
++	*(bp++) = *val;
++    }
++
++  *argc = 1;
++  do
++    {
++      if (! *rd)
++	{
++	  if (getline)
++	    getline (&rd);
++	  else break;
++	}
++
++      for (; *rd; rd++)
++	{
++	  grub_parser_state_t newstate;
++	  char use;
++	  
++	  newstate = grub_parser_cmdline_state (state, *rd, &use);
++
++	  /* If a variable was being processed and this character does
++	     not describe the variable anymore, write the variable to
++	     the buffer.  */
++	  add_var (newstate);
++
++	  if (check_varstate (newstate))
++	    {
++	      if (use)
++		*(vp++) = use;
++	    }
++	  else
++	    {
++	      if (newstate == GRUB_PARSER_STATE_TEXT
++		  && state != GRUB_PARSER_STATE_ESC && use == ' ')
++		{
++		  /* Don't add more than one argument if multiple
++		     spaces are used.  */
++		  if (bp != buffer && *(bp - 1))
++		    {
++		      *(bp++) = '\0';
++		      (*argc)++;
++		    }
++		}
++	      else if (use)
++		*(bp++) = use;
++	    }
++	  state = newstate;
++	}
++    } while (state != GRUB_PARSER_STATE_TEXT && !check_varstate (state));
++  *(bp++) = '\0';
++
++  /* A special case for when the last character was part of a
++     variable.  */
++  add_var (GRUB_PARSER_STATE_TEXT);
++  
++
++  /* Reserve memory for the return values.  */
++  args = grub_malloc (bp - buffer);
++  if (! args)
++    return grub_errno;
++  grub_memcpy (args, buffer, bp - buffer);
++  
++  *argv = grub_malloc (sizeof (char *) * (*argc + 1));
++  if (! *argv)
++    {
++      grub_free (args);
++      return grub_errno;
++    }
++
++  /* The arguments are separated with 0's, setup argv so it points to
++     the right values.  */
++  bp = args;
++  for (i = 0; i < *argc; i++)
++    {
++      (*argv)[i] = bp;
++      while (*bp)
++	bp++;
++      bp++;
++    }
++
++  (*argc)--;
++
++  return 0;
++}
+Index: kern/rescue.c
 ===================================================================
-RCS file: /cvsroot/grub/grub2/conf/sparc64-ieee1275.mk,v
-retrieving revision 1.2
-diff -u -p -r1.2 sparc64-ieee1275.mk
---- sparc64-ieee1275.mk	21 Aug 2005 19:33:14 -0000	1.2
-+++ sparc64-ieee1275.mk	22 Oct 2005 12:21:02 -0000
-@@ -1,8 +1,9 @@
+RCS file: /cvsroot/grub/grub2/kern/rescue.c,v
+retrieving revision 1.15
+diff -u -p -u -p -r1.15 rescue.c
+--- kern/rescue.c	20 Aug 2005 07:49:01 -0000	1.15
++++ kern/rescue.c	22 Oct 2005 13:08:33 -0000
+@@ -1,7 +1,7 @@
+ /* rescue.c - rescue mode */
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2002, 2003  Free Software Foundation, Inc.
++ *  Copyright (C) 2002, 2003, 2005  Free Software Foundation, Inc.
+  *
+  *  This program is free software; you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -30,6 +30,7 @@
+ #include <grub/dl.h>
+ #include <grub/partition.h>
+ #include <grub/env.h>
++#include <grub/parser.h>
  
- # -*- makefile -*-
+ #define GRUB_RESCUE_BUF_SIZE	256
+ #define GRUB_RESCUE_MAX_ARGS	20
+@@ -650,7 +651,7 @@ grub_enter_rescue_mode (void)
+       /* Get a command line.  */
+       grub_rescue_get_command_line ("grub rescue> ");
  
--COMMON_ASFLAGS = -nostdinc
--COMMON_CFLAGS = -ggdb -ffreestanding -m64 -mcpu=v9 -mtune=ultrasparc
-+COMMON_ASFLAGS = -nostdinc -Av9
-+COMMON_CFLAGS = -ggdb -ffreestanding -m64 -mno-app-regs
-+COMMON_LDFLAGS = -melf64_sparc
+-      if (grub_split_cmdline (line, getline, &n, &args) || n < 0)
++      if (grub_parser_split_cmdline (line, getline, &n, &args) || n < 0)
+ 	continue;
  
- # Images.
+       /* In case of an assignment set the environment accordingly
+Index: normal/command.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/normal/command.c,v
+retrieving revision 1.12
+diff -u -p -u -p -r1.12 command.c
+--- normal/command.c	14 Aug 2005 19:36:55 -0000	1.12
++++ normal/command.c	22 Oct 2005 13:08:33 -0000
+@@ -24,6 +24,7 @@
+ #include <grub/term.h>
+ #include <grub/env.h>
+ #include <grub/dl.h>
++#include <grub/parser.h>
  
-@@ -11,7 +12,9 @@ DEFSYMFILES += kernel_syms.lst
+ static grub_command_t grub_command_list;
  
- grubof_HEADERS = arg.h boot.h device.h disk.h dl.h elf.h env.h err.h \
- 	file.h fs.h kernel.h misc.h mm.h net.h rescue.h symbol.h \
--	term.h types.h loader.h \
-+	term.h types.h sparc64/libgcc.h loader.h \
-+	partition.h pc_partition.h ieee1275/ieee1275.h machine/time.h \
-+	machine/kernel.h \
- 	partition.h pc_partition.h ieee1275/ieee1275.h machine/time.h
+@@ -203,7 +204,7 @@ grub_command_execute (char *cmdline, int
+   char **arglist;
+   int numargs;
  
- grubof_symlist.c: $(addprefix include/grub/,$(grubof_HEADERS)) gensymlist.sh
-@@ -59,11 +62,12 @@ grubof_SOURCES = kern/sparc64/ieee1275/i
- 	kern/rescue.c kern/term.c term/ieee1275/ofconsole.c \
- 	kern/sparc64/ieee1275/openfw.c disk/ieee1275/ofdisk.c \
- 	kern/partition.c kern/env.c kern/sparc64/dl.c grubof_symlist.c \
--	kern/sparc64/cache.c
--CLEANFILES += grubof grubof-kern_sparc64_ieee1275_init.o grubof-kern_ieee1275_ieee1275.o grubof-kern_main.o grubof-kern_device.o grubof-kern_disk.o grubof-kern_dl.o grubof-kern_file.o grubof-kern_fs.o grubof-kern_err.o grubof-kern_misc.o grubof-kern_mm.o grubof-kern_loader.o grubof-kern_rescue.o grubof-kern_term.o grubof-term_ieee1275_ofconsole.o grubof-kern_sparc64_ieee1275_openfw.o grubof-disk_ieee1275_ofdisk.o grubof-kern_partition.o grubof-kern_env.o grubof-kern_sparc64_dl.o grubof-grubof_symlist.o grubof-kern_sparc64_cache.o
--MOSTLYCLEANFILES += grubof-kern_sparc64_ieee1275_init.d grubof-kern_ieee1275_ieee1275.d grubof-kern_main.d grubof-kern_device.d grubof-kern_disk.d grubof-kern_dl.d grubof-kern_file.d grubof-kern_fs.d grubof-kern_err.d grubof-kern_misc.d grubof-kern_mm.d grubof-kern_loader.d grubof-kern_rescue.d grubof-kern_term.d grubof-term_ieee1275_ofconsole.d grubof-kern_sparc64_ieee1275_openfw.d grubof-disk_ieee1275_ofdisk.d grubof-kern_partition.d grubof-kern_env.d grubof-kern_sparc64_dl.d grubof-grubof_symlist.d grubof-kern_sparc64_cache.d
-+	kern/sparc64/cache.S \
-+	fs/ext2.c fs/fshelp.c
-+CLEANFILES += grubof grubof-kern_sparc64_ieee1275_init.o grubof-kern_ieee1275_ieee1275.o grubof-kern_main.o grubof-kern_device.o grubof-kern_disk.o grubof-kern_dl.o grubof-kern_file.o grubof-kern_fs.o grubof-kern_err.o grubof-kern_misc.o grubof-kern_mm.o grubof-kern_loader.o grubof-kern_rescue.o grubof-kern_term.o grubof-term_ieee1275_ofconsole.o grubof-kern_sparc64_ieee1275_openfw.o grubof-disk_ieee1275_ofdisk.o grubof-kern_partition.o grubof-kern_env.o grubof-kern_sparc64_dl.o grubof-grubof_symlist.o grubof-kern_sparc64_cache.o grubof-fs_ext2.o grubof-fs_fshelp.o
-+MOSTLYCLEANFILES += grubof-kern_sparc64_ieee1275_init.d grubof-kern_ieee1275_ieee1275.d grubof-kern_main.d grubof-kern_device.d grubof-kern_disk.d grubof-kern_dl.d grubof-kern_file.d grubof-kern_fs.d grubof-kern_err.d grubof-kern_misc.d grubof-kern_mm.d grubof-kern_loader.d grubof-kern_rescue.d grubof-kern_term.d grubof-term_ieee1275_ofconsole.d grubof-kern_sparc64_ieee1275_openfw.d grubof-disk_ieee1275_ofdisk.d grubof-kern_partition.d grubof-kern_env.d grubof-kern_sparc64_dl.d grubof-grubof_symlist.d grubof-kern_sparc64_cache.d grubof-fs_ext2.d grubof-fs_fshelp.d
+-  if (grub_split_cmdline (cmdline, cmdline_get, &num, &args))
++  if (grub_parser_split_cmdline (cmdline, cmdline_get, &num, &args))
+     return 0;
+   
+   /* In case of an assignment set the environment accordingly instead
+Index: normal/completion.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/normal/completion.c,v
+retrieving revision 1.4
+diff -u -p -u -p -r1.4 completion.c
+--- normal/completion.c	3 Sep 2005 16:54:26 -0000	1.4
++++ normal/completion.c	22 Oct 2005 13:08:33 -0000
+@@ -25,6 +25,7 @@
+ #include <grub/partition.h>
+ #include <grub/disk.h>
+ #include <grub/file.h>
++#include <grub/parser.h>
  
--grubof: grubof-kern_sparc64_ieee1275_init.o grubof-kern_ieee1275_ieee1275.o grubof-kern_main.o grubof-kern_device.o grubof-kern_disk.o grubof-kern_dl.o grubof-kern_file.o grubof-kern_fs.o grubof-kern_err.o grubof-kern_misc.o grubof-kern_mm.o grubof-kern_loader.o grubof-kern_rescue.o grubof-kern_term.o grubof-term_ieee1275_ofconsole.o grubof-kern_sparc64_ieee1275_openfw.o grubof-disk_ieee1275_ofdisk.o grubof-kern_partition.o grubof-kern_env.o grubof-kern_sparc64_dl.o grubof-grubof_symlist.o grubof-kern_sparc64_cache.o
-+grubof: grubof-kern_sparc64_ieee1275_init.o grubof-kern_ieee1275_ieee1275.o grubof-kern_main.o grubof-kern_device.o grubof-kern_disk.o grubof-kern_dl.o grubof-kern_file.o grubof-kern_fs.o grubof-kern_err.o grubof-kern_misc.o grubof-kern_mm.o grubof-kern_loader.o grubof-kern_rescue.o grubof-kern_term.o grubof-term_ieee1275_ofconsole.o grubof-kern_sparc64_ieee1275_openfw.o grubof-disk_ieee1275_ofdisk.o grubof-kern_partition.o grubof-kern_env.o grubof-kern_sparc64_dl.o grubof-grubof_symlist.o grubof-kern_sparc64_cache.o grubof-fs_ext2.o grubof-fs_fshelp.o
- 	$(CC) -o $@ $^ $(LDFLAGS) $(grubof_LDFLAGS)
+ /* The current word.  */
+ static char *current_word;
+@@ -41,6 +42,8 @@ static const char *suffix;
+ /* The callback function to print items.  */
+ static void (*print_func) (const char *, grub_completion_type_t, int);
  
- grubof-kern_sparc64_ieee1275_init.o: kern/sparc64/ieee1275/init.c
-@@ -234,18 +238,34 @@ grubof-grubof_symlist.d: grubof_symlist.
++/* The state the command line is in.  */
++static grub_parser_state_t cmdline_state;
+ 
  
- -include grubof-grubof_symlist.d
+ /* Add a string to the list of possible completions. COMPLETION is the
+@@ -125,7 +128,15 @@ iterate_dir (const char *filename, int d
+ {
+   if (! dir)
+     {
+-      if (add_completion (filename, " ", GRUB_COMPLETION_TYPE_FILE))
++      const char *prefix;
++      if (cmdline_state == GRUB_PARSER_STATE_DQUOTE)
++	prefix = "\" ";
++      else if (cmdline_state == GRUB_PARSER_STATE_QUOTE)
++	prefix = "\' ";
++      else
++	prefix = " ";
++
++      if (add_completion (filename, prefix, GRUB_COMPLETION_TYPE_FILE))
+ 	return 1;
+     }
+   else
+@@ -358,6 +369,19 @@ complete_arguments (char *command)
+   return 0;
+ }
  
--grubof-kern_sparc64_cache.o: kern/sparc64/cache.c
-+grubof-kern_sparc64_cache.o: kern/sparc64/cache.S
- 	$(CC) -Ikern/sparc64 -I$(srcdir)/kern/sparc64 $(CPPFLAGS) $(CFLAGS) $(grubof_CFLAGS) -c -o $@ $<
++
++static grub_parser_state_t
++get_state (const char *cmdline)
++{
++  grub_parser_state_t state = GRUB_PARSER_STATE_TEXT;
++  char use;
++
++  while (*cmdline)
++    state = grub_parser_cmdline_state (state, *(cmdline++), &use);
++  return state;
++}
++
++
+ /* Try to complete the string in BUF. Return the characters that
+    should be added to the string.  This command outputs the possible
+    completions by calling HOOK, in that case set RESTORE to 1 so the
+@@ -366,7 +390,8 @@ char *
+ grub_normal_do_completion (char *buf, int *restore,
+ 			   void (*hook) (const char *, grub_completion_type_t, int))
+ {
+-  char *first_word;
++  int argc;
++  char **argv;
  
--grubof-kern_sparc64_cache.d: kern/sparc64/cache.c
-+grubof-kern_sparc64_cache.d: kern/sparc64/cache.S
- 	set -e; 	  $(CC) -Ikern/sparc64 -I$(srcdir)/kern/sparc64 $(CPPFLAGS) $(CFLAGS) $(grubof_CFLAGS) -M $< 	  | sed 's,cache\.o[ :]*,grubof-kern_sparc64_cache.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
+   /* Initialize variables.  */
+   match = 0;
+@@ -375,45 +400,38 @@ grub_normal_do_completion (char *buf, in
+   print_func = hook;
  
- -include grubof-kern_sparc64_cache.d
+   *restore = 1;
+-  
+-  /* Find the first word.  */
+-  for (first_word = buf; *first_word == ' '; first_word++)
+-    ;
+-
+-  /* Find the delimeter of the current word.  */
+-  for (current_word = first_word + grub_strlen (first_word);
+-       current_word > first_word;
+-       current_word--)
+-    if (*current_word == ' ' || *current_word == '=')
+-      break;
+-  
+-  if (current_word == first_word)
++
++  if (grub_parser_split_cmdline (buf, 0, &argc, &argv))
++    return 0;
++
++  current_word = argv[argc];
++
++  /* Determine the state the command line is in, depending on the
++     state, it can be determined how to complete.  */
++  cmdline_state = get_state (buf);
++
++  if (argc == 0)
+     {
+       /* Complete a command.  */
+       if (grub_iterate_commands (iterate_command))
+ 	goto fail;
+     }
+-  else
++  else if (*current_word == '-')
+     {
+-      current_word++;
+-      
+-      if (*current_word == '-')
+-	{
+-	  if (complete_arguments (buf))
+-	    goto fail;
+-	}
+-      else if (*current_word == '(' && ! grub_strchr (current_word, ')'))
+-	{
+-	  /* Complete a device.  */
+-	  if (complete_device ())
+-	    goto fail;
+-	}
+-      else
+-	{
+-	  /* Complete a file.  */
+-	  if (complete_file ())
++      if (complete_arguments (buf))
++	goto fail;
++    }
++  else if (*current_word == '(' && ! grub_strchr (current_word, ')'))
++    {
++      /* Complete a device.  */
++      if (complete_device ())
+ 	    goto fail;
+-	}
++    }
++  else
++    {
++      /* Complete a file.  */
++      if (complete_file ())
++	goto fail;
+     }
  
-+grubof-fs_ext2.o: fs/ext2.c
-+	$(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(grubof_CFLAGS) -c -o $@ $<
-+
-+grubof-fs_ext2.d: fs/ext2.c
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(grubof_CFLAGS) -M $< 	  | sed 's,ext2\.o[ :]*,grubof-fs_ext2.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include grubof-fs_ext2.d
-+
-+grubof-fs_fshelp.o: fs/fshelp.c
-+	$(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(grubof_CFLAGS) -c -o $@ $<
-+
-+grubof-fs_fshelp.d: fs/fshelp.c
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(grubof_CFLAGS) -M $< 	  | sed 's,fshelp\.o[ :]*,grubof-fs_fshelp.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include grubof-fs_fshelp.d
-+
- grubof_HEADERS = grub/sparc64/ieee1275/ieee1275.h
- grubof_CFLAGS = $(COMMON_CFLAGS)
- grubof_ASFLAGS = $(COMMON_ASFLAGS)
--grubof_LDFLAGS = -m64 -nostdlib -Wl,-N,-Ttext,0x200000,-Bstatic -Xlinker --oformat -Xlinker elf64-sparc
-+grubof_LDFLAGS = -mno-app-regs -nostdlib -Wl,-N,-Ttext,0x200000,-Bstatic,-melf64_sparc
+   /* If more than one match is found those matches will be printed and
+@@ -427,13 +445,32 @@ grub_normal_do_completion (char *buf, in
+   if (match)
+     {
+       char *ret;
++      char *escstr;
++      char *newstr;
+       int current_len;
+       int match_len;
++      int spaces = 0;
  
- # For genmoddep.
- genmoddep_SOURCES = util/genmoddep.c
-@@ -265,139 +285,1642 @@ genmoddep-util_genmoddep.d: util/genmodd
- 
- 
- # Modules.
--#pkgdata_MODULES = _linux.mod linux.mod fat.mod ufs.mod ext2.mod minix.mod \
--#	hfs.mod jfs.mod normal.mod hello.mod font.mod ls.mod \
--#	boot.mod cmp.mod cat.mod terminal.mod fshelp.mod amiga.mod apple.mod \
--#	pc.mod suspend.mod loopback.mod help.mod reboot.mod halt.mod sun.mod \
--#	default.mod timeout.mod configfile.mod search.mod
-+#_linux.mod linux.mod fshelp.mod ext2.mod
-+pkgdata_MODULES = fat.mod ufs.mod minix.mod \
-+	hfs.mod jfs.mod normal.mod hello.mod font.mod ls.mod \
-+	boot.mod cmp.mod cat.mod terminal.mod amiga.mod apple.mod \
-+	pc.mod suspend.mod loopback.mod help.mod reboot.mod halt.mod sun.mod \
-+	default.mod timeout.mod configfile.mod search.mod
- 
- # For fshelp.mod.
- fshelp_mod_SOURCES = fs/fshelp.c
- fshelp_mod_CFLAGS = $(COMMON_CFLAGS)
-+fshelp_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For fat.mod.
- fat_mod_SOURCES = fs/fat.c
-+CLEANFILES += fat.mod mod-fat.o mod-fat.c pre-fat.o fat_mod-fs_fat.o def-fat.lst und-fat.lst
-+MOSTLYCLEANFILES += fat_mod-fs_fat.d
-+DEFSYMFILES += def-fat.lst
-+UNDSYMFILES += und-fat.lst
-+
-+fat.mod: pre-fat.o mod-fat.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(fat_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(fat_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-fat.o: fat_mod-fs_fat.o
-+	-rm -f $@
-+	$(LD) $(fat_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-fat.o: mod-fat.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(fat_mod_CFLAGS) -c -o $@ $<
-+
-+mod-fat.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'fat' $< > $@ || (rm -f $@; exit 1)
-+
-+def-fat.lst: pre-fat.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 fat/' > $@
-+
-+und-fat.lst: pre-fat.o
-+	echo 'fat' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+fat_mod-fs_fat.o: fs/fat.c
-+	$(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(fat_mod_CFLAGS) -c -o $@ $<
-+
-+fat_mod-fs_fat.d: fs/fat.c
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(fat_mod_CFLAGS) -M $< 	  | sed 's,fat\.o[ :]*,fat_mod-fs_fat.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include fat_mod-fs_fat.d
-+
-+CLEANFILES += cmd-fat.lst fs-fat.lst
-+COMMANDFILES += cmd-fat.lst
-+FSFILES += fs-fat.lst
-+
-+cmd-fat.lst: fs/fat.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(fat_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh fat > $@ || (rm -f $@; exit 1)
-+
-+fs-fat.lst: fs/fat.c genfslist.sh
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(fat_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh fat > $@ || (rm -f $@; exit 1)
-+
-+
- fat_mod_CFLAGS = $(COMMON_CFLAGS)
-+fat_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For ext2.mod.
- ext2_mod_SOURCES = fs/ext2.c
- ext2_mod_CFLAGS = $(COMMON_CFLAGS)
-+ext2_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For ufs.mod.
- ufs_mod_SOURCES = fs/ufs.c
-+CLEANFILES += ufs.mod mod-ufs.o mod-ufs.c pre-ufs.o ufs_mod-fs_ufs.o def-ufs.lst und-ufs.lst
-+MOSTLYCLEANFILES += ufs_mod-fs_ufs.d
-+DEFSYMFILES += def-ufs.lst
-+UNDSYMFILES += und-ufs.lst
-+
-+ufs.mod: pre-ufs.o mod-ufs.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(ufs_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(ufs_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-ufs.o: ufs_mod-fs_ufs.o
-+	-rm -f $@
-+	$(LD) $(ufs_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-ufs.o: mod-ufs.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(ufs_mod_CFLAGS) -c -o $@ $<
-+
-+mod-ufs.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'ufs' $< > $@ || (rm -f $@; exit 1)
-+
-+def-ufs.lst: pre-ufs.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 ufs/' > $@
-+
-+und-ufs.lst: pre-ufs.o
-+	echo 'ufs' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+ufs_mod-fs_ufs.o: fs/ufs.c
-+	$(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(ufs_mod_CFLAGS) -c -o $@ $<
-+
-+ufs_mod-fs_ufs.d: fs/ufs.c
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(ufs_mod_CFLAGS) -M $< 	  | sed 's,ufs\.o[ :]*,ufs_mod-fs_ufs.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include ufs_mod-fs_ufs.d
-+
-+CLEANFILES += cmd-ufs.lst fs-ufs.lst
-+COMMANDFILES += cmd-ufs.lst
-+FSFILES += fs-ufs.lst
-+
-+cmd-ufs.lst: fs/ufs.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(ufs_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh ufs > $@ || (rm -f $@; exit 1)
-+
-+fs-ufs.lst: fs/ufs.c genfslist.sh
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(ufs_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh ufs > $@ || (rm -f $@; exit 1)
-+
-+
- ufs_mod_CFLAGS = $(COMMON_CFLAGS)
-+ufs_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For minix.mod.
- minix_mod_SOURCES = fs/minix.c
-+CLEANFILES += minix.mod mod-minix.o mod-minix.c pre-minix.o minix_mod-fs_minix.o def-minix.lst und-minix.lst
-+MOSTLYCLEANFILES += minix_mod-fs_minix.d
-+DEFSYMFILES += def-minix.lst
-+UNDSYMFILES += und-minix.lst
-+
-+minix.mod: pre-minix.o mod-minix.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(minix_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(minix_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-minix.o: minix_mod-fs_minix.o
-+	-rm -f $@
-+	$(LD) $(minix_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-minix.o: mod-minix.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(minix_mod_CFLAGS) -c -o $@ $<
-+
-+mod-minix.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'minix' $< > $@ || (rm -f $@; exit 1)
-+
-+def-minix.lst: pre-minix.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 minix/' > $@
-+
-+und-minix.lst: pre-minix.o
-+	echo 'minix' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+minix_mod-fs_minix.o: fs/minix.c
-+	$(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(minix_mod_CFLAGS) -c -o $@ $<
-+
-+minix_mod-fs_minix.d: fs/minix.c
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(minix_mod_CFLAGS) -M $< 	  | sed 's,minix\.o[ :]*,minix_mod-fs_minix.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include minix_mod-fs_minix.d
-+
-+CLEANFILES += cmd-minix.lst fs-minix.lst
-+COMMANDFILES += cmd-minix.lst
-+FSFILES += fs-minix.lst
-+
-+cmd-minix.lst: fs/minix.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(minix_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh minix > $@ || (rm -f $@; exit 1)
-+
-+fs-minix.lst: fs/minix.c genfslist.sh
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(minix_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh minix > $@ || (rm -f $@; exit 1)
-+
-+
- minix_mod_CFLAGS = $(COMMON_CFLAGS)
-+minix_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For hfs.mod.
- hfs_mod_SOURCES = fs/hfs.c
-+CLEANFILES += hfs.mod mod-hfs.o mod-hfs.c pre-hfs.o hfs_mod-fs_hfs.o def-hfs.lst und-hfs.lst
-+MOSTLYCLEANFILES += hfs_mod-fs_hfs.d
-+DEFSYMFILES += def-hfs.lst
-+UNDSYMFILES += und-hfs.lst
-+
-+hfs.mod: pre-hfs.o mod-hfs.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(hfs_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(hfs_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-hfs.o: hfs_mod-fs_hfs.o
-+	-rm -f $@
-+	$(LD) $(hfs_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-hfs.o: mod-hfs.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(hfs_mod_CFLAGS) -c -o $@ $<
-+
-+mod-hfs.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'hfs' $< > $@ || (rm -f $@; exit 1)
-+
-+def-hfs.lst: pre-hfs.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 hfs/' > $@
-+
-+und-hfs.lst: pre-hfs.o
-+	echo 'hfs' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+hfs_mod-fs_hfs.o: fs/hfs.c
-+	$(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(hfs_mod_CFLAGS) -c -o $@ $<
-+
-+hfs_mod-fs_hfs.d: fs/hfs.c
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(hfs_mod_CFLAGS) -M $< 	  | sed 's,hfs\.o[ :]*,hfs_mod-fs_hfs.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include hfs_mod-fs_hfs.d
-+
-+CLEANFILES += cmd-hfs.lst fs-hfs.lst
-+COMMANDFILES += cmd-hfs.lst
-+FSFILES += fs-hfs.lst
-+
-+cmd-hfs.lst: fs/hfs.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(hfs_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh hfs > $@ || (rm -f $@; exit 1)
-+
-+fs-hfs.lst: fs/hfs.c genfslist.sh
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(hfs_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh hfs > $@ || (rm -f $@; exit 1)
-+
-+
- hfs_mod_CFLAGS = $(COMMON_CFLAGS)
-+hfs_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For jfs.mod.
- jfs_mod_SOURCES = fs/jfs.c
-+CLEANFILES += jfs.mod mod-jfs.o mod-jfs.c pre-jfs.o jfs_mod-fs_jfs.o def-jfs.lst und-jfs.lst
-+MOSTLYCLEANFILES += jfs_mod-fs_jfs.d
-+DEFSYMFILES += def-jfs.lst
-+UNDSYMFILES += und-jfs.lst
-+
-+jfs.mod: pre-jfs.o mod-jfs.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(jfs_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(jfs_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-jfs.o: jfs_mod-fs_jfs.o
-+	-rm -f $@
-+	$(LD) $(jfs_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-jfs.o: mod-jfs.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(jfs_mod_CFLAGS) -c -o $@ $<
-+
-+mod-jfs.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'jfs' $< > $@ || (rm -f $@; exit 1)
-+
-+def-jfs.lst: pre-jfs.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 jfs/' > $@
-+
-+und-jfs.lst: pre-jfs.o
-+	echo 'jfs' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+jfs_mod-fs_jfs.o: fs/jfs.c
-+	$(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(jfs_mod_CFLAGS) -c -o $@ $<
-+
-+jfs_mod-fs_jfs.d: fs/jfs.c
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(jfs_mod_CFLAGS) -M $< 	  | sed 's,jfs\.o[ :]*,jfs_mod-fs_jfs.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include jfs_mod-fs_jfs.d
-+
-+CLEANFILES += cmd-jfs.lst fs-jfs.lst
-+COMMANDFILES += cmd-jfs.lst
-+FSFILES += fs-jfs.lst
-+
-+cmd-jfs.lst: fs/jfs.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(jfs_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh jfs > $@ || (rm -f $@; exit 1)
-+
-+fs-jfs.lst: fs/jfs.c genfslist.sh
-+	set -e; 	  $(CC) -Ifs -I$(srcdir)/fs $(CPPFLAGS) $(CFLAGS) $(jfs_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh jfs > $@ || (rm -f $@; exit 1)
-+
-+
- jfs_mod_CFLAGS = $(COMMON_CFLAGS)
-+jfs_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For iso9660.mod.
- iso9660_mod_SOURCES = fs/iso9660.c
- iso9660_mod_CFLAGS = $(COMMON_CFLAGS)
-+iso9660_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For _linux.mod.
--_linux_mod_SOURCES = loader/sparc64/ieee1275/linux.c
--_linux_mod_CFLAGS = $(COMMON_CFLAGS)
-+#_linux_mod_SOURCES = loader/sparc64/ieee1275/linux.c
-+#_linux_mod_CFLAGS = $(COMMON_CFLAGS)
-+#_linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
-  
- # For linux.mod.
--linux_mod_SOURCES = loader/sparc64/ieee1275/linux_normal.c
--linux_mod_CFLAGS = $(COMMON_CFLAGS)
-+#linux_mod_SOURCES = loader/sparc64/ieee1275/linux_normal.c
-+#linux_mod_CFLAGS = $(COMMON_CFLAGS)
-+#linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For normal.mod.
- normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
--	normal/context.c normal/main.c normal/menu.c			\
--	normal/menu_entry.c						\
-+	normal/completion.c normal/context.c normal/main.c		\
-+	normal/menu.c normal/menu_entry.c normal/misc.c			\
- 	normal/sparc64/setjmp.c
-+CLEANFILES += normal.mod mod-normal.o mod-normal.c pre-normal.o normal_mod-normal_arg.o normal_mod-normal_cmdline.o normal_mod-normal_command.o normal_mod-normal_completion.o normal_mod-normal_context.o normal_mod-normal_main.o normal_mod-normal_menu.o normal_mod-normal_menu_entry.o normal_mod-normal_misc.o normal_mod-normal_sparc64_setjmp.o def-normal.lst und-normal.lst
-+MOSTLYCLEANFILES += normal_mod-normal_arg.d normal_mod-normal_cmdline.d normal_mod-normal_command.d normal_mod-normal_completion.d normal_mod-normal_context.d normal_mod-normal_main.d normal_mod-normal_menu.d normal_mod-normal_menu_entry.d normal_mod-normal_misc.d normal_mod-normal_sparc64_setjmp.d
-+DEFSYMFILES += def-normal.lst
-+UNDSYMFILES += und-normal.lst
-+
-+normal.mod: pre-normal.o mod-normal.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(normal_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(normal_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-normal.o: normal_mod-normal_arg.o normal_mod-normal_cmdline.o normal_mod-normal_command.o normal_mod-normal_completion.o normal_mod-normal_context.o normal_mod-normal_main.o normal_mod-normal_menu.o normal_mod-normal_menu_entry.o normal_mod-normal_misc.o normal_mod-normal_sparc64_setjmp.o
-+	-rm -f $@
-+	$(LD) $(normal_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-normal.o: mod-normal.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+mod-normal.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'normal' $< > $@ || (rm -f $@; exit 1)
-+
-+def-normal.lst: pre-normal.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 normal/' > $@
-+
-+und-normal.lst: pre-normal.o
-+	echo 'normal' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+normal_mod-normal_arg.o: normal/arg.c
-+	$(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+normal_mod-normal_arg.d: normal/arg.c
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -M $< 	  | sed 's,arg\.o[ :]*,normal_mod-normal_arg.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include normal_mod-normal_arg.d
-+
-+CLEANFILES += cmd-arg.lst fs-arg.lst
-+COMMANDFILES += cmd-arg.lst
-+FSFILES += fs-arg.lst
-+
-+cmd-arg.lst: normal/arg.c gencmdlist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+fs-arg.lst: normal/arg.c genfslist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+
-+normal_mod-normal_cmdline.o: normal/cmdline.c
-+	$(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+normal_mod-normal_cmdline.d: normal/cmdline.c
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -M $< 	  | sed 's,cmdline\.o[ :]*,normal_mod-normal_cmdline.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include normal_mod-normal_cmdline.d
-+
-+CLEANFILES += cmd-cmdline.lst fs-cmdline.lst
-+COMMANDFILES += cmd-cmdline.lst
-+FSFILES += fs-cmdline.lst
-+
-+cmd-cmdline.lst: normal/cmdline.c gencmdlist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+fs-cmdline.lst: normal/cmdline.c genfslist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+
-+normal_mod-normal_command.o: normal/command.c
-+	$(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+normal_mod-normal_command.d: normal/command.c
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -M $< 	  | sed 's,command\.o[ :]*,normal_mod-normal_command.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include normal_mod-normal_command.d
-+
-+CLEANFILES += cmd-command.lst fs-command.lst
-+COMMANDFILES += cmd-command.lst
-+FSFILES += fs-command.lst
-+
-+cmd-command.lst: normal/command.c gencmdlist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+fs-command.lst: normal/command.c genfslist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+
-+normal_mod-normal_completion.o: normal/completion.c
-+	$(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+normal_mod-normal_completion.d: normal/completion.c
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -M $< 	  | sed 's,completion\.o[ :]*,normal_mod-normal_completion.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include normal_mod-normal_completion.d
-+
-+CLEANFILES += cmd-completion.lst fs-completion.lst
-+COMMANDFILES += cmd-completion.lst
-+FSFILES += fs-completion.lst
-+
-+cmd-completion.lst: normal/completion.c gencmdlist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+fs-completion.lst: normal/completion.c genfslist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+
-+normal_mod-normal_context.o: normal/context.c
-+	$(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+normal_mod-normal_context.d: normal/context.c
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -M $< 	  | sed 's,context\.o[ :]*,normal_mod-normal_context.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include normal_mod-normal_context.d
-+
-+CLEANFILES += cmd-context.lst fs-context.lst
-+COMMANDFILES += cmd-context.lst
-+FSFILES += fs-context.lst
-+
-+cmd-context.lst: normal/context.c gencmdlist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+fs-context.lst: normal/context.c genfslist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+
-+normal_mod-normal_main.o: normal/main.c
-+	$(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+normal_mod-normal_main.d: normal/main.c
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -M $< 	  | sed 's,main\.o[ :]*,normal_mod-normal_main.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include normal_mod-normal_main.d
-+
-+CLEANFILES += cmd-main.lst fs-main.lst
-+COMMANDFILES += cmd-main.lst
-+FSFILES += fs-main.lst
-+
-+cmd-main.lst: normal/main.c gencmdlist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+fs-main.lst: normal/main.c genfslist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+
-+normal_mod-normal_menu.o: normal/menu.c
-+	$(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+normal_mod-normal_menu.d: normal/menu.c
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -M $< 	  | sed 's,menu\.o[ :]*,normal_mod-normal_menu.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include normal_mod-normal_menu.d
-+
-+CLEANFILES += cmd-menu.lst fs-menu.lst
-+COMMANDFILES += cmd-menu.lst
-+FSFILES += fs-menu.lst
-+
-+cmd-menu.lst: normal/menu.c gencmdlist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+fs-menu.lst: normal/menu.c genfslist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+
-+normal_mod-normal_menu_entry.o: normal/menu_entry.c
-+	$(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+normal_mod-normal_menu_entry.d: normal/menu_entry.c
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -M $< 	  | sed 's,menu_entry\.o[ :]*,normal_mod-normal_menu_entry.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include normal_mod-normal_menu_entry.d
-+
-+CLEANFILES += cmd-menu_entry.lst fs-menu_entry.lst
-+COMMANDFILES += cmd-menu_entry.lst
-+FSFILES += fs-menu_entry.lst
-+
-+cmd-menu_entry.lst: normal/menu_entry.c gencmdlist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+fs-menu_entry.lst: normal/menu_entry.c genfslist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+
-+normal_mod-normal_misc.o: normal/misc.c
-+	$(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+normal_mod-normal_misc.d: normal/misc.c
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -M $< 	  | sed 's,misc\.o[ :]*,normal_mod-normal_misc.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include normal_mod-normal_misc.d
-+
-+CLEANFILES += cmd-misc.lst fs-misc.lst
-+COMMANDFILES += cmd-misc.lst
-+FSFILES += fs-misc.lst
-+
-+cmd-misc.lst: normal/misc.c gencmdlist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+fs-misc.lst: normal/misc.c genfslist.sh
-+	set -e; 	  $(CC) -Inormal -I$(srcdir)/normal $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+
-+normal_mod-normal_sparc64_setjmp.o: normal/sparc64/setjmp.c
-+	$(CC) -Inormal/sparc64 -I$(srcdir)/normal/sparc64 $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -c -o $@ $<
-+
-+normal_mod-normal_sparc64_setjmp.d: normal/sparc64/setjmp.c
-+	set -e; 	  $(CC) -Inormal/sparc64 -I$(srcdir)/normal/sparc64 $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -M $< 	  | sed 's,setjmp\.o[ :]*,normal_mod-normal_sparc64_setjmp.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include normal_mod-normal_sparc64_setjmp.d
-+
-+CLEANFILES += cmd-setjmp.lst fs-setjmp.lst
-+COMMANDFILES += cmd-setjmp.lst
-+FSFILES += fs-setjmp.lst
-+
-+cmd-setjmp.lst: normal/sparc64/setjmp.c gencmdlist.sh
-+	set -e; 	  $(CC) -Inormal/sparc64 -I$(srcdir)/normal/sparc64 $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+fs-setjmp.lst: normal/sparc64/setjmp.c genfslist.sh
-+	set -e; 	  $(CC) -Inormal/sparc64 -I$(srcdir)/normal/sparc64 $(CPPFLAGS) $(CFLAGS) $(normal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh normal > $@ || (rm -f $@; exit 1)
-+
-+
- normal_mod_CFLAGS = $(COMMON_CFLAGS)
- normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
-+normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For hello.mod.
- hello_mod_SOURCES = hello/hello.c
-+CLEANFILES += hello.mod mod-hello.o mod-hello.c pre-hello.o hello_mod-hello_hello.o def-hello.lst und-hello.lst
-+MOSTLYCLEANFILES += hello_mod-hello_hello.d
-+DEFSYMFILES += def-hello.lst
-+UNDSYMFILES += und-hello.lst
-+
-+hello.mod: pre-hello.o mod-hello.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(hello_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(hello_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-hello.o: hello_mod-hello_hello.o
-+	-rm -f $@
-+	$(LD) $(hello_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-hello.o: mod-hello.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(hello_mod_CFLAGS) -c -o $@ $<
-+
-+mod-hello.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'hello' $< > $@ || (rm -f $@; exit 1)
-+
-+def-hello.lst: pre-hello.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 hello/' > $@
-+
-+und-hello.lst: pre-hello.o
-+	echo 'hello' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+hello_mod-hello_hello.o: hello/hello.c
-+	$(CC) -Ihello -I$(srcdir)/hello $(CPPFLAGS) $(CFLAGS) $(hello_mod_CFLAGS) -c -o $@ $<
-+
-+hello_mod-hello_hello.d: hello/hello.c
-+	set -e; 	  $(CC) -Ihello -I$(srcdir)/hello $(CPPFLAGS) $(CFLAGS) $(hello_mod_CFLAGS) -M $< 	  | sed 's,hello\.o[ :]*,hello_mod-hello_hello.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include hello_mod-hello_hello.d
-+
-+CLEANFILES += cmd-hello.lst fs-hello.lst
-+COMMANDFILES += cmd-hello.lst
-+FSFILES += fs-hello.lst
-+
-+cmd-hello.lst: hello/hello.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ihello -I$(srcdir)/hello $(CPPFLAGS) $(CFLAGS) $(hello_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh hello > $@ || (rm -f $@; exit 1)
-+
-+fs-hello.lst: hello/hello.c genfslist.sh
-+	set -e; 	  $(CC) -Ihello -I$(srcdir)/hello $(CPPFLAGS) $(CFLAGS) $(hello_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh hello > $@ || (rm -f $@; exit 1)
-+
-+
- hello_mod_CFLAGS = $(COMMON_CFLAGS)
-+hello_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For boot.mod.
- boot_mod_SOURCES = commands/boot.c
-+CLEANFILES += boot.mod mod-boot.o mod-boot.c pre-boot.o boot_mod-commands_boot.o def-boot.lst und-boot.lst
-+MOSTLYCLEANFILES += boot_mod-commands_boot.d
-+DEFSYMFILES += def-boot.lst
-+UNDSYMFILES += und-boot.lst
-+
-+boot.mod: pre-boot.o mod-boot.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(boot_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(boot_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-boot.o: boot_mod-commands_boot.o
-+	-rm -f $@
-+	$(LD) $(boot_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-boot.o: mod-boot.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(boot_mod_CFLAGS) -c -o $@ $<
-+
-+mod-boot.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'boot' $< > $@ || (rm -f $@; exit 1)
-+
-+def-boot.lst: pre-boot.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 boot/' > $@
-+
-+und-boot.lst: pre-boot.o
-+	echo 'boot' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+boot_mod-commands_boot.o: commands/boot.c
-+	$(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(boot_mod_CFLAGS) -c -o $@ $<
-+
-+boot_mod-commands_boot.d: commands/boot.c
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(boot_mod_CFLAGS) -M $< 	  | sed 's,boot\.o[ :]*,boot_mod-commands_boot.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include boot_mod-commands_boot.d
-+
-+CLEANFILES += cmd-boot.lst fs-boot.lst
-+COMMANDFILES += cmd-boot.lst
-+FSFILES += fs-boot.lst
-+
-+cmd-boot.lst: commands/boot.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(boot_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh boot > $@ || (rm -f $@; exit 1)
-+
-+fs-boot.lst: commands/boot.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(boot_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh boot > $@ || (rm -f $@; exit 1)
-+
-+
- boot_mod_CFLAGS = $(COMMON_CFLAGS)
-+boot_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For terminal.mod.
- terminal_mod_SOURCES = commands/terminal.c
-+CLEANFILES += terminal.mod mod-terminal.o mod-terminal.c pre-terminal.o terminal_mod-commands_terminal.o def-terminal.lst und-terminal.lst
-+MOSTLYCLEANFILES += terminal_mod-commands_terminal.d
-+DEFSYMFILES += def-terminal.lst
-+UNDSYMFILES += und-terminal.lst
-+
-+terminal.mod: pre-terminal.o mod-terminal.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(terminal_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(terminal_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-terminal.o: terminal_mod-commands_terminal.o
-+	-rm -f $@
-+	$(LD) $(terminal_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-terminal.o: mod-terminal.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(terminal_mod_CFLAGS) -c -o $@ $<
-+
-+mod-terminal.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'terminal' $< > $@ || (rm -f $@; exit 1)
-+
-+def-terminal.lst: pre-terminal.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 terminal/' > $@
-+
-+und-terminal.lst: pre-terminal.o
-+	echo 'terminal' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+terminal_mod-commands_terminal.o: commands/terminal.c
-+	$(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(terminal_mod_CFLAGS) -c -o $@ $<
-+
-+terminal_mod-commands_terminal.d: commands/terminal.c
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(terminal_mod_CFLAGS) -M $< 	  | sed 's,terminal\.o[ :]*,terminal_mod-commands_terminal.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include terminal_mod-commands_terminal.d
-+
-+CLEANFILES += cmd-terminal.lst fs-terminal.lst
-+COMMANDFILES += cmd-terminal.lst
-+FSFILES += fs-terminal.lst
-+
-+cmd-terminal.lst: commands/terminal.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(terminal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh terminal > $@ || (rm -f $@; exit 1)
-+
-+fs-terminal.lst: commands/terminal.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(terminal_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh terminal > $@ || (rm -f $@; exit 1)
-+
-+
- terminal_mod_CFLAGS = $(COMMON_CFLAGS)
-+terminal_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For ls.mod.
- ls_mod_SOURCES = commands/ls.c
-+CLEANFILES += ls.mod mod-ls.o mod-ls.c pre-ls.o ls_mod-commands_ls.o def-ls.lst und-ls.lst
-+MOSTLYCLEANFILES += ls_mod-commands_ls.d
-+DEFSYMFILES += def-ls.lst
-+UNDSYMFILES += und-ls.lst
-+
-+ls.mod: pre-ls.o mod-ls.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(ls_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(ls_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-ls.o: ls_mod-commands_ls.o
-+	-rm -f $@
-+	$(LD) $(ls_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-ls.o: mod-ls.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(ls_mod_CFLAGS) -c -o $@ $<
-+
-+mod-ls.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'ls' $< > $@ || (rm -f $@; exit 1)
-+
-+def-ls.lst: pre-ls.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 ls/' > $@
-+
-+und-ls.lst: pre-ls.o
-+	echo 'ls' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+ls_mod-commands_ls.o: commands/ls.c
-+	$(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(ls_mod_CFLAGS) -c -o $@ $<
-+
-+ls_mod-commands_ls.d: commands/ls.c
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(ls_mod_CFLAGS) -M $< 	  | sed 's,ls\.o[ :]*,ls_mod-commands_ls.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include ls_mod-commands_ls.d
-+
-+CLEANFILES += cmd-ls.lst fs-ls.lst
-+COMMANDFILES += cmd-ls.lst
-+FSFILES += fs-ls.lst
-+
-+cmd-ls.lst: commands/ls.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(ls_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh ls > $@ || (rm -f $@; exit 1)
-+
-+fs-ls.lst: commands/ls.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(ls_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh ls > $@ || (rm -f $@; exit 1)
-+
-+
- ls_mod_CFLAGS = $(COMMON_CFLAGS)
-+ls_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For cmp.mod.
- cmp_mod_SOURCES = commands/cmp.c
-+CLEANFILES += cmp.mod mod-cmp.o mod-cmp.c pre-cmp.o cmp_mod-commands_cmp.o def-cmp.lst und-cmp.lst
-+MOSTLYCLEANFILES += cmp_mod-commands_cmp.d
-+DEFSYMFILES += def-cmp.lst
-+UNDSYMFILES += und-cmp.lst
-+
-+cmp.mod: pre-cmp.o mod-cmp.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(cmp_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(cmp_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-cmp.o: cmp_mod-commands_cmp.o
-+	-rm -f $@
-+	$(LD) $(cmp_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-cmp.o: mod-cmp.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(cmp_mod_CFLAGS) -c -o $@ $<
-+
-+mod-cmp.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'cmp' $< > $@ || (rm -f $@; exit 1)
-+
-+def-cmp.lst: pre-cmp.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 cmp/' > $@
-+
-+und-cmp.lst: pre-cmp.o
-+	echo 'cmp' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+cmp_mod-commands_cmp.o: commands/cmp.c
-+	$(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(cmp_mod_CFLAGS) -c -o $@ $<
-+
-+cmp_mod-commands_cmp.d: commands/cmp.c
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(cmp_mod_CFLAGS) -M $< 	  | sed 's,cmp\.o[ :]*,cmp_mod-commands_cmp.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include cmp_mod-commands_cmp.d
-+
-+CLEANFILES += cmd-cmp.lst fs-cmp.lst
-+COMMANDFILES += cmd-cmp.lst
-+FSFILES += fs-cmp.lst
-+
-+cmd-cmp.lst: commands/cmp.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(cmp_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh cmp > $@ || (rm -f $@; exit 1)
-+
-+fs-cmp.lst: commands/cmp.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(cmp_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh cmp > $@ || (rm -f $@; exit 1)
-+
-+
- cmp_mod_CFLAGS = $(COMMON_CFLAGS)
-+cmp_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For cat.mod.
- cat_mod_SOURCES = commands/cat.c
-+CLEANFILES += cat.mod mod-cat.o mod-cat.c pre-cat.o cat_mod-commands_cat.o def-cat.lst und-cat.lst
-+MOSTLYCLEANFILES += cat_mod-commands_cat.d
-+DEFSYMFILES += def-cat.lst
-+UNDSYMFILES += und-cat.lst
-+
-+cat.mod: pre-cat.o mod-cat.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(cat_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(cat_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-cat.o: cat_mod-commands_cat.o
-+	-rm -f $@
-+	$(LD) $(cat_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-cat.o: mod-cat.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(cat_mod_CFLAGS) -c -o $@ $<
-+
-+mod-cat.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'cat' $< > $@ || (rm -f $@; exit 1)
-+
-+def-cat.lst: pre-cat.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 cat/' > $@
-+
-+und-cat.lst: pre-cat.o
-+	echo 'cat' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+cat_mod-commands_cat.o: commands/cat.c
-+	$(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(cat_mod_CFLAGS) -c -o $@ $<
-+
-+cat_mod-commands_cat.d: commands/cat.c
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(cat_mod_CFLAGS) -M $< 	  | sed 's,cat\.o[ :]*,cat_mod-commands_cat.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include cat_mod-commands_cat.d
-+
-+CLEANFILES += cmd-cat.lst fs-cat.lst
-+COMMANDFILES += cmd-cat.lst
-+FSFILES += fs-cat.lst
-+
-+cmd-cat.lst: commands/cat.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(cat_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh cat > $@ || (rm -f $@; exit 1)
-+
-+fs-cat.lst: commands/cat.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(cat_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh cat > $@ || (rm -f $@; exit 1)
-+
-+
- cat_mod_CFLAGS = $(COMMON_CFLAGS)
-+cat_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For font.mod.
- font_mod_SOURCES = font/manager.c
-+CLEANFILES += font.mod mod-font.o mod-font.c pre-font.o font_mod-font_manager.o def-font.lst und-font.lst
-+MOSTLYCLEANFILES += font_mod-font_manager.d
-+DEFSYMFILES += def-font.lst
-+UNDSYMFILES += und-font.lst
-+
-+font.mod: pre-font.o mod-font.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(font_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(font_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-font.o: font_mod-font_manager.o
-+	-rm -f $@
-+	$(LD) $(font_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-font.o: mod-font.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(font_mod_CFLAGS) -c -o $@ $<
-+
-+mod-font.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'font' $< > $@ || (rm -f $@; exit 1)
-+
-+def-font.lst: pre-font.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 font/' > $@
-+
-+und-font.lst: pre-font.o
-+	echo 'font' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+font_mod-font_manager.o: font/manager.c
-+	$(CC) -Ifont -I$(srcdir)/font $(CPPFLAGS) $(CFLAGS) $(font_mod_CFLAGS) -c -o $@ $<
-+
-+font_mod-font_manager.d: font/manager.c
-+	set -e; 	  $(CC) -Ifont -I$(srcdir)/font $(CPPFLAGS) $(CFLAGS) $(font_mod_CFLAGS) -M $< 	  | sed 's,manager\.o[ :]*,font_mod-font_manager.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include font_mod-font_manager.d
-+
-+CLEANFILES += cmd-manager.lst fs-manager.lst
-+COMMANDFILES += cmd-manager.lst
-+FSFILES += fs-manager.lst
-+
-+cmd-manager.lst: font/manager.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ifont -I$(srcdir)/font $(CPPFLAGS) $(CFLAGS) $(font_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh font > $@ || (rm -f $@; exit 1)
-+
-+fs-manager.lst: font/manager.c genfslist.sh
-+	set -e; 	  $(CC) -Ifont -I$(srcdir)/font $(CPPFLAGS) $(CFLAGS) $(font_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh font > $@ || (rm -f $@; exit 1)
-+
-+
- font_mod_CFLAGS = $(COMMON_CFLAGS)
-+font_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For amiga.mod
- amiga_mod_SOURCES = partmap/amiga.c
-+CLEANFILES += amiga.mod mod-amiga.o mod-amiga.c pre-amiga.o amiga_mod-partmap_amiga.o def-amiga.lst und-amiga.lst
-+MOSTLYCLEANFILES += amiga_mod-partmap_amiga.d
-+DEFSYMFILES += def-amiga.lst
-+UNDSYMFILES += und-amiga.lst
-+
-+amiga.mod: pre-amiga.o mod-amiga.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(amiga_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(amiga_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-amiga.o: amiga_mod-partmap_amiga.o
-+	-rm -f $@
-+	$(LD) $(amiga_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-amiga.o: mod-amiga.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(amiga_mod_CFLAGS) -c -o $@ $<
-+
-+mod-amiga.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'amiga' $< > $@ || (rm -f $@; exit 1)
-+
-+def-amiga.lst: pre-amiga.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 amiga/' > $@
-+
-+und-amiga.lst: pre-amiga.o
-+	echo 'amiga' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+amiga_mod-partmap_amiga.o: partmap/amiga.c
-+	$(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(amiga_mod_CFLAGS) -c -o $@ $<
-+
-+amiga_mod-partmap_amiga.d: partmap/amiga.c
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(amiga_mod_CFLAGS) -M $< 	  | sed 's,amiga\.o[ :]*,amiga_mod-partmap_amiga.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include amiga_mod-partmap_amiga.d
-+
-+CLEANFILES += cmd-amiga.lst fs-amiga.lst
-+COMMANDFILES += cmd-amiga.lst
-+FSFILES += fs-amiga.lst
-+
-+cmd-amiga.lst: partmap/amiga.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(amiga_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh amiga > $@ || (rm -f $@; exit 1)
-+
-+fs-amiga.lst: partmap/amiga.c genfslist.sh
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(amiga_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh amiga > $@ || (rm -f $@; exit 1)
-+
-+
- amiga_mod_CFLAGS = $(COMMON_CFLAGS)
-+amiga_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For apple.mod
- apple_mod_SOURCES = partmap/apple.c
-+CLEANFILES += apple.mod mod-apple.o mod-apple.c pre-apple.o apple_mod-partmap_apple.o def-apple.lst und-apple.lst
-+MOSTLYCLEANFILES += apple_mod-partmap_apple.d
-+DEFSYMFILES += def-apple.lst
-+UNDSYMFILES += und-apple.lst
-+
-+apple.mod: pre-apple.o mod-apple.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(apple_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(apple_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-apple.o: apple_mod-partmap_apple.o
-+	-rm -f $@
-+	$(LD) $(apple_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-apple.o: mod-apple.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(apple_mod_CFLAGS) -c -o $@ $<
-+
-+mod-apple.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'apple' $< > $@ || (rm -f $@; exit 1)
-+
-+def-apple.lst: pre-apple.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 apple/' > $@
-+
-+und-apple.lst: pre-apple.o
-+	echo 'apple' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+apple_mod-partmap_apple.o: partmap/apple.c
-+	$(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(apple_mod_CFLAGS) -c -o $@ $<
-+
-+apple_mod-partmap_apple.d: partmap/apple.c
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(apple_mod_CFLAGS) -M $< 	  | sed 's,apple\.o[ :]*,apple_mod-partmap_apple.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include apple_mod-partmap_apple.d
-+
-+CLEANFILES += cmd-apple.lst fs-apple.lst
-+COMMANDFILES += cmd-apple.lst
-+FSFILES += fs-apple.lst
-+
-+cmd-apple.lst: partmap/apple.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(apple_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh apple > $@ || (rm -f $@; exit 1)
-+
-+fs-apple.lst: partmap/apple.c genfslist.sh
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(apple_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh apple > $@ || (rm -f $@; exit 1)
-+
-+
- apple_mod_CFLAGS = $(COMMON_CFLAGS)
-+apple_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For pc.mod
- pc_mod_SOURCES = partmap/pc.c
-+CLEANFILES += pc.mod mod-pc.o mod-pc.c pre-pc.o pc_mod-partmap_pc.o def-pc.lst und-pc.lst
-+MOSTLYCLEANFILES += pc_mod-partmap_pc.d
-+DEFSYMFILES += def-pc.lst
-+UNDSYMFILES += und-pc.lst
-+
-+pc.mod: pre-pc.o mod-pc.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(pc_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(pc_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-pc.o: pc_mod-partmap_pc.o
-+	-rm -f $@
-+	$(LD) $(pc_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-pc.o: mod-pc.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(pc_mod_CFLAGS) -c -o $@ $<
-+
-+mod-pc.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'pc' $< > $@ || (rm -f $@; exit 1)
-+
-+def-pc.lst: pre-pc.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 pc/' > $@
-+
-+und-pc.lst: pre-pc.o
-+	echo 'pc' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+pc_mod-partmap_pc.o: partmap/pc.c
-+	$(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(pc_mod_CFLAGS) -c -o $@ $<
-+
-+pc_mod-partmap_pc.d: partmap/pc.c
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(pc_mod_CFLAGS) -M $< 	  | sed 's,pc\.o[ :]*,pc_mod-partmap_pc.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include pc_mod-partmap_pc.d
-+
-+CLEANFILES += cmd-pc.lst fs-pc.lst
-+COMMANDFILES += cmd-pc.lst
-+FSFILES += fs-pc.lst
-+
-+cmd-pc.lst: partmap/pc.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(pc_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh pc > $@ || (rm -f $@; exit 1)
-+
-+fs-pc.lst: partmap/pc.c genfslist.sh
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(pc_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh pc > $@ || (rm -f $@; exit 1)
-+
-+
- pc_mod_CFLAGS = $(COMMON_CFLAGS)
-+pc_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For sun.mod
- sun_mod_SOURCES = partmap/sun.c
-+CLEANFILES += sun.mod mod-sun.o mod-sun.c pre-sun.o sun_mod-partmap_sun.o def-sun.lst und-sun.lst
-+MOSTLYCLEANFILES += sun_mod-partmap_sun.d
-+DEFSYMFILES += def-sun.lst
-+UNDSYMFILES += und-sun.lst
-+
-+sun.mod: pre-sun.o mod-sun.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(sun_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(sun_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-sun.o: sun_mod-partmap_sun.o
-+	-rm -f $@
-+	$(LD) $(sun_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-sun.o: mod-sun.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(sun_mod_CFLAGS) -c -o $@ $<
-+
-+mod-sun.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'sun' $< > $@ || (rm -f $@; exit 1)
-+
-+def-sun.lst: pre-sun.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 sun/' > $@
-+
-+und-sun.lst: pre-sun.o
-+	echo 'sun' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+sun_mod-partmap_sun.o: partmap/sun.c
-+	$(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(sun_mod_CFLAGS) -c -o $@ $<
-+
-+sun_mod-partmap_sun.d: partmap/sun.c
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(sun_mod_CFLAGS) -M $< 	  | sed 's,sun\.o[ :]*,sun_mod-partmap_sun.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include sun_mod-partmap_sun.d
-+
-+CLEANFILES += cmd-sun.lst fs-sun.lst
-+COMMANDFILES += cmd-sun.lst
-+FSFILES += fs-sun.lst
-+
-+cmd-sun.lst: partmap/sun.c gencmdlist.sh
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(sun_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh sun > $@ || (rm -f $@; exit 1)
-+
-+fs-sun.lst: partmap/sun.c genfslist.sh
-+	set -e; 	  $(CC) -Ipartmap -I$(srcdir)/partmap $(CPPFLAGS) $(CFLAGS) $(sun_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh sun > $@ || (rm -f $@; exit 1)
-+
-+
- sun_mod_CFLAGS = $(COMMON_CFLAGS)
-+sun_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For loopback.mod
- loopback_mod_SOURCES = disk/loopback.c
-+CLEANFILES += loopback.mod mod-loopback.o mod-loopback.c pre-loopback.o loopback_mod-disk_loopback.o def-loopback.lst und-loopback.lst
-+MOSTLYCLEANFILES += loopback_mod-disk_loopback.d
-+DEFSYMFILES += def-loopback.lst
-+UNDSYMFILES += und-loopback.lst
-+
-+loopback.mod: pre-loopback.o mod-loopback.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(loopback_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(loopback_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-loopback.o: loopback_mod-disk_loopback.o
-+	-rm -f $@
-+	$(LD) $(loopback_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-loopback.o: mod-loopback.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(loopback_mod_CFLAGS) -c -o $@ $<
-+
-+mod-loopback.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'loopback' $< > $@ || (rm -f $@; exit 1)
-+
-+def-loopback.lst: pre-loopback.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 loopback/' > $@
-+
-+und-loopback.lst: pre-loopback.o
-+	echo 'loopback' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+loopback_mod-disk_loopback.o: disk/loopback.c
-+	$(CC) -Idisk -I$(srcdir)/disk $(CPPFLAGS) $(CFLAGS) $(loopback_mod_CFLAGS) -c -o $@ $<
-+
-+loopback_mod-disk_loopback.d: disk/loopback.c
-+	set -e; 	  $(CC) -Idisk -I$(srcdir)/disk $(CPPFLAGS) $(CFLAGS) $(loopback_mod_CFLAGS) -M $< 	  | sed 's,loopback\.o[ :]*,loopback_mod-disk_loopback.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include loopback_mod-disk_loopback.d
-+
-+CLEANFILES += cmd-loopback.lst fs-loopback.lst
-+COMMANDFILES += cmd-loopback.lst
-+FSFILES += fs-loopback.lst
-+
-+cmd-loopback.lst: disk/loopback.c gencmdlist.sh
-+	set -e; 	  $(CC) -Idisk -I$(srcdir)/disk $(CPPFLAGS) $(CFLAGS) $(loopback_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh loopback > $@ || (rm -f $@; exit 1)
-+
-+fs-loopback.lst: disk/loopback.c genfslist.sh
-+	set -e; 	  $(CC) -Idisk -I$(srcdir)/disk $(CPPFLAGS) $(CFLAGS) $(loopback_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh loopback > $@ || (rm -f $@; exit 1)
-+
-+
- loopback_mod_CFLAGS = $(COMMON_CFLAGS)
-+loopback_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For suspend.mod
- suspend_mod_SOURCES = commands/ieee1275/suspend.c
-+CLEANFILES += suspend.mod mod-suspend.o mod-suspend.c pre-suspend.o suspend_mod-commands_ieee1275_suspend.o def-suspend.lst und-suspend.lst
-+MOSTLYCLEANFILES += suspend_mod-commands_ieee1275_suspend.d
-+DEFSYMFILES += def-suspend.lst
-+UNDSYMFILES += und-suspend.lst
-+
-+suspend.mod: pre-suspend.o mod-suspend.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(suspend_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(suspend_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-suspend.o: suspend_mod-commands_ieee1275_suspend.o
-+	-rm -f $@
-+	$(LD) $(suspend_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-suspend.o: mod-suspend.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(suspend_mod_CFLAGS) -c -o $@ $<
-+
-+mod-suspend.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'suspend' $< > $@ || (rm -f $@; exit 1)
-+
-+def-suspend.lst: pre-suspend.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 suspend/' > $@
-+
-+und-suspend.lst: pre-suspend.o
-+	echo 'suspend' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+suspend_mod-commands_ieee1275_suspend.o: commands/ieee1275/suspend.c
-+	$(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(suspend_mod_CFLAGS) -c -o $@ $<
-+
-+suspend_mod-commands_ieee1275_suspend.d: commands/ieee1275/suspend.c
-+	set -e; 	  $(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(suspend_mod_CFLAGS) -M $< 	  | sed 's,suspend\.o[ :]*,suspend_mod-commands_ieee1275_suspend.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include suspend_mod-commands_ieee1275_suspend.d
-+
-+CLEANFILES += cmd-suspend.lst fs-suspend.lst
-+COMMANDFILES += cmd-suspend.lst
-+FSFILES += fs-suspend.lst
-+
-+cmd-suspend.lst: commands/ieee1275/suspend.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(suspend_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh suspend > $@ || (rm -f $@; exit 1)
-+
-+fs-suspend.lst: commands/ieee1275/suspend.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(suspend_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh suspend > $@ || (rm -f $@; exit 1)
-+
-+
- suspend_mod_CFLAGS = $(COMMON_CFLAGS)
-+suspend_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For reboot.mod
- reboot_mod_SOURCES = commands/ieee1275/reboot.c
-+CLEANFILES += reboot.mod mod-reboot.o mod-reboot.c pre-reboot.o reboot_mod-commands_ieee1275_reboot.o def-reboot.lst und-reboot.lst
-+MOSTLYCLEANFILES += reboot_mod-commands_ieee1275_reboot.d
-+DEFSYMFILES += def-reboot.lst
-+UNDSYMFILES += und-reboot.lst
-+
-+reboot.mod: pre-reboot.o mod-reboot.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(reboot_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(reboot_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-reboot.o: reboot_mod-commands_ieee1275_reboot.o
-+	-rm -f $@
-+	$(LD) $(reboot_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-reboot.o: mod-reboot.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(reboot_mod_CFLAGS) -c -o $@ $<
-+
-+mod-reboot.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'reboot' $< > $@ || (rm -f $@; exit 1)
-+
-+def-reboot.lst: pre-reboot.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 reboot/' > $@
-+
-+und-reboot.lst: pre-reboot.o
-+	echo 'reboot' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+reboot_mod-commands_ieee1275_reboot.o: commands/ieee1275/reboot.c
-+	$(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(reboot_mod_CFLAGS) -c -o $@ $<
-+
-+reboot_mod-commands_ieee1275_reboot.d: commands/ieee1275/reboot.c
-+	set -e; 	  $(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(reboot_mod_CFLAGS) -M $< 	  | sed 's,reboot\.o[ :]*,reboot_mod-commands_ieee1275_reboot.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include reboot_mod-commands_ieee1275_reboot.d
-+
-+CLEANFILES += cmd-reboot.lst fs-reboot.lst
-+COMMANDFILES += cmd-reboot.lst
-+FSFILES += fs-reboot.lst
-+
-+cmd-reboot.lst: commands/ieee1275/reboot.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(reboot_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh reboot > $@ || (rm -f $@; exit 1)
-+
-+fs-reboot.lst: commands/ieee1275/reboot.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(reboot_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh reboot > $@ || (rm -f $@; exit 1)
-+
-+
- reboot_mod_CFLAGS = $(COMMON_CFLAGS)
-+reboot_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For halt.mod
- halt_mod_SOURCES = commands/ieee1275/halt.c
-+CLEANFILES += halt.mod mod-halt.o mod-halt.c pre-halt.o halt_mod-commands_ieee1275_halt.o def-halt.lst und-halt.lst
-+MOSTLYCLEANFILES += halt_mod-commands_ieee1275_halt.d
-+DEFSYMFILES += def-halt.lst
-+UNDSYMFILES += und-halt.lst
-+
-+halt.mod: pre-halt.o mod-halt.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(halt_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(halt_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-halt.o: halt_mod-commands_ieee1275_halt.o
-+	-rm -f $@
-+	$(LD) $(halt_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-halt.o: mod-halt.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(halt_mod_CFLAGS) -c -o $@ $<
-+
-+mod-halt.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'halt' $< > $@ || (rm -f $@; exit 1)
-+
-+def-halt.lst: pre-halt.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 halt/' > $@
-+
-+und-halt.lst: pre-halt.o
-+	echo 'halt' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+halt_mod-commands_ieee1275_halt.o: commands/ieee1275/halt.c
-+	$(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(halt_mod_CFLAGS) -c -o $@ $<
-+
-+halt_mod-commands_ieee1275_halt.d: commands/ieee1275/halt.c
-+	set -e; 	  $(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(halt_mod_CFLAGS) -M $< 	  | sed 's,halt\.o[ :]*,halt_mod-commands_ieee1275_halt.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include halt_mod-commands_ieee1275_halt.d
-+
-+CLEANFILES += cmd-halt.lst fs-halt.lst
-+COMMANDFILES += cmd-halt.lst
-+FSFILES += fs-halt.lst
-+
-+cmd-halt.lst: commands/ieee1275/halt.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(halt_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh halt > $@ || (rm -f $@; exit 1)
-+
-+fs-halt.lst: commands/ieee1275/halt.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands/ieee1275 -I$(srcdir)/commands/ieee1275 $(CPPFLAGS) $(CFLAGS) $(halt_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh halt > $@ || (rm -f $@; exit 1)
-+
-+
- halt_mod_CFLAGS = $(COMMON_CFLAGS)
-+halt_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For help.mod.
- help_mod_SOURCES = commands/help.c
-+CLEANFILES += help.mod mod-help.o mod-help.c pre-help.o help_mod-commands_help.o def-help.lst und-help.lst
-+MOSTLYCLEANFILES += help_mod-commands_help.d
-+DEFSYMFILES += def-help.lst
-+UNDSYMFILES += und-help.lst
-+
-+help.mod: pre-help.o mod-help.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(help_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(help_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-help.o: help_mod-commands_help.o
-+	-rm -f $@
-+	$(LD) $(help_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-help.o: mod-help.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(help_mod_CFLAGS) -c -o $@ $<
-+
-+mod-help.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'help' $< > $@ || (rm -f $@; exit 1)
-+
-+def-help.lst: pre-help.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 help/' > $@
-+
-+und-help.lst: pre-help.o
-+	echo 'help' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+help_mod-commands_help.o: commands/help.c
-+	$(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(help_mod_CFLAGS) -c -o $@ $<
-+
-+help_mod-commands_help.d: commands/help.c
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(help_mod_CFLAGS) -M $< 	  | sed 's,help\.o[ :]*,help_mod-commands_help.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include help_mod-commands_help.d
-+
-+CLEANFILES += cmd-help.lst fs-help.lst
-+COMMANDFILES += cmd-help.lst
-+FSFILES += fs-help.lst
-+
-+cmd-help.lst: commands/help.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(help_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh help > $@ || (rm -f $@; exit 1)
-+
-+fs-help.lst: commands/help.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(help_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh help > $@ || (rm -f $@; exit 1)
-+
-+
- help_mod_CFLAGS = $(COMMON_CFLAGS)
-+help_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For default.mod
- default_mod_SOURCES = commands/default.c
-+CLEANFILES += default.mod mod-default.o mod-default.c pre-default.o default_mod-commands_default.o def-default.lst und-default.lst
-+MOSTLYCLEANFILES += default_mod-commands_default.d
-+DEFSYMFILES += def-default.lst
-+UNDSYMFILES += und-default.lst
-+
-+default.mod: pre-default.o mod-default.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(default_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(default_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-default.o: default_mod-commands_default.o
-+	-rm -f $@
-+	$(LD) $(default_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-default.o: mod-default.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(default_mod_CFLAGS) -c -o $@ $<
-+
-+mod-default.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'default' $< > $@ || (rm -f $@; exit 1)
-+
-+def-default.lst: pre-default.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 default/' > $@
-+
-+und-default.lst: pre-default.o
-+	echo 'default' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+default_mod-commands_default.o: commands/default.c
-+	$(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(default_mod_CFLAGS) -c -o $@ $<
-+
-+default_mod-commands_default.d: commands/default.c
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(default_mod_CFLAGS) -M $< 	  | sed 's,default\.o[ :]*,default_mod-commands_default.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include default_mod-commands_default.d
-+
-+CLEANFILES += cmd-default.lst fs-default.lst
-+COMMANDFILES += cmd-default.lst
-+FSFILES += fs-default.lst
-+
-+cmd-default.lst: commands/default.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(default_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh default > $@ || (rm -f $@; exit 1)
-+
-+fs-default.lst: commands/default.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(default_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh default > $@ || (rm -f $@; exit 1)
-+
-+
- default_mod_CFLAGS =  $(COMMON_CFLAGS)
-+default_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For timeout.mod
- timeout_mod_SOURCES = commands/timeout.c
-+CLEANFILES += timeout.mod mod-timeout.o mod-timeout.c pre-timeout.o timeout_mod-commands_timeout.o def-timeout.lst und-timeout.lst
-+MOSTLYCLEANFILES += timeout_mod-commands_timeout.d
-+DEFSYMFILES += def-timeout.lst
-+UNDSYMFILES += und-timeout.lst
-+
-+timeout.mod: pre-timeout.o mod-timeout.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(timeout_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(timeout_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-timeout.o: timeout_mod-commands_timeout.o
-+	-rm -f $@
-+	$(LD) $(timeout_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-timeout.o: mod-timeout.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(timeout_mod_CFLAGS) -c -o $@ $<
-+
-+mod-timeout.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'timeout' $< > $@ || (rm -f $@; exit 1)
-+
-+def-timeout.lst: pre-timeout.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 timeout/' > $@
-+
-+und-timeout.lst: pre-timeout.o
-+	echo 'timeout' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+timeout_mod-commands_timeout.o: commands/timeout.c
-+	$(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(timeout_mod_CFLAGS) -c -o $@ $<
-+
-+timeout_mod-commands_timeout.d: commands/timeout.c
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(timeout_mod_CFLAGS) -M $< 	  | sed 's,timeout\.o[ :]*,timeout_mod-commands_timeout.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include timeout_mod-commands_timeout.d
-+
-+CLEANFILES += cmd-timeout.lst fs-timeout.lst
-+COMMANDFILES += cmd-timeout.lst
-+FSFILES += fs-timeout.lst
-+
-+cmd-timeout.lst: commands/timeout.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(timeout_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh timeout > $@ || (rm -f $@; exit 1)
-+
-+fs-timeout.lst: commands/timeout.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(timeout_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh timeout > $@ || (rm -f $@; exit 1)
-+
-+
- timeout_mod_CFLAGS =  $(COMMON_CFLAGS)
-+timeout_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For configfile.mod
- configfile_mod_SOURCES = commands/configfile.c
-+CLEANFILES += configfile.mod mod-configfile.o mod-configfile.c pre-configfile.o configfile_mod-commands_configfile.o def-configfile.lst und-configfile.lst
-+MOSTLYCLEANFILES += configfile_mod-commands_configfile.d
-+DEFSYMFILES += def-configfile.lst
-+UNDSYMFILES += und-configfile.lst
-+
-+configfile.mod: pre-configfile.o mod-configfile.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(configfile_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(configfile_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-configfile.o: configfile_mod-commands_configfile.o
-+	-rm -f $@
-+	$(LD) $(configfile_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-configfile.o: mod-configfile.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(configfile_mod_CFLAGS) -c -o $@ $<
-+
-+mod-configfile.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'configfile' $< > $@ || (rm -f $@; exit 1)
-+
-+def-configfile.lst: pre-configfile.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 configfile/' > $@
-+
-+und-configfile.lst: pre-configfile.o
-+	echo 'configfile' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+configfile_mod-commands_configfile.o: commands/configfile.c
-+	$(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(configfile_mod_CFLAGS) -c -o $@ $<
-+
-+configfile_mod-commands_configfile.d: commands/configfile.c
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(configfile_mod_CFLAGS) -M $< 	  | sed 's,configfile\.o[ :]*,configfile_mod-commands_configfile.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include configfile_mod-commands_configfile.d
-+
-+CLEANFILES += cmd-configfile.lst fs-configfile.lst
-+COMMANDFILES += cmd-configfile.lst
-+FSFILES += fs-configfile.lst
-+
-+cmd-configfile.lst: commands/configfile.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(configfile_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh configfile > $@ || (rm -f $@; exit 1)
-+
-+fs-configfile.lst: commands/configfile.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(configfile_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh configfile > $@ || (rm -f $@; exit 1)
-+
-+
- configfile_mod_CFLAGS = $(COMMON_CFLAGS)
-+configfile_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For search.mod.
- search_mod_SOURCES = commands/search.c
-+CLEANFILES += search.mod mod-search.o mod-search.c pre-search.o search_mod-commands_search.o def-search.lst und-search.lst
-+MOSTLYCLEANFILES += search_mod-commands_search.d
-+DEFSYMFILES += def-search.lst
-+UNDSYMFILES += und-search.lst
-+
-+search.mod: pre-search.o mod-search.o
-+	-rm -f $@
-+<<<<<<< genmk.rb
-+	$(LD) $(search_mod_LDFLAGS) -r -d -o $@ $^
-+=======
-+	$(LD) $(search_mod_LDFLAGS) $(LDFLAGS) -r -d -o $@ $^
-+>>>>>>> 1.17
-+	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
-+
-+pre-search.o: search_mod-commands_search.o
-+	-rm -f $@
-+	$(LD) $(search_mod_LDFLAGS) -r -d -o $@ $^
-+
-+mod-search.o: mod-search.c
-+	$(CC) $(CPPFLAGS) $(CFLAGS) $(search_mod_CFLAGS) -c -o $@ $<
-+
-+mod-search.c: moddep.lst genmodsrc.sh
-+	sh $(srcdir)/genmodsrc.sh 'search' $< > $@ || (rm -f $@; exit 1)
-+
-+def-search.lst: pre-search.o
-+	$(NM) -g --defined-only -P -p $< | sed 's/^\([^ ]*\).*/\1 search/' > $@
-+
-+und-search.lst: pre-search.o
-+	echo 'search' > $@
-+	$(NM) -u -P -p $< | cut -f1 -d' ' >> $@
-+
-+search_mod-commands_search.o: commands/search.c
-+	$(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(search_mod_CFLAGS) -c -o $@ $<
-+
-+search_mod-commands_search.d: commands/search.c
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(search_mod_CFLAGS) -M $< 	  | sed 's,search\.o[ :]*,search_mod-commands_search.o $@ : ,g' > $@; 	  [ -s $@ ] || rm -f $@
-+
-+-include search_mod-commands_search.d
-+
-+CLEANFILES += cmd-search.lst fs-search.lst
-+COMMANDFILES += cmd-search.lst
-+FSFILES += fs-search.lst
-+
-+cmd-search.lst: commands/search.c gencmdlist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(search_mod_CFLAGS) -E $< 	  | sh $(srcdir)/gencmdlist.sh search > $@ || (rm -f $@; exit 1)
-+
-+fs-search.lst: commands/search.c genfslist.sh
-+	set -e; 	  $(CC) -Icommands -I$(srcdir)/commands $(CPPFLAGS) $(CFLAGS) $(search_mod_CFLAGS) -E $< 	  | sh $(srcdir)/genfslist.sh search > $@ || (rm -f $@; exit 1)
-+
-+
- search_mod_CFLAGS = $(COMMON_CFLAGS)
-+search_mod_LDFLAGS = $(COMMON_LDFLAGS)
- CLEANFILES += moddep.lst command.lst fs.lst
- pkgdata_DATA += moddep.lst command.lst fs.lst
- moddep.lst: $(DEFSYMFILES) $(UNDSYMFILES) genmoddep
-
---------------020300060105080105090206--
-
---------------enigE2B4DDE16208B506DE1A685A
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2 (GNU/Linux)
-
-iD8DBQFDWi+aFEQoKRQyjtURAmhoAJ9o9Hb/1pnWBpbjoBj825vUi02sbQCgt1U8
-FHxPEtitbIpqZdR/CTDtAy0=
-=2X93
------END PGP SIGNATURE-----
-
---------------enigE2B4DDE16208B506DE1A685A--
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
+       current_len = grub_strlen (current_word);
+       match_len = grub_strlen (match);
+-      ret = grub_malloc (match_len - current_len + grub_strlen (suffix) + 1);
+-      grub_strcpy (ret, match + current_len);
++
++      /* Count the number of spaces that have to be escaped.  XXX:
++	 More than just spaces have to be escaped.  */
++      for (escstr = match + current_len; *escstr; escstr++)
++	if (*escstr == ' ')
++	  spaces++;
++
++      ret = grub_malloc (match_len - current_len + grub_strlen (suffix) + spaces + 1);
++      newstr = ret;
++      for (escstr = match + current_len; *escstr; escstr++)
++	{
++	  if (*escstr == ' ' && cmdline_state != GRUB_PARSER_STATE_QUOTE
++	      && cmdline_state != GRUB_PARSER_STATE_QUOTE)
++	    *(newstr++) = '\\';
++	  *(newstr++) = *escstr;
++	}
++      *newstr = '\0';
++
+       if (num_found == 1)
+ 	grub_strcat (ret, suffix);
+       
 
 
 
