@@ -1,44 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ETo7e-0002jl-1P
-	for mharc-grub-devel@gnu.org; Sun, 23 Oct 2005 18:15:22 -0400
+	id 1EToHQ-0006As-Vn
+	for mharc-grub-devel@gnu.org; Sun, 23 Oct 2005 18:25:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ETo7a-0002iY-Qc
-	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:15:19 -0400
+	id 1EToHO-00069D-NZ
+	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:25:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ETo7Z-0002h2-8I
-	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:15:18 -0400
+	id 1EToHM-00066D-TR
+	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:25:26 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ETo7Y-0002gn-OH
-	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:15:16 -0400
-Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EToHM-000664-OG
+	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:25:24 -0400
+Received: from [64.246.60.36] (helo=orange.8dg.net)
 	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1ETo7Y-0007UY-H0
-	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:15:16 -0400
-Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
-	[195.137.1.136])
-	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
-	j9NMFDci005261
-	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Sun, 23 Oct 2005 23:15:15 +0100
-Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.54)
-	id 1ETo7U-0004dQ-M4
-	for grub-devel@gnu.org; Sun, 23 Oct 2005 23:15:12 +0100
-Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
-	Sun, 23 Oct 2005 23:15:12 +0100 (BST)
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 23 Oct 2005 23:15:09 +0100
-User-Agent: KMail/1.8.2
-References: <200510211417.41141.T.E.Baldwin99@members.leeds.ac.uk>
-	<87ek6eo6nn.fsf@student.han.nl>
-In-Reply-To: <87ek6eo6nn.fsf@student.han.nl>
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EToHM-00081x-Q2
+	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:25:24 -0400
+Received: from p66-178.acedsl.com ([66.114.66.178] helo=[192.168.186.39])
+	by orange.8dg.net with esmtp (Exim 4.44) id 1EToGp-0005kK-R3
+	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:24:51 -0400
+Message-ID: <435C0DCE.8010603@bartgrantham.com>
+Date: Sun, 23 Oct 2005 18:25:18 -0400
+From: Bart Grantham <bart-grubdevel@bartgrantham.com>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.7.8) Gecko/20050511
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart1726172.KNdpSuCf9D";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=us-ascii; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <200510232315.10472.T.E.Baldwin99@members.leeds.ac.uk>
-From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
-X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
-Subject: Re: [patch] 64 bit disk address support (= 8192EiB disks)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - orange.8dg.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [0 0] / [47 12]
+X-AntiAbuse: Sender Address Domain - bartgrantham.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+Subject: stdint.h & non-GNU portability
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,52 +49,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Oct 2005 22:15:19 -0000
+X-List-Received-Date: Sun, 23 Oct 2005 22:25:27 -0000
 
---nextPart1726172.KNdpSuCf9D
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+I'm now at the point where I need to build grub to start integrating the 
+OF work I've been doing, but I can't get the most recent CVS to make.  I 
+am using OpenBSD 3.5 on an Ultra5, and it needs stdint.h, which is not 
+installed on my system.  My understanding is that stdint.h is part of 
+libc6 and I wanted to confirm this.
 
-On Friday 21 Oct 2005 23:18, Marco Gerards wrote:
+I'm not sure if it's a deficiency of OpenBSD in general, of OpenBSD 3.5, 
+or of the Sparc port but I wanted to point it out in case maintaining 
+non-GNU build portability is something that is important to the project.
 
-> Why did you choose this name?  What about using grub_sector_t instead
-> as name?
+And if someone could provide me with some pointers off-list on how I can 
+get my toolchain up to speed (short of installing a different OS ;)), 
+it'd be much appreciated.
 
-I now see Linux uses sector_t.
-
-Revised patch using grub_sector_t and definition higher up types.h:
-http://www.majoroak.f2s.com/tim/grub/patches/grub2-patch14b.diff.gz
-
-It needs testing on PowerPC and SPARC.
-
-> I still have to look at the RISC OS patches you sent in so far.  I
-> hope you can still wait a bit, my own hacking already consumes all
-> time I have... :-/.  Sorry for this very long delay.
-
-I've merged some bug fixes into the patches they correct, and added rules f=
-or
-your parser. See: http://www.majoroak.f2s.com/tim/grub/RISC_OS/
-
-Good luck with your exams.
-
-
-=2D-=20
-Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
-No to software patents!    Victory to the iraqi resistance!
-
---nextPart1726172.KNdpSuCf9D
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2 (GNU/Linux)
-
-iD8DBQBDXAtujXSPyZ9/z+QRAvZDAJ9/HwkrFDvGKdG0avqTdOnFEcsscACeINe6
-SZJrL1mgqu4PC40G8qTf4Nw=
-=FBR9
------END PGP SIGNATURE-----
-
---nextPart1726172.KNdpSuCf9D--
+BG
 
 
