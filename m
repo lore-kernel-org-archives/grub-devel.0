@@ -1,41 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ETnWz-00069U-6Q
-	for mharc-grub-devel@gnu.org; Sun, 23 Oct 2005 17:37:29 -0400
+	id 1ETo7e-0002jl-1P
+	for mharc-grub-devel@gnu.org; Sun, 23 Oct 2005 18:15:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ETnWx-00068i-TF
-	for grub-devel@gnu.org; Sun, 23 Oct 2005 17:37:28 -0400
+	id 1ETo7a-0002iY-Qc
+	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:15:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ETnWw-00067h-Ct
-	for grub-devel@gnu.org; Sun, 23 Oct 2005 17:37:27 -0400
+	id 1ETo7Z-0002h2-8I
+	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:15:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ETnWw-00067Y-8x
-	for grub-devel@gnu.org; Sun, 23 Oct 2005 17:37:26 -0400
-Received: from [82.170.12.182] (helo=compaq.thuisdomein)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ETo7Y-0002gn-OH
+	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:15:16 -0400
+Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
 	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1ETnWw-0005T6-4J
-	for grub-devel@gnu.org; Sun, 23 Oct 2005 17:37:26 -0400
-Received: from compaq.thuisdomein (compaq.thuisdomein [127.0.0.1])
-	by compaq.thuisdomein (8.13.4/8.13.4) with ESMTP id j9NLcwuD002981
-	for <grub-devel@gnu.org>; Sun, 23 Oct 2005 23:38:58 +0200
-Received: (from peb@localhost)
-	by compaq.thuisdomein (8.13.4/8.13.4/Submit) id j9NLcw1r002980
-	for grub-devel@gnu.org; Sun, 23 Oct 2005 23:38:58 +0200
-X-Authentication-Warning: compaq.thuisdomein: peb set sender to
-	pebolle@tiscali.nl using -f
-From: Paul Bolle <pebolle@tiscali.nl>
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1ETo7Y-0007UY-H0
+	for grub-devel@gnu.org; Sun, 23 Oct 2005 18:15:16 -0400
+Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
+	[195.137.1.136])
+	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
+	j9NMFDci005261
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Sun, 23 Oct 2005 23:15:15 +0100
+Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.54)
+	id 1ETo7U-0004dQ-M4
+	for grub-devel@gnu.org; Sun, 23 Oct 2005 23:15:12 +0100
+Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
+	Sun, 23 Oct 2005 23:15:12 +0100 (BST)
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200510220023.41732.okuji@enbug.org>
-References: <1129923494.2588.21.camel@compaq.thuisdomein>
-	<200510212218.27037.okuji@enbug.org>
-	<1129930584.2632.13.camel@compaq.thuisdomein>
-	<200510220023.41732.okuji@enbug.org>
-Content-Type: text/plain
+Date: Sun, 23 Oct 2005 23:15:09 +0100
+User-Agent: KMail/1.8.2
+References: <200510211417.41141.T.E.Baldwin99@members.leeds.ac.uk>
+	<87ek6eo6nn.fsf@student.han.nl>
+In-Reply-To: <87ek6eo6nn.fsf@student.han.nl>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart1726172.KNdpSuCf9D";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
-Date: Sun, 23 Oct 2005 23:38:58 +0200
-Message-Id: <1130103538.2713.10.camel@compaq.thuisdomein>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.2.3 (2.2.3-2.fc4) 
-Subject: Re: grub-setup: --no-boot option?
+Message-Id: <200510232315.10472.T.E.Baldwin99@members.leeds.ac.uk>
+From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
+X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
+Subject: Re: [patch] 64 bit disk address support (= 8192EiB disks)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,32 +51,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Oct 2005 21:37:28 -0000
+X-List-Received-Date: Sun, 23 Oct 2005 22:15:19 -0000
 
-On Sat, 2005-10-22 at 00:23 +0200, Yoshinori K. Okuji wrote:
-> On Friday 21 October 2005 11:36 pm, Paul Bolle wrote:
-> > I already tried. But launching the GRUB image grub-mkimage generated
-> > (b.t.w. using the exact command grub-install uses) dropped me to rescue
-> > mode. [...].
-> 
-> Because you didn't set the variable root. You need to do this:
-> 
-> root=(hd0,2)
-> kernel /boot/grub/core.img
-> boot
+--nextPart1726172.KNdpSuCf9D
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-No. The problem was that I had installed the GRUB files not in the
-default directory (but in /boot/grub2) while grub-mkimage will not
-change the grub_prefix variable found in the kernel.img.
+On Friday 21 Oct 2005 23:18, Marco Gerards wrote:
 
-This might suggest to add an option to grub-mkimage (say:
-"--runtime-dir") to overrule the grub_prefix variable set in the image.
-(This option would  then sort of correspond with the "--directory"
-option of grub-setup.) Not that important, though ...
+> Why did you choose this name?  What about using grub_sector_t instead
+> as name?
 
-Regards,
+I now see Linux uses sector_t.
+
+Revised patch using grub_sector_t and definition higher up types.h:
+http://www.majoroak.f2s.com/tim/grub/patches/grub2-patch14b.diff.gz
+
+It needs testing on PowerPC and SPARC.
+
+> I still have to look at the RISC OS patches you sent in so far.  I
+> hope you can still wait a bit, my own hacking already consumes all
+> time I have... :-/.  Sorry for this very long delay.
+
+I've merged some bug fixes into the patches they correct, and added rules f=
+or
+your parser. See: http://www.majoroak.f2s.com/tim/grub/RISC_OS/
+
+Good luck with your exams.
 
 
-Paul
+=2D-=20
+Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
+No to software patents!    Victory to the iraqi resistance!
+
+--nextPart1726172.KNdpSuCf9D
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2 (GNU/Linux)
+
+iD8DBQBDXAtujXSPyZ9/z+QRAvZDAJ9/HwkrFDvGKdG0avqTdOnFEcsscACeINe6
+SZJrL1mgqu4PC40G8qTf4Nw=
+=FBR9
+-----END PGP SIGNATURE-----
+
+--nextPart1726172.KNdpSuCf9D--
 
 
