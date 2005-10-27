@@ -1,33 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EVDWC-0006lY-AB
-	for mharc-grub-devel@gnu.org; Thu, 27 Oct 2005 15:34:32 -0400
+	id 1EVEJW-000510-GE
+	for mharc-grub-devel@gnu.org; Thu, 27 Oct 2005 16:25:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EVDW9-0006iK-Tw
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 15:34:30 -0400
+	id 1EVEJT-0004yO-T6
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 16:25:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EVDW7-0006f0-Pu
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 15:34:29 -0400
+	id 1EVEJS-0004wO-0k
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 16:25:27 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EVDW7-0006el-NM
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 15:34:27 -0400
-Received: from [206.190.49.43] (helo=web53013.mail.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1EVDW7-000859-Oy
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 15:34:27 -0400
-Received: (qmail 39698 invoked by uid 60001); 27 Oct 2005 19:34:26 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:Received:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=tx6tEt8UEL8ngGe3EzMV8IkJCchR4q5kfFFQdWz2jDyUihGuwFcKFV3U5WoQ0pkp2NRhdFqaIT5CgvqyRFPZNRYd5T+e+n9A5CU7IwSdqEUFU89GwAFTNMYlC/QQQznpHx6SvLpLgvni1k5tD1LldLhmFAG8tRHdqj5wkBNJ72A=
-	; 
-Message-ID: <20051027193426.39696.qmail@web53013.mail.yahoo.com>
-Received: from [217.132.184.151] by web53013.mail.yahoo.com via HTTP;
-	Thu, 27 Oct 2005 12:34:26 PDT
-Date: Thu, 27 Oct 2005 12:34:26 -0700 (PDT)
-From: E Leibovich <leiboviche@yahoo.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EVEJR-0004wA-T9
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 16:25:25 -0400
+Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EVEJR-00041C-LA
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 16:25:25 -0400
+Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
+	[195.137.1.136])
+	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
+	j9RKPLci015101
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Thu, 27 Oct 2005 21:25:23 +0100
+Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.54)
+	id 1EVEJL-0003cx-Ts
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 21:25:20 +0100
+Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
+	Thu, 27 Oct 2005 21:25:19 +0100 (BST)
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <43610FFA.3010407@gmail.com>
+Date: Thu, 27 Oct 2005 21:25:10 +0100
+User-Agent: KMail/1.8.2
+References: <20051027160339.80818.qmail@web53009.mail.yahoo.com>
+In-Reply-To: <20051027160339.80818.qmail@web53009.mail.yahoo.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; boundary="nextPart47109996.yCUfAtsih9";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200510272125.17420.T.E.Baldwin99@members.leeds.ac.uk>
+From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
+X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
 Subject: Re: Automatic backup with grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -41,91 +50,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Oct 2005 19:34:30 -0000
+X-List-Received-Date: Thu, 27 Oct 2005 20:25:28 -0000
 
-Do you suggest me to run a script from linux that will
-make grub run windows after 10 times? I ment that the
-system will run windows (possibly XP) 10 times, and
-then run linux once. Altering grub from XP is not so
-simple, and exept relying on the XP to recover itself
-(IE switch to "boot from linux" itself) is not so wise
-- what if some defect will occur and my grub.exe will
-be deleted.
-I thought grub itself should do that. Can you run your
-script from grub?
+--nextPart47109996.yCUfAtsih9
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
---- Vladimir Serbinenko <phcoder@gmail.com> wrote:
+On Thursday 27 Oct 2005 17:03, E Leibovich wrote:
+> As I'm planning to use it as a recovery console I
+> prefer loading linux won't be dependable of loading
+> windows, but that it'll be loaded on its on each week
+> or each 10 boots. It seems to me that grub requires a
+> very small patch in order to make partitionX loaded 10
+> times and then to go back to default - am I correct?
 
-> 
-> >
-> >So what needs to be done is place an image back
-> once in a while.  It
-> >should be possible to create a GRUB command for
-> that, I guess. :-)
-> >  
-> >
-> Why a command? A better way, IMO, is using some
-> variables stored in file.
-> It could be presented as array SAVED_INTEGER of
-> integers and SAVED_FLAGS 
-> of flags.
-> Then with command
-> initsaved <file>
-> where <file> must be created from OS (what about a
-> tool or shell script?)
-> then
-> 
-> initsaved /grub2/savedvars
-> 
-> if [[ SAVED_INTEGER[0] -ge 10]]; then
->     defwin = "";
->     defrest="--default";
-> else
->     defwin = "--default";
->     defrest="";
-> fi
->    
-> menu $defwin windows
-> {
->     ... # Load windows
->     ((SAVED_INTEGER[0]++));
-> }
-> 
-> menu $defrest restore windows
-> {
->     ... # Restore windows
->     SAVED_INTEGER[0]=0;
-> }
-> 
-> menu reset counter
-> {
->     SAVED_INTEGER[0]=0;
-> }
-> 
-> timeout=10;
-> 
-> In this way first 10 times $defwin expands to
-> --default and "Load 
-> windows" becomes default. Afterwards $defrest
-> expands to --default and 
-> "restore windows" becomes default
-> 
->                                                     
->                     
->                Vladimir 'phcoder' Serbinenko
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+No, you can use GRUB Legacy's savedefault command. See:
+http://www.gnu.org/software/grub/manual/grub.html#Booting-once_002donly
+
+That way requires 10 menu entries for booting Windows.
 
 
+=2D-=20
+Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
+No to software patents!    Victory to the iraqi resistance!
 
-		
-__________________________________ 
-Start your day with Yahoo! - Make it your home page! 
-http://www.yahoo.com/r/hs
+--nextPart47109996.yCUfAtsih9
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2 (GNU/Linux)
+
+iD4DBQBDYTetjXSPyZ9/z+QRAnw3AJdGf+tofD65PTJWxcws96e1Dk80AJ4wgWNU
+MAe8mGcyhaHKSCDJKv8Y1A==
+=Vk9E
+-----END PGP SIGNATURE-----
+
+--nextPart47109996.yCUfAtsih9--
 
 
