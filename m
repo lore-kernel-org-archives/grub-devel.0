@@ -1,43 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EV7lh-00023V-9p
-	for mharc-grub-devel@gnu.org; Thu, 27 Oct 2005 09:26:09 -0400
+	id 1EV9No-0007uA-UU
+	for mharc-grub-devel@gnu.org; Thu, 27 Oct 2005 11:09:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EV7lf-00022H-4I
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 09:26:07 -0400
+	id 1EV9Nm-0007sN-TV
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 11:09:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EV7lc-00020t-VA
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 09:26:06 -0400
+	id 1EV9Nk-0007qJ-Sx
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 11:09:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EV7lc-00020G-8d
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 09:26:04 -0400
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EV7lc-0004yi-7Y
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 09:26:04 -0400
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 4D89488F7
-	for <grub-devel@gnu.org>; Thu, 27 Oct 2005 15:26:02 +0200 (CEST)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 23828-01 for <grub-devel@gnu.org>;
-	Thu, 27 Oct 2005 15:25:58 +0200 (CEST)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 72AA9878E
-	for <grub-devel@gnu.org>; Thu, 27 Oct 2005 15:25:58 +0200 (CEST)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 32120C046
-	for <grub-devel@gnu.org>; Thu, 27 Oct 2005 15:25:58 +0200 (CEST)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EV9Nk-0007q2-EM
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 11:09:32 -0400
+Received: from [66.249.82.192] (helo=xproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EV9Nk-0007pm-9k
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 11:09:32 -0400
+Received: by xproxy.gmail.com with SMTP id h28so417813wxd
+	for <grub-devel@gnu.org>; Thu, 27 Oct 2005 08:09:31 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:disposition-notification-to:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=gmXmYuPGdmntwkkJD4rLAfZ8NpaURegBF/JpZxeQ8l7X20D/e8vSF1O4QHMASJWn6d0uhmS7M9BQ+juFWgOn8yjJpzzr6UugZ/boOLru9pz06i3po+mZ3XZFIHyER/p7Ya2wG9gaF5nB2+DzVoTpaomejlDaMugFO6OG9rz6xv8=
+Received: by 10.65.137.3 with SMTP id p3mr1686102qbn;
+	Thu, 27 Oct 2005 08:09:31 -0700 (PDT)
+Received: from ?192.168.1.100? ( [83.77.226.117])
+	by mx.gmail.com with ESMTP id p4sm384626qba.2005.10.27.08.09.30;
+	Thu, 27 Oct 2005 08:09:31 -0700 (PDT)
+Message-ID: <4360EDAA.4050004@gmail.com>
+Date: Thu, 27 Oct 2005 17:09:30 +0200
+From: Vladimir Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla Thunderbird 1.0.6 (X11/20050804)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <874q78uy4l.fsf@student.han.nl> <4360A330.4030808@gmail.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 27 Oct 2005 15:25:58 +0200
-In-Reply-To: <4360A330.4030808@gmail.com> (Vladimir Serbinenko's message of
-	"Thu, 27 Oct 2005 11:51:44 +0200")
-Message-ID: <87zmovozvd.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+	<87zmovozvd.fsf@student.han.nl>
+In-Reply-To: <87zmovozvd.fsf@student.han.nl>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Subject: Re: Scripting framework
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,17 +48,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Oct 2005 13:26:08 -0000
+X-List-Received-Date: Thu, 27 Oct 2005 15:09:35 -0000
 
-Vladimir Serbinenko <phcoder@gmail.com> writes:
 
-> I wrote the scripting support.
-> The patch can be found under http://phcoder.hut1.ru/bash.patch
-
-This URL does not work for me.
-
---
-Marco
+>>I wrote the scripting support.
+>>The patch can be found under http://phcoder.hut1.ru/bash.patch
+>>    
+>>
+>
+>This URL does not work for me.
+>
+>  
+>
+Could you try to enter the site (http://phcoder.hut1.ru/) then click on 
+Scripting support->patch for scripting support. It seems that hoster 
+blocks if you try to access directly (I'm not sure)
+                                                                         
+                        Vladimir 'phcoder' Serbinenko
 
 
 
