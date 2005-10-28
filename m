@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EVRoV-00081t-OI
-	for mharc-grub-devel@gnu.org; Fri, 28 Oct 2005 06:50:23 -0400
+	id 1EVTnA-0002y6-R6
+	for mharc-grub-devel@gnu.org; Fri, 28 Oct 2005 08:57:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EVRoI-0007uf-8t
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 06:50:10 -0400
+	id 1EVTn8-0002xo-Ub
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 08:57:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EVRoC-0007rQ-8C
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 06:50:05 -0400
+	id 1EVTn5-0002xK-Vv
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 08:57:05 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EVRoA-0007qy-2X
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 06:50:02 -0400
-Received: from [66.249.82.196] (helo=xproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EVRoA-0002Sz-8p
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 06:50:02 -0400
-Received: by xproxy.gmail.com with SMTP id t4so187537wxc
-	for <grub-devel@gnu.org>; Fri, 28 Oct 2005 03:50:01 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:reply-to:to:subject:cc:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=He/HnjOBAZQdIIMepNdJK4fGrW5v0PIHJQX8lxx+3ORKLhFLFg8pZXKT8ReAfj6t2RUM2Bze4YukA7mD3TOfGtjQKkvgzT9DLWgD4MJ8UDU4l7MScF6XuwYL9W5rkKqktb5jzEwVlB5YwCQ8uqHtGOHoJrlNKGsUgrBFKcWWj5c=
-Received: by 10.65.225.19 with SMTP id c19mr31817qbr;
-	Fri, 28 Oct 2005 03:50:01 -0700 (PDT)
-Received: by 10.65.154.16 with HTTP; Fri, 28 Oct 2005 03:50:01 -0700 (PDT)
-Message-ID: <a6265da20510280350k4a3455e5u6c0718e5a5b50f8a@mail.gmail.com>
-Date: Fri, 28 Oct 2005 06:50:01 -0400
-From: Dennis Clarke <blastwave@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EVTn5-0002x9-ER
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 08:57:03 -0400
+Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EVTn5-0003O7-IB
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 08:57:03 -0400
+Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
+	[195.137.1.136])
+	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
+	j9SCv0ci017512
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Fri, 28 Oct 2005 13:57:01 +0100
+Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.54)
+	id 1EVTn0-0002TK-3J
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 13:56:58 +0100
+Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
+	Fri, 28 Oct 2005 13:56:58 +0100 (BST)
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <0f6e9294450ea9abccfb7534ed47b94a@penguinppc.org>
+Date: Fri, 28 Oct 2005 13:56:54 +0100
+User-Agent: KMail/1.8.2
+References: <20051027120427.19262.qmail@web53006.mail.yahoo.com>
+	<87k6fyopyr.fsf@student.han.nl> <43610FFA.3010407@gmail.com>
+In-Reply-To: <43610FFA.3010407@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-References: <a6265da20510271145y222e7860w19799b005febe8a7@mail.gmail.com>
-	<0f6e9294450ea9abccfb7534ed47b94a@penguinppc.org>
-Cc: ken mays <maybird1776@yahoo.com>, Cyril Plisko <imp@blastwave.org>,
-	Raquel Velasco and Bill Buck <bbrv@genesi.lu>,
-	Blastware discussions <blastware-discuss@lists.blastwave.org>,
-	Martin Bochnig <mb1x@gmx.com>
-Subject: Re: GRUB 1.91 on PowerPC ( FC4 ) does not find its conf file
+Content-Type: multipart/signed; boundary="nextPart2250926.2o3Aklls8L";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200510281356.55959.T.E.Baldwin99@members.leeds.ac.uk>
+From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
+X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
+Subject: Re: Automatic backup with grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,91 +51,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Oct 2005 10:50:12 -0000
+X-List-Received-Date: Fri, 28 Oct 2005 12:57:07 -0000
 
-T24gMTAvMjcvMDUsIEhvbGxpcyBCbGFuY2hhcmQgPGhvbGxpc0BwZW5ndWlucHBjLm9yZz4gd3Jv
-dGU6Cj4gT24gT2N0IDI3LCAyMDA1LCBhdCAxOjQ1IFBNLCBEZW5uaXMgQ2xhcmtlIHdyb3RlOgoK
-LyoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
-KioqKioqKioqKioqKioKICoKICogVGhlcmUgYXJlIHBpY3R1cmVzIHJlbGF0ZWQgdG8gdGhpcyBk
-aXNjdXNzaW9uIGxvY2F0ZWQgaGVyZSA6CiAqIGh0dHA6Ly93d3cuYmxhc3R3YXZlLm9yZy9kY2xh
-cmtlL2dydWIvZ3J1Yl8xLjkxL2RheV8wMS8KICoKICogICAgYW5kCiAqCiAqIGh0dHA6Ly93d3cu
-Ymxhc3R3YXZlLm9yZy9kY2xhcmtlL2dydWIvZ3J1Yl8xLjkxL2RheV8wMi8KICoKICoqKioqKioq
-KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
-KioqKiovCgpGaXJzdGx5IEkganVzdCB3YW50IHRvIHNheSB0aGFuayB5b3UgYW5kIHRvIGxldCB5
-b3Uga25vdyB0aGF0IHRoZSBuZXcKR1JVQiByZXZpc2lvbiBpcyBvZiBncmVhdCB2YWx1ZSB0byBt
-ZSBhbmQgYSBsb3Qgb2Ygb3RoZXIgcGVvcGxlLiAgSQp3YW50IHRvIHdvcmsgd2l0aCB0aGlzIEdS
-VUIgcHJvamVjdCBpbiB3aGF0ZXZlciBjYXBhY2l0eSB0aGF0IEkgY2FuIHRvCmhlbHAuICBJIGFt
-IG5vdCBhIHN1cGVyIHRlY2huaWNhbCBwcm9ncmFtbWVyIGJ1dCBJIGFtIHF1aXRlIGdvb2QgYXQK
-ZG9pbmcgdGhlIHRoaW5ncyB0aGF0IEkgZG8uICBJZiBteSB0b25lIGlzIHNvbWV3aGF0IGNyaXNw
-IHRoZW4gcGxlYXNlCmFjY2VwdCBteSBhcG9sb2dpZXMgaW4gYWR2YW5jZSwgSSBhbSBraWxsaW5n
-IGEgbG90IG9mIGNvZmZlZSBiZWFucyBpbgp0aGlzIHByb2Nlc3MgYW5kIGV2ZW4gaGF2aW5nIHNv
-bWUgZnVuIGF0IGl0IQoKRGVubmlzCgo+ID4KPiA+IG9rIHByaW50ZW52IGJvb3QtZGV2aWNlCj4g
-PiBib290LWRldmljZSAgICAgICAgICAgaGQ6MCAgICAgICAgICAgICAgIChldGgpCj4gPgo+ID4g
-SSB0aGVuIGJvb3QgR1JVQiBsaWtlIHNvIDoKPiA+Cj4gPiBib290IGhkOjEgL2dydWIvZ3J1Ym9m
-Lm1vZHVsZXMKPgo+IFRoaXMgbWF5IGJlIHRoZSBwcm9ibGVtLiBJcyB0aGF0IGhvdyB5b3Ugbm9y
-bWFsbHkgYm9vdD8gV2hhdCBhYm91dAo+ICJib290IGhkOjEsL2dydWIvZ3J1Ym9mLm1vZHVsZXMi
-IC0tIGRvZXMgdGhhdCB3b3JrPwoKTGV0IG1lIHRyeSB0aGF0IGZvciB5b3UgcmlnaHQgbm93LgoK
-b2sgYm9vdCBoZDoxLC9ncnViL2dydWJvZi5tb2R1bGVzCmVycm9yOiBlcnJvciB3aGlsZSB0cnlp
-bmcgdG8gbG9hZCBvciBib290Cm9rCgpodHRwOi8vd3d3LmJsYXN0d2F2ZS5vcmcvZGNsYXJrZS9n
-cnViL2dydWJfMS45MS9kYXlfMDIvaW1nXzEyODQuanBnCgo+ID4gVGhpcyB0aGVuIHJlc3VsdHMg
-aW4gdGhlIEdOVSBHUlVCICB2ZXJzaW9uIDEuOTEgIHNjcmVlbgo+ID4KPiA+IGdydWI+IHNldAo+
-ID4gcHJlZml4PShoZCkKPiA+IHJvb3Q9aGQKPgo+ICBGcm9tIGhlcmUsIHBsZWFzZSBydW4gdGhl
-IGZvbGxvd2luZzoKPiBncnViPiBzdXNwZW5kCj4gb2sgZGV2IC9jaG9zZW4KPiBvayAucHJvcGVy
-dGllcwoKb2theSAuLiBJIHdpbGwgdXNlIHdoYXQgd29ya3MgdG8gZ2V0IGdydWIgZ29pbmcgLi4u
-CgpvayBib290IGhkOjEgL2dydWIvZ3J1Ym9mLm1vZHVsZXMKClRoYXQgd29ya3MgYW5kIGdldHMg
-bWUgdG8gR1JVQgoKdGhlbiBJIHR5cGUgeW91ciBjb21tYW5kcyBhYm92ZSAuLi4KCmdydWI+IHN1
-c3BlbmQKUnVuICdnbycgdG8gcmVzdW1lIEdSVUIuCm9rIGRldiAvY2hvc2VuCm9rIC5wcm9wZXJ0
-aWVzCm5hbWUgICAgICAgICAgImNob3NlbiIKc3RkaW4gICAgICAgICAweEZEQTAxQTAgKDI2NTk0
-NTUwNCkKc3Rkb3V0ICAgICAgICAweEZEOUZFRjggKDI2NTk0NDgyNCkKYm9vdHBhdGggICAgICAi
-L3BjaUA4MDAwMDAwMC9pZGVAQywxL2Rpc2tAMCwwIgpib290YXJncyAgICAgICIiCm1lbW9yeSAg
-ICAgICAgMHhGQzU0RDQwICgyNjQ1ODg2MDgpCm1tdSAgICAgICAgICAgMHhGQzU1RDQ4ICgyNjQ1
-OTI3MTIpCm9rCgpodHRwOi8vd3d3LmJsYXN0d2F2ZS5vcmcvZGNsYXJrZS9ncnViL2dydWJfMS45
-MS9kYXlfMDIvaW1nXzEyODUuanBnCgpJIHRoZW4gdHlwZSAiZ28iICggd2l0aG91dCB0aGUgcXVv
-dGVzICkgYW5kIHRoZSBzY3JlZW4gZ29lcyBibGFjayB3aXRoCnRoZSBleGNlcHRpb24gb2YgdGhp
-cyBzaW5nbGUgbGluZSBhdCB0aGUgdG9wIDoKCkZhaWxlZCB0byBjbGFpbSBoZWFwIGF0IDB4NDAw
-MCwgbGVuIDB4MWZiMDAwCgpodHRwOi8vd3d3LmJsYXN0d2F2ZS5vcmcvZGNsYXJrZS9ncnViL2dy
-dWJfMS45MS9kYXlfMDIvaW1nXzEyODYuanBnCgpBdCB0aGlzIHBvaW50IEkgaGF2ZSBhIGRlYWQg
-bWFjaGluZSBhZ2Fpbi4gIEkgaGF2ZSB0byBoaXQgdGhlIHJlc2V0IGJ1dHRvbi4KCj4gSSBzZWVt
-IHRvIHJlY2FsbCB0aGF0IHRoZSBQZWdhc29zIGZpcm13YXJlIGhhcyBhIGJ1ZyB0aGF0IHByZXZl
-bnRzCj4gInN1c3BlbmQiIGZyb20gd29ya2luZzsgaWYgdGhhdCBpcyBzdGlsbCB0aGUgY2FzZSBk
-b24ndCB3b3JyeSBhYm91dCBpdC4KPgo+ID4gUGVyaGFwcyBhIG1lbnUubHN0IGZpbGUgaXMgcmVx
-dWlyZWQgPyBUaGUgZ3J1Yi5jZmcgZmlsZSBpcyBub3QgZm91bmQKPiA+IGJ5IGRlZmF1bHQuCj4K
-PiBOby4gbWVudS5sc3QgaXMgbm90IGEgZ3J1YjIgY29uZmlnIGZpbGUuCj4gPiBwczogSSBzaG91
-bGQgbm90ZSB0aGUgc2ltcGx5IGhpdHRpbmcgZW50ZXIgcmVzdWx0cyBpbiBMaW51eCBzdGFydGlu
-Zwo+ID4gdG8gYm9vdCBidXQgdGhlbiBhIGtlcm5lbCBwYW5pYyBvY2N1cnMuCj4KPiBBcmUgeW91
-IHNheWluZyB0aGlzIGlzIGFsc28gYSBHUlVCIHByb2JsZW0/IElmIHNvIHdlIHdpbGwgbmVlZCBz
-b21lCj4gZGV0YWlscy4KCkkgZG9uJ3Qga25vdyBpZiBpdCBpcyBvciBpdCBpc24ndC4gIEkga25v
-dyB0aGF0IHdoZW4gSSBib290IHdpdGgKeWFib290IGV2ZXJ5dGhpbmcgd29ya3MgZmluZSBhbmQg
-SSBhbSB1c2luZyB0aGUgc2FtZSBrZXJuZWwgb24gdGhlCnNhbWUgbWFjaGluZS4KCkhlcmUgaXMg
-d2hhdCBteSB5YWJvb3QuY29uZiBmaWxlIGxvb2tzIGxpa2UgOgoKW3Jvb3RAcHBjIGdydWJdIyBj
-YXQgLi4veWFib290L3lhYm9vdC5jb25mCiMgeWFib290LmNvbmYgZ2VuZXJhdGVkIGJ5IGFuYWNv
-bmRhCgpib290PS9kZXYvaGRhCmluaXQtbWVzc2FnZT1XZWxjb21lIHRvIEZlZG9yYSBDb3JlIVxu
-SGl0IDxUQUI+IGZvciBib290IG9wdGlvbnMKCnBhcnRpdGlvbj0xCnRpbWVvdXQ9ODAKaW5zdGFs
-bD0vdXNyL2xpYi95YWJvb3QveWFib290CmRlbGF5PTUKZW5hYmxlY2Rib290CmVuYWJsZW9mYm9v
-dAplbmFibGVuZXRib290Cm5vbnZyYW0KbW50cG9pbnQ9L2Jvb3QveWFib290CnVzZW1vdW50Cgpp
-bWFnZT0vdm1saW51ei0yLjYuMTItMS4xNDU2X0ZDNAogICAgICAgIGxhYmVsPWxpbnV4CiAgICAg
-ICAgcmVhZC1vbmx5CiAgICAgICAgaW5pdHJkPS9pbml0cmQtMi42LjEyLTEuMTQ1Nl9GQzQuaW1n
-CiAgICAgICAgcm9vdD0vZGV2L1ZvbEdyb3VwMDAvTG9nVm9sMDAKICAgICAgICBhcHBlbmQ9InJo
-Z2IgcXVpZXQiCgoKCkFuZCBoZXJlIGlzIG15IGdydWIuY2ZnIDoKCltyb290QHBwYyBncnViXSMg
-Y2F0IGdydWIuY2ZnCnRpbWVvdXQgMTAKCnRpdGxlIExpbnV4CiAgICBsaW51eCAoaGQsMSkvdm1s
-aW51ei0yLjYuMTItMS4xNDU2X0ZDNCByb290PS9kZXYvaGRhMQogICAgaW5pdHJkIChoZCwxKS9p
-bml0cmQtMi42LjEyLTEuMTQ1Nl9GQzQuaW1nCgoKU28gSSBndWVzcyBJIHdvdWxkIG5lZWQgdG8g
-a25vdyBtb3JlIGFib3V0IHRoZSBzcGVjIGZvciB0aGUgZ3J1Yi5jZmcKZmlsZSB0byBrbm93IHdo
-YXQgaXQgd2FudHMuICBUaGVyZSBpcyBhIHBpY3R1cmUgb2Ygd2hhdCBoYXBwZW5zIGluCnRoYXQg
-bGlzdCBvZiBwaWN0dXJlcyBhYm92ZS4KCmh0dHA6Ly93d3cuYmxhc3R3YXZlLm9yZy9kY2xhcmtl
-L2dydWIvZ3J1Yl8xLjkxL2RheV8wMS9pbWdfMTI4Mi5qcGcKCldpdGggeWFib290IEkgZ2V0IHRo
-ZSBmb2xsb3dpbmcgOgoKSG93IHRvIGJvb3QgeWFib290IGZyb20gdGhlIEdlbmVzaSBPRFcgZmly
-bXdhcmUKaHR0cDovL3d3dy5ibGFzdHdhdmUub3JnL2RjbGFya2UvZ3J1Yi9ncnViXzEuOTEvZGF5
-XzAyL2ltZ18xMjg3LmpwZwoKeWFib290IDEuMy4xMyAoUmVkIEhhdCAxLjMuMTMtMDYpIGhhcyBs
-b2FkZWQgaXRzIGNvbmZpZyBmaWxlCmh0dHA6Ly93d3cuYmxhc3R3YXZlLm9yZy9kY2xhcmtlL2dy
-dWIvZ3J1Yl8xLjkxL2RheV8wMi9pbWdfMTI4OC5qcGcKCnlhYm9vdCAxLjMuMTMgbG9hZGluZyB0
-aGUga2VybmVsICggc29ycnkgZm9yIHRoZSBibHVyICkKaHR0cDovL3d3dy5ibGFzdHdhdmUub3Jn
-L2RjbGFya2UvZ3J1Yi9ncnViXzEuOTEvZGF5XzAyL2ltZ18xMjg5LmpwZwoKUmVkIEhhdCBuYXNo
-IHZlcnNpb24gNC4yLjE1Cmh0dHA6Ly93d3cuYmxhc3R3YXZlLm9yZy9kY2xhcmtlL2dydWIvZ3J1
-Yl8xLjkxL2RheV8wMi9pbWdfMTI5MC5qcGcKCkZlZG9yYSBDb3JlIDQgbmlmdHkgZ3JhcGhpY2Fs
-IGJvb3QgcHJvZ3Jlc3MKaHR0cDovL3d3dy5ibGFzdHdhdmUub3JnL2RjbGFya2UvZ3J1Yi9ncnVi
-XzEuOTEvZGF5XzAyL2ltZ18xMjkxLmpwZwoKRmVkb3JhIENvcmUgNCBsb2dpbgpodHRwOi8vd3d3
-LmJsYXN0d2F2ZS5vcmcvZGNsYXJrZS9ncnViL2dydWJfMS45MS9kYXlfMDIvaW1nXzEyOTIuanBn
-CgoKRGVubmlzIENsYXJrZQpkY2xhcmtlQGJsYXN0d2F2ZS5vcmcK
+--nextPart2250926.2o3Aklls8L
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+On Thursday 27 Oct 2005 18:35, Vladimir Serbinenko wrote:
+> >So what needs to be done is place an image back once in a while.  It
+> >should be possible to create a GRUB command for that, I guess. :-)
+>
+> Why a command? A better way, IMO, is using some variables stored in file.
+> It could be presented as array SAVED_INTEGER of integers and SAVED_FLAGS
+> of flags.
+
+An even better way would be to store environment variables in a file. That =
+way=20
+you could for example store a cache of drive names, or any set of strings.
+
+
+=2D-=20
+Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
+No to software patents!    Victory to the iraqi resistance!
+
+--nextPart2250926.2o3Aklls8L
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2 (GNU/Linux)
+
+iD8DBQBDYiAXjXSPyZ9/z+QRAgyrAKDgUY6085/TAZDFz4a2Rqwvzt0BlQCfQVXY
+Ve/J0Vq3b8ugg+QNMQ8b8/I=
+=7BKB
+-----END PGP SIGNATURE-----
+
+--nextPart2250926.2o3Aklls8L--
 
 
