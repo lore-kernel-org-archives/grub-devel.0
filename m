@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EVOFW-00071v-J3
-	for mharc-grub-devel@gnu.org; Fri, 28 Oct 2005 03:02:03 -0400
+	id 1EVRoV-00081t-OI
+	for mharc-grub-devel@gnu.org; Fri, 28 Oct 2005 06:50:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EVOFS-0006zW-Fg
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 03:01:58 -0400
+	id 1EVRoI-0007uf-8t
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 06:50:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EVOFO-0006we-Iz
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 03:01:56 -0400
+	id 1EVRoC-0007rQ-8C
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 06:50:05 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EVOFM-0006vR-6e
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 03:01:52 -0400
-Received: from [82.170.12.182] (helo=compaq.thuisdomein)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EVOFL-0004Er-OQ
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 03:01:52 -0400
-Received: from compaq.thuisdomein (compaq.thuisdomein [127.0.0.1])
-	by compaq.thuisdomein (8.13.4/8.13.4) with ESMTP id j9S73LpS006955
-	for <grub-devel@gnu.org>; Fri, 28 Oct 2005 09:03:21 +0200
-Received: (from peb@localhost)
-	by compaq.thuisdomein (8.13.4/8.13.4/Submit) id j9S73LSv006954
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 09:03:21 +0200
-X-Authentication-Warning: compaq.thuisdomein: peb set sender to
-	pebolle@tiscali.nl using -f
-From: Paul Bolle <pebolle@tiscali.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EVRoA-0007qy-2X
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 06:50:02 -0400
+Received: from [66.249.82.196] (helo=xproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EVRoA-0002Sz-8p
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 06:50:02 -0400
+Received: by xproxy.gmail.com with SMTP id t4so187537wxc
+	for <grub-devel@gnu.org>; Fri, 28 Oct 2005 03:50:01 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:reply-to:to:subject:cc:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=He/HnjOBAZQdIIMepNdJK4fGrW5v0PIHJQX8lxx+3ORKLhFLFg8pZXKT8ReAfj6t2RUM2Bze4YukA7mD3TOfGtjQKkvgzT9DLWgD4MJ8UDU4l7MScF6XuwYL9W5rkKqktb5jzEwVlB5YwCQ8uqHtGOHoJrlNKGsUgrBFKcWWj5c=
+Received: by 10.65.225.19 with SMTP id c19mr31817qbr;
+	Fri, 28 Oct 2005 03:50:01 -0700 (PDT)
+Received: by 10.65.154.16 with HTTP; Fri, 28 Oct 2005 03:50:01 -0700 (PDT)
+Message-ID: <a6265da20510280350k4a3455e5u6c0718e5a5b50f8a@mail.gmail.com>
+Date: Fri, 28 Oct 2005 06:50:01 -0400
+From: Dennis Clarke <blastwave@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200510280523.57094.okuji@enbug.org>
-References: <1129923494.2588.21.camel@compaq.thuisdomein>
-	<200510220023.41732.okuji@enbug.org>
-	<1130103538.2713.10.camel@compaq.thuisdomein>
-	<200510280523.57094.okuji@enbug.org>
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-Date: Fri, 28 Oct 2005 09:03:20 +0200
-Message-Id: <1130483000.2569.12.camel@compaq.thuisdomein>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.2.3 (2.2.3-2.fc4) 
-Subject: Re: grub-setup: --no-boot option?
+In-Reply-To: <0f6e9294450ea9abccfb7534ed47b94a@penguinppc.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+References: <a6265da20510271145y222e7860w19799b005febe8a7@mail.gmail.com>
+	<0f6e9294450ea9abccfb7534ed47b94a@penguinppc.org>
+Cc: ken mays <maybird1776@yahoo.com>, Cyril Plisko <imp@blastwave.org>,
+	Raquel Velasco and Bill Buck <bbrv@genesi.lu>,
+	Blastware discussions <blastware-discuss@lists.blastwave.org>,
+	Martin Bochnig <mb1x@gmx.com>
+Subject: Re: GRUB 1.91 on PowerPC ( FC4 ) does not find its conf file
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,31 +49,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Oct 2005 07:02:00 -0000
+X-List-Received-Date: Fri, 28 Oct 2005 10:50:12 -0000
 
-On Fri, 2005-10-28 at 05:23 +0200, Yoshinori K. Okuji wrote:
-> On Sunday 23 October 2005 11:38 pm, Paul Bolle wrote:
-> > This might suggest to add an option to grub-mkimage (say:
-> > "--runtime-dir") to overrule the grub_prefix variable set in the image.
-> > 
-> I'd say, this is against the philosophy of GRUB: everything should be dynamic 
-> at run time. So the best way is to make it possible to pass an optional 
-> argument which specifies a prefix to GRUB. For example:
-> 
-> kernel /boot/grub2/core.img prefix=(hd0,2)/boot/grub2
-
-I've been thinking about that too.
-
-Half of the solution seems to be to have GRUB2 (check for) and use the
-multiboot information structure that might be passed to it at when
-launched (as that structure contains (a pointer to) the command line). A
-few (rather badly failed) tests showed me that this requires a
-non-trivial (for me at least) amount of assembly hacking.
-
-The other half of the solution would probably be the scripting support
-people seem to be working on (and making the command line available to
-scripts). But that's just a guess ...
-
-Paul Bolle
+T24gMTAvMjcvMDUsIEhvbGxpcyBCbGFuY2hhcmQgPGhvbGxpc0BwZW5ndWlucHBjLm9yZz4gd3Jv
+dGU6Cj4gT24gT2N0IDI3LCAyMDA1LCBhdCAxOjQ1IFBNLCBEZW5uaXMgQ2xhcmtlIHdyb3RlOgoK
+LyoqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
+KioqKioqKioqKioqKioKICoKICogVGhlcmUgYXJlIHBpY3R1cmVzIHJlbGF0ZWQgdG8gdGhpcyBk
+aXNjdXNzaW9uIGxvY2F0ZWQgaGVyZSA6CiAqIGh0dHA6Ly93d3cuYmxhc3R3YXZlLm9yZy9kY2xh
+cmtlL2dydWIvZ3J1Yl8xLjkxL2RheV8wMS8KICoKICogICAgYW5kCiAqCiAqIGh0dHA6Ly93d3cu
+Ymxhc3R3YXZlLm9yZy9kY2xhcmtlL2dydWIvZ3J1Yl8xLjkxL2RheV8wMi8KICoKICoqKioqKioq
+KioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioq
+KioqKiovCgpGaXJzdGx5IEkganVzdCB3YW50IHRvIHNheSB0aGFuayB5b3UgYW5kIHRvIGxldCB5
+b3Uga25vdyB0aGF0IHRoZSBuZXcKR1JVQiByZXZpc2lvbiBpcyBvZiBncmVhdCB2YWx1ZSB0byBt
+ZSBhbmQgYSBsb3Qgb2Ygb3RoZXIgcGVvcGxlLiAgSQp3YW50IHRvIHdvcmsgd2l0aCB0aGlzIEdS
+VUIgcHJvamVjdCBpbiB3aGF0ZXZlciBjYXBhY2l0eSB0aGF0IEkgY2FuIHRvCmhlbHAuICBJIGFt
+IG5vdCBhIHN1cGVyIHRlY2huaWNhbCBwcm9ncmFtbWVyIGJ1dCBJIGFtIHF1aXRlIGdvb2QgYXQK
+ZG9pbmcgdGhlIHRoaW5ncyB0aGF0IEkgZG8uICBJZiBteSB0b25lIGlzIHNvbWV3aGF0IGNyaXNw
+IHRoZW4gcGxlYXNlCmFjY2VwdCBteSBhcG9sb2dpZXMgaW4gYWR2YW5jZSwgSSBhbSBraWxsaW5n
+IGEgbG90IG9mIGNvZmZlZSBiZWFucyBpbgp0aGlzIHByb2Nlc3MgYW5kIGV2ZW4gaGF2aW5nIHNv
+bWUgZnVuIGF0IGl0IQoKRGVubmlzCgo+ID4KPiA+IG9rIHByaW50ZW52IGJvb3QtZGV2aWNlCj4g
+PiBib290LWRldmljZSAgICAgICAgICAgaGQ6MCAgICAgICAgICAgICAgIChldGgpCj4gPgo+ID4g
+SSB0aGVuIGJvb3QgR1JVQiBsaWtlIHNvIDoKPiA+Cj4gPiBib290IGhkOjEgL2dydWIvZ3J1Ym9m
+Lm1vZHVsZXMKPgo+IFRoaXMgbWF5IGJlIHRoZSBwcm9ibGVtLiBJcyB0aGF0IGhvdyB5b3Ugbm9y
+bWFsbHkgYm9vdD8gV2hhdCBhYm91dAo+ICJib290IGhkOjEsL2dydWIvZ3J1Ym9mLm1vZHVsZXMi
+IC0tIGRvZXMgdGhhdCB3b3JrPwoKTGV0IG1lIHRyeSB0aGF0IGZvciB5b3UgcmlnaHQgbm93LgoK
+b2sgYm9vdCBoZDoxLC9ncnViL2dydWJvZi5tb2R1bGVzCmVycm9yOiBlcnJvciB3aGlsZSB0cnlp
+bmcgdG8gbG9hZCBvciBib290Cm9rCgpodHRwOi8vd3d3LmJsYXN0d2F2ZS5vcmcvZGNsYXJrZS9n
+cnViL2dydWJfMS45MS9kYXlfMDIvaW1nXzEyODQuanBnCgo+ID4gVGhpcyB0aGVuIHJlc3VsdHMg
+aW4gdGhlIEdOVSBHUlVCICB2ZXJzaW9uIDEuOTEgIHNjcmVlbgo+ID4KPiA+IGdydWI+IHNldAo+
+ID4gcHJlZml4PShoZCkKPiA+IHJvb3Q9aGQKPgo+ICBGcm9tIGhlcmUsIHBsZWFzZSBydW4gdGhl
+IGZvbGxvd2luZzoKPiBncnViPiBzdXNwZW5kCj4gb2sgZGV2IC9jaG9zZW4KPiBvayAucHJvcGVy
+dGllcwoKb2theSAuLiBJIHdpbGwgdXNlIHdoYXQgd29ya3MgdG8gZ2V0IGdydWIgZ29pbmcgLi4u
+CgpvayBib290IGhkOjEgL2dydWIvZ3J1Ym9mLm1vZHVsZXMKClRoYXQgd29ya3MgYW5kIGdldHMg
+bWUgdG8gR1JVQgoKdGhlbiBJIHR5cGUgeW91ciBjb21tYW5kcyBhYm92ZSAuLi4KCmdydWI+IHN1
+c3BlbmQKUnVuICdnbycgdG8gcmVzdW1lIEdSVUIuCm9rIGRldiAvY2hvc2VuCm9rIC5wcm9wZXJ0
+aWVzCm5hbWUgICAgICAgICAgImNob3NlbiIKc3RkaW4gICAgICAgICAweEZEQTAxQTAgKDI2NTk0
+NTUwNCkKc3Rkb3V0ICAgICAgICAweEZEOUZFRjggKDI2NTk0NDgyNCkKYm9vdHBhdGggICAgICAi
+L3BjaUA4MDAwMDAwMC9pZGVAQywxL2Rpc2tAMCwwIgpib290YXJncyAgICAgICIiCm1lbW9yeSAg
+ICAgICAgMHhGQzU0RDQwICgyNjQ1ODg2MDgpCm1tdSAgICAgICAgICAgMHhGQzU1RDQ4ICgyNjQ1
+OTI3MTIpCm9rCgpodHRwOi8vd3d3LmJsYXN0d2F2ZS5vcmcvZGNsYXJrZS9ncnViL2dydWJfMS45
+MS9kYXlfMDIvaW1nXzEyODUuanBnCgpJIHRoZW4gdHlwZSAiZ28iICggd2l0aG91dCB0aGUgcXVv
+dGVzICkgYW5kIHRoZSBzY3JlZW4gZ29lcyBibGFjayB3aXRoCnRoZSBleGNlcHRpb24gb2YgdGhp
+cyBzaW5nbGUgbGluZSBhdCB0aGUgdG9wIDoKCkZhaWxlZCB0byBjbGFpbSBoZWFwIGF0IDB4NDAw
+MCwgbGVuIDB4MWZiMDAwCgpodHRwOi8vd3d3LmJsYXN0d2F2ZS5vcmcvZGNsYXJrZS9ncnViL2dy
+dWJfMS45MS9kYXlfMDIvaW1nXzEyODYuanBnCgpBdCB0aGlzIHBvaW50IEkgaGF2ZSBhIGRlYWQg
+bWFjaGluZSBhZ2Fpbi4gIEkgaGF2ZSB0byBoaXQgdGhlIHJlc2V0IGJ1dHRvbi4KCj4gSSBzZWVt
+IHRvIHJlY2FsbCB0aGF0IHRoZSBQZWdhc29zIGZpcm13YXJlIGhhcyBhIGJ1ZyB0aGF0IHByZXZl
+bnRzCj4gInN1c3BlbmQiIGZyb20gd29ya2luZzsgaWYgdGhhdCBpcyBzdGlsbCB0aGUgY2FzZSBk
+b24ndCB3b3JyeSBhYm91dCBpdC4KPgo+ID4gUGVyaGFwcyBhIG1lbnUubHN0IGZpbGUgaXMgcmVx
+dWlyZWQgPyBUaGUgZ3J1Yi5jZmcgZmlsZSBpcyBub3QgZm91bmQKPiA+IGJ5IGRlZmF1bHQuCj4K
+PiBOby4gbWVudS5sc3QgaXMgbm90IGEgZ3J1YjIgY29uZmlnIGZpbGUuCj4gPiBwczogSSBzaG91
+bGQgbm90ZSB0aGUgc2ltcGx5IGhpdHRpbmcgZW50ZXIgcmVzdWx0cyBpbiBMaW51eCBzdGFydGlu
+Zwo+ID4gdG8gYm9vdCBidXQgdGhlbiBhIGtlcm5lbCBwYW5pYyBvY2N1cnMuCj4KPiBBcmUgeW91
+IHNheWluZyB0aGlzIGlzIGFsc28gYSBHUlVCIHByb2JsZW0/IElmIHNvIHdlIHdpbGwgbmVlZCBz
+b21lCj4gZGV0YWlscy4KCkkgZG9uJ3Qga25vdyBpZiBpdCBpcyBvciBpdCBpc24ndC4gIEkga25v
+dyB0aGF0IHdoZW4gSSBib290IHdpdGgKeWFib290IGV2ZXJ5dGhpbmcgd29ya3MgZmluZSBhbmQg
+SSBhbSB1c2luZyB0aGUgc2FtZSBrZXJuZWwgb24gdGhlCnNhbWUgbWFjaGluZS4KCkhlcmUgaXMg
+d2hhdCBteSB5YWJvb3QuY29uZiBmaWxlIGxvb2tzIGxpa2UgOgoKW3Jvb3RAcHBjIGdydWJdIyBj
+YXQgLi4veWFib290L3lhYm9vdC5jb25mCiMgeWFib290LmNvbmYgZ2VuZXJhdGVkIGJ5IGFuYWNv
+bmRhCgpib290PS9kZXYvaGRhCmluaXQtbWVzc2FnZT1XZWxjb21lIHRvIEZlZG9yYSBDb3JlIVxu
+SGl0IDxUQUI+IGZvciBib290IG9wdGlvbnMKCnBhcnRpdGlvbj0xCnRpbWVvdXQ9ODAKaW5zdGFs
+bD0vdXNyL2xpYi95YWJvb3QveWFib290CmRlbGF5PTUKZW5hYmxlY2Rib290CmVuYWJsZW9mYm9v
+dAplbmFibGVuZXRib290Cm5vbnZyYW0KbW50cG9pbnQ9L2Jvb3QveWFib290CnVzZW1vdW50Cgpp
+bWFnZT0vdm1saW51ei0yLjYuMTItMS4xNDU2X0ZDNAogICAgICAgIGxhYmVsPWxpbnV4CiAgICAg
+ICAgcmVhZC1vbmx5CiAgICAgICAgaW5pdHJkPS9pbml0cmQtMi42LjEyLTEuMTQ1Nl9GQzQuaW1n
+CiAgICAgICAgcm9vdD0vZGV2L1ZvbEdyb3VwMDAvTG9nVm9sMDAKICAgICAgICBhcHBlbmQ9InJo
+Z2IgcXVpZXQiCgoKCkFuZCBoZXJlIGlzIG15IGdydWIuY2ZnIDoKCltyb290QHBwYyBncnViXSMg
+Y2F0IGdydWIuY2ZnCnRpbWVvdXQgMTAKCnRpdGxlIExpbnV4CiAgICBsaW51eCAoaGQsMSkvdm1s
+aW51ei0yLjYuMTItMS4xNDU2X0ZDNCByb290PS9kZXYvaGRhMQogICAgaW5pdHJkIChoZCwxKS9p
+bml0cmQtMi42LjEyLTEuMTQ1Nl9GQzQuaW1nCgoKU28gSSBndWVzcyBJIHdvdWxkIG5lZWQgdG8g
+a25vdyBtb3JlIGFib3V0IHRoZSBzcGVjIGZvciB0aGUgZ3J1Yi5jZmcKZmlsZSB0byBrbm93IHdo
+YXQgaXQgd2FudHMuICBUaGVyZSBpcyBhIHBpY3R1cmUgb2Ygd2hhdCBoYXBwZW5zIGluCnRoYXQg
+bGlzdCBvZiBwaWN0dXJlcyBhYm92ZS4KCmh0dHA6Ly93d3cuYmxhc3R3YXZlLm9yZy9kY2xhcmtl
+L2dydWIvZ3J1Yl8xLjkxL2RheV8wMS9pbWdfMTI4Mi5qcGcKCldpdGggeWFib290IEkgZ2V0IHRo
+ZSBmb2xsb3dpbmcgOgoKSG93IHRvIGJvb3QgeWFib290IGZyb20gdGhlIEdlbmVzaSBPRFcgZmly
+bXdhcmUKaHR0cDovL3d3dy5ibGFzdHdhdmUub3JnL2RjbGFya2UvZ3J1Yi9ncnViXzEuOTEvZGF5
+XzAyL2ltZ18xMjg3LmpwZwoKeWFib290IDEuMy4xMyAoUmVkIEhhdCAxLjMuMTMtMDYpIGhhcyBs
+b2FkZWQgaXRzIGNvbmZpZyBmaWxlCmh0dHA6Ly93d3cuYmxhc3R3YXZlLm9yZy9kY2xhcmtlL2dy
+dWIvZ3J1Yl8xLjkxL2RheV8wMi9pbWdfMTI4OC5qcGcKCnlhYm9vdCAxLjMuMTMgbG9hZGluZyB0
+aGUga2VybmVsICggc29ycnkgZm9yIHRoZSBibHVyICkKaHR0cDovL3d3dy5ibGFzdHdhdmUub3Jn
+L2RjbGFya2UvZ3J1Yi9ncnViXzEuOTEvZGF5XzAyL2ltZ18xMjg5LmpwZwoKUmVkIEhhdCBuYXNo
+IHZlcnNpb24gNC4yLjE1Cmh0dHA6Ly93d3cuYmxhc3R3YXZlLm9yZy9kY2xhcmtlL2dydWIvZ3J1
+Yl8xLjkxL2RheV8wMi9pbWdfMTI5MC5qcGcKCkZlZG9yYSBDb3JlIDQgbmlmdHkgZ3JhcGhpY2Fs
+IGJvb3QgcHJvZ3Jlc3MKaHR0cDovL3d3dy5ibGFzdHdhdmUub3JnL2RjbGFya2UvZ3J1Yi9ncnVi
+XzEuOTEvZGF5XzAyL2ltZ18xMjkxLmpwZwoKRmVkb3JhIENvcmUgNCBsb2dpbgpodHRwOi8vd3d3
+LmJsYXN0d2F2ZS5vcmcvZGNsYXJrZS9ncnViL2dydWJfMS45MS9kYXlfMDIvaW1nXzEyOTIuanBn
+CgoKRGVubmlzIENsYXJrZQpkY2xhcmtlQGJsYXN0d2F2ZS5vcmcK
 
 
