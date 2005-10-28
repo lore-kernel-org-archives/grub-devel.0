@@ -1,37 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EVVCE-0001kz-TA
-	for mharc-grub-devel@gnu.org; Fri, 28 Oct 2005 10:27:07 -0400
+	id 1EVVJD-0003lP-EA
+	for mharc-grub-devel@gnu.org; Fri, 28 Oct 2005 10:34:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EVVCC-0001iF-Hm
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 10:27:04 -0400
+	id 1EVVJ9-0003kk-JA
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 10:34:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EVVCA-0001g5-8B
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 10:27:02 -0400
+	id 1EVVJ8-0003kP-Db
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 10:34:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EVVC7-0001fj-WF
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 10:27:01 -0400
-Received: from [209.86.89.61] (helo=smtpauth01.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EVVC8-0002At-0p
-	for grub-devel@gnu.org; Fri, 28 Oct 2005 10:27:00 -0400
-Received: from [32.97.110.142] (helo=[192.168.0.101])
-	by smtpauth01.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1EVVC7-0005Z2-9J; Fri, 28 Oct 2005 10:26:59 -0400
-In-Reply-To: <a6265da20510280350k4a3455e5u6c0718e5a5b50f8a@mail.gmail.com>
-References: <a6265da20510271145y222e7860w19799b005febe8a7@mail.gmail.com>
-	<0f6e9294450ea9abccfb7534ed47b94a@penguinppc.org>
-	<a6265da20510280350k4a3455e5u6c0718e5a5b50f8a@mail.gmail.com>
-Mime-Version: 1.0 (Apple Message framework v623)
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <bfca32e6210bbd6c4ad729eacdc8133e@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Fri, 28 Oct 2005 09:27:01 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EVVJ6-0003kI-Sy
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 10:34:13 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EVVJ6-0002el-Ty
+	for grub-devel@gnu.org; Fri, 28 Oct 2005 10:34:13 -0400
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 4F8C03C7A1F41
+	for <grub-devel@gnu.org>; Fri, 28 Oct 2005 16:35:20 +0200 (CEST)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	28 Oct 05 14:35:19 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.623)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79637b2e056c0bb7d3c8d4ffd6aa7f00a6350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 32.97.110.142
-Cc: Sven Luther <sl@bplan-gmbh.de>
-Subject: Re: GRUB 1.91 on PowerPC ( FC4 ) does not find its conf file
+Date: Fri, 28 Oct 2005 16:34:08 +0200
+User-Agent: KMail/1.7.2
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200510281634.08717.okuji@enbug.org>
+Subject: copyright management
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,54 +42,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Oct 2005 14:27:05 -0000
+X-List-Received-Date: Fri, 28 Oct 2005 14:34:17 -0000
 
-On Oct 28, 2005, at 5:50 AM, Dennis Clarke wrote:
->
-> ok boot hd:1 /grub/grubof.modules
->
-> That works and gets me to GRUB
->
-> then I type your commands above ...
->
-> grub> suspend
-> Run 'go' to resume GRUB.
-> ok dev /chosen
-> ok .properties
-> name          "chosen"
-> stdin         0xFDA01A0 (265945504)
-> stdout        0xFD9FEF8 (265944824)
-> bootpath      "/pci@80000000/ide@C,1/disk@0,0"
-> bootargs      ""
-> memory        0xFC54D40 (264588608)
-> mmu           0xFC55D48 (264592712)
-> ok
+As Marco agreed, I send this information to the list.
 
-Ah, right. Pegasos firmware does not pass the boot arguments, so GRUB 
-cannot determine where to load its config file from. In fact, both the 
-filesystem path and the partition number are missing, so there's really 
-no way to guess the location correctly.
+Currently, the copyright handling at the FSF is very confused, and this slows 
+down the procedures of copyright assignments very much.
 
-If you are using the latest firmware, you will need to remind the 
-Genesi folks about this problem (I have CCed Sven). I have not heard 
-when they intend to release fixed firmware, or maybe they have already 
-and you just need to install the update.
+Until now, our policy was to apply patches _after_ the copyright is completely 
+transferred to the FSF, but we cannot avoid facing on a policy change, since 
+we do not want to delay the development too much.
 
-I can't see any workarounds, since you can't pass any options to grub. 
-I suppose you could hardcode "(hd,0)" as the default prefix in GRUB 
-source... either that, or be happy you can use the "configfile" command 
-(a feature yaboot lacks :).
+So I'd like to go in this way as a temporary solution *until the copyright 
+clerk gets sane*:
 
-> I then type "go" ( without the quotes ) and the screen goes black with
-> the exception of this single line at the top :
->
-> Failed to claim heap at 0x4000, len 0x1fb000
+1. When you have not signed a copyright assignment yet, we will ask you if you 
+accept assigning your copyright on GRUB to the FSF.
 
-This is another Pegasos firmware bug. suspend works, but resume 
-doesn't. Luckily, in this case suspend is all we needed for debug 
-information. :)
+2. If you agree, you send a request form to the FSF.
 
--Hollis
+3. Based on this agreement, we start integrating your patches. To reduce a 
+potential risk, we don't give you a direct write access to the CVS at this 
+moment.
 
+4. Once it is finished correctly, we give you a write permission to the CVS, 
+if this makes things easier.
+
+IIRC, these people are in intermediate states: Ruslan, Vincent Guffens, 
+Timothy, Vladimir. Do I miss anybody? Now I must dig out the archive to look 
+up all pending patches...
+
+Okuji
 
 
