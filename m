@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EVKoF-0000ma-T0
-	for mharc-grub-devel@gnu.org; Thu, 27 Oct 2005 23:21:40 -0400
+	id 1EVKqX-0000zR-67
+	for mharc-grub-devel@gnu.org; Thu, 27 Oct 2005 23:24:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EVKoD-0000m7-TA
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 23:21:38 -0400
+	id 1EVKqW-0000zK-35
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 23:24:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EVKoB-0000lB-S6
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 23:21:37 -0400
+	id 1EVKqU-0000z8-La
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 23:23:59 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EVKoB-0000l6-EN
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 23:21:35 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EVKqU-0000z5-HY
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 23:23:58 -0400
 Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EVKoB-0006w9-C4
-	for grub-devel@gnu.org; Thu, 27 Oct 2005 23:21:35 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EVKqU-00073k-FY
+	for grub-devel@gnu.org; Thu, 27 Oct 2005 23:23:58 -0400
 Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 474A63C32E16F
-	for <grub-devel@gnu.org>; Fri, 28 Oct 2005 05:22:32 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id 73D073C32E16F
+	for <grub-devel@gnu.org>; Fri, 28 Oct 2005 05:24:55 +0200 (CEST)
 Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	28 Oct 05 03:22:31 -0000
+	28 Oct 05 03:24:54 -0000
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 28 Oct 2005 05:21:33 +0200
+Date: Fri, 28 Oct 2005 05:23:56 +0200
 User-Agent: KMail/1.7.2
-References: <435B72E9.6070603@nic.fi>
-In-Reply-To: <435B72E9.6070603@nic.fi>
+References: <1129923494.2588.21.camel@compaq.thuisdomein>
+	<200510220023.41732.okuji@enbug.org>
+	<1130103538.2713.10.camel@compaq.thuisdomein>
+In-Reply-To: <1130103538.2713.10.camel@compaq.thuisdomein>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+  charset="iso-2022-jp"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200510280521.33631.okuji@enbug.org>
-Subject: Re: Video subsystem draft
+Message-Id: <200510280523.57094.okuji@enbug.org>
+Subject: Re: grub-setup: --no-boot option?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,36 +46,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Oct 2005 03:21:38 -0000
+X-List-Received-Date: Fri, 28 Oct 2005 03:24:00 -0000
 
-On Sunday 23 October 2005 01:24 pm, Vesa J=C3=A4=C3=A4skel=C3=A4inen wrote:
-> I made a draft how video subsystem could work. It doesn't currently
-> contain information about internals, but is more concentrated on usage
-> of the API.
-
-It looks good.
-
-> In order to make GRUB 2's video subsystem more flexible, there is a need
-> to modify font manager in order to support more variety of different
-> character types. I already tested it with one idea and it seems to work
-> nicely, but in order to support more character types I think someone
-> else have to give some comments about how glyph's should be defined.
-
-=46or the glyph support, it should be based on the font manager, but I have=
-n't=20
-decided the API yet. As a starting point, it would be enough to assume that=
-=20
-we always use a fixed size (currently, 8x16 or mutiples of 8x16). In the=20
-future, we will want to support different size or even vector fonts.
-
-> Anyway, here is first draft and I would like to get some comments about i=
-t:
+On Sunday 23 October 2005 11:38 pm, Paul Bolle wrote:
+> No. The problem was that I had installed the GRUB files not in the
+> default directory (but in /boot/grub2) while grub-mkimage will not
+> change the grub_prefix variable found in the kernel.img.
 >
-> http://jumi.lut.fi/~vjaaskel/grub2/
+> This might suggest to add an option to grub-mkimage (say:
+> "--runtime-dir") to overrule the grub_prefix variable set in the image.
+> (This option would  then sort of correspond with the "--directory"
+> option of grub-setup.) Not that important, though ...
 
-Can you put the contents on the wiki? This would be easier to maintain the=
-=20
-document.
+I'd say, this is against the philosophy of GRUB: everything should be dynamic 
+at run time. So the best way is to make it possible to pass an optional 
+argument which specifies a prefix to GRUB. For example:
+
+kernel /boot/grub2/core.img prefix=(hd0,2)/boot/grub2
 
 Okuji
 
