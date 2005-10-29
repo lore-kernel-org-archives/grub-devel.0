@@ -1,34 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EVvDs-0004hD-Mr
-	for mharc-grub-devel@gnu.org; Sat, 29 Oct 2005 14:14:32 -0400
+	id 1EVvzp-0000F4-1l
+	for mharc-grub-devel@gnu.org; Sat, 29 Oct 2005 15:04:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EVvDr-0004h3-Ih
-	for grub-devel@gnu.org; Sat, 29 Oct 2005 14:14:31 -0400
+	id 1EVvzn-0000Ep-OC
+	for grub-devel@gnu.org; Sat, 29 Oct 2005 15:04:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EVvDm-0004gZ-TT
-	for Grub-devel@gnu.org; Sat, 29 Oct 2005 14:14:30 -0400
+	id 1EVvzk-0000EA-Ca
+	for grub-devel@gnu.org; Sat, 29 Oct 2005 15:04:03 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EVvDm-0004gW-R9
-	for Grub-devel@gnu.org; Sat, 29 Oct 2005 14:14:26 -0400
-Received: from [206.190.49.39] (helo=web53009.mail.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1EVvDm-0005Da-Mr
-	for Grub-devel@gnu.org; Sat, 29 Oct 2005 14:14:26 -0400
-Received: (qmail 49191 invoked by uid 60001); 29 Oct 2005 18:14:25 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:Received:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=sryhPtKtrroXfJoWxaRqJ6FVxmcS86tEWqMpY21iqHHHC+0IbpgPuZ1SpmyiYDx8UD+WXNIdpDm4m6Hn15rKaY8IPJqBMlgAC3fpbCibwsx65nUHBFKCE4jm4pEcqXkUziNjYPGwNi8EFYIFjS/XAkaRrUY6FQv2cHBUxdRBGgI=
-	; 
-Message-ID: <20051029181425.49189.qmail@web53009.mail.yahoo.com>
-Received: from [217.132.230.135] by web53009.mail.yahoo.com via HTTP;
-	Sat, 29 Oct 2005 11:14:25 PDT
-Date: Sat, 29 Oct 2005 11:14:25 -0700 (PDT)
-From: E Leibovich <leiboviche@yahoo.com>
-To: Grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EVvzi-0000E6-3B
+	for grub-devel@gnu.org; Sat, 29 Oct 2005 15:04:00 -0400
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EVvzh-0000P5-5C
+	for grub-devel@gnu.org; Sat, 29 Oct 2005 15:03:57 -0400
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 909B78788
+	for <grub-devel@gnu.org>; Sat, 29 Oct 2005 21:03:53 +0200 (CEST)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 17282-08 for <grub-devel@gnu.org>;
+	Sat, 29 Oct 2005 21:03:52 +0200 (CEST)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id D15EB8678
+	for <grub-devel@gnu.org>; Sat, 29 Oct 2005 21:03:52 +0200 (CEST)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 94760C045
+	for <grub-devel@gnu.org>; Sat, 29 Oct 2005 21:03:52 +0200 (CEST)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20051029181425.49189.qmail@web53009.mail.yahoo.com>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sat, 29 Oct 2005 21:03:53 +0200
+In-Reply-To: <20051029181425.49189.qmail@web53009.mail.yahoo.com> (E.
+	Leibovich's message of "Sat, 29 Oct 2005 11:14:25 -0700 (PDT)")
+Message-ID: <873bmkuova.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
-Cc: 
-Subject: grub's "Hacker's guide"
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: grub's "Hacker's guide"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,31 +51,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Oct 2005 18:14:32 -0000
+X-List-Received-Date: Sat, 29 Oct 2005 19:04:04 -0000
 
-I downloaded grub's source and tried to begin
-"hacking" around. I couldn't find my hands and legs.
-Is there some  guide for the beginner helping a
-beginner "hacker" to alter grub a bit. If there isn't
-can you please answer my few small questions?
-(1) Is grub written in C or Asm? If so what's the
-procedure of booting - stuck some Asm code in the MBR
-to load a C bootstrap and run the real grub code?
-(2) What's the general flow of action (system starts
-with file1.c which uses file2.c, and finally moves to
-end.c)
-(3) Which version should I look at, is grub2 usable by
-now? Is it simpler, or more documented?
+E Leibovich <leiboviche@yahoo.com> writes:
 
-Except is booting a system X times and then booting
-the other system possible in grub2?
+> (3) Which version should I look at, is grub2 usable by
+> now? Is it simpler, or more documented?
 
-Thanks
+If you want to add new features, just have a look at GRUB 2.  New
+features for GRUB Legacy are not accepted anymore.  There is some GRUB
+2 documentation on the wiki, but not much.  If you have questions
+about GRUB 2 and if you can not find the answers on the wiki, you can
+ask them on this mailinglist.
 
+> Except is booting a system X times and then booting
+> the other system possible in grub2?
 
-		
-__________________________________ 
-Yahoo! FareChase: Search multiple travel sites in one click.
-http://farechase.yahoo.com
+Not yet.
+
+--
+Marco
+
 
 
