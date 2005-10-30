@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EWCG6-0007Ys-Bm
-	for mharc-grub-devel@gnu.org; Sun, 30 Oct 2005 07:25:58 -0500
+	id 1EWEN0-0002Ec-Ft
+	for mharc-grub-devel@gnu.org; Sun, 30 Oct 2005 09:41:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EWCG4-0007YF-PC
-	for grub-devel@gnu.org; Sun, 30 Oct 2005 07:25:56 -0500
+	id 1EWEMs-0002C5-Ty
+	for grub-devel@gnu.org; Sun, 30 Oct 2005 09:41:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EWCG2-0007Y3-NL
-	for grub-devel@gnu.org; Sun, 30 Oct 2005 07:25:56 -0500
+	id 1EWEMq-0002AR-SA
+	for grub-devel@gnu.org; Sun, 30 Oct 2005 09:41:06 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EWCG2-0007Y0-HS
-	for grub-devel@gnu.org; Sun, 30 Oct 2005 07:25:54 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EWCG2-0000Lu-Fy
-	for grub-devel@gnu.org; Sun, 30 Oct 2005 07:25:54 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id A5AEA82F7
-	for <grub-devel@gnu.org>; Sun, 30 Oct 2005 13:17:14 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 03985-06 for <grub-devel@gnu.org>;
-	Sun, 30 Oct 2005 13:17:14 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id DCAEB82C8
-	for <grub-devel@gnu.org>; Sun, 30 Oct 2005 13:17:13 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 9D572C046
-	for <grub-devel@gnu.org>; Sun, 30 Oct 2005 13:17:13 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EWEMp-00029R-8T
+	for grub-devel@gnu.org; Sun, 30 Oct 2005 09:41:03 -0500
+Received: from [64.233.182.198] (helo=nproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EWEMp-0008KH-Av
+	for grub-devel@gnu.org; Sun, 30 Oct 2005 09:41:03 -0500
+Received: by nproxy.gmail.com with SMTP id a25so266904nfc
+	for <grub-devel@gnu.org>; Sun, 30 Oct 2005 06:41:01 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:disposition-notification-to:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=M4JCoXU4WaL/wu2XY5TXaGzjQ/THDfy7jWvw4oYRfdHyeoIHFS63O0KDAbCy7kuXKr8NiG+YVfnrstapMsjugG7TKxRF8R1q//4UBltdK7GQ0P5kLYQ7dw4xKy49Y/rEOTAHLsEifsKp8aiB0i+Rp7yt9Wf4/WECP9qL1rLPp9U=
+Received: by 10.48.226.12 with SMTP id y12mr712539nfg;
+	Sun, 30 Oct 2005 06:41:01 -0800 (PST)
+Received: from ?192.168.1.100? ( [83.76.229.87])
+	by mx.gmail.com with ESMTP id l38sm820429nfc.2005.10.30.06.41.00;
+	Sun, 30 Oct 2005 06:41:01 -0800 (PST)
+Message-ID: <4364DB7F.1060309@gmail.com>
+Date: Sun, 30 Oct 2005 15:41:03 +0100
+From: Vladimir Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla Thunderbird 1.0.6 (X11/20050804)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <87u0f0t30k.fsf@student.han.nl>
-	<200510300625.22134.okuji@enbug.org> <874q6zl4np.fsf@student.han.nl>
-	<200510301255.11617.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 30 Oct 2005 13:17:13 +0100
-In-Reply-To: <200510301255.11617.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 30 Oct 2005 13:55:11 +0200")
-Message-ID: <87oe57jj1y.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+In-Reply-To: <87u0f0t30k.fsf@student.han.nl>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Subject: Re: Scripting support (PATCH)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,65 +47,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Oct 2005 12:25:57 -0000
+X-List-Received-Date: Sun, 30 Oct 2005 14:41:09 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+After discussion with Marco on IRC we decided that his code is better 
+for the core features and other things are fast to implement.
+But the next questions are menu entries. I propose the following syntax:
+menu [arguments] name
+{
+    Commands
+}
 
-> On Sunday 30 October 2005 10:45 am, Marco Gerards wrote:
->> Right, I felt it hard to explain the direction I'd like to take on
->> this list.  So I have implemented the core functionality because that
->> definitely has to be right.
->
-> I don't know what direction you would like yet. It is hard to figure out all 
-> of your ideas from the implementation. I only know that it is differently 
-> implemented.
+arguments can be --default, --fallback perhaps some more in the future.
 
-Sure, but I have explained it in detail in the emails I sent to the
-list a week ago.  My most important point was that I did not want to
-use pcode.
+But the main question is about realization. We need to store the source 
+code to be able to edit it. Marco and me propose the following solution:
+lexer keeps the buffer of current parsed script/block and it stores 
+begin and end of tokens in this buffer in yylloc's new fields: buf_beg 
+and buf_end. Then when parser founds a menu entry it copies a part of 
+buffer using position of command. E.g (schematically):
 
->> > - What are disadvantages in Vladimir's implementation?
->>
->> In my opinion it is not clean enough and does not integrate with GRUB
->> like I would like it to.  And Vladimir's patch was way too hard to
->> maintain when I started working on this a week ago.
->
-> Can you elaborate on those points? I still don't understand.
+"menu" string '{' commands '}'
+{
+    char was = buf[@4.buf_end];
+    buf[@4.buf_end] = 0;
+    create_menu_command ($2, grub_strdup (&buf[@4.buf_beg]));
+}
 
-That was about the previous patch Vladimir wrote.  His current patch
-is based on my code, AFAICS.
+And menu is always stored unparsed and parsed only just before 
+execution. Than editing is no problem.
 
-I had a review of his previous ( > 1 week ago) code, and had some
-problems with it:
+Other solution proposed by Marco was to rerun the script file or part of 
+it.
 
-- It was very hard to understand.
-- It was all handwritten (later bison was used, which is a good
-  thing).
-- Poorly documented.
-- Little reuse or adoption of existing GRUB code.
-- No well known design and execution model.  I just based my design on
-  the model bash uses.
+We would like to know what other people think about it
 
->> > - What are disadvantages in Marco's implementation?
->> >
->> > Fewer features are implemented. The kernel is bloated.
->>
->> What do you mean with the kernel is bloated?  My patch moves a lot of
->> responsibility to commands.  I would say it is less bloated.
->
-> I mentioned this, because your parser is built into the kernel. This is 
-> unnecessary, as the rescue mode does not need fancy features.
+                                                                         
+         Vladimir 'phcoder' Serbinenko
 
-It is build into normal mode.  And even much is not put in normal
-mode, but in commands like `['.
-
-The thing you see in the kernel is a replacement for the command to
-split lines into arguments.  The old code for this was removed.  So
-some code was removed and some was added, the end result is about the
-same, but more reusable code.
-
---
-Marco
 
 
 
