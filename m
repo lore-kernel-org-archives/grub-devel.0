@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EWACW-00083n-LC
-	for mharc-grub-devel@gnu.org; Sun, 30 Oct 2005 05:14:08 -0500
+	id 1EWBmY-0005Ad-UO
+	for mharc-grub-devel@gnu.org; Sun, 30 Oct 2005 06:55:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EWACT-00080G-Mr
-	for grub-devel@gnu.org; Sun, 30 Oct 2005 05:14:05 -0500
+	id 1EWBmU-00056q-S8
+	for grub-devel@gnu.org; Sun, 30 Oct 2005 06:55:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EWACS-0007yd-Hu
-	for grub-devel@gnu.org; Sun, 30 Oct 2005 05:14:04 -0500
+	id 1EWBmR-00053r-Do
+	for grub-devel@gnu.org; Sun, 30 Oct 2005 06:55:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EWACR-0007xr-Ju
-	for grub-devel@gnu.org; Sun, 30 Oct 2005 05:14:03 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EWACR-000245-Fh
-	for grub-devel@gnu.org; Sun, 30 Oct 2005 05:14:03 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id E095E84FF
-	for <grub-devel@gnu.org>; Sun, 30 Oct 2005 11:14:02 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 30810-08 for <grub-devel@gnu.org>;
-	Sun, 30 Oct 2005 11:14:02 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 32ABD83CC
-	for <grub-devel@gnu.org>; Sun, 30 Oct 2005 11:14:02 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id E3614C04A
-	for <grub-devel@gnu.org>; Sun, 30 Oct 2005 11:14:01 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EWBmO-00052F-Ar
+	for grub-devel@gnu.org; Sun, 30 Oct 2005 06:55:17 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EWBmO-0006xS-Gq
+	for grub-devel@gnu.org; Sun, 30 Oct 2005 06:55:16 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id BB6913C7B9870
+	for <grub-devel@gnu.org>; Sun, 30 Oct 2005 12:57:13 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	30 Oct 05 11:57:13 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 30 Oct 2005 13:55:11 +0200
+User-Agent: KMail/1.7.2
 References: <87u0f0t30k.fsf@student.han.nl>
 	<200510300625.22134.okuji@enbug.org>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 30 Oct 2005 11:14:01 +0100
-In-Reply-To: <200510300625.22134.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sun, 30 Oct 2005 07:25:21 +0200")
-Message-ID: <87zmorjora.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	<874q6zl4np.fsf@student.han.nl>
+In-Reply-To: <874q6zl4np.fsf@student.han.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200510301255.11617.okuji@enbug.org>
 Subject: Re: Scripting support (PATCH)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,22 +46,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Oct 2005 10:14:06 -0000
+X-List-Received-Date: Sun, 30 Oct 2005 11:55:25 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Sunday 30 October 2005 10:45 am, Marco Gerards wrote:
+> Right, I felt it hard to explain the direction I'd like to take on
+> this list.  So I have implemented the core functionality because that
+> definitely has to be right.
 
-> Now, both Marco and Vladimir work on the scripting support separately, and I'm 
-> glad to see the development going well. However, we must choose either of 
-> them (or even none of them, if both are not good ;) to integrate a result 
-> into the official code.
+I don't know what direction you would like yet. It is hard to figure out all 
+of your ideas from the implementation. I only know that it is differently 
+implemented.
 
-There is one important thing I forgot to mention in my last email.
-Vladimir's newest patch is heavily based on my last week's patch.  My
-new patch does only clean up some things I did wrong last week and it
-adds an if statement and is better integrated with GRUB.
+> > - What are disadvantages in Vladimir's implementation?
+>
+> In my opinion it is not clean enough and does not integrate with GRUB
+> like I would like it to.  And Vladimir's patch was way too hard to
+> maintain when I started working on this a week ago.
 
---
-Marco
+Can you elaborate on those points? I still don't understand.
 
+> > - What are disadvantages in Marco's implementation?
+> >
+> > Fewer features are implemented. The kernel is bloated.
+>
+> What do you mean with the kernel is bloated?  My patch moves a lot of
+> responsibility to commands.  I would say it is less bloated.
+
+I mentioned this, because your parser is built into the kernel. This is 
+unnecessary, as the rescue mode does not need fancy features.
+
+Okuji
 
 
