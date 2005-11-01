@@ -1,48 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EX1TC-0005Be-In
-	for mharc-grub-devel@gnu.org; Tue, 01 Nov 2005 14:06:54 -0500
+	id 1EX2BY-0005ty-Ku
+	for mharc-grub-devel@gnu.org; Tue, 01 Nov 2005 14:52:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EX1TA-0005BI-LJ
-	for grub-devel@gnu.org; Tue, 01 Nov 2005 14:06:52 -0500
+	id 1EX2BW-0005pZ-Tf
+	for grub-devel@gnu.org; Tue, 01 Nov 2005 14:52:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EX1T9-0005Aj-Mj
-	for grub-devel@gnu.org; Tue, 01 Nov 2005 14:06:52 -0500
+	id 1EX2BV-0005m5-9E
+	for grub-devel@gnu.org; Tue, 01 Nov 2005 14:52:42 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EX1T9-0005AQ-HR
-	for grub-devel@gnu.org; Tue, 01 Nov 2005 14:06:51 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EX1T9-0004SW-CB
-	for grub-devel@gnu.org; Tue, 01 Nov 2005 14:06:51 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 200DA8778
-	for <grub-devel@gnu.org>; Tue,  1 Nov 2005 20:06:50 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024)
-	with ESMTP id 00872-09; Tue,  1 Nov 2005 20:06:47 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP
-	id 6E60E8B96; Tue,  1 Nov 2005 20:06:47 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP
-	id EE547C04A; Tue,  1 Nov 2005 20:06:46 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EX2BV-0005lU-1v
+	for grub-devel@gnu.org; Tue, 01 Nov 2005 14:52:41 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EX2BV-0007Ex-8u
+	for grub-devel@gnu.org; Tue, 01 Nov 2005 14:52:41 -0500
+Received: from ASSP-nospam (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id EBA5F3C7D138B
+	for <grub-devel@gnu.org>; Tue,  1 Nov 2005 20:55:36 +0100 (CET)
+Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
+	1 Nov 05 19:55:36 -0000
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87u0f0t30k.fsf@student.han.nl>
-	<b4542374deb047c7c0060bbbb552d4a2@penguinppc.org>
-	<871x22hg2x.fsf@student.han.nl> <200510310745.19549.okuji@enbug.org>
-	<877jbtjyxi.fsf@student.han.nl>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Tue, 01 Nov 2005 20:06:48 +0100
-In-Reply-To: <877jbtjyxi.fsf@student.han.nl> (Marco Gerards's message of "Mon,
-	31 Oct 2005 19:58:49 +0100")
-Message-ID: <874q6wjign.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+Date: Tue, 1 Nov 2005 21:52:33 +0200
+User-Agent: KMail/1.7.2
+References: <20051101141232.GH9525@bouh.residence.ens-lyon.fr>
+In-Reply-To: <20051101141232.GH9525@bouh.residence.ens-lyon.fr>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Cc: 
-Subject: Re: Scripting support (PATCH)
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200511012052.33999.okuji@enbug.org>
+Subject: Re: [GRUB1] Accessibility: Add beep support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,33 +44,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Nov 2005 19:06:53 -0000
+X-List-Received-Date: Tue, 01 Nov 2005 19:52:43 -0000
 
-Marco Gerards <metgerards@student.han.nl> writes:
+On Tuesday 01 November 2005 03:12 pm, Samuel Thibault wrote:
+> I know that no new feature are added to grub1, but this really small
+> feature (it can be just implemented as "echo ^G") would be _much_ useful
+> for blind people.
 
-> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
->
->> On Sunday 30 October 2005 10:04 pm, Marco Gerards wrote:
->>> > I really don't like that each command has to explicitly set RESULT. As
->>> > you note, it would be better if the return code from the command were
->>> > automatically placed into the status environment variable.
->>>
->>> Most command return grub_err_t.  The only commands that matter for us
->>> are commands like `['.  Would you propose every commands returns an
->>> int and that on function return grub_errno is checked?
->>
->> I agree with Hollis. It should be automatic. What is wrong with setting $? to 
->> grub_errno? Isn't it enough to see if it is GRUB_ERR_NONE or not?
->
-> Perhaps there is no problem with that.  I just assumed it should be an
-> int.  I will make this change.
+If you know the answer, you don't have to ask it. ;)
 
-To which value should grub_err_t be set on function return in the case
-of the test command?  I could add a new error `GRUB_ERR_TEST_RESULT'
-and make it 1.  I would prefer some better suggestion though :).
+Whether it is big or small, whether it is useful or useless, the policy 
+remains unchanged.
 
---
-Marco
-
+Okuji
 
 
