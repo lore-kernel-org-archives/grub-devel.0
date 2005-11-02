@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EX3gQ-0000XH-Au
-	for mharc-grub-devel@gnu.org; Tue, 01 Nov 2005 16:28:42 -0500
+	id 1EX6yA-00089X-GJ
+	for mharc-grub-devel@gnu.org; Tue, 01 Nov 2005 19:59:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EX3gM-0000We-Eq
-	for grub-devel@gnu.org; Tue, 01 Nov 2005 16:28:38 -0500
+	id 1EX6y8-000891-4I
+	for grub-devel@gnu.org; Tue, 01 Nov 2005 19:59:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EX3gK-0000Sw-Os
-	for grub-devel@gnu.org; Tue, 01 Nov 2005 16:28:38 -0500
+	id 1EX6y6-00088h-FP
+	for grub-devel@gnu.org; Tue, 01 Nov 2005 19:59:11 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EX3gK-0000Si-Kr
-	for grub-devel@gnu.org; Tue, 01 Nov 2005 16:28:36 -0500
-Received: from [217.12.11.34] (helo=smtp003.mail.ukl.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1EX3gK-0004yz-Ib
-	for grub-devel@gnu.org; Tue, 01 Nov 2005 16:28:36 -0500
-Received: (qmail 11571 invoked from network); 1 Nov 2005 21:28:35 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Message-ID:Date:From:User-Agent:X-Accept-Language:MIME-Version:To:Subject:References:In-Reply-To:X-Enigmail-Version:Content-Type;
-	b=KMaXCDT7wiRViHNNz3xH78T/ZjzzTss43rZdBWp5z8ytQuAiBxa8HIZFKBdQukgdFfObpZW5Pa7fbbStYm/SOgFZ0CHWHWk+Qyvw4rSp4+gnVBiEl0dgVjSl/GHuOPtKH1JfcmebHovSqLkxwWqGkaIXitSeiNM7o2avKZYksaI=
-	; 
-Received: from unknown (HELO ?192.168.0.2?) (subdino2004@82.127.130.153 with
-	plain)
-	by smtp003.mail.ukl.yahoo.com with SMTP; 1 Nov 2005 21:28:35 -0000
-Message-ID: <4367DDFE.3020705@yahoo.fr>
-Date: Tue, 01 Nov 2005 22:28:30 +0100
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-User-Agent: Debian Thunderbird 1.0.7 (X11/20051017)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EX6y6-00088e-D6
+	for grub-devel@gnu.org; Tue, 01 Nov 2005 19:59:10 -0500
+Received: from [194.138.202.53] (helo=david.siemens.com.cn)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EX6y1-0007iJ-Oj
+	for grub-devel@gnu.org; Tue, 01 Nov 2005 19:59:10 -0500
+Received: from ns.siemens.com.cn (ns.siemens.com.cn [194.138.237.52])
+	by david.siemens.com.cn (8.11.7/8.11.7) with ESMTP id jA20iLo19899
+	for <grub-devel@gnu.org>; Wed, 2 Nov 2005 08:44:22 +0800 (CST)
+Received: from pekw096e.cn001.siemens.net (localhost [127.0.0.1])
+	by ns.siemens.com.cn (8.11.7/8.11.7) with ESMTP id jA20nZR03060
+	for <grub-devel@gnu.org>; Wed, 2 Nov 2005 08:49:36 +0800 (CST)
+Received: by pekw096e.cn001.siemens.net with Internet Mail Service
+	(5.5.2657.72) id <V34Y5G8K>; Wed, 2 Nov 2005 08:58:59 +0800
+Message-ID: <31F31018FE2DC941A70BD30477510B0C0659B8F0@biscm02.cn001.siemens.net>
+From: "Zhao Yu,SCNB R&D NNA(BJ)" <zhao_yu@siemens.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20051101141232.GH9525@bouh.residence.ens-lyon.fr>	<4367AB0D.4010006@yahoo.fr>	<20051101180110.GA9525@bouh.residence.ens-lyon.fr>
-	<200511012053.43297.okuji@enbug.org>
-In-Reply-To: <200511012053.43297.okuji@enbug.org>
-X-Enigmail-Version: 0.93.0.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enigE1AEA489FAD2147C05D9499B"
-Subject: Re: [GRUB1] Accessibility: Add beep support
+Date: Wed, 2 Nov 2005 09:02:40 +0800 
+MIME-Version: 1.0
+X-Mailer: Internet Mail Service (5.5.2657.72)
+Content-Type: text/plain;
+	charset="gb2312"
+Content-Transfer-Encoding: quoted-printable
+Subject: RE: (no subject)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,56 +43,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Nov 2005 21:28:39 -0000
+X-List-Received-Date: Wed, 02 Nov 2005 00:59:12 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigE1AEA489FAD2147C05D9499B
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: 7bit
+Ok. Thank you.
+Sorry, I not pay attention to the comment. I just rushed into the code.
 
-Yoshinori K. Okuji wrote:
-> It is funny that something written only for fun can be very useful.
+Thank for your help.
 
-Sadly I think nobody will find my framebuffer Mandelbrot of any use ;) .
-I think I'll add (f)scanf functions in a "library" module as you
-suggested, so tunes can be passed as arguments in a human (or
-voice-synthesis) readable form.
+-----Original Message-----
+From: Yoshinori K. Okuji [mailto:okuji@enbug.org]=20
+Sent: 2005=C4=EA11=D4=C21=C8=D5 20:18
+To: The development of GRUB 2
+Subject: Re: (no subject)
 
-Might be something like :
 
-play tempo tone duration [tone duration [...]]
-and
-play file
+On Tuesday 01 November 2005 08:21 am, Zhao Yu,SCNB R&D NNA(BJ) wrote:
+> I just begin to read some code in GRUB2, I met a question. Could you=20
+> help me out?
 
-I don't know much about the music conventions/standards, I'll dig a bit
-so I can make something once for all and quickly discoverable.
+Sure.
 
-About grub 1 policy, yes I meant my patch would be for grub 2.
+> In function
+> void
+> grub_rescue_cmd_multiboot (int argc, char *argv[])
+> {
+>      ...
+>     if (grub_multiboot_load_elf (file, buffer) !=3D GRUB_ERR_NONE)
+>     goto fail;
+>     ...
+> }
+> Do that mean the OS image must be elf format?
+> Or there are some miunderstand.
 
-Vincent Pelletier
+Please look at the comment in the beginning of that file. Since a.out =
+kludge=20
+is not implemented yet, only ELF can be loaded correctly. This is in my =
+TODO=20
+list.
 
---------------enigE1AEA489FAD2147C05D9499B
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+Okuji
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2 (GNU/Linux)
 
-iD8DBQFDZ94CFEQoKRQyjtURAqnVAJwN3USf5KA3RT7tOC6RQU4bLKVAlQCfcBle
-7qo2a6KK1Aa7JNU2yMsU2EA=
-=0Ho+
------END PGP SIGNATURE-----
-
---------------enigE1AEA489FAD2147C05D9499B--
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
-
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
