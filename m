@@ -1,35 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EXK73-0007z9-6G
-	for mharc-grub-devel@gnu.org; Wed, 02 Nov 2005 10:01:17 -0500
+	id 1EXKwJ-0002sm-15
+	for mharc-grub-devel@gnu.org; Wed, 02 Nov 2005 10:54:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EXK72-0007yy-4B
-	for grub-devel@gnu.org; Wed, 02 Nov 2005 10:01:16 -0500
+	id 1EXKwG-0002ou-Nj
+	for grub-devel@gnu.org; Wed, 02 Nov 2005 10:54:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EXK71-0007yj-CT
-	for grub-devel@gnu.org; Wed, 02 Nov 2005 10:01:15 -0500
+	id 1EXKwE-0002ld-Br
+	for grub-devel@gnu.org; Wed, 02 Nov 2005 10:54:11 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EXK71-0007yg-A7
-	for grub-devel@gnu.org; Wed, 02 Nov 2005 10:01:15 -0500
-Received: from [66.249.82.203] (helo=xproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EXK70-0000yc-RQ
-	for grub-devel@gnu.org; Wed, 02 Nov 2005 10:01:14 -0500
-Received: by xproxy.gmail.com with SMTP id s16so262841wxc
-	for <grub-devel@gnu.org>; Wed, 02 Nov 2005 07:01:13 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:reply-to:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=nBzjBdCeumSBcPBJ5j6yGGrg/wQ6HCFFpnkns2O84Nmu4fX/mxoyYzfpePhw209Oh5r8UHyx8SJG0Iw/ZgEfBMJOL1Co+P7/skuP7U+PZ+ttUlZ3Y2AsrhcX0A9axCEXbWcHkQ9JhS6YLWZxTBKa6Y05QOQRd/o+kjgLVJ/bp6E=
-Received: by 10.65.236.1 with SMTP id n1mr1968892qbr;
-	Wed, 02 Nov 2005 07:01:13 -0800 (PST)
-Received: by 10.65.154.16 with HTTP; Wed, 2 Nov 2005 07:01:13 -0800 (PST)
-Message-ID: <a6265da20511020701g2aead913h3ac719ddf03dcf32@mail.gmail.com>
-Date: Wed, 2 Nov 2005 10:01:13 -0500
-From: Dennis Clarke <blastwave@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EXKwE-0002lF-58
+	for grub-devel@gnu.org; Wed, 02 Nov 2005 10:54:10 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EXKwE-0005y3-Cn
+	for grub-devel@gnu.org; Wed, 02 Nov 2005 10:54:10 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 5EA088652
+	for <grub-devel@gnu.org>; Wed,  2 Nov 2005 16:54:09 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 10193-09 for <grub-devel@gnu.org>;
+	Wed,  2 Nov 2005 16:54:08 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 7F438862D
+	for <grub-devel@gnu.org>; Wed,  2 Nov 2005 16:54:08 +0100 (CET)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 3F38FC045
+	for <grub-devel@gnu.org>; Wed,  2 Nov 2005 16:54:08 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <a6265da20511020701g2aead913h3ac719ddf03dcf32@mail.gmail.com>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Wed, 02 Nov 2005 16:54:12 +0100
+In-Reply-To: <a6265da20511020701g2aead913h3ac719ddf03dcf32@mail.gmail.com>
+	(Dennis Clarke's message of "Wed, 2 Nov 2005 10:01:13 -0500")
+Message-ID: <87acgnhwpn.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-Subject: Fix for strange characters in GRUB 1.91
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: Fix for strange characters in GRUB 1.91
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,14 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Nov 2005 15:01:16 -0000
+X-List-Received-Date: Wed, 02 Nov 2005 15:54:13 -0000
 
-QSBwaWN0dXJlIHNheXMgYSAxMDAwIHdvcmRzIDoKCiAgICBodHRwOi8vd3d3LmJsYXN0d2F2ZS5v
-cmcvZGNsYXJrZS9ncnViL2dydWJfMS45MS9kYXlfMDEvaW1nXzEyODAuanBnCgpJIHdhcyB0aGlu
-a2luZyB0aGF0IHBlcmhhcHMgc2ltcGxlIGxpbmUgZHJhd2luZyB3aXRoICItIiBhbmQgIisiIGNv
-dWxkCmJlIHVzZWQgZm9yIG5vdyBhbmQgdGhhdCB3b3VsZCBhbHNvIHdvcmsgbmljZWx5IG9uIHNl
-cmlhbCBjb25zb2xlcyBhbmQKb2xkIERFViBWVCB1bml0cyB0aGF0IHNvbWUgb2YgdXMgc3RpbGwg
-dXNlIG9uIGhlYWRsZXNzIGhhcmR3YXJlLiAgU28KcGVyaGFwcyBhIGNvbmZpZyBvcHRpb24gaW4g
-dGhlIGdydWIuY2ZnIGZvciBjaGFyc2V0IHdvdWxkIGJlIHVzZWZ1bC4KCkRlbm5pcwo=
+Dennis Clarke <blastwave@gmail.com> writes:
+
+> A picture says a 1000 words :
+>
+>     http://www.blastwave.org/dclarke/grub/grub_1.91/day_01/img_1280.jpg
+>
+> I was thinking that perhaps simple line drawing with "-" and "+" could
+> be used for now and that would also work nicely on serial consoles and
+> old DEV VT units that some of us still use on headless hardware.  So
+> perhaps a config option in the grub.cfg for charset would be useful.
+
+This was on the pegasos, right?  I have a pegasos myself and this is
+on my todo list.  It is just that not the correct characters are used
+to draw the menu.  I suspect this is a bug in the firmware (IOW: it
+does not use ANSI, which IIRC is in the IEEE 1275 spec.), so we need
+to come up with a workaround.
+
+--
+Marco
+
 
 
