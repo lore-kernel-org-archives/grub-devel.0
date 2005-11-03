@@ -1,43 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EXnnD-0002hn-9d
-	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2005 17:42:47 -0500
+	id 1EXoMw-0004he-Ce
+	for mharc-grub-devel@gnu.org; Thu, 03 Nov 2005 18:19:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EXnnB-0002hQ-KO
-	for grub-devel@gnu.org; Thu, 03 Nov 2005 17:42:45 -0500
+	id 1EXoMu-0004h2-LJ
+	for grub-devel@gnu.org; Thu, 03 Nov 2005 18:19:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EXnn8-0002gj-Sd
-	for grub-devel@gnu.org; Thu, 03 Nov 2005 17:42:45 -0500
+	id 1EXoMi-0004dP-QX
+	for grub-devel@gnu.org; Thu, 03 Nov 2005 18:19:40 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EXnn8-0002gd-LS
-	for grub-devel@gnu.org; Thu, 03 Nov 2005 17:42:42 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EXnn8-0002S3-3T
-	for grub-devel@gnu.org; Thu, 03 Nov 2005 17:42:42 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 906C58D7B
-	for <grub-devel@gnu.org>; Thu,  3 Nov 2005 23:42:39 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 01767-06 for <grub-devel@gnu.org>;
-	Thu,  3 Nov 2005 23:42:38 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id DE3EF8D75
-	for <grub-devel@gnu.org>; Thu,  3 Nov 2005 23:42:38 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id A4900C047
-	for <grub-devel@gnu.org>; Thu,  3 Nov 2005 23:42:38 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EXoMi-0004dJ-La
+	for grub-devel@gnu.org; Thu, 03 Nov 2005 18:19:28 -0500
+Received: from [148.87.122.30] (helo=rgminet01.oracle.com)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EXoMh-0004XU-9i
+	for grub-devel@gnu.org; Thu, 03 Nov 2005 18:19:28 -0500
+Received: from rgmsgw01.us.oracle.com (rgmsgw01.us.oracle.com [138.1.186.51])
+	by rgminet01.oracle.com (Switch-3.1.6/Switch-3.1.6) with ESMTP id
+	jA3NJLLp004508
+	for <grub-devel@gnu.org>; Thu, 3 Nov 2005 16:19:21 -0700
+Received: from rgmsgw01.us.oracle.com (localhost.localdomain [127.0.0.1])
+	by rgmsgw01.us.oracle.com (Switch-3.1.7/Switch-3.1.7) with ESMTP id
+	jA3NJKGJ019414
+	for <grub-devel@gnu.org>; Thu, 3 Nov 2005 16:19:20 -0700
+Received: from ca-server1.us.oracle.com (ca-server1.us.oracle.com
+	[139.185.118.41])
+	by rgmsgw01.us.oracle.com (Switch-3.1.7/Switch-3.1.7) with ESMTP id
+	jA3NJKgs019406
+	(version=TLSv1/SSLv3 cipher=DES-CBC3-SHA bits=168 verify=NO)
+	for <grub-devel@gnu.org>; Thu, 3 Nov 2005 16:19:20 -0700
+Received: from mfasheh by ca-server1.us.oracle.com with local (Exim 4.53)
+	id 1EXoMa-00015y-1g
+	for grub-devel@gnu.org; Thu, 03 Nov 2005 15:19:20 -0800
+Date: Thu, 3 Nov 2005 15:19:20 -0800
+From: Mark Fasheh <mark.fasheh@oracle.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20051103231920.GB28731@ca-server1.us.oracle.com>
 References: <20051103221542.GA28731@ca-server1.us.oracle.com>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 03 Nov 2005 23:42:40 +0100
-In-Reply-To: <20051103221542.GA28731@ca-server1.us.oracle.com> (Mark Fasheh's
-	message of "Thu, 3 Nov 2005 14:15:42 -0800")
-Message-ID: <87vez9xsin.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	<87vez9xsin.fsf@student.han.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Content-Disposition: inline
+In-Reply-To: <87vez9xsin.fsf@student.han.nl>
+Organization: Oracle Corporation
+User-Agent: Mutt/1.5.11
+X-Brightmail-Tracker: AAAAAQAAAAI=
+X-Whitelist: TRUE
 Subject: Re: OCFS2 support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,34 +58,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Nov 2005 22:42:45 -0000
+X-List-Received-Date: Thu, 03 Nov 2005 23:19:41 -0000
 
-Mark Fasheh <mark.fasheh@oracle.com> writes:
+Hi,
+On Thu, Nov 03, 2005 at 11:42:40PM +0100, Marco Gerards wrote:
+> A consistent coding style is quite important for us.  Would it be a
+> problem for you to have a look at the GCS and make the required
+> changes to your code?  If you need any help, pointers, etc. I am more
+> than willing to help.
+Yeah no problem at all. If you don't mind, it'd help alot if you could point
+out the problems - I thought I was being very thorough but clearly I was
+wrong :)
 
-Hi Mark,
+Basically with respect to coding style I copied what I saw in ext2.c /
+xfs.c. Also, I set the emacs c-style to 'gnu'.
 
-> 	Attached is a diff which adds OCFS2 support for GRUB 2. I used the
-> Ext2 and XFS drivers as templates while developing the OCFS2 code. Also, I
-> used the 2005-09-28 patch by Marco Gerards (which added XFS support) as a
-> template for my build system changes.
+Maybe there's a .indent file or something I could run it through?
 
-Cool!  Thanks a lot for your work.
+> A more important issue is the copyright.  For GRUB 2 all copyrights
+> are assigned to the FSF.  Would it be possible to do this for your
+> code as well?  I assume it would mean Oracle has to agree with this.
+I suspect this will be ok - my boss is contacting our legal department to
+make sure.
+	--Mark
 
-For GRUB 2 we use the GCS coding style:
-http://www.gnu.org/prep/standards/
-
-A consistent coding style is quite important for us.  Would it be a
-problem for you to have a look at the GCS and make the required
-changes to your code?  If you need any help, pointers, etc. I am more
-than willing to help.
-
-A more important issue is the copyright.  For GRUB 2 all copyrights
-are assigned to the FSF.  Would it be possible to do this for your
-code as well?  I assume it would mean Oracle has to agree with this.
-If you have any questions about this, feel free to contact me.
-
-Thanks,
-Marco
-
+--
+Mark Fasheh
+Senior Software Developer, Oracle
+mark.fasheh@oracle.com
 
 
