@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EYVRj-0002zq-AU
-	for mharc-grub-devel@gnu.org; Sat, 05 Nov 2005 16:19:31 -0500
+	id 1EYVXL-0004Xe-Li
+	for mharc-grub-devel@gnu.org; Sat, 05 Nov 2005 16:25:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EYVRh-0002zf-Ui
-	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:19:30 -0500
+	id 1EYVXK-0004XU-9d
+	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:25:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EYVRg-0002zO-H9
-	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:19:29 -0500
+	id 1EYVXJ-0004X7-FP
+	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:25:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EYVRg-0002zL-EH
-	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:19:28 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EYVRg-0004Ri-Ch
-	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:19:28 -0500
-Received: from ASSP-nospam (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 36EE93C801D87
-	for <grub-devel@gnu.org>; Sat,  5 Nov 2005 22:24:12 +0100 (CET)
-Received: from 127.0.0.1 ([127.0.0.1] helo=ip6-localhost) by ASSP-nospam ;
-	5 Nov 05 21:24:11 -0000
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EYVXJ-0004X3-Ay
+	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:25:17 -0500
+Received: from [64.233.162.192] (helo=zproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EYVXJ-0004gS-BY
+	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:25:17 -0500
+Received: by zproxy.gmail.com with SMTP id r28so105676nza
+	for <grub-devel@gnu.org>; Sat, 05 Nov 2005 13:25:16 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:reply-to:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=Lpxx2hgBAdQgrzpyXb7/U4K2tZEMneBBOBkQaSYzzthpAvOo21CARFgI/u8mrS+JApI5/MApr/XHdrch0Miuc0Sw4GAzMU0lCQpKYdAvvAWVkGnBsgZjLdARqSLjZP2nshpJfeDHoazoWrqWBuqCn7JPS820dlxAx1N8EAnPNpo=
+Received: by 10.65.239.13 with SMTP id q13mr3644914qbr;
+	Sat, 05 Nov 2005 13:25:16 -0800 (PST)
+Received: by 10.65.154.16 with HTTP; Sat, 5 Nov 2005 13:25:16 -0800 (PST)
+Message-ID: <a6265da20511051325v3d435827s6f0374c033def2d0@mail.gmail.com>
+Date: Sat, 5 Nov 2005 16:25:16 -0500
+From: Dennis Clarke <blastwave@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 5 Nov 2005 22:19:25 +0100
-User-Agent: KMail/1.7.2
+In-Reply-To: <200511052219.26167.okuji@enbug.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
 References: <436CBF00.1060304@yahoo.fr>
 	<a6265da20511051248j15c52422pb172ec76ffd1a7d8@mail.gmail.com>
 	<8d3e4fe8a4a23a5b220acab6fbca2bc2@penguinppc.org>
-In-Reply-To: <8d3e4fe8a4a23a5b220acab6fbca2bc2@penguinppc.org>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200511052219.26167.okuji@enbug.org>
+	<200511052219.26167.okuji@enbug.org>
 Subject: Re: play.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,39 +47,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Nov 2005 21:19:30 -0000
+X-List-Received-Date: Sat, 05 Nov 2005 21:25:18 -0000
 
-On Saturday 05 November 2005 10:12 pm, Hollis Blanchard wrote:
-> On Nov 5, 2005, at 2:48 PM, Dennis Clarke wrote:
-> > On 11/5/05, Yoshinori K. Okuji <okuji@enbug.org> wrote:
-> >> On Saturday 05 November 2005 03:17 pm, Vincent Pelletier wrote:
-> >>> Here is the play command, along with some songs.
-> >>
-> >> I point out some stylish mistakes.
-> >
-> > Personally I was thrilled with the idea of sound and really, these
-> > little "style" things are so trivial.  Its like someone hanging a
-> > painting and then commenting on color of the frame.
-> >
-> > Actually I am sure it is just a language barrier issue and what you
-> > meant to say was "wow, thanks for this cool submission!"
->
-> Please don't confuse constructive criticism for disinterest or a lack
-> of appreciation. The way code approaches perfection is through peer
-> review, and you will notice that almost all patches from all
-> contributors are commented on. In fact, most people actively seek out
-> criticism for their patches! That is why Vincent posted it to the list
-> for comment rather than just committing it himself.
->
-> This is how open source works, and I'm sure you'd agree it seems to be
-> working pretty well... ;)
-
-It is not much related to Free Software (don't use Open Source in this list, 
-please). Dennis is confused, because he simply does not know the background 
-or our relationship (between me and Subdino). But I don't understand why 
-Dennis wanted to say such a thing... If my attitude looks silly, Subdino has 
-no problem with saying it to me directly without his help.
-
-Okuji
+T24gMTEvNS8wNSwgWW9zaGlub3JpIEsuIE9rdWppIDxva3VqaUBlbmJ1Zy5vcmc+IHdyb3RlOgo+
+IE9uIFNhdHVyZGF5IDA1IE5vdmVtYmVyIDIwMDUgMTA6MTIgcG0sIEhvbGxpcyBCbGFuY2hhcmQg
+d3JvdGU6Cj4gPiBPbiBOb3YgNSwgMjAwNSwgYXQgMjo0OCBQTSwgRGVubmlzIENsYXJrZSB3cm90
+ZToKPiA+ID4gT24gMTEvNS8wNSwgWW9zaGlub3JpIEsuIE9rdWppIDxva3VqaUBlbmJ1Zy5vcmc+
+IHdyb3RlOgo+ID4gPj4gT24gU2F0dXJkYXkgMDUgTm92ZW1iZXIgMjAwNSAwMzoxNyBwbSwgVmlu
+Y2VudCBQZWxsZXRpZXIgd3JvdGU6Cj4gPiA+Pj4gSGVyZSBpcyB0aGUgcGxheSBjb21tYW5kLCBh
+bG9uZyB3aXRoIHNvbWUgc29uZ3MuCj4gPiA+Pgo+ID4gPj4gSSBwb2ludCBvdXQgc29tZSBzdHls
+aXNoIG1pc3Rha2VzLgo+ID4gPgo+IERlbm5pcyB3YW50ZWQgdG8gc2F5IHN1Y2ggYSB0aGluZy4u
+LiBJZiBteSBhdHRpdHVkZSBsb29rcyBzaWxseSwgU3ViZGlubyBoYXMKPiBubyBwcm9ibGVtIHdp
+dGggc2F5aW5nIGl0IHRvIG1lIGRpcmVjdGx5IHdpdGhvdXQgaGlzIGhlbHAuCj4KCkkgd2FzIHNp
+dHRpbmcgb24gc29tZSBjaGFuZ2VzIGFuZCB3YXMgdGhpbmtpbmcgYWJvdXQgaG93IHRvIHN1Ym1p
+dAp0aGVtIGFuZCB0aGVuIHRob3VnaHQsIG9oIGdyZWF0LCBJIGhhdmUgbm8gaWRlYSB3aGF0IHN0
+eWxlIGlzIG5lZWRlZApvciB3YW50ZWQuICBTbyB0aGVuIGFmdGVyIHNlZWluZyB0aGlzLCBhbiBp
+bnNpZGUgam9rZSBvciBzb21ldGhpbmcKbGlrZSB0aGF0LCBJIHRoZW4gZmVsdCAid2h5IGJvdGhl
+ciIuCgpIb2xsaXMgd2FzIHByb2JhYmx5IGRlYWQgb24gdGhlIG1hcmsuICBPcGVuIHNvdXJjZSB3
+b3JrcyBqdXN0IGZpbmUgYW5kCmNvbnN0cnVjdGl2ZSBjcml0aWNpc20gaXMgYSBnb29kIHRoaW5n
+LiAgSSBndWVzcyB0aGF0cyB0aGUgd2hvbGUKcG9pbnQuICBPbiB0aGF0IG5vdGUgSSdtIGdvaW5n
+IHRvIHB1bGwgdGhlIGxhdGVzdCBDVlMgYW5kIHRoZW4gaGF2ZQphbm90aGVyIGxvb2sgYXQgYSBm
+ZXcgdGhpbmdzLgoKZGMK
 
 
