@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EYVXL-0004Xe-Li
-	for mharc-grub-devel@gnu.org; Sat, 05 Nov 2005 16:25:19 -0500
+	id 1EYW4W-0002mo-Hy
+	for mharc-grub-devel@gnu.org; Sat, 05 Nov 2005 16:59:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EYVXK-0004XU-9d
-	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:25:18 -0500
+	id 1EYW4U-0002mb-VU
+	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:59:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EYVXJ-0004X7-FP
-	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:25:17 -0500
+	id 1EYW4T-0002mO-Fh
+	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:59:34 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EYVXJ-0004X3-Ay
-	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:25:17 -0500
-Received: from [64.233.162.192] (helo=zproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EYVXJ-0004gS-BY
-	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:25:17 -0500
-Received: by zproxy.gmail.com with SMTP id r28so105676nza
-	for <grub-devel@gnu.org>; Sat, 05 Nov 2005 13:25:16 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:reply-to:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=Lpxx2hgBAdQgrzpyXb7/U4K2tZEMneBBOBkQaSYzzthpAvOo21CARFgI/u8mrS+JApI5/MApr/XHdrch0Miuc0Sw4GAzMU0lCQpKYdAvvAWVkGnBsgZjLdARqSLjZP2nshpJfeDHoazoWrqWBuqCn7JPS820dlxAx1N8EAnPNpo=
-Received: by 10.65.239.13 with SMTP id q13mr3644914qbr;
-	Sat, 05 Nov 2005 13:25:16 -0800 (PST)
-Received: by 10.65.154.16 with HTTP; Sat, 5 Nov 2005 13:25:16 -0800 (PST)
-Message-ID: <a6265da20511051325v3d435827s6f0374c033def2d0@mail.gmail.com>
-Date: Sat, 5 Nov 2005 16:25:16 -0500
-From: Dennis Clarke <blastwave@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200511052219.26167.okuji@enbug.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EYW4T-0002mL-D7
+	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:59:33 -0500
+Received: from [209.86.89.67] (helo=smtpauth07.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EYW4T-0006I3-N7
+	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:59:33 -0500
+Received: from [63.246.184.80] (helo=[192.168.0.101])
+	by smtpauth07.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1EYW4S-0005lS-O7
+	for grub-devel@gnu.org; Sat, 05 Nov 2005 16:59:32 -0500
+Mime-Version: 1.0 (Apple Message framework v623)
+In-Reply-To: <a6265da20511051325v3d435827s6f0374c033def2d0@mail.gmail.com>
 References: <436CBF00.1060304@yahoo.fr>
 	<a6265da20511051248j15c52422pb172ec76ffd1a7d8@mail.gmail.com>
 	<8d3e4fe8a4a23a5b220acab6fbca2bc2@penguinppc.org>
 	<200511052219.26167.okuji@enbug.org>
+	<a6265da20511051325v3d435827s6f0374c033def2d0@mail.gmail.com>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <2ff10ea3da1d05018871e867c8e7f1f3@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Sat, 5 Nov 2005 15:59:30 -0600
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.623)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79ffb01a2cd5e9e1212f383d0e753830d6350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.80
 Subject: Re: play.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,26 +46,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Nov 2005 21:25:18 -0000
+X-List-Received-Date: Sat, 05 Nov 2005 21:59:35 -0000
 
-T24gMTEvNS8wNSwgWW9zaGlub3JpIEsuIE9rdWppIDxva3VqaUBlbmJ1Zy5vcmc+IHdyb3RlOgo+
-IE9uIFNhdHVyZGF5IDA1IE5vdmVtYmVyIDIwMDUgMTA6MTIgcG0sIEhvbGxpcyBCbGFuY2hhcmQg
-d3JvdGU6Cj4gPiBPbiBOb3YgNSwgMjAwNSwgYXQgMjo0OCBQTSwgRGVubmlzIENsYXJrZSB3cm90
-ZToKPiA+ID4gT24gMTEvNS8wNSwgWW9zaGlub3JpIEsuIE9rdWppIDxva3VqaUBlbmJ1Zy5vcmc+
-IHdyb3RlOgo+ID4gPj4gT24gU2F0dXJkYXkgMDUgTm92ZW1iZXIgMjAwNSAwMzoxNyBwbSwgVmlu
-Y2VudCBQZWxsZXRpZXIgd3JvdGU6Cj4gPiA+Pj4gSGVyZSBpcyB0aGUgcGxheSBjb21tYW5kLCBh
-bG9uZyB3aXRoIHNvbWUgc29uZ3MuCj4gPiA+Pgo+ID4gPj4gSSBwb2ludCBvdXQgc29tZSBzdHls
-aXNoIG1pc3Rha2VzLgo+ID4gPgo+IERlbm5pcyB3YW50ZWQgdG8gc2F5IHN1Y2ggYSB0aGluZy4u
-LiBJZiBteSBhdHRpdHVkZSBsb29rcyBzaWxseSwgU3ViZGlubyBoYXMKPiBubyBwcm9ibGVtIHdp
-dGggc2F5aW5nIGl0IHRvIG1lIGRpcmVjdGx5IHdpdGhvdXQgaGlzIGhlbHAuCj4KCkkgd2FzIHNp
-dHRpbmcgb24gc29tZSBjaGFuZ2VzIGFuZCB3YXMgdGhpbmtpbmcgYWJvdXQgaG93IHRvIHN1Ym1p
-dAp0aGVtIGFuZCB0aGVuIHRob3VnaHQsIG9oIGdyZWF0LCBJIGhhdmUgbm8gaWRlYSB3aGF0IHN0
-eWxlIGlzIG5lZWRlZApvciB3YW50ZWQuICBTbyB0aGVuIGFmdGVyIHNlZWluZyB0aGlzLCBhbiBp
-bnNpZGUgam9rZSBvciBzb21ldGhpbmcKbGlrZSB0aGF0LCBJIHRoZW4gZmVsdCAid2h5IGJvdGhl
-ciIuCgpIb2xsaXMgd2FzIHByb2JhYmx5IGRlYWQgb24gdGhlIG1hcmsuICBPcGVuIHNvdXJjZSB3
-b3JrcyBqdXN0IGZpbmUgYW5kCmNvbnN0cnVjdGl2ZSBjcml0aWNpc20gaXMgYSBnb29kIHRoaW5n
-LiAgSSBndWVzcyB0aGF0cyB0aGUgd2hvbGUKcG9pbnQuICBPbiB0aGF0IG5vdGUgSSdtIGdvaW5n
-IHRvIHB1bGwgdGhlIGxhdGVzdCBDVlMgYW5kIHRoZW4gaGF2ZQphbm90aGVyIGxvb2sgYXQgYSBm
-ZXcgdGhpbmdzLgoKZGMK
+On Nov 5, 2005, at 3:25 PM, Dennis Clarke wrote:
+
+> I was sitting on some changes and was thinking about how to submit
+> them and then thought, oh great, I have no idea what style is needed
+> or wanted.  So then after seeing this, an inside joke or something
+> like that, I then felt "why bother".
+
+Formatting code acceptably for any new project is indeed a barrier to 
+entry. You can see my frustration with the ChangeLog in particular in 
+the mailing list archives. :) I still think ChangeLog is stupid, but it 
+doesn't get in my way much now, so I live with it.
+
+The Linux kernel has other (non-code-related) quirks, such as the 
+"Signed-off-by" line, and figuring out the appropriate person to send a 
+particular patch to. All these things take some adjusting for new 
+contributors.
+
+Btw, if you haven't seen it already, http://grub.enbug.org/CodingStyle 
+offers some formatting guidance.
+
+> Hollis was probably dead on the mark.  Open source works just fine and
+> constructive criticism is a good thing.  I guess thats the whole
+> point.  On that note I'm going to pull the latest CVS and then have
+> another look at a few things.
+
+Glad to hear it! :) By the way, have you arranged to assign your 
+copyright to the FSF? This is a legal barrier to entry...
+
+-Hollis
+
 
 
