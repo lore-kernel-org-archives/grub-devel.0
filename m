@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EYrbG-0007vt-UC
-	for mharc-grub-devel@gnu.org; Sun, 06 Nov 2005 15:58:50 -0500
+	id 1EYsl3-0005nA-Pr
+	for mharc-grub-devel@gnu.org; Sun, 06 Nov 2005 17:13:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EYrbF-0007vQ-00
-	for grub-devel@gnu.org; Sun, 06 Nov 2005 15:58:49 -0500
+	id 1EYsl2-0005ln-8g
+	for grub-devel@gnu.org; Sun, 06 Nov 2005 17:13:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EYrbD-0007us-LA
-	for grub-devel@gnu.org; Sun, 06 Nov 2005 15:58:48 -0500
+	id 1EYsl1-0005l8-Gg
+	for grub-devel@gnu.org; Sun, 06 Nov 2005 17:12:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EYrbD-0007ui-0u
-	for grub-devel@gnu.org; Sun, 06 Nov 2005 15:58:47 -0500
-Received: from [64.233.162.193] (helo=zproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EYrbD-0007Iy-3P
-	for grub-devel@gnu.org; Sun, 06 Nov 2005 15:58:47 -0500
-Received: by zproxy.gmail.com with SMTP id r28so200963nza
-	for <grub-devel@gnu.org>; Sun, 06 Nov 2005 12:58:45 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:reply-to:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=ge+ctpVQr9HPEdjNGdEG2DrttEB04ti8NZMD93UOwOuiydzG6D+8RAvEMdLRGMnj1PvqkMm4q7/113SUPTPPstUzUkQp0dJ/7z6wE8fkdN1rf9HcHyfTH1iB5lRaj+nw1/4RP9/9kwh8X5XmosWOHVMxmsjCCXEDy8FHZ7LpLtM=
-Received: by 10.65.112.18 with SMTP id p18mr4547424qbm;
-	Sun, 06 Nov 2005 12:58:45 -0800 (PST)
-Received: by 10.65.154.16 with HTTP; Sun, 6 Nov 2005 12:58:45 -0800 (PST)
-Message-ID: <a6265da20511061258lf31132bu5bb2344f6fb49cbd@mail.gmail.com>
-Date: Sun, 6 Nov 2005 15:58:45 -0500
-From: Dennis Clarke <blastwave@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EYsl1-0005l0-DA
+	for grub-devel@gnu.org; Sun, 06 Nov 2005 17:12:59 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EYsl1-0002O4-B8
+	for grub-devel@gnu.org; Sun, 06 Nov 2005 17:12:59 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id B474A8AD5
+	for <grub-devel@gnu.org>; Sun,  6 Nov 2005 23:12:58 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 07734-08 for <grub-devel@gnu.org>;
+	Sun,  6 Nov 2005 23:12:58 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id D56958A8D
+	for <grub-devel@gnu.org>; Sun,  6 Nov 2005 23:12:57 +0100 (CET)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 994D7C045
+	for <grub-devel@gnu.org>; Sun,  6 Nov 2005 23:12:57 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87acghzmnm.fsf@student.han.nl>
+References: <200511010611.jA16B6Bq030884@dell01.dinaserver.com>
+	<jbm.20051102103732.8155fddb@epssu-25>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 06 Nov 2005 23:13:04 +0100
+In-Reply-To: <jbm.20051102103732.8155fddb@epssu-25> (adrian15@raulete.net's
+	message of "Wed, 02 Nov 2005 10:37:32 +0100")
+Message-ID: <87r79te87j.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-References: <436CBF00.1060304@yahoo.fr> <200511051928.49549.okuji@enbug.org>
-	<a6265da20511051248j15c52422pb172ec76ffd1a7d8@mail.gmail.com>
-	<8d3e4fe8a4a23a5b220acab6fbca2bc2@penguinppc.org>
-	<87acghzmnm.fsf@student.han.nl>
-Subject: Re: play.c
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: Scripting support (PATCH)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,25 +52,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Nov 2005 20:58:49 -0000
+X-List-Received-Date: Sun, 06 Nov 2005 22:13:00 -0000
 
-T24gMTEvNi8wNSwgTWFyY28gR2VyYXJkcyA8bWV0Z2VyYXJkc0BzdHVkZW50Lmhhbi5ubD4gd3Jv
-dGU6Cj4gSG9sbGlzIEJsYW5jaGFyZCA8aG9sbGlzQHBlbmd1aW5wcGMub3JnPiB3cml0ZXM6Cj4g
-PiBPbiBOb3YgNSwgMjAwNSwgYXQgMjo0OCBQTSwgRGVubmlzIENsYXJrZSB3cm90ZToKPiA+PiBP
-biAxMS81LzA1LCBZb3NoaW5vcmkgSy4gT2t1amkgPG9rdWppQGVuYnVnLm9yZz4gd3JvdGU6Cj4g
-Pj4+IE9uIFNhdHVyZGF5IDA1IE5vdmVtYmVyIDIwMDUgMDM6MTcgcG0sIFZpbmNlbnQgUGVsbGV0
-aWVyIHdyb3RlOgo+ID4+Pj4gSGVyZSBpcyB0aGUgcGxheSBjb21tYW5kLCBhbG9uZyB3aXRoIHNv
-bWUgc29uZ3MuCj4gPj4+Cj4gPj4+IEkgcG9pbnQgb3V0IHNvbWUgc3R5bGlzaCBtaXN0YWtlcy4K
-PiA+Pgo+ID4+IFBlcnNvbmFsbHkgSSB3YXMgdGhyaWxsZWQgd2l0aCB0aGUgaWRlYSBvZiBzb3Vu
-ZCBhbmQgcmVhbGx5LCB0aGVzZQoKT2theSBva2F5IG9rYXkgLi4gSSBhbSB0aGUgIm5ldyBraWQi
-IGFuZCBjbGVhcmx5IG5vdCB1cCB0byBzcGVlZCBvbgphbnlib2R5IG9yIGFueXRoaW5nLgoKWyBw
-bGVhc2UgcGljdHVyZSB0aGUgSm9obiBDbGVlc2Ugc2NlbmUgZnJvbSBBIEZpc2ggQ2FsbGVkIFdh
-bmRhIGluIHdoaWNoCiAgaGUgaXMgaGFuZ2luZyB1cHNpZGUgZG93biBvdXQgYSB3aW5kb3cgXQoK
-SSBhcG9sb2dpemUgY29tcGxldGVseSBhbmQgd2l0aG91dCByZXNlcnZhdGlvbiBhbmRteSBjb21t
-ZW50cyB3ZXJlCmZyb20gd2F5IG91dCBpbiBsZWZ0IGZpZWxkIGFuZCAuLiBtYW4gLi4gSSBqdXN0
-IGRpZG4ndCBrbm93IHdoYXQgSSB3YXMKdGhpbmtpbmcgLi4KCk9uIHRoYXQgbm90ZSBJIHdpbGwg
-ZW5zdXJlIHRoYXQgSSBydW4gYW55dGhpbmcgSSBkbyB0aHJvdWdoIGNiIGJlZm9yZQpoYW5kIHdp
-dGggdGhlIEsmUiBDIG9wdGlvbnMgZm9yIGluZGVudHMgYW5kIGJyYWNlcyBldGMgZXRjLgoKVGhl
-biBJIHdpbGwgbG9vayBhZ2Fpbi4KCkRlbm5pcwo=
+"adrian15" <adrian15@raulete.net> writes:
+
+>> > I think also. Because theese modifications are lost after boot they >
+>> are generally modified only to boot one time an OS with specifical >
+>> parameters and you don't need scripts for this.
+>> 
+>> Right.  The only reason I see for editing the script in general is to
+>> edit some menu generation routine.  But that is a very rare case I
+>> think.  If it turns out not to be a rare case, we can provide this
+>> feature later on.
+>
+> I'm not quite sure if this discussion will affect my next development of 
+> GSD based on grub2 but I'll tell you my opinnion:
+>
+> Grub2 config files should be interpreted as if you were running a bash 
+> script. (I actually don't know if it corresponds to approach #1 or #2 or if 
+> it hasn't any relation with it)
+
+What do you mean by that?
+
+I think it will work like you expect it will work. :-)
+
+--
+Marco
+
 
 
