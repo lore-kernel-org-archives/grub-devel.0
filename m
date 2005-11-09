@@ -1,36 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EZj5x-0000vH-AF
-	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2005 01:06:05 -0500
+	id 1EZjE6-0003oY-OW
+	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2005 01:14:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EZj5v-0000uk-Gc
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 01:06:03 -0500
+	id 1EZjE4-0003nw-Qd
+	for grub-devel@gnu.org; Wed, 09 Nov 2005 01:14:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EZj5t-0000ty-FS
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 01:06:03 -0500
+	id 1EZjE2-0003ls-OX
+	for grub-devel@gnu.org; Wed, 09 Nov 2005 01:14:28 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EZj5t-0000tr-Au
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 01:06:01 -0500
-Received: from [209.86.89.67] (helo=smtpauth07.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EZj5s-0005xc-Py
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 01:06:01 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EZjE2-0003ll-Kj
+	for grub-devel@gnu.org; Wed, 09 Nov 2005 01:14:26 -0500
+Received: from [209.86.89.70] (helo=smtpauth10.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EZjE2-0006Iz-C6
+	for grub-devel@gnu.org; Wed, 09 Nov 2005 01:14:26 -0500
 Received: from [63.246.184.80] (helo=[192.168.0.101])
-	by smtpauth07.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1EZj5r-0007sk-T1
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 01:06:00 -0500
+	by smtpauth10.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1EZjE1-0001K1-2L
+	for grub-devel@gnu.org; Wed, 09 Nov 2005 01:14:25 -0500
 Mime-Version: 1.0 (Apple Message framework v623)
-In-Reply-To: <87br0vknls.fsf@student.han.nl>
-References: <28ec5adc7b401784d274908e3a641565@penguinppc.org>
-	<87br0vknls.fsf@student.han.nl>
+In-Reply-To: <877jbjknf5.fsf@student.han.nl>
+References: <87u0f0t30k.fsf@student.han.nl> <87zmolxuju.fsf@student.han.nl>
+	<87mzkhe7l0.fsf@student.han.nl>
+	<cdc238a2072ff2ceb6ae7c921c49d325@penguinppc.org>
+	<877jbjknf5.fsf@student.han.nl>
 Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <5e55439d23ec4717ebdaa5f33e54a7d1@penguinppc.org>
+Message-Id: <0fa242ca59d9b2d8b7fc0fd9d11354b2@penguinppc.org>
 Content-Transfer-Encoding: 7bit
 From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Wed, 9 Nov 2005 00:05:59 -0600
+Date: Wed, 9 Nov 2005 00:14:24 -0600
 To: The development of GRUB 2 <grub-devel@gnu.org>
 X-Mailer: Apple Mail (2.623)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec794c204ebaa7bc7187da41508b01483f21350badd9bab72f9c350badd9bab72f9c
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79a5e55926c816bdf2db0dc56adc73bec5350badd9bab72f9c350badd9bab72f9c
 X-Originating-IP: 63.246.184.80
-Subject: Re: [ppc patch] fix line-wrapping
+Subject: Re: Scripting support (PATCH)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,37 +45,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Nov 2005 06:06:03 -0000
+X-List-Received-Date: Wed, 09 Nov 2005 06:14:29 -0000
 
-On Nov 8, 2005, at 12:20 PM, Marco Gerards wrote:
+On Nov 8, 2005, at 12:24 PM, Marco Gerards wrote:
 
 > Hollis Blanchard <hollis@penguinppc.org> writes:
 >
->> Index: ChangeLog
->> ===================================================================
->> RCS file: /cvsroot/grub/grub2/ChangeLog,v
->> retrieving revision 1.193
->> diff -u -p -r1.193 ChangeLog
->> --- ChangeLog	7 Nov 2005 22:28:55 -0000	1.193
->> +++ ChangeLog	8 Nov 2005 04:50:12 -0000
->> @@ -1,3 +1,12 @@
->> +2005-11-03  Hollis Blanchard  <hollis@penguinppc.org>
->> +
->> +	* term/ieee1275/ofconsole.c (grub_ofconsole_width): New variable.
->> +	(grub_ofconsole_height): Likewise.
->> +	(grub_ofconsole_putchar): If grub_curr_x exceeds console width,
->> +	manually insert a '\n'.
+>> On Nov 6, 2005, at 4:26 PM, Marco Gerards wrote:
+>>>
+>>> Please test if everything still works.  Of course I took great care 
+>>> in
+>>> testing and implementing, but a lot changed and I am not perfect.
+>>> This week I will have some time, so if there are any problems
+>>> reported, they should be fixed in no time.
+>>
+>> Could you add a configure check for yacc? I didn't have it installed
+>> on my system, and got a compile error.
 >
-> This won't work if the width can not be read from the firmware.  IIRC
-> the pegasos has such bug.  I should have a look at that...
+> That is really weird, I have added such test:
+>
+> 	* configure.ac: Add `AC_PROG_YACC' test.
+>
+> When configuring I see:
+>
+> checking for bison... bison -y
+>
+> Did you see that test and what did it output?
 
-Well, if the firmware does not reveal the size of the console, it 
-defaults to 80x24 (that's in existing code). I can't think of any 
-better behavior for this case. The patch stills "works"... :)
+	checking for bison... no
+	checking for byacc... no
 
-> Feel free to apply the patch. :-)
+And then it happily continued to configure and make, with the eventual 
+output:
+	yacc -d -p grub_script_yy -b grub_script ../normal/parser.y
+	make: yacc: Command not found
 
-Ok, will do.
+It's a little late for me, otherwise I'd have a look at configure.ac 
+myself.
 
 -Hollis
 
