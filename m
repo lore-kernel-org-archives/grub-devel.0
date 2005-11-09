@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EZv7Z-0006FZ-Tm
-	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2005 13:56:34 -0500
+	id 1EZvRr-0007N0-W3
+	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2005 14:17:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EZv7Y-0006FI-LE
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 13:56:32 -0500
+	id 1EZvRq-0007Lw-8Y
+	for grub-devel@gnu.org; Wed, 09 Nov 2005 14:17:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EZv7Q-0006D7-KA
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 13:56:32 -0500
+	id 1EZvRo-0007Lj-Mb
+	for grub-devel@gnu.org; Wed, 09 Nov 2005 14:17:30 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EZv7Q-0006Cz-GI
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 13:56:24 -0500
-Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EZv7P-0003XM-Bn
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 13:56:24 -0500
-Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
-	[195.137.1.136])
-	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
-	jA9Iu9ci012002
-	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Wed, 9 Nov 2005 18:56:12 GMT
-Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.54)
-	id 1EZv7A-0001if-Dn
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 18:56:08 +0000
-Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
-	Wed, 09 Nov 2005 18:56:08 +0000 (GMT)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EZvRo-0007Lg-KL
+	for grub-devel@gnu.org; Wed, 09 Nov 2005 14:17:28 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EZvRo-00051F-JD
+	for grub-devel@gnu.org; Wed, 09 Nov 2005 14:17:28 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id D43788D53
+	for <grub-devel@gnu.org>; Wed,  9 Nov 2005 20:17:27 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 14491-09 for <grub-devel@gnu.org>;
+	Wed,  9 Nov 2005 20:17:27 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 0A7CC8D4D
+	for <grub-devel@gnu.org>; Wed,  9 Nov 2005 20:17:27 +0100 (CET)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id B794EC04C
+	for <grub-devel@gnu.org>; Wed,  9 Nov 2005 20:17:26 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 9 Nov 2005 18:55:53 +0000
-User-Agent: KMail/1.8.2
 References: <87wtjibufi.fsf@student.han.nl>
-In-Reply-To: <87wtjibufi.fsf@student.han.nl>
+	<200511091856.05785.T.E.Baldwin99@members.leeds.ac.uk>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Wed, 09 Nov 2005 20:17:30 +0100
+In-Reply-To: <200511091856.05785.T.E.Baldwin99@members.leeds.ac.uk> (Timothy
+	Baldwin's message of "Wed, 9 Nov 2005 18:55:53 +0000")
+Message-ID: <877jbhr5px.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart1665728.2XAvTQBPHp";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <200511091856.05785.T.E.Baldwin99@members.leeds.ac.uk>
-From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
-X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: Generating init and fini functions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,44 +52,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Nov 2005 18:56:33 -0000
+X-List-Received-Date: Wed, 09 Nov 2005 19:17:30 -0000
 
---nextPart1665728.2XAvTQBPHp
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
 
-On Tuesday 08 Nov 2005 23:18, Marco Gerards wrote:
+> On Tuesday 08 Nov 2005 23:18, Marco Gerards wrote:
+>
+>> -  grub_configfile_init ();
+>> -  grub_search_init ();
+>> -  grub_test_init ();
+>> -
+>> +
+>> +  grub_init_all ();
+>> +
+>>    /* XXX: Should normal mode be started by default?  */
+>>    grub_normal_init ();
+>
+> That call should go as well.
 
-> -  grub_configfile_init ();
-> -  grub_search_init ();
-> -  grub_test_init ();
-> -
-> +
-> +  grub_init_all ();
-> +
->    /* XXX: Should normal mode be started by default?  */
->    grub_normal_init ();
+Right, good catch.
 
-That call should go as well.
+--
+Marco
 
-
-=2D-=20
-Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
-No to software patents!    Victory to the iraqi resistance!
-
---nextPart1665728.2XAvTQBPHp
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2 (GNU/Linux)
-
-iD8DBQBDckZFjXSPyZ9/z+QRAqh6AKC3BWxrcOEuQvkcCoR80sYxVhH9hACg4RdU
-2DCG12kJIySlNEfwWOEQT8A=
-=hakA
------END PGP SIGNATURE-----
-
---nextPart1665728.2XAvTQBPHp--
 
 
