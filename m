@@ -1,33 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ea1sh-0007qG-FW
-	for mharc-grub-devel@gnu.org; Wed, 09 Nov 2005 21:09:39 -0500
+	id 1EaIdt-0000BL-6W
+	for mharc-grub-devel@gnu.org; Thu, 10 Nov 2005 15:03:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ea1se-0007nr-Cx
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 21:09:36 -0500
+	id 1EaIdr-0000Ay-Ee
+	for grub-devel@gnu.org; Thu, 10 Nov 2005 15:03:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ea1sd-0007mg-9r
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 21:09:35 -0500
+	id 1EaIdq-0000Al-P5
+	for grub-devel@gnu.org; Thu, 10 Nov 2005 15:03:27 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ea1sc-0007mF-WF
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 21:09:35 -0500
-Received: from [209.86.89.70] (helo=smtpauth10.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ea1sc-0000o5-Qg
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 21:09:34 -0500
-Received: from [63.246.184.80] (helo=[192.168.0.101])
-	by smtpauth10.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1Ea1sc-0006w5-8N
-	for grub-devel@gnu.org; Wed, 09 Nov 2005 21:09:34 -0500
-Mime-Version: 1.0 (Apple Message framework v623)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EaIdq-0000Ai-DG
+	for grub-devel@gnu.org; Thu, 10 Nov 2005 15:03:26 -0500
+Received: from [70.85.101.37] (helo=lax.l-calh-stingco.net)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EaIdq-0002OE-04
+	for grub-devel@gnu.org; Thu, 10 Nov 2005 15:03:26 -0500
+Received: from h54.c17.b96.tor.eicat.ca ([66.96.17.54] helo=[192.168.0.105])
+	by lax.l-calh-stingco.net with esmtpsa (TLSv1:RC4-SHA:128)
+	(Exim 4.52) id 1EaIdn-0006K1-FA
+	for grub-devel@gnu.org; Thu, 10 Nov 2005 14:03:23 -0600
+Mime-Version: 1.0 (Apple Message framework v746.2)
 Content-Transfer-Encoding: 7bit
-Message-Id: <2c3098fb00de9dcc4b26e18fc765fea6@penguinppc.org>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-To: The development of GRUB 2 <grub-devel@gnu.org>
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Wed, 9 Nov 2005 20:09:32 -0600
-X-Mailer: Apple Mail (2.623)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79a51a4851e020aac4e012465521a0317b350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.80
-Subject: clearing the screen with Open Firmware
+Message-Id: <E3085441-4E5C-46EC-A21C-6030862550E8@brucemaudesign.com>
+Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
+To: grub-devel@gnu.org
+From: Mark Guertin <guertin@brucemaudesign.com>
+Date: Thu, 10 Nov 2005 15:03:25 -0500
+X-Mailer: Apple Mail (2.746.2)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - lax.l-calh-stingco.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [0 0] / [47 12]
+X-AntiAbuse: Sender Address Domain - brucemaudesign.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+Subject: grub2 ppc test compile problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,20 +48,168 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Nov 2005 02:09:36 -0000
+X-List-Received-Date: Thu, 10 Nov 2005 20:03:28 -0000
 
-I realized that grub_ofconsole_cls() wasn't working at all on my G3 
-with video console. With a little bit of experimentation on that and 
-serial console on the briQ, I've determined that using *both* the ANSI 
-escape sequence and a literal ^L seems to work. Please let me know if 
-you see odd video artifacts after this (that includes Sparc, since 
-Sparc shares this driver).
+Not sure if this is a grub or distro problem (is pre-release of YDL  
+4.1).  I haven't had time to look at this closely yet, but told  
+Hollis I would post the info so here goes:
 
-I've also cleared the screen after resuming GRUB from the "suspend" 
-command, since GRUB has no idea what OF might have output, and so no 
-idea what the current curson position should be.
+This is where it seems to choke out:
 
--Hollis
+if (grub_script_lexer_done)
+     return 0;
+
+If anything else is useful please let me know (CC me as I'm not  
+subbed to this list yet).
+
+Mark
+
+<snip>
+gcc -Inormal -I../normal -I. -Iinclude -I../include -Wall -W - 
+DGRUB_DATADIR=\"/usr/local/share/grub/powerpc-ieee1275\" -g -O2 - 
+DGRUB_UTIL=1  -c -o grub_emu-normal_lexer.o ../normal/lexer.c
+../normal/lexer.c: In function `grub_script_yylex':
+../normal/lexer.c:89: error: called object is not a function
+../normal/lexer.c:90: error: syntax error before "return"
+../normal/lexer.c:92: error: called object is not a function
+../normal/lexer.c:93: error: syntax error before '{' token
+../normal/lexer.c:84: warning: unused variable `newstate'
+../normal/lexer.c:85: warning: unused variable `use'
+../normal/lexer.c:86: warning: unused variable `buffer'
+../normal/lexer.c:87: warning: unused variable `bp'
+../normal/lexer.c: At top level:
+../normal/lexer.c:105: error: syntax error before string constant
+../normal/lexer.c:105: warning: type defaults to `int' in declaration  
+of `grub_real_dprintf'
+../normal/lexer.c:105: error: conflicting types for `grub_real_dprintf'
+../include/grub/misc.h:67: error: previous declaration of  
+`grub_real_dprintf'
+../normal/lexer.c:105: warning: data definition has no type or  
+storage class
+../normal/lexer.c:106: error: syntax error before numeric constant
+../normal/lexer.c:112: warning: type defaults to `int' in declaration  
+of `newscript'
+../normal/lexer.c:112: error: conflicting types for `newscript'
+../normal/lexer.c:55: error: previous declaration of `newscript'
+../normal/lexer.c:112: warning: data definition has no type or  
+storage class
+../normal/lexer.c:113: warning: type defaults to `int' in declaration  
+of `grub_script_lexer_done'
+../normal/lexer.c:113: error: redefinition of `grub_script_lexer_done'
+../normal/lexer.c:29: error: `grub_script_lexer_done' previously  
+defined here
+../normal/lexer.c:113: warning: data definition has no type or  
+storage class
+../normal/lexer.c:114: error: syntax error before string constant
+../normal/lexer.c:114: warning: type defaults to `int' in declaration  
+of `grub_real_dprintf'
+../normal/lexer.c:114: warning: data definition has no type or  
+storage class
+../normal/lexer.c:115: error: syntax error before "return"
+../normal/lexer.c:119: warning: type defaults to `int' in declaration  
+of `newstate'
+../normal/lexer.c:119: error: `use' undeclared here (not in a function)
+../normal/lexer.c:119: error: initializer element is not constant
+../normal/lexer.c:119: warning: data definition has no type or  
+storage class
+../normal/lexer.c:122: error: syntax error before numeric constant
+../normal/lexer.c:141: warning: type defaults to `int' in declaration  
+of `grub_script_lexer_state'
+../normal/lexer.c:141: error: conflicting types for  
+`grub_script_lexer_state'
+../normal/lexer.c:28: error: previous declaration of  
+`grub_script_lexer_state'
+../normal/lexer.c:141: warning: data definition has no type or  
+storage class
+../normal/lexer.c:142: error: syntax error before '++' token
+../normal/lexer.c:144: error: syntax error before string constant
+../normal/lexer.c:144: warning: type defaults to `int' in declaration  
+of `grub_real_dprintf'
+../normal/lexer.c:144: warning: data definition has no type or  
+storage class
+../normal/lexer.c:145: error: syntax error before "return"
+../normal/lexer.c:156: warning: type defaults to `int' in declaration  
+of `buffer'
+../normal/lexer.c:156: warning: initialization makes integer from  
+pointer without a cast
+../normal/lexer.c:156: error: initializer element is not constant
+../normal/lexer.c:156: warning: data definition has no type or  
+storage class
+../normal/lexer.c:157: error: syntax error before numeric constant
+../normal/lexer.c:160: warning: type defaults to `int' in declaration  
+of `bp'
+../normal/lexer.c:160: error: initializer element is not constant
+../normal/lexer.c:160: warning: data definition has no type or  
+storage class
+../normal/lexer.c:163: error: syntax error before numeric constant
+../normal/lexer.c:191: error: syntax error before '++' token
+../normal/lexer.c:196: warning: type defaults to `int' in declaration  
+of `grub_script_lexer_state'
+../normal/lexer.c:196: error: initializer element is not constant
+../normal/lexer.c:196: warning: data definition has no type or  
+storage class
+../normal/lexer.c:197: error: syntax error before '++' token
+../normal/lexer.c:201: warning: type defaults to `int' in declaration  
+of `bp'
+../normal/lexer.c:201: error: conflicting types for `bp'
+../normal/lexer.c:160: error: previous declaration of `bp'
+../normal/lexer.c:201: warning: data definition has no type or  
+storage class
+../normal/lexer.c:202: error: syntax error before string constant
+../normal/lexer.c:202: warning: type defaults to `int' in declaration  
+of `grub_real_dprintf'
+../normal/lexer.c:202: warning: data definition has no type or  
+storage class
+../normal/lexer.c:203: error: syntax error before '.' token
+../normal/lexer.c:229: warning: type defaults to `int' in declaration  
+of `bp'
+../normal/lexer.c:229: error: conflicting types for `bp'
+../normal/lexer.c:201: error: previous declaration of `bp'
+../normal/lexer.c:229: warning: data definition has no type or  
+storage class
+../normal/lexer.c:232: error: syntax error before numeric constant
+../normal/lexer.c:244: warning: type defaults to `int' in declaration  
+of `grub_script_lexer_state'
+../normal/lexer.c:244: error: redefinition of `grub_script_lexer_state'
+../normal/lexer.c:196: error: `grub_script_lexer_state' previously  
+defined here
+../normal/lexer.c:244: error: initializer element is not constant
+../normal/lexer.c:244: warning: data definition has no type or  
+storage class
+../normal/lexer.c:245: error: syntax error before "break"
+../normal/lexer.c:251: warning: type defaults to `int' in declaration  
+of `grub_script_lexer_state'
+../normal/lexer.c:251: error: redefinition of `grub_script_lexer_state'
+../normal/lexer.c:244: error: `grub_script_lexer_state' previously  
+defined here
+../normal/lexer.c:251: error: initializer element is not constant
+../normal/lexer.c:251: warning: data definition has no type or  
+storage class
+../normal/lexer.c:252: error: syntax error before '}' token
+../normal/lexer.c:254: warning: type defaults to `int' in declaration  
+of `bp'
+../normal/lexer.c:254: error: conflicting types for `bp'
+../normal/lexer.c:229: error: previous declaration of `bp'
+../normal/lexer.c:254: warning: data definition has no type or  
+storage class
+../normal/lexer.c:255: warning: type defaults to `int' in declaration  
+of `grub_script_lexer_state'
+../normal/lexer.c:255: error: redefinition of `grub_script_lexer_state'
+../normal/lexer.c:251: error: `grub_script_lexer_state' previously  
+defined here
+../normal/lexer.c:255: error: initializer element is not constant
+../normal/lexer.c:255: warning: data definition has no type or  
+storage class
+../normal/lexer.c:256: error: syntax error before '.' token
+../normal/lexer.c:257: error: syntax error before string constant
+../normal/lexer.c:257: warning: type defaults to `int' in declaration  
+of `grub_real_dprintf'
+../normal/lexer.c:257: warning: data definition has no type or  
+storage class
+../normal/lexer.c:259: error: syntax error before "return"
+../normal/lexer.c:34: warning: `check_varstate' defined but not used
+../normal/lexer.c:45: warning: `check_textstate' defined but not used
+make: *** [grub_emu-normal_lexer.o] Error 1
 
 
 
