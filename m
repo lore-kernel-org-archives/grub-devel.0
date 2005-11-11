@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EaePy-0007cY-7X
-	for mharc-grub-devel@gnu.org; Fri, 11 Nov 2005 14:18:34 -0500
+	id 1EaeUQ-0000Db-Kv
+	for mharc-grub-devel@gnu.org; Fri, 11 Nov 2005 14:23:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EaePv-0007an-Hw
-	for grub-devel@gnu.org; Fri, 11 Nov 2005 14:18:32 -0500
+	id 1EaeUO-0000CV-UI
+	for grub-devel@gnu.org; Fri, 11 Nov 2005 14:23:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EaePq-0007ZY-HO
-	for grub-devel@gnu.org; Fri, 11 Nov 2005 14:18:30 -0500
+	id 1EaeUN-0000BW-3D
+	for grub-devel@gnu.org; Fri, 11 Nov 2005 14:23:08 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EaePq-0007ZV-Di
-	for grub-devel@gnu.org; Fri, 11 Nov 2005 14:18:26 -0500
-Received: from [66.170.4.179] (helo=tomoex.tomotherapy.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EaePp-0004Jd-Jz
-	for grub-devel@gnu.org; Fri, 11 Nov 2005 14:18:26 -0500
-Received: from TOMOMAIL.tomotherapy.com ([10.0.0.80]) by
-	tomoex.tomotherapy.com with Microsoft SMTPSVC(5.0.2195.5329); 
-	Fri, 11 Nov 2005 13:17:38 -0600
-X-MimeOLE: Produced By Microsoft Exchange V6.5.7226.0
-Content-class: urn:content-classes:message
-MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----_=_NextPart_001_01C5E6F4.93EBBD4D"
-Date: Fri, 11 Nov 2005 13:17:37 -0600
-Message-ID: <6D8F34AF9232B54E88129DF4E7C6F98D16DC5E@TOMOMAIL.tomotherapy.com>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: DiskOnChip Support in grub2
-Thread-Index: AcXm9J5+RQgE6Ei3Q+KFKOW/vw0MkA==
-From: "Timothy St. Clair" <tstclair@tomotherapy.com>
-To: <grub-devel@gnu.org>
-X-OriginalArrivalTime: 11 Nov 2005 19:17:38.0080 (UTC)
-	FILETIME=[9415EA00:01C5E6F4]
-Subject: DiskOnChip Support in grub2
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EaeUM-0000BS-UG
+	for grub-devel@gnu.org; Fri, 11 Nov 2005 14:23:07 -0500
+Received: from [70.85.101.37] (helo=lax.l-calh-stingco.net)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EaeUM-0004dJ-VY
+	for grub-devel@gnu.org; Fri, 11 Nov 2005 14:23:07 -0500
+Received: from h54.c17.b96.tor.eicat.ca ([66.96.17.54] helo=[192.168.0.105])
+	by lax.l-calh-stingco.net with esmtpsa (TLSv1:RC4-SHA:128)
+	(Exim 4.52) id 1EaeUK-0006DW-7C; Fri, 11 Nov 2005 13:23:04 -0600
+In-Reply-To: <877jbf57vc.fsf@student.han.nl>
+References: <E3085441-4E5C-46EC-A21C-6030862550E8@brucemaudesign.com>
+	<877jbf57vc.fsf@student.han.nl>
+Mime-Version: 1.0 (Apple Message framework v746.2)
+Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
+Message-Id: <72215433-4FD4-4094-9BA2-5AFD7B322A6B@brucemaudesign.com>
+Content-Transfer-Encoding: 7bit
+From: Mark Guertin <guertin@brucemaudesign.com>
+Date: Fri, 11 Nov 2005 14:23:01 -0500
+To: Marco Gerards <metgerards@student.han.nl>
+X-Mailer: Apple Mail (2.746.2)
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - lax.l-calh-stingco.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [0 0] / [47 12]
+X-AntiAbuse: Sender Address Domain - brucemaudesign.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: grub2 ppc test compile problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,57 +51,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Nov 2005 19:18:32 -0000
+X-List-Received-Date: Fri, 11 Nov 2005 19:23:09 -0000
 
-This is a multi-part message in MIME format.
+here's the version information.  it doesn't make any sense to me  
+either now that I have dug in it a little bit.  I've compiled quite a  
+bit of other stuff without problem on this setup so not sure wtf is  
+going on here.
 
-------_=_NextPart_001_01C5E6F4.93EBBD4D
-Content-Type: text/plain;
-	charset="US-ASCII"
-Content-Transfer-Encoding: quoted-printable
+gcc version 3.3.3 (Yellow Dog Linux 3.3.3-16.ydl.10)
 
-Is there support (patches or otherwise) for DiskOnChip in the grub2
-development branch?
-=20
-Also, does anyone know if any version of grub support(s) INFTL
-(DOCS>=3D192MB).
-=20
-Cheers,
-Tim
-=20
-=20
+Mark
 
-------_=_NextPart_001_01C5E6F4.93EBBD4D
-Content-Type: text/html;
-	charset="US-ASCII"
-Content-Transfer-Encoding: quoted-printable
+On 11-Nov-05, at 1:58 PM, Marco Gerards wrote:
 
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<HTML><HEAD><TITLE>Message</TITLE>
-<META http-equiv=3DContent-Type content=3D"text/html; =
-charset=3Dus-ascii">
-<META content=3D"MSHTML 6.00.2900.2769" name=3DGENERATOR></HEAD>
-<BODY>
-<DIV><FONT face=3DArial size=3D2><SPAN class=3D006151519-11112005>Is =
-there support=20
-(patches or otherwise) for DiskOnChip in the grub2 development=20
-branch?</SPAN></FONT></DIV>
-<DIV><FONT face=3DArial size=3D2><SPAN=20
-class=3D006151519-11112005></SPAN></FONT>&nbsp;</DIV>
-<DIV><FONT face=3DArial size=3D2><SPAN class=3D006151519-11112005>Also, =
-does anyone=20
-know if any version of grub support(s) INFTL=20
-(DOCS&gt;=3D192MB).</SPAN></FONT></DIV>
-<DIV><FONT face=3DArial size=3D2><SPAN=20
-class=3D006151519-11112005></SPAN></FONT>&nbsp;</DIV>
-<DIV><FONT face=3DArial size=3D2><SPAN=20
-class=3D006151519-11112005>Cheers,</SPAN></FONT></DIV>
-<DIV><FONT face=3DArial size=3D2><SPAN=20
-class=3D006151519-11112005>Tim</SPAN></FONT></DIV>
-<DIV>&nbsp;</DIV>
-<DIV align=3Dleft><FONT face=3DArial =
-size=3D2></FONT>&nbsp;</DIV></BODY></HTML>
+> Mark Guertin <guertin@brucemaudesign.com> writes:
+>
+>> Not sure if this is a grub or distro problem (is pre-release of YDL
+>> 4.1).  I haven't had time to look at this closely yet, but told
+>> Hollis I would post the info so here goes:
+>
+> I was not able to reproduce this problem.  Which gcc version do you  
+> use?
+>
+>> <snip>
+>> gcc -Inormal -I../normal -I. -Iinclude -I../include -Wall -W -
+>> DGRUB_DATADIR=\"/usr/local/share/grub/powerpc-ieee1275\" -g -O2 -
+>> DGRUB_UTIL=1  -c -o grub_emu-normal_lexer.o ../normal/lexer.c
+>> ../normal/lexer.c: In function `grub_script_yylex':
+>> ../normal/lexer.c:89: error: called object is not a function
+>
+> This makes no sense.  On that line no function is called.  It's just a
+> check if a variable is 0 or not.  Same for the if statement below.
+>
+> --
+> Marco
 
-------_=_NextPart_001_01C5E6F4.93EBBD4D--
 
 
