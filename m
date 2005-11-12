@@ -1,45 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EafBL-0006QA-RA
-	for mharc-grub-devel@gnu.org; Fri, 11 Nov 2005 15:07:32 -0500
+	id 1EazeU-0001LR-LH
+	for mharc-grub-devel@gnu.org; Sat, 12 Nov 2005 12:58:58 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EafBK-0006Q2-8w
-	for grub-devel@gnu.org; Fri, 11 Nov 2005 15:07:30 -0500
+	id 1EazeS-0001LL-UB
+	for grub-devel@gnu.org; Sat, 12 Nov 2005 12:58:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EafBJ-0006Pm-Pb
-	for grub-devel@gnu.org; Fri, 11 Nov 2005 15:07:30 -0500
+	id 1EazeR-0001L9-Es
+	for grub-devel@gnu.org; Sat, 12 Nov 2005 12:58:56 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EafBJ-0006Pj-Kw
-	for grub-devel@gnu.org; Fri, 11 Nov 2005 15:07:29 -0500
-Received: from [70.85.101.37] (helo=lax.l-calh-stingco.net)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EafBJ-0007bK-JQ
-	for grub-devel@gnu.org; Fri, 11 Nov 2005 15:07:29 -0500
-Received: from h54.c17.b96.tor.eicat.ca ([66.96.17.54] helo=[192.168.0.105])
-	by lax.l-calh-stingco.net with esmtpsa (TLSv1:RC4-SHA:128)
-	(Exim 4.52) id 1EafB7-0006qa-IP; Fri, 11 Nov 2005 14:07:17 -0600
-In-Reply-To: <873bm354y0.fsf@student.han.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EazeR-0001L6-Be
+	for grub-devel@gnu.org; Sat, 12 Nov 2005 12:58:55 -0500
+Received: from [209.86.89.62] (helo=smtpauth02.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EazeR-0001Aa-L6
+	for grub-devel@gnu.org; Sat, 12 Nov 2005 12:58:55 -0500
+Received: from [63.246.184.80] (helo=[192.168.0.101])
+	by smtpauth02.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1EazeP-0002Oz-VJ
+	for grub-devel@gnu.org; Sat, 12 Nov 2005 12:58:54 -0500
+Mime-Version: 1.0 (Apple Message framework v623)
+In-Reply-To: <E3085441-4E5C-46EC-A21C-6030862550E8@brucemaudesign.com>
 References: <E3085441-4E5C-46EC-A21C-6030862550E8@brucemaudesign.com>
-	<877jbf57vc.fsf@student.han.nl>
-	<72215433-4FD4-4094-9BA2-5AFD7B322A6B@brucemaudesign.com>
-	<873bm354y0.fsf@student.han.nl>
-Mime-Version: 1.0 (Apple Message framework v746.2)
-Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
-Message-Id: <85CCA0E5-219B-4482-9BEB-7FE835E7A329@brucemaudesign.com>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <23556f4766d07b6bdfeec77f91ebbb06@penguinppc.org>
 Content-Transfer-Encoding: 7bit
-From: Mark Guertin <guertin@brucemaudesign.com>
-Date: Fri, 11 Nov 2005 15:07:14 -0500
-To: Marco Gerards <metgerards@student.han.nl>
-X-Mailer: Apple Mail (2.746.2)
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - lax.l-calh-stingco.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [0 0] / [47 12]
-X-AntiAbuse: Sender Address Domain - brucemaudesign.com
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Sat, 12 Nov 2005 11:58:54 -0600
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.623)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec7919474fc1ee54ca610d939c975d512989350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.80
 Subject: Re: grub2 ppc test compile problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,32 +42,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Nov 2005 20:07:30 -0000
+X-List-Received-Date: Sat, 12 Nov 2005 17:58:57 -0000
 
-bison (GNU Bison) 1.875c
+On Nov 10, 2005, at 2:03 PM, Mark Guertin wrote:
 
-I've also asked other users beta testing YDL to try this out and see  
-if things track back to the toolchain causing problems :(
-
-Thanks
-
-Mark
-
-On 11-Nov-05, at 3:01 PM, Marco Gerards wrote:
-
-> Mark Guertin <guertin@brucemaudesign.com> writes:
+> Not sure if this is a grub or distro problem (is pre-release of YDL 
+> 4.1).  I haven't had time to look at this closely yet, but told Hollis 
+> I would post the info so here goes:
 >
->> here's the version information.  it doesn't make any sense to me
->> either now that I have dug in it a little bit.  I've compiled quite a
->> bit of other stuff without problem on this setup so not sure wtf is
->> going on here.
->>
->> gcc version 3.3.3 (Yellow Dog Linux 3.3.3-16.ydl.10)
+> This is where it seems to choke out:
 >
-> Do you have bison installed and which version do you have?
+> if (grub_script_lexer_done)
+>     return 0;
 >
-> --
-> Marco
+> If anything else is useful please let me know (CC me as I'm not subbed 
+> to this list yet).
+>
+> Mark
+>
+> <snip>
+> gcc -Inormal -I../normal -I. -Iinclude -I../include -Wall -W 
+> -DGRUB_DATADIR=\"/usr/local/share/grub/powerpc-ieee1275\" -g -O2 
+> -DGRUB_UTIL=1  -c -o grub_emu-normal_lexer.o ../normal/lexer.c
+> ../normal/lexer.c: In function `grub_script_yylex':
+> ../normal/lexer.c:89: error: called object is not a function
+> ../normal/lexer.c:90: error: syntax error before "return"
+> ../normal/lexer.c:92: error: called object is not a function
+> ../normal/lexer.c:93: error: syntax error before '{' token
+> ../normal/lexer.c:84: warning: unused variable `newstate'
+> ../normal/lexer.c:85: warning: unused variable `use'
+> ../normal/lexer.c:86: warning: unused variable `buffer'
+> ../normal/lexer.c:87: warning: unused variable `bp'
+
+Since this problem is so odd, it might be interesting to compile by 
+hand with the gcc line above and add the -save-temps flag, then have a 
+look at the .i file to see if there's any unusual preprocessing going 
+on.
+
+-Hollis
 
 
 
