@@ -1,46 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EbPTP-0006mN-0j
-	for mharc-grub-devel@gnu.org; Sun, 13 Nov 2005 16:33:15 -0500
+	id 1EbPYR-0007uz-Ml
+	for mharc-grub-devel@gnu.org; Sun, 13 Nov 2005 16:38:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EbPTM-0006lU-Rn
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 16:33:13 -0500
+	id 1EbPYQ-0007ul-On
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 16:38:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EbPTJ-0006kZ-Ac
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 16:33:12 -0500
+	id 1EbPYN-0007uJ-F7
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 16:38:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EbPTI-0006kS-L6
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 16:33:08 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EbPTI-00088I-0d
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 16:33:08 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 51FDB845D
-	for <grub-devel@gnu.org>; Sun, 13 Nov 2005 22:32:37 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 06794-07 for <grub-devel@gnu.org>;
-	Sun, 13 Nov 2005 22:32:36 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 7B35683C9
-	for <grub-devel@gnu.org>; Sun, 13 Nov 2005 22:32:36 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 4D03DC047
-	for <grub-devel@gnu.org>; Sun, 13 Nov 2005 22:32:36 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EbPYN-0007uF-B5
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 16:38:23 -0500
+Received: from [213.165.64.20] (helo=mail.gmx.net)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1EbPYM-0008OV-Fb
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 16:38:23 -0500
+Received: (qmail 11617 invoked by uid 0); 13 Nov 2005 21:38:18 -0000
+Received: from 62.206.117.201 by www36.gmx.net with HTTP;
+	Sun, 13 Nov 2005 22:38:19 +0100 (MET)
+Date: Sun, 13 Nov 2005 22:38:19 +0100 (MET)
+From: "Alita Friedrichsen" <x-alita@gmx.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200511131915.12348.T.E.Baldwin99@members.leeds.ac.uk>
-	<877jbcgsyu.fsf@student.han.nl>
-	<200511132124.07486.T.E.Baldwin99@members.leeds.ac.uk>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Sun, 13 Nov 2005 22:32:37 +0100
-In-Reply-To: <200511132124.07486.T.E.Baldwin99@members.leeds.ac.uk> (Timothy
-	Baldwin's message of "Sun, 13 Nov 2005 21:24:07 +0000")
-Message-ID: <87veywfd3e.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: symbol.h fix for ARM
+References: <87ek5kgt26.fsf@student.han.nl>
+X-Priority: 3 (Normal)
+X-Authenticated: #24363424
+Message-ID: <2565.1131917899@www36.gmx.net>
+X-Mailer: WWW-Mail 1.6 (Global Message Exchange)
+X-Flags: 0001
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Subject: Re: Multiboot-compliant x84-64 Kernel?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,34 +41,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Nov 2005 21:33:13 -0000
+X-List-Received-Date: Sun, 13 Nov 2005 21:38:26 -0000
 
-Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
+Hi Marco!
 
-> On Sunday 13 Nov 2005 21:04, Marco Gerards wrote:
->> Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
->> > In ARM GAS syntax "@" marks the start of comment, which breaks symbol.h.
->> > I choose double quotes as a replacement as they can't be used to start
->> > comments.
->> >
->> > 2005-11-13  Timothy Baldwin  <T.E.Baldwin99@members.leeds.ac.uk>
->> >
->> >         Fix symbol.h for ARM.
->> >
->> >         * include/grub/symbol.h: (FUNCTION): Use double quotes
->> > 	instead of "@" which marks the start of a comment on ARM.
->> > 	(VARIABLE): Likewise.
->>
->> Have you tested if other archs keep working with this patch applied?
->
-> Tested both i386 and PowerPC. I don't see why it should break elsewhere as 
-> giving double quotes a conflicting meaning would break .string etc. The GAS 
-> manual does not mention any system dependences.
+> There are plans for a new multiboot.
 
-Cool.  I'll apply this patch right away.
+Oh, that sounds good. Protect the Multiboot information structure from
+overwriting ist a realy hard job.
 
---
-Marco
+> This is all for GRUB 2.  For GRUB Legacy this just won't happen, I
+> think.
 
+But how log does it take before I can use it? GRUB Legacy comes with every
+new Linux distribution. Thats is realy cool, so that the current Multiboot
+Specification is a Standard that works. I don't want to break with that
+Standard. Are there any Multiboot-compliant x86-64 Kernels out there? If
+yes, how do do they that?
+
+cu
+Alita
+
+-- 
+Lust, ein paar Euro nebenbei zu verdienen? Ohne Kosten, ohne Risiko!
+Satte Provisionen für GMX Partner: http://www.gmx.net/de/go/partner
 
 
