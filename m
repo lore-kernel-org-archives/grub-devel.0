@@ -1,33 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EbPv7-0000lq-2d
-	for mharc-grub-devel@gnu.org; Sun, 13 Nov 2005 17:01:53 -0500
+	id 1EbQ7o-0003zp-LQ
+	for mharc-grub-devel@gnu.org; Sun, 13 Nov 2005 17:15:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EbPv3-0000jR-Vw
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 17:01:50 -0500
+	id 1EbQ7n-0003zV-1P
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 17:14:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EbPv1-0000hA-7c
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 17:01:49 -0500
+	id 1EbQ7U-0003tf-Ig
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 17:14:58 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EbPuz-0000g9-TG
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 17:01:45 -0500
-Received: from [213.165.64.20] (helo=mail.gmx.net)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1EbPux-0001Bi-Us
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 17:01:45 -0500
-Received: (qmail 10413 invoked by uid 0); 13 Nov 2005 22:01:40 -0000
-Received: from 62.206.117.201 by www36.gmx.net with HTTP;
-	Sun, 13 Nov 2005 23:01:41 +0100 (MET)
-Date: Sun, 13 Nov 2005 23:01:41 +0100 (MET)
-From: "Alita Friedrichsen" <x-alita@gmx.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EbQ7U-0003tb-D6
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 17:14:40 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EbQ7S-0001op-Bl
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 17:14:39 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 450608919
+	for <grub-devel@gnu.org>; Sun, 13 Nov 2005 23:14:22 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 08797-08 for <grub-devel@gnu.org>;
+	Sun, 13 Nov 2005 23:14:21 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 4CA9288E0
+	for <grub-devel@gnu.org>; Sun, 13 Nov 2005 23:14:21 +0100 (CET)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 13D33C045
+	for <grub-devel@gnu.org>; Sun, 13 Nov 2005 23:14:21 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <87r79kfcn7.fsf@student.han.nl> <21677.1131919301@www36.gmx.net>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 13 Nov 2005 23:14:22 +0100
+In-Reply-To: <21677.1131919301@www36.gmx.net> (Alita Friedrichsen's message of
+	"Sun, 13 Nov 2005 23:01:41 +0100 (MET)")
+Message-ID: <87wtjcdwld.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-References: <87r79kfcn7.fsf@student.han.nl>
-X-Priority: 3 (Normal)
-X-Authenticated: #24363424
-Message-ID: <21677.1131919301@www36.gmx.net>
-X-Mailer: WWW-Mail 1.6 (Global Message Exchange)
-X-Flags: 0001
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
 Subject: Re: Multiboot-compliant x84-64 Kernel?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -41,27 +51,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Nov 2005 22:01:51 -0000
+X-List-Received-Date: Sun, 13 Nov 2005 22:14:59 -0000
 
-Hi Marco!
+"Alita Friedrichsen" <x-alita@gmx.net> writes:
 
-> You could have a look at the archives of the list.  IIRC there was a
-> patch for 64 bits ELFs that was applied to GRUB 2.  That is for the
-> current multiboot.  Perhaps that's enough for you.
+> Hi Marco!
+>
+>> You could have a look at the archives of the list.  IIRC there was a
+>> patch for 64 bits ELFs that was applied to GRUB 2.  That is for the
+>> current multiboot.  Perhaps that's enough for you.
+>
+> Yes, thanks. But this Patch first is not Multiboot-compliant und secondly
+> does not work with GRUB Legacy. I'm searching for way to boot my Kernel with
+> a normal GRUB. If there ware a Multiboot Specification that specify that and
+> the GRUB, that implement that, would released in the next month, this would
+> something defferent, but today there is nothing fixed. So I'm looking for a
+> preferably good way to boot my Kernel with the current Multiboot
+> Specification.
 
-Yes, thanks. But this Patch first is not Multiboot-compliant und secondly
-does not work with GRUB Legacy. I'm searching for way to boot my Kernel with
-a normal GRUB. If there ware a Multiboot Specification that specify that and
-the GRUB, that implement that, would released in the next month, this would
-something defferent, but today there is nothing fixed. So I'm looking for a
-preferably good way to boot my Kernel with the current Multiboot
-Specification.
+It was applied by Okuji IIRC, so I assume the patch is multiboot
+complaint...  But I didn't read the patch entirely.
 
-cu
-Alita
+If you have questions about GRUB Legacy you should ask on
+bug-grub@gnu.org.  This list is about GRUB 2.
 
--- 
-Highspeed-Freiheit. Bei GMX supergünstig, z.B. GMX DSL_Cityflat,
-DSL-Flatrate für nur 4,99 Euro/Monat*  http://www.gmx.net/de/go/dsl
+--
+Marco
+
 
 
