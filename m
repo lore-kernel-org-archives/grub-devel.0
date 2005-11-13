@@ -1,41 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EbNJy-0004Lr-HG
-	for mharc-grub-devel@gnu.org; Sun, 13 Nov 2005 14:15:22 -0500
+	id 1EbNp0-0005M3-41
+	for mharc-grub-devel@gnu.org; Sun, 13 Nov 2005 14:47:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EbNJw-0004He-5S
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 14:15:20 -0500
+	id 1EbNoy-0005Kr-4Q
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 14:47:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EbNJv-0004Gj-EQ
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 14:15:19 -0500
+	id 1EbNow-0005JL-6U
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 14:47:23 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EbNJv-0004GZ-6L
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 14:15:19 -0500
-Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EbNJu-0008Il-Fp
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 14:15:18 -0500
-Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
-	[195.137.1.136])
-	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
-	jADJFEci022271
-	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Sun, 13 Nov 2005 19:15:16 GMT
-Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.54)
-	id 1EbNJp-0006Gl-NC
-	for grub-devel@gnu.org; Sun, 13 Nov 2005 19:15:13 +0000
-Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
-	Sun, 13 Nov 2005 19:15:13 +0000 (GMT)
-To: grub-devel@gnu.org
-Date: Sun, 13 Nov 2005 19:15:11 +0000
-User-Agent: KMail/1.8.2
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EbNow-0005J6-1n
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 14:47:22 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EbNov-0001aU-Uj
+	for grub-devel@gnu.org; Sun, 13 Nov 2005 14:47:22 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 803ED865D
+	for <grub-devel@gnu.org>; Sun, 13 Nov 2005 20:47:18 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 32655-08 for <grub-devel@gnu.org>;
+	Sun, 13 Nov 2005 20:47:15 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id B2E2485AC
+	for <grub-devel@gnu.org>; Sun, 13 Nov 2005 20:47:15 +0100 (CET)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 76B43C04A
+	for <grub-devel@gnu.org>; Sun, 13 Nov 2005 20:47:15 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200510201547.51345.T.E.Baldwin99@members.leeds.ac.uk>
+	<200511081920.13335.T.E.Baldwin99@members.leeds.ac.uk>
+	<877jbclelh.fsf@student.han.nl>
+	<200511131851.27230.T.E.Baldwin99@members.leeds.ac.uk>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Sun, 13 Nov 2005 20:47:16 +0100
+In-Reply-To: <200511131851.27230.T.E.Baldwin99@members.leeds.ac.uk> (Timothy
+	Baldwin's message of "Sun, 13 Nov 2005 18:51:16 +0000")
+Message-ID: <87psp4gwjf.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart19192525.1QhzG29zSW";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <200511131915.12348.T.E.Baldwin99@members.leeds.ac.uk>
-From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
-X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
-Subject: symbol.h fix for ARM
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: Linux/ADFS partition table support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,63 +54,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Nov 2005 19:15:20 -0000
+X-List-Received-Date: Sun, 13 Nov 2005 19:47:24 -0000
 
---nextPart19192525.1QhzG29zSW
-Content-Type: text/plain;
-  charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
 
-In ARM GAS syntax "@" marks the start of comment, which breaks symbol.h. I =
-choose
-double quotes as a replacement as they can't be used to start comments.
+> On Sunday 13 Nov 2005 16:03, Marco Gerards wrote:
+>> Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
+>
+>> 	* include/grub/acorn_filecore.h: Likewise.
+>>
+>> I would prefer to move this to partmap/acorn.c.  Or do you have to use
+>> this struct elsewhere?
+>
+> Yes it's also used in disk/arm/RISC_OS/filecore.c, as a parameter to some
+> system calls for reading disks. 
 
-2005-11-13  Timothy Baldwin  <T.E.Baldwin99@members.leeds.ac.uk>
+Ok.
 
-        Fix symbol.h for ARM.
+> That will be a few patches down the line, but see
+> http://www.majoroak.f2s.com/tim/grub/RISC_OS/patches/grub2-patch3c.diff.gz
+> for a preview.
 
-        * include/grub/symbol.h: (FUNCTION): Use double quotes
-	instead of "@" which marks the start of a comment on ARM.
-	(VARIABLE): Likewise.
+Ok.
 
+I have just committed your patch.  Thanks for your contribution.
 
+There were a few things I changed.  I think it was only some C++
+comment that I changed to a C comment.  And some lines were a bit too
+long.  So nothing big, but it might cause conflicts with other patches
+you have...  I am looking forwards to your next patch.
 
-diff -purN -x '*.mk' -x '*~' -x autom4te.cache -x configure -x '.#*' -x '*.=
-orig' -x '*.rej' -x CVS grub2-split1/include/grub/symbol.h grub2-split2/inc=
-lude/grub/symbol.h
-=2D-- grub2-split1/include/grub/symbol.h	2004-04-04 14:46:00.000000000 +0100
-+++ grub2-split2/include/grub/symbol.h	2005-10-22 20:25:44.000000000 +0100
-@@ -29,8 +29,8 @@
- # define EXT_C(sym)	sym
- #endif
-=20
-=2D#define FUNCTION(x)	.globl EXT_C(x) ; .type EXT_C(x), @function ; EXT_C(=
-x):
-=2D#define VARIABLE(x)	.globl EXT_C(x) ; .type EXT_C(x), @object ; EXT_C(x):
-+#define FUNCTION(x)	.globl EXT_C(x) ; .type EXT_C(x), "function" ; EXT_C(x=
-):
-+#define VARIABLE(x)	.globl EXT_C(x) ; .type EXT_C(x), "object" ; EXT_C(x):
-=20
- /* Mark an exported symbol.  */
- #define EXPORT_FUNC(x)	x
+Thanks,
+Marco
 
-
-=2D-=20
-Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
-No to software patents!    Victory to the iraqi resistance!
-
---nextPart19192525.1QhzG29zSW
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2 (GNU/Linux)
-
-iD8DBQBDd5DAjXSPyZ9/z+QRAnJhAJ44uxs5mLzwYoXm4+PAID942pCzCwCg0dXm
-zPlNVMUUvTpWbTcpgcQHGcs=
-=KmCk
------END PGP SIGNATURE-----
-
---nextPart19192525.1QhzG29zSW--
 
 
