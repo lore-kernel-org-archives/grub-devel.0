@@ -1,35 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ec81T-00051C-13
-	for mharc-grub-devel@gnu.org; Tue, 15 Nov 2005 16:07:23 -0500
+	id 1Ec8qA-0006sC-SH
+	for mharc-grub-devel@gnu.org; Tue, 15 Nov 2005 16:59:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ec81R-00050y-Is
-	for grub-devel@gnu.org; Tue, 15 Nov 2005 16:07:21 -0500
+	id 1Ec8qA-0006s7-6S
+	for grub-devel@gnu.org; Tue, 15 Nov 2005 16:59:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ec81Q-00050m-Vu
-	for grub-devel@gnu.org; Tue, 15 Nov 2005 16:07:21 -0500
+	id 1Ec8q8-0006rT-Gy
+	for grub-devel@gnu.org; Tue, 15 Nov 2005 16:59:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ec81Q-00050j-TQ
-	for grub-devel@gnu.org; Tue, 15 Nov 2005 16:07:20 -0500
-Received: from [66.249.82.193] (helo=xproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ec81Q-0001MO-QX
-	for grub-devel@gnu.org; Tue, 15 Nov 2005 16:07:20 -0500
-Received: by xproxy.gmail.com with SMTP id t14so1109314wxc
-	for <grub-devel@gnu.org>; Tue, 15 Nov 2005 13:07:20 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:reply-to:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=qz9NyJxhDW80Tixav1MPLAbZPnO4NHtAb6ImP7C7eb6GvWFTN0T1Q4aPo+gODuuaT8eOK/rgAnLiP+SdzCh31V95TpStXNsHwPhJxIZ82l5e8/9y94IyhfDZ3E2XdHwvbzNfYk/lJIEnWik0iWCTZSzd6poxZvjKeM6S/alTg04=
-Received: by 10.65.83.4 with SMTP id k4mr4988526qbl;
-	Tue, 15 Nov 2005 13:07:19 -0800 (PST)
-Received: by 10.65.154.16 with HTTP; Tue, 15 Nov 2005 13:07:19 -0800 (PST)
-Message-ID: <a6265da20511151307g7aac4e2fs4d9e81b9976c0907@mail.gmail.com>
-Date: Tue, 15 Nov 2005 16:07:19 -0500
-From: Dennis Clarke <blastwave@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ec8q8-0006rJ-D9
+	for grub-devel@gnu.org; Tue, 15 Nov 2005 16:59:44 -0500
+Received: from [32.97.110.154] (helo=e36.co.us.ibm.com)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1Ec8q8-0005HD-BB
+	for grub-devel@gnu.org; Tue, 15 Nov 2005 16:59:44 -0500
+Received: from d03relay04.boulder.ibm.com (d03relay04.boulder.ibm.com
+	[9.17.195.106])
+	by e36.co.us.ibm.com (8.12.11/8.12.11) with ESMTP id jAFLxfS6018798
+	for <grub-devel@gnu.org>; Tue, 15 Nov 2005 16:59:41 -0500
+Received: from d03av01.boulder.ibm.com (d03av01.boulder.ibm.com [9.17.195.167])
+	by d03relay04.boulder.ibm.com (8.12.10/NCO/VERS6.8) with ESMTP id
+	jAFM0u0i031734
+	for <grub-devel@gnu.org>; Tue, 15 Nov 2005 15:00:57 -0700
+Received: from d03av01.boulder.ibm.com (loopback [127.0.0.1])
+	by d03av01.boulder.ibm.com (8.12.11/8.13.3) with ESMTP id
+	jAFLxe9i017838
+	for <grub-devel@gnu.org>; Tue, 15 Nov 2005 14:59:40 -0700
+Received: from dyn95341153.austin.ibm.com (dyn95341153.austin.ibm.com
+	[9.53.41.153])
+	by d03av01.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
+	jAFLxdld017642
+	for <grub-devel@gnu.org>; Tue, 15 Nov 2005 14:59:40 -0700
+From: Hollis Blanchard <hollis@penguinppc.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Tue, 15 Nov 2005 15:58:56 -0600
+User-Agent: KMail/1.8.2
+References: <a6265da20511151307g7aac4e2fs4d9e81b9976c0907@mail.gmail.com>
+In-Reply-To: <a6265da20511151307g7aac4e2fs4d9e81b9976c0907@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-Subject: A ready to run GRUB2 boot loader for the Genesi ODW ?
+Message-Id: <200511151558.56537.hollis@penguinppc.org>
+Subject: Re: A ready to run GRUB2 boot loader for the Genesi ODW ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,19 +56,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Nov 2005 21:07:21 -0000
+X-List-Received-Date: Tue, 15 Nov 2005 21:59:46 -0000
 
-QUxMIDoKCiAgICBodHRwOi8vd3d3LmJsYXN0d2FyZS5vcmcvZ3J1YjIvCgogICAgSSBwdXQgdGhp
-cyBwYWdlIHRvZ2V0aGVyIHN1Y2ggdGhhdCBwZW9wbGUgd29ya2luZyBvbiB0aGUgUG93ZXJQQwpw
-b3J0IGNhbiBmb2N1cyBvbiBtb3JlIGludGVyZXN0aW5nIHRoaW5ncyBsaWtlIHRoZSBoYXJkd2Fy
-ZSBhZGRyZXNzCnRyYW5zbGF0aW9uIGFuZCB0aGUgbWVtb3J5IG1hbmFnZW1lbnQgbGF5ZXIuICBU
-aGlzIGJvb3QgbG9hZGVyIHNlZW1zCnRvIHdvcmsgYnV0IEkgbWF5IGJlIGEgZmV3IHJldidzIGJl
-aGluZCBhbHJlYWR5LiAgSWYgYW55b25lIGhhcyBhbgpHZW5lc2kgT0RXIHVuaXQgKCBodHRwczov
-L3d3dy5wZWdhc29zcHBjLmNvbS9ibGFzdHdhcmVvZHcucGhwICkgdGhlbgpwbGVhc2UgZmVlbCBm
-cmVlIHRvIHRlc3QgdGhpcyBhbmQgbGV0IG1lIGtub3cgeW91ciB0aG91Z2h0cy4KCiAgICBJIGJ1
-aWx0IHRoaXMgb24gRmVkb3JhIENvcmUgNCBhbmQgY3JlYXRlZCBteSBvd24gdG9vbCBjaGFpbiBi
-ZWZvcmUKaGFuZC4gIEkgd2FzIGdvaW5nIHRvIGdvIHRocm91Z2ggYSBjb21wbGV0ZSBMaW51eCBm
-cm9tIFNjcmF0Y2ggcHJvY2VzcwpidXQgZ290IGJvZ2dlZCBkb3duIGluIG90aGVyIHdvcmsuCgpE
-ZW5uaXMgQ2xhcmtlCg==
+On Tuesday 15 November 2005 15:07, Dennis Clarke wrote:
+> =C2=A0 =C2=A0 http://www.blastware.org/grub2/
+
+Looks helpful. :) Is there a particular reason you chose not to use the GRU=
+B=20
+wiki? It doesn't look like this information is OpenSolaris-specific...
+
+That reminds me, how are you booting OpenSolaris using GRUB2 on PPC? With t=
+he=20
+"linux" loader?
+
+> =C2=A0 =C2=A0 I put this page together such that people working on the Po=
+werPC
+> port can focus on more interesting things like the hardware address
+> translation and the memory management layer.
+
+I'm actually not sure what you mean by "hardware address translation and th=
+e=20
+memory management layer"... could you elaborate?
+
+=46rom the page:
+> PLEASE TAKE NOTE : You may choose to suspend GRUB2 in order to drop to the
+> firmware however you will need to warm boot your system as you can not yet
+> get back to the GRUB2 prompt.  This may be a flaw in the Pegasos2 firmware
+> or the GRUB2 code.
+
+This is a bug in Pegasos firmware. Genesi was notified a while back but I=20
+haven't heard anything about a fix. In the meantime, you might be able to r=
+un=20
+"resume" instead of "go" to get back.
+
+If that does work, you could implement a patch that detects you're running =
+on=20
+CodeGen firmware (the original author) and sets a quirk/feature bit, then=20
+output a different message in the suspend command. I believe we already=20
+detect CodeGen firmware to work around a bug I found on the briQ, so you=20
+would have an example to work from...
+
+=2DHollis
 
 
