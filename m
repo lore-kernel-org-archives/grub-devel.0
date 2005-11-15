@@ -1,50 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ec9dh-0005ma-RJ
-	for mharc-grub-devel@gnu.org; Tue, 15 Nov 2005 17:50:59 -0500
+	id 1Ec9mG-0000du-Fa
+	for mharc-grub-devel@gnu.org; Tue, 15 Nov 2005 17:59:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ec9df-0005lw-Jx
-	for grub-devel@gnu.org; Tue, 15 Nov 2005 17:50:55 -0500
+	id 1Ec9mF-0000df-Fw
+	for grub-devel@gnu.org; Tue, 15 Nov 2005 17:59:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ec9dd-0005lM-3e
-	for grub-devel@gnu.org; Tue, 15 Nov 2005 17:50:55 -0500
+	id 1Ec9m3-0000aQ-Er
+	for grub-devel@gnu.org; Tue, 15 Nov 2005 17:59:47 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ec9dc-0005lI-Ui
-	for grub-devel@gnu.org; Tue, 15 Nov 2005 17:50:53 -0500
-Received: from [32.97.110.152] (helo=e34.co.us.ibm.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ec9m3-0000aI-AO
+	for grub-devel@gnu.org; Tue, 15 Nov 2005 17:59:35 -0500
+Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
 	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1Ec9db-0000Nw-QV
-	for grub-devel@gnu.org; Tue, 15 Nov 2005 17:50:52 -0500
-Received: from d03relay04.boulder.ibm.com (d03relay04.boulder.ibm.com
-	[9.17.195.106])
-	by e34.co.us.ibm.com (8.12.11/8.12.11) with ESMTP id jAFMoj3B018045
-	for <grub-devel@gnu.org>; Tue, 15 Nov 2005 17:50:45 -0500
-Received: from d03av01.boulder.ibm.com (d03av01.boulder.ibm.com [9.17.195.167])
-	by d03relay04.boulder.ibm.com (8.12.10/NCO/VERS6.8) with ESMTP id
-	jAFMq10i070580
-	for <grub-devel@gnu.org>; Tue, 15 Nov 2005 15:52:01 -0700
-Received: from d03av01.boulder.ibm.com (loopback [127.0.0.1])
-	by d03av01.boulder.ibm.com (8.12.11/8.13.3) with ESMTP id
-	jAFMojpI009459
-	for <grub-devel@gnu.org>; Tue, 15 Nov 2005 15:50:45 -0700
-Received: from dyn95341153.austin.ibm.com (dyn95341153.austin.ibm.com
-	[9.53.41.153])
-	by d03av01.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
-	jAFMoj5P009434
-	for <grub-devel@gnu.org>; Tue, 15 Nov 2005 15:50:45 -0700
-From: Hollis Blanchard <hollis@penguinppc.org>
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1Ec9m2-0000rn-13
+	for grub-devel@gnu.org; Tue, 15 Nov 2005 17:59:34 -0500
+Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
+	[195.137.1.136])
+	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
+	jAFMxOci005752
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Tue, 15 Nov 2005 22:59:26 GMT
+Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.54)
+	id 1Ec9lr-00057h-AH
+	for grub-devel@gnu.org; Tue, 15 Nov 2005 22:59:23 +0000
+Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
+	Tue, 15 Nov 2005 22:59:23 +0000 (GMT)
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 15 Nov 2005 16:50:06 -0600
+Date: Tue, 15 Nov 2005 22:59:13 +0000
 User-Agent: KMail/1.8.2
 References: <a6265da20511151307g7aac4e2fs4d9e81b9976c0907@mail.gmail.com>
-	<200511151558.56537.hollis@penguinppc.org>
-	<a6265da20511151434q542782e5ya8f116c203351659@mail.gmail.com>
-In-Reply-To: <a6265da20511151434q542782e5ya8f116c203351659@mail.gmail.com>
+In-Reply-To: <a6265da20511151307g7aac4e2fs4d9e81b9976c0907@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-Id: <200511151650.07032.hollis@penguinppc.org>
+Content-Type: multipart/signed; boundary="nextPart1297907.OKRVndVQp3";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200511152259.21477.T.E.Baldwin99@members.leeds.ac.uk>
+From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
+X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
+Cc: Dennis Clarke <blastwave@gmail.com>
 Subject: Re: A ready to run GRUB2 boot loader for the Genesi ODW ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -58,58 +51,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Nov 2005 22:50:56 -0000
+X-List-Received-Date: Tue, 15 Nov 2005 22:59:47 -0000
 
-On Tuesday 15 November 2005 16:34, Dennis Clarke wrote:
-> > Looks helpful. :) Is there a particular reason you chose not to use the
-> > GRUB wiki?=20
->=20
-> I didn't know it existed.
+--nextPart1297907.OKRVndVQp3
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-Oh, well, yes: http://grub.enbug.org . It's linked to from the main GRUB we=
-b=20
-pages in a few places.
-
-> > That reminds me, how are you booting OpenSolaris using GRUB2 on PPC? Wi=
-th
-> > the "linux" loader?
->=20
-> No .. booting OpenSolaris with GRUB2. =C2=A0But that stage is being worke=
-d on.
-
-I'm guessing you mean you're booting OpenSolaris with yaboot? If that's the=
-=20
-case, the GRUB "linux" loader has a good chance of working as well.
-
-> > > I put this page together such that people working on the PowerPC=20
-> > > port can focus on more interesting things like the hardware address
-> > > translation and the memory management layer.
-> >
-> > I'm actually not sure what you mean by "hardware address translation and
-> > the memory management layer"... could you elaborate?
+On Tuesday 15 Nov 2005 21:07, Dennis Clarke wrote:
+> ALL :
 >
-> Actually .. not really. =C2=A0:-(
+>     http://www.blastware.org/grub2/
+>
+>     I put this page together such that people working on the PowerPC
+> port can focus on more interesting things like the hardware address
+> translation and the memory management layer.
 
-Ohhh, I'm sorry. I thought you were talking about the *GRUB* PowerPC people=
+I assume you are refering to the PowerPC port of OpenSolaris. Since this is=
 =20
-(this being a GRUB list and all :). But I see now you were talking about=20
-Solaris PowerPC people. That makes much more sense. :)
+the GRUB2 list, "the PowerPC port" refers to the PowerPC port of GRUB.
 
-> > If that does work, you could implement a patch that detects you're runn=
-ing=20
-on
-> > CodeGen firmware (the original author) and sets a quirk/feature bit, th=
-en
-> > output a different message in the suspend command. I believe we already
-> > detect CodeGen firmware to work around a bug I found on the briQ, so you
-> > would have an example to work from...
->=20
-> Let me look into that also.
+=2D-=20
+Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
+No to software patents!    Victory to the iraqi resistance!
 
-Cool. FYI: you are also on the hook to fix the ASCII art menu border drawin=
-g=20
-on PPC. I have not forgotten you said you were working on that... :)
+--nextPart1297907.OKRVndVQp3
+Content-Type: application/pgp-signature
 
-=2DHollis
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2 (GNU/Linux)
+
+iD8DBQBDemhJjXSPyZ9/z+QRAqXmAJ9r3lB1QVMXhuPTQxZzt9AnIpc0tgCfXsWY
+CnO8E7w4RERqhlfFXQBF8xc=
+=IkZE
+-----END PGP SIGNATURE-----
+
+--nextPart1297907.OKRVndVQp3--
 
 
