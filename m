@@ -1,47 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EcpTL-0004ze-N8
-	for mharc-grub-devel@gnu.org; Thu, 17 Nov 2005 14:31:03 -0500
+	id 1EcqEh-0002Fq-14
+	for mharc-grub-devel@gnu.org; Thu, 17 Nov 2005 15:19:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EcpTK-0004zO-E4
-	for grub-devel@gnu.org; Thu, 17 Nov 2005 14:31:02 -0500
+	id 1EcqEe-0002F0-Ve
+	for grub-devel@gnu.org; Thu, 17 Nov 2005 15:19:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EcpTI-0004yr-NI
-	for grub-devel@gnu.org; Thu, 17 Nov 2005 14:31:02 -0500
+	id 1EcqEd-0002Dk-4a
+	for grub-devel@gnu.org; Thu, 17 Nov 2005 15:19:56 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EcpTI-0004ym-Hr
-	for grub-devel@gnu.org; Thu, 17 Nov 2005 14:31:00 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EcpTI-0000zq-Gd
-	for grub-devel@gnu.org; Thu, 17 Nov 2005 14:31:00 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id E444784A5
-	for <grub-devel@gnu.org>; Thu, 17 Nov 2005 20:30:58 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 21617-01 for <grub-devel@gnu.org>;
-	Thu, 17 Nov 2005 20:30:58 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id EBCB68317
-	for <grub-devel@gnu.org>; Thu, 17 Nov 2005 20:30:55 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id B111CC046
-	for <grub-devel@gnu.org>; Thu, 17 Nov 2005 20:30:55 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200511132106.37668.T.E.Baldwin99@members.leeds.ac.uk>
-	<200511152213.47689.T.E.Baldwin99@members.leeds.ac.uk>
-	<87y83pxf28.fsf@student.han.nl>
-	<200511171925.42940.T.E.Baldwin99@members.leeds.ac.uk>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Thu, 17 Nov 2005 20:30:57 +0100
-In-Reply-To: <200511171925.42940.T.E.Baldwin99@members.leeds.ac.uk> (Timothy
-	Baldwin's message of "Thu, 17 Nov 2005 19:25:34 +0000")
-Message-ID: <87psozxea6.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1EcqEb-0002Cv-3X; Thu, 17 Nov 2005 15:19:53 -0500
+Received: from [200.255.27.130] (helo=mail1.click21.com.br)
+	by monty-python.gnu.org with esmtp (Exim 4.34)
+	id 1EcqEb-00049c-1L; Thu, 17 Nov 2005 15:19:53 -0500
+Received: by mail1.click21.com.br (Postfix, from userid 501)
+	id 2CB002EC6BC; Thu, 17 Nov 2005 18:19:52 -0200 (EDT)
+Received: from localhost (webmail6-priv.click21.com.br [200.255.40.200])
+	by mail1.click21.com.br (Postfix) with ESMTP id E539C2EC057;
+	Thu, 17 Nov 2005 18:19:51 -0200 (EDT)
+Received: from previ29e.previ.com.br (previ29e.previ.com.br [200.222.51.246]) 
+	by webmail6.click21.com.br (IMP) with HTTP 
+	for <alexandre_b_g@click21.com.br@webmail6-priv.click21.com.br>;
+	Thu, 17 Nov 2005 18:19:55 -0200
+Message-ID: <1132258795.437ce5ebc840c@webmail6.click21.com.br>
+Date: Thu, 17 Nov 2005 18:19:55 -0200
+From: Alexandre Borges <alexandre_b_g@click21.com.br>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
-Subject: Re: Support for including *.mk files
+Content-Type: text/plain; charset=ISO-8859-1
+User-Agent: Internet Messaging Program (IMP) 3.2.4
+X-Originating-IP: 200.222.51.246
+Content-Transfer-Encoding: quoted-printable
+Subject: GRUB && DEFRAG (HELP) IT IS NOT SPAM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,29 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Nov 2005 19:31:02 -0000
+X-List-Received-Date: Thu, 17 Nov 2005 20:19:57 -0000
 
-Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
+Hi there,
+My name's Alexandre Borges from Rio de Janeiro (Brazil).
+I'm working in a defrag for linux/ext2.
+Could you say me a easy way to identify which files I must to preserve wh=
+en
+defragging?
+Currently I've adopted the follow strategy: I preserve each file on /boot
+(recusive)
+directory.
+It has worked at Red Hat 7 and Mandrake 10 with LILO, but I don't know ab=
+out
+GRUB.
+My main care is GRUB needs for some file that it isn't in /boot
+Do you have any code to identify such files(inodes or even sectors) if
+necessary?
+How can I be make sure that grub has been instaled?
 
-> On Wednesday 16 Nov 2005 06:49, Marco Gerards wrote:
->> Timothy Baldwin <tim.lists@majoroak.f2s.com> writes:
->> > On Sunday 13 Nov 2005 21:16, Marco Gerards wrote:
->> >> It would be nice if you can
->> >> send in the patch that actually splits up the rmk files so I can see
->> >> why you made some changes in this patch.
->> >
->> > Here it is, and I have included the previous patch, as the tabs got
->> > changed to spaces.
->>
->> Nice!  Can you include the changelog entry for the second patch?
->
-> Here it is, with revised patch as I split out to much.
+Could you help me?
 
-Thanks a lot!  I will wait for Okuji's comment because this is quite a
-big change and he wrote the build system.
+Thanks,
+Alexandre
 
---
-Marco
+
+_________________________________________________________________________=
+__________
+Promo=E7=E3o Mergulhou Ganhou!
+Navegue 30 horas e ganhe R$10,00 para gastar com o que quiser no Submarin=
+o.
+Cadastre-se aqui. www.click21.com.br/mergulhouganhou/
 
 
 
