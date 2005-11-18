@@ -1,36 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EdC5f-0004Ax-Jf
-	for mharc-grub-devel@gnu.org; Fri, 18 Nov 2005 14:40:07 -0500
+	id 1EdErZ-0004Ex-Uz
+	for mharc-grub-devel@gnu.org; Fri, 18 Nov 2005 17:37:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EdC5d-00049e-Ev
-	for grub-devel@gnu.org; Fri, 18 Nov 2005 14:40:05 -0500
+	id 1EdErY-0004ET-7G
+	for grub-devel@gnu.org; Fri, 18 Nov 2005 17:37:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EdC5b-000483-62
-	for grub-devel@gnu.org; Fri, 18 Nov 2005 14:40:04 -0500
+	id 1EdErW-0004Dw-KY
+	for grub-devel@gnu.org; Fri, 18 Nov 2005 17:37:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EdC5a-00047u-Ur
-	for grub-devel@gnu.org; Fri, 18 Nov 2005 14:40:03 -0500
-Received: from [216.136.174.113] (helo=smtp016.mail.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1EdC5a-0008Mf-UI
-	for grub-devel@gnu.org; Fri, 18 Nov 2005 14:40:03 -0500
-Received: (qmail 73349 invoked from network); 18 Nov 2005 19:38:31 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Date:From:To:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:Content-Transfer-Encoding;
-	b=xUhmKqZwPyt+3a6YE/DCQ7HVBfPQQShXNse+zuDoRPO7xSF0AkFGfopJJAroBOYhV8MlhiIWzBplSHbNg8fMf6s9tWV2ll+nixymNATZ0hpahkhzGspQ+rqmD3fqUmeHIoiD0JpDgrqdTV6KGrfXScT8H6jRCdrSRjIN770FdMc=
-	; 
-Received: from unknown (HELO synapse) (subdino2004@82.127.137.216 with login)
-	by smtp016.mail.yahoo.com with SMTP; 18 Nov 2005 19:38:30 -0000
-Date: Fri, 18 Nov 2005 20:38:28 +0100
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20051118203828.2c95cf72@synapse>
-In-Reply-To: <200511181223.25566.okuji@enbug.org>
-References: <200511181223.25566.okuji@enbug.org>
-X-Mailer: Sylpheed-Claws 1.9.14 (GTK+ 2.6.10; i486-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EdErW-0004Dt-Hp
+	for grub-devel@gnu.org; Fri, 18 Nov 2005 17:37:42 -0500
+Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EdErW-00022H-I5
+	for grub-devel@gnu.org; Fri, 18 Nov 2005 17:37:42 -0500
+Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
+	[195.137.1.136])
+	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
+	jAIMbcci013406
+	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Fri, 18 Nov 2005 22:37:40 GMT
+Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.54)
+	id 1EdErR-0008Ka-Dd
+	for grub-devel@gnu.org; Fri, 18 Nov 2005 22:37:37 +0000
+Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
+	Fri, 18 Nov 2005 22:37:37 +0000 (GMT)
+To: grub-devel@gnu.org
+Date: Fri, 18 Nov 2005 22:37:17 +0000
+User-Agent: KMail/1.8.2
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart5200904.ycZhteE7Ff";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
-Subject: Re: FOSDEM 2006
+Message-Id: <200511182237.33441.T.E.Baldwin99@members.leeds.ac.uk>
+From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
+X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
+Subject: RISC OS rescue mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,38 +48,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Nov 2005 19:40:06 -0000
+X-List-Received-Date: Fri, 18 Nov 2005 22:37:44 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+--nextPart5200904.ycZhteE7Ff
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-On Fri, 18 Nov 2005 12:23:25 +0100
-"Yoshinori K. Okuji" <okuji@enbug.org> wrote:
-> For now, I really have no idea if I am available at that time, but I
-> promise that I would go, if my schedule permits.
+Here is the first patch for the RISC OS port.
 
-Same here.
+2005-08-29  Timothy Baldwin <T.E.Baldwin99@members.leeds.ac.uk>
+	* boot/arm/RISC_OS/!Run,feb: New file.
+	* kern/arm/aif_header.lds: Likewise.
+	* kern/arm/aif_header.S: Likewise.
+	* kern/arm/dl.c: Likewise.
+	* kern/arm/RISC_OS/init.c: Likewise.
+	* kern/arm/RISC_OS/misc.c: Likewise.
+	* kern/arm/RISC_OS/startup.S: Likewise.
+	* normal/arm/setjmp.S: Likewise.
+	* include/grub/arm/libgcc.h: Likewise.
+	* include/grub/arm/RISC_OS/console.h: Likewise.
+	* include/grub/arm/RISC_OS/misc.h: Likewise.
+	* include/grub/arm/RISC_OS/swis.h: Likewise.
+	* include/grub/arm/RISC_OS/time.h: Likewise.
+	* include/grub/arm/setjmp.h: Likewise.
+	* conf/arm-RISC_OS.rmk: Likewise.
 
-Are there any grub 2 logos ?
-T-shirts ?
-Hymn (errr... tetris song ?) ?
+	* include/grub/misc.h (grub_align): New macro.
+	(memset): New prototype.
 
-Vincent (...hides)
+	* Makefile.in (RMKFILES): Add arm-RISC_OS.rmk and common.rmk to list.
+
+	* configure.ac: Add tests for ARM and -std=3Dgnu99 gcc option.
+
+
+=2D-=20
+Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
+No to software patents!    Victory to the iraqi resistance!
+
+--nextPart5200904.ycZhteE7Ff
+Content-Type: application/pgp-signature
+
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.2 (GNU/Linux)
 
-iD8DBQFDfhiOFEQoKRQyjtURAl9fAJ4henPCqJe22fpwIoHMvGQVKlpzhwCfXlFs
-e5Y7bdfDLG0dmtxHy4ekfE4=
-=6yOG
+iD8DBQBDfletjXSPyZ9/z+QRAkrRAJ93//yQwYosEoCbK+rASNXtSYbQ2QCgwEpj
+0qR6eyPtdixgisB4BFzZKMA=
+=T0kE
 -----END PGP SIGNATURE-----
 
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
-
+--nextPart5200904.ycZhteE7Ff--
 
 
