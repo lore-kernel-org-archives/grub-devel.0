@@ -1,44 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ed6bs-0004hW-C2
-	for mharc-grub-devel@gnu.org; Fri, 18 Nov 2005 08:49:00 -0500
+	id 1Ed6tu-0000PV-1l
+	for mharc-grub-devel@gnu.org; Fri, 18 Nov 2005 09:07:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ed6bp-0004gD-NC
-	for grub-devel@gnu.org; Fri, 18 Nov 2005 08:48:57 -0500
+	id 1Ed6tp-0000Oq-HE
+	for grub-devel@gnu.org; Fri, 18 Nov 2005 09:07:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ed6bn-0004ew-Kz
-	for grub-devel@gnu.org; Fri, 18 Nov 2005 08:48:56 -0500
+	id 1Ed6tn-0000OD-An
+	for grub-devel@gnu.org; Fri, 18 Nov 2005 09:07:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ed6bn-0004er-7F
-	for grub-devel@gnu.org; Fri, 18 Nov 2005 08:48:55 -0500
-Received: from [145.74.66.11] (helo=mail-cn.han.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ed6bn-0001ks-DP
-	for grub-devel@gnu.org; Fri, 18 Nov 2005 08:48:55 -0500
-Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
-	by mail-cn.han.nl (Postfix) with ESMTP id 5051A8590
-	for <grub-devel@gnu.org>; Fri, 18 Nov 2005 14:48:54 +0100 (CET)
-Received: from mail-cn.han.nl ([145.74.66.11])
-	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
-	port 10024) with ESMTP id 15837-05 for <grub-devel@gnu.org>;
-	Fri, 18 Nov 2005 14:48:53 +0100 (CET)
-Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
-	by mail-cn.han.nl (Postfix) with ESMTP id 9D43483FA
-	for <grub-devel@gnu.org>; Fri, 18 Nov 2005 14:48:53 +0100 (CET)
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by mail1.han.nl (Postfix) with ESMTP id 69921C045
-	for <grub-devel@gnu.org>; Fri, 18 Nov 2005 14:48:53 +0100 (CET)
-Mail-Copies-To: metgerards@student.han.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ed6tm-0000O0-JT
+	for grub-devel@gnu.org; Fri, 18 Nov 2005 09:07:30 -0500
+Received: from [130.104.239.239] (helo=sprbodj.inma.ucl.ac.be)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ed6tm-00035v-EG
+	for grub-devel@gnu.org; Fri, 18 Nov 2005 09:07:30 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id CCA8819C8070
+	for <grub-devel@gnu.org>; Fri, 18 Nov 2005 15:07:29 +0100 (CET)
+Received: from sprbodj.inma.ucl.ac.be ([127.0.0.1])
+	by localhost (sprbodj.inma.ucl.ac.be [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 25689-03 for <grub-devel@gnu.org>;
+	Fri, 18 Nov 2005 15:07:25 +0100 (CET)
+Received: from inma.ucl.ac.be (localhost.localdomain [127.0.0.1])
+	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id 3728019C811F
+	for <grub-devel@gnu.org>; Fri, 18 Nov 2005 15:07:24 +0100 (CET)
+From: "Vincent Guffens" <guffens@inma.ucl.ac.be>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Fri, 18 Nov 2005 15:07:24 +0100
+Message-Id: <20051118140204.M73167@inma.ucl.ac.be>
+In-Reply-To: <87lkzm3w3e.fsf@student.han.nl>
 References: <200511181223.25566.okuji@enbug.org>
-	<873blu5e97.fsf@student.han.nl> <20051118133128.M34488@inma.ucl.ac.be>
-From: Marco Gerards <metgerards@student.han.nl>
-Date: Fri, 18 Nov 2005 14:48:53 +0100
-In-Reply-To: <20051118133128.M34488@inma.ucl.ac.be> (Vincent Guffens's message
-	of "Fri, 18 Nov 2005 14:33:23 +0100")
-Message-ID: <87lkzm3w3e.fsf@student.han.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	<873blu5e97.fsf@student.han.nl>
+	<20051118133128.M34488@inma.ucl.ac.be>
+	<87lkzm3w3e.fsf@student.han.nl>
+X-Mailer: Open WebMail 2.51 20050228
+X-OriginatingIP: 155.198.117.225 (guffens)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Content-Type: text/plain;
+	charset=iso-8859-1
+X-Virus-Scanned: amavisd-new at csam.ucl.ac.be
 Subject: Re: FOSDEM 2006
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,18 +51,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Nov 2005 13:48:58 -0000
+X-List-Received-Date: Fri, 18 Nov 2005 14:07:34 -0000
 
-"Vincent Guffens" <guffens@inma.ucl.ac.be> writes:
+ok, here is the status :
+http://www.inma.ucl.ac.be/~guffens/grub2_netboot/index.html
 
-> for me, and if I find time to improve the work before that, it would be great
-> to discuss with everyone the merge from etherboot with grub2 for netboot support.
+you can see there that it is possible to cat file and I was able to boot with
+it. Also it is very easy to use the driver from etherboot. The problems are :
 
-Cool!  What's the status of netboot support?  Perhaps it would be nice
-if at least some part of it can be merged or so?
+1) it has not changed since the 23rd of june and grub has changed a lot since
+2) the code does not intgrate vey well into grub as I used a lot of code from
+etherboot directly.
+
+I should rewrite every sub component and send them one by one.
+
+
+On Fri, 18 Nov 2005 14:48:53 +0100, Marco Gerards wrote
+> "Vincent Guffens" <guffens@inma.ucl.ac.be> writes:
+> 
+> > for me, and if I find time to improve the work before that, it would be great
+> > to discuss with everyone the merge from etherboot with grub2 for netboot
+support.
+> 
+> Cool!  What's the status of netboot support?  Perhaps it would be 
+> nice if at least some part of it can be merged or so?
+> 
+> --
+> Marco
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+
+
 
 --
-Marco
+         Vincent Guffens
+         UCL/CESAME  +32 10 47 80 30 
+         Euler Building A017
 
 
 
