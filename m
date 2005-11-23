@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EemSW-0007m9-Q8
-	for mharc-grub-devel@gnu.org; Tue, 22 Nov 2005 23:42:16 -0500
+	id 1EetqS-0003XM-KP
+	for mharc-grub-devel@gnu.org; Wed, 23 Nov 2005 07:35:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EemSU-0007lo-UY
-	for grub-devel@gnu.org; Tue, 22 Nov 2005 23:42:15 -0500
+	id 1EetqQ-0003Wq-Rg
+	for grub-devel@gnu.org; Wed, 23 Nov 2005 07:35:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EemSS-0007lS-Nw
-	for grub-devel@gnu.org; Tue, 22 Nov 2005 23:42:14 -0500
+	id 1EetqO-0003WG-Ci
+	for grub-devel@gnu.org; Wed, 23 Nov 2005 07:35:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EemSS-0007lP-Hf
-	for grub-devel@gnu.org; Tue, 22 Nov 2005 23:42:12 -0500
-Received: from [209.86.89.69] (helo=smtpauth09.mail.atl.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EemSS-0006p4-Mp
-	for grub-devel@gnu.org; Tue, 22 Nov 2005 23:42:12 -0500
-Received: from [63.246.184.80] (helo=[192.168.0.101])
-	by smtpauth09.mail.atl.earthlink.net with asmtp (Exim 4.34)
-	id 1EemSR-0007XZ-I3
-	for grub-devel@gnu.org; Tue, 22 Nov 2005 23:42:11 -0500
-Mime-Version: 1.0 (Apple Message framework v623)
-In-Reply-To: <20051121060032.GA9198@panix.com>
-References: <20051117041735.GD3883@panix.com>
-	<1132207501.2541.26.camel@silence>
-	<20051121060032.GA9198@panix.com>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <0a6239173435eba5447ba99e0417dc8b@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Tue, 22 Nov 2005 22:42:10 -0600
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EetqO-0003WC-9i
+	for grub-devel@gnu.org; Wed, 23 Nov 2005 07:35:24 -0500
+Received: from [145.74.66.11] (helo=mail-cn.han.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EetqO-0003UN-8i
+	for grub-devel@gnu.org; Wed, 23 Nov 2005 07:35:24 -0500
+Received: from vscan-cn.han.nl (venus.han.nl [145.74.65.6])
+	by mail-cn.han.nl (Postfix) with ESMTP id 05C778E77
+	for <grub-devel@gnu.org>; Wed, 23 Nov 2005 13:33:59 +0100 (CET)
+Received: from mail-cn.han.nl ([145.74.66.11])
+	by vscan-cn.han.nl (venus.han.nl [145.74.65.6]) (amavisd-new,
+	port 10024) with ESMTP id 12880-09 for <grub-devel@gnu.org>;
+	Wed, 23 Nov 2005 13:33:59 +0100 (CET)
+Received: from mail1.han.nl (mail1.han.nl [145.74.103.11])
+	by mail-cn.han.nl (Postfix) with ESMTP id 7D9508EAD
+	for <grub-devel@gnu.org>; Wed, 23 Nov 2005 13:33:54 +0100 (CET)
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by mail1.han.nl (Postfix) with ESMTP id 129ABC048
+	for <grub-devel@gnu.org>; Wed, 23 Nov 2005 13:33:54 +0100 (CET)
+Mail-Copies-To: metgerards@student.han.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.623)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79bfa760a3c51ff2fc79385a5791f3a90d350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.80
-Subject: Re: grub-install on powermac newworld
+References: <4bf7a326c787c00b52f64b301ebfacdd@penguinppc.org>
+From: Marco Gerards <metgerards@student.han.nl>
+Date: Wed, 23 Nov 2005 13:33:54 +0100
+In-Reply-To: <4bf7a326c787c00b52f64b301ebfacdd@penguinppc.org> (Hollis
+	Blanchard's message of "Tue, 22 Nov 2005 20:58:40 -0600")
+Message-ID: <87acfv1r2l.fsf@student.han.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by amavisd-new (2.2.0) at vscan-cn.han.nl
+Subject: Re: module references
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,50 +51,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Nov 2005 04:42:15 -0000
+X-List-Received-Date: Wed, 23 Nov 2005 12:35:27 -0000
 
-On Nov 21, 2005, at 12:00 AM, Mike Small wrote:
->
-> This worked for me, and I've enclosed a patch with the a similar loop
-> to the one used for the linux command.  It also has debugging messages
-> before the grub_claimmap calls.
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-Looks good, thanks! I've just committed this.
+> Right now I'm getting a lot of these:
+> 	../fs/affs.c: In function `grub_mod_init':
+> 	../fs/affs.c:556: warning: unused parameter `mod'
+> ... in fact, one for every GRUB_MOD_INIT in fs/ and partmap/, it seems.
 
-> I'm wondering though, does it matter very much how grub grabs memory?
-> Once the operating system takes over it takes all of memory and
-> whatever grub allocated doesn't matter anymore.  Is that correct?
+Right.  `my_mod' is used by the filesystems, but not used from INIT.
 
-Correct.
+> This led me to examine the module reference counting system. Most
+> filesystems don't do anything more than set a "my_mod" global
+> variable, and never use it. fat.c, on the other hand, seems to
+> actually be trying to use a refcount.
 
-> The
-> reason I ask is that I tried making that loop retry the claim at every
-> 4 bytes instead of at every megabyte and found it settled on an
-> address only four bytes higher than the one it failed on.  So maybe
-> it's possible to be more precise than the code in this patch is.
->
-> My guess would be that open firmware allocates with a resolution of 8
-> bytes, at least on my machine.  In that second test, the address that
-> the grub_claimmap failed on was 1b99F84 and the one it succeeded on
-> was 1b99F88.  1b99F84 was the exact end of the space allocated by the
-> linux command (at 1400000, size 799f84), so if o.f. grabbed in 8 bytes
-> increments it would have had up to 1b99F88, causing the failure.
-> Plausible?
+They do use it.  When opening a file the reference is increased so the
+user can't remove the filesystem module until the file is closed.  If
+this is not implemented this way, it's a bug.
 
-Hmm, yeah, that's a good theory. On the one hand, it would be easy to 
-align the initrd address up (to say a 4KB boundary), and that would 
-avoid this problem. On the other hand, the loop solves the more general 
-case, and I guess that solves this particular problem too.
+> Are modules ever automatically unloaded? When? If so, we need a lot
+> more reference counting. If not, we've got some unnecessary complexity
+> we should remove.
 
-The increment (1MB) does seem a bit excessive, but on the other hand we 
-could have really run into an area reserved by firmware itself, which 
-is likely to be several MB at least. After initially being tempted to 
-muck with it, I'm now inclined to leave the code as-is (until the next 
-person reports a problem ;).
+It's done so you can not remove a module that is in use by GRUB or
+another module.  For example when you open a file for a long time.
 
-Thanks!
-
--Hollis
+--
+Marco
 
 
 
