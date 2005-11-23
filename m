@@ -1,43 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EedTF-0002ri-SQ
-	for mharc-grub-devel@gnu.org; Tue, 22 Nov 2005 14:06:25 -0500
+	id 1Eekdw-00057j-5O
+	for mharc-grub-devel@gnu.org; Tue, 22 Nov 2005 21:45:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EedTC-0002jK-RM
-	for grub-devel@gnu.org; Tue, 22 Nov 2005 14:06:23 -0500
+	id 1Eekdu-00055P-50
+	for grub-devel@gnu.org; Tue, 22 Nov 2005 21:45:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EedTB-0002eU-BU
-	for grub-devel@gnu.org; Tue, 22 Nov 2005 14:06:21 -0500
+	id 1Eekds-00053G-F5
+	for grub-devel@gnu.org; Tue, 22 Nov 2005 21:45:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EedTA-0002dI-Lt
-	for grub-devel@gnu.org; Tue, 22 Nov 2005 14:06:20 -0500
-Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EedTA-0000jk-97
-	for grub-devel@gnu.org; Tue, 22 Nov 2005 14:06:20 -0500
-Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id B5CAB70041
-	for <grub-devel@gnu.org>; Tue, 22 Nov 2005 21:06:17 +0200 (EET)
-Received: from smtp1.cc.lut.fi ([127.0.0.1])
-	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 09947-07 for <grub-devel@gnu.org>;
-	Tue, 22 Nov 2005 21:06:17 +0200 (EET)
-Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 1ED347001F
-	for <grub-devel@gnu.org>; Tue, 22 Nov 2005 21:06:16 +0200 (EET)
-Message-ID: <43836C33.5090508@nic.fi>
-Date: Tue, 22 Nov 2005 21:06:27 +0200
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 1.4.1 (Windows/20051006)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Eekds-000530-8K
+	for grub-devel@gnu.org; Tue, 22 Nov 2005 21:45:52 -0500
+Received: from [209.86.89.64] (helo=smtpauth04.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Eekds-00012D-AC
+	for grub-devel@gnu.org; Tue, 22 Nov 2005 21:45:52 -0500
+Received: from [63.246.184.80] (helo=[192.168.0.101])
+	by smtpauth04.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1Eekdr-0004fG-En
+	for grub-devel@gnu.org; Tue, 22 Nov 2005 21:45:51 -0500
+Mime-Version: 1.0 (Apple Message framework v623)
+In-Reply-To: <200510201547.51345.T.E.Baldwin99@members.leeds.ac.uk>
+References: <200510201547.51345.T.E.Baldwin99@members.leeds.ac.uk>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <476c7c464d6d5cdd3f9a25cef68636a2@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Tue, 22 Nov 2005 20:45:50 -0600
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <435B72E9.6070603@nic.fi>
-	<43622EAE.3000604@nic.fi>	<437D1001.8090603@nic.fi>
-	<200511181206.49374.okuji@enbug.org>
-In-Reply-To: <200511181206.49374.okuji@enbug.org>
-X-Enigmail-Version: 0.93.0.0
-Content-Type: text/plain; charset=UTF-8
-X-Virus-Scanned: by lut.fi
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: Video subsystem draft
+X-Mailer: Apple Mail (2.623)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79ea74a2a7b4b6876bd9e60ec2c120328f350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.80
+Subject: Re: Linux/ADFS partition table support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,65 +42,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Nov 2005 19:06:23 -0000
+X-List-Received-Date: Wed, 23 Nov 2005 02:45:54 -0000
 
-Yoshinori K. Okuji wrote:
-> On Friday 18 November 2005 12:19 am, Vesa J=C3=A4=C3=A4skel=C3=A4inen w=
-rote:
->> What is the procedure to generate font file to font manager? Or should=
- I
->>  just add some functionality to import VGA font to font manager.
->=20
-> First, download unifont.hex from <http://czyborra.com/unifont/HEADER.ht=
-ml>.=20
-> Then, convert it with util/unifont2pff.rb. If you invoke this script wi=
-th no=20
-> argument, you can a short summary of the usage. Let's say, you store th=
-e font=20
-> in unifont.pff, then the command is "ruby util/unifont2pff.rb unifont.h=
-ex >=20
-> unifont.pff". Now you can put this generated file under /boot/grub, and=
- load=20
-> it by the command "font".
->=20
-> You can also specify specific code ranges to unifont2pff.rb, if you nee=
-d only=20
-> a subset of supported glyphs. This is necessary if you want to use the=20
-> ancient technology called "floppy".
+On Oct 20, 2005, at 9:47 AM, Timothy Baldwin wrote:
 
-I think it can be gzipped to fit more nicely :).. (and it seems to work
-too).
+> Here is support for Linux/ADFS partition tables, which is used for 
+> Linux
+> partitions on discs connected to the motherboard interface of systems 
+> which
+> run RISC OS.  Since it shares a structure with the RISC OS disc API, 
+> that has
+> been separated into a header file.
 
-But even without gzipping it, I am having some problems with it. I don't
-think this is a problem in font manager.
+FYI, I have just committed some modifications to partmap/acorn.c. 
+Specifically:
+- sorting stack variables by size minimizes alignment padding
+- fixed two of these: "passing arg 5 of `grub_disk_read' from 
+incompatible pointer type"
+- renamed "find" to "acorn_partition_map_find"
+- moved stack variable definitions to the beginning of each function
+- changed "unsigned" to "unsigned int"
 
-> Honestly, I haven't tried the font manager for a long time. So I won't =
-be=20
-> surprised even if I hear it is not working well. But last time I tried =
-it (it=20
-> was not GRUB 2, but PUPA), it worked well and I saw a menu with Japanes=
-e=20
-> titles.
+If nothing else, these last three keep the code style similar to the 
+rest of the codebase.
 
-After something calls grub_error first read from font file fails, with
-grub_file_read() =3D=3D -1. Now this causes font manager to drop font fro=
-m
-memory. If I disable feature that I can see that first character is
-invalid and others come nicely. In case of "error: ..." first 'e' is
-corrupt and rest is ok. I am not sure is this really issue in grub_error
- itself but it is in sequence when problem shows up.
+-Hollis
 
-I can't find problem in font manager, even the offset that is tries to
-seek is within limits of the file (and correct) and there is enough
-bytes left in file in order to successfully complete the read.
-
-I can send tarred version of grub2 with video subsystem if someone wants
-to help on this one. I will continue to search for possible problems in
-case I can pinpoint and fix it.
-
-Is the font file using some standard format or can it's contents be
-changed? Bitmap data for fonts could be placed in better order to more
-easily to render it (currently I modify byte order before giving it to
-glyph renderer). (My guess is that it is [P]upa [F]ont [F]ormat or file)
 
 
