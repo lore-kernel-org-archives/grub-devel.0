@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Eg1AO-0001FC-Kf
-	for mharc-grub-devel@gnu.org; Sat, 26 Nov 2005 09:36:40 -0500
+	id 1Eg66Z-0000IX-17
+	for mharc-grub-devel@gnu.org; Sat, 26 Nov 2005 14:53:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Eg1AL-0001DN-1k
-	for grub-devel@gnu.org; Sat, 26 Nov 2005 09:36:37 -0500
+	id 1Eg66X-0000Hk-4F
+	for grub-devel@gnu.org; Sat, 26 Nov 2005 14:53:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Eg1AH-0001Bx-Vk
-	for grub-devel@gnu.org; Sat, 26 Nov 2005 09:36:35 -0500
+	id 1Eg66T-0000Gh-Uw
+	for grub-devel@gnu.org; Sat, 26 Nov 2005 14:53:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Eg1AH-0001Be-BO
-	for grub-devel@gnu.org; Sat, 26 Nov 2005 09:36:33 -0500
-Received: from [216.136.174.139] (helo=smtp101.mail.sc5.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.34) id 1Eg1AH-0004oV-4C
-	for grub-devel@gnu.org; Sat, 26 Nov 2005 09:36:33 -0500
-Received: (qmail 35970 invoked from network); 26 Nov 2005 14:36:27 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:Date:From:To:Subject:Message-ID:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:Content-Transfer-Encoding;
-	b=sY6/v7mwrswwpxZOR9mx1a8952pCPO8Vu0LTPJ9vLfRgzMSK0DJegJJIbtx+pq2B8zmKe/T3BespRv3QUoSZmALxew+qkr2ubupEYwaq1/ArVYWqPCCmT5Y7ahokThx7JxTUrZhOGnrCwdcjTY3bdCoq8ktOE/V8Xp8Vh+Jsrag=
-	; 
-Received: from unknown (HELO synapse) (subdino2004@82.127.254.18 with login)
-	by smtp101.mail.sc5.yahoo.com with SMTP; 26 Nov 2005 14:36:26 -0000
-Date: Sat, 26 Nov 2005 15:36:24 +0100
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-To: grub-devel@gnu.org
-Message-ID: <20051126153624.3b4f486f@synapse>
-In-Reply-To: <4387AC45.20208@nic.fi>
-References: <435B72E9.6070603@nic.fi> <200511181206.49374.okuji@enbug.org>
-	<43836C33.5090508@nic.fi> <200511252125.29459.okuji@enbug.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Eg66T-0000Gd-Rz
+	for grub-devel@gnu.org; Sat, 26 Nov 2005 14:52:57 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Eg66T-0005cR-EQ
+	for grub-devel@gnu.org; Sat, 26 Nov 2005 14:52:57 -0500
+Received: from kotoba.storever.com (kotoba.oasis.nexedi.com [212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 4565D3C000E77
+	for <grub-devel@gnu.org>; Sat, 26 Nov 2005 21:06:45 +0100 (CET)
+Received: from ip6-localhost (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 23D933C000E6D
+	for <grub-devel@gnu.org>; Sat, 26 Nov 2005 21:06:45 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sat, 26 Nov 2005 20:52:52 +0100
+User-Agent: KMail/1.7.2
+References: <435B72E9.6070603@nic.fi> <200511252125.29459.okuji@enbug.org>
 	<4387AC45.20208@nic.fi>
-X-Mailer: Sylpheed-Claws 1.9.100 (GTK+ 2.6.10; i486-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <4387AC45.20208@nic.fi>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Message-Id: <200511262052.53100.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.500000, version=0.17.2
 Subject: Re: Video subsystem draft
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,60 +47,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Nov 2005 14:36:38 -0000
+X-List-Received-Date: Sat, 26 Nov 2005 19:53:01 -0000
 
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+On Saturday 26 November 2005 01:28 am, Vesa J=C3=A4=C3=A4skel=C3=A4inen wro=
+te:
+> > Compression might make the performance horrible, because PPF is very
+> > optimized.
+>
+> When there is a caching implemented in a one day, it's only initial
+> cost. So far I haven't seen performance problems with this. But then
+> again I haven't tried it too much.
 
-On Sat, 26 Nov 2005 02:28:53 +0200
-Vesa JÃ¤Ã¤skelÃ¤inen <chaac@nic.fi> wrote:
-> Yoshinori K. Okuji wrote:
-> > If you want to improve it, feel free to do it. It is our own
-> > format. But I think the byte order was set conveniently.
-> 
+I must test it myself, too. The performance of reading a compressed file is=
+=20
+slow, because of seeking. Seeking forward is fast, but seeking backward is=
+=20
+very slow. So compression makes sense for OS images, but not much for font=
+=20
+files.
+
+The most important part is the initial cost, BTW. Since a boot loader must =
+be=20
+quick to start up (otherwise, the user loses some seconds every time),=20
+caching is not so important.
+
 > Byte order is currently exactly the same as in .hex file :)
-> 
+
+Yes.
+
 > It has minor issue with widechar fonts (char width > 1). It like
 > contains two different font data. First there is first half of like
 > normal 8x16 font and then there is second half. My idea would be to
 > store bitmap in scanlines instead of character blocks so I can take
 > whole character width and draw that.
 
-By the way, there is already a font format handled by IEEE1275
-frame buffercards.
-- From the standard : 
+I see.
 
-set-font ( addr width height advance min-char #glyphs -- )
-Set the current font as specified.
-
-So I think they can handle arbitrary-sized glyphs.
-I can't find the font data definition, but as "default-font" returns
-all those values for the default font, reverse engineering will be a
-matter of minutes.
-
-If the font format you want to design could be compatible with ths one,
-it would be a pleasure to port it to sparc :) - and probably the same
-for PPC.
-
-By the way, I think we should start a discussion on the API common to
-all architectures for framebuffer handling.
-
-Vincent Pelletier
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2 (GNU/Linux)
-
-iD8DBQFDiCCXFEQoKRQyjtURAryjAJ9Xppf3KxB4aYi8m5V1Xzta6fB5XgCeJXwE
-lVa4Lay3OgE/JF3WHBqfZ0k=
-=RJLt
------END PGP SIGNATURE-----
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Appel audio GRATUIT partout dans le monde avec le nouveau Yahoo! Messenger 
-Téléchargez cette version sur http://fr.messenger.yahoo.com
+Okuji
 
 
 
