@@ -1,34 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EgQbk-0007ih-4E
-	for mharc-grub-devel@gnu.org; Sun, 27 Nov 2005 12:46:36 -0500
+	id 1EgTj1-0006TT-7Z
+	for mharc-grub-devel@gnu.org; Sun, 27 Nov 2005 16:06:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EgQbi-0007gs-Ls
-	for grub-devel@gnu.org; Sun, 27 Nov 2005 12:46:34 -0500
+	id 1EgTiz-0006SH-Aw
+	for grub-devel@gnu.org; Sun, 27 Nov 2005 16:06:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EgQbg-0007fU-OL
-	for grub-devel@gnu.org; Sun, 27 Nov 2005 12:46:34 -0500
+	id 1EgTiw-0006R2-1N
+	for grub-devel@gnu.org; Sun, 27 Nov 2005 16:06:16 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EgQbg-0007fN-FT
-	for grub-devel@gnu.org; Sun, 27 Nov 2005 12:46:32 -0500
-Received: from [207.69.195.71] (helo=pop-siberian.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EgQbg-0000KU-NC
-	for grub-devel@gnu.org; Sun, 27 Nov 2005 12:46:32 -0500
-Received: from user-0vvde2g.cable.mindspring.com ([63.246.184.80]
-	helo=[192.168.0.131])
-	by pop-siberian.atl.sa.earthlink.net with esmtp (Exim 3.36 #10)
-	id 1EgQbf-0002fL-00
-	for grub-devel@gnu.org; Sun, 27 Nov 2005 12:46:31 -0500
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EgTiv-0006Qs-Sk
+	for grub-devel@gnu.org; Sun, 27 Nov 2005 16:06:13 -0500
+Received: from [213.189.149.230] (helo=hydrogenium.schottelius.org)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1EgTiv-0002kT-Bd
+	for grub-devel@gnu.org; Sun, 27 Nov 2005 16:06:13 -0500
+Received: (qmail 14024 invoked by uid 1000); 27 Nov 2005 21:06:02 -0000
+Date: Sun, 27 Nov 2005 22:06:02 +0100
+From: Nico -telmich- Schottelius <nico-linux-grub@schottelius.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <DD5C2ADA-BB14-4AA7-A321-BA5BEDE36347@gmail.com>
-References: <DD5C2ADA-BB14-4AA7-A321-BA5BEDE36347@gmail.com>
-Content-Type: text/plain
-Date: Sun, 27 Nov 2005 11:40:43 -0600
-Message-Id: <1133113243.6205.9.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.4.1 
-Content-Transfer-Encoding: 7bit
-Subject: Re: PowerPC C++ kernel woes.
+Message-ID: <20051127210602.GD13283@schottelius.org>
+References: <200510201547.51345.T.E.Baldwin99@members.leeds.ac.uk>
+	<200511081920.13335.T.E.Baldwin99@members.leeds.ac.uk>
+	<877jbclelh.fsf@student.han.nl>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="jCrbxBqMcLqd4mOl"
+Content-Disposition: inline
+In-Reply-To: <877jbclelh.fsf@student.han.nl>
+User-Agent: echo $message | gpg -e $sender  -s | netcat mailhost 25
+X-Linux-Info: http://linux.schottelius.org/
+X-Operating-System: Linux 2.6.14
+Subject: VCS [Was: Linux/ADFS partition table support]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,45 +42,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Nov 2005 17:46:34 -0000
+X-List-Received-Date: Sun, 27 Nov 2005 21:06:18 -0000
 
-On Sat, 2005-11-26 at 18:42 -0600, Andrei Warkentin wrote:
-> I've been trying to get some C++ running (now that I can print
-> "Hello  
-> World" from OF, I'd like to move my "Hello World" C++ kernel to  
-> PowerPC), but it has been without much success.
-> I've finally figured out that there are these small data sections  
-> which I was not taking care of in my ld script (sdata, sbss, sdata2,  
-> sbss2). 
 
-I'd suggest starting with the system-provided linker script and modify
-that as needed, rather than trying to write your own from scratch.
+--jCrbxBqMcLqd4mOl
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-> AFAIK, some default ld-script is  
-> used while building GRUB2. Am I correct? Is this the standard ld- 
-> script used to be exec-objects under PPCLinux?
+Sorry to misuse this thread, but I've a small question to this
+regarding something different, the VCS (version control system):
 
-Yes, GRUB uses the (unmodified) default linker script (see ld -verbose).
+Marco Gerards [Sun, Nov 13, 2005 at 05:03:38PM +0100]:
+> [...]
+> Please include the Changelog entry every time you send in a patch,
+> otherwise I can't reply to in the a single mail.  I've included it
+> this time
 
-> My other question is one of alignment. Looking at various
-> PPC-related  
-> ld-scripts I found through Google, a lot seem concerned with
-> aligning  
-> data/bss by 4 bytes or by 8. Is there any reason for this? AFAIK,
-> the  
-> default linux one does not care about alignment a whole lot. As far  
-> as I understand, PPC can cope with misaligned data in hardware.
+Wouldn't it be much easier, if we work with a distributed VCS like
+monotone, arch or git? This way people can do their work, we can
+pull it or modify it much better than in discussing code on the ML.
 
-Alignment is important to hardware. I have personally dealt with a very
-difficult-to-debug problem where the stack was misaligned. Different
-PowerPC can fix up different misaligned accesses in hardware, but always
-with a performance impact. You should align anything that needs
-alignment.
+This way you could easily move acorn.c to another place without needing
+to modify the patch, simply move it in your tree.
 
-My only other advice is that this is not a good place to ask these
-questions. You might try linuxppc-dev or the binutils list.
+It's my general idea to let people do the work how they want to do and
+if they want their code in a mainstream project they or we have to simply
+include it with our coding standards. And this process, again imho,
+is much better supported by distributed version control systems.
 
--Hollis
+Nico
 
+--jCrbxBqMcLqd4mOl
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2 (GNU/Linux)
+
+iQIVAwUBQ4ofurOTBMvCUbrlAQIHTA/+O54EQQkzy8ftpWSgYhF+cSPPzhdDZrT9
+QedGNGsZynKGnPvc58RX/OzsTRrZSzS2EBDLiPcWx6ok6VSP8HHQty7HYl1UVpq+
+gBsSUEx0FAQo8zxWNvtVq4QCFctk5nl3PuxzbD4KBhA4+ODvU6pblFmHo8rvq9pq
+J+AZPJdxLVlYVLv6kKfrpBJrKSt041J+7vsNoQgGKTqHZN5Rkg7mSA6HacpUoI3p
+azWpkg0YXG48haW5etkjbRhSoWTWbifn8Z07IHwQV4ZPvXdKpzX2aofyP/SnxIJN
+cuEdmWUBcMwKLUYTx1NRGUXtDYxfPC+xIIxmeMIfq74A7vxlos4N6LpR0ocSU6lH
+2sJD6A2Y4G7FHPeQ13DCXD2B+FAYpgUykCM+JqoWXP5iG4lwj2DawT0WJzbguL2/
+Q86WdYHuoI8jvGYQlMCXXx/GfUilp6x/Xm3EFu7FyeLajHqwidfIaqvKuBR1Azff
+6EGBecG+B16Ygg1/QcQUGyKyEYjIiPSwHFYnsAlU1DDnauqjT+8UNgHlhLw5Gx/F
+OlYwZxaaU75w09jY2O3g4Lb+IlUWmgXhfTOGcXJE5C1ONVAUTEHN1/QdWrFPaD+A
+ioHasu+IUGrAnIe55KSqRUw3W9H4g9kROdGcXFxSwVa0xL4qMPYlAwOWsIQO7b2Z
+w1yMP4GST80=
+=QG4V
+-----END PGP SIGNATURE-----
+
+--jCrbxBqMcLqd4mOl--
 
 
