@@ -1,37 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EgUuF-0006mg-Tx
-	for mharc-grub-devel@gnu.org; Sun, 27 Nov 2005 17:22:00 -0500
+	id 1EgXpS-0004gC-VT
+	for mharc-grub-devel@gnu.org; Sun, 27 Nov 2005 20:29:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EgUuD-0006mR-Uu
-	for grub-devel@gnu.org; Sun, 27 Nov 2005 17:21:58 -0500
+	id 1EgXpR-0004fY-7I
+	for grub-devel@gnu.org; Sun, 27 Nov 2005 20:29:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EgUuC-0006mD-9D
-	for grub-devel@gnu.org; Sun, 27 Nov 2005 17:21:57 -0500
+	id 1EgXpK-0004ae-MS
+	for grub-devel@gnu.org; Sun, 27 Nov 2005 20:29:12 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EgUuC-0006mA-6W
-	for grub-devel@gnu.org; Sun, 27 Nov 2005 17:21:56 -0500
-Received: from [207.69.195.71] (helo=pop-siberian.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EgUuC-0002Cx-6E
-	for grub-devel@gnu.org; Sun, 27 Nov 2005 17:21:56 -0500
-Received: from user-0vvde2g.cable.mindspring.com ([63.246.184.80]
-	helo=[192.168.0.131])
-	by pop-siberian.atl.sa.earthlink.net with esmtp (Exim 3.36 #10)
-	id 1EgUuB-0000dZ-00
-	for grub-devel@gnu.org; Sun, 27 Nov 2005 17:21:55 -0500
-From: Hollis Blanchard <hollis@penguinppc.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20051127210602.GD13283@schottelius.org>
-References: <200510201547.51345.T.E.Baldwin99@members.leeds.ac.uk>
-	<200511081920.13335.T.E.Baldwin99@members.leeds.ac.uk>
-	<877jbclelh.fsf@student.han.nl>
-	<20051127210602.GD13283@schottelius.org>
-Content-Type: text/plain
-Date: Sun, 27 Nov 2005 16:17:30 -0600
-Message-Id: <1133129850.6205.14.camel@localhost.localdomain>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EgXpK-0004aP-E0
+	for grub-devel@gnu.org; Sun, 27 Nov 2005 20:29:06 -0500
+Received: from [211.154.174.56] (helo=mail.thizlinux.org)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1EgXpH-0005Kx-RK
+	for grub-devel@gnu.org; Sun, 27 Nov 2005 20:29:05 -0500
+Received: (qmail 31646 invoked by uid 0); 28 Nov 2005 01:13:00 -0000
+Received: from unknown (HELO ?192.168.0.135?)
+	(andy.zheng@thizlinux.org@192.168.0.135)
+	by 0 with SMTP; 28 Nov 2005 01:13:00 -0000
+From: Andy Zheng <andy.zheng@thizlinux.org>
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="=-7a/yLIMLdxHSFf3HgjSP"
+Date: Sun, 27 Nov 2005 09:27:33 +0800
+Message-Id: <1133054853.2501.2.camel@localhost.localdomain>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.4.1 
-Content-Transfer-Encoding: 7bit
-Subject: Re: VCS [Was: Linux/ADFS partition table support]
+X-Mailer: Evolution 2.0.4 
+Subject: About grub-1.91's terminal  vesafb .(CJK characters)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,37 +37,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Nov 2005 22:21:58 -0000
+X-List-Received-Date: Mon, 28 Nov 2005 01:29:13 -0000
 
-On Sun, 2005-11-27 at 22:06 +0100, Nico -telmich- Schottelius wrote:
-> Sorry to misuse this thread, but I've a small question to this
-> regarding something different, the VCS (version control system):
-> 
-> Marco Gerards [Sun, Nov 13, 2005 at 05:03:38PM +0100]:
-> > [...]
-> > Please include the Changelog entry every time you send in a patch,
-> > otherwise I can't reply to in the a single mail.  I've included it
-> > this time
-> 
-> Wouldn't it be much easier, if we work with a distributed VCS like
-> monotone, arch or git? This way people can do their work, we can
-> pull it or modify it much better than in discussing code on the ML.
-> 
-> This way you could easily move acorn.c to another place without needing
-> to modify the patch, simply move it in your tree.
 
-I would greatly prefer some VCS other than CVS. However, that wouldn't
-solve the problem of getting patches reviewed and corrected.
+--=-7a/yLIMLdxHSFf3HgjSP
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-> It's my general idea to let people do the work how they want to do and
-> if they want their code in a mainstream project they or we have to simply
-> include it with our coding standards. And this process, again imho,
-> is much better supported by distributed version control systems.
+Hello,
 
-CVS doesn't make it easy, but for a small project like this, there
-aren't many barriers to keeping a local fork if you want to.
+I discovered that, in the current GRUB 2 (1.91 and CVS as of today), the
+vesafb terminal cannot display fullwidth (16x16) CJK characters
+properly.  (The vga terminal displays both halfwidth and fullwidth
+characters properly.)
 
--Hollis
+I finally got it to work after some tweaking.  Please see the attached
+patch file.
+
+Thanks!
+
+
+Andy Zheng <andy.zheng_AT_thizlinux_DOT_org>
+ThizLinux Software Institute, Beijing
+
+--=-7a/yLIMLdxHSFf3HgjSP
+Content-Disposition: attachment;
+	filename=grub-1.91-vesafb-write-char-fullwidth.patch
+Content-Type: text/x-patch; name=grub-1.91-vesafb-write-char-fullwidth.patch;
+	charset=GB2312
+Content-Transfer-Encoding: 7bit
+
+--- grub-1.91~/term/i386/pc/vesafb.c	2005-11-25 15:22:36.000000000 +0800
++++ grub-1.91/term/i386/pc/vesafb.c	2005-11-25 15:28:36.000000000 +0800
+@@ -316,7 +316,10 @@
+ 	{
+ 	  unsigned char color;
+ 
+-	  if (bitmap[offset] & (1 << (8-i)))
++	  if (i == 8)
++	    offset++;
++
++	  if (bitmap[offset] & (1 << (7 - i % 8)))
+ 	    {
+ 	      color = p->fg_color;
+ 	    }
+
+--=-7a/yLIMLdxHSFf3HgjSP--
 
 
 
