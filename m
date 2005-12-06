@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EjeaU-0002Ul-51
-	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2005 10:18:38 -0500
+	id 1Ejmc4-0006rT-8A
+	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2005 18:52:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EjeaQ-0002RO-Ds
-	for grub-devel@gnu.org; Tue, 06 Dec 2005 10:18:34 -0500
+	id 1Ejmc2-0006qz-76
+	for grub-devel@gnu.org; Tue, 06 Dec 2005 18:52:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EjeaN-0002O4-NR
-	for grub-devel@gnu.org; Tue, 06 Dec 2005 10:18:33 -0500
+	id 1Ejmbz-0006qE-KS
+	for grub-devel@gnu.org; Tue, 06 Dec 2005 18:52:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EjeaN-0002Nw-Ke
-	for grub-devel@gnu.org; Tue, 06 Dec 2005 10:18:31 -0500
-Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ejeb4-0000BP-8V
-	for grub-devel@gnu.org; Tue, 06 Dec 2005 10:19:14 -0500
-Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 4C49D703EA
-	for <grub-devel@gnu.org>; Tue,  6 Dec 2005 17:18:16 +0200 (EET)
-Received: from smtp1.cc.lut.fi ([127.0.0.1])
-	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 07779-01 for <grub-devel@gnu.org>;
-	Tue,  6 Dec 2005 17:18:16 +0200 (EET)
-Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id F3A7C70008
-	for <grub-devel@gnu.org>; Tue,  6 Dec 2005 17:18:15 +0200 (EET)
-Message-ID: <4395ABD0.4020208@nic.fi>
-Date: Tue, 06 Dec 2005 17:18:40 +0200
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 1.4.1 (Windows/20051006)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ejmbz-0006qA-F9
+	for grub-devel@gnu.org; Tue, 06 Dec 2005 18:52:43 -0500
+Received: from [64.233.182.201] (helo=nproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ejmcj-0005tT-Vg
+	for grub-devel@gnu.org; Tue, 06 Dec 2005 18:53:30 -0500
+Received: by nproxy.gmail.com with SMTP id c31so65905nfb
+	for <grub-devel@gnu.org>; Tue, 06 Dec 2005 15:52:28 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:sender:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=lIXBwihFA+i1TlXVWHRxgru1ZX6JNpmH+cerr1bBtAbOuPMvlAyXOg49CYVl4k//6lqVjJbwVtnqxE9rz/Xmz/M0t6zlH9ic2x5NzM//C+g67aHqr5Sr+QQzETJIQ7243DUU2w+U3ZzQB0tC8MdkWSKbSYHaxalU19zw8qcYzhE=
+Received: by 10.48.241.18 with SMTP id o18mr106666nfh;
+	Tue, 06 Dec 2005 15:52:27 -0800 (PST)
+Received: by 10.48.127.11 with HTTP; Tue, 6 Dec 2005 15:52:27 -0800 (PST)
+Message-ID: <12b5f1ef0512061552v4980bcd6o5a0948ef5ef00345@mail.gmail.com>
+Date: Tue, 6 Dec 2005 15:52:27 -0800
+From: Nickolai Zeldovich <nickolai@cs.stanford.edu>
+Sender: nickolai.zeldovich@gmail.com
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <435B72E9.6070603@nic.fi>	<200511181206.49374.okuji@enbug.org>	<43836C33.5090508@nic.fi>	<200511252125.29459.okuji@enbug.org>	<4387AC45.20208@nic.fi>
-	<438B76AA.2030501@nic.fi>
-In-Reply-To: <438B76AA.2030501@nic.fi>
-X-Enigmail-Version: 0.93.0.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: by lut.fi
-Subject: Re: Video subsystem draft
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Subject: grub2 compilation error on CentOS 4.2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,32 +43,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Dec 2005 15:18:34 -0000
+X-List-Received-Date: Tue, 06 Dec 2005 23:52:46 -0000
 
-Ok... The problem is with grub_errno. There might be other cases where
-this problem shows up too. But with font manager this is easy to see.
+I was trying to compile today's grub2 CVS version, and ran into the
+following problem:
 
-In my testerr3 testing function (in video.c) I added simple:
+host% gmake
+gcc [...] -c -o grub_emu-normal_lexer.o normal/lexer.c
+normal/lexer.c: In function `grub_script_yylex':
+normal/lexer.c:89: error: called object is not a function
+normal/lexer.c:90: error: syntax error before "return"
+normal/lexer.c:92: error: called object is not a function
+normal/lexer.c:93: error: syntax error before '{' token
 
-  grub_errno = GRUB_ERR_NOT_IMPLEMENTED_YET;
-  grub_printf("error: no error :)\n");
+This appears to be due to a rather unfortunate preprocessor macro in
+grub_script.tab.h:
 
-Now it corrupted first 'e' character over there.
+host% grep define.if grub_script.tab.h
+#define if 258
 
-If I set grub_errno to zero, it outputted correctly. So I started to
-think what is the real cause for this. I modified my video driver to
-only set grub_errno when there is an real error situation. And the
-behavior changed a bit, after setting up grub_errno to non-zero every
-character got corrupted until the prompt came.
+I'm not sure what's going on, but my version of yacc is generating
+that output from grub2/normal/parser.y.
 
-Now only reason to corrupt this is that something goes to different code
-path because grub_errno is set. And this something is most likely the
-disk/file system subsystem. Now this is also a problem if there is any
-other disk operation done and an error is being set.
+host% rpm -qf /usr/bin/yacc
+byacc-1.9-28
 
-Font manager failed because it could not read disk for some reason.
-
-Now I am open for ideas how and where to fix this problem.
-
+-- kolya
 
 
