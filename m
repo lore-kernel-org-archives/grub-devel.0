@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EixQB-00054F-Tu
-	for mharc-grub-devel@gnu.org; Sun, 04 Dec 2005 12:13:08 -0500
+	id 1EjeaU-0002Ul-51
+	for mharc-grub-devel@gnu.org; Tue, 06 Dec 2005 10:18:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EixQ9-00053p-Jr
-	for grub-devel@gnu.org; Sun, 04 Dec 2005 12:13:05 -0500
+	id 1EjeaQ-0002RO-Ds
+	for grub-devel@gnu.org; Tue, 06 Dec 2005 10:18:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EixQ7-00053J-KD
-	for grub-devel@gnu.org; Sun, 04 Dec 2005 12:13:05 -0500
+	id 1EjeaN-0002O4-NR
+	for grub-devel@gnu.org; Tue, 06 Dec 2005 10:18:33 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EixQ7-00053G-FU
-	for grub-devel@gnu.org; Sun, 04 Dec 2005 12:13:03 -0500
-Received: from [194.106.33.237] (helo=outmail.freedom2surf.net)
-	by monty-python.gnu.org with esmtp
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EixQT-0003Tj-9e
-	for grub-devel@gnu.org; Sun, 04 Dec 2005 12:13:25 -0500
-Received: from bfg.majoroak.f2s.com (i-195-137-1-136.freedom2surf.net
-	[195.137.1.136])
-	by outmail.freedom2surf.net (8.12.10/8.12.10) with ESMTP id
-	jB4HCnci010221
-	(version=TLSv1/SSLv3 cipher=AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Sun, 4 Dec 2005 17:12:51 GMT
-Received: from tim by bfg.majoroak.f2s.com with local (Exim 4.54)
-	id 1EixPs-00029k-4l
-	for grub-devel@gnu.org; Sun, 04 Dec 2005 17:12:48 +0000
-Received: by bfg.majoroak.f2s.com (tmda-sendmail, from uid 8897);
-	Sun, 04 Dec 2005 17:12:48 +0000 (GMT)
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 4 Dec 2005 17:12:34 +0000
-User-Agent: KMail/1.8.2
-References: <200511181223.25566.okuji@enbug.org>
-In-Reply-To: <200511181223.25566.okuji@enbug.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EjeaN-0002Nw-Ke
+	for grub-devel@gnu.org; Tue, 06 Dec 2005 10:18:31 -0500
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ejeb4-0000BP-8V
+	for grub-devel@gnu.org; Tue, 06 Dec 2005 10:19:14 -0500
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 4C49D703EA
+	for <grub-devel@gnu.org>; Tue,  6 Dec 2005 17:18:16 +0200 (EET)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 07779-01 for <grub-devel@gnu.org>;
+	Tue,  6 Dec 2005 17:18:16 +0200 (EET)
+Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id F3A7C70008
+	for <grub-devel@gnu.org>; Tue,  6 Dec 2005 17:18:15 +0200 (EET)
+Message-ID: <4395ABD0.4020208@nic.fi>
+Date: Tue, 06 Dec 2005 17:18:40 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.4.1 (Windows/20051006)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart20620578.lqxn5SJITf";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <435B72E9.6070603@nic.fi>	<200511181206.49374.okuji@enbug.org>	<43836C33.5090508@nic.fi>	<200511252125.29459.okuji@enbug.org>	<4387AC45.20208@nic.fi>
+	<438B76AA.2030501@nic.fi>
+In-Reply-To: <438B76AA.2030501@nic.fi>
+X-Enigmail-Version: 0.93.0.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <200512041712.46058.T.E.Baldwin99@members.leeds.ac.uk>
-From: Timothy Baldwin <tim.lists@majoroak.f2s.com>
-X-Delivery-Agent: TMDA/1.0.3 (Seattle Slew)
-Subject: Re: FOSDEM 2006
+X-Virus-Scanned: by lut.fi
+Subject: Re: Video subsystem draft
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,47 +49,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Dec 2005 17:13:05 -0000
+X-List-Received-Date: Tue, 06 Dec 2005 15:18:34 -0000
 
---nextPart20620578.lqxn5SJITf
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Ok... The problem is with grub_errno. There might be other cases where
+this problem shows up too. But with font manager this is easy to see.
 
-On Friday 18 Nov 2005 11:23, Yoshinori K. Okuji wrote:
-> Hello,
->
-> As you may know, FOSDEM 2006 is planned at the end of February. And, they
-> started to accept applications to DevRooms:
->
-> http://www.fosdem.org/index/press/devrooms_call_for_presence_2006
->
-> For now, I really have no idea if I am available at that time, but I
-> promise that I would go, if my schedule permits.
->
-> So I have some questions:
->
-> - How many people would like to attend FOSDEM?
+In my testerr3 testing function (in video.c) I added simple:
 
-I'm going.
+  grub_errno = GRUB_ERR_NOT_IMPLEMENTED_YET;
+  grub_printf("error: no error :)\n");
 
+Now it corrupted first 'e' character over there.
 
-=2D-=20
-Member AFFS, WYLUG, SWP (UK), UAF, RESPECT, StWC
-No to software patents!    Victory to the iraqi resistance!
+If I set grub_errno to zero, it outputted correctly. So I started to
+think what is the real cause for this. I modified my video driver to
+only set grub_errno when there is an real error situation. And the
+behavior changed a bit, after setting up grub_errno to non-zero every
+character got corrupted until the prompt came.
 
---nextPart20620578.lqxn5SJITf
-Content-Type: application/pgp-signature
+Now only reason to corrupt this is that something goes to different code
+path because grub_errno is set. And this something is most likely the
+disk/file system subsystem. Now this is also a problem if there is any
+other disk operation done and an error is being set.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2 (GNU/Linux)
+Font manager failed because it could not read disk for some reason.
 
-iD8DBQBDkyOOjXSPyZ9/z+QRApGIAJ4ytyErbWGfHoEkWHtanA+sHZ4dpwCdGNFW
-hZiYODjQrvsofFFoE/MxQY4=
-=8xNg
------END PGP SIGNATURE-----
+Now I am open for ideas how and where to fix this problem.
 
---nextPart20620578.lqxn5SJITf--
 
 
