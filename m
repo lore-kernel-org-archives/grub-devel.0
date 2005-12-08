@@ -1,35 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ejy17-0006h0-LJ
-	for mharc-grub-devel@gnu.org; Wed, 07 Dec 2005 07:03:27 -0500
+	id 1EkExG-0006G7-DV
+	for mharc-grub-devel@gnu.org; Thu, 08 Dec 2005 01:08:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EjxXa-0004sn-Su
-	for grub-devel@gnu.org; Wed, 07 Dec 2005 06:32:57 -0500
+	id 1EkExF-0006Eo-38
+	for grub-devel@gnu.org; Thu, 08 Dec 2005 01:08:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EjwmX-0002tF-DJ
-	for grub-devel@gnu.org; Wed, 07 Dec 2005 05:44:21 -0500
+	id 1EkExB-0006D7-8x
+	for grub-devel@gnu.org; Thu, 08 Dec 2005 01:08:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EjwfT-0002GR-6t
-	for grub-devel@gnu.org; Wed, 07 Dec 2005 05:37:00 -0500
-Received: from [194.109.24.37] (helo=smtp-vbr17.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EjwgI-0006uF-Bs
-	for grub-devel@gnu.org; Wed, 07 Dec 2005 05:37:50 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr17.xs4all.nl (8.13.3/8.13.3) with ESMTP id jB7AadHb052318
-	for <grub-devel@gnu.org>; Wed, 7 Dec 2005 11:36:39 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EkExA-0006Cx-VH
+	for grub-devel@gnu.org; Thu, 08 Dec 2005 01:08:29 -0500
+Received: from [69.17.117.23] (helo=mail21.sea5.speakeasy.net)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1EkEy9-0003jc-2N
+	for grub-devel@gnu.org; Thu, 08 Dec 2005 01:09:29 -0500
+Received: (qmail 4700 invoked from network); 8 Dec 2005 06:08:09 -0000
+Received: from dsl093-053-089.blt1.dsl.speakeasy.net (HELO [10.0.1.2])
+	([66.93.53.89]) (envelope-sender <andre-smith@speakeasy.net>)
+	by mail21.sea5.speakeasy.net (qmail-ldap-1.03) with RC4-SHA encrypted
+	SMTP for <grub-devel@gnu.org>; 8 Dec 2005 06:08:08 -0000
+Mime-Version: 1.0 (Apple Message framework v746.2)
+Content-Transfer-Encoding: 7bit
+Message-Id: <E93EC7D9-E7D1-4AE8-A98E-9D8967D20328@speakeasy.net>
+Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <12b5f1ef0512061552v4980bcd6o5a0948ef5ef00345@mail.gmail.com>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Wed, 07 Dec 2005 11:36:39 +0100
-In-Reply-To: <12b5f1ef0512061552v4980bcd6o5a0948ef5ef00345@mail.gmail.com>
-	(Nickolai Zeldovich's message of "Tue, 6 Dec 2005 15:52:27 -0800")
-Message-ID: <87r78pgpmw.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: grub2 compilation error on CentOS 4.2
+From: Andre Smith <andre-smith@speakeasy.net>
+Date: Thu, 8 Dec 2005 01:10:19 -0500
+X-Mailer: Apple Mail (2.746.2)
+Subject: GRUB2 Build on Mac OS X
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,42 +40,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Dec 2005 12:03:20 -0000
+X-List-Received-Date: Thu, 08 Dec 2005 06:08:33 -0000
 
-Nickolai Zeldovich <nickolai@cs.stanford.edu> writes:
+The GRUB2 build fails on Mac OS X, due to non-support of nested  
+functions in GCC on OS X. The reasoning behind this, the GCC  
+implementation of nested functions uses stack based execution.  
+Hackers use buffer overflows, along with stack based execution, to  
+exploit weaknesses in poorly written code. Apple has decided to  
+disable nested function support until a volunteer has patched GCC  
+with a non-stack based implementation of nested functions.
 
-Hi Nickolai,
+I would like to see the PowerPC port of Open Solaris build on Mac  
+hardware. I have been working on patches for the code that uses  
+nested functions in the GRUB2 project and I would like get some  
+feedback from the list. I would also like to solicit help in testing  
+the patches against the official tree for regression testing.
 
-> I was trying to compile today's grub2 CVS version, and ran into the
-> following problem:
->
-> host% gmake
-> gcc [...] -c -o grub_emu-normal_lexer.o normal/lexer.c
-> normal/lexer.c: In function `grub_script_yylex':
-> normal/lexer.c:89: error: called object is not a function
-> normal/lexer.c:90: error: syntax error before "return"
-> normal/lexer.c:92: error: called object is not a function
-> normal/lexer.c:93: error: syntax error before '{' token
->
-> This appears to be due to a rather unfortunate preprocessor macro in
-> grub_script.tab.h:
->
-> host% grep define.if grub_script.tab.h
-> #define if 258
->
-> I'm not sure what's going on, but my version of yacc is generating
-> that output from grub2/normal/parser.y.
->
-> host% rpm -qf /usr/bin/yacc
-> byacc-1.9-28
-
-Thanks for your report!
-
-You have to use bison.  The autoconf test yet has to be changed to
-enforce that.
-
---
-Marco
-
+Thanks,
+Andre
 
 
