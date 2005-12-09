@@ -1,39 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ekqyx-00082Z-ND
-	for mharc-grub-devel@gnu.org; Fri, 09 Dec 2005 17:44:51 -0500
+	id 1Ekr44-00025P-Nl
+	for mharc-grub-devel@gnu.org; Fri, 09 Dec 2005 17:50:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ekqyt-00081t-Im
-	for grub-devel@gnu.org; Fri, 09 Dec 2005 17:44:47 -0500
+	id 1Ekr41-00024z-Ku
+	for grub-devel@gnu.org; Fri, 09 Dec 2005 17:50:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ekqyq-00081P-Cp
-	for grub-devel@gnu.org; Fri, 09 Dec 2005 17:44:47 -0500
+	id 1Ekr40-00024V-D3
+	for grub-devel@gnu.org; Fri, 09 Dec 2005 17:50:04 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ekqyq-00081K-7M
-	for grub-devel@gnu.org; Fri, 09 Dec 2005 17:44:44 -0500
-Received: from [194.109.24.26] (helo=smtp-vbr6.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Ekr06-00057y-4p
-	for grub-devel@gnu.org; Fri, 09 Dec 2005 17:46:02 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr6.xs4all.nl (8.13.3/8.13.3) with ESMTP id jB9MiHS2071606
-	for <grub-devel@gnu.org>; Fri, 9 Dec 2005 23:44:18 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <435B72E9.6070603@nic.fi> <200511181206.49374.okuji@enbug.org>
-	<43836C33.5090508@nic.fi> <200511252125.29459.okuji@enbug.org>
-	<4387AC45.20208@nic.fi> <20051126153624.3b4f486f@synapse>
-	<43891089.1050403@nic.fi>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Fri, 09 Dec 2005 23:44:19 +0100
-In-Reply-To: <43891089.1050403@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
-	=?iso-8859-1?Q?inen's?= message of "Sun, 27 Nov 2005 03:48:57 +0200")
-Message-ID: <87ek4lq4ak.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ekr40-00024Q-4X
+	for grub-devel@gnu.org; Fri, 09 Dec 2005 17:50:04 -0500
+Received: from [32.97.110.154] (helo=e36.co.us.ibm.com)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1Ekr5G-0006Jd-MS
+	for grub-devel@gnu.org; Fri, 09 Dec 2005 17:51:22 -0500
+Received: from d03relay04.boulder.ibm.com (d03relay04.boulder.ibm.com
+	[9.17.195.106])
+	by e36.co.us.ibm.com (8.12.11/8.12.11) with ESMTP id jB9MndAs020169
+	for <grub-devel@gnu.org>; Fri, 9 Dec 2005 17:49:39 -0500
+Received: from d03av02.boulder.ibm.com (d03av02.boulder.ibm.com [9.17.195.168])
+	by d03relay04.boulder.ibm.com (8.12.10/NCO/VERS6.8) with ESMTP id
+	jB9MpEmB098782
+	for <grub-devel@gnu.org>; Fri, 9 Dec 2005 15:51:15 -0700
+Received: from d03av02.boulder.ibm.com (loopback [127.0.0.1])
+	by d03av02.boulder.ibm.com (8.12.11/8.13.3) with ESMTP id
+	jB9Mnca6003730
+	for <grub-devel@gnu.org>; Fri, 9 Dec 2005 15:49:38 -0700
+Received: from iron.austin.ibm.com (iron.austin.ibm.com [9.53.41.19])
+	by d03av02.boulder.ibm.com (8.12.11/8.12.11) with ESMTP id
+	jB9MnckU003718; Fri, 9 Dec 2005 15:49:38 -0700
+From: Hollis Blanchard <hollis@penguinppc.org>
+To: grub-devel@gnu.org
+Date: Fri, 9 Dec 2005 16:49:19 -0600
+User-Agent: KMail/1.8.2
+References: <E93EC7D9-E7D1-4AE8-A98E-9D8967D20328@speakeasy.net>
+	<878xuvsrl1.fsf@xs4all.nl>
+	<1134059234.15370.23.camel@localhost.localdomain>
+In-Reply-To: <1134059234.15370.23.camel@localhost.localdomain>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain;
+  charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: Video subsystem draft
+Content-Disposition: inline
+Message-Id: <200512091649.19820.hollis@penguinppc.org>
+Cc: 
+Subject: Re: GRUB2 Build on Mac OS X
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,52 +57,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Dec 2005 22:44:48 -0000
+X-List-Received-Date: Fri, 09 Dec 2005 22:50:06 -0000
 
-Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
-
-> Vincent Pelletier wrote:
->> By the way, I think we should start a discussion on the API common to
->> all architectures for framebuffer handling.
+On Thursday 08 December 2005 10:27, Peter Jones wrote:
 >
-> Currently there is a terminal implementation that uses video subsystem
-> to render screen. So basicly in every arch there must be a video driver
-> if you want graphical console.
+> That being said, what's the reasoning for using this uncommon and
+> lossely defined extension in the first place? =C2=A0The way GRUB (both 2 =
+and
+> Legacy) uses nested functions, it's no better than just having a method
+> vector, and certainly not easier to read.
+
+I do find nested functions very easy to read...
+
+What do you mean by "method vector"?
+
+> Not only that, but the trend=20
+> going forward is towards *less* support of executable stacks, not more.
+> I wouldn't expect that to stop with us and for Apple, especially now
+> that there's widespread support for non-executable pages on Intel
+> hardware.
+
+Yes, this is definitely a problem.
+
+> Would you be amicable to patches which
+> change code from using nested functions to a more C-like implementation?
+> (I don't mean like the patch in my current GRUB Legacy package;
+> something cleaner than that hacky approach.)
+
+Do you have any specific ideas? I'm very interested, but I honestly don't k=
+now=20
+how it could be done (other than the method you described of creating custo=
+m=20
+structs and passing pointers to those).
+
+> > Enable the executable stack using:
+> > 1) Set some bit in the ELF file so the OS knows we want this
+> > =C2=A0 (that's what linux does).
+> > 2) Enable it using some function.
+> > 3) Creating our own stack.
 >
-> You can see my current idea how to use video driver in grub wiki:
-> http://grub.enbug.org/VideoSubsystem
+> There's a major point of contention being ignored here. =C2=A0OS vendors
+> don't want to ship executables which require an executable stack. =C2=A0F=
+ull
+> stop.
 
-As I still can't log in on the wiki, I better reply here :-)
+Would be alright if we could enable execute permission only on the specific=
+=20
+pages needed (as known by GCC)? GCC provides an ENABLE_EXECUTE_STACK macro,=
+=20
+but it seems that is not currently used on Linux. It is used on the various=
+=20
+BSDs.
 
-First of all I'd like to see some double buffering feature.  Will that
-be somehow possible?  In that case we need functions like:
+> Currently in RHEL and Fedora Core, we (somewhat kludgedly) fix GRUB not
+> to need an executable stack for the normal operations that happen during
+> grub-install. =C2=A0If we're ever to move to GRUB 2, it'll either need to=
+ not
+> use nested functions, or I'm going to wind up doing the same
+> modifications to it.
+>
+> I really hope you're willing to entertain patches that remove use of
+> nested functions. =C2=A0If so, I'll certainly put some effort that direct=
+ion
+> when next I look at moving RHEL and Fedora to GRUB 2.
 
-- Switching to a buffer, making it visible.
-- Selecting which buffer is used for output.
-What is the emulation you talk about for set palette?
+I am willing to entertain them.
 
-Why are viewports needed?
+Marco found a nice description from Roland McGrath on this subject:=20
+https://www.redhat.com/archives/fedora-devel-list/2003-November/msg00838.ht=
+ml
 
-Have you thought about how to load bitmaps?
+His only suggestions for nested functions were a) do not use function point=
+ers=20
+with them, or b) rewrite them entirely.
 
-I don't like using grub_uint*_t for parameters.  Just use normal
-integers instead.  These types just have to be used for ABIs and
-network and disk access.  In the case of APIs such types should be
-avoided.
-
-So better use "int height" instead of "grub_uint32_t height".  This is
-especially important for portability and it serves no purpose.
-
-Is it possible to pass parameters like depth to grub_video_setup?
-
-Will it be possible for other users than the terminal to use these
-functions?  I think that would be nice.  But in that case a function
-should be used to redraw the screen.
-
-How would scrolling work if a background picture was used?
-
-Thanks,
-Marco
-
+=2DHollis
 
 
