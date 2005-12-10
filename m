@@ -1,43 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ElBWH-0003gc-DT
-	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2005 15:40:37 -0500
+	id 1ElBeF-0005Px-3V
+	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2005 15:48:51 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ElBWG-0003gX-3F
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 15:40:36 -0500
+	id 1ElBeD-0005Pp-M4
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 15:48:49 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ElBWF-0003gL-It
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 15:40:35 -0500
+	id 1ElBeD-0005Pd-5N
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 15:48:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ElBWF-0003gI-DE
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 15:40:35 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ElBeD-0005Pa-1l
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 15:48:49 -0500
 Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ElBXf-00042m-Kr
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 15:42:04 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ElBfd-0005TZ-BP
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 15:50:17 -0500
 Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 784C970175
-	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 22:40:07 +0200 (EET)
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 1BA35700AA
+	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 22:48:22 +0200 (EET)
 Received: from smtp1.cc.lut.fi ([127.0.0.1])
 	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 25563-03 for <grub-devel@gnu.org>;
-	Sat, 10 Dec 2005 22:40:07 +0200 (EET)
+	with ESMTP id 25818-04 for <grub-devel@gnu.org>;
+	Sat, 10 Dec 2005 22:48:21 +0200 (EET)
 Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 61AB370098
-	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 22:12:07 +0200 (EET)
-Message-ID: <439B369D.7020909@nic.fi>
-Date: Sat, 10 Dec 2005 22:12:13 +0200
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id BD17370098
+	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 22:48:21 +0200 (EET)
+Message-ID: <439B3F1A.5070204@nic.fi>
+Date: Sat, 10 Dec 2005 22:48:26 +0200
 From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
 User-Agent: Thunderbird 1.4.1 (Windows/20051006)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4399FE01.7010402@nic.fi>
-	<87mzj9q4z7.fsf@xs4all.nl>	<439AA87B.9050607@nic.fi>
-	<200512101411.11612.okuji@enbug.org>
-In-Reply-To: <200512101411.11612.okuji@enbug.org>
+References: <435B72E9.6070603@nic.fi>
+	<200511181206.49374.okuji@enbug.org>	<43836C33.5090508@nic.fi>
+	<200511252125.29459.okuji@enbug.org>	<4387AC45.20208@nic.fi>
+	<20051126153624.3b4f486f@synapse>	<43891089.1050403@nic.fi>
+	<87ek4lq4ak.fsf@xs4all.nl>
+In-Reply-To: <87ek4lq4ak.fsf@xs4all.nl>
 X-Enigmail-Version: 0.93.0.0
 Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-Virus-Scanned: by lut.fi
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: problem in usage of grub_errno...
+Subject: Re: Video subsystem draft
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,165 +52,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Dec 2005 20:40:36 -0000
+X-List-Received-Date: Sat, 10 Dec 2005 20:48:49 -0000
 
-Yoshinori K. Okuji wrote:
-> On Saturday 10 December 2005 11:05 am, Vesa J=E4=E4skel=E4inen wrote:
->> Changing coding guide of using grub_errno we could probably get this
->> issue "working". But then there is still problem with lost error
->> messages if subsequent code fails with real error.
->>
->> If we just zero out grub_errno in code before printing out error(s).
->> Then the actual error message will get lost. So it is important not to
->> zero out spuriously grub_errno.
->>
->> Good way of checking for errors could be like:
->> --
->> grub_errno_t rc;
->>
->> rc =3D function_that_could_fail ();
->> /* do some stuff here.  */
->> if (rc)
->>   return rc;
->=20
-> Please do not change it in this way. The error subsystem of GRUB is bas=
-ed on=20
-> the idea of exceptions, that is to say, passing an error to higher leve=
-ls=20
-> until it is caught explicitly. This is similar to C++, Java, Python or =
-Ruby.=20
-> Unfortunately, C does not support exceptions directly, so we must emula=
-te it.=20
-> So, what we must do is not to ignore an error where it happens.
+Marco Gerards wrote:
+> What is the emulation you talk about for set palette?
 
-[snip]
+In order to support theming, there is most likely some predefined
+colors. We could use palette to save those defaults. When certain color
+would be needed then we just ask for color with grub_video_map_color ()
+and it would access palette and return hardware compatible color value.
+In indexed VGA modes there is possibility also to set palette, and user
+could use special palette. Now if we emulate this behavior also in RGB
+modes, it would make life easier for theme scripter/designer as in
+indexed color modes and in RGB color modes behavior would be same.
 
-> In other words, if you ignore an error set by calling a function and pa=
-ss the=20
-> control to another, it violates the semantics. So, strictly speaking, y=
-ou=20
-> must choose either of these when an error is set:
->=20
-> - deciding to ignore the error explicitly by setting GRUB_ERRNO to=20
-> GRUB_ERR_NONE
->=20
-> - handling the error by returning to the higher level or dealing with t=
-he=20
-> error  locally (e.g. printing the error)
->=20
-> We (at least I) sometimes violate this rule by intention when knowing t=
-hat it=20
-> is safe to ignore an error, simply because it is too heavy to deal with=
-=20
-> errors all the time.
+Now what are the actual values for the grub_video_map_color, I haven't
+yet decided. But I was thinking something like this:
 
-Perhaps we could put this information somewhere on wiki? :)
+Values 0-255 would be identical to the palette indices. If value would
+be 256 or larger then it would be a theming alias for palette index and
+it would be accessed thru theming framework that has not yet been
+designed and then theming framework would either return index to palette
+or actual RGB value depending on the active video mode.
 
-It could help a bit new developers and would also give some guidelines
-how error handling should be implemented.
+Let's assume theme designer would like to have three colors of a blue
+and there is no comparable colors in standard VGA palette. And he would
+also like to specify those colors also in indexed color modes. So he
+decides to configure those color to palette. Now if those colors would
+be later requested by rgb mapping or by using those indices those colors
+would be available and show correctly to end user both in RGB modes and
+in index color modes. And what is most important, theme designer doesn't
+need to bother whether end user has index color or RGB mode.
 
-> In your situation, things are a bit complicated. In my opinion, all you=
- should=20
-> do is to save error information in a temporary place and reset it after=
-wards.=20
-> For example, you can define a function like this:
->=20
-> void
-> grub_error_push (void)
-> {
->   /* Push the current error in a stack and clear GRUB_ERRNO.  */
->   ...
-> }
->=20
-> void
-> grub_error_pop (void)
-> {
->   /* Pop the previous error and set GRUB_ERRNO.  */
->   ...
-> }
->=20
-> I don't know if this should be stack-based or flat. For example, you ca=
-n=20
-> allocate space in a function and pass the pointer to a function which s=
-aves=20
-> current error information. In this case, functions should be named=20
-> grub_error_save and grub_error_restore.
->=20
-> The difficulty is that it is not very safe to use a heap to allocate sp=
-ace to=20
-> store error information, because such a memory allocation can generate=20
-> another error (due to memory shortage). The possibility is low, but we =
-must=20
-> still consider it.
->=20
-> One way is to allocate such space in advance. For example, if we use th=
-e=20
-> stack-based approach (personally I prefer this for consistency), instea=
-d of=20
-> allocating space dynamically, we can allocate it statically. That is, a=
-t=20
-> linking time or at initialization time. This way limits the maximum num=
-ber of=20
-> slots arbitrarily, but it should be enough for the reality (e.g. 10).
->=20
-> What do you think?
+> Why are viewports needed?
 
-Sounds good.
+Idea of the viewports was that if there is certain region of the window
+that should be saved from editing. Let's assume C-64 style console ;).
+You have border where there is one specific color and then different
+area where the text is being drawn.
 
-Enhancing the error handling could solve this problem. Stack based
-approach here sounds more reasonable.
+Now we first clear the whole screen with border color and then setup
+viewport where the text would be displayed. Then all rest functions to
+draw something to screen is being limited that viewport and border area
+would be saved from modifications (no need to redraw those). Now if we
+thinkg about scrolling screen up. On normal case whole screen would be
+scrolled and borders would need to be redrawn, but with viewport only
+place to need redrawing is the bottom area that is new.
 
-I think we should also modify grub_print_error () in way that it would
-print out all messages from stack too. Perhaps add some kind of boolean
-information to pop function to tell whether there are more entries in sta=
-ck.
+Of course this would change a bit if there is background bitmap. But in
+that case it would still make it easier to use the actual display area
+as all coordinates are relative to viewport. Only hard problem would be
+on scrolling. Now if you have animated background you must render
+affected section all the time and depending on animation you most likely
+would not need to setup viewport. If there is no need for viewport, it
+will automatically be maximized to full screen, so if it is not set,
+then user doesn't even notice it's limiting factor.
 
-Something like this:
---
-do {
-  if (grub_errno !=3D GRUB_ERR_NONE)
-    grub_printf (...)
-} while (grub_error_pop ());
---
+> 
+> Have you thought about how to load bitmaps?
 
-In case of stack is empty, grub_error_pop would set grub_errno to
-GRUB_ERR_NONE and return zero. If there is still entries left grub_errno
-and error string would be copied from stack and non-zero value would be
-returned.
+My idea for loading bitmaps would be that there would be different
+functions to load bitmaps. And when bitmap is loaded the bitmap would be
+converted automatically to display optimal format. Only disadvantage of
+this is that if screen mode changes, the bitmap information would be
+needed to be reloaded in order to be displayed correctly.
 
-If the stack is about to be filled full, it could show some kind of
-assert message to user and keep stack at it's current state. One option
-could be that if there is room for one error message when push comes it
-would put assert message there and then refuse to push more messages. So
-new error messages would override latests ones. Most likely the first
-error message is the most important.
+One option here would be that there would be that display driver would
+be required to convert between different formats. This could create some
+overhead and cause some slowdown.
 
-Only thing here is what is preferred order to display error messages. It
-would be more traditional to display first error message first and then
-error message that came after that. Stack model for using it sounds
-reasonable, but for printing it, reverse order is more reasonable.
+I haven't thinked what would be best format to save those bitmaps, we
+could support multiple formats by using modules to hide differences
+between those and then have some wrapper function to walk thru all
+bitmap loader modules.
 
-Now if we think about the font manager issue.
+> I don't like using grub_uint*_t for parameters.  Just use normal
+> integers instead.  These types just have to be used for ABIs and
+> network and disk access.  In the case of APIs such types should be
+> avoided.
+> 
+> So better use "int height" instead of "grub_uint32_t height".  This is
+> especially important for portability and it serves no purpose.
 
-First it should search from it's cache for fonts and if it could not
-find it then do the following:
+Ok... grub_uint32_t is unsigned version, so would it be reasonable to
+use unsigned int instead of int and do we assume that int is normally
+signed, or should I explicitly write signed int or unsigned int?
 
-1. grub_error_push ()
-2. read glyph from disk
-3. if there is error, ->leave & return dummy glyph (but do not release fo=
-nt)
-4. if all went correctly, grub_error_pop ()
+> Is it possible to pass parameters like depth to grub_video_setup?
 
-This would leave last error message to stack and then newest one from
-read glyph message is also shown to user. Assuming that there is
-understandable glyphs :).
+Depth?... Are you thinking 3D-displays here :) ? Or are you building up
+some kind of Z-buffering?
 
-This would require that either fonts are validated at load time or then
-assumption that fonts will contain correct information. If there is only
-couple of displayable fonts corrupted then at least some of the message
-would be readable by the user.
+> Will it be possible for other users than the terminal to use these
+> functions?  I think that would be nice.  But in that case a function
+> should be used to redraw the screen.
 
-How this sounds to you ?
+Most of the functions could be used from scripts, only problem is that
+scripts would need to handle different data types correctly (like bitmap
+etc).
+
+> How would scrolling work if a background picture was used?
+
+I was planning that terminal would implement background picture
+handling. And if there is a background picture that would scroll when
+the screen is about to scroll. That area must be redrawn. Fanciest
+option here would be that there would be graphical layers, but that is
+more a "window manager issue" than a video driver issue.
 
 
 
