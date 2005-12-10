@@ -1,40 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1El4W0-0001yB-B2
-	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2005 08:11:52 -0500
+	id 1El5Yx-0004vl-TW
+	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2005 09:19:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1El4Vu-0001w4-J0
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 08:11:47 -0500
+	id 1El5Yw-0004v6-5H
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 09:18:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1El4Vr-0001uS-R0
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 08:11:44 -0500
+	id 1El5Yu-0004uQ-7H
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 09:18:57 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1El4Vq-0001u7-7M
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 08:11:42 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1El4XD-00061J-4A
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 08:13:07 -0500
-Received: from kotoba.storever.com (kotoba.oasis.nexedi.com [212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 2F96A3C8229C1
-	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 14:31:03 +0100 (CET)
-Received: from ip6-localhost (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 0AACE3C8229C0
-	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 14:31:03 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1El5Yt-0004uL-Lk
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 09:18:55 -0500
+Received: from [194.109.24.25] (helo=smtp-vbr5.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1El5aH-0006nP-4i
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 09:20:21 -0500
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by smtp-vbr5.xs4all.nl (8.13.3/8.13.3) with ESMTP id jBAEIT6G071193
+	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 15:18:29 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 10 Dec 2005 14:11:11 +0100
-User-Agent: KMail/1.7.2
-References: <4399FE01.7010402@nic.fi> <87mzj9q4z7.fsf@xs4all.nl>
-	<439AA87B.9050607@nic.fi>
-In-Reply-To: <439AA87B.9050607@nic.fi>
+References: <c137d3989aac385f8cea48b90f10624f@penguinppc.org>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Sat, 10 Dec 2005 15:18:32 +0100
+In-Reply-To: <c137d3989aac385f8cea48b90f10624f@penguinppc.org> (Hollis
+	Blanchard's message of "Fri, 9 Dec 2005 23:41:43 -0600")
+Message-ID: <87lkytnih3.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-Id: <200512101411.11612.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.500000, version=0.17.2
-Subject: Re: problem in usage of grub_errno...
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: PPC update
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,139 +42,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Dec 2005 13:11:50 -0000
+X-List-Received-Date: Sat, 10 Dec 2005 14:18:58 -0000
 
-On Saturday 10 December 2005 11:05 am, Vesa J=E4=E4skel=E4inen wrote:
-> Changing coding guide of using grub_errno we could probably get this
-> issue "working". But then there is still problem with lost error
-> messages if subsequent code fails with real error.
->
-> If we just zero out grub_errno in code before printing out error(s).
-> Then the actual error message will get lost. So it is important not to
-> zero out spuriously grub_errno.
->
-> Good way of checking for errors could be like:
-> --
-> grub_errno_t rc;
->
-> rc =3D function_that_could_fail ();
-> /* do some stuff here.  */
-> if (rc)
->   return rc;
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-Please do not change it in this way. The error subsystem of GRUB is based o=
-n=20
-the idea of exceptions, that is to say, passing an error to higher levels=20
-until it is caught explicitly. This is similar to C++, Java, Python or Ruby=
-=2E=20
-Unfortunately, C does not support exceptions directly, so we must emulate i=
-t.=20
-So, what we must do is not to ignore an error where it happens.
+> I just fixed an embarassing bug in kern/powerpc/cache.S, where if
+> `address' is not cacheline-aligned (which is a common and reasonable
+> thing), it would fail to flush/invalidate the last cacheline. (It
+> takes a little thinking, but draw a picture and think about the loop
+> termination condition and you'll see why.) Vincent, I believe
+> kern/sparc64/cache.S has the same problem... the fix is only two
+> lines, so finding a failing testcase is the only hard part. :)
 
-I use Python as an example. Suppose this code:
+Eight.  And when in doubt, better flush too much.
 
-def foo():
-  bar()
+> I found the failure by relinking GRUB above 96MB; I guess the lower
+> addresses were well-trafficked enough, at least as far as cacheline
+> congruence classes go. Why did I change the link address? Open
+> Firmware has a "claim" method in which a client program (that's us)
+> reserves memory for exclusive use. BootX, the Mac OS X bootloader,
+> claims almost every byte of memory up to 96MB, and it fails if GRUB
+> has claimed memory in the way.
 
-def bar()
-  baz()
-  print 'bar'
+Right, but you haven't made this change in CVS, I assume?
 
-def baz()
-  raise RuntimeError, 'baz'
+> (BTW, I commented out the "map" part of grub_claimmap(), and
+> everything works fine without it. If we can get a little more testing
+> with that, I will remove it entirely.)
 
-foo()
+Sure.  I don't even remember why we needed it in the first place.
 
-When executing this, Python does not print 'bar', because the exception rai=
-sed=20
-by baz is not caught by bar, and the control is immediately transferred to=
-=20
-foo.
+> Once I fixed the cache flushing bug, I was able to execute BootX
+> further than before. It displayed an icon indicating it could not find
+> OS X's kernel, which is expected because I had to copy BootX to a
+> separate partition with a supported filesystem to load it at all.
 
-In C, to emulate this behavior, we must do like this:
+Nice work!
 
-void
-foo (void)
-{
-  bar ();
-}
+> So Marco, any time you're ready with that HFS+ driver... ;) In the
+> meantime I will continue to try to find a way to load BootX without
+> linking at 96MB. It would be nice not to require 96MB of RAM to run
+> GRUB...
 
-void
-bar (void)
-{
-  baz ();
-  if (grub_errno !=3D GRUB_ERR_NONE)
-    return;
-  grub_printf ("bar\n");
-}
+Yeah, I'll let you know.  My guess is that it will take a week.  Can't
+you just copy the file to the wrapped HFS fs in the meanwhile, or is
+it too small?
 
-void
-baz (void)
-{
-  grub_error (GRUB_ERR_SOMETHING, "baz");
-}
+Can you describe your biarch change and how that affects the AMD64
+port?  Can I still crosscompile like I was used to?
 
-In other words, if you ignore an error set by calling a function and pass t=
-he=20
-control to another, it violates the semantics. So, strictly speaking, you=20
-must choose either of these when an error is set:
-
-=2D deciding to ignore the error explicitly by setting GRUB_ERRNO to=20
-GRUB_ERR_NONE
-
-=2D handling the error by returning to the higher level or dealing with the=
-=20
-error  locally (e.g. printing the error)
-
-We (at least I) sometimes violate this rule by intention when knowing that =
-it=20
-is safe to ignore an error, simply because it is too heavy to deal with=20
-errors all the time.
-
-In your situation, things are a bit complicated. In my opinion, all you sho=
-uld=20
-do is to save error information in a temporary place and reset it afterward=
-s.=20
-=46or example, you can define a function like this:
-
-void
-grub_error_push (void)
-{
-  /* Push the current error in a stack and clear GRUB_ERRNO.  */
-  ...
-}
-
-void
-grub_error_pop (void)
-{
-  /* Pop the previous error and set GRUB_ERRNO.  */
-  ...
-}
-
-I don't know if this should be stack-based or flat. For example, you can=20
-allocate space in a function and pass the pointer to a function which saves=
-=20
-current error information. In this case, functions should be named=20
-grub_error_save and grub_error_restore.
-
-The difficulty is that it is not very safe to use a heap to allocate space =
-to=20
-store error information, because such a memory allocation can generate=20
-another error (due to memory shortage). The possibility is low, but we must=
-=20
-still consider it.
-
-One way is to allocate such space in advance. For example, if we use the=20
-stack-based approach (personally I prefer this for consistency), instead of=
-=20
-allocating space dynamically, we can allocate it statically. That is, at=20
-linking time or at initialization time. This way limits the maximum number =
-of=20
-slots arbitrarily, but it should be enough for the reality (e.g. 10).
-
-What do you think?
-
-Okuji
+--
+Marco
 
 
 
