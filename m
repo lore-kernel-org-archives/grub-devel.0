@@ -1,37 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1El7tF-0003I5-CY
-	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2005 11:48:05 -0500
+	id 1El9qL-0003tE-HG
+	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2005 13:53:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1El7tD-0003Hp-Cn
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 11:48:03 -0500
+	id 1El9qJ-0003t4-Jn
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 13:53:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1El7tA-0003HF-6r
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 11:48:02 -0500
+	id 1El9qJ-0003ss-4G
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 13:53:11 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1El7t9-0003HC-R3
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 11:47:59 -0500
-Received: from [194.109.24.26] (helo=smtp-vbr6.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1El7uY-00050Y-HL
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 11:49:26 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr6.xs4all.nl (8.13.3/8.13.3) with ESMTP id jBAGlX2b009947
-	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 17:47:33 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1El9qI-0003sp-UM
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 13:53:11 -0500
+Received: from [66.187.233.31] (helo=mx1.redhat.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1El9ri-0007rx-LD
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 13:54:38 -0500
+Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
+	[172.16.52.254])
+	by mx1.redhat.com (8.12.11/8.12.11) with ESMTP id jBAIqiuw028362
+	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 13:52:44 -0500
+Received: from devserv.devel.redhat.com (devserv.devel.redhat.com
+	[172.16.58.1])
+	by int-mx1.corp.redhat.com (8.11.6/8.11.6) with ESMTP id jBAIqi120631
+	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 13:52:44 -0500
+Received: from localhost.localdomain (vpn83-133.boston.redhat.com
+	[172.16.83.133])
+	by devserv.devel.redhat.com (8.12.11/8.12.11) with ESMTP id
+	jBAIqihc014270
+	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 13:52:44 -0500
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by localhost.localdomain (8.13.5/8.13.4) with ESMTP id jBAIqgNf005129
+	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 13:52:43 -0500
+From: Peter Jones <pjones@redhat.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <c137d3989aac385f8cea48b90f10624f@penguinppc.org>
-	<87lkytnih3.fsf@xs4all.nl>
-	<0cb01399208c02264ffcc84d96bb80cf@penguinppc.org>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sat, 10 Dec 2005 17:47:37 +0100
-In-Reply-To: <0cb01399208c02264ffcc84d96bb80cf@penguinppc.org> (Hollis
-	Blanchard's message of "Sat, 10 Dec 2005 10:11:23 -0600")
-Message-ID: <87pso4nbkm.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: PPC update
+In-Reply-To: <200512100123.57552.okuji@enbug.org>
+References: <E93EC7D9-E7D1-4AE8-A98E-9D8967D20328@speakeasy.net>
+	<1134169667.4975.10.camel@localhost.localdomain>
+	<87vexxonh6.fsf@xs4all.nl> <200512100123.57552.okuji@enbug.org>
+Content-Type: text/plain
+Organization: Red Hat, Inc.
+Date: Sat, 10 Dec 2005 13:52:41 -0500
+Message-Id: <1134240761.10404.6.camel@localhost.localdomain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.4.2 (2.4.2-2) 
+Content-Transfer-Encoding: 7bit
+Subject: Re: GRUB2 Build on Mac OS X
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,60 +55,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Dec 2005 16:48:04 -0000
+X-List-Received-Date: Sat, 10 Dec 2005 18:53:11 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+On Sat, 2005-12-10 at 01:23 +0100, Yoshinori K. Okuji wrote:
+> On Saturday 10 December 2005 12:32 am, Marco Gerards wrote:
+> > Anyways, my primary concerns are making things work and moving
+> > forwards to something that is releasable.  Making GRUB work in a way
+> > so it works like everyone wants is secondary and not possible in
+> > practice.  Paranoid security is secondary to me, but if we can get it
+> > for free without making a mess of the code, that would be great.
+> 
+> Paranoid is called paranoid, because it is a disease. Many people tend to 
+> forget that things are always based on a tradeoff. If such an attempt as 
+> prohibiting all executable stacks is merely paranoid, we should not care 
+> about it.
 
->> Eight.  And when in doubt, better flush too much.
->
-> Eight lines?
-> http://cvs.savannah.gnu.org/viewcvs/grub/grub2/kern/powerpc/
-> cache.S.diff?tr1=1.1&tr2=1.2&r1=text&r2=text says it's two.
+Except NX isn't just paranoid.  In Fedora Core 3, 43% of our
+vulnerabilities did not apply to systems on which the hardware supported
+non-executable stacks.
 
-s/Eight/Right/ :-)
+It's not a trivial number, and it wasn't all things that you could
+predict without using some "hypothetical" examples.
 
-> My first approach was just to flush one extra line, but that failed
-> (DEFAULT CATCH) when accessing unmapped memory (i.e. past the end of
-> memory which had been claimed). The proper fix was simple anyways.
->
->>> I found the failure by relinking GRUB above 96MB; I guess the lower
->>> addresses were well-trafficked enough, at least as far as cacheline
->>> congruence classes go. Why did I change the link address? Open
->>> Firmware has a "claim" method in which a client program (that's us)
->>> reserves memory for exclusive use. BootX, the Mac OS X bootloader,
->>> claims almost every byte of memory up to 96MB, and it fails if GRUB
->>> has claimed memory in the way.
->>
->> Right, but you haven't made this change in CVS, I assume?
->
-> Of course not. You can see for yourself...
+Anyway, I certainly can't make you change the way you're doing
+something.  I can say that if upstream GRUB 2 requires executable stacks
+in userland (post-boot) processes, then neither Fedora Core nor RHEL can
+ship anything very close to the upstream version of GRUB 2, because we
+very seriously consider this practice to be a major security problem.
 
-Yeah, but it is quite hard to look where I am now... :-/
-
->> Yeah, I'll let you know.  My guess is that it will take a week.  Can't
->> you just copy the file to the wrapped HFS fs in the meanwhile, or is
->> it too small?
->
-> I have copied BootX there. The mach_kernel is 4MB though, which is too
-> large for my HFS partition, and I assume the root filesystem detection
-> code would get confused anyways...
-
-Perhaps you can adjust some variable in OF that points to the device
-you loaded it from or so...  Anyways, that is just a random thought
-while I have no clue how your code works.
-
->> Can you describe your biarch change and how that affects the AMD64
->> port?  Can I still crosscompile like I was used to?
->
-> http://cvs.savannah.gnu.org/viewcvs/grub/grub2/configure.ac.diff?
-> tr1=1.17&tr2=1.18&r1=text&r2=text
-
-Heh, that's code and not a description. ;)
-
-I was wondering why it was required, some background, etc.
-
---
-Marco
+-- 
+  Peter
 
 
 
