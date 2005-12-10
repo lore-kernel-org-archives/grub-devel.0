@@ -1,21 +1,21 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ElBrH-0001Rs-Tc
-	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2005 16:02:20 -0500
+	id 1ElC4d-0006wq-6P
+	for mharc-grub-devel@gnu.org; Sat, 10 Dec 2005 16:16:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ElBrF-0001PP-Hy
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 16:02:17 -0500
+	id 1ElC4b-0006wg-Ln
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 16:16:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ElBrE-0001Om-TS
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 16:02:17 -0500
+	id 1ElC4b-0006wU-6T
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 16:16:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ElBrE-0001Og-RB
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 16:02:16 -0500
-Received: from [194.109.24.28] (helo=smtp-vbr8.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ElBsf-0007xY-Ce
-	for grub-devel@gnu.org; Sat, 10 Dec 2005 16:03:45 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ElC4b-0006wR-3b
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 16:16:05 -0500
+Received: from [194.109.24.33] (helo=smtp-vbr13.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ElC61-00028b-Px
+	for grub-devel@gnu.org; Sat, 10 Dec 2005 16:17:34 -0500
 Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr8.xs4all.nl (8.13.3/8.13.3) with ESMTP id jBAL1nXC097145
-	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 22:01:49 +0100 (CET)
+	by smtp-vbr13.xs4all.nl (8.13.3/8.13.3) with ESMTP id jBALFcEC044081
+	for <grub-devel@gnu.org>; Sat, 10 Dec 2005 22:15:38 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
@@ -23,12 +23,12 @@ References: <435B72E9.6070603@nic.fi> <200511181206.49374.okuji@enbug.org>
 	<43836C33.5090508@nic.fi> <200511252125.29459.okuji@enbug.org>
 	<4387AC45.20208@nic.fi> <20051126153624.3b4f486f@synapse>
 	<43891089.1050403@nic.fi> <87ek4lq4ak.fsf@xs4all.nl>
-	<439AAE9A.3050504@nic.fi>
+	<439B3F1A.5070204@nic.fi>
 From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sat, 10 Dec 2005 22:01:53 +0100
-In-Reply-To: <439AAE9A.3050504@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
-	=?iso-8859-1?Q?inen's?= message of "Sat, 10 Dec 2005 12:31:54 +0200")
-Message-ID: <877jacmzsu.fsf@xs4all.nl>
+Date: Sat, 10 Dec 2005 22:15:42 +0100
+In-Reply-To: <439B3F1A.5070204@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
+	=?iso-8859-1?Q?inen's?= message of "Sat, 10 Dec 2005 22:48:26 +0200")
+Message-ID: <873bl0mz5t.fsf@xs4all.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
@@ -47,80 +47,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Dec 2005 21:02:17 -0000
+X-List-Received-Date: Sat, 10 Dec 2005 21:16:05 -0000
 
 Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
 
->> First of all I'd like to see some double buffering feature.  Will that
->> be somehow possible?  In that case we need functions like:
+>> I don't like using grub_uint*_t for parameters.  Just use normal
+>> integers instead.  These types just have to be used for ABIs and
+>> network and disk access.  In the case of APIs such types should be
+>> avoided.
 >>=20
->> - Switching to a buffer, making it visible.
->> - Selecting which buffer is used for output.
+>> So better use "int height" instead of "grub_uint32_t height".  This is
+>> especially important for portability and it serves no purpose.
 >
-> Yes, double buffering is possible of course ;) It's not even hard one.
-> There are some issues that must be decided.
+> Ok... grub_uint32_t is unsigned version, so would it be reasonable to
+> use unsigned int instead of int and do we assume that int is normally
+> signed, or should I explicitly write signed int or unsigned int?
+
+I would just used `int' and `unsigned int'.  It's just important that
+you don't explicitly use a specific amount of bits and leave that to
+the compiler.
+
+>> Is it possible to pass parameters like depth to grub_video_setup?
 >
-> Most important one is, what you want to do with double buffer, do you
-> want access to actual pixel data? Should this access be hidden or
-> emulated. What happens when there are different graphics modes. Do we
-> need to implement pixel data conversion layer.
+> Depth?... Are you thinking 3D-displays here :) ? Or are you building up
+> some kind of Z-buffering?
+
+Depth means the amount colors.  For example you can have a 16 bits
+depth, which means 65536 colors per pixel.
+
+>> Will it be possible for other users than the terminal to use these
+>> functions?  I think that would be nice.  But in that case a function
+>> should be used to redraw the screen.
 >
-> Or do you want only to hide some possible artifacts? Eg. having many
-> changes to whole screen per refresh cycle? Current idea was only draw to
-> screen when there is something new to draw.
+> Most of the functions could be used from scripts, only problem is that
+> scripts would need to handle different data types correctly (like bitmap
+> etc).
 
-Right, but in that case you can draw to another buffer and just
-switch.  Usually that switch changing a pointer or offset in a
-register of your video card.
+Of course.
 
-> Now if we assume that there will be double buffering then there is
-> problem where the actual data is stored. As we don't have fancy drivers
-> for each video card there, we must use provided features of VBE (or
-> similar interface).
+>> How would scrolling work if a background picture was used?
+>
+> I was planning that terminal would implement background picture
+> handling. And if there is a background picture that would scroll when
+> the screen is about to scroll. That area must be redrawn. Fanciest
+> option here would be that there would be graphical layers, but that is
+> more a "window manager issue" than a video driver issue.
 
-If double buffering is not available we have to make a copy of the
-buffer to the video memory.
+If you use double buffering, you can use a few buffers:
 
-> In banked modes, switching the bank can be slow, and if we require that
-> double buffer is store on video memory, accessing (read&write) can be
-> slow. It could also limit some modes from user as there is no room for
-> double buffer. And worst case is here that some implementations of VBE
-> can be buggy in this case... Ever seen div by zero from video bios ;) ?
+1) the background
+2) the text and whatever the console needs for output
+3) some buffer to which #1 is copied and #2 is copied (using 0 as
+   transparancy or so)
+4) The visible buffer
 
-AFAIK you can access all video memory from protected mode without bank
-switching.  Please correct me if I am wrong.  Anyways, we can always
-implement double buffering in software or make it optional or so.
+In that case you draw to buffer 2, prepare buffer 3.  When you want to
+show buffer 3 you switch it with buffer 4.
 
-> If we store this memory to host memory, then accessing it is fast, but
-> swapping the whole screen can be slow. We could of course implement some
-> dirty regions to optimize transfer time. Now if you want direct access
-> to frame buffer data (read&write) then who is responsible to make sure
-> pixel data is correct for the display? Do we need to convert pixel data
-> on transfer?
-
-In that case the pixel data should be correct for the display so it
-can be directly copied.
-
-Anyways, if the hardware is capable of doing double buffer, I would
-prefer that to avoid flickering.  It could be optional or so.  But it
-would be nice if the option is there.
-
-> My idea was following in current implementation:
-> - Supply basic operations on video driver
-> - If there is complex graphics needed, use bitmap (it would have
-> transparency support)
-
-How would it support transparency?
-
-> - When bitmap is loaded, it would be converted to device compatible bitmap
-
-Sounds sane.
-
-> - If there is a need to generate bitmap data, it should be done in
-> emulated pixel buffer (something like R8G8B8A8) and then converted to
-> device compatible bitmap.
-
-Ok.
+What do you think of that?
 
 --
 Marco
