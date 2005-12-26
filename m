@@ -1,40 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Eqa3C-0004qq-HQ
-	for mharc-grub-devel@gnu.org; Sun, 25 Dec 2005 12:52:54 -0500
+	id 1EqhF8-0001OS-Jp
+	for mharc-grub-devel@gnu.org; Sun, 25 Dec 2005 20:33:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Eqa3B-0004ql-Ki
-	for grub-devel@gnu.org; Sun, 25 Dec 2005 12:52:53 -0500
+	id 1EqhF6-0001Nr-PB
+	for grub-devel@gnu.org; Sun, 25 Dec 2005 20:33:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Eqa3B-0004qY-6l
-	for grub-devel@gnu.org; Sun, 25 Dec 2005 12:52:53 -0500
+	id 1EqhF4-0001MD-AF
+	for grub-devel@gnu.org; Sun, 25 Dec 2005 20:33:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Eqa3B-0004qV-4b
-	for grub-devel@gnu.org; Sun, 25 Dec 2005 12:52:53 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Eqa2r-0004EI-9W
-	for grub-devel@gnu.org; Sun, 25 Dec 2005 12:52:33 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id A3DF83C87726F
-	for <grub-devel@gnu.org>; Sun, 25 Dec 2005 19:18:04 +0100 (CET)
-Received: from ip6-localhost (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 7E1813C87726E
-	for <grub-devel@gnu.org>; Sun, 25 Dec 2005 19:18:04 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 25 Dec 2005 18:51:36 +0100
-User-Agent: KMail/1.7.2
-References: <200512251840.52718.okuji@enbug.org>
-In-Reply-To: <200512251840.52718.okuji@enbug.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EqhF3-0001M3-1i
+	for grub-devel@gnu.org; Sun, 25 Dec 2005 20:33:37 -0500
+Received: from [81.228.11.98] (helo=pne-smtpout1-sn1.fre.skanova.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EqhEm-0002EN-NG
+	for grub-devel@gnu.org; Sun, 25 Dec 2005 20:33:20 -0500
+Received: from [80.222.173.234] (80.222.173.234) by
+	pne-smtpout1-sn1.fre.skanova.net (7.2.069.1)
+	id 43ABF3300008E423 for grub-devel@gnu.org;
+	Mon, 26 Dec 2005 02:32:20 +0100
+Message-ID: <43AF483C.2080102@nic.fi>
+Date: Mon, 26 Dec 2005 03:32:44 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.4.1 (Windows/20051006)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200512251851.37094.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.531606, version=0.17.2
-Subject: Re: GRUB 1.92 is released
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.93.0.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+Subject: Need for VBE helper functions?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,19 +39,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Dec 2005 17:52:53 -0000
+X-List-Received-Date: Mon, 26 Dec 2005 01:33:41 -0000
 
-I'm sorry that I didn't play any major role in this release. Today, I and 
-Marco fixed some fatal bugs, and decided to release it, according to the 
-planning.
+Hi,
 
-Since the main goals were not finished at all, the next release will succeed 
-them. I'll work on Multiboot-related stuff continuously. Look at this page 
-for more details:
+I have been making video driver for VBE and currently at beginning of
+that file there are codes for those VBE helpers defined in
+(include/grub/i386/pc/vbe.h). As I had some issues with mixing them with
+each other I renamed all kernel stubs like from grub_vbe_* to
+grub_vbe_bios_* so they cannot be easily mixed.
 
-http://grub.enbug.org/ReleasePlanning
+I was thinking that is there a still need to have those helper functions
+at all there? If they will be there I will use them from driver code, if
+not, I will integrate the functionality to driver code. By integrating
+the code to driver it would make that driver file more easier to read,
+but then we lose option to use those helpers directly. One option is to
+move them elsewhere, but then there is a problem what is the module name
+and where.
 
-Happy Christmas,
-Okuji
+I will update shortly (tomorrow most likely) wiki with results of the
+newest API design round. After I think it is correct I will concentrate
+on enhancing the terminal code to make use of newly added functionality.
+
+Thanks,
+Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
 
