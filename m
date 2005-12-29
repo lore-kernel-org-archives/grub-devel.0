@@ -1,47 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ErWOC-0000sB-9W
-	for mharc-grub-devel@gnu.org; Wed, 28 Dec 2005 03:10:29 -0500
+	id 1Es1Dw-0007Xk-Je
+	for mharc-grub-devel@gnu.org; Thu, 29 Dec 2005 12:05:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ErWO7-0000ru-7y
-	for grub-devel@gnu.org; Wed, 28 Dec 2005 03:10:23 -0500
+	id 1Es1Du-0007Xd-Rx
+	for grub-devel@gnu.org; Thu, 29 Dec 2005 12:05:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ErWO2-0000rc-Ho
-	for grub-devel@gnu.org; Wed, 28 Dec 2005 03:10:20 -0500
+	id 1Es1Dq-0007We-8f
+	for grub-devel@gnu.org; Thu, 29 Dec 2005 12:05:54 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ErWO0-0000rW-P6
-	for grub-devel@gnu.org; Wed, 28 Dec 2005 03:10:17 -0500
-Received: from [66.187.233.31] (helo=mx1.redhat.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1ErWO9-0000K7-9V
-	for grub-devel@gnu.org; Wed, 28 Dec 2005 03:10:25 -0500
-Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
-	[172.16.52.254])
-	by mx1.redhat.com (8.12.11/8.12.11) with ESMTP id jBS88oXa015785
-	for <grub-devel@gnu.org>; Wed, 28 Dec 2005 03:08:50 -0500
-Received: from devserv.devel.redhat.com (devserv.devel.redhat.com
-	[172.16.58.1])
-	by int-mx1.corp.redhat.com (8.11.6/8.11.6) with ESMTP id jBS88o109945
-	for <grub-devel@gnu.org>; Wed, 28 Dec 2005 03:08:50 -0500
-Received: from localhost.localdomain (vpn83-144.boston.redhat.com
-	[172.16.83.144])
-	by devserv.devel.redhat.com (8.12.11/8.12.11) with ESMTP id
-	jBS88n0m009741
-	for <grub-devel@gnu.org>; Wed, 28 Dec 2005 03:08:49 -0500
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by localhost.localdomain (8.13.5/8.13.4) with ESMTP id jBS88lRm026617
-	for <grub-devel@gnu.org>; Wed, 28 Dec 2005 03:08:48 -0500
-From: Peter Jones <pjones@redhat.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87aces8b7k.fsf@xs4all.nl>
-References: <14954CF8-129C-4272-BAA4-762807DE765D@speakeasy.net>
-	<87aces8b7k.fsf@xs4all.nl>
-Content-Type: text/plain
-Organization: Red Hat, Inc.
-Date: Wed, 28 Dec 2005 03:08:45 -0500
-Message-Id: <1135757326.25959.10.camel@localhost.localdomain>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Es1Dp-0007WR-VF
+	for grub-devel@gnu.org; Thu, 29 Dec 2005 12:05:50 -0500
+Received: from [80.190.231.112] (helo=khepri.openbios.org)
+	by monty-python.gnu.org with esmtp
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.34) id 1Es1ED-0005cu-2I
+	for grub-devel@gnu.org; Thu, 29 Dec 2005 12:06:13 -0500
+Received: from stepan by khepri.openbios.org with local (Exim 4.51)
+	id 1Es1CQ-0007kL-1k; Thu, 29 Dec 2005 18:04:22 +0100
+Date: Thu, 29 Dec 2005 18:04:22 +0100
+From: Stefan Reinauer <stepan@openbios.org>
+To: Svante Signell <svante.signell@telia.com>, linuxbios@openbios.org,
+	grub-devel@gnu.org
+Message-ID: <20051229170421.GA21280@openbios.org>
+References: <1135872727.6254.11.camel@em2.my.own.domain>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.5.3 (2.5.3-1) 
-Content-Transfer-Encoding: 7bit
-Subject: Re: Nested Function Patches
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1135872727.6254.11.camel@em2.my.own.domain>
+X-Operating-System: Linux 2.6.14-20051104171614-smp on an x86_64
+User-Agent: Mutt/1.5.9i
+X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
+	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
+Cc: 
+Subject: Re: GRUB vs LinuxBIOS question
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,30 +44,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Dec 2005 08:10:24 -0000
+X-List-Received-Date: Thu, 29 Dec 2005 17:05:55 -0000
 
-On Fri, 2005-12-23 at 09:33 +0100, Marco Gerards wrote:
-> Andre Smith <andre-smith@speakeasy.net> writes:
-> 
-> > As I mentioned before, Apple has disabled nested function support for
-> > GRUB2. Would the group be willing to accept patches addressing this
-> > issue? I would like to see GRUB2 on Mac OS X. I do have a very simple
-> > patch for help.c, and I would like continue the work with the groups
-> > blessing.
-> 
-> You can better send a patch to the apple folks, they broke nested
-> functions.  See the previous discussion about this on the mailinglist.
+Hi Svante,
 
-That's taking the very unrealistic point of view that using nested
-functions isn't broken.  It is, in a great many ways which have already
-been discussed in depth, and which you've, rather disturbingly, chosen
-to ignore.  Using "features" which require an executable stack is still
-just a bad idea.
+* Svante Signell <svante.signell@telia.com> [051229 17:12]:
+> I'm currently reading the mailing list archives on GRUB V2 and LinuxBIOS
+> development. Can somebody please enlighten me on the interfaces between
+> the two development projects. 
 
-It's too bad that the grub project has chosen to ignore the pragmatic
-implications of code structure and style.
--- 
-  Peter
+I've only been marginally following grub2 development, but the short
+answer is: There are no interfaces at all at the moment. The somewhat
+longer answer is: From the LinuxBIOS perspective, this is not a bad
+thing, as LinuxBIOS tries to keep it's interfaces as small as possible.
+There are only two "transitions" between LinuxBIOS and a "client":
+
+  1) LinuxBIOS comes with an ELF loader that can load any static self
+     contained ELF binary from flash and execute it. This means a single
+     binary containing all grub parts that are needed to boot an OS
+     could be packed together with LinuxBIOS and burned to flash. So
+     far: in theory. 
+
+  2) There is a mechanism to pass information from LinuxBIOS to the
+     outside world called the "LinuxBIOS table". This table contains
+     internal information about the BIOS, such as the possible CMOS 
+     settings, the RAM map of the machine, etc (there's also E820, 
+     PIRQ, MPTABLE and ACPI).
+
+NOTE: LinuxBIOS does not provide any "legacy bios interrupt callbacks",
+so no client can call back into the bios to load stuff from the hard
+disk. This means a client has to provide a driver for this that accesses
+the hardware, not the BIOS. This is why I wrote "in theory" above.
+
+> In an ideal world one should have open source, or preferably free
+> software solutions, for the BIOS code too.  
+
+Check out www.linuxbios.org and www.openbios.org. From your definition
+there exists a small "ideal world" and we are working on making this
+available on a much wider basis.
+
+> Are there any overlaps in functionality that could be synchronised
+> between the groups? 
+
+Basically no. Instead, they both could go hand in hand very well with
+only little effort. LinuxBIOS only initializes the hardware and passes
+control to a program running in flash which we generally call a
+"payload". http://www.linuxbios.org/index.php/Payloads
+
+
+There are a couple of payloads available for LinuxBIOS:
+
+   * OpenBIOS (www.openbios.org)
+   * ADLO (http://www.linuxbios.org/index.php/ADLO)
+   * etherboot (http://www.linuxbios.org/index.php/Etherboot)
+   * FILO (http://www.linuxbios.org/index.php/FILO)
+
+I have been working on taking the grub1 frontend and packing it into FILO 
+a while ago. So you can use a grub user interface easily with LinuxBIOS
+already (with a reduced function set. patches welcome)
+
+> Is anything tutorial-like written explaining the different
+> functionality of the (Linux)BIOS (CPU, memory, peripheral
+> initialisation, etc) and GRUB (kernel loading, transfer of control to
+> kernel etc).
+
+Speaking for the LinuxBIOS project, the information on www.linuxbios.org 
+is getting more and more complete, but we are always seeking to improve
+the information there. If you are missing something, drop us a note and
+we will try to fix it.
+
+Regards,
+   Stefan
+
 
 
 
