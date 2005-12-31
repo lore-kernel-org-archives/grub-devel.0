@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EskqV-0004YJ-Of
-	for mharc-grub-devel@gnu.org; Sat, 31 Dec 2005 12:48:47 -0500
+	id 1Esoor-0002n8-2P
+	for mharc-grub-devel@gnu.org; Sat, 31 Dec 2005 17:03:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EskqS-0004Wz-Pq
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:48:45 -0500
+	id 1Esooo-0002lL-VF
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 17:03:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EskqR-0004Vr-HH
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:48:43 -0500
+	id 1Esooh-0002gl-2N
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 17:03:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EskqR-0004VW-0q
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:48:43 -0500
-Received: from [194.109.24.33] (helo=smtp-vbr13.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EskrA-00006t-D2
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:49:28 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr13.xs4all.nl (8.13.3/8.13.3) with ESMTP id jBVHlAde027042
-	for <grub-devel@gnu.org>; Sat, 31 Dec 2005 18:47:10 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Esoog-0002gc-SK
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 17:03:10 -0500
+Received: from [209.86.89.61] (helo=smtpauth01.mail.atl.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EsopS-0002lJ-1I
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 17:03:58 -0500
+Received: from [63.246.184.80] (helo=[192.168.0.100])
+	by smtpauth01.mail.atl.earthlink.net with asmtp (Exim 4.34)
+	id 1EsonA-0002DJ-KF
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 17:01:36 -0500
+Mime-Version: 1.0 (Apple Message framework v623)
+In-Reply-To: <E1EqYHm-0001Wi-H3@savannah.gnu.org>
+References: <E1EqYHm-0001Wi-H3@savannah.gnu.org>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <c55100e19fd6024444e9ac3126247948@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Sat, 31 Dec 2005 16:01:28 -0600
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <43B6BA3C.1010909@gentoo.org>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sat, 31 Dec 2005 18:47:13 +0100
-In-Reply-To: <43B6BA3C.1010909@gentoo.org> (Petteri =?iso-8859-1?Q?R=E4ty'?=
-	=?iso-8859-1?Q?s?= message of "Sat, 31 Dec 2005 19:05:00 +0200")
-Message-ID: <87u0cp9n1a.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: Executable stacks
+X-Mailer: Apple Mail (2.623)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec792170edcd8a4b7c601b685bd5b3caf696350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.80
+Subject: Re: HFS+ support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,29 +42,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Dec 2005 17:48:45 -0000
+X-List-Received-Date: Sat, 31 Dec 2005 22:03:19 -0000
 
-Petteri R=E4ty <betelgeuse@gentoo.org> writes:
+On Dec 25, 2005, at 9:59 AM, Marco Gerards wrote:
 
-> Hello. GRUB2 contains executable stacks. Usually these are not needed
-> and can be easily fixed.
+> 	Add support for Apple HFS+ filesystems.
 
-It's funny that you mention this now. :-)
+Thanks very much for committing this!
 
-There have been a lot of reports about this already, see the
-mailinglist archives.  Because of this I have added a page to the
-wiki, which I just finished a few seconds ago:
+However, all normal HFS+ filesystems are wrapped in a plain HFS 
+filesystem. Therefore, the HFS+ filesystem code is never used, and 
+instead we get the "Where_have_all_my_files_gone?" HFS crap. How can we 
+fix this?
 
-http://grub.enbug.org/NestedFunctions
-
-Please proofread it to make sure the facts are correct.  Although this
-is a wiki, I hope people don't just change it so it reflects their
-opinion instead of the facts I carefully added to this page.  I am
-saying this because people for some reason are a bit fanatic about
-this issue. ;-)
-
---
-Marco
+-Hollis
 
 
 
