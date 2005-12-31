@@ -1,34 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EskBr-0005XK-Ga
-	for mharc-grub-devel@gnu.org; Sat, 31 Dec 2005 12:06:47 -0500
+	id 1Esk9B-0004dI-VH
+	for mharc-grub-devel@gnu.org; Sat, 31 Dec 2005 12:04:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EskBl-0005UB-8h
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:06:41 -0500
+	id 1Esk91-0004a2-GM
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:03:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EskBi-0005Su-87
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:06:39 -0500
+	id 1Esk8x-0004Ys-Ea
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:03:48 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EskBh-0005Sk-34
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:06:37 -0500
-Received: from [195.197.172.116] (helo=gw02.mail.saunalahti.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EskCQ-0002Ok-1H
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:07:22 -0500
-Received: from [192.168.150.87] (YYYMMMCCII.dsl.saunalahti.fi [85.76.10.103])
-	by gw02.mail.saunalahti.fi (Postfix) with ESMTP id B7E6CE2D06
-	for <grub-devel@gnu.org>; Sat, 31 Dec 2005 19:05:02 +0200 (EET)
-Message-ID: <43B6BA3C.1010909@gentoo.org>
-Date: Sat, 31 Dec 2005 19:05:00 +0200
-From: =?UTF-8?B?UGV0dGVyaSBSw6R0eQ==?= <betelgeuse@gentoo.org>
-User-Agent: Mozilla Thunderbird 1.0.7 (X11/20051206)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Esk8v-0004Xz-2Y
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:03:45 -0500
+Received: from [194.109.24.27] (helo=smtp-vbr7.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Esk9d-0001tD-VX
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:04:30 -0500
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by smtp-vbr7.xs4all.nl (8.13.3/8.13.3) with ESMTP id jBVH2CBN011621
+	for <grub-devel@gnu.org>; Sat, 31 Dec 2005 18:02:12 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.92.0.0
-OpenPGP: url=http://users.tkk.fi/~praty/public.asc
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="------------enigC36D3A8675AB5A5BBE4D88FC"
-Subject: Executable stacks
+References: <43B1DD7E.5090905@omniflux.com>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Sat, 31 Dec 2005 18:02:15 +0100
+In-Reply-To: <43B1DD7E.5090905@omniflux.com> (omniflux+lists@omniflux.com's
+	message of "Tue, 27 Dec 2005 17:34:06 -0700")
+Message-ID: <87y8219p48.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: [PATCH] User definable terminfo support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,50 +42,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Dec 2005 17:06:43 -0000
+X-List-Received-Date: Sat, 31 Dec 2005 17:03:54 -0000
 
-This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
---------------enigC36D3A8675AB5A5BBE4D88FC
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Omniflux <omniflux+lists@omniflux.com> writes:
 
-Hello. GRUB2 contains executable stacks. Usually these are not needed
-and can be easily fixed.
+Hi,
 
-betelgeuse@pena ~/checkouts/grub2 $ scanelf -qeR .
-RWX --- ---  ./grub-setup
-!WX --- ---  ./pxeboot_img-boot_i386_pc_pxeboot.o
-RWX --- ---  ./grub-emu
-!WX --- ---  ./kernel_img-kern_i386_pc_startup.o
-RWX --- ---  ./grub-probefs
-!WX --- ---  ./boot_img-boot_i386_pc_boot.o
-RWX --- RWX  ./kernel.exec
---- --- RWX  ./diskboot.exec
-!WX --- ---  ./normal_mod-normal_i386_setjmp.o
-!WX --- ---  ./diskboot_img-boot_i386_pc_diskboot.o
---- --- RWX  ./pxeboot.exec
---- --- RWX  ./boot.exec
+Thanks a lot for your patch!
 
-http://www.gentoo.org/proj/en/hardened/gnu-stack.xml
-This document is very helpful in fixing this problem.
+> terminfo-definition-support.diff
+>   * term/terminfo.c: Replaced static vt100 definition with user
+> definable definition support.
+>   * include/grub/terminfo.h (grub_terminfo_get_current): Removed.
+>   (grub_terminfo_set_current): Likewise
 
-Regards,
-Petteri
+Is it possible to do this in a GRUB env. variable, like:
 
---------------enigC36D3A8675AB5A5BBE4D88FC
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+set TERM=vt100
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2 (GNU/Linux)
-Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
+And perhaps one variable or function to set the possible terminal
+descriptions.  I think that would be easier for the user to do it this
+way.
 
-iD8DBQFDtro+cxLzpIGCsLQRAj/VAKCMSiE3X9j2J7bZRoU/Kuq/VpfbSACePzHg
-SIDJw4AYQ3snhW764GetzCI=
-=bPAr
------END PGP SIGNATURE-----
+> As with the previous serial patch, some code here is based on the
+> terminfo support from GRUB Legacy. Any mistakes, however, are mine. :)
+>
+> I would appreciate comments and suggestions, especially for the short
+> parameter selection for the reverse video and cursor options.
+>
+> I tried not using a short parameter, but state[x].set does not get set
+> in that case, or I tried incorrectly.
 
---------------enigC36D3A8675AB5A5BBE4D88FC--
+Sure, I'll look at this code after the weekend.  The feedback I will
+give will be more useful than the feedback above...  Can you provide a
+ChangeLog entry so the patch can be reviewed and applied?  See the GNU
+Coding Standards (GCS) for information about how to write a changelog
+entry.  If you have questions about this, feel free to contact me.
+
+> Also can someone point me to instructions for creating a menu so that
+> I may test other then the command line?
+
+At the moment I am working on the menu code, so the syntax will be
+changed really soon.  But at the moment you can do something like:
+
+title foo
+linux /vmlinux ...
+
+title bar
+...
+
+Thanks,
+Marco
+
 
 
