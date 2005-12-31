@@ -1,38 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EsSR8-00072q-CD
-	for mharc-grub-devel@gnu.org; Fri, 30 Dec 2005 17:09:22 -0500
+	id 1EsVjq-0008Jp-Q4
+	for mharc-grub-devel@gnu.org; Fri, 30 Dec 2005 20:40:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EsSR6-00072f-8S
-	for grub-devel@gnu.org; Fri, 30 Dec 2005 17:09:20 -0500
+	id 1EsVjp-0008JS-BG
+	for grub-devel@gnu.org; Fri, 30 Dec 2005 20:40:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EsSR4-00072S-Lj
-	for grub-devel@gnu.org; Fri, 30 Dec 2005 17:09:20 -0500
+	id 1EsVjn-0008JG-NT
+	for grub-devel@gnu.org; Fri, 30 Dec 2005 20:40:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EsSR4-00072P-Al
-	for grub-devel@gnu.org; Fri, 30 Dec 2005 17:09:18 -0500
-Received: from [194.109.24.26] (helo=smtp-vbr6.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EsSRe-00019Q-MP
-	for grub-devel@gnu.org; Fri, 30 Dec 2005 17:09:55 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr6.xs4all.nl (8.13.3/8.13.3) with ESMTP id jBUM7lA8056361;
-	Fri, 30 Dec 2005 23:07:48 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <59521b110512301020j3dd937afs5bd016bbbebb1b17@mail.gmail.com>
-	<874q4qcm4i.fsf@xs4all.nl>
-	<c7dddeaa0512301349h6ef7e69aj813ea6798c17d01b@mail.gmail.com>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Fri, 30 Dec 2005 23:07:48 +0100
-In-Reply-To: <c7dddeaa0512301349h6ef7e69aj813ea6798c17d01b@mail.gmail.com>
-	(Cyril Plisko's message of "Fri, 30 Dec 2005 23:49:26 +0200")
-Message-ID: <87slsab5mz.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EsVjn-0008JD-KJ
+	for grub-devel@gnu.org; Fri, 30 Dec 2005 20:40:51 -0500
+Received: from [81.228.11.98] (helo=pne-smtpout1-sn1.fre.skanova.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EsVkP-000667-On
+	for grub-devel@gnu.org; Fri, 30 Dec 2005 20:41:29 -0500
+Received: from [80.222.173.234] (80.222.173.234) by
+	pne-smtpout1-sn1.fre.skanova.net (7.2.069.1)
+	id 43B539020001B043 for grub-devel@gnu.org;
+	Sat, 31 Dec 2005 02:39:19 +0100
+Message-ID: <43B5E16A.8090505@nic.fi>
+Date: Sat, 31 Dec 2005 03:39:54 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.5 (Windows/20051201)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Cc: powerpc-discuss@opensolaris.org
-Subject: Re: grub2 multiboot for ppc and system initalization
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.93.2.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+Subject: Update on video subsystem draft
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,43 +39,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Dec 2005 22:09:20 -0000
+X-List-Received-Date: Sat, 31 Dec 2005 01:40:53 -0000
 
-Cyril Plisko <cyril.plisko@gmail.com> writes:
+I have made some updates to wiki . Changed some parameters from
+grub_[u]int32_t to standard C types ([unsigned] int). Added functions
+used to manage and use render targets.
 
->>
->> > As in x86 and sparc, the multiboot strap is basically not the real kernel,
->> > but a loader to load ramdisk and initializer of system before exitto unix
->> > module. Here comes several choices about the system initialization:
->>
->> Can you explain that?  Usually the kernel loaded by multiboot *is* a
->> real kernel.  So I don't understand what you mean.  Perhaps you are
->> confused by a single implementation.
->
-> I think Noah is talking about Solaris x86. Indeed Solaris x86 provides
-> multiboot compliant program which is not a real kernel, but rather an
-> aux module which assembles the kernel from the archive loaded by
-> GRUB. Anyway, that is a "single implementation" case.
+Here is the URL there:
+http://grub.enbug.org/VideoSubsystem
 
-Oh, I see.  But this is not the case for other kernels.  For example
-the Hurd loads GNU Mach as the kernel and passes some modules which
-are used as userspace servers.  Most other multiboot kernels have a
-similar approach.  But for example the Hurd on L4 takes a different
-approach.
+I also decided to release sneak peak of current version for those
+wanting to see what there is currently.
 
->> > 3. grub2 network is not available (Marco planned to work on it on Feb as
->> > posted from grub wiki), shall we port the solaris network stack
->> > (src/stand/lib) for grub or wait?
->>
->> Please wait and who is we?
->
-> I believe that "we" would be Solaris/PPC developers. Some of us are on
-> this list.
+WARNING! This sneak peak is not usable and is only released in order to
+get feedback of its functionality. It is not optimized in any way at the
+moment and contains debug code that will slow it down and render
+unnecessary debug pixels. Also note that code is not synched lately with
+CVS so other parts is not up to date.
 
-Oh, ok...  Nice to have you folks around. :-)
+There is currently some issues with videoterm, screen is only rendered
+when terminal refresh is called. Actually I would like to get more
+information what each terminal function is supposed to do and how they
+should be used. At the moment you have to blindly write commands at this
+point as command line is not refreshed all the time :).
 
---
-Marco
+I would like to have some feedback on following areas:
+- Is there all needed video API's present? If not give a description
+what functionality is required and let's see where that should be
+implemented.
+- You are of course free to provide optimization ideas. At this point I
+have only considered dirty regions.
+- What would be a good way to debug code like this :)... I have VMware
+running here and could use one of it's devices to get debug messages but
+at the moment there is no code to support this.
+- Other issues?
 
+Here is the URL for sneak peak:
+http://jumi.lut.fi/~vjaaskel/grub2/grub2-video-20051231.tar.gz
+
+Quick guide:
+# mkdir grubtmp
+# cd grubtmp
+tar -xzvf grub2-video-20051231.tar.gz
+# Please study makegrub script if it needs some changes for your system.
+cd grub2.video
+./configure
+make
+../makegrub
+
+Thanks,
+Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
 
