@@ -1,36 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Esjhq-0004Ng-6l
-	for mharc-grub-devel@gnu.org; Sat, 31 Dec 2005 11:35:46 -0500
+	id 1Esjxy-0000x0-9A
+	for mharc-grub-devel@gnu.org; Sat, 31 Dec 2005 11:52:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Esjhn-0004NG-FN
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:35:43 -0500
+	id 1Esjxp-0000s2-HS
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:52:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Esjhl-0004Mt-HL
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:35:42 -0500
+	id 1Esjxn-0000qD-EA
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:52:16 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Esjhl-0004Mk-6z
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:35:41 -0500
-Received: from [194.109.24.24] (helo=smtp-vbr4.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EsjiT-0005g7-US
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:36:26 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Esjxl-0000oN-Bl
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:52:13 -0500
+Received: from [194.109.24.34] (helo=smtp-vbr14.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EsjyU-0008Na-5i
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:52:58 -0500
 Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr4.xs4all.nl (8.13.3/8.13.3) with ESMTP id jBVGY85R083444
-	for <grub-devel@gnu.org>; Sat, 31 Dec 2005 17:34:08 +0100 (CET)
+	by smtp-vbr14.xs4all.nl (8.13.3/8.13.3) with ESMTP id jBVGodRR042980;
+	Sat, 31 Dec 2005 17:50:40 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <43B5E16A.8090505@nic.fi>
+References: <59521b110512301020j3dd937afs5bd016bbbebb1b17@mail.gmail.com>
+	<874q4qcm4i.fsf@xs4all.nl>
+	<59521b110512302157u1547ebf5ud579802234811e18@mail.gmail.com>
+	<87k6dlbcnz.fsf@xs4all.nl>
+	<59521b110512310832p619a9d19w3f3e211ba1878c11@mail.gmail.com>
 From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sat, 31 Dec 2005 17:34:11 +0100
-In-Reply-To: <43B5E16A.8090505@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
-	=?iso-8859-1?Q?inen's?= message of "Sat, 31 Dec 2005 03:39:54 +0200")
-Message-ID: <877j9lb4zg.fsf@xs4all.nl>
+Date: Sat, 31 Dec 2005 17:50:43 +0100
+In-Reply-To: <59521b110512310832p619a9d19w3f3e211ba1878c11@mail.gmail.com>
+	(Noah yan's message of "Sat, 31 Dec 2005 10:32:21 -0600")
+Message-ID: <873bk9b47w.fsf@xs4all.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: Update on video subsystem draft
+Cc: powerpc-discuss@opensolaris.org
+Subject: Re: grub2 multiboot for ppc and system initalization
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,62 +47,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Dec 2005 16:35:44 -0000
+X-List-Received-Date: Sat, 31 Dec 2005 16:52:20 -0000
 
-Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
+Noah yan <noah.yan@gmail.com> writes:
 
-Hi Vesa,
+>> Right.  Have you considered just waiting for multiboot 2 instead of
+>> using a standard that is not a standard?  I assume multiboot 2 will be
+>> there in some months or so...
+>
+> currently, it is enough that grub2 can load a kernel and jump to it (whether
+> multiboot or not), saving efforts for coding in low-level devices, fs and
+> open firmware. When grub2 and multiboot is ready, we definitely want
+> to make it multiboot compliant. we also hope that network support is
+> available in grub2 soon.
 
-> I have made some updates to wiki . Changed some parameters from
-> grub_[u]int32_t to standard C types ([unsigned] int). Added functions
-> used to manage and use render targets.
+Both are actively being worked on.  Both can take some time.
 
-Nice.  I am not really sure what a render target exactly is.  It would
-be really nice if this could be added to the documentation.
+> This is just my thoughts, and other guys from polaris developers may have
+> other comments.
 
-> Here is the URL there:
-> http://grub.enbug.org/VideoSubsystem
+Sure, they can tell us.  Although I have no idea what the differences
+between the projects are.
 
-Nice.  I can change some of the coding style so it matches the GCS if
-you do not mind.  I am not at home now, I'll do that when I am back
-home.
+>> Oh, right.  It is something we can think about for multiboot 2.  The
+>> main idea behind multiboot is providing information the kernel can not
+>> get in another sane way or do things otherwise not really possible.
+>> So that is what you have to keep in mind.
+>
+> That is good, but to use them will make the kernel not to be loaded by other
+> non-multiboot loader (I am not 100% confident of this comment). So in
+> multiboot standard, it would be great that the mulitboot-compliant kernel
+> can be standardalone (if posibble).
 
-> There is currently some issues with videoterm, screen is only rendered
-> when terminal refresh is called. Actually I would like to get more
-> information what each terminal function is supposed to do and how they
-> should be used. At the moment you have to blindly write commands at this
-> point as command line is not refreshed all the time :).
+Agreed, if something can be implemented according to the standard it
+should work on other implementations of the standard.  If one portion
+of the standard can be interpreted in multiple ways, the section
+should be clarified.  But for now we just have to wait for the
+standard because it does not exist yet. ;-)
 
-Right, and this behavior should not be changed.  This approach
-drastically improves performance for some terminal, I think the same
-is true for the frame buffer, right?
+> If you really have requirements for the new multiboot or problems with
+> GRUB 2, please tell us. :-)
+>
+> Hum, I do have problems and questions currently. I tried to cross-compile
+> the grub2 on a solaris x86 for ppc architecture and cannot make it.
+> It seems that some codes use standard system and libc headers that cause the
+> compilig fail. I clean some of them (such as stdint.h to types.h,
+> alloca.hto grub_alloca.h), but I cannot clean the code that is
+> generated by yacc on
+> normal.py, so is grub2 going to clean up those usage?
 
-> I would like to have some feedback on following areas:
-> - Is there all needed video API's present? If not give a description
-> what functionality is required and let's see where that should be
-> implemented.
+How did you cross-compile?  If it is the bison code, I'll certainly
+have a look at it.  I usually use cross-compiling myself, although I
+need to setup a new cross-compiler again...
 
-I'll look over it Monday, but it looks that way for now.  If we miss
-something we can always add it, but it is easier to do that now, of
-course.
+> On my mahcine(PowerMac G4) that have two IDE disks, the grub ls command
+> lists some devices, such as ide@, (hd,0), ... (hd, 5), (ultra0,0), ...
+> (ultra0, 5), (ultra1, 0), (ultra1, 1), ....  and I can access the "hd"
+> device and fs (they are ext2), but I cannot access the second one, which has
+> a Solaris2 partiton with solaris disklabel, is the ultra1 the second disk in
+> the list output? Is the solaris disk label supported currently so that I can
+> access via something like (hd1, 0, a)?
 
-> - You are of course free to provide optimization ideas. At this point I
-> have only considered dirty regions.
+Right, I see the issue.  Solaris disk labels are supported AFAIK, but
+not recursively.  I think there are many similar examples just like
+this one.  I will add this to the todo list so we will not forget
+about this.  It is important to do this in a generic way...  I'll
+contact you about this later, but my todo is a bit full now. ;-)
 
-Ok.
-
-> - What would be a good way to debug code like this :)... I have VMware
-> running here and could use one of it's devices to get debug messages but
-
-For a GNU project VMWare is absolutely not an option.  You are of
-course free to do whatever you like, but it is not something that can
-be documented.
-
-What I have in mind is extending grub-emu so we can use grub-emu+XFree
-to debug the video code.  I could have a look next Monday what needs
-to be done in order to accomplish that.
-
-Thanks,
+--
 Marco
 
 
