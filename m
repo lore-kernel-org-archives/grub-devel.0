@@ -1,40 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Esjxy-0000x0-9A
-	for mharc-grub-devel@gnu.org; Sat, 31 Dec 2005 11:52:27 -0500
+	id 1EskBr-0005XK-Ga
+	for mharc-grub-devel@gnu.org; Sat, 31 Dec 2005 12:06:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Esjxp-0000s2-HS
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:52:18 -0500
+	id 1EskBl-0005UB-8h
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:06:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Esjxn-0000qD-EA
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:52:16 -0500
+	id 1EskBi-0005Su-87
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:06:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Esjxl-0000oN-Bl
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:52:13 -0500
-Received: from [194.109.24.34] (helo=smtp-vbr14.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EsjyU-0008Na-5i
-	for grub-devel@gnu.org; Sat, 31 Dec 2005 11:52:58 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr14.xs4all.nl (8.13.3/8.13.3) with ESMTP id jBVGodRR042980;
-	Sat, 31 Dec 2005 17:50:40 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <59521b110512301020j3dd937afs5bd016bbbebb1b17@mail.gmail.com>
-	<874q4qcm4i.fsf@xs4all.nl>
-	<59521b110512302157u1547ebf5ud579802234811e18@mail.gmail.com>
-	<87k6dlbcnz.fsf@xs4all.nl>
-	<59521b110512310832p619a9d19w3f3e211ba1878c11@mail.gmail.com>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sat, 31 Dec 2005 17:50:43 +0100
-In-Reply-To: <59521b110512310832p619a9d19w3f3e211ba1878c11@mail.gmail.com>
-	(Noah yan's message of "Sat, 31 Dec 2005 10:32:21 -0600")
-Message-ID: <873bk9b47w.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EskBh-0005Sk-34
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:06:37 -0500
+Received: from [195.197.172.116] (helo=gw02.mail.saunalahti.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EskCQ-0002Ok-1H
+	for grub-devel@gnu.org; Sat, 31 Dec 2005 12:07:22 -0500
+Received: from [192.168.150.87] (YYYMMMCCII.dsl.saunalahti.fi [85.76.10.103])
+	by gw02.mail.saunalahti.fi (Postfix) with ESMTP id B7E6CE2D06
+	for <grub-devel@gnu.org>; Sat, 31 Dec 2005 19:05:02 +0200 (EET)
+Message-ID: <43B6BA3C.1010909@gentoo.org>
+Date: Sat, 31 Dec 2005 19:05:00 +0200
+From: =?UTF-8?B?UGV0dGVyaSBSw6R0eQ==?= <betelgeuse@gentoo.org>
+User-Agent: Mozilla Thunderbird 1.0.7 (X11/20051206)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Cc: powerpc-discuss@opensolaris.org
-Subject: Re: grub2 multiboot for ppc and system initalization
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.92.0.0
+OpenPGP: url=http://users.tkk.fi/~praty/public.asc
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="------------enigC36D3A8675AB5A5BBE4D88FC"
+Subject: Executable stacks
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,75 +41,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Dec 2005 16:52:20 -0000
+X-List-Received-Date: Sat, 31 Dec 2005 17:06:43 -0000
 
-Noah yan <noah.yan@gmail.com> writes:
+This is an OpenPGP/MIME signed message (RFC 2440 and 3156)
+--------------enigC36D3A8675AB5A5BBE4D88FC
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
->> Right.  Have you considered just waiting for multiboot 2 instead of
->> using a standard that is not a standard?  I assume multiboot 2 will be
->> there in some months or so...
->
-> currently, it is enough that grub2 can load a kernel and jump to it (whether
-> multiboot or not), saving efforts for coding in low-level devices, fs and
-> open firmware. When grub2 and multiboot is ready, we definitely want
-> to make it multiboot compliant. we also hope that network support is
-> available in grub2 soon.
+Hello. GRUB2 contains executable stacks. Usually these are not needed
+and can be easily fixed.
 
-Both are actively being worked on.  Both can take some time.
+betelgeuse@pena ~/checkouts/grub2 $ scanelf -qeR .
+RWX --- ---  ./grub-setup
+!WX --- ---  ./pxeboot_img-boot_i386_pc_pxeboot.o
+RWX --- ---  ./grub-emu
+!WX --- ---  ./kernel_img-kern_i386_pc_startup.o
+RWX --- ---  ./grub-probefs
+!WX --- ---  ./boot_img-boot_i386_pc_boot.o
+RWX --- RWX  ./kernel.exec
+--- --- RWX  ./diskboot.exec
+!WX --- ---  ./normal_mod-normal_i386_setjmp.o
+!WX --- ---  ./diskboot_img-boot_i386_pc_diskboot.o
+--- --- RWX  ./pxeboot.exec
+--- --- RWX  ./boot.exec
 
-> This is just my thoughts, and other guys from polaris developers may have
-> other comments.
+http://www.gentoo.org/proj/en/hardened/gnu-stack.xml
+This document is very helpful in fixing this problem.
 
-Sure, they can tell us.  Although I have no idea what the differences
-between the projects are.
+Regards,
+Petteri
 
->> Oh, right.  It is something we can think about for multiboot 2.  The
->> main idea behind multiboot is providing information the kernel can not
->> get in another sane way or do things otherwise not really possible.
->> So that is what you have to keep in mind.
->
-> That is good, but to use them will make the kernel not to be loaded by other
-> non-multiboot loader (I am not 100% confident of this comment). So in
-> multiboot standard, it would be great that the mulitboot-compliant kernel
-> can be standardalone (if posibble).
+--------------enigC36D3A8675AB5A5BBE4D88FC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-Agreed, if something can be implemented according to the standard it
-should work on other implementations of the standard.  If one portion
-of the standard can be interpreted in multiple ways, the section
-should be clarified.  But for now we just have to wait for the
-standard because it does not exist yet. ;-)
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2 (GNU/Linux)
+Comment: Using GnuPG with Thunderbird - http://enigmail.mozdev.org
 
-> If you really have requirements for the new multiboot or problems with
-> GRUB 2, please tell us. :-)
->
-> Hum, I do have problems and questions currently. I tried to cross-compile
-> the grub2 on a solaris x86 for ppc architecture and cannot make it.
-> It seems that some codes use standard system and libc headers that cause the
-> compilig fail. I clean some of them (such as stdint.h to types.h,
-> alloca.hto grub_alloca.h), but I cannot clean the code that is
-> generated by yacc on
-> normal.py, so is grub2 going to clean up those usage?
+iD8DBQFDtro+cxLzpIGCsLQRAj/VAKCMSiE3X9j2J7bZRoU/Kuq/VpfbSACePzHg
+SIDJw4AYQ3snhW764GetzCI=
+=bPAr
+-----END PGP SIGNATURE-----
 
-How did you cross-compile?  If it is the bison code, I'll certainly
-have a look at it.  I usually use cross-compiling myself, although I
-need to setup a new cross-compiler again...
-
-> On my mahcine(PowerMac G4) that have two IDE disks, the grub ls command
-> lists some devices, such as ide@, (hd,0), ... (hd, 5), (ultra0,0), ...
-> (ultra0, 5), (ultra1, 0), (ultra1, 1), ....  and I can access the "hd"
-> device and fs (they are ext2), but I cannot access the second one, which has
-> a Solaris2 partiton with solaris disklabel, is the ultra1 the second disk in
-> the list output? Is the solaris disk label supported currently so that I can
-> access via something like (hd1, 0, a)?
-
-Right, I see the issue.  Solaris disk labels are supported AFAIK, but
-not recursively.  I think there are many similar examples just like
-this one.  I will add this to the todo list so we will not forget
-about this.  It is important to do this in a generic way...  I'll
-contact you about this later, but my todo is a bit full now. ;-)
-
---
-Marco
-
+--------------enigC36D3A8675AB5A5BBE4D88FC--
 
 
