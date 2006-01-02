@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EtTtk-00028W-4m
-	for mharc-grub-devel@gnu.org; Mon, 02 Jan 2006 12:55:08 -0500
+	id 1EtU2K-0005Op-Uh
+	for mharc-grub-devel@gnu.org; Mon, 02 Jan 2006 13:04:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EtTti-00027D-F0
-	for grub-devel@gnu.org; Mon, 02 Jan 2006 12:55:06 -0500
+	id 1EtU2J-0005OI-Ul
+	for grub-devel@gnu.org; Mon, 02 Jan 2006 13:04:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EtTtf-00026G-DW
-	for grub-devel@gnu.org; Mon, 02 Jan 2006 12:55:05 -0500
+	id 1EtU2I-0005Nf-Ai
+	for grub-devel@gnu.org; Mon, 02 Jan 2006 13:03:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EtTtf-00026C-1d
-	for grub-devel@gnu.org; Mon, 02 Jan 2006 12:55:03 -0500
-Received: from [194.109.24.23] (helo=smtp-vbr3.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EtTuk-0001EW-5S
-	for grub-devel@gnu.org; Mon, 02 Jan 2006 12:56:10 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EtU2H-0005NS-Vb
+	for grub-devel@gnu.org; Mon, 02 Jan 2006 13:03:58 -0500
+Received: from [194.109.24.28] (helo=smtp-vbr8.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EtU3N-000308-5G
+	for grub-devel@gnu.org; Mon, 02 Jan 2006 13:05:05 -0500
 Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr3.xs4all.nl (8.13.3/8.13.3) with ESMTP id k02HrLq7095160
-	for <grub-devel@gnu.org>; Mon, 2 Jan 2006 18:53:22 +0100 (CET)
+	by smtp-vbr8.xs4all.nl (8.13.3/8.13.3) with ESMTP id k02I2HmR016785
+	for <grub-devel@gnu.org>; Mon, 2 Jan 2006 19:02:18 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <247878a1a3ba32e60a89ff5f7a9272ab@penguinppc.org>
-	<87slst871q.fsf@xs4all.nl>
-	<a564c1d26ef2b0298483ba6952786faf@penguinppc.org>
-	<87mzie5zc0.fsf@xs4all.nl>
-	<2a1f26550bcf5fa3c91fa4f9342b8267@penguinppc.org>
+References: <154544dd1923da83d45950b5eeda53e3@penguinppc.org>
+	<87fyo65yip.fsf@xs4all.nl>
+	<5a9811b68c26fe828d35b0de819dc6a7@penguinppc.org>
 From: Marco Gerards <mgerards@xs4all.nl>
-Date: Mon, 02 Jan 2006 18:53:19 +0100
-In-Reply-To: <2a1f26550bcf5fa3c91fa4f9342b8267@penguinppc.org> (Hollis
-	Blanchard's message of "Mon, 2 Jan 2006 11:31:29 -0600")
-Message-ID: <87bqyu5xf4.fsf@xs4all.nl>
+Date: Mon, 02 Jan 2006 19:02:17 +0100
+In-Reply-To: <5a9811b68c26fe828d35b0de819dc6a7@penguinppc.org> (Hollis
+	Blanchard's message of "Mon, 2 Jan 2006 11:50:31 -0600")
+Message-ID: <877j9i5x06.fsf@xs4all.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: [patch] memory commands
+Subject: Re: [patch] rough Mac OS X loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,67 +44,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Jan 2006 17:55:06 -0000
+X-List-Received-Date: Mon, 02 Jan 2006 18:04:00 -0000
 
 Hollis Blanchard <hollis@penguinppc.org> writes:
 
-> On Jan 2, 2006, at 11:11 AM, Marco Gerards wrote:
+>>> +void EXPORT_FUNC (grub_jump) (unsigned long text, unsigned long
+>>> stack,
+>>> +			      unsigned long arg1, unsigned long arg2);
 >>
->>> +2005-12-12  Hollis Blanchard  <hollis@penguinppc.org>
->>> +
->>> +	* commands/memdebug.c: New file.
->>
->>> +	* kern/powerpc/misc.c: Likewise.
->>> +	* include/grub/powerpc/misc.h: Likewise.
->>> +	* include/grub/i386/misc.h: Likewise.
->>> +	* include/grub/sparc64/misc.h: Likewise.
->>
->> Why don't you use trap.[ch]?  Calling it misc is a bit too generic I
->> think, and I'm afraid everyone put everything in it.
+>> Shouldn't a pointer be used here?
 >
-> That was my intention. Our build system makes it too painful to
-> introduce (then move and rename and remove) new files, and this didn't
-> seem important enough to merit its own header anyways.
+> Used where?
 
-It's the current practise already.  The disadvantage of adding things
-to misc.c is that everything will go in it and it will become a mess.
-Can you please rename these files before committing?
+For grub_jump's arguments.  It jumps to some address, right?
 
->>> +  grub_register_command ("memset", grub_cmd_memset,
->>> GRUB_COMMAND_FLAG_BOTH,
->>> +			 "memset address (value [len] | trap)",
->>> +			 "Write a 32-bit quantity to memory.", 0);
+>>> +/* BootX, the Mac OS X bootloader, is an XCOFF executable with a
+>>> CHRP script
+>>> + * prepended to it.  We skip the script and load the XCOFF file.  */
 >>
->> This syntax is a bit unusual, I think (for a GNU program).  Mainly
->> because it has quite some conditional parameters.  How about:
->>
->> memset --value=len
->>
->> or:
->>
->> memset --trap
+>> What is in this script?  Are you completely sure it can be skipped?
 >
-> "memset --address=foo --value=bar --len=baz" and "memset --address=foo
-> --value=trap"? Far too much typing for a very simple operation.
+> It loads the XCOFF into memory. Yes.
 
-Can you come up with something better, but without conditional
-arguments?
+Ah! :)
 
->> Can you please explain what this command does?  To be honest I don't
->> really understand it immediately from the sourcecode. ;-)
+>>> +static grub_err_t
+>>> +grub_macosx_release_mem (void)
+>>> +{
+>>> +  /* XXX write me */
+>>
+>> I assume you encountered a bug in the firmware while writing this
+>> function? :-)
 >
-> It writes a value into a region of memory.
+> No, just haven't written it yet. :) I think the XCOFF sections in
+> BootX are contiguous though, so if that's true it should not be
+> difficult.
 
-*G*
+Oh, ok.  In that case please add it to the to do list after this patch
+is committed.
 
-How about trap?  I didn't understand that part.  In that case you
-write the trap instruction to that address?  Shouldn't you flush the
-instruction cache in that case?
+>>> +/* Find NULL-terminated `needle' in non-terminated `haystack'.  */
+>>> +static void *
+>>> +grub_memstr (void *haystack, int len, char *needle)
+>>
+>> Perhaps it is better to move this to kern/misc.c?
+>
+> I had that thought, but "memstr" is not a standard POSIX function so I
+> wasn't sure.
 
-Have you considered adding a feature so instead of an address a symbol
-name can be used? :-)
+It's looks like a useful function to me.  We can always move it back
+if it turns out no one uses it...
 
---
+Thanks,
 Marco
 
 
