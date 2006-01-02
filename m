@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EtVsA-0001EZ-VX
-	for mharc-grub-devel@gnu.org; Mon, 02 Jan 2006 15:01:39 -0500
+	id 1EtVvb-0003hN-Bi
+	for mharc-grub-devel@gnu.org; Mon, 02 Jan 2006 15:05:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EtVs8-0001AO-Iq
-	for grub-devel@gnu.org; Mon, 02 Jan 2006 15:01:36 -0500
+	id 1EtVvZ-0003gW-E7
+	for grub-devel@gnu.org; Mon, 02 Jan 2006 15:05:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EtVs4-00011W-7S
-	for grub-devel@gnu.org; Mon, 02 Jan 2006 15:01:36 -0500
+	id 1EtVvV-0003fO-V0
+	for grub-devel@gnu.org; Mon, 02 Jan 2006 15:05:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EtVs4-00011R-3W
-	for grub-devel@gnu.org; Mon, 02 Jan 2006 15:01:32 -0500
-Received: from [208.186.28.7] (helo=mail.nebonet.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EtVtA-0008OE-61
-	for grub-devel@gnu.org; Mon, 02 Jan 2006 15:02:40 -0500
-Received: from localhost (scanner.nebonet.com [208.186.28.8])
-	by mail.nebonet.com (Postfix) with ESMTP id 75E2519DF1D
-	for <grub-devel@gnu.org>; Mon,  2 Jan 2006 12:59:51 -0700 (MST)
-Received: from mail.nebonet.com ([208.186.28.7])
-	by localhost (scanner.nebonet.com [208.186.28.8]) (amavisd-new,
-	port 10024) with LMTP id 28954-03 for <grub-devel@gnu.org>;
-	Mon, 2 Jan 2006 12:59:44 -0700 (MST)
-Received: from [10.0.1.114] (f4s.dsl.xmission.com [166.70.40.38])
-	by mail.nebonet.com (Postfix) with ESMTP id 1F12E19DF27
-	for <grub-devel@gnu.org>; Mon,  2 Jan 2006 12:53:58 -0700 (MST)
-Message-ID: <43B984C7.6070502@omniflux.com>
-Date: Mon, 02 Jan 2006 12:53:43 -0700
-From: Omniflux <omniflux+lists@omniflux.com>
-User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <43B1DD7E.5090905@omniflux.com> <87y8219p48.fsf@xs4all.nl>
-In-Reply-To: <87y8219p48.fsf@xs4all.nl>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EtVvV-0003fK-B3
+	for grub-devel@gnu.org; Mon, 02 Jan 2006 15:05:05 -0500
+Received: from [209.86.89.65] (helo=elasmtp-kukur.atl.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EtVwb-0000aw-LK
+	for grub-devel@gnu.org; Mon, 02 Jan 2006 15:06:13 -0500
+Received: from [63.246.184.80] (helo=[192.168.0.100])
+	by elasmtp-kukur.atl.sa.earthlink.net with asmtp (Exim 4.34)
+	id 1EtVts-0001Nb-UV
+	for grub-devel@gnu.org; Mon, 02 Jan 2006 15:03:25 -0500
+Mime-Version: 1.0 (Apple Message framework v623)
+In-Reply-To: <87bqyu5xf4.fsf@xs4all.nl>
+References: <247878a1a3ba32e60a89ff5f7a9272ab@penguinppc.org>
+	<87slst871q.fsf@xs4all.nl>
+	<a564c1d26ef2b0298483ba6952786faf@penguinppc.org>
+	<87mzie5zc0.fsf@xs4all.nl>
+	<2a1f26550bcf5fa3c91fa4f9342b8267@penguinppc.org>
+	<87bqyu5xf4.fsf@xs4all.nl>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <3db920de53672a5a46ebe46ecbec9b37@penguinppc.org>
 Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: Debian amavisd-new at scanner.nebonet.com
-Subject: Re: [PATCH] User definable terminfo support
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Mon, 2 Jan 2006 14:03:26 -0600
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.623)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec7954d08a68201bb7cd4508b5440ba9e5f0350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.80
+Subject: Re: [patch] memory commands
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,65 +47,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Jan 2006 20:01:37 -0000
+X-List-Received-Date: Mon, 02 Jan 2006 20:05:10 -0000
 
-Marco Gerards wrote:
->>terminfo-definition-support.diff
->>  * term/terminfo.c: Replaced static vt100 definition with user
->>definable definition support.
-> 
-> Is it possible to do this in a GRUB env. variable, like:
-> 
-> set TERM=vt100
-> 
-> And perhaps one variable or function to set the possible terminal
-> descriptions.  I think that would be easier for the user to do it this
-> way.
-> 
+On Jan 2, 2006, at 11:53 AM, Marco Gerards wrote:
 
-This is possible, however...
+> How about trap?  I didn't understand that part.  In that case you
+> write the trap instruction to that address?  Shouldn't you flush the
+> instruction cache in that case?
 
-The reason I chose to use a linked list allowing multiple terminal 
-definitions was so multiple entries could be defined at load time, and, 
-ideally, the user could then choose the correct one at boot.
+Yes, and I do.
 
-This would be helpful in cases where the choice of definitions is 
-unknown to the entity creating the configuration, such as a live CD 
-distribution or a generalized system recovery disk for computers without 
-video cards.
+> Have you considered adding a feature so instead of an address a symbol
+> name can be used? :-)
 
-As to using an env. variable to select which terminal definition to use,
-I have not looked at the env. code. I doubt I can tie into the env. code 
-to tell when the variable has changed, so this would leave the problem 
-of no immediate user feedback if an invalid definition name is set.
+So far I haven't wanted a feature like that, but in the future it could 
+be added.
 
-If you can point to a good place to provide this feedback, I see no 
-problem with changing the selection code to use an environment variable 
-instead, but I would like to keep support for multiple terminfo definitions.
+-Hollis
 
-
-Did I interpret your comments correctly?
-
-> give will be more useful than the feedback above...  Can you provide a
-> ChangeLog entry so the patch can be reviewed and applied?  See the GNU
-
-Should this be provided as part of the patch, or separate, but with the 
-patch email?
-
-> At the moment I am working on the menu code, so the syntax will be
-> changed really soon.  But at the moment you can do something like:
-> 
-> title foo
-> linux /vmlinux ...
-> 
-> title bar
-> ...
-
-I will try this.
-
-Thanks!
-
--- 
-Omniflux
 
 
