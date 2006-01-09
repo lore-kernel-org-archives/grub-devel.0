@@ -1,32 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Evgiu-0007Bw-GU
-	for mharc-grub-devel@gnu.org; Sun, 08 Jan 2006 15:01:04 -0500
+	id 1Evyd6-0007KG-FH
+	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2006 10:08:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Evgis-0007BF-53
-	for grub-devel@gnu.org; Sun, 08 Jan 2006 15:01:02 -0500
+	id 1Evyd4-0007Jv-0F
+	for grub-devel@gnu.org; Mon, 09 Jan 2006 10:08:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Evgiq-0007Aa-9F
-	for grub-devel@gnu.org; Sun, 08 Jan 2006 15:01:01 -0500
+	id 1Evyd1-0007JT-RF
+	for grub-devel@gnu.org; Mon, 09 Jan 2006 10:08:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Evgip-0007AT-WA
-	for grub-devel@gnu.org; Sun, 08 Jan 2006 15:01:00 -0500
-Received: from [194.109.24.27] (helo=smtp-vbr7.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1Evgkz-0007K5-Dz
-	for grub-devel@gnu.org; Sun, 08 Jan 2006 15:03:13 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr7.xs4all.nl (8.13.3/8.13.3) with ESMTP id k08JwvOR067181
-	for <grub-devel@gnu.org>; Sun, 8 Jan 2006 20:58:58 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: grub-devel@gnu.org
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sun, 08 Jan 2006 20:58:58 +0100
-Message-ID: <8764ou330d.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Evyd0-0007JK-JO
+	for grub-devel@gnu.org; Mon, 09 Jan 2006 10:08:11 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EvyfI-0004JM-O3
+	for grub-devel@gnu.org; Mon, 09 Jan 2006 10:10:32 -0500
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id B71CC3CAF54C6
+	for <grub-devel@gnu.org>; Mon,  9 Jan 2006 16:39:00 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id CA9453C000E6B
+	for <grub-devel@gnu.org>; Mon,  9 Jan 2006 16:38:59 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Mon, 9 Jan 2006 16:06:03 +0100
+User-Agent: KMail/1.7.2
+References: <14954CF8-129C-4272-BAA4-762807DE765D@speakeasy.net>
+	<87aces8b7k.fsf@xs4all.nl>
+	<1135757326.25959.10.camel@localhost.localdomain>
+In-Reply-To: <1135757326.25959.10.camel@localhost.localdomain>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Networking status
+Content-Type: text/plain;
+  charset="iso-2022-jp"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200601091606.03959.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.500000, version=0.17.2
+Subject: Re: Nested Function Patches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,55 +49,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Jan 2006 20:01:02 -0000
+X-List-Received-Date: Mon, 09 Jan 2006 15:08:14 -0000
 
-Hi,
+On Wednesday 28 December 2005 09:08 am, Peter Jones wrote:
+> That's taking the very unrealistic point of view that using nested
+> functions isn't broken.  It is, in a great many ways which have already
+> been discussed in depth, and which you've, rather disturbingly, chosen
+> to ignore.  Using "features" which require an executable stack is still
+> just a bad idea.
+>
+> It's too bad that the grub project has chosen to ignore the pragmatic
+> implications of code structure and style.
 
-This weekend I worked on networking support for GRUB 2.  It is still
-far from done.  A lot of people are interested in this functionality,
-so I hope this email answers all questions.  At first I said I would
-do this in February, but things went more smoothly than I expected.
+I'm sick of your FUD. If you are an engineer or programmer, show a technical 
+reason. All you have mentioned are:
 
-First of all, what have I been doing:
+- Red Hat does not ship programs with nested functions
 
-Because I like working in userspace because it makes things easier to
-debug, I am using grub-emu to implement networking.  In order to be
-able to do this I am using TAP (a virtual Ethernet device).
+- You feel that it is safer
 
-I have developed Ethernet support.  At the moment only the TAP device
-is supported.  But I plan to add support for IEEE 1275 and perhaps
-UNDI support.  Vincent was working on support for PCI cards, I hope he
-will find the time to finish this some day...
+- Everybody is going to disable executable stacks
 
-Except Ethernet support, I've also written ARP support and made it
-possible to send IP+UDP packets.  The support to receive IP+UDP is not
-finished yet.
+Where is such a discussion in depth? Is this time before renaissance?
 
-How everything is implemented will be described when I send in the
-patch, but feel free to ask questions about the implementation and
-design.
+I understand the behavior of Red Hat, since Red Hat is after all a commercial 
+entity, so it must make business from marketing point of view. But GRUB is 
+not tied with such an activity. We are open to opinions, but you should not 
+insult the project or the members only because our technical decision is not 
+compatible with your own desire.
 
-Things I planned to do:
-
-- Finish IPv4+UDP receive.
-- Implement DHCP/BOOTP.
-- Clean up the code a bit and document everything properly.
-- Add IEEE 1275 support (so networking will work on the PPC and
-  SPARC).
-- Implement TFTP.
-
-Things I will perhaps work on:
-
-- UNDI
-- Starting a GRUB hackers manual with clear examples of networking and
-  how it all works.
-
-Things I (most likely) will not do:
-
-- PCI card support.
-
-Thanks,
-Marco
-
+Okuji
 
 
