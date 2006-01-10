@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Evyd6-0007KG-FH
-	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2006 10:08:16 -0500
+	id 1Ew7hn-0000Ho-Gg
+	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2006 19:49:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Evyd4-0007Jv-0F
-	for grub-devel@gnu.org; Mon, 09 Jan 2006 10:08:14 -0500
+	id 1Ew7hj-0000HF-H5
+	for grub-devel@gnu.org; Mon, 09 Jan 2006 19:49:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Evyd1-0007JT-RF
-	for grub-devel@gnu.org; Mon, 09 Jan 2006 10:08:13 -0500
+	id 1Ew7he-0000GD-Iy
+	for grub-devel@gnu.org; Mon, 09 Jan 2006 19:49:36 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Evyd0-0007JK-JO
-	for grub-devel@gnu.org; Mon, 09 Jan 2006 10:08:11 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EvyfI-0004JM-O3
-	for grub-devel@gnu.org; Mon, 09 Jan 2006 10:10:32 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id B71CC3CAF54C6
-	for <grub-devel@gnu.org>; Mon,  9 Jan 2006 16:39:00 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id CA9453C000E6B
-	for <grub-devel@gnu.org>; Mon,  9 Jan 2006 16:38:59 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 9 Jan 2006 16:06:03 +0100
-User-Agent: KMail/1.7.2
-References: <14954CF8-129C-4272-BAA4-762807DE765D@speakeasy.net>
-	<87aces8b7k.fsf@xs4all.nl>
-	<1135757326.25959.10.camel@localhost.localdomain>
-In-Reply-To: <1135757326.25959.10.camel@localhost.localdomain>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ew7he-0000G8-6z
+	for grub-devel@gnu.org; Mon, 09 Jan 2006 19:49:34 -0500
+Received: from [192.47.44.103] (helo=zanshin.gniibe.org)
+	by monty-python.gnu.org with esmtp (TLS-1.0:RSA_AES_128_CBC_SHA:16)
+	(Exim 4.34) id 1Ew7k0-0004pg-Lu
+	for grub-devel@gnu.org; Mon, 09 Jan 2006 19:52:00 -0500
+Received: from [150.82.173.134] by zanshin.gniibe.org with esmtpsa
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <gniibe@m17n.org>) id 1Ew7fb-00084c-Lx
+	for grub-devel@gnu.org; Tue, 10 Jan 2006 09:47:27 +0900
+Message-ID: <43C30406.1060906@m17n.org>
+Date: Tue, 10 Jan 2006 09:47:02 +0900
+From: NIIBE Yutaka <gniibe@m17n.org>
+Organization: Free Software Initiative of Japan
+User-Agent: Debian Thunderbird 1.0.7 (X11/20051017)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-2022-jp"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <8764ou330d.fsf@xs4all.nl>
+In-Reply-To: <8764ou330d.fsf@xs4all.nl>
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200601091606.03959.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.500000, version=0.17.2
-Subject: Re: Nested Function Patches
+Subject: Re: Networking status
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,35 +43,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Jan 2006 15:08:14 -0000
+X-List-Received-Date: Tue, 10 Jan 2006 00:49:40 -0000
 
-On Wednesday 28 December 2005 09:08 am, Peter Jones wrote:
-> That's taking the very unrealistic point of view that using nested
-> functions isn't broken.  It is, in a great many ways which have already
-> been discussed in depth, and which you've, rather disturbingly, chosen
-> to ignore.  Using "features" which require an executable stack is still
-> just a bad idea.
+Marco Gerards wrote:
+> Things I planned to do:
 >
-> It's too bad that the grub project has chosen to ignore the pragmatic
-> implications of code structure and style.
+> - Finish IPv4+UDP receive.
+> - Implement DHCP/BOOTP.
+> - Clean up the code a bit and document everything properly.
+> - Add IEEE 1275 support (so networking will work on the PPC and
+>   SPARC).
+> - Implement TFTP.
 
-I'm sick of your FUD. If you are an engineer or programmer, show a technical 
-reason. All you have mentioned are:
+FWIW, I developed a boot loader for M32R architecture which supports
+HTTP download: http://www.gniibe.org/software/m32r-g00ff-20060107.tar.gz
 
-- Red Hat does not ship programs with nested functions
+It is single threaded, I mean, with polling (or busy loop).  It's only
+for boot loader.
 
-- You feel that it is safer
+It supports both of IPv4 and IPv6.  ARP, Neighbour discovery of IPv6,
+UDP, DHCP, DHCPv6, DNS, and HTTP/TCP is supported.
 
-- Everybody is going to disable executable stacks
+I know that TFTP is most popular for booting through the net.  But,
+for our purpose (development of embedded system), HTTP is better.
+People don't run TFTP server normally.  HTTP server is common, and put
+a kernel on the web is easy thing to do.
 
-Where is such a discussion in depth? Is this time before renaissance?
-
-I understand the behavior of Red Hat, since Red Hat is after all a commercial 
-entity, so it must make business from marketing point of view. But GRUB is 
-not tied with such an activity. We are open to opinions, but you should not 
-insult the project or the members only because our technical decision is not 
-compatible with your own desire.
-
-Okuji
+If my code will be considered useful, I could transfer the copyright
+to FSF (currently it's copyrighted by FSIJ).
+-- 
 
 
