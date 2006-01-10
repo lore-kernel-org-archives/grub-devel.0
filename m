@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EwAxN-0005au-S8
-	for mharc-grub-devel@gnu.org; Mon, 09 Jan 2006 23:18:01 -0500
+	id 1EwGKR-00046Q-Uk
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2006 05:02:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EwAxL-0005ZR-Lk
-	for grub-devel@gnu.org; Mon, 09 Jan 2006 23:17:59 -0500
+	id 1EwGKO-000461-6Y
+	for grub-devel@gnu.org; Tue, 10 Jan 2006 05:02:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EwAxI-0005Xt-Sk
-	for grub-devel@gnu.org; Mon, 09 Jan 2006 23:17:58 -0500
+	id 1EwGKM-00045d-N4
+	for grub-devel@gnu.org; Tue, 10 Jan 2006 05:02:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EwAxI-0005Xc-DK
-	for grub-devel@gnu.org; Mon, 09 Jan 2006 23:17:56 -0500
-Received: from [192.47.44.103] (helo=zanshin.gniibe.org)
-	by monty-python.gnu.org with esmtp (TLS-1.0:RSA_AES_128_CBC_SHA:16)
-	(Exim 4.34) id 1EwAzg-0002Ct-9n
-	for grub-devel@gnu.org; Mon, 09 Jan 2006 23:20:24 -0500
-Received: from [150.82.173.134] by zanshin.gniibe.org with esmtpsa
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <gniibe@m17n.org>) id 1EwAvC-0008EG-KD
-	for grub-devel@gnu.org; Tue, 10 Jan 2006 13:15:46 +0900
-Message-ID: <43C334DA.4020708@m17n.org>
-Date: Tue, 10 Jan 2006 13:15:22 +0900
-From: NIIBE Yutaka <gniibe@m17n.org>
-Organization: Free Software Initiative of Japan
-User-Agent: Debian Thunderbird 1.0.7 (X11/20051017)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EwGKL-00045N-AQ
+	for grub-devel@gnu.org; Tue, 10 Jan 2006 05:02:05 -0500
+Received: from [194.109.24.28] (helo=smtp-vbr8.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EwGMm-0007ts-1N
+	for grub-devel@gnu.org; Tue, 10 Jan 2006 05:04:36 -0500
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by smtp-vbr8.xs4all.nl (8.13.3/8.13.3) with ESMTP id k0A9xwX0092201
+	for <grub-devel@gnu.org>; Tue, 10 Jan 2006 10:59:58 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <43C30406.1060906@m17n.org>
-	<200601100330.AA00637@bbb-jz5c7z9hn9y.digitalinfra.co.jp>
-In-Reply-To: <200601100330.AA00637@bbb-jz5c7z9hn9y.digitalinfra.co.jp>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+References: <8764ou330d.fsf@xs4all.nl> <43C30406.1060906@m17n.org>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Tue, 10 Jan 2006 10:59:58 +0100
+In-Reply-To: <43C30406.1060906@m17n.org> (NIIBE Yutaka's message of "Tue,
+	10 Jan 2006 09:47:02 +0900")
+Message-ID: <877j982yjl.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
 Subject: Re: Networking status
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -44,22 +42,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2006 04:18:00 -0000
+X-List-Received-Date: Tue, 10 Jan 2006 10:02:09 -0000
 
-Jun OKAJIMA wrote:
-> Why you dont use kexec() but grub?
+NIIBE Yutaka <gniibe@m17n.org> writes:
 
-Just a comment from my point of view.
+> FWIW, I developed a boot loader for M32R architecture which supports
+> HTTP download: http://www.gniibe.org/software/m32r-g00ff-20060107.tar.gz
+>
+> It is single threaded, I mean, with polling (or busy loop).  It's only
+> for boot loader.
+>
+> It supports both of IPv4 and IPv6.  ARP, Neighbour discovery of IPv6,
+> UDP, DHCP, DHCPv6, DNS, and HTTP/TCP is supported.
 
-Perhaps, you live in a happy world, Linux on IA-32, or something where
-all the functionalities are available *already*.
+Perhaps we can have a look how to integrate this with my code, do you
+think it is possible?
 
-To run kexec successfully, we need working Linux beforehand.  FWIW,
-we are developing or porting Linux itself.
+Some advantages and disadvantages of both of our works.  Please
+correct me if I am wrong:
 
-Linux or other kernel requires many feature to porters.  Say, context
-switch, semaphore, interrupt handling and others.  While my code runs
-in single thread, no requirement on such things.
--- 
+My code:
+
+* Advantages
+- Already well integrated with GRUB 2.
+- Already designed to be modular and support more than Ethernet.
+* Disadvantages
+- Not complete yet (no DHCP, BOOTP and TFTP, although they are all
+  quite trivial I think).
+- Not tested a lot yet.
+- Support for testing by using TAP.
+
+Your code:
+
+* Advantages
+- I assume it was tested a lot?
+- TCP+HTTP
+- DHCP, BOOTP and IPv6
+
+From the looks the structure looks similar so I assume it can
+integrate well.  Besides that my focus is on Ethernet, portability,
+IPv4, UDP and TFTP.  All this is mostly implemented and I think it is
+better I commit these things first.  I'd like IP+UDP to be in one
+module and to implement BOOTP/DHCP, TFTP, etc. on top of that in
+separate modules.
+
+After that we can have a look at your code, see how well TCP
+integrates.  What I am wondering is how complete it is, does it do
+retransmissions, slow start, congestion control, etc?  Are you willing
+to work with me on this?
+
+> I know that TFTP is most popular for booting through the net.  But,
+> for our purpose (development of embedded system), HTTP is better.
+> People don't run TFTP server normally.  HTTP server is common, and put
+> a kernel on the web is easy thing to do.
+
+We should at least support TFTP because many people have a TFTP server
+anyways.  For example people use PXE to load GRUB from the network
+(TFTP), so it would be convenient to use TFTP as well for loading the
+kernel.
+
+But if you have a small TCP implementations that works well, be could
+have a look at how to create a module out of it.  It would also be
+very nice if NFS can be supported by GRUB 2 in that case, NFS is often
+available in the environments network booting is used and is capable
+of listing directory contents.
+
+But at first I want to have the core functionality so people can use
+it as the base of their code, for example for driver support.  At the
+moment TCP and HTTP, if possible, are not that important.
+
+> If my code will be considered useful, I could transfer the copyright
+> to FSF (currently it's copyrighted by FSIJ).
+
+Is FSIJ the company you work for and are they willing to assign their
+copyrights to the FSF?  Perhaps it might be better to discuss this
+off-list?
+
+Thanks,
+Marco
+
 
 
