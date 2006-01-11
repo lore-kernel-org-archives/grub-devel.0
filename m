@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EwMAz-0004hN-BN
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2006 11:16:49 -0500
+	id 1EwWsg-0001Lr-Hv
+	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2006 22:42:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EwMAw-0004gx-Rq
-	for grub-devel@gnu.org; Tue, 10 Jan 2006 11:16:47 -0500
+	id 1EwWse-0001LW-Gw
+	for grub-devel@gnu.org; Tue, 10 Jan 2006 22:42:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EwMAu-0004gS-GD
-	for grub-devel@gnu.org; Tue, 10 Jan 2006 11:16:46 -0500
+	id 1EwWsd-0001LK-IZ
+	for grub-devel@gnu.org; Tue, 10 Jan 2006 22:42:36 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EwMAt-0004gM-Sa
-	for grub-devel@gnu.org; Tue, 10 Jan 2006 11:16:44 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1EwMDN-00031w-As
-	for grub-devel@gnu.org; Tue, 10 Jan 2006 11:19:17 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 762E53C8971B0
-	for <grub-devel@gnu.org>; Tue, 10 Jan 2006 17:47:56 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id EED623C3206CD
-	for <grub-devel@gnu.org>; Tue, 10 Jan 2006 17:47:55 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 10 Jan 2006 17:14:33 +0100
-User-Agent: KMail/1.7.2
-References: <14954CF8-129C-4272-BAA4-762807DE765D@speakeasy.net>
-	<200601091606.03959.okuji@enbug.org>
-	<1136830438.16127.58.camel@localhost.localdomain>
-In-Reply-To: <1136830438.16127.58.camel@localhost.localdomain>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EwWsd-0001LH-Es
+	for grub-devel@gnu.org; Tue, 10 Jan 2006 22:42:35 -0500
+Received: from [192.47.44.103] (helo=zanshin.gniibe.org)
+	by monty-python.gnu.org with esmtp (TLS-1.0:RSA_AES_128_CBC_SHA:16)
+	(Exim 4.34) id 1EwWvC-0006Ov-07
+	for grub-devel@gnu.org; Tue, 10 Jan 2006 22:45:14 -0500
+Received: from [150.82.173.134] by zanshin.gniibe.org with esmtpsa
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <gniibe@m17n.org>) id 1EwWqX-0000st-ER
+	for grub-devel@gnu.org; Wed, 11 Jan 2006 12:40:25 +0900
+Message-ID: <43C47E0B.5020600@m17n.org>
+Date: Wed, 11 Jan 2006 12:39:55 +0900
+From: NIIBE Yutaka <gniibe@m17n.org>
+Organization: Free Software Initiative of Japan
+User-Agent: Debian Thunderbird 1.0.7 (X11/20051017)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-2022-jp"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <8764ou330d.fsf@xs4all.nl> <43C30406.1060906@m17n.org>
+	<877j982yjl.fsf@xs4all.nl>
+In-Reply-To: <877j982yjl.fsf@xs4all.nl>
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200601101714.33951.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.500000, version=0.17.2
-Subject: Re: Nested Function Patches
+Subject: Re: Networking status
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,95 +44,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jan 2006 16:16:47 -0000
+X-List-Received-Date: Wed, 11 Jan 2006 03:42:36 -0000
 
-On Monday 09 January 2006 07:13 pm, Peter Jones wrote:
-> There's no FUD here.  The grub project *has* chosen to ignore the
-> implications of this, and you continue to do so.
+Thanks for your attention.
 
-As I said, I don't take your claim serious until you show a good reason. This 
-is not ignoring but rejecting.
+Marco Gerards wrote about my code:
+> * Advantages
+> - I assume it was tested a lot?
+> - TCP+HTTP
+> - DHCP, BOOTP and IPv6
 
-> This is just plain insulting; I've sent you numerous patches for various
-> things and tried, on several occasions fairly successfully, to cooperate
-> with you.  I've got more patches which could be beneficial as well,
-> though mostly they're in a state where they're not suitable for upstream
-> yet, and I expect you know this if you're even paying the slightest bit
-> of attention to how people are using grub.
+* Disadvantages
+  - non-modular implementation, assume ethernet
+  - implementation which takes advantage of layer-violation
 
-I'm sorry if I just forget your contribution, but I really don't remember what 
-you have done under the term of cooperation.
+> After that we can have a look at your code, see how well TCP
+> integrates.  What I am wondering is how complete it is, does it do
+> retransmissions, slow start, congestion control, etc?
 
-> The fact that we disagree on this point hardly justifies the insinuation
-> that I'm not "an engineer or a programmer".  Above that, I *have* cited
-> technical reasons, and you don't seem to be interested in them.
+Don't expect much. :-)  It's a kind of hack.
 
-I simply don't know your job, so I can't say if you are a programmer or not. 
-And, I don't see any technical reason in the context of GRUB at all.
+TCP is not a separate module, but it's actually HTTP+TCP.  Client side
+is assumed.  You know, retransmissions, slow start, congestion
+control, or path MTU discovery, all the things are only (moslty)
+required by server side.  I mean, my code doesn't implement this
+because of no requirement.
 
-> > - You feel that it is safer
->
-> I haven't said anything about what I "feel", and you're putting it this
-> way to try to unrealistically discredit my statements.  It is
-> demonstrably safer not to have executable stacks, and I have mentioned
-> that and quoted the figures to do so.  Nested functions mandate the use
-> of executable stacks.  Thus, it is safer not to use nested functions.
+Actually, before I have implemented it, I also had thought we need
+such functionalities for TCP.  While coding it, I found that the
+requirement for TCP is quite limited to download a kernel.
 
-You have not mentioned why executable stacks are bad in GRUB. When you talk 
-about them, you always start talking about other projects.
+All that client side is needed is to send SYN, and
 
-> > - Everybody is going to disable executable stacks
->
-> I don't think I've said everybody, but I have said that the trend is
-> towards more OSes doing this.  Is this somehow not clearly true.
+    GET /somewhere/kernel/image HTTP 1.x
 
-OK.
+and after that, it receive packets.  Receiving a packet, it sends ACK.
+It is server side which need retransmission, or other things.
 
-> Off the top of my head, this discussion has been pretty constant for the
-> last 10 or so years on linux-kernel, and was fairly prominent in the
-> last year on the mailing lists for binutils, gcc, and glibc.  It's also
-> been a topic of discussion on quite a few other lists, and as far as I'm
-> aware no other project has had any serious problem with making their
-> stacks non-executable when there was no technical reason for them to be
-> executable.  Your like of nested functions isn't a technical reason --
-> you think it's pretty, and that's pretty much the end of the reasoning.
+I say, it's a 'hack', because of it.  It's not full featured software,
+but it works well (for the purpose).
 
-I have already mentioned my technical reasons in a past mail. IIRC, you didn't 
-reply to them. If you don't think they are technical, I don't understand what 
-you think are technical. The question is very similar to "why we use local 
-functions".
+> We should at least support TFTP because many people have a TFTP server
+> anyways.  For example people use PXE to load GRUB from the network
+> (TFTP), so it would be convenient to use TFTP as well for loading the
+> kernel.
 
-> You clearly do not.  It isn't *at all* about any marketing point of
-> view.  Programs with executable stacks are demonstrably exploited more
-> than those without, and that includes programs not foreseen to be run in
-> a way where overruns could result in an exploit.  That's the real world,
-> which you're ignoring.
+Yup, for GRUB, I see.
 
-Again, about other projects. I'm not interested in other projects in this 
-discussion.
+> But if you have a small TCP implementations that works well, be could
+> have a look at how to create a module out of it.  It would also be
+> very nice if NFS can be supported by GRUB 2 in that case, NFS is often
+> available in the environments network booting is used and is capable
+> of listing directory contents.
 
-> If I've insulted you, I apologize, for I've had no intent on doing so.
-> I do, however, continue to recognize that the grub project is ignoring
-> security concerns.  I'm still dismayed over this, because I'd like grub
-> to continue getting better.  And I'm going to continue trying to help
-> make it so in the foreseeable future, both regarding this problem and
-> others, even though I understand that some times you'll refuse to take
-> what I say into account, or make some other choice.  You're free to do
-> so, but insulting me because I mentioned when you've done so is really
-> pretty petty.
+I have an experience of implementing NFS for bootloader, it was called
+sh-boot (for SuperH architecture).  At that time, I took code from
+etherboot, and it was not so difficult.
 
-I'm just waiting until you start thinking GRUB rather than other projects.
+> But at first I want to have the core functionality so people can use
+> it as the base of their code, for example for driver support.  At the
+> moment TCP and HTTP, if possible, are not that important.
 
-My feeling is that you overly extend some cases to the general principle. I 
-know that executable stacks are harmful in some types of projects, in 
-particular network servers, because clients may trigger buffer overrun. But 
-this does not prove that they are harmful in *all* projects. Mathematically 
-speaking, this is not always true, as well as setuid is not always harmful.
+I see.  For GRUB, it's true.  HTTP boot has been (and *is*) important
+for our project.
 
-Also, note that I have never seen any bug report about a security hole in 
-GRUB. The reason is simple; there is no way to execute arbitrary code as 
-another user in GRUB. Correct me if I'm wrong.
+> Is FSIJ the company you work for and are they willing to assign their
+> copyrights to the FSF?  Perhaps it might be better to discuss this
+> off-list?
 
-Okuji
+FSIJ, the Free Software Initiative of Japan, is non-profit
+organization under Tokyo Metropolitan Government.  It's a sister
+organization of FSFE, Free Software Foundation Europe.
+
+So, please feel free to take any portion of code if you think it is
+useful.
+
+Currently, I'm not sure if you like my code, or my code is useful for
+GRUB development.  I just want to support your hacking.
+
+If you will carefully select features, you don't need to be afraid of
+the Dragon, {TCP,UDP} / IPv4 or IPv6 protocol stack.  Because we don't
+need full featured software, layer violation is your weapon, I'd say. :-)
+-- 
 
 
