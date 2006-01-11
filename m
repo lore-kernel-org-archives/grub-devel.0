@@ -1,37 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1EwWsg-0001Lr-Hv
-	for mharc-grub-devel@gnu.org; Tue, 10 Jan 2006 22:42:38 -0500
+	id 1EwZjk-0006p2-2x
+	for mharc-grub-devel@gnu.org; Wed, 11 Jan 2006 01:45:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1EwWse-0001LW-Gw
-	for grub-devel@gnu.org; Tue, 10 Jan 2006 22:42:36 -0500
+	id 1EwZjY-0006mU-Uv
+	for grub-devel@gnu.org; Wed, 11 Jan 2006 01:45:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1EwWsd-0001LK-IZ
-	for grub-devel@gnu.org; Tue, 10 Jan 2006 22:42:36 -0500
+	id 1EwZjU-0006l4-GR
+	for grub-devel@gnu.org; Wed, 11 Jan 2006 01:45:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1EwWsd-0001LH-Es
-	for grub-devel@gnu.org; Tue, 10 Jan 2006 22:42:35 -0500
-Received: from [192.47.44.103] (helo=zanshin.gniibe.org)
-	by monty-python.gnu.org with esmtp (TLS-1.0:RSA_AES_128_CBC_SHA:16)
-	(Exim 4.34) id 1EwWvC-0006Ov-07
-	for grub-devel@gnu.org; Tue, 10 Jan 2006 22:45:14 -0500
-Received: from [150.82.173.134] by zanshin.gniibe.org with esmtpsa
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <gniibe@m17n.org>) id 1EwWqX-0000st-ER
-	for grub-devel@gnu.org; Wed, 11 Jan 2006 12:40:25 +0900
-Message-ID: <43C47E0B.5020600@m17n.org>
-Date: Wed, 11 Jan 2006 12:39:55 +0900
-From: NIIBE Yutaka <gniibe@m17n.org>
-Organization: Free Software Initiative of Japan
-User-Agent: Debian Thunderbird 1.0.7 (X11/20051017)
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1EwZjS-0006kY-0b
+	for grub-devel@gnu.org; Wed, 11 Jan 2006 01:45:18 -0500
+Received: from [206.190.37.42] (helo=web53609.mail.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.34) id 1EwZm2-0007Jj-7R
+	for grub-devel@gnu.org; Wed, 11 Jan 2006 01:47:58 -0500
+Received: (qmail 79463 invoked by uid 60001); 11 Jan 2006 06:43:11 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:Received:Date:From:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	b=Pud2mFjYzVQIKKNJMecKNbee0GbSdPaWOy85Yey1smd00HsciZVotmLx1jEXFAYyyTi0oPui1zf6gjmN6pJIPoWZxC7k4JNQ3CW+2wJN9BGMf4LJRC6D/LQk1qQmvfX+RW5S1KE9Sym1RLrnTRvp74bH2yD7ol8E/uocShkNeuY=
+	; 
+Message-ID: <20060111064311.79461.qmail@web53609.mail.yahoo.com>
+Received: from [61.237.234.233] by web53609.mail.yahoo.com via HTTP;
+	Tue, 10 Jan 2006 22:43:11 PST
+Date: Tue, 10 Jan 2006 22:43:11 -0800 (PST)
+From: paradox <algorist2000@yahoo.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <8764ou330d.fsf@xs4all.nl> <43C30406.1060906@m17n.org>
-	<877j982yjl.fsf@xs4all.nl>
-In-Reply-To: <877j982yjl.fsf@xs4all.nl>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Subject: Re: Networking status
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
+Subject: Some Ideas about booting security
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,87 +40,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Jan 2006 03:42:36 -0000
+X-List-Received-Date: Wed, 11 Jan 2006 06:45:28 -0000
 
-Thanks for your attention.
+Hello,everyone!
 
-Marco Gerards wrote about my code:
-> * Advantages
-> - I assume it was tested a lot?
-> - TCP+HTTP
-> - DHCP, BOOTP and IPv6
+   I am a EE Dr. in trust computing.Our researching
+group has modified the grub 0.95 stage 1.5 code to add
+functions of Authentication and kernel and initrd's
+integrity check (use md5 digest algorithm and an usb
+security key),buy it is only a toy.
 
-* Disadvantages
-  - non-modular implementation, assume ethernet
-  - implementation which takes advantage of layer-violation
+   I has some ideas on booting security, and want to
+try them in grub2. here is a simple introduce:
+  
+    first, about trust chains in trust machine. a
+trust computing machine should has a trust chains from
+power on to the system envirment.in the trust chains,
+MBR Data should be checked by trust machine, in the
+MBR, grub should make a bios call, let trust bios
+check the stage 2's data in the partition header. then
+grub stage2 should check the integrity of the modules,
+kernels, initrds, and config file. it is only for
+business systems, but sb need it badly.
 
-> After that we can have a look at your code, see how well TCP
-> integrates.  What I am wondering is how complete it is, does it do
-> retransmissions, slow start, congestion control, etc?
+    second, about priviledge control of grub 2. we can
+assume there has serveal people using a machine with
+serveal system, i.e., developing system, testing
+system, working system, and a windows system.perhaps
+one will only be permitted to booting one or two
+systems,for example, only system administrator can use
+a cdrom to booting the system. we can add a login and
+passwd check interface in the beginning of the stage
+2, give the different user the different booting
+selection.can we build a mod to do this?
 
-Don't expect much. :-)  It's a kind of hack.
+    third , about Copyrights. I don't think GPL is the
+best choice for opensources, but we still need it. in
+my opinion,the best public license should give a
+public standard, allowing everyone use it for everying
+except new non_public standard. So I want split  my 
+work to two part, one part is on GPL, make interfaces
+with the protection of GPL, the other part is
+independent and totally free. Is it a good idea?
 
-TCP is not a separate module, but it's actually HTTP+TCP.  Client side
-is assumed.  You know, retransmissions, slow start, congestion
-control, or path MTU discovery, all the things are only (moslty)
-required by server side.  I mean, my code doesn't implement this
-because of no requirement.
+   Last is a question: Is there anyone try to booting
+grub2 on mips ?
 
-Actually, before I have implemented it, I also had thought we need
-such functionalities for TCP.  While coding it, I found that the
-requirement for TCP is quite limited to download a kernel.
+   thanks.
 
-All that client side is needed is to send SYN, and
-
-    GET /somewhere/kernel/image HTTP 1.x
-
-and after that, it receive packets.  Receiving a packet, it sends ACK.
-It is server side which need retransmission, or other things.
-
-I say, it's a 'hack', because of it.  It's not full featured software,
-but it works well (for the purpose).
-
-> We should at least support TFTP because many people have a TFTP server
-> anyways.  For example people use PXE to load GRUB from the network
-> (TFTP), so it would be convenient to use TFTP as well for loading the
-> kernel.
-
-Yup, for GRUB, I see.
-
-> But if you have a small TCP implementations that works well, be could
-> have a look at how to create a module out of it.  It would also be
-> very nice if NFS can be supported by GRUB 2 in that case, NFS is often
-> available in the environments network booting is used and is capable
-> of listing directory contents.
-
-I have an experience of implementing NFS for bootloader, it was called
-sh-boot (for SuperH architecture).  At that time, I took code from
-etherboot, and it was not so difficult.
-
-> But at first I want to have the core functionality so people can use
-> it as the base of their code, for example for driver support.  At the
-> moment TCP and HTTP, if possible, are not that important.
-
-I see.  For GRUB, it's true.  HTTP boot has been (and *is*) important
-for our project.
-
-> Is FSIJ the company you work for and are they willing to assign their
-> copyrights to the FSF?  Perhaps it might be better to discuss this
-> off-list?
-
-FSIJ, the Free Software Initiative of Japan, is non-profit
-organization under Tokyo Metropolitan Government.  It's a sister
-organization of FSFE, Free Software Foundation Europe.
-
-So, please feel free to take any portion of code if you think it is
-useful.
-
-Currently, I'm not sure if you like my code, or my code is useful for
-GRUB development.  I just want to support your hacking.
-
-If you will carefully select features, you don't need to be afraid of
-the Dragon, {TCP,UDP} / IPv4 or IPv6 protocol stack.  Because we don't
-need full featured software, layer violation is your weapon, I'd say. :-)
--- 
+__________________________________________________
+Do You Yahoo!?
+Tired of spam?  Yahoo! Mail has the best spam protection around 
+http://mail.yahoo.com 
 
 
