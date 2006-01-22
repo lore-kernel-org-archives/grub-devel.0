@@ -1,34 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F0awd-0000z5-EV
-	for mharc-grub-devel@gnu.org; Sun, 22 Jan 2006 03:51:32 -0500
+	id 1F0htd-0006FV-Ex
+	for mharc-grub-devel@gnu.org; Sun, 22 Jan 2006 11:16:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F0awY-0000tU-Iu
-	for grub-devel@gnu.org; Sun, 22 Jan 2006 03:51:27 -0500
+	id 1F0hPi-0002HV-Kf
+	for grub-devel@gnu.org; Sun, 22 Jan 2006 10:45:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F0awV-0000qP-Pl
-	for grub-devel@gnu.org; Sun, 22 Jan 2006 03:51:24 -0500
+	id 1F0hCz-0005KK-M4
+	for grub-devel@gnu.org; Sun, 22 Jan 2006 10:33:48 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F0awT-0000nz-TL
-	for grub-devel@gnu.org; Sun, 22 Jan 2006 03:51:22 -0500
-Received: from [64.233.184.196] (helo=wproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.34) id 1F0b10-0006Ks-UP
-	for grub-devel@gnu.org; Sun, 22 Jan 2006 03:56:03 -0500
-Received: by wproxy.gmail.com with SMTP id 67so789236wri
-	for <grub-devel@gnu.org>; Sun, 22 Jan 2006 00:48:40 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=G/fRPQi/VjDuAEK0nxy8wiaTtTSgk6WpYCP+N1sKLkTVr+RQJ9ii0fTaW21vb1P1LoR5sLfBuBYyXPmAs+FGy3zNIM/o7b7UUuILzB2NLV4Vwh+6/5ngEBz1e3xwKW+GOPjCB8kwKDNH8kVr/sJyzsZ8Wltjif0KXakqcCH1Pao=
-Received: by 10.65.132.5 with SMTP id j5mr24831qbn;
-	Sun, 22 Jan 2006 00:41:34 -0800 (PST)
-Received: by 10.65.231.3 with HTTP; Sun, 22 Jan 2006 00:41:35 -0800 (PST)
-Message-ID: <cad70e530601220041r229cd85n12f0dd7b514bc6c5@mail.gmail.com>
-Date: Sun, 22 Jan 2006 08:41:35 +0000
-From: Jago Pearce <jago25@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F0emY-0005mB-Lb
+	for grub-devel@gnu.org; Sun, 22 Jan 2006 07:57:23 -0500
+Received: from [194.109.24.37] (helo=smtp-vbr17.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.34) id 1F0er7-0004nM-CO
+	for grub-devel@gnu.org; Sun, 22 Jan 2006 08:02:05 -0500
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by smtp-vbr17.xs4all.nl (8.13.3/8.13.3) with ESMTP id k0MCsbkl049032
+	for <grub-devel@gnu.org>; Sun, 22 Jan 2006 13:54:38 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <cad70e530601220041r229cd85n12f0dd7b514bc6c5@mail.gmail.com>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Sun, 22 Jan 2006 13:54:37 +0100
+In-Reply-To: <cad70e530601220041r229cd85n12f0dd7b514bc6c5@mail.gmail.com>
+	(Jago Pearce's message of "Sun, 22 Jan 2006 08:41:35 +0000")
+Message-ID: <87k6csa0du.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_18693_20320521.1137919295009"
-Subject: Grub choosing IDE or SCSI / exit grub
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: Grub choosing IDE or SCSI / exit grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,48 +42,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Jan 2006 08:51:28 -0000
+X-List-Received-Date: Sun, 22 Jan 2006 16:16:51 -0000
 
-------=_Part_18693_20320521.1137919295009
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Jago Pearce <jago25@gmail.com> writes:
 
-My linux drive is on my only SCSI disk, partition zero
-and
-Windows is on IDE disk , partition 1.
+> My linux drive is on my only SCSI disk, partition zero
+> and
+> Windows is on IDE disk , partition 1.
+>
+> I have tried all combinations of hd0,0 / hd0,1 / hd1,0 etc and cannot get
+> grub to chainload Windows from the SCSI drive. At the moment I have to go
+> into the BIOs and change from SCSI to IDE to select O/S.
 
-I have tried all combinations of hd0,0 / hd0,1 / hd1,0 etc and cannot get
-grub to chainload Windows from the SCSI drive. At the moment I have to go
-into the BIOs and change from SCSI to IDE to select O/S.
+Why do you post on this list?  This list is about the development of
+GRUB 2.  You can better ask your question on bug-grub.
 
+--
+Marco
 
-Also, I couldn't see a way to get grub to not boot anything and fail. This
-would also have solved the problem because when SCSI fails to boot the BIOs
-falls back to IDE.
-
-Thanks for any pointers.
-
-------=_Part_18693_20320521.1137919295009
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-
-<div>My linux drive is on my only SCSI disk, partition zero</div>
-<div>and</div>
-<div>Windows is on IDE disk , partition 1.</div>
-<div>&nbsp;</div>
-<div>I have tried all combinations of hd0,0 / hd0,1 / hd1,0 etc and cannot =
-get grub to chainload Windows from the SCSI drive. At the moment I have to =
-go into the BIOs and change from SCSI to IDE to select O/S.</div>
-<div>&nbsp;</div>
-<div>&nbsp;</div>
-<div>Also, I couldn't see a way to get grub to not boot anything and fail. =
-This would also have solved the problem because when SCSI fails to boot the=
- BIOs falls back to IDE.</div>
-<div>&nbsp;</div>
-<div>Thanks for any pointers.</div>
-
-------=_Part_18693_20320521.1137919295009--
 
 
