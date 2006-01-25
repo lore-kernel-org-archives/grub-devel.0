@@ -1,41 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F1rTl-0006Ei-21
-	for mharc-grub-devel@gnu.org; Wed, 25 Jan 2006 15:42:57 -0500
+	id 1F1sXe-0004Dm-9E
+	for mharc-grub-devel@gnu.org; Wed, 25 Jan 2006 16:51:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F1rTi-0006AV-ST
-	for grub-devel@gnu.org; Wed, 25 Jan 2006 15:42:55 -0500
+	id 1F1sXc-0004D0-QS
+	for grub-devel@gnu.org; Wed, 25 Jan 2006 16:51:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F1rTh-00065D-6j
-	for grub-devel@gnu.org; Wed, 25 Jan 2006 15:42:54 -0500
+	id 1F1sXb-0004CZ-OL
+	for grub-devel@gnu.org; Wed, 25 Jan 2006 16:51:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F1rTh-000650-2Q
-	for grub-devel@gnu.org; Wed, 25 Jan 2006 15:42:53 -0500
-Received: from [194.109.24.22] (helo=smtp-vbr2.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F1rR8-0002wg-JN
-	for grub-devel@gnu.org; Wed, 25 Jan 2006 15:40:14 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr2.xs4all.nl (8.13.3/8.13.3) with ESMTP id k0PKdxki018809
-	for <grub-devel@gnu.org>; Wed, 25 Jan 2006 21:40:00 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F1sXb-0004CU-KI
+	for grub-devel@gnu.org; Wed, 25 Jan 2006 16:50:59 -0500
+Received: from [66.249.92.200] (helo=uproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F1sV3-00067e-Ip
+	for grub-devel@gnu.org; Wed, 25 Jan 2006 16:48:22 -0500
+Received: by uproxy.gmail.com with SMTP id u2so43520uge
+	for <grub-devel@gnu.org>; Wed, 25 Jan 2006 13:48:06 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:to:subject:mime-version:content-type;
+	b=Y1Z5EdiwPa0L4iyVNNNbVG/vuZYQ7iRFwm5LqPSHw5HTU4p/GeZk29bEdbznFez4iEyw/tMCDy5wfmqWYtn0Ml/bDycuPRdlvZvTa2hejEOW5JMnmgg9XbyoFxN9Dr2pHXwzr10eNWYtkDuoio9GwqLdrTatbpRNshvW1R9pwXg=
+Received: by 10.49.88.16 with SMTP id q16mr106109nfl;
+	Wed, 25 Jan 2006 13:48:06 -0800 (PST)
+Received: by 10.48.161.6 with HTTP; Wed, 25 Jan 2006 13:48:06 -0800 (PST)
+Message-ID: <ef39265d0601251348k2c7dd83dub9aa6a5722ccbebd@mail.gmail.com>
+Date: Wed, 25 Jan 2006 16:48:06 -0500
+From: Poe Chen <poe.poechen@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ef39265d0601241456s78717c2xc858f5434eafba6f@mail.gmail.com>
-	<ef39265d0601241500g4d39a56bwc033109e5bd0df0c@mail.gmail.com>
-	<873bjd5gkt.fsf@xs4all.nl>
-	<ef39265d0601242003u22cf67cfub4e09abfd97d757e@mail.gmail.com>
-	<87u0bsprup.fsf@xs4all.nl>
-	<ef39265d0601251221w1113ec9cg14f2543d1dcb7b0a@mail.gmail.com>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Wed, 25 Jan 2006 21:40:01 +0100
-In-Reply-To: <ef39265d0601251221w1113ec9cg14f2543d1dcb7b0a@mail.gmail.com>
-	(Poe Chen's message of "Wed, 25 Jan 2006 15:21:50 -0500")
-Message-ID: <8764o8yrby.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: Successfully boot from a floppy on a GPT partitioned 2.18TB
-	system
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_50786_7945805.1138225686127"
+Subject: Problem installing GRUB2 on a 2.1TB system
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,37 +41,293 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Jan 2006 20:42:55 -0000
+X-List-Received-Date: Wed, 25 Jan 2006 21:51:01 -0000
 
-Poe Chen <poe.poechen@gmail.com> writes:
+------=_Part_50786_7945805.1138225686127
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
->>
->> Right.  have you tested how well GRUB can handle big filesystems, or
->> don't you have any?
->
->
-> Like I said, I'm using GRUB2 to floppy boot a 2.1TB machine (the main
-> barrier with large file system is 2TB) and t looks like it's working fine.
-> However, I do have problems installing GRUB2 on the RAID system.  I'll
-> describe it in another post.
+I'm the same guy who has successfully floppy boot GRUB2 on a 2.1TB system.
+=3D)
 
-Software RAID is not supported yet, if that is the question.
+Here are the problems that I've encountered to get GRUB2 installed onto my
+system running CentOS 4.2 with latest updates.
 
->> About the (hd0,0) to (hd0,1), it means that if you have (hd0,0) in regular
->> > PC partition table, it becomes (hd0,1) in GPT format.  Not sure why, but
->> > that's how I boot it since I can't find anything under (hd0,0) once I
->> switch
->> > to GPT.
->>
->> Oh, I see.  That's something that should be fixed I think.  I will
->> have a look at it, but it won't happen this month.
->
-> That's a bug?  I thought that's how GPT partition works....  =)
+-grub-probefs can't detect the file system on my server.
 
-Well, I am not sure. :-)
+Here are the system info:
 
---
-Marco
+[root@colossus ~]# df -k
+Filesystem           1K-blocks      Used Available Use% Mounted on
+/dev/sda2              4032124   2810480   1016816  74% /
+/dev/sda1               101086     11576     84291  13% /boot
+none                    516768         0    516768   0% /dev/shm
+/dev/sda4            2300710112   1547872 2182292912   1% /home
 
+And here is the result:
+
+[root@colossus ~]# grub-probefs -v /dev/sda
+grub-probefs: info: changing current directory to /dev
+grub-probefs: info: changing current directory to cpu
+grub-probefs: info: changing current directory to mapper
+grub-probefs: info: changing current directory to input
+grub-probefs: info: changing current directory to net
+grub-probefs: info: changing current directory to shm
+grub-probefs: info: changing current directory to pts
+cannot find a GRUB device for /dev/sda.
+
+But grub-mkdevicemap can get correct device map:
+
+[root@colossus ~]# grub-mkdevicemap -m /boot/grub/device.map -v
+[root@colossus ~]# cat /boot/grub/device.map
+(fd0)   /dev/fd0
+(hd0)   /dev/sda
+
+-grub-install will fail since it can't find GRUB device for /dev/sda...so
+the next thing I've tried is to run grub-setup directly
+
+-run the following command to install GRUB2 onto the system:
+
+grub-setup -d /boot/grub -v -r '(hd0)' -m /boot/grub/device.map '(hd0)'
+
+and it fails:
+
+grub-mkimage: info: getting the size of /boot/grub/kernel.img
+grub-mkimage: info: getting the size of /boot/grub/normal.mod
+grub-mkimage: info: getting the size of /boot/grub/ls.mod
+grub-mkimage: info: getting the size of /boot/grub/fshelp.mod
+grub-mkimage: info: getting the size of /boot/grub/ext2.mod
+grub-mkimage: info: getting the size of /boot/grub/gpt.mod
+grub-mkimage: info: getting the size of /boot/grub/pc.mod
+grub-mkimage: info: getting the size of /boot/grub/_linux.mod
+grub-mkimage: info: getting the size of /boot/grub/linux.mod
+grub-mkimage: info: getting the size of /boot/grub/boot.mod
+grub-mkimage: info: getting the size of /boot/grub/_chain.mod
+grub-mkimage: info: getting the size of /boot/grub/chain.mod
+grub-mkimage: info: getting the size of /boot/grub/configfile.mod
+grub-mkimage: info: getting the size of /boot/grub/default.mod
+grub-mkimage: info: getting the size of /boot/grub/help.mod
+grub-mkimage: info: the total module size is 0x10c6c
+grub-mkimage: info: reading /boot/grub/kernel.img
+grub-mkimage: info: getting the size of /boot/grub/kernel.img
+grub-mkimage: info: getting the size of /boot/grub/normal.mod
+grub-mkimage: info: reading /boot/grub/normal.mod
+grub-mkimage: info: getting the size of /boot/grub/normal.mod
+grub-mkimage: info: getting the size of /boot/grub/ls.mod
+grub-mkimage: info: reading /boot/grub/ls.mod
+grub-mkimage: info: getting the size of /boot/grub/ls.mod
+grub-mkimage: info: getting the size of /boot/grub/fshelp.mod
+grub-mkimage: info: reading /boot/grub/fshelp.mod
+grub-mkimage: info: getting the size of /boot/grub/fshelp.mod
+grub-mkimage: info: getting the size of /boot/grub/ext2.mod
+grub-mkimage: info: reading /boot/grub/ext2.mod
+grub-mkimage: info: getting the size of /boot/grub/ext2.mod
+grub-mkimage: info: getting the size of /boot/grub/gpt.mod
+grub-mkimage: info: reading /boot/grub/gpt.mod
+grub-mkimage: info: getting the size of /boot/grub/gpt.mod
+grub-mkimage: info: getting the size of /boot/grub/pc.mod
+grub-mkimage: info: reading /boot/grub/pc.mod
+grub-mkimage: info: getting the size of /boot/grub/pc.mod
+grub-mkimage: info: getting the size of /boot/grub/_linux.mod
+grub-mkimage: info: reading /boot/grub/_linux.mod
+grub-mkimage: info: getting the size of /boot/grub/_linux.mod
+grub-mkimage: info: getting the size of /boot/grub/linux.mod
+grub-mkimage: info: reading /boot/grub/linux.mod
+grub-mkimage: info: getting the size of /boot/grub/linux.mod
+grub-mkimage: info: getting the size of /boot/grub/boot.mod
+grub-mkimage: info: reading /boot/grub/boot.mod
+grub-mkimage: info: getting the size of /boot/grub/boot.mod
+grub-mkimage: info: getting the size of /boot/grub/_chain.mod
+grub-mkimage: info: reading /boot/grub/_chain.mod
+grub-mkimage: info: getting the size of /boot/grub/_chain.mod
+grub-mkimage: info: getting the size of /boot/grub/chain.mod
+grub-mkimage: info: reading /boot/grub/chain.mod
+grub-mkimage: info: getting the size of /boot/grub/chain.mod
+grub-mkimage: info: getting the size of /boot/grub/configfile.mod
+grub-mkimage: info: reading /boot/grub/configfile.mod
+grub-mkimage: info: getting the size of /boot/grub/configfile.mod
+grub-mkimage: info: getting the size of /boot/grub/default.mod
+grub-mkimage: info: reading /boot/grub/default.mod
+grub-mkimage: info: getting the size of /boot/grub/default.mod
+grub-mkimage: info: getting the size of /boot/grub/help.mod
+grub-mkimage: info: reading /boot/grub/help.mod
+grub-mkimage: info: getting the size of /boot/grub/help.mod
+grub-mkimage: info: kernel_img=3D0x8c86118, kernel_size=3D0x177b4
+grub-mkimage: info: compressing the core image
+grub-mkimage: info: the core size is 0xbead
+grub-mkimage: info: getting the size of /boot/grub/diskboot.img
+grub-mkimage: info: reading /boot/grub/diskboot.img
+grub-mkimage: info: getting the size of /boot/grub/diskboot.img
+grub-mkimage: info: writing 0x200 bytes
+grub-mkimage: info: the first module address is 0xed48
+grub-mkimage: info: writing 0xbead bytes
+grub-setup: info: prefix =3D /grub
+grub-setup: info: getting the size of /boot/grub/boot.img
+grub-setup: info: reading /boot/grub/boot.img
+grub-setup: info: getting the size of /boot/grub/boot.img
+grub-setup: info: getting the size of /boot/grub/core.img
+grub-setup: info: reading /boot/grub/core.img
+grub-setup: info: getting the size of /boot/grub/core.img
+grub-setup: info: the size of hd0 is 0
+grub-setup: info: the size of hd0 is 0
+grub-setup: info: setting the root device to `hd0'
+grub-setup: error: out of disk
+
+So it complains that it's "out of disk"...since the size of hd0 is zero.
+
+Then I tried to install onto (hd0,1) or specify root device to be (hd0,1),
+it gives a different error:
+
+grub-setup: info: the size of hd0 is 0
+grub-setup: info: the size of hd0 is 0
+grub-setup: error: unknown device
+
+It looks like that GRUB2 can't correctly detect the size of (hd0).  Is it
+kernel related?  Because I've found out that if I'm using Ubuntu, it's even
+worse because I can't even mount the file system that is partitioned with
+GPT (meaning that I can't even floppy boot the system).  But it's a very ol=
+d
+system...so I don't know what might be the problem.
+
+Should I try to use the CVS version?  Anything I can try to get it working?
+For the time being, booting from floppy is ok.
+
+Thanks a lot for the helps...  =3D)
+
+
+Poe
+
+------=_Part_50786_7945805.1138225686127
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+I'm the same guy who has successfully floppy boot GRUB2 on a 2.1TB system.&=
+nbsp; =3D)<br><br>Here are the problems that I've encountered to get GRUB2 =
+installed onto my system running CentOS 4.2 with latest updates.<br><br>-gr=
+ub-probefs can't detect the file system on my server.
+<br><br>Here are the system info:<br><br>[root@colossus ~]# df -k<br>Filesy=
+stem&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1K-blocks&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Used Available Use% Mounted on<br>/dev/sda2&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
+; 4032124&nbsp;&nbsp; 2810480&nbsp;&nbsp; 1016816&nbsp; 74% /<br>/dev/sda1&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp; 101086&nbsp;&nbsp;&nbsp;&nbsp; 11576&nbsp;&nbsp;&nbsp;&nbsp; 84291=
+&nbsp; 13% /boot
+<br>none&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 516768&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp; 0&nbsp;&nbsp;&nbsp; 516768&nbsp;&nbsp; 0% /dev/=
+shm<br>/dev/sda4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
+;&nbsp; 2300710112&nbsp;&nbsp; 1547872 2182292912&nbsp;&nbsp; 1% /home<br><=
+br>And here is the result:<br><br>[root@colossus ~]# grub-probefs -v /dev/s=
+da<br>
+grub-probefs: info: changing current directory to /dev<br>grub-probefs: inf=
+o: changing current directory to cpu<br>grub-probefs: info: changing curren=
+t directory to mapper<br>grub-probefs: info: changing current directory to =
+input
+<br>grub-probefs: info: changing current directory to net<br>grub-probefs: =
+info: changing current directory to shm<br>grub-probefs: info: changing cur=
+rent directory to pts<br>cannot find a GRUB device for /dev/sda.<br><br>
+But grub-mkdevicemap can get correct device map:<br><br>[root@colossus ~]# =
+grub-mkdevicemap -m /boot/grub/device.map -v<br>[root@colossus ~]# cat /boo=
+t/grub/device.map<br>(fd0)&nbsp;&nbsp; /dev/fd0<br>(hd0)&nbsp;&nbsp; /dev/s=
+da<br><br>-grub-install will fail since it can't find GRUB device for /dev/=
+sda...so the next thing I've tried is to run grub-setup directly
+<br><br>-run the following command to install GRUB2 onto the system:<br><br=
+>grub-setup -d /boot/grub -v -r '(hd0)' -m /boot/grub/device.map '(hd0)'<br=
+><br>and it fails:<br><br>grub-mkimage: info: getting the size of /boot/gru=
+b/kernel.img
+<br>grub-mkimage: info: getting the size of /boot/grub/normal.mod<br>grub-m=
+kimage: info: getting the size of /boot/grub/ls.mod<br>grub-mkimage: info: =
+getting the size of /boot/grub/fshelp.mod<br>grub-mkimage: info: getting th=
+e size of /boot/grub/ext2.mod
+<br>grub-mkimage: info: getting the size of /boot/grub/gpt.mod<br>grub-mkim=
+age: info: getting the size of /boot/grub/pc.mod<br>grub-mkimage: info: get=
+ting the size of /boot/grub/_linux.mod<br>grub-mkimage: info: getting the s=
+ize of /boot/grub/linux.mod
+<br>grub-mkimage: info: getting the size of /boot/grub/boot.mod<br>grub-mki=
+mage: info: getting the size of /boot/grub/_chain.mod<br>grub-mkimage: info=
+: getting the size of /boot/grub/chain.mod<br>grub-mkimage: info: getting t=
+he size of /boot/grub/configfile.mod
+<br>grub-mkimage: info: getting the size of /boot/grub/default.mod<br>grub-=
+mkimage: info: getting the size of /boot/grub/help.mod<br>grub-mkimage: inf=
+o: the total module size is 0x10c6c<br>grub-mkimage: info: reading /boot/gr=
+ub/kernel.img
+<br>grub-mkimage: info: getting the size of /boot/grub/kernel.img<br>grub-m=
+kimage: info: getting the size of /boot/grub/normal.mod<br>grub-mkimage: in=
+fo: reading /boot/grub/normal.mod<br>grub-mkimage: info: getting the size o=
+f /boot/grub/normal.mod
+<br>grub-mkimage: info: getting the size of /boot/grub/ls.mod<br>grub-mkima=
+ge: info: reading /boot/grub/ls.mod<br>grub-mkimage: info: getting the size=
+ of /boot/grub/ls.mod<br>grub-mkimage: info: getting the size of /boot/grub=
+/fshelp.mod
+<br>grub-mkimage: info: reading /boot/grub/fshelp.mod<br>grub-mkimage: info=
+: getting the size of /boot/grub/fshelp.mod<br>grub-mkimage: info: getting =
+the size of /boot/grub/ext2.mod<br>grub-mkimage: info: reading /boot/grub/e=
+xt2.mod
+<br>grub-mkimage: info: getting the size of /boot/grub/ext2.mod<br>grub-mki=
+mage: info: getting the size of /boot/grub/gpt.mod<br>grub-mkimage: info: r=
+eading /boot/grub/gpt.mod<br>grub-mkimage: info: getting the size of /boot/=
+grub/gpt.mod
+<br>grub-mkimage: info: getting the size of /boot/grub/pc.mod<br>grub-mkima=
+ge: info: reading /boot/grub/pc.mod<br>grub-mkimage: info: getting the size=
+ of /boot/grub/pc.mod<br>grub-mkimage: info: getting the size of /boot/grub=
+/_linux.mod
+<br>grub-mkimage: info: reading /boot/grub/_linux.mod<br>grub-mkimage: info=
+: getting the size of /boot/grub/_linux.mod<br>grub-mkimage: info: getting =
+the size of /boot/grub/linux.mod<br>grub-mkimage: info: reading /boot/grub/=
+linux.mod
+<br>grub-mkimage: info: getting the size of /boot/grub/linux.mod<br>grub-mk=
+image: info: getting the size of /boot/grub/boot.mod<br>grub-mkimage: info:=
+ reading /boot/grub/boot.mod<br>grub-mkimage: info: getting the size of /bo=
+ot/grub/boot.mod
+<br>grub-mkimage: info: getting the size of /boot/grub/_chain.mod<br>grub-m=
+kimage: info: reading /boot/grub/_chain.mod<br>grub-mkimage: info: getting =
+the size of /boot/grub/_chain.mod<br>grub-mkimage: info: getting the size o=
+f /boot/grub/chain.mod
+<br>grub-mkimage: info: reading /boot/grub/chain.mod<br>grub-mkimage: info:=
+ getting the size of /boot/grub/chain.mod<br>grub-mkimage: info: getting th=
+e size of /boot/grub/configfile.mod<br>grub-mkimage: info: reading /boot/gr=
+ub/configfile.mod
+<br>grub-mkimage: info: getting the size of /boot/grub/configfile.mod<br>gr=
+ub-mkimage: info: getting the size of /boot/grub/default.mod<br>grub-mkimag=
+e: info: reading /boot/grub/default.mod<br>grub-mkimage: info: getting the =
+size of /boot/grub/default.mod
+<br>grub-mkimage: info: getting the size of /boot/grub/help.mod<br>grub-mki=
+mage: info: reading /boot/grub/help.mod<br>grub-mkimage: info: getting the =
+size of /boot/grub/help.mod<br>grub-mkimage: info: kernel_img=3D0x8c86118, =
+kernel_size=3D0x177b4
+<br>grub-mkimage: info: compressing the core image<br>grub-mkimage: info: t=
+he core size is 0xbead<br>grub-mkimage: info: getting the size of /boot/gru=
+b/diskboot.img<br>grub-mkimage: info: reading /boot/grub/diskboot.img<br>
+grub-mkimage: info: getting the size of /boot/grub/diskboot.img<br>grub-mki=
+mage: info: writing 0x200 bytes<br>grub-mkimage: info: the first module add=
+ress is 0xed48<br>grub-mkimage: info: writing 0xbead bytes<br>grub-setup: i=
+nfo: prefix =3D /grub
+<br>grub-setup: info: getting the size of /boot/grub/boot.img<br>grub-setup=
+: info: reading /boot/grub/boot.img<br>grub-setup: info: getting the size o=
+f /boot/grub/boot.img<br>grub-setup: info: getting the size of /boot/grub/c=
+ore.img
+<br>grub-setup: info: reading /boot/grub/core.img<br>grub-setup: info: gett=
+ing the size of /boot/grub/core.img<br>grub-setup: info: the size of hd0 is=
+ 0<br>grub-setup: info: the size of hd0 is 0<br>grub-setup: info: setting t=
+he root device to `hd0'
+<br>grub-setup: error: out of disk<br><br>So it complains that it's &quot;o=
+ut of disk&quot;...since the size of hd0 is zero.<br><br>Then I tried to in=
+stall onto (hd0,1) or specify root device to be (hd0,1), it gives a differe=
+nt error:
+<br><br>grub-setup: info: the size of hd0 is 0<br>grub-setup: info: the siz=
+e of hd0 is 0<br>grub-setup: error: unknown device<br><br>It looks like tha=
+t GRUB2 can't correctly detect the size of (hd0).&nbsp; Is it kernel relate=
+d?&nbsp; Because I've found out that if I'm using Ubuntu, it's even worse b=
+ecause I can't even mount the file system that is partitioned with GPT (mea=
+ning that I can't even floppy boot the system).&nbsp; But it's a very old s=
+ystem...so I don't know what might be the problem.
+<br><br>Should I try to use the CVS version?&nbsp; Anything I can try to ge=
+t it working?&nbsp; For the time being, booting from floppy is ok.<br><br>T=
+hanks a lot for the helps...&nbsp; =3D)<br><br><br>Poe<br>
+
+------=_Part_50786_7945805.1138225686127--
 
 
