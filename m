@@ -1,37 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F2AXB-0002eS-MN
-	for mharc-grub-devel@gnu.org; Thu, 26 Jan 2006 12:03:45 -0500
+	id 1F3Vgr-00065M-OM
+	for mharc-grub-devel@gnu.org; Mon, 30 Jan 2006 04:51:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F2AX8-0002dN-Jn
-	for grub-devel@gnu.org; Thu, 26 Jan 2006 12:03:43 -0500
+	id 1F3Vgo-00063s-A9
+	for grub-devel@gnu.org; Mon, 30 Jan 2006 04:51:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F2AX5-0002cM-On
-	for grub-devel@gnu.org; Thu, 26 Jan 2006 12:03:40 -0500
+	id 1F3Vgn-00063H-4y
+	for grub-devel@gnu.org; Mon, 30 Jan 2006 04:51:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F2AX5-0002bw-0j
-	for grub-devel@gnu.org; Thu, 26 Jan 2006 12:03:39 -0500
-Received: from [194.109.24.32] (helo=smtp-vbr12.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F2AUf-0006sn-Px
-	for grub-devel@gnu.org; Thu, 26 Jan 2006 12:01:10 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr12.xs4all.nl (8.13.3/8.13.3) with ESMTP id k0QH0dvM072996
-	for <grub-devel@gnu.org>; Thu, 26 Jan 2006 18:00:40 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ef39265d0601251348k2c7dd83dub9aa6a5722ccbebd@mail.gmail.com>
-	<87y814x8dc.fsf@xs4all.nl>
-	<ef39265d0601252321q2c6c2216sd9b26866b2630e3d@mail.gmail.com>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Thu, 26 Jan 2006 18:00:39 +0100
-In-Reply-To: <ef39265d0601252321q2c6c2216sd9b26866b2630e3d@mail.gmail.com>
-	(Poe Chen's message of "Thu, 26 Jan 2006 02:21:28 -0500")
-Message-ID: <87fynaapqg.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F3Vgm-000637-Op
+	for grub-devel@gnu.org; Mon, 30 Jan 2006 04:51:12 -0500
+Received: from [195.1.75.6] (helo=mx3.nhn.no)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F3Vf4-00008C-80
+	for grub-devel@gnu.org; Mon, 30 Jan 2006 04:49:26 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by mx3.nhn.no (Postfix) with ESMTP id D269A106
+	for <grub-devel@gnu.org>; Mon, 30 Jan 2006 10:48:05 +0100 (CET)
+Received: from mx3.nhn.no ([127.0.0.1])
+	by localhost (mx3.nhn.no [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 14058-36 for <grub-devel@gnu.org>;
+	Mon, 30 Jan 2006 10:48:04 +0100 (CET)
+Received: from mail.nhn.no (mandarin.nhn.no [172.21.1.45])
+	by mx3.nhn.no (Postfix) with ESMTP id 5E3DA145
+	for <grub-devel@gnu.org>; Mon, 30 Jan 2006 10:48:04 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by mail.nhn.no (Postfix) with ESMTP id 4E10914CB56
+	for <grub-devel@gnu.org>; Mon, 30 Jan 2006 10:48:04 +0100 (CET)
+Received: from mail.nhn.no ([127.0.0.1])
+	by localhost (mandarin.nhn.no [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 28183-16 for <grub-devel@gnu.org>;
+	Mon, 30 Jan 2006 10:48:04 +0100 (CET)
+Received: from haakon.nhn.no (haakon.nhn.no [172.21.8.216])
+	by mail.nhn.no (Postfix) with ESMTP id 331BB14CB55
+	for <grub-devel@gnu.org>; Mon, 30 Jan 2006 10:48:04 +0100 (CET)
+From: Haakon Meland Eriksen <haakon@nhn.no>
+To: grub-devel@gnu.org
+User-Agent: KMail/1.9.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: Problem installing GRUB2 on a 2.1TB system
+Content-Disposition: inline
+X-Length: 1348
+X-UID: 2053
+Date: Mon, 30 Jan 2006 10:46:39 +0100
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-Id: <200601301046.39387.haakon@nhn.no>
+X-Virus-Scanned: amavisd-new at nhn.no
+X-Virus-Scanned: amavisd-new at nhn.no
+Subject: Curious about GRUB and EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,41 +60,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Jan 2006 17:03:44 -0000
+X-List-Received-Date: Mon, 30 Jan 2006 09:51:15 -0000
 
-Poe Chen <poe.poechen@gmail.com> writes:
+Hi, everyone!
 
-Hi,
+I'm sorry if this is the wrong forum, I'll leave shortly, as I'm not a 
+developer. However, you are the most knowledgable people about the subject, 
+so I thought it best to ask you. 
 
-> [root@colossus ~]# mount
-> /dev/sda2 on / type ext3 (rw)
-> none on /proc type proc (rw)
-> none on /sys type sysfs (rw)
-> none on /dev/pts type devpts (rw,gid=5,mode=620)
-> usbfs on /proc/bus/usb type usbfs (rw)
-> /dev/sda1 on /boot type ext3 (rw)
-> none on /dev/shm type tmpfs (rw)
-> /dev/sda4 on /home type ext3 (rw)
-> none on /proc/sys/fs/binfmt_misc type binfmt_misc (rw)
-> sunrpc on /var/lib/nfs/rpc_pipefs type rpc_pipefs (rw)
+The BIOS seems to becoming obsolete, if this presentation from Intel about the 
+Extensible Firmware Interface is anything to go by:
 
-Hm, it should be able to detect ext3, weird.  I will test grub-probefs
-some day. :-)
+ftp://download.intel.com/technology/efi/docs/pdfs/IDF04linux_EFIS005.pdf
 
-> And you are right about boot sector with EFI GPT.  I'm having a hard time to
-> get GRUB2 boot even after I install GRUB2 "successfully" on the disk (a
-> different system though).  If I've ever run parted again, it will recover
-> the "corrupted" partition table, GRUB2 is gone....
+It shows that HP has developed ELILO - EFI Linux Loader, a native EFI 
+application. The home page is http://elilo.sourceforge.net/, and it is 
+licensed under the GNU GPL. 
 
-This is what actually should happen.  Either parted or the BIOS
-notices the partition table was destroyed and recovers it.
+Is the GRUB2 development team implementing/planning to do make GRUB2 EFI 
+compatible? If so, what is your current status and future plans? Is EFI an 
+Intel proprietary solution, or is it an open standard?
 
-> So is there any plan to support EFI in GRUB2 at all?  =)
+Yours sincerely,
+Haakon Meland Eriksen
 
-Yes, I think so. :)
 
---
-Marco
 
+
+
+ 
 
 
