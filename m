@@ -1,53 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F3Vgr-00065M-OM
-	for mharc-grub-devel@gnu.org; Mon, 30 Jan 2006 04:51:18 -0500
+	id 1F3WiO-0003BW-1q
+	for mharc-grub-devel@gnu.org; Mon, 30 Jan 2006 05:56:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F3Vgo-00063s-A9
-	for grub-devel@gnu.org; Mon, 30 Jan 2006 04:51:14 -0500
+	id 1F3WiK-0003Ac-Gb
+	for grub-devel@gnu.org; Mon, 30 Jan 2006 05:56:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F3Vgn-00063H-4y
-	for grub-devel@gnu.org; Mon, 30 Jan 2006 04:51:13 -0500
+	id 1F3WiH-00039U-97
+	for grub-devel@gnu.org; Mon, 30 Jan 2006 05:56:51 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F3Vgm-000637-Op
-	for grub-devel@gnu.org; Mon, 30 Jan 2006 04:51:12 -0500
-Received: from [195.1.75.6] (helo=mx3.nhn.no)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F3Vf4-00008C-80
-	for grub-devel@gnu.org; Mon, 30 Jan 2006 04:49:26 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by mx3.nhn.no (Postfix) with ESMTP id D269A106
-	for <grub-devel@gnu.org>; Mon, 30 Jan 2006 10:48:05 +0100 (CET)
-Received: from mx3.nhn.no ([127.0.0.1])
-	by localhost (mx3.nhn.no [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 14058-36 for <grub-devel@gnu.org>;
-	Mon, 30 Jan 2006 10:48:04 +0100 (CET)
-Received: from mail.nhn.no (mandarin.nhn.no [172.21.1.45])
-	by mx3.nhn.no (Postfix) with ESMTP id 5E3DA145
-	for <grub-devel@gnu.org>; Mon, 30 Jan 2006 10:48:04 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by mail.nhn.no (Postfix) with ESMTP id 4E10914CB56
-	for <grub-devel@gnu.org>; Mon, 30 Jan 2006 10:48:04 +0100 (CET)
-Received: from mail.nhn.no ([127.0.0.1])
-	by localhost (mandarin.nhn.no [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 28183-16 for <grub-devel@gnu.org>;
-	Mon, 30 Jan 2006 10:48:04 +0100 (CET)
-Received: from haakon.nhn.no (haakon.nhn.no [172.21.8.216])
-	by mail.nhn.no (Postfix) with ESMTP id 331BB14CB55
-	for <grub-devel@gnu.org>; Mon, 30 Jan 2006 10:48:04 +0100 (CET)
-From: Haakon Meland Eriksen <haakon@nhn.no>
-To: grub-devel@gnu.org
-User-Agent: KMail/1.9.1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F3WfF-0001zB-6k
+	for grub-devel@gnu.org; Mon, 30 Jan 2006 05:53:43 -0500
+Received: from [194.109.24.25] (helo=smtp-vbr5.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F3WdX-0000Bg-1K
+	for grub-devel@gnu.org; Mon, 30 Jan 2006 05:51:55 -0500
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by smtp-vbr5.xs4all.nl (8.13.3/8.13.3) with ESMTP id k0UAoX1u077684
+	for <grub-devel@gnu.org>; Mon, 30 Jan 2006 11:50:33 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200601301046.39387.haakon@nhn.no>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Mon, 30 Jan 2006 11:50:33 +0100
+In-Reply-To: <200601301046.39387.haakon@nhn.no> (Haakon Meland Eriksen's
+	message of "Mon, 30 Jan 2006 10:46:39 +0100")
+Message-ID: <8764o29eh2.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Length: 1348
-X-UID: 2053
-Date: Mon, 30 Jan 2006 10:46:39 +0100
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200601301046.39387.haakon@nhn.no>
-X-Virus-Scanned: amavisd-new at nhn.no
-X-Virus-Scanned: amavisd-new at nhn.no
-Subject: Curious about GRUB and EFI
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: Curious about GRUB and EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,34 +42,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Jan 2006 09:51:15 -0000
+X-List-Received-Date: Mon, 30 Jan 2006 10:56:53 -0000
 
-Hi, everyone!
+Haakon Meland Eriksen <haakon@nhn.no> writes:
 
-I'm sorry if this is the wrong forum, I'll leave shortly, as I'm not a 
-developer. However, you are the most knowledgable people about the subject, 
-so I thought it best to ask you. 
+Hi,
 
-The BIOS seems to becoming obsolete, if this presentation from Intel about the 
-Extensible Firmware Interface is anything to go by:
+> It shows that HP has developed ELILO - EFI Linux Loader, a native EFI 
+> application. The home page is http://elilo.sourceforge.net/, and it is 
+> licensed under the GNU GPL. 
+>
+> Is the GRUB2 development team implementing/planning to do make GRUB2 EFI 
+> compatible? If so, what is your current status and future plans? Is EFI an 
+> Intel proprietary solution, or is it an open standard?
 
-ftp://download.intel.com/technology/efi/docs/pdfs/IDF04linux_EFIS005.pdf
+There is support for GPT in GRUB 2.  This is the partitioning scheme
+used by EFI.  The EFI standard seems to be open and there is even a
+reference implementation for the PC you can download from the Intel
+website.
 
-It shows that HP has developed ELILO - EFI Linux Loader, a native EFI 
-application. The home page is http://elilo.sourceforge.net/, and it is 
-licensed under the GNU GPL. 
+I really want to implement EFI support for GRUB 2.  But I do not have
+a box that natively supports EFI.  And I couldn't get the Intel
+implementation to work properly (readying stuff from fat).  If you can
+get the Intel implementation to load ELILO, I am certainly willing to
+look into this when I have the time.
 
-Is the GRUB2 development team implementing/planning to do make GRUB2 EFI 
-compatible? If so, what is your current status and future plans? Is EFI an 
-Intel proprietary solution, or is it an open standard?
+--
+Marco
 
-Yours sincerely,
-Haakon Meland Eriksen
-
-
-
-
-
- 
 
 
