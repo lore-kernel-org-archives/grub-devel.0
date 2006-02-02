@@ -1,29 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F4nmS-00049Q-Gq
-	for mharc-grub-devel@gnu.org; Thu, 02 Feb 2006 18:22:24 -0500
+	id 1F4nmr-0004J5-NT
+	for mharc-grub-devel@gnu.org; Thu, 02 Feb 2006 18:22:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F4nmQ-00048o-Br
-	for grub-devel@gnu.org; Thu, 02 Feb 2006 18:22:22 -0500
+	id 1F4nmp-0004Hj-Ph
+	for grub-devel@gnu.org; Thu, 02 Feb 2006 18:22:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F4nmO-00047a-HK
-	for grub-devel@gnu.org; Thu, 02 Feb 2006 18:22:21 -0500
+	id 1F4nmn-0004G1-TM
+	for grub-devel@gnu.org; Thu, 02 Feb 2006 18:22:47 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F4nmO-00047N-A8
-	for grub-devel@gnu.org; Thu, 02 Feb 2006 18:22:20 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F4nmk-0004FU-Ib
+	for grub-devel@gnu.org; Thu, 02 Feb 2006 18:22:42 -0500
 Received: from [66.111.43.50] (helo=ns2.zorus.com)
 	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.52) id 1F4nlI-0005Ob-Lv
-	for grub-devel@gnu.org; Thu, 02 Feb 2006 18:21:12 -0500
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.52) id 1F4nle-0005R0-Tc
+	for grub-devel@gnu.org; Thu, 02 Feb 2006 18:21:35 -0500
 Received: (from apache@localhost)
-	by ns2.zorus.com (8.11.6/8.11.6) id k12NebP17188;
-	Thu, 2 Feb 2006 18:40:37 -0500
+	by ns2.zorus.com (8.11.6/8.11.6) id k12Nf1L17197;
+	Thu, 2 Feb 2006 18:41:01 -0500
 X-Authentication-Warning: ns2.zorus.com: apache set sender to jon@raiford.org
 	using -f
 Received: from mauve.labware.com ([208.253.125.2])
 	(SquirrelMail authenticated user jon@raiford.org)
-	by www.raiford.org with HTTP; Thu, 2 Feb 2006 18:40:37 -0500 (EST)
-Message-ID: <15465.208.253.125.2.1138923637.squirrel@www.raiford.org>
-Date: Thu, 2 Feb 2006 18:40:37 -0500 (EST)
+	by www.raiford.org with HTTP; Thu, 2 Feb 2006 18:41:01 -0500 (EST)
+Message-ID: <15466.208.253.125.2.1138923661.squirrel@www.raiford.org>
+Date: Thu, 2 Feb 2006 18:41:01 -0500 (EST)
 From: jon@raiford.org
 To: grub-devel@gnu.org
 User-Agent: SquirrelMail/1.4.0-1.7.ct
@@ -44,7 +44,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Feb 2006 23:22:22 -0000
+X-List-Received-Date: Thu, 02 Feb 2006 23:22:49 -0000
 
 I'm sorry for posting to the list, but I've had some trouble tracking down
 the answers I need..
