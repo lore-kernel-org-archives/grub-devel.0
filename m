@@ -1,41 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F4xwU-00063A-45
-	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2006 05:13:26 -0500
+	id 1F51kn-0008OQ-3Q
+	for mharc-grub-devel@gnu.org; Fri, 03 Feb 2006 09:17:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F4xvS-0005BQ-G0
-	for grub-devel@gnu.org; Fri, 03 Feb 2006 05:12:23 -0500
+	id 1F51hs-000843-97
+	for grub-devel@gnu.org; Fri, 03 Feb 2006 09:14:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F4xsh-0003y4-Ju
-	for grub-devel@gnu.org; Fri, 03 Feb 2006 05:09:59 -0500
+	id 1F50sD-00088F-As
+	for grub-devel@gnu.org; Fri, 03 Feb 2006 08:22:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F4xp6-0002mo-OC
-	for grub-devel@gnu.org; Fri, 03 Feb 2006 05:05:49 -0500
-Received: from [199.232.41.67] (helo=mx20.gnu.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1F4xo5-0007qY-Vw
-	for grub-devel@gnu.org; Fri, 03 Feb 2006 05:04:46 -0500
-Received: from [194.109.24.30] (helo=smtp-vbr10.xs4all.nl)
-	by mx20.gnu.org with esmtp (Exim 4.52) id 1F4xls-0001UZ-W8
-	for grub-devel@gnu.org; Fri, 03 Feb 2006 05:02:29 -0500
-Received: from webmail.xs4all.nl (dovemail9.xs4all.nl [194.109.26.11])
-	by smtp-vbr10.xs4all.nl (8.13.3/8.13.3) with ESMTP id k13A2StC067187;
-	Fri, 3 Feb 2006 11:02:28 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Received: from 130.89.8.85 (SquirrelMail authenticated user mgerards)
-	by webmail.xs4all.nl with HTTP; Fri, 3 Feb 2006 11:02:28 +0100 (CET)
-Message-ID: <15519.130.89.8.85.1138960948.squirrel@webmail.xs4all.nl>
-In-Reply-To: <15465.208.253.125.2.1138923637.squirrel@www.raiford.org>
-References: <15465.208.253.125.2.1138923637.squirrel@www.raiford.org>
-Date: Fri, 3 Feb 2006 11:02:28 +0100 (CET)
-From: "Marco Gerards" <mgerards@xs4all.nl>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-Cc: grub-devel@gnu.org
-User-Agent: SquirrelMail/1.4.5
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F4zpK-0003AM-2h
+	for grub-devel@gnu.org; Fri, 03 Feb 2006 07:14:12 -0500
+Received: from [81.161.240.12] (helo=ALPHA.tu-sofia.bg)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1F4zoJ-0007xB-Ux
+	for grub-devel@gnu.org; Fri, 03 Feb 2006 07:13:08 -0500
+Received: (from root@localhost)
+	by ALPHA.tu-sofia.bg (8.13.1/8.13.1) id k13CAoS8013244
+	for grub-devel@gnu.org; Fri, 3 Feb 2006 14:10:50 +0200
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by ALPHA.tu-sofia.bg (8.13.1/8.13.1) with ESMTP id k13CAlbN013146
+	for <grub-devel@gnu.org>; Fri, 3 Feb 2006 14:10:47 +0200
+Message-Id: <200602031210.k13CAlbN013146@ALPHA.tu-sofia.bg>
+Date: Fri,  3 Feb 2006 14:10:47 +0200
+X-Mailer: JAW::Mail jawmail-2.0.1
+X-Originating-IP: 81.161.251.159
+From: Kiril Paunov <kiril_paunov@tu-sofia.bg>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: Requirements for Grub2 PPC install
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Disposition: inline
+X-scanner: scanned by Inflex 1.0.12.7
+Subject: serial line - file interface
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,55 +44,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Feb 2006 10:13:22 -0000
+X-List-Received-Date: Fri, 03 Feb 2006 14:17:33 -0000
 
-> I'm sorry for posting to the list, but I've had some trouble tracking down
-> the answers I need..
+Hello.
 
-Don't worry about that. :-)
+I hope that this will be interesting for you...
+I'm making some experiments with embedde OS, currently with RTEMS on i386.
+I use some PC (to hand) for my tests and got to the problem with booting.
+See, it's just to much time for each boot! So I made some changes to grub
+to be able to boot images from the serial line. I know that there are bette=
+r
+sulutions for this problem but maybe this can help on some way to the grub =
+project.
+There is a new command 'comload' - it's a bit silly but that's Ok for me.
+That's what I have used first... before the idea for the `(com)' device.
 
-> I've tried following the instructions on the Wiki for installing grub2/ppc
-> on a clean, basic (working) Gentoo install with yaboot.  My partitions
-> were set up as:
+The patch to release 1.92 can be found here:
 
-Did you use GRUB 2 CVS?
+http://81.161.251.159/pub/grub/grub-1.92-comio.patch
 
-> When I tried to boot against it, I saw the initial Grub welcome message,
-> but it immediately gave an error message.  I don't have the error message
-> to show as I've rebuilt the machine with extra partitions this
-> time.  I can now try dedicating one for /boot and possibly one for grub
-> itself (running the grub-install seemed to insist on one).
+and that's the changelog entry:
 
-Right, the reason for that is that the firmware can't load from ext2 (or
-whatever you use). So you need a HFS+ partition as /boot (assuming you use
-an apple).
++2005-02-03  Kiril Paunov  <kiril_paunov@tu-sofia.bg>
++
++=09* util/i386/pc/grub-install.in: Found an syntaxis error.
++
++=09* commands/comload: New command for serial data download.
++=09I's a bit ~~~ but can be usefull for people that work with
++=09embedded systems.
++
++=09* util/grub-comiosrv.c: Server program for the `(com)' interface
++=09(See bellow include/grub/comio.h io/comio.c).
++
++=09* include/grub/comio.h io/comio.c: New file interface.
++=09This allows to download and boot ower the serial line.
++=09I't usefull for people that work with embedded systems.
++=09It's not very good covered by the file interface but i't
++=09works well. There is not a good abstraction for this kind
++=09off filesystem (net/serial/???)!!!
++=09Example:
++=09grub.cfg:
++=09=09#
++=09=09# serial --unit=3D1 --speed=3D9600 --word=3D8 --parity=3Dno --stop=
+=3D1
++=09=09# terminal serial
++=09=09#
++=09Host: on /dev/ttyS0
++=09=09#
++=09=09# ./grub-comiosrv -b 115200 /dev/ttyS0
++=09=09#
++=09Host: on /dev/ttyS1
++=09=09#
++=09=09# > multiboot (com)/0-115200-n-8-1-my_test_image
++=09=09# > boot
++=09=09#
++=09The sintax is:
++=09=09`(com)/<name>'
++=09=09`<name>' =3D <unit>-<baud>-<parity>-<databits>-<stopbits>-<file-name=
+>
++=09=09`<unit>' =3D <0|1> - comm port
++=09=09`<baud>' =3D <xxxx> - valid baud rate
++=09=09`<parity>' =3D <n|e|o>
++=09=09`<databits>' =3D <5|6|7|8>
++=09=09`<stopbits>' =3D <1|2>
++=09=09`<file-name>' =3D file name on the host relative to `grub-comiosrv'
++=09Protocol:
++=09=09Request_A: `[my_test_image]'
++=09=09Respons_A: `[<size>]'
++=09=09Request_B: `[my_test_image:<start>:<length>]'
++=09=09Request_B: `[<data-length>]<data>'
++=09
++=09Enjoy yourself!
 
-> My question isn't so much why my original try failed, but what are the
-> requirements for setting up grub2 on ppc's?  (req'd partitions,
-> filesystems, sizes, initrd? etc.)  I'd appreciate if someone could work
-> with me on setting this up offline.  Once I understand what is needed and
-> can get it reliably installed, I will happily update the documentation to
-> help the next guy (or gal).
-
-You need to have a new world apple or a pegasos II. Otherwise it just has to
-work. If it doesn't, please describe exactly what you did and which errors
-you encountered. It can certainly be the case that you found a bug; GRUB 2
-is still not used that much and it changes and evolves rapidly.
-
-> Alternatively, is there a description of the layout of the grub2 code so I
-> can follow the process myself to figure it out?  I'm a developer, but I'm
-> having some difficulty figuring out the organization as I poke around.
-> Would the documentation for grub legacy help?  Is there some general
-> information floating around that I haven't found yet?
-
-I will write something for the wiki this evening or tomorrow, if nothing
-is there about the organisation of the code. Otherwise I'll point you to
-the
-right documents.
-
---
-Marco
-
-
+--=20
+With respect & pleasure
+                Kiril Paunov
+--=0A=0A________________________=0Ahttp://mail.tu-sofia.bg/=0A
 
 
