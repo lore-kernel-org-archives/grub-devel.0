@@ -1,40 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F5UjW-0008Qx-EP
-	for mharc-grub-devel@gnu.org; Sat, 04 Feb 2006 16:14:14 -0500
+	id 1F5Vu7-0006nI-Rp
+	for mharc-grub-devel@gnu.org; Sat, 04 Feb 2006 17:29:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F5UjT-0008Pc-Ed
-	for grub-devel@gnu.org; Sat, 04 Feb 2006 16:14:11 -0500
+	id 1F5Vu4-0006lp-Dw
+	for grub-devel@gnu.org; Sat, 04 Feb 2006 17:29:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F5UjK-0008NP-Nz
-	for grub-devel@gnu.org; Sat, 04 Feb 2006 16:14:10 -0500
+	id 1F5VJn-0002lO-P7
+	for grub-devel@gnu.org; Sat, 04 Feb 2006 16:51:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F5UjJ-0008N4-Gh
-	for grub-devel@gnu.org; Sat, 04 Feb 2006 16:14:01 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F5UiZ-00005K-Oj
-	for grub-devel@gnu.org; Sat, 04 Feb 2006 16:13:15 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id D4CEA3C00628F
-	for <grub-devel@gnu.org>; Sat,  4 Feb 2006 22:54:52 +0100 (CET)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 7A4B43C00628D
-	for <grub-devel@gnu.org>; Sat,  4 Feb 2006 22:54:52 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F5UaA-0005Qa-6Y
+	for grub-devel@gnu.org; Sat, 04 Feb 2006 16:04:34 -0500
+Received: from [194.109.24.34] (helo=smtp-vbr14.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F5MpQ-0006ea-5W
+	for grub-devel@gnu.org; Sat, 04 Feb 2006 07:47:48 -0500
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by smtp-vbr14.xs4all.nl (8.13.3/8.13.3) with ESMTP id k14CjFZn079639
+	for <grub-devel@gnu.org>; Sat, 4 Feb 2006 13:45:15 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 4 Feb 2006 22:10:34 +0100
-User-Agent: KMail/1.8.2
-References: <3377.213.81.186.66.1138887115.squirrel@mail.morph.sk>
-In-Reply-To: <3377.213.81.186.66.1138887115.squirrel@mail.morph.sk>
+References: <jbm.20060203130656.5c42a492@eps33-13>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Sat, 04 Feb 2006 13:45:15 +0100
+In-Reply-To: <jbm.20060203130656.5c42a492@eps33-13> (adrian15@raulete.net's
+	message of "Fri, 03 Feb 2006 13:06:56 +0100")
+Message-ID: <8764nve1ic.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200602042210.34906.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.019744, version=0.17.2
-Subject: Re: Rewrite of grub-mkdevicemap
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: booting grub, loading kernels and unloading kernels question
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,23 +42,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Feb 2006 21:14:12 -0000
+X-List-Received-Date: Sat, 04 Feb 2006 22:29:13 -0000
 
-On Thursday 02 February 2006 14:31, Lubomir Kundrak wrote:
-> I am currently working on BSD port of GRUB, so I first need
-> the basic utilities to work.  I decided to rewrite
-> grub-mkdevicemap, because the old version was hard to modify,
-> and actually didn't use all the information provided by the
-> kernel.
+"adrian15" <adrian15@raulete.net> writes:
 
-I don't know why you thought it is difficult to modify. grub-mkdevicemap.c is 
-based on lib/device.c in GRUB Legacy, which works well with *BSD.
+> Can we boot grub
+> and boot linux
+> so that
+> linux don't write on grub reserved memory (let's say first 640k)
+> And then make an special halt command
+> that halts linux and boots again grub? (without rebooting)
 
-> Changelog entry and uuencoded source file is bellow
+GRUB depends on the BIOS to function.  I think linux changes the
+hardware state too much.  So even if you can return to GRUB, I don't
+think the hardware state is reliable enough for GRUB or the BIOS to
+function reliably and properly, if it is possible at all.
 
-I could not record it correctly. Can you attach it as a plain text?
+> Currently I want an easy way of showing an image with a lot of colours in 
+> grub without having to code vesa and all of that. (Talking about grub 
+> legacy, as always ;) ) 
 
-Thanks,
-Okuji
+No.
+
+> If this works... I will need to know how to patch the kernel and how to 
+> strip gnu/linux distro to have only the display command or equivalent to 
+> show images in framebuffer or equivalent.
+
+Sorry, but I don't think it works like you hoped it would.
+
+--
+Marco
+
 
 
