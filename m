@@ -1,36 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F6AuW-0000h2-0Q
-	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2006 13:16:24 -0500
+	id 1F6BW9-0007y0-4y
+	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2006 13:55:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F6AsU-00075c-1N
-	for grub-devel@gnu.org; Mon, 06 Feb 2006 13:14:18 -0500
+	id 1F6BW6-0007vp-Jp
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 13:55:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F6Arn-0006HI-Aq
-	for grub-devel@gnu.org; Mon, 06 Feb 2006 13:13:35 -0500
+	id 1F6BW4-0007vI-Qs
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 13:55:14 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F6Aog-0003um-Md
-	for grub-devel@gnu.org; Mon, 06 Feb 2006 13:10:22 -0500
-Received: from [194.109.24.24] (helo=smtp-vbr4.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F6AoH-0005ji-5G
-	for grub-devel@gnu.org; Mon, 06 Feb 2006 13:09:57 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr4.xs4all.nl (8.13.3/8.13.3) with ESMTP id k16I6r4q054129
-	for <grub-devel@gnu.org>; Mon, 6 Feb 2006 19:06:53 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <52434.208.253.125.2.1139244874.squirrel@www.raiford.org>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Mon, 06 Feb 2006 19:06:54 +0100
-In-Reply-To: <52434.208.253.125.2.1139244874.squirrel@www.raiford.org>
-	(jon@raiford.org's message of "Mon,
-	6 Feb 2006 11:54:34 -0500 (EST)")
-Message-ID: <87bqxkxsxt.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: Requirements for Grub2 PPC install
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F6BW4-0007vF-NG
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 13:55:12 -0500
+Received: from [80.68.90.107] (helo=irulan.endorphin.org)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F6BVf-0001fL-Lg
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 13:54:47 -0500
+Received: from ghanima (chello080108077214.34.11.tuwien.teleweb.at
+	[80.108.77.214])
+	by irulan.endorphin.org (Postfix) with ESMTP id 2A2483C9E0
+	for <grub-devel@gnu.org>; Mon,  6 Feb 2006 18:58:15 +0000 (GMT)
+From: Clemens Fruhwirth <clemens@endorphin.org>
+To: grub-devel@gnu.org
+X-Mailer: MH-E 7.84; nmh 1.1; XEmacs 21.5  (beta23)
+Date: Mon, 06 Feb 2006 19:51:37 +0100
+Sender: clemens@ghanima.endorphin.org
+Message-Id: <20060206185815.2A2483C9E0@irulan.endorphin.org>
+Subject: PCI config space patcher
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,66 +36,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Feb 2006 18:16:23 -0000
+X-List-Received-Date: Mon, 06 Feb 2006 18:55:15 -0000
 
-jon@raiford.org writes:
+Hi folks,
 
->>> When I tried to boot against it, I saw the initial Grub welcome
-> message, but it immediately gave an error message.  I don't have the
-> error message to show as I've rebuilt the machine with extra partitions
-> this
->>> time.  I can now try dedicating one for /boot and possibly one for grub
-> itself (running the grub-install seemed to insist on one).
->>
->>Right, the reason for that is that the firmware can't load from ext2 (or
-> whatever you use). So you need a HFS+ partition as /boot (assuming you
-> use an apple).
->
-> I'm still a little confused by this.  In Gentoo at least, yaboot does not
-> require a /boot partition, but it does require the apple bootstrap
-> partition.  This is created by using the 'b' command in mac-fdisk, which
-> creates an 800k HFS partition.  Once created, mkofboot is run to format
-> the bootstrap partition and copy the yaboot files to it.  This is the
-> location where I put the grubof.modules and grub.cfg files.
+I have had a problem with VIA chipsets. I abused GRUB to solve it. The
+intermediate product is a PCI config space patcher in GRUB. Not that
+it's anything new, as GRUB already contains proper PCI in
+netboot. However, I added a command line interface so it's available at
+boot.
 
-Right, so you can use that bootstrap partition for GRUB as well.
+If you are interested in the story:
 
-> For grub to work, does this partition need to be larger and then mounted
-> as /boot in Linux?
+http://clemens.endorphin.org/weblog/archives/2006-02.shtml#e2006-02-06T13_08_37.txt
 
-As long as everything fits on the partition...
+If you are interested in the patch: 
 
-> Or do I need a separate /boot partition, but it must be an HFS partition?
+http://clemens.endorphin.org/patches/grub-pci-config-space-patcher.diff
 
-You just need a partition that your firmware can read from.  So most
-likely that would be HFS.
+I haven't spend much time beautifying this patch, simply because I want
+to get your oppinions first, so I won't waste my time.
 
-> Can I see your /etc/fstab and partition map?  It might be easier for me to
-> just duplicate what you have.  Once I get it working, I can figure out
-> exactly what the requirements are.  For what its worth, I'm setting this
-> up on a MacMini with 256MB.  Not sure if that should make a difference.
+The patch also permanently enables NETBOOT_SUPPORT, because the PCI code
+is part of netboot. 
 
-I have a apple bootstrap partition.  I don't have the machine here.
->
->>> Alternatively, is there a description of the layout of the grub2 code
-> so I can follow the process myself to figure it out?  I'm a developer,
-> but I'm having some difficulty figuring out the organization as I poke
-> around. Would the documentation for grub legacy help?  Is there some
-> general information floating around that I haven't found yet?
->>
->>I will write something for the wiki this evening or tomorrow, if nothing
-> is there about the organisation of the code. Otherwise I'll point you to
-> the
->>right documents.
->
-> Have you looked into this yet?  I was hoping to dig through the code
-> before sending this email :)  I feel like I'm doing something
-> fundamentally wrong and it might be easier just following the logic..
-
-Not yet, sorry...
-
---
-Marco
-
+Also I kicked the optimization in cmdline.c to rely on lexical ordering
+of the command names. That's seems smart, but isn't. I spend almost 60
+minutes figuring out why the command I added at the end of the
+builtin_table doesn't show up at boot. So, you see the optimization
+isn't worth the hassle. It's not like we have a million command names to
+search through.
+-- 
+Fruhwirth Clemens - http://clemens.endorphin.org 
+for robots: sp4mtrap@endorphin.org
 
 
