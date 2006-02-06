@@ -1,36 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F6Ck7-0003or-GG
-	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2006 15:13:47 -0500
+	id 1F6DC5-000087-9I
+	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2006 15:42:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F6Ck5-0003oD-BH
-	for grub-devel@gnu.org; Mon, 06 Feb 2006 15:13:45 -0500
+	id 1F6DC3-00007q-Pw
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 15:42:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F6Ck2-0003nK-Qs
-	for grub-devel@gnu.org; Mon, 06 Feb 2006 15:13:44 -0500
+	id 1F6DC2-00007E-1f
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 15:42:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F6Ck2-0003n8-81
-	for grub-devel@gnu.org; Mon, 06 Feb 2006 15:13:42 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F6DC1-000079-PL
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 15:42:37 -0500
 Received: from [194.109.24.24] (helo=smtp-vbr4.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F6Cjc-0000Bo-Nv
-	for grub-devel@gnu.org; Mon, 06 Feb 2006 15:13:17 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F6DBc-0002L3-QZ
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 15:42:13 -0500
 Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr4.xs4all.nl (8.13.3/8.13.3) with ESMTP id k16KADLj054987
-	for <grub-devel@gnu.org>; Mon, 6 Feb 2006 21:10:14 +0100 (CET)
+	by smtp-vbr4.xs4all.nl (8.13.3/8.13.3) with ESMTP id k16Kd91A083437
+	for <grub-devel@gnu.org>; Mon, 6 Feb 2006 21:39:09 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <52434.208.253.125.2.1139244874.squirrel@www.raiford.org>
+To: grub-devel@gnu.org
 From: Marco Gerards <mgerards@xs4all.nl>
-In-Reply-To: <52434.208.253.125.2.1139244874.squirrel@www.raiford.org>
-	(jon@raiford.org's message of "Mon,
-	6 Feb 2006 11:54:34 -0500 (EST)")
+Date: Mon, 06 Feb 2006 21:39:10 +0100
+Message-ID: <87y80ow7bl.fsf@xs4all.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
-Date: Mon, 06 Feb 2006 21:10:14 +0100
-Message-ID: <873biwxn89.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: Requirements for Grub2 PPC install
+Subject: Idle time
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,21 +39,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Feb 2006 20:13:46 -0000
+X-List-Received-Date: Mon, 06 Feb 2006 20:42:40 -0000
 
-jon@raiford.org writes:
+Hi,
 
-> Have you looked into this yet?  I was hoping to dig through the code
-> before sending this email :)  I feel like I'm doing something
-> fundamentally wrong and it might be easier just following the logic..
+When GRUB is idle (for example, waiting for keyboard input) it is
+very active with busy waiting.  This has some problems and besides
+that, we can make good use of this time.
 
-Here is something to start with:
+First the problems.  One GRUB user on some IRC channel I am in was
+complaining that GRUB on qemu consumed a lot of CPU power.  He was
+entering GRUB commands on the GRUB console and his machine got slow.
+With a timeout GRUB will consume power on laptops.  Perhaps it's not
+much, but it would be nice if we could fix this somehow.
 
-http://grub.enbug.org/InternalsIntro
+My main motivation is that it would be nice if sometimes events can be
+handled.  For example, Okuji and Vincent were talking about the play
+command and how it should keep playing music in the background.  My
+motivation to ask this is to handle network events (ARP and ICMP).
 
-Please tell me if something is not clear and missing.  In that case I
-will extend that.  The current information is far from complete and
-not that good.
+Although it is not very important to handle those events, it can be
+nice and is efficient and easy to do.  Here is some proposed function
+and interface:
+
+void grub_idle (int msec);
+
+When this function is called, GRUB will be idle for about MSEC
+milliseconds.  When nothing can be sanely done with this time, some
+machine specific function is called instead of an idle loop.
+Otherwise some functions will be called that can be registered to run
+during idle time.  But the next function will not be called it MSECS
+have passed.
+
+So we need some functions to register and deregister callback
+functions.  And in input loops we have to add grub_idle.  That's all
+and it will fix the problems above and give us a nice feature (one
+that should be handled with a *LOT* of care).
+
+Please let me know if you have problems with such interface.
 
 --
 Marco
