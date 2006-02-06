@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F5rdU-0006G1-Gf
-	for mharc-grub-devel@gnu.org; Sun, 05 Feb 2006 16:41:32 -0500
+	id 1F64Ya-0003uA-V0
+	for mharc-grub-devel@gnu.org; Mon, 06 Feb 2006 06:29:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F5rdS-0006B4-5t
-	for grub-devel@gnu.org; Sun, 05 Feb 2006 16:41:30 -0500
+	id 1F64YC-0003d7-Un
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 06:28:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F5rdQ-00066i-CK
-	for grub-devel@gnu.org; Sun, 05 Feb 2006 16:41:29 -0500
+	id 1F64Y6-0003bU-3g
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 06:28:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F5rdQ-00066Y-9b
-	for grub-devel@gnu.org; Sun, 05 Feb 2006 16:41:28 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F5rcr-0007yY-HU
-	for grub-devel@gnu.org; Sun, 05 Feb 2006 16:40:53 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 54B3B3C00628F
-	for <grub-devel@gnu.org>; Sun,  5 Feb 2006 23:22:44 +0100 (CET)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id C204E3C00628D
-	for <grub-devel@gnu.org>; Sun,  5 Feb 2006 23:22:43 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 5 Feb 2006 22:38:00 +0100
-User-Agent: KMail/1.8.2
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F64Xp-0003Ua-Ja
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 06:28:34 -0500
+Received: from [147.175.55.175] (helo=meta.morph.sk)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F64XN-000086-2G
+	for grub-devel@gnu.org; Mon, 06 Feb 2006 06:28:05 -0500
+Received: from mail.morph.sk (meta.morph.sk [147.175.55.175])
+	by meta.morph.sk (Postfix) with ESMTP id 6489D3AC
+	for <grub-devel@gnu.org>; Mon,  6 Feb 2006 12:22:19 +0100 (CET)
+Received: from 213.81.186.66 (SquirrelMail authenticated user lkundrak)
+	by mail.morph.sk with HTTP; Mon, 6 Feb 2006 12:22:19 +0100 (CET)
+Message-ID: <1103.213.81.186.66.1139224939.squirrel@mail.morph.sk>
+In-Reply-To: <200602042226.17904.okuji@enbug.org>
+References: <200602031210.k13CAlbN013146@ALPHA.tu-sofia.bg>
+	<200602042226.17904.okuji@enbug.org>
+Date: Mon, 6 Feb 2006 12:22:19 +0100 (CET)
+From: "Lubomir Kundrak" <lkundrak@skosi.org>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.4.4
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200602052238.01227.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.459705, version=0.17.2
-Subject: multiboot2 (draft)
+Content-Type: text/plain;charset=iso-8859-1
+X-Priority: 3 (Normal)
+Importance: Normal
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: serial line - file interface
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,23 +44,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Feb 2006 21:41:30 -0000
+X-List-Received-Date: Mon, 06 Feb 2006 11:29:11 -0000
 
-I made some progress on the draft of the next generation of Multiboot 
-Specification:
+Would it be hard to implement SLIP driver in existing network code?
 
-http://grub.enbug.org/MultibootDraft
+> On Friday 03 February 2006 13:10, Kiril Paunov wrote:
+>> I hope that this will be interesting for you...
+>
+> Great. :)
+>
+>> I'm making some experiments with embedde OS, currently with RTEMS on
+>> i386.
+>> I use some PC (to hand) for my tests and got to the problem with
+>> booting.
+>> See, it's just to much time for each boot! So I made some changes to
+>> grub
+>> to be able to boot images from the serial line. I know that there are
+>> better sulutions for this problem but maybe this can help on some way =
+to
+>> the grub project. There is a new command 'comload' - it's a bit silly
+>> but
+>> that's Ok for me. That's what I have used first... before the idea for
+>> the
+>> `(com)' device.
+>
+> I'd like to ask why you invented your own protocol. Why don't you use a=
+n
+> existing protocol, for example, Kermit?
+>
+>> + * include/grub/comio.h io/comio.c: New file interface.
+>> + This allows to download and boot ower the serial line.
+>> + I't usefull for people that work with embedded systems.
+>> + It's not very good covered by the file interface but i't
+>> + works well. There is not a good abstraction for this kind
+>> + off filesystem (net/serial/???)!!!
+>
+> This should be handled by the network device layer. Actually, the purpo=
+se
+> of
+> "net" devices in GRUB 2 is to support all non-disk devices.
+>
+> Okuji
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Although this is not complete at all, I think you can see my current ideas. 
-I'm struggling with portability, notably, 32-bit and 64-bit (and 128-bit in 
-the future?), little-endian and big-endian. I personally feel that I've 
-reached an acceptable form about the usability. If you have any idea, please 
-send it to this list.
 
-Also, I need help to support more architectures. I myself work on i386-pc and 
-x86_64-pc, because I have good knowledge on them. For ppc, sparc, arm, etc., 
-I hope others will contribute.
+-------------------------------------------------------------------------=
+--
+  o        Lubomir Kundrak
+ =B0O=B0        <lkundrak@skosi.org>, http://skosi.org/~lkundrak/
+ (_)        SKOSI -- Slovak OpenSource Initiative
+-------------------------------------------------------------------------=
+--
 
-Okuji
 
 
