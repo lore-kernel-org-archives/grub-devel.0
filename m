@@ -1,40 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F7KRA-0004MI-8E
-	for mharc-grub-devel@gnu.org; Thu, 09 Feb 2006 17:38:52 -0500
+	id 1F7KdG-0001YQ-Qw
+	for mharc-grub-devel@gnu.org; Thu, 09 Feb 2006 17:51:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F7KNS-0001za-BN
-	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:35:02 -0500
+	id 1F7KaM-0008Nr-MH
+	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:48:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F7KNN-0001xL-JA
-	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:35:00 -0500
+	id 1F7KaL-0008ND-0W
+	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:48:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F7KNL-0001wa-Uh
-	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:34:56 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F7KQz-0006E4-7g
-	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:38:41 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id C44CF3C00628F
-	for <grub-devel@gnu.org>; Fri, 10 Feb 2006 00:21:21 +0100 (CET)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 499233C00628A
-	for <grub-devel@gnu.org>; Fri, 10 Feb 2006 00:21:21 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 9 Feb 2006 23:34:53 +0100
-User-Agent: KMail/1.8.2
-References: <87y80ow7bl.fsf@xs4all.nl>
-In-Reply-To: <87y80ow7bl.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F7KaK-0008Mp-PX
+	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:48:20 -0500
+Received: from [64.233.162.197] (helo=zproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F7Kdy-0007hb-AF
+	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:52:06 -0500
+Received: by zproxy.gmail.com with SMTP id v1so336351nzb
+	for <grub-devel@gnu.org>; Thu, 09 Feb 2006 14:48:19 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:reply-to:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=FEsKUGemgkBSU2ICOLS2ujS2y06xfr0N6lkzANLISMWuFHYLhlck6AMuiAH1e8x7VIt91PM63xxpe6dnRRWZ0SFQtrINwbijmE/aeGD2YyjnZfjv+IrQrvSUtA29GkJI3t8HCcPXk2oaQZrYJZ8nSegEGHQrvIlhaMiAWUzCf5A=
+Received: by 10.64.209.15 with SMTP id h15mr2167486qbg;
+	Thu, 09 Feb 2006 14:48:19 -0800 (PST)
+Received: by 10.65.20.10 with HTTP; Thu, 9 Feb 2006 14:48:19 -0800 (PST)
+Message-ID: <7f45d9390602091448m58887886s505584aa64e58d1d@mail.gmail.com>
+Date: Thu, 9 Feb 2006 15:48:19 -0700
+From: Shaun Jackman <sjackman@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-Message-Id: <200602092334.53634.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.499145, version=0.17.2
-Subject: Re: Idle time
+Subject: Using RPL to load grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,79 +42,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Feb 2006 22:35:03 -0000
+X-List-Received-Date: Thu, 09 Feb 2006 22:48:23 -0000
 
-On Monday 06 February 2006 21:39, Marco Gerards wrote:
-> Although it is not very important to handle those events, it can be
-> nice and is efficient and easy to do.  Here is some proposed function
-> and interface:
->
-> void grub_idle (int msec);
->
-> When this function is called, GRUB will be idle for about MSEC
-> milliseconds.  When nothing can be sanely done with this time, some
-> machine specific function is called instead of an idle loop.
-> Otherwise some functions will be called that can be registered to run
-> during idle time.  But the next function will not be called it MSECS
-> have passed.
+Hello,
 
-In my opinion, the essential function would be something similar to pause in 
-POSIX, since the timer itself is an event.
+I have a touchscreen computer that has a RPL (remote program load)
+network boot ROM built into it. I was able to use the open source rpld
+program to load grub/stage2 and reached a grub command prompt. I was
+then able to use grub's DHCP and TFTP support to load an NFS root
+Linux kernel and net booted my touch panel with the stock network boot
+ROM. All is good.
 
-If you want to stop CPU while waiting, the events must be hardware interrupts, 
-or triggered by hardware interrupts (such as a timer). Probably the most 
-difficult architecture is PC in this case, because the interrupt handling is 
-different between protected mode and real mode, and we may not interfere with 
-BIOS. Looking at Etherboot's experience, this should be feasible but not 
-trivial.
+Except, I'd rather like to eliminate the interactive step at grub's
+command line, which is necessary because grub doesn't have a config
+file. So, rpld let's one place an arbitrary file into an arbitrary
+location in memory. If I were able to place the grub configuration
+file somehwere in memory where grub new to look for it, life would be
+happy indeed. Is there such a magical place?
 
-However, it is easy to make a fake component for this, so I don't object to 
-this. For example:
+For reference, the rpld configuration file looks as follows:
 
-void
-grub_pause (void)
-{
-  grub_event_start ();
+HOST {
+=09ethernet =3D 00:d0:c9:99:05:9c;
+=09FILE {
+=09=09path =3D "/boot/grub/stage2";
+=09=09load =3D 0x8000;
+=09};
+=09execute =3D 0x8000;
+};
 
-  while (1)
-    if (grub_event_poll ())
-      break;
-
-  grub_event_stop ();
-}
-
-grub_uint32_t start_time;
-unsigned long sleep_usecs;
-
-void
-grub_timer_event_start (void)
-{
-  start_time = grub_get_rtc ();
-}
-
-int
-grub_timer_event_poll (void)
-{
-  grub_uint32_t duration;
-
-  duration = grub_get_rtc () - start_time;
-  if (duration * GRUB_TICKS_PER_SECOND * 1000000 >= sleep_usecs)
-    return 1;
-  return 0;
-}
-
-void
-grub_timer_event_stop (void)
-{
-}
-
-void
-grub_usleep (unsigned long usecs)
-{
-  sleep_usecs = usecs;
-  grub_pause ();
-}
-
-Okuji
+Many thanks!
+Shaun
 
 
