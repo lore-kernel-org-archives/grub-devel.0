@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F7D1K-0007GF-I9
-	for mharc-grub-devel@gnu.org; Thu, 09 Feb 2006 09:43:45 -0500
+	id 1F7K6e-00058d-6S
+	for mharc-grub-devel@gnu.org; Thu, 09 Feb 2006 17:17:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F7CKk-00006u-EC
-	for grub-devel@gnu.org; Thu, 09 Feb 2006 08:59:43 -0500
+	id 1F7K3M-00038t-Vl
+	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:14:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F7C5F-0006MR-UF
-	for grub-devel@gnu.org; Thu, 09 Feb 2006 08:43:50 -0500
+	id 1F7K3K-00037z-Fy
+	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:14:16 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F7BF8-0006Ng-Ck
-	for grub-devel@gnu.org; Thu, 09 Feb 2006 07:49:51 -0500
-Received: from [81.161.240.12] (helo=ALPHA.tu-sofia.bg)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1F7BIf-0007AW-AB
-	for grub-devel@gnu.org; Thu, 09 Feb 2006 07:53:29 -0500
-Received: (from root@localhost)
-	by ALPHA.tu-sofia.bg (8.13.1/8.13.1) id k19CniDH011347
-	for grub-devel@gnu.org; Thu, 9 Feb 2006 14:49:44 +0200
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by ALPHA.tu-sofia.bg (8.13.1/8.13.1) with ESMTP id k19Cneqr011275
-	for <grub-devel@gnu.org>; Thu, 9 Feb 2006 14:49:41 +0200
-Message-Id: <200602091249.k19Cneqr011275@ALPHA.tu-sofia.bg>
-Date: Thu,  9 Feb 2006 14:49:40 +0200
-X-Mailer: JAW::Mail jawmail-2.0.1
-X-Originating-IP: 81.161.251.159
-From: Kiril Paunov <kiril_paunov@tu-sofia.bg>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1F7K3K-00037s-7e
+	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:14:14 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F7K6x-0003k0-Ee
+	for grub-devel@gnu.org; Thu, 09 Feb 2006 17:17:59 -0500
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id E0B573C00628F
+	for <grub-devel@gnu.org>; Fri, 10 Feb 2006 00:00:37 +0100 (CET)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id A5C683C00628A
+	for <grub-devel@gnu.org>; Fri, 10 Feb 2006 00:00:37 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200602042226.17904.okuji@enbug.org>
-References: <200602031210.k13CAlbN013146@ALPHA.tu-sofia.bg>
-	<200602042226.17904.okuji@enbug.org>
+Date: Thu, 9 Feb 2006 23:14:10 +0100
+User-Agent: KMail/1.8.2
+References: <3377.213.81.186.66.1138887115.squirrel@mail.morph.sk>
+	<200602042210.34906.okuji@enbug.org>
+	<3553.213.81.186.66.1139238966.squirrel@mail.morph.sk>
+In-Reply-To: <3553.213.81.186.66.1139238966.squirrel@mail.morph.sk>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Type: text/plain;
+  charset="iso-2022-jp"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-X-scanner: scanned by Inflex 1.0.12.7
-Subject: Re: serial line - file interface
+Message-Id: <200602092314.10549.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.083416, version=0.17.2
+Subject: Re: Rewrite of grub-mkdevicemap
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,39 +49,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Feb 2006 14:43:35 -0000
+X-List-Received-Date: Thu, 09 Feb 2006 22:14:17 -0000
 
+On Monday 06 February 2006 16:16, Lubomir Kundrak wrote:
+> Current version doesn't due to a subtle bug.
 
-On Sun, 5 Feb 2006 at 04:52:40, Yoshinori K. Okuji wrote:
+Then, please fix the subtle bug. Why can't we make incremental development? I 
+don't like to rewrite everything every time someone finds a bug.
 
-> I'd like to ask why you invented your own protocol. Why don't you use an=
-=20
-> existing protocol, for example, Kermit?
+> But anyways, when we can 
+> get a list of disks, even with BIOS numbers in some cases, from kernel,
+> why don't we?
 
-Invention saves a lot of time :-). I had to hurry!
-But you are right the protocol shoud be standart and supported by the softu=
-are
-of many peopel. I tryed to do this by implementing the interfce to the devi=
-ce
-level and the file system abstraction but it got hard (on the file open
-method... the net devices abstraction have seen a bit not finished). So... =
-the
-'invention' ;-).
+Because it was not supported when GRUB Legacy was developed.
 
-> This should be handled by the network device layer. Actually, the purpose=
- of
-> "net" devices in GRUB 2 is to support all non-disk devices.
+> Current version doesn't try to do any guess, and open()s 
+> every disk to ensure that it exists, which is unnecessary, slow, and
+> can even lead to crashes in case of faulty/strange hardware. (see the
+> workaround for floppy).
 
-I don't have very much free time but i'm interested on this and try to keep=
- in
-tack with the development. I think the net interface may have not to be the=
- same
-for all net devices. But i don't have a solution for this.
-It may be that i'm seeing old source so if this is not on place - sorry.
+I don't object to adding such support. But please keep it in mind that we 
+should support old kernels as well.
 
-Thanks again for the RE
-
-Kiril Paunov
-=0A=0A________________________=0Ahttp://mail.tu-sofia.bg/=0A
+Okuji
 
 
