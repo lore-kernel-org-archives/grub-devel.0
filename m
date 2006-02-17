@@ -1,32 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1F9Lv0-0005fA-3m
-	for mharc-grub-devel@gnu.org; Wed, 15 Feb 2006 07:38:02 -0500
+	id 1FA23h-0003Qk-6t
+	for mharc-grub-devel@gnu.org; Fri, 17 Feb 2006 04:37:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1F9LuN-0004w2-Ci
-	for grub-devel@gnu.org; Wed, 15 Feb 2006 07:37:23 -0500
+	id 1FA23d-0003OQ-GK
+	for grub-devel@gnu.org; Fri, 17 Feb 2006 04:37:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1F9LuA-0004Xw-Ui
-	for grub-devel@gnu.org; Wed, 15 Feb 2006 07:37:12 -0500
+	id 1FA23a-0003Mc-8I
+	for grub-devel@gnu.org; Fri, 17 Feb 2006 04:37:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1F9Lt2-00033W-9M
-	for grub-devel@gnu.org; Wed, 15 Feb 2006 07:36:00 -0500
-Received: from [194.109.24.22] (helo=smtp-vbr2.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1F9Lxw-0003iG-6B
-	for grub-devel@gnu.org; Wed, 15 Feb 2006 07:41:04 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr2.xs4all.nl (8.13.3/8.13.3) with ESMTP id k1FCZwVG001250
-	for <grub-devel@gnu.org>; Wed, 15 Feb 2006 13:35:59 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FA23Z-0003MF-34
+	for grub-devel@gnu.org; Fri, 17 Feb 2006 04:37:41 -0500
+Received: from [130.104.239.239] (helo=sprbodj.inma.ucl.ac.be)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FA28t-0006P9-2M
+	for grub-devel@gnu.org; Fri, 17 Feb 2006 04:43:11 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id E4A6719C8136
+	for <grub-devel@gnu.org>; Fri, 17 Feb 2006 10:37:38 +0100 (CET)
+Received: from sprbodj.inma.ucl.ac.be ([127.0.0.1])
+	by localhost (sprbodj.inma.ucl.ac.be [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 02656-08 for <grub-devel@gnu.org>;
+	Fri, 17 Feb 2006 10:37:33 +0100 (CET)
+Received: from inma.ucl.ac.be (localhost.localdomain [127.0.0.1])
+	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id 8C3D619C8051
+	for <grub-devel@gnu.org>; Fri, 17 Feb 2006 10:37:33 +0100 (CET)
+From: "Vincent Guffens" <guffens@inma.ucl.ac.be>
 To: grub-devel@gnu.org
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Wed, 15 Feb 2006 13:35:58 +0100
-Message-ID: <87fymkkde9.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+Date: Fri, 17 Feb 2006 10:37:33 +0100
+Message-Id: <20060217093639.M73974@inma.ucl.ac.be>
+X-Mailer: Open WebMail 2.51 20050228
+X-OriginatingIP: 155.198.117.83 (guffens)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: FOSDEM 2006
+Content-Type: text/plain;
+	charset=iso-8859-1
+X-Virus-Scanned: amavisd-new at csam.ucl.ac.be
+Subject: Re: FOSDEM 2006
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,20 +46,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Feb 2006 12:37:58 -0000
+X-List-Received-Date: Fri, 17 Feb 2006 09:37:46 -0000
 
-Hi,
+Marco Gerards wrote:
 
-Who will go to FOSDEM 24th-26th of February?  Vincent Guffens and
-Vincent Pelletier will most likely be there (right?) and I will
-certainly be there.  Unfortunately we do not have a hackers room and
-can not share a room.  I expected the Hurd hackers would get a room,
-but that unfortunately did not happen.
+> Hi,
+>
+> Who will go to FOSDEM 24th-26th of February?  Vincent Guffens and
+> Vincent Pelletier will most likely be there (right?) and I will
+> certainly be there.  Unfortunately we do not have a hackers room and
+> can not share a room.  I expected the Hurd hackers would get a room,
+> but that unfortunately did not happen.
+>
+> It would be nice if we could meet somewhere during FOSDEM.
+>
+> -- 
+> Marco
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>  
+>
 
-It would be nice if we could meet somewhere during FOSDEM.
+Yes, I am definitively going and for those of you who would be interested, I
+can provide accommodation at a friend's place not too far from the FOSDEM
+place (around 20 min on food, possibility to take a bus). 
 
 --
-Marco
+         Vincent Guffens
+         UCL/CESAME  +32 10 47 80 30 
+         Euler Building A017
 
 
 
