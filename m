@@ -1,35 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FAnbB-0005jb-DX
-	for mharc-grub-devel@gnu.org; Sun, 19 Feb 2006 07:23:33 -0500
+	id 1FAvmL-0000Wm-Fe
+	for mharc-grub-devel@gnu.org; Sun, 19 Feb 2006 16:07:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FAnb7-0005ip-VF
-	for grub-devel@gnu.org; Sun, 19 Feb 2006 07:23:30 -0500
+	id 1FAvlx-000061-RH
+	for grub-devel@gnu.org; Sun, 19 Feb 2006 16:07:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FAnb5-0005i9-5C
-	for grub-devel@gnu.org; Sun, 19 Feb 2006 07:23:28 -0500
+	id 1FAvlW-0007zI-J5
+	for grub-devel@gnu.org; Sun, 19 Feb 2006 16:06:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FAnb3-0005hg-Fq
-	for grub-devel@gnu.org; Sun, 19 Feb 2006 07:23:25 -0500
-Received: from [194.109.24.37] (helo=smtp-vbr17.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FAngq-0000An-Vn
-	for grub-devel@gnu.org; Sun, 19 Feb 2006 07:29:25 -0500
-Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr17.xs4all.nl (8.13.3/8.13.3) with ESMTP id k1JCNN3k026820
-	for <grub-devel@gnu.org>; Sun, 19 Feb 2006 13:23:24 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <43F7C9BB.5020109@internode.on.net>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sun, 19 Feb 2006 13:23:30 +0100
-In-Reply-To: <43F7C9BB.5020109@internode.on.net> (philbert@internode.on.net's
-	message of "Sun, 19 Feb 2006 11:58:27 +1030")
-Message-ID: <874q2vwn99.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FAvkD-0007TW-D4
+	for grub-devel@gnu.org; Sun, 19 Feb 2006 16:05:28 -0500
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FAvq5-0005UT-No
+	for grub-devel@gnu.org; Sun, 19 Feb 2006 16:11:30 -0500
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 1096D70166
+	for <grub-devel@gnu.org>; Sun, 19 Feb 2006 23:05:22 +0200 (EET)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 24133-06 for <grub-devel@gnu.org>;
+	Sun, 19 Feb 2006 23:05:21 +0200 (EET)
+Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 77FCA70132
+	for <grub-devel@gnu.org>; Sun, 19 Feb 2006 23:05:21 +0200 (EET)
+Message-ID: <43F8DD9E.4020403@nic.fi>
+Date: Sun, 19 Feb 2006 23:05:34 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.5 (Windows/20051201)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: Boot an ISO on an external/internal HD partition.
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1140362299.14276.188.camel@hurina>
+In-Reply-To: <1140362299.14276.188.camel@hurina>
+X-Enigmail-Version: 0.93.2.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: by lut.fi
+Subject: Re: [Fte-devel] unicode support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,39 +48,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 19 Feb 2006 12:23:31 -0000
+X-List-Received-Date: Sun, 19 Feb 2006 21:07:35 -0000
 
-Phil <philbert@internode.on.net> writes:
+Timo Sirainen wrote:
+> Starting a new thread since I only now subscribed to this list.
+> 
+> Did you already have some real plans how to start writing the support?
+> My plan would be:
+> 
+> 1. Change pretty much all chars to wchar_t. Most of the functions that
+> FTE uses for handling the char arrays already exist for wchar_t, so it
+> should be pretty simple to change it, just a lot of work.
+> 
+> 2. After the wchar_t changes, make FTE work with 8bit files. Just to see
+> that it's all still working.
+> 
+> 3. Add support importing/exporting UTF-8 files. Opening could detect
+> UTF-8 automatically and in "Save as" there could be an option to specify
+> if UTF-8 should be used or not. I think this also needs some character
+> set translation library, iconv would be at least one possibility for
+> UNIX.
+> 
+> I don't think it's such a good idea to start moving to C++ strings or
+> wxWindows or any of that yet. Those would be pretty huge changes and I
+> fear they would just never get finished.
 
-> Hi all,  my name's phil and i'm not a programmer - other than writing
-> perl scripts to make my working day easier - but i haven't joined this
-> list as a coding member.  I had an idea that i thought should go
-> public to see if it was possible to do.  In short my idea is this:
->
-> Have a Fat32 partition that can have a bootable ISO stored on it -
-> Fat32 for Win/Linux compatibility - that can itself be booted.
-> eliminating the need to burn disks and eliminating the possibility of
-> read errors through dust, finger prints or misuse.
+I have done steps 1 and 2 in past and perhaps even step 3... you could
+perhaps still find link to archive containing source to that version...
+BUT.. it's not that simple in case of fte. It's kinda complex situation,
+at beginning I though that it would be just easy search'n'replace
+operation, but after lessons learned, there are just too many places
+where simple change is not possible. I think last time I was at state
+that regexp handling were broken (and I am not familiar with that, so I
+left it alone). I think I spent quite lot of time fixing load/save as
+FTE's mechanism isn't the cleanest one. If I remember correctly I wrote
+C++ class for handling Unicode strings to make my day at least somehow
+easier. Another issue is that you have to support several terminals
+without braking others. For win32 I think it was quite easy to modify
+the rendering code, but for Linux there are more to that. Perhaps those
+libraries have grown better in time, but last time they were a bit brain
+dead.
 
-Sorry, but this unfortunately possible in a general way.  The only
-thing that is possible is loading files from an ISO 9660 filesystem
-that is stored in another filesystem (the situation like you
-described).  But loading a file is not enough to boot an OS, the OS
-just does not understand what is going on.
-
-So if you want an OS stored on a ISO 9660 image to understand such
-setup, the only option is modifying the OS.  In the case of GNU/Linux,
-you might have a look at using a loopback filesystem as the root
-filesystem.  How to make this possible is not in the scope of this
-list.  When the kernel supports it, you can use the GRUB 2 `loopback'
-command.
-
-But because you are not a developer (as it seems) who is interested in
-hacking kernels, you just have to know it is not possible.
-
---
-Marco
-
+The problem here is that you can't change only one component, you have
+to change them all if you want to test it out. So braking it to smaller
+components was my idea on previous mails. But if you are also willing to
+work on this it would be nice. I can manage the Win32 specific console
+code, but we need people for other areas. And that UTF-8 is not the only
+target formatting we need to think about.
 
 
 
