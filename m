@@ -1,39 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FA23h-0003Qk-6t
-	for mharc-grub-devel@gnu.org; Fri, 17 Feb 2006 04:37:49 -0500
+	id 1FAdNQ-0002D2-Nl
+	for mharc-grub-devel@gnu.org; Sat, 18 Feb 2006 20:28:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FA23d-0003OQ-GK
-	for grub-devel@gnu.org; Fri, 17 Feb 2006 04:37:45 -0500
+	id 1FAdNO-00029q-E1
+	for grub-devel@gnu.org; Sat, 18 Feb 2006 20:28:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FA23a-0003Mc-8I
-	for grub-devel@gnu.org; Fri, 17 Feb 2006 04:37:43 -0500
+	id 1FAdNJ-00021A-RY
+	for grub-devel@gnu.org; Sat, 18 Feb 2006 20:28:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FA23Z-0003MF-34
-	for grub-devel@gnu.org; Fri, 17 Feb 2006 04:37:41 -0500
-Received: from [130.104.239.239] (helo=sprbodj.inma.ucl.ac.be)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FA28t-0006P9-2M
-	for grub-devel@gnu.org; Fri, 17 Feb 2006 04:43:11 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id E4A6719C8136
-	for <grub-devel@gnu.org>; Fri, 17 Feb 2006 10:37:38 +0100 (CET)
-Received: from sprbodj.inma.ucl.ac.be ([127.0.0.1])
-	by localhost (sprbodj.inma.ucl.ac.be [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 02656-08 for <grub-devel@gnu.org>;
-	Fri, 17 Feb 2006 10:37:33 +0100 (CET)
-Received: from inma.ucl.ac.be (localhost.localdomain [127.0.0.1])
-	by sprbodj.inma.ucl.ac.be (Postfix) with ESMTP id 8C3D619C8051
-	for <grub-devel@gnu.org>; Fri, 17 Feb 2006 10:37:33 +0100 (CET)
-From: "Vincent Guffens" <guffens@inma.ucl.ac.be>
-To: grub-devel@gnu.org
-Date: Fri, 17 Feb 2006 10:37:33 +0100
-Message-Id: <20060217093639.M73974@inma.ucl.ac.be>
-X-Mailer: Open WebMail 2.51 20050228
-X-OriginatingIP: 155.198.117.83 (guffens)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FAdNJ-000212-K0
+	for grub-devel@gnu.org; Sat, 18 Feb 2006 20:28:33 -0500
+Received: from [203.16.214.182] (helo=ash25e.internode.on.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FAdT0-0006PJ-Cf
+	for grub-devel@gnu.org; Sat, 18 Feb 2006 20:34:27 -0500
+Received: from [127.0.0.1] (ppp154-111.lns3.adl2.internode.on.net
+	[59.167.154.111])
+	by ash25e.internode.on.net (8.13.5/8.13.5) with ESMTP id k1J1SR3q005157
+	for <grub-devel@gnu.org>; Sun, 19 Feb 2006 11:58:28 +1030 (CST)
+	(envelope-from philbert@internode.on.net)
+Message-ID: <43F7C9BB.5020109@internode.on.net>
+Date: Sun, 19 Feb 2006 11:58:27 +1030
+From: Phil <philbert@internode.on.net>
+User-Agent: Thunderbird 1.5 (Windows/20051201)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=iso-8859-1
-X-Virus-Scanned: amavisd-new at csam.ucl.ac.be
-Subject: Re: FOSDEM 2006
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative;
+	boundary="------------040004080303010802030403"
+X-Antivirus: avast! (VPS 0607-2, 16/02/2006), Outbound message
+X-Antivirus-Status: Clean
+Subject: Boot an ISO on an external/internal HD partition.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,40 +41,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Feb 2006 09:37:46 -0000
+X-List-Received-Date: Sun, 19 Feb 2006 01:28:39 -0000
 
-Marco Gerards wrote:
+This is a multi-part message in MIME format.
+--------------040004080303010802030403
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> Hi,
->
-> Who will go to FOSDEM 24th-26th of February?  Vincent Guffens and
-> Vincent Pelletier will most likely be there (right?) and I will
-> certainly be there.  Unfortunately we do not have a hackers room and
-> can not share a room.  I expected the Hurd hackers would get a room,
-> but that unfortunately did not happen.
->
-> It would be nice if we could meet somewhere during FOSDEM.
->
-> -- 
-> Marco
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->  
->
+Hi all,  my name's phil and i'm not a programmer - other than writing 
+perl scripts to make my working day easier - but i haven't joined this 
+list as a coding member.  I had an idea that i thought should go public 
+to see if it was possible to do.  In short my idea is this:
 
-Yes, I am definitively going and for those of you who would be interested, I
-can provide accommodation at a friend's place not too far from the FOSDEM
-place (around 20 min on food, possibility to take a bus). 
+Have a Fat32 partition that can have a bootable ISO stored on it - Fat32 
+for Win/Linux compatibility - that can itself be booted.  eliminating 
+the need to burn disks and eliminating the possibility of read errors 
+through dust, finger prints or misuse.
 
---
-         Vincent Guffens
-         UCL/CESAME  +32 10 47 80 30 
-         Euler Building A017
+Possible Uses:
 
+    * A developer is building a bootable CD and wants to test it before
+      wasting a disk s/he could put Boot.ISO in the root of this
+      partition and have Grub boot it like a normail CD.
+    * A person with a USB HDD could have an OS installation ISO on a
+      special partition for off site repairs/installs etc.
+    * When ever a live CD is updated you don't have wasted disks, just
+      overwritten data.
+    * Ability to have a continually patched installation source that has
+      all of the latest software on it - FC4 has changed a bit since it
+      was first released and updates after installing takes AGES!!
+
+I have built an external Rescue Drive that has FC4 on the first 16GB and 
+NTFS for the other 200GB, my plan is to use this device for recovering 
+data from windows pc's that have turned bad and then doing the full 
+format reinstall all from the one rererewriteable hard disk.
+
+My thinking is that if BIOS can boot any CD and most bootable CD's are 
+downloaded in ISO form then logic says you /could/ boot straight from an 
+ISO...
+
+does anyone think this has merrit??
+
+Regards,
+
+Phil
+
+
+p.s. can you force a partition to have CDFS as it's type?....
+
+--------------040004080303010802030403
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type">
+  <title></title>
+</head>
+<body bgcolor="#ffffff" text="#000000">
+Hi all,&nbsp; my name's phil and i'm not a programmer - other than writing
+perl scripts to make my working day easier - but i haven't joined this
+list as a coding member.&nbsp; I had an idea that i thought should go public
+to see if it was possible to do.&nbsp; In short my idea is this:<br>
+<br>
+Have a Fat32 partition that can have a bootable ISO stored on it -
+Fat32 for Win/Linux compatibility - that can itself be booted.&nbsp;
+eliminating the need to burn disks and eliminating the possibility of
+read errors through dust, finger prints or misuse.<br>
+<br>
+Possible Uses:<br>
+<ul>
+  <li>A developer is building a bootable CD and wants to test it before
+wasting a disk s/he could put Boot.ISO in the root of this partition
+and have Grub boot it like a normail CD.</li>
+  <li>A person with a USB HDD could have an OS installation ISO on a
+special partition for off site repairs/installs etc.</li>
+  <li>When ever a live CD is updated you don't have wasted disks, just
+overwritten data.</li>
+  <li>Ability to have a continually patched installation source that
+has all of the latest software on it - FC4 has changed a bit since it
+was first released and updates after installing takes AGES!!</li>
+</ul>
+I have built an external Rescue Drive that has FC4 on the first 16GB
+and NTFS for the other 200GB, my plan is to use this device for
+recovering data from windows pc's that have turned bad and then doing
+the full format reinstall all from the one rererewriteable hard disk.<br>
+<br>
+My thinking is that if BIOS can boot any CD and most bootable CD's are
+downloaded in ISO form then logic says you <i>could</i> boot straight
+from an ISO...<br>
+<br>
+does anyone think this has merrit??<br>
+<br>
+Regards,<br>
+<br>
+Phil<br>
+<br>
+<br>
+p.s. can you force a partition to have CDFS as it's type?....<br>
+</body>
+</html>
+
+--------------040004080303010802030403--
 
 
