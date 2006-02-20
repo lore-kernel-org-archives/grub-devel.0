@@ -1,36 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FBEdr-0007Mk-7Y
-	for mharc-grub-devel@gnu.org; Mon, 20 Feb 2006 12:16:07 -0500
+	id 1FBJY4-0006yB-Vy
+	for mharc-grub-devel@gnu.org; Mon, 20 Feb 2006 17:30:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FBEWM-0005Zd-GE
-	for grub-devel@gnu.org; Mon, 20 Feb 2006 12:08:23 -0500
+	id 1FBJY0-0006td-51
+	for grub-devel@gnu.org; Mon, 20 Feb 2006 17:30:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FBE5l-00087V-47
-	for grub-devel@gnu.org; Mon, 20 Feb 2006 11:40:56 -0500
+	id 1FBJXj-0006jC-Kx
+	for grub-devel@gnu.org; Mon, 20 Feb 2006 17:30:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FBDrX-0004fJ-Gm
-	for grub-devel@gnu.org; Mon, 20 Feb 2006 11:26:11 -0500
-Received: from [213.165.64.20] (helo=mail.gmx.net)
-	by monty-python.gnu.org with smtp (Exim 4.52) id 1FBDxb-0001FU-DX
-	for grub-devel@gnu.org; Mon, 20 Feb 2006 11:32:27 -0500
-Received: (qmail invoked by alias); 20 Feb 2006 16:26:08 -0000
-Received: from dialin-145-254-186-102.pools.arcor-ip.net (EHLO localhost)
-	[145.254.186.102]
-	by mail.gmx.net (mp008) with SMTP; 20 Feb 2006 17:26:08 +0100
-X-Authenticated: #656597
-Date: Mon, 20 Feb 2006 18:25:25 +0100
-From: leslie.polzer@gmx.net
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20060220172525.GA23416@wintermute>
-References: <43F7C9BB.5020109@internode.on.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FBJTu-0003c8-Kw
+	for grub-devel@gnu.org; Mon, 20 Feb 2006 17:26:14 -0500
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FBJa2-0000CC-6d
+	for grub-devel@gnu.org; Mon, 20 Feb 2006 17:32:30 -0500
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 94DEA701BD
+	for <grub-devel@gnu.org>; Tue, 21 Feb 2006 00:26:07 +0200 (EET)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 00712-06 for <grub-devel@gnu.org>;
+	Tue, 21 Feb 2006 00:26:07 +0200 (EET)
+Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 50974701B2
+	for <grub-devel@gnu.org>; Tue, 21 Feb 2006 00:26:06 +0200 (EET)
+Message-ID: <43FA420E.4000400@nic.fi>
+Date: Tue, 21 Feb 2006 00:26:22 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.5 (Windows/20051201)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="u3/rZRmxL6MmkK24"
-Content-Disposition: inline
-In-Reply-To: <43F7C9BB.5020109@internode.on.net>
-User-Agent: mutt-ng/devel-r578 (Linux)
-X-Y-GMX-Trusted: 0
-Subject: Re: Boot an ISO on an external/internal HD partition.
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1140362299.14276.188.camel@hurina> <43F8DD9E.4020403@nic.fi>
+	<878xs6z1hd.fsf@xs4all.nl>
+In-Reply-To: <878xs6z1hd.fsf@xs4all.nl>
+X-Enigmail-Version: 0.93.2.0
+Content-Type: text/plain; charset=ISO-8859-1
+X-Virus-Scanned: by lut.fi
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [Fte-devel] unicode support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,39 +49,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Feb 2006 17:15:57 -0000
+X-List-Received-Date: Mon, 20 Feb 2006 22:30:26 -0000
 
+Marco Gerards wrote:
+> Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
+>=20
+>> Timo Sirainen wrote:
+>=20
+> [...]
+>=20
+>>> I don't think it's such a good idea to start moving to C++ strings or
+>>> wxWindows or any of that yet. Those would be pretty huge changes and =
+I
+>>> fear they would just never get finished.
+>=20
+> [...]
+>=20
+>> The problem here is that you can't change only one component, you have
+>> to change them all if you want to test it out. So braking it to smalle=
+r
+>> components was my idea on previous mails. But if you are also willing =
+to
+>> work on this it would be nice. I can manage the Win32 specific console
+>> code, but we need people for other areas. And that UTF-8 is not the on=
+ly
+>> target formatting we need to think about.
+>=20
+> Ehm, I assume you posted this on the wrong list?  Or is there anything
+> relevant for us in this email?
 
---u3/rZRmxL6MmkK24
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Sun, Feb 19, 2006 at 11:58:27AM +1030, Phil wrote:
-
->    * A developer is building a bootable CD and wants to test it before
-> wasting a disk s/he could put Boot.ISO in the root of this partition
-> and have Grub boot it like a normail CD.
-Developers usually use a virtual machine like bochs or qemu for this.
-
-  Leslie
-
---=20
-gpg --keyserver pgp.mit.edu --recv-keys 0x52D70289
-http://nic-nac-project.de/~skypher/
-
---u3/rZRmxL6MmkK24
-Content-Type: application/pgp-signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2 (GNU/Linux)
-
-iD8DBQFD+fuFn/ep3VLXAokRAjSTAKDT6jlg5EzWSvnisUIea7WH+QUaFwCguvX1
-ttF3CG5aenhRHbuzBLWmjaI=
-=pHH4
------END PGP SIGNATURE-----
-
---u3/rZRmxL6MmkK24--
+umh. no :) Sorry.
 
 
