@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FG1fT-00084u-OY
-	for mharc-grub-devel@gnu.org; Sun, 05 Mar 2006 17:25:35 -0500
+	id 1FGLoy-0005mQ-JE
+	for mharc-grub-devel@gnu.org; Mon, 06 Mar 2006 14:56:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FG1fR-0007ng-8N
-	for grub-devel@gnu.org; Sun, 05 Mar 2006 17:25:33 -0500
+	id 1FGLow-0005lI-EM
+	for grub-devel@gnu.org; Mon, 06 Mar 2006 14:56:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FG1fN-0007Qj-Ly
-	for grub-devel@gnu.org; Sun, 05 Mar 2006 17:25:32 -0500
+	id 1FGLon-0005gg-Sx
+	for grub-devel@gnu.org; Mon, 06 Mar 2006 14:56:38 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FG1fN-0007QI-A5
-	for grub-devel@gnu.org; Sun, 05 Mar 2006 17:25:29 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FG1hU-0004dY-BJ
-	for grub-devel@gnu.org; Sun, 05 Mar 2006 17:27:40 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id DB1FC3C780D1B
-	for <grub-devel@gnu.org>; Mon,  6 Mar 2006 00:22:12 +0100 (CET)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 8EE7D3C780D19
-	for <grub-devel@gnu.org>; Mon,  6 Mar 2006 00:22:12 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 5 Mar 2006 22:25:23 +0000
-User-Agent: KMail/1.8.2
-References: <4407474E.6060708@nic.fi> <87y7zrg34j.fsf@xs4all.nl>
-	<44085F78.8020409@nic.fi>
-In-Reply-To: <44085F78.8020409@nic.fi>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FGLon-0005gY-Db
+	for grub-devel@gnu.org; Mon, 06 Mar 2006 14:56:33 -0500
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FGLr4-0002ys-23
+	for grub-devel@gnu.org; Mon, 06 Mar 2006 14:58:54 -0500
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 32FA670169
+	for <grub-devel@gnu.org>; Mon,  6 Mar 2006 21:56:19 +0200 (EET)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 21534-10 for <grub-devel@gnu.org>;
+	Mon,  6 Mar 2006 21:56:18 +0200 (EET)
+Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id D4ED970087
+	for <grub-devel@gnu.org>; Mon,  6 Mar 2006 21:56:18 +0200 (EET)
+Message-ID: <440C93E2.8050202@nic.fi>
+Date: Mon, 06 Mar 2006 21:56:18 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.5 (Windows/20051201)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4407474E.6060708@nic.fi>
+	<87y7zrg34j.fsf@xs4all.nl>	<44085F78.8020409@nic.fi>
+	<200603052225.23523.okuji@enbug.org>
+In-Reply-To: <200603052225.23523.okuji@enbug.org>
+X-Enigmail-Version: 0.93.2.0
+Content-Type: text/plain; charset=ISO-8859-1
+X-Virus-Scanned: by lut.fi
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-Id: <200603052225.23523.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.479439, version=0.17.2
 Subject: Re: New patch for video subsystem...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,19 +50,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Mar 2006 22:25:33 -0000
+X-List-Received-Date: Mon, 06 Mar 2006 19:56:43 -0000
 
-On Friday 03 March 2006 15:23, Vesa J=E4=E4skel=E4inen wrote:
-> Nowadays 1024x768 is a normal standard resolution.
+Yoshinori K. Okuji wrote:
+> On Friday 03 March 2006 15:23, Vesa J=E4=E4skel=E4inen wrote:
+>> Nowadays 1024x768 is a normal standard resolution.
+>=20
+> Even if it is very popular, since the boot loader is a critical part of=
+ an=20
+> operation system, the default should be set to something really safe. S=
+o I=20
+> prefer 640x480. It is up to the user (or the vendor shipping GRUB) to c=
+hange=20
+> it to something more comfortable.
 
-Even if it is very popular, since the boot loader is a critical part of an=
-=20
-operation system, the default should be set to something really safe. So I=
-=20
-prefer 640x480. It is up to the user (or the vendor shipping GRUB) to chang=
-e=20
-it to something more comfortable.
-
-Okuji
+Ok. I will change the default to that. I will only make new patch if
+there are issues to be solved before commit.
 
 
