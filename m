@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FHeGi-0003E4-Qm
-	for mharc-grub-devel@gnu.org; Fri, 10 Mar 2006 04:50:44 -0500
+	id 1FHgcR-00072e-ED
+	for mharc-grub-devel@gnu.org; Fri, 10 Mar 2006 07:21:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FHeGf-00031w-VF
-	for grub-devel@gnu.org; Fri, 10 Mar 2006 04:50:42 -0500
+	id 1FHgcO-000704-Kt
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 07:21:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FHeGX-0002d9-TE
-	for grub-devel@gnu.org; Fri, 10 Mar 2006 04:50:36 -0500
+	id 1FHgcJ-0006wW-Bn
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 07:21:14 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FHeGU-0002ba-I7
-	for grub-devel@gnu.org; Fri, 10 Mar 2006 04:50:31 -0500
-Received: from [155.198.5.113] (helo=mr3.cc.ic.ac.uk)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FHeJk-0008NT-Kb
-	for grub-devel@gnu.org; Fri, 10 Mar 2006 04:53:52 -0500
-Received: from icexp4.cc.ic.ac.uk ([155.198.3.44] helo=icex.imperial.ac.uk)
-	by mr3.cc.ic.ac.uk with smtp (Exim 4.51) id 1FHeGR-0000vA-UK
-	for grub-devel@gnu.org; Fri, 10 Mar 2006 09:50:28 +0000
-Received: from [155.198.117.83] ([155.198.117.83]) by icex.imperial.ac.uk with
-	Microsoft SMTPSVC(6.0.3790.1830); Fri, 10 Mar 2006 09:49:25 +0000
-Message-ID: <44114B9F.5050006@imperial.ac.uk>
-Date: Fri, 10 Mar 2006 09:49:19 +0000
-From: vincent guffens <v.guffens@imperial.ac.uk>
-User-Agent: Debian Thunderbird 1.0.7 (X11/20051017)
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FHgcI-0006wP-PX
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 07:21:10 -0500
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FHgfa-0004P3-Kk
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 07:24:34 -0500
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id D18617002D
+	for <grub-devel@gnu.org>; Fri, 10 Mar 2006 14:21:09 +0200 (EET)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 09602-08 for <grub-devel@gnu.org>;
+	Fri, 10 Mar 2006 14:21:09 +0200 (EET)
+Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 7219C70013
+	for <grub-devel@gnu.org>; Fri, 10 Mar 2006 14:21:09 +0200 (EET)
+Message-ID: <44116F3C.4080608@nic.fi>
+Date: Fri, 10 Mar 2006 14:21:16 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.5 (Windows/20051201)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <44100C67.6000402@itwm.fraunhofer.de>
-In-Reply-To: <44100C67.6000402@itwm.fraunhofer.de>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-OriginalArrivalTime: 10 Mar 2006 09:49:25.0879 (UTC)
-	FILETIME=[EAB52070:01C64427]
-Cc: v.guffes@imperial.ac.uk
-Subject: Re: Status of UNDI Support
+References: <4407474E.6060708@nic.fi>	<87y7zrg34j.fsf@xs4all.nl>	<44085F78.8020409@nic.fi>	<200603052225.23523.okuji@enbug.org>	<440C93E2.8050202@nic.fi>
+	<4410936A.4070204@nic.fi>
+In-Reply-To: <4410936A.4070204@nic.fi>
+X-Enigmail-Version: 0.93.2.0
+Content-Type: text/plain; charset=ISO-8859-1
+X-Virus-Scanned: by lut.fi
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: New patch for video subsystem...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,66 +49,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Mar 2006 09:50:42 -0000
+X-List-Received-Date: Fri, 10 Mar 2006 12:21:17 -0000
 
-I am resending this mail, it looks that it didn't get through:
+Vesa J=E4=E4skel=E4inen wrote:
 
+> Is there a nice way to split vbe driver to
+> more source files without causing generation of more modules. I was
+> thinking that "optimized" versions of some blitting operations would be
+> good to place on some other file as source might grow to quite large.
 
-Martin Vogt wrote:
-
-> Hello grub2 developers,
->
->
-> I just tried pxegrub2, but I found out that the network support
-> is missing. (can load pxegrub, but no menu.lst or kernel etc....)
->  
->
-hi,
-
-i have been working on netboot support for grub2 for a while and even 
-got it working once using code from etherboot.
-I am now grubifying the work in order to submit a patch. The PCI support 
-is on its way and is going to feature an abstract interface which should 
-ease the merging of new implementations.
-
-> My experience with grub1 and the etherboot based nic support,
-> is that it does not work well, so I still use pxelinux.
-> I always thought that grub2 wont use etheboot and only supports UNDI,
-> like pxelinux.
->
->  
->
-As far as I know, a lot of  problems related to netboot in grub were 
-linked to the fact that  the drivers could not easily be linked together 
-as it could  result in grub freezing of behaving improperly. The idea in 
-grub2 is still to use the etherboot drivers but not to be limited by 
-them. There will be a "glue" layer in order to import the etherboot 
-drivers, hopefully with as little modifications as possible, but it will 
-be possible to extend that.
-
-> Isnt it possible to re-use some UNDI support from pxelinux and put it
-> into grub2?
->
->  
->
-
-I don't know very much about this UNDI support but this is certainly not 
-incompatible with using the etherboot drivers for supported cards 
-anyway. Grub is very flexible and we can certainly have both support if 
-it is worth it.
-
-> regards,
->
-> Martin
->
->
->
->
-
--- 
-		Vincent Guffens
-		Intelligent Systems & Networks Group
-		Research associate, Imperial College 
+I should have sleeped before asking this question :) conf/*.rmk and just
+adding source file to vbe.mod defs....
 
 
 
