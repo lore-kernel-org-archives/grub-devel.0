@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FHYyU-0004qq-6F
-	for mharc-grub-devel@gnu.org; Thu, 09 Mar 2006 23:11:34 -0500
+	id 1FHeGi-0003E4-Qm
+	for mharc-grub-devel@gnu.org; Fri, 10 Mar 2006 04:50:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FHYyO-0004m5-2x
-	for grub-devel@gnu.org; Thu, 09 Mar 2006 23:11:28 -0500
+	id 1FHeGf-00031w-VF
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 04:50:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FHYyH-0004j8-7D
-	for grub-devel@gnu.org; Thu, 09 Mar 2006 23:11:25 -0500
+	id 1FHeGX-0002d9-TE
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 04:50:36 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FHYyH-0004j4-2l
-	for grub-devel@gnu.org; Thu, 09 Mar 2006 23:11:21 -0500
-Received: from [209.86.89.63] (helo=elasmtp-junco.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FHZ1U-0002Du-5Z
-	for grub-devel@gnu.org; Thu, 09 Mar 2006 23:14:40 -0500
-Received: from [63.246.184.80] (helo=[192.168.0.100])
-	by elasmtp-junco.atl.sa.earthlink.net with asmtp (Exim 4.34)
-	id 1FHYyF-0002xd-Om
-	for grub-devel@gnu.org; Thu, 09 Mar 2006 23:11:19 -0500
-Mime-Version: 1.0 (Apple Message framework v623)
-In-Reply-To: <200603081528.31577.cablnx@us.ibm.com>
-References: <200603071429.26767.cablnx@us.ibm.com>
-	<200603081135.12576.hollis@penguinppc.org>
-	<200603081528.31577.cablnx@us.ibm.com>
-Content-Type: text/plain; charset=US-ASCII; format=flowed
-Message-Id: <a8a312c44437fbb51cb9a056cfdeabd1@penguinppc.org>
-Content-Transfer-Encoding: 7bit
-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Thu, 9 Mar 2006 22:11:19 -0600
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FHeGU-0002ba-I7
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 04:50:31 -0500
+Received: from [155.198.5.113] (helo=mr3.cc.ic.ac.uk)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FHeJk-0008NT-Kb
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 04:53:52 -0500
+Received: from icexp4.cc.ic.ac.uk ([155.198.3.44] helo=icex.imperial.ac.uk)
+	by mr3.cc.ic.ac.uk with smtp (Exim 4.51) id 1FHeGR-0000vA-UK
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 09:50:28 +0000
+Received: from [155.198.117.83] ([155.198.117.83]) by icex.imperial.ac.uk with
+	Microsoft SMTPSVC(6.0.3790.1830); Fri, 10 Mar 2006 09:49:25 +0000
+Message-ID: <44114B9F.5050006@imperial.ac.uk>
+Date: Fri, 10 Mar 2006 09:49:19 +0000
+From: vincent guffens <v.guffens@imperial.ac.uk>
+User-Agent: Debian Thunderbird 1.0.7 (X11/20051017)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.623)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79b01a86197a05814e25f42ce1fda5714d350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.80
-Subject: Re: OF default catch on grub2 on 43p-260
+References: <44100C67.6000402@itwm.fraunhofer.de>
+In-Reply-To: <44100C67.6000402@itwm.fraunhofer.de>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-OriginalArrivalTime: 10 Mar 2006 09:49:25.0879 (UTC)
+	FILETIME=[EAB52070:01C64427]
+Cc: v.guffes@imperial.ac.uk
+Subject: Re: Status of UNDI Support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,45 +46,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Mar 2006 04:11:32 -0000
+X-List-Received-Date: Fri, 10 Mar 2006 09:50:42 -0000
 
-On Mar 8, 2006, at 3:28 PM, Chris Abbey wrote:
-> On Wednesday 08 March 2006 11:35 am, Hollis Blanchard wrote:
+I am resending this mail, it looks that it didn't get through:
+
+
+Martin Vogt wrote:
+
+> Hello grub2 developers,
 >
->> From the OF prompt, before you boot GRUB, could you do the following 
->> and
->> send the output:
->> 	0 > dev /memory@0
->> 	0 > .properties
->> In particular, the "available" property is the one I'm interested in. 
->> That
->> will tell us what areas of memory are considered free...
-> 0 > dev /memory@0
->  ok
-> 0 > .properties
-> name                    memory
-> device_type             memory
-> reg                     00000000  40000000
-> available               00004000 00bfc000 01400000 3ec00000
-> #address-cells          00000001
-> #size-cells             00000000
-> 0 > boot floppy:,grubof.mod debug=all
-> Failed to claim heap at 0x4000, len 0x1fb000
-> DEFAULT CATCH!, code=fff00700 at   %SRR0: 00206090   %SRR1: 00023000
->  ok
-> 0 >
 >
-> So If I'm reading that correctly, there is 0x00bfc000 bytes availabel 
-> at an
-> offest of 0x00004000, since grub is asking for 0x001fb000, and that is 
-> less
-> than 0x00bfc000... I don't get why it's failing.
+> I just tried pxegrub2, but I found out that the network support
+> is missing. (can load pxegrub, but no menu.lst or kernel etc....)
+>  
+>
+hi,
 
-Me neither. In the source, could you try adjusting the 0x4000 (it's 
-hardcoded in kern/powerpc/ieee1275/init.c) to 0x5000 or 0x8000 or 
-something?
+i have been working on netboot support for grub2 for a while and even 
+got it working once using code from etherboot.
+I am now grubifying the work in order to submit a patch. The PCI support 
+is on its way and is going to feature an abstract interface which should 
+ease the merging of new implementations.
 
--Hollis
+> My experience with grub1 and the etherboot based nic support,
+> is that it does not work well, so I still use pxelinux.
+> I always thought that grub2 wont use etheboot and only supports UNDI,
+> like pxelinux.
+>
+>  
+>
+As far as I know, a lot of  problems related to netboot in grub were 
+linked to the fact that  the drivers could not easily be linked together 
+as it could  result in grub freezing of behaving improperly. The idea in 
+grub2 is still to use the etherboot drivers but not to be limited by 
+them. There will be a "glue" layer in order to import the etherboot 
+drivers, hopefully with as little modifications as possible, but it will 
+be possible to extend that.
+
+> Isnt it possible to re-use some UNDI support from pxelinux and put it
+> into grub2?
+>
+>  
+>
+
+I don't know very much about this UNDI support but this is certainly not 
+incompatible with using the etherboot drivers for supported cards 
+anyway. Grub is very flexible and we can certainly have both support if 
+it is worth it.
+
+> regards,
+>
+> Martin
+>
+>
+>
+>
+
+-- 
+		Vincent Guffens
+		Intelligent Systems & Networks Group
+		Research associate, Imperial College 
 
 
 
