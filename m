@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FHS0U-0000S3-St
-	for mharc-grub-devel@gnu.org; Thu, 09 Mar 2006 15:45:10 -0500
+	id 1FHYyU-0004qq-6F
+	for mharc-grub-devel@gnu.org; Thu, 09 Mar 2006 23:11:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FHS0T-0000NU-Lp
-	for grub-devel@gnu.org; Thu, 09 Mar 2006 15:45:09 -0500
+	id 1FHYyO-0004m5-2x
+	for grub-devel@gnu.org; Thu, 09 Mar 2006 23:11:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FHS0R-0000Jc-AW
-	for grub-devel@gnu.org; Thu, 09 Mar 2006 15:45:08 -0500
+	id 1FHYyH-0004j8-7D
+	for grub-devel@gnu.org; Thu, 09 Mar 2006 23:11:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FHS0R-0000JZ-6a
-	for grub-devel@gnu.org; Thu, 09 Mar 2006 15:45:07 -0500
-Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FHS3Z-0004Ii-LF
-	for grub-devel@gnu.org; Thu, 09 Mar 2006 15:48:21 -0500
-Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id F142370430
-	for <grub-devel@gnu.org>; Thu,  9 Mar 2006 22:45:05 +0200 (EET)
-Received: from smtp1.cc.lut.fi ([127.0.0.1])
-	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 25674-01 for <grub-devel@gnu.org>;
-	Thu,  9 Mar 2006 22:45:05 +0200 (EET)
-Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 9865570338
-	for <grub-devel@gnu.org>; Thu,  9 Mar 2006 22:45:05 +0200 (EET)
-Message-ID: <441093D8.4070705@nic.fi>
-Date: Thu, 09 Mar 2006 22:45:12 +0200
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 1.5 (Windows/20051201)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FHYyH-0004j4-2l
+	for grub-devel@gnu.org; Thu, 09 Mar 2006 23:11:21 -0500
+Received: from [209.86.89.63] (helo=elasmtp-junco.atl.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FHZ1U-0002Du-5Z
+	for grub-devel@gnu.org; Thu, 09 Mar 2006 23:14:40 -0500
+Received: from [63.246.184.80] (helo=[192.168.0.100])
+	by elasmtp-junco.atl.sa.earthlink.net with asmtp (Exim 4.34)
+	id 1FHYyF-0002xd-Om
+	for grub-devel@gnu.org; Thu, 09 Mar 2006 23:11:19 -0500
+Mime-Version: 1.0 (Apple Message framework v623)
+In-Reply-To: <200603081528.31577.cablnx@us.ibm.com>
+References: <200603071429.26767.cablnx@us.ibm.com>
+	<200603081135.12576.hollis@penguinppc.org>
+	<200603081528.31577.cablnx@us.ibm.com>
+Content-Type: text/plain; charset=US-ASCII; format=flowed
+Message-Id: <a8a312c44437fbb51cb9a056cfdeabd1@penguinppc.org>
+Content-Transfer-Encoding: 7bit
+From: Hollis Blanchard <hollis@penguinppc.org>
+Date: Thu, 9 Mar 2006 22:11:19 -0600
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.93.2.0
-Content-Type: text/plain; charset=UTF-8
-X-Virus-Scanned: by lut.fi
-Content-Transfer-Encoding: quoted-printable
-Subject: Some issues in scripting support?
+X-Mailer: Apple Mail (2.623)
+X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec79b01a86197a05814e25f42ce1fda5714d350badd9bab72f9c350badd9bab72f9c
+X-Originating-IP: 63.246.184.80
+Subject: Re: OF default catch on grub2 on 43p-260
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,46 +44,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 09 Mar 2006 20:45:10 -0000
+X-List-Received-Date: Fri, 10 Mar 2006 04:11:32 -0000
 
-Hi,
+On Mar 8, 2006, at 3:28 PM, Chris Abbey wrote:
+> On Wednesday 08 March 2006 11:35 am, Hollis Blanchard wrote:
+>
+>> From the OF prompt, before you boot GRUB, could you do the following 
+>> and
+>> send the output:
+>> 	0 > dev /memory@0
+>> 	0 > .properties
+>> In particular, the "available" property is the one I'm interested in. 
+>> That
+>> will tell us what areas of memory are considered free...
+> 0 > dev /memory@0
+>  ok
+> 0 > .properties
+> name                    memory
+> device_type             memory
+> reg                     00000000  40000000
+> available               00004000 00bfc000 01400000 3ec00000
+> #address-cells          00000001
+> #size-cells             00000000
+> 0 > boot floppy:,grubof.mod debug=all
+> Failed to claim heap at 0x4000, len 0x1fb000
+> DEFAULT CATCH!, code=fff00700 at   %SRR0: 00206090   %SRR1: 00023000
+>  ok
+> 0 >
+>
+> So If I'm reading that correctly, there is 0x00bfc000 bytes availabel 
+> at an
+> offest of 0x00004000, since grub is asking for 0x001fb000, and that is 
+> less
+> than 0x00bfc000... I don't get why it's failing.
 
-I was playing a bit with grub.cfg and following crashes my vmware
-session... :)... I know I didn't remember first that there were
-syntaxtical changes in there, but even after correcting my mistake, it
-doesn't allow me move it with cursor keys, not in console or in video
-mode. Pressing enter correctly changes to video mode as it were first
-choice.
+Me neither. In the source, could you try adjusting the 0x4000 (it's 
+hardcoded in kern/powerpc/ieee1275/init.c) to 0x5000 or 0x8000 or 
+something?
 
---- crashing --
-insmod font
-font /boot/grub/unifont.pff
-insmod terminal
-insmod vbe
-insmod videoterm
+-Hollis
 
-title switch to videoterm
-        terminal videoterm
-
-title switch back to console
-        terminal console
-
---- correct ---
-insmod font
-font /boot/grub/unifont.pff
-insmod terminal
-insmod vbe
-insmod videoterm
-
-menuentry "switch to videoterm" {
-        terminal videoterm
-}
-
-menuentry "switch back to console" {
-        terminal console
-}
-
-Thanks,
-Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
 
