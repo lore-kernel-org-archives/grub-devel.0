@@ -1,34 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FHkDR-0005us-En
-	for mharc-grub-devel@gnu.org; Fri, 10 Mar 2006 11:11:45 -0500
+	id 1FHpPK-0002g3-Ro
+	for mharc-grub-devel@gnu.org; Fri, 10 Mar 2006 16:44:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FHkDN-0005tK-NV
-	for grub-devel@gnu.org; Fri, 10 Mar 2006 11:11:42 -0500
+	id 1FHpPI-0002XT-Ef
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 16:44:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FHkDI-0005qN-Il
-	for grub-devel@gnu.org; Fri, 10 Mar 2006 11:11:40 -0500
+	id 1FHpPF-0002Nx-8U
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 16:44:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FHk6M-0001oX-Ck
-	for grub-devel@gnu.org; Fri, 10 Mar 2006 11:04:26 -0500
-Received: from [132.67.192.248] (helo=cs.tau.ac.il)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FHju0-0005WG-8l
-	for grub-devel@gnu.org; Fri, 10 Mar 2006 10:51:40 -0500
-Received: from localhost.localdomain (soul.cs.tau.ac.il [132.67.192.131])
-	by cs.tau.ac.il (Postfix) with ESMTP id 4E87587BAA8
-	for <grub-devel@gnu.org>; Fri, 10 Mar 2006 17:45:11 +0200 (IST)
-Received: by localhost.localdomain (Postfix, from userid 3759)
-	id 0BF43822612; Fri, 10 Mar 2006 17:45:10 +0200 (IST)
-Date: Fri, 10 Mar 2006 17:45:10 +0200
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FHpPE-0002Mw-K7
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 16:44:17 -0500
+Received: from [194.109.24.27] (helo=smtp-vbr7.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FHpSb-00056D-Jx
+	for grub-devel@gnu.org; Fri, 10 Mar 2006 16:47:45 -0500
+Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
+	by smtp-vbr7.xs4all.nl (8.13.3/8.13.3) with ESMTP id k2ALiEK2022886
+	for <grub-devel@gnu.org>; Fri, 10 Mar 2006 22:44:15 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20060310154510.GA11141@soul.cs.tau.ac.il>
-References: <44100C67.6000402@itwm.fraunhofer.de> <878xriwfyv.fsf@xs4all.nl>
-Mime-Version: 1.0
+References: <44107EAC.5030300@yahoo.com>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Fri, 10 Mar 2006 22:44:16 +0100
+In-Reply-To: <44107EAC.5030300@yahoo.com> (technologypages@yahoo.com's message
+	of "Thu, 09 Mar 2006 21:14:52 +0200")
+Message-ID: <874q26ug9b.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <878xriwfyv.fsf@xs4all.nl>
-User-Agent: Mutt/1.5.6+20040907i
-From: didi@tau.ac.il (Yedidyah Bar-David)
-Subject: Re: Status of UNDI Support
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: mkfs command in grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,35 +42,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Mar 2006 16:11:44 -0000
+X-List-Received-Date: Fri, 10 Mar 2006 21:44:21 -0000
 
-On Fri, Mar 10, 2006 at 03:07:36PM +0100, Marco Gerards wrote:
-> Martin Vogt <vogt@itwm.fraunhofer.de> writes:
-> > Isnt it possible to re-use some UNDI support from pxelinux and put it
-> > into grub2?
+technologypages@yahoo.com writes:
 
-While I do not know the internals of grub2, I guess some parts of it run
-in protected mode, while pxelinux is realmode only. I think this means
-it won't be easy to use parts of it.
+> Can someone please comment if adding filesystem creation support to
+> grub is reasonable.
+>
+> Please see the rationale at
+> http://www.geocities.com/technologypages/grub-mkfs.txt
+>
+> Will the developers consider adding this feature? It is rather easy to
+> implement as far as I can see -- only glue for external filesystem
+> creation code needs to be added.
 
-> 
-> I don't know.  I think it is better that we write it ourselves, it
-> does not appear too hard to implement...
+Personally I do not like glue code at all.  And creating the
+filesystems like fat and swap is quite trivial, I think.
 
-Looking at the sources of pxelinux, it seems somewhat more complex than
-what you can tell from reading the specs, mainly because you want, as
-reasonably as possible, to support also buggy PXE stacks etc. So while
-it's probably not that hard, it would make sense to look at pxelinux for
-reference if not for the code.
+> Although the swap sharing use case discussed in the rationale is
+> trivial, it is a common problem that may bring many multi-OS users
+> over to GRUB 2 and create positive "media coverage" (if that feature
+> will be added).
 
-I personally was a user of both etherboot, grub with etherboot drivers
-and grub with undi (which indeed did not work well for me back then - I
-did not try it recently), and I agree it would make more sense for grub2
-to support undi only, unlike grub legacy which tried to support
-everything etherboot supported, which was probably too much
-synchronization work and therefore did not work well.
--- 
-Didi
+Right...
+
+I think it is easy to implement this feature, and agree it might be
+useful in the cases you described.  I wonder how the other developers
+think about including such feature.
+
+--
+Marco
 
 
 
