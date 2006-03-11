@@ -1,36 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FI5De-0007iC-It
-	for mharc-grub-devel@gnu.org; Sat, 11 Mar 2006 09:37:22 -0500
+	id 1FI5Iz-0004zv-BA
+	for mharc-grub-devel@gnu.org; Sat, 11 Mar 2006 09:42:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FI5Dc-0007i0-V2
-	for grub-devel@gnu.org; Sat, 11 Mar 2006 09:37:20 -0500
+	id 1FI5Ix-0004zB-Vn
+	for grub-devel@gnu.org; Sat, 11 Mar 2006 09:42:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FI5Db-0007hh-4G
-	for grub-devel@gnu.org; Sat, 11 Mar 2006 09:37:20 -0500
+	id 1FI5Iv-0004y7-PK
+	for grub-devel@gnu.org; Sat, 11 Mar 2006 09:42:51 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FI5Db-0007he-1W
-	for grub-devel@gnu.org; Sat, 11 Mar 2006 09:37:19 -0500
-Received: from [194.109.24.36] (helo=smtp-vbr16.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FI5H8-0007gX-11
-	for grub-devel@gnu.org; Sat, 11 Mar 2006 09:40:58 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FI5Iv-0004y2-LD
+	for grub-devel@gnu.org; Sat, 11 Mar 2006 09:42:49 -0500
+Received: from [194.109.24.31] (helo=smtp-vbr11.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FI5MS-00089W-MS
+	for grub-devel@gnu.org; Sat, 11 Mar 2006 09:46:28 -0500
 Received: from localhost.localdomain (mgerards.xs4all.nl [82.92.27.129])
-	by smtp-vbr16.xs4all.nl (8.13.3/8.13.3) with ESMTP id k2BEbDB4037077
-	for <grub-devel@gnu.org>; Sat, 11 Mar 2006 15:37:13 +0100 (CET)
+	by smtp-vbr11.xs4all.nl (8.13.3/8.13.3) with ESMTP id k2BEglfZ004019
+	for <grub-devel@gnu.org>; Sat, 11 Mar 2006 15:42:48 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <44107EAC.5030300@yahoo.com> <874q26ug9b.fsf@xs4all.nl>
-	<200603111108.23859.okuji@enbug.org>
+References: <44100C67.6000402@itwm.fraunhofer.de> <878xriwfyv.fsf@xs4all.nl>
+	<20060310154510.GA11141@soul.cs.tau.ac.il> <87slpqt169.fsf@xs4all.nl>
+	<44129290.3000204@nic.fi>
 From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sat, 11 Mar 2006 15:37:13 +0100
-In-Reply-To: <200603111108.23859.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sat, 11 Mar 2006 11:08:23 +0000")
-Message-ID: <87mzfxujxi.fsf@xs4all.nl>
+Date: Sat, 11 Mar 2006 15:42:48 +0100
+In-Reply-To: <44129290.3000204@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
+	=?iso-8859-1?Q?inen's?= message of "Sat, 11 Mar 2006 11:04:16 +0200")
+Message-ID: <87bqwdujo7.fsf@xs4all.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: mkfs command in grub
+Subject: Re: Status of UNDI Support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,29 +45,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 Mar 2006 14:37:21 -0000
+X-List-Received-Date: Sat, 11 Mar 2006 14:42:52 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
 
-> On Friday 10 March 2006 21:44, Marco Gerards wrote:
->> I think it is easy to implement this feature, and agree it might be
->> useful in the cases you described.  I wonder how the other developers
->> think about including such feature.
+> Marco Gerards wrote:
+>> I prefer to support both.  The etherboot drivers usually work better
+>> than UNDI, AFAIK.  But when etherboot does not support a card, people
+>> can fall back to UNDI.  Don't forget that not all cards support UNDI,
+>> so I don't want UNDI only.
 >
-> For me, this kind of feature is an OS's task rather than a boot loader's. Boot 
-> loaders should concentrate on booting up operation systems, and the other 
-> tasks should be left to each operation system. Making a filesystem is not 
-> related to booting, since newly created filesystems contain no boot 
-> information.
+> I think the many driver manufactures has NDIS drivers. So I think
+> supporting this option would be nice. Perhaps when the network driver
+> interface has been specified (and I have all critical parts in video
+> support done), I could check it out.
 
-Unfortunately the rationale behind this idea was not in the original
-email.
+NDIS drivers are non-free software.  We can't and will not support
+this.  It can't even be done unofficially, in that case it will be a
+license violation, AFAIK.
 
-The main reason for this feature request was that swap space can be
-shared between windows and GNU/Linux this way.  So you can make a fat
-filesystem when booting windows and a swap filesystem when booting
-GNU/Linux.  Although this is not something really important for us, I
-do see the use of such feature.
+And besides that, using non-free software is just not the right thing
+to do.
 
 --
 Marco
