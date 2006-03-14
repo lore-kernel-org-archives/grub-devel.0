@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FIsL4-0001un-A9
-	for mharc-grub-devel@gnu.org; Mon, 13 Mar 2006 14:04:18 -0500
+	id 1FJIgi-0005aT-Ap
+	for mharc-grub-devel@gnu.org; Tue, 14 Mar 2006 18:12:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FIsL3-0001uP-IE
-	for grub-devel@gnu.org; Mon, 13 Mar 2006 14:04:17 -0500
+	id 1FJIgg-0005XQ-NL
+	for grub-devel@gnu.org; Tue, 14 Mar 2006 18:12:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FIsKz-0001pY-5e
-	for grub-devel@gnu.org; Mon, 13 Mar 2006 14:04:16 -0500
+	id 1FJIgf-0005Vm-FB
+	for grub-devel@gnu.org; Tue, 14 Mar 2006 18:12:21 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FIsKz-0001pQ-03
-	for grub-devel@gnu.org; Mon, 13 Mar 2006 14:04:13 -0500
-Received: from [212.216.176.141] (helo=vsmtp1.tin.it)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FIsP0-0001cR-KW
-	for grub-devel@gnu.org; Mon, 13 Mar 2006 14:08:22 -0500
-Received: from localhost (87.11.103.119) by vsmtp1.tin.it (7.2.072.1)
-	id 44057D33009B9187 for grub-devel@gnu.org;
-	Mon, 13 Mar 2006 20:05:00 +0100
-Date: Mon, 13 Mar 2006 20:03:16 +0100
-From: exg@gentoo.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FJIgf-0005VX-6H
+	for grub-devel@gnu.org; Tue, 14 Mar 2006 18:12:21 -0500
+Received: from [209.195.172.207] (helo=301south.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FJIkx-0007Og-Iv
+	for grub-devel@gnu.org; Tue, 14 Mar 2006 18:16:47 -0500
+Received: from plaza.301south.net (plaza.301south.net [192.168.0.15])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by 301south.net (Postfix) with ESMTP id 14359FFE6
+	for <grub-devel@gnu.org>; Tue, 14 Mar 2006 18:12:20 -0500 (EST)
+Date: Tue, 14 Mar 2006 18:12:19 -0500 (EST)
+From: Brandon Kuczenski <brandon@301south.net>
 To: grub-devel@gnu.org
-Message-ID: <20060313190316.GA5244@localhost>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.11
-Subject: grub2 on apple ppc
+Message-ID: <Pine.LNX.4.62.0603141808430.4571@plaza.301south.net>
+MIME-Version: 1.0
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+Subject: Bug #3404 - Error 28 on memtest86+
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -37,21 +37,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Mar 2006 19:04:17 -0000
+X-List-Received-Date: Tue, 14 Mar 2006 23:12:23 -0000
 
-Hi,
+I've just stumbled across this bug on my system (it does run an Asus 
+A7N266-VM motherboard) and I would really like to get memtest working. 
+I'm running Grub-0.97 with the patch posted on 2006-02-07 applied, but it 
+did not solve the problem.  What further information can I provide to help 
+debug this?
 
-I've tested grub2 on a newworld powermac G4 booting a linux kernel; if I
-don't use the fake "title" command, ie grub2 calls grub_cmdline_run, it
-works. Instead, If I use a cfg file like
+ref: http://savannah.gnu.org/bugs/?func=detailitem&item_id=3404
 
-title Linux
-  linux ...
+"Error 28: Selected item cannot fit into memory"
 
-I get a Decrementer exception. Any clue or suggestion about how to debug
-this?
+Thanks,
+Brandon
 
--- 
-Emanuele Giaquinta
 
 
