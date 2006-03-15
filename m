@@ -1,32 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FJIhc-0006r0-FM
-	for mharc-grub-devel@gnu.org; Tue, 14 Mar 2006 18:13:20 -0500
+	id 1FJLSW-0000DF-SO
+	for mharc-grub-devel@gnu.org; Tue, 14 Mar 2006 21:09:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FJIhb-0006q0-Ff
-	for grub-devel@gnu.org; Tue, 14 Mar 2006 18:13:19 -0500
+	id 1FJLSU-0000A1-A7
+	for grub-devel@gnu.org; Tue, 14 Mar 2006 21:09:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FJIhZ-0006o6-Qg
-	for grub-devel@gnu.org; Tue, 14 Mar 2006 18:13:19 -0500
+	id 1FJLSS-000082-Gp
+	for grub-devel@gnu.org; Tue, 14 Mar 2006 21:09:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FJIhZ-0006no-Ir
-	for grub-devel@gnu.org; Tue, 14 Mar 2006 18:13:17 -0500
-Received: from [209.195.172.207] (helo=301south.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FJIlr-0007o5-Um
-	for grub-devel@gnu.org; Tue, 14 Mar 2006 18:17:44 -0500
-Received: from plaza.301south.net (plaza.301south.net [192.168.0.15])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by 301south.net (Postfix) with ESMTP id 1618CFFE6
-	for <grub-devel@gnu.org>; Tue, 14 Mar 2006 18:13:17 -0500 (EST)
-Date: Tue, 14 Mar 2006 18:13:16 -0500 (EST)
-From: Brandon Kuczenski <brandon@301south.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FJLSS-00007q-Cl
+	for grub-devel@gnu.org; Tue, 14 Mar 2006 21:09:52 -0500
+Received: from [209.191.68.160] (helo=web34711.mail.mud.yahoo.com)
+	by monty-python.gnu.org with smtp (Exim 4.52) id 1FJLWm-00069R-Dv
+	for grub-devel@gnu.org; Tue, 14 Mar 2006 21:14:20 -0500
+Received: (qmail 81289 invoked by uid 60001); 15 Mar 2006 02:09:51 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
+	h=Message-ID:Received:Date:From:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	b=5iBmJMoSoeSpGlYXAmCUb8lc29JX0P6s4N1aWjefH66XQpHCnCNZcGAU1xHF+ReANKBgpKHhwGL7RKCEsw2CqChb/jBP8WxJ/W3ef7++22ytMN4mXaN9YmgLufD31P0/5E4AmZExE5ga8Rr37ASfgk1stOjSPrn+pX9CzTxoFUQ=
+	; 
+Message-ID: <20060315020951.81287.qmail@web34711.mail.mud.yahoo.com>
+Received: from [203.88.165.28] by web34711.mail.mud.yahoo.com via HTTP;
+	Wed, 15 Mar 2006 10:09:51 CST
+Date: Wed, 15 Mar 2006 10:09:51 +0800 (CST)
+From: Stephen Liu <satimis@yahoo.com>
 To: grub-devel@gnu.org
-In-Reply-To: <mailman.0.1142377702.8903.grub-devel@gnu.org>
-Message-ID: <Pine.LNX.4.62.0603141812440.4571@plaza.301south.net>
-References: <mailman.0.1142377702.8903.grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
-Subject: Re: bug #3404: wrong list
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
+Subject: About grub-0.97.tar.gz
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,19 +40,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Mar 2006 23:13:19 -0000
+X-List-Received-Date: Wed, 15 Mar 2006 02:09:54 -0000
 
-On Tue, 14 Mar 2006 grub-devel-request@gnu.org wrote:
+Hi folk,
 
-> Welcome to the Grub-devel@gnu.org mailing list! grub-devel is a
-> mailing list for the development of GRUB 2. GRUB 2 is a new project
-> from scratch and actively developed by volunteers. If you are
-> interested in GRUB legacy (0.9x), use bug-grub@gnu.org instead.
+Does grub-0.97.tar.gz work on kernel-2.4.26.  If NO, please advise
+which is the up-to-date version to work on kernel-2.4.26
+(linux-2.4.26)?  TIA
 
-
-Sorry.
-
--Brandon
-
+B.R.
+SL
 
 
