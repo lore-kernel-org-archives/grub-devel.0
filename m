@@ -1,28 +1,28 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FLHao-0004be-KR
-	for mharc-grub-devel@gnu.org; Mon, 20 Mar 2006 05:26:30 -0500
+	id 1FLNXP-0001Qj-Md
+	for mharc-grub-devel@gnu.org; Mon, 20 Mar 2006 11:47:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FLHal-0004Zp-MF
-	for grub-devel@gnu.org; Mon, 20 Mar 2006 05:26:27 -0500
+	id 1FL1Cm-0008N1-FB
+	for grub-devel@gnu.org; Sun, 19 Mar 2006 11:56:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FLHak-0004Yy-MG
-	for grub-devel@gnu.org; Mon, 20 Mar 2006 05:26:26 -0500
+	id 1FL1Cl-0008MD-CS
+	for grub-devel@gnu.org; Sun, 19 Mar 2006 11:56:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FLHak-0004Yq-EF
-	for grub-devel@gnu.org; Mon, 20 Mar 2006 05:26:26 -0500
-Received: from [64.233.162.205] (helo=zproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FLHgH-0007IW-GN
-	for grub-devel@gnu.org; Mon, 20 Mar 2006 05:32:09 -0500
-Received: by zproxy.gmail.com with SMTP id 34so1008969nzf
-	for <grub-devel@gnu.org>; Mon, 20 Mar 2006 02:26:25 -0800 (PST)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FL1Cl-0008MA-9U
+	for grub-devel@gnu.org; Sun, 19 Mar 2006 11:56:35 -0500
+Received: from [64.233.162.201] (helo=zproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FL1I8-0002tq-09
+	for grub-devel@gnu.org; Sun, 19 Mar 2006 12:02:08 -0500
+Received: by zproxy.gmail.com with SMTP id n1so1628644nzf
+	for <grub-devel@gnu.org>; Sun, 19 Mar 2006 08:56:33 -0800 (PST)
 DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
 	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=eHjwS1rYr4uLKrb1sr29AIla5QdHLj65VT3jWH0ZfffUZYLiYAP0BkkTOZEB+l8tXIj8MbQ6WH24d5ductsoMV6trCPp8m1g7Oy4XGFCdL/AjHeXJVIFy7YqmVviQT8LvguHwRA/NA+3hlQ9ImOUx7wZ3bWCnlIfX2SNMlY5yGk=
-Received: by 10.35.119.11 with SMTP id w11mr2254651pym;
-	Mon, 20 Mar 2006 02:26:25 -0800 (PST)
-Received: by 10.35.103.5 with HTTP; Mon, 20 Mar 2006 02:26:25 -0800 (PST)
-Message-ID: <437e81e00603200226w472944eh@mail.gmail.com>
-Date: Mon, 20 Mar 2006 02:26:25 -0800
+	b=oTzF4OD+7gEQjnuI1uGZ0O0YMWXeuSRFTrrxScjPS1a/TIeoQ+r36kVTarnhQtSAgaAL9+/sZJLRZ+8zIU11/l3TmuknwhhnA9Bn6P+u5yBmG7u8ZU4zjd1a3PEWkHJF9o0LakDkL6bxYZ5PeIhVNH+UxV5hSyqv+65FentxMYg=
+Received: by 10.35.101.9 with SMTP id d9mr2347007pym;
+	Sun, 19 Mar 2006 08:56:33 -0800 (PST)
+Received: by 10.35.103.5 with HTTP; Sun, 19 Mar 2006 08:56:33 -0800 (PST)
+Message-ID: <437e81e00603190856y1b3734a2h@mail.gmail.com>
+Date: Sun, 19 Mar 2006 08:56:33 -0800
 From: "Z3tbl4 []" <z3tbl4@gmail.com>
 To: grub-devel@gnu.org
 In-Reply-To: <441c3d81.197d86c0.75f3.61a4SMTPIN_ADDED@mx.gmail.com>
@@ -44,10 +44,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Mar 2006 10:26:28 -0000
+X-List-Received-Date: Sun, 19 Mar 2006 16:56:36 -0000
 
-Please, could anyone release binary version of GRUB2 ?!
-thank you.
+Thank you for your answer.
+i had some errors with includes which i fixed with this flags and
+copyind LZO includes to grub2 ./includes
+
+./configure BUILD_LDDFLAGS=3D-L/usr/local/lib
+BUILD_CPPFLAGS=3D-I/usr/local/include BUILD_CFLAGS=3D-I/usr/local/include
+
+but now i can't compile with this error
+
+gcc -Iutil/i386/pc -I./util/i386/pc -I. -Iinclude -I./include -Wall -W
+-DGRUB_DATADIR=3D\"/usr/local/share/grub/i386-pc\" -g -O2 -DGRUB_UTIL=3D1=
+=20
+-c -o grub_mkimage-util_i386_pc_grub_mkimage.o
+util/i386/pc/grub-mkimage.c
+In file included from util/i386/pc/grub-mkimage.c:27:
+include/grub/util/misc.h:41: error: syntax error before "off_t"
+include/grub/util/misc.h:45: error: syntax error before "off_t"
+gmake: *** [grub_mkimage-util_i386_pc_grub_mkimage.o] Error 1
+
+thank you
 
 2006/3/18, grub-devel-request@gnu.org <grub-devel-request@gnu.org>:
 > Send Grub-devel mailing list submissions to
