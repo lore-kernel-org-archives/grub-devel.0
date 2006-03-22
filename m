@@ -1,52 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FLrEX-0000bU-Rg
-	for mharc-grub-devel@gnu.org; Tue, 21 Mar 2006 19:29:53 -0500
+	id 1FLrSJ-00006I-2d
+	for mharc-grub-devel@gnu.org; Tue, 21 Mar 2006 19:44:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FLrEW-0000YK-2G
-	for grub-devel@gnu.org; Tue, 21 Mar 2006 19:29:52 -0500
+	id 1FLrSH-00006B-Qr
+	for grub-devel@gnu.org; Tue, 21 Mar 2006 19:44:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FLrEV-0000WY-BP
-	for grub-devel@gnu.org; Tue, 21 Mar 2006 19:29:51 -0500
+	id 1FLrSG-00005z-6t
+	for grub-devel@gnu.org; Tue, 21 Mar 2006 19:44:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FLrEV-0000WN-8q
-	for grub-devel@gnu.org; Tue, 21 Mar 2006 19:29:51 -0500
-Received: from [205.138.18.151] (helo=mail.libertyusa.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FLrEZ-0002Rx-B9
-	for grub-devel@gnu.org; Tue, 21 Mar 2006 19:29:55 -0500
-X-ASG-Debug-ID: 1142987376-11142-135-0
-X-Barracuda-URL: http://205.138.18.151:8000/cgi-bin/mark.cgi
-Received: from necz1 (pitts-69-72-110-123.dynamic-dialup.coretel.net
-	[69.72.110.123])
-	by mail.libertyusa.com (Spam Firewall) with ESMTP id E0A519AB6F
-	for <grub-devel@gnu.org>; Tue, 21 Mar 2006 19:29:36 -0500 (EST)
-X-Mailer: exmh version 2.7.2 01/07/2005 (debian 1:2.7.2-4) with nmh-1.1
-From: Brian Sammon <grub-devel@brisammon.fastmail.fm>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-ASG-Orig-Subj: Re: Lzo configure failure. 
-In-reply-to: <200603212157.25168.okuji@enbug.org> 
-References: <000e01c64c70$e0f5efa0$6401a8c0@who7>
-	<200603212157.25168.okuji@enbug.org>
-Comments: In-reply-to "Yoshinori K. Okuji" <okuji@enbug.org>
-	message dated "Tue, 21 Mar 2006 21:57:25 +0100."
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Date: Tue, 21 Mar 2006 19:29:37 -0500
-Message-Id: <20060322002936.E0A519AB6F@mail.libertyusa.com>
-X-Barracuda-Bayes: INNOCENT GLOBAL 0.8771 1.0000 2.9851
-X-Virus-Scanned: by Barracuda Spam Firewall at libertyusa.com
-X-Barracuda-Spam-Score: 3.69
-X-Barracuda-Spam-Status: Yes, SCORE=3.69 using global scores of TAG_LEVEL=3.5
-	QUARANTINE_LEVEL=9.0 KILL_LEVEL=6.0 tests=MSGID_FROM_MTA_ID
-X-Barracuda-Spam-Report: Code version 3.02, rules version 3.0.9942
-	Rule breakdown below pts rule name              description
-	---- ----------------------
-	--------------------------------------------------
-	0.70 MSGID_FROM_MTA_ID Message-Id for external message added locally
-X-Priority: 5 (Lowest)
-X-MSMail-Priority: Low
-Importance: Low
-X-Barracuda-Spam-Flag: YES
-Subject: Re: Lzo configure failure. 
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FLrSG-00005w-2D
+	for grub-devel@gnu.org; Tue, 21 Mar 2006 19:44:04 -0500
+Received: from [204.127.192.84] (helo=rwcrmhc14.comcast.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FLrSK-0003MH-5H
+	for grub-devel@gnu.org; Tue, 21 Mar 2006 19:44:08 -0500
+Received: from [192.168.1.35]
+	(c-67-163-39-124.hsd1.il.comcast.net[67.163.39.124])
+	by comcast.net (rwcrmhc14) with ESMTP
+	id <20060322004351m1400skcg2e>; Wed, 22 Mar 2006 00:43:51 +0000
+Message-ID: <44209DCE.4070208@personnelware.com>
+Date: Tue, 21 Mar 2006 18:43:58 -0600
+From: Carl Karsten <carl@personnelware.com>
+User-Agent: Thunderbird 2.0a1 (Windows/20060321)
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: software raid1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,26 +38,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Mar 2006 00:29:52 -0000
+X-List-Received-Date: Wed, 22 Mar 2006 00:44:06 -0000
 
-> > Actually libraries such as the LZO one belong in /usr/lib not
-> > usr/local/lib (Note my correct spelling.) that might be most of
-> > his/your problems.
-> 
-> It is interesting when this changed. In the past, the standard location for 
-> add-on packages were always /usr/local, even with GNU/Linux.
+I have been messing around with software raid1 - mirroring 2 drives - including 
+the boot sectors. The goal is to be able to remove either drive and still have a 
+functioning system.
 
-I don't really think it has.  As I've understood it, the convention is that 
-libraries that are installed from the distribution go in /usr/lib, and 
-libraries that are installed from source or from external archives of binary 
-packages should go in /usr/local/lib/.
+I realize that this is "not supported" given that "Add support for software 
+RAID" is on the http://grub.enbug.org/TodoList but I have heard it can be done 
+with some trickery: install grub on both drives and rely on the fact that 
+/dev/hda1 and /dev/hda2 and /dev/md0 are all "the same thing" as long as md0 is 
+the only one that gets written to.
 
-The FHS (http://www.pathname.com/fhs/pub/fhs-2.3.html#USRLOCALLOCALHIERARCHY) 
-while
-a little vague on a few points[1], seems to support my understanding.
+I did run into one problem:  if you have ide master and slave, and you pull the 
+master, the slave dissapears and the box/bios won't see it so it won't boot from 
+it.  so I am guessing I have to make each drive the master on a seperate ide bus 
+so that pulling one won't take out the other.
 
-[1] Since they aren't defined in the spec, there may be some disagreement 
-about what "locally installed" or "software" means.
+Before I spend too much time trying to make this work, anyone know of a HowTo 
+that outlines this?
+
+CarlFK
 
 
 
