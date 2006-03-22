@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FMAdO-0008Lz-8X
-	for mharc-grub-devel@gnu.org; Wed, 22 Mar 2006 16:12:50 -0500
+	id 1FNvPH-0008Rj-C2
+	for mharc-grub-devel@gnu.org; Mon, 27 Mar 2006 12:21:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FMAdN-0008Lu-Qm
-	for grub-devel@gnu.org; Wed, 22 Mar 2006 16:12:49 -0500
+	id 1FLz2K-0006nH-Bm
+	for grub-devel@gnu.org; Wed, 22 Mar 2006 03:49:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FMAdL-0008Lf-Vo
-	for grub-devel@gnu.org; Wed, 22 Mar 2006 16:12:49 -0500
+	id 1FLz2I-0006n5-JK
+	for grub-devel@gnu.org; Wed, 22 Mar 2006 03:49:47 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FMAdL-0008LY-Rr
-	for grub-devel@gnu.org; Wed, 22 Mar 2006 16:12:47 -0500
-Received: from [64.233.166.177] (helo=pproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FMAdn-0000DU-HT
-	for grub-devel@gnu.org; Wed, 22 Mar 2006 16:13:15 -0500
-Received: by pproxy.gmail.com with SMTP id f25so545567pyf
-	for <grub-devel@gnu.org>; Wed, 22 Mar 2006 13:12:46 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:mime-version:in-reply-to:references:x-gpgmail-state:content-type:message-id:content-transfer-encoding:from:subject:date:to:x-mailer;
-	b=E5oDjp1kRKVIqG8fVSyO0LRyBCogZH5+IKFWXvos35gO6e2kAzStuv0y70banx1TbYH2yP2rA6JRP8AsHWXvGwJnDpPxqxpxzbTOeGI7eHY1N341+l8FEamr93Pz8K/2W1+QLoqIDiEd157RMlSl/ZWM+SmzqRBN+YYmzU/sQHA=
-Received: by 10.35.100.19 with SMTP id c19mr221223pym;
-	Wed, 22 Mar 2006 13:12:37 -0800 (PST)
-Received: from ?192.168.198.55? ( [69.219.51.131])
-	by mx.gmail.com with ESMTP id m68sm36043pye.2006.03.22.13.12.36;
-	Wed, 22 Mar 2006 13:12:36 -0800 (PST)
-Mime-Version: 1.0 (Apple Message framework v746.2)
-In-Reply-To: <200603222050.AA00865@bbb-jz5c7z9hn9y.digitalinfra.co.jp>
-References: <200603222046.AA00864@bbb-jz5c7z9hn9y.digitalinfra.co.jp>
-	<200603222050.AA00865@bbb-jz5c7z9hn9y.digitalinfra.co.jp>
-X-Gpgmail-State: !signed
-Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
-Message-Id: <412DF989-0FD9-4B77-B450-7985A01C8CB3@gmail.com>
-Content-Transfer-Encoding: 7bit
-From: Andrei Warkentin <andrey.warkentin@gmail.com>
-Date: Wed, 22 Mar 2006 15:12:34 -0600
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FLz2I-0006n2-DD
+	for grub-devel@gnu.org; Wed, 22 Mar 2006 03:49:46 -0500
+Received: from [194.109.24.24] (helo=smtp-vbr4.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FLz2O-0004uz-2v
+	for grub-devel@gnu.org; Wed, 22 Mar 2006 03:49:52 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr4.xs4all.nl (8.13.3/8.13.3) with ESMTP id k2M8nUi4088385
+	for <grub-devel@gnu.org>; Wed, 22 Mar 2006 09:49:30 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.746.2)
-Subject: Re: El Torito Dual Boot.
+References: <44209DCE.4070208@personnelware.com>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Wed, 22 Mar 2006 09:49:50 +0100
+In-Reply-To: <44209DCE.4070208@personnelware.com> (Carl Karsten's message of
+	"Tue, 21 Mar 2006 18:43:58 -0600")
+Message-ID: <87d5gelv81.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: software raid1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,61 +43,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Mar 2006 21:12:50 -0000
+X-List-Received-Date: Wed, 22 Mar 2006 08:49:48 -0000
 
-Take anything I say with a grain of salt, but...
+Carl Karsten <carl@personnelware.com> writes:
 
-AFA I understand, if the disk is an HFS or hybrid HFS/ISO,  
-OpenFirmware scans it for a "blessed" folder, and looks for a file  
-with a resource type "tbxi", which it then runs. This is usually  
-(always?) a bootinfo script that specifies further actions. I do not  
-know if it is possible to boot off straight ISO9660 disks from  
-OpenFirmware - maybe it just looks for a file called bootinfo or  
-bootscript?
-Mkisofs can be used to master hybrid HFS/ISO disks that can boot on  
-Pmacs. On OS X, one would use the native "hdimage" and "bless"  
-utilities.
+> I have been messing around with software raid1 - mirroring 2 drives -
+> including the boot sectors. The goal is to be able to remove either
+> drive and still have a functioning system.
+>
+> I realize that this is "not supported" given that "Add support for
+> software RAID" is on the http://grub.enbug.org/TodoList but I have
+> heard it can be done with some trickery: install grub on both drives
+> and rely on the fact that /dev/hda1 and /dev/hda2 and /dev/md0 are all
+> "the same thing" as long as md0 is the only one that gets written to.
 
-Andrei Evgenievich Warkentin
-andrey.warkentin@gmail.com
-Cell: (+1) (847) 321-15-55
+RAID is more than just mirroring.  You can have striping, a RAID setup
+with striping and a parity disk, etc.
 
+And besides that, even mirroring can do more advanced stuff.  Like
+speeding up loading of kernels by loading from both disks and being
+more robust against broken disks.  But I do not know if this can be
+realized.
 
-On 22.03.2006, at 14:50, Jun OKAJIMA wrote:
+> I did run into one problem:  if you have ide master and slave, and you
+> pull the master, the slave dissapears and the box/bios won't see it so
+> it won't boot from it.  so I am guessing I have to make each drive the
+> master on a seperate ide bus so that pulling one won't take out the
+> other.
+>
+> Before I spend too much time trying to make this work, anyone know of
+> a HowTo that outlines this?
 
->
->
-> And, it is interesting if the CD can boot on Intel Mac also.
-> I mean, if you put the CD to Intel Mac, it boots x86 *Mac* (=EFI)  
-> loader up,
-> and then runs x86 *Mac* binary, which I think it must be same as  
-> x86 IBM-PC
-> binary.
->
-> ----
-> Hello.
->
-> With my understanding of El Torito ( CD boot ) specification,
-> I guess that "dual boot" CD for both Mac(PowerPC) and IBM-PC seems  
-> to be possible.
-> I mean, a CD which acts like this ---.
->    - When you put a CD to Mac, boots PowerPC boot loader up, and  
-> then runs on PowerPC.
->    - When you put a CD to IBM-PC, boots x86 boot loader up, and....
->
-> I am not sure that here is right place to ask this question,
-> but anyway, do somebody know
->      --- info about this kind of dual boot CD
->      --- or place (ML or BBS or.. ) to ask this question.
->
->
-> TIA,   Okajima, Jun. Tokyo, Japan.
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Just do not use GRUB 2. :)
+
+--
+Marco
 
 
 
