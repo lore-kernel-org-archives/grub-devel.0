@@ -1,54 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FOMxt-0003yN-LH
-	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2006 17:47:05 -0500
+	id 1FONMB-0001KP-TI
+	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2006 18:12:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FOMxs-0003vk-4t
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 17:47:04 -0500
+	id 1FONM8-0001Gx-Q4
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 18:12:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FOMxq-0003sc-5J
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 17:47:03 -0500
+	id 1FONM6-0001Dr-BX
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 18:12:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FOMxp-0003s6-O0
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 17:47:01 -0500
-Received: from [66.187.233.31] (helo=mx1.redhat.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FOMze-0003TZ-4v
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 17:48:54 -0500
-Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
-	[172.16.52.254])
-	by mx1.redhat.com (8.12.11.20060308/8.12.11) with ESMTP id
-	k2SMl0Kk003993
-	for <grub-devel@gnu.org>; Tue, 28 Mar 2006 17:47:00 -0500
-Received: from devserv.devel.redhat.com (devserv.devel.redhat.com
-	[172.16.58.1])
-	by int-mx1.corp.redhat.com (8.12.11.20060308/8.11.6) with ESMTP id
-	k2SMl0MG014608
-	for <grub-devel@gnu.org>; Tue, 28 Mar 2006 17:47:00 -0500
-Received: from vroomfondel.internal.datastacks.com
-	(dhcp68.install.boston.redhat.com [10.13.0.68])
-	by devserv.devel.redhat.com (8.12.11/8.12.11) with ESMTP id
-	k2SMl0kP013429
-	for <grub-devel@gnu.org>; Tue, 28 Mar 2006 17:47:00 -0500
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by vroomfondel.internal.datastacks.com (8.13.5/8.13.4) with ESMTP id
-	k2SMlCHI009726
-	for <grub-devel@gnu.org>; Tue, 28 Mar 2006 17:47:12 -0500
-From: Peter Jones <pjones@redhat.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FONM6-0001Df-0s
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 18:12:06 -0500
+Received: from [217.158.120.143] (helo=mail.ukfsn.org)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FONNv-00051Z-29
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 18:13:59 -0500
+Received: from hardknott.home.whinlatter.ukfsn.org
+	(84-45-213-194.no-dns-yet.enta.net [84.45.213.194])
+	by mail.ukfsn.org (Postfix) with ESMTP
+	id B20AEE7118; Wed, 29 Mar 2006 00:10:09 +0100 (BST)
+Received: from rleigh by hardknott.home.whinlatter.ukfsn.org with local (Exim
+	4.60) (envelope-from <rleigh@whinlatter.ukfsn.org>)
+	id 1FONM4-0001ny-4B; Wed, 29 Mar 2006 00:12:04 +0100
+From: Roger Leigh <rleigh@whinlatter.ukfsn.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <35063.195.113.21.150.1143545344.squirrel@secured.xercom.cz>
-References: <44209DCE.4070208@personnelware.com> <87d5gelv81.fsf@xs4all.nl>
-	<44289B57.1010906@personnelware.com>
-	<4428C79F.6060106@personnelware.com>
-	<35063.195.113.21.150.1143545344.squirrel@secured.xercom.cz>
-Content-Type: text/plain; charset=utf-8
-Organization: Red Hat, Inc.
-Date: Tue, 28 Mar 2006 17:47:11 -0500
-Message-Id: <1143586032.3095.65.camel@vroomfondel.internal.datastacks.com>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.0 (2.6.0-1) 
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by mx1.redhat.com id
-	k2SMl0Kk003993
-Subject: Re: software raid1
+References: <87r74mucyr.fsf@hardknott.home.whinlatter.ukfsn.org>
+	<87hd5i7hp7.fsf@xs4all.nl>
+Date: Wed, 29 Mar 2006 00:12:01 +0100
+In-Reply-To: <87hd5i7hp7.fsf@xs4all.nl> (Marco Gerards's message of "Tue, 28
+	Mar 2006 16:43:48 +0200")
+Message-ID: <874q1i17we.fsf@hardknott.home.whinlatter.ukfsn.org>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+Cc: 
+Subject: Re: [patch] Install modules into correct location
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,36 +46,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Mar 2006 22:47:04 -0000
+X-List-Received-Date: Tue, 28 Mar 2006 23:12:10 -0000
 
-On Tue, 2006-03-28 at 13:29 +0200, Tom=C3=A1=C5=A1 Ebenlendr wrote:
-> > I was wrong.
-> > md0 is hda1 + hdc1, but even after changing boot/grub/menu.lst and fs=
-tab
-> > entries from hda1 to md0, hda1 still gets mounted on /, but RO and th=
-en
-> > nothing works. when I boot to a live CD, it looks like md0 should go,
-> > but I am missing somehting.
-> >
-> > btw - "I also need a scipt line to change hda1 to md0." is for manu.l=
-st
-> > and fstab.  suggestions welcome.
-> >
-> > I am starting on step 1 once again.
-> >
-> > Carl
->=20
-> Hmm, I think that software raid should be setuped before it is used.
-> If it is so, you need initramdisk. Search for "RAID root", there should=
- be
-> some howto.
+--=-=-=
+Content-Transfer-Encoding: quoted-printable
 
-... but grub loads the kernel and the ramdisk, and then the kernel
-executes the ramdisk.  The RAID has to work (for reads, anyway) before
-then.
+Marco Gerards <mgerards@xs4all.nl> writes:
 
---=20
-  Peter
+> Roger Leigh <rleigh@whinlatter.ukfsn.org> writes:
+>
+>> If this requires copyright assignment, I'll be happy to assign
+>> copyright for this and all future work to the FSF.
+>
+> No, I do not think so.  I think this patch and your other patch are
+> both small enough.  But if you expect you will continue to make
+> contributions, as part of your work for Debian, it might be wise to
+> start the copyright assignment process already.
 
+Sure, I'll do that.  Do you still have my postal address for the
+paperwork?
+
+> I will wait a bit with committing this patch to give other developers
+> a chance to reply.  I know way too little about the build system to
+> comment.
+
+OK.
+
+
+Regards,
+Roger
+
+=2D-=20
+Roger Leigh
+                Printing on GNU/Linux?  http://gutenprint.sourceforge.net/
+                Debian GNU/Linux        http://www.debian.org/
+                GPG Public Key: 0x25BFB848.  Please sign and encrypt your m=
+ail.
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQBEKcLEVcFcaSW/uEgRAn+MAKDoedebSCXst5RvQmHVlFoMkXLQIwCgw2K9
+LXVcFK/eVGpgzmMRPeSal04=
+=K5XU
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
