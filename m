@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FOCNp-00071x-OT
-	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2006 06:29:09 -0500
+	id 1FOFPt-0002B6-8V
+	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2006 09:43:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FOCNo-00071s-J3
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 06:29:08 -0500
+	id 1FOFPr-00029N-Ah
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 09:43:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FOCNm-00071L-Lu
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 06:29:08 -0500
+	id 1FOFPm-00028T-SP
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 09:43:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FOCNm-00071C-Jy
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 06:29:06 -0500
-Received: from [212.71.128.78] (helo=drak.ucw.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FOCPU-0000he-RA
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 06:30:53 -0500
-Received: from secured.xercom.cz (localhost [127.0.0.1])
-	by drak.ucw.cz (Postfix) with ESMTP id 7840D41
-	for <grub-devel@gnu.org>; Tue, 28 Mar 2006 13:29:04 +0200 (CEST)
-Received: from 195.113.21.150 (SquirrelMail authenticated user ebik)
-	by secured.xercom.cz with HTTP;
-	Tue, 28 Mar 2006 13:29:04 +0200 (CEST)
-Message-ID: <35063.195.113.21.150.1143545344.squirrel@secured.xercom.cz>
-In-Reply-To: <4428C79F.6060106@personnelware.com>
-References: <44209DCE.4070208@personnelware.com> <87d5gelv81.fsf@xs4all.nl>
-	<44289B57.1010906@personnelware.com>
-	<4428C79F.6060106@personnelware.com>
-Date: Tue, 28 Mar 2006 13:29:04 +0200 (CEST)
-From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.4.4
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FOFPm-00028Q-Nt
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 09:43:22 -0500
+Received: from [194.109.24.26] (helo=smtp-vbr6.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FOFRW-00021s-NE
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 09:45:11 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr6.xs4all.nl (8.13.6/8.13.6) with ESMTP id k2SEhEDv045416
+	for <grub-devel@gnu.org>; Tue, 28 Mar 2006 16:43:19 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <87r74mucyr.fsf@hardknott.home.whinlatter.ukfsn.org>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Tue, 28 Mar 2006 16:43:48 +0200
+In-Reply-To: <87r74mucyr.fsf@hardknott.home.whinlatter.ukfsn.org> (Roger
+	Leigh's message of "Tue, 28 Mar 2006 10:37:32 +0100")
+Message-ID: <87hd5i7hp7.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-2
-X-Priority: 3 (Normal)
-Importance: Normal
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: software raid1
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: [patch] Install modules into correct location
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,31 +43,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Mar 2006 11:29:08 -0000
+X-List-Received-Date: Tue, 28 Mar 2006 14:43:27 -0000
 
+Roger Leigh <rleigh@whinlatter.ukfsn.org> writes:
 
-> I was wrong.
-> md0 is hda1 + hdc1, but even after changing boot/grub/menu.lst and fsta=
-b
-> entries from hda1 to md0, hda1 still gets mounted on /, but RO and then
-> nothing works. when I boot to a live CD, it looks like md0 should go,
-> but I am missing somehting.
->
-> btw - "I also need a scipt line to change hda1 to md0." is for manu.lst
-> and fstab.  suggestions welcome.
->
-> I am starting on step 1 once again.
->
-> Carl
+> If this requires copyright assignment, I'll be happy to assign
+> copyright for this and all future work to the FSF.
 
-Hmm, I think that software raid should be setuped before it is used.
-If it is so, you need initramdisk. Search for "RAID root", there should b=
-e
-some howto.
+No, I do not think so.  I think this patch and your other patch are
+both small enough.  But if you expect you will continue to make
+contributions, as part of your work for Debian, it might be wise to
+start the copyright assignment process already.
 
---=20
-                                            Tomas 'Ebi' Ebenlendr
-                                            http://get.to/ebik
+I will wait a bit with committing this patch to give other developers
+a chance to reply.  I know way too little about the build system to
+comment.
+
+Thanks,
+Marco
 
 
 
