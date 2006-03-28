@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FOGfV-0003k3-3U
-	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2006 11:03:41 -0500
+	id 1FOLDb-0008BF-A6
+	for mharc-grub-devel@gnu.org; Tue, 28 Mar 2006 15:55:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FOGfT-0003jP-8G
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 11:03:39 -0500
+	id 1FOLDZ-00088j-Jm
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 15:55:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FOGfP-0003ig-Lw
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 11:03:37 -0500
+	id 1FOLDX-00088R-GZ
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 15:55:08 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FOGfP-0003ic-Ff
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 11:03:35 -0500
-Received: from [194.109.24.32] (helo=smtp-vbr12.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FOGhA-0000OB-28
-	for grub-devel@gnu.org; Tue, 28 Mar 2006 11:05:24 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.6/8.13.6) with ESMTP id k2SG3XUf035297
-	for <grub-devel@gnu.org>; Tue, 28 Mar 2006 18:03:34 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4415797F.7000808@yahoo.com>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Tue, 28 Mar 2006 18:04:09 +0200
-In-Reply-To: <4415797F.7000808@yahoo.com> (technologypages@yahoo.com's message
-	of "Mon, 13 Mar 2006 15:54:07 +0200")
-Message-ID: <877j6e5zeu.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FOLDX-00088E-Dg
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 15:55:07 -0500
+Received: from [204.127.192.81] (helo=rwcrmhc11.comcast.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FOLFK-0002Ft-QR
+	for grub-devel@gnu.org; Tue, 28 Mar 2006 15:56:58 -0500
+Received: from [192.168.1.35]
+	(c-67-163-39-124.hsd1.il.comcast.net[67.163.39.124])
+	by comcast.net (rwcrmhc11) with ESMTP
+	id <20060328205505m1100c41rde>; Tue, 28 Mar 2006 20:55:05 +0000
+Message-ID: <4429A22D.9010203@personnelware.com>
+Date: Tue, 28 Mar 2006 14:53:01 -0600
+From: Carl Karsten <carl@personnelware.com>
+User-Agent: Thunderbird 2.0a1 (Windows/20060327)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: mkfs command in grub
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <44209DCE.4070208@personnelware.com>
+	<1143044200.24732.10.camel@vroomfondel.internal.datastacks.com>
+In-Reply-To: <1143044200.24732.10.camel@vroomfondel.internal.datastacks.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: Re: software raid1 grub patches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,54 +41,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Mar 2006 16:03:39 -0000
+X-List-Received-Date: Tue, 28 Mar 2006 20:55:10 -0000
 
-technologypages@yahoo.com writes:
+> Not exactly -- I've got patches for GRUB Legacy's grub-install if you're
+> interested in looking at them.  They're in the Fedora grub package, or I
+> can mail them to you if you need.
 
-> Could someone who knows the code please envisage what should be done
-> in order to implement the mkfs module?
+looks like I have it:
 
-First of all, I would not call the command mkfs.  Better just restrict
-the functionality to swap, that can give you some assertions to begin
-with.
+http://changelogs.ubuntu.com/changelogs/pool/main/g/grub/grub_0.97-1ubuntu8/changelog
 
-First just have a look at the hello command and how it is implemented.
-Have a look at hello.c, for example.  After that, study some of the
-more fancy commands and how to read from and write to disk.
+grub (0.95+cvs20040624-14) unstable; urgency=low
 
-I think you can make a simple command like:
+   * update-grub: add support for raid1
+     (closes: #292274)
 
-mkswap
- --linux-swap
- --fat
+  -- Jason Thomas <jason@debian.org>  Fri,  4 Feb 2005 13:28:53 +1100
 
-And an argument for the disk, so you can have:
-mkswap --linux-swap (hd0,2)
-or:
-mkswap --fat (hd0,2)
 
-I think creating the swap filesystem is rather trivial.  For linux
-swap it might be just a single block you have to write.  For fat it is
-just a few and this might be less trivial.
 
-By assuming it is just used for swap, you can make sure mkswap can not
-erase the wrong partition.  It happens that some BIOSes swap disk
-numbers, you certainly do not want to erase data from the wrong disk.
-So I think you can better check if it is a swap partition you are
-erasing.  So either one of these two checks have to be true:
+Any idea how I tell if that is your patch?
 
-- The partition is linux swap.
-- The partition is fat and has a certain label ("swap", for example).
+juser@yate1:~/yate$ grub --version
+grub (GNU GRUB 0.97)
 
-I have no idea if this will work.  For example, you might have to
-change the partition type too.
-
-Besides all this, this is not a guarantee that if you implement such
-feature, it will make it into GRUB.  But I am certainly willing to
-answer your questions.
-
---
-Marco
-
+Carl K
 
 
