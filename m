@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FOTXS-0003cy-EZ
-	for mharc-grub-devel@gnu.org; Wed, 29 Mar 2006 00:48:14 -0500
+	id 1FOisw-0001m0-0I
+	for mharc-grub-devel@gnu.org; Wed, 29 Mar 2006 17:11:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FOTXQ-0003ba-R1
-	for grub-devel@gnu.org; Wed, 29 Mar 2006 00:48:12 -0500
+	id 1FOist-0001kZ-Q7
+	for grub-devel@gnu.org; Wed, 29 Mar 2006 17:11:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FOTXN-0003XS-A8
-	for grub-devel@gnu.org; Wed, 29 Mar 2006 00:48:12 -0500
+	id 1FOiss-0001j8-Bj
+	for grub-devel@gnu.org; Wed, 29 Mar 2006 17:11:23 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FOTXN-0003XF-5f
-	for grub-devel@gnu.org; Wed, 29 Mar 2006 00:48:09 -0500
-Received: from [212.71.128.78] (helo=drak.ucw.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FOTZF-0006Ub-Uo
-	for grub-devel@gnu.org; Wed, 29 Mar 2006 00:50:06 -0500
-Received: from drak.ucw.cz (localhost [127.0.0.1])
-	by drak.ucw.cz (Postfix) with ESMTP id 97DCEAF
-	for <grub-devel@gnu.org>; Wed, 29 Mar 2006 07:48:07 +0200 (CEST)
-Received: from 213.192.3.1 (SquirrelMail authenticated user ebik)
-	by drak.ucw.cz with HTTP; Wed, 29 Mar 2006 07:48:07 +0200 (CEST)
-Message-ID: <1120.213.192.3.1.1143611287.squirrel@drak.ucw.cz>
-In-Reply-To: <1143586032.3095.65.camel@vroomfondel.internal.datastacks.com>
-References: <44209DCE.4070208@personnelware.com> <87d5gelv81.fsf@xs4all.nl>
-	<44289B57.1010906@personnelware.com>
-	<4428C79F.6060106@personnelware.com>
-	<35063.195.113.21.150.1143545344.squirrel@secured.xercom.cz>
-	<1143586032.3095.65.camel@vroomfondel.internal.datastacks.com>
-Date: Wed, 29 Mar 2006 07:48:07 +0200 (CEST)
-From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.4.4
-MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-2
-X-Priority: 3 (Normal)
-Importance: Normal
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: software raid1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FOiss-0001iv-5l
+	for grub-devel@gnu.org; Wed, 29 Mar 2006 17:11:22 -0500
+Received: from [62.94.0.34] (helo=ims2.edisontel.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FOiuu-000095-HL
+	for grub-devel@gnu.org; Wed, 29 Mar 2006 17:13:28 -0500
+Received: from ir2ip.net (62.94.225.93) by ims2.edisontel.com (6.7.019)
+	id 3FCC577E03833860 for grub-devel@gnu.org;
+	Thu, 30 Mar 2006 00:11:21 +0200
+Received: from ir2ip.net (localhost.localdomain [127.0.0.1])
+	by ir2ip.net (8.13.1/8.13.1) with ESMTP id k2TMBK9b004674
+	for <grub-devel@gnu.org>; Thu, 30 Mar 2006 00:11:20 +0200
+Received: (from root@localhost)
+	by ir2ip.net (8.13.1/8.13.1/Submit) id k2TMBKdf004673
+	for grub-devel@gnu.org; Thu, 30 Mar 2006 00:11:20 +0200
+From: Giampaolo Bellini <iw2lsi@ir2ip.net>
+To: grub-devel@gnu.org
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+Organization: IW2LSI Network
+Date: Thu, 30 Mar 2006 00:11:19 +0200
+Message-Id: <1143670279.4280.8.camel@ir2ip.net>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.0.4 (2.0.4-7) 
+Subject: hd cloning
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,27 +44,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Mar 2006 05:48:13 -0000
+X-List-Received-Date: Wed, 29 Mar 2006 22:11:24 -0000
 
 
-> ... but grub loads the kernel and the ramdisk, and then the kernel
-> executes the ramdisk.  The RAID has to work (for reads, anyway) before
-> then.
->
-> --
->   Peter
 
-What do you mean work? Grub will read from one disk ignoring it is in RAI=
-D1,
-in this case. And I don't know current implementation of raid now, but th=
-ere
-was implementation where one must say to kernel by script (in ramdisk)
-which partition is joint whith wich... But now there might be some
-autodetection...
+Hello...
 
---=20
-                                            Tomas 'Ebi' Ebenlendr
-                                            http://get.to/ebik
+is it possible to clone an entire HD to another one (with exactly the
+same space/sectors/heads etc) without reinstalling grub ?
+
+I'm doing:
+
+        dd if=/dev/hda of=/dev/hdb 
+
+        dd if=/dev/hda of=hda.mbr bs=512 count=1
+
+        sfdisk -d /dev/hda > hda.sf
+
+to clone the HD, save the MBR and partition table, and then:
+
+        dd if=hda.mbr of=/dev/hdb
+
+        sfdisk /dev/hdb < hda.sf
+
+to restore the MBR and partition table on the target drive.
+
+As this seems not to work (at least on i386), do I need to backup
+something else ? Of course, the original HD start with a perfectly
+working grub.
+
+thanks in advance,
+
+      Giampaolo
 
 
 
