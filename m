@@ -1,36 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FPGHy-00042T-3P
-	for mharc-grub-devel@gnu.org; Fri, 31 Mar 2006 04:51:30 -0500
+	id 1FPGKZ-0005HY-UY
+	for mharc-grub-devel@gnu.org; Fri, 31 Mar 2006 04:54:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FPGHw-00042E-6u
-	for grub-devel@gnu.org; Fri, 31 Mar 2006 04:51:28 -0500
+	id 1FPGKY-0005Gz-Ct
+	for grub-devel@gnu.org; Fri, 31 Mar 2006 04:54:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FPGHu-000422-P7
-	for grub-devel@gnu.org; Fri, 31 Mar 2006 04:51:27 -0500
+	id 1FPGKW-0005Gf-Rh
+	for grub-devel@gnu.org; Fri, 31 Mar 2006 04:54:10 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FPGHu-00041z-Is
-	for grub-devel@gnu.org; Fri, 31 Mar 2006 04:51:26 -0500
-Received: from [194.109.24.24] (helo=smtp-vbr4.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FPGKH-0003Dz-1f
-	for grub-devel@gnu.org; Fri, 31 Mar 2006 04:53:53 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FPGKW-0005Gb-NE
+	for grub-devel@gnu.org; Fri, 31 Mar 2006 04:54:08 -0500
+Received: from [194.109.24.34] (helo=smtp-vbr14.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FPGMt-0003Xn-70
+	for grub-devel@gnu.org; Fri, 31 Mar 2006 04:56:35 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr4.xs4all.nl (8.13.6/8.13.6) with ESMTP id k2V9pO5m090358
-	for <grub-devel@gnu.org>; Fri, 31 Mar 2006 11:51:25 +0200 (CEST)
+	by smtp-vbr14.xs4all.nl (8.13.6/8.13.6) with ESMTP id k2V9s6J4013534
+	for <grub-devel@gnu.org>; Fri, 31 Mar 2006 11:54:06 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <642564037.20060331055951@opanki.ru>
+References: <44209DCE.4070208@personnelware.com> <87d5gelv81.fsf@xs4all.nl>
+	<44289B57.1010906@personnelware.com>
+	<4428C79F.6060106@personnelware.com>
+	<35063.195.113.21.150.1143545344.squirrel@secured.xercom.cz>
+	<1143586032.3095.65.camel@vroomfondel.internal.datastacks.com>
+	<1120.213.192.3.1.1143611287.squirrel@drak.ucw.cz>
 From: Marco Gerards <mgerards@xs4all.nl>
-Date: Fri, 31 Mar 2006 11:52:05 +0200
-In-Reply-To: <642564037.20060331055951@opanki.ru> (Sergey Ya. Korshunoff's
-	message of "Fri, 31 Mar 2006 05:59:51 +0400")
-Message-ID: <871wwjhrga.fsf@xs4all.nl>
+Date: Fri, 31 Mar 2006 11:54:48 +0200
+In-Reply-To: <1120.213.192.3.1.1143611287.squirrel@drak.ucw.cz>
+	(=?iso-8859-2?Q?Tom=E1=B9?= Ebenlendr's message of "Wed, 29 Mar 2006
+	07:48:07 +0200 (CEST)")
+Message-ID: <87wtebgcrb.fsf@xs4all.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-2
+Content-Transfer-Encoding: quoted-printable
 X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: grub 1.92
+Subject: Re: software raid1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,60 +50,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Mar 2006 09:51:28 -0000
+X-List-Received-Date: Fri, 31 Mar 2006 09:54:11 -0000
 
-"Sergey Ya. Korshunoff" <seyko@opanki.ru> writes:
+Tom=E1=B9 Ebenlendr <ebik@drak.ucw.cz> writes:
 
-Hi Sergey,
-
-> grub 1.92 is already quite usefull.
-> I use it as a boot loader in my GENTOO partition.
+>> ... but grub loads the kernel and the ramdisk, and then the kernel
+>> executes the ramdisk.  The RAID has to work (for reads, anyway) before
+>> then.
+>>
+>> --
+>>   Peter
 >
-> But current version of GRUB2 (1.93 from CVS) reports about pointer misaligment and hangs
-> (no any text menu posiible). Any plans to fix this? (I use x86 hardware).
+> What do you mean work? Grub will read from one disk ignoring it is in RAI=
+D1,
+> in this case. And I don't know current implementation of raid now, but th=
+ere
+> was implementation where one must say to kernel by script (in ramdisk)
+> which partition is joint whith wich... But now there might be some
+> autodetection...
 
-Right, this is what happens when a parse error occurs.  This is a big
-problem and my highest priority.
-
-> Suggestions about grub2 1.92
->
-> 1) Make it possible to coexist with grub 0.97:
->      -- /boot/grub2 intstead of /boot/grub as target for install scripts
->      -- rename scripts to grub2-install etc...
->      -- /usr/lib/grub2 and etc....
->
->    Then user can select wich version of grub to install on some
->    partition
-
-It's a replacement.  But I think there is a configure feature that
-allows you to rename binaries and scripts before installing.  The
-/boot/grub directory being shared should not course any problems.
-
-> 2) It is nice to keep clean /boot/grub2 from modules (put them in
-> subdir like /boot/grub2/modules)
-
-There were some discussions about subdirectories for the kinds of
-modules.  Like fs/, commands/, etc.  But I do not remember the outcome
-of that discussion. :-)
-
-> 3) some grub-cfg.txt with sample menu for grub2-install to put into
-> /boot/grub2 (as it do with fs.lst and modules.lst)
-
-When I fixed things, I will put an example on the wiki.
-
-> Currenly user need to search sources to find default name for menu and
-> how is can look.
-
-What do you mean?
-
-> 4) Minor error: when pager=1 then it works and in menu mode (when we
-> ask to edit some menu line or return back). And maybe pager=1 by
-> defaults?
-
-Do you mean it should be disabled in the menu editor?
-
-I do not think it is wise to enable it by default.  But you could put
-it in your grub.cfg.
+RAID is more than just RAID1.  Actually RAID1 is not that used that
+much in practise I think.  Most setups I have seen are either RAID0 or
+RAID5.
 
 --
 Marco
