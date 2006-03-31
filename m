@@ -1,36 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FP8wr-0003QJ-Hq
-	for mharc-grub-devel@gnu.org; Thu, 30 Mar 2006 21:01:13 -0500
+	id 1FPA8o-0001PB-B9
+	for mharc-grub-devel@gnu.org; Thu, 30 Mar 2006 22:17:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FP8wo-0003Pi-UZ
-	for grub-devel@gnu.org; Thu, 30 Mar 2006 21:01:11 -0500
+	id 1FPA8m-0001P0-AV
+	for grub-devel@gnu.org; Thu, 30 Mar 2006 22:17:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FP8wn-0003PW-MQ
-	for grub-devel@gnu.org; Thu, 30 Mar 2006 21:01:10 -0500
+	id 1FPA8i-0001Oo-Cz
+	for grub-devel@gnu.org; Thu, 30 Mar 2006 22:17:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FP8wn-0003PT-KH
-	for grub-devel@gnu.org; Thu, 30 Mar 2006 21:01:09 -0500
-Received: from [213.189.203.226] (helo=ns.riskinv.ru)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FP8z5-0001vm-9f
-	for grub-devel@gnu.org; Thu, 30 Mar 2006 21:03:31 -0500
-Received: from server007.seyko.psiline.ru (seyko.psiline.ru [213.247.237.107])
-	by ns.riskinv.ru (8.13.4/8.13.4) with ESMTP id k2V214Ln061153
-	for <grub-devel@gnu.org>; Fri, 31 Mar 2006 06:01:04 +0400 (MSD)
-	(envelope-from seyko@opanki.ru)
-Date: Fri, 31 Mar 2006 05:59:51 +0400
-From: "Sergey Ya. Korshunoff" <seyko@opanki.ru>
-X-Mailer: The Bat! (v1.62r) Personal
-Organization: home
-X-Priority: 3 (Normal)
-Message-ID: <642564037.20060331055951@opanki.ru>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FPA8i-0001Ok-5j
+	for grub-devel@gnu.org; Thu, 30 Mar 2006 22:17:32 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FPAB1-00078q-7B
+	for grub-devel@gnu.org; Thu, 30 Mar 2006 22:19:55 -0500
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 3A1053C00627C
+	for <grub-devel@gnu.org>; Fri, 31 Mar 2006 06:25:16 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id D81FA3C004AD1
+	for <grub-devel@gnu.org>; Fri, 31 Mar 2006 06:25:15 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Fri, 31 Mar 2006 05:17:24 +0200
+User-Agent: KMail/1.8.2
+References: <442B0EA8.1040003@nic.fi>
+In-Reply-To: <442B0EA8.1040003@nic.fi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: ClamAV 0.88/1364/Fri Mar 31 00:05:50 2006 on ns.riskinv.ru
-X-Virus-Status: Clean
-Subject: grub 1.92
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Message-Id: <200603310517.24534.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.499514, version=0.17.2
+Subject: Re: [patch] Added support to optimize fills and blits.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,42 +47,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Mar 2006 02:01:11 -0000
+X-List-Received-Date: Fri, 31 Mar 2006 03:17:36 -0000
 
-Hello, grub-devel.
+On Thursday 30 March 2006 00:48, Vesa J=E4=E4skel=E4inen wrote:
+> Here is patch attached that adds support to video subsystem so fills and
+> blits could be optimized. It contains sample implementation for VBE
+> driver (it is not fastest possible, but gives some performance
+> improvement over previous one).
 
-grub 1.92 is already quite usefull.
-I use it as a boot loader in my GENTOO partition.
+It looks good to me. Please go ahead. :)
 
-But current version of GRUB2 (1.93 from CVS) reports about pointer misaligment and hangs
-(no any text menu posiible). Any plans to fix this? (I use x86 hardware).
-
-Suggestions about grub2 1.92
-
-1) Make it possible to coexist with grub 0.97:
-     -- /boot/grub2 intstead of /boot/grub as target for install scripts
-     -- rename scripts to grub2-install etc...
-     -- /usr/lib/grub2 and etc....
-
-   Then user can select wich version of grub to install on some
-   partition
-
-2) It is nice to keep clean /boot/grub2 from modules (put them in
-subdir like /boot/grub2/modules)
-
-3) some grub-cfg.txt with sample menu for grub2-install to put into
-/boot/grub2 (as it do with fs.lst and modules.lst)
-
-Currenly user need to search sources to find default name for menu and
-how is can look.
-
-4) Minor error: when pager=1 then it works and in menu mode (when we
-ask to edit some menu line or return back). And maybe pager=1 by
-defaults?
-
--- 
-Regards,
-Sergey Ya. Korshunoff (Russia, Moscow)
-
+Okuji
 
 
