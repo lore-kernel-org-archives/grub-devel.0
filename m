@@ -1,40 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FPAA0-0001rH-HD
-	for mharc-grub-devel@gnu.org; Thu, 30 Mar 2006 22:18:52 -0500
+	id 1FPBcY-0002Q8-S1
+	for mharc-grub-devel@gnu.org; Thu, 30 Mar 2006 23:52:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FPA9y-0001qw-Th
-	for grub-devel@gnu.org; Thu, 30 Mar 2006 22:18:50 -0500
+	id 1FPBcW-0002Nz-RV
+	for grub-devel@gnu.org; Thu, 30 Mar 2006 23:52:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FPA9w-0001qb-Eu
-	for grub-devel@gnu.org; Thu, 30 Mar 2006 22:18:49 -0500
+	id 1FPBcV-0002Nh-0c
+	for grub-devel@gnu.org; Thu, 30 Mar 2006 23:52:24 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FPA9w-0001qY-CS
-	for grub-devel@gnu.org; Thu, 30 Mar 2006 22:18:48 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FPACF-0007Ng-ES
-	for grub-devel@gnu.org; Thu, 30 Mar 2006 22:21:11 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 686DE3C00627C
-	for <grub-devel@gnu.org>; Fri, 31 Mar 2006 06:26:38 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 2FCD73C004AD1
-	for <grub-devel@gnu.org>; Fri, 31 Mar 2006 06:26:38 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 31 Mar 2006 05:18:46 +0200
-User-Agent: KMail/1.8.2
-References: <442C2663.4000303@nic.fi>
-In-Reply-To: <442C2663.4000303@nic.fi>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FPBcU-0002Ne-SY
+	for grub-devel@gnu.org; Thu, 30 Mar 2006 23:52:22 -0500
+Received: from [213.189.203.226] (helo=ns.riskinv.ru)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FPBeo-0004lz-7u
+	for grub-devel@gnu.org; Thu, 30 Mar 2006 23:54:46 -0500
+Received: from server007.seyko.psiline.ru (seyko.psiline.ru [213.247.237.107])
+	by ns.riskinv.ru (8.13.4/8.13.4) with ESMTP id k2V4qHXi068352
+	for <grub-devel@gnu.org>; Fri, 31 Mar 2006 08:52:18 +0400 (MSD)
+	(envelope-from seyko@opanki.ru)
+Date: Fri, 31 Mar 2006 08:52:12 +0400
+From: "Sergey Ya. Korshunoff" <seyko@opanki.ru>
+X-Mailer: The Bat! (v1.62r) Personal
+Organization: home
+X-Priority: 3 (Normal)
+Message-ID: <548022359.20060331085212@opanki.ru>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-Id: <200603310518.47009.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.455160, version=0.17.2
-Subject: Re: [patch] Moved font fixup from manager to font converter
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: ClamAV 0.88/1364/Fri Mar 31 00:05:50 2006 on ns.riskinv.ru
+X-Virus-Status: Clean
+Subject: grub 1.93
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,16 +43,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Mar 2006 03:18:51 -0000
+X-List-Received-Date: Fri, 31 Mar 2006 04:52:25 -0000
 
-On Thursday 30 March 2006 20:41, Vesa J=E4=E4skel=E4inen wrote:
-> I have made a small patch that moved this temporary hack from font
-> manager to font converted. At same time I also made some improvements to
-> converter. I can't say I am proficient on ruby, but at least it _seems_
-> to work.
+Hello grub-devel,
 
-No problem for me.
+1) current version of GRUB2 (1.93 from CVS) reports about pointer misaligment and hangs
+(no any text menu posiible). Any plans to fix this? (I use x86 hardware).
 
-Okuji
+   Yes, it is because of grub.cfg from 1.92 (old menu stile).
+   While there is no support for this style in current GRUB2?
+   Read all non empty lines after this command and execute them.
+   Is is hard to implement?
+
+2) cursor keys do not work in menu (can not move selection bar). But
+keys work in edit menu mode.
+
+     Is there plans to add ^N ^P ^A ^D (or some other like this) as navigation keys?
+
+3) long menu lines (linux .......................... with parameters)
+are truncated (but it is possible to add more chars in edit mode)
+
+4) default 1
+   This command do not select right menu item as in 1.92 (always 0)
+
+-- 
+Best regards,
+ Sergey
+
 
 
