@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FQ13b-0006i5-58
-	for mharc-grub-devel@gnu.org; Sun, 02 Apr 2006 07:47:47 -0400
+	id 1FQ8qC-0000h0-9I
+	for mharc-grub-devel@gnu.org; Sun, 02 Apr 2006 16:06:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FQ13Z-0006gC-KZ
-	for grub-devel@gnu.org; Sun, 02 Apr 2006 07:47:45 -0400
+	id 1FQ8qA-0000ej-GA
+	for grub-devel@gnu.org; Sun, 02 Apr 2006 16:06:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FQ13Y-0006fr-Kw
-	for grub-devel@gnu.org; Sun, 02 Apr 2006 07:47:45 -0400
+	id 1FQ8q8-0000bv-UM
+	for grub-devel@gnu.org; Sun, 02 Apr 2006 16:06:26 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FQ13Y-0006fo-GC
-	for grub-devel@gnu.org; Sun, 02 Apr 2006 07:47:44 -0400
-Received: from [194.109.24.27] (helo=smtp-vbr7.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FQ16N-0005do-MU
-	for grub-devel@gnu.org; Sun, 02 Apr 2006 07:50:39 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.6/8.13.6) with ESMTP id k32BlgJo041514
-	for <grub-devel@gnu.org>; Sun, 2 Apr 2006 13:47:43 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <442C2663.4000303@nic.fi> <200603310518.47009.okuji@enbug.org>
-	<442ED6D7.2000407@nic.fi>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sun, 02 Apr 2006 13:48:28 +0200
-In-Reply-To: <442ED6D7.2000407@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
-	=?iso-8859-1?Q?inen's?= message of "Sat, 01 Apr 2006 22:39:03 +0300")
-Message-ID: <87lkuow643.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FQ8q8-0000bi-NA
+	for grub-devel@gnu.org; Sun, 02 Apr 2006 16:06:24 -0400
+Received: from [66.249.92.194] (helo=uproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FQ8t2-0000gt-RQ
+	for grub-devel@gnu.org; Sun, 02 Apr 2006 16:09:25 -0400
+Received: by uproxy.gmail.com with SMTP id m3so621212ugc
+	for <grub-devel@gnu.org>; Sun, 02 Apr 2006 13:06:23 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=WQHJeG3GXrogi88NN1i+cbrONg7NVB9NuoEnu8sthwie2+616I61EyKhuWWM/toj+xo7UNO9axPWAMZ2YzjPBYWHNMAJESB1n5NQJZNeSms6BIVX5Uc0/5bK3eb1yGhlAhMcfJnwih8iilc+bwJSqximBhvoc4ECX0LKGyP+zj4=
+Received: by 10.78.32.16 with SMTP id f16mr94587huf;
+	Sun, 02 Apr 2006 13:06:22 -0700 (PDT)
+Received: by 10.78.48.17 with HTTP; Sun, 2 Apr 2006 13:06:22 -0700 (PDT)
+Message-ID: <437e81e00604021306y4f0703ffj945ae09f95fb15cd@mail.gmail.com>
+Date: Sun, 2 Apr 2006 13:06:22 -0700
+From: "Z3tbl4 []" <z3tbl4@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: [patch] Moved font fixup from manager to font converter
+Content-Disposition: inline
+Subject: still configure troubles
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,30 +42,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Apr 2006 11:47:46 -0000
+X-List-Received-Date: Sun, 02 Apr 2006 20:06:26 -0000
 
-Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
+grub2 from cvs
 
-> Yoshinori K. Okuji wrote:
->> On Thursday 30 March 2006 20:41, Vesa J=E4=E4skel=E4inen wrote:
->>> I have made a small patch that moved this temporary hack from font
->>> manager to font converted. At same time I also made some improvements to
->>> converter. I can't say I am proficient on ruby, but at least it _seems_
->>> to work.
->>=20
->> No problem for me.
->
-> Actually there weren't a need for that fixup. My bad. Perhaps I readed
-> incorrectly the vga driver code at some point. But atleast it is now
-> more usable :). So I made a fix and removed this mapping and now we have
-> quite nice glyphs:
->
-> http://jumi.lut.fi/~vjaaskel/grub2/grub-glyphs.png
-
-This looks neat!
-
---
-Marco
-
+[root@zm] /home/zm/grub/grub2 # uname -a
+FreeBSD zm 5.3-RELEASE FreeBSD 5.3-RELEASE #0: Wed Aug 31 01:37:07 MSD
+2005     zm@zm:/usr/src/sys/i386/compile/310805.kernel  i386
+[root@zm] /home/zm/grub/grub2 # pkg_info |grep lzo
+lzo-1.08_1,1        Portable speedy, lossless data compression library
+[root@zm] /home/zm/grub/grub2 # ./configure
+BUILD_LDDFLAGS=3D-L/usr/local/lib BUILD_CPPFLAGS=3D-I/usr/local/include
+BUILD_CFLAGS=3D-I/usr/local/include
+checking build system type... i386-unknown-freebsd5.3
+checking host system type... i386-unknown-freebsd5.3
+checking for gcc... gcc
+checking for C compiler default output file name... a.out
+checking whether the C compiler works... yes
+checking whether we are cross compiling... no
+checking for suffix of executables...
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc accepts -g... yes
+checking for gcc option to accept ANSI C... none needed
+checking for bison... bison
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking for _LARGE_FILES value needed for large files... no
+checking whether optimization for size works... yes
+checking whether -falign-loops works... yes
+checking if C symbols get an underscore after compilation... no
+checking if start is defined by the compiler... no
+checking if _start is defined by the compiler... yes
+checking if __bss_start is defined by the compiler... yes
+checking if edata is defined by the compiler... yes
+checking if _edata is defined by the compiler... yes
+checking if end is defined by the compiler... yes
+checking if _end is defined by the compiler... yes
+checking whether addr32 must be in the same line as the instruction... yes
+checking for .code16 addr32 assembler support... yes
+checking whether an absolute indirect call/jump must not be prefixed
+with an asterisk... no
+checking if GCC has the regparm=3D3 bug... yes
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether make sets $(MAKE)... yes
+checking for objcopy... objcopy
+checking whether objcopy works for absolute addresses... yes
+checking for strip... strip
+checking for nm... nm
+checking for ld... ld
+checking for ruby... no
+checking whether byte ordering is bigendian... no
+checking how to run the C preprocessor... gcc -E
+checking for egrep... grep -E
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking for void *... yes
+checking size of void *... 4
+checking for long... yes
+checking size of long... 4
+checking for __lzo_init_v2 in -llzo2... no
+checking for __lzo_init_v2 in -llzo... no
+checking for __lzo_init2 in -llzo... no
+configure: error: LZO library version 1.02 or later is required
 
 
