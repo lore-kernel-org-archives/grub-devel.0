@@ -1,35 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FVCSc-0004if-Kx
-	for mharc-grub-devel@gnu.org; Sun, 16 Apr 2006 14:59:02 -0400
+	id 1FVDlb-0007Ps-QD
+	for mharc-grub-devel@gnu.org; Sun, 16 Apr 2006 16:22:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FVCSa-0004i1-VQ
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:59:01 -0400
+	id 1FVDla-0007PV-JR
+	for grub-devel@gnu.org; Sun, 16 Apr 2006 16:22:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FVCSZ-0004hb-F2
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:59:00 -0400
+	id 1FVDlZ-0007Nw-2k
+	for grub-devel@gnu.org; Sun, 16 Apr 2006 16:22:42 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FVCSZ-0004hY-B0
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:58:59 -0400
-Received: from [194.109.24.30] (helo=smtp-vbr10.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVCT3-00088U-4x
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:59:29 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr10.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3GIwv69094736
-	for <grub-devel@gnu.org>; Sun, 16 Apr 2006 20:58:58 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FVDlY-0007Np-Ux
+	for grub-devel@gnu.org; Sun, 16 Apr 2006 16:22:41 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVDm3-0007pJ-S9
+	for grub-devel@gnu.org; Sun, 16 Apr 2006 16:23:12 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 436CB3C82BDF1
+	for <grub-devel@gnu.org>; Sun, 16 Apr 2006 23:37:47 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id EF7D93C82BDF0
+	for <grub-devel@gnu.org>; Sun, 16 Apr 2006 23:37:45 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 16 Apr 2006 22:22:47 +0200
+User-Agent: KMail/1.8.2
 References: <87y80ow7bl.fsf@xs4all.nl> <200602092334.53634.okuji@enbug.org>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sun, 16 Apr 2006 21:00:15 +0200
-In-Reply-To: <200602092334.53634.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Thu, 9 Feb 2006 23:34:53 +0100")
-Message-ID: <87ejzx73cw.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	<87ejzx73cw.fsf@xs4all.nl>
+In-Reply-To: <87ejzx73cw.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200604162222.47956.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.324884, version=0.17.2
 Subject: Re: Idle time
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,34 +48,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Apr 2006 18:59:01 -0000
+X-List-Received-Date: Sun, 16 Apr 2006 20:22:42 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Sunday 16 April 2006 21:00, Marco Gerards wrote:
+> I had a slightly different model in mind, although it looks like
+> yours.  How about me start getting coding, submit a patch and we can
+> talk about that?
 
-> In my opinion, the essential function would be something similar to pause in 
-> POSIX, since the timer itself is an event.
->
-> If you want to stop CPU while waiting, the events must be hardware interrupts, 
-> or triggered by hardware interrupts (such as a timer). Probably the most 
-> difficult architecture is PC in this case, because the interrupt handling is 
-> different between protected mode and real mode, and we may not interfere with 
-> BIOS. Looking at Etherboot's experience, this should be feasible but not 
-> trivial.
+No problem.
 
-I think there is some CPU based functionality for this as well.
-
-> However, it is easy to make a fake component for this, so I don't object to 
-> this. For example:
-
-I had a slightly different model in mind, although it looks like
-yours.  How about me start getting coding, submit a patch and we can
-talk about that?
-
-After this I can do some networking hacking.  Which I want to submit
-within a month or so.
-
-Thanks,
-Marco
-
+Okuji
 
 
