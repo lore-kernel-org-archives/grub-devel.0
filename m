@@ -1,33 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FVC5u-00070H-RN
-	for mharc-grub-devel@gnu.org; Sun, 16 Apr 2006 14:35:34 -0400
+	id 1FVCKP-0007i0-Eq
+	for mharc-grub-devel@gnu.org; Sun, 16 Apr 2006 14:50:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FVC5s-0006w9-6q
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:35:32 -0400
+	id 1FVCKL-0007eb-GO
+	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:50:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FVC5o-0006sB-Vm
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:35:31 -0400
+	id 1FVCKI-0007cF-E9
+	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:50:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FVC5o-0006s7-Oc
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:35:28 -0400
-Received: from [194.109.24.23] (helo=smtp-vbr3.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVC6I-0005pn-F3
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:35:58 -0400
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1FVCKI-0007c6-2r; Sun, 16 Apr 2006 14:50:26 -0400
+Received: from [194.109.24.36] (helo=smtp-vbr16.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52)
+	id 1FVCKl-0007Bp-RW; Sun, 16 Apr 2006 14:50:56 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr3.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3GIZRQk070144
-	for <grub-devel@gnu.org>; Sun, 16 Apr 2006 20:35:27 +0200 (CEST)
+	by smtp-vbr16.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3GIoO4q039544;
+	Sun, 16 Apr 2006 20:50:24 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB <grub-devel@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <85e0e3140604160813k5cdcbe8dk57d472a0c60883bb@mail.gmail.com>
 From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sun, 16 Apr 2006 20:36:41 +0200
-Message-ID: <87slod74g6.fsf@xs4all.nl>
+Date: Sun, 16 Apr 2006 20:51:42 +0200
+In-Reply-To: <85e0e3140604160813k5cdcbe8dk57d472a0c60883bb@mail.gmail.com>
+	(niklaus@gmail.com's message of "Sun, 16 Apr 2006 20:43:07 +0530")
+Message-ID: <87irp973r5.fsf@xs4all.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Scripting and error handling
+Cc: bug-grub@gnu.org
+Subject: Re: Gnu Grub booting from CD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,42 +44,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Apr 2006 18:35:33 -0000
+X-List-Received-Date: Sun, 16 Apr 2006 18:50:31 -0000
+
+Niklaus <niklaus@gmail.com> writes:
 
 Hi,
 
-As you might have noticed, I just committed a patch.  It fixes the
-following issues:
+>  I have a bootable CD and normal ISO9660 data CD , both has linux on it.
+>  I don't have the BIOS password and hence cannot change the bios
+> startup options.
+>
+> 1) Is there any way to boot the CD from grub command line ?
+>
+> 2) Can i access the data in ISO9660 from grub command line ?
 
-- Cleaned up the parser code.  It was a bit messy because of the
-  concatenated variables handling.  I just disabled that feature for
-  now and will re-implement it in some other way.
-
-- Empty menus will not be shown.
-
-- No crashes when `title' is used.
-
-- Better error handling.  If one menu entry contains a mistake, it will
-  not appear in the menu, but others will.
-
-Some things for me to work on:
-
-- The lexer really sucks IMO.  So I am looking at flex to see if it
-  can generate a good lexer for us.  It depends on some syscalls, so
-  perhaps it is not possible for us to use flex...
-
-- When a menu entry contains a typo, it should appear as disabled or
-  so.  I will look into that.  So in that case you should still be
-  able to edit and boot the entry after editing.
-
-- More fine grained error handling should be added.  So error messages
-  can be precise and tell the user *exactly* what the problem is.
-
-- The parser should be made reentrant.
-
-- And of course I should add a lot more features.  :-)
-
-- Please tell me if something still causes problems, etc.
+You can better ask on bug-grub@gnu.org.  This is a mailinglist about
+the development of GRUB 2.
 
 --
 Marco
