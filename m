@@ -1,36 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FV8w4-0006Av-HB
-	for mharc-grub-devel@gnu.org; Sun, 16 Apr 2006 11:13:12 -0400
+	id 1FVC5u-00070H-RN
+	for mharc-grub-devel@gnu.org; Sun, 16 Apr 2006 14:35:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FV8w2-00069o-L3
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 11:13:10 -0400
+	id 1FVC5s-0006w9-6q
+	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:35:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FV8w0-00069B-9L
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 11:13:09 -0400
+	id 1FVC5o-0006sB-Vm
+	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:35:31 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FV8w0-000693-4C
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 11:13:08 -0400
-Received: from [64.233.162.201] (helo=nz-out-0102.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FV8wS-0002PB-5S
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 11:13:36 -0400
-Received: by nz-out-0102.google.com with SMTP id i28so412361nzi
-	for <grub-devel@gnu.org>; Sun, 16 Apr 2006 08:13:07 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:cc:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=JKRPMG7u/a5XdI9nOU72hhqp7lV0W8uF405jWdfUlAd/+JCTAQ3AQp0A7b1XYUxzCxj56Wby0M4ae0ErTmLeErEcORgg3KCn8ZX+FVN9vVzS+Rn6eYoreRbyivbacil0Wy+MCcuzhEL2CbsqPqz53juxXmVUpSo/UVwfz9k1OXY=
-Received: by 10.65.11.16 with SMTP id o16mr1539648qbi;
-	Sun, 16 Apr 2006 08:13:07 -0700 (PDT)
-Received: by 10.64.131.15 with HTTP; Sun, 16 Apr 2006 08:13:07 -0700 (PDT)
-Message-ID: <85e0e3140604160813k5cdcbe8dk57d472a0c60883bb@mail.gmail.com>
-Date: Sun, 16 Apr 2006 20:43:07 +0530
-From: Niklaus <niklaus@gmail.com>
-To: bug-grub@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FVC5o-0006s7-Oc
+	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:35:28 -0400
+Received: from [194.109.24.23] (helo=smtp-vbr3.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVC6I-0005pn-F3
+	for grub-devel@gnu.org; Sun, 16 Apr 2006 14:35:58 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr3.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3GIZRQk070144
+	for <grub-devel@gnu.org>; Sun, 16 Apr 2006 20:35:27 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
+To: The development of GRUB <grub-devel@gnu.org>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Sun, 16 Apr 2006 20:36:41 +0200
+Message-ID: <87slod74g6.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Cc: grub-devel@gnu.org
-Subject: Gnu Grub booting from CD
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Scripting and error handling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,30 +40,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Apr 2006 15:13:10 -0000
+X-List-Received-Date: Sun, 16 Apr 2006 18:35:33 -0000
 
 Hi,
- I have a bootable CD and normal ISO9660 data CD , both has linux on it.
- I don't have the BIOS password and hence cannot change the bios
-startup options.
 
-1) Is there any way to boot the CD from grub command line ?
+As you might have noticed, I just committed a patch.  It fixes the
+following issues:
 
-2) Can i access the data in ISO9660 from grub command line ?
+- Cleaned up the parser code.  It was a bit messy because of the
+  concatenated variables handling.  I just disabled that feature for
+  now and will re-implement it in some other way.
 
-I can boot a floppy like root(fd0)
-chainloader +1
-boot
+- Empty menus will not be shown.
 
-simlarly windows partition like root(hd0,2)
-chainloader +1
-boot
+- No crashes when `title' is used.
 
-Is there anything for bootable CD .
+- Better error handling.  If one menu entry contains a mistake, it will
+  not appear in the menu, but others will.
 
-How to access data in ISO CD . Can we do it like ext2 of harddisk.
+Some things for me to work on:
 
-Regards
-Nik
+- The lexer really sucks IMO.  So I am looking at flex to see if it
+  can generate a good lexer for us.  It depends on some syscalls, so
+  perhaps it is not possible for us to use flex...
+
+- When a menu entry contains a typo, it should appear as disabled or
+  so.  I will look into that.  So in that case you should still be
+  able to edit and boot the entry after editing.
+
+- More fine grained error handling should be added.  So error messages
+  can be precise and tell the user *exactly* what the problem is.
+
+- The parser should be made reentrant.
+
+- And of course I should add a lot more features.  :-)
+
+- Please tell me if something still causes problems, etc.
+
+--
+Marco
+
 
 
