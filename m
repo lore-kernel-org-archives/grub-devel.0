@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FVLK4-0001qQ-Bu
-	for mharc-grub-devel@gnu.org; Mon, 17 Apr 2006 00:26:48 -0400
+	id 1FVSuD-0008AV-72
+	for mharc-grub-devel@gnu.org; Mon, 17 Apr 2006 08:32:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FVLK3-0001q5-BM
-	for grub-devel@gnu.org; Mon, 17 Apr 2006 00:26:47 -0400
+	id 1FVSuC-0008AA-8t
+	for grub-devel@gnu.org; Mon, 17 Apr 2006 08:32:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FVLK2-0001oA-0H
-	for grub-devel@gnu.org; Mon, 17 Apr 2006 00:26:47 -0400
+	id 1FVSuB-00089N-1U
+	for grub-devel@gnu.org; Mon, 17 Apr 2006 08:32:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FVLK1-0001o2-OL
-	for grub-devel@gnu.org; Mon, 17 Apr 2006 00:26:45 -0400
-Received: from [64.233.166.180] (helo=pproxy.gmail.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVLKb-0007nT-G3
-	for grub-devel@gnu.org; Mon, 17 Apr 2006 00:27:21 -0400
-Received: by pproxy.gmail.com with SMTP id c63so436197pyc
-	for <grub-devel@gnu.org>; Sun, 16 Apr 2006 21:26:40 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=ghuF4zdBpsOTmObElFlYwUwoGdc9oWMR1FoTDfWvJYDc2Yu6pK2NyDNBzD+tdnwqQ0IObBhQ9m5PpSpPRtlYtILAwYxGFWUo2NLoWw8Jh5cdMhtfuiJHDP2fLA+f/BUEpmHy2wZGOmQKWDstWEOiffHFFvJOqptd/SIdSRZ15nc=
-Received: by 10.35.81.10 with SMTP id i10mr726664pyl;
-	Sun, 16 Apr 2006 21:26:39 -0700 (PDT)
-Received: by 10.35.28.12 with HTTP; Sun, 16 Apr 2006 21:26:39 -0700 (PDT)
-Message-ID: <623c45de0604162126v3b12257cl37c3ca7fb317039e@mail.gmail.com>
-Date: Mon, 17 Apr 2006 14:26:39 +1000
-From: "Glen Coates" <glen.coates@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FVSuA-00089J-Rx
+	for grub-devel@gnu.org; Mon, 17 Apr 2006 08:32:34 -0400
+Received: from [194.109.24.37] (helo=smtp-vbr17.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVSup-0002Uh-1b
+	for grub-devel@gnu.org; Mon, 17 Apr 2006 08:33:15 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr17.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3HCWX8N041797
+	for <grub-devel@gnu.org>; Mon, 17 Apr 2006 14:32:33 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <623c45de0604162126v3b12257cl37c3ca7fb317039e@mail.gmail.com>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Mon, 17 Apr 2006 14:33:38 +0200
+In-Reply-To: <623c45de0604162126v3b12257cl37c3ca7fb317039e@mail.gmail.com>
+	(Glen Coates's message of "Mon, 17 Apr 2006 14:26:39 +1000")
+Message-ID: <87acak755p.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Subject: USB driver integration into GRUB2
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: USB driver integration into GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,24 +43,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Apr 2006 04:26:47 -0000
+X-List-Received-Date: Mon, 17 Apr 2006 12:32:36 -0000
+
+"Glen Coates" <glen.coates@gmail.com> writes:
 
 Hi,
 
-Before subscribing to this list I scanned the archives for posts about
-USB driver integration into grub, and found a few posts from Oct 2005
-discussing porting some of the Linux USB drivers in.  Was there any
-progress on that front, and is there any current development effort in
-that direction?
+> I have a laptop that does not support USB-booting from the BIOS and
+> would very much like to see USB support in grub for getting around
+> this restriction.  I am a developer myself, although I have little
+> OS/driver experience, but could contribute here myself if the
+> development effort has not gone ahead thus far.
 
-I have a laptop that does not support USB-booting from the BIOS and
-would very much like to see USB support in grub for getting around
-this restriction.  I am a developer myself, although I have little
-OS/driver experience, but could contribute here myself if the
-development effort has not gone ahead thus far.
+It certainly is not easy to write USB support.  From what I have
+heard, it is one of the hardest thing to support when it comes to
+device drivers.
+
+I do not know who suggested Linux drivers, but that won't be easy and
+I doubt if it is possible.  For example, GRUB does not have the
+required functions the drivers want to call and GRUB does not support
+interrupts (neither can it, AFAIK).
+
+So if you want to start working on USB, I suggest picking the simplest
+host controller and start writing a polling driver for it.
 
 --
-Cheers,
-Glen
+Marco
+
 
 
