@@ -1,41 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FVDlb-0007Ps-QD
-	for mharc-grub-devel@gnu.org; Sun, 16 Apr 2006 16:22:43 -0400
+	id 1FVLK4-0001qQ-Bu
+	for mharc-grub-devel@gnu.org; Mon, 17 Apr 2006 00:26:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FVDla-0007PV-JR
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 16:22:42 -0400
+	id 1FVLK3-0001q5-BM
+	for grub-devel@gnu.org; Mon, 17 Apr 2006 00:26:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FVDlZ-0007Nw-2k
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 16:22:42 -0400
+	id 1FVLK2-0001oA-0H
+	for grub-devel@gnu.org; Mon, 17 Apr 2006 00:26:47 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FVDlY-0007Np-Ux
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 16:22:41 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVDm3-0007pJ-S9
-	for grub-devel@gnu.org; Sun, 16 Apr 2006 16:23:12 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 436CB3C82BDF1
-	for <grub-devel@gnu.org>; Sun, 16 Apr 2006 23:37:47 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id EF7D93C82BDF0
-	for <grub-devel@gnu.org>; Sun, 16 Apr 2006 23:37:45 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 16 Apr 2006 22:22:47 +0200
-User-Agent: KMail/1.8.2
-References: <87y80ow7bl.fsf@xs4all.nl> <200602092334.53634.okuji@enbug.org>
-	<87ejzx73cw.fsf@xs4all.nl>
-In-Reply-To: <87ejzx73cw.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FVLK1-0001o2-OL
+	for grub-devel@gnu.org; Mon, 17 Apr 2006 00:26:45 -0400
+Received: from [64.233.166.180] (helo=pproxy.gmail.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVLKb-0007nT-G3
+	for grub-devel@gnu.org; Mon, 17 Apr 2006 00:27:21 -0400
+Received: by pproxy.gmail.com with SMTP id c63so436197pyc
+	for <grub-devel@gnu.org>; Sun, 16 Apr 2006 21:26:40 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=ghuF4zdBpsOTmObElFlYwUwoGdc9oWMR1FoTDfWvJYDc2Yu6pK2NyDNBzD+tdnwqQ0IObBhQ9m5PpSpPRtlYtILAwYxGFWUo2NLoWw8Jh5cdMhtfuiJHDP2fLA+f/BUEpmHy2wZGOmQKWDstWEOiffHFFvJOqptd/SIdSRZ15nc=
+Received: by 10.35.81.10 with SMTP id i10mr726664pyl;
+	Sun, 16 Apr 2006 21:26:39 -0700 (PDT)
+Received: by 10.35.28.12 with HTTP; Sun, 16 Apr 2006 21:26:39 -0700 (PDT)
+Message-ID: <623c45de0604162126v3b12257cl37c3ca7fb317039e@mail.gmail.com>
+Date: Mon, 17 Apr 2006 14:26:39 +1000
+From: "Glen Coates" <glen.coates@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-Message-Id: <200604162222.47956.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.324884, version=0.17.2
-Subject: Re: Idle time
+Subject: USB driver integration into GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,15 +42,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Apr 2006 20:22:42 -0000
+X-List-Received-Date: Mon, 17 Apr 2006 04:26:47 -0000
 
-On Sunday 16 April 2006 21:00, Marco Gerards wrote:
-> I had a slightly different model in mind, although it looks like
-> yours.  How about me start getting coding, submit a patch and we can
-> talk about that?
+Hi,
 
-No problem.
+Before subscribing to this list I scanned the archives for posts about
+USB driver integration into grub, and found a few posts from Oct 2005
+discussing porting some of the Linux USB drivers in.  Was there any
+progress on that front, and is there any current development effort in
+that direction?
 
-Okuji
+I have a laptop that does not support USB-booting from the BIOS and
+would very much like to see USB support in grub for getting around
+this restriction.  I am a developer myself, although I have little
+OS/driver experience, but could contribute here myself if the
+development effort has not gone ahead thus far.
+
+--
+Cheers,
+Glen
 
 
