@@ -1,36 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FVSuD-0008AV-72
-	for mharc-grub-devel@gnu.org; Mon, 17 Apr 2006 08:32:37 -0400
+	id 1FVjlL-0002N4-VA
+	for mharc-grub-devel@gnu.org; Tue, 18 Apr 2006 02:32:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FVSuC-0008AA-8t
-	for grub-devel@gnu.org; Mon, 17 Apr 2006 08:32:36 -0400
+	id 1FVjlJ-0002LG-6w
+	for grub-devel@gnu.org; Tue, 18 Apr 2006 02:32:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FVSuB-00089N-1U
-	for grub-devel@gnu.org; Mon, 17 Apr 2006 08:32:35 -0400
+	id 1FVjlH-0002Jz-2C
+	for grub-devel@gnu.org; Tue, 18 Apr 2006 02:32:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FVSuA-00089J-Rx
-	for grub-devel@gnu.org; Mon, 17 Apr 2006 08:32:34 -0400
-Received: from [194.109.24.37] (helo=smtp-vbr17.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVSup-0002Uh-1b
-	for grub-devel@gnu.org; Mon, 17 Apr 2006 08:33:15 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr17.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3HCWX8N041797
-	for <grub-devel@gnu.org>; Mon, 17 Apr 2006 14:32:33 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <623c45de0604162126v3b12257cl37c3ca7fb317039e@mail.gmail.com>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Mon, 17 Apr 2006 14:33:38 +0200
-In-Reply-To: <623c45de0604162126v3b12257cl37c3ca7fb317039e@mail.gmail.com>
-	(Glen Coates's message of "Mon, 17 Apr 2006 14:26:39 +1000")
-Message-ID: <87acak755p.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FVjlG-0002Jw-TP
+	for grub-devel@gnu.org; Tue, 18 Apr 2006 02:32:30 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVjm5-00019x-M2
+	for grub-devel@gnu.org; Tue, 18 Apr 2006 02:33:21 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 2D1693C00628E
+	for <grub-devel@gnu.org>; Tue, 18 Apr 2006 09:48:14 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 17DEB3C00628A
+	for <grub-devel@gnu.org>; Tue, 18 Apr 2006 09:48:13 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: grub-devel@gnu.org
+Date: Tue, 18 Apr 2006 08:32:42 +0200
+User-Agent: KMail/1.8.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: USB driver integration into GRUB2
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200604180832.42502.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.499998, version=0.17.2
+Subject: initial commit for EFI platforms
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,32 +45,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Apr 2006 12:32:36 -0000
+X-List-Received-Date: Tue, 18 Apr 2006 06:32:34 -0000
 
-"Glen Coates" <glen.coates@gmail.com> writes:
+As some people know this, I'm working on Intel Mac these days. I have checked 
+in my initial code to the CVS right now. The current code does nearly 
+nothing, but simply displays "test!" on the screen. Although this might sound 
+bogus, this is a big advance, since the test message proves that my ELF to 
+PE32 converter is working fine.
 
-Hi,
+On EFI platforms, I decided to create a kernel as a module (ELF relocatable 
+object), and convert it to an EFI Application (PE32 executable). The 
+grub-mkimage relocates addresses with the virtual address space which starts 
+from zero, and generate relocation entries for PE32 to resolve absolute 
+addresses at the loading time. This trick is required because EFI 
+Applications must be able to run at an arbitrary address. Pre-loaded modules 
+are not supported yet, since this requires memory management which is not 
+implemented yet, either.
 
-> I have a laptop that does not support USB-booting from the BIOS and
-> would very much like to see USB support in grub for getting around
-> this restriction.  I am a developer myself, although I have little
-> OS/driver experience, but could contribute here myself if the
-> development effort has not gone ahead thus far.
+For my future plan, refer to my wiki page:
 
-It certainly is not easy to write USB support.  From what I have
-heard, it is one of the hardest thing to support when it comes to
-device drivers.
+http://grub.enbug.org/YoshinoriOkuji
 
-I do not know who suggested Linux drivers, but that won't be easy and
-I doubt if it is possible.  For example, GRUB does not have the
-required functions the drivers want to call and GRUB does not support
-interrupts (neither can it, AFAIK).
-
-So if you want to start working on USB, I suggest picking the simplest
-host controller and start writing a polling driver for it.
-
---
-Marco
-
+Okuji
 
 
