@@ -1,36 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FVppj-0007iI-5r
-	for mharc-grub-devel@gnu.org; Tue, 18 Apr 2006 09:01:31 -0400
+	id 1FVqWx-0005Js-GW
+	for mharc-grub-devel@gnu.org; Tue, 18 Apr 2006 09:46:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FVpph-0007h9-DC
-	for grub-devel@gnu.org; Tue, 18 Apr 2006 09:01:29 -0400
-Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FVppf-0007ga-Q7
-	for grub-devel@gnu.org; Tue, 18 Apr 2006 09:01:29 -0400
+	id 1FVqWv-0005Is-Dc
+	for grub-devel@gnu.org; Tue, 18 Apr 2006 09:46:09 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FVppf-0007gO-4g
-	for grub-devel@gnu.org; Tue, 18 Apr 2006 09:01:27 -0400
-Received: from [194.109.24.32] (helo=smtp-vbr12.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVpqX-0008Px-CB
-	for grub-devel@gnu.org; Tue, 18 Apr 2006 09:02:21 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3ID1Po3045683
-	for <grub-devel@gnu.org>; Tue, 18 Apr 2006 15:01:25 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200604180832.42502.okuji@enbug.org>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Tue, 18 Apr 2006 15:02:32 +0200
-In-Reply-To: <200604180832.42502.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Tue, 18 Apr 2006 08:32:42 +0200")
-Message-ID: <877j5n11g7.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FVqWu-0005Ik-2z
+	for grub-devel@gnu.org; Tue, 18 Apr 2006 09:46:08 -0400
+Received: from [205.188.157.34] (helo=imo-d02.mx.aol.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FVqXm-00049N-NW
+	for grub-devel@gnu.org; Tue, 18 Apr 2006 09:47:02 -0400
+Received: from wbanks79@netscape.net
+	by imo-d02.mx.aol.com (mail_out_v38_r7.5.) id 7.4.1482ebea (22682)
+	for <grub-devel@gnu.org>; Tue, 18 Apr 2006 09:46:02 -0400 (EDT)
+Received: from mblkn-m17 (mblkn-m17.mblk.aol.com [64.12.170.135]) by
+	air-in04.mx.aol.com (vx) with ESMTP id
+	MAILININ43-589a4444ed9932b; Tue, 18 Apr 2006 09:46:01 -0400
+Date: Tue, 18 Apr 2006 09:46:05 -0400
+From: wbanks79@netscape.net
+Message-Id: <8C8310592E4DD3B-2074-90B1@mblkn-m17.sysops.aol.com>
+X-MB-Message-Source: WebUI
+X-MB-Message-Type: User
+Received: from 68.164.24.210 by mblkn-m17.sysops.aol.com (64.12.170.135) with
+	HTTP (WebMailUI); Tue, 18 Apr 2006 09:46:05 -0400
+X-Mailer: Netscape WebMail 15106
+Content-Type: text/plain; charset="us-ascii"; format=flowed
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: initial commit for EFI platforms
+To: grub-devel@gnu.org
+X-AOL-IP: 64.12.170.135
+Subject: GRUB2 fs support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,25 +41,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Apr 2006 13:01:29 -0000
+X-List-Received-Date: Tue, 18 Apr 2006 13:46:10 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+I was wondering if someone is actively working on the reiserfs support 
+for grub2
+and if not that I'd be able to attempt this task.
 
-Hi Okuji,
-
-> As some people know this, I'm working on Intel Mac these days. I have checked 
-> in my initial code to the CVS right now. The current code does nearly 
-> nothing, but simply displays "test!" on the screen. Although this might sound 
-> bogus, this is a big advance, since the test message proves that my ELF to 
-> PE32 converter is working fine.
-
-Have you thought already how to share this support with the IA64,
-which also uses EFI?  It might be very easy to add IA64 later on if
-the code was written carefully.
-
-Thanks,
-Marco
- 
+Thanks
+wbanks
+___________________________________________________
+Try the New Netscape Mail Today!
+Virtually Spam-Free | More Storage | Import Your Contact List
+http://mail.netscape.com
 
 
 
