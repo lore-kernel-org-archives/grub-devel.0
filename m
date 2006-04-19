@@ -1,39 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FWBJk-00038o-VB
-	for mharc-grub-devel@gnu.org; Wed, 19 Apr 2006 07:57:56 -0400
+	id 1FWCNM-0002pc-Vb
+	for mharc-grub-devel@gnu.org; Wed, 19 Apr 2006 09:05:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FWBJj-00038j-8q
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:57:55 -0400
+	id 1FWCNK-0002pO-SN
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 09:05:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FWBJh-000387-OF
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:57:54 -0400
+	id 1FWCNI-0002ow-9j
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 09:05:41 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FWBJh-00037y-J7
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:57:53 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FWBKn-000860-62
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:59:01 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id E38C53C00628E
-	for <grub-devel@gnu.org>; Wed, 19 Apr 2006 15:14:07 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 051623C00628A
-	for <grub-devel@gnu.org>; Wed, 19 Apr 2006 15:14:07 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FWCNI-0002ot-6a
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 09:05:40 -0400
+Received: from [194.109.24.26] (helo=smtp-vbr6.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FWCOO-0005yK-Kx
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 09:06:48 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr6.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3JD5X1I014215
+	for <grub-devel@gnu.org>; Wed, 19 Apr 2006 15:05:36 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 19 Apr 2006 13:58:08 +0200
-User-Agent: KMail/1.8.2
 References: <Pine.LNX.4.64.0604191910210.7064@boston.corp.fedex.com>
-In-Reply-To: <Pine.LNX.4.64.0604191910210.7064@boston.corp.fedex.com>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Wed, 19 Apr 2006 15:06:57 +0200
+In-Reply-To: <Pine.LNX.4.64.0604191910210.7064@boston.corp.fedex.com> (Jeff
+	Chua's message of "Wed, 19 Apr 2006 19:16:37 +0800 (SGT)")
+Message-ID: <8764l5emtq.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200604191358.08272.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.499935, version=0.17.2
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
 Subject: Re: 1) too big kernel on 1.92. 2) unrecognized: %lex-param.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,39 +43,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Apr 2006 11:57:55 -0000
+X-List-Received-Date: Wed, 19 Apr 2006 13:05:43 -0000
 
-On Wednesday 19 April 2006 13:16, Jeff Chua wrote:
-> I got this message trying to boot linux using grub2 on a Dell Optiplex
-> GX620 which has 4GB RAM. The same kernel booted fine on a IBM notebook
-> using the same grub2 with 2GB RAM.
+Jeff Chua <jeff84@silk.corp.fedex.com> writes:
+
+> I tried to use the latest CVS, but got the following errors when
+> compiling ...
 >
-> version is Grub2 1.92.
 >
-> "Too big kernel"
+> include/grub/script.h:27:29: grub_script.tab.h: No such file or directory
 >
-> Why?
+> bison -d -p grub_script_yy -b grub_script ./normal/parser.y
+> ./normal/parser.y:54: unrecognized: %lex-param
+> ./normal/parser.y:54:    Skipping to next %
+> ./normal/parser.y:55: unrecognized: %parse-param
+> ./normal/parser.y:55:    Skipping to next %
 
-Can you debug it yourself a bit? I cannot afford buying so much memory. ;)
+Which bison version do you use?
 
-In loader/i386/pc/linux.c, there is a piece of code like this:
+I have bison version 2.0.
 
-  if (grub_file_size (file) > (grub_ssize_t) grub_os_area_size)
-    {
-      grub_error (GRUB_ERR_OUT_OF_RANGE, "too big kernel");
-      goto fail;
-    }
+--
+Marco
 
-Can you see what is printed when you change this to:
-
-  if (grub_file_size (file) > (grub_ssize_t) grub_os_area_size)
-    {
-      grub_error (GRUB_ERR_OUT_OF_RANGE, "too big kernel (0x%x > 0x%x)",
-                  grub_file_size (file), grub_os_area_size);
-      goto fail;
-    }
-
-Cheers,
-Okuji
 
 
