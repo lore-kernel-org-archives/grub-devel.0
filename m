@@ -1,53 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FWApr-0002tU-8b
-	for mharc-grub-devel@gnu.org; Wed, 19 Apr 2006 07:27:03 -0400
+	id 1FWBJk-00038o-VB
+	for mharc-grub-devel@gnu.org; Wed, 19 Apr 2006 07:57:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FWApo-0002sA-Hi
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:27:00 -0400
+	id 1FWBJj-00038j-8q
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:57:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FWApl-0002qe-Rv
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:26:58 -0400
+	id 1FWBJh-000387-OF
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:57:54 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FWApl-0002qV-Mg
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:26:57 -0400
-Received: from [199.81.195.17] (helo=mx15.sac.fedex.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FWAqr-0005Jn-Bu
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:28:05 -0400
-Received: from inet04.prod.fedex.com (inet04.prod.fedex.com [199.81.10.44])
-	by mx15.sac.fedex.com (8.13.6/8.13.6) with ESMTP id k3JBQu4u050548
-	for <grub-devel@gnu.org>; Wed, 19 Apr 2006 06:26:56 -0500 (CDT)
-	(envelope-from jeff84@silk.corp.fedex.com)
-Received: from entpm11.apac.fedex.com (entpm11.apac.fedex.com [155.161.92.11])
-	by inet04.prod.fedex.com (8.12.11/8.12.11) with ESMTP id
-	k3JBQttY009330
-	for <grub-devel@gnu.org>; Wed, 19 Apr 2006 06:26:55 -0500 (CDT)
-Received: from indiana.corp.fedex.com ([155.161.156.89])
-	by entpm11.apac.fedex.com (Lotus Domino Release 5.0.8)
-	with ESMTP id 2006041919265362:41239 ;
-	Wed, 19 Apr 2006 19:26:53 +0800 
-Received: from boston.corp.fedex.com (boston.corp.fedex.com [155.161.156.88])
-	by indiana.corp.fedex.com (8.13.5/8.13.5) with ESMTP id
-	k3JBSWbL028714
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Wed, 19 Apr 2006 19:28:32 +0800
-Date: Wed, 19 Apr 2006 19:27:01 +0800 (SGT)
-From: Jeff Chua <jeff84@silk.corp.fedex.com>
-X-X-Sender: root@boston.corp.fedex.com
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FWBJh-00037y-J7
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:57:53 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FWBKn-000860-62
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 07:59:01 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id E38C53C00628E
+	for <grub-devel@gnu.org>; Wed, 19 Apr 2006 15:14:07 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 051623C00628A
+	for <grub-devel@gnu.org>; Wed, 19 Apr 2006 15:14:07 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87acaherxl.fsf@xs4all.nl>
-Message-ID: <Pine.LNX.4.64.0604191920190.7064@boston.corp.fedex.com>
-References: <Pine.LNX.4.64.0604021349320.1262@indiana.corp.fedex.com>
-	<87vetsw6yi.fsf@xs4all.nl>
-	<Pine.LNX.4.64.0604191909360.7064@boston.corp.fedex.com>
-	<87acaherxl.fsf@xs4all.nl>
+Date: Wed, 19 Apr 2006 13:58:08 +0200
+User-Agent: KMail/1.8.2
+References: <Pine.LNX.4.64.0604191910210.7064@boston.corp.fedex.com>
+In-Reply-To: <Pine.LNX.4.64.0604191910210.7064@boston.corp.fedex.com>
 MIME-Version: 1.0
-X-MIMETrack: Itemize by SMTP Server on ENTPM11/FEDEX(Release 5.0.8 |June 18,
-	2001) at 04/19/2006 07:26:53 PM,
-	Serialize by Router on ENTPM11/FEDEX(Release 5.0.8 |June 18,
-	2001) at 04/19/2006 07:26:55 PM,
-	Serialize complete at 04/19/2006 07:26:55 PM
-Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
-Subject: Re: grub cvs ... configfile
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200604191358.08272.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.499935, version=0.17.2
+Subject: Re: 1) too big kernel on 1.92. 2) unrecognized: %lex-param.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,78 +47,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Apr 2006 11:27:01 -0000
+X-List-Received-Date: Wed, 19 Apr 2006 11:57:55 -0000
 
-On Wed, 19 Apr 2006, Marco Gerards wrote:
-
-> Oh sorry, I forgot to reply on this one.  It should all be fixed in
-> CVS.  Your menu entries should look like this:
+On Wednesday 19 April 2006 13:16, Jeff Chua wrote:
+> I got this message trying to boot linux using grub2 on a Dell Optiplex
+> GX620 which has 4GB RAM. The same kernel booted fine on a IBM notebook
+> using the same grub2 with 2GB RAM.
 >
-> @ foo {
->  linux ...
->  initrd ...
-> }
+> version is Grub2 1.92.
+>
+> "Too big kernel"
+>
+> Why?
 
+Can you debug it yourself a bit? I cannot afford buying so much memory. ;)
 
-got "parse error" with ...
+In loader/i386/pc/linux.c, there is a piece of code like this:
 
-@ Linux Test {
-         linux /linux/bzc1 root=/dev/ram0 ro \
-         network=fixed \
-         gateway=192.168.243.1 \
-         netaddr=192.168.243.118 \
-         broadcast=192.168.243.255 \
-         netmask=255.255.255.0 \
-         dns=192.168.243.1 \
-         nssdns=1 \
-         hostname=junior.corp.fedex.com master=hda \
-         modules=\"pcnet32\" \
-         testing=very_long_line second_line=maybe
-         initrd /linux/ramc1.gz
-}
+  if (grub_file_size (file) > (grub_ssize_t) grub_os_area_size)
+    {
+      grub_error (GRUB_ERR_OUT_OF_RANGE, "too big kernel");
+      goto fail;
+    }
 
+Can you see what is printed when you change this to:
 
+  if (grub_file_size (file) > (grub_ssize_t) grub_os_area_size)
+    {
+      grub_error (GRUB_ERR_OUT_OF_RANGE, "too big kernel (0x%x > 0x%x)",
+                  grub_file_size (file), grub_os_area_size);
+      goto fail;
+    }
 
-Is this the problem or something else ...
-
-
-Here's my complete grub.cfg ...
-
-
-default 1
-
-timeout 10
-
-@ Linux Test {
- 	linux /linux/bzc1 root=/dev/ram0 ro \
- 	network=fixed \
- 	gateway=192.168.243.1 \
- 	netaddr=192.168.243.118 \
- 	broadcast=192.168.243.255 \
- 	netmask=255.255.255.0 \
- 	dns=192.168.243.1 \
- 	nssdns=1 \
- 	hostname=junior.corp.fedex.com master=hda \
- 	modules=\"pcnet32\" \
- 	testing=very_long_line second_line=maybe
- 	initrd /linux/ramc1.gz
-}
-
-@ Linux Init {
- 	linux /linux/bzc1 root=/dev/hda2 ro \
- 	testing=very_long_line second_line=maybe
-}
-
-#title Xen 3.0 / XenLinux 2.6
-#	multiboot /linux/xen-3.0.gz console=vga
-#	module /linux/vmlinuz-2.6-xen root=/dev/hda2 ro console=tty0
-
-@ Linux Test 2 {
- 	linux /linux/bzc1 root=/dev/ram0 ro \
- 	testing=very_long_line second_line=maybe
- 	initrd /linux/ramc1.gz
-}
-
-
+Cheers,
+Okuji
 
 
