@@ -1,42 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FWPof-0000cN-6g
-	for mharc-grub-devel@gnu.org; Wed, 19 Apr 2006 23:26:49 -0400
+	id 1FWUn1-0000nJ-3d
+	for mharc-grub-devel@gnu.org; Thu, 20 Apr 2006 04:45:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FWPod-0000az-MR
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 23:26:47 -0400
+	id 1FWUmy-0000mk-LN
+	for grub-devel@gnu.org; Thu, 20 Apr 2006 04:45:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FWPoc-0000Z8-7G
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 23:26:47 -0400
+	id 1FWUmw-0000mX-T6
+	for grub-devel@gnu.org; Thu, 20 Apr 2006 04:45:24 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FWPoc-0000Yt-2g
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 23:26:46 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FWPpr-0006sH-1g
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 23:28:03 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 7C4DC3C00628E
-	for <grub-devel@gnu.org>; Thu, 20 Apr 2006 06:43:18 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 112893C00628A
-	for <grub-devel@gnu.org>; Thu, 20 Apr 2006 06:43:18 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 20 Apr 2006 05:26:43 +0200
-User-Agent: KMail/1.8.2
-References: <Pine.LNX.4.64.0604021349320.1262@indiana.corp.fedex.com>
-	<200604200436.04740.okuji@enbug.org>
-	<ecf57e24f2d166b365552ed40a75bdde@penguinppc.org>
-In-Reply-To: <ecf57e24f2d166b365552ed40a75bdde@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FWUmw-0000mU-OH
+	for grub-devel@gnu.org; Thu, 20 Apr 2006 04:45:22 -0400
+Received: from [213.165.64.20] (helo=mail.gmx.net)
+	by monty-python.gnu.org with smtp (Exim 4.52) id 1FWUoE-0004gl-Kf
+	for grub-devel@gnu.org; Thu, 20 Apr 2006 04:46:42 -0400
+Received: (qmail invoked by alias); 20 Apr 2006 08:45:20 -0000
+Received: from dialin-145-254-172-115.pools.arcor-ip.net (EHLO localhost)
+	[145.254.172.115]
+	by mail.gmx.net (mp033) with SMTP; 20 Apr 2006 10:45:20 +0200
+X-Authenticated: #656597
+Date: Thu, 20 Apr 2006 10:45:15 +0200
+From: leslie.polzer@gmx.net
+To: grub-devel@gnu.org
+Message-ID: <20060420084515.GA23010@wintermute>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="ikeVEW9yuYc//A+q"
 Content-Disposition: inline
-Message-Id: <200604200526.43870.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.491261, version=0.17.2
-Subject: Re: grub cvs ... configfile
+User-Agent: mutt-ng/devel-r578 (Linux)
+X-Y-GMX-Trusted: 0
+Subject: Parted/GRUB joint-venture
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,26 +41,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Apr 2006 03:26:47 -0000
+X-List-Received-Date: Thu, 20 Apr 2006 08:45:24 -0000
 
-On Thursday 20 April 2006 04:53, Hollis Blanchard wrote:
-> Offering multiple commands that do the same thing is not a good design
-> philosphy, and from the other comments on this subject I know I'm not
-> alone in that belief. No offense, but I don't think one developer
-> liking it is a good enough reason.
 
-I'm not alone, either. I have talked about this with my collegue in PUPA, and 
-he agreed with me.
+--ikeVEW9yuYc//A+q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I'd like to know why it is a bad phylosophy. In many systems, aliases are 
-often provided for convenience. Look at test and [. Look at true and :. Short 
-cuts are also a kind of aliases. I don't see anything wrong with this. "There 
-should be only one way to do a thing" is Python's phylosophy, but Perl 
-developers wouldn't agree with you.
 
-Of course, "I like it" is not a good reason. But menuentry is too long to 
-type. This is good enough for me.
+Hello,
 
-Okuji
+  I am the representative of GNU Parted and am also interested in the
+development of GRUB2 (I've been lurking on this list for some months).
+
+  James from the GNU SoC team wrote me:
+
+<<EOQ
+There is a project suggestion relating to GRUB which relates to
+libparted.  Please get in touch with the maintainers of GRUB (e.g.
+Yoshinori K. Okuji) to discuss that project and ensure it has the best
+chance of getting good guidance and is successful.   The project
+doesn't have to end up in just GRUB or just Parted, it's just that I'm
+looking to make sure that the idea works well and flourishes.
+EOQ
+
+
+  I remember something WRT to GRUB2 and libparted but I don't know what
+it was.  Maybe the creation of file systems, esp. swap?
+
+  Kind regards,
+
+    Leslie
+
+--=20
+gpg --keyserver pgp.mit.edu --recv-keys 0x52D70289
+http://nic-nac-project.de/~skypher/
+
+--ikeVEW9yuYc//A+q
+Content-Type: application/pgp-signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQFER0obn/ep3VLXAokRAhKeAKCqYJFRtOQ8aLmS+PKNZjrZd9z/VACfaMgE
+mBv0V2EQx/gTLxAnT+F8sGc=
+=MU8f
+-----END PGP SIGNATURE-----
+
+--ikeVEW9yuYc//A+q--
 
 
