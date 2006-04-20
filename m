@@ -1,38 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FWPJz-0007NT-Ik
-	for mharc-grub-devel@gnu.org; Wed, 19 Apr 2006 22:55:07 -0400
+	id 1FWPof-0000cN-6g
+	for mharc-grub-devel@gnu.org; Wed, 19 Apr 2006 23:26:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FWPJx-0007N6-6Z
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 22:55:05 -0400
+	id 1FWPod-0000az-MR
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 23:26:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FWPJw-0007Mu-NF
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 22:55:04 -0400
+	id 1FWPoc-0000Z8-7G
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 23:26:47 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FWPJw-0007Mr-Gr
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 22:55:04 -0400
-Received: from [209.86.89.63] (helo=elasmtp-junco.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FWPLB-00051v-2f
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 22:56:21 -0400
-Received: from [63.246.184.80] (helo=[192.168.0.101])
-	by elasmtp-junco.atl.sa.earthlink.net with asmtp (Exim 4.34)
-	id 1FWPJv-0007L5-RT
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 22:55:03 -0400
-Mime-Version: 1.0 (Apple Message framework v623)
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Resent-Date: Wed, 19 Apr 2006 21:55:22 -0500
-Message-Id: <a29ee06f793f60726037000c48b29f3f@gnu.org>
-Content-Transfer-Encoding: quoted-printable
-Resent-To: The development of GRUB 2 <grub-devel@gnu.org>
-Resent-Message-Id: <20060419175310.GA19052@nubol.oskuro.net>
-From: Jordi Mallach <jordi@gnu.org>
-Resent-From: Hollis Blanchard <hollis@penguinppc.org>
-Date: Wed, 19 Apr 2006 19:53:10 +0200
-To: grub-devel@gnu.org
-X-Mailer: Apple Mail (2.623)
-X-ELNK-Trace: 77a46389d001b1f223bcf3e39c2f8b5f1aa676d7e74259b7b3291a7d08dfec7902f3e898a53a76ec736b61eac1fb0b4a350badd9bab72f9c350badd9bab72f9c
-X-Originating-IP: 63.246.184.80
-Resent-Date: Wed, 19 Apr 2006 22:55:04 -0400
-Subject: Problems with GRUB2 on PPC (Modified by Hollis Blanchard)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FWPoc-0000Yt-2g
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 23:26:46 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FWPpr-0006sH-1g
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 23:28:03 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 7C4DC3C00628E
+	for <grub-devel@gnu.org>; Thu, 20 Apr 2006 06:43:18 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 112893C00628A
+	for <grub-devel@gnu.org>; Thu, 20 Apr 2006 06:43:18 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Thu, 20 Apr 2006 05:26:43 +0200
+User-Agent: KMail/1.8.2
+References: <Pine.LNX.4.64.0604021349320.1262@indiana.corp.fedex.com>
+	<200604200436.04740.okuji@enbug.org>
+	<ecf57e24f2d166b365552ed40a75bdde@penguinppc.org>
+In-Reply-To: <ecf57e24f2d166b365552ed40a75bdde@penguinppc.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200604200526.43870.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.491261, version=0.17.2
+Subject: Re: grub cvs ... configfile
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,39 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Apr 2006 02:55:05 -0000
+X-List-Received-Date: Thu, 20 Apr 2006 03:26:47 -0000
 
-[Forwarded from a non-subscriber...]
+On Thursday 20 April 2006 04:53, Hollis Blanchard wrote:
+> Offering multiple commands that do the same thing is not a good design
+> philosphy, and from the other comments on this subject I know I'm not
+> alone in that belief. No offense, but I don't think one developer
+> liking it is a good enough reason.
 
-Hey!
+I'm not alone, either. I have talked about this with my collegue in PUPA, and 
+he agreed with me.
 
-So by request of Hollis and Marco I'm writing this report.
+I'd like to know why it is a bad phylosophy. In many systems, aliases are 
+often provided for convenience. Look at test and [. Look at true and :. Short 
+cuts are also a kind of aliases. I don't see anything wrong with this. "There 
+should be only one way to do a thing" is Python's phylosophy, but Perl 
+developers wouldn't agree with you.
 
-I just switched to GRUB 2 on my PowerPC, and encountered two problems.
+Of course, "I like it" is not a good reason. But menuentry is too long to 
+type. This is good enough for me.
 
-Hardware:
-Apple PowerBook G4 15" 750Mhz, purchased on January 2005.
-
-OS: Debian unstable and Ubuntu dapper installed.
-
-1st problem: when creating grub.cfg, I accidentally leftout the ".img"
-suffix from the initrd line. When grub whined about a file not found, I
-tab-completed it, but the changes wouldn't take effect until I manually
-corrected it in grub.cfg after booting with yaboot.
-
-2nd: after the tests were successful, I changed my OpenFirmware
-configuration and switched to grubof.modules. After reboot, I got a
-black screen. What happens is that grub does boot, but it shows black on
-black text, so you can't see anything. Pressing enter to boot your
-default entry works as expected, and Linux boots.
-
-Thanks for this great loader. It's fun to see GRUB on my laptop. :)
-
-Jordi
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
-
+Okuji
 
 
