@@ -1,39 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FWIrT-0006tm-C9
-	for mharc-grub-devel@gnu.org; Wed, 19 Apr 2006 16:01:15 -0400
+	id 1FWMpW-000827-RC
+	for mharc-grub-devel@gnu.org; Wed, 19 Apr 2006 20:15:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FWIrS-0006tA-47
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 16:01:14 -0400
+	id 1FWMpV-00081u-OW
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 20:15:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FWIrQ-0006sQ-FF
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 16:01:13 -0400
+	id 1FWMpU-00081f-5A
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 20:15:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FWIrQ-0006sN-8w
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 16:01:12 -0400
-Received: from [212.55.154.22] (helo=sapo.pt)
-	by monty-python.gnu.org with smtp (Exim 4.52) id 1FWIsa-0001zk-GH
-	for grub-devel@gnu.org; Wed, 19 Apr 2006 16:02:24 -0400
-Received: (qmail 22263 invoked by uid 0); 19 Apr 2006 20:01:06 -0000
-Received: from unknown (HELO sapo.pt) (10.134.35.158)
-	by relay2 with SMTP; 19 Apr 2006 20:01:06 -0000
-Received: (qmail 14653 invoked from network); 19 Apr 2006 20:01:06 -0000
-X-AntiVirus: PTMail-AV 0.3.88
-X-Virus-Status: Clean (0.00482 seconds)
-Received: from unknown (HELO [10.0.0.8]) (carvalholatas@sapo.pt@[85.241.3.74])
-	(envelope-sender <carvalholatas@sapo.pt>)
-	by mta8 (qmail-ldap-1.03) with SMTP
-	for <grub-devel@gnu.org>; 19 Apr 2006 20:01:06 -0000
-Message-ID: <444696F6.3080300@sapo.pt>
-Date: Wed, 19 Apr 2006 21:00:54 +0100
-From: Marcos Latas <carvalholatas@sapo.pt>
-User-Agent: Mail/News  (X11/20060316)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FWMpU-00081c-3U
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 20:15:28 -0400
+Received: from [199.81.217.126] (helo=mx19.sac.fedex.com)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FWMqh-0000fZ-BC
+	for grub-devel@gnu.org; Wed, 19 Apr 2006 20:16:43 -0400
+Received: from inet04.prod.fedex.com (inet04.prod.fedex.com [199.81.10.44])
+	by mx19.sac.fedex.com (8.13.6/8.13.6) with ESMTP id k3K0FMfY043738
+	for <grub-devel@gnu.org>; Wed, 19 Apr 2006 19:15:22 -0500 (CDT)
+	(envelope-from jeff84@silk.corp.fedex.com)
+Received: from entpm11.apac.fedex.com (entpm11.apac.fedex.com [155.161.92.11])
+	by inet04.prod.fedex.com (8.12.11/8.12.11) with ESMTP id
+	k3K0FLWL017398
+	for <grub-devel@gnu.org>; Wed, 19 Apr 2006 19:15:22 -0500 (CDT)
+Received: from indiana.corp.fedex.com ([155.161.156.89])
+	by entpm11.apac.fedex.com (Lotus Domino Release 5.0.8)
+	with ESMTP id 2006042008151964:42802 ;
+	Thu, 20 Apr 2006 08:15:19 +0800 
+Received: from boston.corp.fedex.com (boston.corp.fedex.com [155.161.156.88])
+	by indiana.corp.fedex.com (8.13.5/8.13.5) with ESMTP id
+	k3K0GxAe002614
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Thu, 20 Apr 2006 08:17:00 +0800
+Date: Thu, 20 Apr 2006 08:15:27 +0800 (SGT)
+From: Jeff Chua <jeff84@silk.corp.fedex.com>
+X-X-Sender: root@boston.corp.fedex.com
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <444676F3.9000908@sapo.pt> <86wtdl2xjx.fsf@borg.borderworlds.dk>
-In-Reply-To: <86wtdl2xjx.fsf@borg.borderworlds.dk>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Subject: Re: compiling GRUB 1.93 on OpenBSD
+In-Reply-To: <200604191358.08272.okuji@enbug.org>
+Message-ID: <Pine.LNX.4.64.0604200812110.7624@boston.corp.fedex.com>
+References: <Pine.LNX.4.64.0604191910210.7064@boston.corp.fedex.com>
+	<200604191358.08272.okuji@enbug.org>
+MIME-Version: 1.0
+X-MIMETrack: Itemize by SMTP Server on ENTPM11/FEDEX(Release 5.0.8 |June 18,
+	2001) at 04/20/2006 08:15:19 AM,
+	Serialize by Router on ENTPM11/FEDEX(Release 5.0.8 |June 18,
+	2001) at 04/20/2006 08:15:21 AM,
+	Serialize complete at 04/20/2006 08:15:21 AM
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+Subject: Re: 1) too big kernel on 1.92. 2) unrecognized: %lex-param.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,49 +59,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Apr 2006 20:01:14 -0000
-
-Christian Laursen wrote:
-> Marcos Latas <carvalholatas@sapo.pt> writes:
-> 
->> I have been trying to compile GRUB 1.93 on an OpenBSD machine to
->> create a port for it.
->>
->> When I run ./configure the following message appears:
->>
->> ...
->> checking for __lzo_init_v2 in -llzo2... no
->> checking for __lzo_init_v2 in -llzo... no
->> checking for __lzo_init2 in -llzo... no
->> configure: error: LZO library version 1.02 or later is required
-> 
-> Try the following command which works for me on FreeBSD:
-> 
-> BUILD_LDFLAGS=-L/usr/local/lib BUILD_CFLAGS=-I/usr/local/include ./configure
-> 
-> Remember to use gmake to build afterwards.
-> 
-
-Thank you very much for the tip. I tried the following:
-
-./configure CFLAGS=-I/usr/local/include
-
-(I omited the LDFLAGS path because it seems to be correct)
-
-It now stops here:
-
-...
-checking for objcopy... objcopy
-checking whether objcopy works for absolute addresses... no
-configure: error: GRUB requires a working absolute objcopy; upgrade your 
-binutils
+X-List-Received-Date: Thu, 20 Apr 2006 00:15:30 -0000
 
 
-The file INSTALL mentions that GRUB requires GNU binutils 2.9.1.0.23 or
-later. I have binutils 2.15!
+On Wed, 19 Apr 2006, Yoshinori K. Okuji wrote:
+> Can you debug it yourself a bit? I cannot afford buying so much memory. ;)
 
-Any thoughts?
+It says ...
 
-Thank you.
+error: tog big kernel (0x187a58 > 0xa7825100)
+
+I would like to help debug further, but don't really know how or where to 
+start ...
+
+Again, the same kernel works on system with less memory. Also, the same 
+4GB machine can still boot up with "loadlin".
+
+Thanks,
+Jeff.
+
 
 
