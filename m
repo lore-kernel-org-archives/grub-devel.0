@@ -1,36 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FY4EY-0005Ra-5p
-	for mharc-grub-devel@gnu.org; Mon, 24 Apr 2006 12:48:22 -0400
+	id 1FY5Op-0002Sj-GJ
+	for mharc-grub-devel@gnu.org; Mon, 24 Apr 2006 14:03:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FY4EX-0005RP-GO
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 12:48:21 -0400
+	id 1FY5On-0002SS-R4
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:03:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FY4EV-0005Qo-RF
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 12:48:21 -0400
+	id 1FY5Om-0002QB-3W
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:03:01 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FY4EV-0005QZ-LQ
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 12:48:19 -0400
-Received: from [194.109.24.36] (helo=smtp-vbr16.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FY4Gm-0008CV-9E
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 12:50:40 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr16.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3OGmHFk044390
-	for <grub-devel@gnu.org>; Mon, 24 Apr 2006 18:48:18 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FY5Ol-0002Q8-Uv
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:02:59 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FY5R3-00071U-Bt
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:05:21 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 955043C78099B
+	for <grub-devel@gnu.org>; Mon, 24 Apr 2006 21:21:30 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 2F98B3C780997
+	for <grub-devel@gnu.org>; Mon, 24 Apr 2006 21:21:29 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <444CACFA.5020901@raulete.net>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Mon, 24 Apr 2006 18:49:55 +0200
-In-Reply-To: <444CACFA.5020901@raulete.net> (adrian15@raulete.net's message of
-	"Mon, 24 Apr 2006 12:48:26 +0200")
-Message-ID: <87mzeac40c.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+Date: Mon, 24 Apr 2006 20:02:52 +0200
+User-Agent: KMail/1.8.2
+References: <200604201254.k3KCslFP009167@dell01.dinaserver.com>
+	<444C8662.1080908@raulete.net>
+In-Reply-To: <444C8662.1080908@raulete.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: SOC - SGD based on grub2 - Menu and scripting status
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200604242002.53036.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.471546, version=0.17.2
+Subject: Re: Parted/GRUB joint-venture
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,65 +48,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Apr 2006 16:48:21 -0000
+X-List-Received-Date: Mon, 24 Apr 2006 18:03:02 -0000
 
-adrian15 <adrian15@raulete.net> writes:
+On Monday 24 April 2006 10:03, adrian15 wrote:
+> I do not know if okuji has talked to you directly.
 
-Hi,
+Sorry. I talked with him privately, because I was not sure if it would be good 
+to discuss it in public.
 
-> As you all should have guessed it would a Super Grub Disk (
-> http://adrian15.raulete.net/grub/ ) but not based on grub legacy but
-> grub2.
-
-Oh, nice/
-
-> 	If I want the project to be feasible I need that the grub2 api
-> relative to menues and scriptings is fixed. That means that the name
-> of the commands and its behavior don't change since I begin the
-> project to the end of it.
-
-I can not make such promise.  But I am open to feature suggestions as
-far as I did not make any promises or so yet.
-
-> 	So here are some questions that have arised...
->
-> 1) Marco Gerards: Do you think that commands/functions/variables
-> related to menues files are going to change a lot?
-> But I don't mean RIGHT NOW. I mean in the beginnings of SOC... which I
-> don't know... let's see... 23th May. (in one month time).
-
-The will keep changing, I think.
-
-> 	If these commands are available where should I get a list of
-> them and their behaviour?
-
-Not yet.  We still hope someone will write good user documentation.
-
-> 2) Do you like the Super Grub2 CD name... or should it be Grub2 CD or
-> Grub CD and that's all? Grub Rescue CD perhaps?
-
-I personally do not have a strong opinion about this. :-)
-
-> 4) What is the best way for dealing with languages and translations
-> when developing?
-
-We are thinking about i18n support.  This is something about this on
-the wiki, I think.
-
-> 5) I need to define "something" (In my grub legacy fork is a menu.lst)
-> that lets me choose the harddisk-partition which I want to work
-> on. Can I make it easily?
-
-You mean as a variable?  That's possible.
-
-> Can Grub2 api write me in an array or a similar the partitions that
-> can read in a given hard disk? So that if there are 3 partitions they
-> are saved into an array of size 3?
-
-No, at least not yet.  Scripting is in continuous development ATM.
-
---
-Marco
-
+Okuji
 
 
