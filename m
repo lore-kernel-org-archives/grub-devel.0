@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FXynP-0004VU-Q1
-	for mharc-grub-devel@gnu.org; Mon, 24 Apr 2006 06:59:59 -0400
+	id 1FY4EY-0005Ra-5p
+	for mharc-grub-devel@gnu.org; Mon, 24 Apr 2006 12:48:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FXynN-0004Ti-K4
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 06:59:57 -0400
+	id 1FY4EX-0005RP-GO
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 12:48:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FXynK-0004S4-Pj
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 06:59:56 -0400
+	id 1FY4EV-0005Qo-RF
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 12:48:21 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FXynK-0004Rv-HT
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 06:59:54 -0400
-Received: from [193.144.10.29] (helo=relay2.udl.es)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FXypX-0006mS-Ky
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 07:02:12 -0400
-Received: from jupiter.udl.net (jupiter.udl.net [172.16.2.2])
-	by relay2.udl.es (8.13.6/8.13.4) with ESMTP id k3OAxX4a020072
-	for <grub-devel@gnu.org>; Mon, 24 Apr 2006 12:59:43 +0200
-Received: from [172.16.2.188] (eup35_08 [172.16.2.188])
-	by jupiter.udl.net (8.11.7p1+Sun/8.11.6) with ESMTP id k3OAmOf11185
-	for <grub-devel@gnu.org>; Mon, 24 Apr 2006 12:48:28 +0200 (MET DST)
-Message-ID: <444CACFA.5020901@raulete.net>
-Date: Mon, 24 Apr 2006 12:48:26 +0200
-From: adrian15 <adrian15@raulete.net>
-User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FY4EV-0005QZ-LQ
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 12:48:19 -0400
+Received: from [194.109.24.36] (helo=smtp-vbr16.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FY4Gm-0008CV-9E
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 12:50:40 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr16.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3OGmHFk044390
+	for <grub-devel@gnu.org>; Mon, 24 Apr 2006 18:48:18 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <444CACFA.5020901@raulete.net>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Mon, 24 Apr 2006 18:49:55 +0200
+In-Reply-To: <444CACFA.5020901@raulete.net> (adrian15@raulete.net's message of
+	"Mon, 24 Apr 2006 12:48:26 +0200")
+Message-ID: <87mzeac40c.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: ClamAV 0.88/1423/Mon Apr 24 10:24:11 2006 on relay2.udl.es
-X-Virus-Status: Clean
-Subject: SOC - SGD based on grub2 - Menu and scripting status
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: SOC - SGD based on grub2 - Menu and scripting status
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,50 +43,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Apr 2006 10:59:57 -0000
+X-List-Received-Date: Mon, 24 Apr 2006 16:48:21 -0000
 
-I've reading the G'SOC document:
+adrian15 <adrian15@raulete.net> writes:
 
-http://www.gnu.org/software/grub/grub-soc.html
+Hi,
 
-and I've been tented to add a new proposal for grub2.
+> As you all should have guessed it would a Super Grub Disk (
+> http://adrian15.raulete.net/grub/ ) but not based on grub legacy but
+> grub2.
 
-As you all should have guessed it would a Super Grub Disk ( 
-http://adrian15.raulete.net/grub/ ) but not based on grub legacy but grub2.
+Oh, nice/
 
-	If I want the project to be feasible I need that the grub2 api relative 
-to menues and scriptings is fixed. That means that the name of the 
-commands and its behavior don't change since I begin the project to the 
-end of it.
+> 	If I want the project to be feasible I need that the grub2 api
+> relative to menues and scriptings is fixed. That means that the name
+> of the commands and its behavior don't change since I begin the
+> project to the end of it.
 
-	So here are some questions that have arised...
+I can not make such promise.  But I am open to feature suggestions as
+far as I did not make any promises or so yet.
 
-1) Marco Gerards: Do you think that commands/functions/variables related 
-to menues files are going to change a lot?
-But I don't mean RIGHT NOW. I mean in the beginnings of SOC... which I 
-don't know... let's see... 23th May. (in one month time).
+> 	So here are some questions that have arised...
+>
+> 1) Marco Gerards: Do you think that commands/functions/variables
+> related to menues files are going to change a lot?
+> But I don't mean RIGHT NOW. I mean in the beginnings of SOC... which I
+> don't know... let's see... 23th May. (in one month time).
 
-	If these commands are available where should I get a list of them and 
-their behaviour?
+The will keep changing, I think.
 
-2) Do you like the Super Grub2 CD name... or should it be Grub2 CD or 
-Grub CD and that's all? Grub Rescue CD perhaps?
+> 	If these commands are available where should I get a list of
+> them and their behaviour?
 
-3) What features would you like to see apart from the ones that are 
-already implemented in Super Grub Disk ( 
-http://adrian15.raulete.net/grub/tiki-index.php?page=En )?
+Not yet.  We still hope someone will write good user documentation.
 
-4) What is the best way for dealing with languages and translations when 
-developing?
+> 2) Do you like the Super Grub2 CD name... or should it be Grub2 CD or
+> Grub CD and that's all? Grub Rescue CD perhaps?
 
-5) I need to define "something" (In my grub legacy fork is a menu.lst) 
-that lets me choose the harddisk-partition which I want to work on. Can 
-I make it easily?
+I personally do not have a strong opinion about this. :-)
 
-Can Grub2 api write me in an array or a similar the partitions that can 
-read in a given hard disk? So that if there are 3 partitions they are 
-saved into an array of size 3?
+> 4) What is the best way for dealing with languages and translations
+> when developing?
 
-adrian15
+We are thinking about i18n support.  This is something about this on
+the wiki, I think.
+
+> 5) I need to define "something" (In my grub legacy fork is a menu.lst)
+> that lets me choose the harddisk-partition which I want to work
+> on. Can I make it easily?
+
+You mean as a variable?  That's possible.
+
+> Can Grub2 api write me in an array or a similar the partitions that
+> can read in a given hard disk? So that if there are 3 partitions they
+> are saved into an array of size 3?
+
+No, at least not yet.  Scripting is in continuous development ATM.
+
+--
+Marco
+
 
 
