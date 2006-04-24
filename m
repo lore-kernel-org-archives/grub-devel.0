@@ -1,36 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FY5tR-0005KI-9v
-	for mharc-grub-devel@gnu.org; Mon, 24 Apr 2006 14:34:41 -0400
+	id 1FY62h-0000GS-No
+	for mharc-grub-devel@gnu.org; Mon, 24 Apr 2006 14:44:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FY5tQ-0005Ip-Dj
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:34:40 -0400
+	id 1FY62g-0000Fy-33
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:44:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FY5tN-0005EJ-3S
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:34:39 -0400
+	id 1FY62f-0000Fl-BQ
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:44:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FY5tM-0005E7-UH
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:34:36 -0400
-Received: from [194.109.24.33] (helo=smtp-vbr13.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FY5ve-0001Mf-Nb
-	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:36:58 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr13.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3OIYZ5o002995
-	for <grub-devel@gnu.org>; Mon, 24 Apr 2006 20:34:35 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FY62f-0000Fi-4g
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:44:13 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FY64x-00023P-11
+	for grub-devel@gnu.org; Mon, 24 Apr 2006 14:46:35 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 8B84B3C7809A8
+	for <grub-devel@gnu.org>; Mon, 24 Apr 2006 22:02:46 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 6C3FC3C7809A7
+	for <grub-devel@gnu.org>; Mon, 24 Apr 2006 22:02:46 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <444CACFA.5020901@raulete.net> <87mzeac40c.fsf@xs4all.nl>
-	<200604242010.29290.okuji@enbug.org>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Mon, 24 Apr 2006 20:36:13 +0200
-In-Reply-To: <200604242010.29290.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Mon, 24 Apr 2006 20:10:29 +0200")
-Message-ID: <878xpubz36.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+Date: Mon, 24 Apr 2006 20:44:09 +0200
+User-Agent: KMail/1.8.2
+References: <444CACFA.5020901@raulete.net>
+	<200604242010.29290.okuji@enbug.org> <878xpubz36.fsf@xs4all.nl>
+In-Reply-To: <878xpubz36.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200604242044.09905.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.163604, version=0.17.2
 Subject: Re: SOC - SGD based on grub2 - Menu and scripting status
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -44,31 +48,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Apr 2006 18:34:40 -0000
+X-List-Received-Date: Mon, 24 Apr 2006 18:44:14 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Monday 24 April 2006 20:36, Marco Gerards wrote:
+> Will this mean Adrian can use it for menu entries as well?  I think
+> that is what he wants to do.
 
-> On Monday 24 April 2006 18:49, Marco Gerards wrote:
->> > 4) What is the best way for dealing with languages and translations
->> > when developing?
->>
->> We are thinking about i18n support.  This is something about this on
->> the wiki, I think.
->
-> I don't think this part is described well in the wiki. So I describe my idea 
-> here:
->
-> - GRUB needs to have a locale variable to determine a language.
->
-> - GRUB needs to have gettext or something similar to translate messages.
->
-> - GRUB needs to be able to generate .po files compatible with gettext.
+In my idea, yes. I can say anything before implementing. ;)
 
-Will this mean Adrian can use it for menu entries as well?  I think
-that is what he wants to do.
-
---
-Marco
-
+Okuji
 
 
