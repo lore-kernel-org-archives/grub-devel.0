@@ -1,37 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FYU7J-0006EY-Mo
-	for mharc-grub-devel@gnu.org; Tue, 25 Apr 2006 16:26:37 -0400
+	id 1FYUBm-00022u-Ea
+	for mharc-grub-devel@gnu.org; Tue, 25 Apr 2006 16:31:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FYU7I-0006Cl-66
-	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:26:36 -0400
+	id 1FYUBk-00022N-QQ
+	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:31:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FYU7G-0006Am-Ct
-	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:26:35 -0400
+	id 1FYUBi-00021J-D6
+	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:31:12 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FYU7G-0006AV-5K
-	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:26:34 -0400
-Received: from [66.111.4.25] (helo=out1.smtp.messagingengine.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FYU9m-0000EA-Tu
-	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:29:11 -0400
-Received: from frontend2.internal (frontend2.internal [10.202.2.151])
-	by frontend1.messagingengine.com (Postfix) with ESMTP id 0A7B1D4CCCA
-	for <grub-devel@gnu.org>; Tue, 25 Apr 2006 16:26:31 -0400 (EDT)
-Received: from frontend3.messagingengine.com ([10.202.2.152])
-	by frontend2.internal (MEProxy); Tue, 25 Apr 2006 16:25:47 -0400
-X-Sasl-enc: aDgFvumRmZEQaWXni7hl3s7cFUUN7tPnUlRITHM+N1Hr 1145996747
-Received: from basalt.austin.ibm.com (pixpat.austin.ibm.com [192.35.232.241])
-	by frontend3.messagingengine.com (Postfix) with ESMTP id 821803B7C
-	for <grub-devel@gnu.org>; Tue, 25 Apr 2006 16:25:47 -0400 (EDT)
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FYUBi-000217-5f
+	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:31:10 -0400
+Received: from [194.109.24.32] (helo=smtp-vbr12.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FYUEE-0000lt-K4
+	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:33:46 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr12.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3PKV57q069649
+	for <grub-devel@gnu.org>; Tue, 25 Apr 2006 22:31:06 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200604252144.25598.okuji@enbug.org>
 References: <200604252144.25598.okuji@enbug.org>
-Content-Type: text/plain
-Date: Tue, 25 Apr 2006 15:27:33 -0500
-Message-Id: <1145996853.3609.23.camel@basalt.austin.ibm.com>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.1 (2.6.1-1.fc5.2) 
-Content-Transfer-Encoding: 7bit
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Tue, 25 Apr 2006 22:32:46 +0200
+In-Reply-To: <200604252144.25598.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Tue, 25 Apr 2006 21:44:25 +0200")
+Message-ID: <87hd4hjt01.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
 Subject: Re: counting partitions in gpt partition map
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,18 +43,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Apr 2006 20:26:36 -0000
+X-List-Received-Date: Tue, 25 Apr 2006 20:31:13 -0000
 
-On Tue, 2006-04-25 at 21:44 +0200, Yoshinori K. Okuji wrote:
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+
 > Why does the gpt partition map count partitions from one instead of zero, 
 > unlike other partition maps in GRUB? I don't object to changing the base 
 > number to one in GRUB 2, but they should be at least consistent.
 
-I would *love* to have the numbering start at one. This would be
-consistent with Open Firmware, Linux, and probably every other OSs'
-numbering, which will reduce user confusion.
+This most likely would be a bug, if this is the case.  I haven't
+really tested things on a partition map that is actually in use.
+Perhaps it's that or clumsiness that introduced this.
 
--Hollis
+IIRC the first partition is one with a special meaning, perhaps it is
+that?
+
+--
+Marco
+
 
 
 
