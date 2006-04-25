@@ -1,36 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FYUBm-00022u-Ea
-	for mharc-grub-devel@gnu.org; Tue, 25 Apr 2006 16:31:14 -0400
+	id 1FYUKz-0007PT-FC
+	for mharc-grub-devel@gnu.org; Tue, 25 Apr 2006 16:40:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FYUBk-00022N-QQ
-	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:31:12 -0400
+	id 1FYUKx-0007Ny-5m
+	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:40:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FYUBi-00021J-D6
-	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:31:12 -0400
+	id 1FYUKv-0007NO-LE
+	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:40:42 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FYUBi-000217-5f
-	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:31:10 -0400
-Received: from [194.109.24.32] (helo=smtp-vbr12.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FYUEE-0000lt-K4
-	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:33:46 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3PKV57q069649
-	for <grub-devel@gnu.org>; Tue, 25 Apr 2006 22:31:06 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200604252144.25598.okuji@enbug.org>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Tue, 25 Apr 2006 22:32:46 +0200
-In-Reply-To: <200604252144.25598.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Tue, 25 Apr 2006 21:44:25 +0200")
-Message-ID: <87hd4hjt01.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FYUKv-0007NL-Ef
+	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:40:41 -0400
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FYUNS-0001wJ-5K
+	for grub-devel@gnu.org; Tue, 25 Apr 2006 16:43:18 -0400
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 8A09570467
+	for <grub-devel@gnu.org>; Tue, 25 Apr 2006 23:40:37 +0300 (EEST)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 09213-04 for <grub-devel@gnu.org>;
+	Tue, 25 Apr 2006 23:40:37 +0300 (EEST)
+Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 402D270182
+	for <grub-devel@gnu.org>; Tue, 25 Apr 2006 23:40:36 +0300 (EEST)
+Message-ID: <444E8946.9000206@nic.fi>
+Date: Tue, 25 Apr 2006 23:40:38 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.5.0.2 (Windows/20060308)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: counting partitions in gpt partition map
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <444CACFA.5020901@raulete.net>
+	<87mzeac40c.fsf@xs4all.nl>	<200604242010.29290.okuji@enbug.org>
+	<878xpubz36.fsf@xs4all.nl>
+In-Reply-To: <878xpubz36.fsf@xs4all.nl>
+X-Enigmail-Version: 0.94.0.0
+Content-Type: text/plain; charset=ISO-8859-1
+X-Virus-Scanned: by lut.fi
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: SOC - SGD based on grub2 - Menu and scripting status
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,24 +50,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Apr 2006 20:31:13 -0000
+X-List-Received-Date: Tue, 25 Apr 2006 20:40:43 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+Marco Gerards wrote:
+> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
+>=20
+>> On Monday 24 April 2006 18:49, Marco Gerards wrote:
+>>>> 4) What is the best way for dealing with languages and translations
+>>>> when developing?
+>>> We are thinking about i18n support.  This is something about this on
+>>> the wiki, I think.
+>> I don't think this part is described well in the wiki. So I describe m=
+y idea=20
+>> here:
+>>
+>> - GRUB needs to have a locale variable to determine a language.
+>>
+>> - GRUB needs to have gettext or something similar to translate message=
+s.
+>>
+>> - GRUB needs to be able to generate .po files compatible with gettext.
+>=20
+> Will this mean Adrian can use it for menu entries as well?  I think
+> that is what he wants to do.
 
-> Why does the gpt partition map count partitions from one instead of zero, 
-> unlike other partition maps in GRUB? I don't object to changing the base 
-> number to one in GRUB 2, but they should be at least consistent.
+I think this is one of the possibilities. Giving support to script in
+form like this:
 
-This most likely would be a bug, if this is the case.  I haven't
-really tested things on a partition map that is actually in use.
-Perhaps it's that or clumsiness that introduced this.
+menuentry $gettext("My menu entry text") {
 
-IIRC the first partition is one with a special meaning, perhaps it is
-that?
+}
 
---
-Marco
+Though gettext is not perfect in all places, but could be enough for us.
 
+I am still wondering what are the features of the scripting language.
+Marco could you write some summary of your ideas somewhere and some
+syntaxical examples?
 
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
