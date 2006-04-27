@@ -1,40 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FZ3fn-0002Tj-13
-	for mharc-grub-devel@gnu.org; Thu, 27 Apr 2006 06:24:35 -0400
+	id 1FZC08-0002kN-7D
+	for mharc-grub-devel@gnu.org; Thu, 27 Apr 2006 15:18:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FZ3fl-0002TX-Gv
-	for grub-devel@gnu.org; Thu, 27 Apr 2006 06:24:33 -0400
+	id 1FZC06-0002kD-Vj
+	for grub-devel@gnu.org; Thu, 27 Apr 2006 15:18:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FZ3fj-0002TD-T4
-	for grub-devel@gnu.org; Thu, 27 Apr 2006 06:24:33 -0400
+	id 1FZC05-0002jp-2A
+	for grub-devel@gnu.org; Thu, 27 Apr 2006 15:18:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FZ3fj-0002T5-Of
-	for grub-devel@gnu.org; Thu, 27 Apr 2006 06:24:31 -0400
-Received: from [194.109.24.26] (helo=smtp-vbr6.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FZ3ic-00040M-NT
-	for grub-devel@gnu.org; Thu, 27 Apr 2006 06:27:31 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr6.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3RAOR8b055792
-	for <grub-devel@gnu.org>; Thu, 27 Apr 2006 12:24:28 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <d13b9409752ff8d1ad72db53f77d1266@penguinppc.org>
-	<87bquvmgrm.fsf@xs4all.nl>
-	<e72d2ce1aa9d2226f12fa6cd98b49711@penguinppc.org>
-	<87slnzpfmo.fsf@hardknott.home.whinlatter.ukfsn.org>
-	<20060427091620.GE22299@coresystems.de>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Thu, 27 Apr 2006 12:26:11 +0200
-In-Reply-To: <20060427091620.GE22299@coresystems.de> (Stefan Reinauer's
-	message of "Thu, 27 Apr 2006 11:16:20 +0200")
-Message-ID: <87ejzj9uws.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FZC04-0002jm-Rq
+	for grub-devel@gnu.org; Thu, 27 Apr 2006 15:18:04 -0400
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FZC32-0007Fa-O6
+	for grub-devel@gnu.org; Thu, 27 Apr 2006 15:21:09 -0400
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 05B497059E
+	for <grub-devel@gnu.org>; Thu, 27 Apr 2006 22:18:01 +0300 (EEST)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 28043-08 for <grub-devel@gnu.org>;
+	Thu, 27 Apr 2006 22:18:00 +0300 (EEST)
+Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id AC5A27011C
+	for <grub-devel@gnu.org>; Thu, 27 Apr 2006 22:18:00 +0300 (EEST)
+Message-ID: <445118ED.5010509@nic.fi>
+Date: Thu, 27 Apr 2006 22:18:05 +0300
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.5.0.2 (Windows/20060308)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: [patch] rename "grubof" to "grub"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.94.0.0
+Content-Type: multipart/mixed; boundary="------------070007030706060301060403"
+X-Virus-Scanned: by lut.fi
+Subject: [patch] PowerPC: Removed duplicate query..
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,23 +45,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Apr 2006 10:24:33 -0000
+X-List-Received-Date: Thu, 27 Apr 2006 19:18:07 -0000
 
-Stefan Reinauer <stepan@coresystems.de> writes:
+This is a multi-part message in MIME format.
+--------------070007030706060301060403
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> * Roger Leigh <rleigh@whinlatter.ukfsn.org> [060427 10:49]:
->> > What about "grubkernel" and "grub"? Or "grub.raw" and "grub"? I'd like
->> > to try to stay within 8.3 naming for all files, since people will be
->> > deploying the end result on FAT filesystems.
->> 
->> How about "vmgrub" for the grub kernel :)
->  
-> ... and put "paging" on the feature request list ;-)
+Hi,
 
-It certainly has a lower priority than multitasking to me. ;-)
+I was looking at PowerPC's kernel code at one point and noticed that
+"/chosen" is queried multiple times. This message contains attachment
+removing this duplication.
 
---
-Marco
+Thanks,
+Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
+--------------070007030706060301060403
+Content-Type: text/plain;
+ name="powerpc.diff"
+Content-Transfer-Encoding: base64
+Content-Disposition: inline;
+ filename="powerpc.diff"
+
+SW5kZXg6IENoYW5nZUxvZwo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ClJDUyBmaWxlOiAvc291cmNlcy9ncnVi
+L2dydWIyL0NoYW5nZUxvZyx2CnJldHJpZXZpbmcgcmV2aXNpb24gMS4yNDgKZGlmZiAtdSAt
+cjEuMjQ4IENoYW5nZUxvZwotLS0gQ2hhbmdlTG9nCTI2IEFwciAyMDA2IDIxOjU4OjM1IC0w
+MDAwCTEuMjQ4CisrKyBDaGFuZ2VMb2cJMjcgQXByIDIwMDYgMTk6MDg6MzkgLTAwMDAKQEAg
+LTEsMyArMSw4IEBACisyMDA2LTA0LTI3ICBWZXNhIEphYXNrZWxhaW5lbiAgPGNoYWFjQG5p
+Yy5maT4KKworCSoga2Vybi9wb3dlcnBjL2llZWUxMjc1L2luaXQuYyAoZ3J1Yl9tYWNoaW5l
+X2luaXQpOiBSZW1vdmVkCisJZHVwbGljYXRlZCBxdWVyeSBmb3IgSUVFRS0xMjc1J3MgIi9j
+aG9zZW4iLgorCiAyMDA2LTA0LTI2ICBZb3NoaW5vcmkgSy4gT2t1amkgIDxva3VqaUBlbmJ1
+Zy5vcmc+CiAKIAkqIHV0aWwvaTM4Ni9wYy9ncnViLW1raW1hZ2UuYyAoY29tcHJlc3Nfa2Vy
+bmVsKTogQ2FzdCBhcmd1bWVudHMKSW5kZXg6IGtlcm4vcG93ZXJwYy9pZWVlMTI3NS9pbml0
+LmMKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PQpSQ1MgZmlsZTogL3NvdXJjZXMvZ3J1Yi9ncnViMi9rZXJuL3Bv
+d2VycGMvaWVlZTEyNzUvaW5pdC5jLHYKcmV0cmlldmluZyByZXZpc2lvbiAxLjI1CmRpZmYg
+LXUgLXIxLjI1IGluaXQuYwotLS0ga2Vybi9wb3dlcnBjL2llZWUxMjc1L2luaXQuYwkyNiBB
+cHIgMjAwNiAwMjoyMDoxMiAtMDAwMAkxLjI1CisrKyBrZXJuL3Bvd2VycGMvaWVlZTEyNzUv
+aW5pdC5jCTI3IEFwciAyMDA2IDE5OjA4OjM5IC0wMDAwCkBAIC0xMTYsNyArMTE2LDYgQEAK
+IGdydWJfbWFjaGluZV9pbml0ICh2b2lkKQogewogICBjaGFyIGFyZ3NbMjU2XTsKLSAgZ3J1
+Yl9pZWVlMTI3NV9waGFuZGxlX3QgY2hvc2VuOwogICBpbnQgYWN0dWFsOwogICBleHRlcm4g
+Y2hhciBfc3RhcnQ7CiAKQEAgLTEzNyw4ICsxMzYsNyBAQAogICBncnViX29mZGlza19pbml0
+ICgpOwogCiAgIC8qIFByb2Nlc3MgY29tbWFuZGxpbmUuICAqLwotICBncnViX2llZWUxMjc1
+X2ZpbmRkZXZpY2UgKCIvY2hvc2VuIiwgJmNob3Nlbik7Ci0gIGlmIChncnViX2llZWUxMjc1
+X2dldF9wcm9wZXJ0eSAoY2hvc2VuLCAiYm9vdGFyZ3MiLCAmYXJncywKKyAgaWYgKGdydWJf
+aWVlZTEyNzVfZ2V0X3Byb3BlcnR5IChncnViX2llZWUxMjc1X2Nob3NlbiwgImJvb3Rhcmdz
+IiwgJmFyZ3MsCiAJCQkJICBzaXplb2YgYXJncywgJmFjdHVhbCkgPT0gMAogICAgICAgJiYg
+YWN0dWFsID4gMSkKICAgICB7Cg==
+--------------070007030706060301060403--
 
 
