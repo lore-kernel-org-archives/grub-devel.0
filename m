@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FZp3r-0004Cr-1r
-	for mharc-grub-devel@gnu.org; Sat, 29 Apr 2006 09:00:35 -0400
+	id 1FZqC3-0003Ug-1g
+	for mharc-grub-devel@gnu.org; Sat, 29 Apr 2006 10:13:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FZp3l-0004BP-8h
-	for grub-devel@gnu.org; Sat, 29 Apr 2006 09:00:30 -0400
+	id 1FZqC1-0003Ub-9H
+	for grub-devel@gnu.org; Sat, 29 Apr 2006 10:13:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FZp3e-00047v-6b
-	for grub-devel@gnu.org; Sat, 29 Apr 2006 09:00:23 -0400
+	id 1FZqBy-0003U8-MP
+	for grub-devel@gnu.org; Sat, 29 Apr 2006 10:13:04 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FZp3e-00047r-2T
-	for grub-devel@gnu.org; Sat, 29 Apr 2006 09:00:22 -0400
-Received: from [194.109.24.32] (helo=smtp-vbr12.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FZp70-00078Z-BL
-	for grub-devel@gnu.org; Sat, 29 Apr 2006 09:03:50 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FZqBy-0003U5-Ib
+	for grub-devel@gnu.org; Sat, 29 Apr 2006 10:13:02 -0400
+Received: from [194.109.24.30] (helo=smtp-vbr10.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FZqFL-0004s0-Ox
+	for grub-devel@gnu.org; Sat, 29 Apr 2006 10:16:32 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3TD0KHa006305
-	for <grub-devel@gnu.org>; Sat, 29 Apr 2006 15:00:20 +0200 (CEST)
+	by smtp-vbr10.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3TECtEh077911;
+	Sat, 29 Apr 2006 16:12:56 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <877j58boc2.fsf@xs4all.nl> <200604291404.57583.okuji@enbug.org>
-	<200604291442.29130.okuji@enbug.org>
+To: Roger Leigh <rleigh@whinlatter.ukfsn.org>
+References: <87r74mucyr.fsf@hardknott.home.whinlatter.ukfsn.org>
+	<87hd5i7hp7.fsf@xs4all.nl> <87fyl0jrpv.fsf@xs4all.nl>
+	<87psjlbykv.fsf@hardknott.home.whinlatter.ukfsn.org>
 From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sat, 29 Apr 2006 15:02:09 +0200
-In-Reply-To: <200604291442.29130.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sat, 29 Apr 2006 14:42:28 +0200")
-Message-ID: <87y7xoa626.fsf@xs4all.nl>
+Date: Sat, 29 Apr 2006 16:14:44 +0200
+In-Reply-To: <87psjlbykv.fsf@hardknott.home.whinlatter.ukfsn.org> (Roger
+	Leigh's message of "Thu, 13 Apr 2006 10:43:12 +0100")
+Message-ID: <87u08ca2p7.fsf@xs4all.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: Include
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: [patch] Install modules into correct location
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,29 +46,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Apr 2006 13:00:32 -0000
+X-List-Received-Date: Sat, 29 Apr 2006 14:13:05 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+Roger Leigh <rleigh@whinlatter.ukfsn.org> writes:
 
-> So I'd like to make variables more similar to BASH's semantics; by default, 
-> all variables should be local, and become global only when the user executes 
-> "export". Then, a reference of a variable means that GRUB first search the 
-> variable in the current context, then in the global context. This looks 
-> cleaner than the current implementation.
+> Marco Gerards <mgerards@xs4all.nl> writes:
+>
+>> Marco Gerards <mgerards@xs4all.nl> writes:
+>>
+>>> Roger Leigh <rleigh@whinlatter.ukfsn.org> writes:
+>>>
+>>>> If this requires copyright assignment, I'll be happy to assign
+>>>> copyright for this and all future work to the FSF.
+>>>
+>>> No, I do not think so.  I think this patch and your other patch are
+>>> both small enough.  But if you expect you will continue to make
+>>> contributions, as part of your work for Debian, it might be wise to
+>>> start the copyright assignment process already.
+>>>
+>>> I will wait a bit with committing this patch to give other developers
+>>> a chance to reply.  I know way too little about the build system to
+>>> comment.
+>>
+>> BTW, can you supply ChangeLog entries for your patches?
+>
+> I've attached a new copy of the patch with a full changelog entry.
 
-Well, I can do that.  It will force some changes to be made in the
-kernel (kern/env.c).
-
-I will implement it as follows:
-
-- configfile will execute a script and create a new
-  context.
-- source/. will execute a script in the current context.
-
-I wonder if we want to have local variables for functions.  With
-`local' you can create these in bash.  It will be possible to have
-this in GRUB, but will make the implementation bigger and add some
-exceptions.
+Can someone please comment on this patch?  I don't know enough about
+this stuff to comment on this.  I will commit this patch in a week or
+so if I do not hear any negative comments.
 
 --
 Marco
