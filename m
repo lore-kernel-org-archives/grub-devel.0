@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FZyaW-00081I-Ub
-	for mharc-grub-devel@gnu.org; Sat, 29 Apr 2006 19:10:56 -0400
+	id 1FZzoO-0008EW-0u
+	for mharc-grub-devel@gnu.org; Sat, 29 Apr 2006 20:29:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FZyaU-00080k-TO
-	for grub-devel@gnu.org; Sat, 29 Apr 2006 19:10:55 -0400
+	id 1FZzoM-0008De-4P
+	for grub-devel@gnu.org; Sat, 29 Apr 2006 20:29:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FZyaT-00080N-7F
-	for grub-devel@gnu.org; Sat, 29 Apr 2006 19:10:54 -0400
+	id 1FZzoK-0008DO-Rn
+	for grub-devel@gnu.org; Sat, 29 Apr 2006 20:29:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FZyaT-00080K-1j
-	for grub-devel@gnu.org; Sat, 29 Apr 2006 19:10:53 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FZydv-0006Jq-J1
-	for grub-devel@gnu.org; Sat, 29 Apr 2006 19:14:27 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 0D64A3C8BB46F
-	for <grub-devel@gnu.org>; Sun, 30 Apr 2006 02:31:42 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id CB4D53C8BB46E
-	for <grub-devel@gnu.org>; Sun, 30 Apr 2006 02:31:41 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FZzoK-0008DL-Ll
+	for grub-devel@gnu.org; Sat, 29 Apr 2006 20:29:16 -0400
+Received: from [194.109.24.34] (helo=smtp-vbr14.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FZzrn-00036r-RE
+	for grub-devel@gnu.org; Sat, 29 Apr 2006 20:32:52 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr14.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3U0TEAb017950
+	for <grub-devel@gnu.org>; Sun, 30 Apr 2006 02:29:15 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 30 Apr 2006 01:10:51 +0200
-User-Agent: KMail/1.8.2
-References: <445388B5.1010601@imperial.ac.uk>
-	<200604292254.29555.okuji@enbug.org>
-	<4453E2A1.4000706@imperial.ac.uk>
-In-Reply-To: <4453E2A1.4000706@imperial.ac.uk>
+References: <000701c66bcf$e8ef3170$0b00a8c0@yoda>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Sun, 30 Apr 2006 02:31:04 +0200
+In-Reply-To: <000701c66bcf$e8ef3170$0b00a8c0@yoda> (Eric =?iso-8859-1?Q?Sa?=
+	=?iso-8859-1?Q?lom=E9's?= message of "Sat, 29 Apr 2006 23:00:13 +0200")
+Message-ID: <871wvfj453.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200604300110.52157.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.007583, version=0.17.2
-Subject: Re: netboot related projects
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: grub-emu state of the art
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,29 +44,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Apr 2006 23:10:55 -0000
+X-List-Received-Date: Sun, 30 Apr 2006 00:29:18 -0000
 
-On Sunday 30 April 2006 00:03, vincent guffens wrote:
-> true, but this is why the idea here is to use the drivers without
-> modification or at least with as few modifications as possible.
+Eric Salom=E9 <esalome@ctx.net> writes:
 
-GRUB Legacy did the same, and failed in keeping the code up-to-date. Because:
+> I need a working grub-emu to continue the port of a system of my own
+> from grub to grub 2.
 
-- you still have to check all updated files every time.
+May I ask what you are working on?
 
-- you depend on the internal API of Etherboot, so you need to develop glue 
-code again and again.
+> I am currently working on a i386 pc and had hard time the first days
+> with the 1.93 delivery : grub-emu would run (on Linux based Ubuntu OS)
+> and come with a rescue mode prompt, but was not likely to load and init
+> modules such as "normal.mod" (even by hand).
 
-I would say that this is not desirable, unless Etherboot developers make the 
-internal API quite stable, and this is unlikely to happen. They have good 
-reasons to change it from time to time.
+You can't load modules from grub-emu and you do not have to.  If
+everything went ok, the file grub_emu_init.c was generated and
+contains a call to grub_normal_init.  So when starting grub-emu you
+will get normal mode.
 
-IMHO, the only feasible approach is to depend on only the external API of 
-Etherboot. This is the UNDI interface. Fortunately, if we use UNDI, we can 
-provide the same feature for PXE ROMs as well, and UNDI is a standard. So I 
-prefer to develop a network device based on UNDI rather than copying 
-Etherboot drivers.
+--
+Marco
 
-Okuji
 
 
