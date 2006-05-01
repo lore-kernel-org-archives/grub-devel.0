@@ -1,37 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FaJAC-0006PP-3J
-	for mharc-grub-devel@gnu.org; Sun, 30 Apr 2006 17:09:08 -0400
+	id 1FaTMM-0003Ue-1K
+	for mharc-grub-devel@gnu.org; Mon, 01 May 2006 04:02:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FaJAB-0006Oh-HA
-	for grub-devel@gnu.org; Sun, 30 Apr 2006 17:09:07 -0400
+	id 1FaTMK-0003T9-Lm
+	for grub-devel@gnu.org; Mon, 01 May 2006 04:02:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FaJA9-0006KF-8b
-	for grub-devel@gnu.org; Sun, 30 Apr 2006 17:09:06 -0400
+	id 1FaTMI-0003Rr-GN
+	for grub-devel@gnu.org; Mon, 01 May 2006 04:02:20 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FaJA8-0006Jr-Vu
-	for grub-devel@gnu.org; Sun, 30 Apr 2006 17:09:05 -0400
-Received: from [194.109.24.23] (helo=smtp-vbr3.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FaJDo-0000qr-3i
-	for grub-devel@gnu.org; Sun, 30 Apr 2006 17:12:52 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr3.xs4all.nl (8.13.6/8.13.6) with ESMTP id k3UL93w3068745;
-	Sun, 30 Apr 2006 23:09:03 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87d5f0i1vp.fsf@xs4all.nl>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sun, 30 Apr 2006 23:10:55 +0200
-In-Reply-To: <87d5f0i1vp.fsf@xs4all.nl> (Marco Gerards's message of "Sat,
-	29 Apr 2006 22:05:14 +0200")
-Message-ID: <87hd4ahiqo.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FaTMI-0003Rl-BX
+	for grub-devel@gnu.org; Mon, 01 May 2006 04:02:18 -0400
+Received: from [72.21.53.35] (helo=talk.nabble.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
+	(Exim 4.52) id 1FaTQ3-0002hS-S5
+	for grub-devel@gnu.org; Mon, 01 May 2006 04:06:12 -0400
+Received: from localhost ([127.0.0.1] helo=talk.nabble.com)
+	by talk.nabble.com with esmtp (Exim 4.50) id 1FaTMF-0000Ls-HU
+	for grub-devel@gnu.org; Mon, 01 May 2006 01:02:15 -0700
+Message-ID: <4171957.post@talk.nabble.com>
+Date: Mon, 1 May 2006 00:38:49 -0700 (PDT)
+From: loony636 <loony636@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Cc: 
-Subject: Re: Variable context
+Content-Transfer-Encoding: 7bit
+X-Nabble-Sender: loony636@gmail.com
+X-Nabble-From: loony636 <loony636@gmail.com>
+Subject: Changing the default OS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,22 +39,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Apr 2006 21:09:07 -0000
+X-List-Received-Date: Mon, 01 May 2006 08:02:21 -0000
 
-Marco Gerards <mgerards@xs4all.nl> writes:
 
-Hi,
-
-> Here is a patch for making variables dependant on the context.  Now
-> when the user uses configfile, another context is created.  Like in
-> bash you can make variables global by using `export'.
-
-Committed.  And some other patches were committed as well.  Now there
-is a new command `source', with the alias `.' you can use to include
-files and stuff.  Please tell me if you find some problem.
-
+I currently have Grub, and I need to change the default OS that it boots
+from. At the moment it always boots to Linux, and I need to change it so the
+default it Windows. I am a complete newbie at this, and wouldn't know a
+command line if it slapped me in the face. So patronising, easy to follow
+instructions would be great.
 --
-Marco
+View this message in context: http://www.nabble.com/Changing-the-default-OS-t1535545.html#a4171957
+Sent from the Grub - Dev forum at Nabble.com.
 
 
 
