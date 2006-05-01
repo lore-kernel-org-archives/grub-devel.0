@@ -1,36 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FadTv-0005M0-Su
-	for mharc-grub-devel@gnu.org; Mon, 01 May 2006 14:50:51 -0400
+	id 1FadYS-0003ZN-51
+	for mharc-grub-devel@gnu.org; Mon, 01 May 2006 14:55:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FadTu-0005Kx-I1
-	for grub-devel@gnu.org; Mon, 01 May 2006 14:50:50 -0400
+	id 1FadYQ-0003ZI-AA
+	for grub-devel@gnu.org; Mon, 01 May 2006 14:55:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FadTr-0005Hn-1V
-	for grub-devel@gnu.org; Mon, 01 May 2006 14:50:50 -0400
+	id 1FadYO-0003Z5-JC
+	for grub-devel@gnu.org; Mon, 01 May 2006 14:55:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FadTq-0005Hf-SJ
-	for grub-devel@gnu.org; Mon, 01 May 2006 14:50:46 -0400
-Received: from [194.109.24.31] (helo=smtp-vbr11.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FadXi-0000TS-Jo
-	for grub-devel@gnu.org; Mon, 01 May 2006 14:54:46 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FadYO-0003Z2-HR
+	for grub-devel@gnu.org; Mon, 01 May 2006 14:55:28 -0400
+Received: from [194.109.24.26] (helo=smtp-vbr6.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FadcG-0001Br-6A
+	for grub-devel@gnu.org; Mon, 01 May 2006 14:59:28 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr11.xs4all.nl (8.13.6/8.13.6) with ESMTP id k41Ioj6s030376
-	for <grub-devel@gnu.org>; Mon, 1 May 2006 20:50:45 +0200 (CEST)
+	by smtp-vbr6.xs4all.nl (8.13.6/8.13.6) with ESMTP id k41ItQ7p021320
+	for <grub-devel@gnu.org>; Mon, 1 May 2006 20:55:27 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <44565558.2030600@gmail.com>
+References: <200604251605.k3PG58Ax008963@dell01.dinaserver.com>
+	<4451FFBA.2050203@raulete.net>
 From: Marco Gerards <mgerards@xs4all.nl>
-Date: Mon, 01 May 2006 20:52:39 +0200
-In-Reply-To: <44565558.2030600@gmail.com> (Bill Ricker's message of "Mon,
-	01 May 2006 11:37:12 -0700")
-Message-ID: <87aca1mvbc.fsf@xs4all.nl>
+Date: Mon, 01 May 2006 20:57:21 +0200
+In-Reply-To: <4451FFBA.2050203@raulete.net> (adrian15@raulete.net's message of
+	"Fri, 28 Apr 2006 13:42:50 +0200")
+Message-ID: <8764kpmv3i.fsf@xs4all.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: HELP! CVS problems
+Subject: Re: SOC - SGD based on grub2 - Menu and scripting status
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,29 +44,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 May 2006 18:50:50 -0000
+X-List-Received-Date: Mon, 01 May 2006 18:55:31 -0000
 
-Bill Ricker <bill.ricker@gmail.com> writes:
+adrian15 <adrian15@raulete.net> writes:
 
-> I'm trying to sync up my port of grub2 1.93 from 1.91 with the latest
-> bits. cvs is hanging trying to update grub2/video/i386/pc/vbe.c. It
-> hangs in the same place when just trying to check out the entire tree
-> to an empty directory.
-> Output of the later is below. Any help would be greatly
-> appreciated. Note in the grub2/video/i386/pc there is a zero length
-> file .new.vbeblit.c
+>>>5) I need to define "something" (In my grub legacy fork is a menu.lst)
+>>>that lets me choose the harddisk-partition which I want to work
+>>>on. Can I make it easily?
+>> You mean as a variable?  That's possible.
+>
+> I will explain this point in more detail if you don't mind. Here goes
+> copy-pasted
+> 1) the first the "lst" for hard disks and then
+> 2)the second one the "sh" that makes the "lst" for partitions.
+> 3) An "lst" for making easier to call the selection of partitions from
+> inside a function or whatever.
+> 4) An example of how this menues/selectors are called. (lst)
+>
+> I'm not asking you to develop a command for giving me this lst on the
+> fly adapted to the user pc. You know what I was telling before: If the
+> users hard disk has only three partitions make an array with only
+> three values which are the partitions.
+>
+> I'm asking you to think about new features that scripting should have
+> so that the developing of this command is far easy.
 
-Weird.  I just checked out from CVS and it went ok.  It even
-built. ;-)
-
-The file you described can not be found here:
-http://cvs.savannah.gnu.org/viewcvs/grub2/video/i386/pc/?root=grub
-
-I expect some file damaged locally at your place.  Perhaps you can
-make a new checkout?
+I was thinking about an iterator function.  Perhaps that might be the
+easiest to use...  Please watch CVS closely.  I am actively working on
+scripting, as much as time permits.
 
 --
 Marco
+
+
 
 
 
