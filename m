@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FbylG-0002Cr-8p
-	for mharc-grub-devel@gnu.org; Fri, 05 May 2006 07:46:18 -0400
+	id 1Fc2jm-00083o-Ug
+	for mharc-grub-devel@gnu.org; Fri, 05 May 2006 12:01:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FbylD-0002CF-IH
-	for grub-devel@gnu.org; Fri, 05 May 2006 07:46:15 -0400
+	id 1Fc2jl-00082i-5X
+	for grub-devel@gnu.org; Fri, 05 May 2006 12:01:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FbylB-0002C3-9V
-	for grub-devel@gnu.org; Fri, 05 May 2006 07:46:14 -0400
+	id 1Fc2ji-000806-3c
+	for grub-devel@gnu.org; Fri, 05 May 2006 12:01:00 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FbylB-0002C0-5i
-	for grub-devel@gnu.org; Fri, 05 May 2006 07:46:13 -0400
-Received: from [194.109.24.22] (helo=smtp-vbr2.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FbylK-0004Vg-3J
-	for grub-devel@gnu.org; Fri, 05 May 2006 07:46:22 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr2.xs4all.nl (8.13.6/8.13.6) with ESMTP id k45BkBiu073041
-	for <grub-devel@gnu.org>; Fri, 5 May 2006 13:46:11 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200605042234.53201.okuji@enbug.org>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Fri, 05 May 2006 13:48:15 +0200
-In-Reply-To: <200605042234.53201.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Thu, 4 May 2006 22:34:53 +0200")
-Message-ID: <87ejz8n14w.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Fc2jh-0007zN-NH
+	for grub-devel@gnu.org; Fri, 05 May 2006 12:00:57 -0400
+Received: from [212.71.128.78] (helo=drak.ucw.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fc2js-00025J-VR
+	for grub-devel@gnu.org; Fri, 05 May 2006 12:01:09 -0400
+Received: from drak.ucw.cz (localhost [127.0.0.1])
+	by drak.ucw.cz (Postfix) with ESMTP id 2B6C5F8
+	for <grub-devel@gnu.org>; Fri,  5 May 2006 18:00:54 +0200 (CEST)
+Received: from 213.192.3.1 (SquirrelMail authenticated user ebik)
+	by drak.ucw.cz with HTTP; Fri, 5 May 2006 18:00:54 +0200 (CEST)
+Message-ID: <1634.213.192.3.1.1146844854.squirrel@drak.ucw.cz>
+In-Reply-To: <87irokn1k8.fsf@xs4all.nl>
+References: <002101c66f09$ada21ff0$0b00a8c0@yoda> <87irokn1k8.fsf@xs4all.nl>
+Date: Fri, 5 May 2006 18:00:54 +0200 (CEST)
+From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.4.4
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: update on the planning
+Content-Type: text/plain;charset=iso-8859-2
+X-Priority: 3 (Normal)
+Importance: Normal
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: RE : grub-emu state of the art
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,42 +43,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 May 2006 11:46:16 -0000
+X-List-Received-Date: Fri, 05 May 2006 16:01:01 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+>> Little changes in source code, though I had to adapt asm files to
+>> passing parameters in stack (I compile without -mregparm=3D3 -mrtd opt=
+ions
+>> as I didn't want to recompile the whole C library with those passing
+>> parameters conventions).
+>
+> It would be nice to get this to work for the regular modules too.  In
+> that case we do not need two set of modules.  Besides that, it should
+> also work on the PPC, for example.  Which is a lot harder.
 
-> As in the plan, I would like to stabilize GRUB 2 at 1.96. This means that we 
-> will not introduce any incompatibility after November (from the users' point 
-> of view). Currently, I'm going to apply the same policy as GRUB 1.90-1.96, 
-> that is, we still accept new features but not incompatible changes. So, if 
-> you want to change anything, you must propose (and implement) it before 
-> November.
+I tried that a year ago and I failed: There are lots of hooks, and you
+don't know if passed pointer is pointer to function from module
+(with -mregparm) or from main binary (w/o -mregparm).
 
-Eventually this has to happen if we want people to use GRUB 2.  So I
-agree with that.  It's to soon for me to determine if November is
-reasonable or not.  But if we want to pick a date, this date is as
-good as any.  At least it is not too soon or late for my feeling.
+The only solution that comes to my mind now is to have all function
+declaration with -mregparm gcc directives. Then all grub functions
+will be with -mregparm and all standard library functions without.
+Other option will be recompiling standard libraries or creating some
+wrappers for them. But again, we must be careful when manipulating
+pointers to functions...
 
-> Do you agree with this policy? This is just a plan, so I can change it, if you 
-> don't like.
+I was also thinking about throwing the -mregparm stuff away, but other
+developers here want it.
 
-Sure.
-
-> After 1.96, my plan is not clear yet. Now is too early to discuss this.
-
-For me it will mean that scripting should be finished soon.  At least
-the rough work and functionality.  Same for networking interfaces, the
-GUI layering splitup and we have to determine before that what should
-be a command and what should go into a variable.  But let's not
-discuss this right here, right now.
-
-I am just telling you I would focus on this so GRUB for the users its
-perspective will stabilize.  So after the networking work, I will focus
-less on actual feature and more on frameworking and general design
-issues we talked about earlier.
-
---
-Marco
+--=20
+                                            Tomas 'Ebi' Ebenlendr
+                                            http://get.to/ebik
 
 
 
