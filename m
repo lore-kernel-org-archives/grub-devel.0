@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FbycM-0007My-1V
-	for mharc-grub-devel@gnu.org; Fri, 05 May 2006 07:37:06 -0400
+	id 1FbylG-0002Cr-8p
+	for mharc-grub-devel@gnu.org; Fri, 05 May 2006 07:46:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FbycK-0007M6-7A
-	for grub-devel@gnu.org; Fri, 05 May 2006 07:37:04 -0400
+	id 1FbylD-0002CF-IH
+	for grub-devel@gnu.org; Fri, 05 May 2006 07:46:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FbycJ-0007Lg-Ix
-	for grub-devel@gnu.org; Fri, 05 May 2006 07:37:03 -0400
+	id 1FbylB-0002C3-9V
+	for grub-devel@gnu.org; Fri, 05 May 2006 07:46:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FbycJ-0007Lb-E6
-	for grub-devel@gnu.org; Fri, 05 May 2006 07:37:03 -0400
-Received: from [194.109.24.25] (helo=smtp-vbr5.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FbycS-0003yR-Ci
-	for grub-devel@gnu.org; Fri, 05 May 2006 07:37:12 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FbylB-0002C0-5i
+	for grub-devel@gnu.org; Fri, 05 May 2006 07:46:13 -0400
+Received: from [194.109.24.22] (helo=smtp-vbr2.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FbylK-0004Vg-3J
+	for grub-devel@gnu.org; Fri, 05 May 2006 07:46:22 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr5.xs4all.nl (8.13.6/8.13.6) with ESMTP id k45Bax3J048956
-	for <grub-devel@gnu.org>; Fri, 5 May 2006 13:36:59 +0200 (CEST)
+	by smtp-vbr2.xs4all.nl (8.13.6/8.13.6) with ESMTP id k45BkBiu073041
+	for <grub-devel@gnu.org>; Fri, 5 May 2006 13:46:11 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <002101c66f09$ada21ff0$0b00a8c0@yoda>
+References: <200605042234.53201.okuji@enbug.org>
 From: Marco Gerards <mgerards@xs4all.nl>
-Date: Fri, 05 May 2006 13:39:03 +0200
-In-Reply-To: <002101c66f09$ada21ff0$0b00a8c0@yoda> (Eric =?iso-8859-1?Q?Sa?=
-	=?iso-8859-1?Q?lom=E9's?= message of "Thu, 4 May 2006 01:31:18 +0200")
-Message-ID: <87irokn1k8.fsf@xs4all.nl>
+Date: Fri, 05 May 2006 13:48:15 +0200
+In-Reply-To: <200605042234.53201.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Thu, 4 May 2006 22:34:53 +0200")
+Message-ID: <87ejz8n14w.fsf@xs4all.nl>
 User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: RE : grub-emu state of the art
+Subject: Re: update on the planning
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,81 +43,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 May 2006 11:37:04 -0000
+X-List-Received-Date: Fri, 05 May 2006 11:46:16 -0000
 
-Eric Salom=E9 <esalome@ctx.net> writes:
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-> GRUB 2 Wiki
-> ToDoList : Implement ModuleLoading in grub-emu
+> As in the plan, I would like to stabilize GRUB 2 at 1.96. This means that we 
+> will not introduce any incompatibility after November (from the users' point 
+> of view). Currently, I'm going to apply the same policy as GRUB 1.90-1.96, 
+> that is, we still accept new features but not incompatible changes. So, if 
+> you want to change anything, you must propose (and implement) it before 
+> November.
 
-Right, and I even added this item.  Sorry, I just misunderstood your
-previous email.
+Eventually this has to happen if we want people to use GRUB 2.  So I
+agree with that.  It's to soon for me to determine if November is
+reasonable or not.  But if we want to pick a date, this date is as
+good as any.  At least it is not too soon or late for my feeling.
 
-> I worked on that : Architecture i386/pc - Emulation on Linux/Ubuntu
-> grub-emu is loading all current modules, though some won't do anything
-> in emulation mode. The modules .mod are the same as those used for boot
-> time.
+> Do you agree with this policy? This is just a plan, so I can change it, if you 
+> don't like.
 
-Nice!
+Sure.
 
-> Little changes in source code, though I had to adapt asm files to
-> passing parameters in stack (I compile without -mregparm=3D3 -mrtd options
-> as I didn't want to recompile the whole C library with those passing
-> parameters conventions).
+> After 1.96, my plan is not clear yet. Now is too early to discuss this.
 
-It would be nice to get this to work for the regular modules too.  In
-that case we do not need two set of modules.  Besides that, it should
-also work on the PPC, for example.  Which is a lot harder.
+For me it will mean that scripting should be finished soon.  At least
+the rough work and functionality.  Same for networking interfaces, the
+GUI layering splitup and we have to determine before that what should
+be a command and what should go into a variable.  But let's not
+discuss this right here, right now.
 
-BTW, how did you implement this?  I once wrote a hack to do exactly
-the same by using mmap to allocate executable memory.  On the PPC this
-memory needs to be allocated close to the grub-emu binary because
-otherwise the relocations would fail.
+I am just telling you I would focus on this so GRUB for the users its
+perspective will stabilize.  So after the networking work, I will focus
+less on actual feature and more on frameworking and general design
+issues we talked about earlier.
 
-> ... when I be done with grub 2 debugging I'll just have to recompile
-> with these options (if you like them a lot) and it will work just fine
-> (boot time only).
-
-It's not only that we like them.  They make the size of the binaries
-smaller.  And it is a requirement for the assembler code.
-
-> ToBeAwardedOf:
-> Don't use gcc 3.3 with grub 2's current source files : compiled code is
-> wrong and subject to unattended results.
-> Runs fine with gcc 4.0. I have still a doubt about gcc 3.4.
-
-Wrong in what way?  We have some workaround for specific gcc bugs.
-Although these are sometimes hard to locate, sometimes it might be
-worth the effort.
-
-> LeftToDo :=20
->
-> - see if every modification is useful, as I tried a few things before I
-> got a good result, and send a diff patch.
-
-Please describe how things work in detail so we can discuss possible
-issues.
-
-> - I need a "patched" symlist.c to compile with grub-emu (could be
-> generated by a script, but I am too lazy).
-
-:-)
-
-> - let gdb know about dynamically loaded modules ;-), but I guess it
-> won't be the easy part.
-
-Yeah, I can imagine that.  But in case specific modules have to be
-debugged, we can just compile them in as happens currently.  This is
-what I do now.
-
-The big advantage of having module support in grub-emu is as a
-debugging tool for module loading itself.  It will make porting GRUB
-to another architecture a lot easier.  And besides that, debugging
-will be a lot easier too.
-
-Thanks,
+--
 Marco
-
 
 
 
