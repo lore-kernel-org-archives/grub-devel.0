@@ -1,39 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fcr5W-0001Gu-Q3
-	for mharc-grub-devel@gnu.org; Sun, 07 May 2006 17:46:50 -0400
+	id 1FcsSG-0000uX-FR
+	for mharc-grub-devel@gnu.org; Sun, 07 May 2006 19:14:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fcr5V-0001Gp-KU
-	for grub-devel@gnu.org; Sun, 07 May 2006 17:46:49 -0400
+	id 1FcsSF-0000uR-2u
+	for grub-devel@gnu.org; Sun, 07 May 2006 19:14:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fcr5T-0001Gc-7l
-	for grub-devel@gnu.org; Sun, 07 May 2006 17:46:48 -0400
+	id 1FcsSD-0000uF-Jr
+	for grub-devel@gnu.org; Sun, 07 May 2006 19:14:22 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Fcr5T-0001GZ-4x
-	for grub-devel@gnu.org; Sun, 07 May 2006 17:46:47 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FcsSD-0000uB-Dy
+	for grub-devel@gnu.org; Sun, 07 May 2006 19:14:21 -0400
 Received: from [155.198.5.113] (helo=mr3.cc.ic.ac.uk)
 	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1Fcr69-0004XM-Sx
-	for grub-devel@gnu.org; Sun, 07 May 2006 17:47:30 -0400
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FcsSv-0002BN-4G
+	for grub-devel@gnu.org; Sun, 07 May 2006 19:15:05 -0400
 Received: from icexp4.cc.ic.ac.uk ([155.198.3.44] helo=icex.imperial.ac.uk)
-	by mr3.cc.ic.ac.uk with smtp (Exim 4.51) id 1Fcr5Q-0008FG-Ez
-	for grub-devel@gnu.org; Sun, 07 May 2006 22:46:44 +0100
+	by mr3.cc.ic.ac.uk with smtp (Exim 4.51) id 1FcsSB-0006v5-Nt
+	for grub-devel@gnu.org; Mon, 08 May 2006 00:14:19 +0100
 Received: from icex3.ic.ac.uk ([155.198.3.3]) by icex.imperial.ac.uk with
-	Microsoft SMTPSVC(6.0.3790.1830); Sun, 7 May 2006 22:45:52 +0100
+	Microsoft SMTPSVC(6.0.3790.1830); Mon, 8 May 2006 00:14:19 +0100
 X-MimeOLE: Produced By Microsoft Exchange V6.5.7226.0
 Content-class: urn:content-classes:message
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="----_=_NextPart_001_01C6721F.9CA0C723"
-Date: Sun, 7 May 2006 22:44:52 +0100
-Message-ID: <3C2082E50F32E1459503A8E675E24EE4B04629@icex3.ic.ac.uk>
+Content-Type: multipart/alternative;
+	boundary="----_=_NextPart_001_01C6722B.F77884C3"
+Date: Mon, 8 May 2006 00:14:18 +0100
+Message-ID: <3C2082E50F32E1459503A8E675E24EE4B0462A@icex3.ic.ac.uk>
 X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: <3C2082E50F32E1459503A8E675E24EE4B04629@icex3.ic.ac.uk>
-Thread-Topic: Re: GRUB2 netboot development
-Thread-Index: AcZx4exp34rjEPDvRTyULt8WOwU6XAAPYw5C
+X-MS-TNEF-Correlator: 
+Thread-Topic: a simple list
+Thread-Index: AcZyK/dzjjq5MVIDSh6qoueq//6Yfw==
 From: "Guffens, Vincent" <v.guffens@imperial.ac.uk>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-X-OriginalArrivalTime: 07 May 2006 21:45:52.0742 (UTC)
-	FILETIME=[9CD56060:01C6721F]
-Subject: RE: GRUB2 netboot development
+To: <grub-devel@gnu.org>
+X-OriginalArrivalTime: 07 May 2006 23:14:19.0186 (UTC)
+	FILETIME=[F7B87920:01C6722B]
+Subject: a simple list
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,105 +47,196 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 07 May 2006 21:46:49 -0000
+X-List-Received-Date: Sun, 07 May 2006 23:14:23 -0000
 
 This is a multi-part message in MIME format.
 
-------_=_NextPart_001_01C6721F.9CA0C723
+------_=_NextPart_001_01C6722B.F77884C3
 Content-Type: text/plain;
 	charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 
+Hi,
 
+I need to use a simple list to register the pci devices, drivers and so =
+on. I notice that there are lists like that already in the code so what =
+would you think about having a list.h file like that ?
 
->Well I followed you advice but I came across some issues, probably on
->customization of the driver, I'm trying to add the tg3 to it. I made
->some adjustments on the code add some here and remove some there to
->resolve dependencies but one dependency I can't resolve. This function
->is not in the tg3.c or tg3.h code ... :(=20
+/* A very simple list.
+ *=20
+ * If you want a list of struct myitem=20
+ * you do
+ *=20
+ * struct myitem *item_list;
+ *=20
+ * where myitem MUST have its next pointer as the FIRST field
+ *=20
+ * and you can then add, delete the EL item,
+ * grub_add_list (&item_list, el);
+ * grub_del_list (&item_list, el);
+ *
+ * or call HOOK(item) for each element of the list=20
+ * grub_iterate_list (item_list, hook);
+ *
+ * This brk version will point el to the list item for which=20
+ * HOOK(EL) returns a non-null value
+ * grub_iterate_list_brk (item_list, hook, el);
+ *
+ */
 
->I probably don't know enough C++ do understand that. If you have any
->ideas I would appreciate it very much.
+struct obj {
+  struct obj *next; /* MUST BE FIRST */
+};
 
-=20
+#define grub_del_list(list, el) _grub_del_list((struct obj**) list, =
+(struct obj*) el)=20
+#define grub_add_list(list, el) _grub_add_list((struct obj**) list, =
+(struct obj*) el)=20
+#define grub_find_list(list, el) \
+  (typeof(list)) _grub_find_list((struct obj*) list, (struct obj*) el)=20
+#define grub_iterate_list(list, func) \
+  {typeof(list) el =3D list; while (el) {func(el); el=3Del->next;}}
+#define grub_iterate_list_brk(list, func, it) \
+  {typeof(list) el =3D list; it =3D 0; \
+    while (el) {if (func(el)) {it =3D el; break;} el=3Del->next; }}
 
->genmoddep: error: pcibios_read_config_dword in tg3 is not defined
+static inline struct obj*  _grub_find_list (struct obj *list, struct obj =
+*el)
+{
+  struct obj *it =3D list;
+  for (it =3D list; it; it=3Dit->next)
+  {
+    if (it =3D=3D el) return el;
+  }
+  return 0;
+};
 
->make: *** [moddep.lst] Error 1
+static inline void _grub_add_list (struct obj **list, struct obj *el)
+{
+  if ( (!el) || (_grub_find_list (*list, el)) )
+    return;
+ =20
+  el->next =3D *list;
+  *list =3D el;
+};
 
+static inline void _grub_del_list (struct obj **list, struct obj *el)
+{
+  struct obj **p;
+  struct obj *q;
 
-yes, this is right, this function is not implemented anywhere. I have =
-published grub2_netboot_8.tgz on my website so that you can have a look. =
-The module tg3.mod compiles successfully but I did not test it. By the =
-way, this is not c++ but c (although with a nice object oriented =
-design)!
+  for (p =3D list, q =3D *p; q; p =3D &(q->next), q =3D q->next)
+    if (q =3D=3D el)
+      {
+        *p =3D q->next;
+        break;
+      }
+};
 
-I hope it will work, but if it does not, I think we should not worry too =
-much about that for the moment as the netboot development is taking =
-quite a different direction now.
+------_=_NextPart_001_01C6722B.F77884C3
+Content-Type: text/html;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-Cheers!
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Diso-8859-1">
+<META NAME=3D"Generator" CONTENT=3D"MS Exchange Server version =
+6.5.7226.0">
+<TITLE>a simple list</TITLE>
+</HEAD>
+<BODY>
+<!-- Converted from text/plain format -->
 
-------_=_NextPart_001_01C6721F.9CA0C723
-Content-Type: application/ms-tnef;
-	name="winmail.dat"
-Content-Transfer-Encoding: base64
+<P><FONT SIZE=3D2>Hi,<BR>
+<BR>
+I need to use a simple list to register the pci devices, drivers and so =
+on. I notice that there are lists like that already in the code so what =
+would you think about having a list.h file like that ?<BR>
+<BR>
+/* A very simple list.<BR>
+&nbsp;*<BR>
+&nbsp;* If you want a list of struct myitem<BR>
+&nbsp;* you do<BR>
+&nbsp;*<BR>
+&nbsp;* struct myitem *item_list;<BR>
+&nbsp;*<BR>
+&nbsp;* where myitem MUST have its next pointer as the FIRST field<BR>
+&nbsp;*<BR>
+&nbsp;* and you can then add, delete the EL item,<BR>
+&nbsp;* grub_add_list (&amp;item_list, el);<BR>
+&nbsp;* grub_del_list (&amp;item_list, el);<BR>
+&nbsp;*<BR>
+&nbsp;* or call HOOK(item) for each element of the list<BR>
+&nbsp;* grub_iterate_list (item_list, hook);<BR>
+&nbsp;*<BR>
+&nbsp;* This brk version will point el to the list item for which<BR>
+&nbsp;* HOOK(EL) returns a non-null value<BR>
+&nbsp;* grub_iterate_list_brk (item_list, hook, el);<BR>
+&nbsp;*<BR>
+&nbsp;*/<BR>
+<BR>
+struct obj {<BR>
+&nbsp; struct obj *next; /* MUST BE FIRST */<BR>
+};<BR>
+<BR>
+#define grub_del_list(list, el) _grub_del_list((struct obj**) list, =
+(struct obj*) el)<BR>
+#define grub_add_list(list, el) _grub_add_list((struct obj**) list, =
+(struct obj*) el)<BR>
+#define grub_find_list(list, el) \<BR>
+&nbsp; (typeof(list)) _grub_find_list((struct obj*) list, (struct obj*) =
+el)<BR>
+#define grub_iterate_list(list, func) \<BR>
+&nbsp; {typeof(list) el =3D list; while (el) {func(el); =
+el=3Del-&gt;next;}}<BR>
+#define grub_iterate_list_brk(list, func, it) \<BR>
+&nbsp; {typeof(list) el =3D list; it =3D 0; \<BR>
+&nbsp;&nbsp;&nbsp; while (el) {if (func(el)) {it =3D el; break;} =
+el=3Del-&gt;next; }}<BR>
+<BR>
+static inline struct obj*&nbsp; _grub_find_list (struct obj *list, =
+struct obj *el)<BR>
+{<BR>
+&nbsp; struct obj *it =3D list;<BR>
+&nbsp; for (it =3D list; it; it=3Dit-&gt;next)<BR>
+&nbsp; {<BR>
+&nbsp;&nbsp;&nbsp; if (it =3D=3D el) return el;<BR>
+&nbsp; }<BR>
+&nbsp; return 0;<BR>
+};<BR>
+<BR>
+static inline void _grub_add_list (struct obj **list, struct obj =
+*el)<BR>
+{<BR>
+&nbsp; if ( (!el) || (_grub_find_list (*list, el)) )<BR>
+&nbsp;&nbsp;&nbsp; return;<BR>
+&nbsp;<BR>
+&nbsp; el-&gt;next =3D *list;<BR>
+&nbsp; *list =3D el;<BR>
+};<BR>
+<BR>
+static inline void _grub_del_list (struct obj **list, struct obj =
+*el)<BR>
+{<BR>
+&nbsp; struct obj **p;<BR>
+&nbsp; struct obj *q;<BR>
+<BR>
+&nbsp; for (p =3D list, q =3D *p; q; p =3D &amp;(q-&gt;next), q =3D =
+q-&gt;next)<BR>
+&nbsp;&nbsp;&nbsp; if (q =3D=3D el)<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; *p =3D q-&gt;next;<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; break;<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<BR>
+};<BR>
+</FONT>
+</P>
 
-eJ8+IjUVAQaQCAAEAAAAAAABAAEAAQeQBgAIAAAA5AQAAAAAAADoAAEIgAcAGAAAAElQTS5NaWNy
-b3NvZnQgTWFpbC5Ob3RlADEIAQ2ABAACAAAAAgACAAEEgAEAHgAAAFJFOiBHUlVCMiBuZXRib290
-IGRldmVsb3BtZW50ADEKAQWAAwAOAAAA1gcFAAcAFgAsADQAAABfAQEggAMADgAAANYHBQAHABYA
-LQA0AAAAYAEBCYABACEAAABGMkYxNTYwMzVCM0YwRTQ2OTY0RkU1RUEyREQ3Q0E2MwBTBwEDkAYA
-GAsAADgAAAADACYAAAAAAAMANgAAAAAAQAA5AIsEongfcsYBHgA9AAEAAAAFAAAAUkU6IAAAAAAC
-AUcAAQAAAC0AAABjPUdCO2E9IDtwPVVLLkFDO2w9SUNFWDMtMDYwNTA3MjE0NTUyWi0xMTE1MwAA
-AAAeAEkAAQAAAB4AAABSZTogR1JVQjIgbmV0Ym9vdCBkZXZlbG9wbWVudAAAAEAATgCA/iPs4XHG
-AR4AWgABAAAAMgAAAGdydWItZGV2ZWwtYm91bmNlcytndWZmZW5zPWlubWEudWNsLmFjLmJlQGdu
-dS5vcmcAAAACAVsAAQAAAIEAAAAAAAAAgSsfpL6jEBmdbgDdAQ9UAgAAAABncnViLWRldmVsLWJv
-dW5jZXMrZ3VmZmVucz1pbm1hLnVjbC5hYy5iZUBnbnUub3JnAFNNVFAAZ3J1Yi1kZXZlbC1ib3Vu
-Y2VzK2d1ZmZlbnM9aW5tYS51Y2wuYWMuYmVAZ251Lm9yZwAAAAACAVwAAQAAADcAAABTTVRQOkdS
-VUItREVWRUwtQk9VTkNFUytHVUZGRU5TPUlOTUEuVUNMLkFDLkJFQEdOVS5PUkcAAB4AXQABAAAA
-DAAAAFJ1ZHkgQXR0aWFzAAIBXgABAAAARQAAAAAAAACBKx+kvqMQGZ1uAN0BD1QCAAAAAFJ1ZHkg
-QXR0aWFzAFNNVFAAUnVkeS5BdHRpYXNAYmxhZGVmdXNpb24uY29tAAAAAAIBXwABAAAAIQAAAFNN
-VFA6UlVEWS5BVFRJQVNAQkxBREVGVVNJT04uQ09NAAAAAB4AZgABAAAABQAAAFNNVFAAAAAAHgBn
-AAEAAAAyAAAAZ3J1Yi1kZXZlbC1ib3VuY2VzK2d1ZmZlbnM9aW5tYS51Y2wuYWMuYmVAZ251Lm9y
-ZwAAAB4AaAABAAAABQAAAFNNVFAAAAAAHgBpAAEAAAAcAAAAUnVkeS5BdHRpYXNAYmxhZGVmdXNp
-b24uY29tAB4AcAABAAAAHgAAAFJlOiBHUlVCMiBuZXRib290IGRldmVsb3BtZW50AAAAAgFxAAEA
-AAAbAAAAAcZx4exp34rjEPDvRTyULt8WOwU6XAAPYw5CAB4AdAABAAAAEwAAAGdydWItZGV2ZWxA
-Z251Lm9yZwAAHgAaDAEAAAARAAAAR3VmZmVucywgVmluY2VudAAAAAAeAB0OAQAAABoAAABHUlVC
-MiBuZXRib290IGRldmVsb3BtZW50AAAAAgEJEAEAAAC9AwAAuQMAAGwFAABMWkZ1H9NtJwMACgBy
-Y3BnMTI14jIDQ3RleAVBAQMB9/8KgAKkA+QHEwKAD/MAUARWPwhVB7IRJQ5RAwECAGNo4QrAc2V0
-MgYABsMRJfYzBEYTtzASLBEzCO8J97Y7GB8OMDURIgxgYwBQ8wsJAWQzNhZQC6YK4wqEIQqAPldl
-bAMgSSCTAhAd4G93CYAgeQhgECBhZHYN4GUgYuZ1BUAeEGNhB4Ae8AUAem8EEXMDcB9QBAEKUHMo
-LCBwA2BiAaBseYYgAiAdVWN1c3QDcGBpemF0aQIgIeBmqCB0aB9QZAUQdgSQkSFASSdtI4ByeQuA
-OmcjgG8e8R6gI5J0Z+IzJPJpdC4eAQDAAQD3HVUgkx8AaiKRB4ACMAQg/yMxI5IFoAEAJSMgkyOg
-GCD9HvBuHqAYIARgJAAghCOR3ymxIrAdVRggIJBsKmEBAOZwCfABAG5jCJAEIB9yzwIgLDkh0B+y
-bicFQCvV2SZAVGgEAB4gdSzAIxJzHVUvgW5vBUALgCVmLq5jIeAFwDGCaCikLjLAuCA6KBzsHhAh
-Z2QCIL0uoWsw0AfgCfAIYGcyUOhDKys0oSAvwASBIqD/KeIjkCMAJkEjcB7CE+AqYW0AcHkwNgEA
-YQQgHhB35QhgbB6gYXAhYAWQBzBbDrAmESAkASHQbRrQaHYuHPoc7GcJ8ARhLFE6VTVQcgNgcj1A
-cCzQYlkjIHNfGCAfAF8FoG7gZmlnX2Q5MAsgMQN/JcEwpQEBC4AJgBz7AMBrSmU9QCpB8CBbPOQu
-omwioF0gRT1yIBrz+x02HPR5ISIjkC+BL4EFEP01oHRExS+2P9YHcAtQKjB3J/EekTgRdymSJkI3
-w3B+dQJgBAAjoB6gCcBJADIWXy1wAlBvMOBfOC61JbB6KDJtIdAegGIAkL86ESCQNuMesy5xN7Ug
-F7D8b2svQh9QBGE5UDFkBGHfKKFHMAMQB5EhAGMfQAQQ7y+wHeAh0B90ZDiwMMMOsBsioCYTQiHQ
-I5J3YXm7RMgw0mM14R9yMcAoB0D/I5A1gwPwI5BM8QMAH0EhgH5qBZAtQQiBR5MBAACQZ9huKSEc
-+kiBbyxwOjL3A/Ad4T8hayFAH3IGkDoynzSwB5Ew0SQxRNJua0sh/yCAU+E5YTDSPyE6kSKwJRD/
-OsIe8AbgH4FL4wIQMfFNk/8n4h7wBCAjkkn1LEEkABewLnBdcy+BAZBrJMJxdf9Lck0AUHABICmh
-XZFQcDnBdyMTNSE7C0MjoDZxVnV9AWOwAAAAHgA1EAEAAAA4AAAAPDNDMjA4MkU1MEYzMkUxNDU5
-NTAzQThFNjc1RTI0RUU0QjA0NjI5QGljZXgzLmljLmFjLnVrPgAeAEcQAQAAAA8AAABtZXNzYWdl
-L3JmYzgyMgAACwDyEAEAAAAfAPMQAQAAAEgAAABSAEUAJQAzAEEAIABHAFIAVQBCADIAIABuAGUA
-dABiAG8AbwB0ACAAZABlAHYAZQBsAG8AcABtAGUAbgB0AC4ARQBNAEwAAAALAPYQAAAAAEAABzCL
-BKJ4H3LGAUAACDCLd7GcH3LGAQMA3j+vbwAAAwDxPwkIAAAeAPg/AQAAABEAAABHdWZmZW5zLCBW
-aW5jZW50AAAAAAIB+T8BAAAAZwAAAAAAAADcp0DIwEIQGrS5CAArL+GCAQAAAAAAAAAvTz1JTVBF
-UklBTCBDT0xMRUdFL09VPUlNUEVSSUFMIENPTExFR0UgKExPTkRPTikvQ049UkVDSVBJRU5UUy9D
-Tj1WR1VGRkVOUwAAHgD6PwEAAAAVAAAAU3lzdGVtIEFkbWluaXN0cmF0b3IAAAAAAgH7PwEAAAAe
-AAAAAAAAANynQMjAQhAatLkIACsv4YIBAAAAAAAAAC4AAAADAP0/5AQAAAMAGUAAAAAAAwAaQAAA
-AAADAB1AAAAAAAMAHkAAAAAAHgAwQAEAAAAJAAAAVkdVRkZFTlMAAAAAHgAxQAEAAAAJAAAAVkdV
-RkZFTlMAAAAAHgAyQAEAAAAyAAAAZ3J1Yi1kZXZlbC1ib3VuY2VzK2d1ZmZlbnM9aW5tYS51Y2wu
-YWMuYmVAZ251Lm9yZwAAAB4AM0ABAAAAHAAAAFJ1ZHkuQXR0aWFzQGJsYWRlZnVzaW9uLmNvbQAe
-ADhAAQAAAAkAAABWR1VGRkVOUwAAAAAeADlAAQAAAAIAAAAuAAAAAwB2QP////8LACkAAAAAAAsA
-IwAAAAAAAwAGEIU/8lADAAcQEwMAAAMAEBABAAAAAwAREAEAAAAeAAgQAQAAAGUAAABXRUxMSUZP
-TExPV0VEWU9VQURWSUNFQlVUSUNBTUVBQ1JPU1NTT01FSVNTVUVTLFBST0JBQkxZT05DVVNUT01J
-WkFUSU9OT0ZUSEVEUklWRVIsSU1UUllJTkdUT0FERFRIRVRHAAAAAAIBfwABAAAAOAAAADwzQzIw
-ODJFNTBGMzJFMTQ1OTUwM0E4RTY3NUUyNEVFNEIwNDYyOUBpY2V4My5pYy5hYy51az4AguA=
-
-------_=_NextPart_001_01C6721F.9CA0C723--
+</BODY>
+</HTML>
+------_=_NextPart_001_01C6722B.F77884C3--
 
 
