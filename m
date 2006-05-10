@@ -1,40 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fdaqp-0005IX-HD
-	for mharc-grub-devel@gnu.org; Tue, 09 May 2006 18:38:43 -0400
+	id 1FdvKn-0001aw-4A
+	for mharc-grub-devel@gnu.org; Wed, 10 May 2006 16:31:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fdaqo-0005IH-Jk
-	for grub-devel@gnu.org; Tue, 09 May 2006 18:38:42 -0400
+	id 1FdvKl-0001ar-Sa
+	for grub-devel@gnu.org; Wed, 10 May 2006 16:30:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fdaqm-0005Ho-Kq
-	for grub-devel@gnu.org; Tue, 09 May 2006 18:38:42 -0400
+	id 1FdvKj-0001aI-2j
+	for grub-devel@gnu.org; Wed, 10 May 2006 16:30:58 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Fdaqm-0005Hl-Gy
-	for grub-devel@gnu.org; Tue, 09 May 2006 18:38:40 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fdarv-0000qM-IY
-	for grub-devel@gnu.org; Tue, 09 May 2006 18:39:51 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 69C6B3C934CED
-	for <grub-devel@gnu.org>; Wed, 10 May 2006 02:03:48 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id D1C843C934CEC
-	for <grub-devel@gnu.org>; Wed, 10 May 2006 02:03:47 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 10 May 2006 00:38:34 +0200
-User-Agent: KMail/1.8.2
-References: <20060508072715.GA10268@metz.une.edu.au>
-In-Reply-To: <20060508072715.GA10268@metz.une.edu.au>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FdvKi-0001aD-VR
+	for grub-devel@gnu.org; Wed, 10 May 2006 16:30:56 -0400
+Received: from [212.27.42.35] (helo=smtp5-g19.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FdvM4-0005eO-Ko
+	for grub-devel@gnu.org; Wed, 10 May 2006 16:32:20 -0400
+Received: from yoda (std93-4-82-229-216-106.fbx.proxad.net [82.229.216.106])
+	by smtp5-g19.free.fr (Postfix) with ESMTP id 83106251D0
+	for <grub-devel@gnu.org>; Wed, 10 May 2006 22:30:53 +0200 (CEST)
+From: =?utf-8?Q?Eric_Salom=C3=A9?= <esalome@ctx.net>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Wed, 10 May 2006 22:30:52 +0200
+Message-ID: <000a01c67470$a2c4bf40$0b00a8c0@yoda>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200605100038.34858.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.499988, version=0.17.2
-Subject: Re: Keyboard bugs
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.2627
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2869
+In-Reply-To: <3469.213.192.3.1.1146734633.squirrel@drak.ucw.cz>
+Importance: Normal
+Subject: RE : RE : grub-emu state of the art : GDB interface
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,36 +43,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 May 2006 22:38:42 -0000
+X-List-Received-Date: Wed, 10 May 2006 20:31:00 -0000
 
-On Monday 08 May 2006 09:27, Andrew Apted wrote:
-> (1) in kern/i386/pc/startup.S, grub_console_checkkey()
->     doesn't translate the code like getkey() does.
 
-This is not a bug, because we don't interpret the return value as a scan code. 
-As long as the return value is greater than or equal to zero, there is no 
-problem.
+> -----Message d'origine-----
+> De : grub-devel-bounces+esalome=3Dctx.net@gnu.org [mailto:grub-devel-
+> bounces+esalome=3Dctx.net@gnu.org] De la part de Tom=C3=A1=C5=A1 =
+Ebenlendr
+> Envoy=C3=A9 : jeudi 4 mai 2006 11:24
+> =C3=80 : The development of GRUB 2
+> Objet : Re: RE : grub-emu state of the art
+>=20
+>=20
+> > - let gdb know about dynamically loaded modules ;-), but I guess it
+> > won't be the easy part.
+>=20
+> That depends how modules are loaded in grub-emu. With standard libdl =
+it
+> couldn't be problem.
 
->     Personally I think the checkkey() API would be better
->     as a simple boolean value.
+Of course, they are loaded with kern/dl.c in grub-emu, to comply with =
+what is done in grub2 images.
+I thought we could add code compiled only with GRUB_UTIL to supply load =
+maps the way libdl does, during the grub_load_segments(), etc. process =
+and merely call _dl_debug_state() for gdb to know about newly loaded =
+symbols before the call to mod->init(mod) is done.
+But that's a lot to do and I was wondering if someone reading us just =
+didn't do that yet in another lifetime.
 
-I can agree with this, although the priority is not high.
 
-> (2) the grub_console_getkey() and checkkey() return value
->     contains junk (the scan code) in the upper byte.
->
->     I think the return value should just be a Unicode
->     character, and the GRUB_TERM_ASCII_CHAR macro should
->     go away (at first I thought was a "unicode chop"
->     function, but the real purpose is to discard the
->     scan-code part).
+> But I remember a situation when we run gdb on UML(user mode linux) =
+kernel.
+> When we loaded a kernel module there (using kernel dynamic loader), =
+gdb
+> was able to print adress where it is loaded, and also it was able to =
+load
+> symbol table with given memory offset. But we had to read the address
+> by our eyes and type the offset (exactly same number) to gdb by hand.
+> Later we used expect script to do this.
+>=20
+That's about just what I am doing right now.
+There is a difference of importance : grub's modules are relocated ELF =
+file, not shared ELF file (.so) and my gdb just *don't* load symbol =
+table from relocated ELF file (why has it to be so dummy, that still =
+question me, anyway shared ELF files contains more info for gdb to use =
+apparently, including source lines references).
+So believe it or not, this ended up to this for now (in case someone =
+would be interested) :
+- I have added debug lines in the code (set debug=3Dsymbols to activate) =
+to read the address of loaded segments.=20
+- I relink modules I debug with the -shared option instead of the -r =
+option of ld to produce module.mod + "same" module.so files.
+- I command gdb to read symbols from .so files at startup =
+(add-symbol-file commands with the correct addresses for .text, .rodata, =
+.data and .bss segments) and that's it, ready to go.
 
-However, we cannot say that it is a unicode char, because unicode does not 
-define control codes. I bet that it is better to keep the current way, 
-because this is more flexible.
+Next step would be to automate the all process.
 
-Thank you for your suggestions, anyway.
+You can then loads modules and debug them without the need to change =
+Makefiles to include modules in the main kernel.
 
-Okuji
+Eric Salom=C3=A9 - Paris, France
+
 
 
