@@ -1,36 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FdvKn-0001aw-4A
-	for mharc-grub-devel@gnu.org; Wed, 10 May 2006 16:31:01 -0400
+	id 1FeX7L-0006j8-7Z
+	for mharc-grub-devel@gnu.org; Fri, 12 May 2006 08:51:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FdvKl-0001ar-Sa
-	for grub-devel@gnu.org; Wed, 10 May 2006 16:30:59 -0400
+	id 1FeX7J-0006io-LP
+	for grub-devel@gnu.org; Fri, 12 May 2006 08:51:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FdvKj-0001aI-2j
-	for grub-devel@gnu.org; Wed, 10 May 2006 16:30:58 -0400
+	id 1FeX7I-0006iB-8x
+	for grub-devel@gnu.org; Fri, 12 May 2006 08:51:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FdvKi-0001aD-VR
-	for grub-devel@gnu.org; Wed, 10 May 2006 16:30:56 -0400
-Received: from [212.27.42.35] (helo=smtp5-g19.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FdvM4-0005eO-Ko
-	for grub-devel@gnu.org; Wed, 10 May 2006 16:32:20 -0400
-Received: from yoda (std93-4-82-229-216-106.fbx.proxad.net [82.229.216.106])
-	by smtp5-g19.free.fr (Postfix) with ESMTP id 83106251D0
-	for <grub-devel@gnu.org>; Wed, 10 May 2006 22:30:53 +0200 (CEST)
-From: =?utf-8?Q?Eric_Salom=C3=A9?= <esalome@ctx.net>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Wed, 10 May 2006 22:30:52 +0200
-Message-ID: <000a01c67470$a2c4bf40$0b00a8c0@yoda>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FeX7I-0006i6-1r
+	for grub-devel@gnu.org; Fri, 12 May 2006 08:51:36 -0400
+Received: from [200.61.53.195] (helo=mail.corest.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FeX91-00023M-5p
+	for grub-devel@gnu.org; Fri, 12 May 2006 08:53:23 -0400
+Received: from webmail.corest.com (lan-53-196.CORESECURITY.COM [200.61.53.196])
+	by sin.core-sdi.com (mail system) with ESMTP id 4F3021A6B2D
+	for <grub-devel@gnu.org>; Fri, 12 May 2006 12:51:31 +0000 (GMT)
+Message-ID: <44648523.8080905@corest.com>
+Date: Fri, 12 May 2006 09:52:51 -0300
+From: Gerardo Richarte <gera@corest.com>
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.2627
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2869
-In-Reply-To: <3469.213.192.3.1.1146734633.squirrel@drak.ucw.cz>
-Importance: Normal
-Subject: RE : RE : grub-emu state of the art : GDB interface
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4457893F.3030703@corest.com>
+In-Reply-To: <4457893F.3030703@corest.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: GRUB 2 and eltorito boot (no emul)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,67 +39,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 May 2006 20:31:00 -0000
+X-List-Received-Date: Fri, 12 May 2006 12:51:37 -0000
 
+Hi,
+    I asked something in the past but got no answer, I'm going to try a 
+different approach.
 
-> -----Message d'origine-----
-> De : grub-devel-bounces+esalome=3Dctx.net@gnu.org [mailto:grub-devel-
-> bounces+esalome=3Dctx.net@gnu.org] De la part de Tom=C3=A1=C5=A1 =
-Ebenlendr
-> Envoy=C3=A9 : jeudi 4 mai 2006 11:24
-> =C3=80 : The development of GRUB 2
-> Objet : Re: RE : grub-emu state of the art
->=20
->=20
-> > - let gdb know about dynamically loaded modules ;-), but I guess it
-> > won't be the easy part.
->=20
-> That depends how modules are loaded in grub-emu. With standard libdl =
-it
-> couldn't be problem.
+    Suppose I wanted to implement eltorito boot (as for mkiso -b 
+iso/boot/eltorito -no-emul-boot -boot-load-size 4 -boot-info-table) for 
+GRUB 2. What do you think would be the best approach? I took a look at 
+GRUB Legacy's eltorito_start and it doesn't think neither too 
+complicated nor too different to boot.S from GRUB 2, give or take a table.
 
-Of course, they are loaded with kern/dl.c in grub-emu, to comply with =
-what is done in grub2 images.
-I thought we could add code compiled only with GRUB_UTIL to supply load =
-maps the way libdl does, during the grub_load_segments(), etc. process =
-and merely call _dl_debug_state() for gdb to know about newly loaded =
-symbols before the call to mod->init(mod) is done.
-But that's a lot to do and I was wondering if someone reading us just =
-didn't do that yet in another lifetime.
+    What I mean, is, what do you think I should do in order to implement 
+it in such a way that I don't trash all sources?
 
+    Also, if you think I should not need eltorito for making bootable 
+ISOs I'd love to know how to do it (I need to boot with a 700KB kernel 
+and a 20/25 MB module (gziped to 10MB)
 
-> But I remember a situation when we run gdb on UML(user mode linux) =
-kernel.
-> When we loaded a kernel module there (using kernel dynamic loader), =
-gdb
-> was able to print adress where it is loaded, and also it was able to =
-load
-> symbol table with given memory offset. But we had to read the address
-> by our eyes and type the offset (exactly same number) to gdb by hand.
-> Later we used expect script to do this.
->=20
-That's about just what I am doing right now.
-There is a difference of importance : grub's modules are relocated ELF =
-file, not shared ELF file (.so) and my gdb just *don't* load symbol =
-table from relocated ELF file (why has it to be so dummy, that still =
-question me, anyway shared ELF files contains more info for gdb to use =
-apparently, including source lines references).
-So believe it or not, this ended up to this for now (in case someone =
-would be interested) :
-- I have added debug lines in the code (set debug=3Dsymbols to activate) =
-to read the address of loaded segments.=20
-- I relink modules I debug with the -shared option instead of the -r =
-option of ld to produce module.mod + "same" module.so files.
-- I command gdb to read symbols from .so files at startup =
-(add-symbol-file commands with the correct addresses for .text, .rodata, =
-.data and .bss segments) and that's it, ready to go.
+    thanks
+    gera
 
-Next step would be to automate the all process.
-
-You can then loads modules and debug them without the need to change =
-Makefiles to include modules in the main kernel.
-
-Eric Salom=C3=A9 - Paris, France
-
+PS: My original question was regarding VBE and eltorito, my solution was 
+to implement some extra vbe support for GRUB Legacy, mainly because I 
+needed eltorito, and GRUB 2 doesn't have it...
 
 
