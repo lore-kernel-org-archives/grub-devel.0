@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FgtZD-00028z-MH
-	for mharc-grub-devel@gnu.org; Thu, 18 May 2006 21:14:11 -0400
+	id 1Fh22g-0007Hx-0s
+	for mharc-grub-devel@gnu.org; Fri, 19 May 2006 06:17:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FgtZC-00028M-6y
-	for grub-devel@gnu.org; Thu, 18 May 2006 21:14:10 -0400
+	id 1Fh22f-0007Hr-Fo
+	for grub-devel@gnu.org; Fri, 19 May 2006 06:17:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FgtZ9-00027q-Ot
-	for grub-devel@gnu.org; Thu, 18 May 2006 21:14:08 -0400
+	id 1Fh22b-0007Ha-Oz
+	for grub-devel@gnu.org; Fri, 19 May 2006 06:17:09 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FgtZ9-00027n-Hq
-	for grub-devel@gnu.org; Thu, 18 May 2006 21:14:07 -0400
-Received: from [64.233.184.225] (helo=wr-out-0506.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FgtcM-0004na-HU
-	for grub-devel@gnu.org; Thu, 18 May 2006 21:17:26 -0400
-Received: by wr-out-0506.google.com with SMTP id 68so792384wra
-	for <grub-devel@gnu.org>; Thu, 18 May 2006 18:14:07 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=KTotLXhI9ErCFnXNzgRc5J13crB34mmOsqNdFgLRg1iKNIiKOkqC4OENuDZvvEOajROe7i7nv+cz7O+32H4rY+F1iSklRz3Gugc8BZYHP6yMBftdL0OGrBo1OPGTCN47sb20Dp2Yo+mt81nK4+93LRqqVx9ft0ZKuoZVSmw04V4=
-Received: by 10.65.113.4 with SMTP id q4mr401949qbm;
-	Thu, 18 May 2006 18:14:05 -0700 (PDT)
-Received: by 10.65.40.5 with HTTP; Thu, 18 May 2006 18:14:05 -0700 (PDT)
-Message-ID: <7ecfc990605181814t6026d81ex183cf43551ad5647@mail.gmail.com>
-Date: Fri, 19 May 2006 09:14:05 +0800
-From: "lee shaver" <lbgwjl@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: quoted-printable
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Fh22b-0007HX-MC
+	for grub-devel@gnu.org; Fri, 19 May 2006 06:17:05 -0400
+Received: from [147.175.55.175] (helo=meta.morph.sk)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fh25t-0007aU-RN
+	for grub-devel@gnu.org; Fri, 19 May 2006 06:20:30 -0400
+Received: by meta.morph.sk (Postfix, from userid 1018)
+	id D6E95731; Fri, 19 May 2006 12:16:58 +0200 (CEST)
+Date: Fri, 19 May 2006 12:16:58 +0200
+From: Lubomir Kundrak <lkundrak@skosi.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20060519101658.GC60590@meta.morph.sk>
+Mail-Followup-To: Lubomir Kundrak <lkundrak@skosi.org>,
+	The development of GRUB 2 <grub-devel@gnu.org>
+References: <20060512132007.GA88582@meta.morph.sk>
+	<200605130638.26578.okuji@enbug.org>
+	<20060518122702.GA60590@meta.morph.sk>
+	<1147959325.23666.3.camel@diesel>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Subject: grub-mkimage cannot be found?
+In-Reply-To: <1147959325.23666.3.camel@diesel>
+User-Agent: Mutt/1.4.2.1i
+Subject: Re: Debugging GRUB2 with GDB and QEMU
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,19 +43,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 May 2006 01:14:10 -0000
+X-List-Received-Date: Fri, 19 May 2006 10:17:09 -0000
 
-when I run grub-install(configure with --prefix=3D/usr) on my i386-pc,
-it report "/usr/sbin/grub-mkimage cannot be found". instead, this file
-is installed in path "/usr/bin".
-In the grub-install script:
-   grub_mkimage=3D$(prefix)/sbin/grub-mkimage
-but in the files /conf/i386-pc.mk and /conf/i386-pc,rmk:
-     bin_UTILITY=3Dgrub-mkimage
-     sbin_UTILITY=3Dgrub-setup....
-in the files i386-efi.[r]mk, like this.
+On Thu, May 18, 2006 at 08:35:25AM -0500, Hollis Blanchard wrote:
+> 
+> On Thu, 2006-05-18 at 14:27 +0200, Lubomir Kundrak wrote:
+> > On Sat, May 13, 2006 at 06:38:26AM +0200, Yoshinori K. Okuji wrote:
+> > 
+> > On i386 GCC generates full stack frames even with -O optizations.
+> > It only omits frame pointer on architectures on which it doesn't
+> > interfere with debugging.
+> > 
+> > I started a small HOWTO recently, so here is it: [1]. Enjoy :o)
+> > [1] http://NetBSD.sk/~lkundrak/misc/grub2-gdb/howto.html
+> 
+> This looks like very interesting stuff, but wouldn't it be better to put
+> this in the wiki? Please see http://grub.enbug.org.
+> 
+> -Hollis
 
-so, after I move grub-mkimage from bin_UTILITY to sbin_UTILITY and
-rebuild it, this error disappeared.
+Yeah, I thought about it, but I don't have Internet connection at home,
+so I am unable to edit it in wiki when offline, so it's easier for me
+to have it as a standalone file. If anyone wants to change anything,
+I will accept a patch for that hapilly.
+
+-- 
+  o	Lubomir Kundrak
+ *O*	<lkundrak@skosi.org>, http://skosi.org/~lkundrak/
+ (_)	SKOSI -- Slovak OpenSource Initiative
 
 
