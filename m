@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FhCpP-0004Yf-47
-	for mharc-grub-devel@gnu.org; Fri, 19 May 2006 17:48:11 -0400
+	id 1FhPdp-0005L6-0u
+	for mharc-grub-devel@gnu.org; Sat, 20 May 2006 07:29:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FhCpN-0004Ya-9d
-	for grub-devel@gnu.org; Fri, 19 May 2006 17:48:09 -0400
+	id 1FhPdn-0005L1-PZ
+	for grub-devel@gnu.org; Sat, 20 May 2006 07:29:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FhCpK-0004YL-Ey
-	for grub-devel@gnu.org; Fri, 19 May 2006 17:48:08 -0400
+	id 1FhPdm-0005J6-BS
+	for grub-devel@gnu.org; Sat, 20 May 2006 07:29:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FhCpK-0004YG-8J
-	for grub-devel@gnu.org; Fri, 19 May 2006 17:48:06 -0400
-Received: from [217.158.120.143] (helo=mail.ukfsn.org)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FhCsi-0000P6-MC
-	for grub-devel@gnu.org; Fri, 19 May 2006 17:51:36 -0400
-Received: from hardknott.home.whinlatter.ukfsn.org
-	(84-45-213-194.no-dns-yet.enta.net [84.45.213.194])
-	by mail.ukfsn.org (Postfix) with ESMTP id 91FB7E710B
-	for <grub-devel@gnu.org>; Fri, 19 May 2006 22:40:47 +0100 (BST)
-Received: from rleigh by hardknott.home.whinlatter.ukfsn.org with local (Exim
-	4.62) (envelope-from <rleigh@whinlatter.ukfsn.org>)
-	id 1FhCpG-0004Ag-EE
-	for grub-devel@gnu.org; Fri, 19 May 2006 22:48:02 +0100
-From: Roger Leigh <rleigh@whinlatter.ukfsn.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FhPdm-0005Iv-4r
+	for grub-devel@gnu.org; Sat, 20 May 2006 07:29:02 -0400
+Received: from [194.109.24.33] (helo=smtp-vbr13.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FhPhI-0004iX-H9
+	for grub-devel@gnu.org; Sat, 20 May 2006 07:32:40 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr13.xs4all.nl (8.13.6/8.13.6) with ESMTP id k4KBT0aV038586
+	for <grub-devel@gnu.org>; Sat, 20 May 2006 13:29:00 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+Mail-Copies-To: mgerards@xs4all.nl
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <7ecfc990605181814t6026d81ex183cf43551ad5647@mail.gmail.com>
-	<200605191323.27515.okuji@enbug.org>
-Date: Fri, 19 May 2006 22:47:59 +0100
-In-Reply-To: <200605191323.27515.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Fri, 19 May 2006 13:23:27 +0200")
-Message-ID: <87hd3lznxs.fsf@hardknott.home.whinlatter.ukfsn.org>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+References: <1147008423.5354.1.camel@localhost>
+	<40121130-B532-4E5C-9DC2-71E3178DF2D0@laposte.net>
+	<87iro8ptet.wl%jeroen@vrijschrift.org>
+	<200605141813.26370.okuji@enbug.org>
+From: Marco Gerards <mgerards@xs4all.nl>
+Date: Sat, 20 May 2006 13:31:38 +0200
+In-Reply-To: <200605141813.26370.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Sun, 14 May 2006 18:13:26 +0200")
+Message-ID: <87y7wx3pb9.fsf@xs4all.nl>
+User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha1; protocol="application/pgp-signature"
-Subject: Re: grub-mkimage cannot be found?
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: [PATCH] Give an error if curses isn't found
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,49 +46,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 May 2006 21:48:09 -0000
-
---=-=-=
-Content-Transfer-Encoding: quoted-printable
+X-List-Received-Date: Sat, 20 May 2006 11:29:03 -0000
 
 "Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-> On Friday 19 May 2006 03:14, lee shaver wrote:
->> when I run grub-install(configure with --prefix=3D/usr) on my i386-pc,
->> it report "/usr/sbin/grub-mkimage cannot be found". instead, this file
->> is installed in path "/usr/bin".
->> In the grub-install script:
->>    grub_mkimage=3D$(prefix)/sbin/grub-mkimage
->> but in the files /conf/i386-pc.mk and /conf/i386-pc,rmk:
->>      bin_UTILITY=3Dgrub-mkimage
->>      sbin_UTILITY=3Dgrub-setup....
->> in the files i386-efi.[r]mk, like this.
+> On Sunday 14 May 2006 16:34, Jeroen Dekkers wrote:
+>> We already check for it, but we just continue when we don't find
+>> it. Configure should abort when it doesn't find curses however. This
+>> patch gives you an error message when the curses library isn't
+>> found.
 >
-> Thank you for your report. I've fixed it right now.
+> I'm not sure if this is a good idea. Isn't it better to just skip the 
+> compilation of grub-emu, since grub-emu is not really necessary? Marco, what 
+> is your opinion?
 
-This also needs fixing up in at least these two places for powerpc.
+The only reason for grub-emu to exist is for debugging reasons.  At
+least that is how I see it.  It would be even better if grub-emu would
+not be compiled by default.
 
+--
+Marco
 
-Regards,
-Roger
-
-=2D-=20
-Roger Leigh
-                Printing on GNU/Linux?  http://gutenprint.sourceforge.net/
-                Debian GNU/Linux        http://www.debian.org/
-                GPG Public Key: 0x25BFB848.  Please sign and encrypt your m=
-ail.
-
---=-=-=
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.3 (GNU/Linux)
-
-iD8DBQFEbj0SVcFcaSW/uEgRAh9mAJ41Klww9S8Zpn8Hum4zYPFVuP5pWQCePTIu
-jO6r9Qlfxyjw8R5pDz210UY=
-=FNMW
------END PGP SIGNATURE-----
---=-=-=--
 
 
