@@ -1,33 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fj6aV-00084Z-7r
-	for mharc-grub-devel@gnu.org; Wed, 24 May 2006 23:32:39 -0400
+	id 1FjCCD-0003iB-Id
+	for mharc-grub-devel@gnu.org; Thu, 25 May 2006 05:31:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fj6aT-00084L-R0
-	for grub-devel@gnu.org; Wed, 24 May 2006 23:32:37 -0400
+	id 1FjCCB-0003hw-Ca
+	for grub-devel@gnu.org; Thu, 25 May 2006 05:31:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fj6aT-000842-5S
-	for grub-devel@gnu.org; Wed, 24 May 2006 23:32:37 -0400
+	id 1FjCCA-0003hg-3y
+	for grub-devel@gnu.org; Thu, 25 May 2006 05:31:55 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Fj6aT-00083w-04
-	for grub-devel@gnu.org; Wed, 24 May 2006 23:32:37 -0400
-Received: from [66.160.141.149] (helo=luna)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fj6f2-0000Xo-TY
-	for grub-devel@gnu.org; Wed, 24 May 2006 23:37:21 -0400
-Received: from p4 (Kingston-HSE-ppp3563402.sympatico.ca [65.93.95.45])
-	by luna (Postfix) with ESMTP id CF8B0C7A21
-	for <grub-devel@gnu.org>; Wed, 24 May 2006 23:32:35 -0400 (EDT)
-Message-ID: <002901c67fab$ddb416a0$da01a8c0@p4>
-From: "John S." <john@rockymedia.ca>
-To: <grub-devel@gnu.org>
-Date: Wed, 24 May 2006 23:32:34 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FjCC9-0003hd-Vs
+	for grub-devel@gnu.org; Thu, 25 May 2006 05:31:54 -0400
+Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FjCGn-0007Nw-C6
+	for grub-devel@gnu.org; Thu, 25 May 2006 05:36:41 -0400
+Received: from localhost (smtp1 [127.0.0.1])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id C256E70198
+	for <grub-devel@gnu.org>; Thu, 25 May 2006 12:31:52 +0300 (EEST)
+Received: from smtp1.cc.lut.fi ([127.0.0.1])
+	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id 21323-03 for <grub-devel@gnu.org>;
+	Thu, 25 May 2006 12:31:52 +0300 (EEST)
+Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
+	by smtp1.cc.lut.fi (Postfix) with ESMTP id 54D6F7015E
+	for <grub-devel@gnu.org>; Thu, 25 May 2006 12:31:51 +0300 (EEST)
+Message-ID: <4475798D.4040407@nic.fi>
+Date: Thu, 25 May 2006 12:31:57 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.5.0.2 (Windows/20060308)
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="----=_NextPart_000_0026_01C67F8A.558DD250"
-X-Priority: 3
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook Express 6.00.2900.2180
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2180
-Subject: GUI Work
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <002901c67fab$ddb416a0$da01a8c0@p4>
+In-Reply-To: <002901c67fab$ddb416a0$da01a8c0@p4>
+X-Enigmail-Version: 0.94.0.0
+Content-Type: text/plain; charset=ISO-8859-1
+X-Virus-Scanned: by lut.fi
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: GUI Work
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,44 +48,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 May 2006 03:32:38 -0000
+X-List-Received-Date: Thu, 25 May 2006 09:31:56 -0000
 
-This is a multi-part message in MIME format.
+John S. wrote:
+>  I am interested in getting involved with GRUB and was wondering what
+> work has been done on implementing a GUI for GRUB 2.
+> If anyone is working on it right now, could you please let me know how =
+I
+> can help.
 
-------=_NextPart_000_0026_01C67F8A.558DD250
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
- I am interested in getting involved with GRUB and was wondering what =
-work has been done on implementing a GUI for GRUB 2.
+I have been doing preparations for it by introducing Video API to GRUB 2
+(http://grub.enbug.org/VideoSubsystem). It is still being fine tuned,
+but basic design of the GUI could be started by now.
 
-If anyone is working on it right now, could you please let me know how I =
-can help.
+If you search archives from this mailing list you can notice some
+messages about it. Here are some links that you should check out:
+
+http://lists.gnu.org/archive/html/grub-devel/2006-04/msg00056.html
+http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00008.html
 
 Thanks,
-John S.
-------=_NextPart_000_0026_01C67F8A.558DD250
-Content-Type: text/html;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
-<HTML><HEAD>
-<META http-equiv=3DContent-Type content=3D"text/html; =
-charset=3Diso-8859-1">
-<META content=3D"MSHTML 6.00.2900.2180" name=3DGENERATOR>
-<STYLE></STYLE>
-</HEAD>
-<BODY bgColor=3D#ffffff>
-<DIV>&nbsp;I am interested in getting involved with GRUB and was =
-wondering what=20
-work has been done on implementing a GUI for GRUB 2.<BR></DIV>
-<DIV>If anyone is working on it right now, could you please let me know =
-how I=20
-can help.<BR><BR>Thanks,<BR>John S.</DIV></BODY></HTML>
-
-------=_NextPart_000_0026_01C67F8A.558DD250--
-
+Vesa J=E4=E4skel=E4inen
 
 
