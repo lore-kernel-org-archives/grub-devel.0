@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fjh0w-0008BV-K8
-	for mharc-grub-devel@gnu.org; Fri, 26 May 2006 14:26:22 -0400
+	id 1FjhcL-0002zT-Bq
+	for mharc-grub-devel@gnu.org; Fri, 26 May 2006 15:05:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fjh0u-00089L-KX
-	for grub-devel@gnu.org; Fri, 26 May 2006 14:26:20 -0400
+	id 1FjhcJ-0002ye-Jb
+	for grub-devel@gnu.org; Fri, 26 May 2006 15:04:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fjh0s-00087K-Qc
-	for grub-devel@gnu.org; Fri, 26 May 2006 14:26:19 -0400
+	id 1FjhcH-0002y0-Si
+	for grub-devel@gnu.org; Fri, 26 May 2006 15:04:59 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43)
-	id 1Fjh0q-000847-2b; Fri, 26 May 2006 14:26:16 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FjhcH-0002xc-OH
+	for grub-devel@gnu.org; Fri, 26 May 2006 15:04:57 -0400
 Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52)
-	id 1Fjh5m-0002E8-Ly; Fri, 26 May 2006 14:31:22 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FjhhE-0005gW-J4
+	for grub-devel@gnu.org; Fri, 26 May 2006 15:10:04 -0400
 Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
 	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id AE4EF3CAA659C;
-	Fri, 26 May 2006 21:58:43 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id 6E5DA3CAA659C
+	for <grub-devel@gnu.org>; Fri, 26 May 2006 22:37:27 +0200 (CEST)
 Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 960143CAA659B;
-	Fri, 26 May 2006 21:58:41 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id E5D5C3CAA659B
+	for <grub-devel@gnu.org>; Fri, 26 May 2006 22:37:26 +0200 (CEST)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
-To: grub-devel@gnu.org
-Date: Fri, 26 May 2006 20:26:10 +0200
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Fri, 26 May 2006 21:04:55 +0200
 User-Agent: KMail/1.8.2
-References: <200604221943.35240.okuji@enbug.org>
-	<200605020324.21619.okuji@enbug.org>
-	<200605060844.02009.okuji@enbug.org>
-In-Reply-To: <200605060844.02009.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="iso-8859-1"
+  charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200605262026.10804.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.500000, version=0.17.2
-Cc: bug-grub@gnu.org
-Subject: Re: Google's Summer of Code 2006
+Message-Id: <200605262104.55720.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.431376, version=0.17.2
+Subject: configure host and target
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,21 +45,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 May 2006 18:26:21 -0000
+X-List-Received-Date: Fri, 26 May 2006 19:04:59 -0000
 
-Hello,
+According to a suggestion by an autoconf developer, I think we should change 
+the build system in this way:
 
-As announced here:
+- Use "host" to represent an environment in which utilities (tools) run. This 
+is a natural interpretation of the meaning of "host" in autoconf.
 
-http://code.google.com/soc/gnu/about.html
+- Use "target" to represent a native environment in which the grub kernel and 
+modules run. This is not very natural, but a bit easier to understand.
 
-GNU GRUB has been allowed to accept Jeroen's application for LVM and RAID 
-support. Congratulations, Jeroen!
+- Use CPPFLAGS, CFLAGS, LDFLAGS, etc. for the "host". This is more intuitive.
 
-I thank all the people who submitted applications for GRUB. I hope we will 
-have chances to hack GRUB together, whether you are accepted or not.
+- Use TARGET_CPPFLAGS, TARGET_CFLAGS, etc. for the "target". Usually, the user 
+does not need to tweak these flags manually, so they are not necessary to be 
+very intuitive.
 
-Cheers,
+If there is no objection, I will work on this issue very soon.
+
 Okuji
 
 
