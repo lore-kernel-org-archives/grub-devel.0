@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fje8S-0003KD-JX
-	for mharc-grub-devel@gnu.org; Fri, 26 May 2006 11:21:56 -0400
+	id 1Fjegg-00005N-Ok
+	for mharc-grub-devel@gnu.org; Fri, 26 May 2006 11:57:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fje8Q-0003K0-Ph
-	for grub-devel@gnu.org; Fri, 26 May 2006 11:21:54 -0400
+	id 1Fjegf-000050-IZ
+	for grub-devel@gnu.org; Fri, 26 May 2006 11:57:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fje8P-0003Jk-FZ
-	for grub-devel@gnu.org; Fri, 26 May 2006 11:21:54 -0400
+	id 1Fjege-0008WF-Pm
+	for grub-devel@gnu.org; Fri, 26 May 2006 11:57:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Fje8P-0003Jh-6d
-	for grub-devel@gnu.org; Fri, 26 May 2006 11:21:53 -0400
-Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FjeDJ-0003vM-Q2
-	for grub-devel@gnu.org; Fri, 26 May 2006 11:26:58 -0400
-Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id AAF12702EF
-	for <grub-devel@gnu.org>; Fri, 26 May 2006 18:21:49 +0300 (EEST)
-Received: from smtp1.cc.lut.fi ([127.0.0.1])
-	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 12068-09 for <grub-devel@gnu.org>;
-	Fri, 26 May 2006 18:21:49 +0300 (EEST)
-Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 6299B70277
-	for <grub-devel@gnu.org>; Fri, 26 May 2006 18:21:48 +0300 (EEST)
-Message-ID: <44771D14.5050608@nic.fi>
-Date: Fri, 26 May 2006 18:21:56 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 1.5.0.2 (Windows/20060308)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Fjege-0008W8-Gh
+	for grub-devel@gnu.org; Fri, 26 May 2006 11:57:16 -0400
+Received: from [80.190.231.112] (helo=khepri.openbios.org)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FjelZ-0007bJ-7d
+	for grub-devel@gnu.org; Fri, 26 May 2006 12:02:21 -0400
+Received: from stepan by khepri.openbios.org with local (Exim 4.51)
+	id 1Fjegc-0001Ve-D3
+	for grub-devel@gnu.org; Fri, 26 May 2006 17:57:14 +0200
+Date: Fri, 26 May 2006 17:57:14 +0200
+From: Stefan Reinauer <stepan@coresystems.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <002901c67fab$ddb416a0$da01a8c0@p4> <4475798D.4040407@nic.fi>
-	<31A7CB00-4E1A-485D-922A-606650A8F410@rockymedia.ca>
-In-Reply-To: <31A7CB00-4E1A-485D-922A-606650A8F410@rockymedia.ca>
-X-Enigmail-Version: 0.94.0.0
-Content-Type: text/plain; charset=ISO-8859-1
-X-Virus-Scanned: by lut.fi
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: GUI Work
+Message-ID: <20060526155713.GA12992@coresystems.de>
+References: <000501c680c3$f6c4f9c0$0b00a8c0@yoda>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <000501c680c3$f6c4f9c0$0b00a8c0@yoda>
+X-Operating-System: Linux 2.6.16-rc3-20060213123227-smp on an x86_64
+User-Agent: Mutt/1.5.9i
+X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
+	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
+Subject: Re: Roboot's BOF
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,51 +44,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 May 2006 15:21:55 -0000
+X-List-Received-Date: Fri, 26 May 2006 15:57:17 -0000
 
-John S. wrote:
-> I'm trying to get myself started in all of this, but I have a ton of
-> questions.  You'll have to forgive me if they are obvious, but this is
-> my first time looking at the grub source.
->=20
-> Also I have never written code this low-level (on a PC) before.  My mos=
-t
-> relevant experience would probably be writing some ms-dos games, which
-> is similar but I'm assuming theres a ton of differences.  So please
-> forgive me if I don't know all of the concepts yet.
+* Eric Salomé <esalome@ctx.net> [060526 14:57]:
+> Grub legacy's lack of scripting feature, but also a need for modularity,
+> expandability + a project I care for (and personal experience among
+> other things), mix that and it gets : 
+> why not try Grub + Forth to see how it goes ?
+> 
+> Let's call it "Roboot".
+ 
+Something very similar exists already. Its called OpenBIOS. See 
+www.openbios.org for more details.
 
-You don't actually have to care too much about low-level details. What
-is required is to write "high-level" GUI using low-level systems provided=
-.
+Stefan
 
-> So here are the questions:
->=20
-> How much of the video API has been written?
-
-Bitmap support is missing from CVS, but otherwise most of the
-functionality should work. There might be some changes, but I have to
-think more on some issues raised on this list.
-
-> What exactly does the file vbe.c do?  I'm assuming it implements a VESA
-> BIOS Extension interface that we can use when writing the API
-> functions.  Please correct me if I'm wrong.  Also how much work is
-> required on this set of code?
-
-vbe.c implements VESA Bios Extension 2.0+ driver for GRUB Video
-Subsystem. You are not supposed to use this driver directly. Use Video
-API instead. It abstracts used video driver, so we can use same GUI code
-on all supported platforms.
-
-> If the API has already been started which file is it in?  if it has not=
-,
-> which file should be created for it? how about /video/i386/pc/api.c ?
-
-See video/video.c.
-
-There is also term/videoterm.c and commands/videotest.c that exercises
-Video API.
-
-Thanks,
-Vesa J=E4=E4skel=E4inen
+-- 
+coresystems GmbH • Brahmsstr. 16 • D-79104 Freiburg i. Br.
+      Tel.: +49 761 7668825 • Fax: +49 761 7664613
+Email: info@coresystems.de  • http://www.coresystems.de/
 
 
