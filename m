@@ -1,34 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FjHgU-00061H-L5
-	for mharc-grub-devel@gnu.org; Thu, 25 May 2006 11:23:34 -0400
+	id 1FjQHw-0004QA-G6
+	for mharc-grub-devel@gnu.org; Thu, 25 May 2006 20:34:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FjHgS-0005yv-8S
-	for grub-devel@gnu.org; Thu, 25 May 2006 11:23:32 -0400
+	id 1FjQHu-0004Ne-PJ
+	for grub-devel@gnu.org; Thu, 25 May 2006 20:34:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FjHgQ-0005x4-1Z
-	for grub-devel@gnu.org; Thu, 25 May 2006 11:23:31 -0400
+	id 1FjQHs-0004N6-8t
+	for grub-devel@gnu.org; Thu, 25 May 2006 20:34:45 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FjHgP-0005ww-RS
-	for grub-devel@gnu.org; Thu, 25 May 2006 11:23:29 -0400
-Received: from [147.175.55.175] (helo=meta.morph.sk)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FjHl6-000346-Me
-	for grub-devel@gnu.org; Thu, 25 May 2006 11:28:20 -0400
-Received: by meta.morph.sk (Postfix, from userid 1018)
-	id 0DFF8734; Thu, 25 May 2006 17:23:28 +0200 (CEST)
-Date: Thu, 25 May 2006 17:23:28 +0200
-From: Lubomir Kundrak <lkundrak@skosi.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FjQHs-0004N3-41
+	for grub-devel@gnu.org; Thu, 25 May 2006 20:34:44 -0400
+Received: from [66.160.141.149] (helo=luna)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FjQMe-0005ta-7u
+	for grub-devel@gnu.org; Thu, 25 May 2006 20:39:40 -0400
+Received: from [141.117.174.128] (unknown [141.117.174.128])
+	by luna (Postfix) with ESMTP id D7555C7A21
+	for <grub-devel@gnu.org>; Thu, 25 May 2006 20:34:39 -0400 (EDT)
+Mime-Version: 1.0 (Apple Message framework v746.2)
+In-Reply-To: <4475798D.4040407@nic.fi>
+References: <002901c67fab$ddb416a0$da01a8c0@p4> <4475798D.4040407@nic.fi>
+Content-Type: text/plain; charset=ISO-8859-1; delsp=yes; format=flowed
+Message-Id: <31A7CB00-4E1A-485D-922A-606650A8F410@rockymedia.ca>
+Content-Transfer-Encoding: quoted-printable
+From: "John S." <john@rockymedia.ca>
+Date: Thu, 25 May 2006 20:34:38 -0400
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20060525152328.GD12032@meta.morph.sk>
-Mail-Followup-To: Lubomir Kundrak <lkundrak@skosi.org>,
-	The development of GRUB 2 <grub-devel@gnu.org>
-References: <20060522085146.GC70384@meta.morph.sk> <87odxqma72.fsf@xs4all.nl>
-	<20060523104545.GB12032@meta.morph.sk>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20060523104545.GB12032@meta.morph.sk>
-User-Agent: Mutt/1.4.2.1i
-Subject: Re: Remote debugging GRUB over a serial line
+X-Mailer: Apple Mail (2.746.2)
+Subject: Re: GUI Work
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,23 +39,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 May 2006 15:23:32 -0000
+X-List-Received-Date: Fri, 26 May 2006 00:34:47 -0000
 
-Uff, I made a mistake -- of course following two files were
-wrongly described as newly added in the changelog.
-I am sorry for that:
+I'm trying to get myself started in all of this, but I have a ton of =20
+questions.  You'll have to forgive me if they are obvious, but this =20
+is my first time looking at the grub source.
 
-	* include/grub/i386/pc/kernel.h: 
-	(GRUB_KERNEL_MACHINE_RAW_SIZE): Portion of uncopressible code
-	grew a bit.
+Also I have never written code this low-level (on a PC) before.  My =20
+most relevant experience would probably be writing some ms-dos games, =20=
 
-	* kern/i386/pc/startup.S: (real_idt, prot_idt)
-	(real_to_prot, prot_to_real): Preservation of protected mode
-	IDT in real mode calls
+which is similar but I'm assuming theres a ton of differences.  So =20
+please forgive me if I don't know all of the concepts yet.
 
--- 
-  o	Lubomir Kundrak
- *O*	<lkundrak@skosi.org>, http://skosi.org/~lkundrak/
- (_)	SKOSI -- Slovak OpenSource Initiative
+So here are the questions:
+
+How much of the video API has been written?
+
+What exactly does the file vbe.c do?  I'm assuming it implements a =20
+VESA BIOS Extension interface that we can use when writing the API =20
+functions.  Please correct me if I'm wrong.  Also how much work is =20
+required on this set of code?
+
+If the API has already been started which file is it in?  if it has =20
+not, which file should be created for it? how about /video/i386/pc/=20
+api.c ?
+
+A ton of questions I know, but I'm a fast learner and should be =20
+caught up soon enough.
+
+
+On 25-May-06, at 5:31 AM, Vesa J=E4=E4skel=E4inen wrote:
+
+> John S. wrote:
+>>  I am interested in getting involved with GRUB and was wondering what
+>> work has been done on implementing a GUI for GRUB 2.
+>> If anyone is working on it right now, could you please let me know =20=
+
+>> how I
+>> can help.
+>
+> Hi,
+>
+> I have been doing preparations for it by introducing Video API to =20
+> GRUB 2
+> (http://grub.enbug.org/VideoSubsystem). It is still being fine tuned,
+> but basic design of the GUI could be started by now.
+>
+> If you search archives from this mailing list you can notice some
+> messages about it. Here are some links that you should check out:
+>
+> http://lists.gnu.org/archive/html/grub-devel/2006-04/msg00056.html
+> http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00008.html
+>
+> Thanks,
+> Vesa J=E4=E4skel=E4inen
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+
 
 
