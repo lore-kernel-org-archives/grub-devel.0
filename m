@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fjegg-00005N-Ok
-	for mharc-grub-devel@gnu.org; Fri, 26 May 2006 11:57:18 -0400
+	id 1FjfZA-0006oH-1e
+	for mharc-grub-devel@gnu.org; Fri, 26 May 2006 12:53:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fjegf-000050-IZ
-	for grub-devel@gnu.org; Fri, 26 May 2006 11:57:17 -0400
+	id 1FjfZ8-0006nh-4G
+	for grub-devel@gnu.org; Fri, 26 May 2006 12:53:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fjege-0008WF-Pm
-	for grub-devel@gnu.org; Fri, 26 May 2006 11:57:17 -0400
+	id 1FjfZ6-0006nV-Jl
+	for grub-devel@gnu.org; Fri, 26 May 2006 12:53:33 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Fjege-0008W8-Gh
-	for grub-devel@gnu.org; Fri, 26 May 2006 11:57:16 -0400
-Received: from [80.190.231.112] (helo=khepri.openbios.org)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FjelZ-0007bJ-7d
-	for grub-devel@gnu.org; Fri, 26 May 2006 12:02:21 -0400
-Received: from stepan by khepri.openbios.org with local (Exim 4.51)
-	id 1Fjegc-0001Ve-D3
-	for grub-devel@gnu.org; Fri, 26 May 2006 17:57:14 +0200
-Date: Fri, 26 May 2006 17:57:14 +0200
-From: Stefan Reinauer <stepan@coresystems.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20060526155713.GA12992@coresystems.de>
-References: <000501c680c3$f6c4f9c0$0b00a8c0@yoda>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <000501c680c3$f6c4f9c0$0b00a8c0@yoda>
-X-Operating-System: Linux 2.6.16-rc3-20060213123227-smp on an x86_64
-User-Agent: Mutt/1.5.9i
-X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
-	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
-Subject: Re: Roboot's BOF
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FjfZ6-0006nS-De
+	for grub-devel@gnu.org; Fri, 26 May 2006 12:53:32 -0400
+Received: from [204.127.131.116] (helo=mtiwmhc12.worldnet.att.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fjfe2-0003pz-2p
+	for grub-devel@gnu.org; Fri, 26 May 2006 12:58:38 -0400
+Received: from who7 (h-67-100-52-161.nycmny83.dynamic.covad.net[67.100.52.161])
+	by worldnet.att.net (mtiwmhc12) with SMTP
+	id <200605261653301120065163e>; Fri, 26 May 2006 16:53:30 +0000
+From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Fri, 26 May 2006 12:51:53 -0400
+Message-ID: <001a01c680e4$b3e27760$6501a8c0@who7>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6626
+In-Reply-To: <20060526155713.GA12992@coresystems.de>
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2800.1409
+Importance: Normal
+Subject: RE: Roboot's BOF
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,24 +43,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 May 2006 15:57:17 -0000
+X-List-Received-Date: Fri, 26 May 2006 16:53:34 -0000
 
-* Eric Salomé <esalome@ctx.net> [060526 14:57]:
-> Grub legacy's lack of scripting feature, but also a need for modularity,
-> expandability + a project I care for (and personal experience among
-> other things), mix that and it gets : 
-> why not try Grub + Forth to see how it goes ?
-> 
-> Let's call it "Roboot".
- 
-Something very similar exists already. Its called OpenBIOS. See 
-www.openbios.org for more details.
+Hello!
+Stefan, Eric, when I saw the earlier message, to which that you Stefan =
+made your contribution I was about to bring to the list's, and of course =
+Eric's attention your OpenBIOS project at www.openbios.org . Now seeing =
+that you have done so, I am going to call it a coincidence. And also =
+comment that like minds do think alike.
 
+Yes, Eric, you should indeed in your spare time, do look at the items =
+hosted on the OpenBIOS project pages, they make for an interesting =
+application of the Forth language to the world of the BIOS and its =
+methods.=20
+--
+Gregg C Levine hansolofalcon@worldnet.att.net
+---
+"Remember the Force will be with you. Always." Obi-Wan Kenobi=20
+
+> -----Original Message-----
+> From: grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org =
+[mailto:grub-
+> devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org] On Behalf Of =
 Stefan
+> Reinauer
+> Sent: Friday, May 26, 2006 11:57 AM
+> To: The development of GRUB 2
+> Subject: Re: Roboot's BOF
+>=20
+> * Eric Salom=C3=83=C2=A9 <esalome@ctx.net> [060526 14:57]:
+> > Grub legacy's lack of scripting feature, but also a need for =
+modularity,
+> > expandability + a project I care for (and personal experience among
+> > other things), mix that and it gets :
+> > why not try Grub + Forth to see how it goes ?
+> >
+> > Let's call it "Roboot".
+>=20
+> Something very similar exists already. Its called OpenBIOS. See
+> www.openbios.org for more details.
+>=20
+> Stefan
+>=20
+> --
+> coresystems GmbH =C3=A2=E2=82=AC=C2=A2 Brahmsstr. 16 =
+=C3=A2=E2=82=AC=C2=A2 D-79104 Freiburg i. Br.
+>       Tel.: +49 761 7668825 =C3=A2=E2=82=AC=C2=A2 Fax: +49 761 7664613
+> Email: info@coresystems.de  =C3=A2=E2=82=AC=C2=A2 =
+http://www.coresystems.de/
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
--- 
-coresystems GmbH • Brahmsstr. 16 • D-79104 Freiburg i. Br.
-      Tel.: +49 761 7668825 • Fax: +49 761 7664613
-Email: info@coresystems.de  • http://www.coresystems.de/
 
 
