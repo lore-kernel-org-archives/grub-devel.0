@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fjxc6-0000sy-Bd
-	for mharc-grub-devel@gnu.org; Sat, 27 May 2006 08:09:50 -0400
+	id 1Fk1yf-0001RG-Rm
+	for mharc-grub-devel@gnu.org; Sat, 27 May 2006 12:49:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fjxc4-0000qg-8Q
-	for grub-devel@gnu.org; Sat, 27 May 2006 08:09:48 -0400
+	id 1Fk1ye-0001Pb-1Y
+	for grub-devel@gnu.org; Sat, 27 May 2006 12:49:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fjxc1-0000nx-89
-	for grub-devel@gnu.org; Sat, 27 May 2006 08:09:46 -0400
+	id 1Fk1yc-0001Ns-2H
+	for grub-devel@gnu.org; Sat, 27 May 2006 12:49:23 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Fjxc0-0000nV-Mc
-	for grub-devel@gnu.org; Sat, 27 May 2006 08:09:44 -0400
-Received: from [194.109.24.33] (helo=smtp-vbr13.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fjxh7-0005cI-2t
-	for grub-devel@gnu.org; Sat, 27 May 2006 08:15:01 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr13.xs4all.nl (8.13.6/8.13.6) with ESMTP id k4RC9cqM089104
-	for <grub-devel@gnu.org>; Sat, 27 May 2006 14:09:40 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-Mail-Copies-To: mgerards@xs4all.nl
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <001d01c6816d$b59929d0$0b00a8c0@yoda>
-From: Marco Gerards <mgerards@xs4all.nl>
-Date: Sat, 27 May 2006 14:12:30 +0200
-In-Reply-To: <001d01c6816d$b59929d0$0b00a8c0@yoda> (Eric =?iso-8859-1?Q?Sa?=
-	=?iso-8859-1?Q?lom=E9's?= message of "Sat, 27 May 2006 11:12:42 +0200")
-Message-ID: <87d5dzfyz5.fsf@xs4all.nl>
-User-Agent: Gnus/5.1007 (Gnus v5.10.7) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Fk1yb-0001No-Ob
+	for grub-devel@gnu.org; Sat, 27 May 2006 12:49:21 -0400
+Received: from [207.152.70.127] (helo=baz.foobar-qux.org)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1Fk23l-0001vn-0v
+	for grub-devel@gnu.org; Sat, 27 May 2006 12:54:41 -0400
+Received: from baz.foobar-qux.org (localhost.foobar-qux.org [127.0.0.1])
+	by baz.foobar-qux.org (8.13.3/8.13.3) with ESMTP id k4RMxLev042867
+	for <grub-devel@gnu.org>; Sat, 27 May 2006 17:59:21 -0500 (CDT)
+	(envelope-from hde@gnu.org)
+Received: (from hde@localhost)
+	by baz.foobar-qux.org (8.13.3/8.13.3/Submit) id k4RMxK5a042864;
+	Sat, 27 May 2006 17:59:20 -0500 (CDT) (envelope-from hde@gnu.org)
+X-Authentication-Warning: baz.foobar-qux.org: hde set sender to hde@gnu.org
+	using -f
+Sender: hde@baz.foobar-qux.org
+Mail-Copies-To: hde@gnu.org
+To: grub-devel@gnu.org
+From: hde@gnu.org (Harley D. Eades III)
+Date: 27 May 2006 17:59:19 -0500
+Message-ID: <86d5dzkraw.fsf@baz.foobar-qux.org>
+User-Agent: Gnus/5.09 (Gnus v5.9.0) Emacs/21.3
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: RE : Roboot's BOF
+Content-Type: text/plain; charset=us-ascii
+Subject: RE: 226 F May 26 Yoshinori K. Okuji ( 25) [ configure host and
+	target 
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,49 +46,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 May 2006 12:09:49 -0000
+X-List-Received-Date: Sat, 27 May 2006 16:49:24 -0000
 
-Eric Salom=E9 <esalome@ctx.net> writes:
+> According to a suggestion by an autoconf developer, I think we should change 
+> the build system in this way:
+> 
+> - Use "host" to represent an environment in which utilities (tools) run. This 
+> is a natural interpretation of the meaning of "host" in autoconf.
+> 
+> - Use "target" to represent a native environment in which the grub kernel and 
+> modules run. This is not very natural, but a bit easier to understand.
+>
+> - Use CPPFLAGS, CFLAGS, LDFLAGS, etc. for the "host". This is more intuitive.
+>
+> - Use TARGET_CPPFLAGS, TARGET_CFLAGS, etc. for the "target". Usually, the user 
+> does not need to tweak these flags manually, so they are not necessary to be 
+> very intuitive.
+>
+> If there is no objection, I will work on this issue very soon.
+I like this design, it makes the build system a lot easier to
+understand.  It will also make porting to other OS's less painful. :)
 
-> But there is more than that. In fact my belief is there is a life before
-> booting OS, and a life after the OS gives up (on user=92s request or when
-> it can=92t go on any more (windows=92 blue screen)). A life full of many
-> things to do:
-> -         boot an (other) OS
-> -         connect to the net to request for Roboot=92s Web assistance
-> -         partition disks and other flavours
-> -         examine current configuration, diagnostic misfits
-> -         add a new OS in the PC=20
-> -         advertise central server of boot events
-> -         look for email incoming and decide not to boot if there=92s
-> nothing new
-> -         have a calculator, play cards, etc.
-
-Personally, I do not see how this will add anything to what GRUB 2 is
-capable of, or what we planned to change in GRUB.  With the scripting
-support planned (and partially implemented), you can do most of these
-things.  Some other more fancy things can be done by writing a module
-in C or whatever.  Please tell me if I misunderstood your goals.
-
-It would be easy to add a command to GRUB 2 that makes it possible to
-parse other languages.  What you need is a new parser.  You could
-create some new AST nodes or so and add all this to GRUB 2 from within
-your module.  All this should integrate quite well.  This way, you
-would be able to create new commands, functions, etc in another
-language.
-
-Personally I prefer to see an add-in module, even one maintained
-outside of GRUB, than a complete fork.  But you would have to keep in
-mind that we can make interface changes when we see the need for this.
-
-> I don't know what Marco, Yoshinori and others would like to do for Grub
-> 3 to X, so I just ask.
-
-First I would like to see GRUB 2 being finished.  It is not there
-yet. :-)
-
---
-Marco
-
+Nice job.
+Harley
 
 
