@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FlC5h-00073O-DP
-	for mharc-grub-devel@gnu.org; Tue, 30 May 2006 17:49:29 -0400
+	id 1FlCFG-00018U-Qe
+	for mharc-grub-devel@gnu.org; Tue, 30 May 2006 17:59:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FlC5f-00071B-5n
-	for grub-devel@gnu.org; Tue, 30 May 2006 17:49:27 -0400
+	id 1FlCFE-00018P-Sw
+	for grub-devel@gnu.org; Tue, 30 May 2006 17:59:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FlC5b-00070z-M6
-	for grub-devel@gnu.org; Tue, 30 May 2006 17:49:25 -0400
+	id 1FlCFC-00018D-Gh
+	for grub-devel@gnu.org; Tue, 30 May 2006 17:59:19 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FlC5b-00070w-GE
-	for grub-devel@gnu.org; Tue, 30 May 2006 17:49:23 -0400
-Received: from [207.152.70.127] (helo=baz.foobar-qux.org)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FlCBT-0000LJ-KZ
-	for grub-devel@gnu.org; Tue, 30 May 2006 17:55:27 -0400
-Received: from baz.foobar-qux.org (localhost.foobar-qux.org [127.0.0.1])
-	by baz.foobar-qux.org (8.13.3/8.13.3) with ESMTP id k4V3xcfD056549
-	for <grub-devel@gnu.org>; Tue, 30 May 2006 22:59:38 -0500 (CDT)
-	(envelope-from hde@gnu.org)
-Received: (from hde@localhost)
-	by baz.foobar-qux.org (8.13.3/8.13.3/Submit) id k4V3xbK8056546;
-	Tue, 30 May 2006 22:59:37 -0500 (CDT) (envelope-from hde@gnu.org)
-X-Authentication-Warning: baz.foobar-qux.org: hde set sender to hde@gnu.org
-	using -f
-Sender: hde@baz.foobar-qux.org
-Mail-Copies-To: hde@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FlCFC-00018A-Aw
+	for grub-devel@gnu.org; Tue, 30 May 2006 17:59:18 -0400
+Received: from [66.111.4.27] (helo=out3.smtp.messagingengine.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FlCL4-00017W-Nx
+	for grub-devel@gnu.org; Tue, 30 May 2006 18:05:22 -0400
+Received: from frontend3.internal (frontend3.internal [10.202.2.152])
+	by frontend1.messagingengine.com (Postfix) with ESMTP id A3BBFD6873F
+	for <grub-devel@gnu.org>; Tue, 30 May 2006 17:59:16 -0400 (EDT)
+Received: from heartbeat2.messagingengine.com ([10.202.2.161])
+	by frontend3.internal (MEProxy); Tue, 30 May 2006 17:59:17 -0400
+X-Sasl-enc: os6z77CnDwRWfDTkvqxgoEvQFosq7olLRTeMlFrWJ2nL 1149026357
+Received: from basalt-009053041185.austin.ibm.com (pixpat.austin.ibm.com
+	[192.35.232.241])
+	by mail.messagingengine.com (Postfix) with ESMTP id 624294E4
+	for <grub-devel@gnu.org>; Tue, 30 May 2006 17:59:17 -0400 (EDT)
+From: Hollis Blanchard <hollis@penguinppc.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <86r72aetee.fsf@baz.foobar-qux.org>
 References: <447CB449.9080901@nic.fi>
 	<1149023752.7177.86.camel@basalt.austin.ibm.com>
-From: hde@gnu.org (Harley D. Eades III)
-Date: 30 May 2006 22:59:37 -0500
-In-Reply-To: <1149023752.7177.86.camel@basalt.austin.ibm.com>
-Message-ID: <86r72aetee.fsf@baz.foobar-qux.org>
-User-Agent: Gnus/5.09 (Gnus v5.9.0) Emacs/21.3
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	<86r72aetee.fsf@baz.foobar-qux.org>
+Content-Type: text/plain
+Date: Tue, 30 May 2006 17:00:03 -0500
+Message-Id: <1149026404.7177.103.camel@basalt.austin.ibm.com>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.6.1 (2.6.1-1.fc5.2) 
+Content-Transfer-Encoding: 7bit
 Subject: Re: [patch] Fix for building correct code on i386-pc (CVS-HEAD)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,31 +48,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 May 2006 21:49:27 -0000
+X-List-Received-Date: Tue, 30 May 2006 21:59:21 -0000
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+On Tue, 2006-05-30 at 22:59 -0500, Harley D. Eades III wrote:
+> 
+> http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00106.html 
 
-> On Wed, 2006-05-31 at 00:08 +0300, Vesa J=C3=A4=C3=A4skel=C3=A4inen wrote:
-> > Attached patch fixes problems for compiling correct code on i386-pc...
-> > other platforms needs to be modified similarly too...
->=20
-> I'm confused by this; could you explain? If _TARGET_CFLAGS is used for
-> everything to be run on the target, perhaps we should just rename
-> _CFLAGS to _TARGET_CFLAGS.
->=20
-> Also, in the future, could you please supply best-guess code for other
-> architectures? It's ok if you don't know, but in this case it seems it
-> would be easy enough to duplicate your i386-pc.mk changes for the
-> other .mk files.
-I am also confused.  Is this keeping to the changes presented by
-Okuji?  I don't think it is best to move from CFLAGS to something
-different, this would make it odd when porting to other OS, it also
-seems off convention.=20=20
+"host" and "target" are unclear to me here. For example, grub-emu would
+be compiled for the "host", but grub itself would be for the "target"?
+When would you ever want to build things differently like that?
 
-Okuji's post:
-http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00106.html
+Or is this just so you can specify "host" build flags which are totally
+separate from "target" flags (since the target is built as a
+freestanding executable)?
 
-Cheers
-Harley
+In that case, in Vesa's patch, CFLAGS shouldn't need any of these,
+right? -fno-builtin -mrtd -mregparm=3
+
+-Hollis
+
 
 
