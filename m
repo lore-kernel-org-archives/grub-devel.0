@@ -1,32 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FklzQ-0001ot-PE
-	for mharc-grub-devel@gnu.org; Mon, 29 May 2006 13:57:16 -0400
+	id 1FlAlD-0005w0-PN
+	for mharc-grub-devel@gnu.org; Tue, 30 May 2006 16:24:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FklzO-0001iS-Qa
-	for grub-devel@gnu.org; Mon, 29 May 2006 13:57:14 -0400
+	id 1FlAlB-0005vV-Mh
+	for grub-devel@gnu.org; Tue, 30 May 2006 16:24:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FklzN-0001gd-Tw
-	for grub-devel@gnu.org; Mon, 29 May 2006 13:57:14 -0400
+	id 1FlAl9-0005vB-61
+	for grub-devel@gnu.org; Tue, 30 May 2006 16:24:12 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FklzN-0001gU-RV
-	for grub-devel@gnu.org; Mon, 29 May 2006 13:57:13 -0400
-Received: from [199.232.76.164] (helo=fencepost.gnu.org)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fkm50-0006UV-1h
-	for grub-devel@gnu.org; Mon, 29 May 2006 14:03:02 -0400
-Received: from tschwinge by fencepost.gnu.org with local (Exim 4.34)
-	id 1FklzN-0005Ew-9K
-	for grub-devel@gnu.org; Mon, 29 May 2006 13:57:13 -0400
-Date: Mon, 29 May 2006 13:57:13 -0400
-From: Thomas Schwinge <tschwinge@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20060529175713.GA29280@fencepost>
-References: <200605262104.55720.okuji@enbug.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <200605262104.55720.okuji@enbug.org>
-User-Agent: Mutt/1.5.6+20040907i
-Subject: Re: configure host and target
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FlAl9-0005v8-1c
+	for grub-devel@gnu.org; Tue, 30 May 2006 16:24:11 -0400
+Received: from [212.27.42.27] (helo=smtp1-g19.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FlAr0-0003FD-L9
+	for grub-devel@gnu.org; Tue, 30 May 2006 16:30:14 -0400
+Received: from yoda (std93-4-82-229-216-106.fbx.proxad.net [82.229.216.106])
+	by smtp1-g19.free.fr (Postfix) with ESMTP id 21E929ADFF
+	for <grub-devel@gnu.org>; Tue, 30 May 2006 22:24:08 +0200 (CEST)
+From: =?iso-8859-1?Q?Eric_Salom=E9?= <esalome@ctx.net>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Tue, 30 May 2006 22:24:08 +0200
+Message-ID: <000f01c68427$0156bb10$0b00a8c0@yoda>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.2627
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.2869
+In-Reply-To: <87d5dzfyz5.fsf@xs4all.nl>
+Importance: Normal
+Subject: RE : RE : Roboot's BOF
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,20 +43,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 May 2006 17:57:15 -0000
-
-On Fri, May 26, 2006 at 09:04:55PM +0200, Yoshinori K. Okuji wrote:
-> According to a suggestion by an autoconf developer, I think we should change 
-> the build system in this way:
-> 
-> [...]
-> 
-> If there is no objection, I will work on this issue very soon.
-
-To give some feedback: I support this idea.
+X-List-Received-Date: Tue, 30 May 2006 20:24:14 -0000
 
 
-Regards,
- Thomas
+
+> It would be easy to add a command to GRUB 2 that makes it possible to
+> parse other languages.  What you need is a new parser.  You could
+> create some new AST nodes or so and add all this to GRUB 2 from within
+> your module.  All this should integrate quite well.  This way, you
+> would be able to create new commands, functions, etc in another
+> language.
+
+I give this "integrate work" a try and so far so good. Had found nothing
+that would have been *mandatory* to change in grub 2's kernel. If I find
+on the way some good ideas to share I'll express them on this
+mailing-list for comments.=20
+
+> Personally I prefer to see an add-in module, even one maintained
+> outside of GRUB, than a complete fork.  But you would have to keep in
+> mind that we can make interface changes when we see the need for this.
+
+That's what roboot aim to be, an add-in module.
+I understand we will have to face some interface changes from time to
+time but I am ready for that too ... and that will make things even
+better.
+
+> > I don't know what Marco, Yoshinori and others would like to do for
+Grub
+> > 3 to X, so I just ask.
+>=20
+> First I would like to see GRUB 2 being finished.  It is not there
+> yet. :-)
+ =20
+> --
+> Marco
+>
+
+Well, we are all working on that part too ! and I am full of hope we are
+going to make it.
+I am quite confused with drivers dealing with BIOS, but I don't want to
+feel helpless, so I'll try to do something useful with grub-emu and let
+you know if I can work on grub's kernel (is there anything missing you'd
+like to add ?).=20
+By the way, is there anybody working on having the vbe interface working
+on grub-emu ? Any hint to help me start work on it ?
+
+
+Best regards,
+_________________________________________
+Eric Salom=E9 - Paris - France
+
+
 
 
