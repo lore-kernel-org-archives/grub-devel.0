@@ -1,34 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FlFLo-0006o2-8B
-	for mharc-grub-devel@gnu.org; Tue, 30 May 2006 21:18:20 -0400
+	id 1FlJEj-0005io-JM
+	for mharc-grub-devel@gnu.org; Wed, 31 May 2006 01:27:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FlFLm-0006nq-TW
-	for grub-devel@gnu.org; Tue, 30 May 2006 21:18:18 -0400
+	id 1FlJEg-0005iS-RC
+	for grub-devel@gnu.org; Wed, 31 May 2006 01:27:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FlFLk-0006nE-86
-	for grub-devel@gnu.org; Tue, 30 May 2006 21:18:17 -0400
+	id 1FlJEe-0005iG-FP
+	for grub-devel@gnu.org; Wed, 31 May 2006 01:27:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FlFLk-0006nA-3R
-	for grub-devel@gnu.org; Tue, 30 May 2006 21:18:16 -0400
-Received: from [64.233.162.200] (helo=nz-out-0102.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FlFRe-0005Fz-Ed
-	for grub-devel@gnu.org; Tue, 30 May 2006 21:24:22 -0400
-Received: by nz-out-0102.google.com with SMTP id k1so1052384nzf
-	for <grub-devel@gnu.org>; Tue, 30 May 2006 18:18:14 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=j9W5MbCv5J1zHQYashwx8klJQ88uUPBzm0fp4udTfPU33YvDoU74tOCEnR9IDR4Q+Qm9NpHJgQ95IBx8d7dcjncobpv0D6vKoKjiJsDIs4h/7mRFa72apTWakNjnAQiPrJ3fTPdrCZD+Pz0Sb+mdmqYYXJCrq/zOIoHeBPrmiug=
-Received: by 10.64.53.8 with SMTP id b8mr2042343qba;
-	Tue, 30 May 2006 18:18:14 -0700 (PDT)
-Received: by 10.64.49.17 with HTTP; Tue, 30 May 2006 18:18:14 -0700 (PDT)
-Message-ID: <5876e7e80605301818r2fff0c44j811a3a132983ea7b@mail.gmail.com>
-Date: Tue, 30 May 2006 20:18:14 -0500
-From: "=?ISO-8859-1?Q?Jes=FAs_Velazquez?=" <jesus.velazquez@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FlJEe-0005iD-9u
+	for grub-devel@gnu.org; Wed, 31 May 2006 01:27:12 -0400
+Received: from [130.102.149.128] (helo=mailhub2.uq.edu.au)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FlJKa-0006Jc-OD
+	for grub-devel@gnu.org; Wed, 31 May 2006 01:33:21 -0400
+Received: from smtp2.uq.edu.au (smtp2.uq.edu.au [130.102.149.129])
+	by mailhub2.uq.edu.au (8.13.6/8.13.6) with ESMTP id k4V5RA67014654
+	for <grub-devel@gnu.org>; Wed, 31 May 2006 15:27:10 +1000 (EST)
+Received: from orps-it1.research.uq.edu.au (orps-it1.research.uq.edu.au
+	[192.168.173.208])
+	by smtp2.uq.edu.au (8.13.6/8.13.6) with ESMTP id k4V5R9Xt014649
+	for <grub-devel@gnu.org>; Wed, 31 May 2006 15:27:09 +1000 (EST)
+Date: Wed, 31 May 2006 15:27:09 +1000
+From: Adam Nielsen <adam.nielsen@uq.edu.au>
 To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_1449_13033951.1149038294555"
-Subject: Initrd file not loaded
+Message-ID: <20060531152709.4fbc30b2@orps-it1.research.uq.edu.au>
+X-Mailer: Sylpheed-Claws 1.9.100 (GTK+ 2.6.1; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 2.51 on UQ Mailhub on 130.102.149.128
+Subject: grub-mkimage skipped by "make install"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,64 +42,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 31 May 2006 01:18:19 -0000
+X-List-Received-Date: Wed, 31 May 2006 05:27:14 -0000
 
-------=_Part_1449_13033951.1149038294555
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Hi all,
 
-Hi guys:
+I'm just attempting to switch from LILO to GRUB, and after running
+"make install" and trying to figure out what to do next from the old
+docs (I can't find anything that explains roughly how to install
+GRUB2, so I could be doing this wrong) I get this error:
 
-We are trying to use Grub2 for booting RedHat Enterprise Linux 4 update 2 o=
-n
-Xeon Platforms. But, we found that the initrd file is not loaded by grub an=
-d
-the kernel can't mount /. The linux kernel doesn't recognize the boot disk
-and It dies.
+  $ grub-install /dev/sda
+  /usr/sbin/grub-mkimage: Not found.
 
- Do you know how the Linux Kernel knows where the initrd file is in memory?=
-.
-Is this a known issue?, Has it happened before?.
+Copying grub-mkimage from the compilation directory to /usr/sbin fixed
+the problem (I ran ./configure --prefix=/usr) so it looks like 'make
+install' isn't copying this file.
 
-Thanks
+I just thought someone out there might like to correct this if it's
+not supposed to happen!
 
-Jes=FAs
-
-------=_Part_1449_13033951.1149038294555
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-
-<div class=3D"Section1">
-<p class=3D"MsoNormal"><font face=3D"Arial" size=3D"2"><span style=3D"FONT-=
-SIZE: 10pt; FONT-FAMILY: Arial">Hi guys:</span></font></p>
-<p class=3D"MsoNormal"><font face=3D"Arial" size=3D"2"><span style=3D"FONT-=
-SIZE: 10pt; FONT-FAMILY: Arial"></span></font></p>
-<p class=3D"MsoNormal"><font face=3D"Arial" size=3D"2"><span style=3D"FONT-=
-SIZE: 10pt; FONT-FAMILY: Arial">We are trying to use Grub2 for booting RedH=
-at Enterprise Linux 4 update 2 on Xeon Platforms. But, we found that the in=
-itrd=20
-</span></font><font face=3D"Arial" size=3D"2"><span style=3D"FONT-SIZE: 10p=
-t; FONT-FAMILY: Arial">file is not loaded by grub and the kernel can't moun=
-t /. The linux kernel doesn't recognize the boot disk and It dies.</span></=
-font>
-</p>
-<p class=3D"MsoNormal"><font face=3D"Arial" size=3D"2"><span style=3D"FONT-=
-SIZE: 10pt; FONT-FAMILY: Arial">&nbsp;</span></font><font face=3D"Arial" si=
-ze=3D"2"><span style=3D"FONT-SIZE: 10pt; FONT-FAMILY: Arial">Do you know ho=
-w the Linux Kernel knows where the initrd file is in memory?. Is this a kno=
-wn issue?, Has it happened before?.
-</span></font></p>
-<p class=3D"MsoNormal"><font face=3D"Arial" size=3D"2"><span style=3D"FONT-=
-SIZE: 10pt; FONT-FAMILY: Arial"></span></font></p>
-<p class=3D"MsoNormal"><font face=3D"Arial" size=3D"2"><span style=3D"FONT-=
-SIZE: 10pt; FONT-FAMILY: Arial">Thanks</span></font></p>
-<p class=3D"MsoNormal"><font face=3D"Arial" size=3D"2"><span style=3D"FONT-=
-SIZE: 10pt; FONT-FAMILY: Arial"></span></font></p>
-<p class=3D"MsoNormal"><font face=3D"Arial" size=3D"2"><span style=3D"FONT-=
-SIZE: 10pt; FONT-FAMILY: Arial">Jes=FAs</span></font></p></div>
-
-------=_Part_1449_13033951.1149038294555--
+Cheers,
+Adam.
 
 
