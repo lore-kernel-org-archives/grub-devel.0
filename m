@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FlCMn-00050e-Tp
-	for mharc-grub-devel@gnu.org; Tue, 30 May 2006 18:07:09 -0400
+	id 1FlEZr-0006SY-Vd
+	for mharc-grub-devel@gnu.org; Tue, 30 May 2006 20:28:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FlCMm-00050S-Fh
-	for grub-devel@gnu.org; Tue, 30 May 2006 18:07:08 -0400
+	id 1FlEZp-0006S0-Rp
+	for grub-devel@gnu.org; Tue, 30 May 2006 20:28:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FlCMk-00050G-1w
-	for grub-devel@gnu.org; Tue, 30 May 2006 18:07:07 -0400
+	id 1FlEZn-0006RL-26
+	for grub-devel@gnu.org; Tue, 30 May 2006 20:28:44 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FlCMj-00050D-RN
-	for grub-devel@gnu.org; Tue, 30 May 2006 18:07:05 -0400
-Received: from [194.109.24.25] (helo=smtp-vbr5.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FlCSc-0001ie-A3
-	for grub-devel@gnu.org; Tue, 30 May 2006 18:13:10 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr5.xs4all.nl (8.13.6/8.13.6) with ESMTP id k4UM71x3068756
-	for <grub-devel@gnu.org>; Wed, 31 May 2006 00:07:02 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FlEZm-0006RH-U1
+	for grub-devel@gnu.org; Tue, 30 May 2006 20:28:42 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FlEfg-0002Du-TZ
+	for grub-devel@gnu.org; Tue, 30 May 2006 20:34:49 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id E335E3CACA35A
+	for <grub-devel@gnu.org>; Wed, 31 May 2006 04:03:00 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 6A0AB3CACA359
+	for <grub-devel@gnu.org>; Wed, 31 May 2006 04:03:00 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Wed, 31 May 2006 02:28:39 +0200
+User-Agent: KMail/1.8.2
 References: <447CB449.9080901@nic.fi>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 31 May 2006 00:10:07 +0200
-In-Reply-To: <447CB449.9080901@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
-	=?iso-8859-1?Q?inen's?= message of "Wed,
-	31 May 2006 00:08:25 +0300")
-Message-ID: <87wtc3f9kw.fsf@xs4all.nl>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+In-Reply-To: <447CB449.9080901@nic.fi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
+Content-Disposition: inline
+Message-Id: <200605310228.39428.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.491247, version=0.17.2
 Subject: Re: [patch] Fix for building correct code on i386-pc (CVS-HEAD)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,21 +47,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 May 2006 22:07:08 -0000
+X-List-Received-Date: Wed, 31 May 2006 00:28:46 -0000
 
-Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
-
-Hi Vesa,
-
+On Tuesday 30 May 2006 23:08, Vesa J=E4=E4skel=E4inen wrote:
 > Attached patch fixes problems for compiling correct code on i386-pc...
 > other platforms needs to be modified similarly too...
 
-Isn't this also required for the kernel?  How about replacing the
-module specific CLFAGs, instead of adding TARGET_CFLAG?  I assume the
-old one isn't used anymore...
+Sorry. This is my mistake. I've fixed it differently right now.
 
---
-Marco
-
+Okuji
 
 
