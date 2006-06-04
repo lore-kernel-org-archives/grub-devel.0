@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FmsNZ-0001ZF-6S
-	for mharc-grub-devel@gnu.org; Sun, 04 Jun 2006 09:10:53 -0400
+	id 1Fmv6s-0004va-Qj
+	for mharc-grub-devel@gnu.org; Sun, 04 Jun 2006 12:05:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FmsNX-0001Xp-Qt
-	for grub-devel@gnu.org; Sun, 04 Jun 2006 09:10:51 -0400
+	id 1Fmv6r-0004un-4L
+	for grub-devel@gnu.org; Sun, 04 Jun 2006 12:05:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FmsNW-0001Vv-9q
-	for grub-devel@gnu.org; Sun, 04 Jun 2006 09:10:51 -0400
+	id 1Fmv6p-0004so-4F
+	for grub-devel@gnu.org; Sun, 04 Jun 2006 12:05:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43)
-	id 1FmsNU-0001SQ-Cf; Sun, 04 Jun 2006 09:10:48 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Fmv6p-0004sk-1J
+	for grub-devel@gnu.org; Sun, 04 Jun 2006 12:05:47 -0400
 Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52)
-	id 1FmsUP-0001qU-Jp; Sun, 04 Jun 2006 09:17:57 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FmvDl-0005L1-Ti
+	for grub-devel@gnu.org; Sun, 04 Jun 2006 12:12:58 -0400
 Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
 	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 223563CAD2FF8;
-	Sun,  4 Jun 2006 16:47:06 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id CCD793CAD3006
+	for <grub-devel@gnu.org>; Sun,  4 Jun 2006 19:42:07 +0200 (CEST)
 Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id D11783CAD2FF7;
-	Sun,  4 Jun 2006 16:47:04 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id 75F0B3CAD3005
+	for <grub-devel@gnu.org>; Sun,  4 Jun 2006 19:42:07 +0200 (CEST)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
-To: grub-devel@gnu.org, bug-grub@gnu.org
-Date: Sun, 4 Jun 2006 15:10:44 +0200
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 4 Jun 2006 18:05:44 +0200
 User-Agent: KMail/1.8.2
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200606041510.45080.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.500000, version=0.17.2
-Cc: 
-Subject: GRUB 1.94 is released
+Message-Id: <200606041805.44912.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.480085, version=0.17.2
+Subject: 64-bit cleanup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,48 +45,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Jun 2006 13:10:52 -0000
+X-List-Received-Date: Sun, 04 Jun 2006 16:05:50 -0000
 
-I'm happy to announce the release of GRUB 1.94. This is the fifth of
-our prereleases leading up to GRUB 2.0. We encourage you to try it, as
-we have done a significant amount of work towards GRUB 2. Note that this 
-release is mainly for developers who are willing to contribute to our 
-project. If you need a working solution immediately, you'd better to stick to 
-GRUB Legacy at the moment.
+I've checked in a huge patch to support 64-bit disk addressing. I modified a 
+lot of code. I also tested it a bit, but I'd appreciate if you can test it 
+more.
 
-The source distribution is available from <ftp://alpha.gnu.org/gnu/grub/>.
+My change is still not sufficient for filesystems. There are so many 
+32-bit/64-bit, signed/unsigned mixtures in filesystem code, so we need to 
+refactor the implementations very carefully (in particular, fshelp).
 
-Send any questions, ideas, bug reports to <grub-devel@gnu.org>.
+As this part can be improved gradually, I leave this code as it is for now, 
+and I will work on something else next.
 
-Here is the relevant NEWS:
-
-New in 1.94 - 2006-06-04:
-
-* Fix several serious bugs in HFS+.
-
-* Add experimental EFI support. Chainloading and Linux loading are
-  supported at the moment.
-
-* Add a new command "blocklist" to show a block list.
-
-* Use --with-platform to specify a boot environment. For now, efi,
-  ieee1275 and pc are supported.
-
-* Use the filename "kernel.elf" instead of "grubof" on ieee1275.
-
-* Install GRUB into pkglibdir instead of pkgdatadir.
-
-* Support environmental variables. You can export variables by the
-  command "export".
-
-* Remove the commands "default" and "timeout". They are now variables.
-
-* Add the commands "source" and "." to include a file.
-
-* Implement experimental Video API and a new terminal "gfxterm" based
-  on the Video API.
-
-Thanks,
 Okuji
 
 
