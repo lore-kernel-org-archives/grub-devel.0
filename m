@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FnAJv-0004sD-S4
-	for mharc-grub-devel@gnu.org; Mon, 05 Jun 2006 04:20:20 -0400
+	id 1FnKMy-000313-NR
+	for mharc-grub-devel@gnu.org; Mon, 05 Jun 2006 15:04:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FnAJu-0004rl-CZ
-	for grub-devel@gnu.org; Mon, 05 Jun 2006 04:20:18 -0400
+	id 1FnKMw-00030x-Rr
+	for grub-devel@gnu.org; Mon, 05 Jun 2006 15:04:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FnAJs-0004qv-AT
-	for grub-devel@gnu.org; Mon, 05 Jun 2006 04:20:17 -0400
+	id 1FnKMv-00030l-K0
+	for grub-devel@gnu.org; Mon, 05 Jun 2006 15:04:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FnAJr-0004qm-Qu
-	for grub-devel@gnu.org; Mon, 05 Jun 2006 04:20:15 -0400
-Received: from [64.233.182.188] (helo=nf-out-0910.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FnAQy-0000xv-3N
-	for grub-devel@gnu.org; Mon, 05 Jun 2006 04:27:36 -0400
-Received: by nf-out-0910.google.com with SMTP id a27so1630479nfc
-	for <grub-devel@gnu.org>; Mon, 05 Jun 2006 01:20:14 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:disposition-notification-to:date:from:user-agent:x-accept-language:mime-version:to:subject:content-type:content-transfer-encoding;
-	b=KnQKlyLiIRoof9e/adc3dT7mbfnElhwovi80pICZy/3yHmFBVLTIBaEfEfrLz7+YkZcaQ7mzCoyGj8+dSEwHNxjSsEThBBRrocTmgF0mQmUqNiJCDwA/bnKgDAtyWutqn+EQ2DwI3tg9wk3uxzdCJLwO/RRtXSooDn/V+FmXSMs=
-Received: by 10.49.2.11 with SMTP id e11mr2973427nfi;
-	Mon, 05 Jun 2006 01:20:14 -0700 (PDT)
-Received: from ?192.168.1.10? ( [62.203.37.71])
-	by mx.gmail.com with ESMTP id l32sm5121450nfa.2006.06.05.01.20.13;
-	Mon, 05 Jun 2006 01:20:13 -0700 (PDT)
-Message-ID: <4483E945.8060609@gmail.com>
-Date: Mon, 05 Jun 2006 10:20:21 +0200
-From: Vladimir Serbinenko <phcoder@gmail.com>
-User-Agent: Mozilla Thunderbird 1.0.6 (X11/20050804)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FnKMv-00030i-Gm
+	for grub-devel@gnu.org; Mon, 05 Jun 2006 15:04:05 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FnKU8-0007xR-2w
+	for grub-devel@gnu.org; Mon, 05 Jun 2006 15:11:32 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 2BDA93C000394
+	for <grub-devel@gnu.org>; Mon,  5 Jun 2006 22:40:54 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id E05953C000393
+	for <grub-devel@gnu.org>; Mon,  5 Jun 2006 22:40:53 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=windows-1251; format=flowed
+Date: Mon, 5 Jun 2006 21:04:02 +0200
+User-Agent: KMail/1.8.2
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Subject: MBR management
+Content-Disposition: inline
+Message-Id: <200606052104.02333.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.492627, version=0.17.2
+Subject: 1-based partition numbering
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,40 +45,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Jun 2006 08:20:18 -0000
+X-List-Received-Date: Mon, 05 Jun 2006 19:04:07 -0000
 
-Hello. I'm back after long time of inactivity. I would like to expose my 
-idea:
-Many of commercial OS have some weird conditions on where they are 
-installed (e.g. it must be installed on primary active partiotion, ...)
-and what we can do is
-1st possibility: function that transform primary<-> logical like:
-logical->primary: hang it simply at MBR
-inverse: create a extended table and hang it on this table (operation is 
-only possible if there is some place before the partition but it's 
-always the case with partitions transformed from logical)
-2nd possibility. Add grub extended partition table (e.g. on last sector 
-of first track) containing "hidden" partitions that can be transformed 
-in primary and inverse
-Pros: primary partition is on the cylinder boundary (does any OS really 
-depend on this?) and extended partition contains no primary partition 
-within it (is it really important)
-Cons: "empty" space can be emdommaged by partition tools but we can add 
-this partition support to parted
-3rd possibility 1st+2nd
-I made some proof of concept coding with grub1 (it was some time ago) 
-but one problem is that grub numbers partitions depending on its logical 
-state (so theese operations would change numbering). Possible solutions 
-that I see
-1) change partition numbering so that it numbers them in physical order
-1a) keep both numbering (e.g. (hd0,0) and (hd0,p0))
-2) partition labels
-3) save original partition numbering
-4) keep the things like they are and let the scripts handle theese 
-situations
-5) Your porposals?
+So I have changed the partition numbering to 1-based. The strategy is that we 
+use 1-based only for the string representation of a device, while keeping 
+0-based internally. I think this is more intuitive for hacking. I assume that 
+I have modified all relevant parts, but I might have missed some parts. If 
+you find anything not working well, let me know.
 
-Yours, phcoder
-
+Okuji
 
 
