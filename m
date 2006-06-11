@@ -1,35 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Focsd-0004N5-GM
-	for mharc-grub-devel@gnu.org; Fri, 09 Jun 2006 05:02:11 -0400
+	id 1FpRrz-00028h-7r
+	for mharc-grub-devel@gnu.org; Sun, 11 Jun 2006 11:28:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Focsb-0004Mq-SC
-	for grub-devel@gnu.org; Fri, 09 Jun 2006 05:02:09 -0400
+	id 1FpRrx-00028c-B4
+	for grub-devel@gnu.org; Sun, 11 Jun 2006 11:28:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FocsZ-0004M2-9u
-	for grub-devel@gnu.org; Fri, 09 Jun 2006 05:02:08 -0400
+	id 1FpRrv-00026C-PJ
+	for grub-devel@gnu.org; Sun, 11 Jun 2006 11:28:52 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FocsZ-0004Lz-3a
-	for grub-devel@gnu.org; Fri, 09 Jun 2006 05:02:07 -0400
-Received: from [212.17.35.167] (helo=yzordderrex.lincor.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fod0Z-0006SU-DG
-	for grub-devel@gnu.org; Fri, 09 Jun 2006 05:10:23 -0400
-Received: from jumpgate ([84.203.137.218] helo=[192.168.2.25])
-	by yzordderrex.lincor.com with asmtp (Exim 3.35 #1 (Debian))
-	id 1FocsR-0005Qz-00
-	for <grub-devel@gnu.org>; Fri, 09 Jun 2006 10:01:59 +0100
-Message-ID: <4489389D.7010903@draigBrady.com>
-Date: Fri, 09 Jun 2006 10:00:13 +0100
-From: =?ISO-8859-1?Q?P=E1draig_Brady?= <P@draigBrady.com>
-User-Agent: Mozilla Thunderbird 1.0.8 (X11/20060502)
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FpRrv-00025x-JQ
+	for grub-devel@gnu.org; Sun, 11 Jun 2006 11:28:51 -0400
+Received: from [207.152.70.127] (helo=baz.foobar-qux.org)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FpS0R-0007ih-LF
+	for grub-devel@gnu.org; Sun, 11 Jun 2006 11:37:40 -0400
+Received: from baz.foobar-qux.org (localhost.foobar-qux.org [127.0.0.1])
+	by baz.foobar-qux.org (8.13.3/8.13.3) with ESMTP id k5BFSmwu040170
+	for <grub-devel@gnu.org>; Sun, 11 Jun 2006 10:28:48 -0500 (CDT)
+	(envelope-from hde@foobar-qux.org)
+Received: (from hde@localhost)
+	by baz.foobar-qux.org (8.13.3/8.13.3/Submit) id k5BFSjKs040167;
+	Sun, 11 Jun 2006 10:28:45 -0500 (CDT)
+	(envelope-from hde@foobar-qux.org)
+X-Authentication-Warning: baz.foobar-qux.org: hde set sender to
+	hde@foobar-qux.org using -f
+Sender: hde@baz.foobar-qux.org
+Mail-Copies-To: hde@gnu.org
+To: grub-devel@gnu.org
+From: hde@foobar-qux.org (Harley D. Eades III)
+Date: 11 Jun 2006 10:28:44 -0500
+Message-ID: <86mzcju2xf.fsf@baz.foobar-qux.org>
+User-Agent: Gnus/5.09 (Gnus v5.9.0) Emacs/21.3
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4486048D.30405@emmenlauer.de>	<87k67txs3j.wl%jeroen@vrijschrift.org>	<4486FA90.6020604@emmenlauer.de>	<873bef8g0g.wl%jeroen@vrijschrift.org>
-	<4488C6CB.4080303@emmenlauer.de>
-In-Reply-To: <4488C6CB.4080303@emmenlauer.de>
-X-Enigmail-Version: 0.92.1.0
-Content-Type: multipart/mixed; boundary="------------000604090508040703010103"
-Subject: Re: making grub completely silent
+Content-Type: text/plain; charset=us-ascii
+Subject: Patch for successful compilation on FreeBSD Release-6.1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,182 +46,134 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Jun 2006 09:02:10 -0000
+X-List-Received-Date: Sun, 11 Jun 2006 15:28:53 -0000
 
-This is a multi-part message in MIME format.
---------------000604090508040703010103
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 8bit
+Hello,
+        I managed to work up a small patch for grub2.  She makes it
+        possible to build grub2 on FreeBSD Release-6.1.  There is one
+        thing I am not sure on. In configure.ac I had to move the
+        lines which restore the compiler flags above the checks for
+        _start etc..see the patch.  I would like as much
+        feedback as possible.  Thanks. :)
 
-Mario Emmenlauer wrote:
-> 
-> Hello,
-> 
-> this is a continued thread from bug-grub@gnu.org. I have taken
-> it here (thanks Jerome) where it seems to suit better.
-> 
-> A short abstract:
-> I'd like to have an option to make grub be less verbose.
-> I was thinking about an numeric verbosity level that would
-> control how 'severe' a message needs to be to be shown.
-> 
-> I spent an hour thinking how to convince you that this will
-> prove useful, and wrote a long and boring passage :-)
-> 
-> The short essence is: why not? I'm creating an embedded device,
-> and the message just bugs me. Other users might agree. Maybe
-> not. But I would implement it myself, and unless you mind the
-> ten to fifteen lines of extra code I hope you will think about
-> taking it into grub? It would supersede the 'silent'-function,
-> so it might even make some code redundant.
-> 
-> I'm hoping for a discussion and for some guidance on how you
-> would want it implemented.
 
-For reference I did the attached diff
-against grub1 to shut it up.
 
-Pádraig.
+2006-06-10  Harley D. Eades III  <hde@gnu.org>
 
---------------000604090508040703010103
-Content-Type: text/x-patch;
- name="grub-0.93-silent.diff"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub-0.93-silent.diff"
+        * configure.ac: Check for <malloc.h>.  Check for memalign().
+        * include/grub/util/misc.h: Include <unistd.h>.
+        * util/grub-emu.c [HAVE_MALLOC_H]: Include <malloc.h>.
+        * util/misc.c: Likewise.
+        (grub_memalign) [!HAVE_MEMALIGN]: Don't call memalign, but
+        generate an error instead.
 
-diff -Naur -Naru grub-0.93/stage1/stage1.S grub-0.93-pb/stage1/stage1.S
---- grub-0.93/stage1/stage1.S	2002-09-08 01:58:08.000000000 +0000
-+++ grub-0.93-pb/stage1/stage1.S	2005-08-15 07:14:25.000000000 +0000
-@@ -30,7 +30,8 @@
- #define ABS(x) (x-_start+0x7c00)
+diff --exclude=CVS --exclude=configure --exclude=config.log
+--exclude=config.h.in -ru grub2/configure.ac grub2Hacked/configure.ac
+--- grub2/configure.ac  Mon May 29 19:32:29 2006
++++ grub2Hacked/configure.ac    Mon Jun  5 15:50:36 2006
+@@ -122,6 +122,15 @@
+ AC_CHECK_SIZEOF(void *)
+ AC_CHECK_SIZEOF(long)
  
- 	/* Print message string */
--#define MSG(x)	movw $ABS(x), %si; call message
-+#define MSG(x)
-+#define MSGERR(x)	movw $ABS(x), %si; call message
++# BSD checks. 
++AC_CHECK_HEADER([malloc.h],
++               [AC_DEFINE(HAVE_MALLOC_H, [], 
++               [Define to 1 if you have the malloc.h header file.])],
+,)
++
++AC_CHECK_FUNC([memalign], 
++             [AC_DEFINE(HAVE_MEMALIGN, [], 
++             [Define to 1 if you have the memalign function.])], ,)
++
+ if test "x$host_m32" = x1; then
+   # Force 32-bit mode.
+   CFLAGS="$CFLAGS -m32"
+@@ -232,6 +241,12 @@
+ AC_SUBST(TARGET_CPPFLAGS)
+ AC_SUBST(TARGET_LDFLAGS)
  
- 	/* XXX:	binutils-2.9.1.0.x doesn't produce a short opcode for this. */
- #define	MOV_MEM_TO_AL(x)	.byte 0xa0;  .word x
-@@ -364,24 +365,24 @@
-  * BIOS Geometry translation error (past the end of the disk geometry!).
++# Restore the flags.
++CC="$tmp_CC"
++CFLAGS="$tmp_CFLAGS"
++CPPFLAGS="$tmp_CPPFLAGS"
++LDFLAGS="$tmp_LDFLAGS"
++
+ # Defined in aclocal.m4.
+ grub_PROG_OBJCOPY_ABSOLUTE
+ grub_ASM_USCORE
+@@ -246,12 +261,6 @@
+ else
+   AC_DEFINE([NESTED_FUNC_ATTR], [], [Catch gcc bug])
+ fi
+-
+-# Restore the flags.
+-CC="$tmp_CC"
+-CFLAGS="$tmp_CFLAGS"
+-CPPFLAGS="$tmp_CPPFLAGS"
+-LDFLAGS="$tmp_LDFLAGS"
+ 
+ # Check for options.
+ AC_ARG_ENABLE([mm-debug], 
+diff --exclude=CVS --exclude=configure --exclude=config.log
+ --exclude=config.h.in -ru grub2/include/grub/util/misc.h
+ grub2Hacked/include/grub/util/misc.h
+--- grub2/include/grub/util/misc.h      Mon Feb 14 18:07:01 2005
++++ grub2Hacked/include/grub/util/misc.h        Mon Jun  5 15:25:38
+ 2006
+@@ -23,6 +23,7 @@
+ #include <stdlib.h>
+ #include <stdio.h>
+ #include <setjmp.h>
++#include <unistd.h>
+ 
+ extern char *progname;
+ extern int verbosity;
+diff --exclude=CVS --exclude=configure --exclude=config.log
+ --exclude=config.h.in -ru grub2/util/grub-emu.c
+ grub2Hacked/util/grub-emu.c
+--- grub2/util/grub-emu.c       Wed Apr 26 16:58:36 2006
++++ grub2Hacked/util/grub-emu.c Mon Jun  5 15:26:30 2006
+@@ -18,7 +18,11 @@
   */
- geometry_error:
--	MSG(geometry_error_string)
-+	MSGERR(geometry_error_string)
- 	jmp	general_error
  
- /*
-  * Disk probe failure.
-  */
- hd_probe_error:
--	MSG(hd_probe_error_string)
-+	MSGERR(hd_probe_error_string)
- 	jmp	general_error
+ #include <stdlib.h>
++
++#ifdef HAVE_MALLOC_H
+ #include <malloc.h>
++#endif
++
+ #include <sys/stat.h>
+ #include <argp.h>
+ #include <string.h>
+diff --exclude=CVS --exclude=configure --exclude=config.log
+--exclude=config.h.in -ru grub2/util/misc.c grub2Hacked/util/misc.c
+--- grub2/util/misc.c   Sun Apr 23 08:37:36 2006
++++ grub2Hacked/util/misc.c     Mon Jun  5 15:28:12 2006
+@@ -24,7 +24,11 @@
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <sys/time.h>
++
++#ifdef HAVE_MALLOC_H
+ #include <malloc.h>
++#endif 
++
+ #include <unistd.h>
  
- /*
-  * Read error on the disk.
-  */
- read_error:
--	MSG(read_error_string)
-+	MSGERR(read_error_string)
- 
- general_error:
--	MSG(general_error_string)
-+	MSGERR(general_error_string)
- 
- /* go here when you need to stop the machine hard after an error condition */
- stop:	jmp	stop
-@@ -457,7 +458,7 @@
- /*
-  * Floppy disk probe failure.
-  */
--	MSG(fd_probe_error_string)
-+	MSGERR(fd_probe_error_string)
- 	jmp	general_error
- 
- fd_probe_error_string:	.string "Floppy"
-diff -Naur -Naru grub-0.93/stage2/char_io.c grub-0.93-pb/stage2/char_io.c
---- grub-0.93/stage2/char_io.c	2002-12-02 23:49:07.000000000 +0000
-+++ grub-0.93-pb/stage2/char_io.c	2005-08-15 07:18:22.000000000 +0000
-@@ -94,9 +94,9 @@
-   if (errnum > ERR_NONE && errnum < MAX_ERR_NUM)
- #ifndef STAGE1_5
-     /* printf("\7\n %s\n", err_list[errnum]); */
--    printf ("\nError %u: %s\n", errnum, err_list[errnum]);
-+    grub_printf_error ("\nError %u: %s\n", errnum, err_list[errnum]);
- #else /* STAGE1_5 */
--    printf ("Error %u\n", errnum);
-+    grub_printf_error ("Error %u\n", errnum);
- #endif /* STAGE1_5 */
- }
- 
-@@ -150,7 +150,7 @@
- }
- 
- void
--grub_printf (const char *format,...)
-+grub_printf_error (const char *format,...)
+ #include <grub/util/misc.h>
+@@ -228,8 +232,13 @@
+ grub_memalign (grub_size_t align, grub_size_t size)
  {
-   int *dataptr = (int *) &format;
-   char c, str[16];
-diff -Naur -Naru grub-0.93/stage2/shared.h grub-0.93-pb/stage2/shared.h
---- grub-0.93/stage2/shared.h	2002-12-02 23:15:12.000000000 +0000
-+++ grub-0.93-pb/stage2/shared.h	2005-08-15 07:14:25.000000000 +0000
-@@ -362,6 +364,9 @@
- #define strcpy grub_strcpy
- #endif /* WITHOUT_LIBC_STUBS */
- 
-+#undef printf
-+#define printf(x, ...)
-+#define grub_printf(x, ...)
- 
- #ifndef ASM_FILE
- /*
-@@ -849,7 +854,7 @@
- #endif
- 
- /* C library replacement functions with identical semantics. */
--void grub_printf (const char *format,...);
-+void grub_printf_error (const char *format,...);
- int grub_sprintf (char *buffer, const char *format, ...);
- int grub_tolower (int c);
- int grub_isspace (int c);
-diff -Naur -Naru grub-0.93/stage2/start.S grub-0.93-pb/stage2/start.S
---- grub-0.93/stage2/start.S	2001-12-30 08:23:16.000000000 +0000
-+++ grub-0.93-pb/stage2/start.S	2005-08-15 07:14:25.000000000 +0000
-@@ -38,7 +38,8 @@
- #endif /* STAGE1_5 */
- 	
- 	/* Print message string */
--#define MSG(x)	movw $ABS(x), %si; call message
-+#define MSG(x)
-+#define MSGERR(x)	movw $ABS(x), %si; call message
- 
- 	.file	"start.S"
- 
-@@ -323,17 +440,17 @@
-  * BIOS Geometry translation error (past the end of the disk geometry!).
-  */
- geometry_error:
--	MSG(geometry_error_string)
-+	MSGERR(geometry_error_string)
- 	jmp	general_error
- 
- /*
-  * Read error on the disk.
-  */
- read_error:
--	MSG(read_error_string)
-+	MSGERR(read_error_string)
- 
- general_error:
--	MSG(general_error_string)
-+	MSGERR(general_error_string)
- 
- /* go here when you need to stop the machine hard after an error condition */
- stop:	jmp	stop
-
---------------000604090508040703010103--
+   void *p;
+-  
++
++#ifdef HAVE_MEMALIGN
+   p = memalign (align, size);
++#else
++  grub_util_error ("memalign not available");
++#endif
++  
+   if (! p)
+     grub_util_error ("out of memory");
 
 
