@@ -1,41 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FqGo2-0002vg-0D
-	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2006 17:52:14 -0400
+	id 1FqHlc-00039d-UM
+	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2006 18:53:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FqGo0-0002te-De
-	for grub-devel@gnu.org; Tue, 13 Jun 2006 17:52:12 -0400
+	id 1FqHlb-00038F-QU
+	for grub-devel@gnu.org; Tue, 13 Jun 2006 18:53:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FqGny-0002ql-2F
-	for grub-devel@gnu.org; Tue, 13 Jun 2006 17:52:11 -0400
+	id 1FqHla-00035j-26
+	for grub-devel@gnu.org; Tue, 13 Jun 2006 18:53:47 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FqGnx-0002qb-Sl
-	for grub-devel@gnu.org; Tue, 13 Jun 2006 17:52:09 -0400
-Received: from [207.152.70.127] (helo=baz.foobar-qux.org)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1FqGwz-0005gL-Ei
-	for grub-devel@gnu.org; Tue, 13 Jun 2006 18:01:29 -0400
-Received: from baz.foobar-qux.org (localhost.foobar-qux.org [127.0.0.1])
-	by baz.foobar-qux.org (8.13.3/8.13.3) with ESMTP id k5DLq6mZ055323
-	for <grub-devel@gnu.org>; Tue, 13 Jun 2006 16:52:06 -0500 (CDT)
-	(envelope-from hde@foobar-qux.org)
-Received: (from hde@localhost)
-	by baz.foobar-qux.org (8.13.3/8.13.3/Submit) id k5DLq54Y055318;
-	Tue, 13 Jun 2006 16:52:05 -0500 (CDT)
-	(envelope-from hde@foobar-qux.org)
-X-Authentication-Warning: baz.foobar-qux.org: hde set sender to
-	hde@foobar-qux.org using -f
-Sender: hde@baz.foobar-qux.org
-Mail-Copies-To: hde@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FqHlZ-00035a-Sq
+	for grub-devel@gnu.org; Tue, 13 Jun 2006 18:53:45 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FqHuc-000258-CU
+	for grub-devel@gnu.org; Tue, 13 Jun 2006 19:03:06 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id F3C2D3CD149EE
+	for <grub-devel@gnu.org>; Wed, 14 Jun 2006 02:34:07 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id AD8113CD149EC
+	for <grub-devel@gnu.org>; Wed, 14 Jun 2006 02:34:05 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Wed, 14 Jun 2006 00:53:40 +0200
+User-Agent: KMail/1.8.2
 References: <868xo2tmpl.fsf@baz.foobar-qux.org>
 	<200606132001.34248.okuji@enbug.org>
-From: hde@foobar-qux.org (Harley D. Eades III)
-Date: 13 Jun 2006 16:52:04 -0500
-In-Reply-To: <200606132001.34248.okuji@enbug.org>
-Message-ID: <86r71sraez.fsf@baz.foobar-qux.org>
-User-Agent: Gnus/5.09 (Gnus v5.9.0) Emacs/21.3
+	<86r71sraez.fsf@baz.foobar-qux.org>
+In-Reply-To: <86r71sraez.fsf@baz.foobar-qux.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200606140053.40705.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.070797, version=0.17.2
 Subject: Re: Patch for successful compilation on FreeBSD Release-6.1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,71 +49,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jun 2006 21:52:12 -0000
+X-List-Received-Date: Tue, 13 Jun 2006 22:53:48 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Tuesday 13 June 2006 23:52, Harley D. Eades III wrote:
+> off_t is defined here on FreeBSD.
 
-> On Monday 12 June 2006 17:31, Harley D. Eades III wrote:
-> > --- grub2/configure.ac  Sun Jun 11 17:49:23 2006
-> > +++ grub2Hacked/configure.ac    Sun Jun 11 17:55:34 2006
-> > @@ -121,6 +121,15 @@
-> >  AC_CHECK_SIZEOF(void *)
-> >  AC_CHECK_SIZEOF(long)
-> >
-> > +# BSD checks.
-> > +AC_CHECK_HEADER([malloc.h],
-> > +               [AC_DEFINE(HAVE_MALLOC_H, [],
-> > +               [Define to 1 if you have the malloc.h header file.])],
-> > ,)
-> > +
-> 
-> Please use AC_CHECK_HEADERS instead. Usually, you don't have to use 
-> AC_CHECK_HEADER. See the autoconf manual for more details.
-ok
+I understand.
 
-> 
-> > +AC_CHECK_FUNC([memalign],
-> > +             [AC_DEFINE(HAVE_MEMALIGN, [],
-> > +             [Define to 1 if you have the memalign function.])], ,)
-> > +
-ok
+> I am not adding the include.  All I added was the #if statement so
+> this is not included on FreeBSD.  So you are correct about the header
+> file not being used on FreeBSD, because it's not. :)  IIRC, GNU/Linux
+> does define memalign in malloc.h though, so this could be the reason
+> it has been included already.
 
-> Likewise, please use AC_CHECK_FUNCS instead.
-> 
-> > --- grub2/include/grub/util/misc.h      Mon Feb 14 18:07:01 2005
-> > +++ grub2Hacked/include/grub/util/misc.h        Mon Jun  5 15:25:38
-> > 2006
-> > @@ -23,6 +23,7 @@
-> >  #include <stdlib.h>
-> >  #include <stdio.h>
-> >  #include <setjmp.h>
-> > +#include <unistd.h>
-> 
-> Can you tell me why it is necessary to include unistd.h here?
-off_t is defined here on FreeBSD.
- 
-> > --- grub2/util/grub-emu.c       Wed Apr 26 16:58:36 2006
-> > +++ grub2Hacked/util/grub-emu.c Mon Jun  5 15:26:30 2006
-> > @@ -18,7 +18,11 @@
-> >   */
-> >
-> >  #include <stdlib.h>
-> > +
-> > +#ifdef HAVE_MALLOC_H
-> >  #include <malloc.h>
-> > +#endif
-> > +
-> 
-> I don't know why it is necessary to include malloc.h. IIRC, FreeBSD does not 
-> use malloc.h since 4.2 or something. In fact, other projects, such as KDE, 
-> stop including malloc.h in all platforms. Can you elaborate on this change?
-I am not adding the include.  All I added was the #if statement so
-this is not included on FreeBSD.  So you are correct about the header
-file not being used on FreeBSD, because it's not. :)  IIRC, GNU/Linux
-does define memalign in malloc.h though, so this could be the reason
-it has been included already.
+You are right. I've checked in my own fix for this problem. Since recent 
+FreeBSD supports posix_memalign, I think mine is a bit better. Can you 
+confirm that this works on FreeBSD?
 
-Cheers
-Harley
+BTW, I am afraid that there are some more dependencies on glibc, such as argp. 
+How do you deal with those?
+
+Thanks,
+Okuji
 
 
