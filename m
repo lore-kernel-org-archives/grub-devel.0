@@ -1,34 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fq9Sl-0005RA-EL
-	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2006 10:01:47 -0400
+	id 1FqDCv-0003MW-PW
+	for mharc-grub-devel@gnu.org; Tue, 13 Jun 2006 14:01:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fq9Si-0005Ko-1q
-	for grub-devel@gnu.org; Tue, 13 Jun 2006 10:01:44 -0400
+	id 1FqDCu-0003Kv-Pr
+	for grub-devel@gnu.org; Tue, 13 Jun 2006 14:01:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fq9Sg-0005IR-6E
-	for grub-devel@gnu.org; Tue, 13 Jun 2006 10:01:43 -0400
+	id 1FqDCs-0003Kf-Rf
+	for grub-devel@gnu.org; Tue, 13 Jun 2006 14:01:40 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Fq9Sf-0005I4-V0
-	for grub-devel@gnu.org; Tue, 13 Jun 2006 10:01:42 -0400
-Received: from [207.69.195.66] (helo=pop-canoe.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fq9bd-0007Xb-83
-	for grub-devel@gnu.org; Tue, 13 Jun 2006 10:10:57 -0400
-Received: from user-0vvde2g.cable.mindspring.com ([63.246.184.80]
-	helo=[192.168.0.103])
-	by pop-canoe.atl.sa.earthlink.net with esmtp (Exim 3.36 #10)
-	id 1Fq9Sf-0007NN-00
-	for grub-devel@gnu.org; Tue, 13 Jun 2006 10:01:41 -0400
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FqDCs-0003Kc-Nh
+	for grub-devel@gnu.org; Tue, 13 Jun 2006 14:01:38 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FqDLs-0003ha-9i
+	for grub-devel@gnu.org; Tue, 13 Jun 2006 14:10:56 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id CCD633CD149E6
+	for <grub-devel@gnu.org>; Tue, 13 Jun 2006 21:41:54 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 5AB913CD149DB
+	for <grub-devel@gnu.org>; Tue, 13 Jun 2006 21:41:54 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <448EB6E5.9070300@raulete.net>
-References: <448EB6E5.9070300@raulete.net>
-Content-Type: text/plain
-Date: Tue, 13 Jun 2006 09:01:38 -0500
-Message-Id: <1150207298.11076.4.camel@diesel>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.1 (2.6.1-1.fc5.2) 
+Date: Tue, 13 Jun 2006 20:01:33 +0200
+User-Agent: KMail/1.8.2
+References: <868xo2tmpl.fsf@baz.foobar-qux.org>
+In-Reply-To: <868xo2tmpl.fsf@baz.foobar-qux.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-Subject: Re: test -e command for grub2
+Content-Disposition: inline
+Message-Id: <200606132001.34248.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.492716, version=0.17.2
+Subject: Re: Patch for successful compilation on FreeBSD Release-6.1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,56 +47,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Jun 2006 14:01:44 -0000
+X-List-Received-Date: Tue, 13 Jun 2006 18:01:41 -0000
 
-On Tue, 2006-06-13 at 15:00 +0200, adrian15 wrote:
-> I attach then new test.c for grub2. (I worked from Grub 1.94 version).
-> 
-> It only implements the test -e feature.
-> I haven't been able to check it. ./configure says something about a LZO
-> version.
+On Monday 12 June 2006 17:31, Harley D. Eades III wrote:
+> --- grub2/configure.ac  Sun Jun 11 17:49:23 2006
+> +++ grub2Hacked/configure.ac    Sun Jun 11 17:55:34 2006
+> @@ -121,6 +121,15 @@
+>  AC_CHECK_SIZEOF(void *)
+>  AC_CHECK_SIZEOF(long)
+>
+> +# BSD checks.
+> +AC_CHECK_HEADER([malloc.h],
+> +               [AC_DEFINE(HAVE_MALLOC_H, [],
+> +               [Define to 1 if you have the malloc.h header file.])],
+> ,)
+> +
 
-You haven't even compiled it? Perhaps you should install the LZO
-libraries you need.
+Please use AC_CHECK_HEADERS instead. Usually, you don't have to use 
+AC_CHECK_HEADER. See the autoconf manual for more details.
 
-> 1) Why cat uses the file = grub_gzfile_open (args[0], 1); sentence to
-> check if a file can be opened or not? Is it cat supposed to cat also
-> gzipped files?
+> +AC_CHECK_FUNC([memalign],
+> +             [AC_DEFINE(HAVE_MEMALIGN, [],
+> +             [Define to 1 if you have the memalign function.])], ,)
+> +
 
-I guess so.
+Likewise, please use AC_CHECK_FUNCS instead.
 
-> Is it better for me to use grub_gzfile_open on my test command?
+> --- grub2/include/grub/util/misc.h      Mon Feb 14 18:07:01 2005
+> +++ grub2Hacked/include/grub/util/misc.h        Mon Jun  5 15:25:38
+> 2006
+> @@ -23,6 +23,7 @@
+>  #include <stdlib.h>
+>  #include <stdio.h>
+>  #include <setjmp.h>
+> +#include <unistd.h>
 
-Probably not, since you're just testing for existence.
+Can you tell me why it is necessary to include unistd.h here?
 
-> 2) I've done this:
-> 
-> static const struct grub_arg_option options[] =
->     {
->       {"file", 'e', 0, "test if a file exists", 0, 0},
->       {0, 0, 0, 0, 0, 0}
->     };
-> 
-> copying-pasting from search.c but I do not understand it too much... if
-> this is repeated in test.c and search.c the compiler should complain...
-> isn't it ?
+> --- grub2/util/grub-emu.c       Wed Apr 26 16:58:36 2006
+> +++ grub2Hacked/util/grub-emu.c Mon Jun  5 15:26:30 2006
+> @@ -18,7 +18,11 @@
+>   */
+>
+>  #include <stdlib.h>
+> +
+> +#ifdef HAVE_MALLOC_H
+>  #include <malloc.h>
+> +#endif
+> +
 
-No, it's static.
+I don't know why it is necessary to include malloc.h. IIRC, FreeBSD does not 
+use malloc.h since 4.2 or something. In fact, other projects, such as KDE, 
+stop including malloc.h in all platforms. Can you elaborate on this change?
 
-> 3) And you're free to tell to only attach patchs instead of the full 
-> file... and you're free to tell me an url for a gnu c syntax or 
-> convention as far as I do not know if the gnu project has any. And, of 
-> course, tell me if it compiles or not.
-
-Google for GNU Coding Style. Then, since that document is incomplete,
-you will need to mimic the style you see elsewhere in GRUB.
-
-> P.S.: I am going to update from Knoppix 4 to Knoppix 5 soon and I think 
-> I won't hae the lzo problem.
-
-Try installing the LZO development package on Knoppix 4.
-
--Hollis
-
+Thanks,
+Okuji
 
 
