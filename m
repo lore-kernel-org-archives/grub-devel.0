@@ -1,43 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fv7b4-0005nE-2L
-	for mharc-grub-devel@gnu.org; Tue, 27 Jun 2006 03:02:54 -0400
+	id 1FvUbQ-0002tA-MZ
+	for mharc-grub-devel@gnu.org; Wed, 28 Jun 2006 03:36:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fv7b2-0005me-Tp
-	for grub-devel@gnu.org; Tue, 27 Jun 2006 03:02:52 -0400
+	id 1FvUbP-0002sp-68
+	for grub-devel@gnu.org; Wed, 28 Jun 2006 03:36:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fv7b1-0005mR-PO
-	for grub-devel@gnu.org; Tue, 27 Jun 2006 03:02:52 -0400
+	id 1FvUbL-0002pP-1U
+	for grub-devel@gnu.org; Wed, 28 Jun 2006 03:36:45 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Fv7b1-0005mM-MJ
-	for grub-devel@gnu.org; Tue, 27 Jun 2006 03:02:51 -0400
-Received: from [217.72.192.234] (helo=fmmailgate03.web.de)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fv7n4-0002Ve-8c
-	for grub-devel@gnu.org; Tue, 27 Jun 2006 03:15:18 -0400
-Received: from smtp08.web.de (fmsmtp08.dlan.cinetic.de [172.20.5.216])
-	by fmmailgate03.web.de (Postfix) with ESMTP id D3A6951EAF1
-	for <grub-devel@gnu.org>; Tue, 27 Jun 2006 09:02:49 +0200 (CEST)
-Received: from [87.78.67.228] (helo=xdsl-87-78-67-228.netcologne.de)
-	by smtp08.web.de with esmtp (TLSv1:EXP1024-RC4-SHA:128)
-	(WEB.DE 4.107 #114) id 1Fv7az-0007D7-00
-	for grub-devel@gnu.org; Tue, 27 Jun 2006 09:02:49 +0200
-From: Anes Lihovac <anes.lihovac@web.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 27 Jun 2006 09:02:48 +0200
-User-Agent: KMail/1.9.3
-References: <623379195@web.de> <200606270836.48738.okuji@enbug.org>
-In-Reply-To: <200606270836.48738.okuji@enbug.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FvUbK-0002p8-QM
+	for grub-devel@gnu.org; Wed, 28 Jun 2006 03:36:42 -0400
+Received: from [217.72.192.243] (helo=fmmailgate05.web.de)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FvUnb-0002Jx-M8
+	for grub-devel@gnu.org; Wed, 28 Jun 2006 03:49:24 -0400
+Reveived: from web.de by fmmailgate05.web.de (Postfix) with SMTP id A7C7324E6F
+	for <grub-devel@gnu.org>; Wed, 28 Jun 2006 09:36:40 +0200 (CEST)
+Received: from [195.212.29.163] by freemailng0603.web.de with HTTP;
+	Wed, 28 Jun 2006 09:36:39 +0200
+Date: Wed, 28 Jun 2006 09:36:39 +0200
+Message-Id: <628180145@web.de>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-15"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200606270902.48306.anes.lihovac@web.de>
-Sender: anes.lihovac@web.de
-X-Sender: anes.lihovac@web.de
+From: Christian Demmer <cdemmer@web.de>
+To: grub-devel@gnu.org
+Precedence: fm-user
+Organization: http://freemail.web.de/
+Content-Type: text/plain; charset=iso-8859-15
+Content-Transfer-Encoding: quoted-printable
 Subject: Re: initrd in menu and command line
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
-Precedence: list
 Reply-To: The development of GRUB 2 <grub-devel@gnu.org>
 List-Id: The development of GRUB 2 <grub-devel.gnu.org>
 List-Unsubscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
@@ -47,20 +38,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Jun 2006 07:02:53 -0000
+X-List-Received-Date: Wed, 28 Jun 2006 07:36:47 -0000
+
+Hi,
+
+after comparing your grub.cfg to mine, the main difference is the filename=
+ of the kernel and the initrd ... so I copied my vmlinuz-2.6.15-25-686 to =
+vmlinuz and my initrd-2.6.15-25-386 to initrd ....
+
+Adding this entry to grub.cfg as default entry with
+
+menuentry "Kubunutu" {
+        linux /vmlinuz root=3D/dev/hda2 splash=3Dsilent quiet
+        initrd /initrd
+        boot
+}
+
+And that works!!!!
+
+If I find the time, I will also try to install the newest CVS version.
+
+Bye,
+
+Christian
 
 Am Dienstag, 27. Juni 2006 08:36 schrieb Yoshinori K. Okuji:
 > On Sunday 25 June 2006 22:23, Christian Demmer wrote:
-> > uups ... sorry, while copy&pasting my grub.cfg it seems, I have lost some
+> > uups ... sorry, while copy&pasting my grub.cfg it seems, I have lost s=
+ome
 > > lines ....
 >
-> OK. Can you try the CVS version? I've already fixed some initrd issues.
+> OK. Can you try the CVS version=3F I've already fixed some initrd issues.
 
 Sorry, for jumping in this discussion so late.
 I am using initrd heavily with grub 1.94 and here is my grub.cfg file:
 
 
-set timeout=1
+set timeout=3D1
 
 insmod font
 insmod terminal
@@ -68,36 +82,46 @@ insmod vbe
 insmod gfxterm
 
 menuentry "Linux" {
-        linux /bzImage root=/dev/ram splash=silent vga=791 quiet
+        linux /bzImage root=3D/dev/ram splash=3Dsilent vga=3D791 quiet
         initrd /loader.img
         boot
 }
 
 menuentry "Reset to Factory defaults" {
-        linux /bzImage root=/dev/ram splash=silent vga=791 quiet 
-custom=reset-defaults
+        linux /bzImage root=3D/dev/ram splash=3Dsilent vga=3D791 quiet=20
+custom=3Dreset-defaults
         initrd /loader.img
         boot
 }
 
 menuentry "Reset to Factory Video defaults" {
-        linux /bzImage root=/dev/ram splash=silent vga=791 quiet 
-custom=reset-video
+        linux /bzImage root=3D/dev/ram splash=3Dsilent vga=3D791 quiet=20
+custom=3Dreset-video
         initrd /loader.img
         boot
 }
 
-menuentry "Complete Firmware upgrade ! ATTENTION ! ALL DATA WILL BE ERASED" {
-        linux /bzImage root=/dev/ram splash=silent vga=791 quiet 
-custom=firmware
+menuentry "Complete Firmware upgrade ! ATTENTION ! ALL DATA WILL BE ERASED=
+" {
+        linux /bzImage root=3D/dev/ram splash=3Dsilent vga=3D791 quiet=20
+custom=3Dfirmware
         initrd /loader.img
         boot
 }
 
 
-The initrd is about ~15MB big,so Kernel is setup to be able to handle this big 
+The initrd is about ~15MB big,so Kernel is setup to be able to handle this=
+ big=20
 initrd files.
 Best regards
 Anes
+
+
+=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=
+=5F=5F=5F=5F
+Mit WEB.DE iNews werden Sie =FCber die Ergebnisse der wichtigsten WM-Begegnu=
+ngen
+per SMS informiert: http://freemail.web.de/features/inews.htm/=3Fmc=3D021202
+
 
 
