@@ -1,42 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fvynh-0006EH-Qy
-	for mharc-grub-devel@gnu.org; Thu, 29 Jun 2006 11:51:29 -0400
+	id 1FwLW6-0000mz-SH
+	for mharc-grub-devel@gnu.org; Fri, 30 Jun 2006 12:06:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fvyng-0006D0-OX
-	for grub-devel@gnu.org; Thu, 29 Jun 2006 11:51:28 -0400
+	id 1FwLW5-0000ke-7x
+	for grub-devel@gnu.org; Fri, 30 Jun 2006 12:06:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fvynf-0006B2-Hp
-	for grub-devel@gnu.org; Thu, 29 Jun 2006 11:51:28 -0400
+	id 1FwLVz-0000cd-Ts
+	for grub-devel@gnu.org; Fri, 30 Jun 2006 12:06:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Fvynf-0006Aj-A0
-	for grub-devel@gnu.org; Thu, 29 Jun 2006 11:51:27 -0400
-Received: from [199.232.41.67] (helo=mx20.gnu.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1Fvz0F-0000Pm-2n
-	for grub-devel@gnu.org; Thu, 29 Jun 2006 12:04:27 -0400
-Received: from [66.111.4.27] (helo=out3.smtp.messagingengine.com)
-	by mx20.gnu.org with esmtp (Exim 4.52) id 1Fvynd-0004ue-KV
-	for grub-devel@gnu.org; Thu, 29 Jun 2006 11:51:25 -0400
-Received: from frontend3.internal (frontend3.internal [10.202.2.152])
-	by frontend1.messagingengine.com (Postfix) with ESMTP id 45678D883B5
-	for <grub-devel@gnu.org>; Thu, 29 Jun 2006 11:51:20 -0400 (EDT)
-Received: from heartbeat1.messagingengine.com ([10.202.2.160])
-	by frontend3.internal (MEProxy); Thu, 29 Jun 2006 11:51:21 -0400
-X-Sasl-enc: Brd2BHa1kjMSGg9apYCFgTmhHN7tfLSdV702kfPkLZeY 1151596280
-Received: from basalt.austin.ibm.com (pixpat.austin.ibm.com [192.35.232.241])
-	by mail.messagingengine.com (Postfix) with ESMTP id 771CD6FA6
-	for <grub-devel@gnu.org>; Thu, 29 Jun 2006 11:51:20 -0400 (EDT)
-From: Hollis Blanchard <hollis@penguinppc.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <40485d470606282311h7b43cf82t2f5e29447f7aafe5@mail.gmail.com>
-References: <40485d470606282311h7b43cf82t2f5e29447f7aafe5@mail.gmail.com>
-Content-Type: text/plain
-Date: Thu, 29 Jun 2006 10:51:52 -0500
-Message-Id: <1151596312.18933.6.camel@basalt.austin.ibm.com>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.2 (2.6.2-1.fc5.5) 
-Content-Transfer-Encoding: 7bit
-Subject: Re: Regarding Documentation
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FwLVz-0000cL-MZ
+	for grub-devel@gnu.org; Fri, 30 Jun 2006 12:06:43 -0400
+Received: from [195.54.107.73] (helo=mxfep02.bredband.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FwLin-0007BF-Er
+	for grub-devel@gnu.org; Fri, 30 Jun 2006 12:19:57 -0400
+Received: from localhost.localdomain ([213.113.223.229] [213.113.223.229])
+	by mxfep02.bredband.com with ESMTP
+	id <20060630160642.KLLI8009.mxfep02.bredband.com@localhost.localdomain>
+	for <grub-devel@gnu.org>; Fri, 30 Jun 2006 18:06:42 +0200
+From: Johan Rydberg <jrydberg@night.trouble.net>
+To: grub-devel@gnu.org
+Date: Fri, 30 Jun 2006 18:13:55 +0200
+Message-ID: <87sllmpqnw.fsf@night.trouble.net>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=-=-="
+Subject: [PATCH] THANKS: Update Johan Rydberg's email address.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,18 +37,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Jun 2006 15:51:28 -0000
+X-List-Received-Date: Fri, 30 Jun 2006 16:06:49 -0000
 
-On Thu, 2006-06-29 at 11:41 +0530, pragun goyal wrote:
-> I noticed that GRUB2 lacks docs , howtos and other things. I am not a
-> programmer. But i want to contribute to grub2 by helping in writing
-> docs.
+--=-=-=
 
-There is some information in the wiki (in the "Testing" pages) that
-should help get you started. (For example, there are some sample config
-files.)
 
--Hollis
+Marco, Okuji, could someone of you maybe commit this?
+
+(Yes, I _KNOW_ I'm using the address I'm changing from, but I'm too
+lazy to re-subscribe to the list with "new" address.)
+
+2006-06-30  Johan Rydberg  <jrydberg@gnu.org>
+
+        * THANKS: Update Johan Rydberg's email address.
+
+
+
+--=-=-=
+Content-Type: text/x-patch
+Content-Disposition: inline; filename=grub.thanks.1.patch
+
+Index: ChangeLog
+===================================================================
+RCS file: /sources/grub/grub2/ChangeLog,v
+retrieving revision 1.284
+diff -u -r1.284 ChangeLog
+--- ChangeLog	13 Jun 2006 22:50:00 -0000	1.284
++++ ChangeLog	30 Jun 2006 16:04:30 -0000
+@@ -1,3 +1,7 @@
++2006-06-30  Johan Rydberg  <jrydberg@gnu.org>
++
++	* THANKS: Update Johan Rydberg's email address.
++
+ 2006-06-14  Yoshinori K. Okuji  <okuji@enbug.org>
+ 
+ 	* util/misc.c: Include config.h.
+Index: THANKS
+===================================================================
+RCS file: /sources/grub/grub2/THANKS,v
+retrieving revision 1.13
+diff -u -r1.13 THANKS
+--- THANKS	13 Jun 2006 22:50:00 -0000	1.13
++++ THANKS	30 Jun 2006 16:04:30 -0000
+@@ -10,7 +10,7 @@
+ Harley D. Eades III <hde@foobar-qux.org>
+ Hollis Blanchard <hollis@penguinppc.org>
+ Jeroen Dekkers <jeroen@dekkers.cx>
+-Johan Rydberg <jrydberg@night.trouble.net>
++Johan Rydberg <jrydberg@gnu.org>
+ Marco Gerards <metgerards@student.han.nl>
+ NIIBE Yutaka <gniibe@m17n.org>
+ Omniflux <omniflux@omniflux.com>
+
+--=-=-=--
 
 
 
