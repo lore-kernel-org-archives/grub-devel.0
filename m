@@ -1,33 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Fwkot-0004iq-B6
-	for mharc-grub-devel@gnu.org; Sat, 01 Jul 2006 15:07:55 -0400
+	id 1FxCGl-0003ct-EM
+	for mharc-grub-devel@gnu.org; Sun, 02 Jul 2006 20:26:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Fwkor-0004en-Bc
-	for grub-devel@gnu.org; Sat, 01 Jul 2006 15:07:53 -0400
+	id 1FxCGj-0003cd-IQ
+	for grub-devel@gnu.org; Sun, 02 Jul 2006 20:26:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Fwkoq-0004dB-7Z
-	for grub-devel@gnu.org; Sat, 01 Jul 2006 15:07:53 -0400
+	id 1FxCGh-0003cR-Ps
+	for grub-devel@gnu.org; Sun, 02 Jul 2006 20:26:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Fwkoq-0004cl-1q
-	for grub-devel@gnu.org; Sat, 01 Jul 2006 15:07:52 -0400
-Received: from [195.54.107.70] (helo=mxfep01.bredband.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Fwl1t-0000o3-Ig
-	for grub-devel@gnu.org; Sat, 01 Jul 2006 15:21:21 -0400
-Received: from localhost.localdomain ([213.113.223.229] [213.113.223.229])
-	by mxfep01.bredband.com with ESMTP
-	id <20060701190750.SQJY440.mxfep01.bredband.com@localhost.localdomain>
-	for <grub-devel@gnu.org>; Sat, 1 Jul 2006 21:07:50 +0200
-From: Johan Rydberg <jrydberg@night.trouble.net>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87sllmpqnw.fsf@night.trouble.net>
-Date: Sat, 01 Jul 2006 21:15:17 +0200
-In-Reply-To: <87sllmpqnw.fsf@night.trouble.net> (Johan Rydberg's message of
-	"Fri, 30 Jun 2006 18:13:55 +0200")
-Message-ID: <87odw9p262.fsf@night.trouble.net>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Subject: Re: [PATCH] THANKS: Update Johan Rydberg's email address.
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FxCGh-0003cO-KC
+	for grub-devel@gnu.org; Sun, 02 Jul 2006 20:26:27 -0400
+Received: from [199.232.41.67] (helo=mx20.gnu.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
+	(Exim 4.52) id 1FxCU2-0005JF-GO
+	for grub-devel@gnu.org; Sun, 02 Jul 2006 20:40:14 -0400
+Received: from [65.54.246.241] (helo=bay0-omc3-s41.bay0.hotmail.com)
+	by mx20.gnu.org with esmtp (Exim 4.52) id 1FxCFE-0002U4-HZ
+	for grub-devel@gnu.org; Sun, 02 Jul 2006 20:24:56 -0400
+Received: from hotmail.com ([65.54.168.49]) by bay0-omc3-s41.bay0.hotmail.com
+	with Microsoft SMTPSVC(6.0.3790.1830); 
+	Sun, 2 Jul 2006 17:23:53 -0700
+Received: from mail pickup service by hotmail.com with Microsoft SMTPSVC;
+	Sun, 2 Jul 2006 17:23:53 -0700
+Message-ID: <BAY113-F3963F40FDED9B7CB1509A395700@phx.gbl>
+Received: from 65.54.168.200 by by113fd.bay113.hotmail.msn.com with HTTP;
+	Mon, 03 Jul 2006 00:23:48 GMT
+X-Originating-IP: [210.21.227.66]
+X-Originating-Email: [steven_yi@msn.com]
+X-Sender: steven_yi@msn.com
+In-Reply-To: <BAY0-MC2-F14thODt9C00308387@bay0-mc2-f14.bay0.hotmail.com>
+From: "Steve Yee" <steven_yi@msn.com>
+To: grub-devel@gnu.org
+Bcc: 
+Date: Mon, 03 Jul 2006 00:23:48 +0000
+Mime-Version: 1.0
+Content-Type: text/html; format=flowed
+X-OriginalArrivalTime: 03 Jul 2006 00:23:53.0064 (UTC)
+	FILETIME=[F6ADB680:01C69E36]
+Subject: RE: Grub-devel Digest, Vol 29, Issue 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,16 +50,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Jul 2006 19:07:54 -0000
+X-List-Received-Date: Mon, 03 Jul 2006 00:26:29 -0000
 
-Johan Rydberg <jrydberg@night.trouble.net> writes:
-
-> --- ChangeLog	13 Jun 2006 22:50:00 -0000	1.284
-> +++ ChangeLog	30 Jun 2006 16:04:30 -0000
-
-I did not mean to send in the patch for ChangeLog.  Sorry for that.
-
-~j
+<html><div style='background-color:'><DIV class=RTE>
+<P><FONT style="FONT-SIZE: 11px; FONT-FAMILY: tahoma,sans-serif">hi,</FONT></P>
+<P>is current grub 2 usable? i want to use it as boot loader. thanks!</P></DIV></div></html>
 
 
 
