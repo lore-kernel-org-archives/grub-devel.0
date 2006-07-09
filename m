@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1FzZLl-0000PR-6T
-	for mharc-grub-devel@gnu.org; Sun, 09 Jul 2006 09:29:29 -0400
+	id 1FzaQJ-000625-P2
+	for mharc-grub-devel@gnu.org; Sun, 09 Jul 2006 10:38:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1FzZLi-0000Ny-9Q
-	for grub-devel@gnu.org; Sun, 09 Jul 2006 09:29:26 -0400
+	id 1FzaQH-00061f-Gh
+	for grub-devel@gnu.org; Sun, 09 Jul 2006 10:38:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1FzZLf-0000Nl-V1
-	for grub-devel@gnu.org; Sun, 09 Jul 2006 09:29:24 -0400
+	id 1FzaQF-00061P-CC
+	for grub-devel@gnu.org; Sun, 09 Jul 2006 10:38:12 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1FzZLf-0000Ni-SZ
-	for grub-devel@gnu.org; Sun, 09 Jul 2006 09:29:23 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FzZMX-00005t-Me
-	for grub-devel@gnu.org; Sun, 09 Jul 2006 09:30:18 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 7565E3C9D65FC
-	for <grub-devel@gnu.org>; Sun,  9 Jul 2006 17:20:55 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 508623C9D65FB
-	for <grub-devel@gnu.org>; Sun,  9 Jul 2006 17:20:52 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 9 Jul 2006 15:29:17 +0200
-User-Agent: KMail/1.8.2
+	by lists.gnu.org with esmtp (Exim 4.43) id 1FzaQF-00061M-6Y
+	for grub-devel@gnu.org; Sun, 09 Jul 2006 10:38:11 -0400
+Received: from [212.71.128.78] (helo=drak.ucw.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1FzaR7-0005To-JK
+	for grub-devel@gnu.org; Sun, 09 Jul 2006 10:39:05 -0400
+Received: from drak.ucw.cz (localhost [127.0.0.1])
+	by drak.ucw.cz (Postfix) with ESMTP id B61F79B
+	for <grub-devel@gnu.org>; Sun,  9 Jul 2006 16:38:03 +0200 (CEST)
+Received: from 213.192.3.1 (SquirrelMail authenticated user ebik)
+	by drak.ucw.cz with HTTP; Sun, 9 Jul 2006 16:38:03 +0200 (CEST)
+Message-ID: <1834.213.192.3.1.1152455883.squirrel@drak.ucw.cz>
+In-Reply-To: <200607091529.18278.okuji@enbug.org>
 References: <87wtarepr8.wl%jeroen@vrijschrift.org>
 	<200607090311.33372.okuji@enbug.org>
 	<87fyhbhtrt.wl%jeroen@vrijschrift.org>
-In-Reply-To: <87fyhbhtrt.wl%jeroen@vrijschrift.org>
+	<200607091529.18278.okuji@enbug.org>
+Date: Sun, 9 Jul 2006 16:38:03 +0200 (CEST)
+From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.4.4
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200607091529.18278.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.459206, version=0.17.2
+Content-Type: text/plain;charset=iso-8859-2
+X-Priority: 3 (Normal)
+Importance: Normal
+Content-Transfer-Encoding: quoted-printable
 Subject: Re: [PATCH] Set size of partition correctly in grub_disk_open()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,50 +46,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Jul 2006 13:29:26 -0000
+X-List-Received-Date: Sun, 09 Jul 2006 14:38:14 -0000
 
-On Sunday 09 July 2006 14:01, Jeroen Dekkers wrote:
-> I don't see anything like that in the code when I grep for
-> total_sectors. The only code that is using total_sectors as the size
-> of the disk is the grub_disk_check_range(), but that function is also
-> interested in whether the offset/size fits in the partition when
-> reading from a partition. If total_sectors was the size of the
-> partition, the two ifs in grub_disk_check_range() could be merged to
-> just one if for both cases.
+Maybe Jeroen (and me) thinks that a 'disk' and 'partition' does not
+differ, as  there can be some strange disk with filesystem directly on it
+(some flash memories, etc.) and also partitions containing another
+partitions. Standard terminology typically defines 'disk' as "root"
+partition. I.e. its parent is 'device' instead of partition.
 
-Probably the idea was only in my mind. There are so many things that are not 
-implemented yet!
+But I haven't seen the code, so this is only guess or proposal how things
+can be.
 
-> Well, both users of total_sectors are assuming the semantics I'm
-> proposing, which only reinforces my point that it's the more logical
-> thing to do.
+--=20
+                                            Tomas 'Ebi' Ebenlendr
+                                            http://get.to/ebik
 
-No. I don't think we can agree on this, since you don't see my point.
-
-GRUB is based on an object-oriented design. In object-oriented programming, 
-how attributes are stored is an implementation detail, so attributes should 
-not be accessed directly from the outside. On the other hand, it is sometimes 
-more convenient or just faster to access attributes directly. In this sense, 
-the current code in GRUB is a mixture.
-
-However, my wish is to enforce the object-oriented paradigm as much as 
-possible. What should the disk structure store as information? Of course, 
-about the disk itself. What should the partition structure as information? Of 
-course, about the partition itself. What should total_sectors store? Of 
-course, about the disk, since it is a part of the disk structure. Is it 
-inconvenient? Then, define an accessor appropriately.
-
-Your proposal simply breaks the rule of object-encapsulation in 
-object-oriented programming, so I never agree with you about this.
-
-BTW, that's why I recommend studying ruby to understand GRUB better. You can 
-learn similar things with python, c++, php, etc., but there are very few 
-languages with pure object-orientation. For example, python programmers tend 
-to access attributes in an object directly from time to time, because the 
-language is not very strict. In ruby, accessors are obligatory.
-
-If you don't still agree with me, it's the end of the discussion.
-
-Okuji
 
 
