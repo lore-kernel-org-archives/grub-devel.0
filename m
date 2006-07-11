@@ -1,40 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G0Mht-0003hu-M4
-	for mharc-grub-devel@gnu.org; Tue, 11 Jul 2006 14:11:37 -0400
+	id 1G0NFR-00045u-UK
+	for mharc-grub-devel@gnu.org; Tue, 11 Jul 2006 14:46:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G0Mhs-0003g8-NA
-	for grub-devel@gnu.org; Tue, 11 Jul 2006 14:11:36 -0400
+	id 1G0NFQ-00045e-PZ
+	for grub-devel@gnu.org; Tue, 11 Jul 2006 14:46:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G0Mhr-0003eo-3w
-	for grub-devel@gnu.org; Tue, 11 Jul 2006 14:11:35 -0400
+	id 1G0NFN-00045S-Jz
+	for grub-devel@gnu.org; Tue, 11 Jul 2006 14:46:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G0Mhq-0003el-UB
-	for grub-devel@gnu.org; Tue, 11 Jul 2006 14:11:34 -0400
-Received: from [66.109.95.20] (helo=mailgw06.flightsafety.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G0MjD-0007xk-Di
-	for grub-devel@gnu.org; Tue, 11 Jul 2006 14:12:59 -0400
-Received: from mailgw06.flightsafety.com (localhost [127.0.0.1])
-	by mailgw06.flightsafety.com (8.13.6/8.13.1) with ESMTP id
-	k6BI6L2t020326
-	for <grub-devel@gnu.org>; Tue, 11 Jul 2006 14:06:21 -0400 (EDT)
-Received: from ssdmx.ssd.fsi.com (internal-77-19.flightsafety.com
-	[192.168.77.19])
-	by mailgw06.flightsafety.com (8.13.6/8.13.1) with ESMTP id
-	k6BI6Jgu020320
-	for <grub-devel@gnu.org>; Tue, 11 Jul 2006 14:06:20 -0400 (EDT)
-Received: from [10.253.13.55] ([10.253.13.55]) by ssdmx.ssd.fsi.com with
-	Microsoft SMTPSVC(6.0.3790.1830); Tue, 11 Jul 2006 13:11:05 -0500
-Message-ID: <44B3E9B8.8070608@ssd.fsi.com>
-Date: Tue, 11 Jul 2006 13:11:04 -0500
-From: Ted Dennison <dennison@ssd.fsi.com>
-User-Agent: Thunderbird 1.5.0.4 (Windows/20060516)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G0NFN-00045P-GX
+	for grub-devel@gnu.org; Tue, 11 Jul 2006 14:46:13 -0400
+Received: from [194.109.24.34] (helo=smtp-vbr14.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G0NGk-0002id-8s
+	for grub-devel@gnu.org; Tue, 11 Jul 2006 14:47:38 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr14.xs4all.nl (8.13.6/8.13.6) with ESMTP id k6BIkBeX071285
+	for <grub-devel@gnu.org>; Tue, 11 Jul 2006 20:46:12 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <44B3E9B8.8070608@ssd.fsi.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Tue, 11 Jul 2006 20:51:01 +0200
+In-Reply-To: <44B3E9B8.8070608@ssd.fsi.com> (Ted Dennison's message of "Tue,
+	11 Jul 2006 13:11:04 -0500")
+Message-ID: <87ejws6kmi.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-OriginalArrivalTime: 11 Jul 2006 18:11:05.0271 (UTC)
-	FILETIME=[60271C70:01C6A515]
-Subject: Finding the list of NIC names
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: Finding the list of NIC names
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,25 +43,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Jul 2006 18:11:36 -0000
+X-List-Received-Date: Tue, 11 Jul 2006 18:46:17 -0000
 
-I'm trying to build GRUB (1.94) for loading a diskless system that has 
-Intel E1000-series NICs. The instructions I have say that I can get a 
-list of supported NICs by doing a:
+Ted Dennison <dennison@ssd.fsi.com> writes:
 
-    ./configure --help
+> I'm trying to build GRUB (1.94) for loading a diskless system that has
+> Intel E1000-series NICs. The instructions I have say that I can get a
+> list of supported NICs by doing a:
+>
+>    ./configure --help
+>
+> I do get a lot of output from that command, but no list of NIC's that
+> I can see. I tried it on both a cygwin system and on AIX, with the
+> same result.
+>
+> I tried looking through the sources too, but couldn't find anything
+> enlightening. What am I missing?
 
-I do get a lot of output from that command, but no list of NIC's that I 
-can see. I tried it on both a cygwin system and on AIX, with the same 
-result.
+GRUB 2 does not have networking support yet.  Better use GRUB Legacy.
 
-I tried looking through the sources too, but couldn't find anything 
-enlightening. What am I missing?
-
--- 
-T.E.D.   Work     -  mailto:dennison@ssd.fsi.com
-         Home     -  mailto:dennison@telepath.com (Yahoo: Ted_Dennison)
-         Homepage -  http://www.telepath.com/~dennison/Ted/TED.html
+--
+Marco
 
 
 
