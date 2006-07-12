@@ -1,33 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G0ltv-00011u-6j
-	for mharc-grub-devel@gnu.org; Wed, 12 Jul 2006 17:05:43 -0400
+	id 1G0mKe-0003Tr-B9
+	for mharc-grub-devel@gnu.org; Wed, 12 Jul 2006 17:33:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G0ltu-00011d-41
-	for grub-devel@gnu.org; Wed, 12 Jul 2006 17:05:42 -0400
+	id 1G0mKd-0003SE-0o
+	for grub-devel@gnu.org; Wed, 12 Jul 2006 17:33:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G0lts-00011F-Ed
-	for grub-devel@gnu.org; Wed, 12 Jul 2006 17:05:41 -0400
+	id 1G0mKa-0003Q7-Us
+	for grub-devel@gnu.org; Wed, 12 Jul 2006 17:33:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G0lts-00011A-Ar
-	for grub-devel@gnu.org; Wed, 12 Jul 2006 17:05:40 -0400
-Received: from [194.109.24.21] (helo=smtp-vbr1.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G0lvU-0000y9-Az
-	for grub-devel@gnu.org; Wed, 12 Jul 2006 17:07:20 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr1.xs4all.nl (8.13.6/8.13.6) with ESMTP id k6CL5c6E067940
-	for <grub-devel@gnu.org>; Wed, 12 Jul 2006 23:05:39 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB <grub-devel@gnu.org>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 12 Jul 2006 23:10:31 +0200
-Message-ID: <87mzbeedh4.fsf@xs4all.nl>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G0mKa-0003Pt-Lk
+	for grub-devel@gnu.org; Wed, 12 Jul 2006 17:33:16 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G0mMD-0003OR-4f
+	for grub-devel@gnu.org; Wed, 12 Jul 2006 17:34:57 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 9E9283C6F40CC
+	for <grub-devel@gnu.org>; Thu, 13 Jul 2006 01:26:15 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 605CF3C6F40CB
+	for <grub-devel@gnu.org>; Thu, 13 Jul 2006 01:26:15 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Wed, 12 Jul 2006 23:33:15 +0200
+User-Agent: KMail/1.8.2
+References: <87mzbeedh4.fsf@xs4all.nl>
+In-Reply-To: <87mzbeedh4.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Autoconf
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200607122333.15187.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.485606, version=0.17.2
+Subject: Re: Autoconf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,71 +47,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Jul 2006 21:05:42 -0000
+X-List-Received-Date: Wed, 12 Jul 2006 21:33:19 -0000
 
-Hi,
+On Wednesday 12 July 2006 23:10, Marco Gerards wrote:
+> Either I missed some commit and the instructions how to build on the
+> AMD64.
 
-Either I missed some commit and the instructions how to build on the
-AMD64.  Below I included the config.log output.  As you can see it
-tries to compile the test for the target machine and it uses glibc.  I
-think we have to disable the use of glibc for these autoconf tests.
-But I am asking to make sure I am not wasting a lot of time by doing
-the wrong thing.
+Ah, you have a good machine...
 
-Thanks,
-Marco
+> Below I included the config.log output.  As you can see it 
+> tries to compile the test for the target machine and it uses glibc.  I
+> think we have to disable the use of glibc for these autoconf tests.
+> But I am asking to make sure I am not wasting a lot of time by doing
+> the wrong thing.
 
+I think so. I guess Jeroen simply has installed 32-bit libraries, right?
 
-
-configure:6331: checking if start is defined by the compiler
-configure:6352: gcc -o conftest -Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes                  -Wundef -Wstrict-prototypes -g -Os -falign-jumps=1 -falign-loops=1 -falign-functions=1 -m32   -m32 conftest.c  >&5
-conftest.c:30: warning: function declaration isn't a prototype
-/usr/bin/ld: skipping incompatible /usr/lib/gcc/x86_64-linux-gnu/4.0.3/../../../libc.so when searching for -lc
-/usr/bin/ld: skipping incompatible /usr/lib/gcc/x86_64-linux-gnu/4.0.3/../../../libc.a when searching for -lc
-/usr/bin/ld: skipping incompatible /usr/bin/../lib/libc.so when searching for -lc
-/usr/bin/ld: skipping incompatible /usr/bin/../lib/libc.a when searching for -lc
-/usr/bin/ld: skipping incompatible /usr/lib/libc.so when searching for -lc
-/usr/bin/ld: skipping incompatible /usr/lib/libc.a when searching for -lc
-/usr/bin/ld: cannot find -lc
-collect2: ld returned 1 exit status
-configure:6358: $? = 1
-configure: failed program was:
-| /* confdefs.h.  */
-| 
-| #define PACKAGE_NAME "GRUB"
-| #define PACKAGE_TARNAME "grub"
-| #define PACKAGE_VERSION "1.94"
-| #define PACKAGE_STRING "GRUB 1.94"
-| #define PACKAGE_BUGREPORT "bug-grub@gnu.org"
-| #define _GNU_SOURCE 1
-| #define STDC_HEADERS 1
-| #define HAVE_SYS_TYPES_H 1
-| #define HAVE_SYS_STAT_H 1
-| #define HAVE_STDLIB_H 1
-| #define HAVE_STRING_H 1
-| #define HAVE_MEMORY_H 1
-| #define HAVE_STRINGS_H 1
-| #define HAVE_INTTYPES_H 1
-| #define HAVE_STDINT_H 1
-| #define HAVE_UNISTD_H 1
-| #define SIZEOF_VOID_P 8
-| #define SIZEOF_LONG 8
-| #define HAVE_LZO1X_H 1
-| #define HAVE_NCURSES_H 1
-| #define HAVE_CURSES_H 1
-| #define HAVE_POSIX_MEMALIGN 1
-| #define HAVE_MEMALIGN 1
-| /* end confdefs.h.  */
-| 
-| int
-| main ()
-| {
-| asm ("incl start")
-|   ;
-|   return 0;
-| }
-
-
-
+Okuji
 
 
