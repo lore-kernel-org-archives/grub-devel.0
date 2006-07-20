@@ -1,51 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G3QSn-00069F-DP
-	for mharc-grub-devel@gnu.org; Thu, 20 Jul 2006 00:48:41 -0400
+	id 1G3fEi-0002Qj-OR
+	for mharc-grub-devel@gnu.org; Thu, 20 Jul 2006 16:35:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G3QSk-00068b-TX
-	for grub-devel@gnu.org; Thu, 20 Jul 2006 00:48:38 -0400
+	id 1G3fEh-0002QQ-6o
+	for grub-devel@gnu.org; Thu, 20 Jul 2006 16:35:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G3QSi-000686-1j
-	for grub-devel@gnu.org; Thu, 20 Jul 2006 00:48:38 -0400
+	id 1G3fEf-0002Q2-PH
+	for grub-devel@gnu.org; Thu, 20 Jul 2006 16:35:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G3QSh-000683-VA
-	for grub-devel@gnu.org; Thu, 20 Jul 2006 00:48:35 -0400
-Received: from [134.134.136.20] (helo=orsmga101-1.jf.intel.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G3QSo-0006Vb-Pw
-	for grub-devel@gnu.org; Thu, 20 Jul 2006 00:48:42 -0400
-Received: from orsmga001.jf.intel.com ([10.7.209.18])
-	by orsmga101-1.jf.intel.com with ESMTP; 19 Jul 2006 21:48:33 -0700
-Received: from fmsmsx334.fm.intel.com (HELO fmsmsx334.amr.corp.intel.com)
-	([132.233.42.1])
-	by orsmga001.jf.intel.com with ESMTP; 19 Jul 2006 20:35:06 -0700
-X-IronPort-AV: i="4.07,158,1151910000"; 
-	d="scan'208"; a="67860360:sNHT1234994803"
-Received: from fmsmsx311.amr.corp.intel.com ([132.233.42.214]) by
-	fmsmsx334.amr.corp.intel.com with Microsoft SMTPSVC(6.0.3790.1830); 
-	Wed, 19 Jul 2006 20:35:05 -0700
-Received: from pdsmsx411.ccr.corp.intel.com ([172.16.12.89]) by
-	fmsmsx311.amr.corp.intel.com with Microsoft SMTPSVC(6.0.3790.1830); 
-	Wed, 19 Jul 2006 20:35:04 -0700
-Received: from pdsmsx412.ccr.corp.intel.com ([172.16.12.94]) by
-	pdsmsx411.ccr.corp.intel.com with Microsoft SMTPSVC(6.0.3790.1830); 
-	Thu, 20 Jul 2006 11:35:00 +0800
-X-MimeOLE: Produced By Microsoft Exchange V6.5
-Content-class: urn:content-classes:message
-MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 20 Jul 2006 11:35:00 +0800
-Message-ID: <CA502B3E9EE27B4490C87C12E3C7C85111D01D@pdsmsx412.ccr.corp.intel.com>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: [BUG] grub-efi memeory map size is too small
-thread-index: AcarrXqpbKSIHSapRaGE14DL7SwnVw==
-From: "Mao, Bibo" <bibo.mao@intel.com>
-To: <grub-devel@gnu.org>
-X-OriginalArrivalTime: 20 Jul 2006 03:35:00.0689 (UTC)
-	FILETIME=[7AF02C10:01C6ABAD]
-Subject: [BUG] grub-efi memeory map size is too small
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G3fEf-0002Py-HG
+	for grub-devel@gnu.org; Thu, 20 Jul 2006 16:35:05 -0400
+Received: from [80.91.229.2] (helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
+	(Exim 4.52) id 1G3fEv-0003UX-If
+	for grub-devel@gnu.org; Thu, 20 Jul 2006 16:35:21 -0400
+Received: from root by ciao.gmane.org with local (Exim 4.43)
+	id 1G3fEc-00054s-7p
+	for grub-devel@gnu.org; Thu, 20 Jul 2006 22:35:02 +0200
+Received: from 216.240.27.23 ([216.240.27.23])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 20 Jul 2006 22:35:02 +0200
+Received: from hoffbrinkle by 216.240.27.23 with local (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 20 Jul 2006 22:35:02 +0200
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Michael Hordijk <hoffbrinkle@hotmail.com>
+Date: Thu, 20 Jul 2006 13:28:49 -0400
+Message-ID: <44BFBD51.8030608@hotmail.com>
+References: <44B3E9B8.8070608@ssd.fsi.com>
+	<87ejws6kmi.fsf@xs4all.nl>	<44B3F285.3060509@corest.com>
+	<44B3FC3B.5070305@ssd.fsi.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@sea.gmane.org
+X-Gmane-NNTP-Posting-Host: 216.240.27.23
+User-Agent: Thunderbird 1.5.0.4 (X11/20060710)
+In-Reply-To: <44B3FC3B.5070305@ssd.fsi.com>
+Sender: news <news@sea.gmane.org>
+Cc: dennison@ssd.fsi.com, flow@mytum.de
+Subject: Re: Finding the list of NIC names
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,17 +54,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Jul 2006 04:48:39 -0000
+X-List-Received-Date: Thu, 20 Jul 2006 20:35:07 -0000
 
-	In function kern/efi/mm.c, macro MEMORY_MAP_SIZE is defined as
-0x1000, on some platform, its memory map size is larger than
-MEMORY_MAP_SIZE. And there is another function find_mmap_size which is
-defined in loader/i386/efi/linux.c , I do not know whether this function
-can be put in file mm.c, and get memory_map_size by find_mmap_size
-function.
+Ted Dennison wrote:
+> E1000 (aka Intel 8254X - series) is the interface that comes on pretty 
+> much every Intel-based motherboard's built-in NIC for at least the last 
+> 3 years or so. Probably 8 years, since the last series was discontinued.
 
+OK, so I've taken the original grub-diskless patch (originally targeted at 0.95, 
+which can be found in the GRUB bug tracker) and applied it to 0.97.  I've had 
+success using the e1000 driver.  However, I actually use the UNDI driver with 
+the e1000's I have since I need to support both Intel and Broadcom NICs in a PXE 
+boot environment.
 
-Thanks
-Bibo,mao
+If there's interest, I can post said patch to the list, or I can just email the 
+people who have expressed interest directly.
+
+- michael
+
 
 
