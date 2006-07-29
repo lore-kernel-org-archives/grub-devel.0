@@ -1,34 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G6PGh-0006CR-6d
-	for mharc-grub-devel@gnu.org; Fri, 28 Jul 2006 06:08:31 -0400
+	id 1G6mtH-000253-0n
+	for mharc-grub-devel@gnu.org; Sat, 29 Jul 2006 07:21:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G6PGf-0006CF-6T
-	for grub-devel@gnu.org; Fri, 28 Jul 2006 06:08:29 -0400
+	id 1G6mtG-00024v-BP
+	for grub-devel@gnu.org; Sat, 29 Jul 2006 07:21:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G6PGd-00068U-4T
-	for grub-devel@gnu.org; Fri, 28 Jul 2006 06:08:28 -0400
+	id 1G6mtE-00024j-IL
+	for grub-devel@gnu.org; Sat, 29 Jul 2006 07:21:54 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G6PGd-00068G-1d
-	for grub-devel@gnu.org; Fri, 28 Jul 2006 06:08:27 -0400
-Received: from [195.54.107.70] (helo=mxfep01.bredband.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G6PIa-0001gb-Ex
-	for grub-devel@gnu.org; Fri, 28 Jul 2006 06:10:28 -0400
-Received: from localhost.localdomain ([213.113.223.229] [213.113.223.229])
-	by mxfep01.bredband.com with ESMTP id
-	<20060728100824.TOTI14783.mxfep01.bredband.com@localhost.localdomain>
-	for <grub-devel@gnu.org>; Fri, 28 Jul 2006 12:08:24 +0200
-From: Johan Rydberg <jrydberg@night.trouble.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G6mtE-00024g-EQ
+	for grub-devel@gnu.org; Sat, 29 Jul 2006 07:21:52 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G6mvQ-0004Ex-Sb
+	for grub-devel@gnu.org; Sat, 29 Jul 2006 07:24:09 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 345A03CA74C49
+	for <grub-devel@gnu.org>; Sat, 29 Jul 2006 15:22:00 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 9AB1F3CA74C48
+	for <grub-devel@gnu.org>; Sat, 29 Jul 2006 15:21:59 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <8764hilmnn.fsf@night.trouble.net>
-	<200607280022.20153.okuji@enbug.org>
-Date: Fri, 28 Jul 2006 12:20:56 +0200
-In-Reply-To: <200607280022.20153.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Fri, 28 Jul 2006 00:22:20 +0200")
-Message-ID: <871ws6kp2v.fsf@night.trouble.net>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+Date: Sat, 29 Jul 2006 13:21:47 +0200
+User-Agent: KMail/1.8.2
+References: <87slkr2kgs.wl%jeroen@vrijschrift.org>
+	<200607280020.42679.okuji@enbug.org>
+	<87irliiqtp.wl%jeroen@vrijschrift.org>
+In-Reply-To: <87irliiqtp.wl%jeroen@vrijschrift.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Subject: Re: [PATCH] Do not require console control protocol.
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200607291321.48193.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.494491, version=0.17.2
+Subject: Re: Support for RAID in grub-setup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,21 +49,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Jul 2006 10:08:29 -0000
+X-List-Received-Date: Sat, 29 Jul 2006 11:21:54 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Friday 28 July 2006 01:13, Jeroen Dekkers wrote:
+> It would be possible to calculate how to write the image to the file
+> so it ends up being a consecutive image on the physical disk. But I
+> think it's not worth the trouble, especially given that we can always
+> embed the kernel if we keep the size below the 31k.
 
->> I would like to have the following patch committed.  Some EFI
->> implementations do not provide a console control protocol instance,
->> and it is covered by neither EFI or UEFI specifications.
->
-> Right, right. My code was only for testing, so it was not good, generally 
-> speaking. BTW, can I add you into the project members of GRUB so that you can 
-> commit patches yourself?
+It would depend on the user... AFAIK, some stupid Windows software wants to 
+use that region for something else.
 
-Yes, please do.
+> Yes, core.img is embedded after the MBR on the specific disk.  If you
+> can boot from a disk, it's a pretty safe to assume thatt you can also
+> read core.img for the same disk. Core.img includes the RAID module and
+> that is used to read everything else it needs.
 
-~j
+Nice!
 
+Okuji
 
 
