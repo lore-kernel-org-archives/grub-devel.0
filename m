@@ -1,40 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G7F9R-0007x0-Ho
-	for mharc-grub-devel@gnu.org; Sun, 30 Jul 2006 13:32:29 -0400
+	id 1G7GIl-0005Zu-Le
+	for mharc-grub-devel@gnu.org; Sun, 30 Jul 2006 14:46:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G7F9P-0007uC-9b
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 13:32:27 -0400
+	id 1G7GIj-0005ZS-PE
+	for grub-devel@gnu.org; Sun, 30 Jul 2006 14:46:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G7F9M-0007tt-SP
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 13:32:25 -0400
+	id 1G7GIh-0005Z3-D3
+	for grub-devel@gnu.org; Sun, 30 Jul 2006 14:46:08 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G7F9M-0007tq-Ne
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 13:32:24 -0400
-Received: from [69.90.100.5] (helo=titanium.v3.ca)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1G7FBq-0007GL-HY
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 13:34:58 -0400
-Received: from titanium.v3.ca (localhost [127.0.0.1])
-	by titanium.v3.ca (8.13.2/8.13.2/Debian-1) with ESMTP id k6UHWLKu023463
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
-	for <grub-devel@gnu.org>; Sun, 30 Jul 2006 10:32:23 -0700
-Received: (from jbailey@localhost)
-	by titanium.v3.ca (8.13.2/8.13.2/Submit) id k6UHWLXB023462
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 10:32:21 -0700
-X-Authentication-Warning: titanium.v3.ca: jbailey set sender to
-	jbailey@raspberryginger.com using -f
-Date: Sun, 30 Jul 2006 10:32:20 -0700
-From: Jeff Bailey <jbailey@raspberryginger.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20060730173220.GB22812@titanium.v3.ca>
-References: <20060730151220.GB12425@titanium.v3.ca>
-	<200607301855.21200.okuji@enbug.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G7GIh-0005Z0-7b
+	for grub-devel@gnu.org; Sun, 30 Jul 2006 14:46:07 -0400
+Received: from [66.249.92.172] (helo=ug-out-1314.google.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G7GLB-0004Ib-QW
+	for grub-devel@gnu.org; Sun, 30 Jul 2006 14:48:41 -0400
+Received: by ug-out-1314.google.com with SMTP id u2so413937uge
+	for <grub-devel@gnu.org>; Sun, 30 Jul 2006 11:46:05 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=QHITHF7xf471KH+46RxTHoD9R13G3U0SQExrAlEKx5cKyZyZuNc6Au7tv+9KwJbNcYLUysmPEZn47wDgacQKFre+AlMSazB7F9mlGDblwQSQdb8AnRn+HhiqYFlOxsrwSip6G0oUbmH0EddmrNXbEBZJNIgVLGU2p48hyuw+tNc=
+Received: by 10.78.178.5 with SMTP id a5mr322618huf;
+	Sun, 30 Jul 2006 11:46:05 -0700 (PDT)
+Received: by 10.78.154.13 with HTTP; Sun, 30 Jul 2006 11:46:05 -0700 (PDT)
+Message-ID: <5bdc1c8b0607301146h189edac5kfde6340481fda0e7@mail.gmail.com>
+Date: Sun, 30 Jul 2006 11:46:05 -0700
+From: "Mark Knecht" <markknecht@gmail.com>
+To: grub-devel@gnu.org
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <200607301855.21200.okuji@enbug.org>
-User-Agent: Mutt/1.5.6+20040907i
-Subject: Re: Which utilities
+Subject: OS Choice password protection?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,31 +42,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Jul 2006 17:32:27 -0000
+X-List-Received-Date: Sun, 30 Jul 2006 18:46:09 -0000
 
-On Sun, Jul 30, 2006 at 06:55:21PM +0200, Yoshinori K. Okuji wrote:
-> On Sunday 30 July 2006 17:12, Jeff Bailey wrote:
-> > Hi!  I'm trying to decide which utilities to build for hppa-ipl.  Is
-> > there a good place to find documentation on all of:
-> >
-> > grub-mkimage, grub-setup, grub-emu, grub-mkdevicemap, grub-probefs
-> >
-> > Most of these don't even have comments at the top of the .c file saying
-> > what they're for. =)
-> 
-> Asking documentation is a kind of joke at the moment.
+Hi,
+   First post here. I'm just a user who hasn't found a solution to
+this question via normal user lists and forum searches. I figure you
+developers are the best ones to tell me whether grub supports this.
+Thanks in advance.
 
-Actually, what you've provided here is exactly what I'd hoped for.  I'll
-add these into my README file and send them in as a patch.
+   I set up all my machines as dual-boot with Linux and Windows. For
+fairly obvious reasons I want Linux to be the default boot option
+which grub handles nicely. However, so far I have not figured out how
+to *stop* someone from choosing Windows at boot time. I would prefer
+to have the OS boot option screen default to Linux and if someone
+chooses the Windows option then grub would ask for a password to
+proceed. Can this be done with the current product versions of grub?
 
-Thanks for these!
+   Currently I've tried the password option but this doesn't stop
+someone from booting Windows as best I can tell. It just unlocks the
+editing of the grub commands.
 
-Tks,
-Jeff Bailey
+   I also tried adding the hiddenmenu option but when that is running
+it seems password doesn't work at all and I just get the default.
 
--- 
-I do not agree with a word you say, but I will defend to the death your
-right to say it. 
- - Voltaire
+   Maybe there is a way to apply the password command inside the
+specific OS section but I haven't located any documentation on that as
+of yet.
+
+   If it matters, this is a home environment where we all run Linux
+but occasionally have to do something on Windows. I want to ensure
+Windows is only run when I say it can be and not when kids decide to
+do it. ;-)
+
+   Anyway, thanks in advance for any info you can pass on.
+
+Cheers,
+Mark
 
 
