@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G7EZb-0007La-9c
-	for mharc-grub-devel@gnu.org; Sun, 30 Jul 2006 12:55:27 -0400
+	id 1G7F6z-0006rA-W8
+	for mharc-grub-devel@gnu.org; Sun, 30 Jul 2006 13:29:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G7EZZ-0007JQ-4j
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 12:55:25 -0400
+	id 1G7F6z-0006r1-8r
+	for grub-devel@gnu.org; Sun, 30 Jul 2006 13:29:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G7EZX-0007Hf-Lb
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 12:55:24 -0400
+	id 1G7F6w-0006q2-T4
+	for grub-devel@gnu.org; Sun, 30 Jul 2006 13:29:56 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G7EZX-0007HW-FQ
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 12:55:23 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G7Ec0-0004sa-TY
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 12:57:57 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 8B33F3CA8CF40
-	for <grub-devel@gnu.org>; Sun, 30 Jul 2006 20:56:04 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 2A70B3CA8CF1F
-	for <grub-devel@gnu.org>; Sun, 30 Jul 2006 20:56:04 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G7F6w-0006pw-O9
+	for grub-devel@gnu.org; Sun, 30 Jul 2006 13:29:54 -0400
+Received: from [69.90.100.5] (helo=titanium.v3.ca)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1G7F9Q-00077I-Fs
+	for grub-devel@gnu.org; Sun, 30 Jul 2006 13:32:28 -0400
+Received: from titanium.v3.ca (localhost [127.0.0.1])
+	by titanium.v3.ca (8.13.2/8.13.2/Debian-1) with ESMTP id k6UHToVX023336
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
+	for <grub-devel@gnu.org>; Sun, 30 Jul 2006 10:29:50 -0700
+Received: (from jbailey@localhost)
+	by titanium.v3.ca (8.13.2/8.13.2/Submit) id k6UHTow0023335
+	for grub-devel@gnu.org; Sun, 30 Jul 2006 10:29:50 -0700
+X-Authentication-Warning: titanium.v3.ca: jbailey set sender to
+	jbailey@raspberryginger.com using -f
+Date: Sun, 30 Jul 2006 10:29:50 -0700
+From: Jeff Bailey <jbailey@raspberryginger.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 30 Jul 2006 18:55:21 +0200
-User-Agent: KMail/1.8.2
-References: <20060730151220.GB12425@titanium.v3.ca>
-In-Reply-To: <20060730151220.GB12425@titanium.v3.ca>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+Message-ID: <20060730172950.GA22812@titanium.v3.ca>
+References: <20060729133502.GA16439@titanium.v3.ca>
+	<200607301611.26752.okuji@enbug.org>
+	<20060730143118.GA12425@titanium.v3.ca>
+	<200607301806.15452.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200607301855.21200.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.460502, version=0.17.2
-Subject: Re: Which utilities
+In-Reply-To: <200607301806.15452.okuji@enbug.org>
+User-Agent: Mutt/1.5.6+20040907i
+Subject: Re: porting to hppa-ipl
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,45 +49,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Jul 2006 16:55:25 -0000
+X-List-Received-Date: Sun, 30 Jul 2006 17:29:57 -0000
 
-On Sunday 30 July 2006 17:12, Jeff Bailey wrote:
-> Hi!  I'm trying to decide which utilities to build for hppa-ipl.  Is
-> there a good place to find documentation on all of:
->
-> grub-mkimage, grub-setup, grub-emu, grub-mkdevicemap, grub-probefs
->
-> Most of these don't even have comments at the top of the .c file saying
-> what they're for. =)
+On Sun, Jul 30, 2006 at 06:06:15PM +0200, Yoshinori K. Okuji wrote:
+> > According to GCC:
+> >
+> > gcc -Ihello -I./hello -I. -Iinclude -I./include -Wall -W -Wall -W -Wshadow
+> > -Wpointer-arith -Wmissing-prototypes                  -Wundef
+> > -Wstrict-prototypes -g -Os -fno-builtin  -c -o hello_mod-hello_hello.o
+> > hello/hello.c In file included from include/grub/normal.h:28,
+> >                  from hello/hello.c:27:
+> > include/grub/script.h:27:29: error: grub_script.tab.h: No such file or
+> > directory
+> 
+> Right. But I have this dependency generated automatically as well:
+> 
+> hello_mod-hello_hello.o 
+> hello_mod-hello_hello.d : ../hello/hello.c ../include/grub/types.h config.h \
+>   include/grub/cpu/types.h ../include/grub/misc.h \
+>   /usr/lib/gcc/i586-mandriva-linux-gnu/4.0.1/include/stdarg.h \
+>   ../include/grub/symbol.h ../include/grub/err.h ../include/grub/mm.h \
+>   ../include/grub/dl.h ../include/grub/normal.h ../include/grub/setjmp.h \
+>   include/grub/cpu/setjmp.h ../include/grub/arg.h \
+>   ../include/grub/script.h ../include/grub/parser.h grub_script.tab.h
+> 
+> So the question is why you don't have it. Please look at the content of 
+> hello_mod-hello_hello.d.
 
-Asking documentation is a kind of joke at the moment.
+set -e;           gcc -Ihello -I./hello -I. -Iinclude -I./include -Wall -W -Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes                  -Wundef -Wstrict-prototypes -g -Os -fno-builtin  -M hello/hello.c      | sed 's,hello\.o[ :]*,hello_mod-hello_hello.o hello_mod-hello_hello.d : ,g' > hello_mod-hello_hello.d;         [ -s hello_mod-hello_hello.d ] || rm -f hello_mod-hello_hello.d
+In file included from include/grub/normal.h:28,
+                 from hello/hello.c:27:
+include/grub/script.h:27:29: error: grub_script.tab.h: No such file or directory
 
-In principle, what you need are what you expect the user wants to use. The 
-most important utility is grub-install. grub-emu is not obligatory, because 
-it is meant only for developers. Other tools are usually helpers for 
-grub-install.
+Generates a zero-byte file which is promptly deleted.  So this file is
+never generated.
 
-I describe the tools on i386-pc here:
+> > > > 2) When hacking on the build env, how do I force things to be
+> > > > regenerated?  When I do "make conf/hppa-ipl.mk", it doesn't generate
+> > > > the file for me.
+> 
+> Since it works for me, all I can say is "I don't know". Have you added 
+> hppa-ipl.rmk into RMKFILES in Makefile.in?
 
-grub-install - installs GRUB
+Oh. I see.  I had misunderstood the rule:
+$(addprefix $(srcdir)/,$(MKFILES)): %.mk: %.rmk genmk.rb
 
-grub-mkimage - creates a core image file, called from grub-install
+as being a generic rule.  I'll try to send a patch for that as well. 
+Adding it to RMKFILES also helped.
 
-grub-setup - sets up GRUB to be booted by embedding it into a boot sector
+Do you accept GNU make-isms, or are you restricting yourself to POSIX
+make?
 
-grub-mkdevicemap - creates a device map automatically
+Tks,
+Jeff Bailey
 
-grub-probefs - guesses what filesystem module should be included in a core 
-image
-
-On i386-efi, grub-install does not exist. This is because I haven't 
-reverse-engineered "bless" yet. So only grub-setup is implemented, and the 
-user needs to install GRUB "manually".
-
-On powerpc-ieee1275, only grub-mkimage is required for grub-install, because 
-grub-install uses some other utilities developed by external projects. But 
-Hollis should know better than me about this.
-
-Okuji
+-- 
+I do not agree with a word you say, but I will defend to the death your
+right to say it. 
+ - Voltaire
 
 
