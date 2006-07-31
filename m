@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G7bDf-00040R-T1
-	for mharc-grub-devel@gnu.org; Mon, 31 Jul 2006 13:06:19 -0400
+	id 1G7bqs-00033j-HQ
+	for mharc-grub-devel@gnu.org; Mon, 31 Jul 2006 13:46:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G7bDe-0003yf-7g
-	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:06:18 -0400
+	id 1G7bqq-00030q-O9
+	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:46:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G7bDc-0003wN-KU
-	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:06:17 -0400
+	id 1G7bqm-0002uU-OL
+	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:46:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G7bDc-0003wE-FA
-	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:06:16 -0400
-Received: from [80.24.127.245] (helo=manazas.ensanjose.net)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1G7bGJ-0005Ei-Hb
-	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:09:04 -0400
-Received: from localhost (manazas.ensanjose.net [127.0.0.1])
-	by manazas.ensanjose.net (Postfix) with ESMTP id 88F58D322E
-	for <grub-devel@gnu.org>; Mon, 31 Jul 2006 19:06:13 +0200 (CEST)
-Received: from manazas.ensanjose.net ([127.0.0.1])
-	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 00968-08 for <grub-devel@gnu.org>;
-	Mon, 31 Jul 2006 19:06:13 +0200 (CEST)
-Received: from [192.168.0.3] (216.Red-88-9-198.dynamicIP.rima-tde.net
-	[88.9.198.216])
-	by manazas.ensanjose.net (Postfix) with ESMTP id E30A2D322B
-	for <grub-devel@gnu.org>; Mon, 31 Jul 2006 19:06:12 +0200 (CEST)
-Message-ID: <44CE3883.4080801@raulete.net>
-Date: Mon, 31 Jul 2006 19:06:11 +0200
-From: adrian15 <adrian15@raulete.net>
-User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G7bqm-0002uN-JA
+	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:46:44 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G7btU-0000OR-IM
+	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:49:32 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id DE5B93CA92131
+	for <grub-devel@gnu.org>; Mon, 31 Jul 2006 21:47:49 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 9A44C3CA9212E
+	for <grub-devel@gnu.org>; Mon, 31 Jul 2006 21:47:49 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Mon, 31 Jul 2006 19:46:37 +0200
+User-Agent: KMail/1.8.2
+References: <20060729133502.GA16439@titanium.v3.ca>
+	<200607301806.15452.okuji@enbug.org>
+	<20060730172950.GA22812@titanium.v3.ca>
+In-Reply-To: <20060730172950.GA22812@titanium.v3.ca>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <200607271605.k6RG5ru0018055@dell01.dinaserver.com>
-In-Reply-To: <200607271605.k6RG5ru0018055@dell01.dinaserver.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
-Subject: Re: grub2+qemu El Torito boot
+Content-Disposition: inline
+Message-Id: <200607311946.38787.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.499796, version=0.17.2
+Subject: Re: porting to hppa-ipl
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,25 +49,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Jul 2006 17:06:18 -0000
+X-List-Received-Date: Mon, 31 Jul 2006 17:46:49 -0000
 
-> Hi,
-> 
-> I've written a script that might be interesting to those who would like to
-> test GRUB2 in qemu without any use of root privileges.
-I am one of this. Thank you.
+On Sunday 30 July 2006 19:29, Jeff Bailey wrote:
+> set -e;           gcc -Ihello -I./hello -I. -Iinclude -I./include -Wall -W
+> -Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes                 
+> -Wundef -Wstrict-prototypes -g -Os -fno-builtin  -M hello/hello.c      |
+> sed 's,hello\.o[ :]*,hello_mod-hello_hello.o hello_mod-hello_hello.d : ,g'
+> > hello_mod-hello_hello.d;         [ -s hello_mod-hello_hello.d ] || rm -f
+> hello_mod-hello_hello.d In file included from include/grub/normal.h:28,
+>                  from hello/hello.c:27:
+> include/grub/script.h:27:29: error: grub_script.tab.h: No such file or
+> directory
+>
+> Generates a zero-byte file which is promptly deleted.  So this file is
+> never generated.
 
-> This is a two-stage approach that uses GRUB Legacy to load GRUB2 from a CD
-> image, which GRUB2 then uses as a hard drive (whole device, no partition
-> table). This is effectively native El Torito, except that GRUB Legacy handles
-> the initial boot.
-It's a pity that GRUB2 does not handle ElTorito itself yet.
-> Oh, and I wasn't able to get this to work with GRUB 1.94: I'm using a cvs
-> pull that is a few hours old, since 1.94 seems to go into rescue mode no
-> matter what I do.
-It's pity because i only have grub 1.94 at hand. I will try it nevertheless.
+I took a look at the log. It says that the dependency generation fails at the 
+first time, as grub_script.tab.h does not exist, but it is performed again 
+after grub_script.tab.h is generated. Doesn't this happen in your 
+environment?
 
-adrian15
+> Do you accept GNU make-isms, or are you restricting yourself to POSIX
+> make?
 
+We use GNU make, no problem.
+
+Okuji
 
 
