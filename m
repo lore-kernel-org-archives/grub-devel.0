@@ -1,35 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G7GIl-0005Zu-Le
-	for mharc-grub-devel@gnu.org; Sun, 30 Jul 2006 14:46:11 -0400
+	id 1G7bDf-00040R-T1
+	for mharc-grub-devel@gnu.org; Mon, 31 Jul 2006 13:06:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G7GIj-0005ZS-PE
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 14:46:09 -0400
+	id 1G7bDe-0003yf-7g
+	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:06:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G7GIh-0005Z3-D3
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 14:46:08 -0400
+	id 1G7bDc-0003wN-KU
+	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:06:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G7GIh-0005Z0-7b
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 14:46:07 -0400
-Received: from [66.249.92.172] (helo=ug-out-1314.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G7GLB-0004Ib-QW
-	for grub-devel@gnu.org; Sun, 30 Jul 2006 14:48:41 -0400
-Received: by ug-out-1314.google.com with SMTP id u2so413937uge
-	for <grub-devel@gnu.org>; Sun, 30 Jul 2006 11:46:05 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=QHITHF7xf471KH+46RxTHoD9R13G3U0SQExrAlEKx5cKyZyZuNc6Au7tv+9KwJbNcYLUysmPEZn47wDgacQKFre+AlMSazB7F9mlGDblwQSQdb8AnRn+HhiqYFlOxsrwSip6G0oUbmH0EddmrNXbEBZJNIgVLGU2p48hyuw+tNc=
-Received: by 10.78.178.5 with SMTP id a5mr322618huf;
-	Sun, 30 Jul 2006 11:46:05 -0700 (PDT)
-Received: by 10.78.154.13 with HTTP; Sun, 30 Jul 2006 11:46:05 -0700 (PDT)
-Message-ID: <5bdc1c8b0607301146h189edac5kfde6340481fda0e7@mail.gmail.com>
-Date: Sun, 30 Jul 2006 11:46:05 -0700
-From: "Mark Knecht" <markknecht@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G7bDc-0003wE-FA
+	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:06:16 -0400
+Received: from [80.24.127.245] (helo=manazas.ensanjose.net)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1G7bGJ-0005Ei-Hb
+	for grub-devel@gnu.org; Mon, 31 Jul 2006 13:09:04 -0400
+Received: from localhost (manazas.ensanjose.net [127.0.0.1])
+	by manazas.ensanjose.net (Postfix) with ESMTP id 88F58D322E
+	for <grub-devel@gnu.org>; Mon, 31 Jul 2006 19:06:13 +0200 (CEST)
+Received: from manazas.ensanjose.net ([127.0.0.1])
+	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 00968-08 for <grub-devel@gnu.org>;
+	Mon, 31 Jul 2006 19:06:13 +0200 (CEST)
+Received: from [192.168.0.3] (216.Red-88-9-198.dynamicIP.rima-tde.net
+	[88.9.198.216])
+	by manazas.ensanjose.net (Postfix) with ESMTP id E30A2D322B
+	for <grub-devel@gnu.org>; Mon, 31 Jul 2006 19:06:12 +0200 (CEST)
+Message-ID: <44CE3883.4080801@raulete.net>
+Date: Mon, 31 Jul 2006 19:06:11 +0200
+From: adrian15 <adrian15@raulete.net>
+User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
+To: grub-devel@gnu.org
+References: <200607271605.k6RG5ru0018055@dell01.dinaserver.com>
+In-Reply-To: <200607271605.k6RG5ru0018055@dell01.dinaserver.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Subject: OS Choice password protection?
+Subject: Re: grub2+qemu El Torito boot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,41 +49,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Jul 2006 18:46:09 -0000
+X-List-Received-Date: Mon, 31 Jul 2006 17:06:18 -0000
 
-Hi,
-   First post here. I'm just a user who hasn't found a solution to
-this question via normal user lists and forum searches. I figure you
-developers are the best ones to tell me whether grub supports this.
-Thanks in advance.
+> Hi,
+> 
+> I've written a script that might be interesting to those who would like to
+> test GRUB2 in qemu without any use of root privileges.
+I am one of this. Thank you.
 
-   I set up all my machines as dual-boot with Linux and Windows. For
-fairly obvious reasons I want Linux to be the default boot option
-which grub handles nicely. However, so far I have not figured out how
-to *stop* someone from choosing Windows at boot time. I would prefer
-to have the OS boot option screen default to Linux and if someone
-chooses the Windows option then grub would ask for a password to
-proceed. Can this be done with the current product versions of grub?
+> This is a two-stage approach that uses GRUB Legacy to load GRUB2 from a CD
+> image, which GRUB2 then uses as a hard drive (whole device, no partition
+> table). This is effectively native El Torito, except that GRUB Legacy handles
+> the initial boot.
+It's a pity that GRUB2 does not handle ElTorito itself yet.
+> Oh, and I wasn't able to get this to work with GRUB 1.94: I'm using a cvs
+> pull that is a few hours old, since 1.94 seems to go into rescue mode no
+> matter what I do.
+It's pity because i only have grub 1.94 at hand. I will try it nevertheless.
 
-   Currently I've tried the password option but this doesn't stop
-someone from booting Windows as best I can tell. It just unlocks the
-editing of the grub commands.
+adrian15
 
-   I also tried adding the hiddenmenu option but when that is running
-it seems password doesn't work at all and I just get the default.
-
-   Maybe there is a way to apply the password command inside the
-specific OS section but I haven't located any documentation on that as
-of yet.
-
-   If it matters, this is a home environment where we all run Linux
-but occasionally have to do something on Windows. I want to ensure
-Windows is only run when I say it can be and not when kids decide to
-do it. ;-)
-
-   Anyway, thanks in advance for any info you can pass on.
-
-Cheers,
-Mark
 
 
