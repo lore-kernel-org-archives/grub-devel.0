@@ -1,41 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G80nI-00058U-6D
-	for mharc-grub-devel@gnu.org; Tue, 01 Aug 2006 16:24:48 -0400
+	id 1G8Td0-0006CK-IR
+	for mharc-grub-devel@gnu.org; Wed, 02 Aug 2006 23:12:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G80nG-00057S-Ct
-	for grub-devel@gnu.org; Tue, 01 Aug 2006 16:24:46 -0400
+	id 1G8Tcz-00069t-5q
+	for grub-devel@gnu.org; Wed, 02 Aug 2006 23:12:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G80nE-00057E-9I
-	for grub-devel@gnu.org; Tue, 01 Aug 2006 16:24:45 -0400
+	id 1G8Tcy-00068N-8R
+	for grub-devel@gnu.org; Wed, 02 Aug 2006 23:12:04 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G80nE-00057B-3W
-	for grub-devel@gnu.org; Tue, 01 Aug 2006 16:24:44 -0400
-Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G80qB-0002yD-HA
-	for grub-devel@gnu.org; Tue, 01 Aug 2006 16:27:47 -0400
-Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 3FC10709BE
-	for <grub-devel@gnu.org>; Tue,  1 Aug 2006 23:24:40 +0300 (EEST)
-Received: from smtp1.cc.lut.fi ([127.0.0.1])
-	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 07209-05 for <grub-devel@gnu.org>;
-	Tue,  1 Aug 2006 23:24:40 +0300 (EEST)
-Received: from [192.168.1.103] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id ED6BC7084F
-	for <grub-devel@gnu.org>; Tue,  1 Aug 2006 23:24:39 +0300 (EEST)
-Message-ID: <44CFB887.4070708@nic.fi>
-Date: Tue, 01 Aug 2006 23:24:39 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 1.5.0.5 (Windows/20060719)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G8Tcy-000680-2h
+	for grub-devel@gnu.org; Wed, 02 Aug 2006 23:12:04 -0400
+Received: from [134.134.136.20] (helo=orsmga101-1.jf.intel.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G8TgD-0006yO-Hw
+	for grub-devel@gnu.org; Wed, 02 Aug 2006 23:15:25 -0400
+Received: from orsmga001.jf.intel.com ([10.7.209.18])
+	by orsmga101-1.jf.intel.com with ESMTP; 02 Aug 2006 20:12:00 -0700
+Received: from unknown (HELO [10.239.24.50]) ([10.239.24.50])
+	by orsmga001.jf.intel.com with ESMTP; 02 Aug 2006 20:11:56 -0700
+X-IronPort-AV: i="4.07,206,1151910000"; 
+	d="scan'208"; a="101252164:sNHT149003169"
+Message-ID: <44D1685F.3020907@intel.com>
+Date: Thu, 03 Aug 2006 11:07:11 +0800
+From: "bibo,mao" <bibo.mao@intel.com>
+User-Agent: Thunderbird 1.5.0.4 (Windows/20060516)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <44CB56BA.40201@nic.fi> <200607301552.36030.okuji@enbug.org>
-In-Reply-To: <200607301552.36030.okuji@enbug.org>
-X-Enigmail-Version: 0.94.0.0
-Content-Type: text/plain; charset=ISO-8859-1
-X-Virus-Scanned: by lut.fi
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [patch] Added bitmap support to Video API
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Cc: bibo.mao@intel.com
+Subject: patch grub EFI setjmp in IA32
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,38 +41,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Aug 2006 20:24:46 -0000
+X-List-Received-Date: Thu, 03 Aug 2006 03:12:05 -0000
 
-Yoshinori K. Okuji wrote:
-> On Saturday 29 July 2006 14:38, Vesa J=E4=E4skel=E4inen wrote:
->> I have just made a patch to add bitmap support to Video API. It contai=
-ns
->> example bitmap loader for .tga files. At this point there is no real
->> example how to use them, but I have tried to update wiki to reflect
->> changes (except that bitmap handling is not there yet).
->>
->> New functionality was introduced to Video API to specify blitting
->> operator. Now there is only two operators specified, replace and blend=
-.
->> Replace just uses source pixel data and blits it destination and blend
->> uses source pixel alpha value to blend source and destination pixels.
->=20
-> Fantastic. So have you implemented everything you planned? :)
+hi,
+   In IA32 application function  parameter is passed on stack but not register,
+on grub_setjmp funciton, env is pushed on stack, but not eax register.Caller is
+responsible to push parameter on the stack and after function call pop the stack.
 
-Almost. Couple of VBE2+ driver features are not implemented yet. But
-they should not limit much of going forward with implementing other
-features.
+Here is the patch for setjmp.S in IA32 EFI, any suggestion is welcome.
 
-One issue that needs thinking is theming of GRUB, this includes colors
-and visual appearance and is also closely related to designing new menu
-system. What I would like to see is that that now as there is base work
-done on video side, someone could continue on menu side so I could do
-some other stuff :). I can of course help on menu stuff too.
+Thanks
+bibo,mao	
 
-There has been at lease couple of interested people on this in past and
-I would like them to step ahead :)
-
-Thanks,
-Vesa J=E4=E4skel=E4inen
+--- grub-1.94.org/normal/i386/setjmp.S	2004-04-04 21:46:03.000000000 +0800
++++ grub-1.94/normal/i386/setjmp.S	2006-08-03 11:00:02.000000000 +0800
+@@ -27,11 +27,13 @@
+  * int grub_setjmp (grub_jmp_buf env)
+  */
+ FUNCTION(grub_setjmp)
++	popl	%ecx
++	popl	%eax
++	pushl	%eax			
+ 	movl	%ebx, 0(%eax)	/* EBX */
+ 	movl	%esi, 4(%eax)	/* ESI */
+ 	movl	%edi, 8(%eax)	/* EDI */
+ 	movl	%ebp, 12(%eax)	/* EBP */
+-	popl	%ecx
+ 	movl	%esp, 16(%eax)	/* ESP */
+ 	movl	%ecx, 20(%eax)	/* EIP */
+ 	xorl	%eax, %eax
+@@ -42,6 +44,11 @@ FUNCTION(grub_setjmp)
+  * int grub_longjmp (grub_jmp_buf env, int val)
+  */
+ FUNCTION(grub_longjmp)
++	popl	%eax			/* skip return address */
++	popl	%edx
++	popl	%eax
++	pushl   %eax
++	pushl	%edx
+ 	movl	0(%eax), %ebx
+ 	movl	4(%eax), %esi
+ 	movl	8(%eax), %edi
 
 
