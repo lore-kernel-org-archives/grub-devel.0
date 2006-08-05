@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G95M2-0001sV-76
-	for mharc-grub-devel@gnu.org; Fri, 04 Aug 2006 15:29:06 -0400
+	id 1G9L4w-0006mh-Cu
+	for mharc-grub-devel@gnu.org; Sat, 05 Aug 2006 08:16:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G95M0-0001r1-Ly
-	for grub-devel@gnu.org; Fri, 04 Aug 2006 15:29:04 -0400
+	id 1G9L4u-0006kS-8U
+	for grub-devel@gnu.org; Sat, 05 Aug 2006 08:16:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G95Ly-0001qA-4e
-	for grub-devel@gnu.org; Fri, 04 Aug 2006 15:29:03 -0400
+	id 1G9L4s-0006jB-HX
+	for grub-devel@gnu.org; Sat, 05 Aug 2006 08:16:27 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G95Lx-0001q6-WC
-	for grub-devel@gnu.org; Fri, 04 Aug 2006 15:29:02 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G95Pa-0006fM-NS
-	for grub-devel@gnu.org; Fri, 04 Aug 2006 15:32:46 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id A49DA3C00070A
-	for <grub-devel@gnu.org>; Fri,  4 Aug 2006 23:31:55 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 707C03C000705
-	for <grub-devel@gnu.org>; Fri,  4 Aug 2006 23:31:53 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Fri, 4 Aug 2006 21:28:59 +0200
-User-Agent: KMail/1.8.2
-References: <20060803065655.GA31825@icon.4k.ca>
-In-Reply-To: <20060803065655.GA31825@icon.4k.ca>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-6"
-Content-Transfer-Encoding: 7bit
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G9L4s-0006j3-Bo
+	for grub-devel@gnu.org; Sat, 05 Aug 2006 08:16:26 -0400
+Received: from [69.90.100.5] (helo=titanium.v3.ca)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1G9L8e-00059N-Cr
+	for grub-devel@gnu.org; Sat, 05 Aug 2006 08:20:20 -0400
+Received: from titanium.v3.ca (localhost [127.0.0.1])
+	by titanium.v3.ca (8.13.2/8.13.2/Debian-1) with ESMTP id k75CGFRc016323
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
+	for <grub-devel@gnu.org>; Sat, 5 Aug 2006 05:16:16 -0700
+Received: (from jbailey@localhost)
+	by titanium.v3.ca (8.13.2/8.13.2/Submit) id k75CGEDs016320
+	for grub-devel@gnu.org; Sat, 5 Aug 2006 05:16:14 -0700
+X-Authentication-Warning: titanium.v3.ca: jbailey set sender to
+	jbailey@raspberryginger.com using -f
+Date: Sat, 5 Aug 2006 05:16:13 -0700
+From: Jeff Bailey <jbailey@raspberryginger.com>
+To: grub-devel@gnu.org
+Message-ID: <20060805121612.GA15721@titanium.v3.ca>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200608042128.59689.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.184949, version=0.17.2
-Subject: Re: [RFC][PATCH] vmlinux/vmlinux.bin loading capability
+User-Agent: Mutt/1.5.6+20040907i
+Subject: Build environment
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,17 +44,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Aug 2006 19:29:04 -0000
+X-List-Received-Date: Sat, 05 Aug 2006 12:16:28 -0000
 
-On Thursday 03 August 2006 08:57, Maciek Nowacki wrote:
-> Please let me know what you think. I have included an updated version of my
-> run-grub.sh bash script which includes an example invocation of the vmlinux
-> loader (however, it seems that GRUB truncates the command line...? I have
-> not yet investigated this).
+I'll start by saying that I have nothing but hate for the build
+environment in grub2.
 
-I'm not sure what you really gain from this attempt. Have you asked Linux 
-developers?
+I realise that automake can be equally confusing in many ways, but it
+has two main advantages: 1) Everyone knows it already, 2) Other people
+are helping solve bugs with it.
 
-Okuji
+Assuming that we're stuck with this, is it home grown or is there some
+upstream project using it?  The types of problems that I've seen:
+
+ * No autodetection of Makefile snippet, to auto update them.  No
+generic rules to handle the updating when testing.
+
+ * No obvious well to tell how it's getting to any given phase.  No
+documentation.
+
+ * Dependancy generation is run too early.  Initial dependancies are
+broken.
+
+ * No obvious way to add dependancies to specific files that need them.
+
+ * Order in .mk files is important even for seemingly unrelated clauses.
+
+The build system for grub2 just gets in the way of coding the program
+itself.  I have a working version of grub-emu now for hppa-ipl, but most
+of my coding time has been spent staring at Makefiles, wondering how the
+other targets work, and copying segments of .rmk files that are
+essentially identical in other files.  Done right, I suspect that I
+could've done the port to this point in about 4 lines of Makefile
+snippet.
+
+I've hated the build system for years, and the fact that none of the
+people in #grub seem to understand it either doesn't help.  I've offered
+to fix it up using the usual set of autotools a number of times, and the
+offer still stands.
+</rant>
+
+-- 
+I do not agree with a word you say, but I will defend to the death your
+right to say it. 
+ - Voltaire
 
 
