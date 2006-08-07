@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1G9tMg-00011Z-LM
-	for mharc-grub-devel@gnu.org; Sun, 06 Aug 2006 20:53:06 -0400
+	id 1G9tSb-0004BE-Mi
+	for mharc-grub-devel@gnu.org; Sun, 06 Aug 2006 20:59:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1G9tMf-00011S-BS
-	for grub-devel@gnu.org; Sun, 06 Aug 2006 20:53:05 -0400
+	id 1G9tSZ-00045u-Il
+	for grub-devel@gnu.org; Sun, 06 Aug 2006 20:59:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1G9tMe-00011F-Oe
-	for grub-devel@gnu.org; Sun, 06 Aug 2006 20:53:05 -0400
+	id 1G9tSX-00043Z-OZ
+	for grub-devel@gnu.org; Sun, 06 Aug 2006 20:59:11 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1G9tMe-00011C-Kf
-	for grub-devel@gnu.org; Sun, 06 Aug 2006 20:53:04 -0400
-Received: from [207.69.195.63] (helo=pop-satin.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G9tQm-0002N8-8o
-	for grub-devel@gnu.org; Sun, 06 Aug 2006 20:57:20 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1G9tSX-00043S-KJ
+	for grub-devel@gnu.org; Sun, 06 Aug 2006 20:59:09 -0400
+Received: from [207.69.195.65] (helo=pop-scotia.atl.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1G9tWe-0002kS-VQ
+	for grub-devel@gnu.org; Sun, 06 Aug 2006 21:03:25 -0400
 Received: from user-0vvde2g.cable.mindspring.com ([63.246.184.80]
 	helo=[192.168.0.103])
-	by pop-satin.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
-	id 1G9tMc-0005S7-00
-	for grub-devel@gnu.org; Sun, 06 Aug 2006 20:53:02 -0400
+	by pop-scotia.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
+	id 1G9tSW-0007DV-00
+	for grub-devel@gnu.org; Sun, 06 Aug 2006 20:59:08 -0400
 From: Hollis Blanchard <hollis@penguinppc.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20060803065655.GA31825@icon.4k.ca>
-References: <20060803065655.GA31825@icon.4k.ca>
+In-Reply-To: <20060805121612.GA15721@titanium.v3.ca>
+References: <20060805121612.GA15721@titanium.v3.ca>
 Content-Type: text/plain
-Date: Sun, 06 Aug 2006 19:52:58 -0500
-Message-Id: <1154911978.27074.113.camel@diesel>
+Date: Sun, 06 Aug 2006 19:59:06 -0500
+Message-Id: <1154912346.27074.119.camel@diesel>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.6.2 (2.6.2-1.fc5.5) 
 Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC][PATCH] vmlinux/vmlinux.bin loading capability
+Subject: Re: Build environment
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,43 +41,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Aug 2006 00:53:05 -0000
+X-List-Received-Date: Mon, 07 Aug 2006 00:59:11 -0000
 
-On Thu, 2006-08-03 at 00:57 -0600, Maciek Nowacki wrote:
+On Sat, 2006-08-05 at 05:16 -0700, Jeff Bailey wrote:
+> I'll start by saying that I have nothing but hate for the build
+> environment in grub2.
+
+In general I'd agree with that.
+
+> I realise that automake can be equally confusing in many ways, but it
+> has two main advantages: 1) Everyone knows it already, 2) Other people
+> are helping solve bugs with it.
+
+As far as I've seen, most projects using automake barely understand it.
+"Everyone knows it already" sounds like a huge overstatement to me.
+
+> Assuming that we're stuck with this, is it home grown or is there some
+> upstream project using it?  The types of problems that I've seen:
+
+It seems to be some homegrown Ruby that Okuji wrote.
+
+>  * No autodetection of Makefile snippet, to auto update them.  No
+> generic rules to handle the updating when testing.
 > 
-> Here is an attempt at a patch to load and execute a vmlinux kernel image,
-> only tested with QEMU for x86_64. It is very preliminary, excludes a large
-> amount of planned functionality, and so far only boots the raw vmlinux.bin
-> file found in arch/[x86_64,i386]/boot/vmlinux.bin after compiling Linux with
-> the 'make vmlinux' target (and 'make bzImage' as well). This means that the
-> user must supply the entry point of the kernel on the GRUB command line. This
-> nastiness will be easily removed once vmlinux is used in place of
-> vmlinux.bin.
+>  * No obvious well to tell how it's getting to any given phase.  No
+> documentation.
 > 
-> vmlinux.bin is a derivative of the vmlinux kernel executable that is produced
-> by:
+>  * Dependancy generation is run too early.  Initial dependancies are
+> broken.
 > 
-> objcopy -O binary linux-2.6.xx/vmlinux vmlinux.bin
+>  * No obvious way to add dependancies to specific files that need them.
+> 
+>  * Order in .mk files is important even for seemingly unrelated clauses.
 
-I have no comments on your motivation, but I do think that a binary
-loader would be valuable. In that case, it might make sense to refactor
-this code into a "binary" loader that exports a function that your Linux
-binary loader calls. Then you can isolate all this "linux_kernel_header"
-stuff from the binary loader.
+Adding or deleting files results in incredibly frustrating "can't
+find .d file" messages, even when trying to run "make clean"! That one
+has caused me a lot of aggravation.
 
-You want to combine these lines:
-+       asm( "movl %0,%%esi" :: "m" (lh) );
-+       asm("jmp *%0" :: "m" (begin));
-into a single asm statement (and make it volatile too). Otherwise, the
-compiler can insert instructions between the asm statements (especially
-at -O0), making you a very sad debugger.
+> The build system for grub2 just gets in the way of coding the program
+> itself.  I have a working version of grub-emu now for hppa-ipl, but most
+> of my coding time has been spent staring at Makefiles, wondering how the
+> other targets work, and copying segments of .rmk files that are
+> essentially identical in other files.  Done right, I suspect that I
+> could've done the port to this point in about 4 lines of Makefile
+> snippet.
 
-There are pretty flagrant coding style violations all over the place, so
-I won't comment on those. I will however say that "/* notes: grub leaks
-memory. */" is an extraordinarily bad way to submit a bug report.
+I agree, there is also a huge amount of duplication in the "mk" files.
+They can and should be refactored to simplify them.
 
-Finally, please don't call this a "vmlinux" loader. vmlinux is an ELF
-file. What you're loading is not.
+> I've hated the build system for years, and the fact that none of the
+> people in #grub seem to understand it either doesn't help.  I've offered
+> to fix it up using the usual set of autotools a number of times, and the
+> offer still stands.
+
+I'm no fan of autotools.
 
 -Hollis
 
