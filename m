@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GCxvM-0004Dp-7D
-	for mharc-grub-devel@gnu.org; Tue, 15 Aug 2006 08:21:36 -0400
+	id 1GCxxr-00073v-Oa
+	for mharc-grub-devel@gnu.org; Tue, 15 Aug 2006 08:24:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GCxvL-0004DS-1H
-	for grub-devel@gnu.org; Tue, 15 Aug 2006 08:21:35 -0400
+	id 1GCxxq-00071m-Jo
+	for grub-devel@gnu.org; Tue, 15 Aug 2006 08:24:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GCxvJ-0004DG-Mt
-	for grub-devel@gnu.org; Tue, 15 Aug 2006 08:21:33 -0400
+	id 1GCxxp-0006yh-5u
+	for grub-devel@gnu.org; Tue, 15 Aug 2006 08:24:10 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GCxvJ-0004DD-He
-	for grub-devel@gnu.org; Tue, 15 Aug 2006 08:21:33 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GCxxp-0006yV-1V
+	for grub-devel@gnu.org; Tue, 15 Aug 2006 08:24:09 -0400
 Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GCy1L-0007UO-Fo
-	for grub-devel@gnu.org; Tue, 15 Aug 2006 08:27:47 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GCy3q-0007fF-Um
+	for grub-devel@gnu.org; Tue, 15 Aug 2006 08:30:23 -0400
 Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
 	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 8BFB13C79B02D
-	for <grub-devel@gnu.org>; Tue, 15 Aug 2006 16:29:04 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id 12C973C79B02D
+	for <grub-devel@gnu.org>; Tue, 15 Aug 2006 16:31:40 +0200 (CEST)
 Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 58FB33C79AFEE
-	for <grub-devel@gnu.org>; Tue, 15 Aug 2006 16:29:04 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id DA9CA3C79AFEE
+	for <grub-devel@gnu.org>; Tue, 15 Aug 2006 16:31:39 +0200 (CEST)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 15 Aug 2006 14:21:31 +0200
+Date: Tue, 15 Aug 2006 14:24:06 +0200
 User-Agent: KMail/1.8.2
-References: <44D2DA8F.7030300@intel.com> <200608102116.00251.okuji@enbug.org>
-	<87irkyhr66.fsf@night.trouble.net>
-In-Reply-To: <87irkyhr66.fsf@night.trouble.net>
+References: <87lkpszn0s.wl%jeroen@vrijschrift.org>
+	<87k65cze97.wl%jeroen@vrijschrift.org>
+	<1155498700.18244.12.camel@diesel>
+In-Reply-To: <1155498700.18244.12.camel@diesel>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="iso-8859-1"
+  charset="iso-8859-6"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200608151421.31562.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.382325, version=0.17.2
-Subject: Re: EFI disk probing problem
+Message-Id: <200608151424.07030.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.498176, version=0.17.2
+Subject: Re: Support for reading LVM volumes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,19 +49,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Aug 2006 12:21:35 -0000
+X-List-Received-Date: Tue, 15 Aug 2006 12:24:10 -0000
 
-On Saturday 12 August 2006 18:09, Johan Rydberg wrote:
-> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
-> > I don't remember precisely, but I think I only added disk devices but not
-> > partition devices. On your system, don't disk devices as well as
-> > partition devices get enumerated?
+On Sunday 13 August 2006 21:51, Hollis Blanchard wrote:
+> On Sun, 2006-08-13 at 20:23 +0200, Jeroen Dekkers wrote:
+> > At Sun, 13 Aug 2006 11:49:06 -0500,
+> >
+> > Hollis Blanchard wrote:
+> > > What will happen to the google-soc2006 CVS branch when you're done?
+> >
+> > It should be merged into the mainline.
 >
-> I'm not 100% sure about this, but I think EFI does not have to add a
-> disk device node if there is only a single logical partition on the
-> disk.
+> Well, of course. :) My question wasn't "what _should_ happen?" but
+> rather "what _will_ happen?".
+>
+> Who is going to do this? Does this fall outside the scope of your SoC
+> project? I understand that branches in CVS are extremely cumbersome, so
+> will this be a difficult process?
 
-Maybe you are right. I hope Mao will comment on this.
+Anybody can do this. If nobody else wants to do, I will do it...
+
+BTW, it is not difficult to merge branches in CVS, if it is done only once. 
+What's difficult in CVS is to track what are merged and what are not merged. 
+In this case, the disadvantage does not matter.
 
 Okuji
 
