@@ -1,33 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GENi3-0001Fn-Mm
-	for mharc-grub-devel@gnu.org; Sat, 19 Aug 2006 06:05:43 -0400
+	id 1GF5hv-0002vq-G1
+	for mharc-grub-devel@gnu.org; Mon, 21 Aug 2006 05:04:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GENi1-0001BN-NG
-	for grub-devel@gnu.org; Sat, 19 Aug 2006 06:05:41 -0400
+	id 1GF5ht-0002tW-BA
+	for grub-devel@gnu.org; Mon, 21 Aug 2006 05:04:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GENhz-00015x-NX
-	for grub-devel@gnu.org; Sat, 19 Aug 2006 06:05:41 -0400
+	id 1GF5hs-0002rr-3m
+	for Grub-devel@gnu.org; Mon, 21 Aug 2006 05:04:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GENhz-00015a-Bj
-	for grub-devel@gnu.org; Sat, 19 Aug 2006 06:05:39 -0400
-Received: from [194.109.24.34] (helo=smtp-vbr14.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GENot-0008OF-HQ
-	for grub-devel@gnu.org; Sat, 19 Aug 2006 06:12:47 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr14.xs4all.nl (8.13.6/8.13.6) with ESMTP id k7JA5bW3051114
-	for <grub-devel@gnu.org>; Sat, 19 Aug 2006 12:05:38 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: grub-devel@gnu.org
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 19 Aug 2006 12:11:46 +0200
-Message-ID: <87bqqhdogt.fsf@xs4all.nl>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GF5hr-0002rH-Qy
+	for Grub-devel@gnu.org; Mon, 21 Aug 2006 05:04:27 -0400
+Received: from [66.249.82.237] (helo=wx-out-0506.google.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GF5pD-0001mx-C9
+	for Grub-devel@gnu.org; Mon, 21 Aug 2006 05:12:03 -0400
+Received: by wx-out-0506.google.com with SMTP id i26so1571977wxd
+	for <Grub-devel@gnu.org>; Mon, 21 Aug 2006 02:04:26 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:to:subject:mime-version:content-type;
+	b=bjgNue4Hum2TsBl3NnDAvV8LB4PnOQT/gJWWDdu/VE2fhj9lFrt4Fyx7Q9N8XymyHRNXmaQNGKfnxcC2LcgudM0a5SfIbhQ4bPoHmO0LadB6M8dG9xqt+cq/0nfOiOkKf7gHscBhmRzm6VauWEe+Hx0vfCBvrkipffEo4uB6+gA=
+Received: by 10.70.69.11 with SMTP id r11mr9172517wxa;
+	Mon, 21 Aug 2006 02:04:26 -0700 (PDT)
+Received: by 10.70.50.19 with HTTP; Mon, 21 Aug 2006 02:04:26 -0700 (PDT)
+Message-ID: <209fb0720608210204o431e144ejbdc990b3cc4e9736@mail.gmail.com>
+Date: Mon, 21 Aug 2006 11:04:26 +0200
+From: "Michele Montagni" <aismike@gmail.com>
+To: Grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Multiboot for EFI
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_33846_20498801.1156151066532"
+Cc: 
+Subject: Failed to configure/make under Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,25 +42,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Aug 2006 10:05:42 -0000
+X-List-Received-Date: Mon, 21 Aug 2006 09:04:29 -0000
 
-Hi,
+------=_Part_33846_20498801.1156151066532
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Because I want to play around with some kernels on EFI, I have hacked
-GRUB 2 so it supports multiboot.  It's something I just personally
-used and absolutely not clean enough to go into CVS.
+I've tried compiling GRUB 1.94 in Cygwin under Windows 2000, but "configure"
+fails with the following messages:
 
-Although I really think a multiboot loader for EFI can be nice on the
-x86, because that will make a full switch to EFI easier for some
-people, I am not too sure what others (especially Okuji :-)) think of
-this.
+ checking whether objcopy works for absolute addresses... no
+configure: error: GRUB requires a working absolute objcopy; upgrade your
+binutils
 
-Please let me know if it would be worth the trouble to clean this up
-and get this into CVS.  I think it is a useful addition to GRUB 2 on
-EFI, hopefully others think the same.
+My Cygwin is up-to-date as of today, thus the 'binutils'
+package has no later version available. This is the version
+information I get by using the commands "ld -v" and "objcopy -V":
 
-Thanks,
-Marco
+ GNU version 2.17.50 20060709
 
+I also downloaded, recompiled and installed the latest version of
+'binutils', but the result did not change.
+Notice that the same error is obtained while trying to "configure" the old,
+legacy GRUB version 0.97 .
+Any ideas ?
+
+Michele Montagni
+via Sabotino 16
+21100 Varese - Italy
+------------------------------
+phone: +39(0332)23.83.87
+fax:      +39(0332)23.45.72
+cell.:     +39(349)10.14.550
+
+------=_Part_33846_20498801.1156151066532
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<div>I've tried compiling GRUB 1.94 in Cygwin under Windows 2000, but &quot;configure&quot; fails with the following messages:</div>
+<div><br>&nbsp;checking whether objcopy works for absolute addresses... no</div>
+<div>configure: error: GRUB requires a working absolute objcopy;&nbsp;upgrade your binutils</div>
+<p>My Cygwin is up-to-date as of today, thus the 'binutils' <br>package has no later version available. This is the version <br>information I get by using the commands &quot;ld -v&quot; and &quot;objcopy -V&quot;:</p>
+<p>&nbsp;GNU version 2.17.50 20060709</p>
+<p>I also downloaded, recompiled and installed the latest version of 'binutils', but the result did not change.<br>Notice that the same error is obtained while trying to &quot;configure&quot; the old, legacy GRUB version 
+0.97 . </p>
+<div>Any ideas ?</div>
+<div><br>Michele Montagni<br>via Sabotino 16<br>21100 Varese - Italy<br>------------------------------<br>phone: +39(0332)23.83.87<br>fax:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+39(0332)23.45.72<br>cell.:&nbsp;&nbsp;&nbsp;&nbsp; +39(349)10.14.550&nbsp;&nbsp;&nbsp;&nbsp; </div>
+
+------=_Part_33846_20498801.1156151066532--
 
 
