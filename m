@@ -1,39 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GF9c6-0001z9-5s
-	for mharc-grub-devel@gnu.org; Mon, 21 Aug 2006 09:14:46 -0400
+	id 1GGngm-0006pB-3m
+	for mharc-grub-devel@gnu.org; Fri, 25 Aug 2006 22:14:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GF9c3-0001wA-Rd
-	for grub-devel@gnu.org; Mon, 21 Aug 2006 09:14:43 -0400
+	id 1GGngk-0006nx-L9
+	for grub-devel@gnu.org; Fri, 25 Aug 2006 22:14:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GF9c1-0001u2-0R
-	for grub-devel@gnu.org; Mon, 21 Aug 2006 09:14:42 -0400
+	id 1GGngi-0006mE-UI
+	for grub-devel@gnu.org; Fri, 25 Aug 2006 22:14:22 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GF9c0-0001tq-QP
-	for grub-devel@gnu.org; Mon, 21 Aug 2006 09:14:40 -0400
-Received: from [69.90.100.5] (helo=titanium.v3.ca)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GGngi-0006mA-Mp
+	for grub-devel@gnu.org; Fri, 25 Aug 2006 22:14:20 -0400
+Received: from [199.81.193.118] (helo=mx11.sac.fedex.com)
 	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GF9jO-0007c0-Q7
-	for grub-devel@gnu.org; Mon, 21 Aug 2006 09:22:19 -0400
-Received: from titanium.v3.ca (localhost [127.0.0.1])
-	by titanium.v3.ca (8.13.2/8.13.2/Debian-1) with ESMTP id k7LDEbje023155
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
-	for <grub-devel@gnu.org>; Mon, 21 Aug 2006 06:14:37 -0700
-Received: (from jbailey@localhost)
-	by titanium.v3.ca (8.13.2/8.13.2/Submit) id k7LDEXrY023154
-	for grub-devel@gnu.org; Mon, 21 Aug 2006 06:14:33 -0700
-X-Authentication-Warning: titanium.v3.ca: jbailey set sender to
-	jbailey@raspberryginger.com using -f
-Date: Mon, 21 Aug 2006 06:14:33 -0700
-From: Jeff Bailey <jbailey@raspberryginger.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20060821131433.GA22729@titanium.v3.ca>
-References: <871wrjhrks.fsf@night.trouble.net>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <871wrjhrks.fsf@night.trouble.net>
-User-Agent: Mutt/1.5.6+20040907i
-Subject: Re: Let core developers "vote" to accept patches.
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GGnp7-00010i-Q7
+	for grub-devel@gnu.org; Fri, 25 Aug 2006 22:23:02 -0400
+Received: from inet09.prod.fedex.com (inet09.prod.fedex.com [199.81.10.230])
+	by mx11.sac.fedex.com (8.13.6/8.13.6) with ESMTP id k7Q2EEAC029002
+	for <grub-devel@gnu.org>; Fri, 25 Aug 2006 21:14:14 -0500 (CDT)
+	(envelope-from jeff84@silk.corp.fedex.com)
+Received: from entpm11.apac.fedex.com (entpm11.apac.fedex.com [155.161.92.11])
+	by inet09.prod.fedex.com (8.12.11/8.12.11) with ESMTP id
+	k7Q2EB2K005609
+	for <grub-devel@gnu.org>; Fri, 25 Aug 2006 21:14:12 -0500 (CDT)
+Received: from indiana.corp.fedex.com ([155.161.156.89])
+	by entpm11.apac.fedex.com (Lotus Domino Release 5.0.8)
+	with ESMTP id 2006082610140944:13083 ;
+	Sat, 26 Aug 2006 10:14:09 +0800 
+Received: from indiana.corp.fedex.com (indiana.corp.fedex.com [155.161.156.89])
+	by indiana.corp.fedex.com (8.13.5/8.13.5) with ESMTP id k7Q2Bmja029911
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Sat, 26 Aug 2006 10:11:48 +0800
+Date: Sat, 26 Aug 2006 10:11:48 +0800 (SGT)
+From: Jeff Chua <jeff84@silk.corp.fedex.com>
+X-X-Sender: root@indiana.corp.fedex.com
+To: Grub Devel <grub-devel@gnu.org>
+Message-ID: <Pine.LNX.4.64.0608261005020.29817@indiana.corp.fedex.com>
+MIME-Version: 1.0
+X-MIMETrack: Itemize by SMTP Server on ENTPM11/FEDEX(Release 5.0.8 |June 18,
+	2001) at 08/26/2006 10:14:09 AM,
+	Serialize by Router on ENTPM11/FEDEX(Release 5.0.8 |June 18,
+	2001) at 08/26/2006 10:14:12 AM,
+	Serialize complete at 08/26/2006 10:14:12 AM
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+Subject: include/grub/script.h:27:29: grub_script.tab.h: No such file or
+ director
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,27 +56,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Aug 2006 13:14:44 -0000
+X-List-Received-Date: Sat, 26 Aug 2006 02:14:22 -0000
 
-On Tue, Aug 15, 2006 at 12:37:23AM +0200, Johan Rydberg wrote:
 
-> In other projects that I've worked on, we've used a system where the
-> core developers can either give a +1 or a -1 on a contributed patch.
-> If a patch receives two +1's or more, it is accepted (if there are no
-> -1's) and committed by one of the developers.  
+Just download the lastest CVS snapshot of grub2 and can't get past ...
 
-Do the core devs and maintainers not feel empowered to just commit the
-patch if they would otherwise +1 it?  It seems like grub is a
-sufficiently small project that moves sufficiently slowly that rolling
-back a contentious patch would be easier than any sort of beaurocratic
-overhead.
+gcc -o grub-setup grub_setup-util_i386_pc_grub_setup.o grub_setup-util_i386_pc_b iosdisk.o grub_setup-util_misc.o grub_setup-util_i386_pc_getroot.o grub_setup-kern_device.o grub_setup-kern_disk.o grub_setup-kern_err.o grub_setup-kern_misc.o grub_setup-fs_fat.o grub_setup-fs_ext2.o grub_setup-fs_xfs.o grub_setup-fs_affs.o grub_setup-fs_sfs.o grub_setup-kern_parser.o grub_setup-kern_partition.o grub_setup-partmap_pc.o grub_setup-fs_ufs.o grub_setup-fs_minix.o grub_setup-fs_hfs.o grub_setup-fs_jfs.o grub_setup-fs_hfsplus.o grub_setup-kern_file.o grub_setup-k ern_fs.o grub_setup-kern_env.o grub_setup-fs_fshelp.o gcc -Icommands -I./commands -I. -Iinclude -I./include -Wall -W -DGRUB_LIBDIR=\"/usr/local/lib/grub/i386-pc\" -g -O2 -DGRUB_UTIL=1 -MD -c -o grub_emu-commands_b oot.o commands/boot.c
+In file included from include/grub/normal.h:28,
+                  from commands/boot.c:21:
+include/grub/script.h:27:29: grub_script.tab.h: No such file or directory
+In file included from include/grub/normal.h:28,
+                  from commands/boot.c:21:
+include/grub/script.h:242: error: syntax error before '*' token
+make: *** [grub_emu-commands_boot.o] Error 1
 
-Tks,
-Jeff Bailey
 
--- 
-I do not agree with a word you say, but I will defend to the death your
-right to say it. 
- - Voltaire
+bison (GNU Bison) 2.3
+flex version 2.5.4
+gcc version 3.4.5
+
+The last CVS dated June 14 2006 compiles fine.
+
+
+Thanks,
+Jeff
 
 
