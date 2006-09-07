@@ -1,34 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GLG2m-0005LR-63
-	for mharc-grub-devel@gnu.org; Thu, 07 Sep 2006 05:19:32 -0400
+	id 1GLK30-0000T6-Fc
+	for mharc-grub-devel@gnu.org; Thu, 07 Sep 2006 09:36:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GLG2j-0005JX-Jb
-	for grub-devel@gnu.org; Thu, 07 Sep 2006 05:19:29 -0400
+	id 1GLK2y-0000Qn-AH
+	for grub-devel@gnu.org; Thu, 07 Sep 2006 09:36:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GLG2i-0005Il-Bp
-	for grub-devel@gnu.org; Thu, 07 Sep 2006 05:19:28 -0400
+	id 1GLK2w-0000PB-Ln
+	for grub-devel@gnu.org; Thu, 07 Sep 2006 09:35:59 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GLG2h-0005IM-UD
-	for grub-devel@gnu.org; Thu, 07 Sep 2006 05:19:28 -0400
-Received: from [192.55.52.88] (helo=mga01.intel.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GLG32-0001U5-QY
-	for grub-devel@gnu.org; Thu, 07 Sep 2006 05:19:49 -0400
-Received: from fmsmga001.fm.intel.com ([10.253.24.23])
-	by mga01.intel.com with ESMTP; 07 Sep 2006 02:19:25 -0700
-Received: from unknown (HELO [10.239.24.57]) ([10.239.24.57])
-	by fmsmga001.fm.intel.com with ESMTP; 07 Sep 2006 02:19:24 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: i="4.08,223,1154934000"; 
-	d="scan'208"; a="126980057:sNHT17363787"
-Message-ID: <44FFE41B.60501@intel.com>
-Date: Thu, 07 Sep 2006 17:19:23 +0800
-From: "bibo,mao" <bibo.mao@intel.com>
-User-Agent: Thunderbird 1.5.0.5 (Windows/20060719)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GLK2w-0000P8-KR
+	for grub-devel@gnu.org; Thu, 07 Sep 2006 09:35:58 -0400
+Received: from [194.109.24.21] (helo=smtp-vbr1.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GLK3K-0000qf-10
+	for grub-devel@gnu.org; Thu, 07 Sep 2006 09:36:22 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr1.xs4all.nl (8.13.6/8.13.6) with ESMTP id k87DZsKq004908
+	for <grub-devel@gnu.org>; Thu, 7 Sep 2006 15:35:55 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <Pine.LNX.4.64.0608261005020.29817@indiana.corp.fedex.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 07 Sep 2006 15:42:53 +0200
+In-Reply-To: <Pine.LNX.4.64.0608261005020.29817@indiana.corp.fedex.com> (Jeff
+	Chua's message of "Sat, 26 Aug 2006 10:11:48 +0800 (SGT)")
+Message-ID: <87ac5bztb6.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Subject: grub2 64bit system compatible
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: include/grub/script.h:27:29: grub_script.tab.h: No such file or
+	director
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,75 +44,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Sep 2006 09:19:30 -0000
+X-List-Received-Date: Thu, 07 Sep 2006 13:36:00 -0000
+
+Jeff Chua <jeff84@silk.corp.fedex.com> writes:
 
 Hi,
-   The following is grub2 64-bit system compatible patch, in 64-bit
-system unsigned long is defined as 64-bit, but not 32-bit. This
-patch modify this point.
 
-Thanks
-bibo,mao
+> Just download the lastest CVS snapshot of grub2 and can't get past ...
 
---- grub2/fs/fat.c	2006-06-04 23:56:54.000000000 +0800
-+++ grub2.new/fs/fat.c	2006-09-07 16:49:50.000000000 +0800
-@@ -243,7 +243,7 @@ grub_fat_mount (grub_disk_t disk)
-   else
-     {
-       /* FAT12 or FAT16.  */
--      data->root_cluster = ~0UL;
-+      data->root_cluster = 0xFFFFFFFF;
- 
-       if (data->num_clusters <= 4085 + 2)
- 	{
-@@ -297,7 +297,7 @@ grub_fat_mount (grub_disk_t disk)
- 
-   /* Start from the root directory.  */
-   data->file_cluster = data->root_cluster;
--  data->cur_cluster_num = ~0UL;
-+  data->cur_cluster_num = 0xFFFFFFFF;
-   data->attr = GRUB_FAT_ATTR_DIRECTORY;
-   return data;
- 
-@@ -322,7 +322,7 @@ grub_fat_read_data (grub_disk_t disk, st
-   
-   /* This is a special case. FAT12 and FAT16 doesn't have the root directory
-      in clusters.  */
--  if (data->file_cluster == ~0UL)
-+  if (data->file_cluster == 0xFFFFFFFF)
-     {
-       size = (data->num_root_sectors << GRUB_DISK_SECTOR_BITS) - offset;
-       if (size > len)
-@@ -618,7 +618,7 @@ grub_fat_find_dir (grub_disk_t disk, str
-   data->file_size = grub_le_to_cpu32 (dir.file_size);
-   data->file_cluster = ((grub_le_to_cpu16 (dir.first_cluster_high) << 16)
- 			| grub_le_to_cpu16 (dir.first_cluster_low));
--  data->cur_cluster_num = ~0UL;
-+  data->cur_cluster_num = 0xFFFFFFFF;
-   
-   return dirp;
- }
---- grub2/disk/loopback.c	2006-06-04 23:56:54.000000000 +0800
-+++ grub2.new/disk/loopback.c	2006-09-07 16:32:06.000000000 +0800
-@@ -179,7 +179,7 @@ grub_loopback_open (const char *name, gr
-   /* Use the filesize for the disk size, round up to a complete sector.  */
-   disk->total_sectors = ((file->size + GRUB_DISK_SECTOR_SIZE - 1)
- 			 / GRUB_DISK_SECTOR_SIZE);
--  disk->id = (int) dev;
-+  disk->id = (unsigned long) dev;
-   
-   disk->has_partitions = dev->has_partitions;
-   disk->data = file;
---- grub2/include/grub/efi/api.h	2006-05-28 05:09:25.000000000 +0800
-+++ grub2.new/include/grub/efi/api.h	2006-09-07 16:32:06.000000000 +0800
-@@ -167,7 +168,7 @@ typedef grub_uint16_t grub_efi_char16_t;
- typedef grub_efi_intn_t grub_efi_status_t;
- 
- #define GRUB_EFI_ERROR_CODE(value)	\
--  ((1 << (sizeof (grub_efi_status_t) * 8 - 1)) | (value))
-+  ((0x1L << (sizeof (grub_efi_status_t) * 8 - 1)) | (value))
- 
- #define GRUB_EFI_WARNING_CODE(value)	(value)
- 
+[...]
+
+> The last CVS dated June 14 2006 compiles fine.
+
+Sorry, but I do not really understand you.  Which CVS snapshot do you
+mean?  With the last statement you mean your problem was fixed in CVS?
+
+--
+Marco
+
 
 
