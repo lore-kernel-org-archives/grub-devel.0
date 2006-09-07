@@ -1,35 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GLK30-0000T6-Fc
-	for mharc-grub-devel@gnu.org; Thu, 07 Sep 2006 09:36:02 -0400
+	id 1GLLv4-0006ie-Gt
+	for mharc-grub-devel@gnu.org; Thu, 07 Sep 2006 11:35:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GLK2y-0000Qn-AH
-	for grub-devel@gnu.org; Thu, 07 Sep 2006 09:36:00 -0400
+	id 1GLLv1-0006Za-WB
+	for grub-devel@gnu.org; Thu, 07 Sep 2006 11:35:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GLK2w-0000PB-Ln
-	for grub-devel@gnu.org; Thu, 07 Sep 2006 09:35:59 -0400
+	id 1GLLv0-0006W4-OL
+	for grub-devel@gnu.org; Thu, 07 Sep 2006 11:35:55 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GLK2w-0000P8-KR
-	for grub-devel@gnu.org; Thu, 07 Sep 2006 09:35:58 -0400
-Received: from [194.109.24.21] (helo=smtp-vbr1.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GLK3K-0000qf-10
-	for grub-devel@gnu.org; Thu, 07 Sep 2006 09:36:22 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr1.xs4all.nl (8.13.6/8.13.6) with ESMTP id k87DZsKq004908
-	for <grub-devel@gnu.org>; Thu, 7 Sep 2006 15:35:55 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GLLv0-0006Vq-Ka
+	for grub-devel@gnu.org; Thu, 07 Sep 2006 11:35:54 -0400
+Received: from [195.54.107.73] (helo=mxfep02.bredband.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GLLvP-00079P-3s
+	for grub-devel@gnu.org; Thu, 07 Sep 2006 11:36:19 -0400
+Received: from localhost.localdomain ([213.113.223.229] [213.113.223.229])
+	by mxfep02.bredband.com with ESMTP id
+	<20060907153553.TZEC12418.mxfep02.bredband.com@localhost.localdomain>;
+	Thu, 7 Sep 2006 17:35:53 +0200
+From: Johan Rydberg <jrydberg@night.trouble.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <Pine.LNX.4.64.0608261005020.29817@indiana.corp.fedex.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 07 Sep 2006 15:42:53 +0200
-In-Reply-To: <Pine.LNX.4.64.0608261005020.29817@indiana.corp.fedex.com> (Jeff
-	Chua's message of "Sat, 26 Aug 2006 10:11:48 +0800 (SGT)")
-Message-ID: <87ac5bztb6.fsf@xs4all.nl>
+	<87ac5bztb6.fsf@xs4all.nl>
+Date: Thu, 07 Sep 2006 17:56:13 +0200
+In-Reply-To: <87ac5bztb6.fsf@xs4all.nl> (Marco Gerards's message of "Thu, 07
+	Sep 2006 15:42:53 +0200")
+Message-ID: <873bb3acwy.fsf@night.trouble.net>
 User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
+Cc: 
 Subject: Re: include/grub/script.h:27:29: grub_script.tab.h: No such file or
 	director
 X-BeenThere: grub-devel@gnu.org
@@ -44,23 +43,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Sep 2006 13:36:00 -0000
+X-List-Received-Date: Thu, 07 Sep 2006 15:35:56 -0000
 
-Jeff Chua <jeff84@silk.corp.fedex.com> writes:
+Marco Gerards <mgerards@xs4all.nl> writes:
 
-Hi,
+>> The last CVS dated June 14 2006 compiles fine.
+>
+> Sorry, but I do not really understand you.  Which CVS snapshot do you
+> mean?  With the last statement you mean your problem was fixed in CVS?
 
-> Just download the lastest CVS snapshot of grub2 and can't get past ...
+I think he means that a CVS checkout of June 14 worked just fine, and
+the problem what introduced after that.
 
-[...]
-
-> The last CVS dated June 14 2006 compiles fine.
-
-Sorry, but I do not really understand you.  Which CVS snapshot do you
-mean?  With the last statement you mean your problem was fixed in CVS?
-
---
-Marco
+~ j
 
 
 
