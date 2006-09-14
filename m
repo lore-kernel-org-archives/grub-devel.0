@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GNrTQ-00031b-MJ
-	for mharc-grub-devel@gnu.org; Thu, 14 Sep 2006 09:41:48 -0400
+	id 1GNvbR-0002Ch-Tj
+	for mharc-grub-devel@gnu.org; Thu, 14 Sep 2006 14:06:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GNrTO-00030X-NQ
-	for grub-devel@gnu.org; Thu, 14 Sep 2006 09:41:46 -0400
+	id 1GNvbP-0002C9-VN
+	for grub-devel@gnu.org; Thu, 14 Sep 2006 14:06:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GNrTM-00030B-SH
-	for grub-devel@gnu.org; Thu, 14 Sep 2006 09:41:46 -0400
+	id 1GNvbP-0002Bj-67
+	for grub-devel@gnu.org; Thu, 14 Sep 2006 14:06:19 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GNrTM-000308-NC
-	for grub-devel@gnu.org; Thu, 14 Sep 2006 09:41:44 -0400
-Received: from [157.24.2.30] (helo=smtp1.cc.lut.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GNrVJ-0005uS-K6
-	for grub-devel@gnu.org; Thu, 14 Sep 2006 09:43:45 -0400
-Received: from localhost (smtp1 [127.0.0.1])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id A1C027065F
-	for <grub-devel@gnu.org>; Thu, 14 Sep 2006 16:41:41 +0300 (EEST)
-Received: from smtp1.cc.lut.fi ([127.0.0.1])
-	by localhost (smtp1.cc.lut.fi [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id 21037-10 for <grub-devel@gnu.org>;
-	Thu, 14 Sep 2006 16:41:41 +0300 (EEST)
-Received: from [192.168.1.100] (lk4-a-4-1.lnet.lut.fi [157.24.102.107])
-	by smtp1.cc.lut.fi (Postfix) with ESMTP id 5246070613
-	for <grub-devel@gnu.org>; Thu, 14 Sep 2006 16:41:40 +0300 (EEST)
-Message-ID: <45095C26.7000307@nic.fi>
-Date: Thu, 14 Sep 2006 16:41:58 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 1.5.0.5 (Windows/20060719)
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1GNvbN-0002Aw-2s; Thu, 14 Sep 2006 14:06:17 -0400
+Received: from [69.60.117.155] (helo=aybabtu.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
+	(Exim 4.52) id 1GNvdM-00019x-K1; Thu, 14 Sep 2006 14:08:20 -0400
+Received: from 138.red-62-57-141.user.auna.net ([62.57.141.138]
+	helo=khazad.dyndns.org)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1GNvbC-0006QX-Nu; Thu, 14 Sep 2006 20:06:06 +0200
+Received: from rmh by khazad.dyndns.org with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1GNvck-0004RF-7l; Thu, 14 Sep 2006 20:07:42 +0200
+Date: Thu, 14 Sep 2006 20:07:41 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: bug-grub@gnu.org, grub-devel@gnu.org
+Message-ID: <20060914180741.GA14196@khazad.dyndns.org>
+References: <20060819111637.GA3620@khazad.dyndns.org>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20060909192239.GC10618@penguin.homenetwork>
-In-Reply-To: <20060909192239.GC10618@penguin.homenetwork>
-X-Enigmail-Version: 0.94.0.0
-Content-Type: text/plain; charset=ISO-8859-1
-X-Virus-Scanned: by lut.fi
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: I need some help with gfxterm
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20060819111637.GA3620@khazad.dyndns.org>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+User-Agent: Mutt/1.5.13 (2006-08-11)
+Cc: 
+Subject: Re: [PATCH] skip removal of menu.lst in grub-install
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,42 +47,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Sep 2006 13:41:47 -0000
+X-List-Received-Date: Thu, 14 Sep 2006 18:06:20 -0000
 
-Khaled Hosny wrote:
-> I was exploring the new video subsystem of GRUB2 (1.94), I followed the
-> instructions in GRUB wiki about using gfxterm.
-> This what I did:
-> 	insmod video
-> 	insmod vbe
-> 	insmod font
-> 	font (fd1)/unifont.pff
-> 	insmod gfxterm
-> 	set gfxmode 1024x768x32
-> 	insmod terminal
-> OK, no errors till now, then:
-> 	terminal gfxterm
-> here I got that error:
-> 	error: Can't locate valid adapter for mode
-> and nothing changes.
-> BTW I'm trying this under qemu.
 
-Hi,
+Any comments on this?  (resending to grub-devel, previously missed it).
 
-Well, perhaps QEMU just doesn't support that mode...
+On Sat, Aug 19, 2006 at 01:16:37PM +0200, Robert Millan wrote:
+> 
+> Hi!
+> 
+> grub-install removing menu.lst makes it hard to coexist with grub legacy in
+> the same system.  Please consider the attached patch.
+> 
+> 2006-08-19  Robert Millan  <rmh@aybabtu.com>
+> 
+> 	* util/i386/pc/grub-install.in: Skip menu.lst when removing
+> 	/boot/grub/*.lst.
+> 
+> -- 
+> Robert Millan
+> 
+> My spam trap is honeypot@aybabtu.com.  Note: this address is only intended for
+> spam harvesters.  Writing to it will get you added to my black list.
 
-I tried this sequence with exception (set gfxmode=3D1024x768x32) in VMWar=
-e
-and it works nicely. You can specify "set gfxmode=3D1024x768" to auto
-detect best color mode.
+> 2006-08-19  Robert Millan  <rmh@aybabtu.com>
+> 
+>         * util/i386/pc/grub-install.in: Skip menu.lst when removing
+>         /boot/grub/*.lst.
+> 
+> Index: util/i386/pc/grub-install.in
+> ===================================================================
+> RCS file: /sources/grub/grub2/util/i386/pc/grub-install.in,v
+> retrieving revision 1.8
+> diff -u -r1.8 grub-install.in
+> --- util/i386/pc/grub-install.in	28 May 2006 23:01:43 -0000	1.8
+> +++ util/i386/pc/grub-install.in	19 Aug 2006 11:02:11 -0000
+> @@ -198,7 +198,7 @@
+>  
+>  # Copy the GRUB images to the GRUB directory.
+>  for file in ${grubdir}/*.mod ${grubdir}/*.lst ${grubdir}/*.img; do
+> -    if test -f $file; then
+> +    if test -f $file && [ "`basename $file`" != menu.lst ]; then
+>  	rm -f $file || exit 1
+>      fi
+>  done
+> @@ -206,7 +206,7 @@
+>      cp -f $file ${grubdir} || exit 1
+>  done
+>  
+> -# Create the core image. First, auto-detect the filesystme module.
+> +# Create the core image. First, auto-detect the filesystem module.
+>  fs_module=`$grub_probefs --device-map=${device_map} ${grubdir}`
+>  if test "x$fs_module" = x -a "x$modules" = x; then
+>      echo "Auto-detection of a filesystem module failed." 1>&2
 
-You can use vbeinfo module to determine available modes.
 
-insmod vbeinfo
-vbeinfo
+-- 
+Robert Millan
 
-Thanks,
-Vesa J=E4=E4skel=E4inen
-
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended for
+spam harvesters.  Writing to it will get you added to my black list.
 
 
