@@ -1,42 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GR31D-0002Lr-O4
-	for mharc-grub-devel@gnu.org; Sat, 23 Sep 2006 04:37:52 -0400
+	id 1GR7Z5-0007G9-8K
+	for mharc-grub-devel@gnu.org; Sat, 23 Sep 2006 09:29:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GR31A-0002Jb-Fa
-	for grub-devel@gnu.org; Sat, 23 Sep 2006 04:37:48 -0400
+	id 1GR7Z3-0007Aj-9o
+	for grub-devel@gnu.org; Sat, 23 Sep 2006 09:29:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GR318-0002IC-Hq
-	for grub-devel@gnu.org; Sat, 23 Sep 2006 04:37:47 -0400
+	id 1GR7Z1-00077G-If
+	for grub-devel@gnu.org; Sat, 23 Sep 2006 09:29:05 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GR318-0002He-04
-	for grub-devel@gnu.org; Sat, 23 Sep 2006 04:37:46 -0400
-Received: from [69.60.117.155] (helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GR353-0002aR-4D
-	for grub-devel@gnu.org; Sat, 23 Sep 2006 04:41:49 -0400
-Received: from 138.red-62-57-141.user.auna.net ([62.57.141.138]
-	helo=khazad.dyndns.org)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1GR30r-0005y0-KU
-	for grub-devel@gnu.org; Sat, 23 Sep 2006 10:37:29 +0200
-Received: from rmh by khazad.dyndns.org with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1GR31E-0003W3-4p
-	for grub-devel@gnu.org; Sat, 23 Sep 2006 10:37:52 +0200
-Date: Sat, 23 Sep 2006 10:37:52 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20060923083751.GA13466@khazad.dyndns.org>
-References: <20060922163313.GA29160@khazad.dyndns.org>
-	<200609230520.37732.okuji@enbug.org>
-	<20060923072605.GA10850@khazad.dyndns.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GR7Z1-000774-Cw
+	for grub-devel@gnu.org; Sat, 23 Sep 2006 09:29:03 -0400
+Received: from [204.127.225.94] (helo=alnrmhc14.comcast.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GR7cz-0003sW-GG
+	for grub-devel@gnu.org; Sat, 23 Sep 2006 09:33:09 -0400
+Received: from [192.168.102.31]
+	(c-24-99-61-70.hsd1.ga.comcast.net[24.99.61.70])
+	by comcast.net (alnrmhc14) with ESMTP
+	id <20060923132901b1400j8heme>; Sat, 23 Sep 2006 13:29:01 +0000
+Message-ID: <45153675.1020603@comcast.net>
+Date: Sat, 23 Sep 2006 09:28:21 -0400
+From: Damon Register <damon.register@comcast.net>
+User-Agent: Thunderbird 1.5.0.7 (Windows/20060909)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20060923072605.GA10850@khazad.dyndns.org>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-User-Agent: Mutt/1.5.13 (2006-08-11)
-Subject: Re: [PATCH] grub-probefs --root-device
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4512E68E.1030306@lmco.com> <4513D925.8090802@draigBrady.com>
+In-Reply-To: <4513D925.8090802@draigBrady.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+Subject: Re: when is menu.lst read in grub process
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,18 +40,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Sep 2006 08:37:48 -0000
+X-List-Received-Date: Sat, 23 Sep 2006 13:29:05 -0000
 
+Pádraig Brady wrote:
+> I had the same issue when I had to setup grub in a non standard way.
+> I read the source and documented the process here:
+> http://www.pixelbeat.org/docs/disk/
+That is really great.  Thanks.  I think this should be part of the
+official grub documentation or at least a link should be provided,
 
-Uhm actualy, I'll need this on non-i386 too.  Can we enable grub-probe.c for all
-platforms?  If the last part (about PC/BIOS translation) is i386-specific,
-perhaps it could be conditionalised so that non-i386 can use
---target=(drive|device) ?
+Your process description seems to confirm what others have said,
+that menu.lst is read by stage 2 and therefore menu.lst can be
+tampered without reinstall of grub.  There is one thing that still
+remains confusing for me.  You say about stage 1
 
--- 
-Robert Millan
+  Bootloader jumps to location (sector num) of next stage.
+  This sector num is stored at a particular location in the bootloader
+  "code" at grub install time and usually points to a stage 1.5 located
+  in the "DOS compat space" immediately after the MBR.
 
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended for
-spam harvesters.  Writing to it will get you added to my black list.
+How does the grub install process know the correct number to store in
+stage 1?  That location does not come from menu.lst?
+
+Damon Register
 
 
