@@ -1,43 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GRnOz-0007lZ-R3
-	for mharc-grub-devel@gnu.org; Mon, 25 Sep 2006 06:09:29 -0400
+	id 1GRuMF-0008HR-TN
+	for mharc-grub-devel@gnu.org; Mon, 25 Sep 2006 13:35:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GRnOx-0007kg-NM
-	for grub-devel@gnu.org; Mon, 25 Sep 2006 06:09:27 -0400
+	id 1GRuME-0008H8-6F
+	for grub-devel@gnu.org; Mon, 25 Sep 2006 13:35:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GRnOu-0007j8-GX
-	for grub-devel@gnu.org; Mon, 25 Sep 2006 06:09:27 -0400
+	id 1GRuMD-0008Gk-Gz
+	for grub-devel@gnu.org; Mon, 25 Sep 2006 13:35:05 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GRnOu-0007iw-D4
-	for grub-devel@gnu.org; Mon, 25 Sep 2006 06:09:24 -0400
-Received: from [69.60.117.155] (helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GRnTI-0001Jy-8S
-	for grub-devel@gnu.org; Mon, 25 Sep 2006 06:13:56 -0400
-Received: from 138.red-62-57-141.user.auna.net ([62.57.141.138]
-	helo=khazad.dyndns.org)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1GRnOb-0004Kk-G6
-	for grub-devel@gnu.org; Mon, 25 Sep 2006 12:09:05 +0200
-Received: from rmh by khazad.dyndns.org with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1GRnP7-0005hZ-RG
-	for grub-devel@gnu.org; Mon, 25 Sep 2006 12:09:37 +0200
-Date: Mon, 25 Sep 2006 12:09:27 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20060925100927.GA21876@khazad.dyndns.org>
-References: <20060922163313.GA29160@khazad.dyndns.org>
-	<200609230520.37732.okuji@enbug.org>
-	<20060923072605.GA10850@khazad.dyndns.org>
-	<20060923083751.GA13466@khazad.dyndns.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20060923083751.GA13466@khazad.dyndns.org>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-User-Agent: Mutt/1.5.13 (2006-08-11)
-Subject: Re: [PATCH] grub-probefs --root-device
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GRuMD-0008Gh-DQ
+	for grub-devel@gnu.org; Mon, 25 Sep 2006 13:35:05 -0400
+Received: from [64.40.101.174] (helo=cyrand.com)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GRuQf-0005lz-IA
+	for grub-devel@gnu.org; Mon, 25 Sep 2006 13:39:41 -0400
+Received: (qmail 32388 invoked from network); 25 Sep 2006 10:48:30 -0700
+Received: from softdnserror (HELO ?192.168.1.20?) (82.247.14.149)
+	by cyrand.com with (RC4-MD5 encrypted) SMTP; 25 Sep 2006 10:48:30 -0700
+From: Gabriel Labelle <glabelle@optimized.org>
+To: grub-devel@gnu.org
+Content-Type: text/plain
+Date: Mon, 25 Sep 2006 19:34:45 +0200
+Message-Id: <1159205685.31046.15.camel@macbook>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.8.0 
+Content-Transfer-Encoding: 7bit
+Subject: Booting Mac OS X with GRUB 0.97 on x86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,25 +38,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Sep 2006 10:09:28 -0000
+X-List-Received-Date: Mon, 25 Sep 2006 17:35:06 -0000
 
-On Sat, Sep 23, 2006 at 10:37:52AM +0200, Robert Millan wrote:
-> 
-> Uhm actualy, I'll need this on non-i386 too.  Can we enable grub-probe.c for all
-> platforms?  If the last part (about PC/BIOS translation) is i386-specific,
-> perhaps it could be conditionalised so that non-i386 can use
-> --target=(drive|device) ?
+Hello,
 
-Looking at how grub-probefs depends on other pc/i386 stuff, perhaps it would
-make more sense to merge this first and then try writing a different grub-probe
-for the other arches.
+I know this might not be the place to ask about problem related to GRUB
+legacy but I didn't know where else to look for help.
 
-Does my last patch look fine for commit?
+I have tree 4 partitions my MacBook:
+
+$ sudo parted /dev/sda
+GNU Parted 1.7.1
+Using /dev/sda
+Welcome to GNU Parted! Type 'help' to view a list of commands.
+(parted)
+print                                                            
+
+Disk /dev/sda: 80.0GB
+Sector size (logical/physical): 512B/512B
+Partition Table: msdos
+
+Number  Start   End     Size    Type     File system  Flags
+ 1      32.3kB  5503MB  5503MB  primary  ext3              
+ 2      5503MB  68.1GB  62.6GB  primary  ext3              
+ 3      68.1GB  79.9GB  11.8GB  primary  hfs+         boot 
+ 4      79.9GB  80.0GB  132MB   primary  linux-swap        
+
+So, to make a short story I dd the hfs+ partition and installed Ubuntu
+after converting the partition type to MS-DOS, and then dd the hfs+
+partition back to /dev/sda3. I'm now able to mount it and read its
+content from within Ubuntu.
+
+But I would like to boot it using GRUB when needed (if possible). So I
+configured my /boot/grub/menu.lst file like this:
+
+title           Mac OS X
+root            (hd0,2)
+chainloader     +1
+
+But I get the Error 13: Invalid or unsupported executable format.
+
+Any idea about how I could make this happen? Many thanks for your time
+and help.
 
 -- 
-Robert Millan
+Gabriel Labelle <glabelle@optimized.org>
 
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended for
-spam harvesters.  Writing to it will get you added to my black list.
 
 
