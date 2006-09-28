@@ -1,35 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GSwnr-0005HB-VS
-	for mharc-grub-devel@gnu.org; Thu, 28 Sep 2006 10:23:56 -0400
+	id 1GSwvC-0006zA-3L
+	for mharc-grub-devel@gnu.org; Thu, 28 Sep 2006 10:31:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GSwnp-0005G6-O1
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:23:53 -0400
+	id 1GSwvA-0006yf-28
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:31:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GSwno-0005Fi-U4
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:23:53 -0400
+	id 1GSwv8-0006yK-7g
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:31:27 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GSwno-0005Fb-Ql
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:23:52 -0400
-Received: from [194.109.24.25] (helo=smtp-vbr5.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GSwsu-0002iC-T9
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:29:09 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id k8SENpRe069702
-	for <grub-devel@gnu.org>; Thu, 28 Sep 2006 16:23:51 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GSwv8-0006yH-25
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:31:26 -0400
+Received: from [66.187.233.31] (helo=mx1.redhat.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GSx0E-0003aQ-62
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:36:42 -0400
+Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
+	[172.16.52.254])
+	by mx1.redhat.com (8.12.11.20060308/8.12.11) with ESMTP id
+	k8SEVPgU007905
+	for <grub-devel@gnu.org>; Thu, 28 Sep 2006 10:31:25 -0400
+Received: from potter.sfbay.redhat.com (potter.sfbay.redhat.com [172.16.27.15])
+	by int-mx1.corp.redhat.com (8.12.11.20060308/8.12.11) with ESMTP id
+	k8SEVOdh028158
+	for <grub-devel@gnu.org>; Thu, 28 Sep 2006 10:31:24 -0400
+Received: from to-dhcp25.toronto.redhat.com (to-dhcp25.toronto.redhat.com
+	[172.16.14.125])
+	by potter.sfbay.redhat.com (8.12.8/8.12.8) with ESMTP id k8SEVLv8016467
+	for <grub-devel@gnu.org>; Thu, 28 Sep 2006 10:31:23 -0400
+From: Anthony Green <green@redhat.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <8764f812r2.fsf@xs4all.nl>
 References: <1159453035.2768.20.camel@to-dhcp25.toronto.redhat.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 28 Sep 2006 16:31:45 +0200
-In-Reply-To: <1159453035.2768.20.camel@to-dhcp25.toronto.redhat.com> (Anthony
-	Green's message of "Thu, 28 Sep 2006 07:17:15 -0700")
-Message-ID: <8764f812r2.fsf@xs4all.nl>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
+	<8764f812r2.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Thu, 28 Sep 2006 07:31:15 -0700
+Message-Id: <1159453875.2768.26.camel@to-dhcp25.toronto.redhat.com>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
+Content-Transfer-Encoding: 7bit
 Subject: Re: resumo-like functionality
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,19 +50,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Sep 2006 14:23:54 -0000
+X-List-Received-Date: Thu, 28 Sep 2006 14:31:28 -0000
 
-Anthony Green <green@redhat.com> writes:
+On Thu, 2006-09-28 at 16:31 +0200, Marco Gerards wrote:
+> Anthony Green <green@redhat.com> writes:
+> 
+> Hi,
+> 
+> >   I'm just curious... are there any plans for resumo[1]-like
+> > functionality in grub2?
+> 
+> Isn't this just the same as the fallback option in GRUB Legacy?
 
-Hi,
+Looks like it.  Thanks for pointing that out.
 
->   I'm just curious... are there any plans for resumo[1]-like
-> functionality in grub2?
+AG
 
-Isn't this just the same as the fallback option in GRUB Legacy?
-
---
-Marco
 
 
 
