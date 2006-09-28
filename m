@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GSuNC-0000HR-No
-	for mharc-grub-devel@gnu.org; Thu, 28 Sep 2006 07:48:14 -0400
+	id 1GSvNl-0004wg-9G
+	for mharc-grub-devel@gnu.org; Thu, 28 Sep 2006 08:52:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GSuNB-0000Dz-7d
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 07:48:13 -0400
+	id 1GSvNj-0004wQ-HL
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 08:52:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GSuN9-0000Bl-QN
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 07:48:12 -0400
+	id 1GSvNg-0004w5-V1
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 08:52:50 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GSuN9-0000BT-IK
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 07:48:11 -0400
-Received: from [212.27.42.35] (helo=smtp5-g19.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GSuSD-00034I-O4
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 07:53:26 -0400
-Received: from imp6-g19.free.fr (imp6-g19.free.fr [212.27.42.6])
-	by smtp5-g19.free.fr (Postfix) with ESMTP id 5F0202774A
-	for <grub-devel@gnu.org>; Thu, 28 Sep 2006 13:48:10 +0200 (CEST)
-Received: by imp6-g19.free.fr (Postfix, from userid 33)
-	id 515A9838E; Thu, 28 Sep 2006 13:48:10 +0200 (CEST)
-Received: from 129.184.84.11 ([129.184.84.11]) 
-	by imp6-g19.free.fr (IMP) with HTTP 
-	for <tgingold@127.0.0.1>; Thu, 28 Sep 2006 13:48:10 +0200
-Message-ID: <1159444090.451bb67a38fba@imp6-g19.free.fr>
-Date: Thu, 28 Sep 2006 13:48:10 +0200
-From: tgingold@free.fr
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GSvNg-0004w2-Rl
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 08:52:48 -0400
+Received: from [194.109.24.26] (helo=smtp-vbr6.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GSvSl-0000kG-Rv
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 08:58:04 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id k8SCqid5029587
+	for <grub-devel@gnu.org>; Thu, 28 Sep 2006 14:52:45 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1159444090.451bb67a38fba@imp6-g19.free.fr>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 28 Sep 2006 15:00:38 +0200
+In-Reply-To: <1159444090.451bb67a38fba@imp6-g19.free.fr> (tgingold@free.fr's
+	message of "Thu, 28 Sep 2006 13:48:10 +0200")
+Message-ID: <877izo2ljd.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/mixed;
-	boundary="-MOQ11594440900195d63a65a7c6358eabcd843a8fb89c"
-User-Agent: Internet Messaging Program (IMP) 3.2.5
-X-Originating-IP: 129.184.84.11
-Subject: patch for kern/efi/mm.c (big memmap)
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: patch for kern/efi/mm.c (big memmap)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,48 +43,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Sep 2006 11:48:13 -0000
+X-List-Received-Date: Thu, 28 Sep 2006 12:52:51 -0000
 
-This message is in MIME format.
-
----MOQ11594440900195d63a65a7c6358eabcd843a8fb89c
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-
-
+tgingold@free.fr writes:
 
 Hi,
 
-some systems have a really big memmap.
-This patch remove the memmap size limit.
+First of all, thanks a lot for this patch.
 
-Tristan.
+> some systems have a really big memmap.
 
----MOQ11594440900195d63a65a7c6358eabcd843a8fb89c
-Content-Type: application/octet-stream; name="mm.diffs"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="mm.diffs"
+What kind of system are you testing GRUB 2 (EFI) on?  It would be nice
+to know which systems are already supported.
 
-MzMsMzZkMzIKPCAvKiBUaGUgc2l6ZSBvZiBhIG1lbW9yeSBtYXAgb2J0YWluZWQgZnJvbSB0aGUg
-ZmlybXdhcmUuIFRoaXMgbXVzdCBiZQo8ICAgIGEgbXVsdGlwbGllciBvZiA0S0IuICAqLwo8ICNk
-ZWZpbmUgTUVNT1JZX01BUF9TSVpFCTB4MTAwMAo8IAozNDhhMzQ1LDM0Ngo+ICAgZ3J1Yl9lZmlf
-dWludG5fdCBtZW1vcnlfbWFwX3NpemU7Cj4gICBpbnQgcmVzOwozNTksMzYwYzM1NywzNjMKPCAg
-IG1lbW9yeV9tYXAgPSBncnViX2VmaV9hbGxvY2F0ZV9wYWdlcyAoMCwKPCAJCQkJCTIgKiBCWVRF
-U19UT19QQUdFUyAoTUVNT1JZX01BUF9TSVpFKSk7Ci0tLQo+ICAgbWVtb3J5X21hcF9zaXplID0g
-MDsKPiAgIHJlcyA9IGdydWJfZWZpX2dldF9tZW1vcnlfbWFwICgmbWVtb3J5X21hcF9zaXplLCBO
-VUxMLCAwLCAmZGVzY19zaXplLCAwKTsKPiAgIGlmIChyZXMgIT0gMCkKPiAgICAgZ3J1Yl9mYXRh
-bCAoImNhbm5vdCBnZXQgbWVtb3J5IG1hcCBzaXplIik7Cj4gCj4gICBtZW1vcnlfbWFwID0gZ3J1
-Yl9lZmlfYWxsb2NhdGVfcGFnZXMKPiAgICAgKDAsIDIgKiBCWVRFU19UT19QQUdFUyAobWVtb3J5
-X21hcF9zaXplICsgMHgxMDAwKSk7CjM2NGMzNjcKPCAgIGZpbHRlcmVkX21lbW9yeV9tYXAgPSBO
-RVhUX01FTU9SWV9ERVNDUklQVE9SIChtZW1vcnlfbWFwLCBNRU1PUllfTUFQX1NJWkUpOwotLS0K
-PiAgIGZpbHRlcmVkX21lbW9yeV9tYXAgPSBORVhUX01FTU9SWV9ERVNDUklQVE9SIChtZW1vcnlf
-bWFwLCBtZW1vcnlfbWFwX3NpemUpOwozNjdjMzcwCjwgICBtYXBfc2l6ZSA9IE1FTU9SWV9NQVBf
-U0laRTsKLS0tCj4gICBtYXBfc2l6ZSA9IG1lbW9yeV9tYXBfc2l6ZTsKMzc2YzM3OQo8ICAgCi0t
-LQo+IAozOTZjMzk5CjwgICBtYXBfc2l6ZSA9IE1FTU9SWV9NQVBfU0laRTsKLS0tCj4gICBtYXBf
-c2l6ZSA9IG1lbW9yeV9tYXBfc2l6ZTsKNDA5YzQxMgo8IAkJICAgICAgIDIgKiBCWVRFU19UT19Q
-QUdFUyAoTUVNT1JZX01BUF9TSVpFKSk7Ci0tLQo+IAkJICAgICAgIDIgKiBCWVRFU19UT19QQUdF
-UyAobWVtb3J5X21hcF9zaXplICsgMHgxMDAwKSk7Cg==
+> This patch remove the memmap size limit.
 
----MOQ11594440900195d63a65a7c6358eabcd843a8fb89c--
+Cool.  Can you please send in this patch in unified diff format (diff
+-up) and provide a changelog entry?  And while you on it, most people
+here prefer patches being sent inline so it is easier to read and to
+give feedback on.
+
+Thanks,
+Marco
+
 
 
