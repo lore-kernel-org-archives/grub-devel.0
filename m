@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GSwZQ-0007II-UK
-	for mharc-grub-devel@gnu.org; Thu, 28 Sep 2006 10:09:00 -0400
+	id 1GSwcp-0000a6-N5
+	for mharc-grub-devel@gnu.org; Thu, 28 Sep 2006 10:12:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GSwZP-0007Hn-RS
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:08:59 -0400
+	id 1GSwcn-0000YN-TV
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:12:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GSwZN-0007GV-4u
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:08:58 -0400
+	id 1GSwcm-0000XQ-BL
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:12:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GSwZN-0007GQ-0L
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:08:57 -0400
-Received: from [194.109.24.25] (helo=smtp-vbr5.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GSweS-0000j9-O2
-	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:14:13 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id k8SE8sm8052758;
-	Thu, 28 Sep 2006 16:08:55 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: Johan Rydberg <jrydberg@night.trouble.net>
-References: <1159444090.451bb67a38fba@imp6-g19.free.fr>
-	<87d59g9jku.fsf@night.trouble.net> <87irj814kp.fsf@xs4all.nl>
-	<874pus9ihz.fsf@night.trouble.net>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 28 Sep 2006 16:16:48 +0200
-In-Reply-To: <874pus9ihz.fsf@night.trouble.net> (Johan Rydberg's message of
-	"Thu, 28 Sep 2006 16:24:24 +0200")
-Message-ID: <87ejtw13fz.fsf@xs4all.nl>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GSwcm-0000XL-9P
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:12:28 -0400
+Received: from [212.27.42.29] (helo=smtp3-g19.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GSwhs-0001F0-Bf
+	for grub-devel@gnu.org; Thu, 28 Sep 2006 10:17:44 -0400
+Received: from imp1-g19.free.fr (imp1-g19.free.fr [212.27.42.1])
+	by smtp3-g19.free.fr (Postfix) with ESMTP id 943D449B46
+	for <grub-devel@gnu.org>; Thu, 28 Sep 2006 16:12:27 +0200 (CEST)
+Received: by imp1-g19.free.fr (Postfix, from userid 33)
+	id 865B4464D; Thu, 28 Sep 2006 16:12:27 +0200 (CEST)
+Received: from 129.184.84.11 ([129.184.84.11]) 
+	by imp1-g19.free.fr (IMP) with HTTP 
+	for <tgingold@127.0.0.1>; Thu, 28 Sep 2006 16:12:27 +0200
+Message-ID: <1159452747.451bd84b6c61a@imp1-g19.free.fr>
+Date: Thu, 28 Sep 2006 16:12:27 +0200
+From: tgingold@free.fr
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: patch for kern/efi/mm.c (big memmap)
+Content-Type: text/plain; charset=ISO-8859-1
+User-Agent: Internet Messaging Program (IMP) 3.2.5
+X-Originating-IP: 129.184.84.11
+Content-Transfer-Encoding: quoted-printable
+Subject: Fix grub_strtoull
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,30 +43,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Sep 2006 14:09:00 -0000
+X-List-Received-Date: Thu, 28 Sep 2006 14:12:30 -0000
 
-Johan Rydberg <jrydberg@night.trouble.net> writes:
+Hi,
 
-> Marco Gerards <mgerards@xs4all.nl> writes:
->
->>> +  memory_map = grub_efi_allocate_pages
->>> +    (0, 2 * BYTES_TO_PAGES (memory_map_size + 0x1000));
->>>
->>> I suppose you add 0x1000 to round it up.  Maybe we should change
->>> the BYTES_TO_PAGES macro to do roundup.
->>
->> Agreed.  Can you make this change as well?
->
-> Done.  See attached patch.
+this patch is extracted from my previous ia64 patches.
 
-Great, I assume you can fixup the changelog entry as well?
+Tristan.
 
-> I'll commit it after I get a few minutes over to test it.
+2006-09-28  Tristan Gingold  <tristan.gingold@bull.net>
 
-Cool.
+	* kern/misc.c (grub_strtoull): guess the base only if not specified.
 
---
-Marco
+--- grub2.cvs/kern/misc.c	2006-06-04 17:56:54.000000000 +0200
++++ grub2/kern/misc.c	2006-09-27 08:15:44.000000000 +0200
+@@ -366,7 +386,7 @@
 
+   /* Guess the base, if not specified. The prefix `0x' means 16, and
+      the prefix `0' means 8.  */
+-  if (str[0] =3D=3D '0')
++  if (base =3D=3D 0 && str[0] =3D=3D '0')
+     {
+       if (str[1] =3D=3D 'x')
+ 	{
 
 
