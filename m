@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GU4qD-0003hu-Uz
-	for mharc-grub-devel@gnu.org; Sun, 01 Oct 2006 13:11:01 -0400
+	id 1GU69M-00066R-TZ
+	for mharc-grub-devel@gnu.org; Sun, 01 Oct 2006 14:34:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GU4qC-0003hm-8h
-	for grub-devel@gnu.org; Sun, 01 Oct 2006 13:11:00 -0400
+	id 1GU69L-00063j-IQ
+	for grub-devel@gnu.org; Sun, 01 Oct 2006 14:34:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GU4q9-0003ha-Uk
-	for grub-devel@gnu.org; Sun, 01 Oct 2006 13:10:59 -0400
+	id 1GU69J-0005zh-8Z
+	for grub-devel@gnu.org; Sun, 01 Oct 2006 14:34:50 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GU4q9-0003hX-OW
-	for grub-devel@gnu.org; Sun, 01 Oct 2006 13:10:57 -0400
-Received: from [66.249.92.173] (helo=ug-out-1314.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GU4vx-0005La-5U
-	for grub-devel@gnu.org; Sun, 01 Oct 2006 13:16:57 -0400
-Received: by ug-out-1314.google.com with SMTP id 36so469749uga
-	for <grub-devel@gnu.org>; Sun, 01 Oct 2006 10:10:56 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=XxoerEkzqwBgJrlY0OZ9W+9ii9bnK/pvXUEowfsDjjgiwWfJAALZYVx5s1MUgcDARZyO3IkrW3+Ybc/av9xuRuhri6xXEMahJkUr0KZrZrRySwR8xF3hUL72Ox9/OuOvTLHxd6fHkZtJuVYL7fDAfHL+swNc5jJOVLe3KQVIyI0=
-Received: by 10.67.101.10 with SMTP id d10mr4638762ugm;
-	Sun, 01 Oct 2006 10:10:56 -0700 (PDT)
-Received: by 10.67.87.7 with HTTP; Sun, 1 Oct 2006 10:10:55 -0700 (PDT)
-Message-ID: <537a6f690610011010kc7ee6fdy470917afb0797b08@mail.gmail.com>
-Date: Mon, 2 Oct 2006 01:10:55 +0800
-From: "Zheng Da" <zhengda1936@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GU69J-0005zS-4n
+	for grub-devel@gnu.org; Sun, 01 Oct 2006 14:34:49 -0400
+Received: from [194.109.24.26] (helo=smtp-vbr6.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GU6F7-0004yK-7C
+	for grub-devel@gnu.org; Sun, 01 Oct 2006 14:40:49 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id k91IYkLW029092
+	for <grub-devel@gnu.org>; Sun, 1 Oct 2006 20:34:47 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <537a6f690610011010kc7ee6fdy470917afb0797b08@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Sun, 01 Oct 2006 20:42:45 +0200
+In-Reply-To: <537a6f690610011010kc7ee6fdy470917afb0797b08@mail.gmail.com>
+	(Zheng Da's message of "Mon, 2 Oct 2006 01:10:55 +0800")
+Message-ID: <87u02nubbu.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Subject: Can grub be compiled without stage1_5?
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: Can grub be compiled without stage1_5?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,24 +43,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Oct 2006 17:11:00 -0000
+X-List-Received-Date: Sun, 01 Oct 2006 18:34:51 -0000
 
-Hello.
-I'm sorry to post the message to this mailing list. It seems that
-there isn't appreciate list to ask my question.
-I compiled grub 0.9.3 and grub 0.9.7 with the following instructions confiugre
-make
-It seems that they were compiled without stage1_5. Because in start, there is
-0000100: 00eb fe4c 6f61 6469 6e67 2073 7461 6765  ...Loading stage
-0000110: 3200 2e00 0d0a 0047 656f 6d00 5265 6164  2......Geom.Read
-I got "start" from the second sector of my disk, it shows me that my
-grub is with stage1_5.
-0000100: 00eb fe4c 6f61 6469 6e67 2073 7461 6765  ...Loading stage
-0000110: 312e 3500 2e00 0d0a 0047 656f 6d00 5265  1.5......Geom.Re
-So how to compile stage with stage1_5?
+"Zheng Da" <zhengda1936@gmail.com> writes:
 
--- 
-With regards
-Zheng Da
+Hi,
+
+> I'm sorry to post the message to this mailing list. It seems that
+> there isn't appreciate list to ask my question.
+
+The appropriate mailinglist is bug-grub@gnu.org.
+
+--
+Marco
+
 
 
