@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GVKb9-0002mi-1Y
-	for mharc-grub-devel@gnu.org; Thu, 05 Oct 2006 00:12:39 -0400
+	id 1GVRhQ-0006yO-FS
+	for mharc-grub-devel@gnu.org; Thu, 05 Oct 2006 07:47:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GVKb6-0002j8-8J
-	for grub-devel@gnu.org; Thu, 05 Oct 2006 00:12:36 -0400
+	id 1GVRhP-0006y0-Sz
+	for grub-devel@gnu.org; Thu, 05 Oct 2006 07:47:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GVKb4-0002h6-NQ
-	for grub-devel@gnu.org; Thu, 05 Oct 2006 00:12:35 -0400
+	id 1GVRhN-0006we-Us
+	for grub-devel@gnu.org; Thu, 05 Oct 2006 07:47:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GVKb4-0002gy-GI
-	for grub-devel@gnu.org; Thu, 05 Oct 2006 00:12:34 -0400
-Received: from [199.232.41.67] (helo=mx20.gnu.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GVKhe-0002B8-8u
-	for grub-devel@gnu.org; Thu, 05 Oct 2006 00:19:22 -0400
-Received: from [192.31.106.7] (helo=mailgw1a.lmco.com)
-	by mx20.gnu.org with esmtp (Exim 4.52) id 1GV9ep-0001VO-UU
-	for grub-devel@gnu.org; Wed, 04 Oct 2006 12:31:44 -0400
-Received: from emss07g01.ems.lmco.com (relay5.ems.lmco.com [166.29.2.16])by
-	mailgw1a.lmco.com (LM-6) with ESMTP id k8ICtZtU001731for
-	<grub-devel@gnu.org>; Mon, 18 Sep 2006 06:55:35 -0600 (MDT)
-Received: from CONVERSION-DAEMON.lmco.com by lmco.com (PMDF V6.3-x3 #31239)
-	id <0J5S00E01H8NB4@lmco.com> for grub-devel@gnu.org;
-	Mon, 18 Sep 2006 06:55:35 -0600 (MDT)
-Received: from [134.5.170.213] by lmco.com (PMDF V6.3-x3 #31239) with ESMTP id
-	<0J5S004NMH8DPK@lmco.com> for
-	grub-devel@gnu.org; Mon, 18 Sep 2006 06:55:25 -0600 (MDT)
-From: Damon Register <damon.w.register@lmco.com>
-To: grub-devel@gnu.org
-Message-id: <450E97FC.3080200@lmco.com>
-MIME-version: 1.0
-Content-type: text/plain; format=flowed; charset=ISO-8859-1
-Content-transfer-encoding: 7BIT
-User-Agent: Thunderbird 1.5.0.5 (Windows/20060719)
-Subject: when is menu.lst read in grub process
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GVRhN-0006wU-NO
+	for grub-devel@gnu.org; Thu, 05 Oct 2006 07:47:33 -0400
+Received: from [194.109.24.30] (helo=smtp-vbr10.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GVRo1-00066Y-GH
+	for grub-devel@gnu.org; Thu, 05 Oct 2006 07:54:25 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr10.xs4all.nl (8.13.8/8.13.8) with ESMTP id k95BlLBH091757
+	for <grub-devel@gnu.org>; Thu, 5 Oct 2006 13:47:22 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4523A766.5010808@raulete.net>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 05 Oct 2006 13:55:33 +0200
+In-Reply-To: <4523A766.5010808@raulete.net> (adrian15@raulete.net's message of
+	"Wed, 04 Oct 2006 14:21:58 +0200")
+Message-ID: <87k63frn7u.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: grub2 file browser draft
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,46 +43,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-Date: Thu, 05 Oct 2006 04:12:36 -0000
-X-Original-Date: Mon, 18 Sep 2006 08:58:36 -0400
-X-List-Received-Date: Thu, 05 Oct 2006 04:12:36 -0000
+X-List-Received-Date: Thu, 05 Oct 2006 11:47:36 -0000
 
-After a while of Googling, reading grub documentation and struggling
-to understand some of grub, I am still stuck.  I have found in my own
-life that understanding how something works is very important in
-dealing with problems when they occur.  AT this point I don't have
-any specific problems with grub, I just want to better understand the
-grub process.  I suspect I am not the only one who has these kinds of
-questions and I am hoping that this might be used to add some things
-to the grub faq http://www.gnu.org/software/grub/grub-legacy-faq.en.html
+adrian15 <adrian15@raulete.net> writes:
 
-1. am I correct in understanding that menu.lst and grub.conf are really
-    the same thing?  Did menu.lst evolve into grub.conf?
+Hi Adrian,
 
-2. what is a high level overview of the sequence for a simple boot
-    sequence?  Am I correct in understanding that it goes something
-    like this?
-    a. stage1 is in the MBR and is the first thing seen at startup
-    b. stage1 contains a pointer to stage2 which is in the filesystem
+> Marco Gerards you asked me the other day about scripting. If there was
+> something missing or any other thing that he could do.
+>
+> This draft about a grub2 file draft can help him thinking about how
+> powerful is his scripting or not.
 
-3. Just where does the menu.lst fit into the grub sequence?  At what
-    point is it read?
+Some of these things are possible (like using variables, etc).  Other
+things are not possible yet.  One of the most import (at least for
+you!) missing constructs is the `for' which can be used to iterate
+over files in bash.
 
-4. is any part of the menu.lst read and inserted into either stage1
-    or stage2 during the installation of grub?
+I noticed you mention hda1 here, which is a Linux device name.  I have
+explained you before it is technically not possible to translate GRUB
+device names to Linux device names.  I wish it was possible, but
+unfortunately it currently isn't because the BIOS is used to access
+harddisks.
 
-5. are there any changes to menu.lst that require a re-installation
-    of grub?
+Here are some things I would like to work on:
 
-6. at http://www.freeos.com/articles/3482/ I read
+- Error handling.  It should become very clear how errors are dealt
+  with from scripts.
 
-    While LILO requires the physical location of the kernel on your
-    drive, GRUB does not. Even the latest filesystem ReiserFS is
-    supported. This means that you don't have to re-install GRUB every
-    time you make a change to the config file or install a new kernel.
+- The `for' loop.  This is useful in some cases, for example to
+  automatically include files, to generate menu entries, etc, etc.
 
-    Is that true?  Does that mean the answer to my question 5 is no?
+- Generating menu entries.  My plan is to make it possible to create
+  templates over which you can iterate.  I will explain this another
+  time in detail.
 
-Damon Register
+- Completing/rewriting the test command (which I almost finished, btw).
+
+- Documentation.  This is the most important thing that is currently
+  lacking.  I will soon write a document that describes the current
+  functionality and the functionality I plan to implement.  This is
+  important for people who like to test all this, but more
+  importantly: it gives fellow developers the chance to influence what
+  I am doing, criticize it and to take part in the discussion about
+  the syntax.
+
+- Adding random features and bug fixing.
+
+The documentation will come within a few weeks (or days, who
+knows...).  It's important to me and other people that these features
+can and will be discussed.
+
+--
+Marco
+
 
 
