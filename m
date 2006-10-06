@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GVkUg-0007e1-F1
-	for mharc-grub-devel@gnu.org; Fri, 06 Oct 2006 03:51:42 -0400
+	id 1GVqYb-0005Ec-73
+	for mharc-grub-devel@gnu.org; Fri, 06 Oct 2006 10:20:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GVkUd-0007WY-LK
-	for grub-devel@gnu.org; Fri, 06 Oct 2006 03:51:39 -0400
+	id 1GVqYZ-0005C0-H7
+	for grub-devel@gnu.org; Fri, 06 Oct 2006 10:20:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GVkUc-0007Sy-8m
-	for grub-devel@gnu.org; Fri, 06 Oct 2006 03:51:38 -0400
+	id 1GVqYY-0005Ap-KI
+	for grub-devel@gnu.org; Fri, 06 Oct 2006 10:20:07 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GVkUb-0007SM-Gi
-	for grub-devel@gnu.org; Fri, 06 Oct 2006 03:51:37 -0400
-Received: from [193.144.10.29] (helo=relay3.udl.es)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GVkbQ-0006WU-Pv
-	for grub-devel@gnu.org; Fri, 06 Oct 2006 03:58:41 -0400
-Received: from jupiter.udl.net (jupiter.udl.net [172.16.2.2])
-	by relay3.udl.es (8.13.7/8.13.4) with ESMTP id k967pKhc004925
-	for <grub-devel@gnu.org>; Fri, 6 Oct 2006 09:51:27 +0200
-Received: from [172.16.103.32] (aules-103-032.udl.net [172.16.103.32])
-	by jupiter.udl.net (8.11.7p1+Sun/8.11.6) with ESMTP id k967ora20433
-	for <grub-devel@gnu.org>; Fri, 6 Oct 2006 09:50:53 +0200 (MET DST)
-Message-ID: <45260AA9.1080509@raulete.net>
-Date: Fri, 06 Oct 2006 09:50:01 +0200
-From: adrian15 <adrian15@raulete.net>
-User-Agent: Thunderbird 1.5.0.5 (X11/20060808)
-MIME-Version: 1.0
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GVqYY-0005AO-Cw
+	for grub-devel@gnu.org; Fri, 06 Oct 2006 10:20:06 -0400
+Received: from [194.109.24.30] (helo=smtp-vbr10.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GVqfR-00025K-LC
+	for grub-devel@gnu.org; Fri, 06 Oct 2006 10:27:14 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr10.xs4all.nl (8.13.8/8.13.8) with ESMTP id k96EK2mj087065
+	for <grub-devel@gnu.org>; Fri, 6 Oct 2006 16:20:03 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <200610051534.k95FYart014206@dell01.dinaserver.com>
-In-Reply-To: <200610051534.k95FYart014206@dell01.dinaserver.com>
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: ClamAV 0.88.4/1999/Thu Oct  5 19:35:38 2006 on relay3.udl.es
-X-Virus-Status: Clean
+	<45260AA9.1080509@raulete.net>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Fri, 06 Oct 2006 16:28:16 +0200
+In-Reply-To: <45260AA9.1080509@raulete.net> (adrian15@raulete.net's message of
+	"Fri, 06 Oct 2006 09:50:01 +0200")
+Message-ID: <87k63d1ptr.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
 Subject: Re: Scripting (IMPORTANT!)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,138 +44,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Oct 2006 07:51:40 -0000
+X-List-Received-Date: Fri, 06 Oct 2006 14:20:07 -0000
 
-> Hi,
-> - root: The active disk/partition (rw, global)
-> - prefix: The pathname used to load grub.cfg and the modules (rw, global)
-> - platform: Set to the platform, eg. EFI, IEEE1275, PCBIOS, etc. (ro, global)
-> - processor: Processor architecture GRUB was compiled for, eg. PPC, x86 (ro, global).
-> - debug: Print debugging messages for certain parts of the code, or
->   all messages when set to all.  (rw, global?)
-> - pager: When set to `1', wait for a key when the bottom of the screen was reached.
+adrian15 <adrian15@raulete.net> writes:
 
-Marco, my problems comes when I want to load with configfile and source 
-many files from a grub2 cdrom. I just want to make sure that I am 
-loading from the cdrom but not from another place.
+Hi,
 
-Currently I use something like this in SGD:
+> Marco, my problems comes when I want to load with configfile and
+> source many files from a grub2 cdrom. I just want to make sure that I
+> am loading from the cdrom but not from another place.
+>
+> Currently I use something like this in SGD:
+>
+> configfile $(grub_device)/my_folder/myfile.lst
+>
+> $(grub_device) is a variable that stores (cd), (fd0) or (hd0)
+> depending from which place has SGD booted.
+>
+> Let's suppose that you can change grub2's root variable with the ROOTC
+> command (I do not know which it is the legacy's root equivalent in
+> grub2, I will name it ROOTC in order to distinguish it from the
+> variable).
 
-configfile $(grub_device)/my_folder/myfile.lst
+In GRUB 2 root is a variable which you can change like any other
+variable, no need to use a command.
 
-$(grub_device) is a variable that stores (cd), (fd0) or (hd0) depending 
-from which place has SGD booted.
+> Let's see an example. You boot from a cd. root is (cd). Then you
+> select a menu that loads a configfile file from the hard disk. So root
+> is changed to (hd0,0). Ok...
 
-Let's suppose that you can change grub2's root variable with the ROOTC 
-command (I do not know which it is the legacy's root equivalent in 
-grub2, I will name it ROOTC in order to distinguish it from the variable).
-Let's see an example. You boot from a cd. root is (cd). Then you select 
-a menu that loads a configfile file from the hard disk. So root is 
-changed to (hd0,0). Ok...
+Why would root be changed by this?  Because the configuration file
+does this?
 
-If there is an error and want to come back to my menues... How can I 
-change the root variable back so that something as:
+> If there is an error and want to come back to my menues... How can I
+> change the root variable back so that something as:
+>
+> configfile ${root}/my_folder/myfile.lst
+>
+> works as expected (loading a file from the cdrom not from the hard disk).
+>
+> CONCLUSION: I would add a grub_device or first_boot_device variable.
 
-configfile ${root}/my_folder/myfile.lst
+I see the problem, but draw a different conclusion.  Either root
+should not be an exported variable (which can cause other problems),
+or you have to use temporary variables which means GRUB 2 does not
+have to be changed.
 
-works as expected (loading a file from the cdrom not from the hard disk).
+>> function funcname { code }
+>> if command ; then commands fi
+>> for x in (*) ; do commands ; done
+>
+> A question arises to me... Do we have to type this commands in a
+> single line or can we write them in multiple lines?
 
-CONCLUSION: I would add a grub_device or first_boot_device variable.
+It's possible to use multiple lines.
 
-> function funcname { code }
- > if command ; then commands fi
- > for x in (*) ; do commands ; done
+>> Arguments can be passed to functions.  In the function body they can
+>> be accessed as in bash ($1, $2, etc).
+>
+> I do not know why this should be useful... but would $0 return the
+> name of the function?
 
-A question arises to me... Do we have to type this commands in a single 
-line or can we write them in multiple lines?
+Yes.
 
+>> ==> Idea: Exporting functions to be full featured commands that can be
+>>     tab completed, documented, etc.  This way functions can be
+>>     implemented by scripts instead of C code.
+> Yes, please. If I need a more complex search command, I will need to
+> implement it as a function and thus I will use it in a lot of scripts
+> and exporting it would be a good idea.
 
-> Arguments can be passed to functions.  In the function body they can
-> be accessed as in bash ($1, $2, etc).
+Well, exporting here means that it will be integrated fully.  It
+doesn't mean that if it is not exported, it will not be available.
+The difference is that when you export it, or transform it to a
+command it will be fancy.  In that case the function HAS TO DO
+argument parsing, export help texts, etc.  I don't think you will
+really need this.
 
-I do not know why this should be useful... but would $0 return the name 
-of the function?
+[...]
 
-> ==> Idea: Exporting functions to be full featured commands that can be
->     tab completed, documented, etc.  This way functions can be
->     implemented by scripts instead of C code.
-Yes, please. If I need a more complex search command, I will need to 
-implement it as a function and thus I will use it in a lot of scripts 
-and exporting it would be a good idea.
+> VOILA... ${1} refers to the boot_linux_part_menu_gen function first
+> argument or to the Partition mennu first argument ?
 
-> ============
-> Menu entries
-> ============
-> ==> Discussion: Perhaps I will change the #1 into $1, although this is
->     not really a variable.
-This is interesting. If I was myself coding I will choose the #1 syntax. 
-However I suppose that people will get used to the $1 and will 
-understand better the $1 syntax. I think it is better the $1 syntax.
+In that case the one for the menu entry.
 
-However, let's see a problematic example.
+>> Iterating over files:
+>> for x in (hd0,3)/foo/* ; do commands ; done
+>
+> I think we need an start variable and a max variable for generating
+> menus from big folders.
 
-function boot_linux_part_menu_gen {
+You can better solve this using `if'.  I think we also need the `expr'
+command, which I will add to my todo.  In that case you can just count
+and break out of the loop when you are done.  I will have a look how
+one would do this when using bash.
 
-begins loop that sets i = 1...x
-@ "Partition $i" $i { linux /vmlinuz root=/dev/hda#{1} }
-ends loop that sets i = 1...x
+> By the way...
+>
+> I configfile one.cfg
+> From one.cfg I source two.cfg.
+> Then from two.cfg I configfile three.cfg.
+> Then from the three.cfg the hipotetical exit command is run do we
+> return to the middle of one.cfg execution or not ?
 
-}
+Yes.
 
-Sorry... Let's use the another syntax...
+> A question... Will I be able to use relative paths (./, ../path/)at last?
 
-function boot_linux_part_menu_gen {
+This is implemented already, IIRC.  Why wouldn't this work?  The . and
+.. are just regular directory entries.  In some filesystems like the
+iso9660 filesystem I just "simulate" them.
 
-begins loop that sets i = 1...x
-@ "Partition $i" $i { linux /vmlinuz root=/dev/hda${1} }
-ends loop that sets i = 1...x
+--
+Marco
 
-}
-
-VOILA... ${1} refers to the boot_linux_part_menu_gen function first 
-argument or to the Partition mennu first argument ?
-
-My final vote is for the #{1} syntax for the sake of simplicity.
-
-> Iterating over files:
-> for x in (hd0,3)/foo/* ; do commands ; done
-
-I think we need an start variable and a max variable for generating 
-menus from big folders.
-
-I do not know which it is the number of files of /etc folder in linux 
-folders but I think it is very big.
-
-The idea is with a start=0 show 20 files (like search engines) in a menu 
-and the last entry calls the same menu generator function with the:
-start=20 show 20 files argument so that we can see the next 20 files.
-
-This will remove memory-eating problems I think.
-
-> foreach x in files ; do commands ; done
-
-I would improve this like this:
-
-foreach x in files ($folder) ; do commands ; done
-> From: Johan Rydberg 
-> What about a 'prompt' variable?
-
-I think that fits into the cd and pwd discussion that M. Gerards wanted 
-to start.
-
-In my opinnion there should be a pwd variable for each of the scopes of 
-grub.
-
-By the way...
-
-I configfile one.cfg
- From one.cfg I source two.cfg.
-Then from two.cfg I configfile three.cfg.
-Then from the three.cfg the hipotetical exit command is run do we return 
-to the middle of one.cfg execution or not ?
-
-A question... Will I be able to use relative paths (./, ../path/)at last?
-
-adrian15
 
 
