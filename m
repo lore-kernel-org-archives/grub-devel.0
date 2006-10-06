@@ -1,35 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GVVEa-0001yM-BB
-	for mharc-grub-devel@gnu.org; Thu, 05 Oct 2006 11:34:04 -0400
+	id 1GVgnM-0001o0-Kw
+	for mharc-grub-devel@gnu.org; Thu, 05 Oct 2006 23:54:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GVVEX-0001xn-1i
-	for grub-devel@gnu.org; Thu, 05 Oct 2006 11:34:01 -0400
+	id 1GVgnK-0001ka-EZ
+	for grub-devel@gnu.org; Thu, 05 Oct 2006 23:54:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GVVEW-0001xV-FW
-	for grub-devel@gnu.org; Thu, 05 Oct 2006 11:34:00 -0400
+	id 1GVgnH-0001dq-N4
+	for grub-devel@gnu.org; Thu, 05 Oct 2006 23:54:42 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GVVEW-0001xG-AS
-	for grub-devel@gnu.org; Thu, 05 Oct 2006 11:34:00 -0400
-Received: from [204.127.131.116] (helo=mtiwmhc12.worldnet.att.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GVVLC-0005b7-Fm
-	for grub-devel@gnu.org; Thu, 05 Oct 2006 11:40:54 -0400
-Received: from who8
-	(h-67-101-255-197.nycmny83.dynamic.covad.net[67.101.255.197])
-	by worldnet.att.net (mtiwmhc12) with SMTP
-	id <20061005153349112007nsn3e>; Thu, 5 Oct 2006 15:33:49 +0000
-From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Thu, 5 Oct 2006 11:33:22 -0400
-Message-ID: <009601c6e893$aeaae630$6401a8c0@who8>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GVgnH-0001dn-LA
+	for grub-devel@gnu.org; Thu, 05 Oct 2006 23:54:39 -0400
+Received: from [134.134.136.24] (helo=mga09.intel.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GVgu4-0000H1-Sh
+	for grub-devel@gnu.org; Fri, 06 Oct 2006 00:01:41 -0400
+Received: from orsmga001.jf.intel.com ([10.7.209.18])
+	by mga09.intel.com with ESMTP; 05 Oct 2006 20:54:36 -0700
+Received: from fmsmsx332.fm.intel.com (HELO fmsmsx332.amr.corp.intel.com)
+	([132.233.42.148])
+	by orsmga001.jf.intel.com with ESMTP; 05 Oct 2006 20:54:35 -0700
+X-ExtLoop1: 1
+X-IronPort-AV: i="4.09,268,1157353200"; 
+	d="scan'208"; a="141154635:sNHT21678405"
+Received: from fmsmsx312.amr.corp.intel.com ([132.233.42.227]) by
+	fmsmsx332.amr.corp.intel.com with Microsoft SMTPSVC(6.0.3790.1830); 
+	Thu, 5 Oct 2006 20:54:35 -0700
+Received: from pdsmsx411.ccr.corp.intel.com ([172.16.12.89]) by
+	fmsmsx312.amr.corp.intel.com with Microsoft SMTPSVC(6.0.3790.1830); 
+	Thu, 5 Oct 2006 20:54:35 -0700
+Received: from pdsmsx412.ccr.corp.intel.com ([172.16.12.94]) by
+	pdsmsx411.ccr.corp.intel.com with Microsoft SMTPSVC(6.0.3790.1830); 
+	Fri, 6 Oct 2006 11:54:32 +0800
+x-mimeole: Produced By Microsoft Exchange V6.5
+Content-class: urn:content-classes:message
 MIME-Version: 1.0
 Content-Type: text/plain;
-	charset="US-ASCII"
-Content-Transfer-Encoding: 7bit
-X-Mailer: Microsoft Office Outlook 11
-In-Reply-To: <87y7rurhwu.fsf@xs4all.nl>
-X-MIMEOLE: Produced By Microsoft MimeOLE V6.00.2900.2962
-Thread-index: AcbohAvsFNbpSO5/Tq6R+jEqb01e6gADDtjQ
-Subject: RE: Can grub be compiled without stage1_5?
+	charset="gb2312"
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 6 Oct 2006 11:54:31 +0800
+Message-ID: <3E68BD4534D7FC4995E20ECE949EA0C72DA66E@pdsmsx412.ccr.corp.intel.com>
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+Thread-Topic: Fix grub_strtoull
+Thread-Index: AcboeLG0UuNq8r/cSmaq0ZX1oSk7zAAgfopQ
+From: "Mao, Bibo" <bibo.mao@intel.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+X-OriginalArrivalTime: 06 Oct 2006 03:54:32.0329 (UTC)
+	FILETIME=[2182BF90:01C6E8FB]
+Subject: RE: Fix grub_strtoull
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,59 +59,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Oct 2006 15:34:01 -0000
+X-List-Received-Date: Fri, 06 Oct 2006 03:54:42 -0000
 
-Hello!
-Marco he's using Google Mail as I do for the usual reasons. 
+There are still two pending patch about EFI platform, one is big memory =
+map patch, the other is 64-bit compatible patch. Can these two patches =
+be applied also?
 
-And they made a decidedly poorly thought out reason to not respond to such
-things as how Mailman manages its lists. So every time I post to this list
-or to the regular Bug Grub list from my Google Mail account, I do see the
-statement that the list received the message, but I do not see it. 
+Thanks
+Bibo,mao
 
-Therefore friend Zheng Da, your address isn't being obscured, or otherwise
-hidden its just that the mail service your using is doing that.
-
-As for the content, it is logical that we move off of the Grub2 list and
-onto the Bug-Grub list.
-
---
-Gregg C Levine hansolofalcon@worldnet.att.net
-"The Force will be with you. Always." Obi-Wan Kenobi
- 
-
-> -----Original Message-----
-> From: grub-devel-bounces+hansolofalcon=worldnet.att.net@gnu.org
-[mailto:grub-devel-
-> bounces+hansolofalcon=worldnet.att.net@gnu.org] On Behalf Of Marco Gerards
-> Sent: Thursday, October 05, 2006 9:50 AM
-> To: The development of GRUB 2
-> Subject: Re: Can grub be compiled without stage1_5?
-> 
-> "Zheng Da" <zhengda1936@gmail.com> writes:
-> 
-> > I don't know there is the option which can hide my email address.
-> 
-> What would be the use of that on a public mailinglist?
-> 
-> > I think you can tell me.
-> 
-> Tell you what?
-> 
-> > And this mailing list even doesn't deliver the messages to me even
-> > though I have set Mail Delivery enabled.
-> 
-> Weird.
-> 
-> --
-> Marco
-> 
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
+>-----Original Message-----
+>From: grub-devel-bounces+bibo.mao=3Dintel.com@gnu.org
+>[mailto:grub-devel-bounces+bibo.mao=3Dintel.com@gnu.org] On Behalf Of =
+Johan
+>Rydberg
+>Sent: 2006=C4=EA10=D4=C25=C8=D5 20:46
+>To: The development of GRUB 2
+>Subject: Re: Fix grub_strtoull
+>
+>tgingold@free.fr writes:
+>
+>> 2006-09-28  Tristan Gingold  <tristan.gingold@bull.net>
+>>
+>> 	* kern/misc.c (grub_strtoull): guess the base only if not specified.
+>>
+>
+>Committed.
 
 
