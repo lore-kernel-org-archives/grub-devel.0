@@ -1,28 +1,28 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GW8cA-0002w6-QF
-	for mharc-grub-devel@gnu.org; Sat, 07 Oct 2006 05:37:02 -0400
+	id 1GW8n5-0008Ee-5a
+	for mharc-grub-devel@gnu.org; Sat, 07 Oct 2006 05:48:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GW8c7-0002mH-Ez
-	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:36:59 -0400
+	id 1GW8n3-0008Av-TK
+	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:48:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GW8c4-0002ZW-7f
-	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:36:57 -0400
+	id 1GW8n3-00088t-2a
+	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:48:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GW8c4-0002Z5-1x
-	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:36:56 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GW8n2-00088E-PY
+	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:48:16 -0400
 Received: from [64.233.182.189] (helo=nf-out-0910.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GW8j8-0004Cp-Fj
-	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:44:14 -0400
-Received: by nf-out-0910.google.com with SMTP id x4so74792nfb
-	for <grub-devel@gnu.org>; Sat, 07 Oct 2006 02:36:51 -0700 (PDT)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GW8u7-0005r4-D2
+	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:55:35 -0400
+Received: by nf-out-0910.google.com with SMTP id x4so76758nfb
+	for <grub-devel@gnu.org>; Sat, 07 Oct 2006 02:48:15 -0700 (PDT)
 DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
 	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=s48UfL/r7Xuj+lez1dHLVHOh0UwjS+82N8xm7rGf49zuvzrWoZn80i/dKXTJrNIV/wxXhIbLsmdTHzSQCDaNd1+tmDmTuZCgCEEEvmeGM1MLGNYvV+j7O0YMiebGhsMj2ziu0EFqPnvSyKHoN855N5ipY8stSuwGFWOTCvWWyNA=
-Received: by 10.78.202.19 with SMTP id z19mr2608803huf;
-	Sat, 07 Oct 2006 02:36:51 -0700 (PDT)
-Received: by 10.78.128.1 with HTTP; Sat, 7 Oct 2006 02:36:51 -0700 (PDT)
-Message-ID: <67d53e40610070236r4e9d0aaejfdf6626ca26f388@mail.gmail.com>
-Date: Sat, 7 Oct 2006 12:36:51 +0300
+	b=DX+4r53q0LZxKIdoPmpErEIDCDFn3dY23YtkL5NwE/V8DQPA6/OQXUT9XpLsxfzh3pqFt9/ihhDDTEslPNTKya4irvpRdGL1ohHR1fn9ruFBiYqXAW6dxLViF/J65QXd0Uh+/Q70SO2WVmXTOi7sv8efyVbzEzu1PpCiuq3P7iQ=
+Received: by 10.78.136.9 with SMTP id j9mr2799446hud;
+	Sat, 07 Oct 2006 02:48:15 -0700 (PDT)
+Received: by 10.78.128.1 with HTTP; Sat, 7 Oct 2006 02:48:15 -0700 (PDT)
+Message-ID: <67d53e40610070248x58474ce2uf08a072035b1c20@mail.gmail.com>
+Date: Sat, 7 Oct 2006 12:48:15 +0300
 From: "Markus Laire" <malaire@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
 In-Reply-To: <87fye11dzy.fsf@xs4all.nl>
@@ -45,22 +45,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Oct 2006 09:37:00 -0000
+X-List-Received-Date: Sat, 07 Oct 2006 09:48:18 -0000
 
 On 10/6/06, Marco Gerards <mgerards@xs4all.nl> wrote:
-> But still, it is something we have to be extremely careful with.  And
-> a more important question is: Why do you want this, do you have
-> specific uses for such feature in mind?  I can think of things like
-> fallback, etc.
+> > Alternative idea would be to create a partition (without any
+> > filesystem) specifically for saving some data from grub, and then grub
+> > would just give a read/write access to that partition as a single
+> > block of data.
+>
+> I don't like this, it will make it hard or impossible to install GRUB
+> on certain systems.
 
-Ability to edit the grub-menus and then save the result to HD from
-within grub would be nice.
+Maybe you misunderstood me a bit.
+I didn't mean that grub would need to know which partition has this
+"special" status. Instead grub would give a general read/write access
+to any partition as a single block of data, and user would then use
+the partition he wants.
 
-This could be done by creating the menus based on the saved data, and
-then giving the ability to change that data.
-
-Also the ability to edit the actual scripts which generate the menus
-(and to save that result) would be nice.
+e.g.
+    # Read 1024 bytes from partition (hd0,3) starting at position 0
+    data = read (hd0,3), 0, 1024;
+    # Write new data to that same position
+    write (hd0,3), 0, newdata;
 
 -- 
 Markus Laire
