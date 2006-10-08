@@ -1,38 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GW8n5-0008Ee-5a
-	for mharc-grub-devel@gnu.org; Sat, 07 Oct 2006 05:48:19 -0400
+	id 1GWbK9-0005fM-2c
+	for mharc-grub-devel@gnu.org; Sun, 08 Oct 2006 12:16:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GW8n3-0008Av-TK
-	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:48:17 -0400
+	id 1GWbK6-0005cS-S0
+	for grub-devel@gnu.org; Sun, 08 Oct 2006 12:16:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GW8n3-00088t-2a
-	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:48:17 -0400
+	id 1GWbK4-0005Zs-Sh
+	for grub-devel@gnu.org; Sun, 08 Oct 2006 12:16:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GW8n2-00088E-PY
-	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:48:16 -0400
-Received: from [64.233.182.189] (helo=nf-out-0910.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GW8u7-0005r4-D2
-	for grub-devel@gnu.org; Sat, 07 Oct 2006 05:55:35 -0400
-Received: by nf-out-0910.google.com with SMTP id x4so76758nfb
-	for <grub-devel@gnu.org>; Sat, 07 Oct 2006 02:48:15 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=DX+4r53q0LZxKIdoPmpErEIDCDFn3dY23YtkL5NwE/V8DQPA6/OQXUT9XpLsxfzh3pqFt9/ihhDDTEslPNTKya4irvpRdGL1ohHR1fn9ruFBiYqXAW6dxLViF/J65QXd0Uh+/Q70SO2WVmXTOi7sv8efyVbzEzu1PpCiuq3P7iQ=
-Received: by 10.78.136.9 with SMTP id j9mr2799446hud;
-	Sat, 07 Oct 2006 02:48:15 -0700 (PDT)
-Received: by 10.78.128.1 with HTTP; Sat, 7 Oct 2006 02:48:15 -0700 (PDT)
-Message-ID: <67d53e40610070248x58474ce2uf08a072035b1c20@mail.gmail.com>
-Date: Sat, 7 Oct 2006 12:48:15 +0300
-From: "Markus Laire" <malaire@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87fye11dzy.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GWbK4-0005ZX-Gf
+	for grub-devel@gnu.org; Sun, 08 Oct 2006 12:16:16 -0400
+Received: from [199.81.218.126] (helo=mx21.sac.fedex.com)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GWbRQ-0002dm-Tk
+	for grub-devel@gnu.org; Sun, 08 Oct 2006 12:23:53 -0400
+Received: from inet04.prod.fedex.com (inet04.prod.fedex.com [199.81.10.44])
+	by mx21.sac.fedex.com (8.13.6/8.13.6) with ESMTP id k98GGCuv063428
+	for <grub-devel@gnu.org>; Sun, 8 Oct 2006 11:16:12 -0500 (CDT)
+	(envelope-from jeff84@silk.corp.fedex.com)
+Received: from entpm11.apac.fedex.com (entpm11.apac.fedex.com [155.161.92.11])
+	by inet04.prod.fedex.com (8.12.11/8.12.11) with ESMTP id
+	k98GGACe017065; Sun, 8 Oct 2006 11:16:11 -0500 (CDT)
+Received: from indiana.corp.fedex.com ([155.161.156.89])
+	by entpm11.apac.fedex.com (Lotus Domino Release 5.0.8)
+	with ESMTP id 2006100900160946:605 ; Mon, 9 Oct 2006 00:16:09 +0800 
+Received: from localhost (localhost.corp.fedex.com [127.0.0.1])
+	by indiana.corp.fedex.com (8.13.5/8.13.5) with ESMTP id k98GDrKt028931
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
+	Mon, 9 Oct 2006 00:13:53 +0800
+Date: Mon, 9 Oct 2006 00:13:53 +0800 (SGT)
+From: Jeff Chua <jeff84@silk.corp.fedex.com>
+X-X-Sender: root@indiana.corp.fedex.com
+To: Grub Devel <grub-devel@gnu.org>
+Message-ID: <Pine.LNX.4.64.0610090011150.27319@indiana.corp.fedex.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <67d53e40610061018k71d83bcw5f45f770e36aac87@mail.gmail.com>
-	<87fye11dzy.fsf@xs4all.nl>
-Subject: Re: Scripting - write to HD support?
+X-MIMETrack: Itemize by SMTP Server on ENTPM11/FEDEX(Release 5.0.8 |June 18,
+	2001) at 10/09/2006 12:16:09 AM,
+	Serialize by Router on ENTPM11/FEDEX(Release 5.0.8 |June 18,
+	2001) at 10/09/2006 12:16:11 AM,
+	Serialize complete at 10/09/2006 12:16:11 AM
+Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
+Cc: 
+Subject: Re: how to increase commandline size
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,30 +54,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Oct 2006 09:48:18 -0000
+X-List-Received-Date: Sun, 08 Oct 2006 16:16:19 -0000
 
-On 10/6/06, Marco Gerards <mgerards@xs4all.nl> wrote:
-> > Alternative idea would be to create a partition (without any
-> > filesystem) specifically for saving some data from grub, and then grub
-> > would just give a read/write access to that partition as a single
-> > block of data.
+
+On Wed, 20 Sep 2006, Marco Gerards wrote:
+
+>> I need to pass parameters such as network IP, mask, hostname in
+>> grub.cfg, but currently grub2 can only handle up to 100 bytes???
 >
-> I don't like this, it will make it hard or impossible to install GRUB
-> on certain systems.
+> Right, this is a bug.  I will have a look at this really soon.  We
+> need to change the code to do dynamic allocation.
 
-Maybe you misunderstood me a bit.
-I didn't mean that grub would need to know which partition has this
-"special" status. Instead grub would give a general read/write access
-to any partition as a single block of data, and user would then use
-the partition he wants.
+Marco,
 
-e.g.
-    # Read 1024 bytes from partition (hd0,3) starting at position 0
-    data = read (hd0,3), 0, 1024;
-    # Write new data to that same position
-    write (hd0,3), 0, newdata;
+I may have missed your reply, but this still does not work ... how can
+help debug this ...
 
--- 
-Markus Laire
+Here's the section that I'm loading ...
+
+@ "Linux Test" {
+linux (hd0,1)/linux/bzc1 root=/dev/ram0 ro hostname=junior master=hda \
+         netaddr=192.168.243.118 network=fixed gateway=192.168.243.1 \
+         netmask=255.255.255.0 broadcast=192.168.243.255 \
+ 	modules=\"pcnet32\" \
+         testing_only=\"this is got to be good. Now I can send in a \
+ 			very long line!\"
+initrd (hd0,1)/linux/ramc1.gz
+}
+__EOF__
+
+
+I noticed you've changed to dynamic allocation in normal/main.c
+
+
+'cat /proc/cmdline' returns ...
+
+BOOT_IMAGE=(hd0,1)/linux/bzc1 root=/dev/ram0 ro hostname=junior master=hda
+netaddr=192.168.243.118 network=fixed gateway=192.168.243.1
+netmask=255.255.255.0 broadcast=192.168.243.255 modules="pcnet32"
+testing_only="this is got to be good. Now I can send
+
+Stops without finishing the last sentence (in a very long line!")
+
+It seems to stop at 256 characters counting the input length
+
+         "linux (hd0,1)/..." _until_ "... Now I can send"
+
+
+I've tried "loadlin" and it passes the whole command line.
+
+
+Thanks,
+Jeff.
+
+
 
 
