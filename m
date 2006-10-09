@@ -1,31 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GWz9p-00069T-2r
-	for mharc-grub-devel@gnu.org; Mon, 09 Oct 2006 13:43:17 -0400
+	id 1GX19E-0008Ke-0b
+	for mharc-grub-devel@gnu.org; Mon, 09 Oct 2006 15:50:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GWz9n-00067c-Cd
-	for grub-devel@gnu.org; Mon, 09 Oct 2006 13:43:15 -0400
+	id 1GX19C-0008KN-LT
+	for grub-devel@gnu.org; Mon, 09 Oct 2006 15:50:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GWz9m-00066u-IY
-	for grub-devel@gnu.org; Mon, 09 Oct 2006 13:43:14 -0400
+	id 1GX197-0008Io-VL
+	for grub-devel@gnu.org; Mon, 09 Oct 2006 15:50:46 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GWz9m-00066q-Am
-	for grub-devel@gnu.org; Mon, 09 Oct 2006 13:43:14 -0400
-Received: from [72.21.53.35] (helo=talk.nabble.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GWzHN-000246-Bo
-	for grub-devel@gnu.org; Mon, 09 Oct 2006 13:51:05 -0400
-Received: from [72.21.53.38] (helo=jubjub.nabble.com)
-	by talk.nabble.com with esmtp (Exim 4.50) id 1GWz9l-0001Ke-5J
-	for grub-devel@gnu.org; Mon, 09 Oct 2006 10:43:13 -0700
-Message-ID: <6720838.post@talk.nabble.com>
-Date: Mon, 9 Oct 2006 09:24:55 -0700 (PDT)
-From: Dick Barmann <reb68@bellsouth.net>
-To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GX197-0008Il-Ph
+	for grub-devel@gnu.org; Mon, 09 Oct 2006 15:50:41 -0400
+Received: from [66.111.4.25] (helo=out1.smtp.messagingengine.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GX1Gj-0008RI-Sd
+	for grub-devel@gnu.org; Mon, 09 Oct 2006 15:58:34 -0400
+Received: from db2.internal (db2.internal [10.202.2.12])
+	by frontend1.messagingengine.com (Postfix) with ESMTP id F2163DB2271
+	for <grub-devel@gnu.org>; Mon,  9 Oct 2006 15:50:32 -0400 (EDT)
+Received: from heartbeat2.messagingengine.com ([10.202.2.161])
+	by db2.internal (MEProxy); Mon, 09 Oct 2006 15:50:35 -0400
+X-Sasl-enc: 21ObBoj3PAQdLXS0C68HeBJ4skc7O+33C4I9TmbGoMYw 1160423435
+Received: from basalt.austin.ibm.com (bi01p1.co.us.ibm.com [32.97.110.142])
+	by mail.messagingengine.com (Postfix) with ESMTP id 3F7221FF2
+	for <grub-devel@gnu.org>; Mon,  9 Oct 2006 15:50:35 -0400 (EDT)
+From: Hollis Blanchard <hollis@penguinppc.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <200610011618.31530.subdino2004@yahoo.fr>
+References: <200610011618.31530.subdino2004@yahoo.fr>
+Content-Type: text/plain
+Date: Mon, 09 Oct 2006 14:50:31 -0500
+Message-Id: <1160423432.30482.53.camel@basalt.austin.ibm.com>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
 Content-Transfer-Encoding: 7bit
-X-Nabble-From: reb68@bellsouth.net
-Subject: ,Grub & Windows
+Subject: Re: Reiserfs v3 support for grub 2 (alpha version)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -38,17 +45,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Oct 2006 17:43:15 -0000
+X-List-Received-Date: Mon, 09 Oct 2006 19:50:46 -0000
 
+Thanks for sending this out Vincent!
 
-As usuall I had to reinstill Windows. Now I cannot get to Kubuntu. I can use
-a start disck to gae to the install section and open a terminal. The last
-time this happened I could go to a terminal in kubuntu and get to grub. I do
-not remember how I proceeded from there. Please help/
-Thanks Dick Barmann
--- 
-View this message in context: http://www.nabble.com/%2CGrub---Windows-tf2411164.html#a6720838
-Sent from the Grub - Dev mailing list archive at Nabble.com.
+I had an opportunity to test it. It works well enough to mount a
+filesystem, but unfortunately beyond that it was rather flaky:
+        grub> ls -l (disk,3)/boot
+        DIR         symtypes-2.6.16.21-0.8-ppc64.gz/
+        DIR         vmlinux-2.6.16.21-0.8-ppc64/
+        DIR         symsets-2.6.16.21-0.8-ppc64.tar.gz/
+        7235441179746107399vmlinux
+        DIR         symvers-2.6.16.21-0.8-ppc64.gz/
+        
+        grub> ls -l (disk,3)/boot/vmlinux-2.6.16.21-0.8-ppc64/
+        error: file not found
+        grub> ls -l (disk,3)/boot/vmlinux-2.6.16.21-0.8-ppc64
+        DIR         ftp/
+        DIR         www/
+        
+        grub> ls -l (disk,3)/boot/vmlinux
+        error: not a regular file
+        grub> ls -l (disk,3)/boot/vmlinux/
+        DIR         gnome/
+
+-Hollis
+
+On Sun, 2006-10-01 at 16:18 +0200, Vincent Pelletier wrote:
+> Here is attached the latest working version of reiserfs handling.
+> 
+> What it does :
+> - Recognises the partition type
+> - Read the partition label (needs confirmation of the label position)
+> - List directory content (see limitations)
+> - Read file content (see limitations)
+> 
+> Limitations :
+> - Item (file & dir) size limited to one indirection block. Readable size is a 
+> bit less than number_of_contiguous_indirect_pointers * block_size, which 
+> means at most 16MB on a 8192 bytes/block reiserfs, 4MB on a 4096 bytes/block, 
+> etc.
+> - No symlink support : although the symlinks can be read, they are read as a 
+> text file containing a path, nothing more.
+> - No journal playback
+> - Alpha version : will potentially leak memory, be slow, not suitable for your 
+> needs, not tested with all kinds of reiserfs options & versions... Play 
+> with^W^WUse it at your own risks - risks which should be limited to wasting 
+> time because no write is ever done to the partition, of course. 
+> 
+> Ah, and it's not always 80-columns wordwrapped, other than that the coding 
+> style should be respected. This will be fixed in the final version.
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
