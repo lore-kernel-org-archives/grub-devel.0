@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GXJkH-0007Jz-RP
-	for mharc-grub-devel@gnu.org; Tue, 10 Oct 2006 11:42:17 -0400
+	id 1GXK1W-0001y9-7T
+	for mharc-grub-devel@gnu.org; Tue, 10 Oct 2006 12:00:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GXJkF-0007I5-O0
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 11:42:15 -0400
+	id 1GXK1T-0001vX-EG
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 12:00:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GXJkD-0007FK-AO
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 11:42:14 -0400
+	id 1GXK1R-0001s5-3e
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 12:00:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GXJkC-0007F0-Lg
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 11:42:13 -0400
-Received: from [66.111.4.25] (helo=out1.smtp.messagingengine.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GXJs0-0007ms-DF
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 11:50:16 -0400
-Received: from db2.internal (db2.internal [10.202.2.12])
-	by frontend1.messagingengine.com (Postfix) with ESMTP id 110E6DB2939
-	for <grub-devel@gnu.org>; Tue, 10 Oct 2006 11:42:11 -0400 (EDT)
-Received: from heartbeat2.messagingengine.com ([10.202.2.161])
-	by db2.internal (MEProxy); Tue, 10 Oct 2006 11:42:13 -0400
-X-Sasl-enc: +jUomKWoLXjPTKKmXtWqO6U8Sq63nybEc+RfDi/i72w3 1160494933
-Received: from basalt.austin.ibm.com (bi01p1.co.us.ibm.com [32.97.110.142])
-	by mail.messagingengine.com (Postfix) with ESMTP id 04ECF446E
-	for <grub-devel@gnu.org>; Tue, 10 Oct 2006 11:42:12 -0400 (EDT)
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GXK1R-0001rt-1E
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 12:00:01 -0400
+Received: from [194.109.24.33] (helo=smtp-vbr13.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GXK9E-0001CL-NV
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 12:08:05 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id k9AFxnfg039443;
+	Tue, 10 Oct 2006 17:59:56 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <DreamMail__214656_03104287625@smtp.163.com>
-References: <DreamMail__214656_03104287625@smtp.163.com>
-Content-Type: text/plain; charset=utf-8
-Date: Tue, 10 Oct 2006 10:42:03 -0500
-Message-Id: <1160494924.1123.21.camel@basalt.austin.ibm.com>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: about "grub.cfg"
+References: <Pine.LNX.4.64.0610100839080.598@boston.corp.fedex.com>
+	<Pine.LNX.4.64.0610100901460.598@boston.corp.fedex.com>
+	<1160447238.29722.4.camel@diesel>
+	<Pine.LNX.4.64.0610101104160.598@boston.corp.fedex.com>
+	<1160454731.32244.6.camel@diesel> <87ejtg1x3n.fsf@xs4all.nl>
+	<Pine.LNX.4.64.0610101554340.28116@boston.corp.fedex.com>
+	<8764es1bib.fsf@xs4all.nl>
+	<1160494821.1123.17.camel@basalt.austin.ibm.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Tue, 10 Oct 2006 18:08:12 +0200
+In-Reply-To: <1160494821.1123.17.camel@basalt.austin.ibm.com> (Hollis
+	Blanchard's message of "Tue, 10 Oct 2006 10:40:21 -0500")
+Message-ID: <871wpg17df.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Cc: Jeff Chua <jchua@fedex.com>
+Subject: Re: how to increase commandline size (patch + changelog)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,21 +51,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Oct 2006 15:42:16 -0000
+X-List-Received-Date: Tue, 10 Oct 2006 16:00:04 -0000
 
-On Tue, 2006-10-10 at 21:46 +0800, =E5=B0=9A=E6=B6=9B wrote:
-> grub-devel:
-> =20
->     why do not write something about the FILE "grub.cfg"? And why does
-> not  Grub 2 generate this file automaticly?
-> If you do so ,it will make GRUB 2 more comfortable.
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-Hi, it's described in the wiki (http://grub.enbug.org), which AFAIK is
-the only documentation for GRUB2.
+> On Tue, 2006-10-10 at 16:38 +0200, Marco Gerards wrote:
+>> 
+>> - Add some run-time argument to the loader to override the command
+>>   line length.  But I do not like this either because it allows
+>>   breaking the Linux boot protocol. 
+>
+> What exactly happens if we give the kernel a longer cmdline than it
+> supports? Does it just truncate, or fail to boot?
 
-How exactly would you like it to be automatically generated?
+It truncates.
 
--Hollis
+> Why not allow users to pass as much as they want, and just warn them if
+> it's >255?
+
+I am not sure what the impact is.  Linux has a memory map and I assume
+the memory after the commandline is used for other things, or might be
+overwritten.
+
+--
+Marco
+
 
 
 
