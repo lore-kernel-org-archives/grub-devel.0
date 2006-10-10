@@ -1,42 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GXGpJ-0001mF-Hp
-	for mharc-grub-devel@gnu.org; Tue, 10 Oct 2006 08:35:17 -0400
+	id 1GXHxC-00078P-J5
+	for mharc-grub-devel@gnu.org; Tue, 10 Oct 2006 09:47:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GXGpI-0001lG-7e
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 08:35:16 -0400
+	id 1GXHxA-00077b-JU
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 09:47:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GXGpG-0001jw-Jg
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 08:35:15 -0400
+	id 1GXHx2-00076D-Fd
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 09:47:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GXGpG-0001jm-49
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 08:35:14 -0400
-Received: from [64.233.182.187] (helo=nf-out-0910.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GXGx2-0001qC-4Z
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 08:43:16 -0400
-Received: by nf-out-0910.google.com with SMTP id x4so394954nfb
-	for <grub-devel@gnu.org>; Tue, 10 Oct 2006 05:35:12 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=XZ93xj6ZhifM7MCv5HQ10MiqkK1mA4zbON6tUPeK9Fu++vKb8rruyU1vgYFVDfIg1o6hQEBJXsCgWjjAMhl9gVELGEukGwCSsnHfP6Qaceyyacd8rQsNtAWr1HJFyNjXQEVdC+3z+yawPo0wsL6ZVQ6VV0OemgskoCN/3GF614Q=
-Received: by 10.78.97.7 with SMTP id u7mr5771212hub;
-	Tue, 10 Oct 2006 05:35:12 -0700 (PDT)
-Received: by 10.78.128.1 with HTTP; Tue, 10 Oct 2006 05:35:12 -0700 (PDT)
-Message-ID: <67d53e40610100535t1a01b786w2576f06172444987@mail.gmail.com>
-Date: Tue, 10 Oct 2006 15:35:12 +0300
-From: "Markus Laire" <malaire@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <Pine.LNX.4.64.0610101554340.28116@boston.corp.fedex.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GXHx2-000762-7h
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 09:47:20 -0400
+Received: from [220.181.12.16] (helo=m12-16.163.com)
+	by monty-python.gnu.org with smtp (Exim 4.52) id 1GXI4l-0003UK-RE
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 09:55:22 -0400
+Received: from ST (unknown [218.107.9.9])
+	by smtp9 (Coremail) with SMTP id wKjAEAYAFgFcpCtFuoQQAQ==.58304S2;
+	Tue, 10 Oct 2006 21:47:13 +0800 (CST)
+From: "=?GB2312?B?ydDMzg==?="<shang_tao_123@163.com>
+To: "grub-devel"<grub-devel@gnu.org>
+Date: Tue, 10 Oct 2006 21:46:56 +0800
+Message-Id: <DreamMail__214656_03104287625@smtp.163.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <Pine.LNX.4.64.0610100839080.598@boston.corp.fedex.com>
-	<Pine.LNX.4.64.0610100901460.598@boston.corp.fedex.com>
-	<1160447238.29722.4.camel@diesel>
-	<Pine.LNX.4.64.0610101104160.598@boston.corp.fedex.com>
-	<1160454731.32244.6.camel@diesel> <87ejtg1x3n.fsf@xs4all.nl>
-	<Pine.LNX.4.64.0610101554340.28116@boston.corp.fedex.com>
-Subject: Re: how to increase commandline size (patch + changelog)
+Content-Type: multipart/alternative; 
+	boundary="----=_NextPart_06101021464860925888075_002"
+X-Priority: 3
+X-Mailer: DreamMail 4.2.4.0
+Subject: about "grub.cfg"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,17 +38,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Oct 2006 12:35:16 -0000
+X-List-Received-Date: Tue, 10 Oct 2006 13:47:28 -0000
 
-On 10/10/06, Jeff Chua <jeff84@silk.corp.fedex.com> wrote:
-> Agree. So, standard 255 is ok, but then it'll be nice to allow user to
-> compile "grub2" to expand the commandline. I don't know whether any
-> distributions expand more than 255 characters.
+------=_NextPart_06101021464860925888075_002
+Content-Type: text/plain; 
+	charset="GB2312"
+Content-Transfer-Encoding: base64
 
-At least Knoppix 4.0.2 uses a patch to extend the boot commandline to
-512 characters.
+Z3J1Yi1kZXZlbDoNCg0KICAgIHdoeSBkbyBub3Qgd3JpdGUgc29tZXRoaW5nIGFib3V0IHRoZSBG
+SUxFICJncnViLmNmZyI/IEFuZCB3aHkgZG9lcyBub3QgIEdydWIgMiBnZW5lcmF0ZSB0aGlzIGZp
+bGUgYXV0b21hdGljbHk/DQpJZiB5b3UgZG8gc28gLGl0IHdpbGwgbWFrZSBHUlVCIDIgbW9yZSBj
+b21mb3J0YWJsZS4NCg0KydDMzqOsc2hhbmdfdGFvXzEyM0AxNjMuY29tDQoyMDA2LTEwLTEwIA0K
 
--- 
-Markus Laire
+------=_NextPart_06101021464860925888075_002
+Content-Type: text/html; 
+	charset="GB2312"
+Content-Transfer-Encoding: base64
+
+PEhUTUw+PEhFQUQ+PFRJVExFPk1haWw8L1RJVExFPg0KPE1FVEEgY29udGVudD0iS3NESFRNTEVE
+TGliLm9jeCwgRnJlZVdhcmUgSFRNTCBFZGl0b3IgMS4xNjQuMiwgP0t1cnQgU2VuZmVyIiANCm5h
+bWU9R0VORVJBVE9SPg0KPE1FVEEgaHR0cC1lcXVpdj1Db250ZW50LVR5cGUgY29udGVudD0idGV4
+dC9odG1sOyBjaGFyc2V0PUdCMjMxMiI+PC9IRUFEPg0KPEJPRFkgc3R5bGU9IkZPTlQtU0laRTog
+OXB0OyBGT05ULUZBTUlMWTogy87M5SIgbGVmdE1hcmdpbj01IHRvcE1hcmdpbj01ICNmZmZmZmY+
+DQo8RElWPmdydWItZGV2ZWw6PC9ESVY+DQo8RElWPiZuYnNwOzwvRElWPg0KPERJVj4mbmJzcDsm
+bmJzcDsmbmJzcDsgd2h5IGRvIG5vdCB3cml0ZSBzb21ldGhpbmcgYWJvdXQgdGhlIEZJTEUgImdy
+dWIuY2ZnIj8gDQpBbmQgd2h5IGRvZXMgbm90ICZuYnNwO0dydWIgMiBnZW5lcmF0ZSB0aGlzIGZp
+bGUgYXV0b21hdGljbHk/PC9ESVY+DQo8RElWPklmIHlvdSBkbyBzbyAsaXQgd2lsbCBtYWtlIEdS
+VUIgMiBtb3JlIGNvbWZvcnRhYmxlLjwvRElWPg0KPERJVj4mbmJzcDs8L0RJVj4NCjxESVY+PCEt
+LUFJRF9FRElUX0FUVEFDSE1FTlRfQkVHSU4tLT48IS0tQUlEX0VESVRfQVRUQUNITUVOVF9FTkQt
+LT48L0RJVj4NCjxESVY+PCEtLUFJRF9GUk9NTkFNRV9CRUdJTi0tPsnQzM48IS0tQUlEX0ZST01O
+QU1FX0VORC0tPqOsPEEgDQpocmVmPSJtYWlsdG86PCEtLUFJRF9GUk9NQUREUkVTU19CRUdJTi0t
+PnNoYW5nX3Rhb18xMjNAMTYzLmNvbTwhLS1BSURfRlJPTUFERFJFU1NfRU5ELS0+Ij48IS0tQUlE
+X0ZST01BRERSRVNTX0JFR0lOLS0+c2hhbmdfdGFvXzEyM0AxNjMuY29tPCEtLUFJRF9GUk9NQURE
+UkVTU19FTkQtLT48L0E+PC9ESVY+DQo8RElWPjIwMDYtMTAtMTAgPC9ESVY+PC9CT0RZPjwvSFRN
+TD4NCg==
+
+------=_NextPart_06101021464860925888075_002--
+
+
+
 
 
