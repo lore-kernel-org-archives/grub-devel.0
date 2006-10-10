@@ -1,31 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GXHxC-00078P-J5
-	for mharc-grub-devel@gnu.org; Tue, 10 Oct 2006 09:47:30 -0400
+	id 1GXIcu-0000XF-OY
+	for mharc-grub-devel@gnu.org; Tue, 10 Oct 2006 10:30:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GXHxA-00077b-JU
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 09:47:28 -0400
+	id 1GXIct-0000Ws-Ly
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 10:30:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GXHx2-00076D-Fd
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 09:47:28 -0400
+	id 1GXIcs-0000WT-66
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 10:30:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GXHx2-000762-7h
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 09:47:20 -0400
-Received: from [220.181.12.16] (helo=m12-16.163.com)
-	by monty-python.gnu.org with smtp (Exim 4.52) id 1GXI4l-0003UK-RE
-	for grub-devel@gnu.org; Tue, 10 Oct 2006 09:55:22 -0400
-Received: from ST (unknown [218.107.9.9])
-	by smtp9 (Coremail) with SMTP id wKjAEAYAFgFcpCtFuoQQAQ==.58304S2;
-	Tue, 10 Oct 2006 21:47:13 +0800 (CST)
-From: "=?GB2312?B?ydDMzg==?="<shang_tao_123@163.com>
-To: "grub-devel"<grub-devel@gnu.org>
-Date: Tue, 10 Oct 2006 21:46:56 +0800
-Message-Id: <DreamMail__214656_03104287625@smtp.163.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GXIcs-0000WO-0c
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 10:30:34 -0400
+Received: from [194.109.24.32] (helo=smtp-vbr12.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GXIke-0002wl-V1
+	for grub-devel@gnu.org; Tue, 10 Oct 2006 10:38:37 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id k9AEURAZ068045;
+	Tue, 10 Oct 2006 16:30:31 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <Pine.LNX.4.64.0610100839080.598@boston.corp.fedex.com>
+	<Pine.LNX.4.64.0610100901460.598@boston.corp.fedex.com>
+	<1160447238.29722.4.camel@diesel>
+	<Pine.LNX.4.64.0610101104160.598@boston.corp.fedex.com>
+	<1160454731.32244.6.camel@diesel> <87ejtg1x3n.fsf@xs4all.nl>
+	<Pine.LNX.4.64.0610101554340.28116@boston.corp.fedex.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Tue, 10 Oct 2006 16:38:52 +0200
+In-Reply-To: <Pine.LNX.4.64.0610101554340.28116@boston.corp.fedex.com> (Jeff
+	Chua's message of "Tue, 10 Oct 2006 16:01:24 +0800 (SGT)")
+Message-ID: <8764es1bib.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_NextPart_06101021464860925888075_002"
-X-Priority: 3
-X-Mailer: DreamMail 4.2.4.0
-Subject: about "grub.cfg"
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Cc: Jeff Chua <jchua@fedex.com>
+Subject: Re: how to increase commandline size (patch + changelog)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -38,44 +49,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Oct 2006 13:47:28 -0000
+X-List-Received-Date: Tue, 10 Oct 2006 14:30:35 -0000
 
-------=_NextPart_06101021464860925888075_002
-Content-Type: text/plain; 
-	charset="GB2312"
-Content-Transfer-Encoding: base64
+Jeff Chua <jeff84@silk.corp.fedex.com> writes:
 
-Z3J1Yi1kZXZlbDoNCg0KICAgIHdoeSBkbyBub3Qgd3JpdGUgc29tZXRoaW5nIGFib3V0IHRoZSBG
-SUxFICJncnViLmNmZyI/IEFuZCB3aHkgZG9lcyBub3QgIEdydWIgMiBnZW5lcmF0ZSB0aGlzIGZp
-bGUgYXV0b21hdGljbHk/DQpJZiB5b3UgZG8gc28gLGl0IHdpbGwgbWFrZSBHUlVCIDIgbW9yZSBj
-b21mb3J0YWJsZS4NCg0KydDMzqOsc2hhbmdfdGFvXzEyM0AxNjMuY29tDQoyMDA2LTEwLTEwIA0K
+> On Tue, 10 Oct 2006, Marco Gerards wrote:
+>
+>> Isn't it possible to use the kernel binary to determine this?  For
+>> example, is the maximum commandline size stored somewhere?  Perhaps,
+>> we can determine it by looking at some version field?  According to
+>> the documentation it is has a maximum length of 255 bytes for every
+>> Linux version:
+>
+> But, user can overwrite this to expand the commandline. It's
+> documented, and tested. See
+> http://www.x86-64.org/lists/discuss/msg06193.html
 
-------=_NextPart_06101021464860925888075_002
-Content-Type: text/html; 
-	charset="GB2312"
-Content-Transfer-Encoding: base64
+Well, a protocol change which is not official and an email is not
+really documentation.
 
-PEhUTUw+PEhFQUQ+PFRJVExFPk1haWw8L1RJVExFPg0KPE1FVEEgY29udGVudD0iS3NESFRNTEVE
-TGliLm9jeCwgRnJlZVdhcmUgSFRNTCBFZGl0b3IgMS4xNjQuMiwgP0t1cnQgU2VuZmVyIiANCm5h
-bWU9R0VORVJBVE9SPg0KPE1FVEEgaHR0cC1lcXVpdj1Db250ZW50LVR5cGUgY29udGVudD0idGV4
-dC9odG1sOyBjaGFyc2V0PUdCMjMxMiI+PC9IRUFEPg0KPEJPRFkgc3R5bGU9IkZPTlQtU0laRTog
-OXB0OyBGT05ULUZBTUlMWTogy87M5SIgbGVmdE1hcmdpbj01IHRvcE1hcmdpbj01ICNmZmZmZmY+
-DQo8RElWPmdydWItZGV2ZWw6PC9ESVY+DQo8RElWPiZuYnNwOzwvRElWPg0KPERJVj4mbmJzcDsm
-bmJzcDsmbmJzcDsgd2h5IGRvIG5vdCB3cml0ZSBzb21ldGhpbmcgYWJvdXQgdGhlIEZJTEUgImdy
-dWIuY2ZnIj8gDQpBbmQgd2h5IGRvZXMgbm90ICZuYnNwO0dydWIgMiBnZW5lcmF0ZSB0aGlzIGZp
-bGUgYXV0b21hdGljbHk/PC9ESVY+DQo8RElWPklmIHlvdSBkbyBzbyAsaXQgd2lsbCBtYWtlIEdS
-VUIgMiBtb3JlIGNvbWZvcnRhYmxlLjwvRElWPg0KPERJVj4mbmJzcDs8L0RJVj4NCjxESVY+PCEt
-LUFJRF9FRElUX0FUVEFDSE1FTlRfQkVHSU4tLT48IS0tQUlEX0VESVRfQVRUQUNITUVOVF9FTkQt
-LT48L0RJVj4NCjxESVY+PCEtLUFJRF9GUk9NTkFNRV9CRUdJTi0tPsnQzM48IS0tQUlEX0ZST01O
-QU1FX0VORC0tPqOsPEEgDQpocmVmPSJtYWlsdG86PCEtLUFJRF9GUk9NQUREUkVTU19CRUdJTi0t
-PnNoYW5nX3Rhb18xMjNAMTYzLmNvbTwhLS1BSURfRlJPTUFERFJFU1NfRU5ELS0+Ij48IS0tQUlE
-X0ZST01BRERSRVNTX0JFR0lOLS0+c2hhbmdfdGFvXzEyM0AxNjMuY29tPCEtLUFJRF9GUk9NQURE
-UkVTU19FTkQtLT48L0E+PC9ESVY+DQo8RElWPjIwMDYtMTAtMTAgPC9ESVY+PC9CT0RZPjwvSFRN
-TD4NCg==
+>> I don't want the loader to rely on being compiled on GNU/Linux.  GRUB
+>> 2, when compiled on *BSD, should be capable of loading Linux just as
+>> GRUB 2 compiled on GNU/Linux would.
+>
+> Agree. So, standard 255 is ok, but then it'll be nice to allow user to
+> compile "grub2" to expand the commandline. I don't know whether any
+> distributions expand more than 255 characters.
 
-------=_NextPart_06101021464860925888075_002--
+Compile time arguments are not really an option to me.  In that case I
+prefer something run-time.  Or something that can be detected at
+run-time.  It seems all the official versions do not make this change,
+so changing this is actually non-standard.
 
+You can not rely on the header files when compiling GRUB.  Who says
+the headers you use is for the kernel you load?  The same is true for
+compile time arguments.
 
+So there are two things we can do:
+
+- Detect this somehow by looking at the binary.  This should be
+  reliable.  I don't think this is possible.
+
+- Add some run-time argument to the loader to override the command
+  line length.  But I do not like this either because it allows
+  breaking the Linux boot protocol.
+
+--
+Marco
 
 
 
