@@ -1,48 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GX5kh-0007Un-Ue
-	for mharc-grub-devel@gnu.org; Mon, 09 Oct 2006 20:45:47 -0400
+	id 1GX61t-0008OG-3N
+	for mharc-grub-devel@gnu.org; Mon, 09 Oct 2006 21:03:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GX5kg-0007UC-5o
-	for grub-devel@gnu.org; Mon, 09 Oct 2006 20:45:46 -0400
+	id 1GX61r-0008Nj-ML
+	for grub-devel@gnu.org; Mon, 09 Oct 2006 21:03:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GX5kd-0007Sr-8X
-	for grub-devel@gnu.org; Mon, 09 Oct 2006 20:45:45 -0400
+	id 1GX61p-0008NF-Vq
+	for grub-devel@gnu.org; Mon, 09 Oct 2006 21:03:30 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GX5kd-0007Sn-2y
-	for grub-devel@gnu.org; Mon, 09 Oct 2006 20:45:43 -0400
-Received: from [199.81.195.17] (helo=mx15.sac.fedex.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GX61p-0008NA-UG
+	for grub-devel@gnu.org; Mon, 09 Oct 2006 21:03:29 -0400
+Received: from [199.81.197.53] (helo=mx13.sac.fedex.com)
 	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GX5sI-00087m-6H
-	for grub-devel@gnu.org; Mon, 09 Oct 2006 20:53:38 -0400
-Received: from inet04.prod.fedex.com (inet04.prod.fedex.com [199.81.10.44])
-	by mx15.sac.fedex.com (8.13.6/8.13.6) with ESMTP id k9A0jcu9040508
-	for <grub-devel@gnu.org>; Mon, 9 Oct 2006 19:45:38 -0500 (CDT)
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GX69V-0001e7-4w
+	for grub-devel@gnu.org; Mon, 09 Oct 2006 21:11:25 -0400
+Received: from inet10.prod.fedex.com (inet10.prod.fedex.com [199.81.10.231])
+	by mx13.sac.fedex.com (8.13.6/8.13.6) with ESMTP id k9A13RcE024521
+	for <grub-devel@gnu.org>; Mon, 9 Oct 2006 20:03:28 -0500 (CDT)
 	(envelope-from jeff84@silk.corp.fedex.com)
 Received: from entpm11.apac.fedex.com (entpm11.apac.fedex.com [155.161.92.11])
-	by inet04.prod.fedex.com (8.12.11/8.12.11) with ESMTP id
-	k9A0jaMd005655; Mon, 9 Oct 2006 19:45:37 -0500 (CDT)
+	by inet10.prod.fedex.com (8.12.11/8.12.11) with ESMTP id
+	k9A13OwU007245; Mon, 9 Oct 2006 20:03:25 -0500 (CDT)
 Received: from indiana.corp.fedex.com ([155.161.156.89])
 	by entpm11.apac.fedex.com (Lotus Domino Release 5.0.8)
-	with ESMTP id 2006101008453495:2713 ;
-	Tue, 10 Oct 2006 08:45:34 +0800 
+	with ESMTP id 2006101009032330:2738 ;
+	Tue, 10 Oct 2006 09:03:23 +0800 
 Received: from [155.161.115.28] ([155.161.115.28])
-	by indiana.corp.fedex.com (8.13.5/8.13.5) with ESMTP id k9A0hCZH011737
+	by indiana.corp.fedex.com (8.13.5/8.13.5) with ESMTP id k9A110dZ014087
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
-	Tue, 10 Oct 2006 08:43:13 +0800
-Date: Tue, 10 Oct 2006 08:45:15 +0800 (SGT)
+	Tue, 10 Oct 2006 09:01:01 +0800
+Date: Tue, 10 Oct 2006 09:03:04 +0800 (SGT)
 From: Jeff Chua <jeff84@silk.corp.fedex.com>
 X-X-Sender: root@boston.corp.fedex.com
-To: Grub Devel <grub-devel@gnu.org>
-Message-ID: <Pine.LNX.4.64.0610100839080.598@boston.corp.fedex.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <Pine.LNX.4.64.0610100839080.598@boston.corp.fedex.com>
+Message-ID: <Pine.LNX.4.64.0610100901460.598@boston.corp.fedex.com>
+References: <Pine.LNX.4.64.0610100839080.598@boston.corp.fedex.com>
 MIME-Version: 1.0
 X-MIMETrack: Itemize by SMTP Server on ENTPM11/FEDEX(Release 5.0.8 |June 18,
-	2001) at 10/10/2006 08:45:34 AM,
+	2001) at 10/10/2006 09:03:23 AM,
 	Serialize by Router on ENTPM11/FEDEX(Release 5.0.8 |June 18,
-	2001) at 10/10/2006 08:45:37 AM,
-	Serialize complete at 10/10/2006 08:45:37 AM
+	2001) at 10/10/2006 09:03:25 AM,
+	Serialize complete at 10/10/2006 09:03:25 AM
 Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
 Cc: Jeff Chua <jchua@fedex.com>
-Subject: Re: how to increase commandline size (fwd)
+Subject: Re: how to increase commandline size (patch + changelog)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,35 +57,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Oct 2006 00:45:46 -0000
+X-List-Received-Date: Tue, 10 Oct 2006 01:03:31 -0000
 
 
-On Sun, 8 Oct 2006, Marco Gerards wrote:
 
->> It seems to stop at 256 characters counting the input length
-> 
-> That's weird.  Could you please have a look at loader/i386/pc/linux.c
-> to see if it gets the entire line or just a part.  Perhaps this
-> limitation is in the protocol used to pass the command line to Linux,
-> I don't this protocol.
+On Tue, 10 Oct 2006, Jeff Chua wrote:
 
-Marco,
-
-I managed to trace down the limitation to GRUB_LINUX_CL_END_OFFSET.
-This limits to 255 characters. I've expanded to 1536 and it seems ok.
-I've modified the code to rely on COMMAND_LINE_SIZE defined in the kernel.
-
-ps. Marco had requested that I post this to the mailing list so that you 
-all can help verify this is ok.
+Here's with ChangeLog included.
 
 
-Here's the patch ...
-
-Thanks for your help,
-
-Jeff.
-
-
+> On Sun, 8 Oct 2006, Marco Gerards wrote:
+>
+>>> It seems to stop at 256 characters counting the input length
+>> 
+>> That's weird.  Could you please have a look at loader/i386/pc/linux.c
+>> to see if it gets the entire line or just a part.  Perhaps this
+>> limitation is in the protocol used to pass the command line to Linux,
+>> I don't this protocol.
+>
+> Marco,
+>
+> I managed to trace down the limitation to GRUB_LINUX_CL_END_OFFSET.
+> This limits to 255 characters. I've expanded to 1536 and it seems ok.
+> I've modified the code to rely on COMMAND_LINE_SIZE defined in the kernel.
+>
+> ps. Marco had requested that I post this to the mailing list so that you all 
+> can help verify this is ok.
+>
+>
+> Here's the patch ...
+>
+> Thanks for your help,
+>
+> Jeff.
+>
 --- grub2/include/grub/i386/linux.h.org	2006-10-10 01:06:33 +0800
 +++ grub2/include/grub/i386/linux.h	2006-10-10 01:07:54 +0800
 @@ -17,6 +17,8 @@
@@ -137,5 +144,22 @@ Jeff.
   	-Wall -W
   TARGET_LDFLAGS =
   OBJCOPY = objcopy
+--- grub2/ChangeLog.org	2006-10-10 08:46:03 +0800
++++ grub2/ChangeLog	2006-10-10 08:59:49 +0800
+@@ -1,3 +1,14 @@
++2006-10-10  Jeff Chua <jchua@fedex.com>
++
++	* grub2/include/grub/i386/linux.h
++	(GRUB_LINUX_CL_END_OFFSET): determined from COMMAND_LINE_SIZE
++	(GRUB_LINUX_SETUP_MOVE_SIZE): Likewise.
++
++	* grub2/kern/i386/pc/startup.S (grub_linux_boot_bzimage):
++	Calculate command line offset based on COMMAND_LINE_SIZE
++
++	* grub2/Makefile: /usr/include added to locate <asm/param.h>
++
+  2006-10-05  Tristan Gingold  <tristan.gingold@bull.net>
+
+  	* kern/misc.c (grub_strtoull): Guess the base only if not
 
 
