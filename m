@@ -1,34 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GXhH6-00075K-Bq
-	for mharc-grub-devel@gnu.org; Wed, 11 Oct 2006 12:49:44 -0400
+	id 1GXjap-0003Cb-Fb
+	for mharc-grub-devel@gnu.org; Wed, 11 Oct 2006 15:18:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GXhH4-00073O-PY
-	for grub-devel@gnu.org; Wed, 11 Oct 2006 12:49:42 -0400
+	id 1GXjan-0003As-Tp
+	for grub-devel@gnu.org; Wed, 11 Oct 2006 15:18:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GXhH3-00070O-99
-	for grub-devel@gnu.org; Wed, 11 Oct 2006 12:49:42 -0400
+	id 1GXjam-00038q-Ed
+	for grub-devel@gnu.org; Wed, 11 Oct 2006 15:18:12 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GXhH3-000707-3h
-	for grub-devel@gnu.org; Wed, 11 Oct 2006 12:49:41 -0400
-Received: from [66.249.82.231] (helo=wx-out-0506.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GXhP5-0004sH-7L
-	for grub-devel@gnu.org; Wed, 11 Oct 2006 12:57:59 -0400
-Received: by wx-out-0506.google.com with SMTP id i26so295891wxd
-	for <grub-devel@gnu.org>; Wed, 11 Oct 2006 09:49:39 -0700 (PDT)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=dITMFOZyloKo171m+ZqD8V8ItlHxg4DF0WRT0JQGHsafvJKlio8Tb7AtdTD4jxnd5OtxaCw0N4ZBZj/9rPlmXiQqk/B4FbZXRE4aSgUqkqLn3iF2PqN3CKV0ehFCwofLu1J4dndNGHCfL7HqynqTG6WQboJDFHwgShposaL32v0=
-Received: by 10.90.28.12 with SMTP id b12mr599971agb;
-	Wed, 11 Oct 2006 09:49:39 -0700 (PDT)
-Received: by 10.90.29.9 with HTTP; Wed, 11 Oct 2006 09:49:39 -0700 (PDT)
-Message-ID: <28fc711b0610110949j75381c92v7eb3851471bc572d@mail.gmail.com>
-Date: Wed, 11 Oct 2006 18:49:39 +0200
-From: "Aymen Ben Gharbia" <ayinsat2003@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GXjam-00038S-BA
+	for grub-devel@gnu.org; Wed, 11 Oct 2006 15:18:12 -0400
+Received: from [64.62.209.30] (helo=bender-mail.tigertech.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GXjiq-0001Ey-5w
+	for grub-devel@gnu.org; Wed, 11 Oct 2006 15:26:32 -0400
+Received: from localhost (localhost [127.0.0.1])
+	by bender.tigertech.net (Postfix) with ESMTP id 8A3DD7E07
+	for <grub-devel@gnu.org>; Wed, 11 Oct 2006 12:18:08 -0700 (PDT)
+Received: from [64.100.131.208] (dfrascon-lnx.cisco.com [64.100.131.208])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by bender.tigertech.net (Postfix) with ESMTP id B39507DFB
+	for <grub-devel@gnu.org>; Wed, 11 Oct 2006 12:18:05 -0700 (PDT)
+Message-ID: <452D436C.7050201@frascone.com>
+Date: Wed, 11 Oct 2006 15:18:04 -0400
+From: David Frascone <dave@frascone.com>
+User-Agent: Thunderbird 1.5.0.4 (X11/20060516)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_22937_15562341.1160585379774"
-Subject: need help pls !!!!
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <452D0EF0.6080809@frascone.com>
+In-Reply-To: <452D0EF0.6080809@frascone.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: by amavisd-new-20030616-p10 (Debian) at tigertech.net
+Subject: Re: Physical memory access (when not running with a manager)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,34 +45,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Oct 2006 16:49:43 -0000
+X-List-Received-Date: Wed, 11 Oct 2006 19:18:14 -0000
 
-------=_Part_22937_15562341.1160585379774
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+The answer is: use the #define GRUB_UTIL.
 
-Hello, can you help me? I see used grub2 for botootin since the network but
-I dont find documentation :-(
- I have used pxe tftp and dhcp to boot a mini distribution but i dont know
-how to do to offer a menu grub2 to the user
-and for that grub downloaded since the network via tftp ?
-excuse me for my english
-thx
+-Dave
+
+David Frascone wrote:
+> I'm sure this has an easy answer, but it's been eluding me:
+>
+> I need grub, when booting, to grab some values from a particular 
+> memory address (in flash).  My code runs fine, on the platform . .
+>
+> BUT -- I use the same code to *install* grub from linux, where it can 
+> not access the physical memory address.  So -- is there any way to 
+> have stage2 only access the location when not running under an OS 
+> (i.e. when booting)?
+>
+> -Dave
+>
 
 -- 
-Ben Gharbia Aymen
-aymen.ben-gharbia@insa-lyon.fr
 
-------=_Part_22937_15562341.1160585379774
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+David Frascone
 
-Hello, can you help me? I see used grub2 for botootin since the network but I dont find documentation :-( <br>&nbsp;I have used pxe tftp and dhcp to boot a mini distribution but i dont know how to do to offer a menu grub2 to the user 
-<br>and for that grub downloaded since the network via tftp ?<br>excuse me for my english <br>thx <br clear="all"><br>-- <br>Ben Gharbia Aymen<br><a href="mailto:aymen.ben-gharbia@insa-lyon.fr">aymen.ben-gharbia@insa-lyon.fr
-</a>
+                  Waiter, there's no fly in my soup! - Kermit
 
-------=_Part_22937_15562341.1160585379774--
 
 
