@@ -1,39 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GXzsd-0004Q2-4u
-	for mharc-grub-devel@gnu.org; Thu, 12 Oct 2006 08:41:43 -0400
+	id 1GY01H-0007zN-Pp
+	for mharc-grub-devel@gnu.org; Thu, 12 Oct 2006 08:50:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GXzsa-0004Pf-Sf
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 08:41:40 -0400
+	id 1GY01F-0007xd-Cy
+	for grub-devel@gnu.org; Thu, 12 Oct 2006 08:50:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GXzsY-0004P3-6M
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 08:41:40 -0400
+	id 1GY01C-0007ve-Vs
+	for grub-devel@gnu.org; Thu, 12 Oct 2006 08:50:36 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GXzsY-0004Ow-2f
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 08:41:38 -0400
-Received: from [195.54.107.73] (helo=mxfep02.bredband.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GY00l-0006Qk-MX
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 08:50:08 -0400
-Received: from ironport.bredband.com ([195.54.107.82] [195.54.107.82])
-	by mxfep02.bredband.com with ESMTP id
-	<20061012124136.CTWW14002.mxfep02.bredband.com@ironport.bredband.com>
-	for <grub-devel@gnu.org>; Thu, 12 Oct 2006 14:41:36 +0200
-Received: from c-f8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
-	localhost.localdomain) ([213.113.223.248])
-	by ironport.bredband.com with ESMTP; 12 Oct 2006 13:45:05 +0200
-From: Johan Rydberg <jrydberg@night.trouble.net>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <3E68BD4534D7FC4995E20ECE949EA0C72DA674@pdsmsx412.ccr.corp.intel.com>
-	<20061012082155.GB2551@saphi> <87ejtd7ovp.fsf@night.trouble.net>
-	<20061012113519.GA2487@saphi>
-Date: Thu, 12 Oct 2006 14:11:57 +0200
-In-Reply-To: <20061012113519.GA2487@saphi> (Tristan Gingold's message of "Thu, 
-	12 Oct 2006 13:35:19 +0200")
-Message-ID: <87ac417mya.fsf@night.trouble.net>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GY01C-0007vQ-Ee
+	for grub-devel@gnu.org; Thu, 12 Oct 2006 08:50:34 -0400
+Received: from [192.55.52.88] (helo=mga01.intel.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GY09Q-0007Ya-Ab
+	for grub-devel@gnu.org; Thu, 12 Oct 2006 08:59:04 -0400
+Received: from fmsmga001.fm.intel.com ([10.253.24.23])
+	by mga01.intel.com with ESMTP; 12 Oct 2006 05:50:32 -0700
+Received: from unknown (HELO orsmsx335.jf.intel.com) ([10.22.226.40])
+	by fmsmga001.fm.intel.com with ESMTP; 12 Oct 2006 05:50:29 -0700
+X-ExtLoop1: 1
+X-IronPort-AV: i="4.09,299,1157353200"; 
+	d="scan'208"; a="145282356:sNHT1994705013"
+Received: from orsmsx312.amr.corp.intel.com ([192.168.65.62]) by
+	orsmsx335.jf.intel.com with Microsoft SMTPSVC(6.0.3790.1830); 
+	Thu, 12 Oct 2006 05:50:26 -0700
+Received: from pdsmsx404.ccr.corp.intel.com ([172.16.12.64]) by
+	orsmsx312.amr.corp.intel.com with Microsoft SMTPSVC(6.0.3790.211); 
+	Thu, 12 Oct 2006 05:50:26 -0700
+Received: from pdsmsx412.ccr.corp.intel.com ([172.16.12.94]) by
+	pdsmsx404.ccr.corp.intel.com with Microsoft SMTPSVC(6.0.3790.1830); 
+	Thu, 12 Oct 2006 20:50:24 +0800
+Content-class: urn:content-classes:message
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha1; protocol="application/pgp-signature"
-Subject: Re: Grub for ia64
+Content-Type: text/plain;
+	charset="gb2312"
+Content-Transfer-Encoding: quoted-printable
+x-mimeole: Produced By Microsoft Exchange V6.5
+Date: Thu, 12 Oct 2006 20:50:24 +0800
+Message-ID: <3E68BD4534D7FC4995E20ECE949EA0C72DA678@pdsmsx412.ccr.corp.intel.com>
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+Thread-Topic: Grub for ia64
+Thread-Index: Acbt+92ExLb6PTI3SNSDbcMEvzFsEAAAGr/g
+From: "Mao, Bibo" <bibo.mao@intel.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+X-OriginalArrivalTime: 12 Oct 2006 12:50:24.0176 (UTC)
+	FILETIME=[FBFBC300:01C6EDFC]
+Subject: RE: Grub for ia64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,37 +58,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Oct 2006 12:41:41 -0000
+X-List-Received-Date: Thu, 12 Oct 2006 12:50:37 -0000
 
---=-=-=
-Content-Transfer-Encoding: quoted-printable
+It is reasonable to write a converter porting from =
+util/i386/efi/grub-mkimage.c, I have one patch for x84_64, I am waiting =
+for approval for FSF license. IA64 should be much complicated because =
+IA64 relocation type is hairy.
 
-Tristan Gingold <tgingold@free.fr> writes:
+Thanks
+Bibo,mao
 
->> You're telling me that EFI on your IA-64 system does not relocate the
->> program before start executing it?  That sounds strange.
+>-----Original Message-----
+>From: grub-devel-bounces+bibo.mao=3Dintel.com@gnu.org
+>[mailto:grub-devel-bounces+bibo.mao=3Dintel.com@gnu.org] On Behalf Of =
+Johan
+>Rydberg
+>Sent: 2006=C4=EA10=D4=C212=C8=D5 20:12
+>To: The development of GRUB 2
+>Subject: Re: Grub for ia64
 >
-> It does relocate EFI PEI images.  Unfortunatly there is no tools to create
-> EFI PEI objects on Linux.  The gnu efi tools are kludgy: they use standard
-> gcc and ld, create an ELF image and convert it to a PEI image.  But the
-> relocations are not converted, they are simply put into the data section.
-
-How hard would it be to write a converter ourselves, starting with
-util/i386/efi/grub-mkimage.c?=20=20
-
-~j
-
-
---=-=-=
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2.2 (GNU/Linux)
-
-iD8DBQBFLjEQ3CqIy3K3X2ERAsUzAJ4pSxgncihOCJx8pIt8fWyh7bHXsACcC/+/
-i4OiJzJgMHuVTWRciCvTlKI=
-=sNxD
------END PGP SIGNATURE-----
---=-=-=--
+>Tristan Gingold <tgingold@free.fr> writes:
+>
+>>> You're telling me that EFI on your IA-64 system does not relocate =
+the
+>>> program before start executing it?  That sounds strange.
+>>
+>> It does relocate EFI PEI images.  Unfortunatly there is no tools to =
+create
+>> EFI PEI objects on Linux.  The gnu efi tools are kludgy: they use =
+standard
+>> gcc and ld, create an ELF image and convert it to a PEI image.  But =
+the
+>> relocations are not converted, they are simply put into the data =
+section.
+>
+>How hard would it be to write a converter ourselves, starting with
+>util/i386/efi/grub-mkimage.c?
+>
+>~j
 
 
