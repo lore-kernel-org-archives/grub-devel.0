@@ -1,34 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GXvnL-00073b-JJ
-	for mharc-grub-devel@gnu.org; Thu, 12 Oct 2006 04:19:59 -0400
+	id 1GXyMi-0006Pt-3H
+	for mharc-grub-devel@gnu.org; Thu, 12 Oct 2006 07:04:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GXvnK-00073Q-HU
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 04:19:58 -0400
+	id 1GXyMf-0006PD-Eu
+	for grub-devel@gnu.org; Thu, 12 Oct 2006 07:04:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GXvnH-00072d-HB
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 04:19:57 -0400
+	id 1GXyMa-0006Og-Vd
+	for grub-devel@gnu.org; Thu, 12 Oct 2006 07:04:36 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GXvnG-00072P-SG
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 04:19:55 -0400
-Received: from [212.27.42.29] (helo=smtp3-g19.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GXvvS-0006Rr-AQ
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 04:28:22 -0400
-Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
-	by smtp3-g19.free.fr (Postfix) with ESMTP id 2F30E496E4
-	for <grub-devel@gnu.org>; Thu, 12 Oct 2006 10:19:54 +0200 (CEST)
-Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
-	id 1GXvpE-0000g8-00
-	for <grub-devel@gnu.org>; Thu, 12 Oct 2006 10:21:56 +0200
-Date: Thu, 12 Oct 2006 10:21:55 +0200
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GXyMa-0006Od-NR
+	for grub-devel@gnu.org; Thu, 12 Oct 2006 07:04:32 -0400
+Received: from [195.54.107.76] (helo=mxfep03.bredband.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GXyUn-0004i9-At
+	for grub-devel@gnu.org; Thu, 12 Oct 2006 07:13:01 -0400
+Received: from ironport.bredband.com ([195.54.107.82] [195.54.107.82])
+	by mxfep03.bredband.com with ESMTP
+	id <20061012110428.BPWB466.mxfep03.bredband.com@ironport.bredband.com>
+	for <grub-devel@gnu.org>; Thu, 12 Oct 2006 13:04:28 +0200
+Received: from c-f8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
+	localhost.localdomain) ([213.113.223.248])
+	by ironport.bredband.com with ESMTP; 12 Oct 2006 13:03:29 +0200
+From: Johan Rydberg <jrydberg@night.trouble.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20061012082155.GB2551@saphi>
 References: <3E68BD4534D7FC4995E20ECE949EA0C72DA674@pdsmsx412.ccr.corp.intel.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <3E68BD4534D7FC4995E20ECE949EA0C72DA674@pdsmsx412.ccr.corp.intel.com>
-User-Agent: Mutt/1.5.6+20040907i
-From: Tristan Gingold <tgingold@free.fr>
+	<20061012082155.GB2551@saphi>
+Date: Thu, 12 Oct 2006 13:30:18 +0200
+In-Reply-To: <20061012082155.GB2551@saphi> (Tristan Gingold's message of "Thu, 
+	12 Oct 2006 10:21:55 +0200")
+Message-ID: <87ejtd7ovp.fsf@night.trouble.net>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
 Subject: Re: Grub for ia64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -42,23 +45,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Oct 2006 08:19:58 -0000
+X-List-Received-Date: Thu, 12 Oct 2006 11:04:37 -0000
 
-On Wed, Oct 11, 2006 at 07:43:26PM +0800, Mao, Bibo wrote:
-> On IA64 module supporting is very complicated, I do not know whether
-> Grub2 can provide configuration file to compile command module with 
-> both compile-in mode or module mode.
-> 
-> If commands are compiled with compile-in mode, then there may be only
-> one image and there is no need to relocate module.
-Hi,
+--=-=-=
 
-the code to relocate is used by grub to relocate itself.  On EFI systems
-programs can be loaded at any address (physical mode).
+Tristan Gingold <tgingold@free.fr> writes:
 
-Wether or not modules should be supported on ia64 (or EFI systems) is a good
-question.  IMHO, modules are an bios-x86 ism.
+> the code to relocate is used by grub to relocate itself.  On EFI systems
+> programs can be loaded at any address (physical mode).
 
-Tristan.
+You're telling me that EFI on your IA-64 system does not relocate the
+program before start executing it?  That sounds strange.
+
+~j
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQBFLidO3CqIy3K3X2ERAnXIAJ9rP+PsHRsW0CC4vT6dkXJV6xhRjACdGifH
+OFoDajV4nrbRQrcpeikDZCY=
+=CMOt
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
