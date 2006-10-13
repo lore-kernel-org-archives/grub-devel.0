@@ -1,34 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GYD6U-0006EO-Ns
-	for mharc-grub-devel@gnu.org; Thu, 12 Oct 2006 22:48:54 -0400
+	id 1GYFT8-0002IC-ME
+	for mharc-grub-devel@gnu.org; Fri, 13 Oct 2006 01:20:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GYD6S-0006DY-KC
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 22:48:52 -0400
+	id 1GYFT5-0002Ed-Dg
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 01:20:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GYD6P-0006By-19
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 22:48:51 -0400
+	id 1GYFT4-0002CV-7I
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 01:20:22 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GYD6O-0006Bi-OT
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 22:48:48 -0400
-Received: from [207.69.195.67] (helo=pop-tawny.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GYDEk-0000CR-QA
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 22:57:26 -0400
-Received: from user-0vvdf2d.cable.mindspring.com ([63.246.188.77]
-	helo=[192.168.0.2])
-	by pop-tawny.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
-	id 1GYD6M-00068y-00
-	for grub-devel@gnu.org; Thu, 12 Oct 2006 22:48:46 -0400
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GYFT3-0002BR-Ls
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 01:20:21 -0400
+Received: from [212.27.42.35] (helo=smtp5-g19.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GYFbQ-0006Iq-UM
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 01:29:01 -0400
+Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
+	by smtp5-g19.free.fr (Postfix) with ESMTP id 9360B25B6E
+	for <grub-devel@gnu.org>; Fri, 13 Oct 2006 07:20:20 +0200 (CEST)
+Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
+	id 1GYFV8-0000eF-00
+	for <grub-devel@gnu.org>; Fri, 13 Oct 2006 07:22:30 +0200
+Date: Fri, 13 Oct 2006 07:22:30 +0200
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87fye2swwa.fsf@xs4all.nl>
-References: <87fye2swwa.fsf@xs4all.nl>
-Content-Type: text/plain
-Date: Thu, 12 Oct 2006 21:48:44 -0500
-Message-Id: <1160707724.25749.6.camel@diesel>
+Message-ID: <20061013052230.GA2490@saphi>
+References: <3E68BD4534D7FC4995E20ECE949EA0C72DA674@pdsmsx412.ccr.corp.intel.com>
+	<20061012082155.GB2551@saphi> <87ejtd7ovp.fsf@night.trouble.net>
+	<20061012113519.GA2487@saphi> <87ac417mya.fsf@night.trouble.net>
+	<20061012141434.GA2483@saphi> <8764ep7dov.fsf@night.trouble.net>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
-Content-Transfer-Encoding: 7bit
-Subject: Re: Scripting (IMPORTANT!)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8764ep7dov.fsf@night.trouble.net>
+User-Agent: Mutt/1.5.6+20040907i
+From: Tristan Gingold <tgingold@free.fr>
+Subject: Re: Grub for ia64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,19 +45,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Oct 2006 02:48:53 -0000
+X-List-Received-Date: Fri, 13 Oct 2006 05:20:24 -0000
 
-On Thu, 2006-10-05 at 15:41 +0200, Marco Gerards wrote:
-> I'm looking forwards to your ideas, questions, suggestions, criticism
-> and bug reports. :-)
+On Thu, Oct 12, 2006 at 05:32:00PM +0200, Johan Rydberg wrote:
+> Tristan Gingold <tgingold@free.fr> writes:
+> 
+> > On Thu, Oct 12, 2006 at 02:11:57PM +0200, Johan Rydberg wrote:
+> >> Tristan Gingold <tgingold@free.fr> writes:
+> >> 
+> >> >> You're telling me that EFI on your IA-64 system does not relocate the
+> >> >> program before start executing it?  That sounds strange.
+> >> >
+> >> > It does relocate EFI PEI images.  Unfortunatly there is no tools to create
+> >> > EFI PEI objects on Linux.  The gnu efi tools are kludgy: they use standard
+> >> > gcc and ld, create an ELF image and convert it to a PEI image.  But the
+> >> > relocations are not converted, they are simply put into the data section.
+> >> 
+> >> How hard would it be to write a converter ourselves, starting with
+> >> util/i386/efi/grub-mkimage.c?  
+> > Not that hard, but
+> > * we'd better to have one grub-mkimage.c for all EFI targets
+> 
+> I agree.
+> 
+> > * working on binutils is even better.
+> 
+> The key problem with this as I see it is that it would force people to
+> have a cross-compiler suite installed, at least for i386 hosts.  Unless
+> we can magically get the default installation to include PE-support.
+On my debian system, objdump -i:
+efi-app-ia32
 
-How hard do you think it will be to implement all these features (and
-handle the bugs)?
+It's already here!
+The binutils issue is mainly for ia64.  For i386, grub-mkimage.c works.
 
-I wonder if we wouldn't be better served by a simpler scripting
-language, rather than trying to emulate bash.
-
--Hollis
-
+Tristan.
 
 
