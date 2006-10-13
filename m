@@ -1,36 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GYVf2-0008GE-Op
-	for mharc-grub-devel@gnu.org; Fri, 13 Oct 2006 18:37:48 -0400
+	id 1GYVhl-0001QX-2A
+	for mharc-grub-devel@gnu.org; Fri, 13 Oct 2006 18:40:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GYVf0-0008DZ-JV
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 18:37:46 -0400
+	id 1GYVhi-0001PM-SV
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 18:40:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GYVey-0008CC-UF
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 18:37:45 -0400
+	id 1GYVhi-0001O9-5K
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 18:40:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GYVey-0008C9-NO
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 18:37:44 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GYVhi-0001Nv-0N
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 18:40:34 -0400
 Received: from [66.111.4.25] (helo=out1.smtp.messagingengine.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GYVnW-0004xa-4J
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 18:46:34 -0400
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GYVqF-0005Pt-CP
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 18:49:23 -0400
 Received: from db2.internal (db2.internal [10.202.2.12])
-	by frontend1.messagingengine.com (Postfix) with ESMTP id 09606DB26B6
-	for <grub-devel@gnu.org>; Fri, 13 Oct 2006 18:37:43 -0400 (EDT)
+	by frontend1.messagingengine.com (Postfix) with ESMTP id 5A022DB269C
+	for <grub-devel@gnu.org>; Fri, 13 Oct 2006 18:40:32 -0400 (EDT)
 Received: from heartbeat2.messagingengine.com ([10.202.2.161])
-	by db2.internal (MEProxy); Fri, 13 Oct 2006 18:37:45 -0400
-X-Sasl-enc: SpOOO+o8M6f1kKJp0GOGKTaaCKxSgpPZ1M3bFy6r14oC 1160779065
+	by db2.internal (MEProxy); Fri, 13 Oct 2006 18:40:35 -0400
+X-Sasl-enc: j72QmlAXR1ClKIbMp9ZNBzuRMrWoDkQJuhLhFpLj67m0 1160779234
 Received: from basalt.austin.ibm.com (bi01p1.co.us.ibm.com [32.97.110.142])
-	by mail.messagingengine.com (Postfix) with ESMTP id 613E8BB6A
-	for <grub-devel@gnu.org>; Fri, 13 Oct 2006 18:37:45 -0400 (EDT)
+	by mail.messagingengine.com (Postfix) with ESMTP id 9D679E6E
+	for <grub-devel@gnu.org>; Fri, 13 Oct 2006 18:40:34 -0400 (EDT)
 From: Hollis Blanchard <hollis@penguinppc.org>
 To: grub-devel <grub-devel@gnu.org>
+In-Reply-To: <1160779061.21017.75.camel@basalt.austin.ibm.com>
+References: <1160779061.21017.75.camel@basalt.austin.ibm.com>
 Content-Type: text/plain
-Date: Fri, 13 Oct 2006 17:37:41 -0500
-Message-Id: <1160779061.21017.75.camel@basalt.austin.ibm.com>
+Date: Fri, 13 Oct 2006 17:40:30 -0500
+Message-Id: <1160779230.21017.79.camel@basalt.austin.ibm.com>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
 Content-Transfer-Encoding: 7bit
-Subject: [PATCH] generic ELF loading
+Subject: Re: [PATCH] ppc64 Linux ELF loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,384 +45,347 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Oct 2006 22:37:47 -0000
+X-List-Received-Date: Fri, 13 Oct 2006 22:40:35 -0000
 
-This patch adds generic ELF loading infrastructure for both 32-bit and
-64-bit ELF. It provides an "iterate" function for program headers, and a
-"load" function for convenience.
-
-I have converted the PowerPC Linux loader to use this infrastructure
-(see next mail), and possibly the i386 multiboot loader as well (though
-I will need others to test it). The module loader looks a little more
-annoying because it actually loads *sections*, not segments.
-
-I will be away next week but intend to commit this soon after, so please
-review.
-
-This code is literally duplicated, once for 32-bit and once for 64-bit.
-I'm trying to come up with a better way of doing that, and I'm
-considering something like this:
-
-        elf32.c:
-        #define Elf_Ehdr Elf32_Ehdr
-        #define Elf_Phdr Elf32_Phdr
-        #include "elfclass.c"
-        
-        elf64.c:
-        #define Elf_Ehdr Elf64_Ehdr
-        #define Elf_Phdr Elf64_Phdr
-        #include "elfclass.c"
-
-If you strongly object to #including C files, or have a better way of
-doing this, please speak up.
+This patch converts the PowerPC Linux loader to use the ELF
+infrastructure in the last patch, which gives us 64-bit ELF support. You
+can see examples of how I'm using the ELF "iterate" and "load"
+functions.
 
 -Hollis
 
-diff -r b53dfa2812ad include/grub/elfload.h
---- /dev/null	Thu Jan 01 00:00:00 1970 +0000
-+++ b/include/grub/elfload.h	Fri Oct 13 16:23:22 2006 -0500
-@@ -0,0 +1,57 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2003, 2004, 2005, 2006  Free Software Foundation, Inc.
-+ *
-+ *  This program is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation; either version 2 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with this program; if not, write to the Free Software
-+ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-+ */
+diff -r b7b3f308a91d include/grub/types.h
+--- a/include/grub/types.h	Fri Oct 13 13:50:22 2006 -0500
++++ b/include/grub/types.h	Fri Oct 13 13:50:22 2006 -0500
+@@ -22,6 +22,8 @@
+ 
+ #include <config.h>
+ #include <grub/cpu/types.h>
 +
-+#ifndef GRUB_ELFLOAD_HEADER
-+#define GRUB_ELFLOAD_HEADER	1
-+
-+#include <grub/err.h>
-+#include <grub/elf.h>
-+#include <grub/file.h>
-+#include <grub/symbol.h>
-+#include <grub/types.h>
-+
-+struct grub_elf_file
-+{
-+  grub_file_t file;
-+  union {
-+    Elf64_Ehdr ehdr64;
-+    Elf32_Ehdr ehdr32;
-+  } ehdr;
-+  void *phdrs;
-+};
-+typedef struct grub_elf_file *grub_elf_t;
-+
-+grub_elf_t EXPORT_FUNC(grub_elf_open) (const char *name);
-+grub_err_t EXPORT_FUNC(grub_elf_close) (grub_elf_t elf);
-+
-+int EXPORT_FUNC(grub_elf_is_elf32) (grub_elf_t elf);
-+grub_err_t EXPORT_FUNC(grub_elf32_phdr_iterate) (grub_elf_t elf,
-+			 int (*hook) (grub_elf_t, Elf32_Phdr *, void *),
-+			 void *hook_arg);
-+grub_err_t EXPORT_FUNC(grub_elf32_load) (grub_elf_t elf,
-+					 int (*) (Elf32_Phdr *));
-+
-+int EXPORT_FUNC(grub_elf_is_elf64) (grub_elf_t elf);
-+grub_err_t EXPORT_FUNC(grub_elf64_phdr_iterate) (grub_elf_t elf,
-+			 int (*hook) (grub_elf_t, Elf64_Phdr *, void *),
-+			 void *hook_arg);
-+grub_err_t EXPORT_FUNC(grub_elf64_load) (grub_elf_t elf,
-+					 int (*) (Elf64_Phdr *));
-+
-+#endif /* ! GRUB_ELFLOAD_HEADER */
-diff -r b53dfa2812ad kern/elf.c
---- /dev/null	Thu Jan 01 00:00:00 1970 +0000
-+++ b/kern/elf.c	Fri Oct 13 16:23:22 2006 -0500
-@@ -0,0 +1,280 @@
-+/* elf.c - load ELF files */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2003, 2004, 2005, 2006  Free Software Foundation, Inc.
-+ *
-+ *  This program is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation; either version 2 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with this program; if not, write to the Free Software
-+ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-+ */
-+
-+#include <grub/err.h>
-+#include <grub/elf.h>
++#define __unused __attribute__ ((unused))
+ 
+ #ifdef GRUB_UTIL
+ # define GRUB_CPU_SIZEOF_VOID_P	SIZEOF_VOID_P
+diff -r b7b3f308a91d loader/powerpc/ieee1275/linux.c
+--- a/loader/powerpc/ieee1275/linux.c	Fri Oct 13 13:50:22 2006 -0500
++++ b/loader/powerpc/ieee1275/linux.c	Fri Oct 13 16:17:32 2006 -0500
+@@ -19,6 +19,7 @@
+  */
+ 
+ #include <grub/elf.h>
 +#include <grub/elfload.h>
-+#include <grub/file.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
+ #include <grub/loader.h>
+ #include <grub/dl.h>
+ #include <grub/mm.h>
+@@ -27,6 +28,9 @@
+ #include <grub/ieee1275/ieee1275.h>
+ #include <grub/machine/loader.h>
+ 
++#define ELF32_LOADMASK (0xc0000000UL)
++#define ELF64_LOADMASK (0xc000000000000000ULL)
 +
-+/* Check if EHDR is a valid ELF header.  */
+ static grub_dl_t my_mod;
+ 
+ static int loaded;
+@@ -97,53 +101,17 @@ grub_linux_unload (void)
+   return err;
+ }
+ 
+-void
+-grub_rescue_cmd_linux (int argc, char *argv[])
+-{
+-  grub_file_t file = 0;
+-  Elf32_Ehdr ehdr;
+-  Elf32_Phdr *phdrs = 0;
+-  int i;
+-  int offset = 0;
+-  grub_addr_t entry;
 +static grub_err_t
-+grub_elf_check_header (grub_elf_t elf)
++grub_linux_load32 (grub_elf_t elf)
 +{
-+  Elf32_Ehdr *e = &elf->ehdr.ehdr32;
++  Elf32_Addr entry;
++  Elf32_Addr segments_start = (Elf32_Addr) -1;
++  Elf32_Addr segments_end = 0;
+   int found_addr = 0;
+-  int size;
+-  char *dest;
+-
+-  grub_dl_ref (my_mod);
+-
+-  if (argc == 0)
+-    {
+-      grub_error (GRUB_ERR_BAD_ARGUMENT, "no kernel specified");
+-      goto fail;
+-    }
+-
+-  file = grub_file_open (argv[0]);
+-  if (! file)
+-    goto fail;
+-
+-  if (grub_file_read (file, (char *) &ehdr, sizeof (ehdr)) != sizeof (ehdr))
+-    {
+-      grub_error (GRUB_ERR_READ_ERROR, "cannot read the linux elf header");
+-      goto fail;
+-    }
+-
+-  if (grub_dl_check_header (&ehdr, sizeof(ehdr)))
+-    {
+-      grub_error (GRUB_ERR_UNKNOWN_OS, "No valid ELF header found");
+-      goto fail;
+-    }
+-
+-  if (ehdr.e_type != ET_EXEC)
+-    {
+-      grub_error (GRUB_ERR_UNKNOWN_OS,
+-		  "This ELF file is not of the right type\n");
+-      goto fail;
+-    }
+-
+-  /* Read the sections.  */
+-  entry = ehdr.e_entry;
+-  if (entry == 0xc0000000)
 +
-+  if (e->e_ident[EI_MAG0] != ELFMAG0
-+      || e->e_ident[EI_MAG1] != ELFMAG1
-+      || e->e_ident[EI_MAG2] != ELFMAG2
-+      || e->e_ident[EI_MAG3] != ELFMAG3
-+      || e->e_ident[EI_VERSION] != EV_CURRENT
-+      || e->e_version != EV_CURRENT)
-+    return grub_error (GRUB_ERR_BAD_OS, "invalid arch independent ELF magic");
++  /* Linux's entry point incorrectly contains a virtual address.  */
++  entry = elf->ehdr.ehdr32.e_entry & ~ELF32_LOADMASK;
++  if (entry == 0)
+     {
+       entry = 0x01400000;
+       vmlinux = 1;
+@@ -151,26 +119,23 @@ grub_rescue_cmd_linux (int argc, char *a
+   else
+     vmlinux = 0;
+ 
+-  phdrs = (Elf32_Phdr *) grub_malloc (ehdr.e_phnum * ehdr.e_phentsize);
+-  grub_file_read (file, (void *) phdrs, ehdr.e_phnum * ehdr.e_phentsize);
+-
+-  /* Release the previously used memory.  */
+-  grub_loader_unset ();
+-
+-  /* Determine the amount of memory that is required.  */
+-  linux_size = 0;
+-  for (i = 0; i < ehdr.e_phnum; i++)
+-    {
+-      Elf32_Phdr *phdr = phdrs + i;
+-      /* XXX: Is this calculation correct?  */
+-      linux_size += phdr->p_memsz + phdr->p_filesz;
+-    }
+-
+-  /* Reserve memory for the kernel.  */
+-  linux_size += 0x100000;
+-
+-  /* For some vmlinux kernels the address set above won't work.  Just
+-     try some other addresses just like yaboot does.  */
++  /* Run through the program headers to calculate the total memory size we
++   * should claim.  */
++  auto int calcsize (grub_elf_t _elf, Elf32_Phdr *phdr, void *_arg);
++  int calcsize (grub_elf_t __unused _elf, Elf32_Phdr *phdr, void __unused *_arg)
++    {
++      if (phdr->p_paddr < segments_start)
++	segments_start = phdr->p_paddr;
++      if (phdr->p_paddr + phdr->p_memsz > segments_end)
++	segments_end = phdr->p_paddr + phdr->p_memsz;
++      return 1;
++    }
++  grub_elf32_phdr_iterate (elf, calcsize, 0);
++  linux_size = segments_end - segments_start + 0x100000;
 +
-+  return GRUB_ERR_NONE;
++  /* On some systems, firmware occupies the memory we're trying to use.
++   * Happily, Linux can be loaded anywhere (it relocates itself).  Iterate
++   * until we find an open area.  */
+   for (linux_addr = entry; linux_addr < entry + 200 * 0x100000; linux_addr += 0x100000)
+     {
+       grub_dprintf ("loader", "Attempting to claim at 0x%x, size 0x%x.\n", 
+@@ -179,42 +144,120 @@ grub_rescue_cmd_linux (int argc, char *a
+       if (found_addr != -1)
+ 	break;
+     }
+-
+   if (found_addr == -1)
+-    {
+-      grub_error (GRUB_ERR_OUT_OF_MEMORY, "Can not claim memory");
+-      goto fail;
+-    }
+-  entry = linux_addr;
+-
+-  /* Load every loadable segment in memory.  */
+-  for (i = 0; i < ehdr.e_phnum; i++)
+-    {
+-      Elf32_Phdr *phdr = phdrs + i;
+-
+-      if (phdr->p_type == PT_LOAD)
+-	{
+-	  void *segment_addr = ((char *) entry) + offset;
+-
+-	  if (grub_file_seek (file, phdr->p_offset) == (grub_off_t) -1)
+-	    {
+-	      grub_error (GRUB_ERR_BAD_OS, "Invalid offset in program header");
+-	      goto fail;
+-	    }
+-
+-	  grub_dprintf ("loader", "Loading segment %d at %p, size 0x%x\n", i,
+-			segment_addr, phdr->p_filesz);
+-
+-	  if (grub_file_read (file, segment_addr, phdr->p_filesz)
+-	      != (grub_ssize_t) phdr->p_filesz)
+-	    goto fail;
+-
+-	  if (phdr->p_filesz < phdr->p_memsz)
+-	    grub_memset ((char *) (((char *) entry) + offset) + phdr->p_filesz, 0,
+-			 phdr->p_memsz - phdr->p_filesz);
+-
+-	  offset += phdr->p_filesz;
+-	}
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "Could not claim memory.");
++
++  /* Now load the segments into the area we claimed.  */
++  auto int offset_phdr (Elf32_Phdr *phdr);
++  int offset_phdr (Elf32_Phdr *phdr)
++    {
++      /* Linux's program headers incorrectly contain virtual addresses.  */
++      phdr->p_paddr = phdr->p_paddr & ~ELF32_LOADMASK;
++      /* Offset to the area we claimed.  */
++      phdr->p_paddr += linux_addr;
++      return 0;
++    }
++  return grub_elf32_load (elf, offset_phdr);
 +}
 +
-+grub_err_t
-+grub_elf_close (grub_elf_t elf)
++static grub_err_t
++grub_linux_load64 (grub_elf_t elf)
 +{
-+  grub_file_t file = elf->file;
++  Elf64_Addr entry;
++  Elf64_Addr segments_start = (Elf64_Addr) -1;
++  Elf64_Addr segments_end = 0;
++  int found_addr = 0;
 +
-+  grub_free (elf->phdrs);
-+  grub_free (elf);
++  /* Linux's entry point incorrectly contains a virtual address.  */
++  entry = elf->ehdr.ehdr64.e_entry & ~ELF64_LOADMASK;
++  if (entry == 0)
++    {
++      entry = 0x01400000;
++      vmlinux = 1;
++    }
++  else
++    vmlinux = 0;
 +
-+  if (file)
-+    grub_file_close (file);
++  /* Run through the program headers to calculate the total memory size we
++   * should claim.  */
++  auto int calcsize (grub_elf_t _elf, Elf64_Phdr *phdr, void *_arg);
++  int calcsize (grub_elf_t __unused _elf, Elf64_Phdr *phdr, void __unused *_arg)
++    {
++      if (phdr->p_paddr < segments_start)
++	segments_start = phdr->p_paddr;
++      if (phdr->p_paddr + phdr->p_memsz > segments_end)
++	segments_end = phdr->p_paddr + phdr->p_memsz;
++      return 1;
++    }
++  grub_elf64_phdr_iterate (elf, calcsize, 0);
++  linux_size = segments_end - segments_start + 0x100000;
 +
-+  return grub_errno;
++  /* On some systems, firmware occupies the memory we're trying to use.
++   * Happily, Linux can be loaded anywhere (it relocates itself).  Iterate
++   * until we find an open area.  */
++  for (linux_addr = entry; linux_addr < entry + 200 * 0x100000; linux_addr += 0x100000)
++    {
++      grub_dprintf ("loader", "Attempting to claim at 0x%x, size 0x%x.\n", 
++		    linux_addr, linux_size);
++      found_addr = grub_claimmap (linux_addr, linux_size);
++      if (found_addr != -1)
++	break;
++    }
++  if (found_addr == -1)
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "Could not claim memory.");
++
++  /* Now load the segments into the area we claimed.  */
++  auto int offset_phdr (Elf64_Phdr *phdr);
++  int offset_phdr (Elf64_Phdr *phdr)
++    {
++      /* Linux's program headers incorrectly contain virtual addresses.  */
++      phdr->p_paddr = phdr->p_paddr & ~ELF64_LOADMASK;
++      /* Offset to the area we claimed.  */
++      phdr->p_paddr += linux_addr;
++      return 0;
++    }
++  return grub_elf64_load (elf, offset_phdr);
 +}
 +
-+grub_elf_t
-+grub_elf_open (const char *name)
++void
++grub_rescue_cmd_linux (int argc, char *argv[])
 +{
-+  grub_elf_t elf;
++  grub_elf_t elf = 0;
++  int i;
++  int size;
++  char *dest;
 +
-+  elf = grub_malloc (sizeof (*elf));
++  grub_dl_ref (my_mod);
++
++  if (argc == 0)
++    {
++      grub_error (GRUB_ERR_BAD_ARGUMENT, "no kernel specified");
++      goto out;
++    }
++
++  elf = grub_elf_open (argv[0]);
 +  if (! elf)
-+    return 0;
++    goto out;
 +
-+  elf->file = 0;
-+  elf->phdrs = 0;
-+
-+  elf->file = grub_file_open (name);
-+  if (! elf->file)
-+    goto fail;
-+
-+  if (grub_file_read (elf->file, (char *) &elf->ehdr, sizeof (elf->ehdr))
-+      != sizeof (elf->ehdr))
++  if (elf->ehdr.ehdr32.e_type != ET_EXEC)
 +    {
-+      grub_error (GRUB_ERR_READ_ERROR, "Cannot read ELF header.");
-+      goto fail;
++      grub_error (GRUB_ERR_UNKNOWN_OS,
++		  "This ELF file is not of the right type\n");
++      goto out;
 +    }
 +
-+  if (grub_elf_check_header (elf))
-+    goto fail;
++  /* Release the previously used memory.  */
++  grub_loader_unset ();
 +
-+  return elf;
-+
-+fail:
-+  grub_elf_close (elf);
-+  return 0;
-+}
-+
-+
-+/* 32-bit */
-+
-+int
-+grub_elf_is_elf32 (grub_elf_t elf)
-+{
-+  return elf->ehdr.ehdr32.e_ident[EI_CLASS] == ELFCLASS32;
-+}
-+
-+typedef int (*grub_elf32_load_hook_t) (Elf32_Phdr *phdr);
-+
-+static int
-+grub_elf32_load_segment (grub_elf_t elf, Elf32_Phdr *phdr,
-+		         void *hook)
-+{
-+  grub_elf32_load_hook_t load_hook = (grub_elf32_load_hook_t) hook;
-+
-+  if (phdr->p_type != PT_LOAD)
-+    return 0;
-+
-+  if (load_hook && load_hook (phdr))
-+    return 1;
-+
-+  grub_dprintf ("loader", "Loading segment at %llx, size 0x%llx\n",
-+		(unsigned long long) phdr->p_paddr,
-+		(unsigned long long) phdr->p_filesz);
-+
-+  if (grub_file_seek (elf->file, phdr->p_offset) == (grub_off_t) -1)
++  if (grub_elf_is_elf32 (elf))
++    grub_linux_load32 (elf);
++  else
++  if (grub_elf_is_elf64 (elf))
++    grub_linux_load64 (elf);
++  else
 +    {
-+      return grub_error (GRUB_ERR_BAD_OS, "Invalid offset in program header");
-+    }
++      grub_error (GRUB_ERR_BAD_FILE_TYPE, "Unknown ELF class");
++      goto out;
+     }
+ 
+   size = sizeof ("BOOT_IMAGE=") + grub_strlen (argv[0]);
+@@ -223,7 +266,7 @@ grub_rescue_cmd_linux (int argc, char *a
+ 
+   linux_args = grub_malloc (size);
+   if (! linux_args)
+-    goto fail;
++    goto out;
+ 
+   /* Specify the boot file.  */
+   dest = grub_stpcpy (linux_args, "BOOT_IMAGE=");
+@@ -235,12 +278,10 @@ grub_rescue_cmd_linux (int argc, char *a
+       dest = grub_stpcpy (dest, argv[i]);
+     }
+ 
+- fail:
+-
+-  if (file)
+-    grub_file_close (file);
+-
+-  grub_free (phdrs);
++out:
 +
-+  if (grub_file_read (elf->file, (void *) (long) phdr->p_paddr, phdr->p_filesz)
-+      != (grub_ssize_t) phdr->p_filesz)
-+    {
-+      return grub_error (GRUB_ERR_BAD_OS, "Couldn't load segment");
-+    }
-+
-+  if (phdr->p_filesz < phdr->p_memsz)
-+    grub_memset ((void *) (unsigned long) (phdr->p_paddr + phdr->p_filesz),
-+		 0, phdr->p_memsz - phdr->p_filesz);
-+
-+  return 0;
-+}
-+
-+static grub_err_t
-+grub_elf32_load_phdrs (grub_elf_t elf)
-+{
-+  grub_ssize_t phdrs_size;
-+
-+  phdrs_size = elf->ehdr.ehdr32.e_phnum * elf->ehdr.ehdr32.e_phentsize;
-+
-+  grub_dprintf ("elf", "loading program headers: offset 0x%llx, size 0x%x\n",
-+		(unsigned long long) elf->ehdr.ehdr32.e_phoff,
-+		phdrs_size);
-+
-+  elf->phdrs = grub_malloc (phdrs_size);
-+  if (! elf->phdrs)
-+    return grub_errno;
-+
-+  if ((grub_file_seek (elf->file, elf->ehdr.ehdr32.e_phoff) == (grub_off_t) -1)
-+      || (grub_file_read (elf->file, elf->phdrs, phdrs_size) != phdrs_size))
-+    return grub_error (GRUB_ERR_READ_ERROR, "Cannot read program headers");
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+grub_err_t
-+grub_elf32_phdr_iterate (grub_elf_t elf,
-+			 int (*hook) (grub_elf_t, Elf32_Phdr *, void *),
-+			 void *hook_arg)
-+{
-+  Elf32_Phdr *phdrs;
-+  unsigned int i;
-+
-+  if (! elf->phdrs)
-+    if (grub_elf32_load_phdrs (elf))
-+      return grub_errno;
-+
-+  phdrs = (Elf32_Phdr *) elf->phdrs;
-+  for (i = 0; i < elf->ehdr.ehdr32.e_phnum; i++)
-+    if (hook (elf, phdrs + i, hook_arg))
-+      break;
-+
-+  return grub_errno;
-+}
-+
-+/* Load every loadable segment into memory.  */
-+grub_err_t
-+grub_elf32_load (grub_elf_t elf, int (*phdr_hook) (Elf32_Phdr *))
-+{
-+  return grub_elf32_phdr_iterate (elf, grub_elf32_load_segment,
-+				  phdr_hook);
-+}
-+
-+
-+/* 64-bit */
-+
-+int
-+grub_elf_is_elf64 (grub_elf_t elf)
-+{
-+  return elf->ehdr.ehdr64.e_ident[EI_CLASS] == ELFCLASS64;
-+}
-+
-+typedef int (*grub_elf64_load_hook_t) (Elf64_Phdr *phdr);
-+
-+static int
-+grub_elf64_load_segment (grub_elf_t elf, Elf64_Phdr *phdr,
-+		         void *hook)
-+{
-+  grub_elf64_load_hook_t load_hook = (grub_elf64_load_hook_t) hook;
-+
-+  if (phdr->p_type != PT_LOAD)
-+    return 0;
-+
-+  if (load_hook && load_hook (phdr))
-+    return 1;
-+
-+  grub_dprintf ("loader", "Loading segment at %llx, size 0x%llx\n",
-+		(unsigned long long) phdr->p_paddr,
-+		(unsigned long long) phdr->p_filesz);
-+
-+  if (grub_file_seek (elf->file, phdr->p_offset) == (grub_off_t) -1)
-+    {
-+      return grub_error (GRUB_ERR_BAD_OS, "Invalid offset in program header");
-+    }
-+
-+  if (grub_file_read (elf->file, (void *) (long) phdr->p_paddr, phdr->p_filesz)
-+      != (grub_ssize_t) phdr->p_filesz)
-+    {
-+      return grub_error (GRUB_ERR_BAD_OS, "Couldn't load segment");
-+    }
-+
-+  if (phdr->p_filesz < phdr->p_memsz)
-+    grub_memset ((void *) (unsigned long) (phdr->p_paddr + phdr->p_filesz),
-+		 0, phdr->p_memsz - phdr->p_filesz);
-+
-+  return 0;
-+}
-+
-+static grub_err_t
-+grub_elf64_load_phdrs (grub_elf_t elf)
-+{
-+  grub_ssize_t phdrs_size;
-+
-+  phdrs_size = elf->ehdr.ehdr64.e_phnum * elf->ehdr.ehdr64.e_phentsize;
-+
-+  grub_dprintf ("elf", "loading program headers: offset 0x%llx, size 0x%x\n",
-+		(unsigned long long) elf->ehdr.ehdr64.e_phoff,
-+		phdrs_size);
-+
-+  elf->phdrs = grub_malloc (phdrs_size);
-+  if (! elf->phdrs)
-+    return grub_errno;
-+
-+  if ((grub_file_seek (elf->file, elf->ehdr.ehdr64.e_phoff) == (grub_off_t) -1)
-+      || (grub_file_read (elf->file, elf->phdrs, phdrs_size) != phdrs_size))
-+    return grub_error (GRUB_ERR_READ_ERROR, "Cannot read program headers");
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+grub_err_t
-+grub_elf64_phdr_iterate (grub_elf_t elf,
-+			 int (*hook) (grub_elf_t, Elf64_Phdr *, void *),
-+			 void *hook_arg)
-+{
-+  Elf64_Phdr *phdrs;
-+  unsigned int i;
-+
-+  if (! elf->phdrs)
-+    if (grub_elf64_load_phdrs (elf))
-+      return grub_errno;
-+
-+  phdrs = (Elf64_Phdr *) elf->phdrs;
-+  for (i = 0; i < elf->ehdr.ehdr64.e_phnum; i++)
-+    if (hook (elf, phdrs + i, hook_arg))
-+      break;
-+
-+  return grub_errno;
-+}
-+
-+/* Load every loadable segment into memory.  */
-+grub_err_t
-+grub_elf64_load (grub_elf_t elf, int (*phdr_hook) (Elf64_Phdr *))
-+{
-+  return grub_elf64_phdr_iterate (elf, grub_elf64_load_segment,
-+				  phdr_hook);
-+}
++  if (elf)
++    grub_elf_close (elf);
+ 
+   if (grub_errno != GRUB_ERR_NONE)
+     {
+@@ -254,8 +295,6 @@ grub_rescue_cmd_linux (int argc, char *a
+       initrd_addr = 0;
+       loaded = 1;
+     }
+-
+-  return;
+ }
+ 
+ void
 
 
 
