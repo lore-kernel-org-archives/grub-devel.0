@@ -1,25 +1,25 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GYMzf-0007md-4r
-	for mharc-grub-devel@gnu.org; Fri, 13 Oct 2006 09:22:31 -0400
+	id 1GYMzs-0007rW-Cv
+	for mharc-grub-devel@gnu.org; Fri, 13 Oct 2006 09:22:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GYMze-0007m6-7y
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 09:22:30 -0400
+	id 1GYMzq-0007qT-Bj
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 09:22:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GYMzX-0007kF-ER
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 09:22:29 -0400
+	id 1GYMzn-0007pX-LW
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 09:22:41 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GYMzX-0007kB-9C
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 09:22:23 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GYMzn-0007pS-BH
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 09:22:39 -0400
 Received: from [220.181.12.12] (helo=m12-12.163.com)
-	by monty-python.gnu.org with smtp (Exim 4.52) id 1GYN7x-0002Rz-TJ
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 09:31:07 -0400
+	by monty-python.gnu.org with smtp (Exim 4.52) id 1GYN8D-0002UP-Ov
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 09:31:23 -0400
 Received: from ST (unknown [218.107.38.141])
-	by smtp13 (Coremail) with SMTP id wKjADDaAVQTxki9FkeNABA==.61385S2;
-	Fri, 13 Oct 2006 21:22:10 +0800 (CST)
+	by smtp13 (Coremail) with SMTP id wKjADD4AWgQBky9FVeZHBA==.61784S2;
+	Fri, 13 Oct 2006 21:22:21 +0800 (CST)
 From: "=?GB2312?B?ydDMzg==?="<shang_tao_123@163.com>
 To: "grub-devel"<grub-devel@gnu.org>
-Date: Fri, 13 Oct 2006 21:22:05 +0800
-Message-Id: <DreamMail__212205_56208638700@smtp.163.com>
+Date: Fri, 13 Oct 2006 21:22:10 +0800
+Message-Id: <DreamMail__212210_98487221323@smtp.163.com>
 MIME-Version: 1.0
 Content-Type: multipart/alternative; 
 	boundary="----=_NextPart_06101321214837534161715_002"
@@ -38,7 +38,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Oct 2006 13:22:30 -0000
+X-List-Received-Date: Fri, 13 Oct 2006 13:22:42 -0000
 
 ------=_NextPart_06101321214837534161715_002
 Content-Type: text/plain; 
