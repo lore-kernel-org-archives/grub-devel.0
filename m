@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GYU3q-0007JB-QW
-	for mharc-grub-devel@gnu.org; Fri, 13 Oct 2006 16:55:18 -0400
+	id 1GYU3v-0007NZ-49
+	for mharc-grub-devel@gnu.org; Fri, 13 Oct 2006 16:55:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GYU3p-0007Hj-Kx
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 16:55:17 -0400
+	id 1GYU3t-0007LY-80
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 16:55:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GYU3o-0007GK-9B
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 16:55:17 -0400
+	id 1GYU3r-0007K0-Pk
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 16:55:20 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GYU3n-0007Fz-UC
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 16:55:15 -0400
-Received: from [66.111.4.25] (helo=out1.smtp.messagingengine.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GYUCK-0007sV-9m
-	for grub-devel@gnu.org; Fri, 13 Oct 2006 17:04:04 -0400
-Received: from db2.internal (db2.internal [10.202.2.12])
-	by frontend1.messagingengine.com (Postfix) with ESMTP id 1E6BDDB2948
-	for <grub-devel@gnu.org>; Fri, 13 Oct 2006 16:55:12 -0400 (EDT)
-Received: from heartbeat2.messagingengine.com ([10.202.2.161])
-	by db2.internal (MEProxy); Fri, 13 Oct 2006 16:55:14 -0400
-X-Sasl-enc: RxiP8P9vM5gce2fKxbrzW0Q0TNY3B7c3fGPCuSJwDlEL 1160772914
-Received: from basalt.austin.ibm.com (bi01p1.co.us.ibm.com [32.97.110.142])
-	by mail.messagingengine.com (Postfix) with ESMTP id 6096C29EF
-	for <grub-devel@gnu.org>; Fri, 13 Oct 2006 16:55:14 -0400 (EDT)
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GYU3r-0007Jg-7p
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 16:55:19 -0400
+Received: from [194.109.24.35] (helo=smtp-vbr15.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GYUCM-0007uZ-VG
+	for grub-devel@gnu.org; Fri, 13 Oct 2006 17:04:07 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr15.xs4all.nl (8.13.8/8.13.8) with ESMTP id k9DKtGHx058954
+	for <grub-devel@gnu.org>; Fri, 13 Oct 2006 22:55:17 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <5CF1F36C-E30B-4950-AF47-9C8CB5274863@gmail.com>
-References: <1160768651.21017.39.camel@basalt.austin.ibm.com>
-	<5CF1F36C-E30B-4950-AF47-9C8CB5274863@gmail.com>
-Content-Type: text/plain
-Date: Fri, 13 Oct 2006 15:55:09 -0500
-Message-Id: <1160772909.21017.48.camel@basalt.austin.ibm.com>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
-Content-Transfer-Encoding: 7bit
-Subject: Re: multiboot for PowerPC
+References: <87fye2swwa.fsf@xs4all.nl> <200610132132.11614.okuji@enbug.org>
+	<87d58wro1g.fsf@xs4all.nl> <200610132213.34486.okuji@enbug.org>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Fri, 13 Oct 2006 23:03:50 +0200
+In-Reply-To: <200610132213.34486.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Fri, 13 Oct 2006 22:13:34 +0200")
+Message-ID: <878xjkrkqx.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: Scripting (IMPORTANT!)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,26 +44,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Oct 2006 20:55:18 -0000
+X-List-Received-Date: Fri, 13 Oct 2006 20:55:21 -0000
 
-On Fri, 2006-10-13 at 15:06 -0500, Andrei E. Warkentin wrote:
-> I just stalk this mailing list, but I think it'd be great to turn the
-> Multiboot specification less PC BIOS-centric. The Multiboot spec
-> exposes various legacy structures for the x86 PC. How do you intend to
-> work in platform specifics? Just expose the OF interface, or clone the
-> device tree? What about non-OF systems?
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-Have you read the wiki page? http://grub.enbug.org/MultibootDraft
+>> >> =====
+>> >>  for
+>> >> =====
+>> >>
+>> >> The for command can be used to iterate over a set of data.  I don't
+>> >> like the idea of implementing this *exactly* like in bash.  Personally
+>> >> I am thinking of the following syntax:
+>> >>
+>> >> Iterating over files:
+>> >> for x in (hd0,3)/foo/* ; do commands ; done
+>> >
+>> > How is this different from BASH? The asterisk is interpreted as a
+>> > wildcard, and this is not a part of "for" in BASH.
+>>
+>> You removed the relevant context.  Right, GRUB has no wildcard.  I
+>> don't really understand what you mean.
+>
+> I meant that the asterisk is not a part of a description for "for".
 
-I don't intend to put any Open Firmware information into the multiboot
-structure, since OF will still be live when the OS is executed.
+It's good you mention this, because it's exactly the discussion I want
+to start.  The question here is: How do we want to deal with the
+`for'?
 
-> Slightly OT, but has any work been done to make Multiboot ia32/x64
-> EFI-friendly?
+In bash it iterates over all arguments.  The wildcards are expanded by
+the shell and thus it just has a look at its arguments.  The question
+here is, do we want to deal with wildcards?  It makes the code more
+complex and I think there is little gain.
 
-Should be the same situation I guess.
+For GRUB I think some kind of iterators are more useful.  In that case
+you can write a module to iterate over certain data.  For example over
+files, disks, partitions, terminals or whatever.  It leaves the bash
+syntax, but it is more useful in our case and modular.
 
--Hollis
+>> > This sounds too much for me. How about supporting a subset of "set" in
+>> > BASH? For example, set -d and set +d. The default can be set -d.
+>>
+>> What do you mean by "this"?  I assume you mean -e instead of -d?  I
+>> hope you can check what you really mean, a -d does not exist.
+>
+> Oops. Yes, I meant -e instead.
+
+Great!  Thanks.  I didn't know about "set -e", so I am happy you
+mentioned it.  I will add this feature to our set.
+
+--
+Marco
 
 
 
