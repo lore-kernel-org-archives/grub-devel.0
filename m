@@ -1,40 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GYorl-0004uH-L6
-	for mharc-grub-devel@gnu.org; Sat, 14 Oct 2006 15:08:13 -0400
+	id 1GYouj-0003gC-VC
+	for mharc-grub-devel@gnu.org; Sat, 14 Oct 2006 15:11:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GYork-0004rT-8t
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 15:08:12 -0400
+	id 1GYoui-0003bm-05
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 15:11:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GYori-0004nQ-GH
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 15:08:11 -0400
+	id 1GYoug-0003Zm-Sz
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 15:11:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GYori-0004n7-8R
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 15:08:10 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GYoug-0003ZE-Ic
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 15:11:14 -0400
 Received: from [69.60.117.155] (helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GYp0R-00053B-9m
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 15:17:11 -0400
+	(Exim 4.52) id 1GYp3P-0005zI-MC
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 15:20:15 -0400
 Received: from [87.219.167.193] (helo=khazad.dyndns.org)
 	by aybabtu.com with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1GYorS-0002bD-SQ
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 21:07:56 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1GYouR-0002ba-V5
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 21:11:00 +0200
 Received: from rmh by khazad.dyndns.org with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1GYord-0006xF-ER
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 21:08:05 +0200
-Date: Sat, 14 Oct 2006 21:08:05 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1GYouc-0006zA-GB
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 21:11:10 +0200
+Date: Sat, 14 Oct 2006 21:11:10 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20061014190805.GA26647@khazad.dyndns.org>
-References: <200610141736.19721.okuji@enbug.org>
+Message-ID: <20061014191110.GA26782@khazad.dyndns.org>
+References: <20060922163313.GA29160@khazad.dyndns.org>
+	<20061001192759.GA32683@khazad.dyndns.org>
+	<20061014100620.GA11579@khazad.dyndns.org>
+	<200610141210.49817.okuji@enbug.org>
+	<20061014190432.GA26048@khazad.dyndns.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200610141736.19721.okuji@enbug.org>
+In-Reply-To: <20061014190432.GA26048@khazad.dyndns.org>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
-Subject: Re: LVM and RAID merged
+Subject: Re: ping (Re: [PATCH] grub-probefs --root-device)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,27 +51,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Oct 2006 19:08:12 -0000
+X-List-Received-Date: Sat, 14 Oct 2006 19:11:16 -0000
 
-On Sat, Oct 14, 2006 at 05:36:19PM +0200, Yoshinori K. Okuji wrote:
-> So I've merged the result by Jeroen into the main trunk. Please check it out, 
-> if you are interested.
+On Sat, Oct 14, 2006 at 09:04:32PM +0200, Robert Millan wrote:
 > 
-> BTW we haven't released a new version for a while. Thus I'd like to make one 
-> tomorrow. Does anybody have an objection? I think LVM and RAID support is 
-> good enough to announce a new version.
+> Committed, thanks!
 
-I've noticed this:
-
-  ./grub2/util/i386/pc/getroot.c:  if (!strncmp (os_dev, "/dev/md", 7) || !strncmp (os_dev, "/dev/.static/dev/md", 19))
-
-I think checking for /dev/.static is no longer needed because of:
-
-2006-09-14  Robert Millan  <rmh@aybabtu.com>
-[...]
-	* util/i386/pc/getroot.c: Don't recurse into dotdirs (e.g. ".static").
-
-Anyone can confirm that?  I don't have a RAID system for testing here.
+Btw, for --target=device and --target=drive, the new grub-probe command should
+also be usable on non-i386.  I think we just need to disable some code.  Any
+powerpc user wants to give that a try?
 
 -- 
 Robert Millan
