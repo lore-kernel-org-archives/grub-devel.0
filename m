@@ -1,34 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GYpvn-0002nF-0M
-	for mharc-grub-devel@gnu.org; Sat, 14 Oct 2006 16:16:27 -0400
+	id 1GYpw6-00036k-Al
+	for mharc-grub-devel@gnu.org; Sat, 14 Oct 2006 16:16:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GYpvl-0002kM-2T
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 16:16:25 -0400
+	id 1GYpw4-00035H-0b
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 16:16:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GYpvj-0002gR-3b
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 16:16:24 -0400
+	id 1GYpw2-00034V-BP
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 16:16:43 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GYpvj-0002gO-09
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 16:16:23 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GYpw2-00034O-6w
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 16:16:42 -0400
 Received: from [82.94.249.43] (helo=neonescio.viaisn.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GYq4T-0000nq-3q
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 16:25:25 -0400
+	(Exim 4.52) id 1GYq4m-0000qw-04
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 16:25:44 -0400
 Received: from dijkstra.dekkers.cx ([2001:838:3ce:0:213:d4ff:fe9c:2487]
 	ident=Debian-exim)
 	by neonescio.viaisn.org with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA:32
-	CV=0) (Exim 4.50 #1) id 1GYpvP-0003OB-9x
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 22:16:03 +0200
+	CV=0) (Exim 4.50 #1) id 1GYpw0-0003OX-9t
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 22:16:40 +0200
 Received: from localhost ([127.0.0.1] helo=dijkstra.dekkers.cx ident=jeroen)
 	by dijkstra.dekkers.cx with esmtp (Exim 4.63)
-	(envelope-from <jeroen@dekkers.cx>) id 1GYpvO-0001wV-AK
-	for grub-devel@gnu.org; Sat, 14 Oct 2006 22:16:02 +0200
-Date: Sat, 14 Oct 2006 22:16:02 +0200
-Message-ID: <87k632lkl9.wl%jeroen@vrijschrift.org>
+	(envelope-from <jeroen@dekkers.cx>) id 1GYpvz-0001wb-OQ
+	for grub-devel@gnu.org; Sat, 14 Oct 2006 22:16:39 +0200
+Date: Sat, 14 Oct 2006 22:16:39 +0200
+Message-ID: <87irimlkk8.wl%jeroen@vrijschrift.org>
 From: Jeroen Dekkers <jeroen@vrijschrift.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200610141736.19721.okuji@enbug.org>
+In-Reply-To: <20061014190805.GA26647@khazad.dyndns.org>
 References: <200610141736.19721.okuji@enbug.org>
+	<20061014190805.GA26647@khazad.dyndns.org>
 User-Agent: Wanderlust/2.14.0 (Africa) SEMI/1.14.6 (Maruoka) FLIM/1.14.8
 	(=?ISO-8859-4?Q?Shij=F2?=) APEL/10.6 Emacs/22.0.50
 	(x86_64-pc-linux-gnu) MULE/5.0 (SAKAKI)
@@ -47,22 +48,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Oct 2006 20:16:25 -0000
+X-List-Received-Date: Sat, 14 Oct 2006 20:16:44 -0000
 
-At Sat, 14 Oct 2006 17:36:19 +0200,
-Yoshinori K. Okuji wrote:
+At Sat, 14 Oct 2006 21:08:05 +0200,
+Robert Millan wrote:
 > 
-> So I've merged the result by Jeroen into the main trunk. Please check it out, 
-> if you are interested.
+> On Sat, Oct 14, 2006 at 05:36:19PM +0200, Yoshinori K. Okuji wrote:
+> > So I've merged the result by Jeroen into the main trunk. Please check it out, 
+> > if you are interested.
+> > 
+> > BTW we haven't released a new version for a while. Thus I'd like to make one 
+> > tomorrow. Does anybody have an objection? I think LVM and RAID support is 
+> > good enough to announce a new version.
 > 
-> BTW we haven't released a new version for a while. Thus I'd like to make one 
-> tomorrow. Does anybody have an objection? I think LVM and RAID support is 
-> good enough to announce a new version.
+> I've noticed this:
+> 
+>   ./grub2/util/i386/pc/getroot.c:  if (!strncmp (os_dev, "/dev/md", 7) || !strncmp (os_dev, "/dev/.static/dev/md", 19))
+> 
+> I think checking for /dev/.static is no longer needed because of:
+> 
+> 2006-09-14  Robert Millan  <rmh@aybabtu.com>
+> [...]
+> 	* util/i386/pc/getroot.c: Don't recurse into dotdirs (e.g. ".static").
+> 
+> Anyone can confirm that?  I don't have a RAID system for testing here.
 
-Thanks for the merge. I don't have time to hack on it at the moment,
-but the LVM and RAID module don't have debugging printfs in it. So
-this will make it hard to debug problems that people might have with
-it.
+That's correct, you can remove the second check.
 
 Jeroen Dekkers
 
