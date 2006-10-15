@@ -1,45 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GZ81e-0001lG-4F
-	for mharc-grub-devel@gnu.org; Sun, 15 Oct 2006 11:35:42 -0400
+	id 1GZ82b-0003gK-5u
+	for mharc-grub-devel@gnu.org; Sun, 15 Oct 2006 11:36:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GZ81c-0001id-9e
-	for grub-devel@gnu.org; Sun, 15 Oct 2006 11:35:40 -0400
+	id 1GZ82Y-0003Zt-Nu
+	for grub-devel@gnu.org; Sun, 15 Oct 2006 11:36:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GZ81Z-0001dn-V4
-	for grub-devel@gnu.org; Sun, 15 Oct 2006 11:35:39 -0400
+	id 1GZ82T-0003T9-1N
+	for grub-devel@gnu.org; Sun, 15 Oct 2006 11:36:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GZ81Z-0001dE-Gp
-	for grub-devel@gnu.org; Sun, 15 Oct 2006 11:35:37 -0400
-Received: from [147.87.98.10] (helo=mail.blastwave.org)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GZ8AU-0008T6-Ie
-	for grub-devel@gnu.org; Sun, 15 Oct 2006 11:44:50 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by mail.blastwave.org (Postfix) with ESMTP id 272A3F940
-	for <grub-devel@gnu.org>; Sun, 15 Oct 2006 17:35:34 +0200 (MEST)
-X-Virus-Scanned: amavisd-new at blastwave.org
-Received: from mail.blastwave.org ([127.0.0.1])
-	by localhost (enterprise.blastwave.org [127.0.0.1]) (amavisd-new,
-	port 10024) with LMTP id JKlM4NA8k0kt for <grub-devel@gnu.org>;
-	Sun, 15 Oct 2006 17:35:32 +0200 (MEST)
-Received: by mail.blastwave.org (Postfix, from userid 80)
-	id 2A32CF937; Sun, 15 Oct 2006 17:35:32 +0200 (MEST)
-Received: from 24.146.17.108 (SquirrelMail authenticated user dclarke)
-	by mail.blastwave.org with HTTP;
-	Sun, 15 Oct 2006 11:35:32 -0400 (EDT)
-Message-ID: <1229.24.146.17.108.1160926532.squirrel@mail.blastwave.org>
-In-Reply-To: <20061015153104.GA12994@coresystems.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GZ82S-0003Q8-65
+	for grub-devel@gnu.org; Sun, 15 Oct 2006 11:36:32 -0400
+Received: from [64.233.182.187] (helo=nf-out-0910.google.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GZ8BN-00008u-81
+	for grub-devel@gnu.org; Sun, 15 Oct 2006 11:45:45 -0400
+Received: by nf-out-0910.google.com with SMTP id q29so1547313nfc
+	for <grub-devel@gnu.org>; Sun, 15 Oct 2006 08:36:30 -0700 (PDT)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:disposition-notification-to:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=R4O4rlwHhPKVhUt3gB7Ent7CaTSKL936HqkTCei14gonwIXosNN+rJ2volHdY3cKLhch9ANfqWZD6iY2764didhp3ozbi7EPMrnCaKN0J3obPfRQC9FTyfM/QIa0pk6GLdTWP8uzoor0OHs64V3C4PrEGmCx25yVkvE4NgsZHtQ=
+Received: by 10.49.8.1 with SMTP id l1mr10660543nfi;
+	Sun, 15 Oct 2006 08:36:30 -0700 (PDT)
+Received: from ?192.168.1.10? ( [62.203.196.12])
+	by mx.google.com with ESMTP id l21sm1085056nfc.2006.10.15.08.36.29;
+	Sun, 15 Oct 2006 08:36:30 -0700 (PDT)
+Message-ID: <45325591.6030909@gmail.com>
+Date: Sun, 15 Oct 2006 17:36:49 +0200
+From: Vladimir Serbinenko <phcoder@gmail.com>
+User-Agent: Mozilla Thunderbird 1.0.6 (X11/20050804)
+X-Accept-Language: en-us, en
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <200610151651.32868.okuji@enbug.org>
 	<20061015153104.GA12994@coresystems.de>
-Date: Sun, 15 Oct 2006 11:35:32 -0400 (EDT)
-From: "Dennis Clarke" <dclarke@blastwave.org>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.4.8
-MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-X-Priority: 3 (Normal)
-Importance: Normal
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20061015153104.GA12994@coresystems.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 Subject: Re: GRUB 1.95 is released
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,30 +48,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Oct 2006 15:35:40 -0000
+X-List-Received-Date: Sun, 15 Oct 2006 15:36:39 -0000
 
+Stefan Reinauer wrote:
 
-> * Yoshinori K. Okuji <okuji@enbug.org> [061015 16:51]:
->> * Number partitions from 1 instead of 0. For instance, the first
->>   partition of "hd0" is now "hd0,1" but not "hd0,0".
+>* Yoshinori K. Okuji <okuji@enbug.org> [061015 16:51]:
+>  
 >
-> Hm. What's the reason for being inconsistent here?
+>>* Number partitions from 1 instead of 0. For instance, the first
+>>  partition of "hd0" is now "hd0,1" but not "hd0,0".
+>>    
+>>
+> 
+>Hm. What's the reason for being inconsistent here?
 >
-> If changing the partition naming scheme, I would have thought it'd
-> become hd1,1. But why is the first disk 0 and the first partition 1?
+>If changing the partition naming scheme, I would have thought it'd
+>become hd1,1. But why is the first disk 0 and the first partition 1?
 >
-> Using Linux style names might make sense as well... hda1,...
+>Using Linux style names might make sense as well... hda1,...
 >
+>  
+>
+It was already discussed plenty of times and the answer is that with 
+BIOS it's impossible to guess the linux's names, so it would just 
+confuse the users
 
-I would prefer a naming style that is not specific to any OS at all.
-
-So hard disks numbered as "disks" and partitions" as "partition" works re=
-al
-well.  Keeping in mind that even a partition is an abstraction as opposed
-to a real thing.
-
-Dennis
-
+>Regards,
+>Stefan
+>
+>  
+>
 
 
 
