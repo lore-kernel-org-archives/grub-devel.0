@@ -1,42 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GZ3zE-0007hH-Bg
-	for mharc-grub-devel@gnu.org; Sun, 15 Oct 2006 07:16:56 -0400
+	id 1GZ7i7-0000Nh-Tg
+	for mharc-grub-devel@gnu.org; Sun, 15 Oct 2006 11:15:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GZ3zD-0007fp-Bw
-	for grub-devel@gnu.org; Sun, 15 Oct 2006 07:16:55 -0400
+	id 1GZ7i6-0000Ks-0U
+	for grub-devel@gnu.org; Sun, 15 Oct 2006 11:15:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GZ3zC-0007eV-MO
-	for grub-devel@gnu.org; Sun, 15 Oct 2006 07:16:54 -0400
+	id 1GZ7i4-0000Gi-4j
+	for grub-devel@gnu.org; Sun, 15 Oct 2006 11:15:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GZ3zC-0007e8-E7
-	for grub-devel@gnu.org; Sun, 15 Oct 2006 07:16:54 -0400
-Received: from [69.60.117.155] (helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GZ484-0005Y0-Gy
-	for grub-devel@gnu.org; Sun, 15 Oct 2006 07:26:05 -0400
-Received: from [87.219.167.193] (helo=khazad.dyndns.org)
-	by aybabtu.com with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1GZ3yw-0003A7-6P; Sun, 15 Oct 2006 13:16:39 +0200
-Received: from rmh by khazad.dyndns.org with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1GZ3z7-0003Qg-3V; Sun, 15 Oct 2006 13:16:49 +0200
-Date: Sun, 15 Oct 2006 13:16:49 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20061015111649.GA13075@khazad.dyndns.org>
-References: <20061015101842.GC4265@khazad.dyndns.org>
-	<645a60e40610150340l2b1a4699q36ee942f0228cdc4@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1GZ7i1-0000Bz-Ll; Sun, 15 Oct 2006 11:15:25 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52)
+	id 1GZ7qw-0003ZR-K8; Sun, 15 Oct 2006 11:24:38 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id B76803CC5158D;
+	Sun, 15 Oct 2006 19:23:31 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 8F7933CC5158B;
+	Sun, 15 Oct 2006 19:23:31 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: grub-devel@gnu.org, bug-grub@gnu.org
+Date: Sun, 15 Oct 2006 16:51:32 +0200
+User-Agent: KMail/1.8.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <645a60e40610150340l2b1a4699q36ee942f0228cdc4@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-Cc: jason@debian.org, otavio@debian.org, pkg-grub-devel@lists.alioth.debian.org
-Subject: Re: update-grub2
+Message-Id: <200610151651.32868.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.500000, version=0.17.2
+Cc: 
+Subject: GRUB 1.95 is released
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,33 +46,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Oct 2006 11:16:55 -0000
+X-List-Received-Date: Sun, 15 Oct 2006 15:15:30 -0000
 
-On Sun, Oct 15, 2006 at 11:40:02AM +0100, Declan Naughton wrote:
-> Maybe this isn't the right place, but..
-> 
-> I've been pissed off a couple of times by my grub config being
-> overwritten after installing a new kernel on Ubuntu (presumably the
-> same happens on Debian) - I don't get why it doesn't simply add the
-> new kernel rather than regenerate the entire file?
-> 
-> If you think this is too off-topic then ignore if you will or email me
-> privately :)
+I'm happy to announce the release of GRUB 1.95. This is the sixth of
+our prereleases leading up to GRUB 2.0. We encourage you to try it, as
+we have done a significant amount of work towards GRUB 2. Note that this 
+release is mainly for developers who are willing to contribute to our 
+project. If you need a working solution immediately, you'd better to stick to 
+GRUB Legacy at the moment.
 
-Yes, it is :)
+The source distribution is available from <ftp://alpha.gnu.org/gnu/grub/>.
 
-I'm not the person (nor this is the place) to answer about that, but note that
-my proposal for update-grub2 doesn't keep state from former config files.
-That's a very awkward (and as you already found out, very error-prone) that I
-wouldn't recommend having at all.
+Send any questions, ideas, bug reports to <grub-devel@gnu.org>.
 
-In my proposed framework, if you want to customise the configuration you have to
-do it at the source (in /etc/update-grub.d or whatever it'll be called).
+Here is the relevant NEWS:
 
--- 
-Robert Millan
+New in 1.95 - 2006-10-15:
 
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended for
-spam harvesters.  Writing to it will get you added to my black list.
+* Number partitions from 1 instead of 0. For instance, the first
+  partition of "hd0" is now "hd0,1" but not "hd0,0".
+
+* grub-probefs is renamed to grub-probe, and supports printing a
+  guessed OS device name and a GRUB drive name.
+
+* RAID and LVM support is added.
+
+* New command, echo.
+
+* The disk API is changed to support 64-bit addressing.
+
+* A TGA loader is added for the video API.
+
+Thanks,
+Okuji
 
 
