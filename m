@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GZSlT-0000Co-4D
-	for mharc-grub-devel@gnu.org; Mon, 16 Oct 2006 09:44:23 -0400
+	id 1GZSpB-0005Qq-CS
+	for mharc-grub-devel@gnu.org; Mon, 16 Oct 2006 09:48:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GZSlR-0000Ad-Nf
-	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:44:21 -0400
+	id 1GZSp9-0005QL-Df
+	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:48:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GZSlN-0008UI-Rx
-	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:44:21 -0400
+	id 1GZSp4-0005Kg-Kh
+	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:48:11 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GZSlN-0008Ty-Ng
-	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:44:17 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GZSp4-0005KJ-7V
+	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:48:06 -0400
 Received: from [69.60.117.155] (helo=aybabtu.com)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GZSuV-0006DP-HD
-	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:53:43 -0400
+	(Exim 4.52) id 1GZSyC-0006dD-52
+	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:57:32 -0400
 Received: from [87.219.167.193] (helo=khazad.dyndns.org)
 	by aybabtu.com with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1GZSl7-00042J-39
-	for grub-devel@gnu.org; Mon, 16 Oct 2006 15:44:01 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1GZSoo-00042V-9Z; Mon, 16 Oct 2006 15:47:51 +0200
 Received: from rmh by khazad.dyndns.org with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1GZSlQ-0006RO-Cl
-	for grub-devel@gnu.org; Mon, 16 Oct 2006 15:44:20 +0200
-Date: Mon, 16 Oct 2006 15:44:20 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1GZSp7-0006TK-MP; Mon, 16 Oct 2006 15:48:09 +0200
+Date: Mon, 16 Oct 2006 15:48:09 +0200
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20061016134420.GC24543@khazad.dyndns.org>
-References: <200610151651.32868.okuji@enbug.org>
-	<20061015153104.GA12994@coresystems.de>
-	<87irilfgkg.wl%jeroen@vrijschrift.org>
+To: Otavio Salvador <otavio@debian.org>
+Message-ID: <20061016134809.GA24773@khazad.dyndns.org>
+References: <20061015101842.GC4265@khazad.dyndns.org>
+	<8764elkryd.fsf@neumann.lab.ossystems.com.br>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <87irilfgkg.wl%jeroen@vrijschrift.org>
+In-Reply-To: <8764elkryd.fsf@neumann.lab.ossystems.com.br>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
-Subject: Re: GRUB 1.95 is released
+Cc: grub-devel@gnu.org, jason@debian.org,
+	pkg-grub-devel@lists.alioth.debian.org
+Subject: Re: update-grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,27 +50,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Oct 2006 13:44:22 -0000
+X-List-Received-Date: Mon, 16 Oct 2006 13:48:11 -0000
 
-On Sun, Oct 15, 2006 at 10:51:43PM +0200, Jeroen Dekkers wrote:
-> At Sun, 15 Oct 2006 17:31:04 +0200,
-> Stefan Reinauer wrote:
-> > 
-> > * Yoshinori K. Okuji <okuji@enbug.org> [061015 16:51]:
-> > > * Number partitions from 1 instead of 0. For instance, the first
-> > >   partition of "hd0" is now "hd0,1" but not "hd0,0".
-> >  
-> > Hm. What's the reason for being inconsistent here?
-> > 
-> > If changing the partition naming scheme, I would have thought it'd
-> > become hd1,1. But why is the first disk 0 and the first partition 1?
+On Sun, Oct 15, 2006 at 10:46:50PM -0200, Otavio Salvador wrote:
+> Robert Millan <rmh@aybabtu.com> writes:
 > 
-> IIRC the BSDs, Solaris and GNU/Hurd start counting with 0 for their
-> disks, it might make sense to be consistent with those operating
-> systems.
+> > Hi there,
+> >
+> > This is my proposal for a new dessign in update-grub.  As you might know,
+> > update-grub is a script used in Debian to generate GRUB config file.  Over time,
+> > we've found that the monolithic dessign of that script made it difficult to
+> > maintain and extend, and it ultimately has become bloated.  I'm redessigning it
+> > to be simple, modular and easily extensible.
+> 
+> It looks great! It's simple and flexible.
+> 
+> Robert, we could start to implement it on Debian side to start to grab
+> "plugins" for other uses. We should also check what's the current
+> feature set of update-grub and start a campain inside of Debian to
+> grab the need "plugins" to don't have regressions for end user.
 
-..and Linux starts counting with 'a' which is not closer to 1 than it is to 0
-anyway.
+I think we should wait to see what upstream (CCed) says.  If upstream GRUB
+includes this feature, then it's an upstream issue for the other projects as
+well.
 
 -- 
 Robert Millan
