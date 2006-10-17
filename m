@@ -1,43 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GZSpB-0005Qq-CS
-	for mharc-grub-devel@gnu.org; Mon, 16 Oct 2006 09:48:13 -0400
+	id 1GZpYT-0000G1-4g
+	for mharc-grub-devel@gnu.org; Tue, 17 Oct 2006 10:04:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GZSp9-0005QL-Df
-	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:48:11 -0400
+	id 1GZpYQ-00009w-3f
+	for grub-devel@gnu.org; Tue, 17 Oct 2006 10:04:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GZSp4-0005Kg-Kh
-	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:48:11 -0400
+	id 1GZpYF-0008F1-H2
+	for grub-devel@gnu.org; Tue, 17 Oct 2006 10:04:25 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GZSp4-0005KJ-7V
-	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:48:06 -0400
-Received: from [69.60.117.155] (helo=aybabtu.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GZSyC-0006dD-52
-	for grub-devel@gnu.org; Mon, 16 Oct 2006 09:57:32 -0400
-Received: from [87.219.167.193] (helo=khazad.dyndns.org)
-	by aybabtu.com with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1GZSoo-00042V-9Z; Mon, 16 Oct 2006 15:47:51 +0200
-Received: from rmh by khazad.dyndns.org with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1GZSp7-0006TK-MP; Mon, 16 Oct 2006 15:48:09 +0200
-Date: Mon, 16 Oct 2006 15:48:09 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: Otavio Salvador <otavio@debian.org>
-Message-ID: <20061016134809.GA24773@khazad.dyndns.org>
-References: <20061015101842.GC4265@khazad.dyndns.org>
-	<8764elkryd.fsf@neumann.lab.ossystems.com.br>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GZpYF-0008Ee-9T
+	for grub-devel@gnu.org; Tue, 17 Oct 2006 10:04:15 -0400
+Received: from [220.181.12.11] (helo=m12-11.163.com)
+	by monty-python.gnu.org with smtp (Exim 4.52) id 1GZphZ-0006x6-Ta
+	for grub-devel@gnu.org; Tue, 17 Oct 2006 10:13:55 -0400
+Received: from ST (unknown [218.107.39.130])
+	by smtp12 (Coremail) with SMTP id wKjAC7Br5gW+4jRF1xTUBw==.46687S2;
+	Tue, 17 Oct 2006 22:03:52 +0800 (CST)
+From: "=?GB2312?B?ydDMzg==?="<shang_tao_123@163.com>
+To: "grub-devel"<grub-devel@gnu.org>
+Date: Tue, 17 Oct 2006 22:04:01 +0800
+Message-Id: <DreamMail__220401_54656381025@smtp.163.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8764elkryd.fsf@neumann.lab.ossystems.com.br>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-Cc: grub-devel@gnu.org, jason@debian.org,
-	pkg-grub-devel@lists.alioth.debian.org
-Subject: Re: update-grub2
+Content-Type: multipart/alternative; 
+	boundary="----=_NextPart_06101722035501504214623_002"
+X-Priority: 3
+X-Mailer: DreamMail 4.2.4.0
+Subject: CTRL-x does not  boot the system?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,34 +38,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Oct 2006 13:48:11 -0000
+X-List-Received-Date: Tue, 17 Oct 2006 14:04:26 -0000
 
-On Sun, Oct 15, 2006 at 10:46:50PM -0200, Otavio Salvador wrote:
-> Robert Millan <rmh@aybabtu.com> writes:
-> 
-> > Hi there,
-> >
-> > This is my proposal for a new dessign in update-grub.  As you might know,
-> > update-grub is a script used in Debian to generate GRUB config file.  Over time,
-> > we've found that the monolithic dessign of that script made it difficult to
-> > maintain and extend, and it ultimately has become bloated.  I'm redessigning it
-> > to be simple, modular and easily extensible.
-> 
-> It looks great! It's simple and flexible.
-> 
-> Robert, we could start to implement it on Debian side to start to grab
-> "plugins" for other uses. We should also check what's the current
-> feature set of update-grub and start a campain inside of Debian to
-> grab the need "plugins" to don't have regressions for end user.
+------=_NextPart_06101722035501504214623_002
+Content-Type: text/plain; 
+	charset="GB2312"
+Content-Transfer-Encoding: base64
 
-I think we should wait to see what upstream (CCed) says.  If upstream GRUB
-includes this feature, then it's an upstream issue for the other projects as
-well.
+Z3J1Yi1kZXZlbDoNCiAgIEluIGdydWIgMiBhdCBib290IHRpbWUsSSB3YW50IHRvIGNoYW5nZSBz
+b21lICBwYXJhbWV0ZXJzIG9mIG9uZSBzeXN0ZW0gdG8gYm9vdCxJIHByZXNzZWQgICdlJyAgdG8g
+ZWRpdCBpdCAuIFdoZW4gSSBoYWQgZmluaXNoZWQgLEkgcHJlc3NlZCBDVFJMLXggIHRvIGJvb3Qs
+YnV0IG5vdGhpbmcgaGFwcGVucyx3aHk/DQogICBJIGluc3RhbGwgRkMyIG9uIG15IGhhcmQgZGlz
+ayAoL2Rldi9oZGEzKSwgYWZ0ZXIgSSBidWlsZCBhIG5ldyBrZXJuZWwgYW5kIHBhc3MgInJvb3Q9
+L2Rldi9oZGEzICBybyIgdG8gaXQgLGl0IGNvdWxkIG5vdCBib290LHdoZW4gSSBwYXNzICJyb290
+PUxBQkVMPS8gcm8iIHRvIGl0ICxpdCBib290ICBzdWNlc3NmdWxseSxidXQgd2h5Pw0KICAgSG93
+IHRvICBnZXQgdXBkYXRlLWdydWIgc2NyaXB0KGl0IGNhbiBnZW5lcmF0ZSBncnViLmNmZyBhdXRv
+bWF0aWNhbGx5KT8NCsnQzM6jrHNoYW5nX3Rhb18xMjNAMTYzLmNvbQ0KMjAwNi0xMC0xNyANCg==
 
--- 
-Robert Millan
+------=_NextPart_06101722035501504214623_002
+Content-Type: text/html; 
+	charset="GB2312"
+Content-Transfer-Encoding: base64
 
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended for
-spam harvesters.  Writing to it will get you added to my black list.
+PEhUTUw+PEhFQUQ+PFRJVExFPk1haWw8L1RJVExFPg0KPE1FVEEgY29udGVudD0iS3NESFRNTEVE
+TGliLm9jeCwgRnJlZVdhcmUgSFRNTCBFZGl0b3IgMS4xNjQuMiwgP0t1cnQgU2VuZmVyIiANCm5h
+bWU9R0VORVJBVE9SPg0KPE1FVEEgaHR0cC1lcXVpdj1Db250ZW50LVR5cGUgY29udGVudD0idGV4
+dC9odG1sOyBjaGFyc2V0PUdCMjMxMiI+PC9IRUFEPg0KPEJPRFkgc3R5bGU9IkZPTlQtU0laRTog
+OXB0OyBGT05ULUZBTUlMWTogy87M5SIgbGVmdE1hcmdpbj01IHRvcE1hcmdpbj01ICNmZmZmZmY+
+DQo8RElWPjxGT05UIHNpemU9Mz5ncnViLWRldmVsOjwvRk9OVD48L0ZPTlQ+PC9ESVY+DQo8RElW
+IGFsaWduPWxlZnQ+PEZPTlQgc2l6ZT0zPiZuYnNwOyZuYnNwOyZuYnNwO0luIGdydWIgMiBhdCBi
+b290IHRpbWUsSSB3YW50IHRvIA0KY2hhbmdlIHNvbWUmbmJzcDsgcGFyYW1ldGVycyBvZiBvbmUg
+c3lzdGVtIHRvIGJvb3QsSSBwcmVzc2VkIA0KJm5ic3A7J2UnJm5ic3A7Jm5ic3A7dG8gZWRpdCBp
+dCZuYnNwOy4gV2hlbiZuYnNwO0kgaGFkIGZpbmlzaGVkICxJIHByZXNzZWQgDQpDVFJMLXgmbmJz
+cDsgdG8gYm9vdCxidXQgbm90aGluZyBoYXBwZW5zLHdoeT88L0ZPTlQ+PC9ESVY+DQo8RElWIGFs
+aWduPWxlZnQ+PEZPTlQgc2l6ZT0zPiZuYnNwOyZuYnNwOyBJIGluc3RhbGwgRkMyIG9uIG15IGhh
+cmQgZGlzayANCigvZGV2L2hkYTMpLCBhZnRlciZuYnNwO0kmbmJzcDtidWlsZCBhIG5ldyBrZXJu
+ZWwgYW5kIHBhc3MgInJvb3Q9L2Rldi9oZGEzJm5ic3A7IA0Kcm8iIHRvIGl0ICxpdCBjb3VsZCBu
+b3QgYm9vdCx3aGVuIEkgcGFzcyAicm9vdD1MQUJFTD0vIHJvIiB0byBpdCANCixpdCZuYnNwO2Jv
+b3QmbmJzcDsmbmJzcDtzdWNlc3NmdWxseSxidXQgd2h5PzwvRk9OVD48L0RJVj4NCjxESVYgYWxp
+Z249bGVmdD48Rk9OVCBzaXplPTM+Jm5ic3A7Jm5ic3A7IEhvdyB0byZuYnNwOyBnZXQgdXBkYXRl
+LWdydWIgc2NyaXB0KGl0IA0KY2FuIGdlbmVyYXRlIGdydWIuY2ZnIGF1dG9tYXRpY2FsbHkpPzwv
+Rk9OVD48L0RJVj4NCjxESVY+PCEtLUFJRF9FRElUX0FUVEFDSE1FTlRfQkVHSU4tLT48IS0tQUlE
+X0VESVRfQVRUQUNITUVOVF9FTkQtLT48L0RJVj4NCjxESVY+PCEtLUFJRF9GUk9NTkFNRV9CRUdJ
+Ti0tPsnQzM48IS0tQUlEX0ZST01OQU1FX0VORC0tPqOsPEEgDQpocmVmPSJtYWlsdG86c2hhbmdf
+dGFvXzEyM0AxNjMuY29tIj48IS0tQUlEX0ZST01BRERSRVNTX0JFR0lOLS0+c2hhbmdfdGFvXzEy
+M0AxNjMuY29tPCEtLUFJRF9GUk9NQUREUkVTU19FTkQtLT48L0E+PC9ESVY+DQo8RElWPjIwMDYt
+MTAtMTcgPC9ESVY+PC9CT0RZPjwvSFRNTD4NCg==
+
+------=_NextPart_06101722035501504214623_002--
+
+
+
 
 
