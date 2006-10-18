@@ -1,42 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ga6cb-0004y5-RB
-	for mharc-grub-devel@gnu.org; Wed, 18 Oct 2006 04:17:53 -0400
+	id 1GaDB0-00050l-OP
+	for mharc-grub-devel@gnu.org; Wed, 18 Oct 2006 11:17:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ga6ca-0004ra-04
-	for grub-devel@gnu.org; Wed, 18 Oct 2006 04:17:52 -0400
+	id 1GaDAy-0004we-GS
+	for grub-devel@gnu.org; Wed, 18 Oct 2006 11:17:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ga6cX-0004lg-QG
-	for grub-devel@gnu.org; Wed, 18 Oct 2006 04:17:51 -0400
+	id 1GaDAt-0004mj-EI
+	for grub-devel@gnu.org; Wed, 18 Oct 2006 11:17:47 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ga6cX-0004lK-LE
-	for grub-devel@gnu.org; Wed, 18 Oct 2006 04:17:49 -0400
-Received: from [80.24.127.245] (helo=manazas.ensanjose.net)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1Ga6cX-0007tt-BP
-	for grub-devel@gnu.org; Wed, 18 Oct 2006 04:17:49 -0400
-Received: from localhost (manazas.ensanjose.net [127.0.0.1])
-	by manazas.ensanjose.net (Postfix) with ESMTP id A3A8CD3245
-	for <grub-devel@gnu.org>; Wed, 18 Oct 2006 10:17:44 +0200 (CEST)
-Received: from manazas.ensanjose.net ([127.0.0.1])
-	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 14343-03 for <grub-devel@gnu.org>;
-	Wed, 18 Oct 2006 10:17:44 +0200 (CEST)
-Received: by manazas.ensanjose.net (Postfix, from userid 33)
-	id 59A96D3247; Wed, 18 Oct 2006 10:17:44 +0200 (CEST)
-Received: from 193.144.12.226 (SquirrelMail authenticated user adrian15)
-	by correo.ensanjose.net with HTTP;
-	Wed, 18 Oct 2006 10:17:44 +0200 (CEST)
-Message-ID: <56151.193.144.12.226.1161159464.squirrel@correo.ensanjose.net>
-Date: Wed, 18 Oct 2006 10:17:44 +0200 (CEST)
-From: =?iso-8859-1?Q?Adri=E1n?= <adrian15@raulete.net>
-To: grub-devel@gnu.org
-User-Agent: SquirrelMail/1.4.4
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GaDAt-0004mM-9r
+	for grub-devel@gnu.org; Wed, 18 Oct 2006 11:17:43 -0400
+Received: from [194.109.24.36] (helo=smtp-vbr16.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GaDAt-0007EN-1S
+	for grub-devel@gnu.org; Wed, 18 Oct 2006 11:17:43 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr16.xs4all.nl (8.13.8/8.13.8) with ESMTP id k9IFHduH000170
+	for <grub-devel@gnu.org>; Wed, 18 Oct 2006 17:17:40 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <56151.193.144.12.226.1161159464.squirrel@correo.ensanjose.net>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 18 Oct 2006 17:26:25 +0200
+In-Reply-To: <56151.193.144.12.226.1161159464.squirrel@correo.ensanjose.net>
+	(adrian15@raulete.net's message of "Wed, 18 Oct 2006 10:17:44 +0200
+	(CEST)")
+Message-ID: <87u0211w7y.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-X-Priority: 3 (Normal)
-Importance: Normal
+Content-Type: text/plain; charset=iso-8859-1
 Content-Transfer-Encoding: quoted-printable
-Subject: search command and usb boot
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: search command and usb boot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,53 +45,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Oct 2006 08:17:52 -0000
+X-List-Received-Date: Wed, 18 Oct 2006 15:17:49 -0000
 
-Objective : To find where the grub2 files are so that I can reinstall or
-re-setup grub2 to the mbr.
+Adri=E1n <adrian15@raulete.net> writes:
 
-How to find files? With search command.
+> How to find files? With search command.
 
-1st problem: Search command tyies to find things on: fd0, fd1, cd and
-maybe nd. (In a hipotetical super grub2 disk it will find the grub2.cfg
-(or whatever file that identifies the grub2 boot) on the cd)
+Yes, but you can also search for a label.  I also would like to make
+it possible to search for an UUID.
 
-2nd problem: When booting from an usb the usb disk becomes hd0 that means
-that grub2 will be ready to reinstall itself to the usb.
+> 1st problem: Search command tyies to find things on: fd0, fd1, cd and
+> maybe nd. (In a hipotetical super grub2 disk it will find the grub2.cfg
+> (or whatever file that identifies the grub2 boot) on the cd)
 
-Posible solutions:
+Why is this a problem?
 
--except switch: The devices passed to this switch are not searched.
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-search -except=3Dfd0,fd1,nd,cd /boot/grub/grub2.cfg
-for usb:
-search -except=3Dfd0,fd1,nd,cd,hd0 /boot/grub/grub2.cfg
+> 2nd problem: When booting from an usb the usb disk becomes hd0 that means
+> that grub2 will be ready to reinstall itself to the usb.
 
--hdonly switch :
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
- Only hd* devices are searched.
--usb swith: Equal to hdonly switch but hd0 is not searched.
+I think that's something positive and not a problem, right? ;-)
 
-search -hdonly /boot/grub/grub2.cfg
-search -usb /boot/grub/grub2.cfg
+> Posible solutions:
+>
+> -except switch: The devices passed to this switch are not searched.
 
--only switch:
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-Only the devices passed to this switch are searched.
+That depends on the problems you want to solve.  I prefer to talk
+about problems and how to solve them.  Perhaps there are more elegant
+fixes, who knows. :-)
 
-Booting from cdrom or floppy:
-search -only=3Dhd0,hd1,hd2,hd3 /boot/grub/grub2.cfg
-Booting from usb:
-search -only=3Dhd1,hd2,hd3 /boot/grub/grub2.cfg
+> -hdonly switch :
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>  Only hd* devices are searched.
 
-I have to think which it is the more indicated for me... but which one of
-the forms do you like the most?
+[...]
 
-Maybe we should address the problem about grub2 files being the same at
-the rescue disk and the installed disk... in another way? Propose your
-solution.
+> -usb swith: Equal to hdonly switch but hd0 is not searched.
 
+I will think about all this.  I have something more elegant in mind
+that will solve this.  Although I still don't see the problem. ;-)
 
-adrian15
+> I have to think which it is the more indicated for me... but which one of
+> the forms do you like the most?
+
+This depends on how something in scripting will be implemented.  I
+want to give it more thought before bringing it up.
+
+> Maybe we should address the problem about grub2 files being the same at
+> the rescue disk and the installed disk... in another way? Propose your
+> solution.
+
+This is only a problem when using search to look for files.  I assume
+this is what you are talking about?  Thus you can not determine which
+disk search will find?
+
+Adding the capability to use UUIDs can solve most of the problems you
+encounter.  The (existing) label feature can also be used.  Perhaps
+other techniques can be added as well.
+
+--
+Marco
+
 
 
