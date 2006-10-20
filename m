@@ -1,38 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GaUgY-0001fc-9F
-	for mharc-grub-devel@gnu.org; Thu, 19 Oct 2006 05:59:34 -0400
+	id 1GaxXf-0000hc-CK
+	for mharc-grub-devel@gnu.org; Fri, 20 Oct 2006 12:48:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GaUgS-0001aQ-Bm
-	for grub-devel@gnu.org; Thu, 19 Oct 2006 05:59:29 -0400
+	id 1GasGy-00079m-P5
+	for grub-devel@gnu.org; Fri, 20 Oct 2006 07:10:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GaUgP-0001UV-EW
-	for grub-devel@gnu.org; Thu, 19 Oct 2006 05:59:26 -0400
+	id 1GasGv-00073D-1J
+	for grub-devel@gnu.org; Fri, 20 Oct 2006 07:10:44 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GaUgO-0001Tp-2T
-	for grub-devel@gnu.org; Thu, 19 Oct 2006 05:59:24 -0400
-Received: from [194.109.24.34] (helo=smtp-vbr14.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GaUgN-00087X-HM
-	for grub-devel@gnu.org; Thu, 19 Oct 2006 05:59:24 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr14.xs4all.nl (8.13.8/8.13.8) with ESMTP id k9J9xKIZ012946
-	for <grub-devel@gnu.org>; Thu, 19 Oct 2006 11:59:21 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <41420.193.144.12.226.1161241787.squirrel@correo.ensanjose.net>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 19 Oct 2006 12:08:08 +0200
-In-Reply-To: <41420.193.144.12.226.1161241787.squirrel@correo.ensanjose.net>
-	(adrian15@raulete.net's message of "Thu, 19 Oct 2006 09:09:47 +0200
-	(CEST)")
-Message-ID: <87lknc1uuv.fsf@xs4all.nl>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GasGu-000731-V6
+	for grub-devel@gnu.org; Fri, 20 Oct 2006 07:10:40 -0400
+Received: from [80.24.127.245] (helo=manazas.ensanjose.net)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GasGs-00084n-7L
+	for grub-devel@gnu.org; Fri, 20 Oct 2006 07:10:40 -0400
+Received: from localhost (manazas.ensanjose.net [127.0.0.1])
+	by manazas.ensanjose.net (Postfix) with ESMTP id 34887D3245
+	for <grub-devel@gnu.org>; Fri, 20 Oct 2006 13:10:22 +0200 (CEST)
+Received: from manazas.ensanjose.net ([127.0.0.1])
+	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 21796-07 for <grub-devel@gnu.org>;
+	Fri, 20 Oct 2006 13:10:22 +0200 (CEST)
+Received: by manazas.ensanjose.net (Postfix, from userid 33)
+	id D018BD3247; Fri, 20 Oct 2006 13:10:21 +0200 (CEST)
+Received: from 193.144.12.226 (SquirrelMail authenticated user adrian15)
+	by correo.ensanjose.net with HTTP;
+	Fri, 20 Oct 2006 13:10:20 +0200 (CEST)
+Message-ID: <57702.193.144.12.226.1161342620.squirrel@correo.ensanjose.net>
+Date: Fri, 20 Oct 2006 13:10:20 +0200 (CEST)
+From: =?iso-8859-1?Q?Adri=E1n?= <adrian15@raulete.net>
+To: grub-devel@gnu.org
+User-Agent: SquirrelMail/1.4.4
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain;charset=iso-8859-1
+X-Priority: 3 (Normal)
+Importance: Normal
 Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: obtaining hard disk from partition or file or slice
+Subject: Re: search command and usb boot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,23 +49,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Oct 2006 09:59:30 -0000
+X-List-Received-Date: Fri, 20 Oct 2006 11:10:44 -0000
 
-Adri=E1n <adrian15@raulete.net> writes:
-
-[...]
-
-> As you might guess I will use this function in conjunction of search
-> command to automatise a grub2 reinstallation.
+>> Once I have this variable I will be able to install grub2 'stage1' int=
+o
+>> the mbr.
 >
-> And other similar functions... as isolating the partition part of a given
-> "grub url" or the slice part ?
+>You can't install GRUB 2 from GRUB 2, only by using grub-setup and
+>grub-install.
 
-I will think about this.  I think it will be possible with my
-scripting plans.
+Currently in SGD I run the following thing:
 
---
-Marco
+findf /boot/grub/stage1
+This command:
+It saves the partition where the file is found into: $(out_device)
+It saves the hard disk where the file is found into: $(hd)
 
+then i do:
+root $(out_device)
+setup ($(hd))
+
+and Grub legacy is reinstalled to the mbr.
+
+That does not mean that files are copied... only stage1 from the hard dis=
+k
+is installed to the mbr and it is modified so that it calles stage1_5 if
+available, else it calles stage2 directly.
+In my process I suppose that stage1 and stage1_5,stage2 files are
+available at the hard disks.
+
+IS THERE NOT ANYTHING EQUIVALENT ON grub2 (talking about grub legacy root
+and setup commands )?
+
+adrian15
 
 
