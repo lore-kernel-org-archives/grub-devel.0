@@ -1,32 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GbebH-0007QO-QE
-	for mharc-grub-devel@gnu.org; Sun, 22 Oct 2006 10:46:55 -0400
+	id 1Gbhnl-0006mL-Ri
+	for mharc-grub-devel@gnu.org; Sun, 22 Oct 2006 14:12:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GbebG-0007OG-2y
-	for grub-devel@gnu.org; Sun, 22 Oct 2006 10:46:54 -0400
+	id 1Gbhnk-0006lm-PU
+	for grub-devel@gnu.org; Sun, 22 Oct 2006 14:12:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GbebE-0007MB-Hk
-	for grub-devel@gnu.org; Sun, 22 Oct 2006 10:46:52 -0400
+	id 1Gbhnk-0006lA-8i
+	for grub-devel@gnu.org; Sun, 22 Oct 2006 14:12:00 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GbebE-0007M8-Bk
-	for grub-devel@gnu.org; Sun, 22 Oct 2006 10:46:52 -0400
-Received: from [199.232.76.164] (helo=fencepost.gnu.org)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GbebE-0000HX-Cv
-	for grub-devel@gnu.org; Sun, 22 Oct 2006 10:46:52 -0400
-Received: from tschwinge by fencepost.gnu.org with local (Exim 4.34)
-	id 1GbebD-00011F-Ko
-	for grub-devel@gnu.org; Sun, 22 Oct 2006 10:46:51 -0400
-Date: Sun, 22 Oct 2006 16:46:51 +0200
-From: Thomas Schwinge <tschwinge@gnu.org>
-To: grub-devel@gnu.org
-Message-ID: <20061022144651.GD6928@fencepost>
-Mime-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="yVhtmJPUSI46BTXb"
-Content-Disposition: inline
-X-Homepage: http://nic-nac-project.de/~schwinge/
-User-Agent: Mutt/1.5.6+20040907i
-Subject: Conditionally building `grub-emu'
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Gbhnj-0006ku-WE
+	for grub-devel@gnu.org; Sun, 22 Oct 2006 14:12:00 -0400
+Received: from [87.230.0.242] (helo=lvps87-230-0-242.dedicated.hosteurope.de)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1Gbhnj-000616-Mk
+	for grub-devel@gnu.org; Sun, 22 Oct 2006 14:12:00 -0400
+Received: (qmail 9617 invoked from network); 22 Oct 2006 20:11:56 +0200
+Received: from m3054p027.adsl.highway.telekom.at (HELO ?192.168.0.96?)
+	(88.117.29.187)
+	by lvps87-230-0-242.dedicated.hosteurope.de with SMTP;
+	22 Oct 2006 20:11:56 +0200
+Mime-Version: 1.0 (Apple Message framework v752.2)
+In-Reply-To: <31FDD234-0D1F-419A-A22B-1DAF743AA8DC@it-loops.com>
+References: <31FDD234-0D1F-419A-A22B-1DAF743AA8DC@it-loops.com>
+Content-Type: multipart/mixed; boundary=Apple-Mail-3-697405794
+Message-Id: <BCDC7B62-3BBA-4608-9590-3B7C5A706606@it-loops.com>
+From: Michael Guntsche <mike@it-loops.com>
+Date: Sun, 22 Oct 2006 20:11:55 +0200
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.752.2)
+Subject: Re: Grub2 does not detect PVs if they are not at the beginning of
+	the disk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,248 +42,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Oct 2006 14:46:54 -0000
+X-List-Received-Date: Sun, 22 Oct 2006 18:12:01 -0000
 
 
---yVhtmJPUSI46BTXb
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--Apple-Mail-3-697405794
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+	charset=US-ASCII;
+	delsp=yes;
+	format=flowed
+
+
+On Oct 21, 2006, at 20:51, Michael Guntsche wrote:
+
+> Hello,
+>
+> Testing the new LVM support in grub2 I noticed that the new LVM  
+> code does not detect LVM PVs if they are not at the beginning of  
+> the disk.
+
+
+Ok, answering my own Mail. I hacked around the last day to change the  
+way the disks get parsed. For now this has only been tested with grub- 
+emu on three different machines (thanks Thomas) and it works there.
+
+There are still several open issues though:
+
+* Disks get parsed twice if they contain partitions.
+First they get parsed by the "new" partition code, then by the "old"  
+one. I think that this can be fixed somehow, but up to now the ideas  
+I had are too ugly :)
+
+* LVM now depends on the partition partition parsing code.
+The partitions have to be parsed before the LVM code gets run. Right  
+now there is no defined order for the plugins.  I had to change the  
+rmk file so the disk/lvm.c is loaded last. Without this change the  
+code runs before the partition routines and does not work.
+
+Attached you will find the patch against current CVS. It does not  
+touch the RMK files so you have to change that yourself if you want  
+to try it out.
+It also includes the patch for the LV-names.
+Please rip it apart, test it and tell me if there are better ways to  
+solve it.
+
+Kind regards,
+Michael
+
+
+--Apple-Mail-3-697405794
 Content-Transfer-Encoding: quoted-printable
+Content-Type: application/octet-stream;
+	x-unix-mode=0644;
+	name=lvm.patch
+Content-Disposition: attachment;
+	filename=lvm.patch
 
-Hello!
-
-On request / suggestion / whatever ;-) of Marco I created the following
-patch.  Its origin: I was trying to build GRUB2 on a system where no
-(n)curses header files were installed (which configure even detected
-correctly, but didn't complain about it) and then the build stopped with
-an error when building `grub-emu''s object files.  As `grub-emu' is
-considered to ``only'' be a debugging tool, the patch disables it for a
-default build (and thusly also avoids the (n)curses dependency for a
-default build).
-
-
-The only remaining problem --- which only happens if building without
-having `grub-emu' enabled --- is the following one:
-
-#v+
-[...]
-cc -Iloader/i386/pc -I../loader/i386/pc -I. -Iinclude -I../include -Wall -W=
- -Wall -W -Wshadow -Wpointer-arith -Wmissing-prototypes       -Wundef -Wstr=
-ict-prototypes -g -Os -falign-jumps=3D1 -falign-loops=3D1 -falign-functions=
-=3D1 -fno-builtin -mrtd -mregparm=3D3 -m32 -MD -c -o chain_mod-loader_i386_=
-pc_chainloader_normal.o ../loader/i386/pc/chainloader_normal.c
-In file included from ../include/grub/normal.h:28,
-                 from ../loader/i386/pc/chainloader_normal.c:23:
-=2E./include/grub/script.h:27:29: error: grub_script.tab.h: No such file or=
- directory
-In file included from ../include/grub/normal.h:28,
-                 from ../loader/i386/pc/chainloader_normal.c:23:
-=2E./include/grub/script.h:242: error: expected ')' before '*' token
-make: *** [chain_mod-loader_i386_pc_chainloader_normal.o] Error 1
-#v-
-
-Running `make grub_script.tab.h' and then again `make' makes the build
-succeed.  So my guess is that there is a missing dependency somewhere and
-it wasn't a problem so far because the file was built earlier (for
-`grub-emu'?).  Someone who knows the dependencies between the source
-files should be able to quickly spot the missing one.
-
-
-2006-10-22  Thomas Schwinge  <tschwinge@gnu.org>
-
-	* Makefile.in (enable_grub_emu): New variable.
-	* configure.ac (--enable-grub-emu): New option.
-	Do the checks for (n)curses only if `--enable-grub-emu' is requested.
-	* conf/i386-efi.rmk (sbin_UTILITIES): Add `grub-emu' only if requested.
-	* conf/i386-pc.rmk: Likewise.
-	* conf/powerpc-ieee1275.rmk: Likewise.
-	* conf/sparc64-ieee1275.rmk (bin_UTILITIES): Likewise.
-
-Index: Makefile.in
+Index:=20disk/lvm.c=0A=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
 =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-RCS file: /cvsroot/grub/grub2/Makefile.in,v
-retrieving revision 1.22
-diff -u -p -r1.22 Makefile.in
---- Makefile.in	28 May 2006 23:01:43 -0000	1.22
-+++ Makefile.in	22 Oct 2006 14:35:10 -0000
-@@ -73,6 +73,9 @@ LIBCURSES =3D @LIBCURSES@
- LIBLZO =3D @LIBLZO@
- YACC =3D @YACC@
-=20
-+# Options.
-+enable_grub_emu =3D @enable_grub_emu@
-+
- ### General variables.
-=20
- RMKFILES =3D $(addprefix conf/,common.rmk i386-pc.rmk powerpc-ieee1275.rmk=
- \
-Index: configure.ac
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-RCS file: /cvsroot/grub/grub2/configure.ac,v
-retrieving revision 1.34
-diff -u -p -r1.34 configure.ac
---- configure.ac	15 Oct 2006 13:53:59 -0000	1.34
-+++ configure.ac	22 Oct 2006 14:35:12 -0000
-@@ -145,14 +145,6 @@ if test "$target_cpu"-"$platform" =3D i386
-   AC_CHECK_HEADERS(lzo/lzo1x.h lzo1x.h)
- fi
-=20
--# Check for curses.
--AC_CHECK_LIB(ncurses, wgetch, [LIBCURSES=3D"-lncurses"],
--  [AC_CHECK_LIB(curses, wgetch, [LIBCURSES=3D"-lcurses"])])
--AC_SUBST(LIBCURSES)
--
--# Check for headers.
--AC_CHECK_HEADERS(ncurses/curses.h ncurses.h curses.h)
--
- # Check for functions.
- AC_CHECK_FUNCS(posix_memalign memalign)
-=20
-@@ -265,13 +257,35 @@ CPPFLAGS=3D"$tmp_CPPFLAGS"
- LDFLAGS=3D"$tmp_LDFLAGS"
- LIBS=3D"$tmp_LIBS"
-=20
-+#
- # Check for options.
-+#
-+
-+# Memory manager debugging.
- AC_ARG_ENABLE([mm-debug],=20
- 	      AS_HELP_STRING([--enable-mm-debug],
-                              [include memory manager debugging]),
-               [AC_DEFINE([MM_DEBUG], [1],
-                          [Define to 1 if you enable memory manager debuggi=
-ng.])])
-=20
-+AC_ARG_ENABLE([grub-emu],
-+	      [AS_HELP_STRING([--enable-grub-emu],
-+                             [build and install the `grub-emu' debugging u=
-tility])])
-+[if [ x"$enable_grub_emu" =3D xyes ]; then
-+  # Check for curses libraries.]
-+  AC_CHECK_LIB([ncurses], [wgetch], [LIBCURSES=3D"-lncurses"],
-+    [AC_CHECK_LIB([curses], [wgetch], [LIBCURSES=3D"-lcurses"],
-+      [AC_MSG_ERROR([(n)curses libraries are required to build `grub-emu']=
-)])])
-+  AC_SUBST([LIBCURSES])
-+
-+  [# Check for headers.]
-+  AC_CHECK_HEADERS([ncurses/curses.h], [],
-+    [AC_CHECK_HEADERS([ncurses.h], [],
-+      [AC_CHECK_HEADERS([curses.h], [],
-+	[AC_MSG_ERROR([(n)curses header files are required to build `grub-emu'])]=
-)])])
-+[fi]
-+AC_SUBST([enable_grub_emu])
-+
- # Output files.
- AC_CONFIG_LINKS([include/grub/cpu:include/grub/$target_cpu
- 	include/grub/machine:include/grub/$target_cpu/$platform])
-Index: conf/i386-efi.rmk
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-RCS file: /cvsroot/grub/grub2/conf/i386-efi.rmk,v
-retrieving revision 1.11
-diff -u -p -r1.11 i386-efi.rmk
---- conf/i386-efi.rmk	14 Oct 2006 18:59:34 -0000	1.11
-+++ conf/i386-efi.rmk	22 Oct 2006 14:35:13 -0000
-@@ -6,7 +6,10 @@ COMMON_LDFLAGS =3D -melf_i386 -nostdlib
-=20
- # Utilities.
- bin_UTILITIES =3D grub-mkimage
--#sbin_UTILITIES =3D grub-setup grub-emu grub-mkdevicemap grub-probe
-+#sbin_UTILITIES =3D grub-setup grub-mkdevicemap grub-probe
-+#ifeq ($(enable_grub_emu), yes)
-+#sbin_UTILITIES +=3D grub-emu
-+#endif
-=20
- # For grub-mkimage.
- grub_mkimage_SOURCES =3D util/i386/efi/grub-mkimage.c util/misc.c \
-Index: conf/i386-pc.rmk
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-RCS file: /cvsroot/grub/grub2/conf/i386-pc.rmk,v
-retrieving revision 1.72
-diff -u -p -r1.72 i386-pc.rmk
---- conf/i386-pc.rmk	14 Oct 2006 18:59:34 -0000	1.72
-+++ conf/i386-pc.rmk	22 Oct 2006 14:35:13 -0000
-@@ -51,7 +51,10 @@ kernel_syms.lst: $(addprefix include/gru
-=20
- # Utilities.
- bin_UTILITIES =3D grub-mkimage
--sbin_UTILITIES =3D grub-setup grub-emu grub-mkdevicemap grub-probe
-+sbin_UTILITIES =3D grub-setup grub-mkdevicemap grub-probe
-+ifeq ($(enable_grub_emu), yes)
-+sbin_UTILITIES +=3D grub-emu
-+endif
-=20
- # For grub-mkimage.
- grub_mkimage_SOURCES =3D util/i386/pc/grub-mkimage.c util/misc.c \
-Index: conf/powerpc-ieee1275.rmk
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-RCS file: /cvsroot/grub/grub2/conf/powerpc-ieee1275.rmk,v
-retrieving revision 1.60
-diff -u -p -r1.60 powerpc-ieee1275.rmk
---- conf/powerpc-ieee1275.rmk	22 Sep 2006 19:36:32 -0000	1.60
-+++ conf/powerpc-ieee1275.rmk	22 Oct 2006 14:35:13 -0000
-@@ -27,7 +27,9 @@ pkgdata_PROGRAMS =3D kernel.elf
-=20
- # Utilities.
- bin_UTILITIES =3D grub-mkimage
--sbin_UTILITIES =3D grub-emu=20
-+ifeq ($(enable_grub_emu), yes)
-+sbin_UTILITIES =3D grub-emu
-+endif
- =20
- # For grub-mkimage.
- grub_mkimage_SOURCES =3D util/powerpc/ieee1275/grub-mkimage.c util/misc.c \
-Index: conf/sparc64-ieee1275.rmk
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-RCS file: /cvsroot/grub/grub2/conf/sparc64-ieee1275.rmk,v
-retrieving revision 1.14
-diff -u -p -r1.14 sparc64-ieee1275.rmk
---- conf/sparc64-ieee1275.rmk	22 Sep 2006 19:36:31 -0000	1.14
-+++ conf/sparc64-ieee1275.rmk	22 Oct 2006 14:35:14 -0000
-@@ -30,7 +30,10 @@ kernel_syms.lst: $(addprefix include/gru
- pkgdata_PROGRAMS =3D kernel.elf
-=20
- # Utilities.
--#bin_UTILITIES =3D grub-emu grub-mkimage
-+#bin_UTILITIES =3D grub-mkimage
-+#ifeq ($(enable_grub_emu), yes)
-+#bin_UTILITIES +=3D grub-emu
-+#endif
-=20
- # For grub-mkimage.
- grub_mkimage_SOURCES =3D util/sparc64/ieee1275/grub-mkimage.c util/misc.c \
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0ARCS=20file:=20=
+/sources/grub/grub2/disk/lvm.c,v=0Aretrieving=20revision=201.3=0Adiff=20=
+-u=20-r1.3=20lvm.c=0A---=20disk/lvm.c=0918=20Oct=202006=2021:42:42=20=
+-0000=091.3=0A+++=20disk/lvm.c=0922=20Oct=202006=2017:58:21=20-0000=0A@@=20=
+-24,6=20+24,7=20@@=0A=20#include=20<grub/err.h>=0A=20#include=20=
+<grub/misc.h>=0A=20#include=20<grub/lvm.h>=0A+#include=20=
+<grub/partition.h>=0A=20=0A=20static=20struct=20grub_lvm_vg=20*vg_list;=0A=
+=20static=20int=20lv_count;=0A@@=20-369,7=20+370,7=20@@=0A=20=09=20=20if=20=
+(*p=20=3D=3D=20'}')=0A=20=09=20=20=20=20break;=0A=20=0A-=09=20=20lv=20=3D=20=
+grub_malloc=20(sizeof=20(lv));=0A+=09=20=20lv=20=3D=20grub_malloc=20=
+(sizeof=20(*lv));=0A=20=0A=20=09=20=20q=20=3D=20p;=0A=20=09=20=20while=20=
+(*q=20!=3D=20'=20')=0A@@=20-471,6=20+472,34=20@@=0A=20=20=20return=200;=0A=
+=20}=0A=20=0A+static=20int=0A+iterate_partitions(grub_disk_t=20disk,=20=0A=
++=20const=20grub_partition_t=20p=20__attribute__=20((unused)))=0A+{=0A+=09=
+grub_lvm_scan_device(disk->name);=0A+=09return=201;=0A+}=0A+=0A+static=20=
+int=0A+grub_lvm_scan=20(const=20char=20*name)=0A+{=0A+=09grub_disk_t=20=
+disk;=0A+=0A+=09disk=20=3D=20grub_disk_open=20(name);=0A+=0A+=09if=20=
+(!disk)=0A+=09=09return=200;=0A+=0A+=09=
+grub_partition_iterate(disk,iterate_partitions);=20=0A+=0A+=09=
+grub_disk_close=20(disk);=0A+=0A+=09grub_lvm_scan_device(name);=0A+=09=0A=
++=09return=200;=0A+}=0A+=0A+=0A=20static=20struct=20grub_disk_dev=20=
+grub_lvm_dev=20=3D=0A=20=20=20{=0A=20=20=20=20=20.name=20=3D=20"lvm",=0A=
+@@=20-486,7=20+515,7=20@@=0A=20=0C=0A=20GRUB_MOD_INIT(lvm)=0A=20{=0A-=20=20=
+grub_device_iterate=20(&grub_lvm_scan_device);=0A+=20=20=
+grub_device_iterate=20(&grub_lvm_scan);=0A=20=20=20=
+grub_disk_dev_register=20(&grub_lvm_dev);=0A=20}=0A=20=0A=
 
-
-Regards,
- Thomas
-
---yVhtmJPUSI46BTXb
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.2.5 (GNU/Linux)
-
-iD8DBQFFO4Rbgfzh735dTTURAr65AKCpXoBK6WApdKdGrWxsIr+P6JPQ9wCfZgGu
-CiiEorlKW4gTPZQfAxmE+IE=
-=YXvl
------END PGP SIGNATURE-----
-
---yVhtmJPUSI46BTXb--
+--Apple-Mail-3-697405794--
 
 
