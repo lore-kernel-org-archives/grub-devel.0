@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GcMSn-0002dP-SL
-	for mharc-grub-devel@gnu.org; Tue, 24 Oct 2006 09:37:05 -0400
+	id 1GcSUQ-0006QE-3T
+	for mharc-grub-devel@gnu.org; Tue, 24 Oct 2006 16:03:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GcMSl-0002Zp-UO
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 09:37:03 -0400
+	id 1GcSUO-0006PA-EZ
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:03:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GcMSh-0002Qf-5L
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 09:37:03 -0400
+	id 1GcSUN-0006ON-Gy
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:03:07 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GcMSg-0002QO-SO
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 09:36:58 -0400
-Received: from [195.54.107.79] (helo=mxfep04.bredband.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GcMSg-0004ec-J6
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 09:36:59 -0400
-Received: from ironport2.bredband.com ([195.54.107.84] [195.54.107.84])
-	by mxfep04.bredband.com with ESMTP id
-	<20061024133657.VSHW8360.mxfep04.bredband.com@ironport2.bredband.com>
-	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 15:36:57 +0200
-Received: from c-e8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
-	localhost.localdomain) ([213.113.223.232])
-	by ironport2.bredband.com with ESMTP; 24 Oct 2006 15:36:57 +0200
-From: Johan Rydberg <jrydberg@night.trouble.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GcSUN-0006OI-7X
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:03:07 -0400
+Received: from [66.111.4.26] (helo=out2.smtp.messagingengine.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GcSUM-00036A-P5
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:03:06 -0400
+Received: from db2.internal (db2.internal [10.202.2.12])
+	by frontend1.messagingengine.com (Postfix) with ESMTP id 04CEFDB832A
+	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 16:03:04 -0400 (EDT)
+Received: from heartbeat1.messagingengine.com ([10.202.2.160])
+	by db2.internal (MEProxy); Tue, 24 Oct 2006 16:03:06 -0400
+X-Sasl-enc: zvXya+kZcfycob0XF9FjAhik4c34LvCelasGJcqSYnzc 1161720186
+Received: from basalt.austin.ibm.com (bi01p1.co.us.ibm.com [32.97.110.142])
+	by mail.messagingengine.com (Postfix) with ESMTP id 3D09A1BDE2
+	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 16:03:06 -0400 (EDT)
+From: Hollis Blanchard <hollis@penguinppc.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <453DBE9A.7040300@intel.com> <87fydd3ll4.fsf@night.trouble.net>
-Date: Tue, 24 Oct 2006 16:05:56 +0200
-In-Reply-To: <87fydd3ll4.fsf@night.trouble.net> (Johan Rydberg's message of
-	"Tue, 24 Oct 2006 15:11:19 +0200")
-Message-ID: <877iyp3j23.fsf@night.trouble.net>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha1; protocol="application/pgp-signature"
-Subject: Re: [PATCH 3/3] grub EFI disk device enumberating
+In-Reply-To: <200610141733.44320.okuji@enbug.org>
+References: <1160779061.21017.75.camel@basalt.austin.ibm.com>
+	<200610141733.44320.okuji@enbug.org>
+Content-Type: text/plain
+Date: Tue, 24 Oct 2006 15:03:00 -0500
+Message-Id: <1161720181.23331.25.camel@basalt.austin.ibm.com>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] generic ELF loading
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,86 +46,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Oct 2006 13:37:04 -0000
+X-List-Received-Date: Tue, 24 Oct 2006 20:03:09 -0000
 
---=-=-=
-Content-Transfer-Encoding: quoted-printable
+On Sat, 2006-10-14 at 17:33 +0200, Yoshinori K. Okuji wrote:
+> On Saturday 14 October 2006 00:37, Hollis Blanchard wrote:
+> > This patch adds generic ELF loading infrastructure for both 32-bit and
+> > 64-bit ELF. It provides an "iterate" function for program headers, and a
+> > "load" function for convenience.
+> 
+> The idea is very good. But I don't like that loaded areas are always allocated 
+> from the heap. GRUB has a staging area for OS images on i386-pc, and I prefer 
+> to load an image directly instead of consuming the heap.
 
-Johan Rydberg <jrydberg@night.trouble.net> writes:
+Actually I'm not using the heap, I'm just directly copying wherever
+phdr->p_paddr says to. That's not a good thing actually; in the future
+we should add some error checking to make sure we don't clobber GRUB
+itself.
 
-> This code can be shorter; you only have to compare the lengths. If
-> they match, you can do a memcmp on the whole device path.=20=20
+Also, I made sure that the load hook could veto loading each segment. So
+the x86 loader would do something like this:
 
-It could look something like this;
+        int x86_load_hook (Elf32_Phdr *phdr)
+        {
+        	if (phdr->p_paddr not in x86 OS load area)
+        		return 1;
+        	return 0;
+        }
+        
+        grub_elf32_load (elf, x86_load_hook);
 
-/* Returns zero if device path SUBPATH is a subpath of device path
-   PATH.  */
-static int
-compare_subpath (const grub_efi_device_path_t *subpath,
-                 const grub_efi_device_path_t *path)
-{
-  if (! subpath || ! path)
-    return 1;
+-Hollis
 
-  while (1)
-    {
-      int len, ret;
-
-      if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (subpath))
-        return 0;
-      else if (GRUB_EFI_END_ENTIRE_DEVICE_PATH (path))
-        return 1;
-
-      if (GRUB_EFI_DEVICE_PATH_LENGTH (subpath)
-          !=3D GRUB_EFI_DEVICE_PATH_LENGTH (path))
-        return ((int) GRUB_EFI_DEVICE_PATH_LENGTH (subpath)
-                - (int)  GRUB_EFI_DEVICE_PATH_LENGTH (path));
-
-      len =3D GRUB_EFI_DEVICE_PATH_LENGTH (path);
-      ret =3D grub_memcmp (subpath, path, len);
-      if (ret)
-        return ret;
-
-      path =3D (grub_efi_device_path_t *) ((char *) path + len);
-      subpath =3D (grub_efi_device_path_t *) ((char *) subpath + len);
-    }
-}
-
-I guess that should work at least, it is not tested.
-
-In gnufi I have a device_path_iterate function that could be used for
-these kind of things.  Maybe we should bring it in to GRUB2.
-
-/* Iterate nodes of the device path.  *PATHP should be set to point to
-   the path that is to be iterated.  NULL will be returned when the
-   end of the path has been reached.  */
-efi_device_path_t *
-efi_device_path_iterate (efi_device_path_t **pathp)
-{
-  efi_device_path_t *p =3D *pathp;
-
-  if (EFI_END_ENTIRE_DEVICE_PATH (p))
-    return NULL;
-  else
-    {
-      efi_uint_t len =3D EFI_DEVICE_PATH_LENGTH (p);
-      *pathp =3D (efi_device_path_t *) (((char *) p) + len);
-      return p;
-    }
-}
-
-~j
-
---=-=-=
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2.2 (GNU/Linux)
-
-iD8DBQBFPh3R3CqIy3K3X2ERAjs4AJ45Q028B+ni0X4yjWmvXD/kCdcmngCgiWzc
-ZnyVqUs8yMJkJVFTRJH5ZgU=
-=Ib7A
------END PGP SIGNATURE-----
---=-=-=--
 
 
