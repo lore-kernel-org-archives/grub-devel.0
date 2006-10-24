@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GcLbo-0001Si-5R
-	for mharc-grub-devel@gnu.org; Tue, 24 Oct 2006 08:42:20 -0400
+	id 1GcLpz-00060N-W3
+	for mharc-grub-devel@gnu.org; Tue, 24 Oct 2006 08:57:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GcLbm-0001SN-9G
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 08:42:18 -0400
+	id 1GcLpy-0005zm-2l
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 08:56:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GcLbg-0001Og-U3
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 08:42:17 -0400
+	id 1GcLpt-0005yo-Nj
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 08:56:57 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GcLbg-0001Od-Jq
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 08:42:12 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GcLpt-0005yl-B8
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 08:56:53 -0400
 Received: from [195.54.107.76] (helo=mxfep03.bredband.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GcLbg-0004CW-CF
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 08:42:12 -0400
-Received: from ironport.bredband.com ([195.54.107.82] [195.54.107.82])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GcLpt-0006Iz-6M
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 08:56:53 -0400
+Received: from ironport2.bredband.com ([195.54.107.84] [195.54.107.84])
 	by mxfep03.bredband.com with ESMTP id
-	<20061024124211.UZKS18511.mxfep03.bredband.com@ironport.bredband.com>
-	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 14:42:11 +0200
+	<20061024125652.VFTT18511.mxfep03.bredband.com@ironport2.bredband.com>
+	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 14:56:52 +0200
 Received: from c-e8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
 	localhost.localdomain) ([213.113.223.232])
-	by ironport.bredband.com with ESMTP; 24 Oct 2006 14:42:11 +0200
+	by ironport2.bredband.com with ESMTP; 24 Oct 2006 14:56:51 +0200
 From: Johan Rydberg <jrydberg@night.trouble.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <453DBE9A.7040300@intel.com>
-Date: Tue, 24 Oct 2006 15:11:19 +0200
-In-Reply-To: <453DBE9A.7040300@intel.com> (mao bibo's message of "Tue, 24 Oct
-	2006 15:19:54 +0800")
-Message-ID: <87fydd3ll4.fsf@night.trouble.net>
+References: <453DB9A3.8070809@intel.com>
+Date: Tue, 24 Oct 2006 15:26:01 +0200
+In-Reply-To: <453DB9A3.8070809@intel.com> (mao bibo's message of "Tue, 24 Oct
+	2006 14:58:43 +0800")
+Message-ID: <87bqo13kwm.fsf@night.trouble.net>
 User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: multipart/signed; boundary="=-=-=";
 	micalg=pgp-sha1; protocol="application/pgp-signature"
-Subject: Re: [PATCH 3/3] grub EFI disk device enumberating
+Subject: Re: [PATCH 1/3] grub efi memory map patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,68 +44,145 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Oct 2006 12:42:18 -0000
+X-List-Received-Date: Tue, 24 Oct 2006 12:56:58 -0000
 
 --=-=-=
 Content-Transfer-Encoding: quoted-printable
 
 "bibo,mao" <bibo.mao@intel.com> writes:
 
->  Previously I posted this patch, now I repost again.
->  Any suggestion is welcome.
+> This patch moves find_mmap_size from i386/efi/linux.c to
+> kern/efi/mm.c, and renamed as grub_efi_find_mmap_size, so that
+> other arch on EFI platform can use this function.
 
-I will just give a comment here.  Please do not treat it as a full
-review, I'll leave that to Okuji.
+Good call.
 
-> +static int compare_ancestor_path(const grub_efi_device_path_t *parent,
-> +                const grub_efi_device_path_t *dp2)
-> +{
-> [...]
+> Also this function solves memory map too small problem,
+> on some EFI platform MEMORY_MAP_SIZE(0x1000) is a little smaller
+> than EFI memory map table.
+>
+> any suggestion is welcome.
+
+Just a few comments here.  I will leave a full review to Okuji.
+
+> +#define GRUB_EFI_PAGE_SHIFT		12
+> +#define GRUB_EFI_PAGE_SIZE 		(0x1UL << GRUB_EFI_PAGE_SHIFT)
+> +#define GRUB_EFI_PAGES(addr) 		(addr >> GRUB_EFI_PAGE_SHIFT)
+> +#define GRUB_EFI_PAGES_UP(addr) 	((addr + GRUB_EFI_PAGE_SIZE - 1) >> GRU=
+B_EFI_PAGE_SHIFT)
+> +#define PAGE_DOWN(addr) 		((addr) & (~(GRUB_EFI_PAGE_SIZE - 1)))
+> +#define PAGE_UP(addr)   		PAGE_DOWN(addr + GRUB_EFI_PAGE_SIZE - 1)
+
+The PAGE_DOWN and PAGE_UP macros should be named something else, with
+a GRUB_EFI prefix.  What about GRUB_EFI_PAGE_TRUNC and
+GRUB_EFI_PAGE_ROUND?  Not sure GRUB_EFI_PAGES_UP is needed, since
+GRUB_EFI_PAGES (GRUB_EFI_PAGE_ROUND (value)) can be used instead.  If
+you find it too long, add a local macro to the file where you use it.
+
+Also, please slap a few parenthesis round marco arguments.
+
+> +/* Find the optimal number of pages for the memory map. */
+> +grub_efi_uintn_t
+> +grub_efi_find_mmap_size (void)
+> +{     +  static grub_efi_uintn_t mmap_size =3D 0;
+> +    +  if (mmap_size !=3D 0)
+> +    return mmap_size;
+> +    +  mmap_size =3D GRUB_EFI_PAGE_SIZE;
 > +  while (1)
 > +    {
-> +      grub_efi_uint8_t type1, type2;
-> +      grub_efi_uint8_t subtype1, subtype2;
-> +      grub_efi_uint16_t len1, len2;
 > +      int ret;
-> +
-> +      if (GRUB_EFI_END_ENTIRE_DEVICE_PATH(parent))
-> +	break;
-> +
-> +      type1 =3D GRUB_EFI_DEVICE_PATH_TYPE (parent);
-> +      type2 =3D GRUB_EFI_DEVICE_PATH_TYPE (dp2);
-> +
-> +      if (type1 !=3D type2)
-> +	return (int) type2 - (int) type1;
-> +
-> +      subtype1 =3D GRUB_EFI_DEVICE_PATH_SUBTYPE (parent);
-> +      subtype2 =3D GRUB_EFI_DEVICE_PATH_SUBTYPE (dp2);
-> +
-> +      if (subtype1 !=3D subtype2)
-> +	return (int) subtype1 - (int) subtype2;
-> +
-> +      len1 =3D GRUB_EFI_DEVICE_PATH_LENGTH (parent);
-> +      len2 =3D GRUB_EFI_DEVICE_PATH_LENGTH (dp2);
-> +
-> +      if (len1 !=3D len2)
-> +	return (int) len1 - (int) len2;
-> +
-> +      ret =3D grub_memcmp (parent, dp2, len1);
-> +      if (ret !=3D 0)
-> +	return ret;
-> +
-> +      parent =3D (grub_efi_device_path_t *) ((char *) parent + len1);
-> +      dp2 =3D (grub_efi_device_path_t *) ((char *) dp2 + len2);
+> +      grub_efi_memory_descriptor_t *mmap;
+> +      grub_efi_uintn_t desc_size;
+> +      +      mmap =3D grub_efi_allocate_pages ( 0,
+> GRUB_EFI_PAGES_UP(mmap_size));
+> +      if (! mmap)
+> +        return 0;
+> + +      ret =3D grub_efi_get_memory_map (&mmap_size, mmap, 0,
+> &desc_size, 0);
+> +      grub_efi_free_pages ((grub_addr_t) mmap, GRUB_EFI_PAGES_UP(mmap_si=
+ze));
+> +       +      if (ret < 0)
+> +        grub_fatal ("cannot get memory map");
+> +      else if (ret > 0)
+> +        break;
+> + +      mmap_size +=3D GRUB_EFI_PAGE_SIZE;
+> +    }
+> + +  /* Increase the size a bit for safety, because GRUB allocates
+> more on
+> +     later, and EFI itself may allocate more.  */
+> +  mmap_size +=3D GRUB_EFI_PAGE_SIZE;
+> +  mmap_size =3D PAGE_UP(mmap_size);
+> + +  return mmap_size;
+> +}
 
-This code can be shorter; you only have to compare the lengths. If
-they match, you can do a memcmp on the whole device path.=20=20
+Is this some patching gone wrong?  What are all the "+"'s doing there?
 
-Also, can you guarantee that the child path "dp2" is longer than the
-parent path?  What it does is that it checks if "parent" is a subpath
-of "dp2", so a function name reflecting that probably fits better.
-Name functions after what they do, not what they are used to.  Better
-argument names are also welcome.
+The specification states that GetMemoryMap will return
+EFI_BUFFER_TOO_SMALL and the memory map size in *MemoryMapSize if the
+memory map could not fit in the buffer (which may be NULL if provided
+buffer size is too small).  Meaning that you can get the size of the
+memory map by simply doing;
 
-~j
+grub_efi_uintn_t
+grub_efi_find_mmap_size (void)
+{
+  mmap_size =3D 0;
+  err =3D grub_efi_get_memory_map (&mmap_size, NULL, 0, NULL, 0);
+  if (err !=3D GRUB_EFI_BUFFER_TOO_SMALL)
+    return err;
+  return mmap_size;
+}
+
+(code not tested, nor compiled.)
+
+I think Tristan did this in his patch that addresses the same problem
+of that the memory map does not fit in a single page.
+
+> +
+> void
+> grub_efi_mm_init (void)
+
+Whitespace changes are normally not welcome.  But they could be
+removed by the maintainer who commits it.  No worries.
+
+B> {
+> @@ -346,6 +381,8 @@ grub_efi_mm_init (void)
+>   grub_efi_uintn_t desc_size;
+>   grub_efi_uint64_t total_pages;
+>   grub_efi_uint64_t required_pages;
+> +  grub_efi_uintn_t memory_map_size;
+> +  int res;
+>
+>   /* First of all, allocate pages to maintain allocations.  */
+>   allocated_pages
+> @@ -355,16 +392,20 @@ grub_efi_mm_init (void)
+>
+>   grub_memset (allocated_pages, 0, ALLOCATED_PAGES_SIZE);
+>   -  /* Prepare a memory region to store two memory maps.  */
+> -  memory_map =3D grub_efi_allocate_pages (0,
+> -					2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
+> +  /* Prepare a memory region to store two memory maps.  Obtain size of
+> +     memory map by passing a NULL buffer and a buffer size of
+> +     zero.  */
+> +  memory_map_size =3D grub_efi_find_mmap_size( );
+> +  memory_map =3D grub_efi_allocate_pages(0, 2 * PAGE_UP(memory_map_size)=
+);
+> +
+
+One space between function name and parenthesis, and no spaces within
+a empty argument list.
+
+>   if (! memory_map)
+>     grub_fatal ("cannot allocate memory");
+>
+> -  filtered_memory_map =3D NEXT_MEMORY_DESCRIPTOR (memory_map, MEMORY_MAP=
+_SIZE);
+> +  filtered_memory_map =3D NEXT_MEMORY_DESCRIPTOR (memory_map,
+> +
+> PAGE_UP(memory_map_size));
+
+I suppose this is a line-wrapped patch?=20
+
 
 --=-=-=
 Content-Type: application/pgp-signature
@@ -113,9 +190,9 @@ Content-Type: application/pgp-signature
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.2.2 (GNU/Linux)
 
-iD8DBQBFPhD63CqIy3K3X2ERAmXJAKCZsIREb/vY5Ax4bHCr1sEwIlh4PwCg0+Ho
-iiDoNn/pJPCc5Fk5kl17/Is=
-=BSOF
+iD8DBQBFPhRs3CqIy3K3X2ERAtb7AKDXIuK5YhJlza8y6meh/UlorGfmugCffNnZ
+dY9yqtm3CHovjLmk3+YK5eY=
+=i/XK
 -----END PGP SIGNATURE-----
 --=-=-=--
 
