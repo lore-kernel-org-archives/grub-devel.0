@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GcSUQ-0006QE-3T
-	for mharc-grub-devel@gnu.org; Tue, 24 Oct 2006 16:03:10 -0400
+	id 1GcSkI-0008NV-UF
+	for mharc-grub-devel@gnu.org; Tue, 24 Oct 2006 16:19:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GcSUO-0006PA-EZ
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:03:08 -0400
+	id 1GcSkH-0008LI-Dv
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:19:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GcSUN-0006ON-Gy
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:03:07 -0400
+	id 1GcSkC-0008D6-Gb
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:19:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GcSUN-0006OI-7X
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:03:07 -0400
-Received: from [66.111.4.26] (helo=out2.smtp.messagingengine.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GcSUM-00036A-P5
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:03:06 -0400
-Received: from db2.internal (db2.internal [10.202.2.12])
-	by frontend1.messagingengine.com (Postfix) with ESMTP id 04CEFDB832A
-	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 16:03:04 -0400 (EDT)
-Received: from heartbeat1.messagingengine.com ([10.202.2.160])
-	by db2.internal (MEProxy); Tue, 24 Oct 2006 16:03:06 -0400
-X-Sasl-enc: zvXya+kZcfycob0XF9FjAhik4c34LvCelasGJcqSYnzc 1161720186
-Received: from basalt.austin.ibm.com (bi01p1.co.us.ibm.com [32.97.110.142])
-	by mail.messagingengine.com (Postfix) with ESMTP id 3D09A1BDE2
-	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 16:03:06 -0400 (EDT)
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GcSkC-0008Ci-AP
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:19:28 -0400
+Received: from [195.54.107.70] (helo=mxfep01.bredband.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GcSkC-0005a7-1T
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:19:28 -0400
+Received: from ironport2.bredband.com ([195.54.107.84] [195.54.107.84])
+	by mxfep01.bredband.com with ESMTP
+	id <20061024201927.CJQ953.mxfep01.bredband.com@ironport2.bredband.com>
+	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 22:19:27 +0200
+Received: from c-e8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
+	localhost.localdomain) ([213.113.223.232])
+	by ironport2.bredband.com with ESMTP; 24 Oct 2006 22:19:26 +0200
+From: Johan Rydberg <jrydberg@night.trouble.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200610141733.44320.okuji@enbug.org>
 References: <1160779061.21017.75.camel@basalt.austin.ibm.com>
 	<200610141733.44320.okuji@enbug.org>
-Content-Type: text/plain
-Date: Tue, 24 Oct 2006 15:03:00 -0500
-Message-Id: <1161720181.23331.25.camel@basalt.austin.ibm.com>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
-Content-Transfer-Encoding: 7bit
+	<1161720181.23331.25.camel@basalt.austin.ibm.com>
+Date: Tue, 24 Oct 2006 22:48:39 +0200
+In-Reply-To: <1161720181.23331.25.camel@basalt.austin.ibm.com> (Hollis
+	Blanchard's message of "Tue, 24 Oct 2006 15:03:00 -0500")
+Message-ID: <87iri91lug.fsf@night.trouble.net>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
 Subject: Re: [PATCH] generic ELF loading
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,36 +46,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Oct 2006 20:03:09 -0000
+X-List-Received-Date: Tue, 24 Oct 2006 20:19:33 -0000
 
-On Sat, 2006-10-14 at 17:33 +0200, Yoshinori K. Okuji wrote:
-> On Saturday 14 October 2006 00:37, Hollis Blanchard wrote:
-> > This patch adds generic ELF loading infrastructure for both 32-bit and
-> > 64-bit ELF. It provides an "iterate" function for program headers, and a
-> > "load" function for convenience.
-> 
-> The idea is very good. But I don't like that loaded areas are always allocated 
-> from the heap. GRUB has a staging area for OS images on i386-pc, and I prefer 
-> to load an image directly instead of consuming the heap.
+--=-=-=
+Content-Transfer-Encoding: quoted-printable
 
-Actually I'm not using the heap, I'm just directly copying wherever
-phdr->p_paddr says to. That's not a good thing actually; in the future
-we should add some error checking to make sure we don't clobber GRUB
-itself.
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-Also, I made sure that the load hook could veto loading each segment. So
-the x86 loader would do something like this:
+>> The idea is very good. But I don't like that loaded areas are always all=
+ocated=20
+>> from the heap. GRUB has a staging area for OS images on i386-pc, and I p=
+refer=20
+>> to load an image directly instead of consuming the heap.
+>
+> Actually I'm not using the heap, I'm just directly copying wherever
+> phdr->p_paddr says to. That's not a good thing actually; in the future
+> we should add some error checking to make sure we don't clobber GRUB
+> itself.
 
-        int x86_load_hook (Elf32_Phdr *phdr)
-        {
-        	if (phdr->p_paddr not in x86 OS load area)
-        		return 1;
-        	return 0;
-        }
-        
-        grub_elf32_load (elf, x86_load_hook);
+Have you looked at how EFI solves this?=20=20
 
--Hollis
+They keep track of all memory regions, and with each region is a
+"memory type" associated.  Whenever you allocate memory you change the
+type of the region (from "free") to some that makes sense (could be
+"loader data", "disk cache", ...). You can only allocate memory that
+is marked "conventional", meaning it is considered free.  The memory
+region database is later feed to the operating system.  We could do
+the same.
 
+Is this case we could allocate the regions specified by the ELF image.
+If any of the allocations fail we know there is something already
+loaded there, or the image is faulty.
+
+~j
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQBFPnwq3CqIy3K3X2ERAv83AKCqHveQfHZ1aXET+lYpqqC8fVDDnwCfWfK8
+LVPMs0UK2pu4f1Z2v0RklyU=
+=3fPE
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
