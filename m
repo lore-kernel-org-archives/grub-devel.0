@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GcSkI-0008NV-UF
-	for mharc-grub-devel@gnu.org; Tue, 24 Oct 2006 16:19:34 -0400
+	id 1GcSlw-0002XQ-Hl
+	for mharc-grub-devel@gnu.org; Tue, 24 Oct 2006 16:21:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GcSkH-0008LI-Dv
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:19:33 -0400
+	id 1GcSlu-0002UO-Km
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:21:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GcSkC-0008D6-Gb
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:19:32 -0400
+	id 1GcSlt-0002SB-Q7
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:21:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GcSkC-0008Ci-AP
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:19:28 -0400
-Received: from [195.54.107.70] (helo=mxfep01.bredband.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GcSkC-0005a7-1T
-	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:19:28 -0400
-Received: from ironport2.bredband.com ([195.54.107.84] [195.54.107.84])
-	by mxfep01.bredband.com with ESMTP
-	id <20061024201927.CJQ953.mxfep01.bredband.com@ironport2.bredband.com>
-	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 22:19:27 +0200
-Received: from c-e8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
-	localhost.localdomain) ([213.113.223.232])
-	by ironport2.bredband.com with ESMTP; 24 Oct 2006 22:19:26 +0200
-From: Johan Rydberg <jrydberg@night.trouble.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GcSlt-0002Rv-Fd
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:21:13 -0400
+Received: from [66.111.4.26] (helo=out2.smtp.messagingengine.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GcSlt-0005np-1c
+	for grub-devel@gnu.org; Tue, 24 Oct 2006 16:21:13 -0400
+Received: from db2.internal (db2.internal [10.202.2.12])
+	by frontend1.messagingengine.com (Postfix) with ESMTP id A1604DB8D3A
+	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 16:21:11 -0400 (EDT)
+Received: from heartbeat1.messagingengine.com ([10.202.2.160])
+	by db2.internal (MEProxy); Tue, 24 Oct 2006 16:21:14 -0400
+X-Sasl-enc: tM5pMq9isTB9ERKwxa4fe1rQrslenUwBuyMrmLbZotnf 1161721273
+Received: from basalt.austin.ibm.com (bi01p1.co.us.ibm.com [32.97.110.142])
+	by mail.messagingengine.com (Postfix) with ESMTP id 26F571BDFD
+	for <grub-devel@gnu.org>; Tue, 24 Oct 2006 16:21:11 -0400 (EDT)
+From: Hollis Blanchard <hollis@penguinppc.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1160779061.21017.75.camel@basalt.austin.ibm.com>
-	<200610141733.44320.okuji@enbug.org>
-	<1161720181.23331.25.camel@basalt.austin.ibm.com>
-Date: Tue, 24 Oct 2006 22:48:39 +0200
-In-Reply-To: <1161720181.23331.25.camel@basalt.austin.ibm.com> (Hollis
-	Blanchard's message of "Tue, 24 Oct 2006 15:03:00 -0500")
-Message-ID: <87iri91lug.fsf@night.trouble.net>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha1; protocol="application/pgp-signature"
-Subject: Re: [PATCH] generic ELF loading
+In-Reply-To: <3E68BD4534D7FC4995E20ECE949EA0C72DA67B@pdsmsx412.ccr.corp.intel.com>
+References: <3E68BD4534D7FC4995E20ECE949EA0C72DA67B@pdsmsx412.ccr.corp.intel.com>
+Content-Type: text/plain
+Date: Tue, 24 Oct 2006 15:21:07 -0500
+Message-Id: <1161721267.23331.39.camel@basalt.austin.ibm.com>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
+Content-Transfer-Encoding: 7bit
+Subject: RE: [PATCH] generic ELF loading
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,50 +45,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Oct 2006 20:19:33 -0000
+X-List-Received-Date: Tue, 24 Oct 2006 20:21:15 -0000
 
---=-=-=
-Content-Transfer-Encoding: quoted-printable
+On Sat, 2006-10-14 at 11:03 +0800, Mao, Bibo wrote:
+>    I do not know whether it is possible to add one element in
+> structure grub_elf_file structure to identify ELF type
+> (ELFCLASS32/ELFCLASS64) and ELF machine type, this element can be set
+> at function grub_elf_open.
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+I'm not sure it saves much, since you'd still want a wrapper function,
+and the info is already present in `ehdr' anyways. It comes down to
+        int grub_elf_is_elf32 (grub_elf_t elf)
+        {
+          return elf->ehdr.ehdr32.e_ident[EI_CLASS] == ELFCLASS32;
+        }
+vs
+        int grub_elf_is_elf32 (grub_elf_t elf)
+        {
+          return elf->class == ELFCLASS32;
+        }
 
->> The idea is very good. But I don't like that loaded areas are always all=
-ocated=20
->> from the heap. GRUB has a staging area for OS images on i386-pc, and I p=
-refer=20
->> to load an image directly instead of consuming the heap.
->
-> Actually I'm not using the heap, I'm just directly copying wherever
-> phdr->p_paddr says to. That's not a good thing actually; in the future
-> we should add some error checking to make sure we don't clobber GRUB
-> itself.
+-Hollis
 
-Have you looked at how EFI solves this?=20=20
-
-They keep track of all memory regions, and with each region is a
-"memory type" associated.  Whenever you allocate memory you change the
-type of the region (from "free") to some that makes sense (could be
-"loader data", "disk cache", ...). You can only allocate memory that
-is marked "conventional", meaning it is considered free.  The memory
-region database is later feed to the operating system.  We could do
-the same.
-
-Is this case we could allocate the regions specified by the ELF image.
-If any of the allocations fail we know there is something already
-loaded there, or the image is faulty.
-
-~j
-
---=-=-=
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2.2 (GNU/Linux)
-
-iD8DBQBFPnwq3CqIy3K3X2ERAv83AKCqHveQfHZ1aXET+lYpqqC8fVDDnwCfWfK8
-LVPMs0UK2pu4f1Z2v0RklyU=
-=3fPE
------END PGP SIGNATURE-----
---=-=-=--
 
 
