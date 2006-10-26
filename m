@@ -1,40 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GczWp-0002qe-5h
-	for mharc-grub-devel@gnu.org; Thu, 26 Oct 2006 03:19:51 -0400
+	id 1Gd1F7-0006Vk-6m
+	for mharc-grub-devel@gnu.org; Thu, 26 Oct 2006 05:09:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GczWm-0002qY-CW
-	for grub-devel@gnu.org; Thu, 26 Oct 2006 03:19:48 -0400
+	id 1Gd1F1-0006Tz-EP
+	for grub-devel@gnu.org; Thu, 26 Oct 2006 05:09:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GczWl-0002p7-1P
-	for grub-devel@gnu.org; Thu, 26 Oct 2006 03:19:48 -0400
+	id 1Gd1Ex-0006Sb-6H
+	for grub-devel@gnu.org; Thu, 26 Oct 2006 05:09:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GczWk-0002p0-Pg
-	for grub-devel@gnu.org; Thu, 26 Oct 2006 03:19:46 -0400
-Received: from [212.27.42.36] (helo=smtp6-g19.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GczWk-0007VE-Ju
-	for grub-devel@gnu.org; Thu, 26 Oct 2006 03:19:46 -0400
-Received: from imp7-g19.free.fr (imp7-g19.free.fr [212.27.42.38])
-	by smtp6-g19.free.fr (Postfix) with ESMTP id 7AC304356D
-	for <grub-devel@gnu.org>; Thu, 26 Oct 2006 09:19:45 +0200 (CEST)
-Received: by imp7-g19.free.fr (Postfix, from userid 33)
-	id 39CD28EBC; Thu, 26 Oct 2006 09:19:45 +0200 (CEST)
-Received: from mail.sequans.com (mail.sequans.com [195.5.255.122]) 
-	by imp7-g19.free.fr (IMP) with HTTP 
-	for <tgingold@127.0.0.1>; Thu, 26 Oct 2006 09:19:45 +0200
-Message-ID: <1161847185.4540619122f2f@imp7-g19.free.fr>
-Date: Thu, 26 Oct 2006 09:19:45 +0200
-From: tgingold@free.fr
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Gd1Ev-0006S9-Oy
+	for grub-devel@gnu.org; Thu, 26 Oct 2006 05:09:30 -0400
+Received: from [194.109.24.22] (helo=smtp-vbr2.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gd1Eu-0007k1-Ji
+	for grub-devel@gnu.org; Thu, 26 Oct 2006 05:09:29 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id k9Q99R1U004776
+	for <grub-devel@gnu.org>; Thu, 26 Oct 2006 11:09:27 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1161796417.26235.28.camel@em2.my.own.domain>
-	<87pscgwawa.fsf@xs4all.nl> <20061025193148.GA2897@saphi>
-	<1161819711.27128.1.camel@diesel>
-In-Reply-To: <1161819711.27128.1.camel@diesel>
+References: <20061025231130.GN6928@fencepost>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 26 Oct 2006 11:18:33 +0200
+In-Reply-To: <20061025231130.GN6928@fencepost> (Thomas Schwinge's message of
+	"Thu, 26 Oct 2006 01:11:30 +0200")
+Message-ID: <87hcxrwi3a.fsf@xs4all.nl>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-User-Agent: Internet Messaging Program (IMP) 3.2.5
-X-Originating-IP: 195.5.255.122
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [Fwd: Re: [LinuxBIOS] grub2 as payload
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: Why the lvm module didn't work for me...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,23 +43,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Oct 2006 07:19:49 -0000
+X-List-Received-Date: Thu, 26 Oct 2006 09:09:37 -0000
 
-Quoting Hollis Blanchard <hollis@penguinppc.org>:
+Thomas Schwinge <tschwinge@gnu.org> writes:
 
-> On Wed, 2006-10-25 at 21:31 +0200, Tristan Gingold wrote:
-> > If you are interested, I have written an IDE driver for grub.  Not co=
-mplete
-> > but working.
+> Hello!
 >
-> Does it support CD-ROMs? That seems to be the most important issue,
-> because it's a serious usability problem on legacy BIOS.
-Not yet...
+> On the first encounter this is just too funny: Jeroen's lvm module didn't
+> work for me...  Because I didn't have a floppy in my floppy drive.  Ha!
+> :-)
+>
+>
+> Trace:
+>
+> `insmod (hd0,1)/grub2/lvm.mod'.
+>
+> disk/lvm.c
+> GRUB_MOD_INIT(lvm)
+> {
+>   grub_device_iterate (&grub_lvm_scan_device);
+>   grub_disk_dev_register (&grub_lvm_dev);
+> }
+>
+> First relevant action of grub_device_iterate: call grub_lvm_scan_device
+> with ``fd0''.  The floppy driver clatters, but there's no disk in, so the
+> grub_disk_read in grub_lvm_scan_device will fail, fall through to `fail'
+> and return.
 
-> Have you worked out your copyright assignment?
-Work in progress.
-I am waiting a snailmail from FSF.
+Can you add `grub_errno = GRUB_ERR_NONE;' to grub_lvm_scan_device?
+Perhaps this fixes the problem when properly used.  Most likely this
+has to be done after a grub_device_open.
 
-Tristan.
+--
+Marco
+
 
 
