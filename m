@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GfFVV-0004CZ-3M
-	for mharc-grub-devel@gnu.org; Wed, 01 Nov 2006 07:47:49 -0500
+	id 1GfWwe-0000PI-H1
+	for mharc-grub-devel@gnu.org; Thu, 02 Nov 2006 02:25:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GfFVT-00048K-0O
-	for grub-devel@gnu.org; Wed, 01 Nov 2006 07:47:47 -0500
+	id 1GfWwc-0000P0-BU
+	for grub-devel@gnu.org; Thu, 02 Nov 2006 02:24:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GfFVO-0003zg-5T
-	for grub-devel@gnu.org; Wed, 01 Nov 2006 07:47:46 -0500
+	id 1GfWwa-0000OG-QW
+	for grub-devel@gnu.org; Thu, 02 Nov 2006 02:24:57 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GfFVN-0003zJ-Vb
-	for grub-devel@gnu.org; Wed, 01 Nov 2006 07:47:42 -0500
-Received: from [195.54.107.79] (helo=mxfep04.bredband.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GfFVN-00059w-Rq
-	for grub-devel@gnu.org; Wed, 01 Nov 2006 07:47:42 -0500
-Received: from ironport.bredband.com ([195.54.107.82] [195.54.107.82])
-	by mxfep04.bredband.com with ESMTP id
-	<20061101124740.KYGV15709.mxfep04.bredband.com@ironport.bredband.com>
-	for <grub-devel@gnu.org>; Wed, 1 Nov 2006 13:47:40 +0100
-Received: from c-e8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
-	localhost.localdomain) ([213.113.223.232])
-	by ironport.bredband.com with ESMTP; 01 Nov 2006 13:47:40 +0100
-From: Johan Rydberg <jrydberg@night.trouble.net>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1162344225.8547.81.camel@basalt.austin.ibm.com>
-Date: Wed, 01 Nov 2006 13:48:36 +0100
-In-Reply-To: <1162344225.8547.81.camel@basalt.austin.ibm.com> (Hollis
-	Blanchard's message of "Tue, 31 Oct 2006 19:23:45 -0600")
-Message-ID: <87ejsnxrh7.fsf@night.trouble.net>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GfWwa-0000OD-Nh
+	for grub-devel@gnu.org; Thu, 02 Nov 2006 02:24:56 -0500
+Received: from [66.249.92.173] (helo=ug-out-1314.google.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GfWwa-0000G3-LH
+	for grub-devel@gnu.org; Thu, 02 Nov 2006 02:24:56 -0500
+Received: by ug-out-1314.google.com with SMTP id j3so64205ugf
+	for <grub-devel@gnu.org>; Wed, 01 Nov 2006 23:24:55 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:to:subject:cc:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=E8Akdz/MzgbwYX5oR1B4hTQijlJQ2hjcL0DeX7ciwh2cHK2h3gc1GzPcfBNLW+Oi+GbGfj/LBQRLgLZ8OYUG1DbD/vbZ9FIpjYoXoNqj7hL1WpGPIaM1EegYUtzZ15zglUtl1AZnZneG/ht7PuMVf4WE80cKRpNydkenbdUiH8s=
+Received: by 10.66.216.6 with SMTP id o6mr162276ugg.1162452295152;
+	Wed, 01 Nov 2006 23:24:55 -0800 (PST)
+Received: by 10.66.218.11 with HTTP; Wed, 1 Nov 2006 23:24:55 -0800 (PST)
+Message-ID: <7e62748d0611012324k473c2882lb429593ef5b4e3f5@mail.gmail.com>
+Date: Thu, 2 Nov 2006 16:24:55 +0900
+From: "Brandon Sho" <borochan@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha1; protocol="application/pgp-signature"
-Subject: Re: [PATCH] generic ELF loading #3
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Cc: henman@it.to-be.co.jp
+Subject: configure failure
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,51 +43,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Nov 2006 12:47:47 -0000
+X-List-Received-Date: Thu, 02 Nov 2006 07:24:58 -0000
 
---=-=-=
-Content-Transfer-Encoding: quoted-printable
+Current status of grub2 (October Snapshot)  on cygwin:
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+Error:   --> configure failure
+Note: This same error was reported on cygwin last year !!
 
-> --- grub2-cvs.orig/include/grub/types.h	2006-10-31 19:06:47.000000000 -06=
-00
-> +++ grub2-cvs/include/grub/types.h	2006-10-31 19:06:58.000000000 -0600
-> @@ -23,6 +23,8 @@
->  #include <config.h>
->  #include <grub/cpu/types.h>
->=20=20
-> +#define __unused __attribute__ ((unused))
-> +
+I would like to get it fixed now.   Here are the details:
 
-First when I saw this it made me wanna comment on it, and tell you
-that defines should all be in uppercase.  But then I poked through the
-code, and saw the usage of it, and it looked quite nice, with the
-exception of the __-prefix.  There are a lot of "common" words that
-are keywords in C; inline, const and auto for example.  Maybe we
-should make "unused" a reserved keyword in GRUB?  That would allow
-us to write code like;
+----------------  Below are the last 2 lines output by the
+---- grub2 configure script, before it commits harakiri.
+checking whether objcopy works for absolute addresses... no
+configure: error: GRUB requires a working absolute objcopy; upgrade
+your binutils
+----------------
 
-  int
-  grub_foo (int x, unused int foo)
-  {
-    ...
-  }
+The "upgrade your binutils" in the error message is certainly
+inappropriate, becuase I have a reasonable new version.  To wit: GNU
+objcopy 2.17.50 20060817.   And you shouldn't require anything newer
+than that.
 
-Just a thought.  Otherwise your patch looked just fine Hollis.
+Is it possible that the configure script testing for absoluteness is wrong?
+Or that cygwin can not handle absolutes (which is nonsense since thats
+machine level).
 
-~j
+Please look into this GRUB2  build failure.  I'll help you to setup a
+cygwin system if you wnat to duplicate this.. or test for you here, if
+you give me some clues.
 
---=-=-=
-Content-Type: application/pgp-signature
+I await your considered response.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2.2 (GNU/Linux)
-
-iD8DBQBFSJer3CqIy3K3X2ERAilHAKDNPg7B1wRGJzs2R09LnzcRrKlMlgCgoMbN
-GWtPq2uE22E7BvwkwlmM1Rw=
-=eZKz
------END PGP SIGNATURE-----
---=-=-=--
+Thanks,
+   d.j.
 
 
