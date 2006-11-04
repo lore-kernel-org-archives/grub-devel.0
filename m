@@ -1,36 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gg7xR-0001et-D8
-	for mharc-grub-devel@gnu.org; Fri, 03 Nov 2006 17:56:17 -0500
+	id 1GgCQn-0001t0-Il
+	for mharc-grub-devel@gnu.org; Fri, 03 Nov 2006 22:42:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gg7xP-0001c1-Gv
-	for grub-devel@gnu.org; Fri, 03 Nov 2006 17:56:15 -0500
+	id 1GgCQl-0001sg-4E
+	for grub-devel@gnu.org; Fri, 03 Nov 2006 22:42:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gg7xO-0001aG-0u
-	for grub-devel@gnu.org; Fri, 03 Nov 2006 17:56:14 -0500
+	id 1GgCQj-0001sI-8N
+	for grub-devel@gnu.org; Fri, 03 Nov 2006 22:42:50 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gg7xN-0001Zz-Sc
-	for grub-devel@gnu.org; Fri, 03 Nov 2006 17:56:13 -0500
-Received: from [66.111.4.25] (helo=out1.smtp.messagingengine.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gg7xN-0006Fq-Gm
-	for grub-devel@gnu.org; Fri, 03 Nov 2006 17:56:13 -0500
-Received: from db2.internal (db2.internal [10.202.2.12])
-	by frontend1.messagingengine.com (Postfix) with ESMTP id BAFBCDC01D8
-	for <grub-devel@gnu.org>; Fri,  3 Nov 2006 17:56:11 -0500 (EST)
-Received: from heartbeat2.messagingengine.com ([10.202.2.161])
-	by db2.internal (MEProxy); Fri, 03 Nov 2006 17:56:13 -0500
-X-Sasl-enc: UYuLw2xSTSlaetpbpJDX047k3aJXa2O0m33fx/Hqb+os 1162594573
-Received: from basalt.austin.ibm.com (bi01p1.co.us.ibm.com [32.97.110.142])
-	by mail.messagingengine.com (Postfix) with ESMTP id 774E6138F2
-	for <grub-devel@gnu.org>; Fri,  3 Nov 2006 17:56:13 -0500 (EST)
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GgCQj-0001sF-5o
+	for grub-devel@gnu.org; Fri, 03 Nov 2006 22:42:49 -0500
+Received: from [195.54.107.73] (helo=mxfep02.bredband.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GgCQi-0005Ed-Bh
+	for grub-devel@gnu.org; Fri, 03 Nov 2006 22:42:48 -0500
+Received: from ironport2.bredband.com ([195.54.107.84] [195.54.107.84])
+	by mxfep02.bredband.com with ESMTP
+	id <20061104034247.OAZ9734.mxfep02.bredband.com@ironport2.bredband.com>
+	for <grub-devel@gnu.org>; Sat, 4 Nov 2006 04:42:47 +0100
+Received: from c-e8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
+	localhost.localdomain) ([213.113.223.232])
+	by ironport2.bredband.com with ESMTP; 04 Nov 2006 04:42:47 +0100
+From: Johan Rydberg <jrydberg@night.trouble.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain
-Date: Fri, 03 Nov 2006 16:56:10 -0600
-Message-Id: <1162594570.14609.27.camel@basalt.austin.ibm.com>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
-Content-Transfer-Encoding: 7bit
-Subject: grub_read_file with len==0
+References: <1162344225.8547.81.camel@basalt.austin.ibm.com>
+	<87ejsnxrh7.fsf@night.trouble.net>
+	<1162586752.14609.17.camel@basalt.austin.ibm.com>
+Date: Sat, 04 Nov 2006 04:44:17 +0100
+In-Reply-To: <1162586752.14609.17.camel@basalt.austin.ibm.com> (Hollis
+	Blanchard's message of "Fri, 03 Nov 2006 14:45:52 -0600")
+Message-ID: <87velvx4dq.fsf@night.trouble.net>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+Subject: Re: __unused
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,18 +46,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Nov 2006 22:56:15 -0000
+X-List-Received-Date: Sat, 04 Nov 2006 03:42:51 -0000
 
-grub_read_file() has this in it:
-        if (len == 0 || len > file->size - file->offset)
-        	len = file->size - file->offset;
+--=-=-=
 
-This is a curious divergence from read(2), and bit me when loading an
-ELF segment with 0 p_filesz but non-0 p_memsz.
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-Could we remove it? Why is it there in the first place?
+>>   int
+>>   grub_foo (int x, unused int foo)
+>>   {
+>>     ...
+>>   }
+>
+> I believe gcc attributes can't be used as naturally as this; it would
+> have to be "int unused foo" or "int unused *foo" (from memory).
 
--Hollis
+jrydberg@fauna:~/tmp/t5 $ gcc -Dunused= -Wall -Wunused-parameter -O2 -c t1.c
+t1.c: In function 'foo':
+t1.c:6: warning: unused parameter 'x'
+t1.c:6: warning: unused parameter 'baz'
+jrydberg@fauna:~/tmp/t5 $ gcc -Wall -Wunused-parameter -O2 -c t1.c
+t1.c: In function 'foo':
+t1.c:6: warning: unused parameter 'x'
+jrydberg@fauna:~/tmp/t5 $ cat t1.c
+#ifndef unused
+# define unused __attribute__((unused))
+#endif
+int
+foo (int x, unused int baz)
+{
+  return 0;
+}
 
+~j
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQBFTAyU3CqIy3K3X2ERAvu3AKDWOJoqiV+07yXgRRW/lEL6/eUm/QCeI8iH
+kQK6I6Uq+n03hwrvNRocZFs=
+=Dqpr
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
