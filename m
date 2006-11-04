@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GgCQn-0001t0-Il
-	for mharc-grub-devel@gnu.org; Fri, 03 Nov 2006 22:42:53 -0500
+	id 1GgMec-0007mC-W6
+	for mharc-grub-devel@gnu.org; Sat, 04 Nov 2006 09:37:51 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GgCQl-0001sg-4E
-	for grub-devel@gnu.org; Fri, 03 Nov 2006 22:42:51 -0500
+	id 1GgMea-0007lH-Ua
+	for grub-devel@gnu.org; Sat, 04 Nov 2006 09:37:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GgCQj-0001sI-8N
-	for grub-devel@gnu.org; Fri, 03 Nov 2006 22:42:50 -0500
+	id 1GgMeY-0007kD-93
+	for grub-devel@gnu.org; Sat, 04 Nov 2006 09:37:48 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GgCQj-0001sF-5o
-	for grub-devel@gnu.org; Fri, 03 Nov 2006 22:42:49 -0500
-Received: from [195.54.107.73] (helo=mxfep02.bredband.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GgCQi-0005Ed-Bh
-	for grub-devel@gnu.org; Fri, 03 Nov 2006 22:42:48 -0500
-Received: from ironport2.bredband.com ([195.54.107.84] [195.54.107.84])
-	by mxfep02.bredband.com with ESMTP
-	id <20061104034247.OAZ9734.mxfep02.bredband.com@ironport2.bredband.com>
-	for <grub-devel@gnu.org>; Sat, 4 Nov 2006 04:42:47 +0100
-Received: from c-e8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
-	localhost.localdomain) ([213.113.223.232])
-	by ironport2.bredband.com with ESMTP; 04 Nov 2006 04:42:47 +0100
-From: Johan Rydberg <jrydberg@night.trouble.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GgMeY-0007k7-4J
+	for grub-devel@gnu.org; Sat, 04 Nov 2006 09:37:46 -0500
+Received: from [212.27.42.29] (helo=smtp3-g19.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GgMeY-0002Mt-2w
+	for grub-devel@gnu.org; Sat, 04 Nov 2006 09:37:46 -0500
+Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
+	by smtp3-g19.free.fr (Postfix) with ESMTP id B026947F35
+	for <grub-devel@gnu.org>; Sat,  4 Nov 2006 15:37:44 +0100 (CET)
+Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
+	id 1GgMh4-0000fA-00
+	for <grub-devel@gnu.org>; Sat, 04 Nov 2006 15:40:22 +0100
+Date: Sat, 4 Nov 2006 15:40:22 +0100
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1162344225.8547.81.camel@basalt.austin.ibm.com>
-	<87ejsnxrh7.fsf@night.trouble.net>
-	<1162586752.14609.17.camel@basalt.austin.ibm.com>
-Date: Sat, 04 Nov 2006 04:44:17 +0100
-In-Reply-To: <1162586752.14609.17.camel@basalt.austin.ibm.com> (Hollis
-	Blanchard's message of "Fri, 03 Nov 2006 14:45:52 -0600")
-Message-ID: <87velvx4dq.fsf@night.trouble.net>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha1; protocol="application/pgp-signature"
-Subject: Re: __unused
+Message-ID: <20061104144022.GB2513@saphi>
+References: <1161892715.17811.33.camel@basalt.austin.ibm.com>
+	<200610302020.55320.okuji@enbug.org> <20061030202421.GA2518@saphi>
+	<200611022052.02951.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <200611022052.02951.okuji@enbug.org>
+User-Agent: Mutt/1.5.6+20040907i
+From: Tristan Gingold <tgingold@free.fr>
+Subject: Re: some multiboot2 comments
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,50 +44,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Nov 2006 03:42:51 -0000
+X-List-Received-Date: Sat, 04 Nov 2006 14:37:49 -0000
 
---=-=-=
+On Thu, Nov 02, 2006 at 09:52:02PM +0200, Yoshinori K. Okuji wrote:
+> On Monday 30 October 2006 21:24, Tristan Gingold wrote:
+> > The best raison is to have a unified method to identify a module.  IMHO the
+> > argument line is to be interpreted only by the module.
+> >
+> > You know all the parameters can be put into the command line...
+> 
+> So you don't want to mix up arguments to a module itself and arguments to a 
+> kernel. This makes sense. Can you propose how to pass this information 
+> exactly?
+Using the multiboot draft, we may add new K/L/D fields within the module KLD.
 
-Hollis Blanchard <hollis@penguinppc.org> writes:
+> BTW, raison is French. ;)
+I am not very sure...
 
->>   int
->>   grub_foo (int x, unused int foo)
->>   {
->>     ...
->>   }
->
-> I believe gcc attributes can't be used as naturally as this; it would
-> have to be "int unused foo" or "int unused *foo" (from memory).
-
-jrydberg@fauna:~/tmp/t5 $ gcc -Dunused= -Wall -Wunused-parameter -O2 -c t1.c
-t1.c: In function 'foo':
-t1.c:6: warning: unused parameter 'x'
-t1.c:6: warning: unused parameter 'baz'
-jrydberg@fauna:~/tmp/t5 $ gcc -Wall -Wunused-parameter -O2 -c t1.c
-t1.c: In function 'foo':
-t1.c:6: warning: unused parameter 'x'
-jrydberg@fauna:~/tmp/t5 $ cat t1.c
-#ifndef unused
-# define unused __attribute__((unused))
-#endif
-int
-foo (int x, unused int baz)
-{
-  return 0;
-}
-
-~j
-
---=-=-=
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2.2 (GNU/Linux)
-
-iD8DBQBFTAyU3CqIy3K3X2ERAvu3AKDWOJoqiV+07yXgRRW/lEL6/eUm/QCeI8iH
-kQK6I6Uq+n03hwrvNRocZFs=
-=Dqpr
------END PGP SIGNATURE-----
---=-=-=--
+Tristan.
 
 
