@@ -1,37 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GgMec-0007mC-W6
-	for mharc-grub-devel@gnu.org; Sat, 04 Nov 2006 09:37:51 -0500
+	id 1GgpU7-0003at-Oy
+	for mharc-grub-devel@gnu.org; Sun, 05 Nov 2006 16:24:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GgMea-0007lH-Ua
-	for grub-devel@gnu.org; Sat, 04 Nov 2006 09:37:48 -0500
+	id 1GgpU6-0003Yr-AA
+	for grub-devel@gnu.org; Sun, 05 Nov 2006 16:24:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GgMeY-0007kD-93
-	for grub-devel@gnu.org; Sat, 04 Nov 2006 09:37:48 -0500
+	id 1GgpU2-0003Qz-3l
+	for grub-devel@gnu.org; Sun, 05 Nov 2006 16:24:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GgMeY-0007k7-4J
-	for grub-devel@gnu.org; Sat, 04 Nov 2006 09:37:46 -0500
-Received: from [212.27.42.29] (helo=smtp3-g19.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GgMeY-0002Mt-2w
-	for grub-devel@gnu.org; Sat, 04 Nov 2006 09:37:46 -0500
-Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
-	by smtp3-g19.free.fr (Postfix) with ESMTP id B026947F35
-	for <grub-devel@gnu.org>; Sat,  4 Nov 2006 15:37:44 +0100 (CET)
-Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
-	id 1GgMh4-0000fA-00
-	for <grub-devel@gnu.org>; Sat, 04 Nov 2006 15:40:22 +0100
-Date: Sat, 4 Nov 2006 15:40:22 +0100
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20061104144022.GB2513@saphi>
-References: <1161892715.17811.33.camel@basalt.austin.ibm.com>
-	<200610302020.55320.okuji@enbug.org> <20061030202421.GA2518@saphi>
-	<200611022052.02951.okuji@enbug.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GgpU1-0003Qg-TU
+	for grub-devel@gnu.org; Sun, 05 Nov 2006 16:24:49 -0500
+Received: from [66.249.92.174] (helo=ug-out-1314.google.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GgpU1-00050L-S4
+	for grub-devel@gnu.org; Sun, 05 Nov 2006 16:24:50 -0500
+Received: by ug-out-1314.google.com with SMTP id j3so804038ugf
+	for <grub-devel@gnu.org>; Sun, 05 Nov 2006 13:24:48 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=bV1fUwiGoangqO3jrTsrvOOr7XFEtdnmwYcsbuhCab9M3JmXi27BKTn8q3psar5pBHutzYAwaDBzJR5soGS23d+5SDfB47JZvjxB3INH6MbHwFNvI1Rl8fCzPo25VIDAa3k1UqqF73jGuiVMlM8u28L9G3Pz1hXw9L18G3dogOc=
+Received: by 10.67.22.7 with SMTP id z7mr6289715ugi.1162761888602;
+	Sun, 05 Nov 2006 13:24:48 -0800 (PST)
+Received: by 10.67.92.18 with HTTP; Sun, 5 Nov 2006 13:24:48 -0800 (PST)
+Message-ID: <1d09f8b80611051324j51002aco39be9d26194bc18f@mail.gmail.com>
+Date: Sun, 5 Nov 2006 16:24:48 -0500
+From: "Will Buik" <willbuik@gmail.com>
+To: grub-devel@gnu.org
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <200611022052.02951.okuji@enbug.org>
-User-Agent: Mutt/1.5.6+20040907i
-From: Tristan Gingold <tgingold@free.fr>
-Subject: Re: some multiboot2 comments
+Subject: Cross compiling GRUB 1.95
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,23 +42,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Nov 2006 14:37:49 -0000
+X-List-Received-Date: Sun, 05 Nov 2006 21:24:54 -0000
 
-On Thu, Nov 02, 2006 at 09:52:02PM +0200, Yoshinori K. Okuji wrote:
-> On Monday 30 October 2006 21:24, Tristan Gingold wrote:
-> > The best raison is to have a unified method to identify a module.  IMHO the
-> > argument line is to be interpreted only by the module.
-> >
-> > You know all the parameters can be put into the command line...
-> 
-> So you don't want to mix up arguments to a module itself and arguments to a 
-> kernel. This makes sense. Can you propose how to pass this information 
-> exactly?
-Using the multiboot draft, we may add new K/L/D fields within the module KLD.
+I am trying to cross compile GRUB 1.95 from an i686 linux system to an
+i686 linux uclibc system.  However, when I run the configure script I
+get the error:
 
-> BTW, raison is French. ;)
-I am not very sure...
+checking if GCC has the regparm=3 bug... configure: error: cannot run
+test program while cross compiling
 
-Tristan.
+How can I bypass this test or otherwise get it to compile?
 
 
