@@ -1,44 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GjhVn-0006WF-7s
-	for mharc-grub-devel@gnu.org; Mon, 13 Nov 2006 14:30:31 -0500
+	id 1GjjOQ-0008Pj-0n
+	for mharc-grub-devel@gnu.org; Mon, 13 Nov 2006 16:31:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GjhVl-0006UO-3R
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 14:30:29 -0500
+	id 1GjjOO-0008PW-AI
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 16:31:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GjhVj-0006TG-II
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 14:30:28 -0500
+	id 1GjjOL-0008Oh-Ux
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 16:30:58 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43)
-	id 1GjhVh-0006S9-7j; Mon, 13 Nov 2006 14:30:25 -0500
-Received: from [212.247.155.140] (helo=swip.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52)
-	id 1GjhVe-0006Lh-Or; Mon, 13 Nov 2006 14:30:22 -0500
-X-T2-Posting-ID: dCnToGxhL58ot4EWY8b+QGwMembwLoz1X2yB7MdtIiA=
-X-Cloudmark-Score: 0.000000 []
-Received: from [83.179.88.5] (HELO bouh.famille.thibault.fr)
-	by mailfe13.swip.net (CommuniGate Pro SMTP 5.0.12)
-	with ESMTPS id 157012239; Mon, 13 Nov 2006 19:45:03 +0100
-Received: from samy by bouh.famille.thibault.fr with local (Exim 4.63)
-	(envelope-from <samuel.thibault@ens-lyon.org>)
-	id 1GjgnQ-0001hd-Nn; Mon, 13 Nov 2006 19:44:41 +0100
-Date: Mon, 13 Nov 2006 19:44:38 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
-To: Thomas Schwinge <tschwinge@gnu.org>
-Message-ID: <20061113184437.GA6529@bouh.residence.ens-lyon.fr>
-Mail-Followup-To: Thomas Schwinge <tschwinge@gnu.org>, bug-hurd@gnu.org,
-	grub-devel@gnu.org
-References: <20061108214054.GU32338@fencepost>
-	<20061108221419.GA19550@bouh.residence.ens-lyon.fr>
-	<20061108223620.GV32338@fencepost>
-	<20061113182953.GC6859@fencepost>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GjjOL-0008Oe-Ow
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 16:30:57 -0500
+Received: from [80.239.54.98] (helo=kunder.interhost.no)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GjjOL-0000q8-Ii
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 16:30:57 -0500
+Received: from [193.71.127.102] (helo=[10.10.10.248])
+	by kunder.interhost.no with esmtpsa (TLSv1:DHE-RSA-AES256-SHA:256)
+	(Exim 4.63) (envelope-from <ace@sannes.org>) id 1GjjPP-0007qk-54
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:32:03 +0100
+Message-ID: <4558E3F5.8050601@sannes.org>
+Date: Mon, 13 Nov 2006 22:30:29 +0100
+From: =?ISO-8859-1?Q?Asbj=F8rn_Sannes?= <ace@sannes.org>
+User-Agent: Thunderbird 1.5.0.8 (X11/20061111)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20061113182953.GC6859@fencepost>
-User-Agent: Mutt/1.5.12-2006-07-14
-Cc: grub-devel@gnu.org, bug-hurd@gnu.org
-Subject: Re: Stack protection via GCC's `-fstack-protector'
+Subject: Editing while booting 1.95
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,16 +39,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Nov 2006 19:30:29 -0000
+X-List-Received-Date: Mon, 13 Nov 2006 21:31:00 -0000
 
-Hi,
+Trying out 1.95 I hit a problem, it seems that if I edit any text with 
+'e'dit while booting it won't load the initrd image.. So, I noticed this 
+when removing vga=1 in the linux line there..
 
-Thomas Schwinge, le Mon 13 Nov 2006 19:29:53 +0100, a écrit :
-> +unsigned int __stack_chk_guard = 12345;
+Anyways, when it doesn't work (I have edited something on boot) the 
+kernel says (typed, probably errors):
+VFS: Cannot open root device "neutron/root" or unknown-block(0,0)
+Please append a correct "root=" boot option
+Kernel Panic - not syncing: VFS: Unable to mount root fs on 
+unkown-block(0,0)
 
-I'd say this should be something like a value with higher bits set, so
-that it wouldn't be a valid pointer, even for reading.
+Initrd isn't loaded before the kernel panic, so I'm guessing that is the 
+problem.
 
-Samuel
+menu.cfg:
+
+set timeout=10
+set default=0
+
+menuentry "Gentoo Linux Default" {
+       set root=(neutron-boot)
+       linux /vmlinuz dolvm2 root=/dev/neutron/root ramdisk=16384 vga=1
+       initrd /initramfs-genkernel-x86_64-2.6.18-gentoo-r1
+}
+
+
+got a couple of more menuentries, but they are more or less the same.
+
+About my setup, amd64 computer .. actually, if you need any information 
+just ask :)
+
+oh, I'm using lvm and it works, except if I have a lvm mirror volume .. 
+then I have to use either mirror and not the device itself, anyone know 
+if it is going to be supported?
+
+Mvh,
+Asbjørn Sannes
+
 
 
