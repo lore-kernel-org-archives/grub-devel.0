@@ -1,33 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gjgtp-0000uG-Vp
-	for mharc-grub-devel@gnu.org; Mon, 13 Nov 2006 13:51:18 -0500
+	id 1GjhVn-0006WF-7s
+	for mharc-grub-devel@gnu.org; Mon, 13 Nov 2006 14:30:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gjgto-0000si-5Z
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 13:51:16 -0500
+	id 1GjhVl-0006UO-3R
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 14:30:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gjgtm-0000r3-Gb
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 13:51:15 -0500
+	id 1GjhVj-0006TG-II
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 14:30:28 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gjgtm-0000qw-A5
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 13:51:14 -0500
-Received: from [66.163.179.223] (helo=web36109.mail.mud.yahoo.com)
-	by monty-python.gnu.org with smtp (Exim 4.52) id 1Gjgtm-0007qw-7U
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 13:51:14 -0500
-Received: (qmail 8209 invoked by uid 60001); 13 Nov 2006 18:51:12 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:Received:Date:From:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=Nuhdm0NC4CcC0zHgvMpWvA4ASDfW9KeuPlYO0tmncXghfaBGLoFdw+s7ymG8vHNZidPGiM/q7gf5sYTLpigBWs8qU1pdWGrWaNGsp/EfqXicAHuBWfAS0lUzCevVzX05WjwWBdHe9eTlkjdN9d71N9+rLx0iIeXJ+mF0Kvf/ZnM=
-	; 
-Message-ID: <20061113185112.8207.qmail@web36109.mail.mud.yahoo.com>
-Received: from [199.103.25.106] by web36109.mail.mud.yahoo.com via HTTP;
-	Mon, 13 Nov 2006 10:51:12 PST
-Date: Mon, 13 Nov 2006 10:51:12 -0800 (PST)
-From: Andrey Shuvikov <mr_hyro@yahoo.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1GjhVh-0006S9-7j; Mon, 13 Nov 2006 14:30:25 -0500
+Received: from [212.247.155.140] (helo=swip.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52)
+	id 1GjhVe-0006Lh-Or; Mon, 13 Nov 2006 14:30:22 -0500
+X-T2-Posting-ID: dCnToGxhL58ot4EWY8b+QGwMembwLoz1X2yB7MdtIiA=
+X-Cloudmark-Score: 0.000000 []
+Received: from [83.179.88.5] (HELO bouh.famille.thibault.fr)
+	by mailfe13.swip.net (CommuniGate Pro SMTP 5.0.12)
+	with ESMTPS id 157012239; Mon, 13 Nov 2006 19:45:03 +0100
+Received: from samy by bouh.famille.thibault.fr with local (Exim 4.63)
+	(envelope-from <samuel.thibault@ens-lyon.org>)
+	id 1GjgnQ-0001hd-Nn; Mon, 13 Nov 2006 19:44:41 +0100
+Date: Mon, 13 Nov 2006 19:44:38 +0100
+From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+To: Thomas Schwinge <tschwinge@gnu.org>
+Message-ID: <20061113184437.GA6529@bouh.residence.ens-lyon.fr>
+Mail-Followup-To: Thomas Schwinge <tschwinge@gnu.org>, bug-hurd@gnu.org,
+	grub-devel@gnu.org
+References: <20061108214054.GU32338@fencepost>
+	<20061108221419.GA19550@bouh.residence.ens-lyon.fr>
+	<20061108223620.GV32338@fencepost>
+	<20061113182953.GC6859@fencepost>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Subject: grub-mkimage
+In-Reply-To: <20061113182953.GC6859@fencepost>
+User-Agent: Mutt/1.5.12-2006-07-14
+Cc: grub-devel@gnu.org, bug-hurd@gnu.org
+Subject: Re: Stack protection via GCC's `-fstack-protector'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,44 +51,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Nov 2006 18:51:16 -0000
+X-List-Received-Date: Mon, 13 Nov 2006 19:30:29 -0000
 
-Hello,
+Hi,
 
-I was looking into how grub2 works and noticed that in
-the load list in grub2/boot/i386/pc/diskboot.S sector
-number is 8-byte integer, while 
-grub2/util/i386/pc/grub-mkimage.c sets the number of
-sectors to load at 4-byte offset. Because of this it
-actually patches upper part of the sector rather than
-number of sectors.
+Thomas Schwinge, le Mon 13 Nov 2006 19:29:53 +0100, a écrit :
+> +unsigned int __stack_chk_guard = 12345;
 
-This is the changes I've made:
+I'd say this should be something like a value with higher bits set, so
+that it wouldn't be a valid pointer, even for reading.
 
-======================================================
---- grub-mkimage.old  Mon May 08 14:29:10 2006
-+++ grub-mkimage.c  Mon Nov 13 13:41:01 2006
-@@ -143,7 +143,7 @@ generate_image (const char *dir,
-FILE *o
-   
-   /* i386 is a little endian architecture.  */
-   *((grub_uint16_t *) (boot_img +
-GRUB_DISK_SECTOR_SIZE
--          - GRUB_BOOT_MACHINE_LIST_SIZE + 4))
-+          - GRUB_BOOT_MACHINE_LIST_SIZE + 8))
-     = grub_cpu_to_le16 (num);
- 
-   grub_util_write_image (boot_img, boot_size, out);
-======================================================
-
-Sincerely,
-Andrey Shuvikov
-
-
- 
-____________________________________________________________________________________
-Yahoo! Music Unlimited
-Access over 1 million songs.
-http://music.yahoo.com/unlimited
+Samuel
 
 
