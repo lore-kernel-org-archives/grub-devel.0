@@ -1,38 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gjouj-0006CV-7D
-	for mharc-grub-devel@gnu.org; Mon, 13 Nov 2006 22:24:45 -0500
+	id 1GjpAC-00004u-Sq
+	for mharc-grub-devel@gnu.org; Mon, 13 Nov 2006 22:40:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gjoui-0006CK-It
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:24:44 -0500
+	id 1GjpAB-0008VY-7i
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:40:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gjouf-0006C0-Rv
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:24:43 -0500
+	id 1GjpAA-0008V2-7q
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:40:42 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gjouf-0006Bl-Iv
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:24:41 -0500
-Received: from [199.232.41.67] (helo=mx20.gnu.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1Gjouf-0002gP-De
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:24:41 -0500
-Received: from [207.69.195.66] (helo=pop-canoe.atl.sa.earthlink.net)
-	by mx20.gnu.org with esmtp (Exim 4.52) id 1Gjoue-0003RP-ID
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:24:40 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GjpA9-0008Um-SI
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:40:42 -0500
+Received: from [207.69.195.69] (helo=pop-savannah.atl.sa.earthlink.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GjpA9-0002j7-Ah
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:40:41 -0500
 Received: from user-0vvdf2d.cable.mindspring.com ([63.246.188.77]
 	helo=diesel.unsanctioned.org)
-	by pop-canoe.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
-	id 1Gjoub-0002aW-00
-	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:24:37 -0500
+	by pop-savannah.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
+	id 1GjpA8-0002YS-00
+	for grub-devel@gnu.org; Mon, 13 Nov 2006 22:40:40 -0500
 From: Hollis Blanchard <hollis@penguinppc.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1d09f8b80611051324j51002aco39be9d26194bc18f@mail.gmail.com>
-References: <1d09f8b80611051324j51002aco39be9d26194bc18f@mail.gmail.com>
+In-Reply-To: <e4843e530611060107v23a5499fo5b11593ce3924c3f@mail.gmail.com>
+References: <e4843e530611060107v23a5499fo5b11593ce3924c3f@mail.gmail.com>
 Content-Type: text/plain
-Date: Mon, 13 Nov 2006 21:24:37 -0600
-Message-Id: <1163474677.30879.19.camel@diesel>
+Date: Mon, 13 Nov 2006 21:40:39 -0600
+Message-Id: <1163475639.30879.25.camel@diesel>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
 Content-Transfer-Encoding: 7bit
-Subject: Re: Cross compiling GRUB 1.95
+Subject: Re: does disk geometry depend on partition table?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,135 +41,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Nov 2006 03:24:44 -0000
+X-List-Received-Date: Tue, 14 Nov 2006 03:40:44 -0000
 
-On Sun, 2006-11-05 at 16:24 -0500, Will Buik wrote:
-> I am trying to cross compile GRUB 1.95 from an i686 linux system to an
-> i686 linux uclibc system.  However, when I run the configure script I
-> get the error:
+On Mon, 2006-11-06 at 17:07 +0800, Zhixu Liu wrote:
+> Hi, all, 
 > 
-> checking if GCC has the regparm=3 bug... configure: error: cannot run
-> test program while cross compiling
+> We encounter a strange problem recently. In short, following is the
+> output of geometry of
+> hd0 in situation with correct partition in disk and without partition
+> in disk.
+> When with correct partition table in disk hd0:
 > 
-> How can I bypass this test or otherwise get it to compile?
+>     grub> geometry (hd0)
+>     drive 0x80: C/H/S = 500/16/32, The number of sectors = 256000, LBA
+>
+> When without partition table in disk hd0:
+>     grub> geometry (hd0)
+>     drive 0x80: C/H/S = 126/32/63, The number of sectors = 256000, LBA
+> 
+> The former is correct! However, it's strange that the disk geometry
+> depend on the partition table?!
+> Maybe this is due to a buggy BIOS implementation. We also check the
+> code in disk/i386/pc/biosdisk.c
+> or (stage2/bios.c) for grub-0.97, and for code in function
+> grub_biosdisk_open (or get_diskinfo in grub-0.97), 
+> there is a standard int13 check of disk after check with ext int13, 
+> 
+>   if(drive & 0x80) {
+>      ...
+>     version = grub_biosdisk_check_int13_extension(); 
+>       if(version) {
+>          grub_biosdisk_get_diskinfo_int13_extensions();
+>       }
+>    }
+> 
+>    grub_biosdisk_get_diskinfo_standard()
+> 
+> We're wondering does it really need to call
+> grub_biosdisk_get_diskinfo_standard() again if we have get the
+> necessary information 
+> from ext int13? I think we call the later only if ext int13 failed for
+> some reason. Especially in our case the code should be . 
+> 
+>   if(drive & 0x80) {
+>      ...
+>     version = grub_biosdisk_check_int13_extension();
+>       if(version) {
+>          grub_biosdisk_get_diskinfo_int13_extensions();
+>       } else {
+>          grub_biosdisk_get_diskinfo_standard()
+>       }
+>    }
+> 
+> and it do works!
 
-Hmm. From the documentation
-(http://www.gnu.org/software/autoconf/manual/html_node/Runtime.html), I
-would expect something like the following to work:
+Thanks for your report, Zhixu. Does this patch work?
 
-Index: aclocal.m4
+Index: disk/i386/pc/biosdisk.c
 ===================================================================
-RCS file: /cvsroot/grub/grub2/aclocal.m4,v
-retrieving revision 1.5
-diff -u -p -r1.5 aclocal.m4
---- aclocal.m4  13 Aug 2005 18:44:14 -0000      1.5
-+++ aclocal.m4  14 Nov 2006 03:14:21 -0000
-@@ -327,6 +327,7 @@ main (void)
- }
- ]])],
-        [grub_cv_i386_check_nested_functions=no],
-+       [grub_cv_i386_check_nested_functions=yes],
-        [grub_cv_i386_check_nested_functions=yes])])
+RCS file: /cvsroot/grub/grub2/disk/i386/pc/biosdisk.c,v
+retrieving revision 1.9
+diff -u -p -r1.9 biosdisk.c
+--- disk/i386/pc/biosdisk.c     29 Jul 2006 10:11:01 -0000      1.9
++++ disk/i386/pc/biosdisk.c     14 Nov 2006 03:39:47 -0000
+@@ -133,21 +133,24 @@ grub_biosdisk_open (const char *name, gr
+        }
+     }
 
- AC_MSG_RESULT([$grub_cv_i386_check_nested_functions])
-
-Even worse though, it seems this test is totally ignored -- regparm(2)
-is always used, no matter the outcome. So perhaps we should do this
-instead:
-
-Index: aclocal.m4
-===================================================================
-RCS file: /cvsroot/grub/grub2/aclocal.m4,v
-retrieving revision 1.5
-diff -u -p -r1.5 aclocal.m4
---- aclocal.m4  13 Aug 2005 18:44:14 -0000      1.5
-+++ aclocal.m4  14 Nov 2006 03:17:44 -0000
-@@ -291,55 +291,3 @@ else
- fi
- ])
-
--dnl Check if the C compiler has a bug while using nested functions when
--dnl mregparm is used on the i386.  Some gcc versions do not pass the third
--dnl parameter correctly to the nested function.
--dnl Written by Marco Gerards.
--AC_DEFUN(grub_I386_CHECK_REGPARM_BUG,
--[AC_REQUIRE([AC_PROG_CC])
--AC_MSG_CHECKING([if GCC has the regparm=3 bug])
--AC_CACHE_VAL(grub_cv_i386_check_nested_functions,
--[AC_RUN_IFELSE([AC_LANG_SOURCE(
--[[
--static int
--test (int *n)
--{
--  return *n == -1;
--}
--
--static int
--testfunc (int __attribute__ ((__regparm__ (3))) (*hook) (int a, int b, int *c))-{
--  int a = 0;
--  int b = 0;
--  int c = -1;
--  return hook (a, b, &c);
--}
--
--int
--main (void)
--{
--  int __attribute__ ((__regparm__ (3))) nestedfunc (int a, int b, int *c)
--    {
--      return a == b && test (c);
+-  if (grub_biosdisk_get_diskinfo_standard (drive,
+-                                          &data->cylinders,
+-                                          &data->heads,
+-                                          &data->sectors) != 0)
++  if (! total_sectors)
+     {
+-      grub_free (data);
+-      return grub_error (GRUB_ERR_BAD_DEVICE, "cannot get C/H/S values");
 -    }
--  return testfunc (nestedfunc) ? 0 : 1;
--}
--]])],
--       [grub_cv_i386_check_nested_functions=no],
--       [grub_cv_i386_check_nested_functions=yes])])
++      /* FDD, or HDD without int13 extensions.  */
++      if (grub_biosdisk_get_diskinfo_standard (drive,
++                                              &data->cylinders,
++                                              &data->heads,
++                                              &data->sectors) != 0)
++       {
++         grub_free (data);
++         return grub_error (GRUB_ERR_BAD_DEVICE, "cannot get C/H/S values");
++       }
+
+-  if (! total_sectors)
+-    total_sectors = data->cylinders * data->heads * data->sectors;
++      total_sectors = data->cylinders * data->heads * data->sectors;
++    }
+
+   disk->total_sectors = total_sectors;
+   disk->data = data;
 -
--AC_MSG_RESULT([$grub_cv_i386_check_nested_functions])
--
--if test "x$grub_cv_i386_check_nested_functions" = xyes; then
--  AC_DEFINE([NESTED_FUNC_ATTR],
--       [__attribute__ ((__regparm__ (2)))],
--       [Catch gcc bug])
--else
--dnl Unfortunately, the above test does not detect a bug in gcc-4.0.
--dnl So use regparm 2 until a better test is found.
--  AC_DEFINE([NESTED_FUNC_ATTR],
--       [__attribute__ ((__regparm__ (2)))],
--       [Catch gcc bug])
--fi
--])
-Index: configure.ac
-===================================================================
-RCS file: /cvsroot/grub/grub2/configure.ac,v
-retrieving revision 1.33
-diff -u -p -r1.33 configure.ac
---- configure.ac        12 Jul 2006 20:42:52 -0000      1.33
-+++ configure.ac        14 Nov 2006 03:17:44 -0000
-@@ -253,7 +253,13 @@ if test "x$target_cpu" = xi386; then
-   grub_I386_ASM_PREFIX_REQUIREMENT
-   grub_I386_ASM_ADDR32
-   grub_I386_ASM_ABSOLUTE_WITHOUT_ASTERISK
--  grub_I386_CHECK_REGPARM_BUG
 +
-+  # Check if the C compiler has a bug while using nested functions when
-+  # mregparm is used on the i386.  Some gcc versions do not pass the third
-+  # parameter correctly to the nested function.
-+  AC_DEFINE([NESTED_FUNC_ATTR],
-+       [__attribute__ ((__regparm__ (2)))],
-+       [Catch gcc bug])
- else
-   AC_DEFINE([NESTED_FUNC_ATTR], [], [Catch gcc bug])
- fi
+   return GRUB_ERR_NONE;
+ }
 
-But wait, it gets even better! It turns out there are almost no users of
-NESTED_FUNC_ATTR in grub2; only a few filesystems use it. If it only
-affects nested functions with three or more arguments, then at least
-functions like read_blocklist() would be broken. (If it affects all
-nested functions, then almost everything is broken.)
-
-Some attention is needed here from people who know what NESTED_FUNC_ATTR
-is supposed to be doing.
 
 -Hollis
 
