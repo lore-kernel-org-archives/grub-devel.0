@@ -1,47 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GkTYt-0006mu-Jy
-	for mharc-grub-devel@gnu.org; Wed, 15 Nov 2006 17:48:55 -0500
+	id 1GkTtO-0007Ed-7t
+	for mharc-grub-devel@gnu.org; Wed, 15 Nov 2006 18:10:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GkTYq-0006lA-Tm
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 17:48:52 -0500
+	id 1GkTtL-0007AK-Sw
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 18:10:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GkTYo-0006jk-8H
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 17:48:51 -0500
+	id 1GkTtK-00078F-N2
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 18:10:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GkTYo-0006jh-2w
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 17:48:50 -0500
-Received: from [32.97.182.141] (helo=e1.ny.us.ibm.com)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GkTYo-0005PU-Hl
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 17:48:50 -0500
-Received: from d01relay02.pok.ibm.com (d01relay02.pok.ibm.com [9.56.227.234])
-	by e1.ny.us.ibm.com (8.13.8/8.12.11) with ESMTP id kAFMmkxi023944
-	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 17:48:46 -0500
-Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
-	by d01relay02.pok.ibm.com (8.13.6/8.13.6/NCO v8.1.1) with ESMTP id
-	kAFMmVn4284856
-	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 17:48:37 -0500
-Received: from d01av04.pok.ibm.com (loopback [127.0.0.1])
-	by d01av04.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
-	kAFMmVDa024473
-	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 17:48:31 -0500
-Received: from [9.53.41.42] (basalt.austin.ibm.com [9.53.41.42])
-	by d01av04.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
-	kAFMmVks024468
-	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 17:48:31 -0500
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GkTtK-00077w-Gm
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 18:10:02 -0500
+Received: from [212.27.42.29] (helo=smtp3-g19.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GkTtK-0008Tx-Cc
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 18:10:02 -0500
+Received: from imp8-g19.free.fr (imp8-g19.free.fr [212.27.42.39])
+	by smtp3-g19.free.fr (Postfix) with ESMTP id DE5504A2A4
+	for <grub-devel@gnu.org>; Thu, 16 Nov 2006 00:10:01 +0100 (CET)
+Received: by imp8-g19.free.fr (Postfix, from userid 33)
+	id F3BCF92B3; Thu, 16 Nov 2006 00:38:55 +0100 (CET)
+Received: from boi78-1-82-232-198-173.fbx.proxad.net
+	(boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173]) 
+	by imp8-g19.free.fr (IMP) with HTTP 
+	for <tgingold@127.0.0.1>; Thu, 16 Nov 2006 00:38:55 +0100
+Message-ID: <1163633935.455ba50fe2f56@imp8-g19.free.fr>
+Date: Thu, 16 Nov 2006 00:38:55 +0100
+From: tgingold@free.fr
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200611152315.22348.okuji@enbug.org>
-References: <1163466980.1801.44.camel@basalt>
-	<200611152133.25173.okuji@enbug.org> <1163625049.8873.113.camel@basalt>
-	<200611152315.22348.okuji@enbug.org>
-Content-Type: text/plain
-Date: Wed, 15 Nov 2006 16:48:26 -0600
-Message-Id: <1163630906.8873.134.camel@basalt>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.8.1 
-Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC] multiboot2 loader
+References: <1163545104.12931.49.camel@basalt>
+	<87psbphyu3.fsf@night.trouble.net>
+	<1163616145.8873.35.camel@basalt>
+	<200611152142.16440.okuji@enbug.org>
+	<1163626760.8873.128.camel@basalt>
+In-Reply-To: <1163626760.8873.128.camel@basalt>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+User-Agent: Internet Messaging Program (IMP) 3.2.5
+X-Originating-IP: 82.232.198.173
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: multiboot2: make multiboot header optional
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,42 +50,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Nov 2006 22:48:53 -0000
+X-List-Received-Date: Wed, 15 Nov 2006 23:10:04 -0000
 
-On Thu, 2006-11-16 at 00:15 +0200, Yoshinori K. Okuji wrote:
-> On Wednesday 15 November 2006 22:10, Hollis Blanchard wrote:
-> > On Wed, 2006-11-15 at 22:33 +0200, Yoshinori K. Okuji wrote:
-> > > On Tuesday 14 November 2006 02:16, Hollis Blanchard wrote:
-> > > > I've placed a generic multiboot.h directly into include/ (not in the
-> > > > grub subdirectory), since it it suitable for using in kernels
-> > > > independently of GRUB. As for the license, I believe that
-> > > > include/multiboot.h should NOT be GPL, to allow it to be used directly
-> > > > for non-GPL operating systems like the BSDs.
-> > >
-> > > GRUB is entirely licensed under GPL. Please don't make an exception.
+Quoting Hollis Blanchard <hollis@penguinppc.org>:
+
+> On Wed, 2006-11-15 at 22:42 +0200, Yoshinori K. Okuji wrote:
+> > On Wednesday 15 November 2006 19:42, Hollis Blanchard wrote:
+[...]
+> > > I don't think it would be a big deal to drop a.out as well; I don't=
+ know
+> > > of any modern OS that uses these, and anyways kernel builds are spe=
+cial.
+> > > However (and I don't know how reasonable this is), Mac OS X's toolc=
+hain
+> > > will build only Mach-O binaries, so one would be unable to build a
+> > > kernel that GRUB could load. We could require a Mach-O loader in th=
+at
+> > > case, but I will admit that the "a.out hack" multiboot header field=
+s
+> > > simplify this problem.
 > >
-> > An exception is exactly what I am proposing. What is your objection?
-> 
-> The GNU Project endorses the use of GPL to promote freedom. Don't forget that 
-> GRUB is a part of GNU.
+> > Never drop the a.out kludge. This flexibility is one of the advantage=
+s in
+> > Multiboot. Note that GRUB itself uses this feature.
+>
+> I still would like an improvement in the kernel->GRUB communication.
+> What about reusing the tags structure? For example:
+>
+> multiboot_header:
+> 	.long MAGIC
+> 	.long MULTIBOOT_TAG_START [...]
+> 	.long MULTIBOOT_TAG_LOADADDR ; .long 12 ; .long _start
+> 	.long MULTIBOOT_TAG_ENTRYADDR ; .long 12 ; .long main
+> 	.long MULTIBOOT_TAG_END ; .long 8
+> etc?
+>
+> A cpp macro or two could make that a little more convenient.
+>
+> The fact that the START tag requires the number of tags and number of
+> bytes is inconvenient here. Do we really need that? Why not just:
+>
+>         while (tag->key !=3D MULTIBOOT_TAG_END)
+>                 process_tag(tag);
+I really like such tags structure.
+Tags structure are *very* flexible: can be easily extended without breaki=
+ng
+backward compatibility.
 
-The GNU project also includes GCC, which is used to build non-Free
-software. In fact GCC even contains libgcc, which is *linked* with
-non-free software.
-
-The GNU project also includes glibc, which is linked with (almost?) all
-non-Free software on Linux.
-
-The GNU project also uses the LGPL license, which allows all sorts of
-Free software to be used with non-Free software.
-
-GRUB itself is used to boot non-Free operating systems.
-
-There is plenty of precedent here. So I still see nothing wrong with
-putting a header file, which describes an interface, under a non-GPL
-license.
-
--Hollis
-
+Tristan.
 
 
