@@ -1,46 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GkPjA-0005Gh-7n
-	for mharc-grub-devel@gnu.org; Wed, 15 Nov 2006 13:43:16 -0500
+	id 1GkRRs-0005ON-3r
+	for mharc-grub-devel@gnu.org; Wed, 15 Nov 2006 15:33:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GkPj7-0005DZ-5m
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 13:43:13 -0500
+	id 1GkRRo-0005KH-Um
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 15:33:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GkPiy-000591-Mj
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 13:43:11 -0500
+	id 1GkRRn-0005I4-24
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 15:33:28 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GkPiy-00058w-Ik
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 13:43:04 -0500
-Received: from [32.97.182.142] (helo=e2.ny.us.ibm.com)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GkPig-0004pp-1h
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 13:42:48 -0500
-Received: from d01relay02.pok.ibm.com (d01relay02.pok.ibm.com [9.56.227.234])
-	by e2.ny.us.ibm.com (8.13.8/8.12.11) with ESMTP id kAFIgVIn019067
-	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 13:42:31 -0500
-Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
-	by d01relay02.pok.ibm.com (8.13.6/8.13.6/NCO v8.1.1) with ESMTP id
-	kAFIgVHU269986
-	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 13:42:31 -0500
-Received: from d01av04.pok.ibm.com (loopback [127.0.0.1])
-	by d01av04.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
-	kAFIgU68019476
-	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 13:42:30 -0500
-Received: from [9.53.41.42] (basalt.austin.ibm.com [9.53.41.42])
-	by d01av04.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
-	kAFIgUZZ019467
-	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 13:42:30 -0500
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GkRRm-0005Hp-SE
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 15:33:26 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GkRRn-0005my-4S
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 15:33:27 -0500
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id D6A0F3CCA016E
+	for <grub-devel@gnu.org>; Thu, 16 Nov 2006 00:18:54 +0100 (CET)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 4F7C93CCA0131
+	for <grub-devel@gnu.org>; Thu, 16 Nov 2006 00:18:54 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87psbphyu3.fsf@night.trouble.net>
-References: <1163545104.12931.49.camel@basalt>
-	<87psbphyu3.fsf@night.trouble.net>
-Content-Type: text/plain
-Date: Wed, 15 Nov 2006 12:42:25 -0600
-Message-Id: <1163616145.8873.35.camel@basalt>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.8.1 
+Date: Wed, 15 Nov 2006 22:33:24 +0200
+User-Agent: KMail/1.8.2
+References: <1163466980.1801.44.camel@basalt>
+In-Reply-To: <1163466980.1801.44.camel@basalt>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-6"
 Content-Transfer-Encoding: 7bit
-Subject: Re: multiboot2: make multiboot header optional
+Content-Disposition: inline
+Message-Id: <200611152133.25173.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.331029, version=0.17.2
+Subject: Re: [RFC] multiboot2 loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,48 +47,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Nov 2006 18:43:13 -0000
+X-List-Received-Date: Wed, 15 Nov 2006 20:33:29 -0000
 
-On Wed, 2006-11-15 at 09:57 +0100, Johan Rydberg wrote:
-> Hollis Blanchard <hollis@penguinppc.org> writes:
-> 
-> > For kernels that need to communicate information to GRUB (e.g.
-> > "vga_mode" from my previous email, or a.out load addresses), the
-> > multiboot header would be needed for GRUB to locate the parameter area
-> > within the executable.
-> 
-> My two cents;
-> 
-> In MB2 we remove the possibility to communicate options from the
-> kernel to the boot loader.  The loader has one task; loading the
-> kernel and leave control to it, and possible pass information about
-> the environment.  Nothing more.
-> 
-> If the operating system kernel is stupid enough to require as special
-> video mode the user should be aware of that and setup the bootloader
-> so that it is in that mode before the kernel is started.
+On Tuesday 14 November 2006 02:16, Hollis Blanchard wrote:
+> I've placed a generic multiboot.h directly into include/ (not in the
+> grub subdirectory), since it it suitable for using in kernels
+> independently of GRUB. As for the license, I believe that
+> include/multiboot.h should NOT be GPL, to allow it to be used directly
+> for non-GPL operating systems like the BSDs.
 
-The only information in the multiboot header is a) the load addresses
-for a.out and "other" formats, and b) the VGA info.
+GRUB is entirely licensed under GPL. Please don't make an exception.
 
-We could certainly drop the VGA info.
+> Actually, we probably want to leave the old x86-only multiboot loader
+> around to allow people to boot multiboot1 kernels... how should we name
+> the two?
 
-I don't think it would be a big deal to drop a.out as well; I don't know
-of any modern OS that uses these, and anyways kernel builds are special.
-However (and I don't know how reasonable this is), Mac OS X's toolchain
-will build only Mach-O binaries, so one would be unable to build a
-kernel that GRUB could load. We could require a Mach-O loader in that
-case, but I will admit that the "a.out hack" multiboot header fields
-simplify this problem.
+This is what I had in mind: one multiboot module should provide support for 
+both. Multiboot Specification version 2 is (and must be) a superset of 
+features found in version 0.x. So we should implement support version 2 
+first, and "translate" Multiboot information if a kernel is for version 0.x.
 
-If we do require format-specific loaders, the multiboot2 loader could
-just be renamed to "elf", leaving the legacy i386 multiboot loader
-intact.
-
-To support straight binary kernels with a "binary" loader, the kernel
-could be loaded at e.g. 0x7c00 (on x86) and passed the multiboot tags.
-
--Hollis
-
+Thanks,
+Okuji
 
 
