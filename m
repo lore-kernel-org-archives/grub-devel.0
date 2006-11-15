@@ -1,35 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GkO1k-0001gK-7t
-	for mharc-grub-devel@gnu.org; Wed, 15 Nov 2006 11:54:20 -0500
+	id 1GkPSK-0006Pn-0v
+	for mharc-grub-devel@gnu.org; Wed, 15 Nov 2006 13:25:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GkNy1-0007Pm-IT
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 11:50:29 -0500
+	id 1GkPSI-0006O8-6b
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 13:25:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GkNxw-0007LR-0q
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 11:50:27 -0500
+	id 1GkPSG-0006Mk-BH
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 13:25:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GkNxv-0007LA-Q8
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 11:50:23 -0500
-Received: from [66.249.92.175] (helo=ug-out-1314.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GkNxw-0003ir-5E
-	for grub-devel@gnu.org; Wed, 15 Nov 2006 11:50:24 -0500
-Received: by ug-out-1314.google.com with SMTP id j3so210987ugf
-	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 08:50:22 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=pBnLD+W/VkS2e6ZwAl3bT/awFviWv9rVvY9pkktR4wQNNOiL07FvSzFxY7u2hl00aaNEHofZPcF5T0AaX3PGpos6iBOAPIy6n+XUzR+LkZ1k98d+q2/TmvErkkdjsABURAE37eIvopjAnVJWyypOeSZ2rGhNmbb3WA9bcUovkQ8=
-Received: by 10.66.216.20 with SMTP id o20mr149888ugg.1163609422052;
-	Wed, 15 Nov 2006 08:50:22 -0800 (PST)
-Received: by 10.67.25.5 with HTTP; Wed, 15 Nov 2006 08:50:21 -0800 (PST)
-Message-ID: <a5536fa20611150850w1fabfac7md6c3bd330debff53@mail.gmail.com>
-Date: Wed, 15 Nov 2006 08:50:21 -0800
-From: "Russel Hill" <russh347@gmail.com>
-To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GkPSG-0006Mh-8b
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 13:25:48 -0500
+Received: from [32.97.182.145] (helo=e5.ny.us.ibm.com)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GkPSG-0000Q1-IL
+	for grub-devel@gnu.org; Wed, 15 Nov 2006 13:25:48 -0500
+Received: from d01relay04.pok.ibm.com (d01relay04.pok.ibm.com [9.56.227.236])
+	by e5.ny.us.ibm.com (8.13.8/8.12.11) with ESMTP id kAFINi6F011434
+	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 13:23:44 -0500
+Received: from d01av03.pok.ibm.com (d01av03.pok.ibm.com [9.56.224.217])
+	by d01relay04.pok.ibm.com (8.13.6/8.13.6/NCO v8.1.1) with ESMTP id
+	kAFINWUK221976
+	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 13:23:34 -0500
+Received: from d01av03.pok.ibm.com (loopback [127.0.0.1])
+	by d01av03.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	kAFINWUE030826
+	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 13:23:32 -0500
+Received: from [9.53.41.42] (basalt.austin.ibm.com [9.53.41.42])
+	by d01av03.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	kAFINWQ3030786
+	for <grub-devel@gnu.org>; Wed, 15 Nov 2006 13:23:32 -0500
+From: Hollis Blanchard <hollis@penguinppc.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1163579805.455ad19d75469@imp4-g19.free.fr>
+References: <1163542411.12931.41.camel@basalt>
+	<1163579805.455ad19d75469@imp4-g19.free.fr>
+Content-Type: text/plain
+Date: Wed, 15 Nov 2006 12:23:27 -0600
+Message-Id: <1163615007.8873.22.camel@basalt>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.8.1 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Subject: Fallback for SATA and IDE drives when booting from a CD?
+Subject: Re: multiboot2: kernel->GRUB communication
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,68 +53,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Nov 2006 16:54:18 -0000
+X-List-Received-Date: Wed, 15 Nov 2006 18:25:50 -0000
 
-We are booting from a CD which needs to forward to a bootable hard
-drive (if possible). The hard drive might be SATA, might be IDE.
+On Wed, 2006-11-15 at 09:36 +0100, tgingold@free.fr wrote:
+> Quoting Hollis Blanchard <hollis@penguinppc.org>:
+> 
+> > Right now the multiboot2 spec calls for bits to be set in the kernel
+> > image to indicate to GRUB that various features are required or
+> > requested.
+> >
+> > I'm trying to come up with a cleaner way. I find all these bits very
+> > confusing, actually, and I think it would be more clear if we had
+> > something like this instead:
+> >
+> > [... multiboot header ...]
+> > .ascii "header_addr: 0xf00"
+> > .ascii "load_addr: 0x0"
+> > .ascii ...
+> > (Actually, is it even worth supporting a.out at this point? This
+> > particular example may be obsolete.)
+> I am not a big fan of having ascii addresses because it is difficult to
+> generate them from as and almost impossible from ld.
 
-My current menu.lst looks something like this:
+OK, good point.
 
-#########################################
-timeout 10
-default 0
-fallback 1 2
+-Hollis
 
-title boot from SATA drive
-root (hd0,0)
-kernel /vmlinuz root=/dev/sda2 panic=5
-boot
-
-title boot from IDE drive
-root (hd0,0)
-kernel /vmlinuz root=/dev/hda2 panic=5
-boot
-
-title Boot from CD
-root (cd)
-kernel /boot/vmlinuz root=/dev/ram0 init=/linuxrc
-initrd /boot/initrd.img
-boot
-#########################################
-
-The only difference between entries 0 and 1 is in the
-"root=/dev/?da2".  If we were booting from writable media, we could
-use "default savedefault" and "savedefault fallback" commands to chain
-from one entry to the other after a kernel panic. Unfortunately,
-that's not the situation. As it is this menu.lst works with SATA
-drives but not with PATA or IDE drives. I can switch this around by
-reordering the entries (or modifying default and fallback) but I can't
-seem to get
-
-Is there a way for grub to substitute the correct /dev/* depending on
-whether the drive is SATA or not?
-
-Even better would be a way to make this work when booting from a CD:
-
-#########################################
-timeout 10
-default 0
-fallback 1
-
-title boot from hard drive
-rootnoverify (hd0)
-chainloader +1
-
-title Boot from CD
-root (cd)
-kernel /boot/vmlinuz root=/dev/ram0 init=/linuxrc
-initrd /boot/initrd.img
-boot
-#########################################
-
-Can this be made to work? If so, what am I missing?
-
-Thanks,
-Russel Hill
 
 
