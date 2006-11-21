@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GmZ7R-0000Ea-4k
-	for mharc-grub-devel@gnu.org; Tue, 21 Nov 2006 12:09:13 -0500
+	id 1GmezR-00027C-ED
+	for mharc-grub-devel@gnu.org; Tue, 21 Nov 2006 18:25:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GmZ7P-0000DD-Ve
-	for grub-devel@gnu.org; Tue, 21 Nov 2006 12:09:12 -0500
+	id 1GmezQ-00024U-3t
+	for grub-devel@gnu.org; Tue, 21 Nov 2006 18:25:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GmZ7M-000097-Jc
-	for grub-devel@gnu.org; Tue, 21 Nov 2006 12:09:11 -0500
+	id 1GmezO-0001zp-5t
+	for grub-devel@gnu.org; Tue, 21 Nov 2006 18:25:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GmZ7M-00008j-6q
-	for grub-devel@gnu.org; Tue, 21 Nov 2006 12:09:08 -0500
-Received: from [212.27.42.29] (helo=smtp3-g19.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GmZ7L-00046g-Q6
-	for grub-devel@gnu.org; Tue, 21 Nov 2006 12:09:08 -0500
-Received: from imp3-g19.free.fr (imp3-g19.free.fr [212.27.42.3])
-	by smtp3-g19.free.fr (Postfix) with ESMTP id 2802C4A2FF
-	for <grub-devel@gnu.org>; Tue, 21 Nov 2006 18:09:07 +0100 (CET)
-Received: by imp3-g19.free.fr (Postfix, from userid 33)
-	id E70B89CFC; Tue, 21 Nov 2006 18:35:52 +0100 (CET)
-Received: from APuteaux-151-1-3-44.w82-120.abo.wanadoo.fr
-	(APuteaux-151-1-3-44.w82-120.abo.wanadoo.fr [82.120.178.44]) 
-	by imp3-g19.free.fr (IMP) with HTTP 
-	for <tgingold@127.0.0.1>; Tue, 21 Nov 2006 18:35:52 +0100
-Message-ID: <1164130552.456338f8c9d98@imp3-g19.free.fr>
-Date: Tue, 21 Nov 2006 18:35:52 +0100
-From: tgingold@free.fr
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1163545104.12931.49.camel@basalt>
-	<200611152137.27912.okuji@enbug.org>
-	<1163634117.455ba5c54cab9@imp8-g19.free.fr>
-	<1164125928.29331.24.camel@basalt>
-In-Reply-To: <1164125928.29331.24.camel@basalt>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GmezO-0001zV-1i
+	for grub-devel@gnu.org; Tue, 21 Nov 2006 18:25:18 -0500
+Received: from [192.18.98.34] (helo=brmea-mail-3.sun.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GmezN-0006tv-AP
+	for grub-devel@gnu.org; Tue, 21 Nov 2006 18:25:17 -0500
+Received: from jurassic.eng.sun.com ([129.146.106.31])
+	by brmea-mail-3.sun.com (8.13.6+Sun/8.12.9) with ESMTP id
+	kALNPF5V027283; Tue, 21 Nov 2006 16:25:15 -0700 (MST)
+Received: from [192.9.61.60] (punchin-josephb.SFBay.Sun.COM [192.9.61.60])
+	by jurassic.eng.sun.com (8.13.8+Sun/8.13.8) with ESMTP id
+	kALNPE8L148475; Tue, 21 Nov 2006 15:25:14 -0800 (PST)
+Message-ID: <45638ACC.3030000@sun.com>
+Date: Tue, 21 Nov 2006 15:25:00 -0800
+From: Joe Bonasera <joe.bonasera@sun.com>
+User-Agent: Thunderbird 1.5.0.5 (X11/20060925)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-User-Agent: Internet Messaging Program (IMP) 3.2.5
-X-Originating-IP: 82.120.178.44
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: multiboot2: make multiboot header optional
+To: Hollis Blanchard <hollis@penguinppc.org>
+References: <1163802029.20484.53.camel@basalt> <456252C2.1060101@sun.com>
+	<1164124878.29331.17.camel@basalt>
+In-Reply-To: <1164124878.29331.17.camel@basalt>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Cc: The development of GRUB 2 <grub-devel@gnu.org>, jan.setje-eilers@sun.com
+Subject: Re: OpenSolaris and multiboot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,41 +44,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 21 Nov 2006 17:09:12 -0000
+X-List-Received-Date: Tue, 21 Nov 2006 23:25:20 -0000
 
-Quoting Hollis Blanchard <hollis@penguinppc.org>:
+Hollis Blanchard wrote:
 
-> On Thu, 2006-11-16 at 00:41 +0100, tgingold@free.fr wrote:
-> > Quoting "Yoshinori K. Okuji" <okuji@enbug.org>:
-> >
-> > > On Tuesday 14 November 2006 23:58, Hollis Blanchard wrote:
-> > > > I would like to make the in-kernel multiboot header optional. If =
-it's
-> an
-> > > > ELF file, we can load it, even if it doesn't have the header. We =
-can
-> > > > also pass the address of the multiboot tags to its entry point (i=
-t
-> can't
-> > > > hurt anything).
-> > >
-> > > I prefer to keep a multiboot header, because GRUB may not detect an=
- error
-> > > that the offset of a multiboot header is beyond 8192 bytes.
-> > BTW, on ia64 8192 is too small.  Linux and Xen put the ivt (interrupt
-> vector
-> > table) at the head of the file because it has the largest alignment
-> > requirement (32Kb).  I am not sure there is a big enough hole in the =
-ivt.
-> > And Xen has two ivt (-> 64kB).
-> > However both Linux and Xen use the ELF format.
->
-> Do you have a proposal to solve this problem? Are you advocating
-> dropping the multiboot header, since we can load ELF files without it?
-I am advocating dropping multiboot header on ia64 *only*.  Basically even=
- if
-we implement it, nobody will use it.
+> 
+> GRUB2's 'multiboot' command will load ELF64 files, so the "a.out hack"
+> shouldn't be necessary for you in the future.
 
-Tristan.
+That's fine and will let us delete a small amount of code from both
+the kernel startup sequence and the tools used to build kernel.
+
+Just to be clear. For grub2 on x86, will it be true that there is only
+a single grub2 binary that understands both elf32 and elf64?
+Would the different tags i86-pc vs x86_64 (if any) be determined by
+knowing if which type elf gets loaded?
+
+Joe
+
 
 
