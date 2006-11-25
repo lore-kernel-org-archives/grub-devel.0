@@ -1,37 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GnoKQ-0007xq-Le
-	for mharc-grub-devel@gnu.org; Fri, 24 Nov 2006 22:35:46 -0500
+	id 1GnoUf-00054q-RG
+	for mharc-grub-devel@gnu.org; Fri, 24 Nov 2006 22:46:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GnoKP-0007xa-Kw
-	for grub-devel@gnu.org; Fri, 24 Nov 2006 22:35:45 -0500
+	id 1GnoUd-00053Y-HS
+	for grub-devel@gnu.org; Fri, 24 Nov 2006 22:46:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GnoKN-0007xE-Iu
-	for grub-devel@gnu.org; Fri, 24 Nov 2006 22:35:44 -0500
+	id 1GnoUZ-00051k-Vu
+	for grub-devel@gnu.org; Fri, 24 Nov 2006 22:46:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GnoKN-0007xB-De
-	for grub-devel@gnu.org; Fri, 24 Nov 2006 22:35:43 -0500
-Received: from [207.69.195.69] (helo=pop-savannah.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GnoKN-000551-9p
-	for grub-devel@gnu.org; Fri, 24 Nov 2006 22:35:43 -0500
-Received: from user-0vvdf2d.cable.mindspring.com ([63.246.188.77]
-	helo=diesel.unsanctioned.org)
-	by pop-savannah.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
-	id 1GnoKM-00047f-00
-	for grub-devel@gnu.org; Fri, 24 Nov 2006 22:35:42 -0500
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GnoUZ-00051X-Mw
+	for grub-devel@gnu.org; Fri, 24 Nov 2006 22:46:15 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GnoUZ-0007T1-C4
+	for grub-devel@gnu.org; Fri, 24 Nov 2006 22:46:15 -0500
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id EB1373C79B06D
+	for <grub-devel@gnu.org>; Sat, 25 Nov 2006 07:35:44 +0100 (CET)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id C8C163C79B06C
+	for <grub-devel@gnu.org>; Sat, 25 Nov 2006 07:35:44 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200611250359.19398.okuji@enbug.org>
-References: <1163545104.12931.49.camel@basalt>
-	<1163626760.8873.128.camel@basalt>
-	<1163633935.455ba50fe2f56@imp8-g19.free.fr>
-	<200611250359.19398.okuji@enbug.org>
-Content-Type: text/plain
-Date: Fri, 24 Nov 2006 21:35:41 -0600
-Message-Id: <1164425741.3827.23.camel@diesel>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
+Date: Sat, 25 Nov 2006 04:46:13 +0100
+User-Agent: KMail/1.8.2
+References: <iss.8f960c3c.4ebf.45648480.44026.78@relay0i.sun.com>
+	<200611250410.21561.okuji@enbug.org>
+	<1164425610.3827.20.camel@diesel>
+In-Reply-To: <1164425610.3827.20.camel@diesel>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-6"
 Content-Transfer-Encoding: 7bit
-Subject: Re: multiboot2: make multiboot header optional
+Content-Disposition: inline
+Message-Id: <200611250446.13574.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.188671, version=0.17.2
+Subject: Re: multiboot2: variable data size
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,46 +49,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Nov 2006 03:35:45 -0000
+X-List-Received-Date: Sat, 25 Nov 2006 03:46:19 -0000
 
-On Sat, 2006-11-25 at 03:59 +0100, Yoshinori K. Okuji wrote:
-> On Thursday 16 November 2006 00:38, tgingold@free.fr wrote:
-> > > I still would like an improvement in the kernel->GRUB communication.
-> > > What about reusing the tags structure? For example:
-> > >
-> > > multiboot_header:
-> > > 	.long MAGIC
-> > > 	.long MULTIBOOT_TAG_START [...]
-> > > 	.long MULTIBOOT_TAG_LOADADDR ; .long 12 ; .long _start
-> > > 	.long MULTIBOOT_TAG_ENTRYADDR ; .long 12 ; .long main
-> > > 	.long MULTIBOOT_TAG_END ; .long 8
-> > > etc?
-> > >
-> > > A cpp macro or two could make that a little more convenient.
-> > >
-> > > The fact that the START tag requires the number of tags and number of
-> > > bytes is inconvenient here. Do we really need that? Why not just:
-> > >
-> > >         while (tag->key != MULTIBOOT_TAG_END)
-> > >                 process_tag(tag);
-> >
-> > I really like such tags structure.
-> > Tags structure are *very* flexible: can be easily extended without breaking
-> > backward compatibility.
-> 
-> I don't like it very much. My first draft was exactly like this. But, after 
-> some discussion in the IRC, I decided to revert my idea, because specifying 
-> so many parameters by hand really sucks. It is too error-prone.
+On Saturday 25 November 2006 04:33, Hollis Blanchard wrote:
+> That's exactly the point: there will be no difference. Both
+> architectures will use 64-bit types.
 
-Bits are less error-prone?
+No. Both should use 32-bit, because GRUB transfers control in 32-bit mode. 
+Passing 64-bit addresses would be useless in this case. Note that the memory 
+map information is 64-bit even in the previous version of Multiboot Spec.
 
-How about this:
-        MB_START_TAGS()
-        MB_LOADADDR(0x1234)
-        MB_ENTRYADDR(0x1234)
-        MB_END_TAGS()
-
--Hollis
-
+Okuji
 
 
