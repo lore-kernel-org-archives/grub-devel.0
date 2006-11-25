@@ -1,36 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gnpfs-0008Pd-0e
-	for mharc-grub-devel@gnu.org; Sat, 25 Nov 2006 00:02:00 -0500
+	id 1Gnqiz-0007I0-Qe
+	for mharc-grub-devel@gnu.org; Sat, 25 Nov 2006 01:09:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gnpfp-0008PU-Bp
-	for grub-devel@gnu.org; Sat, 25 Nov 2006 00:01:57 -0500
+	id 1Gnqiy-0007Hv-5k
+	for grub-devel@gnu.org; Sat, 25 Nov 2006 01:09:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gnpfm-0008PI-S7
-	for grub-devel@gnu.org; Sat, 25 Nov 2006 00:01:56 -0500
+	id 1Gnqiw-0007Hj-JD
+	for grub-devel@gnu.org; Sat, 25 Nov 2006 01:09:15 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gnpfm-0008PF-N8
-	for grub-devel@gnu.org; Sat, 25 Nov 2006 00:01:54 -0500
-Received: from [207.69.195.72] (helo=pop-sarus.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gnpfm-0002ww-5M
-	for grub-devel@gnu.org; Sat, 25 Nov 2006 00:01:54 -0500
-Received: from user-0vvdf2d.cable.mindspring.com ([63.246.188.77]
-	helo=diesel.unsanctioned.org)
-	by pop-sarus.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
-	id 1Gnpfl-0002Ea-00
-	for grub-devel@gnu.org; Sat, 25 Nov 2006 00:01:53 -0500
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Gnqiw-0007Hg-DD
+	for grub-devel@gnu.org; Sat, 25 Nov 2006 01:09:14 -0500
+Received: from [212.27.42.28] (helo=smtp2-g19.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gnqiw-0003UT-4O
+	for grub-devel@gnu.org; Sat, 25 Nov 2006 01:09:14 -0500
+Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
+	by smtp2-g19.free.fr (Postfix) with ESMTP id 18524780F
+	for <grub-devel@gnu.org>; Sat, 25 Nov 2006 07:09:13 +0100 (CET)
+Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
+	id 1Gnqlm-0000h8-00
+	for <grub-devel@gnu.org>; Sat, 25 Nov 2006 07:12:10 +0100
+Date: Sat, 25 Nov 2006 07:12:09 +0100
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200611250536.24471.okuji@enbug.org>
-References: <iss.8f960c3c.4ebf.45648480.44026.78@relay0i.sun.com>
-	<200611250446.13574.okuji@enbug.org> <1164427712.3827.33.camel@diesel>
-	<200611250536.24471.okuji@enbug.org>
-Content-Type: text/plain
-Date: Fri, 24 Nov 2006 23:01:52 -0600
-Message-Id: <1164430912.3827.36.camel@diesel>
+Message-ID: <20061125061209.GA2663@saphi>
+References: <1163545104.12931.49.camel@basalt>
+	<200611152137.27912.okuji@enbug.org>
+	<1163634117.455ba5c54cab9@imp8-g19.free.fr>
+	<200611250400.28366.okuji@enbug.org>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
-Content-Transfer-Encoding: 7bit
-Subject: Re: multiboot2: variable data size
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <200611250400.28366.okuji@enbug.org>
+User-Agent: Mutt/1.5.9i
+From: Tristan Gingold <tgingold@free.fr>
+Subject: Re: multiboot2: make multiboot header optional
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,24 +45,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Nov 2006 05:01:57 -0000
+X-List-Received-Date: Sat, 25 Nov 2006 06:09:16 -0000
 
-On Sat, 2006-11-25 at 05:36 +0100, Yoshinori K. Okuji wrote:
-> On Saturday 25 November 2006 05:08, Hollis Blanchard wrote:
-> > OK, I don't have a problem with this. We should clarify the spec.
-> > It will limit e.g. module sizes and addresses to less than 4GB, but
-> > practically speaking I don't think that is too big a deal.
+On Sat, Nov 25, 2006 at 04:00:28AM +0100, Yoshinori K. Okuji wrote:
+> On Thursday 16 November 2006 00:41, tgingold@free.fr wrote:
+> > BTW, on ia64 8192 is too small.  Linux and Xen put the ivt (interrupt
+> > vector table) at the head of the file because it has the largest alignment
+> > requirement (32Kb).  I am not sure there is a big enough hole in the ivt.
+> > And Xen has two ivt (-> 64kB).
+> > However both Linux and Xen use the ELF format.
 > 
-> I agree, although I don't know what will happen in the future. ;) 
+> I fail to see why. Why is it necessary to put the table _physically_ at the 
+> head?
+Because:
+* it is done so!
+* it has the biggest alignment constraint.
 
-In the future we can provide tags like "MODULE64", which will use 64-bit
-values instead of 32-bit. (Maybe a bad example, but you get the idea. :)
+Theorically it is not required, but everyone do that.
 
-Along that line of thinking, we should explicitly identify data widths
-in each tag, rather than a generic "everything is 32-bit unless
-specified otherwise".
-
--Hollis
-
+Tristan.
 
 
