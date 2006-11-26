@@ -1,38 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gnqiz-0007I0-Qe
-	for mharc-grub-devel@gnu.org; Sat, 25 Nov 2006 01:09:17 -0500
+	id 1GoH5v-0001zD-Mn
+	for mharc-grub-devel@gnu.org; Sun, 26 Nov 2006 05:18:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gnqiy-0007Hv-5k
-	for grub-devel@gnu.org; Sat, 25 Nov 2006 01:09:16 -0500
+	id 1GoH5u-0001xb-80
+	for grub-devel@gnu.org; Sun, 26 Nov 2006 05:18:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gnqiw-0007Hj-JD
-	for grub-devel@gnu.org; Sat, 25 Nov 2006 01:09:15 -0500
+	id 1GoH5p-0001vU-6v
+	for grub-devel@gnu.org; Sun, 26 Nov 2006 05:18:41 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gnqiw-0007Hg-DD
-	for grub-devel@gnu.org; Sat, 25 Nov 2006 01:09:14 -0500
-Received: from [212.27.42.28] (helo=smtp2-g19.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gnqiw-0003UT-4O
-	for grub-devel@gnu.org; Sat, 25 Nov 2006 01:09:14 -0500
-Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
-	by smtp2-g19.free.fr (Postfix) with ESMTP id 18524780F
-	for <grub-devel@gnu.org>; Sat, 25 Nov 2006 07:09:13 +0100 (CET)
-Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
-	id 1Gnqlm-0000h8-00
-	for <grub-devel@gnu.org>; Sat, 25 Nov 2006 07:12:10 +0100
-Date: Sat, 25 Nov 2006 07:12:09 +0100
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20061125061209.GA2663@saphi>
-References: <1163545104.12931.49.camel@basalt>
-	<200611152137.27912.okuji@enbug.org>
-	<1163634117.455ba5c54cab9@imp8-g19.free.fr>
-	<200611250400.28366.okuji@enbug.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <200611250400.28366.okuji@enbug.org>
-User-Agent: Mutt/1.5.9i
-From: Tristan Gingold <tgingold@free.fr>
-Subject: Re: multiboot2: make multiboot header optional
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GoH5p-0001vG-1C
+	for grub-devel@gnu.org; Sun, 26 Nov 2006 05:18:37 -0500
+Received: from [212.71.128.78] (helo=drak.ucw.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GoH5o-0004yN-QR
+	for grub-devel@gnu.org; Sun, 26 Nov 2006 05:18:37 -0500
+Received: from drak.ucw.cz (localhost [127.0.0.1])
+	by drak.ucw.cz (Postfix) with ESMTP id 9298357
+	for <grub-devel@gnu.org>; Sun, 26 Nov 2006 11:18:34 +0100 (CET)
+Received: from 84.242.81.204 (SquirrelMail authenticated user ebik)
+	by drak.ucw.cz with HTTP; Sun, 26 Nov 2006 11:18:34 +0100 (CET)
+Message-ID: <1399.84.242.81.204.1164536314.squirrel@drak.ucw.cz>
+In-Reply-To: <200611250356.51500.okuji@enbug.org>
+References: <1163466980.1801.44.camel@basalt>
+	<200611152315.22348.okuji@enbug.org> <1163630906.8873.134.camel@basalt>
+	<200611250356.51500.okuji@enbug.org>
+Date: Sun, 26 Nov 2006 11:18:34 +0100 (CET)
+From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.5.1
+MIME-Version: 1.0
+Content-Type: text/plain;charset=iso-8859-2
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [RFC] multiboot2 loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,24 +43,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 25 Nov 2006 06:09:16 -0000
+X-List-Received-Date: Sun, 26 Nov 2006 10:18:42 -0000
 
-On Sat, Nov 25, 2006 at 04:00:28AM +0100, Yoshinori K. Okuji wrote:
-> On Thursday 16 November 2006 00:41, tgingold@free.fr wrote:
-> > BTW, on ia64 8192 is too small.  Linux and Xen put the ivt (interrupt
-> > vector table) at the head of the file because it has the largest alignment
-> > requirement (32Kb).  I am not sure there is a big enough hole in the ivt.
-> > And Xen has two ivt (-> 64kB).
-> > However both Linux and Xen use the ELF format.
-> 
-> I fail to see why. Why is it necessary to put the table _physically_ at the 
-> head?
-Because:
-* it is done so!
-* it has the biggest alignment constraint.
 
-Theorically it is not required, but everyone do that.
+>> There is plenty of precedent here. So I still see nothing wrong with
+>> putting a header file, which describes an interface, under a non-GPL
+>> license.
+>
+> Because GRUB is not a library. The spec is available independently, so
+> you can write your own header easily. Nothing prevents you from doing
+> this.
+>
+> Okuji
+>
 
-Tristan.
+And should the multiboot header file be "Grub's"? What about having
+"Multiboot's" header as a part of "Multiboot project". Such project shoul=
+d
+contain only specification, and header file, that can be freely copied.
+The only thing that should be forbidden is that some third party will
+claim she owns the header. I think that GPL is too restrictive for this
+purpose. Such header file can be then added to grub as well as to
+BSD-licenced and other software.
+
+--
+                            Tomas Ebenlendr
+                            http://drak.ucw.cz/ebik
+
 
 
