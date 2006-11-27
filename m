@@ -1,35 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GodNg-0007Dw-VT
-	for mharc-grub-devel@gnu.org; Mon, 27 Nov 2006 05:06:33 -0500
+	id 1Godbn-0000La-7O
+	for mharc-grub-devel@gnu.org; Mon, 27 Nov 2006 05:21:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GodNe-0007CQ-Ls
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 05:06:30 -0500
+	id 1Godbk-0000Jg-AN
+	for grub-devel@gnu.org; Mon, 27 Nov 2006 05:21:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GodNc-0007Ap-Ej
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 05:06:29 -0500
+	id 1Godbg-0000I5-TB
+	for grub-devel@gnu.org; Mon, 27 Nov 2006 05:21:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GodNc-0007AX-8r
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 05:06:28 -0500
-Received: from [64.233.182.188] (helo=nf-out-0910.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GodNb-0006f9-Pl
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 05:06:28 -0500
-Received: by nf-out-0910.google.com with SMTP id d4so2188907nfe
-	for <grub-devel@gnu.org>; Mon, 27 Nov 2006 02:06:26 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=Ha2u0IoLYKph9LISXXMjTB6NKgQAvOO0P0j/XwdW8ZZfPhyNi8qW5a0Pnd+plKIK3VBCVuY5zkpnaXBXJSPoqNU/xhbjDch6m+d/HogjofKX8VfUUpqW/btZUsObHAuC9T+jd25J3GKgcpNlzAt8u3Sot2eZM2C7NUZX3J1QkpI=
-Received: by 10.49.41.12 with SMTP id t12mr10030139nfj.1164621986373;
-	Mon, 27 Nov 2006 02:06:26 -0800 (PST)
-Received: by 10.49.87.17 with HTTP; Mon, 27 Nov 2006 02:06:26 -0800 (PST)
-Message-ID: <212696550611270206k3869a96yd4d77be66520dc53@mail.gmail.com>
-Date: Mon, 27 Nov 2006 18:06:26 +0800
-From: "zhihang wang" <zhihang.wang@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <212696550611221633u6dbbf7acoa56d357a1cd1e1dc@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_30249_11401748.1164621986314"
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Godbg-0000HW-7v
+	for grub-devel@gnu.org; Mon, 27 Nov 2006 05:21:00 -0500
+Received: from [211.150.96.21] (helo=smtp.263.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Godbf-0002DO-S1
+	for grub-devel@gnu.org; Mon, 27 Nov 2006 05:21:00 -0500
+Received: from [147.2.207.81] (unknown [127.0.0.1])
+	by smtp.263.net (Postfix) with ESMTP id B7EA01F9FB8
+	for <grub-devel@gnu.org>; Mon, 27 Nov 2006 18:21:02 +0800 (CST)
+X-KSVirus-check: 0
+From: colyli <colyli@263.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <212696550611270206k3869a96yd4d77be66520dc53@mail.gmail.com>
 References: <212696550611221633u6dbbf7acoa56d357a1cd1e1dc@mail.gmail.com>
+	<212696550611270206k3869a96yd4d77be66520dc53@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Date: Mon, 27 Nov 2006 18:23:37 +0800
+Message-Id: <1164623017.24090.11.camel@colyT43.site>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.6.0 
+Content-Transfer-Encoding: quoted-printable
 Subject: Re: how can I boot xp with grub? How to load ntldr?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,52 +41,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Nov 2006 10:06:31 -0000
+X-List-Received-Date: Mon, 27 Nov 2006 10:21:05 -0000
 
-------=_Part_30249_11401748.1164621986314
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Wang:
 
-Nobody?
+in the grub shell, type:
 
-On 11/23/06, zhihang wang <zhihang.wang@gmail.com> wrote:
->
-> There are something wrong with my mbr information.
-> I installed xp on (hd0,0), ubuntu on (hd0,1). Now I can't boot my pc
-> directly from the hardisk. I can only boot it from my flash (u) disk.
-> Because there is a grub for dos on my flash disk, I can use the grub.
-> Then I can type
-> kernel (hd0,1)/vmlinuz root=/dev/hda2
-> initrd (hd0,1)/initrd.img
-> boot
-> So that I can boot my pc and entered the ubuntu.
-> But how can I enter the xp?
-> Is it possible?
->
-> --
+>chainloader +1
+>boot
+
+this will help you to boot the xp. BTW, maybe you need to re-install the
+grub in your ubuntu.
+
+Coly
+
+=E5=9C=A8 2006-11-27=E4=B8=80=E7=9A=84 18:06 +0800=EF=BC=8Czhihang wang=E5=
+=86=99=E9=81=93=EF=BC=9A
+> Nobody?
+>=20
+> On 11/23/06, zhihang wang <zhihang.wang@gmail.com> wrote:
+>         There are something wrong with my mbr information.
+>         I installed xp on (hd0,0), ubuntu on (hd0,1). Now I can't boot
+>         my pc directly from the hardisk. I can only boot it from my
+>         flash (u) disk.
+>         Because there is a grub for dos on my flash disk, I can use
+>         the grub.=20
+>         Then I can type
+>         kernel (hd0,1)/vmlinuz root=3D/dev/hda2
+>         initrd (hd0,1)/initrd.img
+>         boot
+>         So that I can boot my pc and entered the ubuntu.
+>         But how can I enter the xp?
+>         Is it possible?
+>        =20
+>         --=20
+>         Best Regards
+>         zhihang wang
+>=20
+>=20
+>=20
+> --=20
 > Best Regards
-> zhihang wang
+> zhihang wang=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-
-
-
--- 
-Best Regards
-zhihang wang
-
-------=_Part_30249_11401748.1164621986314
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-Nobody?<br><br><div><span class="gmail_quote">On 11/23/06, <b class="gmail_sendername">zhihang wang</b> &lt;<a href="mailto:zhihang.wang@gmail.com">zhihang.wang@gmail.com</a>&gt; wrote:</span><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-There are something wrong with my mbr information.<br>I installed xp on (hd0,0), ubuntu on (hd0,1). Now I can't boot my pc directly from the hardisk. I can only boot it from my flash (u) disk.<br>Because there is a grub for dos on my flash disk, I can use the grub.
-<br>Then I can type<br>kernel (hd0,1)/vmlinuz root=/dev/hda2<br>initrd (hd0,1)/initrd.img<br>boot<br>So that I can boot my pc and entered the ubuntu.<br>But how can I enter the xp?<br>Is it possible?<br clear="all"><br>-- 
-<br>Best Regards<br><span class="sg">zhihang wang
-
-</span></blockquote></div><br><br clear="all"><br>-- <br>Best Regards<br>zhihang wang
-
-------=_Part_30249_11401748.1164621986314--
 
 
