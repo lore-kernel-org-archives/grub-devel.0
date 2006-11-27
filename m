@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gosyk-0000hf-Ap
-	for mharc-grub-devel@gnu.org; Mon, 27 Nov 2006 21:45:50 -0500
+	id 1Gouil-0002Bv-1c
+	for mharc-grub-devel@gnu.org; Mon, 27 Nov 2006 23:37:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gosyh-0000dw-9Q
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 21:45:47 -0500
+	id 1Gouih-0002A4-GH
+	for grub-devel@gnu.org; Mon, 27 Nov 2006 23:37:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gosyc-0000Zj-8m
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 21:45:46 -0500
+	id 1Gouig-00029P-Bp
+	for grub-devel@gnu.org; Mon, 27 Nov 2006 23:37:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gosyb-0000ZR-RK
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 21:45:41 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Gouif-000293-VE
+	for grub-devel@gnu.org; Mon, 27 Nov 2006 23:37:22 -0500
 Received: from [199.232.41.67] (helo=mx20.gnu.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GorQN-0002xr-RY
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 20:06:15 -0500
-Received: from [206.190.53.34] (helo=smtp109.plus.mail.re2.yahoo.com)
-	by mx20.gnu.org with smtp (Exim 4.52) id 1Gooqj-0005on-LQ
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 17:21:17 -0500
-Received: (qmail 22668 invoked from network); 27 Nov 2006 22:20:16 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.fr;
-	h=Received:X-YMail-OSG:From:To:Subject:Date:User-Agent:References:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id;
-	b=ifYeJU9Z+6gBcyFUWswwL3pRY8ndeQNtmGO7CfVU70XvyoW5hlhp8yDDxsBlXHvIiER7anZejLVWaMzdkggexRsUe78OvAXru1AGnx9+186PivKX1sHFM7NzW9rwdn9aIARQumQOzhP0m2wlVO0rScSr9fm0k6ub3jdhwrN485M=
-	; 
-Received: from unknown (HELO x2) (subdino2004@90.18.42.20 with plain)
-	by smtp109.plus.mail.re2.yahoo.com with SMTP; 27 Nov 2006 22:20:16 -0000
-X-YMail-OSG: bzDKLLIVM1kHpbkBaFodQyBL1wvhvZAEPcsZykb1HwDSq94TtYeomuRoVEPcrB3RhUDMoTFBwed7MEvP266BguLfPTjs9FHvypd_H.kqWLP71nLqG6hy5A--
-From: Vincent Pelletier <subdino2004@yahoo.fr>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 27 Nov 2006 23:20:06 +0100
-User-Agent: KMail/1.9.5
-References: <20061015101842.GC4265@khazad.dyndns.org>
-	<20061127170016.GA5132@aragorn>
-In-Reply-To: <20061127170016.GA5132@aragorn>
+	(Exim 4.52) id 1Gor84-000711-HK
+	for grub-devel@gnu.org; Mon, 27 Nov 2006 19:47:20 -0500
+Received: from [64.233.182.189] (helo=nf-out-0910.google.com)
+	by mx20.gnu.org with esmtp (Exim 4.52) id 1GoqBr-0006b9-T9
+	for grub-devel@gnu.org; Mon, 27 Nov 2006 18:47:12 -0500
+Received: by nf-out-0910.google.com with SMTP id d4so2403035nfe
+	for <grub-devel@gnu.org>; Mon, 27 Nov 2006 15:46:10 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=Q1WlyEAnsclq/PT1FpVMvkQONOEHyxRlY1OzJ9BZ51sxQm+gONFHj3yBiUfr1nBHlJF+Y+PI91d7AxazEuOJTxCGtKS3Cn1DiSoxbZwxryH2q/T2XbCr0wmTbsoH/ZSsK6iwoT9uJr8NZkl+tVibRFXh/IqYbQmxmHlwZJGYrTw=
+Received: by 10.49.91.14 with SMTP id t14mr7245668nfl.1164671169693;
+	Mon, 27 Nov 2006 15:46:09 -0800 (PST)
+Received: by 10.49.87.17 with HTTP; Mon, 27 Nov 2006 15:46:09 -0800 (PST)
+Message-ID: <212696550611271546u59956c56ya81e908248a4abef@mail.gmail.com>
+Date: Tue, 28 Nov 2006 07:46:09 +0800
+From: "zhihang wang" <zhihang.wang@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1164623017.24090.11.camel@colyT43.site>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart6895619.d1Zs242T54";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <200611272320.14526.subdino2004@yahoo.fr>
-Subject: Re: ping (update-grub2)
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_13525_19261146.1164671169640"
+References: <212696550611221633u6dbbf7acoa56d357a1cd1e1dc@mail.gmail.com>
+	<212696550611270206k3869a96yd4d77be66520dc53@mail.gmail.com>
+	<1164623017.24090.11.camel@colyT43.site>
+Subject: Re: how can I boot xp with grub? How to load ntldr?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,83 +49,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Nov 2006 02:45:48 -0000
+X-List-Received-Date: Tue, 28 Nov 2006 04:37:24 -0000
 
---nextPart6895619.d1Zs242T54
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+------=_Part_13525_19261146.1164671169640
+Content-Type: text/plain; charset=ISO-2022-JP; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-Le lundi 27 novembre 2006 18:00, Robert Millan a =E9crit=A0:
-> No comments?  Are you interested in getting this into the main grub tree?
-> In my opinion, since update-grub needs a rewrite it's a good oportunity to
-> merge this now and unify grub.cfg generation across distributions
-> (something that wasn't possible with the old update-grub because of
-> copyright issues).
+Hi ,Coly:
+  Thank you for your answer.
+  I have used the command
+sys a: c:
+then when I boot from the harddisk, an error occure "missing operation
+system"
+Then I boot from my flash disk and enter the grub
+grub>root (hd0,0)
+grub>makeactive
+grub>chainloader +1
+grub>boot
+then I entered the DOS.
+How can I load the ntldr?
+
+
+
+On 11/27/06, colyli <colyli@263.net> wrote:
 >
-> That said, if you don't like the idea then we could proceed adding it in
-> debian, but that might close the door to merging in the future (maintaini=
-ng
-> the script in debian ourselves implies accepting contributions from many
-> people without any paperwork arrangements).
+> Wang:
+>
+> in the grub shell, type:
+>
+> >chainloader +1
+> >boot
+>
+> this will help you to boot the xp. BTW, maybe you need to re-install the
+> grub in your ubuntu.
+>
+> Coly
+>
+> $B:_(B 2006-11-27$B0lE*(B 18:06 +0800$B!$(Bzhihang wang$B<LF;!'(B
+> > Nobody?
+> >
+> > On 11/23/06, zhihang wang <zhihang.wang@gmail.com> wrote:
+> >         There are something wrong with my mbr information.
+> >         I installed xp on (hd0,0), ubuntu on (hd0,1). Now I can't boot
+> >         my pc directly from the hardisk. I can only boot it from my
+> >         flash (u) disk.
+> >         Because there is a grub for dos on my flash disk, I can use
+> >         the grub.
+> >         Then I can type
+> >         kernel (hd0,1)/vmlinuz root=/dev/hda2
+> >         initrd (hd0,1)/initrd.img
+> >         boot
+> >         So that I can boot my pc and entered the ubuntu.
+> >         But how can I enter the xp?
+> >         Is it possible?
+> >
+> >         --
+> >         Best Regards
+> >         zhihang wang
+> >
+> >
+> >
+> > --
+> > Best Regards
+> > zhihang wang
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Personally, the way update-grub works on all my applicable debian installs=
-=20
-suits me perfectly.
 
-But as Declan said, it's bad to overwrite the file...
-I wonder if it could become just a generation of a file which would be=20
-included (or not) by the "main" config file.
-If that main config file does not exist at all, it could be generated - unl=
-ess=20
-we consider that a user might want not to have a config file at all.
 
-I don't know if the current scripting allows this, I haven't put an eye on =
-it=20
-for a looong time.
+-- 
+Best Regards
+zhihang wang
 
-Another idea, which I just had while writing this mail :
+------=_Part_13525_19261146.1164671169640
+Content-Type: text/html; charset=ISO-2022-JP
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-What about putting the .d directory in /boot(/grub) and implementing a=20
-mechanism in grub to be able to handle such configuration directory ?
-My idea is about multi-OS (multi-distro, whatever) users, which have to=20
-privilege one among and merge the boot possibilities - by hand most probabl=
-y.=20
-If this offers a common way of storing boot entries, it can solve that=20
-problem.
+Hi ,Coly:<br>&nbsp; Thank you for your answer.<br>&nbsp; I have used the command <br>sys a: c:<br>then when I boot from the harddisk, an error occure &quot;missing operation system&quot;<br>Then I boot from my flash disk and enter the grub
+<br>grub&gt;root (hd0,0)<br>grub&gt;makeactive<br>grub&gt;chainloader +1<br>grub&gt;boot<br>then I entered the DOS.<br>How can I load the ntldr?<br><br><br><br><div><span class="gmail_quote">On 11/27/06, <b class="gmail_sendername">
+colyli</b> &lt;<a href="mailto:colyli@263.net">colyli@263.net</a>&gt; wrote:</span><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">Wang:<br>
+<br>in the grub shell, type:<br><br>&gt;chainloader +1<br>&gt;boot<br><br>this will help you to boot the xp. BTW, maybe you need to re-install the<br>grub in your ubuntu.<br><br>Coly<br><br>$B:_(B 2006-11-27$B0lE*(B 18:06 +0800$B!$(Bzhihang wang$B<LF;!'(B
+<br>&gt; Nobody?<br>&gt;<br>&gt; On 11/23/06, zhihang wang &lt;<a href="mailto:zhihang.wang@gmail.com">zhihang.wang@gmail.com</a>&gt; wrote:<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; There are something wrong with my mbr information.<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I installed xp on (hd0,0), ubuntu on (hd0,1). Now I can't boot
+<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; my pc directly from the hardisk. I can only boot it from my<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; flash (u) disk.<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Because there is a grub for dos on my flash disk, I can use<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; the grub.<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Then I can type
+<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; kernel (hd0,1)/vmlinuz root=/dev/hda2<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; initrd (hd0,1)/initrd.img<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; boot<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; So that I can boot my pc and entered the ubuntu.<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; But how can I enter the xp?
+<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Is it possible?<br>&gt;<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Best Regards<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; zhihang wang<br>&gt;<br>&gt;<br>&gt;<br>&gt; --<br>&gt; Best Regards<br>&gt; zhihang wang<br>&gt; _______________________________________________
+<br>&gt; Grub-devel mailing list<br>&gt; <a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>&gt; <a href="http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+<br><br><br>_______________________________________________<br>Grub-devel mailing list<br><a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br><a href="http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu.org/mailman/listinfo/grub-devel
+</a><br></blockquote></div><br><br clear="all"><br>-- <br>Best Regards<br>zhihang wang
 
-In my idea, I would go even further by suggesting a non grub-specific way o=
-f=20
-doing so, allowing to switch bootloaders which would support such=20
-configuration layouts. But I guess few people are ready to spend much effor=
-t=20
-in making boot loaders compatible one with the other...
-
-=2D-=20
-Vincent Pelletier
-
---nextPart6895619.d1Zs242T54
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.5 (GNU/Linux)
-
-iD8DBQBFa2SeFEQoKRQyjtURAp33AJ9MwlNvkTlCWArzhgHTrfClg56+tQCgjWIJ
-0kzkkcKTzL+F6ZHMTcxsr0o=
-=J0n+
------END PGP SIGNATURE-----
-
---nextPart6895619.d1Zs242T54--
-
-	
-
-	
-		
-___________________________________________________________________________ 
-Découvrez une nouvelle façon d'obtenir des réponses à toutes vos questions ! 
-Profitez des connaissances, des opinions et des expériences des internautes sur Yahoo! Questions/Réponses 
-http://fr.answers.yahoo.com
-
+------=_Part_13525_19261146.1164671169640--
 
 
