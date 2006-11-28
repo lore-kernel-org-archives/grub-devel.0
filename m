@@ -1,37 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gp0gy-0006NF-Ub
-	for mharc-grub-devel@gnu.org; Tue, 28 Nov 2006 06:00:01 -0500
+	id 1Gp0v3-0001oP-SJ
+	for mharc-grub-devel@gnu.org; Tue, 28 Nov 2006 06:14:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gp0gv-0006KX-T8
-	for grub-devel@gnu.org; Tue, 28 Nov 2006 05:59:58 -0500
+	id 1Gp0v2-0001mQ-D4
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 06:14:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gp0gt-0006I8-2E
-	for grub-devel@gnu.org; Tue, 28 Nov 2006 05:59:55 -0500
+	id 1Gp0uy-0001jb-Aj
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 06:14:30 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gp0gs-0006Hw-T0
-	for grub-devel@gnu.org; Tue, 28 Nov 2006 05:59:54 -0500
-Received: from [82.94.249.43] (helo=neonescio.viaisn.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1Gp0gs-0000hN-PE
-	for grub-devel@gnu.org; Tue, 28 Nov 2006 05:59:55 -0500
-Received: from jeroen by neonescio.viaisn.org with local (Exim 4.50 #1)
-	id 1Gp0gr-0003Ur-1B
-	for grub-devel@gnu.org; Tue, 28 Nov 2006 11:59:53 +0100
-Date: Tue, 28 Nov 2006 11:59:53 +0100
-From: Jeroen Dekkers <jeroen@vrijschrift.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Gp0uy-0001jU-3o
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 06:14:28 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gp0ux-0004M6-V7
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 06:14:28 -0500
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 8869B3CCA0193
+	for <grub-devel@gnu.org>; Tue, 28 Nov 2006 15:05:23 +0100 (CET)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 61ADE3CCA017B
+	for <grub-devel@gnu.org>; Tue, 28 Nov 2006 15:05:23 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20061128105953.GB13402@neonescio.viaisn.org>
+Date: Tue, 28 Nov 2006 12:14:26 +0100
+User-Agent: KMail/1.8.2
 References: <1163466980.1801.44.camel@basalt>
-	<200611250356.51500.okuji@enbug.org>
-	<1399.84.242.81.204.1164536314.squirrel@drak.ucw.cz>
-	<200611280808.47507.okuji@enbug.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+	<200611280811.38093.okuji@enbug.org>
+	<20061128105931.GA13402@neonescio.viaisn.org>
+In-Reply-To: <20061128105931.GA13402@neonescio.viaisn.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <200611280808.47507.okuji@enbug.org>
-User-Agent: Mutt/1.5.9i
-Sender: Jeroen Dekkers <jeroen@dekkers.cx>
+Message-Id: <200611281214.26239.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.021128, version=0.17.2
 Subject: Re: [RFC] multiboot2 loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,24 +49,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Nov 2006 10:59:58 -0000
+X-List-Received-Date: Tue, 28 Nov 2006 11:14:32 -0000
 
-On Tue, Nov 28, 2006 at 08:08:46AM +0100, Yoshinori K. Okuji wrote:
-> On Sunday 26 November 2006 11:18, Tomáš Ebenlendr wrote:
-> > What about having 
-> > "Multiboot's" header as a part of "Multiboot project". 
-> 
-> Multiboot Specification is not a part of GRUB in any sense. It is discussed in 
-> this list, only because that is the most realistic at the moment, as all 
-> Multiboot developers are GRUB developers, too, AFAIK.
+On Tuesday 28 November 2006 11:59, Jeroen Dekkers wrote:
+> You completely miss the point that we want to have header files and
+> example code that can be used by other projects to implement
+> multiboot.
 
-Not part of GRUB in any sense? It was developed by GRUB developers,
-has always been living in the GRUB repository, the official GRUB
-tarball includes it and AFAIK GRUB is the only bootloader to implement
-it. Saying that multiboot isn't part of GRUB doesn't really make any
-sense to me. It could as well have been named "GRUB boot protocol" and
-nobody would consider that strange.
+*sigh* Sleep well, and reconsider what I have said.
 
-Jeroen Dekkers
+Okuji
 
 
