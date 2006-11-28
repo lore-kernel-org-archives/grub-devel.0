@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gouun-0005Jc-Sd
-	for mharc-grub-devel@gnu.org; Mon, 27 Nov 2006 23:49:53 -0500
+	id 1GovVG-00049R-Oc
+	for mharc-grub-devel@gnu.org; Tue, 28 Nov 2006 00:27:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gouul-0005HR-JW
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 23:49:51 -0500
+	id 1GovV8-0003xD-Ip
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 00:27:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gouui-0005BR-3K
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 23:49:49 -0500
+	id 1GovV4-0003qs-EO
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 00:27:24 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gouuh-0005BH-4H
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 23:49:47 -0500
-Received: from [64.233.166.176] (helo=py-out-1112.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gouug-0003nF-4g
-	for grub-devel@gnu.org; Mon, 27 Nov 2006 23:49:46 -0500
-Received: by py-out-1112.google.com with SMTP id u77so1256344pyb
-	for <grub-devel@gnu.org>; Mon, 27 Nov 2006 20:49:45 -0800 (PST)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GovV2-0003oo-JH
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 00:27:21 -0500
+Received: from [64.233.182.184] (helo=nf-out-0910.google.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GovV1-00047J-Dv
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 00:27:20 -0500
+Received: by nf-out-0910.google.com with SMTP id d4so2481789nfe
+	for <grub-devel@gnu.org>; Mon, 27 Nov 2006 21:27:18 -0800 (PST)
 DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
-	h=received:mime-version:in-reply-to:references:content-type:message-id:from:subject:date:to:x-mailer;
-	b=hgeDZ8CI6RXBpR25cCT3poN8cGjhacUWENDg2kpS81sINuhp1lXINe8ScuMYRxp2xvPQX+qBQVPFkmzu+pCj6+BfnaWLyprCy89cRg5HdVxN2CIqvUoPU/1+1FaAIAkIDFwz/A4b8xg4nY+s2UwopOEXQgydTvBw837A7aWQXYY=
-Received: by 10.35.54.1 with SMTP id g1mr748942pyk.1164689384891;
-	Mon, 27 Nov 2006 20:49:44 -0800 (PST)
-Received: from ?10.0.0.5? ( [64.135.199.23])
-	by mx.google.com with ESMTP id n27sm12973360pyh.2006.11.27.20.49.44;
-	Mon, 27 Nov 2006 20:49:44 -0800 (PST)
-Mime-Version: 1.0 (Apple Message framework v752.2)
-In-Reply-To: <212696550611271546u59956c56ya81e908248a4abef@mail.gmail.com>
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=O1D2CM9qxFzBQ5r22IMG8z+hxGA2pYzr4X30OC27F3rtan6ZBThvgloiN/hBFJhpT1EHP3pXu+p7a7WcmZpYafzaeTieJZsY+NuR7qcft6I7wASapMQR7/YQnsbMW9YcamDEAsRjrT9v+fnCpooUgI3U7I6fXrRL4C0uAPBywmk=
+Received: by 10.49.41.18 with SMTP id t18mr4055137nfj.1164691637931;
+	Mon, 27 Nov 2006 21:27:17 -0800 (PST)
+Received: by 10.49.87.17 with HTTP; Mon, 27 Nov 2006 21:27:17 -0800 (PST)
+Message-ID: <212696550611272127y31d65622nb28d2c20eda46662@mail.gmail.com>
+Date: Tue, 28 Nov 2006 13:27:17 +0800
+From: "zhihang wang" <zhihang.wang@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <36E12BE9-792F-4690-B82B-F989C88AC851@gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_19537_9358212.1164691637875"
 References: <212696550611221633u6dbbf7acoa56d357a1cd1e1dc@mail.gmail.com>
 	<212696550611270206k3869a96yd4d77be66520dc53@mail.gmail.com>
 	<1164623017.24090.11.camel@colyT43.site>
 	<212696550611271546u59956c56ya81e908248a4abef@mail.gmail.com>
-Content-Type: multipart/alternative; boundary=Apple-Mail-1--448767840
-Message-Id: <36E12BE9-792F-4690-B82B-F989C88AC851@gmail.com>
-From: "Andrei E. Warkentin" <andrey.warkentin@gmail.com>
-Date: Mon, 27 Nov 2006 22:51:49 -0600
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.752.2)
+	<36E12BE9-792F-4690-B82B-F989C88AC851@gmail.com>
 Subject: Re: how can I boot xp with grub? How to load ntldr?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,42 +47,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Nov 2006 04:49:52 -0000
+X-List-Received-Date: Tue, 28 Nov 2006 05:27:30 -0000
 
+------=_Part_19537_9358212.1164691637875
+Content-Type: text/plain; charset=ISO-2022-JP; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
---Apple-Mail-1--448767840
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=UTF-8;
-	delsp=yes;
-	format=flowed
+ok. Thank you very much.
 
-Shouldn't have done that. I'm assuming "sys" here is from Win9X or DOS.
-
-The bootsector provided by NT looks for a file in the root of the =20
-partition called "ntldr", which in turn looks for "boot.ini" =20
-"ntdetect.com", and (obviously) ntoskrnl.exe and the initial drivers =20
-loaded.
-
-Basically, if you didn't "sys a: c:", it would have worked just fine =20
-(the way you chainload from grub looks right). But you overwrote the =20
-NT bootsector with a DOS/Win9X one that looks for io.sys/msdos.sys. =20
-Go boot from a Windows installation disk and tell it to repair your =20
-system.
-
-Andrei Evgenievich Warkentin
-andrey.warkentin@gmail.com
-Cell: (+1) (847) 321-15-55
-
-
-On 27.11.2006, at 17:46, zhihang wang wrote:
-
+On 11/28/06, Andrei E. Warkentin <andrey.warkentin@gmail.com> wrote:
+>
+> Shouldn't have done that. I'm assuming "sys" here is from Win9X or DOS.
+> The bootsector provided by NT looks for a file in the root of the
+> partition called "ntldr", which in turn looks for "boot.ini" "ntdetect.com",
+> and (obviously) ntoskrnl.exe and the initial drivers loaded.
+>
+> Basically, if you didn't "sys a: c:", it would have worked just fine (the
+> way you chainload from grub looks right). But you overwrote the NT
+> bootsector with a DOS/Win9X one that looks for io.sys/msdos.sys. Go boot
+> from a Windows installation disk and tell it to repair your system.
+>
+> Andrei Evgenievich Warkentin
+> andrey.warkentin@gmail.com
+> Cell: (+1) (847) 321-15-55
+>
+>
+> On 27.11.2006, at 17:46, zhihang wang wrote:
+>
 > Hi ,Coly:
 >   Thank you for your answer.
 >   I have used the command
 > sys a: c:
-> then when I boot from the harddisk, an error occure "missing =20
-> operation system"
+> then when I boot from the harddisk, an error occure "missing operation
+> system"
 > Then I boot from my flash disk and enter the grub
 > grub>root (hd0,0)
 > grub>makeactive
@@ -95,165 +92,115 @@ On 27.11.2006, at 17:46, zhihang wang wrote:
 >
 >
 > On 11/27/06, colyli <colyli@263.net> wrote:
-> Wang:
->
-> in the grub shell, type:
->
-> >chainloader +1
-> >boot
->
-> this will help you to boot the xp. BTW, maybe you need to re-=20
-> install the
-> grub in your ubuntu.
->
-> Coly
->
-> =E5=9C=A8 2006-11-27=E4=B8=80=E7=9A=84 18:06 +0800=EF=BC=8Czhihang =
-wang=E5=86=99=E9=81=93=EF=BC=9A
-> > Nobody?
 > >
-> > On 11/23/06, zhihang wang <zhihang.wang@gmail.com> wrote:
-> >         There are something wrong with my mbr information.
-> >         I installed xp on (hd0,0), ubuntu on (hd0,1). Now I can't =20=
-
-> boot
-> >         my pc directly from the hardisk. I can only boot it from my
-> >         flash (u) disk.
-> >         Because there is a grub for dos on my flash disk, I can use
-> >         the grub.
-> >         Then I can type
-> >         kernel (hd0,1)/vmlinuz root=3D/dev/hda2
-> >         initrd (hd0,1)/initrd.img
-> >         boot
-> >         So that I can boot my pc and entered the ubuntu.
-> >         But how can I enter the xp?
-> >         Is it possible?
+> > Wang:
 > >
-> >         --
-> >         Best Regards
-> >         zhihang wang
+> > in the grub shell, type:
+> >
+> > >chainloader +1
+> > >boot
+> >
+> > this will help you to boot the xp. BTW, maybe you need to re-install the
+> > grub in your ubuntu.
+> >
+> > Coly
+> >
+> > 在 2006-11-27一的 18:06 +0800，zhihang wang写道：
+> > > Nobody?
+> > >
+> > > On 11/23/06, zhihang wang <zhihang.wang@gmail.com> wrote:
+> > >         There are something wrong with my mbr information.
+> > >         I installed xp on (hd0,0), ubuntu on (hd0,1). Now I can't boot
+> >
+> > >         my pc directly from the hardisk. I can only boot it from my
+> > >         flash (u) disk.
+> > >         Because there is a grub for dos on my flash disk, I can use
+> > >         the grub.
+> > >         Then I can type
+> > >         kernel (hd0,1)/vmlinuz root=/dev/hda2
+> > >         initrd (hd0,1)/initrd.img
+> > >         boot
+> > >         So that I can boot my pc and entered the ubuntu.
+> > >         But how can I enter the xp?
+> > >         Is it possible?
+> > >
+> > >         --
+> > >         Best Regards
+> > >         zhihang wang
+> > >
+> > >
+> > >
+> > > --
+> > > Best Regards
+> > > zhihang wang
+> > > _______________________________________________
+> > > Grub-devel mailing list
+> > > Grub-devel@gnu.org
+> > > http://lists.gnu.org/mailman/listinfo/grub-devel
 > >
 > >
 > >
-> > --
-> > Best Regards
-> > zhihang wang
 > > _______________________________________________
 > > Grub-devel mailing list
 > > Grub-devel@gnu.org
 > > http://lists.gnu.org/mailman/listinfo/grub-devel
+> >
 >
 >
 >
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
->
-> --=20
+> --
 > Best Regards
 > zhihang wang
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
 
 
---Apple-Mail-1--448767840
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/html;
-	charset=UTF-8
+-- 
+Best Regards
+zhihang wang
 
-<HTML><BODY style=3D"word-wrap: break-word; -khtml-nbsp-mode: space; =
--khtml-line-break: after-white-space; ">Shouldn't have done that. I'm =
-assuming "sys" here is from Win9X or DOS.=C2=A0<DIV><BR =
-class=3D"khtml-block-placeholder"></DIV><DIV>The bootsector provided by =
-NT looks for a file in the root of the partition called "ntldr", which =
-in turn looks for "boot.ini" "ntdetect.com", and (obviously) =
-ntoskrnl.exe and the initial drivers loaded.=C2=A0</DIV><DIV><BR =
-class=3D"khtml-block-placeholder"></DIV><DIV>Basically, if you didn't =
-"sys a: c:", it would have worked just fine (the way you chainload from =
-grub looks right). But you overwrote the NT bootsector with a DOS/Win9X =
-one that looks for io.sys/msdos.sys. Go boot from a Windows installation =
-disk and tell it to repair your system.=C2=A0</DIV><DIV><BR><DIV> <SPAN =
-class=3D"Apple-style-span" style=3D"border-collapse: separate; =
-border-spacing: 0px 0px; color: rgb(0, 0, 0); font-family: Helvetica; =
-font-size: 12px; font-style: normal; font-variant: normal; font-weight: =
-normal; letter-spacing: normal; line-height: normal; text-align: auto; =
--khtml-text-decorations-in-effect: none; text-indent: 0px; =
--apple-text-size-adjust: auto; text-transform: none; orphans: 2; =
-white-space: normal; widows: 2; word-spacing: 0px; "><DIV>Andrei =
-Evgenievich Warkentin</DIV><DIV><A =
-href=3D"mailto:andrey.warkentin@gmail.com">andrey.warkentin@gmail.com</A><=
-/DIV><DIV>Cell: (+1) (847) 321-15-55</DIV><BR =
-class=3D"Apple-interchange-newline"></SPAN> </DIV><BR><DIV><DIV>On =
-27.11.2006, at 17:46, zhihang wang wrote:</DIV><BR =
-class=3D"Apple-interchange-newline"><BLOCKQUOTE type=3D"cite">Hi =
-,Coly:<BR>=C2=A0 Thank you for your answer.<BR>=C2=A0 I have used the =
-command <BR>sys a: c:<BR>then when I boot from the harddisk, an error =
-occure "missing operation system"<BR>Then I boot from my flash disk and =
-enter the grub <BR>grub&gt;root =
-(hd0,0)<BR>grub&gt;makeactive<BR>grub&gt;chainloader =
-+1<BR>grub&gt;boot<BR>then I entered the DOS.<BR>How can I load the =
-ntldr?<BR><BR><BR><BR><DIV><SPAN class=3D"gmail_quote">On 11/27/06, <B =
-class=3D"gmail_sendername"> colyli</B> &lt;<A =
-href=3D"mailto:colyli@263.net">colyli@263.net</A>&gt; =
-wrote:</SPAN><BLOCKQUOTE class=3D"gmail_quote" style=3D"border-left: 1px =
-solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: =
-1ex;">Wang:<BR> <BR>in the grub shell, type:<BR><BR>&gt;chainloader =
-+1<BR>&gt;boot<BR><BR>this will help you to boot the xp. BTW, maybe you =
-need to re-install the<BR>grub in your ubuntu.<BR><BR>Coly<BR><BR>=E5=9C=A8=
- 2006-11-27=E4=B8=80=E7=9A=84 18:06 +0800=EF=BC=8Czhihang wang=E5=86=99=E9=
-=81=93=EF=BC=9A <BR>&gt; Nobody?<BR>&gt;<BR>&gt; On 11/23/06, zhihang =
-wang &lt;<A =
-href=3D"mailto:zhihang.wang@gmail.com">zhihang.wang@gmail.com</A>&gt; =
-wrote:<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 There are =
-something wrong with my mbr information.<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 I installed xp on (hd0,0), ubuntu on (hd0,1). Now =
-I can't boot <BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 my =
-pc directly from the hardisk. I can only boot it from =
-my<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 flash (u) =
-disk.<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Because =
-there is a grub for dos on my flash disk, I can =
-use<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 the =
-grub.<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Then I can =
-type <BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 kernel =
-(hd0,1)/vmlinuz root=3D/dev/hda2<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 initrd (hd0,1)/initrd.img<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 boot<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 So that I can boot my pc and entered the =
-ubuntu.<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 But how =
-can I enter the xp? <BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
- Is it possible?<BR>&gt;<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 --<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Best =
-Regards<BR>&gt;=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 zhihang =
-wang<BR>&gt;<BR>&gt;<BR>&gt;<BR>&gt; --<BR>&gt; Best Regards<BR>&gt; =
-zhihang wang<BR>&gt; _______________________________________________ =
-<BR>&gt; Grub-devel mailing list<BR>&gt; <A =
-href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</A><BR>&gt; <A =
-href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu=
-.org/mailman/listinfo/grub-devel</A><BR> =
-<BR><BR><BR>_______________________________________________<BR>Grub-devel =
-mailing list<BR><A =
-href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</A><BR><A =
-href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu=
-.org/mailman/listinfo/grub-devel </A><BR></BLOCKQUOTE></DIV><BR><BR =
-clear=3D"all"><BR>-- <BR>Best Regards<BR>zhihang wang<DIV =
-style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
-margin-left: 0px; =
-">_______________________________________________</DIV><DIV =
-style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
-margin-left: 0px; ">Grub-devel mailing list</DIV><DIV style=3D"margin-top:=
- 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; "><A =
-href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</A></DIV><DIV =
-style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
-margin-left: 0px; "><A =
-href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu=
-.org/mailman/listinfo/grub-devel</A></DIV> =
-</BLOCKQUOTE></DIV><BR></DIV></BODY></HTML>=
+------=_Part_19537_9358212.1164691637875
+Content-Type: text/html; charset=ISO-2022-JP
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
---Apple-Mail-1--448767840--
+ok. Thank you very much.<br><br><div><span class="gmail_quote">On 11/28/06, <b class="gmail_sendername">Andrei E. Warkentin</b> &lt;<a href="mailto:andrey.warkentin@gmail.com">andrey.warkentin@gmail.com</a>&gt; wrote:</span>
+<blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;"><div style="">Shouldn't have done that. I'm assuming &quot;sys&quot; here is from Win9X or DOS.&nbsp;
+<div><br></div><div>The bootsector provided by NT looks for a file in the root of the partition called &quot;ntldr&quot;, which in turn looks for &quot;boot.ini&quot; &quot;<a href="http://ntdetect.com" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">
+ntdetect.com</a>&quot;, and (obviously) ntoskrnl.exe and the initial drivers loaded.&nbsp;</div><div><br></div><div>Basically, if you didn't &quot;sys a: c:&quot;, it would have worked just fine (the way you chainload from grub looks right). But you overwrote the NT bootsector with a DOS/Win9X one that looks for 
+io.sys/msdos.sys. Go boot from a Windows installation disk and tell it to repair your system.&nbsp;</div><div><br><div> <span style="border-collapse: separate; border-spacing: 0px; color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant: normal; font-weight: normal; letter-spacing: normal; line-height: normal; text-indent: 0px; text-transform: none; white-space: normal; word-spacing: 0px;">
+<div>Andrei Evgenievich Warkentin</div><div><a href="mailto:andrey.warkentin@gmail.com" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">andrey.warkentin@gmail.com</a></div><div>Cell: (+1) (847) 321-15-55
+</div><br></span> </div><br><div><div><span class="e" id="q_10f2ce6376168151_1"><div>On 27.11.2006, at 17:46, zhihang wang wrote:</div><br></span></div><blockquote type="cite"><div><span class="e" id="q_10f2ce6376168151_3">
+Hi ,Coly:<br>&nbsp; Thank you for your answer.<br>&nbsp; I have used the command <br>sys a: c:<br>then when I boot from the harddisk, an error occure &quot;missing operation system&quot;<br>Then I boot from my flash disk and enter the grub 
+<br>grub&gt;root (hd0,0)<br>grub&gt;makeactive<br>grub&gt;chainloader +1<br>grub&gt;boot<br>then I entered the DOS.<br>How can I load the ntldr?<br><br><br><br><div><span class="gmail_quote">On 11/27/06, <b class="gmail_sendername">
+ colyli</b> &lt;<a href="mailto:colyli@263.net" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">colyli@263.net</a>&gt; wrote:</span><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+Wang:<br> <br>in the grub shell, type:<br><br>&gt;chainloader +1<br>&gt;boot<br><br>this will help you to boot the xp. BTW, maybe you need to re-install the<br>grub in your ubuntu.<br><br>Coly<br><br>在 2006-11-27一的 18:06 +0800，zhihang wang写道： 
+<br>&gt; Nobody?<br>&gt;<br>&gt; On 11/23/06, zhihang wang &lt;<a href="mailto:zhihang.wang@gmail.com" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">zhihang.wang@gmail.com</a>&gt; wrote:<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; There are something wrong with my mbr information.
+<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I installed xp on (hd0,0), ubuntu on (hd0,1). Now I can't boot <br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; my pc directly from the hardisk. I can only boot it from my<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; flash (u) disk.<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Because there is a grub for dos on my flash disk, I can use
+<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; the grub.<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Then I can type <br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; kernel (hd0,1)/vmlinuz root=/dev/hda2<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; initrd (hd0,1)/initrd.img<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; boot<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; So that I can boot my pc and entered the ubuntu.
+<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; But how can I enter the xp? <br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Is it possible?<br>&gt;<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; --<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Best Regards<br>&gt;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; zhihang wang<br>&gt;<br>&gt;<br>&gt;<br>&gt; --<br>&gt; Best Regards<br>
+&gt; zhihang wang<br>&gt; _______________________________________________ <br>&gt; Grub-devel mailing list<br>&gt; <a href="mailto:Grub-devel@gnu.org" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">
+Grub-devel@gnu.org</a><br>&gt; <a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br> <br>
+<br><br>_______________________________________________<br>Grub-devel mailing list<br><a href="mailto:Grub-devel@gnu.org" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">Grub-devel@gnu.org</a><br><a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">
+http://lists.gnu.org/mailman/listinfo/grub-devel </a><br></blockquote></div><br><br clear="all"><br>-- <br>Best Regards<br>zhihang wang</span></div><div style="margin: 0px;">_______________________________________________
+</div><span class="q"><div style="margin: 0px;">Grub-devel mailing list</div><div style="margin: 0px;"><a href="mailto:Grub-devel@gnu.org" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">Grub-devel@gnu.org
+</a></div><div style="margin: 0px;"><a href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">http://lists.gnu.org/mailman/listinfo/grub-devel</a></div>
+ </span></blockquote></div><br></div></div>
+<br>_______________________________________________<br>Grub-devel mailing list<br><a onclick="return top.js.OpenExtLink(window,event,this)" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br><a onclick="return top.js.OpenExtLink(window,event,this)" href="http://lists.gnu.org/mailman/listinfo/grub-devel" target="_blank">
+http://lists.gnu.org/mailman/listinfo/grub-devel</a><br><br><br></blockquote></div><br><br clear="all"><br>-- <br>Best Regards<br>zhihang wang
+
+------=_Part_19537_9358212.1164691637875--
 
 
