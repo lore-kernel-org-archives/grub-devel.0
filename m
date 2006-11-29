@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GpEfJ-00041r-Po
-	for mharc-grub-devel@gnu.org; Tue, 28 Nov 2006 20:55:13 -0500
+	id 1GpEwt-0004ne-Tz
+	for mharc-grub-devel@gnu.org; Tue, 28 Nov 2006 21:13:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GpEfH-0003zn-CU
-	for grub-devel@gnu.org; Tue, 28 Nov 2006 20:55:11 -0500
+	id 1GpEwr-0004kU-Iw
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 21:13:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GpEfF-0003yq-Rk
-	for grub-devel@gnu.org; Tue, 28 Nov 2006 20:55:10 -0500
+	id 1GpEwq-0004kI-RH
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 21:13:21 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GpEfF-0003yk-KI
-	for grub-devel@gnu.org; Tue, 28 Nov 2006 20:55:09 -0500
-Received: from [134.134.136.20] (helo=mga02.intel.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GpEfF-0003o3-Lj
-	for grub-devel@gnu.org; Tue, 28 Nov 2006 20:55:09 -0500
-Received: from orsmga001.jf.intel.com ([10.7.209.18])
-	by mga02.intel.com with ESMTP; 28 Nov 2006 17:55:08 -0800
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GpEwq-0004kE-MN
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 21:13:20 -0500
+Received: from [192.55.52.88] (helo=mga01.intel.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GpEwq-0000Qe-D5
+	for grub-devel@gnu.org; Tue, 28 Nov 2006 21:13:20 -0500
+Received: from fmsmga001.fm.intel.com ([10.253.24.23])
+	by mga01.intel.com with ESMTP; 28 Nov 2006 18:13:19 -0800
 Received: from bmao-mobl.ccr.corp.intel.com (HELO [10.239.36.173])
 	([10.239.36.173])
-	by orsmga001.jf.intel.com with ESMTP; 28 Nov 2006 17:55:07 -0800
+	by fmsmga001.fm.intel.com with ESMTP; 28 Nov 2006 18:13:18 -0800
 X-ExtLoop1: 1
 X-IronPort-AV: i="4.09,473,1157353200"; 
-	d="scan'208"; a="167645796:sNHT23700481"
-Message-ID: <456CE87A.4020601@intel.com>
-Date: Wed, 29 Nov 2006 09:55:06 +0800
+	d="scan'208"; a="170287451:sNHT19900916"
+Message-ID: <456CECBD.80509@intel.com>
+Date: Wed, 29 Nov 2006 10:13:17 +0800
 From: "bibo,mao" <bibo.mao@intel.com>
 User-Agent: Thunderbird 1.5.0.8 (Windows/20061025)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <200611281235.48809.okuji@enbug.org> <456C2F8C.1040709@intel.com>
-	<200611290029.55561.okuji@enbug.org>
-In-Reply-To: <200611290029.55561.okuji@enbug.org>
+	<87bqmrgkyu.fsf@night.trouble.net>
+In-Reply-To: <87bqmrgkyu.fsf@night.trouble.net>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 Subject: Re: multiboot2: variable data size
@@ -45,52 +45,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Nov 2006 01:55:12 -0000
+X-List-Received-Date: Wed, 29 Nov 2006 02:13:21 -0000
 
-Yoshinori K. Okuji wrote:
-> On Tuesday 28 November 2006 13:46, bibo,mao wrote:
->  > yes, x84_64EFI starts with 64-bit long mode and page enabled(virtual
->  > address equals physical address) if it is x86_64 efi bios, it is defined in
->  > section 2.3.4 of UEFI Specification Version 2.0.
->  >
+Johan Rydberg wrote:
+> "bibo,mao" <bibo.mao@intel.com> writes:
+> 
 >  > If kernel image is bzImage, x64 efi bootloader need switch to 32 bit
->  > protect mode(or real mode) from 64 bit long mode, and if kernel image is
->  > gzipped/plain format, efi bootloader can directly jump to 64-bit kernel
->  > entry address without mode switch.
+>  > protect mode(or real mode) from 64 bit long mode, and if kernel
+>  > image is gzipped/plain format, efi bootloader can directly jump to
+>  > 64-bit kernel entry address without mode switch.
 > 
-> Thanks for your detailed information. So does it mean that GRUB needs to
-> provide a PE32+ application to EFI, if it is on x86_64? Or does it understand
-> PE32? More information is welcome.
-Now I tried on x86_64, it seems that x86_64 efi bios does not support PE32
-format, PE32+ application should be provided.
+> My opinion is that bzImages should be avoided on EFI platforms, or the
+> decompress-code in Linux has to be rewritten. 
+bzImage supporting mainly is to be compliant with legacy bios, user need
+not care for detailed bootloader procedure, user always installs linux
+kernel with command "make install" which will generate bzImage format.
+Now on some platform there are two kinds of bios: efi bios and legacy
+bios, if bzImage is supported then one kernel image can run two kinds
+of bios.
 > 
-> BTW, in the current implementation, GRUB skips real mode setup code in Linux
-> and directly jumps to a protected mode entry on EFI. Can we use the same
-> trick with bzImage on x86_64? Mode switching is not difficult, but if we can
-> omit it, that would be much easier to implement.
-On i386 efi platform, real mode setup code can be skipped with bzImage. But on
-x86_64 efi platform with bzImage format, it seems that it need switch to 32-bit
-protect mode at least.
-We can discard mode switching at beginning so that it can boot kernel image with
-gzipped format. Mode switching code is not difficult and very small, the problem
-is that x86_64 bootloader(pe32+) can be loaded at address beyond 4G, but mode
-switching code must be within 4G, also self-uncompressed bzimage code possibly
-flushes mode switching code. I do not know which address is safe to put 
-switching code, how about 0x7c00?
+> It took me a good couple of hours of debugging to find out that Linux
+> simply ignores the memory layout and assumes that low memory is free
+> to use as it likes.
+current decompress-code with bzImage possibly touches low memory at
+0x1000--0x9000, or decompress-code needs to be rewritten, or put mode
+switching code below 0x1000.
 
 thanks
 bibo,mao
-
-
 > 
-> Okuji
+> ~j
 > 
 > 
+> 
+> ------------------------------------------------------------------------
 > 
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
 
 
