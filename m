@@ -1,34 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GpyVK-0004cJ-BI
-	for mharc-grub-devel@gnu.org; Thu, 30 Nov 2006 21:51:58 -0500
+	id 1Gq9WQ-0002ly-Ot
+	for mharc-grub-devel@gnu.org; Fri, 01 Dec 2006 09:37:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GpyVJ-0004c6-1k
-	for grub-devel@gnu.org; Thu, 30 Nov 2006 21:51:57 -0500
+	id 1Gq9WO-0002hq-Jy
+	for grub-devel@gnu.org; Fri, 01 Dec 2006 09:37:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GpyVI-0004be-9l
-	for grub-devel@gnu.org; Thu, 30 Nov 2006 21:51:56 -0500
+	id 1Gq9WL-0002cQ-QZ
+	for grub-devel@gnu.org; Fri, 01 Dec 2006 09:37:48 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GpyVI-0004ba-1q
-	for grub-devel@gnu.org; Thu, 30 Nov 2006 21:51:56 -0500
-Received: from [207.69.195.66] (helo=pop-canoe.atl.sa.earthlink.net)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GpyVI-0004jI-47
-	for grub-devel@gnu.org; Thu, 30 Nov 2006 21:51:56 -0500
-Received: from user-0vvdf2d.cable.mindspring.com ([63.246.188.77]
-	helo=diesel.unsanctioned.org)
-	by pop-canoe.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
-	id 1GpyVE-0002A5-00
-	for grub-devel@gnu.org; Thu, 30 Nov 2006 21:51:52 -0500
-From: Hollis Blanchard <hollis@penguinppc.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Gq9WL-0002cK-NT
+	for grub-devel@gnu.org; Fri, 01 Dec 2006 09:37:45 -0500
+Received: from [212.27.42.29] (helo=smtp3-g19.free.fr)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gq9WL-0003Gm-MX
+	for grub-devel@gnu.org; Fri, 01 Dec 2006 09:37:45 -0500
+Received: from imp3-g19.free.fr (imp3-g19.free.fr [212.27.42.3])
+	by smtp3-g19.free.fr (Postfix) with ESMTP id 442B849FA8
+	for <grub-devel@gnu.org>; Fri,  1 Dec 2006 15:37:44 +0100 (CET)
+Received: by imp3-g19.free.fr (Postfix, from userid 33)
+	id 389639D60; Fri,  1 Dec 2006 16:05:35 +0100 (CET)
+Received: from APuteaux-151-1-19-135.w82-124.abo.wanadoo.fr
+	(APuteaux-151-1-19-135.w82-124.abo.wanadoo.fr [82.124.98.135]) 
+	by imp3-g19.free.fr (IMP) with HTTP 
+	for <tgingold@127.0.0.1>; Fri, 01 Dec 2006 16:05:35 +0100
+Message-ID: <1164985535.457044bf15985@imp3-g19.free.fr>
+Date: Fri, 01 Dec 2006 16:05:35 +0100
+From: tgingold@free.fr
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <456F83DE.4080704@sun.com>
-References: <456F83DE.4080704@sun.com>
-Content-Type: text/plain
-Date: Thu, 30 Nov 2006 20:51:49 -0600
-Message-Id: <1164941509.4067.91.camel@diesel>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.3 (2.6.3-1.fc5.5) 
-Content-Transfer-Encoding: 7bit
-Subject: Re: Booting MacOSX on powerpc?
+References: <1164913211.4067.46.camel@diesel>
+In-Reply-To: <1164913211.4067.46.camel@diesel>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+User-Agent: Internet Messaging Program (IMP) 3.2.5
+X-Originating-IP: 82.124.98.135
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: grub2 accessibility: beeps
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,29 +46,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Dec 2006 02:51:57 -0000
+X-List-Received-Date: Fri, 01 Dec 2006 14:37:49 -0000
 
-On Fri, 2006-12-01 at 12:22 +1100, Aaron Kerr wrote:
-> Heya,
-> 
-> To support the development grub2 for powerpc I am testing grub2 from cvs 
-> two days ago) on my ibook (G4).
-> 
-> I have successfully installed grub2 and can boot into linux.
-> 
-> I have been unable to work-out  how to boot in to MacOSX. When trying to 
-> use chainloader I get the following error message.
-> 
-> Booting 'MacOSX'
-> error: unknown command `chainloader'
-> Press any key to continue...
+Quoting Hollis Blanchard <hollis@penguinppc.org>:
 
-Hi Aaron, unfortunately grub2 does not yet support booting Mac OS X. I
-was working on a loader for it a while back, but didn't get it working
-and haven't touched it in a while. You can look for the patches in the
-archives if you're interested in taking a look.
+> One topic that I've heard a lot about in the past few weeks is
+> accessibility in grub2. Blind users, who otherwise have various devices
+> like screen readers and brail TTYs, need to be able to interact with th=
+e
+> bootloader.
+Yes and yes.
+[...]
+> But wouldn't it be better to have something more general? Something lik=
+e
+>         menuentry {
+>         	title "foo"
+>         	beep pitch duration
+>         }
+>         {
+>         	linux foo
+>         }
+I like this one.
+I also plan to add a logo/picture attribute.
 
--Hollis
-
+Tristan.
 
 
