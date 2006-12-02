@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gq9WQ-0002ly-Ot
-	for mharc-grub-devel@gnu.org; Fri, 01 Dec 2006 09:37:50 -0500
+	id 1GqXLm-0001w4-MK
+	for mharc-grub-devel@gnu.org; Sat, 02 Dec 2006 11:04:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gq9WO-0002hq-Jy
-	for grub-devel@gnu.org; Fri, 01 Dec 2006 09:37:48 -0500
+	id 1GqXLk-0001v9-Mk
+	for grub-devel@gnu.org; Sat, 02 Dec 2006 11:04:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gq9WL-0002cQ-QZ
-	for grub-devel@gnu.org; Fri, 01 Dec 2006 09:37:48 -0500
+	id 1GqXLj-0001ub-Kr
+	for grub-devel@gnu.org; Sat, 02 Dec 2006 11:04:24 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gq9WL-0002cK-NT
-	for grub-devel@gnu.org; Fri, 01 Dec 2006 09:37:45 -0500
-Received: from [212.27.42.29] (helo=smtp3-g19.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gq9WL-0003Gm-MX
-	for grub-devel@gnu.org; Fri, 01 Dec 2006 09:37:45 -0500
-Received: from imp3-g19.free.fr (imp3-g19.free.fr [212.27.42.3])
-	by smtp3-g19.free.fr (Postfix) with ESMTP id 442B849FA8
-	for <grub-devel@gnu.org>; Fri,  1 Dec 2006 15:37:44 +0100 (CET)
-Received: by imp3-g19.free.fr (Postfix, from userid 33)
-	id 389639D60; Fri,  1 Dec 2006 16:05:35 +0100 (CET)
-Received: from APuteaux-151-1-19-135.w82-124.abo.wanadoo.fr
-	(APuteaux-151-1-19-135.w82-124.abo.wanadoo.fr [82.124.98.135]) 
-	by imp3-g19.free.fr (IMP) with HTTP 
-	for <tgingold@127.0.0.1>; Fri, 01 Dec 2006 16:05:35 +0100
-Message-ID: <1164985535.457044bf15985@imp3-g19.free.fr>
-Date: Fri, 01 Dec 2006 16:05:35 +0100
-From: tgingold@free.fr
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GqXLj-0001uN-Gh
+	for grub-devel@gnu.org; Sat, 02 Dec 2006 11:04:23 -0500
+Received: from [194.109.24.32] (helo=smtp-vbr12.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GqXLi-0006Av-MR
+	for grub-devel@gnu.org; Sat, 02 Dec 2006 11:04:23 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id kB2G4JIv023278
+	for <grub-devel@gnu.org>; Sat, 2 Dec 2006 17:04:20 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1164913211.4067.46.camel@diesel>
-In-Reply-To: <1164913211.4067.46.camel@diesel>
+References: <1163545104.12931.49.camel@basalt>
+	<87psbphyu3.fsf@night.trouble.net> <1163616145.8873.35.camel@basalt>
+	<200611152142.16440.okuji@enbug.org>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Sat, 02 Dec 2006 17:15:03 +0100
+In-Reply-To: <200611152142.16440.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Wed, 15 Nov 2006 22:42:16 +0200")
+Message-ID: <87bqmm2s1k.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-User-Agent: Internet Messaging Program (IMP) 3.2.5
-X-Originating-IP: 82.124.98.135
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: grub2 accessibility: beeps
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: multiboot2: make multiboot header optional
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,29 +45,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Dec 2006 14:37:49 -0000
+X-List-Received-Date: Sat, 02 Dec 2006 16:04:24 -0000
 
-Quoting Hollis Blanchard <hollis@penguinppc.org>:
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-> One topic that I've heard a lot about in the past few weeks is
-> accessibility in grub2. Blind users, who otherwise have various devices
-> like screen readers and brail TTYs, need to be able to interact with th=
-e
-> bootloader.
-Yes and yes.
-[...]
-> But wouldn't it be better to have something more general? Something lik=
-e
->         menuentry {
->         	title "foo"
->         	beep pitch duration
->         }
->         {
->         	linux foo
->         }
-I like this one.
-I also plan to add a logo/picture attribute.
+> On Wednesday 15 November 2006 19:42, Hollis Blanchard wrote:
+>> > If the operating system kernel is stupid enough to require as special
+>> > video mode the user should be aware of that and setup the bootloader
+>> > so that it is in that mode before the kernel is started.
+>>
+>> The only information in the multiboot header is a) the load addresses
+>> for a.out and "other" formats, and b) the VGA info.
+>>
+>> We could certainly drop the VGA info.
+>
+> No. The problem is that a kernel cannot initialize VESA in protected mode in 
+> some BIOSes. If you need more info, please dig into the archive of bug-grub.
 
-Tristan.
+Right, but now the kernel tells the user while video mode to use.  So
+either it is hardcoded in the kernel, or the user has to change the
+kernel to change video modes.  I think this is weird and this was
+never implemented this way.
+
+What I prefer is making it possible for the user to select the video
+mode.  In that case the kernel will become a bit more complex, because
+it has to deal with more situations, but I do not really see this as a
+problem.
+
+--
+Marco
+
 
 
