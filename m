@@ -1,37 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GrKRh-0002x9-9R
-	for mharc-grub-devel@gnu.org; Mon, 04 Dec 2006 15:29:49 -0500
+	id 1Grffm-0001NQ-ML
+	for mharc-grub-devel@gnu.org; Tue, 05 Dec 2006 14:09:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GrKRf-0002uP-30
-	for grub-devel@gnu.org; Mon, 04 Dec 2006 15:29:47 -0500
+	id 1Grffl-0001NL-5k
+	for grub-devel@gnu.org; Tue, 05 Dec 2006 14:09:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GrKRb-0002rg-CR
-	for grub-devel@gnu.org; Mon, 04 Dec 2006 15:29:46 -0500
+	id 1Grffi-0001N2-Jo
+	for grub-devel@gnu.org; Tue, 05 Dec 2006 14:09:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GrKRb-0002rV-84
-	for grub-devel@gnu.org; Mon, 04 Dec 2006 15:29:43 -0500
-Received: from [194.109.24.28] (helo=smtp-vbr8.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GrKRa-0006MW-7z
-	for grub-devel@gnu.org; Mon, 04 Dec 2006 15:29:42 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id kB4KTet5019082
-	for <grub-devel@gnu.org>; Mon, 4 Dec 2006 21:29:41 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Grffi-0001Mx-Ey
+	for grub-devel@gnu.org; Tue, 05 Dec 2006 14:09:42 -0500
+Received: from [32.97.182.143] (helo=e3.ny.us.ibm.com)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1Grffi-0005iX-7N
+	for grub-devel@gnu.org; Tue, 05 Dec 2006 14:09:42 -0500
+Received: from d01relay02.pok.ibm.com (d01relay02.pok.ibm.com [9.56.227.234])
+	by e3.ny.us.ibm.com (8.13.8/8.12.11) with ESMTP id kB5J9Wvc009001
+	for <grub-devel@gnu.org>; Tue, 5 Dec 2006 14:09:32 -0500
+Received: from d01av01.pok.ibm.com (d01av01.pok.ibm.com [9.56.224.215])
+	by d01relay02.pok.ibm.com (8.13.6/8.13.6/NCO v8.1.1) with ESMTP id
+	kB5J9ScX290218
+	for <grub-devel@gnu.org>; Tue, 5 Dec 2006 14:09:31 -0500
+Received: from d01av01.pok.ibm.com (loopback [127.0.0.1])
+	by d01av01.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	kB5J9ShF010860
+	for <grub-devel@gnu.org>; Tue, 5 Dec 2006 14:09:28 -0500
+Received: from [9.53.41.42] (basalt.austin.ibm.com [9.53.41.42])
+	by d01av01.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	kB5J9S4O010642
+	for <grub-devel@gnu.org>; Tue, 5 Dec 2006 14:09:28 -0500
+From: Hollis Blanchard <hollis@penguinppc.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1164913211.4067.46.camel@diesel> <87k61c3e94.fsf@xs4all.nl>
-	<200612021815.52993.okuji@enbug.org>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Mon, 04 Dec 2006 21:40:30 +0100
-In-Reply-To: <200612021815.52993.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Sat, 2 Dec 2006 18:15:52 +0100")
-Message-ID: <87y7pn1jk1.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: grub2 accessibility: beeps
+In-Reply-To: <873b7v2ycl.fsf@xs4all.nl>
+References: <1163545104.12931.49.camel@basalt>
+	<200611250525.00823.okuji@enbug.org> <877ixa2rwd.fsf@xs4all.nl>
+	<200612021827.31945.okuji@enbug.org>  <873b7v2ycl.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Tue, 05 Dec 2006 13:09:11 -0600
+Message-Id: <1165345752.11779.44.camel@basalt>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.8.1 
+Content-Transfer-Encoding: 7bit
+Subject: Re: multiboot2: make multiboot header optional
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,32 +54,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Dec 2006 20:29:47 -0000
+X-List-Received-Date: Tue, 05 Dec 2006 19:09:45 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Mon, 2006-12-04 at 21:35 +0100, Marco Gerards wrote:
+> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
+> 
+> > On Saturday 02 December 2006 17:18, Marco Gerards wrote:
+> >> What is the problem with typing?  I do not think this is really
+> >> complex?
+> >
+> > Weird. It was _you_ who pointed out that specifying tags would be
+> annoying on 
+> > the IRC...
+> 
+> I am all for something that is simple.  Initially it looked like
+> Hollis' proposal was more complex, but IIRC he mentioned he wanted to
+> work on making this easier to use.  Isn't this what he did?  Or did I
+> misunderstand something?  If someone (Hollis in this case) thinks I am
+> wrong and comes with a good argumentation, I am always willing to
+> change my opinion.
 
-> On Thursday 30 November 2006 20:50, Marco Gerards wrote:
->> Perhaps, I was thinking about something like:
->>
->> menuentry "foo" --beep=pitch,duration
->>
->> In that case it looks like a command.
->
-> I don't like this, either. My preference is to use a style sheet. How the menu 
-> interface appears should be defined by a style sheet instead of commands. I 
-> wanted to implement such support, but I haven't done yet.
+I already illustrated how easy it is:
+        MB_HEADER()
+        MB_START_TAGS()
+        MB_LOADADDR(0x1234)
+        MB_ENTRYADDR(0x1234)
+        MB_END_TAGS()
 
-Well, the point that I am trying to make is that I would like to use
-hooks for this in some way.  So you are not agreeing with the first
-alternative I suggested.  But you ignored the second alternative,
-which was the most important part in my email.
+Please explain if you think this it too difficult.
 
-Can you explain what the style sheet would look like?  In that case we
-can discuss some things so we are all agree so we can work towards the
-same goal.
+Note: I refuse to believe that ORing flags into a .long is less complex.
 
---
-Marco
+-Hollis
 
 
 
