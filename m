@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GrgFm-0007ye-Ix
-	for mharc-grub-devel@gnu.org; Tue, 05 Dec 2006 14:46:58 -0500
+	id 1GrgVN-0006x0-Ne
+	for mharc-grub-devel@gnu.org; Tue, 05 Dec 2006 15:03:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GrgFl-0007x4-1q
-	for grub-devel@gnu.org; Tue, 05 Dec 2006 14:46:57 -0500
+	id 1GrgVM-0006w9-82
+	for grub-devel@gnu.org; Tue, 05 Dec 2006 15:03:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GrgFj-0007ve-NJ
-	for grub-devel@gnu.org; Tue, 05 Dec 2006 14:46:56 -0500
+	id 1GrgVI-0006vs-Bf
+	for grub-devel@gnu.org; Tue, 05 Dec 2006 15:03:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GrgFj-0007vK-AS
-	for grub-devel@gnu.org; Tue, 05 Dec 2006 14:46:55 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GrgVI-0006vp-60
+	for grub-devel@gnu.org; Tue, 05 Dec 2006 15:03:00 -0500
 Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GrgFj-0003my-7E
-	for grub-devel@gnu.org; Tue, 05 Dec 2006 14:46:55 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GrgVH-00079E-KW
+	for grub-devel@gnu.org; Tue, 05 Dec 2006 15:02:59 -0500
 Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
 	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id C86753CD54D03
-	for <grub-devel@gnu.org>; Tue,  5 Dec 2006 23:41:00 +0100 (CET)
+	by kotoba.storever.com (Postfix) with ESMTP id 2BDC03CD54D03
+	for <grub-devel@gnu.org>; Tue,  5 Dec 2006 23:57:06 +0100 (CET)
 Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 9A19F3CD54D02
-	for <grub-devel@gnu.org>; Tue,  5 Dec 2006 23:41:00 +0100 (CET)
+	by kotoba.storever.com (Postfix) with ESMTP id 085F53CD54D02
+	for <grub-devel@gnu.org>; Tue,  5 Dec 2006 23:57:06 +0100 (CET)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 5 Dec 2006 20:46:52 +0100
+Date: Tue, 5 Dec 2006 21:02:57 +0100
 User-Agent: KMail/1.8.2
-References: <20061204144520.GL3690@schottelius.org>
-In-Reply-To: <20061204144520.GL3690@schottelius.org>
+References: <1164913211.4067.46.camel@diesel>
+	<200612021815.52993.okuji@enbug.org> <87y7pn1jk1.fsf@xs4all.nl>
+In-Reply-To: <87y7pn1jk1.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="iso-8859-6"
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200612052046.53034.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.499650, version=0.17.2
-Subject: Re: GRUB2 - testing report, hppa support?
+Message-Id: <200612052102.58151.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.144066, version=0.17.2
+Subject: Re: grub2 accessibility: beeps
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,52 +48,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Dec 2006 19:46:57 -0000
+X-List-Received-Date: Tue, 05 Dec 2006 20:03:04 -0000
 
-On Monday 04 December 2006 15:45, Nico -telmich- Schottelius wrote:
-> The documentation is pretty bad and grub-install is half broken
-> (will perhaps fix it, when I've time).
+On Monday 04 December 2006 21:40, Marco Gerards wrote:
+> Well, the point that I am trying to make is that I would like to use
+> hooks for this in some way.  So you are not agreeing with the first
+> alternative I suggested.  But you ignored the second alternative,
+> which was the most important part in my email.
 
-Any patch is welcome.
+You look so offensive to me. Did I ignore it? No! I only didn't mention any 
+opinion about that.
 
->
-> grub-setup's --help is confusing, it does not tell the user that
-> the images will be changed.
+> Can you explain what the style sheet would look like?  In that case we
+> can discuss some things so we are all agree so we can work towards the
+> same goal.
 
-Huh? It says:
+I think you remember that I wanted to use a kind of style sheet to specify a 
+fancy menu interface. This fits to the beeping issue. For now, I really don't 
+care how it looks like, as long as it is easy even for non-programmers. I use 
+a CSS-like syntax as an example:
 
-Set up images to boot from DEVICE.
+grub.css:
 
-If the images wouldn't change, what would you expect from grub-setup?
+# The default.
+menuentry {
+  beep: 1 2 # Whatever these integers mean
+}
 
-> Serial console works at 38400 (others untested).
->
-> Though, reprinting the screen / drawing characters is pretty slow,
+# An usual entry.
+menuentry.usual {
+  beep: 3 4
+}
 
-This part requires some optimization. I guess the current implementation of 
-the menu interface is not very friendly to a serial terminal.
+# A rescue entry.
+menuentry.rescue {
+  beep: 5 6
+}
 
-> backspace does not work (using picocom).
+grub.cfg
 
-As far as I see the code, there is no reason that backspace doesn't work... So 
-this might mean that your terminal sends an unsual escape sequence 
-corresponding to backspace.
+stylesheet grub.css
 
-> Oh, btw, it's HIGHLY confusing that disks start at 0, partitions at
-> 1. Could you please fix it and make it consequently? either hd1,1
-> or hd0,0, but not hd0,1 or hd1,0.
+menuentry --class=usual "Usual OS" {
+  ...
+}
 
-No. It is consistent with most operating systems, so less confusing to the 
-user. GRUB Legacy used 0-based counting for partitions, and I have received 
-an uncountable number of complaints. Thus it is really a bad idea to make 
-GRUB inconsistent against other systems.
+menuentry --class=rescue "Rescue OS" {
+  ...
+}
 
-> And I would be interested, whether there's some effort to port
-> grub2 to hppa? I don't like palo very much I must confess.
 
-Jeff did something, but I don't know the status.
+I didn't mention anything about your idea on hooks, because I only want to 
+separate visual or sound effects from the config file itself. I don't care so 
+much about the underlying implementation, whether it uses hooks or not. 
+That's because I bet that how to boot operating systems is independent of how 
+the menu looks.
 
-Thanks,
 Okuji
 
 
