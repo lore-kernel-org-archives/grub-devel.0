@@ -1,37 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gs8PX-0006zm-T9
-	for mharc-grub-devel@gnu.org; Wed, 06 Dec 2006 20:50:55 -0500
+	id 1GsRu7-0006qf-Ty
+	for mharc-grub-devel@gnu.org; Thu, 07 Dec 2006 17:39:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gs8PV-0006z1-Pq
-	for grub-devel@gnu.org; Wed, 06 Dec 2006 20:50:53 -0500
+	id 1GsRu5-0006pA-Ea
+	for grub-devel@gnu.org; Thu, 07 Dec 2006 17:39:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gs8PU-0006yn-SF
-	for grub-devel@gnu.org; Wed, 06 Dec 2006 20:50:53 -0500
+	id 1GsRu3-0006oO-Rg
+	for grub-devel@gnu.org; Thu, 07 Dec 2006 17:39:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gs8PU-0006yk-NQ
-	for grub-devel@gnu.org; Wed, 06 Dec 2006 20:50:52 -0500
-Received: from [134.134.136.24] (helo=mga09.intel.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gs8PU-0002tH-Kx
-	for grub-devel@gnu.org; Wed, 06 Dec 2006 20:50:52 -0500
-Received: from fmsmga002.fm.intel.com ([10.253.24.26])
-	by mga09.intel.com with ESMTP; 06 Dec 2006 17:50:23 -0800
-Received: from unknown (HELO [10.239.25.29]) ([10.239.25.29])
-	by fmsmga002.fm.intel.com with ESMTP; 06 Dec 2006 17:50:18 -0800
-X-ExtLoop1: 1
-X-IronPort-AV: i="4.09,506,1157353200"; 
-	d="scan'208"; a="24113878:sNHT20688687"
-Message-ID: <45777359.3040905@intel.com>
-Date: Thu, 07 Dec 2006 09:50:17 +0800
-From: "bibo,mao" <bibo.mao@intel.com>
-User-Agent: Thunderbird 1.5.0.8 (Windows/20061025)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GsRu3-0006oF-Lh
+	for grub-devel@gnu.org; Thu, 07 Dec 2006 17:39:43 -0500
+Received: from [32.97.182.142] (helo=e2.ny.us.ibm.com)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GsRu3-0001df-LI
+	for grub-devel@gnu.org; Thu, 07 Dec 2006 17:39:43 -0500
+Received: from d01relay02.pok.ibm.com (d01relay02.pok.ibm.com [9.56.227.234])
+	by e2.ny.us.ibm.com (8.13.8/8.12.11) with ESMTP id kB7Mdeg9018280
+	for <grub-devel@gnu.org>; Thu, 7 Dec 2006 17:39:40 -0500
+Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
+	by d01relay02.pok.ibm.com (8.13.6/8.13.6/NCO v8.1.1) with ESMTP id
+	kB7Mde8Z128264
+	for <grub-devel@gnu.org>; Thu, 7 Dec 2006 17:39:40 -0500
+Received: from d01av04.pok.ibm.com (loopback [127.0.0.1])
+	by d01av04.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	kB7Mdeh7020065
+	for <grub-devel@gnu.org>; Thu, 7 Dec 2006 17:39:40 -0500
+Received: from [9.53.41.42] (basalt.austin.ibm.com [9.53.41.42])
+	by d01av04.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	kB7Mdeek020048
+	for <grub-devel@gnu.org>; Thu, 7 Dec 2006 17:39:40 -0500
+From: Hollis Blanchard <hollis@penguinppc.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <457303C0.6090701@inf.tu-dresden.de><200612031925.30257.okuji@enbug.org>
-	<4576E389.7010702@inf.tu-dresden.de>
-In-Reply-To: <4576E389.7010702@inf.tu-dresden.de>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+In-Reply-To: <200612052104.58254.okuji@enbug.org>
+References: <1163545104.12931.49.camel@basalt> <873b7v2ycl.fsf@xs4all.nl>
+	<1165345752.11779.44.camel@basalt> <200612052104.58254.okuji@enbug.org>
+Content-Type: text/plain
+Date: Thu, 07 Dec 2006 16:39:39 -0600
+Message-Id: <1165531179.8900.24.camel@basalt>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.8.1 
 Content-Transfer-Encoding: 7bit
-Subject: Re: EFI-dualbooting OSX and Linux on iMac with T7400-CPU
+Subject: Re: multiboot2: make multiboot header optional
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,87 +53,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Dec 2006 01:50:54 -0000
+X-List-Received-Date: Thu, 07 Dec 2006 22:39:45 -0000
 
-Eeri Kask wrote:
-> Yoshinori K. Okuji wrote:
->  >> (line 2-2)
->  >> syntax error
->  >> Incorrect command
->  >> ...
->  >> (line 12-12)
->  >> Press any key to continue...
->  >
->  > Hmm.. I think you need to put the open braces in the same line as "menuentry"
->  > commands.
+On Tue, 2006-12-05 at 21:04 +0100, Yoshinori K. Okuji wrote:
+> On Tuesday 05 December 2006 20:09, Hollis Blanchard wrote:
+> > > I am all for something that is simple.  Initially it looked like
+> > > Hollis' proposal was more complex, but IIRC he mentioned he wanted to
+> > > work on making this easier to use.  Isn't this what he did?  Or did I
+> > > misunderstand something?  If someone (Hollis in this case) thinks I am
+> > > wrong and comes with a good argumentation, I am always willing to
+> > > change my opinion.
+> >
+> > I already illustrated how easy it is:
+> >         MB_HEADER()
+> >         MB_START_TAGS()
+> >         MB_LOADADDR(0x1234)
+> >         MB_ENTRYADDR(0x1234)
+> >         MB_END_TAGS()
+> >
+> > Please explain if you think this it too difficult.
 > 
-> Thank you for the hint!  :-)
+> I have already said why this is not applicable to all users.
 > 
-> So now my grub.cfg looks
+> > Note: I refuse to believe that ORing flags into a .long is less complex.
 > 
-> menuentry "MacOSX" {
->   set root=(hd0,2)
->   chainloader /System/Library/CoreServices/boot.efi
-> }
-> 
-> menuentry "GNU/Linux" {
->   set root=(hd0,5)
->   linux /boot/vmlinuz root=/dev/sda5
-> }
-> 
-> and grub shows text-mode menu similar to the old version "0.97".
+> I do, too. It is as as complex as using tags. So what?
 
-> 
-> I think grub is working perfectly well since I can boot MacOSX as one
-> would expect it to do (my supposition about eventually not reading HFS+
-> journaled filesystems luckily proved to be false).
-> 
-> Then, selecting 'GNU/Linux' shows
-> 
->     Booting 'GNU/Linux'
-> 
->     [Linux-EFI, setup=0x1e00, size=0x231796]
-> 
-There is no initrd option in your menu, I do not know whether it can
-successfully boot up without initrd option with grub2. you can enter
-into rescue mode(command-line mode), and enter commands like this:
-$linux /boot/vmlinuz root=/dev/sda5
-$initrd /boot/xxx
-$boot
+I thought we had two options: embedding tags, or ORing bits into an
+embedded long. When I suggested embedding tags, you told me it was too
+complicated so will cause developer errors. Have I misunderstood?
 
-And what is your linux kernel version?
+-Hollis
 
-> 
-> and from now on nothing appears to the screen.  Shortly thereafter I
-> notice USB-keyboard LEDs blinking on-off (num-lock, caps-lock,
-> scroll-lock) at some time point, so maybe Linux is in the middle of
-> booting I simply cannot visually observe.  Assuming booting is in
-> progress, at some stage it fails though; otherwise I should have remote
-> ssh-access if it had finished properly, staying in some unusable video
-> state.
-> So as you described, graphics drivers need to be investigated and patched.
-> 
-> 
->  > BTW, this report seems to be a proof that x86_64 starts up in 32-bit mode even
->  > on EFI, well, in Intel Mac. So do we really need to implement 64-bit support
->  > for x86_64?
-> 
-> As said, I was able to boot MacOSX 10.4.8 without any trouble on iMac
-> intel T7400-cpu only using current grub2 from cvs  (i.e. without
-> bootcamp, without refit, etc. etc.).
-> Though, after finishing installation, without asking me MacOSX over the
-> network automatically updated firmware, hopefully to the current latest
-> version.
-> 
-> Greetings,
-> 
->     Eeri Kask
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
 
 
