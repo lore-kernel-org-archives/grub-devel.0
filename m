@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gsv61-0003rC-44
-	for mharc-grub-devel@gnu.org; Sat, 09 Dec 2006 00:50:01 -0500
+	id 1GtN2K-0006Vx-Qh
+	for mharc-grub-devel@gnu.org; Sun, 10 Dec 2006 06:40:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gsv5x-0003oM-QZ
-	for grub-devel@gnu.org; Sat, 09 Dec 2006 00:49:58 -0500
+	id 1GtN2J-0006Vm-QM
+	for grub-devel@gnu.org; Sun, 10 Dec 2006 06:40:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gsv5s-0003lO-EP
-	for grub-devel@gnu.org; Sat, 09 Dec 2006 00:49:54 -0500
+	id 1GtN2I-0006VC-Cx
+	for grub-devel@gnu.org; Sun, 10 Dec 2006 06:40:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gsv5r-0003lC-IN
-	for grub-devel@gnu.org; Sat, 09 Dec 2006 00:49:51 -0500
-Received: from [212.27.42.30] (helo=smtp4-g19.free.fr)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gsv5r-0002Qi-3M
-	for grub-devel@gnu.org; Sat, 09 Dec 2006 00:49:51 -0500
-Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
-	by smtp4-g19.free.fr (Postfix) with ESMTP id 5D3088899
-	for <grub-devel@gnu.org>; Sat,  9 Dec 2006 06:49:49 +0100 (CET)
-Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
-	id 1GsuoA-0000hJ-00
-	for <grub-devel@gnu.org>; Sat, 09 Dec 2006 06:31:34 +0100
-Date: Sat, 9 Dec 2006 06:31:33 +0100
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20061209053133.GA2526@saphi>
-References: <1161892715.17811.33.camel@basalt.austin.ibm.com>
-	<20061027040907.GA2485@saphi> <1165622551.23364.66.camel@basalt>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GtN2I-0006V9-5b
+	for grub-devel@gnu.org; Sun, 10 Dec 2006 06:40:02 -0500
+Received: from [64.233.182.186] (helo=nf-out-0910.google.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GtN2H-0005WU-JN
+	for grub-devel@gnu.org; Sun, 10 Dec 2006 06:40:01 -0500
+Received: by nf-out-0910.google.com with SMTP id d4so1730066nfe
+	for <grub-devel@gnu.org>; Sun, 10 Dec 2006 03:40:00 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=pVqjxOubESO2bYY30Rrjmp3UtUEsBHoi2VQSnhf6NO7MbSoErohLziXfO86OsEYfDBLPKDs6PZ3zn9rL7V0jBWcnju25d0lkA7UlmL1bd0hyXi2OwJxeFwe1wW4znTex4C4tPmvongN/i3GnA04BTgWHnyux5V3aPS3M0aOIyiw=
+Received: by 10.78.81.20 with SMTP id e20mr2474456hub.1165750799672;
+	Sun, 10 Dec 2006 03:39:59 -0800 (PST)
+Received: by 10.78.162.20 with HTTP; Sun, 10 Dec 2006 03:39:59 -0800 (PST)
+Message-ID: <7daacbbe0612100339p21aa8341s3b6e25566382c872@mail.gmail.com>
+Date: Sun, 10 Dec 2006 12:39:59 +0100
+From: "Dominique Goncalves" <dominique.goncalves@gmail.com>
+To: grub-devel@gnu.org
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <1165622551.23364.66.camel@basalt>
-User-Agent: Mutt/1.5.9i
-From: Tristan Gingold <tgingold@free.fr>
-Subject: Re: identifying module types
+Subject: CD not found in grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,57 +42,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Dec 2006 05:49:58 -0000
+X-List-Received-Date: Sun, 10 Dec 2006 11:40:04 -0000
 
-On Fri, Dec 08, 2006 at 06:02:31PM -0600, Hollis Blanchard wrote:
-> On Fri, 2006-10-27 at 06:09 +0200, Tristan Gingold wrote:
-> > BTW, why not adding a type field for module tag.  The type (which should be
-> > an UUID IMHO) should indicate the type of the module.
-> > One usage could be for Xen.  On Xen you can load 3 modules: the linux kernel,
-> > the linux ramdisk and an ACM configuration.  Xen relies on order and on some
-> > magic checks to find the module type.
-> > The command syntax could be:
-> > module [-type TYPE] file [cmdline]
-> 
-> As I'm implementing the Xen side of this, I can now see the need.
-> 
-> Xen uses a handful of modules:
-> - xen kernel
-> - dom0 kernel
-> - dom0 initrd
-> - security policy (binary blob)
-> - possibly others
-> 
-> On the consumer side of multiboot (in this case Xen), we need to loop
-> over the tags, and when we find a module tag, how do we know which it
-> is? The Multiboot2 spec tells us "The order of modules is not
-> guaranteed." (Why not?)
-Currently Xen relies on the order.  Maybe the spec should be slighly changed?
+HI,
 
-> If we can't rely on the order, then we have no reliable way to
-> distinguish the type of module we're looking at, so a type field would
-> be extremely useful. For example:
-> 	multiboot (hd1,1)/xen
-> 	module -t xenhv-dom0 (hd1,1)/vmlinux
-> 	module -t xenhv-dom0-initrd (hd1,1)/initrd
-> or
-> 	multiboot (hd0,0)/boot/gnumach.gz root=device:hd2s1
-> 	module -t hurd-something (hd0,0)/lib/ld.so.1
-> 
-> One option is a fixed-length encoded field, say 32 bytes wide. To avoid
-> namespace collisions, we could require that projects prefix types with
-> their project name, which must be at least 4 bytes.
-Nb: UUID are 16 bytes and collisions are avoided.
+I'd like to test the grub2.
+My goal is to put grub2 on a livecd and be able to choose between boot
+FreeBSD or memtest.
 
-> Another alternative would be a NULL-terminated string, which would
-> appear in memory just before the NULL-terminated command line, e.g.
-> 	x e n \0 c o n s o l e = c o m 2 \0
-> This is more flexible, but slightly more awkward on the consumer side:
-> 	type = module_tag->text;
-> 	cmdline = strchr(module_tag->text, '\0') + 1;
-I prefer the use of a fixed-length field.  But that's my own opinion (UUID are
-easy to generate, to compare and well-known - do not reinvent the wheel).
+So far, I've made a floppy image but qemu (qemu -bood a -fda
+/tmp/floppy.img  -cdrom livecd.iso) don't find a cd device.
+I also tried to boot this floppy image on my computer without success.
+(chainload (<tab> only shows fd0 or hd0)
 
-Tristan.
+Step used to create floppy image on FreeBSD:
+
+dd if=/dev/zero of=/tmp/floppy.img count=1440 bs=1024 skip=1440
+
+/tmp/install/bin/grub-mkimage -v -o /tmp/core.img _chain fat iso9660
+
+newfs_msdos -f 1440 /tmp/floppy.img
+sudo mdconfig -a -t vnode -f /tmp/floppy.img
+sudo mount_msdosfs /dev/md0 /mnt
+cd /mnt
+sudo mkdir -p /mnt/boot/grub
+sudo cp /tmp/core.img boot/grub
+sudo cp /tmp/install/lib/grub/i386-pc/boot.img boot/grub
+sudo cp /tmp/install/lib/grub/i386-pc/*.mod boot/grub
+sudo cp ~/tmp/grub2/grub.cfg boot/grub
+echo '(fd0)' /tmp/floppy.img > /tmp/tmp_device.map
+sudo /tmp/install/sbin/grub-setup -d /mnt/boot/grub -v -r '(fd0)' -m
+/tmp/tmp_device.map '(fd0)'
+rm /tmp/tmp_device.map
+cd
+sudo umount /mnt/
+sudo mdconfig -d -u 0
+
+By the way, on the wiki there is only an example for creating a floppy image.
+What do I need to create a CD-rom image?
+
+Any help is appreciated, thanks.
+
+Regards.
+
+-- 
+There's this old saying: "Give a man a fish, feed him for a day. Teach
+a man to fish, feed him for life."
 
 
