@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gthar-0003ZB-Ij
-	for mharc-grub-devel@gnu.org; Mon, 11 Dec 2006 04:37:05 -0500
+	id 1Gtiky-0005vY-P4
+	for mharc-grub-devel@gnu.org; Mon, 11 Dec 2006 05:51:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gthaq-0003Ys-A2
-	for grub-devel@gnu.org; Mon, 11 Dec 2006 04:37:04 -0500
+	id 1Gtikv-0005ub-Tk
+	for grub-devel@gnu.org; Mon, 11 Dec 2006 05:51:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gthan-0003Y0-9l
-	for grub-devel@gnu.org; Mon, 11 Dec 2006 04:37:03 -0500
+	id 1Gtikt-0005se-EZ
+	for grub-devel@gnu.org; Mon, 11 Dec 2006 05:51:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gthan-0003Xx-4W
-	for grub-devel@gnu.org; Mon, 11 Dec 2006 04:37:01 -0500
-Received: from [193.144.10.29] (helo=relay1.udl.es)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1Gtham-00015S-Rz
-	for grub-devel@gnu.org; Mon, 11 Dec 2006 04:37:01 -0500
-Received: from jupiter.udl.net (jupiter.udl.net [172.16.2.2])
-	by relay1.udl.es (8.13.7/8.13.7) with ESMTP id kBB9aPjZ011300
-	for <grub-devel@gnu.org>; Mon, 11 Dec 2006 10:36:31 +0100
-Received: from [172.16.0.56] (Aulari056 [172.16.0.56])
-	by jupiter.udl.net (8.11.7p1+Sun/8.11.6) with ESMTP id kBB9MUq18875
-	for <grub-devel@gnu.org>; Mon, 11 Dec 2006 10:22:39 +0100 (MET)
-Message-ID: <457CEB69.1040903@raulete.net>
-Date: Mon, 11 Dec 2006 06:23:53 +0100
-From: adrian15 <adrian15@raulete.net>
-User-Agent: Thunderbird 1.5.0.4 (X11/20060614)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Gtiks-0005sF-5a
+	for grub-devel@gnu.org; Mon, 11 Dec 2006 05:51:30 -0500
+Received: from [213.165.64.20] (helo=mail.gmx.net)
+	by monty-python.gnu.org with smtp (Exim 4.52) id 1Gtikr-00085D-FX
+	for grub-devel@gnu.org; Mon, 11 Dec 2006 05:51:29 -0500
+Received: (qmail invoked by alias); 11 Dec 2006 10:51:26 -0000
+Received: from dslb-084-060-040-227.pools.arcor-ip.net (EHLO [192.168.128.11])
+	[84.60.40.227]
+	by mail.gmx.net (mp022) with SMTP; 11 Dec 2006 11:51:26 +0100
+X-Authenticated: #733973
+Message-ID: <457D3832.4070607@gmx.de>
+Date: Mon, 11 Dec 2006 11:51:30 +0100
+From: "Jan C. Kleinsorge" <wobble@gmx.de>
+User-Agent: Thunderbird 1.5.0.8 (X11/20061115)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-1.6
-	(relay1.udl.es [10.69.4.19]); Mon, 11 Dec 2006 10:36:31 +0100 (CET)
-Subject: for statements allowed outside menuentries?
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20061204144520.GL3690@schottelius.org>	<200612052046.53034.okuji@enbug.org>
+	<200612110847.23864.subdino2004@yahoo.fr>
+In-Reply-To: <200612110847.23864.subdino2004@yahoo.fr>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Y-GMX-Trusted: 0
+Subject: Re: GRUB2 - testing report, hppa support?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,28 +43,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Dec 2006 09:37:04 -0000
+X-List-Received-Date: Mon, 11 Dec 2006 10:51:34 -0000
 
-This is a question for Marco Gerards I suppose.
+Vincent Pelletier wrote:
+> Le mardi 05 décembre 2006 20:46, Yoshinori K. Okuji a écrit :
+>   
+>>> Oh, btw, it's HIGHLY confusing that disks start at 0, partitions at
+>>> 1. Could you please fix it and make it consequently? either hd1,1
+>>> or hd0,0, but not hd0,1 or hd1,0.
+>>>       
+>> No. It is consistent with most operating systems, so less confusing to the
+>> user. GRUB Legacy used 0-based counting for partitions, and I have received
+>> an uncountable number of complaints. Thus it is really a bad idea to make
+>> GRUB inconsistent against other systems.
+>>     
+>
+> But by changing the numbering, we void both the learning effort of the 
+> people "who knows" and the answering effort they spent with people "who don't 
+> know". At least, that's my position regarding to the change.
+>
+> By changing it we might both face the complaints of the people - like me :) - 
+> who think the two numberings are inconsistent and the people who would have 
+> anyway complained about starting from 0, because disks are still numbered 
+> >from 0... We may also face complaints from the people who already complained 
+> about starting from 0 - and eventually accepted it - and who will have to 
+> learn again now...
+>
+>   
+> ------------------------------------------------------------------------
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>   
+An escape from this 'felt' inconsistency could be to index the drives
+with alphabetic characters instead.
 
-I was asking myself if in grub2 code I was allowed to do:
-
-for (part in partitions) {
-
-   menuentry($part) {
-		whatever($part.grub_string);
-	}
-
-}
-
-or if it was all restricted to for inside menuentries like:
-
-   menuentry() {
-		for (hd in harddisks) {
-		whatever hd
-		}
-	}
-
-adrian15
+-Jan
 
 
