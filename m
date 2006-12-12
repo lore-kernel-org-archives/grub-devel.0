@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GuG6o-0002rM-Nb
-	for mharc-grub-devel@gnu.org; Tue, 12 Dec 2006 17:28:22 -0500
+	id 1GuGOQ-0008Pu-4D
+	for mharc-grub-devel@gnu.org; Tue, 12 Dec 2006 17:46:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GuG6n-0002pt-0x
-	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:28:21 -0500
+	id 1GuGOL-0008No-Sh
+	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:46:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GuG6l-0002no-3M
-	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:28:20 -0500
+	id 1GuGOI-0008Lx-GQ
+	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:46:28 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GuG6k-0002nP-IC
-	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:28:18 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GuGOI-0008Lh-4H
+	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:46:26 -0500
 Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GuG6k-00013r-Aj
-	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:28:18 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GuGOH-0004sS-Ns
+	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:46:26 -0500
 Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
 	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 689703CD0BB6D
-	for <grub-devel@gnu.org>; Wed, 13 Dec 2006 02:25:28 +0100 (CET)
+	by kotoba.storever.com (Postfix) with ESMTP id E714A3CD0BB6D
+	for <grub-devel@gnu.org>; Wed, 13 Dec 2006 02:43:35 +0100 (CET)
 Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 23DA43CD0BB68
-	for <grub-devel@gnu.org>; Wed, 13 Dec 2006 02:25:28 +0100 (CET)
+	by kotoba.storever.com (Postfix) with ESMTP id BD9BE3CD0BB68
+	for <grub-devel@gnu.org>; Wed, 13 Dec 2006 02:43:35 +0100 (CET)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 12 Dec 2006 23:28:16 +0100
+Date: Tue, 12 Dec 2006 23:46:23 +0100
 User-Agent: KMail/1.8.2
-References: <1161892715.17811.33.camel@basalt.austin.ibm.com>
-	<20061027040907.GA2485@saphi> <1165622551.23364.66.camel@basalt>
-In-Reply-To: <1165622551.23364.66.camel@basalt>
+References: <20061204144520.GL3690@schottelius.org>
+	<200612052046.53034.okuji@enbug.org>
+	<1165623424.23364.74.camel@basalt>
+In-Reply-To: <1165623424.23364.74.camel@basalt>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="iso-8859-6"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200612122328.16322.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.088205, version=0.17.2
-Subject: Re: identifying module types
+Message-Id: <200612122346.23678.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.499976, version=0.17.2
+Subject: Re: disk vs partition numbering
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,36 +49,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Dec 2006 22:28:21 -0000
+X-List-Received-Date: Tue, 12 Dec 2006 22:46:30 -0000
 
-On Saturday 09 December 2006 01:02, Hollis Blanchard wrote:
-> On the consumer side of multiboot (in this case Xen), we need to loop
-> over the tags, and when we find a module tag, how do we know which it
-> is? The Multiboot2 spec tells us "The order of modules is not
-> guaranteed." (Why not?)
-
-Because the spec does not know how modules are loaded by a boot loader at all. 
-It does not know how to configure a boot loader. It does not know whether it 
-is possible to interact with a boot loader at runtime. On the assumption in 
-the spec, all we can say is that it is recommended that modules are loaded in 
-the order specified by the user, if possible. We may not say "must" here.
-
-> One option is a fixed-length encoded field, say 32 bytes wide. To avoid
-> namespace collisions, we could require that projects prefix types with
-> their project name, which must be at least 4 bytes.
+On Saturday 09 December 2006 01:17, Hollis Blanchard wrote:
+> On Tue, 2006-12-05 at 20:46 +0100, Yoshinori K. Okuji wrote:
+> > > Oh, btw, it's HIGHLY confusing that disks start at 0, partitions at
+> > > 1. Could you please fix it and make it consequently? either hd1,1
+> > > or hd0,0, but not hd0,1 or hd1,0.
+> >
+> > No. It is consistent with most operating systems, so less confusing to
+> > the user. GRUB Legacy used 0-based counting for partitions, and I have
+> > received an uncountable number of complaints. Thus it is really a bad
+> > idea to make GRUB inconsistent against other systems.
 >
-> Another alternative would be a NULL-terminated string, which would
-> appear in memory just before the NULL-terminated command line, e.g.
-> 	x e n \0 c o n s o l e = c o m 2 \0
-> This is more flexible, but slightly more awkward on the consumer side:
-> 	type = module_tag->text;
-> 	cmdline = strchr(module_tag->text, '\0') + 1;
+> I am very glad partitions are now numbered from one; that will certainly
+> reduce user confusion (although we should expect complaints from people
+> who know how grub1 works).
+>
+> However, we will now receive lots of complaints, like this one, because
+> disks start at zero but partitions start at one. After all, we've all
+> learned that consistency is critical for good user interface...
 
-Isn't it easier to pass two strings rather than packing them to a single 
-string?
+Agreed. Yes, consistency is extremely important. Unfortunately, there are two 
+types of consistency in this world:
 
-type = module->type;
-cmdline = module->cmdline;
+- Mathematical or symmetrical consistency
+
+- Customary or accustomed consistency
+
+As you know very well, GRUB Legacy follows the former. I decided to change it 
+to the latter in GRUB 2, as I don't have to care about compatibilities with 
+GRUB Legacy so much, and I learned that theoretical beauty is often just a 
+masturbation when coming to the user interfaces with experience.
+
+There are so many "inconsistencies" in computers. For example, lines are 
+counted from 1. Columns are counted from 0. AFAIK, all editors and viewers 
+follow this convention. If one makes it "consistent", probably a lot of 
+people would feel uncomfortable.
+
+The critical thing is how to reduce new things that people would have to study 
+for using a program. GRUB Legacy made a mistake, since nearly all operating 
+systems use 0-based for disks, and 1-based for partitions. In GRUB Legacy, 
+compatibilities preceded the learning curve. That is why one chapter is used 
+only to train people for a new thing in the manual! The same thing is 
+described more formerly in a later chapter as well. This is the cost in 
+having inconsistency with other materials. Not about the cost in writing 
+documentation. It is about the cost in millions of people reading many lines 
+again and again.
+
+Now, some people say that this is inconsistent against GRUB Legacy. OK. I 
+admit it. But which is more important in a long run: easy for existing users 
+to migrate to GRUB 2, or easy for new comers to adapt GRUB 2? How difficult 
+is it that existing users know GRUB now follows the same rule as others? How 
+difficult is it that beginners study a rule different from others, so not 
+intuitive at all?
 
 Okuji
 
