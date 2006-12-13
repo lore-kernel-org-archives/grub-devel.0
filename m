@@ -1,37 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GuUPD-0000tw-Gd
-	for mharc-grub-devel@gnu.org; Wed, 13 Dec 2006 08:44:19 -0500
+	id 1Gub14-0005px-Ac
+	for mharc-grub-devel@gnu.org; Wed, 13 Dec 2006 15:47:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GuUPB-0000rj-8u
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 08:44:17 -0500
+	id 1Gub11-0005mF-AT
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:47:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GuUP9-0000pv-DP
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 08:44:16 -0500
+	id 1Gub10-0005km-82
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:47:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GuUP9-0000pa-6C
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 08:44:15 -0500
-Received: from [194.109.24.26] (helo=smtp-vbr6.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GuUP8-0004m8-WF
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 08:44:15 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id kBDDiCRi041447
-	for <grub-devel@gnu.org>; Wed, 13 Dec 2006 14:44:13 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Gub10-0005kd-3i
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:47:46 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gub0z-0008Kb-RG
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:47:46 -0500
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id A36393CD0BB38
+	for <grub-devel@gnu.org>; Thu, 14 Dec 2006 00:45:19 +0100 (CET)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 60C753CD0BB34
+	for <grub-devel@gnu.org>; Thu, 14 Dec 2006 00:45:19 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <457D964F.9070101@lockie.ca> <87vekgymkh.fsf@xs4all.nl>
-	<20061213132522.GG19641@fencepost>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 13 Dec 2006 14:55:25 +0100
-In-Reply-To: <20061213132522.GG19641@fencepost> (Thomas Schwinge's message of
-	"Wed, 13 Dec 2006 14:25:22 +0100")
-Message-ID: <87ejr3zyr6.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Date: Wed, 13 Dec 2006 21:47:43 +0100
+User-Agent: KMail/1.8.2
+References: <1161892715.17811.33.camel@basalt.austin.ibm.com>
+	<200612122328.16322.okuji@enbug.org>
+	<1165968446.28426.81.camel@basalt>
+In-Reply-To: <1165968446.28426.81.camel@basalt>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: AMD64 configure error
+Content-Type: text/plain;
+  charset="iso-8859-6"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200612132147.43344.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.003043, version=0.17.2
+Subject: Re: identifying module types
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,34 +49,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Dec 2006 13:44:17 -0000
+X-List-Received-Date: Wed, 13 Dec 2006 20:47:47 -0000
 
-Thomas Schwinge <tschwinge@gnu.org> writes:
+On Wednesday 13 December 2006 01:07, Hollis Blanchard wrote:
+> I guess I'm not clear on this. The modules must be enumerated in some
+> order, whether manually by the user or in a config file or by a script.
+> Wouldn't it be appropriate to require that this order be preserved?
 
-Hi Thomas,
+The problem is that there is no universal way to specify what an "order 
+specified by the user" means. If the spec defines that it is a must, the spec 
+must specify how a boot loader accepts user input, etc.
 
-> On Wed, Dec 13, 2006 at 02:03:58PM +0100, Marco Gerards wrote:
->> James Lockie <bjlockie@lockie.ca> writes:
->> > checking if start is defined by the compiler... no
->> > checking if _start is defined by the compiler... no
->> > configure: error: neither start nor _start is defined
->> 
->> The reason this happens is that the 64 bits compiler is used to test
->> these things, while we do not need this 64 bits compiler.  This is
->> *VERY* annoying.
->> 
->> Does someone know how we can fix this properly?
->
-> If I could get (shell) access to such a 64-bit system, I could have a
-> look.
+> Are you envisioning a scenario like a collection of "module" files in a
+> menuentry.d directory, and then what is the order?
 
-Thanks a lot for this offer!  At the moment I am working on something
-for work and have to reboot quite often.  But after this is done I
-will give you an account on this box (I guess this will be after the
-weekend).
+Not really, but I think this is a good point.
 
---
-Marco
+> Xen could go on depending on the ordering, with the caveat that
+> bootloaders which reorder modules won't work.
 
+I agree.
+
+> That only works if module->type is of fixed size. What size would you
+> like?
+
+Ah, I got it. So it is necessary to terminate a type with a NUL value and pack 
+it into a tag.
+
+> Aside from the arbitrary user-visible limit, a fixed size may make
+> namespace collisions more likely (though certainly we would need to
+> account for collisions even if the size were variable).
+
+Right.
+
+Okuji
 
 
