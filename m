@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gub14-0005px-Ac
-	for mharc-grub-devel@gnu.org; Wed, 13 Dec 2006 15:47:50 -0500
+	id 1Gub5H-0001tD-B3
+	for mharc-grub-devel@gnu.org; Wed, 13 Dec 2006 15:52:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gub11-0005mF-AT
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:47:47 -0500
+	id 1Gub5G-0001s7-9m
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:52:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gub10-0005km-82
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:47:46 -0500
+	id 1Gub5F-0001rX-Ph
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:52:09 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gub10-0005kd-3i
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:47:46 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Gub5F-0001rU-LC
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:52:09 -0500
 Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gub0z-0008Kb-RG
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:47:46 -0500
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gub5F-0001Ch-7Y
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 15:52:09 -0500
 Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
 	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id A36393CD0BB38
-	for <grub-devel@gnu.org>; Thu, 14 Dec 2006 00:45:19 +0100 (CET)
+	by kotoba.storever.com (Postfix) with ESMTP id 3216A3CD0BB38
+	for <grub-devel@gnu.org>; Thu, 14 Dec 2006 00:49:43 +0100 (CET)
 Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 60C753CD0BB34
-	for <grub-devel@gnu.org>; Thu, 14 Dec 2006 00:45:19 +0100 (CET)
+	by kotoba.storever.com (Postfix) with ESMTP id 0479E3CD0BB34
+	for <grub-devel@gnu.org>; Thu, 14 Dec 2006 00:49:43 +0100 (CET)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 13 Dec 2006 21:47:43 +0100
+Date: Wed, 13 Dec 2006 21:52:07 +0100
 User-Agent: KMail/1.8.2
-References: <1161892715.17811.33.camel@basalt.austin.ibm.com>
-	<200612122328.16322.okuji@enbug.org>
-	<1165968446.28426.81.camel@basalt>
-In-Reply-To: <1165968446.28426.81.camel@basalt>
+References: <20061204144520.GL3690@schottelius.org>
+	<200612122346.23678.okuji@enbug.org>
+	<1165983087.10549.7.camel@diesel>
+In-Reply-To: <1165983087.10549.7.camel@diesel>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="iso-8859-6"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200612132147.43344.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.003043, version=0.17.2
-Subject: Re: identifying module types
+Message-Id: <200612132152.07257.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.292518, version=0.17.2
+Subject: Re: disk vs partition numbering
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,38 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Dec 2006 20:47:47 -0000
+X-List-Received-Date: Wed, 13 Dec 2006 20:52:10 -0000
 
-On Wednesday 13 December 2006 01:07, Hollis Blanchard wrote:
-> I guess I'm not clear on this. The modules must be enumerated in some
-> order, whether manually by the user or in a config file or by a script.
-> Wouldn't it be appropriate to require that this order be preserved?
+On Wednesday 13 December 2006 05:11, Hollis Blanchard wrote:
+> Since I'm used to Linux, which assigns disks letters rather than
+> numbers, I was unaware that other OSs like BSD number disks from 0.
+> Since that's the case, and neither 0 nor 1 will make sense to people
+> expecting "a", I'm OK with 0.
 
-The problem is that there is no universal way to specify what an "order 
-specified by the user" means. If the spec defines that it is a must, the spec 
-must specify how a boot loader accepts user input, etc.
+Not always true. For example, look at /dev/fd* and /dev/ide/hd/*. Linux is 
+inconsistent, but does use 0-based counting for disks when using integers.
 
-> Are you envisioning a scenario like a collection of "module" files in a
-> menuentry.d directory, and then what is the order?
+> Yes, I definitely agree with the decision to number partitions from 1.
+> (Hopefully we can do the same with menu entries too. :) Making this
+> change at a time when the config file syntax changes is the only good
+> opportunity.
 
-Not really, but I think this is a good point.
-
-> Xen could go on depending on the ordering, with the caveat that
-> bootloaders which reorder modules won't work.
-
-I agree.
-
-> That only works if module->type is of fixed size. What size would you
-> like?
-
-Ah, I got it. So it is necessary to terminate a type with a NUL value and pack 
-it into a tag.
-
-> Aside from the arbitrary user-visible limit, a fixed size may make
-> namespace collisions more likely (though certainly we would need to
-> account for collisions even if the size were variable).
-
-Right.
+I didn't think of this. It is an excellent question. For now, I don't know 
+which is more natural, starting from 0 or 1 for menu entries. Marco, what is 
+your opinion about this? Since you wrote most of the code, I guess you have 
+some suggestion.
 
 Okuji
 
