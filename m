@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GuQ4c-0001ux-JA
-	for mharc-grub-devel@gnu.org; Wed, 13 Dec 2006 04:06:46 -0500
+	id 1GuT3F-0002ne-Cp
+	for mharc-grub-devel@gnu.org; Wed, 13 Dec 2006 07:17:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GuQ4a-0001tb-MB
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 04:06:44 -0500
+	id 1GuT3E-0002nZ-02
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 07:17:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GuQ4Z-0001s7-Ct
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 04:06:43 -0500
+	id 1GuT3C-0002n9-Nl
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 07:17:31 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GuQ4Z-0001rw-2y
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 04:06:43 -0500
-Received: from [193.144.10.29] (helo=relay1.udl.es)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GuQ4Y-0003ax-EY
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 04:06:42 -0500
-Received: from jupiter.udl.net (jupiter.udl.net [172.16.2.2])
-	by relay1.udl.es (8.13.7/8.13.7) with ESMTP id kBD96Qrx018139
-	for <grub-devel@gnu.org>; Wed, 13 Dec 2006 10:06:31 +0100
-Received: from [172.16.51.15] (PL-CAP015.udl.net [172.16.51.15])
-	by jupiter.udl.net (8.11.7p1+Sun/8.11.6) with ESMTP id kBD8x4q10986
-	for <grub-devel@gnu.org>; Wed, 13 Dec 2006 09:59:08 +0100 (MET)
-Message-ID: <457FC0D7.2060806@raulete.net>
-Date: Wed, 13 Dec 2006 09:59:03 +0100
-From: adrian15 <adrian15@raulete.net>
-User-Agent: Thunderbird 1.5.0.8 (X11/20061107)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GuT3C-0002n5-Jd
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 07:17:30 -0500
+Received: from [194.109.24.31] (helo=smtp-vbr11.xs4all.nl)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GuT3C-00005G-Do
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 07:17:30 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id kBDCHQIo058038
+	for <grub-devel@gnu.org>; Wed, 13 Dec 2006 13:17:27 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1163545104.12931.49.camel@basalt>
+	<200611250525.00823.okuji@enbug.org> <877ixa2rwd.fsf@xs4all.nl>
+	<200612021827.31945.okuji@enbug.org> <873b7v2ycl.fsf@xs4all.nl>
+	<1165345752.11779.44.camel@basalt>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 13 Dec 2006 13:28:38 +0100
+In-Reply-To: <1165345752.11779.44.camel@basalt> (Hollis Blanchard's message of
+	"Tue, 05 Dec 2006 13:09:11 -0600")
+Message-ID: <878xhc0ykp.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <200612130008.kBD08fRl027411@dell01.dinaserver.com>
-In-Reply-To: <200612130008.kBD08fRl027411@dell01.dinaserver.com>
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-1.6
-	(relay1.udl.es [10.69.4.19]); Wed, 13 Dec 2006 10:06:31 +0100 (CET)
-Subject: Re: disk vs partition numbering
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+Subject: Re: multiboot2: make multiboot header optional
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,42 +46,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Dec 2006 09:06:45 -0000
+X-List-Received-Date: Wed, 13 Dec 2006 12:17:32 -0000
 
-> On Saturday 09 December 2006 01:17, Hollis Blanchard wrote:
->> > On Tue, 2006-12-05 at 20:46 +0100, Yoshinori K. Okuji wrote:
-> As you know very well, GRUB Legacy follows the former. I decided to change it 
-> to the latter in GRUB 2, as I don't have to care about compatibilities with 
-> GRUB Legacy so much, and I learned that theoretical beauty is often just a 
-> masturbation when coming to the user interfaces with experience.
- >
- > But which is more important in a long run: easy for existing users
-> to migrate to GRUB 2, or easy for new comers to adapt GRUB 2? How difficult 
-> is it that existing users know GRUB now follows the same rule as others? How 
-> difficult is it that beginners study a rule different from others, so not 
-> intuitive at all?
+Hollis Blanchard <hollis@penguinppc.org> writes:
 
-If Gnu/Linux it is as good as it seems the most of the people that are 
-going to begin to use grub2 would be the ones that come from migrating 
-from Windows.
+> On Mon, 2006-12-04 at 21:35 +0100, Marco Gerards wrote:
+>> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
+>> 
+>> > On Saturday 02 December 2006 17:18, Marco Gerards wrote:
+>> >> What is the problem with typing?  I do not think this is really
+>> >> complex?
+>> >
+>> > Weird. It was _you_ who pointed out that specifying tags would be
+>> annoying on 
+>> > the IRC...
+>> 
+>> I am all for something that is simple.  Initially it looked like
+>> Hollis' proposal was more complex, but IIRC he mentioned he wanted to
+>> work on making this easier to use.  Isn't this what he did?  Or did I
+>> misunderstand something?  If someone (Hollis in this case) thinks I am
+>> wrong and comes with a good argumentation, I am always willing to
+>> change my opinion.
+>
+> I already illustrated how easy it is:
+>         MB_HEADER()
+>         MB_START_TAGS()
+>         MB_LOADADDR(0x1234)
+>         MB_ENTRYADDR(0x1234)
+>         MB_END_TAGS()
+>
+> Please explain if you think this it too difficult.
 
-For them their first hard disk (Who is going to have a zero-hard disk in 
-the real world. It has no sense) is C:, but you could name it 1.
-And when they partition their hard disk they suppose that the first cut 
-it is the 1 not the 0.
+You are missing my point, I said I agree with you.  Or am I
+misunderstanding you?
 
-I advise to use the hard disk from 1 and partition from 1 convention on 
-grub2.
+--
+Marco
 
-About your arguments... mine are: Grub2 users are not unix OS or its 
-sysadmins but Windows ones. Grub2 should address to this kind of users 
-in my opinnion.
-
-Nevertheless sysadmins will learn (reading the manual) how to make grub 
-work but normal users will complain because if it is not straightforward 
-it is not worthy.
-
-
-adrian15
 
 
