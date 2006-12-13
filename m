@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GuGWN-0003CI-K5
-	for mharc-grub-devel@gnu.org; Tue, 12 Dec 2006 17:54:47 -0500
+	id 1GuHfK-0005Jz-Mw
+	for mharc-grub-devel@gnu.org; Tue, 12 Dec 2006 19:08:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GuGWL-0003AP-LP
-	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:54:45 -0500
+	id 1GuHfH-0005IP-Jk
+	for grub-devel@gnu.org; Tue, 12 Dec 2006 19:08:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GuGWK-000395-P7
-	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:54:44 -0500
+	id 1GuHfE-0005HS-Pk
+	for grub-devel@gnu.org; Tue, 12 Dec 2006 19:08:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GuGWK-00038l-AQ
-	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:54:44 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GuGWJ-0006GM-Vm
-	for grub-devel@gnu.org; Tue, 12 Dec 2006 17:54:44 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 308CE3CD0BB6D
-	for <grub-devel@gnu.org>; Wed, 13 Dec 2006 02:51:54 +0100 (CET)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 043C73CD0BB68
-	for <grub-devel@gnu.org>; Wed, 13 Dec 2006 02:51:54 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GuHfE-0005HH-IN
+	for grub-devel@gnu.org; Tue, 12 Dec 2006 19:08:00 -0500
+Received: from [32.97.182.142] (helo=e2.ny.us.ibm.com)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1GuHfE-0007Sv-Ai
+	for grub-devel@gnu.org; Tue, 12 Dec 2006 19:08:00 -0500
+Received: from d01relay04.pok.ibm.com (d01relay04.pok.ibm.com [9.56.227.236])
+	by e2.ny.us.ibm.com (8.13.8/8.12.11) with ESMTP id kBD07vNZ010644
+	for <grub-devel@gnu.org>; Tue, 12 Dec 2006 19:07:57 -0500
+Received: from d01av02.pok.ibm.com (d01av02.pok.ibm.com [9.56.224.216])
+	by d01relay04.pok.ibm.com (8.13.6/8.13.6/NCO v8.1.1) with ESMTP id
+	kBD07dx4207660
+	for <grub-devel@gnu.org>; Tue, 12 Dec 2006 19:07:57 -0500
+Received: from d01av02.pok.ibm.com (loopback [127.0.0.1])
+	by d01av02.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	kBD07dsg004210
+	for <grub-devel@gnu.org>; Tue, 12 Dec 2006 19:07:39 -0500
+Received: from [9.53.41.42] (basalt.austin.ibm.com [9.53.41.42])
+	by d01av02.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	kBD07dtb004197
+	for <grub-devel@gnu.org>; Tue, 12 Dec 2006 19:07:39 -0500
+From: Hollis Blanchard <hollis@penguinppc.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 12 Dec 2006 23:54:41 +0100
-User-Agent: KMail/1.8.2
+In-Reply-To: <200612122328.16322.okuji@enbug.org>
 References: <1161892715.17811.33.camel@basalt.austin.ibm.com>
-	<20061209053133.GA2526@saphi> <1165956970.28426.21.camel@basalt>
-In-Reply-To: <1165956970.28426.21.camel@basalt>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-6"
+	<20061027040907.GA2485@saphi> <1165622551.23364.66.camel@basalt>
+	<200612122328.16322.okuji@enbug.org>
+Content-Type: text/plain
+Date: Tue, 12 Dec 2006 18:07:26 -0600
+Message-Id: <1165968446.28426.81.camel@basalt>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.8.1 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200612122354.41559.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.392530, version=0.17.2
 Subject: Re: identifying module types
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,60 +54,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Dec 2006 22:54:46 -0000
+X-List-Received-Date: Wed, 13 Dec 2006 00:08:03 -0000
 
-On Tuesday 12 December 2006 21:56, Hollis Blanchard wrote:
-> On Sat, 2006-12-09 at 06:31 +0100, Tristan Gingold wrote:
-> > On Fri, Dec 08, 2006 at 06:02:31PM -0600, Hollis Blanchard wrote:
-> > > On Fri, 2006-10-27 at 06:09 +0200, Tristan Gingold wrote:
-> > > > BTW, why not adding a type field for module tag.  The type (which
-> > > > should be an UUID IMHO) should indicate the type of the module.
-> > > > One usage could be for Xen.  On Xen you can load 3 modules: the linux
-> > > > kernel, the linux ramdisk and an ACM configuration.  Xen relies on
-> > > > order and on some magic checks to find the module type.
-> > > > The command syntax could be:
-> > > > module [-type TYPE] file [cmdline]
-> > >
-> > > As I'm implementing the Xen side of this, I can now see the need.
-> > >
-> > > Xen uses a handful of modules:
-> > > - xen kernel
-> > > - dom0 kernel
-> > > - dom0 initrd
-> > > - security policy (binary blob)
-> > > - possibly others
-> > >
-> > > On the consumer side of multiboot (in this case Xen), we need to loop
-> > > over the tags, and when we find a module tag, how do we know which it
-> > > is? The Multiboot2 spec tells us "The order of modules is not
-> > > guaranteed." (Why not?)
-> >
-> > Currently Xen relies on the order.  Maybe the spec should be slighly
-> > changed?
-> >
-> > > If we can't rely on the order, then we have no reliable way to
-> > > distinguish the type of module we're looking at, so a type field would
-> > > be extremely useful. For example:
-> > > 	multiboot (hd1,1)/xen
-> > > 	module -t xenhv-dom0 (hd1,1)/vmlinux
-> > > 	module -t xenhv-dom0-initrd (hd1,1)/initrd
-> > > or
-> > > 	multiboot (hd0,0)/boot/gnumach.gz root=device:hd2s1
-> > > 	module -t hurd-something (hd0,0)/lib/ld.so.1
-> > >
-> > > One option is a fixed-length encoded field, say 32 bytes wide. To avoid
-> > > namespace collisions, we could require that projects prefix types with
-> > > their project name, which must be at least 4 bytes.
-> >
-> > Nb: UUID are 16 bytes and collisions are avoided.
->
-> Please detail your proposal.
+On Tue, 2006-12-12 at 23:28 +0100, Yoshinori K. Okuji wrote:
+> On Saturday 09 December 2006 01:02, Hollis Blanchard wrote:
+> > On the consumer side of multiboot (in this case Xen), we need to loop
+> > over the tags, and when we find a module tag, how do we know which it
+> > is? The Multiboot2 spec tells us "The order of modules is not
+> > guaranteed." (Why not?)
+> 
+> Because the spec does not know how modules are loaded by a boot loader at all. 
+> It does not know how to configure a boot loader. It does not know whether it 
+> is possible to interact with a boot loader at runtime. On the assumption in 
+> the spec, all we can say is that it is recommended that modules are loaded in 
+> the order specified by the user, if possible. We may not say "must" here.
 
-I am for making "type"s arbitrary. If one wants to use a "type" as an UUID, 
-she can. If one wants to use a "type" as a symbolic name, she can. I think it 
-is the most flexible and simplest way to make the interpretation of "type"s 
-up to the user.
+I guess I'm not clear on this. The modules must be enumerated in some
+order, whether manually by the user or in a config file or by a script.
+Wouldn't it be appropriate to require that this order be preserved?
 
-Okuji
+Are you envisioning a scenario like a collection of "module" files in a
+menuentry.d directory, and then what is the order?
+
+Xen could go on depending on the ordering, with the caveat that
+bootloaders which reorder modules won't work.
+
+> > One option is a fixed-length encoded field, say 32 bytes wide. To avoid
+> > namespace collisions, we could require that projects prefix types with
+> > their project name, which must be at least 4 bytes.
+> >
+> > Another alternative would be a NULL-terminated string, which would
+> > appear in memory just before the NULL-terminated command line, e.g.
+> > 	x e n \0 c o n s o l e = c o m 2 \0
+> > This is more flexible, but slightly more awkward on the consumer side:
+> > 	type = module_tag->text;
+> > 	cmdline = strchr(module_tag->text, '\0') + 1;
+> 
+> Isn't it easier to pass two strings rather than packing them to a single 
+> string?
+> 
+> type = module->type;
+> cmdline = module->cmdline;
+
+That only works if module->type is of fixed size. What size would you
+like?
+
+Aside from the arbitrary user-visible limit, a fixed size may make
+namespace collisions more likely (though certainly we would need to
+account for collisions even if the size were variable).
+
+-Hollis
+
 
 
