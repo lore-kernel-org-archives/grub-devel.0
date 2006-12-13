@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GubwH-0006nl-Hg
-	for mharc-grub-devel@gnu.org; Wed, 13 Dec 2006 16:46:57 -0500
+	id 1GuchO-0007xr-F0
+	for mharc-grub-devel@gnu.org; Wed, 13 Dec 2006 17:35:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GubwG-0006mo-6v
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 16:46:56 -0500
+	id 1GuchM-0007xm-CW
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 17:35:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GubwD-0006kv-Eq
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 16:46:55 -0500
+	id 1GuchL-0007xa-LR
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 17:35:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GubwD-0006kc-10
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 16:46:53 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GubwD-0004lW-0Q
-	for grub-devel@gnu.org; Wed, 13 Dec 2006 16:46:53 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 1EFFE3CD0BB20
-	for <grub-devel@gnu.org>; Thu, 14 Dec 2006 01:44:28 +0100 (CET)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id F11453CD0BB18
-	for <grub-devel@gnu.org>; Thu, 14 Dec 2006 01:44:27 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1GuchL-0007xX-FP
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 17:35:35 -0500
+Received: from [199.232.76.164] (helo=fencepost.gnu.org)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1GuchL-0006Ji-GT
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 17:35:35 -0500
+Received: from tschwinge by fencepost.gnu.org with local (Exim 4.52)
+	id 1GuchK-0000EK-Qu
+	for grub-devel@gnu.org; Wed, 13 Dec 2006 17:35:34 -0500
+Date: Wed, 13 Dec 2006 23:35:34 +0100
+From: Thomas Schwinge <tschwinge@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 13 Dec 2006 22:46:50 +0100
-User-Agent: KMail/1.8.2
+Message-ID: <20061213223534.GO19641@fencepost>
 References: <20061022144651.GD6928@fencepost>
 	<200610281547.09771.okuji@enbug.org>
 	<20061213133130.GI19641@fencepost>
-In-Reply-To: <20061213133130.GI19641@fencepost>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-6"
-Content-Transfer-Encoding: 7bit
+	<200612132246.50854.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="YolNsh7G+K7zsfIR"
 Content-Disposition: inline
-Message-Id: <200612132246.50854.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.101583, version=0.17.2
+In-Reply-To: <200612132246.50854.okuji@enbug.org>
+X-Homepage: http://nic-nac-project.de/~schwinge/
+User-Agent: Mutt/1.5.9i
 Subject: Re: Conditionally building `grub-emu'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,27 +44,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Dec 2006 21:46:56 -0000
+X-List-Received-Date: Wed, 13 Dec 2006 22:35:36 -0000
 
-On Wednesday 13 December 2006 14:31, Thomas Schwinge wrote:
-> > > On request / suggestion / whatever ;-) of Marco I created the following
-> > > patch.  Its origin: I was trying to build GRUB2 on a system where no
-> > > (n)curses header files were installed (which configure even detected
-> > > correctly, but didn't complain about it) and then the build stopped
-> > > with an error when building `grub-emu''s object files.  As `grub-emu'
-> > > is considered to ``only'' be a debugging tool, the patch disables it
-> > > for a default build (and thusly also avoids the (n)curses dependency
-> > > for a default build).
-> >
-> > This patch is good. But we need a copyright assignment to apply it. I
-> > will send another mail to you later.
->
-> This has been resolved some time ago, so you could now install that patch
-> (or enable me to do it).
 
-Thanks. As I am quite lazy, I've added you to the members. Could you check it 
-in yourself?
+--YolNsh7G+K7zsfIR
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Okuji
+On Wed, Dec 13, 2006 at 10:46:50PM +0100, Yoshinori K. Okuji wrote:
+> Thanks. As I am quite lazy, I've added you to the members. Could you chec=
+k it=20
+> in yourself?
+
+Thanks!
+
+
+I installed the following:
+
+#v+
+2006-12-13  Thomas Schwinge  <tschwinge@gnu.org>
+
+	* Makefile.in (enable_grub_emu): New variable.
+	* configure.ac (--enable-grub-emu): New option.
+	Do the checks for (n)curses only if `--enable-grub-emu' is requested.
+	* conf/i386-efi.rmk (sbin_UTILITIES): Add `grub-emu' only if requested.
+	* conf/i386-pc.rmk: Likewise.
+	* conf/powerpc-ieee1275.rmk: Likewise.
+	* conf/sparc64-ieee1275.rmk (bin_UTILITIES): Likewise.
+#v-
+
+
+Afterwards I installed the regenerated files, without a ChangeLog entry,
+as adviced my Marco.
+
+
+Regards,
+ Thomas
+
+--YolNsh7G+K7zsfIR
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.1 (GNU/Linux)
+
+iD8DBQFFgIA2gfzh735dTTURAmPoAJ9OnD3cFNCEaSvto2X0Woksl4XUMwCguWVS
+FSeKNcu8N5ifamNPUVXvcZk=
+=xeyo
+-----END PGP SIGNATURE-----
+
+--YolNsh7G+K7zsfIR--
 
 
