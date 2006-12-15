@@ -1,36 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Gusi9-00041R-RD
-	for mharc-grub-devel@gnu.org; Thu, 14 Dec 2006 10:41:29 -0500
+	id 1Gv20v-0003wA-5W
+	for mharc-grub-devel@gnu.org; Thu, 14 Dec 2006 20:37:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Gusi7-000404-IU
-	for grub-devel@gnu.org; Thu, 14 Dec 2006 10:41:27 -0500
+	id 1Gv20t-0003ul-Od
+	for grub-devel@gnu.org; Thu, 14 Dec 2006 20:37:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Gusi5-0003zV-Nf
-	for grub-devel@gnu.org; Thu, 14 Dec 2006 10:41:27 -0500
+	id 1Gv20p-0003oa-Qt
+	for grub-devel@gnu.org; Thu, 14 Dec 2006 20:37:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Gusi5-0003zQ-KM
-	for grub-devel@gnu.org; Thu, 14 Dec 2006 10:41:25 -0500
-Received: from [212.71.128.78] (helo=drak.ucw.cz)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gusi5-0007tA-GI
-	for grub-devel@gnu.org; Thu, 14 Dec 2006 10:41:25 -0500
-Received: from drak.ucw.cz (localhost [127.0.0.1])
-	by drak.ucw.cz (Postfix) with ESMTP id 5059CE
-	for <grub-devel@gnu.org>; Thu, 14 Dec 2006 16:41:23 +0100 (CET)
-Received: from 195.113.21.135 (SquirrelMail authenticated user ebik)
-	by drak.ucw.cz with HTTP; Thu, 14 Dec 2006 16:41:23 +0100 (CET)
-Message-ID: <39849.195.113.21.135.1166110883.squirrel@drak.ucw.cz>
-In-Reply-To: <200612132200.15609.okuji@enbug.org>
-References: <20061204144520.GL3690@schottelius.org>
-	<200612122346.23678.okuji@enbug.org> <457FB665.3050305@lockie.ca>
-	<200612132200.15609.okuji@enbug.org>
-Date: Thu, 14 Dec 2006 16:41:23 +0100 (CET)
-From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.5.1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Gv20p-0003oC-Fu
+	for grub-devel@gnu.org; Thu, 14 Dec 2006 20:37:23 -0500
+Received: from [134.134.136.24] (helo=mga09.intel.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1Gv20p-0007dx-7D
+	for grub-devel@gnu.org; Thu, 14 Dec 2006 20:37:23 -0500
+Received: from fmsmga002.fm.intel.com ([10.253.24.26])
+	by mga09.intel.com with ESMTP; 14 Dec 2006 17:37:18 -0800
+Received: from bmao-mobl.ccr.corp.intel.com (HELO [10.239.22.144])
+	([10.239.22.144])
+	by fmsmga002.fm.intel.com with ESMTP; 14 Dec 2006 17:37:17 -0800
+X-ExtLoop1: 1
+X-IronPort-AV: i="4.12,171,1165219200"; 
+	d="scan'208"; a="27193737:sNHT24861555"
+Message-ID: <4581FC4C.70403@intel.com>
+Date: Fri, 15 Dec 2006 09:37:16 +0800
+From: "bibo,mao" <bibo.mao@intel.com>
+User-Agent: Thunderbird 1.5.0.8 (Windows/20061025)
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-2
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: disk vs partition numbering
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <457303C0.6090701@inf.tu-dresden.de><200612031925.30257.okuji@enbug.org>	<4576E389.7010702@inf.tu-dresden.de><45777359.3040905@intel.com>
+	<45814D28.6020403@inf.tu-dresden.de>
+In-Reply-To: <45814D28.6020403@inf.tu-dresden.de>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: Re: EFI-dualbooting OSX and Linux on iMac with T7400-CPU
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,48 +45,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Dec 2006 15:41:27 -0000
+X-List-Received-Date: Fri, 15 Dec 2006 01:37:27 -0000
 
+Eeri Kask wrote:
+> bibo,mao wrote:
+>  >> menuentry "MacOSX" {
+>  >>   set root=(hd0,2)
+>  >>   chainloader /System/Library/CoreServices/boot.efi
+>  >> }
+>  >>
+>  >> menuentry "GNU/Linux" {
+>  >>   set root=(hd0,5)
+>  >>   linux /boot/vmlinuz root=/dev/sda5
+>  >> }
+>  >>
+>  > There is no initrd option in your menu, I do not know whether it can
+>  > successfully boot up without initrd option with grub2. you can enter
+>  > into rescue mode(command-line mode), and enter commands like this:
+>  > $linux /boot/vmlinuz root=/dev/sda5
+>  > $initrd /boot/xxx
+>  > $boot
+>  >
+>  > And what is your linux kernel version?
+> 
+> 2.6.18.5.
+There exists one bug in Linux kernel only EFI bios relative at
+http://marc.theaimsgroup.com/?l=linux-kernel&m=116157536316034&w=2
+I do not know whether 2.6.18.5 incorporates this bug.
 
-Dne 13 Prosinec 2006, 22:00, Yoshinori K. Okuji napsal(a):
-> On Wednesday 13 December 2006 09:14, James Lockie wrote:
->
->> I take that back, software should work without having to read the
->> manual, grub legacy was NOT like that for me.
->
-> Exactly. It is ideal that one can use software without reading a manual
-> appropriately. The reality is different, but we should make effort to g=
-et
-> closer to this goal.
->
->> Maybe grub should use the way of designating a disk/partition in the
->> same way as what OS it is running on? Yes, being different for each OS=
-.
->> :-)
->>
->
-> Unfortunately, this would cause strange behaviors. For example, suppose
-> that you have installed GRUB into a floppy or CD-R. When you bring it t=
-o
-> another computer, how should GRUB behave? Mimic the operating system on
-> which GRUB was installed? Mimic the operating system the user is trying=
- to
-> boot? If you have multiple operating systems installed, which one???
->
-> Okuji
+> 
+> initrd is in my case in fact not needed;  I compiled ata_piix and ext3
+> drivers, and everything inbetween directly into the kernel, so if
+> correctly loaded, it should be able to access /dev/sda5 and retrieve
+> /sbin/init from the hard disk; then everything else comes from there as
+> well.
+> 
+> Currently I am a little puzzled, as grub2 loads and executes MacOS-X
+> boot.efi correctly, but if trying linux, then linux stops somewhere.
+> As next, if burning the same kernel image as a bootable syslinux-CD,
+> linux gets loaded and executed as one would expect.
+> With the "nv" driver even X11 runs in full 1920x1200 resolution on
+> iMac-T7400 excellently  (nvidia proprietary driver builds, starts and
+> runs without complaints, but shows "black pixels" only :-).
+> 
+> Maybe MacOS if booting from CD sets up some faked BIOS environment so
+> Linux and X11 are in believing it is usual IBM-PC-hardware, but if
+> booting with grub2 this is not the case and then linux fails?
+I am not familiar with Mac machine, In general there exists two types of
+bios. One is EFI bios, the other is legacy pc bios. I doubt that 
+syslinux-CD boots from legacy pc bios but not EFI bios. You can enter 
+"dmesg" command to find memory map information to judge which bios kernel
+boots from.
 
-The only think grub may (should?) mimic is bios. IBM-PC compatible bios
-has no 'visible' numbering. I would choose 0-based, (subtracting 0x80
-is better for me than 0x81), but I'm not a beginner.
+thanks
+bibo, mao
 
-Another thing is, that we can add possibility to change naming scheme
-by some module. Then, at the beginning of config file will be something
-like 'renamedevices --linuxstyle', and then we can use (hda,1).
-
-
---
-                            Tomas Ebenlendr
-                            http://drak.ucw.cz/ebik
-
+> 
+> Momentarily I am not convinced it is a grub2 issue.
+> 
+> Greetings,
+> 
+>     Eeri Kask
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
 
