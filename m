@@ -1,39 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1GwFbz-0006AL-Sk
-	for mharc-grub-devel@gnu.org; Mon, 18 Dec 2006 05:20:48 -0500
+	id 1Gx3BF-0000FG-8b
+	for mharc-grub-devel@gnu.org; Wed, 20 Dec 2006 10:16:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1GwFbw-00065z-5W
-	for grub-devel@gnu.org; Mon, 18 Dec 2006 05:20:44 -0500
+	id 1Gx3BC-0000Cj-RQ
+	for grub-devel@gnu.org; Wed, 20 Dec 2006 10:16:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1GwFbu-00063h-NN
-	for grub-devel@gnu.org; Mon, 18 Dec 2006 05:20:43 -0500
+	id 1Gx3BB-0000Bs-RG
+	for grub-devel@gnu.org; Wed, 20 Dec 2006 10:16:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1GwFbu-00063D-9a
-	for grub-devel@gnu.org; Mon, 18 Dec 2006 05:20:42 -0500
-Received: from [85.25.136.128] (helo=delta357.server4you.de)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA:32)
-	(Exim 4.52) id 1GwFbu-0000R4-3U
-	for grub-devel@gnu.org; Mon, 18 Dec 2006 05:20:42 -0500
-Received: from lucy.informatik.uni-freiburg.de ([132.230.167.28])
-	by delta357.server4you.de with esmtpsa
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <mario@emmenlauer.de>) id 1GwFbp-00084Y-J3
-	for grub-devel@gnu.org; Mon, 18 Dec 2006 11:20:37 +0100
-Message-ID: <45866B74.1000807@emmenlauer.de>
-Date: Mon, 18 Dec 2006 11:20:36 +0100
-From: Mario Emmenlauer <mario@emmenlauer.de>
-User-Agent: Thunderbird 1.5.0.8 (X11/20061117)
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1Gx3BA-00009J-CI; Wed, 20 Dec 2006 10:16:24 -0500
+Received: from [199.232.76.164] (helo=fencepost.gnu.org)
+	by monty-python.gnu.org with esmtp (Exim 4.52)
+	id 1Gx3BA-0002dx-59; Wed, 20 Dec 2006 10:16:24 -0500
+Received: from tschwinge by fencepost.gnu.org with local (Exim 4.60)
+	(envelope-from <tschwinge@gnu.org>)
+	id 1Gx3B9-0004nC-0o; Wed, 20 Dec 2006 10:16:23 -0500
+Date: Wed, 20 Dec 2006 16:16:23 +0100
+From: Thomas Schwinge <tschwinge@gnu.org>
+To: Alexander Herrmann <alexander.herrmann@aiengine.org>
+Message-ID: <20061220151622.GA16426@fencepost.gnu.org>
+References: <38e1d4e70612200236m3e8dc42u96ae844710aa45b@mail.gmail.com>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4586331C.2070000@lockie.ca>
-In-Reply-To: <4586331C.2070000@lockie.ca>
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-SA-Exim-Connect-IP: 132.230.167.28
-X-SA-Exim-Mail-From: mario@emmenlauer.de
-X-SA-Exim-Version: 4.2.1 (built Mon, 27 Mar 2006 13:42:28 +0200)
-X-SA-Exim-Scanned: Yes (on delta357.server4you.de)
-Subject: Re: Partition table entries are not in disk order
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="CE+1k2dSO48ffgeK"
+Content-Disposition: inline
+In-Reply-To: <38e1d4e70612200236m3e8dc42u96ae844710aa45b@mail.gmail.com>
+X-Homepage: http://nic-nac-project.de/~schwinge/
+User-Agent: Mutt/1.5.11
+Cc: bug-grub@gnu.org, grub-devel@gnu.org
+Subject: Re: Grub 1.95 configure fails on openSuSE 10.2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,50 +42,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Dec 2006 10:20:44 -0000
+X-List-Received-Date: Wed, 20 Dec 2006 15:16:27 -0000
 
-James Lockie schrieb:
-> Can I fix this without deleting the partitions "Partition table entries
-> are not in disk order"?
 
-Yes. From linux fdisk, (fdsik /dev/<your-disk>) choose the
-advanced menu (by pressing x, afaik), then choose the
-entry for correcting partition ordering (press 'm' anytime
-to get some help on commands).
+--CE+1k2dSO48ffgeK
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-You should know that afterwards your partitions will be in
-the order they are on disk, meaning all (or some) numbers might
-change. That means you might have to adjust your /boot/grub/menu.lst,
-and also your /etc/fstab, probably.
+Hello!
 
-afterwards, you will get (on disk):
-  /dev/hda1
-  /dev/hda2
-  /dev/hda3
-   ...
+On Wed, Dec 20, 2006 at 05:36:33PM +0700, Alexander Herrmann wrote:
+> I just compiled Grub 1.95 on openSuSE 10.2 and the following came to
+> my attention.
+> The ./configure failed that the ncurses devel files where not
+> installed. You may include a check for ncurses.h in the configuration.
 
-> What caused it?
+This has already been fixed, a new version, however, has not yet been
+released.
 
-your last partitioning, probably.
-It often happens when you delete one partition in the middle
-and insert two or more in the remaining space. It can also
-happen when you start adding partitions at the end.
 
-if you for example had:
-  /dev/hda1
-  /dev/hda2   < delete, enter two new partitons
-  /dev/hda3
+> Hope this is useful info even if I'am not sure if I should support GNU
+> any further.
+> If they promote "Free" Software why do they force people to pay for=20
+> Membership?
 
-after entering the two partitons ordering is:
-  /dev/hda1
-  /dev/hda2
-  /dev/hda4 < wrong ordering
-  /dev/hda3
+Eh, huh?  What are you trying to tell us?
 
-Note that this is not really a problem for linux.
 
-Cheers,
-  Mario
+Regards,
+ Thomas
 
+--CE+1k2dSO48ffgeK
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQFFiVPGgfzh735dTTURAhSkAJ996EKZS+gsTU7HK5j3ffIPuBHL3gCgyJvT
+RAWEg525/jnrHWC/MHR6PdQ=
+=PKGy
+-----END PGP SIGNATURE-----
+
+--CE+1k2dSO48ffgeK--
 
 
