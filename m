@@ -1,41 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1H24wM-0005X4-TE
-	for mharc-grub-devel@gnu.org; Wed, 03 Jan 2007 07:09:55 -0500
+	id 1H2Lyi-0005XO-5o
+	for mharc-grub-devel@gnu.org; Thu, 04 Jan 2007 01:21:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1H24wL-0005W1-2P
-	for grub-devel@gnu.org; Wed, 03 Jan 2007 07:09:53 -0500
+	id 1H2Lyg-0005Wu-Rj
+	for grub-devel@gnu.org; Thu, 04 Jan 2007 01:21:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1H24wK-0005V4-7t
-	for grub-devel@gnu.org; Wed, 03 Jan 2007 07:09:52 -0500
+	id 1H2Lye-0005WT-9j
+	for grub-devel@gnu.org; Thu, 04 Jan 2007 01:21:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43)
-	id 1H24wI-0005UQ-MP; Wed, 03 Jan 2007 07:09:50 -0500
-Received: from [199.232.76.164] (helo=fencepost.gnu.org)
-	by monty-python.gnu.org with esmtp (Exim 4.52)
-	id 1H24wI-0005ju-Az; Wed, 03 Jan 2007 07:09:50 -0500
-Received: from tschwinge by fencepost.gnu.org with local (Exim 4.60)
-	(envelope-from <tschwinge@gnu.org>)
-	id 1H24vt-0001y1-HP; Wed, 03 Jan 2007 07:09:25 -0500
-Date: Wed, 3 Jan 2007 13:09:25 +0100
-From: Thomas Schwinge <tschwinge@gnu.org>
-To: Andrew Yates <andrew@andrewyates.net>, Eldon Koyle <esk@cc.usu.edu>,
-	"&#317;ubom??r Kundr??k" <lkundrak@skosi.org>,
-	Ognyan Kulev <ogi@fmi.uni-sofia.bg>,
-	Arun Prasannan <csuead@warwickcompsoc.co.uk>, bug-hurd@gnu.org
-Message-ID: <20070103120925.GJ25718@fencepost.gnu.org>
-References: <20060419-172735.sv33391.66041@savannah.gnu.org>
-	<20070102-021104.sv13138.9176@savannah.gnu.org>
-	<20070102111049.GG25718@fencepost.gnu.org>
-	<20070102212114.GF4946@bouh.residence.ens-lyon.fr>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="aziWXe2aaRGlkyg3"
-Content-Disposition: inline
-In-Reply-To: <20070102212114.GF4946@bouh.residence.ens-lyon.fr>
-X-Homepage: http://nic-nac-project.de/~schwinge/
-User-Agent: Mutt/1.5.11
-Cc: grub-devel@gnu.org
-Subject: Xen vs. GRUB
+	by lists.gnu.org with esmtp (Exim 4.43) id 1H2Lyd-0005WP-TA
+	for grub-devel@gnu.org; Thu, 04 Jan 2007 01:21:23 -0500
+Received: from [66.249.82.225] (helo=wx-out-0506.google.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1H2Lyd-0004MG-Lw
+	for grub-devel@gnu.org; Thu, 04 Jan 2007 01:21:23 -0500
+Received: by wx-out-0506.google.com with SMTP id s17so7284399wxc
+	for <grub-devel@gnu.org>; Wed, 03 Jan 2007 22:21:23 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:subject:from:to:content-type:date:message-id:mime-version:x-mailer:content-transfer-encoding;
+	b=RGAl+owACloOE+yoTt5JoFpfX92VOBIXJEu37qJeh4lSp8DClQTffpfjykPjx8axBhLTaQ/Z9oAgV9Yn5QI6LJ70ei9mUo6cAC/3X5IzO/7T4B8gcEu6nBH9e9u7q3meRwG6mFw0uH9aGlYJtiauCDjCXxvG7Wvnymge7DxGVTc=
+Received: by 10.70.47.19 with SMTP id u19mr40400349wxu.1167891683136;
+	Wed, 03 Jan 2007 22:21:23 -0800 (PST)
+Received: from colyT43.lab.bej.apac.novell.com ( [61.14.130.209])
+	by mx.google.com with ESMTP id h14sm30525617wxd.2007.01.03.22.21.21;
+	Wed, 03 Jan 2007 22:21:22 -0800 (PST)
+From: coly <colyli@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: text/plain
+Date: Thu, 04 Jan 2007 14:21:00 +0800
+Message-Id: <1167891660.9463.7.camel@colyT43.site>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.6.0 
+Content-Transfer-Encoding: 7bit
+Subject: multiboot module loading address assignment
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,79 +44,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 03 Jan 2007 12:09:53 -0000
+X-List-Received-Date: Thu, 04 Jan 2007 06:21:27 -0000
 
+Hi, I want to know, is it possible to make grub load all of the
+multiboot modules in an assigned address range. e.g.  load all of the
+modules after a specific address.
 
---aziWXe2aaRGlkyg3
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+This feature can help kernel initiation simpler, so I can avoid boot
+memory allocation overwrite the loaded module's address.
 
-[Cced to <grub-devel@gnu.org>.]
+But I can not find it in grub manual. Can anybody give me some points ?
 
-Hello!
+Thanks a lot.
 
-This is about porting GRUB to Xen to allow booting a GNU/Hurd system as a
-Xen domU.
+Coly
 
-GNU/Hurd systems use GNU Mach as a microkernel and have a GRUB
-configuration like the following one, which is currently not translatable
-to a Xen configuration:
-
-#v+
-title Debian GNU/Hurd
-kernel (hd0,5)/boot/gnumach.gz \
-  root=3Ddevice:hd0s6
-module (hd0,5)/hurd/ext2fs.static \
-  --multiboot-command-line=3D${kernel-command-line} \
-  --host-priv-port=3D${host-port} \
-  --device-master-port=3D${device-port} \
-  --exec-server-task=3D${exec-task} \
-  -T typed ${root} $(task-create) $(task-resume)
-module (hd0,5)/lib/ld.so.1 \
-  /hurd/exec \
-  $(exec-task=3Dtask-create)
-#v-
-
-
-On Tue, Jan 02, 2007 at 10:21:14PM +0100, Samuel Thibault wrote:
-> Thomas Schwinge, le Tue 02 Jan 2007 12:10:49 +0100, a ?crit :
-> > On Tue, Jan 02, 2007 at 01:11:05AM +0000, Samuel Thibault wrote:
-> > > A crude first ugly patch.
-> >=20
-> > I wondered how you got the thing to boot, wondered if you had also port=
-ed
-> > GRUB to Xen along the way, but then I saw the patch for
-> > `kern/bootstrap.c'.  :-)
-
-[Samuel there hard-coded the above quoted ``module [...]'' lines.]
-
-> ;)
->=20
-> Yes, the problem is that Xen is a bit Linux-oriented, and as such the
-> parameter is called "ramdisk", can ship only one file, and doesn't have
-> a command line separate from the kernel's...
-
-Is there a consensus that GRUB (or rather GRUB2) should be ported to
-allow them to run in a Xen environment?
-
-
-Regards,
- Thomas
-
---aziWXe2aaRGlkyg3
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2.2 (GNU/Linux)
-
-iD8DBQFFm5z1gfzh735dTTURAphcAKC2B5GU06KHXDM5K4zMScDcN0h56QCcCum1
-a0T45M0trBD6uf0+loUGDNA=
-=aA96
------END PGP SIGNATURE-----
-
---aziWXe2aaRGlkyg3--
 
 
