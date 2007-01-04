@@ -1,37 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1H2SyT-0002w6-UA
-	for mharc-grub-devel@gnu.org; Thu, 04 Jan 2007 08:49:41 -0500
+	id 1H2q5g-00044B-4b
+	for mharc-grub-devel@gnu.org; Fri, 05 Jan 2007 09:30:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1H2SyS-0002tp-9p
-	for grub-devel@gnu.org; Thu, 04 Jan 2007 08:49:40 -0500
+	id 1H2q5d-00042h-LX
+	for grub-devel@gnu.org; Fri, 05 Jan 2007 09:30:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1H2SyP-0002rC-AQ
-	for grub-devel@gnu.org; Thu, 04 Jan 2007 08:49:39 -0500
+	id 1H2q5b-00041s-EF
+	for grub-devel@gnu.org; Fri, 05 Jan 2007 09:30:36 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1H2SyP-0002r3-4A
-	for grub-devel@gnu.org; Thu, 04 Jan 2007 08:49:37 -0500
-Received: from [194.109.24.29] (helo=smtp-vbr9.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1H2SyO-0001H2-MU
-	for grub-devel@gnu.org; Thu, 04 Jan 2007 08:49:36 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id l04DnSLI028169
-	for <grub-devel@gnu.org>; Thu, 4 Jan 2007 14:49:28 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <00e501c72fda$7c3eb990$1b280a0a@IBM8430AC6AE12>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 04 Jan 2007 15:01:37 +0100
-In-Reply-To: <00e501c72fda$7c3eb990$1b280a0a@IBM8430AC6AE12>
-	(duanyuan0526@163.com's message of "Thu, 4 Jan 2007 16:29:43 +0800")
-Message-ID: <87d55uc2m6.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1H2q5b-00041l-5O
+	for grub-devel@gnu.org; Fri, 05 Jan 2007 09:30:35 -0500
+Received: from [62.142.5.107] (helo=emh01.mail.saunalahti.fi)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1H2q5a-0004C9-NI
+	for grub-devel@gnu.org; Fri, 05 Jan 2007 09:30:34 -0500
+Received: from [127.0.0.1] (85-156-91-239.elisa-mobile.fi [85.156.91.239])
+	by emh01.mail.saunalahti.fi (Postfix) with ESMTP id DDEE74BDB4
+	for <grub-devel@gnu.org>; Fri,  5 Jan 2007 16:30:28 +0200 (EET)
+Message-ID: <459D4758.20307@nic.fi>
+Date: Thu, 04 Jan 2007 20:28:40 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.5.0.9 (Windows/20061207)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=gb2312
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <00de01c72fd9$984361f0$1b280a0a@IBM8430AC6AE12>
+In-Reply-To: <00de01c72fd9$984361f0$1b280a0a@IBM8430AC6AE12>
+X-Enigmail-Version: 0.94.0.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: about the boot command.
+Subject: Re: Does grub2 support background image?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,23 +41,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Jan 2007 13:49:40 -0000
+X-List-Received-Date: Fri, 05 Jan 2007 14:30:38 -0000
 
-=D4=AC=D4=B4 <duanyuan0526@163.com> writes:
+=D4=AC=D4=B4 wrote:
+> hi,all
+> =20
+> Will grub2 support backgroud image under the terminal gfxterm? I think
+> it feels much better if grub2 can support something like grub legacy 's
+> splashimage.
 
 Hi,
 
-> I have a question about the boot command after reading its
-> implementation. Before the really boot function executes, the
-> function grub_machine_fini() will be executed if
-> grub_loader_noreturn is true. I don't know why. Why can't we just
-> boot without grub_machine_fini() being executed ?
+Yes, it will support it. All in time. I am currently waiting for my new
+ADSL connection to get online and then I could continue improving it.
 
-It's used to free claimed memory, restore the video mode, etc.  This
-depends on the specific port.  Why do you want to remove this?
+Btw. I have a local version that supports background image, but I want
+(and perhaps others too) it to be more generic and allows better
+customization.
 
---
-Marco
+I am actually thinking now whether I should just provide this initial
+version and then improve it or allow someone else to improve it too.
+Keeping up with features isn't a good idea either.
+
+Thanks,
+Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
 
 
