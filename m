@@ -1,33 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1H35o6-0007C1-68
-	for mharc-grub-devel@gnu.org; Sat, 06 Jan 2007 02:17:34 -0500
+	id 1H397U-0001em-34
+	for mharc-grub-devel@gnu.org; Sat, 06 Jan 2007 05:49:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1H35o5-0007Ba-7M
-	for grub-devel@gnu.org; Sat, 06 Jan 2007 02:17:33 -0500
+	id 1H397S-0001eJ-L8
+	for grub-devel@gnu.org; Sat, 06 Jan 2007 05:49:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1H35o4-0007BG-8H
-	for grub-devel@gnu.org; Sat, 06 Jan 2007 02:17:32 -0500
+	id 1H397Q-0001du-N5
+	for grub-devel@gnu.org; Sat, 06 Jan 2007 05:49:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1H35o4-0007BB-2C
-	for grub-devel@gnu.org; Sat, 06 Jan 2007 02:17:32 -0500
-Received: from [207.179.143.201] (helo=backend2.xplornet.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1H397Q-0001dr-HE
+	for grub-devel@gnu.org; Sat, 06 Jan 2007 05:49:44 -0500
+Received: from [62.142.5.109] (helo=emh03.mail.saunalahti.fi)
 	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1H35o3-0002H9-Ow
-	for grub-devel@gnu.org; Sat, 06 Jan 2007 02:17:31 -0500
-Received: from [192.168.0.160] (xplr-ts-t11-208-114-142-135.barrettxplore.com
-	[208.114.142.135]) (authenticated bits=0)
-	by backend2.xplornet.com (8.13.1/8.13.1) with ESMTP id l067HK8n013448
-	for <grub-devel@gnu.org>; Sat, 6 Jan 2007 03:17:26 -0400
-Message-ID: <459F4E28.2020403@trixtar.org>
-Date: Sat, 06 Jan 2007 02:22:16 -0500
-From: kf-grb@trixtar.org
-User-Agent: Thunderbird 2.0b1 (X11/20061214)
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1H397P-0008MJ-Sh
+	for grub-devel@gnu.org; Sat, 06 Jan 2007 05:49:44 -0500
+Received: from [127.0.0.1] (85-156-56-96.elisa-mobile.fi [85.156.56.96])
+	by emh03.mail.saunalahti.fi (Postfix) with ESMTP id BD951158B46
+	for <grub-devel@gnu.org>; Sat,  6 Jan 2007 12:49:39 +0200 (EET)
+Message-ID: <459F7EEF.2030602@nic.fi>
+Date: Sat, 06 Jan 2007 12:50:23 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 1.5.0.9 (Windows/20061207)
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <20070104170710.0820469802@eg1.dns77.com>
-In-Reply-To: <20070104170710.0820469802@eg1.dns77.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <00de01c72fd9$984361f0$1b280a0a@IBM8430AC6AE12>	<459D4758.20307@nic.fi>
+	<459EA0F4.8030505@keyitech.com>
+In-Reply-To: <459EA0F4.8030505@keyitech.com>
+X-Enigmail-Version: 0.94.0.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 Subject: Re: Does grub2 support background image?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -41,29 +42,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Jan 2007 07:17:33 -0000
+X-List-Received-Date: Sat, 06 Jan 2007 10:49:46 -0000
 
+Yi Wang wrote:
+> Vesa J=C3=A4=C3=A4skel=C3=A4inen wrote:
+>> Btw. I have a local version that supports background image, but I want
+>> (and perhaps others too) it to be more generic and allows better
+>> customization.
+>>
+>> I am actually thinking now whether I should just provide this initial
+>> version and then improve it or allow someone else to improve it too.
+>> Keeping up with features isn't a good idea either.
 
-> Message-ID: <00de01c72fd9$984361f0$1b280a0a@IBM8430AC6AE12>
-> Content-Type: text/plain; charset="gb2312"
-> 
-> hi,all
-> 
-> Will grub2 support backgroud image under the terminal gfxterm? 
-> I think it feels much better if grub2 can support something like 
-> grub legacy 's splashimage.
+> Hi Vesa:
+>=20
+> I will be excited to see your work. I wanted to work on the same
+> thing. Maybe you could share the code so we can both work on it. :)
 
-Hello all, I'm new to the group & a non-programmer.
+Hi Yi,
 
-Whatever grub2 can support for those who need it and feel
-good about is fine for them. I for one prefer to keep 
-anything related to booting as simple and as bulletproof
-as possible.
+I will polish my code and put my work on CVS when I get the ADSL online.
+I will notify on this list when this happens. You are free to continue
+from that point. Please see this lists archives for previous discussions
+on the topic. If you have any questions or like please write to this
+mailing list about them and we will try to answer them.
 
-My request is that the rudimentary KISS mechanisms remain
-definitely (if optionally) available. I would even propose 
-that the simplest possible method always be the default one.
-
-
+Thanks,
+Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
 
