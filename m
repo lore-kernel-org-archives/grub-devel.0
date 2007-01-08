@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1H399m-00036g-Pt
-	for mharc-grub-devel@gnu.org; Sat, 06 Jan 2007 05:52:10 -0500
+	id 1H3wvW-00034F-Jm
+	for mharc-grub-devel@gnu.org; Mon, 08 Jan 2007 11:00:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1H399j-00033x-7u
-	for grub-devel@gnu.org; Sat, 06 Jan 2007 05:52:07 -0500
+	id 1H3wvU-000349-OA
+	for grub-devel@gnu.org; Mon, 08 Jan 2007 11:00:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1H399h-00032w-Q8
-	for grub-devel@gnu.org; Sat, 06 Jan 2007 05:52:06 -0500
+	id 1H3wvT-00033u-8o
+	for grub-devel@gnu.org; Mon, 08 Jan 2007 11:00:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1H399h-00032K-5J
-	for grub-devel@gnu.org; Sat, 06 Jan 2007 05:52:05 -0500
-Received: from [62.142.5.109] (helo=emh03.mail.saunalahti.fi)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1H399g-00007p-Ga
-	for grub-devel@gnu.org; Sat, 06 Jan 2007 05:52:04 -0500
-Received: from [127.0.0.1] (85-156-56-96.elisa-mobile.fi [85.156.56.96])
-	by emh03.mail.saunalahti.fi (Postfix) with ESMTP id 17DF8158AFE
-	for <grub-devel@gnu.org>; Sat,  6 Jan 2007 12:51:59 +0200 (EET)
-Message-ID: <459F7F7C.2050207@nic.fi>
-Date: Sat, 06 Jan 2007 12:52:44 +0200
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 1.5.0.9 (Windows/20061207)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1H3wvT-00033r-2G
+	for grub-devel@gnu.org; Mon, 08 Jan 2007 11:00:43 -0500
+Received: from [66.249.92.168] (helo=ug-out-1314.google.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1H3wvS-0005GQ-KS
+	for grub-devel@gnu.org; Mon, 08 Jan 2007 11:00:42 -0500
+Received: by ug-out-1314.google.com with SMTP id j3so7003958ugf
+	for <grub-devel@gnu.org>; Mon, 08 Jan 2007 08:00:41 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=beta; d=gmail.com;
+	h=received:message-id:date:from:user-agent:mime-version:to:subject:content-type:content-transfer-encoding;
+	b=M+EXu0eKEKGOJPytReZnKgOgJDI3RFM9UyR2uWF3I4Yq/S+CWa17PIoS1f9B06gEus60vMX209BWsfv9QNAlhNqZUNHryloB2GA9/wno4h8NId12YqsdnXnygd7ybuaQA7j9av4ZgCSpeLrlonjnz3Tm+P3NxbzL0NNHgFb3uS0=
+Received: by 10.67.101.10 with SMTP id d10mr33492128ugm.1168272041097;
+	Mon, 08 Jan 2007 08:00:41 -0800 (PST)
+Received: from ?172.20.229.253? ( [193.151.12.37])
+	by mx.google.com with ESMTP id s1sm33103315uge.2007.01.08.08.00.39;
+	Mon, 08 Jan 2007 08:00:40 -0800 (PST)
+Message-ID: <45A26BB3.4070105@gmail.com>
+Date: Mon, 08 Jan 2007 18:05:07 +0200
+From: Dmitriy Tchoomack <saint.d.a@gmail.com>
+User-Agent: Thunderbird 1.5.0.9 (X11/20061206)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20070104170710.0820469802@eg1.dns77.com>
-	<459F4E28.2020403@trixtar.org>
-In-Reply-To: <459F4E28.2020403@trixtar.org>
-X-Enigmail-Version: 0.94.0.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: Does grub2 support background image?
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Subject: grub-1.95 build error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,35 +44,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Jan 2007 10:52:09 -0000
+X-List-Received-Date: Mon, 08 Jan 2007 16:00:45 -0000
 
-kf-grb@trixtar.org wrote:
->> Message-ID: <00de01c72fd9$984361f0$1b280a0a@IBM8430AC6AE12>
->> Content-Type: text/plain; charset=3D"gb2312"
->>
->> hi,all
->>
->> Will grub2 support backgroud image under the terminal gfxterm?=20
->> I think it feels much better if grub2 can support something like=20
->> grub legacy 's splashimage.
->=20
-> Hello all, I'm new to the group & a non-programmer.
->=20
-> Whatever grub2 can support for those who need it and feel
-> good about is fine for them. I for one prefer to keep=20
-> anything related to booting as simple and as bulletproof
-> as possible.
->=20
-> My request is that the rudimentary KISS mechanisms remain
-> definitely (if optionally) available. I would even propose=20
-> that the simplest possible method always be the default one.
+Hi *
 
-Hi,
 
-It will stay optional... You can even survive without graphics mode. Or
-at least this has been the plan as far I know.
+I try to build grub-1.95. My system is:
 
-Thanks,
-Vesa J=C3=A4=C3=A4skel=C3=A4inen
+OS: Slackware 10.2
+compiler: gcc: Configured with: ../gcc-3.3.6/configure --prefix=/usr 
+--enable-shared --enable-threads=posix --enable-__cxa_atexit 
+--disable-checking --with-gnu-ld --verbose --target=i486-slackware-linux 
+--host=i486-slackware-linux
+Thread model: posix
+gcc version 3.3.6
+
+As usual I execute:
+
+$ ./configure
+$ make
+
+and have an error:
+
+bison -d -p grub_script_yy -b grub_script ./normal/parser.y
+./normal/parser.y:54: unrecognized: %lex-param
+./normal/parser.y:54:    Skipping to next %
+./normal/parser.y:55: unrecognized: %parse-param
+./normal/parser.y:55:    Skipping to next %
+make: *** [grub_script.tab.c] Error 1
+
+
 
 
