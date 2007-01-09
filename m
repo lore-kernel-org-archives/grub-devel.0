@@ -1,37 +1,28 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1H4Fb1-000069-IX
-	for mharc-grub-devel@gnu.org; Tue, 09 Jan 2007 06:56:51 -0500
+	id 1H4KM0-0000KY-DG
+	for mharc-grub-devel@gnu.org; Tue, 09 Jan 2007 12:01:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1H4Faz-0008WP-1L
-	for grub-devel@gnu.org; Tue, 09 Jan 2007 06:56:49 -0500
+	id 1H4KLv-0000KA-OX
+	for grub-devel@gnu.org; Tue, 09 Jan 2007 12:01:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1H4Fav-0008Sl-2a
-	for grub-devel@gnu.org; Tue, 09 Jan 2007 06:56:48 -0500
+	id 1H4KLt-0000JB-VM
+	for grub-devel@gnu.org; Tue, 09 Jan 2007 12:01:34 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1H4Fau-0008SZ-FC
-	for grub-devel@gnu.org; Tue, 09 Jan 2007 06:56:44 -0500
-Received: from [199.203.54.245] (helo=vl654.host245.netvision.net.il)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1H4Fat-0005XK-99
-	for grub-devel@gnu.org; Tue, 09 Jan 2007 06:56:43 -0500
-Received: from [192.168.210.243] (89-138-55-219.bb.netvision.net.il
-	[89.138.55.219]) (authenticated bits=0)
-	by mail1.mirimar.net (8.13.4/8.13.4/Debian-3sarge3) with ESMTP id
-	l09Bub14003622
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Tue, 9 Jan 2007 13:56:39 +0200
-Message-ID: <45A382F6.2010201@beamartyr.net>
-Date: Tue, 09 Jan 2007 13:56:38 +0200
-From: Issac Goldstand <margol@beamartyr.net>
-Organization: Mirimar Networks
-User-Agent: Thunderbird 1.5.0.9 (Windows/20061207)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1H4KLs-0000Io-Vs
+	for grub-devel@gnu.org; Tue, 09 Jan 2007 12:01:33 -0500
+Received: from [66.93.197.194] (helo=wolff.to)
+	by monty-python.gnu.org with smtp (Exim 4.52) id 1H4KLs-0004Lr-8U
+	for grub-devel@gnu.org; Tue, 09 Jan 2007 12:01:32 -0500
+Received: (qmail 14996 invoked by uid 500); 9 Jan 2007 00:25:56 -0000
+Date: Mon, 8 Jan 2007 18:25:55 -0600
+From: Bruno Wolff III <bruno@wolff.to>
 To: grub-devel@gnu.org
-X-Enigmail-Version: 0.93.0.0
-OpenPGP: url=http://www.beamartyr.net/pubkey.asc
-Content-Type: text/plain; charset=ISO-8859-8-I
-Content-Transfer-Encoding: 7bit
-Subject: [grub2 newbie] Chainload grub-legacy from grub2
+Message-ID: <20070109002555.GA14042@wolff.to>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.4.2.1i
+Subject: Raid devices not listed in grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,26 +35,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Jan 2007 11:56:49 -0000
+X-List-Received-Date: Tue, 09 Jan 2007 17:01:39 -0000
 
-Hi all,
-  I am trying to use grub2 to boot from an iso image.  The iso is for a
-live cd which in turn runs grub-legacy.  I've gotten the loopback
-figured out (awesome feature!!!) but can't get the old grub-legacy to boot.
+I was trying to see if I could get grub 2 to work with software raid and
+found that while grub-setup and grub-install seemed to recognize md
+devices and installed grub 2 on the mbr of at least one of the two
+drives that are part of the array I was trying to boot, it did not recognize
+them during the boot process. Grub would come up in rescue mode and
+ls would only list the normal disk partitions. This was still true after
+loading the raid module. Since the arrays I have are raid 1, I was able
+to load the configfile module and boot up the system.
+I used a copy of grub 2 that I downloaded from cvs last night.
+I am not sure if this is a bug, or if I just didn't do something right.
+I didn't find any examples of how to actually install grub 2 when using
+software raid.
+The box was a dual athlon with 2 pata disks with multiple partitions and
+several raid arrays using raid one between corresponding partitions on
+the disks.
+The OS I am booting to is Fedora Core 5.
 
-Currently, I do:
-loopback cd (hd0,1)/path/to/image.iso
-root=(cd)
-chainloader +1
-
-But I get
-error: invalid signuature.
-
-Am I missing something?
-
-  Issac
-
-(PS - I saw that initial gfxterm support is forthcoming.  Vesa++)
-
+I am interesting in either getting directions on how to properly install
+grub 2 on this system, or suggestions for helping debug the problem if it
+is an actual error in grub.
 
 
