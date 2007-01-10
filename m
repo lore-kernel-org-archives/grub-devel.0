@@ -1,36 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1H4N3D-0000wq-E4
-	for mharc-grub-devel@gnu.org; Tue, 09 Jan 2007 14:54:27 -0500
+	id 1H4YfU-0004qn-RR
+	for mharc-grub-devel@gnu.org; Wed, 10 Jan 2007 03:18:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1H4N39-0000vf-LI
-	for grub-devel@gnu.org; Tue, 09 Jan 2007 14:54:23 -0500
+	id 1H4YfS-0004qR-MG
+	for grub-devel@gnu.org; Wed, 10 Jan 2007 03:18:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1H4N37-0000v0-1q
-	for grub-devel@gnu.org; Tue, 09 Jan 2007 14:54:21 -0500
+	id 1H4YfP-0004py-P5
+	for grub-devel@gnu.org; Wed, 10 Jan 2007 03:18:42 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1H4N36-0000ut-Ok
-	for grub-devel@gnu.org; Tue, 09 Jan 2007 14:54:20 -0500
-Received: from [194.109.24.23] (helo=smtp-vbr3.xs4all.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1H4N36-0005ns-7j
-	for grub-devel@gnu.org; Tue, 09 Jan 2007 14:54:20 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id l09JsGjh015283
-	for <grub-devel@gnu.org>; Tue, 9 Jan 2007 20:54:17 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <45A382F6.2010201@beamartyr.net>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 09 Jan 2007 21:06:40 +0100
-In-Reply-To: <45A382F6.2010201@beamartyr.net> (Issac Goldstand's message of
-	"Tue, 09 Jan 2007 13:56:38 +0200")
-Message-ID: <87lkkcvub3.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1H4YfP-0004pv-Ls
+	for grub-devel@gnu.org; Wed, 10 Jan 2007 03:18:39 -0500
+Received: from [80.39.87.189] (helo=iquis.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1H4YfO-0006Sw-3E
+	for grub-devel@gnu.org; Wed, 10 Jan 2007 03:18:39 -0500
+Received: from [192.168.251.233] ([::ffff:192.168.249.6])
+	(AUTH: LOGIN juampe@iquis.com)
+	by iquis.com with esmtp; Wed, 10 Jan 2007 09:18:31 +0100
+	id 000E7295.45A4A158.000073C2
+Message-ID: <45A4A14C.8000406@iquis.com>
+Date: Wed, 10 Jan 2007 09:18:20 +0100
+From: Juan Pedro Paredes <juampe@iquis.com>
+User-Agent: Thunderbird 1.5.0.9 (X11/20070102)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-Subject: Re: [grub2 newbie] Chainload grub-legacy from grub2
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Subject: [grub2-cvs] grub-probe lvm2 in hda1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,42 +38,160 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Jan 2007 19:54:26 -0000
+X-List-Received-Date: Wed, 10 Jan 2007 08:18:42 -0000
 
-Issac Goldstand <margol@beamartyr.net> writes:
+WHAT
+I get the following message.
+cannot find a GRUB drive for devel-xen.
+When try to probe devices before grub install.
 
-Hi,
+VERSION
+20070110 grub2 cvs
 
->   I am trying to use grub2 to boot from an iso image.  The iso is for a
-> live cd which in turn runs grub-legacy.  I've gotten the loopback
-> figured out (awesome feature!!!) but can't get the old grub-legacy to boot.
->
-> Currently, I do:
-> loopback cd (hd0,1)/path/to/image.iso
-> root=(cd)
-> chainloader +1
->
-> But I get
-> error: invalid signuature.
->
-> Am I missing something?
+ENVIRONMENT
+Linux booted from hda4 with grub legacy
+Work with chroot in /dev/mapper/devel-xen
 
-Yeah, loopback should be used to boot by loading from the filesystem.
-So if it is a GNU/Linux CDROM you can just load the kernel.  But in
-that case the distribution should also understand this feature somehow
-and mount the loopback image as well.
+TEST
+devel:~# grub-probe -v -t device -m /boot/grub/device.map  /boot/grub
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: opening the device `/dev/fd0'
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: opening the device `/dev/fd0'
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+...
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: changing current directory to /dev
+grub-probe: info: changing current directory to devel
+grub-probe: info: changing current directory to mapper
+devel-xen
 
-The problems with chainloading is that this might work differently for
-CDROMs.  One thing is that you have to read 2048 bytes instead of
-512.  Besides that, the code in this sector is not enough to boot the
-CDROM usually and the boot code will not find the CDROM, because it is
-not in the CDROM drive.
+This is OK
 
-So in your case this feature is not as useful as it seemed to be, I
-think.
+devel:~# grub-probe -v -t drive -m /boot/grub/device.map  /boot/grub
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: opening the device `/dev/fd0'
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: opening the device `/dev/fd0'
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: changing current directory to /dev
+grub-probe: info: changing current directory to devel
+grub-probe: info: changing current directory to mapper
+cannot find a GRUB drive for devel-xen.
 
---
-Marco
+devel:~# grub-probe -v -t fs -m /boot/grub/device.map  /boot/grub
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: opening the device `/dev/fd0'
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: opening the device `/dev/fd0'
+grub-probe: info: the size of fd0 is 2880
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: opening the device `/dev/hda1'
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: the size of hd0 is 156301488
+grub-probe: info: opening the device `/dev/hda'
+grub-probe: info: changing current directory to /dev
+grub-probe: info: changing current directory to devel
+grub-probe: info: changing current directory to mapper
+cannot find a GRUB drive for devel-xen.
+
+
+LVM2 ENVIRONMENT
+environment in a pc partition
+Disk /dev/hda: 80.0 GB, 80026361856 bytes
+16 heads, 63 sectors/track, 155061 cylinders
+Units = cylinders of 1008 * 512 = 516096 bytes
+
+   Device Boot      Start         End      Blocks   Id  System
+/dev/hda1               1      151185    76197208+  8e  Linux LVM
+/dev/hda4   *      151186      155061     1953504   83  Linux
+
+devel:~# pvs
+  PV         VG    Fmt  Attr PSize  PFree
+  /dev/hda1  devel lvm2 a-   72.66G 26.16G
+devel:~# vgs
+  VG    #PV #LV #SN Attr   VSize  VFree
+  devel   1  11   0 wz--n- 72.66G 26.16G
+devel:~# lvs
+  LV          VG    Attr   LSize   Origin Snap%  Move Log Copy%
+  devel-root  devel -wi-a-  10.00G
+  devel-swap  devel -wi-a-   1.00G
+  manite       devel -wi-a-   2.00G
+  piraway     devel -wi-a-   2.00G
+  marules    devel -wi-a-   9.00G
+  juampe      devel -wi-a-  10.00G
+  prueba-disk devel -wi-a-   4.00G
+  prueba-swap devel -wi-a- 512.00M
+  swap        devel -wi-a-   1.00G
+  muntuns      devel -wi-a-   5.00G
+  xen         devel -wi-ao   2.00G
+
+devel:~# ls -la /dev/mapper/
+total 0
+drwxr-xr-x  2 root root     280 Jan  9 09:26 .
+drwxr-xr-x 15 root root   13460 Jan  9 09:27 ..
+crw-rw----  1 root root  10, 63 Jan  9 09:26 control
+brw-rw----  1 root disk 254,  9 Jan  9 09:26 devel-devel--root
+brw-rw----  1 root disk 254, 10 Jan  9 09:26 devel-devel--swap
+brw-rw----  1 root disk 254,  2 Jan  9 09:26 devel-manite
+brw-rw----  1 root disk 254,  5 Jan  9 09:26 devel-piraway
+brw-rw----  1 root disk 254,  3 Jan  9 09:26 devel-marules
+brw-rw----  1 root disk 254,  6 Jan  9 09:26 devel-juampe
+brw-rw----  1 root disk 254,  7 Jan  9 09:26 devel-prueba--disk
+brw-rw----  1 root disk 254,  8 Jan  9 09:26 devel-prueba--swap
+brw-rw----  1 root disk 254,  0 Jan  9 09:26 devel-swap
+brw-rw----  1 root disk 254,  1 Jan  9 09:26 devel-muntuns
+brw-rw----  1 root disk 254,  4 Jan  9 09:26 devel-xen
 
 
 
