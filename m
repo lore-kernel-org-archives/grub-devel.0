@@ -1,40 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1H4xs8-0003jt-RU
-	for mharc-grub-devel@gnu.org; Thu, 11 Jan 2007 06:13:28 -0500
+	id 1H4zWm-00053X-4I
+	for mharc-grub-devel@gnu.org; Thu, 11 Jan 2007 07:59:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1H4xs7-0003jg-Vr
-	for grub-devel@gnu.org; Thu, 11 Jan 2007 06:13:28 -0500
+	id 1H4zWk-00051D-Dq
+	for grub-devel@gnu.org; Thu, 11 Jan 2007 07:59:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1H4xs4-0003jA-T8
-	for grub-devel@gnu.org; Thu, 11 Jan 2007 06:13:27 -0500
+	id 1H4zWi-0004xr-AT
+	for grub-devel@gnu.org; Thu, 11 Jan 2007 07:59:29 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1H4xs4-0003j7-Pe
-	for grub-devel@gnu.org; Thu, 11 Jan 2007 06:13:24 -0500
-Received: from [199.203.54.245] (helo=vl654.host245.netvision.net.il)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1H4xs4-0003lW-8A
-	for grub-devel@gnu.org; Thu, 11 Jan 2007 06:13:24 -0500
-Received: from [192.168.210.243] (89-138-55-219.bb.netvision.net.il
-	[89.138.55.219]) (authenticated bits=0)
-	by mail1.mirimar.net (8.13.4/8.13.4/Debian-3sarge3) with ESMTP id
-	l0BBDAOr031514
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Thu, 11 Jan 2007 13:13:12 +0200
-Message-ID: <45A61BC8.5080000@beamartyr.net>
-Date: Thu, 11 Jan 2007 13:13:12 +0200
-From: Issac Goldstand <margol@beamartyr.net>
-Organization: Mirimar Networks
-User-Agent: Thunderbird 1.5.0.9 (Windows/20061207)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1H4zWi-0004xZ-75
+	for grub-devel@gnu.org; Thu, 11 Jan 2007 07:59:28 -0500
+Received: from [212.71.128.78] (helo=drak.ucw.cz)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1H4zWh-0006i0-7k
+	for grub-devel@gnu.org; Thu, 11 Jan 2007 07:59:27 -0500
+Received: from drak.ucw.cz (localhost [127.0.0.1])
+	by drak.ucw.cz (Postfix) with ESMTP id 025B130
+	for <grub-devel@gnu.org>; Thu, 11 Jan 2007 13:59:22 +0100 (CET)
+Received: from 195.113.21.135 (SquirrelMail authenticated user ebik)
+	by drak.ucw.cz with HTTP; Thu, 11 Jan 2007 13:59:22 +0100 (CET)
+Message-ID: <55853.195.113.21.135.1168520362.squirrel@drak.ucw.cz>
+In-Reply-To: <45A4CAF8.6040107@stewart.gen.nz>
+References: <45A4CAF8.6040107@stewart.gen.nz>
+Date: Thu, 11 Jan 2007 13:59:22 +0100 (CET)
+From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.5.1
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <Pine.LNX.4.64.0701110906310.16668@boston.corp.fedex.com>
-	<Pine.LNX.4.64.0701110924251.16668@boston.corp.fedex.com>
-In-Reply-To: <Pine.LNX.4.64.0701110924251.16668@boston.corp.fedex.com>
-X-Enigmail-Version: 0.93.0.0
-OpenPGP: url=http://www.beamartyr.net/pubkey.asc
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Subject: Re: grub.cfg sytax ... need help
+Content-Type: text/plain;charset=iso-8859-2
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: Grub2 and two Sil3114 chipset cards
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,55 +41,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Jan 2007 11:13:28 -0000
+X-List-Received-Date: Thu, 11 Jan 2007 12:59:30 -0000
 
-I couldn't get @  "Name" {} working either, but menuentry "Name" {}
-seems to work.
 
-  Issac
+Dne 10 Leden 2007, 12:16, Kevin Stewart napsal(a):
+> I have an intel system with running debian.
+>
+>
+> I have installed the system with grub2 all was working fine then I cam
+> up with the smart idea to add more storage 5 SATA disks planning to
+> software raid 5 them
+>
+> with 1 ST Lab A-223, 4 port SATA card the system boots no problem with =
+2
+> SATA cards installed 4 drives all on one of the cards the other
+> card empty the system still boots, it does not matter which card I have=
+ the
+> drives on the drives seem to respond correctly if I run the drives spli=
+t
+> over the cards the system boots to the grub menu then tries to load the
+> kernel and fails to a screen like below
+>
 
-Jeff Chua wrote:
-> 
-> I should add that upon power up, grub2 doesn't read the grub.cfg, but
-> from commandline, specifying "configfile (hd0,14)/grub/grub.cfg"
-> successfully loaded the mneu entry, and $prefix=(hd0,14)/grub.
-> 
-> Previous cvs downloaded prior to Dec 19 2006 works fine.
-> 
-> Is there a syntax change? I've traced down to this ...
-> 
-> Right after it read '@ "Linux Init" {', it jumps to
-> grub_normal_init_page().
-> 
-> 
-> Thanks,
-> Jeff
-> 
-> On Thu, 11 Jan 2007, Jeff Chua wrote:
-> 
->>
->> The recent grub2 cvs doesn't seem to recognize this anymore ...
->>
->>     @ "Linux Init" {
->>         linux (hd0,14)/linux/bzc1 root=/dev/sda2 resume=/dev/sda3
->>     }
->>
->> What's the new syntax?
->>
->> Thanks,
->> Jeff
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+If I remember correctly, I had old ATA-66 driver, which installed add-on
+to bios for booting only if it had hard-drive attached. So with drives
+on one card, only one card installs bios add-on. When there are drives
+on both cards, both cards installs add-on to bios. This may cause the
+problem - the bios of one card somehow overwrites part of bios of the
+other card, resulting in badly working bios routine handling the access t=
+o
+the disk.
+
+If you can somehow configure one of the cards, to not add disks
+to bios, then it may work. But my old ATA-66 card had not such option.
+
+The wierd thing is, that grub finds its own files and can read them
+(I mean menu.cfg and modules), while it cannot load the linux image
+(correct me here if I'm not right). I do not understand this behaviour.
+
+--
+                            Tomas Ebenlendr
+                            http://drak.ucw.cz/ebik
+
 
 
