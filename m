@@ -1,45 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1H94x5-0001tJ-IK
-	for mharc-grub-devel@gnu.org; Mon, 22 Jan 2007 14:35:35 -0500
+	id 1H9OT7-0000Mc-Cg
+	for mharc-grub-devel@gnu.org; Tue, 23 Jan 2007 11:25:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1H94x4-0001r9-2H
-	for grub-devel@gnu.org; Mon, 22 Jan 2007 14:35:34 -0500
+	id 1H9OT5-0000In-Ps
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 11:25:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1H94x2-0001oR-9w
-	for grub-devel@gnu.org; Mon, 22 Jan 2007 14:35:33 -0500
+	id 1H9OT1-00005M-C0
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 11:25:55 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1H94x1-0001o8-VG
-	for grub-devel@gnu.org; Mon, 22 Jan 2007 14:35:31 -0500
-Received: from [80.24.127.245] (helo=manazas.ensanjose.net)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1H94x1-0003JJ-E8
-	for grub-devel@gnu.org; Mon, 22 Jan 2007 14:35:31 -0500
-Received: from localhost (manazas.ensanjose.net [127.0.0.1])
-	by manazas.ensanjose.net (Postfix) with ESMTP id 31B53D445E;
-	Mon, 22 Jan 2007 20:35:27 +0100 (CET)
-Received: from manazas.ensanjose.net ([127.0.0.1])
-	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
-	port 10024)
-	with ESMTP id 16774-03; Mon, 22 Jan 2007 20:35:27 +0100 (CET)
-Received: by manazas.ensanjose.net (Postfix, from userid 33)
-	id F378FD4460; Mon, 22 Jan 2007 20:35:26 +0100 (CET)
-Received: from 193.144.12.226 (SquirrelMail authenticated user adrian15)
-	by correo.ensanjose.net with HTTP;
-	Mon, 22 Jan 2007 20:35:26 +0100 (CET)
-Message-ID: <41229.193.144.12.226.1169494526.squirrel@correo.ensanjose.net>
-In-Reply-To: <200701221706.l0MH6Mvg022229@correoredir01.dinaserver.com>
-References: <200701221706.l0MH6Mvg022229@correoredir01.dinaserver.com>
-Date: Mon, 22 Jan 2007 20:35:26 +0100 (CET)
-From: =?iso-8859-1?Q?Adri=E1n?= <adrian15@raulete.net>
-To: grub-devel@gnu.org
-User-Agent: SquirrelMail/1.4.4
+	by lists.gnu.org with esmtp (Exim 4.43) id 1H9OT1-000051-3B
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 11:25:51 -0500
+Received: from [213.239.212.131] (helo=mail2.syneticon.net)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1H9OT0-0003uR-Mp
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 11:25:50 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by mail2.syneticon.net (Postfix) with ESMTP id 265AD5253F
+	for <grub-devel@gnu.org>; Tue, 23 Jan 2007 17:25:50 +0100 (CET)
+Received: from mail2.syneticon.net ([127.0.0.1])
+	by localhost (linux [127.0.0.1]) (amavisd-new, port 10024) with ESMTP
+	id 19668-12 for <grub-devel@gnu.org>;
+	Tue, 23 Jan 2007 17:25:35 +0100 (CET)
+Received: from postfix1.syneticon.net (postfix1.syneticon.net [192.168.112.6])
+	by mail2.syneticon.net (Postfix) with ESMTP
+	for <grub-devel@gnu.org>; Tue, 23 Jan 2007 17:25:35 +0100 (CET)
+Received: from localhost (filter1.syneticon.net [192.168.113.3])
+	by postfix1.syneticon.net (Postfix) with ESMTP id 262779481
+	for <grub-devel@gnu.org>; Tue, 23 Jan 2007 17:25:35 +0100 (CET)
+Received: from postfix1.syneticon.net ([192.168.113.4])
+	by localhost (192.168.113.3 [192.168.113.3]) (amavisd-new, port 10025)
+	with ESMTP id ppuYruDkIC5F for <grub-devel@gnu.org>;
+	Tue, 23 Jan 2007 17:25:32 +0100 (CET)
+Received: from [81.173.239.91] (xdsl-81-173-239-91.netcologne.de
+	[81.173.239.91]) by postfix1.syneticon.net (Postfix) with ESMTP
+	for <grub-devel@gnu.org>; Tue, 23 Jan 2007 17:25:32 +0100 (CET)
+Message-ID: <45B636FB.7070507@wpkg.org>
+Date: Tue, 23 Jan 2007 17:25:31 +0100
+From: Tomasz Chmielewski <mangoo@wpkg.org>
+User-Agent: Mozilla/5.0 (X11; U; Linux i686; en-US;
+	rv:1.8.0.8) Gecko/20061110 Mandriva/1.5.0.8-1mdv2007.1 (2007.1)
+	Thunderbird/1.5.0.8 Mnenhy/0.7.4.666
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-X-Priority: 3 (Normal)
-Importance: Normal
-Content-Transfer-Encoding: quoted-printable
-Cc: kf-grb@trixtar.org
-Subject: Re: Old grubs taste good
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-2; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: amavisd-new at syneticon.de
+Subject: grub2 and booting from LVM - possible?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,37 +57,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Jan 2007 19:35:34 -0000
+X-List-Received-Date: Tue, 23 Jan 2007 16:25:56 -0000
 
-> Hello ;-)
->
-> Could someone suggest a link to a grub floppy image that uses
-> a version of grub which definitely handles wildcards please?
->
-> I'm trying to make a dire-straits grub utility floppy for beginners
-> but have problems compiling <0.96 on my amd64 box. I could try
-> on a friend's P4 but would really prefer a generic i486 binary
-> that still works with newer harware.
->
-> TIA
+According to grub wiki, "Installing GRUB while /boot is on RAID and/or 
+LVM should be straightforward"[1].
 
-dire-straits grub utility floppy for beginners
+However, I installed the latest version from cvs, but I'm having a hard 
+time trying to get grub2 to work, when the whole system (including 
+/boot) is on LVM-2, which is on RAID-1.
 
-It is a good definition for my project: Super Grub Disk.
+Any clues on that?
 
-If you want you can come and join us in its development.
 
-My mail is adrian15 THEROUNDTHING raulete DOT net and you can find
-Super Grub Disk at: http://supergrub.forjamari.linex.org .
+[1] http://grub.enbug.org/LVMandRAID
 
-One of the points of the to-do is handling autocompletion when finding
-files... and showing the results on a menu. Not a wildcard but very
-similar you know... kernel* and initrd* will work ok.
 
-I encourage you to test the last Super Grub Disk test version and Linux -=
->
-Boot Linux to see what you can do with SGD right now.
-
-adrian15
+-- 
+Tomasz Chmielewski
+http://wpkg.org
 
 
