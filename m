@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1H9RSs-0002mw-4N
-	for mharc-grub-devel@gnu.org; Tue, 23 Jan 2007 14:37:54 -0500
+	id 1H9T5w-0006a6-HP
+	for mharc-grub-devel@gnu.org; Tue, 23 Jan 2007 16:22:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1H9RSq-0002kC-V6
-	for grub-devel@gnu.org; Tue, 23 Jan 2007 14:37:53 -0500
+	id 1H9T5v-0006Zw-2M
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 16:22:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1H9RSo-0002ZM-Br
-	for grub-devel@gnu.org; Tue, 23 Jan 2007 14:37:52 -0500
+	id 1H9T5s-0006Zk-Gk
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 16:22:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1H9RSo-0002Yg-48
-	for grub-devel@gnu.org; Tue, 23 Jan 2007 14:37:50 -0500
-Received: from [203.216.226.175] (helo=web3605.mail.tnz.yahoo.co.jp)
-	by monty-python.gnu.org with smtp (Exim 4.52) id 1H9RSn-0007mw-BF
-	for grub-devel@gnu.org; Tue, 23 Jan 2007 14:37:49 -0500
-Received: (qmail 65936 invoked by uid 60001); 23 Jan 2007 19:37:46 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=yj20050223; d=yahoo.co.jp;
-	h=Message-ID:Received:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
-	b=am/naK9wQlGIF7Wi6+9agFxjPRa9y+wxW+b/c39/9hvEJzBziQ30adJ3tOkZEydw/GW778XGwSiswY02T+DjAq/6WVrigHw5nuU0odMECFH8fb3gAZeVU+WNMXpoNaF3
-	; 
-Message-ID: <20070123193746.65934.qmail@web3605.mail.tnz.yahoo.co.jp>
-Received: from [133.40.147.171] by web3605.mail.tnz.yahoo.co.jp via HTTP;
-	Wed, 24 Jan 2007 04:37:46 JST
-Date: Wed, 24 Jan 2007 04:37:46 +0900 (JST)
-From: zunda <zunda616e@yahoo.co.jp>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <45B64583.7040402@raulete.net>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-2022-jp
-X-detected-OS: FreeBSD 4.7-5.2 (or MacOS X 10.2-10.4) (2)
-Subject: Re: grub2 sci-fi, the usb problem and the solution
+	by lists.gnu.org with esmtp (Exim 4.43) id 1H9T5s-0006Zh-BM
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 16:22:16 -0500
+Received: from [212.150.49.172] (helo=mtaout2.barak.net.il)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1H9T5r-0001gE-Te
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 16:22:16 -0500
+Received: from [192.168.1.2] ([82.166.209.2])
+	by mtaout2.barak.net.il (Sun Java System Messaging Server 6.2-6.02
+	(built Apr
+	25 2006)) with ESMTPA id <0JCC00GVUBCSV830@mtaout2.barak.net.il> for
+	grub-devel@gnu.org; Tue, 23 Jan 2007 23:22:04 +0200 (IST)
+Date: Tue, 23 Jan 2007 23:20:27 +0200
+From: niv <nivwiz@gmail.com>
+To: ace@sannes.org, grub-devel@gnu.org
+Message-id: <45B67C1B.4030608@gmail.com>
+MIME-version: 1.0
+Content-type: text/plain; charset=ISO-8859-1; format=flowed
+Content-transfer-encoding: 7bit
+User-Agent: Thunderbird 1.5.0.9 (X11/20070101)
+X-detected-kernel: Solaris 9.1
+Cc: 
+Subject: grub-setup fails to acess lvm
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,73 +41,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Jan 2007 19:37:53 -0000
+X-List-Received-Date: Tue, 23 Jan 2007 21:22:19 -0000
 
-Hi adrian15,
+I will provide the info , then the section I couldnt get past:
+1.
+# cat device.map
+(hd0)   /dev/hda
+(hd1)   /dev/hdb
+(hd2)   /dev/hdc
+(hd3)   /dev/sda
+(hd4)   /dev/sdb
 
-Thanks for the nice Sci-fi :-)
+2.
+(chroot) kurbin grub # lvdisplay
+File descriptor 6 left open
+   --- Logical volume ---
+   LV Name                /dev/vg/RaidRoot
+   VG Name                vg
+   LV UUID                Y6cGVN-LGVo-xgjG-05BM-XdRn-2lPN-dyiTuF
+   LV Write Access        read/write
+   LV Status              available
+   # open                 2
+   LV Size                200.00 GB
+   Current LE             51200
+   Segments               1
+   Allocation             inherit
+   Read ahead sectors     0
+   Block device           253:0
 
-This is regarding the shift of BIOS drive numbers
-when we have a USB pendrive on the PC.
+   --- Logical volume ---
+   LV Name                /dev/vg/boot
+   VG Name                vg
+   LV UUID                feiwNM-e85R-a33T-ozDL-kHvr-aVB2-w4GwPp
+   LV Write Access        read/write
+   LV Status              available
+   # open                 1
+   LV Size                32.00 MB
+   Current LE             8
+   Segments               1
+   Allocation             inherit
+   Read ahead sectors     0
+   Block device           253:1
 
---- adrian15 <adrian15@raulete.net> wrote:
+   --- Logical volume ---
+   LV Name                /dev/vg/swap
+   VG Name                vg
+   LV UUID                SDX7rq-Bjtu-D8bR-8OJF-Ov33-cfFj-K9stU5
+   LV Write Access        read/write
+   LV Status              available
+   # open                 0
+   LV Size                512.00 MB
+   Current LE             128
+   Segments               1
+   Allocation             inherit
+   Read ahead sectors     0
+   Block device           253:2
 
-> My solution for grub legacy is more or less (I need some advice if you
-> do not mind) this one:
-> 
-> 1) Add a "preprocessor if" somewhere to see if we're going to build a
-> normal grub or a usb rescue grub.
-> 
-> # if defined(USB_RESCUE)
-> static const char *preset_menu = "usbshift\n";
-> # endif
-> 
-> I think that activates the preset menu or kind of.
+3.
+(chroot) kurbin grub  # ./grub-setup -d $PWD -v -r '(md1)' -m
+$PWD/device.map '(md1,1)'
+grub-setup: info: prefix = /grub
+grub-setup: error: Can't open /dev/md1,1: No such file or directory
 
-I actually have the following option in grub.conf (for
-grub-legacy) on my USB pendrive so I can revert to the
-boot loader installed to the regular location:
+4.
+(chroot) kurbin grub # ./grub-setup -d $PWD -v -r '(md1)' -m
+$PWD/device.map '(m
+d1)'
+grub-setup: info: prefix = /grub
+grub-setup: info: /dev/sda starts from 0
+grub-setup: info: getting the size of /boot/grub/boot.img
+grub-setup: info: reading /boot/grub/boot.img
+grub-setup: info: getting the size of /boot/grub/boot.img
+grub-setup: info: getting the size of /boot/grub/core.img
+grub-setup: info: reading /boot/grub/core.img
+grub-setup: info: getting the size of /boot/grub/core.img
+grub-setup: info: the size of hd3 is 156301488
+grub-setup: info: setting the root device to `md1'
+grub-setup: info: opening the device `/dev/sda'
+grub-setup: info: will leave the core image on the filesystem
+grub-setup: info: attempting to read the core image
+`(md1)/grub/core.img' from G
+RUB
+grub-setup: info: couldn't open the core image
+grub-setup: info: error message = unknown device
+grub-setup: info: attempting to read the core image
+`(md1)/grub/core.img' from G
+RUB again
+grub-setup: info: couldn't open the core image
+grub-setup: info: error message = unknown device
+grub-setup: info: attempting to read the core image
+`(md1)/grub/core.img' from G
+RUB again
+grub-setup: info: couldn't open the core image
+grub-setup: info: error message = unknown device
+grub-setup: info: attempting to read the core image
+`(md1)/grub/core.img' from G
+RUB again
+grub-setup: info: couldn't open the core image
+grub-setup: info: error message = unknown device
+grub-setup: info: attempting to read the core image
+`(md1)/grub/core.img' from G
+RUB again
+grub-setup: info: couldn't open the core image
+grub-setup: info: error message = unknown device
+grub-setup: error: Cannot read `(md1)/grub/core.img' correctly
 
-title Normal Harddisk
-  map (hd0) (hd1)
-  map (hd1) (hd0)
-  root (hd0)
-  chainloader +1
 
-No, as you imagine, this only works when the boot loader on 
-hd0 only depends upon the primary drive (hd0). Once it
-tries to see hd1, there the pen drive is.
-
-> Then usbshift command checks if grub is running from hd0,
-> if it is true it should do the following thing with map commands.
-> 
-> Before:
-> usb1 disk1 disk2 disk3 disk4 disk5
-> hd0  hd1   hd2   hd3   hd4   hd5
-> After:
-> disk1 disk2 disk3 disk4 disk5 usb1
-> hd0   hd1   hd2   hd3   hd4   hd5
-
-Yes, this is good idea. It would be nice if we have a command like
-  shiftdrives
-to do the above so that I can rewrite the grub.conf like:
-
-title Normal Harddisk
-  shiftdrives
-  root (hd0)
-  chainloader +1
-
-and we no longer have to worry about hd1 seen from the boot loader
-on hd0.
-
-What do you think?
-
-my two cents,
-zunda
-
---------------------------------------
-Start Yahoo! Auction now! Check out the cool campaign
-http://pr.mail.yahoo.co.jp/auction/
-
+what to put instead of md1??
 
 
