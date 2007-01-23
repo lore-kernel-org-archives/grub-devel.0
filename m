@@ -1,40 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1H9PQw-000660-IU
-	for mharc-grub-devel@gnu.org; Tue, 23 Jan 2007 12:27:46 -0500
+	id 1H9RSs-0002mw-4N
+	for mharc-grub-devel@gnu.org; Tue, 23 Jan 2007 14:37:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1H9PQv-00064f-4x
-	for grub-devel@gnu.org; Tue, 23 Jan 2007 12:27:45 -0500
+	id 1H9RSq-0002kC-V6
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 14:37:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1H9PQt-00063F-Uc
-	for grub-devel@gnu.org; Tue, 23 Jan 2007 12:27:44 -0500
+	id 1H9RSo-0002ZM-Br
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 14:37:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1H9PQt-00063B-Lv
-	for grub-devel@gnu.org; Tue, 23 Jan 2007 12:27:43 -0500
-Received: from [80.24.127.245] (helo=manazas.ensanjose.net)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1H9PQs-0007Ws-SR
-	for grub-devel@gnu.org; Tue, 23 Jan 2007 12:27:43 -0500
-Received: from localhost (manazas.ensanjose.net [127.0.0.1])
-	by manazas.ensanjose.net (Postfix) with ESMTP id 6D298D445B
-	for <grub-devel@gnu.org>; Tue, 23 Jan 2007 18:27:39 +0100 (CET)
-Received: from manazas.ensanjose.net ([127.0.0.1])
-	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 20431-04 for <grub-devel@gnu.org>;
-	Tue, 23 Jan 2007 18:27:39 +0100 (CET)
-Received: from [192.168.1.8] (112.Red-83-34-181.dynamicIP.rima-tde.net
-	[83.34.181.112])
-	by manazas.ensanjose.net (Postfix) with ESMTP id C862BD4457
-	for <grub-devel@gnu.org>; Tue, 23 Jan 2007 18:27:38 +0100 (CET)
-Message-ID: <45B64583.7040402@raulete.net>
-Date: Tue, 23 Jan 2007 18:27:31 +0100
-From: adrian15 <adrian15@raulete.net>
-User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1H9RSo-0002Yg-48
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 14:37:50 -0500
+Received: from [203.216.226.175] (helo=web3605.mail.tnz.yahoo.co.jp)
+	by monty-python.gnu.org with smtp (Exim 4.52) id 1H9RSn-0007mw-BF
+	for grub-devel@gnu.org; Tue, 23 Jan 2007 14:37:49 -0500
+Received: (qmail 65936 invoked by uid 60001); 23 Jan 2007 19:37:46 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=yj20050223; d=yahoo.co.jp;
+	h=Message-ID:Received:Date:From:Subject:To:In-Reply-To:MIME-Version:Content-Type;
+	b=am/naK9wQlGIF7Wi6+9agFxjPRa9y+wxW+b/c39/9hvEJzBziQ30adJ3tOkZEydw/GW778XGwSiswY02T+DjAq/6WVrigHw5nuU0odMECFH8fb3gAZeVU+WNMXpoNaF3
+	; 
+Message-ID: <20070123193746.65934.qmail@web3605.mail.tnz.yahoo.co.jp>
+Received: from [133.40.147.171] by web3605.mail.tnz.yahoo.co.jp via HTTP;
+	Wed, 24 Jan 2007 04:37:46 JST
+Date: Wed, 24 Jan 2007 04:37:46 +0900 (JST)
+From: zunda <zunda616e@yahoo.co.jp>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <45B64583.7040402@raulete.net>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Subject: grub2 sci-fi, the usb problem and the solution
+Content-Type: text/plain; charset=iso-2022-jp
+X-detected-OS: FreeBSD 4.7-5.2 (or MacOS X 10.2-10.4) (2)
+Subject: Re: grub2 sci-fi, the usb problem and the solution
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,114 +41,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Jan 2007 17:27:45 -0000
+X-List-Received-Date: Tue, 23 Jan 2007 19:37:53 -0000
 
-Science fiction part...
-========================
+Hi adrian15,
 
-	It is the 28th February 2009 and grub2 is stable enough and used on all
-main linux distributions, as always Debian Stable uses grub legacy.
+Thanks for the nice Sci-fi :-)
 
-	The MDP* success has made that no one uses cdrom anymore and floppies
-are a museum piece. adrian15 decides not working any more on Super Grub
-Disk (Based on Grub Legacy) but working on a thing called Super Grub2
-Disk. Marco_Gerards reads him on the irc and says: "You have been very
-late on making your decision :)"
+This is regarding the shift of BIOS drive numbers
+when we have a USB pendrive on the PC.
 
-	So adrian15 tries to install this brand new thing: grub2 in a MDP (Read
-a current USB drive)... and when he tries to implement the Boot Linux
-option.** he sees that he can see the first hard disk partitions as the
-second hard disk partitions. (He sees hd1 where usually it is hd0).
-	Trying to boot its first hard disk (not the usb one) makes an error
-about a not found partition!
+--- adrian15 <adrian15@raulete.net> wrote:
 
-	And then he remembers... yes... that's it. The BIOS sets the pendrive
-as the first hard drive so grub2 sees it as hd0, and the first hard disk
-is set as the second hard disk. Shit! I had the same problem with grub
-legacy and they had not fixed it!!! What the hell have Marco Gerards,
-Okuji and the other guys doing all these 2 long years? Ah, yes,
-scripting, Hurd and Xen support!
+> My solution for grub legacy is more or less (I need some advice if you
+> do not mind) this one:
+> 
+> 1) Add a "preprocessor if" somewhere to see if we're going to build a
+> normal grub or a usb rescue grub.
+> 
+> # if defined(USB_RESCUE)
+> static const char *preset_menu = "usbshift\n";
+> # endif
+> 
+> I think that activates the preset menu or kind of.
 
-Back to the reality...
-==========================
+I actually have the following option in grub.conf (for
+grub-legacy) on my USB pendrive so I can revert to the
+boot loader installed to the regular location:
 
-Scenario: Every distro installer has decided that when booting a Linux
-kernel root command should be run before the kernel and initrd commands,
-that it means that gives problem when booting grub from a usb drive.
+title Normal Harddisk
+  map (hd0) (hd1)
+  map (hd1) (hd0)
+  root (hd0)
+  chainloader +1
 
-You boot grub from a usb drive, BIOS sets the usb drive as hd0.
-You try to boot your linux distro in hda2 like this:
-grub> configfile (hd1,1)/boot/grub/menu.lst
-and after the timeout an error issues:
-(hd0,1) partition does not exists.
+No, as you imagine, this only works when the boot loader on 
+hd0 only depends upon the primary drive (hd0). Once it
+tries to see hd1, there the pen drive is.
 
-Oh, yes, the usb pendrive only has one partition.
+> Then usbshift command checks if grub is running from hd0,
+> if it is true it should do the following thing with map commands.
+> 
+> Before:
+> usb1 disk1 disk2 disk3 disk4 disk5
+> hd0  hd1   hd2   hd3   hd4   hd5
+> After:
+> disk1 disk2 disk3 disk4 disk5 usb1
+> hd0   hd1   hd2   hd3   hd4   hd5
 
-My solution for grub legacy is more or less (I need some advice if you
-do not mind) this one:
+Yes, this is good idea. It would be nice if we have a command like
+  shiftdrives
+to do the above so that I can rewrite the grub.conf like:
 
-1) Add a "preprocessor if" somewhere to see if we're going to build a
-normal grub or a usb rescue grub.
+title Normal Harddisk
+  shiftdrives
+  root (hd0)
+  chainloader +1
 
-# if defined(USB_RESCUE)
-static const char *preset_menu = "usbshift\n";
-# endif
+and we no longer have to worry about hd1 seen from the boot loader
+on hd0.
 
-I think that activates the preset menu or kind of.
+What do you think?
 
-Then usbshift command checks if grub is running from hd0,
-if it is true it should do the following thing with map commands.
+my two cents,
+zunda
 
-Before:
-usb1 disk1 disk2 disk3 disk4 disk5
-hd0  hd1   hd2   hd3   hd4   hd5
-After:
-disk1 disk2 disk3 disk4 disk5 usb1
-hd0   hd1   hd2   hd3   hd4   hd5
-
-then it should boot hd5 (last phisical hard disk) with these commands:
-rootnoverify (hd5)
-chainloader +1
-boot
-
-Now Boot Linux works perfectly.
-
-Thoughts
-==========
-
-	As long as I know grub2 depends on BIOS naming for deciding which hard
-diks is the first one or the second one or... so you have the same
-problem as I do with usb drives (pretented to be rescue usb drives) that
-have grub2 installed.
-
-	You know that you can also have installed grub2 on a usb drive for
-installing there a linux distro. (I mean this distro should work only
-when hd0=usb drive.)
-
-	If you want to install a Linux distro in a usb pendrive you have to use
-the normal grub.
-
-	If you want to install a Linux distro in a usb pendrive and being able
-to use if as a rescue grub you have to use the normal grub patched so
-that lets you run manually the usbshift command.
-
-
-
-adrian15
-
-
-*: Movable Data Pieces are these digital camera memory sticks that exist
-  right now but with 1024 times its current storage. You insert it into
-your pendrive (All the new pendrives have MDP slots) and you can read it
-in any computer with usb support as a hard disk. Now the last Spanish
-films (Spanish film industry has won the Hollywood industry.) are sold
-in read-only MDPs. MDP are also very popular in portable media devices
-like iphones.
-
-**: Boot Linux option: Shows you the partitions on all your hard disk
-where /boot/grub/grub2.cfg or /grub/grub2.cfg is found and tries to load
-it when you select the desired partition. (SGD currently has a
-equivalent option that works with menu.lst or grub.conf)
+--------------------------------------
+Start Yahoo! Auction now! Check out the cool campaign
+http://pr.mail.yahoo.co.jp/auction/
 
 
 
