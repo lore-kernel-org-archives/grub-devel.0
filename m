@@ -1,37 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HATXN-0008Vc-QS
-	for mharc-grub-devel@gnu.org; Fri, 26 Jan 2007 11:02:49 -0500
+	id 1HAVy5-0003AR-GG
+	for mharc-grub-devel@gnu.org; Fri, 26 Jan 2007 13:38:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HATXN-0008Uw-04
-	for grub-devel@gnu.org; Fri, 26 Jan 2007 11:02:49 -0500
+	id 1HAVy3-0003AM-S5
+	for grub-devel@gnu.org; Fri, 26 Jan 2007 13:38:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HATXL-0008Rm-Hc
-	for grub-devel@gnu.org; Fri, 26 Jan 2007 11:02:48 -0500
+	id 1HAVy1-0003AA-H8
+	for grub-devel@gnu.org; Fri, 26 Jan 2007 13:38:30 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HATXL-0008RI-Bx
-	for grub-devel@gnu.org; Fri, 26 Jan 2007 11:02:47 -0500
-Received: from smtp-vbr11.xs4all.nl ([194.109.24.31])
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HATXK-00031J-Lr
-	for grub-devel@gnu.org; Fri, 26 Jan 2007 11:02:46 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id l0QG2jFj058132
-	for <grub-devel@gnu.org>; Fri, 26 Jan 2007 17:02:46 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HAVy1-0003A7-6K
+	for grub-devel@gnu.org; Fri, 26 Jan 2007 13:38:29 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HAVy0-000363-Oq
+	for grub-devel@gnu.org; Fri, 26 Jan 2007 13:38:29 -0500
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 540CD3CD80E19
+	for <grub-devel@gnu.org>; Fri, 26 Jan 2007 22:55:00 +0100 (CET)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 309D53CD80E17
+	for <grub-devel@gnu.org>; Fri, 26 Jan 2007 22:55:00 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Fri, 26 Jan 2007 19:38:26 +0100
+User-Agent: KMail/1.8.2
 References: <1169724331.3386.51.camel@pluto>
-	<200701261258.20645.okuji@enbug.org> <1169813855.3386.78.camel@pluto>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 26 Jan 2007 17:03:22 +0100
-In-Reply-To: <1169813855.3386.78.camel@pluto> (Lubomir Kundrak's message of
-	"Fri, 26 Jan 2007 13:17:35 +0100")
-Message-ID: <871wlh6aid.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	<200701261258.20645.okuji@enbug.org> <8764at6alp.fsf@xs4all.nl>
+In-Reply-To: <8764at6alp.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200701261938.27058.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.003370, version=0.17.2
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: [PATCH] Making use of argp in GRUB utilities
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,29 +49,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jan 2007 16:02:49 -0000
+X-List-Received-Date: Fri, 26 Jan 2007 18:38:32 -0000
 
-Lubomir Kundrak <lkundrak@redhat.com> writes:
+On Friday 26 January 2007 17:01, Marco Gerards wrote:
+> There is the library you mentioned and the argp implementation from
+> gnulib.  I personally prefer gnulib, because we don't have to worry
+> about copyright at all in this case.  But I agree, including it so
+> things work on BSD is prefered.
 
->> I preferred that libargp would be included in our source tree so that it would 
->> be used when argp is not found in a system, but I guess Marco hasn't done it 
->> yet. This depends on which is more convenient for users, using an external 
->> shared library, or using our own. In GRUB Legacy, I included getopt for *BSD, 
->> and I got positive answers. So I feel that it would be better to include.
->
-> Sound reasonable. Would it be of any use if I converted other utils to
-> make use of argp in my spare time?
+Yes, it is a good idea to steal code from gnulib. Gnulib exists for the very 
+purpose.
 
-It seems either that Okuji doesn't care or doesn't know yet.  I
-personally prefer argp because it is easy to use, flexible and less
-work to maintain.  And like you said, less code... less code normally
-means less bugs.
-
-So it depends on Okuji what to do.  If he doesn't care I would be
-happy with such a patch.
-
---
-Marco
-
+Okuji
 
 
