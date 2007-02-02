@@ -1,34 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HCuZQ-0002e0-9Z
-	for mharc-grub-devel@gnu.org; Fri, 02 Feb 2007 04:19:00 -0500
+	id 1HCyHp-00082l-CJ
+	for mharc-grub-devel@gnu.org; Fri, 02 Feb 2007 08:17:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HCuZO-0002bp-2Y
-	for grub-devel@gnu.org; Fri, 02 Feb 2007 04:18:58 -0500
+	id 1HCyHn-00082Y-VZ
+	for grub-devel@gnu.org; Fri, 02 Feb 2007 08:17:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HCuZK-0002aO-Qh
-	for grub-devel@gnu.org; Fri, 02 Feb 2007 04:18:56 -0500
+	id 1HCyHm-00082E-A5
+	for grub-devel@gnu.org; Fri, 02 Feb 2007 08:17:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HCuZK-0002aI-J0
-	for grub-devel@gnu.org; Fri, 02 Feb 2007 04:18:54 -0500
-Received: from [202.54.124.203] (helo=rediffmail.com)
-	by monty-python.gnu.org with smtp (Exim 4.52) id 1HCuZJ-0004gV-OS
-	for grub-devel@gnu.org; Fri, 02 Feb 2007 04:18:54 -0500
-Received: (qmail 4688 invoked by uid 510); 2 Feb 2007 09:15:55 -0000
-Comment: DomainKeys? See http://antispam.yahoo.com/domainkeys
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=redf; d=rediffmail.com;
-	b=sNGr+7YF5rve9BhmByG+Z/MkjZ4GI31NlP5QBqjyUEjeIytcR8qXcyFFiS7Dq7IiMyVh/xNKzmi+8piQuf0mwCrhJwa7WSYZrgbsP7W0xYOFzJmezJy2UU2LaAEq3jn7dRSiz4GfQjCxqb7pR0MnnvTh2SmRpjbmhpZ0aejP9SE=
-	; 
-Date: 2 Feb 2007 09:15:55 -0000
-Message-ID: <20070202091555.4686.qmail@webmail57.rediffmail.com>
-Received: from unknown (220.225.137.249) by rediffmail.com via HTTP;
-	02 feb 2007 09:15:55 -0000
-MIME-Version: 1.0
-From: "jayanth" <gjayanth8@rediffmail.com>
-To: grub-devel@gnu.org
-Content-type: multipart/alternative;
-	boundary="Next_1170407755---0-202.54.124.203-4684"
-X-detected-kernel: Linux 2.6? (barebone, rare!)
-Subject: libparted integration with grub
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HCyHm-00082B-56
+	for grub-devel@gnu.org; Fri, 02 Feb 2007 08:17:02 -0500
+Received: from mbox.unige.ch ([129.194.9.209])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HCyHl-0000Fo-Sa
+	for grub-devel@gnu.org; Fri, 02 Feb 2007 08:17:02 -0500
+Received: from conversion-daemon.mbox.unige.ch by mbox.unige.ch
+	(Sun Java System Messaging Server 6.2-6.01 (built Apr  3 2006))
+	id <0JCU006015LMH400@mbox.unige.ch> (original mail from luca@pca.it)
+	for grub-devel@gnu.org; Fri, 02 Feb 2007 14:17:01 +0100 (CET)
+Received: from gismo.pca.it ([129.194.56.110])
+	by mbox.unige.ch (Sun Java System Messaging Server 6.2-6.01 (built Apr
+	3 2006)) with ESMTP id <0JCU005ZF7JMQPG0@mbox.unige.ch> for
+	grub-devel@gnu.org; Fri, 02 Feb 2007 14:16:34 +0100 (CET)
+Received: by gismo.pca.it (Postfix, from userid 1000)	id 07BB63EE3; Fri,
+	02 Feb 2007 14:16:34 +0100 (CET)
+Date: Fri, 02 Feb 2007 14:16:31 +0100
+From: Luca Capello <luca@pca.it>
+To: ML GRUB-devel <grub-devel@gnu.org>
+Message-id: <87zm7wbsy8.fsf@gismo.pca.it>
+MIME-version: 1.0
+Content-type: multipart/signed; protocol="application/pgp-signature";
+	micalg=pgp-sha1; boundary="=-=-="
+X-Comment: This message was scanned against viruses by mbox.unige.ch.
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/22.0.93 (gnu/linux)
+X-detected-kernel: Solaris 10 (beta)
+Subject: Chainload FreeDOS from GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,43 +46,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Feb 2007 09:18:58 -0000
-
- This is a multipart mime message
+X-List-Received-Date: Fri, 02 Feb 2007 13:17:04 -0000
 
 
---Next_1170407755---0-202.54.124.203-4684
-Content-type: text/plain;
-	charset=iso-8859-1
+--=-=-=
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
 
-Hi,=0AI am working on using the libparted library in grub. I have completed=
- the basic work and am able to use the library to disply the partition info=
-rmation, remove partitions, toggle partiton flags etc. I am currently to tr=
-ying to create partitions for whichc the ext2 filesystem need uuids. I woul=
-d like to have suggestions on how to go about doing it. I can use the sysem=
- time?? is it alone sufficient?? is there some way of getting the MAC addre=
-ss of the system from grub??=0AThanks =0AJayanth=0A
---Next_1170407755---0-202.54.124.203-4684
-Content-type: text/html;
-	charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Hello!
 
-<P>=0AHi,<BR>=0AI am working on using the libparted library in grub. I have=
- completed the basic work and am able to use the library to disply the part=
-ition information, remove partitions, toggle partiton flags etc. I am curre=
-ntly to trying to create partitions for whichc the ext2 filesystem need uui=
-ds. I would like to have suggestions on how to go about doing it. I can use=
- the sysem time?? is it alone sufficient?? is there some way of getting the=
- MAC address of the system from grub??<BR>=0AThanks <BR>=0AJayanth<BR>=0A=
-=0A</P>=0A<br><br>=0A<a href=3D"http://adworks.rediff.com/cgi-bin/AdWorks/s=
-igclick.cgi/www.rediff.com/signature-home.htm/1507191490@Middle5?PARTNER=3D=
-3"><IMG SRC=3D"http://adworks.rediff.com/cgi-bin/AdWorks/sigimpress.cgi/www=
-.rediff.com/signature-home.htm/1963059423@Middle5?OAS_query=3Dnull&PARTNER=
-=3D3" BORDER=3D0 VSPACE=3D0 HSPACE=3D0></a>=0A
---Next_1170407755---0-202.54.124.203-4684--
+I'm trying to boot the FreeDOS boot floppy [1] from GRUB2 with the
+loopback module under QEMU (but the same happens on a real system).
+On the GRUB2 console I have:
+=3D=3D=3D=3D=3D
+grub> loobpack (fd0) (hd0,1)/boot/fdboot.img
+grub> chainloader (hd0,1)/boot/fdboot.img
+grub> boot
+FreeDOS
+=3D=3D=3D=3D=3D
 
+And the system freezes.
+
+I also tried the DOS 6.22 fd image at [2], but with the same commands
+above I obtain:
+=3D=3D=3D=3D=3D
+Non-System disk or disk error
+Replace and press any key when ready
+=3D=3D=3D=3D=3D
+
+BTW, both fd images works OK when tested directly in QEMU, i.e. with
+`qemu -fda $IMG`.
+
+Now, is it possible to load a fd image from GRUB2?  And if yes,
+where's the error in my case?
+
+Thx, bye,
+Gismo / Luca
+
+Footnotes:=20
+[1] http://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions/1=
+.0/fdboot.img
+[2] http://www.bootdisk.com/bootdisk.htm
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQFFwzmyVAp7Xm10JmkRAiy+AJ4oXIATa3ns/7Z9hUVaUfzKSo10RQCfVdfj
+2mR2+UP2YYzJycp1Fqw84U4=
+=UDbx
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
