@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HCyHp-00082l-CJ
-	for mharc-grub-devel@gnu.org; Fri, 02 Feb 2007 08:17:05 -0500
+	id 1HDJGw-00047R-Kz
+	for mharc-grub-devel@gnu.org; Sat, 03 Feb 2007 06:41:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HCyHn-00082Y-VZ
-	for grub-devel@gnu.org; Fri, 02 Feb 2007 08:17:04 -0500
+	id 1HDJGv-00047M-9U
+	for grub-devel@gnu.org; Sat, 03 Feb 2007 06:41:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HCyHm-00082E-A5
-	for grub-devel@gnu.org; Fri, 02 Feb 2007 08:17:03 -0500
+	id 1HDJGu-00047A-RL
+	for grub-devel@gnu.org; Sat, 03 Feb 2007 06:41:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HCyHm-00082B-56
-	for grub-devel@gnu.org; Fri, 02 Feb 2007 08:17:02 -0500
-Received: from mbox.unige.ch ([129.194.9.209])
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HCyHl-0000Fo-Sa
-	for grub-devel@gnu.org; Fri, 02 Feb 2007 08:17:02 -0500
-Received: from conversion-daemon.mbox.unige.ch by mbox.unige.ch
-	(Sun Java System Messaging Server 6.2-6.01 (built Apr  3 2006))
-	id <0JCU006015LMH400@mbox.unige.ch> (original mail from luca@pca.it)
-	for grub-devel@gnu.org; Fri, 02 Feb 2007 14:17:01 +0100 (CET)
-Received: from gismo.pca.it ([129.194.56.110])
-	by mbox.unige.ch (Sun Java System Messaging Server 6.2-6.01 (built Apr
-	3 2006)) with ESMTP id <0JCU005ZF7JMQPG0@mbox.unige.ch> for
-	grub-devel@gnu.org; Fri, 02 Feb 2007 14:16:34 +0100 (CET)
-Received: by gismo.pca.it (Postfix, from userid 1000)	id 07BB63EE3; Fri,
-	02 Feb 2007 14:16:34 +0100 (CET)
-Date: Fri, 02 Feb 2007 14:16:31 +0100
-From: Luca Capello <luca@pca.it>
-To: ML GRUB-devel <grub-devel@gnu.org>
-Message-id: <87zm7wbsy8.fsf@gismo.pca.it>
-MIME-version: 1.0
-Content-type: multipart/signed; protocol="application/pgp-signature";
-	micalg=pgp-sha1; boundary="=-=-="
-X-Comment: This message was scanned against viruses by mbox.unige.ch.
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/22.0.93 (gnu/linux)
-X-detected-kernel: Solaris 10 (beta)
-Subject: Chainload FreeDOS from GRUB2
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HDJGu-000477-O8
+	for grub-devel@gnu.org; Sat, 03 Feb 2007 06:41:32 -0500
+Received: from fencepost.gnu.org ([199.232.76.164])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HDJGu-0001Uc-FS
+	for grub-devel@gnu.org; Sat, 03 Feb 2007 06:41:32 -0500
+Received: from tschwinge by fencepost.gnu.org with local (Exim 4.60)
+	(envelope-from <tschwinge@gnu.org>) id 1HDJFs-0005Uf-D0
+	for grub-devel@gnu.org; Sat, 03 Feb 2007 06:40:28 -0500
+Date: Sat, 3 Feb 2007 12:40:28 +0100
+From: Thomas Schwinge <tschwinge@gnu.org>
+To: grub-devel@gnu.org
+Message-ID: <20070203114028.GD19627@fencepost.gnu.org>
+References: <20061108214054.GU32338@fencepost>
+	<20061215193609.GV19641@fencepost>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="VV4b6MQE+OnNyhkM"
+Content-Disposition: inline
+In-Reply-To: <20061215193609.GV19641@fencepost>
+X-Homepage: http://nic-nac-project.de/~schwinge/
+User-Agent: Mutt/1.5.11
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Stack protection via GCC's `-fstack-protector'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,57 +43,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Feb 2007 13:17:04 -0000
+X-List-Received-Date: Sat, 03 Feb 2007 11:41:33 -0000
 
 
---=-=-=
+--VV4b6MQE+OnNyhkM
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 Hello!
 
-I'm trying to boot the FreeDOS boot floppy [1] from GRUB2 with the
-loopback module under QEMU (but the same happens on a real system).
-On the GRUB2 console I have:
-=3D=3D=3D=3D=3D
-grub> loobpack (fd0) (hd0,1)/boot/fdboot.img
-grub> chainloader (hd0,1)/boot/fdboot.img
-grub> boot
-FreeDOS
-=3D=3D=3D=3D=3D
+On Fri, Dec 15, 2006 at 08:36:09PM +0100, I wrote:
+> I created the following patch to be able to continue building GRUB2 on
+> systems that have `-fstack-protector' enabled by default.  (This patch is
+> equal to what we've been using in GNU Mach for some time now.)
+>=20
+>=20
+> 2006-12-15  Thomas Schwinge  <tschwinge@gnu.org>
+>=20
+> 	* aclocal.m4 (grub_CHECK_STACK_PROTECTOR): New definition.
+> 	* configure.ac: Use it for testing the HOST and TARGET compilers.
 
-And the system freezes.
+At Marco's disposition I just checked this in.
 
-I also tried the DOS 6.22 fd image at [2], but with the same commands
-above I obtain:
-=3D=3D=3D=3D=3D
-Non-System disk or disk error
-Replace and press any key when ready
-=3D=3D=3D=3D=3D
 
-BTW, both fd images works OK when tested directly in QEMU, i.e. with
-`qemu -fda $IMG`.
+Regards,
+ Thomas
 
-Now, is it possible to load a fd image from GRUB2?  And if yes,
-where's the error in my case?
-
-Thx, bye,
-Gismo / Luca
-
-Footnotes:=20
-[1] http://www.ibiblio.org/pub/micro/pc-stuff/freedos/files/distributions/1=
-.0/fdboot.img
-[2] http://www.bootdisk.com/bootdisk.htm
-
---=-=-=
-Content-Type: application/pgp-signature
+--VV4b6MQE+OnNyhkM
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
+Version: GnuPG v1.4.2.2 (GNU/Linux)
 
-iD8DBQFFwzmyVAp7Xm10JmkRAiy+AJ4oXIATa3ns/7Z9hUVaUfzKSo10RQCfVdfj
-2mR2+UP2YYzJycp1Fqw84U4=
-=UDbx
+iD8DBQFFxHSsgfzh735dTTURAuGuAKCkf5vSQn9F6TcqiNcdeo+x4xvPwwCfVSXR
+X7W+Xx3wzSRpIcAFGjDpbII=
+=MsHg
 -----END PGP SIGNATURE-----
---=-=-=--
+
+--VV4b6MQE+OnNyhkM--
 
 
