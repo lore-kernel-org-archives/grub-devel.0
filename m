@@ -1,31 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HDJo4-0001w1-Sp
-	for mharc-grub-devel@gnu.org; Sat, 03 Feb 2007 07:15:48 -0500
+	id 1HDatP-0003mq-Q1
+	for mharc-grub-devel@gnu.org; Sun, 04 Feb 2007 01:30:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HDJo3-0001uX-NL
-	for grub-devel@gnu.org; Sat, 03 Feb 2007 07:15:47 -0500
+	id 1HDatN-0003ma-Sm
+	for grub-devel@gnu.org; Sun, 04 Feb 2007 01:30:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HDJo2-0001sd-8s
-	for grub-devel@gnu.org; Sat, 03 Feb 2007 07:15:47 -0500
+	id 1HDatM-0003mN-8H
+	for grub-devel@gnu.org; Sun, 04 Feb 2007 01:30:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HDJo2-0001sG-3E
-	for grub-devel@gnu.org; Sat, 03 Feb 2007 07:15:46 -0500
-Received: from dndfreaks.xs4all.nl ([80.126.245.108] helo=mail.nperfection.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HDJo1-0005gi-Ou
-	for grub-devel@gnu.org; Sat, 03 Feb 2007 07:15:45 -0500
-Received: from [127.0.0.1] (xp2600c.linuxnet.nl [10.4.8.27])
-	by mail.nperfection.com (Postfix) with ESMTP id D77F44A1103
-	for <grub-devel@gnu.org>; Sat,  3 Feb 2007 12:15:43 +0000 (UTC)
-Message-ID: <45C47CEE.2000706@nperfection.com>
-Date: Sat, 03 Feb 2007 04:15:42 -0800
-From: Mark Hannessen <mark@nperfection.com>
-User-Agent: Thunderbird 1.5.0.9 (Windows/20061207)
-MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: grub on lvm2
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HDatM-0003mK-60
+	for grub-devel@gnu.org; Sun, 04 Feb 2007 01:30:24 -0500
+Received: from smtp6-g19.free.fr ([212.27.42.36])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HDatL-00065E-Se
+	for grub-devel@gnu.org; Sun, 04 Feb 2007 01:30:24 -0500
+Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
+	by smtp6-g19.free.fr (Postfix) with ESMTP id D11474329A
+	for <grub-devel@gnu.org>; Sun,  4 Feb 2007 07:30:22 +0100 (CET)
+Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
+	id 1HDaxO-000182-00
+	for <grub-devel@gnu.org>; Sun, 04 Feb 2007 07:34:34 +0100
+Date: Sun, 4 Feb 2007 07:34:34 +0100
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070204063434.GB4326@saphi>
+References: <20060419-172735.sv33391.66041@savannah.gnu.org>
+	<20070102212114.GF4946@bouh.residence.ens-lyon.fr>
+	<20070103120925.GJ25718@fencepost.gnu.org>
+	<200701261946.59422.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <200701261946.59422.okuji@enbug.org>
+User-Agent: Mutt/1.5.9i
+From: Tristan Gingold <tgingold@free.fr>
+X-detected-kernel: Linux 2.4-2.6
+Subject: Re: Xen vs. GRUB
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -38,45 +46,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Feb 2007 12:15:47 -0000
+X-List-Received-Date: Sun, 04 Feb 2007 06:30:26 -0000
 
-Hi list,
+On Fri, Jan 26, 2007 at 07:46:59PM +0100, Yoshinori K. Okuji wrote:
+> On Wednesday 03 January 2007 13:09, Thomas Schwinge wrote:
+> > Is there a consensus that GRUB (or rather GRUB2) should be ported to
+> > allow them to run in a Xen environment?
+> 
+> Sorry for my late response. Personally, I think it is a good idea to port GRUB 
+> 2 to Xen. Xen is just a firmware from GRUB's point of view, so it should not 
+> be very difficult to do.
+Humm, you have to write a few device drivers...
 
-I have read on some websites that grub1.95 can boot from lvm
-So I thought I'd give it a try.
-I am quite new to grub2, so please forgive me my noobischness.
-This is what i did:
+What is the point in porting grub to xen ?  Xen directly loads the kernel and
+Xen comes with pygrub (a grub clone in python) which allows the user to
+choose kernel and set parameters.  (Although I have never tried it).
 
-1) I added /dev/hda to the physical extents ( pvcreate /dev/hda )
-2) created a volume group on it ( vgcreate lvm2_core /dev/hda )
-3) and created a boot partition on it ( lvcreate -L100M boot lvm2_core )
-4) and wrote a partition on it: ( mkfs.reiserfs /dev/lvm2_core/boot )
-5) mounted it on /boot and copied a bunch of grub .mod files to /boot/grub
-6) created a config file called grub.cfg in /boot/grub/grub.cfg that 
-looks like this:
-
-# begin grub.cfg
-set timeout=10
-set default=0
-
-menuentry "My Linux Kernel on (lvm2_core-boot)" {
-    set root=(lvm2_core_boot)
-    linux /boot/vmlinuz root=/dev/ram
-    initrd /initrd
-
-# end grub.cfg
-
-so far so good (i hope..)
-I now tried various combinations of grub-setup and grub-install but I 
-can't seem to get it right...
-
-could anyone give me a syntax that should work here?
-or perhaps some documentation so I could figure it out myself..
-
-thanks a lot!
-
-Mark Hannessen
-
-
+Tristan.
 
 
