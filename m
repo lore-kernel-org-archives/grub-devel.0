@@ -1,39 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HDuYL-0004Ww-5i
-	for mharc-grub-devel@gnu.org; Sun, 04 Feb 2007 22:30:01 -0500
+	id 1HEEdA-0004u8-ND
+	for mharc-grub-devel@gnu.org; Mon, 05 Feb 2007 19:56:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HDuYJ-0004Ua-EI
-	for grub-devel@gnu.org; Sun, 04 Feb 2007 22:29:59 -0500
+	id 1HEEd8-0004qr-FY
+	for grub-devel@gnu.org; Mon, 05 Feb 2007 19:56:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HDuYH-0004U7-Gt
-	for grub-devel@gnu.org; Sun, 04 Feb 2007 22:29:58 -0500
+	id 1HEEd7-0004qO-I5
+	for grub-devel@gnu.org; Mon, 05 Feb 2007 19:56:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HDuYH-0004U4-9k
-	for grub-devel@gnu.org; Sun, 04 Feb 2007 22:29:57 -0500
-Received: from bay0-omc2-s4.bay0.hotmail.com ([65.54.246.140])
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HDuYH-0007LC-0K
-	for grub-devel@gnu.org; Sun, 04 Feb 2007 22:29:57 -0500
-Received: from hotmail.com ([65.54.229.21]) by bay0-omc2-s4.bay0.hotmail.com
-	with Microsoft SMTPSVC(6.0.3790.2668); 
-	Sun, 4 Feb 2007 19:29:56 -0800
-Received: from mail pickup service by hotmail.com with Microsoft SMTPSVC;
-	Sun, 4 Feb 2007 19:29:55 -0800
-Message-ID: <BAY110-F1149C9FF4ABC1CDA820CD3A0980@phx.gbl>
-Received: from 65.54.229.220 by by110fd.bay110.hotmail.msn.com with HTTP;
-	Mon, 05 Feb 2007 03:29:53 GMT
-X-Originating-IP: [75.49.113.156]
-X-Originating-Email: [timothybythesea@hotmail.com]
-X-Sender: timothybythesea@hotmail.com
-From: "Tim M" <timothybythesea@hotmail.com>
-To: grub-devel@gnu.org
-Bcc: 
-Date: Sun, 04 Feb 2007 21:29:53 -0600
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HEEd7-0004qL-FZ
+	for grub-devel@gnu.org; Mon, 05 Feb 2007 19:56:17 -0500
+Received: from pop-canoe.atl.sa.earthlink.net ([207.69.195.66])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HEEd7-0003Fo-4Y
+	for grub-devel@gnu.org; Mon, 05 Feb 2007 19:56:17 -0500
+Received: from user-0vvdf2d.cable.mindspring.com ([63.246.188.77]
+	helo=[192.168.0.2])
+	by pop-canoe.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
+	id 1HEEd2-0002rO-00
+	for grub-devel@gnu.org; Mon, 05 Feb 2007 19:56:12 -0500
+From: Hollis Blanchard <hollis@penguinppc.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <45C47CEE.2000706@nperfection.com>
+References: <45C47CEE.2000706@nperfection.com>
+Content-Type: text/plain
+Date: Mon, 05 Feb 2007 18:56:11 -0600
+Message-Id: <1170723371.15472.4.camel@diesel>
 Mime-Version: 1.0
-Content-Type: text/plain; format=flowed
-X-OriginalArrivalTime: 05 Feb 2007 03:29:55.0711 (UTC)
-	FILETIME=[E7C638F0:01C748D5]
-X-detected-kernel: Windows 2000 SP4, XP SP1+
-Subject: entering grub no keyboard
+X-Mailer: Evolution 2.8.2.1 (2.8.2.1-3.fc6) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Solaris 8 (1)
+Subject: Re: grub on lvm2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,21 +42,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Feb 2007 03:29:59 -0000
+X-List-Received-Date: Tue, 06 Feb 2007 00:56:18 -0000
 
-Can anyone help me with a problem I have been researching for a few days and 
-written to a couple of forum without any luck. I have an HP motherboard in 
-one of my old computers. I believe it is a 850mhz board. Anyway, after 
-installing Kubuntu on this machine I have a problem in grub. At that point 
-the keyboard is NOT functioning. This is not a USB keyboard. I try to switch 
-to use Ubuntu (on another hard drive) but because the keyboard isn't 
-functioning I can only wait for the countdown to complete so it will boot 
-into Kubuntu. Can anyone help me with this problem or tell me what 
-information I need to post to help figure out what's wrong. Thank you, Tim
+On Sat, 2007-02-03 at 04:15 -0800, Mark Hannessen wrote:
+> Hi list,
+> 
+> I have read on some websites that grub1.95 can boot from lvm
+> So I thought I'd give it a try.
+> I am quite new to grub2, so please forgive me my noobischness.
+> This is what i did:
+> 
+> 1) I added /dev/hda to the physical extents ( pvcreate /dev/hda )
+> 2) created a volume group on it ( vgcreate lvm2_core /dev/hda )
+> 3) and created a boot partition on it ( lvcreate -L100M boot lvm2_core )
+> 4) and wrote a partition on it: ( mkfs.reiserfs /dev/lvm2_core/boot )
+> 5) mounted it on /boot and copied a bunch of grub .mod files to /boot/grub
+> 6) created a config file called grub.cfg in /boot/grub/grub.cfg that 
+> looks like this:
+> 
+> # begin grub.cfg
+> set timeout=10
+> set default=0
+> 
+> menuentry "My Linux Kernel on (lvm2_core-boot)" {
+>     set root=(lvm2_core_boot)
+>     linux /boot/vmlinuz root=/dev/ram
+>     initrd /initrd
+> 
+> # end grub.cfg
 
-_________________________________________________________________
-Valentine’s Day -- Shop for gifts that spell L-O-V-E at MSN Shopping 
-http://shopping.msn.com/content/shp/?ctId=8323,ptnrid=37,ptnrdata=24095&tcode=wlmtagline
+I don't believe "set root" behaves properly. If that's the problem, you
+will need to duplicate that value into both following lines.
+
+> so far so good (i hope..)
+> I now tried various combinations of grub-setup and grub-install but I 
+> can't seem to get it right...
+
+Perhaps you could be a little more specific.
+
+> could anyone give me a syntax that should work here?
+> or perhaps some documentation so I could figure it out myself..
+
+All GRUB2 documentation is in the wiki: http://grub.enbug.org/
+
+-Hollis
 
 
 
