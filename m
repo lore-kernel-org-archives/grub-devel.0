@@ -1,34 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HEkVJ-0000nB-To
-	for mharc-grub-devel@gnu.org; Wed, 07 Feb 2007 05:58:21 -0500
+	id 1HEpsy-0002l4-DF
+	for mharc-grub-devel@gnu.org; Wed, 07 Feb 2007 11:43:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HEkVH-0000k8-5q
-	for grub-devel@gnu.org; Wed, 07 Feb 2007 05:58:19 -0500
+	id 1HEpsw-0002ks-8t
+	for grub-devel@gnu.org; Wed, 07 Feb 2007 11:43:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HEkVF-0000iq-M7
-	for grub-devel@gnu.org; Wed, 07 Feb 2007 05:58:18 -0500
+	id 1HEpst-0002kg-N4
+	for grub-devel@gnu.org; Wed, 07 Feb 2007 11:43:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HEkVF-0000in-I6
-	for grub-devel@gnu.org; Wed, 07 Feb 2007 05:58:17 -0500
-Received: from dndfreaks.xs4all.nl ([80.126.245.108] helo=mail.nperfection.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HEkVE-0007N6-V7
-	for grub-devel@gnu.org; Wed, 07 Feb 2007 05:58:17 -0500
-Received: from server.linuxuserbase.com (unknown [10.4.8.179])
-	by mail.nperfection.com (Postfix) with ESMTP id AD96B4A622C
-	for <grub-devel@gnu.org>; Wed,  7 Feb 2007 10:58:14 +0000 (UTC)
-From: Mark Hannessen <mark@nperfection.com>
-To: grub-devel@gnu.org
-Date: Wed, 7 Feb 2007 13:00:35 +0000
-User-Agent: KMail/1.9.5
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HEpst-0002kd-GC
+	for grub-devel@gnu.org; Wed, 07 Feb 2007 11:43:03 -0500
+Received: from lvps87-230-0-242.dedicated.hosteurope.de ([87.230.0.242])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1HEpss-0003Gr-S1
+	for grub-devel@gnu.org; Wed, 07 Feb 2007 11:43:03 -0500
+Received: (qmail 18723 invoked from network); 7 Feb 2007 17:42:59 +0100
+Received: from unknown (HELO ?192.168.0.139?) (88.117.5.209)
+	by lvps87-230-0-242.dedicated.hosteurope.de with SMTP;
+	7 Feb 2007 17:42:59 +0100
+Mime-Version: 1.0 (Apple Message framework v752.2)
+In-Reply-To: <200702071300.35694.mark@nperfection.com>
 References: <20070206170519.CAFB44A5E15@mail.nperfection.com>
-In-Reply-To: <20070206170519.CAFB44A5E15@mail.nperfection.com>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+	<200702071300.35694.mark@nperfection.com>
+Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
+Message-Id: <91450382-4883-4B78-98AE-317833D8C4C4@it-loops.com>
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200702071300.35694.mark@nperfection.com>
-X-detected-kernel: Linux 2.6 (newer, 2)
+From: Michael Guntsche <mike@it-loops.com>
+Date: Wed, 7 Feb 2007 17:42:55 +0100
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Mailer: Apple Mail (2.752.2)
+X-detected-kernel: Linux 2.4-2.6
 Subject: Re: grub on lvm2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -42,77 +43,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Feb 2007 10:58:19 -0000
+X-List-Received-Date: Wed, 07 Feb 2007 16:43:06 -0000
 
-> > # begin grub.cfg
-> > set timeout=10
-> > set default=0
-> >
-> > menuentry "My Linux Kernel on (lvm2_core-boot)" {
-> >     set root=(lvm2_core_boot)
-> >     linux /boot/vmlinuz root=/dev/ram
-> >     initrd /initrd
-> >
-> > # end grub.cfg
+
+On Feb 7, 2007, at 2:00 PM, Mark Hannessen wrote:
+
 >
-> I don't believe "set root" behaves properly. If that's the problem, you
-> will need to duplicate that value into both following lines.
+> ok I now made it look like this:
+>
+> menuentry "My Linux Kernel on (lvm2_core-boot)" {
+>     set root=(lvm2_core_boot)
+>     linux (lvm2_core_boot)/boot/vmlinuz root=/dev/ram
+>     initrd (lvm2_core_boot)/boot/initrd
+> }
+>
 
-ok I now made it look like this: 
+My config with lvm looks pretty similar but I am using an initramfs  
+image and its looking like this
 
-menuentry "My Linux Kernel on (lvm2_core-boot)" {
-    set root=(lvm2_core_boot)
-    linux (lvm2_core_boot)/boot/vmlinuz root=/dev/ram
-    initrd (lvm2_core_boot)/boot/initrd
+menuentry "Debian GNU/Linux, linux 2.6.20" {
+   set root=(fatoftheland-main)
+   linux /boot/vmlinuz-2.6.20 root=/dev/mapper/fatoftheland-main ro
+   initrd  /boot/initrd.img-2.6.20
 }
 
-> > I now tried various combinations of grub-setup and grub-install but I
-> > can't seem to get it right...
+
+> this I used for my core.img
 >
-> Perhaps you could be a little more specific.
+> grub-mkimage -d /boot/grub -v -o /boot/grub/core.img ls ext2 gpt pc  
+> linux
+> _linux boot chain configfile fshelp help lvm
+>
 
-this I used for my core.img
+As far as I remember (it has been a long time since I last created  
+the core.img file) the order is important. Try
 
-grub-mkimage -d /boot/grub -v -o /boot/grub/core.img ls ext2 gpt pc linux 
-_linux boot chain configfile fshelp help lvm
+grub-mkimage -o /boot/grub/core.img pc lvm ext2 _chain
 
-and this is the most far I got:
+> and this is the most far I got:
+>
+> grub-setup -d /boot/grub -v -r '(lvm2_core-boot)' -m /boot/grub/ 
+> device.map '(lvm2_core-boot)'
+>
 
-grub-setup -d /boot/grub -v -r '(lvm2_core-boot)' -m /boot/grub/device.map '(lvm2_core-boot)'
+Use the real disk here and not the lvm VG.
 
-grub-setup: info: prefix = /grub
-grub-setup: info: getting the size of /boot/grub/boot.img
-grub-setup: info: reading /boot/grub/boot.img
-grub-setup: info: getting the size of /boot/grub/boot.img
-grub-setup: info: getting the size of /boot/grub/core.img
-grub-setup: info: reading /boot/grub/core.img
-grub-setup: info: getting the size of /boot/grub/core.img
-grub-setup: error: unknown device
+grub-setup -r '(fatoftheland-main)' '(hd0)'.
 
-why I grub probe I get the same:
 
-grub-probe -v /boot/grub
-grub-probe: info: changing current directory to /dev
-grub-probe: info: changing current directory to i2c
-grub-probe: info: changing current directory to lvm2_server1
-grub-probe: info: changing current directory to lvm2_core
-grub-probe: info: changing current directory to shm
-grub-probe: info: changing current directory to pts
-grub-probe: info: changing current directory to bus
-grub-probe: info: changing current directory to usb
-grub-probe: info: changing current directory to 004
-grub-probe: info: changing current directory to 003
-grub-probe: info: changing current directory to 002
-grub-probe: info: changing current directory to 001
-grub-probe: info: changing current directory to snd
-grub-probe: info: changing current directory to sound
-grub-probe: info: changing current directory to net
-grub-probe: info: changing current directory to misc
-grub-probe: info: changing current directory to pktcdvd
-grub-probe: info: changing current directory to xen
-grub-probe: info: changing current directory to mapper
-cannot find a GRUB drive for lvm2_core-boot.
+This works for me.
 
-Mark
+Kind regards,
+Michael
+
+
+
+
 
 
