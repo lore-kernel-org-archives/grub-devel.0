@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HEpsy-0002l4-DF
-	for mharc-grub-devel@gnu.org; Wed, 07 Feb 2007 11:43:08 -0500
+	id 1HFEtU-0000x6-QK
+	for mharc-grub-devel@gnu.org; Thu, 08 Feb 2007 14:25:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HEpsw-0002ks-8t
-	for grub-devel@gnu.org; Wed, 07 Feb 2007 11:43:06 -0500
+	id 1HFEtS-0000vT-Se
+	for grub-devel@gnu.org; Thu, 08 Feb 2007 14:25:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HEpst-0002kg-N4
-	for grub-devel@gnu.org; Wed, 07 Feb 2007 11:43:05 -0500
+	id 1HFEtR-0000tb-QA
+	for grub-devel@gnu.org; Thu, 08 Feb 2007 14:25:18 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HEpst-0002kd-GC
-	for grub-devel@gnu.org; Wed, 07 Feb 2007 11:43:03 -0500
-Received: from lvps87-230-0-242.dedicated.hosteurope.de ([87.230.0.242])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1HEpss-0003Gr-S1
-	for grub-devel@gnu.org; Wed, 07 Feb 2007 11:43:03 -0500
-Received: (qmail 18723 invoked from network); 7 Feb 2007 17:42:59 +0100
-Received: from unknown (HELO ?192.168.0.139?) (88.117.5.209)
-	by lvps87-230-0-242.dedicated.hosteurope.de with SMTP;
-	7 Feb 2007 17:42:59 +0100
-Mime-Version: 1.0 (Apple Message framework v752.2)
-In-Reply-To: <200702071300.35694.mark@nperfection.com>
-References: <20070206170519.CAFB44A5E15@mail.nperfection.com>
-	<200702071300.35694.mark@nperfection.com>
-Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
-Message-Id: <91450382-4883-4B78-98AE-317833D8C4C4@it-loops.com>
-Content-Transfer-Encoding: 7bit
-From: Michael Guntsche <mike@it-loops.com>
-Date: Wed, 7 Feb 2007 17:42:55 +0100
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.752.2)
-X-detected-kernel: Linux 2.4-2.6
-Subject: Re: grub on lvm2
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HFEtR-0000tS-Gm
+	for grub-devel@gnu.org; Thu, 08 Feb 2007 14:25:17 -0500
+Received: from nf-out-0910.google.com ([64.233.182.188])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HFEtR-0000K9-31
+	for grub-devel@gnu.org; Thu, 08 Feb 2007 14:25:17 -0500
+Received: by nf-out-0910.google.com with SMTP id h2so935014nfe
+	for <grub-devel@gnu.org>; Thu, 08 Feb 2007 11:25:16 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type;
+	b=LHAEeGPz2IphopQXT3Q5/pWwKIG+zS8WV5R2/xPzsGTz3vAgSAK36GAYOHIrFi2gj5vpaTWeqKh7DGBWvCkS4biiF6a0zo9IpRH9P0IUNAENmqrIV48shccch/7akbRVWMPm04+NdnmvjKRXQLzTbuoFCMDD/4pg5lPPalLE2MQ=
+Received: by 10.82.152.16 with SMTP id z16mr2433743bud.1170962715865;
+	Thu, 08 Feb 2007 11:25:15 -0800 (PST)
+Received: by 10.82.160.20 with HTTP; Thu, 8 Feb 2007 11:25:15 -0800 (PST)
+Message-ID: <ef4cc8c10702081125g72b0a681k347e1f2a2d33186a@mail.gmail.com>
+Date: Thu, 8 Feb 2007 11:25:15 -0800
+From: "Patrick Connolly" <pjc999@gmail.com>
+To: grub-devel@gnu.org
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_33900_11385140.1170962715828"
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Adapting GRUB to boot directly from RAM in protected mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,61 +42,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Feb 2007 16:43:06 -0000
+X-List-Received-Date: Thu, 08 Feb 2007 19:25:19 -0000
 
+------=_Part_33900_11385140.1170962715828
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-On Feb 7, 2007, at 2:00 PM, Mark Hannessen wrote:
+Can anyone think of a straightforward way to modify GRUB to boot a linux
+kernel directly from RAM in protected mode?
 
->
-> ok I now made it look like this:
->
-> menuentry "My Linux Kernel on (lvm2_core-boot)" {
->     set root=(lvm2_core_boot)
->     linux (lvm2_core_boot)/boot/vmlinuz root=/dev/ram
->     initrd (lvm2_core_boot)/boot/initrd
-> }
->
+We have an embedded system with a special BIOS that places a file (any file)
+at a fixed location in RAM and executes it (in protected mode) starting at
+that same fixed location.  We'd like the file to be a linux kernel (with
+boot code) and we're wondering if GRUB could be adapted to do this.  We
+realize that some assembly-level modifications would be needed but we aren't
+sure how extensive those modifications might be expected to be.
 
-My config with lvm looks pretty similar but I am using an initramfs  
-image and its looking like this
+Patrick
 
-menuentry "Debian GNU/Linux, linux 2.6.20" {
-   set root=(fatoftheland-main)
-   linux /boot/vmlinuz-2.6.20 root=/dev/mapper/fatoftheland-main ro
-   initrd  /boot/initrd.img-2.6.20
-}
+------=_Part_33900_11385140.1170962715828
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
+<p>Can anyone think of a straightforward way to modify GRUB to boot a linux kernel directly from RAM in protected mode?</p>
+<p>We have an embedded system with a special BIOS that places a file (any file) at a fixed location in RAM and executes it (in protected mode) starting at that same fixed location.&nbsp; We&#39;d like the file to be a linux kernel (with boot code) and we&#39;re wondering if GRUB could be adapted to do this.&nbsp; We realize that some assembly-level modifications would be needed but we aren&#39;t sure how extensive those modifications might be expected to be.&nbsp; 
+</p>
+<p>Patrick&nbsp; </p>
 
-> this I used for my core.img
->
-> grub-mkimage -d /boot/grub -v -o /boot/grub/core.img ls ext2 gpt pc  
-> linux
-> _linux boot chain configfile fshelp help lvm
->
-
-As far as I remember (it has been a long time since I last created  
-the core.img file) the order is important. Try
-
-grub-mkimage -o /boot/grub/core.img pc lvm ext2 _chain
-
-> and this is the most far I got:
->
-> grub-setup -d /boot/grub -v -r '(lvm2_core-boot)' -m /boot/grub/ 
-> device.map '(lvm2_core-boot)'
->
-
-Use the real disk here and not the lvm VG.
-
-grub-setup -r '(fatoftheland-main)' '(hd0)'.
-
-
-This works for me.
-
-Kind regards,
-Michael
-
-
-
-
+------=_Part_33900_11385140.1170962715828--
 
 
