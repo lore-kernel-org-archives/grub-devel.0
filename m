@@ -1,35 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HGo1Z-0003rW-S5
-	for mharc-grub-devel@gnu.org; Mon, 12 Feb 2007 22:08:09 -0500
+	id 1HGwQV-0002q5-DT
+	for mharc-grub-devel@gnu.org; Tue, 13 Feb 2007 07:06:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HGo1Z-0003rR-7g
-	for grub-devel@gnu.org; Mon, 12 Feb 2007 22:08:09 -0500
+	id 1HGwQT-0002n6-Ia
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 07:06:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HGo1W-0003rF-M2
-	for grub-devel@gnu.org; Mon, 12 Feb 2007 22:08:07 -0500
+	id 1HGwQQ-0002lh-OB
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 07:06:24 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HGo1W-0003rC-EI
-	for grub-devel@gnu.org; Mon, 12 Feb 2007 22:08:06 -0500
-Received: from pop-gadwall.atl.sa.earthlink.net ([207.69.195.61])
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HGo1V-0007DE-TV
-	for grub-devel@gnu.org; Mon, 12 Feb 2007 22:08:06 -0500
-Received: from user-0vvdf2d.cable.mindspring.com ([63.246.188.77]
-	helo=[192.168.0.2])
-	by pop-gadwall.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
-	id 1HGo1U-0004xa-00
-	for grub-devel@gnu.org; Mon, 12 Feb 2007 22:08:04 -0500
-From: Hollis Blanchard <hollis@penguinppc.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <ef4cc8c10702081125g72b0a681k347e1f2a2d33186a@mail.gmail.com>
-References: <ef4cc8c10702081125g72b0a681k347e1f2a2d33186a@mail.gmail.com>
-Content-Type: text/plain
-Date: Mon, 12 Feb 2007 21:08:03 -0600
-Message-Id: <1171336083.14991.1.camel@diesel>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.8.2.1 (2.8.2.1-3.fc6) 
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HGwQQ-0002le-It
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 07:06:22 -0500
+Received: from nz-out-0506.google.com ([64.233.162.224])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HGwQQ-0002ix-4g
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 07:06:22 -0500
+Received: by nz-out-0506.google.com with SMTP id s1so1835667nze
+	for <grub-devel@gnu.org>; Tue, 13 Feb 2007 04:06:21 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:date:to:subject:from:organization:content-type:mime-version:references:content-transfer-encoding:message-id:in-reply-to:user-agent;
+	b=e4AEGZQaH6VxptAQqQP3t1AdS6a2puBVzCQQYz1g8Wc99ZgT2I8vqnouNw2lAF6AdrA6kOix2RsKqgtAE9095cqcq9aLZgApEi4wKeyzGAb4eDlAGkuYqJv0zEgKZakIG/y+HvHb7PUFKkt1WLNhfgJGGWylPgmDK9HDFXNOxBU=
+Received: by 10.65.147.1 with SMTP id z1mr23079488qbn.1171368380384;
+	Tue, 13 Feb 2007 04:06:20 -0800 (PST)
+Received: from marianotebook ( [201.231.42.221])
+	by mx.google.com with ESMTP id 25sm16175026wra.2007.02.13.04.06.18;
+	Tue, 13 Feb 2007 04:06:19 -0800 (PST)
+Date: Tue, 13 Feb 2007 09:05:16 -0300
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+From: Mariano <marianote@gmail.com>
+Organization: www.psiware.com.ar
+Content-Type: text/plain; format=flowed; delsp=yes; charset=iso-8859-15
+MIME-Version: 1.0
+References: <op.tnne0kqn8p73yu@marianotebook>
+	<895049c0702121356w4c340187l6cbb951d24a79c3c@mail.gmail.com>
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: Solaris 8 (1)
-Subject: Re: Adapting GRUB to boot directly from RAM in protected mode
+Message-ID: <op.tnoru2kr8p73yu@marianotebook>
+In-Reply-To: <895049c0702121356w4c340187l6cbb951d24a79c3c@mail.gmail.com>
+User-Agent: Opera Mail/9.10 (Win32)
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: Boot my own Operative System
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,24 +49,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Feb 2007 03:08:09 -0000
+X-List-Received-Date: Tue, 13 Feb 2007 12:06:25 -0000
 
-On Thu, 2007-02-08 at 11:25 -0800, Patrick Connolly wrote:
-> Can anyone think of a straightforward way to modify GRUB to boot a
-> linux kernel directly from RAM in protected mode?
-> 
-> We have an embedded system with a special BIOS that places a file (any
-> file) at a fixed location in RAM and executes it (in protected mode)
-> starting at that same fixed location.  We'd like the file to be a
-> linux kernel (with boot code) and we're wondering if GRUB could be
-> adapted to do this.  We realize that some assembly-level modifications
-> would be needed but we aren't sure how extensive those modifications
-> might be expected to be.  
+Many thanks for your answer Josh, that site is very nice, it has lots of  
+information.
+Best Regards,
+Mariano
 
-You should be able to easily write a simple loader for GRUB2. No idea
-about GRUB Legacy.
+On Mon, 12 Feb 2007 18:56:17 -0300, Josh Job <andrewjj20@gmail.com> wrote:
 
--Hollis
+> Check out http://www.osdever.net/ they have a basic tutorial for booting
+> your own os with grub.
+>
+> On 2/12/07, Mariano <marianote@gmail.com> wrote:
+>>
+>> Hello all,
+>> My name is Mariano, and I am developing a rudimentary Operative System  
+>> for
+>> University, and i will use GRUB as the Boot loader. I would like to know
+>> if there is an example of how to boot, for example, a "Hello World"
+>> Operative System. I want to use it as the start point of the  
+>> development.
+>>
+>> Many thanks to all, Best Regards,
+>> Mariano
+>>
+>>
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+>
+>
 
+
+
+-- 
+Using Opera's revolutionary e-mail client: http://www.opera.com/m2/
 
 
