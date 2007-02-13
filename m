@@ -1,49 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HH3AI-0001Nh-3W
-	for mharc-grub-devel@gnu.org; Tue, 13 Feb 2007 14:18:10 -0500
+	id 1HH3WY-0003T4-WD
+	for mharc-grub-devel@gnu.org; Tue, 13 Feb 2007 14:41:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HH3AG-0001J1-Ae
-	for grub-devel@gnu.org; Tue, 13 Feb 2007 14:18:08 -0500
+	id 1HH3WX-0003Sn-EQ
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 14:41:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HH3AF-0001Gf-DR
-	for grub-devel@gnu.org; Tue, 13 Feb 2007 14:18:07 -0500
+	id 1HH3WV-0003Pq-7z
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 14:41:08 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HH3AF-0001GK-7j
-	for grub-devel@gnu.org; Tue, 13 Feb 2007 14:18:07 -0500
-Received: from e4.ny.us.ibm.com ([32.97.182.144])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HH3WV-0003Pi-53
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 14:41:07 -0500
+Received: from wp050.webpack.hosteurope.de ([80.237.132.57])
 	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1HH3AE-00017u-V4
-	for grub-devel@gnu.org; Tue, 13 Feb 2007 14:18:07 -0500
-Received: from d01relay02.pok.ibm.com (d01relay02.pok.ibm.com [9.56.227.234])
-	by e4.ny.us.ibm.com (8.13.8/8.13.8) with ESMTP id l1DJI3mC011688
-	for <grub-devel@gnu.org>; Tue, 13 Feb 2007 14:18:03 -0500
-Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
-	by d01relay02.pok.ibm.com (8.13.8/8.13.8/NCO v8.2) with ESMTP id
-	l1DJGkAW236824
-	for <grub-devel@gnu.org>; Tue, 13 Feb 2007 14:16:46 -0500
-Received: from d01av04.pok.ibm.com (loopback [127.0.0.1])
-	by d01av04.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
-	l1DJGj4i012988
-	for <grub-devel@gnu.org>; Tue, 13 Feb 2007 14:16:45 -0500
-Received: from [9.53.41.42] (basalt.austin.ibm.com [9.53.41.42])
-	by d01av04.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
-	l1DJGjSc012948; Tue, 13 Feb 2007 14:16:45 -0500
-From: Hollis Blanchard <hollis@penguinppc.org>
-To: Lubomir Kundrak <lkundrak@redhat.com>
-In-Reply-To: <1171384208.17109.20.camel@pluto.brq.redhat.com>
-References: <9f50a7a00702112220u37d4a65bv24046be6e513ec76@mail.gmail.com>
-	<1171328483.518.49.camel@basalt>
-	<1171384208.17109.20.camel@pluto.brq.redhat.com>
-Content-Type: text/plain
-Date: Tue, 13 Feb 2007 13:16:15 -0600
-Message-Id: <1171394175.23399.41.camel@basalt>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.8.1 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: Linux 2.4-2.6
-Cc: The development of GRUB 2 <grub-devel@gnu.org>, okuji@enbug.org
-Subject: Re: [PATCH] [UPDATE 2] More enhanced GNU GRUB program name
-	transformations
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA:24) (Exim 4.52) id 1HH3WU-0004Gu-Gl
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 14:41:06 -0500
+Received: from dslb-084-056-022-053.pools.arcor-ip.net ([84.56.22.53]
+	helo=greenwood); authenticated
+	by wp050.webpack.hosteurope.de running ExIM using esmtpsa
+	(TLSv1:DES-CBC3-SHA:168)
+	id 1HH3WR-0005QZ-Cn; Tue, 13 Feb 2007 20:41:03 +0100
+Date: Tue, 13 Feb 2007 20:41:10 +0100
+From: Uwe Hermann <uwe@hermann-uwe.de>
+To: Patrick Connolly <pjc999@gmail.com>
+Message-ID: <20070213194110.GB2142@greenwood>
+References: <ef4cc8c10702081125g72b0a681k347e1f2a2d33186a@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="XF85m9dhOBO43t/C"
+Content-Disposition: inline
+In-Reply-To: <ef4cc8c10702081125g72b0a681k347e1f2a2d33186a@mail.gmail.com>
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-bounce-key: webpack.hosteurope.de;uwe@hermann-uwe.de;1171395666;21ea4508;
+X-detected-kernel: Linux 2.6 (newer, 1)
+Cc: grub-devel@gnu.org
+Subject: Re: Adapting GRUB to boot directly from RAM in protected mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,48 +46,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Feb 2007 19:18:08 -0000
+X-List-Received-Date: Tue, 13 Feb 2007 19:41:09 -0000
 
-On Tue, 2007-02-13 at 17:30 +0100, Lubomir Kundrak wrote:
-> Hi Hollis,
-> 
-> On Mon, 2007-02-12 at 19:01 -0600, Hollis Blanchard wrote:
-> > On Mon, 2007-02-12 at 00:20 -0600, Jerone Young wrote:
-> > > 
-> > > This patch is derived from the patch sent earlier by Lubomir Kundrak.
-> > > What this patch adds is for library directories and directories in
-> > > /boot to be changed as well. So the user can easily launch
-> > > 
-> > > ./configure --program-transform-name="s/grub/grub2/" 
-> > 
-> > This seems a little over-engineered to me. Why not just rename all the
-> > grub2 stuff to be "grub2-*" to begin with?
-> 
-> Do you think it is a good practice to rename the program names by
-> default? In my opinion is not the good place to tell what version of the
-> program the binary belongs to. This technique is commonly used to
-> separate versions of software when more than one version it is in use --
-> temporarily, till it gets wider acceptance.
 
-So users will have both grub-* and grub2-* installed? When grub2 is the
-default, they and all their scripts will need to learn to run grub2-*
-instead of grub-*. Then one day grub1 will be removed, grub2 will be
-renamed to grub-*, and the user must learn this and all those tools will
-need to be reverted to call grub-* again?
+--XF85m9dhOBO43t/C
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I don't think changing the name more than once is a good idea. And if
-we're only going to change it once, let's just do it and avoid this
-transform stuff.
+Hi,
 
-> That's why I think it is
-> good that it is configurable. Additionally we merely use autoconf's
-> feature, not add or invent new stuff, so it hardly can be called
-> over-engineering.
+On Thu, Feb 08, 2007 at 11:25:15AM -0800, Patrick Connolly wrote:
+> Can anyone think of a straightforward way to modify GRUB to boot a linux
+> kernel directly from RAM in protected mode?
+>=20
+> We have an embedded system with a special BIOS that places a file (any fi=
+le)
+> at a fixed location in RAM and executes it (in protected mode) starting at
+> that same fixed location.  We'd like the file to be a linux kernel (with
+> boot code) and we're wondering if GRUB could be adapted to do this.  We
+> realize that some assembly-level modifications would be needed but we are=
+n't
+> sure how extensive those modifications might be expected to be.
 
-All those | sed "$(transform)" additions don't look like an autoconf
-feature to me...
+You might want to have a look at LinuxBIOS, it seems like it can do what
+you want: http://linuxbios.org
 
--Hollis
 
+HTH, Uwe.
+--=20
+http://www.hermann-uwe.de  | http://www.holsham-traders.de
+http://www.crazy-hacks.org | http://www.unmaintained-free-software.org
+
+--XF85m9dhOBO43t/C
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQFF0hRWXdVoV3jWIbQRAjhwAJwOtF0TBrPLMGttxd40MhF+i+v7EwCcC+18
+O/uk1iJZMPH0/GdvT8D+EdI=
+=KHTA
+-----END PGP SIGNATURE-----
+
+--XF85m9dhOBO43t/C--
 
 
