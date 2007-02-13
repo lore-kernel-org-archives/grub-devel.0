@@ -1,37 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HGj9x-0003eO-6R
-	for mharc-grub-devel@gnu.org; Mon, 12 Feb 2007 16:56:29 -0500
+	id 1HGm3a-0005PE-D5
+	for mharc-grub-devel@gnu.org; Mon, 12 Feb 2007 20:02:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HGj9v-0003bo-Nn
-	for grub-devel@gnu.org; Mon, 12 Feb 2007 16:56:27 -0500
+	id 1HGm3Y-0005P9-8T
+	for grub-devel@gnu.org; Mon, 12 Feb 2007 20:02:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HGj9t-0003XP-2q
-	for grub-devel@gnu.org; Mon, 12 Feb 2007 16:56:27 -0500
+	id 1HGm3W-0005Ox-MV
+	for grub-devel@gnu.org; Mon, 12 Feb 2007 20:02:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HGj9s-0003XA-TW
-	for grub-devel@gnu.org; Mon, 12 Feb 2007 16:56:24 -0500
-Received: from ug-out-1314.google.com ([66.249.92.170])
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HGj9n-0002Hi-Gh
-	for grub-devel@gnu.org; Mon, 12 Feb 2007 16:56:24 -0500
-Received: by ug-out-1314.google.com with SMTP id j3so796647ugf
-	for <grub-devel@gnu.org>; Mon, 12 Feb 2007 13:56:18 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=lLRd2h5VIVO8EmqBPWrWnBnW/I6bL9E8wsGVyu5eDggRqCOCsO6pjBnqqMKY2pY1E1rrF9K+wLOYYK6UixLZQCQlzXe+O2ov1UM3Ke1hMDi62vrhqJPaF+aAILaMRtJ9p52W4pU75XgrfRzhpvgmUIoNYB0SrTYhfUYCXPQjmK0=
-Received: by 10.115.17.1 with SMTP id u1mr7404374wai.1171317377366;
-	Mon, 12 Feb 2007 13:56:17 -0800 (PST)
-Received: by 10.114.201.16 with HTTP; Mon, 12 Feb 2007 13:56:17 -0800 (PST)
-Message-ID: <895049c0702121356w4c340187l6cbb951d24a79c3c@mail.gmail.com>
-Date: Mon, 12 Feb 2007 14:56:17 -0700
-From: "Josh Job" <andrewjj20@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <op.tnne0kqn8p73yu@marianotebook>
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_48077_31082633.1171317377146"
-References: <op.tnne0kqn8p73yu@marianotebook>
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: Boot my own Operative System
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HGm3W-0005Ou-H8
+	for grub-devel@gnu.org; Mon, 12 Feb 2007 20:02:02 -0500
+Received: from e6.ny.us.ibm.com ([32.97.182.146])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1HGm3V-0001Jx-VJ
+	for grub-devel@gnu.org; Mon, 12 Feb 2007 20:02:02 -0500
+Received: from d01relay04.pok.ibm.com (d01relay04.pok.ibm.com [9.56.227.236])
+	by e6.ny.us.ibm.com (8.13.8/8.13.8) with ESMTP id l1D12c3e022763
+	for <grub-devel@gnu.org>; Mon, 12 Feb 2007 20:02:38 -0500
+Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
+	by d01relay04.pok.ibm.com (8.13.8/8.13.8/NCO v8.2) with ESMTP id
+	l1D11rTi298266
+	for <grub-devel@gnu.org>; Mon, 12 Feb 2007 20:01:56 -0500
+Received: from d01av04.pok.ibm.com (loopback [127.0.0.1])
+	by d01av04.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	l1D11q1s021729
+	for <grub-devel@gnu.org>; Mon, 12 Feb 2007 20:01:52 -0500
+Received: from [9.53.41.42] (basalt.austin.ibm.com [9.53.41.42])
+	by d01av04.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	l1D11qka021704; Mon, 12 Feb 2007 20:01:52 -0500
+From: Hollis Blanchard <hollis@penguinppc.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <9f50a7a00702112220u37d4a65bv24046be6e513ec76@mail.gmail.com>
+References: <9f50a7a00702112220u37d4a65bv24046be6e513ec76@mail.gmail.com>
+Content-Type: text/plain
+Date: Mon, 12 Feb 2007 19:01:23 -0600
+Message-Id: <1171328483.518.49.camel@basalt>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.8.1 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Linux 2.4-2.6
+Cc: lkundrak@redhat.com, okuji@enbug.org
+Subject: Re: [PATCH] [UPDATE 2] More enhanced GNU GRUB program name
+	transformations
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,53 +54,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 Feb 2007 21:56:27 -0000
+X-List-Received-Date: Tue, 13 Feb 2007 01:02:04 -0000
 
-------=_Part_48077_31082633.1171317377146
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Mon, 2007-02-12 at 00:20 -0600, Jerone Young wrote:
+> 
+> This patch is derived from the patch sent earlier by Lubomir Kundrak.
+> What this patch adds is for library directories and directories in
+> /boot to be changed as well. So the user can easily launch
+> 
+> ./configure --program-transform-name="s/grub/grub2/" 
 
-Check out http://www.osdever.net/ they have a basic tutorial for booting
-your own os with grub.
+This seems a little over-engineered to me. Why not just rename all the
+grub2 stuff to be "grub2-*" to begin with?
 
-On 2/12/07, Mariano <marianote@gmail.com> wrote:
->
-> Hello all,
-> My name is Mariano, and I am developing a rudimentary Operative System for
-> University, and i will use GRUB as the Boot loader. I would like to know
-> if there is an example of how to boot, for example, a "Hello World"
-> Operative System. I want to use it as the start point of the development.
->
-> Many thanks to all, Best Regards,
-> Mariano
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+-Hollis
 
-
-
--- 
-Josh
-
-------=_Part_48077_31082633.1171317377146
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-Check out <a href="http://www.osdever.net/">http://www.osdever.net/</a> they have a basic tutorial for booting your own os with grub.<br><br><div><span class="gmail_quote">On 2/12/07, <b class="gmail_sendername">Mariano</b>
- &lt;<a href="mailto:marianote@gmail.com">marianote@gmail.com</a>&gt; wrote:</span><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">Hello all,
-<br>My name is Mariano, and I am developing a rudimentary Operative System for<br>University, and i will use GRUB as the Boot loader. I would like to know<br>if there is an example of how to boot, for example, a &quot;Hello World&quot;
-<br>Operative System. I want to use it as the start point of the development.<br><br>Many thanks to all, Best Regards,<br>Mariano<br><br><br><br><br>_______________________________________________<br>Grub-devel mailing list
-<br><a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br><a href="http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br></blockquote></div><br><br clear="all"><br>
--- <br>Josh
-
-------=_Part_48077_31082633.1171317377146--
 
 
