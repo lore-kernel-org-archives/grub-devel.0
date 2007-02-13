@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HGwQV-0002q5-DT
-	for mharc-grub-devel@gnu.org; Tue, 13 Feb 2007 07:06:27 -0500
+	id 1HH0SS-0006uT-Uh
+	for mharc-grub-devel@gnu.org; Tue, 13 Feb 2007 11:24:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HGwQT-0002n6-Ia
-	for grub-devel@gnu.org; Tue, 13 Feb 2007 07:06:25 -0500
+	id 1HH0SR-0006tn-C5
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 11:24:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HGwQQ-0002lh-OB
-	for grub-devel@gnu.org; Tue, 13 Feb 2007 07:06:24 -0500
+	id 1HH0SQ-0006t1-0x
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 11:24:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HGwQQ-0002le-It
-	for grub-devel@gnu.org; Tue, 13 Feb 2007 07:06:22 -0500
-Received: from nz-out-0506.google.com ([64.233.162.224])
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HGwQQ-0002ix-4g
-	for grub-devel@gnu.org; Tue, 13 Feb 2007 07:06:22 -0500
-Received: by nz-out-0506.google.com with SMTP id s1so1835667nze
-	for <grub-devel@gnu.org>; Tue, 13 Feb 2007 04:06:21 -0800 (PST)
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:date:to:subject:from:organization:content-type:mime-version:references:content-transfer-encoding:message-id:in-reply-to:user-agent;
-	b=e4AEGZQaH6VxptAQqQP3t1AdS6a2puBVzCQQYz1g8Wc99ZgT2I8vqnouNw2lAF6AdrA6kOix2RsKqgtAE9095cqcq9aLZgApEi4wKeyzGAb4eDlAGkuYqJv0zEgKZakIG/y+HvHb7PUFKkt1WLNhfgJGGWylPgmDK9HDFXNOxBU=
-Received: by 10.65.147.1 with SMTP id z1mr23079488qbn.1171368380384;
-	Tue, 13 Feb 2007 04:06:20 -0800 (PST)
-Received: from marianotebook ( [201.231.42.221])
-	by mx.google.com with ESMTP id 25sm16175026wra.2007.02.13.04.06.18;
-	Tue, 13 Feb 2007 04:06:19 -0800 (PST)
-Date: Tue, 13 Feb 2007 09:05:16 -0300
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-From: Mariano <marianote@gmail.com>
-Organization: www.psiware.com.ar
-Content-Type: text/plain; format=flowed; delsp=yes; charset=iso-8859-15
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HH0SP-0006sX-RL
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 11:24:41 -0500
+Received: from mx1.redhat.com ([66.187.233.31])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HH0SP-0006F3-HN
+	for grub-devel@gnu.org; Tue, 13 Feb 2007 11:24:41 -0500
+Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
+	[172.16.52.254])
+	by mx1.redhat.com (8.13.1/8.13.1) with ESMTP id l1DGOZeR021067
+	for <grub-devel@gnu.org>; Tue, 13 Feb 2007 11:24:35 -0500
+Received: from pobox.stuttgart.redhat.com (pobox.stuttgart.redhat.com
+	[172.16.2.10])
+	by int-mx1.corp.redhat.com (8.13.1/8.13.1) with ESMTP id l1DGOPxV028890
+	for <grub-devel@gnu.org>; Tue, 13 Feb 2007 11:24:34 -0500
+Received: from [10.34.32.50] (pluto.brq.redhat.com [10.34.32.50])
+	by pobox.stuttgart.redhat.com (8.12.11.20060308/8.12.11) with ESMTP id
+	l1DGOOPf023381
+	for <grub-devel@gnu.org>; Tue, 13 Feb 2007 17:24:24 +0100
+From: Lubomir Kundrak <lkundrak@redhat.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <op.tnne0kqn8p73yu@marianotebook>
 References: <op.tnne0kqn8p73yu@marianotebook>
-	<895049c0702121356w4c340187l6cbb951d24a79c3c@mail.gmail.com>
+Content-Type: text/plain
+Organization: Red Hat Inc.
+Date: Tue, 13 Feb 2007 17:24:24 +0100
+Message-Id: <1171383864.17109.13.camel@pluto.brq.redhat.com>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.8.2.1 (2.8.2.1-3.fc6) 
 Content-Transfer-Encoding: 7bit
-Message-ID: <op.tnoru2kr8p73yu@marianotebook>
-In-Reply-To: <895049c0702121356w4c340187l6cbb951d24a79c3c@mail.gmail.com>
-User-Agent: Opera Mail/9.10 (Win32)
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: Boot my own Operative System
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,46 +50,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Feb 2007 12:06:25 -0000
+X-List-Received-Date: Tue, 13 Feb 2007 16:24:43 -0000
 
-Many thanks for your answer Josh, that site is very nice, it has lots of  
-information.
-Best Regards,
-Mariano
+Hi Mariano,
 
-On Mon, 12 Feb 2007 18:56:17 -0300, Josh Job <andrewjj20@gmail.com> wrote:
+On Mon, 2007-02-12 at 15:30 -0300, Mariano wrote:
+> Hello all,
+> My name is Mariano, and I am developing a rudimentary Operative System for  
+> University, and i will use GRUB as the Boot loader. I would like to know  
+> if there is an example of how to boot, for example, a "Hello World"  
+> Operative System. I want to use it as the start point of the development.
 
-> Check out http://www.osdever.net/ they have a basic tutorial for booting
-> your own os with grub.
->
-> On 2/12/07, Mariano <marianote@gmail.com> wrote:
->>
->> Hello all,
->> My name is Mariano, and I am developing a rudimentary Operative System  
->> for
->> University, and i will use GRUB as the Boot loader. I would like to know
->> if there is an example of how to boot, for example, a "Hello World"
->> Operative System. I want to use it as the start point of the  
->> development.
->>
->> Many thanks to all, Best Regards,
->> Mariano
->>
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
->
->
->
+It is allways a good idea to look into manuals and specifications first.
+Please see the GNU Multiboot specification [1]. Specifically Chapter 4.3
+Example OS code might be of your interest.
 
+[1] http://www.gnu.org/software/grub/manual/multiboot/multiboot.html
+[2] http://www.gnu.org/software/grub/manual/multiboot/html_node/Example-OS-code.html#Example-OS-code
 
+> Many thanks to all, Best Regards,
+> Mariano
 
+Warm Regards,
 -- 
-Using Opera's revolutionary e-mail client: http://www.opera.com/m2/
+Lubomir Kundrak (Red Hat Security Response Team)
+
 
 
