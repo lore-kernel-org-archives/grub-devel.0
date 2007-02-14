@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HHSlE-00070f-Ad
-	for mharc-grub-devel@gnu.org; Wed, 14 Feb 2007 17:38:00 -0500
+	id 1HHTHj-00048C-So
+	for mharc-grub-devel@gnu.org; Wed, 14 Feb 2007 18:11:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HHSlC-00070a-RI
-	for grub-devel@gnu.org; Wed, 14 Feb 2007 17:37:58 -0500
+	id 1HHTHi-000477-Ah
+	for grub-devel@gnu.org; Wed, 14 Feb 2007 18:11:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HHSlA-00070N-E6
-	for grub-devel@gnu.org; Wed, 14 Feb 2007 17:37:57 -0500
+	id 1HHTHg-00044B-Fm
+	for grub-devel@gnu.org; Wed, 14 Feb 2007 18:11:33 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HHSlA-00070F-8S
-	for grub-devel@gnu.org; Wed, 14 Feb 2007 17:37:56 -0500
-Received: from nf-out-0910.google.com ([64.233.182.188])
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HHSl9-0006n9-R3
-	for grub-devel@gnu.org; Wed, 14 Feb 2007 17:37:56 -0500
-Received: by nf-out-0910.google.com with SMTP id h2so972535nfe
-	for <grub-devel@gnu.org>; Wed, 14 Feb 2007 14:37:54 -0800 (PST)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HHTHg-00043z-8l
+	for grub-devel@gnu.org; Wed, 14 Feb 2007 18:11:32 -0500
+Received: from nz-out-0506.google.com ([64.233.162.232])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HHTHg-0004gu-1M
+	for grub-devel@gnu.org; Wed, 14 Feb 2007 18:11:32 -0500
+Received: by nz-out-0506.google.com with SMTP id s1so330460nze
+	for <grub-devel@gnu.org>; Wed, 14 Feb 2007 15:11:31 -0800 (PST)
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:sender:to:subject:in-reply-to:mime-version:content-type:references:x-google-sender-auth;
-	b=i5igPmZYTcHvxx5kaNoGkO39ZeK9Il2Ksg9FBOOPHkpgos9YcGHNUrNOisSI+IIwdPI90Ciffx3cF5XkuYnzh+3/Z7nwnIjr4D3YRdeW7zZxO4BXLr7Zpq7DkZhfWRwP1wpX5iFRvWvg8lztnnx9zoW8VzZj5C8yPexjz0Dizaw=
-Received: by 10.82.163.13 with SMTP id l13mr1706142bue.1171492674476;
-	Wed, 14 Feb 2007 14:37:54 -0800 (PST)
-Received: by 10.82.160.15 with HTTP; Wed, 14 Feb 2007 14:37:54 -0800 (PST)
-Message-ID: <ef4cc8c10702141437j6eedca25pd7a38fe0f2e6386@mail.gmail.com>
-Date: Wed, 14 Feb 2007 14:37:54 -0800
-From: "Patrick Connolly" <patrickc@alumni.ucsd.edu>
-Sender: pjc999@gmail.com
-To: grub-devel@gnu.org
-In-Reply-To: <20070213194110.GB2142@greenwood>
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=pkYUPhOqPSIXHYvVo7jKiEmTlRT0fNQG8dP+7swmF6jl05yVuks51fWh/y3bkw9byXVGtlm/5DDonjoznd44W2SxR0peRr63YxiPNbyBooRd+wy49RZ+8NDIQYh4nkIdJxFUjxujoSwBgJZ+MI/Ea4n0TJcTDETh+p/OUtOxchc=
+Received: by 10.65.114.4 with SMTP id r4mr1687728qbm.1171494690993;
+	Wed, 14 Feb 2007 15:11:30 -0800 (PST)
+Received: by 10.64.125.13 with HTTP; Wed, 14 Feb 2007 15:11:30 -0800 (PST)
+Message-ID: <9f50a7a00702141511w51ef76b9q742f6e6604ad2355@mail.gmail.com>
+Date: Wed, 14 Feb 2007 17:11:30 -0600
+From: "Jerone Young" <jerone@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <200702142104.40157.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_127116_14899623.1171492674305"
-References: <ef4cc8c10702081125g72b0a681k347e1f2a2d33186a@mail.gmail.com>
-	<20070213194110.GB2142@greenwood>
-X-Google-Sender-Auth: c23a0d9212a32416
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <9f50a7a00702112342n1fcac32dxe159527f6f0fcc43@mail.gmail.com>
+	<200702142104.40157.okuji@enbug.org>
 X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: Adapting GRUB to boot directly from RAM in protected mode
+Subject: Re: [PATCH] Fix probing for root on i386-pc where grub files are on
+	same file system as root filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,41 +47,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Feb 2007 22:37:59 -0000
+X-List-Received-Date: Wed, 14 Feb 2007 23:11:34 -0000
 
-------=_Part_127116_14899623.1171492674305
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Interesting. I will try this again. I was working with I believe
+fedora core 6. I noticed this was happening. It is not a symlink on
+fedora core 6. This may have something to do with udev.
 
-Thanks for the suggestion, but changing the BIOS is not an option.  This is
-for customer support; it's intended to boot on already-purchased customer
-units without changing their unit in any way.
-
-Patrick
-
-
-
-On 2/13/07, Uwe Hermann <uwe@hermann-uwe.de> wrote:
+On 2/14/07, Yoshinori K. Okuji <okuji@enbug.org> wrote:
+> On Monday 12 February 2007 08:42, Jerone Young wrote:
+> > This patch fixes the situation with i386-pc where grub-probe &
+> > grube-setup are searching for the root fs for grub files  and they
+> > happen to be on the same file system as the root ("/") filesystem. If
+> > this is the case if when probing /dev , if the partition is a sd* it
+> > will not find it because it will find /dev/root first (this is a
+> > mistake).
+>
+> I don't understand. In my system, /dev/root is a symlink, and find_root_device
+> skips symlinks. Why does any problem happen?
+>
+> Thanks,
+> Okuji
 >
 >
-> You might want to have a look at LinuxBIOS, it seems like it can do what
-> you want: http://linuxbios.org
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 >
-
-------=_Part_127116_14899623.1171492674305
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-<div>Thanks for the suggestion, but changing the BIOS is not an option.&nbsp; This is for customer support; it&#39;s intended to boot on already-purchased customer units without changing their unit in any way.</div><span class="sg">
-
-<div>&nbsp;</div>
-<div>Patrick<br>&nbsp;</div></span><br><br>
-<div><span class="gmail_quote">On 2/13/07, <b class="gmail_sendername">Uwe Hermann</b> &lt;<a href="mailto:uwe@hermann-uwe.de">uwe@hermann-uwe.de</a>&gt; wrote:</span>
-<blockquote class="gmail_quote" style="PADDING-LEFT: 1ex; MARGIN: 0px 0px 0px 0.8ex; BORDER-LEFT: #ccc 1px solid"><br>You might want to have a look at LinuxBIOS, it seems like it can do what<br>you want: <a href="http://linuxbios.org">
-http://linuxbios.org</a><br></blockquote></div>
-
-------=_Part_127116_14899623.1171492674305--
 
 
