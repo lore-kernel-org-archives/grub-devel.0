@@ -1,36 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HI6f9-00060V-K2
-	for mharc-grub-devel@gnu.org; Fri, 16 Feb 2007 12:14:23 -0500
+	id 1HIYDY-0005mI-Hx
+	for mharc-grub-devel@gnu.org; Sat, 17 Feb 2007 17:39:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HI6f7-0005zy-8x
-	for grub-devel@gnu.org; Fri, 16 Feb 2007 12:14:21 -0500
+	id 1HIYDX-0005m6-J6
+	for grub-devel@gnu.org; Sat, 17 Feb 2007 17:39:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HI6f1-0005z9-LD
-	for grub-devel@gnu.org; Fri, 16 Feb 2007 12:14:19 -0500
+	id 1HIYDV-0005lh-Sl
+	for grub-devel@gnu.org; Sat, 17 Feb 2007 17:39:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HI6f1-0005z6-Ia
-	for grub-devel@gnu.org; Fri, 16 Feb 2007 12:14:15 -0500
-Received: from emh03.mail.saunalahti.fi ([62.142.5.109])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1HI6f0-0002GD-U2
-	for grub-devel@gnu.org; Fri, 16 Feb 2007 12:14:15 -0500
-Received: from [127.0.0.1] (85-156-49-107.elisa-mobile.fi [85.156.49.107])
-	by emh03.mail.saunalahti.fi (Postfix) with ESMTP id 552A6158BA9
-	for <grub-devel@gnu.org>; Fri, 16 Feb 2007 19:14:10 +0200 (EET)
-Message-ID: <45D5E6F0.3020906@nic.fi>
-Date: Fri, 16 Feb 2007 19:16:32 +0200
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 1.5.0.9 (Windows/20061207)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HIYDV-0005ld-Oy
+	for grub-devel@gnu.org; Sat, 17 Feb 2007 17:39:41 -0500
+Received: from nz-out-0506.google.com ([64.233.162.234])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HIYDV-0002vv-6x
+	for grub-devel@gnu.org; Sat, 17 Feb 2007 17:39:41 -0500
+Received: by nz-out-0506.google.com with SMTP id s1so1182603nze
+	for <grub-devel@gnu.org>; Sat, 17 Feb 2007 14:39:40 -0800 (PST)
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=WVCGgLXhMEzuvZ/ZGnPuyzefBHMkZEdbQN5KHN9+2PqWIuDR+YDqNVt3bS6GOICfTTlzi2rz8ANw94T5Lv5RLyx3fPyrN/M+f+y+iZe29GXZcoo93DIBtEfuhbPJzvq6wNX0tlKRJA9ymA5MTlkWMPZv7up6ERdPerouYZmw3cg=
+Received: by 10.65.248.19 with SMTP id a19mr7178095qbs.1171751979754;
+	Sat, 17 Feb 2007 14:39:39 -0800 (PST)
+Received: by 10.64.125.13 with HTTP; Sat, 17 Feb 2007 14:39:39 -0800 (PST)
+Message-ID: <9f50a7a00702171439g3a741d1dm86e9a52f7221b55e@mail.gmail.com>
+Date: Sat, 17 Feb 2007 16:39:39 -0600
+From: "Jerone Young" <jerone@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>, okuji@enbug.org
+In-Reply-To: <200702142112.03511.okuji@enbug.org>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <aaf291150702131438g37a8f250g888f10f2601956fb@mail.gmail.com>
-	<200702142115.56055.okuji@enbug.org>
-In-Reply-To: <200702142115.56055.okuji@enbug.org>
-X-Enigmail-Version: 0.94.0.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: External library
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_12877_7376508.1171751979641"
+References: <9f50a7a00702112220u37d4a65bv24046be6e513ec76@mail.gmail.com>
+	<200702142112.03511.okuji@enbug.org>
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Cc: 
+Subject: Re: [PATCH] [UPDATE 2] More enhanced GNU GRUB program name
+	transformations
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,35 +47,172 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Feb 2007 17:14:21 -0000
+X-List-Received-Date: Sat, 17 Feb 2007 22:39:43 -0000
 
-Yoshinori K. Okuji wrote:
-> On Tuesday 13 February 2007 23:38, Jason Morganson wrote:
->> I was wondering what the group thinks about the use of external libraries
->> in GRUB. Is is acceptable to add this kind of dependency?
-> 
-> If the dependency is reasonable, and if no license/copyright problem exists, 
-> yes.
+------=_Part_12877_7376508.1171751979641
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-I think directly linking the library might not be a good idea, but
-stripping it down to only support most important things and adapt font
-rendering code.
+I've created a ChangeLog entry and have attaced all the patches along
+with it in this email.
 
-FreeType is distributed in both GPL and FreeType licenses.
-http://freetype.sourceforge.net/license.html
+On 2/14/07, Yoshinori K. Okuji <okuji@enbug.org> wrote:
+> On Monday 12 February 2007 07:20, Jerone Young wrote:
+> > I accidentally sent the wrong changes in the last email. So please pay
+> > them no attention. The patches in this email are the right ones.
+>
+> Thank you for your contribution. I think your patches look good, but I would
+> like you to write ChangeLog as well.
+>
+> Okuji
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
->> Would it be 
->> alright to say... add a configure option to compile in support for the
->> Freetype library?
-> 
-> First I would like to know why you are interested in using FreeType in GRUB.
+------=_Part_12877_7376508.1171751979641
+Content-Type: text/x-patch; name=ChangeLog.patch; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_eyamtwvu
+Content-Disposition: attachment; filename="ChangeLog.patch"
 
-Actually I might be the curlpit for that suggestion ;) See my other
-partly reposted message.
+ZGlmZiAtciBlNmUxNWJiMmRhNWMgQ2hhbmdlTG9nCi0tLSBhL0NoYW5nZUxvZwlTYXQgRmViIDE3
+IDE2OjMxOjMwIDIwMDcgLTA2MDAKKysrIGIvQ2hhbmdlTG9nCVNhdCBGZWIgMTcgMTY6MzY6NDcg
+MjAwNyAtMDYwMApAQCAtMSwzICsxLDkgQEAgMjAwNy0wMi0xMiAgSG9sbGlzIEJsYW5jaGFyZCAg
+PGhvbGxpc0BwZQorMjAwNy0wMi0xNyAgSmVyb25lIFlvdW5nIDxqZXJvbmVAZ21haWwuY29tPgor
+CSpjb25maWd1cmUuYWM6IEFkZCBhcmd1bWVudCBmb3IgYXV0b2NvbmYgdG8gdXNlIHRyYW5mb3Jt
+YXRpb24gYWJpbGl0eSAJCisJKk1ha2VmaWxlLmluOiBBZGQgYXV0b2NvbmYgcGFja2FnZSB0cmFu
+c2Zvcm1hdGlvbiBjb2RlCisJKnV0aWwvaTM4Ni9wYy9ncnViLWluc3RhbGwuaW46IExpa2V3aXNl
+CisJKnV0aWwvcG93ZXJwYy9pZWVlMTI3NS9ncnViLWluc3RhbGwuaW46IExpa2V3aXNlCisKIDIw
+MDctMDItMTIgIEhvbGxpcyBCbGFuY2hhcmQgIDxob2xsaXNAcGVuZ3VpbnBwYy5vcmc+CiAKIAkq
+IGluY2x1ZGUvZ3J1Yi9pZWVlMTI3NS9pZWVlMTI3NS5oOiBVcGRhdGUgY29weXJpZ2h0Lgo=
+------=_Part_12877_7376508.1171751979641
+Content-Type: text/x-patch; 
+	name=grub2-program-name-tranform-autoconfig.patch; 
+	charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_eyamu3l5
+Content-Disposition: attachment;
+	filename="grub2-program-name-tranform-autoconfig.patch"
 
-Basicly freetype library gives us a support for using vector fonts and
-thus we can scale fonts and they still look pretty on larger screens. Of
-course one can write that from scratch but here we have a library that
-could be used on the task.
+ZGlmZiAtciBjY2E1NjVmM2MzOTggTWFrZWZpbGUuaW4KLS0tIGEvTWFrZWZpbGUuaW4JU3VuIEZl
+YiAxMSAwOTo0ODozNiAyMDA3IC0wNjAwCisrKyBiL01ha2VmaWxlLmluCVN1biBGZWIgMTEgMTE6
+NDQ6MzIgMjAwNyAtMDYwMApAQCAtMTYsNiArMTYsOCBAQCBTSEVMTCA9IC9iaW4vc2gKIFNIRUxM
+ID0gL2Jpbi9zaAogCiBAU0VUX01BS0VACisKK3RyYW5zZm9ybSA9IEBwcm9ncmFtX3RyYW5zZm9y
+bV9uYW1lQAogCiBzcmNkaXIgPSBAc3JjZGlyQAogdG9wX3NyY2RpciA9IEB0b3Bfc3JjZGlyQApA
+QCAtMzQsOCArMzYsOCBAQCBpbmZvZGlyID0gQGluZm9kaXJACiBpbmZvZGlyID0gQGluZm9kaXJA
+CiBtYW5kaXIgPSBAbWFuZGlyQAogaW5jbHVkZWRpciA9IEBpbmNsdWRlZGlyQAotcGtnZGF0YWRp
+ciA9ICQoZGF0YWRpcikvQFBBQ0tBR0VfVEFSTkFNRUAKLXBrZ2xpYmRpciA9ICQobGliZGlyKS9A
+UEFDS0FHRV9UQVJOQU1FQC8kKHRhcmdldF9jcHUpLSQocGxhdGZvcm0pCitwa2dkYXRhZGlyID0g
+JChkYXRhZGlyKS9gZWNobyBAUEFDS0FHRV9UQVJOQU1FQCB8IHNlZCAnJCh0cmFuc2Zvcm0pJ2AK
+K3BrZ2xpYmRpciA9ICAkKGxpYmRpcikvYGVjaG8gQFBBQ0tBR0VfVEFSTkFNRUAvJCh0YXJnZXRf
+Y3B1KS0kKHBsYXRmb3JtKSB8IHNlZCAnJCh0cmFuc2Zvcm0pJ2AKIAogUEFDS0FHRV9OQU1FID0g
+QFBBQ0tBR0VfTkFNRUAKIFBBQ0tBR0VfVEFSTkFNRSA9IEBQQUNLQUdFX1RBUk5BTUVACkBAIC0x
+MzQsMTggKzEzNiwxOCBAQCBpbnN0YWxsLWxvY2FsOiBhbGwKIAkkKG1raW5zdGFsbGRpcnMpICQo
+REVTVERJUikkKGJpbmRpcikKIAlAbGlzdD0nJChiaW5fVVRJTElUSUVTKSc7IGZvciBmaWxlIGlu
+ICQkbGlzdDsgZG8gXAogCSAgaWYgdGVzdCAtZiAiJCRmaWxlIjsgdGhlbiBkaXI9OyBlbHNlIGRp
+cj0iJChzcmNkaXIpIjsgZmk7IFwKLQkgIGRlc3Q9ImBlY2hvICQkZmlsZSB8IHNlZCAncywuKi8s
+LCdgIjsgXAorCSAgZGVzdD0iYGVjaG8gJCRmaWxlIHwgc2VkICdzLC4qLywsJyB8IHNlZCAnJCh0
+cmFuc2Zvcm0pJ2AiOyBcCiAJICAkKElOU1RBTExfUFJPR1JBTSkgJCRkaXIkJGZpbGUgJChERVNU
+RElSKSQoYmluZGlyKS8kJGRlc3Q7IFwKIAlkb25lCiAJJChta2luc3RhbGxkaXJzKSAkKERFU1RE
+SVIpJChzYmluZGlyKQogCUBsaXN0PSckKHNiaW5fVVRJTElUSUVTKSc7IGZvciBmaWxlIGluICQk
+bGlzdDsgZG8gXAogCSAgaWYgdGVzdCAtZiAiJCRmaWxlIjsgdGhlbiBkaXI9OyBlbHNlIGRpcj0i
+JChzcmNkaXIpIjsgZmk7IFwKLQkgIGRlc3Q9ImBlY2hvICQkZmlsZSB8IHNlZCAncywuKi8sLCdg
+IjsgXAorCSAgZGVzdD0iYGVjaG8gJCRmaWxlIHwgc2VkICdzLC4qLywsJyB8IHNlZCAnJCh0cmFu
+c2Zvcm0pJ2AiOyBcCiAJICAkKElOU1RBTExfUFJPR1JBTSkgJCRkaXIkJGZpbGUgJChERVNURElS
+KSQoc2JpbmRpcikvJCRkZXN0OyBcCiAJZG9uZQogCUBsaXN0PSckKHNiaW5fU0NSSVBUUyknOyBm
+b3IgZmlsZSBpbiAkJGxpc3Q7IGRvIFwKIAkgIGlmIHRlc3QgLWYgIiQkZmlsZSI7IHRoZW4gZGly
+PTsgZWxzZSBkaXI9IiQoc3JjZGlyKSI7IGZpOyBcCi0JICBkZXN0PSJgZWNobyAkJGZpbGUgfCBz
+ZWQgJ3MsLiovLCwnYCI7IFwKKwkgIGRlc3Q9ImBlY2hvICQkZmlsZSB8IHNlZCAncywuKi8sLCcg
+fCBzZWQgJyQodHJhbnNmb3JtKSdgIjsgXAogCSAgJChJTlNUQUxMX1NDUklQVCkgJCRkaXIkJGZp
+bGUgJChERVNURElSKSQoc2JpbmRpcikvJCRkZXN0OyBcCiAJZG9uZQogCkBAIC0xNTksMTEgKzE2
+MSwxMSBAQCB1bmluc3RhbGw6CiAJICBybSAtZiAkKERFU1RESVIpJChwa2dsaWJkaXIpLyQkZGVz
+dDsgXAogCWRvbmUKIAlAbGlzdD0nJChiaW5fVVRJTElUSUVTKSc7IGZvciBmaWxlIGluICQkbGlz
+dDsgZG8gXAotCSAgZGVzdD0iYGVjaG8gJCRmaWxlIHwgc2VkICdzLC4qLywsJ2AiOyBcCisJICBk
+ZXN0PSJgZWNobyAkJGZpbGUgfCBzZWQgJ3MsLiovLCwnIHwgc2VkICckKHRyYW5zZm9ybSknYCI7
+IFwKIAkgIHJtIC1mICQoREVTVERJUikkKGJpbmRpcikvJCRkZXN0OyBcCiAJZG9uZQogCUBsaXN0
+PSckKHNiaW5fVVRJTElUSUVTKSAkKHNiaW5fU0NSSVBUUyknOyBmb3IgZmlsZSBpbiAkJGxpc3Q7
+IGRvIFwKLQkgIGRlc3Q9ImBlY2hvICQkZmlsZSB8IHNlZCAncywuKi8sLCdgIjsgXAorCSAgZGVz
+dD0iYGVjaG8gJCRmaWxlIHwgc2VkICdzLC4qLywsJyB8IHNlZCAnJCh0cmFuc2Zvcm0pJ2AiOyBc
+CiAJICBybSAtZiAkKERFU1RESVIpJChzYmluZGlyKS8kJGRlc3Q7IFwKIAlkb25lCiAKZGlmZiAt
+ciBjY2E1NjVmM2MzOTggY29uZmlndXJlLmFjCi0tLSBhL2NvbmZpZ3VyZS5hYwlTdW4gRmViIDEx
+IDA5OjQ4OjM2IDIwMDcgLTA2MDAKKysrIGIvY29uZmlndXJlLmFjCVN1biBGZWIgMTEgMDk6NDk6
+NTQgMjAwNyAtMDYwMApAQCAtMzksNiArMzksOSBAQCBBQ19DT05GSUdfSEVBREVSKFtjb25maWcu
+aF0pCiAjIENoZWNrcyBmb3IgaG9zdCBhbmQgdGFyZ2V0IHN5c3RlbXMuCiBBQ19DQU5PTklDQUxf
+SE9TVAogQUNfQ0FOT05JQ0FMX1RBUkdFVAorCisjIFByb2dyYW0gbmFtZSB0cmFuc2Zvcm1hdGlv
+bnMKK0FDX0FSR19QUk9HUkFNCiAKIGNhc2UgIiRob3N0X2NwdSIgaW4KICAgcG93ZXJwYzY0KSBo
+b3N0X20zMj0xIDs7Cg==
+------=_Part_12877_7376508.1171751979641
+Content-Type: text/x-patch; name=grub2-program-name-tranform-i386-pc.patch; 
+	charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_eyamu7z8
+Content-Disposition: attachment;
+	filename="grub2-program-name-tranform-i386-pc.patch"
+
+ZGlmZiAtciBjY2E1NjVmM2MzOTggdXRpbC9pMzg2L3BjL2dydWItaW5zdGFsbC5pbgotLS0gYS91
+dGlsL2kzODYvcGMvZ3J1Yi1pbnN0YWxsLmluCVN1biBGZWIgMTEgMDk6NDg6MzYgMjAwNyAtMDYw
+MAorKysgYi91dGlsL2kzODYvcGMvZ3J1Yi1pbnN0YWxsLmluCVN1biBGZWIgMTEgMTM6NTU6MjYg
+MjAwNyAtMDYwMApAQCAtMTgsNiArMTgsOCBAQAogIyBGb3VuZGF0aW9uLCBJbmMuLCA1MSBGcmFu
+a2xpbiBTdCAtIFN1aXRlIDMzMCwgQm9zdG9uLCBNQSAwMjExMCwgVVNBLgogCiAjIEluaXRpYWxp
+emUgc29tZSB2YXJpYWJsZXMuCit0cmFuc2Zvcm09IkBwcm9ncmFtX3RyYW5zZm9ybV9uYW1lQCIK
+KwogcHJlZml4PUBwcmVmaXhACiBleGVjX3ByZWZpeD1AZXhlY19wcmVmaXhACiBzYmluZGlyPUBz
+YmluZGlyQApAQCAtMjgsMTQgKzMwLDE0IEBAIFBBQ0tBR0VfVkVSU0lPTj1AUEFDS0FHRV9WRVJT
+SU9OQAogUEFDS0FHRV9WRVJTSU9OPUBQQUNLQUdFX1ZFUlNJT05ACiB0YXJnZXRfY3B1PUB0YXJn
+ZXRfY3B1QAogcGxhdGZvcm09QHBsYXRmb3JtQAotcGtnbGliZGlyPSR7bGliZGlyfS8ke1BBQ0tB
+R0VfVEFSTkFNRX0vJHt0YXJnZXRfY3B1fS0ke3BsYXRmb3JtfQotCi1ncnViX3NldHVwPSR7c2Jp
+bmRpcn0vZ3J1Yi1zZXR1cAotZ3J1Yl9ta2ltYWdlPSR7YmluZGlyfS9ncnViLW1raW1hZ2UKLWdy
+dWJfbWtkZXZpY2VtYXA9JHtzYmluZGlyfS9ncnViLW1rZGV2aWNlbWFwCi1ncnViX3Byb2JlPSR7
+c2JpbmRpcn0vZ3J1Yi1wcm9iZQorcGtnbGliZGlyPSR7bGliZGlyfS9gZWNobyAke1BBQ0tBR0Vf
+VEFSTkFNRX0vJHt0YXJnZXRfY3B1fS0ke3BsYXRmb3JtfSB8IHNlZCAke3RyYW5zZm9ybX1gCisK
+K2dydWJfc2V0dXA9JHtzYmluZGlyfS9gZWNobyBncnViLXNldHVwIHwgc2VkICR7dHJhbnNmb3Jt
+fWAKK2dydWJfbWtpbWFnZT0ke2JpbmRpcn0vYGVjaG8gZ3J1Yi1ta2ltYWdlIHwgc2VkICR7dHJh
+bnNmb3JtfWAKK2dydWJfbWtkZXZpY2VtYXA9JHtzYmluZGlyfS9gZWNobyBncnViLW1rZGV2aWNl
+bWFwIHwgc2VkICR7dHJhbnNmb3JtfWAKK2dydWJfcHJvYmU9JHtzYmluZGlyfS9gZWNobyBncnVi
+LXByb2JlIHwgc2VkICR7dHJhbnNmb3JtfWAKIHJvb3RkaXI9Ci1ncnViX3ByZWZpeD0vYm9vdC9n
+cnViCitncnViX3ByZWZpeD1gZWNobyAvYm9vdC9ncnViIHwgc2VkICR7dHJhbnNmb3JtfWAKIG1v
+ZHVsZXM9CiAKIGluc3RhbGxfZGV2aWNlPQpAQCAtMTMyLDcgKzEzNCw3IEBAIG5ldGJzZCogfCBv
+cGVuYnNkKikKIG5ldGJzZCogfCBvcGVuYnNkKikKICAgICAjIEJlY2F1c2UgL2Jvb3QgaXMgdXNl
+ZCBmb3IgdGhlIGJvb3QgYmxvY2sgaW4gTmV0QlNEIGFuZCBPcGVuQlNELCB1c2UgL2dydWIKICAg
+ICAjIGluc3RlYWQgb2YgL2Jvb3QvZ3J1Yi4KLSAgICBncnViX3ByZWZpeD0vZ3J1YgorICAgIGdy
+dWJfcHJlZml4PWBlY2hvIC9ncnViIHwgc2VkICR7dHJhbnNmb3JtfWAKICAgICBib290ZGlyPSR7
+cm9vdGRpcn0KICAgICA7OwogKikKQEAgLTE0MSw3ICsxNDMsNyBAQCBuZXRic2QqIHwgb3BlbmJz
+ZCopCiAgICAgOzsKIGVzYWMKIAotZ3J1YmRpcj0ke2Jvb3RkaXJ9L2dydWIKK2dydWJkaXI9JHti
+b290ZGlyfS9gZWNobyBncnViIHwgc2VkICR7dHJhbnNmb3JtfWAKIGRldmljZV9tYXA9JHtncnVi
+ZGlyfS9kZXZpY2UubWFwCiAKICMgQ2hlY2sgaWYgR1JVQiBpcyBpbnN0YWxsZWQuCg==
+------=_Part_12877_7376508.1171751979641
+Content-Type: text/x-patch; name=grub2-program-name-tranform-powerpc.patch; 
+	charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_eyamudjl
+Content-Disposition: attachment;
+	filename="grub2-program-name-tranform-powerpc.patch"
+
+ZGlmZiAtciBjY2E1NjVmM2MzOTggdXRpbC9wb3dlcnBjL2llZWUxMjc1L2dydWItaW5zdGFsbC5p
+bgotLS0gYS91dGlsL3Bvd2VycGMvaWVlZTEyNzUvZ3J1Yi1pbnN0YWxsLmluCVN1biBGZWIgMTEg
+MDk6NDg6MzYgMjAwNyAtMDYwMAorKysgYi91dGlsL3Bvd2VycGMvaWVlZTEyNzUvZ3J1Yi1pbnN0
+YWxsLmluCVN1biBGZWIgMTEgMTQ6MzA6NTYgMjAwNyAtMDYwMApAQCAtMjEsNiArMjEsOCBAQAog
+IyBodHRwOi8vcHBjNjQtdXRpbHMub3psYWJzLm9yZyAuCiAKICMgSW5pdGlhbGl6ZSBzb21lIHZh
+cmlhYmxlcy4KK3RyYW5zZm9ybT0iQHByb2dyYW1fdHJhbnNmb3JtX25hbWVAIgorCiBwcmVmaXg9
+QHByZWZpeEAKIGV4ZWNfcHJlZml4PUBleGVjX3ByZWZpeEAKIHNiaW5kaXI9QHNiaW5kaXJACkBA
+IC0zMCwxMSArMzIsMTEgQEAgUEFDS0FHRV9WRVJTSU9OPUBQQUNLQUdFX1ZFUlNJT05ACiBQQUNL
+QUdFX1ZFUlNJT049QFBBQ0tBR0VfVkVSU0lPTkAKIHRhcmdldF9jcHU9QHRhcmdldF9jcHVACiBw
+bGF0Zm9ybT1AcGxhdGZvcm1ACi1wa2dsaWJkaXI9JHtsaWJkaXJ9LyR7UEFDS0FHRV9UQVJOQU1F
+fS8ke3RhcmdldF9jcHV9LSR7cGxhdGZvcm19Citwa2dsaWJkaXI9ICR7bGliZGlyfS9gZWNobyAk
+e1BBQ0tBR0VfVEFSTkFNRX0vJHt0YXJnZXRfY3B1fS0ke3BsYXRmb3JtfSB8IHNlZCAke3RyYW5z
+Zm9ybX1gCiAKLWdydWJfbWtpbWFnZT0ke2JpbmRpcn0vZ3J1Yi1ta2ltYWdlCitncnViX21raW1h
+Z2U9JHtiaW5kaXJ9L2BlY2hvIGdydWItbWtpbWFnZSB8IHNlZCAke3RyYW5zZm9ybX1gCiByb290
+ZGlyPQotZ3J1Yl9wcmVmaXg9L2Jvb3QvZ3J1YgorZ3J1Yl9wcmVmaXg9YGVjaG8gL2Jvb3QvZ3J1
+YiB8IHNlZCAke3RyYW5zZm9ybX1gCiBtb2R1bGVzPQogCiBpbnN0YWxsX2RldmljZT0KQEAgLTEw
+OSw3ICsxMTEsNyBAQCBmaQogCiAjIEluaXRpYWxpemUgdGhlc2UgZGlyZWN0b3JpZXMgaGVyZSwg
+c2luY2UgUk9PVERJUiB3YXMgaW5pdGlhbGl6ZWQuCiBib290ZGlyPSR7cm9vdGRpcn0vYm9vdAot
+Z3J1YmRpcj0ke2Jvb3RkaXJ9L2dydWIKK2dydWJkaXI9JHtib290ZGlyfS9gZWNobyBncnViIHwg
+c2VkICR7dHJhbnNmb3JtfWAKIAogc2V0ICRncnViX21raW1hZ2UgZHVtbXkKIGlmIHRlc3QgLWYg
+IiQxIjsgdGhlbgo=
+------=_Part_12877_7376508.1171751979641--
 
 
