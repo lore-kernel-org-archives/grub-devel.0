@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HIbj5-0003ik-2J
-	for mharc-grub-devel@gnu.org; Sat, 17 Feb 2007 21:24:31 -0500
+	id 1HIvck-0003RV-0A
+	for mharc-grub-devel@gnu.org; Sun, 18 Feb 2007 18:39:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HIbj2-0003id-Fq
-	for grub-devel@gnu.org; Sat, 17 Feb 2007 21:24:28 -0500
+	id 1HIvci-0003RC-4b
+	for grub-devel@gnu.org; Sun, 18 Feb 2007 18:39:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HIbj1-0003iR-21
-	for grub-devel@gnu.org; Sat, 17 Feb 2007 21:24:28 -0500
+	id 1HIvcg-0003Qo-Rz
+	for grub-devel@gnu.org; Sun, 18 Feb 2007 18:39:15 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HIbj0-0003iO-Uc
-	for grub-devel@gnu.org; Sat, 17 Feb 2007 21:24:26 -0500
-Received: from nz-out-0506.google.com ([64.233.162.231])
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HIbj0-0005dd-LT
-	for grub-devel@gnu.org; Sat, 17 Feb 2007 21:24:26 -0500
-Received: by nz-out-0506.google.com with SMTP id s1so1218023nze
-	for <grub-devel@gnu.org>; Sat, 17 Feb 2007 18:24:26 -0800 (PST)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HIvcg-0003Ql-Na
+	for grub-devel@gnu.org; Sun, 18 Feb 2007 18:39:14 -0500
+Received: from nz-out-0506.google.com ([64.233.162.228])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HIvcg-0003kY-CF
+	for grub-devel@gnu.org; Sun, 18 Feb 2007 18:39:14 -0500
+Received: by nz-out-0506.google.com with SMTP id s1so1421057nze
+	for <grub-devel@gnu.org>; Sun, 18 Feb 2007 15:39:13 -0800 (PST)
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=bV1HRbBz+JzGPhK7k+3+8sJQ7aD/ipg6/vwk3IlQz2LO62F0CX6nTGA8ejeqEJvuUJ14AT8ZSzsXELA1CoH9osdbOtmdNMq4SePKIQiiJdlQSthPorLtbo4LHp5M4S6SQyFAzcSV/pT0A9pIiOoULPkuVA13gOMXa+lUkra1pGs=
-Received: by 10.65.200.14 with SMTP id c14mr7275460qbq.1171765466207;
-	Sat, 17 Feb 2007 18:24:26 -0800 (PST)
-Received: by 10.64.125.13 with HTTP; Sat, 17 Feb 2007 18:24:26 -0800 (PST)
-Message-ID: <9f50a7a00702171824m2810deb9v2635749543339a56@mail.gmail.com>
-Date: Sat, 17 Feb 2007 20:24:26 -0600
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=KF5i4bq7Sfj7zoPWcP/csWFvfmfrHh5e9URPk4c2hu3wje1xBgpzpmRXmXr4iHjo9EDhT9j5UG5sNb+TNkZ3mVDvGGySDYvPu4PcD4nvKaxmy6StUqZkpTajg6LDVtyVGuy/75EBEC7i/MoL9w2J6g1cxdyg3wfKOGeezlZcsfo=
+Received: by 10.65.185.13 with SMTP id m13mr8573792qbp.1171841953751;
+	Sun, 18 Feb 2007 15:39:13 -0800 (PST)
+Received: by 10.64.125.13 with HTTP; Sun, 18 Feb 2007 15:39:13 -0800 (PST)
+Message-ID: <9f50a7a00702181539h5fe1050y950cbf68fa7b8c5c@mail.gmail.com>
+Date: Sun, 18 Feb 2007 17:39:13 -0600
 From: "Jerone Young" <jerone@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <9f50a7a00702141511w51ef76b9q742f6e6604ad2355@mail.gmail.com>
+In-Reply-To: <9f50a7a00702171441y41550ed5pf9b0d754c39b3c9f@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_13597_14373945.1171765466159"
-References: <9f50a7a00702112342n1fcac32dxe159527f6f0fcc43@mail.gmail.com>
-	<200702142104.40157.okuji@enbug.org>
-	<9f50a7a00702141511w51ef76b9q742f6e6604ad2355@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <9f50a7a00702102327j239243a9k47a66ba5cc187e36@mail.gmail.com>
+	<87odnzlczs.fsf@xs4all.nl>
+	<9f50a7a00702171441y41550ed5pf9b0d754c39b3c9f@mail.gmail.com>
 X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: [PATCH] Fix probing for root on i386-pc where grub files are on
-	same file system as root filesystem
+Subject: Re: grub config file reading is busted in CVS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,50 +47,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Feb 2007 02:24:28 -0000
+X-List-Received-Date: Sun, 18 Feb 2007 23:39:16 -0000
 
-------=_Part_13597_14373945.1171765466159
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+I've found the problem. It's from your patch commited in December.
+http://lists.gnu.org/archive/html/commit-grub/2006-12/msg00002.html
+http://cvs.savannah.gnu.org/viewcvs/grub2/normal/main.c?cvsroot=grub&r1=1.18&r2=1.19
 
-So on Fedora and other Redhat systems /dev/root is an actual device
-node (in this case my root partition is sda1):
+The code block from main.c in function read_config_file() is where things start:
 
-[root@localhost grub2]# ls -l /dev/root
-brw------- 1 root root 8, 1 Feb 17 13:11 /dev/root
-[root@localhost grub2]# ls -l /dev/sda1
-brw-r----- 1 root disk 8, 1 Feb 17 13:12 /dev/sda1
+ if (nested)
+  	     grub_env_set_data_slot ("menu", newmenu);
+  	   else
+  	     newmenu = grub_env_get_data_slot ("menu");
 
-The problem here is once grub sees this it has no idea what /dev/root
-is so it cannot properly resolve it to /dev/sda1. So the best thing to
-do is if you see /dev/root to just move on until you find the device
-node with the real name.
+The path taken is the "else" path. So it's doing
+grub_env_get_data_slot ("menu") .. well the problem is "menu" is never
+set anywhere.
 
-Attached is the patch..along with a change log.
+The calling order is:
+grub_normal_execute()
+grub_readconfig_file()
+grub_env_get_data_slot()
 
-Signed-off-by: Jerone Young <jerone@gmail.com>
+Though I'm very confused of how to exactly fix this with the logic in the patch.
 
 
-On 2/14/07, Jerone Young <jerone@gmail.com> wrote:
-> Interesting. I will try this again. I was working with I believe
-> fedora core 6. I noticed this was happening. It is not a symlink on
-> fedora core 6. This may have something to do with udev.
+On 2/17/07, Jerone Young <jerone@gmail.com> wrote:
+> I will try it out and get some output from it.
 >
-> On 2/14/07, Yoshinori K. Okuji <okuji@enbug.org> wrote:
-> > On Monday 12 February 2007 08:42, Jerone Young wrote:
-> > > This patch fixes the situation with i386-pc where grub-probe &
-> > > grube-setup are searching for the root fs for grub files  and they
-> > > happen to be on the same file system as the root ("/") filesystem. If
-> > > this is the case if when probing /dev , if the partition is a sd* it
-> > > will not find it because it will find /dev/root first (this is a
-> > > mistake).
+> On 2/12/07, Marco Gerards <mgerards@xs4all.nl> wrote:
+> > "Jerone Young" <jerone@gmail.com> writes:
 > >
-> > I don't understand. In my system, /dev/root is a symlink, and find_root_device
-> > skips symlinks. Why does any problem happen?
+> > > Trying to get grub to read from grub.cfg file with the current code in
+> > > CVS appears to be busted.  Release 1.95 works fine and can read the
+> > > grub.cfg file without a problem automatically. But with code in CVS it
+> > > nolonger reads it automatically (meaning no nice bootup menu), and if
+> > > you do read it in via the "configfile" command you get to the menu,
+> > > BUT it will not load the kernel from the configuration (this config
+> > > file works fine with 1.95 release). If you try and load from the menu
+> > > you get "error: You need to load the kernel first.". Any ideas what
+> > > may be causing this in CVS, is there active development on some pieces
+> > > not yet done ?
 > >
-> > Thanks,
-> > Okuji
+> > It is very likely my latest commit broke some things.  I did change
+> > code related to all this.
+> >
+> > Can you reproduce this somehow using grub-emu?
+> >
+> > --
+> > Marco
+> >
 > >
 > >
 > > _______________________________________________
@@ -99,40 +105,5 @@ On 2/14/07, Jerone Young <jerone@gmail.com> wrote:
 > > http://lists.gnu.org/mailman/listinfo/grub-devel
 > >
 >
-
-------=_Part_13597_14373945.1171765466159
-Content-Type: text/x-patch; name=grub2-root-probe-fix.patch; 
-	charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_eyauvr1x
-Content-Disposition: attachment; filename="grub2-root-probe-fix.patch"
-
-ZGlmZiAtciBjY2E1NjVmM2MzOTggdXRpbC9pMzg2L3BjL2dldHJvb3QuYwotLS0gYS91dGlsL2kz
-ODYvcGMvZ2V0cm9vdC5jCVN1biBGZWIgMTEgMDk6NDg6MzYgMjAwNyAtMDYwMAorKysgYi91dGls
-L2kzODYvcGMvZ2V0cm9vdC5jCVN1biBGZWIgMTEgMTk6MDI6MDAgMjAwNyAtMDYwMApAQCAtMTky
-LDYgKzE5MiwxMyBAQCBmaW5kX3Jvb3RfZGV2aWNlIChjb25zdCBjaGFyICpkaXIsIGRldl90CiAJ
-ICBzdHJpcF9leHRyYV9zbGFzaGVzIChyZXMpOwogCSAgZnJlZSAoY3dkKTsKIAorCSAgLyogL2Rl
-di9yb290IGlzIG5vdCBhIHJlYWwgYmxvY2sgZGV2aWNlIGtlZXAgbG9va2luZywgdGFrZXMgY2Fy
-ZQorCSAgICAgb2Ygc2l0dWF0aW9uIHdoZXJlIHJvb3QgZmlsZXN5c3RlbSBpcyBvbiB0aGUgc2Ft
-ZSBwYXJ0aXRpb24gYXMKKwkgICAgIGdydWIgZmlsZXMgKi8KKworCSAgaWYgKHN0cmNtcChyZXMs
-ICIvZGV2L3Jvb3QiKSA9PSAwKQorCQljb250aW51ZTsKKwogCSAgaWYgKGNoZGlyIChzYXZlZF9j
-d2QpIDwgMCkKIAkgICAgZ3J1Yl91dGlsX2Vycm9yICgiQ2Fubm90IHJlc3RvcmUgdGhlIG9yaWdp
-bmFsIGRpcmVjdG9yeSIpOwogCg==
-------=_Part_13597_14373945.1171765466159
-Content-Type: text/x-patch; name=ChangeLog.patch; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_eyauvxjq
-Content-Disposition: attachment; filename="ChangeLog.patch"
-
-ZGlmZiAtciBlNmUxNWJiMmRhNWMgQ2hhbmdlTG9nCi0tLSBhL0NoYW5nZUxvZwlTYXQgRmViIDE3
-IDE2OjMxOjMwIDIwMDcgLTA2MDAKKysrIGIvQ2hhbmdlTG9nCVNhdCBGZWIgMTcgMjA6MjI6NTMg
-MjAwNyAtMDYwMApAQCAtMSwzICsxLDcgQEAgMjAwNy0wMi0xMiAgSG9sbGlzIEJsYW5jaGFyZCAg
-PGhvbGxpc0BwZQorMjAwNy0wMi0xNyAgSmVyb25lIFlvdW5nIDxqZXJvbmVAZ21haWwuY29tPgor
-CSogdXRpbC9pMzg2L3BjL2dldHJvb3QuYzogVXBkYXRlIHNvIHRoYXQgaWYgcm9vdCBkZXZpY2Ug
-aXMgL2Rldi9yb290CisJICBjb250aW51ZSBvbiBhbmQgbG9vayBmb3IgZGV2aWNlIG5vZGUgd2l0
-aCByZWFsIGRldmljZSBuYW1lLgorCiAyMDA3LTAyLTEyICBIb2xsaXMgQmxhbmNoYXJkICA8aG9s
-bGlzQHBlbmd1aW5wcGMub3JnPgogCiAJKiBpbmNsdWRlL2dydWIvaWVlZTEyNzUvaWVlZTEyNzUu
-aDogVXBkYXRlIGNvcHlyaWdodC4K
-------=_Part_13597_14373945.1171765466159--
 
 
