@@ -1,40 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HIvck-0003RV-0A
-	for mharc-grub-devel@gnu.org; Sun, 18 Feb 2007 18:39:18 -0500
+	id 1HJEw4-0003oC-HA
+	for mharc-grub-devel@gnu.org; Mon, 19 Feb 2007 15:16:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HIvci-0003RC-4b
-	for grub-devel@gnu.org; Sun, 18 Feb 2007 18:39:16 -0500
+	id 1HJEw2-0003mY-Hw
+	for grub-devel@gnu.org; Mon, 19 Feb 2007 15:16:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HIvcg-0003Qo-Rz
-	for grub-devel@gnu.org; Sun, 18 Feb 2007 18:39:15 -0500
+	id 1HJEvz-0003lY-RH
+	for grub-devel@gnu.org; Mon, 19 Feb 2007 15:16:30 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HIvcg-0003Ql-Na
-	for grub-devel@gnu.org; Sun, 18 Feb 2007 18:39:14 -0500
-Received: from nz-out-0506.google.com ([64.233.162.228])
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HIvcg-0003kY-CF
-	for grub-devel@gnu.org; Sun, 18 Feb 2007 18:39:14 -0500
-Received: by nz-out-0506.google.com with SMTP id s1so1421057nze
-	for <grub-devel@gnu.org>; Sun, 18 Feb 2007 15:39:13 -0800 (PST)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HJEvz-0003lV-Lq
+	for grub-devel@gnu.org; Mon, 19 Feb 2007 15:16:27 -0500
+Received: from an-out-0708.google.com ([209.85.132.244])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HJEvz-0005HD-9R
+	for grub-devel@gnu.org; Mon, 19 Feb 2007 15:16:27 -0500
+Received: by an-out-0708.google.com with SMTP id b8so216026ana
+	for <grub-devel@gnu.org>; Mon, 19 Feb 2007 12:16:26 -0800 (PST)
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=KF5i4bq7Sfj7zoPWcP/csWFvfmfrHh5e9URPk4c2hu3wje1xBgpzpmRXmXr4iHjo9EDhT9j5UG5sNb+TNkZ3mVDvGGySDYvPu4PcD4nvKaxmy6StUqZkpTajg6LDVtyVGuy/75EBEC7i/MoL9w2J6g1cxdyg3wfKOGeezlZcsfo=
-Received: by 10.65.185.13 with SMTP id m13mr8573792qbp.1171841953751;
-	Sun, 18 Feb 2007 15:39:13 -0800 (PST)
-Received: by 10.64.125.13 with HTTP; Sun, 18 Feb 2007 15:39:13 -0800 (PST)
-Message-ID: <9f50a7a00702181539h5fe1050y950cbf68fa7b8c5c@mail.gmail.com>
-Date: Sun, 18 Feb 2007 17:39:13 -0600
-From: "Jerone Young" <jerone@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <9f50a7a00702171441y41550ed5pf9b0d754c39b3c9f@mail.gmail.com>
+	h=received:message-id:date:from:to:subject:mime-version:content-type;
+	b=nTIJNNbQABJ1PTA9xD71JSbSSs52YxbyxyotU9LYIh0aG9+UMj5wIQiXyFlzqJGmelx9XZaqGgzwxuahpK2wb2WB2V1+u04LRiQRpG5d5VuXcZUtH5YiY0r+BdORvNcK+X0QCTCu1AERS/O9amQ8GDUDJVRZJT78shse9gRodh4=
+Received: by 10.114.75.1 with SMTP id x1mr3060511waa.1171916185367;
+	Mon, 19 Feb 2007 12:16:25 -0800 (PST)
+Received: by 10.115.88.6 with HTTP; Mon, 19 Feb 2007 12:16:25 -0800 (PST)
+Message-ID: <aaf291150702191216m4892078ara2b2bb0aa2c253c4@mail.gmail.com>
+Date: Mon, 19 Feb 2007 15:16:25 -0500
+From: "Jason Morganson" <jmorganson@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <9f50a7a00702102327j239243a9k47a66ba5cc187e36@mail.gmail.com>
-	<87odnzlczs.fsf@xs4all.nl>
-	<9f50a7a00702171441y41550ed5pf9b0d754c39b3c9f@mail.gmail.com>
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: grub config file reading is busted in CVS
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_43974_24577897.1171916185135"
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: Fancy menu requirements
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,63 +42,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Feb 2007 23:39:16 -0000
+X-List-Received-Date: Mon, 19 Feb 2007 20:16:30 -0000
 
-I've found the problem. It's from your patch commited in December.
-http://lists.gnu.org/archive/html/commit-grub/2006-12/msg00002.html
-http://cvs.savannah.gnu.org/viewcvs/grub2/normal/main.c?cvsroot=grub&r1=1.18&r2=1.19
+------=_Part_43974_24577897.1171916185135
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-The code block from main.c in function read_config_file() is where things start:
+Hello,
 
- if (nested)
-  	     grub_env_set_data_slot ("menu", newmenu);
-  	   else
-  	     newmenu = grub_env_get_data_slot ("menu");
+From what I have read about the menu on the list and on the wiki there has
+been some discussion on it but no set requirements for it yet. I added a
+page to the wiki to help collate the discussion, right now it just has the
+two messages from Yoshinori K. Okuji:
 
-The path taken is the "else" path. So it's doing
-grub_env_get_data_slot ("menu") .. well the problem is "menu" is never
-set anywhere.
+ http://lists.gnu.org/archive/html/grub-devel/2006-04/msg00056.html
+http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00008.html
 
-The calling order is:
-grub_normal_execute()
-grub_readconfig_file()
-grub_env_get_data_slot()
+I am planning on taking the discussions on the menu and trying to form a
+loose description of what the desired design should end up like. Because of
+how important this feature will be to GRUB I wanted to put this up where
+everyone can change and comment on it. It would be helpful to brainstorm a
+little on this first so just throw any ideas on the page or on this thread.
+<http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00008.html>
+Regards,
+Jason
 
-Though I'm very confused of how to exactly fix this with the logic in the patch.
+------=_Part_43974_24577897.1171916185135
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
+Hello,<br><br>From what I have read about the menu
+on the list and on the wiki there has been some discussion on it but no set
+requirements for it yet. I added a page to the wiki to help collate the discussion, right now it just has the two messages from 
+Yoshinori K. Okuji:<br><br>
+<font size="2"><a href="http://lists.gnu.org/archive/html/grub-devel/2006-04/msg00056.html" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">
+http://lists.gnu.org/archive/html/grub-devel/2006-04/msg00056.html</a><br></font><font size="2"><a href="http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00008.html" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">
+http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00008.html
+</a></font><br><br>I am planning on taking the discussions on the menu and trying to form a loose description of what the desired design should end up like. Because of how important this feature will be to GRUB I wanted to put this up where everyone can change and comment on it. It would be helpful to brainstorm a little on this first so just throw any ideas on the page or on this thread. 
+<br><font><font size="2"></font></font><font size="2"><a href="http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00008.html" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)"></a></font><br>Regards,
+<br>Jason<br>
 
-On 2/17/07, Jerone Young <jerone@gmail.com> wrote:
-> I will try it out and get some output from it.
->
-> On 2/12/07, Marco Gerards <mgerards@xs4all.nl> wrote:
-> > "Jerone Young" <jerone@gmail.com> writes:
-> >
-> > > Trying to get grub to read from grub.cfg file with the current code in
-> > > CVS appears to be busted.  Release 1.95 works fine and can read the
-> > > grub.cfg file without a problem automatically. But with code in CVS it
-> > > nolonger reads it automatically (meaning no nice bootup menu), and if
-> > > you do read it in via the "configfile" command you get to the menu,
-> > > BUT it will not load the kernel from the configuration (this config
-> > > file works fine with 1.95 release). If you try and load from the menu
-> > > you get "error: You need to load the kernel first.". Any ideas what
-> > > may be causing this in CVS, is there active development on some pieces
-> > > not yet done ?
-> >
-> > It is very likely my latest commit broke some things.  I did change
-> > code related to all this.
-> >
-> > Can you reproduce this somehow using grub-emu?
-> >
-> > --
-> > Marco
-> >
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > http://lists.gnu.org/mailman/listinfo/grub-devel
-> >
->
+------=_Part_43974_24577897.1171916185135--
 
 
