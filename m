@@ -1,45 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HKNwW-0001Nk-Ih
-	for mharc-grub-devel@gnu.org; Thu, 22 Feb 2007 19:05:44 -0500
+	id 1HKfVr-0006N0-4q
+	for mharc-grub-devel@gnu.org; Fri, 23 Feb 2007 13:51:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HKNwV-0001NX-CA
-	for grub-devel@gnu.org; Thu, 22 Feb 2007 19:05:43 -0500
+	id 1HKfVq-0006Ms-A4
+	for grub-devel@gnu.org; Fri, 23 Feb 2007 13:51:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HKNwT-0001NJ-PL
-	for grub-devel@gnu.org; Thu, 22 Feb 2007 19:05:43 -0500
+	id 1HKfVn-0006Mg-Sz
+	for grub-devel@gnu.org; Fri, 23 Feb 2007 13:51:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HKNwT-0001NG-MH
-	for grub-devel@gnu.org; Thu, 22 Feb 2007 19:05:41 -0500
-Received: from mx21.sac.fedex.com ([199.81.218.126])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA:32) (Exim 4.52) id 1HKNwS-00029b-Uf
-	for grub-devel@gnu.org; Thu, 22 Feb 2007 19:05:41 -0500
-Received: from inet10.prod.fedex.com (inet10.prod.fedex.com [199.81.10.231])
-	by mx21.sac.fedex.com (8.13.8/8.13.8) with ESMTP id l1N05aYC083891
-	for <grub-devel@gnu.org>; Thu, 22 Feb 2007 18:05:36 -0600 (CST)
-	(envelope-from jeff84@silk.corp.fedex.com)
-Received: from indiana.corp.fedex.com ([155.161.156.89])
-	by inet10.prod.fedex.com (8.12.11/8.12.11) with ESMTP id l1N05Xuu012844
-	for <grub-devel@gnu.org>; Thu, 22 Feb 2007 18:05:34 -0600 (CST)
-Received: from boston.corp.fedex.com (boston.corp.fedex.com [155.161.156.88])
-	by indiana.corp.fedex.com (8.13.8/8.13.8) with ESMTP id
-	l1N05W3J027050
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Fri, 23 Feb 2007 08:05:32 +0800
-Date: Fri, 23 Feb 2007 08:05:17 +0800 (SGT)
-From: Jeff Chua <jeff84@silk.corp.fedex.com>
-X-X-Sender: root@boston.corp.fedex.com
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <9f50a7a00702181539h5fe1050y950cbf68fa7b8c5c@mail.gmail.com>
-Message-ID: <Pine.LNX.4.64.0702230804080.13123@boston.corp.fedex.com>
-References: <9f50a7a00702102327j239243a9k47a66ba5cc187e36@mail.gmail.com>
-	<87odnzlczs.fsf@xs4all.nl>
-	<9f50a7a00702171441y41550ed5pf9b0d754c39b3c9f@mail.gmail.com>
-	<9f50a7a00702181539h5fe1050y950cbf68fa7b8c5c@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HKfVn-0006Md-Na
+	for grub-devel@gnu.org; Fri, 23 Feb 2007 13:51:19 -0500
+Received: from wx-out-0506.google.com ([66.249.82.234])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HKfVn-0007tt-BL
+	for grub-devel@gnu.org; Fri, 23 Feb 2007 13:51:19 -0500
+Received: by wx-out-0506.google.com with SMTP id s17so580050wxc
+	for <grub-devel@gnu.org>; Fri, 23 Feb 2007 10:51:18 -0800 (PST)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:from:to:subject:date:message-id:mime-version:content-type:content-transfer-encoding:x-priority:x-msmail-priority:x-mailer:in-reply-to:importance:x-mimeole;
+	b=sGxUif8aKJrfR1YlaZK7qR4cXj6GJq2EnVSp4FGEdh2Z0vNRV9pu7o8rYwPZjdejUc9qAaf05fUUIKh3wLti2Ad9e8QT9w1pwlNOTnYX0ASBxE/FMEUKrsQdw0ZhW3bb8BH5PwB3rBmQXkv6JUY3TbFXo/nPMj5aXfH+KKH4BXo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:from:to:subject:date:message-id:mime-version:content-type:content-transfer-encoding:x-priority:x-msmail-priority:x-mailer:in-reply-to:importance:x-mimeole;
+	b=rh/dXLOHrJbeV2jaXkt6ET7qmF5w9SNIrTiSWurbbVJjyKxWfroh7itJqscUZlKQp71yL5dpnzNjMqIIAa8Qs31HO2UWsgdGCHHwTF3aP+qa9v8PsoZwUN2eGVCYivzhOKKiViRk7hdqPZxaAT82yBLHYVzS86uo8NcidSwQ96I=
+Received: by 10.70.40.1 with SMTP id n1mr4036117wxn.1172256677777;
+	Fri, 23 Feb 2007 10:51:17 -0800 (PST)
+Received: from asinusaureus ( [83.45.232.48])
+	by mx.google.com with ESMTP id h36sm3827529wxd.2007.02.23.10.51.15;
+	Fri, 23 Feb 2007 10:51:16 -0800 (PST)
+From: "Ernest Sales" <ersaloz@gmail.com>
+To: <grub-devel@gnu.org>
+Date: Fri, 23 Feb 2007 19:51:14 +0100
+Message-ID: <000401c7577b$99c99f70$2101a8c0@asinusaureus>
 MIME-Version: 1.0
-Content-Type: TEXT/PLAIN; charset=US-ASCII; format=flowed
-X-detected-kernel: FreeBSD 6.x (1)
-Subject: Re: grub config file reading is busted in CVS
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6626
+In-Reply-To: <45db2a0f.383ee22a.682f.5298SMTPIN_ADDED@mx.google.com>
+Importance: Normal
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: RE: Fancy menu requirements
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,19 +54,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Feb 2007 00:05:43 -0000
+X-List-Received-Date: Fri, 23 Feb 2007 18:51:22 -0000
 
 
-On Sun, 18 Feb 2007, Jerone Young wrote:
 
-> I've found the problem. It's from your patch commited in December.
-> http://lists.gnu.org/archive/html/commit-grub/2006-12/msg00002.html
-> http://cvs.savannah.gnu.org/viewcvs/grub2/normal/main.c?cvsroot=grub&r1=1.18&r2=1.19
->
+On Mon, 19 Feb 2007 15:16:25 -0500, "Jason Morganson" =
+<jmorganson@gmail.com>
+wrote:
 
-The last CVS that works was prior to Dec 09 2006.
+> Because of how important this feature will be to GRUB I wanted to put =
+this
+up where everyone can change and comment on it.
 
-Jeff.
+Do you really think a boot manager needs graphics and soft fonts?
+
+I find text menus smart enough for this, the beauty of simplicity if you
+like.
+
+On the other hand, what I would ask for is self-containment (code in =
+first
+disc sector, or else in its own partition) and autodetect-and-config as =
+a
+start point to further customization. I took a glance at GRUB's site, I =
+am
+loosely following this list for a while, and can't yet figure if GRUB
+supports these features.
+
+Maybe we can't see the forest for the trees?
+
+Regards,
+Ernest
 
 
 
