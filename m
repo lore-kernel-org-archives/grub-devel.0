@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HO32r-0004SD-EU
-	for mharc-grub-devel@gnu.org; Sun, 04 Mar 2007 21:35:25 -0500
+	id 1HOGeD-0005gs-Mp
+	for mharc-grub-devel@gnu.org; Mon, 05 Mar 2007 12:06:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HO32q-0004S5-9p
-	for grub-devel@gnu.org; Sun, 04 Mar 2007 21:35:24 -0500
+	id 1HOGeC-0005g4-AZ
+	for grub-devel@gnu.org; Mon, 05 Mar 2007 12:06:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HO32n-0004Rt-UH
-	for grub-devel@gnu.org; Sun, 04 Mar 2007 21:35:23 -0500
+	id 1HOGeA-0005fA-4t
+	for grub-devel@gnu.org; Mon, 05 Mar 2007 12:06:51 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HO32n-0004Rq-P9
-	for grub-devel@gnu.org; Sun, 04 Mar 2007 21:35:21 -0500
-Received: from an-out-0708.google.com ([209.85.132.244])
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HO32n-00071a-G6
-	for grub-devel@gnu.org; Sun, 04 Mar 2007 21:35:21 -0500
-Received: by an-out-0708.google.com with SMTP id b8so1163113ana
-	for <grub-devel@gnu.org>; Sun, 04 Mar 2007 18:35:20 -0800 (PST)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=MY5IqmKm9FXfcnaIbKUNAJhGH85L8hC5ChjwHNcsGxD/++kJZMRExUky+nbUeFLlO8tweEJoTBiYD8zccIi/38/6HgyIE3jHF5hBiT4R5kPkj7DwrPKMZjBIk0RhJVFrwj1PpvYA/xSv2qa/fEnzX4VZZq46A0YmSeiapP3TqI0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=eFYWyd6Pnu+OtitZbS0lmKPJGlt22E5Hi65EEHC4E33GBfrnej24/efrCSdfIOsvxL6ByBs1kvd7v2XeW/jRkDuCi72BUGOrDKEL+BNRsY3hM98V8FTUMeVAiVajEcgSgeuOfeBQO/sggYzUWzysb/Gea7e9eVkvTXZ9i19udU0=
-Received: by 10.100.13.12 with SMTP id 12mr2020613anm.1173062120804;
-	Sun, 04 Mar 2007 18:35:20 -0800 (PST)
-Received: by 10.100.43.5 with HTTP; Sun, 4 Mar 2007 18:35:20 -0800 (PST)
-Message-ID: <9f50a7a00703041835o48a74d09g5347aa086c2d419b@mail.gmail.com>
-Date: Sun, 4 Mar 2007 20:35:20 -0600
-From: "Jerone Young" <jerone@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>, okuji@enbug.org
-In-Reply-To: <9f50a7a00702171439g3a741d1dm86e9a52f7221b55e@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HOGeA-0005f4-1a
+	for grub-devel@gnu.org; Mon, 05 Mar 2007 12:06:50 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HOGe9-0006hh-G5
+	for grub-devel@gnu.org; Mon, 05 Mar 2007 12:06:49 -0500
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 3A5D63CE47171
+	for <grub-devel@gnu.org>; Mon,  5 Mar 2007 21:39:43 +0100 (CET)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id C5A383CE4716F
+	for <grub-devel@gnu.org>; Mon,  5 Mar 2007 21:39:42 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Mon, 5 Mar 2007 18:06:44 +0100
+User-Agent: KMail/1.8.2
+References: <9f50a7a00702112220u37d4a65bv24046be6e513ec76@mail.gmail.com>
+	<9f50a7a00702171439g3a741d1dm86e9a52f7221b55e@mail.gmail.com>
+	<9f50a7a00703041835o48a74d09g5347aa086c2d419b@mail.gmail.com>
+In-Reply-To: <9f50a7a00703041835o48a74d09g5347aa086c2d419b@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain;
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <9f50a7a00702112220u37d4a65bv24046be6e513ec76@mail.gmail.com>
-	<200702142112.03511.okuji@enbug.org>
-	<9f50a7a00702171439g3a741d1dm86e9a52f7221b55e@mail.gmail.com>
-X-detected-kernel: Linux 2.6 (newer, 2)
-Cc: 
+Message-Id: <200703051806.45113.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.500019, version=0.17.2
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: [PATCH] [UPDATE 2] More enhanced GNU GRUB program name
 	transformations
 X-BeenThere: grub-devel@gnu.org
@@ -52,33 +51,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Mar 2007 02:35:24 -0000
+X-List-Received-Date: Mon, 05 Mar 2007 17:06:52 -0000
 
-Are these patches ok? There does not seem to be much activity on the
-list. Is anyone still actively maintaining grub2? Whould love to see
-this and other patches I've sent to the list to be in cvs.
+On Monday 05 March 2007 03:35, Jerone Young wrote:
+> Are these patches ok? There does not seem to be much activity on the
+> list. Is anyone still actively maintaining grub2? Whould love to see
+> this and other patches I've sent to the list to be in cvs.
 
-On 2/17/07, Jerone Young <jerone@gmail.com> wrote:
-> I've created a ChangeLog entry and have attaced all the patches along
-> with it in this email.
->
-> On 2/14/07, Yoshinori K. Okuji <okuji@enbug.org> wrote:
-> > On Monday 12 February 2007 07:20, Jerone Young wrote:
-> > > I accidentally sent the wrong changes in the last email. So please pay
-> > > them no attention. The patches in this email are the right ones.
-> >
-> > Thank you for your contribution. I think your patches look good, but I would
-> > like you to write ChangeLog as well.
-> >
-> > Okuji
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > http://lists.gnu.org/mailman/listinfo/grub-devel
-> >
->
->
+I am sorry that I haven't replied for long. In order to avoid this kind of 
+state, we have multiple maintainers (i.e. Marco and me), but both of us have 
+been busy for other things these days by chance. I do not know how we could 
+do better at the moment, unfortunately.
+
+About your ChangeLog, there are very subtle problems:
+
+- Please insert an empty line between the first line and descriptions.
+
+- Please terminate each sentence with a period.
+
+Besides these, it looks ok. The rest is copyright handling. I will write to 
+you separately.
+
+Thanks,
+Okuji
 
 
