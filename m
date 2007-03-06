@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HOGoQ-00033X-Lo
-	for mharc-grub-devel@gnu.org; Mon, 05 Mar 2007 12:17:26 -0500
+	id 1HOX9g-0008UE-Ki
+	for mharc-grub-devel@gnu.org; Tue, 06 Mar 2007 05:44:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HOGoO-00031X-QK
-	for grub-devel@gnu.org; Mon, 05 Mar 2007 12:17:24 -0500
+	id 1HOX9e-0008U9-Vk
+	for grub-devel@gnu.org; Tue, 06 Mar 2007 05:44:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HOGoM-0002xD-E2
-	for grub-devel@gnu.org; Mon, 05 Mar 2007 12:17:23 -0500
+	id 1HOX9e-0008Tx-Dk
+	for grub-devel@gnu.org; Tue, 06 Mar 2007 05:44:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HOGoM-0002x5-8U
-	for grub-devel@gnu.org; Mon, 05 Mar 2007 12:17:22 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HOGoL-0000sY-Uh
-	for grub-devel@gnu.org; Mon, 05 Mar 2007 12:17:22 -0500
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 506F63CE47162
-	for <grub-devel@gnu.org>; Mon,  5 Mar 2007 21:50:17 +0100 (CET)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id A75AA3CE47149
-	for <grub-devel@gnu.org>; Mon,  5 Mar 2007 21:50:16 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: grub-devel@gnu.org
-Date: Mon, 5 Mar 2007 18:17:19 +0100
-User-Agent: KMail/1.8.2
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HOX9e-0008Tu-6H
+	for grub-devel@gnu.org; Tue, 06 Mar 2007 05:44:26 -0500
+Received: from mxfep03.bredband.com ([195.54.107.76])
+	by monty-python.gnu.org with esmtp (Exim 4.52) id 1HOX9d-0001Fp-Iw
+	for grub-devel@gnu.org; Tue, 06 Mar 2007 05:44:25 -0500
+Received: from ironport.bredband.com ([195.54.107.82] [195.54.107.82])
+	by mxfep03.bredband.com with ESMTP
+	id <20070306104424.WLMO2708.mxfep03.bredband.com@ironport.bredband.com>
+	for <grub-devel@gnu.org>; Tue, 6 Mar 2007 11:44:24 +0100
+Received: from c-e8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
+	localhost.localdomain) ([213.113.223.232])
+	by ironport.bredband.com with ESMTP; 06 Mar 2007 11:43:57 +0100
+From: Johan Rydberg <jrydberg@night.trouble.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200703051817.19982.okuji@enbug.org>
+Date: Tue, 06 Mar 2007 11:44:21 +0100
+In-Reply-To: <200703051817.19982.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Mon, 5 Mar 2007 18:17:19 +0100")
+Message-ID: <87wt1ur6re.fsf@night.trouble.net>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200703051817.19982.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.487177, version=0.17.2
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Google Summer of Code 2007
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+X-detected-kernel: Solaris 8 (1)
+Subject: Re: Google Summer of Code 2007
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,21 +45,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Mar 2007 17:17:25 -0000
+X-List-Received-Date: Tue, 06 Mar 2007 10:44:27 -0000
 
-As you may know, Google Summer of Code 2007 is about starting:
+--=-=-=
 
-http://code.google.com/soc/
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-I would like to ask if anybody is willing to be a mentor for GNU GRUB this 
-year.
+> As you may know, Google Summer of Code 2007 is about starting:
 
-Last year's SoC was not organized well from my point of view, but this time 
-might be better than before. I myself don't plan to be a mentor this year. So 
-if nobody else wants to participate, we will give more possibility to other 
-projects in GNU (which is not bad at all), and we will not take advantage of 
-this program (which is not very good).
+Are we suggesting any tasks that could be done by the student(s)?
 
-Okuji
+~j
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQBF7UYH3CqIy3K3X2ERAqHzAJ4wjtcDJ150uF9AcIAgePhOxxL2JQCg7FjW
+Kaf2tvsFK0PuvlZCDJXdHNY=
+=/I5I
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
