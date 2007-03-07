@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HOwPa-00089h-DP
-	for mharc-grub-devel@gnu.org; Wed, 07 Mar 2007 08:42:34 -0500
+	id 1HOx5w-0004ZD-Te
+	for mharc-grub-devel@gnu.org; Wed, 07 Mar 2007 09:26:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HOwPZ-00089T-20
-	for grub-devel@gnu.org; Wed, 07 Mar 2007 08:42:33 -0500
+	id 1HOx5v-0004Z4-IA
+	for grub-devel@gnu.org; Wed, 07 Mar 2007 09:26:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HOwPX-000891-AU
-	for grub-devel@gnu.org; Wed, 07 Mar 2007 08:42:32 -0500
+	id 1HOx5t-0004Yn-65
+	for grub-devel@gnu.org; Wed, 07 Mar 2007 09:26:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HOwPX-00088v-12
-	for grub-devel@gnu.org; Wed, 07 Mar 2007 08:42:31 -0500
-Received: from smtp-vbr1.xs4all.nl ([194.109.24.21])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HOx5s-0004Yk-Vk
+	for grub-devel@gnu.org; Wed, 07 Mar 2007 09:26:17 -0500
+Received: from smtp-vbr6.xs4all.nl ([194.109.24.26])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1HOwPQ-0003xg-FI
-	for grub-devel@gnu.org; Wed, 07 Mar 2007 08:42:24 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1HOx5m-0001v6-1t
+	for grub-devel@gnu.org; Wed, 07 Mar 2007 09:26:10 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr1.xs4all.nl (8.13.8/8.13.8) with ESMTP id l27DgK63056450
-	for <grub-devel@gnu.org>; Wed, 7 Mar 2007 14:42:21 +0100 (CET)
+	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id l27EQ8Xv084040
+	for <grub-devel@gnu.org>; Wed, 7 Mar 2007 15:26:09 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200703051817.19982.okuji@enbug.org>
+References: <45EEA87F.5090109@raulete.net>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 07 Mar 2007 14:45:03 +0100
-In-Reply-To: <200703051817.19982.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Mon, 5 Mar 2007 18:17:19 +0100")
-Message-ID: <87hcsxuq00.fsf@xs4all.nl>
+Date: Wed, 07 Mar 2007 15:28:51 +0100
+In-Reply-To: <45EEA87F.5090109@raulete.net> (adrian15@raulete.net's message of
+	"Wed, 07 Mar 2007 12:56:47 +0100")
+Message-ID: <87abypunz0.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: Google Summer of Code 2007
+Subject: Re: uuid support on grub2 status
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,25 +45,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Mar 2007 13:42:33 -0000
+X-List-Received-Date: Wed, 07 Mar 2007 14:26:19 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+adrian15 <adrian15@raulete.net> writes:
 
-> As you may know, Google Summer of Code 2007 is about starting:
+hi,
+
+> I am intereested on reading uuid from ext2 partitions. I've been
+> searching on grub2 source code and I suppose it is very similar to the
+> fs->label function (or whatever it is), maybe only a transformation
+> from binary UUID to ascii UUID is the only complicated thing to add.
 >
-> http://code.google.com/soc/
+> 		But before implementing anything...
 >
-> I would like to ask if anybody is willing to be a mentor for GNU GRUB this 
-> year.
+> 	Has anyone worked on uuid support for ext2 on grub2?		
 
-This year I will again try to participate in SoC.  The rules are that
-you can not be a mentor and participate as a student at the same
-time, at least for SoC 2006.  If this has not changed, I can not be a
-mentor.
-
-Perhaps I will try to work on GRUB 2 during summer of code, I read
-this is allowed, even for contributors, as long as you work on
-something new.
+No, but it is on the todo list.  First we need generic interfaces for
+this.  Support for this should not be limited to ext2.  I even think
+this should not even be limited to filesystems, but sometimes
+partitions or even disks can have UUIDs too.  In that case we should,
+IMO, make that information available as well.
 
 --
 Marco
