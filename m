@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HRRP1-0001RJ-Fs
-	for mharc-grub-devel@gnu.org; Wed, 14 Mar 2007 07:12:19 -0400
+	id 1HRVxs-0007Nv-II
+	for mharc-grub-devel@gnu.org; Wed, 14 Mar 2007 12:04:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HRROz-0001Qi-M0
-	for grub-devel@gnu.org; Wed, 14 Mar 2007 07:12:17 -0400
+	id 1HRVxq-0007KO-VO
+	for grub-devel@gnu.org; Wed, 14 Mar 2007 12:04:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HRROx-0001PI-8g
-	for grub-devel@gnu.org; Wed, 14 Mar 2007 07:12:16 -0400
+	id 1HRVxp-0007Jp-Gk
+	for grub-devel@gnu.org; Wed, 14 Mar 2007 12:04:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HRROw-0001P8-Ur
-	for grub-devel@gnu.org; Wed, 14 Mar 2007 06:12:15 -0500
-Received: from smtp-vbr9.xs4all.nl ([194.109.24.29])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HRVxp-0007Jl-Cf
+	for grub-devel@gnu.org; Wed, 14 Mar 2007 11:04:33 -0500
+Received: from mtiwmhc11.worldnet.att.net ([204.127.131.115])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1HRRO3-00023D-QK
-	for grub-devel@gnu.org; Wed, 14 Mar 2007 07:11:20 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id l2EBBIOU006621
-	for <grub-devel@gnu.org>; Wed, 14 Mar 2007 12:11:18 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200703051817.19982.okuji@enbug.org> <87zm6q82l0.wl@dekkers.cx>
-	<87ird893tp.wl@dekkers.cx> <200703121845.33472.okuji@enbug.org>
-	<87veh571ya.wl@dekkers.cx>
-	<7e62748d0703131852s595befe2u97bed118d5786dc8@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 14 Mar 2007 12:14:22 +0100
-In-Reply-To: <7e62748d0703131852s595befe2u97bed118d5786dc8@mail.gmail.com>
-	(Brandon Sho's message of "Wed, 14 Mar 2007 10:52:52 +0900")
-Message-ID: <87veh46prl.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <hansolofalcon@worldnet.att.net>) id 1HRVwv-0006OY-2R
+	for grub-devel@gnu.org; Wed, 14 Mar 2007 12:03:37 -0400
+Received: from who8 (h-67-101-192-98.nycmny83.dynamic.covad.net[67.101.192.98])
+	by worldnet.att.net (mtiwmhc11) with SMTP
+	id <20070314160332111009mdjoe>; Wed, 14 Mar 2007 16:03:35 +0000
+From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Wed, 14 Mar 2007 12:03:28 -0400
+Message-ID: <000101c76652$5286dcf0$6401a8c0@who8>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: Google Summer of Code 2007
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6822
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
+Thread-Index: AcdmCYLi12dqAZrRRfi8P9kJL53YvwARWhIg
+In-Reply-To: <e81c31b60703140021p3096bd43oc354d9a4dffa77d@mail.gmail.com>
+Importance: Normal
+X-detected-kernel: NetCache Data OnTap 5.x
+Subject: RE: LZO library version 1.02 or later is requiredgr
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,41 +46,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Mar 2007 11:12:18 -0000
+X-List-Received-Date: Wed, 14 Mar 2007 16:04:35 -0000
 
-"Brandon Sho" <borochan@gmail.com> writes:
+Hello!
+As for the RPM, I'm not sure but it should contain much of what was
+installed in your user local directories. However, I normally install =
+them
+into the regular user directories, so your responses may vary.=20
 
-> I agree wholeheartily with Jeroen's last paragraph below.
->
-> Some might even add that this should have been done sooner
+However they do distribute source code for their compression library so =
+that
+will be a big help.
 
-That means you will send in patches?
- .
-> As an observer I have not noticed any remarkable gain or needed
-> functionality added for quite some time.   Its been years and you
-> still don't have a production version..   And you should at least
-> attempt for the legacy features as a proof of stability and then later
-> you can add features as it matures.
+However, how'd you get your earlier version of LZO installed in those
+places? Also you can tell the configure scripts where to find everything =
+by
+specifying it on the command line, run configure --help for hints.
 
-That is what we have been doing for quite a while.  Our main focus was
-working towards a release and if you look carefully you will see there
-was quite some progress over these years, although GRUB is the kind of
-project in which you do not immediately notice features, like in a
-project with a fancy GUI.  I mean: the user will not see when for
-example a filesystem is supported, but the user will see when it is
-not supported.
-
-I hope you understand all of us are volunteers.  Sometimes we do not
-have time to work on GRUB, in that case simply nothing happens.
-Sometimes we think it is fun to add a feature, even if it isn't
-required for the release.  But you can't blame anyone for that, if we
-don't accept patches like these, people will start working on other
-fun projects.  I think most of us know perfectly well what to do in
-order to get GRUB 2 stable and to replace GRUB Legacy and we are all
-working on this as a top priority.
-
+And yes it is indeed a constant.
 --
-Marco
+Gregg C Levine hansolofalcon@worldnet.att.net
+"The Force will be with you. Always." Obi-Wan Kenobi
+=A0=20
+
+-----Original Message-----
+From: grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org
+[mailto:grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org] On =
+Behalf
+Of James Hartley
+Sent: Wednesday, March 14, 2007 3:22 AM
+To: grub-devel@gnu.org
+Subject: LZO library version 1.02 or later is requiredgr
+
+After searching through Google, I surmize that this error is commonly
+found.=A0 Does installing lzo-devel still fix this problem as mentioned =
+below?
+
+http://www.arcknowledge.com/gmane.comp.boot-loaders.grub.devel/2006-06/ms=
+g00
+038.html
+
+I do have 1.08 installed in /usr/local/lib, however, I'm compiling on
+OpenBSD 3.9, so I cannot install this RPM.=A0 Can someone provide me
+information as to its contents?=20
+
+Thanks for any information that can be provided.
+
+Jim
 
 
 
