@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HRyvs-0004FN-TZ
-	for mharc-grub-devel@gnu.org; Thu, 15 Mar 2007 19:00:28 -0400
+	id 1HRyyg-0006b6-SQ
+	for mharc-grub-devel@gnu.org; Thu, 15 Mar 2007 19:03:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HRyvr-0004Ek-7u
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 19:00:27 -0400
+	id 1HRyyf-0006Wp-9M
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 19:03:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HRyvp-0004Du-Mr
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 19:00:26 -0400
+	id 1HRyyd-0006SW-Iz
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 19:03:20 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HRyvp-0004Dp-Bp
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 18:00:25 -0500
-Received: from ug-out-1314.google.com ([66.249.92.173])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HRyyd-0006S6-9y
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 18:03:19 -0500
+Received: from wx-out-0506.google.com ([66.249.82.239])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jjhartley@gmail.com>) id 1HRyul-00018A-98
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 18:59:20 -0400
-Received: by ug-out-1314.google.com with SMTP id j3so601875ugf
-	for <grub-devel@gnu.org>; Thu, 15 Mar 2007 15:59:16 -0700 (PDT)
+	(envelope-from <gregg.drwho8@gmail.com>) id 1HRyxZ-00022V-RT
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 19:02:14 -0400
+Received: by wx-out-0506.google.com with SMTP id s17so373401wxc
+	for <grub-devel@gnu.org>; Thu, 15 Mar 2007 16:02:10 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=c1e6e26Ltr7oSmIdjRkZPKwLPw8qOdPOlOfBfF7cixu9vB17swNtaY8deMk9IUGwVcycoYZDUkauhbBuSjFgbc8SjUK+hOpHBHiy62+WJV7irY9jrIY6gQiuM7kfeY2d4NilxLkVYf5abqTC6cLOG2Yu4P/+rtXhgBVjRshmX0c=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=YWQmQEZoEP97yRew4sK32R8Nkf2NLi5fgUNfaS1vTNGHkevLgpKMgcvVdzOU9H++0VL0BH6qZVapuXkYpmpr/8qhssUYihKwyR8/Ry2eEQuYdSoFksIjuGk0phxMNiIsB3KFlajBbRPu7mGNT/+eKT7+aFWDj5+Mid+MxJyPzo4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=qCwor5MN5UDjhGdkeLm3v+ZYTLNooQpHQFZyvK2rY5/PlKVY4abqI5Egeae7k3a7i4HjXgo/DWnpTQaAzf9+g15nU59KrAJjLGQLaPOyRdPREA9rBsZ5ACJ9SO3wMlsRLhhceVOsclefbF3d90A/O14d00pnyfDPVbVC8lF0Wb4=
-Received: by 10.114.200.2 with SMTP id x2mr475187waf.1173999555230;
-	Thu, 15 Mar 2007 15:59:15 -0700 (PDT)
-Received: by 10.114.135.2 with HTTP; Thu, 15 Mar 2007 15:59:15 -0700 (PDT)
-Message-ID: <e81c31b60703151559g49722e05u14df2ac10aec450f@mail.gmail.com>
-Date: Thu, 15 Mar 2007 14:59:15 -0800
-From: "James Hartley" <jjhartley@gmail.com>
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=TYl325/q9nkhKVmb9B+mbf3EkyGI58aGtVC3R+4X+B3v1/Mh2DyPc2hOxyXiwLEyT+EGEYyfevy+rA046QOVEigC18rI/3BLYlQ/Lb9mYTeFduJS1YVMigRN3EmSN8h+EY78asy02w8YPWWr+99wa3T4x8jBTKWqGEK+BunvjNk=
+Received: by 10.65.97.18 with SMTP id z18mr216285qbl.1173999730645;
+	Thu, 15 Mar 2007 16:02:10 -0700 (PDT)
+Received: by 10.65.132.11 with HTTP; Thu, 15 Mar 2007 16:02:10 -0700 (PDT)
+Message-ID: <18d205ed0703151602k4b78bccgf9cd797c0eaf6aab@mail.gmail.com>
+Date: Thu, 15 Mar 2007 19:02:10 -0400
+From: "Gregg Levine" <gregg.drwho8@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <005901c7674d$95fc4870$6401a8c0@who8>
+In-Reply-To: <e81c31b60703151559g49722e05u14df2ac10aec450f@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_72681_26661692.1173999555185"
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 References: <e81c31b60703151440x44ec6d87ofad802421b3f5360@mail.gmail.com>
 	<005901c7674d$95fc4870$6401a8c0@who8>
+	<e81c31b60703151559g49722e05u14df2ac10aec450f@mail.gmail.com>
 X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
 Subject: Re: binutils version?
 X-BeenThere: grub-devel@gnu.org
@@ -49,43 +51,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Mar 2007 23:00:27 -0000
+X-List-Received-Date: Thu, 15 Mar 2007 23:03:21 -0000
 
-------=_Part_72681_26661692.1173999555185
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-On 3/15/07, Gregg C Levine <hansolofalcon@worldnet.att.net> wrote:
+On 3/15/07, James Hartley <jjhartley@gmail.com> wrote:
+> On 3/15/07, Gregg C Levine <hansolofalcon@worldnet.att.net> wrote:
+> > Do you see any problems regarding the LZO version, and more importantly as
+> > to where it was placed? Or just with the binary utilities?
 >
-> Do you see any problems regarding the LZO version, and more importantly as
-> to where it was placed? Or just with the binary utilities?
+> I have run into the "LZO library version 1.02 or later is required" message,
+> however, I also found the following link which states that playing with the
+> flags sent to the linker can be used as a workaround:
+>
+> http://www.arcknowledge.com/gmane.comp.boot-loaders.grub.devel/2006-04/msg00074.html
+>
+> Are you saying that the LZO issue is the only problem to be worked around, &
+> that having binutils 2.17 is sufficient?
+>
+> Thanks for any clarification you can provide.
+>
+> Jim
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+Hello!
+Yes, as a matter of fact. The LZO issue is one that's been surrounding
+us for the entire period that we've been running this project.
 
-
-I have run into the "LZO library version 1.02 or later is required" message,
-however, I also found the following link which states that playing with the
-flags sent to the linker can be used as a workaround:
-
-http://www.arcknowledge.com/gmane.comp.boot-loaders.grub.devel/2006-04/msg00074.html
-
-Are you saying that the LZO issue is the only problem to be worked around, &
-that having binutils 2.17 is sufficient?
-
-Thanks for any clarification you can provide.
-
-Jim
-
-------=_Part_72681_26661692.1173999555185
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-On 3/15/07, <b class="gmail_sendername">Gregg C Levine</b> &lt;<a href="mailto:hansolofalcon@worldnet.att.net" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">hansolofalcon@worldnet.att.net</a>&gt; wrote:
-<div><span class="gmail_quote"></span><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-Do you see any problems regarding the LZO version, and more importantly as<br>to where it was placed? Or just with the binary utilities?</blockquote><div><br>I have run into the &quot;LZO library version 1.02 or later is required&quot; message, however, I also found the following link which states that playing with the flags sent to the linker can be used as a workaround:
-<br><br><a href="http://www.arcknowledge.com/gmane.comp.boot-loaders.grub.devel/2006-04/msg00074.html" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">http://www.arcknowledge.com/gmane.comp.boot-loaders.grub.devel/2006-04/msg00074.html
-</a><br><br>Are you saying that the LZO issue is the only problem to be worked around, &amp; that having binutils 2.17 is sufficient?<br><br>Thanks for any clarification you can provide.<br><br>Jim<br></div></div><br>
-
-------=_Part_72681_26661692.1173999555185--
+-- 
+Gregg C Levine gregg.drwho8@gmail.com
+"This signature was once found posting rude
+ messages in English in the Moscow subway."
 
 
