@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HRqbw-00063g-61
-	for mharc-grub-devel@gnu.org; Thu, 15 Mar 2007 10:07:20 -0400
+	id 1HRxhh-0003m6-DN
+	for mharc-grub-devel@gnu.org; Thu, 15 Mar 2007 17:41:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HRqbu-00063W-3p
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 10:07:18 -0400
+	id 1HRxhg-0003ly-5i
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 17:41:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HRqbs-00063A-Ca
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 10:07:17 -0400
+	id 1HRxhc-0003lm-Pj
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 17:41:42 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HRqbs-000635-8G
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 09:07:16 -0500
-Received: from mtiwmhc12.worldnet.att.net ([204.127.131.116])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HRxhc-0003lj-Kw
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 16:41:40 -0500
+Received: from ug-out-1314.google.com ([66.249.92.170])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hansolofalcon@worldnet.att.net>) id 1HRqar-0000I9-DE
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 10:06:13 -0400
-Received: from who8 (h-67-101-192-98.nycmny83.dynamic.covad.net[67.101.192.98])
-	by worldnet.att.net (mtiwmhc12) with SMTP
-	id <20070315140612112004gi5je>; Thu, 15 Mar 2007 14:06:12 +0000
-From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Thu, 15 Mar 2007 10:06:12 -0400
-Message-ID: <005501c7670b$180d8970$6401a8c0@who8>
+	(envelope-from <jjhartley@gmail.com>) id 1HRxgZ-0005xb-G8
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 17:40:35 -0400
+Received: by ug-out-1314.google.com with SMTP id j3so578494ugf
+	for <grub-devel@gnu.org>; Thu, 15 Mar 2007 14:40:30 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	b=AZ1TLLEGg0DfJGXX+Z1WLQrGyyBIYyRbyjOq6CA8zPMCRUGqjjntS/fx2ZAayVs20v6j3uyGjTMVKAr2P2q0E5SAsoy4+7e7G5DRdWNM/rrWmx5wPCh9YgH7C8gPGRfczNXn8madJlyg8AhyP8WTerxHQuMWpMrOeFuqZbVLZTM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type;
+	b=Z0ilOcsuD13f92yl9ICyt+aiaGtJ5EA9cKivCu1h1V2LPdKXIOB5Y53CkuO3CIUm0KCSBZq/gma/4KRYSHCwgfMp7UfiW8SVvtA+4qXDNzJfiR+PBL7U9WDUm/jR0d6D5Fcpmhjyy6gU/1eNP3ifTYw8gEPNH4NHjOdEo0A/DtY=
+Received: by 10.115.54.1 with SMTP id g1mr459001wak.1173994829261;
+	Thu, 15 Mar 2007 14:40:29 -0700 (PDT)
+Received: by 10.114.135.2 with HTTP; Thu, 15 Mar 2007 14:40:29 -0700 (PDT)
+Message-ID: <e81c31b60703151440x44ec6d87ofad802421b3f5360@mail.gmail.com>
+Date: Thu, 15 Mar 2007 13:40:29 -0800
+From: "James Hartley" <jjhartley@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.6822
-In-Reply-To: <200703151456.54495.redbyte@paradox-neo.uz>
-Importance: Normal
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
-Thread-Index: Acdm6A9jyGNLTUX3S1udetWknkpL7gAIjIcg
-X-detected-kernel: NetCache Data OnTap 5.x
-Subject: RE: SplashImage
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_71712_30441660.1173994829227"
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: binutils version?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,57 +46,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Mar 2007 14:07:18 -0000
+X-List-Received-Date: Thu, 15 Mar 2007 21:41:44 -0000
 
-Hello!
-Not that I know of.
+------=_Part_71712_30441660.1173994829227
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-However currently the group is focusing on cleaning up the menus. The =
-whole
-idea behind the splash image is one that seemed to be of interest to the
-distribution users, at least in case of the original ideas behind GRUB.=20
+I'm confused by what I'm seeing in the documentation.  The following page on
+GRUB:
 
-Now as to your assertion concerning Savannah being down, yes that's what
-I've heard as well. There's an ongoing discussion regarding the upcoming
-Google Summer of Code, there is a mention of that there.
+http://directory.fsf.org/GNU/grub.html
 
-Okuji-san? Any interesting feedback?
+...states that binutils 2.9.1.0.23 is required to build, but the following
+page:
 
---
-Gregg C Levine hansolofalcon@worldnet.att.net
-"The Force will be with you. Always." Obi-Wan Kenobi
-=A0=20
+http://directory.fsf.org/GNU/binutils.html
 
+...states that version 2.17 is the latest stable version.  Is the reference
+to 2.9.1.0.23 wrong or is 1.91 beta advocating use of a beta version of
+binutils?
 
-> -----Original Message-----
-> From: grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org
-[mailto:grub-devel-
-> bounces+hansolofalcon=3Dworldnet.att.net@gnu.org] On Behalf Of Kirill
-"REDbyte"
-> Novikov
-> Sent: Thursday, March 15, 2007 5:57 AM
-> To: grub-devel@gnu.org
-> Subject: SplashImage
->=20
-> Hi all,
->=20
-> Is there any updates about progress of splashimage module? I'm one of
-> developers of EastLinux distro, and I really want this distro to be
-released
-> with grub2, but background in grub2 is strongly needed =3D((. Looks =
-like
-> Savannah is down, where from can I take latest snapshot?
->=20
-> Regards,
->=20
-> Kirill "REDbyte" Novikov,
-> EastLinux QAT Manager
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+Thanks for any clarification which can be offered.
 
+Jim
+
+------=_Part_71712_30441660.1173994829227
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+I&#39;m confused by what I&#39;m seeing in the documentation.&nbsp; The following page on GRUB:<br><br><a href="http://directory.fsf.org/GNU/grub.html">http://directory.fsf.org/GNU/grub.html</a><br><br>...states that binutils 2.9.1.0.23
+ is required to build, but the following page:<br><br><a href="http://directory.fsf.org/GNU/binutils.html">http://directory.fsf.org/GNU/binutils.html</a><br><br>...states that version 2.17 is the latest stable version.&nbsp; Is the reference to 
+2.9.1.0.23 wrong or is 1.91 beta advocating use of a beta version of binutils?<br><br>Thanks for any clarification which can be offered.<br><br>Jim<br>
+
+------=_Part_71712_30441660.1173994829227--
 
 
