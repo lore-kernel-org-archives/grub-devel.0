@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HS9Vi-0007c8-8e
-	for mharc-grub-devel@gnu.org; Fri, 16 Mar 2007 06:18:10 -0400
+	id 1HSGc2-0001LW-Mm
+	for mharc-grub-devel@gnu.org; Fri, 16 Mar 2007 13:53:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HS9Vg-0007bo-5i
-	for grub-devel@gnu.org; Fri, 16 Mar 2007 06:18:08 -0400
+	id 1HSGc0-0001LQ-Pv
+	for grub-devel@gnu.org; Fri, 16 Mar 2007 13:53:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HS9Ve-0007bR-JZ
-	for grub-devel@gnu.org; Fri, 16 Mar 2007 06:18:07 -0400
+	id 1HSGby-0001LE-CZ
+	for grub-devel@gnu.org; Fri, 16 Mar 2007 13:53:07 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HS9Ve-0007bO-DX
-	for grub-devel@gnu.org; Fri, 16 Mar 2007 05:18:06 -0500
-Received: from smtp-vbr6.xs4all.nl ([194.109.24.26])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HSGby-0001LB-7G
+	for grub-devel@gnu.org; Fri, 16 Mar 2007 12:53:06 -0500
+Received: from mu-out-0910.google.com ([209.85.134.188])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1HS9UW-0007Fn-21
-	for grub-devel@gnu.org; Fri, 16 Mar 2007 06:16:56 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id l2GAGp8u064227
-	for <grub-devel@gnu.org>; Fri, 16 Mar 2007 11:16:51 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	(envelope-from <plr.vincent@gmail.com>) id 1HSGap-000284-Ic
+	for grub-devel@gnu.org; Fri, 16 Mar 2007 13:51:55 -0400
+Received: by mu-out-0910.google.com with SMTP id w1so914792mue
+	for <grub-devel@gnu.org>; Fri, 16 Mar 2007 10:51:53 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:from:to:subject:date:user-agent:references:in-reply-to:mime-version:content-type:content-transfer-encoding:message-id;
+	b=N+rDYikXALsCCoBTqKpjpdbiNqZF467sxQPi3bwcC94uE2i6tu303HpTuHjbWVwKGFI49XVtngq2KvSysIMnqNdoxqZE8Kr6TQsiQWHS0cYLltkOa43eE4TtSMC99enOHL0txNPklj3T4t8iV4wNluJFPJL+Dsz9mvve5LqkAg4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:from:to:subject:date:user-agent:references:in-reply-to:mime-version:content-type:content-transfer-encoding:message-id;
+	b=riiDje8Nkxc3t98Oum1Kx3Y9k8d/AoTas3WF3xnN82QIaV9Z3IAY5RFZQICk0kBzelAtq3VbTDl4mCYC4616yPmh7fvmdaw3mzD40l3kJP4+5CN0LkWqMU+uvkbBRzqahKJg0SUDBYle7FOnlTO7h2Tl+svZ5s7BpvV9/C3D2zE=
+Received: by 10.82.188.15 with SMTP id l15mr3672544buf.1174067513526;
+	Fri, 16 Mar 2007 10:51:53 -0700 (PDT)
+Received: from x2 ( [90.7.112.46])
+	by mx.google.com with ESMTP id e9sm7519038muf.2007.03.16.10.51.51;
+	Fri, 16 Mar 2007 10:51:51 -0700 (PDT)
+From: Vincent Pelletier <plr.vincent@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Fri, 16 Mar 2007 18:51:43 +0100
+User-Agent: KMail/1.9.5
 References: <9f50a7a00703160002rbadfb70m55120d7602cd0c96@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 16 Mar 2007 11:20:01 +0100
 In-Reply-To: <9f50a7a00703160002rbadfb70m55120d7602cd0c96@mail.gmail.com>
-	(Jerone Young's message of "Fri, 16 Mar 2007 02:02:14 -0500")
-Message-ID: <87odmto5gu.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
+Content-Type: multipart/signed; boundary="nextPart10775837.gEcmUNuMmm";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200703161851.49522.plr.vincent@gmail.com>
+X-detected-kernel: Linux 2.6 (newer, 2)
 Subject: Re: How to generate .mk files from .rmk file ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,20 +52,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Mar 2007 10:18:08 -0000
+X-List-Received-Date: Fri, 16 Mar 2007 17:53:09 -0000
 
-"Jerone Young" <jerone@gmail.com> writes:
+--nextPart10775837.gEcmUNuMmm
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
+Le vendredi 16 mars 2007 08:02, Jerone Young a =E9crit=A0:
 > Exactly how do you generate a .mk file from the .rmk files. What is
 > the ruby command line to do this?
 
-I always use:
-ruby genmk.rb <conf/foo.rmk >conf/foo.mk
+=46rom the root of the working copy:
+=2E/autogen.sh
 
-But usually it happens automatically...
+=2D-=20
+Vincent Pelletier
 
---
-Marco
+--nextPart10775837.gEcmUNuMmm
+Content-Type: application/pgp-signature
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD4DBQBF+tk1FEQoKRQyjtURAtPgAJ9Iy9eKcCPp09tq8TJIHTYINkXOdACWNaBm
+z5pDswj7ZZ/ajK5Er+TBgw==
+=dqGi
+-----END PGP SIGNATURE-----
+
+--nextPart10775837.gEcmUNuMmm--
 
 
