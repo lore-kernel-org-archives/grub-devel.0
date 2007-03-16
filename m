@@ -1,40 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HS1BL-0006R6-Ld
-	for mharc-grub-devel@gnu.org; Thu, 15 Mar 2007 21:24:35 -0400
+	id 1HS3G5-0004c9-Fz
+	for mharc-grub-devel@gnu.org; Thu, 15 Mar 2007 23:37:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HS1BJ-0006OT-Nq
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 21:24:33 -0400
+	id 1HS3G3-0004bt-MB
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 23:37:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HS1BI-0006Mv-71
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 21:24:33 -0400
+	id 1HS3G2-0004bd-B0
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 23:37:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HS1BH-0006Mp-RO
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 20:24:32 -0500
-Received: from an-out-0708.google.com ([209.85.132.248])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HS3G1-0004bY-VY
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 22:37:34 -0500
+Received: from wr-out-0506.google.com ([64.233.184.227])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jerone@gmail.com>) id 1HS1AD-0008TE-N1
-	for grub-devel@gnu.org; Thu, 15 Mar 2007 21:23:25 -0400
-Received: by an-out-0708.google.com with SMTP id b8so374537ana
-	for <grub-devel@gnu.org>; Thu, 15 Mar 2007 18:23:25 -0700 (PDT)
+	(envelope-from <jjhartley@gmail.com>) id 1HS3Ex-00087x-6t
+	for grub-devel@gnu.org; Thu, 15 Mar 2007 23:36:27 -0400
+Received: by wr-out-0506.google.com with SMTP id 76so352769wra
+	for <grub-devel@gnu.org>; Thu, 15 Mar 2007 20:36:26 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	b=nKZ5WH2KmmUU8Z/mRSE1rRz+pVOPItteNr2mIcsTK+8XM7Ekl5mp397UjZZePyJC9z+1KHOYtdKfXoLwvZDfKku1jUH5Av78h+xa7TABMueUWtxD93MbWj6SLAu2bt19acqpXhhpn6RU5GZs08Re4D4ynBj2cnYNUBc7rEZc604=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=L3r0slLnsTMG9bF7JmA9oMb48feAy3q+X1VdmHNI9biOZAN0yJx42ndY0+Zrm9K8updOLXT+mNXW9LiZmE1WIq0KvRV4b1YfbsiuI5A4K7f+UnH5Ezv0pEcB136iddQg/CxViAxKeLOPWuxMi52xbWHDBPRr0l6K2J4idge8fUA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=JFx7C0Ou59knkMgFll5XRr7E/hurrs0ev9z6i4Cz7SX29XGHeikGgm4G5Q6PDlZNuhLXUYuOCOA8yMCzLzdLL3c92Df+WG3t02QERHaL86i2/TXUjaVRQabu4CwClPX7CbRRk6y67u1h1uYfcOXX8R8Bqe6b+HuLR4enHXbRLWA=
-Received: by 10.100.132.16 with SMTP id f16mr1126231and.1174008204986;
-	Thu, 15 Mar 2007 18:23:24 -0700 (PDT)
-Received: by 10.100.43.5 with HTTP; Thu, 15 Mar 2007 18:23:24 -0700 (PDT)
-Message-ID: <9f50a7a00703151823j3cb09a05ga9216b0be0dee6c7@mail.gmail.com>
-Date: Thu, 15 Mar 2007 20:23:24 -0500
-From: "Jerone Young" <jerone@gmail.com>
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=nITJFQ9OQgvJILJ6a8jQ+yTXnaidRJt6w+rUu0LwFj3iVSO0hRj3fWL16q52aLomUlwSrF6iiytMl2AHNQe+65Jp/O6xw8xJ0CxNOAaGJHAZ/eBwweoANyR7/nENntFq2odnNdwy3ZsfX5eXQ9/eXZ/WWSt9bJg586yk3P+p6xw=
+Received: by 10.114.183.1 with SMTP id g1mr550791waf.1174016186305;
+	Thu, 15 Mar 2007 20:36:26 -0700 (PDT)
+Received: by 10.114.135.2 with HTTP; Thu, 15 Mar 2007 20:36:26 -0700 (PDT)
+Message-ID: <e81c31b60703152036rcbd4565x97864e4d6c2078eb@mail.gmail.com>
+Date: Thu, 15 Mar 2007 19:36:26 -0800
+From: "James Hartley" <jjhartley@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <18d205ed0703151602k4b78bccgf9cd797c0eaf6aab@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_65343_26171916.1174008204951"
-X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: [PATCH] [RESEND] Fix probing for root on i386-pc where grub files
-	are on same file system as root filesystem
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_75754_20475132.1174016186252"
+References: <e81c31b60703151440x44ec6d87ofad802421b3f5360@mail.gmail.com>
+	<005901c7674d$95fc4870$6401a8c0@who8>
+	<e81c31b60703151559g49722e05u14df2ac10aec450f@mail.gmail.com>
+	<18d205ed0703151602k4b78bccgf9cd797c0eaf6aab@mail.gmail.com>
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: binutils version?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,68 +51,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 16 Mar 2007 01:24:34 -0000
+X-List-Received-Date: Fri, 16 Mar 2007 03:37:36 -0000
 
-------=_Part_65343_26171916.1174008204951
+------=_Part_75754_20475132.1174016186252
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-This patch fixes the situation with i386-pc where grub-probe &
-grube-setup are searching for the root fs for grub files  and they
-happen to be on the same file system as the root ("/") filesystem. If
-this is the case if when probing /dev , if the partition is a sd* it
-will not find it because it will find /dev/root first (this is a
-mistake).
+On 3/15/07, Gregg Levine <gregg.drwho8@gmail.com> wrote:
+>
+> Yes, as a matter of fact. The LZO issue is one that's been surrounding
+> us for the entire period that we've been running this project.
+>
+> In attempting to build GRUB 1.95, I'm still running into the "LZO library
+version 1.02 or later is required" after having set BUILD_CFLAGS,
+BUILD_LDFLAGS, & CFLAGS set as the following in ~/.profile on OpenBSD 3.9:
 
-On Fedora and other Redhat systems /dev/root is an actual device
-node (in this case my root partition is sda1):
+BUILD_LDFLAGS=-L/usr/local/lib
+BUILD_CFLAGS=-I/usr/local/include
+CFLAGS=-I/usr/local/include
 
-[root@localhost grub2]# ls -l /dev/root
-brw------- 1 root root 8, 1 Feb 17 13:11 /dev/root
-[root@localhost grub2]# ls -l /dev/sda1
-brw-r----- 1 root disk 8, 1 Feb 17 13:12 /dev/sda1
+The LZO libraries are installed in:
 
-The problem here is once grub sees this it has no idea what /dev/root
-is so it cannot properly resolve it to /dev/sda1. So the best thing to
-do is if you see /dev/root to just move on until you find the device
-node with the real name.
+/usr/local/lib/liblzo.a
+/usr/local/lib/liblzo.la
+/usr/local/lib/liblzo.so.1.0
 
-Signed-off-by: Jerone Young <jerone@gmail.com>
 
-------=_Part_65343_26171916.1174008204951
-Content-Type: text/x-patch; name=grub2-root-probe-fix.patch; 
-	charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_ezby4s4z
-Content-Disposition: attachment; filename="grub2-root-probe-fix.patch"
+Are there any other suggestions on how I might get around this error?
 
-ZGlmZiAtciBjY2E1NjVmM2MzOTggdXRpbC9pMzg2L3BjL2dldHJvb3QuYwotLS0gYS91dGlsL2kz
-ODYvcGMvZ2V0cm9vdC5jCVN1biBGZWIgMTEgMDk6NDg6MzYgMjAwNyAtMDYwMAorKysgYi91dGls
-L2kzODYvcGMvZ2V0cm9vdC5jCVN1biBGZWIgMTEgMTk6MDI6MDAgMjAwNyAtMDYwMApAQCAtMTky
-LDYgKzE5MiwxMyBAQCBmaW5kX3Jvb3RfZGV2aWNlIChjb25zdCBjaGFyICpkaXIsIGRldl90CiAJ
-ICBzdHJpcF9leHRyYV9zbGFzaGVzIChyZXMpOwogCSAgZnJlZSAoY3dkKTsKIAorCSAgLyogL2Rl
-di9yb290IGlzIG5vdCBhIHJlYWwgYmxvY2sgZGV2aWNlIGtlZXAgbG9va2luZywgdGFrZXMgY2Fy
-ZQorCSAgICAgb2Ygc2l0dWF0aW9uIHdoZXJlIHJvb3QgZmlsZXN5c3RlbSBpcyBvbiB0aGUgc2Ft
-ZSBwYXJ0aXRpb24gYXMKKwkgICAgIGdydWIgZmlsZXMgKi8KKworCSAgaWYgKHN0cmNtcChyZXMs
-ICIvZGV2L3Jvb3QiKSA9PSAwKQorCQljb250aW51ZTsKKwogCSAgaWYgKGNoZGlyIChzYXZlZF9j
-d2QpIDwgMCkKIAkgICAgZ3J1Yl91dGlsX2Vycm9yICgiQ2Fubm90IHJlc3RvcmUgdGhlIG9yaWdp
-bmFsIGRpcmVjdG9yeSIpOwogCg==
-------=_Part_65343_26171916.1174008204951
-Content-Type: text/x-patch; name=ChangeLog.patch; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_ezby525z
-Content-Disposition: attachment; filename="ChangeLog.patch"
+Thanks.
 
-ZGlmZiAtciBkMTAzZjRkMTVlYWEgQ2hhbmdlTG9nCi0tLSBhL0NoYW5nZUxvZwlUaHUgTWFyIDE1
-IDIwOjA1OjAyIDIwMDcgLTA1MDAKKysrIGIvQ2hhbmdlTG9nCVRodSBNYXIgMTUgMjA6MjA6NDcg
-MjAwNyAtMDUwMApAQCAtMSwzICsxLDggQEAgMjAwNy0wMy0wNSAgTWFyY28gR2VyYXJkcyAgPG1h
-cmNvQGdudS5vcgorMjAwNy0wMy0xNSAgSmVyb25lIFlvdW5nIDxqZXJvbmVAZ21haWwuY29tPgor
-CisJKiB1dGlsL2kzODYvcGMvZ2V0cm9vdC5jOiBVcGRhdGUgc28gdGhhdCBpZiByb290IGRldmlj
-ZSBpcyAvZGV2L3Jvb3QKKwkgIGNvbnRpbnVlIG9uIGFuZCBsb29rIGZvciBkZXZpY2Ugbm9kZSB3
-aXRoIHJlYWwgZGV2aWNlIG5hbWUuCisKIDIwMDctMDMtMDUgIE1hcmNvIEdlcmFyZHMgIDxtYXJj
-b0BnbnUub3JnPgogCiAJKiBub3JtYWwvbWFpbi5jIChyZWFkX2NvbmZpZ19maWxlKTogV2hlbiAi
-bWVudSIgaXMgbm90IHNldCwgY3JlYXRlCg==
-------=_Part_65343_26171916.1174008204951--
+Jim
+
+------=_Part_75754_20475132.1174016186252
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+On 3/15/07, <b class="gmail_sendername">Gregg Levine</b> &lt;<a href="mailto:gregg.drwho8@gmail.com" target="_blank" onclick="return top.js.OpenExtLink(window,event,this)">gregg.drwho8@gmail.com</a>&gt; wrote:<div><span class="gmail_quote">
+</span><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+Yes, as a matter of fact. The LZO issue is one that&#39;s been surrounding<br>us for the entire period that we&#39;ve been running this project.<br><br></blockquote></div>In attempting to build GRUB 1.95, I&#39;m still running into the &quot;LZO library version 
+1.02 or later is required&quot; after having set BUILD_CFLAGS, BUILD_LDFLAGS, &amp; CFLAGS set as the following in ~/.profile on OpenBSD 3.9:<br><br>BUILD_LDFLAGS=-L/usr/local/lib<br>BUILD_CFLAGS=-I/usr/local/include<br>
+CFLAGS=-I/usr/local/include<br><br>The LZO libraries are installed in:<br><br>/usr/local/lib/liblzo.a<br>/usr/local/lib/liblzo.la<br>/usr/local/lib/liblzo.so.1.0<br><br><br>Are there any other suggestions on how I might get around this error?
+<br><br>Thanks.<br><br>Jim<br>
+
+------=_Part_75754_20475132.1174016186252--
 
 
