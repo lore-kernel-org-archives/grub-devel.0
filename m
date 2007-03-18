@@ -1,40 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HSzaM-0003Qg-K9
-	for mharc-grub-devel@gnu.org; Sun, 18 Mar 2007 13:54:26 -0400
+	id 1HT07Y-0006zZ-VS
+	for mharc-grub-devel@gnu.org; Sun, 18 Mar 2007 14:28:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HSzaK-0003QQ-Om
-	for grub-devel@gnu.org; Sun, 18 Mar 2007 13:54:24 -0400
+	id 1HT07Y-0006yz-EK
+	for grub-devel@gnu.org; Sun, 18 Mar 2007 14:28:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HSzaI-0003QE-6F
-	for grub-devel@gnu.org; Sun, 18 Mar 2007 13:54:23 -0400
+	id 1HT07W-0006w8-Su
+	for grub-devel@gnu.org; Sun, 18 Mar 2007 14:28:43 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HSzaI-0003QB-0V
-	for grub-devel@gnu.org; Sun, 18 Mar 2007 12:54:22 -0500
-Received: from drak.ucw.cz ([212.71.128.78])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HT07W-0006w5-Nk
+	for grub-devel@gnu.org; Sun, 18 Mar 2007 13:28:42 -0500
+Received: from pop-cowbird.atl.sa.earthlink.net ([207.69.195.68])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ebik@drak.ucw.cz>) id 1HSzYv-0004CR-07
-	for grub-devel@gnu.org; Sun, 18 Mar 2007 13:52:57 -0400
-Received: from drak.ucw.cz (localhost [127.0.0.1])
-	by drak.ucw.cz (Postfix) with ESMTP id 03FF925
-	for <grub-devel@gnu.org>; Sun, 18 Mar 2007 18:52:55 +0100 (CET)
-Received: from prg1-v-8-38.static.adsl.vol.cz ([88.146.1.38])
-	(SquirrelMail authenticated user ebik) by drak.ucw.cz with HTTP;
-	Sun, 18 Mar 2007 18:52:55 +0100 (CET)
-Message-ID: <1218.88.146.1.38.1174240375.squirrel@drak.ucw.cz>
-In-Reply-To: <1174238837.26780.13.camel@diesel>
-References: <5.2.1.1.2.20070307094407.02701008@znyx.com>
-	<1173927344.4611.11.camel@diesel>
-	<39011.195.113.21.148.1173959343.squirrel@drak.ucw.cz>
-	<1174238837.26780.13.camel@diesel>
-Date: Sun, 18 Mar 2007 18:52:55 +0100 (CET)
-From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.5.1
-MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-2
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: Linux 2.6 (newer, 1)
-Subject: Re: Native Endianess
+	(envelope-from <hollis@penguinppc.org>)
+	id 1HT068-0000Q4-SW; Sun, 18 Mar 2007 14:27:17 -0400
+Received: from user-0vvdf2d.cable.mindspring.com ([63.246.188.77]
+	helo=[192.168.0.2])
+	by pop-cowbird.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
+	id 1HT068-0007CO-00; Sun, 18 Mar 2007 14:27:16 -0400
+From: Hollis Blanchard <hollis@penguinppc.org>
+To: "Yoshinori K. Okuji" <okuji@gnu.org>
+In-Reply-To: <E1HSk2h-00082T-4b@savannah.gnu.org>
+References: <E1HSk2h-00082T-4b@savannah.gnu.org>
+Content-Type: text/plain
+Date: Sun, 18 Mar 2007 13:27:14 -0500
+Message-Id: <1174242434.26780.32.camel@diesel>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.8.3 (2.8.3-1.fc6) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Solaris 8 (1)
+Cc: grub-devel <grub-devel@gnu.org>
+Subject: Re: grub2 ChangeLog config.h.in fs/ext2.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,47 +43,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Mar 2007 17:54:24 -0000
+X-List-Received-Date: Sun, 18 Mar 2007 18:28:44 -0000
 
+On Sun, 2007-03-18 at 01:18 +0000, Yoshinori K. Okuji wrote:
+> 
+> Log message:
+> 	2007-03-18  Yoshinori K. Okuji  <okuji@enbug.org>
+> 	
+> 	    * fs/ext2.c (grub_ext2_read_inode): Use the inode size in a
+> 	    superblock instead of the structure size to compute an
+> 	    offset. This fixes the problem that GRUB could not read a
+> 	    filesystem when inode size is different from 128-byte.
 
->> And on true 64 platforms it will be counterintuitive definition.
->>
->
-> I don't know what you mean by this. What is a "true 64 platform", and
-> what does that have to do with endianness?
+> diff -u -r1.13 -r1.14
+> --- grub2/fs/ext2.c	2006/06/04 15:56:54	1.13
+> +++ grub2/fs/ext2.c	2007/03/18 01:18:39	1.14
+> @@ -294,7 +294,7 @@
+>    if (grub_disk_read (data->disk, 
+>  		      ((grub_le_to_cpu32 (blkgrp.inode_table_id) + blkno)
+>  		       << LOG2_EXT2_BLOCK_SIZE (data)),
+> -		      sizeof (struct grub_ext2_inode) * blkoff,
+> +		      grub_le_to_cpu16 (sblock->inode_size) * blkoff,
+>  		      sizeof (struct grub_ext2_inode), (char *) inode))
+>      return grub_errno;
 
-As there was no context in the message, the Daniel's definiton gives
-no sense for 64bit data as well as 16bit data.
+If the inode size is not 128 bytes, why do we still read `sizeof (struct
+grub_ext2_inode)' bytes from disk? What is the layout of a non-128-byte
+inode?
 
->
-> BTW, the context is that Daniel was looking at the multiboot2 draft,
-> which specifies that some data be in "native endianness". I've objected
-> that this is too vague.
->
-> -Hollis
-
-Looking at the draft - the objection is for CPU's that can use both endia=
-ns.
-But I thing they cannot use them concurently, but they have to do some
-'switch' between the two modes. If not, there are two instruction sets,
-and that I found less problematic.
-
-Maybe Daniel mean:
-Native endian depends on current CPU mode. If the CPU mode causes endian
-mismatch (i.e. reads "the other" magic number) it means that the kernel
-cannot be run in this mode. It is up to user or loader to do the mode
-switch to run the kernel. I mean, we can have clever loader on such CPU's
-that does mode-switch or we can have clever kernel with two multiboot
-headers, each for one endian, one of them pointing to endian-switch code.
-
-But I cannot read this in his message.
-
-Btw. I also remember few CPU's with mixed endian. 32-bit read of
-0x01 0x02 0x03 0x04 returns: 0x02010403.
-
---=20
-Tomas Ebenlendr
-                            http://drak.ucw.cz/ebik
+-Hollis
 
 
 
