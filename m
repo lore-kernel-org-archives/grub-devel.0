@@ -1,35 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HT07Y-0006zZ-VS
-	for mharc-grub-devel@gnu.org; Sun, 18 Mar 2007 14:28:45 -0400
+	id 1HT5Qi-0000ql-BE
+	for mharc-grub-devel@gnu.org; Sun, 18 Mar 2007 20:08:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HT07Y-0006yz-EK
-	for grub-devel@gnu.org; Sun, 18 Mar 2007 14:28:44 -0400
+	id 1HT5Qh-0000qg-6M
+	for grub-devel@gnu.org; Sun, 18 Mar 2007 20:08:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HT07W-0006w8-Su
-	for grub-devel@gnu.org; Sun, 18 Mar 2007 14:28:43 -0400
+	id 1HT5Qe-0000q6-Ei
+	for grub-devel@gnu.org; Sun, 18 Mar 2007 20:08:49 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HT07W-0006w5-Nk
-	for grub-devel@gnu.org; Sun, 18 Mar 2007 13:28:42 -0500
-Received: from pop-cowbird.atl.sa.earthlink.net ([207.69.195.68])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HT5Qe-0000q3-9d
+	for grub-devel@gnu.org; Sun, 18 Mar 2007 19:08:48 -0500
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hollis@penguinppc.org>)
-	id 1HT068-0000Q4-SW; Sun, 18 Mar 2007 14:27:17 -0400
-Received: from user-0vvdf2d.cable.mindspring.com ([63.246.188.77]
-	helo=[192.168.0.2])
-	by pop-cowbird.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
-	id 1HT068-0007CO-00; Sun, 18 Mar 2007 14:27:16 -0400
-From: Hollis Blanchard <hollis@penguinppc.org>
-To: "Yoshinori K. Okuji" <okuji@gnu.org>
-In-Reply-To: <E1HSk2h-00082T-4b@savannah.gnu.org>
+	(envelope-from <okuji@gnu.org>) id 1HT5PF-0000WT-FS
+	for grub-devel@gnu.org; Sun, 18 Mar 2007 20:07:21 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 4DD093CEA7A7D
+	for <grub-devel@gnu.org>; Mon, 19 Mar 2007 04:46:00 +0100 (CET)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id C793B3CEA7A7A
+	for <grub-devel@gnu.org>; Mon, 19 Mar 2007 04:45:56 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@gnu.org>
+Organization: FSF
+To: grub-devel <grub-devel@gnu.org>
+Date: Mon, 19 Mar 2007 01:07:12 +0100
+User-Agent: KMail/1.8.2
 References: <E1HSk2h-00082T-4b@savannah.gnu.org>
-Content-Type: text/plain
-Date: Sun, 18 Mar 2007 13:27:14 -0500
-Message-Id: <1174242434.26780.32.camel@diesel>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.8.3 (2.8.3-1.fc6) 
+	<1174242434.26780.32.camel@diesel>
+In-Reply-To: <1174242434.26780.32.camel@diesel>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-6"
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: Solaris 8 (1)
-Cc: grub-devel <grub-devel@gnu.org>
+Content-Disposition: inline
+Message-Id: <200703190107.13575.okuji@gnu.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.000000, version=0.17.2
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: grub2 ChangeLog config.h.in fs/ext2.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,35 +50,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Mar 2007 18:28:44 -0000
+X-List-Received-Date: Mon, 19 Mar 2007 00:08:51 -0000
 
-On Sun, 2007-03-18 at 01:18 +0000, Yoshinori K. Okuji wrote:
-> 
-> Log message:
-> 	2007-03-18  Yoshinori K. Okuji  <okuji@enbug.org>
-> 	
-> 	    * fs/ext2.c (grub_ext2_read_inode): Use the inode size in a
-> 	    superblock instead of the structure size to compute an
-> 	    offset. This fixes the problem that GRUB could not read a
-> 	    filesystem when inode size is different from 128-byte.
+On Sunday 18 March 2007 19:27, Hollis Blanchard wrote:
+> If the inode size is not 128 bytes, why do we still read `sizeof (struct
+> grub_ext2_inode)' bytes from disk?
 
-> diff -u -r1.13 -r1.14
-> --- grub2/fs/ext2.c	2006/06/04 15:56:54	1.13
-> +++ grub2/fs/ext2.c	2007/03/18 01:18:39	1.14
-> @@ -294,7 +294,7 @@
->    if (grub_disk_read (data->disk, 
->  		      ((grub_le_to_cpu32 (blkgrp.inode_table_id) + blkno)
->  		       << LOG2_EXT2_BLOCK_SIZE (data)),
-> -		      sizeof (struct grub_ext2_inode) * blkoff,
-> +		      grub_le_to_cpu16 (sblock->inode_size) * blkoff,
->  		      sizeof (struct grub_ext2_inode), (char *) inode))
->      return grub_errno;
+Because we don't need more than that.
 
-If the inode size is not 128 bytes, why do we still read `sizeof (struct
-grub_ext2_inode)' bytes from disk? What is the layout of a non-128-byte
-inode?
+> What is the layout of a non-128-byte 
+> inode?
 
--Hollis
+There is extra space right after the traditional inode structure. Currently, 
+it can be used only for xattr. If you are interested in the details, look at 
+fs/ext3/inode.c in Linux.
 
+Okuji
 
 
