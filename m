@@ -1,45 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HT9fE-0008C9-BM
-	for mharc-grub-devel@gnu.org; Mon, 19 Mar 2007 00:40:08 -0400
+	id 1HTE65-0005r4-6q
+	for mharc-grub-devel@gnu.org; Mon, 19 Mar 2007 05:24:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HT9fD-0008C1-Qv
-	for grub-devel@gnu.org; Mon, 19 Mar 2007 00:40:07 -0400
+	id 1HTE63-0005qf-T5
+	for grub-devel@gnu.org; Mon, 19 Mar 2007 05:24:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HT9fC-0008Bp-CN
-	for grub-devel@gnu.org; Mon, 19 Mar 2007 00:40:07 -0400
+	id 1HTE61-0005qT-R7
+	for grub-devel@gnu.org; Mon, 19 Mar 2007 05:24:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HT9fC-0008Bm-9m
-	for grub-devel@gnu.org; Sun, 18 Mar 2007 23:40:06 -0500
-Received: from nf-out-0910.google.com ([64.233.182.185])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <borochan@gmail.com>) id 1HT9dm-0005ym-6U
-	for grub-devel@gnu.org; Mon, 19 Mar 2007 00:38:38 -0400
-Received: by nf-out-0910.google.com with SMTP id n15so917265nfc
-	for <grub-devel@gnu.org>; Sun, 18 Mar 2007 21:38:36 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=iGd59iL0PzurO8W8RMmfmAtopi2Pe/cPKWQ4OBgLvVoGMEIgCl9lFGN5wMvSz06iCa76YqjyRSAfLa8OQQg8HacGqQ9NAVzR0vZkyO9Kcgw+xGDvdzFcImDDiEgEiILy61kk9pex6La65shlds2/0cBOBkBWG7kZD64un9wo89A=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=cwS2v+L+MkuMC8azKMHYuQNoKwvrMP/D+vP8GdpJh01K+uiTEOh5MGw6prXJLjak53cE00O1pUaaE6TusEL4xL+GSwYYgInv/JD8+ThWR+vNDbeGeC7SJkosM8lICDD3iOCBEORp0DhYoBSdJskHMP7Sqgu9suVfYr1fsg0wx1Q=
-Received: by 10.78.142.14 with SMTP id p14mr2207152hud.1174279116519;
-	Sun, 18 Mar 2007 21:38:36 -0700 (PDT)
-Received: by 10.78.72.6 with HTTP; Sun, 18 Mar 2007 21:38:36 -0700 (PDT)
-Message-ID: <7e62748d0703182138o1f809brdc62e553e6045e39@mail.gmail.com>
-Date: Mon, 19 Mar 2007 13:38:36 +0900
-From: "Brandon Sho" <borochan@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87veh46prl.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HTE61-0005qQ-MO
+	for grub-devel@gnu.org; Mon, 19 Mar 2007 04:24:05 -0500
+Received: from relay.udl.es ([193.144.10.29] helo=relay2.udl.es)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <adrian15@raulete.net>) id 1HTE4Y-0007Mj-Sb
+	for grub-devel@gnu.org; Mon, 19 Mar 2007 05:22:35 -0400
+Received: from jupiter.udl.net (jupiter.udl.net [172.16.2.2])
+	by relay2.udl.es (8.13.7/8.13.7) with ESMTP id l2J9MB79020078
+	for <grub-devel@gnu.org>; Mon, 19 Mar 2007 10:22:16 +0100
+Received: from [172.16.2.137] (eup34_08 [172.16.2.137])
+	by jupiter.udl.net (8.11.7p1+Sun/8.11.6) with ESMTP id l2J99sq07913
+	for <grub-devel@gnu.org>; Mon, 19 Mar 2007 10:09:58 +0100 (MET)
+Message-ID: <45FE45AD.9000809@raulete.net>
+Date: Mon, 19 Mar 2007 09:11:25 +0100
+From: adrian15 <adrian15@raulete.net>
+User-Agent: Thunderbird 1.5.0.9 (X11/20070102)
 MIME-Version: 1.0
+To: grub-devel@gnu.org
+References: <200703151705.l2FH53LC032672@correoredir01.dinaserver.com>
+In-Reply-To: <200703151705.l2FH53LC032672@correoredir01.dinaserver.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <200703051817.19982.okuji@enbug.org> <87zm6q82l0.wl@dekkers.cx>
-	<87ird893tp.wl@dekkers.cx> <200703121845.33472.okuji@enbug.org>
-	<87veh571ya.wl@dekkers.cx>
-	<7e62748d0703131852s595befe2u97bed118d5786dc8@mail.gmail.com>
-	<87veh46prl.fsf@xs4all.nl>
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
+	(relay2.udl.es [10.69.4.19]); Mon, 19 Mar 2007 10:22:16 +0100 (CET)
+X-Virus-Scanned: ClamAV 0.88.7/2871/Mon Mar 19 06:24:29 2007 on relay2.udl.es
+X-Virus-Status: Clean
+X-detected-kernel: Linux 2.6 (newer, 2)
 Subject: Re: Google Summer of Code 2007
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,32 +49,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Mar 2007 04:40:08 -0000
+X-List-Received-Date: Mon, 19 Mar 2007 09:24:08 -0000
 
-> That means you will send in patches?
-If I had any, surely.
+> I agree, but we could give proposals for implementing features that
+> work towards this goal a higher priority than those that
+> don't. E.g. giving CDROM support and the fancy menu interface a higher
+> priority, because that are two things GRUB Legacy already has (in most
+> major distributions at least). And certainly without the fancy menu
+> the major distributions aren't going to switch to GRUB2.
+> 
+> Jeroen Dekkers
 
-Thanks for your explanation below.  Those of you who are volunteers I
-salute your efforts.
+I vote for grub2 cdrom support.
 
-> That is what we have been doing for quite a while.  Our main focus was
-> working towards a release and if you look carefully you will see there
-> was quite some progress over these years, although GRUB is the kind of
-> project in which you do not immediately notice features, like in a
-> project with a fancy GUI.  I mean: the user will not see when for
-> example a filesystem is supported, but the user will see when it is
-> not supported.
->
-> I hope you understand all of us are volunteers.  Sometimes we do not
-> have time to work on GRUB, in that case simply nothing happens.
-> Sometimes we think it is fun to add a feature, even if it isn't
-> required for the release.  But you can't blame anyone for that, if we
-> don't accept patches like these, people will start working on other
-> fun projects.  I think most of us know perfectly well what to do in
-> order to get GRUB 2 stable and to replace GRUB Legacy and we are all
-> working on this as a top priority.
->
-> --
-> Marco
+I suppose that you have designed grub2 the best way possible but Grub 
+legacy wasn't.
+
+These two years that I've been working with grub cdroms I've found two 
+or three problems from the fact that grub cdrom was not tested fully.
+For example when an error happened the cur_part_offset variable had to 
+be reset so that the cdrom was read ok and it wasn't reset.
+
+Moreover I think that if we want grub2 to be a great software it should 
+be tested in a earlier stage of development on all the devices where it 
+can it boot from.
+
+adrian15
 
 
