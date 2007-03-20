@@ -1,36 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HTfCI-0008KC-B8
-	for mharc-grub-devel@gnu.org; Tue, 20 Mar 2007 10:20:22 -0400
+	id 1HTgF0-0005Mh-2p
+	for mharc-grub-devel@gnu.org; Tue, 20 Mar 2007 11:27:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HTfCG-0008Jj-AS
-	for grub-devel@gnu.org; Tue, 20 Mar 2007 10:20:20 -0400
+	id 1HTgEy-0005Ko-Bf
+	for grub-devel@gnu.org; Tue, 20 Mar 2007 11:27:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HTfCE-0008JS-Py
-	for grub-devel@gnu.org; Tue, 20 Mar 2007 10:20:20 -0400
+	id 1HTgEx-0005KO-Nf
+	for grub-devel@gnu.org; Tue, 20 Mar 2007 11:27:11 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HTfCE-0008JP-N4
-	for grub-devel@gnu.org; Tue, 20 Mar 2007 09:20:18 -0500
-Received: from web34303.mail.mud.yahoo.com ([66.163.178.135])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <vivek_cs_101@yahoo.com>) id 1HTfAe-0007Pw-Ex
-	for grub-devel@gnu.org; Tue, 20 Mar 2007 10:18:40 -0400
-Received: (qmail 36426 invoked by uid 60001); 20 Mar 2007 14:18:39 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Message-ID:X-YMail-OSG:Received:Date:From:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	b=Osa+YoufNF2WNyrNEgwsJSDk2dicT5/lQmDPgzhCFMWMoYb8Y6aoWY4pdvQJwioWT3TRspA1AQ97+8AUEMZb45ipt8BQUpXtmeeBazNvbpUB0hs8GaRYQcOEqzjRdCznQ1MsggKH1wylRDRTH8JWEcnze1BmoG4Z1+8s/6fmLgY=
-	; 
-Message-ID: <20070320141839.36424.qmail@web34303.mail.mud.yahoo.com>
-X-YMail-OSG: E7xpqbwVM1mMnmCgC8.3Wlidx4U3K1PYKeJChdFXDu39RjxVN6lXiAOjsqLoMTy5i011AMNkNt_IcDMyyPJT24f7.QL80BlHsDDC6piLWKKS6NdvY4ehpIqKu3zbEi9LvqDeYzXIwEAIS7VHU5ya7cx7
-Received: from [61.2.194.120] by web34303.mail.mud.yahoo.com via HTTP;
-	Tue, 20 Mar 2007 07:18:39 PDT
-Date: Tue, 20 Mar 2007 07:18:39 -0700 (PDT)
-From: vivek tv <vivek_cs_101@yahoo.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HTgEx-0005KJ-J1
+	for grub-devel@gnu.org; Tue, 20 Mar 2007 10:27:11 -0500
+Received: from fencepost.gnu.org ([199.232.76.164])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <tschwinge@gnu.org>) id 1HTgDN-0006X9-D3
+	for grub-devel@gnu.org; Tue, 20 Mar 2007 11:25:33 -0400
+Received: from tschwinge by fencepost.gnu.org with local (Exim 4.60)
+	(envelope-from <tschwinge@gnu.org>)
+	id 1HTgBR-0002kq-Pj; Tue, 20 Mar 2007 11:23:33 -0400
+Date: Tue, 20 Mar 2007 16:23:33 +0100
+From: Thomas Schwinge <tschwinge@gnu.org>
+To: vivek tv <vivek_cs_101@yahoo.com>
+Message-ID: <20070320152333.GC31291@fencepost.gnu.org>
+References: <20070320141839.36424.qmail@web34303.mail.mud.yahoo.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: FreeBSD 4.7-5.2 (or MacOS X 10.2-10.4) (2)
-Subject: interested in fancy grub
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="QBJnsLb0QyYEYRYK"
+Content-Disposition: inline
+In-Reply-To: <20070320141839.36424.qmail@web34303.mail.mud.yahoo.com>
+X-Homepage: http://nic-nac-project.de/~schwinge/
+User-Agent: Mutt/1.5.11
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Cc: grub-devel@gnu.org
+Subject: Re: interested in fancy grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,19 +44,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Mar 2007 14:20:20 -0000
-
-Hai , 
-      Iam a young linux enthusiast. I am interested in
-starting my work on fancy grub which is given in SOC.
-Will u please give me tips towards this. 
-                                    ---vivek 
+X-List-Received-Date: Tue, 20 Mar 2007 15:27:12 -0000
 
 
- 
-____________________________________________________________________________________
-The fish are biting. 
-Get more visitors on your site using Yahoo! Search Marketing.
-http://searchmarketing.yahoo.com/arp/sponsoredsearch_v2.php
+--QBJnsLb0QyYEYRYK
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+Hello!
+
+On Tue, Mar 20, 2007 at 07:18:39AM -0700, vivek tv wrote:
+>       Iam a young linux enthusiast. I am interested in
+> starting my work on fancy grub which is given in SOC.
+
+Thanks for your interest!
+
+> Will u please give me tips towards this.=20
+
+Please see <http://www.gnu.org/software/soc-projects/guidelines.html>
+about how to apply to the Google Summer of Code.
+
+
+Regards,
+ Thomas
+
+--QBJnsLb0QyYEYRYK
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQFF//x1gfzh735dTTURAg6jAKDJAXn+g1UoswpTTJFDhlbTsh4D7ACcCX/y
+Cv528NymXrAMLNlMavVQbj8=
+=mqxS
+-----END PGP SIGNATURE-----
+
+--QBJnsLb0QyYEYRYK--
 
 
