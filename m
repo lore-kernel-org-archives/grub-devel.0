@@ -1,43 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HTs3a-0003Ls-IP
-	for mharc-grub-devel@gnu.org; Wed, 21 Mar 2007 00:04:14 -0400
+	id 1HTyLq-0004sE-PN
+	for mharc-grub-devel@gnu.org; Wed, 21 Mar 2007 06:47:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HTs3Y-0003LB-Lf
-	for grub-devel@gnu.org; Wed, 21 Mar 2007 00:04:12 -0400
+	id 1HTyLo-0004rz-G0
+	for grub-devel@gnu.org; Wed, 21 Mar 2007 06:47:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HTs3Y-0003Kn-2I
-	for grub-devel@gnu.org; Wed, 21 Mar 2007 00:04:12 -0400
+	id 1HTyLm-0004rL-Ug
+	for grub-devel@gnu.org; Wed, 21 Mar 2007 06:47:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HTs3X-0003Kd-Mk
-	for grub-devel@gnu.org; Tue, 20 Mar 2007 23:04:11 -0500
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HTyLm-0004ql-M6
+	for grub-devel@gnu.org; Wed, 21 Mar 2007 05:47:26 -0500
+Received: from smtp-vbr6.xs4all.nl ([194.109.24.26])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1HTs1t-0001G3-NQ
-	for grub-devel@gnu.org; Wed, 21 Mar 2007 00:02:29 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id E57A53CEB1883
-	for <grub-devel@gnu.org>; Wed, 21 Mar 2007 08:42:04 +0100 (CET)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id BC2003CEA4733
-	for <grub-devel@gnu.org>; Wed, 21 Mar 2007 08:42:04 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	(envelope-from <mgerards@xs4all.nl>) id 1HTyK6-0005kS-IF
+	for grub-devel@gnu.org; Wed, 21 Mar 2007 06:45:43 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id l2LAjZC3063617
+	for <grub-devel@gnu.org>; Wed, 21 Mar 2007 11:45:36 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 21 Mar 2007 05:02:26 +0100
-User-Agent: KMail/1.8.2
-References: <200703051817.19982.okuji@enbug.org>
-	<200703131744.22340.okuji@enbug.org> <876492n6px.wl@dekkers.cx>
-In-Reply-To: <876492n6px.wl@dekkers.cx>
+References: <460017C0.4070103@nic.fi>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 21 Mar 2007 11:49:02 +0100
+In-Reply-To: <460017C0.4070103@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
+	=?iso-8859-1?Q?inen's?= message of "Tue,
+	20 Mar 2007 19:20:00 +0200")
+Message-ID: <87hcsedg81.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200703210502.27079.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.000000, version=0.17.2
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Google Summer of Code 2007
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: FreeBSD 4.6-4.9
+Subject: Re: mailing list digests....
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,16 +47,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Mar 2007 04:04:12 -0000
+X-List-Received-Date: Wed, 21 Mar 2007 10:47:29 -0000
 
-The deadline of student applications is coming soon. If you are planning to 
-apply the Summer of Code, please hurry up. If you are too late, we have no 
-way to accept you.
+Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
 
-Jeroen, can you take a look at existing applications? I have added some 
-comments, but the final decision is up to you.
+Hi Vesa,
 
-Regards,
-Okuji
+> One problem that makes following up a discussions harder is usage of
+> mailing list digests. When some one replies to those digests a) they do
+> not match nicely original message headers so message threading is
+> broken, b) usually people doesn't handle replying nicely with those
+> messages.
+
+This is a developmentlist, so I assume everyone subscribed is willing
+to follow this list normally.  Actually, I do not see the use of these
+digest messages on this low traffic list.
+
+> So I would propose that this feature would be removed from this mailing
+> list.
+
+Or make it impossible for these people to reply.
+
+--
+Marco
+
 
 
