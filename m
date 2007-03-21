@@ -1,40 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HTyLq-0004sE-PN
-	for mharc-grub-devel@gnu.org; Wed, 21 Mar 2007 06:47:30 -0400
+	id 1HTzJz-0005wZ-53
+	for mharc-grub-devel@gnu.org; Wed, 21 Mar 2007 07:49:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HTyLo-0004rz-G0
-	for grub-devel@gnu.org; Wed, 21 Mar 2007 06:47:28 -0400
+	id 1HTzJx-0005wR-NG
+	for grub-devel@gnu.org; Wed, 21 Mar 2007 07:49:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HTyLm-0004rL-Ug
-	for grub-devel@gnu.org; Wed, 21 Mar 2007 06:47:28 -0400
+	id 1HTzJr-0005vA-Ba
+	for grub-devel@gnu.org; Wed, 21 Mar 2007 07:49:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HTyLm-0004ql-M6
-	for grub-devel@gnu.org; Wed, 21 Mar 2007 05:47:26 -0500
-Received: from smtp-vbr6.xs4all.nl ([194.109.24.26])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HTzJr-0005v7-6x
+	for grub-devel@gnu.org; Wed, 21 Mar 2007 06:49:31 -0500
+Received: from [195.158.30.178] (helo=firefox.paradox-neo.uz)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1HTyK6-0005kS-IF
-	for grub-devel@gnu.org; Wed, 21 Mar 2007 06:45:43 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id l2LAjZC3063617
-	for <grub-devel@gnu.org>; Wed, 21 Mar 2007 11:45:36 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <460017C0.4070103@nic.fi>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 21 Mar 2007 11:49:02 +0100
-In-Reply-To: <460017C0.4070103@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
-	=?iso-8859-1?Q?inen's?= message of "Tue,
-	20 Mar 2007 19:20:00 +0200")
-Message-ID: <87hcsedg81.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <redbyte@paradox-neo.uz>) id 1HTzI8-0002tQ-3R
+	for grub-devel@gnu.org; Wed, 21 Mar 2007 07:47:47 -0400
+Received: from tux1.paradox-neo.uz (tux1.paradox-neo.uz [192.168.0.157])
+	by firefox.paradox-neo.uz (Postfix) with ESMTP id 318EB8DC002
+	for <grub-devel@gnu.org>; Wed, 21 Mar 2007 17:06:50 +0500 (UZT)
+From: "Kirill \"REDbyte\" Novikov" <redbyte@paradox-neo.uz>
+Organization: Paradox-Neo
+To: grub-devel@gnu.org
+Date: Wed, 21 Mar 2007 16:50:30 +0500
+User-Agent: KMail/1.9.6
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: mailing list digests....
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200703211650.30289.redbyte@paradox-neo.uz>
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Mystery with parsing of grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,29 +42,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Mar 2007 10:47:29 -0000
+X-List-Received-Date: Wed, 21 Mar 2007 11:49:38 -0000
 
-Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
+Hi all!
 
-Hi Vesa,
+Didn't find any info abt this problem in google. After reinstallation of grub 
+1.97, OS choosing menu simply disappears (on some PCs), instead of it command 
+line (not resque!) shown. System boots normally after entering number of  
+commands. The question is simple as that - how to get back os choosing menu 
+back? =))
 
-> One problem that makes following up a discussions harder is usage of
-> mailing list digests. When some one replies to those digests a) they do
-> not match nicely original message headers so message threading is
-> broken, b) usually people doesn't handle replying nicely with those
-> messages.
+Regards,
 
-This is a developmentlist, so I assume everyone subscribed is willing
-to follow this list normally.  Actually, I do not see the use of these
-digest messages on this low traffic list.
-
-> So I would propose that this feature would be removed from this mailing
-> list.
-
-Or make it impossible for these people to reply.
-
---
-Marco
-
+Kirill "REDbyte" Novikov
+EastLinux Team, QAT Manager
 
 
