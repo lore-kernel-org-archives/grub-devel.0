@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HUhUs-0001TI-QK
-	for mharc-grub-devel@gnu.org; Fri, 23 Mar 2007 06:59:50 -0400
+	id 1HUixg-0002NA-Vp
+	for mharc-grub-devel@gnu.org; Fri, 23 Mar 2007 08:33:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HUhUr-0001PC-50
-	for grub-devel@gnu.org; Fri, 23 Mar 2007 06:59:49 -0400
+	id 1HUixf-0002Mt-5c
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 08:33:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HUhUo-0001Jy-2a
-	for Grub-devel@gnu.org; Fri, 23 Mar 2007 06:59:48 -0400
+	id 1HUixd-0002MM-2D
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 08:33:38 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HUhUn-0001Jd-WF
-	for Grub-devel@gnu.org; Fri, 23 Mar 2007 05:59:46 -0500
-Received: from wr-out-0506.google.com ([64.233.184.233])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <maheshmukundan@gmail.com>) id 1HUhSt-0005f1-Ts
-	for Grub-devel@gnu.org; Fri, 23 Mar 2007 06:57:48 -0400
-Received: by wr-out-0506.google.com with SMTP id 76so914862wra
-	for <Grub-devel@gnu.org>; Fri, 23 Mar 2007 03:57:47 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	b=BIc5OwQf3zNl100A+ZYpyqmnbmQ2h1SpvAQkzd1InKaDi+Qp32i+jM90snCzOja8Yt5OBwQj64w96phRu1eWJWxyqt3qvSWoEuP+MvzlKScMuD+99EBljKCSfaUg+E7GyuH9GCzfKSNtCqEfA4EwUnJFWlaWeNw+QbddScGfnGo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=OY9H9maLoDSUTQE5zBP6bseEKdzZl5GMdJPQhxM+4yEv94CjTp10EgEPAuD0Ze2uU8PxIaLz18J6vFsHGAbCatu6cFlbDkVWl75/gSw06KfcYLwMeO+ZHCKKrsseyfhB67iAC9Rv2AgulWQnmudP+gyr8n00jSgJpexhxifPCGs=
-Received: by 10.114.153.18 with SMTP id a18mr1128360wae.1174647466551;
-	Fri, 23 Mar 2007 03:57:46 -0700 (PDT)
-Received: by 10.114.255.11 with HTTP; Fri, 23 Mar 2007 03:57:46 -0700 (PDT)
-Message-ID: <6251f24c0703230357t2a0aada9ja84c2dd0aa9459c1@mail.gmail.com>
-Date: Fri, 23 Mar 2007 16:27:46 +0530
-From: "Mahesh M" <maheshmukundan@gmail.com>
-To: Grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HUixc-0002MF-V7
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 07:33:36 -0500
+Received: from [195.32.84.213] (helo=dione.pcaserver.net)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <luca@pca.it>) id 1HUivi-0002MZ-5s
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 08:31:38 -0400
+Received: (qmail 7185 invoked from network); 23 Mar 2007 13:29:54 +0100
+Received: from localhost (HELO tora.pca.it) (127.0.0.1)
+	by localhost with SMTP; 23 Mar 2007 13:29:54 +0100
+Received: by tora.pca.it (Postfix, from userid 1000)
+	id D98D9572D2; Fri, 23 Mar 2007 13:31:14 +0100 (CET)
+From: Luca Capello <luca@pca.it>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1174583337.4965.20.camel@localhost.localdomain>
+Date: Fri, 23 Mar 2007 13:31:14 +0100
+In-Reply-To: <1174583337.4965.20.camel@localhost.localdomain> (root's message
+	of "Fri, 23 Mar 2007 01:08:57 +0800")
+Message-ID: <87fy7wm99p.fsf@tora.pca.it>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/22.0.94 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_210460_28210422.1174647466440"
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Cc: 
-Subject: SOC
+Content-Type: text/plain; charset=us-ascii
+X-detected-kernel: Linux 2.4-2.6
+Subject: Re: A suggestion to deal with the file "grub.cfg"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,31 +44,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Mar 2007 10:59:49 -0000
+X-List-Received-Date: Fri, 23 Mar 2007 12:33:39 -0000
 
-------=_Part_210460_28210422.1174647466440
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Hello!
 
-Hello all
-Well i just send a project to SOC related to Grub2
-May i know if there is a mentor who can help me in this regard??
+On Thu, 22 Mar 2007 18:08:57 +0100, root wrote:
+>      Yesterday,i modified my grub 1.95 configure file "grub.cfg" with
+> some incorrect commands and wrong syntax (bypass them...) ,then when i
+> rebooted my computer ,i saw the result : the GRUB 2 hung....just
+> displaying some messages that made me unhappy.   
 
--- 
-Mahesh
+Is your problem similar to the one reported at [1]?
 
-Brahmavit Bhrahmaiva Bhavati!
+Thx, bye,
+Gismo / Luca
 
-------=_Part_210460_28210422.1174647466440
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-Hello all<br>
-Well i just send a project to SOC related to Grub2<br>
-May i know if there is a mentor who can help me in this regard??<br clear="all"><br>-- <br>Mahesh<br><br>Brahmavit Bhrahmaiva Bhavati!
-
-------=_Part_210460_28210422.1174647466440--
+Footnotes: 
+[1] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=390473
 
 
