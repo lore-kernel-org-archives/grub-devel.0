@@ -1,41 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HUlzu-0001N2-0m
-	for mharc-grub-devel@gnu.org; Fri, 23 Mar 2007 11:48:10 -0400
+	id 1HUmU1-0001Jc-9S
+	for mharc-grub-devel@gnu.org; Fri, 23 Mar 2007 12:19:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HUlzp-0001K0-IV
-	for grub-devel@gnu.org; Fri, 23 Mar 2007 11:48:05 -0400
+	id 1HUmTz-0001Ir-DI
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 12:19:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HUlzo-0001JH-6E
-	for grub-devel@gnu.org; Fri, 23 Mar 2007 11:48:05 -0400
+	id 1HUmTv-0001Gm-Jg
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 12:19:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HUlzn-0001JE-V5
-	for grub-devel@gnu.org; Fri, 23 Mar 2007 10:48:03 -0500
-Received: from an-out-0708.google.com ([209.85.132.248])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HUmTv-0001Gj-E9
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 11:19:11 -0500
+Received: from 263.net.cn ([211.150.96.21] helo=smtp.263.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cquark@gmail.com>) id 1HUlxs-0003EV-Be
-	for grub-devel@gnu.org; Fri, 23 Mar 2007 11:46:04 -0400
-Received: by an-out-0708.google.com with SMTP id b8so1221619ana
-	for <grub-devel@gnu.org>; Fri, 23 Mar 2007 08:46:02 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=cn5DS0eg9zn8Hs5zu+vpl8xvWaoWGfpyZwsDlUQvp6r9R+GzbL4ysfF4wh7TSsNhqm8oHC55Pfn7EAorV7pO2vpFMETUfEErJgJvMuwI0NkvqLI0ojO4kgGqllhnAC894zakP/djgSPIzrTgNYprv6YCkofPI6eFIIOt5Ztz9SI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=DH0WOP2pO5sBhx0dZJ+WM99TMfUl4zzNdrirsC5futnltOnPq8blPNR7s+hciUyG2uK+CfN1uRSb2d0mkGHdk64E6o36Dfzd4nZQXU174E6N2Cd1cFSEFTNZ32z1V7C4iJxg4ClXs1thIiI9Y66J0XKRfLqiEOduMMsvj5xWMVY=
-Received: by 10.100.94.3 with SMTP id r3mr2804758anb.1174664762855;
-	Fri, 23 Mar 2007 08:46:02 -0700 (PDT)
-Received: by 10.100.230.4 with HTTP; Fri, 23 Mar 2007 08:46:02 -0700 (PDT)
-Message-ID: <e12e59640703230846o3a948dcdk2b6f9bbdd4a9d82a@mail.gmail.com>
-Date: Fri, 23 Mar 2007 23:46:02 +0800
-From: "Wei Shen" <cquark@gmail.com>
-To: grub-devel@gnu.org
-In-Reply-To: <e12e59640703230823l6719006blafc599e017b367e3@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_34815_5780226.1174664762823"
+	(envelope-from <colyli@263.net>) id 1HUmRz-0003hj-5S
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 12:17:11 -0400
+Received: from smtp.263.net (unknown [127.0.0.1])
+	by smtp.263.net (Postfix) with ESMTP id 9BCF6210026;
+	Sat, 24 Mar 2007 00:16:57 +0800 (CST)
+X-KSVirus-check: 0
+X-ABS-CHECKED: 1
+Received: from [192.168.0.100] (unknown [127.0.0.1])
+	by smtp.263.net (Postfix) with ESMTP id 65A7515DF3C;
+	Sat, 24 Mar 2007 00:16:57 +0800 (CST)
+X-SENDER-IP: 221.222.207.122
+X-LOGIN-NAME: colyli
+Received: from [192.168.0.100] (unknown [221.222.207.122])
+	by smtp.263.net (Postfix) whith ESMTP id 50706SVM4D;
+	Sat, 24 Mar 2007 00:16:57 +0800 (CST)
+From: colyli <colyli@263.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <e12e59640703230846o3a948dcdk2b6f9bbdd4a9d82a@mail.gmail.com>
 References: <e12e59640703230823l6719006blafc599e017b367e3@mail.gmail.com>
-X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: Two SoC ideas
+	<e12e59640703230846o3a948dcdk2b6f9bbdd4a9d82a@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 24 Mar 2007 00:22:38 +0800
+Message-Id: <1174666959.14781.4.camel@colyT43.site>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.6.0 
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: Linux 2.4-2.6
+Cc: cquark@gmail.com
+Subject: Re: Two SoC ideas
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,60 +53,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Mar 2007 15:48:05 -0000
+X-List-Received-Date: Fri, 23 Mar 2007 16:19:15 -0000
 
-------=_Part_34815_5780226.1174664762823
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Chen:
 
-Hi,
-I have two ideas and wonder whether they are welcome as SoC projects.
+In grub command line, you can edit the configre (even mistaken), so
+maybe it will not be worth to add an edit in grub.
 
-1) Simple file editing
+An option to set the start address for grub to load multiboot module is
+great. This option will make kernel guys (who use multiboot modules) to
+initiate the kernel more easy. I remember a branch of grub for L4 kernel
+supports this option, maybe it can be a reference if you are interested
+in.
 
-I think it is useful to add file edit function to Grub. Thus, if a config
-file which is required to boot the OS successfully is mistakenly written, we
-can still correct it in Grub and need not to reboot from the floppy or cdrom
-just for the correcting.
-I know it would greately increase the complexity of Grub to support a
-writable file system. However, if file writing does not change the block
-number of a file, things are much simpler. Since most config files are small
-(occupying only one block), I think the solution will work.
+Best regards.
 
-2) *addr* option for module command
+Coly
 
-Add nn option: "*addr* = *value*" to the module command. If the
-*addr*option is specified, Grub will load the module to address
-*value* instead of the default address.
 
-Regards,
+=E5=9C=A8 2007-03-23=E4=BA=94=E7=9A=84 23:46 +0800=EF=BC=8CWei Shen=E5=86=
+=99=E9=81=93=EF=BC=9A
+> Hi,=20
+>=20
+> I have two ideas and wonder whether they are welcome as SoC projects.
+> =20
+> 1) Simple file editing
+> I think it is useful to add file edit function to Grub. Thus, if a
+> config file which is required to boot the OS successfully is
+> mistakenly written, we can still correct it in Grub and need not to
+> reboot from the floppy or cdrom just for the correcting.=20
+>=20
+> I know it would greately increase the complexity of Grub to support a
+> writable file system. However, if file writing does not change the
+> block number of a file, things are much simpler. Since most config
+> files are small (occupying only one block), I think the solution will
+> work.=20
+> =20
+> 2) addr option for module command
+> =20
+> Add nn option: "addr =3D value" to the module command. If the addr
+> option is specified, Grub will load the module to address value
+> instead of the default address.
+> =20
+> Regards,
+> =20
+> Wei Shen
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-Wei Shen
-
-------=_Part_34815_5780226.1174664762823
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-<span class="gmail_quote"></span>
-<p>Hi, </p>
-<div>I have&nbsp;two ideas and wonder whether they are welcome as SoC projects.</div>
-<div>&nbsp;</div>
-<div>1) Simple file editing</div>
-<p>I think it is useful to add file edit function to Grub. Thus, if a config file which is required to&nbsp;boot the OS&nbsp;successfully is mistakenly written, we can still correct it in Grub and need not to reboot from the floppy or cdrom just&nbsp;for the correcting. 
-</p>
-<div>I know it would greately increase the complexity of Grub to support a writable file system. However, if file writing does not change the block number of a file, things are much simpler. Since most config files are small (occupying only one block), I think the solution will work. 
-</div>
-<div>&nbsp;</div>
-<div>2) <em>addr</em> option for module command</div>
-<div>&nbsp;</div>
-<div>Add&nbsp;nn option: &quot;<em>addr</em> =&nbsp;<em>value</em>&quot; to the module command. If the <em>addr</em> option is&nbsp;specified,&nbsp;Grub will load the module to address <em>value</em> instead of the default address.</div>
-<div>&nbsp;</div>
-<div>Regards,</div><span class="sg">
-<div>&nbsp;</div>
-<div>Wei Shen</div></span>
-
-------=_Part_34815_5780226.1174664762823--
 
 
