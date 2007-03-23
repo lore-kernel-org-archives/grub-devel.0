@@ -1,37 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HUixg-0002NA-Vp
-	for mharc-grub-devel@gnu.org; Fri, 23 Mar 2007 08:33:41 -0400
+	id 1HUlzu-0001N2-0m
+	for mharc-grub-devel@gnu.org; Fri, 23 Mar 2007 11:48:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HUixf-0002Mt-5c
-	for grub-devel@gnu.org; Fri, 23 Mar 2007 08:33:39 -0400
+	id 1HUlzp-0001K0-IV
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 11:48:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HUixd-0002MM-2D
-	for grub-devel@gnu.org; Fri, 23 Mar 2007 08:33:38 -0400
+	id 1HUlzo-0001JH-6E
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 11:48:05 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HUixc-0002MF-V7
-	for grub-devel@gnu.org; Fri, 23 Mar 2007 07:33:36 -0500
-Received: from [195.32.84.213] (helo=dione.pcaserver.net)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <luca@pca.it>) id 1HUivi-0002MZ-5s
-	for grub-devel@gnu.org; Fri, 23 Mar 2007 08:31:38 -0400
-Received: (qmail 7185 invoked from network); 23 Mar 2007 13:29:54 +0100
-Received: from localhost (HELO tora.pca.it) (127.0.0.1)
-	by localhost with SMTP; 23 Mar 2007 13:29:54 +0100
-Received: by tora.pca.it (Postfix, from userid 1000)
-	id D98D9572D2; Fri, 23 Mar 2007 13:31:14 +0100 (CET)
-From: Luca Capello <luca@pca.it>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1174583337.4965.20.camel@localhost.localdomain>
-Date: Fri, 23 Mar 2007 13:31:14 +0100
-In-Reply-To: <1174583337.4965.20.camel@localhost.localdomain> (root's message
-	of "Fri, 23 Mar 2007 01:08:57 +0800")
-Message-ID: <87fy7wm99p.fsf@tora.pca.it>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/22.0.94 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HUlzn-0001JE-V5
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 10:48:03 -0500
+Received: from an-out-0708.google.com ([209.85.132.248])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <cquark@gmail.com>) id 1HUlxs-0003EV-Be
+	for grub-devel@gnu.org; Fri, 23 Mar 2007 11:46:04 -0400
+Received: by an-out-0708.google.com with SMTP id b8so1221619ana
+	for <grub-devel@gnu.org>; Fri, 23 Mar 2007 08:46:02 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=cn5DS0eg9zn8Hs5zu+vpl8xvWaoWGfpyZwsDlUQvp6r9R+GzbL4ysfF4wh7TSsNhqm8oHC55Pfn7EAorV7pO2vpFMETUfEErJgJvMuwI0NkvqLI0ojO4kgGqllhnAC894zakP/djgSPIzrTgNYprv6YCkofPI6eFIIOt5Ztz9SI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=DH0WOP2pO5sBhx0dZJ+WM99TMfUl4zzNdrirsC5futnltOnPq8blPNR7s+hciUyG2uK+CfN1uRSb2d0mkGHdk64E6o36Dfzd4nZQXU174E6N2Cd1cFSEFTNZ32z1V7C4iJxg4ClXs1thIiI9Y66J0XKRfLqiEOduMMsvj5xWMVY=
+Received: by 10.100.94.3 with SMTP id r3mr2804758anb.1174664762855;
+	Fri, 23 Mar 2007 08:46:02 -0700 (PDT)
+Received: by 10.100.230.4 with HTTP; Fri, 23 Mar 2007 08:46:02 -0700 (PDT)
+Message-ID: <e12e59640703230846o3a948dcdk2b6f9bbdd4a9d82a@mail.gmail.com>
+Date: Fri, 23 Mar 2007 23:46:02 +0800
+From: "Wei Shen" <cquark@gmail.com>
+To: grub-devel@gnu.org
+In-Reply-To: <e12e59640703230823l6719006blafc599e017b367e3@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-kernel: Linux 2.4-2.6
-Subject: Re: A suggestion to deal with the file "grub.cfg"
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_34815_5780226.1174664762823"
+References: <e12e59640703230823l6719006blafc599e017b367e3@mail.gmail.com>
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: Two SoC ideas
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,22 +48,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Mar 2007 12:33:39 -0000
+X-List-Received-Date: Fri, 23 Mar 2007 15:48:05 -0000
 
-Hello!
+------=_Part_34815_5780226.1174664762823
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-On Thu, 22 Mar 2007 18:08:57 +0100, root wrote:
->      Yesterday,i modified my grub 1.95 configure file "grub.cfg" with
-> some incorrect commands and wrong syntax (bypass them...) ,then when i
-> rebooted my computer ,i saw the result : the GRUB 2 hung....just
-> displaying some messages that made me unhappy.   
+Hi,
+I have two ideas and wonder whether they are welcome as SoC projects.
 
-Is your problem similar to the one reported at [1]?
+1) Simple file editing
 
-Thx, bye,
-Gismo / Luca
+I think it is useful to add file edit function to Grub. Thus, if a config
+file which is required to boot the OS successfully is mistakenly written, we
+can still correct it in Grub and need not to reboot from the floppy or cdrom
+just for the correcting.
+I know it would greately increase the complexity of Grub to support a
+writable file system. However, if file writing does not change the block
+number of a file, things are much simpler. Since most config files are small
+(occupying only one block), I think the solution will work.
 
-Footnotes: 
-[1] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=390473
+2) *addr* option for module command
+
+Add nn option: "*addr* = *value*" to the module command. If the
+*addr*option is specified, Grub will load the module to address
+*value* instead of the default address.
+
+Regards,
+
+Wei Shen
+
+------=_Part_34815_5780226.1174664762823
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<span class="gmail_quote"></span>
+<p>Hi, </p>
+<div>I have&nbsp;two ideas and wonder whether they are welcome as SoC projects.</div>
+<div>&nbsp;</div>
+<div>1) Simple file editing</div>
+<p>I think it is useful to add file edit function to Grub. Thus, if a config file which is required to&nbsp;boot the OS&nbsp;successfully is mistakenly written, we can still correct it in Grub and need not to reboot from the floppy or cdrom just&nbsp;for the correcting. 
+</p>
+<div>I know it would greately increase the complexity of Grub to support a writable file system. However, if file writing does not change the block number of a file, things are much simpler. Since most config files are small (occupying only one block), I think the solution will work. 
+</div>
+<div>&nbsp;</div>
+<div>2) <em>addr</em> option for module command</div>
+<div>&nbsp;</div>
+<div>Add&nbsp;nn option: &quot;<em>addr</em> =&nbsp;<em>value</em>&quot; to the module command. If the <em>addr</em> option is&nbsp;specified,&nbsp;Grub will load the module to address <em>value</em> instead of the default address.</div>
+<div>&nbsp;</div>
+<div>Regards,</div><span class="sg">
+<div>&nbsp;</div>
+<div>Wei Shen</div></span>
+
+------=_Part_34815_5780226.1174664762823--
 
 
