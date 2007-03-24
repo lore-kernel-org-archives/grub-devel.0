@@ -1,44 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HV6Lm-0005Go-Ep
-	for mharc-grub-devel@gnu.org; Sat, 24 Mar 2007 09:32:06 -0400
+	id 1HV7YI-00034q-2B
+	for mharc-grub-devel@gnu.org; Sat, 24 Mar 2007 10:49:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HV6Lk-0005Fy-3y
-	for grub-devel@gnu.org; Sat, 24 Mar 2007 09:32:04 -0400
+	id 1HV7YG-00034I-LR
+	for grub-devel@gnu.org; Sat, 24 Mar 2007 10:49:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HV6Li-0005FG-2U
-	for grub-devel@gnu.org; Sat, 24 Mar 2007 09:32:03 -0400
+	id 1HV7YD-00032t-7O
+	for grub-devel@gnu.org; Sat, 24 Mar 2007 10:49:04 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HV6Lh-0005FA-Vc
-	for grub-devel@gnu.org; Sat, 24 Mar 2007 08:32:02 -0500
-Received: from 263.net.cn ([211.150.96.21] helo=smtp.263.net)
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1HV7YC-00032p-VF; Sat, 24 Mar 2007 09:49:00 -0500
+Received: from mail.freedom.ind.br ([201.35.65.90] helo=freedom.ind.br)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <colyli@263.net>) id 1HV6Jf-0000XE-Fp
-	for grub-devel@gnu.org; Sat, 24 Mar 2007 09:29:56 -0400
-Received: from smtp.263.net (unknown [127.0.0.1])
-	by smtp.263.net (Postfix) with ESMTP id F3CD720FFA2
-	for <grub-devel@gnu.org>; Sat, 24 Mar 2007 21:29:54 +0800 (CST)
-X-KSVirus-check: 0
-X-ABS-CHECKED: 1
-Received: from [192.168.0.100] (unknown [127.0.0.1])
-	by smtp.263.net (Postfix) with ESMTP id BC7D815DF3C
-	for <grub-devel@gnu.org>; Sat, 24 Mar 2007 21:29:54 +0800 (CST)
-X-SENDER-IP: 221.222.207.122
-X-LOGIN-NAME: colyli
-Received: from [192.168.0.100] (unknown [221.222.207.122])
-	by smtp.263.net (Postfix) whith ESMTP id 22763RAW46U;
-	Sat, 24 Mar 2007 21:29:54 +0800 (CST)
-From: colyli <colyli@263.net>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <e12e59640703240526g5e9c112di550962f312f910b8@mail.gmail.com>
-References: <e12e59640703240526g5e9c112di550962f312f910b8@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Date: Sat, 24 Mar 2007 21:35:25 +0800
-Message-Id: <1174743325.22414.4.camel@colyT43.site>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.6.0 
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: Linux 2.4-2.6
-Subject: Re: Two SoC ideas (comments are welcome!)
+	(envelope-from <otavio@freedom.ind.br>)
+	id 1HV7W6-0002WU-Am; Sat, 24 Mar 2007 10:46:50 -0400
+Received: from freedom.ind.br (localhost [127.0.0.1])
+	by freedom.ind.br (Postfix) with ESMTP id 1169A80443;
+	Sat, 24 Mar 2007 11:46:30 -0300 (BRT)
+Received: from lab.ossystems.com.br (localhost [127.0.0.1])
+	by freedom.ind.br (Postfix) with SMTP id EFF6D803E5;
+	Sat, 24 Mar 2007 11:46:25 -0300 (BRT)
+Received: from 10.1.0.243 ([10.1.0.243] helo=lab.ossystems.com.br) by
+	mail.freedom.ind.br; 24 Mar 2007 11:46:22 -0300
+Received: (nullmailer pid 2001 invoked by uid 1000);
+	Sat, 24 Mar 2007 14:46:19 -0000
+From: Otavio Salvador <otavio@debian.org>
+To: James Youngman <jay@gnu.org>
+Organization: O.S. Systems Ltda.
+References: <c5df85930703240443s70e8d656m8e76993ec050da93@mail.gmail.com>
+X-URL: http://www.debian.org/~otavio/
+X-Attribution: O.S.
+Date: Sat, 24 Mar 2007 11:46:19 -0300
+In-Reply-To: <c5df85930703240443s70e8d656m8e76993ec050da93@mail.gmail.com>
+	(James Youngman's message of "Sat, 24 Mar 2007 11:43:00 +0000")
+Message-ID: <87ps6yr96s.fsf@lab.ossystems.com.br>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/22.0.95 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-detected-kernel: Linux 2.6 (newer, 3)
+Cc: grub-devel@gnu.org,
+	GNU Parted Development <parted-devel@lists.alioth.debian.org>,
+	summer-of-code@gnu.org
+Subject: Re: [parted-devel] Parted and GRUB SOC proposals currently without
+	mentors
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,133 +55,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 Mar 2007 13:32:04 -0000
+X-List-Received-Date: Sat, 24 Mar 2007 14:49:05 -0000
 
-Shen:
+"James Youngman" <jay@gnu.org> writes:
 
-Specify loading address for each multiboot module is not a perfect idea.
-Which will make kernel does more work on memory initiation. BTW kernel's
-loading address can be specified by multiboot header.
+> On the GNU project's applications page on the Google Summer of Code
+> site, there are a couple of projects for Parted and GRUB that I don't
+> think anybody has yet offered to mentor for.
+>
+> Could you guys either give the students some feedback on how they
+> could improve their applications, suggest a mentor, or perhaps make
+> some evaluation comment on http://code.google.com/soc/gnu/open.html ?
 
-After all, this is my feedback, just for your information. Enjoy
-hacking :-)
+David (dcantrell) will be the mentor from Parted project :-)
 
-Coly
-
-=E5=9C=A8 2007-03-24=E5=85=AD=E7=9A=84 20:26 +0800=EF=BC=8CWei Shen=E5=86=
-=99=E9=81=93=EF=BC=9A
-> Hi,
-> =20
-> I will appreciate the comments from anybody on my ideas.
-> =20
-> To Colyli:
-> =20
-> You are right. Their "modaddr value" can do the same as my "addr =3D
-> value". The  former told Grub to load all the rest modules starting
-> from address value ; while the later only specifies the current
-> module's loading address. However, modaddr can not set the loading
-> address of the kernel.
-> =20
-> Regards,
-> =20
-> Wei Shen
->=20
->        =20
->         For the first idea, it is clear to me. I have no comment on
->         it.
->         For the second idea, I need more information. Can you explain
->         more for=20
->         the limition of "modaddr value" command, and how can the
->         limition to be
->         broken out by the "addr =3D value" option ?
->        =20
->         Thanks.
->        =20
->         Coly
-> On 3/24/07, Wei Shen <cquark@gmail.com> wrote:=20
->         Thanks for your advice.
->        =20
->         On 3/24/07, colyli <colyli@263.net > wrote:=20
->                 Chen:
->                =20
->                 In grub command line, you can edit the configre (even
->                 mistaken), so
->                 maybe it will not be worth to add an edit in grub.=20
->         =20
->         I do not mean the configure of Grub menu list, but the config
->         files of the OS, like boot.ini of Windows and inittab of
->         Linux.
->        =20
->                 An option to set the start address for grub to load
->                 multiboot module is
->                 great. This option will make kernel guys (who use
->                 multiboot modules) to=20
->                 initiate the kernel more easy. I remember a branch of
->                 grub for L4 kernel
->                 supports this option, maybe it can be a reference if
->                 you are interested
->                 in.
->         =20
->         I know this approach, however, instead of an option, they add
->         a new command modaddr. A limitation is that all modules after
->         the "modaddr value" will be loaded in succession to a
->         overriding address below address value.
->        =20
->                 Best regards.
->                =20
->                 Coly
->                =20
->                =20
->                 =E5=9C=A8 2007-03-23=E4=BA=94=E7=9A=84 23:46 +0800=EF=BC=
-=8CWei Shen
->                 > Hi,
->                 >
->                 > I have two ideas and wonder whether they are welcome
->                 as SoC projects.=20
->                 >
->                 > 1) Simple file editing
->                 > I think it is useful to add file edit function to
->                 Grub. Thus, if a
->                 > config file which is required to boot the OS
->                 successfully is
->                 > mistakenly written, we can still correct it in Grub
->                 and need not to=20
->                 > reboot from the floppy or cdrom just for the
->                 correcting.
->                 >
->                 > I know it would greately increase the complexity of
->                 Grub to support a
->                 > writable file system. However, if file writing does
->                 not change the=20
->                 > block number of a file, things are much simpler.
->                 Since most config
->                 > files are small (occupying only one block), I think
->                 the solution will
->                 > work.
->                 >
->                 > 2) addr option for module command
->                 >
->                 > Add nn option: "addr =3D value" to the module command=
-.
->                 If the addr
->                 > option is specified, Grub will load the module to
->                 address value
->                 > instead of the default address.
->                 >
->                 > Regards,=20
->                 >
->                 > Wei Shen
->                 > _______________________________________________
->                 > Grub-devel mailing list
->                 > Grub-devel@gnu.org
->                 > http://lists.gnu.org/mailman/listinfo/grub-devel
->                =20
->        =20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
+-- 
+        O T A V I O    S A L V A D O R
+---------------------------------------------
+ E-mail: otavio@debian.org      UIN: 5906116
+ GNU/Linux User: 239058     GPG ID: 49A5F855
+ Home Page: http://otavio.ossystems.com.br
+---------------------------------------------
+"Microsoft sells you Windows ... Linux gives
+ you the whole house."
 
 
