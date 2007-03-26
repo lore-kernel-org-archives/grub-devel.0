@@ -1,48 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HVZNs-0001iG-Hf
-	for mharc-grub-devel@gnu.org; Sun, 25 Mar 2007 16:32:12 -0400
+	id 1HVgnH-00071M-66
+	for mharc-grub-devel@gnu.org; Mon, 26 Mar 2007 00:26:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HVZNq-0001hu-KA
-	for grub-devel@gnu.org; Sun, 25 Mar 2007 16:32:10 -0400
+	id 1HVgnE-0006wI-UW
+	for grub-devel@gnu.org; Mon, 26 Mar 2007 00:26:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HVZNo-0001gy-2p
-	for grub-devel@gnu.org; Sun, 25 Mar 2007 16:32:09 -0400
+	id 1HVgn9-0006l2-7z
+	for grub-devel@gnu.org; Mon, 26 Mar 2007 00:26:52 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HVZNn-0001gm-Vy
-	for grub-devel@gnu.org; Sun, 25 Mar 2007 15:32:08 -0500
-Received: from nf-out-0910.google.com ([64.233.182.189])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HVgn8-0006kN-VC
+	for grub-devel@gnu.org; Sun, 25 Mar 2007 23:26:46 -0500
+Received: from mx52.ms.so-net.ne.jp ([202.238.83.2])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jay@gmail.com>) id 1HVZLd-00065q-57
-	for grub-devel@gnu.org; Sun, 25 Mar 2007 16:29:53 -0400
-Received: by nf-out-0910.google.com with SMTP id n15so2584121nfc
-	for <grub-devel@gnu.org>; Sun, 25 Mar 2007 13:29:52 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:sender:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references:x-google-sender-auth;
-	b=XPs570lG26xMk9URNfGHD495FiOWjnS+Din9LhFKwzBVemqv6BXRPL0w3rhEd+WsgtFq1lUK0hzL46KAII+I5T7dHd/nPJWvYmThOXcJ/IzmdcpOs9yBUPOUPzrlKBRsAdRm58aBtKmSoGvK85NiOem4/BCbDozgI2HtBJoah70=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:sender:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references:x-google-sender-auth;
-	b=mycZDLS4hm1IEHSk+gRIJdDK/0yXIowF8olCTJhnlRR+w31LT3YD+9F6wIRa2HZRy6pnLZEgJPmzYfiTj93umuvh0jhj4sgOEjKYETCmu0FRgs2o3zbjIzRgJ1drmqMrgMkrWbPMyUSUD+H6h7Wq4M6SxRBtHupdoPfMpOe7WME=
-Received: by 10.82.136.4 with SMTP id j4mr12095507bud.1174854592125;
-	Sun, 25 Mar 2007 13:29:52 -0700 (PDT)
-Received: by 10.82.178.16 with HTTP; Sun, 25 Mar 2007 13:29:52 -0700 (PDT)
-Message-ID: <c5df85930703251329k511ff6dcsac5282334b95f77f@mail.gmail.com>
-Date: Sun, 25 Mar 2007 21:29:52 +0100
-From: "James Youngman" <jay@gnu.org>
-Sender: jay@gmail.com
-To: "The development of GRUB 2" <grub-devel@gnu.org>, 
-	"Yoshinori K. Okuji" <okuji@enbug.org>
-In-Reply-To: <200703242357.44745.okuji@enbug.org>
+	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1HVgku-00032M-PF
+	for grub-devel@gnu.org; Mon, 26 Mar 2007 00:24:29 -0400
+Received: from temjin (pddf837.gifunt01.ap.so-net.ne.jp [218.221.248.55])
+	by mx52.ms.so-net.ne.jp  with ESMTP id l2Q4OE6a029034
+	for <grub-devel@gnu.org>; Mon, 26 Mar 2007 13:24:18 +0900 (JST)
+From: "Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Mon, 26 Mar 2007 13:24:37 +0900
+Message-ID: <000001c76f5e$aa4f4840$030010ac@temjin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain;
+	charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <e12e59640703230823l6719006blafc599e017b367e3@mail.gmail.com>
-	<e12e59640703230846o3a948dcdk2b6f9bbdd4a9d82a@mail.gmail.com>
-	<200703242357.44745.okuji@enbug.org>
-X-Google-Sender-Auth: c030575e56246332
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Cc: 
-Subject: Re: Two SoC ideas
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6822
+Importance: Normal
+Thread-Index: AcduMRxD5+xScV2VRDywNfOHVMfzYAAEinxAAENIWgA=
+In-Reply-To: <000001c76e46$cb189360$030010ac@temjin>
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
+X-detected-kernel: Solaris 9.1
+Subject: RE: I write a patch for Japanese NEC i386 old computers.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,18 +46,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Mar 2007 20:32:11 -0000
+X-List-Received-Date: Mon, 26 Mar 2007 04:26:53 -0000
 
-On 3/24/07, Yoshinori K. Okuji <okuji@enbug.org> wrote:
+Hello, all
 
-> Theoretically speaking, nothing prevents GRUB from doing that. But this
-> illustrates that GRUB must deal with writing very carefully, and the
-> semantics depends on each filesystem. I do not know if a kind of volume
-> manager, such as LVM, performs this kind of check, but if it does, we need to
-> support it as well.
+Appendix: memory map of GRUB on NEC PC-9800 series.
 
-Software RAID mirrors may also be a problem.
+At most machines have only one hardware mode, it is 'normal mode'.
 
-James.
+[normal mode]
+
+Start	End	Usage
+0x000000	0x0003FF	stack space of BIOS initial boot loader and
+real mode interrupts
+0x000400	0x0005FF	BIOS system common area(BIOS parameter and
+workarea)
+?	0x001FFF	Real mode stack
+0x007C00	0x007FFF	Chainloader loads a bootloader temporary,
+and boot.img uses here for data area.
+0x008000	?	GRUB kernel
+?	0x01FFFF	Limit of bootloader(boot sector and its next sector
+loaded lower than here)
+0x068000	0x077FFF	Disk buffer
+?	0x07FFFF	Protected mode stack
+0x080000	?	Heap
+0x0A0000	0x0A7FFF	Console text RAM, CG(Character Generator)
+window and NVRAM
+0x0A8000	0x0BFFFF	Video RAM(RGB)
+0x0C0000	0x0DFFFF	extended BIOS ROM
+0x0E0000	0x0E7FFF	Video RAM(E).
+0x0E8000	0x0FFFFF	BIOS ROM
+
+Few machines have two hardware mode, normal mode and high-rezo mode.
+
+[high-resolution(high-rezo) mode]
+
+Start	End	Usage
+0x000000	0x0003FF	stack space of BIOS initial boot loader and
+real mode interrupts
+0x000400	0x0005FF	BIOS system common area(BIOS parameter and
+workarea)
+?	0x001FFF	Real mode stack
+0x007C00	0x007FFF	Chainloader loads a bootloader temporary,
+and boot.img uses here for data area.
+0x008000	?	GRUB kernel
+?	0x01FFFF	Limit of bootloader(boot sector and its next sector
+loaded lower than here)
+0x068000	0x077FFF	Disk buffer
+?	0x07FFFF	Protected mode stack
+0x080000	0x0BFFFF	protected mode memory window
+0x0C0000	0x0CFFFF	I forget.
+0x0D0000	0x0DFFFF	extended BIOS ROM
+0x0E0000	0x0E7FFF	Console text RAM, CG(Character Generator)
+window and NVRAM
+0x0E8000	0x0EFFFF	I forget.
+0x0F0000	0x0FFFFF	BIOS ROM
+
+Regards.
+
+-- 
+ Hitoshi Ozeki h-ozeki@ck2.so-net.ne.jp
+
+
 
 
