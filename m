@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HVgnH-00071M-66
-	for mharc-grub-devel@gnu.org; Mon, 26 Mar 2007 00:26:55 -0400
+	id 1HVhjZ-0004d3-Ly
+	for mharc-grub-devel@gnu.org; Mon, 26 Mar 2007 01:27:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HVgnE-0006wI-UW
-	for grub-devel@gnu.org; Mon, 26 Mar 2007 00:26:52 -0400
+	id 1HVhjX-0004WL-Fr
+	for grub-devel@gnu.org; Mon, 26 Mar 2007 01:27:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HVgn9-0006l2-7z
-	for grub-devel@gnu.org; Mon, 26 Mar 2007 00:26:52 -0400
+	id 1HVhjV-0004Pj-5a
+	for grub-devel@gnu.org; Mon, 26 Mar 2007 01:27:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HVgn8-0006kN-VC
-	for grub-devel@gnu.org; Sun, 25 Mar 2007 23:26:46 -0500
-Received: from mx52.ms.so-net.ne.jp ([202.238.83.2])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1HVgku-00032M-PF
-	for grub-devel@gnu.org; Mon, 26 Mar 2007 00:24:29 -0400
-Received: from temjin (pddf837.gifunt01.ap.so-net.ne.jp [218.221.248.55])
-	by mx52.ms.so-net.ne.jp  with ESMTP id l2Q4OE6a029034
-	for <grub-devel@gnu.org>; Mon, 26 Mar 2007 13:24:18 +0900 (JST)
-From: "Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Mon, 26 Mar 2007 13:24:37 +0900
-Message-ID: <000001c76f5e$aa4f4840$030010ac@temjin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HVhjU-0004PW-T8
+	for grub-devel@gnu.org; Mon, 26 Mar 2007 00:27:04 -0500
+Received: from 189.red-80-39-87.staticip.rima-tde.net ([80.39.87.189]
+	helo=iquis.com) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <juampe@iquis.com>) id 1HVhhG-0001UH-B4
+	for grub-devel@gnu.org; Mon, 26 Mar 2007 01:24:46 -0400
+Received: from [192.168.251.253] (236.Red-80-38-103.staticIP.rima-tde.net
+	[::ffff:80.38.103.236]) (AUTH: LOGIN juampe@iquis.com)
+	by iquis.com with esmtp; Mon, 26 Mar 2007 07:24:38 +0200
+	id 000FE535.46075916.000076B9
+Message-ID: <4607590C.3010907@iquis.com>
+Date: Mon, 26 Mar 2007 07:24:28 +0200
+From: Juan Pedro Paredes <juampe@iquis.com>
+User-Agent: Thunderbird 1.5.0.10 (X11/20070307)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="us-ascii"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <e12e59640703230823l6719006blafc599e017b367e3@mail.gmail.com>	<e12e59640703230846o3a948dcdk2b6f9bbdd4a9d82a@mail.gmail.com>
+	<1174752747.602.18.camel@diesel>
+In-Reply-To: <1174752747.602.18.camel@diesel>
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.6822
-Importance: Normal
-Thread-Index: AcduMRxD5+xScV2VRDywNfOHVMfzYAAEinxAAENIWgA=
-In-Reply-To: <000001c76e46$cb189360$030010ac@temjin>
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
-X-detected-kernel: Solaris 9.1
-Subject: RE: I write a patch for Japanese NEC i386 old computers.
+X-detected-kernel: Genre and OS details not recognized.
+Subject: LVM as root device
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,66 +43,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Mar 2007 04:26:53 -0000
+X-List-Received-Date: Mon, 26 Mar 2007 05:27:07 -0000
 
-Hello, all
 
-Appendix: memory map of GRUB on NEC PC-9800 series.
+grub2+LVM+XEN issues
 
-At most machines have only one hardware mode, it is 'normal mode'.
+----8<------------
+devel:/boot/grub# cat /boot/grub/device.map
+(hd0)   /dev/hda
+devel:/boot/grub# grub-probe --device-map=/boot/grub/device.map
+/boot/grub -t device
+/dev/dm-9
+devel:/boot/grub# grub-probe --device-map=/boot/grub/device.map
+/boot/grub -t drive
+cannot find a GRUB drive for /dev/dm-9.
+-----8<-----------
+must be (devel-devel-root)
 
-[normal mode]
+Into the code i see that
+grub_guess_root_device works well and have LVM related code
+in grub_util_biosdisk_get_grub_dev i dont see  LVM code
 
-Start	End	Usage
-0x000000	0x0003FF	stack space of BIOS initial boot loader and
-real mode interrupts
-0x000400	0x0005FF	BIOS system common area(BIOS parameter and
-workarea)
-?	0x001FFF	Real mode stack
-0x007C00	0x007FFF	Chainloader loads a bootloader temporary,
-and boot.img uses here for data area.
-0x008000	?	GRUB kernel
-?	0x01FFFF	Limit of bootloader(boot sector and its next sector
-loaded lower than here)
-0x068000	0x077FFF	Disk buffer
-?	0x07FFFF	Protected mode stack
-0x080000	?	Heap
-0x0A0000	0x0A7FFF	Console text RAM, CG(Character Generator)
-window and NVRAM
-0x0A8000	0x0BFFFF	Video RAM(RGB)
-0x0C0000	0x0DFFFF	extended BIOS ROM
-0x0E0000	0x0E7FFF	Video RAM(E).
-0x0E8000	0x0FFFFF	BIOS ROM
-
-Few machines have two hardware mode, normal mode and high-rezo mode.
-
-[high-resolution(high-rezo) mode]
-
-Start	End	Usage
-0x000000	0x0003FF	stack space of BIOS initial boot loader and
-real mode interrupts
-0x000400	0x0005FF	BIOS system common area(BIOS parameter and
-workarea)
-?	0x001FFF	Real mode stack
-0x007C00	0x007FFF	Chainloader loads a bootloader temporary,
-and boot.img uses here for data area.
-0x008000	?	GRUB kernel
-?	0x01FFFF	Limit of bootloader(boot sector and its next sector
-loaded lower than here)
-0x068000	0x077FFF	Disk buffer
-?	0x07FFFF	Protected mode stack
-0x080000	0x0BFFFF	protected mode memory window
-0x0C0000	0x0CFFFF	I forget.
-0x0D0000	0x0DFFFF	extended BIOS ROM
-0x0E0000	0x0E7FFF	Console text RAM, CG(Character Generator)
-window and NVRAM
-0x0E8000	0x0EFFFF	I forget.
-0x0F0000	0x0FFFFF	BIOS ROM
-
-Regards.
-
--- 
- Hitoshi Ozeki h-ozeki@ck2.so-net.ne.jp
+Questions:
+LVM must use grub_util_biosdisk_get_grub_dev to determine the grub device?
+grub_util_biosdisk_get_grub_dev support LVM devices?
+someone can help me to fix this?  Jerome?
 
 
 
