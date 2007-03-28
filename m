@@ -1,43 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HWW1g-00070o-Kx
-	for mharc-grub-devel@gnu.org; Wed, 28 Mar 2007 07:09:12 -0400
+	id 1HWa64-0002Yp-2m
+	for mharc-grub-devel@gnu.org; Wed, 28 Mar 2007 11:30:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HWW1f-0006zZ-3t
-	for grub-devel@gnu.org; Wed, 28 Mar 2007 07:09:11 -0400
+	id 1HWa62-0002YC-Jm
+	for grub-devel@gnu.org; Wed, 28 Mar 2007 11:29:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HWW1e-0006y5-DH
-	for grub-devel@gnu.org; Wed, 28 Mar 2007 07:09:10 -0400
+	id 1HWa61-0002XS-Bc
+	for grub-devel@gnu.org; Wed, 28 Mar 2007 11:29:57 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HWW1e-0006xq-8X
-	for grub-devel@gnu.org; Wed, 28 Mar 2007 06:09:10 -0500
-Received: from an-out-0708.google.com ([209.85.132.240])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HWa61-0002XO-8L
+	for grub-devel@gnu.org; Wed, 28 Mar 2007 10:29:57 -0500
+Received: from mx52.ms.so-net.ne.jp ([202.238.83.2])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <cquark@gmail.com>) id 1HWVzB-0000Iw-5E
-	for grub-devel@gnu.org; Wed, 28 Mar 2007 07:06:37 -0400
-Received: by an-out-0708.google.com with SMTP id b8so2539968ana
-	for <grub-devel@gnu.org>; Wed, 28 Mar 2007 04:06:36 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=ulxyihKqQRKEojB2Pk67T29ufTLGkm1237i1Nf3YTzfZ4j11Ig73iQyAC8MioYSSrFQarpOcLmN7f2/E2If6gspUhEM19rZ8drXUYgPGJyR4CDkLuPmXoeKrQ0iGl5YiYhTeMgITLc0jOV/BTePAT04b4Mfexsx6W7bmVLXgQ6s=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=onZO7yAJEj92DbtYAfC7bPKXJ88wn7ThDbtY0MxGFI5w8JAzSK7YOBmHW0+h9edWyNVEsY0epvKfUXh8jd5mmyNrGlQwEAWGNxf6XXzeRPs17N6mCBaZmovGWG7hvlqP/l2yrifnq0lvk5skwfoaTYUrgAW6CxXmnW+EpYptRnE=
-Received: by 10.100.142.12 with SMTP id p12mr95010and.1175079996570;
-	Wed, 28 Mar 2007 04:06:36 -0700 (PDT)
-Received: by 10.100.230.4 with HTTP; Wed, 28 Mar 2007 04:06:36 -0700 (PDT)
-Message-ID: <e12e59640703280406w35530e8eyc79a856da9f55c95@mail.gmail.com>
-Date: Wed, 28 Mar 2007 19:06:36 +0800
-From: "Wei Shen" <cquark@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <4100c4a70703272157p3101eb9ua791ad9eec679809@mail.gmail.com>
+	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1HWa3W-00008M-F9
+	for grub-devel@gnu.org; Wed, 28 Mar 2007 11:27:23 -0400
+Received: from temjin (pddf844.gifunt01.ap.so-net.ne.jp [218.221.248.68])
+	by mx52.ms.so-net.ne.jp  with ESMTP id l2SFR4TE021580
+	for <grub-devel@gnu.org>; Thu, 29 Mar 2007 00:27:09 +0900 (JST)
+From: "Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Thu, 29 Mar 2007 00:27:06 +0900
+Message-ID: <000001c7714d$8b841c60$030010ac@temjin>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_18323_12555884.1175079996527"
-References: <e12e59640703230823l6719006blafc599e017b367e3@mail.gmail.com>
-	<e12e59640703271924l23de8ecew8af0cc3b5fd6491e@mail.gmail.com>
-	<4100c4a70703272157p3101eb9ua791ad9eec679809@mail.gmail.com>
-X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: Re: Two SoC ideas
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6822
+Importance: Normal
+Thread-Index: Acdup6Fp3GWyE7kQS0eIhGHTeSLZFQCmU+2w
+In-Reply-To: <000001c76ea7$8fc6e940$2101a8c0@asinusaureus>
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
+X-detected-kernel: Solaris 9.1
+Subject: Re: I write a patch for Japanese NEC i386 old computers.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,109 +46,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Mar 2007 11:09:11 -0000
+X-List-Received-Date: Wed, 28 Mar 2007 15:29:58 -0000
 
-------=_Part_18323_12555884.1175079996527
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Hello, all.
 
-Your are absolutely right. But I am not an expert on Grub.
+1. name of architecture.
 
-I think the most important that Google SoC gives a student is not money, but
-a opportunity to participate and obtain help.
+In Japan, The 'PC-98' means the NEC PC-9800 series and its compatible
+machines.
+But, In the other country, 'PC98' means a hardware standard set by =
+Microsoft
+and
+a consortium of hardware manufacturers.
+I afraid to mistake, so named as 'NEC98'. But, I do not have a intent to
+persist this name.
 
-On 3/28/07, coly <colyli@gmail.com> wrote:
+2. sharing of code with PC's.
 
-> oh, Shen:
->
-> You hack for your self, not for others. If you enjoy it, just do it.
-> If you want your job to be used widely, try to find better ideas. Do
-> not give up anyway :-)
->
-> Coly
->
-> 2007/3/28, Wei Shen <cquark@gmail.com>:
-> > Hi,
-> >
-> > Since it seems that few people like my ideas, I have not apply for them
-> as
-> > SoC projects.
-> >
-> > If you think they are helpful. I will still try working on them.
-> >
-> > Regards,
-> >
-> > Wei
-> >
-> >
-> > On 3/23/07, Wei Shen <cquark@gmail.com> wrote:
-> > >
-> > >
-> > > Hi,
-> > > I have two ideas and wonder whether they are welcome as SoC projects.
-> > >
-> > > 1) Simple file editing
-> > >
-> > > I think it is useful to add file edit function to Grub. Thus, if an OS
-> > config file which is required to boot the OS successfully is mistakenly
-> > written, we can still correct it in Grub and need not to reboot from the
-> > floppy or cdrom just for the correcting.
-> > > I know it would greately increase the complexity of Grub to support a
-> > writable file system. However, if file writing does not change the block
-> > counts of a file, things are much simpler. Since most config files are
-> small
-> > (occupying only one block), I think the solution will work.
-> > >
-> > > 2) addr option for module command
-> > >
-> > > Add nn option: "addr = value" to the module command. If the addr
-> option is
-> > specified, Grub will load the module to address value instead of the
-> default
-> > address.
-> > >
-> > > Regards,
-> > >
-> > > Wei Shen
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > http://lists.gnu.org/mailman/listinfo/grub-devel
-> >
-> >
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Sharing of code with PC's bring me several problems.
+Firstly, In this time, My patch includes a lot of PC's code. But amount =
+of
+the PC-9800 depended code will increase.
+Secondaly, when changes PC's depended code, PC-9800 code shuld change =
+also.
+I think GRUB2 is next generation
+of GRUB, not on the stable.
 
-------=_Part_18323_12555884.1175079996527
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+3. known bugs/problems of patches in this time.
 
-<div><span class="gmail_quote">Your are absolutely right. But I am not an expert on Grub.</span></div>
-<div><span class="gmail_quote"></span>&nbsp;</div>
-<div><span class="gmail_quote">I think&nbsp;the most&nbsp;important that&nbsp;Google SoC&nbsp;gives a student is not money, but a opportunity to participate and obtain help.</span></div>
-<div><span class="gmail_quote"></span>&nbsp;</div>
-<div><span class="gmail_quote">On 3/28/07, <b class="gmail_sendername">coly</b> &lt;<a href="mailto:colyli@gmail.com">colyli@gmail.com</a>&gt; wrote:</span></div>
-<blockquote class="gmail_quote" style="PADDING-LEFT: 1ex; MARGIN: 0px 0px 0px 0.8ex; BORDER-LEFT: #ccc 1px solid">oh, Shen:<br><br>You hack for your self, not for others. If you enjoy it, just do it.<br>If you want your job to be used widely, try to find better ideas. Do
-<br>not give up anyway :-)<br><br>Coly<br><br>2007/3/28, Wei Shen &lt;<a href="mailto:cquark@gmail.com">cquark@gmail.com</a>&gt;:<br>&gt; Hi,<br>&gt;<br>&gt; Since it seems that few people like my ideas, I have not apply for them as
-<br>&gt; SoC projects.<br>&gt;<br>&gt; If you think they are helpful. I will still try working on them.<br>&gt;<br>&gt; Regards,<br>&gt;<br>&gt; Wei<br>&gt;<br>&gt;<br>&gt; On 3/23/07, Wei Shen &lt;<a href="mailto:cquark@gmail.com">
-cquark@gmail.com</a>&gt; wrote:<br>&gt; &gt;<br>&gt; &gt;<br>&gt; &gt; Hi,<br>&gt; &gt; I have two ideas and wonder whether they are welcome as SoC projects.<br>&gt; &gt;<br>&gt; &gt; 1) Simple file editing<br>&gt; &gt;<br>
-&gt; &gt; I think it is useful to add file edit function to Grub. Thus, if an OS<br>&gt; config file which is required to boot the OS successfully is mistakenly<br>&gt; written, we can still correct it in Grub and need not to reboot from the
-<br>&gt; floppy or cdrom just for the correcting.<br>&gt; &gt; I know it would greately increase the complexity of Grub to support a<br>&gt; writable file system. However, if file writing does not change the block<br>&gt; counts of a file, things are much simpler. Since most config files are small
-<br>&gt; (occupying only one block), I think the solution will work.<br>&gt; &gt;<br>&gt; &gt; 2) addr option for module command<br>&gt; &gt;<br>&gt; &gt; Add nn option: &quot;addr = value&quot; to the module command. If the addr option is
-<br>&gt; specified, Grub will load the module to address value instead of the default<br>&gt; address.<br>&gt; &gt;<br>&gt; &gt; Regards,<br>&gt; &gt;<br>&gt; &gt; Wei Shen<br>&gt;<br>&gt;<br>&gt; _______________________________________________
-<br>&gt; Grub-devel mailing list<br>&gt; <a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br>&gt; <a href="http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
-&gt;<br>&gt;<br><br><br>_______________________________________________<br>Grub-devel mailing list<br><a href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br><a href="http://lists.gnu.org/mailman/listinfo/grub-devel">
-http://lists.gnu.org/mailman/listinfo/grub-devel</a><br></blockquote><br>
+* Scroll routine of console has a bug, bares trashes on the lowest line.
+Should fix.
+* Remains code of VGA and VBE, I'll replace to PC-9800 graphics routine.
+* In the high-rezo mode, I do not have tested, not have any datasheet =
+and
+machine.
+   (NEC released a few high-rezo supported machines, so this is little
+problem.)
+* Algorythm of transfering from LBA to CHS, I have trusted the answer of
+BIOS. Should compute myself.(difficult)
+* SASI/ATAPI device is not supported, should support this.(difficult)
+* Listing devices by 'ls' command. when exists not-ready removable =
+device,
+its command ends with fail.
+* cannot boot the FreeBSD(pc98). Should fix.
+* 'play' command is not tested.
+* On booting the Linux with framebuffer console,  cannot display =
+correctly.
+* First NEC PC-9801, PC-9801E, PC-9801F, and PC-9801M are not supported.
+Support those.(not a big problem.)
 
-------=_Part_18323_12555884.1175079996527--
+4. Wish to discuss.
+
+* Support of different sector-sizes, MO(Magneto Optical) disk uses
+512/1024/2048 b/s(bytes per sector).
+  CD-ROM uses 2048 b/s, FD of formatted by PC-9800 series often uses =
+1024
+b/s, Old OS uses 256/128 b/s.
+* When doing 'chainloader' command, the all disk devices cannot use via
+'dev.c',
+  because of doing 'grub_loader_unload_func'  on 'grub_loader_set'.
+  I think it is disirable to do 'grub_loader_unload_func' on =
+'grub_*_boot'.
+
+I try to fix this patches, and disclose in future.
+
+Regard,
+
+--=20
+ Hitoshi Ozeki h-ozeki@ck2.so-net.ne.jp
+
+
 
 
