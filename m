@@ -1,44 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HWdXp-0005ml-5R
-	for mharc-grub-devel@gnu.org; Wed, 28 Mar 2007 15:10:53 -0400
+	id 1HWdoD-0003eP-Gg
+	for mharc-grub-devel@gnu.org; Wed, 28 Mar 2007 15:27:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HWdXn-0005iH-2a
-	for grub-devel@gnu.org; Wed, 28 Mar 2007 15:10:51 -0400
+	id 1HWdoB-0003Wu-3B
+	for grub-devel@gnu.org; Wed, 28 Mar 2007 15:27:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HWdXk-0005ao-VW
-	for grub-devel@gnu.org; Wed, 28 Mar 2007 15:10:50 -0400
+	id 1HWdoA-0003TR-1G
+	for grub-devel@gnu.org; Wed, 28 Mar 2007 15:27:46 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HWdXk-0005aI-Mt
-	for grub-devel@gnu.org; Wed, 28 Mar 2007 14:10:48 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HWdo9-0003TB-Tg
+	for grub-devel@gnu.org; Wed, 28 Mar 2007 14:27:45 -0500
 Received: from [212.85.152.101] (helo=kotoba.storever.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1HWdVF-00010j-7X
-	for grub-devel@gnu.org; Wed, 28 Mar 2007 15:08:13 -0400
+	(envelope-from <okuji@enbug.org>) id 1HWdle-0004Dd-A8
+	for grub-devel@gnu.org; Wed, 28 Mar 2007 15:25:10 -0400
 Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
 	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 0FA573CF23078
-	for <grub-devel@gnu.org>; Thu, 29 Mar 2007 00:51:07 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id 8A0B93CF23078
+	for <grub-devel@gnu.org>; Thu, 29 Mar 2007 01:08:04 +0200 (CEST)
 Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id B81243CEF9F34
-	for <grub-devel@gnu.org>; Thu, 29 Mar 2007 00:51:06 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id 0E8453CEF9F34
+	for <grub-devel@gnu.org>; Thu, 29 Mar 2007 01:08:04 +0200 (CEST)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 28 Mar 2007 20:08:09 +0100
+Date: Wed, 28 Mar 2007 20:25:06 +0100
 User-Agent: KMail/1.8.2
-References: <e12e59640703230823l6719006blafc599e017b367e3@mail.gmail.com>
-	<4100c4a70703272157p3101eb9ua791ad9eec679809@mail.gmail.com>
-	<e12e59640703280406w35530e8eyc79a856da9f55c95@mail.gmail.com>
-In-Reply-To: <e12e59640703280406w35530e8eyc79a856da9f55c95@mail.gmail.com>
+References: <000001c7714d$8b841c60$030010ac@temjin>
+In-Reply-To: <000001c7714d$8b841c60$030010ac@temjin>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="iso-8859-6"
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200703282108.09722.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.000002, version=0.17.2
+Message-Id: <200703282125.06774.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.000821, version=0.17.2
 X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Two SoC ideas
+Subject: Re: I write a patch for Japanese NEC i386 old computers.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,38 +49,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Mar 2007 19:10:51 -0000
+X-List-Received-Date: Wed, 28 Mar 2007 19:27:47 -0000
 
-On Wednesday 28 March 2007 13:06, Wei Shen wrote:
-> Your are absolutely right. But I am not an expert on Grub.
+On Wednesday 28 March 2007 17:27, Hitoshi Ozeki wrote:
+> 1. name of architecture.
+>
+> In Japan, The 'PC-98' means the NEC PC-9800 series and its compatible
+> machines.
+> But, In the other country, 'PC98' means a hardware standard set by
+> Microsoft and
+> a consortium of hardware manufacturers.
+> I afraid to mistake, so named as 'NEC98'. But, I do not have a intent to
+> persist this name.
 
-Note that nobody is an expert from the beginning.
+It is very difficult to say what name is appropriate. As far as I know, there 
+is no consensus about this. FreeBSD uses "pc98", but I guess this is only 
+because 386BSD(98) used "pc98", which was probably named by Ishii-san or 
+Kojima-san.
 
-> I think the most important that Google SoC gives a student is not money,
-> but a opportunity to participate and obtain help.
+Uhmm, very difficult. You are right, PC98 might be a bit confusing for some 
+people. But NEC98 is unusual to me, and it sounds like excluding Epson's 
+models.
 
-IMHO, SoC has two significant effects.
+For now, I prefer "pc98", because it is at least consistent with FreeBSD.
 
-One of them is definitely money. Money is not a good motivation in software 
-development, but money can allocate your time.
+> 2. sharing of code with PC's.
+>
+> Sharing of code with PC's bring me several problems.
+> Firstly, In this time, My patch includes a lot of PC's code. But amount of
+> the PC-9800 depended code will increase.
 
-The other is advertisement. Even if people do not go to a museum usually, some 
-of them might feel that they want to go, when a special exhibition is 
-planned. SoC has the same effect. Even if people do not look at free software 
-development usually, some of them might feel that they want to participate, 
-when this kind of event is planned.
+Good point. If you think it is hard to share code, please don't try to share 
+too much. Something I really want to avoid is to use a lot of cpp 
+conditionals, only to share code.
 
-Besides these, however, I see no difference between mentees in SoC and other 
-contributors. After all, our project is Free Software. You are always free to 
-take part in our development, whenever you would feel to do so. Help? Yes, we 
-do, as much as we can practically, regardless of whether you are paid or not.
+> Secondaly, when changes PC's depended code, PC-9800 code shuld change also.
+> I think GRUB2 is next generation
+> of GRUB, not on the stable.
 
-I don't know if Jeroen is planning to take some money or not, but I myself did 
-not take any cent of money from last year's SoC. So, from my point of view, 
-there was no real difference between a mentee and another contributor. So I 
-have helped all contributors equally.
+Yes, but I don't think it will change radically. I would like to change the 
+way of reserving memory for GRUB, but this change should not affect so much.
 
-Briefly, your contribution is welcome, no matter whatever you do with SoC.
+> 4. Wish to discuss.
+>
+> * Support of different sector-sizes, MO(Magneto Optical) disk uses
+> 512/1024/2048 b/s(bytes per sector).
+>   CD-ROM uses 2048 b/s, FD of formatted by PC-9800 series often uses 1024
+> b/s, Old OS uses 256/128 b/s.
+
+I think there are two different ways to address this issue. One way is to use  
+variable sector size. This looks elegant, but this affects the disk device 
+API very much. The other is to use fixed sector size, as it is for now, but 
+align boundaries at a device driver level. The latter way is used for GRUB 
+Legacy to support CDROM, and it works well.
+
+I don't know which way is better. What do you think?
+
+> * When doing 'chainloader' command, the all disk devices cannot use via
+> 'dev.c',
+>   because of doing 'grub_loader_unload_func'  on 'grub_loader_set'.
+>   I think it is disirable to do 'grub_loader_unload_func' on 'grub_*_boot'.
+
+Could you elaborate on why this is bad?
 
 Okuji
 
