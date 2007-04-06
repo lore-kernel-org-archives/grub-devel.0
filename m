@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HY7F3-00048e-B9
-	for mharc-grub-devel@gnu.org; Sun, 01 Apr 2007 17:05:37 -0400
+	id 1HZljo-0007Uh-MQ
+	for mharc-grub-devel@gnu.org; Fri, 06 Apr 2007 06:32:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HY7F1-00048R-V0
-	for grub-devel@gnu.org; Sun, 01 Apr 2007 17:05:35 -0400
+	id 1HZljm-0007Ts-U4
+	for grub-devel@gnu.org; Fri, 06 Apr 2007 06:32:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HY7F0-00048F-Fc
-	for grub-devel@gnu.org; Sun, 01 Apr 2007 17:05:35 -0400
+	id 1HZlji-0007S3-E1
+	for grub-devel@gnu.org; Fri, 06 Apr 2007 06:32:10 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HY7F0-00048C-Ad
-	for grub-devel@gnu.org; Sun, 01 Apr 2007 17:05:34 -0400
-Received: from an-out-0708.google.com ([209.85.132.248])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HZljh-0007Rq-SP
+	for grub-devel@gnu.org; Fri, 06 Apr 2007 06:32:06 -0400
+Received: from an-out-0708.google.com ([209.85.132.250])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rob.wilco@gmail.com>) id 1HY7C2-0003yM-Bb
-	for grub-devel@gnu.org; Sun, 01 Apr 2007 17:02:30 -0400
-Received: by an-out-0708.google.com with SMTP id b8so992033ana
-	for <grub-devel@gnu.org>; Sun, 01 Apr 2007 14:02:30 -0700 (PDT)
+	(envelope-from <rob.wilco@gmail.com>) id 1HZlgD-0002Dc-4Q
+	for grub-devel@gnu.org; Fri, 06 Apr 2007 06:28:29 -0400
+Received: by an-out-0708.google.com with SMTP id b8so970549ana
+	for <grub-devel@gnu.org>; Fri, 06 Apr 2007 03:27:04 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	b=c13uyK4HB9efY9QkE3u7E2anmysBceRohongVFNN5cpzc0tYfDbmxEOXVgXwOSTZXvrIB6Zs9GgzY+70pv0uM7ic4VX+uscziEw00ijde6SqkkaStbPv5OqjFX1rzlbJbTgnpkPKhqIPm+JIRVVT7VO1DoJ4r1w1h2kv/CvEgBY=
+	b=ZVZR6fK4HQVQslh9yKMQ1KbvhQu/F9weFaJK/9UwzE6RTaQwdPWw3tMpfXW/XajLoRDitp666r/UkkHsP0wN7prEyqV9J3D6aBioSv8Vrxd45Epzqkvp9wK4X/cQwyk1kx7K/rDiGPo/FNmHqqTm5Q7SZ4+pKDKWz+CEfrOvcbI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
 	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=UmpKXhrhi7nd/IcA+7n4dBrPyhcNFPShYJisuKB2c3ih5z9iqYHWQxIygkoqMcLgpaf+JlEOoDJJbI7mCEmttpsO5uerBZsqqVK1PbSQ8ht5gTSIRC6OSEUNEx7Wb/akOTAAEw+P0jWuY76WxoLnKYIyH+GWy4obcDo9nVPNnrA=
-Received: by 10.100.124.5 with SMTP id w5mr3056493anc.1175461349784;
-	Sun, 01 Apr 2007 14:02:29 -0700 (PDT)
-Received: by 10.100.249.8 with HTTP; Sun, 1 Apr 2007 14:02:29 -0700 (PDT)
-Message-ID: <84ad660e0704011402x5f50f82ah332596dd6cfd7724@mail.gmail.com>
-Date: Sun, 1 Apr 2007 23:02:29 +0200
+	b=uri8LJ13VkZL35VgDAn/SdBWFR4Khvr/krAeiA5ukqCkIzrhKojB2VRKDfxG+PIKphX0tefG70IabLI4dLmSza1HZyPPUkfpafmhljpqJVjUVkA7CjrSnVycUwd3wHbQf41mHpgb7+uksHWyyuuVl2G4x4iNAJK6xVN5QuuMqdo=
+Received: by 10.100.126.2 with SMTP id y2mr1992638anc.1175855224144;
+	Fri, 06 Apr 2007 03:27:04 -0700 (PDT)
+Received: by 10.100.249.15 with HTTP; Fri, 6 Apr 2007 03:27:04 -0700 (PDT)
+Message-ID: <84ad660e0704060327h2951a2day8d44eb2d55d00dee@mail.gmail.com>
+Date: Fri, 6 Apr 2007 12:27:04 +0200
 From: "rob wilco" <rob.wilco@gmail.com>
 To: grub-devel@gnu.org
 MIME-Version: 1.0
 Content-Type: multipart/alternative; 
-	boundary="----=_Part_129782_24465343.1175461349725"
+	boundary="----=_Part_7600_6417330.1175855224104"
 X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: grub 1.95-4 on mac intel mini
+Subject: roles of grub-install and grub-setup?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,85 +46,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Apr 2007 21:05:36 -0000
+X-List-Received-Date: Fri, 06 Apr 2007 10:32:11 -0000
 
-------=_Part_129782_24465343.1175461349725
+------=_Part_7600_6417330.1175855224104
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-Hello List,
+Hello list,
 
-I have difficulties booting linux only on my mini intel mac.
+I want to boot a system laying on lvm, on an intel mac mini, I used :
 
-I am a bit confused with the installation process and can't diagnose exactly
-where the problem comes from.
+# grub-mkimage -o /boot/grub/core.img pc lvm ext2
 
-I upgraded the mac mini firmware and installed boot camp. So now I
-guess grub can use the MBR emulation mode.
+Q1 : Are the cited modules sufficient? Does the 'pc' module means someting
+like BIOS or MBR partition table?
 
-The disk is now partitioned with a /boot (ext2), a / (ext2) and a swap.
-Ultimately I would like to partition only / on lvm and a swap, and boot on
-lvm.
+Q2 : What is the difference between grub-install and grub-setup? What is
+their respective role?
+They both seem to alter the mbr.
+ - I did a checksum of the MBR
+ - then I used grub-setup and the MBR checksum changed
+ - then I used grub-install and the MBR checksum changed again
 
-At the end of the debian installation, I install grub 0.97 which does not
-work on its own. But it is convenient to do this step anyway so that
-/boot/grub is created and especially the file device.map.
+Here are the details
 
-Then, I switch to a console, add the unstable respository to my package
-repository list and install grub2 (1.95-4) and refit on the system.
+# dd if=/dev/sda count=2  2> /dev/null | md5sum
+1e97dbbfd7a2edcffb858318ddf1a554  -
 
-With gptsync from refit, I try to sync the gpt but I get a message saying
-there is no GTP found so no need to resync (!?)
+# grub-setup /dev/sda
+# dd if=/dev/sda count=2  2> /dev/null | md5sum
+a7afaf2c2c65fde00c1696d34def882f  -
 
-Now with grub-probe I try "grub-probe -t fs", "grub-probe -t device" and
-"grub-probe -t drive" (verbose but no error, output seems OK to me)
+# grub-install /dev/sda > /dev/null
+# dd if=/dev/sda count=2  2> /dev/null | md5sum
+1e97dbbfd7a2edcffb858318ddf1a554  -
 
-Then I recreate a core.img: "grub-mkimage -o /boot/grub/core.img pc ext2 lvm
-_chain" and installs grub into the MBR with "grub-setup -r '(hd0,2)'
-'(hd0)'" (verbose but no error).
+# grub-setup /dev/sda
+# dd if=/dev/sda count=2  2> /dev/null | md5sum
+1e97dbbfd7a2edcffb858318ddf1a554  -
 
-When I try to reboot, the mac mini displays the icon of a directory with a
-question mark without finding grub.
+# grub-install /dev/sda > /dev/null
+# dd if=/dev/sda count=2  2> /dev/null | md5sum
+1e97dbbfd7a2edcffb858318ddf1a554  -
 
-I you have any hints on what to do, check or try, I would be happy to read
-it.
+Thanks,
 
-Regards,
-
-------=_Part_129782_24465343.1175461349725
+------=_Part_7600_6417330.1175855224104
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-<div>Hello List,</div>
-<div>&nbsp;</div>
-<div>I have difficulties booting&nbsp;linux only&nbsp;on my mini intel mac.</div>
-<div>&nbsp;</div>
-<div>I am a bit confused with the installation process and can&#39;t diagnose exactly where the problem comes from.</div>
-<div>&nbsp;</div>
-<div>I upgraded the mac mini firmware and installed boot camp. So now I guess&nbsp;grub&nbsp;can use&nbsp;the MBR emulation mode.</div>
-<div>&nbsp;</div>
-<div>The disk&nbsp;is now partitioned with a /boot (ext2), a /&nbsp;(ext2) and a swap. Ultimately I would like to partition only / on lvm and a swap, and boot on lvm.</div>
-<div>&nbsp;</div>
-<div>At the end of the debian installation, I install grub 0.97 which does not work on its own. But it is convenient to do this step anyway so that /boot/grub is created and especially the file device.map.</div>
-<div>&nbsp;</div>
-<div>Then,&nbsp;I switch to a console, add the unstable respository to my package repository list and install grub2 (1.95-4) and refit on the system. </div>
-<div>&nbsp;</div>
-<div>With gptsync from refit, I try to sync the gpt but I get a message saying there is no GTP found so no need to resync (!?)</div>
-<div>&nbsp;</div>
-<div>Now with grub-probe I try &quot;grub-probe -t fs&quot;, &quot;grub-probe -t device&quot; and &quot;grub-probe -t drive&quot; (verbose but no error, output seems OK to me)</div>
-<div>&nbsp;</div>
-<div>Then I recreate a core.img: &quot;grub-mkimage -o /boot/grub/core.img pc ext2 lvm _chain&quot; and installs grub into the MBR with &quot;grub-setup -r &#39;(hd0,2)&#39; &#39;(hd0)&#39;&quot; (verbose but no error).</div>
+Hello list,<br><br>I want to boot a system laying on lvm, on an intel mac mini, I used :<br><br># grub-mkimage -o /boot/grub/core.img pc lvm ext2<br><br>Q1 : Are the cited modules sufficient? Does the &#39;pc&#39; module means someting like BIOS or MBR partition table?
+<br>
+<br>Q2 : What is the difference between grub-install and grub-setup? What is their respective role?<br>They both seem to alter the mbr.<br>&nbsp;- I did a checksum of the MBR <br>&nbsp;- then I used grub-setup and the MBR checksum changed
+<br>&nbsp;- then I used grub-install and the MBR checksum changed again<br><br>Here are the details<br><br># dd if=/dev/sda count=2&nbsp; 2&gt; /dev/null | md5sum<br>1e97dbbfd7a2edcffb858318ddf1a554&nbsp; -
+<br><br># grub-setup /dev/sda<br># dd if=/dev/sda count=2&nbsp; 2&gt; /dev/null | md5sum<br>a7afaf2c2c65fde00c1696d34def882f&nbsp; -<br><br># grub-install /dev/sda &gt; /dev/null<br># dd if=/dev/sda count=2&nbsp; 2&gt; /dev/null | md5sum
+<br>1e97dbbfd7a2edcffb858318ddf1a554&nbsp; -
+<br><br># grub-setup /dev/sda<br># dd if=/dev/sda count=2&nbsp; 2&gt; /dev/null | md5sum<br>1e97dbbfd7a2edcffb858318ddf1a554&nbsp; -<br><br># grub-install /dev/sda &gt; /dev/null<br># dd if=/dev/sda count=2&nbsp; 2&gt; /dev/null | md5sum
+<br>1e97dbbfd7a2edcffb858318ddf1a554&nbsp; -
+<br><br>
+Thanks,<br><br>
 
-<div>&nbsp;</div>
-<div>When I try to reboot, the mac mini displays the icon of a directory with a question mark without finding grub.</div>
-<div>&nbsp;</div>
-<div>I you have any hints on what to do, check or try, I would be happy to read it.</div>
-<div>&nbsp;</div>
-<div>Regards, </div>
-<div>&nbsp;</div>
-
-------=_Part_129782_24465343.1175461349725--
+------=_Part_7600_6417330.1175855224104--
 
 
