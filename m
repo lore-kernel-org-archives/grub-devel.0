@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HbGQC-0005YR-RD
-	for mharc-grub-devel@gnu.org; Tue, 10 Apr 2007 09:30:08 -0400
+	id 1HbGas-0006ME-Va
+	for mharc-grub-devel@gnu.org; Tue, 10 Apr 2007 09:41:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HbGQA-0005YE-Op
-	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:30:06 -0400
+	id 1HbGaq-0006EO-UI
+	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:41:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HbGQ9-0005Y2-A6
-	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:30:06 -0400
+	id 1HbGap-000692-8z
+	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:41:08 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HbGQ9-0005Xy-4p
-	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:30:05 -0400
-Received: from mx52.ms.so-net.ne.jp ([202.238.83.2])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HbGap-00068j-47
+	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:41:07 -0400
+Received: from smtp-vbr4.xs4all.nl ([194.109.24.24])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1HbGMB-00082K-VJ
-	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:26:00 -0400
-Received: from temjin (pddf83a.gifunt01.ap.so-net.ne.jp [218.221.248.58])
-	by mx52.ms.so-net.ne.jp  with ESMTP id l3ADPmWA003641
-	for <grub-devel@gnu.org>; Tue, 10 Apr 2007 22:25:54 +0900 (JST)
-From: "Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Tue, 10 Apr 2007 22:25:55 +0900
-Message-ID: <000101c77b73$c5da1dd0$030010ac@ozeki>
+	(envelope-from <mgerards@xs4all.nl>) id 1HbGWs-00010n-AM
+	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:37:02 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr4.xs4all.nl (8.13.8/8.13.8) with ESMTP id l3ADb0XG043036
+	for <grub-devel@gnu.org>; Tue, 10 Apr 2007 15:37:01 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <e12e59640703230823l6719006blafc599e017b367e3@mail.gmail.com>
+	<4100c4a70703272157p3101eb9ua791ad9eec679809@mail.gmail.com>
+	<e12e59640703280406w35530e8eyc79a856da9f55c95@mail.gmail.com>
+	<200703282108.09722.okuji@enbug.org>
+	<e12e59640703282017p7c5289d7s8f3e2e7e21dc2478@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Tue, 10 Apr 2007 15:41:30 +0200
+In-Reply-To: <e12e59640703282017p7c5289d7s8f3e2e7e21dc2478@mail.gmail.com>
+	(Wei Shen's message of "Thu, 29 Mar 2007 11:17:31 +0800")
+Message-ID: <87wt0kcpo5.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.6822
-In-Reply-To: <200704071509.47164.okuji@enbug.org>
-Importance: Normal
-Thread-Index: Acd5Fg+FJOFgBEmJQLCTItuUdKcRBwCWmFWw
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
-X-detected-kernel: Solaris 9.1
-Subject: RE: I write a patch for Japanese NEC i386 old computers.
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: FreeBSD 4.6-4.9
+Subject: Re: Two SoC ideas
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,34 +49,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Apr 2007 13:30:07 -0000
+X-List-Received-Date: Tue, 10 Apr 2007 13:41:09 -0000
 
-Hello, all.
+"Wei Shen" <cquark@gmail.com> writes:
 
-Okuji-san wrote:
-Nothing is defined in Linux. AFAIK, the patch for Linux does not make =
-any=20
-directory, but just patches existing code.
+Hi,
 
+> A beginer is always afraid of possible coldness, afraid of troubling others,
+> and fears his opinions are too naive.
 
+Don't worry about that.  People don't always have the time when
+replying to an email on the mailinglist or so.  It's normal and don't
+worry about that.
 
-Those pages are Linux porting project. Called as ''Linux/98 project".
-Long ago, called as "Seraphim project". I don't know the origin of its =
-name.
-http://sourceforge.jp/projects/linux98/
-http://linux98.sourceforge.jp/
-http://www.kmc.gr.jp/proj/linux98/
-(written in Japanese language, and this project have slept in now.)
+The best thing to learn is by doing something stupid.  Just come with
+a stupid idea, ugly code, etc.  People will tell you what's wrong with
+it.  Don't be afraid for things like this, you will learn from this.
 
-Linux/98 2.5.67 (bk9) uses 'pc9800' directory.
-Ex) "arch/i386/mach-pc9800"
+> He needs courage to propose own ideas. SoC gives an opportunity and more
+> importantly an excuse, and so he tells himself: I have reasons to
+> "disturb" my mentor and the community, because he is my mentor and they
+> decided to accept my project (though, we all know the holding organization
+> and mentors get no personal benefits).
+>
+> I believe there will still be  many students to apply for SoC, even if
+> Google does not offer their maney.
+>
+> Of course, Google has its own commercial interests. But, it is not of my
+> care.
 
-And Linux/98 2.4.20 (2003/3/2 snapshot) uses it.
-Ex) "arch/i386/boot/pc9800"
+In that case there is no single reason not to contribute.  :-)
 
---=20
- Hitoshi Ozeki h-ozeki@ck2.so-net.ne.jp
-
+--
+Marco
 
 
 
