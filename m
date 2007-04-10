@@ -1,42 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HbGas-0006ME-Va
-	for mharc-grub-devel@gnu.org; Tue, 10 Apr 2007 09:41:11 -0400
+	id 1HbHDZ-0005W0-MB
+	for mharc-grub-devel@gnu.org; Tue, 10 Apr 2007 10:21:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HbGaq-0006EO-UI
-	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:41:08 -0400
+	id 1HbHDX-0005VD-M4
+	for grub-devel@gnu.org; Tue, 10 Apr 2007 10:21:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HbGap-000692-8z
-	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:41:08 -0400
+	id 1HbHDW-0005V1-Pl
+	for grub-devel@gnu.org; Tue, 10 Apr 2007 10:21:07 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HbGap-00068j-47
-	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:41:07 -0400
-Received: from smtp-vbr4.xs4all.nl ([194.109.24.24])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HbHDW-0005Uy-MS
+	for grub-devel@gnu.org; Tue, 10 Apr 2007 10:21:06 -0400
+Received: from mx52.ms.so-net.ne.jp ([202.238.83.2])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1HbGWs-00010n-AM
-	for grub-devel@gnu.org; Tue, 10 Apr 2007 09:37:02 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr4.xs4all.nl (8.13.8/8.13.8) with ESMTP id l3ADb0XG043036
-	for <grub-devel@gnu.org>; Tue, 10 Apr 2007 15:37:01 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <e12e59640703230823l6719006blafc599e017b367e3@mail.gmail.com>
-	<4100c4a70703272157p3101eb9ua791ad9eec679809@mail.gmail.com>
-	<e12e59640703280406w35530e8eyc79a856da9f55c95@mail.gmail.com>
-	<200703282108.09722.okuji@enbug.org>
-	<e12e59640703282017p7c5289d7s8f3e2e7e21dc2478@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 10 Apr 2007 15:41:30 +0200
-In-Reply-To: <e12e59640703282017p7c5289d7s8f3e2e7e21dc2478@mail.gmail.com>
-	(Wei Shen's message of "Thu, 29 Mar 2007 11:17:31 +0800")
-Message-ID: <87wt0kcpo5.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1HbH9Z-0007gy-8w
+	for grub-devel@gnu.org; Tue, 10 Apr 2007 10:17:01 -0400
+Received: from temjin (pddf83a.gifunt01.ap.so-net.ne.jp [218.221.248.58])
+	by mx52.ms.so-net.ne.jp  with ESMTP id l3AEGngd012635
+	for <grub-devel@gnu.org>; Tue, 10 Apr 2007 23:16:54 +0900 (JST)
+From: "Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Tue, 10 Apr 2007 23:16:52 +0900
+Message-ID: <000201c77b7a$e5e9a670$030010ac@ozeki>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: Two SoC ideas
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6822
+Importance: Normal
+Thread-Index: Acd7euA7FVGno6bERheo1ld6lCSbLg==
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
+X-detected-kernel: Solaris 9.1
+Subject: On the mm-debug mode, cannot release the memory.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,39 +45,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Apr 2007 13:41:09 -0000
+X-List-Received-Date: Tue, 10 Apr 2007 14:21:07 -0000
 
-"Wei Shen" <cquark@gmail.com> writes:
+Hello, all.
 
-Hi,
+Please look at line 445 of 'grub-1.95/kern/mm.c'.
 
-> A beginer is always afraid of possible coldness, afraid of troubling others,
-> and fears his opinions are too naive.
+-begin---------------------------------------------------------------------
+void
+grub_debug_free (const char *file, int line, void *ptr)
+{
+  if (grub_mm_debug)
+    grub_printf ("%s:%d: free (%p)\n", file, line, ptr);
+}
+-end-----------------------------------------------------------------------
 
-Don't worry about that.  People don't always have the time when
-replying to an email on the mailinglist or so.  It's normal and don't
-worry about that.
+This code outputs the message. But doesn't release the memory in actually.
 
-The best thing to learn is by doing something stupid.  Just come with
-a stupid idea, ugly code, etc.  People will tell you what's wrong with
-it.  Don't be afraid for things like this, you will learn from this.
+-- 
+ Hitoshi Ozeki h-ozeki@ck2.so-net.ne.jp
 
-> He needs courage to propose own ideas. SoC gives an opportunity and more
-> importantly an excuse, and so he tells himself: I have reasons to
-> "disturb" my mentor and the community, because he is my mentor and they
-> decided to accept my project (though, we all know the holding organization
-> and mentors get no personal benefits).
->
-> I believe there will still be  many students to apply for SoC, even if
-> Google does not offer their maney.
->
-> Of course, Google has its own commercial interests. But, it is not of my
-> care.
-
-In that case there is no single reason not to contribute.  :-)
-
---
-Marco
 
 
 
