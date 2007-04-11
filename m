@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HbfAO-0006zb-Fp
-	for mharc-grub-devel@gnu.org; Wed, 11 Apr 2007 11:55:28 -0400
+	id 1HbfGz-0000nf-IQ
+	for mharc-grub-devel@gnu.org; Wed, 11 Apr 2007 12:02:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HbfAN-0006wP-5q
-	for grub-devel@gnu.org; Wed, 11 Apr 2007 11:55:27 -0400
+	id 1HbfGy-0000nB-3x
+	for grub-devel@gnu.org; Wed, 11 Apr 2007 12:02:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HbfAM-0006uA-Hl
-	for grub-devel@gnu.org; Wed, 11 Apr 2007 11:55:26 -0400
+	id 1HbfGx-0000mq-96
+	for grub-devel@gnu.org; Wed, 11 Apr 2007 12:02:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HbfAM-0006ta-5j
-	for grub-devel@gnu.org; Wed, 11 Apr 2007 11:55:26 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HbfGv-0000mb-9S
+	for grub-devel@gnu.org; Wed, 11 Apr 2007 12:02:14 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hbf6H-0000Pj-Jt
-	for grub-devel@gnu.org; Wed, 11 Apr 2007 11:51:14 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HbfCq-0001pi-9o
+	for grub-devel@gnu.org; Wed, 11 Apr 2007 11:58:01 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Hbf68-0003S6-Vz
-	for grub-devel@gnu.org; Wed, 11 Apr 2007 17:51:06 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HbfCl-0003Sc-Bm
+	for grub-devel@gnu.org; Wed, 11 Apr 2007 17:57:56 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Hbf5k-0001q4-1x
-	for grub-devel@gnu.org; Wed, 11 Apr 2007 17:50:40 +0200
-Date: Wed, 11 Apr 2007 17:50:40 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1HbfCN-0001tM-8r
+	for grub-devel@gnu.org; Wed, 11 Apr 2007 17:57:31 +0200
+Date: Wed, 11 Apr 2007 17:57:31 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070411155040.GA6722@aragorn>
+Message-ID: <20070411155731.GB6722@aragorn>
 References: <20061015101842.GC4265@khazad.dyndns.org>
 	<20061127170016.GA5132@aragorn>
-	<200611280826.48370.okuji@enbug.org>
+	<200611272320.14526.subdino2004@yahoo.fr>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200611280826.48370.okuji@enbug.org>
+In-Reply-To: <200611272320.14526.subdino2004@yahoo.fr>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
@@ -50,55 +50,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Apr 2007 15:55:27 -0000
+X-List-Received-Date: Wed, 11 Apr 2007 16:02:16 -0000
 
-On Tue, Nov 28, 2006 at 08:26:48AM +0100, Yoshinori K. Okuji wrote:
-
-I'm terribly late at repliing here :-) - sorry about that.  It's about lack of
-time, not lack of interest.
-
-> On Monday 27 November 2006 18:00, Robert Millan wrote:
-> > No comments?  Are you interested in getting this into the main grub tree?
-> > In my opinion, since update-grub needs a rewrite it's a good oportunity to
-> > merge this now and unify grub.cfg generation across distributions
-> > (something that wasn't possible with the old update-grub because of
-> > copyright issues).
-> >
+On Mon, Nov 27, 2006 at 11:20:06PM +0100, Vincent Pelletier wrote:
 > > That said, if you don't like the idea then we could proceed adding it in
 > > debian, but that might close the door to merging in the future (maintaining
 > > the script in debian ourselves implies accepting contributions from many
 > > people without any paperwork arrangements).
 > 
-> I describe my own opinion. If others do not agree, let me know.
+> Personally, the way update-grub works on all my applicable debian installs 
+> suits me perfectly.
+
+When you just run it and see it works, everything seems wonderful.  But have
+a look at the code; everyone has been adding their cruft for ages, and it's
+completely unmanageable now.  By taking a modular approach, we can have a
+simple core that is easily maintainable, and unload the responsability for
+modules to the applications they're associated with.
+
+> But as Declan said, it's bad to overwrite the file...
+> I wonder if it could become just a generation of a file which would be 
+> included (or not) by the "main" config file.
+> If that main config file does not exist at all, it could be generated - unless 
+> we consider that a user might want not to have a config file at all.
 > 
-> If the script is generic enough, and other projects are willing to use it, it 
-> is convenient to put it in official versions ("official" means "upstream" in 
-> Debian, but I don't like the term "upstream" very much, BTW). So, in this 
-> case, I accept it. But if it is used only for Debian, I don't think it is 
-> worth doing.
+> I don't know if the current scripting allows this, I haven't put an eye on it 
+> for a looong time.
 
-The script is not Debian-specific in nature, and it can be used by other
-distributors.  Of course, since I wrote it in Debian it's not known to work
-elsewhere, but there's nothing inherently unportable about it.
+I'm not particularly interested about that, but it's trivial to implement it
+later provided that grub scripting supports it.
 
-> I know it is not so nice to put distribution-specific scripts in official 
-> versions with my past experience, because official versions are not always 
-> synchronized with distribution versions, so when a script in an official 
-> version is "outdated" for a distribution, it is necessary to locally patch 
-> the script, and this effort can be quite painful, if you always need to make 
-> patches for every version.
+> Another idea, which I just had while writing this mail :
 > 
-> That's why we don't have the directory "debian" any longer. We had it in GRUB 
-> legacy in version 0.5.92 or something when Gordon was the maintainer of the 
-> GRUB package in Debian. But this became really annoying after Gordon got 
-> inactive, because I had no idea on how to maintain it, as I was not a Debian 
-> user then. And, someone (I think he was Jason Thomas) complained, and I 
-> decided to drop it from the official version.
+> What about putting the .d directory in /boot(/grub) and implementing a 
+> mechanism in grub to be able to handle such configuration directory ?
 
-I understand your concern.  Shouldn't be a problem with update-grub IMHO.
-
-If you're ok with it, I'll refurbish it into a patch against CVS so that you
-can confirm the changes.
+That's not feasible.  The script modules do complex stuff that couldn't
+be done comfortably if we were in kernel-mode C instead of shell scripting
+(check out what my scripts do and you'll see what I mean).
 
 -- 
 Robert Millan
