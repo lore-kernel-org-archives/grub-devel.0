@@ -1,26 +1,26 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hc084-00008L-Ek
-	for mharc-grub-devel@gnu.org; Thu, 12 Apr 2007 10:18:28 -0400
+	id 1Hc0Wr-00058w-0z
+	for mharc-grub-devel@gnu.org; Thu, 12 Apr 2007 10:44:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hc082-00007G-TZ
-	for grub-devel@gnu.org; Thu, 12 Apr 2007 10:18:26 -0400
+	id 1Hc0Wp-00054J-Fs
+	for grub-devel@gnu.org; Thu, 12 Apr 2007 10:44:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hc080-0008VQ-Bd
-	for grub-devel@gnu.org; Thu, 12 Apr 2007 10:18:25 -0400
+	id 1Hc0Wn-0004xU-NT
+	for grub-devel@gnu.org; Thu, 12 Apr 2007 10:44:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hc07z-0008Uz-Fq
-	for grub-devel@gnu.org; Thu, 12 Apr 2007 10:18:23 -0400
-Received: from mx52.ms.so-net.ne.jp ([202.238.83.2])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hc0Wn-0004wr-Jo
+	for grub-devel@gnu.org; Thu, 12 Apr 2007 10:44:01 -0400
+Received: from mx07.ms.so-net.ne.jp ([202.238.82.7])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1Hc03o-0002MC-1A
-	for grub-devel@gnu.org; Thu, 12 Apr 2007 10:14:04 -0400
+	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1Hc0Sb-00061U-Uy
+	for grub-devel@gnu.org; Thu, 12 Apr 2007 10:39:42 -0400
 Received: from temjin (pddf819.gifunt01.ap.so-net.ne.jp [218.221.248.25])
-	by mx52.ms.so-net.ne.jp  with ESMTP id l3CEDaZi020750
-	for <grub-devel@gnu.org>; Thu, 12 Apr 2007 23:13:50 +0900 (JST)
+	by mx07.ms.so-net.ne.jp  with ESMTP id l3CEdIGP017066
+	for <grub-devel@gnu.org>; Thu, 12 Apr 2007 23:39:32 +0900 (JST)
 From: "Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp>
 To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Thu, 12 Apr 2007 23:13:55 +0900
-Message-ID: <000001c77d0c$d51a7930$030010ac@ozeki>
+Date: Thu, 12 Apr 2007 23:39:39 +0900
+Message-ID: <000001c77d10$6c377130$030010ac@ozeki>
 MIME-Version: 1.0
 Content-Type: text/plain;
 	charset="us-ascii"
@@ -29,10 +29,11 @@ X-Priority: 3 (Normal)
 X-MSMail-Priority: Normal
 X-Mailer: Microsoft Outlook, Build 10.0.6822
 Importance: Normal
-Thread-Index: Acd9DMx1/PLZmetNREOJk54yqjTyfg==
+Thread-Index: Acd8mAXyNkqWTKk+Rwu89slEaa3tAgAdv37w
+In-Reply-To: <1176337056.10119.2.camel@diesel>
 X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
 X-detected-kernel: Solaris 9.1
-Subject: When PC BIOS reports overlapped memory regions, GRUB2 works wrong.
+Subject: RE: On the mm-debug mode, cannot release the memory.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,60 +46,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Apr 2007 14:18:27 -0000
+X-List-Received-Date: Thu, 12 Apr 2007 14:44:03 -0000
 
-Hello, all
+Hello,
 
+From: Hollis Blanchard
+	> Please look at line 445 of 'grub-1.95/kern/mm.c'.
+	I hit this problem too, and it has been fixed in CVS.
 
-Please look at 'grub-1.95/kern/i386/pc/init.c'.
-
--begin----------------------------------
-  /* Merge overlaps.  */
-  for (i = 0; i < num_regions - 1; i++)
-    if (mem_regions[i].addr + mem_regions[i].size >= mem_regions[i +
-1].addr)
-      {
-	j = i + 1;
-	
-	if (mem_regions[i].addr + mem_regions[i].size
-	    < mem_regions[j].addr + mem_regions[j].size)
-	  mem_regions[i].size = (mem_regions[j].addr + mem_regions[j].size
-				 - mem_regions[i].addr);
-
-	grub_memmove (mem_regions + j, mem_regions + j + 1,
-		      (num_regions - j - 1) * sizeof (struct mem_region));
-	i--;
-      }
--end------------------------------------
-
-This cord merges overlapped memory regions.
-However, the number of regions do not decrease though I merged it.
-
-I write below a more right code.
-
--begin----------------------------------
-  /* Merge overlaps.  */
-  for (i = 0; i < num_regions - 1; i++)
-    if (mem_regions[i].addr + mem_regions[i].size >= mem_regions[i +
-1].addr)
-      {
-	j = i + 1;
-	
-	if (mem_regions[i].addr + mem_regions[i].size
-	    < mem_regions[j].addr + mem_regions[j].size)
-	  mem_regions[i].size = (mem_regions[j].addr + mem_regions[j].size
-				 - mem_regions[i].addr);
-
-	grub_memmove (mem_regions + j, mem_regions + j + 1,
-		      (num_regions - j - 1) * sizeof (struct mem_region));
-	i--;
-	num_regions--;
-      }
--end------------------------------------
-
-
--- 
- Hitoshi Ozeki h-ozeki@ck2.so-net.ne.jp
+Sorry, I don't have used CVS. Let me study harder.
 
 
 
