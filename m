@@ -1,46 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HdnmI-0005WX-Md
-	for mharc-grub-devel@gnu.org; Tue, 17 Apr 2007 09:31:26 -0400
+	id 1HdsXP-0001dN-Ia
+	for mharc-grub-devel@gnu.org; Tue, 17 Apr 2007 14:36:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HdnmG-0005UW-Ay
-	for grub-devel@gnu.org; Tue, 17 Apr 2007 09:31:24 -0400
+	id 1HdsXN-0001d8-0O
+	for grub-devel@gnu.org; Tue, 17 Apr 2007 14:36:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HdnmD-0005Rp-6h
-	for grub-devel@gnu.org; Tue, 17 Apr 2007 09:31:23 -0400
+	id 1HdsXL-0001cv-SG
+	for grub-devel@gnu.org; Tue, 17 Apr 2007 14:36:20 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HdnmC-0005Rl-Sl
-	for grub-devel@gnu.org; Tue, 17 Apr 2007 09:31:20 -0400
-Received: from mail.freedom.ind.br ([201.35.65.90] helo=freedom.ind.br)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HdsXL-0001cs-N1
+	for grub-devel@gnu.org; Tue, 17 Apr 2007 14:36:19 -0400
+Received: from mx09.ms.so-net.ne.jp ([202.238.82.9])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <otavio@freedom.ind.br>) id 1HdnhT-0004Hu-66
-	for grub-devel@gnu.org; Tue, 17 Apr 2007 09:26:27 -0400
-Received: from freedom.ind.br (localhost [127.0.0.1])
-	by freedom.ind.br (Postfix) with ESMTP id 5EF3B91A74
-	for <grub-devel@gnu.org>; Tue, 17 Apr 2007 10:26:25 -0300 (BRT)
-Received: from lab.ossystems.com.br (localhost [127.0.0.1])
-	by freedom.ind.br (Postfix) with SMTP id 1DA0891A5F
-	for <grub-devel@gnu.org>; Tue, 17 Apr 2007 10:26:25 -0300 (BRT)
-Received: from 10.1.0.243 ([10.1.0.243] helo=lab.ossystems.com.br) by
-	mail.freedom.ind.br; 17 Apr 2007 10:26:24 -0300
-Received: (nullmailer pid 5177 invoked by uid 1000);
-	Tue, 17 Apr 2007 13:26:24 -0000
-From: Otavio Salvador <otavio@debian.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Organization: O.S. Systems Ltda.
-References: <20061015101842.GC4265@khazad.dyndns.org>
-	<20061127170016.GA5132@aragorn> <200611280826.48370.okuji@enbug.org>
-	<20070411155040.GA6722@aragorn> <20070417124954.GA28437@aragorn>
-X-URL: http://www.debian.org/~otavio/
-X-Attribution: O.S.
-Date: Tue, 17 Apr 2007 10:26:24 -0300
-In-Reply-To: <20070417124954.GA28437@aragorn> (Robert Millan's message of
-	"Tue, 17 Apr 2007 14:49:54 +0200")
-Message-ID: <87lkgrb08v.fsf@lab.ossystems.com.br>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/22.0.95 (gnu/linux)
+	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1HdsSa-0003sL-Ct
+	for grub-devel@gnu.org; Tue, 17 Apr 2007 14:31:24 -0400
+Received: from temjin (pddf8b9.gifunt01.ap.so-net.ne.jp [218.221.248.185])
+	by mx09.ms.so-net.ne.jp  with ESMTP id l3HIVFi7029960
+	for <grub-devel@gnu.org>; Wed, 18 Apr 2007 03:31:19 +0900 (JST)
+From: "Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Wed, 18 Apr 2007 03:31:32 +0900
+Message-ID: <000001c7811e$9f928490$030010ac@ozeki>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-kernel: Linux 2.6 (newer, 3)
-Subject: Re: update-grub2 patch
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6822
+Importance: Normal
+Thread-Index: AceAIaL7MEiWUYpAQv+bjSOx/aZPaQAS94+A
+In-Reply-To: <87y7ksqza5.fsf@gnu.org>
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
+X-detected-kernel: Solaris 9.1
+Subject: RE: GRUB 1.95 cannot read the ufs filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,23 +46,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Apr 2007 13:31:24 -0000
+X-List-Received-Date: Tue, 17 Apr 2007 18:36:21 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+Hello, all.
 
-> Here's my patch.  Let me know if it's ok for commit.
+	Johan Rydberg wrote:
+	> GRUB 1.95 cannot read the ufs filesystem.
+	> This patch fixes this problem, and make it a bit better.
+	Could you maybe point out the problem for us? =20
+	Personally, I think the use of pointers make the code more complex.
 
-It looks OK. After commiting it we can start to try to push "plugins"
-for others like Xen.
+At first, When we use the 'strcmp' for the purpose of comparision =
+C-strings,
+It requires to terminate with the NIL sentry('\0').
 
--- 
-        O T A V I O    S A L V A D O R
----------------------------------------------
- E-mail: otavio@debian.org      UIN: 5906116
- GNU/Linux User: 239058     GPG ID: 49A5F855
- Home Page: http://otavio.ossystems.com.br
----------------------------------------------
-"Microsoft sells you Windows ... Linux gives
- you the whole house."
+----begin-------------------------------
+grub_ufs_find_file (struct grub_ufs_data *data, const char *path)
+{
+  char fpath[grub_strlen (path)];  <-- not enough.
+  char *name =3D fpath;
+  char *next;
+  unsigned int pos =3D 0;
+  int dirino;
+ =20
+  grub_strncpy (fpath, path, grub_strlen (path));   <--without NIL.
+----end---------------------------------
+
+From the manpage of 'strncpy(3)':
+       The  strcpy()  function  copies the string pointed to by src
+(including
+       the terminating `\0' character) to the array pointed to by  dest.
+The
+       strings  may not overlap, and the destination string dest must be
+large
+       enough to receive the copy.
+
+       The strncpy() function is similar, except that not more than n =
+bytes
+of
+       src  are copied. Thus, if there is no null byte among the first n
+bytes
+       of src, the result will not be null-terminated.
+
+At second, However we have the filepath in 'const char* path',
+The original code copies the filepath. It wastes the processor time.
+
+If you think the use of pointers makes complex,
+I recommend to use array and index.
+
+In addition, ufs filesystem has no label.
+
+----begin-------------------------------
+static struct grub_fs grub_ufs_fs =3D
+  {
+    .name =3D "ufs",
+    .dir =3D grub_ufs_dir,
+    .open =3D grub_ufs_open,
+    .read =3D grub_ufs_read,
+    .close =3D grub_ufs_close,
+    .label =3D grub_ufs_label,
+    .next =3D 0
+  };
+----end---------------------------------
+
+The '.label' should set to 0.
+On the original code, The 'label' function returns the invalid pointer,
+so the 'ls -l' command gets wrong.
+
+--=20
+Regard,
+ Hitoshi Ozeki
+
+
 
 
