@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HdsXP-0001dN-Ia
-	for mharc-grub-devel@gnu.org; Tue, 17 Apr 2007 14:36:23 -0400
+	id 1He7g4-0002Qc-9R
+	for mharc-grub-devel@gnu.org; Wed, 18 Apr 2007 06:46:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HdsXN-0001d8-0O
-	for grub-devel@gnu.org; Tue, 17 Apr 2007 14:36:21 -0400
+	id 1He7g2-0002QP-Ke
+	for grub-devel@gnu.org; Wed, 18 Apr 2007 06:46:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HdsXL-0001cv-SG
-	for grub-devel@gnu.org; Tue, 17 Apr 2007 14:36:20 -0400
+	id 1He7fz-0002Q4-S9
+	for grub-devel@gnu.org; Wed, 18 Apr 2007 06:46:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HdsXL-0001cs-N1
-	for grub-devel@gnu.org; Tue, 17 Apr 2007 14:36:19 -0400
-Received: from mx09.ms.so-net.ne.jp ([202.238.82.9])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1He7fz-0002Q1-LH
+	for grub-devel@gnu.org; Wed, 18 Apr 2007 06:46:15 -0400
+Received: from mxfep04.bredband.com ([195.54.107.79])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1HdsSa-0003sL-Ct
-	for grub-devel@gnu.org; Tue, 17 Apr 2007 14:31:24 -0400
-Received: from temjin (pddf8b9.gifunt01.ap.so-net.ne.jp [218.221.248.185])
-	by mx09.ms.so-net.ne.jp  with ESMTP id l3HIVFi7029960
-	for <grub-devel@gnu.org>; Wed, 18 Apr 2007 03:31:19 +0900 (JST)
-From: "Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Wed, 18 Apr 2007 03:31:32 +0900
-Message-ID: <000001c7811e$9f928490$030010ac@ozeki>
+	(envelope-from <jrydberg@gnu.org>) id 1He7b9-00044z-NS
+	for grub-devel@gnu.org; Wed, 18 Apr 2007 06:41:16 -0400
+Received: from ironport2.bredband.com ([195.54.107.84] [195.54.107.84])
+	by mxfep04.bredband.com with ESMTP id
+	<20070418104109.YOTF2732.mxfep04.bredband.com@ironport2.bredband.com>
+	for <grub-devel@gnu.org>; Wed, 18 Apr 2007 12:41:09 +0200
+Received: from c-e8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
+	localhost.localdomain) ([213.113.223.232])
+	by ironport2.bredband.com with ESMTP; 18 Apr 2007 12:41:04 +0200
+From: Johan Rydberg <jrydberg@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <000001c7811e$9f928490$030010ac@ozeki>
+Date: Wed, 18 Apr 2007 12:48:31 +0200
+In-Reply-To: <000001c7811e$9f928490$030010ac@ozeki> (Hitoshi Ozeki's message
+	of "Wed, 18 Apr 2007 03:31:32 +0900")
+Message-ID: <87hcreq7pc.fsf@gnu.org>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.6822
-Importance: Normal
-Thread-Index: AceAIaL7MEiWUYpAQv+bjSOx/aZPaQAS94+A
-In-Reply-To: <87y7ksqza5.fsf@gnu.org>
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
-X-detected-kernel: Solaris 9.1
-Subject: RE: GRUB 1.95 cannot read the ufs filesystem
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+X-detected-kernel: Solaris 8 (1)
+Subject: Re: GRUB 1.95 cannot read the ufs filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,77 +46,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Apr 2007 18:36:21 -0000
+X-List-Received-Date: Wed, 18 Apr 2007 10:46:19 -0000
 
-Hello, all.
+--=-=-=
+Content-Transfer-Encoding: quoted-printable
 
-	Johan Rydberg wrote:
-	> GRUB 1.95 cannot read the ufs filesystem.
-	> This patch fixes this problem, and make it a bit better.
-	Could you maybe point out the problem for us? =20
-	Personally, I think the use of pointers make the code more complex.
+"Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp> writes:
 
-At first, When we use the 'strcmp' for the purpose of comparision =
-C-strings,
-It requires to terminate with the NIL sentry('\0').
+> At first, When we use the 'strcmp' for the purpose of comparision C-strin=
+gs,
+> It requires to terminate with the NIL sentry('\0').
+>
+> ----begin-------------------------------
+> grub_ufs_find_file (struct grub_ufs_data *data, const char *path)
+> {
+>   char fpath[grub_strlen (path)];  <-- not enough.
+>   char *name =3D fpath;
+>   char *next;
+>   unsigned int pos =3D 0;
+>   int dirino;
+>=20=20=20
+>   grub_strncpy (fpath, path, grub_strlen (path));   <--without NIL.
+> ----end---------------------------------
 
-----begin-------------------------------
-grub_ufs_find_file (struct grub_ufs_data *data, const char *path)
-{
-  char fpath[grub_strlen (path)];  <-- not enough.
-  char *name =3D fpath;
-  char *next;
-  unsigned int pos =3D 0;
-  int dirino;
- =20
-  grub_strncpy (fpath, path, grub_strlen (path));   <--without NIL.
-----end---------------------------------
+It feels easier to just add +1 at both the location.  Can anyone else
+comment on this, please?
 
-From the manpage of 'strncpy(3)':
-       The  strcpy()  function  copies the string pointed to by src
-(including
-       the terminating `\0' character) to the array pointed to by  dest.
-The
-       strings  may not overlap, and the destination string dest must be
-large
-       enough to receive the copy.
+> The '.label' should set to 0.
+> On the original code, The 'label' function returns the invalid pointer,
+> so the 'ls -l' command gets wrong.
 
-       The strncpy() function is similar, except that not more than n =
-bytes
-of
-       src  are copied. Thus, if there is no null byte among the first n
-bytes
-       of src, the result will not be null-terminated.
+Marco?
 
-At second, However we have the filepath in 'const char* path',
-The original code copies the filepath. It wastes the processor time.
+~j
 
-If you think the use of pointers makes complex,
-I recommend to use array and index.
+--=-=-=
+Content-Type: application/pgp-signature
 
-In addition, ufs filesystem has no label.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
 
-----begin-------------------------------
-static struct grub_fs grub_ufs_fs =3D
-  {
-    .name =3D "ufs",
-    .dir =3D grub_ufs_dir,
-    .open =3D grub_ufs_open,
-    .read =3D grub_ufs_read,
-    .close =3D grub_ufs_close,
-    .label =3D grub_ufs_label,
-    .next =3D 0
-  };
-----end---------------------------------
-
-The '.label' should set to 0.
-On the original code, The 'label' function returns the invalid pointer,
-so the 'ls -l' command gets wrong.
-
---=20
-Regard,
- Hitoshi Ozeki
-
-
+iD8DBQBGJfeC3CqIy3K3X2ERAoRjAJ0Z5nuuyvZOOXsbZYRYI8AOZdppQwCg4lJC
+XCrz+QQ3HXF9ehmw7pTL8XA=
+=5l06
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
