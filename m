@@ -1,39 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1He7gU-0002aH-07
-	for mharc-grub-devel@gnu.org; Wed, 18 Apr 2007 06:46:46 -0400
+	id 1HeD7V-00078w-Pk
+	for mharc-grub-devel@gnu.org; Wed, 18 Apr 2007 12:35:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1He7gS-0002ZU-DX
-	for grub-devel@gnu.org; Wed, 18 Apr 2007 06:46:44 -0400
+	id 1HeD7U-00076c-6S
+	for grub-devel@gnu.org; Wed, 18 Apr 2007 12:35:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1He7gQ-0002Yb-US
-	for grub-devel@gnu.org; Wed, 18 Apr 2007 06:46:44 -0400
+	id 1HeD7R-00072P-DW
+	for grub-devel@gnu.org; Wed, 18 Apr 2007 12:34:59 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1He7gQ-0002YY-Lb
-	for grub-devel@gnu.org; Wed, 18 Apr 2007 06:46:42 -0400
-Received: from mxfep04.bredband.com ([195.54.107.79])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HeD7Q-000721-Uh
+	for grub-devel@gnu.org; Wed, 18 Apr 2007 12:34:57 -0400
+Received: from an-out-0708.google.com ([209.85.132.249])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jrydberg@gnu.org>) id 1He7ba-0004AZ-O6
-	for grub-devel@gnu.org; Wed, 18 Apr 2007 06:41:43 -0400
-Received: from ironport2.bredband.com ([195.54.107.84] [195.54.107.84])
-	by mxfep04.bredband.com with ESMTP id
-	<20070418104126.YOXU2732.mxfep04.bredband.com@ironport2.bredband.com>
-	for <grub-devel@gnu.org>; Wed, 18 Apr 2007 12:41:26 +0200
-Received: from c-e8df71d5.029-19-73746f13.cust.bredbandsbolaget.se (HELO
-	localhost.localdomain) ([213.113.223.232])
-	by ironport2.bredband.com with ESMTP; 18 Apr 2007 12:41:21 +0200
-From: Johan Rydberg <jrydberg@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <000001c7811e$9f928490$030010ac@ozeki> (Hitoshi Ozeki's message
-	of "Wed, 18 Apr 2007 03:31:32 +0900")
-References: <000001c7811e$9f928490$030010ac@ozeki>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
-Date: Wed, 18 Apr 2007 12:49:48 +0200
-Message-ID: <87fy6yq7n7.fsf@gnu.org>
+	(envelope-from <phueper@hueper.net>) id 1HeD2Z-0008IP-GS
+	for grub-devel@gnu.org; Wed, 18 Apr 2007 12:29:55 -0400
+Received: by an-out-0708.google.com with SMTP id b8so239580ana
+	for <grub-devel@gnu.org>; Wed, 18 Apr 2007 09:29:53 -0700 (PDT)
+Received: by 10.100.96.9 with SMTP id t9mr489078anb.1176913792954;
+	Wed, 18 Apr 2007 09:29:52 -0700 (PDT)
+Received: by 10.100.137.6 with HTTP; Wed, 18 Apr 2007 09:29:52 -0700 (PDT)
+Message-ID: <b5765cdf0704180929n2639b99eyba24c625feb83fd4@mail.gmail.com>
+Date: Wed, 18 Apr 2007 18:29:52 +0200
+From: "Pattrick Hueper" <phueper@hueper.net>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha1; protocol="application/pgp-signature"
-X-detected-kernel: Solaris 8 (1)
-Subject: Re: GRUB 1.95 cannot read the ufs filesystem
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_104217_32080485.1176913792909"
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: Issue in cvs kern/elf.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,50 +40,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Apr 2007 10:46:44 -0000
+X-List-Received-Date: Wed, 18 Apr 2007 16:35:00 -0000
 
---=-=-=
-Content-Transfer-Encoding: quoted-printable
+------=_Part_104217_32080485.1176913792909
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-"Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp> writes:
+Hi all,
 
-> At first, When we use the 'strcmp' for the purpose of comparision C-strin=
-gs,
-> It requires to terminate with the NIL sentry('\0').
->
-> ----begin-------------------------------
-> grub_ufs_find_file (struct grub_ufs_data *data, const char *path)
-> {
->   char fpath[grub_strlen (path)];  <-- not enough.
->   char *name =3D fpath;
->   char *next;
->   unsigned int pos =3D 0;
->   int dirino;
->=20=20=20
->   grub_strncpy (fpath, path, grub_strlen (path));   <--without NIL.
-> ----end---------------------------------
+testing grub2 on a 64bit platform i found an issue in kern/elf.c method
+grub_elf64_load.
 
-It feels easier to just add +1 at both the location.  Can anyone else
-comment on this, please?
+There are parentheses missing after the compare of read bytes and expected
+filesize causing the load to always fail with GRUB_ERR_BAD_OS.
 
-> The '.label' should set to 0.
-> On the original code, The 'label' function returns the invalid pointer,
-> so the 'ls -l' command gets wrong.
+Here is the cvs patch that fixed the issue for me:
 
-Marco?
+Index: kern/elf.c
+===================================================================
+RCS file: /cvsroot/grub/grub2/kern/elf.c,v
+retrieving revision 1.5
+diff -u -r1.5 elf.c
+--- kern/elf.c  20 Feb 2007 22:46:12 -0000      1.5
++++ kern/elf.c  18 Apr 2007 09:02:44 -0000
+@@ -432,12 +432,14 @@
+        grub_ssize_t read;
+        read = grub_file_read (elf->file, (void *) load_addr,
+phdr->p_filesz);
+        if (read != (grub_ssize_t) phdr->p_filesz)
+-         /* XXX How can we free memory from `load_hook'?  */
+-         grub_error_push ();
+-         return grub_error (GRUB_ERR_BAD_OS,
+-                            "Couldn't read segment from file: "
+-                            "wanted 0x%lx bytes; read 0x%lx bytes.",
+-                            phdr->p_filesz, read);
++          {
++           /* XXX How can we free memory from `load_hook'?  */
++           grub_error_push ();
++           return grub_error (GRUB_ERR_BAD_OS,
++                            "Couldn't read segment from file: "
++                            "wanted 0x%lx bytes; read 0x%lx bytes.",
++                            phdr->p_filesz, read);
++          }
+       }
 
-~j
+     if (phdr->p_filesz < phdr->p_memsz)
 
---=-=-=
-Content-Type: application/pgp-signature
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2.2 (GNU/Linux)
+Best Regards, Pattrick
 
-iD8DBQBGJffP3CqIy3K3X2ERAlkMAKC4ngAo911NAFke1qVg+36HgeIJwQCgmAdX
-jps/OHYpdL9HCCxaaV8XHwk=
-=PL0x
------END PGP SIGNATURE-----
---=-=-=--
+------=_Part_104217_32080485.1176913792909
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+Hi all,<br><br>testing grub2 on a 64bit platform i found an issue in kern/elf.c method grub_elf64_load.<br><br>There are parentheses missing after the compare of read bytes and expected filesize causing the load to always fail with GRUB_ERR_BAD_OS.
+<br><br>Here is the cvs patch that fixed the issue for me:<br><br>Index: kern/elf.c<br>===================================================================<br>RCS file: /cvsroot/grub/grub2/kern/elf.c,v<br>retrieving revision 
+1.5<br>diff -u -r1.5 elf.c<br>--- kern/elf.c&nbsp; 20 Feb 2007 22:46:12 -0000&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1.5<br>+++ kern/elf.c&nbsp; 18 Apr 2007 09:02:44 -0000<br>@@ -432,12 +432,14 @@<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grub_ssize_t read;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; read = grub_file_read (elf-&gt;file, (void *) load_addr, phdr-&gt;p_filesz);
+<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (read != (grub_ssize_t) phdr-&gt;p_filesz)<br>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /* XXX How can we free memory from `load_hook&#39;?&nbsp; */<br>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grub_error_push ();<br>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return grub_error (GRUB_ERR_BAD_OS,<br>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot;Couldn&#39;t read segment from file: &quot;
+<br>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot;wanted 0x%lx bytes; read 0x%lx bytes.&quot;,<br>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; phdr-&gt;p_filesz, read);<br>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; {<br>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /* XXX How can we free memory from `load_hook&#39;?&nbsp; */
+<br>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grub_error_push ();<br>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; return grub_error (GRUB_ERR_BAD_OS,<br>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot;Couldn&#39;t read segment from file: &quot;<br>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &quot;wanted 0x%lx bytes; read 0x%lx bytes.&quot;,
+<br>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; phdr-&gt;p_filesz, read);<br>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }<br><br>&nbsp;&nbsp;&nbsp;&nbsp; if (phdr-&gt;p_filesz &lt; phdr-&gt;p_memsz)<br><br><br>Best Regards, Pattrick<br>
+
+------=_Part_104217_32080485.1176913792909--
 
 
