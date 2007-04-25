@@ -1,42 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hgm44-00072O-V5
-	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2007 14:18:05 -0400
+	id 1Hgm9Q-00081u-Ra
+	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2007 14:23:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hgm43-000728-Ok
-	for grub-devel@gnu.org; Wed, 25 Apr 2007 14:18:03 -0400
+	id 1Hgm9O-0007zP-DK
+	for grub-devel@gnu.org; Wed, 25 Apr 2007 14:23:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hgm42-00071w-SU
-	for grub-devel@gnu.org; Wed, 25 Apr 2007 14:18:03 -0400
+	id 1Hgm9N-0007z4-SZ
+	for grub-devel@gnu.org; Wed, 25 Apr 2007 14:23:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hgm42-00071q-OD
-	for grub-devel@gnu.org; Wed, 25 Apr 2007 14:18:02 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hgm9N-0007yz-OZ
+	for grub-devel@gnu.org; Wed, 25 Apr 2007 14:23:33 -0400
 Received: from [212.85.152.101] (helo=kotoba.storever.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1HglyO-0004am-0L
-	for grub-devel@gnu.org; Wed, 25 Apr 2007 14:12:12 -0400
+	(envelope-from <okuji@enbug.org>) id 1Hgm3i-0005WV-VH
+	for grub-devel@gnu.org; Wed, 25 Apr 2007 14:17:43 -0400
 Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
 	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id A23DC3D0FEEB8
-	for <grub-devel@gnu.org>; Thu, 26 Apr 2007 00:07:09 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id E6DA53D0FEEB8
+	for <grub-devel@gnu.org>; Thu, 26 Apr 2007 00:12:41 +0200 (CEST)
 Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 54F153D0FEEB7
-	for <grub-devel@gnu.org>; Thu, 26 Apr 2007 00:07:09 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id 9266E3D0FEEB7
+	for <grub-devel@gnu.org>; Thu, 26 Apr 2007 00:12:41 +0200 (CEST)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 25 Apr 2007 20:12:05 +0200
+Date: Wed, 25 Apr 2007 20:17:37 +0200
 User-Agent: KMail/1.8.2
-References: <8c0c43de0704210717q3e2cc21wfb2e4c4a23d049be@mail.gmail.com>
-	<462E633A.1030802@aon.at>
-	<8c0c43de0704242149m4721854bo8f221346aa65111a@mail.gmail.com>
-In-Reply-To: <8c0c43de0704242149m4721854bo8f221346aa65111a@mail.gmail.com>
+References: <200704211558.l3LFwgRT001308@correoredir01.dinaserver.com>
+	<462BF777.1030800@raulete.net>
+In-Reply-To: <462BF777.1030800@raulete.net>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200704252012.05519.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.000145, version=0.17.2
+Message-Id: <200704252017.37902.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.000004, version=0.17.2
 X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: My Summer of Code Project
 X-BeenThere: grub-devel@gnu.org
@@ -51,41 +50,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Apr 2007 18:18:03 -0000
+X-List-Received-Date: Wed, 25 Apr 2007 18:23:34 -0000
 
-On Wednesday 25 April 2007 06:49, Alex Roman wrote:
-> Right now I'm pondering whether it is worth implementing a BIOS calls
-> CDROM boot support, or whether I should just go right ahead and do it
-> all with the ATA controller.
-
-It is definitely worth doing. When BIOS works gracefully, you do not have to 
-worry about interference with BIOS functions, and it will work, regardless of 
-the type of a drive (e.g. SCSI or USB). And, if my understanding is correct, 
-recent BIOSes are not that buggy with this regard, so it is the best solution 
-in a long term. Also this is the easiest thing to implement. Thus I specified 
-this as the first task to do.
-
-Besides that, device drivers would be useful even for some other 
-architectures, potentially. So I would say that both are equally important 
-for GRUB. But our priority is to motivate GRUB Legacy users to switch to GRUB 
-2, so supporting PC BIOS is more urgent, IMO.
-
-> Technically, if the ATA/IDE driver is there, implementing the ATAPI
-> command set to "talk" to the CDROM and interpreting the El-Torito spec
-> shouldn't be that hard.
+On Monday 23 April 2007 02:01, adrian15 wrote:
+> > Hello list,
+> >
+> > My name is Alex Roman and I have been selected as a Summer of Code
+> > student for the GRUB2 project. I will be adding CD-ROM booting
+> > functionality to GRUB2.
 >
-> If CD-ROM drives are ATAPI on all platforms (where they use ATA), and
-> the ATA code is there, the ATAPI and El Torito layer should stay
-> cross-platform.
+> Welcome! Cdrom booting funcionality for grub2 is a good piece of news.
+>
+> > The first stage of the project will attempt to use BIOS calls
+> > to achieve this functionality (which is, of course, dependent on the
+> > BIOS's capabilities, standards compliance, etc.).
+>
+> Ok. That's how it works in Grub legacy I suppose.
 
-Potentially, yes. But I am not sure if it is feasible, because PC has more 
-restriction. Because a drive must be accessible via BIOS calls, the code must 
-be small enough to fit into somewhere below 1MB.
+Nope. This is a different thing. This is a new feature which is not present in 
+GRUB Legacy.
 
-In addition, such code needs to be, at least partially, 16-bit code for BIOS 
-calls. But I am afraid that 16-bit code support by GCC is quite poor, so you 
-would have to implement the code in assembly, thus it would result in 
-non-portable code.
+Although people often mistake this, booting a CD from GRUB is quite different 
+from booting a GRUB installed into a CD. GRUB Legacy has the latter feature, 
+but not the former one.
+
+GRUB 2 needs to support both cases, but I prefer to see something not present 
+in GRUB Legacy implemented in GRUB 2 first.
 
 Okuji
 
