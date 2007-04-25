@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hgcck-0005ka-HG
-	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2007 04:13:14 -0400
+	id 1HggcG-0001uD-DK
+	for mharc-grub-devel@gnu.org; Wed, 25 Apr 2007 08:29:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hgcch-0005jE-EL
-	for grub-devel@gnu.org; Wed, 25 Apr 2007 04:13:11 -0400
+	id 1HggcF-0001tr-0O
+	for grub-devel@gnu.org; Wed, 25 Apr 2007 08:28:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hgccf-0005i8-Lk
-	for grub-devel@gnu.org; Wed, 25 Apr 2007 04:13:10 -0400
+	id 1HggcD-0001tF-2O
+	for grub-devel@gnu.org; Wed, 25 Apr 2007 08:28:58 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hgccf-0005hr-1O
-	for grub-devel@gnu.org; Wed, 25 Apr 2007 04:13:09 -0400
-Received: from pne-smtpout3-sn2.hy.skanova.net ([81.228.8.111])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HggcC-0001tC-VT
+	for grub-devel@gnu.org; Wed, 25 Apr 2007 08:28:56 -0400
+Received: from smtp-vbr5.xs4all.nl ([194.109.24.25])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1HgcX3-0007Gy-3o
-	for grub-devel@gnu.org; Wed, 25 Apr 2007 04:07:21 -0400
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn2.hy.skanova.net
-	(7.2.075) id 46153C27000FC3CA for grub-devel@gnu.org;
-	Wed, 25 Apr 2007 10:07:18 +0200
-Message-ID: <462F0C38.5060603@nic.fi>
-Date: Wed, 25 Apr 2007 11:07:20 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 1.5.0.10 (Windows/20070221)
-MIME-Version: 1.0
+	(envelope-from <mgerards@xs4all.nl>) id 1HggWZ-00060n-OP
+	for grub-devel@gnu.org; Wed, 25 Apr 2007 08:23:08 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id l3PCN6pp028968
+	for <grub-devel@gnu.org>; Wed, 25 Apr 2007 14:23:06 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <8c0c43de0704210717q3e2cc21wfb2e4c4a23d049be@mail.gmail.com>	<462E633A.1030802@aon.at>
-	<8c0c43de0704242149m4721854bo8f221346aa65111a@mail.gmail.com>
-In-Reply-To: <8c0c43de0704242149m4721854bo8f221346aa65111a@mail.gmail.com>
-X-Enigmail-Version: 0.94.0.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: Solaris 8 (1)
+References: <8c0c43de0704210717q3e2cc21wfb2e4c4a23d049be@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 25 Apr 2007 14:28:23 +0200
+In-Reply-To: <8c0c43de0704210717q3e2cc21wfb2e4c4a23d049be@mail.gmail.com>
+	(Alex Roman's message of "Sat, 21 Apr 2007 10:17:10 -0400")
+Message-ID: <87ejm863ko.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: FreeBSD 4.6-4.9
 Subject: Re: My Summer of Code Project
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,57 +45,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Apr 2007 08:13:11 -0000
+X-List-Received-Date: Wed, 25 Apr 2007 12:28:59 -0000
 
-Alex Roman wrote:
-> Interesting piece of code... Yet another example of showing how to
-> implement an ATA/IDE controller driver :)
-> 
-> Right now I'm pondering whether it is worth implementing a BIOS calls
-> CDROM boot support, or whether I should just go right ahead and do it
-> all with the ATA controller.
-> 
-> I'm not sure how IDE controllers work on PPC, since I've unfortunately
-> never used the architecture...
-> 
-> Technically, if the ATA/IDE driver is there, implementing the ATAPI
-> command set to "talk" to the CDROM and interpreting the El-Torito spec
-> shouldn't be that hard.
-> 
-> If CD-ROM drives are ATAPI on all platforms (where they use ATA), and
-> the ATA code is there, the ATAPI and El Torito layer should stay
-> cross-platform. The interesting bit will be making it so that
-> "plugging in" a SCSI driver will require the least amount of code
-> change.
-> 
-> Anyways, I'm kind of rambling for now... Until the official "code
-> start" day I'll do some more reading and investigating how it would be
-> best to tie the code into GRUB2 to give the most elegant solution.
+"Alex Roman" <alex.roman@gmail.com> writes:
 
-There are couple of things to think of.
+Hi Alex,
 
-1. BIOS method seems to be somewhat unusable as if device is booted from
-other medium like hard disk, first the CD-ROM device is hidden and it
-cannot be accessed through normal means. I haven't tried packet
-interface from BIOS but that could be one solution, but I vaguely
-remember that there was some issue in that one too.
+> My name is Alex Roman and I have been selected as a Summer of Code
+> student for the GRUB2 project. I thought I'd introduce myself and my
+> project. I am a second year student at the University of Waterloo
+> (just finished 2A, first term of second year). I have experience
+> developing in low-level environments in C and assembly.
 
-2. ATA/ATAPI would be a nice addition but it should be developed in a
-way that it allows also other buses to be used later on, like SCSI, USB, ...
+Welcome!  If you have any questions, don't be afraid to ask on the
+list and I won't mind if you ask me things about GRUB 2,
+etc. off-list.
 
-3. In order to boot OSes which need to load boot sectors and such there
-is a need to provide El Torito emulation layer and it would then
-communicate with developed CD-ROM driver. This emulation layer and
-driver would then need to be installed on system and that should be used
-to boot specific device. GRUB 2's CD-ROM driver and El Torito emulation
-layer may use different code in order to make it compatible for El
-Torito emulation.
+There is also a GRUB 2 IRC channel (#grub on irc.freenode.net) where
+GRUB 2 developers waste some of their time :-).
 
-4. Only concentrate on architecture that you know and have access. Just
-try to abstract it a bit so that it first nicely in GRUB 2's software
-architecture.
+> Now about my project. I will be adding CD-ROM booting functionality to
+> GRUB2. The first stage of the project will attempt to use BIOS calls
+> to achieve this functionality (which is, of course, dependent on the
+> BIOS's capabilities, standards compliance, etc.). The second stage
+> will involve writing a complete ATA/ATAPI driver which would bypass
+> the BIOS completely, thus allowing it to work on virtually any system
+> out there.
 
-Doing all tasks related to CD-ROM support might not be possible in time
-reserved for GSoC, but performance may vary depending on person.
+That sounds great!
+
+> Unfortunately I only have access to ATAPI CD-ROM drives, so I won't be
+> able to work on SCSI and/or USB, however I will try to separate the
+> system to load the boot image from the driver itself as much as
+> possible so that future driver developments for SCSI and USB will just
+> be sort of drop-in replacements.
+
+There is an iso9660 fs implementation already, so you only need to
+provide a block driver.  After that it is easy to test if it works.
+
+If you want to know how to write a block driver for GRUB, have a look
+at loopback.c.  Or have a look at the block driver for open firmware.
+Both are quite easy to understand.  But don't be afraid to ask
+questions about the design of GRUB 2.
+
+> So, just thought I'd talk a bit about what I'll be doing...
+
+Please keep talking :-).  Really, it is a waste of time if you are
+heading in the wrong direction.  Share your ideas, send patches to the
+list if you want us to review your code, etc.
+
+Feedback is one of the things that makes it great to work on Free
+Software projects.  You communicate with lots of people, you learn new
+stuff, it improves the quality of your code, etc.
+
+Don't be afraid to look stupid by asking stupid questions or by
+sending in patches which don't look really nice.
+
+> Thank you for your attention and time. I'm sure I'll have lots of
+> questions in the months to come. :)
+
+:-)
+
+--
+Marco
+
 
 
