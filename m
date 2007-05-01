@@ -1,40 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HiylL-0006Pb-GP
-	for mharc-grub-devel@gnu.org; Tue, 01 May 2007 16:15:51 -0400
+	id 1HizKe-00084A-Va
+	for mharc-grub-devel@gnu.org; Tue, 01 May 2007 16:52:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HiylJ-0006KX-DS
-	for grub-devel@gnu.org; Tue, 01 May 2007 16:15:49 -0400
+	id 1HizKd-00083a-8q
+	for grub-devel@gnu.org; Tue, 01 May 2007 16:52:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HiylH-0006Fp-Tg
-	for grub-devel@gnu.org; Tue, 01 May 2007 16:15:48 -0400
+	id 1HizKb-00082j-5r
+	for grub-devel@gnu.org; Tue, 01 May 2007 16:52:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HiylH-0006FF-Nm
-	for grub-devel@gnu.org; Tue, 01 May 2007 16:15:47 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hiyev-0008Co-VU
-	for grub-devel@gnu.org; Tue, 01 May 2007 16:09:14 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1Hiyer-0005dQ-0A; Tue, 01 May 2007 22:09:10 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1Hiyfh-0005dT-D8; Tue, 01 May 2007 22:10:01 +0200
-Date: Tue, 1 May 2007 22:10:01 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20070501201001.GA21299@aragorn>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HizKb-00082g-2g
+	for grub-devel@gnu.org; Tue, 01 May 2007 16:52:17 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1HizEF-0004du-Rh
+	for grub-devel@gnu.org; Tue, 01 May 2007 16:45:44 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 4FF423D11EDA6
+	for <grub-devel@gnu.org>; Wed,  2 May 2007 02:43:19 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 082DC3D11EDA0
+	for <grub-devel@gnu.org>; Wed,  2 May 2007 02:43:19 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Tue, 1 May 2007 22:45:39 +0200
+User-Agent: KMail/1.8.2
+References: <20061015101842.GC4265@khazad.dyndns.org>
+	<200704211538.38367.okuji@enbug.org>
+	<20070429232251.GA2611@aragorn>
+In-Reply-To: <20070429232251.GA2611@aragorn>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain;
+  charset="iso-8859-6"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Cc: grub2@packages.debian.org
-Subject: EFI and binary distributors
+Message-Id: <200705012245.39321.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.000000, version=0.17.2
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: update-grub2 patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,30 +51,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 May 2007 20:15:49 -0000
+X-List-Received-Date: Tue, 01 May 2007 20:52:19 -0000
 
+On Monday 30 April 2007 01:22, Robert Millan wrote:
+> On Sat, Apr 21, 2007 at 03:38:38PM +0200, Yoshinori K. Okuji wrote:
+> > On Tuesday 17 April 2007 14:49, Robert Millan wrote:
+> > > Here's my patch.  Let me know if it's ok for commit.
+> >
+> > To include this in the official repository, you need to take care about
+> > the portability. [...]
+>
+> I ported it to bourne shell.  It's tested and known to work with dash as
+> /bin/sh.  I think this should address your concern.
+>
+> My new patch also arranges the logic for generating update-grub components
+> to make it more similar to how grub-install is handled.
 
-Hi there,
+Some issues are still there. You should avoid test -z. Instead, use test x$foo 
+= x. You should avoid ! in test. Use else instead. You should avoid using 
+which. Travese $PATH instead.
 
-What is the recommended way for binary distributors of GRUB to support
-PC/BIOS and EFI at the same time?  Is it possible to build a mixed binary
-that supports both systems somehow? (and if it isn't, are there plans or
-ongoing work for that?)
-
-Also, which are the cpu platforms that may use EFI?  From what I could find,
-it seems that:
-
-  - ia32 doesn't have it
-  - ia64 always has it
-  - amd64 only has it on Intel-Macs, and will have it on more devices in
-    the future
-
-Am I missing something?
-
--- 
-Robert Millan
-
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+Okuji
 
 
