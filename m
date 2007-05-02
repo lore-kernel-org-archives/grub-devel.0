@@ -1,42 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HizZu-0008J0-9G
-	for mharc-grub-devel@gnu.org; Tue, 01 May 2007 17:08:06 -0400
+	id 1Hj2ap-0008E1-2Z
+	for mharc-grub-devel@gnu.org; Tue, 01 May 2007 20:21:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HizZs-0008EY-9O
-	for grub-devel@gnu.org; Tue, 01 May 2007 17:08:04 -0400
+	id 1Hj2an-0008Di-Ba
+	for grub-devel@gnu.org; Tue, 01 May 2007 20:21:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HizZq-0008EM-M0
-	for grub-devel@gnu.org; Tue, 01 May 2007 17:08:03 -0400
+	id 1Hj2am-0008DW-Oa
+	for grub-devel@gnu.org; Tue, 01 May 2007 20:21:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HizZq-0008EJ-HO
-	for grub-devel@gnu.org; Tue, 01 May 2007 17:08:02 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hj2am-0008DT-Hu
+	for grub-devel@gnu.org; Tue, 01 May 2007 20:21:12 -0400
+Received: from mu-out-0910.google.com ([209.85.134.185])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1HizTV-0006Ca-4h
-	for grub-devel@gnu.org; Tue, 01 May 2007 17:01:29 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 867DF3D11EDA8
-	for <grub-devel@gnu.org>; Wed,  2 May 2007 02:59:06 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 37ECE3D11EDA7
-	for <grub-devel@gnu.org>; Wed,  2 May 2007 02:59:06 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 1 May 2007 23:01:26 +0200
-User-Agent: KMail/1.8.2
-References: <20070501201001.GA21299@aragorn>
-In-Reply-To: <20070501201001.GA21299@aragorn>
+	(envelope-from <blastwave@gmail.com>) id 1Hj2UQ-0000zl-6d
+	for grub-devel@gnu.org; Tue, 01 May 2007 20:14:38 -0400
+Received: by mu-out-0910.google.com with SMTP id w1so2214882mue
+	for <grub-devel@gnu.org>; Tue, 01 May 2007 17:14:36 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:reply-to:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=W/D4/FNzM3hOGb3zPSsJikzNzuzwPWa3Ms5lOCtRO0EV0qL2iSDOi8UhKVvS7MprFkO4MEA0fvt2wSHOs2rRm2MvFxT3pylkneWsxb125o9hQ9K0lq6QZ9KUv/R1VWOjVp4KP2Mhv1xM/Jtua1TG6U1ZTuikXpxpRIkgPckADnc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:reply-to:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=M+muuX81E46VleZdhPn8btVSUqhQn6E3h3JuhLYZS3ZJCNi6YUoqtMJoTAvi2HFz46Fuo8LxQpZiENtzCXSik2ITRs46IE8fhfsnYwwIf/JwmmKCwzr1P7oG6xomM3H8h0tzSQsg4z6fq95e4JBuZFrCEl/ZrSAp2pn2aWCNJ1Y=
+Received: by 10.82.146.14 with SMTP id t14mr209492bud.1178064875994;
+	Tue, 01 May 2007 17:14:35 -0700 (PDT)
+Received: by 10.82.98.9 with HTTP; Tue, 1 May 2007 17:14:35 -0700 (PDT)
+Message-ID: <a6265da20705011714s93c749dh46e9fb55e4c1fa10@mail.gmail.com>
+Date: Tue, 1 May 2007 20:14:35 -0400
+From: "Dennis Clarke" <blastwave@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200705012301.26473.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.000359, version=0.17.2
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: EFI and binary distributors
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: configure and make and then what ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,49 +47,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 May 2007 21:08:04 -0000
+X-List-Received-Date: Wed, 02 May 2007 00:21:13 -0000
 
-On Tuesday 01 May 2007 22:10, Robert Millan wrote:
-> What is the recommended way for binary distributors of GRUB to support
-> PC/BIOS and EFI at the same time?  Is it possible to build a mixed binary
-> that supports both systems somehow? (and if it isn't, are there plans or
-> ongoing work for that?)
+Deal GRUB2 folks :
 
-I don't think so. The size restriction is too severe for PC BIOS.
+    I fetched the current CVS and then performed the configure and
+make with success. Somehow "make install" seems not quite right.  I
+want to bring GRUB2 over to my tftp server and then use PXE boot to
+fetch the grub2 binary as well as whatever else is needed. I have two
+files that seem to be woefully small :
 
-One possibility is to bundle binary images both for PC BIOS and EFI in a 
-package, and selectively use one of them by grub-install. But this has a 
-serious issue, on a EFI platform which supports Legacy Boot, because the user 
-can use both.
+foo:~/build/grub2$ ls -lap pxeboot.exec pxeboot.img
+-rwxr-xr-x 1 sysadm sysadm 1617 2007-05-01 19:19 pxeboot.exec
+-rwxr-xr-x 1 sysadm sysadm 1024 2007-05-01 19:19 pxeboot.img
 
-Personally, I think it is much cleaner to use just EFI on EFI platforms 
-instead of Legacy Boot. But this depends on a preference... For now, I have 
-no good idea.
+so then ... what do I do with grub-mkimage or grub-setup or what ?
+The INSTALL docs seem generic and .. not quite right.
 
-> Also, which are the cpu platforms that may use EFI?  From what I could
-> find, it seems that:
->
->   - ia32 doesn't have it
-
-You forgot about Intel Mac. :)
-In fact, my Mac Mini is with Intel Core Solo, which definitely does not 
-support 64-bit.
-
->   - ia64 always has it
->   - amd64 only has it on Intel-Macs, and will have it on more devices in
->     the future
-
-Do Intel Mac have AMD processors, or do you mean EM64T? If you just mean IA-32 
-architecture with 64-bit extensions (both Intel's and AMD's), the canonical 
-name in GNU is "x86_64".
-
-> Am I missing something?
-
-No idea. In theory, nothing prevents porting EFI to other architectures. 
-Wikipedia mentions XScale:
-
-http://en.wikipedia.org/wiki/Extensible_Firmware_Interface
-
-Okuji
+Dennis
 
 
