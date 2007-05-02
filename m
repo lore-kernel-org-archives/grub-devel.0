@@ -1,40 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hj2ap-0008E1-2Z
-	for mharc-grub-devel@gnu.org; Tue, 01 May 2007 20:21:15 -0400
+	id 1HjF15-0007r7-L6
+	for mharc-grub-devel@gnu.org; Wed, 02 May 2007 09:37:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hj2an-0008Di-Ba
-	for grub-devel@gnu.org; Tue, 01 May 2007 20:21:13 -0400
+	id 1HjF11-0007qA-R7
+	for grub-devel@gnu.org; Wed, 02 May 2007 09:37:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hj2am-0008DW-Oa
-	for grub-devel@gnu.org; Tue, 01 May 2007 20:21:13 -0400
+	id 1HjF10-0007pn-AS
+	for grub-devel@gnu.org; Wed, 02 May 2007 09:37:07 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hj2am-0008DT-Hu
-	for grub-devel@gnu.org; Tue, 01 May 2007 20:21:12 -0400
-Received: from mu-out-0910.google.com ([209.85.134.185])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <blastwave@gmail.com>) id 1Hj2UQ-0000zl-6d
-	for grub-devel@gnu.org; Tue, 01 May 2007 20:14:38 -0400
-Received: by mu-out-0910.google.com with SMTP id w1so2214882mue
-	for <grub-devel@gnu.org>; Tue, 01 May 2007 17:14:36 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:reply-to:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=W/D4/FNzM3hOGb3zPSsJikzNzuzwPWa3Ms5lOCtRO0EV0qL2iSDOi8UhKVvS7MprFkO4MEA0fvt2wSHOs2rRm2MvFxT3pylkneWsxb125o9hQ9K0lq6QZ9KUv/R1VWOjVp4KP2Mhv1xM/Jtua1TG6U1ZTuikXpxpRIkgPckADnc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:reply-to:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=M+muuX81E46VleZdhPn8btVSUqhQn6E3h3JuhLYZS3ZJCNi6YUoqtMJoTAvi2HFz46Fuo8LxQpZiENtzCXSik2ITRs46IE8fhfsnYwwIf/JwmmKCwzr1P7oG6xomM3H8h0tzSQsg4z6fq95e4JBuZFrCEl/ZrSAp2pn2aWCNJ1Y=
-Received: by 10.82.146.14 with SMTP id t14mr209492bud.1178064875994;
-	Tue, 01 May 2007 17:14:35 -0700 (PDT)
-Received: by 10.82.98.9 with HTTP; Tue, 1 May 2007 17:14:35 -0700 (PDT)
-Message-ID: <a6265da20705011714s93c749dh46e9fb55e4c1fa10@mail.gmail.com>
-Date: Tue, 1 May 2007 20:14:35 -0400
-From: "Dennis Clarke" <blastwave@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HjF10-0007pf-4D
+	for grub-devel@gnu.org; Wed, 02 May 2007 09:37:06 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HjEuZ-0007lB-Hc
+	for grub-devel@gnu.org; Wed, 02 May 2007 09:30:28 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HjEuV-0006Wa-C7
+	for grub-devel@gnu.org; Wed, 02 May 2007 15:30:23 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1HjEvM-0002No-QC
+	for grub-devel@gnu.org; Wed, 02 May 2007 15:31:16 +0200
+Date: Wed, 2 May 2007 15:31:16 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070502133116.GA29394@aragorn>
+References: <20061015101842.GC4265@khazad.dyndns.org>
+	<200704211538.38367.okuji@enbug.org>
+	<20070429232251.GA2611@aragorn>
+	<200705012245.39321.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: configure and make and then what ?
+In-Reply-To: <200705012245.39321.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: Re: update-grub2 patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,23 +51,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 May 2007 00:21:13 -0000
+X-List-Received-Date: Wed, 02 May 2007 13:37:07 -0000
 
-Deal GRUB2 folks :
+On Tue, May 01, 2007 at 10:45:39PM +0200, Yoshinori K. Okuji wrote:
+> On Monday 30 April 2007 01:22, Robert Millan wrote:
+> > On Sat, Apr 21, 2007 at 03:38:38PM +0200, Yoshinori K. Okuji wrote:
+> > > On Tuesday 17 April 2007 14:49, Robert Millan wrote:
+> > > > Here's my patch.  Let me know if it's ok for commit.
+> > >
+> > > To include this in the official repository, you need to take care about
+> > > the portability. [...]
+> >
+> > I ported it to bourne shell.  It's tested and known to work with dash as
+> > /bin/sh.  I think this should address your concern.
+> >
+> > My new patch also arranges the logic for generating update-grub components
+> > to make it more similar to how grub-install is handled.
+> 
+> Some issues are still there. You should avoid test -z. Instead, use test x$foo 
+> = x.
 
-    I fetched the current CVS and then performed the configure and
-make with success. Somehow "make install" seems not quite right.  I
-want to bring GRUB2 over to my tftp server and then use PXE boot to
-fetch the grub2 binary as well as whatever else is needed. I have two
-files that seem to be woefully small :
+Ok
 
-foo:~/build/grub2$ ls -lap pxeboot.exec pxeboot.img
--rwxr-xr-x 1 sysadm sysadm 1617 2007-05-01 19:19 pxeboot.exec
--rwxr-xr-x 1 sysadm sysadm 1024 2007-05-01 19:19 pxeboot.img
+> You should avoid ! in test. Use else instead.
 
-so then ... what do I do with grub-mkimage or grub-setup or what ?
-The INSTALL docs seem generic and .. not quite right.
+Earlier when I read the portability document I was pointed to, I found:
 
-Dennis
+  "You may use `!' with `test', but not with `if'"
+
+Are you sure this change is required?
+
+> You should avoid using 
+> which. Travese $PATH instead.
+
+Do you mean something like:
+
+  IFS=:
+  for i in $PATH ; do
+    grub-probe="$i/grub-probe"
+    if test -x $grub-probe ; then break ; fi
+  done
+
+  ?
+
+-- 
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
