@@ -1,46 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hk69J-0007OR-B1
-	for mharc-grub-devel@gnu.org; Fri, 04 May 2007 18:21:13 -0400
+	id 1Hk6OB-0000Kb-Dn
+	for mharc-grub-devel@gnu.org; Fri, 04 May 2007 18:36:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hk69H-0007O3-7S
-	for grub-devel@gnu.org; Fri, 04 May 2007 18:21:11 -0400
+	id 1Hk6O9-0000KP-Tl
+	for grub-devel@gnu.org; Fri, 04 May 2007 18:36:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hk69G-0007Nr-1i
-	for grub-devel@gnu.org; Fri, 04 May 2007 18:21:10 -0400
+	id 1Hk6O8-0000K8-72
+	for grub-devel@gnu.org; Fri, 04 May 2007 18:36:33 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hk69F-0007No-U9
-	for grub-devel@gnu.org; Fri, 04 May 2007 18:21:09 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hk6O7-0000K3-UG
+	for grub-devel@gnu.org; Fri, 04 May 2007 18:36:31 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hk62Z-0004Kd-8f
-	for grub-devel@gnu.org; Fri, 04 May 2007 18:14:15 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hk6HR-0005zs-8S
+	for grub-devel@gnu.org; Fri, 04 May 2007 18:29:37 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Hk62W-00044L-GC
-	for grub-devel@gnu.org; Sat, 05 May 2007 00:14:12 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Hk6HQ-00045W-5f
+	for grub-devel@gnu.org; Sat, 05 May 2007 00:29:36 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Hk63b-0000Wv-Va
-	for grub-devel@gnu.org; Sat, 05 May 2007 00:15:19 +0200
-Date: Sat, 5 May 2007 00:15:19 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Hk6IV-0000jC-BN
+	for grub-devel@gnu.org; Sat, 05 May 2007 00:30:43 +0200
+Date: Sat, 5 May 2007 00:30:43 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070504221519.GA1960@aragorn>
-References: <20070501191808.GA19766@aragorn>
-	<5f4e66f70705030633w2dc3492dtdd34bb69da58fcbd@mail.gmail.com>
-	<20070503141708.GA1668@aragorn>
-	<5f4e66f70705030727u12b40f5al56260660d5afce95@mail.gmail.com>
-	<5f4e66f70705041332s2d42eb9ava289910ed5ae339a@mail.gmail.com>
+Message-ID: <20070504223043.GA2776@aragorn>
+References: <20070503185011.GA23556@aragorn> <876479ous6.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <5f4e66f70705041332s2d42eb9ava289910ed5ae339a@mail.gmail.com>
+In-Reply-To: <876479ous6.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: GPT on PC/BIOS computers
+Subject: Re: [PATCH] terminal is not set back to console
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,21 +48,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 May 2007 22:21:11 -0000
+X-List-Received-Date: Fri, 04 May 2007 22:36:34 -0000
 
-On Fri, May 04, 2007 at 10:32:00PM +0200, Javier Rodríguez Sánchez wrote:
-> Hello, I have tried the patch and it works well, but I have one question.
-> It's necessary  to be a MBR partition scheme? because I  need a MBR
-> emulation from the GPT scheme to Grub2 loader works. If I only let the GPT
-> scheme with the EFI protective partition on MBR, grub doesn't find any
-> bootable device.
+On Fri, May 04, 2007 at 10:30:33AM +0200, Marco Gerards wrote:
+> Robert Millan <rmh@aybabtu.com> writes:
+> 
+> > When using gfxterm, and booting a kernel in this mode, Linux won't be able to
+> > print anything to the console.  This patch fixes it so that terminal is set
+> > back to normal console during deinitialisation.
+> >
+> > Tested and known to work, although I'm not 1:1 sure if this is the right place
+> > to do it.
+> 
+> Feel free to apply this patch.
 
-This patch is intended for systems using PC/BIOS/MBR boot system, whose
-"standard" partition layout is msdos-style, but have opted to use GPT instead
-for the partitions.
+Ok, if you insist..
 
-GPT is the standard in EFI, but this patch shouldn't have any effect on EFI
-systems (these already have GPT support).
+Committed.  I've left the other platforms untouched since I'm not familiar
+about them.  Maybe that needs to be reviewed.
 
 -- 
 Robert Millan
