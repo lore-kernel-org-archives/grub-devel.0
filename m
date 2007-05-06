@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hkc18-0007d9-5J
-	for mharc-grub-devel@gnu.org; Sun, 06 May 2007 04:22:54 -0400
+	id 1HkpUj-0000oc-0I
+	for mharc-grub-devel@gnu.org; Sun, 06 May 2007 18:46:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hkc16-0007VI-7c
-	for grub-devel@gnu.org; Sun, 06 May 2007 04:22:52 -0400
+	id 1HkpUh-0000o2-3F
+	for grub-devel@gnu.org; Sun, 06 May 2007 18:46:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hkc14-0007Px-NQ
-	for grub-devel@gnu.org; Sun, 06 May 2007 04:22:51 -0400
+	id 1HkpUf-0000m7-Hk
+	for grub-devel@gnu.org; Sun, 06 May 2007 18:46:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hkc14-0007Pp-KP
-	for grub-devel@gnu.org; Sun, 06 May 2007 04:22:50 -0400
-Received: from nz-out-0506.google.com ([64.233.162.232])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HkpUf-0000lo-0c
+	for grub-devel@gnu.org; Sun, 06 May 2007 18:46:17 -0400
+Received: from wx-out-0506.google.com ([66.249.82.227])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <benwilber@gmail.com>) id 1HkbuE-00033m-6e
-	for grub-devel@gnu.org; Sun, 06 May 2007 04:15:46 -0400
-Received: by nz-out-0506.google.com with SMTP id 12so1284669nzp
-	for <grub-devel@gnu.org>; Sun, 06 May 2007 01:15:45 -0700 (PDT)
+	(envelope-from <dustinharriman@gmail.com>) id 1HkpNk-0005EQ-5s
+	for grub-devel@gnu.org; Sun, 06 May 2007 18:39:08 -0400
+Received: by wx-out-0506.google.com with SMTP id s17so1295616wxc
+	for <grub-devel@gnu.org>; Sun, 06 May 2007 15:39:07 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:user-agent:mime-version:to:subject:x-enigmail-version:content-type:content-transfer-encoding;
-	b=QWTa/UJElRh8X0ktDBAZczqvr3E6pRXYIgpyEWwpOd9ukMXswBOrpADFACjh6IlScuqOUPG+SV1ap3iJXmNt9ydW42obhCzXcC4eQOsk7QhieGWlxlsJ8HYwydJDakGY8FM6HDclBdgo1qk6y76RK+J6p1JGUSyxfxRb5HyOZmM=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=FE/8940f86jcpkFGqzbfDciGZ+BoOYIcqRtqwxTzkcw8o8bklz0iUGh48TRUsrhlYPPsA8uXKYUqjqBr5mlvORKzMXlGVvBPQEvN4/4/9vscRcaxYRun5Ej54sRi3Mli1/wg/3pUQuoE2+Bajdjh/Cs5DuyA1H323vh+kf4ZKRg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:user-agent:mime-version:to:subject:x-enigmail-version:content-type:content-transfer-encoding;
-	b=V28UDA1MFQtCuQsUSRfSkBfoqi2JDYt1800gb3WBLeYHsqGgZM+DyK8XWFsrjiGWYGLhGoFIG0ThfGkKt1Fx5+jkoMVMxhf7VeTqyQUshQLg6rjMu+318krleFoSWPUs17LU7dL3JWIPra6Q6AWr4pIBv7niT/ijf77Mz2BkQpM=
-Received: by 10.114.73.1 with SMTP id v1mr1630005waa.1178439344783;
-	Sun, 06 May 2007 01:15:44 -0700 (PDT)
-Received: from ?10.0.0.102? ( [71.197.165.27])
-	by mx.google.com with ESMTP id q20sm7671947pog.2007.05.06.01.15.42;
-	Sun, 06 May 2007 01:15:43 -0700 (PDT)
-Message-ID: <463D8EAE.6030307@gmail.com>
-Date: Sun, 06 May 2007 01:15:42 -0700
-From: Ben Wilber <benwilber@gmail.com>
-User-Agent: Thunderbird 1.5.0.10 (X11/20070403)
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=ggiTHTMU6TK8h07mCkevp9IK2UsxwTmXNa58OcUgMtPuplT7Vd0GK3JnQVWOe06vcrAXgaOtxWnIzrGKkrzn0/GE3xPZC5gr2APfUi79QTpsV3ZXAXte/u5dV9wPC4FV4tXz5qubtcOGNjzedV/BNNYuno/jrNDZAoqeuQrai3s=
+Received: by 10.70.57.2 with SMTP id f2mr9746552wxa.1178491147583;
+	Sun, 06 May 2007 15:39:07 -0700 (PDT)
+Received: by 10.70.57.20 with HTTP; Sun, 6 May 2007 15:39:07 -0700 (PDT)
+Message-ID: <8f1791d20705061539s71ece81dj84919b6c92b75216@mail.gmail.com>
+Date: Sun, 6 May 2007 15:39:07 -0700
+From: "Dustin Harriman" <dustinharriman@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.94.2.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: GRUB2 to boot MacBook in pure EFI/GPT mode.
+Subject: Feature Request: menu.lst should be split into smaller conf files
+	for the convenience and safety of distro-specific kernel
+	package maintainers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,41 +49,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 May 2007 08:22:52 -0000
-
------BEGIN PGP SIGNED MESSAGE-----
-Hash: SHA1
+X-List-Received-Date: Sun, 06 May 2007 22:46:19 -0000
 
 Hello,
 
-	I am interested in using GRUB2 to boot my Ubuntu installed on a
-first-generation Apple MacBook with Intel Core Duo.  I have been
-successful with a tri-boot setup using LILO and rEFIt and a single boot
-with just GRUB.  It is my understanding that rEFIt merely sycronizes the
-GPT with the protected MBR block on the GPT disc(?).  I would like to do
-away with having to use any BIOS emulation/MBR voodoo altogether.
+I use Ubuntu Linux 6.10, which comes with grub.  The majority of all
+grub users probably have a very similar setup, what with Ubuntu being
+the most commonly installed Linux, yadda yadda.
 
-First, is it possible?  I have a 32bit kernel installed
-(2.6.20-15-generic).  I tried ELILO but when I apt-get installed elilo
-it also pulled down efibootmgr.  However, when I try to run efibootmgr I
-get a error about the module efivars not being loaded.  In fact, efivars
-does not exist in my kernel.  So, is that my first problem? simply that
-my kernel is not EFI-aware?  Ive been reading over some of the Debian
-discussions and it seems that EFI support was in the standard ia32
-kernels since last year.
+I recently installed a newer version of the linux kernel as a routine
+security update, using their extremely convenient "update notifier".
+After the new kernel was installed, menu.lst got updated badly (as
+part of that software package installation), leaving my system
+unbootable.
 
-Any help to get going in the right direction would be great.
+I had to use a rescue CD and repair the menu.lst by hand.  The problem
+was all the devices in all sections for each kernel were changed to be
+the wrong boot device, ie. /dev/hda1 instead of /dev/hda3, and hd(0,0)
+instead of hd(0,2).
 
-Thanks!
+How many newbies out there are smart enough to boot from a rescue CD
+and repair a damaged menu.lst by hand, knowing about devices and the
+grub syntax for addressing them, such as "hd(0,0)"?  I would argue
+very few.  At that point it's probably time for many of them to freak
+out, cry and re-install Windows.
 
-Ben
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
+I thought to myself: that problem shouldn't have happened.  If
+anything, only one kernel should have gotten screwed up (ie. the newly
+installed one), not all of the previously existing ones as well.
 
-iD8DBQFGPY6qPD9skDksVDYRAodfAJ9SLdCZnXlw8jzDnvNj1S0U+rHcOwCfVd4C
-dtbntcg0DIEOx8XhCk5FI60=
-=MkNG
------END PGP SIGNATURE-----
+Now admittedly, that was Ubuntu's fault for somehow mistaking what my
+boot device was, but grub could have minimized the damage with a more
+software packager-friendly format.  I think grub should have a design
+that insulates from such problems.
+
+Could menu.lst please be separated into several smaller config files,
+like Apache does?  Note how Apache's httpd.conf used to be huge and
+very unwieldly, but now they have many smaller configs, which are put
+in separate files in /etc/apache/conf.d/?  Each of these smaller,
+separate configs makes it very easy and clean for package maintainers
+to add and remove what they need for Apache to support them.
+
+For example, if I install an Apache-based program like, say
+PHPMyAdmin, it creates a new file in /etc/apache/conf.d specific to
+PHPMyAdmin, and does not touch httpd.conf, which avoids potential
+munging of the customizations I've done in httpd.conf.
+
+In the same way, when I install a new linux kernel like in the example
+above, I think it should create a new file, in, say, /boot/grub/conf.d
+with the grub configs just for that new kernel, leaving other files
+(and other kernel configs) alone, especially the menu.lst.
+
+menu.lst should only contain preference-related stuff like what splash
+screen to use, the delay to wait, etc.  Then in a separate directory,
+each small conf file has one version of a linux kernel on one
+partition (plus the alternative to boot that kernel in single user
+mode).  Then when a new kernel gets installed, that's a new, separate
+conf file.  The option to boot to windows or into memtest86 would each
+also be a separate conf file.
+
+This way any new software package I install that needs to change a
+grub configuration just brainlessly plops a small file into the right
+directory (which the end user is not supposed to edit), rather than
+carefully and automagically trying to edit menu.lst and not screw up
+any customizations done there by the end user.  Removal of that
+software package is just as easy and clean, the small file is just
+deleted again: there are no customizations that are in danger of being
+lost, as they live in menu.lst.  And no danger of hurting the other
+kernel configs.
+
+Please help the newbies out there who can't recover from this disaster
+like I was able to.  Remember, if a newbie can't boot at all, that's a
+big blocker for them.  Please don't leave it to each distro to figure
+out how to safely edit menu.lst and not damage end user
+customizations, when grub could make it trivial for everyone in one
+pop.
+
+Thanks,
+Dustin Harriman
+
+My Blog: http://ca.blog.360.yahoo.com/dustinharriman
+RSS Feed: http://ca.blog.360.yahoo.com/rss-RkGSoVA1brWtXrVH9Gr5CzgVujwwGg--=
+?cq=3D1
+
+"Freedom is not the capacity to do whatever we please; freedom is the
+capacity to make intelligent choices"  -Francis Moore Lapp=E9
 
 
