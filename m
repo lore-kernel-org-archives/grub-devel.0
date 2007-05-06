@@ -1,46 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hkash-0002bm-NY
-	for mharc-grub-devel@gnu.org; Sun, 06 May 2007 03:10:07 -0400
+	id 1Hkc18-0007d9-5J
+	for mharc-grub-devel@gnu.org; Sun, 06 May 2007 04:22:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hkasg-0002Xa-DW
-	for grub-devel@gnu.org; Sun, 06 May 2007 03:10:06 -0400
+	id 1Hkc16-0007VI-7c
+	for grub-devel@gnu.org; Sun, 06 May 2007 04:22:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hkase-0002Rx-QA
-	for grub-devel@gnu.org; Sun, 06 May 2007 03:10:06 -0400
+	id 1Hkc14-0007Px-NQ
+	for grub-devel@gnu.org; Sun, 06 May 2007 04:22:51 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hkase-0002Rk-No
-	for grub-devel@gnu.org; Sun, 06 May 2007 03:10:04 -0400
-Received: from wx-out-0506.google.com ([66.249.82.225])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hkc14-0007Pp-KP
+	for grub-devel@gnu.org; Sun, 06 May 2007 04:22:50 -0400
+Received: from nz-out-0506.google.com ([64.233.162.232])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jyckcrl@gmail.com>) id 1Hkalo-0005Ps-GF
-	for grub-devel@gnu.org; Sun, 06 May 2007 03:03:00 -0400
-Received: by wx-out-0506.google.com with SMTP id s17so1171078wxc
-	for <grub-devel@gnu.org>; Sun, 06 May 2007 00:02:59 -0700 (PDT)
+	(envelope-from <benwilber@gmail.com>) id 1HkbuE-00033m-6e
+	for grub-devel@gnu.org; Sun, 06 May 2007 04:15:46 -0400
+Received: by nz-out-0506.google.com with SMTP id 12so1284669nzp
+	for <grub-devel@gnu.org>; Sun, 06 May 2007 01:15:45 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=RnN56FVGvfq+RSY6emrJSbIg0lMT2y+odR8H4+oSob6qcTYof1f8+1JnLcmT6ZvDaIQqrjFVNB080XSm4h3f/0rpR3VdFRRlTSXovmjJcoamkDK4jJpLg+rdoFMJenvxtXWnGyx/2Dzi+kWK8cV52HAc4IsOrvZKxOqblWKKDWA=
+	h=domainkey-signature:received:received:message-id:date:from:user-agent:mime-version:to:subject:x-enigmail-version:content-type:content-transfer-encoding;
+	b=QWTa/UJElRh8X0ktDBAZczqvr3E6pRXYIgpyEWwpOd9ukMXswBOrpADFACjh6IlScuqOUPG+SV1ap3iJXmNt9ydW42obhCzXcC4eQOsk7QhieGWlxlsJ8HYwydJDakGY8FM6HDclBdgo1qk6y76RK+J6p1JGUSyxfxRb5HyOZmM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=lz5hcm8EL9VL9OePxPDM6ctYgR9Z3mlQgEWA5yRYKUJIOUUUe/ekn/pwRKkRD8jwGy+vmH924uCBKnmi+FzdlpEDJKbdDuocm3TI8gyl+R3lthp4kTftADBn3pFFw63oN2w09lDZ3chC4gDlSldDwHZpSHDD80fJKbBKxD7a1UU=
-Received: by 10.90.63.16 with SMTP id l16mr4300485aga.1178434979517;
-	Sun, 06 May 2007 00:02:59 -0700 (PDT)
-Received: by 10.90.100.11 with HTTP; Sun, 6 May 2007 00:02:59 -0700 (PDT)
-Message-ID: <5f4e66f70705060002w6251381dp498af798bc2b4f9@mail.gmail.com>
-Date: Sun, 6 May 2007 09:02:59 +0200
-From: "=?ISO-8859-1?Q?Javier_Rodr=EDguez_S=E1nchez?=" <jyckcrl@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87k5vno1lt.fsf@xs4all.nl>
+	h=received:message-id:date:from:user-agent:mime-version:to:subject:x-enigmail-version:content-type:content-transfer-encoding;
+	b=V28UDA1MFQtCuQsUSRfSkBfoqi2JDYt1800gb3WBLeYHsqGgZM+DyK8XWFsrjiGWYGLhGoFIG0ThfGkKt1Fx5+jkoMVMxhf7VeTqyQUshQLg6rjMu+318krleFoSWPUs17LU7dL3JWIPra6Q6AWr4pIBv7niT/ijf77Mz2BkQpM=
+Received: by 10.114.73.1 with SMTP id v1mr1630005waa.1178439344783;
+	Sun, 06 May 2007 01:15:44 -0700 (PDT)
+Received: from ?10.0.0.102? ( [71.197.165.27])
+	by mx.google.com with ESMTP id q20sm7671947pog.2007.05.06.01.15.42;
+	Sun, 06 May 2007 01:15:43 -0700 (PDT)
+Message-ID: <463D8EAE.6030307@gmail.com>
+Date: Sun, 06 May 2007 01:15:42 -0700
+From: Ben Wilber <benwilber@gmail.com>
+User-Agent: Thunderbird 1.5.0.10 (X11/20070403)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_36218_4287980.1178434979453"
-References: <20070501191808.GA19766@aragorn>
-	<5f4e66f70705030633w2dc3492dtdd34bb69da58fcbd@mail.gmail.com>
-	<20070503141708.GA1668@aragorn>
-	<5f4e66f70705030727u12b40f5al56260660d5afce95@mail.gmail.com>
-	<5f4e66f70705041332s2d42eb9ava289910ed5ae339a@mail.gmail.com>
-	<87k5vno1lt.fsf@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.94.2.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: GPT on PC/BIOS computers
+Subject: GRUB2 to boot MacBook in pure EFI/GPT mode.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,82 +50,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 May 2007 07:10:06 -0000
+X-List-Received-Date: Sun, 06 May 2007 08:22:52 -0000
 
-------=_Part_36218_4287980.1178434979453
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA1
 
-Hello, curently to make grub2 works, I need a MBR emulation with the same
-partition as GPT scheme.
-If grub2 doesn't found any partition in MBR table it doesn't. Then, It's
-necessary to be in MBR the
-partitions that match with GPT scheme?
+Hello,
 
-Thx
+	I am interested in using GRUB2 to boot my Ubuntu installed on a
+first-generation Apple MacBook with Intel Core Duo.  I have been
+successful with a tri-boot setup using LILO and rEFIt and a single boot
+with just GRUB.  It is my understanding that rEFIt merely sycronizes the
+GPT with the protected MBR block on the GPT disc(?).  I would like to do
+away with having to use any BIOS emulation/MBR voodoo altogether.
 
-PD:Sorry for my english
+First, is it possible?  I have a 32bit kernel installed
+(2.6.20-15-generic).  I tried ELILO but when I apt-get installed elilo
+it also pulled down efibootmgr.  However, when I try to run efibootmgr I
+get a error about the module efivars not being loaded.  In fact, efivars
+does not exist in my kernel.  So, is that my first problem? simply that
+my kernel is not EFI-aware?  Ive been reading over some of the Debian
+discussions and it seems that EFI support was in the standard ia32
+kernels since last year.
 
-2007/5/5, Marco Gerards <mgerards@xs4all.nl>:
->
-> "Javier Rodr=EDguez S=E1nchez" <jyckcrl@gmail.com> writes:
->
-> > Hello, I have tried the patch and it works well, but I have one
-> question.
-> > It's necessary  to be a MBR partition scheme? because I  need a MBR
-> > emulation from the GPT scheme to Grub2 loader works. If I only let the
-> GPT
-> > scheme with the EFI protective partition on MBR, grub doesn't find any
-> > bootable device.
->
-> What do you mean?  You do not need MBR emulation or so.  I assume you
-> mean that there are a few partitions in the MBR that match the GPT
-> partitions?  Or can you be more precise?
->
-> --
-> Marco
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+Any help to get going in the right direction would be great.
 
-------=_Part_36218_4287980.1178434979453
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Thanks!
 
-Hello, curently to make grub2 works, I need a MBR emulation with the same p=
-artition as GPT scheme.<br>If grub2 doesn&#39;t found any partition in MBR =
-table it doesn&#39;t. Then, It&#39;s necessary to be in MBR the <br>partiti=
-ons that match with GPT scheme?
-<br><br>Thx<br> <br>PD:Sorry for my english<br><br><div><span class=3D"gmai=
-l_quote">2007/5/5, Marco Gerards &lt;<a href=3D"mailto:mgerards@xs4all.nl">=
-mgerards@xs4all.nl</a>&gt;:</span><blockquote class=3D"gmail_quote" style=
-=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; p=
-adding-left: 1ex;">
-&quot;Javier Rodr=EDguez S=E1nchez&quot; &lt;<a href=3D"mailto:jyckcrl@gmai=
-l.com">jyckcrl@gmail.com</a>&gt; writes:<br><br>&gt; Hello, I have tried th=
-e patch and it works well, but I have one question.<br>&gt; It&#39;s necess=
-ary&nbsp;&nbsp;to be a MBR partition scheme? because I&nbsp;&nbsp;need a MB=
-R
-<br>&gt; emulation from the GPT scheme to Grub2 loader works. If I only let=
- the GPT<br>&gt; scheme with the EFI protective partition on MBR, grub does=
-n&#39;t find any<br>&gt; bootable device.<br><br>What do you mean?&nbsp;&nb=
-sp;You do not need MBR emulation or so.&nbsp;&nbsp;I assume you
-<br>mean that there are a few partitions in the MBR that match the GPT<br>p=
-artitions?&nbsp;&nbsp;Or can you be more precise?<br><br>--<br>Marco<br><br=
-><br><br><br>_______________________________________________<br>Grub-devel =
-mailing list
-<br><a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br><a href=
-=3D"http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu.org/=
-mailman/listinfo/grub-devel</a><br></blockquote></div><br>
+Ben
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+Comment: Using GnuPG with Mozilla - http://enigmail.mozdev.org
 
-------=_Part_36218_4287980.1178434979453--
+iD8DBQFGPY6qPD9skDksVDYRAodfAJ9SLdCZnXlw8jzDnvNj1S0U+rHcOwCfVd4C
+dtbntcg0DIEOx8XhCk5FI60=
+=MkNG
+-----END PGP SIGNATURE-----
 
 
