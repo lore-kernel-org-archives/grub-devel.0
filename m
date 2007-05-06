@@ -1,39 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HkOEN-0003yN-6i
-	for mharc-grub-devel@gnu.org; Sat, 05 May 2007 13:39:39 -0400
+	id 1Hkash-0002bm-NY
+	for mharc-grub-devel@gnu.org; Sun, 06 May 2007 03:10:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HkOEM-0003xu-1e
-	for grub-devel@gnu.org; Sat, 05 May 2007 13:39:38 -0400
+	id 1Hkasg-0002Xa-DW
+	for grub-devel@gnu.org; Sun, 06 May 2007 03:10:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HkOEI-0003vk-85
-	for grub-devel@gnu.org; Sat, 05 May 2007 13:39:36 -0400
+	id 1Hkase-0002Rx-QA
+	for grub-devel@gnu.org; Sun, 06 May 2007 03:10:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HkOEI-0003vc-5D
-	for grub-devel@gnu.org; Sat, 05 May 2007 13:39:34 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HkO7V-0004nJ-Ef
-	for grub-devel@gnu.org; Sat, 05 May 2007 13:32:33 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HkO7T-0005DX-H3
-	for grub-devel@gnu.org; Sat, 05 May 2007 19:32:32 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1HkO8b-00047T-Nf
-	for grub-devel@gnu.org; Sat, 05 May 2007 19:33:41 +0200
-Date: Sat, 5 May 2007 19:33:41 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20070505173341.GA15785@aragorn>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hkase-0002Rk-No
+	for grub-devel@gnu.org; Sun, 06 May 2007 03:10:04 -0400
+Received: from wx-out-0506.google.com ([66.249.82.225])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <jyckcrl@gmail.com>) id 1Hkalo-0005Ps-GF
+	for grub-devel@gnu.org; Sun, 06 May 2007 03:03:00 -0400
+Received: by wx-out-0506.google.com with SMTP id s17so1171078wxc
+	for <grub-devel@gnu.org>; Sun, 06 May 2007 00:02:59 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=RnN56FVGvfq+RSY6emrJSbIg0lMT2y+odR8H4+oSob6qcTYof1f8+1JnLcmT6ZvDaIQqrjFVNB080XSm4h3f/0rpR3VdFRRlTSXovmjJcoamkDK4jJpLg+rdoFMJenvxtXWnGyx/2Dzi+kWK8cV52HAc4IsOrvZKxOqblWKKDWA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=lz5hcm8EL9VL9OePxPDM6ctYgR9Z3mlQgEWA5yRYKUJIOUUUe/ekn/pwRKkRD8jwGy+vmH924uCBKnmi+FzdlpEDJKbdDuocm3TI8gyl+R3lthp4kTftADBn3pFFw63oN2w09lDZ3chC4gDlSldDwHZpSHDD80fJKbBKxD7a1UU=
+Received: by 10.90.63.16 with SMTP id l16mr4300485aga.1178434979517;
+	Sun, 06 May 2007 00:02:59 -0700 (PDT)
+Received: by 10.90.100.11 with HTTP; Sun, 6 May 2007 00:02:59 -0700 (PDT)
+Message-ID: <5f4e66f70705060002w6251381dp498af798bc2b4f9@mail.gmail.com>
+Date: Sun, 6 May 2007 09:02:59 +0200
+From: "=?ISO-8859-1?Q?Javier_Rodr=EDguez_S=E1nchez?=" <jyckcrl@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87k5vno1lt.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="nFreZHaLTZJo0R7j"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Subject: grub-probe on powerpc
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_36218_4287980.1178434979453"
+References: <20070501191808.GA19766@aragorn>
+	<5f4e66f70705030633w2dc3492dtdd34bb69da58fcbd@mail.gmail.com>
+	<20070503141708.GA1668@aragorn>
+	<5f4e66f70705030727u12b40f5al56260660d5afce95@mail.gmail.com>
+	<5f4e66f70705041332s2d42eb9ava289910ed5ae339a@mail.gmail.com>
+	<87k5vno1lt.fsf@xs4all.nl>
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: GPT on PC/BIOS computers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,67 +53,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 May 2007 17:39:38 -0000
+X-List-Received-Date: Sun, 06 May 2007 07:10:06 -0000
 
-
---nFreZHaLTZJo0R7j
-Content-Type: text/plain; charset=us-ascii
+------=_Part_36218_4287980.1178434979453
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
+Hello, curently to make grub2 works, I need a MBR emulation with the same
+partition as GPT scheme.
+If grub2 doesn't found any partition in MBR table it doesn't. Then, It's
+necessary to be in MBR the
+partitions that match with GPT scheme?
 
-update-grub needs grub-probe to run, which is only available in i386.
+Thx
 
-In principle, this file should be portable.  I made this patch (currently
-applied in debian) to enable it on powerpc as well.  However, it seems to
-have runtime errors (detects size of hd0 as 0 bytes) that I can't debug
-(because I lack the hardware).
+PD:Sorry for my english
 
-Maybe someone can give it a try?
+2007/5/5, Marco Gerards <mgerards@xs4all.nl>:
+>
+> "Javier Rodr=EDguez S=E1nchez" <jyckcrl@gmail.com> writes:
+>
+> > Hello, I have tried the patch and it works well, but I have one
+> question.
+> > It's necessary  to be a MBR partition scheme? because I  need a MBR
+> > emulation from the GPT scheme to Grub2 loader works. If I only let the
+> GPT
+> > scheme with the EFI protective partition on MBR, grub doesn't find any
+> > bootable device.
+>
+> What do you mean?  You do not need MBR emulation or so.  I assume you
+> mean that there are a few partitions in the MBR that match the GPT
+> partitions?  Or can you be more precise?
+>
+> --
+> Marco
+>
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
--- 
-Robert Millan
+------=_Part_36218_4287980.1178434979453
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+Hello, curently to make grub2 works, I need a MBR emulation with the same p=
+artition as GPT scheme.<br>If grub2 doesn&#39;t found any partition in MBR =
+table it doesn&#39;t. Then, It&#39;s necessary to be in MBR the <br>partiti=
+ons that match with GPT scheme?
+<br><br>Thx<br> <br>PD:Sorry for my english<br><br><div><span class=3D"gmai=
+l_quote">2007/5/5, Marco Gerards &lt;<a href=3D"mailto:mgerards@xs4all.nl">=
+mgerards@xs4all.nl</a>&gt;:</span><blockquote class=3D"gmail_quote" style=
+=3D"border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; p=
+adding-left: 1ex;">
+&quot;Javier Rodr=EDguez S=E1nchez&quot; &lt;<a href=3D"mailto:jyckcrl@gmai=
+l.com">jyckcrl@gmail.com</a>&gt; writes:<br><br>&gt; Hello, I have tried th=
+e patch and it works well, but I have one question.<br>&gt; It&#39;s necess=
+ary&nbsp;&nbsp;to be a MBR partition scheme? because I&nbsp;&nbsp;need a MB=
+R
+<br>&gt; emulation from the GPT scheme to Grub2 loader works. If I only let=
+ the GPT<br>&gt; scheme with the EFI protective partition on MBR, grub does=
+n&#39;t find any<br>&gt; bootable device.<br><br>What do you mean?&nbsp;&nb=
+sp;You do not need MBR emulation or so.&nbsp;&nbsp;I assume you
+<br>mean that there are a few partitions in the MBR that match the GPT<br>p=
+artitions?&nbsp;&nbsp;Or can you be more precise?<br><br>--<br>Marco<br><br=
+><br><br><br>_______________________________________________<br>Grub-devel =
+mailing list
+<br><a href=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a><br><a href=
+=3D"http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu.org/=
+mailman/listinfo/grub-devel</a><br></blockquote></div><br>
 
---nFreZHaLTZJo0R7j
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="powerpc_probe.diff"
-
-Index: conf/powerpc-ieee1275.rmk
-===================================================================
-RCS file: /sources/grub/grub2/conf/powerpc-ieee1275.rmk,v
-retrieving revision 1.63
-diff -u -r1.63 powerpc-ieee1275.rmk
---- conf/powerpc-ieee1275.rmk	21 Feb 2007 23:22:20 -0000	1.63
-+++ conf/powerpc-ieee1275.rmk	30 Apr 2007 15:24:13 -0000
-@@ -26,14 +26,23 @@
- 
- # Utilities.
- bin_UTILITIES = grub-mkimage
-+sbin_UTILITIES = grub-probe
- ifeq ($(enable_grub_emu), yes)
--sbin_UTILITIES = grub-emu
-+sbin_UTILITIES += grub-emu
- endif
-  
- # For grub-mkimage.
- grub_mkimage_SOURCES = util/powerpc/ieee1275/grub-mkimage.c util/misc.c \
-         util/resolve.c 
- 
-+# For grub-probe.
-+grub_probe_SOURCES = util/i386/pc/grub-probe.c	\
-+	util/i386/pc/biosdisk.c	util/misc.c util/i386/pc/getroot.c	\
-+	kern/device.c kern/disk.c kern/err.c kern/misc.c fs/fat.c	\
-+	fs/ext2.c kern/parser.c kern/partition.c partmap/pc.c partmap/gpt.c fs/ufs.c 	\
-+	fs/minix.c fs/hfs.c fs/jfs.c kern/fs.c kern/env.c fs/fshelp.c 	\
-+	fs/xfs.c fs/affs.c fs/sfs.c fs/hfsplus.c disk/lvm.c disk/raid.c
-+
- # For grub-emu
- grub_emu_DEPENDENCIES = grub_script.tab.c grub_script.tab.h		\
- 	grub_modules_init.h
-Index: util/update-grub.in
-
---nFreZHaLTZJo0R7j--
+------=_Part_36218_4287980.1178434979453--
 
 
