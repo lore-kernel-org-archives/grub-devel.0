@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hl9Zc-0004xY-P9
-	for mharc-grub-devel@gnu.org; Mon, 07 May 2007 16:12:44 -0400
+	id 1HlAPi-0004w2-TH
+	for mharc-grub-devel@gnu.org; Mon, 07 May 2007 17:06:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hl9Zb-0004vP-C4
-	for grub-devel@gnu.org; Mon, 07 May 2007 16:12:43 -0400
+	id 1HlAPg-0004t7-KJ
+	for grub-devel@gnu.org; Mon, 07 May 2007 17:06:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hl9ZZ-0004tY-T7
-	for grub-devel@gnu.org; Mon, 07 May 2007 16:12:43 -0400
+	id 1HlAPf-0004s8-UC
+	for grub-devel@gnu.org; Mon, 07 May 2007 17:06:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hl9ZZ-0004tV-Nw
-	for grub-devel@gnu.org; Mon, 07 May 2007 16:12:41 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HlAPf-0004rw-LB
+	for grub-devel@gnu.org; Mon, 07 May 2007 17:06:31 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hl9SY-0001vW-Jb
-	for grub-devel@gnu.org; Mon, 07 May 2007 16:05:26 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HlAIe-0000aq-JN
+	for grub-devel@gnu.org; Mon, 07 May 2007 16:59:16 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Hl9SX-0000TD-7b
-	for grub-devel@gnu.org; Mon, 07 May 2007 22:05:25 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HlAId-0000XI-93
+	for grub-devel@gnu.org; Mon, 07 May 2007 22:59:15 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Hl9Tl-0004sD-66
-	for grub-devel@gnu.org; Mon, 07 May 2007 22:06:42 +0200
-Date: Mon, 7 May 2007 22:06:38 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1HlAJu-0003uy-1v
+	for grub-devel@gnu.org; Mon, 07 May 2007 23:00:34 +0200
+Date: Mon, 7 May 2007 23:00:34 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070507200637.GC3143@aragorn>
-References: <20070507082135.GA8703@aragorn>
-	<200705072123.08398.okuji@enbug.org>
+Message-ID: <20070507210034.GA8853@aragorn>
+References: <20070505163013.GA13246@aragorn> <87bqgzns7g.fsf@xs4all.nl>
+	<20070505164902.GA13762@aragorn>
+	<200705072118.51664.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200705072123.08398.okuji@enbug.org>
+In-Reply-To: <200705072118.51664.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: grub-probe without arguments
+Subject: Re: pretty colors in gfxterm
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,25 +50,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 May 2007 20:12:43 -0000
+X-List-Received-Date: Mon, 07 May 2007 21:06:33 -0000
 
-On Mon, May 07, 2007 at 09:23:08PM +0200, Yoshinori K. Okuji wrote:
-> On Monday 07 May 2007 10:21, Robert Millan wrote:
-> > I think it would be reasonable to allow grub-probe to work without
-> > arguments. Any comments?
+On Mon, May 07, 2007 at 09:18:51PM +0200, Yoshinori K. Okuji wrote:
+> > > If having a color command means that GRUB 2 will be used more, I am
+> > > willing to add such command.  Okuji, do you object?
+> >
+> > Yes, I think so.  But as said on IRC, I don't think the interface has to be
+> > a color command.  As long as we can display something that is not uglier
+> > than "color cyan/blue white/blue" (and we don't have to wait ages untill
+> > the new fancy menu is ready), that's ok.
 > 
-> Why do you think so?
+> It is strange to me that you think white/black is ugly. For me, this looks so 
+> good. :p
 
-Because it's commonly invoked while debugging.  The uninitiated might have
-some trouble figuring out the right parameter (specialy if they're not
-debugging themselves, but providing information for someone else to debug
-e.g. via BTS).
-
-> If you want to omit the argument, I think the Unix way is 
-> to default to current dir.
-
-I think that would make it even worse, because user might be in a directory
-that belongs to another filesystem and have no idea what is going on.
+It's green/black here (gfxterm), but still too bad for many users.  If it was
+only for me, I couldn't care less.  But users do generaly care a lot about
+aesthetics.
 
 -- 
 Robert Millan
