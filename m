@@ -1,44 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hl93z-000811-Mh
-	for mharc-grub-devel@gnu.org; Mon, 07 May 2007 15:40:03 -0400
+	id 1Hl9Rz-0005JG-FY
+	for mharc-grub-devel@gnu.org; Mon, 07 May 2007 16:04:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hl93y-00080w-Q2
-	for grub-devel@gnu.org; Mon, 07 May 2007 15:40:02 -0400
+	id 1Hl9Ry-0005J4-Dg
+	for grub-devel@gnu.org; Mon, 07 May 2007 16:04:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hl93x-00080k-BT
-	for grub-devel@gnu.org; Mon, 07 May 2007 15:40:02 -0400
+	id 1Hl9Rw-0005Is-R0
+	for grub-devel@gnu.org; Mon, 07 May 2007 16:04:49 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hl93x-00080h-5f
-	for grub-devel@gnu.org; Mon, 07 May 2007 15:40:01 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1Hl8ww-0005t5-BK
-	for grub-devel@gnu.org; Mon, 07 May 2007 15:32:46 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 67AB03D155F2C
-	for <grub-devel@gnu.org>; Tue,  8 May 2007 01:32:58 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 4452D3D155F2B
-	for <grub-devel@gnu.org>; Tue,  8 May 2007 01:32:58 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hl9Rw-0005Ip-Nr
+	for grub-devel@gnu.org; Mon, 07 May 2007 16:04:48 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hl9Kv-0000vX-UZ
+	for grub-devel@gnu.org; Mon, 07 May 2007 15:57:34 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Hl9Ku-0000SN-NM
+	for grub-devel@gnu.org; Mon, 07 May 2007 21:57:33 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Hl9M9-0004mz-Dn
+	for grub-devel@gnu.org; Mon, 07 May 2007 21:58:50 +0200
+Date: Mon, 7 May 2007 21:58:46 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 7 May 2007 21:32:44 +0200
-User-Agent: KMail/1.9.4
-References: <200705061558.l46Fw22b030347@correoredir01.dinaserver.com>
-	<46859.193.144.12.226.1178548798.squirrel@correo.ensanjose.net>
-	<20070507190400.GA23505@aragorn>
-In-Reply-To: <20070507190400.GA23505@aragorn>
+Message-ID: <20070507195844.GA3143@aragorn>
+References: <20070501191808.GA19766@aragorn> <87fy6bo17h.fsf@xs4all.nl>
+	<20070507091745.GA3628@aragorn>
+	<200705072123.54871.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200705072132.44519.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.000035, version=0.17.2
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: pretty colors in gfxterm
+In-Reply-To: <200705072123.54871.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: Re: GPT on PC/BIOS computers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,14 +50,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 May 2007 19:40:02 -0000
+X-List-Received-Date: Mon, 07 May 2007 20:04:50 -0000
 
-On Monday 07 May 2007 21:04, Robert Millan wrote:
-> Do you have an idea on how to build these floppy images?  The instructions
-> about concatenating boot.img with core.img don't work here.
+On Mon, May 07, 2007 at 09:23:54PM +0200, Yoshinori K. Okuji wrote:
+> On Monday 07 May 2007 11:17, Robert Millan wrote:
+> > On Sat, May 05, 2007 at 03:21:38PM +0200, Marco Gerards wrote:
+> > > > I've looked into this, but I need some advice.  What's the simplest way
+> > > > to obtain the corresponding grub_partition_t structure for a partition
+> > > > by knowing its drive name?
+> > >
+> > > You can use grub_partition_iterate.  Or open the disk and use
+> > > ->partition.  You can read the name of the partitioning scheme.  The
+> > > is also done in grub-setup.c, in the code you altered.
+> >
+> > Patch attached.  Let me know if it's correct (I had my doubts about
+> > hardcoding the the whole partition_map list in grub-probe.c, but then again
+> > I think safety is more important).
+> 
+> The naming is not good. In GRUB, we call "partmap" but not "ptable".
 
-Strange... it worked in the past, but doesn't now. There must be a bug.
+Ok, fixed and committed.
 
-Okuji
+Thanks,
+
+-- 
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
