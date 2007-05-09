@@ -1,49 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HlgUp-0006c3-MW
-	for mharc-grub-devel@gnu.org; Wed, 09 May 2007 03:21:59 -0400
+	id 1HloVW-0000QB-8V
+	for mharc-grub-devel@gnu.org; Wed, 09 May 2007 11:55:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HlgUm-0006by-Vj
-	for grub-devel@gnu.org; Wed, 09 May 2007 03:21:57 -0400
+	id 1HloVS-0000J1-AH
+	for grub-devel@gnu.org; Wed, 09 May 2007 11:55:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HlgUk-0006bm-Id
-	for grub-devel@gnu.org; Wed, 09 May 2007 03:21:55 -0400
+	id 1HloVP-0000Dp-Ca
+	for grub-devel@gnu.org; Wed, 09 May 2007 11:55:09 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HlgUk-0006bj-CL
-	for grub-devel@gnu.org; Wed, 09 May 2007 03:21:54 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HloVP-0000Dc-3i
+	for grub-devel@gnu.org; Wed, 09 May 2007 11:55:07 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HlgNZ-0002IX-6o
-	for grub-devel@gnu.org; Wed, 09 May 2007 03:14:29 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HloOB-0001XN-Hz
+	for grub-devel@gnu.org; Wed, 09 May 2007 11:47:39 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1HlgNV-0005FW-VJ; Wed, 09 May 2007 09:14:26 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HlnvO-0005ep-BM
+	for grub-devel@gnu.org; Wed, 09 May 2007 17:17:55 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1HlgOq-0005Pc-6K; Wed, 09 May 2007 09:15:48 +0200
-Date: Wed, 9 May 2007 09:15:48 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Hlnvb-0004L7-UM
+	for grub-devel@gnu.org; Wed, 09 May 2007 17:18:07 +0200
+Date: Wed, 9 May 2007 17:18:07 +0200
 From: Robert Millan <rmh@aybabtu.com>
-To: =?utf-8?B?U3rDoW50w7MgRMOhbmllbA==?= <dtr@chello.hu>
-Message-ID: <20070509071548.GA20577@aragorn>
-References: <20070506064150.4623.60299.reportbug@localhost>
-	<20070507171054.GA24107@ananasz.dyndns.org>
-	<20070508072217.GA9405@aragorn>
-	<200705082208.36454.okuji@enbug.org>
-	<20070508201650.GA31434@ananasz.dyndns.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070509151807.GA16626@aragorn>
+References: <20070507082135.GA8703@aragorn>
+	<200705072123.08398.okuji@enbug.org>
+	<20070507200637.GC3143@aragorn>
+	<200705082219.30102.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20070508201650.GA31434@ananasz.dyndns.org>
+In-Reply-To: <200705082219.30102.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: Genre and OS details not recognized.
-Cc: grub-devel@gnu.org, "Yoshinori K. Okuji" <okuji@enbug.org>,
-	422459-forwarded@bugs.debian.org
-Subject: Re: grub2: After current update update-grub messes up device names,
-	making the system unbootable.
+Subject: Re: grub-probe without arguments
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,28 +51,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 May 2007 07:21:57 -0000
+X-List-Received-Date: Wed, 09 May 2007 15:55:10 -0000
 
-retitle 422459 update-grub generates broken grub.cfg when /boot is a separate partition
-thanks
-
-On Tue, May 08, 2007 at 10:16:50PM +0200, Szántó Dániel wrote:
-> > 
-> > Is it really mounted correctly? What is the content of /proc/mount?
-> > 
-> > Okuji
+On Tue, May 08, 2007 at 10:19:30PM +0200, Yoshinori K. Okuji wrote:
+> On Monday 07 May 2007 22:06, Robert Millan wrote:
+> > On Mon, May 07, 2007 at 09:23:08PM +0200, Yoshinori K. Okuji wrote:
+> > > On Monday 07 May 2007 10:21, Robert Millan wrote:
+> > > > I think it would be reasonable to allow grub-probe to work without
+> > > > arguments. Any comments?
+> > >
+> > > Why do you think so?
+> >
+> > Because it's commonly invoked while debugging.  The uninitiated might have
+> > some trouble figuring out the right parameter (specialy if they're not
+> > debugging themselves, but providing information for someone else to debug
+> > e.g. via BTS).
 > 
-> Here it is:
-> 
-> ananasz:~# cat /proc/mounts 
-> [...]
-> /dev/sda1 /boot ext3 rw,data=ordered 0 0
+> The right parameter depends on system status. For instance, if you are trying 
+> to install GRUB from an installer, and a boot partition is mounted at 
+> somewhere else (e.g. /mnt/boot), it won't work correctly, anyway. I prefer 
+> that grub-probe gets an argument explicitly, so that the user can at least 
+> understand that grub-probe probes a certain directory.
 
-Here it is.  /dev/sda1 _is_ the right device, but your grub.cfg is still wrong.
-
-What do you see during boot?
-
-Can you try "ln -s . /boot/boot" and confirm this works around the problem?
+Ah, ok.  I understand.
 
 -- 
 Robert Millan
