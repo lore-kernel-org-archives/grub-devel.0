@@ -1,51 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hm31w-000267-M1
-	for mharc-grub-devel@gnu.org; Thu, 10 May 2007 03:25:40 -0400
+	id 1Hm80z-0006gZ-Ps
+	for mharc-grub-devel@gnu.org; Thu, 10 May 2007 08:45:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hm31v-00025g-CV
-	for grub-devel@gnu.org; Thu, 10 May 2007 03:25:39 -0400
+	id 1Hm80y-0006gJ-AI
+	for grub-devel@gnu.org; Thu, 10 May 2007 08:45:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hm31t-00025T-2D
-	for grub-devel@gnu.org; Thu, 10 May 2007 03:25:38 -0400
+	id 1Hm80x-0006g4-4M
+	for grub-devel@gnu.org; Thu, 10 May 2007 08:44:59 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hm31s-00025Q-SL
-	for grub-devel@gnu.org; Thu, 10 May 2007 03:25:36 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hm2ua-00063U-PM
-	for grub-devel@gnu.org; Thu, 10 May 2007 03:18:04 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1Hm2uT-0006YE-P5; Thu, 10 May 2007 09:18:02 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1Hm2vZ-0003Fj-U6; Thu, 10 May 2007 09:19:10 +0200
-Date: Thu, 10 May 2007 09:19:05 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: =?utf-8?B?U3rDoW50w7MgRMOhbmllbA==?= <dtr@chello.hu>
-Message-ID: <20070510071905.GA12469@aragorn>
-References: <20070506064150.4623.60299.reportbug@localhost>
-	<20070507171054.GA24107@ananasz.dyndns.org>
-	<20070508072217.GA9405@aragorn>
-	<200705082208.36454.okuji@enbug.org>
-	<20070508201650.GA31434@ananasz.dyndns.org>
-	<20070509071548.GA20577@aragorn>
-	<20070509202552.GA7470@ananasz.dyndns.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hm80w-0006g0-Uv
+	for grub-devel@gnu.org; Thu, 10 May 2007 08:44:59 -0400
+Received: from mail.freedom.ind.br ([201.35.65.90] helo=freedom.ind.br)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <otavio@freedom.ind.br>) id 1Hm7td-0007gF-4k
+	for grub-devel@gnu.org; Thu, 10 May 2007 08:37:25 -0400
+Received: from freedom.ind.br (localhost [127.0.0.1])
+	by freedom.ind.br (Postfix) with ESMTP id 8425CBB1A0
+	for <grub-devel@gnu.org>; Thu, 10 May 2007 09:37:17 -0300 (BRT)
+Received: from lab.ossystems.com.br (localhost [127.0.0.1])
+	by freedom.ind.br (Postfix) with SMTP id 1CFBCBB232
+	for <grub-devel@gnu.org>; Thu, 10 May 2007 09:37:09 -0300 (BRT)
+Received: from 10.1.0.243 ([10.1.0.243] helo=lab.ossystems.com.br) by
+	mail.freedom.ind.br; 10 May 2007 09:37:08 -0300
+Received: (nullmailer pid 31719 invoked by uid 1000);
+	Wed, 09 May 2007 22:35:01 -0000
+From: Otavio Salvador <otavio@debian.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Organization: O.S. Systems Ltda.
+References: <20070505163013.GA13246@aragorn>
+	<200705082209.49098.okuji@enbug.org>
+	<87wszjdq68.fsf@lab.ossystems.com.br>
+	<200705100010.17001.okuji@enbug.org>
+X-URL: http://www.debian.org/~otavio/
+X-Attribution: O.S.
+Date: Wed, 09 May 2007 19:35:01 -0300
+In-Reply-To: <200705100010.17001.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Thu, 10 May 2007 00:10:16 +0200")
+Message-ID: <87vef18w2y.fsf@lab.ossystems.com.br>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/22.0.95 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20070509202552.GA7470@ananasz.dyndns.org>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Cc: grub-devel@gnu.org, "Yoshinori K. Okuji" <okuji@enbug.org>,
-	422459-forwarded@bugs.debian.org
-Subject: Re: grub2: update-grub generates broken grub.cfg when /boot is a
-	separate partition
+Content-Type: text/plain; charset=us-ascii
+X-detected-kernel: Linux 2.6 (newer, 3)
+Subject: Re: pretty colors in gfxterm
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,34 +54,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 May 2007 07:25:39 -0000
+X-List-Received-Date: Thu, 10 May 2007 12:45:00 -0000
 
-On Wed, May 09, 2007 at 10:25:53PM +0200, Szántó Dániel wrote:
-> On Wed, May 09, 2007 at 09:15:48AM +0200, Robert Millan wrote:
-> > > ananasz:~# cat /proc/mounts 
-> > > [...]
-> > > /dev/sda1 /boot ext3 rw,data=ordered 0 0
-> > 
-> > Here it is.  /dev/sda1 _is_ the right device, but your grub.cfg is still wrong.
-> > 
-> > What do you see during boot?
-> 
-> What details should I give? The output of dmesg with the correct grub.cfg
-> or the error message I get when trying to boot with the wrong one?
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-The error message.
+>> Sorry but I didn't get what you mean by 'ad-hoc features' here. Can
+>> you elaborate it, please?
+>
+> Features, which are not fully examined if they are generic, flexible and 
+> extensible, are all ad-hoc. As I said in this list some times, I believe that 
+> the user must be able to fully control how a menu (or a different kind of 
+> user interface) should be displayed and provided, and style sheet support 
+> meets this requirement. Of course, Marco's idea about more scripting-based 
+> approach is also good, but I feel that this is rather overkill at the moment.
 
-> > Can you try "ln -s . /boot/boot" and confirm this works around the problem?
-> 
-> Nothing changes, after symlinking /boot to /boot/boot update-grub 
-> generates exactly the same grub.cfg.
-
-Does it boot now?
+Ok, I agree with you.
 
 -- 
-Robert Millan
-
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+        O T A V I O    S A L V A D O R
+---------------------------------------------
+ E-mail: otavio@debian.org      UIN: 5906116
+ GNU/Linux User: 239058     GPG ID: 49A5F855
+ Home Page: http://otavio.ossystems.com.br
+---------------------------------------------
+"Microsoft sells you Windows ... Linux gives
+ you the whole house."
 
 
