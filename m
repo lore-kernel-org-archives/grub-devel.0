@@ -1,46 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HlWOh-0003xD-Du
-	for mharc-grub-devel@gnu.org; Tue, 08 May 2007 16:34:59 -0400
+	id 1HlgUp-0006c3-MW
+	for mharc-grub-devel@gnu.org; Wed, 09 May 2007 03:21:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HlWOf-0003tc-OZ
-	for grub-devel@gnu.org; Tue, 08 May 2007 16:34:57 -0400
+	id 1HlgUm-0006by-Vj
+	for grub-devel@gnu.org; Wed, 09 May 2007 03:21:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HlWOf-0003rj-5i
-	for grub-devel@gnu.org; Tue, 08 May 2007 16:34:57 -0400
+	id 1HlgUk-0006bm-Id
+	for grub-devel@gnu.org; Wed, 09 May 2007 03:21:55 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HlWOe-0003rM-LA
-	for grub-devel@gnu.org; Tue, 08 May 2007 16:34:56 -0400
-Received: from mail.freedom.ind.br ([201.35.65.90] helo=freedom.ind.br)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <otavio@freedom.ind.br>) id 1HlWHW-0003uS-FV
-	for grub-devel@gnu.org; Tue, 08 May 2007 16:27:34 -0400
-Received: from freedom.ind.br (localhost [127.0.0.1])
-	by freedom.ind.br (Postfix) with ESMTP id B2E35CA62
-	for <grub-devel@gnu.org>; Tue,  8 May 2007 17:27:33 -0300 (BRT)
-Received: from lab.ossystems.com.br (localhost [127.0.0.1])
-	by freedom.ind.br (Postfix) with SMTP id 7462FCA61
-	for <grub-devel@gnu.org>; Tue,  8 May 2007 17:27:33 -0300 (BRT)
-Received: from 10.1.0.243 ([10.1.0.243] helo=lab.ossystems.com.br) by
-	mail.freedom.ind.br; 8 May 2007 17:27:33 -0300
-Received: (nullmailer pid 20746 invoked by uid 1000);
-	Tue, 08 May 2007 20:27:47 -0000
-From: Otavio Salvador <otavio@debian.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Organization: O.S. Systems Ltda.
-References: <20070507082135.GA8703@aragorn>
-	<200705072123.08398.okuji@enbug.org> <20070507200637.GC3143@aragorn>
-	<200705082219.30102.okuji@enbug.org>
-X-URL: http://www.debian.org/~otavio/
-X-Attribution: O.S.
-Date: Tue, 08 May 2007 17:27:47 -0300
-In-Reply-To: <200705082219.30102.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Tue, 8 May 2007 22:19:30 +0200")
-Message-ID: <876473dprw.fsf@lab.ossystems.com.br>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/22.0.95 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HlgUk-0006bj-CL
+	for grub-devel@gnu.org; Wed, 09 May 2007 03:21:54 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HlgNZ-0002IX-6o
+	for grub-devel@gnu.org; Wed, 09 May 2007 03:14:29 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1HlgNV-0005FW-VJ; Wed, 09 May 2007 09:14:26 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1HlgOq-0005Pc-6K; Wed, 09 May 2007 09:15:48 +0200
+Date: Wed, 9 May 2007 09:15:48 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: =?utf-8?B?U3rDoW50w7MgRMOhbmllbA==?= <dtr@chello.hu>
+Message-ID: <20070509071548.GA20577@aragorn>
+References: <20070506064150.4623.60299.reportbug@localhost>
+	<20070507171054.GA24107@ananasz.dyndns.org>
+	<20070508072217.GA9405@aragorn>
+	<200705082208.36454.okuji@enbug.org>
+	<20070508201650.GA31434@ananasz.dyndns.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-kernel: Linux 2.6 (newer, 3)
-Subject: Re: grub-probe without arguments
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20070508201650.GA31434@ananasz.dyndns.org>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Cc: grub-devel@gnu.org, "Yoshinori K. Okuji" <okuji@enbug.org>,
+	422459-forwarded@bugs.debian.org
+Subject: Re: grub2: After current update update-grub messes up device names,
+	making the system unbootable.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,40 +56,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 May 2007 20:34:58 -0000
+X-List-Received-Date: Wed, 09 May 2007 07:21:57 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+retitle 422459 update-grub generates broken grub.cfg when /boot is a separate partition
+thanks
 
-> On Monday 07 May 2007 22:06, Robert Millan wrote:
->> On Mon, May 07, 2007 at 09:23:08PM +0200, Yoshinori K. Okuji wrote:
->> > On Monday 07 May 2007 10:21, Robert Millan wrote:
->> > > I think it would be reasonable to allow grub-probe to work without
->> > > arguments. Any comments?
->> >
->> > Why do you think so?
->>
->> Because it's commonly invoked while debugging.  The uninitiated might have
->> some trouble figuring out the right parameter (specialy if they're not
->> debugging themselves, but providing information for someone else to debug
->> e.g. via BTS).
->
-> The right parameter depends on system status. For instance, if you are trying 
-> to install GRUB from an installer, and a boot partition is mounted at 
-> somewhere else (e.g. /mnt/boot), it won't work correctly, anyway. I prefer 
-> that grub-probe gets an argument explicitly, so that the user can at least 
-> understand that grub-probe probes a certain directory.
+On Tue, May 08, 2007 at 10:16:50PM +0200, Szántó Dániel wrote:
+> > 
+> > Is it really mounted correctly? What is the content of /proc/mount?
+> > 
+> > Okuji
+> 
+> Here it is:
+> 
+> ananasz:~# cat /proc/mounts 
+> [...]
+> /dev/sda1 /boot ext3 rw,data=ordered 0 0
 
-I agree on that with Okuji. It'll get messy and difficult to guess if
-the calling result is right or not.
+Here it is.  /dev/sda1 _is_ the right device, but your grub.cfg is still wrong.
+
+What do you see during boot?
+
+Can you try "ln -s . /boot/boot" and confirm this works around the problem?
 
 -- 
-        O T A V I O    S A L V A D O R
----------------------------------------------
- E-mail: otavio@debian.org      UIN: 5906116
- GNU/Linux User: 239058     GPG ID: 49A5F855
- Home Page: http://otavio.ossystems.com.br
----------------------------------------------
-"Microsoft sells you Windows ... Linux gives
- you the whole house."
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
