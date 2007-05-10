@@ -1,44 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HluUW-00080Q-2P
-	for mharc-grub-devel@gnu.org; Wed, 09 May 2007 18:18:36 -0400
+	id 1Hm31w-000267-M1
+	for mharc-grub-devel@gnu.org; Thu, 10 May 2007 03:25:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HluUT-0007zT-Rp
-	for grub-devel@gnu.org; Wed, 09 May 2007 18:18:33 -0400
+	id 1Hm31v-00025g-CV
+	for grub-devel@gnu.org; Thu, 10 May 2007 03:25:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HluUQ-0007y2-CV
-	for grub-devel@gnu.org; Wed, 09 May 2007 18:18:33 -0400
+	id 1Hm31t-00025T-2D
+	for grub-devel@gnu.org; Thu, 10 May 2007 03:25:38 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HluUQ-0007xw-86
-	for grub-devel@gnu.org; Wed, 09 May 2007 18:18:30 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1HluN9-00015Y-0n
-	for grub-devel@gnu.org; Wed, 09 May 2007 18:11:00 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id B5A2E3D0CE66A
-	for <grub-devel@gnu.org>; Thu, 10 May 2007 04:11:29 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 546C83D0A59DF
-	for <grub-devel@gnu.org>; Thu, 10 May 2007 04:11:27 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 10 May 2007 00:10:16 +0200
-User-Agent: KMail/1.9.4
-References: <20070505163013.GA13246@aragorn>
-	<200705082209.49098.okuji@enbug.org>
-	<87wszjdq68.fsf@lab.ossystems.com.br>
-In-Reply-To: <87wszjdq68.fsf@lab.ossystems.com.br>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hm31s-00025Q-SL
+	for grub-devel@gnu.org; Thu, 10 May 2007 03:25:36 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hm2ua-00063U-PM
+	for grub-devel@gnu.org; Thu, 10 May 2007 03:18:04 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1Hm2uT-0006YE-P5; Thu, 10 May 2007 09:18:02 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1Hm2vZ-0003Fj-U6; Thu, 10 May 2007 09:19:10 +0200
+Date: Thu, 10 May 2007 09:19:05 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: =?utf-8?B?U3rDoW50w7MgRMOhbmllbA==?= <dtr@chello.hu>
+Message-ID: <20070510071905.GA12469@aragorn>
+References: <20070506064150.4623.60299.reportbug@localhost>
+	<20070507171054.GA24107@ananasz.dyndns.org>
+	<20070508072217.GA9405@aragorn>
+	<200705082208.36454.okuji@enbug.org>
+	<20070508201650.GA31434@ananasz.dyndns.org>
+	<20070509071548.GA20577@aragorn>
+	<20070509202552.GA7470@ananasz.dyndns.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Message-Id: <200705100010.17001.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.000003, version=0.17.2
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: pretty colors in gfxterm
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20070509202552.GA7470@ananasz.dyndns.org>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Cc: grub-devel@gnu.org, "Yoshinori K. Okuji" <okuji@enbug.org>,
+	422459-forwarded@bugs.debian.org
+Subject: Re: grub2: update-grub generates broken grub.cfg when /boot is a
+	separate partition
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,44 +58,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 May 2007 22:18:34 -0000
+X-List-Received-Date: Thu, 10 May 2007 07:25:39 -0000
 
-On Tuesday 08 May 2007 22:19, Otavio Salvador wrote:
-> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
-> > On Tuesday 08 May 2007 15:36, Robert Millan wrote:
-> >> > I don't have much time, either, but I will refactor the menu code
-> >> > sooner or later. Once this is done, it wouldn't be too difficult to
-> >> > implement new intefaces for the menu.
-> >>
-> >> Other (perhaps easier) options that would also improve the situation are
-> >> "hiddenmenu" and splash image support.
-> >
-> > I don't want to have ad-hoc features in GRUB 2. I have studied that
-> > ad-hoc harms.
->
-> Sorry but I didn't get what you mean by 'ad-hoc features' here. Can
-> you elaborate it, please?
+On Wed, May 09, 2007 at 10:25:53PM +0200, Szántó Dániel wrote:
+> On Wed, May 09, 2007 at 09:15:48AM +0200, Robert Millan wrote:
+> > > ananasz:~# cat /proc/mounts 
+> > > [...]
+> > > /dev/sda1 /boot ext3 rw,data=ordered 0 0
+> > 
+> > Here it is.  /dev/sda1 _is_ the right device, but your grub.cfg is still wrong.
+> > 
+> > What do you see during boot?
+> 
+> What details should I give? The output of dmesg with the correct grub.cfg
+> or the error message I get when trying to boot with the wrong one?
 
-Features, which are not fully examined if they are generic, flexible and 
-extensible, are all ad-hoc. As I said in this list some times, I believe that 
-the user must be able to fully control how a menu (or a different kind of 
-user interface) should be displayed and provided, and style sheet support 
-meets this requirement. Of course, Marco's idea about more scripting-based 
-approach is also good, but I feel that this is rather overkill at the moment.
+The error message.
 
-Regardless of whichever way we will select, the user must be able to control 
-the appearance as much as possible arbitrarily and easily. Hiding a menu or 
-putting a background image is just a part of this kind of framework, so they 
-must not be implemented independently. Otherwise, we will have a pain of 
-keeping backward compatibilty for such ad-hoc features.
+> > Can you try "ln -s . /boot/boot" and confirm this works around the problem?
+> 
+> Nothing changes, after symlinking /boot to /boot/boot update-grub 
+> generates exactly the same grub.cfg.
 
-Think about HTML and CSS. If HTML were designed only for implementing logical 
-data at the beginning, browsers could have been much simpler and less 
-bloated. HTML is so shabby, because it was not well designed. Browsers have 
-to support CSS as well as legacy attributes, and HTML still contains some 
-formatting information (such as the rendering effect of newline). All of 
-these are causing a lot of problems indeed.
+Does it boot now?
 
-Okuji
+-- 
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
