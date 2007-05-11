@@ -1,36 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HmWmw-0001VL-DF
-	for mharc-grub-devel@gnu.org; Fri, 11 May 2007 11:12:10 -0400
+	id 1HmXbS-0008AR-D2
+	for mharc-grub-devel@gnu.org; Fri, 11 May 2007 12:04:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HmWmt-0001TR-Kd
-	for grub-devel@gnu.org; Fri, 11 May 2007 11:12:07 -0400
+	id 1HmXbQ-00087G-Vt
+	for grub-devel@gnu.org; Fri, 11 May 2007 12:04:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HmWms-0001TE-68
-	for grub-devel@gnu.org; Fri, 11 May 2007 11:12:06 -0400
+	id 1HmXbP-00083Q-9a
+	for grub-devel@gnu.org; Fri, 11 May 2007 12:04:20 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HmWmr-0001TB-Sk
-	for grub-devel@gnu.org; Fri, 11 May 2007 11:12:05 -0400
-Received: from pne-smtpout3-sn1.fre.skanova.net ([81.228.11.120])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HmXbP-00082k-1M
+	for grub-devel@gnu.org; Fri, 11 May 2007 12:04:19 -0400
+Received: from mtiwmhc12.worldnet.att.net ([204.127.131.116])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1HmWfQ-0004BD-DX
-	for grub-devel@gnu.org; Fri, 11 May 2007 11:04:24 -0400
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn1.fre.skanova.net
-	(7.2.075) id 463F1A9800043742 for grub-devel@gnu.org;
-	Fri, 11 May 2007 17:04:20 +0200
-Message-ID: <464485FB.2090406@nic.fi>
-Date: Fri, 11 May 2007 18:04:27 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.0 (Windows/20070326)
+	(envelope-from <hansolofalcon@worldnet.att.net>) id 1HmXTx-00033V-I1
+	for grub-devel@gnu.org; Fri, 11 May 2007 11:56:37 -0400
+Received: from who8 (h-67-100-55-212.nycmny83.dynamic.covad.net[67.100.55.212])
+	by worldnet.att.net (mtiwmhc12) with SMTP
+	id <2007051115563611200e0889e>; Fri, 11 May 2007 15:56:36 +0000
+From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Fri, 11 May 2007 11:56:40 -0400
+Message-ID: <004d01c793e4$f8ad9320$6401a8c0@who8>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20070511155339.85f69598.jonny@csc.jp>	<87ps578rug.fsf@lab.ossystems.com.br>
-	<20070511140734.GD3625@aragorn>
-In-Reply-To: <20070511140734.GD3625@aragorn>
-X-Enigmail-Version: 0.95.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: Solaris 8 (1)
-Subject: Re: gfxterm and vesa
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6822
+In-Reply-To: <20070511143825.GA5171@aragorn>
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3028
+Thread-Index: AceT2e5iOgPd+2z6QCuY6lLB5nUPeAABfv2w
+X-Message-Flag: Microsoft does not even realize that viruses travel via
+	Outlook!
+Importance: Normal
+X-detected-kernel: NetCache Data OnTap 5.x
+Subject: RE: bug-grub@gnu.org
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,49 +48,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 May 2007 15:12:07 -0000
+X-List-Received-Date: Fri, 11 May 2007 16:04:21 -0000
 
-Robert Millan wrote:
-> On Fri, May 11, 2007 at 09:31:03AM -0300, Otavio Salvador wrote:
->> Jonny <jonny@csc.jp> writes:
->>
->>> Robert Millan <rmh@aybabtu.com> write:
->>>
->>>> Can you try 800x600x32 and 640x480x8 ?
->>> Since my machine is't supporting a 32-bit color, 800x600x32 can't be used. If 
->>> it's 800x600x24, it works well.
->> Ah nice. Robert, I think we might reduce the color depth used by
->> default. We might even use 16 instead of 24 IMHO. What do you think?
-> 
-> Not sure.. does 16 work on all machines?  What about old PCs that don't
-> support VESA at all?  I think we should have some way to probe all this
-> stuff before enabling gfxterm.
-> 
-> The X people use discover and xresprobe.  Perhaps we could do that too?
-> 
-> As short term, if you think 640x480x16 is a reasonable default, we could set
-> that.  But since this part of code belongs to upstream, I'd like to see if
-> they have some comments about it (forwarding).
-> 
-> GRUB maintainers (specialy daChaac), do you have any comments on this?
-> 
+Hello!
+Perhaps it was a carry over from the original GRUB pages? And perhaps it =
+was
+to appeal to the sense of humor that some of us have?
+--
+Gregg C Levine hansolofalcon@worldnet.att.net
+"The Force will be with you. Always." Obi-Wan Kenobi
+=A0=20
 
-Video mode setup function tries to use all available video drivers to
-initialize video mode. It uses first it founds working. So if someone
-writes VGA driver then you can add it to queue and if VBE2+ is not
-available then it would try next driver, in this case it would be VGA
-driver.
 
-You can specify video mode to be 800x600 without color depth so it will
-use most colorful mode it finds. But if first adapter has 800x600x16 and
-second would have 800x600x32 then it would take first as there was valid
-mode.
+> -----Original Message-----
+> From: grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org
+[mailto:grub-devel-
+> bounces+hansolofalcon=3Dworldnet.att.net@gnu.org] On Behalf Of Robert =
+Millan
+> Sent: Friday, May 11, 2007 10:38 AM
+> To: grub-devel@gnu.org
+> Subject: bug-grub@gnu.org
+>=20
+>=20
+> I noticed that bug-grub@gnu.org is referenced in a few places in the
+grub2,
+> but the website says the list for grub2 is grub-devel.  Is this
+intentional?
+>=20
+> --
+> Robert Millan
+>=20
+> My spam trap is honeypot@aybabtu.com.  Note: this address is only =
+intended
+> for spam harvesters.  Writing to it will get you added to my black =
+list.
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-Other option would be to probe for modes and then select one. But this
-should be in script or in custom module code. Or gfxmode would be
-extended to allow multiple selections like 1024x768;800x600;640x480.
-Also there are starting to be lots of wide screen LCD's that should be
-somehow supported too. I think that Video API do not have any limitation
-on this regard.
 
 
