@@ -1,44 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hn0fu-0006p4-B3
-	for mharc-grub-devel@gnu.org; Sat, 12 May 2007 19:06:54 -0400
+	id 1HnHHB-0007If-RJ
+	for mharc-grub-devel@gnu.org; Sun, 13 May 2007 12:50:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hn0ft-0006ob-E1
-	for grub-devel@gnu.org; Sat, 12 May 2007 19:06:53 -0400
+	id 1HnHHA-0007FW-Eu
+	for grub-devel@gnu.org; Sun, 13 May 2007 12:50:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hn0fr-0006o4-Bu
-	for grub-devel@gnu.org; Sat, 12 May 2007 19:06:53 -0400
+	id 1HnHH8-0007Bi-S3
+	for grub-devel@gnu.org; Sun, 13 May 2007 12:50:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hn0fr-0006o0-8c
-	for grub-devel@gnu.org; Sat, 12 May 2007 19:06:51 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HnHH8-0007B8-LZ
+	for grub-devel@gnu.org; Sun, 13 May 2007 12:50:26 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hn0YG-0006ar-1v
-	for grub-devel@gnu.org; Sat, 12 May 2007 18:59:00 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HnH9S-0004Dm-U1
+	for grub-devel@gnu.org; Sun, 13 May 2007 12:42:31 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Hn0Y7-00087m-2I
-	for grub-devel@gnu.org; Sun, 13 May 2007 00:58:52 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1HnH9R-0001ZA-0a; Sun, 13 May 2007 18:42:29 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Hn0Ze-0001H4-Ev
-	for grub-devel@gnu.org; Sun, 13 May 2007 01:00:26 +0200
-Date: Sun, 13 May 2007 01:00:26 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1HnHB1-00030H-SG; Sun, 13 May 2007 18:44:07 +0200
+Date: Sun, 13 May 2007 18:44:07 +0200
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070512230026.GA25257@aragorn>
-References: <20070511155339.85f69598.jonny@csc.jp>
-	<87ps578rug.fsf@lab.ossystems.com.br>
-	<20070511140734.GD3625@aragorn> <464485FB.2090406@nic.fi>
+To: Sam Morris <sam@robots.org.uk>
+Message-ID: <20070513164407.GA11143@aragorn>
+References: <1178710623.4102.37.camel@xerces> <20070509135853.GA31878@aragorn>
+	<1178719368.4102.48.camel@xerces> <20070509151643.GB16077@aragorn>
+	<1178725065.4102.65.camel@xerces> <20070509161344.GA25183@aragorn>
+	<1179004601.3922.4.camel@xerces> <1179054146.4014.9.camel@xerces>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <464485FB.2090406@nic.fi>
+In-Reply-To: <1179054146.4014.9.camel@xerces>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: gfxterm and vesa
+Cc: grub-devel@gnu.org, 422851@bugs.debian.org,
+	Thomas Stewart <thomas@stewarts.org.uk>
+Subject: Re: "grub-probe -t partmap" doesn't work with software RAID
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,32 +53,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 May 2007 23:06:53 -0000
+X-List-Received-Date: Sun, 13 May 2007 16:50:28 -0000
 
-On Fri, May 11, 2007 at 06:04:27PM +0300, Vesa Jääskeläinen wrote:
-> 
-> Video mode setup function tries to use all available video drivers to
-> initialize video mode. It uses first it founds working. So if someone
-> writes VGA driver then you can add it to queue and if VBE2+ is not
-> available then it would try next driver, in this case it would be VGA
-> driver.
-> 
-> You can specify video mode to be 800x600 without color depth so it will
-> use most colorful mode it finds. But if first adapter has 800x600x16 and
-> second would have 800x600x32 then it would take first as there was valid
-> mode.
-> 
-> Other option would be to probe for modes and then select one. But this
-> should be in script or in custom module code. Or gfxmode would be
-> extended to allow multiple selections like 1024x768;800x600;640x480.
-> Also there are starting to be lots of wide screen LCD's that should be
-> somehow supported too. I think that Video API do not have any limitation
-> on this regard.
+On Sun, May 13, 2007 at 12:02:26PM +0100, Sam Morris wrote:
+> On Sat, 2007-05-12 at 22:16 +0100, Sam Morris wrote:
+> > On Wed, 2007-05-09 at 18:13 +0200, Robert Millan wrote:
+> > > I'm forwarding you a bug report from Debian.  It seems that the grub-probe
+> > > -t partmap feature I just added doesn't play nice with RAID.  Unfortunately,
+> > > I have no idea how software RAID is implemented.  Is it okay to just exit
+> > > succesfuly and install core.img without any partmap module?
 
-Which do you think should be the default (at least in the short term)?
+... so apparently it isn't.  We still need to detect this somehow, or maybe we
+could just print "pc gpt".. anyone can cast some light on this?
 
-Note: the default gfxmode definition set by update-grub is defined in official
-GRUB (see grub2/util/grub.d/00_header.in).
+> I experimented some more. At the command prompt I entered 'insmod raid'
+> and got the message 'error: out of disk'. I assume that is because the
+> partition containing my RAID1 array extends past the area readably by
+> BIOS functions. However, I was able to ignore the message: if I then ran
+> 'ls', '(md0)' showed up in the list of devices just fine!
+
+How strange.  If you can't access the disk, you wouldn't be able to insmod
+anything.  Can you check the following (before running 'insmod raid'):
+
+  - That raid is not already loaded (with lsmod).
+  - The 'prefix' variable (with set).
+  - Whether you can access (ls) the directory pointed to by 'prefix'.
+
+> I had to do one more thing to boot up correctly: edit the command line.
+> It had 'root=md0' but it needed 'root=/dev/md0'. It appears that
+> 'grub-probe -t device /boot/grub' outputs 'md0' when it should be
+> outputting '/dev/md0' (just as it outputs e.g., '/dev/hde1' instead of
+> 'hde1' for 'grub-probe -t device /mnt'). Shall I file a separate bug for
+> that?
+
+Please do.
+
+> BTW, it would be convenient if I could override the detected GRUB_DEVICE
+> by editing /etc/default/grub; however it seems that update-grub ignores
+> the environment variable and always overrides it with the value output
+> by grub-probe. It might be useful to allow the user to specify the grub
+> device manually in this manner.
+
+Another bug please? :-)
 
 -- 
 Robert Millan
