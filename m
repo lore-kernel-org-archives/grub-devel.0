@@ -1,43 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ho3gT-0001BG-Mg
-	for mharc-grub-devel@gnu.org; Tue, 15 May 2007 16:31:49 -0400
+	id 1Ho7nW-0005Ck-Aw
+	for mharc-grub-devel@gnu.org; Tue, 15 May 2007 20:55:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ho3gS-0001B2-27
-	for grub-devel@gnu.org; Tue, 15 May 2007 16:31:48 -0400
+	id 1Ho7nS-00056P-P8
+	for grub-devel@gnu.org; Tue, 15 May 2007 20:55:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ho3gP-0001Aq-Oa
-	for grub-devel@gnu.org; Tue, 15 May 2007 16:31:46 -0400
+	id 1Ho7nR-00052O-8b
+	for grub-devel@gnu.org; Tue, 15 May 2007 20:55:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ho3gP-0001An-JH
-	for grub-devel@gnu.org; Tue, 15 May 2007 16:31:45 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ho7nR-00051x-15
+	for grub-devel@gnu.org; Tue, 15 May 2007 20:55:17 -0400
+Received: from mu-out-0910.google.com ([209.85.134.187])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1Ho3YU-0000My-PH
-	for grub-devel@gnu.org; Tue, 15 May 2007 16:23:34 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id E9CF53D19A101
-	for <grub-devel@gnu.org>; Wed, 16 May 2007 02:27:15 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id BE1E43D19A0FF
-	for <grub-devel@gnu.org>; Wed, 16 May 2007 02:27:15 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 15 May 2007 22:23:33 +0200
-User-Agent: KMail/1.9.4
-References: <20070511155339.85f69598.jonny@csc.jp> <464485FB.2090406@nic.fi>
-	<20070512230026.GA25257@aragorn>
-In-Reply-To: <20070512230026.GA25257@aragorn>
+	(envelope-from <alex.roman@gmail.com>) id 1Ho7fU-0002JF-Uk
+	for grub-devel@gnu.org; Tue, 15 May 2007 20:47:05 -0400
+Received: by mu-out-0910.google.com with SMTP id w1so3103mue
+	for <grub-devel@gnu.org>; Tue, 15 May 2007 17:47:03 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=ZFcL/sH+Wn+A4E2i5qr/F9iq+sWBmloCSE+2ELFOlxhaPPrAFiNVPzc0B3DhmOVlnmbyOZ89aYa/wFjhBY6fbiGRClgXrsWlJizKeCpp2LTrlKEn5hJhdR4XXQbTrGMfqdPuNUri0MKKyo6owCJXsVN5gZPQxQfzvMz3tV5mrRQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=f/QnPuhBHbyYrK825e78ucsl2pBEaqe3MC+OMzPYRaUzrcIkxz9g0HeS2H8Gy5xA+Vr9UgIEB9fU5Q8VQTLz3RqsaKEDNsQ3CRJn9AL4MzqxYBXGAn7ORybL4FiP9aYY+yBBs+jjhRQaDlcXoGgXuBOrqYV9F91rV6BDNkRFWoY=
+Received: by 10.82.176.3 with SMTP id y3mr4841078bue.1179276423234;
+	Tue, 15 May 2007 17:47:03 -0700 (PDT)
+Received: by 10.78.197.16 with HTTP; Tue, 15 May 2007 17:47:03 -0700 (PDT)
+Message-ID: <8c0c43de0705151747i243e0detd42c2367523b5058@mail.gmail.com>
+Date: Tue, 15 May 2007 20:47:03 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200705152223.33441.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.000000, version=0.17.2
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: gfxterm and vesa
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: ls and xfs = unhandled exception / reset
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,14 +47,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 May 2007 20:31:48 -0000
+X-List-Received-Date: Wed, 16 May 2007 00:55:19 -0000
 
-On Sunday 13 May 2007 01:00, Robert Millan wrote:
-> Which do you think should be the default (at least in the short term)?
+Hello,
 
-640x480 or 640x400. 800x600 is broadly supported nowadays, but 640x4?0 is 
-still safer.
+I've got a linux system with the / partition as xfs (and no /boot
+partition, blame kUbuntu's installer for that :)). I wanted to try to
+boot the system from a grub2 floppy I made (so I can still boot my
+system, no worries).
 
-Okuji
+I do:
+insmod ls
+insmod pc
+insmod xfs
+
+Then if I do:
+ls (hd0,1) -- my xfs partition
+
+... the system just resets.
+
+I verified that if I insmod ext2 and ls on an ext3 partition, it will
+work as expected and not reset my PC. Also, if I ls on the xfs
+partition, without the xfs module loaded, GRUB will just print
+Filesystem type unknown, but won't reset.
+
+Given that I'll also be working on adding CD-ROM boot support to GRUB
+as part of GSoC, I figure this would be a great opportunity to start
+fixing some bugs to get familiar with the code.
+
+Now, I've no idea how to debug this issue, how to get a debugging log,
+etc... Could anyone please point me at the right document to read or
+give me some advice how I could start working on this?
+
+
+Thank you in advance,
+... regards!
+
+-- 
+Alex Roman <alex.roman@gmail.com>
 
 
