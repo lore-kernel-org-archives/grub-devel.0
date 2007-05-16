@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HoCvl-0008Qk-VC
-	for mharc-grub-devel@gnu.org; Wed, 16 May 2007 02:24:13 -0400
+	id 1HoD3H-0002tZ-RQ
+	for mharc-grub-devel@gnu.org; Wed, 16 May 2007 02:31:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HoCvk-0008Pf-Ea
-	for grub-devel@gnu.org; Wed, 16 May 2007 02:24:12 -0400
+	id 1HoD3F-0002tO-Ta
+	for grub-devel@gnu.org; Wed, 16 May 2007 02:31:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HoCvi-0008N8-KS
-	for grub-devel@gnu.org; Wed, 16 May 2007 02:24:11 -0400
+	id 1HoD3D-0002tC-GR
+	for grub-devel@gnu.org; Wed, 16 May 2007 02:31:56 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HoCvi-0008N5-C7
-	for grub-devel@gnu.org; Wed, 16 May 2007 02:24:10 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HoD3D-0002t9-Av
+	for grub-devel@gnu.org; Wed, 16 May 2007 02:31:55 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HoCnj-0006v4-AF
-	for grub-devel@gnu.org; Wed, 16 May 2007 02:15:55 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HoCvE-0007iH-Ej
+	for grub-devel@gnu.org; Wed, 16 May 2007 02:23:41 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HoCnd-0005ZB-Dw
-	for grub-devel@gnu.org; Wed, 16 May 2007 08:15:49 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HoCv7-0005Ze-U8
+	for grub-devel@gnu.org; Wed, 16 May 2007 08:23:34 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1HoCpP-0005ue-HV
-	for grub-devel@gnu.org; Wed, 16 May 2007 08:17:39 +0200
-Date: Wed, 16 May 2007 08:17:39 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1HoCwu-0005yH-Hz
+	for grub-devel@gnu.org; Wed, 16 May 2007 08:25:24 +0200
+Date: Wed, 16 May 2007 08:25:24 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070516061739.GA22567@aragorn>
-References: <20070511160314.GA30111@aragorn> <20070511161134.GA30158@aragorn>
-	<20070511162143.GA30863@aragorn>
-	<200705152222.06588.okuji@enbug.org>
+Message-ID: <20070516062524.GB22567@aragorn>
+References: <20070511160314.GA30111@aragorn>
+	<200705152216.11272.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200705152222.06588.okuji@enbug.org>
+In-Reply-To: <200705152216.11272.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
@@ -50,30 +49,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 May 2007 06:24:12 -0000
+X-List-Received-Date: Wed, 16 May 2007 06:31:58 -0000
 
-On Tue, May 15, 2007 at 10:22:06PM +0200, Yoshinori K. Okuji wrote:
-> > Or perhaps it should do like powerpc and check that /boot/grub is a mount
-> > point?
-> >
-> > # Find the partition at the right mount point.
-> > install_device=`awk '$2 == '"\"$grubdir\""' { print $1 }' < /proc/mounts`
-> > if test "x$install_device" = x; then
-> >     echo "$grubdir must be a mount point."
-> >     exit 1
-> > fi
+On Tue, May 15, 2007 at 10:16:11PM +0200, Yoshinori K. Okuji wrote:
+> On Friday 11 May 2007 18:03, Robert Millan wrote:
+> > Please have a look at this patch that adds grub-install for EFI and tell me
+> > what you think.  I have some doubts/comments myself, and I'll reply to my
+> > own message to use the patch context.
 > 
-> It is a bad idea to use /proc, at least without checking the operating system. 
-> This makes the script unportable among host operating systems.
+> In my opinion, grub-install is not very useful without grub-setup.
 
-Note that this code is in powerpc/../grub-install.in already, and in my version
-of i386/efi/grub-install.in it didn't made in.  Instead, sanity check there is:
+It saves a pair of things to the user (figuring out which modules are needed,
+and what to do with the resulting grub.efi image).  From Debian POV, it's very
+important so that grub installs can be automated from debian-installer (without
+duplicating code, that is).
 
-  fs_module=`$grub_probe --target=fs --device-map=${device_map} ${grubdir}`
-  if test "x$fs_module" = xfat; then :; else
-      echo "${grubdir} doesn't look like an EFI partition." 1>&2
-      exit 1
-  fi
+> As I 
+> haven't reverse-engineered "bless" yet, I don't know how to implement it. I 
+> guess it just modifies some bytes in a superblock or somewhere, though.
+
+What is bless needed for?  In my environment (Debian GNU/Linux on a qemu
+sandbox with EFI firmware), it was not necessary to get grub.efi booting
+(although later it had issues accessing filesystems other than the EFI
+partition, but I suppose this might be a qemu/firmware bug).
 
 -- 
 Robert Millan
