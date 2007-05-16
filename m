@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HoD3H-0002tZ-RQ
-	for mharc-grub-devel@gnu.org; Wed, 16 May 2007 02:31:59 -0400
+	id 1HoD8m-0005Yi-In
+	for mharc-grub-devel@gnu.org; Wed, 16 May 2007 02:37:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HoD3F-0002tO-Ta
-	for grub-devel@gnu.org; Wed, 16 May 2007 02:31:57 -0400
+	id 1HoD8k-0005YH-Nz
+	for grub-devel@gnu.org; Wed, 16 May 2007 02:37:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HoD3D-0002tC-GR
-	for grub-devel@gnu.org; Wed, 16 May 2007 02:31:56 -0400
+	id 1HoD8i-0005Xg-Qy
+	for grub-devel@gnu.org; Wed, 16 May 2007 02:37:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HoD3D-0002t9-Av
-	for grub-devel@gnu.org; Wed, 16 May 2007 02:31:55 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HoD8i-0005Xd-IW
+	for grub-devel@gnu.org; Wed, 16 May 2007 02:37:36 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HoCvE-0007iH-Ej
-	for grub-devel@gnu.org; Wed, 16 May 2007 02:23:41 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HoD0j-0008Gp-Gv
+	for grub-devel@gnu.org; Wed, 16 May 2007 02:29:22 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HoCv7-0005Ze-U8
-	for grub-devel@gnu.org; Wed, 16 May 2007 08:23:34 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HoD0e-0005Zu-9t
+	for grub-devel@gnu.org; Wed, 16 May 2007 08:29:16 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1HoCwu-0005yH-Hz
-	for grub-devel@gnu.org; Wed, 16 May 2007 08:25:24 +0200
-Date: Wed, 16 May 2007 08:25:24 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1HoD2R-00060t-AZ
+	for grub-devel@gnu.org; Wed, 16 May 2007 08:31:07 +0200
+Date: Wed, 16 May 2007 08:31:07 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070516062524.GB22567@aragorn>
-References: <20070511160314.GA30111@aragorn>
-	<200705152216.11272.okuji@enbug.org>
+Message-ID: <20070516063107.GC22567@aragorn>
+References: <20070511160314.GA30111@aragorn> <20070511161134.GA30158@aragorn>
+	<200705152220.42031.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200705152216.11272.okuji@enbug.org>
+In-Reply-To: <200705152220.42031.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
@@ -49,29 +49,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 May 2007 06:31:58 -0000
+X-List-Received-Date: Wed, 16 May 2007 06:37:39 -0000
 
-On Tue, May 15, 2007 at 10:16:11PM +0200, Yoshinori K. Okuji wrote:
-> On Friday 11 May 2007 18:03, Robert Millan wrote:
-> > Please have a look at this patch that adds grub-install for EFI and tell me
-> > what you think.  I have some doubts/comments myself, and I'll reply to my
-> > own message to use the patch context.
+On Tue, May 15, 2007 at 10:20:41PM +0200, Yoshinori K. Okuji wrote:
+> >
+> > One thing that I'm not sure about is the CLI inconsistency.  Perhaps it
+> > shouldn't take the directory as a standalone parameter, and instead use
+> > --root-directory?
 > 
-> In my opinion, grub-install is not very useful without grub-setup.
+> Consistency is important, but it is not a must, as long as the user can easily 
+> guess the difference. In principle, you should respect consistency, but 
+> should not blindly believe in it. So if you think it is reasonable to make 
+> difference, you can. Otherwise, don't.
 
-It saves a pair of things to the user (figuring out which modules are needed,
-and what to do with the resulting grub.efi image).  From Debian POV, it's very
-important so that grub installs can be automated from debian-installer (without
-duplicating code, that is).
+Ok.  My last version is mostly consistent (/boot/grub path is a default, and
+can be overriden the same way), the difference being that it doesn't take any
+non-flag argument.  But I think this difference is reasonable, specially
+considering that i386/pc/grub-install and powerpc/grub-install already differ
+on this part.
 
-> As I 
-> haven't reverse-engineered "bless" yet, I don't know how to implement it. I 
-> guess it just modifies some bytes in a superblock or somewhere, though.
+> > Not really sure about these.  Seems ugly, but biosdisk.h has the
+> > grub_util_biosdisk_get_grub_dev definition, which is not really
+> > i386/pc-specific.  Also, note that powerpc needs them as well if we
+> > want update-grub to work there (haven't submitted this part, because it
+> > grub-probe on powerpc has other issues that I cannot debug).
+> 
+> If it is not specific to i386-pc, it should be moved to somewhere else.
 
-What is bless needed for?  In my environment (Debian GNU/Linux on a qemu
-sandbox with EFI firmware), it was not necessary to get grub.efi booting
-(although later it had issues accessing filesystems other than the EFI
-partition, but I suppose this might be a qemu/firmware bug).
+Will do.
+
+Thanks,
 
 -- 
 Robert Millan
