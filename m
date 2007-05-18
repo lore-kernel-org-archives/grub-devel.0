@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hp55s-0005Mk-L9
-	for mharc-grub-devel@gnu.org; Fri, 18 May 2007 12:14:16 -0400
+	id 1Hp56x-00063m-8S
+	for mharc-grub-devel@gnu.org; Fri, 18 May 2007 12:15:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hp55r-0005MU-I3
-	for grub-devel@gnu.org; Fri, 18 May 2007 12:14:15 -0400
+	id 1Hp56u-00061n-PW
+	for grub-devel@gnu.org; Fri, 18 May 2007 12:15:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hp55p-0005Ly-65
-	for grub-devel@gnu.org; Fri, 18 May 2007 12:14:14 -0400
+	id 1Hp56s-0005zT-NY
+	for grub-devel@gnu.org; Fri, 18 May 2007 12:15:19 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hp55p-0005Lv-17
-	for grub-devel@gnu.org; Fri, 18 May 2007 12:14:13 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hp56s-0005zK-Ky
+	for grub-devel@gnu.org; Fri, 18 May 2007 12:15:18 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hp4xa-0002KQ-Gk
-	for grub-devel@gnu.org; Fri, 18 May 2007 12:05:42 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hp4ye-0002WO-3o
+	for grub-devel@gnu.org; Fri, 18 May 2007 12:06:48 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Hp4xZ-00089X-4S
-	for grub-devel@gnu.org; Fri, 18 May 2007 18:05:41 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Hp4yd-00089g-0M
+	for grub-devel@gnu.org; Fri, 18 May 2007 18:06:47 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Hp4zV-0005tz-3T
-	for grub-devel@gnu.org; Fri, 18 May 2007 18:07:41 +0200
-Date: Fri, 18 May 2007 18:07:41 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Hp50Z-0005uc-AQ
+	for grub-devel@gnu.org; Fri, 18 May 2007 18:08:47 +0200
+Date: Fri, 18 May 2007 18:08:47 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070518160740.GA22483@aragorn>
+Message-ID: <20070518160847.GB22483@aragorn>
 References: <87d50z2l8z.fsf@xs4all.nl> <20070518064837.GC1783@aragorn>
-	<20070518113501.GA3331@wolff.to> <464DB366.6040705@gmx.de>
+	<874pma39cu.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <464DB366.6040705@gmx.de>
+In-Reply-To: <874pma39cu.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
@@ -49,16 +49,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 May 2007 16:14:15 -0000
+X-List-Received-Date: Fri, 18 May 2007 16:15:21 -0000
 
-On Fri, May 18, 2007 at 04:08:38PM +0200, Jan C. Kleinsorge wrote:
-> "affs filesystem" is filesystem doubled anyway. How about ".. filesystem
-> is not of type hffs"?
+On Fri, May 18, 2007 at 08:59:45AM +0200, Marco Gerards wrote:
+> >
+> > I find it counter-intuitive that grub_init_all doesn't imply grub_hostfs_init;
+> > if there's a design reason for this, maybe the function should be renamed ?
+> > (how about grub_filesystems_init + grub_partmaps_init ?)
+> 
+> The reason why I did this is that hostfs is not a module.
+> grub_init_all initializes all modules, there is no way you can split
+> this up in an easy way.
 
-Some acronyms appear to be designed on purpose to produce RAS syndrome... (GPT
-comes to mind here).
-
-Maybe we should just accept it ;-)
+But it could be renamed to grub_init_all_modules :-)
 
 -- 
 Robert Millan
