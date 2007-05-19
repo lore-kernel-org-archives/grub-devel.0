@@ -1,56 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HpS21-0001na-T1
-	for mharc-grub-devel@gnu.org; Sat, 19 May 2007 12:43:49 -0400
+	id 1HpScW-0001wI-In
+	for mharc-grub-devel@gnu.org; Sat, 19 May 2007 13:21:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HpS20-0001mo-Us
-	for grub-devel@gnu.org; Sat, 19 May 2007 12:43:48 -0400
+	id 1HpScU-0001vY-Gf
+	for grub-devel@gnu.org; Sat, 19 May 2007 13:21:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HpS1y-0001mc-Fr
-	for grub-devel@gnu.org; Sat, 19 May 2007 12:43:47 -0400
+	id 1HpScS-0001uf-HM
+	for grub-devel@gnu.org; Sat, 19 May 2007 13:21:30 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HpS1y-0001mZ-B5
-	for grub-devel@gnu.org; Sat, 19 May 2007 12:43:46 -0400
-Received: from crypt.ethx.net ([82.165.27.140])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <sam@robots.org.uk>) id 1HpS1x-0005Wz-Hg
-	for grub-devel@gnu.org; Sat, 19 May 2007 12:43:46 -0400
-Received: from 62-31-146-25.cable.ubr12.azte.blueyonder.co.uk ([62.31.146.25]
-	helo=xerces)
-	by crypt.ethx.net with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <sam@robots.org.uk>) id 1HpS1v-0001nv-Aa
-	for grub-devel@gnu.org; Sat, 19 May 2007 17:43:43 +0100
-Received: from sam by xerces with local (Exim 4.63)
-	(envelope-from <sam@robots.org.uk>) id 1HpS2Y-0002oD-H3
-	for grub-devel@gnu.org; Sat, 19 May 2007 17:44:22 +0100
-Resent-From: sam@robots.org.uk
-Resent-Date: Sat, 19 May 2007 17:44:22 +0100
-Resent-Message-ID: <20070519164422.GA10775@xerces>
-Resent-To: grub-devel@gnu.org
-From: Sam Morris <sam@robots.org.uk>
-To: Robert Millan <rmh@aybabtu.com>
-In-Reply-To: <20070519153203.GA29790@aragorn>
-References: <1179054146.4014.9.camel@xerces>
-	<20070513164407.GA11143@aragorn> <20070518065137.GA2485@aragorn>
-	<1179535793.4466.3.camel@xerces> <20070519093336.GA19265@aragorn>
-	<1179575266.4466.5.camel@xerces> <20070519121051.GA7186@aragorn>
-	<1179580232.4542.8.camel@xerces> <20070519140848.GA27345@aragorn>
-	<1179585253.4270.1.camel@xerces>  <20070519153203.GA29790@aragorn>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-d5QclcjMn1kUMH+r6gj6"
-Message-Id: <1179590463.4270.24.camel@xerces>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.10.1 
-Date: Sat, 19 May 2007 17:01:03 +0100
-X-Evolution-Format: text/plain
-X-Evolution-Account: 1131928023.30735.16@xerces
-X-Evolution-Transport: sendmail:///
-X-Evolution-Fcc: imap://sam@crypt.ethx.net/Sent
-Resent-Date: Sat, 19 May 2007 17:44:22 +0100
-X-Spam-Bars: -
-X-detected-kernel: Linux 2.6 (newer, 3)
-Cc: grub-devel@gnu.org
-Subject: Re: fallback for "grub-probe -t partmap" failures
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HpScS-0001uY-Br
+	for grub-devel@gnu.org; Sat, 19 May 2007 13:21:28 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1HpScR-0008WE-Uh
+	for grub-devel@gnu.org; Sat, 19 May 2007 13:21:28 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id C903B3D021D6A
+	for <grub-devel@gnu.org>; Sat, 19 May 2007 23:26:48 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id 9A1323D015DBF
+	for <grub-devel@gnu.org>; Sat, 19 May 2007 23:26:48 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sat, 19 May 2007 19:21:24 +0200
+User-Agent: KMail/1.9.4
+References: <20070511160314.GA30111@aragorn>
+	<200705182027.57391.okuji@enbug.org>
+	<20070519094348.GA19463@aragorn>
+In-Reply-To: <20070519094348.GA19463@aragorn>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200705191921.24952.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.000000, version=0.17.2
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: [PATCH] grub-install for EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,76 +51,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 May 2007 16:43:49 -0000
+X-List-Received-Date: Sat, 19 May 2007 17:21:30 -0000
 
+On Saturday 19 May 2007 11:43, Robert Millan wrote:
+> Ok.  So, what interface we should provide to the user?  I've been told that
+> the files shouldn't be in the root of EFI partition, but in a subdirectory
+> like /efi/grub.  Should this directory be specified by the user?  We could
+> make it something like:
+>
+>   $ sudo grub-install /something/efi/grub
+>   doesn't look like an EFI partition.
+>   $ mount /dev/sda1 /something
+>   $ sudo grub-install /something/efi/grub
+>
+> OTOH, making it like:
+>
+>   $ sudo grub-install "(hd0)"
+>   # /efi/grub being implicit here
+>
+> forces us to mount/umount and opens a can of worms wrt portability.
+>
+> What do you think?
 
---=-d5QclcjMn1kUMH+r6gj6
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+Not bad. The prefix can be anything. It can be even /boot/grub. On EFI, the 
+prefix is dynamically passed to GRUB, so the decision is very flexible.
 
-On Sat, 2007-05-19 at 17:32 +0200, Robert Millan wrote:
-> (please keep CC to upsteam..)
->=20
-> So, do we put this in upstream grub CVS, or do we hold it off untill a
-> better fix is available ?
+> Perhaps we should look at the refit source and see how bless-like
+> functionality is implemented?
 
-I think falling back to 'pc raid gpt' is ok. Perhaps if the fallback is
-used, a warning could be displayed prompting the user to set
-GRUB_INSTALL_partmap_module in /etc/default/grub (the presence of which
-prevents grub-probe -t partmap from being run at all).
+When I looked at it at the last time, the documentation only said that you 
+would write it to somewhere, and execute bless on Mac OS X. Things might have 
+changed, but I don't know.
 
-Of course there is the question of how to handle lvm (assuming it has
-this same problem). I guess it could be included in the fallback list,
-but I am unfamiliar with the drawbacks with increasing the size of the
-generated core.img. I guess that as its size increases, the likelihood
-that it becomes too fragmented for all its blocks to be listed in the
-MBR increases?
-
-Maybe instead grub-install could be made more intelligent; if grub-probe
--t partmap fails then fall back to 'pc gpt' and also examine the
-device's sysfs entry; if it's /sys/block/md[0-9]+ then add 'raid', if
-it's /sys/block/dm-[0-9]+ then add 'lvm'.
-
-As an aside, /sys/block/dm-[0-9] does not automatically mean LVM... it
-just means that the block device is a device-mapper device, so it could
-be dm-crypt, or using dmraid... perhaps some other check for LVM should
-happen before grub-install goes to /sys. Come to think of it, the
-initramfs-generators, initramfs and yaird, have this same problem. I
-wonder if their detection code can be re-used...
-
-Anyway, the sysfs path of the block device can be obtained fairly simply
-once you have the major/minor device numbers with code like this:
-
-        find /sys -name dev | while read line; do
-          if test "$(<$line)" =3D '9:0'; then
-            echo $(dirname $line);
-            break;
-          fi;
-        done
-
-Perhaps libsysfs even has a function to do this. If sysfs is not
-available then grub-install can directly poke around /dev, /proc/mounts
-and so on.
-
---=20
-Sam Morris
-http://robots.org.uk/
-
-PGP key id 1024D/5EA01078
-3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
-
---=-d5QclcjMn1kUMH+r6gj6
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBGTx8/shl/216gEHgRAtGlAJ9tgqXXpM7ke6HIIUQmpimcMUNNegCgkzuD
-eLVMsrHrdhNItVYWGGsCsfU=
-=xCwb
------END PGP SIGNATURE-----
-
---=-d5QclcjMn1kUMH+r6gj6--
+Okuji
 
 
