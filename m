@@ -1,48 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HpLHo-0003rg-EV
-	for mharc-grub-devel@gnu.org; Sat, 19 May 2007 05:31:40 -0400
+	id 1HpLRf-0004vm-9P
+	for mharc-grub-devel@gnu.org; Sat, 19 May 2007 05:41:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HpLHm-0003r0-Tv
-	for grub-devel@gnu.org; Sat, 19 May 2007 05:31:38 -0400
+	id 1HpLRc-0004vg-Dj
+	for grub-devel@gnu.org; Sat, 19 May 2007 05:41:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HpLHm-0003qe-4M
-	for grub-devel@gnu.org; Sat, 19 May 2007 05:31:38 -0400
+	id 1HpLRb-0004vS-Jf
+	for grub-devel@gnu.org; Sat, 19 May 2007 05:41:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HpLHl-0003qa-U4
-	for grub-devel@gnu.org; Sat, 19 May 2007 05:31:37 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HpLRb-0004vO-Fe
+	for grub-devel@gnu.org; Sat, 19 May 2007 05:41:47 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HpLHl-0001HN-He
-	for grub-devel@gnu.org; Sat, 19 May 2007 05:31:37 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HpLRb-0002Yp-1e
+	for grub-devel@gnu.org; Sat, 19 May 2007 05:41:47 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1HpLHh-00013e-WF; Sat, 19 May 2007 11:31:34 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HpLRZ-00014d-TI
+	for grub-devel@gnu.org; Sat, 19 May 2007 11:41:46 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1HpLJg-00052X-V6; Sat, 19 May 2007 11:33:37 +0200
-Date: Sat, 19 May 2007 11:33:36 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1HpLTY-00057k-Sg
+	for grub-devel@gnu.org; Sat, 19 May 2007 11:43:48 +0200
+Date: Sat, 19 May 2007 11:43:48 +0200
 From: Robert Millan <rmh@aybabtu.com>
-To: Sam Morris <sam@robots.org.uk>
-Message-ID: <20070519093336.GA19265@aragorn>
-References: <20070509135853.GA31878@aragorn> <1178719368.4102.48.camel@xerces>
-	<20070509151643.GB16077@aragorn> <1178725065.4102.65.camel@xerces>
-	<20070509161344.GA25183@aragorn> <1179004601.3922.4.camel@xerces>
-	<1179054146.4014.9.camel@xerces> <20070513164407.GA11143@aragorn>
-	<20070518065137.GA2485@aragorn> <1179535793.4466.3.camel@xerces>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070519094348.GA19463@aragorn>
+References: <20070511160314.GA30111@aragorn>
+	<200705172118.41691.okuji@enbug.org>
+	<20070518063735.GB1783@aragorn>
+	<200705182027.57391.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1179535793.4466.3.camel@xerces>
+In-Reply-To: <200705182027.57391.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: Genre and OS details not recognized.
-Cc: grub-devel@gnu.org, 423022@bugs.debian.org,
-	Thomas Stewart <thomas@stewarts.org.uk>
-Subject: Re: Bug#422851: "grub-probe -t partmap" doesn't work with software
-	RAID
+Subject: Re: [PATCH] grub-install for EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,33 +51,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 May 2007 09:31:39 -0000
+X-List-Received-Date: Sat, 19 May 2007 09:41:49 -0000
 
-On Sat, May 19, 2007 at 01:49:53AM +0100, Sam Morris wrote:
-> On Fri, 2007-05-18 at 08:51 +0200, Robert Millan wrote:
-> > On Sun, May 13, 2007 at 06:44:07PM +0200, Robert Millan wrote:
-> > > On Sun, May 13, 2007 at 12:02:26PM +0100, Sam Morris wrote:
-> > > > On Sat, 2007-05-12 at 22:16 +0100, Sam Morris wrote:
-> > > > > On Wed, 2007-05-09 at 18:13 +0200, Robert Millan wrote:
-> > > > > > I'm forwarding you a bug report from Debian.  It seems that the grub-probe
-> > > > > > -t partmap feature I just added doesn't play nice with RAID.  Unfortunately,
-> > > > > > I have no idea how software RAID is implemented.  Is it okay to just exit
-> > > > > > succesfuly and install core.img without any partmap module?
-> > > 
-> > > ... so apparently it isn't.  We still need to detect this somehow, or maybe we
-> > > could just print "pc gpt".. anyone can cast some light on this?
-> > 
-> > How about this as temporary solution?  It's ugly, but it's not worse than what
-> > we had before.
+On Fri, May 18, 2007 at 08:27:57PM +0200, Yoshinori K. Okuji wrote:
+> On Friday 18 May 2007 08:37, Robert Millan wrote:
+> > > Providing a rudimentary tool rather harms the user.
+> >
+> > What do you mean?  It's almost the same that the powerpc version does.
 > 
-> I've now tested hardcoding the modules to 'pc gpt'.
+> The powerpc version is not a good reference. From my point of view, it is far 
+> from user-friendly. When the user invokes grub-install, she expects that she 
+> can "install" GRUB, as the name stands for.
+> 
+> The best reference in GRUB is still the i386-pc version. The others should 
+> follow it as much as possible.
 
-I suspect some part of GRUB might be thinking you talk about a single module
-named 'pc gpt' (which would be found in '/boot/grub/pc gpt.mod').
+Ok.  So, what interface we should provide to the user?  I've been told that the
+files shouldn't be in the root of EFI partition, but in a subdirectory like
+/efi/grub.  Should this directory be specified by the user?  We could make it
+something like:
 
-Can you try passing these to grub-install instead of modifiing the source?
+  $ sudo grub-install /something/efi/grub
+  doesn't look like an EFI partition.
+  $ mount /dev/sda1 /something
+  $ sudo grub-install /something/efi/grub
 
-Like: grub-install --modules="pc gpt"
+OTOH, making it like:
+
+  $ sudo grub-install "(hd0)"
+  # /efi/grub being implicit here
+
+forces us to mount/umount and opens a can of worms wrt portability.
+
+What do you think?
+
+> > > http://www.hmug.org/man/8/bless.php
+> >
+> > I see.. but user still can boot grub.efi manualy via EFI shell, right?
+> 
+> If an EFI shell is available, yes. On Intel Mac, the shell is not available by 
+> default, because of the graphics mode. For now, the only way to boot GRUB is 
+> to start Mac OS X and bless a boot image, or use a small program to switch to 
+> text mode and boot GRUB from a shell.
+
+Perhaps we should look at the refit source and see how bless-like functionality
+is implemented?
 
 -- 
 Robert Millan
