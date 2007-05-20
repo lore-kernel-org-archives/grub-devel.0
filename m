@@ -1,50 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HpT7J-0001QB-Bd
-	for mharc-grub-devel@gnu.org; Sat, 19 May 2007 13:53:21 -0400
+	id 1HpfZA-0003Zx-QC
+	for mharc-grub-devel@gnu.org; Sun, 20 May 2007 03:10:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HpT7H-0001P8-Ab
-	for grub-devel@gnu.org; Sat, 19 May 2007 13:53:19 -0400
+	id 1HpfZ9-0003XG-C3
+	for grub-devel@gnu.org; Sun, 20 May 2007 03:10:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HpT7F-0001OI-Or
-	for grub-devel@gnu.org; Sat, 19 May 2007 13:53:18 -0400
+	id 1HpfZ4-0003OK-G5
+	for grub-devel@gnu.org; Sun, 20 May 2007 03:10:54 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HpT7F-0001OC-Kk
-	for grub-devel@gnu.org; Sat, 19 May 2007 13:53:17 -0400
-Received: from khepri.openbios.org ([80.190.231.112])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <patrick@georgi-clan.de>) id 1HpT7E-00044U-UB
-	for grub-devel@gnu.org; Sat, 19 May 2007 13:53:17 -0400
-Received: from cable-81-173-167-248.netcologne.de ([81.173.167.248]
-	helo=t-stueck.studentenbude.ath.cx)
-	by khepri.openbios.org with esmtps (TLSv1:DES-CBC3-SHA:168)
-	(Exim 4.67) (envelope-from <patrick@georgi-clan.de>)
-	id 1HpT7C-0007Hs-EB
-	for grub-devel@gnu.org; Sat, 19 May 2007 19:53:15 +0200
-Received: from [192.168.1.201] (divert.studentenbude.ath.cx [192.168.1.201])
-	by t-stueck.studentenbude.ath.cx (8.13.7+Sun/8.13.7) with ESMTP id
-	l4JHr6Jt027366
-	for <grub-devel@gnu.org>; Sat, 19 May 2007 19:53:12 +0200 (CEST)
-Message-ID: <464F39B7.9080209@georgi-clan.de>
-Date: Sat, 19 May 2007 19:53:59 +0200
-From: Patrick Georgi <patrick@georgi-clan.de>
-User-Agent: Thunderbird 1.5.0.8 (X11/20061204)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HpfZ4-0003Nq-7K
+	for grub-devel@gnu.org; Sun, 20 May 2007 03:10:50 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HpfZ3-0005ZP-2S
+	for grub-devel@gnu.org; Sun, 20 May 2007 03:10:49 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HpfYy-0001zi-8W
+	for grub-devel@gnu.org; Sun, 20 May 2007 09:10:44 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Hpfb1-0007WY-5b
+	for grub-devel@gnu.org; Sun, 20 May 2007 09:12:51 +0200
+Date: Sun, 20 May 2007 09:12:51 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <464F1811.7060507@georgi-clan.de>
-	<200705191944.13081.okuji@enbug.org>
-In-Reply-To: <200705191944.13081.okuji@enbug.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-2.0
-	(t-stueck.studentenbude.ath.cx [192.168.1.200]);
-	Sat, 19 May 2007 19:53:13 +0200 (CEST)
-X-DynaStop: Dynamic IP address/81.173.167.248
-X-Spam-Score: -1.6 (-)
-X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
-	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
-X-detected-kernel: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] make grub2 compile with libc-less crosscompilers
+Message-ID: <20070520071251.GA28837@aragorn>
+References: <20070513164407.GA11143@aragorn> <1179590781.4270.28.camel@xerces>
+	<20070519164502.GB31851@aragorn>
+	<200705191951.12621.okuji@enbug.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <200705191951.12621.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: Re: problem with RAID and LBA addressing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,41 +50,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 May 2007 17:53:19 -0000
+X-List-Received-Date: Sun, 20 May 2007 07:10:55 -0000
 
-Yoshinori K. Okuji schrieb:
-> On Saturday 19 May 2007 17:30, Patrick Georgi wrote:
->   
->> the target compiler that link libc (and potentially even more libs) -
->> which don't exist in my configuration.
->> As those are not necessary, I decided to modify grub2 instead of messing
->> around even more with the not-so-nice gcc build system.
->>     
->
-> They are necessary. Otherwise, you cannot make a core image, for example. 
->   
-uhm. where do you expect a target compiled file (ie. one that's run at 
-boot time) to use libc?
+On Sat, May 19, 2007 at 07:51:12PM +0200, Yoshinori K. Okuji wrote:
+> >
+> > Okuji, maybe you should consider accepting mail from non-subscribers. 
+> > Otherwise we'll have this problem often when forwarding bug reports from
+> > debian.
+> 
+> That is why the report address is bug-grub. grub-devel is only for developers. 
+> Note that we get a lot of noise without this setting, so I wouldn't change 
+> it.
 
-I'm _not_ talking about the host compiler - here everything works fine, 
-after all, there's no linker abuse going on there, just the average 
-compile+link process.
-> Also, without grub-emu, how do you plan to debug GRUB?
->   
-qemu - the portions I work on need it anyway
-> BTW I can hardly believe that it is so difficult to use gnu build tools on 
-> solaris. Otherwise, how are opensolaris developers building GRUB?
->   
-Compiling gcc 4.2 (or 4.1.2) with gnu as and gnu ld in the back end 
-resulted in compile errors here, when I tried to do a "normal" build.
+Isn't bug-grub for GRUB Legacy only?  The website points to grub-devel for
+bug reports related to GRUB 2:
 
-The grub (0.95 btw!) in the OpenSolaris tree features a parallel 
-makefile hierarchy that uses /usr/sfw/bin/gcc (which uses Sun tools in 
-the back end) and, it seems, manual invocations of gnu ld.
-so here you are - they basically link by hand
+  http://www.gnu.org/software/grub/grub-2-bugs.en.html
 
+OTOH, I sent a mail a few days ago noting that GRUB 2 sources still point the
+user to bug-grub for bug reporting.  Which one of these is correct?  Sounds
+like either the website or the grub source needs to be fixed.
 
-Regards,
-Patrick Georgi
+-- 
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
