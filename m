@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hq7tR-0001aX-VT
-	for mharc-grub-devel@gnu.org; Mon, 21 May 2007 09:25:46 -0400
+	id 1Hq8Ae-0006W7-1t
+	for mharc-grub-devel@gnu.org; Mon, 21 May 2007 09:43:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hq7tR-0001ZT-1G
-	for grub-devel@gnu.org; Mon, 21 May 2007 09:25:45 -0400
+	id 1Hq8Ad-0006Vq-9v
+	for grub-devel@gnu.org; Mon, 21 May 2007 09:43:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hq7tO-0001UG-7G
-	for grub-devel@gnu.org; Mon, 21 May 2007 09:25:44 -0400
+	id 1Hq8Ab-0006V7-Sl
+	for grub-devel@gnu.org; Mon, 21 May 2007 09:43:30 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hq7tN-0001Tc-RK
-	for grub-devel@gnu.org; Mon, 21 May 2007 09:25:41 -0400
-Received: from server1.secure-linux-server.com ([207.44.172.97])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <azez@ufomechanic.net>) id 1Hq7tN-0005We-0w
-	for grub-devel@gnu.org; Mon, 21 May 2007 09:25:41 -0400
-Received: from [192.168.0.180] ([82.153.158.114]) (authenticated (0 bits))
-	by server1.secure-linux-server.com (8.11.6/8.11.6) with ESMTP id
-	l4LEfnv11605; Mon, 21 May 2007 15:41:50 +0100
-Message-ID: <46519DD0.5040807@ufomechanic.net>
-Date: Mon, 21 May 2007 14:25:36 +0100
-From: Amin Azez <azez@ufomechanic.net>
-User-Agent: Thunderbird 1.5.0.10 (X11/20070403)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20070513164407.GA11143@aragorn>
-	<20070518065137.GA2485@aragorn>	<1179535793.4466.3.camel@xerces>
-	<20070519093336.GA19265@aragorn>	<1179575266.4466.5.camel@xerces>
-	<20070519121051.GA7186@aragorn>	<1179580232.4542.8.camel@xerces>
-	<1179584038.4145.10.camel@xerces>	<20070519155125.GA30353@aragorn>
-	<1179590781.4270.28.camel@xerces> <20070519164502.GB31851@aragorn>
-In-Reply-To: <20070519164502.GB31851@aragorn>
-Content-Type: multipart/alternative;
-	boundary="------------000701080504030306020705"
-X-detected-kernel: Linux 2.4-2.6
-Cc: Sam Morris <sam@robots.org.uk>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hq8Ab-0006V1-Iv
+	for grub-devel@gnu.org; Mon, 21 May 2007 09:43:29 -0400
+Received: from crypt.ethx.net ([82.165.27.140])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <sam@robots.org.uk>) id 1Hq8Ab-0008SJ-2r
+	for grub-devel@gnu.org; Mon, 21 May 2007 09:43:29 -0400
+Received: from 62-31-146-25.cable.ubr12.azte.blueyonder.co.uk ([62.31.146.25]
+	helo=xerces)
+	by crypt.ethx.net with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <sam@robots.org.uk>)
+	id 1Hq8AY-0005My-Cw; Mon, 21 May 2007 14:43:26 +0100
+Received: from sam by xerces with local (Exim 4.63)
+	(envelope-from <sam@robots.org.uk>)
+	id 1Hq8BM-0001jA-Ee; Mon, 21 May 2007 14:44:16 +0100
+From: Sam Morris <sam@robots.org.uk>
+To: Amin Azez <azez@ufomechanic.net>
+In-Reply-To: <46519DD0.5040807@ufomechanic.net>
+References: <20070513164407.GA11143@aragorn> <20070518065137.GA2485@aragorn>
+	<1179535793.4466.3.camel@xerces> <20070519093336.GA19265@aragorn>
+	<1179575266.4466.5.camel@xerces> <20070519121051.GA7186@aragorn>
+	<1179580232.4542.8.camel@xerces> <1179584038.4145.10.camel@xerces>
+	<20070519155125.GA30353@aragorn> <1179590781.4270.28.camel@xerces>
+	<20070519164502.GB31851@aragorn>  <46519DD0.5040807@ufomechanic.net>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-MdAR++zRy9D17PpupSJq"
+Date: Mon, 21 May 2007 14:44:16 +0100
+Message-Id: <1179755056.4178.20.camel@xerces>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.10.1 
+X-Spam-Bars: -
+X-detected-kernel: Linux 2.6 (newer, 3)
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 Subject: Re: problem with RAID and LBA addressing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,91 +54,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 May 2007 13:25:45 -0000
+X-List-Received-Date: Mon, 21 May 2007 13:43:31 -0000
 
-This is a multi-part message in MIME format.
---------------000701080504030306020705
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
 
-* Robert Millan wrote, On 19/05/07 17:45:
-> On Sat, May 19, 2007 at 05:06:21PM +0100, Sam Morris wrote:
->   
->> On Sat, 2007-05-19 at 17:51 +0200, Robert Millan wrote:
->>     
->>> Forwarding to upstream.  Anyone knows why Sam's mails aren't echoed in the
->>> list, despite grub-devel@gnu.org is in CC ?
->>>       
->> I'm not subscribed. I've been getting bounces from
->> grub-devel-owner@gnu.org, but I figured you were bouncing my messages to
->> the mailing list, since they are showing up via gmane's NNTP interface.
->> But I see they aren't visible in the list archives so I'll subscribe
->> now.
->>     
->
-> Uhm :/
->
-> Okuji, maybe you should consider accepting mail from non-subscribers.  Otherwise
-> we'll have this problem often when forwarding bug reports from debian.
->
->   
-Or at least permitting a subscribe-to-post for those who prefer to use
-gmain.
+--=-MdAR++zRy9D17PpupSJq
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-Mailman is a right pain in that respect. Just because I'm subscribed (to
-post) doesn't mean I want any messages at all, I much prefer gmane's
-NNTP to mailing list.
+> Or at least permitting a subscribe-to-post for those who prefer to use
+> gmain.
+>=20
+> Mailman is a right pain in that respect. Just because I'm subscribed
+> (to post) doesn't mean I want any messages at all, I much prefer
+> gmane's NNTP to mailing list.
 
-Sam
+FYI, you can disable message delivery via Mailman's web interface once
+you have subscribed. That's what I tend to do for lists that I read via
+gmane.
 
---------------000701080504030306020705
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+--=20
+Sam Morris
+http://robots.org.uk/
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-<head>
-  <meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type">
-</head>
-<body bgcolor="#ffffff" text="#000000">
-* Robert Millan wrote, On 19/05/07 17:45:
-<blockquote cite="mid20070519164502.GB31851@aragorn" type="cite">
-  <pre wrap="">On Sat, May 19, 2007 at 05:06:21PM +0100, Sam Morris wrote:
-  </pre>
-  <blockquote type="cite">
-    <pre wrap="">On Sat, 2007-05-19 at 17:51 +0200, Robert Millan wrote:
-    </pre>
-    <blockquote type="cite">
-      <pre wrap="">Forwarding to upstream.  Anyone knows why Sam's mails aren't echoed in the
-list, despite <a class="moz-txt-link-abbreviated" href="mailto:grub-devel@gnu.org">grub-devel@gnu.org</a> is in CC ?
-      </pre>
-    </blockquote>
-    <pre wrap="">I'm not subscribed. I've been getting bounces from
-<a class="moz-txt-link-abbreviated" href="mailto:grub-devel-owner@gnu.org">grub-devel-owner@gnu.org</a>, but I figured you were bouncing my messages to
-the mailing list, since they are showing up via gmane's NNTP interface.
-But I see they aren't visible in the list archives so I'll subscribe
-now.
-    </pre>
-  </blockquote>
-  <pre wrap=""><!---->
-Uhm :/
+PGP key id 1024D/5EA01078
+3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
 
-Okuji, maybe you should consider accepting mail from non-subscribers.  Otherwise
-we'll have this problem often when forwarding bug reports from debian.
+--=-MdAR++zRy9D17PpupSJq
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: This is a digitally signed message part
 
-  </pre>
-</blockquote>
-Or at least permitting a subscribe-to-post for those who prefer to use
-gmain.<br>
-<br>
-Mailman is a right pain in that respect. Just because I'm subscribed
-(to post) doesn't mean I want any messages at all, I much prefer
-gmane's NNTP to mailing list.<br>
-<br>
-Sam<br>
-</body>
-</html>
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
 
---------------000701080504030306020705--
+iD8DBQBGUaIwshl/216gEHgRAlvUAJ0bmSMOEpwSq/ZjkwpJEP/zv7TkPgCePvL1
+bGDUQgjXLz/Bla4+zMPDpV8=
+=0Ebl
+-----END PGP SIGNATURE-----
+
+--=-MdAR++zRy9D17PpupSJq--
 
 
