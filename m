@@ -1,36 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hr3FE-0008Vl-5C
-	for mharc-grub-devel@gnu.org; Wed, 23 May 2007 22:40:04 -0400
+	id 1Hr8tC-0005Rp-PM
+	for mharc-grub-devel@gnu.org; Thu, 24 May 2007 04:41:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hr3FC-0008Ve-SM
-	for grub-devel@gnu.org; Wed, 23 May 2007 22:40:02 -0400
+	id 1Hr8t9-0005Qr-PN
+	for grub-devel@gnu.org; Thu, 24 May 2007 04:41:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hr3FB-0008VG-C9
-	for grub-devel@gnu.org; Wed, 23 May 2007 22:40:02 -0400
+	id 1Hr8t7-0005Pf-Ho
+	for grub-devel@gnu.org; Thu, 24 May 2007 04:41:39 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hr3FB-0008V7-46
-	for grub-devel@gnu.org; Wed, 23 May 2007 22:40:01 -0400
-Received: from smtp01.maxnet.net.nz ([202.89.32.6])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <daniel@centurion.net.nz>) id 1Hr3FA-0007E3-Fm
-	for grub-devel@gnu.org; Wed, 23 May 2007 22:40:00 -0400
-Received: from [192.168.0.50] (202-78-151-54.cable.telstraclear.net
-	[202.78.151.54])
-	by smtp01.maxnet.net.nz (Postfix) with ESMTP id 73DDB727F6B
-	for <grub-devel@gnu.org>; Thu, 24 May 2007 14:39:57 +1200 (NZST)
-From: "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1179970309.11918.14.camel@localhost.localdomain>
-References: <1179970309.11918.14.camel@localhost.localdomain>
-Content-Type: text/plain
-Organization: Centurion Computer Technology (2005) Ltd
-Date: Thu, 24 May 2007 14:39:55 +1200
-Message-Id: <1179974395.11918.19.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.10.1 
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hr8t7-0005PZ-A2
+	for grub-devel@gnu.org; Thu, 24 May 2007 04:41:37 -0400
+Received: from kuber.nabble.com ([216.139.236.158])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <bounces@nabble.com>) id 1Hr8t6-0005fb-G4
+	for grub-devel@gnu.org; Thu, 24 May 2007 04:41:36 -0400
+Received: from isper.nabble.com ([192.168.236.156])
+	by kuber.nabble.com with esmtp (Exim 4.63)
+	(envelope-from <bounces@nabble.com>) id 1Hr8t1-0005Jg-OK
+	for grub-devel@gnu.org; Thu, 24 May 2007 01:41:31 -0700
+Message-ID: <10779735.post@talk.nabble.com>
+Date: Thu, 24 May 2007 01:41:31 -0700 (PDT)
+From: karmo <myfreneticvisions-grub@yahoo.it>
+To: grub-devel@gnu.org
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: Linux 2.4-2.6
-Subject: Re: Grub support for partitionable raid arrays.
+X-Nabble-From: myfreneticvisions-grub@yahoo.it
+X-detected-kernel: Linux 2.6 (newer, 3)
+Subject: TPM chip and Grub bootloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,36 +40,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 May 2007 02:40:03 -0000
+X-List-Received-Date: Thu, 24 May 2007 08:41:40 -0000
 
-Ignore my previous post.
 
-My primary question has been answered in the archives.
+hi
+i want to program Grub to use the TPM chip to load certified Operating
+System (like windows or redhat, it doesn't matter....but perhaps i will use
+a redhat versione).
+can you give me documents about how to do this?
+thanks
 
-On Thu, 2007-05-24 at 13:31 +1200, Centurion Computer Technology (2005)
-Ltd wrote:
-> Hi,
-> 
-> I am wanting to get support for grub recognising and easily setting up
-> grub on raid1 disks on linux.
-> 
-> These are the partitionable raid1 disks not raid1 partitions on multiple
-> disks.
-> 
-> Currently legacy grub requires me to build the initial install and
-> create the raid1 after grub installation is complete.
-> 
-> It appears that while grub2 supports detection and setup of raid
-> devices, it doesn't seem to support detection and setup of raided disks.
-> 
-> Also, will grub2 ever support raid5/6 partitions and whole disks??
-> 
-> Regards.
+ps sorry for my scholastic english ;)
 -- 
-Daniel Reurich
-
-Centurion Computer Technology (2005) Limited.
-Ph: 021 797 722
+View this message in context: http://www.nabble.com/TPM-chip-and-Grub-bootloader-tf3808785.html#a10779735
+Sent from the Grub - Dev mailing list archive at Nabble.com.
 
 
 
