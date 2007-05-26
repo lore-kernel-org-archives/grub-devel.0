@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hs5Su-0005x7-NR
-	for mharc-grub-devel@gnu.org; Sat, 26 May 2007 19:14:28 -0400
+	id 1Hs5dq-0002ka-Kl
+	for mharc-grub-devel@gnu.org; Sat, 26 May 2007 19:25:46 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hs5Ss-0005x2-JG
-	for grub-devel@gnu.org; Sat, 26 May 2007 19:14:26 -0400
+	id 1Hs5dp-0002kV-Lu
+	for grub-devel@gnu.org; Sat, 26 May 2007 19:25:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hs5Sr-0005wm-8z
-	for grub-devel@gnu.org; Sat, 26 May 2007 19:14:26 -0400
+	id 1Hs5do-0002k3-9c
+	for grub-devel@gnu.org; Sat, 26 May 2007 19:25:45 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hs5Sr-0005wj-1A
-	for grub-devel@gnu.org; Sat, 26 May 2007 19:14:25 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hs5do-0002jz-2F
+	for grub-devel@gnu.org; Sat, 26 May 2007 19:25:44 -0400
 Received: from an-out-0708.google.com ([209.85.132.245])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jerone@gmail.com>) id 1Hs5Sq-0006sm-EB
-	for grub-devel@gnu.org; Sat, 26 May 2007 19:14:24 -0400
-Received: by an-out-0708.google.com with SMTP id c25so307529ana
-	for <grub-devel@gnu.org>; Sat, 26 May 2007 16:14:23 -0700 (PDT)
+	(envelope-from <jerone@gmail.com>) id 1Hs5dn-0007hy-E5
+	for grub-devel@gnu.org; Sat, 26 May 2007 19:25:43 -0400
+Received: by an-out-0708.google.com with SMTP id c25so307757ana
+	for <grub-devel@gnu.org>; Sat, 26 May 2007 16:25:42 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=WgdIGHo7IJYZbKycAJuFTgNdEELsVmia1KgiFIKU1Y6xZE4xOIHVVX2F1TQwAyJaD+gbGLEY+mSBLUgUQLg4Itw/x7GR2UDznkFGlkJxTDGLQc+J623f9NE8LCCkhwvZALmepXBmLhiNzRXobVm5HgUx/YnQZ8bhmDSJzJ1rqKs=
+	b=UbiDxP2N9nWBC0wZc7BPRE/gruTDI6hXgHeT7qmaKkNYMjnKPR1ryGH4uibbiGHLOJQGOm9Yxl3FDXwgCsn1PZwcfmt6CksSgy9qu9iyvnfKJE1Sle4jo/WS+zV6eljA+SMLsq33hVhqRxe08k0/3IE+kCbyo++HFu0MHkG2w0w=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
 	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=B3pV/ajcyJr3MQsesEN0EWncHI6P74USngDW6/f3w9KCZsMHdSEZpxaL7CTv3vU1GKCFPQJa9TKzw9Cv9M89nAVAWJdnqbMl4phgH+TIiwxfq/kzRAm7XOAgn9TFMjfG++gKl3HTAVrIEy382XD3yQOjLjY5myuXzp82XJw0PX4=
-Received: by 10.100.141.13 with SMTP id o13mr3699600and.1180221263085;
-	Sat, 26 May 2007 16:14:23 -0700 (PDT)
-Received: by 10.100.137.9 with HTTP; Sat, 26 May 2007 16:14:23 -0700 (PDT)
-Message-ID: <9f50a7a00705261614w45d6fa3dt96fb96102d33a1f4@mail.gmail.com>
-Date: Sat, 26 May 2007 18:14:23 -0500
+	b=O513OSnNReE1T7HHDyfKEQA7wHfXaXXja8/USQPtjyNWxxhulbNmT+u7jn0a/glBy0A6R9muNeqlFlHLJRHxqkud7feXcmD/o7QokB/Blvyv5eup7/J55gjvBvw6FZOa4llA+9Mm8v7BkLDtVUp4ii+TP53MiC7X4YaEPaNImVQ=
+Received: by 10.101.71.16 with SMTP id y16mr3665216ank.1180221942826;
+	Sat, 26 May 2007 16:25:42 -0700 (PDT)
+Received: by 10.100.137.9 with HTTP; Sat, 26 May 2007 16:25:42 -0700 (PDT)
+Message-ID: <9f50a7a00705261625g718f8d8ah9ba32d248ad11358@mail.gmail.com>
+Date: Sat, 26 May 2007 18:25:42 -0500
 From: "Jerone Young" <jerone@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <465322F0.5020109@freemail.gr>
+In-Reply-To: <10779735.post@talk.nabble.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <465322F0.5020109@freemail.gr>
+References: <10779735.post@talk.nabble.com>
 X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: Re: installing on x86_64
+Subject: Re: TPM chip and Grub bootloader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,37 +49,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 May 2007 23:14:27 -0000
+X-List-Received-Date: Sat, 26 May 2007 23:25:45 -0000
 
-Are you sure you did this on an x86-64 install. Current CVS still
-suffers from the not being able to properly compile on x86-64 systems.
-I am looking into it again now, but I think you may be mistaken in how
-you are using it? What distro & gcc version are you using ?
+There are some patches floating around in the world for grub1 to use
+TPM. Actually you can find it here:
 
-On 5/22/07, Constantine Kousoulos <wuwei@freemail.gr> wrote:
-> Hello,
+http://sourceforge.net/projects/trustedgrub/
+
+It is still being kept up as there was a release this month. This
+would be a good project to look at, if you have not already.
+
+On 5/24/07, karmo <myfreneticvisions-grub@yahoo.it> wrote:
 >
-> I fetched the latest sources from cvs and tried to install grub2.
-> I followed the guide at the wiki http://grub.enbug.org/TestingOnX86.
+> hi
+> i want to program Grub to use the TPM chip to load certified Operating
+> System (like windows or redhat, it doesn't matter....but perhaps i will use
+> a redhat versione).
+> can you give me documents about how to do this?
+> thanks
 >
-> 'configure --prefix=/boot/grub2': works ok.
-> 'make': ok
-> 'sudo make install': complaints about missing file
-> utils/grub.d/README.  easy to overcome.
-> 'sudo grub-install --grub-setup=/boot/grub/grub.cfg /dev/hda':
-> there is no arg like '--grub-setup'. i used instead 'grub-install
-> --root-directory=/boot/grub2/ /dev/hda'
-> 'sudo grub-setup  --directory=/boot/grub
-> --device-map=/boot/grub/device.map /dev/hda':
-> i get this error
-> 'grub-setup: error: cannot stat /boot/grub2/boot.img'
-> so i copy boot.img to /boot/grub2. Then i get the same complaint
-> about core.img which does not exist.
+> ps sorry for my scholastic english ;)
+> --
+> View this message in context: http://www.nabble.com/TPM-chip-and-Grub-bootloader-tf3808785.html#a10779735
+> Sent from the Grub - Dev mailing list archive at Nabble.com.
 >
-> Any advice is welcome.
->
-> Thanks,
-> Constantine
 >
 >
 > _______________________________________________
