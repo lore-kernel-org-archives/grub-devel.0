@@ -1,46 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HszRw-0000H2-Dz
-	for mharc-grub-devel@gnu.org; Tue, 29 May 2007 07:01:12 -0400
+	id 1Ht2IW-0002Cc-Uz
+	for mharc-grub-devel@gnu.org; Tue, 29 May 2007 10:03:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HszRu-0000Cu-Le
-	for grub-devel@gnu.org; Tue, 29 May 2007 07:01:10 -0400
+	id 1Ht2IV-0002CN-UI
+	for grub-devel@gnu.org; Tue, 29 May 2007 10:03:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HszRt-00007I-5S
-	for grub-devel@gnu.org; Tue, 29 May 2007 07:01:10 -0400
+	id 1Ht2IU-0002Ae-BW
+	for grub-devel@gnu.org; Tue, 29 May 2007 10:03:39 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HszRs-00006x-UB
-	for grub-devel@gnu.org; Tue, 29 May 2007 07:01:08 -0400
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1HszRs-0002oC-9f
-	for grub-devel@gnu.org; Tue, 29 May 2007 07:01:08 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1HszRf-0006Tm-1J
-	for grub-devel@gnu.org; Tue, 29 May 2007 13:00:55 +0200
-Received: from 62-31-146-25.cable.ubr12.azte.blueyonder.co.uk ([62.31.146.25])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 29 May 2007 13:00:55 +0200
-Received: from sam by 62-31-146-25.cable.ubr12.azte.blueyonder.co.uk with
-	local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 29 May 2007 13:00:55 +0200
-X-Injected-Via-Gmane: http://gmane.org/
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ht2IU-0002AZ-6L
+	for grub-devel@gnu.org; Tue, 29 May 2007 10:03:38 -0400
+Received: from wa-out-1112.google.com ([209.85.146.182])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <golubovsky@gmail.com>) id 1Ht2IT-0008O1-JX
+	for grub-devel@gnu.org; Tue, 29 May 2007 10:03:37 -0400
+Received: by wa-out-1112.google.com with SMTP id j4so886497wah
+	for <grub-devel@gnu.org>; Tue, 29 May 2007 07:03:36 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=Vb630Y31ciur1RREfDngwYBUVYLZH8RA7N25xbNvC8B16AdBaSQ/oJNs8zfkUXcT8e/xVjBM8/p5Ilu1H0b7EvTfa8q7gh8Wsc1VxQ8mkjzhcvAyulbw02bsnbJMTCc9/7WCOo3gS7CWiJvJG63AhqoXAdv8UHSlmE5FmKOM/aA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=ldgh0UdeHz4XyTmvgXbM/YM9uXIFB1W2wDkGBqOVI7Wol1a8IvSLii+lRoimMg4YGtzJRbH6BKPHWp1ADPrI2F0Fg+T51mHA/zc3GRVT69vjvS25MoW7X7vSZtM3WtGFuq8tUTrc1pB0zTpvXjX4+2OGiDggb+8Hg2PAsWlz/h0=
+Received: by 10.114.175.16 with SMTP id x16mr3449623wae.1180447416009;
+	Tue, 29 May 2007 07:03:36 -0700 (PDT)
+Received: by 10.114.192.18 with HTTP; Tue, 29 May 2007 07:03:35 -0700 (PDT)
+Message-ID: <bcba51a0705290703l2406822ag4b446da48e943968@mail.gmail.com>
+Date: Tue, 29 May 2007 10:03:35 -0400
+From: "Dimitry Golubovsky" <golubovsky@gmail.com>
 To: grub-devel@gnu.org
-From: Sam Morris <sam@robots.org.uk>
-Date: Tue, 29 May 2007 11:00:25 +0000 (UTC)
-Message-ID: <pan.2007.05.29.11.00.24@robots.org.uk>
-References: <1180320551.24543.8.camel@xerces>
-	<1180406222.19258.55.camel@localhost.localdomain>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Complaints-To: usenet@sea.gmane.org
-X-Gmane-NNTP-Posting-Host: 62-31-146-25.cable.ubr12.azte.blueyonder.co.uk
-User-Agent: Pan/0.129 (Benson & Hedges Moscow Gold)
-Sender: news <news@sea.gmane.org>
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: patch for partmap probing on RAID/LVM
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: Is it possible to issue a VBE3.0 call from Grub (1.95) to set
+	desired refresh rate?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,37 +48,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 May 2007 11:01:10 -0000
+X-List-Received-Date: Tue, 29 May 2007 14:03:40 -0000
 
-On Tue, 29 May 2007 14:37:02 +1200, Centurion Computer Technology (2005)
-Ltd wrote:
+Hi,
 
-> On Mon, 2007-05-28 at 03:49 +0100, Sam Morris wrote:
->> Here's the beginning of a patch for grub-probe itself to make it handle
->> RAID/LVM more intelligently. This will work for the most common
->> use-cases; the comments describe an idea to make the probing process
->> recursive to handle more interesting situations such as LVM-on-RAID.
-> 
-> I assume this isn't complete or working yet.
+I am using Linux 2.6 on x86-64 with framebuffer console, VIA Unichrome
+integrated graphics chip on a VIA K9MM-V motherboard.
 
-Well, it works well enough for me at the moment, but it's not complete. 
-_How_ complete it will get depends on how thoroughly you want grub to 
-search for possible partition maps, lvm and raid layouts, etc...
+When the videomode is set using Linux kernel boot options
+(video=vesafb vga=...), default refresh rate is 60Hz which causes
+visible blinking on a CRT monitor. The vesafb-tng driver does not work
+in 64 bit kernels. Kernel framebuffer driver modules specific to VIA
+Unichrome were tried, but none worked.
 
-> By the way I don't think that LVM on LVM is actually supported by LVM
-> itself, and raid on LVM is an unlikely scenario.
+Is setting a videomode via VBE3.0 call 4f02h with desired refresh rate
+possible from within Grub - using the grub.cfg file, or with some
+programming?
 
-Fair enough--LVM on raid is pretty common though, well I have a few 
-systems that use it at least. Of course, they all have a separate 
-filesystem for /boot that is on RAID-1, so that grub-legacy can boot 
-them. :)
+Another thing, how to pass parameters to Linux kernel so that it does
+not attempt to change the video mode when loading the vesafb
+framebuffer driver?
+
+Video mode needs to be set just once, during the boot process.
+
+Thanks.
+
+PS I am completely new to Grub, but familiar with low-level programming.
 
 -- 
-Sam Morris
-http://robots.org.uk/
+Dimitry Golubovsky
 
-PGP key id 1024D/5EA01078
-3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
-
+Anywhere on the Web
 
 
