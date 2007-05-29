@@ -1,32 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ht6jw-0002aO-Uz
-	for mharc-grub-devel@gnu.org; Tue, 29 May 2007 14:48:17 -0400
+	id 1HtA45-00061V-I9
+	for mharc-grub-devel@gnu.org; Tue, 29 May 2007 18:21:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ht6jv-0002a6-13
-	for grub-devel@gnu.org; Tue, 29 May 2007 14:48:15 -0400
+	id 1HtA44-00061D-00
+	for grub-devel@gnu.org; Tue, 29 May 2007 18:21:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ht6jt-0002Ze-HP
-	for grub-devel@gnu.org; Tue, 29 May 2007 14:48:14 -0400
+	id 1HtA43-00060z-1V
+	for grub-devel@gnu.org; Tue, 29 May 2007 18:21:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ht6jt-0002Za-Ep
-	for grub-devel@gnu.org; Tue, 29 May 2007 14:48:13 -0400
-Received: from smtp.freemail.gr ([81.171.104.107])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HtA42-00060w-T4
+	for grub-devel@gnu.org; Tue, 29 May 2007 18:21:14 -0400
+Received: from smtp01.maxnet.net.nz ([202.89.32.6])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <wuwei@freemail.gr>) id 1Ht6js-0006Z2-U9
-	for grub-devel@gnu.org; Tue, 29 May 2007 14:48:13 -0400
-Received: from [192.168.1.35] (athedsl-10820.home.otenet.gr [87.202.42.152])
-	by smtp.freemail.gr (Postfix) with ESMTP id 91CFDA08408
-	for <grub-devel@gnu.org>; Tue, 29 May 2007 21:48:10 +0300 (EEST)
-Message-ID: <465C756E.8000506@freemail.gr>
-Date: Tue, 29 May 2007 21:48:14 +0300
-From: Constantine Kousoulos <wuwei@freemail.gr>
-User-Agent: Icedove 1.5.0.10 (X11/20070329)
-MIME-Version: 1.0
+	(envelope-from <daniel@centurion.net.nz>) id 1HtA42-00041R-Da
+	for grub-devel@gnu.org; Tue, 29 May 2007 18:21:14 -0400
+Received: from [192.168.0.50] (202-78-151-54.cable.telstraclear.net
+	[202.78.151.54])
+	by smtp01.maxnet.net.nz (Postfix) with ESMTP id 7741472ADE6
+	for <grub-devel@gnu.org>; Wed, 30 May 2007 10:21:12 +1200 (NZST)
+From: "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-7; format=flowed
+In-Reply-To: <pan.2007.05.29.11.00.24@robots.org.uk>
+References: <1180320551.24543.8.camel@xerces>
+	<1180406222.19258.55.camel@localhost.localdomain>
+	<pan.2007.05.29.11.00.24@robots.org.uk>
+Content-Type: text/plain
+Organization: Centurion Computer Technology (2005) Ltd
+Date: Wed, 30 May 2007 10:21:11 +1200
+Message-Id: <1180477271.5050.41.camel@localhost.localdomain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.10.1 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: multiboot header error
+X-detected-kernel: Linux 2.4-2.6
+Subject: Re: patch for partmap probing on RAID/LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -39,28 +45,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 May 2007 18:48:15 -0000
+X-List-Received-Date: Tue, 29 May 2007 22:21:16 -0000
 
-After successfully installing GRUB2 from cvs (thanks Jerone!), i 
-decided to further test it on my amd64 machine.
+On Tue, 2007-05-29 at 11:00 +0000, Sam Morris wrote:
+> On Tue, 29 May 2007 14:37:02 +1200, Centurion Computer Technology (2005)
+> Ltd wrote:
+> 
+> > On Mon, 2007-05-28 at 03:49 +0100, Sam Morris wrote:
+> >> Here's the beginning of a patch for grub-probe itself to make it handle
+> >> RAID/LVM more intelligently. This will work for the most common
+> >> use-cases; the comments describe an idea to make the probing process
+> >> recursive to handle more interesting situations such as LVM-on-RAID.
+> > 
+> > I assume this isn't complete or working yet.
+> 
+> Well, it works well enough for me at the moment, but it's not complete. 
+> _How_ complete it will get depends on how thoroughly you want grub to 
+> search for possible partition maps, lvm and raid layouts, etc...
 
-At first, i built the sample kernel from 
-http://www.gnu.org/software/grub/manual/multiboot/multiboot.html#Example-OS-code 
-using the '-m32' gcc flag and by marking boot.S with the '.code32' 
-directive. All these effectively created an elf32 image on my 
-amd64 machine which built and booted without any trouble. :)
+I patched built and installed the debian package however I still
+couldn't get it to detect the raided disks.  Are there other files that
+need to be patched as well??
 
-Then i proceeded to check if i can make GRUB2 boot the same kernel 
-as a native elf64 image. So, i removed the above mentioned flag 
-and directive, renamed any 'pushl' instruction to 'pushq', renamed 
-registers 'eax' to 'rex' and 'ebx' to 'rbx', modified the magic 
-number (0xe85250d6) and alingned it to 64-bits. When i tried to 
-boot it i got: "error: No multiboot header found". :(
 
-Is there something i did or didn't do correctly? I would greatly 
-appreciate any feedback!
 
-Thanks,
-Constantine
+-- 
+Daniel Reurich
+
+Centurion Computer Technology (2005) Limited.
+Ph: 021 797 722
+
 
 
