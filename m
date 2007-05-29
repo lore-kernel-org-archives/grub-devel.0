@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hsr65-0001U4-MQ
-	for mharc-grub-devel@gnu.org; Mon, 28 May 2007 22:06:05 -0400
+	id 1HsraH-0003I9-68
+	for mharc-grub-devel@gnu.org; Mon, 28 May 2007 22:37:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hsr63-0001TW-RZ
-	for grub-devel@gnu.org; Mon, 28 May 2007 22:06:03 -0400
+	id 1HsraF-0003Hm-C0
+	for grub-devel@gnu.org; Mon, 28 May 2007 22:37:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hsr61-0001TK-CL
-	for grub-devel@gnu.org; Mon, 28 May 2007 22:06:03 -0400
+	id 1HsraD-0003Ha-LM
+	for grub-devel@gnu.org; Mon, 28 May 2007 22:37:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hsr61-0001TH-9C
-	for grub-devel@gnu.org; Mon, 28 May 2007 22:06:01 -0400
-Received: from an-out-0708.google.com ([209.85.132.250])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HsraD-0003HX-Fh
+	for grub-devel@gnu.org; Mon, 28 May 2007 22:37:13 -0400
+Received: from smtp01.maxnet.net.nz ([202.89.32.6])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <yusunn@gmail.com>) id 1Hsr60-0005Ib-Qe
-	for grub-devel@gnu.org; Mon, 28 May 2007 22:06:00 -0400
-Received: by an-out-0708.google.com with SMTP id c25so439803ana
-	for <grub-devel@gnu.org>; Mon, 28 May 2007 19:06:00 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	b=Pd7TmKVS91lTAGbxMjcvcSMkiozPx7DWrZAQ+1iKV7r+1SFz9xCiIyyXSkxd3MjxaTRBw3cd64TXSt6RimWnHKCVv2VFYQ+c5kHAznurbLlrFu7Nb9uUss93KI0NAJnXk1TaOc5iChHBnRX3Zo2WqzP2DSp8aM6MWMpB9jFW8Aw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=RV/Ht/8GmRj5zE3FNYzDywXeTkZPvEyoRFcMlKXY6qXWDUV0W+3JEF2cdQyOOi5rJnBdlK2f0vbRBg6ny7q2xVE/yqwS2q3iJ9gb2bT+C8YHQOBHvMpEXcl1+l/rF8sxSWkp42C3KuoGAqUN1XWI2ZZe7faA129SdEk7AkYMGs4=
-Received: by 10.143.18.6 with SMTP id v6mr197583wfi.1180404359531;
-	Mon, 28 May 2007 19:05:59 -0700 (PDT)
-Received: by 10.142.97.21 with HTTP; Mon, 28 May 2007 19:05:59 -0700 (PDT)
-Message-ID: <298d852f0705281905m4c5d87f9y7881d97bc4875571@mail.gmail.com>
-Date: Tue, 29 May 2007 10:05:59 +0800
-From: "=?GB2312?B?0+DJzw==?=" <yusunn@gmail.com>
-To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_50410_28173456.1180404359506"
-X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: gfxterm blinking
+	(envelope-from <daniel@centurion.net.nz>) id 1HsraC-0007fL-KT
+	for grub-devel@gnu.org; Mon, 28 May 2007 22:37:13 -0400
+Received: from [192.168.0.50] (202-78-151-54.cable.telstraclear.net
+	[202.78.151.54])
+	by smtp01.maxnet.net.nz (Postfix) with ESMTP id 8566C72A874
+	for <grub-devel@gnu.org>; Tue, 29 May 2007 14:37:03 +1200 (NZST)
+From: "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1180320551.24543.8.camel@xerces>
+References: <1180320551.24543.8.camel@xerces>
+Content-Type: text/plain
+Organization: Centurion Computer Technology (2005) Ltd
+Date: Tue, 29 May 2007 14:37:02 +1200
+Message-Id: <1180406222.19258.55.camel@localhost.localdomain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.10.1 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Linux 2.4-2.6
+Subject: Re: patch for partmap probing on RAID/LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,24 +43,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 May 2007 02:06:04 -0000
+X-List-Received-Date: Tue, 29 May 2007 02:37:15 -0000
 
-------=_Part_50410_28173456.1180404359506
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Mon, 2007-05-28 at 03:49 +0100, Sam Morris wrote:
+> Here's the beginning of a patch for grub-probe itself to make it handle
+> RAID/LVM more intelligently. This will work for the most common
+> use-cases; the comments describe an idea to make the probing process
+> recursive to handle more interesting situations such as LVM-on-RAID.
 
-In gfxterm mode , when the termimal scroll up , the screnn keep blinking . I
-think it maybe somthing related to  the double buffering ? Is there any
-workaround ? thanks
+I assume this isn't complete or working yet.
 
-------=_Part_50410_28173456.1180404359506
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+By the way I don't think that LVM on LVM is actually supported by LVM
+itself,
+and raid on LVM is an unlikely scenario.
 
-In gfxterm mode , when the termimal scroll up , the screnn keep blinking . I think it maybe somthing related to&nbsp; the double buffering ? Is there any workaround ? thanks<br>
 
-------=_Part_50410_28173456.1180404359506--
+> 
+>         diff --git a/util/grub-probe.c b/util/grub-probe.c
+>         index 29d0d0a..8e10986 100644
+>         --- a/util/grub-probe.c
+>         +++ b/util/grub-probe.c
+>         @@ -118,8 +118,36 @@ probe (const char *path)
+>          
+>            if (print == PRINT_PARTMAP)
+>              {
+>         -      if (dev->disk->partition == NULL)
+>         -        grub_util_error ("Cannot detect partition map for %s", drive_name);
+>         +      if (dev->disk->partition == NULL) {
+>         +        /* If the device does not have a partition map, it may still be a
+>         +           RAID or LVM device. */
+>         +        /* What happens for LVM-on-RAID, or RAID-on-LVM, or nested LVM?
+>         +           Maybe this should be recursive, e.g.:
+>         +
+>         +           Where (md0) consists of two devices: a whole disk and a pc partition:
+>         +            probe_partmap (md0)
+>         +             probe_partmap (hd0) -> raid
+>         +             probe_partmap (hd1,1) -> raid
+>         +              probe_partmap (hd1) -> pc
+>         +
+>         +          Where (foo-bar) is an LVM Logical Volume on a RAID array on disks using
+>         +          gpt partitions:
+>         +            probe_partmap (foo-bar)
+>         +             probe_partmap (md0) -> lvm
+>         +              probe_partmap (hd0,1)
+>         +               probe_partmap (hd0) -> gpt
+>         +              probe_partmap (hd1,1)
+>         +               probe_partmap (hd1) -> gpt
+>         +        */
+>         +        if (drive_name[0] == 'm' && drive_name[1] == 'd')
+>         +          printf ("pc gpt raid\n");
+>         +        else if (strchr (drive_name, '-') != NULL)
+>         +          printf ("pc gpt lvm\n");
+>         +        else
+>         +          grub_util_error ("Cannot detect partition map for %s", drive_name);
+>         +
+>         +        goto end;
+>         +      }
+>          
+>                if (strcmp (dev->disk->partition->partmap->name, "amiga_partition_map") == 0)
+>                  printf ("amiga\n");
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+-- 
+Daniel Reurich
+
+Centurion Computer Technology (2005) Limited.
+Ph: 021 797 722
+
 
 
