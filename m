@@ -1,35 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HsyyS-0003IB-WD
-	for mharc-grub-devel@gnu.org; Tue, 29 May 2007 06:30:45 -0400
+	id 1HszRw-0000H2-Dz
+	for mharc-grub-devel@gnu.org; Tue, 29 May 2007 07:01:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HsyyR-0003I5-EN
-	for grub-devel@gnu.org; Tue, 29 May 2007 06:30:43 -0400
+	id 1HszRu-0000Cu-Le
+	for grub-devel@gnu.org; Tue, 29 May 2007 07:01:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HsyyP-0003Hs-Mg
-	for grub-devel@gnu.org; Tue, 29 May 2007 06:30:42 -0400
+	id 1HszRt-00007I-5S
+	for grub-devel@gnu.org; Tue, 29 May 2007 07:01:10 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HsyyP-0003Hp-HH
-	for grub-devel@gnu.org; Tue, 29 May 2007 06:30:41 -0400
-Received: from smtp.freemail.gr ([81.171.104.107])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <wuwei@freemail.gr>) id 1HsyyP-0008Ds-1y
-	for grub-devel@gnu.org; Tue, 29 May 2007 06:30:41 -0400
-Received: from [192.168.1.35] (athedsl-10820.home.otenet.gr [87.202.42.152])
-	by smtp.freemail.gr (Postfix) with ESMTP id 01F6AA0829D
-	for <grub-devel@gnu.org>; Tue, 29 May 2007 13:30:36 +0300 (EEST)
-Message-ID: <465C00D1.2090201@freemail.gr>
-Date: Tue, 29 May 2007 13:30:41 +0300
-From: Constantine Kousoulos <wuwei@freemail.gr>
-User-Agent: Icedove 1.5.0.10 (X11/20070329)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <465322F0.5020109@freemail.gr>	<9f50a7a00705261614w45d6fa3dt96fb96102d33a1f4@mail.gmail.com>	<87k5uvrtdt.wl@dekkers.cx>	<9f50a7a00705261744r51448922l5cd4bdab8eda65f7@mail.gmail.com>	<87iraesgsb.wl@dekkers.cx>
-	<9f50a7a00705282121v5736e301re426aabfce9ec75d@mail.gmail.com>
-In-Reply-To: <9f50a7a00705282121v5736e301re426aabfce9ec75d@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-7; format=flowed
-Content-Transfer-Encoding: 7bit
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HszRs-00006x-UB
+	for grub-devel@gnu.org; Tue, 29 May 2007 07:01:08 -0400
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1HszRs-0002oC-9f
+	for grub-devel@gnu.org; Tue, 29 May 2007 07:01:08 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1HszRf-0006Tm-1J
+	for grub-devel@gnu.org; Tue, 29 May 2007 13:00:55 +0200
+Received: from 62-31-146-25.cable.ubr12.azte.blueyonder.co.uk ([62.31.146.25])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 29 May 2007 13:00:55 +0200
+Received: from sam by 62-31-146-25.cable.ubr12.azte.blueyonder.co.uk with
+	local (Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 29 May 2007 13:00:55 +0200
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Sam Morris <sam@robots.org.uk>
+Date: Tue, 29 May 2007 11:00:25 +0000 (UTC)
+Message-ID: <pan.2007.05.29.11.00.24@robots.org.uk>
+References: <1180320551.24543.8.camel@xerces>
+	<1180406222.19258.55.camel@localhost.localdomain>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Complaints-To: usenet@sea.gmane.org
+X-Gmane-NNTP-Posting-Host: 62-31-146-25.cable.ubr12.azte.blueyonder.co.uk
+User-Agent: Pan/0.129 (Benson & Hedges Moscow Gold)
+Sender: news <news@sea.gmane.org>
 X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: installing on x86_64
+Subject: Re: patch for partmap probing on RAID/LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,17 +53,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 May 2007 10:30:43 -0000
+X-List-Received-Date: Tue, 29 May 2007 11:01:10 -0000
 
-Thank you for your reply. After so much time, i had totally given 
-up on grub2.
+On Tue, 29 May 2007 14:37:02 +1200, Centurion Computer Technology (2005)
+Ltd wrote:
 
-I have a debian-amd64/unstable system running on a turion64 
-processor with gcc 4.1.3, autoconf 2.61 and automake 1.10.
+> On Mon, 2007-05-28 at 03:49 +0100, Sam Morris wrote:
+>> Here's the beginning of a patch for grub-probe itself to make it handle
+>> RAID/LVM more intelligently. This will work for the most common
+>> use-cases; the comments describe an idea to make the probing process
+>> recursive to handle more interesting situations such as LVM-on-RAID.
+> 
+> I assume this isn't complete or working yet.
 
-I will try again to install grub2 using your instructions and 
-report back.
+Well, it works well enough for me at the moment, but it's not complete. 
+_How_ complete it will get depends on how thoroughly you want grub to 
+search for possible partition maps, lvm and raid layouts, etc...
 
-Constantine
+> By the way I don't think that LVM on LVM is actually supported by LVM
+> itself, and raid on LVM is an unlikely scenario.
+
+Fair enough--LVM on raid is pretty common though, well I have a few 
+systems that use it at least. Of course, they all have a separate 
+filesystem for /boot that is on RAID-1, so that grub-legacy can boot 
+them. :)
+
+-- 
+Sam Morris
+http://robots.org.uk/
+
+PGP key id 1024D/5EA01078
+3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
+
 
 
