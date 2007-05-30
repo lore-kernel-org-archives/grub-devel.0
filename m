@@ -1,42 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HtO1w-0008LZ-RU
-	for mharc-grub-devel@gnu.org; Wed, 30 May 2007 09:16:00 -0400
+	id 1HtQTR-000707-RG
+	for mharc-grub-devel@gnu.org; Wed, 30 May 2007 11:52:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HtO1u-0008LL-9J
-	for grub-devel@gnu.org; Wed, 30 May 2007 09:15:58 -0400
+	id 1HtQTQ-0006zU-9P
+	for grub-devel@gnu.org; Wed, 30 May 2007 11:52:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HtO1s-0008L9-Tw
-	for grub-devel@gnu.org; Wed, 30 May 2007 09:15:57 -0400
+	id 1HtQTP-0006z8-Cc
+	for grub-devel@gnu.org; Wed, 30 May 2007 11:52:31 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HtO1s-0008L6-PE
-	for grub-devel@gnu.org; Wed, 30 May 2007 09:15:56 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HtO1s-0003t0-95
-	for grub-devel@gnu.org; Wed, 30 May 2007 09:15:56 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HtO1q-0006bd-IT
-	for grub-devel@gnu.org; Wed, 30 May 2007 15:15:55 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1HtO4X-0001K4-2T
-	for grub-devel@gnu.org; Wed, 30 May 2007 15:18:41 +0200
-Date: Wed, 30 May 2007 15:18:41 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070530131841.GB4771@aragorn>
-References: <10779735.post@talk.nabble.com> <20070524160348.GA13048@aragorn>
-	<f368tj$avp$1@sea.gmane.org> <20070525151103.GA12477@wolff.to>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HtQTP-0006z2-2O
+	for grub-devel@gnu.org; Wed, 30 May 2007 11:52:31 -0400
+Received: from smtp.freemail.gr ([81.171.104.107])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <wuwei@freemail.gr>) id 1HtQTO-00068f-HG
+	for grub-devel@gnu.org; Wed, 30 May 2007 11:52:30 -0400
+Received: from [192.168.1.35] (athedsl-10820.home.otenet.gr [87.202.42.152])
+	by smtp.freemail.gr (Postfix) with ESMTP id 3E2D4A08411
+	for <grub-devel@gnu.org>; Wed, 30 May 2007 18:52:27 +0300 (EEST)
+Message-ID: <465D9D89.1010904@freemail.gr>
+Date: Wed, 30 May 2007 18:51:37 +0300
+From: Constantine Kousoulos <wuwei@freemail.gr>
+User-Agent: Icedove 1.5.0.10 (X11/20070329)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20070525151103.GA12477@wolff.to>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: TPM chip and Grub bootloader
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <465C756E.8000506@freemail.gr>
+In-Reply-To: <465C756E.8000506@freemail.gr>
+Content-Type: text/plain; charset=ISO-8859-7; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: multiboot header error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,37 +41,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 May 2007 13:15:59 -0000
+X-List-Received-Date: Wed, 30 May 2007 15:52:32 -0000
 
-On Fri, May 25, 2007 at 10:11:03AM -0500, Bruno Wolff III wrote:
-> On Fri, May 25, 2007 at 11:06:49 +0200,
->   Patrick Georgi <patrick@georgi-clan.de> wrote:
-> > 
-> > As so often, it can be used for, and against the user. Binding certain 
-> > data to a machine (eg. certificates) and making it non-trivial to get at 
-> > them.
-> 
-> And the way to tell is who has the keys that are stored on the TPM chip.
-> If it is use, then things are good. If it is someone else, then things
-> are bad.
+Here is a sample kernel, built as elf64, that simply refuses to 
+boot. It consists of only two files: boot.S and multiboot.h. It 
+does absolutely nothing and it is a cut-down version of the kernel 
+found at 
+http://www.gnu.org/software/grub/manual/multiboot/multiboot.html#Example-OS-code 
+or in grub-0.97/docs.
 
-That's a missconception.  It's not the fact that a CA has a master key that
-makes this system a threat, it's the fact that when someone else has that
-key, there's no way for the owner to use physical access to become the root
-of the trust chain and make his own computer sign anything he wants.
+boot.S:
+#include "multiboot.h"
+	.text
+	.globl	start, _start
+start:
+_start:
+	jmp	multiboot_entry
 
-IOW, no matter who the keys belong to, the problem is there's a component in
-the hardware I paid for that is hostile to me, which contains keys that I
-cannot retrieve (good, because of security), and refuses to use the keys on
-anything I want it to (bad, because it's inherently an abusive tool).
+	/* Align 64 bits boundary.  */
+	.align	8
+	
+multiboot_header:
+	.long	MULTIBOOT_HEADER_MAGIC
+	.long	MULTIBOOT_HEADER_FLAGS
+/*	.long	-(MULTIBOOT_HEADER_MAGIC + MULTIBOOT_HEADER_FLAGS)*/
 
-That, of course, unless owner override feature is present.  Then it's a whole
-different story.
+multiboot_entry:
+	/* Initialize the stack pointer.  */
+	movq	$(stack + STACK_SIZE), %rsp
 
--- 
-Robert Millan
+	/* Reset EFLAGS.  */
+	pushq	$0
+	popf
 
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+	/* Push the pointer to the Multiboot information structure.  */
+	pushq	%rbx
+	/* Push the magic value.  */
+	pushq	%rax
+
+loop:	hlt
+	jmp	loop
+
+	/* Our stack area.  */
+	.comm	stack, STACK_SIZE
+	
+multiboot.h:
+#define MULTIBOOT_HEADER_MAGIC		0xe85250d6
+#define MULTIBOOT_HEADER_FLAGS		0x00000000
+#define STACK_SIZE			0x4000
+
+Makefile.am:
+noinst_PROGRAMS = kernel
+kernel_SOURCES = boot.S multiboot.h
+kernel_CFLAGS = -fno-builtin -nostdinc -O -g -Wall
+kernel_LDFLAGS = -nostdlib
+
+
+All i get from GRUB2 is "error: No multiboot header found". I have 
+tried changing the magic number to 0xd65052e8 to make sure i got 
+it ok, but it still doesn't boot. The flags are all zero according 
+to the next version of the Multiboot Spec. The same document 
+doesn't say anything about a checksum in the multiboot header, so 
+i commented it out.
+
+What do you think is to blame for this behaviour?
+
+Thanks,
+Constantine
 
 
