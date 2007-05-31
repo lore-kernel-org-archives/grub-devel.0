@@ -1,41 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HtncE-00068C-6j
-	for mharc-grub-devel@gnu.org; Thu, 31 May 2007 12:35:10 -0400
+	id 1HtpnJ-00075g-Ny
+	for mharc-grub-devel@gnu.org; Thu, 31 May 2007 14:54:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HtncB-00060I-8Z
-	for grub-devel@gnu.org; Thu, 31 May 2007 12:35:07 -0400
+	id 1HtpnI-00075P-45
+	for grub-devel@gnu.org; Thu, 31 May 2007 14:54:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Htnc9-0005sO-CP
-	for grub-devel@gnu.org; Thu, 31 May 2007 12:35:06 -0400
+	id 1HtpnG-00075B-Ch
+	for grub-devel@gnu.org; Thu, 31 May 2007 14:54:42 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Htnc9-0005s3-4r
-	for grub-devel@gnu.org; Thu, 31 May 2007 12:35:05 -0400
-Received: from smtp-vbr17.xs4all.nl ([194.109.24.37])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HtpnG-000758-75
+	for grub-devel@gnu.org; Thu, 31 May 2007 14:54:42 -0400
+Received: from smtp.freemail.gr ([81.171.104.107])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1Htnc7-0004t0-Gt
-	for grub-devel@gnu.org; Thu, 31 May 2007 12:35:04 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id l4VGYeLk045144
-	for <grub-devel@gnu.org>; Thu, 31 May 2007 18:34:41 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <10779735.post@talk.nabble.com> <20070524160348.GA13048@aragorn>
-	<f368tj$avp$1@sea.gmane.org> <20070525151103.GA12477@wolff.to>
-	<20070530131841.GB4771@aragorn>
-	<20070530232859.GB24702@coresystems.de>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 31 May 2007 18:40:31 +0200
-In-Reply-To: <20070530232859.GB24702@coresystems.de> (Stefan Reinauer's
-	message of "Thu, 31 May 2007 01:28:59 +0200")
-Message-ID: <87zm3lhrpc.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <wuwei@freemail.gr>) id 1HtpnF-0004Ce-KW
+	for grub-devel@gnu.org; Thu, 31 May 2007 14:54:41 -0400
+Received: from [192.168.1.35] (unknown [85.72.70.220])
+	by smtp.freemail.gr (Postfix) with ESMTP id 1380AA08253
+	for <grub-devel@gnu.org>; Thu, 31 May 2007 21:54:37 +0300 (EEST)
+Message-ID: <465F193E.4090002@freemail.gr>
+Date: Thu, 31 May 2007 21:51:42 +0300
+From: Constantine Kousoulos <wuwei@freemail.gr>
+User-Agent: Icedove 1.5.0.10 (X11/20070329)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: TPM chip and Grub bootloader
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <465C756E.8000506@freemail.gr> <465D9D89.1010904@freemail.gr>
+In-Reply-To: <465D9D89.1010904@freemail.gr>
+Content-Type: text/plain; charset=ISO-8859-7; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: multiboot header error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,24 +41,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 May 2007 16:35:08 -0000
+X-List-Received-Date: Thu, 31 May 2007 18:54:44 -0000
 
-Stefan Reinauer <stepan@coresystems.de> writes:
+Since i didn't get any feedback, i was forced to use the force and
+go to the source. I found out a few amazing things.
 
-> * Robert Millan <rmh@aybabtu.com> [070530 15:18]:
->> IOW, no matter who the keys belong to, the problem is there's a component in
->> the hardware I paid for that is hostile to me, which contains keys that I
->> cannot retrieve (good, because of security), and refuses to use the keys on
->> anything I want it to (bad, because it's inherently an abusive tool).
->
-> You do not need a TPM based system. Todays BIOSes prohibit flashing
-> anything not signed by the vendor using SMI and hardware lockdown
-> mechanisms. You are locked out already, even though you might not care
-> or know yet.
+First of all, there is a serious inconsistency between the next
+version of the Multiboot Specification and the current code. The
+spec mentions: "[..] The header must start with a 32-bit magic
+number 0xe85250d6 in native endian [..]'. However, there is no
+such magic number defined in the source code!! No wonder i got
+"error: No multiboot header found". Grub2 always checks for the
+standard magic number 0x1badb002.
 
-That sounds terrible.  How do you deal with this for LinuxBIOS?
---
-Marco
+So, after i changed the multiboot header to the old magic number i
+got over the annoying error message and stumbled onto another. The
+cause of this error is this piece of code from
+grub2/loader/i386/pc/multiboot.c (line 210, inside
+grub_multiboot_load_elf64() ):
+
+	  if (grub_file_read (file, (void *) ((grub_uint32_t) phdr->p_paddr),
+			      phdr->p_filesz)
+               != (grub_ssize_t) phdr->p_filesz)
+	    return grub_error (GRUB_ERR_BAD_OS,
+			       "couldn't read segment from file");
+
+
+That's right, i get "error: couldn't read segment from file".
+
+For once more i call upon the experience of the Grub2
+developers. Is this a bug of grub_read_file()? The loaded elf64
+file is so small that it should have no problem fitting into
+physical memory. In addition to that, 'objdump -D mykernel' shows
+that the kernel is loaded at address 0x400120 which is within the
+usable physical RAM map.
+
+Sorry for troubling you with all these emails, but i need to load
+  an elf64 kernel for an os project i'm working on.
+
+Thanks,
+Constantine
+
+
+
 
 
 
