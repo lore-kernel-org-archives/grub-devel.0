@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HuYwT-0007Mi-27
-	for mharc-grub-devel@gnu.org; Sat, 02 Jun 2007 15:07:13 -0400
+	id 1HuqxU-0005lZ-9G
+	for mharc-grub-devel@gnu.org; Sun, 03 Jun 2007 10:21:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HuYwR-0007Mc-Cu
-	for grub-devel@gnu.org; Sat, 02 Jun 2007 15:07:11 -0400
+	id 1HuqxS-0005hH-JG
+	for grub-devel@gnu.org; Sun, 03 Jun 2007 10:21:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HuYwQ-0007MP-0f
-	for grub-devel@gnu.org; Sat, 02 Jun 2007 15:07:11 -0400
+	id 1HuqxQ-0005dC-Ut
+	for grub-devel@gnu.org; Sun, 03 Jun 2007 10:21:26 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HuYwP-0007MM-Qk
-	for grub-devel@gnu.org; Sat, 02 Jun 2007 15:07:09 -0400
-Received: from smtp-vbr4.xs4all.nl ([194.109.24.24])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1HuYwP-00023r-8Q
-	for grub-devel@gnu.org; Sat, 02 Jun 2007 15:07:09 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr4.xs4all.nl (8.13.8/8.13.8) with ESMTP id l52J75M6086320
-	for <grub-devel@gnu.org>; Sat, 2 Jun 2007 21:07:06 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4667653A.4080402@raulete.net>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 02 Jun 2007 21:13:01 +0200
-In-Reply-To: <4667653A.4080402@raulete.net> (adrian15@raulete.net's message of
-	"Thu, 07 Jun 2007 03:54:02 +0200")
-Message-ID: <87tztqf9vm.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HuqxQ-0005d5-Si
+	for grub-devel@gnu.org; Sun, 03 Jun 2007 10:21:24 -0400
+Received: from 245.red-80-24-127.staticip.rima-tde.net ([80.24.127.245]
+	helo=manazas.ensanjose.net) by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <adrian15@raulete.net>) id 1HuqxQ-0004Iw-FL
+	for grub-devel@gnu.org; Sun, 03 Jun 2007 10:21:24 -0400
+Received: from localhost (manazas.ensanjose.net [127.0.0.1])
+	by manazas.ensanjose.net (Postfix) with ESMTP id F25DED444D
+	for <grub-devel@gnu.org>; Sun,  3 Jun 2007 16:21:21 +0200 (CEST)
+Received: from manazas.ensanjose.net ([127.0.0.1])
+	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 19856-03 for <grub-devel@gnu.org>;
+	Sun, 3 Jun 2007 16:21:21 +0200 (CEST)
+Received: from [192.168.161.251] (131.Red-213-96-108.staticIP.rima-tde.net
+	[213.96.108.131])
+	by manazas.ensanjose.net (Postfix) with ESMTP id 73541D32AE
+	for <grub-devel@gnu.org>; Sun,  3 Jun 2007 16:21:21 +0200 (CEST)
+Message-ID: <46622E9A.7050006@raulete.net>
+Date: Sun, 03 Jun 2007 04:59:38 +0200
+From: adrian15 <adrian15@raulete.net>
+User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: test -e #1 test
+To: grub-devel@gnu.org
+References: <200706021604.l52G4Ar4014398@correoredir01.dinaserver.com>
+In-Reply-To: <200706021604.l52G4Ar4014398@correoredir01.dinaserver.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Linux 2.4-2.6
+Subject: Re: test -e patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,42 +51,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Jun 2007 19:07:11 -0000
+X-List-Received-Date: Sun, 03 Jun 2007 14:21:26 -0000
 
-adrian15 <adrian15@raulete.net> writes:
+>> > I have applied the GNU Coding Standards Style on the patch although the
+>> > copy-pasted code that you will find in the mail body has not the GCS
+>> > applied.
+> 
+> Btw, you can also test it with grub-emu.
 
-Hi,
+What are the differences between grub-emu and the grub legacy's grub shell ?
 
-> Here you are:
->
-> 	Running from a floppy that has grub2 installed in it inside qemu:
->
-> 	grub> test /boot/grub/und-pc.lst
-> 	 /boot/grub/und-pc.lst
-> 	grub> test /boot/grub/
-> 	error: File does not exists.
-> 	grub> test /boot/grub
-> 	error: File does not exists.
-> 	grub> test -e /boot/grub/und-pc.lst
-> 	error: Unknown argument '-e'
-> 	grub> help test
-> 	Usage: test EXPRESSION
-> 	Evaluate an expression
-> 	
-> 	-h, --help			display this help and exit
-> 	-u, --usage			display the usage of this command and exit
-> 	
-> 	
-> 	My question is: Why help search works as expected ?
->
-> 	What was wrong with my options?
+An example of how to use it?
 
-Nothing.  The current test is just a dummy.  I have a nearly finished
-`test' on my harddisk.  Poke me often enough this week on IRC and I
-will finish it next weekend :-).
-
---
-Marco
+adrian15
 
 
 
