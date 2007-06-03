@@ -1,44 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Huqxf-0006Gj-PM
-	for mharc-grub-devel@gnu.org; Sun, 03 Jun 2007 10:21:39 -0400
+	id 1HuxlX-0002Qp-9W
+	for mharc-grub-devel@gnu.org; Sun, 03 Jun 2007 17:37:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Huqxe-0006C2-1Z
-	for grub-devel@gnu.org; Sun, 03 Jun 2007 10:21:38 -0400
+	id 1HuxlV-0002Qj-8F
+	for grub-devel@gnu.org; Sun, 03 Jun 2007 17:37:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Huqxd-00069B-3u
-	for grub-devel@gnu.org; Sun, 03 Jun 2007 10:21:37 -0400
+	id 1HuxlT-0002QX-Os
+	for grub-devel@gnu.org; Sun, 03 Jun 2007 17:37:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Huqxc-00068m-VS
-	for grub-devel@gnu.org; Sun, 03 Jun 2007 10:21:36 -0400
-Received: from 245.red-80-24-127.staticip.rima-tde.net ([80.24.127.245]
-	helo=manazas.ensanjose.net) by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <adrian15@raulete.net>) id 1Huqxc-0004Kf-Aw
-	for grub-devel@gnu.org; Sun, 03 Jun 2007 10:21:36 -0400
-Received: from localhost (manazas.ensanjose.net [127.0.0.1])
-	by manazas.ensanjose.net (Postfix) with ESMTP id A46A9D444D
-	for <grub-devel@gnu.org>; Sun,  3 Jun 2007 16:21:34 +0200 (CEST)
-Received: from manazas.ensanjose.net ([127.0.0.1])
-	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 19856-04 for <grub-devel@gnu.org>;
-	Sun, 3 Jun 2007 16:21:34 +0200 (CEST)
-Received: from [192.168.161.251] (131.Red-213-96-108.staticIP.rima-tde.net
-	[213.96.108.131])
-	by manazas.ensanjose.net (Postfix) with ESMTP id 2ADDBD32AE
-	for <grub-devel@gnu.org>; Sun,  3 Jun 2007 16:21:33 +0200 (CEST)
-Message-ID: <46622EA6.904@raulete.net>
-Date: Sun, 03 Jun 2007 04:59:50 +0200
-From: adrian15 <adrian15@raulete.net>
-User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HuxlT-0002QU-MD
+	for grub-devel@gnu.org; Sun, 03 Jun 2007 17:37:31 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HuxlT-000227-7h
+	for grub-devel@gnu.org; Sun, 03 Jun 2007 17:37:31 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1HuxlP-0003Up-AV; Sun, 03 Jun 2007 23:37:28 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1HuxlO-0002l2-10; Sun, 03 Jun 2007 23:37:26 +0200
+Date: Sun, 3 Jun 2007 23:37:25 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-References: <200706021604.l52G4Ar4014398@correoredir01.dinaserver.com>
-In-Reply-To: <200706021604.l52G4Ar4014398@correoredir01.dinaserver.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: Linux 2.4-2.6
-Subject: Re: test -e patch
+Message-ID: <20070603213725.GA10192@aragorn>
+References: <87bqfyhtp7.fsf@gismo.pca.it>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87bqfyhtp7.fsf@gismo.pca.it>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Cc: 427289@bugs.debian.org, Luca Capello <luca@pca.it>,
+	427289-forwarded@bugs.debian.org
+Subject: more LVM stuff (Re: Bug#427289: grub-probe: error: unknown device
+	when / is an encrypted LVM)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,36 +51,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jun 2007 14:21:38 -0000
+X-List-Received-Date: Sun, 03 Jun 2007 21:37:33 -0000
 
->> GRUB_MOD_INIT(test)
->> {
->>   (void)mod;			/* To stop warning. */
->>   grub_register_command ("[", grub_cmd_test, GRUB_COMMAND_FLAG_CMDLINE,
->> 			 "[ EXPRESSION ]", "Evaluate an expression", 0);
->>   grub_register_command ("test", grub_cmd_test, GRUB_COMMAND_FLAG_CMDLINE,
->> 			 "test EXPRESSION", "Evaluate an expression", 0);
->> }
+merge 425666 427289
+thanks
+
+Hi GRUB developers.
+
+Here's another report with issues about LVM.  I notice the device name is
+different than previous ones (note: device.map only has /dev/sda).
+
+Luca: if you reply to grub-devel, please consider subscribing first (or your
+mail may be rejected).
+
+On Sun, Jun 03, 2007 at 12:34:12AM +0200, Luca Capello wrote:
+> gismo:~# grub-probe -v /
+> grub-probe: info: the size of hd0 is 195371568
+> grub-probe: info: opening the device `/dev/sda'
+> grub-probe: info: the size of hd0 is 195371568
+> grub-probe: info: opening the device `/dev/sda'
+> grub-probe: info: the size of hd0 is 195371568
+> grub-probe: info: opening the device `/dev/sda1'
+> grub-probe: info: opening the device `/dev/sda1'
+> grub-probe: info: the size of hd0 is 195371568
+> grub-probe: info: opening the device `/dev/sda2'
+> grub-probe: info: the size of hd0 is 195371568
+> grub-probe: info: the size of hd0 is 195371568
+> grub-probe: info: the size of hd0 is 195371568
+> grub-probe: info: opening the device `/dev/sda1'
+> grub-probe: info: opening the device `/dev/sda1'
+> grub-probe: info: opening the device `/dev/sda1'
+> grub-probe: info: the size of hd0 is 195371568
+> grub-probe: info: opening the device `/dev/sda2'
+> grub-probe: info: changing current directory to /dev/mapper
+> grub-probe: info: opening vggismo-lvroot
+> grub-probe: error: unknown device
+> gismo:~# 
+> =====
 > 
-> I understand this register commands. I suppose this information is read
-> from the help command or it isn't ?
+> I'm here ready to test any patch, if needed :-)
 > 
-> Or maybe it also reads from:
-> static const struct grub_arg_option options ?
+> Thx, bye,
+> Gismo / Luca
+> 
+> -- Package-specific info:
+> 
+> *********************** BEGIN /proc/mounts
+> rootfs / rootfs rw 0 0
+> none /sys sysfs rw,nosuid,nodev,noexec 0 0
+> none /proc proc rw,nosuid,nodev,noexec 0 0
+> udev /dev tmpfs rw 0 0
+> /dev/mapper/vggismo-lvroot / ext3 rw,data=ordered 0 0
+> /dev/mapper/vggismo-lvroot /dev/.static/dev ext3 rw,data=ordered 0 0
+> tmpfs /lib/init/rw tmpfs rw,nosuid 0 0
+> varrun /var/run tmpfs rw,nosuid 0 0
+> usbfs /proc/bus/usb usbfs rw,nosuid,nodev,noexec 0 0
+> tmpfs /dev/shm tmpfs rw,nosuid,nodev 0 0
+> devpts /dev/pts devpts rw,nosuid,noexec 0 0
+> /dev/sda1 /boot ext3 rw,data=ordered 0 0
+> /dev/mapper/vggismo-lvhome /home ext3 rw,data=ordered 0 0
+> /dev/mapper/vggismo-lvchroot /mnt/chroot ext3 rw,data=ordered 0 0
+> /dev/mapper/vggismo-lvlab /mnt/lab ext3 rw,data=ordered 0 0
+> /dev/mapper/vggismo-lvmovies /mnt/movies ext3 rw,data=ordered 0 0
+> /dev/mapper/vggismo-lvmusic /mnt/music ext3 rw,data=ordered 0 0
+> /dev/mapper/vggismo-lvpictures /mnt/pictures ext3 rw,data=ordered 0 0
+> *********************** END /proc/mounts
 
-I've found it.
+-- 
+Robert Millan
 
-It reads from the register command and ALSO from options IF you tell it
-to do so with:
-
-   (void)mod;			/* To stop warning. */
-   grub_register_command ("[", grub_cmd_test, GRUB_COMMAND_FLAG_CMDLINE,
-			 "[ EXPRESSION ]", "Evaluate an expression", options);
-   grub_register_command ("test", grub_cmd_test, GRUB_COMMAND_FLAG_CMDLINE,
-			 "test EXPRESSION", "Evaluate an expression", options);
-
-
-adrian15
-
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
