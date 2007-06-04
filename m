@@ -1,43 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HvHLD-0004rg-3r
-	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2007 14:31:43 -0400
+	id 1HvHn3-0000ju-CW
+	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2007 15:00:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HvHLA-0004r5-TX
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 14:31:40 -0400
+	id 1HvHn0-0000jg-Kb
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 15:00:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HvHLA-0004qo-Jj
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 14:31:40 -0400
+	id 1HvHmy-0000jU-9N
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 15:00:25 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HvHLA-0004ql-Br
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 14:31:40 -0400
-Received: from ug-out-1314.google.com ([66.249.92.169])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1HvHL9-0004PI-UR
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 14:31:40 -0400
-Received: by ug-out-1314.google.com with SMTP id 34so954177ugf
-	for <grub-devel@gnu.org>; Mon, 04 Jun 2007 11:31:38 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=tQUMhbQBDcOMtbrysBG+RzdjZt5fYdE424NV4QbCt4E2fX3gKRkH3yZKvR52++qi0+ttRNU4douNE5pqCjpMseb0pmeXaPyCyAGMSRnW8bAw8up4ELrI+6RsA3sLFlHZxPM5Bd2exd5iF9UK2NwC0HwZWN64hQqU0cLdNFozL08=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=I074dAhPOKPT4O98s3V+rgk20szqfOrjJnhbSzXKr6UYbBM/S61a2YOUZmEpeZrT0ZrM4dcZ/ydWjwQgHO06oYAgRH9+F8cN5A5P3vm5vf7xtgJXdxkMaKKZPhCXDXUVpqJZqRKqPQBRX4MKpINN6wjzi4LS8Du8JIsr8Nv5Ams=
-Received: by 10.78.160.4 with SMTP id i4mr2145683hue.1180981898327;
-	Mon, 04 Jun 2007 11:31:38 -0700 (PDT)
-Received: by 10.78.197.16 with HTTP; Mon, 4 Jun 2007 11:31:38 -0700 (PDT)
-Message-ID: <8c0c43de0706041131q4002ec6dn39fc9cc8e1572bd4@mail.gmail.com>
-Date: Mon, 4 Jun 2007 14:31:38 -0400
-From: "Alex Roman" <alex.roman@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87d50br548.wl@dekkers.cx>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HvHmy-0000jR-1h
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 15:00:24 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HvHmx-0007pG-Ka
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 15:00:23 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HvHmv-0004ay-OP
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 21:00:22 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1HvHmv-0005Yc-8V
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 21:00:21 +0200
+Date: Mon, 4 Jun 2007 21:00:21 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20070604190021.GA21341@aragorn>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="mP3DRpeJDSE+ciuQ"
 Content-Disposition: inline
-References: <8c0c43de0706040718t7460865am1d0cdf44fe001ae@mail.gmail.com>
-	<87k5uj7o1u.fsf@xs4all.nl> <87d50br548.wl@dekkers.cx>
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: GSoC: CD-ROM booting options
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: a pair of things I found when debugging..
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,36 +46,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Jun 2007 18:31:41 -0000
+X-List-Received-Date: Mon, 04 Jun 2007 19:00:27 -0000
 
-On 04/06/07, Jeroen Dekkers <jeroen@vrijschrift.org> wrote:
-> At Mon, 04 Jun 2007 17:10:53 +0200,
-> Marco Gerards wrote:
-> >
-> > "Alex Roman" <alex.roman@gmail.com> writes:
-> >
-> > > Personally, I think both are important to support, but I want to see
-> > > what the majority of developers and users think we should support.
-> >
-> > Just focus on one thing first.  I think booting from a BIOS that
-> > supports CDROMs already won't be too hard.
->
-> I think booting installation and live CDs directly from the BIOS will
-> be the most used way to boot a CD, so I guess support for that is the
-> most important. And it indeed shouldn't be that hard.
->
 
-Sounds good.
+--mP3DRpeJDSE+ciuQ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-I think I will start by focusing on "no emulation" mode. ISOLINUX
-seems to be using this mode and it makes use of EDD 3.0 INT 13
-extensions to read from the CD. The only problem I see here is if we
-boot from a BIOS that doesn't support EDD 3.0. We may not be able to
-read from the CD in that case, so we would have to use emulation mode.
 
-In any case, I'll keep you all posted on the progress I make.
+A pair of things I found when debugging powerpc issues.  Let me know what
+you think (context comment follows).
 
 -- 
-Alex Roman <alex.roman@gmail.com>
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
+
+--mP3DRpeJDSE+ciuQ
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="debug.diff"
+
+diff -ur grub2-1.95+20070520.old/util/biosdisk.c grub2-1.95+20070520/util/biosdisk.c
+--- grub2-1.95+20070520.old/util/biosdisk.c	2007-06-04 20:35:48.000000000 +0200
++++ grub2-1.95+20070520/util/biosdisk.c	2007-06-04 20:35:53.000000000 +0200
+@@ -732,7 +732,7 @@
+     int find_partition (grub_disk_t disk __attribute__ ((unused)),
+ 			const grub_partition_t partition)
+       {
+- 	struct grub_pc_partition *pcdata = 0;
++ 	struct grub_pc_partition *pcdata = NULL;
+ 
+ 	if (strcmp (partition->partmap->name, "pc_partition_map") == 0)
+ 	  pcdata = partition->data;
+@@ -816,8 +816,7 @@
+     if (dos_part < 0)
+       {
+ 	grub_disk_close (disk);
+-	grub_error (GRUB_ERR_BAD_DEVICE,
+-		    "cannot find the partition of `%s'", os_dev);
++	grub_util_error ("cannot find the partition of `%s'", os_dev);
+ 	return 0;
+       }
+     
+diff -ur grub2-1.95+20070520.old/util/grub-probe.c grub2-1.95+20070520/util/grub-probe.c
+--- grub2-1.95+20070520.old/util/grub-probe.c	2007-06-04 20:35:48.000000000 +0200
++++ grub2-1.95+20070520/util/grub-probe.c	2007-06-04 20:35:53.000000000 +0200
+@@ -81,7 +81,7 @@
+ probe (const char *path)
+ {
+   char *device_name;
+-  char *drive_name = 0;
++  char *drive_name = NULL;
+   grub_device_t dev;
+   grub_fs_t fs;
+   
+
+--mP3DRpeJDSE+ciuQ--
 
 
