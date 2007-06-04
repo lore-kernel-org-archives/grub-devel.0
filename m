@@ -1,47 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HvFx4-0004dW-I1
-	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2007 13:02:42 -0400
+	id 1HvGIR-0005ru-Od
+	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2007 13:24:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HvFx3-0004bL-Fy
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:02:41 -0400
+	id 1HvGIQ-0005rl-Fq
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:24:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HvFx2-0004aF-Si
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:02:41 -0400
+	id 1HvGIP-0005rN-F4
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:24:46 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HvFx2-0004Zh-O0
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:02:40 -0400
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HvGIP-0005rK-8h
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:24:45 -0400
+Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1HvFx2-0003N7-5l
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:02:40 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1HvFwp-0001LA-2y
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 19:02:27 +0200
-Received: from cable-87-78-192-228.netcologne.de ([87.78.192.228])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 04 Jun 2007 19:02:27 +0200
-Received: from patrick by cable-87-78-192-228.netcologne.de with local (Gmexim
-	0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 04 Jun 2007 19:02:27 +0200
-X-Injected-Via-Gmane: http://gmane.org/
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HvGIO-0005ZM-UK
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:24:45 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HvGIM-0004PX-B4
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 19:24:44 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1HvGIK-0004hI-9U
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 19:24:40 +0200
+Date: Mon, 4 Jun 2007 19:24:40 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-From: Patrick Georgi <patrick@georgi-clan.de>
-Date: Mon, 04 Jun 2007 19:03:18 +0200
-Message-ID: <f41giq$2bj$1@sea.gmane.org>
-References: <464F1811.7060507@georgi-clan.de>
-	<200705191944.13081.okuji@enbug.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@sea.gmane.org
-X-Gmane-NNTP-Posting-Host: cable-87-78-192-228.netcologne.de
-User-Agent: Thunderbird 2.0b2 (X11/20070411)
-In-Reply-To: <200705191944.13081.okuji@enbug.org>
-Sender: news <news@sea.gmane.org>
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] make grub2 compile with libc-less crosscompilers
+Message-ID: <20070604172440.GA17982@aragorn>
+References: <20070604165930.GA17161@aragorn>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20070604165930.GA17161@aragorn>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: Re: linux headers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,32 +48,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Jun 2007 17:02:41 -0000
+X-List-Received-Date: Mon, 04 Jun 2007 17:24:46 -0000
 
-Yoshinori K. Okuji schrieb:
-> Also, without grub-emu, how do you plan to debug GRUB?
-I'd have some questions relating to that to improve the patch, if possible.
-But first, please note that grub-emu currently can't work because argp.h 
-and its features aren't provided on Solaris, so I can't test the proper 
-operation of it.
+On Mon, Jun 04, 2007 at 06:59:30PM +0200, Robert Millan wrote:
+> 
+> How is it that util/biosdisk.c makes effort to avoid including Linux headers
+> and defines Linux ioctl macros on its own?
+> 
+> This adds an extra maintainance burden, so I guess there must be a reason to do
+> it, but can't think of one..
 
-As for grub-emu, does it use the target-built objects (ie. .mod files) 
-and loads them in the host system?
-If so, is this why you need the _start/start (and the other) detection, 
-so the modules contain the right symbol for the host?
-In this case, the right solution would probably be to do those tests 
-using the host compiler, not the target's.
+Ah, and also I'm not really sure that ioctl definitions are always architecture
+independant.
 
-The target doesn't care one way or the other (there is no non-grub code 
-around that looks for symbols at boot time), so it can just inherit, 
-what the host is doing.
+-- 
+Robert Millan
 
-I can provide a patch that takes this into account, if my guesses are 
-correct, but I'd need some more insights in what exactly is required.
-
-
-Thanks,
-Patrick Georgi
-
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
