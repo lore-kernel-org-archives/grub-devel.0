@@ -1,44 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HuxlX-0002Qp-9W
-	for mharc-grub-devel@gnu.org; Sun, 03 Jun 2007 17:37:35 -0400
+	id 1HvDOD-00050V-Uf
+	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2007 10:18:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HuxlV-0002Qj-8F
-	for grub-devel@gnu.org; Sun, 03 Jun 2007 17:37:33 -0400
+	id 1HvDOC-000508-Uo
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 10:18:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HuxlT-0002QX-Os
-	for grub-devel@gnu.org; Sun, 03 Jun 2007 17:37:32 -0400
+	id 1HvDOB-0004zH-BF
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 10:18:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HuxlT-0002QU-MD
-	for grub-devel@gnu.org; Sun, 03 Jun 2007 17:37:31 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HuxlT-000227-7h
-	for grub-devel@gnu.org; Sun, 03 Jun 2007 17:37:31 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1HuxlP-0003Up-AV; Sun, 03 Jun 2007 23:37:28 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1HuxlO-0002l2-10; Sun, 03 Jun 2007 23:37:26 +0200
-Date: Sun, 3 Jun 2007 23:37:25 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20070603213725.GA10192@aragorn>
-References: <87bqfyhtp7.fsf@gismo.pca.it>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HvDOA-0004z9-W4
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 10:18:31 -0400
+Received: from ug-out-1314.google.com ([66.249.92.168])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex.roman@gmail.com>) id 1HvDOA-0007Y3-G6
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 10:18:30 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so873543ugf
+	for <grub-devel@gnu.org>; Mon, 04 Jun 2007 07:18:29 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=V+s/9kXVT5bTswsfYVOCtyE9wQ7BX8nHYo3VYxGFz2YX+MJWwNOwO7E3XBNy1lVUCmhjudMLpLKzvhq86yMFXqx4qXB+f1+b0iR+Msx7AWmyVFIX7OJ0P4v8alTSSCY5NevtK/W6WANA6aNJ8dLvWQ0vTDMzDumsy5EvIarbu54=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=oWqKigtQ08Isk55rOQA5mBEqS9BX0Fvmw4UX4UlehkUc12ZzFydKsFg9gMUm6QnKseNnGepvn+bdBNayCgpVh/vshLSJADoY71LM7iDPmcJzfICpRLlz96qSWiY43x3P3t9jBA8ltoqla3/4febV9whh4e1rLrEUVdUC1T+IkUs=
+Received: by 10.78.131.8 with SMTP id e8mr2014845hud.1180966708738;
+	Mon, 04 Jun 2007 07:18:28 -0700 (PDT)
+Received: by 10.78.197.16 with HTTP; Mon, 4 Jun 2007 07:18:28 -0700 (PDT)
+Message-ID: <8c0c43de0706040718t7460865am1d0cdf44fe001ae@mail.gmail.com>
+Date: Mon, 4 Jun 2007 10:18:28 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <87bqfyhtp7.fsf@gismo.pca.it>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Cc: 427289@bugs.debian.org, Luca Capello <luca@pca.it>,
-	427289-forwarded@bugs.debian.org
-Subject: more LVM stuff (Re: Bug#427289: grub-probe: error: unknown device
-	when / is an encrypted LVM)
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: GSoC: CD-ROM booting options
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,76 +47,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jun 2007 21:37:33 -0000
+X-List-Received-Date: Mon, 04 Jun 2007 14:18:33 -0000
 
-merge 425666 427289
-thanks
+Hello,
 
-Hi GRUB developers.
+Last week I started working on my GSoC project for GRUB2: CD-ROM boot
+support. I wanted to make sure I understand what we want to support in
+GRUB2.
 
-Here's another report with issues about LVM.  I notice the device name is
-different than previous ones (note: device.map only has /dev/sda).
+Do we want to be able to boot the computer from GRUB2 installed on a
+medium (whatever it may be), then be able to boot from a CD  (in
+whatever mode - emulation or no emulation)?
 
-Luca: if you reply to grub-devel, please consider subscribing first (or your
-mail may be rejected).
+Do we also want to be able to boot the computer through the BIOS from
+a CD on which GRUB2 was installed and continue booting from the CD
+(like GRUB legacy does)?
 
-On Sun, Jun 03, 2007 at 12:34:12AM +0200, Luca Capello wrote:
-> gismo:~# grub-probe -v /
-> grub-probe: info: the size of hd0 is 195371568
-> grub-probe: info: opening the device `/dev/sda'
-> grub-probe: info: the size of hd0 is 195371568
-> grub-probe: info: opening the device `/dev/sda'
-> grub-probe: info: the size of hd0 is 195371568
-> grub-probe: info: opening the device `/dev/sda1'
-> grub-probe: info: opening the device `/dev/sda1'
-> grub-probe: info: the size of hd0 is 195371568
-> grub-probe: info: opening the device `/dev/sda2'
-> grub-probe: info: the size of hd0 is 195371568
-> grub-probe: info: the size of hd0 is 195371568
-> grub-probe: info: the size of hd0 is 195371568
-> grub-probe: info: opening the device `/dev/sda1'
-> grub-probe: info: opening the device `/dev/sda1'
-> grub-probe: info: opening the device `/dev/sda1'
-> grub-probe: info: the size of hd0 is 195371568
-> grub-probe: info: opening the device `/dev/sda2'
-> grub-probe: info: changing current directory to /dev/mapper
-> grub-probe: info: opening vggismo-lvroot
-> grub-probe: error: unknown device
-> gismo:~# 
-> =====
-> 
-> I'm here ready to test any patch, if needed :-)
-> 
-> Thx, bye,
-> Gismo / Luca
-> 
-> -- Package-specific info:
-> 
-> *********************** BEGIN /proc/mounts
-> rootfs / rootfs rw 0 0
-> none /sys sysfs rw,nosuid,nodev,noexec 0 0
-> none /proc proc rw,nosuid,nodev,noexec 0 0
-> udev /dev tmpfs rw 0 0
-> /dev/mapper/vggismo-lvroot / ext3 rw,data=ordered 0 0
-> /dev/mapper/vggismo-lvroot /dev/.static/dev ext3 rw,data=ordered 0 0
-> tmpfs /lib/init/rw tmpfs rw,nosuid 0 0
-> varrun /var/run tmpfs rw,nosuid 0 0
-> usbfs /proc/bus/usb usbfs rw,nosuid,nodev,noexec 0 0
-> tmpfs /dev/shm tmpfs rw,nosuid,nodev 0 0
-> devpts /dev/pts devpts rw,nosuid,noexec 0 0
-> /dev/sda1 /boot ext3 rw,data=ordered 0 0
-> /dev/mapper/vggismo-lvhome /home ext3 rw,data=ordered 0 0
-> /dev/mapper/vggismo-lvchroot /mnt/chroot ext3 rw,data=ordered 0 0
-> /dev/mapper/vggismo-lvlab /mnt/lab ext3 rw,data=ordered 0 0
-> /dev/mapper/vggismo-lvmovies /mnt/movies ext3 rw,data=ordered 0 0
-> /dev/mapper/vggismo-lvmusic /mnt/music ext3 rw,data=ordered 0 0
-> /dev/mapper/vggismo-lvpictures /mnt/pictures ext3 rw,data=ordered 0 0
-> *********************** END /proc/mounts
+Do we want to support both?
+
+Personally, I think both are important to support, but I want to see
+what the majority of developers and users think we should support.
+
+
+Thanks in advance!
 
 -- 
-Robert Millan
-
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+Alex Roman <alex.roman@gmail.com>
 
 
