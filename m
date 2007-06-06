@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HvhNd-000165-Pm
-	for mharc-grub-devel@gnu.org; Tue, 05 Jun 2007 18:19:57 -0400
+	id 1Hw01r-0000Tb-2j
+	for mharc-grub-devel@gnu.org; Wed, 06 Jun 2007 14:14:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HvhNb-00014L-OV
-	for grub-devel@gnu.org; Tue, 05 Jun 2007 18:19:55 -0400
+	id 1Hw01p-0000TO-1g
+	for grub-devel@gnu.org; Wed, 06 Jun 2007 14:14:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HvhNa-00013k-1W
-	for grub-devel@gnu.org; Tue, 05 Jun 2007 18:19:55 -0400
+	id 1Hw01l-0000T0-4W
+	for grub-devel@gnu.org; Wed, 06 Jun 2007 14:14:40 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HvhNZ-00013e-Q1
-	for grub-devel@gnu.org; Tue, 05 Jun 2007 18:19:53 -0400
-Received: from mx1.apinc.org ([88.191.250.15] helo=smtp.apinc.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hw01k-0000Sk-Ve
+	for grub-devel@gnu.org; Wed, 06 Jun 2007 14:14:37 -0400
+Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <jean-christophe.haessig@dianosis.org>)
-	id 1HvhNZ-0007Ns-ET
-	for grub-devel@gnu.org; Tue, 05 Jun 2007 18:19:53 -0400
-Received: from visseuz.hq.apinc.org ([192.168.3.12] helo=visseuz.apinc.org)
-	by smtp.apinc.org with smtp (Exim 4.63)
-	(envelope-from <jean-christophe.haessig@dianosis.org>)
-	id 1HvhIY-0007Bo-EE
-	for grub-devel@gnu.org; Wed, 06 Jun 2007 00:14:42 +0200
-Received: (nullmailer pid 30338 invoked by uid 1345);
-	Tue, 05 Jun 2007 22:14:31 -0000
-Received: from 62.147.4.2 (SquirrelMail authenticated user 
-	jean-christophe.haessig@dianosis.org) by webmail.apinc.org with HTTP;
-	Wed, 6 Jun 2007 00:14:31 +0200 (CEST)
-Message-ID: <57681.62.147.4.2.1181081671.squirrel@webmail.apinc.org>
-Date: Wed, 6 Jun 2007 00:14:31 +0200 (CEST)
-From: jean-christophe.haessig@dianosis.org
-To: grub-devel@gnu.org
-User-Agent: SquirrelMail/1.4.4
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hw01k-0005uh-I6
+	for grub-devel@gnu.org; Wed, 06 Jun 2007 14:14:36 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1Hw01d-0007t4-Di; Wed, 06 Jun 2007 20:14:29 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1Hw01n-00083m-L5; Wed, 06 Jun 2007 20:14:39 +0200
+Date: Wed, 6 Jun 2007 20:14:39 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070606181439.GA30919@aragorn>
+References: <87bqfyhtp7.fsf@gismo.pca.it> <20070603213725.GA10192@aragorn>
+	<87abvfqy31.wl@dekkers.cx> <20070604203012.GA19433@aragorn>
+	<878xazqvlq.wl@dekkers.cx>
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
-X-Priority: 3 (Normal)
-Importance: Normal
-X-Scan-Signature: 34c5798b944ebeffb719be5454218be8
-X-auth-smtp-user: 
-X-abuse-contact: apinc-admins@apinc.org
-X-detected-kernel: Linux 2.6 (newer, 3)
-Subject: Grub overwrites LVM
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <878xazqvlq.wl@dekkers.cx>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Cc: 427289@bugs.debian.org, Luca Capello <luca@pca.it>
+Subject: Re: Bug#427289: more LVM stuff (Re: Bug#427289: grub-probe: error:
+	unknown device when / is an encrypted LVM)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,32 +52,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Jun 2007 22:19:55 -0000
+X-List-Received-Date: Wed, 06 Jun 2007 18:14:41 -0000
 
-Hello,
+On Mon, Jun 04, 2007 at 11:05:05PM +0200, Jeroen Dekkers wrote:
+> 
+> GRUB shouldn't load anything from any other partition than /boot. The
+> whole reason that we have /boot partitions is that it might be
+> possible that the rest isn't readable by GRUB.
+> 
+> The reason we have grub-probe is to find out which modules need to be
+> in core.img. You're currently using grub-probe for other things and
+> that isn't always going to work. Grub-probe won't be able to parse
+> encrypted LVM volumes for example, and thus grub-probe --target=fs /
+> is never going to work if your / is encrypted.
 
-I used Grub for a long time, but I switched to LVM some months
-ago and I realized I couldn't use grub anymore so I switched
-back to Lilo.
+I've arranged update-grub (see my last commit) to make it tollerant to
+unreadable /, and just disable non-critical features when this happens,
+instead of aborting.
 
-Since then, I followed Grub development and tried to return to a
-Grub-and-full-LVM setup. When installed on a floppy disk, the
-latest Grub can boot my machine. However, installing the
-bootloader on the first harddisk fries the LVM metadata...
+But, AFAICT the LVM readability issue I forwarded is still a problem, since
+it could apply to /boot as well.
 
-The setup procedure wants to embed the core image (29k, about
-60 sectors) right after the first sector, which is inappropriate,
-since the LVM labels sit here (Sectors 2, 5 and next contain
-the volume ID and the metadata ring buffer). Fortunately thanks
-to vgcfgrestore the volumes can be easily recovered.
+-- 
+Robert Millan
 
-To be clear : my disks are NOT dos-partitioned.
-
-I don't understand why the core image can't stay on /boot and the
-boot image be patched with a blocklist. Can someone help ?
-
-Thanks,
-JC
-
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
