@@ -1,42 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HwK13-00080f-3I
-	for mharc-grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:13 -0400
+	id 1HwLJD-0006n8-SC
+	for mharc-grub-devel@gnu.org; Thu, 07 Jun 2007 12:58:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HwK10-0007z0-St
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:10 -0400
+	id 1HwLJC-0006mr-PK
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 12:58:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HwK0y-0007we-6w
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:10 -0400
+	id 1HwLJB-0006mf-CZ
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 12:58:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HwK0x-0007wK-St
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:07 -0400
-Received: from 245.red-80-24-127.staticip.rima-tde.net ([80.24.127.245]
-	helo=manazas.ensanjose.net) by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <adrian15@raulete.net>) id 1HwK0w-0003eK-SY
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:07 -0400
-Received: from localhost (manazas.ensanjose.net [127.0.0.1])
-	by manazas.ensanjose.net (Postfix) with ESMTP id 103F3D444E
-	for <grub-devel@gnu.org>; Thu,  7 Jun 2007 17:35:05 +0200 (CEST)
-Received: from manazas.ensanjose.net ([127.0.0.1])
-	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 30239-04 for <grub-devel@gnu.org>;
-	Thu, 7 Jun 2007 17:35:04 +0200 (CEST)
-Received: from [192.168.1.8] (162.Red-88-6-150.staticIP.rima-tde.net
-	[88.6.150.162])
-	by manazas.ensanjose.net (Postfix) with ESMTP id AC158D444D
-	for <grub-devel@gnu.org>; Thu,  7 Jun 2007 17:35:04 +0200 (CEST)
-Message-ID: <466825A6.5060104@raulete.net>
-Date: Thu, 07 Jun 2007 17:35:02 +0200
-From: adrian15 <adrian15@raulete.net>
-User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
-X-Accept-Language: en-us, en
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HwLJB-0006mc-7G
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 12:58:01 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HwLJA-0007y0-Ve
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 12:58:01 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HwLJ8-0000NB-BC
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 18:57:59 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1HwLJi-0005xq-Mq
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 18:58:34 +0200
+Date: Thu, 7 Jun 2007 18:58:34 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070607165834.GA22494@aragorn>
+References: <4666F73B.5050507@raulete.net>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: Linux 2.4-2.6
-Subject: grub2 miscelanea questions #2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4666F73B.5050507@raulete.net>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: Re: Grub Loading Linux? kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,92 +48,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jun 2007 15:35:11 -0000
+X-List-Received-Date: Thu, 07 Jun 2007 16:58:03 -0000
 
-1) search command file not found:
-=====================================
-	If you search for an inexistant file like:
-	search -f /boot/grub/und-video
-	it complains:
-	error: no such device
+On Wed, Jun 06, 2007 at 08:04:43PM +0200, adrian15 wrote:
+> When you boot Grub... it prompts something like:
+> 
+> Grub loading kernel
+> 
+> then you see:
+> 
+> Welcome to GRUB.
+> 
+> and then you see the prompt.
+> 
+> Let's see an irc conversation of the future.
+> 
+> noob> Hey My Grub loads the linux kernel but then nothing happens.
+> master> noob, if Grub loads the linux kernel then if it does not boot
+> it's usually a linux kernel problem not a grub one.
+> noob> What should I do then?
+> master> Go to #linux channel and ask there please.
 
-	Shouldn't it be:
-	error: no such file /boot/grub/und-video
+I think this is just another variant of the same "Linux" / "kernel" confusion
+that makes users think of Linux as the whole OS.
 
-I mean it has to talk about files not devices and it has also to prompt
-the file you have searched for... or maybe not, I do not know.
+This is confusing and contradictory, and this confusion is exposed in other
+areas.  For example, because Linux "is" the whole OS, they can't use "Linux"
+to refer to the real Linux (i.e. the kernel), so they call it "Kernel".
 
-I ask marco_g if I am going to be able to use this command inside an if
-statement.
+That is also contradictory, and the confusion spreads again.  Now if you say
+"kernel", it turns out you must be talking about Linux!
 
-	if `search -f /boot/grub/grub2.cfg` then
+I don't think that GRUB nomenclature should be modelled around this scheme
+that is based on misconceptions.  Rather, precisely because GRUB exposes
+these contradictions, this should encourage other people to realise about
+them.
 
-2) chainload a device
-========================
+OTOH, if you replace:
 
-It seems that if I run:
-	chainloader (hd0)+1
-	boot
-It boots my hard disk installed bootloader.
+  "GRUB loading kernel"
 
-However chainloader help only prompts:
-	chainloader [-f] FILE
-I think the help should be:
-	chainloader [-f] FILE|DEVICE
+with:
 
-3) DEVICE vs DEVICENAME
-========================
+  "Loading GRUB kernel"
 
-If you check the loopback command help you will see that you can use a
-DEVICENAME as an argument. Should we choose DEVICE or DEVICENAME when
-talking about a DEVICE ?
+Maybe this archieves to resolve both concerns?
 
+-- 
+Robert Millan
 
-4) About linux command
-========================
-
-I do not like the linux command too much. What happens with bsd and
-other kernels that are not multiboot?
-
-why don't we have something as:
-
-kernel --type linux whatever
-kernel --type bsd whateverelse
-
-?
-
-
-Or maybe is better to have a bsd command or bsd will become at last a
-multiboot os?
-
-
-5) windows command
-=======================
-Can we add a windows command that does:
-chainloader (hd0,0)+1
-boot
-
-A question for marco_g... which it is the best way so that a command can
-call other commands?
-
-Using grub_cmd_name where name is the name of the command or can I write
-a grub.cfg file on the fly and then send it to some cfg interpreter
-function?
-
-
-6) boot command boots also boot loaders
-=====================================
-If we can use chainloader for preparing to boot another boot loader...
-then boot help should read:
-
-Boot an operating system or another boot loader.
-
-instead of:
-
-Boot an operating system.
-
-
-adrian15
-
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
