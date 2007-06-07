@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HwK0r-0007sb-FM
-	for mharc-grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:01 -0400
+	id 1HwK13-00080f-3I
+	for mharc-grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HwK0p-0007s0-Ri
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:34:59 -0400
+	id 1HwK10-0007z0-St
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HwK0o-0007ri-Hi
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:34:59 -0400
+	id 1HwK0y-0007we-6w
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:10 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HwK0o-0007re-BF
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:34:58 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HwK0x-0007wK-St
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:07 -0400
 Received: from 245.red-80-24-127.staticip.rima-tde.net ([80.24.127.245]
 	helo=manazas.ensanjose.net) by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <adrian15@raulete.net>) id 1HwK0n-0003c8-Fu
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:34:58 -0400
+	(envelope-from <adrian15@raulete.net>) id 1HwK0w-0003eK-SY
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:07 -0400
 Received: from localhost (manazas.ensanjose.net [127.0.0.1])
-	by manazas.ensanjose.net (Postfix) with ESMTP id D6E6BD444E
-	for <grub-devel@gnu.org>; Thu,  7 Jun 2007 17:34:55 +0200 (CEST)
+	by manazas.ensanjose.net (Postfix) with ESMTP id 103F3D444E
+	for <grub-devel@gnu.org>; Thu,  7 Jun 2007 17:35:05 +0200 (CEST)
 Received: from manazas.ensanjose.net ([127.0.0.1])
 	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 29890-10 for <grub-devel@gnu.org>;
-	Thu, 7 Jun 2007 17:34:55 +0200 (CEST)
+	port 10024) with ESMTP id 30239-04 for <grub-devel@gnu.org>;
+	Thu, 7 Jun 2007 17:35:04 +0200 (CEST)
 Received: from [192.168.1.8] (162.Red-88-6-150.staticIP.rima-tde.net
 	[88.6.150.162])
-	by manazas.ensanjose.net (Postfix) with ESMTP id 7C42FD444D
-	for <grub-devel@gnu.org>; Thu,  7 Jun 2007 17:34:55 +0200 (CEST)
-Message-ID: <4668259D.9090701@raulete.net>
-Date: Thu, 07 Jun 2007 17:34:53 +0200
+	by manazas.ensanjose.net (Postfix) with ESMTP id AC158D444D
+	for <grub-devel@gnu.org>; Thu,  7 Jun 2007 17:35:04 +0200 (CEST)
+Message-ID: <466825A6.5060104@raulete.net>
+Date: Thu, 07 Jun 2007 17:35:02 +0200
 From: adrian15 <adrian15@raulete.net>
 User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
 X-Accept-Language: en-us, en
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
+To: grub-devel@gnu.org
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: Linux 2.4-2.6
-Subject: map command for grub2 draft
+Subject: grub2 miscelanea questions #2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,80 +49,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jun 2007 15:35:00 -0000
+X-List-Received-Date: Thu, 07 Jun 2007 15:35:11 -0000
 
-	I want to implement the map command for grub2 as long as it is an
-interesting thing for stupid windows oses and because it's the clue for
-making an "usbshift" equivalent command (See Super Grub Disk usbshift
-command for more details).
+1) search command file not found:
+=====================================
+	If you search for an inexistant file like:
+	search -f /boot/grub/und-video
+	it complains:
+	error: no such device
 
+	Shouldn't it be:
+	error: no such file /boot/grub/und-video
 
-1st) Where to save an array?
-=============================
+I mean it has to talk about files not devices and it has also to prompt
+the file you have searched for... or maybe not, I do not know.
 
-	If I mimic the grub legacy map command I need to save an array with the
-map definitions.
+I ask marco_g if I am going to be able to use this command inside an if
+statement.
 
-	static unsigned short bios_drive_map[DRIVE_MAP_SIZE + 1];
-	
-	So that each time I call something like:
-	map (hd0) (hd1)
-	it modifies this vector.
+	if `search -f /boot/grub/grub2.cfg` then
 
-Any example on where should I define this vector so that I can use it
-from each command ?
+2) chainload a device
+========================
 
-2nd) boot_func and actual mapping
-====================================
+It seems that if I run:
+	chainloader (hd0)+1
+	boot
+It boots my hard disk installed bootloader.
 
-	If you look at grub legacy boot command
+However chainloader help only prompts:
+	chainloader [-f] FILE
+I think the help should be:
+	chainloader [-f] FILE|DEVICE
 
+3) DEVICE vs DEVICENAME
+========================
 
-     case KERNEL_TYPE_CHAINLOADER:
-       /* Chainloader */
-
-       /* Check if we should set the int13 handler.  */
-       if (bios_drive_map[0] != 0)
-	{
-	  int i;
-	
-	  /* Search for SAVED_DRIVE.  */
-	  for (i = 0; i < DRIVE_MAP_SIZE; i++)
-	    {
-	      if (! bios_drive_map[i])
-		break;
-	      else if ((bios_drive_map[i] & 0xFF) == saved_drive)
-		{
-		  /* Exchage SAVED_DRIVE with the mapped drive.  */
-		  saved_drive = (bios_drive_map[i] >> 8) & 0xFF;
-		  break;
-		}
-	    }
-	
-	  /* Set the handler. This is somewhat dangerous.  */
-	  set_int13_handler (bios_drive_map);
-	}
-
-       gateA20 (0);
-       boot_drive = saved_drive;
-       chain_stage1 (0, BOOTSEC_LOCATION, boot_part_addr);
-       break;
+If you check the loopback command help you will see that you can use a
+DEVICENAME as an argument. Should we choose DEVICE or DEVICENAME when
+talking about a DEVICE ?
 
 
+4) About linux command
+========================
+
+I do not like the linux command too much. What happens with bsd and
+other kernels that are not multiboot?
+
+why don't we have something as:
+
+kernel --type linux whatever
+kernel --type bsd whateverelse
+
+?
 
 
-you will see that among other things it detects if you want to do a
-chainloader boot. If you do a chainloader boot it checks the
-bios_drive_map array,... run some BIOS calls so that there's an actual
-map and then it finally boots.
+Or maybe is better to have a bsd command or bsd will become at last a
+multiboot os?
 
-	When I told marco_g that I want to modificy grub2's boot command he
-became scared because the boot command was arquitecture specific (or
-maybe not, I actually did not understood what he meant) and as long as I
-understood I was not meant to modify it.
 
-	how should I implement this then?
+5) windows command
+=======================
+Can we add a windows command that does:
+chainloader (hd0,0)+1
+boot
 
+A question for marco_g... which it is the best way so that a command can
+call other commands?
+
+Using grub_cmd_name where name is the name of the command or can I write
+a grub.cfg file on the fly and then send it to some cfg interpreter
+function?
+
+
+6) boot command boots also boot loaders
+=====================================
+If we can use chainloader for preparing to boot another boot loader...
+then boot help should read:
+
+Boot an operating system or another boot loader.
+
+instead of:
+
+Boot an operating system.
 
 
 adrian15
