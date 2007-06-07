@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HwOGi-0000PR-TO
-	for mharc-grub-devel@gnu.org; Thu, 07 Jun 2007 16:07:40 -0400
+	id 1HwP5p-0000nt-Ff
+	for mharc-grub-devel@gnu.org; Thu, 07 Jun 2007 17:00:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HwOGh-0000PB-Ar
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 16:07:39 -0400
+	id 1HwP5o-0000nb-1b
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 17:00:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HwOGf-0000Os-RM
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 16:07:39 -0400
+	id 1HwP5m-0000nL-JM
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 17:00:27 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HwOGf-0000Op-NF
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 16:07:37 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HwOGf-0001y6-9A
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 16:07:37 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HwOGb-0000XT-P6
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 22:07:34 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1HwOHC-0001o2-Nr
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 22:08:10 +0200
-Date: Thu, 7 Jun 2007 22:08:10 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070607200810.GA6875@aragorn>
-References: <4667FA4F.000133.01787@bj126app59.126.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HwP5m-0000nI-Gv
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 17:00:26 -0400
+Received: from pne-smtpout3-sn2.hy.skanova.net ([81.228.8.111])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1HwP5l-0004fX-BV
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 17:00:25 -0400
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn2.hy.skanova.net
+	(7.2.075) id 4667D320000079E5 for grub-devel@gnu.org;
+	Thu, 7 Jun 2007 23:00:22 +0200
+Message-ID: <466871EC.7010606@nic.fi>
+Date: Fri, 08 Jun 2007 00:00:28 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.0 (Windows/20070326)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4667FA4F.000133.01787@bj126app59.126.com>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: NTFS file system driver for grub2
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <200706041604.l54G4p0v029961@correoredir01.dinaserver.com>	<46659E30.90808@raulete.net>
+	<8c0c43de0706071125y5b52c221ga3d423de823c82d5@mail.gmail.com>
+In-Reply-To: <8c0c43de0706071125y5b52c221ga3d423de823c82d5@mail.gmail.com>
+X-Enigmail-Version: 0.95.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Solaris 8 (1)
+Subject: Re: GSoC: CD-ROM booting options
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,22 +43,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jun 2007 20:07:39 -0000
+X-List-Received-Date: Thu, 07 Jun 2007 21:00:28 -0000
 
-
-Really nice!  I tested it on filesystems from win2k, winxp and vista, and works
-fine for listing directories and reading small files.
-
-On Thu, Jun 07, 2007 at 08:30:07PM +0800, bean123@126.com wrote:
+Alex Roman wrote:
+> On 05/06/07, adrian15 <adrian15@raulete.net> wrote:
+>> GRUB 2 needs to support both cases, but I prefer to see something not
+>> present in GRUB Legacy implemented in GRUB 2 first.
 > 
-> 百 万 同 时 在 线，人 山 人 海 同 玩 梦 幻 西 游  
+> Good point... In any case there's some commonality between the two
+> cases and for now I'm working to see if I can read some ElTorito data
+> structures from a bootable CD... Which brings me to the question:
+> 
+> Is it possible to call int 13h functions from a GRUB2 module? If yes,
+> what is the (preferred?) way to do it?
 
-My font can't display this.. is it Chinese?
+You need to add new kernel thunk(s) to grub2/kern/i386/pc/startup.S and
+then make them jump to 16b real mode and then return back to protected
+mode. There are lots of examples in that file. Then make proper include
+file for your calls (most likely you can add it to existing one in this
+include file grub2/include/grub/i386/pc/biosdisk.h).
 
--- 
-Robert Millan
+I would suggest to make testing command that accesses those kernel
+thunks. This way it is easier to test out those API calls.
 
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
 
 
