@@ -1,34 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HwH8D-0006H6-D4
-	for mharc-grub-devel@gnu.org; Thu, 07 Jun 2007 08:30:25 -0400
+	id 1HwK0r-0007sb-FM
+	for mharc-grub-devel@gnu.org; Thu, 07 Jun 2007 11:35:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HwH8A-0006Cl-RW
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 08:30:22 -0400
+	id 1HwK0p-0007s0-Ri
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:34:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HwH89-0006BJ-OQ
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 08:30:22 -0400
+	id 1HwK0o-0007ri-Hi
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:34:59 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HwH89-0006Aq-IG
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 08:30:21 -0400
-Received: from m15-59.126.com ([220.181.15.59])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1HwH86-0006T7-Ps
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 08:30:21 -0400
-Received: from 220.181.15.156 ( 220.181.15.156 [220.181.15.156] ) by
-	webmail-app59 (Coremail) ; Thu, 7 Jun 2007 20:30:07 +0800 (CST)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HwK0o-0007re-BF
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:34:58 -0400
+Received: from 245.red-80-24-127.staticip.rima-tde.net ([80.24.127.245]
+	helo=manazas.ensanjose.net) by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <adrian15@raulete.net>) id 1HwK0n-0003c8-Fu
+	for grub-devel@gnu.org; Thu, 07 Jun 2007 11:34:58 -0400
+Received: from localhost (manazas.ensanjose.net [127.0.0.1])
+	by manazas.ensanjose.net (Postfix) with ESMTP id D6E6BD444E
+	for <grub-devel@gnu.org>; Thu,  7 Jun 2007 17:34:55 +0200 (CEST)
+Received: from manazas.ensanjose.net ([127.0.0.1])
+	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id 29890-10 for <grub-devel@gnu.org>;
+	Thu, 7 Jun 2007 17:34:55 +0200 (CEST)
+Received: from [192.168.1.8] (162.Red-88-6-150.staticIP.rima-tde.net
+	[88.6.150.162])
+	by manazas.ensanjose.net (Postfix) with ESMTP id 7C42FD444D
+	for <grub-devel@gnu.org>; Thu,  7 Jun 2007 17:34:55 +0200 (CEST)
+Message-ID: <4668259D.9090701@raulete.net>
+Date: Thu, 07 Jun 2007 17:34:53 +0200
+From: adrian15 <adrian15@raulete.net>
+User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Message-ID: <4667FA4F.000133.01787@bj126app59.126.com>
-Date: Thu, 7 Jun 2007 20:30:07 +0800 (CST)
-From: bean123@126.com
-To: grub-devel@gnu.org
-X-Priority: 3
-X-Originating-IP: [220.181.15.156]
-X-Mailer: <!-- CoreMail Version 3.1_snapshot Copyright (c) 2002-2007
-	www.mailtech.cn --> 126com
-Content-Type: Multipart/mixed;
-	boundary="Boundary-=_VjhKSURMCrkeBNZJidbgAvzPUJGi"
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: NTFS file system driver for grub2
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Linux 2.4-2.6
+Subject: map command for grub2 draft
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,188 +49,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Jun 2007 12:30:23 -0000
+X-List-Received-Date: Thu, 07 Jun 2007 15:35:00 -0000
+
+	I want to implement the map command for grub2 as long as it is an
+interesting thing for stupid windows oses and because it's the clue for
+making an "usbshift" equivalent command (See Super Grub Disk usbshift
+command for more details).
 
 
---Boundary-=_VjhKSURMCrkeBNZJidbgAvzPUJGi
-Content-Type: Multipart/Alternative;
-	boundary="Boundary-1=_VjhKSURMCrkeBNZJidbgAvzPUJG"
+1st) Where to save an array?
+=============================
 
---Boundary-1=_VjhKSURMCrkeBNZJidbgAvzPUJG
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+	If I mimic the grub legacy map command I need to save an array with the
+map definitions.
 
-DQoNCg0KsNkgzfIgzawgyrEg1Nogz9+jrMjLIMm9IMjLILqjIM2sIM3mIMPOILvDIM73INPO
-ICA=
---Boundary-1=_VjhKSURMCrkeBNZJidbgAvzPUJG
-Content-Type: text/html; charset="gb2312"
-Content-Transfer-Encoding: quoted-printable
+	static unsigned short bios_drive_map[DRIVE_MAP_SIZE + 1];
+	
+	So that each time I call something like:
+	map (hd0) (hd1)
+	it modifies this vector.
 
-<br><!-- footer --><br><hr>
-<a style=3D"font-size:14px;line-height:15px; color:#000; text-decoration:=
-none" href=3D"http://event.mail.163.com/chanel/xyq.htm?from=3D126_NO3" ta=
-rget=3D"_blank"><span style=3D"text-decoration:underline; color:blue">=B0=
-=D9 =CD=F2 =CD=AC =CA=B1 =D4=DA =CF=DF=A3=AC=C8=CB =C9=BD =C8=CB =BA=A3 =CD=
-=AC =CD=E6 =C3=CE =BB=C3 =CE=F7 =D3=CE </span> </a>
---Boundary-1=_VjhKSURMCrkeBNZJidbgAvzPUJG--
+Any example on where should I define this vector so that I can use it
+from each command ?
 
---Boundary-=_VjhKSURMCrkeBNZJidbgAvzPUJGi
-Content-Type: application/x-gzip-compressed; name="ntfs.c.gz"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="ntfs.c.gz"
+2nd) boot_func and actual mapping
+====================================
 
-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
-qu+JAAA=
---Boundary-=_VjhKSURMCrkeBNZJidbgAvzPUJGi--
+	If you look at grub legacy boot command
+
+
+     case KERNEL_TYPE_CHAINLOADER:
+       /* Chainloader */
+
+       /* Check if we should set the int13 handler.  */
+       if (bios_drive_map[0] != 0)
+	{
+	  int i;
+	
+	  /* Search for SAVED_DRIVE.  */
+	  for (i = 0; i < DRIVE_MAP_SIZE; i++)
+	    {
+	      if (! bios_drive_map[i])
+		break;
+	      else if ((bios_drive_map[i] & 0xFF) == saved_drive)
+		{
+		  /* Exchage SAVED_DRIVE with the mapped drive.  */
+		  saved_drive = (bios_drive_map[i] >> 8) & 0xFF;
+		  break;
+		}
+	    }
+	
+	  /* Set the handler. This is somewhat dangerous.  */
+	  set_int13_handler (bios_drive_map);
+	}
+
+       gateA20 (0);
+       boot_drive = saved_drive;
+       chain_stage1 (0, BOOTSEC_LOCATION, boot_part_addr);
+       break;
+
+
+
+
+you will see that among other things it detects if you want to do a
+chainloader boot. If you do a chainloader boot it checks the
+bios_drive_map array,... run some BIOS calls so that there's an actual
+map and then it finally boots.
+
+	When I told marco_g that I want to modificy grub2's boot command he
+became scared because the boot command was arquitecture specific (or
+maybe not, I actually did not understood what he meant) and as long as I
+understood I was not meant to modify it.
+
+	how should I implement this then?
+
+
+
+adrian15
+
 
 
