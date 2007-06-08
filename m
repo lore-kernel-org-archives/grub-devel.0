@@ -1,47 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HwZI6-0001l7-JN
-	for mharc-grub-devel@gnu.org; Fri, 08 Jun 2007 03:53:50 -0400
+	id 1HwcKZ-0005Pj-8M
+	for mharc-grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HwZI4-0001h0-TU
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 03:53:48 -0400
+	id 1HwcKX-0005LV-1f
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HwZI2-0001ac-KK
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 03:53:47 -0400
+	id 1HwcKW-0005Im-0J
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HwZI2-0001aM-Cd
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 03:53:46 -0400
-Received: from mx1.apinc.org ([88.191.250.15] helo=smtp.apinc.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <jean-christophe.haessig@dianosis.org>)
-	id 1HwZI2-0001Fa-0t
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 03:53:46 -0400
-Received: from visseuz.hq.apinc.org ([192.168.3.12] helo=visseuz.apinc.org)
-	by smtp.apinc.org with smtp (Exim 4.63)
-	(envelope-from <jean-christophe.haessig@dianosis.org>)
-	id 1HwZ86-0007UK-4Y
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 09:43:30 +0200
-Received: (nullmailer pid 15946 invoked by uid 1345);
-	Fri, 08 Jun 2007 07:42:29 -0000
-Received: from 145.226.1.30 (proxying for 10.30.8.172, unknown)
-	(SquirrelMail authenticated user 
-	jean-christophe.haessig@dianosis.org) by webmail.apinc.org with HTTP;
-	Fri, 8 Jun 2007 09:42:29 +0200 (CEST)
-Message-ID: <43289.145.226.1.30.1181288549.squirrel@webmail.apinc.org>
-In-Reply-To: <20070607165834.GA22494@aragorn>
-References: <4666F73B.5050507@raulete.net> <20070607165834.GA22494@aragorn>
-Date: Fri, 8 Jun 2007 09:42:29 +0200 (CEST)
-From: jean-christophe.haessig@dianosis.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.4.4
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HwcKV-0005I6-NA
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:31 -0400
+Received: from relay.udl.es ([193.144.10.29] helo=relay2.udl.es)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <adrian15@raulete.net>) id 1HwcKV-0006X1-6U
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:31 -0400
+Received: from jupiter.udl.net (jupiter.udl.net [172.16.2.2])
+	by relay2.udl.es (8.13.7/8.13.7) with ESMTP id l58B879t008856
+	for <grub-devel@gnu.org>; Fri, 8 Jun 2007 13:08:13 +0200
+Received: from [172.16.51.37] (PL-CAP037.udl.net [172.16.51.37])
+	by jupiter.udl.net (8.11.7p1+Sun/8.11.6) with ESMTP id l58B07q12200
+	for <grub-devel@gnu.org>; Fri, 8 Jun 2007 13:00:07 +0200 (MET DST)
+Message-ID: <466927FC.2000509@raulete.net>
+Date: Fri, 08 Jun 2007 11:57:16 +0200
+From: adrian15 <adrian15@raulete.net>
+User-Agent: Thunderbird 1.5.0.8 (X11/20061107)
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
-X-Priority: 3 (Normal)
-Importance: Normal
-X-Scan-Signature: 16eb35249892cdedd7a75d19e1cd3bf0
-X-auth-smtp-user: 
-X-abuse-contact: apinc-admins@apinc.org
-X-detected-kernel: Linux 2.6 (newer, 3)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4666F73B.5050507@raulete.net> <20070607165834.GA22494@aragorn>
+In-Reply-To: <20070607165834.GA22494@aragorn>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
+	(relay2.udl.es [10.69.4.19]);
+	Fri, 08 Jun 2007 13:08:13 +0200 (CEST)
+X-Virus-Scanned: ClamAV 0.88.7/3378/Fri Jun  8 11:32:54 2007 on relay2.udl.es
+X-Virus-Status: Clean
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by relay2.udl.es id
+	l58B879t008856
+X-detected-kernel: Linux 2.6 (newer, 2)
 Subject: Re: Grub Loading Linux? kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -55,21 +52,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Jun 2007 07:53:49 -0000
+X-List-Received-Date: Fri, 08 Jun 2007 11:08:33 -0000
 
-> On Wed, Jun 06, 2007 at 08:04:43PM +0200, adrian15 wrote:
+Robert Millan escribi=F3:
 > OTOH, if you replace:
->
+>=20
 >   "GRUB loading kernel"
->
+>=20
 > with:
->
+>=20
 >   "Loading GRUB kernel"
+>=20
+> Maybe this archieves to resolve both concerns?
+>=20
 
-Why not "Loading GRUB core" ? It's already called that name in the files
-anyway.
+I vote for it.
 
-JC
+I think I might do a miscelanea patch with all these little details that=20
+I've been finding in the last two days.
 
+adrian15
 
 
