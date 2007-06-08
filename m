@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HwUjT-0001jw-0E
-	for mharc-grub-devel@gnu.org; Thu, 07 Jun 2007 23:01:47 -0400
+	id 1HwVgJ-0003GO-7T
+	for mharc-grub-devel@gnu.org; Fri, 08 Jun 2007 00:02:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HwUjQ-0001jY-CO
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 23:01:44 -0400
+	id 1HwVgI-0003GJ-7m
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 00:02:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HwUjN-0001jL-VJ
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 23:01:43 -0400
+	id 1HwVgH-0003G7-Mq
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 00:02:33 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HwUjN-0001jI-PU
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 23:01:41 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HwVgH-0003G4-Kt
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 00:02:33 -0400
 Received: from m15-111.126.com ([220.181.15.111])
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1HwUjK-0002dE-9Y
-	for grub-devel@gnu.org; Thu, 07 Jun 2007 23:01:41 -0400
+	(envelope-from <bean123@126.com>) id 1HwVgG-0008A6-66
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 00:02:33 -0400
 Received: from localhost (unknown [121.201.44.103])
-	by smtp1 (Coremail) with SMTP id wKjJCzXADAuMxmhGUHgDAQ==.24794S2;
-	Fri, 08 Jun 2007 11:01:32 +0800 (CST)
-Date: Fri, 8 Jun 2007 11:01:14 +0800
+	by smtp1 (Coremail) with SMTP id wKjJC1iAZgvW1GhG4PcaAQ==.2120S2;
+	Fri, 08 Jun 2007 12:02:30 +0800 (CST)
+Date: Fri, 8 Jun 2007 12:02:12 +0800
 From: Bean <bean123@126.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070608030114.GA2217@ws3.vdp.com>
-References: <4667FA4F.000133.01787@bj126app59.126.com>
+Message-ID: <20070608040212.GA2257@ws3.vdp.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="jRHKVT23PllUwdXP"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4667FA4F.000133.01787@bj126app59.126.com>
 User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUj2xFxVCF77xC6IxKo4
-	kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lFcxC0VAYjxAxZF0Ew4CEw7xC0wAac4AC62xK
-	8xCEY4vEwIxC4wCE64xvF2IEb7IF0Fy7MI8E67AF67kF1VAFwI0_Jr0_Jryl7I0Y64k_M2
-	AExVA0xI801c8C04v7McIj6xIIjxv20xvE14v26r1j6r18MxCjnVAqn7xvrwAv7VC2z280
-	aVAFwI0_Jr0_Gr1l1I0EscIYIxCEI4klw4CSwwCY0x0Ix7I2Y4AK64vIr41lIxAIcVC2z2
-	80aVCY1x0267AKxVWUJVW8JwAFF20E14v26r1j6r4UM7kC6x804xWl1IIY67AEw4v_Jr0_
-	Jr4l5I8CrVACY4xI64kE6c02F40Ex7xfMxkFs20EY4vEwck0b40E8IxJM7k0a2IF6F4Un2
-	9KB7ZKAUJUUUUUnxnvy29KBjDU0xZFpf9x07b5yIUUUUUU129KBjDU=
+X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUjr8FxVCF77xC6IxKo4
+	kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWlx4CE17CEb7AF
+	67AKxVWUJVWUXwCjxxvEw4Wle4C267I2x7xF54xIwI1lYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4l4x8a6c8ajcxJMcIj6I8E87Iv67AKxVWUJVW8JwAFxVCaYxvI4VCIwcAKzIAtMxkI7II2
+	jI8vz4vEwIxGrwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UMxkIecxEwVAFwVW8XwAFF2
+	0E14v26r1j6r4UM7kC6x804xWl1IIY67AEw4v_Jr0_Jr4l5I8CrVACY4xI64kE6c02F40E
+	x7xfMxkFs20EY4vEwck0b40E8IxJM7k0a2IF6F4Un29KB7ZKAUJUUUUUnxnvy29KBjDU0x
+	ZFpf9x07br4SrUUUUU129KBjvJXoW7ZFWUWF43XFWDGF4kKF13XFb_yoW8Jw4UpayUGr1F
+	9395JF4DAryxWw4xua40grZ7Xa1Ygr1UWa17Ca1UK3ZFkFyav3W5WFWrW393J3WYv3yUGr
+	4xAayDX3D==
 X-detected-kernel: Linux 2.4-2.6
-Subject: Re: NTFS file system driver for grub2
+Subject: Alternative booting method for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,176 +49,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Jun 2007 03:01:44 -0000
+X-List-Received-Date: Fri, 08 Jun 2007 04:02:34 -0000
 
+It's possible to boot grub2 using the grub4dos boot loader. 
 
---jRHKVT23PllUwdXP
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+1. create a kernel:
 
-fix a small bug, also implement the label function.
+  grub-mkimage -d . -o core.img pc fat ntfs
 
---jRHKVT23PllUwdXP
-Content-Type: application/octet-stream
-Content-Disposition: attachment; filename="ntfs.c.gz"
-Content-Transfer-Encoding: base64
+make sure you include the necessary file system driver.
 
-H4sICNTEaEYAA250ZnMuYwDMPWtX48aSn+FXNJMbYhkx2IYhJIyc4wGTeC+PWWOSzOFyfGRb
-Bt2xJR9JZphNJr99q/oh9UuyYTZnrz4wcnd1dVV1dT36odmrkyibpq/HZJdcDs6uyTScBenn
-NAvmpL63uVffJHVCfu7fvCNkdxff/GhCbqJwGgYT8i6Os1nsT4KEgp3Ei89JeP+QkdqJQ1qN
-RsOFP03808I/+/jnAP+8wT/fE3KWBAG5jqfZJz8JyFm8jCZ+FsaRS3rR+DUgpXgHD2FKFkl8
-n/hzAq9TbJXyVsfkc7wkYz8iSTAJ0ywJR8ssIGFGgNK9OCHzeBJOP1NEUAg9BAnJHgKSBck8
-JfGU/vj58ob8HERB4s/I++VoFo7JeTgOojQgPvSNJekDcDxiiLBJGe3HJAihPiGPQZLCb9IS
-nXCMLomZvGp+hsQnJF5gQwco/kxmfla0LRVBwemEhBHF/hAvgKkHwAlsfgpnMzIKyDINpsuZ
-S3EANPmtN/jl6mZAOpcfyG+dfr9zOfhwDNDZQwy1wWPAcIXzxQwHGFhL/Cj7DBxQFBfd/skv
-0KbzrnfeG3wARshZb3DZvb4mZ1d90iHvO/1B7+TmvNMn72/676+uu68JuQ6QsICpUrmgp3Sw
-QJaTIPPDWZoz/wEGOAUCZxPy4D8GMNDjIHwE8nwyBpVbPYYUiz+Lo3vKKkAX0jwm4ZREceaS
-T0kIipPF5ujS9rp2uuTw+zfkwk9T0nmEQT3x56MknNzD60WHNFrN/R9ccnPdQTb2Nje/CaPx
-bDkJyNv7ZDnagzn30NYLYVQ/WopxTlqKs8+LwIZlHqZjW/HcUhgkiY2OGRZufjMJpmEEsuid
-d4cXZwNCn4ZRftHr9wlpquXnVz/jv4S01PJfr85vLqCY7KvlncGgf9o9I+RALe9fXbGO36jl
-73qDi857KD/UygX891p55/Tk/OaakCO1/L9vrgYdhP9BLb95f9K5BjqbjUIQncHwetC5PO30
-T4e9S9D4i86gd3W50XhqNmQg5KX37mYAUuhdD6C6pVQj/svORXcDavaVmqt3/9U9GQx7p1h1
-oFRdd09u+jDnhqfd65N+7/3gqg8wbxQYJtuhwH1oq1Tp/l4BOe0MOhvY8kgp7l2edn+nA4F1
-P1jqOufnVycCZ0cBYOOEDd+p/Hy4OO9d/hMrTpSKbkej8VSrphR2lWEZ9If9bud0eHV5/gFr
-m2rdL73T0+4lVrTUiusP14PuBRW2WtEBO9f7lUpRGTuoOu3+2jvpGgMENZdI9LkhP6iBTt5f
-9Tt9RlxDq70Gq3nN+2roXOV1B3rdydXF+z6Y3u4p61Krvjo7AwF3eY8GqXzooDHtVqvvXp70
-P7wfdLki6tWnvT7o6VXOD31UEKYYv/a6v3HGGEwxyc47PyssNNWqcgpodSGzIwXtu/N/Dq9/
-6W9s/FCUXXR+RzO1sVFrNloHpN0WUI4C0jv9HUEO94/KYa7fnwDMQeOHQwWkYP0M5gJMeYkb
-KLqgvbfkop/BN25sHBQt+2dUGnJLLIIu5JZQ9O4cZ43U8tGfLQM/q42WUzeepi76BWejXqvh
-S92p1WrjBz+pO1Dv7ACAI9G7bB4WLZ0NtP7DWTDM4uF4AXU1HfcySsP7CFwv+OMkcwrhLPdb
-5Yj2W+WI0CvLeA4PyvEcHlTjEcgK0ajsreCmaKYyU0170UolfQ1KNzchiluOM0LZxEB8OFqM
-Nv/YJKxkGUbZ0TAj/54vhiOItW/37471ujiYDyN/HtweqXXNQ6gcfc6CdLgIkmEajLM4MVqz
-YgYCEQDE/SZMEqRBAuHWsHn7vdn/HKJu3+w5b9Qy6+ROs8QffzRBouV8+BD4k1Sp2m+JqnAy
-CSLOlAUm733/tqWSfHjAUWRx5s+sGCjIfJoNZ+PIXjEPk0Sp5bLgEmScAaBen5N1II+krXEI
-acpTafM3uiJQyqAyBJaAuZE2ilQm44dg/DFdzo83vxAyHPoZTyCGQ1KrLWAUgonjHFtUEiGp
-TgImMp3591RcaFNIPUBxoIbXA4iN8a2ow3bD8TJx2Vv0lPG3IJoglDohUojsh4tYwp1ybAZB
-GA+TOpXvFxvBWE8JZng4GrU7hJn7T1b897N4ROr411qNPBD8g7WPcTghtXoCujp8iOOPDqlR
-SAzlh/5kkuT6XhiAeDpNA0g4CoqC6D57cErYQUJUm0DHEyWfhv8TmCMdTp5KatLF2CwczWJQ
-DCs87SPzk6x8HOaynlOuM8xOP5YwM47ni1yZ8Aed5i59w6zPHCleNZoFt83DOz6fNRAY4iHa
-WPryOI5czihTgDHXgDVJTGZpZuq72iPI5D7IaFeg4Ql9iYInqYSbB7UZ1A7Z6EvULZNhsozK
-Va0udM0qTCofxgmkcVOwG1O6XjO8GfTOgTnIWMec8xmO6OfhPIbp9w1MwnC6KQAoq+HTclGr
-mA0ujSMITneEB63lJXP/Phw7ucxSaRIvlooUllCFUFM+TebBfDxfUB9JkbgH4L4xG/tjk2Wb
-FAqy1DipUa66/T6mcsOza/fVtymZ+aNghuk7mWJ6/ophcY556yTIlklEGuz3F+w6Tb0i6Dl0
-dpvHnJ40rZMakO8gq7vtfFZsecBo/U2ztT5h19CMEjX3s/HDKxdQ2zC7AnEZuYQslh7QuVNQ
-fECBl4KJxdJt0BKo2/Wor/30gNMS2Gk3VIoRkaeRIHpeLHdYa3xQGkWPDWfLW6YOryvQrRLC
-GaoTwXH3gStZHjm/Js+Cb3weJRK8R5VdfNJ0d7eQFMcDw/lF0WpqmcFGranY6nyFdlEMHer4
-cEaaCMVs5egmQZpp+CxxIEwiagp98M8TS1fgVv2VXS38r+pTdEqdWRiF2SoGy10yswJ+ttuG
-Hx73DfiTGlKvhqXeNvzdbTNVRP/h/MSTpB8bAlyEDB4FLeaA+OlC3snmQg4NFs3DHyImYT94
-WEJ/YEThXd6cn8tKQpnGJeUVTDuFD0bomtyVc2xW8Y4tVSkrLkhgYwdJxErNygeSWlcs5mZ3
-Smq5lMm2yEOFARhBePcjnzbcPshCfivL0D7TcwhwV57c9tgGBOU73ELJDbn1Eg8SXaspLDl1
-pSOPckj+/BPpzeB3w3EkBCqJ+DCnEwWfWCip1VqkhFrnaGAm2pzaIoTAyVnjei50GStcljwq
-bOMaieM2XLD1rqI2yJqlK3xe3tWBrasd9DOOySk+3HSyiVHC+RYPDxQylB5cjUIRn4In6J13
-X63Tt175RSsJZriWv+ZYbRWmv4LoZclovYxcrYjrobctd3lbzIucCjpqdzpGPlP1GcKxbnmN
-p7OzZ+huCR7Pq5qCDtneLtNQxghHAzx0Hc826YG5ozJ52oiV5JxPZBuMrh348AbC+AjaVLtj
-b14Vy5z40b++y6iFJo2nb3/HPbc8gSazMM1euZVS1Lsv1aOCKvFmgH7ZXGGOS/RGbiMrjxiD
-Z1hvqk+VhtvYBSnG33DYopWC/eV+gQvMhnmFF/sieVLVHQoZ8aTGz+2kEnCwlMafQXSt22th
-Dcnbt/myscyvgofGKAZDin1e+J5MpYxq4d8e3dm9OI3sqcWDiLHx1Dpy2riWXe1TqybGZRzt
-JkEaTgKIJ9UZQbI4hvwM8uRXL1H/ssGSmM3lL2I8Wf4qm0bcsaW0VAVQQp3kVGhQDuEYoJfR
-gN9Vu3VXxSuVCZQfznA7GnuE7KlU0F8rXoyyZS6sEV0eXHOgHYnR/YZEgehC8dXWSFL0K/Dz
-CJ+ibKoW224yaBtBxoGFhjzW+9PjAbGAeVkQXG2YkJ+VAesIRvPj2jEzrpnaGFOMFAC1PTvx
-NstBmbBFweDpBdV8L9gpzwVYYypX3MqyclSVKsj2SzLQ+DwWmgWBmGczpGJJ0tbkoLzJTrOM
-BBR+rn6q7nFVWfglCqJLJ5expicLf4tphxGJGDohUGxJqw3U2uygSGQbAwKqr+NqyoJzCcaw
-VYYCqVVAjVcishWGxjbokkJ65C9DqwS++xgM4ohvGSkLP3paz3Jq8AR+tiqzr1jOKE24xboL
-W87Ml0wAGa5niDVFEI1XpPVQSRE4soPXJGybnTSTR1OihCJcL5sVpmp176UqWLmgoGnHwrcM
-FHdsUezlju3y6rIrIIsFFz8rAiGbHJmuWRgxVADp0BWATqBkGTGXzcuWbP0ritSFsTpupdMa
-KGTDrC6cJS55pAOeEI+tWD7CS5MW8eGIot1ddZwSsuMBXJ3U6qpJIHWnBqTs7BTRySPMR48c
-ScvVdByRHGqdExiJ2mO73RT5VEJ2PUZSHWj36JTi0qB7CqXiwMDBnBG49VEn4+zJzSVVLOuP
-m+64ZdnT8GdAgFhhGjc93fLV6ogGKIeUg3I6bpXBtNvkIJ88W4BMFSUVBlDHTAgTSf7T1FX7
-zOA7dnS/8et37CTEOUaP0oT7Mq8R6W473x2UZ1gpkKdbWxCNpP45w0bGKYnCmniW95iTrpsA
-qgDylLd5OgCCjCM3UFXg+FTFvP/AsEMc9hwFSthrxrlUOM9ZQMLpxp0WGgE8l2QgZVLiW3he
-Q6/WPJDZk24BbWz2lxHLkeLHIJnO4k//igrurAk/6oBqy5AXmJFNdxutFvCxsbfH9RJPxCIH
-mCv8enK5KTP1CEzRX2K78lhUi4Idj07pkj7BBrAem6xHNjUwT1kkwWMYL1NyrnU5k3CivqCl
-EspCoXiMzg83IViePRT1295fEoDdyKGZmgR0xxi5AWZMG0c3TevjcbFwPh6zaUG3otte/hP3
-o9ff9DtpGkMobeTlO57Fii72Q5dxa1KPuM2t0HN327zbXQHRuNulJXz32wFTAD/TxRgSUv4m
-B3oC1lEiEEqsjGZnJw9I5GJFQFZiOF6lnCHL8cTTlE2tsm07Por3QTZ+WHsMOea2VzO5dkxX
-sqXrCiA0cidpDHmJZnZFz7cyCTs7d5QjmCCntA8wYinx2VkLwg4Q0sNZjoVpClTOtEuKvT4t
-SqHn2Mh0du+Oo4w6J3j3FFmO2e44lO8YFfXWm0M6TFHm1QCC+eyzM2enqW7b08BO1x4OwMjS
-ZS2w4WlNu19Wo4pRmKXuOF6EwcTN/HvF0WKdx+o8qFNtNI/DgAXSJo3VzkvnR34U3vSGjADo
-xFxBs/WFT5X5eNes9G+GHzKdG1NpFM561IDoIHq1KYf+IE6Sx6XqA4IW2/AmOVD51hYWUKS2
-rNfOFVK6TZrrsaXqUejS7W5gc5b5MHPiSQAlcx/MLpmkD+E0s255IZx13tgAyyeSAQ3CwnMW
-JeLaIkypnrdXUqlVLbtW4VOuWfgYm1n44BWdWgiqwJV/lzS5NDEhQlMhpIp5UeuYhKSNFc0G
-fYV3yyBW8cZw04ZlbLD+7DpYwgZVBsrFJMCcQyiCpf8gArgaBdxm1Dhkh+xbhzCXDuX2LTaG
-F8jvnsUy2s9bJt87Oj/znyBuRjmI3dgsFA8DZe7WJg6jxL6rWkafRA74uDXtR4WV0AnCqW4d
-brRBOgq5cRFI6LWlK9HcQm15X7cH8m6/dAW+UUbvFx5UbMoOSz+wRdcock2LrFEN6IIcd8j7
-QFEbcBZsQdgfZXI989Q0iY5KcmU8nrf4TAHdbWugc+dGCvMIuuNF5ihQ05eXK7FSUcyCzYhT
-ZY3P1gjQ7GfASqIqfclDnG6MlnMpusyzELAC/KaGOVbjxcirHe0VaTaMVbFEIBaIEK9N1mxF
-SjEsxXpHcd6Ur6MY2fYf1hglJyUPxLc8rbDIclR0ekn1JOh8dfhiodVGqpmRS0A8RfE0ma1o
-gclITRm1t2/1PVpDqgX2tppPrydLkR0PlSSbrspRXZSqrXItRpfjsCzqPn8MhC1SGdxpHrZf
-wKJt4mD6/qxw0NALnnOaioGZp7my8XJsTY5NLGGA21ewo+WVV1XW6i2c2T3zf6Y6WJQddOHt
-C3Sh0nSUxKjr0qmEeBG4yeYhjE2J3XTIHtppfZ0zitqKYeaoIrwuI5Us5+DDTBu9Wst1mehS
-BaykrhOmoNes4LqLrdjeOOBQ1QAfcTQ/Dfj5azeK6jRIKos66dlyDrR25KmVrH26L99qeR5X
-ypIPiwa2c9G6xXqY7anOlVaIGR8qoHLpoLaVpzDVJfIvQ4a6MGCMPIuaiSNjFif81hYvsKgx
-skjMqoQQ2mT2RDvLTCdvMcliaVEY3XLfTvvDNYOsXaYg0GdUbq7lWZlZk8IXzSnbArCyH+Oa
-87xUEHRJ+KvE5vDtIhHxwBzPsroaBSkHCL5uflD1r+xgXd2nM6ViYOzB2ZpysjNoAbZ5cZv3
-tKng/5mZXq1SSgBjDDjYgr93wCs7WH/ALc5ydUygvuHf3DYKea6XkbmpepEAIwxrIChNLlIn
-Kt8cRL7/94wIRAM1FMW2rr1e5G3z9FWDZPXR65o2KRjTYmcRWwtV1YxTqRZKz44uYZ2XUoUu
-U2WqwrUqecg6l6Z61mkogUEilKiqrGHw0hTDVRmJAV1gQ+hvy6Hz4FUdOCg2gkmei9mi3DXT
-Xmu8+8L8Zt3cZt01txXrRH//hTvLySK8NjyafcyvbVuXqch47OLEoNuylNws33WDLvJhLNjb
-VGf49hjNPvYRT+liGt3sy548qOCv7OiI52f5b6FL+qlKccVamek6ELtmvSkdTDfOsWENrgIC
-B231ZOPz75z28ag0fsksnpLEj/Sj5+V3TfPLyGK1c+HLJ5ybB/TLKXhhV9/jb4rlx0354ixt
-dYKHnrTv3FhPPWD18WbFqQcBoEwDJLHojJ9kEUrk2dcsf8IU5Mc3zVY+KHY4vv7KFXb9QxCd
-/GT6mF2ZGQVEbH8Hk/IDEpwYMUF0/chvTdr9NLIBw4OH4/6qCQns4iE5j9375N+WqLZR6oyM
-jHQl8gRqXF7A/naJgt1muKI26oxhqyK8VG70YGih4BschdmfazeVYAesXSpWQX6MJXv2AJJd
-s1Rdr2ePefap8vB/ql/VEGI1Lmnk0BaLb7P2snQ8Yyeo0LKVq/mWNWSPjvge2+3H05xHumvO
-ydf9ckOpkJekPPJX4+ms2MAwQtRSQqSvT5WFCDoZRjtrsEClpHh2T7XKsh2SzsjJS8ei5VvP
-iIwV7l4SFayKBkosi3aWGU+Xq7RoX6PJwE9mxVyB397zg9hV8d9xjr3pQQ/F9QT6PQooLMk0
-1gyb7dbypaHYOmGYbVIiHxV5qOmL2WUOav8aDsrl2Kw4wIpcXBZX/KzdpPWMgrprpFgwNct1
-zO0jfrpDwVCpswmzG7mTZo6RumU9wqhpIQZohfSJPMdRz1paz//mUZt0Ull0jaG+kd/ml4LF
-HRW2nooKhFrh0mZrJMZovI6I2NWlZ2un9CtAm3lgCGYqdxAVMzZzIzdWLjnl4cuzw8he9OjP
-wokthJRILPSWv2a6qV5j9UO65lOIUPg9tynFwKpw8FHcXbGiEHuq1ERXSvwSywRoQQoPTiQ5
-KecABHW3sbz5bws9KMmTOMpJ0EINOcTILbUhDdorHsTZKxTBpi8MeU2DBI2TBYF5EkKo4uEZ
-VKV+/YfpFoYg/x/aVRqjSsnRl00c9B+5GQOzjIh/3KyyQPL9J5uZLL6gotUebxaHwdGjWjL6
-v+1rPdJNMCopfqfNvDN2nMMtFnr2LloaV+Mq783RLL3qKqoQZsVXYdiAFlfabWpPd1ikYJQF
-wfqVQ+uRCfv9ypK7ratuWRr53lq3K63X2vJw9shpGwtXlfdzPfmmW8UNyGKlabEoubiGE6O2
-WDg/qffJF8za8bUGl+uZ9lkkVBZZ31ao/9d9/Co/AyVfRt0uvt30ml5Foh9wQ/h6reIS6uq7
-p+usMdBFHvwcOf0SB5qW9JUrvtTFmpceDWMfsaFsI8n2L9XoUqTXEvFKqClGy0VRXXbG4Xx+
-ml18yUoJJNf4YgSORd7WvEhaBI3SB3CKj9/k389iFFqaIoGe+bGtw+JSK0LQ89jGWl7VsOUj
-Fqb0W3BhhP87weqRk7tsmV0aX+QAsyPf+mXfGqNKisMkbrbLHhJaaLnMus78MibsxhowI/jT
-OTK5YpwpLlr7ZgelmX+i1JJ+46MssZTB0y8zSB3VcmG8Lr1fnOOjYPlXFxrHG3jd6zSOvsvI
-v5fzBV75Uj9EoU+2pv0zaytmEps1xf3gYgC1T6kJ7TTmK9Kycr4yvZlG/AXX07Btrc7vhI7j
-CFfcGRS0wm8su+yWTpg4jvR92Sh36aEbUbtNZY6RJu0YiID32pRFR+q1bXmRE0i4hZTujur5
-BpU2CL74gmI+OoqPihYefvCo8fQm/35jlBqRQS1a7LYUpa/VGKP0IEfapoG79jmyGiimDMSi
-+5JleXb4HdQkfIsSMI6955uEWTyLPwUJyOM2vHO2PKUwWtyG9dadsU9ndeRh21zp1Bd1EY7y
-oJVXfCcrZN/vQFoad1ved//47n/bu9reNm4Y/D2/4nIIGtu5JOfkUGRDlGF9CRBgSYa1HQYM
-geFk3mqsdYzYMQoU/e8TSVEidbq7uC/BBizoh/pOonS8R6RE8khigL+wt00tZotNA0bm9bz2
-jlFDy6jZos4n+QfcuDKOJ7ElVjSaLa5M/SMl/nOQttMveO+D6bqqI7Ae6Hz+9n3Uv4ilv68Y
-wCX8JJic6+t97/K02r2eLlEWUx5s+WFt/Nf1AUz9WpBfMjtBgmbYMuDeIHC9n+jVHrpgNVpI
-aAY0juqZD3ZrrszFzXg2spLqQSJwbcEX5TGwLH8/RinYnCwbcn/zMYiSHsOzDOzmWPozpc0r
-tQdJ7wFSiMAiLlDm4vTyzcWLIsvxuUOm4FZXlJ2UP5GOl5C/j85wKkFFxhhoFuk995z6EKBK
-qtTzcayz+Qh0Hm5KsHrlF/dJfZFd2LcLmqoqskvnrfgwPCqyU0zXWn4oy9AL2pp86+ywzOUz
-Err5jR6BCLEkyqosY32iW2JeQGhcfVeWB1Vn4+fY+LAsy8NDITIsXpfT2b23MbkevGIEAZ2/
-jjFIRPugbi8AHQ7yGabgbxxFKCSyN/Oo+LEbKu9Xf0/nRCW7u71dukNf2JzAEvwTs4Vjz2i6
-/QLXI2+6bdcThr0wq23gh1F28Xm41hKrJJOq+HjPBnxS1Z6+5XjA5sdHwo8R+FHJJ1P4MQI/
-HY2fY+MafuRyc7zUu6dB3xGJ9x+d+XFiDdaa+cIVtHK5L9wJqSvTW2KdEyT1TOm51BFj3fmp
-TH88WZjl4n4+twdb6d1fY3bRxk54amtAZqzK0x1BukgUopIw9ys9CWb5ZGlAV6UH9Geh2UK5
-KoddAK3KNdBcVWk0K362a5+IVzLh0CZ3pZ0vwWcNEw3jgwsLbsUjBqxEGPFzcGOqISPTZDEt
-ZBQFau0GYwqXxGgykmPfSA/XTeKAC1foCGenT+R0jfVOaBHUzioEJejj0uBIHwRia6fbYVk5
-s+o+7sRp4+DZiukgxY5gtC06bpdNuap9ZuhgY8IBE+SK3MLgtzx1YGqQFA0q8wmM8DvIf6c1
-cUTUB1dBbcZ8kSq0Nrb0UtGflFKr42MzjMX/ir9t78gysTKpj5kBKjtNI3oxyI4T3hqzX6Um
-HINZBHjR4RVBeWB381nr6UCcA+bj5dvPNo9MoPCPvYpNMO9W7AJxYhqHMWZ7f5sYCj+BRxvk
-JDGOhreq/GFRB23IxnXHkTZkUdMnMF9KMuk55N0QTNVTv3l71+NZw5SSeyF8uhDgA3PwJy8Y
-lwlgz9grt0zKGrrAzwr0d3xgQ8sIDvYMmIAHYF0LHpKegYH4/d4el5Yivptq59AbTpUvy67n
-6bpJweVgpJGaqNVfCjY3CYgSnX4mRL1thUGtFkNwty9yyOHvFHkRF4tSywfGehJuEhTFanwo
-6/4gQxcElIl99vOzvQzqu6ai4LMeBr9nJf7jGVr29Ius5zIAZk/gd1P4g6yR46r4Qfs9Lvpm
-t2WvT1/l3oRS56Co9ULIltX9gFRcIo6kCXv1DDRJFIkD73NEXoaW+QeA7nFVNE5zoN0cxo8J
-HvtEN5iXtzBFfYfHx73dVKfd7hnhCU3PiRVW+5x8jbZoVr53elbYTc8rSlMbvainFU7aVaSD
-gAYRgM07Ns2QE1fyEnR2T8/qxJW6FOq85+mduBqXZN8MlzWJxo1gVtsJZjlmAHfC4P5u0r7x
-E25FlBNUg03fgHBYoxd/t8NsM6LQuuBqCzh6P7icm32Z8VDRWKOhEH7CH6l7Nbgm22gpr1fs
-oBUXCp3dOSbm1IRjPd3QGiV6voTSoVfiuS+SwepssCK2oxFAcMYcY5V6UZw+lxotTv3L9EZS
-a+B2h17vZDW9mYAew/9AUqgv3em06DrOFNu806IWieJtXLHunQUjOH2xdFs/1G7zOjJS1pCD
-DZ6MFNcDdCEUZWraCio922MVCXYkQRjddjUwaSULyAs61hPw54Sw2Hl7il3whbjNzUbKAq8c
-gn0FWd84kwtC9/JQdShufQ/3s6Y3wavGI70TkLfzycwhEqY4ItOjRiNg7d+JMKBt8fWfxhmL
-YIG2sFmPxzlw0MTHHi/HXNuMrqC+l154KUqjBNgE0IMIoAlgfhmevzGcF/DICtCkMROA5iqs
-hetJHdF1m4S2qO/qQBPY7oNQNh3nKZKe7FR0JdRipXcYghn0tyE64NlEnUm/+ICnEEWCkVJq
-cJdicNhPUGWzPOcOFekmfyi/R/NVh5y4eXe7mNT52s27jsq2SdbiAvFLRUvcFoyuK2ofS8ZS
-edAmtY+4HGCbTiHbLmCDYxMDkf5X5S0iNt/69fKnN+cv81Y52xT+E7xZckky1FSdANHA7nhp
-0NHFj+cvQyTbfEyCw3+ZSh9Y6K9QU/FmWPI6pFFx5XAThmKmsu+jc+bXJo76s813hiJuVoSV
-Kvuxs1PBl7INSXTtnMwgilK91nZGIH8gL0AUvkg9w1ZIIOUNW7RKjK8OpD5Wo5tuk/E4yu0b
-aje5eOyZQyyiRWZQTOyhf9jYo4m9nBdwBU4XcvHa33gdN3nyBlzAO6gtTaQ+8Q4JfBOrALzH
-nI5EHN4DUyG8BKwFjQw5v3wxOrs4e92DlrJ+KYz21xQNOZbZ4gmBTQmWEg8tcVk7+pMY5dQO
-kxgFXkHTOJ82/gHGgs7hfYwAAA==
+2. add a header to core.img.
 
---jRHKVT23PllUwdXP--
+  cat g2hdr.bin core.img > g2ldr
+
+g2hdr.bin can be found in the grubutil package.
+
+3. copy g2ldr to the root directory of any FAT/NTFS/EXT2 partition, and extra modules to /boot/grub/ in the same partition.
+
+4. install the grub4dos boot loader.
+
+You need grubinst, which can be downloaded at:
+
+http://download.gna.org/grubutil/
+
+The latest build is grubutil-1.1-bin-w32-15.zip.
+
+1) Boot using the Windows NT boot manager
+
+Generate boot file with grubinst:
+
+  grubinst -2 -o C:\g2ldr.mbr
+
+Then add a line to boot.ini:
+
+  C:\g2ldr.mbr="GRUB2"
+
+This is the safest method, no modification to MBR or boot sector is required.
+
+2) Install to MBR
+
+  grubinst -2 --save=mbr.sav (hd0)
+
+Be careful, backup important data before install to MBR.
+
+3) Install to boot sector
+
+  grubinst -2 --save=bs.sav (hd0,0)
+
+or
+
+  grubinst -2 --save=bs.sav -p=0 (hd0)
+
+Be careful, backup important data before install to boot sector.
+
+Currently, grub4dos boot loader support FAT, NTFS and EXT2.
+
+The advantage of using grub4dos boot loader is that the location of g2ldr is calculated at boot time, this means you can move it without causing problem.
 
 
 
