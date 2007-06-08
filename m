@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HwcKZ-0005Pj-8M
+	id 1HwcKZ-0005Q1-Db
 	for mharc-grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HwcKX-0005LV-1f
+	id 1HwcKX-0005N3-Pn
 	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HwcKW-0005Im-0J
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:32 -0400
+	id 1HwcKW-0005KV-MM
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:33 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HwcKV-0005I6-NA
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:31 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HwcKW-0005K8-Ed
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:32 -0400
 Received: from relay.udl.es ([193.144.10.29] helo=relay2.udl.es)
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <adrian15@raulete.net>) id 1HwcKV-0006X1-6U
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:31 -0400
+	(envelope-from <adrian15@raulete.net>) id 1HwcKV-0006X5-6Z
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 07:08:32 -0400
 Received: from jupiter.udl.net (jupiter.udl.net [172.16.2.2])
-	by relay2.udl.es (8.13.7/8.13.7) with ESMTP id l58B879t008856
+	by relay2.udl.es (8.13.7/8.13.7) with ESMTP id l58B879x008856
 	for <grub-devel@gnu.org>; Fri, 8 Jun 2007 13:08:13 +0200
 Received: from [172.16.51.37] (PL-CAP037.udl.net [172.16.51.37])
-	by jupiter.udl.net (8.11.7p1+Sun/8.11.6) with ESMTP id l58B07q12200
-	for <grub-devel@gnu.org>; Fri, 8 Jun 2007 13:00:07 +0200 (MET DST)
-Message-ID: <466927FC.2000509@raulete.net>
-Date: Fri, 08 Jun 2007 11:57:16 +0200
+	by jupiter.udl.net (8.11.7p1+Sun/8.11.6) with ESMTP id l58B4mq12220
+	for <grub-devel@gnu.org>; Fri, 8 Jun 2007 13:04:52 +0200 (MET DST)
+Message-ID: <46692915.6030106@raulete.net>
+Date: Fri, 08 Jun 2007 12:01:57 +0200
 From: adrian15 <adrian15@raulete.net>
 User-Agent: Thunderbird 1.5.0.8 (X11/20061107)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4666F73B.5050507@raulete.net> <20070607165834.GA22494@aragorn>
-In-Reply-To: <20070607165834.GA22494@aragorn>
+References: <20070607194547.GA22541@aragorn>
+In-Reply-To: <20070607194547.GA22541@aragorn>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
 	(relay2.udl.es [10.69.4.19]);
@@ -37,9 +37,9 @@ X-Virus-Scanned: ClamAV 0.88.7/3378/Fri Jun  8 11:32:54 2007 on relay2.udl.es
 X-Virus-Status: Clean
 Content-Transfer-Encoding: quoted-printable
 X-MIME-Autoconverted: from 8bit to quoted-printable by relay2.udl.es id
-	l58B879t008856
+	l58B879x008856
 X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: Re: Grub Loading Linux? kernel
+Subject: Re: grub-mkrescue: Make GRUB rescue image
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,25 +52,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Jun 2007 11:08:33 -0000
+X-List-Received-Date: Fri, 08 Jun 2007 11:08:34 -0000
 
 Robert Millan escribi=F3:
-> OTOH, if you replace:
+> I'm attaching a small utility to generate a floppy or cdrom (based on f=
+loppy
+> emulation) rescue image, that takes all the hassle of generating the im=
+age and
+> doesn't need root permissions.
 >=20
->   "GRUB loading kernel"
->=20
-> with:
->=20
->   "Loading GRUB kernel"
->=20
-> Maybe this archieves to resolve both concerns?
->=20
+> If nobody objects, I'd like to put this in CVS.
 
-I vote for it.
+The rescue disk can recover a grub2 installation with something similar=20
+to the grub legacys' root and setup commands ?
 
-I think I might do a miscelanea patch with all these little details that=20
-I've been finding in the last two days.
+Or is it a disk that where you only see
 
+grub rescue >
+
+?
 adrian15
 
 
