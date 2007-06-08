@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HwWLq-0000MH-O0
-	for mharc-grub-devel@gnu.org; Fri, 08 Jun 2007 00:45:30 -0400
+	id 1HwYiU-0007b6-9a
+	for mharc-grub-devel@gnu.org; Fri, 08 Jun 2007 03:17:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HwWLn-0000Ll-FT
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 00:45:27 -0400
+	id 1HwYiT-0007Yz-0E
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 03:17:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HwWLm-0000LW-13
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 00:45:27 -0400
+	id 1HwYiQ-0007VP-82
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 03:16:59 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HwWLl-0000LT-P1
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 00:45:25 -0400
-Received: from ug-out-1314.google.com ([66.249.92.172])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HwYiQ-0007V4-1o
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 03:16:58 -0400
+Received: from smtp-vbr2.xs4all.nl ([194.109.24.22])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1HwWLl-0004cc-44
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 00:45:25 -0400
-Received: by ug-out-1314.google.com with SMTP id 34so946567ugf
-	for <grub-devel@gnu.org>; Thu, 07 Jun 2007 21:45:24 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=Ur2UmZa7JaqD6NBHUISGn4PyjRUOTqOjV57ydTSzjvkX+zLPBlko8Zd/bRiQSkEa7AzKZzCoZ3MiyPBvezpiT89A5j+ryobT7sVbfcQtmdA/ntd3BcJZ7Q+e2YJ8Nhm2RMIwzCUFaXQZOhu5TzaxxHmAQD8Eqtm7ILa71GA+BZM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=Mc3LbtLqwo3Ey0Z1UEPu3eid9U+ZnXPWZYaiqBpqwGttHU6hkiBszshRfWwDw+v44gsCYIIyxcTJkW2x0zTk63vmYtZ2OCp32m7/4VtYYGc4jN+C14gWemy8/+7/t1zBV99mgOlHSBHjhP0EB4kIZFNloIxNRRvRpvGGHRsJh20=
-Received: by 10.78.201.10 with SMTP id y10mr1028147huf.1181277923863;
-	Thu, 07 Jun 2007 21:45:23 -0700 (PDT)
-Received: by 10.78.197.16 with HTTP; Thu, 7 Jun 2007 21:45:23 -0700 (PDT)
-Message-ID: <8c0c43de0706072145k4041322u6e4c9bf5c581b84b@mail.gmail.com>
-Date: Fri, 8 Jun 2007 00:45:23 -0400
-From: "Alex Roman" <alex.roman@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <466871EC.7010606@nic.fi>
+	(envelope-from <mgerards@xs4all.nl>) id 1HwYiP-0005zA-C6
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 03:16:57 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id l587GrOH071212
+	for <grub-devel@gnu.org>; Fri, 8 Jun 2007 09:16:54 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <466A581F.4060504@raulete.net> <87ps4a5kbo.fsf@xs4all.nl>
+	<20070607172549.GA24117@aragorn>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Fri, 08 Jun 2007 09:23:04 +0200
+In-Reply-To: <20070607172549.GA24117@aragorn> (Robert Millan's message of
+	"Thu, 7 Jun 2007 19:25:49 +0200")
+Message-ID: <87wsye52qv.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-References: <200706041604.l54G4p0v029961@correoredir01.dinaserver.com>
-	<46659E30.90808@raulete.net>
-	<8c0c43de0706071125y5b52c221ga3d423de823c82d5@mail.gmail.com>
-	<466871EC.7010606@nic.fi>
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: GSoC: CD-ROM booting options
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: FreeBSD 4.6-4.9
+Subject: Re: pager (Re: grub2 miscelanea questions (1/2))
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,49 +46,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Jun 2007 04:45:27 -0000
+X-List-Received-Date: Fri, 08 Jun 2007 07:17:01 -0000
 
-That's what I plan on doing... I want to write a module that for now
-just allows me to test various int 13h calls, look at their return
-values and get a general idea of how things work.
+Robert Millan <rmh@aybabtu.com> writes:
 
-Thanks for the idea Vesa!
-
-
-Cheers!
-
-On 07/06/07, Vesa J=E4=E4skel=E4inen <chaac@nic.fi> wrote:
-> Alex Roman wrote:
-> > On 05/06/07, adrian15 <adrian15@raulete.net> wrote:
-> >> GRUB 2 needs to support both cases, but I prefer to see something not
-> >> present in GRUB Legacy implemented in GRUB 2 first.
-> >
-> > Good point... In any case there's some commonality between the two
-> > cases and for now I'm working to see if I can read some ElTorito data
-> > structures from a bootable CD... Which brings me to the question:
-> >
-> > Is it possible to call int 13h functions from a GRUB2 module? If yes,
-> > what is the (preferred?) way to do it?
+> On Tue, Jun 05, 2007 at 08:26:35PM +0200, Marco Gerards wrote:
+>> > 5.1) pager
+>> > -------------
+>> >
+>> > When I want to do a big ls the output does not stop screen by screen...
+>> > Is there any hidden pager that I do not know?
+>> > Maybe is not implemented yet?
+>> 
+>> set pager=1
+>> 
+>> It just isn't documented :-/
 >
-> You need to add new kernel thunk(s) to grub2/kern/i386/pc/startup.S and
-> then make them jump to 16b real mode and then return back to protected
-> mode. There are lots of examples in that file. Then make proper include
-> file for your calls (most likely you can add it to existing one in this
-> include file grub2/include/grub/i386/pc/biosdisk.h).
->
-> I would suggest to make testing command that accesses those kernel
-> thunks. This way it is easier to test out those API calls.
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> How come it isn't default?  Is there any drawback to this?
 
+Yes, it's very annoying sometimes.  You have to press a key very often
+when there is lots of text.  And people are used to the behavior to
+keep scrolling.
 
---=20
-Alex Roman <alex.roman@gmail.com>
+How about setting it to 0 by default, so it shows up when you list the
+variables.  Currently it just doesn't exist.
+
+--
+Marco
+
 
 
