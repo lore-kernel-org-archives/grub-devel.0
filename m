@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HwiLt-00087h-Hk
-	for mharc-grub-devel@gnu.org; Fri, 08 Jun 2007 13:34:21 -0400
+	id 1HwiPJ-0003Eu-Iw
+	for mharc-grub-devel@gnu.org; Fri, 08 Jun 2007 13:37:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HwiLr-000871-CL
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 13:34:19 -0400
+	id 1HwiPH-0003CT-KS
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 13:37:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HwiLp-00086m-4T
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 13:34:18 -0400
+	id 1HwiPF-0003A9-Sv
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 13:37:51 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HwiLo-00086j-V7
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 13:34:16 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HwiLo-0001uG-Vs
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 13:34:17 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HwiLm-00020v-8T
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 19:34:15 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1HwiMO-0003KR-Jo
-	for grub-devel@gnu.org; Fri, 08 Jun 2007 19:34:52 +0200
-Date: Fri, 8 Jun 2007 19:34:52 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070608173452.GA12739@aragorn>
-References: <20070607194547.GA22541@aragorn> <46692915.6030106@raulete.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HwiPF-00039n-I7
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 13:37:49 -0400
+Received: from ug-out-1314.google.com ([66.249.92.169])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex.roman@gmail.com>) id 1HwiPF-0002NO-Gi
+	for grub-devel@gnu.org; Fri, 08 Jun 2007 13:37:49 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so1120885ugf
+	for <grub-devel@gnu.org>; Fri, 08 Jun 2007 10:37:48 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=EAMmX/4yh1mp6/uWn9/RrIuKMP7e5HNBJu868YlTx/BXQZ1rBCnD+oInMf90m/QdTCLA/rE83UZz9z8OhKOURupjFVia3R68t1xujdKMuWZEs1NnfgieTYv1+kvQSNrBSp8UsdCvO5bSCtD7ZrjwUWlDbsufhJ8ptyPWLMM79ak=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=sTaaRuX4KcKDnAUmMMyC1Nj+TL2AAd4IA11VKZJar+SP7TH3ySLA6JYtGFnEyUqAPLwnZm6xB5gQTXq5LOM5vvAazaaDzjQYOUIj1t/xGAoH+iy9qPhw2lQ7tYm5TpaQUukPArbyo9lhcCNL98cwfwL7kJ/iYj7it68r3WNINBo=
+Received: by 10.78.181.13 with SMTP id d13mr1356782huf.1181324268048;
+	Fri, 08 Jun 2007 10:37:48 -0700 (PDT)
+Received: by 10.78.197.16 with HTTP; Fri, 8 Jun 2007 10:37:47 -0700 (PDT)
+Message-ID: <8c0c43de0706081037l637659d4s191422df14412635@mail.gmail.com>
+Date: Fri, 8 Jun 2007 13:37:47 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <466927FC.2000509@raulete.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <46692915.6030106@raulete.net>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: grub-mkrescue: Make GRUB rescue image
+References: <4666F73B.5050507@raulete.net> <20070607165834.GA22494@aragorn>
+	<466927FC.2000509@raulete.net>
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: Grub Loading Linux? kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,35 +50,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Jun 2007 17:34:19 -0000
+X-List-Received-Date: Fri, 08 Jun 2007 17:37:52 -0000
 
-On Fri, Jun 08, 2007 at 12:01:57PM +0200, adrian15 wrote:
-> Robert Millan escribió:
-> >I'm attaching a small utility to generate a floppy or cdrom (based on 
-> >floppy
-> >emulation) rescue image, that takes all the hassle of generating the image 
-> >and
-> >doesn't need root permissions.
+On 08/06/07, adrian15 <adrian15@raulete.net> wrote:
+> Robert Millan escribi=F3:
+> > OTOH, if you replace:
 > >
-> >If nobody objects, I'd like to put this in CVS.
-> 
-> The rescue disk can recover a grub2 installation with something similar 
-> to the grub legacys' root and setup commands ?
+> >   "GRUB loading kernel"
+> >
+> > with:
+> >
+> >   "Loading GRUB kernel"
+> >
+> > Maybe this archieves to resolve both concerns?
+> >
+>
+> I vote for it.
+>
 
-No, that's not possible with grub2 (due to design decisions).
+I also think that's a good idea.
 
-> Or is it a disk that where you only see
-> 
-> grub rescue >
-> 
-> ?
-
-Yes.  Well, you can also type commands in it ;-)
-
--- 
-Robert Millan
-
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+--=20
+Alex Roman <alex.roman@gmail.com>
 
 
