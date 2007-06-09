@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HwtTj-0004X1-9B
-	for mharc-grub-devel@gnu.org; Sat, 09 Jun 2007 01:27:11 -0400
+	id 1Hwteh-0006kq-Nr
+	for mharc-grub-devel@gnu.org; Sat, 09 Jun 2007 01:38:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HwtTh-0004Wv-3C
-	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:27:09 -0400
+	id 1Hwtee-0006k8-Vs
+	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:38:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HwtTf-0004Wj-6C
-	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:27:07 -0400
+	id 1Hwted-0006jb-Lx
+	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:38:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HwtTe-0004Wg-WC
-	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:27:07 -0400
-Received: from m15-111.126.com ([220.181.15.111])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hwted-0006jY-ED
+	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:38:27 -0400
+Received: from m15-112.126.com ([220.181.15.112])
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1HwtTc-0004IK-8v
-	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:27:06 -0400
+	(envelope-from <bean123@126.com>) id 1Hwtec-0005Gn-3v
+	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:38:27 -0400
 Received: from localhost (unknown [123.49.202.250])
-	by smtp1 (Coremail) with SMTP id wKjJCx1AGxb_MmpG4_UOAg==.54065S2;
-	Sat, 09 Jun 2007 12:56:31 +0800 (CST)
-Date: Sat, 9 Jun 2007 12:56:17 +0800
+	by smtp2 (Coremail) with SMTP id wKjJDLC7KwTNPGpG+e+LAQ==.15284S2;
+	Sat, 09 Jun 2007 13:38:22 +0800 (CST)
+Date: Sat, 9 Jun 2007 13:37:47 +0800
 From: Bean <bean123@126.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070609045616.GA9839@ws3.vdp.com>
+Message-ID: <20070609053747.GA9868@ws3.vdp.com>
+References: <20070608040212.GA2257@ws3.vdp.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="FL5UXtIhxfXey3p5"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20070608040212.GA2257@ws3.vdp.com>
 User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTZ7C26xCjj4IEI4klw4CSww
-	ACY4xI67k04243AVAKzVAKj4xxM2vYz4IE04k24VAvwVAKI4IrMI8E67AF67kF1VAFwI0_
-	Jr0_Jryl7I0Y64k_M2AExVA0xI801c8C04v7McIj6xIIjxv20xvE14v26r1j6r18MxCjnV
-	Aqn7xvrwAv7VC2z280aVAFwI0_Jr0_Gr1l1I0EscIYIxCEI4klw4CSwwCY0x0Ix7I2Y4AK
-	64vIr41l14x267AKxVWUJVW8JwAYFVCjjxCrM7CIcVAFz4kK6r1j6r18Mc02F40EFcxC0V
-	AKzVAqx4xG6I80ewAYjsxI4VWxJjkaLaAFLSUrUUUUUjvjm3AaLaJ3UjIFyTuYvjxUfwID
-	DUUUUUAaLaJ3U
-X-detected-kernel: Linux 2.4-2.6
-Subject: Update for NTFS file system driver
+X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUjekFxVCF77xC6IxKo4
+	kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWlx4CE17CEb7AF
+	67AKxVWUJVWUXwCjxxvEw4Wle4C267I2x7xF54xIwI1lYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4l4x8a6c8ajcxJMcIj6I8E87Iv67AKxVWUJVW8JwAFxVCaYxvI4VCIwcAKzIAtMxkI7II2
+	jI8vz4vEwIxGrwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UMxkIecxEwVAFwVW8WwAFF2
+	0E14v26r1j6r4UM7kC6x804xWl1IIY67AEw4v_Jr0_Jr4l5I8CrVACY4xI64kE6c02F40E
+	x7xfM7k0a2IF6F4Un29KB7ZKAUJUUUUUnxnvy29KBjDU0xZFpf9x07jXhLnUUUUU129KBj
+	DU=
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Variable assignment not working as expected
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,187 +49,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Jun 2007 05:27:09 -0000
+X-List-Received-Date: Sat, 09 Jun 2007 05:38:29 -0000
 
+I try the following command:
 
---FL5UXtIhxfXey3p5
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+set AA=1
+set BB=$AA
 
-Add unicode support for NTFS file system driver
-Fix a bug in the unicode conversion function grub_utf16_to_utf8 in kern/misc.c
+then type set, it shows:
 
---FL5UXtIhxfXey3p5
-Content-Type: application/octet-stream
-Content-Disposition: attachment; filename="ntfs.c.gz"
-Content-Transfer-Encoding: base64
+AA=1
+BB=
 
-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
+should the value of BB be 1 ?
 
---FL5UXtIhxfXey3p5
-Content-Type: application/octet-stream
-Content-Disposition: attachment; filename="utf.patch.gz"
-Content-Transfer-Encoding: base64
-
-H4sICOgxakYAA3V0Zi5wYXRjaAB9z00KwjAQBeB1c4q3EmucMokS24olG71IG0RQCtaFoL27
-6Y8WaXU2D8I3LwwR4XKq8iiPyusx0MwbYkOcQKl0rVKlI34PJMfMQkrZr3xxnXKzMeLWghKj
-ljFkF9YKBPBTt+nOlesfHoLaBBaFq27+nx3meVk4ZBmUCfEE3/e8nWKD0yFm3q0OnY+9l39q
-9VA7wT7OjFvxo3XaNdfW4gX6Rk0ScAEAAA==
-
---FL5UXtIhxfXey3p5--
+BTW, i notice that echo.c exists, but no echo.mod is generated.
 
 
 
