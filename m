@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hwteh-0006kq-Nr
-	for mharc-grub-devel@gnu.org; Sat, 09 Jun 2007 01:38:31 -0400
+	id 1Hwuwn-0004cP-Sh
+	for mharc-grub-devel@gnu.org; Sat, 09 Jun 2007 03:01:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hwtee-0006k8-Vs
-	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:38:29 -0400
+	id 1Hwuwm-0004c8-44
+	for grub-devel@gnu.org; Sat, 09 Jun 2007 03:01:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hwted-0006jb-Lx
-	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:38:28 -0400
+	id 1Hwuwk-0004bw-Og
+	for grub-devel@gnu.org; Sat, 09 Jun 2007 03:01:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hwted-0006jY-ED
-	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:38:27 -0400
-Received: from m15-112.126.com ([220.181.15.112])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1Hwtec-0005Gn-3v
-	for grub-devel@gnu.org; Sat, 09 Jun 2007 01:38:27 -0400
-Received: from localhost (unknown [123.49.202.250])
-	by smtp2 (Coremail) with SMTP id wKjJDLC7KwTNPGpG+e+LAQ==.15284S2;
-	Sat, 09 Jun 2007 13:38:22 +0800 (CST)
-Date: Sat, 9 Jun 2007 13:37:47 +0800
-From: Bean <bean123@126.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070609053747.GA9868@ws3.vdp.com>
-References: <20070608040212.GA2257@ws3.vdp.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hwuwk-0004bt-IR
+	for grub-devel@gnu.org; Sat, 09 Jun 2007 03:01:14 -0400
+Received: from ug-out-1314.google.com ([66.249.92.170])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex.roman@gmail.com>) id 1Hwuwk-00059H-2V
+	for grub-devel@gnu.org; Sat, 09 Jun 2007 03:01:14 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so1231940ugf
+	for <grub-devel@gnu.org>; Sat, 09 Jun 2007 00:01:12 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=s1YltsB/TPSAvKRZTJDRS2dNOoiY7i6chHFUhb5YvNiaxJhMdZ3yMAxLhH8ii8VG/q9o3wjo2kV/gM+5SrkCGH5K8ySMxvd2Hq5d4SLZpQA/3sMv9f9xYJTpBuFcskiR4nxGbwYVol7jtmgq7iylrN8+vMsm+GAWUrTRloi3RAs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=AVdgpZhw9Be3pmbPiy0uCCZjqPbV9+eMsaNcBO7HXEFcFii0TNVZVCLsZqAPSSwF6jb0HU226OfgkbRzvtD6uX+IsScmz2nkcVyB/qy149qpK0sbkQjlKIgsM6kViwmt4Qd7c11Tn1dN9CCDe9pwBhMh5tEwHkbmKJ9inni/xzE=
+Received: by 10.78.132.2 with SMTP id f2mr1513787hud.1181372472626;
+	Sat, 09 Jun 2007 00:01:12 -0700 (PDT)
+Received: by 10.78.197.16 with HTTP; Sat, 9 Jun 2007 00:01:12 -0700 (PDT)
+Message-ID: <8c0c43de0706090001p58ec6fb4nf5d6ed14da6dd4a1@mail.gmail.com>
+Date: Sat, 9 Jun 2007 03:01:12 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20070609053747.GA9868@ws3.vdp.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20070608040212.GA2257@ws3.vdp.com>
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUjekFxVCF77xC6IxKo4
-	kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWlx4CE17CEb7AF
-	67AKxVWUJVWUXwCjxxvEw4Wle4C267I2x7xF54xIwI1lYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
-	4l4x8a6c8ajcxJMcIj6I8E87Iv67AKxVWUJVW8JwAFxVCaYxvI4VCIwcAKzIAtMxkI7II2
-	jI8vz4vEwIxGrwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UMxkIecxEwVAFwVW8WwAFF2
-	0E14v26r1j6r4UM7kC6x804xWl1IIY67AEw4v_Jr0_Jr4l5I8CrVACY4xI64kE6c02F40E
-	x7xfM7k0a2IF6F4Un29KB7ZKAUJUUUUUnxnvy29KBjDU0xZFpf9x07jXhLnUUUUU129KBj
-	DU=
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Variable assignment not working as expected
+References: <20070608040212.GA2257@ws3.vdp.com>
+	<20070609053747.GA9868@ws3.vdp.com>
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: Variable assignment not working as expected
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,21 +50,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Jun 2007 05:38:29 -0000
+X-List-Received-Date: Sat, 09 Jun 2007 07:01:16 -0000
 
-I try the following command:
+On 09/06/07, Bean <bean123@126.com> wrote:
+> I try the following command:
+>
+> set AA=1
+> set BB=$AA
 
-set AA=1
-set BB=$AA
+Taking a quick look at command.c where the "set" command is defined,
+it doesn't look like that feature is implemented. Even in grub_env_set
+in env.c it isn't implemented.
 
-then type set, it shows:
+I'm willing to implement this feature... Where do you, devs, think
+this would be better suited? In the set command, or in the
+grub_env_set function?
 
-AA=1
-BB=
+>
+> then type set, it shows:
+>
+> AA=1
+> BB=
+>
+> should the value of BB be 1 ?
+>
+> BTW, i notice that echo.c exists, but no echo.mod is generated.
 
-should the value of BB be 1 ?
+Because echo is such a "core" command it is built right into the kernel AFAIK...
 
-BTW, i notice that echo.c exists, but no echo.mod is generated.
+Cheers!
 
+-- 
+Alex Roman <alex.roman@gmail.com>
 
 
