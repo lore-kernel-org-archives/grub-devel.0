@@ -1,33 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HvGSL-0008VN-Ut
-	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2007 13:35:01 -0400
+	id 1HvGSd-0000f5-5t
+	for mharc-grub-devel@gnu.org; Mon, 04 Jun 2007 13:35:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HvGSK-0008US-GE
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:35:00 -0400
+	id 1HvGSb-0000bF-Fv
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:35:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HvGSJ-0008Ts-No
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:35:00 -0400
+	id 1HvGSa-0000Yt-EB
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:35:16 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HvGSJ-0008Te-HT
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:34:59 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HvGSa-0000YC-2o
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:35:16 -0400
 Received: from 245.red-80-24-127.staticip.rima-tde.net ([80.24.127.245]
 	helo=manazas.ensanjose.net) by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <adrian15@raulete.net>) id 1HvGSI-0006fs-Ky
-	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:34:59 -0400
+	(envelope-from <adrian15@raulete.net>) id 1HvGSY-0006iS-UN
+	for grub-devel@gnu.org; Mon, 04 Jun 2007 13:35:15 -0400
 Received: from localhost (manazas.ensanjose.net [127.0.0.1])
-	by manazas.ensanjose.net (Postfix) with ESMTP id DCE51D444D
-	for <grub-devel@gnu.org>; Mon,  4 Jun 2007 19:34:56 +0200 (CEST)
+	by manazas.ensanjose.net (Postfix) with ESMTP id 34768D444D
+	for <grub-devel@gnu.org>; Mon,  4 Jun 2007 19:35:13 +0200 (CEST)
 Received: from manazas.ensanjose.net ([127.0.0.1])
 	by localhost (manazas.ensanjose.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id 12865-10 for <grub-devel@gnu.org>;
-	Mon, 4 Jun 2007 19:34:56 +0200 (CEST)
+	port 10024) with ESMTP id 13241-09 for <grub-devel@gnu.org>;
+	Mon, 4 Jun 2007 19:35:13 +0200 (CEST)
 Received: from [192.168.1.5] (47.Red-83-34-17.dynamicIP.rima-tde.net
 	[83.34.17.47])
-	by manazas.ensanjose.net (Postfix) with ESMTP id 227BDD32AE
-	for <grub-devel@gnu.org>; Mon,  4 Jun 2007 19:34:56 +0200 (CEST)
-Message-ID: <466A581F.4060504@raulete.net>
-Date: Sat, 09 Jun 2007 09:34:55 +0200
+	by manazas.ensanjose.net (Postfix) with ESMTP id EE365D32AE
+	for <grub-devel@gnu.org>; Mon,  4 Jun 2007 19:35:11 +0200 (CEST)
+Message-ID: <466A582E.2010408@raulete.net>
+Date: Sat, 09 Jun 2007 09:35:10 +0200
 From: adrian15 <adrian15@raulete.net>
 User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
 X-Accept-Language: en-us, en
@@ -36,7 +36,7 @@ To: grub-devel@gnu.org
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: Linux 2.4-2.6
-Subject: grub2 miscelanea questions (1/2)
+Subject: grub2 miscelanea questions (2/2)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,127 +49,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Jun 2007 17:35:00 -0000
-
-	
-	Dear grub2 developers, here there are some questions about grub2 that I
-have that would have generated too many little emails.
-
-1)lst files on a grub2 floppy
-==============================
-
-	As I told you in another email, in order to build my grub2 floppy I did
-a soft link from /usr/local/lib/grub/i386-pc to
-/home/adrian/Desktop/gnu/grub2/grub2_2007_05_31 (compiled sources dir)
-and my floppy is full of lst files.
-
-	Usually in a grub2 floppy there are not any lst file, isn't it?
-
-2) What are these lst files for, are they useful or are they like the C
-.o files, only needed for compilation purposes?
-
-3) Why any grub2.cfg file (I suppose it's the substitute for menu.lst)
-is inside the grub2 source code?
-
-4) Why any doc folder is inside the grub2 source code?
-	
-5) grub2 lacks
-==================
-5.1) pager
--------------
-
-When I want to do a big ls the output does not stop screen by screen...
-Is there any hidden pager that I do not know?
-Maybe is not implemented yet?
-
-5.2) Chainload DEVICES
-------------------------
-
-How the hell do you boot windows?
-Maybe from a file that has inside it the first 512 bytes from the
-Windows partition?
-
-6) Compulsory Argument dilemma
-================================	
-If I run help I can seen things like this:
-	
-ls [-f|-l|-s] NAME
-
-and
-
-[ EXPRESSION ]
+X-List-Received-Date: Mon, 04 Jun 2007 17:35:18 -0000
 
 
-If [ ] means optional it should also mean optional in the case of the
-test alias [ .!!!
+Comes from grub2 miscelanea questions (1/2)
 
 
-7) set help incomplete
-========================
-Set help should say that if no argument is set then it shows all the
-environment variables.
-
-8) exported and no exported variables
-=======================================
-Why the set does not show any difference (like a * in the beginning)
-about the exported and no exported variables (with the export command)
-
-9) help does not complain when no command help is available
-=============================================================
-
-The commands:
-	help marco_g
-	help okuji
-	help dachaac
-
-
-do not complain at all, and it is not a "hidden pascua egg" from these
-people,... any non-command has the same answer: NONE.
-
-I think there should be something like:
-
-Error: This command does not exist.
-
-Or better even: It should prompt all the commands.
-
-10) help --all
+14) help linux
 =================
-In grub-legacy when typing help some commands were some sort of hidden.
-However if you typed help --all these commands were also shown.
+Usage: linux FILE [ARGS...]
+Load a linux kernel.
 
-Do we need this functionality in grub2?
+I think that a message telling the user that the ARGS are arguments for
+the linux kernel instead of arguments for the grub's linux command would
+be a good idea.
 
-11) help help
-===============
-Running help help says:
-Usage: help [PATTERN ...]
-Show a help message.
 
-It should say that if no argument is entered then all the commands are
-shown.
-And it should say: Show a command help described in PATTERN. (Or
-something like this).
+15) lsmod
+==============
 
-12) ls and -h argument
+As long as I am unable to run a pager can anyone tell me what the three
+columns mean?
+
+cat	1	normal,gzio
+gzio	6	
+boot 	1	normal
+
+16) help play
+===================
+
+Usage: play FILE
+Play a tune
+
+What is the FILE format? Is it an AIFF, an AU, a WAV, or is it an ASCII
+file that has tones?
+
+I should not go to the source code for knowing it.
+
+17) play ideas
+==================
+It seems a rather complicated file... is there any utility for creating
+it from grub2 or is it standard file that I do not know of?
+
+Maybe it should have a --loop and -l argument. So that if no key is
+pressed the file is played again.
+
+Another --delay -d argument can be useful for determining the delay
+period between one reproduction and another.
+
+18) source, . , and configfile
+=================================
+
+If both source and '.' commands say that:
+Load another config file without changing context.
+Then the configfile command should say:
+Load another config file (with a new context)
+instead of saying:
+Load another config file.
+
+19) rescue and exit failure on qemu
+==============================
+I think that booting from my computer does not give this error.
+If I boot from QEMU and type:
+
+grub> rescue
+and then :
+grub rescue> exit
+
+it says: FATAL: INT18: BOOT FAILURE
+
+20) grub rescue help
 ========================
 
-This is not an error but it curious. You can ask for the help of command
-with this:
-command -h
-however
-ls -h
-works in a different way.
+help : Types the commands and a minimal explanation: OK
+help any_command : Types the commands and a minimal explanation: NOT OK
+help not_a_command : Types the commands and a minimal explanation: NOT OK
 
-I suppose we may have the same problem with '-u' in the future.
+21) grub rescue exit help
+===========================
+When you are in grub rescue mode and you type help the exit line it's
+the following one:
 
-13) videotest
-================
-This is a test command and it will not be available when grub2 is out
-there. Isn't it ? :)
+exit	exit from GRUB
 
+Should it not prompt ?
 
+exit	exit from GRUB rescue
 
-Continues on grub2 miscelanea questions (2/2)
+22) copyright message missing
+================================
+Why isn't there (when Grub is running) any message about the GRUB
+Copyright and the GPL license and that you should have received and this
+and that?
+
+Is it a memory problem? (In grub legacy there was not any message like
+this either)
+
+Maybe we should implement an 'about' command and run it when booting :) ?
+
+23) set read only variables
+==============================
+unset prefix lets me "delete" the prefix variable.
+unset root does not let me the "root" variable.
+
+I remember that bash has an option to set read only variables.
+Maybe the root variable is a read only variable?
+
+24) 'Command' commands
+==========================
+Is there any special reason why the
+rescue, set, unset, export, insmod, rmmod, lsmod commands are in a
+single file called: normal/command.c
+instead of being in separate files in commands/ folder ?
+
 
 
 
