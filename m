@@ -1,44 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HxQPJ-00032J-PW
-	for mharc-grub-devel@gnu.org; Sun, 10 Jun 2007 12:36:49 -0400
+	id 1HxQun-0002qv-KK
+	for mharc-grub-devel@gnu.org; Sun, 10 Jun 2007 13:09:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HxQPH-00031Y-LU
-	for grub-devel@gnu.org; Sun, 10 Jun 2007 12:36:47 -0400
+	id 1HxQum-0002qD-BV
+	for grub-devel@gnu.org; Sun, 10 Jun 2007 13:09:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HxQPF-00030Y-NT
-	for grub-devel@gnu.org; Sun, 10 Jun 2007 12:36:46 -0400
+	id 1HxQul-0002pX-8I
+	for grub-devel@gnu.org; Sun, 10 Jun 2007 13:09:19 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HxQPF-00030T-Ic
-	for grub-devel@gnu.org; Sun, 10 Jun 2007 12:36:45 -0400
-Received: from m15-113.126.com ([220.181.15.113])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1HxQPE-00024h-Bu
-	for grub-devel@gnu.org; Sun, 10 Jun 2007 12:36:45 -0400
-Received: from localhost (unknown [121.51.43.242])
-	by smtp5 (Coremail) with SMTP id wKjJDbALCwKUKGxGXumdAg==.35109S2;
-	Mon, 11 Jun 2007 00:36:37 +0800 (CST)
-Date: Mon, 11 Jun 2007 00:36:20 +0800
-From: Bean <bean123@126.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070610163620.GA598@ws3.vdp.com>
-References: <20070609045616.GA9839@ws3.vdp.com> <87645x2ebq.fsf@xs4all.nl>
-	<20070610034253.GA617@ws3.vdp.com> <87y7is1bt3.fsf@xs4all.nl>
-	<20070610120329.GA782@ws3.vdp.com> <20070610151553.GA2640@aragorn>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HxQul-0002pU-3G
+	for grub-devel@gnu.org; Sun, 10 Jun 2007 13:09:19 -0400
+Received: from ug-out-1314.google.com ([66.249.92.175])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <shirishag75@gmail.com>) id 1HxQuk-0007VC-Ox
+	for grub-devel@gnu.org; Sun, 10 Jun 2007 13:09:19 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so1460970ugf
+	for <grub-devel@gnu.org>; Sun, 10 Jun 2007 10:09:17 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=hw5JFai030gIUPZQyRBootvaQM4cFb5MGBBNs3U2zSI090zNOCNkFNkRez7+iAUO3DLXCDYuHnDp/LDnsEmKPkdzZb8mDcAR0dgcql2mxRT10wOn0y1C9XPChWz4SQBzabMu9yTsH6AtAU98jeZDRWYiuqG4qT12RVa9Y9/oK10=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=k3RfRDfHwE8C/dNNtgMpAR5rGVtt9+92O3FLOxrFrD3kDdhZMUN3DIfzboWCyYsiGu6E+r4bG6vnP0KJndaykZbvPBVmKKqt9Fuqx1GTNlqRKGfDQVHqDb1gjNIOVlvfI13ya3zbbxCFnZLR9htwzqe6KbKlKO3BUogg3Z0qZaY=
+Received: by 10.78.185.15 with SMTP id i15mr1870665huf.1181495357137;
+	Sun, 10 Jun 2007 10:09:17 -0700 (PDT)
+Received: by 10.78.191.20 with HTTP; Sun, 10 Jun 2007 10:09:17 -0700 (PDT)
+Message-ID: <511f47f50706101009j577262b5t68fe13a747c29722@mail.gmail.com>
+Date: Sun, 10 Jun 2007 22:39:17 +0530
+From: shirish <shirishag75@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20070610151553.GA2640@aragorn>
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTg7C26xCjj4IEI4klw4CSww
-	Aac4AC62xK8xCEY4vEwIxC4wC2zVAF1VAY17CE14v26r1j6r15Mx02cVAKzwASzI0EjI02
-	j7AqF2xKxwAv7VC0I7IYx2IY67AKxVWUJVWUGwCF72vE52k0Y41lYx0Ex4A2jsIE14v26r
-	1j6r4UM7C26IkvcIIF6IxKo4kEV4ylc2IjII80xcxEwVAKI48JM7AC8VAFwI0_Jr0_Gr1l
-	b4IE77IF4wAFIxvE14AKwVWUJVWUGwAqx4xG64xvF2IEw4CE5I8CrVC2j2Wlb7Iv0xC_Ar
-	UanT9S1TB71UUUUUUa7-sFnT9fnUUI43ZEXa7IUbomh7UUUUUFnT9fnsW5prWkZFyDKw1D
-	tw45Zw13XrWrZoXrpFy7GoZ0y392vwn7twn0k3Z2kFW7CFW8K3WFk34rJr1UWanYya17Zr
-	Wjkr47uas7GFWkXryFkrWxJF92qw1UArsIvFWr=
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Update for NTFS file system driver
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Some comments on grub2 on gutsy
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,33 +47,166 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Jun 2007 16:36:47 -0000
+X-List-Received-Date: Sun, 10 Jun 2007 17:09:20 -0000
 
-On Sun, Jun 10, 2007 at 05:15:53PM +0200, Robert Millan wrote:
-> 
-> I noticed that your patch isn't adding ntfs to the utils (grub-probe, etc).
-> 
-> I'm attaching a fix for that.  ChangeLog entries:
-> 
-> 	* conf/powerpc-ieee1275.rmk: Add fs/ntfs.c to grub-probe and grub-emu.
-> 
-> 	* conf/i386-efi.rmk: Likewise. Also remove unused grub-setup definition.
-> 
-> 	* conf/i386-pc.rmk: Add fs/ntfs.c to grub-probe, grub-emu and
-> 	grub-setup.
-> 
+Hi there,
+           I just installed Grub2 yesterday which installed 2 other
+packages like :-
 
-Thanks for pointing out. I'm still learning about the grub2 architecture, 
-sometimes I miss a spot.
+ aptitude show grub2
+Package: grub2
+State: installed
+Automatically installed: no
+Version: 1.95+20070604-1ubuntu1
+Priority: extra
+Section: universe/admin
+Maintainer: Ubuntu MOTU Developers <ubuntu-motu@lists.ubuntu.com>
+Uncompressed Size: 156k
+Depends: debconf, grub-pc
+Description: GRand Unified Bootloader, version 2 (dummy package)
+ This is a dummy transitional package to handle GRUB 2 upgrades.  It
+can be safely removed.
 
-Another thing I notice, the blocklist command generate messy result when
-compared to GRUB Legacy, is it supposed to be so ?
+aptitude show grub-pc
+Package: grub-pc
+State: installed
+Automatically installed: yes
+Version: 1.95+20070604-1ubuntu1
+Priority: extra
+Section: universe/admin
+Maintainer: Ubuntu MOTU Developers <ubuntu-motu@lists.ubuntu.com>
+Uncompressed Size: 2400k
+Depends: libc6 (>= 2.5-5), liblzo2-2
+Conflicts: pupa, grub
+Replaces: pupa, grub, grub2 (< 1.95+20070604-1ubuntu1)
+Provides: grub
+Description: GRand Unified Bootloader, version 2 (PC/BIOS version)
+ GRUB 2 (also known as PUPA) is the Preliminary Universal Programming
+Architecture for GRUB. It is a research project for the next
+ generation of GNU GRUB. The most important goal is to make GNU GRUB
+cleaner, safer, more robust, more powerful, and more portable.
 
-BTW, is it possible for me to join the GRUB2 development term ? I really
-want to help out.
+ GRUB 2 targets at the following goals:
 
+ * Scripting support, such as conditionals, loops, variables and functions.
+ * Graphical interface.
+ * Dynamic loading of modules in order to extend itself at the run
+time rather than at the build time.
+ * Portability for various architectures.
+ * Internationalization. This includes support for non-ASCII character
+code, message catalogs like gettext, fonts, graphics console, and so
+   on.
+ * Real memory management, to make GNU GRUB more extensible.
+ * Modular, hierarchical, object-oriented framework for file systems,
+files, devices, drives, terminals, commands, partition tables and OS
+   loaders.
+ * Cross-platform installation which allows for installing GRUB from a
+different architecture.
+ * Rescue mode saves unbootable cases. Stage 1.5 was eliminated.
+ * Fix design mistakes in GRUB Legacy, which could not be solved for
+backward-compatibility, such as the way of numbering partitions.
+
+ This package contains a version of GRUB that has been built for use
+with traditional PC/BIOS architecture.
+
+Content of /boot/grub
+
+ ls -la
+total 656
+drwxr-xr-x 2 root root   4096 2007-06-10 22:30 .
+drwxr-xr-x 3 root root   4096 2007-06-09 04:55 ..
+-rw-r--r-- 1 root root   2256 2007-06-09 14:19 acorn.mod
+-rw-r--r-- 1 root root   4840 2007-06-09 14:19 affs.mod
+-rw-r--r-- 1 root root   2600 2007-06-09 14:19 amiga.mod
+-rw-r--r-- 1 root root   2704 2007-06-09 14:19 apple.mod
+-rw-r--r-- 1 root root   2600 2007-06-09 14:19 bitmap.mod
+-rw-r--r-- 1 root root   2132 2007-06-09 14:19 blocklist.mod
+-rw-r--r-- 1 root root    512 2007-06-09 14:19 boot.img
+-rw-r--r-- 1 root root   1360 2007-06-09 14:19 boot.mod
+-rw-r--r-- 1 root root   1880 2007-06-09 14:19 cat.mod
+-rw-r--r-- 1 root root   2320 2007-06-09 14:19 _chain.mod
+-rw-r--r-- 1 root root   1724 2007-06-09 14:19 chain.mod
+-rw-r--r-- 1 root root   2212 2007-06-09 14:19 cmp.mod
+-rw-r--r-- 1 root root    528 2007-06-09 14:19 command.lst
+-rw-r--r-- 1 root root   1908 2007-06-09 14:19 configfile.mod
+-rw-r--r-- 1 root root  27297 2007-06-09 14:19 core.img
+-rw-r--r-- 1 root root   1592 2007-06-09 14:19 cpuid.mod
+-rw-r--r-- 1 root root    197 2007-06-09 08:03 default
+-rw-r--r-- 1 root root     45 2007-06-09 14:19 device.map
+-rw-r--r-- 1 root root    512 2007-06-09 14:19 diskboot.img
+-rw-r--r-- 1 root root   8660 2007-06-09 08:03 e2fs_stage1_5
+-rw-r--r-- 1 root root   4492 2007-06-09 14:19 elf.mod
+-rw-r--r-- 1 root root   4268 2007-06-09 14:19 ext2.mod
+-rw-r--r-- 1 root root   4900 2007-06-09 14:19 fat.mod
+-rw-r--r-- 1 root root   8452 2007-06-09 08:03 fat_stage1_5
+-rw-r--r-- 1 root root   2576 2007-06-09 14:19 font.mod
+-rw-r--r-- 1 root root   2592 2007-06-09 14:19 fshelp.mod
+-rw-r--r-- 1 root root     56 2007-06-09 14:19 fs.lst
+-rw-r--r-- 1 root root   6716 2007-06-09 14:19 gfxterm.mod
+-rw-r--r-- 1 root root   2796 2007-06-09 14:19 gpt.mod
+-r--r--r-- 1 root root   1034 2007-06-10 22:30 grub.cfg
+-rw-r--r-- 1 root root   8232 2007-06-09 14:19 gzio.mod
+-rw-r--r-- 1 root root   1536 2007-06-09 14:19 halt.mod
+-rw-r--r-- 1 root root   1288 2007-06-09 14:19 hello.mod
+-rw-r--r-- 1 root root   1988 2007-06-09 14:19 help.mod
+-rw-r--r-- 1 root root   6500 2007-06-09 14:19 hfs.mod
+-rw-r--r-- 1 root root   6400 2007-06-09 14:19 hfsplus.mod
+-rw-r--r-- 1 root root     15 2007-06-09 08:04 installed-version
+-rw-r--r-- 1 root root   5196 2007-06-09 14:19 iso9660.mod
+-rw-r--r-- 1 root root   5140 2007-06-09 14:19 jfs.mod
+-rw-r--r-- 1 root root   9152 2007-06-09 08:03 jfs_stage1_5
+-rw-r--r-- 1 root root  31128 2007-06-09 14:19 kernel.img
+-rw-r--r-- 1 root root   4876 2007-06-09 14:19 _linux.mod
+-rw-r--r-- 1 root root   1576 2007-06-09 14:19 linux.mod
+-rw-r--r-- 1 root root   3212 2007-06-09 14:19 loopback.mod
+-rw-r--r-- 1 root root   3864 2007-06-09 14:19 ls.mod
+-rw-r--r-- 1 root root   5128 2007-06-09 14:19 lvm.mod
+-rw-r--r-- 1 root root   4221 2007-06-10 22:30 menu.lst
+-rw-r--r-- 1 root root   4220 2007-06-09 14:20 menu.lst~
+-rw-r--r-- 1 root root   4328 2007-06-09 14:19 minix.mod
+-rw-r--r-- 1 root root   7860 2007-06-09 08:03 minix_stage1_5
+-rw-r--r-- 1 root root    687 2007-06-09 14:19 moddep.lst
+-rw-r--r-- 1 root root   5180 2007-06-09 14:19 _multiboot.mod
+-rw-r--r-- 1 root root   1632 2007-06-09 14:19 multiboot.mod
+-rw-r--r-- 1 root root  39400 2007-06-09 14:19 normal.mod
+-rw-r--r-- 1 root root   3340 2007-06-09 14:19 pc.mod
+-rw-r--r-- 1 root root   2204 2007-06-09 14:19 play.mod
+-rw-r--r-- 1 root root   1024 2007-06-09 14:19 pxeboot.img
+-rw-r--r-- 1 root root   4296 2007-06-09 14:19 raid.mod
+-rw-r--r-- 1 root root   1272 2007-06-09 14:19 reboot.mod
+-rw-r--r-- 1 root root  10132 2007-06-09 08:03 reiserfs_stage1_5
+-rw-r--r-- 1 root root   3168 2007-06-09 14:19 search.mod
+-rw-r--r-- 1 root root   4360 2007-06-09 14:19 sfs.mod
+-rw-r--r-- 1 root root    512 2007-06-09 08:03 stage1
+-rw-r--r-- 1 root root 110260 2007-06-09 08:04 stage2
+-rw-r--r-- 1 root root   2552 2007-06-09 14:19 sun.mod
+-rw-r--r-- 1 root root   1880 2007-06-09 14:19 terminal.mod
+-rw-r--r-- 1 root root   7040 2007-06-09 14:19 terminfo.mod
+-rw-r--r-- 1 root root   1664 2007-06-09 14:19 test.mod
+-rw-r--r-- 1 root root   2952 2007-06-09 14:19 tga.mod
+-rw-r--r-- 1 root root   4724 2007-06-09 14:19 ufs.mod
+-rw-r--r-- 1 root root   2200 2007-06-09 14:19 vbeinfo.mod
+-rw-r--r-- 1 root root  13944 2007-06-09 14:19 vbe.mod
+-rw-r--r-- 1 root root   3076 2007-06-09 14:19 vbetest.mod
+-rw-r--r-- 1 root root   3824 2007-06-09 14:19 video.mod
+-rw-r--r-- 1 root root   2788 2007-06-09 14:19 videotest.mod
+-rw-r--r-- 1 root root   6912 2007-06-09 14:19 xfs.mod
+-rw-r--r-- 1 root root   9980 2007-06-09 08:03 xfs_stage1_5
+
+
+On the GRUB menu apart from the regular entries there is also a
+chainload to GRUB 2. When I enter that I get a menu similar to GRUB
+menu but without any entries. Dunno why it is there, can anybody
+explain ?
+
+This is just a comment on how it looks on gutsy, nothing else, sorry
+if its out of line of context of the mailing list.
+
+ Carry on the good work. Cheers !
 -- 
-Bean <bean123@126.com>
+          Shirish Agarwal
+  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
 
+065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
 
 
