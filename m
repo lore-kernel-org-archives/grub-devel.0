@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hy9vI-0002vo-VO
-	for mharc-grub-devel@gnu.org; Tue, 12 Jun 2007 13:12:52 -0400
+	id 1HyAJN-0006k1-Ky
+	for mharc-grub-devel@gnu.org; Tue, 12 Jun 2007 13:37:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hy9vG-0002vF-P2
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 13:12:50 -0400
+	id 1HyAJL-0006js-Jz
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 13:37:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hy9vF-0002v3-Jm
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 13:12:50 -0400
+	id 1HyAJJ-0006jV-6D
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 13:37:42 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hy9vF-0002v0-CU
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 13:12:49 -0400
-Received: from smtp-vbr13.xs4all.nl ([194.109.24.33])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1Hy9vF-0001Jh-5N
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 13:12:49 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id l5CHClpi030825
-	for <grub-devel@gnu.org>; Tue, 12 Jun 2007 19:12:48 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HyAJJ-0006jS-0q
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 13:37:41 -0400
+Received: from m15-111.126.com ([220.181.15.111])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <bean123@126.com>) id 1HyAJH-0004wJ-OW
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 13:37:40 -0400
+Received: from localhost (unknown [121.51.43.211])
+	by smtp1 (Coremail) with SMTP id wKjJCwtAoDXc2W5GQQUQBQ==.40932S2;
+	Wed, 13 Jun 2007 01:37:33 +0800 (CST)
+Date: Wed, 13 Jun 2007 01:37:15 +0800
+From: Bean <bean123@126.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <466E8A1F.3090006@raulete.net>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 12 Jun 2007 19:19:09 +0200
-In-Reply-To: <466E8A1F.3090006@raulete.net> (adrian15@raulete.net's message of
-	"Tue, 12 Jun 2007 13:57:19 +0200")
-Message-ID: <87645tytte.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20070612173714.GA621@ws3.vdp.com>
+References: <20070612135412.GA1683@aragorn>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: Checking parametres that are not inside an option
+Content-Disposition: inline
+In-Reply-To: <20070612135412.GA1683@aragorn>
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUj8xFxVCF77xC6IxKo4
+	kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWlx4CE17CEb7AF
+	67AKxVWUJVWUXwCjxxvEw4Wle4C267I2x7xF54xIwI1lYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4l4x8a6c8ajcxJMcIj6I8E87Iv67AKxVWUJVW8JwAFxVCaYxvI4VCIwcAKzIAtMxkI7II2
+	jI8vz4vEwIxGrwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UM7AC8VAFwI0_Jr0_Gr1lb4
+	IE77IF4wAFIxvE14AKwVWUJVWUGwAqx4xG64xvF2IEw4CE5I8CrVC2j2Wlb7Iv0xC_CrUa
+	nT9S1TB71UUUUUUa7-sFnT9fnUUI43ZEXa7IUeUCztUUUUUFnT9fnsW5pF18Ww17Zr45CF
+	WDZrW5uF4xXoXrpFyfuoWxAryUXanFqrsxKayDKrnrCFyIgr1ktr9rA3yUWr4rKw1DJ39F
+	yw12ya47Wa9rJryFka43GFyFqayrurn0qF1r=
+X-detected-kernel: Linux 2.4-2.6
+Subject: Re: grub_prefix
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,36 +50,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Jun 2007 17:12:50 -0000
+X-List-Received-Date: Tue, 12 Jun 2007 17:37:43 -0000
 
-adrian15 <adrian15@raulete.net> writes:
+On Tue, Jun 12, 2007 at 03:54:12PM +0200, Robert Millan wrote:
+> 
+> Is there any reason why grub_prefix is in boot.img rather than core.img ?
+> 
+> This brings problems when the following conditions are met:
+> 
+>   - core.img is loaded directly without boot.img (via GRUB Legacy)
+>   - grub is not in /boot/grub (typicaly, when /boot is a separate partition)
+> 
+> If grub_prefix is moved to core.img, then grub-mkimage could be modified to
+> override prefix, supporting this setup.
+> 
+> Is this a good way to fix it?
+> 
 
-> If you take a look at search.c you can see that the -s parametrer is
-> checked outside the command thanks to the ARG_TYPE_STRING constant.
->
-> {"set", 's', GRUB_ARG_OPTION_OPTIONAL, "set a variable to the first
-> device found", "VAR", ARG_TYPE_STRING}
->
->
-> If I want not to check if an argument command that it IS NOT inside an
-> option is something (a disk, i.e.) or not... how do I do it?
->
-> I mean I want something like:
->
-> map (hd0) (hd1)
->
-> to be checked outside the command without using:
->
-> map -disk1 (hd0) -disk2 (hd1)
-> and the correspondent option definition at map.c
->
-> how do I do it ?
+I believe grub_prefix IS in core.img. It begins at 0x21C from the beginning
+of core.img. You may also want to modify the variable grub_install_dos_part
+at 0x214, for example, if booting from the first partition, set it to 0.
 
-That's not possible with the current code.  You would have to add such
-check yourself, which should not be too hard.
+The above variables are defined in kern/i386/pc/startup.S.
 
---
-Marco
+-- 
+Bean <bean123@126.com>
 
 
 
