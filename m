@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hy79j-0001Uu-Fp
-	for mharc-grub-devel@gnu.org; Tue, 12 Jun 2007 10:15:35 -0400
+	id 1Hy7I1-0005Sl-VE
+	for mharc-grub-devel@gnu.org; Tue, 12 Jun 2007 10:24:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hy79h-0001UO-ND
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:15:33 -0400
+	id 1Hy7I0-0005S2-Ey
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:24:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hy79h-0001U4-5t
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:15:33 -0400
+	id 1Hy7Hx-0005Po-RA
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:24:07 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hy79g-0001Tv-Uu
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:15:33 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hy79g-0001Kc-LB
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:15:32 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Hy79e-0000Lf-SP
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 16:15:31 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Hy7AY-0000dy-3r
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 16:16:26 +0200
-Date: Tue, 12 Jun 2007 16:16:26 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070612141626.GC1754@aragorn>
-References: <466E8A17.3030507@raulete.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hy7Hx-0005Pk-Hr
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:24:05 -0400
+Received: from wr-out-0506.google.com ([64.233.184.235])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex.roman@gmail.com>) id 1Hy7Hx-0002eg-6x
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:24:05 -0400
+Received: by wr-out-0506.google.com with SMTP id 55so1269912wri
+	for <grub-devel@gnu.org>; Tue, 12 Jun 2007 07:24:04 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=uFDqqfQfYL03DM1lAa9gb8WjIsEvRCUOj6IaQbg5T8YMB/UDaU6ehezjpuyQz1Ykf3N53S50lRT31IRcUCqTRtNscgnW2b3DwCdoO16zDJ7cY5Nwwv2wTOhh1/owvwyk4tgWeaIVHkTOSWITCx6bW/6QM0MrJ1qoFtNvDtBuG1I=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=HlR8o/OI4TYmL56J8e/xeYUcuaBVXsOdpZg1sy9I7X+/8LrrM6m2ue/Yipi0PlQPAH2DuzuVgodKQFX/nUUgZW0ny4Epu0ANJvUOvY3DpvDKXKS0mT1izgCVnlJz2N2ltvalyn9GQKO6FNOvqkMhvnTDK5kF/mQ5Fb0v9hM6A2Y=
+Received: by 10.78.156.6 with SMTP id d6mr2702981hue.1181658242182;
+	Tue, 12 Jun 2007 07:24:02 -0700 (PDT)
+Received: by 10.78.197.16 with HTTP; Tue, 12 Jun 2007 07:24:02 -0700 (PDT)
+Message-ID: <8c0c43de0706120724s346583a8m6ac16cdd2a190992@mail.gmail.com>
+Date: Tue, 12 Jun 2007 10:24:02 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <466E8A04.5060904@raulete.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <466E8A17.3030507@raulete.net>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: How to call a command from another one
+References: <466E8A04.5060904@raulete.net>
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: how to add a new command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,38 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Jun 2007 14:15:34 -0000
+X-List-Received-Date: Tue, 12 Jun 2007 14:24:08 -0000
 
-On Tue, Jun 12, 2007 at 01:57:11PM +0200, adrian15 wrote:
-> Hi,
-> 
-> 	I want to implement the pause command so that it is the same thing as
-> the echo command with all of its options and also that it stops.
-> 
-> 	My first approach which I could not compile because I do not how to 
-> 	add
-> a new command to grub2 is the following one:
-> 
-> 
->   char key;
->   if (argc!=0)
->     grub_cmd_echo(state,argc,args);
->   key = grub_getkey ();
-> 
->   return 0;
-> 
-> 
-> 
-> So my question is if it's an orthodox way of calling another command, if
-> I should call it in another way or if I should not call it in any way.
+On 12/06/07, adrian15 <adrian15@raulete.net> wrote:
+>         Once I write a new command like map.c or pause.c how am I supposed to
+> add it to the standard grub?
+>         Should I write the makefiles manually?! or should I use some of the .sh
+> files at the grub2 source code root folder?
 
-I don't know how to call other commands, but in this case, maybe grub_printf()
-will be good enough?
+I've been editing the .rmk files in conf/ which should cause the .mk
+files to get updated (at least that's my understanding of it, so far).
+
+Make sure the command is placed in the right Makefile... I had the
+problem where I was including the command in both grub-emu and
+grub/i386-pc and grub-emu didn't link due to undefined symbols
+(because those didn't exist in grub-emu).
+
+
+Cheers!
 
 -- 
-Robert Millan
-
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+Alex Roman <alex.roman@gmail.com>
 
 
