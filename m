@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hy7TF-0005xx-JC
-	for mharc-grub-devel@gnu.org; Tue, 12 Jun 2007 10:35:45 -0400
+	id 1Hy7pi-0005Dx-3B
+	for mharc-grub-devel@gnu.org; Tue, 12 Jun 2007 10:58:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hy7TE-0005xd-FG
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:35:44 -0400
+	id 1Hy7pg-0005CP-Gx
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:58:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hy7TD-0005xG-Ms
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:35:44 -0400
+	id 1Hy7pd-0005A8-Nv
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:58:54 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hy7TD-0005xB-Fa
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:35:43 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hy7TD-0004B0-4S
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:35:43 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Hy7Sm-0000Mi-0q
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 16:35:16 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Hy7SG-0000pt-8Q
-	for grub-devel@gnu.org; Tue, 12 Jun 2007 16:34:44 +0200
-Date: Tue, 12 Jun 2007 16:34:44 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070612143444.GD1754@aragorn>
-References: <466E8A36.7000104@raulete.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hy7pd-00059s-8v
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:58:53 -0400
+Received: from wr-out-0506.google.com ([64.233.184.235])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex.roman@gmail.com>) id 1Hy7pc-0007cQ-RK
+	for grub-devel@gnu.org; Tue, 12 Jun 2007 10:58:52 -0400
+Received: by wr-out-0506.google.com with SMTP id 55so1280567wri
+	for <grub-devel@gnu.org>; Tue, 12 Jun 2007 07:58:51 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=t9uvP2M4bG8YMYheXXtUPSMswVIvX4XAZEdI+8Fw8vGfShb3CQIRZKwyqCfHek9iG5/zfAaTkrE73i/0FGotrlt7dV3JQjkTJkglvhYW64rgtkQdN1JMD5w/Gf6t0/V2fK6FHiKZB32UWhNRXYitCldCfI7kGUyb8bUGHvLPma0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=Tk9v9cn/kJtfOb8d7SNXOaM35aTmdW/QG0d+oaNSDjkt9QrtBrovqcbl/mv3JY5rMaDbAG5ZwLGkU5o1/GT23KT4OLPzG4wPnf784l8TBkGXYMYJRQq/otxXqvbA2AbTFsfQbLhOrzQFfIy2l/kJa80rxiNDwVQc6RDFBD4t7b0=
+Received: by 10.78.201.10 with SMTP id y10mr2728659huf.1181660331255;
+	Tue, 12 Jun 2007 07:58:51 -0700 (PDT)
+Received: by 10.78.197.16 with HTTP; Tue, 12 Jun 2007 07:58:51 -0700 (PDT)
+Message-ID: <8c0c43de0706120758p6d9147a4sdca8fc97da44eec1@mail.gmail.com>
+Date: Tue, 12 Jun 2007 10:58:51 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <466E8A36.7000104@raulete.net>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: Pager does work from a menu?
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Vim rules for editing GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,62 +47,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Jun 2007 14:35:44 -0000
+X-List-Received-Date: Tue, 12 Jun 2007 14:58:56 -0000
 
-On Tue, Jun 12, 2007 at 01:57:42PM +0200, adrian15 wrote:
-> This code from: normal/command.c
-> 
->   /* Enable the pager if the environment pager is set to 1.  */
->   if (interactive)
->     pager = grub_env_get ("pager");
->   else
->     pager = 0;
->   if (pager && (! grub_strcmp (pager, "1")))
->     grub_set_more (1);
-> 
-> Can anyone confirm my suspictions that even the pager variable set to 1
-> there is NO stop on the screen when running a grub option that has the
-> cat command inside it with a big file?
+Does anyone have some vim rules for editing on GRUB 2?
 
-Can you ellaborate?  From the code you pasted, I just see that when
-"interactive" is set to 0, this has the same effect as pager being set to
-the "0" string.
+I've noticed some files use both tabs and spaces for indentation, so
+I'm not sure which to use to please everyone (or most people?)... Also
+how many spaces should be used for indentation?
 
-(btw, this pager = 0 assignment looks a bit confusing; I changed it to NULL
-altogether with the other two I spotted earlier)
-
-> I am suspecting because in grub legacy there was the same stupid
-> behaviour which I fixed of course.
-> 
-> I also do not like the way that pager is run. I mean, putting a getkey
-> inside the
-> 
-> void
-> grub_putcode (grub_uint32_t code)
-> 
-> function from: kern/term.c
-> 
-> it seems to me a bit childish although I do not know so far a better
-> solution.
-
-Please try to tear down that language!  "stupid" and "childish" are in general
-not very appropiate words for a development list.
-
-I suppose you're referring to:
-
-          grub_printf ("--MORE--");
-          grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
-
-          key = grub_getkey ();
-
-What do you find wrong in this code?  AFAICS, the message is printed and then
-we use grub_getkey to block untill a key is pressed.  Sounds like normal
-pager-ish behaviour to me..
+Thanks in advance!
 
 -- 
-Robert Millan
-
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+Alex Roman <alex.roman@gmail.com>
 
 
