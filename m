@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HyT4p-000856-Rm
-	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2007 09:39:59 -0400
+	id 1HyTkx-0005GU-Ox
+	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2007 10:23:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HyT4n-00084R-JF
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 09:39:57 -0400
+	id 1HyTkv-0005GB-VJ
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:23:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HyT4l-00084D-N8
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 09:39:56 -0400
+	id 1HyTkt-0005Fz-Av
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:23:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HyT4l-00084A-H0
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 09:39:55 -0400
-Received: from wr-out-0506.google.com ([64.233.184.229])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1HyT4l-0006xx-65
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 09:39:55 -0400
-Received: by wr-out-0506.google.com with SMTP id 55so149507wri
-	for <grub-devel@gnu.org>; Wed, 13 Jun 2007 06:39:52 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=uotkKK9yehtffzRjjMlbSGyCrTGq/jmc+H18YDqce1QCEFTTkAdu/U+zgehWXrYvGckvcOKUkxXHvhFTtJYVssp2EnWr6KrwO4LUSexAn65+V9rXG388A4sPqfgmJ+fZ93Glcvon/0AczBeOaUFaHB+ZIZ3e9sB0p3VMVJ7+hb4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=g5uas6Owv9TCnmPKLNwjIOVTAXeZe6cfUc/zZsdTp4WEW75BOpE4DM1SgObvec/VZ0kUYgzCSpig4xhGGZmLIazmiqjfu960XBOVMp9rTSeIGBfxGLgO30wp+VNLOla402L0XV6JRblrC2u+/dgEk2lj+/F9dWzXFIdLLieDfEY=
-Received: by 10.78.140.17 with SMTP id n17mr190988hud.1181741992053;
-	Wed, 13 Jun 2007 06:39:52 -0700 (PDT)
-Received: by 10.78.197.16 with HTTP; Wed, 13 Jun 2007 06:39:52 -0700 (PDT)
-Message-ID: <8c0c43de0706130639n3192ec1ev9a6d2201836f9067@mail.gmail.com>
-Date: Wed, 13 Jun 2007 09:39:52 -0400
-From: "Alex Roman" <alex.roman@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <8c0c43de0706130533y1dbec4b6ka302af5f8960b2ea@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HyTkt-0005Fw-6E
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:23:27 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HyTks-0004H5-Ng
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:23:26 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HyTkh-0002gY-N9
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 16:23:16 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1HyTlU-00053f-9X
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 16:24:04 +0200
+Date: Wed, 13 Jun 2007 16:24:04 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070613142404.GA13859@aragorn>
+References: <466E8A36.7000104@raulete.net> <20070612143444.GD1754@aragorn>
+	<466EAADB.60209@raulete.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-References: <8c0c43de0706130533y1dbec4b6ka302af5f8960b2ea@mail.gmail.com>
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: QEMU and ElTorito and EDD 3
+In-Reply-To: <466EAADB.60209@raulete.net>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: Re: Pager does work from a menu?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,25 +49,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Jun 2007 13:39:58 -0000
+X-List-Received-Date: Wed, 13 Jun 2007 14:23:30 -0000
 
-On 13/06/07, Alex Roman <alex.roman@gmail.com> wrote:
-> However, it does not support ElTorito extensions... I called the 4D
-> function (Return Boot Catalog) and the QEMU BIOS (I think) printed a
-> "nice" informative message:
-> "FATAL: Int13 eltorito call with AX=4D00. Please report" (see screenshot)
+On Tue, Jun 12, 2007 at 04:16:59PM +0200, adrian15 wrote:
+> >
+> >Can you ellaborate?  From the code you pasted, I just see that when
+> >"interactive" is set to 0, this has the same effect as pager being set to
+> >the "0" string.
+> 
+> That's what I mean. I think that interactive for grub2 means being in 
+> the grub2 shell (not in a menu). If you are in a menu (non interactive) 
+> then there is no stop between pages.
 
-Furthermore, I wonder... If QEMU doesn't support this, and installing
-Windows and other operating systems off CDs works, will many BIOSes
-support this interface at all? PHOENIX BIOSes should, IMO, since the
-ElTorito standard is made by PHOENIX, but what about the others?
+Ah, yes.  Sounds like it.  Not sure if there was a reason for this, maybe
+the ChangeLog shows something?
 
-We might have to read the boot catalog manually, not with the 4Dh
-function to achieve more compatibility. Tonight I'll try to do an
-"Extended Read", function 42h, to get the boot catalog and parse it in
-a structure and see if it "makes sense".
+> But you know I am a bit lazy. I should at last try to do a grub.cfg and 
+> test it on my test floppy and see if I am right or not.
+
+Btw, do you know grub-emu?  It can probably help you with testing (rather
+than grabbing to a floppy and reboot).
+
+Ah, and there's also qemu (building a floppy image should be much easier now,
+with grub-mkrescue).
+
+> >
+> >          grub_printf ("--MORE--");
+> >          grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
+> >
+> >          key = grub_getkey ();
+> >
+> >What do you find wrong in this code?  AFAICS, the message is printed and 
+> >then
+> >we use grub_getkey to block untill a key is pressed.  Sounds like normal
+> >pager-ish behaviour to me..
+> 
+> The code is ok. What I do not find ok is that the screen pause happens 
+> in a function which works it is to put a character on the screen.
+> I do not quite understand why a function that only has to print a 
+> character on the screen has also to deal with the screen by screen stop 
+> problem.
+> 
+> In my opinion this screen by screen stop problem should be solved in 
+> another part of the source code but so far I do not know where.
+
+You can move the code that handles screen stops somewhere else, but it's
+still the code that prints something that has to trigger it, since screen
+stops happen precisely when '\n' is printed.  What would basicaly change is
+that instead of getkey() you call something else (e.g. pause()).
+
+You can also move it to a lower layer (grub_cur_term->putchar), but then you
+have to duplicate code (which is bad).
 
 -- 
-Alex Roman <alex.roman@gmail.com>
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
