@@ -1,42 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HyTkx-0005GU-Ox
-	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2007 10:23:31 -0400
+	id 1HyTqs-0006yq-6X
+	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2007 10:29:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HyTkv-0005GB-VJ
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:23:29 -0400
+	id 1HyTqq-0006yl-PL
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:29:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HyTkt-0005Fz-Av
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:23:28 -0400
+	id 1HyTqp-0006yY-PZ
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:29:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HyTkt-0005Fw-6E
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:23:27 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HyTqp-0006yV-Ig
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:29:35 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HyTks-0004H5-Ng
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:23:26 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1HyTqp-0005Gg-2y
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 10:29:35 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HyTkh-0002gY-N9
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 16:23:16 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1HyTqJ-0002gm-KL
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 16:29:04 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1HyTlU-00053f-9X
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 16:24:04 +0200
-Date: Wed, 13 Jun 2007 16:24:04 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1HyTpy-00057C-Vj
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 16:28:42 +0200
+Date: Wed, 13 Jun 2007 16:28:42 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070613142404.GA13859@aragorn>
-References: <466E8A36.7000104@raulete.net> <20070612143444.GD1754@aragorn>
-	<466EAADB.60209@raulete.net>
+Message-ID: <20070613142842.GB13859@aragorn>
+References: <8c0c43de0706130533y1dbec4b6ka302af5f8960b2ea@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <466EAADB.60209@raulete.net>
+In-Reply-To: <8c0c43de0706130533y1dbec4b6ka302af5f8960b2ea@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: Pager does work from a menu?
+Subject: Re: QEMU and ElTorito and EDD 3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,57 +48,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Jun 2007 14:23:30 -0000
+X-List-Received-Date: Wed, 13 Jun 2007 14:29:37 -0000
 
-On Tue, Jun 12, 2007 at 04:16:59PM +0200, adrian15 wrote:
-> >
-> >Can you ellaborate?  From the code you pasted, I just see that when
-> >"interactive" is set to 0, this has the same effect as pager being set to
-> >the "0" string.
+On Wed, Jun 13, 2007 at 08:33:02AM -0400, Alex Roman wrote:
+> I've been messing around with int 13h calls and it seems that the QEMU
+> BIOS supports EDD 3 extensions.
 > 
-> That's what I mean. I think that interactive for grub2 means being in 
-> the grub2 shell (not in a menu). If you are in a menu (non interactive) 
-> then there is no stop between pages.
-
-Ah, yes.  Sounds like it.  Not sure if there was a reason for this, maybe
-the ChangeLog shows something?
-
-> But you know I am a bit lazy. I should at last try to do a grub.cfg and 
-> test it on my test floppy and see if I am right or not.
-
-Btw, do you know grub-emu?  It can probably help you with testing (rather
-than grabbing to a floppy and reboot).
-
-Ah, and there's also qemu (building a floppy image should be much easier now,
-with grub-mkrescue).
-
-> >
-> >          grub_printf ("--MORE--");
-> >          grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
-> >
-> >          key = grub_getkey ();
-> >
-> >What do you find wrong in this code?  AFAICS, the message is printed and 
-> >then
-> >we use grub_getkey to block untill a key is pressed.  Sounds like normal
-> >pager-ish behaviour to me..
+> However, it does not support ElTorito extensions... I called the 4D
+> function (Return Boot Catalog) and the QEMU BIOS (I think) printed a
+> "nice" informative message:
+> "FATAL: Int13 eltorito call with AX=4D00. Please report" (see screenshot)
 > 
-> The code is ok. What I do not find ok is that the screen pause happens 
-> in a function which works it is to put a character on the screen.
-> I do not quite understand why a function that only has to print a 
-> character on the screen has also to deal with the screen by screen stop 
-> problem.
+> ... which I will (report, that is) :)
 > 
-> In my opinion this screen by screen stop problem should be solved in 
-> another part of the source code but so far I do not know where.
+> But I thought I'd share the find first.. Looks like I'm going to have
+> to use either a different emulator (vmware&co.) or a real PC... What
+> do you folks suggest?
 
-You can move the code that handles screen stops somewhere else, but it's
-still the code that prints something that has to trigger it, since screen
-stops happen precisely when '\n' is printed.  What would basicaly change is
-that instead of getkey() you call something else (e.g. pause()).
+I was about to suggest bochs, but then found:
 
-You can also move it to a lower layer (grub_cur_term->putchar), but then you
-have to duplicate code (which is bad).
+  ./bochs-2.3/bios/rombios.c:      BX_PANIC("Int13 eltorito call with AX=%04x. Please report\n",AX);
+
+You could also try with virtualbox, which is (non-copyleft) free software.  It
+doesn't work on x86_64 hosts though.
 
 -- 
 Robert Millan
