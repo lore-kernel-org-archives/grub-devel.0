@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HynkM-0004Zg-Ve
-	for mharc-grub-devel@gnu.org; Thu, 14 Jun 2007 07:44:14 -0400
+	id 1HyoNS-0003t8-J6
+	for mharc-grub-devel@gnu.org; Thu, 14 Jun 2007 08:24:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HynkM-0004ZT-9V
-	for grub-devel@gnu.org; Thu, 14 Jun 2007 07:44:14 -0400
+	id 1HyoNQ-0003rF-C5
+	for grub-devel@gnu.org; Thu, 14 Jun 2007 08:24:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HynkL-0004ZH-Mp
-	for grub-devel@gnu.org; Thu, 14 Jun 2007 07:44:13 -0400
+	id 1HyoNO-0003p6-Rl
+	for grub-devel@gnu.org; Thu, 14 Jun 2007 08:24:36 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HynkL-0004ZE-KT
-	for grub-devel@gnu.org; Thu, 14 Jun 2007 07:44:13 -0400
-Received: from smtp-vbr15.xs4all.nl ([194.109.24.35])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HyoNO-0003oz-LM
+	for grub-devel@gnu.org; Thu, 14 Jun 2007 08:24:34 -0400
+Received: from ug-out-1314.google.com ([66.249.92.172])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1HynkL-0001PV-4B
-	for grub-devel@gnu.org; Thu, 14 Jun 2007 07:44:13 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr15.xs4all.nl (8.13.8/8.13.8) with ESMTP id l5EBiB8J016147
-	for <grub-devel@gnu.org>; Thu, 14 Jun 2007 13:44:12 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20070614034649.GA591@ws3.vdp.com>
-	<20070614060809.GA27145@aragorn> <20070614062451.GA591@ws3.vdp.com>
-	<871wgex473.fsf@xs4all.nl> <20070614102419.GA633@ws3.vdp.com>
-	<87sl8uvmix.fsf@xs4all.nl> <20070614113154.GA686@ws3.vdp.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 14 Jun 2007 13:50:38 +0200
-In-Reply-To: <20070614113154.GA686@ws3.vdp.com> (bean123@126.com's message of
-	"Thu, 14 Jun 2007 19:31:54 +0800")
-Message-ID: <87odjivjox.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <alex.roman@gmail.com>) id 1HyoNO-0007uF-8P
+	for grub-devel@gnu.org; Thu, 14 Jun 2007 08:24:34 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so715175ugf
+	for <grub-devel@gnu.org>; Thu, 14 Jun 2007 05:24:33 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=CjUYGMZeLP5bafScKxIUr6LvYGMH1cmoMa/VO3VMLfk87gmZRqsRc75k58hu4+vKCPJZWGK6gZjfY3PlRrHde/FqAd1eNs/UJRm9fG1mwVcIgKJJAWPXALVw+0yjVVyOFI3p40ytd2k26i452Gci/EfATZ8oA8yjpKrcGl2xkpc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=gvk0P9f9x+a4hI62VRxQPvoK7yQIkTjepnKazGa7/qEbkm9/FFcmXnGqVQgGjKMitl+xe0v2JXoXM3EjcMUtSfKHmtzv7UVT1MQX5/0g0ljTP8QoRZAc2bz9S0cftcXEFsf4AkvmHT43tGxFT0hbLCDVEPmGHs5oIgJNswYfID4=
+Received: by 10.78.180.16 with SMTP id c16mr638115huf.1181823873161;
+	Thu, 14 Jun 2007 05:24:33 -0700 (PDT)
+Received: by 10.78.197.16 with HTTP; Thu, 14 Jun 2007 05:24:32 -0700 (PDT)
+Message-ID: <8c0c43de0706140524h62e98fc4g1b053c3d26a27a16@mail.gmail.com>
+Date: Thu, 14 Jun 2007 08:24:32 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <8c0c43de0706130639n3192ec1ev9a6d2201836f9067@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: Command extension suggestions
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <8c0c43de0706130533y1dbec4b6ka302af5f8960b2ea@mail.gmail.com>
+	<8c0c43de0706130639n3192ec1ev9a6d2201836f9067@mail.gmail.com>
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: QEMU and ElTorito and EDD 3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,50 +50,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Jun 2007 11:44:14 -0000
+X-List-Received-Date: Thu, 14 Jun 2007 12:24:36 -0000
 
-Bean <bean123@126.com> writes:
+On 13/06/07, Alex Roman <alex.roman@gmail.com> wrote:
+> We might have to read the boot catalog manually, not with the 4Dh
+> function to achieve more compatibility. Tonight I'll try to do an
+> "Extended Read", function 42h, to get the boot catalog and parse it in
+> a structure and see if it "makes sense".
 
-> On Thu, Jun 14, 2007 at 12:49:26PM +0200, Marco Gerards wrote:
->> Well, I see the problem but I do not agree with the solution.
->> 
->> The problem for GRUB 2 is that initrd is very linux specific.  It's
->> part of a loader.  Perhaps we either have to extend loopback to load a
->> file into memory on beforehand.  Or add a memdisk disk or so.
->> 
->> One problem with initrd is that it is very architecture specific.
->> Another problem is that the initrd is unloaded when you load another
->> kernel or OS.  Besides that, reusing initrd appears hackish to me :-).
->
-> I have another idea on this subject. First, We can extend the function of
-> grub-mkimage so that it can handle data files. The data files embed in
-> core.img can be accessed using a special device such as (ed). Then, we can
-> put all necessary files, such as modules, grub.cfg and other data files in
-> a single core.img. This kernel is self-sustaining, no extra file is needed
-> for it to function properly.
+I tried the extended read as follows:
+  struct grub_biosdisk_dap dap;
+  grub_uint8_t buffer[2048];
+  dap.length = sizeof( dap );
+  dap.reserved = 0;
+  dap.blocks = 1;
+  dap.buffer = (grub_uint32_t) buffer;
+  dap.block = 17;
+  x = grub_biosdisk_rw_int13_extensions( 0x42, drive, &dap );
 
-This sounds good.  In what way do you want to embed them?  A
-filesystem image (for example minixfs)?  Some simple archive?
+"drive" was still 0xe0.
 
-You don't have to put modules in there, they can be made part of
-core.img.
+However, all I get in buffer is 0's. I tried reading other blocks as
+well (e.g. 0, 1...). Any idea if I'm doing something wrong?
 
-> Even if we don't create mono kernel, embeded data files can be usefully. For
-> example, moddep.lst, fs.lst and command.lst, these files are best placed in
-> core.img. Also, we can check the presence of embeded grub.cfg before loading
-> external one, this is similar to the preset menu concept in GRUB Legacy.
+Thanks!
 
-The problem with a too big core.img is that it won't fit in the first
-cylinder.  So we need to think carefully about what should go in there
-and what shouldn't.
-
-But making it possible to pack everything so it can be booted using
-PXE or so sounds good.  There was a feature for GRUB Legacy to add a
-menu.lst at compile-time.  But having something more generic and not
-requiring a recompile is way better.
-
---
-Marco
-
+-- 
+Alex Roman <alex.roman@gmail.com>
 
 
