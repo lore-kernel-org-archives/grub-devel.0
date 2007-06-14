@@ -1,39 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HyeOf-0008SZ-Cu
-	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2007 21:45:13 -0400
+	id 1HygIo-0003eX-Sg
+	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2007 23:47:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HyeOd-0008S9-FU
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 21:45:11 -0400
+	id 1HygIn-0003eS-FL
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 23:47:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HyeOd-0008Rv-1t
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 21:45:11 -0400
+	id 1HygIl-0003eG-2v
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 23:47:16 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HyeOc-0008Rs-Re
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 21:45:10 -0400
-Received: from ug-out-1314.google.com ([66.249.92.169])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ashok.grubdev@gmail.com>) id 1HyeOc-0008IZ-Dq
-	for grub-devel@gnu.org; Wed, 13 Jun 2007 21:45:10 -0400
-Received: by ug-out-1314.google.com with SMTP id 34so609699ugf
-	for <grub-devel@gnu.org>; Wed, 13 Jun 2007 18:45:09 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	b=BO4/vmVNWPSw0HK7qhsjUKakH+p1YgPHr3VrmQcHZeNFoTX0KjY58gcvXt94BcbZTa4Z2AteC2dz6TuPzUKQUtM6pkQdlZa0BkKLklULSl08eIW0sgsJ+LvIK3VuJYMode9n9vFDNkXVH6XcdaNh9jSQCpaJJXKfGC4undhw6f4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=SQBfVwzBMS0rJG9yW3xflRLtQxC+gTbfm0b/9g49Ddx0bDjGtTXtGDfr/haXeU9j2C3wha2OSZ4viPxMi22POjFOdQFPMil4rBKOaKdzPlzxZr2UuX0SJ5+iZARaa4XeEKkIBPEn58lhzohz5xxYTytiFYlL/IBN36K2AGe9XF0=
-Received: by 10.67.121.15 with SMTP id y15mr1683845ugm.1181785508979;
-	Wed, 13 Jun 2007 18:45:08 -0700 (PDT)
-Received: by 10.67.103.18 with HTTP; Wed, 13 Jun 2007 18:45:08 -0700 (PDT)
-Message-ID: <5efccdf20706131845v6024a5fao655835143a095496@mail.gmail.com>
-Date: Wed, 13 Jun 2007 21:45:08 -0400
-From: "Ashok kumar" <ashok.grubdev@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HygIk-0003eD-T6
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 23:47:14 -0400
+Received: from m15-112.126.com ([220.181.15.112])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <bean123@126.com>) id 1HygIj-0002X8-Fw
+	for grub-devel@gnu.org; Wed, 13 Jun 2007 23:47:14 -0400
+Received: from localhost (unknown [124.248.93.9])
+	by smtp2 (Coremail) with SMTP id wKjJDLD7wAFEunBGOx2oBA==.1759S2;
+	Thu, 14 Jun 2007 11:47:16 +0800 (CST)
+Date: Thu, 14 Jun 2007 11:46:49 +0800
+From: Bean <bean123@126.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070614034649.GA591@ws3.vdp.com>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_12711_14851980.1181785508881"
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Images explaining Memory management
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTg7C26xCjj4IEI4klw4CSww
+	Aac4AC62xK8xCEY4vEwIxC4wC2zVAF1VAY17CE14v26r1j6r15Mx02cVAKzwASzI0EjI02
+	j7AqF2xKxwAv7VC0I7IYx2IY67AKxVWUJVWUGwCF72vE52k0Y41lYx0Ex4A2jsIE14v26r
+	1j6r4UM7C26IkvcIIF6IxKo4kEV4ylc2IjII80xcxEwVAKI48JM7AC8VAFwI0_Jr0_Gr1l
+	b4IE77IF4wAFIxvE14AKwVWUJVWUGwAqx4xG64xvF2IEw4CE5I8CrVC2j2Wlb7Iv0xC_Cr
+	UanT9S1TB71UUUUUUa7-sFnT9fnUUI43ZEXa7IUeUCztUUUUUFnT9fnV15pF4UXFW7ur43
+	AFy3ZF1UAr1kZoXrpr48CFb_u3WxWrs7Ja1UJFWaga1rKFWfXFy2g34qkr97KF4jgr4Svr
+	WfJwn29FZ2kFnI9w18Xrs8CF1Y9Fn5ZryUt3srC
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Command extension suggestions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,40 +47,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Jun 2007 01:45:11 -0000
+X-List-Received-Date: Thu, 14 Jun 2007 03:47:17 -0000
 
-------=_Part_12711_14851980.1181785508881
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+These ideas are mostly from grub4dos, I think they can be useful in GRUB2.
 
-hi,
+1. cat
 
-i gone thru this link : http://grub.enbug.org/MemoryManagement
+In addition to the current function, cat can also generate hexadecimal dump, 
+and it can optionally choose the range of bytes to display. For example:
 
-i am not able to get the following images.
+cat [--hex] [--skip=S] [--length=L] FILE
 
-http://www.inma.ucl.ac.be/~guffens/images/grub2/mem_after_init.jpg
-http://www.inma.ucl.ac.be/~guffens/images/grub2/allocation_ring.jpg
-http://www.inma.ucl.ac.be/~guffens/images/grub2/mem_after_alloc.jpg
-http://www.inma.ucl.ac.be/~guffens/images/grub2/alloc_extra.jpg
+Sometimes it's useful to dump the content of physical memory, it can be
+implemented with a special option --mem. For example,
 
+cat [--mem] [--skip=S] [--length=L] base_address
 
-can anyone get me these images?, i am very much curious to see
+It can also be implemented with virtual device (md). For example,
 
+cat --hex (md)+2
 
-Ashok
+dump the first 1K of memory.
 
-------=_Part_12711_14851980.1181785508881
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+But It seems a waste to add a new device just for cat.
 
-hi,<br><br>i gone thru this link : <a href="http://grub.enbug.org/MemoryManagement">http://grub.enbug.org/MemoryManagement</a><br><br>i am not able to get the following images.<br><br><a href="http://www.inma.ucl.ac.be/~guffens/images/grub2/mem_after_init.jpg">
-http://www.inma.ucl.ac.be/~guffens/images/grub2/mem_after_init.jpg</a><br><a href="http://www.inma.ucl.ac.be/~guffens/images/grub2/allocation_ring.jpg">http://www.inma.ucl.ac.be/~guffens/images/grub2/allocation_ring.jpg</a>
-<br><a href="http://www.inma.ucl.ac.be/~guffens/images/grub2/mem_after_alloc.jpg">http://www.inma.ucl.ac.be/~guffens/images/grub2/mem_after_alloc.jpg</a><br><a href="http://www.inma.ucl.ac.be/~guffens/images/grub2/alloc_extra.jpg">
-http://www.inma.ucl.ac.be/~guffens/images/grub2/alloc_extra.jpg</a><br><br><br>can anyone get me these images?, i am very much curious to see <br><br><br>Ashok<br>
+The cat module can export function dump:
 
-------=_Part_12711_14851980.1181785508881--
+dump(unsigned long base, char* buf, int len);
+
+other module can use it to generate hexadecimal dump.
+
+2. find
+
+Find command is missing in GRUB2. It's used to find the device which contains
+a certain file.
+
+find [--set=var_name] FILENAME
+
+If the device is found, it's name will be copied to var_name. For example,
+
+find --set=root /io.sys
+chainloader +1
+
+Boot from the partition that has io.sys in the root directory.
+
+3. chainloader
+
+It can be useful if chainloader can load multiple sector file.
+
+chainloader [--force] [--load-addr=SEG:OFS] [--boot-addr=CS:IP] FILE
+
+The default load address and boot address is 0:0x7C00.
+
+With this extension, chainloader can load grldr, ntldr, io.sys, kernel.sys, 
+etc.
+
+-- 
+Bean <bean123@126.com>
+
 
 
