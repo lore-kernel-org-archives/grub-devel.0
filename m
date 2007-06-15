@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HzGna-0003Hj-St
-	for mharc-grub-devel@gnu.org; Fri, 15 Jun 2007 14:45:30 -0400
+	id 1HzGrY-0004n8-2n
+	for mharc-grub-devel@gnu.org; Fri, 15 Jun 2007 14:49:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HzGnZ-0003HS-Ag
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 14:45:29 -0400
+	id 1HzGrW-0004mX-Cz
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 14:49:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HzGnX-0003HG-0D
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 14:45:28 -0400
+	id 1HzGrT-0004lX-UP
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 14:49:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HzGnW-0003HD-Qq
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 14:45:26 -0400
-Received: from m15-113.126.com ([220.181.15.113])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1HzGnU-00076x-8X
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 14:45:26 -0400
-Received: from localhost (unknown [121.201.45.49])
-	by smtp5 (Coremail) with SMTP id wKjJDbBbWwI93nJGjOMtBg==.38327S2;
-	Sat, 16 Jun 2007 02:45:19 +0800 (CST)
-Date: Sat, 16 Jun 2007 02:45:00 +0800
-From: Bean <bean123@126.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HzGrT-0004lT-M0
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 14:49:31 -0400
+Received: from smtp-vbr17.xs4all.nl ([194.109.24.37])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1HzGrT-0007a7-2l
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 14:49:31 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id l5FInT1S014768
+	for <grub-devel@gnu.org>; Fri, 15 Jun 2007 20:49:30 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070615184500.GA609@ws3.vdp.com>
 References: <4668259D.9090701@raulete.net> <466D6014.7090205@raulete.net>
-	<87ps3xt6w7.fsf@xs4all.nl>
+	<87ps3xt6w7.fsf@xs4all.nl> <20070615184500.GA609@ws3.vdp.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Fri, 15 Jun 2007 20:56:00 +0200
+In-Reply-To: <20070615184500.GA609@ws3.vdp.com> (bean123@126.com's message of
+	"Sat, 16 Jun 2007 02:45:00 +0800")
+Message-ID: <87hcp9t5bz.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <87ps3xt6w7.fsf@xs4all.nl>
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUjcCY02Avz4vE14v_Xw
-	AFxVCF77xC6IxKo4kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vI
-	FxWlx4CE17CEb7AF67AKxVWUJVWUXwCjxxvEw4Wle4C267I2x7xF54xIwI1lYx0E2Ix0cI
-	8IcVAFwI0_Jr0_Jr4l4x8a6c8ajcxJMcIj6I8E87Iv67AKxVWUJVW8JwAFxVCaYxvI4VCI
-	wcAKzIAtMxkI7II2jI8vz4vEwIxGrwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UM7AC8V
-	AFwI0_Jr0_Gr1lb4IE77IF4wAFIxvE14AKwVWUJVWUGwAqx4xG64xvF2IEw4CE5I8CrVC2
-	j2Wlc7Ca8VAvwVAKO7xYrVA2I41lc7Ca8VAvwVA2a4k0FcxrMxkFs20EY4vE77kJM7k0a2
-	IF6F4Un29KB7ZKAUJUUUUUnxnvy29KBjDU0xZFpf9x07bBMKtUUUUU129KBjvJXoWrZF1f
-	CF15WFyUCF4rWF1kGrg_yoW8Jr48p39IgFyfKryDJFW2vw1I9w40qFyFyFWkAw1DGr1Fy3
-	48Zwn8Ww1avF4UKF4UuFyUur10vF1jyr4Dt343Ca43uFU==
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: FreeBSD 4.6-4.9
 Subject: Re: map command for grub2 draft
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,46 +47,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Jun 2007 18:45:29 -0000
+X-List-Received-Date: Fri, 15 Jun 2007 18:49:34 -0000
 
-On Fri, Jun 15, 2007 at 08:22:16PM +0200, Marco Gerards wrote:
-> adrian15 <adrian15@raulete.net> writes:
-> 
-> > adrian15 escribió:
-> >> 1st) Where to save an array?
-> >> =============================
-> >>
-> >>     If I mimic the grub legacy map command I need to save an array with the
-> >> map definitions.
-> >>
-> >>     static unsigned short bios_drive_map[DRIVE_MAP_SIZE + 1];
-> >>         So that each time I call something like:
-> >>     map (hd0) (hd1)
-> >>     it modifies this vector.
-> >>
-> >> Any example on where should I define this vector so that I can use it
-> >> from each command ?
-> >
-> > I ask the question again.
-> 
-> What is this vector supposed to do?  Do you really need it outside
-> map.c?
-> 
-> Can you describe the design of the map command?
+Bean <bean123@126.com> writes:
 
-I happen to know something about the map command in GRUB Legacy, it works
-by hooking INT 13.
+> On Fri, Jun 15, 2007 at 08:22:16PM +0200, Marco Gerards wrote:
+>> adrian15 <adrian15@raulete.net> writes:
+>>=20
+>> > adrian15 escribi=F3:
+>> >> 1st) Where to save an array?
+>> >> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D
+>> >>
+>> >>     If I mimic the grub legacy map command I need to save an array wi=
+th the
+>> >> map definitions.
+>> >>
+>> >>     static unsigned short bios_drive_map[DRIVE_MAP_SIZE + 1];
+>> >>         So that each time I call something like:
+>> >>     map (hd0) (hd1)
+>> >>     it modifies this vector.
+>> >>
+>> >> Any example on where should I define this vector so that I can use it
+>> >> from each command ?
+>> >
+>> > I ask the question again.
+>>=20
+>> What is this vector supposed to do?  Do you really need it outside
+>> map.c?
+>>=20
+>> Can you describe the design of the map command?
+>
+> I happen to know something about the map command in GRUB Legacy, it works
+> by hooking INT 13.
+>
+> It first reserves a small range of memory from the top of convensional
+> memory by decreasing value at 0x413, then copy its INT 13 interrupt handl=
+er
+> and the drive map to this area. Finally, it modifies the IVT table so that
+> INT 13 points to the new handler.
+>
+> Inside the handler, it uses the drive map to translate the current drive
+> stored in %dl to the real drive, then jump to the original handler.
 
-It first reserves a small range of memory from the top of convensional
-memory by decreasing value at 0x413, then copy its INT 13 interrupt handler
-and the drive map to this area. Finally, it modifies the IVT table so that
-INT 13 points to the new handler.
+Right, but the problem Adrian brought up was that he though he needs
+to add a vector which describes the mapping as a global.  I do not see
+why this is required.  So I wonder what he had in mind.
 
-Inside the handler, it uses the drive map to translate the current drive
-stored in %dl to the real drive, then jump to the original handler.
+I think the main issue here is how to hook this into GRUB 2 so that
+the hook becomes effective just before booting.
 
--- 
-Bean <bean123@126.com>
+--
+Marco
 
 
 
