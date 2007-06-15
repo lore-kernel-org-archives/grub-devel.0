@@ -1,52 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HzEp5-0006Y1-UY
-	for mharc-grub-devel@gnu.org; Fri, 15 Jun 2007 12:38:55 -0400
+	id 1HzFO5-0004ts-Ky
+	for mharc-grub-devel@gnu.org; Fri, 15 Jun 2007 13:15:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HzEp4-0006We-IP
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 12:38:54 -0400
+	id 1HzFO3-0004rW-DL
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 13:15:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HzEp3-0006V3-0c
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 12:38:54 -0400
+	id 1HzFNz-0004oU-Ug
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 13:15:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HzEp2-0006Uh-Kf
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 12:38:52 -0400
-Received: from mi0.bluebottle.com ([206.188.25.15])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HzFNz-0004oQ-Q9
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 13:14:59 -0400
+Received: from khepri.openbios.org ([80.190.231.112])
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <grknight2k@bluebottle.com>) id 1HzEp1-0003rY-Tc
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 12:38:52 -0400
-Received: from fe0.bluebottle.com (internal.bluebottle.com [206.188.24.43])
-	by mi0.bluebottle.com (8.13.1/8.13.1) with ESMTP id l5FGcnqm009707
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
-	for <grub-devel@gnu.org>; Fri, 15 Jun 2007 09:38:49 -0700
-DomainKey-Signature: a=rsa-sha1; s=mail; d=bluebottle.com; c=nofws; q=dns;
-	h=received:message-id:date:from:user-agent:mime-version:to:
-	subject:x-enigmail-version:content-type:
-	content-transfer-encoding:x-antivirus:x-antivirus-status:x-virus-scanned:
-	x-virus-status:x-trusted-delivery;
-	b=yBBV6hjEj+AUgvM1TnxcheWHbpXRwp0+3SKwISe5ZFFayxAxFLnqX8CWyLwHkk97y
-	et2dZAsFxzAtbdbw6KqbQPtsHkfj0cReFj7GZtXmNrM8y3k5xvn7THdvf+YbkhO
-Received: from [127.0.0.1] (mail.scent-team.com [216.37.246.222])
-	(authenticated bits=0)
-	by fe0.bluebottle.com (8.13.1/8.13.1) with ESMTP id l5FGci1N019496
-	for <grub-devel@gnu.org>; Fri, 15 Jun 2007 09:38:48 -0700
-Message-ID: <4672C095.6010902@bluebottle.com>
-Date: Fri, 15 Jun 2007 12:38:45 -0400
-From: Brian Evans <grknight2k@bluebottle.com>
-User-Agent: Thunderbird 2.0.0.0 (Windows/20070326)
+	(envelope-from <stepan@openbios.org>) id 1HzFNy-00023M-EO
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 13:14:59 -0400
+Received: from stepan by khepri.openbios.org with local (Exim 4.67)
+	(envelope-from <stepan@openbios.org>)
+	id 1HzFN6-0000YU-2t; Fri, 15 Jun 2007 19:14:04 +0200
+Date: Fri, 15 Jun 2007 19:14:04 +0200
+From: Stefan Reinauer <stepan@coresystems.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070615171403.GA28272@coresystems.de>
+References: <4672C095.6010902@bluebottle.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-X-Enigmail-Version: 0.95.1
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-Antivirus: avast! (VPS 000749-1, 06/15/2007), Outbound message
-X-Antivirus-Status: Clean
-X-Virus-Scanned: ClamAV version 0.88.4,
-	clamav-milter version 0.88.4 on localhost
-X-Virus-Status: Clean
-X-Trusted-Delivery: <2af51cd1458703610398e106121ae5d8>
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Feature Request: Alpha-Linux support.. possible?
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4672C095.6010902@bluebottle.com>
+X-Operating-System: Linux 2.6.22-rc2-git7-43-default on an x86_64
+User-Agent: Mutt/1.5.15 (2007-04-06)
+X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
+	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
+X-detected-kernel: Linux 2.6 (newer, 3)
+Cc: Jay Estabrook <jay.estabrook@hp.com>, Nikita Schmidt <cetus@debian.org>
+Subject: Re: Feature Request: Alpha-Linux support.. possible?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,28 +47,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Jun 2007 16:38:54 -0000
+X-List-Received-Date: Fri, 15 Jun 2007 17:15:04 -0000
 
-Hello all,
+* Brian Evans <grknight2k@bluebottle.com> [070615 18:38]:
+> The current DEC Alpha boot loaders MILO and aboot are unmaintained and
+> frequently break with newer tool chains and kernels.
 
-The current DEC Alpha boot loaders MILO and aboot are unmaintained and
-frequently break with newer tool chains and kernels.
+I have a machine for aboot, but I don't have a machine for MILO anymore.
 
-How hard would it be to add Alpha to Grub-2?
+MILO is still up and running on http://milo.coresystems.de/ but I had no
+requests for changes in several years now.
 
-I'm not a very proficient programmer so myself adding such a project
-would not be wise.
-However, I do have an Alpha box to test with (read: break).
+> How hard would it be to add Alpha to Grub-2?
 
-Although the Alpha platform is no longer producing any new machines,
-many exist as servers or workstations and could be reused as Linux machines.
+It'd probably be a lot easier to add support for SRM based systems than
+for AlphaBIOS/ARCS based systems since those are using a 32bit PAL code,
+effectively making the machine a 32bit machine on the BIOS level. The
+workaround is to load 64bit PAL codes, such as those found in SRM or
+MILO. The draw back is that you can not use BIOS callbacks anymore after
+switching the PAL code so you have to provide your own SCSI drivers for
+each controller. Hence MILO was married with the Linux kernel in a more
+than unnatural way.
 
-Links to the current boot loaders are: MILO (
-http://milo.core-systems.de/* ) *and aboot (
-http://aboot.sourceforge.net/tarballs/ )
+One possible scenario however:
 
-Thanks for your time.
+1. Get the latest SRM PAL codes for all machines supported by MILO
+   (MILOs PAL codes suck!)
 
-Brian Evans
+2. Strip down MILO so it does not link against the kernel at all
+   anymore. I know Nikita worked on that a long time ago and I 
+   removed that stuff. I had to learn the hard way that this was a
+   mistake
+
+3. Patch Linload.exe/Loadlin.exe to load MILO plus a Kernel plus an
+   initrd from the DOS partition. Jay, do you have the sources for the
+   Ruffian loader? Is it still closed up? Could we change it and
+   recompile it?
+
+4. Have MILO start the Linux kernel from RAM loaded by 3.
+
+5. Use kexec and whatever neat userspace utility to load the real Kernel
+   from disk. Or just write the real kernel to the DOS partition and
+   load it from there with no kexec in the game.
+
+The big problem that kept me from trying that is that you need the
+AlphaBIOS SDK (?) installed on a Windows box to patch
+loadlin.exe/linload.exe and you need an (Alpha?) Windows box for that
+which I did not have at the time.
+
+> However, I do have an Alpha box to test with (read: break).
+ 
+SRM? Alpha BIOS?
+
+> Although the Alpha platform is no longer producing any new machines,
+> many exist as servers or workstations and could be reused as Linux machines.
+
+I want to revive mine, too, but I think I gave my Permedia2 card away by
+accident and I dont have a supported card at the moment that would also
+work in VMS :-( Guess Ebay is my friend.
+
+Stefan
+
+
+-- 
+coresystems GmbH • Brahmsstr. 16 • D-79104 Freiburg i. Br.
+      Tel.: +49 761 7668825 • Fax: +49 761 7664613
+Email: info@coresystems.de  • http://www.coresystems.de/
 
 
