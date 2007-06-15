@@ -1,41 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HzCFL-0004QU-6z
-	for mharc-grub-devel@gnu.org; Fri, 15 Jun 2007 09:53:51 -0400
+	id 1HzEp5-0006Y1-UY
+	for mharc-grub-devel@gnu.org; Fri, 15 Jun 2007 12:38:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HzCFG-0004OM-VO
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 09:53:47 -0400
+	id 1HzEp4-0006We-IP
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 12:38:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HzCFF-0004NC-5Q
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 09:53:45 -0400
+	id 1HzEp3-0006V3-0c
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 12:38:54 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HzCFF-0004N7-2h
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 09:53:45 -0400
-Received: from relay.udl.es ([193.144.10.29] helo=relay3.udl.es)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HzEp2-0006Uh-Kf
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 12:38:52 -0400
+Received: from mi0.bluebottle.com ([206.188.25.15])
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <adrian15@raulete.net>) id 1HzCFE-0001PK-6L
-	for grub-devel@gnu.org; Fri, 15 Jun 2007 09:53:44 -0400
-Received: from jupiter.udl.net (jupiter.udl.net [172.16.2.2])
-	by relay3.udl.es (8.13.7/8.13.7) with ESMTP id l5FDrI2l031340
-	for <grub-devel@gnu.org>; Fri, 15 Jun 2007 15:53:29 +0200
-Received: from [172.16.51.43] (PL-CAP043.udl.net [172.16.51.43])
-	by jupiter.udl.net (8.11.7p1+Sun/8.11.6) with ESMTP id l5FDlnq17381
-	for <grub-devel@gnu.org>; Fri, 15 Jun 2007 15:47:49 +0200 (MET DST)
-Message-ID: <46728A2B.1080103@raulete.net>
-Date: Fri, 15 Jun 2007 14:46:35 +0200
-From: adrian15 <adrian15@raulete.net>
-User-Agent: Thunderbird 1.5.0.8 (X11/20061107)
+	(envelope-from <grknight2k@bluebottle.com>) id 1HzEp1-0003rY-Tc
+	for grub-devel@gnu.org; Fri, 15 Jun 2007 12:38:52 -0400
+Received: from fe0.bluebottle.com (internal.bluebottle.com [206.188.24.43])
+	by mi0.bluebottle.com (8.13.1/8.13.1) with ESMTP id l5FGcnqm009707
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO)
+	for <grub-devel@gnu.org>; Fri, 15 Jun 2007 09:38:49 -0700
+DomainKey-Signature: a=rsa-sha1; s=mail; d=bluebottle.com; c=nofws; q=dns;
+	h=received:message-id:date:from:user-agent:mime-version:to:
+	subject:x-enigmail-version:content-type:
+	content-transfer-encoding:x-antivirus:x-antivirus-status:x-virus-scanned:
+	x-virus-status:x-trusted-delivery;
+	b=yBBV6hjEj+AUgvM1TnxcheWHbpXRwp0+3SKwISe5ZFFayxAxFLnqX8CWyLwHkk97y
+	et2dZAsFxzAtbdbw6KqbQPtsHkfj0cReFj7GZtXmNrM8y3k5xvn7THdvf+YbkhO
+Received: from [127.0.0.1] (mail.scent-team.com [216.37.246.222])
+	(authenticated bits=0)
+	by fe0.bluebottle.com (8.13.1/8.13.1) with ESMTP id l5FGci1N019496
+	for <grub-devel@gnu.org>; Fri, 15 Jun 2007 09:38:48 -0700
+Message-ID: <4672C095.6010902@bluebottle.com>
+Date: Fri, 15 Jun 2007 12:38:45 -0400
+From: Brian Evans <grknight2k@bluebottle.com>
+User-Agent: Thunderbird 2.0.0.0 (Windows/20070326)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+To: grub-devel@gnu.org
+X-Enigmail-Version: 0.95.1
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
-	(relay3.udl.es [10.69.4.19]);
-	Fri, 15 Jun 2007 15:53:29 +0200 (CEST)
-X-Virus-Scanned: ClamAV 0.88.7/3426/Fri Jun 15 14:02:54 2007 on relay3.udl.es
+X-Antivirus: avast! (VPS 000749-1, 06/15/2007), Outbound message
+X-Antivirus-Status: Clean
+X-Virus-Scanned: ClamAV version 0.88.4,
+	clamav-milter version 0.88.4 on localhost
 X-Virus-Status: Clean
-X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: Detection of boot devices by a linux kernel
+X-Trusted-Delivery: <2af51cd1458703610398e106121ae5d8>
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Feature Request: Alpha-Linux support.. possible?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,61 +59,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Jun 2007 13:53:47 -0000
+X-List-Received-Date: Fri, 15 Jun 2007 16:38:54 -0000
 
+Hello all,
 
-	First question:
-	=================
-	
-	Once a Kernel has booted can request the bios the different boot
-devices and try to open them with a bios-disk driver or whatever the
-name is?
+The current DEC Alpha boot loaders MILO and aboot are unmaintained and
+frequently break with newer tool chains and kernels.
 
-	
-	Current problems:
-	====================	
+How hard would it be to add Alpha to Grub-2?
 
-	I do not know what's the live cd / non-live cd installer algorithm for
-detecting which grub device corresponds to which linux device.
-	There's a man in hardwareguys.com which gets some strange results. He
-installing Linux in his 4th drive and as long as it is detected as
-/dev/sdg then the linux assign it: hd6 . :)
+I'm not a very proficient programmer so myself adding such a project
+would not be wise.
+However, I do have an Alpha box to test with (read: break).
 
-http://forums.hardwareguys.com/ikonboard.cgi?act=ST;f=21;t=5731;&#top
+Although the Alpha platform is no longer producing any new machines,
+many exist as servers or workstations and could be reused as Linux machines.
 
-	Probable solution:
-	=====================
-	If the answer for the first question is that NO here there is my
-solution to problem.
+Links to the current boot loaders are: MILO (
+http://milo.core-systems.de/* ) *and aboot (
+http://aboot.sourceforge.net/tarballs/ )
 
-	We should make a command that iterates all the hard disks boot devices
-and looks for the uuid from the hard disks. Once it has done so it saves
-the result into a variable.
+Thanks for your time.
 
-	Then we can boot a kernel and pass this variable as a parametrer.
-
-	Example:
-	==========
-
-	grub> set
-	prefix=(cd)/boot/grub/
-	root=(cd)
-	grub> detectboot -s biosdevices
-	grub> set
-	root=(cd)
-	biosdevices=hd0|ffkei|hd1|ereok|hd2|er455
-	grub> linux /boot/knoppix-6.0-kernel root=/dev/ram grubdevices=$biosdevices
-	grub> initrd /boot/knoppix-6.0-initrd
-	grub> boot
-
-	Then thanks to the "grubdevices=hd0|ffkei|hd1|ereok|hd2|er455" string
-found in /proc/cmdline the knoppix boot scripts can check the uuid for
-each detected hard disk and generate a valid devices.map file.
-
-	Any comments on this?
-	
-
-	adrian15
-
+Brian Evans
 
 
