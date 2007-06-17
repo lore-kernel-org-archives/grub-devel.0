@@ -1,36 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Hzytl-0007sS-WF
-	for mharc-grub-devel@gnu.org; Sun, 17 Jun 2007 13:50:50 -0400
+	id 1Hzz2U-0004LT-CL
+	for mharc-grub-devel@gnu.org; Sun, 17 Jun 2007 13:59:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Hzytk-0007qy-FK
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 13:50:48 -0400
+	id 1Hzz2S-0004L9-Ik
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 13:59:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hzyti-0007q8-Os
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 13:50:47 -0400
+	id 1Hzz2Q-0004Kx-4b
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 13:59:47 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hzyti-0007q2-Gj
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 13:50:46 -0400
-Received: from smtp.freemail.gr ([81.171.104.107])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <wuwei@freemail.gr>) id 1Hzyth-00071t-J7
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 13:50:46 -0400
-Received: from [192.168.1.33] (athedsl-250877.home.otenet.gr [85.73.27.155])
-	by smtp.freemail.gr (Postfix) with ESMTP id 6C080A08253
-	for <grub-devel@gnu.org>; Sun, 17 Jun 2007 20:50:41 +0300 (EEST)
-Message-ID: <467573BF.40305@freemail.gr>
-Date: Sun, 17 Jun 2007 20:47:43 +0300
-From: Constantine Kousoulos <wuwei@freemail.gr>
-User-Agent: Icedove 1.5.0.10 (X11/20070329)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hzz2P-0004Ku-V8
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 13:59:45 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hzz2P-000886-HB
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 13:59:45 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1Hzz2N-00006m-3b; Sun, 17 Jun 2007 19:59:43 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1Hzz3a-0005qq-Vs; Sun, 17 Jun 2007 20:00:58 +0200
+Date: Sun, 17 Jun 2007 20:00:58 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20070616160553.C62C1BFD7@mail.lfs-matrix.net>	<4675BFB0.4010902@cross-lfs.org>
-	<87d4zvjuza.wl@dekkers.cx>	<20070617092639.GA14818@aragorn>	<20070617093715.GA18112@coresystems.de>
-	<87bqfekfkw.wl@dekkers.cx> <20070617112403.GA24100@coresystems.de>
-In-Reply-To: <20070617112403.GA24100@coresystems.de>
-Content-Type: text/plain; charset=ISO-8859-7; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: 64 Bit Support?
+Message-ID: <20070617180058.GA22040@aragorn>
+References: <1180320551.24543.8.camel@xerces>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1180320551.24543.8.camel@xerces>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Cc: Sam Morris <sam@robots.org.uk>
+Subject: Re: patch for partmap probing on RAID/LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,45 +49,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Jun 2007 17:50:48 -0000
+X-List-Received-Date: Sun, 17 Jun 2007 17:59:48 -0000
 
-Stefan Reinauer wrote:
-> The problem might be that Grub2 locks out existing operating systems, 
-> if it does not support switching to long mode itself. I read rumours
-> only, so I might be completely wrong.
-> 
-> Is anyone booting non-Linux OSes like FreeBSD, NetBSD, OpenBSD,
-> OpenSolaris, etc with GRUB2 yet? 
-> 
 
-Excuse me for stepping into this discussion. I've trying for a 
-while to load an elf64 kernel using GRUB2 and i have failed so 
-far. The reasons for this are many and they can answer why not 
-many people use GRUB2 to load their oses. Firstly, the next 
-version of the multiboot specification does not correspond to the 
-current implementation of GRUB2. It describes many things that 
-GRUB2 does not do. This creates confusion and disappointment. 
-Besides that document, there is virtually no other doc for  GRUB2. 
-Secondly, the wiki's entries on testing GRUB2 on x86 need serious 
-update. Thirdly, if anyone cares to use a boot loader nowdays, 
-he/she expects to support loading elf64 images. Although GRUB2 is 
-supposed to do that, in practice that is not completely true. One 
-reason is because none of the GRUB2 developers cared to state 
-explicitly that GRUB2 does not set up long mode. Personally, i 
-found out about it the hard way by looking into source code. In 
-addition to that, i think that there are a few other bugs that 
-prevent GRUB2 from loading elf64 images. Lastly, i found very 
-little support from the grub-devel mailing list. Since GRUB2 is 
-still in development and there is little documentation, i expected 
-to find a little more feedback than the one i got lately. I think 
-that giving no feedback to normal users puts people off from using 
-GRUB2.
+Sorry for the late reply ;-).  Let's see if we can revive this issue..
 
-I think that the above problems need to be addressed in order for 
-GRUB2 to be an even greater piece of software than Grub Legacy 
-currently is.
+On Mon, May 28, 2007 at 03:49:11AM +0100, Sam Morris wrote:
+>         +        if (drive_name[0] == 'm' && drive_name[1] == 'd')
+>         +          printf ("pc gpt raid\n");
+>         +        else if (strchr (drive_name, '-') != NULL)
+>         +          printf ("pc gpt lvm\n");
 
-Regards,
-Constantine
+The point of probing for the partition table is to determine which module
+we need to access it.  This "pc gpt" is just a guess, and doesn't give
+you any garantee that you will be able to access your partitions. Besides,
+even if it does we're needlessly loading an additional module that we
+probably don't need (either pc or gpt).
+
+Don't get me wrong, I don't think it's completely unreasonable to fallback to
+"pc gpt" (at least, not for debian), but if we do this grub-probe doesn't seem
+like the right place to do it.  If it can't detect something, IMHO it should
+exit with error.  Then grub-install can be tollerant to this and have that
+"pc gpt" fallback (untill the problem is fixed properly).
+
+OTOH, your check that we need raid or lvm modules seems useful, it just happens
+to be unrelated to the partmap stuff.  Can you isolate it?  (for example, we
+could have "grub-probe -t <some_generic_word_matching_raid_and_lvm>").
+
+Then maybe grub-install could do something like:
+
+partmap=`grub-probe -t partmap || echo pc gpt`
+something=`grub-probe -t something || true`
+
+modules="..... $partmap $something ...."
+
+Ah, and this strchr (drive_name, '-') seems too generic.  Maybe it could
+catch some other unwanted paths?  Can it be narrowed?
+
+-- 
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
