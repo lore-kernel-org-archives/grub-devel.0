@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HzsiC-0004xL-8d
-	for mharc-grub-devel@gnu.org; Sun, 17 Jun 2007 07:14:28 -0400
+	id 1Hzsrb-0008Rg-64
+	for mharc-grub-devel@gnu.org; Sun, 17 Jun 2007 07:24:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HzsiA-0004wx-12
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 07:14:26 -0400
+	id 1HzsrZ-0008RO-HD
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 07:24:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Hzsi8-0004w4-5l
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 07:14:25 -0400
+	id 1HzsrX-0008RC-HV
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 07:24:09 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Hzsi7-0004vx-SM
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 07:14:23 -0400
-Received: from mu-out-0910.google.com ([209.85.134.186])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <adrian15sgd@gmail.com>) id 1Hzsi7-0006gq-7C
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 07:14:23 -0400
-Received: by mu-out-0910.google.com with SMTP id g7so1510610muf
-	for <grub-devel@gnu.org>; Sun, 17 Jun 2007 04:14:22 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:user-agent:x-accept-language:mime-version:to:subject:content-type;
-	b=fBk+zZHkZu5o0THTjYQet3cCXU7kouDLOiPtDAIrNKOtk+/5NW8O3GPpvFpgEqQzLlrV+TpPSnXvdzF9cLok5fmERJPeOyrNriJOZcQ4sRFP/a4y1UOpf4FJdti2uw768aBNmi10SFEzThVFWP9CXbL7WP0lqm5XcGVIWm/D/XI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:user-agent:x-accept-language:mime-version:to:subject:content-type;
-	b=gvbHMEMGNbSTl2RThTM0d7A/S1AMl1BtzZmwuuk6r67QVVGdeVf9x69Y2W3JtrVdNhToxmfrB8G+rn8N53ETGlLA16md1C+6/lVbta+rBjr8JZ91xLqJjI3UzzCtrRGUnmrpmpv9HIb/qCrV/IPbGf97erVIVzY8fQ6QrKC3ZUQ=
-Received: by 10.82.146.14 with SMTP id t14mr9230268bud.1182078862659;
-	Sun, 17 Jun 2007 04:14:22 -0700 (PDT)
-Received: from ?192.168.1.8? ( [88.9.199.48])
-	by mx.google.com with ESMTP id d24sm9807670nfh.2007.06.17.04.14.21
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Sun, 17 Jun 2007 04:14:22 -0700 (PDT)
-Message-ID: <46751788.8020706@gmail.com>
-Date: Sun, 17 Jun 2007 13:14:16 +0200
-From: adrian15 <adrian15sgd@gmail.com>
-User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
-X-Accept-Language: en-us, en
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1HzsrX-0008R9-DQ
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 07:24:07 -0400
+Received: from khepri.openbios.org ([80.190.231.112])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <stepan@openbios.org>) id 1HzsrX-00083z-1G
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 07:24:07 -0400
+Received: from stepan by khepri.openbios.org with local (Exim 4.67)
+	(envelope-from <stepan@openbios.org>) id 1HzsrV-00018M-9o
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 13:24:05 +0200
+Date: Sun, 17 Jun 2007 13:24:05 +0200
+From: Stefan Reinauer <stepan@coresystems.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------090504030606020306000005"
-X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: map command draft #2
+Message-ID: <20070617112403.GA24100@coresystems.de>
+References: <20070616160553.C62C1BFD7@mail.lfs-matrix.net>
+	<4675BFB0.4010902@cross-lfs.org> <87d4zvjuza.wl@dekkers.cx>
+	<20070617092639.GA14818@aragorn>
+	<20070617093715.GA18112@coresystems.de> <87bqfekfkw.wl@dekkers.cx>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <87bqfekfkw.wl@dekkers.cx>
+X-Operating-System: Linux 2.6.22-rc2-git7-43-default on an x86_64
+User-Agent: Mutt/1.5.15 (2007-04-06)
+X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
+	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
+X-detected-kernel: Linux 2.6 (newer, 3)
+Subject: Re: 64 Bit Support?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,323 +49,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Jun 2007 11:14:26 -0000
+X-List-Received-Date: Sun, 17 Jun 2007 11:24:10 -0000
 
-This is a multi-part message in MIME format.
---------------090504030606020306000005
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+* Jeroen Dekkers <jeroen@vrijschrift.org> [070617 13:03]:
+> > Interesting would also be to boot pure 64bit kernels. I think some of
+> > the BSDs have their bootloader switch to 64bit long mode, so the kernel
+> > does not have to dot this anymore. Maybe grub could do the same thing.
+> 
+> To enable long mode you have to enable paging and I don't think the
+> bootloader should be doing things like that. I also don't see any
+> problems with the OS enabling long mode.
 
-I attach the patch that makes grub2 to have a map command.
-The map command only modifies a vector. If we want true map in grub2 we
-need to hook some functions so that some bios calls ocurr.
+Yes, enabling long mode is overly complex and was not well designed,
+imho. So I partly agree. We considered enabling long mode in LinuxBIOS a
+while ago, to avoid the same "old cruft" situation like with 16bit BIOS
+and 32bit OS. But you can not enable long mode without a huge amount of
+overhead (ie. paging), so it can only be done when the RAM controller is
+enabled and RAM is working. By that time accessing 64bit address space
+has already become a lot less interesting for the boot firmware. So the
+next place where it would make sense at all is in the bootloader.
 
-Meanwhile I think how to do it... here there is my patch and some
-questions and suggestions.
+The problem might be that Grub2 locks out existing operating systems, 
+if it does not support switching to long mode itself. I read rumours
+only, so I might be completely wrong.
 
+Is anyone booting non-Linux OSes like FreeBSD, NetBSD, OpenBSD,
+OpenSolaris, etc with GRUB2 yet? 
 
-> diff -urN grub2_2007_05_31_original/commands/i386/pc/map.c grub2_2007_05_31_map/commands/i386/pc/map.c
-> --- grub2_2007_05_31_original/commands/i386/pc/map.c	1970-01-01 01:00:00.000000000 +0100
-> +++ grub2_2007_05_31_map/commands/i386/pc/map.c	2007-06-17 05:40:39.000000000 +0200
-> @@ -0,0 +1,108 @@
-> +/* map.c - Define map array  */
-> +
-> +#include <grub/normal.h>
-> +#include <grub/dl.h>
-> +#include <grub/arg.h>
-> +#include <grub/disk.h>
-> +#include <grub/term.h>
-> +#include <grub/misc.h>
-> +#include <grub/device.h>
-> +#include <grub/file.h>
-I am including file.h because it includes the function:
-grub_file_get_device_name
-I think an equivalent function such as:
-grub_disk_get_device_name
-should be defined in disk.h and implemented where it corresponds to be
-implemented.
-> +
-> +/* The size of the drive map.  */
-> +#define DRIVE_MAP_SIZE		16
-Is there any bios that supports more than 16 hard disks?
-> +/* The BIOS drive map.  */
-> +static unsigned short bios_drive_map[DRIVE_MAP_SIZE + 1];
-> +
-> +int real_map_func (unsigned long to, unsigned long from) {
-> +int i;
-> +  /* Search for an empty slot in BIOS_DRIVE_MAP.  */
-> +  for (i = 0; i < DRIVE_MAP_SIZE; i++)
-> +    {
-> +      /* Perhaps the user wants to override the map.  */
-> +      if ((bios_drive_map[i] & 0xff) == from)
-> +	break;
-> +      
-> +      if (! bios_drive_map[i])
-> +	break;
-> +    }
-> +
-> +  if (i == DRIVE_MAP_SIZE)
-> +    {
-> +      return GRUB_ERR_OUT_OF_RANGE;
-> +    }
-> +
-> +  if (to == from)
-> +    /* If TO is equal to FROM, delete the entry.  */
-> +    grub_memmove ((char *) &bios_drive_map[i], (char *) &bios_drive_map[i + 1],
-> +		  sizeof (unsigned short) * (DRIVE_MAP_SIZE - i));
-> +  else
-> +    bios_drive_map[i] = from | (to << 8);
-> +  
-> +  return 0;
-> +
-> +
-> +}
-The above code was copy-pasted from grub legacy. Do you think it can be
-improved?
-> +
-> +
-> +
-> +static grub_err_t
-> +grub_cmd_map (struct grub_arg_list *state __attribute__ ((unused)),
-> +	       int argc, char **args)
-> +{
-> +  grub_disk_t map_disk_to,map_disk_from;
-> +
-> +/* TODO: Check map arguments from grub2 engine */  
-> +  if (argc != 2)
-> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Two devices required");
-> +  map_disk_to = grub_disk_open (grub_file_get_device_name(args[0]));
-> +  if (! map_disk_to)
-> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Unknown TO disk");
-> +/* This was a marco_g suggestion but it does not make sense to me.
-> +  if (grub_strcmp(map_disk_to->name,"biosdisk"))
-> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "TO disk is not a bios disk.");
-> +*/
-marco_g ... if I try to grub_printf the disk_to-> name it says hd0. It
-does not say "biosdisk" as you have told me.
-I am bit confused.
-> +  map_disk_from = grub_disk_open (grub_file_get_device_name(args[1]));
-> +  if (! map_disk_from)
-> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Unknown FROM disk");
-> +/* This was a marco_g suggestion but it does not make sense to me.
-> +  if (grub_strcmp(map_disk_from->name,"biosdisk"))
-> +    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "FROM disk is not a bios disk.");
-> +*/
-Idem for marco_g.
+Stefan
 
-Should I add a function that checks the validity of a hard disk and
-asignts it to a grub_disk_t variable and call it twice in order to make
-the code smaller ?
-> +
-> +
-> +  return (real_map_func(map_disk_to->id,map_disk_from->id));
-> +  
-> +}
-> +
-> +
-> +GRUB_MOD_INIT(map)
-> +{
-> +  (void)mod;			/* To stop warning. */
-> +  grub_register_command ("map", grub_cmd_map, GRUB_COMMAND_FLAG_BOTH,
-> +			 "map TODEVICE FROMDEVICE", "Map a drive to another", 0);
-> +}
-> +
-> +GRUB_MOD_FINI(map)
-> +{
-> +  grub_unregister_command ("map");
-> +}
-> diff -urN grub2_2007_05_31_original/conf/i386-pc.rmk grub2_2007_05_31_map/conf/i386-pc.rmk
-> --- grub2_2007_05_31_original/conf/i386-pc.rmk	2007-06-11 11:53:27.000000000 +0200
-> +++ grub2_2007_05_31_map/conf/i386-pc.rmk	2007-06-14 12:38:00.000000000 +0200
-> @@ -1,5 +1,7 @@
->  # -*- makefile -*-
->  
-> +
-> +
->  COMMON_ASFLAGS = -nostdinc -fno-builtin -m32
->  COMMON_CFLAGS = -fno-builtin -mrtd -mregparm=3 -m32
->  COMMON_LDFLAGS = -m32 -nostdlib
-> @@ -121,7 +123,7 @@
->  pkgdata_MODULES = _chain.mod _linux.mod linux.mod normal.mod \
->  	_multiboot.mod chain.mod multiboot.mod reboot.mod halt.mod	\
->  	vbe.mod vbetest.mod vbeinfo.mod video.mod gfxterm.mod \
-> -	videotest.mod play.mod bitmap.mod tga.mod cpuid.mod
-> +	videotest.mod map.mod play.mod bitmap.mod tga.mod cpuid.mod
->  
->  # For _chain.mod.
->  _chain_mod_SOURCES = loader/i386/pc/chainloader.c
-> @@ -195,6 +197,11 @@
->  vbetest_mod_CFLAGS = $(COMMON_CFLAGS)
->  vbetest_mod_LDFLAGS = $(COMMON_LDFLAGS)
->  
-> +# For map.mod.
-> +map_mod_SOURCES = commands/i386/pc/map.c
-> +map_mod_CFLAGS = $(COMMON_CFLAGS)
-> +map_mod_LDFLAGS = $(COMMON_LDFLAGS)
-> +
->  # For play.mod.
->  play_mod_SOURCES = commands/i386/pc/play.c
->  play_mod_CFLAGS = $(COMMON_CFLAGS)
-
-Is it important that I also copy-paste the rmk files modifications or not?
-
-adrian15
-
-
-
---------------090504030606020306000005
-Content-Type: text/x-patch;
- name="map_draft_2.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="map_draft_2.patch"
-
-diff -urN grub2_2007_05_31_original/commands/i386/pc/map.c grub2_2007_05_31_map/commands/i386/pc/map.c
---- grub2_2007_05_31_original/commands/i386/pc/map.c	1970-01-01 01:00:00.000000000 +0100
-+++ grub2_2007_05_31_map/commands/i386/pc/map.c	2007-06-17 05:56:15.000000000 +0200
-@@ -0,0 +1,107 @@
-+/* map.c - Define drives map array  */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2005  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software; you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation; either version 2 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB; if not, write to the Free Software
-+ *  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
-+ */
-+
-+#include <grub/normal.h>
-+#include <grub/dl.h>
-+#include <grub/arg.h>
-+#include <grub/disk.h>
-+#include <grub/term.h>
-+#include <grub/misc.h>
-+#include <grub/device.h>
-+#include <grub/file.h>
-+
-+/* The size of the drive map.  */
-+#define DRIVE_MAP_SIZE		16
-+/* The BIOS drive map.  */
-+static unsigned short bios_drive_map[DRIVE_MAP_SIZE + 1];
-+
-+int real_map_func (unsigned long to, unsigned long from) {
-+int i;
-+  /* Search for an empty slot in BIOS_DRIVE_MAP.  */
-+  for (i = 0; i < DRIVE_MAP_SIZE; i++)
-+    {
-+      /* Perhaps the user wants to override the map.  */
-+      if ((bios_drive_map[i] & 0xff) == from)
-+	break;
-+      
-+      if (! bios_drive_map[i])
-+	break;
-+    }
-+
-+  if (i == DRIVE_MAP_SIZE)
-+    {
-+      return GRUB_ERR_OUT_OF_RANGE;
-+    }
-+
-+  if (to == from)
-+    /* If TO is equal to FROM, delete the entry.  */
-+    grub_memmove ((char *) &bios_drive_map[i], (char *) &bios_drive_map[i + 1],
-+		  sizeof (unsigned short) * (DRIVE_MAP_SIZE - i));
-+  else
-+    bios_drive_map[i] = from | (to << 8);
-+  
-+  return 0;
-+
-+
-+}
-+
-+
-+
-+static grub_err_t
-+grub_cmd_map (struct grub_arg_list *state __attribute__ ((unused)),
-+	       int argc, char **args)
-+{
-+  grub_disk_t map_disk_to,map_disk_from;
-+
-+/* TODO: Check map arguments from grub2 engine */  
-+  if (argc != 2)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Two devices required");
-+  map_disk_to = grub_disk_open (grub_file_get_device_name(args[0]));
-+  if (! map_disk_to)
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Unknown TO disk");
-+/* This was a marco_g suggestion but it does not make sense to me.
-+  if (grub_strcmp(map_disk_to->name,"biosdisk"))
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "TO disk is not a bios disk.");
-+*/
-+  map_disk_from = grub_disk_open (grub_file_get_device_name(args[1]));
-+  if (! map_disk_from)
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "Unknown FROM disk");
-+/* This was a marco_g suggestion but it does not make sense to me.
-+  if (grub_strcmp(map_disk_from->name,"biosdisk"))
-+    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "FROM disk is not a bios disk.");
-+*/
-+
-+
-+  return (real_map_func(map_disk_to->id,map_disk_from->id));
-+  
-+}
-+
-+
-+GRUB_MOD_INIT(map)
-+{
-+  (void)mod;			/* To stop warning. */
-+  grub_register_command ("map", grub_cmd_map, GRUB_COMMAND_FLAG_BOTH,
-+			 "map TODEVICE FROMDEVICE", "Map a drive to another", 0);
-+}
-+
-+GRUB_MOD_FINI(map)
-+{
-+  grub_unregister_command ("map");
-+}
-
-diff -urN grub2_2007_05_31_original/conf/i386-pc.rmk grub2_2007_05_31_map/conf/i386-pc.rmk
---- grub2_2007_05_31_original/conf/i386-pc.rmk	2007-06-11 11:53:27.000000000 +0200
-+++ grub2_2007_05_31_map/conf/i386-pc.rmk	2007-06-14 12:38:00.000000000 +0200
-@@ -1,5 +1,7 @@
- # -*- makefile -*-
- 
-+
-+
- COMMON_ASFLAGS = -nostdinc -fno-builtin -m32
- COMMON_CFLAGS = -fno-builtin -mrtd -mregparm=3 -m32
- COMMON_LDFLAGS = -m32 -nostdlib
-@@ -121,7 +123,7 @@
- pkgdata_MODULES = _chain.mod _linux.mod linux.mod normal.mod \
- 	_multiboot.mod chain.mod multiboot.mod reboot.mod halt.mod	\
- 	vbe.mod vbetest.mod vbeinfo.mod video.mod gfxterm.mod \
--	videotest.mod play.mod bitmap.mod tga.mod cpuid.mod
-+	videotest.mod map.mod play.mod bitmap.mod tga.mod cpuid.mod
- 
- # For _chain.mod.
- _chain_mod_SOURCES = loader/i386/pc/chainloader.c
-@@ -195,6 +197,11 @@
- vbetest_mod_CFLAGS = $(COMMON_CFLAGS)
- vbetest_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
-+# For map.mod.
-+map_mod_SOURCES = commands/i386/pc/map.c
-+map_mod_CFLAGS = $(COMMON_CFLAGS)
-+map_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+
- # For play.mod.
- play_mod_SOURCES = commands/i386/pc/play.c
- play_mod_CFLAGS = $(COMMON_CFLAGS)
-
-
---------------090504030606020306000005--
+-- 
+coresystems GmbH • Brahmsstr. 16 • D-79104 Freiburg i. Br.
+      Tel.: +49 761 7668825 • Fax: +49 761 7664613
+Email: info@coresystems.de  • http://www.coresystems.de/
 
 
