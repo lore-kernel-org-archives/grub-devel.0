@@ -1,43 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I00S6-0001Rp-FG
-	for mharc-grub-devel@gnu.org; Sun, 17 Jun 2007 15:30:22 -0400
+	id 1I00Wc-0004jC-Sp
+	for mharc-grub-devel@gnu.org; Sun, 17 Jun 2007 15:35:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I00S4-0001O1-5N
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 15:30:20 -0400
+	id 1I00Wb-0004ga-4O
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 15:35:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I00Rv-0001Da-Pj
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 15:30:19 -0400
+	id 1I00Wa-0004fj-7D
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 15:35:00 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I00Rv-0001DW-M6
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 15:30:11 -0400
-Received: from wa-out-1112.google.com ([209.85.146.181])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I00Wa-0004fe-5N
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 15:35:00 -0400
+Received: from wa-out-1112.google.com ([209.85.146.179])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <andrey.warkentin@gmail.com>) id 1I00Rq-0001vH-Cm
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 15:30:10 -0400
-Received: by wa-out-1112.google.com with SMTP id k34so1863962wah
-	for <grub-devel@gnu.org>; Sun, 17 Jun 2007 12:29:50 -0700 (PDT)
+	(envelope-from <andrey.warkentin@gmail.com>) id 1I00WZ-0002Ni-73
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 15:34:59 -0400
+Received: by wa-out-1112.google.com with SMTP id k34so1865255wah
+	for <grub-devel@gnu.org>; Sun, 17 Jun 2007 12:34:58 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
 	h=domainkey-signature:received:received:mime-version:in-reply-to:references:content-type:message-id:from:subject:date:to:x-mailer;
-	b=EKEUiFzbb2sfhEMmD5fCSdTU2VOdRuCqMm4V9k1ALYvsjVAD1pYdaRXSU8GqN0iLlk5RuHp6cpi+g5I59ccRux4HctwwFl+UATLaumLO/dHP9buKQkwwAGSn8ha8X1bOMxBod+Yk+ckS01dax/KYaeBxjPhXtO+i64XAXpNwqR4=
+	b=PQ7S0jDFyzovvfkKNK/VyAmr8VqhUlqzt8q1ap/OyQBXskdBFiHbtqhzKPjfxfEhVd5SB1zYDMoc4NgWh2nqPFFxuOyq57QkrTMSJIL7mEqGL5TVuMagxKLZhcjSMTuFjoHPN3lkr9tQQm0mRaVEkRYG4xnpKsr2d+DK7m1euQI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
 	h=received:mime-version:in-reply-to:references:content-type:message-id:from:subject:date:to:x-mailer;
-	b=cjeInYUWQP8PqN1fkzXJ4JzYjxI4PG+3H2txBA0agUlxYmEoQyoLTXQaF+qnCERR6eGVYXf/6fBeApeMDFshqyoLklzssnrRMcbiezYDSXGfcP+z4WMnkV9c9nKIDxUY04J5SWaQe816LnHGW6n0c/v4FSrnqo44+awOzcdDCX8=
-Received: by 10.114.196.1 with SMTP id t1mr5419528waf.1182108590422;
-	Sun, 17 Jun 2007 12:29:50 -0700 (PDT)
+	b=OJX9S5epGTcryFl+2bzw1L4irQb/8Qg6r7KtQFhsj3CX5D5AU2JQLW/t7uPSshs1DEnoT3rbq95SHveCSBt30jOj8kgJvc4Fiew1hX6pS8gqujmIXoL48TcIf4juoHuuGmecIWU7wWRRKci93+VNm1Ln+L+lw7AJbgaKIgjpPo0=
+Received: by 10.114.38.2 with SMTP id l2mr5398116wal.1182108898285;
+	Sun, 17 Jun 2007 12:34:58 -0700 (PDT)
 Received: from ?192.168.1.101? ( [67.168.109.167])
-	by mx.google.com with ESMTP id z15sm10694115pod.2007.06.17.12.29.49
+	by mx.google.com with ESMTP id n20sm10709069pof.2007.06.17.12.34.57
 	(version=TLSv1/SSLv3 cipher=OTHER);
-	Sun, 17 Jun 2007 12:29:50 -0700 (PDT)
+	Sun, 17 Jun 2007 12:34:57 -0700 (PDT)
 Mime-Version: 1.0 (Apple Message framework v752.3)
-In-Reply-To: <87bqfekfkw.wl@dekkers.cx>
+In-Reply-To: <20070617112403.GA24100@coresystems.de>
 References: <20070616160553.C62C1BFD7@mail.lfs-matrix.net>
 	<4675BFB0.4010902@cross-lfs.org> <87d4zvjuza.wl@dekkers.cx>
 	<20070617092639.GA14818@aragorn>
 	<20070617093715.GA18112@coresystems.de> <87bqfekfkw.wl@dekkers.cx>
-Content-Type: multipart/alternative; boundary=Apple-Mail-2--209563174
-Message-Id: <3B66B7F1-5535-486E-8AEE-3920F6C9E1A6@gmail.com>
+	<20070617112403.GA24100@coresystems.de>
+Content-Type: multipart/alternative; boundary=Apple-Mail-3--209255545
+Message-Id: <B25FE077-4BC2-42E8-8EA1-5C41B9BB49DE@gmail.com>
 From: "Andrei E. Warkentin" <andrey.warkentin@gmail.com>
-Date: Sun, 17 Jun 2007 12:29:43 -0700
+Date: Sun, 17 Jun 2007 12:34:50 -0700
 To: The development of GRUB 2 <grub-devel@gnu.org>
 X-Mailer: Apple Mail (2.752.3)
 X-detected-kernel: Linux 2.6 (newer, 2)
@@ -54,58 +55,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Jun 2007 19:30:20 -0000
+X-List-Received-Date: Sun, 17 Jun 2007 19:35:01 -0000
 
 
---Apple-Mail-2--209563174
+--Apple-Mail-3--209255545
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain;
 	charset=KOI8-R;
 	delsp=yes;
 	format=flowed
 
-Heh, UEFI x64 runs in long mode, and it has no problems doing things =20
-like that. To linearly map the first 4GB you need a whole of 24KB =20
-worth of page tables (using 2m pages). And the code to enter long =20
-mode directly from RM is pretty trivial. RM->16PM->LM.
+I wouldn't go as far as saying it is overly complex. If all you want =20
+to do is linearly map the first 4GB (which is likely enough), you can =20=
 
+just pre-build the like... 6 or 7 tables you need (with 2m pages) in =20
+an assembly source along with a 64-bit GDT and dummy IDT. Obviously =20
+at start-up you're going to relocate that chunk out of ROM (for =20
+firmware), but that's like what... another 5-6 instructions?
 
 Andrei Evgenievich Warkentin
 andrey.warkentin@gmail.com
 Cell: (+1) (847) 321-15-55
 
 
-17.06.2007, =D7 4:03, Jeroen Dekkers =D0=C9=D3=C1=CC(=C1):
+17.06.2007, =D7 4:24, Stefan Reinauer =D0=C9=D3=C1=CC(=C1):
 
-> At Sun, 17 Jun 2007 11:37:15 +0200,
-> Stefan Reinauer wrote:
+> * Jeroen Dekkers <jeroen@vrijschrift.org> [070617 13:03]:
+>>> Interesting would also be to boot pure 64bit kernels. I think =20
+>>> some of
+>>> the BSDs have their bootloader switch to 64bit long mode, so the =20
+>>> kernel
+>>> does not have to dot this anymore. Maybe grub could do the same =20
+>>> thing.
 >>
->> * Robert Millan <rmh@aybabtu.com> [070617 11:26]:
->>> On Sun, Jun 17, 2007 at 02:16:41AM +0200, Jeroen Dekkers wrote:
->>>> At Sun, 17 Jun 2007 17:11:44 -0600,
->>>> David Broadfoot wrote:
->>>>> I am wondering if there is plans for Grub 2 to be able to be =20
->>>>> compiled
->>>>> and run in a 64 bit enviroment. I am a part of the Cross-LFS =20
->>>>> Dev. team,
->>>>> and Under the pure 64 bit system, we have to use a 32 static =20
->>>>> version of
->>>>> grub compiled on a 32 computer in order to get it to boot, or use
->>>>> *Cough* lilo.
->>>>>
->>>>> Thanks for your time
->>
->> Interesting would also be to boot pure 64bit kernels. I think some of
->> the BSDs have their bootloader switch to 64bit long mode, so the =20
->> kernel
->> does not have to dot this anymore. Maybe grub could do the same =20
->> thing.
+>> To enable long mode you have to enable paging and I don't think the
+>> bootloader should be doing things like that. I also don't see any
+>> problems with the OS enabling long mode.
 >
-> To enable long mode you have to enable paging and I don't think the
-> bootloader should be doing things like that. I also don't see any
-> problems with the OS enabling long mode.
+> Yes, enabling long mode is overly complex and was not well designed,
+> imho. So I partly agree. We considered enabling long mode in =20
+> LinuxBIOS a
+> while ago, to avoid the same "old cruft" situation like with 16bit =20
+> BIOS
+> and 32bit OS. But you can not enable long mode without a huge =20
+> amount of
+> overhead (ie. paging), so it can only be done when the RAM =20
+> controller is
+> enabled and RAM is working. By that time accessing 64bit address space
+> has already become a lot less interesting for the boot firmware. So =20=
+
+> the
+> next place where it would make sense at all is in the bootloader.
 >
-> Jeroen Dekkers
+> The problem might be that Grub2 locks out existing operating systems,
+> if it does not support switching to long mode itself. I read rumours
+> only, so I might be completely wrong.
+>
+> Is anyone booting non-Linux OSes like FreeBSD, NetBSD, OpenBSD,
+> OpenSolaris, etc with GRUB2 yet?
+>
+> Stefan
+>
+> --=20
+> coresystems GmbH =95 Brahmsstr. 16 =95 D-79104 Freiburg i. Br.
+>       Tel.: +49 761 7668825 =95 Fax: +49 761 7664613
+> Email: info@coresystems.de  =95 http://www.coresystems.de/
 >
 >
 > _______________________________________________
@@ -114,19 +128,20 @@ Cell: (+1) (847) 321-15-55
 > http://lists.gnu.org/mailman/listinfo/grub-devel
 
 
---Apple-Mail-2--209563174
+--Apple-Mail-3--209255545
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/html;
 	charset=KOI8-R
 
 <HTML><BODY style=3D"word-wrap: break-word; -khtml-nbsp-mode: space; =
--khtml-line-break: after-white-space; ">Heh, UEFI x64 runs in long mode, =
-and it has no problems doing things like that. To linearly map the first =
-4GB you need a whole of 24KB worth of page tables (using 2m pages). And =
-the code to enter long mode directly from RM is pretty trivial. =
-RM-&gt;16PM-&gt;LM.=9A<DIV><BR =
-class=3D"khtml-block-placeholder"><DIV><BR><DIV> <SPAN =
-class=3D"Apple-style-span" style=3D"border-collapse: separate; =
+-khtml-line-break: after-white-space; ">I wouldn't go as far as saying =
+it is overly complex. If all you want to do is linearly map the first =
+4GB (which is likely enough), you can just pre-build the like... 6 or 7 =
+tables you need (with 2m pages) in an assembly source along with a =
+64-bit GDT and dummy IDT. Obviously at start-up you're going to relocate =
+that chunk out of ROM (for firmware), but that's like what... another =
+5-6 instructions?<DIV><BR class=3D"khtml-block-placeholder"><DIV><DIV> =
+<SPAN class=3D"Apple-style-span" style=3D"border-collapse: separate; =
 border-spacing: 0px 0px; color: rgb(0, 0, 0); font-family: Helvetica; =
 font-size: 12px; font-style: normal; font-variant: normal; font-weight: =
 normal; letter-spacing: normal; line-height: normal; text-align: auto; =
@@ -137,46 +152,14 @@ Evgenievich Warkentin</DIV><DIV><A =
 href=3D"mailto:andrey.warkentin@gmail.com">andrey.warkentin@gmail.com</A><=
 /DIV><DIV>Cell: (+1) (847) 321-15-55</DIV><BR =
 class=3D"Apple-interchange-newline"></SPAN> =
-</DIV><BR><DIV><DIV>17.06.2007, =D7 4:03, Jeroen Dekkers =
+</DIV><BR><DIV><DIV>17.06.2007, =D7 4:24, Stefan Reinauer =
 =D0=C9=D3=C1=CC(=C1):</DIV><BR =
 class=3D"Apple-interchange-newline"><BLOCKQUOTE type=3D"cite"><DIV =
 style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
-margin-left: 0px; ">At Sun, 17 Jun 2007 11:37:15 +0200,</DIV><DIV =
-style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
-margin-left: 0px; ">Stefan Reinauer wrote:</DIV> <BLOCKQUOTE =
+margin-left: 0px; ">* Jeroen Dekkers &lt;<A =
+href=3D"mailto:jeroen@vrijschrift.org">jeroen@vrijschrift.org</A>&gt; =
+[070617 13:03]:</DIV> <BLOCKQUOTE type=3D"cite"><BLOCKQUOTE =
 type=3D"cite"><DIV style=3D"margin-top: 0px; margin-right: 0px; =
-margin-bottom: 0px; margin-left: 0px; min-height: 14px; "><BR></DIV><DIV =
-style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
-margin-left: 0px; ">* Robert Millan &lt;<A =
-href=3D"mailto:rmh@aybabtu.com">rmh@aybabtu.com</A>&gt; [070617 =
-11:26]:</DIV> <BLOCKQUOTE type=3D"cite"><DIV style=3D"margin-top: 0px; =
-margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">On Sun, Jun =
-17, 2007 at 02:16:41AM +0200, Jeroen Dekkers wrote:</DIV> <BLOCKQUOTE =
-type=3D"cite"><DIV style=3D"margin-top: 0px; margin-right: 0px; =
-margin-bottom: 0px; margin-left: 0px; ">At Sun, 17 Jun 2007 17:11:44 =
--0600,</DIV><DIV style=3D"margin-top: 0px; margin-right: 0px; =
-margin-bottom: 0px; margin-left: 0px; ">David Broadfoot wrote:</DIV> =
-<BLOCKQUOTE type=3D"cite"><DIV style=3D"margin-top: 0px; margin-right: =
-0px; margin-bottom: 0px; margin-left: 0px; ">I am wondering if there is =
-plans for Grub 2 to be able to be compiled<SPAN =
-class=3D"Apple-converted-space">=9A</SPAN></DIV><DIV style=3D"margin-top: =
-0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">and run =
-in a 64 bit enviroment. I am a part of the Cross-LFS Dev. team,<SPAN =
-class=3D"Apple-converted-space">=9A</SPAN></DIV><DIV style=3D"margin-top: =
-0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">and =
-Under the pure 64 bit system, we have to use a 32 static version of<SPAN =
-class=3D"Apple-converted-space">=9A</SPAN></DIV><DIV style=3D"margin-top: =
-0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">grub =
-compiled on a 32 computer in order to get it to boot, or use<SPAN =
-class=3D"Apple-converted-space">=9A</SPAN></DIV><DIV style=3D"margin-top: =
-0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">*Cough* =
-lilo.</DIV><DIV style=3D"margin-top: 0px; margin-right: 0px; =
-margin-bottom: 0px; margin-left: 0px; min-height: 14px; "><BR></DIV><DIV =
-style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
-margin-left: 0px; ">Thanks for your time</DIV> =
-</BLOCKQUOTE></BLOCKQUOTE></BLOCKQUOTE><DIV style=3D"margin-top: 0px; =
-margin-right: 0px; margin-bottom: 0px; margin-left: 0px; min-height: =
-14px; "><BR></DIV><DIV style=3D"margin-top: 0px; margin-right: 0px; =
 margin-bottom: 0px; margin-left: 0px; ">Interesting would also be to =
 boot pure 64bit kernels. I think some of</DIV><DIV style=3D"margin-top: =
 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">the BSDs =
@@ -191,15 +174,68 @@ enable paging and I don't think the</DIV><DIV style=3D"margin-top: 0px; =
 margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">bootloader =
 should be doing things like that. I also don't see any</DIV><DIV =
 style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
-margin-left: 0px; ">problems with the OS enabling long mode.</DIV><DIV =
-style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
-margin-left: 0px; min-height: 14px; "><BR></DIV><DIV style=3D"margin-top: =
-0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">Jeroen =
-Dekkers</DIV><DIV style=3D"margin-top: 0px; margin-right: 0px; =
+margin-left: 0px; ">problems with the OS enabling long mode.</DIV> =
+</BLOCKQUOTE><DIV style=3D"margin-top: 0px; margin-right: 0px; =
 margin-bottom: 0px; margin-left: 0px; min-height: 14px; "><BR></DIV><DIV =
 style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; ">Yes, enabling long mode is overly complex and was =
+not well designed,</DIV><DIV style=3D"margin-top: 0px; margin-right: =
+0px; margin-bottom: 0px; margin-left: 0px; ">imho. So I partly agree. We =
+considered enabling long mode in LinuxBIOS a</DIV><DIV =
+style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; ">while ago, to avoid the same "old cruft" situation =
+like with 16bit BIOS</DIV><DIV style=3D"margin-top: 0px; margin-right: =
+0px; margin-bottom: 0px; margin-left: 0px; ">and 32bit OS. But you can =
+not enable long mode without a huge amount of</DIV><DIV =
+style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; ">overhead (ie. paging), so it can only be done when =
+the RAM controller is</DIV><DIV style=3D"margin-top: 0px; margin-right: =
+0px; margin-bottom: 0px; margin-left: 0px; ">enabled and RAM is working. =
+By that time accessing 64bit address space</DIV><DIV style=3D"margin-top: =
+0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">has =
+already become a lot less interesting for the boot firmware. So =
+the</DIV><DIV style=3D"margin-top: 0px; margin-right: 0px; =
+margin-bottom: 0px; margin-left: 0px; ">next place where it would make =
+sense at all is in the bootloader.</DIV><DIV style=3D"margin-top: 0px; =
+margin-right: 0px; margin-bottom: 0px; margin-left: 0px; min-height: =
+14px; "><BR></DIV><DIV style=3D"margin-top: 0px; margin-right: 0px; =
+margin-bottom: 0px; margin-left: 0px; ">The problem might be that Grub2 =
+locks out existing operating systems,<SPAN =
+class=3D"Apple-converted-space">=9A</SPAN></DIV><DIV style=3D"margin-top: =
+0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">if it =
+does not support switching to long mode itself. I read rumours</DIV><DIV =
+style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; ">only, so I might be completely wrong.</DIV><DIV =
+style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; min-height: 14px; "><BR></DIV><DIV style=3D"margin-top: =
+0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">Is =
+anyone booting non-Linux OSes like FreeBSD, NetBSD, OpenBSD,</DIV><DIV =
+style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; ">OpenSolaris, etc with GRUB2 yet?<SPAN =
+class=3D"Apple-converted-space">=9A</SPAN></DIV><DIV style=3D"margin-top: =
+0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; =
+min-height: 14px; "><BR></DIV><DIV style=3D"margin-top: 0px; =
+margin-right: 0px; margin-bottom: 0px; margin-left: 0px; =
+">Stefan</DIV><DIV style=3D"margin-top: 0px; margin-right: 0px; =
+margin-bottom: 0px; margin-left: 0px; min-height: 14px; "><BR></DIV><DIV =
+style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
+margin-left: 0px; ">--<SPAN =
+class=3D"Apple-converted-space">=9A</SPAN></DIV><DIV style=3D"margin-top: =
+0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; =
+">coresystems GmbH =95 Brahmsstr. 16 =95 D-79104 Freiburg i. =
+Br.</DIV><DIV style=3D"margin-top: 0px; margin-right: 0px; =
+margin-bottom: 0px; margin-left: 0px; "><SPAN =
+class=3D"Apple-converted-space">=9A =9A =9A </SPAN>Tel.: +49 761 7668825 =
+=95 Fax: +49 761 7664613</DIV><DIV style=3D"margin-top: 0px; =
+margin-right: 0px; margin-bottom: 0px; margin-left: 0px; ">Email: <A =
+href=3D"mailto:info@coresystems.de">info@coresystems.de</A><SPAN =
+class=3D"Apple-converted-space">=9A </SPAN>=95 <A =
+href=3D"http://www.coresystems.de">http://www.coresystems.de</A>/</DIV><DI=
+V style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
 margin-left: 0px; min-height: 14px; "><BR></DIV><DIV style=3D"margin-top: =
 0px; margin-right: 0px; margin-bottom: 0px; margin-left: 0px; =
+min-height: 14px; "><BR></DIV><DIV style=3D"margin-top: 0px; =
+margin-right: 0px; margin-bottom: 0px; margin-left: 0px; =
 ">_______________________________________________</DIV><DIV =
 style=3D"margin-top: 0px; margin-right: 0px; margin-bottom: 0px; =
 margin-left: 0px; ">Grub-devel mailing list</DIV><DIV style=3D"margin-top:=
@@ -211,6 +247,6 @@ href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu=
 .org/mailman/listinfo/grub-devel</A></DIV> =
 </BLOCKQUOTE></DIV><BR></DIV></DIV></BODY></HTML>=
 
---Apple-Mail-2--209563174--
+--Apple-Mail-3--209255545--
 
 
