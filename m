@@ -1,33 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1HzuAG-00027q-IL
-	for mharc-grub-devel@gnu.org; Sun, 17 Jun 2007 08:47:32 -0400
+	id 1Hzusg-00008o-Qk
+	for mharc-grub-devel@gnu.org; Sun, 17 Jun 2007 09:33:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1HzuAE-00027i-7K
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 08:47:30 -0400
+	id 1Hzusf-00008a-8K
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 09:33:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1HzuAB-00027W-Pz
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 08:47:28 -0400
+	id 1Hzusc-00008L-4t
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 09:33:24 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1HzuAB-00027T-IX
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 08:47:27 -0400
-Received: from pne-smtpout3-sn2.hy.skanova.net ([81.228.8.111])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1HzuAB-00022K-1E
-	for grub-devel@gnu.org; Sun, 17 Jun 2007 08:47:27 -0400
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn2.hy.skanova.net
-	(7.2.075) id 4667D3200006862C for grub-devel@gnu.org;
-	Sun, 17 Jun 2007 14:47:23 +0200
-Message-ID: <46752D5B.1000001@nic.fi>
-Date: Sun, 17 Jun 2007 15:47:23 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.4 (Windows/20070604)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Hzusb-00008I-V1
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 09:33:21 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Hzusb-000819-Ig
+	for grub-devel@gnu.org; Sun, 17 Jun 2007 09:33:21 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1HzusZ-0008Op-EL; Sun, 17 Jun 2007 15:33:20 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1Hzutl-0003xZ-Qh; Sun, 17 Jun 2007 15:34:33 +0200
+Date: Sun, 17 Jun 2007 15:34:33 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.95.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: Solaris 8 (1)
-Subject: status update for grub 2 developments?
+Message-ID: <20070617133433.GA14998@aragorn>
+References: <46752D5B.1000001@nic.fi>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <46752D5B.1000001@nic.fi>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Cc: jordi@debian.org
+Subject: Re: status update for grub 2 developments?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,52 +50,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Jun 2007 12:47:30 -0000
+X-List-Received-Date: Sun, 17 Jun 2007 13:33:25 -0000
 
-Hi all!
+On Sun, Jun 17, 2007 at 03:47:23PM +0300, Vesa Jääskeläinen wrote:
+> 
+> Anyway. First of all I would like to hear if you are developing
+> something above or something else, reply this e-mail and tell us about
+> it, there is no reason that work should be duplicated. Especially if you
+> are already developing a feature your words would be good to be heard.
+> If you are just reporting back list of stuff you are working on, please
+> keep list as simple and clean as we want only big picture :). You could
+> also describe how are you progressing with the feature.
 
-I think it would be wise to keep some kind of status updates from time
-to time so we can keep track on what people are doing (related to grub
-2). If we continue with current situation we are long in 2010's before
-we have next release.
+This site summarises what my GRUB 2 agenda is:
 
-I think it would also be important to coordinate more different
-activities within grub 2. In example graphical menu has been issue for
-several years now :). Therefore I would propose that we would setup a
-group of people that would concentrate on specific issues related to
-implmentation (like a work group or something). I do not see it as a
-requirement that this group of people would implement the feature
-(though that would be good), but most importantly to draft out how
-features should work. When there is a spec written how feature should
-work then it would be much easier to implement that feature and then it
-would match ideology of other relevant developers (eg. to get patch
-accepted).
+  http://wiki.debian.org/GrubTransition
 
-I would see that at least following working groups should be formed. Of
-course we could tackle design issue at a time and then move to other issu=
-es.
+Things I plan to work on in the near future (days/weeks):
 
-- Graphical menu (needs API spec, configuration file specs, guidelines
-for implementation, information how to integrate with scripting)
+  - Fix OF support (I'm told there was a regression recently).
+  - A gettext module (this will wait untill gettext support for util/ is
+  implemented, which Jordi Mallach said he would).
 
-- Network support (needs API spec, driver architecture, protocol stacks,
-file system support)
+Other, more mid-term stuff I might try (weeks/months):
 
-Perhaps some others too... (please add)
+  - Finish EFI grub-install, integration with debian-installer.
+  - Commands "splash" and "color".
 
-Anyway. First of all I would like to hear if you are developing
-something above or something else, reply this e-mail and tell us about
-it, there is no reason that work should be duplicated. Especially if you
-are already developing a feature your words would be good to be heard.
-If you are just reporting back list of stuff you are working on, please
-keep list as simple and clean as we want only big picture :). You could
-also describe how are you progressing with the feature.
+-- 
+Robert Millan
 
-Ideas are welcome where to store this information are also welcome :).
-We would need to track requirements for features on component level.
-More automated the better.
-
-Thanks
-Vesa J=C3=A4=C3=A4skel=C3=A4inen
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
