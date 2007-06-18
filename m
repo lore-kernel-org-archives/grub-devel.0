@@ -1,45 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I0FN8-00053z-Oa
-	for mharc-grub-devel@gnu.org; Mon, 18 Jun 2007 07:26:14 -0400
+	id 1I0GaW-0000nn-Vf
+	for mharc-grub-devel@gnu.org; Mon, 18 Jun 2007 08:44:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I0FN7-00051y-CR
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 07:26:13 -0400
+	id 1I0GaV-0000nY-2P
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 08:44:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I0FN5-00051L-6k
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 07:26:12 -0400
+	id 1I0GaS-0000iR-7s
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 08:44:05 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I0FN5-00051I-1W
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 07:26:11 -0400
-Received: from ug-out-1314.google.com ([66.249.92.169])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <adrian15sgd@gmail.com>) id 1I0FN4-0002mL-Jn
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 07:26:10 -0400
-Received: by ug-out-1314.google.com with SMTP id 34so643556ugf
-	for <grub-devel@gnu.org>; Mon, 18 Jun 2007 04:26:08 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:user-agent:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=X6PTyFSi45r1Lkh48W0LZy6tPkduZSdvISHKdQaJU3Y2gHOY622OO7bu/yAABOjZ7G5wcSn/bS2UlqhnxQsJo9fNp65TfFmOzHloLF59Yr8rzbURVyWElzkvnF6jAVRiv6CfC5Cvbr/2h6DK3V7OWT5jiHlQn22Pi0HWOJUpkDg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:user-agent:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=K4ijQS35ikIZpP7l+eoDq0fAOb/TvqkTtrbGRJafkxUlR+MD4o/o+G0eGGm2l00+szjnH+IvOz7izPZYLom6U26ivmGGi+KIxw0bkhR+MzvjJAGDToE0hOh6ile6KRRWA4fTBb1yG1d0dbN/4O8vLnd+Z0HRIJUAFHn+zWPzu+M=
-Received: by 10.67.88.20 with SMTP id q20mr4993291ugl.1182165968917;
-	Mon, 18 Jun 2007 04:26:08 -0700 (PDT)
-Received: from ?172.16.51.37? ( [193.144.12.226])
-	by mx.google.com with ESMTP id t57sm4841793uga.2007.06.18.04.26.08
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 18 Jun 2007 04:26:08 -0700 (PDT)
-Message-ID: <46765CF7.7040107@gmail.com>
-Date: Mon, 18 Jun 2007 12:22:47 +0200
-From: adrian15 <adrian15sgd@gmail.com>
-User-Agent: Thunderbird 1.5.0.8 (X11/20061107)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <46752D5B.1000001@nic.fi>
-In-Reply-To: <46752D5B.1000001@nic.fi>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: status update for grub 2 developments?
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I0GaS-0000hq-2f
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 08:44:04 -0400
+Received: from crypt.ethx.net ([82.165.27.140])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <sam@robots.org.uk>) id 1I0GaR-0008K0-J1
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 08:44:03 -0400
+Received: from 62-31-146-25.cable.ubr12.azte.blueyonder.co.uk ([62.31.146.25]
+	helo=xerces)
+	by crypt.ethx.net with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <sam@robots.org.uk>) id 1I0GaN-0004c4-Ok
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 13:44:00 +0100
+Received: from sam by xerces with local (Exim 4.67)
+	(envelope-from <sam@robots.org.uk>) id 1I0GWE-0001o2-Bo
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 13:39:42 +0100
+From: Sam Morris <sam@robots.org.uk>
+To: grub-devel@gnu.org
+In-Reply-To: 878xbabdju.fsf@xs4all.nl
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-bTqbFOGLmNgHY2FPcVsh"
+Date: Mon, 18 Jun 2007 12:39:41 +0000
+Message-Id: <1182170381.646.11.camel@xerces>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.10.2 
+X-Spam-Bars: -
+X-detected-kernel: Linux 2.6 (newer, 3)
+Subject: Re: Moving to another SCM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,78 +47,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jun 2007 11:26:13 -0000
+X-List-Received-Date: Mon, 18 Jun 2007 12:44:07 -0000
 
-Vesa Jääskeläinen escribió:
-> Hi all!
-> 
-> I think it would be wise to keep some kind of status updates from time
-> to time so we can keep track on what people are doing (related to grub
-> 2). If we continue with current situation we are long in 2010's before
-> we have next release.
-You're too optimistic. :) I was thinking about 2015. Anyway,... I will 
-work hard this summer in grub2 because it needs it.
-> I think it would also be important to coordinate more different
-> activities within grub 2.
-Ok.
-> In example graphical menu has been issue for
-> several years now :).
-I am sorry not being an expert on this area.
- > Therefore I would propose that we would setup a
-> group of people that would concentrate on specific issues related to
-> implmentation (like a work group or something).
-I also think groups are a good thing.
- > I do not see it as a
-> requirement that this group of people would implement the feature
-> (though that would be good), but most importantly to draft out how
-> features should work. When there is a spec written how feature should
-> work then it would be much easier to implement that feature and then it
-> would match ideology of other relevant developers (eg. to get patch
-> accepted).
-I also like the specs idea.
-> I would see that at least following working groups should be formed. Of
-> course we could tackle design issue at a time and then move to other issues.
-> 
-> - Graphical menu (needs API spec, configuration file specs, guidelines
-> for implementation, information how to integrate with scripting)
-I might collaborate on the "how to integrate with scripting" part.
-> 
-> - Network support (needs API spec, driver architecture, protocol stacks,
-> file system support)
-No idea about this subject.
 
-> Perhaps some others too... (please add)
+--=-bTqbFOGLmNgHY2FPcVsh
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-I am going to work in grub-disk. A collection of grub2.cfg files or 
-maybe more that will define useful collection of command such as Search 
-linux kernel, linux initrd and load them. Something similar to Super 
-Grub Disk.
+> >> https://savannah.gnu.org/maintenance/Git
+> >>=20
+> >> It will depend on when savannah starts offering it when we can switch.
+> >
+> > Support for git is already up and running:
+> > <http://git.savannah.gnu.org/gitweb/>.  I know from the GNU coreutils a=
+nd
+> > gnulib people that they've already been using it successfully for a few
+> > months.  (``Successfully'' here means that they didn't regret to have
+> > switched to git.)
+>=20
+> This sounds interesting.  Personally I have no objections to a switch.
+> Will the history be preserved, do we still have a commits mailinglist,
+> is git easy to learn and how do other developers (especially Okuji)
+> think about this?
 
-> Anyway. First of all I would like to hear if you are developing
-> something above or something else, reply this e-mail and tell us about
-> it, there is no reason that work should be duplicated.
+I have been using the following script to maintain a mirror of Grub's
+CVS repository. The first time it's run it creates a git repository in
+'upstream'; subsequent runs will import any new commits since the last
+run.
 
-My current todo:
-# Current development
-     * pause command
-     * map, mapboot and usbshift commands
-# Short term development
-     * grub-disk scripts
-     * grub2 scripts testing
-     * grub legacy commands porting
-# Long term development
-     * install and setup commands for grub2
+        #!/bin/sh
+       =20
+        set -e
+       =20
+        export CVSROOT=3D:pserver:anonymous@cvs.savannah.gnu.org:/sources/g=
+rub
 
-If you want more details please visit: http://grub.enbug.org/AdrianGibanel
+        git-cvsimport -k -v -i -C upstream grub2
 
-> Ideas are welcome where to store this information are also welcome :).
-> We would need to track requirements for features on component level.
-> More automated the better.
+The full history, including branches, is imported. The 'upstream'
+directory ends up being 6.3 MiB, which includes a checkout of the
+'origin' branch.
 
-Can we use the bugs system maybe?
-A friend of mine uses trac ( http://trac.edgewall.org/ ) and he likes it 
-a lot. I do not know if it fits our needs.
+--=20
+Sam Morris
+http://robots.org.uk/
 
-adrian15
+PGP key id 1024D/5EA01078
+3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
+
+--=-bTqbFOGLmNgHY2FPcVsh
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQBGdn0Nshl/216gEHgRAmmwAJ9jJ4OGrGD3MXWQDd/MNNCAgV70RgCgoV0b
+1SNwRDH5o/4UBwKgyRrCagg=
+=ryZo
+-----END PGP SIGNATURE-----
+
+--=-bTqbFOGLmNgHY2FPcVsh--
 
 
