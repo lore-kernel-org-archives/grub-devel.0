@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I0GaW-0000nn-Vf
-	for mharc-grub-devel@gnu.org; Mon, 18 Jun 2007 08:44:09 -0400
+	id 1I0HJo-0004Do-Pm
+	for mharc-grub-devel@gnu.org; Mon, 18 Jun 2007 09:30:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I0GaV-0000nY-2P
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 08:44:07 -0400
+	id 1I0HJm-0004DU-NL
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 09:30:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I0GaS-0000iR-7s
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 08:44:05 -0400
+	id 1I0HJi-0004DH-8k
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 09:30:53 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I0GaS-0000hq-2f
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 08:44:04 -0400
-Received: from crypt.ethx.net ([82.165.27.140])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I0HJi-0004DE-3i
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 09:30:50 -0400
+Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <sam@robots.org.uk>) id 1I0GaR-0008K0-J1
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 08:44:03 -0400
-Received: from 62-31-146-25.cable.ubr12.azte.blueyonder.co.uk ([62.31.146.25]
-	helo=xerces)
-	by crypt.ethx.net with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <sam@robots.org.uk>) id 1I0GaN-0004c4-Ok
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 13:44:00 +0100
-Received: from sam by xerces with local (Exim 4.67)
-	(envelope-from <sam@robots.org.uk>) id 1I0GWE-0001o2-Bo
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 13:39:42 +0100
-From: Sam Morris <sam@robots.org.uk>
-To: grub-devel@gnu.org
-In-Reply-To: 878xbabdju.fsf@xs4all.nl
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-bTqbFOGLmNgHY2FPcVsh"
-Date: Mon, 18 Jun 2007 12:39:41 +0000
-Message-Id: <1182170381.646.11.camel@xerces>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.10.2 
-X-Spam-Bars: -
-X-detected-kernel: Linux 2.6 (newer, 3)
-Subject: Re: Moving to another SCM
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1I0HJh-000730-PM
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 09:30:49 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1I0HJe-0000rN-GR
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 15:30:47 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1I0HKu-00084A-M1
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 15:32:04 +0200
+Date: Mon, 18 Jun 2007 15:32:04 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070618133204.GA30651@aragorn>
+References: <46752D5B.1000001@nic.fi> <46765CF7.7040107@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <46765CF7.7040107@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: Re: status update for grub 2 developments?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,66 +48,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jun 2007 12:44:07 -0000
+X-List-Received-Date: Mon, 18 Jun 2007 13:30:54 -0000
 
+On Mon, Jun 18, 2007 at 12:22:47PM +0200, adrian15 wrote:
+>     * pause command
 
---=-bTqbFOGLmNgHY2FPcVsh
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+How about calling it "read" command, and giving it read-like syntax, to keep
+the trend of maintaining some consistency with the GNU cli environment?
 
-> >> https://savannah.gnu.org/maintenance/Git
-> >>=20
-> >> It will depend on when savannah starts offering it when we can switch.
-> >
-> > Support for git is already up and running:
-> > <http://git.savannah.gnu.org/gitweb/>.  I know from the GNU coreutils a=
-nd
-> > gnulib people that they've already been using it successfully for a few
-> > months.  (``Successfully'' here means that they didn't regret to have
-> > switched to git.)
->=20
-> This sounds interesting.  Personally I have no objections to a switch.
-> Will the history be preserved, do we still have a commits mailinglist,
-> is git easy to learn and how do other developers (especially Okuji)
-> think about this?
+> # Short term development
+>     * grub-disk scripts
 
-I have been using the following script to maintain a mirror of Grub's
-CVS repository. The first time it's run it creates a git repository in
-'upstream'; subsequent runs will import any new commits since the last
-run.
+Not sure what you mean with grub-disk scripts.  Do you mean scripts to
+generate rescue disks?  If so, then this is already implemented.  Look
+at grub-mkrescue in CVS.
 
-        #!/bin/sh
-       =20
-        set -e
-       =20
-        export CVSROOT=3D:pserver:anonymous@cvs.savannah.gnu.org:/sources/g=
-rub
+(but of course, there's room for improving it)
 
-        git-cvsimport -k -v -i -C upstream grub2
+> >Ideas are welcome where to store this information are also welcome :).
+> >We would need to track requirements for features on component level.
+> >More automated the better.
+> 
+> Can we use the bugs system maybe?
+> A friend of mine uses trac ( http://trac.edgewall.org/ ) and he likes it 
+> a lot. I do not know if it fits our needs.
 
-The full history, including branches, is imported. The 'upstream'
-directory ends up being 6.3 MiB, which includes a checkout of the
-'origin' branch.
+We have a bug system in Savannah, but it's occupied by GRUB Legacy.  I guess
+this is why we're not using it?
 
---=20
-Sam Morris
-http://robots.org.uk/
+Oh btw, are we going to ditch GRUB Legacy anytime soon? :-P
 
-PGP key id 1024D/5EA01078
-3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
+-- 
+Robert Millan
 
---=-bTqbFOGLmNgHY2FPcVsh
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBGdn0Nshl/216gEHgRAmmwAJ9jJ4OGrGD3MXWQDd/MNNCAgV70RgCgoV0b
-1SNwRDH5o/4UBwKgyRrCagg=
-=ryZo
------END PGP SIGNATURE-----
-
---=-bTqbFOGLmNgHY2FPcVsh--
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
