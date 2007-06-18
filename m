@@ -1,40 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I0HJo-0004Do-Pm
-	for mharc-grub-devel@gnu.org; Mon, 18 Jun 2007 09:30:56 -0400
+	id 1I0JLc-0001WZ-2f
+	for mharc-grub-devel@gnu.org; Mon, 18 Jun 2007 11:40:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I0HJm-0004DU-NL
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 09:30:54 -0400
+	id 1I0JLY-0001WA-Bf
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 11:40:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I0HJi-0004DH-8k
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 09:30:53 -0400
+	id 1I0JLW-0001SM-A4
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 11:40:51 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I0HJi-0004DE-3i
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 09:30:50 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1I0HJh-000730-PM
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 09:30:49 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1I0HJe-0000rN-GR
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 15:30:47 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1I0HKu-00084A-M1
-	for grub-devel@gnu.org; Mon, 18 Jun 2007 15:32:04 +0200
-Date: Mon, 18 Jun 2007 15:32:04 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070618133204.GA30651@aragorn>
-References: <46752D5B.1000001@nic.fi> <46765CF7.7040107@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I0JLW-0001SC-7z
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 11:40:50 -0400
+Received: from pne-smtpout4-sn2.hy.skanova.net ([81.228.8.154])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1I0JLV-0002ie-Ml
+	for grub-devel@gnu.org; Mon, 18 Jun 2007 11:40:49 -0400
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn2.hy.skanova.net
+	(7.2.075) id 45B621690074EE76 for grub-devel@gnu.org;
+	Mon, 18 Jun 2007 17:40:45 +0200
+Message-ID: <4676A77F.8030702@nic.fi>
+Date: Mon, 18 Jun 2007 18:40:47 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.4 (Windows/20070604)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <46765CF7.7040107@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <46752D5B.1000001@nic.fi> <46765CF7.7040107@gmail.com>
+	<20070618133204.GA30651@aragorn>
+In-Reply-To: <20070618133204.GA30651@aragorn>
+X-Enigmail-Version: 0.95.1
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Solaris 8 (1)
 Subject: Re: status update for grub 2 developments?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -48,40 +43,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Jun 2007 13:30:54 -0000
+X-List-Received-Date: Mon, 18 Jun 2007 15:40:53 -0000
 
-On Mon, Jun 18, 2007 at 12:22:47PM +0200, adrian15 wrote:
->     * pause command
-
-How about calling it "read" command, and giving it read-like syntax, to keep
-the trend of maintaining some consistency with the GNU cli environment?
-
-> # Short term development
->     * grub-disk scripts
-
-Not sure what you mean with grub-disk scripts.  Do you mean scripts to
-generate rescue disks?  If so, then this is already implemented.  Look
-at grub-mkrescue in CVS.
-
-(but of course, there's room for improving it)
-
-> >Ideas are welcome where to store this information are also welcome :).
-> >We would need to track requirements for features on component level.
-> >More automated the better.
+Robert Millan wrote:
+> On Mon, Jun 18, 2007 at 12:22:47PM +0200, adrian15 wrote:
+>>> Ideas are welcome where to store this information are also welcome :).
+>>> We would need to track requirements for features on component level.
+>>> More automated the better.
+>> Can we use the bugs system maybe?
+>> A friend of mine uses trac ( http://trac.edgewall.org/ ) and he likes it 
+>> a lot. I do not know if it fits our needs.
 > 
-> Can we use the bugs system maybe?
-> A friend of mine uses trac ( http://trac.edgewall.org/ ) and he likes it 
-> a lot. I do not know if it fits our needs.
+> We have a bug system in Savannah, but it's occupied by GRUB Legacy.  I guess
+> this is why we're not using it?
 
-We have a bug system in Savannah, but it's occupied by GRUB Legacy.  I guess
-this is why we're not using it?
+Bug tracker isn't exactly a tool I was looking for :). With tweaks and
+meta bugs some task could be done with it. But I would prefer something
+else that savannah's bug tracking facility.
 
-Oh btw, are we going to ditch GRUB Legacy anytime soon? :-P
+Trac has a bit more features, though I am not familiar enough with it.
 
--- 
-Robert Millan
+Joomla's tracker is a bit more what I was thinking about. It handles
+tasks quite nicely. Has task dependency support. It can store files in
+tasks so drafts being developed could be stored there. Later specs could
+then be stored on Wiki or in doc storage. There is also some reporting
+tools... Though they could be a bit better... perhaps anonymous users
+just don't see them.
 
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+http://joomlacode.org/gf/project/joomla/tracker/
 
 
