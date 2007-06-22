@@ -1,45 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I1EI1-0006z3-HL
-	for mharc-grub-devel@gnu.org; Thu, 21 Jun 2007 00:29:01 -0400
+	id 1I1xNY-0001Ju-Do
+	for mharc-grub-devel@gnu.org; Sat, 23 Jun 2007 00:37:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I1EI0-0006yo-8i
-	for grub-devel@gnu.org; Thu, 21 Jun 2007 00:29:00 -0400
+	id 1I1xNW-0001IA-2R
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 00:37:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I1EHu-0006xX-G3
-	for grub-devel@gnu.org; Thu, 21 Jun 2007 00:28:59 -0400
+	id 1I1xNV-0001Gp-9h
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 00:37:41 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I1EHu-0006xT-9n
-	for grub-devel@gnu.org; Thu, 21 Jun 2007 00:28:54 -0400
-Received: from ug-out-1314.google.com ([66.249.92.173])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I1xNV-0001GU-2N
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 00:37:41 -0400
+Received: from eppat.qlogic.com ([63.170.40.2] helo=EPEXCH1.qlogic.org)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mikhail.vorozhtsov@gmail.com>) id 1I1EHq-0001i0-Em
-	for grub-devel@gnu.org; Thu, 21 Jun 2007 00:28:52 -0400
-Received: by ug-out-1314.google.com with SMTP id 34so558432ugf
-	for <grub-devel@gnu.org>; Wed, 20 Jun 2007 21:28:21 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:user-agent:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=nS8XzoTsdQdmPc6+A3b5raDTyXfpJyRG+T5BBlns9aimSQZBqPZYqfQfjVt8gFDvEZ7xAPu5TYxdx5/6Y6yTDpp3/fLkjjQL3vwchVu7XhggHIKDJVP8oSJ8uu1fjYVC2wnZ2zqyyBMK2wK2XbvhsjDAmcToRqDqnztEeJqN93E=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:user-agent:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=ia333JUHEiF582QblFFDS6TIaSlxjHVJBxlBUMmEElqEt82ZHl2mSoHXy/TXMfc+wZ6XhUDzvx0AOR/vMbcU22s5Gi9Zi3afnGeq+7lWUbEp+YyxqIpBNdGd7ayQCo7UU/2h5R17WtXW64CgCLBixWOSuyIqn7oLt6BO8YGP5gQ=
-Received: by 10.67.92.9 with SMTP id u9mr1763167ugl.1182400101553;
-	Wed, 20 Jun 2007 21:28:21 -0700 (PDT)
-Received: from ?87.103.180.35? ( [87.103.180.35])
-	by mx.google.com with ESMTP id j3sm1744157ugd.2007.06.20.21.28.19
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Wed, 20 Jun 2007 21:28:20 -0700 (PDT)
-Message-ID: <4679FE60.8070906@gmail.com>
-Date: Thu, 21 Jun 2007 11:28:16 +0700
-From: Mikhail Vorozhtsov <mikhail.vorozhtsov@gmail.com>
-User-Agent: Mozilla-Thunderbird 2.0.0.0 (X11/20070601)
+	(envelope-from <christopher.barry@qlogic.com>) id 1I1xNU-0001ul-FH
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 00:37:40 -0400
+Received: from 10.32.4.57 ([10.32.4.57]) by EPEXCH1.qlogic.org
+	([10.20.33.121]) via Exchange Front-End Server qlm.qlogic.com
+	([192.168.215.10]) with Microsoft Exchange Server HTTP-DAV ;
+	Fri, 22 Jun 2007 17:09:34 +0000
+Received: from cbarry-d810 by qlm.qlogic.com; 22 Jun 2007 13:10:15 -0400
+X-Mailer: Evolution 2.6.1 
+Content-class: urn:content-classes:message
+Date: Fri, 22 Jun 2007 12:10:15 -0500
+Message-ID: <1182532215.5287.12.camel@localhost>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4678D87D.7040700@gmail.com> <87abuuhmhp.fsf@xs4all.nl>
-In-Reply-To: <87abuuhmhp.fsf@xs4all.nl>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: Multiboot overhaul
+Content-Type: multipart/alternative;
+	boundary="----_=_NextPart_001_01C7B4F0.1B049B50"
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+Thread-Topic: GRUB2 configuration problem
+Thread-Index: Ace08BsEqAxTbCHYTrKVlCeQP1/jpg==
+From: "Christopher Barry" <christopher.barry@qlogic.com>
+To: <grub-devel@gnu.org>
+X-MimeOLE: Produced By Microsoft Exchange V6.5
+X-detected-kernel: Windows 2000 SP4, XP SP1+
+X-Greylist: delayed 41238 seconds by postgrey-1.27 at monty-python;
+	Sat, 23 Jun 2007 00:37:34 EDT
+Subject: GRUB2 configuration problem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,38 +49,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Jun 2007 04:29:00 -0000
+X-List-Received-Date: Sat, 23 Jun 2007 04:37:42 -0000
 
-Marco Gerards wrote:
-> Mikhail Vorozhtsov <mikhail.vorozhtsov@gmail.com> writes:
-> 
-> Hi,
-> 
->> I'm working on a microkernel for x86_64 (with looking forward to ppc64
->> and sparc64 ports). As you know, microkernels are quite useless without
->> user-space servers that provide "classic" OS services. But microkernels
->> are so useless that they even cannot load servers from disk :). That's
->> why bootloader need to load servers images directly into memory in
->> addition to image of microkernel itself. For i386-pc we have multiboot
->> and it "just works". But it's really too i386-pc-specific. We also
->> have draft of next multiboot version, but I think it still lacks
->> flexibility (e.g. single 'flags' field for all image format, platform,
->> and machine related features requests, no versioning). So I've
->> implemented new loader (patch attached) focused on exensibility and
->> versioning.
-> 
-> Feel free to give feedback on the next multiboot.  I think you
-> understand we can't just accept a loader for something that is not
-> discussed and most people are happy with. 
-Of course, posting the patch was just the shortest way to show people 
-the idea. Otherwise it would've taken many lines of text to describe 
-everything.
-> What's on the wiki is the result of discussion, but it is still open for
- > discussion. Did you look at the information about this on the wiki?
-Yes, but I think my solution is too different from multiboot to be 
-merged with it. It's just two ways of doing things, both of them will 
-work. To say the truth, if I had found multiboot2 implemented I would've 
-just started to using it. But I didn't, so I said to myself "Let's 
-design a loading scheme, it should be fun" :)
+This is a multi-part message in MIME format.
+
+------_=_NextPart_001_01C7B4F0.1B049B50
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+
+Hi folks,
+
+	I just NetInstalled Debian Lenny, and had to try grub2. I used LVM when
+partitioning, and when it rebooted, the menu came up blank.
+
+	I bounced it into KNOPPIX, saw that the mounted partitions were sda1
+and sda5. sda1 (/boot) mounted, sda5 could not, as it was an LVM
+container.
+
+	I poked around in the grub directory on sda1 and found grub.cfg.
+Examining this, I could see it was not doing an insmod on the LVM
+module, so I added this in and rebooted. It came up, still with no menu
+item listed, and when I just waited to see what it would do, it
+displayed:
+
+Booting `
+
+for about a minute and then spewed a zillion question marks across the
+screen continuously ;)
+
+Any ideas about how to correct?
+
+
+--=20
+Regards,
+-C
+
+Christopher Barry
+Systems Engineer, Principal
+Qlogic Corporation
+
+------_=_NextPart_001_01C7B4F0.1B049B50
+Content-Type: text/html;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<HTML>
+<HEAD>
+<META HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
+charset=3Diso-8859-1">
+<META NAME=3D"Generator" CONTENT=3D"MS Exchange Server version =
+6.5.7651.59">
+<TITLE>GRUB2 configuration problem</TITLE>
+</HEAD>
+<BODY>
+<!-- Converted from text/plain format -->
+<BR>
+
+<P><FONT SIZE=3D2>Hi folks,<BR>
+<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I just NetInstalled Debian =
+Lenny, and had to try grub2. I used LVM when<BR>
+partitioning, and when it rebooted, the menu came up blank.<BR>
+<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I bounced it into KNOPPIX, =
+saw that the mounted partitions were sda1<BR>
+and sda5. sda1 (/boot) mounted, sda5 could not, as it was an LVM<BR>
+container.<BR>
+<BR>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; I poked around in the grub =
+directory on sda1 and found grub.cfg.<BR>
+Examining this, I could see it was not doing an insmod on the LVM<BR>
+module, so I added this in and rebooted. It came up, still with no =
+menu<BR>
+item listed, and when I just waited to see what it would do, it<BR>
+displayed:<BR>
+<BR>
+Booting `<BR>
+<BR>
+for about a minute and then spewed a zillion question marks across =
+the<BR>
+screen continuously ;)<BR>
+<BR>
+Any ideas about how to correct?<BR>
+<BR>
+<BR>
+--<BR>
+Regards,<BR>
+-C<BR>
+<BR>
+Christopher Barry<BR>
+Systems Engineer, Principal<BR>
+Qlogic Corporation<BR>
+</FONT>
+</P>
+
+</BODY>
+</HTML>
+------_=_NextPart_001_01C7B4F0.1B049B50--
 
 
