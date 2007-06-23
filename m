@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I26ed-00088Q-CM
-	for mharc-grub-devel@gnu.org; Sat, 23 Jun 2007 10:31:59 -0400
+	id 1I26rj-0005Cc-Vr
+	for mharc-grub-devel@gnu.org; Sat, 23 Jun 2007 10:45:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I26eb-00088L-Oq
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 10:31:57 -0400
+	id 1I26ri-0005C2-FQ
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 10:45:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I26eZ-000889-ES
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 10:31:56 -0400
+	id 1I26rh-0005Ba-PR
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 10:45:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I26eZ-000886-8U
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 10:31:55 -0400
-Received: from m15-113.126.com ([220.181.15.113])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1I26eY-0006NJ-0y
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 10:31:55 -0400
-Received: from localhost (unknown [121.201.46.247])
-	by smtp5 (Coremail) with SMTP id wKjJDbBbGQLLLn1GYLAGAg==.52053S2;
-	Sat, 23 Jun 2007 22:31:41 +0800 (CST)
-Date: Sat, 23 Jun 2007 22:31:27 +0800
-From: Bean <bean123@126.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I26rh-0005BW-HJ
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 10:45:29 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1I26rh-0000Om-41
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 10:45:29 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1I26rP-0000fz-HR
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 16:45:26 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1I26sq-0001O5-5K
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 16:46:40 +0200
+Date: Sat, 23 Jun 2007 16:46:40 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070623143127.GA2433@ws3.vdp.com>
-References: <46752D5B.1000001@nic.fi> <87abuqomkl.fsf@xs4all.nl>
+Message-ID: <20070623144640.GA32281@aragorn>
+References: <20070623115827.GA27818@aragorn> <87ejk2onps.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <87abuqomkl.fsf@xs4all.nl>
+In-Reply-To: <87ejk2onps.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTg7C26xCjj4IEI4klw4CSww
-	Aac4AC62xK8xCEY4vEwIxC4wC2zVAF1VAY17CE14v26r1j6r15Mx02cVAKzwASzI0EjI02
-	j7AqF2xKxwAv7VC0I7IYx2IY67AKxVWUJVWUGwCF72vE52k0Y41lYx0Ex4A2jsIE14v26r
-	1j6r4UM7C26IkvcIIF6IxKo4kEV4ylc2IjII80xcxEwVAKI48JM7AC8VAFwI0_Jr0_Gr1l
-	b4IE77IF4wAFIxvE14AKwVWUJVWUGwAqx4xG64xvF2IEw4CE5I8CrVC2j2Wlb7Iv0xC_Zr
-	UanT9S1TB71UUUUUUa7-sFnT9fnUUI43ZEXa7IUnJGYJUUUUUFnT9fnsW5pF15Kw15GryD
-	Ww4xWr1Uuw1fXoXrpF47AoW3W39xu3WUGr9Ik3Z0gan7Gr1xCFWFgr1UXrZ5AryxtF1UWr
-	W7Zw4j9ayrW3Z3uayFg34rXas7Aw45Xrn2ya4r=
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: status update for grub 2 developments?
+X-Spam-Score: -1.4 (-)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: Re: serial module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,25 +49,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Jun 2007 14:31:58 -0000
+X-List-Received-Date: Sat, 23 Jun 2007 14:45:30 -0000
 
-On Sat, Jun 23, 2007 at 02:57:30PM +0200, Marco Gerards wrote:
-> Something I think is important for GRUB 2 is regression testing.  So
-> we can make sure things like scripting works, filesystems work
-> correctly, etc.
+On Sat, Jun 23, 2007 at 02:32:47PM +0200, Marco Gerards wrote:
+> 
+> You forgot a changelog entry :-/
 
-I can't agree more. I think major bug should be fixed as soon as possible,
-otherwise grub2 wouldn't be that useful.
+How about..
 
-> Well, if people want to work on scripting or networking they should
-> talk to me.  I have lots of code on my hd that is incomplete or just
-> not cleaned up.  It would be a waste of time if it were rewritten.
-> And please poke me a lot to get me to work... ;)
+	* conf/i386-pc.rmk: (pkgdata_MODULES): Add serial.mod.
 
-I'm interested in scripting. What could I do to help you ?
+> > diff -ur grub2-1.95+20070621.old/conf/i386-pc.rmk grub2-1.95+20070621/conf/i386-pc.rmk
+> > --- grub2-1.95+20070621.old/conf/i386-pc.rmk	2007-06-11 08:26:18.000000000 +0200
+> > +++ grub2-1.95+20070621/conf/i386-pc.rmk	2007-06-23 13:56:12.000000000 +0200
+> > @@ -91,7 +91,7 @@
+> >  	commands/terminal.c commands/ls.c commands/test.c 		\
+> >  	commands/search.c commands/blocklist.c				\
+> >  	commands/i386/pc/halt.c commands/i386/pc/reboot.c		\
+> > -	commands/i386/cpuid.c						\
+> > +	commands/i386/cpuid.c term/i386/pc/serial.c			\
+> 
+> Why do you add it to grub-emu?  This is wrong because you can't access
+> the hardware from grub-emu.
+
+Oops.
+
+> The same is true for cpuid, I think.  Are
+> you sure it works in grub-emu?
+
+Yes, cpuid should work everywhere as long as your cpu supports it.
+
+> Please test if it still builds, when
+> adding stuff.
+
+Sure (I even tested that it runs and sets up the serial console correctly).
+
+> >  	disk/loopback.c	disk/raid.c disk/lvm.c				\
+> >  	fs/affs.c fs/ext2.c fs/fat.c fs/fshelp.c fs/hfs.c fs/iso9660.c	\
+> >  	fs/jfs.c fs/minix.c fs/sfs.c fs/ufs.c fs/xfs.c fs/hfsplus.c	\
+> > @@ -131,7 +131,7 @@
+> >  pkgdata_MODULES = _chain.mod _linux.mod linux.mod normal.mod \
+> >  	_multiboot.mod chain.mod multiboot.mod reboot.mod halt.mod	\
+> >  	vbe.mod vbetest.mod vbeinfo.mod video.mod gfxterm.mod \
+> > -	videotest.mod play.mod bitmap.mod tga.mod cpuid.mod
+> > +	videotest.mod play.mod bitmap.mod tga.mod cpuid.mod serial.mod
+> 
+> Good catch, I also wonder why this wasn't added.  Can you please apply
+> this change?
+
+Done.
 
 -- 
-Bean <bean123@126.com>
+Robert Millan
 
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
