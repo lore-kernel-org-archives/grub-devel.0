@@ -1,39 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I27Ii-0003Sc-Rr
-	for mharc-grub-devel@gnu.org; Sat, 23 Jun 2007 11:13:24 -0400
+	id 1I2822-0001v8-28
+	for mharc-grub-devel@gnu.org; Sat, 23 Jun 2007 12:00:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I27Ig-0003SJ-Kk
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 11:13:22 -0400
+	id 1I2820-0001uJ-TW
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 12:00:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I27Id-0003RP-9H
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 11:13:21 -0400
+	id 1I281y-0001tF-Sg
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 12:00:11 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I27Id-0003RM-4O
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 11:13:19 -0400
-Received: from smtp-vbr8.xs4all.nl ([194.109.24.28])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1I27Ic-0005Mk-Ki
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 11:13:18 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id l5NFDHvQ057104
-	for <grub-devel@gnu.org>; Sat, 23 Jun 2007 17:13:18 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I281y-0001tC-IE
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 12:00:10 -0400
+Received: from m15-111.126.com ([220.181.15.111])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <bean123@126.com>) id 1I281x-000411-7n
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 12:00:10 -0400
+Received: from localhost (unknown [121.201.44.219])
+	by smtp1 (Coremail) with SMTP id wKjJCyXAGBuDQ31G1kGKAg==.47304S2;
+	Sun, 24 Jun 2007 00:00:05 +0800 (CST)
+Date: Sat, 23 Jun 2007 23:59:36 +0800
+From: Bean <bean123@126.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20070623115827.GA27818@aragorn> <87ejk2onps.fsf@xs4all.nl>
-	<20070623144640.GA32281@aragorn>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 23 Jun 2007 17:13:35 +0200
-In-Reply-To: <20070623144640.GA32281@aragorn> (Robert Millan's message of
-	"Sat, 23 Jun 2007 16:46:40 +0200")
-Message-ID: <87wsxun1pc.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20070623155936.GA2417@ws3.vdp.com>
+References: <46752D5B.1000001@nic.fi> <87abuqomkl.fsf@xs4all.nl>
+	<20070623143127.GA2433@ws3.vdp.com> <871wg2oh8t.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: serial module
+Content-Disposition: inline
+In-Reply-To: <871wg2oh8t.fsf@xs4all.nl>
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTg7C26xCjj4IEI4klw4CSww
+	Aac4AC62xK8xCEY4vEwIxC4wC2zVAF1VAY17CE14v26r1j6r15Mx02cVAKzwASzI0EjI02
+	j7AqF2xKxwAv7VC0I7IYx2IY67AKxVWUJVWUGwCF72vE52k0Y41lYx0Ex4A2jsIE14v26r
+	1j6r4UM7C26IkvcIIF6IxKo4kEV4ylc2IjII80xcxEwVAKI48JM7AC8VAFwI0_Jr0_Gr1l
+	b4IE77IF4wAFIxvE14AKwVWUJVWUGwAqx4xG64xvF2IEw4CE5I8CrVC2j2Wlb7Iv0xC_Ar
+	UanT9S1TB71UUUUUUa7-sFnT9fnUUI43ZEXa7IUjomh5UUUUUFnT9fnsW5prW3Kr15Ww1r
+	Kr17Gr18KrWkXoXrpFykXoW5WrZrZ3W7KF92k3WvgF4DGrZayF95Gw18KryUXry8Ka43Xr
+	W2vw4rC34vya43XasxG34rX3s7t3yUX3Z7Was8=
+X-detected-kernel: Linux 2.4-2.6
+Subject: Re: status update for grub 2 developments?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,56 +50,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Jun 2007 15:13:22 -0000
+X-List-Received-Date: Sat, 23 Jun 2007 16:00:13 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+On Sat, Jun 23, 2007 at 04:52:34PM +0200, Marco Gerards wrote:
+> Bean <bean123@126.com> writes:
+> 
+> > On Sat, Jun 23, 2007 at 02:57:30PM +0200, Marco Gerards wrote:
+> >> Something I think is important for GRUB 2 is regression testing.  So
+> >> we can make sure things like scripting works, filesystems work
+> >> correctly, etc.
+> >
+> > I can't agree more. I think major bug should be fixed as soon as possible,
+> > otherwise grub2 wouldn't be that useful.
+> 
+> BTW, did you notice any major bugs?  Please document them on the
+> wiki.  It's not ideal for this, but it is at least something.
 
-> On Sat, Jun 23, 2007 at 02:32:47PM +0200, Marco Gerards wrote:
->> 
->> You forgot a changelog entry :-/
->
-> How about..
->
-> 	* conf/i386-pc.rmk: (pkgdata_MODULES): Add serial.mod.
+I didn't find any major bug, just a few minor ones. For example, the
+blocklist command seems to generate messy result when compared to GRUB
+Legacy.
 
-Good, except for the first ":".
+btw, I think the wiki is not very convenient, something like a forum would
+be much better.
 
-[...]
-
->> The same is true for cpuid, I think.  Are
->> you sure it works in grub-emu?
->
-> Yes, cpuid should work everywhere as long as your cpu supports it.
-
-Oh, nice :-).  I should try it :-).
-
->> Please test if it still builds, when
->> adding stuff.
->
-> Sure (I even tested that it runs and sets up the serial console correctly).
-
-I meant testing grub-emu.  It is disabled by default, so you might not
-notice breaking it, when you do.
-
->> >  	disk/loopback.c	disk/raid.c disk/lvm.c				\
->> >  	fs/affs.c fs/ext2.c fs/fat.c fs/fshelp.c fs/hfs.c fs/iso9660.c	\
->> >  	fs/jfs.c fs/minix.c fs/sfs.c fs/ufs.c fs/xfs.c fs/hfsplus.c	\
->> > @@ -131,7 +131,7 @@
->> >  pkgdata_MODULES = _chain.mod _linux.mod linux.mod normal.mod \
->> >  	_multiboot.mod chain.mod multiboot.mod reboot.mod halt.mod	\
->> >  	vbe.mod vbetest.mod vbeinfo.mod video.mod gfxterm.mod \
->> > -	videotest.mod play.mod bitmap.mod tga.mod cpuid.mod
->> > +	videotest.mod play.mod bitmap.mod tga.mod cpuid.mod serial.mod
->> 
->> Good catch, I also wonder why this wasn't added.  Can you please apply
->> this change?
->
-> Done.
-
-Thanks a lot.
-
---
-Marco
+-- 
+Bean <bean123@126.com>
 
 
 
