@@ -1,43 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I2C5N-0007Dz-Ei
-	for mharc-grub-devel@gnu.org; Sat, 23 Jun 2007 16:19:57 -0400
+	id 1I2CKC-0006NS-Iz
+	for mharc-grub-devel@gnu.org; Sat, 23 Jun 2007 16:35:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I2C5M-0007Dr-8l
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 16:19:56 -0400
+	id 1I2CKB-0006MJ-56
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 16:35:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I2C5K-0007Df-GC
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 16:19:55 -0400
+	id 1I2CKA-0006M7-OT
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 16:35:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I2C5K-0007Dc-9I
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 16:19:54 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I2CKA-0006M4-Jd
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 16:35:14 -0400
 Received: from [212.85.152.101] (helo=kotoba.storever.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1I2C5J-0005C6-QT
-	for grub-devel@gnu.org; Sat, 23 Jun 2007 16:19:54 -0400
+	(envelope-from <okuji@enbug.org>) id 1I2CKA-00073w-3x
+	for grub-devel@gnu.org; Sat, 23 Jun 2007 16:35:14 -0400
 Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
 	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 9F0E83D2346AF
-	for <grub-devel@gnu.org>; Sun, 24 Jun 2007 02:40:25 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id 6A0A03D2346AF;
+	Sun, 24 Jun 2007 02:55:47 +0200 (CEST)
 Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 0D1E33D2009AE
-	for <grub-devel@gnu.org>; Sun, 24 Jun 2007 02:40:25 +0200 (CEST)
+	by kotoba.storever.com (Postfix) with ESMTP id CC7B93D2009AE;
+	Sun, 24 Jun 2007 02:55:46 +0200 (CEST)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 23 Jun 2007 22:19:49 +0200
+To: grub-devel@gnu.org
+Date: Sat, 23 Jun 2007 22:35:11 +0200
 User-Agent: KMail/1.9.4
-References: <46752D5B.1000001@nic.fi> <20070623162316.GA2440@ws3.vdp.com>
-	<87odj6mxs6.fsf@xs4all.nl>
-In-Reply-To: <87odj6mxs6.fsf@xs4all.nl>
+References: <87lkegm2ja.dancerj%dancer@netfort.gr.jp>
+	<20070620130253.GA24431@aragorn>
+In-Reply-To: <20070620130253.GA24431@aragorn>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200706232219.49349.okuji@enbug.org>
+Message-Id: <200706232235.11761.okuji@enbug.org>
 X-Bogosity: No, tests=bogofilter, spamicity=0.000000, version=0.17.2
 X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: status update for grub 2 developments?
+Cc: Junichi Uekawa <dancer@netfort.gr.jp>, 429695-forwarded@bugs.debian.org,
+	429695@bugs.debian.org, Robert Millan <rmh@aybabtu.com>
+Subject: Re: Fwd: Bug#429695: grub-efi: key combinations requiring ctrl do
+	not work
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,47 +53,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Jun 2007 20:19:56 -0000
+X-List-Received-Date: Sat, 23 Jun 2007 20:35:15 -0000
 
-On Saturday 23 June 2007 18:38, Marco Gerards wrote:
-> Bean <bean123@126.com> writes:
-> > On Sat, Jun 23, 2007 at 06:10:10PM +0200, Marco Gerards wrote:
-> >> The best thing, according to most people working on GRUB (from what I
-> >> can tell) is a bug tracking system combined with something that tracks
-> >> tasks, what people are interested on, descriptions of how tasks should
-> >> be performed, etc.  That is something I like as well.
+On Wednesday 20 June 2007 15:02, Robert Millan wrote:
+> On Tue, Jun 19, 2007 at 11:39:37PM +0900, Junichi Uekawa wrote:
+> > Package: grub-efi
+> > Version: 1.95+20070604-1
 > >
-> > I notice that savannah has a bug tracking system, but it's filled with
-> > stuff from GRUB Legacy, maybe grub2 should have a tracking system of its
-> > own.
+> >
+> > Hi,
+> >
+> > This is a reminder of the bug that upstream also acknowledges, but I
+> > think it needs to be noted down in order to get grub-efi to be usable
+> > in prime-time.
+> >
+> > grub-efi does not accept ctrl-{character} keys. Since grub2 requires
+> > ctrl-{character} keys in editing menus (except for the 'escape' and
+> > enter and up / down) you can't really do too many useful things.
+> >
+> > I think either of the following needs to happen
+> >
+> > 1. key needs to be remapped
+> > 2. get ctrl key to start working.
 >
-> Yes.  The question is what it will be.
+> Upstream acknowledges this bug in http://grub.enbug.org/TestingOnEFI and
+> says:
+>
+>   "[..] I guess I should write my own keyboard driver for EFI and replace
+> the standard buggy driver."
+>
+> There's a SoC contributor in the process of writing an AT keyboard driver
+> as part of the LinuxBIOS/grub2 integration project.
+>
+> Is it possible that this code can be reused for EFI?  Or does EFI block
+> access to keyboard controller completely?
 
-No. I never recommend using external resources. Even though the bug tracker on 
-Savannah sucks, it is more or less usable. You can add a new field with which 
-you can indicate whether your version is legacy or 2.
+I think it is better to write a driver for EFI. EFI is a managed firmware 
+(unlike PC-BIOS), so the interrupt controller, for example, is under the 
+control of EFI. Thus, taking up the control brutally in GRUB sounds ugly and 
+dangerous pontentially.
 
-People often tend to think about software quality, but the really important 
-thing in services is the maintenance. It is surely easy to set up a server, 
-but it is very tough to maintain such a server for years (especially without 
-being paid), dealing with hardware and software failures, answering silly 
-questions, taking care of vulnerabilities, and so on.
+I have already reported this bug to Apple, but they have never responded. So I 
+assume that this bug is still remaining, and the only practical solution is 
+for us to provide a workaround.
 
-gnu.org is maintained. It is financially supported. Even if the software is 
-far from the best, you should use it. If you are not satisfied, improve 
-savane rather than going away.
-
-You might want to think of another web site. But is there any good alternative 
-to savannah, from the viewpoint of functions as well as software freedom? And 
-is there any good reason that we, a part of the GNU project, would like to 
-abandone savannah and move away to anything else?
-
-Please consider my words carefully, before proposing not using savannah.
-
-(The wiki is exceptional, but as you might know, I was working on implementing 
-wiki support in savane some years ago, but I could not finish it due to lack 
-of time. If anybody can finish it, I would be happy to throw away our own 
-wiki site, and move to savannah.)
+The question is, if we can use any existing code as the base. Apple's firmware 
+uses Intel's Sample Implementation, and the license term is suspicious for 
+me, with regard to GPL compatibility. Possibly it would be better to ask a 
+lawyer at FSF if we can reuse it.
 
 Okuji
 
