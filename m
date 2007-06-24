@@ -1,44 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I2KcX-00030w-3w
-	for mharc-grub-devel@gnu.org; Sun, 24 Jun 2007 01:26:45 -0400
+	id 1I2Muu-0008Rt-NZ
+	for mharc-grub-devel@gnu.org; Sun, 24 Jun 2007 03:53:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I2KcU-00030J-Ll
-	for grub-devel@gnu.org; Sun, 24 Jun 2007 01:26:42 -0400
+	id 1I2Mut-0008RW-6y
+	for grub-devel@gnu.org; Sun, 24 Jun 2007 03:53:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I2KcT-0002y2-Ou
-	for grub-devel@gnu.org; Sun, 24 Jun 2007 01:26:42 -0400
+	id 1I2Mur-0008RC-R4
+	for grub-devel@gnu.org; Sun, 24 Jun 2007 03:53:50 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I2KcT-0002xi-L0
-	for grub-devel@gnu.org; Sun, 24 Jun 2007 01:26:41 -0400
-Received: from m15-111.126.com ([220.181.15.111])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1I2KcS-00053Q-D1
-	for grub-devel@gnu.org; Sun, 24 Jun 2007 01:26:41 -0400
-Received: from localhost (unknown [123.49.201.18])
-	by smtp1 (Coremail) with SMTP id wKjJCx0AaR6LAH5Gx47PAg==.63487S2;
-	Sun, 24 Jun 2007 13:26:35 +0800 (CST)
-Date: Sun, 24 Jun 2007 13:26:16 +0800
-From: Bean <bean123@126.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070624052616.GA8516@ws3.vdp.com>
-References: <8c0c43de0706232131t48e63e45jf99963529a2f2304@mail.gmail.com>
-	<20070624045135.GA8487@ws3.vdp.com>
-	<8c0c43de0706232200h73f5d857t3cb4fae3f655ddbb@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I2Mur-0008R9-Kg
+	for grub-devel@gnu.org; Sun, 24 Jun 2007 03:53:49 -0400
+Received: from pne-smtpout4-sn2.hy.skanova.net ([81.228.8.154])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1I2Mur-000449-3o
+	for grub-devel@gnu.org; Sun, 24 Jun 2007 03:53:49 -0400
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn2.hy.skanova.net
+	(7.2.075) id 45B62169007835FD for grub-devel@gnu.org;
+	Sun, 24 Jun 2007 09:53:45 +0200
+Message-ID: <467E2314.5010200@nic.fi>
+Date: Sun, 24 Jun 2007 10:53:56 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.4 (Windows/20070604)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8c0c43de0706232200h73f5d857t3cb4fae3f655ddbb@mail.gmail.com>
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUj5AFxVCF77xC6IxKo4
-	kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWlx4CE17CEb7AF
-	67AKxVWUJVWUXwCjxxvEw4Wle4C267I2x7xF54xIwI1lYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
-	4l4x8a6c8ajcxJMcIj6I8E87Iv67AKxVWUJVW8JwAFxVCaYxvI4VCIwcAKzIAtMxkI7II2
-	jI8vz4vEwIxGrwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UM7AC8VAFwI0_Jr0_Gr1lb4
-	IE77IF4wAFIxvE14AKwVWUJVWUGwAqx4xG64xvF2IEw4CE5I8CrVC2j2Wlc7Ca8VAvwVAK
-	O7xYrVA2I41lb7Iv0xC_ArUanT9S1TB71UUUUUUa7-sFnT9fnUUI43ZEXa7IU1-eOJUUUU
-	UFnT9fnsW5prWfAr4DZryDXr18uFWUJw13AoXrpw4xXoZ3K3WSga18Kr18Ja4UCr1UA3Wx
-	XF1Sg343Wr1DXrn5XFWDJrZ0y3sxtws0g3929ryfKa1DGa4xAayrZ3Z2qFn7=
-X-detected-kernel: Linux 2.4-2.6
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <8c0c43de0706232131t48e63e45jf99963529a2f2304@mail.gmail.com>
+In-Reply-To: <8c0c43de0706232131t48e63e45jf99963529a2f2304@mail.gmail.com>
+X-Enigmail-Version: 0.95.1
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Solaris 8 (1)
 Subject: Re: Loading boot image retrieved from CD-ROM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,33 +42,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Jun 2007 05:26:43 -0000
+X-List-Received-Date: Sun, 24 Jun 2007 07:53:51 -0000
 
-On Sun, Jun 24, 2007 at 01:00:13AM -0400, Alex Roman wrote:
-> On 24/06/07, Bean <bean123@126.com> wrote:
-> >Maybe the image overwrites code in statrt.S after it's copied to 0x7c00. To
-> >verify, you can print the address of function like grub_eltorito_boot,
-> >grub_gate_a20 and prot_to_real, see if they're within range of 0x7c00 to
-> >0x7c00 + image length.
+Alex Roman wrote:
+> Hello,
 > 
-> I don't have access from C code to grub_gate_a20 or prot_to_real
-> (unless I don't include the right header files)... However
-> grub_eltorito_boot ends up being at address 0x872c
+> As you may recall, I'm working on the Google Summer of Code project to
+> enable GRUB2 to boot off CDs.
 > 
-> I happen to copy 4 sectors, 2048 bytes each, so it would definitely
-> overwrite the code for grub_eltorito_boot.
+> I can now read boot images from CDs using int 13h BIOS calls :) And
+> I've confirmed I'm actually reading the ISOLINUX image because I can
+> perform some manual disassembly and it matches what I see in the
+> ISOLINUX source code :)
+
 > 
-> So, what do I do in this case? The eltorito specs say the code should
-> reside at segment 7c0h...
+> The problem is that QEMU freezes when I call the asm function. Was
+> wondering if anyone could take a quick look at the function to see if
+> I'm doing anything wrong, or if someone could suggest how to best
+> debug this issue...
 
-Here is a possible solution. First, copy the image to 0x7c00 + N, when N is
-large enough so that the image wouldn't overwrite any necessary function in
-startup.S. After transition to real mode with prot_to_real, copy a trunk
-funtion to somewhere below 0x7C00, and jump to that function. Then, copy
-image from 0x7c00+N back to 0x7c00, and finally jump to 0x7c00.
+Sorry not having the time to test out PXE boot in vmware. Actually I
+didn't event discover way to do PXE boot without setting up required
+server software.... Anyway please provide floppy disk image next time ;)
 
--- 
-Bean <bean123@126.com>
+Back to your issue. What BIOS call did you use? I am asking this because
+if you did end up using packet calls then it might not work for ISOLINUX
+as it most likely uses emulated reads. And might need drive remapping. I
+have faint memory that some register needs to contain drive number being
+booted. And now you have zeroed almost everything. Anyway. Best to make
+custom image so that you know that you have booted it and not to quess
+that perhaps something is happening :) You could easily make 512 bytes
+image that does something like printing something to screen or so.
 
+Here is a wiki link about memory map:
+http://grub.enbug.org/MemoryMap
 
 
