@@ -1,44 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I2Jce-0007K7-3e
-	for mharc-grub-devel@gnu.org; Sun, 24 Jun 2007 00:22:48 -0400
+	id 1I2Jku-0002hh-8M
+	for mharc-grub-devel@gnu.org; Sun, 24 Jun 2007 00:31:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I2Jcc-0007Jz-6u
-	for grub-devel@gnu.org; Sun, 24 Jun 2007 00:22:46 -0400
+	id 1I2Jks-0002gB-9I
+	for grub-devel@gnu.org; Sun, 24 Jun 2007 00:31:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I2Jca-0007IQ-JI
-	for grub-devel@gnu.org; Sun, 24 Jun 2007 00:22:44 -0400
+	id 1I2Jkq-0002eR-D4
+	for grub-devel@gnu.org; Sun, 24 Jun 2007 00:31:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I2Jca-0007IN-DW
-	for grub-devel@gnu.org; Sun, 24 Jun 2007 00:22:44 -0400
-Received: from m15-112.126.com ([220.181.15.112])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1I2JcZ-0007Z6-1B
-	for grub-devel@gnu.org; Sun, 24 Jun 2007 00:22:44 -0400
-Received: from localhost (unknown [123.49.201.18])
-	by smtp2 (Coremail) with SMTP id wKjJDLAL1wSN8X1Gks6aAw==.22387S2;
-	Sun, 24 Jun 2007 12:22:37 +0800 (CST)
-Date: Sun, 24 Jun 2007 12:22:18 +0800
-From: Bean <bean123@126.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070624042218.GA8436@ws3.vdp.com>
-References: <46752D5B.1000001@nic.fi> <87abuqomkl.fsf@xs4all.nl>
-	<20070623143127.GA2433@ws3.vdp.com> <87645eohbj.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I2Jkq-0002eO-AT
+	for grub-devel@gnu.org; Sun, 24 Jun 2007 00:31:16 -0400
+Received: from ug-out-1314.google.com ([66.249.92.171])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex.roman@gmail.com>) id 1I2Jkp-0008Jw-Tj
+	for grub-devel@gnu.org; Sun, 24 Jun 2007 00:31:16 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so1210897ugf
+	for <grub-devel@gnu.org>; Sat, 23 Jun 2007 21:31:14 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=OzrPIJvcPBDMo3PLNby5DZSw0ERlIwSO4BmlmoDfDyGsYb8CT148aNa/nvTM5vESNEFux+3E9H1IWdV159MABmhVc3aWrqWUKRrGRG1Y3ovlioRZgBMx1c31vA7Hg6jW1TsXPYEb90yuCDC4DOv2sIjzesbRqNfPcfe9BD+QzcI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=FodWHJMUcPNRzYB0xc26KZ+DEzsGMifuGufQLS1nZTq8OftHOOJMwdDNgInZU6XDfdBDZJoDRiX64pl1XizhDbAU5H3Ckb1R3qMA8dAeesjlmtgjlREFY9qyU+T6+rGlATERsYoxGoqrvWlBMnkM8yILBvMEQc4XfsdsaL785cc=
+Received: by 10.78.56.19 with SMTP id e19mr2094550hua.1182659474042;
+	Sat, 23 Jun 2007 21:31:14 -0700 (PDT)
+Received: by 10.78.197.16 with HTTP; Sat, 23 Jun 2007 21:31:14 -0700 (PDT)
+Message-ID: <8c0c43de0706232131t48e63e45jf99963529a2f2304@mail.gmail.com>
+Date: Sun, 24 Jun 2007 00:31:14 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <87645eohbj.fsf@xs4all.nl>
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUjbAFxVCF77xC6IxKo4
-	kEV4ylnxkEFVAIw20F6cxK64vIFxWlx4CE17CEb7AF67AKxVWUJVWUXwCjxxvEw4Wle4C2
-	67I2x7xF54xIwI1lYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4l4x8a6c8ajcxJMcIj6I8E87Iv67
-	AKxVWUJVW8JwAFxVCaYxvI4VCIwcAKzIAtMxkI7II2jI8vz4vEwIxGrwCY02Avz4vE14v_
-	Gryl14x267AKxVWUJVW8JwAYFVCjjxCrM7CIcVAFz4kK6r1j6r18Mc02F40EFcxC0VAKzV
-	Aqx4xG6I80ewCY1Ik26cxK620vw7xCY7Wlc7Ca8VAvwVCjb41lb7Iv0xC_CrUanT9S1TB7
-	1UUUUUUa7-sFnT9fnUUI43ZEXa7IUYj9aPUUUUUFnT9fnV15pF1fCrW7Kr47Zw1UCF4xAF
-	1rXoXrpr45KFb_XrZ2y34kJw45CFs2qw129rWYvF4UGwsxJ34DXw1UX3WYyF9Yk39xCr92
-	yryvvr13XF42yrZ0krn5twnrZw1av
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: status update for grub 2 developments?
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Loading boot image retrieved from CD-ROM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,109 +47,101 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Jun 2007 04:22:46 -0000
+X-List-Received-Date: Sun, 24 Jun 2007 04:31:18 -0000
 
-Some bugs I found on scripting.
+Hello,
 
-1. token parser
+As you may recall, I'm working on the Google Summer of Code project to
+enable GRUB2 to boot off CDs.
 
-echo aa"bb"
-aabb
-(correct)
+I can now read boot images from CDs using int 13h BIOS calls :) And
+I've confirmed I'm actually reading the ISOLINUX image because I can
+perform some manual disassembly and it matches what I see in the
+ISOLINUX source code :)
 
-echo aa"bb"cc
-aabb
-(cc is lost)
+The problem is now booting them. From what I've gathered from the
+specs, I'm supposed to load the bootable image at address 0x7c00,
+clear the segments (-code segment) and perform a long jump (to set the
+code segment) at address 0x7c00 using segment 0x7c0 and offset 0x0.
 
-echo aa$prefix
-aa (hd0,1)/boot/grub
-(should be one token)
+Now, I can't read the bootable image directly at 0x7c00, so what I do
+is I read it in GRUB_MEMORY_MACHINE_SCRATCH_ADDR + a small offset I
+use for some structures. Then I have a function in startup.S which
+will copy from that address, into 0x7c00 and then start executing the
+image.
 
-echo $prefix/grub.cfg
-(hd0,1)/boot/grub /grub.cfg
-(should be one token)
+The problem is that QEMU freezes when I call the asm function. Was
+wondering if anyone could take a quick look at the function to see if
+I'm doing anything wrong, or if someone could suggest how to best
+debug this issue...
 
-The problem here is that when a variable is mixed with text, the token breaks.
-I think this is also the reason why set doesn't work with variable.
+Thanks in advance!
 
-set AA=1
-set BB=$AA
+Here is the function:
 
-will expand to
+--start--
+/*
+ *  void grub_eltorito_boot (int drive, void *buf, int size)
+ *
+ *  This starts an eltorito boot image from 0:7c00h
+ */
 
-set AA=1
-set BB= 1
+FUNCTION(grub_eltorito_boot)
+	pushl	%eax
+    pushl   %edx
+    pushl   %ecx
 
-Thereforce the value of BB is empty instead of 1.
+	call	EXT_C(grub_dl_unload_all)
 
-2. function
+	/* set up to pass boot drive */
+	popl	%edx
 
-There are a lot of problem with function.
+    /* address in %ebx */
+    popl    %ebx
 
-I put this in grub.cfg:
+    /* count in %ecx */
+    popl    %ecx
 
-function aa {
-  set AA=gfxterm
-  insmod $AA
-}
+    /* must move image to 0x07c0:0 */
+    movw    $0x07c0,  %ax
+    movw    %ax, %es
+    xorw    %ax, %ax
+    movw    %ax, %di
 
-And grub goes into an infinite loop:
-syntax error
-Incorrect command
-syntax error
-Incorrect command
-...
+    pushl   %ebx
 
-But if I rewrite the function as
-function aa {
-  set AA=gfxterm
-  insmod ${AA}
-}
+    /* offset to move from in  %si */
+    andw    $0xf, %bx
+    movw    %bx, %si
 
-It display the menu properly.
+    /* segment to move from in %ds */
+    popl    %ebx
+    shrl    $4, %ebx
+    movw    %bx, %ds
 
-Howerver, when I go to the grub console, and enter aa, it says:
+    /* move image */
+    rep
+    movsb
 
-error: unknown command `aa'
 
-and lsmod shows no gfxterm module.
+	/* Turn off Gate A20 */
+	xorl	%eax, %eax
+	call	EXT_C(grub_gate_a20)
+	
+	call	prot_to_real
+	.code16
+    xorw    %ax, %ax
+    movw    %ax, %ds
+    movw    %ax, %es
+    movw    %ax, %fs
+    movw    %ax, %gs
+    movw    %ax, %ss
+    ljmp    $0x07c0,$0
+	.code32
+--end--
 
-If I use aa before the first menuentry, the menu is not even displayed !
-
-I put anothe function in grub.cfg:
-function bb {
-  ls (hd0,1)/
-}
-
-enter console mode, enter bb:
-error: unknown command `ls'
-
-After this, ls command will fail.
-
-Howerver, if I use ls before bb, it says:
-error: unknow device
-
-Later use of the ls command works.
-
-Note: ls is not bundled in core.img.
-
-Another function:
-function cc {
-  set AA=1
-  echo ${AA}
-}
-
-This is similar to the bb example. If I use echo before cc, it says:
-1
-error: unknown command `cc'
-
-If I use cc directly, it says:
-error: unknow command `echo'
-
-And later use of echo will fail.
 
 -- 
-Bean <bean123@126.com>
-
+Alex Roman <alex.roman@gmail.com>
 
 
