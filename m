@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I37La-0000NP-Nj
-	for mharc-grub-devel@gnu.org; Tue, 26 Jun 2007 05:28:30 -0400
+	id 1I3Dmu-0002j6-Kc
+	for mharc-grub-devel@gnu.org; Tue, 26 Jun 2007 12:21:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I37LY-0000MQ-FM
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 05:28:28 -0400
+	id 1I3Dms-0002ig-VR
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 12:21:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I37LW-0000Li-OU
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 05:28:27 -0400
+	id 1I3Dmr-0002i4-HL
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 12:21:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I37LW-0000Ld-CW
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 05:28:26 -0400
-Received: from os.inf.tu-dresden.de ([141.76.48.99])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <adam@os.inf.tu-dresden.de>) id 1I37LV-0005wu-Ro
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 05:28:26 -0400
-Received: from erwin.inf.tu-dresden.de ([141.76.48.80])
-	by os.inf.tu-dresden.de with esmtps (TLSv1:AES256-SHA:256) (Exim 4.67)
-	id 1I37LR-000133-Nu
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 11:28:21 +0200
-Received: from adam by erwin.inf.tu-dresden.de with local (Exim 4.63)
-	(envelope-from <adam@erwin.inf.tu-dresden.de>) id 1I37LR-0003Yq-GX
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 11:28:21 +0200
-Date: Tue, 26 Jun 2007 11:28:21 +0200
-From: Adam Lackorzynski <adam@os.inf.tu-dresden.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I3Dmr-0002i1-Ax
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 12:21:05 -0400
+Received: from ug-out-1314.google.com ([66.249.92.169])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <shirishag75@gmail.com>) id 1I3Dmq-0007sj-UZ
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 12:21:05 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so144013ugf
+	for <grub-devel@gnu.org>; Tue, 26 Jun 2007 09:21:03 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=HxLG/hPxXxHX0VjgIYwFUyP1MZhXvr4Qz1PmnwWO3DGjO3QaA5f3OF9SbYPmBSHcNr9A8mxrgu/lifJ7/eCS54ZnjgMaHXx/dghjfJrGqSIU7kQF+upxyO/Ui6DebyIlPvxEHZ6pzgYJnuDSzvG/tRPgLzjuQfJWNiYr94J4zis=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=rfXqmfeKBq2HC8fyc1pfsb8DWns6iwYNlB1RyLIbU94kp1axbPgS9EPrb3BkxH96xYsoPU5rbAqZ5guev9rq0wTQ6hr9jNCR5pMp173dE9zA483zWgB3t1TtRVJMSzphqUlJw0Ii+Vg4DtcB0xmhGd/Vg57EW+E5CzYRQFgzyG4=
+Received: by 10.78.193.5 with SMTP id q5mr3210273huf.1182874863344;
+	Tue, 26 Jun 2007 09:21:03 -0700 (PDT)
+Received: by 10.78.90.10 with HTTP; Tue, 26 Jun 2007 09:21:03 -0700 (PDT)
+Message-ID: <511f47f50706260921o7c2b99c8nd277ce492da6c984@mail.gmail.com>
+Date: Tue, 26 Jun 2007 21:51:03 +0530
+From: shirish <shirishag75@gmail.com>
 To: grub-devel@gnu.org
-Message-ID: <20070626092821.GD14071@os.inf.tu-dresden.de>
-References: <20070626055844.GA29262@aragorn>
-	<20070626090126.GA2579@ws3.vdp.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20070626090126.GA2579@ws3.vdp.com>
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: netboot
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: GRUB 2 documentation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,58 +47,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Jun 2007 09:28:28 -0000
+X-List-Received-Date: Tue, 26 Jun 2007 16:21:07 -0000
 
+Hi all,
+      I see this bug
+http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=333516 about
+documentation , what is the status of that, we are waiting for grub 2
+to hit stable before the documentation is written or what?
 
-On Tue Jun 26, 2007 at 17:01:26 +0800, Bean wrote:
-> On Tue, Jun 26, 2007 at 07:58:44AM +0200, Robert Millan wrote:
-> > 
-> > In the wiki there's a link titled "GRUB2 netboot development" that points
-> > to:
-> > 
-> >   http://www.inma.ucl.ac.be/~guffens/grub2_netboot/index.html
-> > 
-> >   (broken link)
-> > 
-> > Anyone knows what did this contain?  Is there uncommitted work for network
-> > support there?  Who's guffens?
-> 
-> I found an old article on this subject:
-> 
-> http://lists.gnu.org/archive/html/grub-devel/2006-05/msg00020.html
-> 
-> It seems that vincent guffens has ported a glue to bind grub2 and etherboot
-> together. However, it's no longer maintained, and the patch is nowhere to be
-> found.
-> 
-> But porting etherboot to grub2 may not be that difficult after all, we can
-> use the driver from etherboot, and the glue code from Grub Legacy. The problem
-> is etherboot used in Grub Legacy is very old (5.0.5). The data structure has
-> changed a lot since then, so the glue code needs to be modified accordingly.
-> 
-> There is another method, that is to rely on PXE sevice. I have written a
-> PXE driver for grub4dos, it uses real mode service provided by PXE stack to
-> access remote files, for example, to load a kernel from server, uses:
-> 
-> kernel (pd)/vmlinuz
-> init (pd)/initrd
-> 
-> The advantage of this methid is that it doesn't rely on network card, the PXE
-> stack handles difference internally. The disadvantage is that the stack is
-> present only when booting from PXE ROM (hardware rom or software rom from
-> etherboot).
-
-There's also the PXE implementation in my patched grub1 version:
-
-http://os.inf.tu-dresden.de/~adam/grub/0.97/
-
-The grub-0.97-os.3.README has some more infos, version os.5 is the current
-released version.
-
-
-Adam
+Cheers!
 -- 
-Adam                 adam@os.inf.tu-dresden.de
-  Lackorzynski         http://os.inf.tu-dresden.de/~adam/
+          Shirish Agarwal
+  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
+
+065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
 
 
