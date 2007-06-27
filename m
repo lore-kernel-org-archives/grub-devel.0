@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I3MoS-00059U-K5
-	for mharc-grub-devel@gnu.org; Tue, 26 Jun 2007 21:59:20 -0400
+	id 1I3N7C-0003S8-Jw
+	for mharc-grub-devel@gnu.org; Tue, 26 Jun 2007 22:18:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I3MoQ-00059K-Il
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 21:59:18 -0400
+	id 1I3N7A-0003RU-OC
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 22:18:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I3MoN-000598-6Z
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 21:59:17 -0400
+	id 1I3N79-0003RE-GT
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 22:18:40 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I3MoN-000595-1i
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 21:59:15 -0400
-Received: from m15-113.126.com ([220.181.15.113])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I3N79-0003RB-Dj
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 22:18:39 -0400
+Received: from m15-112.126.com ([220.181.15.112])
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1I3MoL-0004IR-G5
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 21:59:14 -0400
+	(envelope-from <bean123@126.com>) id 1I3N77-0006q6-S7
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 22:18:39 -0400
 Received: from localhost (unknown [218.240.203.231])
-	by smtp5 (Coremail) with SMTP id wKjJDbCLA6VgxIFGJCYwBA==.33124S2;
-	Wed, 27 Jun 2007 09:58:56 +0800 (CST)
-Date: Wed, 27 Jun 2007 09:58:38 +0800
+	by smtp2 (Coremail) with SMTP id wKjJDLBLkAH+yIFGHgdOBQ==.63685S2;
+	Wed, 27 Jun 2007 10:18:39 +0800 (CST)
+Date: Wed, 27 Jun 2007 10:18:09 +0800
 From: Bean <bean123@126.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070627015838.GA2686@ws3.vdp.com>
+Message-ID: <20070627021809.GA2701@ws3.vdp.com>
 References: <511f47f50706261248i1d924e4ej4f6f89e04a2463e6@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 In-Reply-To: <511f47f50706261248i1d924e4ej4f6f89e04a2463e6@mail.gmail.com>
 User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTL7C26xCjj4IEI4klw4CSww
-	CY02Avz4vE14v_KwAac4AC62xK8xCEY4vEwIxC4wC2zVAF1VAY17CE14v26r1j6r15Mx02
-	cVAKzwASzI0EjI02j7AqF2xKxwAv7VC0I7IYx2IY67AKxVWUJVWUGwCF72vE52k0Y41lYx
-	0Ex4A2jsIE14v26r1j6r4UM7C26IkvcIIF6IxKo4kEV4ylc2IjII80xcxEwVAKI48JM7AC
-	8VAFwI0_Jr0_Gr1lb4IE77IF4wAFIxvE14AKwVWUJVWUGwAqx4xG64xvF2IEw4CE5I8CrV
-	C2j2Wlb7Iv0xC_trUanT9S1TB71UUUUUUa7-sFnT9fnUUI43ZEXa7IUnmhF7UUUUUFnT9f
-	nUU==
+X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUjokFxVCF77xC6IxKo4
+	kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWlx4CE17CEb7AF
+	67AKxVWUJVWUXwCjxxvEw4Wle4C267I2x7xF54xIwI1lYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4l4x8a6c8ajcxJMcIj6I8E87Iv67AKxVWUJVW8JwAFxVCaYxvI4VCIwcAKzIAtMxkIecxE
+	wVAFwVW8JwCY0x0Ix7I2Y4AK64vIr41lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JwAFF2
+	0E14v26r1j6r4UM7kC6x804xWl1IIY67AEw4v_Jr0_Jr4l5I8CrVACY4xI64kE6c02F40E
+	x7xfMxkFs20EY4vE8sxKj4xv1wAYjsxI4VWDJjkaLaAFLSUrUUUUUjvjm3AaLaJ3UjIFyT
+	uYvjxUqItCDUUUUUAaLaJaTrg_Wr48ArW5KrWxZw1xurWfuryDp5X_CrykpFW3KasY9anr
+	J3ZIvFn7XwnrKr18Z3yfXw1xWw45Kw15ZF98Wr9xuF4fJa1UKrZ5Za1fXrW3XFWftry3AF
+	48AaD==
 X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: GRUB 2 does not show new kernel :(
 X-BeenThere: grub-devel@gnu.org
@@ -48,7 +51,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jun 2007 01:59:18 -0000
+X-List-Received-Date: Wed, 27 Jun 2007 02:18:40 -0000
 
 On Wed, Jun 27, 2007 at 01:18:41AM +0530, shirish wrote:
 > Hi all,
@@ -62,8 +65,14 @@ On Wed, Jun 27, 2007 at 01:18:41AM +0530, shirish wrote:
 > 
 > Cheers !
 
-Currently, the script engine of grub2 doesn't support comment line ! Just
-remove any line that starts with #, and you should be fine.
+Another possible cause is that your font file is missing. In that case,
+remove the following lines:
+
+font (hd1,1)/usr/share/grub/unifont.pff
+set gfxmode=640x480
+insmod gfxterm
+insmod vbe
+terminal gfxterm
 
 -- 
 Bean
