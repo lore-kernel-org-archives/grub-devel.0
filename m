@@ -1,44 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I3RCQ-0002ce-Rb
-	for mharc-grub-devel@gnu.org; Wed, 27 Jun 2007 02:40:22 -0400
+	id 1I3Vod-0000cy-LD
+	for mharc-grub-devel@gnu.org; Wed, 27 Jun 2007 07:36:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I3RCI-0002WW-8Q
-	for grub-devel@gnu.org; Wed, 27 Jun 2007 02:40:14 -0400
+	id 1I3Vob-0000YX-Rd
+	for grub-devel@gnu.org; Wed, 27 Jun 2007 07:36:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I3RCC-0002ST-RY
-	for grub-devel@gnu.org; Wed, 27 Jun 2007 02:40:10 -0400
+	id 1I3Voa-0000UZ-9H
+	for grub-devel@gnu.org; Wed, 27 Jun 2007 07:36:05 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I3RCC-0002SL-JS
-	for grub-devel@gnu.org; Wed, 27 Jun 2007 02:40:08 -0400
-Received: from m15-113.126.com ([220.181.15.113])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I3Voa-0000UK-2g
+	for grub-devel@gnu.org; Wed, 27 Jun 2007 07:36:04 -0400
+Received: from m15-112.126.com ([220.181.15.112])
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1I3RCA-0000JQ-Ro
-	for grub-devel@gnu.org; Wed, 27 Jun 2007 02:40:08 -0400
-Received: from localhost (unknown [123.49.170.139])
-	by smtp5 (Coremail) with SMTP id wKjJDbBr+QFABoJGEEBXBA==.62783S2;
-	Wed, 27 Jun 2007 14:40:01 +0800 (CST)
-Date: Wed, 27 Jun 2007 14:39:35 +0800
+	(envelope-from <bean123@126.com>) id 1I3VoY-0002hG-Ch
+	for grub-devel@gnu.org; Wed, 27 Jun 2007 07:36:03 -0400
+Received: from localhost (unknown [121.201.44.195])
+	by smtp2 (Coremail) with SMTP id wKjJDLD73gShS4JG7y6LBQ==.28026S2;
+	Wed, 27 Jun 2007 19:36:02 +0800 (CST)
+Date: Wed, 27 Jun 2007 19:35:23 +0800
 From: Bean <bean123@126.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070627063935.GA2440@ws3.vdp.com>
-References: <511f47f50706262325p7b97f960m8e65fc87ae9d59da@mail.gmail.com>
+Message-ID: <20070627113523.GA16441@ws3.vdp.com>
+References: <20070625121637.GA19912@ws3.vdp.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/mixed; boundary="HlL+5n6rz5pIUxbD"
 Content-Disposition: inline
-In-Reply-To: <511f47f50706262325p7b97f960m8e65fc87ae9d59da@mail.gmail.com>
+In-Reply-To: <20070625121637.GA19912@ws3.vdp.com>
 User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUjz8FxVCF77xC6IxKo4
-	kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWlx4CE17CEb7AF
-	67AKxVWUJVWUXwCjxxvEw4Wle4C267I2x7xF54xIwI1lYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
-	4l4x8a6c8ajcxJMcIj6I8E87Iv67AKxVWUJVW8JwAFxVCaYxvI4VCIwcAKzIAtMxkIecxE
-	wVAFwVW8AwCY0x0Ix7I2Y4AK64vIr41lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JwAFF2
-	0E14v26r1j6r4UM7kC6x804xWl1IIY67AEw4v_Jr0_Jr4l5I8CrVACY4xI64kE6c02F40E
-	x7xfMxkFs20EY4vEwck0b40E8IxJMxkFs20EY4vE77kJM7k0a2IF6FyUn29KB7ZKAUJUUU
-	UUnxnvy29KBjDU0xZFpf9x07bohLnUUUUU129KBjvJXoW7uw45Jr48KF17Zr1DGw18uFg_
-	yoW8Aw45pFWUJFZ09Fy7Jw1xA34xCw4xKa1F9ry8Gay5Kw1Ut34jy3Z0gF1qkF4xur4jqa
-	9rGFs3AF1jy3WYgrWvyr9YqaD==
+X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTg7C26xCjj4IEI4klw4CSww
+	Aac4AC62xK8xCEY4vEwIxC4wC2zVAF1VAY17CE14v26r1j6r15Mx02cVAKzwASzI0EjI02
+	j7AqF2xKxwAv7VC0I7IYx2IY67AKxVWUJVWUGwCF72vE52k0Y41lYx0Ex4A2jsIE14v26r
+	1j6r4UM7C26IkvcIIF6IxKo4kEV4ylc2IjII80xcxEwVAKI48JM7AC8VAFwI0_Jr0_Gr1l
+	b4IE77IF4wAFIxvE14AKwVWUJVWUGwAqx4xG64xvF2IEw4CE5I8CrVC2j2Wlb7Iv0xC_Cr
+	UanT9S1TB71UUUUUUa7-sFnT9fnUUI43ZEXa7IUnDCztUUUUUFnT9fnUU==
 X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: GRUB 2 does not show new kernel :(
+Subject: Re: [PATCH] bug fix for scripting (update 2)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,68 +47,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jun 2007 06:40:17 -0000
+X-List-Received-Date: Wed, 27 Jun 2007 11:36:06 -0000
 
-On Wed, Jun 27, 2007 at 11:55:07AM +0530, shirish wrote:
-> Hi all,
->       Mr. Bean (chuckles knowing a different bean :) ) , first of all
-> thank you for your time. You are right as far as unifont.pff is
-> concerned.  I just did a search and saw that unifont is not installed.
-> Have installed it now. But still the same issue is there.
-> 
-> btw I have two hard disks :-
-> 
-> shirish@ubuntu:~$ sudo fdisk -l
-> [sudo] password for shirish:
-> 
-> Disk /dev/sda: 160.0 GB, 160041885696 bytes
-> 255 heads, 63 sectors/track, 19457 cylinders
-> Units = cylinders of 16065 * 512 = 8225280 bytes
-> 
->   Device Boot      Start         End      Blocks   Id  System
-> /dev/sda1   *           1        1912    15358108+   7  HPFS/NTFS
-> /dev/sda2            1913       19457   140930212+   f  W95 Ext'd (LBA)
-> /dev/sda5            1913        6083    33503526    7  HPFS/NTFS
-> /dev/sda6            6084       10254    33503526    7  HPFS/NTFS
-> /dev/sda7           10255       14425    33503526    7  HPFS/NTFS
-> /dev/sda8           14426       18596    33503526    7  HPFS/NTFS
-> /dev/sda9           18597       19457     6915951    7  HPFS/NTFS
-> 
-> Disk /dev/sdb: 80.0 GB, 80060424192 bytes
-> 255 heads, 63 sectors/track, 9733 cylinders
-> Units = cylinders of 16065 * 512 = 8225280 bytes
-> 
->   Device Boot      Start         End      Blocks   Id  System
-> /dev/sdb1   *           1        1216     9767488+  83  Linux
-> /dev/sdb2            1217        9483    66404677+  83  Linux
-> /dev/sdb3            9484        9733     2008125   82  Linux swap / Solaris
-> 
-> Another thing, is not written in /boot/grub/grub.cfg not to alter stuff ?
-> 
-> #
-> # DO NOT EDIT THIS FILE
-> #
-> # It is automaticaly generated by /usr/sbin/update-grub using
-> templates from /etc/grub.d
-> # and settings from /etc/default/grub
-> #
-> 
-> Please lemme know what is to be done & will try accordingly.
-> 
 
-I recommend that you remove these lines:
+--HlL+5n6rz5pIUxbD
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-font (hd1,1)/usr/share/grub/unifont.pff
-set gfxmode=640x480
-insmod gfxterm
-insmod vbe
-terminal gfxterm
+New update: 
+Reset error number before returning from grub_script_execute_cmdline.
 
-You will enter text mode, but this is not an issue since you're not using
-any non ascii characters.
+This will solve the problem that the menu is not displayed when some command
+fails.
 
 -- 
 Bean
+
+--HlL+5n6rz5pIUxbD
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: attachment; filename="grub2-parser-u2-2.diff"
+
+	* normal/execute.c (grub_script_execute_cmdline): Reset error number
+	before returning from grub_script_execute_cmdline.
+
+
+Index: normal/execute.c
+===================================================================
+RCS file: /sources/grub/grub2/normal/execute.c,v
+retrieving revision 1.4
+diff -u -r1.4 execute.c
+--- normal/execute.c	28 May 2006 21:58:34 -0000	1.4
++++ normal/execute.c	27 Jun 2007 11:27:13 -0000
+@@ -119,7 +124,8 @@
+ 	      grub_errno = GRUB_ERR_NONE;
+ 	    }
+ 	  grub_free (assign);
+-	  return 0;
++	  ret = grub_errno;
++	  goto quit;
+ 	}
+     }
+ 
+@@ -168,9 +174,11 @@
+     grub_free (args[i]);
+   grub_free (args);
+ 
++quit:
+   grub_sprintf (errnobuf, "%d", ret);
+   grub_env_set ("?", errnobuf);
+ 
++  grub_errno = 0;
+   return ret;
+ }
+ 
+
+--HlL+5n6rz5pIUxbD--
 
 
 
