@@ -1,28 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I3HtT-0004xb-74
-	for mharc-grub-devel@gnu.org; Tue, 26 Jun 2007 16:44:11 -0400
+	id 1I3MSe-0005hm-Ib
+	for mharc-grub-devel@gnu.org; Tue, 26 Jun 2007 21:36:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I3HtQ-0004xW-Lp
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 16:44:08 -0400
+	id 1I3MSb-0005hC-WE
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 21:36:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I3HtO-0004xK-Ap
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 16:44:07 -0400
+	id 1I3MSa-0005gs-Ft
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 21:36:44 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I3HtO-0004xH-57
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 16:44:06 -0400
-Received: from uruk.org ([71.39.5.49]) by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <erich@uruk.org>) id 1I3HtN-0003gO-N0
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 16:44:05 -0400
-Received: from [127.0.0.1] (helo=uruk) by uruk.org with esmtp (Exim 4.60)
-	(envelope-from <erich@uruk.org>) id 1I3HtK-0002VE-0l
-	for grub-devel@gnu.org; Tue, 26 Jun 2007 13:44:02 -0700
-To: grub-devel@gnu.org
-Date: Tue, 26 Jun 2007 13:44:02 -0700
-From: Erich Boleyn <erich@uruk.org>
-Message-Id: <E1I3HtK-0002VE-0l@uruk.org>
-X-detected-kernel: Linux 2.6 (newer, 3)
-Subject: Contribute to GRUB 2 ?
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I3MSa-0005gp-BM
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 21:36:44 -0400
+Received: from ug-out-1314.google.com ([66.249.92.168])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex.roman@gmail.com>) id 1I3MSZ-0001dt-U6
+	for grub-devel@gnu.org; Tue, 26 Jun 2007 21:36:44 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so258890ugf
+	for <grub-devel@gnu.org>; Tue, 26 Jun 2007 18:36:42 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=CbMQ8OCvdAlJqnqBPcsvOtgHdREl9T3HZWZHPRkpJeF3bdUq/8aXJgD9mRIdLejFD25ajzTG1qNVqv0C0BMZxu3DzhT9Qe8ffAn9Lrd8mm+s85IJCc275X3EZXlQaBN2NSCaJ1O6iSeSX4n7Qe5IU+KwcXIbzkvcra48hqgiqG8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=dl1tp+Txa7jx7g/PRqcWx27+BTnPdeQDvIfYDO+Z6jOf7t7ATFKtzTeJEkF3Ou5/sXhVGGJWjEilwi5QRwA9PxZ4leqqAj30v5HvwqlTQwtInL3ZLUbQAEkngDyE+mqugGYlxuFOZc5ayxSm8cznPCCl3CF0hKRdPb9xzPC8IpE=
+Received: by 10.78.193.5 with SMTP id q5mr12621huf.1182908202140;
+	Tue, 26 Jun 2007 18:36:42 -0700 (PDT)
+Received: by 10.78.197.16 with HTTP; Tue, 26 Jun 2007 18:36:42 -0700 (PDT)
+Message-ID: <8c0c43de0706261836j84bdc88q59d166036741e3f5@mail.gmail.com>
+Date: Tue, 26 Jun 2007 21:36:42 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: CD-ROM booting staus update
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -35,31 +47,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Jun 2007 20:44:09 -0000
+X-List-Received-Date: Wed, 27 Jun 2007 01:36:46 -0000
+
+Thought I'd write a little status update on this project.
+
+So far I can:
+ * identify CD-ROM drives
+ * read Eltorito descriptors off the CD
+ * parse Eltorito descriptors, and interpret them
+ * load bootable images from the CD in memory
+
+Currently, the nag is that ISOLINUX at least uses Eltorito Int 13h
+extensions which are not present on the QEMU/Bochs BIOS. And it seems
+they may not be available unless booted from the CD on any system.
+
+So, the only option I see at this point is to write a hook to Int 13h
+which provides the Eltorito Int 13h extensions. I've looked at the
+Smart Boot Manager (http://btmgr.sourceforge.net/) and I saw how they
+do this. They actually use the direct ATAPI interface to talk to the
+CD-ROM drive.
+
+Their code is GPL licensed, but it is written for NASM, not GAS, and
+also it is ~2000 lines of real-mode assembly programming. So, I don't
+neccessarily know if it is desirable to port some of their code to GAS
+so that we may use it...
+
+Would there be any way to write 16 bit code, for real mode, in C, with
+GCC, so that at least part of the Int 13h hook would be a bit more
+maintainable? If not, is it acceptable to write that much code in asm?
 
 
-Greetings all,
+Thank you!
+.. regards!
 
-I've been becoming more interested (and having some more time) to look
-seriously into GRUB development again, and have been following the email
-list for a bit.  I've been working at AMD in CPU architecture/instruction
-set extensions and virtualization, but GRUB calls to me at times, in no
-small part because I still use it extensively in my work.
+PS: I know this has been a little slow going, but I have been doing a
+lot of learning in the process...
 
-Many have done a bunch of work on GRUB 2 and before I annoy some people
-by coming in and commenting on things (my current pet item is the fact
-that there seem to be 2 different config files, one that requires pre-
-processing to make the other, which I kept away from like the plague in
-my old design...  ok, I guess I just made an annoying comment ;-), I
-thought I'd ask what some of the core developers think would be useful
-for me to contribute on...  or who I could talk to about some of the
-core GRUB architectural issues and how/if they are in the plan to be
-resolved, etc.
-
-Thanks all.
-
---
-    Erich Stefan Boleyn     <erich@uruk.org>     http://www.uruk.org/
-"Reality is truly stranger than fiction; Probably why fiction is so popular"
+-- 
+Alex Roman <alex.roman@gmail.com>
 
 
