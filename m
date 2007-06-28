@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I3egX-0001am-HG
-	for mharc-grub-devel@gnu.org; Wed, 27 Jun 2007 17:04:21 -0400
+	id 1I3l8Q-0005Pk-TD
+	for mharc-grub-devel@gnu.org; Wed, 27 Jun 2007 23:57:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I3egW-0001ZW-F6
-	for grub-devel@gnu.org; Wed, 27 Jun 2007 17:04:20 -0400
+	id 1I3l8O-0005PC-R6
+	for grub-devel@gnu.org; Wed, 27 Jun 2007 23:57:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I3egU-0001Xr-Ud
-	for grub-devel@gnu.org; Wed, 27 Jun 2007 17:04:20 -0400
+	id 1I3l8O-0005Om-0e
+	for grub-devel@gnu.org; Wed, 27 Jun 2007 23:57:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I3egU-0001Xk-QT
-	for grub-devel@gnu.org; Wed, 27 Jun 2007 17:04:18 -0400
-Received: from ik-out-1112.google.com ([66.249.90.179])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <shirishag75@gmail.com>) id 1I3egU-0002ku-9s
-	for grub-devel@gnu.org; Wed, 27 Jun 2007 17:04:18 -0400
-Received: by ik-out-1112.google.com with SMTP id c29so405385ika
-	for <grub-devel@gnu.org>; Wed, 27 Jun 2007 14:04:17 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=Ncfft3sgPrx5tn/S7F0FFZ65hN85kTv01ju0RtMTE9UcRBiaxvpRKN3F8vD5nUky9GGyeegazo4dflpS8q9pVzo4de1XJzEQgfANnV/eofGnBJaLvoVPXFp/uq4t44Wcc5s109vtG9prK4XiSTSLcjrDBmSTv0eu5fblioTp9SU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=QD/806QKRJHH5jMaH+gWbvUtz44BJOgj/Ay1EIzaRINYGVJGYdnyxnCmfE16U9bC8eMTML42H1BWNKtTSvi4WLj4AtlXvS/ylmSjVZw+n9pjFLnCXxTij/YEzFlDo+ohKAcbQ+YLG4+ERrzJLejnJZT9S/ewdRR5uGoe45xETJU=
-Received: by 10.78.193.5 with SMTP id q5mr549532huf.1182978257230;
-	Wed, 27 Jun 2007 14:04:17 -0700 (PDT)
-Received: by 10.78.90.10 with HTTP; Wed, 27 Jun 2007 14:04:17 -0700 (PDT)
-Message-ID: <511f47f50706271404n38b6465av2f05fd67c3d35884@mail.gmail.com>
-Date: Thu, 28 Jun 2007 02:34:17 +0530
-From: shirish <shirishag75@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I3l8N-0005Oj-Q9
+	for grub-devel@gnu.org; Wed, 27 Jun 2007 23:57:31 -0400
+Received: from m15-113.126.com ([220.181.15.113])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <bean123@126.com>) id 1I3l8L-0007yE-NY
+	for grub-devel@gnu.org; Wed, 27 Jun 2007 23:57:31 -0400
+Received: from localhost (unknown [123.49.203.236])
+	by smtp5 (Coremail) with SMTP id wKjJDbAb9wKZMYNG1vrwBA==.7735S2;
+	Thu, 28 Jun 2007 11:57:14 +0800 (CST)
+Date: Thu, 28 Jun 2007 11:56:58 +0800
+From: Bean <bean123@126.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070628035658.GA12179@ws3.vdp.com>
+References: <20070625121637.GA19912@ws3.vdp.com>
+	<20070627113523.GA16441@ws3.vdp.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="y0ulUmNC+osPPQO6"
 Content-Disposition: inline
-X-detected-kernel: Linux 2.6 (newer, 2)
-Subject: Re: GRUB 2 does not show new kernel :( (SOLVED), finally :)
+In-Reply-To: <20070627113523.GA16441@ws3.vdp.com>
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTg7C26xCjj4IEI4klw4CSww
+	Aac4AC62xK8xCEY4vEwIxC4wC2zVAF1VAY17CE14v26r1j6r15Mx02cVAKzwASzI0EjI02
+	j7AqF2xKxwAv7VC0I7IYx2IY67AKxVWUJVWUGwCF72vE52k0Y41lYx0Ex4A2jsIE14v26r
+	1j6r4UM7C26IkvcIIF6IxKo4kEV4ylc2IjII80xcxEwVAKI48JM7AC8VAFwI0_Jr0_Gr1l
+	b4IE77IF4wAFIxvE14AKwVWUJVWUGwAqx4xG64xvF2IEw4CE5I8CrVC2j2Wlb7Iv0xC_Cr
+	UanT9S1TB71UUUUUUa7-sFnT9fnUUI43ZEXa7IUnDCztUUUUUFnT9fnUU==
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: [PATCH] bug fix for scripting (update 3)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,53 +48,336 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Jun 2007 21:04:20 -0000
+X-List-Received-Date: Thu, 28 Jun 2007 03:57:33 -0000
 
-Hi all,
-      Mr. Bean very thankful to you. I just did the following :-
 
-### BEGIN /etc/grub.d/00_header ###
-set default=0
-set timeout=100
-set root=(hd1,1)
+--y0ulUmNC+osPPQO6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-### END /etc/grub.d/00_header ###
-
-### BEGIN /etc/grub.d/10_hurd ###
-### END /etc/grub.d/10_hurd ###
-
-### BEGIN /etc/grub.d/10_linux ###
-menuentry "Debian GNU/Linux, linux 2.6.22-7-generic" {
-	linux	(hd0,1)/boot/vmlinuz-2.6.22-7-generic root=/dev/sdb1 ro
-	initrd	(hd0,1)/boot/initrd.img-2.6.22-7-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.22-7-generic (single-user mode)" {
-	linux	(hd0,1)/boot/vmlinuz-2.6.22-7-generic root=/dev/sdb1 ro single
-	initrd	(hd0,1)/boot/initrd.img-2.6.22-7-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.22-6-generic" {
-	linux	(hd0,1)/boot/vmlinuz-2.6.22-6-generic root=/dev/sdb1 ro
-	initrd	(hd0,1)/boot/initrd.img-2.6.22-6-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.22-6-generic (single-user mode)" {
-	linux	(hd0,1)/boot/vmlinuz-2.6.22-6-generic root=/dev/sdb1 ro single
-	initrd	(hd0,1)/boot/initrd.img-2.6.22-6-generic
-}
-### END /etc/grub.d/10_linux ###
-
-### BEGIN /etc/grub.d/20_memtest86+ ###
-menuentry "Memory test (memtest86+)" {
-	linux	(hd0,1)/boot/memtest86+.bin
-}
-### END /etc/grub.d/20_memtest86+ ###
-
-Just changed the hdd from (hd1,1) to (hd0,1) and things are cool. Of course
-don't have the niceties of graphical stuff but can live without it :)
+This update includes u2 and u2-1, and fix a small problem caused by u2-2.
 
 -- 
-          Shirish Agarwal
-  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
+Bean
 
-065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
+--y0ulUmNC+osPPQO6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: attachment; filename="grub2-parser-u3.diff"
+
+2007-06-28  Bean  <bean123@126.com>
+
+	* kern/parser.c (state_transitions): Exit GRUB_PARSER_STATE_VARNAME
+	state when "/" is encountered.
+
+	* normal/execute.c (grub_script_argument_to_string): Check for
+	undefined variable.
+
+	* normal/execute.c (grub_script_execute_cmdline): Reset grub_errno.
+
+	* normal/main.c (read_config_file): Reset grub_errno.
+
+	* normal/lexer.c (grub_script_yylex2): Construct arg structure when
+	mixed text is detected.
+
+	* normal/lexer.c (check_textstate): Add GRUB_PARSER_STATE_ESC.
+
+	* normal/parser.y : Change attribute of token GRUB_PARSER_TOKEN_VAR.
+
+
+Index: kern/parser.c
+===================================================================
+RCS file: /sources/grub/grub2/kern/parser.c,v
+retrieving revision 1.2
+diff -u -r1.2 parser.c
+--- kern/parser.c	23 Nov 2005 03:36:24 -0000	1.2
++++ kern/parser.c	28 Jun 2007 03:31:55 -0000
+@@ -44,6 +44,7 @@
+   { GRUB_PARSER_STATE_VAR, GRUB_PARSER_STATE_VARNAME2, '{', 0},
+   { GRUB_PARSER_STATE_VAR, GRUB_PARSER_STATE_VARNAME, 0, 1},
+   { GRUB_PARSER_STATE_VARNAME, GRUB_PARSER_STATE_TEXT, ' ', 1},
++  { GRUB_PARSER_STATE_VARNAME, GRUB_PARSER_STATE_TEXT, '/', 1},
+   { GRUB_PARSER_STATE_VARNAME2, GRUB_PARSER_STATE_TEXT, '}', 0},
+ 
+   { GRUB_PARSER_STATE_QVAR, GRUB_PARSER_STATE_QVARNAME2, '{', 0},
+Index: normal/execute.c
+===================================================================
+RCS file: /sources/grub/grub2/normal/execute.c,v
+retrieving revision 1.4
+diff -u -r1.4 execute.c
+--- normal/execute.c	28 May 2006 21:58:34 -0000	1.4
++++ normal/execute.c	28 Jun 2007 03:31:55 -0000
+@@ -50,7 +50,8 @@
+       if (argi->type == 1)
+ 	{
+ 	  val = grub_env_get (argi->str);
+-	  size += grub_strlen (val);
++	  if (val)
++	    size += grub_strlen (val);
+ 	}
+       else
+ 	size += grub_strlen (argi->str);
+@@ -68,7 +69,8 @@
+       if (argi->type == 1)
+ 	{
+ 	  val = grub_env_get (argi->str);
+-	  grub_strcat (chararg, val);
++	  if (val)
++	    grub_strcat (chararg, val);
+ 	}
+       else
+ 	grub_strcat (chararg, argi->str);
+@@ -100,6 +102,9 @@
+   grubcmd = grub_command_find (cmdline->cmdname);
+   if (! grubcmd)
+     {
++      /* Reset grub_errno.  */
++      grub_errno = GRUB_ERR_NONE;
++
+       /* It's not a GRUB command, try all functions.  */
+       func = grub_script_function_find (cmdline->cmdname);
+       if (! func)
+@@ -119,7 +124,8 @@
+ 	      grub_errno = GRUB_ERR_NONE;
+ 	    }
+ 	  grub_free (assign);
+-	  return 0;
++	  ret = grub_errno;
++	  goto quit;
+ 	}
+     }
+ 
+@@ -168,6 +174,7 @@
+     grub_free (args[i]);
+   grub_free (args);
+ 
++quit:
+   grub_sprintf (errnobuf, "%d", ret);
+   grub_env_set ("?", errnobuf);
+ 
+Index: normal/lexer.c
+===================================================================
+RCS file: /sources/grub/grub2/normal/lexer.c,v
+retrieving revision 1.6
+diff -u -r1.6 lexer.c
+--- normal/lexer.c	4 Jun 2006 15:56:55 -0000	1.6
++++ normal/lexer.c	28 Jun 2007 03:31:55 -0000
+@@ -41,7 +41,8 @@
+ {
+   return (state == GRUB_PARSER_STATE_TEXT
+ 	  || state == GRUB_PARSER_STATE_QUOTE
+-	  || state == GRUB_PARSER_STATE_DQUOTE);
++	  || state == GRUB_PARSER_STATE_DQUOTE
++	  || state == GRUB_PARSER_STATE_ESC);
+ }
+ 
+ struct grub_lexer_param *
+@@ -161,6 +162,8 @@
+   char *buffer;
+   char *bp;
+   struct grub_lexer_param *state = parsestate->lexerstate;
++  struct grub_script_arg *arg = 0;
++  int done = 0;
+ 
+   if (state->done)
+     return 0;
+@@ -196,13 +199,14 @@
+ 	}
+     }
+ 
++back:
+   newstate = grub_parser_cmdline_state (state->state, *state->script, &use);
+ 
+   /* Check if it is a text.  */
+   if (check_textstate (newstate))
+     {
+       /* In case the string is not quoted, this can be a one char
+-	 length symbol.  */
++         length symbol.  */
+       if (newstate == GRUB_PARSER_STATE_TEXT)
+ 	{
+ 	  switch (*state->script)
+@@ -213,7 +217,7 @@
+ 		  newstate = grub_parser_cmdline_state (state->state,
+ 							*state->script, &use);
+ 		  if (! (state->state == GRUB_PARSER_STATE_TEXT
+-			 && *state->script == ' '))
++                         && *state->script == ' '))
+ 		    {
+ 		      grub_dprintf ("scripting", "token=` '\n");
+ 		      return ' ';
+@@ -260,8 +264,6 @@
+ 	  if (newstate == GRUB_PARSER_STATE_TEXT
+ 	      && state->state != GRUB_PARSER_STATE_ESC)
+ 	    {
+-	      int breakout = 0;
+-
+ 	      switch (use)
+ 		{
+ 		case ' ':
+@@ -269,13 +271,13 @@
+ 		case '}':
+ 		case ';':
+ 		case '\n':
+-		  breakout = 1;
++		  done = 1;
+ 		}
+-	      if (breakout)
++	      if (done)
+ 		break;
+-	      *(bp++) = use;
+ 	    }
+-	  else if (use)
++
++	  if (use)
+ 	    *(bp++) = use;
+ 
+ 	  state->state = newstate;
+@@ -285,27 +287,39 @@
+       /* A string of text was read in.  */
+       *bp = '\0';
+       grub_dprintf ("scripting", "token=`%s'\n", buffer);
+-      yylval->string = buffer;
+ 
+-      /* Detect some special tokens.  */
+-      if (! grub_strcmp (buffer, "while"))
+-	return GRUB_PARSER_TOKEN_WHILE;
+-      else if (! grub_strcmp (buffer, "if"))
+-	return GRUB_PARSER_TOKEN_IF;
+-      else if (! grub_strcmp (buffer, "function"))
+-	return GRUB_PARSER_TOKEN_FUNCTION;
+-      else if (! grub_strcmp (buffer, "menuentry"))
+-	return GRUB_PARSER_TOKEN_MENUENTRY;
+-      else if (! grub_strcmp (buffer, "@"))
+-	return GRUB_PARSER_TOKEN_MENUENTRY;
+-      else if (! grub_strcmp (buffer, "else"))
+-	return GRUB_PARSER_TOKEN_ELSE;
+-      else if (! grub_strcmp (buffer, "then"))
+-	return GRUB_PARSER_TOKEN_THEN;
+-      else if (! grub_strcmp (buffer, "fi"))
+-	return GRUB_PARSER_TOKEN_FI;
+-      else
+-	return GRUB_PARSER_TOKEN_NAME;
++      if (!*state->script)
++	done = 1;
++
++      if ((done) && (!arg))
++	{
++	  yylval->string = buffer;
++
++	  /* Detect some special tokens.  */
++	  if (! grub_strcmp (buffer, "while"))
++	    return GRUB_PARSER_TOKEN_WHILE;
++	  else if (! grub_strcmp (buffer, "if"))
++	    return GRUB_PARSER_TOKEN_IF;
++	  else if (! grub_strcmp (buffer, "function"))
++	    return GRUB_PARSER_TOKEN_FUNCTION;
++	  else if (! grub_strcmp (buffer, "menuentry"))
++	    return GRUB_PARSER_TOKEN_MENUENTRY;
++	  else if (! grub_strcmp (buffer, "@"))
++	    return GRUB_PARSER_TOKEN_MENUENTRY;
++	  else if (! grub_strcmp (buffer, "else"))
++	    return GRUB_PARSER_TOKEN_ELSE;
++	  else if (! grub_strcmp (buffer, "then"))
++	    return GRUB_PARSER_TOKEN_THEN;
++	  else if (! grub_strcmp (buffer, "fi"))
++	    return GRUB_PARSER_TOKEN_FI;
++	  else
++	    return GRUB_PARSER_TOKEN_NAME;
++	}
++
++      if (bp != buffer)
++	arg =
++	  grub_script_arg_add (parsestate, arg, GRUB_SCRIPT_ARG_TYPE_STR,
++			       buffer);
+     }
+   else if (newstate == GRUB_PARSER_STATE_VAR
+ 	   || newstate == GRUB_PARSER_STATE_QVAR)
+@@ -341,19 +355,33 @@
+ 	}
+ 
+       *bp = '\0';
+-      state->state = newstate;
+-      yylval->string = buffer;
+-      grub_dprintf ("scripting", "vartoken=`%s'\n", buffer);
++      if (newstate == GRUB_PARSER_STATE_VARNAME)
++        state->state = GRUB_PARSER_STATE_TEXT;
+ 
+-      return GRUB_PARSER_TOKEN_VAR;
++      if (bp != buffer)
++	arg = grub_script_arg_add (parsestate, arg, GRUB_SCRIPT_ARG_TYPE_VAR,
++			           buffer);
+     }
+   else
+     {
+       /* There is either text or a variable name.  In the case you
+-	 arrive here there is a serious problem with the lexer.  */
++         arrive here there is a serious problem with the lexer.  */
+       grub_error (GRUB_ERR_BAD_ARGUMENT, "Internal error\n");
+       return 0;
+     }
++
++  if ((done) || (! *state->script))
++    {
++      if (arg)
++	{
++	  yylval->arg = arg;
++	  return GRUB_PARSER_TOKEN_VAR;
++	}
++      else
++	return ' ';
++    }
++
++  goto back;
+ }
+ 
+ void
+Index: normal/main.c
+===================================================================
+RCS file: /sources/grub/grub2/normal/main.c,v
+retrieving revision 1.20
+diff -u -r1.20 main.c
+--- normal/main.c	5 Mar 2007 20:32:43 -0000	1.20
++++ normal/main.c	28 Jun 2007 03:31:55 -0000
+@@ -262,6 +262,9 @@
+       /* Execute the command(s).  */
+       grub_script_execute (parsed_script);
+ 
++      /* Reset grub_errno.  */
++      grub_errno = GRUB_ERR_NONE;
++
+       /* The parsed script was executed, throw it away.  */
+       grub_script_free (parsed_script);
+     }
+Index: normal/parser.y
+===================================================================
+RCS file: /sources/grub/grub2/normal/parser.y,v
+retrieving revision 1.6
+diff -u -r1.6 parser.y
+--- normal/parser.y	4 Jun 2006 15:56:55 -0000	1.6
++++ normal/parser.y	28 Jun 2007 03:31:55 -0000
+@@ -46,9 +46,9 @@
+ %token GRUB_PARSER_TOKEN_VAR
+ %type <cmd> script grubcmd command commands commandblock menuentry if
+ %type <arglist> arguments;
+-%type <arg> argument;
++%type <arg> argument GRUB_PARSER_TOKEN_VAR;
+ %type <string> "if" "while" "function" "else" "then" "fi"
+-%type <string> text GRUB_PARSER_TOKEN_NAME GRUB_PARSER_TOKEN_VAR
++%type <string> text GRUB_PARSER_TOKEN_NAME
+ 
+ %pure-parser
+ %lex-param { struct grub_parser_param *state };
+@@ -86,7 +86,7 @@
+    for example: `foo${bar}baz'.  */
+ argument:	GRUB_PARSER_TOKEN_VAR
+ 		  {
+-		    $$ = grub_script_arg_add (state, 0, GRUB_SCRIPT_ARG_TYPE_VAR, $1);
++		    $$ = $1;
+ 		  }
+ 		| text
+ 		  {
+
+--y0ulUmNC+osPPQO6--
+
 
 
