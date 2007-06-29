@@ -1,42 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I3ubh-0001pt-0t
-	for mharc-grub-devel@gnu.org; Thu, 28 Jun 2007 10:04:25 -0400
+	id 1I4LZp-0002st-K1
+	for mharc-grub-devel@gnu.org; Fri, 29 Jun 2007 14:52:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I3ubf-0001p8-DB
-	for grub-devel@gnu.org; Thu, 28 Jun 2007 10:04:23 -0400
+	id 1I4LZn-0002sb-Qg
+	for grub-devel@gnu.org; Fri, 29 Jun 2007 14:52:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I3ubb-0001nI-Ic
-	for grub-devel@gnu.org; Thu, 28 Jun 2007 10:04:22 -0400
+	id 1I4LZn-0002sP-EQ
+	for grub-devel@gnu.org; Fri, 29 Jun 2007 14:52:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I3ubb-0001nA-6d
-	for grub-devel@gnu.org; Thu, 28 Jun 2007 10:04:19 -0400
-Received: from wr-out-0506.google.com ([64.233.184.226])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1I3uba-0001kr-JR
-	for grub-devel@gnu.org; Thu, 28 Jun 2007 10:04:18 -0400
-Received: by wr-out-0506.google.com with SMTP id 55so429466wri
-	for <grub-devel@gnu.org>; Thu, 28 Jun 2007 07:04:17 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=lT/0oxUg8BAKuQ9mRXADm563j1frzkH1U8ebM75dUSggqwohxc7CG09s38k2X5wC0/YtMN9wCLEracsiN6gwk+rf0qipMBOvrp0EBpRiexA/lqmmV5uUbhkq79Pnfu7fIAZswQ+rjdJmBq8phhi2xTzZIFwrPiBinyIjVP7dSLE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=QvJADSYAks72bNYuWwSDuuUgYhtYX3rYxLqatuf+Ik7bxFeO0MRMeWmX2YkMDmPOnxadbIcfdKFtt1jhXkmUt6DLElsYoOy4ZUUoHe1+sJLEvjbqVwVgRUhhhGckwkoEQe0WvgE4MnypriXNi/Xi21mUokYsbqiUFSHtHjGgZV0=
-Received: by 10.78.166.7 with SMTP id o7mr929562hue.1183039452996;
-	Thu, 28 Jun 2007 07:04:12 -0700 (PDT)
-Received: by 10.78.197.16 with HTTP; Thu, 28 Jun 2007 07:04:12 -0700 (PDT)
-Message-ID: <8c0c43de0706280704v2481f636kcec12debeafbbf55@mail.gmail.com>
-Date: Thu, 28 Jun 2007 10:04:12 -0400
-From: "Alex Roman" <alex.roman@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <8c0c43de0706261836j84bdc88q59d166036741e3f5@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I4LZn-0002sM-7X
+	for grub-devel@gnu.org; Fri, 29 Jun 2007 14:52:15 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1I4LZm-0006i6-Py
+	for grub-devel@gnu.org; Fri, 29 Jun 2007 14:52:14 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1I4LZl-0001PR-0f
+	for grub-devel@gnu.org; Fri, 29 Jun 2007 20:52:13 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1I4Lb5-0007lU-5q
+	for grub-devel@gnu.org; Fri, 29 Jun 2007 20:53:35 +0200
+Date: Fri, 29 Jun 2007 20:53:35 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20070629185335.GA29815@aragorn>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="LZvS9be/3tNcYl/X"
 Content-Disposition: inline
-References: <8c0c43de0706261836j84bdc88q59d166036741e3f5@mail.gmail.com>
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: CD-ROM booting staus update
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-Spam-Score: -0.1 (/)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: [openfirmware] patch to fail more gracefuly when nvsetenv doesn't
+	work
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,63 +48,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Jun 2007 14:04:23 -0000
-
-On 26/06/07, Alex Roman <alex.roman@gmail.com> wrote:
-> Thought I'd write a little status update on this project.
-
-All right, I took a look at the Bochs BIOS source code, and they seem
-to be implementing just one Int 13h function that is specified in the
-Eltorito specification: the 4B01h that isolinux needs to boot.
-
-Next, I started to use Bochs' internal debugger and I noticed that the
-grub_gate_a20 function clobbers %edx which was what was causing me the
-grief, since I was holding the number of bytes to copy from my buffer
-(that I read into from the CD) to 7c00h. So, instead of copying at
-least 2k which is what ISOLINUX expects, it was copying only 224 bytes
-(or something like that, the leftover value in %edx).
-
-Now that I figured that out, *I managed to get the FreeDOS CD to boot! :)*
-
-However, this relies on a little trick: my grub_eltorito_boot()
-function in startup.S is placed at the very end of the file. It takes
-in 3 parameters:
- * the BIOS drive we're booting from (to be later placed in %dl)
- * a pointer (linear address) to a buffer which stores the boot image
-read from the CD
- * the number of bytes to copy from the buffer to 7c00h
-
-The function will then turn off the a20 gate, switch to real mode.
-
-Then it will copy however many bytes I tell it from the buffer to
-7c00h, overwriting parts of GRUB (including the functions needed to
-gate a20 and go to real mode, which is why we do it early on).
-
-After that it will clear all segments and perform a long jump (to set
-%cs) to 0:7c00h and the boot process is completed.
-
-The issues with this are:
- * As soon as we enter the grub_eltorito_boot() function, there's no
-chance of returning
- * Other boot codes (not isolinux) may expect that more than 2k will
-be copied to 7c00h, which means we may end up overwriting code in this
-grub_eltorito_boot() function
-
-A possible solution is to figure out a place where this function could
-copy itself, high in memory so that it will be able to copy more than
-2k, without overwriting itself, or the buffer I use to copy data into
-from the CD.
-
-That being said, I will clean up the code I have so far and send it as
-a patch for review ASAP (tonight or tomorrow latest)...
-
-I'd like any comments or objections on the current solution... Also,
-sorry for the long email :)
+X-List-Received-Date: Fri, 29 Jun 2007 18:52:16 -0000
 
 
-Thanks!
+--LZvS9be/3tNcYl/X
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+
+Could someone test this on an OpenFirmware machine for which nvsetenv works?
+
+The idea is that for those machines in which nvsetenv isn't usable, at least
+user gets to know what command to type.
 
 -- 
-Alex Roman <alex.roman@gmail.com>
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
+
+--LZvS9be/3tNcYl/X
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="nvsetenv.diff"
+
+diff -ur grub2-1.95+20070626.old/util/powerpc/ieee1275/grub-install.in grub2-1.95+20070626/util/powerpc/ieee1275/grub-install.in
+--- grub2-1.95+20070626.old/util/powerpc/ieee1275/grub-install.in	2007-05-05 13:55:20.000000000 +0200
++++ grub2-1.95+20070626/util/powerpc/ieee1275/grub-install.in	2007-06-29 20:51:41.000000000 +0200
+@@ -180,9 +180,11 @@
+     }
+ 
+     # Point boot-device at the new grub install
+-    "$nvsetenv" boot-device "$ofpath:$partno,"'\grub' || {
++    boot_device="boot-device $ofpath:$partno,\\grub"
++    "$nvsetenv" "$boot_device" || {
+ 	echo "$nvsetenv failed."
+-	echo "You will have to set boot-device manually."
++	echo "You will have to set boot-device manually.  At the OpenFirmware prompt, type:"
++	echo "  ok setenv $boot_device"
+ 	exit 1
+     }
+ fi
+
+--LZvS9be/3tNcYl/X--
 
 
