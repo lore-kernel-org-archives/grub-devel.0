@@ -1,40 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I4hN2-0000QK-UG
-	for mharc-grub-devel@gnu.org; Sat, 30 Jun 2007 14:08:32 -0400
+	id 1I4xSO-0006fB-KH
+	for mharc-grub-devel@gnu.org; Sun, 01 Jul 2007 07:19:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I4hN1-0000Q7-EQ
-	for grub-devel@gnu.org; Sat, 30 Jun 2007 14:08:31 -0400
+	id 1I4xSM-0006eu-Ib
+	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:19:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I4hN0-0000Ps-1L
-	for grub-devel@gnu.org; Sat, 30 Jun 2007 14:08:31 -0400
+	id 1I4xSK-0006eg-Mt
+	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:19:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I4hMz-0000Pp-UI
-	for grub-devel@gnu.org; Sat, 30 Jun 2007 14:08:29 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1I4hMz-0004O4-Ds
-	for grub-devel@gnu.org; Sat, 30 Jun 2007 14:08:29 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1I4hMw-0003BZ-Q3
-	for grub-devel@gnu.org; Sat, 30 Jun 2007 20:08:28 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1I4hOI-0006rK-UT
-	for grub-devel@gnu.org; Sat, 30 Jun 2007 20:09:51 +0200
-Date: Sat, 30 Jun 2007 20:09:50 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20070630180950.GA26300@aragorn>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I4xSK-0006ed-IB
+	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:19:04 -0400
+Received: from ug-out-1314.google.com ([66.249.92.171])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <adrian15sgd@gmail.com>) id 1I4xSJ-0002IZ-RI
+	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:19:04 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so1317539ugf
+	for <grub-devel@gnu.org>; Sun, 01 Jul 2007 04:19:02 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=b+0bdc21fTYWN12pSWjeon5KK9+d1z5favorXgPpLWbQNLRvuKjg+OAphYt4ahW5HAAfn4sfiwLVsAI1/gI+4QVAoSgJG3tSHBWwi8XpRp3KhX1gMEc0uWAfbAk4wZqBgTcOUPEkx3OSElBKVDNioy+ELg7SChnoVE2zvDxYdUw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=PDt5hB6VMaEXbaLwQmkw6zEMhleD7YauGHF5YqIbj1LNTDjl2WPskBWPKStutNaYK56jNwuWyEMVJ23vBKj5vNTxmLvEMS/EzzKM+ALq+JTD6Va2Vtd+e6hlhimhYom+qFJfzH76G09L11/sdMBQ9FaiGra5dncixWohGtRfdSg=
+Received: by 10.82.162.14 with SMTP id k14mr10505627bue.1183288742193;
+	Sun, 01 Jul 2007 04:19:02 -0700 (PDT)
+Received: from ?192.168.1.8? ( [81.36.4.195])
+	by mx.google.com with ESMTP id d24sm22394444nfh.2007.07.01.04.19.01
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 01 Jul 2007 04:19:01 -0700 (PDT)
+Message-ID: <46878DA3.103@gmail.com>
+Date: Sun, 01 Jul 2007 13:18:59 +0200
+From: adrian15 <adrian15sgd@gmail.com>
+User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
+X-Accept-Language: en-us, en
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Spam-Score: -0.1 (/)
-X-detected-kernel: Genre and OS details not recognized.
-Subject: Crash on Efika
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <511f47f50706260921o7c2b99c8nd277ce492da6c984@mail.gmail.com>	<87bqf2sk76.fsf@xs4all.nl>
+	<a5a1faa10706270617i1b61e721ka05c587cdfe56fe7@mail.gmail.com>
+In-Reply-To: <a5a1faa10706270617i1b61e721ka05c587cdfe56fe7@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: GRUB 2 documentation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,21 +54,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 Jun 2007 18:08:31 -0000
+X-List-Received-Date: Sun, 01 Jul 2007 11:19:06 -0000
+
+Khaled Hosny escribió:
+> I'd like to work on this, any idea where to begin? should I start with
+> grub legacy documentation and update/remove/add information to match
+> that of grub2 or should I start from scratch?
+> 
+
+In my opinnion there are three ways to elaborate documentation.
+1) From grub2 developer point of view.
+2) From grub2 architecture.
+3) From a grub2 user.
 
 
-Hi!
+	As long as scripting is not well defined I think you can begin with the
+grub2 architecture. I think knowing yourself the grub2 architecture can
+make things easier when elaborating documentation from a grub2 user
+point of view.
 
-I'm trying to run grub on an EFIKA 5K2.  Right after loading, it sits there
-untill I press enter, then a CPU fault is triggered and context is dumped.
+	I mean one of the first thing a grub2 documentation from a grub2 user
+point of view should have is an introduction on how does grub2 work overall.
 
-Is this a regression?  If it is, someone can tell me the latest known-good
-version?  Otherwise I'll try to debug it normally..
+adrian15
 
--- 
-Robert Millan
-
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
 
 
