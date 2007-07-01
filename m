@@ -1,40 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I4xuQ-0001LH-9F
-	for mharc-grub-devel@gnu.org; Sun, 01 Jul 2007 07:48:06 -0400
+	id 1I4y2T-0006WY-DK
+	for mharc-grub-devel@gnu.org; Sun, 01 Jul 2007 07:56:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I4xuP-0001L2-6n
-	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:48:05 -0400
+	id 1I4y2R-0006W5-Ph
+	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:56:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I4xuM-0001Ko-Qg
-	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:48:03 -0400
+	id 1I4y2Q-0006Vg-Ci
+	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:56:23 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I4xuM-0001Kl-LO
-	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:48:02 -0400
-Received: from smtp-vbr14.xs4all.nl ([194.109.24.34])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1I4xuM-00086Y-3W
-	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:48:02 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr14.xs4all.nl (8.13.8/8.13.8) with ESMTP id l61BlsDF097581
-	for <grub-devel@gnu.org>; Sun, 1 Jul 2007 13:47:55 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I4y2Q-0006Vd-6a
+	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:56:22 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1I4y2P-0001Me-QE
+	for grub-devel@gnu.org; Sun, 01 Jul 2007 07:56:21 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1I4y2N-00011s-RM
+	for grub-devel@gnu.org; Sun, 01 Jul 2007 13:56:20 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1I4y3p-0001AE-PR
+	for grub-devel@gnu.org; Sun, 01 Jul 2007 13:57:49 +0200
+Date: Sun, 1 Jul 2007 13:57:49 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <511f47f50706260921o7c2b99c8nd277ce492da6c984@mail.gmail.com>
-	<87bqf2sk76.fsf@xs4all.nl>
-	<a5a1faa10706270617i1b61e721ka05c587cdfe56fe7@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sun, 01 Jul 2007 13:48:33 +0200
-In-Reply-To: <a5a1faa10706270617i1b61e721ka05c587cdfe56fe7@mail.gmail.com>
-	(Khaled Hosny's message of "Wed, 27 Jun 2007 16:17:43 +0300")
-Message-ID: <87sl88jqem.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20070701115749.GA4442@aragorn>
+References: <8c0c43de0706261836j84bdc88q59d166036741e3f5@mail.gmail.com>
+	<8c0c43de0706280704v2481f636kcec12debeafbbf55@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: GRUB 2 documentation
+Content-Disposition: inline
+In-Reply-To: <8c0c43de0706280704v2481f636kcec12debeafbbf55@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-Warning-HTML-Mail2: yes
+X-detected-kernel: Genre and OS details not recognized.
+Subject: Re: CD-ROM booting staus update
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,41 +50,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Jul 2007 11:48:05 -0000
+X-List-Received-Date: Sun, 01 Jul 2007 11:56:24 -0000
 
-"Khaled Hosny" <khaledhosny@eglug.org> writes:
+On Thu, Jun 28, 2007 at 10:04:12AM -0400, Alex Roman wrote:
+> On 26/06/07, Alex Roman <alex.roman@gmail.com> wrote:
+> >Thought I'd write a little status update on this project.
+> 
+> All right, I took a look at the Bochs BIOS source code, and they seem
+> to be implementing just one Int 13h function that is specified in the
+> Eltorito specification: the 4B01h that isolinux needs to boot.
+> 
+> Next, I started to use Bochs' internal debugger and I noticed that the
+> grub_gate_a20 function clobbers %edx which was what was causing me the
+> grief, since I was holding the number of bytes to copy from my buffer
+> (that I read into from the CD) to 7c00h. So, instead of copying at
+> least 2k which is what ISOLINUX expects, it was copying only 224 bytes
+> (or something like that, the leftover value in %edx).
+> 
+> Now that I figured that out, *I managed to get the FreeDOS CD to boot! :)*
 
->> >      I see this bug
->> > http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=333516 about
->> > documentation , what is the status of that, we are waiting for grub 2
->> > to hit stable before the documentation is written or what?
->>
->> Well, you can't write 100% accurate documentation now, but GRUB 2 will
->> never be finished (as in: software is never finished), so you do not
->> have to wait.  Better start now and improve as we go along.
->>
->> Did you read the texinfo documentation from GRUB Legacy?  This is the
->> quality I am hoping for.  So not a manpage, but good documentation
->> that explains all features, etc.
->>
->> Really, documentation is as important as the code itself.  I would
->> become really happy if you would be willing to work on this.  You
->> don't need many technical skills and there are enough people around
->> who are willing to help you, when questions arise.
->>
->> Do you want to work on this?  It is a big job, but you can learn a lot
->> from this.
->
-> I'd like to work on this, any idea where to begin? should I start with
-> grub legacy documentation and update/remove/add information to match
-> that of grub2 or should I start from scratch?
+Congrats :-)
 
-You would have to start from scratch.  GRUB 2 is a rewrite and
-unrelated to GRUB Legacy.  Only the style of the documentation should
-be matched, nothing else.  so the verbosity and quality.
+-- 
+Robert Millan
 
---
-Marco
-
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
