@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I5NPH-0007yN-2Q
-	for mharc-grub-devel@gnu.org; Mon, 02 Jul 2007 11:01:39 -0400
+	id 1I5PPc-0000Rd-0Z
+	for mharc-grub-devel@gnu.org; Mon, 02 Jul 2007 13:10:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I5NPE-0007yD-JW
-	for grub-devel@gnu.org; Mon, 02 Jul 2007 11:01:36 -0400
+	id 1I5PPa-0000QH-0k
+	for grub-devel@gnu.org; Mon, 02 Jul 2007 13:10:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I5NPB-0007xh-Gq
-	for grub-devel@gnu.org; Mon, 02 Jul 2007 11:01:36 -0400
+	id 1I5PPY-0000P5-2a
+	for grub-devel@gnu.org; Mon, 02 Jul 2007 13:10:05 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I5NPB-0007xe-58
-	for grub-devel@gnu.org; Mon, 02 Jul 2007 11:01:33 -0400
-Received: from mtaout02-winn.ispmail.ntl.com ([81.103.221.48])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <steve.platt@ntlworld.com>) id 1I5NP8-0002qi-VZ
-	for grub-devel@gnu.org; Mon, 02 Jul 2007 11:01:32 -0400
-Received: from aamtaout03-winn.ispmail.ntl.com ([81.103.221.35])
-	by mtaout02-winn.ispmail.ntl.com with ESMTP id
-	<20070702150113.SBCL4.mtaout02-winn.ispmail.ntl.com@aamtaout03-winn.ispmail.ntl.com>
-	for <grub-devel@gnu.org>; Mon, 2 Jul 2007 16:01:13 +0100
-Received: from smtp.ntlworld.com ([81.103.221.25])
-	by aamtaout03-winn.ispmail.ntl.com with SMTP id
-	<20070702150113.FEAX26699.aamtaout03-winn.ispmail.ntl.com@smtp.ntlworld.com>
-	for <grub-devel@gnu.org>; Mon, 2 Jul 2007 16:01:13 +0100
-X-Mailer: Openwave WebEngine, version 2.8.19 (webedge20-101-1110-20050615)
-X-Originating-IP: [193.60.86.19]
-From: <steve.platt@ntlworld.com>
-To: <grub-devel@gnu.org>
-Date: Mon, 2 Jul 2007 15:01:13 +0000
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I5PPX-0000Oi-Co
+	for grub-devel@gnu.org; Mon, 02 Jul 2007 13:10:03 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1I5PPW-00072P-US
+	for grub-devel@gnu.org; Mon, 02 Jul 2007 13:10:03 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1I5PPV-0003gJ-Fa
+	for grub-devel@gnu.org; Mon, 02 Jul 2007 19:10:02 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1I5PR0-0005SN-RL
+	for grub-devel@gnu.org; Mon, 02 Jul 2007 19:11:34 +0200
+Date: Mon, 2 Jul 2007 19:11:34 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070702171134.GA20920@aragorn>
+References: <20070702150113.FEAX26699.aamtaout03-winn.ispmail.ntl.com@smtp.ntlworld.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Message-Id: <20070702150113.FEAX26699.aamtaout03-winn.ispmail.ntl.com@smtp.ntlworld.com>
-X-detected-kernel: Solaris 10 (beta)
-Subject: How to set "prefix" in grub
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20070702150113.FEAX26699.aamtaout03-winn.ispmail.ntl.com@smtp.ntlworld.com>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Subject: Re: How to set "prefix" in grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,39 +48,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Jul 2007 15:01:37 -0000
+X-List-Received-Date: Mon, 02 Jul 2007 17:10:06 -0000
 
-Please excuse me if this query is off-topic.
+On Mon, Jul 02, 2007 at 03:01:13PM +0000, steve.platt@ntlworld.com wrote:
+> Please excuse me if this query is off-topic.
+> 
+> I decided to try Grub2 under the mistaken impression that Grub "legacy" was a thing of the past and to be avoided ...
 
-I decided to try Grub2 under the mistaken impression that Grub "legacy" was a thing of the past and to be avoided ... anyway, I hope my feedback will be of some use.
+That's not mistaken, GRUB Legacy is indeed deprecated.  It's more stable, but
+as of now it isn't being actively developed.
 
-I had a problem with it that seems so basic that I must have made an obvious mistake, or it might just be that I mis-read the Fine Manual ;-)
+> prefix=(hd0,1)/boot/grub
+> root=hd0,1
+> 
+> Should not these say hd1 and not hd0?
 
-I have a PC with two hard drives. It has windows 2000 on hd0 and linux  on hd1 (root on partition 1, no separate /boot).
+Yes.  Sounds like you have an old device.map that's messing things up.  Delete
+it and re-install grub.
 
-I ran "grub-install --debug /dev/hda" and upon reboot I get "welcome to GRUB" and "rescue mode". It seems to me that GRUB cannot load the normal.mod module nor find the grub.cfg file.
+-- 
+Robert Millan
 
-I type "set" and find :-
-
-prefix=(hd0,1)/boot/grub
-root=hd0,1
-
-Should not these say hd1 and not hd0?
-
-If I then manually set them to hd1,1 I can then "insmod normal" and then enter "normal" and my menu appears and I can boot linux.
-
-Reading the source (a dangerous thing) I see that grub seems to start by prepending the BIOS "boot" device name to the prefix string, which was previously just "/boot/grub".
-
-Surely it should prepend the setting of the "root" device?
-
-I have tried running grub-setup by hand, specifying the root-device as (hd1,1) but this didn't make any difference: indeed, output from the verbose option suggests it guessed "hdb1" was my root device anyway.
-
-Thanks,
-Steve Platt
-
------------------------------------------
-Email sent from www.virginmedia.com/email
-Virus-checked using McAfee(R) Software and scanned for spam
-
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
