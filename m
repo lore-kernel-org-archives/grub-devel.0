@@ -1,43 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I5mZV-0003hm-Px
-	for mharc-grub-devel@gnu.org; Tue, 03 Jul 2007 13:53:53 -0400
+	id 1I5may-0004nY-8L
+	for mharc-grub-devel@gnu.org; Tue, 03 Jul 2007 13:55:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I5mZT-0003hh-TM
-	for grub-devel@gnu.org; Tue, 03 Jul 2007 13:53:51 -0400
+	id 1I5max-0004nT-3R
+	for grub-devel@gnu.org; Tue, 03 Jul 2007 13:55:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I5mZT-0003hV-BO
-	for grub-devel@gnu.org; Tue, 03 Jul 2007 13:53:51 -0400
+	id 1I5mau-0004hj-Cp
+	for grub-devel@gnu.org; Tue, 03 Jul 2007 13:55:21 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I5mZT-0003hS-6c
-	for grub-devel@gnu.org; Tue, 03 Jul 2007 13:53:51 -0400
-Received: from m15-111.126.com ([220.181.15.111])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I5mau-0004hV-7G
+	for grub-devel@gnu.org; Tue, 03 Jul 2007 13:55:20 -0400
+Received: from m15-112.126.com ([220.181.15.112])
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <bean123@126.com>) id 1I5mZR-0004q3-Kn
-	for grub-devel@gnu.org; Tue, 03 Jul 2007 13:53:50 -0400
+	(envelope-from <bean123@126.com>) id 1I5mar-00057B-S7
+	for grub-devel@gnu.org; Tue, 03 Jul 2007 13:55:19 -0400
 Received: from localhost (unknown [121.201.47.51])
-	by smtp1 (Coremail) with SMTP id wKjJCxIA8ngljYpGdqldCw==.56604S2;
-	Wed, 04 Jul 2007 01:53:42 +0800 (CST)
-Date: Wed, 4 Jul 2007 01:53:16 +0800
+	by smtp2 (Coremail) with SMTP id wKjJDLAL_AWCjYpGjcYzCQ==.34080S2;
+	Wed, 04 Jul 2007 01:55:14 +0800 (CST)
+Date: Wed, 4 Jul 2007 01:54:48 +0800
 From: Bean <bean123@126.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070703175316.GA2306@ws3.vdp.com>
+Message-ID: <20070703175448.GA2320@ws3.vdp.com>
+References: <20070703175316.GA2306@ws3.vdp.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/mixed; boundary="TB36FDmn/VVEgNH/"
 Content-Disposition: inline
+In-Reply-To: <20070703175316.GA2306@ws3.vdp.com>
 User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUjVIY02Avz4vE14v_Gw
-	AFxVCF77xC6IxKo4kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vI
-	FxWlx4CE17CEb7AF67AKxVWUJVWUXwCjxxvEw4Wle4C267I2x7xF54xIwI1lYx0E2Ix0cI
-	8IcVAFwI0_Jr0_Jr4l4x8a6c8ajcxJMcIj6I8E87Iv67AKxVWUJVW8JwAFxVCaYxvI4VCI
-	wcAKzIAtMxkI7II2jI8vz4vEwIxGrwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UM7AC8V
-	AFwI0_Jr0_Gr1ln4vEIxA26c8GOVWUur1xXr4lb4IE77IF4wAFIxvE14AKwVWUJVWUGwAq
-	x4xG64xvF2IEw4CE5I8CrVC2j2Wlc7Ca8VAvwVAKO7xYrVA2I41lc7Ca8VAvwVA2a4k0Fc
-	xrMxkFs20EY4vE77kJM7k0a2IF6F4Un29KB7ZKAUJUUUUUnxnvy29KBjDU0xZFpf9x07by
-	HUgUUUUU129KBjvJXoW7ur4DWr1Utry5uw13Cry3urg_yoW8Kry7prWrW34ktrZ7Xws5Ww
-	4kur48ury8Xan0krZrKrWrJryqqFWYqa4Sy34IkF4S9ry5ur1Uur129rs0vayUKw1DArD=
-	=
-X-detected-kernel: Linux 2.4-2.6
-Subject: Standalone problem to test syntax rules
+X-Coremail-Antispam: 1U3Yxn0WfASr-VFAUDIcSsGvfJTRUUUjP0Y02Avz4vE14v_Gw
+	AFxVCF77xC6IxKo4kEV4ylIxAIcVC2z280aVAFwI0_Jr0_Gr1lFcxC0VAYjxAxZF0Ew4CE
+	w7xC0wAac4AC62xK8xCEY4vEwIxC4wCE64xvF2IEb7IF0Fy7MI8E67AF67kF1VAFwI0_Jr
+	0_Jryl7I0Y64k_M2AExVA0xI801c8C04v7MIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4l4x8a
+	6c8ajcxJMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwAv7VC2z280aVAFwI0_Jr0_Gr
+	1l1I0EscIYIxCEI4klw4CSwwCY0x0Ix7I2Y4AK64vIr41lIxAIcVC2z280aVCY1x0267AK
+	xVWUJVW8JwAFF20E14v26r1j6r4UMcIj6xIIjxv20xvE14v26r106r15M7kC6x804xWl1I
+	IY67AEw4v_Jr0_Jr4l5I8CrVACY4xI64kE6c02F40Ex7xfMxkFs20EY4vEwck0b40E8IxJ
+	MxkFs20EY4vE8sxKj4xv1wCY1Ik26cxK6x8YrwAYjsxI4VWxJjkaLaAFLSUrUUUUUjvjm3
+	AaLaJ3UjIFyTuYvjxU9asjUUUUUUAaLaJ3U
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Standalone problem to test syntax rules
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,157 +51,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Jul 2007 17:53:52 -0000
+X-List-Received-Date: Tue, 03 Jul 2007 17:55:23 -0000
 
-Hi,
 
-I have written a small problem to test my parse.y, to compile, use the
-following commands:
+--TB36FDmn/VVEgNH/
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-bison -d -p grub_script_yy -b grub_script parser.y 
-gcc -oparser parser.c lexer.c grub_script.tab.c
-
-After compilation, run parser
-
-./parser
-
-Just enter the commands after '##', and the syntax tree associtaed with it
-will be displayed.
-
-The program support option - , which is used to disable prompt '##' and '>>'.
-This is useful when inputting from files:
-
-./parser - < input_file
-
-Some example:
-
-## aa "aa${BB}cc" "\
->dd"
-CMD
-  TEXT
-    STR  "aa"
-  TEXT
-    STR  "aa"
-    VAR  "BB"
-    STR  "cc"
-  TEXT
-    STR  "dd"
-
-## if aa; then
-> bb dd$cc
-> fi
-IF
-  CMDS
-    CMD
-      TEXT
-        STR  "aa"
-  CMDS
-    CMD
-      TEXT
-        STR  "bb"
-      TEXT
-        STR  "dd"
-        VAR  "cc"
-
-## function foo {
-> set AA=1
-> if aa; then bb; else cc; fi
-> }
-FUNC
-  TEXT
-    STR  "foo"
-  CMDS
-    CMD
-      TEXT
-        STR  "set"
-      TEXT
-        STR  "AA=1"
-    IF
-      CMDS
-        CMD
-          TEXT
-            STR  "aa"
-      CMDS
-        CMD
-          TEXT
-            STR  "bb"
-      CMDS
-        CMD
-          TEXT
-            STR  "cc"
-
-The reason why I like to use binary tree is:
-
-1. Standard data type for all script elements, only one set of function is
-needed to manipulate the structure.
-
-2. Enumeration and deallocation is simpler. Instead of using switch, we
-can enumerate the tree using its two branch, child and next.
-
-I also figure out how to release memory when syntax error occurs. When a
-node is first created using grub_script_newnode, it's added to a linked
-list state->free_list. When it's referenced, it's moved from the linked
-list to the branch of a tree. If the whole script is parsed, all nodes
-will be moved to the final tree, but if it fails at some point, partial
-built element can be found in the free list. This way, we can also keep
-track of nodes allocated. For example, consider this command:
-
-## aa bb
-
-commands:	command
-		{
-		  $$=$1;
-		}
-		| commands command
-		{
-		  $$=grub_script_catnode(state, $1, $2);
-		}
-
-Using the second rule, node bb is moved out of free list and move to the next
-branch of aa. Now the free list look like this:
-
-root => 0
-
-free_list => aa => 0
-             |
-             bb
-
-script:		commands '\n'
-                {
-                  state->root=grub_script_getnode(state, $1);
-                }
-
-Now aa is moved out of free list:
-
-root => aa => 0
-        |
-        bb
-
-free_list => 0
-
-In any given time, all nodes can be found in either root or free_list.
-
-The latest version of parser support error recovery, for example:
-
-## fi ; aa ; bb ; fi ; ee
-syntax error
-invalid command
-syntax error
-invalid command
-== TREE BEGIN ==
-CMD
-  TEXT
-    STR  "aa"
-CMD
-  TEXT
-    STR  "bb"
-CMD
-  TEXT
-    STR  "ee"
-== TREE END ==
+I forget to include the attachment. Here is it.
 
 -- 
 Bean
+
+--TB36FDmn/VVEgNH/
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="parser.tar.gz"
+Content-Transfer-Encoding: base64
+
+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
+Hp6H57/p+T9bgC9aAHgAAA==
+
+--TB36FDmn/VVEgNH/--
 
 
 
