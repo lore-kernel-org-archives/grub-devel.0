@@ -1,37 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I67dE-0004mr-Bg
-	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 12:23:08 -0400
+	id 1I6Ahz-00042c-Ix
+	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 15:40:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I67dC-0004mP-SW
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:23:06 -0400
+	id 1I6Ahx-00041u-TV
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:40:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I67dB-0004li-9N
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:23:06 -0400
+	id 1I6Ahx-00041W-66
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:40:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I67dB-0004lf-7M
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:23:05 -0400
-Received: from pop-altamira.atl.sa.earthlink.net ([207.69.195.62])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I6Ahx-00041N-2e
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:40:13 -0400
+Received: from [212.85.152.101] (helo=kotoba.storever.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hollis@penguinppc.org>) id 1I67dA-00084N-U4
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:23:05 -0400
-Received: from user-0vvdafg.cable.mindspring.com ([63.246.169.240]
-	helo=[192.168.0.2])
-	by pop-altamira.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
-	id 1I67dA-0004bQ-00
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:23:04 -0400
-From: Hollis Blanchard <hollis@penguinppc.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20070629185335.GA29815@aragorn>
-References: <20070629185335.GA29815@aragorn>
-Content-Type: text/plain
-Date: Wed, 04 Jul 2007 11:23:03 -0500
-Message-Id: <1183566183.7721.44.camel@diesel>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.8.3 (2.8.3-2.fc6) 
+	(envelope-from <okuji@enbug.org>) id 1I6Ahw-0000tl-A2
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:40:12 -0400
+Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
+	[212.85.152.101])
+	by kotoba.storever.com (Postfix) with ESMTP id 539443D1F87A7
+	for <grub-devel@gnu.org>; Thu,  5 Jul 2007 02:05:29 +0200 (CEST)
+Received: from [??1] (localhost [127.0.0.1])
+	by kotoba.storever.com (Postfix) with ESMTP id B617B3D1F876E
+	for <grub-devel@gnu.org>; Thu,  5 Jul 2007 02:05:28 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: grub-devel@gnu.org
+Date: Wed, 4 Jul 2007 21:40:15 +0200
+User-Agent: KMail/1.9.4
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: Solaris 8 (1)
-Subject: Re: [openfirmware] patch to fail more gracefuly when nvsetenv
-	doesn't work
+Content-Disposition: inline
+Message-Id: <200707042140.15118.okuji@enbug.org>
+X-Bogosity: No, tests=bogofilter, spamicity=0.000296, version=0.17.2
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: GPL version 3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,57 +47,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Jul 2007 16:23:07 -0000
+X-List-Received-Date: Wed, 04 Jul 2007 19:40:14 -0000
 
-On Fri, 2007-06-29 at 20:53 +0200, Robert Millan wrote:
-> 
-> Could someone test this on an OpenFirmware machine for which nvsetenv
-> works?
-> 
-> The idea is that for those machines in which nvsetenv isn't usable, at
-> least
-> user gets to know what command to type.
-> 
-> -- 
-> Robert Millan
-> 
-> My spam trap is honeypot@aybabtu.com.  Note: this address is only
-> intended
-> for spam harvesters.  Writing to it will get you added to my black
-> list.
-> 
-> 
-> 
-> 
-> 
-> 
-> 
-> text/x-diff
-> attachment
-> (nvsetenv.diff)
-> 
-> diff -ur grub2-1.95+20070626.old/util/powerpc/ieee1275/grub-install.in grub2-1.95+20070626/util/powerpc/ieee1275/grub-install.in
-> --- grub2-1.95+20070626.old/util/powerpc/ieee1275/grub-install.in       2007-05-05 13:55:20.000000000 +0200
-> +++ grub2-1.95+20070626/util/powerpc/ieee1275/grub-install.in   2007-06-29 20:51:41.000000000 +0200
-> @@ -180,9 +180,11 @@
->      }
->  
->      # Point boot-device at the new grub install
-> -    "$nvsetenv" boot-device "$ofpath:$partno,"'\grub' || {
-> +    boot_device="boot-device $ofpath:$partno,\\grub"
-> +    "$nvsetenv" "$boot_device" || {
->         echo "$nvsetenv failed."
-> -       echo "You will have to set boot-device manually."
-> +       echo "You will have to set boot-device manually.  At the OpenFirmware prompt, type:"
-> +       echo "  ok setenv $boot_device"
->         exit 1
->      }
->  fi 
+Hello,
 
-I would omit the "  ok " here, since the user should not type that.
-Also, the name is "Open Firmware", not "OpenFirmware".
+I would like to discuss the possibility of migrating to GPL version 3. As you 
+know, GPLv3 has been published, and all GNU software is recommended to 
+migrate from GPLv2 to GPLv3.
 
--Hollis
+When we look at only GRUB 2, there should be no problem. Nearly all code is 
+copyrighted by the Free Software Foundation, Inc., and the rest is licensed 
+under GPLv2 or later (such as LZO). The disadvantage I can think of is only 
+that we will not be able to reuse GPLv2-only code in the future (e.g. Linux), 
+but I don't think this is so important, because we have always been producing 
+code ourselves for technical reasons.
 
+My question is about GRUB Legacy. As GRUB Legacy contains some GPLv2-only code 
+from Linux, it is not easy to migrate to GPLv3. If we want to migrate, we 
+must drop out such code, and rewrite that or port code from GRUB 2. Honestly, 
+I don't think this is worth doing.
+
+So I bet that GRUB Legacy should remain under GPLv2. But this can cause some 
+problem potentially. Let's say, we find the same bug both in GRUB Legacy and 
+in GRUB 2. In the current trend, the bug would be fixed in GRUB 2 sooner. But 
+this fix may not be backported to GRUB Legacy as it is, once GRUB 2 migrates 
+to GPLv3, because of the license incompatibility. Thus this means that the 
+maintenance of GRUB Legacy would be harder.
+
+Given the fact that nobody is really willing to maintain GRUB Legacy, we need 
+to consider which is more important, migrating to GPLv3, or keeping it easy 
+to backport fixes to GRUB Legacy from GRUB 2. I myself prefer to migrate to 
+GPLv3, and just forget about GRUB Legacy, of which I have been dreaming all 
+the time. But I think it would be fair to ask others' opinions before making 
+the decision.
+
+So what do you think?
+
+Okuji
 
 
