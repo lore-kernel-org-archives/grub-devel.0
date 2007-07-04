@@ -1,41 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I6BO5-0001r1-FT
-	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 16:23:45 -0400
+	id 1I6C6m-0002v6-IE
+	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 17:09:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I6BO3-0001qZ-Lr
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 16:23:43 -0400
+	id 1I6C6j-0002u3-C7
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 17:09:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I6BO2-0001qB-H4
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 16:23:43 -0400
+	id 1I6C6h-0002tJ-PA
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 17:09:52 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I6BO2-0001q5-9x
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 16:23:42 -0400
-Received: from ug-out-1314.google.com ([66.249.92.171])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I6C6h-0002tD-IL
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 17:09:51 -0400
+Received: from fencepost.gnu.org ([140.186.70.10])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1I6BO1-00022x-UW
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 16:23:42 -0400
-Received: by ug-out-1314.google.com with SMTP id 34so415287ugf
-	for <grub-devel@gnu.org>; Wed, 04 Jul 2007 13:23:41 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=sH+CwGOjpaDTOgXRLLBPZGzxy6ORKrGz1rsat7qh8ZZ9jWX2e2LMQX/AZsjiEXf1WqmAxh1oPYUi1nDRftIN4jXFemqDvzb80akMMPffYM6Djq/EkEJpqCKVdOugfHkOW1QYKpHeb1sasNe4gJKXGnyYqofSIbSzKaLPphraFNQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=uWQSIZE4g8Q4DLWa6OG930Ks1iEJfbBnUmwCVKTL0UzSbeOl10WE2TPyqKSfRHXQ3IiKep11EVHOMFtKBuJoLjofZSMzJBGeXpYXuY4ouZvjCMrb279SMkjV9b/NadT/WruNEMesGpzqMcUrWyQPRfspU2bxYArf9qpnAyx1lyg=
-Received: by 10.78.160.2 with SMTP id i2mr4318640hue.1183580620518;
-	Wed, 04 Jul 2007 13:23:40 -0700 (PDT)
-Received: by 10.78.197.16 with HTTP; Wed, 4 Jul 2007 13:23:40 -0700 (PDT)
-Message-ID: <8c0c43de0707041323k5e73ebeft87cc09b0820ed6c6@mail.gmail.com>
-Date: Wed, 4 Jul 2007 16:23:40 -0400
-From: "Alex Roman" <alex.roman@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <200707042140.15118.okuji@enbug.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+	(envelope-from <tschwinge@gnu.org>) id 1I6C6h-0003wW-6j
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 17:09:51 -0400
+Received: from tschwinge by fencepost.gnu.org with local (Exim 4.60)
+	(envelope-from <tschwinge@gnu.org>) id 1I6C6h-0004pZ-1g
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 17:09:51 -0400
+Date: Wed, 4 Jul 2007 23:09:51 +0200
+From: Thomas Schwinge <tschwinge@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070704210951.GG4835@fencepost.gnu.org>
 References: <200707042140.15118.okuji@enbug.org>
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="8Ll2WeG2L2s3+nMg"
+Content-Disposition: inline
+In-Reply-To: <200707042140.15118.okuji@enbug.org>
+X-Homepage: http://nic-nac-project.de/~schwinge/
+User-Agent: Mutt/1.5.11
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: GPL version 3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,30 +43,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Jul 2007 20:23:43 -0000
-
-On 04/07/07, Yoshinori K. Okuji <okuji@enbug.org> wrote:
-> Given the fact that nobody is really willing to maintain GRUB Legacy, we need
-> to consider which is more important, migrating to GPLv3, or keeping it easy
-> to backport fixes to GRUB Legacy from GRUB 2. I myself prefer to migrate to
-> GPLv3, and just forget about GRUB Legacy, of which I have been dreaming all
-> the time. But I think it would be fair to ask others' opinions before making
-> the decision.
-
-This sounds like the best alternative. However, we have to think for
-how long other people (e.g. distros) will use GRUB Legacy. So, I think
-we should choose a milestone that will essentially mark the time when
-GRUB Legacy is no longer maintained, such as when the first stable
-version of GRUB 2 gets released, or when 'x' distros convert to
-GRUB2... After that milestone, GRUB 2 would be free to move on to
-GPLv3, without concern for GRUB Legacy...
-
-That being said, we also need to encourage distros to migrate away
-from GRUB Legacy, and what other better incentive than no longer
-maintaining GRUB Legacy?
+X-List-Received-Date: Wed, 04 Jul 2007 21:09:53 -0000
 
 
--- 
-Alex Roman <alex.roman@gmail.com>
+--8Ll2WeG2L2s3+nMg
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+Hello!
+
+On Wed, Jul 04, 2007 at 09:40:15PM +0200, Yoshinori K. Okuji wrote:
+> So I bet that GRUB Legacy should remain under GPLv2. But this can cause s=
+ome=20
+> problem potentially. Let's say, we find the same bug both in GRUB Legacy =
+and=20
+> in GRUB 2. In the current trend, the bug would be fixed in GRUB 2 sooner.=
+ But=20
+> this fix may not be backported to GRUB Legacy as it is, once GRUB 2 migra=
+tes=20
+> to GPLv3, because of the license incompatibility. Thus this means that th=
+e=20
+> maintenance of GRUB Legacy would be harder.
+
+I'm having a problem here.  The copyright for all contributions and
+patches to GNU software (which both GNU GRUB legacy and GNU GRUB2 are) is
+transferred to the FSF.  And why should the FSF (as the legal entity
+``copyright holder'') disallow to apply (license) such patches under both
+GPLv2 and GPLv3 conditions?  Whose understanding is wrong?  Is it mine?
+
+
+Regards,
+ Thomas
+
+--8Ll2WeG2L2s3+nMg
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQFGjAyfgfzh735dTTURAvKbAJ9yJEBnRS+rteb9cS8Hgd1OnoEHSwCgvw3O
+B1RUEWFix0K0fuWsFuF67so=
+=f0uY
+-----END PGP SIGNATURE-----
+
+--8Ll2WeG2L2s3+nMg--
 
 
