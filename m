@@ -1,27 +1,27 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I6Do9-0004lj-Am
-	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 18:58:49 -0400
+	id 1I6Dw0-0001Iw-Ff
+	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 19:06:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I6Do7-0004hk-GQ
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 18:58:47 -0400
+	id 1I6Dvy-0001GT-Oe
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 19:06:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I6Do5-0004fG-2T
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 18:58:46 -0400
+	id 1I6Dvx-0001EX-7I
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 19:06:54 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I6Do4-0004fD-T5
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 18:58:44 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I6Dvw-0001EB-NT
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 19:06:52 -0400
 Received: from khepri.openbios.org ([80.190.231.112])
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <stepan@openbios.org>) id 1I6Do4-0008RW-9k
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 18:58:44 -0400
+	(envelope-from <stepan@openbios.org>) id 1I6Dvw-0002VA-Bq
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 19:06:52 -0400
 Received: from stepan by khepri.openbios.org with local (Exim 4.67)
-	(envelope-from <stepan@openbios.org>) id 1I6Do2-00019b-RT
-	for grub-devel@gnu.org; Thu, 05 Jul 2007 00:58:42 +0200
-Date: Thu, 5 Jul 2007 00:58:42 +0200
+	(envelope-from <stepan@openbios.org>) id 1I6Dvu-0001cd-68
+	for grub-devel@gnu.org; Thu, 05 Jul 2007 01:06:50 +0200
+Date: Thu, 5 Jul 2007 01:06:50 +0200
 From: Stefan Reinauer <stepan@coresystems.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070704225842.GB32653@coresystems.de>
+Message-ID: <20070704230649.GC32653@coresystems.de>
 References: <200707042140.15118.okuji@enbug.org> <87bqerkh8x.wl@dekkers.cx>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -46,33 +46,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Jul 2007 22:58:48 -0000
+X-List-Received-Date: Wed, 04 Jul 2007 23:06:55 -0000
 
 * Jeroen Dekkers <jeroen@vrijschrift.org> [070704 23:10]:
-> At Wed, 4 Jul 2007 21:40:15 +0200,
-> Yoshinori K. Okuji wrote:
-> > So I bet that GRUB Legacy should remain under GPLv2. But this can cause some 
-> > problem potentially. Let's say, we find the same bug both in GRUB Legacy and 
-> > in GRUB 2. In the current trend, the bug would be fixed in GRUB 2 sooner. But 
-> > this fix may not be backported to GRUB Legacy as it is, once GRUB 2 migrates 
-> > to GPLv3, because of the license incompatibility. Thus this means that the 
-> > maintenance of GRUB Legacy would be harder.
-
-These sound very much like house made problems, invented to push a
-conversion to GPL3. Why would it be any harder to maintain Grub legacy?
-
-1. There is no shared code between GRUB2 and Grub Legacy
-
-2. Just have all the patches GPLv2 or later, and it will automatically
-   be GPLv3 or GPLv2, whatever applies. 
-
 > Are you sure about this? Given that we've assigned copyright to the
 > FSF, the FSF can decide under which free software license to license
 > that code. So I don't really see why we can't release the same code
 > under GPLv2 or later in GRUB Legacy and under GPLv3 or later in GRUB2.
- 
-Yes, it is simply not the author's choice anymore, but the FSF's. At
-least in some countries of the world.
+
+Oh the "v2 or later" and "v3 or later" clauses are more than critical
+from a lawyers view. How can you have a contract partner and the FSF
+decide upon the license / contract that applies on your code without
+that contract existing yet. If, at some point in the future the FSF
+would decide to add a clause to GPLv4 "The author of this software pays
+a monthly fee of US$100 to the FSF" and the user of this software
+decides to apply GPLv4 to the software because the author allowed it,
+you would have to pay. The GPL is clearly designed to be a license that
+protects the _user_ not the _author_ of a given piece of software.
+No, of course I do not believe that the FSF will ever do something like
+the above. But law is not about beliefs.
 
 Stefan
 
