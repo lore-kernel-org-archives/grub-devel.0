@@ -1,44 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I5wnP-0007nb-ER
-	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 00:48:55 -0400
+	id 1I67R1-0004Fb-Fk
+	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 12:10:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I5wnN-0007mg-8F
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 00:48:53 -0400
+	id 1I67Qz-0004FW-UD
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:10:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I5wnK-0007kt-BP
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 00:48:51 -0400
+	id 1I67Qw-0004FJ-T6
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:10:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I5wnK-0007ki-6R
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 00:48:50 -0400
-Received: from mail.blastwave.org ([147.87.98.10])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <dclarke@blastwave.org>) id 1I5wnJ-0002gi-9G
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 00:48:49 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by mail.blastwave.org (Postfix) with ESMTP id 53CD9F929
-	for <grub-devel@gnu.org>; Wed,  4 Jul 2007 06:48:47 +0200 (MEST)
-X-Virus-Scanned: amavisd-new at blastwave.org
-Received: from mail.blastwave.org ([127.0.0.1])
-	by localhost (enterprise.blastwave.org [127.0.0.1]) (amavisd-new,
-	port 10024) with LMTP id YdxWWgTyPRz7 for <grub-devel@gnu.org>;
-	Wed,  4 Jul 2007 06:48:42 +0200 (MEST)
-Received: by mail.blastwave.org (Postfix, from userid 80)
-	id 72DAAF8B7; Wed,  4 Jul 2007 06:48:42 +0200 (MEST)
-Received: from 72.39.216.186 (SquirrelMail authenticated user dclarke)
-	by mail.blastwave.org with HTTP; Wed, 4 Jul 2007 00:48:42 -0400 (EDT)
-Message-ID: <35739.72.39.216.186.1183524522.squirrel@mail.blastwave.org>
-Date: Wed, 4 Jul 2007 00:48:42 -0400 (EDT)
-From: "Dennis Clarke" <dclarke@blastwave.org>
-To: grub-devel@gnu.org
-User-Agent: SquirrelMail/1.4.8
-MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-X-Priority: 3 (Normal)
-Importance: Normal
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: Solaris 9
-Subject: can not get GRUB2 to work via serial ttya
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I67Qw-0004FG-O0
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:10:26 -0400
+Received: from pop-canoe.atl.sa.earthlink.net ([207.69.195.66])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hollis@penguinppc.org>) id 1I67Qw-0004rE-DM
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:10:26 -0400
+Received: from user-0vvdafg.cable.mindspring.com ([63.246.169.240]
+	helo=[192.168.0.2])
+	by pop-canoe.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
+	id 1I67Qm-0000UZ-00; Wed, 04 Jul 2007 12:10:16 -0400
+From: Hollis Blanchard <hollis@penguinppc.org>
+To: Robert Millan <rmh@aybabtu.com>, Stefan Reinauer <stepan@coresystems.de>
+In-Reply-To: <20070702124849.GA15786@coresystems.de>
+References: <20070702081709.GA14970@aragorn>
+	<20070702124849.GA15786@coresystems.de>
+Content-Type: text/plain
+Date: Wed, 04 Jul 2007 11:10:15 -0500
+Message-Id: <1183565415.7721.31.camel@diesel>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.8.3 (2.8.3-2.fc6) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Solaris 8 (1)
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: PowerMac hack breaks Efika
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,59 +44,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Jul 2007 04:48:54 -0000
+X-List-Received-Date: Wed, 04 Jul 2007 16:10:30 -0000
 
+On Mon, 2007-07-02 at 14:48 +0200, Stefan Reinauer wrote:
+> * Robert Millan <rmh@aybabtu.com> [070702 10:17]:
+> > The following lines in grub_ofconsole_init():
+> > 
+> >   /* The latest PowerMacs don't actually initialize the screen for us, so we
+> >    * use this trick to re-open the output device.  */
+> >   grub_ieee1275_interpret ("output-device output", 0);
+> > 
+> > break Efika (SmartFirmware) and possibly other implementations.  After this
+> > command is run, all console output is supressed.
+>  
+> > I'm not sure why (found that via regression test), but on Efika the
+> > output-device is screen (/pci@80000000/display@10).
+>  
+> Can you examine the output property of the /chosen node and see what its
+> original vallue is?
+> 
+> > I suppose the right fix would be to check for PowerMacs before running this,
+> > but I'm not sure how.  Any ideas?
+>  
+> There's some property in the / or /cpu or /openprom noe that can be
+> used. Don't have a ppc machine from Apple here right now.
+> 
+> Why does Apple Powerbook need this? What's their default output device?
 
+(Note: this is about PowerMacs too, not just PowerBooks.)
 
------------------------------ Original Message --------------------------=
----
-Subject: can not get GRUB2 to work via serial ttya
-From:    "Dennis Clarke" <dclarke@blastwave.org>
-Date:    Wed, July 4, 2007 00:28
-To:      grub-devel@gnu.org
--------------------------------------------------------------------------=
----
+The default output device is a graphics card. However, console output
+doesn't actually display to the default output device (presumably to
+preserve Apple's logo splash screen). Yes, this violates section 7.4.5
+of IEEE1275.
 
+To get console output, we need to open the output device. However, we
+can't hardcode a particular device (e.g. the "screen" device alias),
+since that could break users with serial console.
 
-I have a DEC VT100 term connected to the ttya port of my test x86 unit.
-I can use GRUB legacy ( booted via pxeboot ) to load my core.img thus :
+'output-device' returns a string specifying the default output device.
+'output' changes console output to the specified device. In other words,
+this command opens the output device that should already be open.
 
-  http://www.blastwave.org/dclarke/grub2/03_Jul_2007/vt100.jpg
+I believe I tested this code on briQ, which shares a code lineage with
+Efika, but Efika certainly could have broken something.
 
-That was loaded from the first ext2 filesystem on a USB Kingston thumb dr=
-ive.
+It's entirely possible that a particular firmware does not correctly
+implement these commands. We already have a framework for such cases,
+and we already work around SmartFirmware bugs with it.
+     1. define a GRUB_IEEE1275_FLAG_BROKEN_OUTPUT flag in
+        include/grub/ieee1275/ieee1275.h
+     2. call grub_ieee1275_set_flag() in grub_ieee1275_find_options()
+     3. use grub_ieee1275_test_flag() in grub_ofconsole_init()
 
-GRUB2 then boots and I see it on my monitor on the same machine :
+-Hollis
 
-http://www.blastwave.org/dclarke/grub2/03_Jul_2007/grub2_002.jpg
-
-Note that the grub.cfg seems to be ignored because nothign is listed
-in the menu.
-
-I specified both serial and terminal in the grub.cfg but this seems to
-have no effect.
-
-The modules loaded are thus :
-http://www.blastwave.org/dclarke/grub2/03_Jul_2007/grub2_001.jpg
-
-Note that despite having the UFS module I can not recognize the UFS
-filesystem on the hard disk :
-
-http://www.blastwave.org/dclarke/grub2/03_Jul_2007/grub2_000.jpg
-
-Solaris Nevada is installed on that local hard disk but GRUB2 seems unabl=
-e
-to see this.
-
-What is required to read that UFS filesystem correctly?  The GRUB legacy
-bootloader provided with Solaris Nevada seems very able to read UFS
-filesystems but GRUB2 currently does not.  Or is the partition table
-format a potential issue here?
-
-One problem at a time I suppose .. what is the trick to get the serial tt=
-ya
-port to work as opoposed to needing a monitor connected ?
-
-Dennis
 
 
