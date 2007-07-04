@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I67R1-0004Fb-Fk
-	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 12:10:31 -0400
+	id 1I67ZI-0002Dc-Om
+	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 12:19:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I67Qz-0004FW-UD
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:10:29 -0400
+	id 1I67ZG-0002DW-9Q
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:19:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I67Qw-0004FJ-T6
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:10:29 -0400
+	id 1I67ZE-0002DK-TP
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:19:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I67Qw-0004FG-O0
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:10:26 -0400
-Received: from pop-canoe.atl.sa.earthlink.net ([207.69.195.66])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I67ZE-0002DH-Pj
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:19:00 -0400
+Received: from pop-altamira.atl.sa.earthlink.net ([207.69.195.62])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hollis@penguinppc.org>) id 1I67Qw-0004rE-DM
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:10:26 -0400
+	(envelope-from <hollis@penguinppc.org>) id 1I67ZE-0006po-GU
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 12:19:00 -0400
 Received: from user-0vvdafg.cable.mindspring.com ([63.246.169.240]
 	helo=[192.168.0.2])
-	by pop-canoe.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
-	id 1I67Qm-0000UZ-00; Wed, 04 Jul 2007 12:10:16 -0400
+	by pop-altamira.atl.sa.earthlink.net with esmtp (Exim 3.36 #1)
+	id 1I67ZC-0003rm-00; Wed, 04 Jul 2007 12:18:58 -0400
 From: Hollis Blanchard <hollis@penguinppc.org>
-To: Robert Millan <rmh@aybabtu.com>, Stefan Reinauer <stepan@coresystems.de>
-In-Reply-To: <20070702124849.GA15786@coresystems.de>
-References: <20070702081709.GA14970@aragorn>
-	<20070702124849.GA15786@coresystems.de>
+To: Robert Millan <rmh@aybabtu.com>
+In-Reply-To: <20070702181635.GA23110@aragorn>
+References: <20070702181635.GA23110@aragorn>
 Content-Type: text/plain
-Date: Wed, 04 Jul 2007 11:10:15 -0500
-Message-Id: <1183565415.7721.31.camel@diesel>
+Date: Wed, 04 Jul 2007 11:18:57 -0500
+Message-Id: <1183565937.7721.41.camel@diesel>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.8.3 (2.8.3-2.fc6) 
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: Solaris 8 (1)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: PowerMac hack breaks Efika
+Cc: grub-devel@gnu.org
+Subject: Re: another regression on Efika
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,58 +43,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Jul 2007 16:10:30 -0000
+X-List-Received-Date: Wed, 04 Jul 2007 16:19:03 -0000
 
-On Mon, 2007-07-02 at 14:48 +0200, Stefan Reinauer wrote:
-> * Robert Millan <rmh@aybabtu.com> [070702 10:17]:
-> > The following lines in grub_ofconsole_init():
-> > 
-> >   /* The latest PowerMacs don't actually initialize the screen for us, so we
-> >    * use this trick to re-open the output device.  */
-> >   grub_ieee1275_interpret ("output-device output", 0);
-> > 
-> > break Efika (SmartFirmware) and possibly other implementations.  After this
-> > command is run, all console output is supressed.
->  
-> > I'm not sure why (found that via regression test), but on Efika the
-> > output-device is screen (/pci@80000000/display@10).
->  
-> Can you examine the output property of the /chosen node and see what its
-> original vallue is?
+On Mon, 2007-07-02 at 20:16 +0200, Robert Millan wrote:
+> Hi,
 > 
-> > I suppose the right fix would be to check for PowerMacs before running this,
-> > but I'm not sure how.  Any ideas?
->  
-> There's some property in the / or /cpu or /openprom noe that can be
-> used. Don't have a ppc machine from Apple here right now.
+> I spotted another regression, caused by the following commits:
 > 
-> Why does Apple Powerbook need this? What's their default output device?
+> 2007-02-21  Hollis Blanchard  <hollis@penguinppc.org>
+> 
+> 	* kern/powerpc/ieee1275/init.c (HEAP_SIZE): Removed.
+> 	(HEAP_LIMIT): New macro.
+> 	(grub_claim_heap): Claim memory up to `heaplimit'.
+> 
+> 2007-02-21  Hollis Blanchard  <hollis@penguinppc.org>
+> 
+> 	* conf/powerpc-ieee1275.rmk (kernel_elf_LDFLAGS): Link at 64KB.
+> 	* kern/powerpc/ieee1275/init.c (_end): Add declaration.
+> 	(_start): Likewise.
+> 	(grub_arch_modules_addr): Return address after `_end'.
+> 	* util/powerpc/ieee1275/grub-mkimage.c: Include grub/misc.h.
+> 	(load_modules): Use new parameter as `p_paddr' and `p_vaddr'.
+> 	(add_segments): Calculate `_end' from phdr size and location.
+> 	(ALIGN_UP): Moved to ...
+> 	* include/grub/misc.h: here.
+> 	* include/grub/powerpc/ieee1275/kernel.h (GRUB_IEEE1275_MOD_ALIGN):
+> 	New macro.
+> 	(GRUB_IEEE1275_MODULE_BASE): Removed.
+> 
+> They move GRUB from being able to initialise and fire up the menu (although
+> still unable to access disks), to abort with:
+> 
+>   kern/mm.c:  grub_error (GRUB_ERR_OUT_OF_MEMORY, "out of memory");
 
-(Note: this is about PowerMacs too, not just PowerBooks.)
+This is probably because grub_mm_init_region() was never called, or
+wasn't called enough.
 
-The default output device is a graphics card. However, console output
-doesn't actually display to the default output device (presumably to
-preserve Apple's logo splash screen). Yes, this violates section 7.4.5
-of IEEE1275.
+> Unfortunately my limited expertise doesn't let me figure out what these changes
+> are doing.  I'm attaching a reverse diff of the commit, such that when applied
+> to HEAD makes GRUB work again (verified) [1].  Perhaps someone can make sense
+> of it.
 
-To get console output, we need to open the output device. However, we
-can't hardcode a particular device (e.g. the "screen" device alias),
-since that could break users with serial console.
+This problem could be caused by firmware presenting an
+incorrect /memory/available property. I would instrument
+grub_available_iterate() and heap_init() to confirm.
 
-'output-device' returns a string specifying the default output device.
-'output' changes console output to the specified device. In other words,
-this command opens the output device that should already be open.
+That property lists unclaimed areas of memory, which are free for us to
+use as heap. The memory used for firmware itself (including exception
+handlers at 0), and the memory used by the loaded ELF file (GRUB), are
+missing from /memory/available, so we know not to try to use those
+regions for the heap.
 
-I believe I tested this code on briQ, which shares a code lineage with
-Efika, but Efika certainly could have broken something.
-
-It's entirely possible that a particular firmware does not correctly
-implement these commands. We already have a framework for such cases,
-and we already work around SmartFirmware bugs with it.
-     1. define a GRUB_IEEE1275_FLAG_BROKEN_OUTPUT flag in
-        include/grub/ieee1275/ieee1275.h
-     2. call grub_ieee1275_set_flag() in grub_ieee1275_find_options()
-     3. use grub_ieee1275_test_flag() in grub_ofconsole_init()
+If that is in fact the problem (which wouldn't surprise me given this
+particular firmware's track record), then we'll have to add some
+hardcoded hack particularly for Efika in grub_machine_init(), bypassing
+the more general code we have now.
 
 -Hollis
 
