@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I6Ahz-00042c-Ix
-	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 15:40:15 -0400
+	id 1I6ApP-0001Y0-SJ
+	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2007 15:47:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I6Ahx-00041u-TV
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:40:13 -0400
+	id 1I6ApO-0001X6-3o
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:47:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I6Ahx-00041W-66
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:40:13 -0400
+	id 1I6ApM-0001WH-N6
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:47:53 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I6Ahx-00041N-2e
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:40:13 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1I6Ahw-0000tl-A2
-	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:40:12 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 539443D1F87A7
-	for <grub-devel@gnu.org>; Thu,  5 Jul 2007 02:05:29 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id B617B3D1F876E
-	for <grub-devel@gnu.org>; Thu,  5 Jul 2007 02:05:28 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: grub-devel@gnu.org
-Date: Wed, 4 Jul 2007 21:40:15 +0200
-User-Agent: KMail/1.9.4
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I6ApM-0001W9-E8
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:47:52 -0400
+Received: from wp050.webpack.hosteurope.de ([80.237.132.57])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <uwe@hermann-uwe.de>) id 1I6ApL-0002e6-MX
+	for grub-devel@gnu.org; Wed, 04 Jul 2007 15:47:52 -0400
+Received: from dslb-084-056-034-025.pools.arcor-ip.net ([84.56.34.25]
+	helo=greenwood); authenticated
+	by wp050.webpack.hosteurope.de running ExIM using esmtpsa
+	(TLSv1:DES-CBC3-SHA:168)
+	id 1I6ApI-0000SM-KB; Wed, 04 Jul 2007 21:47:48 +0200
+Date: Wed, 4 Jul 2007 21:47:52 +0200
+From: Uwe Hermann <uwe@hermann-uwe.de>
+Sender: Uwe Hermann <uwe@hermann-uwe.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070704194752.GP17746@greenwood>
+References: <8c0c43de0706261836j84bdc88q59d166036741e3f5@mail.gmail.com>
+	<8c0c43de0706280704v2481f636kcec12debeafbbf55@mail.gmail.com>
+	<8c0c43de0707032014k645ccb3ftfe9ab40637798481@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="aTCJOP0qgkSGqHWA"
 Content-Disposition: inline
-Message-Id: <200707042140.15118.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.000296, version=0.17.2
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: GPL version 3
+In-Reply-To: <8c0c43de0707032014k645ccb3ftfe9ab40637798481@mail.gmail.com>
+User-Agent: Mutt/1.5.16 (2007-06-11)
+X-bounce-key: webpack.hosteurope.de;uwe@hermann-uwe.de;1183578471;b05a070d;
+X-detected-kernel: Linux 2.6 (newer, 1)
+Subject: Re: CD-ROM booting staus update
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,42 +49,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Jul 2007 19:40:14 -0000
+X-List-Received-Date: Wed, 04 Jul 2007 19:47:54 -0000
 
-Hello,
 
-I would like to discuss the possibility of migrating to GPL version 3. As you 
-know, GPLv3 has been published, and all GNU software is recommended to 
-migrate from GPLv2 to GPLv3.
+--aTCJOP0qgkSGqHWA
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-When we look at only GRUB 2, there should be no problem. Nearly all code is 
-copyrighted by the Free Software Foundation, Inc., and the rest is licensed 
-under GPLv2 or later (such as LZO). The disadvantage I can think of is only 
-that we will not be able to reuse GPLv2-only code in the future (e.g. Linux), 
-but I don't think this is so important, because we have always been producing 
-code ourselves for technical reasons.
+On Tue, Jul 03, 2007 at 11:14:40PM -0400, Alex Roman wrote:
+> On 28/06/07, Alex Roman <alex.roman@gmail.com> wrote:
+>> That being said, I will clean up the code I have so far and send it as
+>> a patch for review ASAP (tonight or tomorrow latest)...
+>
+> I've cleaned up the code and created a patch which will enable allow
+> booting from the first CD-ROM on a system. This is my first patch so I
+> checked my code many times... hopefully it won't cause unwanted side
+> effects, and hopefully my patch is in the correct format.
+>
+> This patch adds support for CD-ROM devices in biosdisk.c (cd0, cd1,
+> etc). It also adds 2 new files, eltorito.c and .h which implement a
+> command which will boot from the first CD-ROM device, cd0.
 
-My question is about GRUB Legacy. As GRUB Legacy contains some GPLv2-only code 
-from Linux, it is not easy to migrate to GPLv3. If we want to migrate, we 
-must drop out such code, and rewrite that or port code from GRUB 2. Honestly, 
-I don't think this is worth doing.
+Quick question:
 
-So I bet that GRUB Legacy should remain under GPLv2. But this can cause some 
-problem potentially. Let's say, we find the same bug both in GRUB Legacy and 
-in GRUB 2. In the current trend, the bug would be fixed in GRUB 2 sooner. But 
-this fix may not be backported to GRUB Legacy as it is, once GRUB 2 migrates 
-to GPLv3, because of the license incompatibility. Thus this means that the 
-maintenance of GRUB Legacy would be harder.
+Does the code require a BIOS to work, i.e., do you rely on BIOS
+callbacks in the CDROM code? It would be great if you would _not_ do
+that, but instead use/write a small CDROM driver which directly accesses the
+hardware. This would make it possible to use grub2 with modern firmware
+implementations such as LinuxBIOS (www.linuxbios.org), which do not
+provide the legacy BIOS callbacks. Let the BIOS die it's well-deserved deat=
+h.
 
-Given the fact that nobody is really willing to maintain GRUB Legacy, we need 
-to consider which is more important, migrating to GPLv3, or keeping it easy 
-to backport fixes to GRUB Legacy from GRUB 2. I myself prefer to migrate to 
-GPLv3, and just forget about GRUB Legacy, of which I have been dreaming all 
-the time. But I think it would be fair to ask others' opinions before making 
-the decision.
 
-So what do you think?
+Thanks for considering, Uwe.
+--=20
+http://www.hermann-uwe.de  | http://www.holsham-traders.de
+http://www.crazy-hacks.org | http://www.unmaintained-free-software.org
 
-Okuji
+--aTCJOP0qgkSGqHWA
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQFGi/loXdVoV3jWIbQRAmW9AJ9STqG8WIglAHVh5qz9wbWLVf/zLwCeN+B7
+1AVED0nEiXwJtAyK4ef9P1w=
+=8R9q
+-----END PGP SIGNATURE-----
+
+--aTCJOP0qgkSGqHWA--
 
 
