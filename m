@@ -1,37 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I6vuf-0007qs-9F
-	for mharc-grub-devel@gnu.org; Fri, 06 Jul 2007 18:04:29 -0400
+	id 1I6wBe-0005CZ-V2
+	for mharc-grub-devel@gnu.org; Fri, 06 Jul 2007 18:22:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I6vud-0007qB-TY
-	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:04:27 -0400
+	id 1I6wBc-00058L-Ub
+	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:22:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I6vuc-0007pX-DI
-	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:04:27 -0400
+	id 1I6wBa-00054E-Vw
+	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:22:00 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I6vuc-0007pU-AW
-	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:04:26 -0400
-Received: from mta-a2.tc.umn.edu ([134.84.119.206])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I6wBa-00053g-Om
+	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:21:58 -0400
+Received: from ug-out-1314.google.com ([66.249.92.174])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kaze0010@umn.edu>) id 1I6vub-0007I8-Qv
-	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:04:26 -0400
-Received: from wm2.tc.umn.edu (wm2.tc.umn.edu [134.84.119.4])
-	by mta-a2.tc.umn.edu (UMN smtpd) with ESMTP
-	for <grub-devel@gnu.org>; Fri, 6 Jul 2007 17:04:20 -0500 (CDT)
-X-Umn-Remote-Mta: [N] wm2.tc.umn.edu [134.84.119.4] #+LO+NM+TR
-Received: (from prayer@localhost)
-	by wm2.tc.umn.edu (8.10.0/8.10.0) id l66M4Jp07109
-	for grub-devel@gnu.org; Fri, 6 Jul 2007 17:04:19 -0500 (CDT)
-From: Haudy Kazemi <kaze0010@umn.edu>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: 06 Jul 2007 17:04:19 -0500
-X-Mailer: Prayer v1.0.16
-X-Originating-IP: [160.94.17.169]
-In-Reply-To: <8c0c43de0707061457g5da7175cjf7720722f0547cd0@mail.gmail.com>
-Message-ID: <Prayer.1.0.16.0707061704190.9184@wm2.tc.umn.edu>
+	(envelope-from <alex.roman@gmail.com>) id 1I6wBa-00032J-ED
+	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:21:58 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so944277ugf
+	for <grub-devel@gnu.org>; Fri, 06 Jul 2007 15:21:56 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=qZ+AzJw4v2u8LjrWNprSITyn0Yaow90vJn1fdrWbG3hA2wz58OWeRi0BxkXtgwJ2uvPnASBS9Vr/M3cJHaVUwR2k1xKVHpit9Dgi8IVHARigHNu5o4pQpDm94D6SnEHTgioLEHaG+YZH43S756M/XizyUX4UN6Ug4DBWVsinuSE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=FRu8QqEzIdFjKXfYBVUv9neG9ex+XTYMOkuJ1iNn5KL9l99F2oIDR2HDacn20ftoU07GMU24hk60RpoqfGeT/wFf98WDz9cgoqXacGKgliCJpJc+htrydsppPjifEgzh0Qa0zgLDeWsUVZxv/P+E9E9YqCoFqdLWXpGP+4ttNoI=
+Received: by 10.78.170.6 with SMTP id s6mr577035hue.1183760516173;
+	Fri, 06 Jul 2007 15:21:56 -0700 (PDT)
+Received: by 10.78.197.16 with HTTP; Fri, 6 Jul 2007 15:21:56 -0700 (PDT)
+Message-ID: <8c0c43de0707061521s25f22cd8t38f3299b56604e94@mail.gmail.com>
+Date: Fri, 6 Jul 2007 18:21:56 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <Prayer.1.0.16.0707061704190.9184@wm2.tc.umn.edu>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 References: <8c0c43de0707061457g5da7175cjf7720722f0547cd0@mail.gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; format=flowed; charset=ISO-8859-1
-X-detected-kernel: Solaris 9
+	<Prayer.1.0.16.0707061704190.9184@wm2.tc.umn.edu>
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
 Subject: Re: Timed wait/sleep
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,35 +50,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Jul 2007 22:04:28 -0000
+X-List-Received-Date: Fri, 06 Jul 2007 22:22:01 -0000
 
-On Jul 6 2007, Alex Roman wrote:
+On 06 Jul 2007 17:04:19 -0500, Haudy Kazemi <kaze0010@umn.edu> wrote:
+> On Jul 6 2007, Alex Roman wrote:
+> I'd avoid straight loops...with those you run into processor speed
+> issues...runs too fast on new CPUs, runs too slow on old hardware. Of
+> course I guess you could calibrate some straight loops to the RTC, and then
+> use the loops rather than polling the RTC periodically, but I don't think
+> the extra level of complication would provide any real benefit.
 
->Hello,
->
->Is there any mechanism to wait/sleep for a specified time in GRUB?
->
->The reason I need something like this is that, for the ATA driver I am
->working on, I need to be able to wait for a memory mapped register to
->change, but I don't want to wait indefinitely. I'd like to be able to
->have some sort of loop that will read the register, say, 10 times,
->with 10 ms pause in between the reads...
->
-> I've searched for this and wasn't able to find anything in the source 
-> code...
->
->If there isn't one, what would be the best way to implement something
->like this? Perhaps using the RTC, or straight loops? Would there be
->any use, besides my driver, in developing an RTC interface?
+Yes, I am reluctant to use loops for that reason.
 
-I'd avoid straight loops...with those you run into processor speed 
-issues...runs too fast on new CPUs, runs too slow on old hardware. Of 
-course I guess you could calibrate some straight loops to the RTC, and then 
-use the loops rather than polling the RTC periodically, but I don't think 
-the extra level of complication would provide any real benefit.
+I could definitely do a simple read RTC in a loop until the time
+difference from when I started the loop is what I want it to be...
 
->Thanks!
->
->
+I'll try to get that working, but I am open to other suggestions as well!
+
+
+Thanks!
+
+-- 
+Alex Roman <alex.roman@gmail.com>
 
 
