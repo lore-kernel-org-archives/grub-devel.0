@@ -1,43 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I6wBe-0005CZ-V2
-	for mharc-grub-devel@gnu.org; Fri, 06 Jul 2007 18:22:03 -0400
+	id 1I7456-000538-6D
+	for mharc-grub-devel@gnu.org; Sat, 07 Jul 2007 02:47:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I6wBc-00058L-Ub
-	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:22:01 -0400
+	id 1I7454-00052r-Lu
+	for grub-devel@gnu.org; Sat, 07 Jul 2007 02:47:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I6wBa-00054E-Vw
-	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:22:00 -0400
+	id 1I7453-00052e-TW
+	for grub-devel@gnu.org; Sat, 07 Jul 2007 02:47:46 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I6wBa-00053g-Om
-	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:21:58 -0400
-Received: from ug-out-1314.google.com ([66.249.92.174])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1I6wBa-00032J-ED
-	for grub-devel@gnu.org; Fri, 06 Jul 2007 18:21:58 -0400
-Received: by ug-out-1314.google.com with SMTP id 34so944277ugf
-	for <grub-devel@gnu.org>; Fri, 06 Jul 2007 15:21:56 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=qZ+AzJw4v2u8LjrWNprSITyn0Yaow90vJn1fdrWbG3hA2wz58OWeRi0BxkXtgwJ2uvPnASBS9Vr/M3cJHaVUwR2k1xKVHpit9Dgi8IVHARigHNu5o4pQpDm94D6SnEHTgioLEHaG+YZH43S756M/XizyUX4UN6Ug4DBWVsinuSE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=FRu8QqEzIdFjKXfYBVUv9neG9ex+XTYMOkuJ1iNn5KL9l99F2oIDR2HDacn20ftoU07GMU24hk60RpoqfGeT/wFf98WDz9cgoqXacGKgliCJpJc+htrydsppPjifEgzh0Qa0zgLDeWsUVZxv/P+E9E9YqCoFqdLWXpGP+4ttNoI=
-Received: by 10.78.170.6 with SMTP id s6mr577035hue.1183760516173;
-	Fri, 06 Jul 2007 15:21:56 -0700 (PDT)
-Received: by 10.78.197.16 with HTTP; Fri, 6 Jul 2007 15:21:56 -0700 (PDT)
-Message-ID: <8c0c43de0707061521s25f22cd8t38f3299b56604e94@mail.gmail.com>
-Date: Fri, 6 Jul 2007 18:21:56 -0400
-From: "Alex Roman" <alex.roman@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <Prayer.1.0.16.0707061704190.9184@wm2.tc.umn.edu>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I7453-00052b-Qw
+	for grub-devel@gnu.org; Sat, 07 Jul 2007 02:47:45 -0400
+Received: from server1.secure-linux-server.com ([207.44.172.97])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <azez@ufomechanic.net>) id 1I7452-0002af-VQ
+	for grub-devel@gnu.org; Sat, 07 Jul 2007 02:47:45 -0400
+Received: from Inbox (87-194-181-214.bethere.co.uk [87.194.181.214])
+	(authenticated (0 bits))
+	by server1.secure-linux-server.com (8.11.6/8.11.6) with ESMTP id
+	l678JUv08178 for <grub-devel@gnu.org>; Sat, 7 Jul 2007 09:19:31 +0100
+Message-Id: <200707070819.l678JUv08178@server1.secure-linux-server.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <8c0c43de0707061457g5da7175cjf7720722f0547cd0@mail.gmail.com>
-	<Prayer.1.0.16.0707061704190.9184@wm2.tc.umn.edu>
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: Timed wait/sleep
+From: Amin Azez <azez@ufomechanic.net>
+Date: Sat, 7 Jul 2007 07:47:44 +0100
+Importance: normal
+X-Priority: 3
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="iso-8859-1"
+X-detected-kernel: Linux 2.4-2.6
+Subject: RE: Timed wait/sleep
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,13 +42,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Jul 2007 22:22:01 -0000
+X-List-Received-Date: Sat, 07 Jul 2007 06:47:46 -0000
+
+Donzt beat me for this, but grub2 sounds more like a kernel every day.
+
+I almost want to suggest nicking things from hurd.
+
+Grub2 could even be the init on a minimal hurd setup, surely?
+
+Cough
+
+Sam
+
+-----Original Message-----
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+Sent: 06/07/07 23:21
+Subject: Re: Timed wait/sleep
 
 On 06 Jul 2007 17:04:19 -0500, Haudy Kazemi <kaze0010@umn.edu> wrote:
 > On Jul 6 2007, Alex Roman wrote:
 > I'd avoid straight loops...with those you run into processor speed
 > issues...runs too fast on new CPUs, runs too slow on old hardware. Of
-> course I guess you could calibrate some straight loops to the RTC, and then
+> course I guess you could calibrate some straight loops to the RTC, and th=
+en
 > use the loops rather than polling the RTC periodically, but I don't think
 > the extra level of complication would provide any real benefit.
 
@@ -70,7 +79,14 @@ I'll try to get that working, but I am open to other suggestions as well!
 
 Thanks!
 
--- 
+--=20
 Alex Roman <alex.roman@gmail.com>
+
+
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+http://lists.gnu.org/mailman/listinfo/grub-devel
+
 
 
