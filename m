@@ -1,51 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I8LM5-0005T4-6I
-	for mharc-grub-devel@gnu.org; Tue, 10 Jul 2007 15:26:37 -0400
+	id 1I8MIQ-0003ql-Hd
+	for mharc-grub-devel@gnu.org; Tue, 10 Jul 2007 16:26:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I8LM3-0005RM-QK
-	for grub-devel@gnu.org; Tue, 10 Jul 2007 15:26:35 -0400
+	id 1I8MIP-0003qb-Op
+	for grub-devel@gnu.org; Tue, 10 Jul 2007 16:26:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I8LM2-0005RA-G4
-	for grub-devel@gnu.org; Tue, 10 Jul 2007 15:26:35 -0400
+	id 1I8MIO-0003qK-8G
+	for grub-devel@gnu.org; Tue, 10 Jul 2007 16:26:52 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I8LM2-0005R7-9G
-	for grub-devel@gnu.org; Tue, 10 Jul 2007 15:26:34 -0400
-Received: from flatline.sindominio.net ([82.144.4.26])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I8MIO-0003qH-3i
+	for grub-devel@gnu.org; Tue, 10 Jul 2007 16:26:52 -0400
+Received: from e1.ny.us.ibm.com ([32.97.182.141])
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1I8LM1-000098-LN
-	for grub-devel@gnu.org; Tue, 10 Jul 2007 15:26:34 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id 3AF38A0A3931
-	for <grub-devel@gnu.org>; Tue, 10 Jul 2007 21:26:32 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id fNGgFM+Wncol for <grub-devel@gnu.org>;
-	Tue, 10 Jul 2007 21:26:28 +0200 (CEST)
-Received: from nubol.oskuro.net (17.pool85-52-167.static.orange.es
-	[85.52.167.17])
-	by flatline.sindominio.net (Postfix) with ESMTP id D0C82A0A2C97
-	for <grub-devel@gnu.org>; Tue, 10 Jul 2007 21:26:28 +0200 (CEST)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id D44D270A747; Tue, 10 Jul 2007 21:26:27 +0200 (CEST)
-Date: Tue, 10 Jul 2007 21:26:27 +0200
-From: Jordi Mallach <jordi@gnu.org>
-To: grub-devel@gnu.org
-Message-ID: <20070710192627.GA21168@nubol.oskuro.net>
-References: <1183565937.7721.41.camel@diesel>
-	<20070710100444.GA5222@sahara.iti.upv.es>
-	<20070710141052.GB8909@aragorn>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="6c2NcOVqGQ03X4Wi"
-Content-Disposition: inline
-In-Reply-To: <20070710141052.GB8909@aragorn>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.21-1-k7 i686)
-User-Agent: Mutt/1.5.16 (2007-06-11)
-X-detected-kernel: Linux 2.6 (newer, 3)
-Subject: Re: OF disk naming scheme (Re: another regression on Efika)
+	(envelope-from <hollis@penguinppc.org>) id 1I8MIN-0007Nk-Lv
+	for grub-devel@gnu.org; Tue, 10 Jul 2007 16:26:51 -0400
+Received: from d01relay04.pok.ibm.com (d01relay04.pok.ibm.com [9.56.227.236])
+	by e1.ny.us.ibm.com (8.13.8/8.13.8) with ESMTP id l6AKQmsg006965
+	for <grub-devel@gnu.org>; Tue, 10 Jul 2007 16:26:48 -0400
+Received: from d01av04.pok.ibm.com (d01av04.pok.ibm.com [9.56.224.64])
+	by d01relay04.pok.ibm.com (8.13.8/8.13.8/NCO v8.3) with ESMTP id
+	l6AKQmrX558320
+	for <grub-devel@gnu.org>; Tue, 10 Jul 2007 16:26:48 -0400
+Received: from d01av04.pok.ibm.com (loopback [127.0.0.1])
+	by d01av04.pok.ibm.com (8.12.11.20060308/8.13.3) with ESMTP id
+	l6AKQmJO005686
+	for <grub-devel@gnu.org>; Tue, 10 Jul 2007 16:26:48 -0400
+Received: from [9.41.46.187] (basalt-009041046187.austin.ibm.com [9.41.46.187])
+	by d01av04.pok.ibm.com (8.12.11.20060308/8.12.11) with ESMTP id
+	l6AKQluB005667
+	for <grub-devel@gnu.org>; Tue, 10 Jul 2007 16:26:48 -0400
+From: Hollis Blanchard <hollis@penguinppc.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20070709150550.GA13390@aragorn>
+References: <20070709150550.GA13390@aragorn>
+Content-Type: text/plain
+Date: Tue, 10 Jul 2007 15:26:43 -0500
+Message-Id: <1184099203.9495.70.camel@basalt>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.10.1 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: Linux 2.4-2.6
+Subject: Re: GRUB_IEEE1275_FLAG_NO_PARTITION_0
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,37 +54,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jul 2007 19:26:36 -0000
+X-List-Received-Date: Tue, 10 Jul 2007 20:26:53 -0000
 
+On Mon, 2007-07-09 at 17:05 +0200, Robert Millan wrote:
+> What's the point of GRUB_IEEE1275_FLAG_NO_PARTITION_0 ?  We have code that
+> checks this flag, but nobody initialises it:
+> 
+>   disk/ieee1275/ofdisk.c:  if (! grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_PARTITION_0))
+>   include/grub/ieee1275/ieee1275.h:  GRUB_IEEE1275_FLAG_NO_PARTITION_0,
 
---6c2NcOVqGQ03X4Wi
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In IEEE1275, partition 0 (as in "disk:0") means "the whole disk".
+However, CodeGen-based firmware (that means Genesi) have a bug where
+partition 0 is actually disk partition 1. In that case, to access the
+whole disk, GRUB must open "disk" instead of "disk:0".
 
-On Tue, Jul 10, 2007 at 04:10:52PM +0200, Robert Millan wrote:
-> What naming/numbering scheme does this follow when you add more disks?
+I have no idea how the initialization got lost; it should be initialized
+in the same place that the other flags are. Checking cvs history may be
+in order.
 
-hd, hd1, hd2. Luckily Mozillion has Firewire disks.
+-Hollis
 
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
-
---6c2NcOVqGQ03X4Wi
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: Digital signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQFGk91jJYSUupF6Il4RApwmAJ4wepfj7r3rPcE3SAaGDzS2lE1/4gCgljmF
-hCxRWG3cZPsNJNwOyvw5Bag=
-=suUN
------END PGP SIGNATURE-----
-
---6c2NcOVqGQ03X4Wi--
 
 
