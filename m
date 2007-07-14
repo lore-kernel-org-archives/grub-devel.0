@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I9Td4-00066a-Ll
-	for mharc-grub-devel@gnu.org; Fri, 13 Jul 2007 18:28:50 -0400
+	id 1I9Zwa-0006rP-Nq
+	for mharc-grub-devel@gnu.org; Sat, 14 Jul 2007 01:13:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I9Td3-00064l-00
-	for grub-devel@gnu.org; Fri, 13 Jul 2007 18:28:49 -0400
+	id 1I9ZwY-0006ox-1K
+	for grub-devel@gnu.org; Sat, 14 Jul 2007 01:13:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I9Td1-000638-Cx
-	for grub-devel@gnu.org; Fri, 13 Jul 2007 18:28:48 -0400
+	id 1I9ZwW-0006nh-18
+	for grub-devel@gnu.org; Sat, 14 Jul 2007 01:13:21 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I9Td1-00062z-14
-	for grub-devel@gnu.org; Fri, 13 Jul 2007 18:28:47 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1I9Td0-0001AG-ME
-	for grub-devel@gnu.org; Fri, 13 Jul 2007 18:28:46 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1I9Tcz-0000vS-8Q
-	for grub-devel@gnu.org; Sat, 14 Jul 2007 00:28:45 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1I9TfC-0005Y9-Bd
-	for grub-devel@gnu.org; Sat, 14 Jul 2007 00:31:02 +0200
-Date: Sat, 14 Jul 2007 00:31:02 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070713223102.GC20231@aragorn>
-References: <20070709150550.GA13390@aragorn> <1184099203.9495.70.camel@basalt>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1I9ZwV-0006n3-Q5
+	for grub-devel@gnu.org; Sat, 14 Jul 2007 01:13:19 -0400
+Received: from wa-out-1112.google.com ([209.85.146.179])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <jeff.chua.linux@gmail.com>) id 1I9ZwV-0005Vk-ES
+	for grub-devel@gnu.org; Sat, 14 Jul 2007 01:13:19 -0400
+Received: by wa-out-1112.google.com with SMTP id k34so792188wah
+	for <grub-devel@gnu.org>; Fri, 13 Jul 2007 22:13:18 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=nxyBoXs7ZFe+QLr1AQL82WGckTEBYm2tBIsM2YCBVgbko0+n6bs5roIf8e8mOup9AwI9g44mAgv5uNlnV5nPnNSvblujIpVRy213N7uMJ+ryf3W6ke/1NakRiuVYew31TyQPdBEUFER3AN29C/ZHQKXajzVxLuoHPtpSAi1PZm4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=uS8XDZ4Y0cH0i0EJebh4V3CyQZtGxd9TgN4zZpI5Q5uI+KADtstTi5Xhqwoud4+u9SwCnAe74lEMzK2NtsZ+AuM7TP9+QLgRhIQmPKqfP4NsvnsHhcPi2sX4sFK7ahzGCArIUIgqLuskMyccNPaie4mmzbBvM2UZPbKxcktYHwc=
+Received: by 10.115.95.1 with SMTP id x1mr2285268wal.1184389998318;
+	Fri, 13 Jul 2007 22:13:18 -0700 (PDT)
+Received: by 10.114.196.5 with HTTP; Fri, 13 Jul 2007 22:13:18 -0700 (PDT)
+Message-ID: <b6a2187b0707132213i7497efberf03e67430ab22638@mail.gmail.com>
+Date: Sat, 14 Jul 2007 13:13:18 +0800
+From: "Jeff Chua" <jeff.chua.linux@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20070713153739.GA5766@aragorn>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <1184099203.9495.70.camel@basalt>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: GRUB_IEEE1275_FLAG_NO_PARTITION_0
+References: <b6a2187b0707130505h49c0bc03xc6a766009b8a03f1@mail.gmail.com>
+	<20070713153739.GA5766@aragorn>
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: Re: grub2 can't boot without active partition on Intel DG965RY
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,43 +50,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Jul 2007 22:28:49 -0000
+X-List-Received-Date: Sat, 14 Jul 2007 05:13:22 -0000
 
-On Tue, Jul 10, 2007 at 03:26:43PM -0500, Hollis Blanchard wrote:
-> On Mon, 2007-07-09 at 17:05 +0200, Robert Millan wrote:
-> > What's the point of GRUB_IEEE1275_FLAG_NO_PARTITION_0 ?  We have code that
-> > checks this flag, but nobody initialises it:
-> > 
-> >   disk/ieee1275/ofdisk.c:  if (! grub_ieee1275_test_flag (GRUB_IEEE1275_FLAG_NO_PARTITION_0))
-> >   include/grub/ieee1275/ieee1275.h:  GRUB_IEEE1275_FLAG_NO_PARTITION_0,
-> 
-> In IEEE1275, partition 0 (as in "disk:0") means "the whole disk".
-> However, CodeGen-based firmware (that means Genesi) have a bug where
-> partition 0 is actually disk partition 1. In that case, to access the
-> whole disk, GRUB must open "disk" instead of "disk:0".
+On 7/13/07, Robert Millan <rmh@aybabtu.com> wrote:
+> On Fri, Jul 13, 2007 at 08:05:46PM +0800, Jeff Chua wrote:
 
-Yes, but don't we already have GRUB_IEEE1275_FLAG_0_BASED_PARTITIONS for that ?
 
-> I have no idea how the initialization got lost; it should be initialized
-> in the same place that the other flags are. Checking cvs history may be
-> in order.
+> Sounds like a BIOS bug.  Does GRUB Legacy work when partition is not active?
 
-It was this commit:
+I'll try that out next week.
 
-2005-04-30  Hollis Blanchard  <hollis@penguinppc.org>
-
-	* boot/powerpc/ieee1275/cmain.c: [...]
-	[...]. Set GRUB_IEEE1275_FLAG_REAL_MODE and
-	GRUB_IEEE1275_FLAG_0_BASED_PARTITIONS.
-
-doesn't mention it, but it also added GRUB_IEEE1275_FLAG_NO_PARTITION_0.
-
-Should we merge these flags?  They appear to mean the same to me.
-
--- 
-Robert Millan
-
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+Thanks,
+Jeff.
 
 
