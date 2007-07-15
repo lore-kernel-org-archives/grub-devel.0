@@ -1,42 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1I9hH6-0007IW-Ef
-	for mharc-grub-devel@gnu.org; Sat, 14 Jul 2007 09:03:04 -0400
+	id 1IA7ZN-0006JB-TZ
+	for mharc-grub-devel@gnu.org; Sun, 15 Jul 2007 13:07:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1I9hH4-0007I5-5T
-	for grub-devel@gnu.org; Sat, 14 Jul 2007 09:03:02 -0400
+	id 1IA7ZM-0006J1-9T
+	for grub-devel@gnu.org; Sun, 15 Jul 2007 13:07:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1I9hH1-0007Hq-D3
-	for grub-devel@gnu.org; Sat, 14 Jul 2007 09:03:00 -0400
+	id 1IA7ZI-0006I5-MH
+	for grub-devel@gnu.org; Sun, 15 Jul 2007 13:07:39 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1I9hH1-0007Hn-8v
-	for grub-devel@gnu.org; Sat, 14 Jul 2007 09:02:59 -0400
-Received: from [212.85.152.101] (helo=kotoba.storever.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IA7ZI-0006Hu-If
+	for grub-devel@gnu.org; Sun, 15 Jul 2007 13:07:36 -0400
+Received: from smtp-out1.libero.it ([212.52.84.41])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1I9hH0-0000fl-My
-	for grub-devel@gnu.org; Sat, 14 Jul 2007 09:02:58 -0400
-Received: from kotoba.oasis.nexedi.com (kotoba.oasis.nexedi.com
-	[212.85.152.101])
-	by kotoba.storever.com (Postfix) with ESMTP id 657343D29A280
-	for <grub-devel@gnu.org>; Sat, 14 Jul 2007 19:32:26 +0200 (CEST)
-Received: from [??1] (localhost [127.0.0.1])
-	by kotoba.storever.com (Postfix) with ESMTP id 1FBA13D406949
-	for <grub-devel@gnu.org>; Sat, 14 Jul 2007 19:32:26 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 14 Jul 2007 15:02:52 +0200
-User-Agent: KMail/1.9.4
-References: <200707042140.15118.okuji@enbug.org>
-In-Reply-To: <200707042140.15118.okuji@enbug.org>
+	(envelope-from <whites11@inwind.it>) id 1IA7ZH-00089t-WE
+	for grub-devel@gnu.org; Sun, 15 Jul 2007 13:07:36 -0400
+Received: from localhost (172.31.0.51) by smtp-out1.libero.it (7.3.120)
+	id 4688F317014DA909 for grub-devel@gnu.org;
+	Sun, 15 Jul 2007 19:07:33 +0200
+X-Scanned: with antispam and antivirus automated system at libero.it
+Received: from smtp-out2.libero.it ([172.31.0.38])
+	by localhost (asav-out10.libero.it [192.168.32.38]) (amavisd-new,
+	port 10024) with ESMTP id XvkHsBgKK+DD for <grub-devel@gnu.org>;
+	Sun, 15 Jul 2007 19:07:33 +0200 (CEST)
+Received: from outrelay08.libero.it (192.168.32.103) by smtp-out2.libero.it
+	(7.3.120) id 4611FD38079E2D3B for grub-devel@gnu.org;
+	Sun, 15 Jul 2007 19:07:33 +0200
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: AgAAAI7xmUbAqBEF/2dsb2JhbAANiEyeKg
+Received: from unknown (HELO libero.it) ([192.168.17.5])
+	by outrelay08.libero.it with ESMTP; 15 Jul 2007 19:07:31 +0200
+Date: Sun, 15 Jul 2007 19:07:33 +0200
+Message-Id: <JL8CWL$A0904A31A72873822C81D59FE68CF8D1@libero.it>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200707141502.52528.okuji@enbug.org>
-X-Bogosity: No, tests=bogofilter, spamicity=0.004638, version=0.17.2
-X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: GPL version 3
+X-Sensitivity: 3
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+From: "whites11\@inwind\.it" <whites11@inwind.it>
+To: "grub-devel" <grub-devel@gnu.org>
+X-XaM3-API-Version: 4.3 (R1) (B3pl19)
+X-SenderIP: 83.176.108.165
+X-detected-kernel: Linux 2.4-2.6
+Subject: Acer arcade instantOn and grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,17 +53,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Jul 2007 13:03:02 -0000
+X-List-Received-Date: Sun, 15 Jul 2007 17:07:40 -0000
 
-Thank you for your replies. As my time is limited, I don't reply to individual 
-messages, but I have read all of them. In my understanding, all long-term 
-contributors have agreed (or not replied) for GPLv3, so, as an official 
-representative of the GNU project, I conclude that we should migrate to 
-GPLv3.
+Hi all.
+i have a nice question for you :)
+in many acer laptops there is a second poweron button which is called "ar=
+cade button".
+this is a normal power on button, as you can see:
 
-So GRUB 2 will be licensed under GPLv3. I keep GRUB Legacy as it is under 
-GPLv2. (Anyway, I am not planning to release any new version of GRUB Legacy.)
+# more /proc/bus/input/devices
+I: Bus=3D0019 Vendor=3D0000 Product=3D0002 Version=3D0000
+N: Name=3D"Power Button (FF)"
+P: Phys=3Dbutton_power/button/input0
+S: Sysfs=3D/class/input/input0
+U: Uniq=3D
+H: Handlers=3Dkbd event0
+B: EV=3D3
+B: KEY=3D100000 0 0 0
 
-Okuji
+...
+
+I: Bus=3D0019 Vendor=3D0000 Product=3D0001 Version=3D0000
+N: Name=3D"Power Button (CM)"
+P: Phys=3DPNP0C0C/button/input0
+S: Sysfs=3D/class/input/input2
+U: Uniq=3D
+H: Handlers=3Dkbd event2
+B: EV=3D3
+B: KEY=3D100000 0 0 0
+
+when laptop is new (read "when you haven't overridden window's bootloader=
+"), pressing the normal power on button causes a normal boot sequence, bu=
+t pressing the arcade button causes a different boot sequence.
+
+i don't really want to restore windows boot loader, so: is there a way to=
+ replicate this job with grub or grub2?
+
+for any further info please ask.
+
+whites=0A=0A=0A------------------------------------------------------=0AL=
+eggi GRATIS le tue mail con il telefonino i-mode=99 di Wind=0Ahttp://i-mo=
+de.wind.it/=0A
 
 
