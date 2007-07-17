@@ -1,46 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IA7ZN-0006JB-TZ
-	for mharc-grub-devel@gnu.org; Sun, 15 Jul 2007 13:07:41 -0400
+	id 1IAjNF-0003FW-D0
+	for mharc-grub-devel@gnu.org; Tue, 17 Jul 2007 05:29:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IA7ZM-0006J1-9T
-	for grub-devel@gnu.org; Sun, 15 Jul 2007 13:07:40 -0400
+	id 1IAjNC-0003EF-Q5
+	for grub-devel@gnu.org; Tue, 17 Jul 2007 05:29:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IA7ZI-0006I5-MH
-	for grub-devel@gnu.org; Sun, 15 Jul 2007 13:07:39 -0400
+	id 1IAjNA-0003Ds-Oo
+	for Grub-devel@gnu.org; Tue, 17 Jul 2007 05:29:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IA7ZI-0006Hu-If
-	for grub-devel@gnu.org; Sun, 15 Jul 2007 13:07:36 -0400
-Received: from smtp-out1.libero.it ([212.52.84.41])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IAjNA-0003Di-9u
+	for Grub-devel@gnu.org; Tue, 17 Jul 2007 05:29:36 -0400
+Received: from barmail1.idig.net ([64.34.111.254])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <whites11@inwind.it>) id 1IA7ZH-00089t-WE
-	for grub-devel@gnu.org; Sun, 15 Jul 2007 13:07:36 -0400
-Received: from localhost (172.31.0.51) by smtp-out1.libero.it (7.3.120)
-	id 4688F317014DA909 for grub-devel@gnu.org;
-	Sun, 15 Jul 2007 19:07:33 +0200
-X-Scanned: with antispam and antivirus automated system at libero.it
-Received: from smtp-out2.libero.it ([172.31.0.38])
-	by localhost (asav-out10.libero.it [192.168.32.38]) (amavisd-new,
-	port 10024) with ESMTP id XvkHsBgKK+DD for <grub-devel@gnu.org>;
-	Sun, 15 Jul 2007 19:07:33 +0200 (CEST)
-Received: from outrelay08.libero.it (192.168.32.103) by smtp-out2.libero.it
-	(7.3.120) id 4611FD38079E2D3B for grub-devel@gnu.org;
-	Sun, 15 Jul 2007 19:07:33 +0200
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: AgAAAI7xmUbAqBEF/2dsb2JhbAANiEyeKg
-Received: from unknown (HELO libero.it) ([192.168.17.5])
-	by outrelay08.libero.it with ESMTP; 15 Jul 2007 19:07:31 +0200
-Date: Sun, 15 Jul 2007 19:07:33 +0200
-Message-Id: <JL8CWL$A0904A31A72873822C81D59FE68CF8D1@libero.it>
-MIME-Version: 1.0
-X-Sensitivity: 3
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
-From: "whites11\@inwind\.it" <whites11@inwind.it>
-To: "grub-devel" <grub-devel@gnu.org>
-X-XaM3-API-Version: 4.3 (R1) (B3pl19)
-X-SenderIP: 83.176.108.165
+	(envelope-from <kevin@lacqui.com>) id 1IAjN9-0005bV-Q9
+	for Grub-devel@gnu.org; Tue, 17 Jul 2007 05:29:36 -0400
+Received: from nweb1.idig.net (nweb1.idig.net [216.187.70.70])
+	by barmail1.idig.net (Spam Firewall) with ESMTP id 92B8270B34F
+	for <Grub-devel@gnu.org>; Tue, 17 Jul 2007 02:29:34 -0700 (PDT)
+Received: from blk-138-49-15.eastlink.ca ([24.138.49.15]
+	helo=lacqui.lacqui.com) by nweb1.idig.net with esmtp (Exim 4.63)
+	(envelope-from <kevin@lacqui.com>) id 1IAjN7-0002Oe-F6
+	for Grub-devel@gnu.org; Tue, 17 Jul 2007 02:29:34 -0700
+Received: from localhost (localhost [127.0.0.1])
+	by lacqui.lacqui.com (Postfix) with SMTP id 3446C6C00A2
+	for <Grub-devel@gnu.org>; Tue, 17 Jul 2007 06:29:31 -0300 (ADT)
+Date: Tue, 17 Jul 2007 06:29:25 -0300
+From: Kevin Lacquement <kevin@lacqui.com>
+To: Grub-devel@gnu.org
+Message-Id: <20070717062925.c67ff003.kevin@lacqui.com>
+X-Mailer: Sylpheed 2.4.3 (GTK+ 2.10.13; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; protocol="application/pgp-signature";
+	micalg="PGP-SHA1";
+	boundary="Signature=_Tue__17_Jul_2007_06_29_25_-0300_QfyDvPewyZWmzfEi"
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - nweb1.idig.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - lacqui.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-detected-kernel: Linux 2.4-2.6
-Subject: Acer arcade instantOn and grub
+Cc: 
+Subject: [PATCH] Build issues with parallel make
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,46 +57,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Jul 2007 17:07:40 -0000
+X-List-Received-Date: Tue, 17 Jul 2007 09:29:39 -0000
 
-Hi all.
-i have a nice question for you :)
-in many acer laptops there is a second poweron button which is called "ar=
-cade button".
-this is a normal power on button, as you can see:
+--Signature=_Tue__17_Jul_2007_06_29_25_-0300_QfyDvPewyZWmzfEi
+Content-Type: multipart/mixed;
+	boundary="Multipart=_Tue__17_Jul_2007_06_29_25_-0300_ObdT+QA0B65grnUo"
 
-# more /proc/bus/input/devices
-I: Bus=3D0019 Vendor=3D0000 Product=3D0002 Version=3D0000
-N: Name=3D"Power Button (FF)"
-P: Phys=3Dbutton_power/button/input0
-S: Sysfs=3D/class/input/input0
-U: Uniq=3D
-H: Handlers=3Dkbd event0
-B: EV=3D3
-B: KEY=3D100000 0 0 0
 
-...
+--Multipart=_Tue__17_Jul_2007_06_29_25_-0300_ObdT+QA0B65grnUo
+Content-Type: text/plain; charset=US-ASCII
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I: Bus=3D0019 Vendor=3D0000 Product=3D0001 Version=3D0000
-N: Name=3D"Power Button (CM)"
-P: Phys=3DPNP0C0C/button/input0
-S: Sysfs=3D/class/input/input2
-U: Uniq=3D
-H: Handlers=3Dkbd event2
-B: EV=3D3
-B: KEY=3D100000 0 0 0
+Greetings all,
 
-when laptop is new (read "when you haven't overridden window's bootloader=
-"), pressing the normal power on button causes a normal boot sequence, bu=
-t pressing the arcade button causes a different boot sequence.
+A bug was recently filed on Gentoo (https://bugs.gentoo.org/show_bug.cgi?id=
+=3D185361), showing that for a parallel make headers aren't necessarily bui=
+lt before their object files.  I didn't look much into the problem, I just =
+made a quick band-aid patch, which only handles the reported problem but it=
+ could probably bear some looking into.
 
-i don't really want to restore windows boot loader, so: is there a way to=
- replicate this job with grub or grub2?
+Cheers,
+Kevin Lacquement
 
-for any further info please ask.
+--Multipart=_Tue__17_Jul_2007_06_29_25_-0300_ObdT+QA0B65grnUo
+Content-Type: text/x-patch;
+ name="grub-1.95-headers.patch"
+Content-Disposition: attachment;
+ filename="grub-1.95-headers.patch"
+Content-Transfer-Encoding: quoted-printable
 
-whites=0A=0A=0A------------------------------------------------------=0AL=
-eggi GRATIS le tue mail con il telefonino i-mode=99 di Wind=0Ahttp://i-mo=
-de.wind.it/=0A
+diff -ru grub-1.95.clean/conf/i386-pc.mk grub-1.95/conf/i386-pc.mk
+--- grub-1.95.clean/conf/i386-pc.mk	2007-07-16 11:39:47.000000000 -0300
++++ grub-1.95/conf/i386-pc.mk	2007-07-16 11:49:25.000000000 -0300
+@@ -739,7 +739,7 @@
+ 	$(CC) -Iutil -I$(srcdir)/util $(CPPFLAGS) $(CFLAGS) -DGRUB_UTIL=3D1 $(gru=
+b_emu_CFLAGS) -MD -c -o $@ $<
+ -include grub_emu-util_console.d
+=20
+-grub_emu-util_grub_emu.o: util/grub-emu.c
++grub_emu-util_grub_emu.o: util/grub-emu.c grub_modules_init.h
+ 	$(CC) -Iutil -I$(srcdir)/util $(CPPFLAGS) $(CFLAGS) -DGRUB_UTIL=3D1 $(gru=
+b_emu_CFLAGS) -MD -c -o $@ $<
+ -include grub_emu-util_grub_emu.d
+=20
+
+--Multipart=_Tue__17_Jul_2007_06_29_25_-0300_ObdT+QA0B65grnUo--
+
+--Signature=_Tue__17_Jul_2007_06_29_25_-0300_QfyDvPewyZWmzfEi
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.5 (GNU/Linux)
+
+iD8DBQFGnIv7r4p8oOjnnKARAhfjAJ0dXnqvdZj2Lkqn8rdLzCtMJXj0+ACfZPRb
+COBGjTxbDJbIovLWeyIyzEo=
+=DSl3
+-----END PGP SIGNATURE-----
+
+--Signature=_Tue__17_Jul_2007_06_29_25_-0300_QfyDvPewyZWmzfEi--
 
 
