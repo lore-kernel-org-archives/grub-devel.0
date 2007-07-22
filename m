@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ICPPi-00067v-55
-	for mharc-grub-devel@gnu.org; Sat, 21 Jul 2007 20:35:10 -0400
+	id 1ICWNy-0000QV-Sc
+	for mharc-grub-devel@gnu.org; Sun, 22 Jul 2007 04:01:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ICPPg-00067p-Ot
-	for grub-devel@gnu.org; Sat, 21 Jul 2007 20:35:08 -0400
+	id 1ICWNx-0000QQ-KZ
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 04:01:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ICPPe-00067d-M6
-	for grub-devel@gnu.org; Sat, 21 Jul 2007 20:35:07 -0400
+	id 1ICWNx-0000QB-2K
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 04:01:49 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ICPPe-00067a-GJ
-	for grub-devel@gnu.org; Sat, 21 Jul 2007 20:35:06 -0400
-Received: from nf-out-0910.google.com ([64.233.182.190])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1ICPPe-0006a7-4x
-	for grub-devel@gnu.org; Sat, 21 Jul 2007 20:35:06 -0400
-Received: by nf-out-0910.google.com with SMTP id f5so87356nfh
-	for <grub-devel@gnu.org>; Sat, 21 Jul 2007 17:35:04 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=RXtc44Zsv6bBcPgmapMaCsYl39HWhPVNH2FScAlBub4LtzADGnXA3WofhBpQ2zEUxONPHxGEK2CnHVBv/0KgwatONeIC1t5yX2G1gZYpSn/S+3GqIpwdYdvOF2sd+4oHb6wDwAc1PKrzV4DgPVnG1lBCE6/qNi0FiqFVuzHnkZU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=Oe45HCrcwIPAn0Bcz7XWrG3R9ZPri1tWYuqbvgC7dc0zmEulR5dQDnEsTBjhO+f5Fi+AXNdwWt8v+kZVYinMk/QTp2uLGOsF6eD80OEAU353jwdSPvkyuOGhWCxamESiGsqHOXSQUvjP5OvD5ZctCVJYof2paHIz2XEiPFNjy1g=
-Received: by 10.86.68.16 with SMTP id q16mr1418613fga.1185064504776;
-	Sat, 21 Jul 2007 17:35:04 -0700 (PDT)
-Received: by 10.86.91.3 with HTTP; Sat, 21 Jul 2007 17:35:04 -0700 (PDT)
-Message-ID: <8c0c43de0707211735x22e98311y3100a169874b1fbd@mail.gmail.com>
-Date: Sat, 21 Jul 2007 20:35:04 -0400
-From: "Alex Roman" <alex.roman@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <200707220138.31276.okuji@enbug.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ICWNw-0000Q1-Vz
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 04:01:49 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1ICWNw-0005mo-FT
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 04:01:48 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1ICWNu-0002K0-6k
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 10:01:46 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1ICWQc-0001ZY-Fc
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 10:04:34 +0200
+Date: Sun, 22 Jul 2007 10:04:34 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070722080434.GA5972@aragorn>
 References: <200707042140.15118.okuji@enbug.org>
 	<200707141502.52528.okuji@enbug.org>
 	<200707220138.31276.okuji@enbug.org>
-X-detected-kernel: Linux 2.6 (newer, 2)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <200707220138.31276.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
 Subject: Re: GPL version 3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,13 +50,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Jul 2007 00:35:08 -0000
+X-List-Received-Date: Sun, 22 Jul 2007 08:01:49 -0000
 
-So I assume all future patches will need to have their copyright
-notices changed, correct?
-
-
-On 21/07/07, Yoshinori K. Okuji <okuji@enbug.org> wrote:
+On Sun, Jul 22, 2007 at 01:38:30AM +0200, Yoshinori K. Okuji wrote:
 > On Saturday 14 July 2007 15:02, Yoshinori K. Okuji wrote:
 > > Thank you for your replies. As my time is limited, I don't reply to
 > > individual messages, but I have read all of them. In my understanding, all
@@ -68,22 +63,18 @@ On 21/07/07, Yoshinori K. Okuji <okuji@enbug.org> wrote:
 > > So GRUB 2 will be licensed under GPLv3. I keep GRUB Legacy as it is under
 > > GPLv2. (Anyway, I am not planning to release any new version of GRUB
 > > Legacy.)
->
-> So I have modified all the copyright notices, and now GRUB 2 is under GPLv3.
-> I
+> 
+> So I have modified all the copyright notices, and now GRUB 2 is under GPLv3. I 
 > will make a new release in next weekend, if everything looks good.
->
-> Okuji
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
 
+I don't think we're ready.  There are serious outstanding issues on LVM and
+powerpc-ieee1275 systems (including Macs).  See the previous threads for
+details.
 
 -- 
-Alex Roman <alex.roman@gmail.com>
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
