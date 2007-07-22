@@ -1,38 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ICbq1-00048z-Vz
-	for mharc-grub-devel@gnu.org; Sun, 22 Jul 2007 09:51:10 -0400
+	id 1ICbtY-0005mL-Tv
+	for mharc-grub-devel@gnu.org; Sun, 22 Jul 2007 09:54:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ICbq0-00048V-2Y
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:51:08 -0400
+	id 1ICbtX-0005lY-9i
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:54:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ICbpy-00047J-43
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:51:06 -0400
+	id 1ICbtW-0005ky-HF
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:54:46 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ICbpy-00047G-11
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:51:06 -0400
-Received: from smtp-vbr5.xs4all.nl ([194.109.24.25])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ICbtW-0005ks-Ai
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:54:46 -0400
+Received: from fencepost.gnu.org ([140.186.70.10])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1ICbpx-0002gc-Gx
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:51:05 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id l6MDp3T0051271
-	for <grub-devel@gnu.org>; Sun, 22 Jul 2007 15:51:04 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20070722120126.GA30291@aragorn>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sun, 22 Jul 2007 15:52:38 +0200
-In-Reply-To: <20070722120126.GA30291@aragorn> (Robert Millan's message of
-	"Sun, 22 Jul 2007 14:01:26 +0200")
-Message-ID: <87myxoeeah.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <tschwinge@gnu.org>) id 1ICbtW-0003VL-1U
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:54:46 -0400
+Received: from tschwinge by fencepost.gnu.org with local (Exim 4.60)
+	(envelope-from <tschwinge@gnu.org>)
+	id 1ICbuu-00070M-0w; Sun, 22 Jul 2007 09:56:12 -0400
+Date: Sun, 22 Jul 2007 15:56:12 +0200
+From: Thomas Schwinge <tschwinge@gnu.org>
+To: Robert Millan <rmh@aybabtu.com>
+Message-ID: <20070722135611.GM25744@fencepost.gnu.org>
+References: <200707042140.15118.okuji@enbug.org>
+	<200707141502.52528.okuji@enbug.org>
+	<200707220138.31276.okuji@enbug.org>
+	<20070722080434.GA5972@aragorn>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: BTS
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="uMPAU7A2Er6+wvsD"
+Content-Disposition: inline
+In-Reply-To: <20070722080434.GA5972@aragorn>
+X-Homepage: http://nic-nac-project.de/~schwinge/
+User-Agent: Mutt/1.5.11
+X-detected-kernel: Linux 2.6, seldom 2.4 (older, 4)
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: GPL version 3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,21 +47,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Jul 2007 13:51:08 -0000
+X-List-Received-Date: Sun, 22 Jul 2007 13:54:47 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
 
-Hi,
+--uMPAU7A2Er6+wvsD
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> Would be nice if we could start using a BTS for grub2 issues.  Is the Savannah
-> one suitable?  Is it possible to have a separate cathegory for grub2 bugs?
+Hello!
 
-There was a discussion about this before in de thread "Status updates
-for grub 2 development".  Please read Okuji's reply or reply to that.
-I think that would be the best way to continue the discussion on that.
+On Sun, Jul 22, 2007 at 10:04:34AM +0200, Robert Millan wrote:
+> On Sun, Jul 22, 2007 at 01:38:30AM +0200, Yoshinori K. Okuji wrote:
+> > will make a new release in next weekend, if everything looks good.
+>=20
+> I don't think we're ready.  There are serious outstanding issues on LVM a=
+nd
+> powerpc-ieee1275 systems (including Macs).  See the previous threads for
+> details.
 
---
-Marco
+Perhaps enough other improvements warrant a new release nevertheless?  (I
+don't know.)
 
+
+Regards,
+ Thomas
+
+--uMPAU7A2Er6+wvsD
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: Digital signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQFGo2H7gfzh735dTTURAqtPAJ4qWeic1mzSBWsXxbYdv5WJYcjEwwCeL5+D
+M76HldYNTMYOM2sOFtXXLJI=
+=DEkg
+-----END PGP SIGNATURE-----
+
+--uMPAU7A2Er6+wvsD--
 
 
