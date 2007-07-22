@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ICbRQ-0004dV-MM
-	for mharc-grub-devel@gnu.org; Sun, 22 Jul 2007 09:25:44 -0400
+	id 1ICbfo-0008Rc-CM
+	for mharc-grub-devel@gnu.org; Sun, 22 Jul 2007 09:40:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ICbRP-0004dQ-6f
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:25:43 -0400
+	id 1ICbfm-0008R2-Q9
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:40:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ICbRN-0004dE-PR
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:25:42 -0400
+	id 1ICbfl-0008QA-3V
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:40:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ICbRN-0004dB-Iw
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:25:41 -0400
-Received: from smtp-vbr12.xs4all.nl ([194.109.24.32])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ICbfk-0008Q3-Pr
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:40:32 -0400
+Received: from smtp-vbr9.xs4all.nl ([194.109.24.29])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1ICbRN-0006Fa-6h
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:25:41 -0400
+	(envelope-from <mgerards@xs4all.nl>) id 1ICbfk-0000qY-8n
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 09:40:32 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id l6MDPeIS033855
-	for <grub-devel@gnu.org>; Sun, 22 Jul 2007 15:25:40 +0200 (CEST)
+	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id l6MDeUQc089132
+	for <grub-devel@gnu.org>; Sun, 22 Jul 2007 15:40:30 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <46751770.4080807@gmail.com>
+References: <E1I3HtK-0002VE-0l@uruk.org>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Sun, 22 Jul 2007 15:27:14 +0200
-In-Reply-To: <46751770.4080807@gmail.com> (adrian15sgd@gmail.com's message of
-	"Sun, 17 Jun 2007 13:13:52 +0200")
-Message-ID: <878x98fu19.fsf@xs4all.nl>
+Date: Sun, 22 Jul 2007 15:42:04 +0200
+In-Reply-To: <E1I3HtK-0002VE-0l@uruk.org> (Erich Boleyn's message of "Tue, 26
+	Jun 2007 13:44:02 -0700")
+Message-ID: <874pjwftcj.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: echo gives internal error with \n
+Subject: Re: Contribute to GRUB 2 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,59 +45,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Jul 2007 13:25:43 -0000
+X-List-Received-Date: Sun, 22 Jul 2007 13:40:35 -0000
 
-adrian15 <adrian15sgd@gmail.com> writes:
+Erich Boleyn <erich@uruk.org> writes:
 
->   I've activated the echo command (also the pause command) which it is
-> equivalent to the echo command... and have done some tests:
+Hi Erich,
 
-The problem is in the parser.
+> I've been becoming more interested (and having some more time) to look
+> seriously into GRUB development again, and have been following the email
+> list for a bit.  I've been working at AMD in CPU architecture/instruction
+> set extensions and virtualization, but GRUB calls to me at times, in no
+> small part because I still use it extensively in my work.
 
-> grub> pause fjfjl
-> fjfjl
-> grub> pause "fjfjl"
-> fjfjl
-> grub> pause -n \n
-> error: Internal error
->
-> grub> pause \n
-> error: Internal error
->
-> grub> pause -n "\n"
-> \n
-> grub> pause -e "\n"
->
-> grub> echo fasf
-> fasf
-> grub>
->
->
-> Two conclusions from these tests:
->
-> 1) When you use \n in string that does not begin with " then it gives an
-> internal error. I do not see anything special on echo.c so I suppose
-> it's the fault of the parser, however I have not studied the parser
-> yet... so marco_g what's your opinnion?
+That would be really great!
 
-True, Bean sent in a patch to fix this.
+> Many have done a bunch of work on GRUB 2 and before I annoy some people
+> by coming in and commenting on things (my current pet item is the fact
+> that there seem to be 2 different config files, one that requires pre-
+> processing to make the other, which I kept away from like the plague in
+> my old design...  ok, I guess I just made an annoying comment ;-), I
+> thought I'd ask what some of the core developers think would be useful
+> for me to contribute on...  or who I could talk to about some of the
+> core GRUB architectural issues and how/if they are in the plan to be
+> resolved, etc.
 
-> 2) The -e option is not implemented. :) I've checked the code and it is
-> not. However I doubt if it's going to work... I ask myself if the grub>
-> string always appears at the beginning of the line.
+What do you mean by two configfiles?
 
-Do you want to implement this? ;-)
+Did you have a look at the wiki?  The best way to start is just
+installing and add what you consider missing.
 
-This should not be hard to do.
-
-> pause is equivalent to echo command but if you want to check what I am
-> saying check my other email that contains a patch for having both echo
-> and pause commands.
-
-ok.
+Most current issues are in how scripting should function and fix some
+issues there.  The sparc port is far from complete.  For a full
+overview, please have a look at the wiki.
 
 --
 Marco
+
 
 
 
