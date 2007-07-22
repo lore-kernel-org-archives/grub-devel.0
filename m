@@ -1,46 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IChwZ-00009S-UB
-	for mharc-grub-devel@gnu.org; Sun, 22 Jul 2007 16:22:19 -0400
+	id 1ICj8J-0004B3-3c
+	for mharc-grub-devel@gnu.org; Sun, 22 Jul 2007 17:38:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IChwX-0008W0-Jq
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 16:22:17 -0400
+	id 1ICj8G-0004Aw-VZ
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 17:38:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IChwV-0008Tl-PC
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 16:22:16 -0400
+	id 1ICj8C-0004Ak-QD
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 17:38:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IChwV-0008TW-Dk
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 16:22:15 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IChwV-0005t7-0N
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 16:22:15 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IChwT-0004pc-I0
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 22:22:13 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IChzF-0002Sw-58
-	for grub-devel@gnu.org; Sun, 22 Jul 2007 22:25:05 +0200
-Date: Sun, 22 Jul 2007 22:25:05 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070722202505.GA9408@aragorn>
-References: <1183565937.7721.41.camel@diesel>
-	<20070710100444.GA5222@sahara.iti.upv.es>
-	<20070710141052.GB8909@aragorn>
-	<20070710192627.GA21168@nubol.oskuro.net>
-	<20070713221616.GB20231@aragorn>
-	<20070722093342.GA14583@aragorn> <87wswscxmy.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ICj8C-0004Ah-Nh
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 17:38:24 -0400
+Received: from nf-out-0910.google.com ([64.233.182.190])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex.roman@gmail.com>) id 1ICj8C-0001PV-Aa
+	for grub-devel@gnu.org; Sun, 22 Jul 2007 17:38:24 -0400
+Received: by nf-out-0910.google.com with SMTP id f5so106390nfh
+	for <grub-devel@gnu.org>; Sun, 22 Jul 2007 14:38:15 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=fVukY9PzBVcPo072eEB1QOC8TghGKazwJp9mMxpmfoRSKk9Mt58sQ87BZFS2RymTZruEPGwcS0H9u/Z3fURVzQLiAMAFD06QRn/AK0Th0+gV2cLp0mvcJJKWUb+TgeH0izfSiNniCWdWCeQrQlW0tOfK86hDe5C1HqLZiiof34E=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=F6GhihjydPLUFcnotLktnHJDQv37jgPTfryzyqvLE0H4ikO/N3QilO6sfmpmgOM1TS1dSmxaVLAn2yGY1acxosV3IfrzQpUFdTlAhH56Nh0tJhUW6+rJPeam2nL3DUe9QzVEBmCMJck+fxvnTh+iK+TIFIDkGp2pbUMX2Fud3JA=
+Received: by 10.86.77.5 with SMTP id z5mr2014185fga.1185140294933;
+	Sun, 22 Jul 2007 14:38:14 -0700 (PDT)
+Received: by 10.86.91.3 with HTTP; Sun, 22 Jul 2007 14:38:14 -0700 (PDT)
+Message-ID: <8c0c43de0707221438o11d55a5djf46034a0d096cdd8@mail.gmail.com>
+Date: Sun, 22 Jul 2007 17:38:14 -0400
+From: "Alex Roman" <alex.roman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87vecceehd.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <87wswscxmy.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: OF disk naming scheme (Re: another regression on Efika)
+References: <8c0c43de0707061457g5da7175cjf7720722f0547cd0@mail.gmail.com>
+	<87vecceehd.fsf@xs4all.nl>
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: Re: Timed wait/sleep
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,42 +50,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 22 Jul 2007 20:22:17 -0000
+X-List-Received-Date: Sun, 22 Jul 2007 21:38:29 -0000
 
-On Sun, Jul 22, 2007 at 04:37:41PM +0200, Marco Gerards wrote:
-> Robert Millan <rmh@aybabtu.com> writes:
-> 
-> > On Sat, Jul 14, 2007 at 12:16:16AM +0200, Robert Millan wrote:
-> >> On Tue, Jul 10, 2007 at 09:26:27PM +0200, Jordi Mallach wrote:
-> >> > On Tue, Jul 10, 2007 at 04:10:52PM +0200, Robert Millan wrote:
-> >> > > What naming/numbering scheme does this follow when you add more disks?
-> >> > 
-> >> > hd, hd1, hd2. Luckily Mozillion has Firewire disks.
-> >> 
-> >> My Efika counts: hd, hd0 ...
-> >> 
-> >> IEEE 1275 does not seem to cover this.  What scheme should we follow when
-> >> generating device.map ?
-> >
-> > Since "hd, hd1, hd2 ..." seems to be much more common, I propose we use that
-> > and let user override it via device.map in case of disparity (which may only
-> > happen in systems with more than 1 disk).
-> 
-> Can we actually read via /proc or so how this mapping in reality is
-> realised?
+- Original message -
+"Alex Roman" <alex.roman@gmail.com> writes: Hi, Not yet...
 
-AFAIK we can only read the full OF path from /proc (with helper tools like
-ofpath / ofpathname), but not the short alias which grub uses.  These can only
-be obtained when grub is running.
+Sorry, what do you mean by busy waiting?
 
-If the proposed solution is not good, maybe we could instead remap all disks
-to "standard" grub device names (hd0, hd1..), which grub-mkdevicemap already
-knows how to guess reasonably well.
+Thanks
+
+
+Alex
+
+On 22/07/07, Marco Gerards <mgerards@xs4all.nl> wrote:
+> "Alex Roman" <alex.roman@gmail.com> writes:
+>
+> Hi,
+>
+> > Is there any mechanism to wait/sleep for a specified time in GRUB?
+>
+> Not yet.  I will also need this for networking.  Actually, we can do
+> still in this idle time.  I will get back on this.
+>
+> You can read the time in milliseconds, IIRC.  You can use that to
+> check in a loop.  But please do not use busy waiting.  That will give
+> problems with qemu, etc.
+>
+> --
+> Marco
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
 
 -- 
-Robert Millan
-
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+Alex Roman <alex.roman@gmail.com>
 
 
