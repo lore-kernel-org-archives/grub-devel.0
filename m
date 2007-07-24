@@ -1,42 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IDL2t-0004u0-Ej
-	for mharc-grub-devel@gnu.org; Tue, 24 Jul 2007 10:07:27 -0400
+	id 1IDOke-0002L8-DK
+	for mharc-grub-devel@gnu.org; Tue, 24 Jul 2007 14:04:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IDL2s-0004tv-H8
-	for grub-devel@gnu.org; Tue, 24 Jul 2007 10:07:26 -0400
+	id 1IDOkc-0002Kz-Ly
+	for grub-devel@gnu.org; Tue, 24 Jul 2007 14:04:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IDL2q-0004ti-UH
-	for grub-devel@gnu.org; Tue, 24 Jul 2007 10:07:26 -0400
+	id 1IDOka-0002Ke-Fg
+	for grub-devel@gnu.org; Tue, 24 Jul 2007 14:04:49 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IDL2q-0004tf-Rc
-	for grub-devel@gnu.org; Tue, 24 Jul 2007 10:07:24 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IDL2q-0007EM-9W
-	for grub-devel@gnu.org; Tue, 24 Jul 2007 10:07:24 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IDL2R-0008M7-TS
-	for grub-devel@gnu.org; Tue, 24 Jul 2007 16:07:00 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IDL55-0006Nq-3A
-	for grub-devel@gnu.org; Tue, 24 Jul 2007 16:09:43 +0200
-Date: Tue, 24 Jul 2007 16:09:43 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070724140943.GA24390@aragorn>
-References: <JLMXNM$DFEB6C036BD038EF9A61DB2967428865@libero.it>
-	<46A51FC8.8050402@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IDOka-0002Kb-8W
+	for grub-devel@gnu.org; Tue, 24 Jul 2007 14:04:48 -0400
+Received: from an-out-0708.google.com ([209.85.132.243])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <jerone@gmail.com>) id 1IDOkZ-00028p-PZ
+	for grub-devel@gnu.org; Tue, 24 Jul 2007 14:04:47 -0400
+Received: by an-out-0708.google.com with SMTP id c25so348233ana
+	for <grub-devel@gnu.org>; Tue, 24 Jul 2007 11:04:46 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=ofm1SMyfBufBPi4xNXieYeoxxeTooHnkvoIMIKHolKDKnbwjbSdgW5MrxQmGyk3tOK5urAxvoeDrPAy+mc8uoGVLsM1RfL8v7fZjOUckhzqjILjXoeJOwPc9bJ/r+rLzpxm+s2Y5rtd7mIqQEZZEOFRTxjqzUiGWZ663Xyyd/BQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=d6XczW6cnks10yRuutyn+aalwSfMoe7c3+mBonVfx8lCdik8tg0bH+ywGdd+JPhkb/YHEYwe6O7gn0Rko23520SANLefJP3F5uq1gvhpdzV1tUM+tBh8wbELSm1Y7HpkXcXe8telOj1d25qAH1J9WNkULeRMrHDYU5CrmrCgqeM=
+Received: by 10.100.198.18 with SMTP id v18mr2457670anf.1185300285018;
+	Tue, 24 Jul 2007 11:04:45 -0700 (PDT)
+Received: by 10.100.47.3 with HTTP; Tue, 24 Jul 2007 11:04:44 -0700 (PDT)
+Message-ID: <9f50a7a00707241104h5c518500yb6337a4e4ff53f5@mail.gmail.com>
+Date: Tue, 24 Jul 2007 13:04:44 -0500
+From: "Jerone Young" <jerone@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87d4ykfu8c.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <46A51FC8.8050402@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Subject: Re: Implentation of password and lock commands
+References: <9f50a7a00707070853i459cfe90h7f2c2c51d7123266@mail.gmail.com>
+	<87lkdsccco.fsf@lab.ossystems.com.br>
+	<9f50a7a00707080125x37f55b59t27300292bb085be7@mail.gmail.com>
+	<87d4ykfu8c.fsf@xs4all.nl>
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: Re: [RFC] [PATCH] Add multiboot 2 capabilities
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,44 +52,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jul 2007 14:07:26 -0000
+X-List-Received-Date: Tue, 24 Jul 2007 18:04:51 -0000
 
-On Mon, Jul 23, 2007 at 11:38:16PM +0200, Julien RANC wrote:
-> Hi everyone,
-> 
-> I am currently trying to get involved actively in the Grub 2 
-> development. I decided to start by (re)implementing the commands 
-> "password" and "lock" from Grub Legacy, that are currently missing in 
-> Grub 2.
-> 
-> For now, I can successfully set a password in the grub.cfg file, read 
-> it, retrieve it, and block access to command line and edition mode until 
-> the password is verified. This seems to me a good start :)
-> 
-> I hope I will have a first patch to propose in the weeks to come.
+I'm going to submit a new patch shortly. I'll also check it in. So it
+will not suffer from code rot :-) Need to make sure some stuff works
+on ppc then it'll be in. Probably tonight or tomorrow.
 
-Nice.  Perhaps you could send what you have now so that others (esp the
-maintainers) can comment on it?
-
-> As I 
-> am in the beginning of this implementation, I was wondering if there was 
-> anything more than what was implemented in Grub Legacy that was 
-> required, wished, or though about concerning this matter ? All comments 
-> and suggestions are indeed welcomed.
-
-Debian has a list of things that are needed to replace GRUB Legacy as the
-default bootloader:
-
-  http://wiki.debian.org/GrubTransition
-
-There's also this command list comparison, which may provide some indication:
-
-  http://grub.enbug.org/CommandList
-
--- 
-Robert Millan
-
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+On 7/22/07, Marco Gerards <mgerards@xs4all.nl> wrote:
+> "Jerone Young" <jerone@gmail.com> writes:
+>
+> > Will do the changes for the coding style (good point).
+>
+> Do you want me to wait with the review until you did this?  At first
+> sight I noticed a few GCS related issues.
+>
+> Is this code completely up-to-date with the draft on the wiki?
+>
+> I do not mind getting this code into CVS, even while the draft is
+> unfinished.  This way we can make sure it will not suffer from
+> bitrot.  Okuji, do you agree?
+>
+> --
+> Marco
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
