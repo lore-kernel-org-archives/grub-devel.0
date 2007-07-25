@@ -1,42 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IDmvw-0007Kn-JE
-	for mharc-grub-devel@gnu.org; Wed, 25 Jul 2007 15:54:08 -0400
+	id 1IDn6n-0002Lu-R0
+	for mharc-grub-devel@gnu.org; Wed, 25 Jul 2007 16:05:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IDmvt-0007J9-RJ
-	for grub-devel@gnu.org; Wed, 25 Jul 2007 15:54:05 -0400
+	id 1IDn6l-0002DX-HQ
+	for grub-devel@gnu.org; Wed, 25 Jul 2007 16:05:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IDmvs-0007Ht-0L
-	for grub-devel@gnu.org; Wed, 25 Jul 2007 15:54:05 -0400
+	id 1IDn6k-0002Aj-Oa
+	for grub-devel@gnu.org; Wed, 25 Jul 2007 16:05:19 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IDmvr-0007Hj-N7
-	for grub-devel@gnu.org; Wed, 25 Jul 2007 15:54:03 -0400
-Received: from wr-out-0506.google.com ([64.233.184.226])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jerone@gmail.com>) id 1IDmvr-0003uY-9T
-	for grub-devel@gnu.org; Wed, 25 Jul 2007 15:54:03 -0400
-Received: by wr-out-0506.google.com with SMTP id 55so224203wri
-	for <grub-devel@gnu.org>; Wed, 25 Jul 2007 12:53:59 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=qA27MWPNvNBcrVkALqWI1/Riq5nprqm5azvbdQHRkPrDen2PXeWqt8vtlEj09mgjhHCqvuSUvZtcoFY0jhCne/xvKmpfNam4P7JLxA9tx7E3+2uZKpViD023tbuodbUVkhD7KCPsM+tzcXAYMwsKQuFKUn+OntNnMkybCq8lE6Q=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=JioZEc27zm2s3nh1/e09lV7yTuzDD+b8XwnbuXGpE0PpKiK+dYGqavQHbikD0xZCL2S1MkjR5tMtvN4jg986TFShuPakNrkJIaBWhOIPPmW7GxRSTQvtqpZr0VszTkqNFsT0SvD5ixSx3KacMWS7Y7tdIc4BtqJvK6QSb206rkE=
-Received: by 10.100.13.12 with SMTP id 12mr567953anm.1185393238443;
-	Wed, 25 Jul 2007 12:53:58 -0700 (PDT)
-Received: by 10.100.47.3 with HTTP; Wed, 25 Jul 2007 12:53:58 -0700 (PDT)
-Message-ID: <9f50a7a00707251253n41e657ffw6df365636bc4fcf9@mail.gmail.com>
-Date: Wed, 25 Jul 2007 14:53:58 -0500
-From: "Jerone Young" <jerone@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ed88bdf20707251231u3a7940d5we6c28ca98494d8c3@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IDn6k-0002AQ-MD
+	for grub-devel@gnu.org; Wed, 25 Jul 2007 16:05:18 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
+	id 1IDn6j-0006JU-HM; Wed, 25 Jul 2007 16:05:17 -0400
+Received: from [192.168.10.6] (helo=aragorn)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1IDn6f-000369-NR; Wed, 25 Jul 2007 22:05:14 +0200
+Received: from rmh by aragorn with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1IDn9R-0003a1-7L; Wed, 25 Jul 2007 22:08:05 +0200
+Date: Wed, 25 Jul 2007 22:08:05 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070725200805.GA17393@aragorn>
+References: <1183565937.7721.41.camel@diesel>
+	<20070710100444.GA5222@sahara.iti.upv.es>
+	<20070710140823.GA8909@aragorn> <1184099550.9495.76.camel@basalt>
+	<20070713220829.GA20231@aragorn> <20070724195946.GA3336@aragorn>
+	<fb412d760707251051u3b07dc32l1a5642fbee9bd8b4@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-References: <ed88bdf20707251231u3a7940d5we6c28ca98494d8c3@mail.gmail.com>
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: Grub2 does not compile anymore
+In-Reply-To: <fb412d760707251051u3b07dc32l1a5642fbee9bd8b4@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Genre and OS details not recognized.
+Cc: Jordi Mallach <jordi@gnu.org>
+Subject: Re: memory management issue (Re: another regression on Efika)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,42 +53,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Jul 2007 19:54:06 -0000
+X-List-Received-Date: Wed, 25 Jul 2007 20:05:19 -0000
 
-Just pulled fresh CVS and things do work. What needs to happen is that
-need to check in new .mk files. I'll generate new .mk files form the
-new .rmk files and all will be well.
+On Wed, Jul 25, 2007 at 12:51:27PM -0500, Hollis Blanchard wrote:
+> 
+> I was indeed trying to make it absolute. GRUB is linked at 0x10000, or
+> 64KB. Add in all the modules and you still are only using a couple
+> hundred KB.
 
-Normally when building grub I do:
-./autogen <-- to generate the .mk files
-./configure
-make
+But if GRUB is linked at 0x10000, how come the firmware loads it since
+that's below the 0x19111e4 limit?  (or am I missing some physical vs logical
+issue here?)
 
+> I don't remember *why* I was trying to make it absolute; I'm sure it
+> was to fix a problem (rather than I was bored). If we could get away
+> from this anachronistic Changelog crap, the commit message would have
+> told us exactly what we need to know.
 
-So put in the new .mk files for those you normally just start with
-configure and may not have ruby on there system.
+I pasted the ChangeLog entries in an earlier mail.  Do you mean the CVS commit
+message might have more information?
 
-On 7/25/07, Julien Ranc <julien.ranc@gmail.com> wrote:
-> Hi,
->
-> Since last commit to the CVS by Jerone, Grub2 does not compile, at least for
-> i386-pc target :
->
-> The file multiboot.h is expected to be in the include/grub/machine/
-> directory (which is for me include/grub/i386/pc), but is in include/ and
-> include/grub.
-> Copying the file in the good directory corrects the problem.
->
-> Thanks to nyu on IRC for helping me with that.
->
-> --
-> Julien RANC
-> julien.ranc@gmail.com
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+> I *think* it was because we have a relocation problem with OSes that
+> are linked at 4MB, which is the case with Xen (and I believe yaboot).
+> If GRUB is using that memory, we simply can't load anything there.
+> 
+> I think we can add some somewhat-special-case logic that says if there
+> is nothing available below HEAP_LIMIT, claim something beginning as
+> low as we can. That reduces functionality on such platforms (as
+> described above), but there's little we can do about that unless
+> firmware is fixed.
+
+So the purpose of HEAP_LIMIT is to support code that is linked at fixed
+addresses?
+
+> My big question is this: why is Efika firmware saying that 0x19111e4
+> (around 25MB) is the first available address?
+
+What is wrong with that?  Is it general practice that all firmwares load
+at low addresses so that non-relocatable code can be linked at 4MB or such?
+
+> BTW, does Jordi have any details on this Mac problem?
+
+He said that after appliing the patch that makes heaplimit a relative address
+it still won't work.  /memory/available:
+
+  00003000 0000d000 0002d000 007d3000 00848000 1f3b8000
+
+I'm CCing him.
+
+-- 
+Robert Millan
+
+My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
+for spam harvesters.  Writing to it will get you added to my black list.
 
 
