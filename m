@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IFFP3-0007yT-E2
-	for mharc-grub-devel@gnu.org; Sun, 29 Jul 2007 16:30:13 -0400
+	id 1IFMhL-0001iZ-Hr
+	for mharc-grub-devel@gnu.org; Mon, 30 Jul 2007 00:17:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IFFP1-0007uW-TE
-	for grub-devel@gnu.org; Sun, 29 Jul 2007 16:30:12 -0400
+	id 1IFMhK-0001fr-3Z
+	for grub-devel@gnu.org; Mon, 30 Jul 2007 00:17:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IFFOz-0007mB-0G
-	for grub-devel@gnu.org; Sun, 29 Jul 2007 16:30:10 -0400
+	id 1IFMhJ-0001f9-Kw
+	for grub-devel@gnu.org; Mon, 30 Jul 2007 00:17:33 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IFFOy-0007m4-US
-	for grub-devel@gnu.org; Sun, 29 Jul 2007 16:30:08 -0400
-Received: from smtp-vbr3.xs4all.nl ([194.109.24.23])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IFMhJ-0001eY-FK
+	for grub-devel@gnu.org; Mon, 30 Jul 2007 00:17:33 -0400
+Received: from qb-out-0506.google.com ([72.14.204.236])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1IFFOy-0000oV-Ff
-	for grub-devel@gnu.org; Sun, 29 Jul 2007 16:30:08 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id l6TKU4Zo020216
-	for <grub-devel@gnu.org>; Sun, 29 Jul 2007 22:30:05 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	(envelope-from <bean123ch@gmail.com>) id 1IFMhJ-0006qU-3O
+	for grub-devel@gnu.org; Mon, 30 Jul 2007 00:17:33 -0400
+Received: by qb-out-0506.google.com with SMTP id e6so1359863qbe
+	for <grub-devel@gnu.org>; Sun, 29 Jul 2007 21:17:30 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:date:from:to:subject:message-id:references:mime-version:content-type:content-disposition:in-reply-to:user-agent;
+	b=AncJri/z/fUqtZJtuCwd6AjRRS5FelBslY2HHYOriGVzNDn9wpM0ojaZ+7fMXgyNsyITysG5V2c0qmHXUXQn6/wtZ6ETc0T/GAQPn4U+TZX+Q+Hxwmtdw9C8rWocxJDdX1hZbPXqJ2zsERNxLrLPCpG1nQB5GLReD9ZI4FgAJaI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:date:from:to:subject:message-id:references:mime-version:content-type:content-disposition:in-reply-to:user-agent;
+	b=nZXNcXExW0DvF1xIFpLDWF+6f0GC4G/wacYrJ7cHR+Gdqq9oiIGPNbvH0BinnOldPTcDmRdcteBfnO4ulfd/JtHkgBXf+rB5aAPNQKqvOS4YcnxEJ315xcY4MAjf6gDfd1tTHCK177mR5J5HCWK8gq/4/Sx64je/SWinA3Sjo24=
+Received: by 10.115.93.16 with SMTP id v16mr5161934wal.1185769049997;
+	Sun, 29 Jul 2007 21:17:29 -0700 (PDT)
+Received: from localhost ( [123.49.169.164])
+	by mx.google.com with ESMTPS id v35sm3443140wah.2007.07.29.21.17.26
+	(version=TLSv1/SSLv3 cipher=OTHER);
+	Sun, 29 Jul 2007 21:17:29 -0700 (PDT)
+Date: Mon, 30 Jul 2007 12:16:55 +0800
+From: Bean <bean123ch@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070730041655.GA2258@ws3.vdp.com>
 References: <20070612162639.GA10829@ws3.vdp.com> <87abtohbsg.fsf@xs4all.nl>
-	<20070728164413.GA13941@ws3.vdp.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sun, 29 Jul 2007 22:31:57 +0200
-In-Reply-To: <20070728164413.GA13941@ws3.vdp.com> (bean123ch@gmail.com's
-	message of "Sun, 29 Jul 2007 00:44:13 +0800")
-Message-ID: <874pjnhrya.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	<20070728164413.GA13941@ws3.vdp.com> <874pjnhrya.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
+Content-Disposition: inline
+In-Reply-To: <874pjnhrya.fsf@xs4all.nl>
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: Linux 2.6 (newer, 2)
 Subject: Re: NTFS file system driver (update 3)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,68 +53,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Jul 2007 20:30:12 -0000
+X-List-Received-Date: Mon, 30 Jul 2007 04:17:34 -0000
 
-Bean <bean123ch@gmail.com> writes:
+On Sun, Jul 29, 2007 at 10:31:57PM +0200, Marco Gerards wrote:
+> GRUB already has caching code, see kern/disk.c.  So this just can
+> better be removed, to fix deallocation issues, etc.
 
-> On Sun, Jul 22, 2007 at 02:18:23PM +0200, Marco Gerards wrote:
->> Was this patch tested on both 32 and 64 bits machines?  And little/big
->> endian machines?  Perhaps other people can help Bean if he doesn't
->> have access to such machines?
->
-> I only test it in 32-bit x86 machines, please report bug if it doesn't work
-> in other environment.
+The caching is mainly for decompression. In NTFS, the basic decompression unit
+is 4096 bytes. If we don't cache the result, we may need to run the
+decompression routine again.
 
-Did someone test this?
+> I still don't really get it ;-).  You wrote an NTFS implementation
+> which is supposed to know about the disk layout of a file.  So why do
+> you need a hook to peek how NTFS works?  This sounds a bit circular to
+> me.
+> 
+> I am sure there is another and cleaner way to fix this.  This solution
+> can not be used inside a filesystem implementation because it might
+> break other code.  Can you please look for some other solution?
 
->> One comment in general is that you do not use fshelp.h.  Could you
->> please have a quick look at this?  This would help to structure the
->> code a bit more like the other filesystem implementations and save
->> some code and complexity.  If it can be used (in a sane way), please
->> do :-)
->
-> I've rewritten the directory searching code to use grub_fshelp_find_file. But
-> I don't use grub_fshelp_read_file to read files, becasue the fshelp
-> implementation don't work well with ntfs filesystem.
->
->> What are you caching and how would that work?
->
-> I'm caching the last read cluster, which can be 512 to 4192 long. If the next
-> read is from the same cluster, no disk access is needed.
+In fact, the hook comes from above.
 
-GRUB already has caching code, see kern/disk.c.  So this just can
-better be removed, to fix deallocation issues, etc.
+In grub_ntfs_read:
 
-> The buffer is attr->sbuf, it's released in free_attr.
->
->> Why are you using these hooks?  I think they are meant for the users
->> of the filesystem, so they can build a blocklist or so and not for the
->> filesystems.  Are you really sure this is required?
->
-> The hook is used to get the disk layout of a file. But sometimes the driver
-> needs to read from system structure like mft. So I'm enabling the hook only
-> when it's reading data blocks.
+  mft->read_hook=file->read_hook;
 
-I still don't really get it ;-).  You wrote an NTFS implementation
-which is supposed to know about the disk layout of a file.  So why do
-you need a hook to peek how NTFS works?  This sounds a bit circular to
-me.
 
-I am sure there is another and cleaner way to fix this.  This solution
-can not be used inside a filesystem implementation because it might
-break other code.  Can you please look for some other solution?
+In read_data, the hook is enabled:
 
->> In this case the mtf->buf leaks, right?  Same for the returns below I
->> think when returning 0.
->
-> The memory is released in free_file:
->
->   grub_free(mft->buf);
+  ctx->comp.disk=at->mft->data->disk;
 
-Ok.
+  ...
 
---
-Marco
+  ctx->comp.disk->read_hook=at->mft->read_hook;
 
+  ...
+
+  ctx->comp.disk->read_hook = 0;
+
+In read_run_list, the hook is disabled temporarily:
+
+   save_hook = ctx->comp.disk->read_hook;
+   ctx->comp.disk->read_hook = 0;
+   run = find_attr (ctx->attr, (unsigned char) *ctx->attr->attr_cur);
+   ctx->comp.disk->read_hook = save_hook;
+
+I could have used read_hook as a function parameter, but it seems a waste
+of memory becasue it's accessed deep within the function calls.
+
+-- 
+Bean
 
 
