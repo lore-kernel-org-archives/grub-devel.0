@@ -1,50 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IFsoY-0006my-LF
-	for mharc-grub-devel@gnu.org; Tue, 31 Jul 2007 10:35:10 -0400
+	id 1IFt7V-0006T6-6B
+	for mharc-grub-devel@gnu.org; Tue, 31 Jul 2007 10:54:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IFsoX-0006ms-BU
-	for grub-devel@gnu.org; Tue, 31 Jul 2007 10:35:09 -0400
+	id 1IFt7T-0006SY-L4
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 10:54:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IFsoV-0006mP-1Y
-	for grub-devel@gnu.org; Tue, 31 Jul 2007 10:35:08 -0400
+	id 1IFt7T-0006SM-4M
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 10:54:43 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IFsoU-0006mM-Rf
-	for grub-devel@gnu.org; Tue, 31 Jul 2007 10:35:06 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IFsoU-00027x-IA
-	for grub-devel@gnu.org; Tue, 31 Jul 2007 10:35:06 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1IFsoS-0007Ag-8c; Tue, 31 Jul 2007 16:35:04 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1IFsrg-0002Cp-1t; Tue, 31 Jul 2007 16:38:24 +0200
-Date: Tue, 31 Jul 2007 16:38:24 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070731143823.GA16557@aragorn>
-References: <20070724195946.GA3336@aragorn>
-	<fb412d760707251051u3b07dc32l1a5642fbee9bd8b4@mail.gmail.com>
-	<20070725200805.GA17393@aragorn>
-	<fb412d760707251625i4fff2a57w88bfde40feda76b6@mail.gmail.com>
-	<20070727080500.GA17986@aragorn>
-	<20070727103310.GA1539@powerlinux.fr>
-	<20070727191514.GA3461@aragorn> <20070729193011.GA7033@aragorn>
-	<20070730201138.GA27359@aragorn>
-	<fb412d760707301535x501fe4c2qf2487dffc7c9c25d@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IFt7T-0006SJ-1s
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 10:54:43 -0400
+Received: from ug-out-1314.google.com ([66.249.92.173])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <shirishag75@gmail.com>) id 1IFt7S-0007Fq-I4
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 10:54:42 -0400
+Received: by ug-out-1314.google.com with SMTP id 34so106591ugf
+	for <grub-devel@gnu.org>; Tue, 31 Jul 2007 07:54:41 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=o+YQ0hND6Bf5CfJyLUR10gmv2REnPzywkyaKQs73C9xwE2gpfoo/beRfmhAWyQ0lX54fC4HNtcINYFe6r9qwIo04YNYQ6ZNwpaezuBGer/kg6rSKarkz9alCERmiknd7U/cvjRIKlVYbW+huyWWPXBDnjnjdN+b9s8jOCrkDar4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=sIWgG/h4OG2wq+uaDqZjiz35X5qMGu/He2Eq4C+kDGFRRBvTch4ccPvioITkx9iCuBdCK/so51A1/bOHnJkKZPaQC+z7llvEzpx8Ys1NdHNW86nxjwBkBI0/uAiFmfrm14b2HCzrr2KsoUDdfos/KbmD3OQK7l4cgid5h1Q3fv8=
+Received: by 10.78.204.1 with SMTP id b1mr1808593hug.1185893680309;
+	Tue, 31 Jul 2007 07:54:40 -0700 (PDT)
+Received: by 10.78.191.20 with HTTP; Tue, 31 Jul 2007 07:54:40 -0700 (PDT)
+Message-ID: <511f47f50707310754j140003aeo42749e59f36da5e9@mail.gmail.com>
+Date: Tue, 31 Jul 2007 20:24:40 +0530
+From: shirish <shirishag75@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <fb412d760707301535x501fe4c2qf2487dffc7c9c25d@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: Genre and OS details not recognized.
-Cc: Sven Luther <sven@powerlinux.fr>
-Subject: Re: [PATCH] efika memory issues
+X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: [OT] grub 0.95 featured in marvel comic
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,26 +47,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Jul 2007 14:35:09 -0000
+X-List-Received-Date: Tue, 31 Jul 2007 14:54:43 -0000
 
-On Mon, Jul 30, 2007 at 05:35:28PM -0500, Hollis Blanchard wrote:
-> >         When GRUB_IEEE1275_FLAG_EFIKA_SECRET_AVAILABLE_REGION was set,
-> >         release hardcoded 0x4000:0xffc000 region.
-> 
-> Hmm, does this actually work? Since GRUB itself falls within that
-> regions, the grub_ieee1275_release() call will mark all the memory
-> that the GRUB kernel and modules occupy as free, which means they will
-> be clobbered by heap usage.
+On 7/31/07, grub-devel-request@gnu.org <grub-devel-request@gnu.org> wrote:
+> Send Grub-devel mailing list submissions to
+>         grub-devel@gnu.org
+>
+> To subscribe or unsubscribe via the World Wide Web, visit
+>         http://lists.gnu.org/mailman/listinfo/grub-devel
+> or, via email, send a message with subject or body 'help' to
+>         grub-devel-request@gnu.org
+>
+> You can reach the person managing the list at
+>         grub-devel-owner@gnu.org
+>
+> When replying, please edit your Subject line so it is more specific
+> than "Re: Contents of Grub-devel digest..."
+>
+>
+> Today's Topics:
+>
+>    1. Re: [OT] grub 0.95 featured in marvel comic (Marco Gerards)
+>    2. [PATCH] efika memory issues (Robert Millan)
+>    3. Re: grub2 ChangeLog conf/i386-pc.rmk conf/powerpc-i...
+>       (Marco Gerards)
+>    4. Re: grub2 ChangeLog conf/i386-pc.rmk conf/powerpc-i...
+>       (Jerone Young)
+>    5. Re: [PATCH] efika memory issues (Hollis Blanchard)
+>    6. Problem with the blocklist command (Bean)
+>    7. Re: Problem with the blocklist command (Marco Gerards)
+>
+>
+> ----------------------------------------------------------------------
+>
+> Message: 1
+> Date: Mon, 30 Jul 2007 18:32:20 +0200
+> From: Marco Gerards <mgerards@xs4all.nl>
+> Subject: Re: [OT] grub 0.95 featured in marvel comic
+> To: The development of GRUB 2 <grub-devel@gnu.org>
+> Message-ID: <87fy35hmy3.fsf@xs4all.nl>
+> Content-Type: text/plain; charset=us-ascii
+>
+> Robert Millan <rmh@aybabtu.com> writes:
+>
+> > Ok, might not be right on-topic, but I thought you guys would find this
+> > amusing:
+> >
+> >   http://ubuntudaily.com/wp-content/uploads/1185408112656.jpg
+>
+> You made my day :-)
+>
+> I also mentioned this on my blog.  I will try to write about GRUB 2
+> development from time to time on my blog.  In case someone cares:
+>
+> http://www.mgerards.net
+>
+> --
+> Marco
 
-Didn't think of this.. (by chance it worked here, though).  How about using
-max(_end,0x4000) instead of 0x4000 ?
 
-(and adjusting region length not to overflow 0x1000000)
-
+Hi Marco,
+             nice blog. i would surely love to see (as an end-user)
+how things are different, if any tricks can be done or stuff like
+that. Also any ETA or when we are near release, for e.g. the last one
+I know which my distro. has is 1.95 in universe, dunno if there was
+any release after that or not as 1.96 is supposed to be something
+stable & stuff like that. I'm sure there is whole lot of stuff i don't
+know about GRUB which would be nice to know if it given/shared in a
+layman language.
 -- 
-Robert Millan
+          Shirish Agarwal
+  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
 
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
 
 
