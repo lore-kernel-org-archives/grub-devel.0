@@ -1,53 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IFdpr-00021s-Tu
-	for mharc-grub-devel@gnu.org; Mon, 30 Jul 2007 18:35:31 -0400
+	id 1IFn6m-0004GE-90
+	for mharc-grub-devel@gnu.org; Tue, 31 Jul 2007 04:29:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IFdpq-00021X-J8
-	for grub-devel@gnu.org; Mon, 30 Jul 2007 18:35:30 -0400
+	id 1IFn6i-0004Er-Gw
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 04:29:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IFdpp-000215-KD
-	for grub-devel@gnu.org; Mon, 30 Jul 2007 18:35:30 -0400
+	id 1IFn6h-0004EO-I3
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 04:29:31 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IFdpp-000210-Et
-	for grub-devel@gnu.org; Mon, 30 Jul 2007 18:35:29 -0400
-Received: from wr-out-0506.google.com ([64.233.184.239])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IFn6g-0004EE-3V
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 04:29:30 -0400
+Received: from py-out-1112.google.com ([64.233.166.183])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <slightlyunconventional@gmail.com>)
-	id 1IFdpp-0006SA-5a
-	for grub-devel@gnu.org; Mon, 30 Jul 2007 18:35:29 -0400
-Received: by wr-out-0506.google.com with SMTP id i22so777762wra
-	for <grub-devel@gnu.org>; Mon, 30 Jul 2007 15:35:28 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1IFn6f-0002gZ-L8
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 04:29:29 -0400
+Received: by py-out-1112.google.com with SMTP id f31so3635865pyh
+	for <grub-devel@gnu.org>; Tue, 31 Jul 2007 01:29:28 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:sender:to:subject:cc:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references:x-google-sender-auth;
-	b=UpZCSK07+KGaKmiBA81uuPyXoJGVk8SCYRIQYGehjXIx+Th2UNz+WBNzJ5VowDdy6zxivizQ6o5CO8rgM18NG+lB6BtxYlSX6miY176q2sMIyao3BvU/Tacx+85CxQrao58pxLKwiqGKRXMb58k0IEw9eWqGh/YxC6lTQNJc7cM=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=RFgc9L91hoQDKma4WqW27f1xz4KLt1xhG0Bo9sGfWYVKtoNLKUWX7Px2h5Rqrm2NJjAPSz0zKSZ7Ua+qppBZccPhk3SkdGyrkZ8jY9o74KRCMUJ+F6QLehrqQXyU6WdprvRDPaf4CjittExCz+0LE31wF1/f0/OpTWlKocDOTjY=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:sender:to:subject:cc:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references:x-google-sender-auth;
-	b=dlaatetSb/UhmRIrEyyg0ROsy2490iNHPVQA8OocJ05Ex3WxA/w7sMANVPli3DGgvw4adW2IWFvq1aTnwnkqL3nxJ4wTK55e9Lz+j6ssRCgoiHOp8N1KFi22+5sNe05iK+tbddqEpu3y0rMU/BRlq+2i7EEOL5gUCiKKX6dMJP0=
-Received: by 10.90.98.3 with SMTP id v3mr2648617agb.1185834928312;
-	Mon, 30 Jul 2007 15:35:28 -0700 (PDT)
-Received: by 10.90.34.12 with HTTP; Mon, 30 Jul 2007 15:35:28 -0700 (PDT)
-Message-ID: <fb412d760707301535x501fe4c2qf2487dffc7c9c25d@mail.gmail.com>
-Date: Mon, 30 Jul 2007 17:35:28 -0500
-From: "Hollis Blanchard" <hollis@penguinppc.org>
-Sender: slightlyunconventional@gmail.com
-To: "Robert Millan" <rmh@aybabtu.com>
-In-Reply-To: <20070730201138.GA27359@aragorn>
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=hgGFg1xRneqDU7z+GiyarwcsIsj7rS6Ee+ig8LmP51mHje3KrMDZKvc21/EJ/U/4QIe05OUIYE7nQxsA820IZE7TwCiRwVcZXK13EX+2axN0xBvOn51lEILWgb0eaEDiCGxy7dHH8rUeJXKxNBrHyo5EKfEkGvakSSHTi0MIIMc=
+Received: by 10.65.232.19 with SMTP id j19mr10146217qbr.1185870568377;
+	Tue, 31 Jul 2007 01:29:28 -0700 (PDT)
+Received: by 10.64.48.11 with HTTP; Tue, 31 Jul 2007 01:29:28 -0700 (PDT)
+Message-ID: <ca0f59980707310129x128a532eua54fe29b29899bf5@mail.gmail.com>
+Date: Tue, 31 Jul 2007 16:29:28 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <1184099550.9495.76.camel@basalt> <20070724195946.GA3336@aragorn>
-	<fb412d760707251051u3b07dc32l1a5642fbee9bd8b4@mail.gmail.com>
-	<20070725200805.GA17393@aragorn>
-	<fb412d760707251625i4fff2a57w88bfde40feda76b6@mail.gmail.com>
-	<20070727080500.GA17986@aragorn> <20070727103310.GA1539@powerlinux.fr>
-	<20070727191514.GA3461@aragorn> <20070729193011.GA7033@aragorn>
-	<20070730201138.GA27359@aragorn>
-X-Google-Sender-Auth: 2410276a9396024b
-X-detected-kernel: Linux 2.4-2.6 (Google crawlbot)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	Sven Luther <sven@powerlinux.fr>
-Subject: Re: [PATCH] efika memory issues
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: Problem with the blocklist command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,42 +47,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Jul 2007 22:35:30 -0000
+X-List-Received-Date: Tue, 31 Jul 2007 08:29:33 -0000
 
-On 7/30/07, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sun, Jul 29, 2007 at 09:30:11PM +0200, Robert Millan wrote:
-> >
-> > Hi Sven,
-> >
-> > I have a pair of questions about the memory issue..
-> >
-> > [...]
->
-> Ok, after some discussion on IRC, and invaluable help by Sven in documenting
-> smartfirmware behaviour, I came up with this patch.
->
-> Please let me know what you think.  If there are no objections I'll check it
-> in in a few days.
->
-> 2007-07-30  Robert Millan  <rmh@aybabtu.com>
->
->         * include/grub/ieee1275/ieee1275.h (grub_ieee1275_flag): Add
->         GRUB_IEEE1275_FLAG_EFIKA_SECRET_AVAILABLE_REGION flag.
->         * kern/powerpc/ieee1275/cmain.c (grub_ieee1275_find_options): Set
->         GRUB_IEEE1275_FLAG_EFIKA_SECRET_AVAILABLE_REGION flag when running
->         on an Efika (SmartFirmware).
->         * kern/powerpc/ieee1275/init.c (grub_claim_heap): Fail gracefuly when
->         addr > heaplimit.
->         Use grub_printf instead of grub_error for error reporting, since
->         grub_error doesn't work at this point of execution.
->         When GRUB_IEEE1275_FLAG_EFIKA_SECRET_AVAILABLE_REGION was set,
->         release hardcoded 0x4000:0xffc000 region.
+Hi,
 
-Hmm, does this actually work? Since GRUB itself falls within that
-regions, the grub_ieee1275_release() call will mark all the memory
-that the GRUB kernel and modules occupy as free, which means they will
-be clobbered by heap usage.
+I notice that the output of blocklist command is quite strange. After
+some debuging, I think
+the problem may be caused by the compiler.
 
--Hollis
+static grub_err_t
+grub_cmd_blocklist (struct grub_arg_list *state __attribute__ ((unused)),
+		    int argc, char **args)
+{
+  grub_file_t file;
+  char buf[GRUB_DISK_SECTOR_SIZE];
+  unsigned long start_sector = 0;
+  unsigned num_sectors = 0;
+  int num_entries = 0;
+  grub_disk_addr_t part_start = 0;
+  auto void read_blocklist (grub_disk_addr_t sector, unsigned offset,
+			    unsigned length);
+  auto void print_blocklist (grub_disk_addr_t sector, unsigned num,
+			     unsigned offset, unsigned length);
+
+  void read_blocklist (grub_disk_addr_t sector, unsigned offset,
+		       unsigned length)
+    {
+      grub_printf("2- %llu\n", part_start);
+      if (num_sectors > 0)
+	{
+	  if (start_sector + num_sectors == sector
+	      && offset == 0 && length == GRUB_DISK_SECTOR_SIZE)
+	    {
+	      num_sectors++;
+	      return;
+	    }
+	
+	  print_blocklist (start_sector, num_sectors, 0, 0);
+	  num_sectors = 0;
+	}
+
+      if (offset == 0 && length == GRUB_DISK_SECTOR_SIZE)
+	{
+	  start_sector = sector;
+	  num_sectors++;
+	}
+      else
+	print_blocklist (sector, 0, offset, length);
+    }
+
+  void print_blocklist (grub_disk_addr_t sector, unsigned num,
+			unsigned offset, unsigned length)
+    {
+      grub_printf("3- %llu\n", part_start);
+      if (num_entries++)
+	grub_printf (",");
+
+      grub_printf ("%llu", sector - part_start);
+      if (num > 0)
+	grub_printf ("+%u", num);
+      if (offset != 0 || length != 0)
+	grub_printf ("[%u-%u]", offset, offset + length);
+    }
+
+  if (argc < 1)
+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "no file specified");
+
+  file = grub_file_open (args[0]);
+  if (! file)
+    return grub_errno;
+
+  if (! file->device->disk)
+    return grub_error (GRUB_ERR_BAD_DEVICE,
+		       "this command is available only for disk devices.");
+
+  if (file->device->disk->partition)
+    part_start = grub_partition_get_start (file->device->disk->partition);
+  grub_printf("1- %llu\n", part_start);
+
+  file->read_hook = read_blocklist;
+
+  while (grub_file_read (file, buf, sizeof (buf)) > 0)
+    ;
+
+  if (num_sectors > 0)
+    print_blocklist (start_sector, num_sectors, 0, 0);
+
+  grub_file_close (file);
+
+  return grub_errno;
+}
+
+I blocklist a very small file, it shows
+1- 32
+2- 32
+3- 17294103305076670291
+
+If I define part_start as a global variable, the ouput is ok.
+
+I don't know if this is a compiler related bug, my gcc version is
+
+gcc version 4.1.2 20061028 (prerelease) (Debian 4.1.1-19)
+
+btw, I'm curious to know how local variable part_start is passed to
+hook function
+read_blocklist.
+
+--
+Bean
 
 
