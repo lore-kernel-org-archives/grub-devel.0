@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IFpXZ-0007PN-Ca
-	for mharc-grub-devel@gnu.org; Tue, 31 Jul 2007 07:05:25 -0400
+	id 1IFqOm-0005eI-M2
+	for mharc-grub-devel@gnu.org; Tue, 31 Jul 2007 08:00:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IFpXX-0007Oj-J4
-	for grub-devel@gnu.org; Tue, 31 Jul 2007 07:05:23 -0400
+	id 1IFqOi-0005Xr-Us
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 08:00:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IFpXW-0007OH-LL
-	for grub-devel@gnu.org; Tue, 31 Jul 2007 07:05:23 -0400
+	id 1IFqOX-0005Os-04
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 08:00:09 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IFpXW-0007OB-F1
-	for grub-devel@gnu.org; Tue, 31 Jul 2007 07:05:22 -0400
-Received: from smtp-vbr13.xs4all.nl ([194.109.24.33])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IFqOW-0005Oj-Fh
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 08:00:08 -0400
+Received: from py-out-1112.google.com ([64.233.166.178])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1IFpXV-0002ic-Qu
-	for grub-devel@gnu.org; Tue, 31 Jul 2007 07:05:22 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id l6VB5KWQ090805
-	for <grub-devel@gnu.org>; Tue, 31 Jul 2007 13:05:21 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20070612162639.GA10829@ws3.vdp.com> <87abtohbsg.fsf@xs4all.nl>
-	<20070728164413.GA13941@ws3.vdp.com> <874pjnhrya.fsf@xs4all.nl>
-	<20070730041655.GA2258@ws3.vdp.com> <87myxegmuz.fsf@xs4all.nl>
-	<20070730121823.GA5159@ws3.vdp.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 31 Jul 2007 13:07:17 +0200
-In-Reply-To: <20070730121823.GA5159@ws3.vdp.com> (bean123ch@gmail.com's
-	message of "Mon, 30 Jul 2007 20:18:23 +0800")
-Message-ID: <87tzrkg7bu.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <bean123ch@gmail.com>) id 1IFqOV-0007WR-Up
+	for grub-devel@gnu.org; Tue, 31 Jul 2007 08:00:08 -0400
+Received: by py-out-1112.google.com with SMTP id f31so3722949pyh
+	for <grub-devel@gnu.org>; Tue, 31 Jul 2007 05:00:07 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=m9VEw0F/QIJzLw3ZSCfuFr5OXMMhUm1vHvhOXzoWu0WTpa2wNSRdznpi5o2f/yqBtJmBXObkrd5D0d2763NYkt/GYrPRRH2td4MFvdS7SGT5A60h/TTHMWhqay5lhauTVL5Tti1VFO077BbjK2fmFRkdnyxgDkhzIEU1OG7+6Oo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=LWP1U5FwwxeJETrKeCh393B2YCZxoDLx4JHTo7NtZNVV7IgXHtjJG/YoxB5lIMNesRTOe8Tk4GLvURnc+1oIwhuRwdPxQmYxwAysllEwFdcRGjCHX46BJpCrlUvC7hJxjJh3a5KmUxAHpAqHq1qAprmeILwYo737SE5n9AQju8Y=
+Received: by 10.65.158.9 with SMTP id k9mr10483670qbo.1185883206280;
+	Tue, 31 Jul 2007 05:00:06 -0700 (PDT)
+Received: by 10.64.48.11 with HTTP; Tue, 31 Jul 2007 05:00:06 -0700 (PDT)
+Message-ID: <ca0f59980707310500v5e68159cm72486be15a55a59c@mail.gmail.com>
+Date: Tue, 31 Jul 2007 20:00:06 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87y7gwg7w6.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: FreeBSD 4.6-4.9
-Subject: Re: NTFS file system driver (update 3)
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <ca0f59980707310129x128a532eua54fe29b29899bf5@mail.gmail.com>
+	<87y7gwg7w6.fsf@xs4all.nl>
+X-detected-kernel: Linux 2.6 (newer, 2)
+Subject: Re: Problem with the blocklist command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,48 +50,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Jul 2007 11:05:23 -0000
+X-List-Received-Date: Tue, 31 Jul 2007 12:00:23 -0000
 
-Bean <bean123ch@gmail.com> writes:
-
-> On Mon, Jul 30, 2007 at 01:19:32PM +0200, Marco Gerards wrote:
->> Can you pass it around inside one of the structs?  I understand that
->> passing it around as parameter is not really nice.  The problem is
->> that this might actually break other code, which I want to prevent.  I
->> hope you see this might become a serious problem?
+On 7/31/07, Marco Gerards <mgerards@xs4all.nl> wrote:
+> This is most likely the regparam bug.  I wrote a macro to work around
+> this bug (NESTED_FUNC_ATTR).  See, for example, how this is used in
+> fshelp.[ch].  Most likely the same has to be done for the read_hook.
+> When you do this, the problem will disappear.  I could fix this for
+> you, if you do not exactly understand what I mean...
 >
-> Ok, I pass the hook around using parameter, please see if there is other
-> problem.
+> We should at some point check if other hooks have the same problem.
 
-It looks like you still use the read hook, as in you change the read
-hook of the disk, am I right?  With passing "it" around I meant some
-hook, not the disk-> hook.  Because this is more like a higher level
-function, using this in the filesystem has some problems like I will
-describe below.
+Yes, you're right, after adding the NESTED_FUNC_ATTR macro, it finally
+get the correct result. But there is a lot of place where modification
+is needed, including disk.h and file.h.
 
-I noticed in your other email that you were playing with the blocklist
-command.  Did you check if the blocklist that is returned by the
-blocklist command is *exactly* as it is supposed to be?  So that no
-blocks are missing or added because of your code?
-
-My main problem is this...  You do not need a hook for this.  Can you
-please in detail describe what the hook is supposed to do?  The main
-reason why I ask about this is that you do not need the hook *at all*.
-It makes the code very hard to understand and I am, as you noticed,
-afraid that it might break the blocklist feature.
-
-If you need a block number for certain data, you can better make a
-function to calculate the block number somehow.  Or store it, or
-whatever.  I am sure you would use something like this if there was no
-hook, so can't you just pretend that this hook does not exist?
-
-If something is not clear yet, feel free to ask me.  My problem is
-that I can not fully understand the code yet.  But if you show me
-where to look and tell me what certain things do, I am certainly
-willing to invest some time in this.
-
-Thanks,
-Marco
-
+-- 
+Bean
 
 
