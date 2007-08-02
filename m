@@ -1,50 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IGIrZ-0000AT-Fz
-	for mharc-grub-devel@gnu.org; Wed, 01 Aug 2007 14:24:01 -0400
+	id 1IGe1h-0002rI-0r
+	for mharc-grub-devel@gnu.org; Thu, 02 Aug 2007 12:59:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IGIrX-0000A4-N0
-	for grub-devel@gnu.org; Wed, 01 Aug 2007 14:23:59 -0400
+	id 1IGe1e-0002qt-U2
+	for grub-devel@gnu.org; Thu, 02 Aug 2007 12:59:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IGIrW-00009j-7u
-	for grub-devel@gnu.org; Wed, 01 Aug 2007 14:23:59 -0400
+	id 1IGe1d-0002qh-OF
+	for grub-devel@gnu.org; Thu, 02 Aug 2007 12:59:50 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IGIrW-00009c-2q
-	for grub-devel@gnu.org; Wed, 01 Aug 2007 14:23:58 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IGIrV-0005i0-QZ
-	for grub-devel@gnu.org; Wed, 01 Aug 2007 14:23:57 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1IGIrS-0006XU-FW; Wed, 01 Aug 2007 20:23:55 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1IGIui-0003Nd-Hw; Wed, 01 Aug 2007 20:27:16 +0200
-Date: Wed, 1 Aug 2007 20:27:16 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IGe1d-0002qe-JZ
+	for grub-devel@gnu.org; Thu, 02 Aug 2007 12:59:49 -0400
+Received: from smtp-vbr9.xs4all.nl ([194.109.24.29])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1IGe1d-0006RQ-2c
+	for grub-devel@gnu.org; Thu, 02 Aug 2007 12:59:49 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id l72Gxiqp076969
+	for <grub-devel@gnu.org>; Thu, 2 Aug 2007 18:59:45 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070801182716.GA12782@aragorn>
-References: <20070727080500.GA17986@aragorn>
-	<20070727103310.GA1539@powerlinux.fr>
-	<20070727191514.GA3461@aragorn> <20070729193011.GA7033@aragorn>
-	<20070730201138.GA27359@aragorn>
-	<fb412d760707301535x501fe4c2qf2487dffc7c9c25d@mail.gmail.com>
-	<20070731143823.GA16557@aragorn>
-	<fb412d760707310855n31bdeea5j6e1201d2c9d6e9fe@mail.gmail.com>
-	<20070731194232.GA19385@aragorn>
-	<fb412d760708011034l26550f33t1486179d6644b147@mail.gmail.com>
+References: <ca0f59980707311310k402a851ew9e5aac020a473ee3@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 02 Aug 2007 19:01:47 +0200
+In-Reply-To: <ca0f59980707311310k402a851ew9e5aac020a473ee3@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Wed, 1 Aug 2007 04:10:44 +0800")
+Message-ID: <871welan0k.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fb412d760708011034l26550f33t1486179d6644b147@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Detected-Kernel: Genre and OS details not recognized.
-Cc: 
-Subject: Re: [PATCH] efika memory issues
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-Detected-Kernel: FreeBSD 4.6-4.9
+Subject: Re: NTFS file system driver (update 4)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,36 +45,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Aug 2007 18:23:59 -0000
+X-List-Received-Date: Thu, 02 Aug 2007 16:59:51 -0000
 
-On Wed, Aug 01, 2007 at 12:34:21PM -0500, Hollis Blanchard wrote:
-> 
-> Yup, it's a pain. Here's one idea: set a "GET_HEAP_FROM_WHEREVER"
-> flag, then later do
+Bean <bean123ch@gmail.com> writes:
 
-Why a flag?  Don't we want to do this unconditionally?  MIN_HEAP_SIZE
-already determines wether it's appropiate or not.
+Hi,
 
-> We could try doing that in all situations, except:
-> - this method isn't often used, so firmwares can have bugs here
+> I improve the driver a little bit. Now it uses grub_fshelp_read_file
+> to read uncompressed files. I also disable the hook when reading
+> compressed files, because disk layout doesn't make much sense for
+> compressed data.
 
-Our code already implements most of this (in grub_available_iterate).  Why
-not doing it ourselves instead of reliing on potentially-broken firmware?
+You didn't fix some issues I mentioned in my first review:
 
-> - if MIN_HEAP_SIZE were small enough (e.g. 2MB), it would mean we
-> probably would still have 4MB+ free. However, that depends on the size
-> of the modules. I would hate to document "oh, if you can't load your
-> OS, try using fewer GRUB modules." On the other hand, we already have
-> this problem to some extent: if our modules are too large, we will
-> fail to allocate any heap. So maybe this isn't a practical concern.
+- You use u16at, etc. Can you please replace those by the matching
+  functions like grub_le_to_cpu16, etc?
+- You have unclear errors like "B2". Can you improve those so I know
+  what went wrong if I get such error?
+- Clean up the list of include files
 
-Yep, the problem already exists.  In the end, it's just a matter of which
-MIN_HEAP_SIZE do we pick.
+Please send in attachments inline, that will make it easier to look at
+and comment.
 
--- 
-Robert Millan
+Other than these issues I see no reason why this patch can't be
+committed.  Can you please take care of this?  Especially in the vague
+error case I have no idea how I can improve this.
 
-My spam trap is honeypot@aybabtu.com.  Note: this address is only intended
-for spam harvesters.  Writing to it will get you added to my black list.
+--
+Marco
+
+
 
 
