@@ -1,46 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IGemz-0003Lp-A7
-	for mharc-grub-devel@gnu.org; Thu, 02 Aug 2007 13:48:45 -0400
+	id 1IGf8M-00007W-Rw
+	for mharc-grub-devel@gnu.org; Thu, 02 Aug 2007 14:10:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IGemx-0003LB-Ev
-	for grub-devel@gnu.org; Thu, 02 Aug 2007 13:48:43 -0400
+	id 1IGf8K-00006m-IC
+	for grub-devel@gnu.org; Thu, 02 Aug 2007 14:10:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IGemw-0003Kg-Nc
-	for grub-devel@gnu.org; Thu, 02 Aug 2007 13:48:43 -0400
+	id 1IGf8H-000063-Sv
+	for grub-devel@gnu.org; Thu, 02 Aug 2007 14:10:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IGemw-0003Kb-IJ
-	for grub-devel@gnu.org; Thu, 02 Aug 2007 13:48:42 -0400
-Received: from ug-out-1314.google.com ([66.249.92.168])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IGf8H-000060-O9
+	for grub-devel@gnu.org; Thu, 02 Aug 2007 14:10:45 -0400
+Received: from el-out-1112.google.com ([209.85.162.182])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <adrian15sgd@gmail.com>) id 1IGemw-0007Ep-6F
-	for grub-devel@gnu.org; Thu, 02 Aug 2007 13:48:42 -0400
-Received: by ug-out-1314.google.com with SMTP id 34so453037ugf
-	for <grub-devel@gnu.org>; Thu, 02 Aug 2007 10:48:41 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1IGf8H-0003eG-Bg
+	for grub-devel@gnu.org; Thu, 02 Aug 2007 14:10:45 -0400
+Received: by el-out-1112.google.com with SMTP id j27so93966elf
+	for <grub-devel@gnu.org>; Thu, 02 Aug 2007 11:10:44 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=OEZS/ZVfpGYZPb8HPk2HEWE3QAgUR8wrVO8cT3CP2vKuajXIMl0VaXHtf7HHe3+zPF3NajcWqsRbBXaajrlCxMEIOA4UIT6XRuKy9VNufII6vB++F5RscRcEN0aEMnY+kTnWAw5JXcZb2+O3UyzWSM5tiv1BhQN3sf6H20D0a4M=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=uY1xTZ33bpYgU2XDJchAlUZ7CVUX6YFIBX/HD+7SoPWRlfI0cVjJKTy6yv6eUeaG6I+uKK3EuW/z0d9QzY9GRAWliJJe745KaB6KhJYV9b1hgDoY/w8W+n2D1B10+qMInYKJ7785jgQLesEDP3Bs6tzg6+Z3pXFP5OKG1knwfZc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=lHx78HZSsIN9NYcdiDEZvJ1E93C8ty/2pUXXGd2Z6uvety5vWZo0y3nwZ4F05MyOXoXl/kRiNNJyWysLwnb5ogoM/+vJppUVbJDmG09kshJpmc7HnWqeJit0BG+tTkkzP2knRZgXF0cKe9jfCP3PJQGNNDDr1/PQmDc2nkSX1tg=
-Received: by 10.67.89.5 with SMTP id r5mr2296460ugl.1186076921625;
-	Thu, 02 Aug 2007 10:48:41 -0700 (PDT)
-Received: from ?192.168.1.7? ( [81.39.55.75])
-	by mx.google.com with ESMTPS id e34sm2567744ugd.2007.08.02.10.48.40
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 02 Aug 2007 10:48:41 -0700 (PDT)
-Message-ID: <46B218F7.8070102@gmail.com>
-Date: Thu, 02 Aug 2007 19:48:39 +0200
-From: adrian15 <adrian15sgd@gmail.com>
-User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
-X-Accept-Language: en-us, en
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=tlzzLQYdV/o51YCJt7PlasiZ1ZI6E1q1x4yG8nTAjWiEzT3pA6W4wIyPMgoAAPOxr+SiTbiU1XXkcpbQmGqGUhOfNPGRQHnHrpc3xFxCk+iF6wj8IbFCwd81GFDNK+4kHFsoyOUDY0upt7TRB7CmVIomQTs7ohSQ5I5qENn4aLc=
+Received: by 10.90.118.8 with SMTP id q8mr2274269agc.1186078244314;
+	Thu, 02 Aug 2007 11:10:44 -0700 (PDT)
+Received: by 10.64.48.11 with HTTP; Thu, 2 Aug 2007 11:10:44 -0700 (PDT)
+Message-ID: <ca0f59980708021110u23c89db6n82078ddd9aa9a972@mail.gmail.com>
+Date: Fri, 3 Aug 2007 02:10:44 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <871welan0k.fsf@xs4all.nl>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <JLMXNM$DFEB6C036BD038EF9A61DB2967428865@libero.it>
-In-Reply-To: <JLMXNM$DFEB6C036BD038EF9A61DB2967428865@libero.it>
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <ca0f59980707311310k402a851ew9e5aac020a473ee3@mail.gmail.com>
+	<871welan0k.fsf@xs4all.nl>
 X-Detected-Kernel: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: Acer arcade instantOn and grub
+Subject: Re: NTFS file system driver (update 4)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,49 +50,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Aug 2007 17:48:43 -0000
+X-List-Received-Date: Thu, 02 Aug 2007 18:10:48 -0000
 
-whites11@inwind.it escribió:
->> when laptop is new (read "when you haven't overridden window's bootloader"), pressing the normal power on button causes a normal boot sequence, but pressing the arcade button causes a different boot sequence.
-A different boot sequence.
->>
->> i don't really want to restore windows boot loader,
-When you said before a different boot sequence did you mean that it
-restores the windows boot loader or that it loads it from nowhere
-instead of reading the disk... or what?
+On 8/3/07, Marco Gerards <mgerards@xs4all.nl> wrote:
+> Bean <bean123ch@gmail.com> writes:
+>
+> Hi,
+>
+> > I improve the driver a little bit. Now it uses grub_fshelp_read_file
+> > to read uncompressed files. I also disable the hook when reading
+> > compressed files, because disk layout doesn't make much sense for
+> > compressed data.
+>
+> You didn't fix some issues I mentioned in my first review:
+>
+> - You use u16at, etc. Can you please replace those by the matching
+>   functions like grub_le_to_cpu16, etc?
 
->> so: is there a way to replicate this job with grub or grub2?
-I do not know.
+I'm not quite sure what you mean. The u16at is a macro that calls
+grub_le_to_cpu16:
 
->>
->> for any further info please ask.
-> 
-> Is this information stored somehow?  So how can the bootloader
-> determine what is done?  In that case you can use scripting in GRUB 2
-> to make use of this information.  It can't be done yet, but surely
-> GRUB 2 can be modified to use this.
-> 
-> --
-> Marco
-> 
-> thanks for you answer, marco
-> 
-> follows a more deep description of the system
-> 
-> the original system uses a modified grub 0.93 chainloaded by ntldr.
-> the modifications of grub are released, but i can't replicate them on grub 0.97.
-When you talk about this original system... this has nothing to do with
-the arcade button, isn't it ?
+#define u16at(buf,ofs)	grub_le_to_cpu16(valueat(buf,ofs,grub_uint16_t))
 
-Or is this code supposed to activate a fallback option (not the default
-option but default+1 option) ?
+> - You have unclear errors like "B2". Can you improve those so I know
+>   what went wrong if I get such error?
 
-Can you send a patch (differences from grub 0.93 and grub 0.93-modified)
-so that I can try to apply to my own fork of grub 0.97?
+I'm sorry, I forget to change this one.
 
-Thank you.
+> - Clean up the list of include files
 
-adrian15
+I think these two can be omit:
 
+#include <grub/err.h>
+#include <grub/types.h>
+
+-- 
+Bean
 
 
