@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IHLRx-0008VZ-Jr
-	for mharc-grub-devel@gnu.org; Sat, 04 Aug 2007 11:21:53 -0400
+	id 1IHO9c-0007e2-Tb
+	for mharc-grub-devel@gnu.org; Sat, 04 Aug 2007 14:15:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IHLRv-0008UV-Nn
-	for grub-devel@gnu.org; Sat, 04 Aug 2007 11:21:51 -0400
+	id 1IHO9b-0007dj-8I
+	for grub-devel@gnu.org; Sat, 04 Aug 2007 14:15:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IHLRq-0008Ol-TP
-	for grub-devel@gnu.org; Sat, 04 Aug 2007 11:21:51 -0400
+	id 1IHO9X-0007d9-Gk
+	for grub-devel@gnu.org; Sat, 04 Aug 2007 14:15:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IHLRq-0008Oc-P8
-	for grub-devel@gnu.org; Sat, 04 Aug 2007 11:21:46 -0400
-Received: from py-out-1112.google.com ([64.233.166.177])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1IHLRp-0006ol-5j
-	for grub-devel@gnu.org; Sat, 04 Aug 2007 11:21:45 -0400
-Received: by py-out-1112.google.com with SMTP id f31so2058198pyh
-	for <grub-devel@gnu.org>; Sat, 04 Aug 2007 08:21:25 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=oxQl94t40m1gVNQYXimvxH6SH5afZFW8G7GDGumhJ6bvW7FZXVnnYkaFAxXy2RTu5KZ0ITcQ+q7qFXnvIseN10F5P7K/TJ+kmGo1dOnBaUHBeBEbgjCKeRgb2LuS5YwdQB2cax2qmSb5EoRblQNihoEq9GDFNEANLxS5sA66Pok=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=dJMplnNB2JCmRBb3w0/eM63CS9yLKcfHOGj02wfTQK4rbxTDQHg0ldVM3SfOMox2o2MIDLZL3tnZyzUzGtXMv7zlmicTSDzUFEiS9Vhy88U7lasdbuC2Sj/Ek4LmI/d6O7FM155glmdrFzwSyGXiVfJbsEO8CZMILEWFj2yV4aU=
-Received: by 10.64.201.7 with SMTP id y7mr6595279qbf.1186240884605;
-	Sat, 04 Aug 2007 08:21:24 -0700 (PDT)
-Received: by 10.64.48.11 with HTTP; Sat, 4 Aug 2007 08:21:24 -0700 (PDT)
-Message-ID: <ca0f59980708040821k6db513ebu105b8ae3fbc52499@mail.gmail.com>
-Date: Sat, 4 Aug 2007 23:21:24 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20070804094936.GA8207@aragorn>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IHO9X-0007d5-Dm
+	for grub-devel@gnu.org; Sat, 04 Aug 2007 14:15:03 -0400
+Received: from h81172195114.kund.kommunicera.umea.se ([81.172.195.114]
+	helo=micha.ume.nu) by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <zorry@ume.nu>) id 1IHO9Q-0005Xl-2Y
+	for grub-devel@gnu.org; Sat, 04 Aug 2007 14:14:57 -0400
+Received: from localhost (micha.ume.nu [127.0.0.1])
+	by micha.ume.nu (Postfix) with ESMTP id 9AD1914204
+	for <grub-devel@gnu.org>; Sat,  4 Aug 2007 20:31:36 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at ume.nu
+Received: from micha.ume.nu ([127.0.0.1])
+	by localhost (micha.ume.nu [127.0.0.1]) (amavisd-new, port 10024)
+	with LMTP id 18-RxbDspZHV for <grub-devel@gnu.org>;
+	Sat,  4 Aug 2007 20:31:30 +0200 (CEST)
+Received: from MediaDator (h81172195069.kund.kommunicera.umea.se
+	[81.172.195.69]) by micha.ume.nu (Postfix) with ESMTP id A87A1141E7
+	for <grub-devel@gnu.org>; Sat,  4 Aug 2007 20:31:30 +0200 (CEST)
+Message-ID: <D2366BA2D3A049EBBAA1F1BAC17891E6@MediaDator>
+From: "Magnus Granberg" <zorry@ume.nu>
+To: <grub-devel@gnu.org>
+Date: Sat, 4 Aug 2007 20:13:21 +0200
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980708030833x77a8b95avff6c3f7f98ea0371@mail.gmail.com>
-	<20070804094936.GA8207@aragorn>
-X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: Re: New command dump
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_000B_01C7D6D3.E75F8970"
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Windows Mail 6.0.6000.16480
+X-MimeOLE: Produced By Microsoft MimeOLE V6.0.6000.16480
+X-Detected-Kernel: Genre and OS details not recognized.
+Subject: Re: grub-setup Segmentation fault
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,41 +50,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Aug 2007 15:21:52 -0000
+X-List-Received-Date: Sat, 04 Aug 2007 18:15:07 -0000
 
-On 8/4/07, Robert Millan <rmh@aybabtu.com> wrote:
-> On Fri, Aug 03, 2007 at 11:33:38PM +0800, Bean wrote:
-> > Hi,
-> >
-> > I have written a new command dump, it can hex dump content of file or memory.
-> >
-> > usage:
-> >
-> > dump [-s skip] [-n length] { FILE | (mem) }
-> >
-> > The output look just like command hexdump.
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_000B_01C7D6D3.E75F8970
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+>>    boot_file=3D<value optimized out>, core_file=3D0x805cb2a =
+"core.img",=20
+>> root=3D0x8067050 "vg-boot", dest=3D0x0, must_embed=3D1)
+>>    at util/i386/pc/grub-setup.c:223
+>> #2  0x0804a0bc in main (argc=3DCannot access memory at address 0xb
+>> ) at util/i386/pc/grub-setup.c:733
+>> (gdb)
 >
-> I see that the output of hexdump is the same as "od -x".  However, I find
-> "od -tx1" more useful.  Maybe it would be better to do that instead?
+>Could you try the attached patch?
+>
+>--=20
+>Robert Millan
+>
+It did't fix the Segmentation fault :(
 
-In my system, hexdump output look like this:
+/Magnus
+------=_NextPart_000_000B_01C7D6D3.E75F8970
+Content-Type: text/html;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-00000000  eb 5e 80 05 20 39 ff ff  00 00 00 00 02 02 40 00  |.^.. 9........@.|
-00000010  02 00 02 43 7d f8 3f 00  3f 00 ff 00 00 00 00 00  |...C}.?.?.......|
-00000020  00 00 00 00 80 00 29 00  00 00 00 20 20 20 20 20  |......)....     |
-00000030  20 20 20 20 20 20 46 41  54 31 36 20 20 20 00 00  |      FAT16   ..|
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<META http-equiv=3DContent-Type content=3D"text/html; =
+charset=3Diso-8859-1">
+<META content=3D"MSHTML 6.00.6000.16481" name=3DGENERATOR>
+<STYLE></STYLE>
+</HEAD>
+<BODY bgColor=3D#ffffff>
+<DIV><FONT face=3DArial size=3D2><FONT face=3D"Times New Roman"=20
+size=3D3>&gt;&gt;&nbsp;&nbsp;&nbsp; boot_file=3D&lt;value optimized =
+out&gt;,=20
+core_file=3D0x805cb2a "core.img", <BR>&gt;&gt; root=3D0x8067050 =
+"vg-boot", dest=3D0x0,=20
+must_embed=3D1)<BR>&gt;&gt;&nbsp;&nbsp;&nbsp; at=20
+util/i386/pc/grub-setup.c:223<BR>&gt;&gt; #2&nbsp; 0x0804a0bc in main=20
+(argc=3DCannot access memory at address 0xb<BR>&gt;&gt; ) at=20
+util/i386/pc/grub-setup.c:733<BR>&gt;&gt; (gdb)<BR><FONT face=3DArial=20
+size=3D2>&gt;</FONT><BR>&gt;Could you try the attached patch?<BR><FONT =
+face=3DArial=20
+size=3D2>&gt;</FONT><BR>&gt;-- <BR>&gt;Robert =
+Millan</FONT><BR>&gt;</FONT></DIV>
+<DIV><FONT face=3DArial size=3D2>It&nbsp;did't fix the Segmentation =
+fault=20
+:(</FONT></DIV>
+<DIV><FONT face=3DArial size=3D2></FONT>&nbsp;</DIV>
+<DIV><FONT face=3DArial size=3D2>/Magnus</FONT></DIV></BODY></HTML>
 
-od -tx1:
+------=_NextPart_000_000B_01C7D6D3.E75F8970--
 
-0000000 eb 5e 80 05 20 39 ff ff 00 00 00 00 02 02 40 00
-0000020 02 00 02 43 7d f8 3f 00 3f 00 ff 00 00 00 00 00
-0000040 00 00 00 00 80 00 29 00 00 00 00 20 20 20 20 20
-0000060 20 20 20 20 20 20 46 41 54 31 36 20 20 20 00 00
-
-I think the previous one looks better, because it has text char as
-well as hex value.
-
--- 
-Bean
 
 
