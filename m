@@ -1,44 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IHf25-0001HR-SJ
-	for mharc-grub-devel@gnu.org; Sun, 05 Aug 2007 08:16:29 -0400
+	id 1IHl0r-0004RT-Pi
+	for mharc-grub-devel@gnu.org; Sun, 05 Aug 2007 14:39:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IHf23-0001HJ-Tx
-	for grub-devel@gnu.org; Sun, 05 Aug 2007 08:16:27 -0400
+	id 1IHl0p-0004RL-NU
+	for grub-devel@gnu.org; Sun, 05 Aug 2007 14:39:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IHf20-0001Ek-0S
-	for grub-devel@gnu.org; Sun, 05 Aug 2007 08:16:27 -0400
+	id 1IHl0i-0004R8-SP
+	for grub-devel@gnu.org; Sun, 05 Aug 2007 14:39:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IHf1z-0001EH-S1
-	for grub-devel@gnu.org; Sun, 05 Aug 2007 08:16:23 -0400
-Received: from h81172195114.kund.kommunicera.umea.se ([81.172.195.114]
-	helo=micha.ume.nu) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <zorry@ume.nu>) id 1IHf1x-00026b-Um
-	for grub-devel@gnu.org; Sun, 05 Aug 2007 08:16:22 -0400
-Received: from localhost (micha.ume.nu [127.0.0.1])
-	by micha.ume.nu (Postfix) with ESMTP id 179F114201
-	for <grub-devel@gnu.org>; Sun,  5 Aug 2007 14:32:51 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at ume.nu
-Received: from micha.ume.nu ([127.0.0.1])
-	by localhost (micha.ume.nu [127.0.0.1]) (amavisd-new, port 10024)
-	with LMTP id j4ylII6GYKf4 for <grub-devel@gnu.org>;
-	Sun,  5 Aug 2007 14:32:45 +0200 (CEST)
-Received: from MediaDator (h81172195069.kund.kommunicera.umea.se
-	[81.172.195.69]) by micha.ume.nu (Postfix) with ESMTP id 3494514099
-	for <grub-devel@gnu.org>; Sun,  5 Aug 2007 14:32:45 +0200 (CEST)
-Message-ID: <A3F18E63267C4D9C8068958F10B9E701@MediaDator>
-From: "Magnus Granberg" <zorry@ume.nu>
-To: <grub-devel@gnu.org>
-Date: Sun, 5 Aug 2007 14:14:28 +0200
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IHl0i-0004R5-MH
+	for grub-devel@gnu.org; Sun, 05 Aug 2007 14:39:28 -0400
+Received: from wx-out-0506.google.com ([66.249.82.229])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <slightlyunconventional@gmail.com>)
+	id 1IHl0h-00065u-1c
+	for grub-devel@gnu.org; Sun, 05 Aug 2007 14:39:27 -0400
+Received: by wx-out-0506.google.com with SMTP id s7so1133661wxc
+	for <grub-devel@gnu.org>; Sun, 05 Aug 2007 11:39:04 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:sender:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references:x-google-sender-auth;
+	b=ClCWuCOzYAc794YBePbS6ZQL3whfDrvQWOPPOKx8OYZ5w2Co9C1DFSvjQCGwMxGa4XjUI7zUAcoHCjDEpwwQNUYfHEbjWpXkzmhXoasQVIrRkz4kql18cU+u5XAjcNIrUlCu9rNgHj0qz5pn1Yya9VUvjlsEvzzj8u3YOM6w27Y=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:sender:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references:x-google-sender-auth;
+	b=ST6qnh7u2g7xnYj67LwTcKvZEK+mKD6tu4/cv1t7vp77smTTUp94k+gFsLdjW67Z3solbCwxNmZBg6ESQMoFA4VUbvqPiesUqQZo0QoPIKZawlrUfnPjRE0dMIlbldYmP/DCjHWUEZq9mYLn6uNjOnDKKWXrjGxaYf+z5ibRKLY=
+Received: by 10.90.79.6 with SMTP id c6mr4168658agb.1186339144757;
+	Sun, 05 Aug 2007 11:39:04 -0700 (PDT)
+Received: by 10.90.100.13 with HTTP; Sun, 5 Aug 2007 11:39:04 -0700 (PDT)
+Message-ID: <fb412d760708051139y63d2c088nd5990615acd361ab@mail.gmail.com>
+Date: Sun, 5 Aug 2007 13:39:04 -0500
+From: "Hollis Blanchard" <hollis@penguinppc.org>
+Sender: slightlyunconventional@gmail.com
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <ca0f59980708030833x77a8b95avff6c3f7f98ea0371@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="iso-8859-1";
-	reply-type=original
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Priority: 3
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Windows Mail 6.0.6000.16480
-X-MimeOLE: Produced By Microsoft MimeOLE V6.0.6000.16480
-X-Detected-Kernel: Genre and OS details not recognized.
-Subject: Re: grub-setup Segmentation fault
+Content-Disposition: inline
+References: <ca0f59980708030833x77a8b95avff6c3f7f98ea0371@mail.gmail.com>
+X-Google-Sender-Auth: 0b19678fc8c33947
+X-Detected-Kernel: Linux 2.6 (newer, 2)
+Subject: Re: New command dump
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,32 +52,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Aug 2007 12:16:28 -0000
+X-List-Received-Date: Sun, 05 Aug 2007 18:39:36 -0000
 
->> >Could you try the attached patch?
->> >
->> >-- 
->> >Robert Millan
->> >
->> It did't fix the Segmentation fault :(
+On 8/3/07, Bean <bean123ch@gmail.com> wrote:
+> Hi,
 >
->It wasn't supposed to.  Did you see what the patch is doing?
+> I have written a new command dump, it can hex dump content of file or memory.
 >
->-- 
->Robert Millan
+> usage:
+>
+> dump [-s skip] [-n length] { FILE | (mem) }
+>
+> The output look just like command hexdump.
+>
+> If you use (mem) as filename, it will dump physical memory instead of
+> file. when dumping memory, the default length is 256, but when dumping
+> normal file, the default length is the whole file.
+>
+> Inside grub2, modules can call function dump directly:
+>
+> void dump(unsigned long base,char* buf, int len);
 
-grub-setup: info: prefix = /grub
-grub-setup: info: changing current directory to /dev/mapper
-grub-setup: info: 2 root_dev = vg-boot
-grub-setup: info: getting the size of /boot/grub/boot.img
-grub-setup: info: reading /boot/grub/boot.img
-grub-setup: info: getting the size of /boot/grub/boot.img
-grub-setup: info: getting the size of /boot/grub/core.img
-grub-setup: info: reading /boot/grub/core.img
-grub-setup: info: getting the size of /boot/grub/core.img
-Segmentation fault
+Thanks, I've been meaning to submit something like this for a long time. :)
 
-/Magnus
+The module I wrote actually had one more convenience feature: it keeps
+a "position" pointer, and if you run the command again without an
+address, it displays the memory immediately after the last dump.
 
+-Hollis
 
 
