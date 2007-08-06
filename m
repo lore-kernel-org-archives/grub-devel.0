@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1II5dl-0000YM-UL
-	for mharc-grub-devel@gnu.org; Mon, 06 Aug 2007 12:41:09 -0400
+	id 1II8SN-0001DW-7o
+	for mharc-grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1II5dk-0000Y6-LP
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 12:41:08 -0400
+	id 1II8SL-0001DJ-58
+	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1II5dg-0000XE-KR
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 12:41:08 -0400
+	id 1II8SI-0001BC-Mk
+	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1II5dg-0000XB-HD
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 12:41:04 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1II5de-0008TM-Rs
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 12:41:03 -0400
-Received: from [192.168.10.6] (helo=aragorn)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1II5d6-0006SU-Fj
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 18:40:28 +0200
-Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1II5gi-0002Ow-8t
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 18:44:12 +0200
-Date: Mon, 6 Aug 2007 18:44:12 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1II8SI-0001B1-GT
+	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:30 -0400
+Received: from ch-smtp02.sth.basefarm.net ([80.76.149.213])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jrydberg@gnu.org>) id 1II8S9-0001kC-JL
+	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:24 -0400
+Received: from c80-216-246-123.bredband.comhem.se ([80.216.246.123]:63140
+	helo=localhost.localdomain)
+	by ch-smtp02.sth.basefarm.net with esmtp (Exim 4.66)
+	(envelope-from <jrydberg@gnu.org>)
+	id 1II8Rs-0006Pl-7n; Mon, 06 Aug 2007 21:41:04 +0200
+From: Johan Rydberg <jrydberg@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070806164412.GA9171@aragorn>
-References: <A3F18E63267C4D9C8068958F10B9E701@MediaDator>
+References: <87fy3194au.fsf@xs4all.nl>
+Date: Mon, 06 Aug 2007 22:07:45 +0200
+In-Reply-To: <87fy3194au.fsf@xs4all.nl> (Marco Gerards's message of "Thu, 02
+	Aug 2007 20:31:21 +0200")
+Message-ID: <878x8otoj2.fsf@gnu.org>
+User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <A3F18E63267C4D9C8068958F10B9E701@MediaDator>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Detected-Kernel: Genre and OS details not recognized.
-Subject: Re: grub-setup Segmentation fault
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+X-Originating-IP: 80.216.246.123
+X-Scan-Result: No virus found in message 1II8Rs-0006Pl-7n.
+X-Scan-Signature: ch-smtp02.sth.basefarm.net 1II8Rs-0006Pl-7n
+	ede223a7c54d500baada2a45e8189d98
+X-Detected-Kernel: Linux 2.6? (barebone, rare!)
+Cc: 
+Subject: Re: Ethernet support [PATCH]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,40 +50,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Aug 2007 16:41:08 -0000
+X-List-Received-Date: Mon, 06 Aug 2007 19:41:33 -0000
 
-On Sun, Aug 05, 2007 at 02:14:28PM +0200, Magnus Granberg wrote:
-> >>>Could you try the attached patch?
-> >>>
-> >>>-- 
-> >>>Robert Millan
-> >>>
-> >>It did't fix the Segmentation fault :(
-> >
-> >It wasn't supposed to.  Did you see what the patch is doing?
-> >
-> >-- 
-> >Robert Millan
-> 
-> grub-setup: info: prefix = /grub
-> grub-setup: info: changing current directory to /dev/mapper
-> grub-setup: info: 2 root_dev = vg-boot
-> grub-setup: info: getting the size of /boot/grub/boot.img
-> grub-setup: info: reading /boot/grub/boot.img
-> grub-setup: info: getting the size of /boot/grub/boot.img
-> grub-setup: info: getting the size of /boot/grub/core.img
-> grub-setup: info: reading /boot/grub/core.img
-> grub-setup: info: getting the size of /boot/grub/core.img
-> Segmentation fault
+--=-=-=
+Content-Transfer-Encoding: quoted-printable
 
-Sounds like I made the wrong guess, then.  You need to figure out where's
-that null pointer coming from.  Doesn't seem to be root_dev..
+Marco Gerards <mgerards@xs4all.nl> writes:
 
--- 
-Robert Millan
+> If I do not get any comments within a week, I'll just commit the
+> patch.  >=20
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+I have a few more comments;
+
+> +#include <grub/types.h>
+> +#include <grub/err.h>
+> +
+> +enum grub_memstack_type
+> +  {
+> +    GRUB_MEMSTACK_TYPE_ETHERNET,
+> +    GRUB_MEMSTACK_TYPE_IPV4,
+> +    GRUB_MEMSTACK_TYPE_ARP,
+> +    GRUB_MEMSTACK_TYPE_UDP,
+> +    GRUB_MEMSTACK_TYPE_DATA /* XXX */
+> +  };
+> +typedef enum grub_memstack_type grub_memstack_type_t;
+
+I do not see why this is needed at all?  The data should be opaque.
+
+> +grub_memstack_t grub_memstack_new (void);
+> +
+> +void grub_memstack_free (grub_memstack_t stack);
+> +
+> +void *grub_memstack_push (grub_memstack_t stack,
+> +			  grub_memstack_type_t type,
+> +			  grub_size_t size);
+> +
+> +void *grub_memstack_bottom (grub_memstack_t stack,
+> +			    grub_memstack_type_t type,
+> +			    grub_size_t size);
+> +
+> +void *grub_memstack_pop (grub_memstack_t stack, grub_size_t *size);
+> +
+> +grub_err_t grub_memstack_popall (grub_memstack_t stack,
+> +				 char *buf, grub_size_t *size);
+> +
+
+The network component in a operating system is often seen as a stack,
+because packets travel up and down through a logical stack of
+functionality layers.  That doesn't say that the data that is passed
+is really a stack.  BSD uses a data structure called "mbufs", which
+really just is a linked list of small data chunks.  There are
+operations to append, prepend and gather data from the "mbuf".
+
+I suggest to remove the word "stack" from our data structure, and
+replace it with something more generic; "buf" maybe?=20=20
+
+And since it is really a linked list, _push should become prepend, and
+_bottom append, respectively.=20=20
+
+Also, I do not think that the read operation should be destructive.
+Maybe a _read function is in order?
+
+If we do this, we have a shot at adding a data structure that could be
+used in other places than just our small network stack.
+
+
+~j
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.2.2 (GNU/Linux)
+
+iD8DBQBGt3+U3CqIy3K3X2ERAm9xAJ0ZD8PKSPMcl5uGiiCpXlMkIJCE4wCfUs8F
++W7NNihmWdeurHFw32zEp2w=
+=yHdE
+-----END PGP SIGNATURE-----
+--=-=-=--
+
 
 
