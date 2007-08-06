@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1II8SN-0001DW-7o
-	for mharc-grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:35 -0400
+	id 1II8Sl-0001N4-Jd
+	for mharc-grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1II8SL-0001DJ-58
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:33 -0400
+	id 1II8Sj-0001L7-8J
+	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1II8SI-0001BC-Mk
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:32 -0400
+	id 1II8Sf-0001Ju-P0
+	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:56 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1II8SI-0001B1-GT
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:30 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1II8Sf-0001Jo-HD
+	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:53 -0400
 Received: from ch-smtp02.sth.basefarm.net ([80.76.149.213])
 	by monty-python.gnu.org with esmtps
 	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jrydberg@gnu.org>) id 1II8S9-0001kC-JL
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:24 -0400
-Received: from c80-216-246-123.bredband.comhem.se ([80.216.246.123]:63140
+	(envelope-from <jrydberg@gnu.org>) id 1II8Sd-0001qj-HZ
+	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:52 -0400
+Received: from c80-216-246-123.bredband.comhem.se ([80.216.246.123]:63141
 	helo=localhost.localdomain)
 	by ch-smtp02.sth.basefarm.net with esmtp (Exim 4.66)
 	(envelope-from <jrydberg@gnu.org>)
-	id 1II8Rs-0006Pl-7n; Mon, 06 Aug 2007 21:41:04 +0200
+	id 1II8SU-0006hf-7J; Mon, 06 Aug 2007 21:41:42 +0200
 From: Johan Rydberg <jrydberg@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87fy3194au.fsf@xs4all.nl>
-Date: Mon, 06 Aug 2007 22:07:45 +0200
 In-Reply-To: <87fy3194au.fsf@xs4all.nl> (Marco Gerards's message of "Thu, 02
 	Aug 2007 20:31:21 +0200")
-Message-ID: <878x8otoj2.fsf@gnu.org>
+References: <87fy3194au.fsf@xs4all.nl>
 User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
+Date: Mon, 06 Aug 2007 22:08:45 +0200
+Message-ID: <877io8tohe.fsf@gnu.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; boundary="=-=-=";
 	micalg=pgp-sha1; protocol="application/pgp-signature"
 X-Originating-IP: 80.216.246.123
-X-Scan-Result: No virus found in message 1II8Rs-0006Pl-7n.
-X-Scan-Signature: ch-smtp02.sth.basefarm.net 1II8Rs-0006Pl-7n
-	ede223a7c54d500baada2a45e8189d98
+X-Scan-Result: No virus found in message 1II8SU-0006hf-7J.
+X-Scan-Signature: ch-smtp02.sth.basefarm.net 1II8SU-0006hf-7J
+	27222abc53af0bda38463da8d80c7c73
 X-Detected-Kernel: Linux 2.6? (barebone, rare!)
 Cc: 
 Subject: Re: Ethernet support [PATCH]
@@ -50,7 +50,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Aug 2007 19:41:33 -0000
+X-List-Received-Date: Mon, 06 Aug 2007 19:41:57 -0000
 
 --=-=-=
 Content-Transfer-Encoding: quoted-printable
@@ -123,9 +123,9 @@ Content-Type: application/pgp-signature
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.2.2 (GNU/Linux)
 
-iD8DBQBGt3+U3CqIy3K3X2ERAm9xAJ0ZD8PKSPMcl5uGiiCpXlMkIJCE4wCfUs8F
-+W7NNihmWdeurHFw32zEp2w=
-=yHdE
+iD8DBQBGt3/S3CqIy3K3X2ERAqRSAJ9lwXukuiGSXDI//9CNlYRP7uBfNwCeJbFW
+y+EFOyY58xtP/qK43R+zpLs=
+=MvPS
 -----END PGP SIGNATURE-----
 --=-=-=--
 
