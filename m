@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1II8Sl-0001N4-Jd
-	for mharc-grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:59 -0400
+	id 1IIKpr-0008Vr-Ri
+	for mharc-grub-devel@gnu.org; Tue, 07 Aug 2007 04:54:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1II8Sj-0001L7-8J
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:57 -0400
+	id 1IIKpq-0008VW-LW
+	for grub-devel@gnu.org; Tue, 07 Aug 2007 04:54:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1II8Sf-0001Ju-P0
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:56 -0400
+	id 1IIKpo-0008UU-Qk
+	for grub-devel@gnu.org; Tue, 07 Aug 2007 04:54:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1II8Sf-0001Jo-HD
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:53 -0400
-Received: from ch-smtp02.sth.basefarm.net ([80.76.149.213])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jrydberg@gnu.org>) id 1II8Sd-0001qj-HZ
-	for grub-devel@gnu.org; Mon, 06 Aug 2007 15:41:52 -0400
-Received: from c80-216-246-123.bredband.comhem.se ([80.216.246.123]:63141
-	helo=localhost.localdomain)
-	by ch-smtp02.sth.basefarm.net with esmtp (Exim 4.66)
-	(envelope-from <jrydberg@gnu.org>)
-	id 1II8SU-0006hf-7J; Mon, 06 Aug 2007 21:41:42 +0200
-From: Johan Rydberg <jrydberg@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IIKpo-0008UQ-L7
+	for grub-devel@gnu.org; Tue, 07 Aug 2007 04:54:36 -0400
+Received: from smtp-vbr15.xs4all.nl ([194.109.24.35])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1IIKpl-0002tp-T6
+	for grub-devel@gnu.org; Tue, 07 Aug 2007 04:54:35 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr15.xs4all.nl (8.13.8/8.13.8) with ESMTP id l778sEJq099868
+	for <grub-devel@gnu.org>; Tue, 7 Aug 2007 10:54:15 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87fy3194au.fsf@xs4all.nl> (Marco Gerards's message of "Thu, 02
-	Aug 2007 20:31:21 +0200")
-References: <87fy3194au.fsf@xs4all.nl>
-User-Agent: Gnus/5.110004 (No Gnus v0.4) Emacs/21.4 (gnu/linux)
-Date: Mon, 06 Aug 2007 22:08:45 +0200
-Message-ID: <877io8tohe.fsf@gnu.org>
+References: <ed88bdf20708010126gadda3f5u1b590442dae503f7@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Tue, 07 Aug 2007 10:56:22 +0200
+In-Reply-To: <ed88bdf20708010126gadda3f5u1b590442dae503f7@mail.gmail.com>
+	(Julien Ranc's message of "Wed, 1 Aug 2007 10:26:05 +0200")
+Message-ID: <87fy2vg1u1.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha1; protocol="application/pgp-signature"
-X-Originating-IP: 80.216.246.123
-X-Scan-Result: No virus found in message 1II8SU-0006hf-7J.
-X-Scan-Signature: ch-smtp02.sth.basefarm.net 1II8SU-0006hf-7J
-	27222abc53af0bda38463da8d80c7c73
-X-Detected-Kernel: Linux 2.6? (barebone, rare!)
-Cc: 
-Subject: Re: Ethernet support [PATCH]
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-Detected-Kernel: FreeBSD 4.6-4.9
+Subject: Re: [RFC] Porting of "password" and "lock" commands to Grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,84 +45,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Aug 2007 19:41:57 -0000
+X-List-Received-Date: Tue, 07 Aug 2007 08:54:38 -0000
 
---=-=-=
-Content-Transfer-Encoding: quoted-printable
+"Julien Ranc" <julien.ranc@gmail.com> writes:
 
-Marco Gerards <mgerards@xs4all.nl> writes:
+Hi,
 
-> If I do not get any comments within a week, I'll just commit the
-> patch.  >=20
+> In my point of view, this is more consistent than the current Grub Legacy
+> implementation ('password sets a password, and "lock" locks until
+> authentification is OK) . It would also be easier to implement because when
+> executing a command, we currently have no way to know if we are in a menu
+> entry or not. It also seems to offer the same level of functionality than
+> what Grub Legacy offers.
+>
+> All comments are indeed welcome.
 
-I have a few more comments;
+To me this looks ok, but I never used this feature in GRUB Legacy in
+the first place :-).  I really hope someone who did can comment on
+this.
 
-> +#include <grub/types.h>
-> +#include <grub/err.h>
-> +
-> +enum grub_memstack_type
-> +  {
-> +    GRUB_MEMSTACK_TYPE_ETHERNET,
-> +    GRUB_MEMSTACK_TYPE_IPV4,
-> +    GRUB_MEMSTACK_TYPE_ARP,
-> +    GRUB_MEMSTACK_TYPE_UDP,
-> +    GRUB_MEMSTACK_TYPE_DATA /* XXX */
-> +  };
-> +typedef enum grub_memstack_type grub_memstack_type_t;
-
-I do not see why this is needed at all?  The data should be opaque.
-
-> +grub_memstack_t grub_memstack_new (void);
-> +
-> +void grub_memstack_free (grub_memstack_t stack);
-> +
-> +void *grub_memstack_push (grub_memstack_t stack,
-> +			  grub_memstack_type_t type,
-> +			  grub_size_t size);
-> +
-> +void *grub_memstack_bottom (grub_memstack_t stack,
-> +			    grub_memstack_type_t type,
-> +			    grub_size_t size);
-> +
-> +void *grub_memstack_pop (grub_memstack_t stack, grub_size_t *size);
-> +
-> +grub_err_t grub_memstack_popall (grub_memstack_t stack,
-> +				 char *buf, grub_size_t *size);
-> +
-
-The network component in a operating system is often seen as a stack,
-because packets travel up and down through a logical stack of
-functionality layers.  That doesn't say that the data that is passed
-is really a stack.  BSD uses a data structure called "mbufs", which
-really just is a linked list of small data chunks.  There are
-operations to append, prepend and gather data from the "mbuf".
-
-I suggest to remove the word "stack" from our data structure, and
-replace it with something more generic; "buf" maybe?=20=20
-
-And since it is really a linked list, _push should become prepend, and
-_bottom append, respectively.=20=20
-
-Also, I do not think that the read operation should be destructive.
-Maybe a _read function is in order?
-
-If we do this, we have a shot at adding a data structure that could be
-used in other places than just our small network stack.
-
-
-~j
-
---=-=-=
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.2.2 (GNU/Linux)
-
-iD8DBQBGt3/S3CqIy3K3X2ERAqRSAJ9lwXukuiGSXDI//9CNlYRP7uBfNwCeJbFW
-y+EFOyY58xtP/qK43R+zpLs=
-=MvPS
------END PGP SIGNATURE-----
---=-=-=--
+--
+Marco
 
 
 
