@@ -1,46 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IJXWZ-0002fI-Qr
-	for mharc-grub-devel@gnu.org; Fri, 10 Aug 2007 12:39:43 -0400
+	id 1IJdS0-0001x2-T8
+	for mharc-grub-devel@gnu.org; Fri, 10 Aug 2007 18:59:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IJXWY-0002ey-2H
-	for grub-devel@gnu.org; Fri, 10 Aug 2007 12:39:42 -0400
+	id 1IJdRz-0001vc-Nj
+	for grub-devel@gnu.org; Fri, 10 Aug 2007 18:59:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IJXWW-0002em-3e
-	for grub-devel@gnu.org; Fri, 10 Aug 2007 12:39:41 -0400
+	id 1IJdRw-0001pr-FD
+	for grub-devel@gnu.org; Fri, 10 Aug 2007 18:59:21 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IJXWV-0002ej-Un
-	for grub-devel@gnu.org; Fri, 10 Aug 2007 12:39:39 -0400
-Received: from ug-out-1314.google.com ([66.249.92.174])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IJdRw-0001pj-4a
+	for grub-devel@gnu.org; Fri, 10 Aug 2007 18:59:20 -0400
+Received: from fk-out-0910.google.com ([209.85.128.184])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <adrian15sgd@gmail.com>) id 1IJXWV-0005Pt-J0
-	for grub-devel@gnu.org; Fri, 10 Aug 2007 12:39:39 -0400
-Received: by ug-out-1314.google.com with SMTP id 34so578782ugf
-	for <grub-devel@gnu.org>; Fri, 10 Aug 2007 09:39:38 -0700 (PDT)
+	(envelope-from <a.mani.cms@gmail.com>) id 1IJdRv-0005SM-O9
+	for grub-devel@gnu.org; Fri, 10 Aug 2007 18:59:19 -0400
+Received: by fk-out-0910.google.com with SMTP id 19so802360fkr
+	for <grub-devel@gnu.org>; Fri, 10 Aug 2007 15:59:17 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=o5cfQwuBgpuE+nUnR+OF1V4uAWSBgvPMyuNsXSyx4Fcx8OkBm6PAR6Ao2WIEAVDqqORLO+YAnZW2G+Az/bDaDZoj6pExqKz2J9vofzxgsOIreZoD+2H1+J4bZKzylucvk2R7Z87N86uOcvzg7O+F2qnIT4P5iNNCsazCm7JITnE=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=ayee9jnwhVZfLh+RnE/fkRFruDEL3WeSDrHmVwytxDoXTx0tIINbY3QShUvPaeLO4HmnfFJr6oe6PIA+xiA/qfiMD5EaELaaXqKYQuAbx5LniAPp1t21tbud9jDmpMWivF0fngWNDeHh8ruW6KUm+OrBDzFJeJcrwAP8oODg8Cg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:user-agent:x-accept-language:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
-	b=qN9iKbXSLBGXQyGPxnmhnp3RVlOtQdXXlzdTPi/KG30bgwhRxeg/Yn1JEh9qOJlNwMQWL0O9+E4dq2NkH6VZdwgtr3GpQdP7do5PG7aL00WrHQT89m0cfpefaJsoNBMsKutlbu+cR660aTkO9keza0EOQVWMgf29mAjs150nbFk=
-Received: by 10.67.89.5 with SMTP id r5mr3223505ugl.1186763977898;
-	Fri, 10 Aug 2007 09:39:37 -0700 (PDT)
-Received: from ?192.168.1.9? ( [81.34.81.185])
-	by mx.google.com with ESMTPS id o7sm1939293uge.2007.08.10.09.39.36
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 10 Aug 2007 09:39:36 -0700 (PDT)
-Message-ID: <46BE0F3E.9060606@gmail.com>
-Date: Sat, 11 Aug 2007 21:34:22 +0200
-From: adrian15 <adrian15sgd@gmail.com>
-User-Agent: Mozilla Thunderbird 1.0.7 (Windows/20050923)
-X-Accept-Language: en-us, en
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=LpN17YTYiO3FHLK/3CXe3FcM+cBZ0HESM+AER5p1r36Rj4HR1Jkpitk2JBc7jgwRVH6kd/5sb46xOIzopYIVufTxDVBWWdIztZVzeqkO9by29eZScj9pNXXNvuVblrKFz3GY0EQa1QAakVG6qnz7lvWAa/FK1uug+GPrDuVXGSI=
+Received: by 10.86.51.2 with SMTP id y2mr2713983fgy.1186786757772;
+	Fri, 10 Aug 2007 15:59:17 -0700 (PDT)
+Received: by 10.86.31.6 with HTTP; Fri, 10 Aug 2007 15:59:17 -0700 (PDT)
+Message-ID: <78323d480708101559v2b17525u184054f50a159c8e@mail.gmail.com>
+Date: Sat, 11 Aug 2007 04:29:17 +0530
+From: "Mani A" <a.mani.cms@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <46BE0F3E.9060606@gmail.com>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
 References: <46A4B040.6070404@gmail.com>
 	<78323d480708060805x89a7732j21eb9a7c990cfa88@mail.gmail.com>
-In-Reply-To: <78323d480708060805x89a7732j21eb9a7c990cfa88@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Detected-Kernel: Linux 2.4-2.6 (Google crawlbot)
+	<46BE0F3E.9060606@gmail.com>
+X-Detected-Kernel: Linux 2.6 (newer, 2)
 Subject: Re: multidistro grub2 idea
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -54,38 +51,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Aug 2007 16:39:42 -0000
+X-List-Received-Date: Fri, 10 Aug 2007 22:59:24 -0000
 
-Mani A escribió:
->> #1) All Linux installers should set or reuse a ext2 partition next to
->> the windows one as a /boot one where grub2 is installed.
-> .. . if the dreaded OS exists. But a single /boot partition is not
-> preferable over 'but from anywhere' principle.
-Well.. this is the old discussion: Centrality versus Redundancy and its
-problems.
-> 
->> #2) /boot/grub/
->>
->>         will have a new folder called:
->>
->>         /boot/grub/menu/
->>
->>         which will be filled with .cfg files from the different distros that
->> are installed in a computer.
-> 
-> It will be a good thing if, if grub2 is installed to the mbr of the
-> active partition and  if a new OS is going to be installed, then we
-> must be able to tell grub2 about it and accordingly it must be able to
-> update the .cfg, when the new OS tries to write to the MBR of any of
-> the partitions.
-How would you detects this partition boot records changes? Saving a
-backup somewhere in the linux system and running an utility on the boot
-that compares backup to real partition boot sectors and asks you if you
-want to update cfg?
-
-That's your idea?
-
-adrian15
-
+T24gOC8xMi8wNywgYWRyaWFuMTUgPGFkcmlhbjE1c2dkQGdtYWlsLmNvbT4gd3JvdGU6Cj4gTWFu
+aSBBIGVzY3JpYmnDszoKPHNuaXA+Cj4gPgo+ID4gSXQgd2lsbCBiZSBhIGdvb2QgdGhpbmcgaWYs
+IGlmIGdydWIyIGlzIGluc3RhbGxlZCB0byB0aGUgbWJyIG9mIHRoZQo+ID4gYWN0aXZlIHBhcnRp
+dGlvbiBhbmQgIGlmIGEgbmV3IE9TIGlzIGdvaW5nIHRvIGJlIGluc3RhbGxlZCwgdGhlbiB3ZQo+
+ID4gbXVzdCBiZSBhYmxlIHRvIHRlbGwgZ3J1YjIgYWJvdXQgaXQgYW5kIGFjY29yZGluZ2x5IGl0
+IG11c3QgYmUgYWJsZSB0bwo+ID4gdXBkYXRlIHRoZSAuY2ZnLCB3aGVuIHRoZSBuZXcgT1MgdHJp
+ZXMgdG8gd3JpdGUgdG8gdGhlIE1CUiBvZiBhbnkgb2YKPiA+IHRoZSBwYXJ0aXRpb25zLgo+IEhv
+dyB3b3VsZCB5b3UgZGV0ZWN0cyB0aGlzIHBhcnRpdGlvbiBib290IHJlY29yZHMgY2hhbmdlcz8g
+U2F2aW5nIGEKPiBiYWNrdXAgc29tZXdoZXJlIGluIHRoZSBsaW51eCBzeXN0ZW0gYW5kIHJ1bm5p
+bmcgYW4gdXRpbGl0eSBvbiB0aGUgYm9vdAo+IHRoYXQgY29tcGFyZXMgYmFja3VwIHRvIHJlYWwg
+cGFydGl0aW9uIGJvb3Qgc2VjdG9ycyBhbmQgYXNrcyB5b3UgaWYgeW91Cj4gd2FudCB0byB1cGRh
+dGUgY2ZnPwoKWWVzIHRoYXQgd291bGQgYmUgb25lIHdheSB0byBpbXBsZW1lbnQgaXQuIFRoZSB3
+YXkgY3VycmVudCBoYXJkd2FyZQppcywgYW4gZXh0cmEgdXRpbGl0eSBvbiBib290IHdpbGwgYmUg
+bmF0dXJhbCwgc2FmZXIgYW5kIHVzZXIgZnJpZW5kbHkuCgpCZXN0CgpBLiBNYW5pCgoKLS0gCkEu
+IE1hbmkKTWVtYmVyLCBDYWwuIE1hdGguIFNvYwo=
 
 
