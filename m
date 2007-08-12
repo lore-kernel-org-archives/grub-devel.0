@@ -1,43 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IKG34-000150-BT
-	for mharc-grub-devel@gnu.org; Sun, 12 Aug 2007 12:12:14 -0400
+	id 1IKG5d-0001gx-A5
+	for mharc-grub-devel@gnu.org; Sun, 12 Aug 2007 12:14:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IKG32-00014u-Iw
-	for grub-devel@gnu.org; Sun, 12 Aug 2007 12:12:12 -0400
+	id 1IKG5a-0001gI-DH
+	for grub-devel@gnu.org; Sun, 12 Aug 2007 12:14:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IKG30-00014i-7j
-	for grub-devel@gnu.org; Sun, 12 Aug 2007 12:12:11 -0400
+	id 1IKG5Y-0001g0-9t
+	for grub-devel@gnu.org; Sun, 12 Aug 2007 12:14:49 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IKG30-00014f-1z
-	for grub-devel@gnu.org; Sun, 12 Aug 2007 12:12:10 -0400
-Received: from mu-out-0910.google.com ([209.85.134.189])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IKG5Y-0001fv-19
+	for grub-devel@gnu.org; Sun, 12 Aug 2007 12:14:48 -0400
+Received: from nf-out-0910.google.com ([64.233.182.188])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1IKG2z-0000zJ-Nj
-	for grub-devel@gnu.org; Sun, 12 Aug 2007 12:12:09 -0400
-Received: by mu-out-0910.google.com with SMTP id g7so1420957muf
-	for <grub-devel@gnu.org>; Sun, 12 Aug 2007 09:12:08 -0700 (PDT)
+	(envelope-from <alex.roman@gmail.com>) id 1IKG5X-0001Wo-Pt
+	for grub-devel@gnu.org; Sun, 12 Aug 2007 12:14:47 -0400
+Received: by nf-out-0910.google.com with SMTP id f5so454229nfh
+	for <grub-devel@gnu.org>; Sun, 12 Aug 2007 09:14:46 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=VpfTDHmTM7+FYGwMjfQKPyVfBxatAgcJaRsPxq3jjsDYB95pAO56vS7xo2Pes+I1+8et9+Lna/ummZLFlWfLJv64iO+6DQrw1l4COtkNzGpRmi5ea+SxNlxdTa9ZQi/nZRRj8M+aJWx3ZRyvpCSvR+Hu024vZIYC//NNqdLjhgk=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=oTdZkMuAC1RJCM1HhAp/I4JLb9HhZEQ6I2JiHXvOQ8h45FCqoGPIvC1yDqJxBOxAKo6LN+9OKP14brOZen/xXfbFiTZvNdYegPaqWdldqErgZc5MbhVNDsWBq9uKN4FZyoC1hbA9x9nMmIprTDSGSASfSeIAThYtJpZKxr/m/Zg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=tBa/F7diEuSGS33/fgltEoLh+xnxEtR52GAPr/5fr9ZtlKymUTgF3e8AN42AHPk529PcHCX6paJ4sjXtnpo5Uh61xYUW98tWPD1wGQrKADIOmS2BaX0fxQYQiRolFy6CKdB1uQ/qvqI+VaKoTWk2/KjL7HAlTSdGikKzG9+WYnY=
-Received: by 10.86.1.1 with SMTP id 1mr3651975fga.1186935127721;
-	Sun, 12 Aug 2007 09:12:07 -0700 (PDT)
-Received: by 10.86.91.3 with HTTP; Sun, 12 Aug 2007 09:12:07 -0700 (PDT)
-Message-ID: <8c0c43de0708120912u5d5f79een814e10801f87b5a3@mail.gmail.com>
-Date: Sun, 12 Aug 2007 12:12:07 -0400
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=cv7ruEWVI1JM9z5mfExC+4p+9w6QSSo7VFpVaqr++Bvh9KhcQafmfh+kyQOufTyO4UQSCnkIJGe0PlXN5MB3bniDz7Eip6GBiKNutaNWxhWpj4qqolQa4vObQGYNJH33WVPK1EMkTi1n9XSqsNXDpZ8BWU5yx01tgQsqal70bPk=
+Received: by 10.86.97.7 with SMTP id u7mr4025943fgb.1186935286603;
+	Sun, 12 Aug 2007 09:14:46 -0700 (PDT)
+Received: by 10.86.91.3 with HTTP; Sun, 12 Aug 2007 09:14:46 -0700 (PDT)
+Message-ID: <8c0c43de0708120914i6e759dbar83f286e826f02a48@mail.gmail.com>
+Date: Sun, 12 Aug 2007 12:14:46 -0400
 From: "Alex Roman" <alex.roman@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20070812144125.GB2260@aragorn>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <8c0c43de0708120719u7f233aa3l6d0be015fd23f7a2@mail.gmail.com>
-	<20070812144125.GB2260@aragorn>
 X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: Re: rescue mode
+Subject: Using GRUB2 for booting from CD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,20 +47,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 12 Aug 2007 16:12:12 -0000
+X-List-Received-Date: Sun, 12 Aug 2007 16:14:51 -0000
 
-On 12/08/07, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sun, Aug 12, 2007 at 10:19:14AM -0400, Alex Roman wrote:
-> > Is there any way to find out what is causing GRUB2 to enter rescue mode?
->
-> I generally try to get normal.mod loaded by hand, and in the process usually
-> something preventing that is found, which reveals the cause.
+Hello list,
 
-OK, I added normal.mod to the modules going in the grub-mkimage
-generated image and it doesn't go into rescue mode anymore... Guess I
-forgot about normal.mod...
+I've managed to (finally :( ) use GRUB2 as a bootloader on a CD-ROM.
+It loads the kernel and all modules I tell grub-mkimage to include.
 
-I'll post another post with the real problem here (for organization)...
+The problem is that it doens't know how to mount the root to be able
+to load other modules, read configuration files, etc. There is an
+iso9660 already there, but how can I tell grub2 to actually mount the
+CD-ROM drive as an iso9660 filesystem?
+
+
+Thanks!
 
 -- 
 Alex Roman <alex.roman@gmail.com>
