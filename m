@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IKetm-0008Mq-H1
-	for mharc-grub-devel@gnu.org; Mon, 13 Aug 2007 14:44:18 -0400
+	id 1IKkSV-0006NX-Le
+	for mharc-grub-devel@gnu.org; Mon, 13 Aug 2007 20:40:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IKetk-0008KL-1Y
-	for grub-devel@gnu.org; Mon, 13 Aug 2007 14:44:16 -0400
+	id 1IKkSU-0006LM-1h
+	for grub-devel@gnu.org; Mon, 13 Aug 2007 20:40:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IKeti-0008Hm-5m
-	for grub-devel@gnu.org; Mon, 13 Aug 2007 14:44:15 -0400
+	id 1IKkST-0006KT-Jg
+	for grub-devel@gnu.org; Mon, 13 Aug 2007 20:40:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IKeth-0008HT-P9
-	for grub-devel@gnu.org; Mon, 13 Aug 2007 14:44:13 -0400
-Received: from nf-out-0910.google.com ([64.233.182.188])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IKkST-0006KP-GR
+	for grub-devel@gnu.org; Mon, 13 Aug 2007 20:40:29 -0400
+Received: from fk-out-0910.google.com ([209.85.128.190])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1IKeth-0003oz-D3
-	for grub-devel@gnu.org; Mon, 13 Aug 2007 14:44:13 -0400
-Received: by nf-out-0910.google.com with SMTP id f5so629653nfh
-	for <grub-devel@gnu.org>; Mon, 13 Aug 2007 11:44:10 -0700 (PDT)
+	(envelope-from <alex.roman@gmail.com>) id 1IKkST-0000UR-4u
+	for grub-devel@gnu.org; Mon, 13 Aug 2007 20:40:29 -0400
+Received: by fk-out-0910.google.com with SMTP id 19so1539042fkr
+	for <grub-devel@gnu.org>; Mon, 13 Aug 2007 17:40:28 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=UUx/kvIwajEt85C2fYHfBwWuXtAfsH2mVIW3G/wHgGnRuitA4YqqTfHYC1SqO8s5+RoPWbuTsCcSGiCnim/iRkTprETiJv2/EOH+KvRQhZi8Ve6bqAg8Eanz7/sAH7eUTrJ4I6seN6YXy8xHrYjcJCgkC0FGjcH/5cLZukwY5CM=
+	b=OB5euUMs3U13klqZZFqZRvlcxra7O54Om0P0JgwApg84DfBQ5x6BdR1Ll2ThBwayUVh/VXK4MXp/AH9Hlcdoib2e57uI11SJ8Vt77bHp6vRSLL3l6tbp51nFS9AGHDI1yOJrSA+nuU8RLBESSzE7PoUyAbRGFjT3MHrR4AVpnuU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
 	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=d3yuzciZcBZeU9zqywM59zAwPBWhquJnIGHb8+OE/TkvlS+syRLO2eLAh6dF4VuKUqwqssJrO+A4KL/3jAvaxoNFTZ5nmcfFlo/MjCW5odyX+dCAnObgKFTSbWPUH8HU82+xvqlmFsHXlzn4zpyk416zPIIJuIrmSImfAYEOmGI=
-Received: by 10.86.68.16 with SMTP id q16mr4929908fga.1187030649924;
-	Mon, 13 Aug 2007 11:44:09 -0700 (PDT)
-Received: by 10.86.91.3 with HTTP; Mon, 13 Aug 2007 11:44:09 -0700 (PDT)
-Message-ID: <8c0c43de0708131144y7bc5c627m16811695945a1818@mail.gmail.com>
-Date: Mon, 13 Aug 2007 14:44:09 -0400
+	b=LUitGcxmLGMT0UalgpHKc8TKQHcpbX5rW067Ttlpsv0AaItgX75iHMV9yxqGy/+M/0EKe2m1HWrKEdK0p5/EUFjoQLv2TyvVrOqcQ06WTkdFB/5RxuTdfTGFz4plMHxvwIktm+TUfrZdR7/VBbE+9mNdRG2VGFDZtaACE3lvpyg=
+Received: by 10.86.3.2 with SMTP id 2mr5141740fgc.1187052027997;
+	Mon, 13 Aug 2007 17:40:27 -0700 (PDT)
+Received: by 10.86.91.3 with HTTP; Mon, 13 Aug 2007 17:40:27 -0700 (PDT)
+Message-ID: <8c0c43de0708131740j60a74092q436f5e73a7ea91a9@mail.gmail.com>
+Date: Mon, 13 Aug 2007 20:40:27 -0400
 From: "Alex Roman" <alex.roman@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87bqdb5o4s.fsf@xs4all.nl>
+In-Reply-To: <8c0c43de0708131144y7bc5c627m16811695945a1818@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 References: <8c0c43de0708120914i6e759dbar83f286e826f02a48@mail.gmail.com>
 	<87bqdb5o4s.fsf@xs4all.nl>
+	<8c0c43de0708131144y7bc5c627m16811695945a1818@mail.gmail.com>
 X-Detected-Kernel: Linux 2.6 (newer, 2)
 Subject: Re: Using GRUB2 for booting from CD
 X-BeenThere: grub-devel@gnu.org
@@ -50,45 +51,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 13 Aug 2007 18:44:16 -0000
+X-List-Received-Date: Tue, 14 Aug 2007 00:40:30 -0000
 
-On 13/08/07, Marco Gerards <mgerards@xs4all.nl> wrote:
-> "Alex Roman" <alex.roman@gmail.com> writes:
->
-> Does this mean you implemented IDE support, etc? :-)
+OK, I've done the following in grub-emu...
 
-Not yet :( but that's coming :)
+I have a map file that looks like this:
+(fd0) floppy.img
+(cd0) grub2-iso.iso
 
-I'm doing it the Grub Legacy way of having a "stage 1" specifically
-for CD-ROM booting. So, instead of using diskboot.S, for "disk"
-booting, I use a cdboot.S which loads the kernel at the right address
-and boots it.
+grub2-iso.iso is an iso I generate using genisoimage (mkisofs). I can
+mount it just fine.
 
->
-> The filesystem should automatically be detected.  What you can do is
-> dumping the first sector of the CDROM to see if it is read correctly.
->
-> Have a look at grub_iso9660_mount.  It first tries to read the
-> superblock.  Next it does is checking if it is actually an ISO9660
-> filesystem (by checking for "CD001").  This function should reach
-> "return data" if it is indeed a ISO9660 filesystem.
+floppy.img is a floppy image I generate... It contains grub, basically
+and a few modules.
 
-I've been adding some debug prints in there...
+I run grub-emu -d grub2 -m mapfile -r fd0
 
-I've modified biosdisk.c to recognize drives like (cd0) which
-basically start at 0xe0 and have no partitions.
+grub2 is my build directory.
 
-When I try to do something like ls (cd0)/, QEMU freezes (and I don't
-see the prints I added), bochs quickly resets (and if the prints do
-show up, I don't have time to see them before it resets)... :( I'll
-probably step through with gdb or something...
+I tried ls (cd0)/ but that did not work. The iso9660_mount function is
+saying that it couldn't read the superblock.
 
->
-> What you could do first is checking if grub-emu can read your
-> filesystem image.  That way you can easily see if the problem is in my
-> code or in your code.
+Then I saw on your (Marco) blog about the loopback command. So I tried
+it as follows:
 
-How can I use grub-emu with a CD-ROM image?
+loopback cd1 (host)/path/to/grub2-iso.iso
+
+Now, ls (cd1)/ goes a bit further, it can read the superblock, but it
+says it couldn't find the magic "CD001". I printed the data it reads
+from the ISO and it's all 0's...
+
+
+Am I doing anything wrong from what you can see here? I'd like to know
+if it's something I'm doing wrong in my procedure or in my code...
+
 
 
 Thanks!
