@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ILLhP-00008J-GZ
-	for mharc-grub-devel@gnu.org; Wed, 15 Aug 2007 12:26:23 -0400
+	id 1ILNGd-0005Y8-Mx
+	for mharc-grub-devel@gnu.org; Wed, 15 Aug 2007 14:06:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ILLhN-000078-Eu
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 12:26:21 -0400
+	id 1ILNGb-0005XQ-Uv
+	for grub-devel@gnu.org; Wed, 15 Aug 2007 14:06:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ILLhL-00006b-3q
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 12:26:20 -0400
+	id 1ILNGb-0005Wr-2o
+	for grub-devel@gnu.org; Wed, 15 Aug 2007 14:06:49 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ILLhK-00006X-VS
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 12:26:18 -0400
-Received: from py-out-1112.google.com ([64.233.166.181])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ILNGa-0005Wn-VI
+	for grub-devel@gnu.org; Wed, 15 Aug 2007 14:06:48 -0400
+Received: from rv-out-0910.google.com ([209.85.198.184])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1ILLhK-0004hD-Mx
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 12:26:18 -0400
-Received: by py-out-1112.google.com with SMTP id f31so3976711pyh
-	for <grub-devel@gnu.org>; Wed, 15 Aug 2007 09:26:17 -0700 (PDT)
+	(envelope-from <andev.debi@gmail.com>) id 1ILNGa-0001pI-HR
+	for grub-devel@gnu.org; Wed, 15 Aug 2007 14:06:48 -0400
+Received: by rv-out-0910.google.com with SMTP id k20so1948rvb
+	for <grub-devel@gnu.org>; Wed, 15 Aug 2007 11:06:47 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=chm/deY6EHDIYbKoLv/dgQk/KHuHQ1pBYiZlKdFRlEpq5KFrmWdghMPq2qU0e17QHFtD8bl5ENKv0CjYyTrrVTkCHfJCf5O49DGYtCy+N1d4Wpf//Q91p0vpSur7+tr+lG/Mj6M+pclB8A0gec8sRP+kHwMIo5Yi8jCEZTRfUEE=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=a7E4YUIlKcXH8Ra1WBpUHZXW5aNpwTwQVVYDlSt1PD7Qmd7EQYEDTDHTATOCOAPIrUe6G76rtShmDnZzPf3faosLehsF0KTIlYaC1/PIpqY8OqYO14Ta18SPjUtdC8S2iR86W6Bq5Ii/6LtLHDAC4d5/HC2hT+CdfiHE19uUU60=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=mdGnN6y/WaJOnyNR5asvIhCboylqAraDhUkbtCcZqUcsIgkNCRZc1b+ykNPQg+xYy6hy+o0Y8Hu/D0hFdCgPBkjHtYG83Asy7oR993wi3XIoh4go898WyM2yGxKMwJX0qFE7RKz5xTpwl/FIwv1De1pvuwJDlIVuJsy2trBDXk4=
-Received: by 10.65.133.8 with SMTP id k8mr1211611qbn.1187195176950;
-	Wed, 15 Aug 2007 09:26:16 -0700 (PDT)
-Received: by 10.64.48.11 with HTTP; Wed, 15 Aug 2007 09:26:16 -0700 (PDT)
-Message-ID: <ca0f59980708150926k1adfe36sfdef0c42fde65eda@mail.gmail.com>
-Date: Thu, 16 Aug 2007 00:26:16 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=lQWWG08AkpEk08lWHeaNJF57POrTdAhdvZz7jboR6IehH2gwMqhiGoULNdINBlpNk+TM6yhM8Q+f5C6Gf6v9Y8FFeQZIOcy6YWAZ8ki0OTW3FD6OmvBugIUYOSeOLVpkSHqu0opbBFE29Y6z0z23YPOaEA7mHxZuaJRy/y8eHK0=
+Received: by 10.140.139.3 with SMTP id m3mr314740rvd.1187200604899;
+	Wed, 15 Aug 2007 10:56:44 -0700 (PDT)
+Received: by 10.141.201.15 with HTTP; Wed, 15 Aug 2007 10:56:44 -0700 (PDT)
+Message-ID: <ef8c225f0708151056qa93e4d6k7897a852b1fb46d5@mail.gmail.com>
+Date: Wed, 15 Aug 2007 23:26:44 +0530
+From: "Andev Debi" <andev.debi@gmail.com>
+To: grub-devel@gnu.org
+In-Reply-To: <ef8c225f0708150837l11f755e1q13da9fe6d1e1373e@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
+References: <ef8c225f0708150837l11f755e1q13da9fe6d1e1373e@mail.gmail.com>
 X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: [PATCH] bug fix for the ntfs driver
+Subject: Re: Booting from grub 2 console
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,48 +49,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Aug 2007 16:26:22 -0000
+X-List-Received-Date: Wed, 15 Aug 2007 18:06:50 -0000
 
-Hi,
+On 8/15/07, Andev Debi <andev.debi@gmail.com> wrote:
+> Hello,
+> Ive installed grub 1.95 on a debian system using
+> #grub-install /dev/hda
+>
+> After rebooting, i get the grub console. I searched a lot on the internet
+> for any procedure to boot my system from here, but got nothin.
+> Most of them are for grub legacy, and all the commands have  changed.
+>
+> So if u please specify this, it will be clear for everyone interested
+> how to deal with tht.
+>
+> Thank You,
+> Andev
+>
 
-This patch fix a bug in the ntfs driver which occurs when accessing
-certain compressed files.
+Ok, after a lot of tinkering around, i found the way:
 
--- 
-Bean
+grub>set root=(hd0,1)
+grub>linux (hd0,1)/boot/vmlinuz-2.6.21-2-486 root=/dev/sda1 ro
 
-2007-08-16  Bean  <bean123ch@gmail.com>
+grub>initrd /boot/initrd.img-2.6.21-2-486
+grub>boot
 
-	* fs/ntfs.c (read_block): Bug fix for compressed files.
+This should do it. I think this all should be present in the grub.cfg
+file which should have been created by grub-install.
+The default grub-install did not create this file. I will manually
+create this file and try to boot it.
 
-
-Index: fs/ntfs.c
-===================================================================
-RCS file: /sources/grub/grub2/fs/ntfs.c,v
-retrieving revision 1.1
-diff -u -p -r1.1 ntfs.c
---- fs/ntfs.c	3 Aug 2007 07:44:01 -0000	1.1
-+++ fs/ntfs.c	15 Aug 2007 16:15:48 -0000
-@@ -665,9 +665,6 @@ read_block (struct grub_ntfs_rlst *ctx,
- 	      if (read_run_list (ctx))
- 		return grub_errno;
- 	    }
--	  if (ctx->target_vcn + 16 < ctx->next_vcn)
--	    return grub_error (GRUB_ERR_BAD_FS,
--			       "Compression block should be 16 sector long");
- 	}
-
-       nn = (16 - (ctx->target_vcn & 0xF)) / cpb;
-@@ -732,7 +729,9 @@ read_block (struct grub_ntfs_rlst *ctx,
- 	      if (buf)
- 		{
- 		  if (grub_disk_read
--		      (ctx->comp.disk, ctx->curr_lcn * ctx->comp.spc, 0,
-+		      (ctx->comp.disk,
-+		       (ctx->target_vcn - ctx->curr_vcn +
-+			ctx->curr_lcn) * ctx->comp.spc, 0,
- 		       nn * (ctx->comp.spc << BLK_SHR), buf))
- 		    return grub_errno;
- 		  buf += nn * (ctx->comp.spc << BLK_SHR);
+Thanks,
+Andev.
 
 
