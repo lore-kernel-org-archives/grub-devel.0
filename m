@@ -1,46 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ILJKz-00005f-J8
-	for mharc-grub-devel@gnu.org; Wed, 15 Aug 2007 09:55:05 -0400
+	id 1ILKwA-000711-TS
+	for mharc-grub-devel@gnu.org; Wed, 15 Aug 2007 11:37:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ILJKw-0008Uq-Vi
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 09:55:03 -0400
+	id 1ILKw9-00070w-Nh
+	for grub-devel@gnu.org; Wed, 15 Aug 2007 11:37:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ILJKv-0008ST-BX
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 09:55:02 -0400
+	id 1ILKw7-00070k-Bf
+	for grub-devel@gnu.org; Wed, 15 Aug 2007 11:37:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ILJKv-0008SL-5J
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 09:55:01 -0400
-Received: from nf-out-0910.google.com ([64.233.182.190])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ILKw7-00070h-4h
+	for grub-devel@gnu.org; Wed, 15 Aug 2007 11:37:31 -0400
+Received: from rv-out-0910.google.com ([209.85.198.188])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1ILJKu-0008D8-O2
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 09:55:00 -0400
-Received: by nf-out-0910.google.com with SMTP id f5so979919nfh
-	for <grub-devel@gnu.org>; Wed, 15 Aug 2007 06:54:59 -0700 (PDT)
+	(envelope-from <andev.debi@gmail.com>) id 1ILKw6-0003nH-QD
+	for grub-devel@gnu.org; Wed, 15 Aug 2007 11:37:30 -0400
+Received: by rv-out-0910.google.com with SMTP id c27so1565030rvf
+	for <grub-devel@gnu.org>; Wed, 15 Aug 2007 08:37:28 -0700 (PDT)
 DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=m7q8TxULSkcKH4opkR2p5zveIeCima1ZX+WkTbqXWasGbmRpqMyEEadwbDfxDD4PPi78bx9FvPEzKiVRbpw8W/43EMRySp54H994LYNFLhkrpVCTruIX0FcH8m4Ti2RncbtCDdSARjWrRoPs2F1uOi9iPpP5Un9rMdDUmKjGr+0=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=Q+xaisI5axbD25DI2WCEhM31r1s5GwM+W47+fScmcHIgQJyQnLtEqb9M9M/3x+urG8WLyj8npeFPhIlg8li/HDFUJna6ErrngUzcDBqfRTRD1fdANEV4NaU3WDQPrd9oT7GEMNY23RAIIhLZeyVNEBwzu3BkEmhMmARNrS0S/1o=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=QXJWqnMS6LMlmIXOH4jTFBQ+iOz2RXsA3UuM7D3Cw/Yso54K0/s2rCnDKe6hgdORWgRmnTH6jHsUjXr3zz42HeXyhYxXXY8MIZIlAI6GzmCBW9F1lhLZO51eGtS3ulkWAIHnvIZW0L4e4K4NzHwlfOVnmCi8+SU2G/p+SKkmfCw=
-Received: by 10.86.28.5 with SMTP id b5mr442475fgb.1187186098870;
-	Wed, 15 Aug 2007 06:54:58 -0700 (PDT)
-Received: by 10.86.91.3 with HTTP; Wed, 15 Aug 2007 06:54:58 -0700 (PDT)
-Message-ID: <8c0c43de0708150654u21f814eeg23bec50ef204d2b5@mail.gmail.com>
-Date: Wed, 15 Aug 2007 09:54:58 -0400
-From: "Alex Roman" <alex.roman@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <873ayl177k.wl@dekkers.cx>
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=P+nMh8xkTvFCeOLza46k0yZDs1+knNBFdYCY/R+39FKio5ttV6fjwBDmqJ46Grff3mMj9uaaoEBqy5lxVuqKNsFmgBPhiIO7kl0l4WpLFuybx0MbpJ2EtB4YzrzxN4GSIligT9MZ87n5/Q64Qe6HluR/ZA7Q+pVXPCrel1X2WT8=
+Received: by 10.141.52.5 with SMTP id e5mr249458rvk.1187192248125;
+	Wed, 15 Aug 2007 08:37:28 -0700 (PDT)
+Received: by 10.141.201.15 with HTTP; Wed, 15 Aug 2007 08:37:28 -0700 (PDT)
+Message-ID: <ef8c225f0708150837l11f755e1q13da9fe6d1e1373e@mail.gmail.com>
+Date: Wed, 15 Aug 2007 21:07:28 +0530
+From: "Andev Debi" <andev.debi@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <8c0c43de0708120914i6e759dbar83f286e826f02a48@mail.gmail.com>
-	<87bqdb5o4s.fsf@xs4all.nl>
-	<8c0c43de0708131144y7bc5c627m16811695945a1818@mail.gmail.com>
-	<8c0c43de0708131740j60a74092q436f5e73a7ea91a9@mail.gmail.com>
-	<873ayl177k.wl@dekkers.cx>
 X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: Re: Using GRUB2 for booting from CD
+Subject: Booting from grub 2 console
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,36 +47,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Aug 2007 13:55:03 -0000
+X-List-Received-Date: Wed, 15 Aug 2007 15:37:33 -0000
 
-On 15/08/07, Jeroen Dekkers <jeroen@vrijschrift.org> wrote:
-> Read what's in the file directly and compare it to what grub-emu
-> reads. If it reads something different than that's a bug in the
-> grub-emu or loopback code.
+Hello,
+Ive installed grub 1.95 on a debian system using
+#grub-install /dev/hda
 
-It reads something different... I just wanted to make sure I was using
-the right procedure...
+After rebooting, i get the grub console. I searched a lot on the internet
+for any procedure to boot my system from here, but got nothin.
+Most of them are for grub legacy, and all the commands have  changed.
 
-> Also don't forget about the possiblity that qemu might be buggy,
-> especially if you're using bios functions that aren't really used that
-> much. Testing on real hardware is really necessary sometimes.
+So if u please specify this, it will be clear for everyone interested
+how to deal with tht.
 
-Yes, I've gotten it to work farther along... It starts querying the
-CD-ROM device for information... The problem right now is that the
-c/h/s values that bochs/qemu returns when doing a diskinfo int13
-extension check are all 0xFFFFFFFF... Same code on VMWare doesn't work
-because it seems that VMWare doesn't support that EDD extensions on
-their CD-ROM drive :(... I'll try it on my main PC today and let you
-know.
-
-> And whether your code is wrong or not is very difficult to tell if you
-> don't post your code...
-
-I wanted to see if the procedure is right... :)
-
-Thanks!
-
--- 
-Alex Roman <alex.roman@gmail.com>
+Thank You,
+Andev
 
 
