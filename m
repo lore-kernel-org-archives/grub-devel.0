@@ -1,41 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ILNGd-0005Y8-Mx
-	for mharc-grub-devel@gnu.org; Wed, 15 Aug 2007 14:06:51 -0400
+	id 1ILjdi-0007mk-Ii
+	for mharc-grub-devel@gnu.org; Thu, 16 Aug 2007 14:00:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ILNGb-0005XQ-Uv
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 14:06:49 -0400
+	id 1ILjdf-0007ib-7H
+	for grub-devel@gnu.org; Thu, 16 Aug 2007 14:00:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ILNGb-0005Wr-2o
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 14:06:49 -0400
+	id 1ILjde-0007gu-74
+	for grub-devel@gnu.org; Thu, 16 Aug 2007 14:00:06 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ILNGa-0005Wn-VI
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 14:06:48 -0400
-Received: from rv-out-0910.google.com ([209.85.198.184])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <andev.debi@gmail.com>) id 1ILNGa-0001pI-HR
-	for grub-devel@gnu.org; Wed, 15 Aug 2007 14:06:48 -0400
-Received: by rv-out-0910.google.com with SMTP id k20so1948rvb
-	for <grub-devel@gnu.org>; Wed, 15 Aug 2007 11:06:47 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=a7E4YUIlKcXH8Ra1WBpUHZXW5aNpwTwQVVYDlSt1PD7Qmd7EQYEDTDHTATOCOAPIrUe6G76rtShmDnZzPf3faosLehsF0KTIlYaC1/PIpqY8OqYO14Ta18SPjUtdC8S2iR86W6Bq5Ii/6LtLHDAC4d5/HC2hT+CdfiHE19uUU60=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=lQWWG08AkpEk08lWHeaNJF57POrTdAhdvZz7jboR6IehH2gwMqhiGoULNdINBlpNk+TM6yhM8Q+f5C6Gf6v9Y8FFeQZIOcy6YWAZ8ki0OTW3FD6OmvBugIUYOSeOLVpkSHqu0opbBFE29Y6z0z23YPOaEA7mHxZuaJRy/y8eHK0=
-Received: by 10.140.139.3 with SMTP id m3mr314740rvd.1187200604899;
-	Wed, 15 Aug 2007 10:56:44 -0700 (PDT)
-Received: by 10.141.201.15 with HTTP; Wed, 15 Aug 2007 10:56:44 -0700 (PDT)
-Message-ID: <ef8c225f0708151056qa93e4d6k7897a852b1fb46d5@mail.gmail.com>
-Date: Wed, 15 Aug 2007 23:26:44 +0530
-From: "Andev Debi" <andev.debi@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ILjde-0007gf-2i
+	for grub-devel@gnu.org; Thu, 16 Aug 2007 14:00:06 -0400
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1ILjdd-0001op-Kv
+	for grub-devel@gnu.org; Thu, 16 Aug 2007 14:00:05 -0400
+Received: from root by ciao.gmane.org with local (Exim 4.43)
+	id 1ILjda-0007rY-8i
+	for grub-devel@gnu.org; Thu, 16 Aug 2007 20:00:02 +0200
+Received: from rrcs-66-27-48-50.west.biz.rr.com ([66.27.48.50])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 16 Aug 2007 20:00:02 +0200
+Received: from hairpinblue by rrcs-66-27-48-50.west.biz.rr.com with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 16 Aug 2007 20:00:02 +0200
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-In-Reply-To: <ef8c225f0708150837l11f755e1q13da9fe6d1e1373e@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+From: Steven <hairpinblue@yahoo.com>
+Date: Wed, 15 Aug 2007 21:46:49 +0000 (UTC)
+Message-ID: <f9vs89$uon$1@sea.gmane.org>
 References: <ef8c225f0708150837l11f755e1q13da9fe6d1e1373e@mail.gmail.com>
-X-Detected-Kernel: Linux 2.6 (newer, 2)
+	<ef8c225f0708151056qa93e4d6k7897a852b1fb46d5@mail.gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Complaints-To: usenet@sea.gmane.org
+X-Gmane-NNTP-Posting-Host: rrcs-66-27-48-50.west.biz.rr.com
+User-Agent: Pan/0.129 (Benson & Hedges Moscow Gold)
+Sender: news <news@sea.gmane.org>
+X-Detected-Kernel: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: Booting from grub 2 console
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,38 +53,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Aug 2007 18:06:50 -0000
+X-List-Received-Date: Thu, 16 Aug 2007 18:00:07 -0000
 
-On 8/15/07, Andev Debi <andev.debi@gmail.com> wrote:
-> Hello,
-> Ive installed grub 1.95 on a debian system using
-> #grub-install /dev/hda
->
-> After rebooting, i get the grub console. I searched a lot on the internet
-> for any procedure to boot my system from here, but got nothin.
-> Most of them are for grub legacy, and all the commands have  changed.
->
-> So if u please specify this, it will be clear for everyone interested
-> how to deal with tht.
->
-> Thank You,
-> Andev
->
+If you're using Debian Stable (Etch) then you want to work with /boot/
+grub/menu.lst .  The command `update-grub` will typically generate the 
+correct entries for you as long as you've followed standard Debian 
+procedure for building and installing kernels.
 
-Ok, after a lot of tinkering around, i found the way:
-
-grub>set root=(hd0,1)
-grub>linux (hd0,1)/boot/vmlinuz-2.6.21-2-486 root=/dev/sda1 ro
-
-grub>initrd /boot/initrd.img-2.6.21-2-486
-grub>boot
-
-This should do it. I think this all should be present in the grub.cfg
-file which should have been created by grub-install.
-The default grub-install did not create this file. I will manually
-create this file and try to boot it.
-
-Thanks,
-Andev.
 
 
