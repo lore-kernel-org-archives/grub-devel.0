@@ -1,48 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ILo4M-0007uR-3U
-	for mharc-grub-devel@gnu.org; Thu, 16 Aug 2007 18:43:58 -0400
+	id 1IN7pg-0000Ze-5I
+	for mharc-grub-devel@gnu.org; Mon, 20 Aug 2007 10:02:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ILo4I-0007pq-JR
-	for grub-devel@gnu.org; Thu, 16 Aug 2007 18:43:54 -0400
+	id 1IN7pe-0000Z2-P9
+	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:02:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ILo4F-0007nP-Gm
-	for grub-devel@gnu.org; Thu, 16 Aug 2007 18:43:53 -0400
+	id 1IN7pd-0000Y8-5v
+	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:02:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ILo4F-0007nK-Ce
-	for grub-devel@gnu.org; Thu, 16 Aug 2007 18:43:51 -0400
-Received: from nf-out-0910.google.com ([64.233.182.190])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IN7pc-0000Y5-Vq
+	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:02:13 -0400
+Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex.roman@gmail.com>) id 1ILo4F-00046P-1G
-	for grub-devel@gnu.org; Thu, 16 Aug 2007 18:43:51 -0400
-Received: by nf-out-0910.google.com with SMTP id f5so257851nfh
-	for <grub-devel@gnu.org>; Thu, 16 Aug 2007 15:43:47 -0700 (PDT)
-DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=TVREbE6tMzMM3x9KwLzV6Ouwb1KwXwNA1rDnJBHhvBUX3C3iCwLL0a+kir0/acFI+mLNjtW8GYAV37fH2ZsCIxJrNcL3bj7WdcV8TlBSaUuoOJjpNUqV/9m2UunZz76dGYvg3RKY/4wtMV2ZsP8KDn+jthodlQ2nbKVOpZzjZiM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=oC+Z8K3m22FyYrxePHie4+8ir8gC+Yl13NsQ2CVfGhKQOtjr2KnrdLDVz1KHUkYUhPSe/czv7AXv9iDIw99P/wnK8/ZW+AbB+SDenJuGGuwKWA3uzU4rBCmCnksL2ctRoOfxA7V6maAsXB2jLn4GZ6GCH4IZg0ogdDrMeFAKEzY=
-Received: by 10.86.91.9 with SMTP id o9mr1618594fgb.1187304227222;
-	Thu, 16 Aug 2007 15:43:47 -0700 (PDT)
-Received: by 10.86.91.3 with HTTP; Thu, 16 Aug 2007 15:43:47 -0700 (PDT)
-Message-ID: <8c0c43de0708161543t3afdf3f3ldfcc1ba02c306cf9@mail.gmail.com>
-Date: Thu, 16 Aug 2007 18:43:47 -0400
-From: "Alex Roman" <alex.roman@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87vebf87cg.wl@dekkers.cx>
+	(envelope-from <mgerards@xs4all.nl>) id 1IN7pc-0000sx-5y
+	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:02:12 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id l7KE27Rp069037
+	for <grub-devel@gnu.org>; Mon, 20 Aug 2007 16:02:08 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980708150926k1adfe36sfdef0c42fde65eda@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Mon, 20 Aug 2007 16:04:50 +0200
+In-Reply-To: <ca0f59980708150926k1adfe36sfdef0c42fde65eda@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Thu, 16 Aug 2007 00:26:16 +0800")
+Message-ID: <87tzquuwsd.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <8c0c43de0708120914i6e759dbar83f286e826f02a48@mail.gmail.com>
-	<87bqdb5o4s.fsf@xs4all.nl>
-	<8c0c43de0708131144y7bc5c627m16811695945a1818@mail.gmail.com>
-	<8c0c43de0708131740j60a74092q436f5e73a7ea91a9@mail.gmail.com>
-	<873ayl177k.wl@dekkers.cx>
-	<8c0c43de0708150654u21f814eeg23bec50ef204d2b5@mail.gmail.com>
-	<87vebf87cg.wl@dekkers.cx>
-X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: Re: Using GRUB2 for booting from CD
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-Detected-Kernel: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] bug fix for the ntfs driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,29 +45,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Aug 2007 22:43:55 -0000
+X-List-Received-Date: Mon, 20 Aug 2007 14:02:14 -0000
 
-On 16/08/07, Jeroen Dekkers <jeroen@vrijschrift.org> wrote:
+Bean <bean123ch@gmail.com> writes:
+
+Hi Bean,
+
+> This patch fix a bug in the ntfs driver which occurs when accessing
+> certain compressed files.
+
+Sorry again for the late reply...
+
+> 2007-08-16  Bean  <bean123ch@gmail.com>
 >
-> Why are you using CHS and not LBA?
+> 	* fs/ntfs.c (read_block): Bug fix for compressed files.
 
-The get diskinfo int13 extension will return a grub_biosdisk_drp
-structure which contains the c/h/s values along with the total number
-of sectors...
+Please describe in the changelog entry what changed, not the
+functional effect.  Examples can be:
 
-On my PC it looks like the drive number is different, I'm going to try
-to find the right drive number and query it to see what kind of
-response I get.
+- Fix off-by-one error.
+- Initialize variable to 9.
+- Check if memory allocation fails, in that case return an error.
 
-Basically the problem that happens is that the size of the CD is not
-read correctly, so at the kern/disk.c layer the reads are not even
-attempted because they "look" out of range, thus causing the iso9660
-detection to fail.
+etc.
 
-I'll also try to fake the size of the CD to see if that helps...
+Unfortunately I do not understand your change, why it is required and
+what the error was.  Can you please update the changelog entry?
 
+Thanks,
+Marco
 
--- 
-Alex Roman <alex.roman@gmail.com>
 
 
