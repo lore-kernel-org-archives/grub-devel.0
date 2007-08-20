@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IN8Mc-0007Pw-HX
-	for mharc-grub-devel@gnu.org; Mon, 20 Aug 2007 10:36:18 -0400
+	id 1IN8VY-00047z-I7
+	for mharc-grub-devel@gnu.org; Mon, 20 Aug 2007 10:45:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IN8Ma-0007Oa-Bn
-	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:36:16 -0400
+	id 1IN8VW-00044E-PT
+	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:45:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IN8MZ-0007Nu-6j
-	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:36:15 -0400
+	id 1IN8VU-0003y0-2b
+	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:45:30 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IN8MY-0007No-Sv
-	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:36:15 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IN8VT-0003xn-SK
+	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:45:27 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IN8MY-0007IY-5Z
-	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:36:14 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IN8VT-00014F-0x
+	for grub-devel@gnu.org; Mon, 20 Aug 2007 10:45:27 -0400
 Received: from [192.168.10.6] (helo=aragorn)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IN8MV-0006C3-Ri
-	for grub-devel@gnu.org; Mon, 20 Aug 2007 16:36:12 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1IN8VR-0006CY-2r; Mon, 20 Aug 2007 16:45:25 +0200
 Received: from rmh by aragorn with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IN8MN-0000AX-LF
-	for grub-devel@gnu.org; Mon, 20 Aug 2007 16:36:03 +0200
-Date: Mon, 20 Aug 2007 16:36:03 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1IN8VJ-0000HJ-Bv; Mon, 20 Aug 2007 16:45:17 +0200
+Date: Mon, 20 Aug 2007 16:45:17 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070820143603.GA470@aragorn>
-References: <46BD54CF.2050800@gmail.com> <20070812144528.GC2260@aragorn>
-	<46BF55BC.4020103@gmail.com>
+Message-ID: <20070820144517.GA950@aragorn>
+References: <8c0c43de0708120914i6e759dbar83f286e826f02a48@mail.gmail.com>
+	<87bqdb5o4s.fsf@xs4all.nl>
+	<8c0c43de0708131144y7bc5c627m16811695945a1818@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <46BF55BC.4020103@gmail.com>
+In-Reply-To: <8c0c43de0708131144y7bc5c627m16811695945a1818@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-Detected-Kernel: Genre and OS details not recognized.
-Subject: Re: Patch for boot message
+Cc: patrick@georgi-clan.de
+Subject: Re: Using GRUB2 for booting from CD
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,54 +51,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 Aug 2007 14:36:16 -0000
+X-List-Received-Date: Mon, 20 Aug 2007 14:45:31 -0000
 
-On Sun, Aug 12, 2007 at 11:47:24AM -0700, Mischa Spiegelmock wrote:
-> Robert Millan wrote:
-> >On Fri, Aug 10, 2007 at 11:18:55PM -0700, Mischa Spiegelmock wrote:
-> >  
-> >>I got sick of grub saying "The highlighted entry will be booted 
-> >>automatically in 1 seconds."
-> >>
-> >>Here's a patch:
-> >>
-> >>Index: normal/menu.c
-> >>===================================================================
-> >>RCS file: /sources/grub/grub2/normal/menu.c,v
-> >>retrieving revision 1.18
-> >>diff -r1.18 menu.c
-> >>331,332c331,332
-> >><    The highlighted entry will be booted automatically in %d seconds.    
-> >>",
-> >><                      timeout);
-> >>---
-> >>    
-> >>>   The highlighted entry will be booted automatically in %d 
-> >>>      
-> >>second%c     ",
-> >>    
-> >>>                     timeout, (timeout == 1 ? ' ' : 's'));
-> >>>      
+On Mon, Aug 13, 2007 at 02:44:09PM -0400, Alex Roman wrote:
+> On 13/08/07, Marco Gerards <mgerards@xs4all.nl> wrote:
+> > "Alex Roman" <alex.roman@gmail.com> writes:
 > >
-> >This breaks l10n, and also adds a bogus ' ' (although that's a minor 
-> >issue).
-> >
-> >The SI symbol for second is 's'.  Why not using that instead?
-> >
-> >  
-> Well whatever, I was just trying to fix the currently broken behavior. 
-> As for adding the "bogus" ' ', that's keeping in line with the comment 
-> on the line before:
+> > Does this mean you implemented IDE support, etc? :-)
 > 
->          /* NOTE: Do not remove the trailing space characters.
->             They are required to clear the line.  */
+> Not yet :( but that's coming :)
 
-Ah, right.  I see.
-
-> I just tried to do the least invasive patch that would keep the amount 
-> of characters constant.
-
-I fixed it to use "s".  Thanks for the correction
+I heard from Patrick Georgi on IRC (CCed) that he already has an ATAPI
+implementation for GRUB as part of his LinuxBIOS work.  Maybe you should
+coordinate with him so that the code can be shared with pc/bios targets.
 
 -- 
 Robert Millan
