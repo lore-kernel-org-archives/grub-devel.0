@@ -1,50 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IQXE5-00061b-3E
-	for mharc-grub-devel@gnu.org; Wed, 29 Aug 2007 19:45:33 -0400
+	id 1IQgMv-0003qW-9x
+	for mharc-grub-devel@gnu.org; Thu, 30 Aug 2007 05:31:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IQXE2-0005zN-CA
-	for grub-devel@gnu.org; Wed, 29 Aug 2007 19:45:30 -0400
+	id 1IQgMt-0003pC-Cl
+	for grub-devel@gnu.org; Thu, 30 Aug 2007 05:31:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IQXE0-0005zB-0D
-	for grub-devel@gnu.org; Wed, 29 Aug 2007 19:45:29 -0400
+	id 1IQgMr-0003lt-CA
+	for grub-devel@gnu.org; Thu, 30 Aug 2007 05:31:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IQXDz-0005z8-QN
-	for grub-devel@gnu.org; Wed, 29 Aug 2007 19:45:27 -0400
-Received: from flatline.sindominio.net ([82.144.4.26])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1IQXDz-0006aA-C4
-	for grub-devel@gnu.org; Wed, 29 Aug 2007 19:45:27 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id 5302CA0A3408
-	for <grub-devel@gnu.org>; Thu, 30 Aug 2007 01:45:20 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id HQLj2kKO2Sjz for <grub-devel@gnu.org>;
-	Thu, 30 Aug 2007 01:45:16 +0200 (CEST)
-Received: from nubol.oskuro.net (17.pool85-52-167.static.orange.es
-	[85.52.167.17])
-	by flatline.sindominio.net (Postfix) with ESMTP id 75E60A0A33CD
-	for <grub-devel@gnu.org>; Thu, 30 Aug 2007 01:45:15 +0200 (CEST)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id 76E6270A74F; Thu, 30 Aug 2007 01:45:07 +0200 (CEST)
-Date: Thu, 30 Aug 2007 01:45:07 +0200
-From: Jordi Mallach <jordi@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IQgMr-0003lR-6i
+	for grub-devel@gnu.org; Thu, 30 Aug 2007 05:31:13 -0400
+Received: from wx-out-0506.google.com ([66.249.82.224])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <xiebopublic@gmail.com>) id 1IQgMq-0003RQ-UN
+	for grub-devel@gnu.org; Thu, 30 Aug 2007 05:31:13 -0400
+Received: by wx-out-0506.google.com with SMTP id s7so439621wxc
+	for <grub-devel@gnu.org>; Thu, 30 Aug 2007 02:31:12 -0700 (PDT)
+DKIM-Signature: a=rsa-sha1; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=lOv3Hsf5qdhSUg3doEgkBIzMpzXO1I6ZsRp9vGItvWuBKC4Q6gvaJNqISWDvPvkNjmjZyZsq6iXlQ+S/V6Sy8BI9WkSBTIScmNpTZQ7HBE0Pr8IEP8AolGle86GO7vjBD5jP6c5YnfAqnaism+fXrcG5v5pdJ3372v5CsNSXteQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=mllVH9FpBTq8OjIyP5BL54Eu1skfIDkMu5o54T1Akpihjeeqg6npuLx+aYE61yqbMaIrxD/JXsElibDlpWrdLXtg/gN69mkKt+eVgBBaIp1SrkSmksxZylW7L7lvnd239q7ZcA6SIzt85Eee5wqo81NIdgwOesnl7QOpHoyu05k=
+Received: by 10.90.118.8 with SMTP id q8mr155633agc.1188466272036;
+	Thu, 30 Aug 2007 02:31:12 -0700 (PDT)
+Received: by 10.90.32.17 with HTTP; Thu, 30 Aug 2007 02:31:11 -0700 (PDT)
+Message-ID: <939795fb0708300231y7e17d386oa6377dd3ee19ea33@mail.gmail.com>
+Date: Thu, 30 Aug 2007 17:31:12 +0800
+From: "Bo Xie" <xiebopublic@gmail.com>
 To: grub-devel@gnu.org
-Message-ID: <20070829234507.GA5925@nubol.oskuro.net>
-References: <46D5C3FB.2020807@redback.com>
-	<9f50a7a00708291303s5b44c11by5d1e026cbc97b25f@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <9f50a7a00708291303s5b44c11by5d1e026cbc97b25f@mail.gmail.com>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.22-1-k7 i686)
-User-Agent: Mutt/1.5.16 (2007-06-11)
-Content-Transfer-Encoding: quoted-printable
-X-Detected-Kernel: Linux 2.6 (newer, 3)
-Subject: Re: GRUB on powerpc
+X-Detected-Kernel: Linux 2.6 (newer, 2)
+Subject: Does Grub support USB-ZIP boot mode (Superfloppy)?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,17 +47,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Aug 2007 23:45:31 -0000
+X-List-Received-Date: Thu, 30 Aug 2007 09:31:15 -0000
 
-On Wed, Aug 29, 2007 at 03:03:59PM -0500, Jerone Young wrote:
-> The grub  have to be on a FAT filesystem so that Open Firmware can
-> read them.
+Sorry, I know this is a development maillist, not user maillist, but I
+can not find a user maillist for Grub.
 
-I have grub2 installed in a hfs Apple bootstrap partition.
+I know Grub supports USB-HDD boot mode to use USB Key as a harddisk
+with MBR. But how about USB-ZIP boot mode (superfloppy)?
 
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
+Thanks!
 
 
