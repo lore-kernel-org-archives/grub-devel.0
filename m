@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IRwS8-0001Bu-Pf
-	for mharc-grub-devel@gnu.org; Sun, 02 Sep 2007 16:53:52 -0400
+	id 1IRyVf-0006rf-2o
+	for mharc-grub-devel@gnu.org; Sun, 02 Sep 2007 19:05:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IRwS6-0001Bo-Sc
-	for grub-devel@gnu.org; Sun, 02 Sep 2007 16:53:50 -0400
+	id 1IRyVd-0006om-4a
+	for grub-devel@gnu.org; Sun, 02 Sep 2007 19:05:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IRwS4-0001Bc-Cy
-	for grub-devel@gnu.org; Sun, 02 Sep 2007 16:53:49 -0400
+	id 1IRyVb-0006lt-DF
+	for grub-devel@gnu.org; Sun, 02 Sep 2007 19:05:36 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IRwS4-0001BZ-8i
-	for grub-devel@gnu.org; Sun, 02 Sep 2007 16:53:48 -0400
-Received: from mail.gmx.net ([213.165.64.20])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <dn.tlp@gmx.net>) id 1IRwS3-0005i3-MA
-	for grub-devel@gnu.org; Sun, 02 Sep 2007 16:53:48 -0400
-Received: (qmail invoked by alias); 02 Sep 2007 20:53:46 -0000
-Received: from 77-56-83-245.dclient.hispeed.ch (EHLO radix.peter.home)
-	[77.56.83.245]
-	by mail.gmx.net (mp001) with SMTP; 02 Sep 2007 22:53:46 +0200
-X-Authenticated: #228032
-X-Provags-ID: V01U2FsdGVkX1/9oYJoAeT9sfKUbR6D6T/HnS+v6zATeqJrOmOZPz
-	wmvPNinH850ZRs
-Date: Sun, 2 Sep 2007 22:53:45 +0200
-From: Simon Peter <dn.tlp@gmx.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IRyVb-0006lf-6N
+	for grub-devel@gnu.org; Sun, 02 Sep 2007 19:05:35 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IRyVa-0006h7-PK
+	for grub-devel@gnu.org; Sun, 02 Sep 2007 19:05:34 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IRyVY-0004Jf-Mr
+	for grub-devel@gnu.org; Mon, 03 Sep 2007 01:05:33 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1IRyVG-00065t-Ip
+	for grub-devel@gnu.org; Mon, 03 Sep 2007 01:05:14 +0200
+Date: Mon, 3 Sep 2007 01:05:14 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-Id: <20070902225345.81fa084c.dn.tlp@gmx.net>
-In-Reply-To: <20070902194110.GA8231@thorin>
+Message-ID: <20070902230514.GA13963@thorin>
 References: <20070902141736.af8d1d50.dn.tlp@gmx.net>
 	<20070902160538.GA21432@thorin>
 	<20070902192526.2ba6a17d.dn.tlp@gmx.net>
 	<20070902194110.GA8231@thorin>
-X-Mailer: Sylpheed 2.4.4 (GTK+ 2.10.13; i486-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Y-GMX-Trusted: 0
-X-Detected-Kernel: Linux 2.6, seldom 2.4 (older, 4)
-Cc: Robert Millan <rmh@aybabtu.com>
+	<20070902225345.81fa084c.dn.tlp@gmx.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20070902225345.81fa084c.dn.tlp@gmx.net>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-Detected-Kernel: Genre and OS details not recognized.
 Subject: Re: Strong Crypto Support for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,129 +52,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Sep 2007 20:53:51 -0000
+X-List-Received-Date: Sun, 02 Sep 2007 23:05:37 -0000
 
-Hi Robert,
+On Sun, Sep 02, 2007 at 10:53:45PM +0200, Simon Peter wrote:
+> > > +#ifndef GET_UINT32_BE
+> > > +#define GET_UINT32_BE(n,b,i)                            \
+> > > +{                                                       \
+> > > +    (n) = ( (uint32) (b)[(i)    ] << 24 )        \
+> > > +        | ( (uint32) (b)[(i) + 1] << 16 )        \
+> > > +        | ( (uint32) (b)[(i) + 2] <<  8 )        \
+> > > +        | ( (uint32) (b)[(i) + 3]       );       \
+> > > +}
+> > Doesn't follow GCS indentation style in a number of places.  I would
+> > suggest using the indent(1) tool on it.
+> 
+> Any specific options that I shall use?
 
-thanks for the in-depth look at my patch. My comments below.
+I use it without options.  But please note that I'm not the guy in charge
+here, just providing advice on what I think the maintainers will like to see
+(since Marco and Okuji are often busy).
 
-> > +#ifndef GET_UINT32_BE
-> > +#define GET_UINT32_BE(n,b,i)                            \
-> > +{                                                       \
-> > +    (n) = ( (uint32) (b)[(i)    ] << 24 )        \
-> > +        | ( (uint32) (b)[(i) + 1] << 16 )        \
-> > +        | ( (uint32) (b)[(i) + 2] <<  8 )        \
-> > +        | ( (uint32) (b)[(i) + 3]       );       \
-> > +}
-> Doesn't follow GCS indentation style in a number of places.  I would
-> suggest using the indent(1) tool on it.
+> > > +GRUB_MOD_INIT(crypto)
+> > > +{
+> > > +  (void)mod;			/* To stop warning. */
+> > > +  grub_crypto_cipher_register(&grub_cipher_none);
+> > > +  grub_crypto_cipher_register(&grub_hash_none);
+> > > +}
+> > Which warning was that?
+> 
+> Actually, I copied that line verbatim from hello.c, the GRUB hello
+> world module. :) It seems that warning is long gone.
 
-Any specific options that I shall use?
+Oh.  It seems that lot of modules have this, and there are no gcc warnings
+when removing them.  I would go and remove them all, unless we're missing
+something; anyone knows about them?
 
-> > +GRUB_MOD_INIT(crypto)
-> > +{
-> > +  (void)mod;			/* To stop warning. */
-> > +  grub_crypto_cipher_register(&grub_cipher_none);
-> > +  grub_crypto_cipher_register(&grub_hash_none);
-> > +}
-> Which warning was that?
+> > 3) doesn't look GPL-compatible.  As for 1), note the author is
+> > claiming ownership of any patents that might be covered by this
+> > code.  GPL compatibility aside, I'm not sure what the consequences of
+> > accepting the license would be (could it lead to someone
+> > acknowledging K.U.Leuven as the owner of their own patents?), but it
+> > looks dangerous.
+> 
+> Interesting, as RIPEMD is known to be one of the most open and
+> unencumbered hash functions (see http://en.wikipedia.org/wiki/RIPEMD).
+> There are no patents covering the code. :)
 
-Actually, I copied that line verbatim from hello.c, the GRUB hello
-world module. :) It seems that warning is long gone.
+Ah, that is good (although on patents you can never be sure if one exists).
+My point is that this particular wording is a bit slippery, and I don't
+think it means what the author intended (IANAL, etc).
 
-> > diff -u -r -x CVS -N grub2-orig/crypto/rmd160.c
-> > grub2/crypto/rmd160.c --- grub2-orig/crypto/rmd160.c
-> > 1970-01-01 01:00:00.000000000 +0100 +++
-> > grub2/crypto/rmd160.c	2007-09-02 00:52:57.000000000 +0200 @@
-> > -0,0 +1,430 @@ +/*
-> > + * 2007-09-01: Modified for GNU GRUB by Simon Peter
-> > <dn.tlp@gmx.net>.
-> > + */
-> > +/********************************************************************
-> > \
-> > + *
-> > + *      FILE:     rmd160.c
-> > + *
-> > + *      CONTENTS: A sample C-implementation of the RIPEMD-160
-> > + *                hash-function.
-> > + *      TARGET:   any computer with an ANSI C compiler
-> > + *
-> > + *      AUTHOR:   Antoon Bosselaers, ESAT-COSIC
-> > + *      DATE:     1 March 1996
-> > + *      VERSION:  1.0
-> > + *
-> > + *      Copyright (c) Katholieke Universiteit Leuven
-> > + *      1996, All Rights Reserved
-> > + *
-> > + *  Conditions for use of the RIPEMD-160 Software
-> > + *
-> > + *  The RIPEMD-160 software is freely available for use under the
-> > terms and
-> > + *  conditions described hereunder, which shall be deemed to be
-> > accepted by
-> > + *  any user of the software and applicable on any use of the
-> > software:
-> > + * 
-> > + *  1. K.U.Leuven Department of Electrical Engineering-ESAT/COSIC
-> > shall for
-> > + *     all purposes be considered the owner of the RIPEMD-160
-> > software and of
-> > + *     all copyright, trade secret, patent or other intellectual
-> > property
-> > + *     rights therein.
-> > + *  2. The RIPEMD-160 software is provided on an "as is" basis
-> > without
-> > + *     warranty of any sort, express or implied. K.U.Leuven makes
-> > no
-> > + *     representation that the use of the software will not
-> > infringe any
-> > + *     patent or proprietary right of third parties. User will
-> > indemnify
-> > + *     K.U.Leuven and hold K.U.Leuven harmless from any claims or
-> > liabilities
-> > + *     which may arise as a result of its use of the software. In
-> > no
-> > + *     circumstances K.U.Leuven R&D will be held liable for any
-> > deficiency,
-> > + *     fault or other mishappening with regard to the use or
-> > performance of
-> > + *     the software.
-> > + *  3. User agrees to give due credit to K.U.Leuven in scientific
-> > publications 
-> > + *     or communications in relation with the use of the
-> > RIPEMD-160 software 
-> > + *     as follows: RIPEMD-160 software written by Antoon
-> > Bosselaers, 
-> > + *     available at
-> > http://www.esat.kuleuven.be/~cosicart/ps/AB-9601/.
-> > + *
-> > +
-> > \********************************************************************/
-> 3) doesn't look GPL-compatible.  As for 1), note the author is
-> claiming ownership of any patents that might be covered by this
-> code.  GPL compatibility aside, I'm not sure what the consequences of
-> accepting the license would be (could it lead to someone
-> acknowledging K.U.Leuven as the owner of their own patents?), but it
-> looks dangerous.
+> > > +enum grub_cipher_type
+> > > +  {
+> > > +    GRUB_CIPHER_TYPE_NONE = 0,
+> > > +    GRUB_CIPHER_TYPE_CIPHER = 1,
+> > > +    GRUB_CIPHER_TYPE_HASH = 2
+> > > +  };
+> > Wasn't the point of using enum to avoid hardcoding these numbers? :-)
+> 
+> Woops. I thought you guys were doing the same and that's why I did it.
+> I reverted that (leaving NONE = 0 intact).
 
-Interesting, as RIPEMD is known to be one of the most open and
-unencumbered hash functions (see http://en.wikipedia.org/wiki/RIPEMD).
-There are no patents covering the code. :)
+Oh, didn't notice that.  Then I suppose you're better off keeping the numbers.
 
-> > +enum grub_cipher_type
-> > +  {
-> > +    GRUB_CIPHER_TYPE_NONE = 0,
-> > +    GRUB_CIPHER_TYPE_CIPHER = 1,
-> > +    GRUB_CIPHER_TYPE_HASH = 2
-> > +  };
-> Wasn't the point of using enum to avoid hardcoding these numbers? :-)
+> I'm going to post another patch with your comments implemented, after I
+> have your reply (I need to know what to pass to indent(1)).
 
-Woops. I thought you guys were doing the same and that's why I did it.
-I reverted that (leaving NONE = 0 intact).
+Don't forget the ChangeLog entry ;-)
 
-I'm going to post another patch with your comments implemented, after I
-have your reply (I need to know what to pass to indent(1)).
+-- 
+Robert Millan
 
-Simon
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
