@@ -1,44 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IRyVf-0006rf-2o
-	for mharc-grub-devel@gnu.org; Sun, 02 Sep 2007 19:05:39 -0400
+	id 1IS8Se-0005je-7G
+	for mharc-grub-devel@gnu.org; Mon, 03 Sep 2007 05:43:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IRyVd-0006om-4a
-	for grub-devel@gnu.org; Sun, 02 Sep 2007 19:05:37 -0400
+	id 1IS8Sb-0005gZ-Sl
+	for grub-devel@gnu.org; Mon, 03 Sep 2007 05:43:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IRyVb-0006lt-DF
-	for grub-devel@gnu.org; Sun, 02 Sep 2007 19:05:36 -0400
+	id 1IS8SW-0005ZQ-0v
+	for grub-devel@gnu.org; Mon, 03 Sep 2007 05:43:08 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IRyVb-0006lf-6N
-	for grub-devel@gnu.org; Sun, 02 Sep 2007 19:05:35 -0400
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IS8SV-0005Z7-QC
+	for grub-devel@gnu.org; Mon, 03 Sep 2007 05:43:03 -0400
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IRyVa-0006h7-PK
-	for grub-devel@gnu.org; Sun, 02 Sep 2007 19:05:34 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IRyVY-0004Jf-Mr
-	for grub-devel@gnu.org; Mon, 03 Sep 2007 01:05:33 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IRyVG-00065t-Ip
-	for grub-devel@gnu.org; Mon, 03 Sep 2007 01:05:14 +0200
-Date: Mon, 3 Sep 2007 01:05:14 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070902230514.GA13963@thorin>
-References: <20070902141736.af8d1d50.dn.tlp@gmx.net>
-	<20070902160538.GA21432@thorin>
-	<20070902192526.2ba6a17d.dn.tlp@gmx.net>
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1IS8SV-0005A4-CJ
+	for grub-devel@gnu.org; Mon, 03 Sep 2007 05:43:03 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1IS8SS-0002I0-FV
+	for grub-devel@gnu.org; Mon, 03 Sep 2007 11:43:00 +0200
+Received: from cable-81-173-167-60.netcologne.de ([81.173.167.60])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Mon, 03 Sep 2007 11:43:00 +0200
+Received: from patrick by cable-81-173-167-60.netcologne.de with local (Gmexim
+	0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Mon, 03 Sep 2007 11:43:00 +0200
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Patrick Georgi <patrick@georgi-clan.de>
+Date: Mon, 03 Sep 2007 11:42:53 +0200
+Message-ID: <fbgkun$jkv$1@sea.gmane.org>
+References: <20070902141736.af8d1d50.dn.tlp@gmx.net>	<20070902160538.GA21432@thorin>	<20070902192526.2ba6a17d.dn.tlp@gmx.net>
 	<20070902194110.GA8231@thorin>
-	<20070902225345.81fa084c.dn.tlp@gmx.net>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20070902225345.81fa084c.dn.tlp@gmx.net>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Detected-Kernel: Genre and OS details not recognized.
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@sea.gmane.org
+X-Gmane-NNTP-Posting-Host: cable-81-173-167-60.netcologne.de
+User-Agent: Thunderbird 2.0b2 (X11/20070411)
+In-Reply-To: <20070902194110.GA8231@thorin>
+Sender: news <news@sea.gmane.org>
+X-Detected-Kernel: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: Strong Crypto Support for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,79 +54,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Sep 2007 23:05:37 -0000
+X-List-Received-Date: Mon, 03 Sep 2007 09:43:10 -0000
 
-On Sun, Sep 02, 2007 at 10:53:45PM +0200, Simon Peter wrote:
-> > > +#ifndef GET_UINT32_BE
-> > > +#define GET_UINT32_BE(n,b,i)                            \
-> > > +{                                                       \
-> > > +    (n) = ( (uint32) (b)[(i)    ] << 24 )        \
-> > > +        | ( (uint32) (b)[(i) + 1] << 16 )        \
-> > > +        | ( (uint32) (b)[(i) + 2] <<  8 )        \
-> > > +        | ( (uint32) (b)[(i) + 3]       );       \
-> > > +}
-> > Doesn't follow GCS indentation style in a number of places.  I would
-> > suggest using the indent(1) tool on it.
+Robert Millan schrieb:
+>> +/*
+>> + * Forward S-box
+>> + */
+>> +static const uint8 FSb[256] =
+>> +{
+>> +    0x63, 0x7C, 0x77, 0x7B, 0xF2, 0x6B, 0x6F, 0xC5,
+>> +    0x30, 0x01, 0x67, 0x2B, 0xFE, 0xD7, 0xAB, 0x76,
+>> +    0xCA, 0x82, 0xC9, 0x7D, 0xFA, 0x59, 0x47, 0xF0,
+...
+>> +    0x9B, 0x1E, 0x87, 0xE9, 0xCE, 0x55, 0x28, 0xDF,
+>> +    0x8C, 0xA1, 0x89, 0x0D, 0xBF, 0xE6, 0x42, 0x68,
+>> +    0x41, 0x99, 0x2D, 0x0F, 0xB0, 0x54, 0xBB, 0x16
+>> +};
 > 
-> Any specific options that I shall use?
+> This (and similar binary blobs) seems like a problem.  What do these numbers
+> mean?  If the spec defines a simple algorithm to generate them, a comment
+> with its implementation would be nice to have (e.g. like in md5sum.c from
+> coreutils).
+It's the common distribution form, and not supposed to be edited, as the 
+algorithm relies on that particular table layout.
 
-I use it without options.  But please note that I'm not the guy in charge
-here, just providing advice on what I think the maintainers will like to see
-(since Marco and Okuji are often busy).
+from the header of that file:
+ >> + *  FIPS-197 compliant AES implementation
+reasonably states where to get it from - maybe extend it with
+http://csrc.nist.gov/publications/fips/fips197/fips-197.pdf as an actual 
+pointer, and that table with "taken from page 16 of the spec"
 
-> > > +GRUB_MOD_INIT(crypto)
-> > > +{
-> > > +  (void)mod;			/* To stop warning. */
-> > > +  grub_crypto_cipher_register(&grub_cipher_none);
-> > > +  grub_crypto_cipher_register(&grub_hash_none);
-> > > +}
-> > Which warning was that?
-> 
-> Actually, I copied that line verbatim from hello.c, the GRUB hello
-> world module. :) It seems that warning is long gone.
+The original AES paper defined some criteria on s-box design and a bunch 
+of equations on how they do it - but that's not enough information to 
+create _this_ particular (ie. the standard's) table.
 
-Oh.  It seems that lot of modules have this, and there are no gcc warnings
-when removing them.  I would go and remove them all, unless we're missing
-something; anyone knows about them?
 
-> > 3) doesn't look GPL-compatible.  As for 1), note the author is
-> > claiming ownership of any patents that might be covered by this
-> > code.  GPL compatibility aside, I'm not sure what the consequences of
-> > accepting the license would be (could it lead to someone
-> > acknowledging K.U.Leuven as the owner of their own patents?), but it
-> > looks dangerous.
-> 
-> Interesting, as RIPEMD is known to be one of the most open and
-> unencumbered hash functions (see http://en.wikipedia.org/wiki/RIPEMD).
-> There are no patents covering the code. :)
+Regards,
+Patrick Georgi
 
-Ah, that is good (although on patents you can never be sure if one exists).
-My point is that this particular wording is a bit slippery, and I don't
-think it means what the author intended (IANAL, etc).
-
-> > > +enum grub_cipher_type
-> > > +  {
-> > > +    GRUB_CIPHER_TYPE_NONE = 0,
-> > > +    GRUB_CIPHER_TYPE_CIPHER = 1,
-> > > +    GRUB_CIPHER_TYPE_HASH = 2
-> > > +  };
-> > Wasn't the point of using enum to avoid hardcoding these numbers? :-)
-> 
-> Woops. I thought you guys were doing the same and that's why I did it.
-> I reverted that (leaving NONE = 0 intact).
-
-Oh, didn't notice that.  Then I suppose you're better off keeping the numbers.
-
-> I'm going to post another patch with your comments implemented, after I
-> have your reply (I need to know what to pass to indent(1)).
-
-Don't forget the ChangeLog entry ;-)
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
 
 
