@@ -1,39 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ISzoX-0000Ec-53
-	for mharc-grub-devel@gnu.org; Wed, 05 Sep 2007 14:41:21 -0400
+	id 1ITcxF-00082H-Ts
+	for mharc-grub-devel@gnu.org; Fri, 07 Sep 2007 08:28:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ISzoV-0000Ce-Bi
-	for grub-devel@gnu.org; Wed, 05 Sep 2007 14:41:19 -0400
+	id 1ITcxE-00081f-6Y
+	for grub-devel@gnu.org; Fri, 07 Sep 2007 08:28:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ISzoT-0000AJ-S8
-	for grub-devel@gnu.org; Wed, 05 Sep 2007 14:41:18 -0400
+	id 1ITcxC-000811-J1
+	for Grub-devel@gnu.org; Fri, 07 Sep 2007 08:28:55 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ISzoT-0000A5-8z
-	for grub-devel@gnu.org; Wed, 05 Sep 2007 14:41:17 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1ISzoS-0008V1-SY
-	for grub-devel@gnu.org; Wed, 05 Sep 2007 14:41:17 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1ISzoP-0001bJ-VO
-	for grub-devel@gnu.org; Wed, 05 Sep 2007 20:41:14 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1ISzoL-0007st-3m
-	for grub-devel@gnu.org; Wed, 05 Sep 2007 20:41:09 +0200
-Date: Wed, 5 Sep 2007 20:41:09 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20070905184109.GA30281@thorin>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="Dxnq1zWXvFF0Q93v"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Detected-Kernel: Genre and OS details not recognized.
-Subject: detecting other versions of SmartFirmware
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ITcxC-00080y-Bw
+	for Grub-devel@gnu.org; Fri, 07 Sep 2007 08:28:54 -0400
+Received: from vms042pub.verizon.net ([206.46.252.42])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <vze26m98@optonline.net>) id 1ITcxB-0004rq-7O
+	for Grub-devel@gnu.org; Fri, 07 Sep 2007 08:28:53 -0400
+Received: from spinoza.myhome.westell.com ([162.83.149.117])
+	by vms042.mailsrvcs.net
+	(Sun Java System Messaging Server 6.2-6.01 (built Apr  3 2006))
+	with ESMTPA id <0JNZ00EIMZZMPXW2@vms042.mailsrvcs.net> for
+	Grub-devel@gnu.org; Fri, 07 Sep 2007 07:28:34 -0500 (CDT)
+Date: Fri, 07 Sep 2007 08:28:34 -0400
+From: Charles Turner <vze26m98@optonline.net>
+To: Grub-devel@gnu.org
+Message-id: <20070907082834619024.250426d7@optonline.net>
+MIME-version: 1.0
+X-Mailer: GyazMail version 1.5.5
+Content-type: text/plain; charset=us-ascii
+Content-transfer-encoding: 7bit
+X-Detected-Kernel: Solaris 9.1
+Cc: 
+Subject: error: "no free pages available"?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,112 +42,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 05 Sep 2007 18:41:19 -0000
+X-List-Received-Date: Fri, 07 Sep 2007 12:28:56 -0000
+
+Hi all-
+
+After many years as a happy Linux-PPC user, I'm really working to get 
+Debian running on my Mac Mini. It's a new Core 2 Duo machine.
+
+I'm trying to install Debian Lenny on an external USB disk (30gb) and 
+have tried quite a few combinations. The most recent and successful is 
+this:
+
+Get latest Grub2 from CVS and build on Debian Lenny running in VMware 
+Fusion. Make grub.efi as per the Grub Wiki's "TestingOnEFI" page, with 
+the addition of ext2 and linux modules to the image.
+
+Partition the disk via OSX DiskUtility to have a 1gb HFS+ volume on the 
+GPT, the rest free space. Install grub.efi as per the wiki page and 
+bless.
+
+Boot a recent (09/2007) Debian i386 Lenny netinst CD, chosen because I 
+believe the EFI support is  on by default in the kernel. Partition and 
+install a basic system in the free space. Don't install Grub via the 
+installer.
+
+Reboot holding down the option key, "EFI Boot" USB volume appears, 
+select and get Grub2 shell prompt. Enter:
+
+linux (hd0,3)/boot/vmlinuz-2.6.21-2-686
+
+which returns:
+
+[Linux-EFI, setup=0x1e00, size=0x142490]
+
+and then:
+
+initrd (hd0,3)/boot/initrd.img-2.6.21-2-686
+
+which returns:
+
+error: no free pages available
+
+. . .
+
+Could someone amplify on the significance of this message? I'm not sure 
+where to go with this bit of information.
+
+Thanks in advance, Charles Turner
 
 
---Dxnq1zWXvFF0Q93v
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-
-2007-09-05  Robert Millan  <rmh@aybabtu.com>
-
-        * kern/powerpc/ieee1275/cmain.c (grub_ieee1275_test_flag): Detect
-        SmartFirmware version updates (as released by Sven Luther), and avoid
-        setting GRUB_IEEE1275_FLAG_NO_PARTITION_0 or
-        GRUB_IEEE1275_FLAG_0_BASED_PARTITIONS unless the running version is
-        known broken.
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
-
---Dxnq1zWXvFF0Q93v
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="pegasos.diff"
-
-2007-09-05  Robert Millan  <rmh@aybabtu.com>
-
-	* kern/powerpc/ieee1275/cmain.c (grub_ieee1275_test_flag): Detect
-	SmartFirmware version updates (as released by Sven Luther), and avoid
-	setting GRUB_IEEE1275_FLAG_NO_PARTITION_0 or
-	GRUB_IEEE1275_FLAG_0_BASED_PARTITIONS unless the running version is
-	known broken.
-
-diff -ur grub2/kern/powerpc/ieee1275/cmain.c grub2.pegasos/kern/powerpc/ieee1275/cmain.c
---- grub2/kern/powerpc/ieee1275/cmain.c	2007-07-22 11:16:51.000000000 +0200
-+++ grub2.pegasos/kern/powerpc/ieee1275/cmain.c	2007-09-05 20:07:00.000000000 +0200
-@@ -30,9 +30,9 @@
- grub_ieee1275_phandle_t grub_ieee1275_chosen;
- 
- static grub_uint32_t grub_ieee1275_flags;
--
- 
- 
-+
- int
- grub_ieee1275_test_flag (enum grub_ieee1275_flag flag)
- {
-@@ -52,6 +52,8 @@
-   grub_ieee1275_phandle_t openprom;
-   int rc;
-   int realmode = 0;
-+  char tmp[32];
-+  int is_smartfirmware = 0;
- 
-   grub_ieee1275_finddevice ("/options", &options);
-   rc = grub_ieee1275_get_property (options, "real-mode?", &realmode,
-@@ -60,12 +62,42 @@
-     grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_REAL_MODE);
- 
-   grub_ieee1275_finddevice ("/openprom", &openprom);
--  rc = grub_ieee1275_get_property (openprom, "SmartFirmware-version", 0, 0, 0);
--  if (rc >= 0)
-+
-+  rc = grub_ieee1275_get_property (openprom, "CodeGen-copyright",
-+				   tmp,	sizeof (tmp), 0);
-+#define SF "SmartFirmware(tm)"
-+  if (rc >= 0 && !grub_strncmp (tmp, SF, sizeof (SF) - 1))
-+    is_smartfirmware = 1;
-+
-+  if (is_smartfirmware)
-     {
--      grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_NO_PARTITION_0);
--      grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_0_BASED_PARTITIONS);
-+      /* Broken in all versions */
-       grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_BROKEN_OUTPUT);
-+
-+      /* There are two incompatible ways of checking the version number.  Try
-+         both. */
-+      rc = grub_ieee1275_get_property (openprom, "SmartFirmware-version",
-+				       tmp, sizeof (tmp), 0);
-+      if (rc < 0)
-+	rc = grub_ieee1275_get_property (openprom, "firmware-version",
-+					 tmp, sizeof (tmp), 0);
-+      if (rc >= 0)
-+	{
-+	  /* It is tempting to implement a version parser to fail for e.g. anything
-+	     below 1.3.  However, there's a special situation here.  3rd party
-+	     updates which fix the partition bugs are common, and for some reason
-+	     their fixes aren't being merged into trunk.  So for example we know
-+	     that 1.2 and 1.3 are broken, but there's 1.2.99 and 1.3.99 which are
-+	     known good (and appliing this workaround would cause breakage). */
-+	  if (!grub_strcmp (tmp, "1.0")
-+	      || !grub_strcmp (tmp, "1.1")
-+	      || !grub_strcmp (tmp, "1.2")
-+	      || !grub_strcmp (tmp, "1.3"))
-+	    {
-+	      grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_NO_PARTITION_0);
-+	      grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_0_BASED_PARTITIONS);
-+	    }
-+	}
-     }
- }
- 
-
---Dxnq1zWXvFF0Q93v--
 
 
