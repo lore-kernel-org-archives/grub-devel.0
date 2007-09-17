@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IXCNw-0004iT-LG
-	for mharc-grub-devel@gnu.org; Mon, 17 Sep 2007 04:55:16 -0400
+	id 1IXHVL-0001iy-Si
+	for mharc-grub-devel@gnu.org; Mon, 17 Sep 2007 10:23:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IXCNu-0004h9-A8
-	for grub-devel@gnu.org; Mon, 17 Sep 2007 04:55:14 -0400
+	id 1IXHVK-0001ig-SO
+	for grub-devel@gnu.org; Mon, 17 Sep 2007 10:23:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IXCNr-0004ek-U8
-	for grub-devel@gnu.org; Mon, 17 Sep 2007 04:55:13 -0400
+	id 1IXHVI-0001hS-D7
+	for grub-devel@gnu.org; Mon, 17 Sep 2007 10:23:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IXCNr-0004eI-7G
-	for grub-devel@gnu.org; Mon, 17 Sep 2007 04:55:11 -0400
-Received: from wa-out-1112.google.com ([209.85.146.182])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IXHVI-0001hL-4o
+	for grub-devel@gnu.org; Mon, 17 Sep 2007 10:23:12 -0400
+Received: from nz-out-0506.google.com ([64.233.162.235])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <morgoth6@gmail.com>) id 1IXCNq-0001eJ-3p
-	for grub-devel@gnu.org; Mon, 17 Sep 2007 04:55:10 -0400
-Received: by wa-out-1112.google.com with SMTP id k34so1905304wah
-	for <grub-devel@gnu.org>; Mon, 17 Sep 2007 01:55:08 -0700 (PDT)
+	(envelope-from <eoin.hennessy@gmail.com>) id 1IXHVI-0004gw-1q
+	for grub-devel@gnu.org; Mon, 17 Sep 2007 10:23:12 -0400
+Received: by nz-out-0506.google.com with SMTP id f1so839674nzc
+	for <grub-devel@gnu.org>; Mon, 17 Sep 2007 07:23:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=FJjNhwnem/EU1fRzilHD7Q0JvLvTfHXWSVILKx2YC00=;
-	b=BAuTF/UHykqXh6mnT7BDzwQpA8FBCUmkBWumvgL4YmpfhyI6+xurqtPnDntdbIZPg2+umwyT+MBhWxucBzC8XNvNK7C9N2urFWz9cWrVXhraQY+TcVsAwjr27V3xGfIz45AdBCwPcJfEWd57bLGcFKoASrAT76a0hLGEzyZcTzE=
+	h=domainkey-signature:received:received:message-id:date:from:sender:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition:x-google-sender-auth;
+	bh=bGKes2sYBd3SgqTDxtmVSUW5GrzgFRFjXEs9s5SDVDI=;
+	b=F4gkasJrQpqu9u2s7Oxgow7iFJ09lu0uqU2qbCFNfsYONAUobufsU9YfvnEOb6oIOlL3AJkY6ioJTBCohYmnkt3juf9AIWKIdaE946Xq55fyXTxMxCTJItPX6HfKAQhpRx8Tk+EfbPtpYo84DK8gQ/Pxo/CN9YHXEC/yV6pKsWI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=E7AGeh+nLosIAM4I1D64+pxNjGt9gYvrFn4vf07ZOAHz5Qt5tN+4kTAeeD7uUEKucNeuG+FDjaQq92656Bxjxl0zloyCFDTq0GiWJtT+9I7iFqfnmp5PpUy6aP6fMyJBzsH1rBnQIIqpYDuvJyIVwpftcReKJ7rskJDzEl0bqgU=
-Received: by 10.114.61.1 with SMTP id j1mr835957waa.1190019307456;
-	Mon, 17 Sep 2007 01:55:07 -0700 (PDT)
-Received: by 10.114.126.17 with HTTP; Mon, 17 Sep 2007 01:55:07 -0700 (PDT)
-Message-ID: <8a2a06bb0709170155i71784f9et582ee19e5bd0fdac@mail.gmail.com>
-Date: Mon, 17 Sep 2007 10:55:07 +0200
-From: "Marcin Kurek" <morgoth6@gmail.com>
+	h=received:message-id:date:from:sender:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition:x-google-sender-auth;
+	b=iufAeCSlv535kZp8thyIaVU277m34nT/wxLnqiX6tXFkjfGav2rD1lZvTHqD8X7KFYVPrpMj9jr27vh/DlMr4twIeyj028E7yfR8jcweK/M1597kNaDyLjGA1o8EMJz8gFhLPtlPlBqCi57x7nLWarTzf+cyQDK//uz6lb2zGaU=
+Received: by 10.114.94.1 with SMTP id r1mr738212wab.1190038989749;
+	Mon, 17 Sep 2007 07:23:09 -0700 (PDT)
+Received: by 10.114.110.6 with HTTP; Mon, 17 Sep 2007 07:23:09 -0700 (PDT)
+Message-ID: <47281e410709170723y490b53abm737fdc1e486b2227@mail.gmail.com>
+Date: Mon, 17 Sep 2007 15:23:09 +0100
+From: "Eoin Hennessy" <eoin@sdf.lonestar.org>
+Sender: eoin.hennessy@gmail.com
 To: grub-devel@gnu.org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
+X-Google-Sender-Auth: c6853d31cbf4d72c
 X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: Grun and Efika
+Subject: Grub2 on a Macbook.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,25 +50,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Sep 2007 08:55:14 -0000
+X-List-Received-Date: Mon, 17 Sep 2007 14:23:15 -0000
 
-Hell[o]
+Hello all,
 
-Now it is time for efika.
+I've been taking a look at grub2 on an EFI Apple Macbook. I've
+installed a build from CVS HEAD and I can chainload grub.efi via the
+rEFIt loader. When grub loads I'm seeing the 'grub rescue>' command
+prompt. As a test, I'd like to chainload OSX's boot.efi using the
+'chainloader' command listed at [0] but the command is reported as
+'unknown'. I've also tried the instructions at [1] but it allooks like
+grub.cfg is being ignored. Perhaps someone could point me in the right
+direction.
 
-1) Backspace key is not working as on my Pegasos
+Thanks,
+Eoin
 
-2) It gives me "Out of memory" message on boot. I wonder why patch
-from http://lists.gnu.org/archive/html/grub-devel/2007-08/msg00031.html
-is not on cvs ? As it fixes grub on efika for me. I tired also a
-previous version, but it makes MorphOS unbootable using my ofboot
-hack.
-
-For now I not tested anything else because lack of time ;( Anyway I
-removed forth based boot menu and completly switched to Grub2
-yesterday.
-
--- 
---- Marcin 'Morgoth' Kurek ---
+[0] http://grub.enbug.org/CommandList
+[1] http://grub.enbug.org/TestingOnEFI
 
 
