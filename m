@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IXQiQ-0004bY-3A
-	for mharc-grub-devel@gnu.org; Mon, 17 Sep 2007 20:13:22 -0400
+	id 1IXpPZ-0007x7-60
+	for mharc-grub-devel@gnu.org; Tue, 18 Sep 2007 22:35:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IXQiN-0004Wf-TI
-	for grub-devel@gnu.org; Mon, 17 Sep 2007 20:13:19 -0400
+	id 1IXpPX-0007wQ-Kk
+	for grub-devel@gnu.org; Tue, 18 Sep 2007 22:35:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IXQiN-0004Vb-24
-	for grub-devel@gnu.org; Mon, 17 Sep 2007 20:13:19 -0400
+	id 1IXpPW-0007vh-3g
+	for grub-devel@gnu.org; Tue, 18 Sep 2007 22:35:30 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IXQiM-0004VK-Sg
-	for grub-devel@gnu.org; Mon, 17 Sep 2007 20:13:18 -0400
-Received: from mute.marlboro.edu ([206.192.68.75])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <id@isaac.cedarswampstudios.org>) id 1IXQiM-0001bv-Kk
-	for grub-devel@gnu.org; Mon, 17 Sep 2007 20:13:18 -0400
-Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
-	by mute.marlboro.edu (Postfix) with ESMTP id 462E21F97AE
-	for <grub-devel@gnu.org>; Mon, 17 Sep 2007 20:13:13 -0400 (EDT)
-Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
-	by akbar.marlboro.edu (Postfix) with ESMTP id 405DF11E55B
-	for <grub-devel@gnu.org>; Mon, 17 Sep 2007 20:13:13 -0400 (EDT)
-Received: from [10.1.4.190] (mdhcp190.marlboro.edu [10.1.4.190])
-	by xyz.marlboro.edu (Postfix) with ESMTP id 27C373AC30E
-	for <grub-devel@gnu.org>; Mon, 17 Sep 2007 20:13:11 -0400 (EDT)
-Message-ID: <46EF1809.90804@isaac.cedarswampstudios.org>
-Date: Mon, 17 Sep 2007 21:12:57 -0300
-From: Isaac Dupree <id@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.4 (X11/20070705)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IXpPW-0007vX-0w
+	for grub-devel@gnu.org; Tue, 18 Sep 2007 22:35:30 -0400
+Received: from mx07.ms.so-net.ne.jp ([202.238.82.7])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1IXpPV-0008LW-DS
+	for grub-devel@gnu.org; Tue, 18 Sep 2007 22:35:29 -0400
+Received: from temjin (pddf8e5.gifunt01.ap.so-net.ne.jp [218.221.248.229])
+	by mx07.ms.so-net.ne.jp  with ESMTP id l8J2ZHix004399
+	for <grub-devel@gnu.org>; Wed, 19 Sep 2007 11:35:18 +0900 (JST)
+From: "Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Wed, 19 Sep 2007 11:35:10 +0900
+Keywords: =?us-ascii?B?ZkFmQ2ZmZkEvZnFmImZn?=
+Message-ID: <000001c7fa65$b370bf20$030010ac@temjin>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <47281e410709170723y490b53abm737fdc1e486b2227@mail.gmail.com>
-In-Reply-To: <47281e410709170723y490b53abm737fdc1e486b2227@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain;
+	charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-X-Marlboro-MailScanner: Found to be clean, clean
-X-Marlboro-MailScanner-From: id@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
-	for more information
-X-Marlboro-SpamCheck: not spam (whitelisted), SpamAssassin (not cached,
-	score=-1.799, required 6, autolearn=not spam, ALL_TRUSTED -1.80,
-	BAYES_00 0.00)
-X-MailScanner-From: id@isaac.cedarswampstudios.org
-X-Detected-Kernel: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Grub2 on a Macbook.
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6822
+Importance: Normal
+Thread-Index: Acfua/YItBG+KHtlSpCLMUUeKOuA+wL9LDpg
+In-Reply-To: <200709032249.26299.okuji@enbug.org>
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3138
+X-Detected-Kernel: Solaris 9.1
+Subject: RE: GRUB 1.95 cannot read the ufs filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,31 +48,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Sep 2007 00:13:20 -0000
+X-List-Received-Date: Wed, 19 Sep 2007 02:35:31 -0000
 
-Eoin Hennessy wrote:
-> Hello all,
-> 
-> I've been taking a look at grub2 on an EFI Apple Macbook. I've
-> installed a build from CVS HEAD and I can chainload grub.efi via the
-> rEFIt loader. When grub loads I'm seeing the 'grub rescue>' command
-> prompt. As a test, I'd like to chainload OSX's boot.efi using the
-> 'chainloader' command listed at [0] but the command is reported as
-> 'unknown'. I've also tried the instructions at [1] but it allooks like
-> grub.cfg is being ignored. Perhaps someone could point me in the right
-> direction.
+Hello.
 
-In May/June 2007 I failed at using Grub2 cvs - efi on my new MacBook 
-too, with the same issue.  But I'm using Grub2 with legacy boot sequence 
-to boot... because it understands GPT :)  and that works except the 
-keyboard usually doesn't work during boot because of Apple's buggy bios.
+On 17 April 2007, I wrote:
+	--- begin grub-1.95/fs/ufs.c ----------------------------------
+	static struct grub_fs grub_ufs_fs =
+	  {
+	    .name = "ufs",
+	    .dir = grub_ufs_dir,
+	    .open = grub_ufs_open,
+	    .read = grub_ufs_read,
+	    .close = grub_ufs_close,
+	    .label = grub_ufs_label,
+	    .next = 0
+	  };
+	--- end grub-1.95/fs/ufs.c ------------------------------------
+	The '.label' should set to 0.
 
-I'm not sure if chainloading would work due to grub2 not understanding 
-HFS+ ?  I tried putting grub2-efi and a linux kernel image on a 
-FAT16/vfat partition.
+On 4 September 2007, Okuji wrote:
+	but I think UFS2 supports a volume name. 
+	
+This source is function "grub_normal_print_device_info()"
+of the "grub-1.95/normal/misc.c".
 
-Anyway I can probably help test anything if needed.
+--- begin grub-1.95/normal/misc.c -----------------------------
+  dev = grub_device_open (name);
+  if (! dev)
+    grub_printf ("Filesystem cannot be accessed");
+  else if (! dev->disk || ! dev->disk->has_partitions ||
+dev->disk->partition)
+    {
+      char *label;
+      grub_fs_t fs;
 
-Isaac
+      fs = grub_fs_probe (dev);
+      /* Ignore all errors.  */
+      grub_errno = 0;
+
+      grub_printf ("Filesystem type %s", fs ? fs->name : "unknown");
+	  
+      if (fs && fs->label) 
+	{
+	  (fs->label) (dev, &label);		<----  We expect that C
+string will be set as a 'label.'
+	  if (grub_errno == GRUB_ERR_NONE)
+	    {
+	      if (label && grub_strlen (label)) 	<--- ouch! 'label'
+is not C string.
+		grub_printf (", Label %s", label);
+	      grub_free (label);			<--- gaaaaah!
+	    }
+	  grub_errno = GRUB_ERR_NONE;
+	}
+--- end grub-1.95/normal/misc.c -------------------------------
+
+In ufs.c,  "label" function does nothing.
+but, In "normal/misc.c" expects that "ufs.c" allocates a memory and
+terminates with NIL.
+
+Even if we did not have any return value in the "label" function, it is not
+good to do nothing.
+
+static grub_err_t
+grub_ufs_label (grub_device_t device __attribute ((unused)),
+		char **label)
+{
+  *label = grub_malloc (1);
+  **label = '\0';
+  return GRUB_ERR_NONE;
+}
+
+-- 
+Regards,
+ Hitoshi Ozeki
+
 
 
