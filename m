@@ -1,41 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IXpPZ-0007x7-60
-	for mharc-grub-devel@gnu.org; Tue, 18 Sep 2007 22:35:33 -0400
+	id 1IYBH7-0002Ww-US
+	for mharc-grub-devel@gnu.org; Wed, 19 Sep 2007 21:56:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IXpPX-0007wQ-Kk
-	for grub-devel@gnu.org; Tue, 18 Sep 2007 22:35:31 -0400
+	id 1IYBH5-0002We-NJ
+	for grub-devel@gnu.org; Wed, 19 Sep 2007 21:56:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IXpPW-0007vh-3g
-	for grub-devel@gnu.org; Tue, 18 Sep 2007 22:35:30 -0400
+	id 1IYBH4-0002W9-VA
+	for grub-devel@gnu.org; Wed, 19 Sep 2007 21:56:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IXpPW-0007vX-0w
-	for grub-devel@gnu.org; Tue, 18 Sep 2007 22:35:30 -0400
-Received: from mx07.ms.so-net.ne.jp ([202.238.82.7])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
-	(envelope-from <h-ozeki@ck2.so-net.ne.jp>) id 1IXpPV-0008LW-DS
-	for grub-devel@gnu.org; Tue, 18 Sep 2007 22:35:29 -0400
-Received: from temjin (pddf8e5.gifunt01.ap.so-net.ne.jp [218.221.248.229])
-	by mx07.ms.so-net.ne.jp  with ESMTP id l8J2ZHix004399
-	for <grub-devel@gnu.org>; Wed, 19 Sep 2007 11:35:18 +0900 (JST)
-From: "Hitoshi Ozeki" <h-ozeki@ck2.so-net.ne.jp>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Wed, 19 Sep 2007 11:35:10 +0900
-Keywords: =?us-ascii?B?ZkFmQ2ZmZkEvZnFmImZn?=
-Message-ID: <000001c7fa65$b370bf20$030010ac@temjin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IYBH4-0002W6-Og
+	for grub-devel@gnu.org; Wed, 19 Sep 2007 21:56:14 -0400
+Received: from relay00.pair.com ([209.68.5.9])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <dkg@fifthhorseman.net>) id 1IYBH4-0001lM-Cb
+	for grub-devel@gnu.org; Wed, 19 Sep 2007 21:56:14 -0400
+Received: (qmail 31914 invoked from network); 20 Sep 2007 01:56:13 -0000
+Received: from unknown (HELO fifthhorseman.net) (unknown)
+	by unknown with SMTP; 20 Sep 2007 01:56:13 -0000
+X-pair-Authenticated: 216.254.116.241
+Received: (nullmailer pid 25432 invoked by uid 1000);
+	Thu, 20 Sep 2007 01:56:13 -0000
+To: Grub 2 Development List <grub-devel@gnu.org>
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+Date: Wed, 19 Sep 2007 21:56:13 -0400
+Message-ID: <87vea614n6.fsf@squeak.fifthhorseman.net>
+User-Agent: Gnus/5.11 (Gnus v5.11) Emacs/22.1 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.6822
-Importance: Normal
-Thread-Index: Acfua/YItBG+KHtlSpCLMUUeKOuA+wL9LDpg
-In-Reply-To: <200709032249.26299.okuji@enbug.org>
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3138
-X-Detected-Kernel: Solaris 9.1
-Subject: RE: GRUB 1.95 cannot read the ufs filesystem
+Content-Type: text/plain; charset=us-ascii
+X-Detected-Kernel: Genre and OS details not recognized.
+Subject: pxebooting with GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,81 +41,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Sep 2007 02:35:31 -0000
+X-List-Received-Date: Thu, 20 Sep 2007 01:56:16 -0000
 
-Hello.
+Hi folks--
 
-On 17 April 2007, I wrote:
-	--- begin grub-1.95/fs/ufs.c ----------------------------------
-	static struct grub_fs grub_ufs_fs =
-	  {
-	    .name = "ufs",
-	    .dir = grub_ufs_dir,
-	    .open = grub_ufs_open,
-	    .read = grub_ufs_read,
-	    .close = grub_ufs_close,
-	    .label = grub_ufs_label,
-	    .next = 0
-	  };
-	--- end grub-1.95/fs/ufs.c ------------------------------------
-	The '.label' should set to 0.
+I've searched high and low for documentation about how to get PXE
+booting working with GRUB 2, but i haven't had much luck.  Can anyone
+give me pointers?
 
-On 4 September 2007, Okuji wrote:
-	but I think UFS2 supports a volume name. 
-	
-This source is function "grub_normal_print_device_info()"
-of the "grub-1.95/normal/misc.c".
+What i've done so far
+---------------------
 
---- begin grub-1.95/normal/misc.c -----------------------------
-  dev = grub_device_open (name);
-  if (! dev)
-    grub_printf ("Filesystem cannot be accessed");
-  else if (! dev->disk || ! dev->disk->has_partitions ||
-dev->disk->partition)
-    {
-      char *label;
-      grub_fs_t fs;
+I found a brief mention on the wiki [0] and followed those
+instructions: "cat pxeboot.img core.img >pxegrub" does create a
+PXE-bootable grub image, but once the image is loaded, GRUB 2 doesn't
+seem to be capable of downloading other files over the network (this
+includes being unable to download its own config file).
 
-      fs = grub_fs_probe (dev);
-      /* Ignore all errors.  */
-      grub_errno = 0;
+I get dropped into a "rescue GRUB shell", which appears to be only
+useful for pulling files off of a local disk -- but that sort of
+defeats the purpose.  Here's what i see on the screen after the pxe
+boot:
 
-      grub_printf ("Filesystem type %s", fs ? fs->name : "unknown");
-	  
-      if (fs && fs->label) 
-	{
-	  (fs->label) (dev, &label);		<----  We expect that C
-string will be set as a 'label.'
-	  if (grub_errno == GRUB_ERR_NONE)
-	    {
-	      if (label && grub_strlen (label)) 	<--- ouch! 'label'
-is not C string.
-		grub_printf (", Label %s", label);
-	      grub_free (label);			<--- gaaaaah!
-	    }
-	  grub_errno = GRUB_ERR_NONE;
-	}
---- end grub-1.95/normal/misc.c -------------------------------
+Welcome to GRUB!
 
-In ufs.c,  "label" function does nothing.
-but, In "normal/misc.c" expects that "ufs.c" allocates a memory and
-terminates with NIL.
+Entering into rescue mode...
+grub rescue>
 
-Even if we did not have any return value in the "label" function, it is not
-good to do nothing.
+looking at the logs of my TFTP and DHCP servers, i see the initial
+(boot ROM-generated) PXE interaction of a
+DHCPDISCOVER/OFFER/REQUEST/ACK handshake, and the initial TFTP
+download of the pxegrub file itself, and then nothing.
 
-static grub_err_t
-grub_ufs_label (grub_device_t device __attribute ((unused)),
-		char **label)
-{
-  *label = grub_malloc (1);
-  **label = '\0';
-  return GRUB_ERR_NONE;
-}
+What else do i need to to enable pulling files via TFTP?
 
--- 
+i've successfully pulled files off a TFTP server with a patched GRUB
+Legacy [1], but i'd like to support and use GRUB 2 if possible.
+
+
+Details
+-------
+
+FWIW, the above attempt was done using a Via Rhine NIC with functional
+PXE boot ROM.  the version of GRUB 2 that i tried is the one in debian
+unstable at the moment (1.95+20070828-2), and i was using the core.img
+generated on this same debian unstable system that initially boots
+from a local disk.  Maybe i need to regenerate a different core.img
+somehow?
+
+
+Final Questions
+---------------
+
+Is there documentation somewhere that i missed?  I'd love to get a
+pointer or two if it's out there.
+
+I'm also happy to help debug this, and to write up my notes on the
+wiki, if folks think that'd be useful.
+
+What next steps should i take to get network booting working?  Do you
+have any advice?
+
+Thanks for making this useful tool, and for making it free.
+
 Regards,
- Hitoshi Ozeki
 
+       --dkg
+
+[0] http://grub.enbug.org/TestingOnX86#head-27ab6e1ddfd82d0c72737201a4e17e3a91ea1a24
+[1] http://os.inf.tu-dresden.de/~adam/grub/0.97/pxegrub-0.97-os.3.gz
 
 
