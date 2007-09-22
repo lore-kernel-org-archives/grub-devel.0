@@ -1,44 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IYIxK-000697-PS
-	for mharc-grub-devel@gnu.org; Thu, 20 Sep 2007 06:08:22 -0400
+	id 1IYuNn-0002GE-SN
+	for mharc-grub-devel@gnu.org; Fri, 21 Sep 2007 22:06:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IYIxJ-000691-PQ
-	for grub-devel@gnu.org; Thu, 20 Sep 2007 06:08:21 -0400
+	id 1IYuNm-0002Do-Is
+	for grub-devel@gnu.org; Fri, 21 Sep 2007 22:06:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IYIxI-00068p-RK
-	for grub-devel@gnu.org; Thu, 20 Sep 2007 06:08:21 -0400
+	id 1IYuNk-0002AZ-Vs
+	for grub-devel@gnu.org; Fri, 21 Sep 2007 22:06:10 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IYIxI-00068m-NW
-	for grub-devel@gnu.org; Thu, 20 Sep 2007 06:08:20 -0400
-Received: from ug-out-1314.google.com ([66.249.92.171])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IYuNk-0002AS-T7
+	for grub-devel@gnu.org; Fri, 21 Sep 2007 22:06:08 -0400
+Received: from 0006b10c8258.cranite.com ([63.81.170.2]
+	helo=mailnode1.cranite.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <adrian15sgd@gmail.com>) id 1IYIxI-0008IC-Al
-	for grub-devel@gnu.org; Thu, 20 Sep 2007 06:08:20 -0400
-Received: by ug-out-1314.google.com with SMTP id m4so391285uge
-	for <grub-devel@gnu.org>; Thu, 20 Sep 2007 03:08:18 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:user-agent:mime-version:to:subject:content-type:content-transfer-encoding;
-	bh=wCiHdN6EVT9rz73a9NobF+/TNN7aIkpk8m5c8o0RXek=;
-	b=tbm1Bg+Oj50YGv6DkXEehO5hS5VG3IEct97hy9IDqxSw/BTFWlIR4YO5unPEG3EjxLYw/J37SEEOnvvUV3uoNcCvYT6KR5aQD8SP/RTwKnUVOp+sejb77h5AXqDlwuaUCMZXHHfBns70gurR0hYGZngSqoGh/TML9jbAD7u2/Pw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:user-agent:mime-version:to:subject:content-type:content-transfer-encoding;
-	b=MljqzsF9ZBCGePmrEdT9i8gbIVlZGiYppo1T+3yGuoweKNDO4oATR5JIaOaebdm3z/XATIghFgrrCUKBDd/z8YQpiBJ8+WPy8G9jNIscph8VnwYcD0HVg1qm0OylmNKYsjdF+S8PHCELQpT8la56cSt6x4APaXpG9Ae5HJZuzoU=
-Received: by 10.66.249.14 with SMTP id w14mr2761317ugh.1190282898766;
-	Thu, 20 Sep 2007 03:08:18 -0700 (PDT)
-Received: from ?172.16.51.15? ( [193.144.12.226])
-	by mx.google.com with ESMTPS id j2sm1864326ugf.2007.09.20.03.08.17
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Thu, 20 Sep 2007 03:08:18 -0700 (PDT)
-Message-ID: <46F24690.5000408@gmail.com>
-Date: Thu, 20 Sep 2007 12:08:16 +0200
-From: adrian15 <adrian15sgd@gmail.com>
-User-Agent: Thunderbird 1.5.0.8 (X11/20061107)
+	(envelope-from <venkats@cranite.com>) id 1IYuNk-00017i-1M
+	for grub-devel@gnu.org; Fri, 21 Sep 2007 22:06:08 -0400
+X-MimeOLE: Produced By Microsoft Exchange V6.5
+Content-class: urn:content-classes:message
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: hd0 grub and kernel mismatches possible solution
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 21 Sep 2007 18:44:01 -0700
+Message-ID: <3641F7C576757E49AE23AD0D820D72C4232E02@mailnode1.cranite.com>
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+Thread-Topic: grub menu not shown by default but source /boot/grub/grub.cfg
+	shows it
+Thread-Index: Acf8ug0D3wX05CDDQk2tCatVaEbeDA==
+From: "Venkat Subbiah" <venkats@cranite.com>
+To: <grub-devel@gnu.org>
+X-Detected-Kernel: Windows 2000 SP4, XP SP1+
+X-Greylist: delayed 1323 seconds by postgrey-1.27 at monty-python;
+	Fri, 21 Sep 2007 22:06:06 EDT
+Subject: grub menu not shown by default but source /boot/grub/grub.cfg shows
+	it
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,36 +47,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Sep 2007 10:08:21 -0000
+X-List-Received-Date: Sat, 22 Sep 2007 02:06:10 -0000
 
-	You might know from using grub with the linux kernel that sometimes 
-installers do not have the same idea than the bios or grub about what 
-hard disk is hd0 and what hard disk is hd1.
-
-	I think one solution for live cds or installer cds should be to pass as 
-a kernel argument the following string:
-
-	bios=345344l-34-4,564l64645,455655
-
-Where the first number is the hd0 UUID, the second number the hd1 one 
-and so on.
-
-Thus we should have a function that prompts this information so that we 
-could have something like:
+I installed grub2(when in comes up it says 1.95). n bootup grub throws =
+me at the grub prompt instead of showing me the menus. But if I say =
+source /boot/grub/grub.cfg it shows me the grub menus. Why would it not =
+be showing this by default. It seems to print something before it thows =
+the brub prompt. But I can't read that fast :)
 
 
-	title Knoppix 7
-	root (cd)
-	kernel /boot/grub/vmlinuz root=/dev/ram0 bios_drives()
-	initrd /boot/grub/initrd
-	boot
+I am on ubuntu so I did it by
 
-I have used bios_drives() but I actually do not know how I am supposed 
-to use a function ( I do not know its syntax yet.)
+sudo aptitude install grub2
+sudo grub-install --root-directory=3D/boot /dev/hda
+sudo update-grub
+The install looks went thru fine and it generated a /boot/grub/grub.cfg =
+files.
 
-What do you think about this solution ?
+On bootup grub throws me at the grub prompt instead of showing me the =
+menus. But if I say source /boot/grub/grub.cfg it shows me the grub =
+menus. Why would it not be showing this by default.
 
+Thx,
+Venkat
 
-adrian15
 
 
