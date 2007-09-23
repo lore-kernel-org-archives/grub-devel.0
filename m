@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IYuNn-0002GE-SN
-	for mharc-grub-devel@gnu.org; Fri, 21 Sep 2007 22:06:11 -0400
+	id 1IZRxT-0006ao-Fo
+	for mharc-grub-devel@gnu.org; Sun, 23 Sep 2007 09:57:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IYuNm-0002Do-Is
-	for grub-devel@gnu.org; Fri, 21 Sep 2007 22:06:10 -0400
+	id 1IZRxR-0006aB-QY
+	for grub-devel@gnu.org; Sun, 23 Sep 2007 09:57:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IYuNk-0002AZ-Vs
-	for grub-devel@gnu.org; Fri, 21 Sep 2007 22:06:10 -0400
+	id 1IZRxQ-0006ZU-71
+	for grub-devel@gnu.org; Sun, 23 Sep 2007 09:57:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IYuNk-0002AS-T7
-	for grub-devel@gnu.org; Fri, 21 Sep 2007 22:06:08 -0400
-Received: from 0006b10c8258.cranite.com ([63.81.170.2]
-	helo=mailnode1.cranite.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <venkats@cranite.com>) id 1IYuNk-00017i-1M
-	for grub-devel@gnu.org; Fri, 21 Sep 2007 22:06:08 -0400
-X-MimeOLE: Produced By Microsoft Exchange V6.5
-Content-class: urn:content-classes:message
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IZRxP-0006ZO-S5
+	for grub-devel@gnu.org; Sun, 23 Sep 2007 09:57:11 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IZRxP-0007DT-Go
+	for grub-devel@gnu.org; Sun, 23 Sep 2007 09:57:11 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1IZRxN-0006Ou-7u; Sun, 23 Sep 2007 15:57:10 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1IZRx6-0004GT-Gm; Sun, 23 Sep 2007 15:56:52 +0200
+Date: Sun, 23 Sep 2007 15:56:52 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20070923135652.GA12258@thorin>
+References: <8a2a06bb0709170155i71784f9et582ee19e5bd0fdac@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 21 Sep 2007 18:44:01 -0700
-Message-ID: <3641F7C576757E49AE23AD0D820D72C4232E02@mailnode1.cranite.com>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: grub menu not shown by default but source /boot/grub/grub.cfg
-	shows it
-Thread-Index: Acf8ug0D3wX05CDDQk2tCatVaEbeDA==
-From: "Venkat Subbiah" <venkats@cranite.com>
-To: <grub-devel@gnu.org>
-X-Detected-Kernel: Windows 2000 SP4, XP SP1+
-X-Greylist: delayed 1323 seconds by postgrey-1.27 at monty-python;
-	Fri, 21 Sep 2007 22:06:06 EDT
-Subject: grub menu not shown by default but source /boot/grub/grub.cfg shows
-	it
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8a2a06bb0709170155i71784f9et582ee19e5bd0fdac@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-Detected-Kernel: Genre and OS details not recognized.
+Cc: Marcin Kurek <morgoth6@gmail.com>
+Subject: Re: Grun and Efika
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,29 +49,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Sep 2007 02:06:10 -0000
+X-List-Received-Date: Sun, 23 Sep 2007 13:57:14 -0000
 
-I installed grub2(when in comes up it says 1.95). n bootup grub throws =
-me at the grub prompt instead of showing me the menus. But if I say =
-source /boot/grub/grub.cfg it shows me the grub menus. Why would it not =
-be showing this by default. It seems to print something before it thows =
-the brub prompt. But I can't read that fast :)
+On Mon, Sep 17, 2007 at 10:55:07AM +0200, Marcin Kurek wrote:
+> 2) It gives me "Out of memory" message on boot. I wonder why patch
+> from http://lists.gnu.org/archive/html/grub-devel/2007-08/msg00031.html
+> is not on cvs ? As it fixes grub on efika for me. I tired also a
+> previous version, but it makes MorphOS unbootable using my ofboot
+> hack.
 
+Hi Marcin,
 
-I am on ubuntu so I did it by
+That patch wasn't meant to be applied in CVS.  Its purpose is to track the
+regression (and provide a workaround).
 
-sudo aptitude install grub2
-sudo grub-install --root-directory=3D/boot /dev/hda
-sudo update-grub
-The install looks went thru fine and it generated a /boot/grub/grub.cfg =
-files.
+I'll try to fix this soon;  there was already a proposed fix but I haven't
+had time to implement it.
 
-On bootup grub throws me at the grub prompt instead of showing me the =
-menus. But if I say source /boot/grub/grub.cfg it shows me the grub =
-menus. Why would it not be showing this by default.
+-- 
+Robert Millan
 
-Thx,
-Venkat
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
