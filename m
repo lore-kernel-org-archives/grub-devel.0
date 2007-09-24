@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IZRyR-0007BQ-P5
-	for mharc-grub-devel@gnu.org; Sun, 23 Sep 2007 09:58:15 -0400
+	id 1IZvfo-0002fA-S1
+	for mharc-grub-devel@gnu.org; Mon, 24 Sep 2007 17:41:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IZRyQ-0007AW-6G
-	for grub-devel@gnu.org; Sun, 23 Sep 2007 09:58:14 -0400
+	id 1IZvfm-0002cW-Rv
+	for grub-devel@gnu.org; Mon, 24 Sep 2007 17:40:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IZRyO-000791-Oa
-	for grub-devel@gnu.org; Sun, 23 Sep 2007 09:58:13 -0400
+	id 1IZvfi-0002W4-Ks
+	for grub-devel@gnu.org; Mon, 24 Sep 2007 17:40:58 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IZRyO-00078x-Jl
-	for grub-devel@gnu.org; Sun, 23 Sep 2007 09:58:12 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IZRyO-0007MW-5S
-	for grub-devel@gnu.org; Sun, 23 Sep 2007 09:58:12 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IZRyN-0006P0-1o
-	for grub-devel@gnu.org; Sun, 23 Sep 2007 15:58:11 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IZRy7-0004H1-Ez
-	for grub-devel@gnu.org; Sun, 23 Sep 2007 15:57:55 +0200
-Date: Sun, 23 Sep 2007 15:57:55 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IZvfi-0002Vs-D0
+	for grub-devel@gnu.org; Mon, 24 Sep 2007 17:40:54 -0400
+Received: from relay01.pair.com ([209.68.5.15])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <dkg@fifthhorseman.net>) id 1IZvfi-0005ru-0K
+	for grub-devel@gnu.org; Mon, 24 Sep 2007 17:40:54 -0400
+Received: (qmail 51192 invoked from network); 24 Sep 2007 21:40:52 -0000
+Received: from unknown (HELO fifthhorseman.net) (unknown)
+	by unknown with SMTP; 24 Sep 2007 21:40:52 -0000
+X-pair-Authenticated: 216.254.70.154
+Received: (nullmailer pid 5611 invoked by uid 1000);
+	Mon, 24 Sep 2007 21:40:52 -0000
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070923135755.GB12258@thorin>
-References: <47281e410709170723y490b53abm737fdc1e486b2227@mail.gmail.com>
+References: <87vea614n6.fsf@squeak.fifthhorseman.net>
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+Date: Mon, 24 Sep 2007 17:40:46 -0400
+In-Reply-To: <87vea614n6.fsf@squeak.fifthhorseman.net> (Daniel Kahn Gillmor's
+	message of "Wed\, 19 Sep 2007 21\:56\:13 -0400")
+Message-ID: <87d4w7ivxd.fsf@squeak.fifthhorseman.net>
+User-Agent: Gnus/5.11 (Gnus v5.11) Emacs/22.1 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <47281e410709170723y490b53abm737fdc1e486b2227@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
 X-Detected-Kernel: Genre and OS details not recognized.
-Subject: Re: Grub2 on a Macbook.
+Subject: Re: pxebooting with GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,27 +45,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Sep 2007 13:58:14 -0000
+X-List-Received-Date: Mon, 24 Sep 2007 21:40:59 -0000
 
-On Mon, Sep 17, 2007 at 03:23:09PM +0100, Eoin Hennessy wrote:
-> Hello all,
-> 
-> I've been taking a look at grub2 on an EFI Apple Macbook. I've
-> installed a build from CVS HEAD and I can chainload grub.efi via the
-> rEFIt loader. When grub loads I'm seeing the 'grub rescue>' command
-> prompt. As a test, I'd like to chainload OSX's boot.efi using the
-> 'chainloader' command listed at [0] but the command is reported as
-> 'unknown'. I've also tried the instructions at [1] but it allooks like
-> grub.cfg is being ignored. Perhaps someone could point me in the right
-> direction.
+--=-=-=
+Content-Transfer-Encoding: quoted-printable
 
-Booting MacOS is not yet supported AFAIK
+On Wed 2007-09-19 21:56:13 -0400, Daniel Kahn Gillmor wrote:
 
--- 
-Robert Millan
+> I've searched high and low for documentation about how to get PXE
+> booting working with GRUB 2, but i haven't had much luck.  Can
+> anyone give me pointers?
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Any pointers at all?  even "this isn't a priority; don't bother
+trying" would be appreciated so i don't waste any more time.
+
+i've seen many links to this:
+=20
+  http://www.inma.ucl.ac.be/~guffens/grub2_netboot/index.html
+
+but the page appears to be dead, and the wayback machine provides
+text, but no graphics or tarballs to download:
+
+  http://web.archive.org/web/20061210001116/http://www.inma.ucl.ac.be/~guff=
+ens/grub2_netboot/index.html
+
+Thanks for this great tool,
+
+       --dkg
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iQIVAwUBRvgu4szS7ZTSFznpAQKG/xAAlx41Jr0ltShaXOqWZS7X3dDzIInTNSAN
+FPIbiDX/X9PG+KQEURbgg6m5BvoIagSEsjp/aGkuRi1dzyoPV2N0X8RgDZgqnF6H
+65Nv4tHOpIJHC2RnDoizYu9JVFsucP4dTnU3ImQQptBIlg1lz5J5pX98QE1AEeQf
+SU3QAOM8TLSwSBxOzM+E+PV/zC3/5gWpmhC6H/lTR3ODbW4yJ3+rff0G2ZExTkI6
+8oyy3iZEoqZK19zXQ1IUnKVtT390IJ9PJIrWi0pR+zbiCVgYUVg2HIuVY0fpJ5vk
+4HDjpKagEdSJo5P1aFV8k7lX/lNXjKm+z9Ms5i974jRTxV147y0qc65HPZECn8qu
+yDSrpr6hGlCH3KDyJ9Wi29K+tpT38KTtVL4pepw6DJShEp2FMAL+3TaLvS/c3JJ+
+qpOfSOjzsHKKyQd89cZghlD2Cb9y3ratGJaWkOLMjsfLEE5GPkASwB/q+bXfkwzb
+j6aSJ14x+flKWPIxfSvCkkck1zDud+1FbccVgrzDO7g5BbyE/YUpjLLK8YtH1NHB
+rspqx9rQiLSHPAIQYMzGkd3gQ8zNtaWAxs5yOVIarDkpVg2R1eF6o0D/Th9BkkAk
+1z+0uHlaylePm98P2hUA0/dOzR5bcgo3FzMvvPuy7wUsCl4sEBAp1DSVXA/Wdnt8
+Tu7obcaNlrM=
+=VBqD
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
