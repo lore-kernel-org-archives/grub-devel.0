@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IZydE-0000AF-Hn
-	for mharc-grub-devel@gnu.org; Mon, 24 Sep 2007 20:50:32 -0400
+	id 1Ia2Vr-0000Bq-1n
+	for mharc-grub-devel@gnu.org; Tue, 25 Sep 2007 00:59:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IZydD-0000AA-Qp
-	for grub-devel@gnu.org; Mon, 24 Sep 2007 20:50:31 -0400
+	id 1Ia2Vo-0000Bc-9W
+	for grub-devel@gnu.org; Tue, 25 Sep 2007 00:59:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IZydC-00009y-BQ
-	for grub-devel@gnu.org; Mon, 24 Sep 2007 20:50:30 -0400
+	id 1Ia2Vm-0000BF-ID
+	for grub-devel@gnu.org; Tue, 25 Sep 2007 00:59:07 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IZydC-00009v-6H
-	for grub-devel@gnu.org; Mon, 24 Sep 2007 20:50:30 -0400
-Received: from mtiwmhc12.worldnet.att.net ([204.127.131.116])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hansolofalcon@worldnet.att.net>) id 1IZydB-0005re-TG
-	for grub-devel@gnu.org; Mon, 24 Sep 2007 20:50:29 -0400
-Received: from who8 (h-69-3-198-151.nycmny83.dynamic.covad.net[69.3.198.151])
-	by worldnet.att.net (mtiwmhc12) with SMTP
-	id <20070925005005112002bk1pe>; Tue, 25 Sep 2007 00:50:05 +0000
-From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Mon, 24 Sep 2007 20:49:55 -0400
-Message-ID: <003101c7ff0e$181bd250$6401a8c0@who8>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ia2Vm-0000BC-BC
+	for grub-devel@gnu.org; Tue, 25 Sep 2007 00:59:06 -0400
+Received: from relay03.pair.com ([209.68.5.17])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <dkg@fifthhorseman.net>) id 1Ia2Vl-0007ke-TQ
+	for grub-devel@gnu.org; Tue, 25 Sep 2007 00:59:06 -0400
+Received: (qmail 79390 invoked from network); 25 Sep 2007 04:59:05 -0000
+Received: from unknown (HELO fifthhorseman.net) (unknown)
+	by unknown with SMTP; 25 Sep 2007 04:59:05 -0000
+X-pair-Authenticated: 216.254.116.241
+Received: (nullmailer pid 8492 invoked by uid 1000);
+	Tue, 25 Sep 2007 04:59:04 -0000
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <003101c7ff0e$181bd250$6401a8c0@who8>
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+Date: Tue, 25 Sep 2007 00:58:55 -0400
+In-Reply-To: <003101c7ff0e$181bd250$6401a8c0@who8> (Gregg C. Levine's message
+	of "Mon\, 24 Sep 2007 20\:49\:55 -0400")
+Message-ID: <87ir5zcpdc.fsf@squeak.fifthhorseman.net>
+User-Agent: Gnus/5.11 (Gnus v5.11) Emacs/22.1 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.6822
-In-Reply-To: <87d4w7ivxd.fsf@squeak.fifthhorseman.net>
-Thread-Index: Acf+88R3NdBUB+YESZ6KlRVINvF4EQAGGwUg
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3138
-Importance: Normal
-X-Detected-Kernel: NetCache Data OnTap 5.x
-Subject: RE: pxebooting with GRUB 2
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+X-Detected-Kernel: Genre and OS details not recognized.
+Subject: Re: pxebooting with GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,62 +45,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Sep 2007 00:50:31 -0000
+X-List-Received-Date: Tue, 25 Sep 2007 04:59:09 -0000
 
-Hello!
-To be honest I wasn't aware that anyone did do all of that. According to =
-the
-other list members they want to accommodate  the abillities of GRUB2 to =
-be
-able to boot an operating system on other platforms, and then the =
-concepts
-of network booting which was accomplished on the original GRUB-Legacy
-system.
+--=-=-=
 
-Is there a reason why you've not tried a network boot using GRUB-Legacy? =
-Or
-are you not working on an X86 based platform?
+On Mon 2007-09-24 20:49:55 -0400, Gregg C Levine wrote:
 
---
-Gregg C Levine hansolofalcon@worldnet.att.net
-"The Force will be with you. Always." Obi-Wan Kenobi
-=A0=20
+> To be honest I wasn't aware that anyone did do all of
+> that. According to the other list members they want to accommodate
+> the abillities of GRUB2 to be able to boot an operating system on
+> other platforms, and then the concepts of network booting which was
+> accomplished on the original GRUB-Legacy system.
 
+ah, i hadn't realized it was that low of a priority.  thanks for the
+information.
 
+> Is there a reason why you've not tried a network boot using
+> GRUB-Legacy? Or are you not working on an X86 based platform?
 
-> -----Original Message-----
-> From:=20
-> grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org=20
-> [mailto:grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.
-> org] On Behalf Of Daniel Kahn Gillmor
-> Sent: Monday, September 24, 2007 5:41 PM
-> To: The development of GRUB 2
-> Subject: Re: pxebooting with GRUB 2
->=20
->=20
-> On Wed 2007-09-19 21:56:13 -0400, Daniel Kahn Gillmor wrote:
->=20
-> > I've searched high and low for documentation about how to get PXE
-> > booting working with GRUB 2, but i haven't had much luck.  Can
-> > anyone give me pointers?
->=20
-> Any pointers at all?  even "this isn't a priority; don't bother
-> trying" would be appreciated so i don't waste any more time.
->=20
-> i've seen many links to this:
-> =20
->   http://www.inma.ucl.ac.be/~guffens/grub2_netboot/index.html
->=20
-> but the page appears to be dead, and the wayback machine provides
-> text, but no graphics or tarballs to download:
->=20
->  =20
-> http://web.archive.org/web/20061210001116/http://www.inma.ucl.
-ac.be/~guffens/grub2_netboot/index.html
+Perhaps i've been confused by the idea of what "grub legacy" means.
+Yes, i've tried and succeeded at pxebooting with a patched version of
+GRUB-legacy [0], but i thought i understood that new features/patches
+weren't being accepted into GRUB Legacy.  In particular, i was hoping
+to see a pxe-capable grub or grub2 packaged cleanly for my distro of
+choice (debian), but interpreted a comment by Robert Millan [1] to
+imply that GRUB2 netbooting or PXEbooting was superior and
+better-supported in GRUB2.  I probably didn't understand the context
+of his remarks well.
 
-Thanks for this great tool,
+I suppose i should go back to pushing for in-distro GRUB-Legacy
+PXE-booting support, if it's not a priority for GRUB2.  I definitely
+like the idea of GRUB working on other platforms too, and i don't want
+to distract from that goal.
 
-       --dkg
+Thanks for the help, the information, and the software.
 
+Regards,
+
+        --dkg
+
+[0] http://os.inf.tu-dresden.de/~adam/grub/0.97/
+[1] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=217048#46
+
+--=-=-=
+Content-Type: application/pgp-signature
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iQIVAwUBRviVmMzS7ZTSFznpAQJLAw//UI+6QYG7P9ZB/1Up+5uP1nSx9puv2WMv
+Zbjosa/JwADxlk1nDMr5FSwe1997UtDAMkr2Z1SR5fuDPeqIml8iVtrSCS59qPYw
+lxEqoHD/k5rlZIWgrMOy+HvgDq1XS3zwK4TrWHkJy9tKfqoH970cCMP3LM4H0cy9
+F7GXrG4SxHNKZfnz+aSp+Wp7ATGE6GSRARE05lUk5PtNM9j1A297LgYrsDprdhjg
+mJ+X2JuTyQ8oTAjUhum92AhPow1QmIfHwSrZJ1RN/XxgEaZq4LZI6XoQCINDf2RP
+QWpOeUqredDbp0SoM67XDire1ycnbS6yJxGgwlMJ76gvMTVivYII0ezP/PMG7PQP
+P5g0IDDBz86K7czopwIEqwiVhDtCttcTaiEdXesLRWDeU+PZKs9krW/UGGXFW5Bg
+QR5R4o9w9yfzWZBdcD6GzxfkPJ3UI8etJQ0adH3AczgdRkmoD6KetvXlajU2yG4A
+y5nrvBoGIl6WmgXznb5XVUoQLryWO1o0E0wS7qurQ+GGOcTcNBq1j/Ye/D3CvDWW
+l8MH92SuKEFh4j0Rxwx59Vy4sIhqQw0dH4rK9JauAzx/TyretDwpRxVYKho6WSHv
+9FVXk0xUSVOd5cYbX302XbbpRJ0XtoUihN2VmRW6dHDUMZoEkq//qXEkwpeHzHcZ
+v+K9BwqwA2M=
+=OwZM
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
