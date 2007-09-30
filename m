@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ic1JM-0002f8-BF
-	for mharc-grub-devel@gnu.org; Sun, 30 Sep 2007 12:06:28 -0400
+	id 1Ic1Kw-0003V5-6y
+	for mharc-grub-devel@gnu.org; Sun, 30 Sep 2007 12:08:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ic1JK-0002eV-LH
-	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:06:26 -0400
+	id 1Ic1Kt-0003U3-T2
+	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:08:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ic1JG-0002cg-2s
-	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:06:26 -0400
+	id 1Ic1Kt-0003Th-Be
+	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:08:03 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ic1JF-0002cc-Vw
-	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:06:22 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ic1Kt-0003Tb-7M
+	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:08:03 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ic1JF-0005be-Eg
-	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:06:21 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ic1Ks-0005wR-K2
+	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:08:02 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1Ic1JC-0000wp-5O; Sun, 30 Sep 2007 18:06:18 +0200
+	id 1Ic1Kq-0000wz-Si; Sun, 30 Sep 2007 18:08:01 +0200
 Received: from rmh by thorin with local (Exim 4.63)
 	(envelope-from <rmh@aybabtu.com>)
-	id 1Ic1Ir-00012a-K6; Sun, 30 Sep 2007 18:05:57 +0200
-Date: Sun, 30 Sep 2007 18:05:57 +0200
+	id 1Ic1KU-00013T-RS; Sun, 30 Sep 2007 18:07:38 +0200
+Date: Sun, 30 Sep 2007 18:07:38 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070930160557.GA3955@thorin>
-References: <1180306435.19258.22.camel@localhost.localdomain>
-	<1190752569.14391.8.camel@localhost.localdomain>
+Message-ID: <20070930160738.GB3955@thorin>
+References: <87vea614n6.fsf@squeak.fifthhorseman.net>
+	<87d4w7ivxd.fsf@squeak.fifthhorseman.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1190752569.14391.8.camel@localhost.localdomain>
+In-Reply-To: <87d4w7ivxd.fsf@squeak.fifthhorseman.net>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-Detected-Kernel: Genre and OS details not recognized.
-Cc: "Centurion Computer Technology \(2005\) Ltd" <daniel@centurion.net.nz>
-Subject: Re: Grub2 won't install on partitionable raid 1
+Cc: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+Subject: Re: pxebooting with GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,17 +50,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Sep 2007 16:06:26 -0000
+X-List-Received-Date: Sun, 30 Sep 2007 16:08:04 -0000
 
-On Wed, Sep 26, 2007 at 08:36:09AM +1200, Centurion Computer Technology (2005) Ltd wrote:
-> Hi Guys,
+On Mon, Sep 24, 2007 at 05:40:46PM -0400, Daniel Kahn Gillmor wrote:
+> On Wed 2007-09-19 21:56:13 -0400, Daniel Kahn Gillmor wrote:
 > 
-> Grub-pc still won't detect a partitionable raided disk array.  Using
-> Debian lenny (amd64) with the grub-pc 1.95+2007828.
+> > I've searched high and low for documentation about how to get PXE
+> > booting working with GRUB 2, but i haven't had much luck.  Can
+> > anyone give me pointers?
 > 
-> Is this easily fixable??
+> Any pointers at all?  even "this isn't a priority; don't bother
+> trying" would be appreciated so i don't waste any more time.
 
-It probably is, but nobody found the time to do it.  Can you help us?
+WIP.  Check latest mails from Marco on the subject.  He sent patches
+implementing ethernet infrastructure and requested feedback.
 
 -- 
 Robert Millan
