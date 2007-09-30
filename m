@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ic1Kw-0003V5-6y
-	for mharc-grub-devel@gnu.org; Sun, 30 Sep 2007 12:08:06 -0400
+	id 1Ic1aC-0007F6-7e
+	for mharc-grub-devel@gnu.org; Sun, 30 Sep 2007 12:23:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ic1Kt-0003U3-T2
-	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:08:03 -0400
+	id 1Ic1aA-0007Bp-5c
+	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:23:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ic1Kt-0003Th-Be
-	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:08:03 -0400
+	id 1Ic1a5-00074W-2z
+	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:23:46 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ic1Kt-0003Tb-7M
-	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:08:03 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ic1Ks-0005wR-K2
-	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:08:02 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1Ic1Kq-0000wz-Si; Sun, 30 Sep 2007 18:08:01 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1Ic1KU-00013T-RS; Sun, 30 Sep 2007 18:07:38 +0200
-Date: Sun, 30 Sep 2007 18:07:38 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20070930160738.GB3955@thorin>
-References: <87vea614n6.fsf@squeak.fifthhorseman.net>
-	<87d4w7ivxd.fsf@squeak.fifthhorseman.net>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87d4w7ivxd.fsf@squeak.fifthhorseman.net>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Detected-Kernel: Genre and OS details not recognized.
-Cc: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
-Subject: Re: pxebooting with GRUB 2
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ic1a4-00073u-OQ
+	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:23:44 -0400
+Received: from mail.gmx.net ([213.165.64.20])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <dn.tlp@gmx.net>) id 1Ic1a3-0000tr-P5
+	for grub-devel@gnu.org; Sun, 30 Sep 2007 12:23:44 -0400
+Received: (qmail invoked by alias); 30 Sep 2007 16:23:39 -0000
+Received: from 77-56-83-245.dclient.hispeed.ch (EHLO radix.peter.home)
+	[77.56.83.245]
+	by mail.gmx.net (mp036) with SMTP; 30 Sep 2007 18:23:39 +0200
+X-Authenticated: #228032
+X-Provags-ID: V01U2FsdGVkX1+xjdEAJo+xkdCAwWNTc5KxEBHDtnm1c2BY9SZFs4
+	NxVJlyMzL5rnTb
+Date: Sun, 30 Sep 2007 18:23:38 +0200
+From: Simon Peter <dn.tlp@gmx.net>
+To: grub-devel@gnu.org
+Message-Id: <20070930182338.6218a461.dn.tlp@gmx.net>
+X-Mailer: Sylpheed 2.4.4 (GTK+ 2.10.13; i486-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Y-GMX-Trusted: 0
+X-Detected-Kernel: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Multiboot2 doesn't work
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,26 +44,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Sep 2007 16:08:04 -0000
+X-List-Received-Date: Sun, 30 Sep 2007 16:23:50 -0000
 
-On Mon, Sep 24, 2007 at 05:40:46PM -0400, Daniel Kahn Gillmor wrote:
-> On Wed 2007-09-19 21:56:13 -0400, Daniel Kahn Gillmor wrote:
-> 
-> > I've searched high and low for documentation about how to get PXE
-> > booting working with GRUB 2, but i haven't had much luck.  Can
-> > anyone give me pointers?
-> 
-> Any pointers at all?  even "this isn't a priority; don't bother
-> trying" would be appreciated so i don't waste any more time.
+Hi,
 
-WIP.  Check latest mails from Marco on the subject.  He sent patches
-implementing ethernet infrastructure and requested feedback.
+I built a Multiboot2 compliant kernel, but GRUB2 (current CVS) crashes
+when loading (not booting) it (i.e. as soon as I execute the multiboot
+command on it). I assert this is a bug in GRUB2, as it should print out
+an error message if there's something wrong with my image.
 
--- 
-Robert Millan
+I traced the bug back to the grub_elf32_load_segment() function in
+kern/elf.c: GRUB2 correctly detects the Multiboot2 and ELF32 headers
+and tries to load the first (and only) loadable segment of the ELF32
+program header, which it also correctly detects (debug printout shows
+correct addresses). It crashes while trying to call the load_hook
+function pointer, which is given as a parameter and should be pointing
+to grub_mb2_arch_elf32_hook() in loader/i386/pc/multiboot2.c and that
+pointer seems to be invalid.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+I tried to print out the memory address of the
+grub_mb2_arch_elf32_hook() function from within
+grub_elf32_load_segment() for comparison, but this makes grub-mkimage
+segfault, so I cannot generate a test GRUB2 image including the
+printout.
+
+I'm stuck at this point and would like to ask the knowledgable GRUB2
+developers to have a look at this bug.
+
+Thanks,
+Simon
 
 
