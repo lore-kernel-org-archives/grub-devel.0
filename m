@@ -1,50 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IcTha-0002ri-DE
-	for mharc-grub-devel@gnu.org; Mon, 01 Oct 2007 18:25:22 -0400
+	id 1IcUIm-0001z9-HB
+	for mharc-grub-devel@gnu.org; Mon, 01 Oct 2007 19:03:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IcThX-0002mO-Mq
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 18:25:19 -0400
+	id 1IcUIk-0001wS-Mc
+	for grub-devel@gnu.org; Mon, 01 Oct 2007 19:03:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IcThW-0002jG-2f
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 18:25:18 -0400
+	id 1IcUIh-0001sY-Q4
+	for Grub-devel@gnu.org; Mon, 01 Oct 2007 19:03:46 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IcThV-0002iq-Qz
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 18:25:17 -0400
-Received: from nz-out-0506.google.com ([64.233.162.226])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IcUIh-0001sH-Ir
+	for Grub-devel@gnu.org; Mon, 01 Oct 2007 19:03:43 -0400
+Received: from mail.bestsolution.at ([81.16.98.99])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <morgoth6@gmail.com>) id 1IcThV-0002Wa-KE
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 18:25:17 -0400
-Received: by nz-out-0506.google.com with SMTP id f1so2786960nzc
-	for <grub-devel@gnu.org>; Mon, 01 Oct 2007 15:25:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=smYwI8PbW6PEV4dfj1BebxAW6TwfHLPOQXfmcrcNYFs=;
-	b=CNthvVvZDIoF3xOjuzGcz2MFfKMKjLL1u7V3Xkh7W89dpg5Sl+yhl1Arlp9C1u6gXz4Q7ShyZFbuEMuk5jq/FC/ubf5u7SnK6cTog9p52FrWPvqR5pO3izzcgKMy5ixvf9OK32JcoVfjf1t3QkpsDfJhFf5mFF5rYOs7b4z03AY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=U21LJx6m5pgz76YDGdoG+G8uW783wRPasBHc6mcJqlSGkg7HgiyIbD4ghTuIGYdCJw9occR2JXcg48b6OubCHRigXKiVDa7iM/WHg2RvV0qdQrvPkbg8I3VUh3kt3Fos8RLGJiiQjQyiKkYYHZIcqpyt8IHVoFbwC19C5HNAn6Y=
-Received: by 10.114.199.1 with SMTP id w1mr1300852waf.1191277515858;
-	Mon, 01 Oct 2007 15:25:15 -0700 (PDT)
-Received: by 10.114.126.17 with HTTP; Mon, 1 Oct 2007 15:25:15 -0700 (PDT)
-Message-ID: <8a2a06bb0710011525o2f5b6ce3g87fc648fcbeaa886@mail.gmail.com>
-Date: Tue, 2 Oct 2007 00:25:15 +0200
-From: "Marcin Kurek" <morgoth6@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20070930201035.GA12468@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <20070727103310.GA1539@powerlinux.fr>
-	<20070729193011.GA7033@aragorn> <20070730201138.GA27359@aragorn>
-	<fb412d760707301535x501fe4c2qf2487dffc7c9c25d@mail.gmail.com>
-	<20070731143823.GA16557@aragorn>
-	<fb412d760707310855n31bdeea5j6e1201d2c9d6e9fe@mail.gmail.com>
-	<20070731194232.GA19385@aragorn>
-	<fb412d760708011034l26550f33t1486179d6644b147@mail.gmail.com>
-	<20070801182716.GA12782@aragorn> <20070930201035.GA12468@thorin>
-X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] fix memory management on efika/pegasos
+	(envelope-from <udo.rader@bestsolution.at>) id 1IcUIg-00034m-Vb
+	for Grub-devel@gnu.org; Mon, 01 Oct 2007 19:03:43 -0400
+Received: from localhost (ogmios.bestsolution.at [81.16.98.100])
+	by mail.bestsolution.at (Postfix) with ESMTP id A57EA46035C
+	for <Grub-devel@gnu.org>; Tue,  2 Oct 2007 01:03:38 +0200 (CEST)
+X-Virus-Scanned: BestSolution.at amavisd-new at bestsolution.at
+Received: from mail.bestsolution.at ([81.16.98.97])
+	by localhost (ogmios.bestsolution.at [81.16.98.100]) (amavisd-new,
+	port 10026) with LMTP id KizhB-qioKtS for <Grub-devel@gnu.org>;
+	Tue,  2 Oct 2007 01:03:30 +0200 (CEST)
+Received: from [192.168.100.10] (heimdall.bestsolution.at [81.16.98.98])
+	by mail.bestsolution.at (Postfix) with ESMTP id B7C8D460308
+	for <Grub-devel@gnu.org>; Tue,  2 Oct 2007 01:03:30 +0200 (CEST)
+From: Udo Rader <udo.rader@bestsolution.at>
+To: Grub-devel@gnu.org
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-WEeOHeDHVJKuBG6DsAzg"
+Organization: BestSolution.at EDV Systemaus GmbH
+Date: Tue, 02 Oct 2007 01:03:22 +0200
+Message-Id: <1191279802.3351.30.camel@athene.bestsolution.at>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.0-2mdv2008.0 
+X-Detected-Kernel: Linux 2.6 (newer, 1)
+Cc: 
+Subject: a FAQ that probably isn't that trivial to answer ...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,20 +50,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Oct 2007 22:25:20 -0000
+X-List-Received-Date: Mon, 01 Oct 2007 23:03:47 -0000
 
-Hell[o]
 
-> [...]
+--=-WEeOHeDHVJKuBG6DsAzg
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-I just checked cvs grub2 with this patch on older version of pegasos
-firmware (1.2 - 20040810) and it seems to fail with out of memory
-message.
+Hi,
 
-Then it seems to fix problem for efika and for latest version of
-pegasos firmware.
+for various reasons I decided to give grub2 a try and now I am caught in
+the "my system doesn't boot" trap.
 
--- 
---- Marcin 'Morgoth' Kurek ---
+The problem is probably a bit more complex then it seems at first hand,
+because my system doesn't even start into grub at all but "freezes"
+somewhere between hard disk detection and starting up grub. Absolutely
+no message is displayed after the POST is complete.
+
+The only chance I can currently somewhat revive my system is by
+unplugging the hard drive before powering up the system, inserting some
+kind of boot CD (in my case a debian etch installation CD), plug in the
+hard drive and then boot into rescue mode.
+
+In rescue mode I see the the hard drive itself (and the data on it) is
+completely OK and so after many hours of trying I am completely lost ...
+
+Things were working absolutely OK before I tried to install grub2. Yet
+now, reinstalling whatever bootloader does not bring my system back into
+normal booting again. So far I have tried to reinstall grub legacy and
+even lilo, but all without success.
+
+grub-install/update-grub gives this:
+
+------CUT------
+% grub-install --recheck /dev/sda
+Installation finished. No error reported.
+This is the contents of the device map /boot/grub/device.map
+Check if this is correct or not. If any of the lines is incorrect,
+fix it and re-run the script `grub-install'.
+
+(hd0)	/dev/sda
+%
+% update-grub
+Searching for GRUB installation directory ... found: /boot/grub
+Testing for an existing GRUB grub.cfg file ...
+found: /boot/grub/grub.cfg
+Searching for splash image ... found: /boot/grub/splash.xpm.gz
+Found kernel: /vmlinuz-2.6.22-12-generic
+Found kernel: /memtest86+.bin
+Updating /boot/grub/grub.cfg ... done
+------CUT------
+
+The hints on http://grub.enbug.org/GettingStarted also did not bring me
+anywhere, so any ideas are greatly appreciated ...
+
+If my box hadn't worked without problems before, I would consider a
+firmware issue, but I can hardly believe that to be the case ...
+
+--=20
+Udo Rader
+
+bestsolution.at EDV Systemhaus GmbH
+http://www.bestsolution.at
+
+--=-WEeOHeDHVJKuBG6DsAzg
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.7 (GNU/Linux)
+
+iD8DBQBHAXy3uhFd84GLxP8RAgjvAJ4h3lr0rJLN7AEQU/OtNK+oFbvOvACfWtD5
+vBXfkoxUOzpQ6RzE70gjbn0=
+=QFOq
+-----END PGP SIGNATURE-----
+
+--=-WEeOHeDHVJKuBG6DsAzg--
+
 
 
