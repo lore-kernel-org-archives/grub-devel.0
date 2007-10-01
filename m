@@ -1,46 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IcRAy-0000Cr-OK
-	for mharc-grub-devel@gnu.org; Mon, 01 Oct 2007 15:43:32 -0400
+	id 1IcRUU-0005UY-Ol
+	for mharc-grub-devel@gnu.org; Mon, 01 Oct 2007 16:03:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IcRAw-0000Bq-Tb
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 15:43:30 -0400
+	id 1IcRUU-0005UL-7r
+	for grub-devel@gnu.org; Mon, 01 Oct 2007 16:03:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IcRAv-0000B7-Bo
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 15:43:30 -0400
+	id 1IcRUS-0005U9-Pe
+	for grub-devel@gnu.org; Mon, 01 Oct 2007 16:03:41 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IcRAv-0000B2-9Y
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 15:43:29 -0400
-Received: from an-out-0708.google.com ([209.85.132.242])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <morgoth6@gmail.com>) id 1IcRAu-0005J7-UZ
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 15:43:29 -0400
-Received: by an-out-0708.google.com with SMTP id c25so450658ana
-	for <grub-devel@gnu.org>; Mon, 01 Oct 2007 12:43:28 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=uz0QZMmzqWVNtmi0IadwcAzoZAAkkvjfupGp9rt1g4c=;
-	b=loVXShV0yR4zLF6RLFggXdQCeJFgjsAORNt5jpek3RB1vUnISp+T4kydZhTOUgscNmqrqsF/JZ6e/e5GnaNaOwUTLAST1pYpAkofrp06ThDatKitB+2VgAUDbxsqllKV/9pqAfUYYNKtEGQrUJfjSgu0xmPQZdFGfoVdyZILeDA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=FdT5y5n6lL4L3tjg5+bVDAl57bvlTYoe/dRr33+K9DRQd4i2tFC0wlLJxlIfKZXhzOOphdJs5yH3lUvmNzXhWZSp7Hkp+fBuBTnkSFIeaAEvR0kOI7NqaAtyoq5eBmaGv5087LdL/jkSdH8EoiyrSFzqAHYSdLwOS5uIqYWy0oo=
-Received: by 10.114.88.1 with SMTP id l1mr1280890wab.1191267807127;
-	Mon, 01 Oct 2007 12:43:27 -0700 (PDT)
-Received: by 10.114.126.17 with HTTP; Mon, 1 Oct 2007 12:43:27 -0700 (PDT)
-Message-ID: <8a2a06bb0710011243m38ac71a0t463b6ea56ff19e78@mail.gmail.com>
-Date: Mon, 1 Oct 2007 21:43:27 +0200
-From: "Marcin Kurek" <morgoth6@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20071001183927.GA10233@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IcRUS-0005U6-MK
+	for grub-devel@gnu.org; Mon, 01 Oct 2007 16:03:40 -0400
+Received: from relay01.pair.com ([209.68.5.15])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <dkg@fifthhorseman.net>) id 1IcRUS-0002ws-3E
+	for grub-devel@gnu.org; Mon, 01 Oct 2007 16:03:40 -0400
+Received: (qmail 21928 invoked from network); 1 Oct 2007 20:03:38 -0000
+Received: from unknown (HELO fifthhorseman.net) (unknown)
+	by unknown with SMTP; 1 Oct 2007 20:03:38 -0000
+X-pair-Authenticated: 216.254.70.154
+Received: (nullmailer pid 5303 invoked by uid 1000);
+	Mon, 01 Oct 2007 20:03:35 -0000
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <87vea614n6.fsf@squeak.fifthhorseman.net>
+	<87d4w7ivxd.fsf@squeak.fifthhorseman.net>
+	<20070930160738.GB3955@thorin>
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+Date: Mon, 01 Oct 2007 16:03:33 -0400
+In-Reply-To: <20070930160738.GB3955@thorin> (Robert Millan's message of "Sun\,
+	30 Sep 2007 18\:07\:38 +0200")
+Message-ID: <873awueh62.fsf@squeak.fifthhorseman.net>
+User-Agent: Gnus/5.11 (Gnus v5.11) Emacs/22.1 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <8a2a06bb0710010357u142f6ba4gb053afde829f0f39@mail.gmail.com>
-	<20071001123345.GB20428@thorin>
-	<8a2a06bb0710011114l5cc66483vc27b0b83eb3395e1@mail.gmail.com>
-	<20071001183927.GA10233@thorin>
-X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fixed ieee1275 console
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha1; protocol="application/pgp-signature"
+X-Detected-Kernel: Genre and OS details not recognized.
+Cc: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
+Subject: Re: pxebooting with GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,43 +48,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Oct 2007 19:43:31 -0000
+X-List-Received-Date: Mon, 01 Oct 2007 20:03:42 -0000
 
-Hell[o]
+--=-=-=
 
-> Is this a bitmask?  In this case, looks like you aren't using the right
-> numbers.  Now GRUB_TERM_SIMPLE_MENU == GRUB_TERM_DUMB | GRUB_TERM_NO_EDIT
-> OTOH if that's what you intended, I think it's better to build one macro
-> using the others.
+On Sun 2007-09-30 12:07:38 -0400, Robert Millan wrote:
 
-Eeeek, why ? The flags are checked using 'flags & <flag>' as I can see
-in kern/term.c, then how (1 << 3) can be evaluated as (1 << 1) and (1
-<< 2) in this case ?
+> WIP.  Check latest mails from Marco on the subject.  He sent patches
+> implementing ethernet infrastructure and requested feedback.
 
-> This part doesn't look right.  vesa/vga is a whole different history.  At the
-> least vesa *does* support unicode.
+Ah, thanks.  Are you referring to this, from two months ago?
 
-But both remaps border codes to cp437 and my code change only this
-part, the unicode support is still there I does not touch it.
+ http://lists.gnu.org/archive/html/grub-devel/2007-08/msg00011.html
 
-> Please try to avoid cosmetical changes.
+I couldn't find a more recent e-mail.  And though the message suggests
+that the patchset will be in CVS within a week (i.e. mid-August), it
+doesn't look merged to me.  i'm looking at CVS HEAD, though -- is
+there another branch i should be trying?
 
-Hmmm, I can not see this change in patch in files I have on my hd :/
+I'm not sure what feedback i can give as i'm not a grub developer, and
+there doesn't appear to be enough in the patch (e.g. no IPv4 support)
+to make it something i can test as an end user.
 
-> Have you verified that grub-emu still builds / works?
+Marco, can you give another status report on netbooting?
 
-It does not build for ieee1275 on cvs because missing util/hostfs.c in
-powerpc-ieee1275.rmk, but after adding it builds/runs fine.
+Thanks for the followup,
 
-> What is 127 normally?  For firmware bugs, we have a flag mechanism so that it
-> only affects the buggy firmware.  Check my latest commit to
-> kern/powerpc/ieee1275/cmain.c.
+       --dkg
 
-It's DEL key. I placed it here as I saw similar thing in
-util/console.c and of coz I verified first that both keys (del &&
-backspace) are working correctly on ODW && Efika.
+--=-=-=
+Content-Type: application/pgp-signature
 
--- 
---- Marcin 'Morgoth' Kurek ---
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iQIVAwUBRwFSlczS7ZTSFznpAQK/Wg//YWE9yZyHfDndY72jY/DKFFo02fog4W4V
+OSq32rSXqRcYktz6xFGVZG9BDlfWznXmqdq27Y4hj2Loa3ow+jfibsuE7XF6J/Cc
+kEdTkCyKAqmO0sImfGeptOEhUiO/xSMb7n3vRjZbzo2SEhERh8NgdU/4s3OTYL6l
+z2owlctCaaXZakhyeUmRXoWbCkeIZs+4ktcJKcgVe0fgas5PLnwWoZg8cCh1nw/H
+ZrqBWplEM+ao/ldNi5p6EnXYQ3T9cTreIHe29tCa9ayuSH9ITPzDC9T5MHvceFeM
+InPhzAY+j8qOgTUeUq/lPF56mDu6EJH4i72q6zCVdPvNVreRWFngNbExLAI72m6C
+0HzJGlI9U6v3HgQgX5nEZnjFdwwZhF9Ge29c0aK/qKxCTGE5OrLiFyz5ANk8ij3/
+RU3YIbx0HHjwvbdTu9w8o9Ti+nz0HK77MzdKA0cNRtsyXWDirtT+9l+a9HXDzxVp
+/BH34J4w2Afak2AmoXB8b0EcNgaPRYl4OBt+dK4ZWF+XsHTgMywFAg8/PAgx3szU
+ULmt3jYD6WFX5R7dZkQEnB8RhA39B9mERy51K7w5T/mdnW9NY+MH3w1YF2CzaDlb
+vc6O10yQ9wXqcneWz0dl5AYZF8Ds13jOoSmw+LVma5jbE1WAd6BvE+EPI8+Hqkkn
+y1RJGfEysNk=
+=XI0Z
+-----END PGP SIGNATURE-----
+--=-=-=--
 
 
