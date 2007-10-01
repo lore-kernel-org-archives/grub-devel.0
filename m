@@ -1,41 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IcRUU-0005UY-Ol
-	for mharc-grub-devel@gnu.org; Mon, 01 Oct 2007 16:03:42 -0400
+	id 1IcTha-0002ri-DE
+	for mharc-grub-devel@gnu.org; Mon, 01 Oct 2007 18:25:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IcRUU-0005UL-7r
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 16:03:42 -0400
+	id 1IcThX-0002mO-Mq
+	for grub-devel@gnu.org; Mon, 01 Oct 2007 18:25:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IcRUS-0005U9-Pe
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 16:03:41 -0400
+	id 1IcThW-0002jG-2f
+	for grub-devel@gnu.org; Mon, 01 Oct 2007 18:25:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IcRUS-0005U6-MK
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 16:03:40 -0400
-Received: from relay01.pair.com ([209.68.5.15])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <dkg@fifthhorseman.net>) id 1IcRUS-0002ws-3E
-	for grub-devel@gnu.org; Mon, 01 Oct 2007 16:03:40 -0400
-Received: (qmail 21928 invoked from network); 1 Oct 2007 20:03:38 -0000
-Received: from unknown (HELO fifthhorseman.net) (unknown)
-	by unknown with SMTP; 1 Oct 2007 20:03:38 -0000
-X-pair-Authenticated: 216.254.70.154
-Received: (nullmailer pid 5303 invoked by uid 1000);
-	Mon, 01 Oct 2007 20:03:35 -0000
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87vea614n6.fsf@squeak.fifthhorseman.net>
-	<87d4w7ivxd.fsf@squeak.fifthhorseman.net>
-	<20070930160738.GB3955@thorin>
-From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
-Date: Mon, 01 Oct 2007 16:03:33 -0400
-In-Reply-To: <20070930160738.GB3955@thorin> (Robert Millan's message of "Sun\,
-	30 Sep 2007 18\:07\:38 +0200")
-Message-ID: <873awueh62.fsf@squeak.fifthhorseman.net>
-User-Agent: Gnus/5.11 (Gnus v5.11) Emacs/22.1 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IcThV-0002iq-Qz
+	for grub-devel@gnu.org; Mon, 01 Oct 2007 18:25:17 -0400
+Received: from nz-out-0506.google.com ([64.233.162.226])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <morgoth6@gmail.com>) id 1IcThV-0002Wa-KE
+	for grub-devel@gnu.org; Mon, 01 Oct 2007 18:25:17 -0400
+Received: by nz-out-0506.google.com with SMTP id f1so2786960nzc
+	for <grub-devel@gnu.org>; Mon, 01 Oct 2007 15:25:17 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=smYwI8PbW6PEV4dfj1BebxAW6TwfHLPOQXfmcrcNYFs=;
+	b=CNthvVvZDIoF3xOjuzGcz2MFfKMKjLL1u7V3Xkh7W89dpg5Sl+yhl1Arlp9C1u6gXz4Q7ShyZFbuEMuk5jq/FC/ubf5u7SnK6cTog9p52FrWPvqR5pO3izzcgKMy5ixvf9OK32JcoVfjf1t3QkpsDfJhFf5mFF5rYOs7b4z03AY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=U21LJx6m5pgz76YDGdoG+G8uW783wRPasBHc6mcJqlSGkg7HgiyIbD4ghTuIGYdCJw9occR2JXcg48b6OubCHRigXKiVDa7iM/WHg2RvV0qdQrvPkbg8I3VUh3kt3Fos8RLGJiiQjQyiKkYYHZIcqpyt8IHVoFbwC19C5HNAn6Y=
+Received: by 10.114.199.1 with SMTP id w1mr1300852waf.1191277515858;
+	Mon, 01 Oct 2007 15:25:15 -0700 (PDT)
+Received: by 10.114.126.17 with HTTP; Mon, 1 Oct 2007 15:25:15 -0700 (PDT)
+Message-ID: <8a2a06bb0710011525o2f5b6ce3g87fc648fcbeaa886@mail.gmail.com>
+Date: Tue, 2 Oct 2007 00:25:15 +0200
+From: "Marcin Kurek" <morgoth6@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20070930201035.GA12468@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha1; protocol="application/pgp-signature"
-X-Detected-Kernel: Genre and OS details not recognized.
-Cc: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
-Subject: Re: pxebooting with GRUB 2
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <20070727103310.GA1539@powerlinux.fr>
+	<20070729193011.GA7033@aragorn> <20070730201138.GA27359@aragorn>
+	<fb412d760707301535x501fe4c2qf2487dffc7c9c25d@mail.gmail.com>
+	<20070731143823.GA16557@aragorn>
+	<fb412d760707310855n31bdeea5j6e1201d2c9d6e9fe@mail.gmail.com>
+	<20070731194232.GA19385@aragorn>
+	<fb412d760708011034l26550f33t1486179d6644b147@mail.gmail.com>
+	<20070801182716.GA12782@aragorn> <20070930201035.GA12468@thorin>
+X-Detected-Kernel: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] fix memory management on efika/pegasos
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,54 +57,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Oct 2007 20:03:42 -0000
+X-List-Received-Date: Mon, 01 Oct 2007 22:25:20 -0000
 
---=-=-=
+Hell[o]
 
-On Sun 2007-09-30 12:07:38 -0400, Robert Millan wrote:
+> [...]
 
-> WIP.  Check latest mails from Marco on the subject.  He sent patches
-> implementing ethernet infrastructure and requested feedback.
+I just checked cvs grub2 with this patch on older version of pegasos
+firmware (1.2 - 20040810) and it seems to fail with out of memory
+message.
 
-Ah, thanks.  Are you referring to this, from two months ago?
+Then it seems to fix problem for efika and for latest version of
+pegasos firmware.
 
- http://lists.gnu.org/archive/html/grub-devel/2007-08/msg00011.html
-
-I couldn't find a more recent e-mail.  And though the message suggests
-that the patchset will be in CVS within a week (i.e. mid-August), it
-doesn't look merged to me.  i'm looking at CVS HEAD, though -- is
-there another branch i should be trying?
-
-I'm not sure what feedback i can give as i'm not a grub developer, and
-there doesn't appear to be enough in the patch (e.g. no IPv4 support)
-to make it something i can test as an end user.
-
-Marco, can you give another status report on netbooting?
-
-Thanks for the followup,
-
-       --dkg
-
---=-=-=
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iQIVAwUBRwFSlczS7ZTSFznpAQK/Wg//YWE9yZyHfDndY72jY/DKFFo02fog4W4V
-OSq32rSXqRcYktz6xFGVZG9BDlfWznXmqdq27Y4hj2Loa3ow+jfibsuE7XF6J/Cc
-kEdTkCyKAqmO0sImfGeptOEhUiO/xSMb7n3vRjZbzo2SEhERh8NgdU/4s3OTYL6l
-z2owlctCaaXZakhyeUmRXoWbCkeIZs+4ktcJKcgVe0fgas5PLnwWoZg8cCh1nw/H
-ZrqBWplEM+ao/ldNi5p6EnXYQ3T9cTreIHe29tCa9ayuSH9ITPzDC9T5MHvceFeM
-InPhzAY+j8qOgTUeUq/lPF56mDu6EJH4i72q6zCVdPvNVreRWFngNbExLAI72m6C
-0HzJGlI9U6v3HgQgX5nEZnjFdwwZhF9Ge29c0aK/qKxCTGE5OrLiFyz5ANk8ij3/
-RU3YIbx0HHjwvbdTu9w8o9Ti+nz0HK77MzdKA0cNRtsyXWDirtT+9l+a9HXDzxVp
-/BH34J4w2Afak2AmoXB8b0EcNgaPRYl4OBt+dK4ZWF+XsHTgMywFAg8/PAgx3szU
-ULmt3jYD6WFX5R7dZkQEnB8RhA39B9mERy51K7w5T/mdnW9NY+MH3w1YF2CzaDlb
-vc6O10yQ9wXqcneWz0dl5AYZF8Ds13jOoSmw+LVma5jbE1WAd6BvE+EPI8+Hqkkn
-y1RJGfEysNk=
-=XI0Z
------END PGP SIGNATURE-----
---=-=-=--
+-- 
+--- Marcin 'Morgoth' Kurek ---
 
 
