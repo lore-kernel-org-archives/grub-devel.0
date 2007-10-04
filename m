@@ -1,43 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IdKBp-0000vq-R6
-	for mharc-grub-devel@gnu.org; Thu, 04 Oct 2007 02:28:05 -0400
+	id 1IdQUg-00016B-L3
+	for mharc-grub-devel@gnu.org; Thu, 04 Oct 2007 09:11:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IdKBn-0000up-A1
-	for grub-devel@gnu.org; Thu, 04 Oct 2007 02:28:03 -0400
+	id 1IdQUe-00015U-Mv
+	for grub-devel@gnu.org; Thu, 04 Oct 2007 09:11:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IdKBl-0000ud-QH
-	for grub-devel@gnu.org; Thu, 04 Oct 2007 02:28:01 -0400
+	id 1IdQUd-00014I-Ah
+	for grub-devel@gnu.org; Thu, 04 Oct 2007 09:11:55 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IdKBl-0000ua-JE
-	for grub-devel@gnu.org; Thu, 04 Oct 2007 02:28:01 -0400
-Received: from ug-out-1314.google.com ([66.249.92.168])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lydianknight@gmail.com>) id 1IdKBl-0001c1-CP
-	for grub-devel@gnu.org; Thu, 04 Oct 2007 02:28:01 -0400
-Received: by ug-out-1314.google.com with SMTP id m4so308309uge
-	for <grub-devel@gnu.org>; Wed, 03 Oct 2007 23:27:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:subject:from:to:content-type:date:message-id:mime-version:x-mailer:content-transfer-encoding;
-	bh=FiDHwX4BYOgS0LYdCdjxEg3PP7N3JlvLDVsdixK6Xkc=;
-	b=CjhOTY4CUZmQ8ohCi2/gnS+MTzEVfoAI5kP7kvEa/OArgLoUzyXPzS74T2joab7kVc2YSzMJheGAq5jU7WtI2/NGODAGNpJXcNN85+7TM9pR7JZdhKABPkdGB68Klv3cpjYzAYZxBiuNDKZR2W5+aPDVnHRBnNYGvreRttdaVFs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:subject:from:to:content-type:date:message-id:mime-version:x-mailer:content-transfer-encoding;
-	b=SSelV/cMFEmKfqkRjrivMuEvnJp9KJKlKU1RplGd+laSEeYl/I25sGkAoxHP0sgQejeYxOMEYs/i2pUlT1dhBGrwjIWwFYyZwZBUDNS30yy0wN5MF8XdIarhDXpfWwe0bJwl7awCyImE/X+5sfEFN4v3BGscRDdh1PgtxO25cxQ=
-Received: by 10.66.243.4 with SMTP id q4mr1597124ugh.1191479279488;
-	Wed, 03 Oct 2007 23:27:59 -0700 (PDT)
-Received: from ?192.168.1.20? ( [88.11.140.240])
-	by mx.google.com with ESMTPS id g30sm5939567ugd.2007.10.03.23.27.57
-	(version=SSLv3 cipher=RC4-MD5); Wed, 03 Oct 2007 23:27:58 -0700 (PDT)
-From: Julio Meca Hansen <lydianknight@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IdQUd-000146-2q
+	for grub-devel@gnu.org; Thu, 04 Oct 2007 09:11:55 -0400
+Received: from web28104.mail.ukl.yahoo.com ([217.146.182.124])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <myfreneticvisions-grub@yahoo.it>) id 1IdQUc-0001gb-G2
+	for grub-devel@gnu.org; Thu, 04 Oct 2007 09:11:54 -0400
+Received: (qmail 10547 invoked by uid 60001); 4 Oct 2007 13:11:53 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.it;
+	h=X-YMail-OSG:Received:Date:From:Reply-To:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID;
+	b=5aKI6F4l+gwy96fhKjAPi71V5k1Xc17n64pLlX8V08uCc5+vNG17WCj7RSTACUXJxGKcprlvBzjFiQlnDmrmsxaMWlVvbpNiQs2tRhy6a7TSG4uYuU/K+wY/rTPulKOi3btu6cDYwtSbI91m7NTT3dlRQoUDS5vGDmd0VwyD2Tw=;
+X-YMail-OSG: 5L.BRsQVM1kmgn5bpNrSHy2LDKo_emYHb4VdLdb0hKbfc5aqgG75eFf0Rh4UQ_fD2dGH3oyydJ0pO.Spi8WVQDMyBryTCQhzXA--
+Received: from [149.132.177.66] by web28104.mail.ukl.yahoo.com via HTTP;
+	Thu, 04 Oct 2007 15:11:53 CEST
+Date: Thu, 4 Oct 2007 15:11:53 +0200 (CEST)
+From: <myfreneticvisions-grub@yahoo.it>
 To: grub-devel@gnu.org
-Content-Type: text/plain
-Date: Thu, 04 Oct 2007 08:28:51 +0200
-Message-Id: <1191479331.2427.0.camel@mobile.box.org>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.10.1 
-Content-Transfer-Encoding: 7bit
-X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: multiboot code asking for stubs-32.h under x86-64?
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="0-726643325-1191503513=:10540"
+Content-Transfer-Encoding: 8bit
+Message-ID: <507931.10540.qm@web28104.mail.ukl.yahoo.com>
+X-Detected-Kernel: FreeBSD 4.7-5.2 (or MacOS X 10.2-10.4) (2)
+Subject: how does trusted grub work
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,39 +42,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Oct 2007 06:28:03 -0000
+X-List-Received-Date: Thu, 04 Oct 2007 13:11:57 -0000
 
-Hi,
+--0-726643325-1191503513=:10540
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
 
-I'm trying to compile grub2 from a cvs tarball but while it's compiling
-the code it stops at the multiboot subdirectory producing an error
-refered to not finding stubs-32.h, but I'm not compiling grub2 for i386,
-not even x86-64 in biarch mode, but x86-64 in pure mode, without *ANY*
-kind of 32bit library
+hello everyone
 
-The steps I used to try to compile grub2 are the following:
+i don't know if this is the better place to post my question...whatever..i try...
 
-cat > config.cache < "EOF"
-grub_cv_check_edata_symbol=yes
-grub_cv_check_end_symbol=yes
-grub_cv_check_uscore_edata_symbol=yes
-grub_cv_check_uscore_end_symbol=yes
-grub_cv_check_uscore_start_symbol=yes
-grub_cv_check_uscore_uscore_bss_start_symbol=yes
-grub_cv_i386_check_nested_functions=no
-EOF
+i'm studying the TPM chip in the Trusted/Secure  boot for my stage!
+i red some pages from
 
-./configure --prefix=/usr --cache-file=config.cache
-make
-make install
+https://prosec.trust.rub.de/trusted_grub_details.html#howdoesitwork
 
-How can I cleanly compile grub2 without this error? grub-1.95 compiles
-just fine, but not the cvs version, so something must have changed since
-that... and 1.95 doesn't serve well my purpose as, if I recall
-correctly, you mentioned something in the previous month threads about
-1.95 not supporting the journal on an ext3 partition? or does it work?
+ about implementation of trusted grub and i think that that is what i'm looking for!
+i have few question to you about how does it works and how i have to use it!
+i am using Kubuntu, i have grub loader and the Intel Tpm chip version 1.2.
+the chip has already an Endorsement Key so i don't have to create it!
 
-Julio
+1st list of questions:
+the steps of your trusted grub are:
 
+-after the reset, the processor loades the bios(question: in this step,does the cpu calls the tpm to measure the bios?? )
+
+-bios execute the POST (Power On Self Test) to ensure that every components are ok, then measures the first part of grub, the stage 1 in the Master boot Of record, (question: is the bios to call it or is the TPM that in the first step controls the stage 1 after the bios measurement ??)if it has the same digest as the one stored in the pcr 4 it passes the test, so the bios loades it and transfer the execution to it
+
+-the stage 1 measures the digest of stage  part 1 (why the stage 2 has two parts? i don't understand..) stored somewhere in the hard disk and if it is the same of the one stored in PCR 8 it passes the test and load it
+
+-the stage 2 part 1 measures the stage 2 part 2 and if it pass the test it will be loaded and transfer the control to it
+
+-stage 2 part 2 shows the different O.S. installed and let the user to select what he wants to load, after that it measures the sha1 of kernel of the selected S.O. with its initrd and modules (all together right?) and if it is the same of the one stored in PCR 14 it transfer control to the O.S.
+
+-optional: stage 2 can measures the sha1 of some files that i need to be trusted (example: /etc/passwd) and it compares the digest with the one stored in PCR 13 (and if i have more than 1 file it compares the digest of all files together with the one present in some PCR..which one? ) 
+
+-trusted grub has finished
+    
+all these steps are repeated always at every boot?
+when does TPM ask the PubEk? and how does it use it? it uses to encrypt the sha1 result that is sent to the tpm? if so...the TPM decrypt the sha1 and compares it to the one that it has stored previously? what does it return? how Trusted grub understand that it's all ok?
+
+how i have to store the sha1 of stage1, stage2 part1 part2 and so on.. in PCRs? when i have to do it? in the O.S. loaded with some application that can comunicate with the TPM to set up it?
+
+i tried to install yout patch but i have the gcc 4.1 and the 3.4 installed, i red that i need the 3.X ... so... how i can use the gcc version 3.X?
+
+that's all...
+
+please...help me...
+
+       
+---------------------------------
+
+---------------------------------
+L'email della prossima generazione? Puoi averla con la nuova Yahoo! Mail
+--0-726643325-1191503513=:10540
+Content-Type: text/html; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
+
+hello everyone<br><br>i don't know if this is the better place to post my question...whatever..i try...<br><br>i'm studying the TPM chip in the Trusted/Secure&nbsp; boot for my stage!<br>i red some pages from<br><br>https://prosec.trust.rub.de/trusted_grub_details.html#howdoesitwork<br><br>&nbsp;about implementation of trusted grub and i think that that is what i'm looking for!<br>i have few question to you about how does it works and how i have to use it!<br>i am using Kubuntu, i have grub loader and the Intel Tpm chip version 1.2.<br>the chip has already an Endorsement Key so i don't have to create it!<br><br>1st list of questions:<br>the steps of your trusted grub are:<br><br>-after the reset, the processor loades the bios(question: in this step,does the cpu calls the tpm to measure the bios?? )<br><br>-bios execute the POST (Power On Self Test) to ensure that every components are ok, then measures the first part of grub, the stage 1 in the Master boot Of record,
+ (question: is the bios to call it or is the TPM that in the first step controls the stage 1 after the bios measurement ??)if it has the same digest as the one stored in the pcr 4 it passes the test, so the bios loades it and transfer the execution to it<br><br>-the stage 1 measures the digest of stage&nbsp; part 1 (why the stage 2 has two parts? i don't understand..) stored somewhere in the hard disk and if it is the same of the one stored in PCR 8 it passes the test and load it<br><br>-the stage 2 part 1 measures the stage 2 part 2 and if it pass the test it will be loaded and transfer the control to it<br><br>-stage 2 part 2 shows the different O.S. installed and let the user to select what he wants to load, after that it measures the sha1 of kernel of the selected S.O. with its initrd and modules (all together right?) and if it is the same of the one stored in PCR 14 it transfer control to the O.S.<br><br>-optional: stage 2 can measures the sha1 of some files that i
+ need to be trusted (example: /etc/passwd) and it compares the digest with the one stored in PCR 13 (and if i have more than 1 file it compares the digest of all files together with the one present in some PCR..which one? ) <br><br>-trusted grub has finished<br>&nbsp;&nbsp;&nbsp; <br>all these steps are repeated always at every boot?<br>when does TPM ask the PubEk? and how does it use it? it uses to encrypt the sha1 result that is sent to the tpm? if so...the TPM decrypt the sha1 and compares it to the one that it has stored previously? what does it return? how Trusted grub understand that it's all ok?<br><br>how i have to store the sha1 of stage1, stage2 part1 part2 and so on.. in PCRs? when i have to do it? in the O.S. loaded with some application that can comunicate with the TPM to set up it?<br><br>i tried to install yout patch but i have the gcc 4.1 and the 3.4 installed, i red that i need the 3.X ... so... how i can use the gcc version 3.X?<br><br>that's
+ all...<br><br>please...help me...<br><p>&#32;
+
+
+
+      <hr size=1><font face="Arial" size="2"><hr size=1><font face="Arial" size="2">L'email della prossima generazione? Puoi averla con la <a href="http://us.rd.yahoo.com/mail/it/taglines/hotmail/nowyoucan/nextgen/*http://it.docs.yahoo.com/nowyoucan.html">nuova Yahoo! Mail</a></font>
+--0-726643325-1191503513=:10540--
 
 
