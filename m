@@ -1,43 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Idlr0-0000qk-8R
-	for mharc-grub-devel@gnu.org; Fri, 05 Oct 2007 08:00:26 -0400
+	id 1IdmKD-0003UD-2M
+	for mharc-grub-devel@gnu.org; Fri, 05 Oct 2007 08:30:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Idlqw-0000i4-C9
-	for grub-devel@gnu.org; Fri, 05 Oct 2007 08:00:22 -0400
+	id 1IdmK9-0003SH-38
+	for grub-devel@gnu.org; Fri, 05 Oct 2007 08:30:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Idlqp-0000aj-CW
-	for grub-devel@gnu.org; Fri, 05 Oct 2007 08:00:18 -0400
+	id 1IdmK7-0003Rb-C0
+	for grub-devel@gnu.org; Fri, 05 Oct 2007 08:30:31 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Idlqp-0000aM-24
-	for grub-devel@gnu.org; Fri, 05 Oct 2007 08:00:15 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IdmK6-0003RK-UD
+	for grub-devel@gnu.org; Fri, 05 Oct 2007 08:30:30 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Idlqo-0006rK-9K
-	for grub-devel@gnu.org; Fri, 05 Oct 2007 08:00:14 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IdmK6-0007Ei-FW
+	for grub-devel@gnu.org; Fri, 05 Oct 2007 08:30:30 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Idlqm-0005MO-Pb
-	for grub-devel@gnu.org; Fri, 05 Oct 2007 14:00:13 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IdmK5-0005Q1-2e
+	for grub-devel@gnu.org; Fri, 05 Oct 2007 14:30:29 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IdlqS-0000or-Fm
-	for grub-devel@gnu.org; Fri, 05 Oct 2007 13:59:52 +0200
-Date: Fri, 5 Oct 2007 13:59:52 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1IdmJk-000132-Di
+	for grub-devel@gnu.org; Fri, 05 Oct 2007 14:30:08 +0200
+Date: Fri, 5 Oct 2007 14:30:08 +0200
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071005115952.GA32297@thorin>
-References: <1191479331.2427.0.camel@mobile.box.org>
-	<20071004205358.GC23726@thorin>
-	<1191534607.2586.5.camel@mobile.box.org>
+To: grub-devel@gnu.org
+Message-ID: <20071005123008.GA3916@thorin>
+References: <20071005095948.GA27825@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1191534607.2586.5.camel@mobile.box.org>
+In-Reply-To: <20071005095948.GA27825@thorin>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-Detected-Kernel: Genre and OS details not recognized.
-Subject: Re: multiboot code asking for stubs-32.h under x86-64?
+Subject: Re: [PATCH] do not require that device is a partition
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,31 +48,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Oct 2007 12:00:25 -0000
+X-List-Received-Date: Fri, 05 Oct 2007 12:30:34 -0000
 
-On Thu, Oct 04, 2007 at 11:50:07PM +0200, Julio Meca Hansen wrote:
-> hmm... a regression test? but... the only thing that's not behaving
-> properly in my almost-fully-compiled system is the search for
-> stubs-32.h, I suppose the correct behaviour would be to search just for
-> stubs.h or in the excessive case, for stubs-64.h, but as I have a pure64
-> system there's not any presence of 32bit libraries...
-> 
-> anyway... if grub-1.95 can support journaled ext3 filesystems, it would
-> suffice to me, but I'm not sure and I was quite afraid of messing
-> something...
-> 
-> to be honest, I'm not much of an experienced programmer in linux and
-> performing a regression tests looks like a bit difficult, and you're
-> refering to wine instructions, but my system, to be clear... just needs
-> grub2 in order to obtain the 'stage 1' system status, that's...
-> 
-> just pure console linux, no aditional libraries, not any kind of X
-> server, no desktop, and so on... so I need this step successfully
-> fulfilled
+On Fri, Oct 05, 2007 at 11:59:48AM +0200, Robert Millan wrote:
+> -  else if (! dev->disk || ! dev->disk->has_partitions || dev->disk->partition)
+> +  else
 
-Why are you compiling GRUB in 64-bit mode then?  It's not supported yet.
+Actually, the idea behind this check seems to be that if the device is a
+disk, we only want to probe for filesystems if it has no partitions.
 
-Doesn't the build system automaticaly ressort to 32-bit build for you?
+The problem with this is that filesystems in general don't garantee us that
+the first 512 bytes aren't filled with information that, to the MBR partition
+table parser, is seen as garbage and results in undefined partition layout.
+
+I think disk->has_partitions as a whole is flawed for this reason.  Should we
+get rid of it?
 
 -- 
 Robert Millan
