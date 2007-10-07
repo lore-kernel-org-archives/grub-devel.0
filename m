@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IeG5H-0007Ll-SR
-	for mharc-grub-devel@gnu.org; Sat, 06 Oct 2007 16:17:11 -0400
+	id 1IeYH4-0004sd-DF
+	for mharc-grub-devel@gnu.org; Sun, 07 Oct 2007 11:42:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IeG5G-0007LE-8a
-	for grub-devel@gnu.org; Sat, 06 Oct 2007 16:17:10 -0400
+	id 1IeYH2-0004sC-FY
+	for grub-devel@gnu.org; Sun, 07 Oct 2007 11:42:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IeG5E-0007KU-QD
-	for grub-devel@gnu.org; Sat, 06 Oct 2007 16:17:09 -0400
+	id 1IeYH1-0004ru-Cn
+	for grub-devel@gnu.org; Sun, 07 Oct 2007 11:42:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IeG5E-0007KR-H4
-	for grub-devel@gnu.org; Sat, 06 Oct 2007 16:17:08 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IeYH1-0004rr-2x
+	for grub-devel@gnu.org; Sun, 07 Oct 2007 11:42:31 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IeG5E-00070r-Br
-	for grub-devel@gnu.org; Sat, 06 Oct 2007 16:17:08 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IeYH0-0004cv-VG
+	for grub-devel@gnu.org; Sun, 07 Oct 2007 11:42:31 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IeG5C-0000Q5-Vf
-	for grub-devel@gnu.org; Sat, 06 Oct 2007 22:17:07 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IeYGy-0003sQ-Rk
+	for grub-devel@gnu.org; Sun, 07 Oct 2007 17:42:29 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IeG4q-0002D9-IK
-	for grub-devel@gnu.org; Sat, 06 Oct 2007 22:16:44 +0200
-Date: Sat, 6 Oct 2007 22:16:44 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1IeYGa-00028J-K9
+	for grub-devel@gnu.org; Sun, 07 Oct 2007 17:42:04 +0200
+Date: Sun, 7 Oct 2007 17:42:04 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-Message-ID: <20071006201644.GA8454@thorin>
-References: <20071005095948.GA27825@thorin> <20071005123008.GA3916@thorin>
+Message-ID: <20071007154204.GA8149@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/mixed; boundary="xHFwDpU9dbj6ez1V"
 Content-Disposition: inline
-In-Reply-To: <20071005123008.GA3916@thorin>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-Detected-Kernel: Genre and OS details not recognized.
-Subject: Re: [PATCH] do not require that device is a partition
+Subject: [PATCH] bring initial context to a known state
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,29 +46,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Oct 2007 20:17:10 -0000
+X-List-Received-Date: Sun, 07 Oct 2007 15:42:33 -0000
 
-On Fri, Oct 05, 2007 at 02:30:08PM +0200, Robert Millan wrote:
-> On Fri, Oct 05, 2007 at 11:59:48AM +0200, Robert Millan wrote:
-> > -  else if (! dev->disk || ! dev->disk->has_partitions || dev->disk->partition)
-> > +  else
-> 
-> Actually, the idea behind this check seems to be that if the device is a
-> disk, we only want to probe for filesystems if it has no partitions.
-> 
-> The problem with this is that filesystems in general don't garantee us that
-> the first 512 bytes aren't filled with information that, to the MBR partition
-> table parser, is seen as garbage and results in undefined partition layout.
-> 
-> I think disk->has_partitions as a whole is flawed for this reason.  Should we
-> get rid of it?
 
-Thinking again, from GRUB POV we can't really tell wether the partition table
-or the filesystem is right in this situation, so I would suggest to just not
-use this in this particular check, but leave has_partitions as is, since it has
-its purpose.
+--xHFwDpU9dbj6ez1V
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Any comments?
+
+When GRUB starts initial_context is in an unknown state.  This can lead to
+GRUB detecting bogus variables from it.  Attached patch zeroes that struct
+during initialisation to avoid that.
 
 -- 
 Robert Millan
@@ -78,5 +64,49 @@ Robert Millan
 <GPLv2> I know my rights; I want my phone call!
 <DRM> What use is a phone call, if you are unable to speak?
 (as seen on /.)
+
+--xHFwDpU9dbj6ez1V
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="env_init.diff"
+
+2007-10-07  Robert Millan  <rmh@aybabtu.com>
+
+	* kern/env.c (grub_env_init): New function.  Set initial_context
+	struct to zero.
+	* kern/main.c (grub_main): Call grub_env_init() after
+	grub_machine_init().
+
+diff -ur grub2/kern/env.c grub2.env_init/kern/env.c
+--- grub2/kern/env.c	2007-07-22 01:32:26.000000000 +0200
++++ grub2.env_init/kern/env.c	2007-10-07 17:36:44.000000000 +0200
+@@ -47,6 +47,13 @@
+ /* The current context.  */
+ static struct grub_env_context *current_context = &initial_context;
+ 
++/* Bring initial context to a known state.  */
++void
++grub_env_init ()
++{
++  grub_memset (&initial_context, 0, sizeof(initial_context));
++}
++
+ /* Return the hash representation of the string S.  */
+ static unsigned int
+ grub_env_hashval (const char *s)
+diff -ur grub2/kern/main.c grub2.env_init/kern/main.c
+--- grub2/kern/main.c	2007-07-22 01:32:26.000000000 +0200
++++ grub2.env_init/kern/main.c	2007-10-07 17:36:44.000000000 +0200
+@@ -112,6 +112,9 @@
+   /* First of all, initialize the machine.  */
+   grub_machine_init ();
+ 
++  /* Initialize context.  */
++  grub_env_init ();
++
+   /* Hello.  */
+   grub_setcolorstate (GRUB_TERM_COLOR_HIGHLIGHT);
+   grub_printf ("Welcome to GRUB!\n\n");
+
+--xHFwDpU9dbj6ez1V--
 
 
