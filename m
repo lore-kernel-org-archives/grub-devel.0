@@ -1,40 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IfdIH-00049J-7m
-	for mharc-grub-devel@gnu.org; Wed, 10 Oct 2007 11:16:17 -0400
+	id 1IfdSi-0002Ep-Hk
+	for mharc-grub-devel@gnu.org; Wed, 10 Oct 2007 11:27:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IfdIF-00047Z-0I
-	for grub-devel@gnu.org; Wed, 10 Oct 2007 11:16:15 -0400
+	id 1IfdSg-0002C9-9O
+	for grub-devel@gnu.org; Wed, 10 Oct 2007 11:27:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IfdIC-00045O-9Y
-	for grub-devel@gnu.org; Wed, 10 Oct 2007 11:16:13 -0400
+	id 1IfdSe-0002BC-Hi
+	for grub-devel@gnu.org; Wed, 10 Oct 2007 11:27:01 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IfdIC-00045J-4a
-	for grub-devel@gnu.org; Wed, 10 Oct 2007 11:16:12 -0400
-Received: from wa-out-1112.google.com ([209.85.146.182])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <morgoth6@gmail.com>) id 1IfdI6-00077k-Fe
-	for grub-devel@gnu.org; Wed, 10 Oct 2007 11:16:11 -0400
-Received: by wa-out-1112.google.com with SMTP id k34so277809wah
-	for <grub-devel@gnu.org>; Wed, 10 Oct 2007 08:15:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=Ls0YqLIZ5fb/WNrE9Hl9UDNiAi9JFq9KQVyhzVVeyus=;
-	b=b+cEwfsc7RKpmRiao845kRE3d2xUr9+jmmGhri5giZX6sceDm5kJWjcRt3pjabh5ZgbHk4pS0hG+6i2Sc46qrsBmDy6VOXRwsYdU8UPaRLWwKBdVyHlg2XcNlbfn6gZqxkLUsNROmv3M+76mk8lVzOuRo9I+JWQdQPFj0cra4PM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=oS8o77IDzwk0ZCd+p2zJqAzjF1EKMpzDao924KlUUOgiF5qhNDB5COav6gJSCDLrgpMY5xfb0GG9C3Sx129tPdBkBHzQ0FkciiDAexLPxNtx/qXHKmWyWouG+JNLq8m6eJIdWRYbzscpjEMJNpGaZ2ZplXqPW51z25XT0CnHnRM=
-Received: by 10.115.90.1 with SMTP id s1mr928974wal.1192029319362;
-	Wed, 10 Oct 2007 08:15:19 -0700 (PDT)
-Received: by 10.114.26.2 with HTTP; Wed, 10 Oct 2007 08:15:19 -0700 (PDT)
-Message-ID: <8a2a06bb0710100815g5facd8eeyf836034b8b450447@mail.gmail.com>
-Date: Wed, 10 Oct 2007 17:15:19 +0200
-From: "Marcin Kurek" <morgoth6@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IfdSe-0002B9-CD
+	for grub-devel@gnu.org; Wed, 10 Oct 2007 11:27:00 -0400
+Received: from web28107.mail.ukl.yahoo.com ([217.146.182.127])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <myfreneticvisions-grub@yahoo.it>) id 1IfdSd-0001RL-SH
+	for grub-devel@gnu.org; Wed, 10 Oct 2007 11:27:00 -0400
+Received: (qmail 12318 invoked by uid 60001); 10 Oct 2007 15:26:58 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.it;
+	h=X-YMail-OSG:Received:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID;
+	b=WQdFJEahYvkdgifPcEvHnqp6xKY/dx4nOkNWDtKjrp019yYlxiYkJLh0Gmbx9pf7XAHRYT4DoisqU1WBkhR5HmCYovt3BOZ75BrFZnTDf3BMo/pyn7IdNcd3oa2aYJuON4FcHm8wq0wYO9wqwcSW48xTZPs05Mce5kINDNwI1io=;
+X-YMail-OSG: 51x8RncVM1mHNeDESYi1BTPAnUAbhrj3S2kAx__.HaPI0Pz2s7Zv83mxoMjDbRcdMGZELRDYv8G5r16EQyGWP_7LhIqWrZSGMQ--
+Received: from [82.84.85.180] by web28107.mail.ukl.yahoo.com via HTTP;
+	Wed, 10 Oct 2007 17:26:58 CEST
+Date: Wed, 10 Oct 2007 17:26:58 +0200 (CEST)
+From: <myfreneticvisions-grub@yahoo.it>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <8a2a06bb0710100815g5facd8eeyf836034b8b450447@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_5390_13847655.1192029319368"
-X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: [PATCH] Workaround for grub_ofdisk_read()
+Content-Type: multipart/alternative; boundary="0-1866380878-1192030018=:11464"
+Content-Transfer-Encoding: 8bit
+Message-ID: <738985.11464.qm@web28107.mail.ukl.yahoo.com>
+X-Detected-Kernel: FreeBSD 4.7-5.2 (or MacOS X 10.2-10.4) (2)
+Subject: help to understand grub steps
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,40 +43,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Oct 2007 15:16:15 -0000
+X-List-Received-Date: Wed, 10 Oct 2007 15:27:02 -0000
 
-------=_Part_5390_13847655.1192029319368
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+--0-1866380878-1192030018=:11464
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
 
-Hell[o]
+hello everyone!
+  i have a few questions about grub steps!
+  i know that when i start the pc:
+  1-the cpu loads the bios
+  2-bios controls that every component is functional and loads the stage 1 that is stored in the MBR
+  3-stage 1 loads the stage 2 that is stored somewhere in the hd
+  4-stage 2 show to the user the Operating systems available and let the user select the one he wants, then it loads Kernel, initrd and other stuf related to the OS selected.
+   
+  these steps are right?
+   
+  i know that exists also a stage 1.5 placed after the bios step
+   
+  2-bios loads stage 1.5 when the stage 1 stored in MBR is not available (why not?), stage 1.5 is located exactly after the MBR and once loaded it reads and load the stage 2 and so on...
+   
+  is it right?
+  tnx for your support!
+  karmo
 
-When testing grub on Pegasos 1 machine I was hit by quite weird
-problem when reading partition table. It seems my friends firmware
-version do not set status to 0 after grub_ieee1275_read() even if the
-read was fine.
+       
+---------------------------------
 
-Attached patch fixed the problem.
+---------------------------------
+L'email della prossima generazione? Puoi averla con la nuova Yahoo! Mail
+--0-1866380878-1192030018=:11464
+Content-Type: text/html; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
 
--- 
---- Marcin 'Morgoth' Kurek ---
+<div>hello everyone!</div>  <div>i have a few questions about grub steps!</div>  <div>i know that when i start the pc:</div>  <div>1-the cpu loads the bios</div>  <div>2-bios controls that every component is functional and loads the stage 1 that is stored in the MBR</div>  <div>3-stage 1 loads the stage 2 that is stored somewhere in the hd</div>  <div>4-stage 2 show to the user the Operating systems available and let the user select the one he wants, then it loads Kernel, initrd and other stuf related to the OS selected.</div>  <div>&nbsp;</div>  <div>these steps are right?</div>  <div>&nbsp;</div>  <div>i know that exists also a stage 1.5 placed after the bios step</div>  <div>&nbsp;</div>  <div>2-bios loads stage 1.5 when the&nbsp;stage 1 stored in MBR is not available (why not?), stage 1.5 is located exactly after the MBR and once loaded it reads and load the stage 2 and so on...</div>  <div>&nbsp;</div>  <div>is it right?</div>  <div>tnx for your support!</div> 
+ <div>karmo</div><p>&#32;
 
-------=_Part_5390_13847655.1192029319368
-Content-Type: text/x-patch; name="grub2-ieee1275-fix-read.patch"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="grub2-ieee1275-fix-read.patch"
-X-Attachment-Id: f_f7lzh0d8
 
-ZGlmZiAtdXJOIGdydWIyLm9yZy9kaXNrL2llZWUxMjc1L29mZGlzay5jIGdydWIyL2Rpc2svaWVl
-ZTEyNzUvb2ZkaXNrLmMKLS0tIGdydWIyLm9yZy9kaXNrL2llZWUxMjc1L29mZGlzay5jCTIwMDct
-MDctMjIgMDE6MzI6MjAuMDAwMDAwMDAwICswMjAwCisrKyBncnViMi9kaXNrL2llZWUxMjc1L29m
-ZGlzay5jCTIwMDctMTAtMDcgMjI6NTU6NDguMDAwMDAwMDAwICswMjAwCkBAIC0xMjQsNyArMTI0
-LDcgQEAKIGdydWJfb2ZkaXNrX3JlYWQgKGdydWJfZGlza190IGRpc2ssIGdydWJfZGlza19hZGRy
-X3Qgc2VjdG9yLAogCQkgIGdydWJfc2l6ZV90IHNpemUsIGNoYXIgKmJ1ZikKIHsKLSAgZ3J1Yl9z
-c2l6ZV90IHN0YXR1cywgYWN0dWFsOworICBncnViX3NzaXplX3Qgc3RhdHVzID0gMCwgYWN0dWFs
-ID0gMDsKICAgdW5zaWduZWQgbG9uZyBsb25nIHBvczsKIAogICBncnViX2RwcmludGYgKCJkaXNr
-IiwK
-------=_Part_5390_13847655.1192029319368--
+
+      <hr size=1><font face="Arial" size="2"><hr size=1><font face="Arial" size="2">L'email della prossima generazione? Puoi averla con la <a href="http://us.rd.yahoo.com/mail/it/taglines/hotmail/nowyoucan/nextgen/*http://it.docs.yahoo.com/nowyoucan.html">nuova Yahoo! Mail</a></font>
+--0-1866380878-1192030018=:11464--
 
 
