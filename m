@@ -1,52 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IfjYq-0003hs-VZ
-	for mharc-grub-devel@gnu.org; Wed, 10 Oct 2007 17:57:49 -0400
+	id 1IfsqA-0000nY-Bb
+	for mharc-grub-devel@gnu.org; Thu, 11 Oct 2007 03:52:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IfjYo-0003hX-TK
-	for grub-devel@gnu.org; Wed, 10 Oct 2007 17:57:46 -0400
+	id 1Ifsq8-0000l5-MV
+	for grub-devel@gnu.org; Thu, 11 Oct 2007 03:52:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IfjYo-0003hI-FE
-	for grub-devel@gnu.org; Wed, 10 Oct 2007 17:57:46 -0400
+	id 1Ifsq7-0000jj-UH
+	for grub-devel@gnu.org; Thu, 11 Oct 2007 03:52:16 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IfjYo-0003hF-6u
-	for grub-devel@gnu.org; Wed, 10 Oct 2007 17:57:46 -0400
-Received: from nz-out-0506.google.com ([64.233.162.233])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <morgoth6@gmail.com>) id 1IfjYn-0008EM-Qm
-	for grub-devel@gnu.org; Wed, 10 Oct 2007 17:57:45 -0400
-Received: by nz-out-0506.google.com with SMTP id f1so271023nzc
-	for <grub-devel@gnu.org>; Wed, 10 Oct 2007 14:57:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=ft8XuZCn0jA0xnR5ZM29sJtClY2xhV47iYTh2osp8/U=;
-	b=pdJgdBDouTFzHI9oXmn05Hv9zHSwy6HFHQYU62fiC715ZUpJyRDFqp89sUJxdrMig6bNdlPoBtpYg++Ed0Vp1xWLn6L4XcMXG2TgDDCkjLDyK9PV7iGMZprL6ll3CppBpNfxGMAEywomkvHy8OD66Xbj9yCMvbM/Q7hzuXtXLRo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=l/T32aslSZDFwaSaPqyaiWc2EIzmMyToi7RoQyqrel8z5A5qT9x1MNJxRLWXCk48G1PGmDsdD25dClQemVOLUIYzWiZveOad55IatFjxN30LT15vm23eGfhhIn2aHv9ignhE43cSbYL6bWEx9DH0ohghfZ/uAwmaC5sXsIkDCtQ=
-Received: by 10.114.80.4 with SMTP id d4mr1333387wab.1192053464305;
-	Wed, 10 Oct 2007 14:57:44 -0700 (PDT)
-Received: by 10.114.26.2 with HTTP; Wed, 10 Oct 2007 14:57:44 -0700 (PDT)
-Message-ID: <8a2a06bb0710101457g5b3e4a19v65025a0e017f3d73@mail.gmail.com>
-Date: Wed, 10 Oct 2007 23:57:44 +0200
-From: "Marcin Kurek" <morgoth6@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20071010191910.GA26777@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ifsq7-0000jX-NB
+	for grub-devel@gnu.org; Thu, 11 Oct 2007 03:52:15 -0400
+Received: from web28109.mail.ukl.yahoo.com ([217.146.182.129])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <myfreneticvisions-grub@yahoo.it>) id 1Ifsq7-0004K4-2T
+	for grub-devel@gnu.org; Thu, 11 Oct 2007 03:52:15 -0400
+Received: (qmail 6328 invoked by uid 60001); 11 Oct 2007 07:25:33 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.it;
+	h=X-YMail-OSG:Received:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID;
+	b=zM6UpFObaGMwP16cK0CYrYRtGL+/U3JzdFAED58OlKx13hPNNZkTcqUSAthkEKf5mLZjHDt+yEHsjWCr23LrQ/F2b1AU9/DCh8SAumDczvvFvAoCQqQl/aP90/FGT2MBJUjz+wZADybtxaDBDoz90rZSO8DBSEfB6rxcE9GsrYg=;
+X-YMail-OSG: LKIgY0gVM1laBjDC0kyGLOuVmYRx5S4NQjGGdtT.KJrX4cuDUVMEdEj7SGYDhtbGnJu0rSKbWMDcKVFTfd2HOU4GD3ICQ2SWeA--
+Received: from [149.132.177.66] by web28109.mail.ukl.yahoo.com via HTTP;
+	Thu, 11 Oct 2007 09:25:33 CEST
+Date: Thu, 11 Oct 2007 09:25:33 +0200 (CEST)
+From: <myfreneticvisions-grub@yahoo.it>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <470CF323.5000109@draigBrady.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <8a2a06bb0710010357u142f6ba4gb053afde829f0f39@mail.gmail.com>
-	<20071001123345.GB20428@thorin>
-	<8a2a06bb0710011114l5cc66483vc27b0b83eb3395e1@mail.gmail.com>
-	<20071001183927.GA10233@thorin>
-	<8a2a06bb0710011243m38ac71a0t463b6ea56ff19e78@mail.gmail.com>
-	<20071002213942.GC29487@thorin>
-	<8a2a06bb0710031633v55549654v9184c3a460c202f5@mail.gmail.com>
-	<20071004205038.GB23726@thorin>
-	<8a2a06bb0710100811m41e08028t2404090a4d9a91b9@mail.gmail.com>
-	<20071010191910.GA26777@thorin>
-X-Detected-Kernel: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fixed ieee1275 console
+Content-Type: multipart/alternative; boundary="0-326099634-1192087533=:5471"
+Content-Transfer-Encoding: 8bit
+Message-ID: <818268.5471.qm@web28109.mail.ukl.yahoo.com>
+X-Detected-Kernel: FreeBSD 4.7-5.2 (or MacOS X 10.2-10.4) (2)
+Subject: Re: help to understand grub steps
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,64 +43,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Oct 2007 21:57:47 -0000
+X-List-Received-Date: Thu, 11 Oct 2007 07:52:17 -0000
 
-Hell[o]
+--0-326099634-1192087533=:5471
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
 
-> Caught you! ;-)
+hi Pàdraig!
+tnx for your answer! your link it's very useful!
+but now i have other questions:
+why does bios need to load first stage 1 in the mbr?can't it load directly stage 1.5 since it knows where is the boot filesystems?
 
-Holy shit. Lesson one take one more look at diff before send it :)
 
-> I know it seems burdensome, but please can you split this in three patches, one
-> for each fix?  Then it's easier to review just one and say "this is good", and
-> also easier to figure out why every hunk was done (since one knows what we're
-> trying to archieve).
+Pádraig Brady <P@draigBrady.com> ha scritto: myfreneticvisions-grub@yahoo.it wrote:
+> hello everyone!
+> i have a few questions about grub steps!
+> i know that when i start the pc:
+> 1-the cpu loads the bios
+> 2-bios controls that every component is functional and loads the stage 1
+> that is stored in the MBR
+> 3-stage 1 loads the stage 2 that is stored somewhere in the hd
+> 4-stage 2 show to the user the Operating systems available and let the
+> user select the one he wants, then it loads Kernel, initrd and other
+> stuf related to the OS selected.
+>  
+> these steps are right?
+>  
+> i know that exists also a stage 1.5 placed after the bios step
+>  
+> 2-bios loads stage 1.5 when the stage 1 stored in MBR is not available
+> (why not?), stage 1.5 is located exactly after the MBR and once loaded
+> it reads and load the stage 2 and so on...
+>  
+> is it right?
 
-Hmmm, I can try, but generaly splitting this fix has only a little
-sense as all of these patches depends on each other. Anyway I will
-send splited patches tommorow.
+This might help:
+http://www.pixelbeat.org/docs/disk/
 
-> > +      /* It seems no cls escape is available then simulate it using \n flood */
-> > +      int x = (grub_ofconsole_height * 2) - grub_curr_y;
->
-> Maybe this would be easier to understand as "(grub_ofconsole_height -
-> grub_curr_y) + grub_ofconsole_height".  What do others think? :-)
+Pádraig.
 
-Hmmm, good point looks better IMHO.
 
-> Nice.  On which firmware variants did you try this?  I can try efika (stock
-> firmware) if you haven't yet.
+_______________________________________________
+Grub-devel mailing list
+Grub-devel@gnu.org
+http://lists.gnu.org/mailman/listinfo/grub-devel
 
-I tired on Pegasos 1 with ancient OF revision, Pegasos 2 with Sven
-unofficial one and Efika and it works in all cases.
 
-> In your code there's a condition in which _serial is set to 0 and _fb is
-> left unset (as 0).  Is this intended?  Sounds like a bug.
+       
+---------------------------------
 
-Not this is not a bug. We can heve 3 cases here:
+---------------------------------
+L'email della prossima generazione? Puoi averla con la nuova Yahoo! Mail
+--0-326099634-1192087533=:5471
+Content-Type: text/html; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
 
-1) True serial console. In this case  recent versions of OF set stdout
-name and type to "serial" (_serial = 1, _fb = 0) In this case we want
-to use simple frames.
+hi Pàdraig!<br>tnx for your answer! your link it's very useful!<br>but now i have other questions:<br>why does bios need to load first stage 1 in the mbr?can't it load directly stage 1.5 since it knows where is the boot filesystems?<br><br><br><b><i>Pádraig Brady &lt;P@draigBrady.com&gt;</i></b> ha scritto:<blockquote class="replbq" style="border-left: 2px solid rgb(16, 16, 255); margin-left: 5px; padding-left: 5px;"> myfreneticvisions-grub@yahoo.it wrote:<br>&gt; hello everyone!<br>&gt; i have a few questions about grub steps!<br>&gt; i know that when i start the pc:<br>&gt; 1-the cpu loads the bios<br>&gt; 2-bios controls that every component is functional and loads the stage 1<br>&gt; that is stored in the MBR<br>&gt; 3-stage 1 loads the stage 2 that is stored somewhere in the hd<br>&gt; 4-stage 2 show to the user the Operating systems available and let the<br>&gt; user select the one he wants, then it loads Kernel, initrd and other<br>&gt; stuf related to the OS
+ selected.<br>&gt;  <br>&gt; these steps are right?<br>&gt;  <br>&gt; i know that exists also a stage 1.5 placed after the bios step<br>&gt;  <br>&gt; 2-bios loads stage 1.5 when the stage 1 stored in MBR is not available<br>&gt; (why not?), stage 1.5 is located exactly after the MBR and once loaded<br>&gt; it reads and load the stage 2 and so on...<br>&gt;  <br>&gt; is it right?<br><br>This might help:<br>http://www.pixelbeat.org/docs/disk/<br><br>Pádraig.<br><br><br>_______________________________________________<br>Grub-devel mailing list<br>Grub-devel@gnu.org<br>http://lists.gnu.org/mailman/listinfo/grub-devel<br></blockquote><br><p>&#32;
 
-2) On the screen terminal without framebuffer (fb-mode not existing or
-set to 0x0x0) In this case we will get type "serial" (As it not
-supports pixel operations) and name "display" as this is not real
-serial console. (_serial = 0, _fb = 0) In this case we can use cp437
-frames.
 
-For old versions of OF this case need to catch "bootconsole" too.
 
-3) Console with framebuffer (fb-mode != 0x0x0) In this case we will
-get type to "display" or "vga" (_serial = 0, _fb = 1) In this case we
-can not use cp437 frames as vga font used by OF maps only first 127
-characters ;( I put this in to separate case as we can still use
-framebuffer interface to draw some frames or try to load a working
-font, etc.
-
-I use 'true serial' as a safe default if detection fails for some reasons.
-
--- 
---- Marcin 'Morgoth' Kurek ---
+      <hr size=1><font face="Arial" size="2"><hr size=1><font face="Arial" size="2">L'email della prossima generazione? Puoi averla con la <a href="http://us.rd.yahoo.com/mail/it/taglines/hotmail/nowyoucan/nextgen/*http://it.docs.yahoo.com/nowyoucan.html">nuova Yahoo! Mail</a></font>
+--0-326099634-1192087533=:5471--
 
 
