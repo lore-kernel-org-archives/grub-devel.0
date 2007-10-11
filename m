@@ -1,36 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IfsqA-0000nY-Bb
-	for mharc-grub-devel@gnu.org; Thu, 11 Oct 2007 03:52:18 -0400
+	id 1Ifyc1-0003ik-01
+	for mharc-grub-devel@gnu.org; Thu, 11 Oct 2007 10:02:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ifsq8-0000l5-MV
-	for grub-devel@gnu.org; Thu, 11 Oct 2007 03:52:16 -0400
+	id 1Ifyby-0003gP-Tx
+	for grub-devel@gnu.org; Thu, 11 Oct 2007 10:02:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ifsq7-0000jj-UH
-	for grub-devel@gnu.org; Thu, 11 Oct 2007 03:52:16 -0400
+	id 1Ifybx-0003es-Mt
+	for grub-devel@gnu.org; Thu, 11 Oct 2007 10:02:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ifsq7-0000jX-NB
-	for grub-devel@gnu.org; Thu, 11 Oct 2007 03:52:15 -0400
-Received: from web28109.mail.ukl.yahoo.com ([217.146.182.129])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <myfreneticvisions-grub@yahoo.it>) id 1Ifsq7-0004K4-2T
-	for grub-devel@gnu.org; Thu, 11 Oct 2007 03:52:15 -0400
-Received: (qmail 6328 invoked by uid 60001); 11 Oct 2007 07:25:33 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.it;
-	h=X-YMail-OSG:Received:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID;
-	b=zM6UpFObaGMwP16cK0CYrYRtGL+/U3JzdFAED58OlKx13hPNNZkTcqUSAthkEKf5mLZjHDt+yEHsjWCr23LrQ/F2b1AU9/DCh8SAumDczvvFvAoCQqQl/aP90/FGT2MBJUjz+wZADybtxaDBDoz90rZSO8DBSEfB6rxcE9GsrYg=;
-X-YMail-OSG: LKIgY0gVM1laBjDC0kyGLOuVmYRx5S4NQjGGdtT.KJrX4cuDUVMEdEj7SGYDhtbGnJu0rSKbWMDcKVFTfd2HOU4GD3ICQ2SWeA--
-Received: from [149.132.177.66] by web28109.mail.ukl.yahoo.com via HTTP;
-	Thu, 11 Oct 2007 09:25:33 CEST
-Date: Thu, 11 Oct 2007 09:25:33 +0200 (CEST)
-From: <myfreneticvisions-grub@yahoo.it>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ifybx-0003ea-FX
+	for grub-devel@gnu.org; Thu, 11 Oct 2007 10:02:01 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ifybx-0003em-0a
+	for grub-devel@gnu.org; Thu, 11 Oct 2007 10:02:01 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ifybv-0006Jp-48
+	for grub-devel@gnu.org; Thu, 11 Oct 2007 16:01:59 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1IfybX-0005G7-Sb
+	for grub-devel@gnu.org; Thu, 11 Oct 2007 16:01:35 +0200
+Date: Thu, 11 Oct 2007 16:01:35 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <470CF323.5000109@draigBrady.com>
+Message-ID: <20071011140135.GA19873@thorin>
+References: <20071001123345.GB20428@thorin>
+	<8a2a06bb0710011114l5cc66483vc27b0b83eb3395e1@mail.gmail.com>
+	<20071001183927.GA10233@thorin>
+	<8a2a06bb0710011243m38ac71a0t463b6ea56ff19e78@mail.gmail.com>
+	<20071002213942.GC29487@thorin>
+	<8a2a06bb0710031633v55549654v9184c3a460c202f5@mail.gmail.com>
+	<20071004205038.GB23726@thorin>
+	<8a2a06bb0710100811m41e08028t2404090a4d9a91b9@mail.gmail.com>
+	<20071010191910.GA26777@thorin>
+	<8a2a06bb0710101457g5b3e4a19v65025a0e017f3d73@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-326099634-1192087533=:5471"
-Content-Transfer-Encoding: 8bit
-Message-ID: <818268.5471.qm@web28109.mail.ukl.yahoo.com>
-X-Detected-Kernel: FreeBSD 4.7-5.2 (or MacOS X 10.2-10.4) (2)
-Subject: Re: help to understand grub steps
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8a2a06bb0710101457g5b3e4a19v65025a0e017f3d73@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Fixed ieee1275 console
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,67 +58,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Oct 2007 07:52:17 -0000
+X-List-Received-Date: Thu, 11 Oct 2007 14:02:03 -0000
 
---0-326099634-1192087533=:5471
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
+On Wed, Oct 10, 2007 at 11:57:44PM +0200, Marcin Kurek wrote:
+> > In your code there's a condition in which _serial is set to 0 and _fb is
+> > left unset (as 0).  Is this intended?  Sounds like a bug.
+> 
+> Not this is not a bug. We can heve 3 cases here:
+> 
+> 1) True serial console. In this case  recent versions of OF set stdout
+> name and type to "serial" (_serial = 1, _fb = 0) In this case we want
+> to use simple frames.
+> 
+> 2) On the screen terminal without framebuffer (fb-mode not existing or
+> set to 0x0x0) In this case we will get type "serial" (As it not
+> supports pixel operations) and name "display" as this is not real
+> serial console. (_serial = 0, _fb = 0) In this case we can use cp437
+> frames.
+> 
+> For old versions of OF this case need to catch "bootconsole" too.
+> 
+> 3) Console with framebuffer (fb-mode != 0x0x0) In this case we will
+> get type to "display" or "vga" (_serial = 0, _fb = 1) In this case we
+> can not use cp437 frames as vga font used by OF maps only first 127
+> characters ;( I put this in to separate case as we can still use
+> framebuffer interface to draw some frames or try to load a working
+> font, etc.
+> 
+> I use 'true serial' as a safe default if detection fails for some reasons.
 
-hi Pàdraig!
-tnx for your answer! your link it's very useful!
-but now i have other questions:
-why does bios need to load first stage 1 in the mbr?can't it load directly stage 1.5 since it knows where is the boot filesystems?
+Ok but do we really need to make that distinction?  Perhaps it would be simpler
+to define a structure that only cares about charset capability, and make code
+that plays with charsets just check that, without caring if it's a serial
+cable or a vga with old firmware, etc.
 
+And possibly this could be integrated with your proposed use of
+grub_term.flags ? (I'm not sure if that would make sense, but it would be
+nice to simplify if possible)
 
-Pádraig Brady <P@draigBrady.com> ha scritto: myfreneticvisions-grub@yahoo.it wrote:
-> hello everyone!
-> i have a few questions about grub steps!
-> i know that when i start the pc:
-> 1-the cpu loads the bios
-> 2-bios controls that every component is functional and loads the stage 1
-> that is stored in the MBR
-> 3-stage 1 loads the stage 2 that is stored somewhere in the hd
-> 4-stage 2 show to the user the Operating systems available and let the
-> user select the one he wants, then it loads Kernel, initrd and other
-> stuf related to the OS selected.
->  
-> these steps are right?
->  
-> i know that exists also a stage 1.5 placed after the bios step
->  
-> 2-bios loads stage 1.5 when the stage 1 stored in MBR is not available
-> (why not?), stage 1.5 is located exactly after the MBR and once loaded
-> it reads and load the stage 2 and so on...
->  
-> is it right?
+-- 
+Robert Millan
 
-This might help:
-http://www.pixelbeat.org/docs/disk/
-
-Pádraig.
-
-
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-http://lists.gnu.org/mailman/listinfo/grub-devel
-
-
-       
----------------------------------
-
----------------------------------
-L'email della prossima generazione? Puoi averla con la nuova Yahoo! Mail
---0-326099634-1192087533=:5471
-Content-Type: text/html; charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
-
-hi Pàdraig!<br>tnx for your answer! your link it's very useful!<br>but now i have other questions:<br>why does bios need to load first stage 1 in the mbr?can't it load directly stage 1.5 since it knows where is the boot filesystems?<br><br><br><b><i>Pádraig Brady &lt;P@draigBrady.com&gt;</i></b> ha scritto:<blockquote class="replbq" style="border-left: 2px solid rgb(16, 16, 255); margin-left: 5px; padding-left: 5px;"> myfreneticvisions-grub@yahoo.it wrote:<br>&gt; hello everyone!<br>&gt; i have a few questions about grub steps!<br>&gt; i know that when i start the pc:<br>&gt; 1-the cpu loads the bios<br>&gt; 2-bios controls that every component is functional and loads the stage 1<br>&gt; that is stored in the MBR<br>&gt; 3-stage 1 loads the stage 2 that is stored somewhere in the hd<br>&gt; 4-stage 2 show to the user the Operating systems available and let the<br>&gt; user select the one he wants, then it loads Kernel, initrd and other<br>&gt; stuf related to the OS
- selected.<br>&gt;  <br>&gt; these steps are right?<br>&gt;  <br>&gt; i know that exists also a stage 1.5 placed after the bios step<br>&gt;  <br>&gt; 2-bios loads stage 1.5 when the stage 1 stored in MBR is not available<br>&gt; (why not?), stage 1.5 is located exactly after the MBR and once loaded<br>&gt; it reads and load the stage 2 and so on...<br>&gt;  <br>&gt; is it right?<br><br>This might help:<br>http://www.pixelbeat.org/docs/disk/<br><br>Pádraig.<br><br><br>_______________________________________________<br>Grub-devel mailing list<br>Grub-devel@gnu.org<br>http://lists.gnu.org/mailman/listinfo/grub-devel<br></blockquote><br><p>&#32;
-
-
-
-      <hr size=1><font face="Arial" size="2"><hr size=1><font face="Arial" size="2">L'email della prossima generazione? Puoi averla con la <a href="http://us.rd.yahoo.com/mail/it/taglines/hotmail/nowyoucan/nextgen/*http://it.docs.yahoo.com/nowyoucan.html">nuova Yahoo! Mail</a></font>
---0-326099634-1192087533=:5471--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
