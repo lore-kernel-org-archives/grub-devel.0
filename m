@@ -1,38 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IgSbf-0001Sq-3s
-	for mharc-grub-devel@gnu.org; Fri, 12 Oct 2007 18:03:43 -0400
+	id 1Ih27F-0007wd-Fd
+	for mharc-grub-devel@gnu.org; Sun, 14 Oct 2007 07:58:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IgSbd-0001SG-Hx
-	for grub-devel@gnu.org; Fri, 12 Oct 2007 18:03:41 -0400
+	id 1Ih27E-0007wY-95
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 07:58:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IgSbc-0001S4-Mc
-	for grub-devel@gnu.org; Fri, 12 Oct 2007 18:03:41 -0400
+	id 1Ih27A-0007wD-2Q
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 07:58:39 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IgSbc-0001S1-Jl
-	for grub-devel@gnu.org; Fri, 12 Oct 2007 18:03:40 -0400
-Received: from khepri.openbios.org ([80.190.231.112])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <stepan@openbios.org>) id 1IgSbb-00030G-VE
-	for grub-devel@gnu.org; Fri, 12 Oct 2007 18:03:40 -0400
-Received: from stepan by khepri.openbios.org with local (Exim 4.68)
-	(envelope-from <stepan@openbios.org>) id 1IgSbZ-0001zu-D4
-	for grub-devel@gnu.org; Sat, 13 Oct 2007 00:03:37 +0200
-Date: Sat, 13 Oct 2007 00:03:37 +0200
-From: Stefan Reinauer <stepan@openbios.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ih279-0007wA-VA
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 07:58:35 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ih278-0006Bp-W4
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 07:58:35 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ih26S-00089L-2x
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 13:57:52 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Ih263-0004L5-Ex
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 13:57:27 +0200
+Date: Sun, 14 Oct 2007 13:57:27 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071012220337.GB21996@coresystems.de>
+Message-ID: <20071014115727.GA16638@thorin>
 References: <20071012161955.GA26491@thorin>
+	<6EA40803-2CCB-42B2-A92D-E33804B93187@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20071012161955.GA26491@thorin>
-X-Operating-System: Linux 2.6.22.5-29-default on an x86_64
-User-Agent: Mutt/1.5.16 (2007-06-09)
-X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
-	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+In-Reply-To: <6EA40803-2CCB-42B2-A92D-E33804B93187@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] ELF program header
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,63 +50,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Oct 2007 22:03:41 -0000
+X-List-Received-Date: Sun, 14 Oct 2007 11:58:40 -0000
 
-* Robert Millan <rmh@aybabtu.com> [071012 18:19]:
-> It seems that grub-mkimage generates awkward ELF files, in which the Program
-> header table is at the end of the file instead of right after the ELF header.
+On Fri, Oct 12, 2007 at 03:24:06PM -0500, Andrei E. Warkentin wrote:
 > 
-> 
->   - Our own ELF loader doesn't like phdroff > 0x2000 either, from
->     loader/i386/pc/multiboot.c:
+> I don't think the ELF TIS says anything about location of PHDRs.  
+> That's the whole point of EHDR - so that the location, size of each  
+> entry, and count can be variable. The only invalid case would be for  
+> phoff or phoff + phentcount * phentsize to exceed end of file offset.
 
-I think such a fixed address makes little sense, however there are
-reasons to put the phdr in front.
-
->   /* FIXME: Should we support program headers at strange locations?  */
->   if (ehdr->e_phoff + ehdr->e_phnum * ehdr->e_phentsize > MULTIBOOT_SEARCH)
->     return grub_error (GRUB_ERR_BAD_OS, "program header at a too high offset");
-> 
-> This breaks self-boot in the LinuxBIOS target.  Moving the Program header
-> (see attached patch) fixed it, with no apparent drawbacks or regressions in
-> any of the ELF loaders around (tested on LinuxBIOS ELF loader and Efika OF).
-
-I assume this was with LinuxBIOSv3 and Qemu?
-
-> I'm not completely sure of its correctness though, and would appreciate if
-> someone with a better understanding of ELF can comment on it.  
-
-There's one good reason to put ELF headers in the beginning, that is
-streaming of ELF files. If you get your ELF from a streaming
-decompression algorithm you have to 
-- either copy your elf to memory completely before loading it a second
-  time
-- or decompress it twice
-- or you put the phdr in the beginning :-)
-
-> I don't know if my proposed solution could overwrite valid data.  Are the
-> segments garanteed to always leave room for the program header, do we
-> have to explicitly check for that, or perhaps we need to relocate the segments
-> when needed?
-
-We tried the same but the patch was a lot bigger, trying to actually
-leave space in the beginning. Your patch might be enough, that would be
-really nice. I didn't really get the sense behind the layers of grub
-magic around read() and write(). Looking at the code, it looks
-completely wrong, but it surprisingly seemed to work in LBv3.
-
->    /* Append entire segment table to the file.  */
-> -  phdroff = ALIGN_UP (grub_util_get_fp_size (out), sizeof (long));
-> +  phdroff = ALIGN_UP (sizeof (ehdr), sizeof (long));
->    grub_util_write_image_at (phdrs, grub_target_to_host16 (ehdr.e_phentsize)
->  			    * grub_target_to_host16 (ehdr.e_phnum), phdroff,
->  			    out);
-
-Stefan
+But what do we know about the segments?  Could we be accidentaly overwriting
+the first segment with our phdr?  It didn't happen in any of my tests, but
+I'm not sure if it's still possible.
 
 -- 
-coresystems GmbH • Brahmsstr. 16 • D-79104 Freiburg i. Br.
-      Tel.: +49 761 7668825 • Fax: +49 761 7664613
-Email: info@coresystems.de  • http://www.coresystems.de/
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
