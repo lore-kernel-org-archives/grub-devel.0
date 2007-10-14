@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ih27F-0007wd-Fd
-	for mharc-grub-devel@gnu.org; Sun, 14 Oct 2007 07:58:41 -0400
+	id 1Ih2A1-0000RN-7p
+	for mharc-grub-devel@gnu.org; Sun, 14 Oct 2007 08:01:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ih27E-0007wY-95
-	for grub-devel@gnu.org; Sun, 14 Oct 2007 07:58:40 -0400
+	id 1Ih29z-0000QX-JL
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 08:01:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ih27A-0007wD-2Q
-	for grub-devel@gnu.org; Sun, 14 Oct 2007 07:58:39 -0400
+	id 1Ih29w-0000Py-RD
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 08:01:30 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ih279-0007wA-VA
-	for grub-devel@gnu.org; Sun, 14 Oct 2007 07:58:35 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ih29w-0000Pr-Jx
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 08:01:28 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ih278-0006Bp-W4
-	for grub-devel@gnu.org; Sun, 14 Oct 2007 07:58:35 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ih29v-00074e-N1
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 08:01:28 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ih26S-00089L-2x
-	for grub-devel@gnu.org; Sun, 14 Oct 2007 13:57:52 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ih29o-00089c-4V
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 14:01:20 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Ih263-0004L5-Ex
-	for grub-devel@gnu.org; Sun, 14 Oct 2007 13:57:27 +0200
-Date: Sun, 14 Oct 2007 13:57:27 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Ih29P-0004N2-BZ
+	for grub-devel@gnu.org; Sun, 14 Oct 2007 14:00:55 +0200
+Date: Sun, 14 Oct 2007 14:00:55 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071014115727.GA16638@thorin>
+Message-ID: <20071014120055.GB16638@thorin>
 References: <20071012161955.GA26491@thorin>
-	<6EA40803-2CCB-42B2-A92D-E33804B93187@gmail.com>
+	<20071012220337.GB21996@coresystems.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <6EA40803-2CCB-42B2-A92D-E33804B93187@gmail.com>
+In-Reply-To: <20071012220337.GB21996@coresystems.de>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
@@ -50,18 +50,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 14 Oct 2007 11:58:40 -0000
+X-List-Received-Date: Sun, 14 Oct 2007 12:01:32 -0000
 
-On Fri, Oct 12, 2007 at 03:24:06PM -0500, Andrei E. Warkentin wrote:
+On Sat, Oct 13, 2007 at 12:03:37AM +0200, Stefan Reinauer wrote:
+> >   /* FIXME: Should we support program headers at strange locations?  */
+> >   if (ehdr->e_phoff + ehdr->e_phnum * ehdr->e_phentsize > MULTIBOOT_SEARCH)
+> >     return grub_error (GRUB_ERR_BAD_OS, "program header at a too high offset");
+> > 
+> > This breaks self-boot in the LinuxBIOS target.  Moving the Program header
+> > (see attached patch) fixed it, with no apparent drawbacks or regressions in
+> > any of the ELF loaders around (tested on LinuxBIOS ELF loader and Efika OF).
 > 
-> I don't think the ELF TIS says anything about location of PHDRs.  
-> That's the whole point of EHDR - so that the location, size of each  
-> entry, and count can be variable. The only invalid case would be for  
-> phoff or phoff + phentcount * phentsize to exceed end of file offset.
+> I assume this was with LinuxBIOSv3 and Qemu?
 
-But what do we know about the segments?  Could we be accidentaly overwriting
-the first segment with our phdr?  It didn't happen in any of my tests, but
-I'm not sure if it's still possible.
+Yes.
+
+> We tried the same but the patch was a lot bigger, trying to actually
+> leave space in the beginning. Your patch might be enough, that would be
+> really nice.
+
+That's the question.  Do we really have to add more space, or is that space
+already allocated for us?
+
+> I didn't really get the sense behind the layers of grub
+> magic around read() and write().
+
+They're basicaly like pread() and pwrite() with the added functionality of a
+verbose mode.
 
 -- 
 Robert Millan
