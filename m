@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IhMue-0007Lt-Ku
-	for mharc-grub-devel@gnu.org; Mon, 15 Oct 2007 06:11:04 -0400
+	id 1IhNhS-0008Oq-QB
+	for mharc-grub-devel@gnu.org; Mon, 15 Oct 2007 07:01:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IhMuc-0007Lb-PM
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 06:11:02 -0400
+	id 1IhNhR-0008Oe-7Q
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 07:01:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IhMuZ-0007LH-Va
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 06:11:02 -0400
+	id 1IhNhP-0008ON-Ow
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 07:01:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IhMuZ-0007LA-ST
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 06:10:59 -0400
-Received: from lmailproxy04.edpnet.net ([212.71.1.197])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jpeeters@lashout.net>) id 1IhMuZ-0002jX-94
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 06:10:59 -0400
-Received: from [10.3.10.78] (213.219.170.92.adsl.static.edpnet.net
-	[213.219.170.92])
-	by lmailproxy04.edpnet.net (8.13.1/8.13.1) with ESMTP id l9FAAuSw001823
-	for <grub-devel@gnu.org>; Mon, 15 Oct 2007 12:10:57 +0200
-Resent-Message-Id: <7B6B4C51-37A8-4D25-A92C-48286298F265@lashout.net>
-Mime-Version: 1.0 (Apple Message framework v752.3)
-Content-Type: text/plain; charset=US-ASCII; delsp=yes; format=flowed
-Resent-Date: Mon, 15 Oct 2007 12:10:55 +0200
-Message-Id: <D912F8C2-49BA-4581-8986-108C50066557@lashout.net>
-Content-Transfer-Encoding: 7bit
-Resent-To: grub-devel@gnu.org
-From: Johannes Peeters <jpeeters@lashout.net>
-Resent-From: Johannes Peeters <jpeeters@lashout.net>
-Date: Sun, 14 Oct 2007 23:22:13 +0200
-To: grub-devel@gnu.org
-X-Mailer: Apple Mail (2.752.3)
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
-	(lmailproxy04.edpnet.net [212.71.1.197]);
-	Mon, 15 Oct 2007 12:10:57 +0200 (CEST)
-X-Virus-Scanned: ClamAV version 0.91.2,
-	clamav-milter version 0.91.2 on lmailproxy04.edpnet.net
-X-Virus-Status: Clean
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Resent-Date: Mon, 15 Oct 2007 06:11:02 -0400
-Subject: Setup for LVM on RAID
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IhNhP-0008OK-KF
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 07:01:27 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IhNhP-0004po-4I
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 07:01:27 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IhNhM-0001qy-Pa
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 13:01:26 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1IhNgt-0000xF-QV
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 13:00:55 +0200
+Date: Mon, 15 Oct 2007 13:00:55 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20071015110055.GA3483@thorin>
+References: <20071005095948.GA27825@thorin> <20071005123008.GA3916@thorin>
+	<20071006201644.GA8454@thorin> <20071014154911.GA23357@thorin>
+	<878x64u7u0.fsf@xs4all.nl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <878x64u7u0.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] do not require that device is a partition
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,77 +51,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Oct 2007 10:11:02 -0000
+X-List-Received-Date: Mon, 15 Oct 2007 11:01:29 -0000
 
-Hi,
+On Mon, Oct 15, 2007 at 09:59:19AM +0200, Marco Gerards wrote:
+> 
+> "Do not probe for filesystem when dev->disk is unset."
+> 
+> This was already the case, right?  So perhaps this line should be removed?
 
-I am currently testing grub 1.95+20070604 (debian testing, but I also  
-tried the latest CVS) with the following setup:
-/dev/md0: raid1
+No, that was another bug:
 
-lvm on this raid:
-master: volume group
-root: logical volume, mounted on "/"
+17:05 < nyu> we're probing for filesystems on NICs currently
+17:06 < nyu> it's one of the entry conditions
+17:06 < marco_g> That's wrong :)
 
-This setup is working perfect with lilo 22.6, but, as I want to start  
-using xen, I need the multiboot options from grub.
+> Feel free to commit it.
 
-I tried the following steps to get my setup working, but when I  
-rebooted my system, I got into the grub console and I have to change  
-my root device myself to (master-root) as it is set to (md0). Once I  
-set this root option, I can manually boot the system (see below).
+Done.
 
-master:~# grub-install --modules="configfile _linux linux pc ext2  
-raid lvm boot ls help" /dev/md0
-grub-probe: error: Cannot detect partition map for master-root
-Installation finished. No error reported.
-This is the contents of the device map /boot/grub/device.map.
-Check if this is correct or not. If any of the lines is incorrect,
-fix it and re-run the script `grub-install'.
+-- 
+Robert Millan
 
-(fd0)   /dev/fd0
-(hd0)   /dev/sda
-master:~# grub-setup --verbose \(md0\)
-grub-setup: info: prefix = /boot/grub
-grub-setup: info: changing current directory to /dev/mapper
-grub-setup: info: /dev/sda starts from 0
-grub-setup: info: getting the size of /boot/grub/boot.img
-grub-setup: info: reading /boot/grub/boot.img
-grub-setup: info: getting the size of /boot/grub/boot.img
-grub-setup: info: getting the size of /boot/grub/core.img
-grub-setup: info: reading /boot/grub/core.img
-grub-setup: info: getting the size of /boot/grub/core.img
-grub-setup: info: the size of hd0 is 83886080
-grub-setup: info: setting the root device to `master-root'
-grub-setup: info: opening the device `/dev/sda'
-grub-setup: info: will embed the core image into after the MBR
-grub-setup: info: dos partition is -2, bsd partition is -2, prefix is  
-(md0)(master-root)/boot/grub
-grub-setup: info: opening the device `/dev/sda'
-grub-setup: info: opening the device `/dev/sda'
-grub-setup: info: opening the device `/dev/sda'
-grub-setup: info: opening the device `/dev/sda'
-master:~#
-
-
-After reboot:
-grub> set
-prefix=(md0)(master-root)/boot/grub
-root=md0
-grub>
-
-Manually booting the system:
-grub> set root=(master-root)
-grub> linux /boot/vmlinuz-2.6.18-5-686 root=/dev/mapper/master-root
-grub> initrd /boot/initrd.img-2.6.18-5-686
-grub> boot
-
-What can I do to get this working? grub-setup tells me that the root  
-device will be master-root, which is correct. But once I reboot it is  
-set to md0?
-
-Kind regards,
-Johannes Peeters
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
