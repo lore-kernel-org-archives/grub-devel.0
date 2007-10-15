@@ -1,44 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IhNhS-0008Oq-QB
-	for mharc-grub-devel@gnu.org; Mon, 15 Oct 2007 07:01:30 -0400
+	id 1IhQXi-0005bw-WA
+	for mharc-grub-devel@gnu.org; Mon, 15 Oct 2007 10:03:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IhNhR-0008Oe-7Q
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 07:01:29 -0400
+	id 1IhQXg-0005ad-RR
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 10:03:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IhNhP-0008ON-Ow
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 07:01:28 -0400
+	id 1IhQXf-0005YS-7c
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 10:03:36 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IhNhP-0008OK-KF
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 07:01:27 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IhQXf-0005YE-4j
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 10:03:35 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IhNhP-0004po-4I
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 07:01:27 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IhQXe-0000HA-GM
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 10:03:34 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IhNhM-0001qy-Pa
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 13:01:26 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IhQXa-000286-A2
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 16:03:30 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IhNgt-0000xF-QV
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 13:00:55 +0200
-Date: Mon, 15 Oct 2007 13:00:55 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1IhQX8-0004Uu-Vr
+	for grub-devel@gnu.org; Mon, 15 Oct 2007 16:03:02 +0200
+Date: Mon, 15 Oct 2007 16:03:02 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071015110055.GA3483@thorin>
-References: <20071005095948.GA27825@thorin> <20071005123008.GA3916@thorin>
-	<20071006201644.GA8454@thorin> <20071014154911.GA23357@thorin>
-	<878x64u7u0.fsf@xs4all.nl>
+Message-ID: <20071015140302.GA17241@thorin>
+References: <20071007154204.GA8149@thorin>
+	<8a2a06bb0710100801p6741f1b0u60074014479eaf26@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <878x64u7u0.fsf@xs4all.nl>
+In-Reply-To: <8a2a06bb0710100801p6741f1b0u60074014479eaf26@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] do not require that device is a partition
+Subject: Re: [PATCH] bring initial context to a known state
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,23 +50,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Oct 2007 11:01:29 -0000
+X-List-Received-Date: Mon, 15 Oct 2007 14:03:37 -0000
 
-On Mon, Oct 15, 2007 at 09:59:19AM +0200, Marco Gerards wrote:
+On Wed, Oct 10, 2007 at 05:01:44PM +0200, Marcin Kurek wrote:
+> Hell[o]
 > 
-> "Do not probe for filesystem when dev->disk is unset."
+> > When GRUB starts initial_context is in an unknown state.  This can lead to
+> > GRUB detecting bogus variables from it.  Attached patch zeroes that struct
+> > during initialisation to avoid that.
 > 
-> This was already the case, right?  So perhaps this line should be removed?
+> This change broken command line argument handling for ieee1275.
+> Arguments are read by grub_machine_init() in this case and zeroing is
+> done just after that.
+> 
+> I guess it should be placed before grub_machine_init() to avoid this problem.
 
-No, that was another bug:
+Uhm.. Marco pointed out that it's in the ELF standard that memory is zeroed
+before load.  So there isn't really a problem, and my issue was just found in
+an inconsistent situation when playing with LB self-boot.
 
-17:05 < nyu> we're probing for filesystems on NICs currently
-17:06 < nyu> it's one of the entry conditions
-17:06 < marco_g> That's wrong :)
-
-> Feel free to commit it.
-
-Done.
+Let's kill this thread.
 
 -- 
 Robert Millan
