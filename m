@@ -1,43 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IhshM-000570-Bp
-	for mharc-grub-devel@gnu.org; Tue, 16 Oct 2007 16:07:28 -0400
+	id 1Ihtfa-0005vV-GE
+	for mharc-grub-devel@gnu.org; Tue, 16 Oct 2007 17:09:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IhshK-00056q-QQ
-	for grub-devel@gnu.org; Tue, 16 Oct 2007 16:07:26 -0400
+	id 1IhtfZ-0005uy-7t
+	for grub-devel@gnu.org; Tue, 16 Oct 2007 17:09:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IhshJ-00056Q-6t
-	for grub-devel@gnu.org; Tue, 16 Oct 2007 16:07:26 -0400
+	id 1IhtfX-0005uL-SS
+	for grub-devel@gnu.org; Tue, 16 Oct 2007 17:09:40 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IhshJ-00056N-3d
-	for grub-devel@gnu.org; Tue, 16 Oct 2007 16:07:25 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IhtfX-0005uD-Mb
+	for grub-devel@gnu.org; Tue, 16 Oct 2007 17:09:39 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IhshI-000725-FY
-	for grub-devel@gnu.org; Tue, 16 Oct 2007 16:07:24 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IhtfX-0001Ti-3l
+	for grub-devel@gnu.org; Tue, 16 Oct 2007 17:09:39 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IhshC-0004zI-Ly
-	for grub-devel@gnu.org; Tue, 16 Oct 2007 22:07:23 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IhtfT-00054s-6e
+	for grub-devel@gnu.org; Tue, 16 Oct 2007 23:09:38 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Ihsgh-0003fH-W3
-	for grub-devel@gnu.org; Tue, 16 Oct 2007 22:06:48 +0200
-Date: Tue, 16 Oct 2007 22:06:47 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Ihtf1-0002ry-Hc
+	for grub-devel@gnu.org; Tue, 16 Oct 2007 23:09:07 +0200
+Date: Tue, 16 Oct 2007 23:09:07 +0200
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071016200647.GA13827@thorin>
-References: <20071015143857.GA26571@thorin> <87wstnqhdb.fsf@xs4all.nl>
-	<20071016183420.GA4335@thorin> <87odeyrj7r.fsf@xs4all.nl>
+To: grub-devel@gnu.org
+Message-ID: <20071016210907.GA10870@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="2fHTh5uZTiUOsy+g"
+Content-Type: multipart/mixed; boundary="uAKRQypu60I7Lcqm"
 Content-Disposition: inline
-In-Reply-To: <87odeyrj7r.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Implement grub_sleep() and grub_ticksleep()
+Subject: [PATCH] split realmode and loader routines out of startup.S
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,65 +47,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Oct 2007 20:07:27 -0000
+X-List-Received-Date: Tue, 16 Oct 2007 21:09:41 -0000
 
 
---2fHTh5uZTiUOsy+g
+--uAKRQypu60I7Lcqm
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-On Tue, Oct 16, 2007 at 08:46:16PM +0200, Marco Gerards wrote:
-> >
-> > That's what grub_ticksleep does.  grub_sleep() counts in seconds because
-> > I tried to mimic POSIX which seems to be a trend for grub_* functions.  I
-> > think it can be used for menu timeout although I didn't have time to look.
-> 
-> Right.  Although I do not like setting the time in
-> GRUB_TICKS_PER_SECOND for millisecond stuff, etc.  In that case
-> everyone has to implement the same functionality.
 
-Moved to grub_millisleep().
+This patch splits realmode and loader routines out of startup.S.  The idea
+is that the LinuxBIOS port can be adapted to share more code with the rest
+of GRUB instead of duplicating it.
 
-> > OTOH, this wouldn't be the first place in grub where __i386__ is tested ;-)
-> 
-> Oh?  Perhaps that code is wrong?
-
-Actually now that I check it's only in one file.  But the code is right afaict.
-
-> >> > +
-> >> > +void
-> >> > +grub_ticksleep (grub_uint32_t ticks)
-> >> > +{
-> >> > +  grub_uint32_t end_at;
-> >> > +  end_at = grub_get_rtc () + ticks;
-> >> > +  while (grub_get_rtc () < end_at)
-> >> > +    grub_cpu_idle ();
-> >> > +}
-> >> 
-> >> Why do you recreate this for every arch?  This seems portable as long
-> >> as you can sleep a bit from time to time.
-> >
-> > What if a platform provides a sleep-like mechanism, but not a get_rtc-like
-> > one?  You can implement sleep around get_rtc easily, but not the other way
-> > around.  This is the case for LB (simply because grub_get_rtc is not
-> > implemented yet), but it could also happen on platforms that are designed
-> > not to provide it or are just buggy.
-> 
-> Well, I have no objections to this approach.
-
-Ok.  I made it a bit better by implementing grub_millisleep_generic in
-kern/misc.c and making each port just use that, having the option to do it
-their way if preferred.
-
-> Are you sure init.c is
-> the right place?
-
-Mostly.  I've observed that for code that doesn't obviously belong somewhere
-else, it tends to be in init.c if it's in C and startup.S if it's in asm (in
-i386/pc/startup.S it actually gets to the extreme, since only a small part of
-it is used for "startup" as such).
-
-So I think init.c is fine.
+This is quite critical stuff, so even if the change seems trivial I'd suggest
+being careful, since I don't trust myself too much.  Of course, I've tested
+that it can still boot Linux and Multiboot (on qemu only).  Perhaps testing
+on real hardware would be appropiate (but I don't have this handy atm).
 
 -- 
 Robert Millan
@@ -117,68 +71,48 @@ Robert Millan
 <DRM> What use is a phone call, if you are unable to speak?
 (as seen on /.)
 
---2fHTh5uZTiUOsy+g
+--uAKRQypu60I7Lcqm
 Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="time.diff"
+Content-Disposition: attachment; filename="split.diff"
 
-2007-10-15  Robert Millan  <rmh@aybabtu.com>
+2007-10-16  Robert Millan  <rmh@aybabtu.com>
 
-	* include/grub/time.h: New file.
-	* include/grub/i386/time.h: Likewise.
-	* include/grub/powerpc/time.h: Likewise.
-	* include/grub/sparc64/time.h: Likewise.
+	* kern/i386/loader.S: New file.
 
-	* include/grub/i386/pc/time.h (KERNEL_TIME_HEADER): Rename all
-	instances to ...
-	(KERNEL_MACHINE_TIME_HEADER): ... this.
-	* include/grub/powerpc/ieee1275/time.h (KERNEL_TIME_HEADER): Rename all
-	instances to ...
-	(KERNEL_MACHINE_TIME_HEADER): ... this.
-	* include/grub/sparc64/ieee1275/time.h (KERNEL_TIME_HEADER): Rename all
-	instances to ...
-	(KERNEL_MACHINE_TIME_HEADER): ... this.
+	* kern/i386/pc/startup.S (grub_linux_prot_size): Moved to ...
+	* kern/i386/loader.S (grub_linux_prot_size): ... here.
+	* kern/i386/pc/startup.S (grub_linux_tmp_addr): Moved to ...
+	* kern/i386/loader.S (grub_linux_tmp_addr): ... here.
+	* kern/i386/pc/startup.S (grub_linux_real_addr): Moved to ...
+	* kern/i386/loader.S (grub_linux_real_addr): ... here.
+	* kern/i386/pc/startup.S (grub_linux_boot_zimage): Moved to ...
+	* kern/i386/loader.S (grub_linux_boot_zimage): ... here.
+	* kern/i386/pc/startup.S (grub_linux_boot_bzimage): Moved to ...
+	* kern/i386/loader.S (grub_linux_boot_bzimage): ... here.
+	* kern/i386/pc/startup.S (grub_multiboot_real_boot): Moved to ...
+	* kern/i386/loader.S (grub_multiboot_real_boot): ... here.
+	* kern/i386/pc/startup.S (grub_multiboot2_real_boot): Moved to ...
+	* kern/i386/loader.S (grub_multiboot2_real_boot): ... here.
 
-	* kern/i386/efi/init.c: Include `grub/time.h'.
-	(grub_millisleep): New function.
-	* kern/i386/pc/init.c: Include `grub/time.h'.
-	(grub_millisleep): New function.
-	* kern/powerpc/ieee1275/init.c: Include `grub/time.h'.
-	Remove `grub/machine/time.h' include.
-	(grub_millisleep): New function.
-	* kern/sparc64/ieee1275/init.c: Include `grub/time.h'.
-	Remove `grub/machine/time.h' include.
-	(grub_millisleep): New function.
+	* kern/i386/realmode.S: New file.
 
-	* kern/misc.c: Include `grub/time.h'.
-	(grub_millisleep_generic): New function.
+	* kern/i386/pc/startup.S (protstack): Moved to ...
+	* kern/i386/realmode.S (protstack): ... here.
+	* kern/i386/pc/startup.S (gdt): Moved to ...
+	* kern/i386/realmode.S (gdt): ... here.
+	* kern/i386/pc/startup.S (prot_to_real): Moved to ...
+	* kern/i386/realmode.S (prot_to_real): ... here.
 
-diff -Nurp grub2/include/grub/i386/pc/time.h grub2.sleep/include/grub/i386/pc/time.h
---- grub2/include/grub/i386/pc/time.h	2007-07-22 01:32:24.000000000 +0200
-+++ grub2.sleep/include/grub/i386/pc/time.h	2007-10-16 20:58:23.000000000 +0200
-@@ -16,8 +16,8 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
--#ifndef KERNEL_TIME_HEADER
--#define KERNEL_TIME_HEADER	1
-+#ifndef KERNEL_MACHINE_TIME_HEADER
-+#define KERNEL_MACHINE_TIME_HEADER	1
- 
- #include <grub/symbol.h>
- 
-@@ -26,4 +26,4 @@
- /* Return the real time in ticks.  */
- grub_uint32_t EXPORT_FUNC (grub_get_rtc) (void);
- 
--#endif /* ! KERNEL_TIME_HEADER */
-+#endif /* ! KERNEL_MACHINE_TIME_HEADER */
-diff -Nurp grub2/include/grub/i386/time.h grub2.sleep/include/grub/i386/time.h
---- grub2/include/grub/i386/time.h	1970-01-01 01:00:00.000000000 +0100
-+++ grub2.sleep/include/grub/i386/time.h	2007-10-16 21:00:04.000000000 +0200
-@@ -0,0 +1,28 @@
+	* kern/i386/pc/startup.S: Include `kern/i386/loader.S' and
+	`kern/i386/realmode.S'.
+
+diff -Nurp grub2/kern/i386/loader.S grub2.split/kern/i386/loader.S
+--- grub2/kern/i386/loader.S	1970-01-01 01:00:00.000000000 +0100
++++ grub2.split/kern/i386/loader.S	2007-10-16 22:44:21.000000000 +0200
+@@ -0,0 +1,157 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2007  Free Software Foundation, Inc.
++ *  Copyright (C) 1999,2000,2001,2002,2003,2005,2006,2007 Free Software Foundation, Inc.
 + *
 + *  GRUB is free software: you can redistribute it and/or modify
 + *  it under the terms of the GNU General Public License as published by
@@ -194,43 +128,426 @@ diff -Nurp grub2/include/grub/i386/time.h grub2.sleep/include/grub/i386/time.h
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#ifndef KERNEL_CPU_TIME_HEADER
-+#define KERNEL_CPU_TIME_HEADER	1
 +
-+static __inline void
-+grub_cpu_idle ()
-+{
-+  __asm__ __volatile__ ("hlt");
-+}
++/*
++ * Note: These functions defined in this file may be called from C.
++ *       Be careful of that you must not modify some registers. Quote
++ *       from gcc-2.95.2/gcc/config/i386/i386.h:
++	
++   1 for registers not available across function calls.
++   These must include the FIXED_REGISTERS and also any
++   registers that can be used without being saved.
++   The latter must include the registers where values are returned
++   and the register where structure-value addresses are passed.
++   Aside from that, you can include as many other registers as you like.
 +
-+#endif /* ! KERNEL_CPU_TIME_HEADER */
-diff -Nurp grub2/include/grub/powerpc/ieee1275/time.h grub2.sleep/include/grub/powerpc/ieee1275/time.h
---- grub2/include/grub/powerpc/ieee1275/time.h	2007-07-22 01:32:24.000000000 +0200
-+++ grub2.sleep/include/grub/powerpc/ieee1275/time.h	2007-10-16 20:58:23.000000000 +0200
-@@ -16,8 +16,8 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
++  ax,dx,cx,bx,si,di,bp,sp,st,st1,st2,st3,st4,st5,st6,st7,arg
++{  1, 1, 1, 0, 0, 0, 0, 1, 1,  1,  1,  1,  1,  1,  1,  1,  1 }
++ */
++
++/*
++ * Note: GRUB is compiled with the options -mrtd and -mregparm=3.
++ *       So the first three arguments are passed in %eax, %edx, and %ecx,
++ *       respectively, and if a function has a fixed number of arguments
++ *       and the number if greater than three, the function must return
++ *       with "ret $N" where N is ((the number of arguments) - 3) * 4.
++ */
++
++/*
++ *  This is the area for all of the special variables.
++ */
++
++	.p2align	2	/* force 4-byte alignment */
++	
++/*
++ * void grub_linux_boot_zimage (void)
++ */
++VARIABLE(grub_linux_prot_size)
++	.long	0
++VARIABLE(grub_linux_tmp_addr)
++	.long	0
++VARIABLE(grub_linux_real_addr)
++	.long	0
++	
++FUNCTION(grub_linux_boot_zimage)
++	/* copy the kernel */
++	movl	EXT_C(grub_linux_prot_size), %ecx
++	addl	$3, %ecx
++	shrl	$2, %ecx
++	movl	$GRUB_LINUX_BZIMAGE_ADDR, %esi
++	movl	$GRUB_LINUX_ZIMAGE_ADDR, %edi
++	cld
++	rep
++	movsl
++
++FUNCTION(grub_linux_boot_bzimage)
++	call	EXT_C(grub_dl_unload_all)
++	
++	movl	EXT_C(grub_linux_real_addr), %ebx
++
++	/* copy the real mode code */
++	movl	EXT_C(grub_linux_tmp_addr), %esi
++	movl	%ebx, %edi
++	movl	$GRUB_LINUX_SETUP_MOVE_SIZE, %ecx
++	cld
++	rep
++	movsb
++
++	/* change %ebx to the segment address */
++	shrl	$4, %ebx
++	movl	%ebx, %eax
++	addl	$0x20, %eax
++	movw	%ax, linux_setup_seg
++
++	/* XXX new stack pointer in safe area for calling functions */
++	movl	$0x4000, %esp
++	call	EXT_C(grub_stop_floppy)
++
++	/* final setup for linux boot */
++	call	prot_to_real
++	.code16
++
++	cli
++	movw	%bx, %ss
++	movw	$GRUB_LINUX_SETUP_STACK, %sp
++
++	movw	%bx, %ds
++	movw	%bx, %es
++	movw	%bx, %fs
++	movw	%bx, %gs
++
++	/* ljmp */
++	.byte	0xea
++	.word	0
++linux_setup_seg:
++	.word	0
++	.code32
++
++		
++/*
++ * This starts the multiboot kernel.
++ */
++
++FUNCTION(grub_multiboot_real_boot)
++	/* Push the entry address on the stack.  */
++	pushl	%eax
++	/* Move the address of the multiboot information structure to ebx.  */
++	movl	%edx,%ebx
++	
++	/* Unload all modules and stop the floppy driver.  */
++	call	EXT_C(grub_dl_unload_all)
++	call	EXT_C(grub_stop_floppy)
++
++	/* Interrupts should be disabled.  */
++	cli
++	
++	/* Move the magic value into eax and jump to the kernel.  */
++	movl	$MULTIBOOT_MAGIC2,%eax
++	popl	%ecx
++	jmp 	*%ecx
++
++/*
++ * This starts the multiboot 2 kernel.
++ */
++
++FUNCTION(grub_multiboot2_real_boot)
++        /* Push the entry address on the stack.  */
++        pushl   %eax
++        /* Move the address of the multiboot information structure to ebx.  */
++        movl    %edx,%ebx
++
++        /* Unload all modules and stop the floppy driver.  */
++        call    EXT_C(grub_dl_unload_all)
++        call    EXT_C(grub_stop_floppy)
++
++        /* Interrupts should be disabled.  */
++        cli
++
++        /* Move the magic value into eax and jump to the kernel.  */
++        movl    $MULTIBOOT2_BOOTLOADER_MAGIC,%eax 
++        popl    %ecx
++        jmp     *%ecx
+diff -Nurp grub2/kern/i386/pc/startup.S grub2.split/kern/i386/pc/startup.S
+--- grub2/kern/i386/pc/startup.S	2007-07-25 21:29:24.000000000 +0200
++++ grub2.split/kern/i386/pc/startup.S	2007-10-16 22:46:25.000000000 +0200
+@@ -242,6 +242,7 @@ codestart:
+ 	 */
+ 	call EXT_C(grub_main)
  
--#ifndef KERNEL_TIME_HEADER
--#define KERNEL_TIME_HEADER	1
-+#ifndef KERNEL_MACHINE_TIME_HEADER
-+#define KERNEL_MACHINE_TIME_HEADER	1
++#include "kern/i386/realmode.S"
  
- #include <grub/symbol.h>
+ /*
+  *  This is the area for all of the special variables.
+@@ -249,9 +250,6 @@ codestart:
  
-@@ -26,4 +26,4 @@
- /* Return the real time in ticks.  */
- grub_uint32_t EXPORT_FUNC (grub_get_rtc) (void);
+ 	.p2align	2	/* force 4-byte alignment */
  
--#endif /* ! KERNEL_TIME_HEADER */
-+#endif /* ! KERNEL_MACHINE_TIME_HEADER */
-diff -Nurp grub2/include/grub/powerpc/time.h grub2.sleep/include/grub/powerpc/time.h
---- grub2/include/grub/powerpc/time.h	1970-01-01 01:00:00.000000000 +0100
-+++ grub2.sleep/include/grub/powerpc/time.h	2007-10-16 21:00:48.000000000 +0200
-@@ -0,0 +1,28 @@
+-protstack:
+-	.long	GRUB_MEMORY_MACHINE_PROT_STACK
+-
+ VARIABLE(grub_boot_drive)
+ 	.long	0
+ 
+@@ -271,65 +269,7 @@ VARIABLE(grub_apm_bios_info)
+ 	.word	0	/* cseg_16_len */
+ 	.word	0	/* dseg_16_len */
+ 	
+-/*
+- * This is the Global Descriptor Table
+- *
+- *  An entry, a "Segment Descriptor", looks like this:
+- *
+- * 31          24         19   16                 7           0
+- * ------------------------------------------------------------
+- * |             | |B| |A|       | |   |1|0|E|W|A|            |
+- * | BASE 31..24 |G|/|L|V| LIMIT |P|DPL|  TYPE   | BASE 23:16 |  4
+- * |             | |D| |L| 19..16| |   |1|1|C|R|A|            |
+- * ------------------------------------------------------------
+- * |                             |                            |
+- * |        BASE 15..0           |       LIMIT 15..0          |  0
+- * |                             |                            |
+- * ------------------------------------------------------------
+- *
+- *  Note the ordering of the data items is reversed from the above
+- *  description.
+- */
+-
+ 	.p2align	2	/* force 4-byte alignment */
+-gdt:
+-	.word	0, 0
+-	.byte	0, 0, 0, 0
+-
+-	/* -- code segment --
+-	 * base = 0x00000000, limit = 0xFFFFF (4 KiB Granularity), present
+-	 * type = 32bit code execute/read, DPL = 0
+-	 */
+-	.word	0xFFFF, 0
+-	.byte	0, 0x9A, 0xCF, 0
+-
+-	/* -- data segment --
+-	 * base = 0x00000000, limit 0xFFFFF (4 KiB Granularity), present
+-	 * type = 32 bit data read/write, DPL = 0 
+-	 */
+-	.word	0xFFFF, 0
+-	.byte	0, 0x92, 0xCF, 0
+-
+-	/* -- 16 bit real mode CS --
+-	 * base = 0x00000000, limit 0x0FFFF (1 B Granularity), present
+-	 * type = 16 bit code execute/read only/conforming, DPL = 0
+-	 */
+-	.word	0xFFFF, 0
+-	.byte	0, 0x9E, 0, 0
+-
+-	/* -- 16 bit real mode DS --
+-	 * base = 0x00000000, limit 0x0FFFF (1 B Granularity), present
+-	 * type = 16 bit data read/write, DPL = 0
+-	 */
+-	.word	0xFFFF, 0
+-	.byte	0, 0x92, 0, 0
+-
+-
+-/* this is the GDT descriptor */
+-gdtdesc:
+-	.word	0x27			/* limit */
+-	.long	gdt			/* addr */
+-
+ 	
+ /*
+  *  These next two routines, "real_to_prot" and "prot_to_real" are structured
+@@ -382,69 +322,6 @@ protcseg:
+ 	/* return on the old (or initialized) stack! */
+ 	ret
+ 
+-
+-prot_to_real:
+-	/* just in case, set GDT */
+-	lgdt	gdtdesc
+-
+-	/* save the protected mode stack */
+-	movl	%esp, %eax
+-	movl	%eax, protstack
+-
+-	/* get the return address */
+-	movl	(%esp), %eax
+-	movl	%eax, GRUB_MEMORY_MACHINE_REAL_STACK
+-
+-	/* set up new stack */
+-	movl	$GRUB_MEMORY_MACHINE_REAL_STACK, %eax
+-	movl	%eax, %esp
+-	movl	%eax, %ebp
+-
+-	/* set up segment limits */
+-	movw	$GRUB_MEMORY_MACHINE_PSEUDO_REAL_DSEG, %ax
+-	movw	%ax, %ds
+-	movw	%ax, %es
+-	movw	%ax, %fs
+-	movw	%ax, %gs
+-	movw	%ax, %ss
+-
+-	/* this might be an extra step */
+-	/* jump to a 16 bit segment */
+-	ljmp	$GRUB_MEMORY_MACHINE_PSEUDO_REAL_CSEG, $tmpcseg
+-
+-tmpcseg:
+-	.code16
+-
+-	/* clear the PE bit of CR0 */
+-	movl	%cr0, %eax
+-	andl 	$(~GRUB_MEMORY_MACHINE_CR0_PE_ON), %eax
+-	movl	%eax, %cr0
+-
+-	/* flush prefetch queue, reload %cs */
+-	DATA32	ljmp	$0, $realcseg
+-
+-realcseg:
+-	/* we are in real mode now
+-	 * set up the real mode segment registers : DS, SS, ES
+-	 */
+-	/* zero %eax */
+-	xorl	%eax, %eax
+-
+-	movw	%ax, %ds
+-	movw	%ax, %es
+-	movw	%ax, %fs
+-	movw	%ax, %gs
+-	movw	%ax, %ss
+-
+-	/* restore interrupts */
+-	sti
+-
+-	/* return on new stack! */
+-	DATA32	ret
+-
+-	.code32
+-
+-
+ /*
+  * grub_gate_a20(int on)
+  *
+@@ -730,115 +607,7 @@ FUNCTION(grub_chainloader_real_boot)
+ 	ljmp	$0, $GRUB_MEMORY_MACHINE_BOOT_LOADER_ADDR
+ 	.code32
+ 
+-
+-/*
+- * void grub_linux_boot_zimage (void)
+- */
+-VARIABLE(grub_linux_prot_size)
+-	.long	0
+-VARIABLE(grub_linux_tmp_addr)
+-	.long	0
+-VARIABLE(grub_linux_real_addr)
+-	.long	0
+-	
+-FUNCTION(grub_linux_boot_zimage)
+-	/* copy the kernel */
+-	movl	EXT_C(grub_linux_prot_size), %ecx
+-	addl	$3, %ecx
+-	shrl	$2, %ecx
+-	movl	$GRUB_LINUX_BZIMAGE_ADDR, %esi
+-	movl	$GRUB_LINUX_ZIMAGE_ADDR, %edi
+-	cld
+-	rep
+-	movsl
+-
+-FUNCTION(grub_linux_boot_bzimage)
+-	call	EXT_C(grub_dl_unload_all)
+-	
+-	movl	EXT_C(grub_linux_real_addr), %ebx
+-
+-	/* copy the real mode code */
+-	movl	EXT_C(grub_linux_tmp_addr), %esi
+-	movl	%ebx, %edi
+-	movl	$GRUB_LINUX_SETUP_MOVE_SIZE, %ecx
+-	cld
+-	rep
+-	movsb
+-
+-	/* change %ebx to the segment address */
+-	shrl	$4, %ebx
+-	movl	%ebx, %eax
+-	addl	$0x20, %eax
+-	movw	%ax, linux_setup_seg
+-
+-	/* XXX new stack pointer in safe area for calling functions */
+-	movl	$0x4000, %esp
+-	call	EXT_C(grub_stop_floppy)
+-
+-	/* final setup for linux boot */
+-	call	prot_to_real
+-	.code16
+-
+-	cli
+-	movw	%bx, %ss
+-	movw	$GRUB_LINUX_SETUP_STACK, %sp
+-
+-	movw	%bx, %ds
+-	movw	%bx, %es
+-	movw	%bx, %fs
+-	movw	%bx, %gs
+-
+-	/* ljmp */
+-	.byte	0xea
+-	.word	0
+-linux_setup_seg:
+-	.word	0
+-	.code32
+-
+-		
+-/*
+- * This starts the multiboot kernel.
+- */
+-
+-FUNCTION(grub_multiboot_real_boot)
+-	/* Push the entry address on the stack.  */
+-	pushl	%eax
+-	/* Move the address of the multiboot information structure to ebx.  */
+-	movl	%edx,%ebx
+-	
+-	/* Unload all modules and stop the floppy driver.  */
+-	call	EXT_C(grub_dl_unload_all)
+-	call	EXT_C(grub_stop_floppy)
+-
+-	/* Interrupts should be disabled.  */
+-	cli
+-	
+-	/* Move the magic value into eax and jump to the kernel.  */
+-	movl	$MULTIBOOT_MAGIC2,%eax
+-	popl	%ecx
+-	jmp 	*%ecx
+-
+-/*
+- * This starts the multiboot 2 kernel.
+- */
+-
+-FUNCTION(grub_multiboot2_real_boot)
+-        /* Push the entry address on the stack.  */
+-        pushl   %eax
+-        /* Move the address of the multiboot information structure to ebx.  */
+-        movl    %edx,%ebx
+-
+-        /* Unload all modules and stop the floppy driver.  */
+-        call    EXT_C(grub_dl_unload_all)
+-        call    EXT_C(grub_stop_floppy)
+-
+-        /* Interrupts should be disabled.  */
+-        cli
+-
+-        /* Move the magic value into eax and jump to the kernel.  */
+-        movl    $MULTIBOOT2_BOOTLOADER_MAGIC,%eax 
+-        popl    %ecx
+-        jmp     *%ecx
++#include "kern/i386/loader.S"
+ 	
+ /*
+  *   int grub_biosdisk_rw_int13_extensions (int ah, int drive, void *dap)
+diff -Nurp grub2/kern/i386/realmode.S grub2.split/kern/i386/realmode.S
+--- grub2/kern/i386/realmode.S	1970-01-01 01:00:00.000000000 +0100
++++ grub2.split/kern/i386/realmode.S	2007-10-16 23:01:27.000000000 +0200
+@@ -0,0 +1,178 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2007  Free Software Foundation, Inc.
++ *  Copyright (C) 1999,2000,2001,2002,2003,2005,2006,2007 Free Software Foundation, Inc.
 + *
 + *  GRUB is free software: you can redistribute it and/or modify
 + *  it under the terms of the GNU General Public License as published by
@@ -246,239 +563,167 @@ diff -Nurp grub2/include/grub/powerpc/time.h grub2.sleep/include/grub/powerpc/ti
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#ifndef KERNEL_CPU_TIME_HEADER
-+#define KERNEL_CPU_TIME_HEADER	1
 +
-+static __inline void
-+grub_cpu_idle ()
-+{
-+  /* FIXME: not implemented */
-+}
-+
-+#endif /* ! KERNEL_CPU_TIME_HEADER */
-diff -Nurp grub2/include/grub/sparc64/ieee1275/time.h grub2.sleep/include/grub/sparc64/ieee1275/time.h
---- grub2/include/grub/sparc64/ieee1275/time.h	2007-07-22 01:32:25.000000000 +0200
-+++ grub2.sleep/include/grub/sparc64/ieee1275/time.h	2007-10-16 20:58:23.000000000 +0200
-@@ -16,8 +16,8 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
--#ifndef KERNEL_TIME_HEADER
--#define KERNEL_TIME_HEADER	1
-+#ifndef KERNEL_MACHINE_TIME_HEADER
-+#define KERNEL_MACHINE_TIME_HEADER	1
- 
- #include <grub/symbol.h>
- 
-@@ -26,4 +26,4 @@
- /* Return the real time in ticks.  */
- grub_uint32_t EXPORT_FUNC (grub_get_rtc) (void);
- 
--#endif /* ! KERNEL_TIME_HEADER */
-+#endif /* ! KERNEL_MACHINE_TIME_HEADER */
-diff -Nurp grub2/include/grub/sparc64/time.h grub2.sleep/include/grub/sparc64/time.h
---- grub2/include/grub/sparc64/time.h	1970-01-01 01:00:00.000000000 +0100
-+++ grub2.sleep/include/grub/sparc64/time.h	2007-10-16 21:01:08.000000000 +0200
-@@ -0,0 +1,28 @@
 +/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2007  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ * Note: These functions defined in this file may be called from C.
++ *       Be careful of that you must not modify some registers. Quote
++ *       from gcc-2.95.2/gcc/config/i386/i386.h:
++	
++   1 for registers not available across function calls.
++   These must include the FIXED_REGISTERS and also any
++   registers that can be used without being saved.
++   The latter must include the registers where values are returned
++   and the register where structure-value addresses are passed.
++   Aside from that, you can include as many other registers as you like.
++
++  ax,dx,cx,bx,si,di,bp,sp,st,st1,st2,st3,st4,st5,st6,st7,arg
++{  1, 1, 1, 0, 0, 0, 0, 1, 1,  1,  1,  1,  1,  1,  1,  1,  1 }
 + */
 +
-+#ifndef KERNEL_CPU_TIME_HEADER
-+#define KERNEL_CPU_TIME_HEADER	1
-+
-+static __inline void
-+grub_cpu_idle ()
-+{
-+  /* FIXME: not implemented */
-+}
-+
-+#endif /* ! KERNEL_CPU_TIME_HEADER */
-diff -Nurp grub2/include/grub/time.h grub2.sleep/include/grub/time.h
---- grub2/include/grub/time.h	1970-01-01 01:00:00.000000000 +0100
-+++ grub2.sleep/include/grub/time.h	2007-10-16 21:41:05.000000000 +0200
-@@ -0,0 +1,38 @@
 +/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2007  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ * Note: GRUB is compiled with the options -mrtd and -mregparm=3.
++ *       So the first three arguments are passed in %eax, %edx, and %ecx,
++ *       respectively, and if a function has a fixed number of arguments
++ *       and the number if greater than three, the function must return
++ *       with "ret $N" where N is ((the number of arguments) - 3) * 4.
 + */
 +
-+#ifndef KERNEL_TIME_HEADER
-+#define KERNEL_TIME_HEADER	1
++/*
++ *  This is the area for all of the special variables.
++ */
 +
-+#include <grub/symbol.h>
-+#include <grub/machine/time.h>
-+#include <grub/cpu/time.h>
++	.p2align	2	/* force 4-byte alignment */
 +
-+void EXPORT_FUNC(grub_millisleep) (grub_uint32_t ms);
-+void EXPORT_FUNC(grub_millisleep_generic) (grub_uint32_t ms);
++protstack:
++	.long	GRUB_MEMORY_MACHINE_PROT_STACK
 +
-+static __inline void
-+grub_sleep (grub_uint32_t s)
-+{
-+  grub_millisleep (1000 * s);
-+}
++/*
++ * This is the Global Descriptor Table
++ *
++ *  An entry, a "Segment Descriptor", looks like this:
++ *
++ * 31          24         19   16                 7           0
++ * ------------------------------------------------------------
++ * |             | |B| |A|       | |   |1|0|E|W|A|            |
++ * | BASE 31..24 |G|/|L|V| LIMIT |P|DPL|  TYPE   | BASE 23:16 |  4
++ * |             | |D| |L| 19..16| |   |1|1|C|R|A|            |
++ * ------------------------------------------------------------
++ * |                             |                            |
++ * |        BASE 15..0           |       LIMIT 15..0          |  0
++ * |                             |                            |
++ * ------------------------------------------------------------
++ *
++ *  Note the ordering of the data items is reversed from the above
++ *  description.
++ */
 +
-+/* Duration of a tick in milliseconds, rounded up */
-+#define TICK_DURATION_IN_MS ((1000 + GRUB_TICKS_PER_SECOND) / GRUB_TICKS_PER_SECOND)
++	.p2align	2	/* force 4-byte alignment */
++gdt:
++	.word	0, 0
++	.byte	0, 0, 0, 0
 +
-+#endif /* ! KERNEL_TIME_HEADER */
-diff -Nurp grub2/kern/i386/efi/init.c grub2.sleep/kern/i386/efi/init.c
---- grub2/kern/i386/efi/init.c	2007-07-22 01:32:27.000000000 +0200
-+++ grub2.sleep/kern/i386/efi/init.c	2007-10-16 21:54:31.000000000 +0200
-@@ -25,6 +25,13 @@
- #include <grub/cache.h>
- #include <grub/kernel.h>
- #include <grub/efi/efi.h>
-+#include <grub/time.h>
++	/* -- code segment --
++	 * base = 0x00000000, limit = 0xFFFFF (4 KiB Granularity), present
++	 * type = 32bit code execute/read, DPL = 0
++	 */
++	.word	0xFFFF, 0
++	.byte	0, 0x9A, 0xCF, 0
 +
-+void
-+grub_millisleep (grub_uint32_t ms)
-+{
-+  grub_millisleep_generic (ms);
-+}
- 
- void
- grub_machine_init (void)
-diff -Nurp grub2/kern/i386/pc/init.c grub2.sleep/kern/i386/pc/init.c
---- grub2/kern/i386/pc/init.c	2007-09-07 23:55:26.000000000 +0200
-+++ grub2.sleep/kern/i386/pc/init.c	2007-10-16 21:54:26.000000000 +0200
-@@ -30,6 +30,7 @@
- #include <grub/loader.h>
- #include <grub/env.h>
- #include <grub/cache.h>
-+#include <grub/time.h>
- 
- struct mem_region
- {
-@@ -46,6 +47,12 @@ grub_addr_t grub_os_area_addr;
- grub_size_t grub_os_area_size;
- grub_size_t grub_lower_mem, grub_upper_mem;
- 
-+void
-+grub_millisleep (grub_uint32_t ms)
-+{
-+  grub_millisleep_generic (ms);
-+}
++	/* -- data segment --
++	 * base = 0x00000000, limit 0xFFFFF (4 KiB Granularity), present
++	 * type = 32 bit data read/write, DPL = 0 
++	 */
++	.word	0xFFFF, 0
++	.byte	0, 0x92, 0xCF, 0
 +
- void 
- grub_arch_sync_caches (void *address __attribute__ ((unused)),
- 		       grub_size_t len __attribute__ ((unused)))
-diff -Nurp grub2/kern/misc.c grub2.sleep/kern/misc.c
---- grub2/kern/misc.c	2007-08-02 22:42:19.000000000 +0200
-+++ grub2.sleep/kern/misc.c	2007-10-16 21:50:47.000000000 +0200
-@@ -23,6 +23,7 @@
- #include <stdarg.h>
- #include <grub/term.h>
- #include <grub/env.h>
-+#include <grub/time.h>
- 
- void *
- grub_memmove (void *dest, const void *src, grub_size_t n)
-@@ -1041,6 +1042,23 @@ grub_utf8_to_ucs4 (grub_uint32_t *dest, 
-   return p - dest;
- }
- 
-+void
-+grub_millisleep_generic (grub_uint32_t ms)
-+{
-+  grub_uint32_t time;
-+  int i;
++	/* -- 16 bit real mode CS --
++	 * base = 0x00000000, limit 0x0FFFF (1 B Granularity), present
++	 * type = 16 bit code execute/read only/conforming, DPL = 0
++	 */
++	.word	0xFFFF, 0
++	.byte	0, 0x9E, 0, 0
 +
-+  for (; ms > 0; ms -= TICK_DURATION_IN_MS)
-+    /* wait for the lowest fraction of milliseconds we can (rounded up) */
-+    for (i = 0; i < TICK_DURATION_IN_MS; i++)
-+      {
-+	/* wait for next tick */
-+	time = grub_get_rtc ();
-+	while (time == grub_get_rtc ())
-+	  grub_cpu_idle ();
-+      }
-+}
++	/* -- 16 bit real mode DS --
++	 * base = 0x00000000, limit 0x0FFFF (1 B Granularity), present
++	 * type = 16 bit data read/write, DPL = 0
++	 */
++	.word	0xFFFF, 0
++	.byte	0, 0x92, 0, 0
 +
- /* Abort GRUB. This function does not return.  */
- void
- grub_abort (void)
-diff -Nurp grub2/kern/powerpc/ieee1275/init.c grub2.sleep/kern/powerpc/ieee1275/init.c
---- grub2/kern/powerpc/ieee1275/init.c	2007-10-12 12:22:27.000000000 +0200
-+++ grub2.sleep/kern/powerpc/ieee1275/init.c	2007-10-16 21:55:07.000000000 +0200
-@@ -27,8 +27,8 @@
- #include <grub/setjmp.h>
- #include <grub/env.h>
- #include <grub/misc.h>
-+#include <grub/time.h>
- #include <grub/machine/console.h>
--#include <grub/machine/time.h>
- #include <grub/machine/kernel.h>
- #include <grub/ieee1275/ofdisk.h>
- #include <grub/ieee1275/ieee1275.h>
-@@ -47,6 +47,12 @@ extern char _start[];
- extern char _end[];
- 
- void
-+grub_millisleep (grub_uint32_t ms)
-+{
-+  grub_millisleep_generic (ms);
-+}
 +
-+void
- grub_exit (void)
- {
-   /* Trap to Open Firmware.  */
-diff -Nurp grub2/kern/sparc64/ieee1275/init.c grub2.sleep/kern/sparc64/ieee1275/init.c
---- grub2/kern/sparc64/ieee1275/init.c	2007-07-22 01:32:28.000000000 +0200
-+++ grub2.sleep/kern/sparc64/ieee1275/init.c	2007-10-16 22:02:33.000000000 +0200
-@@ -27,8 +27,8 @@
- #include <grub/setjmp.h>
- #include <grub/env.h>
- #include <grub/misc.h>
-+#include <grub/time.h>
- #include <grub/machine/console.h>
--#include <grub/machine/time.h>
- #include <grub/machine/kernel.h>
- #include <grub/ieee1275/ofdisk.h>
- #include <grub/ieee1275/ieee1275.h>
-@@ -66,6 +66,12 @@ _start (uint64_t r0 __attribute__((unuse
-   /* Never reached.  */
- }
- 
-+void
-+grub_millisleep (grub_uint32_t ms)
-+{
-+  grub_millisleep_generic (ms);
-+}
++/* this is the GDT descriptor */
++gdtdesc:
++	.word	0x27			/* limit */
++	.long	gdt			/* addr */
 +
- int
- grub_ieee1275_test_flag (enum grub_ieee1275_flag flag)
- {
++/*
++ *  These next routine, "prot_to_real" is structured in a very
++ *  specific way.  Be very careful when changing it.
++ *
++ *  NOTE:  Use of it messes up %eax and %ebp.
++ */
++
++prot_to_real:
++	/* just in case, set GDT */
++	lgdt	gdtdesc
++
++	/* save the protected mode stack */
++	movl	%esp, %eax
++	movl	%eax, protstack
++
++	/* get the return address */
++	movl	(%esp), %eax
++	movl	%eax, GRUB_MEMORY_MACHINE_REAL_STACK
++
++	/* set up new stack */
++	movl	$GRUB_MEMORY_MACHINE_REAL_STACK, %eax
++	movl	%eax, %esp
++	movl	%eax, %ebp
++
++	/* set up segment limits */
++	movw	$GRUB_MEMORY_MACHINE_PSEUDO_REAL_DSEG, %ax
++	movw	%ax, %ds
++	movw	%ax, %es
++	movw	%ax, %fs
++	movw	%ax, %gs
++	movw	%ax, %ss
++
++	/* this might be an extra step */
++	/* jump to a 16 bit segment */
++	ljmp	$GRUB_MEMORY_MACHINE_PSEUDO_REAL_CSEG, $tmpcseg
++
++tmpcseg:
++	.code16
++
++	/* clear the PE bit of CR0 */
++	movl	%cr0, %eax
++	andl 	$(~GRUB_MEMORY_MACHINE_CR0_PE_ON), %eax
++	movl	%eax, %cr0
++
++	/* flush prefetch queue, reload %cs */
++	DATA32	ljmp	$0, $realcseg
++
++realcseg:
++	/* we are in real mode now
++	 * set up the real mode segment registers : DS, SS, ES
++	 */
++	/* zero %eax */
++	xorl	%eax, %eax
++
++	movw	%ax, %ds
++	movw	%ax, %es
++	movw	%ax, %fs
++	movw	%ax, %gs
++	movw	%ax, %ss
++
++	/* restore interrupts */
++	sti
++
++	/* return on new stack! */
++	DATA32	ret
++
++	.code32
 
---2fHTh5uZTiUOsy+g--
+--uAKRQypu60I7Lcqm--
 
 
