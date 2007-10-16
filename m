@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IhWxj-0005v5-1c
-	for mharc-grub-devel@gnu.org; Mon, 15 Oct 2007 16:54:55 -0400
+	id 1Ihl9T-0006ck-QT
+	for mharc-grub-devel@gnu.org; Tue, 16 Oct 2007 08:04:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IhWxh-0005tb-8R
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 16:54:53 -0400
+	id 1Ihl9R-0006c2-Q9
+	for grub-devel@gnu.org; Tue, 16 Oct 2007 08:03:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IhWxg-0005sO-4w
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 16:54:52 -0400
+	id 1Ihl9O-0006ab-8D
+	for grub-devel@gnu.org; Tue, 16 Oct 2007 08:03:57 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IhWxf-0005rv-N1
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 16:54:51 -0400
-Received: from wa-out-1112.google.com ([209.85.146.179])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ihl9O-0006aY-5v
+	for grub-devel@gnu.org; Tue, 16 Oct 2007 08:03:54 -0400
+Received: from mailout09.sul.t-online.de ([194.25.134.84]
+	helo=mailout09.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <morgoth6@gmail.com>) id 1IhWxe-00089o-VH
-	for grub-devel@gnu.org; Mon, 15 Oct 2007 16:54:51 -0400
-Received: by wa-out-1112.google.com with SMTP id k34so2207065wah
-	for <grub-devel@gnu.org>; Mon, 15 Oct 2007 13:54:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=81dnBIIgH2uWJsclyOGElbRbTy7VuK+VHm8CTpTtg0s=;
-	b=QEnUZG6vcKs+7uMvT7OIBEW0HEqSU4SbGUCCi+ClWAzIPwBGvlHrGH8sJCXLhDtutGz66eGQvPCxCceAgX4N3nPStc0NLl16vls0SVgyGppmu7onDLQCJASGoKRC5i6f1UZ8h2ou87kHCdvqJ1mqUBn1+60qm54jjSkZx5DyE+0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=CHdLTieMufy0CNMTrSB15IQokYSnOGxYoad3nPEV2IPIZTiERUN69W0xVaMuem2X98nA+4r6VGUR5LB9cOBGN5i+kckXfze32TO9tYMEum3WGnVImZ5Ku7SoX+uo/oeVHMMRp2dn0AwqO83THwwl9n5JcSH4U5gH6aEriKOqJtM=
-Received: by 10.114.112.1 with SMTP id k1mr7480481wac.1192481689420;
-	Mon, 15 Oct 2007 13:54:49 -0700 (PDT)
-Received: by 10.114.26.2 with HTTP; Mon, 15 Oct 2007 13:54:49 -0700 (PDT)
-Message-ID: <8a2a06bb0710151354u6cf4df55s8ac027e766541897@mail.gmail.com>
-Date: Mon, 15 Oct 2007 22:54:49 +0200
-From: "Marcin Kurek" <morgoth6@gmail.com>
-To: grub-devel@gnu.org
+	(envelope-from <Christian.Franke@t-online.de>) id 1Ihl9N-00034G-KC
+	for grub-devel@gnu.org; Tue, 16 Oct 2007 08:03:53 -0400
+Received: from fwd32.aul.t-online.de by mailout09.sul.t-online.com with smtp 
+	id 1Ihl9L-0003fd-07; Tue, 16 Oct 2007 14:03:51 +0200
+Received: from localhost
+	(Th9IkBZAghpaVLGKj6J0K-qvDz2jkeLcSHQmRiwyRxsvjTpE7rm58V9gbPMsaZLZbV@[172.20.101.250])
+	by fwd32.aul.t-online.de
+	with esmtp id 1Ihl95-0ez6x60; Tue, 16 Oct 2007 14:03:35 +0200
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_28056_16260564.1192481689418"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [PATCH] Some minor powerpc fixes, addons
+Date: Tue, 16 Oct 2007 14:03:35 +0200
+To: grub-devel@gnu.org
+X-UMS: email
+X-Mailer: TOI Kommunikationscenter V9-0-8
+From: "Christian Franke" <Christian.Franke@t-online.de>
+Content-Type: text/plain; charset="ISO-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-ID: <1Ihl95-0ez6x60@fwd32.aul.t-online.de>
+X-ID: Th9IkBZAghpaVLGKj6J0K-qvDz2jkeLcSHQmRiwyRxsvjTpE7rm58V9gbPMsaZLZbV@t-dialin.net
+X-TOI-MSGID: 610dec7e-4b29-4b24-baca-e8acdbe1f466
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: [PATCH] grub2 for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,248 +46,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Oct 2007 20:54:53 -0000
+X-List-Received-Date: Tue, 16 Oct 2007 12:03:58 -0000
 
-------=_Part_28056_16260564.1192481689418
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Hi,
 
-Hell[o]
+I would like to contribute my Cygwin port of grub2.
 
-Attached rest of my grub changes.
+A patch vs. current CVS (cvs co -D "2007-10-16 UTC" ...) is available
+here:
+http://franke.dvrdns.org/cygwin/grub/grub2-20071016-cygwin.patch
+A proposed changelog entry is located in the patch itself
+(Changelog.cygwin).
 
-affs: As mentioned on grub_ofdisk_open() the total_sectors value is
-hosed on ieee1275 then we can not use it here. Anyway the code is
-still a bit broken :( I will try to fix it in a free time in future.
+A compiled version is here:
+http://franke.dvrdns.org/cygwin/grub/grub2-20071016-cygwin.tar.bz2
+(Caution: grub-setup/install only tested in a VM yet ;-)
 
-Read: Fixed grub_ofdisk_read() for old versions of OF and fixed a read
-error check. Not tested, but should be fine I hope.
+Major changes:
 
-ofboot: Added ofboot commands to boot using interface from firmware.
-This allows us to boot MorphOS for example. As a addon I introduced a
-command to execute a forth script before real boot which can be used
-for example on efika to execute a device-tree fixup before boot linux.
+- Option -N of Cygwin ld has no effect. This is handled by a linker
+script detected by configure.
 
-A small example:
+- Cygwin gas supports only PE format, not ELF. The ".previous" and
+".type" directive have been removed and the loader changed accordingly.
 
-menuentry "MorphOS (Normal)" {
-        ofboot    $mos_img $mos_3d ramdebug logserver
-}
+- For Cygwin, ELF .mod files are produced by an extra objcopy step.
+Unfortunately, objcopy has a bug when converting PE to ELF: The pc
+relative relocation offsets are not adjusted. This is handled by an ugly
+hack in the loader. I hope to find a fix for objcopy.
 
-menuentry "Gentoo (2.6.22-gentoo-r8)" {
-        set       root=(ide0,11)
-        ofrun    efika.forth
-        linux     /vmlinuz-2.6.22-gentoo-r8 video=radeonfb root=/dev/sda7
-        initrd    /initrd-2.6.22-gentoo-r8.img
-}
+- The HAVE_ASM_USCORE case is now handled properly. It actually works to
+load modules compiled on Linux by a kernel compiled on Cygwin and vice
+versa.
 
--- 
---- Marcin 'Morgoth' Kurek ---
+- Added options "-t prefix" and "-t all" to grub-probe.
 
-------=_Part_28056_16260564.1192481689418
-Content-Type: text/x-patch; name="grub2-affs.patch"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="grub2-affs.patch"
-X-Attachment-Id: f_f7tgsnsx
+- grub-emu curses KEY_*s work now.
 
-ZGlmZiAtdXJOIGdydWIyLm9yZy9mcy9hZmZzLmMgZ3J1YjIvZnMvYWZmcy5jCi0tLSBncnViMi5v
-cmcvZnMvYWZmcy5jCTIwMDctMDgtMDIgMjA6NDA6MzYuMDAwMDAwMDAwICswMjAwCisrKyBncnVi
-Mi9mcy9hZmZzLmMJMjAwNy0wOS0xNSAxMDoyMzozNS41NTAxMzMxMTEgKzAyMDAKQEAgLTI1LDYg
-KzI1LDcgQEAKICNpbmNsdWRlIDxncnViL2RsLmg+CiAjaW5jbHVkZSA8Z3J1Yi90eXBlcy5oPgog
-I2luY2x1ZGUgPGdydWIvZnNoZWxwLmg+CisjaW5jbHVkZSA8Z3J1Yi9wYXJ0aXRpb24uaD4KIAog
-LyogVGhlIGFmZnMgYm9vdGJsb2NrLiAgKi8KIHN0cnVjdCBncnViX2FmZnNfYmJsb2NrCkBAIC05
-Nyw2ICs5OCw5IEBACiAgIHN0cnVjdCBncnViX2ZzaGVscF9ub2RlIGRpcm9wZW47CiAgIGdydWJf
-ZGlza190IGRpc2s7CiAKKyAgLyogU2l6ZSBpbiBzZWN0b3JzICovCisgIGdydWJfdWludDY0X3Qg
-bGVuOworCiAgIC8qIEJsb2Nrc2l6ZSBpbiBzZWN0b3JzLiAgKi8KICAgaW50IGJsb2Nrc2l6ZTsK
-IApAQCAtMTcwLDEwICsxNzQsMTcgQEAKICAgaW50IGNoZWNrc3VtciA9IDA7CiAgIGludCBibG9j
-a3NpemUgPSAwOwogCisKICAgZGF0YSA9IGdydWJfbWFsbG9jIChzaXplb2YgKHN0cnVjdCBncnVi
-X2FmZnNfZGF0YSkpOwogICBpZiAoIWRhdGEpCiAgICAgcmV0dXJuIDA7CiAKKyAgLyogdG90YWxf
-c2VjdG9ycyBhcmUgbm90IHZhbGlkIG9uIGllZWUxMjc1ICovCisgIGlmKGRpc2stPnBhcnRpdGlv
-bikKKyAgICBkYXRhLT5sZW4gPSBncnViX3BhcnRpdGlvbl9nZXRfbGVuIChkaXNrLT5wYXJ0aXRp
-b24pOworICBlbHNlCisgICAgZGF0YS0+bGVuID0gZGlzay0+dG90YWxfc2VjdG9yczsKKwogICAv
-KiBSZWFkIHRoZSBib290YmxvY2suICAqLwogICBncnViX2Rpc2tfcmVhZCAoZGlzaywgMCwgMCwg
-c2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9hZmZzX2JibG9jayksCiAJCSAgKGNoYXIgKikgJmRhdGEtPmJi
-bG9jayk7CkBAIC0xOTQsMTIgKzIwNSw2IEBACiAgICAgICBnb3RvIGZhaWw7CiAgICAgfQogCi0g
-IC8qIFJlYWQgdGhlIGJvb3RibG9jay4gICovCi0gIGdydWJfZGlza19yZWFkIChkaXNrLCAwLCAw
-LCBzaXplb2YgKHN0cnVjdCBncnViX2FmZnNfYmJsb2NrKSwKLQkJICAoY2hhciAqKSAmZGF0YS0+
-YmJsb2NrKTsKLSAgaWYgKGdydWJfZXJybm8pCi0gICAgZ290byBmYWlsOwotCiAgIC8qIE5vIHNh
-bmUgcGVyc29uIHVzZXMgbW9yZSB0aGFuIDhLQiBmb3IgYSBibG9jay4gIEF0IGxlYXN0IEkgaG9w
-ZQogICAgICBmb3IgdGhhdCBwZXJzb24gYmVjYXVzZSBpbiB0aGF0IGNhc2UgdGhpcyB3b24ndCB3
-b3JrLiAgKi8KICAgcm9vdGJsb2NrID0gZ3J1Yl9tYWxsb2MgKEdSVUJfRElTS19TRUNUT1JfU0la
-RSAqIDE2KTsKQEAgLTIwOSw3ICsyMTQsNyBAQAogICByYmxvY2sgPSAoc3RydWN0IGdydWJfYWZm
-c19yYmxvY2sgKikgcm9vdGJsb2NrOwogCiAgIC8qIFJlYWQgdGhlIHJvb3RibG9jay4gICovCi0g
-IGdydWJfZGlza19yZWFkIChkaXNrLCAoZGlzay0+dG90YWxfc2VjdG9ycyA+PiAxKSArIGJsb2Nr
-c2l6ZSwgMCwKKyAgZ3J1Yl9kaXNrX3JlYWQgKGRpc2ssIChkYXRhLT5sZW4gPj4gMSkgKyBibG9j
-a3NpemUsIDAsCiAJCSAgR1JVQl9ESVNLX1NFQ1RPUl9TSVpFICogMTYsIChjaGFyICopIHJvb3Ri
-bG9jayk7CiAgIGlmIChncnViX2Vycm5vKQogICAgIGdvdG8gZmFpbDsKQEAgLTI0MSw3ICsyNDYs
-NyBAQAogICBkYXRhLT5kaXNrID0gZGlzazsKICAgZGF0YS0+aHRzaXplID0gZ3J1Yl9iZV90b19j
-cHUzMiAocmJsb2NrLT5odHNpemUpOwogICBkYXRhLT5kaXJvcGVuLmRhdGEgPSBkYXRhOwotICBk
-YXRhLT5kaXJvcGVuLmJsb2NrID0gKGRpc2stPnRvdGFsX3NlY3RvcnMgPj4gMSk7CisgIGRhdGEt
-PmRpcm9wZW4uYmxvY2sgPSAoZGF0YS0+bGVuID4+IDEpOwogCiAgIGdydWJfZnJlZSAocm9vdGJs
-b2NrKTsKIApAQCAtNTIyLDcgKzUyNyw3IEBACiAgICAgewogICAgICAgLyogVGhlIHJvb3RibG9j
-ayBtYXBzIHF1aXRlIHdlbGwgb24gYSBmaWxlIGhlYWRlciBibG9jaywgaXQncwogCSBzb21ldGhp
-bmcgd2UgY2FuIHVzZSBoZXJlLiAgKi8KLSAgICAgIGdydWJfZGlza19yZWFkIChkYXRhLT5kaXNr
-LCBkaXNrLT50b3RhbF9zZWN0b3JzID4+IDEsCisgICAgICBncnViX2Rpc2tfcmVhZCAoZGF0YS0+
-ZGlzaywgZGF0YS0+bGVuID4+IDEsCiAJCSAgICAgIGRhdGEtPmJsb2Nrc2l6ZSAqIChHUlVCX0RJ
-U0tfU0VDVE9SX1NJWkUKIAkJCQkJIC0gR1JVQl9BRkZTX0ZJTEVfTE9DQVRJT04pLAogCQkgICAg
-ICBzaXplb2YgKGZpbGUpLCAoY2hhciAqKSAmZmlsZSk7Cg==
-------=_Part_28056_16260564.1192481689418
-Content-Type: text/x-patch; name="grub2-ieee1275-fix-read.patch"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="grub2-ieee1275-fix-read.patch"
-X-Attachment-Id: f_f7tgst8h
+- Fixed 2 bugs in "(host)" filesystem, grub-emu now finds partitions.
 
-ZGlmZiAtdXJOIGdydWIyLm9yZy9kaXNrL2llZWUxMjc1L29mZGlzay5jIGdydWIyL2Rpc2svaWVl
-ZTEyNzUvb2ZkaXNrLmMKLS0tIGdydWIyLm9yZy9kaXNrL2llZWUxMjc1L29mZGlzay5jCTIwMDct
-MDctMjIgMDE6MzI6MjAuMDAwMDAwMDAwICswMjAwCisrKyBncnViMi9kaXNrL2llZWUxMjc1L29m
-ZGlzay5jCTIwMDctMTAtMTUgMjE6NDU6NDAuOTk4MjEwMzU4ICswMjAwCkBAIC0xMjQsNyArMTI0
-LDcgQEAKIGdydWJfb2ZkaXNrX3JlYWQgKGdydWJfZGlza190IGRpc2ssIGdydWJfZGlza19hZGRy
-X3Qgc2VjdG9yLAogCQkgIGdydWJfc2l6ZV90IHNpemUsIGNoYXIgKmJ1ZikKIHsKLSAgZ3J1Yl9z
-c2l6ZV90IHN0YXR1cywgYWN0dWFsOworICBncnViX3NzaXplX3Qgc3RhdHVzID0gMCwgYWN0dWFs
-ID0gMDsKICAgdW5zaWduZWQgbG9uZyBsb25nIHBvczsKIAogICBncnViX2RwcmludGYgKCJkaXNr
-IiwKQEAgLTEzOSw5ICsxMzksMTAgQEAKICAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
-UkVBRF9FUlJPUiwKIAkJICAgICAgICJTZWVrIGVycm9yLCBjYW4ndCBzZWVrIGJsb2NrICVsbHUi
-LAogCQkgICAgICAgc2VjdG9yKTsKKyAgc2l6ZSAqPSA1MTJVTDsKICAgZ3J1Yl9pZWVlMTI3NV9y
-ZWFkICgoZ3J1Yl9pZWVlMTI3NV9paGFuZGxlX3QpIGRpc2stPmRhdGEsIGJ1ZiwKLQkJICAgICAg
-c2l6ZSAqIDUxMlVMLCAmYWN0dWFsKTsKLSAgaWYgKGFjdHVhbCAhPSBhY3R1YWwpCisJCSAgICAg
-IHNpemUsICZhY3R1YWwpOworICBpZiAoYWN0dWFsICE9IHNpemUpCiAgICAgcmV0dXJuIGdydWJf
-ZXJyb3IgKEdSVUJfRVJSX1JFQURfRVJST1IsICJSZWFkIGVycm9yIG9uIGJsb2NrOiAlbGx1IiwK
-IAkJICAgICAgIHNlY3Rvcik7CiAgICAgCg==
-------=_Part_28056_16260564.1192481689418
-Content-Type: text/x-patch; name="grub2-ofboot.patch"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="grub2-ofboot.patch"
-X-Attachment-Id: f_f7tgswss
+- Two fixes in the memory map evaluation, added a primitive memory
+existence test.
 
-ZGlmZiAtdXJOIGdydWIyLm9yZy9jb25mL3Bvd2VycGMtaWVlZTEyNzUucm1rIGdydWIyL2NvbmYv
-cG93ZXJwYy1pZWVlMTI3NS5ybWsKLS0tIGdydWIyLm9yZy9jb25mL3Bvd2VycGMtaWVlZTEyNzUu
-cm1rCTIwMDctMTAtMDMgMTA6NDU6NTcuMDAwMDAwMDAwICswMjAwCisrKyBncnViMi9jb25mL3Bv
-d2VycGMtaWVlZTEyNzUucm1rCTIwMDctMTAtMDMgMTY6NDE6MDMuMDAwMDAwMDAwICswMjAwCkBA
-IC0xMDEsNiArMTAxLDggQEAKIAogIyBNb2R1bGVzLgogcGtnZGF0YV9NT0RVTEVTID0gaGFsdC5t
-b2QgXAorCV9vZmJvb3QubW9kIFwKKwlvZmJvb3QubW9kIFwKIAlfbGludXgubW9kIFwKIAlsaW51
-eC5tb2QgXAogCW5vcm1hbC5tb2QgXApAQCAtMTA5LDYgKzExMSwxNiBAQAogICAgICAgICBfbXVs
-dGlib290Lm1vZCBcCiAgICAgICAgIG11bHRpYm9vdC5tb2QKIAorIyBGb3IgX29mYm9vdC5tb2Qu
-Citfb2Zib290X21vZF9TT1VSQ0VTID0gbG9hZGVyL3Bvd2VycGMvaWVlZTEyNzUvb2Zib290LmMK
-K19vZmJvb3RfbW9kX0NGTEFHUyA9ICQoQ09NTU9OX0NGTEFHUykKK19vZmJvb3RfbW9kX0xERkxB
-R1MgPSAkKENPTU1PTl9MREZMQUdTKQorCisjIEZvciBvZmJvb3QubW9kLgorb2Zib290X21vZF9T
-T1VSQ0VTID0gbG9hZGVyL3Bvd2VycGMvaWVlZTEyNzUvb2Zib290X25vcm1hbC5jCitvZmJvb3Rf
-bW9kX0NGTEFHUyA9ICQoQ09NTU9OX0NGTEFHUykKK29mYm9vdF9tb2RfTERGTEFHUyA9ICQoQ09N
-TU9OX0xERkxBR1MpCisKICMgRm9yIF9saW51eC5tb2QuCiBfbGludXhfbW9kX1NPVVJDRVMgPSBs
-b2FkZXIvcG93ZXJwYy9pZWVlMTI3NS9saW51eC5jCiBfbGludXhfbW9kX0NGTEFHUyA9ICQoQ09N
-TU9OX0NGTEFHUykKZGlmZiAtdXJOIGdydWIyLm9yZy9pbmNsdWRlL2dydWIvcG93ZXJwYy9pZWVl
-MTI3NS9sb2FkZXIuaCBncnViMi9pbmNsdWRlL2dydWIvcG93ZXJwYy9pZWVlMTI3NS9sb2FkZXIu
-aAotLS0gZ3J1YjIub3JnL2luY2x1ZGUvZ3J1Yi9wb3dlcnBjL2llZWUxMjc1L2xvYWRlci5oCTIw
-MDctMDctMjIgMDE6MzI6MjQuMDAwMDAwMDAwICswMjAwCisrKyBncnViMi9pbmNsdWRlL2dydWIv
-cG93ZXJwYy9pZWVlMTI3NS9sb2FkZXIuaAkyMDA3LTEwLTAzIDE2OjA3OjQzLjAwMDAwMDAwMCAr
-MDIwMApAQCAtMjMsMTAgKzIzLDE2IEBACiAgICBsb2FkZXIuICAqLwogdm9pZCBncnViX3Jlc2N1
-ZV9jbWRfbGludXggKGludCBhcmdjLCBjaGFyICphcmd2W10pOwogdm9pZCBncnViX3Jlc2N1ZV9j
-bWRfaW5pdHJkIChpbnQgYXJnYywgY2hhciAqYXJndltdKTsKK3ZvaWQgZ3J1Yl9yZXNjdWVfY21k
-X29mYm9vdCAoaW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSk7Cit2b2lkIGdydWJfcmVzY3VlX2NtZF9v
-ZnJ1biAoaW50IGFyZ2MsIGNoYXIgKmFyZ3ZbXSk7CiAKIHZvaWQgZ3J1Yl9saW51eF9pbml0ICh2
-b2lkKTsKIHZvaWQgZ3J1Yl9saW51eF9maW5pICh2b2lkKTsKK3ZvaWQgZ3J1Yl9vZmJvb3RfaW5p
-dCAodm9pZCk7Cit2b2lkIGdydWJfb2Zib290X2ZpbmkgKHZvaWQpOwogdm9pZCBncnViX2xpbnV4
-X25vcm1hbF9pbml0ICh2b2lkKTsKIHZvaWQgZ3J1Yl9saW51eF9ub3JtYWxfZmluaSAodm9pZCk7
-Cit2b2lkIGdydWJfb2Zib290X25vcm1hbF9pbml0ICh2b2lkKTsKK3ZvaWQgZ3J1Yl9vZmJvb3Rf
-bm9ybWFsX2ZpbmkgKHZvaWQpOwogCiAjZW5kaWYgLyogISBHUlVCX0xPQURFUl9NQUNISU5FX0hF
-QURFUiAqLwpkaWZmIC11ck4gZ3J1YjIub3JnL2xvYWRlci9wb3dlcnBjL2llZWUxMjc1L29mYm9v
-dC5jIGdydWIyL2xvYWRlci9wb3dlcnBjL2llZWUxMjc1L29mYm9vdC5jCi0tLSBncnViMi5vcmcv
-bG9hZGVyL3Bvd2VycGMvaWVlZTEyNzUvb2Zib290LmMJMTk3MC0wMS0wMSAwMTowMDowMC4wMDAw
-MDAwMDAgKzAxMDAKKysrIGdydWIyL2xvYWRlci9wb3dlcnBjL2llZWUxMjc1L29mYm9vdC5jCTIw
-MDctMTAtMDMgMTY6MDk6NTEuMDAwMDAwMDAwICswMjAwCkBAIC0wLDAgKzEsMTQwIEBACisvKiBv
-ZmJvb3QuYyAtIE9GIGJvb3QgKi8KKy8qCisgKiAgR1JVQiAgLS0gIEdSYW5kIFVuaWZpZWQgQm9v
-dGxvYWRlcgorICogIENvcHlyaWdodCAoQykgMjAwMywgMjAwNCwgMjAwNSwgMjAwNyAgRnJlZSBT
-b2Z0d2FyZSBGb3VuZGF0aW9uLCBJbmMuCisgKgorICogIEdSVUIgaXMgZnJlZSBzb2Z0d2FyZTog
-eW91IGNhbiByZWRpc3RyaWJ1dGUgaXQgYW5kL29yIG1vZGlmeQorICogIGl0IHVuZGVyIHRoZSB0
-ZXJtcyBvZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5Cisg
-KiAgdGhlIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUg
-TGljZW5zZSwgb3IKKyAqICAoYXQgeW91ciBvcHRpb24pIGFueSBsYXRlciB2ZXJzaW9uLgorICoK
-KyAqICBHUlVCIGlzIGRpc3RyaWJ1dGVkIGluIHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1c2Vm
-dWwsCisgKiAgYnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxp
-ZWQgd2FycmFudHkgb2YKKyAqICBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJU
-SUNVTEFSIFBVUlBPU0UuICBTZWUgdGhlCisgKiAgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2Ug
-Zm9yIG1vcmUgZGV0YWlscy4KKyAqCisgKiAgWW91IHNob3VsZCBoYXZlIHJlY2VpdmVkIGEgY29w
-eSBvZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UKKyAqICBhbG9uZyB3aXRoIEdSVUIu
-ICBJZiBub3QsIHNlZSA8aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uCisgKi8KKworI2lu
-Y2x1ZGUgPGdydWIvbG9hZGVyLmg+CisjaW5jbHVkZSA8Z3J1Yi9kbC5oPgorI2luY2x1ZGUgPGdy
-dWIvbW0uaD4KKyNpbmNsdWRlIDxncnViL3Jlc2N1ZS5oPgorI2luY2x1ZGUgPGdydWIvbWlzYy5o
-PgorI2luY2x1ZGUgPGdydWIvaWVlZTEyNzUvaWVlZTEyNzUuaD4KKyNpbmNsdWRlIDxncnViL21h
-Y2hpbmUvbG9hZGVyLmg+CisKK3N0YXRpYyBncnViX2RsX3QgbXlfbW9kOworCitzdGF0aWMgZ3J1
-Yl9lcnJfdAorZ3J1Yl9vZmJvb3RfYm9vdCAodm9pZCkKK3sKKyAgZ3J1Yl9lcnJfdCBlcnI7CisK
-KyAgZXJyID0gZ3J1Yl9pZWVlMTI3NV9pbnRlcnByZXQoImdvIiwgMCk7CisKKyAgcmV0dXJuIGVy
-cjsKK30KKworc3RhdGljIGdydWJfZXJyX3QKK2dydWJfb2Zib290X3VubG9hZCAodm9pZCkKK3sK
-KyAgZ3J1Yl9kbF91bnJlZiAobXlfbW9kKTsKKyAgcmV0dXJuIEdSVUJfRVJSX05PTkU7Cit9CisK
-K3N0YXRpYyBncnViX2Vycl90CitncnViX29mYm9vdF9wcmVwYXJlIChpbnQgYXJnYywgY2hhciAq
-YXJndltdKQoreworICBpbnQgaTsKKyAgaW50IHNpemU7CisgIGNoYXIgKmRlc3Q7CisgIGNoYXIg
-Km9mYm9vdF9hcmdzID0gMDsKKworICBncnViX2Vycl90IGVycjsKKyAgZ3J1Yl9pZWVlMTI3NV9j
-ZWxsX3QgcmVzOworCisgIGlmIChhcmdjID09IDApCisgICAgeworICAgICAgZ3J1Yl9lcnJvciAo
-R1JVQl9FUlJfQkFEX0FSR1VNRU5ULCAibm8gZmlsZSBzcGVjaWZpZWQiKTsKKyAgICAgIGdvdG8g
-b3V0OworICAgIH0KKworICBzaXplID0gc2l6ZW9mKCJsb2FkIikgKyAxOworICBmb3IgKGkgPSAw
-OyBpIDwgYXJnYzsgaSsrKQorICAgIHNpemUgKz0gZ3J1Yl9zdHJsZW4gKGFyZ3ZbaV0pICsgMTsK
-KworICBvZmJvb3RfYXJncyA9IGdydWJfbWFsbG9jIChzaXplKTsKKyAgaWYgKCEgb2Zib290X2Fy
-Z3MpCisgICAgZ290byBvdXQ7CisKKyAgZGVzdCA9IGdydWJfc3RwY3B5IChvZmJvb3RfYXJncywg
-ImxvYWQiKTsKKyAgZm9yIChpID0gMDsgaSA8IGFyZ2M7IGkrKykKKyAgICB7CisgICAgICAqZGVz
-dCsrID0gJyAnOworICAgICAgZGVzdCA9IGdydWJfc3RwY3B5IChkZXN0LCBhcmd2W2ldKTsKKyAg
-ICB9CisKKyAgZXJyID0gZ3J1Yl9pZWVlMTI3NV9pbnRlcnByZXQob2Zib290X2FyZ3MsICZyZXMp
-OworICBpZiAoZXJyIHx8IHJlcykKKyAgeworICAgIGdydWJfZXJyb3IgKEdSVUJfRVJSX1VOS05P
-V05fT1MsICJGYWlsZWQgdG8gXCJsb2FkXCIiKTsKKyAgICBnb3RvIG91dDsKKyAgfQorCisgIGVy
-ciA9IGdydWJfaWVlZTEyNzVfaW50ZXJwcmV0KCJpbml0LXByb2dyYW0iLCAmcmVzKTsKKyAgaWYg
-KGVyciB8fCByZXMpCisgIHsKKyAgICBncnViX2Vycm9yIChHUlVCX0VSUl9VTktOT1dOX09TLCAi
-RmFpbGVkIHRvIFwiaW5pdC1wcm9ncmFtXCIiKTsKKyAgICBnb3RvIG91dDsKKyAgfQorCitvdXQ6
-CisgIGlmKG9mYm9vdF9hcmdzKQorICAgIGdydWJfZnJlZSAob2Zib290X2FyZ3MpOworCisgIHJl
-dHVybiBncnViX2Vycm5vOworfQorCit2b2lkCitncnViX3Jlc2N1ZV9jbWRfb2ZydW4gKGludCBh
-cmdjLCBjaGFyICphcmd2W10pCit7CisgIGdydWJfb2Zib290X3ByZXBhcmUgKGFyZ2MsIGFyZ3Yp
-OworCisgIGlmIChncnViX2Vycm5vID09IEdSVUJfRVJSX05PTkUpICAKKyAgICAgIGdydWJfb2Zi
-b290X2Jvb3QgKCk7Cit9CisKK3ZvaWQKK2dydWJfcmVzY3VlX2NtZF9vZmJvb3QgKGludCBhcmdj
-LCBjaGFyICphcmd2W10pCit7CisgIGdydWJfZGxfcmVmIChteV9tb2QpOworCisgIC8qIFJlbGVh
-c2UgdGhlIHByZXZpb3VzbHkgdXNlZCBtZW1vcnkuICAqLworICBncnViX2xvYWRlcl91bnNldCAo
-KTsKKworICBncnViX29mYm9vdF9wcmVwYXJlIChhcmdjLCBhcmd2KTsKKworICBpZiAoZ3J1Yl9l
-cnJubyA9PSBHUlVCX0VSUl9OT05FKQorICAgICAgZ3J1Yl9sb2FkZXJfc2V0IChncnViX29mYm9v
-dF9ib290LCBncnViX29mYm9vdF91bmxvYWQsIDEpOworICBlbHNlCisgICAgICBncnViX29mYm9v
-dF91bmxvYWQgKCk7Cit9CisKKworDAorR1JVQl9NT0RfSU5JVChvZmJvb3QpCit7CisgIGdydWJf
-cmVzY3VlX3JlZ2lzdGVyX2NvbW1hbmQgKCJvZmJvb3QiLCBncnViX3Jlc2N1ZV9jbWRfb2Zib290
-LAorCQkJCSJsb2FkIHVzaW5nIE9GIGludGVyZmFjZSIpOworICBncnViX3Jlc2N1ZV9yZWdpc3Rl
-cl9jb21tYW5kICgib2ZydW4iLCBncnViX3Jlc2N1ZV9jbWRfb2ZydW4sCisJCQkJImxvYWQmcnVu
-IHVzaW5nIE9GIGludGVyZmFjZSIpOworICBteV9tb2QgPSBtb2Q7Cit9CisKK0dSVUJfTU9EX0ZJ
-Tkkob2Zib290KQoreworICBncnViX3Jlc2N1ZV91bnJlZ2lzdGVyX2NvbW1hbmQgKCJvZnJ1biIp
-OworICBncnViX3Jlc2N1ZV91bnJlZ2lzdGVyX2NvbW1hbmQgKCJvZmJvb3QiKTsKK30KZGlmZiAt
-dXJOIGdydWIyLm9yZy9sb2FkZXIvcG93ZXJwYy9pZWVlMTI3NS9vZmJvb3Rfbm9ybWFsLmMgZ3J1
-YjIvbG9hZGVyL3Bvd2VycGMvaWVlZTEyNzUvb2Zib290X25vcm1hbC5jCi0tLSBncnViMi5vcmcv
-bG9hZGVyL3Bvd2VycGMvaWVlZTEyNzUvb2Zib290X25vcm1hbC5jCTE5NzAtMDEtMDEgMDE6MDA6
-MDAuMDAwMDAwMDAwICswMTAwCisrKyBncnViMi9sb2FkZXIvcG93ZXJwYy9pZWVlMTI3NS9vZmJv
-b3Rfbm9ybWFsLmMJMjAwNy0xMC0wMyAxNjowODo1OS4wMDAwMDAwMDAgKzAyMDAKQEAgLTAsMCAr
-MSw2MCBAQAorLyogb2Zib290X25vcm1hbC5jIC0gT0YgYm9vdCAqLworLyoKKyAqICBHUlVCICAt
-LSAgR1JhbmQgVW5pZmllZCBCb290bG9hZGVyCisgKiAgQ29weXJpZ2h0IChDKSAyMDA0LDIwMDcg
-IEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgorICoKKyAqICBHUlVCIGlzIGZyZWUgc29m
-dHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBtb2RpZnkKKyAqICBpdCB1bmRl
-ciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hl
-ZCBieQorICogIHRoZSBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMg
-b2YgdGhlIExpY2Vuc2UsIG9yCisgKiAgKGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lv
-bi4KKyAqCisgKiAgR1JVQiBpcyBkaXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwg
-YmUgdXNlZnVsLAorICogIGJ1dCBXSVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRo
-ZSBpbXBsaWVkIHdhcnJhbnR5IG9mCisgKiAgTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9S
-IEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZQorICogIEdOVSBHZW5lcmFsIFB1YmxpYyBM
-aWNlbnNlIGZvciBtb3JlIGRldGFpbHMuCisgKgorICogIFlvdSBzaG91bGQgaGF2ZSByZWNlaXZl
-ZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlCisgKiAgYWxvbmcgd2l0
-aCBHUlVCLiAgSWYgbm90LCBzZWUgPGh0dHA6Ly93d3cuZ251Lm9yZy9saWNlbnNlcy8+LgorICov
-CisKKyNpbmNsdWRlIDxncnViL25vcm1hbC5oPgorI2luY2x1ZGUgPGdydWIvZGwuaD4KKyNpbmNs
-dWRlIDxncnViL21hY2hpbmUvbG9hZGVyLmg+CisKK3N0YXRpYyBjb25zdCBzdHJ1Y3QgZ3J1Yl9h
-cmdfb3B0aW9uIG9wdGlvbnNbXSA9CisgIHsKKyAgICB7MCwgMCwgMCwgMCwgMCwgMH0KKyAgfTsK
-Kworc3RhdGljIGdydWJfZXJyX3QKK2dydWJfY21kX29mYm9vdCAoc3RydWN0IGdydWJfYXJnX2xp
-c3QgKnN0YXRlICBfX2F0dHJpYnV0ZV9fICgodW51c2VkKSksCisJCWludCBhcmdjLCBjaGFyICoq
-YXJncykKK3sKKyAgZ3J1Yl9yZXNjdWVfY21kX29mYm9vdCAoYXJnYywgYXJncyk7CisgIHJldHVy
-biBHUlVCX0VSUl9OT05FOworfQorCitzdGF0aWMgZ3J1Yl9lcnJfdAorZ3J1Yl9jbWRfb2ZydW4g
-KHN0cnVjdCBncnViX2FyZ19saXN0ICpzdGF0ZSAgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAor
-CQlpbnQgYXJnYywgY2hhciAqKmFyZ3MpCit7CisgIGdydWJfcmVzY3VlX2NtZF9vZnJ1biAoYXJn
-YywgYXJncyk7CisgIHJldHVybiBHUlVCX0VSUl9OT05FOworfQorCitHUlVCX01PRF9JTklUKG9m
-Ym9vdF9ub3JtYWwpCit7CisgICh2b2lkKSBtb2Q7CisgIGdydWJfcmVnaXN0ZXJfY29tbWFuZCAo
-Im9mYm9vdCIsIGdydWJfY21kX29mYm9vdCwgR1JVQl9DT01NQU5EX0ZMQUdfQk9USCwKKwkJCSAi
-b2Zib290IFtBUkdTLi4uXSIsCisJCQkgIkxvYWRzIHVzaW5nIE9GIGludGVyZmFjZSIsIG9wdGlv
-bnMpOworICBncnViX3JlZ2lzdGVyX2NvbW1hbmQgKCJvZnJ1biIsIGdydWJfY21kX29mcnVuLCBH
-UlVCX0NPTU1BTkRfRkxBR19CT1RILAorCQkJICJvZnJ1biBbQVJHUy4uLl0iLAorCQkJICJMb2Fk
-cyZSdW4gdXNpbmcgT0YgaW50ZXJmYWNlIiwgb3B0aW9ucyk7Cit9CisKK0dSVUJfTU9EX0ZJTkko
-b2Zib290X25vcm1hbCkKK3sKKyAgZ3J1Yl91bnJlZ2lzdGVyX2NvbW1hbmQgKCJvZnJ1biIpOwor
-ICBncnViX3VucmVnaXN0ZXJfY29tbWFuZCAoIm9mYm9vdCIpOworfQo=
-------=_Part_28056_16260564.1192481689418--
+
+Open issues found during testing:
+
+- Cygwin "prefix" detection does no work for path below /cygdrive/.
+
+- update-grub does not work on Cygwin yet.
+
+- A memtest86+ zImage (from grml 1.0) does not boot when loaded with
+"linux" command. Same image works with "kernel" command from grub 0.97.
+
+- "terminal gfxterm", "videotest" and "vbetest" do not work. Characters
+are not visible. This could also be reproduced when compiled on Linux.
+
+
+Thanks for any comment.
+
+Cheers,
+
+Christian
+
+
+
 
 
