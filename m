@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ihyfg-0002Nx-S1
-	for mharc-grub-devel@gnu.org; Tue, 16 Oct 2007 22:30:08 -0400
+	id 1Ii4JN-0007vh-HG
+	for mharc-grub-devel@gnu.org; Wed, 17 Oct 2007 04:31:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ihyff-0002Mn-Eb
-	for grub-devel@gnu.org; Tue, 16 Oct 2007 22:30:07 -0400
+	id 1Ii4JL-0007uO-7l
+	for grub-devel@gnu.org; Wed, 17 Oct 2007 04:31:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ihyfe-0002Lc-MA
-	for grub-devel@gnu.org; Tue, 16 Oct 2007 22:30:07 -0400
+	id 1Ii4JH-0007oZ-Fc
+	for grub-devel@gnu.org; Wed, 17 Oct 2007 04:31:26 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ihyfe-0002LT-Ja
-	for grub-devel@gnu.org; Tue, 16 Oct 2007 22:30:06 -0400
-Received: from nz-out-0506.google.com ([64.233.162.225])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ii4JH-0007oQ-9z
+	for grub-devel@gnu.org; Wed, 17 Oct 2007 04:31:23 -0400
+Received: from smtp-vbr15.xs4all.nl ([194.109.24.35])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <john.j35@gmail.com>) id 1Ihyfd-0003Rv-Vz
-	for grub-devel@gnu.org; Tue, 16 Oct 2007 22:30:06 -0400
-Received: by nz-out-0506.google.com with SMTP id f1so1371365nzc
-	for <grub-devel@gnu.org>; Tue, 16 Oct 2007 19:30:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=qJfnzv+y7NHI2YqdL8dUt97/alIZ9WEhsfYWw7TbspI=;
-	b=G+kPWgyNUQeBEFKt5qk4M+MRzI3ch6dxkhjtulkVsqYlLn/g46K5n+Stl0CMUahhPqWiIgdfZlwCt9/TsCtG06KcybcyZxYyPJcP2J/+LbK1w2BfxOgDy3E6GCFqFK6fONk4D4M9n/x3E6ojKPUk0cy+J/OCN14NBtOvx+TiW84=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=twDR4dUW083aaNT59yVh5ZMj+TCE6NK8YloPeHFg7VRqacY6U08GgffvTevuHy7pI3ElOxMH0SQiImeqVK6sqICOBBEnkH6rONDWhFYJbelECdcEBEG0JBMaSeGThd7Qpfe4tn61mP5O+O14LFjyhM0YGJTLAg/nLEDyAGp+dW8=
-Received: by 10.142.178.13 with SMTP id a13mr2383518wff.1192588203516;
-	Tue, 16 Oct 2007 19:30:03 -0700 (PDT)
-Received: by 10.143.33.18 with HTTP; Tue, 16 Oct 2007 19:30:03 -0700 (PDT)
-Message-ID: <aa73b9a0710161930k770a3cxbb411ea9b715e254@mail.gmail.com>
-Date: Tue, 16 Oct 2007 21:30:03 -0500
-From: "John Pierce" <john.j35@gmail.com>
-To: grub-devel@gnu.org
+	(envelope-from <mgerards@xs4all.nl>) id 1Ii4JG-0006Gu-Rn
+	for grub-devel@gnu.org; Wed, 17 Oct 2007 04:31:23 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr15.xs4all.nl (8.13.8/8.13.8) with ESMTP id l9H8VLtp023018
+	for <grub-devel@gnu.org>; Wed, 17 Oct 2007 10:31:22 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20071016210907.GA10870@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 17 Oct 2007 10:32:28 +0200
+In-Reply-To: <20071016210907.GA10870@thorin> (Robert Millan's message of "Tue, 
+	16 Oct 2007 23:09:07 +0200")
+Message-ID: <87k5pmqgyr.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: GRUB on two mbrs
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] split realmode and loader routines out of startup.S
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,46 +45,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Oct 2007 02:30:07 -0000
+X-List-Received-Date: Wed, 17 Oct 2007 08:31:27 -0000
 
-Hello list member, I have hashed this out with a handful of people on
-the fedora list and have had no luck making it work in any
-permutation.
+Robert Millan <rmh@aybabtu.com> writes:
 
-I have Fedora 7 installed on sda, it has a /dev/sda1 for /boot and
-grub was installed to the mbr.  It boots Fedora fine.
+> This patch splits realmode and loader routines out of startup.S.  The idea
+> is that the LinuxBIOS port can be adapted to share more code with the rest
+> of GRUB instead of duplicating it.
+>
+> This is quite critical stuff, so even if the change seems trivial I'd suggest
+> being careful, since I don't trust myself too much.  Of course, I've tested
+> that it can still boot Linux and Multiboot (on qemu only).  Perhaps testing
+> on real hardware would be appropiate (but I don't have this handy atm).
 
-I have Mandriva 2008 installed on sdb, it has a /dev/sdb1 for /boot
-and grub was installed on the sdb mbr.
+Neither have I.  Hopefully someone else?
 
-I would like to make an stanza in the fedora menu.lst file that will
-pass control to the grub installed on sdb's mbr.
+> 2007-10-16  Robert Millan  <rmh@aybabtu.com>
+>
+> 	* kern/i386/loader.S: New file.
+>
+> 	* kern/i386/pc/startup.S (grub_linux_prot_size): Moved to ...
+> 	* kern/i386/loader.S (grub_linux_prot_size): ... here.
 
-I want to do this so that when mandriva updates the kernel I will not
-have to modify the menu.lst in the fedora installation.
+I would say:
 
-Note:  I can boot mandriva from the stanza that I created in the
-Fedora 7 menu.lst file, but if mandriva updates the kernel then I have
-to modify the stanza.
+(...): Moved from here...
+(...): ... to here.
 
-I have tried almost every permutation of the following:
+Can you change that?
 
-title Mandriva 2008
-  rootnoverify (hd1,0)
-  makeactive
-  chainloader +1
+> 	* kern/i386/pc/startup.S (grub_linux_tmp_addr): Moved to ...
+> 	* kern/i386/loader.S (grub_linux_tmp_addr): ... here.
+> 	* kern/i386/pc/startup.S (grub_linux_real_addr): Moved to ...
+> 	* kern/i386/loader.S (grub_linux_real_addr): ... here.
+> 	* kern/i386/pc/startup.S (grub_linux_boot_zimage): Moved to ...
+> 	* kern/i386/loader.S (grub_linux_boot_zimage): ... here.
+> 	* kern/i386/pc/startup.S (grub_linux_boot_bzimage): Moved to ...
+> 	* kern/i386/loader.S (grub_linux_boot_bzimage): ... here.
+> 	* kern/i386/pc/startup.S (grub_multiboot_real_boot): Moved to ...
+> 	* kern/i386/loader.S (grub_multiboot_real_boot): ... here.
+> 	* kern/i386/pc/startup.S (grub_multiboot2_real_boot): Moved to ...
+> 	* kern/i386/loader.S (grub_multiboot2_real_boot): ... here.
+>
+> 	* kern/i386/realmode.S: New file.
+>
+> 	* kern/i386/pc/startup.S (protstack): Moved to ...
+> 	* kern/i386/realmode.S (protstack): ... here.
+> 	* kern/i386/pc/startup.S (gdt): Moved to ...
+> 	* kern/i386/realmode.S (gdt): ... here.
+> 	* kern/i386/pc/startup.S (prot_to_real): Moved to ...
+> 	* kern/i386/realmode.S (prot_to_real): ... here.
+>
+> 	* kern/i386/pc/startup.S: Include `kern/i386/loader.S' and
+> 	`kern/i386/realmode.S'.
 
-I have tried it with chainloader, chainloader (hd1,0), chainloader
-(hd1,0)+1.  I have tried with root (hd1,0).
+Why include?  Can't it be linked?  That's what a linker is for :-)
 
-I thought I had read somewhere one time that this could be done, but I
-cannot find it any where.
+Please try to fix this.
 
-Any thoughts or advice would be appreciated.
+--
+Marco
 
--- 
-John
-Registered Linux User 263680, get counted at
-http://counter.li.org
 
 
