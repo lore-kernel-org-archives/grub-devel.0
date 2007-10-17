@@ -1,42 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ii5NE-0008Mc-F0
-	for mharc-grub-devel@gnu.org; Wed, 17 Oct 2007 05:39:32 -0400
+	id 1Ii5k8-0003cs-PQ
+	for mharc-grub-devel@gnu.org; Wed, 17 Oct 2007 06:03:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ii5NC-0008Kp-K5
-	for grub-devel@gnu.org; Wed, 17 Oct 2007 05:39:30 -0400
+	id 1Ii5k7-0003ce-FV
+	for grub-devel@gnu.org; Wed, 17 Oct 2007 06:03:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ii5NB-0008Jg-7N
-	for grub-devel@gnu.org; Wed, 17 Oct 2007 05:39:30 -0400
+	id 1Ii5k5-0003cC-RK
+	for grub-devel@gnu.org; Wed, 17 Oct 2007 06:03:11 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ii5NB-0008Ja-0m
-	for grub-devel@gnu.org; Wed, 17 Oct 2007 05:39:29 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ii5NA-0003zV-Jb
-	for grub-devel@gnu.org; Wed, 17 Oct 2007 05:39:28 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ii5N8-0006BS-T2
-	for grub-devel@gnu.org; Wed, 17 Oct 2007 11:39:27 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Ii5Mi-00056J-76
-	for grub-devel@gnu.org; Wed, 17 Oct 2007 11:39:00 +0200
-Date: Wed, 17 Oct 2007 11:39:00 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ii5k5-0003c9-DC
+	for grub-devel@gnu.org; Wed, 17 Oct 2007 06:03:09 -0400
+Received: from smtp-vbr6.xs4all.nl ([194.109.24.26])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1Ii5k4-0000Y2-Ow
+	for grub-devel@gnu.org; Wed, 17 Oct 2007 06:03:09 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id l9HA37PV045475
+	for <grub-devel@gnu.org>; Wed, 17 Oct 2007 12:03:08 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071017093900.GA19596@thorin>
-References: <20071017084431.GA17289@thorin> <87fy0aqfvn.fsf@xs4all.nl>
+References: <20071016210907.GA10870@thorin> <87k5pmqgyr.fsf@xs4all.nl>
+	<20071017085052.GA17346@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 17 Oct 2007 12:04:14 +0200
+In-Reply-To: <20071017085052.GA17346@thorin> (Robert Millan's message of "Wed, 
+	17 Oct 2007 10:50:52 +0200")
+Message-ID: <877ilmqcpt.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87fy0aqfvn.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] split i386-generic part of i386/pc/loader.h
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] split realmode and loader routines out of startup.S
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,16 +46,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Oct 2007 09:39:30 -0000
+X-List-Received-Date: Wed, 17 Oct 2007 10:03:11 -0000
 
+Robert Millan <rmh@aybabtu.com> writes:
 
-Committed.
+> On Wed, Oct 17, 2007 at 10:32:28AM +0200, Marco Gerards wrote:
+>> > 	* kern/i386/pc/startup.S (grub_linux_prot_size): Moved to ...
+>> > 	* kern/i386/loader.S (grub_linux_prot_size): ... here.
+>> 
+>> I would say:
+>> 
+>> (...): Moved from here...
+>> (...): ... to here.
+>> 
+>> Can you change that?
+>
+> Ok (ACKed also for the next patch I already sent).
 
--- 
-Robert Millan
+Great!
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+>> > 	* kern/i386/pc/startup.S (grub_linux_tmp_addr): Moved to ...
+>> > 	* kern/i386/loader.S (grub_linux_tmp_addr): ... here.
+>> > 	* kern/i386/pc/startup.S (grub_linux_real_addr): Moved to ...
+>> > 	* kern/i386/loader.S (grub_linux_real_addr): ... here.
+>> > 	* kern/i386/pc/startup.S (grub_linux_boot_zimage): Moved to ...
+>> > 	* kern/i386/loader.S (grub_linux_boot_zimage): ... here.
+>> > 	* kern/i386/pc/startup.S (grub_linux_boot_bzimage): Moved to ...
+>> > 	* kern/i386/loader.S (grub_linux_boot_bzimage): ... here.
+>> > 	* kern/i386/pc/startup.S (grub_multiboot_real_boot): Moved to ...
+>> > 	* kern/i386/loader.S (grub_multiboot_real_boot): ... here.
+>> > 	* kern/i386/pc/startup.S (grub_multiboot2_real_boot): Moved to ...
+>> > 	* kern/i386/loader.S (grub_multiboot2_real_boot): ... here.
+>> >
+>> > 	* kern/i386/realmode.S: New file.
+>> >
+>> > 	* kern/i386/pc/startup.S (protstack): Moved to ...
+>> > 	* kern/i386/realmode.S (protstack): ... here.
+>> > 	* kern/i386/pc/startup.S (gdt): Moved to ...
+>> > 	* kern/i386/realmode.S (gdt): ... here.
+>> > 	* kern/i386/pc/startup.S (prot_to_real): Moved to ...
+>> > 	* kern/i386/realmode.S (prot_to_real): ... here.
+>> >
+>> > 	* kern/i386/pc/startup.S: Include `kern/i386/loader.S' and
+>> > 	`kern/i386/realmode.S'.
+>> 
+>> Why include?  Can't it be linked?  That's what a linker is for :-)
+>
+> Linking required wrapping a lot of references with EXT_C() macro, so I opted
+> for #include (note this is done for lzo1x.S already).
+
+Is using EXT_C a problem?  I don't know this code too well,
+unfortunately :(
+
+> Also, #including stuff from the wrong [1] place caused cpu faults in my tests.
+> With my current patch, code doesn't change much its location (real mode stuff
+> at the beginning, loader stuff at the end).
+
+:-/
+
+> [1] Sorry, I'm not sure what wrong means here.  Maybe it has to do with GAS
+>     syntax magic affecting cross-include borders or with a weird hardcoded
+>     reference to a specific memory layout.
+
+I can't help you there.
+
+--
+Marco
+
 
 
