@@ -1,44 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IiUoO-0003A6-DY
-	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2007 08:49:16 -0400
+	id 1IiWpF-000177-S2
+	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2007 10:58:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IiUoM-00039s-L1
-	for grub-devel@gnu.org; Thu, 18 Oct 2007 08:49:14 -0400
+	id 1IiWpE-000172-Ty
+	for grub-devel@gnu.org; Thu, 18 Oct 2007 10:58:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IiUoL-00039U-9G
-	for grub-devel@gnu.org; Thu, 18 Oct 2007 08:49:14 -0400
+	id 1IiWpC-00016h-Fz
+	for grub-devel@gnu.org; Thu, 18 Oct 2007 10:58:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IiUoL-00039R-3J
-	for grub-devel@gnu.org; Thu, 18 Oct 2007 08:49:13 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IiUoK-0007Tg-P4
-	for grub-devel@gnu.org; Thu, 18 Oct 2007 08:49:12 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IiUoI-0000R4-BS
-	for grub-devel@gnu.org; Thu, 18 Oct 2007 14:49:11 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IiUnj-0003gO-D0
-	for grub-devel@gnu.org; Thu, 18 Oct 2007 14:48:35 +0200
-Date: Thu, 18 Oct 2007 14:48:35 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071018124835.GA14139@thorin>
-References: <20071016210907.GA10870@thorin> <87k5pmqgyr.fsf@xs4all.nl>
-	<20071017085052.GA17346@thorin> <877ilmqcpt.fsf@xs4all.nl>
-	<20071017102602.GA21040@thorin> <87y7e2owq0.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IiWpC-00016c-Dp
+	for grub-devel@gnu.org; Thu, 18 Oct 2007 10:58:14 -0400
+Received: from pne-smtpout4-sn2.hy.skanova.net ([81.228.8.154])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1IiWpC-0008GI-0B
+	for grub-devel@gnu.org; Thu, 18 Oct 2007 10:58:14 -0400
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn2.hy.skanova.net
+	(7.2.075) id 45B6216900CC0C88 for grub-devel@gnu.org;
+	Thu, 18 Oct 2007 16:58:13 +0200
+Message-ID: <47177489.3060607@nic.fi>
+Date: Thu, 18 Oct 2007 17:58:17 +0300
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87y7e2owq0.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] split realmode and loader routines out of startup.S
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20071017084431.GA17289@thorin> <471651D2.3010600@nic.fi>
+	<20071017194526.GA23951@thorin>
+In-Reply-To: <20071017194526.GA23951@thorin>
+X-Enigmail-Version: 0.95.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Solaris 8 (1)
+Subject: Re: [PATCH] split i386-generic part of i386/pc/loader.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,16 +43,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2007 12:49:15 -0000
+X-List-Received-Date: Thu, 18 Oct 2007 14:58:17 -0000
 
+Robert Millan wrote:
+> On Wed, Oct 17, 2007 at 09:17:54PM +0300, Vesa J=C3=A4=C3=A4skel=C3=A4i=
+nen wrote:
+>> Robert Millan wrote:
+>>> This patch splits the i386-generic part of i386/pc/loader.h into i386=
+/loader.h.
+>>>
+>>> Comments?
+>> Why did you move stuff from i386/pc to i386 ?
+>>
+>> I do see a point on running grub2 on non-pc i386...
+>=20
+> It's for LinuxBIOS.
+>=20
 
-Committed.
+If this is some new arch that will be supported on i386 then I would
+suggest i386/linuxbios/.
 
--- 
-Robert Millan
+I think the question to be asked here is that does all i386
+architectures need this functionality that you extracted. I have nothing
+against modularizing code, in example if you compare contents of the efi
+and pc directories you will notice that efi does not need most of the
+stuff that is present on pc.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Actually I think better name for pc would be pcbios...
+
+If you want to share code with LinuxBIOS why not just share those files
+located on i386/pc/.
 
 
