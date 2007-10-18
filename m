@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IiTlp-0001A9-1s
-	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2007 07:42:33 -0400
+	id 1IiUoO-0003A6-DY
+	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2007 08:49:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IiTln-00019Y-IP
-	for grub-devel@gnu.org; Thu, 18 Oct 2007 07:42:31 -0400
+	id 1IiUoM-00039s-L1
+	for grub-devel@gnu.org; Thu, 18 Oct 2007 08:49:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IiTlm-00018q-2T
-	for grub-devel@gnu.org; Thu, 18 Oct 2007 07:42:31 -0400
+	id 1IiUoL-00039U-9G
+	for grub-devel@gnu.org; Thu, 18 Oct 2007 08:49:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IiTll-00018k-Pf
-	for grub-devel@gnu.org; Thu, 18 Oct 2007 07:42:29 -0400
-Received: from smtp-vbr6.xs4all.nl ([194.109.24.26])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1IiTll-0002HS-B1
-	for grub-devel@gnu.org; Thu, 18 Oct 2007 07:42:29 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id l9IBgObJ007584
-	for <grub-devel@gnu.org>; Thu, 18 Oct 2007 13:42:25 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IiUoL-00039R-3J
+	for grub-devel@gnu.org; Thu, 18 Oct 2007 08:49:13 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IiUoK-0007Tg-P4
+	for grub-devel@gnu.org; Thu, 18 Oct 2007 08:49:12 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IiUoI-0000R4-BS
+	for grub-devel@gnu.org; Thu, 18 Oct 2007 14:49:11 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1IiUnj-0003gO-D0
+	for grub-devel@gnu.org; Thu, 18 Oct 2007 14:48:35 +0200
+Date: Thu, 18 Oct 2007 14:48:35 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <aa73b9a0710161930k770a3cxbb411ea9b715e254@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 18 Oct 2007 13:43:34 +0200
-In-Reply-To: <aa73b9a0710161930k770a3cxbb411ea9b715e254@mail.gmail.com> (John
-	Pierce's message of "Tue, 16 Oct 2007 21:30:03 -0500")
-Message-ID: <87tzoo642h.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20071018124835.GA14139@thorin>
+References: <20071016210907.GA10870@thorin> <87k5pmqgyr.fsf@xs4all.nl>
+	<20071017085052.GA17346@thorin> <877ilmqcpt.fsf@xs4all.nl>
+	<20071017102602.GA21040@thorin> <87y7e2owq0.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: GRUB on two mbrs
+Content-Disposition: inline
+In-Reply-To: <87y7e2owq0.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] split realmode and loader routines out of startup.S
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,23 +51,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2007 11:42:31 -0000
+X-List-Received-Date: Thu, 18 Oct 2007 12:49:15 -0000
 
-"John Pierce" <john.j35@gmail.com> writes:
 
-> Hello list member, I have hashed this out with a handful of people on
-> the fedora list and have had no luck making it work in any
-> permutation.
+Committed.
 
-[...]
+-- 
+Robert Millan
 
-This list is about the development of GRUB 2.  Your question is about
-using GRUB Legacy, so not appropriate here.  Please use the
-bug-grub@gnu.org mailing list, hopefully someone on that list can help
-you.
-
---
-Marco
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
