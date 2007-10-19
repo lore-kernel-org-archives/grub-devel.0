@@ -1,40 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iiyzn-0006ss-2I
-	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2007 17:03:03 -0400
+	id 1Iizia-00058O-RO
+	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2007 17:49:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Iiyzl-0006qe-E3
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:03:01 -0400
+	id 1IiziZ-00057q-E3
+	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:49:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Iiyzj-0006mt-Q3
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:03:00 -0400
+	id 1IiziW-000569-7y
+	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:49:18 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Iiyzj-0006mc-Fq
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:02:59 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Iiyzi-0006FW-Sz
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:02:59 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Iiyzh-0006Q0-Hf
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 23:02:58 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Iiyz8-0006ax-8b
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 23:02:22 +0200
-Date: Fri, 19 Oct 2007 23:02:22 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20071019210222.GA25328@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IiziW-000566-5D
+	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:49:16 -0400
+Received: from pne-smtpout3-sn1.fre.skanova.net ([81.228.11.120])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1IiziV-0004Fk-O8
+	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:49:15 -0400
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn1.fre.skanova.net
+	(7.3.129) id 4717E5DD0000ED77 for grub-devel@gnu.org;
+	Fri, 19 Oct 2007 23:49:11 +0200
+Message-ID: <4719265F.6090805@nic.fi>
+Date: Sat, 20 Oct 2007 00:49:19 +0300
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="fdj2RfSjLxBAspz7"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] TODO
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.95.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Layout testing for graphical menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,65 +40,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Oct 2007 21:03:01 -0000
+X-List-Received-Date: Fri, 19 Oct 2007 21:49:19 -0000
 
+Hi,
 
---fdj2RfSjLxBAspz7
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+I was hoping that someone else might stand-up but as there wasn't really
+interest I made a draft. This is basically using Okuji's idea of using
+CSS for specifying look. I made HTML page and example CSS filling
+information. And of course it looks ugly as I didn't spent too much on
+tuning it.
 
+At first layout of the page would be hard-coded to grub2 graphical menu
+to make it simple, but now I would like to invite people with some
+stylish touch (and free time) to try it out and pin-point possible
+problems with the layout and possibly design some menu theme that could
+be used as a basis for official grub2 (or at least for testing it out)
+:). Please be free to use bitmaps, preferably PNG or other lossless
+format (so it can be easily converted to another if needed for testing
+purposes).
 
-It seems the TODO is horribly outdated, so I gave it a review.  I think these
-are already fixed.  Is it correct?
+Contents of the HTML basicly is changeable, div tags are for now
+hardcoded to be as they are specified. With a good reason that can be
+changed (eg. discuss it before hand).
 
--- 
-Robert Millan
+I haven't yet decided what kind of layout engine there would be but
+something simple most likely. There is most likely need to have scroll
+bar support for menuitems, haven't figured out yet how define it nicely.
+Possibly there needs to be some UI components, eg. way to specify what
+kind of progress bar there is, some flags for about it etc.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Final style sheet will be most likely some extension to CSS in order to
+give more flexibility, but I think the common concepts should be saved
+to make it easier to adapt to it.
 
---fdj2RfSjLxBAspz7
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="todo.diff"
+All ideas are welcome and now would be good time to share them...
 
---- grub2/TODO	2005-01-04 15:01:44.000000000 +0100
-+++ TODO	2007-10-19 23:01:15.000000000 +0200
-@@ -13,7 +13,7 @@
-   higher priority.
- 
- 
--* Add more filesystems (such as jfs, xfs and reiserfs). !
-+* Add more filesystems (such as jfs and reiserfs). !
- 
- * Add journal playback support to ext2fs (so it will become ext3fs).
- 
-@@ -21,23 +21,12 @@
- 
- * Add more loaders (such as NetBSD and FreeBSD). !!
- 
--* Implement a more friendly installer.
--
--* Add more terminals (such as serial). !
--
--* Implement a normal mode. !!!
-+* Add more terminals. !
- 
- * Write a manual.
- 
--* Add support for compressed files.
--
- * Add support for network devices.
- 
--* Fix the graphics mode completely and improve it to support VESA
--  as well as VGA modes. !
--
- * Add a fancy menu interface which utilizes the graphics mode
-   extensively with many eye-candies. This is important to beat
-   GRUB legacy. :)
--
--* Audit util/powerpc/ieee1275/grub-mkimage.c for endianness fixes.
+And the links are:
+http://nokkau.net/~chaac/files/grub2/grub2.html
+http://nokkau.net/~chaac/files/grub2/grub2.css
 
---fdj2RfSjLxBAspz7--
+Thanks,
+Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
 
