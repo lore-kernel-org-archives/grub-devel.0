@@ -1,33 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iizia-00058O-RO
-	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2007 17:49:20 -0400
+	id 1Ij0Ry-0007IF-Td
+	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2007 18:36:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IiziZ-00057q-E3
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:49:19 -0400
+	id 1Ij0Rw-0007Dz-NN
+	for grub-devel@gnu.org; Fri, 19 Oct 2007 18:36:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IiziW-000569-7y
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:49:18 -0400
+	id 1Ij0Ru-00079z-PM
+	for grub-devel@gnu.org; Fri, 19 Oct 2007 18:36:12 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IiziW-000566-5D
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:49:16 -0400
-Received: from pne-smtpout3-sn1.fre.skanova.net ([81.228.11.120])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1IiziV-0004Fk-O8
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 17:49:15 -0400
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn1.fre.skanova.net
-	(7.3.129) id 4717E5DD0000ED77 for grub-devel@gnu.org;
-	Fri, 19 Oct 2007 23:49:11 +0200
-Message-ID: <4719265F.6090805@nic.fi>
-Date: Sat, 20 Oct 2007 00:49:19 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ij0Ru-00079f-KU
+	for grub-devel@gnu.org; Fri, 19 Oct 2007 18:36:10 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ij0Ru-0007uq-7e
+	for grub-devel@gnu.org; Fri, 19 Oct 2007 18:36:10 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ij0Rq-0006Zm-M9
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 00:36:09 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Ij0RJ-0007ba-Kg
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 00:35:33 +0200
+Date: Sat, 20 Oct 2007 00:35:33 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20071019223533.GA29164@thorin>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.95.3
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Layout testing for graphical menu
+Content-Type: multipart/mixed; boundary="OXfL5xGRrasGEqWY"
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: status of VGA terminal
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,46 +47,193 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Oct 2007 21:49:19 -0000
+X-List-Received-Date: Fri, 19 Oct 2007 22:36:13 -0000
+
+
+--OXfL5xGRrasGEqWY
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
 
 Hi,
 
-I was hoping that someone else might stand-up but as there wasn't really
-interest I made a draft. This is basically using Okuji's idea of using
-CSS for specifying look. I made HTML page and example CSS filling
-information. And of course it looks ugly as I didn't spent too much on
-tuning it.
+Anyone knows what's the status of vga.c ?  It's currently disabled in the build
+system.  I reenabled and got it to build again (see attached patch), but it
+just displays garbage.
 
-At first layout of the page would be hard-coded to grub2 graphical menu
-to make it simple, but now I would like to invite people with some
-stylish touch (and free time) to try it out and pin-point possible
-problems with the layout and possibly design some menu theme that could
-be used as a basis for official grub2 (or at least for testing it out)
-:). Please be free to use bitmaps, preferably PNG or other lossless
-format (so it can be easily converted to another if needed for testing
-purposes).
+Is it intended to be integrated with gfxterm?
 
-Contents of the HTML basicly is changeable, div tags are for now
-hardcoded to be as they are specified. With a good reason that can be
-changed (eg. discuss it before hand).
+-- 
+Robert Millan
 
-I haven't yet decided what kind of layout engine there would be but
-something simple most likely. There is most likely need to have scroll
-bar support for menuitems, haven't figured out yet how define it nicely.
-Possibly there needs to be some UI components, eg. way to specify what
-kind of progress bar there is, some flags for about it etc.
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
-Final style sheet will be most likely some extension to CSS in order to
-give more flexibility, but I think the common concepts should be saved
-to make it easier to adapt to it.
+--OXfL5xGRrasGEqWY
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="vga.diff"
 
-All ideas are welcome and now would be good time to share them...
+diff -x '*.mk' -ur grub2/conf/i386-pc.rmk grub2.vga/conf/i386-pc.rmk
+--- grub2/conf/i386-pc.rmk	2007-10-01 17:50:34.000000000 +0200
++++ grub2.vga/conf/i386-pc.rmk	2007-10-20 00:24:50.000000000 +0200
+@@ -129,7 +129,7 @@
+ # Modules.
+ pkgdata_MODULES = _chain.mod _linux.mod linux.mod normal.mod \
+ 	_multiboot.mod chain.mod multiboot.mod reboot.mod halt.mod	\
+-	vbe.mod vbetest.mod vbeinfo.mod video.mod gfxterm.mod \
++	vga.mod vbe.mod vbetest.mod vbeinfo.mod video.mod gfxterm.mod \
+ 	videotest.mod play.mod bitmap.mod tga.mod cpuid.mod serial.mod
+ 
+ # For _chain.mod.
+@@ -191,6 +191,11 @@
+ multiboot_mod_CFLAGS = $(COMMON_CFLAGS)
+ multiboot_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
++# For vga.mod.
++vga_mod_SOURCES = term/i386/pc/vga.c
++vga_mod_CFLAGS = $(COMMON_CFLAGS)
++vga_mod_LDFLAGS = $(COMMON_LDFLAGS)
++
+ # For vbe.mod.
+ vbe_mod_SOURCES = video/i386/pc/vbe.c video/i386/pc/vbeblit.c \
+ 		  video/i386/pc/vbefill.c video/i386/pc/vbeutil.c
+diff -x '*.mk' -ur grub2/term/i386/pc/vga.c grub2.vga/term/i386/pc/vga.c
+--- grub2/term/i386/pc/vga.c	2007-10-03 22:11:57.000000000 +0200
++++ grub2.vga/term/i386/pc/vga.c	2007-10-20 00:32:44.000000000 +0200
+@@ -25,6 +25,7 @@
+ #include <grub/normal.h>
+ #include <grub/font.h>
+ #include <grub/arg.h>
++#include <grub/cpu/io.h>
+ 
+ #define DEBUG_VGA	0
+ 
+@@ -175,7 +176,7 @@
+ }
+ 
+ static int
+-get_vga_glyph (grub_uint32_t code, unsigned char bitmap[32], unsigned *width)
++get_vga_glyph (grub_uint32_t code, int fill_bitmap, grub_font_glyph_t glyph)
+ {
+   if (code > 0x7f)
+     {
+@@ -214,14 +215,14 @@
+ 	  break;
+ 
+ 	default:
+-	  return grub_font_get_glyph (code, bitmap, width);
++	  return grub_font_get_glyph (code, glyph);
+ 	}
+     }
+ 
+-  if (bitmap)
+-    grub_memcpy (bitmap, vga_font + code * CHAR_HEIGHT, CHAR_HEIGHT);
++  if (fill_bitmap)
++    grub_memcpy (glyph->bitmap, vga_font + code * CHAR_HEIGHT, CHAR_HEIGHT);
+   
+-  *width = 1;
++  glyph->width = 1;
+   return 1;
+ }
+ 
+@@ -257,8 +258,7 @@
+ write_char (void)
+ {
+   struct colored_char *p = text_buf + xpos + ypos * TEXT_WIDTH;
+-  unsigned char bitmap[32];
+-  unsigned width;
++  grub_font_glyph_t glyph;
+   unsigned char *mem_base;
+   unsigned plane;
+ 
+@@ -266,7 +266,7 @@
+ 	      ypos * CHAR_HEIGHT * TEXT_WIDTH + PAGE_OFFSET (page)) - p->index;
+   p -= p->index;
+ 
+-  if (! get_vga_glyph (p->code, bitmap, &width))
++  if (! get_vga_glyph (p->code, 1, glyph))
+     invalidate_char (p);
+   
+   for (plane = 0x01; plane <= 0x08; plane <<= 1)
+@@ -283,12 +283,12 @@
+ 	{
+ 	  unsigned i;
+ 
+-	  for (i = 0; i < width && offset < 32; i++)
++	  for (i = 0; i < glyph->width && offset < 32; i++)
+ 	    {
+ 	      unsigned char fg_mask, bg_mask;
+ 	      
+-	      fg_mask = (p->fg_color & plane) ? bitmap[offset] : 0;
+-	      bg_mask = (p->bg_color & plane) ? ~(bitmap[offset]) : 0;
++	      fg_mask = (p->fg_color & plane) ? glyph->bitmap[offset] : 0;
++	      bg_mask = (p->bg_color & plane) ? ~(glyph->bitmap[offset]) : 0;
+ 	      offset++;
+ 
+ 	      if (check_vga_mem (mem + i))
+@@ -393,36 +393,36 @@
+     }
+   else
+     {
+-      unsigned width;
++      grub_font_glyph_t glyph;
+       struct colored_char *p;
+       
+-      get_vga_glyph (c, 0, &width);
++      get_vga_glyph (c, 0, glyph);
+ 
+-      if (xpos + width > TEXT_WIDTH)
++      if (xpos + glyph->width > TEXT_WIDTH)
+ 	grub_putchar ('\n');
+ 
+       p = text_buf + xpos + ypos * TEXT_WIDTH;
+       p->code = c;
+       p->fg_color = fg_color;
+       p->bg_color = bg_color;
+-      p->width = width - 1;
++      p->width = glyph->width - 1;
+       p->index = 0;
+ 
+-      if (width > 1)
++      if (glyph->width > 1)
+ 	{
+ 	  unsigned i;
+ 
+-	  for (i = 1; i < width; i++)
++	  for (i = 1; i < glyph->width; i++)
+ 	    {
+ 	      p[i].code = ' ';
+-	      p[i].width = width - 1;
++	      p[i].width = glyph->width - 1;
+ 	      p[i].index = i;
+ 	    }
+ 	}
+ 	  
+       write_char ();
+   
+-      xpos += width;
++      xpos += glyph->width;
+       if (xpos >= TEXT_WIDTH)
+ 	{
+ 	  xpos = 0;
+@@ -454,12 +454,12 @@
+ static grub_ssize_t
+ grub_vga_getcharwidth (grub_uint32_t c)
+ {
+-  unsigned width;
++  grub_font_glyph_t glyph;
+   
+-  if (! get_vga_glyph (c, 0, &width))
++  if (! get_vga_glyph (c, 0, glyph))
+     return 0;
+ 
+-  return width;
++  return glyph->width;
+ }
+ 
+ static grub_uint16_t
 
-And the links are:
-http://nokkau.net/~chaac/files/grub2/grub2.html
-http://nokkau.net/~chaac/files/grub2/grub2.css
-
-Thanks,
-Vesa J=C3=A4=C3=A4skel=C3=A4inen
+--OXfL5xGRrasGEqWY--
 
 
