@@ -1,42 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IjJxz-0007hJ-QH
-	for mharc-grub-devel@gnu.org; Sat, 20 Oct 2007 15:26:35 -0400
+	id 1IjK4x-0003Tv-TO
+	for mharc-grub-devel@gnu.org; Sat, 20 Oct 2007 15:33:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IjJxx-0007gn-TB
-	for grub-devel@gnu.org; Sat, 20 Oct 2007 15:26:33 -0400
+	id 1IjK4w-0003Tq-Ht
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 15:33:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IjJxw-0007g4-EC
-	for grub-devel@gnu.org; Sat, 20 Oct 2007 15:26:33 -0400
+	id 1IjK4s-0003TP-2m
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 15:33:45 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IjJxw-0007g1-Bi
-	for grub-devel@gnu.org; Sat, 20 Oct 2007 15:26:32 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IjJxu-0003oJ-5I
-	for grub-devel@gnu.org; Sat, 20 Oct 2007 15:26:30 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IjJxq-0000U5-Q3
-	for grub-devel@gnu.org; Sat, 20 Oct 2007 21:26:29 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IjJxY-0001bZ-Fh
-	for grub-devel@gnu.org; Sat, 20 Oct 2007 21:26:08 +0200
-Date: Sat, 20 Oct 2007 21:26:08 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071020192608.GA6128@thorin>
-References: <20071019223533.GA29164@thorin> <4719B02C.8080405@nic.fi>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IjK4r-0003TM-Qj
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 15:33:41 -0400
+Received: from pne-smtpout4-sn1.fre.skanova.net ([81.228.11.168])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1IjK4r-0006MF-IX
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 15:33:41 -0400
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn1.fre.skanova.net
+	(7.3.129) id 471A40AA00000B4B for grub-devel@gnu.org;
+	Sat, 20 Oct 2007 21:33:39 +0200
+Message-ID: <471A581D.60402@nic.fi>
+Date: Sat, 20 Oct 2007 22:33:49 +0300
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4719B02C.8080405@nic.fi>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20071019223533.GA29164@thorin> <4719B02C.8080405@nic.fi>
+	<20071020192608.GA6128@thorin>
+In-Reply-To: <20071020192608.GA6128@thorin>
+X-Enigmail-Version: 0.95.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
 Subject: Re: status of VGA terminal
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,38 +43,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Oct 2007 19:26:34 -0000
+X-List-Received-Date: Sat, 20 Oct 2007 19:33:46 -0000
 
-On Sat, Oct 20, 2007 at 10:37:16AM +0300, Vesa Jääskeläinen wrote:
-> Robert Millan wrote:
-> > Hi,
-> > 
-> > Anyone knows what's the status of vga.c ?  It's currently disabled in the build
-> > system.  I reenabled and got it to build again (see attached patch), but it
-> > just displays garbage.
-> > 
-> > Is it intended to be integrated with gfxterm?
-> 
-> If you want to make video driver for it then and keep it up-to-date,
-> otherwise no. Personally I have no intention to work on it. It displays
-> garbage because font system has changed... and will be changed again in
-> future once there is vector font support. For that I think font blitter
-> goes away and new bitmap blitter (or old one) is used.
-> 
-> Question how to scale to different display sizes hasn't been solved
-> either... This is the main reason for vector fonts, scaling bitmap fonts
-> just gets really ugly.
+Robert Millan wrote:
+> On Sat, Oct 20, 2007 at 10:37:16AM +0300, Vesa J=C3=A4=C3=A4skel=C3=A4i=
+nen wrote:
+>> Robert Millan wrote:
+>>> Hi,
+>>>
+>>> Anyone knows what's the status of vga.c ?  It's currently disabled in=
+ the build
+>>> system.  I reenabled and got it to build again (see attached patch), =
+but it
+>>> just displays garbage.
+>>>
+>>> Is it intended to be integrated with gfxterm?
+>> If you want to make video driver for it then and keep it up-to-date,
+>> otherwise no. Personally I have no intention to work on it. It display=
+s
+>> garbage because font system has changed... and will be changed again i=
+n
+>> future once there is vector font support. For that I think font blitte=
+r
+>> goes away and new bitmap blitter (or old one) is used.
+>>
+>> Question how to scale to different display sizes hasn't been solved
+>> either... This is the main reason for vector fonts, scaling bitmap fon=
+ts
+>> just gets really ugly.
+>=20
+> Ok, when I have some time I'll try making it a video driver then.
+>=20
+> In the meantime, should we remove it from CVS ?  It will have to be rem=
+oved
+> anyway since video drivers don't belong in term/.
 
-Ok, when I have some time I'll try making it a video driver then.
+Well it is vga terminal :). Implements terminal interface at the moment.
+Just being a bit rotten... That is the reason why it is disabled. That
+being said, if there would be really a vga video driver then that would
+definitely need to be placed elsewhere. If you just remove it from CVS
+it will most likely be forgotten and base code will be "lost".
 
-In the meantime, should we remove it from CVS ?  It will have to be removed
-anyway since video drivers don't belong in term/.
+You are of course free to do as you wish with vga terminal. I have no
+objections on its removal.
 
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
 
 
