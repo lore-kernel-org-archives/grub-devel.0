@@ -1,40 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ij25Q-00026U-Qg
-	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2007 20:21:04 -0400
+	id 1Ij8tW-0007Lw-PZ
+	for mharc-grub-devel@gnu.org; Sat, 20 Oct 2007 03:37:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ij25O-00021x-8A
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 20:21:02 -0400
+	id 1Ij8tU-0007LZ-Pq
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 03:37:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ij25M-0001zH-FS
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 20:21:01 -0400
+	id 1Ij8tR-0007LN-Tz
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 03:37:12 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ij25M-0001z1-8l
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 20:21:00 -0400
-Received: from cas-mta2-fe.casema.nl ([83.80.1.24] helo=mta-fe.casema.nl)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ij8tR-0007LK-R9
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 03:37:09 -0400
+Received: from pne-smtpout4-sn1.fre.skanova.net ([81.228.11.168])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <wli222@casema.nl>) id 1Ij25M-0002Zs-4g
-	for grub-devel@gnu.org; Fri, 19 Oct 2007 20:21:00 -0400
-Received: from localhost (cas-filter5.mgmt.casema.nl [10.42.32.118])
-	by mta-fe.casema.nl (Postfix) with ESMTP id 7E311407E
-	for <grub-devel@gnu.org>; Sat, 20 Oct 2007 02:20:57 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at casema.nl
-Received: from mta-fe.casema.nl ([10.42.32.24])
-	by localhost (cas-filter5.mgmt.casema.nl [10.42.32.211]) (amavisd-new,
-	port 20024) with ESMTP id 2v5eZpWn-CJ8 for <grub-devel@gnu.org>;
-	Sat, 20 Oct 2007 02:20:57 +0200 (CEST)
-Received: from [83.87.24.35] (53571823.cable.casema.nl [83.87.24.35])
-	by mta-fe.casema.nl (Postfix) with ESMTP id 209154075
-	for <grub-devel@gnu.org>; Sat, 20 Oct 2007 02:20:57 +0200 (CEST)
-Message-ID: <471949E7.1060607@casema.nl>
-Date: Sat, 20 Oct 2007 02:20:55 +0200
-From: willem <wli222@casema.nl>
-User-Agent: Thunderbird 2.0.0.6 (X11/20071008)
+	(envelope-from <chaac@nic.fi>) id 1Ij8tR-0004jN-P1
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 03:37:10 -0400
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn1.fre.skanova.net
+	(7.3.129) id 47194C3800002256 for grub-devel@gnu.org;
+	Sat, 20 Oct 2007 09:37:07 +0200
+Message-ID: <4719B02C.8080405@nic.fi>
+Date: Sat, 20 Oct 2007 10:37:16 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+References: <20071019223533.GA29164@thorin>
+In-Reply-To: <20071019223533.GA29164@thorin>
+X-Enigmail-Version: 0.95.3
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 9
-Subject: grub2 i386
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: status of VGA terminal
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,89 +42,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Oct 2007 00:21:02 -0000
+X-List-Received-Date: Sat, 20 Oct 2007 07:37:13 -0000
 
-hello,
+Robert Millan wrote:
+> Hi,
+> 
+> Anyone knows what's the status of vga.c ?  It's currently disabled in the build
+> system.  I reenabled and got it to build again (see attached patch), but it
+> just displays garbage.
+> 
+> Is it intended to be integrated with gfxterm?
 
-the next script solved my problem partially.
+If you want to make video driver for it then and keep it up-to-date,
+otherwise no. Personally I have no intention to work on it. It displays
+garbage because font system has changed... and will be changed again in
+future once there is vector font support. For that I think font blitter
+goes away and new bitmap blitter (or old one) is used.
 
-#!/bin/bash
-#This will create a GRUB2 boot floppy that supports GPT system.
-#Make sure you have updated /boot/grub completely to ensure proper 
-floppy creation
-#last updated for grub2 1.95
-
-grub-mkimage -d /boot/grub -v -o /boot/grub/core.img ls ext2 gpt pc 
-linux _linux boot chain configfile fshelp help
-mke2fs /dev/fd0
-mount -o loop -t ext2 /dev/fd0 /mnt/
-mkdir -p /mnt/boot/grub
-cp /boot/grub/boot.img /boot/grub/core.img /boot/grub/*.mod /mnt/boot/grub
-cp -f /boot/grub/grub.cfg /mnt/boot/grub
-grub-mkdevicemap -m /boot/grub/device.map
-grub-setup -d /mnt/boot/grub -v -r '(fd0)' -m /boot/grub/device.map '(fd0)'
-umount /mnt/
-
-If I then boot from the floppy then the system hangs.
-
-I have the following grub.cfg :
-
-#
-# DO NOT EDIT THIS FILE
-#
-# It is automaticaly generated by ././update-grub using templates
-# from /usr/local/etc/grub.d and settings from /usr/local/etc/default/grub
-#
-
-### BEGIN /usr/local/etc/grub.d/00_header ###
-set default=0
-set timeout=5
-set root=(hd0,1)
-terminal console
-### END /usr/local/etc/grub.d/00_header ###
-
-### BEGIN /usr/local/etc/grub.d/10_hurd ###
-### END /usr/local/etc/grub.d/10_hurd ###
-
-### BEGIN /usr/local/etc/grub.d/10_linux ###
-menuentry " GNU/Linux, linux 2.6.22-14-generic" {
-    linux    (hd0,1)/boot/vmlinuz-2.6.22-14-generic root=/dev/sda1 ro
-    initrd    (hd0,1)/boot/initrd.img-2.6.22-14-generic
-}
-menuentry " GNU/Linux, linux 2.6.22-14-generic (single-user mode)" {
-    linux    (hd0,1)/boot/vmlinuz-2.6.22-14-generic root=/dev/sda1 ro 
-single
-    initrd    (hd0,1)/boot/initrd.img-2.6.22-14-generic
-}
-menuentry " GNU/Linux, linux 2.6.22-13-generic" {
-    linux    (hd0,1)/boot/vmlinuz-2.6.22-13-generic root=/dev/sda1 ro
-    initrd    (hd0,1)/boot/initrd.img-2.6.22-13-generic
-}
-menuentry " GNU/Linux, linux 2.6.22-13-generic (single-user mode)" {
-    linux    (hd0,1)/boot/vmlinuz-2.6.22-13-generic root=/dev/sda1 ro 
-single
-    initrd    (hd0,1)/boot/initrd.img-2.6.22-13-generic
-}
-menuentry " GNU/Linux, linux 2.6.22-12-generic" {
-    linux    (hd0,1)/boot/vmlinuz-2.6.22-12-generic root=/dev/sda1 ro
-    initrd    (hd0,1)/boot/initrd.img-2.6.22-12-generic
-}
-menuentry " GNU/Linux, linux 2.6.22-12-generic (single-user mode)" {
-    linux    (hd0,1)/boot/vmlinuz-2.6.22-12-generic root=/dev/sda1 ro 
-single
-    initrd    (hd0,1)/boot/initrd.img-2.6.22-12-generic
-}
-### END /usr/local/etc/grub.d/10_linux ###
-
-If I remove grub.cfg and I enter the commands manual then I can boot.
-
-
-The Problem is in line 12 of grub.cfg which is automatically generated.
-The commands terminal console seem not to be implemented yet.
-
-or does my script is missing a required module ?
-
-regards
-
+Question how to scale to different display sizes hasn't been solved
+either... This is the main reason for vector fonts, scaling bitmap fonts
+just gets really ugly.
 
 
