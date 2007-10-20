@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IjCov-0006kd-RJ
-	for mharc-grub-devel@gnu.org; Sat, 20 Oct 2007 07:48:45 -0400
+	id 1IjH2f-0004QD-AI
+	for mharc-grub-devel@gnu.org; Sat, 20 Oct 2007 12:19:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IjCot-0006i4-M3
-	for grub-devel@gnu.org; Sat, 20 Oct 2007 07:48:43 -0400
+	id 1IjH2d-0004NH-JO
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 12:19:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IjCos-0006gJ-8w
-	for grub-devel@gnu.org; Sat, 20 Oct 2007 07:48:43 -0400
+	id 1IjH2a-0004J6-GR
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 12:19:11 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IjCos-0006g6-2W
-	for grub-devel@gnu.org; Sat, 20 Oct 2007 07:48:42 -0400
-Received: from cas-mta3-fe.casema.nl ([83.80.1.28] helo=mta-fe.casema.nl)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <wli222@casema.nl>) id 1IjCor-0005RL-TM
-	for grub-devel@gnu.org; Sat, 20 Oct 2007 07:48:42 -0400
-Received: from localhost (cas-filter2.mgmt.casema.nl [10.42.32.69])
-	by mta-fe.casema.nl (Postfix) with ESMTP id AB1F83DCD
-	for <grub-devel@gnu.org>; Sat, 20 Oct 2007 13:48:40 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at casema.nl
-Received: from mta-fe.casema.nl ([10.42.32.28])
-	by localhost (cas-filter2.mgmt.casema.nl [10.42.32.211]) (amavisd-new,
-	port 20024) with ESMTP id dU4xG5ei1ola for <grub-devel@gnu.org>;
-	Sat, 20 Oct 2007 13:48:40 +0200 (CEST)
-Received: from [83.87.24.35] (53571823.cable.casema.nl [83.87.24.35])
-	by mta-fe.casema.nl (Postfix) with ESMTP id 5C4153D61
-	for <grub-devel@gnu.org>; Sat, 20 Oct 2007 13:48:40 +0200 (CEST)
-Message-ID: <4719EB16.8040905@casema.nl>
-Date: Sat, 20 Oct 2007 13:48:38 +0200
-From: willem <wli222@casema.nl>
-User-Agent: Thunderbird 2.0.0.6 (X11/20071008)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IjH2a-0004Iw-6o
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 12:19:08 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IjH2a-0000qY-4s
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 12:19:08 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IjH2V-0000DR-KZ
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 18:19:06 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1IjGBC-0006Db-Bt
+	for grub-devel@gnu.org; Sat, 20 Oct 2007 17:23:58 +0200
+Date: Sat, 20 Oct 2007 17:23:58 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 9
-Subject: grub2 i386
+Message-ID: <20071020152358.GA23769@thorin>
+References: <471949E7.1060607@casema.nl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <471949E7.1060607@casema.nl>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub2 i386
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,15 +49,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Oct 2007 11:48:43 -0000
+X-List-Received-Date: Sat, 20 Oct 2007 16:19:11 -0000
 
-hello,
 
-With an editor I did remove the entry console from grub.cfg on my floppy.
-Now I can boot grub2 from the floppy.
+update-grub isn't intended to generate a grub.cfg that you can use on a
+standalone rescue floppy.  For that you can write it manually or just use
+grub-mkrescue.
 
-So in the grub2 templates the entry console must be removed.
+On Sat, Oct 20, 2007 at 02:20:55AM +0200, willem wrote:
+> hello,
+> 
+> the next script solved my problem partially.
+> 
+> #!/bin/bash
+> #This will create a GRUB2 boot floppy that supports GPT system.
+> #Make sure you have updated /boot/grub completely to ensure proper 
+> floppy creation
+> #last updated for grub2 1.95
+> 
+> grub-mkimage -d /boot/grub -v -o /boot/grub/core.img ls ext2 gpt pc 
+> linux _linux boot chain configfile fshelp help
+> mke2fs /dev/fd0
+> mount -o loop -t ext2 /dev/fd0 /mnt/
+> mkdir -p /mnt/boot/grub
+> cp /boot/grub/boot.img /boot/grub/core.img /boot/grub/*.mod /mnt/boot/grub
+> cp -f /boot/grub/grub.cfg /mnt/boot/grub
+> grub-mkdevicemap -m /boot/grub/device.map
+> grub-setup -d /mnt/boot/grub -v -r '(fd0)' -m /boot/grub/device.map '(fd0)'
+> umount /mnt/
+> 
+> If I then boot from the floppy then the system hangs.
+> 
+> I have the following grub.cfg :
+> 
+> #
+> # DO NOT EDIT THIS FILE
+> #
+> # It is automaticaly generated by ././update-grub using templates
+> # from /usr/local/etc/grub.d and settings from /usr/local/etc/default/grub
+> #
+> 
+> ### BEGIN /usr/local/etc/grub.d/00_header ###
+> set default=0
+> set timeout=5
+> set root=(hd0,1)
+> terminal console
+> ### END /usr/local/etc/grub.d/00_header ###
+> 
+> ### BEGIN /usr/local/etc/grub.d/10_hurd ###
+> ### END /usr/local/etc/grub.d/10_hurd ###
+> 
+> ### BEGIN /usr/local/etc/grub.d/10_linux ###
+> menuentry " GNU/Linux, linux 2.6.22-14-generic" {
+>    linux    (hd0,1)/boot/vmlinuz-2.6.22-14-generic root=/dev/sda1 ro
+>    initrd    (hd0,1)/boot/initrd.img-2.6.22-14-generic
+> }
+> menuentry " GNU/Linux, linux 2.6.22-14-generic (single-user mode)" {
+>    linux    (hd0,1)/boot/vmlinuz-2.6.22-14-generic root=/dev/sda1 ro 
+> single
+>    initrd    (hd0,1)/boot/initrd.img-2.6.22-14-generic
+> }
+> menuentry " GNU/Linux, linux 2.6.22-13-generic" {
+>    linux    (hd0,1)/boot/vmlinuz-2.6.22-13-generic root=/dev/sda1 ro
+>    initrd    (hd0,1)/boot/initrd.img-2.6.22-13-generic
+> }
+> menuentry " GNU/Linux, linux 2.6.22-13-generic (single-user mode)" {
+>    linux    (hd0,1)/boot/vmlinuz-2.6.22-13-generic root=/dev/sda1 ro 
+> single
+>    initrd    (hd0,1)/boot/initrd.img-2.6.22-13-generic
+> }
+> menuentry " GNU/Linux, linux 2.6.22-12-generic" {
+>    linux    (hd0,1)/boot/vmlinuz-2.6.22-12-generic root=/dev/sda1 ro
+>    initrd    (hd0,1)/boot/initrd.img-2.6.22-12-generic
+> }
+> menuentry " GNU/Linux, linux 2.6.22-12-generic (single-user mode)" {
+>    linux    (hd0,1)/boot/vmlinuz-2.6.22-12-generic root=/dev/sda1 ro 
+> single
+>    initrd    (hd0,1)/boot/initrd.img-2.6.22-12-generic
+> }
+> ### END /usr/local/etc/grub.d/10_linux ###
+> 
+> If I remove grub.cfg and I enter the commands manual then I can boot.
+> 
+> 
+> The Problem is in line 12 of grub.cfg which is automatically generated.
+> The commands terminal console seem not to be implemented yet.
+> 
+> or does my script is missing a required module ?
+> 
+> regards
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
-regards.
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
