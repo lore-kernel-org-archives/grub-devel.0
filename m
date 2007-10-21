@@ -1,42 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IjbDf-0004Je-Fr
-	for mharc-grub-devel@gnu.org; Sun, 21 Oct 2007 09:51:55 -0400
+	id 1IjbKg-0003br-AA
+	for mharc-grub-devel@gnu.org; Sun, 21 Oct 2007 09:59:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IjbDd-0004I0-Fm
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:51:53 -0400
+	id 1IjbKd-0003bb-Uu
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:59:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IjbDc-0004HZ-1O
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:51:53 -0400
+	id 1IjbKZ-0003bN-CC
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:59:07 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IjbDb-0004HW-Rw
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:51:51 -0400
-Received: from mailout11.sul.t-online.de ([194.25.134.85]
-	helo=mailout11.sul.t-online.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1IjbDb-0002xe-CU
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:51:51 -0400
-Received: from fwd26.aul.t-online.de by mailout11.aul.t-online.de with smtp 
-	id 1IjbDa-0007nw-00; Sun, 21 Oct 2007 15:51:50 +0200
-Received: from [10.3.2.2]
-	(SgDa9GZ68h-Jx91G-yb5ddailuRmsft25jZu-uep1kk8EySmNNgKzaMPnOvr7utZX6@[217.235.215.176])
-	by fwd26.aul.t-online.de
-	with esmtp id 1IjbDI-064j0C0; Sun, 21 Oct 2007 15:51:32 +0200
-Message-ID: <471B5966.4090906@t-online.de>
-Date: Sun, 21 Oct 2007 15:51:34 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IjbKZ-0003bK-6u
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:59:03 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ijas5-00040T-6B
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:29:38 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ijary-0000bh-Ky
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:29:32 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Ijarj-00050s-Cl
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:29:15 +0200
+Date: Sun, 21 Oct 2007 15:29:15 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1Ihl95-0ez6x60@fwd32.aul.t-online.de>	<20071020233721.GA9939@thorin>	<471B4EFB.6020009@t-online.de>
-	<471B518A.8070607@nic.fi>
-In-Reply-To: <471B518A.8070607@nic.fi>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Message-ID: <20071021132915.GA19221@thorin>
+References: <20071019210222.GA25328@thorin> <87abqcrcij.fsf@xs4all.nl>
+	<20071021122702.GB2868@thorin> <471B48A3.8060206@nic.fi>
+	<20071021132125.GA9279@nubol.oskuro.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-ID: SgDa9GZ68h-Jx91G-yb5ddailuRmsft25jZu-uep1kk8EySmNNgKzaMPnOvr7utZX6
-X-TOI-MSGID: e19ac57a-12aa-4dde-8aec-1653d4475835
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] grub2 for Cygwin
+In-Reply-To: <20071021132125.GA9279@nubol.oskuro.net>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] TODO
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,40 +52,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Oct 2007 13:51:53 -0000
+X-List-Received-Date: Sun, 21 Oct 2007 13:59:08 -0000
 
-Vesa Jääskeläinen wrote:
-> Christian Franke wrote:
->   
->> Robert Millan wrote:
->>     
->>> On Tue, Oct 16, 2007 at 02:03:35PM +0200, Christian Franke wrote:
->>> Could you send it as an attachment?  This way it's easier to comment on
->>> it contextualy.
->>>       
->
->   
->> I didn't want to send a ~45KB attachment in my first mail to this list ;-)
->> Patch is attached.
->>     
->
-> I see... Actually this patch has to be splitted to multiple different
-> patches as not all changes seem to be related to Cygwin building. And it
-> makes it much easier to get approved in smaller slices. And for each
-> patch, describe in email why did you made changes related to patch. I
-> see that there are some good changes that should be applied whether it
-> is for cygwin build or not. But lets keep their commenting to single
-> features (patches) :)
->
->   
-Agree.
+On Sun, Oct 21, 2007 at 03:21:26PM +0200, Jordi Mallach wrote:
+> On Sun, Oct 21, 2007 at 03:40:03PM +0300, Vesa JÃ¤Ã¤skelÃ¤inen wrote:
+> > > Should the TODO in CVS be updated with my patch, or removed altogether?
+> > Perhaps add reference to Wiki page. And update Wiki ;)
+> 
+> That makes you have a network connection to have a look at it. I
+> personally would like to be able to find it in the source.
 
-Busy with other projects, I decided to "release early" in one large patch.
-If desired, I can send smaller patches in 2-3 weeks or so.
+But you also need a network connection to get the source.  How is that
+different from the wiki?  (you can retrieve offline copies of the wiki,
+too ;-))
 
-Meantime, comments on the large patch are appreciated.
+-- 
+Robert Millan
 
-Christian
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
