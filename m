@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IjgYN-00068D-V2
-	for mharc-grub-devel@gnu.org; Sun, 21 Oct 2007 15:33:40 -0400
+	id 1IjhD9-00041u-Kf
+	for mharc-grub-devel@gnu.org; Sun, 21 Oct 2007 16:15:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IjgYM-00066H-84
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:33:38 -0400
+	id 1IjhD8-00041M-66
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 16:15:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IjgYI-00061r-M6
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:33:37 -0400
+	id 1IjhD6-000411-Kd
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 16:15:45 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IjgYI-00061i-IA
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:33:34 -0400
-Received: from mailout09.sul.t-online.de ([194.25.134.84]
-	helo=mailout09.sul.t-online.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IjhD6-00040y-GJ
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 16:15:44 -0400
+Received: from mtaout03-winn.ispmail.ntl.com ([81.103.221.49])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1IjgYI-0002sx-29
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:33:34 -0400
-Received: from fwd32.aul.t-online.de by mailout09.sul.t-online.com with smtp 
-	id 1IjgYH-0008RU-00; Sun, 21 Oct 2007 21:33:33 +0200
-Received: from [10.3.2.2]
-	(VsRjx8ZTZhPpFBbY83wrhK318wI0tGJmBhw+nJhbZrSchQUQxcUSmpUjuBOt80-wLI@[217.235.235.80])
-	by fwd32.aul.t-online.de
-	with esmtp id 1IjgY7-1xZoeG0; Sun, 21 Oct 2007 21:33:23 +0200
-Message-ID: <471BA984.5020305@t-online.de>
-Date: Sun, 21 Oct 2007 21:33:24 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
-MIME-Version: 1.0
+	(envelope-from <steve.platt@ntlworld.com>) id 1IjhD5-0007nh-UC
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 16:15:44 -0400
+Received: from aamtaout04-winn.ispmail.ntl.com ([81.103.221.35])
+	by mtaout03-winn.ispmail.ntl.com with ESMTP id
+	<20071021201542.LKQU26125.mtaout03-winn.ispmail.ntl.com@aamtaout04-winn.ispmail.ntl.com>
+	for <grub-devel@gnu.org>; Sun, 21 Oct 2007 21:15:42 +0100
+Received: from [10.0.0.4] (really [82.6.98.134])
+	by aamtaout04-winn.ispmail.ntl.com with ESMTP id
+	<20071021201542.DFYA29112.aamtaout04-winn.ispmail.ntl.com@[10.0.0.4]>
+	for <grub-devel@gnu.org>; Sun, 21 Oct 2007 21:15:42 +0100
+From: steve platt <steve.platt@ntlworld.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <471B84B5.2030702@t-online.de> <20071021191932.GA3239@thorin>
-In-Reply-To: <20071021191932.GA3239@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+In-Reply-To: <1192994968.5334.40.camel@scary.spice>
+References: <aa73b9a0710161930k770a3cxbb411ea9b715e254@mail.gmail.com>
+	<1192994968.5334.40.camel@scary.spice>
+Content-Type: text/plain
+Date: Sun, 21 Oct 2007 21:15:40 +0100
+Message-Id: <1192997740.5334.60.camel@scary.spice>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.10.1 
 Content-Transfer-Encoding: 7bit
-X-ID: VsRjx8ZTZhPpFBbY83wrhK318wI0tGJmBhw+nJhbZrSchQUQxcUSmpUjuBOt80-wLI
-X-TOI-MSGID: aeda6f61-046e-473c-872f-e4b22dde5ab4
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] startup.S does not find includes
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Grub2 wiki
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,37 +47,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Oct 2007 19:33:38 -0000
+X-List-Received-Date: Sun, 21 Oct 2007 20:15:46 -0000
 
-Robert Millan wrote:
-> On Sun, Oct 21, 2007 at 06:56:21PM +0200, Christian Franke wrote:
->   
->> Hi,
->>
->> some recent checkin appearently introduces the following regression:
->>
->> Compilation fails if configure'd outside of $(srcdir).
->> #include "kern/i386/realmode.S" and "kern/i386/loader.S" fail in startup.S.
->>     
->
-> Uhm I just noticed that previously existing #includes have relative paths,
-> e.g.:
->
->   #include "lzo1x.S"
->
-> Perhaps I should have done the same instead of adding new include dirs.
->
-> Thoughts?
->
->   
+Some time ago I tried to use Grub2, having found that Grub1 (Legacy)
+didn't work on my system ( yes, I know my logic was poor! ).
 
-For kern/i386/pc/startup.S:
+While trying to find how to use it, I came across the following page :-
 
-#include "../realmode.S"  // include pc-independent i386 realmode code
+http://grub.enbug.org/TestingOnX86 
 
-Should work without any -I option.
+In that page there is a section about installing Grub2 on a "Real
+system", which seems to me to have an obvious error which might mislead
+others. I am too old and feeble to engage in battle with wicked wikis
+but I would like to offer the following comment to the page's author (or
+in the hope that it might help to improve the "documentation" of grub2:
 
-Christian
+
+
+In the first code box of this section the last command reads :-
+
+  grub-install --grub-setup=/boot/grub/grub.cfg /dev/hda
+I think the error is to quote the path to the config file as an argument
+where the path to the grub-setup program is expected. The default path
+is probably OK anyway, so you can probably just omit the whole option :-
+
+  grub-install /dev/hda
+
+The above should run grub-setup successfully (rather than trying to
+execute grub.cfg!) for you so there's no need to run it again: If this
+works then the comments that follow about a "bug in grub-install" could
+be removed.
+
+Hope this helps!
+Steve
 
 
 
