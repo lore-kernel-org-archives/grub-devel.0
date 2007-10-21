@@ -1,39 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IjgUg-0001KH-CS
-	for mharc-grub-devel@gnu.org; Sun, 21 Oct 2007 15:29:50 -0400
+	id 1IjgYN-00068D-V2
+	for mharc-grub-devel@gnu.org; Sun, 21 Oct 2007 15:33:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IjgUd-0001Hh-Pq
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:29:47 -0400
+	id 1IjgYM-00066H-84
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:33:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IjgUb-0001FI-Tz
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:29:47 -0400
+	id 1IjgYI-00061r-M6
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:33:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IjgUb-0001Ev-IN
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:29:45 -0400
-Received: from mtaout03-winn.ispmail.ntl.com ([81.103.221.49])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IjgYI-00061i-IA
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:33:34 -0400
+Received: from mailout09.sul.t-online.de ([194.25.134.84]
+	helo=mailout09.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <steve.platt@ntlworld.com>) id 1IjgUb-00019i-2Q
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:29:45 -0400
-Received: from aamtaout04-winn.ispmail.ntl.com ([81.103.221.35])
-	by mtaout03-winn.ispmail.ntl.com with ESMTP id
-	<20071021192930.KSGF26125.mtaout03-winn.ispmail.ntl.com@aamtaout04-winn.ispmail.ntl.com>
-	for <grub-devel@gnu.org>; Sun, 21 Oct 2007 20:29:30 +0100
-Received: from [10.0.0.4] (really [82.6.98.134])
-	by aamtaout04-winn.ispmail.ntl.com with ESMTP id
-	<20071021192930.CSBP29112.aamtaout04-winn.ispmail.ntl.com@[10.0.0.4]>
-	for <grub-devel@gnu.org>; Sun, 21 Oct 2007 20:29:30 +0100
-From: steve platt <steve.platt@ntlworld.com>
+	(envelope-from <Christian.Franke@t-online.de>) id 1IjgYI-0002sx-29
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 15:33:34 -0400
+Received: from fwd32.aul.t-online.de by mailout09.sul.t-online.com with smtp 
+	id 1IjgYH-0008RU-00; Sun, 21 Oct 2007 21:33:33 +0200
+Received: from [10.3.2.2]
+	(VsRjx8ZTZhPpFBbY83wrhK318wI0tGJmBhw+nJhbZrSchQUQxcUSmpUjuBOt80-wLI@[217.235.235.80])
+	by fwd32.aul.t-online.de
+	with esmtp id 1IjgY7-1xZoeG0; Sun, 21 Oct 2007 21:33:23 +0200
+Message-ID: <471BA984.5020305@t-online.de>
+Date: Sun, 21 Oct 2007 21:33:24 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <aa73b9a0710161930k770a3cxbb411ea9b715e254@mail.gmail.com>
-References: <aa73b9a0710161930k770a3cxbb411ea9b715e254@mail.gmail.com>
-Content-Type: text/plain
-Date: Sun, 21 Oct 2007 20:29:28 +0100
-Message-Id: <1192994968.5334.40.camel@scary.spice>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.10.1 
+References: <471B84B5.2030702@t-online.de> <20071021191932.GA3239@thorin>
+In-Reply-To: <20071021191932.GA3239@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: GRUB on two mbrs
+X-ID: VsRjx8ZTZhPpFBbY83wrhK318wI0tGJmBhw+nJhbZrSchQUQxcUSmpUjuBOt80-wLI
+X-TOI-MSGID: aeda6f61-046e-473c-872f-e4b22dde5ab4
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] startup.S does not find includes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,22 +48,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Oct 2007 19:29:48 -0000
+X-List-Received-Date: Sun, 21 Oct 2007 19:33:38 -0000
 
-On Tue, 2007-10-16 at 21:30 -0500, John Pierce wrote:
+Robert Millan wrote:
+> On Sun, Oct 21, 2007 at 06:56:21PM +0200, Christian Franke wrote:
+>   
+>> Hi,
+>>
+>> some recent checkin appearently introduces the following regression:
+>>
+>> Compilation fails if configure'd outside of $(srcdir).
+>> #include "kern/i386/realmode.S" and "kern/i386/loader.S" fail in startup.S.
+>>     
+>
+> Uhm I just noticed that previously existing #includes have relative paths,
+> e.g.:
+>
+>   #include "lzo1x.S"
+>
+> Perhaps I should have done the same instead of adding new include dirs.
+>
+> Thoughts?
+>
+>   
 
-> title Mandriva 2008
->   rootnoverify (hd1,0)
->   makeactive
->   chainloader +1
+For kern/i386/pc/startup.S:
 
->  ... I have tried with root (hd1,0).
+#include "../realmode.S"  // include pc-independent i386 realmode code
 
-Have you tried "root (hd1)" yet?
+Should work without any -I option.
 
-I think that's the way to refer to the "MBR" of a drive ...
-
-Steve
+Christian
 
 
 
