@@ -1,37 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IjaqX-0000Bb-5B
-	for mharc-grub-devel@gnu.org; Sun, 21 Oct 2007 09:28:01 -0400
+	id 1IjbDf-0004Je-Fr
+	for mharc-grub-devel@gnu.org; Sun, 21 Oct 2007 09:51:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IjaqV-00007h-2t
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:27:59 -0400
+	id 1IjbDd-0004I0-Fm
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:51:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IjaqS-0008U1-UD
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:27:58 -0400
+	id 1IjbDc-0004HZ-1O
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:51:53 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IjaqS-0008Tc-OH
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:27:56 -0400
-Received: from pne-smtpout3-sn1.fre.skanova.net ([81.228.11.120])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IjbDb-0004HW-Rw
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:51:51 -0400
+Received: from mailout11.sul.t-online.de ([194.25.134.85]
+	helo=mailout11.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1IjaqS-00038M-A8
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:27:56 -0400
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn1.fre.skanova.net
-	(7.3.129) id 4717E5DD00019BDD for grub-devel@gnu.org;
-	Sun, 21 Oct 2007 15:27:53 +0200
-Message-ID: <471B53E6.6080804@nic.fi>
-Date: Sun, 21 Oct 2007 16:28:06 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
+	(envelope-from <Christian.Franke@t-online.de>) id 1IjbDb-0002xe-CU
+	for grub-devel@gnu.org; Sun, 21 Oct 2007 09:51:51 -0400
+Received: from fwd26.aul.t-online.de by mailout11.aul.t-online.de with smtp 
+	id 1IjbDa-0007nw-00; Sun, 21 Oct 2007 15:51:50 +0200
+Received: from [10.3.2.2]
+	(SgDa9GZ68h-Jx91G-yb5ddailuRmsft25jZu-uep1kk8EySmNNgKzaMPnOvr7utZX6@[217.235.215.176])
+	by fwd26.aul.t-online.de
+	with esmtp id 1IjbDI-064j0C0; Sun, 21 Oct 2007 15:51:32 +0200
+Message-ID: <471B5966.4090906@t-online.de>
+Date: Sun, 21 Oct 2007 15:51:34 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20071019210222.GA25328@thorin>
-	<87abqcrcij.fsf@xs4all.nl>	<20071021122702.GB2868@thorin>
-	<471B48A3.8060206@nic.fi> <20071021132125.GA9279@nubol.oskuro.net>
-In-Reply-To: <20071021132125.GA9279@nubol.oskuro.net>
-X-Enigmail-Version: 0.95.3
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: [PATCH] TODO
+References: <1Ihl95-0ez6x60@fwd32.aul.t-online.de>	<20071020233721.GA9939@thorin>	<471B4EFB.6020009@t-online.de>
+	<471B518A.8070607@nic.fi>
+In-Reply-To: <471B518A.8070607@nic.fi>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ID: SgDa9GZ68h-Jx91G-yb5ddailuRmsft25jZu-uep1kk8EySmNNgKzaMPnOvr7utZX6
+X-TOI-MSGID: e19ac57a-12aa-4dde-8aec-1653d4475835
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] grub2 for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,20 +49,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Oct 2007 13:27:59 -0000
+X-List-Received-Date: Sun, 21 Oct 2007 13:51:53 -0000
 
-Jordi Mallach wrote:
-> On Sun, Oct 21, 2007 at 03:40:03PM +0300, Vesa J=E4=E4skel=E4inen wrote=
-:
->>> Should the TODO in CVS be updated with my patch, or removed altogethe=
-r?
->> Perhaps add reference to Wiki page. And update Wiki ;)
->=20
-> That makes you have a network connection to have a look at it. I
-> personally would like to be able to find it in the source.
+Vesa Jääskeläinen wrote:
+> Christian Franke wrote:
+>   
+>> Robert Millan wrote:
+>>     
+>>> On Tue, Oct 16, 2007 at 02:03:35PM +0200, Christian Franke wrote:
+>>> Could you send it as an attachment?  This way it's easier to comment on
+>>> it contextualy.
+>>>       
+>
+>   
+>> I didn't want to send a ~45KB attachment in my first mail to this list ;-)
+>> Patch is attached.
+>>     
+>
+> I see... Actually this patch has to be splitted to multiple different
+> patches as not all changes seem to be related to Cygwin building. And it
+> makes it much easier to get approved in smaller slices. And for each
+> patch, describe in email why did you made changes related to patch. I
+> see that there are some good changes that should be applied whether it
+> is for cygwin build or not. But lets keep their commenting to single
+> features (patches) :)
+>
+>   
+Agree.
 
-Current grub 2 development information is based on Wiki at the moment,
-please download notes from there. Once central place for the information
-is essential so there is even a chance that it is up-to-date.
+Busy with other projects, I decided to "release early" in one large patch.
+If desired, I can send smaller patches in 2-3 weeks or so.
+
+Meantime, comments on the large patch are appreciated.
+
+Christian
+
 
 
