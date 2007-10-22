@@ -1,40 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IjhD9-00041u-Kf
-	for mharc-grub-devel@gnu.org; Sun, 21 Oct 2007 16:15:47 -0400
+	id 1IjpUi-0004MI-Nm
+	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2007 01:06:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IjhD8-00041M-66
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 16:15:46 -0400
+	id 1IjpUh-0004MD-Mg
+	for grub-devel@gnu.org; Mon, 22 Oct 2007 01:06:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IjhD6-000411-Kd
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 16:15:45 -0400
+	id 1IjpUg-0004Lo-4w
+	for grub-devel@gnu.org; Mon, 22 Oct 2007 01:06:27 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IjhD6-00040y-GJ
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 16:15:44 -0400
-Received: from mtaout03-winn.ispmail.ntl.com ([81.103.221.49])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <steve.platt@ntlworld.com>) id 1IjhD5-0007nh-UC
-	for grub-devel@gnu.org; Sun, 21 Oct 2007 16:15:44 -0400
-Received: from aamtaout04-winn.ispmail.ntl.com ([81.103.221.35])
-	by mtaout03-winn.ispmail.ntl.com with ESMTP id
-	<20071021201542.LKQU26125.mtaout03-winn.ispmail.ntl.com@aamtaout04-winn.ispmail.ntl.com>
-	for <grub-devel@gnu.org>; Sun, 21 Oct 2007 21:15:42 +0100
-Received: from [10.0.0.4] (really [82.6.98.134])
-	by aamtaout04-winn.ispmail.ntl.com with ESMTP id
-	<20071021201542.DFYA29112.aamtaout04-winn.ispmail.ntl.com@[10.0.0.4]>
-	for <grub-devel@gnu.org>; Sun, 21 Oct 2007 21:15:42 +0100
-From: steve platt <steve.platt@ntlworld.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IjpUf-0004Lg-SE
+	for grub-devel@gnu.org; Mon, 22 Oct 2007 01:06:25 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IjpUf-0004Ge-Ct
+	for grub-devel@gnu.org; Mon, 22 Oct 2007 01:06:25 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IjpUd-00021I-Q9
+	for grub-devel@gnu.org; Mon, 22 Oct 2007 07:06:24 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1IjpUY-0008Ps-Eb
+	for grub-devel@gnu.org; Mon, 22 Oct 2007 07:06:18 +0200
+Date: Mon, 22 Oct 2007 07:06:18 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1192994968.5334.40.camel@scary.spice>
+Message-ID: <20071022050618.GA32282@thorin>
 References: <aa73b9a0710161930k770a3cxbb411ea9b715e254@mail.gmail.com>
 	<1192994968.5334.40.camel@scary.spice>
-Content-Type: text/plain
-Date: Sun, 21 Oct 2007 21:15:40 +0100
-Message-Id: <1192997740.5334.60.camel@scary.spice>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.10.1 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Grub2 wiki
+	<1192997740.5334.60.camel@scary.spice>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1192997740.5334.60.camel@scary.spice>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Grub2 wiki
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,39 +51,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Oct 2007 20:15:46 -0000
+X-List-Received-Date: Mon, 22 Oct 2007 05:06:27 -0000
 
-Some time ago I tried to use Grub2, having found that Grub1 (Legacy)
-didn't work on my system ( yes, I know my logic was poor! ).
+On Sun, Oct 21, 2007 at 09:15:40PM +0100, steve platt wrote:
+> 
+>   grub-install --grub-setup=/boot/grub/grub.cfg /dev/hda
+> I think the error is to quote the path to the config file as an argument
+> where the path to the grub-setup program is expected.
 
-While trying to find how to use it, I came across the following page :-
+Fixed, thanks.
 
-http://grub.enbug.org/TestingOnX86 
+-- 
+Robert Millan
 
-In that page there is a section about installing Grub2 on a "Real
-system", which seems to me to have an obvious error which might mislead
-others. I am too old and feeble to engage in battle with wicked wikis
-but I would like to offer the following comment to the page's author (or
-in the hope that it might help to improve the "documentation" of grub2:
-
-
-
-In the first code box of this section the last command reads :-
-
-  grub-install --grub-setup=/boot/grub/grub.cfg /dev/hda
-I think the error is to quote the path to the config file as an argument
-where the path to the grub-setup program is expected. The default path
-is probably OK anyway, so you can probably just omit the whole option :-
-
-  grub-install /dev/hda
-
-The above should run grub-setup successfully (rather than trying to
-execute grub.cfg!) for you so there's no need to run it again: If this
-works then the comments that follow about a "bug in grub-install" could
-be removed.
-
-Hope this helps!
-Steve
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
