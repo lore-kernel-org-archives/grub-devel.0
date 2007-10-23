@@ -1,46 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IkQPo-0008Iw-E7
-	for mharc-grub-devel@gnu.org; Tue, 23 Oct 2007 16:31:52 -0400
+	id 1IkQUn-0001XT-KY
+	for mharc-grub-devel@gnu.org; Tue, 23 Oct 2007 16:37:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IkQPn-0008Io-BJ
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 16:31:51 -0400
+	id 1IkQUl-0001WM-QR
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 16:36:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IkQPk-0008Ic-Vu
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 16:31:50 -0400
+	id 1IkQUg-0001WA-DX
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 16:36:58 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IkQPk-0008IZ-PN
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 16:31:48 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IkQPk-0007mg-Fk
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 16:31:48 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IkQPi-0007B7-Qz
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 22:31:47 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IkQPc-0007tk-Uf
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 22:31:40 +0200
-Date: Tue, 23 Oct 2007 22:31:40 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071023203140.GA30187@thorin>
-References: <507931.10540.qm@web28104.mail.ukl.yahoo.com>
-	<688281.39758.qm@web28115.mail.ukl.yahoo.com>
-	<20071023123149.GA2354@thorin>
-	<60954307-5783-43C8-9A67-1203319A2E9C@gmail.com>
-	<20071023201713.GA29047@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IkQUg-0001W7-89
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 16:36:54 -0400
+Received: from mailout02.sul.t-online.de ([194.25.134.17]
+	helo=mailout02.sul.t-online.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1IkQUf-0000Zv-Un
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 16:36:54 -0400
+Received: from fwd34.aul.t-online.de by mailout02.sul.t-online.com with smtp 
+	id 1IkQUe-0002uM-06; Tue, 23 Oct 2007 22:36:52 +0200
+Received: from [10.3.2.2]
+	(bHPwM0ZVwhlw9IS76IgvXdkJWVHVDT5DzZnbAsNW+X4SHCvdEDG2pNTqEeC5IDCQ2A@[217.235.205.199])
+	by fwd34.aul.t-online.de
+	with esmtp id 1IkQUS-0Y0Z1M0; Tue, 23 Oct 2007 22:36:40 +0200
+Message-ID: <471E5B5B.4020307@t-online.de>
+Date: Tue, 23 Oct 2007 22:36:43 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20071023201713.GA29047@thorin>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: help installing grub-ima
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <471E4628.9030706@t-online.de> <20071023201840.GB29047@thorin>
+In-Reply-To: <20071023201840.GB29047@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: bHPwM0ZVwhlw9IS76IgvXdkJWVHVDT5DzZnbAsNW+X4SHCvdEDG2pNTqEeC5IDCQ2A
+X-TOI-MSGID: 33c6edad-b004-4e07-9401-65b10a8aaedf
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Fix eisa_mmap evaluation, add memory existence check
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,29 +48,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Oct 2007 20:31:51 -0000
+X-List-Received-Date: Tue, 23 Oct 2007 20:36:59 -0000
 
+Robert Millan wrote:
+> On Tue, Oct 23, 2007 at 09:06:16PM +0200, Christian Franke wrote:
+>   
+>> This patch fixes the broken evaluation of the E801 EISA memory map. The 
+>> shift was too much, the high word is already shifted :-) The bug was 
+>> hidden until the E820 memory map evaluation was broken due to the struct 
+>> packing issue fixed in my last patch.
+>>
+>> The extra handling of "0x3C00" case is IMO not necessary. Regions are 
+>> merged a few lines later.
+>>
+>> During testing, I added a primitive memory to detect such problems 
+>> early. It was difficult to find why grub crashes during module load.
+>>     
+>
+> Is this related to Cygwin?
+>
+>   
 
-Please don't take me wrong, I don't mean to say that everything the TCG
-has produced is encumbered by evilness.  As I see it, my position is just:
+No. The EISA memory map bug would crash GRUB on all systems w/o E820 
+memory map support.
 
-  - I don't like to discuss about "bundle terms", because they mean so
-    many things at the same time, and they might mix pure evil with rather
-    useful features.
+The memory existence test is not necessary of course, but helped to 
+check that memory map evaluation was finally working properly.
 
-  - Remote attestation is a feature which can only be used for nasty
-    purposes _and_ it affects everyone (by network effects) rather than
-    just those who use it.
+Christian
 
-  - There's a tendency to believe adding checks and chains of trust increases
-    security without asking oneself enough questions (e.g. do I trust the
-    root of that chain?).
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
 
 
