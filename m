@@ -1,41 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IkEpJ-0005MC-Mz
-	for mharc-grub-devel@gnu.org; Tue, 23 Oct 2007 04:09:25 -0400
+	id 1IkF9n-0006tk-58
+	for mharc-grub-devel@gnu.org; Tue, 23 Oct 2007 04:30:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IkEpI-0005Ku-63
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:09:24 -0400
+	id 1IkF9k-0006qN-EE
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:30:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IkEpE-0005I3-Kt
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:09:23 -0400
+	id 1IkF9i-0006my-Pu
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:30:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IkEpE-0005Hx-Gy
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:09:20 -0400
-Received: from mailout11.sul.t-online.de ([194.25.134.85]
-	helo=mailout11.sul.t-online.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IkF9i-0006k7-Li
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:30:30 -0400
+Received: from wx-out-0506.google.com ([66.249.82.238])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1IkEpD-0000YK-F1
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:09:19 -0400
-Received: from fwd26.aul.t-online.de by mailout11.aul.t-online.de with smtp 
-	id 1IkEpC-0007b8-03; Tue, 23 Oct 2007 10:09:18 +0200
-Received: from localhost
-	(EAJ7m6ZpYhHTUD4maE6nXXYTbo0o3GgH+bZGdvn+mRx04zvxG6dxc0WwpKg5aA5Zoi@[172.20.101.250])
-	by fwd26.aul.t-online.de
-	with esmtp id 1IkEp2-1696Se0; Tue, 23 Oct 2007 10:09:08 +0200
-MIME-Version: 1.0
-In-Reply-To: <20071023053458.GB19186@thorin>
-References: <471D0F5B.20805@t-online.de> <20071023053458.GB19186@thorin>
-Date: Tue, 23 Oct 2007 10:09:08 +0200
+	(envelope-from <morgoth6@gmail.com>) id 1IkF9e-0008VG-Iv
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:30:26 -0400
+Received: by wx-out-0506.google.com with SMTP id s7so1446733wxc
+	for <grub-devel@gnu.org>; Tue, 23 Oct 2007 01:30:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	bh=+eX5cBR8g2MULYg5rhyw6WXejFv0qYqzsS2jLgptO40=;
+	b=iJRWjdC8EEihzE27Ua5cmyMKVBN3za5U2eF3QMfSf/iR/Pj5qQ02xQyDdCR0VhOAc5Omg8Fa6l9XQBJDG/mXMNGTyMDd+UaLqaarrLLsuTeNNhv5s6sHHtUAtpSv+kns5xwmb7qAW7e6mOBn3KxjeWFV++XTXwTQNjScenC8xmo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=TVvJeiSvMEdwepqjKkVsNmW7d7wPQst1mKiSwyzvfTk0VYZjt8PGUW4vhIgWJz7+NeKOtqARTzQ4T8y9idh0S3iy+loWUFSqOzPCPmUmlBWlg7v+2WMIrFVoM7VW6uDr1brRP95ECEc4DaZha7Mnpg5B3PrtelYfmhTmUsSWVHU=
+Received: by 10.90.93.6 with SMTP id q6mr363892agb.1193128225525;
+	Tue, 23 Oct 2007 01:30:25 -0700 (PDT)
+Received: by 10.90.27.9 with HTTP; Tue, 23 Oct 2007 01:30:25 -0700 (PDT)
+Message-ID: <8a2a06bb0710230130x50a2bad6uf6694c2c150dc6d6@mail.gmail.com>
+Date: Tue, 23 Oct 2007 10:30:25 +0200
+From: "Marcin Kurek" <morgoth6@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-X-UMS: email
-X-Mailer: TOI Kommunikationscenter V9-0-8
-From: "Christian Franke" <Christian.Franke@t-online.de>
-Content-Type: text/plain; charset="ISO-8859-1"
-Content-Transfer-Encoding: 7bit
-Message-ID: <1IkEp2-1696Se0@fwd26.aul.t-online.de>
-X-ID: EAJ7m6ZpYhHTUD4maE6nXXYTbo0o3GgH+bZGdvn+mRx04zvxG6dxc0WwpKg5aA5Zoi@t-dialin.net
-X-TOI-MSGID: 534a32b1-d468-4018-88fb-a6a9d1e1ba85
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix packing issue of  machine_mmap_entry
+In-Reply-To: <20071023052903.GA19186@thorin>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_31575_18490706.1193128225515"
+References: <8a2a06bb0710100815g5facd8eeyf836034b8b450447@mail.gmail.com>
+	<20071010192711.GB26777@thorin>
+	<8a2a06bb0710101435vc0da37o3600611bf223906c@mail.gmail.com>
+	<20071022200919.GA11800@thorin>
+	<8a2a06bb0710221433r4b023fd6ud79226770c8234b7@mail.gmail.com>
+	<20071023052903.GA19186@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Workaround for grub_ofdisk_read()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,37 +54,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Oct 2007 08:09:24 -0000
+X-List-Received-Date: Tue, 23 Oct 2007 08:30:32 -0000
 
-Robert Millan wrote:
-> ...
-> > +/* Compile time assert to check packing */
-> > +typedef char ASSERT_sizeof_grub_machine_mmap_entry[
-> > +  sizeof (struct grub_machine_mmap_entry) == 4+8+8+4 ? 1 : -1];
-> 
-> Nice, I didn't know you could do compile time assertion in C.  But is
-> it really necessary to check for gcc bugs?  That
-> __attribute__((packed)) can only have the expected effect, right? 
-> Besides, in this case maybe it'd be better to use autoconf.
-> 
+------=_Part_31575_18490706.1193128225515
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-The check is not really necessary here, as the struct is simple, the
-module is i386-pc only, and the project is gcc-only (e.g. due to nested
-functions). I've added it during debugging of the Cygwin release, feel
-free to remove it.
+Hell[o]
 
-The compile time assert trick comes in handy for larger structs with
-packing requirements, e.g.:
-http://smartmontools.cvs.sourceforge.net/smartmontools/sm5/atacmds.h?r1=1.75&r2=1.76
-(In this project, we got at least one gcc variant not supporting
-__attribute__((packed)))
+> You sent a patch, but the patch didn't fix the problem.  The code we have is
+> obviously buggy, but we don't know exactly what should it do.
 
-Another example: The code requires some size of a simple type:
-  typedef char ASSERT_off_t_is_64bit[sizeof(off_t) == 8 ? 1 : -1];
+Eeeek, why ? No one told me that there is any problem in it. Maybe you
+talk about first one ? Attached current.
 
-Christian
+-- 
+--- Marcin 'Morgoth' Kurek ---
 
+------=_Part_31575_18490706.1193128225515
+Content-Type: text/x-patch; name=grub2-ieee1275-fix-read.patch
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_f845p955
+Content-Disposition: attachment; filename=grub2-ieee1275-fix-read.patch
 
-
+ZGlmZiAtdXJOIGdydWIyLm9yZy9kaXNrL2llZWUxMjc1L29mZGlzay5jIGdydWIyL2Rpc2svaWVl
+ZTEyNzUvb2ZkaXNrLmMKLS0tIGdydWIyLm9yZy9kaXNrL2llZWUxMjc1L29mZGlzay5jCTIwMDct
+MDctMjIgMDE6MzI6MjAuMDAwMDAwMDAwICswMjAwCisrKyBncnViMi9kaXNrL2llZWUxMjc1L29m
+ZGlzay5jCTIwMDctMTAtMTUgMjE6NDU6NDAuOTk4MjEwMzU4ICswMjAwCkBAIC0xMjQsNyArMTI0
+LDcgQEAKIGdydWJfb2ZkaXNrX3JlYWQgKGdydWJfZGlza190IGRpc2ssIGdydWJfZGlza19hZGRy
+X3Qgc2VjdG9yLAogCQkgIGdydWJfc2l6ZV90IHNpemUsIGNoYXIgKmJ1ZikKIHsKLSAgZ3J1Yl9z
+c2l6ZV90IHN0YXR1cywgYWN0dWFsOworICBncnViX3NzaXplX3Qgc3RhdHVzID0gMCwgYWN0dWFs
+ID0gMDsKICAgdW5zaWduZWQgbG9uZyBsb25nIHBvczsKIAogICBncnViX2RwcmludGYgKCJkaXNr
+IiwKQEAgLTEzOSw5ICsxMzksMTAgQEAKICAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
+UkVBRF9FUlJPUiwKIAkJICAgICAgICJTZWVrIGVycm9yLCBjYW4ndCBzZWVrIGJsb2NrICVsbHUi
+LAogCQkgICAgICAgc2VjdG9yKTsKKyAgc2l6ZSAqPSA1MTJVTDsKICAgZ3J1Yl9pZWVlMTI3NV9y
+ZWFkICgoZ3J1Yl9pZWVlMTI3NV9paGFuZGxlX3QpIGRpc2stPmRhdGEsIGJ1ZiwKLQkJICAgICAg
+c2l6ZSAqIDUxMlVMLCAmYWN0dWFsKTsKLSAgaWYgKGFjdHVhbCAhPSBhY3R1YWwpCisJCSAgICAg
+IHNpemUsICZhY3R1YWwpOworICBpZiAoYWN0dWFsICE9IHNpemUpCiAgICAgcmV0dXJuIGdydWJf
+ZXJyb3IgKEdSVUJfRVJSX1JFQURfRVJST1IsICJSZWFkIGVycm9yIG9uIGJsb2NrOiAlbGx1IiwK
+IAkJICAgICAgIHNlY3Rvcik7CiAgICAgCg==
+------=_Part_31575_18490706.1193128225515--
 
 
