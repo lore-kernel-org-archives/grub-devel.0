@@ -1,47 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IkF9n-0006tk-58
-	for mharc-grub-devel@gnu.org; Tue, 23 Oct 2007 04:30:35 -0400
+	id 1IkGi0-0003Y8-CZ
+	for mharc-grub-devel@gnu.org; Tue, 23 Oct 2007 06:10:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IkF9k-0006qN-EE
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:30:32 -0400
+	id 1IkGhz-0003Wg-Id
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 06:09:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IkF9i-0006my-Pu
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:30:32 -0400
+	id 1IkGhx-0003Tv-D6
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 06:09:58 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IkF9i-0006k7-Li
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:30:30 -0400
-Received: from wx-out-0506.google.com ([66.249.82.238])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <morgoth6@gmail.com>) id 1IkF9e-0008VG-Iv
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 04:30:26 -0400
-Received: by wx-out-0506.google.com with SMTP id s7so1446733wxc
-	for <grub-devel@gnu.org>; Tue, 23 Oct 2007 01:30:25 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	bh=+eX5cBR8g2MULYg5rhyw6WXejFv0qYqzsS2jLgptO40=;
-	b=iJRWjdC8EEihzE27Ua5cmyMKVBN3za5U2eF3QMfSf/iR/Pj5qQ02xQyDdCR0VhOAc5Omg8Fa6l9XQBJDG/mXMNGTyMDd+UaLqaarrLLsuTeNNhv5s6sHHtUAtpSv+kns5xwmb7qAW7e6mOBn3KxjeWFV++XTXwTQNjScenC8xmo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=TVvJeiSvMEdwepqjKkVsNmW7d7wPQst1mKiSwyzvfTk0VYZjt8PGUW4vhIgWJz7+NeKOtqARTzQ4T8y9idh0S3iy+loWUFSqOzPCPmUmlBWlg7v+2WMIrFVoM7VW6uDr1brRP95ECEc4DaZha7Mnpg5B3PrtelYfmhTmUsSWVHU=
-Received: by 10.90.93.6 with SMTP id q6mr363892agb.1193128225525;
-	Tue, 23 Oct 2007 01:30:25 -0700 (PDT)
-Received: by 10.90.27.9 with HTTP; Tue, 23 Oct 2007 01:30:25 -0700 (PDT)
-Message-ID: <8a2a06bb0710230130x50a2bad6uf6694c2c150dc6d6@mail.gmail.com>
-Date: Tue, 23 Oct 2007 10:30:25 +0200
-From: "Marcin Kurek" <morgoth6@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20071023052903.GA19186@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IkGhx-0003Ti-6Z
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 06:09:57 -0400
+Received: from web28115.mail.ukl.yahoo.com ([217.146.182.135])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <myfreneticvisions-grub@yahoo.it>) id 1IkGhw-0007Dw-M7
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 06:09:57 -0400
+Received: (qmail 40157 invoked by uid 60001); 23 Oct 2007 10:09:55 -0000
+DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.it;
+	h=X-YMail-OSG:Received:Date:From:Reply-To:Subject:To:In-Reply-To:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID;
+	b=CHp/7TWEcH0tlKT1ZXLXYREpXNDvs//jEN30Q6woM/gFmFOMGZj7CRnsOA8GtJ9CdKgOVK+gmtJN6jlbCV051Npl+EzxAitjtlpNvWpPOfEBtxUYuVPZDsp1OUxDZ7tHJmxoxL6YGwGmAXWOc1PfjdTCm9piMGThI3642dhSMes=;
+X-YMail-OSG: nUJJBgoVM1mK6YZznc.Mrpn_n7oZyXA.G1f5JaL82bKfAc9O4hesGdtJ90IPt21axZSVVuLcaIW2iIFLfdU8B08-
+Received: from [149.132.177.66] by web28115.mail.ukl.yahoo.com via HTTP;
+	Tue, 23 Oct 2007 12:09:55 CEST
+Date: Tue, 23 Oct 2007 12:09:55 +0200 (CEST)
+From: <myfreneticvisions-grub@yahoo.it>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <507931.10540.qm@web28104.mail.ukl.yahoo.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_31575_18490706.1193128225515"
-References: <8a2a06bb0710100815g5facd8eeyf836034b8b450447@mail.gmail.com>
-	<20071010192711.GB26777@thorin>
-	<8a2a06bb0710101435vc0da37o3600611bf223906c@mail.gmail.com>
-	<20071022200919.GA11800@thorin>
-	<8a2a06bb0710221433r4b023fd6ud79226770c8234b7@mail.gmail.com>
-	<20071023052903.GA19186@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Workaround for grub_ofdisk_read()
+Content-Type: multipart/alternative; boundary="0-1118902811-1193134195=:39758"
+Content-Transfer-Encoding: 8bit
+Message-ID: <688281.39758.qm@web28115.mail.ukl.yahoo.com>
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.7-5.2 (or MacOS X
+	10.2-10.4) (2)
+Subject: help installing grub-ima
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,46 +44,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Oct 2007 08:30:32 -0000
+X-List-Received-Date: Tue, 23 Oct 2007 10:09:59 -0000
 
-------=_Part_31575_18490706.1193128225515
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+--0-1118902811-1193134195=:39758
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
 
-Hell[o]
+hi
+ i'm trying to install grub-ima, the grub patch that enable it to use the TPM chip in the bootstrap.
+ i follow this guide
+ 
+ http://trousers.sourceforge.net/wiki/view/Main/GrubSetupGuide?PHPSESSID=7a414e06e77e726b71e4b90ea7bce9d9
+ 
+ an i have Fedora core 7
+ 
+ i reached the point 2-2 ( i hop 2-1 because i think thta is not my case) and when i digit
+   # autoreconf --install --force
+ 
+ i have this output:
+ 
+ docs/Makefile.am:30: `%'-style pattern rules are a GNU make extension
+ docs/Makefile.am:33: `%'-style pattern rules are a GNU make extension
+ docs/Makefile.am:36: `%'-style pattern rules are a GNU make extension
+ docs/Makefile.am:3: compiling `kernel.c' with per-target flags requires `AM_PROG_CC_C_O' in `configure.ac'
+ /usr/share/automake-1.10/am/depend2.am: am__fastdepCCAS does not appear in AM_CONDITIONAL
+ /usr/share/automake-1.10/am/depend2.am:   The usual way to define `am__fastdepCCAS' is to add `AM_PROG_AS'
+ /usr/share/automake-1.10/am/depend2.am:   to `configure.ac' and run `aclocal' and `autoconf' again.
+ autoreconf: automake failed with exit status: 1
+ 
+ which is the error?
+ please help me!!
+       
+---------------------------------
 
-> You sent a patch, but the patch didn't fix the problem.  The code we have is
-> obviously buggy, but we don't know exactly what should it do.
+---------------------------------
+L'email della prossima generazione? Puoi averla con la nuova Yahoo! Mail
+--0-1118902811-1193134195=:39758
+Content-Type: text/html; charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
 
-Eeeek, why ? No one told me that there is any problem in it. Maybe you
-talk about first one ? Attached current.
+hi<br> i'm trying to install grub-ima, the grub patch that enable it to use the TPM chip in the bootstrap.<br> i follow this guide<br> <br> <a href="http://trousers.sourceforge.net/wiki/view/Main/GrubSetupGuide?PHPSESSID=7a414e06e77e726b71e4b90ea7bce9d9" target="_blank">http://trousers.sourceforge.net/wiki/view/Main/GrubSetupGuide?PHPSESSID=7a414e06e77e726b71e4b90ea7bce9d9</a><br> <br> an i have Fedora core 7<br> <br> i reached the point 2-2 ( i hop 2-1 because i think thta is not my case) and when i digit<br>   # autoreconf --install --force<br> <br> i have this output:<br> <br> docs/Makefile.am:30: `%'-style pattern rules are a GNU make extension<br> docs/Makefile.am:33: `%'-style pattern rules are a GNU make extension<br> docs/Makefile.am:36: `%'-style pattern rules are a GNU make extension<br> docs/Makefile.am:3: compiling `kernel.c' with per-target flags requires `AM_PROG_CC_C_O' in `configure.ac'<br> /usr/share/automake-1.10/am/depend2.am: am__fastdepCCAS does not
+ appear in AM_CONDITIONAL<br> /usr/share/automake-1.10/am/depend2.am:   The usual way to define `am__fastdepCCAS' is to add `AM_PROG_AS'<br> /usr/share/automake-1.10/am/depend2.am:   to `configure.ac' and run `aclocal' and `autoconf' again.<br> autoreconf: automake failed with exit status: 1<br> <br> which is the error?<br> please help me!!<p>&#32;
 
--- 
---- Marcin 'Morgoth' Kurek ---
 
-------=_Part_31575_18490706.1193128225515
-Content-Type: text/x-patch; name=grub2-ieee1275-fix-read.patch
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_f845p955
-Content-Disposition: attachment; filename=grub2-ieee1275-fix-read.patch
 
-ZGlmZiAtdXJOIGdydWIyLm9yZy9kaXNrL2llZWUxMjc1L29mZGlzay5jIGdydWIyL2Rpc2svaWVl
-ZTEyNzUvb2ZkaXNrLmMKLS0tIGdydWIyLm9yZy9kaXNrL2llZWUxMjc1L29mZGlzay5jCTIwMDct
-MDctMjIgMDE6MzI6MjAuMDAwMDAwMDAwICswMjAwCisrKyBncnViMi9kaXNrL2llZWUxMjc1L29m
-ZGlzay5jCTIwMDctMTAtMTUgMjE6NDU6NDAuOTk4MjEwMzU4ICswMjAwCkBAIC0xMjQsNyArMTI0
-LDcgQEAKIGdydWJfb2ZkaXNrX3JlYWQgKGdydWJfZGlza190IGRpc2ssIGdydWJfZGlza19hZGRy
-X3Qgc2VjdG9yLAogCQkgIGdydWJfc2l6ZV90IHNpemUsIGNoYXIgKmJ1ZikKIHsKLSAgZ3J1Yl9z
-c2l6ZV90IHN0YXR1cywgYWN0dWFsOworICBncnViX3NzaXplX3Qgc3RhdHVzID0gMCwgYWN0dWFs
-ID0gMDsKICAgdW5zaWduZWQgbG9uZyBsb25nIHBvczsKIAogICBncnViX2RwcmludGYgKCJkaXNr
-IiwKQEAgLTEzOSw5ICsxMzksMTAgQEAKICAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
-UkVBRF9FUlJPUiwKIAkJICAgICAgICJTZWVrIGVycm9yLCBjYW4ndCBzZWVrIGJsb2NrICVsbHUi
-LAogCQkgICAgICAgc2VjdG9yKTsKKyAgc2l6ZSAqPSA1MTJVTDsKICAgZ3J1Yl9pZWVlMTI3NV9y
-ZWFkICgoZ3J1Yl9pZWVlMTI3NV9paGFuZGxlX3QpIGRpc2stPmRhdGEsIGJ1ZiwKLQkJICAgICAg
-c2l6ZSAqIDUxMlVMLCAmYWN0dWFsKTsKLSAgaWYgKGFjdHVhbCAhPSBhY3R1YWwpCisJCSAgICAg
-IHNpemUsICZhY3R1YWwpOworICBpZiAoYWN0dWFsICE9IHNpemUpCiAgICAgcmV0dXJuIGdydWJf
-ZXJyb3IgKEdSVUJfRVJSX1JFQURfRVJST1IsICJSZWFkIGVycm9yIG9uIGJsb2NrOiAlbGx1IiwK
-IAkJICAgICAgIHNlY3Rvcik7CiAgICAgCg==
-------=_Part_31575_18490706.1193128225515--
+      <hr size=1><font face="Arial" size="2"><hr size=1><font face="Arial" size="2">L'email della prossima generazione? Puoi averla con la <a href="http://us.rd.yahoo.com/mail/it/taglines/hotmail/nowyoucan/nextgen/*http://it.docs.yahoo.com/nowyoucan.html">nuova Yahoo! Mail</a></font>
+--0-1118902811-1193134195=:39758--
 
 
