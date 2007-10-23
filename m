@@ -1,46 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IkCq6-0006zi-3f
-	for mharc-grub-devel@gnu.org; Tue, 23 Oct 2007 02:02:06 -0400
+	id 1IkCq8-00070j-9T
+	for mharc-grub-devel@gnu.org; Tue, 23 Oct 2007 02:02:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IkCq4-0006z6-9G
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 02:02:04 -0400
+	id 1IkCq5-0006zg-QC
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 02:02:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IkCq3-0006ym-FN
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 02:02:03 -0400
+	id 1IkCq4-0006zE-IH
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 02:02:04 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IkCq3-0006yf-AZ
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 02:02:03 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IkCq4-0006z7-Bx
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 02:02:04 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IkCq2-0006gD-Sv
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 02:02:03 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IkCq3-0006gO-RK
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 02:02:04 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IkCKD-0004pR-0g
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 07:29:09 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IkCPx-0004pZ-T4
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 07:35:06 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IkCK7-000505-J6
-	for grub-devel@gnu.org; Tue, 23 Oct 2007 07:29:03 +0200
-Date: Tue, 23 Oct 2007 07:29:03 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1IkCPq-00052V-J0
+	for grub-devel@gnu.org; Tue, 23 Oct 2007 07:34:58 +0200
+Date: Tue, 23 Oct 2007 07:34:58 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071023052903.GA19186@thorin>
-References: <8a2a06bb0710100815g5facd8eeyf836034b8b450447@mail.gmail.com>
-	<20071010192711.GB26777@thorin>
-	<8a2a06bb0710101435vc0da37o3600611bf223906c@mail.gmail.com>
-	<20071022200919.GA11800@thorin>
-	<8a2a06bb0710221433r4b023fd6ud79226770c8234b7@mail.gmail.com>
+Message-ID: <20071023053458.GB19186@thorin>
+References: <471D0F5B.20805@t-online.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <8a2a06bb0710221433r4b023fd6ud79226770c8234b7@mail.gmail.com>
+In-Reply-To: <471D0F5B.20805@t-online.de>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Workaround for grub_ofdisk_read()
+Subject: Re: [PATCH] Fix packing issue of machine_mmap_entry
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,19 +49,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Oct 2007 06:02:04 -0000
+X-List-Received-Date: Tue, 23 Oct 2007 06:02:06 -0000
 
-On Mon, Oct 22, 2007 at 10:33:11PM +0100, Marcin Kurek wrote:
-> Hell[o]
-> 
-> > What do we need to do with this one?  Perhaps you could investigate and
-> > report?
-> 
-> If I remember correctly I alreay send a patch for this one ... or I
-> forgot ?
+On Mon, Oct 22, 2007 at 11:00:11PM +0200, Christian Franke wrote:
+> --- grub2.orig/include/grub/i386/pc/init.h	2007-07-22 01:32:23.000000000 +0200
+> +++ grub2/include/grub/i386/pc/init.h	2007-10-13 21:25:24.000000000 +0200
+> @@ -40,10 +40,14 @@ grub_uint32_t grub_get_eisa_mmap (void);
+>  struct grub_machine_mmap_entry
+>  {
+>    grub_uint32_t size;
+> -  grub_uint64_t addr;
+> +  grub_uint64_t addr; /* must be at offset 4, see startup.S */ 
+>    grub_uint64_t len;
+>    grub_uint32_t type;
+> -};
+> +} __attribute__((packed));
 
-You sent a patch, but the patch didn't fix the problem.  The code we have is
-obviously buggy, but we don't know exactly what should it do.
+Looks fine to me (I suppose we would have the same problem on x86_64).
+
+> +/* Compile time assert to check packing */
+> +typedef char ASSERT_sizeof_grub_machine_mmap_entry[
+> +  sizeof (struct grub_machine_mmap_entry) == 4+8+8+4 ? 1 : -1];
+
+Nice, I didn't know you could do compile time assertion in C.  But is it
+really necessary to check for gcc bugs?  That __attribute__((packed)) can
+only have the expected effect, right?  Besides, in this case maybe it'd
+be better to use autoconf.
 
 -- 
 Robert Millan
