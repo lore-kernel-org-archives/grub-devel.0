@@ -1,47 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ikyqz-0007Ea-Se
-	for mharc-grub-devel@gnu.org; Thu, 25 Oct 2007 05:18:13 -0400
+	id 1Il8kL-0004yn-5a
+	for mharc-grub-devel@gnu.org; Thu, 25 Oct 2007 15:52:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ikyqx-0007D4-Vh
-	for grub-devel@gnu.org; Thu, 25 Oct 2007 05:18:12 -0400
+	id 1Il8kI-0004uc-Hg
+	for grub-devel@gnu.org; Thu, 25 Oct 2007 15:51:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ikyqv-0007Aq-Vi
-	for grub-devel@gnu.org; Thu, 25 Oct 2007 05:18:11 -0400
+	id 1Il8kF-0004mW-7y
+	for grub-devel@gnu.org; Thu, 25 Oct 2007 15:51:57 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ikyqv-0007Ab-NJ
-	for grub-devel@gnu.org; Thu, 25 Oct 2007 05:18:09 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ikyqv-0005vk-CG
-	for grub-devel@gnu.org; Thu, 25 Oct 2007 05:18:09 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ikyqs-0004XN-JH
-	for grub-devel@gnu.org; Thu, 25 Oct 2007 11:18:07 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Ikyql-0004Qc-H6
-	for grub-devel@gnu.org; Thu, 25 Oct 2007 11:17:59 +0200
-Date: Thu, 25 Oct 2007 11:17:59 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071025091759.GA16090@thorin>
-References: <507931.10540.qm@web28104.mail.ukl.yahoo.com>
-	<688281.39758.qm@web28115.mail.ukl.yahoo.com>
-	<20071023123149.GA2354@thorin>
-	<60954307-5783-43C8-9A67-1203319A2E9C@gmail.com>
-	<20071023201713.GA29047@thorin>
-	<8A5B720B-2FA1-4B9F-8614-0F5F263C5AF5@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Il8kF-0004lw-4Q
+	for grub-devel@gnu.org; Thu, 25 Oct 2007 15:51:55 -0400
+Received: from mailout05.sul.t-online.de ([194.25.134.82]
+	helo=mailout05.sul.t-online.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1Il8kE-0004jz-FP
+	for grub-devel@gnu.org; Thu, 25 Oct 2007 15:51:54 -0400
+Received: from fwd33.aul.t-online.de by mailout05.sul.t-online.com with smtp 
+	id 1Il8kD-0005qC-00; Thu, 25 Oct 2007 21:51:53 +0200
+Received: from [10.3.2.2]
+	(V+fIgmZ6Yhwni+QZm-wz4Dgkkoxm8qTNhOixIwAyoy9fg0kl7Huma1HLSe2R0+EwOl@[217.235.252.212])
+	by fwd33.aul.t-online.de
+	with esmtp id 1Il8ju-05jpHk0; Thu, 25 Oct 2007 21:51:34 +0200
+Message-ID: <4720F3CA.7070804@t-online.de>
+Date: Thu, 25 Oct 2007 21:51:38 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8A5B720B-2FA1-4B9F-8614-0F5F263C5AF5@gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: help installing grub-ima
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="------------070102080007070600050506"
+X-ID: V+fIgmZ6Yhwni+QZm-wz4Dgkkoxm8qTNhOixIwAyoy9fg0kl7Huma1HLSe2R0+EwOl
+X-TOI-MSGID: 21d4c1b3-445c-4d09-be11-c8976231cc05
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: [PATCH] Add host open devicename check
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,78 +45,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Oct 2007 09:18:12 -0000
+X-List-Received-Date: Thu, 25 Oct 2007 19:51:59 -0000
 
-On Tue, Oct 23, 2007 at 04:21:59PM -0500, Andrei E. Warkentin wrote:
-> >>I think the SELinux people might object to that. One of the biggest
-> >>problems with security in Linux is that the Linux kernel is not and
-> >>cannot be the core root of trust, as it is by far not the first thing
-> >>running and is not located on unmodifiable medium.
-> >
-> >How can you trust your BIOS if you can't even read its source code,  
-> >let
-> >alone verify it was built from it?
-> >
-> 
-> I agree. Which also, ultimately, why I think legacy BIOS is dead.
+This is a multi-part message in MIME format.
+--------------070102080007070600050506
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-It has nothing to do with legacy; you're in the same situation with EFI.  And
-even with LinuxBIOS.  A third party signs binaries and tells you they're
-safe; that's all you have.
+grub-emu ls command does not list any partitions.
 
-> TC is a technology. Like all technology, it has both benign and  
-> malignant and antisocial usage cases.
+Device scan in grub_disk_open() stops early because grub_host_open() 
+returns success on all device names.
 
-I can make arguments like these too:  "A cluster bomb is a technology. Like
-all technology, it has both benign and malignant and antisocial usage
-cases."
+Christian
 
-Although every time I heard of someone using cluster bombs it involved mass
-murder of civilians.  Why?  Well, to quote Bernard Baruch:
+2007-10-25  Christian Franke  <franke@computer.org>
 
-  "If all you have is a hammer, everything looks like a nail."
+	* disk/host.c (grub_host_open): Add check for "host". This fixes
+	the problem that grub-emu does not find partitions.
 
-TC *could* have been designed to serve only benign (but useless) purposes
-rather than mallicious ones.  This would be the case if they included the
-so-caled owner override mechanism, but this mechanism was rejected.
-Without this mechanism, remote attestation works automatically due to
-network effects.  Which is fine when you actually want someone else to spy
-on you, but is not that nice when you don't.
 
-> I use a kitchen knife to dice  
-> veggies for food, while a psycho might use it to stab a room of  
-> people. Does this make kitchen knives somehow less desirable within  
-> society? I don't think so. Same goes for TC.
 
-So far noone has found a practical way to design knives in a way they can
-only be used to cut beef or pork but not to cut someone else's throat.  If
-this was possible, I'm sure it'd have been done.  Your argument does not
-apply to TC, where the way to do that has already been found and proposed
-(and rejected).
+--------------070102080007070600050506
+Content-Type: text/x-patch;
+ name="grub2-host_open.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="grub2-host_open.patch"
 
-Besides, given that the benign uses are mostly useless, one can only
-speculate on why they are being advertised at all.  Surely this marketing
-approach has to serve a purpose.
+--- grub2.orig/disk/host.c	2007-08-02 19:24:05.000000000 +0200
++++ grub2/disk/host.c	2007-10-13 15:11:18.000000000 +0200
+@@ -34,8 +34,11 @@ grub_host_iterate (int (*hook) (const ch
+ }
+ 
+ static grub_err_t
+-grub_host_open (const char *name __attribute((unused)), grub_disk_t disk)
++grub_host_open (const char *name, grub_disk_t disk)
+ {
++  if (grub_strcmp(name, "host"))
++      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a host disk");
++
+   disk->total_sectors = 0;
+   disk->id = (int) "host";
+   
 
-> Implementing third party access is very different from being able to  
-> perform system measurements in the first place. Given a desire to  
-> specifically combat antisocial usage scenarios of TC, there is  
-> nothing stopping someone from NOT HAVING the 3rd party inspection  
-> interfaces in the first place. Or to turn them off. This doesn't  
-> affect secure boot or the use of a TPM to ensure system integrity.
-
-Ok, I want to turn them off.  So when someone wants to perform 3rd party
-inspection on me, my TC chip will allow me to lie to them and make them
-believe I'm running Microsoft Internet Explorer.  How can I do that?
-
-The chip won't let me.  And it turns out it has physical self-destruction
-mechanisms in case I attempt to tamper it.  Anything else I can try?
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+--------------070102080007070600050506--
 
 
