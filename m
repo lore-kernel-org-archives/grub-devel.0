@@ -1,36 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1InKPX-0007pE-EM
-	for mharc-grub-devel@gnu.org; Wed, 31 Oct 2007 16:43:35 -0400
+	id 1InZjN-0000sw-Vp
+	for mharc-grub-devel@gnu.org; Thu, 01 Nov 2007 09:05:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1InKPV-0007nb-QM
-	for grub-devel@gnu.org; Wed, 31 Oct 2007 16:43:33 -0400
+	id 1InZjG-0000pB-7h
+	for grub-devel@gnu.org; Thu, 01 Nov 2007 09:04:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1InKPJ-0007lq-Hl
-	for grub-devel@gnu.org; Wed, 31 Oct 2007 16:43:32 -0400
+	id 1InZj4-0000ck-7F
+	for grub-devel@gnu.org; Thu, 01 Nov 2007 09:04:48 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1InKPJ-0007ln-By
-	for grub-devel@gnu.org; Wed, 31 Oct 2007 16:43:21 -0400
-Received: from web56902.mail.re3.yahoo.com ([66.196.97.91])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <satovey@yahoo.com>) id 1InKPJ-00050g-0r
-	for grub-devel@gnu.org; Wed, 31 Oct 2007 16:43:21 -0400
-Received: (qmail 84373 invoked by uid 60001); 31 Oct 2007 20:43:19 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=X-YMail-OSG:Received:Date:From:Subject:To:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID;
-	b=HrmvTaj3sahX1aTSTjh1Zveyx6bVMVaMGMsFs+km9fOfoJpoYwrN2LXRgUjG66V/RUaj/KXmi0JzkLGMvXajVqJ6BEEPi0bZK6HgGC6Igi/XTAx7L19r5+75tHJQJcR8/1SjCvQPpYbXh52mSfNx+wrIovIvdOGFVJuTrkYlnGE=;
-X-YMail-OSG: F05fwi4VM1lTO8wELET_idmuCs9w4L6szh7_Io_HSUyProGnTfkm0onUHEov_5bEsB6oqL.oiRmofgDQlOd2pR.A4t9QQhOnU5eXnqxEIBhKGEaozJjHr1Imf0CFAQ--
-Received: from [216.11.209.12] by web56902.mail.re3.yahoo.com via HTTP;
-	Wed, 31 Oct 2007 13:43:19 PDT
-Date: Wed, 31 Oct 2007 13:43:19 -0700 (PDT)
-From: Scott A Tovey <satovey@yahoo.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1InZj2-0000cL-Lg
+	for grub-devel@gnu.org; Thu, 01 Nov 2007 09:04:44 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1InZj0-00030A-I0
+	for grub-devel@gnu.org; Thu, 01 Nov 2007 09:04:42 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1InZiy-0004L0-Vt
+	for grub-devel@gnu.org; Thu, 01 Nov 2007 14:04:41 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1InZiq-0005RH-04
+	for grub-devel@gnu.org; Thu, 01 Nov 2007 14:04:32 +0100
+Date: Thu, 1 Nov 2007 14:04:31 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
+Message-ID: <20071101130431.GA20842@thorin>
+References: <20071031223713.GA3901@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
-Message-ID: <889302.84369.qm@web56902.mail.re3.yahoo.com>
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.7-5.2 (or MacOS X
-	10.2-10.4) (2)
-Subject: Grub 2 functionality
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20071031223713.GA3901@thorin>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Fwd: GRUB 2 and LinuxBIOS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,48 +49,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 31 Oct 2007 20:43:34 -0000
-
-Hi,
-
-I have two questions.
-
-1. Will grub2 be taking over the hard drive
-recognition from the BIOS?
-
-I believe that the Max OS X boots without using
-the BIOS hard drive IO. This allows the OS to
-boot on any hardware regardless of whether the
-BIOS can recognize the entire drive or not.
-
-If GRUB had this functionality and provided the
-hard drive parameters to the OS instead of the
-BIOS, it would enable many older systems that do
-not have a flashable BIOS to be upgraded with
-newer hard drives and utilized as low grade
-servers or backup storage devices.
-
-Besides the benefit to older hardware, it would
-be good for Linux and other OS' that chose to use
-GRUB as the boot loader.
-
-2. Is there an installer that would allow me to
-install GRUB on my system without having to
-install Linux?
-
-Thanks for the feedback.
+X-List-Received-Date: Thu, 01 Nov 2007 13:05:00 -0000
 
 
+Oops, forgot to let grub-devel know about this.  Sorry about that!
 
-Scott
-  How can you keep God's word if you can't keep your word?
-  The greatest enemy of the kingdom of God and to America stands in the pulpit week after week.
-  Every Pastor in America is filled with lies and  deceit. They implore the people to give them free money to do the work of the Lord. then when the people have need, they declare. "There is no free money".
+On Wed, Oct 31, 2007 at 11:37:13PM +0100, Robert Millan wrote:
+> 
+> Hi
+> 
+> I'm glad to announce that as of current CVS, GRUB 2 officialy supports
+> LinuxBIOS.  There are still a few remaining issues, but most of the meat is
+> there right now.
+> 
+> Please could someone update the wiki?  (or give me perms to do it)
+> 
+> Thanks!
+> 
+> -- 
+> Robert Millan
+> 
+> <GPLv2> I know my rights; I want my phone call!
+> <DRM> What use is a phone call, if you are unable to speak?
+> (as seen on /.)
 
+-- 
+Robert Millan
 
-__________________________________________________
-Do You Yahoo!?
-Tired of spam?  Yahoo! Mail has the best spam protection around 
-http://mail.yahoo.com 
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
