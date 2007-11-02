@@ -1,42 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1InZjN-0000sw-Vp
-	for mharc-grub-devel@gnu.org; Thu, 01 Nov 2007 09:05:06 -0400
+	id 1Inxb8-0006rz-FR
+	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2007 10:34:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1InZjG-0000pB-7h
-	for grub-devel@gnu.org; Thu, 01 Nov 2007 09:04:59 -0400
+	id 1Inxb7-0006ru-DW
+	for grub-devel@gnu.org; Fri, 02 Nov 2007 10:34:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1InZj4-0000ck-7F
-	for grub-devel@gnu.org; Thu, 01 Nov 2007 09:04:48 -0400
+	id 1Inxb4-0006r4-Sz
+	for grub-devel@gnu.org; Fri, 02 Nov 2007 10:34:08 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1InZj2-0000cL-Lg
-	for grub-devel@gnu.org; Thu, 01 Nov 2007 09:04:44 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1InZj0-00030A-I0
-	for grub-devel@gnu.org; Thu, 01 Nov 2007 09:04:42 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1InZiy-0004L0-Vt
-	for grub-devel@gnu.org; Thu, 01 Nov 2007 14:04:41 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1InZiq-0005RH-04
-	for grub-devel@gnu.org; Thu, 01 Nov 2007 14:04:32 +0100
-Date: Thu, 1 Nov 2007 14:04:31 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Inxb4-0006qy-MD
+	for grub-devel@gnu.org; Fri, 02 Nov 2007 10:34:06 -0400
+Received: from nz-out-0506.google.com ([64.233.162.235])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <ghotcom@gmail.com>) id 1Inxb4-0006Mx-BF
+	for grub-devel@gnu.org; Fri, 02 Nov 2007 10:34:06 -0400
+Received: by nz-out-0506.google.com with SMTP id f1so650471nzc
+	for <grub-devel@gnu.org>; Fri, 02 Nov 2007 07:34:04 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=FGSAr09cJcJFq8Qnbty45Ybexzb+8DZqtNRI4BtYy3A=;
+	b=p+K/nAqB31v9tNX5+j5DrcnyEGtuu2qCEmuo08Z13tvGzKUMHpIdXYtOEi0l6gLj5b+kwyJc8CSns65lS/HRIa/8lt2iwiu2pcfvXMtG80bIYcdpkJFfexVdk+K79ChV80lMlHKl+2NYWn9FHFJk8F2OFoUa7BDLqY+TOq/1Aao=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type;
+	b=mBiXNmOh/BNX8tri8/JuUdJsIIkY3H0l/WTV/lHbvjvBoeV/kB0Al3mR+wt8mOeroK0QKxuyDmk1cyIn6R+GXZ1Ug6TsygWXh9CftU4TkS5sGiruKq57P26fx79RFGRlddAsP1TN6sA4HGAdEWlmPNI5Lxon9zUI5q7D3yqLbY0=
+Received: by 10.115.55.1 with SMTP id h1mr1935288wak.1194014043415;
+	Fri, 02 Nov 2007 07:34:03 -0700 (PDT)
+Received: by 10.114.183.14 with HTTP; Fri, 2 Nov 2007 07:34:03 -0700 (PDT)
+Message-ID: <1785e56c0711020734y32080ea0i3cd0d5a64eb103a1@mail.gmail.com>
+Date: Fri, 2 Nov 2007 14:34:03 +0000
+From: Ghotcom <ghotcom@gmail.com>
 To: grub-devel@gnu.org
-Message-ID: <20071101130431.GA20842@thorin>
-References: <20071031223713.GA3901@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20071031223713.GA3901@thorin>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Fwd: GRUB 2 and LinuxBIOS
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_14843_14597739.1194014043406"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Compile Grub2 in pure 64 bits ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,35 +47,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Nov 2007 13:05:00 -0000
+X-List-Received-Date: Fri, 02 Nov 2007 14:34:09 -0000
 
+------=_Part_14843_14597739.1194014043406
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Oops, forgot to let grub-devel know about this.  Sorry about that!
+Hello folks!
 
-On Wed, Oct 31, 2007 at 11:37:13PM +0100, Robert Millan wrote:
-> 
-> Hi
-> 
-> I'm glad to announce that as of current CVS, GRUB 2 officialy supports
-> LinuxBIOS.  There are still a few remaining issues, but most of the meat is
-> there right now.
-> 
-> Please could someone update the wiki?  (or give me perms to do it)
-> 
-> Thanks!
-> 
-> -- 
-> Robert Millan
-> 
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone call, if you are unable to speak?
-> (as seen on /.)
+I m trying to build Grub2 using a pure 64 bits compilation toolchain, and it
+doesn t seem to work; i m getting this error in 'configure' : neither start
+nor _start has been defined...(sort of).
 
--- 
-Robert Millan
+Does someone know what the problem here is about ?
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Any help apreciated.
+
+------=_Part_14843_14597739.1194014043406
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+Hello folks!<br><br>I m trying to build Grub2 using a pure 64 bits compilation toolchain, and it doesn t seem to work; i m getting this error in &#39;configure&#39; : neither start nor _start has been defined...(sort of).<br>
+<br>Does someone know what the problem here is about ?<br><br>Any help apreciated.<br><br>
+
+------=_Part_14843_14597739.1194014043406--
 
 
