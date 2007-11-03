@@ -1,25 +1,25 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IoPY0-0000G2-SY
-	for mharc-grub-devel@gnu.org; Sat, 03 Nov 2007 16:24:48 -0400
+	id 1IoPY7-0000Je-8D
+	for mharc-grub-devel@gnu.org; Sat, 03 Nov 2007 16:24:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IoPXy-0000FZ-LC
-	for grub-devel@gnu.org; Sat, 03 Nov 2007 16:24:46 -0400
+	id 1IoPY5-0000Iy-Ph
+	for grub-devel@gnu.org; Sat, 03 Nov 2007 16:24:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IoPXx-0000Ez-22
-	for grub-devel@gnu.org; Sat, 03 Nov 2007 16:24:46 -0400
+	id 1IoPY4-0000Hx-2f
+	for grub-devel@gnu.org; Sat, 03 Nov 2007 16:24:53 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IoPXw-0000Ev-Rt
-	for grub-devel@gnu.org; Sat, 03 Nov 2007 16:24:44 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IoPY3-0000Hs-SQ
+	for grub-devel@gnu.org; Sat, 03 Nov 2007 16:24:51 -0400
 Received: from kuber.nabble.com ([216.139.236.158])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bounces@nabble.com>) id 1IoPXw-0000bB-DU
-	for grub-devel@gnu.org; Sat, 03 Nov 2007 16:24:44 -0400
+	(Exim 4.60) (envelope-from <bounces@nabble.com>) id 1IoPY3-0000ds-9u
+	for grub-devel@gnu.org; Sat, 03 Nov 2007 16:24:51 -0400
 Received: from isper.nabble.com ([192.168.236.156])
 	by kuber.nabble.com with esmtp (Exim 4.63)
-	(envelope-from <bounces@nabble.com>) id 1IoPXu-0005Qo-Vw
-	for grub-devel@gnu.org; Sat, 03 Nov 2007 13:24:42 -0700
+	(envelope-from <bounces@nabble.com>) id 1IoPY2-0005Qt-A0
+	for grub-devel@gnu.org; Sat, 03 Nov 2007 13:24:50 -0700
 Message-ID: <13565713.post@talk.nabble.com>
-Date: Sat, 3 Nov 2007 13:24:42 -0700 (PDT)
+Date: Sat, 3 Nov 2007 13:24:50 -0700 (PDT)
 From: CurlyCoconutTree <misfitsskatermonkey@yahoo.com>
 To: grub-devel@gnu.org
 MIME-Version: 1.0
@@ -40,8 +40,8 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Nov 2007 20:24:46 -0000
-Message-ID: <20071103202442.ljed_3FLmkOUt-YlJmAZWqJq-AUS8MiERr9nfrXwF4A@z>
+X-List-Received-Date: Sat, 03 Nov 2007 20:24:54 -0000
+Message-ID: <20071103202450.ddVeijsw2UjaZ26cj1GYjCNWswDbSI9Ak1858-rr8vI@z>
 
 
 I haven't found much documentation on GRUB.  I'm trying to create a stand
