@@ -1,38 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Io4UA-00044q-JX
-	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2007 17:55:26 -0400
+	id 1IoMKa-00034u-1b
+	for mharc-grub-devel@gnu.org; Sat, 03 Nov 2007 12:58:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Io4U8-000420-8R
-	for grub-devel@gnu.org; Fri, 02 Nov 2007 17:55:24 -0400
+	id 1IoMKY-00032T-Cd
+	for grub-devel@gnu.org; Sat, 03 Nov 2007 12:58:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Io4U6-0003yZ-2W
-	for grub-devel@gnu.org; Fri, 02 Nov 2007 17:55:23 -0400
+	id 1IoMKW-00030R-Lf
+	for grub-devel@gnu.org; Sat, 03 Nov 2007 12:58:41 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Io4U5-0003yG-Sy
-	for grub-devel@gnu.org; Fri, 02 Nov 2007 17:55:21 -0400
-Received: from mailout07.sul.t-online.de ([194.25.134.83]
-	helo=mailout07.sul.t-online.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1Io4U5-0001du-DW
-	for grub-devel@gnu.org; Fri, 02 Nov 2007 17:55:21 -0400
-Received: from fwd30.aul.t-online.de by mailout07.sul.t-online.com with smtp 
-	id 1Io4U4-0000i5-00; Fri, 02 Nov 2007 22:55:20 +0100
-Received: from [10.3.2.2]
-	(rAdgukZvYhr4FTiV-38K6DSxG5ZI6yeX7u8+4vYefgFX4A5Pl0sBqG0fdaugqyyw7e@[217.235.222.111])
-	by fwd30.aul.t-online.de
-	with esmtp id 1Io4Ty-0dLMrA0; Fri, 2 Nov 2007 22:55:14 +0100
-Message-ID: <472B9CBF.9030702@t-online.de>
-Date: Fri, 02 Nov 2007 22:55:11 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IoMKW-00030O-FW
+	for grub-devel@gnu.org; Sat, 03 Nov 2007 12:58:40 -0400
+Received: from kuber.nabble.com ([216.139.236.158])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <bounces@nabble.com>) id 1IoMKV-00073K-M0
+	for grub-devel@gnu.org; Sat, 03 Nov 2007 12:58:39 -0400
+Received: from isper.nabble.com ([192.168.236.156])
+	by kuber.nabble.com with esmtp (Exim 4.63)
+	(envelope-from <bounces@nabble.com>) id 1IoMKT-0000N8-W6
+	for grub-devel@gnu.org; Sat, 03 Nov 2007 09:58:37 -0700
+Message-ID: <13554502.post@talk.nabble.com>
+Date: Sat, 3 Nov 2007 09:58:37 -0700 (PDT)
+From: CurlyCoconutTree <misfitsskatermonkey@yahoo.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------050702030209020404030801"
-X-ID: rAdgukZvYhr4FTiV-38K6DSxG5ZI6yeX7u8+4vYefgFX4A5Pl0sBqG0fdaugqyyw7e
-X-TOI-MSGID: 8760da19-7711-4bb8-8c05-d94b19773051
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+X-Nabble-From: misfitsskatermonkey@yahoo.com
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] Fix grub-emu curses KEY_* mapping
+Subject: How do I boot a standalone program in grub (a password checker via
+ serial input) before allowing grub to continue booting?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,112 +41,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Nov 2007 21:55:25 -0000
-
-This is a multi-part message in MIME format.
---------------050702030209020404030801
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-
-Curses function keys do not work in grub-emu, this patch fixes this in 
-grub_ncurses_getkey().
-
-Another approach would be to remove the scancode translation in 
-grub_console_getkey(), and check for GRUB_CONSOLE_KEY_* in 
-grub_cmdline_get() instead. The GRUB_CONSOLE_KEY_* definitions are 
-already platform specific.
-
-Christian
-
-2007-11-02  Christian Franke  <franke@computer.org>
-
-	* util/console.c (grub_ncurses_getkey): Change curses KEY_* mapping,
-	now return control chars instead of GRUB_CONSOLE_KEY_* constants.
-	This fixes the problem that function keys did not work in grub-emu.
+X-List-Received-Date: Sat, 03 Nov 2007 16:58:42 -0000
 
 
+How do I boot a standalone program in grub (1.95) (a password checker via
+serial input) before allowing grub to continue booting?  I'm trying to
+develop a program that will run, stand alone or with the libraries Grub
+gives me access to, parse serial data for a password, store the password to
+the MBR, then if valid return to Grub to boot windows... I'm not looking for
+a solution, I'm just looking for a place to start!  Grub, is pretty poorly
+documented and I wouldn't be posting this is there was more (or I could find
+more) info on how to develop for GRUB.  I guess I'd be a 'noob'... I hate
+using that term... we all have to start from some where.
 
---------------050702030209020404030801
-Content-Type: text/x-patch;
- name="grub2-console-key.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-console-key.patch"
+-C
+-- 
+View this message in context: http://www.nabble.com/How-do-I-boot-a-standalone-program-in-grub-%28a-password-checker-via-serial-input%29-before-allowing-grub-to-continue-booting--tf4739931.html#a13554502
+Sent from the Grub - Dev mailing list archive at Nabble.com.
 
---- grub2.orig/util/console.c	2007-07-22 01:32:31.000000000 +0200
-+++ grub2/util/console.c	2007-10-13 16:13:46.000000000 +0200
-@@ -161,53 +161,59 @@ grub_ncurses_getkey (void)
-       c = getch ();
-     }
- 
-+  /* XXX: return GRUB_CONSOLE_KEY_* does not work here,
-+     grub_cmdline_get() does not check for these constants.
-+     At least on i386-pc, GRUB_CONSOLE_KEY_* are in fact keyboard
-+     scancodes which are converted into control chars by
-+     grub_console_getkey(). */
-+
-   switch (c)
-     {
-     case KEY_LEFT:
--      c = GRUB_CONSOLE_KEY_LEFT;
-+      c = 2; /*GRUB_CONSOLE_KEY_LEFT*/
-       break;
- 
-     case KEY_RIGHT:
--      c = GRUB_CONSOLE_KEY_RIGHT;
-+      c = 6; /*GRUB_CONSOLE_KEY_RIGHT*/
-       break;
-       
-     case KEY_UP:
--      c = GRUB_CONSOLE_KEY_UP;
-+      c = 16; /*GRUB_CONSOLE_KEY_UP*/
-       break;
- 
-     case KEY_DOWN:
--      c = GRUB_CONSOLE_KEY_DOWN;
-+      c = 14; /*GRUB_CONSOLE_KEY_DOWN*/
-       break;
- 
-     case KEY_IC:
--      c = GRUB_CONSOLE_KEY_IC;
-+      c = 24; /*GRUB_CONSOLE_KEY_IC*/
-       break;
- 
-     case KEY_DC:
--      c = GRUB_CONSOLE_KEY_DC;
-+      c = 4; /*GRUB_CONSOLE_KEY_DC*/
-       break;
- 
-     case KEY_BACKSPACE:
-       /* XXX: For some reason ncurses on xterm does not return
- 	 KEY_BACKSPACE.  */
-     case 127: 
--      c = GRUB_CONSOLE_KEY_BACKSPACE;
-+      c = 8; /*GRUB_CONSOLE_KEY_BACKSPACE*/;
-       break;
- 
-     case KEY_HOME:
--      c = GRUB_CONSOLE_KEY_HOME;
-+      c = 1; /*GRUB_CONSOLE_KEY_HOME*/
-       break;
- 
-     case KEY_END:
--      c = GRUB_CONSOLE_KEY_END;
-+      c = 5; /*GRUB_CONSOLE_KEY_END*/
-       break;
- 
-     case KEY_NPAGE:
--      c = GRUB_CONSOLE_KEY_NPAGE;
-+      c = 3; /*GRUB_CONSOLE_KEY_NPAGE*/
-       break;
- 
-     case KEY_PPAGE:
--      c = GRUB_CONSOLE_KEY_PPAGE;
-+      c = 7; /*GRUB_CONSOLE_KEY_PPAGE*/
-       break;
-     }
- 
-
---------------050702030209020404030801--
 
 
