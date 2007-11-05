@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ip3xd-0004Xb-89
-	for mharc-grub-devel@gnu.org; Mon, 05 Nov 2007 10:33:57 -0500
+	id 1Ip3zQ-0006LK-QN
+	for mharc-grub-devel@gnu.org; Mon, 05 Nov 2007 10:35:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ip3xc-0004XJ-2V
-	for grub-devel@gnu.org; Mon, 05 Nov 2007 10:33:56 -0500
+	id 1Ip3zP-0006Jl-Hh
+	for grub-devel@gnu.org; Mon, 05 Nov 2007 10:35:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ip3xa-0004Wp-Jw
-	for grub-devel@gnu.org; Mon, 05 Nov 2007 10:33:55 -0500
+	id 1Ip3zN-0006H8-KL
+	for grub-devel@gnu.org; Mon, 05 Nov 2007 10:35:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ip3xa-0004WW-Ai
-	for grub-devel@gnu.org; Mon, 05 Nov 2007 10:33:54 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ip3zN-0006H0-Cf
+	for grub-devel@gnu.org; Mon, 05 Nov 2007 10:35:45 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ip3xZ-0003ts-Vx
-	for grub-devel@gnu.org; Mon, 05 Nov 2007 10:33:54 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ip3zN-0004LG-05
+	for grub-devel@gnu.org; Mon, 05 Nov 2007 10:35:45 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ip3xZ-0007nP-02
-	for grub-devel@gnu.org; Mon, 05 Nov 2007 16:33:53 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ip3zL-0007nV-Kp
+	for grub-devel@gnu.org; Mon, 05 Nov 2007 16:35:44 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Ip3xO-0001ix-0n
-	for grub-devel@gnu.org; Mon, 05 Nov 2007 16:33:42 +0100
-Date: Mon, 5 Nov 2007 16:33:42 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1Ip3zA-0001jp-7r
+	for grub-devel@gnu.org; Mon, 05 Nov 2007 16:35:32 +0100
+Date: Mon, 5 Nov 2007 16:35:32 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071105153342.GC5390@thorin>
-References: <fgfoq9$mkq$1@ger.gmane.org>
+Message-ID: <20071105153532.GD5390@thorin>
+References: <13554502.post@talk.nabble.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <fgfoq9$mkq$1@ger.gmane.org>
+In-Reply-To: <13554502.post@talk.nabble.com>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: How to display more than 8 menu entries?
+Subject: Re: How do I boot a standalone program in grub (a password checker
+	via serial input) before allowing grub to continue booting?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,23 +50,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Nov 2007 15:33:56 -0000
+X-List-Received-Date: Mon, 05 Nov 2007 15:35:47 -0000
 
-On Fri, Nov 02, 2007 at 07:03:52PM +0100, Markus Elfring wrote:
-> Hello,
+On Sat, Nov 03, 2007 at 09:58:37AM -0700, CurlyCoconutTree wrote:
 > 
-> I get up to eight boot menu entries presented on the graphical user interface at
-> the moment. But I need more options to select between the bootable systems. I do
-> not see a command for the specification of a higher limit so far.
-> http://www.gnu.org/software/grub/manual/html_node/Command_002dline-and-menu-entry-commands.html
-> 
-> I saw that the text user interface can show more menu entries in a (ncurses?)
-> list box. How can such GUI limitations be adjusted?
+> How do I boot a standalone program in grub (1.95) (a password checker via
+> serial input) before allowing grub to continue booting?  I'm trying to
+> develop a program that will run, stand alone or with the libraries Grub
+> gives me access to, parse serial data for a password, store the password to
+> the MBR, then if valid return to Grub to boot windows... I'm not looking for
+> a solution, I'm just looking for a place to start!  Grub, is pretty poorly
+> documented and I wouldn't be posting this is there was more (or I could find
+> more) info on how to develop for GRUB.  I guess I'd be a 'noob'... I hate
+> using that term... we all have to start from some where.
 
-GRUB Legacy isn't supported in this list.  Please contact bug-grub if you need
-help with that version.
-
-Or otherwise switch to GRUB 2 for what you were trying to do.
+IIRC someone implemented password checks in boot already, or was working on
+that, but hasn't been merged yet.  I suggest you check the mailing list
+archives.
 
 -- 
 Robert Millan
