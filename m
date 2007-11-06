@@ -1,37 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IpW9R-0000S0-FB
-	for mharc-grub-devel@gnu.org; Tue, 06 Nov 2007 16:40:01 -0500
+	id 1IpX1k-0000zr-KJ
+	for mharc-grub-devel@gnu.org; Tue, 06 Nov 2007 17:36:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IpW9Q-0000RV-30
-	for grub-devel@gnu.org; Tue, 06 Nov 2007 16:40:00 -0500
+	id 1IpX1j-0000xe-0h
+	for grub-devel@gnu.org; Tue, 06 Nov 2007 17:36:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IpW9O-0000Q6-8Y
-	for grub-devel@gnu.org; Tue, 06 Nov 2007 16:39:59 -0500
+	id 1IpX1h-0000ui-Ef
+	for grub-devel@gnu.org; Tue, 06 Nov 2007 17:36:06 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IpW9O-0000Q1-47
-	for grub-devel@gnu.org; Tue, 06 Nov 2007 16:39:58 -0500
-Received: from pne-smtpout3-sn1.fre.skanova.net ([81.228.11.120])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IpX1h-0000uX-BW
+	for grub-devel@gnu.org; Tue, 06 Nov 2007 17:36:05 -0500
+Received: from ug-out-1314.google.com ([66.249.92.169])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1IpW9N-0005xR-DA
-	for grub-devel@gnu.org; Tue, 06 Nov 2007 16:39:57 -0500
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn1.fre.skanova.net
-	(7.3.129) id 4717E5DD00102F91 for grub-devel@gnu.org;
-	Tue, 6 Nov 2007 22:39:42 +0100
-Message-ID: <4730DEB2.3090307@nic.fi>
-Date: Tue, 06 Nov 2007 23:37:54 +0200
-From: =?ISO-8859-15?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
+	(envelope-from <dithia@gmail.com>) id 1IpWr9-0001f8-OE
+	for grub-devel@gnu.org; Tue, 06 Nov 2007 17:25:12 -0500
+Received: by ug-out-1314.google.com with SMTP id a2so31234ugf
+	for <grub-devel@gnu.org>; Tue, 06 Nov 2007 14:25:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=wgjBBUDXJiUNJNQS0PcYsLNsQQQ9yzEsqrElm5li6G8=;
+	b=UEMrmDXuJk7R+wAp20ZcmPs0uKbS2G4FDYFSR/O+5CQEljNDQwNaZTauXNAiEvkgggDQ7DIcw2X2Ch0N9GBb/2Iaq046iOWxXYSmkG82NRrIzUEfzgFe+3b345LNm+VCTRXjgjiHUbnh5SBaYxPC/8S0FisIPk1d84ICbrrOw3I=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:mime-version:content-type;
+	b=mOKstR4lZm0v5KXkI5u4fTyOZsd5jlt/mhpGKvkuwCmLP+d45m6P2GVa3Yp6wCU7UqSaApeHQYiyd6OwalVVEMQq8I7ypvH11yl0Xg2Mc4v6YagHZwsolAZlZsxSqoX7L6rNvJfUfLAt4J60WHYB/Af5SD/HQu9AcGKH9GerbXo=
+Received: by 10.142.104.9 with SMTP id b9mr1052886wfc.1194387906322;
+	Tue, 06 Nov 2007 14:25:06 -0800 (PST)
+Received: by 10.142.170.15 with HTTP; Tue, 6 Nov 2007 14:25:06 -0800 (PST)
+Message-ID: <816e7d420711061425m51df554fx308c6419f57959f9@mail.gmail.com>
+Date: Tue, 6 Nov 2007 16:25:06 -0600
+From: "Heath S" <dithia@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <fgihln$flh$1@ger.gmane.org>
-	<472F3D31.3010204@nic.fi>	<fgo3rt$83k$1@ger.gmane.org>
-	<47303B5C.90401@ufomechanic.net>
-In-Reply-To: <47303B5C.90401@ufomechanic.net>
-X-Enigmail-Version: 0.95.5
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Outline menu
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_22311_11272061.1194387906321"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: GRUB/GRUB2 and gzip
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,38 +47,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Nov 2007 21:40:00 -0000
+X-List-Received-Date: Tue, 06 Nov 2007 22:36:07 -0000
 
-Amin Azez wrote:
-> * Markus Elfring wrote, On 05/11/07 22:01:
->>> And then add something like:
->>> set menumode=outline
->>> set menumode=hierarchical (or normal, default)
->>>     
->>
->> Can a data format like it is specified by the outline markup language be
->> supported by the GRUB 2 boot loader?
->> http://en.wikipedia.org/wiki/OML
->>
->> Is an alternative specification needed in this context?
->>   
-> At the same time, can we consider supporting specification of
-> alternative short menu texts, suitable for display on 16 character LCD
-> screens.
-> 
-> I'll be doing some work on grub-legacy to support boot menu's on such
-> serial-port based displays as soon as I get a firmware update from one
-> manufacturer.
-> 
-> I hope grub 2 can consider this early on.
+------=_Part_22311_11272061.1194387906321
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-It will be more modular than old grub legacy hacks. But I fear you need
-to hack this yourself :). Basicly current idea is that you just
-re-implement viewer/controller module for the menu.
+The GRUB legacy manual states:
 
-But using both serial (text terminal) and graphical menu could be an
-issue that could be solved... could be nice feature for servers as a
-backup control.
+ Support automatic decompression
 
+Can decompress files which were compressed by gzip. This function is both
+automatic and transparent to the user (i.e. all functions operate upon the
+uncompressed contents of the specified files). This greatly reduces a file
+size and loading time, a particularly great benefit for floppies.
+
+It is conceivable that some kernel modules should be loaded in a compressed
+state, so a different module-loading command can be specified to avoid
+uncompressing the modules.
+
+I'm sure GRUB2 will support this and I know GRUB legacy does. My question is
+what version of gzip is this compatible with? I'm not familiar with all of
+the gzip versions and the impact of changes therein but how are these
+changes handled by GRUB/GRUB2? Does GRUB/GRUB2 have its own way of
+uncompressing the kernel image that is independent of the gzip version?
+
+
+
+Thanks for your help in advance.
+
+------=_Part_22311_11272061.1194387906321
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<p class="MsoNormal"><font face="Arial" size="2"><span style="font-size: 10pt; font-family: Arial;">The GRUB legacy manual 
+states:</span></font></p>
+
+<p class="MsoNormal"><font face="Times New Roman" size="3"><span style="font-size: 10pt; font-family: Arial;">&nbsp;</span><span style="font-size: 12pt;">Support automatic 
+decompression</span></font></p>
+<p class="MsoNormal" style="margin-left: 0.5in;"><font face="Times New Roman" size="3"><span style="font-size: 12pt;">Can decompress files which were compressed 
+by </span></font><span class="command"><font face="Courier New"><span style="font-family: &#39;Courier New&#39;;">gzip</span></font></span>. This function is 
+both automatic and transparent to the user (i.e. all functions operate upon the 
+uncompressed contents of the specified files). This greatly reduces a file size 
+and loading time, a particularly great benefit for floppies.<a name="fnd-1"></a></p>
+<p style="margin-left: 0.5in;"><font face="Times New Roman" size="3"><span style="font-size: 12pt;">It is conceivable that some kernel modules should be 
+loaded in a compressed state, so a different module-loading command can be 
+specified to avoid uncompressing the modules. </span></font></p>
+<p class="MsoNormal"><font face="Arial" size="2"><span style="font-size: 10pt; font-family: Arial;">I'm sure GRUB2 will support this and 
+I know GRUB legacy does. My question is what version of gzip is this compatible 
+with? I'm not familiar with all of the gzip versions and the impact of changes 
+therein but how are these changes handled by GRUB/GRUB2? Does GRUB/GRUB2 have 
+its own way of uncompressing the kernel image that is independent of the gzip 
+version?</span></font></p>
+<p class="MsoNormal"><font face="Arial" size="2"><span style="font-size: 10pt; font-family: Arial;">&nbsp;</span></font></p>
+<p class="MsoNormal"><font face="Arial" size="2"><span style="font-size: 10pt; font-family: Arial;">Thanks for your help in 
+advance.</span></font></p><br><p class="MsoNormal"><br></p>
+
+------=_Part_22311_11272061.1194387906321--
 
 
