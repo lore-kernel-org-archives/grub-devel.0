@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IpB5f-00026q-BX
-	for mharc-grub-devel@gnu.org; Mon, 05 Nov 2007 18:10:43 -0500
+	id 1IpLF7-0004wE-AC
+	for mharc-grub-devel@gnu.org; Tue, 06 Nov 2007 05:01:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IpB5d-00026Z-3A
-	for grub-devel@gnu.org; Mon, 05 Nov 2007 18:10:41 -0500
+	id 1IpLF4-0004vp-GE
+	for grub-devel@gnu.org; Tue, 06 Nov 2007 05:01:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IpB5c-00026N-9R
-	for grub-devel@gnu.org; Mon, 05 Nov 2007 18:10:40 -0500
+	id 1IpLF3-0004v5-Ea
+	for grub-devel@gnu.org; Tue, 06 Nov 2007 05:01:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IpB5c-00026J-40
-	for grub-devel@gnu.org; Mon, 05 Nov 2007 18:10:40 -0500
-Received: from bigbox.boeglin.org ([88.191.20.48])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex@boeglin.org>) id 1IpB5b-0008Nw-Fk
-	for grub-devel@gnu.org; Mon, 05 Nov 2007 18:10:39 -0500
-Received: by bigbox.boeglin.org (Postfix, from userid 65534)
-	id 3A7909408A; Tue,  6 Nov 2007 00:10:37 +0100 (CET)
-Received: from boeglin.org (localhost [127.0.0.1])
-	by bigbox.boeglin.org (Postfix) with ESMTP id ECA4B94078
-	for <grub-devel@gnu.org>; Tue,  6 Nov 2007 00:10:35 +0100 (CET)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IpLF3-0004uq-5G
+	for grub-devel@gnu.org; Tue, 06 Nov 2007 05:01:05 -0500
+Received: from server1.secure-linux-server.com ([207.44.172.97])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24) (Exim 4.60)
+	(envelope-from <azez@ufomechanic.net>) id 1IpLF2-0000a5-Em
+	for grub-devel@gnu.org; Tue, 06 Nov 2007 05:01:04 -0500
+Received: from [192.168.0.180] ([82.153.158.222]) (authenticated (0 bits))
+	by server1.secure-linux-server.com (8.11.6/8.11.6) with ESMTP id
+	lA6ASUD19703 for <grub-devel@gnu.org>; Tue, 6 Nov 2007 10:28:31 GMT
+Message-ID: <47303B5C.90401@ufomechanic.net>
+Date: Tue, 06 Nov 2007 10:01:00 +0000
+From: Amin Azez <azez@ufomechanic.net>
+User-Agent: Thunderbird 2.0.0.6 (X11/20071022)
 MIME-Version: 1.0
-Date: Tue, 6 Nov 2007 00:10:35 +0100
-From: Alexandre Boeglin <alex@boeglin.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20071104002124.GA3847@boeglin.org>
-References: <20071104002124.GA3847@boeglin.org>
-Message-ID: <17c7a07b047ea8ce974b5d91244227e9@boeglin.org>
-X-Sender: alex@boeglin.org
-User-Agent: RoundCube Webmail/0.1b
-Content-Type: multipart/mixed;
-	boundary="=_dc4d70c8ec2e91a972b97915d6f783ed"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: grub2 efi patches
+References: <fgihln$flh$1@ger.gmane.org> <472F3D31.3010204@nic.fi>
+	<fgo3rt$83k$1@ger.gmane.org>
+In-Reply-To: <fgo3rt$83k$1@ger.gmane.org>
+Content-Type: multipart/alternative;
+	boundary="------------060301030200080709050402"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Subject: Re: Outline menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,108 +43,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 05 Nov 2007 23:10:41 -0000
+X-List-Received-Date: Tue, 06 Nov 2007 10:01:06 -0000
 
---=_dc4d70c8ec2e91a972b97915d6f783ed
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+This is a multi-part message in MIME format.
+--------------060301030200080709050402
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
 
-On Sun, 4 Nov 2007 01:21:24 +0100, Alexandre Boeglin <alex@boeglin.org>
-wrote:
-> Le Sun, Nov 04, 2007 at 01:04:24AM +0100, Alexandre Boeglin a =C3=A9cri=
-t :
->> Sorry, there was a mistake in the previous one ...
-> Oops, and line 91 of this one should be
+* Markus Elfring wrote, On 05/11/07 22:01:
+>> And then add something like:
+>> set menumode=outline
+>> set menumode=hierarchical (or normal, default)
+>>     
+>
+> Can a data format like it is specified by the outline markup language be
+> supported by the GRUB 2 boot loader?
+> http://en.wikipedia.org/wiki/OML
+>
+> Is an alternative specification needed in this context?
+>   
+At the same time, can we consider supporting specification of
+alternative short menu texts, suitable for display on 16 character LCD
+screens.
 
-Hi, here is a "more correct" version of this patch: it also frees the
-memory allocated to the options string when appropriate.
+I'll be doing some work on grub-legacy to support boot menu's on such
+serial-port based displays as soon as I get a firmware update from one
+manufacturer.
 
+I hope grub 2 can consider this early on.
 
-Alex
---=_dc4d70c8ec2e91a972b97915d6f783ed
-Content-Transfer-Encoding: base64
-Content-Type: text/x-patch; name="grub2_efi_chainloader_options.patch"; charset="UTF-8"
-Content-Disposition: attachment; filename="grub2_efi_chainloader_options.patch"
+Sam
 
-SW5kZXg6IGluY2x1ZGUvZ3J1Yi9lZmkvY2hhaW5sb2FkZXIuaAo9PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ClJDUyBmaWxl
-OiAvc291cmNlcy9ncnViL2dydWIyL2luY2x1ZGUvZ3J1Yi9lZmkvY2hhaW5sb2FkZXIuaCx2CnJl
-dHJpZXZpbmcgcmV2aXNpb24gMS4yCmRpZmYgLXUgLXIxLjIgY2hhaW5sb2FkZXIuaAotLS0gaW5j
-bHVkZS9ncnViL2VmaS9jaGFpbmxvYWRlci5oCTIxIEp1bCAyMDA3IDIzOjMyOjIyIC0wMDAwCTEu
-MgorKysgaW5jbHVkZS9ncnViL2VmaS9jaGFpbmxvYWRlci5oCTUgTm92IDIwMDcgMjI6NTg6NTEg
-LTAwMDAKQEAgLTE5LDYgKzE5LDYgQEAKICNpZm5kZWYgR1JVQl9FRklfQ0hBSU5MT0FERVJfSEVB
-REVSCiAjZGVmaW5lIEdSVUJfRUZJX0NIQUlOTE9BREVSX0hFQURFUgkxCiAKLXZvaWQgZ3J1Yl9j
-aGFpbmxvYWRlcl9jbWQgKGNvbnN0IGNoYXIgKmZpbGVuYW1lKTsKK3ZvaWQgZ3J1Yl9jaGFpbmxv
-YWRlcl9jbWQgKGludCBhcmdjLCBjaGFyICphcmd2W10pOwogCiAjZW5kaWYgLyogISBHUlVCX0VG
-SV9DSEFJTkxPQURFUl9IRUFERVIgKi8KSW5kZXg6IGxvYWRlci9lZmkvY2hhaW5sb2FkZXIuYwo9
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09ClJDUyBmaWxlOiAvc291cmNlcy9ncnViL2dydWIyL2xvYWRlci9lZmkvY2hhaW5s
-b2FkZXIuYyx2CnJldHJpZXZpbmcgcmV2aXNpb24gMS4yCmRpZmYgLXUgLXIxLjIgY2hhaW5sb2Fk
-ZXIuYwotLS0gbG9hZGVyL2VmaS9jaGFpbmxvYWRlci5jCTIxIEp1bCAyMDA3IDIzOjMyOjI4IC0w
-MDAwCTEuMgorKysgbG9hZGVyL2VmaS9jaGFpbmxvYWRlci5jCTUgTm92IDIwMDcgMjI6NTg6NTgg
-LTAwMDAKQEAgLTE3LDggKzE3LDYgQEAKICAqICBhbG9uZyB3aXRoIEdSVUIuICBJZiBub3QsIHNl
-ZSA8aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uCiAgKi8KIAotLyogVE9ETzogc3VwcG9y
-dCBsb2FkIG9wdGlvbnMuICAqLwotCiAjaW5jbHVkZSA8Z3J1Yi9sb2FkZXIuaD4KICNpbmNsdWRl
-IDxncnViL2ZpbGUuaD4KICNpbmNsdWRlIDxncnViL2Vyci5oPgpAQCAtMzgsNiArMzYsOCBAQAog
-CiBzdGF0aWMgZ3J1Yl9lZmlfcGh5c2ljYWxfYWRkcmVzc190IGFkZHJlc3M7CiBzdGF0aWMgZ3J1
-Yl9lZmlfdWludG5fdCBwYWdlczsKK3N0YXRpYyBncnViX2VmaV9jaGFyMTZfdCAqb3B0aW9uczsK
-K3N0YXRpYyBncnViX2VmaV91aW50bl90IG9wdGlvbnNfbGVuOwogc3RhdGljIGdydWJfZWZpX2Rl
-dmljZV9wYXRoX3QgKmZpbGVfcGF0aDsKIHN0YXRpYyBncnViX2VmaV9oYW5kbGVfdCBpbWFnZV9o
-YW5kbGU7CiAKQEAgLTQ5LDYgKzQ5LDggQEAKICAgYiA9IGdydWJfZWZpX3N5c3RlbV90YWJsZS0+
-Ym9vdF9zZXJ2aWNlczsKICAgYi0+dW5sb2FkX2ltYWdlIChpbWFnZV9oYW5kbGUpOwogICBiLT5m
-cmVlX3BhZ2VzIChhZGRyZXNzLCBwYWdlcyk7CisgIGlmIChvcHRpb25zKQorICAgIGItPmZyZWVf
-cG9vbCAob3B0aW9ucyk7CiAgIGdydWJfZnJlZSAoZmlsZV9wYXRoKTsKICAgCiAgIGdydWJfZGxf
-dW5yZWYgKG15X21vZCk7CkBAIC0xNzUsNyArMTc3LDcgQEAKIH0KIAogdm9pZAotZ3J1Yl9jaGFp
-bmxvYWRlcl9jbWQgKGNvbnN0IGNoYXIgKmZpbGVuYW1lKQorZ3J1Yl9jaGFpbmxvYWRlcl9jbWQg
-KGludCBhcmdjLCBjaGFyICphcmd2W10pCiB7CiAgIGdydWJfZmlsZV90IGZpbGUgPSAwOwogICBn
-cnViX3NzaXplX3Qgc2l6ZTsKQEAgLTE4NSwxNiArMTg3LDQ3IEBACiAgIGdydWJfZGV2aWNlX3Qg
-ZGV2ID0gMDsKICAgZ3J1Yl9lZmlfZGV2aWNlX3BhdGhfdCAqZHAgPSAwOwogICBncnViX2VmaV9s
-b2FkZWRfaW1hZ2VfdCAqbG9hZGVkX2ltYWdlOworICBjaGFyICpmaWxlbmFtZSA9IGFyZ3ZbMF07
-CiAgIAogICBncnViX2RsX3JlZiAobXlfbW9kKTsKIAogICAvKiBJbml0aWFsaXplIHNvbWUgZ2xv
-YmFsIHZhcmlhYmxlcy4gICovCiAgIGFkZHJlc3MgPSAwOworICBvcHRpb25zID0gMDsKKyAgb3B0
-aW9uc19sZW4gPSAwOwogICBpbWFnZV9oYW5kbGUgPSAwOwogICBmaWxlX3BhdGggPSAwOwogICAK
-ICAgYiA9IGdydWJfZWZpX3N5c3RlbV90YWJsZS0+Ym9vdF9zZXJ2aWNlczsKIAorICBpZiAoYXJn
-YyA9PSAwKQorICB7CisgICAgZ3J1Yl9lcnJvciAoR1JVQl9FUlJfQkFEX0FSR1VNRU5ULCAibm8g
-ZmlsZSBzcGVjaWZpZWQiKTsKKyAgICBnb3RvIGZhaWw7CisgIH0KKworICAvKiBjb3B5IG9wdGlv
-bnMgKi8KKyAgaWYgKGFyZ2MgPiAxKQorICB7CisgICAgZ3J1Yl9lZmlfY2hhcjE2X3QgKnA7Cisg
-ICAgZ3J1Yl9lZmlfaW50MTZfdCBpOworICAgIGdydWJfZWZpX3VpbnQxNl90IGo7CisgICAgZm9y
-IChpID0gMTsgaSA8IGFyZ2M7IGkrKykKKyAgICAgIG9wdGlvbnNfbGVuICs9IChncnViX3N0cmxl
-biAoYXJndltpXSkgKyAxKSAqIHNpemVvZiAoKm9wdGlvbnMpOworICAgIG9wdGlvbnNfbGVuICs9
-IHNpemVvZiAoKm9wdGlvbnMpOyAvKiBcMCAqLworCisgICAgc3RhdHVzID0gYi0+YWxsb2NhdGVf
-cG9vbCAoR1JVQl9FRklfTE9BREVSX0RBVEEsIG9wdGlvbnNfbGVuLCAodm9pZCAqKSAmb3B0aW9u
-cyk7CisgICAgaWYgKHN0YXR1cyAhPSBHUlVCX0VGSV9TVUNDRVNTKQorICAgICAgZ290byBmYWls
-OworICAgIHAgPSBvcHRpb25zOworCisgICAgZm9yIChpID0gMTsgaSA8IGFyZ2M7IGkrKyl7Cisg
-ICAgICAqcCsrID0gJyAnOworICAgICAgZm9yIChqID0gMDsgaiA8IGdydWJfc3RybGVuIChhcmd2
-W2ldKSArIDE7IGorKykKKyAgICAgICAgcFtqXSA9IChncnViX2VmaV9jaGFyMTZfdCkgYXJndltp
-XVtqXTsKKyAgICB9CisgIH0KKwogICBmaWxlID0gZ3J1Yl9maWxlX29wZW4gKGZpbGVuYW1lKTsK
-ICAgaWYgKCEgZmlsZSkKICAgICBnb3RvIGZhaWw7CkBAIC0yNjgsNiArMzAxLDEwIEBACiAgICAg
-fQogICBsb2FkZWRfaW1hZ2UtPmRldmljZV9oYW5kbGUgPSBkZXZfaGFuZGxlOwogICAKKyAgaWYg
-KG9wdGlvbnNfbGVuKQorICAgIGxvYWRlZF9pbWFnZS0+bG9hZF9vcHRpb25zID0gb3B0aW9uczsK
-KyAgICBsb2FkZWRfaW1hZ2UtPmxvYWRfb3B0aW9uc19zaXplID0gb3B0aW9uc19sZW47CisKICAg
-Z3J1Yl9maWxlX2Nsb3NlIChmaWxlKTsKICAgZ3J1Yl9sb2FkZXJfc2V0IChncnViX2NoYWlubG9h
-ZGVyX2Jvb3QsIGdydWJfY2hhaW5sb2FkZXJfdW5sb2FkLCAwKTsKICAgcmV0dXJuOwpAQCAtMjg2
-LDE2ICszMjMsMTYgQEAKICAgaWYgKGFkZHJlc3MpCiAgICAgYi0+ZnJlZV9wYWdlcyAoYWRkcmVz
-cywgcGFnZXMpOwogICAKKyAgaWYgKG9wdGlvbnMpCisgICAgYi0+ZnJlZV9wb29sIChvcHRpb25z
-KTsKKwogICBncnViX2RsX3VucmVmIChteV9tb2QpOwogfQogCiBzdGF0aWMgdm9pZAogZ3J1Yl9y
-ZXNjdWVfY21kX2NoYWlubG9hZGVyIChpbnQgYXJnYywgY2hhciAqYXJndltdKQogewotICBpZiAo
-YXJnYyA9PSAwKQotICAgIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9BUkdVTUVOVCwgIm5vIGZp
-bGUgc3BlY2lmaWVkIik7Ci0gIGVsc2UKLSAgICBncnViX2NoYWlubG9hZGVyX2NtZCAoYXJndlsw
-XSk7CisgIGdydWJfY2hhaW5sb2FkZXJfY21kIChhcmdjLCBhcmd2KTsKIH0KIAogc3RhdGljIGNv
-bnN0IGNoYXIgbG9hZGVyX25hbWVbXSA9ICJjaGFpbmxvYWRlciI7CkluZGV4OiBsb2FkZXIvZWZp
-L2NoYWlubG9hZGVyX25vcm1hbC5jCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
-PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KUkNTIGZpbGU6IC9zb3VyY2VzL2dydWIv
-Z3J1YjIvbG9hZGVyL2VmaS9jaGFpbmxvYWRlcl9ub3JtYWwuYyx2CnJldHJpZXZpbmcgcmV2aXNp
-b24gMS4yCmRpZmYgLXUgLXIxLjIgY2hhaW5sb2FkZXJfbm9ybWFsLmMKLS0tIGxvYWRlci9lZmkv
-Y2hhaW5sb2FkZXJfbm9ybWFsLmMJMjEgSnVsIDIwMDcgMjM6MzI6MjggLTAwMDAJMS4yCisrKyBs
-b2FkZXIvZWZpL2NoYWlubG9hZGVyX25vcm1hbC5jCTUgTm92IDIwMDcgMjI6NTg6NTkgLTAwMDAK
-QEAgLTI2LDEwICsyNiw3IEBACiBjaGFpbmxvYWRlcl9jb21tYW5kIChzdHJ1Y3QgZ3J1Yl9hcmdf
-bGlzdCAqc3RhdGUgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLAogCQkgICAgIGludCBhcmdjLCBj
-aGFyICoqYXJncykKIHsKLSAgaWYgKGFyZ2MgPT0gMCkKLSAgICBncnViX2Vycm9yIChHUlVCX0VS
-Ul9CQURfQVJHVU1FTlQsICJubyBmaWxlIHNwZWNpZmllZCIpOwotICBlbHNlCi0gICAgZ3J1Yl9j
-aGFpbmxvYWRlcl9jbWQgKGFyZ3NbMF0pOworICBncnViX2NoYWlubG9hZGVyX2NtZCAoYXJnYywg
-YXJncyk7CiAgIHJldHVybiBncnViX2Vycm5vOwogfQogCg==
---=_dc4d70c8ec2e91a972b97915d6f783ed--
+--------------060301030200080709050402
+Content-Type: text/html; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
 
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta content="text/html;charset=ISO-8859-15"
+ http-equiv="Content-Type">
+</head>
+<body bgcolor="#ffffff" text="#000000">
+* Markus Elfring wrote, On 05/11/07 22:01:
+<blockquote cite="mid:fgo3rt$83k$1@ger.gmane.org" type="cite">
+  <blockquote type="cite">
+    <pre wrap="">And then add something like:
+set menumode=outline
+set menumode=hierarchical (or normal, default)
+    </pre>
+  </blockquote>
+  <pre wrap=""><!---->
+Can a data format like it is specified by the outline markup language be
+supported by the GRUB 2 boot loader?
+<a class="moz-txt-link-freetext" href="http://en.wikipedia.org/wiki/OML">http://en.wikipedia.org/wiki/OML</a>
 
+Is an alternative specification needed in this context?
+  </pre>
+</blockquote>
+At the same time, can we consider supporting specification of
+alternative short menu texts, suitable for display on 16 character LCD
+screens.<br>
+<br>
+I'll be doing some work on grub-legacy to support boot menu's on such
+serial-port based displays as soon as I get a firmware update from one
+manufacturer.<br>
+<br>
+I hope grub 2 can consider this early on.<br>
+<br>
+Sam<br>
+</body>
+</html>
+
+--------------060301030200080709050402--
 
 
