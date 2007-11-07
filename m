@@ -1,53 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IpfgR-0005lC-Qs
-	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2007 02:50:43 -0500
+	id 1Ipn7E-0000Fr-Ck
+	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2007 10:46:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IpfgP-0005j3-T7
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 02:50:41 -0500
+	id 1Ipn7C-0000ER-9Z
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 10:46:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IpfgO-0005hQ-Dh
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 02:50:41 -0500
+	id 1Ipn7A-0000E0-Kq
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 10:46:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IpfgO-0005hK-AA
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 02:50:40 -0500
-Received: from mx20.gnu.org ([199.232.41.8])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1IpfgN-0003lA-Hc
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 02:50:39 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1IpfgM-0003LR-2l
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 02:50:38 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1IpfgJ-0006St-Nv
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 07:50:35 +0000
-Received: from p508c7c9b.dip.t-dialin.net ([80.140.124.155])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 07 Nov 2007 07:50:35 +0000
-Received: from Markus.Elfring by p508c7c9b.dip.t-dialin.net with local (Gmexim
-	0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 07 Nov 2007 07:50:35 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Markus Elfring <Markus.Elfring@web.de>
-Date: Wed, 07 Nov 2007 08:50:23 +0100
-Message-ID: <fgrqo0$p1s$1@ger.gmane.org>
-References: <fgihln$flh$1@ger.gmane.org>
-	<472F3D31.3010204@nic.fi>	<fgo3rt$83k$1@ger.gmane.org>
-	<4730DE0F.9090103@nic.fi>
-Mime-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ipn7A-0000Dt-EG
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 10:46:48 -0500
+Received: from pne-smtpout4-sn2.hy.skanova.net ([81.228.8.154])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1Ipn79-0003ia-T1
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 10:46:48 -0500
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn2.hy.skanova.net
+	(7.3.129) id 471A7B0C000FAEF0 for grub-devel@gnu.org;
+	Wed, 7 Nov 2007 16:46:29 +0100
+Message-ID: <4731DD6C.6080807@nic.fi>
+Date: Wed, 07 Nov 2007 17:44:44 +0200
+From: =?ISO-8859-15?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <fgihln$flh$1@ger.gmane.org>	<472F3D31.3010204@nic.fi>	<fgo3rt$83k$1@ger.gmane.org>	<4730DE0F.9090103@nic.fi>
+	<fgrqo0$p1s$1@ger.gmane.org>
+In-Reply-To: <fgrqo0$p1s$1@ger.gmane.org>
+X-Enigmail-Version: 0.95.5
 Content-Type: text/plain; charset=ISO-8859-15
 Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: p508c7c9b.dip.t-dialin.net
-User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
-In-Reply-To: <4730DE0F.9090103@nic.fi>
-X-Enigmail-Version: 0.95.3
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by mx20.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
 Subject: Re: Outline menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,21 +43,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Nov 2007 07:50:42 -0000
+X-List-Received-Date: Wed, 07 Nov 2007 15:46:50 -0000
 
-> I do not fancy XML for the boot loader... and I do not see a need to yet
-> another configuration file format for menus. We already have menu
-> command that can be used to build menus. Perhaps you can convince me
-> otherwise?
+Markus Elfring wrote:
+>> I do not fancy XML for the boot loader... and I do not see a need to yet
+>> another configuration file format for menus. We already have menu
+>> command that can be used to build menus. Perhaps you can convince me
+>> otherwise?
+> 
+> I imagine that GRUB can become so flexible that it can be specified which data
+> formats should be parsed. If the target boot environment has not got enough
+> resources for XML and XSLT processing, an customised configuration file format
+> must be used to specify the required menu attributes. Do you know any other
+> standard file format for outlines that might be more resource-friendly?
 
-I imagine that GRUB can become so flexible that it can be specified which data
-formats should be parsed. If the target boot environment has not got enough
-resources for XML and XSLT processing, an customised configuration file format
-must be used to specify the required menu attributes. Do you know any other
-standard file format for outlines that might be more resource-friendly?
+And what is wrong with current config file?
 
-Regards,
-Markus
+http://grub.enbug.org/grub.cfg
+
+If you refer to layout, then CSS style file should be suitable. We don't
+even need to support everything, just a custom subset so we can define
+everything that is needed. Configuring layout style file would just be
+another command or environment variable.
+
+You can read my idea of visual layout from "Layout testing for graphical
+menu" in mailing list archive:
+
+http://lists.gnu.org/archive/html/grub-devel/2007-10/msg00103.html
+
+Please explain your agenda so it is easier to discuss it. File format is
+just a way to store information, nothing more. We are here talking about
+functionality before making any final choices (which can be of course
+replaced in future if there becomes more superior choice to choose from).
 
 
 
