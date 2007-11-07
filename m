@@ -1,43 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IprSN-0005WX-DK
-	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2007 15:24:59 -0500
+	id 1IpreW-0007G8-IM
+	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2007 15:37:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IprSM-0005VS-RI
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:24:58 -0500
+	id 1IpreV-0007EG-5U
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:37:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IprSM-0005Tm-4d
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:24:58 -0500
+	id 1IpreU-0007CS-66
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:37:30 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IprSL-0005TZ-W2
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:24:58 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IprSM-0003Do-6k
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:24:58 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IprSJ-0006SA-Pk
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:24:56 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IprS7-0002p2-Bs
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:24:43 +0100
-Date: Wed, 7 Nov 2007 21:24:43 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071107202443.GD10337@thorin>
-References: <460f92b70711060924qa5c9ea2tdb9c5a8240f64ba1@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IpreT-0007Bx-Rb
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:37:29 -0500
+Received: from pne-smtpout3-sn1.fre.skanova.net ([81.228.11.120])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1IpreP-000768-Dq
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:37:30 -0500
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn1.fre.skanova.net
+	(7.3.129) id 4717E5DD00113BA5 for grub-devel@gnu.org;
+	Wed, 7 Nov 2007 21:37:05 +0100
+Message-ID: <47322185.2040005@nic.fi>
+Date: Wed, 07 Nov 2007 22:35:17 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <460f92b70711060924qa5c9ea2tdb9c5a8240f64ba1@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub-setup: error: Non-sector-aligned data is found in the core
-	file
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <E1IpVtw-0001l3-2T@cvs.savannah.gnu.org> <4730DDB8.4090902@nic.fi>
+	<20071107201907.GB10337@thorin>
+In-Reply-To: <20071107201907.GB10337@thorin>
+X-Enigmail-Version: 0.95.5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: grub2 ChangeLog term/i386/pc/serial.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,44 +43,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Nov 2007 20:24:59 -0000
+X-List-Received-Date: Wed, 07 Nov 2007 20:37:31 -0000
 
-On Tue, Nov 06, 2007 at 07:24:29PM +0200, UrJiZ wrote:
-> I've been working on a project of mine, putting GRUB2 to An award BIOS
-> using ROMOS (http://rayer.ic.cz/romos/romose.htm).
-> I've succesfully compiled GRUB 2 and generated my first rom disk
-> image. I used http://grub.enbug.org/TestingOnX86 ,"Creating the
-> Floppy" as my guide. I followed it mostly but skipping the copying of
-> all the mods to the image (no space in 62K for 'em),  but adding all
-> the necesary modules to the core.img.
-> The succesfull core.img was created using the following command:
-> ./grub-mkimage -d . -v -o core.img biosdisk configfile terminal normal
-> _chain fat linux ext2 ls font halt pc
-> 
-> The disk had 5.5K of free space on this version, and I as I saw ata.c,
-> i thought that it could also support CD's by adding ata and iso9660.
-> So, a new core.img was created like so:
-> ./grub-mkimage -d . -v -o core.img biosdisk configfile terminal normal
-> _chain fat linux ext2 ls font halt pc ata iso9660
-> 
-> This core.img was a little bit larger, left 1K of free on the disk
-> (good for grub.cfg when all else is done).
-> This time grub-setup failed with the error on the subject line. I
-> googled for it and found nothing, so i thought i could ask here about
-> it.
-> 
-> So, why is this a problem, and why it worked for the first time but
-> not with 2 more modules?...
+Robert Millan wrote:
+> On Tue, Nov 06, 2007 at 11:33:44PM +0200, Vesa J=C3=A4=C3=A4skel=C3=A4i=
+nen wrote:
+>>> 		* term/i386/pc/serial.c (serial_hw_put): Switch order of arguments
+>>> 		in grub_outb() calls.
+>> Why on earth those parameters are reversed anyway :) ?
+>=20
+> My fault :-)
+>=20
+> When I replaced inb() and outb() in that file, I assumed they would hav=
+e
+> the same semantics as grub_inb() and grub_outb().
 
-For building a floppy use grub-mkrescue instead.
+Just to be clear, I would have understood your rational ordering better
+than current version ;)
 
-Btw, could someone update the wiki ?
+> grub_inb() and grub_outb() are based on the inb()/outb() implementation
+> from glibc headers, so I kept the same arguments for consistency.
 
--- 
-Robert Millan
+I see... Once again inconsistency introduced by Unix folks... as AT&T
+assembler wouldn't be enough, they then poisons C libs too... oh well...
+another thing to try to keep in mind...
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
 
 
