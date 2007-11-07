@@ -1,44 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IprHb-0002mF-MY
-	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2007 15:13:51 -0500
+	id 1IprN5-00015t-Kr
+	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2007 15:19:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IprHZ-0002lG-FT
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:13:49 -0500
+	id 1IprN2-00012f-No
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:19:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IprHY-0002kU-0h
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:13:49 -0500
+	id 1IprMv-0000vD-TU
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:19:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IprHX-0002kG-Ox
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:13:47 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IprMv-0000vA-Mu
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:19:21 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IprHY-0007CJ-1H
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:13:48 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IprMv-00014M-2v
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:19:21 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IprHV-0006Og-IW
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:13:46 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IprMs-0006Rl-T9
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:19:19 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IprHJ-0002hV-LU
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:13:33 +0100
-Date: Wed, 7 Nov 2007 21:13:33 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1IprMh-0002lE-2n
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:19:07 +0100
+Date: Wed, 7 Nov 2007 21:19:07 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071107201333.GA10337@thorin>
-References: <13554502.post@talk.nabble.com> <20071105153532.GD5390@thorin>
-	<E681BEC5-876A-4073-815C-2C8EEBD6FC7E@gmail.com>
+Message-ID: <20071107201907.GB10337@thorin>
+References: <E1IpVtw-0001l3-2T@cvs.savannah.gnu.org> <4730DDB8.4090902@nic.fi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <E681BEC5-876A-4073-815C-2C8EEBD6FC7E@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <4730DDB8.4090902@nic.fi>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: How do I boot a standalone program in grub (a password checker
-	via serial input) before allowing grub to continue booting?
+Subject: Re: grub2 ChangeLog term/i386/pc/serial.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,16 +50,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Nov 2007 20:13:50 -0000
+X-List-Received-Date: Wed, 07 Nov 2007 20:19:30 -0000
 
-On Mon, Nov 05, 2007 at 10:57:52AM -0600, Andrei E. Warkentin wrote:
-> .... I think the actual question should have been worded more like  
-> "is it possible to return control to GRUB from a booted   (say)  
-> Multiboot kernel, provided nothing (say) below 1MB is touched...".
+On Tue, Nov 06, 2007 at 11:33:44PM +0200, Vesa Jääskeläinen wrote:
+> > 	2007-11-06  Robert Millan  <rmh@aybabtu.com>
+> > 	
+> > 		* term/i386/pc/serial.c (serial_hw_put): Switch order of arguments
+> > 		in grub_outb() calls.
+> > 		(serial_hw_init): Likewise.
+> > 
+> > CVSWeb URLs:
+> > http://cvs.savannah.gnu.org/viewcvs/grub2/ChangeLog?cvsroot=grub&r1=1.437&r2=1.438
+> > http://cvs.savannah.gnu.org/viewcvs/grub2/term/i386/pc/serial.c?cvsroot=grub&r1=1.4&r2=1.5
 > 
-> Is it possible? I'm curious myself.
+> Why on earth those parameters are reversed anyway :) ?
 
-No.
+My fault :-)
+
+When I replaced inb() and outb() in that file, I assumed they would have
+the same semantics as grub_inb() and grub_outb().
+
+> On all systems that I can remember arguments for lots of things go like
+> this:
+> 
+> func(destination, source)
+> 
+> examples are:
+> memcpy, strcpy
+> 
+> On most of the other systems outp is also outp(port, value)
+> ("destination, source"). Eg. following the same convention.
+
+grub_inb() and grub_outb() are based on the inb()/outb() implementation
+from glibc headers, so I kept the same arguments for consistency.
 
 -- 
 Robert Millan
