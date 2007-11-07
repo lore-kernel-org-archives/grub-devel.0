@@ -1,36 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IpqZH-0006Aw-Ff
-	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2007 14:28:03 -0500
+	id 1IprHb-0002mF-MY
+	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2007 15:13:51 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IpqZD-00067w-Ro
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 14:28:00 -0500
+	id 1IprHZ-0002lG-FT
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:13:49 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IpqZ8-00063q-TV
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 14:27:56 -0500
+	id 1IprHY-0002kU-0h
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:13:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IpqZ7-00063M-NX
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 14:27:53 -0500
-Received: from pne-smtpout4-sn1.fre.skanova.net ([81.228.11.168])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1IpqZ7-0000IX-NE
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 14:27:53 -0500
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn1.fre.skanova.net
-	(7.3.129) id 47205842000B9EA1 for grub-devel@gnu.org;
-	Wed, 7 Nov 2007 20:27:45 +0100
-Message-ID: <4732113E.5070305@nic.fi>
-Date: Wed, 07 Nov 2007 21:25:50 +0200
-From: =?ISO-8859-15?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IprHX-0002kG-Ox
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:13:47 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IprHY-0007CJ-1H
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 15:13:48 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IprHV-0006Og-IW
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:13:46 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1IprHJ-0002hV-LU
+	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:13:33 +0100
+Date: Wed, 7 Nov 2007 21:13:33 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <fgihln$flh$1@ger.gmane.org>	<472F3D31.3010204@nic.fi>	<fgo3rt$83k$1@ger.gmane.org>	<4730DE0F.9090103@nic.fi>	<fgrqo0$p1s$1@ger.gmane.org>	<4731DD6C.6080807@nic.fi>
-	<fgt213$ts$1@ger.gmane.org>
-In-Reply-To: <fgt213$ts$1@ger.gmane.org>
-X-Enigmail-Version: 0.95.5
-Content-Type: text/plain; charset=ISO-8859-15
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Outline menu
+Message-ID: <20071107201333.GA10337@thorin>
+References: <13554502.post@talk.nabble.com> <20071105153532.GD5390@thorin>
+	<E681BEC5-876A-4073-815C-2C8EEBD6FC7E@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <E681BEC5-876A-4073-815C-2C8EEBD6FC7E@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: How do I boot a standalone program in grub (a password checker
+	via serial input) before allowing grub to continue booting?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,61 +51,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Nov 2007 19:28:01 -0000
+X-List-Received-Date: Wed, 07 Nov 2007 20:13:50 -0000
 
-Markus Elfring wrote:
->> And what is wrong with current config file?
->> http://grub.enbug.org/grub.cfg
+On Mon, Nov 05, 2007 at 10:57:52AM -0600, Andrei E. Warkentin wrote:
+> .... I think the actual question should have been worded more like  
+> "is it possible to return control to GRUB from a booted   (say)  
+> Multiboot kernel, provided nothing (say) below 1MB is touched...".
 > 
-> How much documentation is available for this domain-specific language?
-> Does a grammar exist for the data format?
+> Is it possible? I'm curious myself.
 
-Marco Gerards has been working on the grub scripting language. So he
-might be able to give some insights in case Wiki does not feature enough
-information.
+No.
 
-> http://grub.enbug.org/Subprojects/GraphicalMenu
-> 
-> I imagine that additional attributes will be needed.
-> - Identifier: optional alphanumeric key
-> - Parent: index number or menu identifier
+-- 
+Robert Millan
 
-Menu commands can have children already so you would get hierarchy
-information from there. Shortcut key you could just add as extra
-argument for menu, like --hotkey="1"
-
-In example:
-
-menu "foo" {
-  menu "bar" {
-    menu "zot" {
-    }
-  }
-}
-
-Though I am not sure how well this outline view is supported by the
-current parser. Marco, perhaps you could share some insights?
-
-> I hope that it can be avoided to reinvent a wheel. How much features would you
-> like to copy from OML or OPML?
-
-I had a look at example mp3 playlist in opml format and it seems to be
-data description language (like what xml is). What we have in grub
-script is a scripting language that has commands to construct data (menu).
-
->> You can read my idea of visual layout from "Layout testing for graphical
->> menu" in mailing list archive:
->> http://lists.gnu.org/archive/html/grub-devel/2007-10/msg00103.html
-> 
-> How much will a browser depend on an operating system?
-
-In case you mean graphical menu, then it does not depend on any
-operating system. GRUB is standalone application that executes on system
-context.
-
-> How near will a boot environment come to OS functionality?
-
-That I leave unanswered.
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
