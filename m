@@ -1,38 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iq8Kr-0000Rf-Gl
-	for mharc-grub-devel@gnu.org; Thu, 08 Nov 2007 09:26:21 -0500
+	id 1IqACD-0003fe-Rh
+	for mharc-grub-devel@gnu.org; Thu, 08 Nov 2007 11:25:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Iq8Kp-0000Qb-FR
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 09:26:19 -0500
+	id 1IqACC-0003eW-If
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 11:25:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Iq8Ko-0000Pt-0U
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 09:26:18 -0500
+	id 1IqAC9-0003bX-Uj
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 11:25:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Iq8Kn-0000Pf-MC
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 09:26:17 -0500
-Received: from smtp-vbr16.xs4all.nl ([194.109.24.36])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IqAC9-0003bA-Nj
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 11:25:29 -0500
+Received: from pne-smtpout4-sn2.hy.skanova.net ([81.228.8.154])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1Iq8Kn-0000Ke-6b
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 09:26:17 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr16.xs4all.nl (8.13.8/8.13.8) with ESMTP id lA8EQD2W028566
-	for <grub-devel@gnu.org>; Thu, 8 Nov 2007 15:26:13 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20071105165012.GA23276@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 08 Nov 2007 15:26:41 +0100
-In-Reply-To: <20071105165012.GA23276@thorin> (Robert Millan's message of "Mon, 
-	5 Nov 2007 17:50:12 +0100")
-Message-ID: <87ir4cq0da.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <chaac@nic.fi>) id 1IqAC9-00036B-3l
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 11:25:29 -0500
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn2.hy.skanova.net
+	(7.3.129) id 471A7B0C0010AE71 for grub-devel@gnu.org;
+	Thu, 8 Nov 2007 17:25:07 +0100
+Message-ID: <473337FC.9000405@nic.fi>
+Date: Thu, 08 Nov 2007 18:23:24 +0200
+From: =?ISO-8859-15?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: LinuxBIOS port in the wiki
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <fgihln$flh$1@ger.gmane.org>	<472F3D31.3010204@nic.fi>	<fgo3rt$83k$1@ger.gmane.org>	<4730DE0F.9090103@nic.fi>	<fgrqo0$p1s$1@ger.gmane.org>	<4731DD6C.6080807@nic.fi>	<fgt213$ts$1@ger.gmane.org>	<4732113E.5070305@nic.fi>
+	<fgu8v2$9m9$1@ger.gmane.org>
+In-Reply-To: <fgu8v2$9m9$1@ger.gmane.org>
+X-Enigmail-Version: 0.95.5
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: Outline menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,32 +43,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Nov 2007 14:26:19 -0000
+X-List-Received-Date: Thu, 08 Nov 2007 16:25:32 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+Markus Elfring wrote:
+>> Menu commands can have children already so you would get hierarchy
+>> information from there. Shortcut key you could just add as extra
+>> argument for menu, like --hotkey="1"
+> 
+> Will an explanation of the data format be added to the wiki?
 
-Hi Robert,
+I assume someone will at some point write documentation about grub
+scripting language. You are free to start the documentation project.
+Just to point it out, grub scripting language works like entering
+commands in the prompt. Its just a sequence of multiple commands.
 
-> I've added a page in the GRUB wiki for tracking the status of the LinuxBIOS
-> port:
->
->   http://grub.enbug.org/LinuxBIOS
+Those below are an example what menu definition would look in grub
+scripting language:
 
-Thanks a lot for doing this.  Can you update the TODO list when we
-finished the current work on this port?
+>> In example:
+>> menu "foo" {
+>>   menu "bar" {
+>>     menu "zot" {
+>>     }
+>>   }
+>> }
+> 
+> Can an item be reused at different levels in the hierarchy without repetition of
+> its definition (attribute set)?
 
-While I didn't do this before, I still want to thank you for all the
-work you did on the LinuxBIOS port.  Your hard work is certainly
-appreciated!
+Depending what you mean by attribute set. In case you mean visual look,
+then that was the plan you could eg. define menuitem and if you do not
+have more stricter definitions then that would be used for every
+menuitem. In case you mean cloning menu hierarchy under other name, then
+that is not planned (and I do not even see a need for it).
 
-It's quite a bit of work to start a new GRUB 2 port from scratch.
-You've got my respect for doing this in just a small amount of
-time. Although still a lot has to be done, this port is quite mature
-already and almost ready to use.  I hope other people will start
-contributing soon! :-)
+>> Though I am not sure how well this outline view is supported by the
+>> current parser. Marco, perhaps you could share some insights?
+> 
+> How is the state of the GRUB 2 menu browser at the moment?
 
---
-Marco
+There is old text menu, and that will be replaced with the new design
+when its development starts.
+
+>> I had a look at example mp3 playlist in opml format and it seems to be
+>> data description language (like what xml is). What we have in grub
+>> script is a scripting language that has commands to construct data (menu).
+> 
+> Is a manual available already?
+
+See above about grub scripting language.
 
 
 
