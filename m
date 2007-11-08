@@ -1,43 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ipwj7-00084Z-ER
-	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2007 21:02:37 -0500
+	id 1Iq0WM-0007T3-37
+	for mharc-grub-devel@gnu.org; Thu, 08 Nov 2007 01:05:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ipwj5-00081n-S5
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:02:35 -0500
+	id 1Iq0WJ-0007SI-Vy
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 01:05:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ipwj1-0007vC-SE
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:02:35 -0500
+	id 1Iq0WH-0007Rh-W9
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 01:05:38 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ipwj1-0007v2-OO
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:02:31 -0500
-Received: from fk-out-0910.google.com ([209.85.128.189])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jerone@gmail.com>) id 1Ipwj0-0003w1-Q2
-	for grub-devel@gnu.org; Wed, 07 Nov 2007 21:02:31 -0500
-Received: by fk-out-0910.google.com with SMTP id 19so6725fkr
-	for <grub-devel@gnu.org>; Wed, 07 Nov 2007 18:02:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=843M+G3/nx1LhzODbwENLVMIv8atz0v7TFbuxDK7ndI=;
-	b=sHRuOxj6z/cc9/MN0BDDBQAXvlyjdOlcT7UKjp8AQ74zjCJNeF4IX/1LYB1ZR3g0BRTA7zWcKf3BUYsRHPkEE9oMXiAZlKjBkUWRaKoCxY4VlPZET5flYAq/MCtNxfUtknaKnE0A0I6C7k/+WdSBAbMFZL97q/Bi0zK4ZXw26rU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=uAh+3FULoKQue6swXaIPWPgbh2NC8Eury6beWbycB0Dg69ZsIMjnEgvjZIPvrOHhKdyy4EEpoDQ42YgEGg4C24zN6AHQRYyN+aJ5gYXci/Tjdpfj7jULVEQkw0QUQd0FIgwptXQiyd2X5ZuyUd5mLAjIV9SsaxP69yVEanYdhvk=
-Received: by 10.82.175.17 with SMTP id x17mr53732bue.1194487348243;
-	Wed, 07 Nov 2007 18:02:28 -0800 (PST)
-Received: by 10.82.181.5 with HTTP; Wed, 7 Nov 2007 18:02:28 -0800 (PST)
-Message-ID: <9f50a7a00711071802j2854e42fq300f8ed380317716@mail.gmail.com>
-Date: Wed, 7 Nov 2007 20:02:28 -0600
-From: "Jerone Young" <jerone@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20071107205340.GA16687@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iq0WH-0007R6-PE
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 01:05:37 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1Iq0WH-0003hq-AM
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 01:05:37 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1Iq0W8-00036Z-TP
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 06:05:28 +0000
+Received: from p508c6498.dip.t-dialin.net ([80.140.100.152])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 08 Nov 2007 06:05:28 +0000
+Received: from Markus.Elfring by p508c6498.dip.t-dialin.net with local (Gmexim
+	0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 08 Nov 2007 06:05:28 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Markus Elfring <Markus.Elfring@web.de>
+Date: Thu, 08 Nov 2007 07:05:21 +0100
+Message-ID: <fgu8v2$9m9$1@ger.gmane.org>
+References: <fgihln$flh$1@ger.gmane.org>	<472F3D31.3010204@nic.fi>	<fgo3rt$83k$1@ger.gmane.org>	<4730DE0F.9090103@nic.fi>	<fgrqo0$p1s$1@ger.gmane.org>	<4731DD6C.6080807@nic.fi>	<fgt213$ts$1@ger.gmane.org>
+	<4732113E.5070305@nic.fi>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-15
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <20071107205340.GA16687@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] fix serial console on LinuxBIOS
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: p508c6498.dip.t-dialin.net
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
+In-Reply-To: <4732113E.5070305@nic.fi>
+X-Enigmail-Version: 0.95.3
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Outline menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,46 +55,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Nov 2007 02:02:36 -0000
+X-List-Received-Date: Thu, 08 Nov 2007 06:05:40 -0000
 
-Does Linux bios only allow for two serial ports? Are theres ports
-addresses hard coded into
-Linux BIOS?
+> Menu commands can have children already so you would get hierarchy
+> information from there. Shortcut key you could just add as extra
+> argument for menu, like --hotkey="1"
 
-I also creating all the machine.h for one ifdef is a little much. But
-it may be needed. The
-ifdef in serial.c should be changed to
-
-#ifdef GRUB_MACHINE_LINUXBIOS
-<then do this>
-#else
-<do what everyone else does>
-
-Also what I don't understand about the current code is that it only
-allows for serial ports
-that have address 0x0400 and above (I'm guessing that is the c
-trickery that is going on
-here) when using addr[unit]. And you declare addr is 0x0400.
+Will an explanation of the data format be added to the wiki?
 
 
-On Nov 7, 2007 2:53 PM, Robert Millan <rmh@aybabtu.com> wrote:
->
-> This patch fixes serial console on LinuxBIOS.
->
-> I'd appreciate comments (specially on the <grub/machine/machine.h> addition).
->
-> --
-> Robert Millan
->
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone call, if you are unable to speak?
-> (as seen on /.)
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
->
+> In example:
+> menu "foo" {
+>   menu "bar" {
+>     menu "zot" {
+>     }
+>   }
+> }
+
+Can an item be reused at different levels in the hierarchy without repetition of
+its definition (attribute set)?
+
+
+> Though I am not sure how well this outline view is supported by the
+> current parser. Marco, perhaps you could share some insights?
+
+How is the state of the GRUB 2 menu browser at the moment?
+
+
+> I had a look at example mp3 playlist in opml format and it seems to be
+> data description language (like what xml is). What we have in grub
+> script is a scripting language that has commands to construct data (menu).
+
+Is a manual available already?
+
+Regards,
+Markus
+
 
 
