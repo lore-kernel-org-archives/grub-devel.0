@@ -1,48 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iq0WM-0007T3-37
-	for mharc-grub-devel@gnu.org; Thu, 08 Nov 2007 01:05:42 -0500
+	id 1Iq6ce-0001Xz-7Y
+	for mharc-grub-devel@gnu.org; Thu, 08 Nov 2007 07:36:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Iq0WJ-0007SI-Vy
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 01:05:40 -0500
+	id 1Iq6cc-0001UK-GM
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 07:36:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Iq0WH-0007Rh-W9
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 01:05:38 -0500
+	id 1Iq6cY-0001MP-VR
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 07:36:34 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Iq0WH-0007R6-PE
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 01:05:37 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1Iq0WH-0003hq-AM
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 01:05:37 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1Iq0W8-00036Z-TP
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 06:05:28 +0000
-Received: from p508c6498.dip.t-dialin.net ([80.140.100.152])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Thu, 08 Nov 2007 06:05:28 +0000
-Received: from Markus.Elfring by p508c6498.dip.t-dialin.net with local (Gmexim
-	0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Thu, 08 Nov 2007 06:05:28 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Markus Elfring <Markus.Elfring@web.de>
-Date: Thu, 08 Nov 2007 07:05:21 +0100
-Message-ID: <fgu8v2$9m9$1@ger.gmane.org>
-References: <fgihln$flh$1@ger.gmane.org>	<472F3D31.3010204@nic.fi>	<fgo3rt$83k$1@ger.gmane.org>	<4730DE0F.9090103@nic.fi>	<fgrqo0$p1s$1@ger.gmane.org>	<4731DD6C.6080807@nic.fi>	<fgt213$ts$1@ger.gmane.org>
-	<4732113E.5070305@nic.fi>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-15
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iq6cY-0001Lw-Q9
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 07:36:30 -0500
+Received: from wx-out-0506.google.com ([66.249.82.226])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <urjaman@gmail.com>) id 1Iq6cY-0005rP-DU
+	for grub-devel@gnu.org; Thu, 08 Nov 2007 07:36:30 -0500
+Received: by wx-out-0506.google.com with SMTP id s7so169389wxc
+	for <grub-devel@gnu.org>; Thu, 08 Nov 2007 04:36:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=3alLZ6/59U81ZailycM3su6tNi8sCqBJkDwr6fZ5cxM=;
+	b=RXE+BB8JUhdYqAAB8vhXdZpngtFpIUOUR4/Y+Zr2yopkhaUAuOdFDf86fKKulfvHunpthuLC+b9sF2eNZJdBpUxQ4rDDykv5KlASOKxEWtFHWWtmeMv4XctHlynwzRSZV5tY2CNOi8hGHm3w4T+xRPxxMiRaKA8dZFwmRkMPiS0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=cinKzd4jw0RPYN2JIgvkgzUjCyNU9Z2acOcCMzrKBJh4VJqef2wB8iQf0e9AZWXMvp9eOdGayhz99HQFwoYl6gULllySvekX1YjqPkBRyHylw6zVd3Yby0WsAqlnzMWjx0RCHfJDIEQWbYZWhTnEteSk3JOTQsH1mE7nGVW1/FU=
+Received: by 10.90.70.10 with SMTP id s10mr443680aga.1194525388981;
+	Thu, 08 Nov 2007 04:36:28 -0800 (PST)
+Received: by 10.90.120.7 with HTTP; Thu, 8 Nov 2007 04:36:28 -0800 (PST)
+Message-ID: <460f92b70711080436g79b28fc2wb0cad3197ae26e67@mail.gmail.com>
+Date: Thu, 8 Nov 2007 14:36:28 +0200
+From: UrJiZ <urjaman@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20071107202443.GD10337@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: p508c6498.dip.t-dialin.net
-User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
-In-Reply-To: <4732113E.5070305@nic.fi>
-X-Enigmail-Version: 0.95.3
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Outline menu
+Content-Disposition: inline
+References: <460f92b70711060924qa5c9ea2tdb9c5a8240f64ba1@mail.gmail.com>
+	<20071107202443.GD10337@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: grub-setup: error: Non-sector-aligned data is found in the core
+	file
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,41 +52,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Nov 2007 06:05:40 -0000
+X-List-Received-Date: Thu, 08 Nov 2007 12:36:34 -0000
 
-> Menu commands can have children already so you would get hierarchy
-> information from there. Shortcut key you could just add as extra
-> argument for menu, like --hotkey="1"
+On 11/7/07, Robert Millan <rmh@aybabtu.com> wrote:
+<snip>
+> For building a floppy use grub-mkrescue instead.
+>
 
-Will an explanation of the data format be added to the wiki?
+Used ./grub-mkrescue, but it:
+a) seems not to create a filesystem on the disk image (how can i put
+grub.cfg on the disk?)
+b) creates 1440k floppy images by default
+c) In the wiki method, there was the possibility of defining the root
+device(fd0 in the guide), in the final installation i might need to
+use (fd1) (bios drive 01h or "B:"), is this supported?
 
+so for b i just modified the grub-mkrescue say count=63 in the dd
+command and it creates images of the appropriate size.
 
-> In example:
-> menu "foo" {
->   menu "bar" {
->     menu "zot" {
->     }
->   }
-> }
+the image works fine if used in qemu just with "qemu -fda image.img
+-boot a", but if it is emulated truly with ROMOS using qemu option
+-option-rom it halts to
+"GRUB Loading kernel.......
+" (eq there's a newline after "kernel....")
 
-Can an item be reused at different levels in the hierarchy without repetition of
-its definition (attribute set)?
-
-
-> Though I am not sure how well this outline view is supported by the
-> current parser. Marco, perhaps you could share some insights?
-
-How is the state of the GRUB 2 menu browser at the moment?
-
-
-> I had a look at example mp3 playlist in opml format and it seems to be
-> data description language (like what xml is). What we have in grub
-> script is a scripting language that has commands to construct data (menu).
-
-Is a manual available already?
-
-Regards,
-Markus
-
+-- 
+urjaman
 
 
