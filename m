@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IqUf9-00080o-No
-	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 09:16:47 -0500
+	id 1IqVFw-00022u-9W
+	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 09:54:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqUf7-000805-Bj
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 09:16:45 -0500
+	id 1IqVFv-00022P-0U
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 09:54:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqUf6-0007zW-Nl
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 09:16:45 -0500
+	id 1IqVFu-000221-DD
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 09:54:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqUf6-0007zT-Jk
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 09:16:44 -0500
-Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IqVFu-00021v-3c
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 09:54:46 -0500
+Received: from smtp-vbr6.xs4all.nl ([194.109.24.26])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1IqUf6-000522-3O
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 09:16:44 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1IqVFt-0006g1-IW
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 09:54:45 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id lA9EGgo5099782
-	for <grub-devel@gnu.org>; Fri, 9 Nov 2007 15:16:43 +0100 (CET)
+	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id lA9EsfGI059031
+	for <grub-devel@gnu.org>; Fri, 9 Nov 2007 15:54:42 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <471E4628.9030706@t-online.de>
+References: <471E5075.9090309@t-online.de> <472B8FA5.5030400@t-online.de>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 09 Nov 2007 15:17:13 +0100
-In-Reply-To: <471E4628.9030706@t-online.de> (Christian Franke's message of
-	"Tue, 23 Oct 2007 21:06:16 +0200")
-Message-ID: <87d4ujmrkm.fsf@xs4all.nl>
+Date: Fri, 09 Nov 2007 15:55:13 +0100
+In-Reply-To: <472B8FA5.5030400@t-online.de> (Christian Franke's message of
+	"Fri, 02 Nov 2007 21:59:17 +0100")
+Message-ID: <874pfvmpta.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Fix eisa_mmap evaluation, add memory existence check
+Subject: Re: [PATCH] Allow build without dirent.d_type, fix "ls (host)" crash
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,102 +45,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Nov 2007 14:16:46 -0000
+X-List-Received-Date: Fri, 09 Nov 2007 14:54:47 -0000
 
 Christian Franke <Christian.Franke@t-online.de> writes:
 
-> This patch fixes the broken evaluation of the E801 EISA memory
-> map. The shift was too much, the high word is already shifted :-) The
-> bug was hidden until the E820 memory map evaluation was broken due to
-> the struct packing issue fixed in my last patch.
+> Second version of the patch.
 >
-> The extra handling of "0x3C00" case is IMO not necessary. Regions are
-> merged a few lines later.
+> It fixes another bug: missing fseek() in grub_hostfs_read().
 >
-> During testing, I added a primitive memory to detect such problems
-> early. It was difficult to find why grub crashes during module load.
-
-Too be honest, I do not know this code that well.  Still, I will try
-to comment on it.  Although most comments will be on style, and on the
-actual code itself.
-
 > Christian
 >
-> 2007-10-23  Christian Franke  <franke@computer.org>
+> 2007-11-02  Christian Franke  <franke@computer.org>
 >
-> 	* kern/i386/pc/init.c (addr_is_valid): New function.
-> 	(add_mem_region): Add memory existence check.
-> 	(grub_machine_init): Fix evaluation of eisa_mmap.
+> 	* util/hostfs.c (is_dir): New function.
+> 	(grub_hostfs_dir):  Handle missing dirent.d_type case.
+> 	(grub_hostfs_read): Add missing fseek().
+> 	(grub_hostfs_label): Clear label pointer. This fixes a crash
+> 	of grub-emu on "ls (host)".
 >
 >
 >
-> --- grub2.orig/kern/i386/pc/init.c	2007-10-22 22:22:51.359375000 +0200
-> +++ grub2/kern/i386/pc/init.c	2007-10-22 22:25:44.546875000 +0200
-> @@ -83,6 +83,19 @@ make_install_device (void)
->    return grub_prefix;
+> --- grub2.orig/util/hostfs.c	2007-08-02 19:24:06.000000000 +0200
+> +++ grub2/util/hostfs.c	2007-11-02 21:31:37.703125000 +0100
+> @@ -25,6 +25,29 @@
+>  #include <dirent.h>
+>  #include <stdio.h>
+>  
+> +
+> +#ifndef DT_DIR
+> +/* dirent.d_type is a BSD extension, not part of POSIX */
+> +#include <sys/stat.h>
+> +#include <string.h>
+> +
+> +static int
+> +is_dir(const char *path, const char *name)
+
+is_dir (
+
+> +{
+> +  int len1 = strlen(path), len2 = strlen(name);
+
+Please split this up.  Or even better use separate declarations and
+code.
+
+> +  char pathname[len1+1+len2+1+13];
+
+Please add spaces around binary operators.
+
+> +  struct stat st;
+> +  strcpy (pathname, path);
+
+Please add more blank lines between your code to make it easier to
+read. :-)
+
+> +  /* Avoid UNC-path "//name" on Cygwin */
+
+".  " like explained in a previous email.
+
+> +  if (len1 > 0 && pathname[len1-1] != '/')
+> +    strcat (pathname, "/");
+> +  strcat (pathname, name);
+> +  if (stat (pathname, &st))
+> +    return 0;
+> +  return S_ISDIR(st.st_mode);
+> +}
+> +#endif
+
+Why can't you just use S_ISDIR?
+
+>  static grub_err_t
+>  grub_hostfs_dir (grub_device_t device, const char *path, 
+>  		 int (*hook) (const char *filename, int dir))
+> @@ -48,7 +71,11 @@ grub_hostfs_dir (grub_device_t device, c
+>        if (! de)
+>  	break;
+>  
+> +#ifdef DT_DIR
+>        hook (de->d_name, de->d_type == DT_DIR);
+> +#else
+> +      hook (de->d_name, is_dir(path, de->d_name));
+> +#endif
+>      }
+>  
+>    closedir (dir);
+> @@ -81,6 +108,7 @@ grub_hostfs_read (grub_file_t file, char
+>    FILE *f;
+>  
+>    f = (FILE *) file->data;
+> +  fseek (f, file->offset, SEEK_SET);
+>    int s= fread (buf, 1, len, f);
+
+"int s = "
+
+>    return s;
+> @@ -101,6 +129,7 @@ static grub_err_t
+>  grub_hostfs_label (grub_device_t device __attribute ((unused)),
+>  		   char **label __attribute ((unused)))
+>  {
+> +  *label = 0;
+>    return GRUB_ERR_NONE;
 >  }
 >  
-> +/* Check memory address */
-
-Please have a look at the GNU Coding Standards.
-
-For comments, please use proper interpunction, so end with a `.'.
-After the `.', please add two spaces before ending the comment or
-before starting a new sentence.
-
-> +static int
-> +addr_is_valid (grub_addr_t addr)
-> +{
-> +  volatile unsigned char * p = (volatile unsigned char *)addr;
-
-Why volatile?  I have the feeling it is not needed.
-
-> +  unsigned char x, y;
-> +  x = *p;
-> +  *p = x ^ 0xcf;
-> +  y = *p;
-> +  *p = x;
-> +  return y == (x ^ 0xcf);
-> +}
-
-Can you add some comments to this function?  It is not obvious when
-and why an address is/isn't valid.
-
->  /* Add a memory region.  */
->  static void
->  add_mem_region (grub_addr_t addr, grub_size_t size)
-> @@ -91,6 +104,9 @@ add_mem_region (grub_addr_t addr, grub_s
->      /* Ignore.  */
->      return;
->  
-> +  if (!(addr + size > addr && addr_is_valid (addr) && addr_is_valid (addr+size-1)))
-> +    grub_fatal ("invalid memory region %p - %p", (char*)addr, (char*)addr+size-1);
-
-Please use more spaces:
-
-(char *) addr + size - 1
-
-So a space around binary operators.
-
->    mem_regions[num_regions].addr = addr;
->    mem_regions[num_regions].size = size;
->    num_regions++;
-> @@ -199,13 +215,8 @@ grub_machine_init (void)
->  
->        if (eisa_mmap)
->  	{
-> -	  if ((eisa_mmap & 0xFFFF) == 0x3C00)
-> -	    add_mem_region (0x100000, (eisa_mmap << 16) + 0x100000 * 15);
-> -	  else
-> -	    {
-> -	      add_mem_region (0x100000, (eisa_mmap & 0xFFFF) << 10);
-> -	      add_mem_region (0x1000000, eisa_mmap << 16);
-> -	    }
-> +	  add_mem_region (0x100000, (eisa_mmap & 0xFFFF) << 10);
-> +	  add_mem_region (0x1000000, eisa_mmap & ~0xFFFF);
->  	}
->        else
->  	add_mem_region (0x100000, grub_get_memsize (1) << 10);
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
