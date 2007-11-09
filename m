@@ -1,43 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IqExs-0004lK-K1
-	for mharc-grub-devel@gnu.org; Thu, 08 Nov 2007 16:31:04 -0500
+	id 1IqULk-0006CK-T1
+	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 08:56:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqExr-0004ij-7T
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 16:31:03 -0500
+	id 1IqULj-0006BE-32
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 08:56:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqExp-0004fW-SJ
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 16:31:02 -0500
+	id 1IqULh-00069a-JP
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 08:56:42 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqExp-0004fK-JS
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 16:31:01 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IqExp-0003vB-BS
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 16:31:01 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IqExn-0000F8-2f
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 22:30:59 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IqExa-0001J1-QQ
-	for grub-devel@gnu.org; Thu, 08 Nov 2007 22:30:46 +0100
-Date: Thu, 8 Nov 2007 22:30:46 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IqULh-00069Q-BE
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 08:56:41 -0500
+Received: from smtp-vbr3.xs4all.nl ([194.109.24.23])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1IqULg-00088b-NM
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 08:56:41 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id lA9DucPJ005291
+	for <grub-devel@gnu.org>; Fri, 9 Nov 2007 14:56:39 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071108213046.GA4755@thorin>
-References: <20071107205340.GA16687@thorin>
-	<9f50a7a00711071802j2854e42fq300f8ed380317716@mail.gmail.com>
+References: <1Ihl95-0ez6x60@fwd32.aul.t-online.de>
+	<20071020233721.GA9939@thorin> <471B4EFB.6020009@t-online.de>
+	<471B518A.8070607@nic.fi> <471B5966.4090906@t-online.de>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Fri, 09 Nov 2007 14:57:10 +0100
+In-Reply-To: <471B5966.4090906@t-online.de> (Christian Franke's message of
+	"Sun, 21 Oct 2007 15:51:34 +0200")
+Message-ID: <87lk97msi1.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9f50a7a00711071802j2854e42fq300f8ed380317716@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Microsoft discourages use of Outlook.
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] fix serial console on LinuxBIOS
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] grub2 for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,57 +47,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Nov 2007 21:31:03 -0000
+X-List-Received-Date: Fri, 09 Nov 2007 13:56:43 -0000
 
-On Wed, Nov 07, 2007 at 08:02:28PM -0600, Jerone Young wrote:
-> Does Linux bios only allow for two serial ports?
+Christian Franke <Christian.Franke@t-online.de> writes:
 
-I think the PC/AT architecture is limited to 2 serial ports.  Anyway,
-LinuxBIOS does nothing to "allow" their use; it just initialises some
-hardware and hands out control to GRUB in a non-intrusive manner.
+Hi,
 
-> Are theres ports
-> addresses hard coded into
-> Linux BIOS?
+[...]
 
-Yes.  What is not hardcoded is the com1 vs com2 choice (chosen at build
-time).  But that's a separate issue.
+>> I see... Actually this patch has to be splitted to multiple different
+>> patches as not all changes seem to be related to Cygwin building. And it
+>> makes it much easier to get approved in smaller slices. And for each
+>> patch, describe in email why did you made changes related to patch. I
+>> see that there are some good changes that should be applied whether it
+>> is for cygwin build or not. But lets keep their commenting to single
+>> features (patches) :)
+>>
+>>
+> Agree.
+>
+> Busy with other projects, I decided to "release early" in one large patch.
+> If desired, I can send smaller patches in 2-3 weeks or so.
+>
+> Meantime, comments on the large patch are appreciated.
 
-> I also creating all the machine.h for one ifdef is a little much. But
-> it may be needed.
+You also sent in some small patches.  Can I assume that they replace
+this patch?
 
-Well, if it was only serial.c I wouldn't propose it.  But not having these
-macros makes us add new one-line files every once in a while, which I
-think would be good to avoid.
+--
+Marco
 
-> The
-> ifdef in serial.c should be changed to
-> 
-> #ifdef GRUB_MACHINE_LINUXBIOS
-> <then do this>
-> #else
-> <do what everyone else does>
-
-It's not really LinuxBIOS-specific.  There's a (PC) BIOS-specific way,
-which is reading ((short *) 0x400), and a generic one which is hardcoding
-the information.
-
-> Also what I don't understand about the current code is that it only
-> allows for serial ports
-> that have address 0x0400 and above (I'm guessing that is the c
-> trickery that is going on
-> here) when using addr[unit]. And you declare addr is 0x0400.
-
-No, you missread it.  On BIOS, there's an array of 16-bit addresses at
-0x400 (memory space).  On other platforms, we just declare the array in
-our code instead (interestingly, the size of the whole array is the
-same as the size of a pointer to 0x400 :-)).
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
 
 
