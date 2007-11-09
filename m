@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IqapO-0007U1-4s
-	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 15:51:46 -0500
+	id 1IqauO-0000Jo-VL
+	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 15:56:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqapM-0007RU-Sm
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 15:51:44 -0500
+	id 1IqauN-0000Ja-Nt
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 15:56:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqapJ-0007Ip-9h
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 15:51:44 -0500
+	id 1IqauL-0000JL-C5
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 15:56:54 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqapJ-0007Ij-5E
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 15:51:41 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IqauL-0000JI-3O
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 15:56:53 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IqapI-0005Dy-P1
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 15:51:40 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IqauK-0006e2-Tg
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 15:56:53 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IqapG-0002T7-Nq
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 21:51:39 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IqauJ-0002TM-Do
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 21:56:51 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Iqap3-0006Af-9O
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 21:51:25 +0100
-Date: Fri, 9 Nov 2007 21:51:25 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1Iqau6-0006Dd-Ir
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 21:56:38 +0100
+Date: Fri, 9 Nov 2007 21:56:38 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071109205125.GA23437@thorin>
-References: <471E4628.9030706@t-online.de>
+Message-ID: <20071109205638.GB23437@thorin>
+References: <4720F3CA.7070804@t-online.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <471E4628.9030706@t-online.de>
+In-Reply-To: <4720F3CA.7070804@t-online.de>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Fix eisa_mmap evaluation, add memory existence check
+Subject: Re: [PATCH] Add host open devicename check
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,36 +49,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Nov 2007 20:51:45 -0000
+X-List-Received-Date: Fri, 09 Nov 2007 20:56:55 -0000
 
-On Tue, Oct 23, 2007 at 09:06:16PM +0200, Christian Franke wrote:
-> +/* Check memory address */
-> +static int
-> +addr_is_valid (grub_addr_t addr)
-> +{
-> +  volatile unsigned char * p = (volatile unsigned char *)addr;
-> +  unsigned char x, y;
-> +  x = *p;
-> +  *p = x ^ 0xcf;
-> +  y = *p;
-> +  *p = x;
-> +  return y == (x ^ 0xcf);
-> +}
+On Thu, Oct 25, 2007 at 09:51:38PM +0200, Christian Franke wrote:
+>  static grub_err_t
+> -grub_host_open (const char *name __attribute((unused)), grub_disk_t disk)
+> +grub_host_open (const char *name, grub_disk_t disk)
+>  {
+> +  if (grub_strcmp(name, "host"))
+> +      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a host disk");
 > +
 
-I have a feeling this might be dangerous.  Any comments on the warnings
-listed here:
-
-  http://www.osdev.org/wiki/How_Do_I_Determine_The_Amount_Of_RAM#Counting_RAM_by_direct_probing
-
-  ?
-
-Specially the bit about memory-mapped PCI.
-
-Besides, if we really want it, perhaps it should be in a separate file so that
-other ports can use it if it's needed ?
-
-Ah, and why 0xcf instead of 0xff ?
+I would test for (disk->id == GRUB_DISK_DEVICE_HOST_ID) instead.  Faster,
+and also cleaner/simpler IMHO.
 
 -- 
 Robert Millan
