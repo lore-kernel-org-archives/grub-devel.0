@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IqVbO-0003ok-0b
-	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 10:16:58 -0500
+	id 1IqVeZ-000757-3s
+	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 10:20:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqVbM-0003oc-9b
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:16:56 -0500
+	id 1IqVeW-00073k-RK
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:20:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqVbJ-0003lz-II
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:16:55 -0500
+	id 1IqVeU-0006zp-6E
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:20:12 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqVbJ-0003lk-AD
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:16:53 -0500
-Received: from smtp-vbr6.xs4all.nl ([194.109.24.26])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IqVeU-0006zj-3w
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:20:10 -0500
+Received: from smtp-vbr2.xs4all.nl ([194.109.24.22])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1IqVbI-0003kS-Vz
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:16:53 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1IqVeT-0004TZ-PK
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:20:10 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id lA9FGp3G087808
-	for <grub-devel@gnu.org>; Fri, 9 Nov 2007 16:16:52 +0100 (CET)
+	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id lA9FK8dW052999
+	for <grub-devel@gnu.org>; Fri, 9 Nov 2007 16:20:09 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <472B9CBF.9030702@t-online.de>
+References: <473230F2.6040305@t-online.de>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 09 Nov 2007 16:17:23 +0100
-In-Reply-To: <472B9CBF.9030702@t-online.de> (Christian Franke's message of
-	"Fri, 02 Nov 2007 22:55:11 +0100")
-Message-ID: <87ir4bla7w.fsf@xs4all.nl>
+Date: Fri, 09 Nov 2007 16:20:39 +0100
+In-Reply-To: <473230F2.6040305@t-online.de> (Christian Franke's message of
+	"Wed, 07 Nov 2007 22:41:06 +0100")
+Message-ID: <87ejezla2g.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Fix grub-emu curses KEY_* mapping
+Subject: Re: [PATCH] Avoid crash on empty menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,62 +45,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Nov 2007 15:16:56 -0000
+X-List-Received-Date: Fri, 09 Nov 2007 15:20:13 -0000
 
 Christian Franke <Christian.Franke@t-online.de> writes:
 
-> Curses function keys do not work in grub-emu, this patch fixes this in
-> grub_ncurses_getkey().
+> If grub.cfg does not contain any valid menuentry statements, an empty
+> menu is opened.
+> grub-emu crashes (and real grub behaves "interesting") if the first
+> entry is selected.
+>
+> The attached patch adds the missing nullptr checks.
+>
+> An alternative would be to treat an empty menu as a syntax error in
+> main.c::read_config_file(), at least if !nested.
 
-Ha!  I once noticed this and forgot to document this bug :(
+Right, perhaps.  But for now this is sufficient as it fixes a very
+annoying bug :-)
 
-> Another approach would be to remove the scancode translation in
-> grub_console_getkey(), and check for GRUB_CONSOLE_KEY_* in
-> grub_cmdline_get() instead. The GRUB_CONSOLE_KEY_* definitions are
-> already platform specific.
-
-Yes, this is really weird!  All archs define these macros and expect
-for i386-pc none of them are used.  I actually wonder if any of those
-work :-)
-
+> During testing, I found the following issues:
+>
+> - If the file does not exist, read_config_file() produces a memory
+> leak, because newmenu is allocated first.
+>
+> - The commands "source FILE" and "configfile FILE" open a nested
+> normal mode shell (and produce this leak) if the file is missing. An
+> error message should IMO be printed instead.
+>
+> - The sequence "c" -> "rescue" -> "normal" appends the same entries to
+> the existing menu, because the old entry is reused from "menu" data
+> slot.
+>
+> Thanks for any comment.
+>
 > Christian
 >
-> 2007-11-02  Christian Franke  <franke@computer.org>
+> 2007-11-07  Christian Franke  <franke@computer.org>
 >
-> 	* util/console.c (grub_ncurses_getkey): Change curses KEY_* mapping,
-> 	now return control chars instead of GRUB_CONSOLE_KEY_* constants.
-> 	This fixes the problem that function keys did not work in grub-emu.
+> 	* normal/menu.c (menu_run): Check for empty menu to avoid crash.
+> 	(grub_run_menu): Likewise.
 >
 >
-> --- grub2.orig/util/console.c	2007-07-22 01:32:31.000000000 +0200
-> +++ grub2/util/console.c	2007-10-13 16:13:46.000000000 +0200
-> @@ -161,53 +161,59 @@ grub_ncurses_getkey (void)
->        c = getch ();
->      }
+> --- grub2.orig/normal/menu.c	2007-08-20 16:35:20.000000000 +0200
+> +++ grub2/normal/menu.c	2007-11-07 21:57:44.375000000 +0100
+> @@ -412,7 +412,11 @@ run_menu (grub_menu_t menu, int nested)
+>  	      goto refresh;
 >  
-> +  /* XXX: return GRUB_CONSOLE_KEY_* does not work here,
-> +     grub_cmdline_get() does not check for these constants.
-> +     At least on i386-pc, GRUB_CONSOLE_KEY_* are in fact keyboard
-> +     scancodes which are converted into control chars by
-> +     grub_console_getkey(). */
-> +
+>  	    case 'e':
+> -	      grub_menu_entry_run (get_entry (menu, first + offset));
+> +		{
+> +		  grub_menu_entry_t e = get_entry (menu, first + offset);
+> +		  if (e)
+> +		    grub_menu_entry_run (e);
+> +		}
+>  	      goto refresh;
+>  	      
+>  	    default:
+> @@ -451,10 +455,13 @@ grub_menu_run (grub_menu_t menu, int nes
+>        if (boot_entry < 0)
+>  	break;
+>  
+> +      e = get_entry (menu, boot_entry);
+> +      if (! e)
+> +	continue; /* menu is empty */
 
-I do not think this comment is needed.  You explained it in the
-email.  I do not like comments that explain why we aren't doing some
-things, it is usually better to explain why we do something if it is a
-hack or not obvious.  In this case I prefer no comment.
+Please use proper interpunctions for comments.
 
->    switch (c)
->      {
->      case KEY_LEFT:
-> -      c = GRUB_CONSOLE_KEY_LEFT;
-> +      c = 2; /*GRUB_CONSOLE_KEY_LEFT*/
->        break;
+>        grub_cls ();
+>        grub_setcursor (1);
+>  
+> -      e = get_entry (menu, boot_entry);
+>        grub_printf ("  Booting \'%s\'\n\n", e->title);
+>    
+>        run_menu_entry (e);
 
-Please just remove the comment.  As this appears to be wrong anyways
-:-)
-
-Thanks,
+--
 Marco
 
 
