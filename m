@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IqVP9-0001fN-RE
-	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 10:04:19 -0500
+	id 1IqVS3-0004ud-4I
+	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 10:07:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqVP8-0001df-Sc
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:04:18 -0500
+	id 1IqVS1-0004sL-Ip
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:07:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqVP5-0001Xp-51
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:04:18 -0500
+	id 1IqVRz-0004pe-VT
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:07:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqVP5-0001Xj-11
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:04:15 -0500
-Received: from smtp-vbr4.xs4all.nl ([194.109.24.24])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IqVRz-0004pR-9u
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:07:15 -0500
+Received: from mailout10.sul.t-online.de ([194.25.134.21]
+	helo=mailout10.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1IqVP4-0000nL-Hj
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:04:14 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr4.xs4all.nl (8.13.8/8.13.8) with ESMTP id lA9F4DYD057480
-	for <grub-devel@gnu.org>; Fri, 9 Nov 2007 16:04:13 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4720F3CA.7070804@t-online.de>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 09 Nov 2007 16:04:44 +0100
-In-Reply-To: <4720F3CA.7070804@t-online.de> (Christian Franke's message of
-	"Thu, 25 Oct 2007 21:51:38 +0200")
-Message-ID: <87zlxnlasz.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <Christian.Franke@t-online.de>) id 1IqVRy-0001UI-Us
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 10:07:15 -0500
+Received: from fwd33.aul.t-online.de by mailout10.sul.t-online.com with smtp 
+	id 1IqVRx-0007n3-00; Fri, 09 Nov 2007 16:07:13 +0100
+Received: from localhost
+	(Tn4I-6ZZQhOP7NaG98jB5cCB-yHDU6NUBQrq2TpiMxMZSRmQy4SrpAND63yjrQaZ7l@[172.20.101.250])
+	by fwd33.aul.t-online.de
+	with esmtp id 1IqVRl-08JahU0; Fri, 9 Nov 2007 16:07:01 +0100
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Add host open devicename check
+In-Reply-To: <87lk97msi1.fsf@xs4all.nl>
+References: <1Ihl95-0ez6x60@fwd32.aul.t-online.de>
+	<20071020233721.GA9939@thorin> <471B4EFB.6020009@t-online.de>
+	<471B518A.8070607@nic.fi> <471B5966.4090906@t-online.de>
+	<87lk97msi1.fsf@xs4all.nl>
+Date: Fri, 09 Nov 2007 16:07:01 +0100
+To: grub-devel@gnu.org
+X-UMS: email
+X-Mailer: TOI Kommunikationscenter V9-0-8
+From: "Christian Franke" <Christian.Franke@t-online.de>
+Content-Type: text/plain; charset="ISO-8859-1"
+Content-Transfer-Encoding: 7bit
+Message-ID: <1IqVRl-08JahU0@fwd33.aul.t-online.de>
+X-ID: Tn4I-6ZZQhOP7NaG98jB5cCB-yHDU6NUBQrq2TpiMxMZSRmQy4SrpAND63yjrQaZ7l@t-dialin.net
+X-TOI-MSGID: 5c7e73a0-f69d-486a-aadd-55d6766d1e4c
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] grub2 for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,40 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Nov 2007 15:04:19 -0000
+X-List-Received-Date: Fri, 09 Nov 2007 15:07:17 -0000
 
-Christian Franke <Christian.Franke@t-online.de> writes:
+Hi,
 
-> grub-emu ls command does not list any partitions.
->
-> Device scan in grub_disk_open() stops early because grub_host_open()
-> returns success on all device names.
->
-> Christian
->
-> 2007-10-25  Christian Franke  <franke@computer.org>
->
-> 	* disk/host.c (grub_host_open): Add check for "host". This fixes
-> 	the problem that grub-emu does not find partitions.
+Marco Gerards wrote:
+> > ...
+> > Busy with other projects, I decided to "release early" in one large
+> > patch.
+> > If desired, I can send smaller patches in 2-3 weeks or so.
+> > 
+> > Meantime, comments on the large patch are appreciated.
+> > 
+> 
+> You also sent in some small patches.  Can I assume that they replace
+> this patch?
+> 
+> 
 
-Please mention the attribute change.
+Yes, they will replace this patch. I sent the more general (not
+"Cygwin-only") changes first.
 
-> --- grub2.orig/disk/host.c	2007-08-02 19:24:05.000000000 +0200
-> +++ grub2/disk/host.c	2007-10-13 15:11:18.000000000 +0200
-> @@ -34,8 +34,11 @@ grub_host_iterate (int (*hook) (const ch
->  }
->  
->  static grub_err_t
-> -grub_host_open (const char *name __attribute((unused)), grub_disk_t disk)
-> +grub_host_open (const char *name, grub_disk_t disk)
->  {
-> +  if (grub_strcmp(name, "host"))
-> +      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a host disk");
+Christian
 
-Please add a space after the function name and before the "(".
 
---
-Marco
 
 
 
