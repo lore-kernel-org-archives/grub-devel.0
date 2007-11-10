@@ -1,49 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IqwC8-0000o6-PD
-	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 14:40:40 -0500
+	id 1IqwLB-00021s-FH
+	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 14:50:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqwC7-0000nB-26
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:40:39 -0500
+	id 1IqwL9-0001zV-Aj
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:49:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqwC2-0000jP-CB
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:40:38 -0500
+	id 1IqwL7-0001ye-PN
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:49:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqwC1-0000jB-SI
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:40:33 -0500
-Received: from flatline.sindominio.net ([82.144.4.26])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1IqwC1-0001yq-Fh
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:40:33 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id 6B3BEA0A43CB
-	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 20:40:31 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id wDOZ0LdliTEk for <grub-devel@gnu.org>;
-	Sat, 10 Nov 2007 20:40:28 +0100 (CET)
-Received: from nubol.oskuro.net (17.pool85-52-167.static.orange.es
-	[85.52.167.17])
-	by flatline.sindominio.net (Postfix) with ESMTP id D55A6A06D9C1
-	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 20:40:27 +0100 (CET)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id 842B670A746; Sat, 10 Nov 2007 20:40:26 +0100 (CET)
-Date: Sat, 10 Nov 2007 20:40:26 +0100
-From: Jordi Mallach <jordi@gnu.org>
-To: grub-devel@gnu.org
-Message-ID: <20071110194026.GA22931@nubol.oskuro.net>
-References: <87hcjuc7gw.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IqwL7-0001yT-I4
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:49:57 -0500
+Received: from nz-out-0506.google.com ([64.233.162.231])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <gregg.drwho8@gmail.com>) id 1IqwL7-00053M-6J
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:49:57 -0500
+Received: by nz-out-0506.google.com with SMTP id f1so650528nzc
+	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 11:49:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=8nqUMEtwgcxBqyaV3sexWwFW7pHC7XvjG/HB6iePEps=;
+	b=e27+deXWSekOrWL4Ekuty5YlLr5zzolZtTc1sKrYgRVhnV5OlyChnHY+Jt4EzliUwzwYP+BH88zTWhfocv3xUp+celi/LDuV9iY8nzwhQnRgwn5Mz62abDmKeDQZ41wyLyY0nr4Xra+07mdJP1b3TMq4U6anVQRuRf7UVwDQkUs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=UUlDG9rYu3uK2ed4eY+M/m67HJoxpsY+4OdOyrO3LrKYa3YXDef4RgcXE98VmYSF9zwU/jeaDJqhaNZ8w6KeYhKjYfBRWKq9DD6a51ALI2K8IUhpIy0Yg1j3ucTXOKi0J/Q8a2NWVtAsYYflxzRG7cP+cf5R1eqt+ZLZCH9I1x0=
+Received: by 10.142.237.20 with SMTP id k20mr819599wfh.1194724194881;
+	Sat, 10 Nov 2007 11:49:54 -0800 (PST)
+Received: by 10.142.90.12 with HTTP; Sat, 10 Nov 2007 11:49:54 -0800 (PST)
+Message-ID: <18d205ed0711101149m6cee5e8bg628a705a2979fd0d@mail.gmail.com>
+Date: Sat, 10 Nov 2007 14:49:54 -0500
+From: "Gregg Levine" <gregg.drwho8@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87ir4aaqlw.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <87hcjuc7gw.fsf@xs4all.nl>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.22-3-k7 i686)
-User-Agent: Mutt/1.5.17 (2007-11-01)
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: GRUB 2 development
+References: <20070703175316.GA2306@ws3.vdp.com> <87ps2kfuza.fsf@xs4all.nl>
+	<20070722155546.GB2272@ws3.vdp.com> <87bqe4csu9.fsf@xs4all.nl>
+	<20070722163452.GA2311@ws3.vdp.com> <87ir4aaqlw.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Standalone problem to test syntax rules
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,33 +52,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Nov 2007 19:40:39 -0000
+X-List-Received-Date: Sat, 10 Nov 2007 19:49:59 -0000
 
-On Sat, Nov 10, 2007 at 06:53:51PM +0100, Marco Gerards wrote:
-> Hopefully we can start using a bug tracker soon.  There are many that
-> are good.  In my opinion the mailinglist and wiki doesn't work for us
-> anymore.
->=20
-> If we have a bug tracker, bugs and patches won't be forgotted until we
-> actively close them.  This will fix a serious problem in GRUB
-> development.  At the moment I am a bit more active.  But I can not
-> promise if I can keep being this active...
->=20
-> Many projects use bugzilla.  Perhaps it isn't perfect, but it does
-> what I want.  I just do not have the resources to set that up.
-> Perhaps someone else knows something better.
+On Nov 10, 2007 1:43 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> Bean <bean123ch@gmail.com> writes:
+>
+> >> In the tarball?
+> >
+> > Yes.
+>
+> Could you send the files to the list as attachments?  Or whatever is
+> relevant.  tarballs on a mailinglist are very inconvenient. :-/
+>
+> --
+> Marco
+>
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Have you considered using Trac? It's way lighter than bugzilla, and
-offers a few other simple features that could ease this project's
-management. Finding a place to host trac.enbug.org or whatever domain
-would be trivial.
+Hello!
+I agree! Those things on a list are driving people that way on the
+LinuxBIOS list. While I won't name names, I can tell that the
+responsible party is leaning towards conventional patches.
 
-http://trac.edgewall.org/
-
-Jordi
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
+There is as it happens a number of places where a blob can be stored
+for access by us, should you not be able to host them locally. Of
+course I can't recall them, but certainly someone on this list can do
+that.
+-- 
+Gregg C Levine gregg.drwho8@gmail.com
+"This signature was once found posting rude
+ messages in English in the Moscow subway."
 
 
