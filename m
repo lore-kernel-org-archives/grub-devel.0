@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IqsDC-0005hV-59
-	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 10:25:30 -0500
+	id 1IqsEW-00082W-Bk
+	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 10:26:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqsDA-0005du-9p
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 10:25:28 -0500
+	id 1IqsEU-0007yT-4l
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 10:26:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqsD8-0005Zy-Hx
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 10:25:27 -0500
+	id 1IqsET-0007wc-3z
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 10:26:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqsD8-0005Zb-Cy
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 10:25:26 -0500
-Received: from smtp-vbr11.xs4all.nl ([194.109.24.31])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IqsES-0007wN-Qy
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 10:26:48 -0500
+Received: from mailout09.sul.t-online.de ([194.25.134.84]
+	helo=mailout09.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1IqsD8-0001vQ-0B
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 10:25:26 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAAFPMVc094260
-	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 16:25:22 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <472B9CBF.9030702@t-online.de> <87ir4bla7w.fsf@xs4all.nl>
-	<4735AD9B.5090401@t-online.de>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 10 Nov 2007 16:25:56 +0100
-In-Reply-To: <4735AD9B.5090401@t-online.de> (Christian Franke's message of
-	"Sat, 10 Nov 2007 14:09:47 +0100")
-Message-ID: <87y7d6i0l7.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <Christian.Franke@t-online.de>) id 1IqsES-0002LH-B3
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 10:26:48 -0500
+Received: from fwd32.aul.t-online.de by mailout09.sul.t-online.com with smtp 
+	id 1IqsEQ-0001ox-05; Sat, 10 Nov 2007 16:26:46 +0100
+Received: from [10.3.2.2]
+	(ZSbMZEZXghUxqkxTRePKEU7OQQmF4uZhrfQ7-Q5FxeU9coEUwJYgyOPhfRKqsfmwNp@[217.235.232.217])
+	by fwd32.aul.t-online.de
+	with esmtp id 1IqsEL-0IVm8e0; Sat, 10 Nov 2007 16:26:41 +0100
+Message-ID: <4735CDA9.4060501@t-online.de>
+Date: Sat, 10 Nov 2007 16:26:33 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Fix grub-emu curses KEY_* mapping
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="------------090603080601050501050402"
+X-ID: ZSbMZEZXghUxqkxTRePKEU7OQQmF4uZhrfQ7-Q5FxeU9coEUwJYgyOPhfRKqsfmwNp
+X-TOI-MSGID: 26e43b82-45e7-4396-ba23-5ee31152f91d
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: [PATCH] Use getopt_long() instead of argp_parse() in grub-emu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,87 +45,253 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Nov 2007 15:25:28 -0000
+X-List-Received-Date: Sat, 10 Nov 2007 15:26:50 -0000
 
-Christian Franke <Christian.Franke@t-online.de> writes:
+This is a multi-part message in MIME format.
+--------------090603080601050501050402
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> Marco Gerards wrote:
->
->> Christian Franke <Christian.Franke@t-online.de> writes:
->>
->>> Curses function keys do not work in grub-emu, this patch fixes this in
->>> grub_ncurses_getkey().
->>>
->>
->> Ha!  I once noticed this and forgot to document this bug :(
->>
->>
->>> Another approach would be to remove the scancode translation in
->>> grub_console_getkey(), and check for GRUB_CONSOLE_KEY_* in
->>> grub_cmdline_get() instead. The GRUB_CONSOLE_KEY_* definitions are
->>> already platform specific.
->>>
->>
->> Yes, this is really weird!  All archs define these macros and expect
->> for i386-pc none of them are used.  I actually wonder if any of those
->> work :-)
->>
->>
->
-> Even on i386-pc, GRUB_CONSOLE_KEY_* are only used once in the
-> translation table of grub_console_getkey(). The defines are not part
-> of the console interface definition.
->
-> I would suggest to remove the defines from all
-> include/grub/PLATFORM/console.h. The GRUB_CONSOLE_KEY_* in
-> i386/pc/startup.S can be replaced with the constants itself.
+Unlike the other GRUB2 utils, grub-emu uses the glibc extension 
+argp_parse(). It is unavailable on Cygwin, which might also be the case 
+for other platforms where glibc is not the native runtime.
 
-The other definitions have to be used.  I do not like using constant
-values in asm/C code, instead I like using macros for this because in
-that case its meaning is obvious.
+This patch changes this back to the more traditional getopt_long().
 
->>> ...
->>>  +  /* XXX: return GRUB_CONSOLE_KEY_* does not work here,
->>> +     grub_cmdline_get() does not check for these constants.
->>> +     At least on i386-pc, GRUB_CONSOLE_KEY_* are in fact keyboard
->>> +     scancodes which are converted into control chars by
->>> +     grub_console_getkey(). */
->>> +
->>>
->>
->> I do not think this comment is needed.  You explained it in the
->> email.  I do not like comments that explain why we aren't doing some
->> things, it is usually better to explain why we do something if it is a
->> hack or not obvious.  In this case I prefer no comment.
->>
->>
->>>    switch (c)
->>>      {
->>>      case KEY_LEFT:
->>> -      c = GRUB_CONSOLE_KEY_LEFT;
->>> +      c = 2; /*GRUB_CONSOLE_KEY_LEFT*/
->>>        break;
->>>
->>
->> Please just remove the comment.  As this appears to be wrong anyways
->> :-)
->>
->>
->
-> Done.
->
-> Christian
->
-> 2007-11-10  Christian Franke  <franke@computer.org>
->
-> 	* util/console.c (grub_ncurses_getkey): Change curses KEY_* mapping,
-> 	now return control chars instead of GRUB_CONSOLE_KEY_* constants.
-> 	This fixes the problem that function keys did not work in grub-emu.
+It also fixes the syntax of the path prefix.
 
-This looks fine to me.  Now we have to wait for the paperwork :-/
+Christian
 
---
-Marco
+2007-11-10  Christian Franke  <franke@computer.org>
 
+	* util/grub-emu.c: Replace argp.h by getopt.h.
+	(parse_opt): Remove.
+	(usage): New function.
+	(main): Replace argp_parse() by getopt_long().
+	Rename argument variables accordingly.
+	Add missing "(...)" for root_dev in prefix.
+
+
+
+--------------090603080601050501050402
+Content-Type: text/x-patch;
+ name="grub2-emu-getopt.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="grub2-emu-getopt.patch"
+
+--- grub2.orig/util/grub-emu.c	2007-08-02 19:24:06.000000000 +0200
++++ grub2/util/grub-emu.c	2007-11-10 16:05:26.843750000 +0100
+@@ -18,7 +18,7 @@
+ 
+ #include <stdlib.h>
+ #include <sys/stat.h>
+-#include <argp.h>
++#include <getopt.h>
+ #include <string.h>
+ #include <signal.h>
+ #include <sys/types.h>
+@@ -90,104 +90,115 @@ grub_machine_fini (void)
+ }
+ 
+ 
+-const char *argp_program_version = PACKAGE_STRING;
+-const char *argp_program_bug_address = PACKAGE_BUGREPORT;
+-static char doc[] = "GRUB emulator";
+-
+-static struct argp_option options[] = {
+-  {"root-device", 'r', "DEV",  0, "use DEV as the root device [default=guessed]", 0},
+-  {"device-map",  'm', "FILE", 0, "use FILE as the device map", 0},
+-  {"directory",   'd', "DIR",  0, "use GRUB files in the directory DIR", 0},
+-  {"verbose",     'v', 0     , 0, "print verbose messages", 0},
+-  {"hold",        'H', "SECONDS", OPTION_ARG_OPTIONAL, "wait until a debugger will attach", 0},
+-  { 0, 0, 0, 0, 0, 0 }
+-};
+-
+-struct arguments
+-{
+-  char *root_dev;
+-  char *dev_map;
+-  char *dir;
+-  int hold;
+-};
+-
+-static error_t
+-parse_opt (int key, char *arg, struct argp_state *state)
+-{
+-  struct arguments *args = state->input;
+-  
+-  switch (key)
+-    {
+-    case 'r':
+-      args->root_dev = arg;
+-      break;
+-    case 'd':
+-      args->dir = arg;
+-      break;
+-    case 'm':
+-      args->dev_map = arg;
+-      break;
+-    case 'v':
+-      verbosity++;
+-      break;
+-    case 'H':
+-      args->hold = arg ? atoi (arg) : -1;
+-      break;
+-    case ARGP_KEY_END:
+-      break;
+-    default:
+-      return ARGP_ERR_UNKNOWN;
+-    }
+-  return 0;
++static struct option options[] =
++  {
++    {"root-device", required_argument, 0, 'r'},
++    {"device-map", required_argument, 0, 'm'},
++    {"directory", required_argument, 0, 'd'},
++    {"hold", optional_argument, 0, 'H'},
++    {"help", no_argument, 0, 'h'},
++    {"version", no_argument, 0, 'V'},
++    {"verbose", no_argument, 0, 'v'},
++    { 0, 0, 0, 0 }
++  };
++
++static int 
++usage (int status)
++{
++  if (status)
++    fprintf (stderr,
++	     "Try ``grub-emu --help'' for more information.\n");
++  else
++    printf (
++      "Usage: grub-emu [OPTION]...\n"
++      "\n"
++      "GRUB emulator.\n"
++      "\n"
++      "  -r, --root-device=DEV     use DEV as the root device [default=guessed]\n"
++      "  -m, --device-map=FILE     use FILE as the device map [default=%s]\n"
++      "  -d, --directory=DIR       use GRUB files in the directory DIR [default=%s]\n"
++      "  -v, --verbose             print verbose messages\n"
++      "  -H, --hold[=SECONDS]      wait until a debugger will attach\n"
++      "  -h, --help                display this message and exit\n"
++      "  -V, --version             print version information and exit\n"
++      "\n"
++      "Report bugs to <%s>.\n", DEFAULT_DEVICE_MAP, DEFAULT_DIRECTORY, PACKAGE_BUGREPORT);
++  return status;
+ }
+-
+-static struct argp argp = {options, parse_opt, 0, doc, 0, 0, 0};
+ 
+ 
+ int
+ main (int argc, char *argv[])
+ {
+-  char *dir;
+-  
+-  struct arguments args =
+-    {
+-      .dir = DEFAULT_DIRECTORY,
+-      .dev_map = DEFAULT_DEVICE_MAP,
+-      .hold = 0
+-    };
++  char *root_dev = 0;
++  char *dir = DEFAULT_DIRECTORY;
++  char *dev_map = DEFAULT_DEVICE_MAP;
++  volatile int hold = 0;
++  int opt;
+   
+   progname = "grub-emu";
+-  
+-  argp_parse (&argp, argc, argv, 0, 0, &args);
++
++  while ((opt = getopt_long (argc, argv, "r:d:m:vH:hV", options, 0)) != -1)
++    switch (opt)
++      {
++      case 'r':
++        root_dev = optarg;
++        break;
++      case 'd':
++        dir = optarg;
++        break;
++      case 'm':
++        dev_map = optarg;
++        break;
++      case 'v':
++        verbosity++;
++        break;
++      case 'H':
++        hold = (optarg ? atoi (optarg) : -1);
++        break;
++      case 'h':
++        return usage (0);
++      case 'V':
++        printf ("%s (%s) %s\n", progname, PACKAGE_NAME, PACKAGE_VERSION);
++        return 0;
++      default:
++        return usage (1);
++      }
++
++  if (optind < argc)
++    {
++      fprintf (stderr, "Unknown extra argument `%s'.\n", argv[optind]);
++      return usage (1);
++    }
+ 
+   /* Wait until the ARGS.HOLD variable is cleared by an attached debugger. */
+-  if (args.hold && verbosity > 0)
++  if (hold && verbosity > 0)
+     printf ("Run \"gdb %s %d\", and set ARGS.HOLD to zero.\n",
+             progname, (int) getpid ());
+-  while (args.hold)
++  while (hold)
+     {
+-      if (args.hold > 0)
+-        args.hold--;
++      if (hold > 0)
++        hold--;
+ 
+       sleep (1);
+     }
+   
+   /* XXX: This is a bit unportable.  */
+-  grub_util_biosdisk_init (args.dev_map);
++  grub_util_biosdisk_init (dev_map);
+ 
+   grub_hostfs_init ();
+ 
+   grub_init_all ();
+ 
+   /* Make sure that there is a root device.  */
+-  if (! args.root_dev)
++  if (! root_dev)
+     {
+-      char *device_name = grub_guess_root_device (args.dir ? : DEFAULT_DIRECTORY);
++      char *device_name = grub_guess_root_device (dir);
+       if (! device_name)
+-        grub_util_error ("cannot find a device for %s.\n", args.dir ? : DEFAULT_DIRECTORY);
++        grub_util_error ("cannot find a device for %s.\n", dir);
+ 
+-      args.root_dev = grub_util_get_grub_dev (device_name);
+-      if (! args.root_dev)
++      root_dev = grub_util_get_grub_dev (device_name);
++      if (! root_dev)
+ 	{
+ 	  grub_util_info ("guessing the root device failed, because of `%s'",
+ 			  grub_errmsg);
+@@ -195,9 +206,9 @@ main (int argc, char *argv[])
+ 	}
+     }
+ 
+-  dir = grub_get_prefix (args.dir ? : DEFAULT_DIRECTORY);
+-  prefix = xmalloc (strlen (args.root_dev) + strlen (dir) + 1);
+-  sprintf (prefix, "%s%s", args.root_dev, dir);
++  dir = grub_get_prefix (dir);
++  prefix = xmalloc (strlen (root_dev) + 2 + strlen (dir) + 1);
++  sprintf (prefix, "(%s)%s", root_dev, dir);
+   free (dir);
+   
+   /* Start GRUB!  */
+
+--------------090603080601050501050402--
 
 
