@@ -1,42 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iqu4p-0002h4-J0
-	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 12:24:59 -0500
+	id 1Iqu7F-0003NI-Av
+	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 12:27:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Iqu4n-0002gg-T8
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 12:24:57 -0500
+	id 1Iqu7E-0003Mr-9N
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 12:27:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Iqu4h-0002fH-Rq
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 12:24:56 -0500
+	id 1Iqu78-0003LZ-Gm
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 12:27:27 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Iqu4h-0002fE-KK
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 12:24:51 -0500
-Received: from smtp-vbr8.xs4all.nl ([194.109.24.28])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iqu78-0003LU-ER
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 12:27:22 -0500
+Received: from smtp-vbr2.xs4all.nl ([194.109.24.22])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1Iqu4e-0005gb-9V
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 12:24:51 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1Iqu76-0006Xl-1t
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 12:27:22 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAAHOavb062593;
-	Sat, 10 Nov 2007 18:24:36 +0100 (CET)
+	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAAHRBfk044054
+	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 18:27:11 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87vea614n6.fsf@squeak.fifthhorseman.net>
-	<87d4w7ivxd.fsf@squeak.fifthhorseman.net>
-	<20070930160738.GB3955@thorin>
-	<873awueh62.fsf@squeak.fifthhorseman.net>
+References: <20070907082834619024.250426d7@optonline.net>
+	<20070908100925822183.0ef2b076@optonline.net>
+	<20070910141908538291.7eae9060@optonline.net>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 10 Nov 2007 18:25:10 +0100
-In-Reply-To: <873awueh62.fsf@squeak.fifthhorseman.net> (Daniel Kahn Gillmor's
-	message of "Mon, 01 Oct 2007 16:03:33 -0400")
-Message-ID: <87zlxmdnd5.fsf@xs4all.nl>
+Date: Sat, 10 Nov 2007 18:27:45 +0100
+In-Reply-To: <20070910141908538291.7eae9060@optonline.net> (Charles Turner's
+	message of "Mon, 10 Sep 2007 14:19:08 -0400")
+Message-ID: <87ve8adn8u.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Cc: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
-Subject: Re: pxebooting with GRUB 2
+Subject: Re: error: "no free pages available"?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,42 +47,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Nov 2007 17:24:58 -0000
+X-List-Received-Date: Sat, 10 Nov 2007 17:27:28 -0000
 
-Daniel Kahn Gillmor <dkg@fifthhorseman.net> writes:
+Charles Turner <vze26m98@optonline.net> writes:
 
-> On Sun 2007-09-30 12:07:38 -0400, Robert Millan wrote:
+> Wow, tough crowd on this list...
+
+It seemed we all picked the same time to be very busy :-/
+
+> Pursuant to my previous email, I placed grub_printf() statements at 
+> approximately line #351 and #606 in the file loader/i386/efi/linux.c. 
+> That would be where grub_rescue_cmd_linux() and 
+> grub_rescue_cmd_initrd() get their ideas about what initrd_addr_max 
+> should be.
 >
->> WIP.  Check latest mails from Marco on the subject.  He sent patches
->> implementing ethernet infrastructure and requested feedback.
+> In both cases, 0x1fffffff is returned, which is a value carved into the 
+> kernel header of my vmlinuz file. So Grub2 is doing its job, and it 
+> seems there's some conflict between where initrd memory is on my Core 2 
+> Duo MacMini (@ around 1gb), and where the Debian AMD64 
+> vmlinuz-2.6.21-2-686 kernel is saying it can't be found above.
 >
-> Ah, thanks.  Are you referring to this, from two months ago?
+> I don't have any experience compiling the kernel as I've not so far had 
+> a reason to. :-)
 >
->  http://lists.gnu.org/archive/html/grub-devel/2007-08/msg00011.html
->
-> I couldn't find a more recent e-mail.  And though the message suggests
-> that the patchset will be in CVS within a week (i.e. mid-August), it
-> doesn't look merged to me.  i'm looking at CVS HEAD, though -- is
-> there another branch i should be trying?
+> Is initrd_addr_max a configurable piece of the kernel? Again, not 
+> really sure right now where to take this info...
 
-It will be committed soon, now for real ;-)
-
-> I'm not sure what feedback i can give as i'm not a grub developer, and
-> there doesn't appear to be enough in the patch (e.g. no IPv4 support)
-> to make it something i can test as an end user.
-
-No, you are right.  In the current state it will not be very useful.
-I will work on this after dealing with patches that were sent in,
-LinuxBIOS related work and ATA support.
-
-> Marco, can you give another status report on netbooting?
-
-This patch that will be committed soon will be the foundation of
-networking support.  After that I will add IPv4, UDP, TFTP, etc.
+Recently, some patches for EFI were sent in.  Did these fix your
+problem?  If not, please keep poking us... We might wake up ;)
 
 --
 Marco
-
 
 
 
