@@ -1,40 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IqvIG-0002i0-Qj
-	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 13:42:56 -0500
+	id 1IqvW0-0008BF-1m
+	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 13:57:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqvIF-0002eJ-BK
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:42:55 -0500
+	id 1IqvVy-0008BA-2D
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:57:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqvIB-0002Y5-L7
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:42:52 -0500
+	id 1IqvVv-00087y-St
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:57:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqvIB-0002XP-E6
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:42:51 -0500
-Received: from smtp-vbr8.xs4all.nl ([194.109.24.28])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IqvVv-00087K-NU
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:57:03 -0500
+Received: from pne-smtpout4-sn2.hy.skanova.net ([81.228.8.154])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1IqvIA-0007oL-Pi
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:42:51 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAAIgnPZ017744
-	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 19:42:49 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20070703175316.GA2306@ws3.vdp.com> <87ps2kfuza.fsf@xs4all.nl>
-	<20070722155546.GB2272@ws3.vdp.com> <87bqe4csu9.fsf@xs4all.nl>
-	<20070722163452.GA2311@ws3.vdp.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 10 Nov 2007 19:43:23 +0100
-In-Reply-To: <20070722163452.GA2311@ws3.vdp.com> (bean123ch@gmail.com's
-	message of "Mon, 23 Jul 2007 00:34:52 +0800")
-Message-ID: <87ir4aaqlw.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <chaac@nic.fi>) id 1IqvVv-0007Hs-2s
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:57:03 -0500
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn2.hy.skanova.net
+	(7.3.129) id 471A7B0C001234CD for grub-devel@gnu.org;
+	Sat, 10 Nov 2007 19:56:43 +0100
+Message-ID: <4735FE8A.4010507@nic.fi>
+Date: Sat, 10 Nov 2007 20:55:06 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Standalone problem to test syntax rules
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4719265F.6090805@nic.fi> <87ve8aarb8.fsf@xs4all.nl>
+In-Reply-To: <87ve8aarb8.fsf@xs4all.nl>
+X-Enigmail-Version: 0.95.5
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: Layout testing for graphical menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,19 +42,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Nov 2007 18:42:55 -0000
+X-List-Received-Date: Sat, 10 Nov 2007 18:57:06 -0000
 
-Bean <bean123ch@gmail.com> writes:
+Marco Gerards wrote:
+> Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
+>=20
+> Hi,
+>=20
+>> I was hoping that someone else might stand-up but as there wasn't real=
+ly
+>> interest I made a draft. This is basically using Okuji's idea of using
+>> CSS for specifying look. I made HTML page and example CSS filling
+>> information. And of course it looks ugly as I didn't spent too much on
+>> tuning it.
+>=20
+> Actually, I am still hoping you are interested in working on this! :-)
+>=20
+> What is the state of the current framebuffer support?  Are
+> backgrounds, etc supported?
 
->> In the tarball? 
->
-> Yes.
-
-Could you send the files to the list as attachments?  Or whatever is
-relevant.  tarballs on a mailinglist are very inconvenient. :-/
-
---
-Marco
-
+I think I have a local copy that supports backgrounds. I was kinda
+waiting that new menu system would take over this. But I think new plan
+would be to do several iterations on it... so I might commit improved
+gfxterm that supports background (and is a bit faster, though needs more
+memory). Next iteration would be to replace this functionality with
+improved menu/themes. That version probably will not be backwards
+compatible with first iteration, but I think we can live with that.
 
 
