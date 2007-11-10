@@ -1,45 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iqwhb-00054w-CA
-	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 15:13:11 -0500
+	id 1Iqwth-0005DR-Jw
+	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 15:25:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqwhZ-00053H-Ds
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:13:09 -0500
+	id 1Iqwtf-000583-D8
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:25:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqwhW-00051c-VN
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:13:08 -0500
+	id 1Iqwtb-0004yp-Gy
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:25:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqwhW-00051Q-PD
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:13:06 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iqwtb-0004yX-D7
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:25:35 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IqwhW-0003J3-FP
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:13:06 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Iqwta-00084D-KV
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:25:35 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IqwhV-0004ZR-2g
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 21:13:05 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IqwtW-0004d0-SE
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 21:25:31 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1IqwhH-00049V-SB
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 21:12:51 +0100
-Date: Sat, 10 Nov 2007 21:12:51 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1IqwtJ-0004HM-F4
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 21:25:17 +0100
+Date: Sat, 10 Nov 2007 21:25:17 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071110201251.GC15633@thorin>
-References: <fb64lu$h0k$1@sea.gmane.org> <20071001145354.GA1483@thorin>
-	<20071011225845.GA3512@thorin> <87r6k0vc3p.fsf@xs4all.nl>
-	<20071012155503.GA25660@thorin> <20071012160745.GB25660@thorin>
-	<87r6iydn6f.fsf@xs4all.nl>
+Message-ID: <20071110202517.GD15633@thorin>
+References: <20071107205340.GA16687@thorin> <87640bl9ln.fsf@xs4all.nl>
+	<20071109213401.GG23437@thorin> <87pryii0fw.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <87r6iydn6f.fsf@xs4all.nl>
+In-Reply-To: <87pryii0fw.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] generic ELF version of grub-mkimage
+Subject: Re: [PATCH] fix serial console on LinuxBIOS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,21 +50,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Nov 2007 20:13:09 -0000
+X-List-Received-Date: Sat, 10 Nov 2007 20:25:39 -0000
 
-On Sat, Nov 10, 2007 at 06:29:12PM +0100, Marco Gerards wrote:
-> Robert Millan <rmh@aybabtu.com> writes:
-> 
-> > On Fri, Oct 12, 2007 at 05:55:03PM +0200, Robert Millan wrote:
+On Sat, Nov 10, 2007 at 04:29:07PM +0100, Marco Gerards wrote:
 > >> 
-> >> Ok.  But no, I didn't really notice.  I'll fix this entry and keep trying to
-> >> get it right next time.
+> >> No header ;)
 > >
-> > Does this look good?
+> > Uhm what header?
 > 
-> This was committed, right?  Otherwise poke me and I will look :-)
+> That's what I said ;-)
+> 
+> What I meant was something like:
+> 
+> 2007-10-31  Robert Millan  <rmh@aybabtu.com>
 
-No.
+Ah, right.  I tend to skip this because the first part becomes
+obsolete easily, the second part is the same for all commits (since
+I don't change my name too often ;-)), and the last part too.
+
+> What I meant was: what should and shouldn't be added to this .h?
+
+I wouldn't add anything else.
+
+> > autoconf already setups the cpu / machine symlinks.  Why ask it to tell the
+> > same info twice?
+> 
+> Isn't that what you are doing now?  But I have no objections to this
+> fix, please commit it :-)
+
+Ok, done.
 
 -- 
 Robert Millan
