@@ -1,43 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IqwP2-0007dT-EC
-	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 14:54:00 -0500
+	id 1IqwdT-0003YZ-91
+	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 15:08:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqwP0-0007ci-OF
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:53:58 -0500
+	id 1IqwdR-0003Y6-MM
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:08:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqwOz-0007cB-PN
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:53:58 -0500
+	id 1IqwdO-0003Wj-5Q
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:08:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqwOz-0007c7-MH
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:53:57 -0500
-Received: from mailout07.sul.t-online.de ([194.25.134.83]
-	helo=mailout07.sul.t-online.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1IqwOz-0006Bq-BF
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 14:53:57 -0500
-Received: from fwd34.aul.t-online.de by mailout07.sul.t-online.com with smtp 
-	id 1IqwOy-0000vM-03; Sat, 10 Nov 2007 20:53:56 +0100
-Received: from [10.3.2.2]
-	(rPDXwiZ-ghTqgkg2tP34PdEPT9mRhbSq2xbwx1SsY5p7L6q13ImLa+SZn+t5+OXZEv@[217.235.244.67])
-	by fwd34.aul.t-online.de
-	with esmtp id 1IqwOp-1zIEZk0; Sat, 10 Nov 2007 20:53:47 +0100
-Message-ID: <47360C44.6050906@t-online.de>
-Date: Sat, 10 Nov 2007 20:53:40 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IqwdN-0003Wd-V7
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:08:49 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IqwdN-0002HH-KI
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 15:08:49 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IqwdM-0004Yu-Au
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 21:08:48 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Iqwd8-000479-FT
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 21:08:34 +0100
+Date: Sat, 10 Nov 2007 21:08:34 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <471E4628.9030706@t-online.de>
-	<87d4ujmrkm.fsf@xs4all.nl>	<4734E963.20000@t-online.de>
-	<87zlxmgkhh.fsf@xs4all.nl>
-In-Reply-To: <87zlxmgkhh.fsf@xs4all.nl>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: rPDXwiZ-ghTqgkg2tP34PdEPT9mRhbSq2xbwx1SsY5p7L6q13ImLa+SZn+t5+OXZEv
-X-TOI-MSGID: 76de5a01-bb3b-4f60-b81a-058245785672
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix eisa_mmap evaluation, add memory existence check
+Message-ID: <20071110200834.GA15633@thorin>
+References: <ca0f59980708150926k1adfe36sfdef0c42fde65eda@mail.gmail.com>
+	<87tzquuwsd.fsf@xs4all.nl>
+	<ca0f59980708201921x49d2be2du10f5eaa2ed783a6b@mail.gmail.com>
+	<87mytmdn36.fsf@xs4all.nl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87mytmdn36.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Microsoft discourages use of Outlook.
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] bug fix for the ntfs driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,57 +52,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Nov 2007 19:53:59 -0000
+X-List-Received-Date: Sat, 10 Nov 2007 20:08:53 -0000
 
-Marco Gerards wrote:
-> Christian Franke <Christian.Franke@t-online.de> writes:
->   
->> ...
->> volatile is necessary here to tell the complier that the memory
->> address might not behave like regular memory. Otherwise, the optimizer
->> might legitimately remove memory accesses and then constant
->> propagation detects an unchanged value.
->>
->> gcc actually does a very good job here. Result with volatile removed:
->>     
->
-> I think this is just normal memory, not memory mapped hardware.  Or
-> perhaps I am misunderstanding something here.
->
->   
+On Sat, Nov 10, 2007 at 06:31:09PM +0100, Marco Gerards wrote:
+> 
+> Sorry for forgetting about this patch.  It should be committed.
+> 
+> Robert, if you have time, can you commit this?  I will mark this mail
+> as important... If you don't have the time, I will surely commit it
+> ASAP :-)
 
-It is normal memory - but only if present :-) Like memory mapped 
-hardware, missing memory violates the optimizers assumptions about 
-memory accesses. Therefore, volatile is mandatory here.
+Done.
 
+-- 
+Robert Millan
 
->> $ gcc -S -O -fomit-frame-pointer init.c && cat init.s
->> ...
->> addr_is_valid:
->>    movl    $1, %eax
->>    ret
->> ...
->>
->>
->> aka:
->>
->> static int
->> addr_is_valid (grub_addr_t addr)
->> {
->>  return 1;
->> }
->>
->>
->> This is at least a proof that the original function returns the
->> correct result when real memory is present :-)
->>     
->
-> :-)
->
->   
-BTW: this also proves that the routine leaves memory unchanged.
-
-Christian
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
