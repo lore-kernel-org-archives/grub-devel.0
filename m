@@ -1,35 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IqutS-0007VY-C8
-	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 13:17:18 -0500
+	id 1IquvB-0000xJ-N9
+	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 13:19:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IqutR-0007V1-Bg
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:17:17 -0500
+	id 1Iquv9-0000ua-KB
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:19:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IqutQ-0007UW-KN
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:17:16 -0500
+	id 1Iquv8-0000tb-8i
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:19:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IqutQ-0007UN-Dc
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:17:16 -0500
-Received: from smtp-vbr12.xs4all.nl ([194.109.24.32])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iquv8-0000tW-33
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:19:02 -0500
+Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1IqufV-00055n-IX
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:02:54 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1Iquv7-0001tK-LK
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 13:19:01 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAAI2p19082606
-	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 19:02:52 +0100 (CET)
+	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAAIIxMP075689;
+	Sat, 10 Nov 2007 19:19:00 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB <grub-devel@gnu.org>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 10 Nov 2007 19:03:26 +0100
-Message-ID: <87d4uic70x.fsf@xs4all.nl>
+Date: Sat, 10 Nov 2007 19:19:34 +0100
+Message-ID: <878x56c6a1.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Status of ATA support
+Cc: "Yoshinori K. Okuji" <okuji@enbug.org>
+Subject: Improving the website about GRUB 2 development
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,39 +43,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Nov 2007 18:17:17 -0000
+X-List-Received-Date: Sat, 10 Nov 2007 18:19:04 -0000
 
 Hi,
 
-A while ago I added support for ATA support.  It wasn't complete yet,
-but I rather have this in CVS than rotting on my harddisk.  Besides
-that, it isn't *that* bad.  I will describe the outstanding issues
-below.
+On the website there is no information about how to send in patches
+(so improving in the title is a bit of an understatement ;)).  I think
+we should add a page with information about patches that are sent in.
+That saves us some times to comment on obvious problems with a patch.
+But more importantly, this will save much time for the developer
+sending in the patch.
 
-First of all, this is mainly for i386-linuxbios.  On i386-pc we have
-to disable biosdisk support because ata.mod and biosdisk.mod do not
-like eachother :-).  Perhaps disk access via the BIOS will not be
-possible/safe anymore after loading ata.mod.
+There are several things I would like to mention on this page:
 
-PCI devices are not supported *yet*.  Same for controllers 3 and 4.  I
-will work on this.
+1) GCS/Changelogs/Coding Style
 
-The code to detect the type of controller (PATA, SATA, PATAPI, SATAPI)
-really sucks.  I will have a look at this.
+We can even duplicate some things from the GCS that are the most
+important.  I can't blame anyone for sending in a patch that doesn't
+match our coding style.  It isn't obvious from the website.  On the
+other hand, we have a coding style and I think we should use it.
 
-There is no code to detect the amount of sectors for a CDROM.  I will
-write this eventually.  Patches are more than welcome!
+2) Copyrights
 
-The biggest problem is that grub_get_rtc is used to measure how long
-we have to wait for the hardware to settle.  This function return the
-amount of ticks (1/18th of a second), this resolution is not
-acceptable.  It will result in large delays in ata.mod because it will
-wait at least 1/18th of a second on i386-pc.
+We might want to mention that we ask people to assign their copyrights
+or sign a disclaimer.  If people know it will be asked, it won't scare
+them away.  Or if it is a serious problem for them, people won't waste
+time writing a patch that can't be included.  I am willing to put my
+address there as a contact person in case people would like to ask
+questions about this privately.
 
-For i386-linuxbios we still need grub_get_rtc.
+We should also write something about code from 3rd parties and about
+looking at code from other parties and thus cause copyright issues.
 
-More about this on my blog:
-http://www.mgerards.net/blog/?p=34
+3) How to send in patches.
+
+At the moment patches will be sent to the mailinglist.  We have to
+mention we like a Changelog and an inlined patch, as attachment is
+ok.  No generated files, big patches are ok.
+
+4) Reviewing
+
+Reality is that we do not have the manpower to review the patch in a
+few days.  If we mention this, it won't come as a surprise.
+
+5) Focus
+
+Url to the todo list, bug list and an url to a site which states the
+priorities for the next release.
+
+If we put this on a website in a friendly and attractive way, we might
+get more contributions.  I think the current lack of information
+causes problems to us.  What do you guys think?  Did I miss something,
+or am I over enthusiastic?
 
 --
 Marco
