@@ -1,23 +1,23 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iqt1P-00069o-KD
-	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 11:17:23 -0500
+	id 1Iqt2i-0006zl-1G
+	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 11:18:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Iqt1N-00069C-V6
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:17:22 -0500
+	id 1Iqt2g-0006yd-4o
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:18:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Iqt1K-00067l-Jo
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:17:20 -0500
+	id 1Iqt2d-0006xL-Se
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:18:41 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Iqt1K-00067e-Am
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:17:18 -0500
-Received: from smtp-vbr17.xs4all.nl ([194.109.24.37])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iqt2d-0006xG-Kq
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:18:39 -0500
+Received: from smtp-vbr9.xs4all.nl ([194.109.24.29])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1Iqt1K-0004M5-2B
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:17:18 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1Iqt2d-0004d7-6J
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:18:39 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAAGHGoS064599
-	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 17:17:17 +0100 (CET)
+	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAAGIc43082838
+	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 17:18:38 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
@@ -25,16 +25,15 @@ References: <fgihln$flh$1@ger.gmane.org> <472F3D31.3010204@nic.fi>
 	<fgo3rt$83k$1@ger.gmane.org> <4730DE0F.9090103@nic.fi>
 	<fgrqo0$p1s$1@ger.gmane.org> <4731DD6C.6080807@nic.fi>
 	<fgt213$ts$1@ger.gmane.org> <4732113E.5070305@nic.fi>
+	<fgu8v2$9m9$1@ger.gmane.org>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 10 Nov 2007 17:17:50 +0100
-In-Reply-To: <4732113E.5070305@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
-	=?iso-8859-1?Q?inen's?= message of "Wed,
-	07 Nov 2007 21:25:50 +0200")
-Message-ID: <87abpmgjm9.fsf@xs4all.nl>
+Date: Sat, 10 Nov 2007 17:19:12 +0100
+In-Reply-To: <fgu8v2$9m9$1@ger.gmane.org> (Markus Elfring's message of "Thu,
+	08 Nov 2007 07:05:21 +0100")
+Message-ID: <87640agjjz.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
 Subject: Re: Outline menu
@@ -50,48 +49,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Nov 2007 16:17:22 -0000
+X-List-Received-Date: Sat, 10 Nov 2007 16:18:42 -0000
 
-Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
+Markus Elfring <Markus.Elfring@web.de> writes:
 
-> Markus Elfring wrote:
->>> And what is wrong with current config file?
->>> http://grub.enbug.org/grub.cfg
->>=20
->> How much documentation is available for this domain-specific language?
->> Does a grammar exist for the data format?
+>> Menu commands can have children already so you would get hierarchy
+>> information from there. Shortcut key you could just add as extra
+>> argument for menu, like --hotkey="1"
 >
-> Marco Gerards has been working on the grub scripting language. So he
-> might be able to give some insights in case Wiki does not feature enough
-> information.
+> Will an explanation of the data format be added to the wiki?
+>
+>
+>> In example:
+>> menu "foo" {
+>>   menu "bar" {
+>>     menu "zot" {
+>>     }
+>>   }
+>> }
+>
+> Can an item be reused at different levels in the hierarchy without repetition of
+> its definition (attribute set)?
 
-It's supposed to be bash like :)
+I want to make something to generate menu entries from a script.  Is
+that what you mean?
 
->> http://grub.enbug.org/Subprojects/GraphicalMenu
->>=20
->> I imagine that additional attributes will be needed.
->> - Identifier: optional alphanumeric key
->> - Parent: index number or menu identifier
+>> Though I am not sure how well this outline view is supported by the
+>> current parser. Marco, perhaps you could share some insights?
 >
-> Menu commands can have children already so you would get hierarchy
-> information from there. Shortcut key you could just add as extra
-> argument for menu, like --hotkey=3D"1"
->
-> In example:
->
-> menu "foo" {
->   menu "bar" {
->     menu "zot" {
->     }
->   }
-> }
->
-> Though I am not sure how well this outline view is supported by the
-> current parser. Marco, perhaps you could share some insights?
+> How is the state of the GRUB 2 menu browser at the moment?
 
-Personally I first want to focus on getting what we have to work,
-before even thinking about anything else.  Ideas are good, but having
-*something* to use is better :-)
+It's not stable yet.  Especially the scripting needs to be worked on.
+
+>> I had a look at example mp3 playlist in opml format and it seems to be
+>> data description language (like what xml is). What we have in grub
+>> script is a scripting language that has commands to construct data (menu).
+>
+> Is a manual available already?
+
+No, do you want to work on this?
 
 --
 Marco
