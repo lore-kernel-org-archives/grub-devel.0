@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iqd1i-0007l4-S7
-	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 18:12:38 -0500
+	id 1Iqdov-00063g-9j
+	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2007 19:03:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Iqd1g-0007jz-Ur
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 18:12:37 -0500
+	id 1Iqdot-00063W-Qe
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 19:03:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Iqd1e-0007iv-7x
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 18:12:36 -0500
+	id 1Iqdor-00062j-Ip
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 19:03:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Iqd1e-0007ij-0J
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 18:12:34 -0500
-Received: from mailout01.sul.t-online.de ([194.25.134.80]
-	helo=mailout01.sul.t-online.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iqdor-00062d-FO
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 19:03:25 -0500
+Received: from mailout03.sul.t-online.de ([194.25.134.81]
+	helo=mailout03.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1Iqd1d-0001qf-NO
-	for grub-devel@gnu.org; Fri, 09 Nov 2007 18:12:33 -0500
-Received: from fwd26.aul.t-online.de by mailout01.sul.t-online.com with smtp 
-	id 1Iqd1c-0000Y8-01; Sat, 10 Nov 2007 00:12:32 +0100
+	(envelope-from <Christian.Franke@t-online.de>) id 1Iqdoq-0004qx-Qe
+	for grub-devel@gnu.org; Fri, 09 Nov 2007 19:03:25 -0500
+Received: from fwd28.aul.t-online.de by mailout03.sul.t-online.com with smtp 
+	id 1Iqdoq-00067b-00; Sat, 10 Nov 2007 01:03:24 +0100
 Received: from [10.3.2.2]
-	(G-H2pvZcYhj4pSeUWpJWv+gz-10J8INvjWQ70kJQx2Tfcdw4tXBmLCBkekV5DFwgj9@[217.235.206.191])
-	by fwd26.aul.t-online.de
-	with esmtp id 1Iqd1c-10shPM0; Sat, 10 Nov 2007 00:12:32 +0100
-Message-ID: <4734E963.20000@t-online.de>
-Date: Sat, 10 Nov 2007 00:12:35 +0100
+	(G0L6jMZ6ohMBqlKrnDe3Th0cTyEj0gRwrVRN1XZd+ZXlFAYHL9JEWwh6v5hkLi7w3T@[217.235.202.245])
+	by fwd28.aul.t-online.de
+	with esmtp id 1Iqdon-1T6gee0; Sat, 10 Nov 2007 01:03:21 +0100
+Message-ID: <4734F54D.1090305@t-online.de>
+Date: Sat, 10 Nov 2007 01:03:25 +0100
 From: Christian Franke <Christian.Franke@t-online.de>
 User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
 	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <471E4628.9030706@t-online.de> <87d4ujmrkm.fsf@xs4all.nl>
-In-Reply-To: <87d4ujmrkm.fsf@xs4all.nl>
+References: <47264070.7060007@t-online.de>
+	<20071109211302.GC23437@thorin>	<4734D447.9030202@t-online.de>
+	<20071109225640.GB939@thorin>
+In-Reply-To: <20071109225640.GB939@thorin>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ID: G-H2pvZcYhj4pSeUWpJWv+gz-10J8INvjWQ70kJQx2Tfcdw4tXBmLCBkekV5DFwgj9
-X-TOI-MSGID: cd6e35c8-9703-4aeb-bdbd-ef508ca5653d
+X-ID: G0L6jMZ6ohMBqlKrnDe3Th0cTyEj0gRwrVRN1XZd+ZXlFAYHL9JEWwh6v5hkLi7w3T
+X-TOI-MSGID: b88fa351-a67c-47ce-ac1a-683ae1ae0934
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix eisa_mmap evaluation, add memory existence check
+Subject: Re: [PATCH] grub-probe -t prefix, -t all
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,57 +50,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Nov 2007 23:12:37 -0000
+X-List-Received-Date: Sat, 10 Nov 2007 00:03:28 -0000
 
-Marco Gerards wrote:
+Robert Millan wrote:
 > ...
->> +static int
->> +addr_is_valid (grub_addr_t addr)
->> +{
->> +  volatile unsigned char * p = (volatile unsigned char *)addr;
->>     
->
-> Why volatile?  I have the feeling it is not needed.
->
->   
->> +  unsigned char x, y;
->> +  x = *p;
->> +  *p = x ^ 0xcf;
->> +  y = *p;
->> +  *p = x;
->> +  return y == (x ^ 0xcf);
->> +}
->>     
+> Note that make_system_path_relative_to_its_root() actually exists :-/
 >
 >   
 
-volatile is necessary here to tell the complier that the memory address 
-might not behave like regular memory. Otherwise, the optimizer might 
-legitimately remove memory accesses and then constant propagation 
-detects an unchanged value.
+Sorry, I didn't search update-grub_lib.in :-\
 
-gcc actually does a very good job here. Result with volatile removed:
+Apparently both grub_get_prefix() and 
+make_system_path_relative_to_its_root() use the same algorithm. Both do 
+not work on Cygwin due to special (multi- to single-root) mount point 
+handling.
 
-
-$ gcc -S -O -fomit-frame-pointer init.c && cat init.s
-...
-addr_is_valid:
-    movl    $1, %eax
-    ret
-...
+It is desirable to have only one implementation for this non-trivial 
+function. A native C implementation is needed for grub-setup, therefore 
+"grub-probe -t prefix" makes sense for scripts.
 
 
-aka:
+> If you provide an (obviously better) way to do the same thing, maybe you
+> could also get rid of the other one in your patch?
+>
+>   
 
-static int
-addr_is_valid (grub_addr_t addr)
-{
-  return 1;
-}
-
-
-This is at least a proof that the original function returns the correct 
-result when real memory is present :-)
+Yes.
 
 Christian
 
