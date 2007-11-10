@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iqt2i-0006zl-1G
-	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 11:18:44 -0500
+	id 1Iqt5w-0000ng-J0
+	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 11:22:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Iqt2g-0006yd-4o
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:18:42 -0500
+	id 1Iqt5u-0000mw-RW
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:22:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Iqt2d-0006xL-Se
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:18:41 -0500
+	id 1Iqt5t-0000mQ-7a
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:22:02 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Iqt2d-0006xG-Kq
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:18:39 -0500
-Received: from smtp-vbr9.xs4all.nl ([194.109.24.29])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iqt5t-0000mJ-2H
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:22:01 -0500
+Received: from smtp-vbr5.xs4all.nl ([194.109.24.25])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1Iqt2d-0004d7-6J
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:18:39 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1Iqt5s-0005Zd-Nl
+	for grub-devel@gnu.org; Sat, 10 Nov 2007 11:22:01 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAAGIc43082838
-	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 17:18:38 +0100 (CET)
+	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAAGLxZK081558
+	for <grub-devel@gnu.org>; Sat, 10 Nov 2007 17:21:59 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <fgihln$flh$1@ger.gmane.org> <472F3D31.3010204@nic.fi>
-	<fgo3rt$83k$1@ger.gmane.org> <4730DE0F.9090103@nic.fi>
-	<fgrqo0$p1s$1@ger.gmane.org> <4731DD6C.6080807@nic.fi>
-	<fgt213$ts$1@ger.gmane.org> <4732113E.5070305@nic.fi>
-	<fgu8v2$9m9$1@ger.gmane.org>
+References: <460f92b70711060924qa5c9ea2tdb9c5a8240f64ba1@mail.gmail.com>
+	<20071107202443.GD10337@thorin>
+	<460f92b70711080436g79b28fc2wb0cad3197ae26e67@mail.gmail.com>
+	<20071108211930.GA4405@thorin>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 10 Nov 2007 17:19:12 +0100
-In-Reply-To: <fgu8v2$9m9$1@ger.gmane.org> (Markus Elfring's message of "Thu,
-	08 Nov 2007 07:05:21 +0100")
-Message-ID: <87640agjjz.fsf@xs4all.nl>
+Date: Sat, 10 Nov 2007 17:22:33 +0100
+In-Reply-To: <20071108211930.GA4405@thorin> (Robert Millan's message of "Thu, 
+	8 Nov 2007 22:19:30 +0100")
+Message-ID: <871waygjee.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Outline menu
+Subject: Re: grub-setup: error: Non-sector-aligned data is found in the core
+	file
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,45 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Nov 2007 16:18:42 -0000
+X-List-Received-Date: Sat, 10 Nov 2007 16:22:03 -0000
 
-Markus Elfring <Markus.Elfring@web.de> writes:
+Robert Millan <rmh@aybabtu.com> writes:
 
->> Menu commands can have children already so you would get hierarchy
->> information from there. Shortcut key you could just add as extra
->> argument for menu, like --hotkey="1"
+> On Thu, Nov 08, 2007 at 02:36:28PM +0200, UrJiZ wrote:
+>> On 11/7/07, Robert Millan <rmh@aybabtu.com> wrote:
+>> <snip>
+>> > For building a floppy use grub-mkrescue instead.
+>> >
+>> 
+>> Used ./grub-mkrescue, but it:
+>> a) seems not to create a filesystem on the disk image (how can i put
+>> grub.cfg on the disk?)
 >
-> Will an explanation of the data format be added to the wiki?
->
->
->> In example:
->> menu "foo" {
->>   menu "bar" {
->>     menu "zot" {
->>     }
->>   }
->> }
->
-> Can an item be reused at different levels in the hierarchy without repetition of
-> its definition (attribute set)?
+> I was thinking we could have some way to embed filesystems in a GRUB image
+> (we might need this for LinuxBIOS port).
 
-I want to make something to generate menu entries from a script.  Is
-that what you mean?
-
->> Though I am not sure how well this outline view is supported by the
->> current parser. Marco, perhaps you could share some insights?
->
-> How is the state of the GRUB 2 menu browser at the moment?
-
-It's not stable yet.  Especially the scripting needs to be worked on.
-
->> I had a look at example mp3 playlist in opml format and it seems to be
->> data description language (like what xml is). What we have in grub
->> script is a scripting language that has commands to construct data (menu).
->
-> Is a manual available already?
-
-No, do you want to work on this?
+We could just add files using grub-mkimage.  If a file isn't a module,
+it won't be loaded but accessible.  We can use (host) or so for
+this...
 
 --
 Marco
