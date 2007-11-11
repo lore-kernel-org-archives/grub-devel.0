@@ -1,41 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iqy9Q-0001kB-Jk
-	for mharc-grub-devel@gnu.org; Sat, 10 Nov 2007 16:46:00 -0500
+	id 1Ir7mA-0006UW-Rs
+	for mharc-grub-devel@gnu.org; Sun, 11 Nov 2007 03:02:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Iqy9P-0001id-6d
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 16:45:59 -0500
+	id 1Ir7m7-0006TL-S4
+	for grub-devel@gnu.org; Sun, 11 Nov 2007 03:02:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Iqy9L-0001fH-TN
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 16:45:58 -0500
+	id 1Ir7m5-0006SK-S9
+	for grub-devel@gnu.org; Sun, 11 Nov 2007 03:02:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Iqy9L-0001f5-PV
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 16:45:55 -0500
-Received: from mailout07.sul.t-online.de ([194.25.134.83]
-	helo=mailout07.sul.t-online.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1Iqy9L-0001fQ-GB
-	for grub-devel@gnu.org; Sat, 10 Nov 2007 16:45:55 -0500
-Received: from fwd34.aul.t-online.de by mailout07.sul.t-online.com with smtp 
-	id 1Iqy9K-0007tR-03; Sat, 10 Nov 2007 22:45:54 +0100
-Received: from [10.3.2.2]
-	(EfvNDTZDQhvkIL+IMG1fu8VYxY+jRcRaRLwo2z0B+7gxNcv+SUuBiXYEgH4mnmUQAb@[217.235.209.207])
-	by fwd34.aul.t-online.de
-	with esmtp id 1Iqy9C-1fF2Su0; Sat, 10 Nov 2007 22:45:46 +0100
-Message-ID: <47362686.6030407@t-online.de>
-Date: Sat, 10 Nov 2007 22:45:42 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4735CDA9.4060501@t-online.de> <87wssqf39h.fsf@xs4all.nl>
-In-Reply-To: <87wssqf39h.fsf@xs4all.nl>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Ir7m5-0006S8-FJ
+	for grub-devel@gnu.org; Sun, 11 Nov 2007 03:02:33 -0500
+Received: from mx20.gnu.org ([199.232.41.8])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1Ir7m4-0000Jl-DI
+	for grub-devel@gnu.org; Sun, 11 Nov 2007 03:02:32 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <gcbgd-grub-devel@m.gmane.org>) id 1Ir7m2-0004Xt-2u
+	for grub-devel@gnu.org; Sun, 11 Nov 2007 03:02:30 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1Ir7ly-0000dy-EZ
+	for grub-devel@gnu.org; Sun, 11 Nov 2007 08:02:26 +0000
+Received: from p508c5c02.dip.t-dialin.net ([80.140.92.2])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 11 Nov 2007 08:02:26 +0000
+Received: from Markus.Elfring by p508c5c02.dip.t-dialin.net with local (Gmexim
+	0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 11 Nov 2007 08:02:26 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Markus Elfring <Markus.Elfring@web.de>
+Date: Sun, 11 Nov 2007 09:01:41 +0100
+Message-ID: <fh6cuc$9ki$1@ger.gmane.org>
+References: <fgihln$flh$1@ger.gmane.org>
+	<472F3D31.3010204@nic.fi>	<fgo3rt$83k$1@ger.gmane.org>
+	<4730DE0F.9090103@nic.fi>	<fgrqo0$p1s$1@ger.gmane.org>
+	<4731DD6C.6080807@nic.fi>	<fgt213$ts$1@ger.gmane.org>
+	<4732113E.5070305@nic.fi> <87abpmgjm9.fsf@xs4all.nl>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-ID: EfvNDTZDQhvkIL+IMG1fu8VYxY+jRcRaRLwo2z0B+7gxNcv+SUuBiXYEgH4mnmUQAb
-X-TOI-MSGID: dfc42864-ba4b-440e-814c-ff1f1801af87
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Use getopt_long() instead of argp_parse() in grub-emu
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: p508c5c02.dip.t-dialin.net
+User-Agent: Thunderbird 2.0.0.6 (X11/20070801)
+In-Reply-To: <87abpmgjm9.fsf@xs4all.nl>
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by mx20.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Outline menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,34 +62,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 10 Nov 2007 21:45:59 -0000
+X-List-Received-Date: Sun, 11 Nov 2007 08:02:36 -0000
 
-Marco Gerards wrote:
-> Christian Franke <Christian.Franke@t-online.de> writes:
->
->   
->> Unlike the other GRUB2 utils, grub-emu uses the glibc extension
->> argp_parse(). It is unavailable on Cygwin, which might also be the
->> case for other platforms where glibc is not the native runtime.
->>     
->
-> This has been brought up before, BSD has the same problem.  The
-> outcome of the discussion was (IIRC) that we will use argp.  When argp
-> is not available we can use gnulib or a standalone argp parser
-> ("argp-standalone") to support this.  In that case it will mean
-> changing configure.ac.
->
->   
+> Personally I first want to focus on getting what we have to work,
+> before even thinking about anything else.  Ideas are good, but having
+> *something* to use is better :-)
 
-Will argp_parse() be a pre-requisite for building GRUB2 or will 
-argp-standalone be included (some other projects do) ?
+It seems that all relevant design aspects are not clear at the moment.
+I would prefer a bit more clarity about the open issues.
 
-If you really want argp, why is it used only for the few trivial options 
-of grub-emu ? The other utils still use getopt_long().
-grub-emu does not benefit much from argp, but introduces another 
-portability issue.
-
-Christian
+Regards,
+Markus
 
 
 
