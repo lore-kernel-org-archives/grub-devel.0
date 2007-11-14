@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IsDvO-0007n0-Dk
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2007 03:48:42 -0500
+	id 1IsDzw-00039g-Uq
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2007 03:53:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IsDvM-0007mm-UF
-	for grub-devel@gnu.org; Wed, 14 Nov 2007 03:48:40 -0500
+	id 1IsDzv-00037n-SE
+	for grub-devel@gnu.org; Wed, 14 Nov 2007 03:53:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IsDvL-0007mO-C9
-	for grub-devel@gnu.org; Wed, 14 Nov 2007 03:48:39 -0500
+	id 1IsDzu-000359-B0
+	for grub-devel@gnu.org; Wed, 14 Nov 2007 03:53:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IsDvL-0007mL-6e
-	for grub-devel@gnu.org; Wed, 14 Nov 2007 03:48:39 -0500
-Received: from rv-out-0910.google.com ([209.85.198.191])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IsDzt-00034r-VJ
+	for grub-devel@gnu.org; Wed, 14 Nov 2007 03:53:22 -0500
+Received: from rv-out-0910.google.com ([209.85.198.187])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <oleg.strikov@gmail.com>) id 1IsDvK-0005bO-RR
-	for grub-devel@gnu.org; Wed, 14 Nov 2007 03:48:39 -0500
-Received: by rv-out-0910.google.com with SMTP id c27so95775rvf
-	for <grub-devel@gnu.org>; Wed, 14 Nov 2007 00:48:37 -0800 (PST)
+	(envelope-from <oleg.strikov@gmail.com>) id 1IsDzt-0006jw-Aq
+	for grub-devel@gnu.org; Wed, 14 Nov 2007 03:53:21 -0500
+Received: by rv-out-0910.google.com with SMTP id c27so96604rvf
+	for <grub-devel@gnu.org>; Wed, 14 Nov 2007 00:53:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=qLUG3ZEQv2E6txJ9fn/+1n9JwNJ8XE5o3ZGK6KP2bI8=;
-	b=OEfJJKf1hrOFyYnE6SBilmtHG9NjDK7stFUUSIvhf+chU31YI6Z3FxKuR2NPg92aUCZYPYklKI82oZBWaO3GsgECQHr0eo340+ffX/c0TTUqXbCjMCp6dgxx1Csv/ovlK5SZ1Kfv4pNeV7QXNEt7n8qeSisMyUWz6v/7EqanmbA=
+	bh=BMq5AfsPGhcD/JJOpjYvI6gLPtGg1a+B8gK83l1kxas=;
+	b=i4DKdvHTo7/0yDfmbMWdQk4q9H+pF9IfbOIVQtiRjzO5yxXaC9zK1ICkQcvSuR3ZkhCxpf3B6FhgHBjdKqyBK+EcV5ppIuCLfStbrloQaRGASAxK0NOB23BvDKqBrO9/2CreOdicht69AcnsXaApL2WhMubMnnb0SNF3aVgWzi8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
 	h=received:message-id:date:from:to:subject:mime-version:content-type;
-	b=Fk0oOVzMPjEwZzFtmGkgs2j9blKLsZH3yhpkNPeTI+rO7lQgmk1yVo3in9pIh0bOqwlwt14dOLKL0J3ko6ATSenOA7QZEcu4li80D4VblscGCOrddMi1U4dJHvZmIGtxD0n4G1aGPZ1/XgBp7kXPYVRUV45zsTUnhFhrgNsZZQM=
-Received: by 10.141.171.6 with SMTP id y6mr3331663rvo.1195030117032;
-	Wed, 14 Nov 2007 00:48:37 -0800 (PST)
-Received: by 10.140.191.10 with HTTP; Wed, 14 Nov 2007 00:48:36 -0800 (PST)
-Message-ID: <94a0ccbc0711140048x6805b54bm8725930c65a9a4d3@mail.gmail.com>
-Date: Wed, 14 Nov 2007 11:48:36 +0300
+	b=VSsvijIvXEIdIA+vtU2KQ/V6dkegf+d28vEHFYIqsakJVJtyPUnrSj2FN71pguddPu/NqZVqpoCssCVvtugJHwc1nEd+/tQjAx3wVjmb4IyNj2Rh+lqtbR7BaISQhw2KX3Dk/x+hbtq2L6UdPjaBAyAoe6ZO2hek2MAucLeLkGM=
+Received: by 10.141.5.3 with SMTP id h3mr3324609rvi.1195030400352;
+	Wed, 14 Nov 2007 00:53:20 -0800 (PST)
+Received: by 10.140.191.10 with HTTP; Wed, 14 Nov 2007 00:53:20 -0800 (PST)
+Message-ID: <94a0ccbc0711140053n265d2537nc7f414ad9f4a9a75@mail.gmail.com>
+Date: Wed, 14 Nov 2007 11:53:20 +0300
 From: "Oleg Strikov" <oleg.strikov@gmail.com>
 To: grub-devel@gnu.org
 MIME-Version: 1.0
 Content-Type: multipart/alternative; 
-	boundary="----=_Part_2425_14188918.1195030117016"
+	boundary="----=_Part_2432_22213515.1195030400332"
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: HOWTO needed: how to add my own module to making list?
+Subject: FS: write ability
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,40 +47,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2007 08:48:41 -0000
+X-List-Received-Date: Wed, 14 Nov 2007 08:53:24 -0000
 
-------=_Part_2425_14188918.1195030117016
+------=_Part_2432_22213515.1195030400332
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-Good day!
-Ive created my own grub file validation module, but I can only make it by
-renaming to standart "hello module" :(
-
-What ive done:
-1) add my module source into ./commands folder
-2) add validate.mod to pkgdata_MODULES (common.rmk)
-3) add some template data
-    # For validate.mod.
-    validate_mod_SOURCES = commands/validate.c
-    validate_mod_CFLAGS = $(COMMON_CFLAGS)
-    validate_mod_LDFLAGS = $(COMMON_LDFLAGS)
-to the same file
-
-What point ive forgotten?
+I'm going to code new grub2 mechanism to provide not only read, but write
+ability to grub loader. First of all i need such feature for ext2/3 FS, but
+i think it'll be great to enlarge it to all supported FS.
+If anybody can help with some code or recommend interesting approach - feel
+free to tell me
 
 Thanks!
 
-------=_Part_2425_14188918.1195030117016
+------=_Part_2432_22213515.1195030400332
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-Good day!<br>Ive created my own grub file validation module, but I can only make it by renaming to standart &quot;hello module&quot; :(<br><br>What ive done:<br>1) add my module source into ./commands folder<br>2) add validate.mod
- to pkgdata_MODULES (common.rmk)<br>3) add some template data<br>&nbsp;&nbsp;&nbsp; # For validate.mod.<br>&nbsp;&nbsp;&nbsp; validate_mod_SOURCES = commands/validate.c<br>&nbsp;&nbsp;&nbsp; validate_mod_CFLAGS = $(COMMON_CFLAGS)<br>&nbsp;&nbsp;&nbsp; validate_mod_LDFLAGS = $(COMMON_LDFLAGS)
-<br>to the same file<br><br>What point ive forgotten?<br><br>Thanks!<br>
+I&#39;m going to code new grub2 mechanism to provide not only read, but write ability to grub loader. First of all i need such feature for ext2/3 FS, but i think it&#39;ll be great to enlarge it to all supported FS.<br>If anybody can help with some code or recommend interesting approach - feel free to tell me
+<br><br>Thanks!<br>
 
-------=_Part_2425_14188918.1195030117016--
+------=_Part_2432_22213515.1195030400332--
 
 
