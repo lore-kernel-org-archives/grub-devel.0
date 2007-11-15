@@ -1,42 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Isiwf-0001xW-1V
-	for mharc-grub-devel@gnu.org; Thu, 15 Nov 2007 12:56:05 -0500
+	id 1IsjzG-000832-BH
+	for mharc-grub-devel@gnu.org; Thu, 15 Nov 2007 14:02:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Isiwd-0001x8-9v
-	for grub-devel@gnu.org; Thu, 15 Nov 2007 12:56:03 -0500
+	id 1IsjzE-00081g-DP
+	for grub-devel@gnu.org; Thu, 15 Nov 2007 14:02:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IsiwY-0001wC-Qc
-	for grub-devel@gnu.org; Thu, 15 Nov 2007 12:56:03 -0500
+	id 1Isjz8-0007ti-7x
+	for grub-devel@gnu.org; Thu, 15 Nov 2007 14:02:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IsiwY-0001w4-Mf
-	for grub-devel@gnu.org; Thu, 15 Nov 2007 12:55:58 -0500
-Received: from nz-out-0506.google.com ([64.233.162.228])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Isjz7-0007tR-VH
+	for grub-devel@gnu.org; Thu, 15 Nov 2007 14:02:42 -0500
+Received: from ug-out-1314.google.com ([66.249.92.168])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <oleg.strikov@gmail.com>) id 1IsiwY-0000zJ-7z
-	for grub-devel@gnu.org; Thu, 15 Nov 2007 12:55:58 -0500
-Received: by nz-out-0506.google.com with SMTP id f1so577993nzc
-	for <grub-devel@gnu.org>; Thu, 15 Nov 2007 09:55:55 -0800 (PST)
+	(envelope-from <adrian15sgd@gmail.com>) id 1Isjz7-00015Y-6l
+	for grub-devel@gnu.org; Thu, 15 Nov 2007 14:02:41 -0500
+Received: by ug-out-1314.google.com with SMTP id a2so557651ugf
+	for <grub-devel@gnu.org>; Thu, 15 Nov 2007 11:02:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	bh=/VLie/k9dGwnA/vGd5nRo6VWp931UFcJ7hqNW8o0fps=;
-	b=gLT01l0tX5/BF/K02sQIb4HHs2dnAZkxTeh0jXbCT6YJCh4xDhGd37aDdKdWzHT/+Xi1hUy6/Odajm6BsuXMsz7ZvRbbSXzP5gt/dPuL3/vfIOzphs9MJYDi/ghJ2IAOjhFui9hebJ9fR0Qw/+BhmafZN0gS+cBFJwnQzeGvLPY=
+	h=domainkey-signature:received:received:message-id:date:from:user-agent:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=g6r1y4P9D2PN5MbHK3vr3GoJPuCBsmKibKR2vG3e9MY=;
+	b=DDnnwYUMtq0Kdh5TjIoPHynqTRL9zpRm5eOPH/NjwYULKHr7nTWfSn33xmDFfap9Kv/aoO/48VHDw/9fz/Jz/SzkckXOJN3dv5wTryWsTTvqBFSQm+YJ/uJg3YqftROSoTvZ+SKgs5q1wo13LCSECq1TXQrEeEtM8n2bhSA4078=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=Zc3rlkoKKnyTzC2xQgYAJnU5yj/GGqf55vsx2sjPwueLs0KZdPiCsP7l4YeUVe66bKrO2Ll4sS3e32LKWt5Zrz7pau5Q32BQI1BGod+WvKYRHIXysRS5Wd8XgD4cJeS6mlf3ts1ckyNqFzI92iDBRPwpIt01N9fp00thtxVIxEo=
-Received: by 10.142.226.2 with SMTP id y2mr239846wfg.1195149354349;
-	Thu, 15 Nov 2007 09:55:54 -0800 (PST)
-Received: by 10.140.191.10 with HTTP; Thu, 15 Nov 2007 09:55:54 -0800 (PST)
-Message-ID: <94a0ccbc0711150955r1a38cfe8jd1f26ad904da729c@mail.gmail.com>
-Date: Thu, 15 Nov 2007 20:55:54 +0300
-From: "Oleg Strikov" <oleg.strikov@gmail.com>
-To: grub-devel@gnu.org
-In-Reply-To: <473b2b28.1219360a.64b9.ffffcf33SMTPIN_ADDED@mx.google.com>
+	h=received:message-id:date:from:user-agent:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=sYlOItpOGraUAu5gz76b/PtPTrKUo1IDXpTCXzbMGt8TY5agk1zIReudiqGmOGaKtu202fSe92HdDODgCiwDbc7Hby5nsG1Wo86mNlgXAfp1tbd7xc+PAl48uihBmwtQWsrD4/5WjbE1aGmLD84av9AXzqu/wrG4kGy5f3YzPcA=
+Received: by 10.66.219.20 with SMTP id r20mr133464ugg.1195153358820;
+	Thu, 15 Nov 2007 11:02:38 -0800 (PST)
+Received: from ?172.16.2.140? ( [193.144.12.226])
+	by mx.google.com with ESMTPS id a1sm5842892ugf.2007.11.15.11.02.37
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Thu, 15 Nov 2007 11:02:37 -0800 (PST)
+Message-ID: <473C9753.8070307@gmail.com>
+Date: Thu, 15 Nov 2007 20:00:35 +0100
+From: adrian15 <adrian15sgd@gmail.com>
+User-Agent: Mozilla-Thunderbird 2.0.0.4 (X11/20070828)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_5237_5857783.1195149354293"
+To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <473b2b28.1219360a.64b9.ffffcf33SMTPIN_ADDED@mx.google.com>
+	<94a0ccbc0711150955r1a38cfe8jd1f26ad904da729c@mail.gmail.com>
+In-Reply-To: <94a0ccbc0711150955r1a38cfe8jd1f26ad904da729c@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Grub-devel Digest, Vol 45, Issue 30
+Subject: Re: HOWTO needed: how to add my own module to making list?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,54 +54,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Nov 2007 17:56:03 -0000
+X-List-Received-Date: Thu, 15 Nov 2007 19:02:48 -0000
 
-------=_Part_5237_5857783.1195149354293
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Oleg Strikov wrote:
 
-Hi,
+> Thank you for your attention, but ive got ruby already :(
+> ruby --version
+> ruby 1.8.6 (2007-03-13 patchlevel 0) [i486-linux]
 
->Hi,
+That's what I thought myself when I first programmed in grub2 and it was 
+true but grub2 development tools did not use ruby.
 
->On Nov 14, 2007 4:48 PM, Oleg Strikov <oleg.strikov@gmail.com> wrote:
->> Good day!
->> Ive created my own grub file validation module, but I can only make it by
->> renaming to standart "hello module" :(
->>
->> What ive done:
->> 1) add my module source into ./commands folder
->> 2) add validate.mod to pkgdata_MODULES (common.rmk)
->> 3) add some template data
->>     # For validate.mod.
->>     validate_mod_SOURCES = commands/validate.c
->>     validate_mod_CFLAGS = $(COMMON_CFLAGS)
->>     validate_mod_LDFLAGS = $(COMMON_LDFLAGS)
->> to the same file
->>
->> What point ive forgotten?
+If you type ruby does it says command not found or not ?
 
->make sure you install "ruby".
+You might need to create a link name ruby to the ruby1.8 executable 
+found probably at /bin folder.
 
->--
->Bean
-
-Thank you for your attention, but ive got ruby already :(
-ruby --version
-ruby 1.8.6 (2007-03-13 patchlevel 0) [i486-linux]
-
-------=_Part_5237_5857783.1195149354293
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-Hi,<br><br>&gt;Hi,<br><br>&gt;On Nov 14, 2007 4:48 PM, Oleg Strikov &lt;<a href="mailto:oleg.strikov@gmail.com">oleg.strikov@gmail.com</a>&gt; wrote:<br>&gt;&gt; Good day!<br>&gt;&gt; Ive created my own grub file validation module, but I can only make it by
-<br>&gt;&gt; renaming to standart &quot;hello module&quot; :(<br>&gt;&gt;<br>&gt;&gt; What ive done:<br>&gt;&gt; 1) add my module source into ./commands folder<br>&gt;&gt; 2) add validate.mod to pkgdata_MODULES (common.rmk
-)<br>&gt;&gt; 3) add some template data<br>&gt;&gt; &nbsp; &nbsp; # For validate.mod.<br>&gt;&gt; &nbsp; &nbsp; validate_mod_SOURCES = commands/validate.c<br>&gt;&gt; &nbsp; &nbsp; validate_mod_CFLAGS = $(COMMON_CFLAGS)<br>&gt;&gt; &nbsp; &nbsp; validate_mod_LDFLAGS = $(COMMON_LDFLAGS)
-<br>&gt;&gt; to the same file<br>&gt;&gt;<br>&gt;&gt; What point ive forgotten?<br><br>&gt;make sure you install &quot;ruby&quot;.<br><br>&gt;--<br>&gt;Bean<br><br>Thank you for your attention, but ive got ruby already :(
-<br>ruby --version<br>ruby 1.8.6 (2007-03-13 patchlevel 0) [i486-linux]<br><br>
-
-------=_Part_5237_5857783.1195149354293--
+adrian15
 
 
