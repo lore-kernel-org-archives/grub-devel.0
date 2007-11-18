@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ite3e-0001Qi-Mt
-	for mharc-grub-devel@gnu.org; Sun, 18 Nov 2007 01:55:06 -0500
+	id 1IteFj-0008Na-Ve
+	for mharc-grub-devel@gnu.org; Sun, 18 Nov 2007 02:07:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ite3d-0001Ov-4Y
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 01:55:05 -0500
+	id 1IteFi-0008MV-4M
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 02:07:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ite3b-0001MN-SL
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 01:55:03 -0500
+	id 1IteFf-0008LB-6M
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 02:07:33 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ite3b-0001MG-Nj
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 01:55:03 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IteFf-0008L3-2O
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 02:07:31 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Ite3b-0007Dx-3H
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 01:55:03 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1IteFe-0001lz-Ig
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 02:07:30 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Ite3Z-0005Ga-Ol
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 07:55:02 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1IteFc-0005Gy-9j
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 08:07:28 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Ite3J-0000qC-Kh
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 07:54:45 +0100
-Date: Sun, 18 Nov 2007 07:54:45 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1IteFK-0000yA-CQ
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 08:07:10 +0100
+Date: Sun, 18 Nov 2007 08:07:07 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071118065445.GF20719@thorin>
-References: <473b2b28.1219360a.64b9.ffffcf33SMTPIN_ADDED@mx.google.com>
-	<94a0ccbc0711150955r1a38cfe8jd1f26ad904da729c@mail.gmail.com>
+Message-ID: <20071118070706.GA3531@thorin>
+References: <473E2086.9040502@t-online.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <94a0ccbc0711150955r1a38cfe8jd1f26ad904da729c@mail.gmail.com>
+In-Reply-To: <473E2086.9040502@t-online.de>
 Organization: free as in freedom
 X-Message-Flag: Microsoft discourages use of Outlook.
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Grub-devel Digest, Vol 45, Issue 30
+Subject: Re: Building GRUB on platforms without ELF support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,41 +49,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Nov 2007 06:55:05 -0000
+X-List-Received-Date: Sun, 18 Nov 2007 07:07:34 -0000
 
-On Thu, Nov 15, 2007 at 08:55:54PM +0300, Oleg Strikov wrote:
-> Hi,
+On Fri, Nov 16, 2007 at 11:58:14PM +0100, Christian Franke wrote:
+> Building GRUB modules requires ELF support in gas and ld. For platforms 
+> where ELF is not the native format, ld may support ELF output. If not 
+> (like on Cywin) some conversion to ELF is necessary.
 > 
-> >Hi,
+> In general, GNU objcopy allows conversion between object file formats. 
+> Unfortunately, objcopy (and BFD itself) does not include any support for 
+> the conversion of relocation formats (even conversion between ELF 
+> variants do not work). In particular, when converting PE (a COFF 
+> variant) to ELF, objcopy does not abort but silently produces bad 
+> PC-relative relocation offsets. In my first Cygwin patch, there is a 
+> hack to fix this in the GRUB ELF loader.
 > 
-> >On Nov 14, 2007 4:48 PM, Oleg Strikov <oleg.strikov@gmail.com> wrote:
-> >> Good day!
-> >> Ive created my own grub file validation module, but I can only make it by
-> >> renaming to standart "hello module" :(
-> >>
-> >> What ive done:
-> >> 1) add my module source into ./commands folder
-> >> 2) add validate.mod to pkgdata_MODULES (common.rmk)
-> >> 3) add some template data
-> >>     # For validate.mod.
-> >>     validate_mod_SOURCES = commands/validate.c
-> >>     validate_mod_CFLAGS = $(COMMON_CFLAGS)
-> >>     validate_mod_LDFLAGS = $(COMMON_LDFLAGS)
-> >> to the same file
-> >>
-> >> What point ive forgotten?
+> For specific conversions, fixing this in objcopy itself is easy. But 
+> there is not much chance that such pragmatic patches will be accepted 
+> upstream.
+> (http://sourceware.org/ml/binutils/2007-10/threads.html#00302)
 > 
-> >make sure you install "ruby".
-> 
-> >--
-> >Bean
-> 
-> Thank you for your attention, but ive got ruby already :(
-> ruby --version
-> ruby 1.8.6 (2007-03-13 patchlevel 0) [i486-linux]
+> I have prepared a reduced (~680 LoC) version of objcopy with the PE->ELF 
+> fix added. To support build on non-ELF platforms, I would suggest to add 
+> this to the GRUB codebase. It can be later extended for other platforms 
+> if desired.
 
-Did you check that your module makes its way into common.mk ?  If not, you
-might need to regenerate that manually (with genmk.rb < common.rmk > common.mk).
+I'm not sure what the GRUB maintainers will think, but I'm not very inclined
+to duplicate stuff that binutils already have.
+
+How about building binutils with --enable-targets=i386-elf ?  Maybe the
+Cygwin maintainers would even add it as default.  We could also have a
+configure check that aborts build when -m elf_i386 is not supported (which
+may also be a problem on pure-x86_64 environment!) and prompt user to
+rebuild binutils.
 
 -- 
 Robert Millan
