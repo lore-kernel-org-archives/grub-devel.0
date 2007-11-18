@@ -1,40 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1ItiU7-0000wh-0Y
-	for mharc-grub-devel@gnu.org; Sun, 18 Nov 2007 06:38:43 -0500
+	id 1ItiV6-0001AG-Cp
+	for mharc-grub-devel@gnu.org; Sun, 18 Nov 2007 06:39:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1ItiU5-0000wF-0e
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 06:38:41 -0500
+	id 1ItiV4-00019z-58
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 06:39:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1ItiTz-0000vT-VZ
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 06:38:40 -0500
+	id 1ItiV2-00019g-RU
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 06:39:41 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1ItiTz-0000vM-LZ
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 06:38:35 -0500
-Received: from smtp-vbr10.xs4all.nl ([194.109.24.30])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1ItiV2-00019a-Jf
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 06:39:40 -0500
+Received: from smtp-vbr15.xs4all.nl ([194.109.24.35])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1ItiTz-0005hl-76
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 06:38:35 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1ItiV2-0005yX-5i
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 06:39:40 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr10.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAIBcX6F029759
-	for <grub-devel@gnu.org>; Sun, 18 Nov 2007 12:38:34 +0100 (CET)
+	by smtp-vbr15.xs4all.nl (8.13.8/8.13.8) with ESMTP id lAIBdcke055636
+	for <grub-devel@gnu.org>; Sun, 18 Nov 2007 12:39:39 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <fb64lu$h0k$1@sea.gmane.org> <20071001145354.GA1483@thorin>
-	<20071011225845.GA3512@thorin> <87r6k0vc3p.fsf@xs4all.nl>
-	<20071012155503.GA25660@thorin> <20071012160745.GB25660@thorin>
+References: <ca0f59980708030906i186b920ch260f55fb14a4c31a@mail.gmail.com>
+	<87fxzedmzp.fsf@xs4all.nl>
+	<ca0f59980711132234h68f29661q4dbbee9a28515dd6@mail.gmail.com>
+	<473B4C8F.1040001@nic.fi>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Sun, 18 Nov 2007 12:39:29 +0100
-In-Reply-To: <20071012160745.GB25660@thorin> (Robert Millan's message of "Fri, 
-	12 Oct 2007 18:07:46 +0200")
-Message-ID: <87fxz3rde6.fsf@xs4all.nl>
+Date: Sun, 18 Nov 2007 12:40:34 +0100
+In-Reply-To: <473B4C8F.1040001@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
+	=?iso-8859-1?Q?inen's?= message of "Wed,
+	14 Nov 2007 21:29:19 +0200")
+Message-ID: <87bq9rrdcd.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] generic ELF version of grub-mkimage
+Subject: Re: Transparent decompression with file system filter
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,18 +50,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Nov 2007 11:38:41 -0000
+X-List-Received-Date: Sun, 18 Nov 2007 11:39:42 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
 
-> On Fri, Oct 12, 2007 at 05:55:03PM +0200, Robert Millan wrote:
->> 
->> Ok.  But no, I didn't really notice.  I'll fix this entry and keep trying to
->> get it right next time.
+> Bean wrote:
+>> Hi,
+>>=20
+>>> Are you still interested in working on this?
+>>=20
+>> Yes, if you think this is an useful feature, I can start working on it.
+>>=20
 >
-> Does this look good?
+> I am just wondering is there need to read compressed files without being
+> compressed?
+>
+> I like the idea that opening compressed file is in a separate function,
+> but perhaps there should be some new generic open() function that can
+> handle both compressed (gz, bz2?, others with modules?) and in case
+> compression cannot be detected then use traditional file access.
 
-Yes.
+That sounds like a good idea.
 
 --
 Marco
