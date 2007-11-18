@@ -1,43 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Itoh8-0001f5-Og
-	for mharc-grub-devel@gnu.org; Sun, 18 Nov 2007 13:16:34 -0500
+	id 1Itp4M-0000cN-O8
+	for mharc-grub-devel@gnu.org; Sun, 18 Nov 2007 13:40:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Itoh6-0001eE-I4
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 13:16:32 -0500
+	id 1Itp4L-0000ZX-9c
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 13:40:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Itogz-0001c6-Hp
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 13:16:32 -0500
+	id 1Itp4I-0000UN-8u
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 13:40:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Itogz-0001bw-9X
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 13:16:25 -0500
-Received: from mailout02.sul.t-online.de ([194.25.134.17]
-	helo=mailout02.sul.t-online.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Itp4I-0000U3-5U
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 13:40:30 -0500
+Received: from mailout06.sul.t-online.de ([194.25.134.19]
+	helo=mailout06.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1Itogy-0001m7-KR
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 13:16:25 -0500
-Received: from fwd27.aul.t-online.de by mailout02.sul.t-online.com with smtp 
-	id 1Itogq-0008G3-01; Sun, 18 Nov 2007 19:16:16 +0100
+	(envelope-from <Christian.Franke@t-online.de>) id 1Itp4H-0008Ks-Jk
+	for grub-devel@gnu.org; Sun, 18 Nov 2007 13:40:29 -0500
+Received: from fwd33.aul.t-online.de by mailout06.sul.t-online.com with smtp 
+	id 1Itp4G-0001R4-00; Sun, 18 Nov 2007 19:40:28 +0100
 Received: from [10.3.2.2]
-	(rIHNZ4ZEQh6vXDilULwPn9f-7GQEPBFOfboQwBpMY-4TiAqwWSII+SPMj4wgtHrQ1r@[217.235.218.178])
-	by fwd27.aul.t-online.de
-	with esmtp id 1Itogb-0ojWS00; Sun, 18 Nov 2007 19:16:01 +0100
-Message-ID: <47408161.6020804@t-online.de>
-Date: Sun, 18 Nov 2007 19:16:01 +0100
+	(T-b8wUZG8hdJCC3ylcd1mC4K9TDl+NgyhBw6VGLfpnTBXAxWCEIvmkx3vjk45y3ZVS@[217.235.218.178])
+	by fwd33.aul.t-online.de
+	with esmtp id 1Itp43-0MYHh20; Sun, 18 Nov 2007 19:40:15 +0100
+Message-ID: <4740870F.2020502@t-online.de>
+Date: Sun, 18 Nov 2007 19:40:15 +0100
 From: Christian Franke <Christian.Franke@t-online.de>
 User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
 	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4735CDA9.4060501@t-online.de>
-	<87wssqf39h.fsf@xs4all.nl>	<47362686.6030407@t-online.de>
-	<87tznjstll.fsf@xs4all.nl>
-In-Reply-To: <87tznjstll.fsf@xs4all.nl>
+References: <473A0C32.5000001@t-online.de> <20071118062424.GC20719@thorin>
+In-Reply-To: <20071118062424.GC20719@thorin>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ID: rIHNZ4ZEQh6vXDilULwPn9f-7GQEPBFOfboQwBpMY-4TiAqwWSII+SPMj4wgtHrQ1r
-X-TOI-MSGID: 37b419dd-8bd0-4ed0-8ba1-4444f6df7d09
+X-ID: T-b8wUZG8hdJCC3ylcd1mC4K9TDl+NgyhBw6VGLfpnTBXAxWCEIvmkx3vjk45y3ZVS
+X-TOI-MSGID: 348afd2d-54d2-4e70-9a72-9fe3c35e1433
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Use getopt_long() instead of argp_parse() in grub-emu
+Subject: Re: [PATCH] mkdevicemap for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,41 +48,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Nov 2007 18:16:32 -0000
+X-List-Received-Date: Sun, 18 Nov 2007 18:40:33 -0000
 
-Marco Gerards wrote:
-> Christian Franke <...> writes:
->
+Robert Millan wrote:
+> On Tue, Nov 13, 2007 at 09:42:26PM +0100, Christian Franke wrote:
 >   
->>> ...
->>>       
->> Will argp_parse() be a pre-requisite for building GRUB2 or will
->> argp-standalone be included (some other projects do) ?
+>> +#elif defined(__CYGWIN__)
+>> +  /* Cygwin */
+>> +  sprintf (name, "/dev/fd%d", unit);
 >>     
 >
-> Personally, I would prefer it if it could be used as an external
-> library.  The more we include, the more we need to care about.
+> Cygwin has /dev now?  :-)
 >
 >   
 
-Yes, but then future package maintainers will have fewer portability 
-issues to care about :-)
+At least since 2003.
 
 
->> If you really want argp, why is it used only for the few trivial
->> options of grub-emu ? The other utils still use getopt_long().
->> grub-emu does not benefit much from argp, but introduces another
->> portability issue.
+>> +#ifndef __CYGWIN__
+>>  static void
+>>  get_ide_disk_name (char *name, int unit)
+>>  {
+>> @@ -213,6 +217,7 @@ get_ide_disk_name (char *name, int unit)
+>>    *name = 0;
+>>  #endif
+>>  }
+>> +#endif /* __CYGWIN__ */
 >>     
 >
-> It's what happened :-)
+>   
+>> [...]
+>>     
 >
-> Perhaps we should consider getopt_long, for now.  It's one file to
-> change...  Does anyone else object?  Otherwise I'll review this patch.
+>   
+>> +#ifndef __CYGWIN__    
+>>    /* IDE disks.  */
+>>    for (i = 0; i < 8; i++)
+>>      {
+>> @@ -431,6 +440,7 @@ make_device_map (const char *device_map,
+>>  	  num_hd++;
+>>  	}
+>>      }
+>> +#endif /* __CYGWIN__ */
+>>     
+>
+> Is the generic case (`*name = 0', then print that) good enough?
 >
 >   
 
-I would appreciate this.
+
+No, it did not work because check_device() returned 1 ("exists") on 
+(*name == 0). This results in 8 bogus "(hd N)\t\n" lines and wrong N for 
+the real devices.
+
+Yes, it would work now, because the patch also fixes this bug :-)
 
 Christian
 
