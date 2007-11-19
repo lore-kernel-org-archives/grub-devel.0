@@ -1,43 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Iu0ty-0004fU-SJ
-	for mharc-grub-devel@gnu.org; Mon, 19 Nov 2007 02:18:38 -0500
+	id 1Iu1aM-0005kP-Qd
+	for mharc-grub-devel@gnu.org; Mon, 19 Nov 2007 03:02:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Iu0tv-0004co-Vt
-	for grub-devel@gnu.org; Mon, 19 Nov 2007 02:18:36 -0500
+	id 1Iu1aL-0005kJ-MP
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 03:02:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Iu0tv-0004bu-2i
-	for grub-devel@gnu.org; Mon, 19 Nov 2007 02:18:35 -0500
+	id 1Iu1aK-0005im-51
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 03:02:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Iu0tu-0004bk-P6
-	for grub-devel@gnu.org; Mon, 19 Nov 2007 02:18:34 -0500
-Received: from outbound03.telus.net ([199.185.220.222] helo=defout.telus.net)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <dvanhumb@sfu.ca>) id 1Iu0tu-0006vN-BR
-	for grub-devel@gnu.org; Mon, 19 Nov 2007 02:18:34 -0500
-Received: from priv-edtnaa06.telusplanet.net ([207.216.221.231])
-	by priv-edtnes29.telusplanet.net
-	(InterMail vM.7.08.02.02 201-2186-121-104-20070414) with ESMTP id
-	<20071119071816.RPAT29940.priv-edtnes29.telusplanet.net@priv-edtnaa06.telusplanet.net>
-	for <grub-devel@gnu.org>; Mon, 19 Nov 2007 00:18:16 -0700
-Received: from [192.168.236.104] (d207-216-221-231.bchsia.telus.net
-	[207.216.221.231])
-	by priv-edtnaa06.telusplanet.net (BorderWare MXtreme Infinity Mail
-	Firewall) with ESMTP id 57F9NHGVDG
-	for <grub-devel@gnu.org>; Mon, 19 Nov 2007 00:18:31 -0700 (MST)
-Message-ID: <474138C6.3070508@sfu.ca>
-Date: Sun, 18 Nov 2007 23:18:30 -0800
-From: Daryl Van Humbeck <dvanhumb@sfu.ca>
-User-Agent: Thunderbird 1.5.0.14pre (X11/20071023)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iu1aJ-0005iX-Tz
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 03:02:23 -0500
+Received: from mx20.gnu.org ([199.232.41.8])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1Iu1aJ-000726-8p
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 03:02:23 -0500
+Received: from py-out-1112.google.com ([64.233.166.180])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1Iu1aH-0004iu-Kr
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 03:02:21 -0500
+Received: by py-out-1112.google.com with SMTP id a73so6213559pye
+	for <grub-devel@gnu.org>; Mon, 19 Nov 2007 00:02:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	bh=eWSX9o9QzAlrR58ujcuAAcHNJxNtcjN5pvZ8pxZldYw=;
+	b=pOEYEi+cJTTu4TrgvE0G6ZFt04irnU0FZXave1as4Qou44IKy0i8YBUUrl9nPhLTSqNmGckgLd+3XdjaD6Ad0qW78IpgWSgg65+FBLBndG31VLhUNcfOGDy0SEf1Aj7+AlZJcwrk9ZdSEcbi0/HOfXbKh32mjTt1XTExbOw0HPM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=q2kBO7ANx6RljdpkT3dJceZ2fiOYn9ZIO/HGu9KeyNdCIH/+8UFQOo/zW4vYIfoOQFyQ4SCjX7EjtEUjQO3Rmw5WtB3caxMA2xrN0s2+zw63EJ95DxWcd81y2g7nQ57j0yVjUg4Vylj5Hvrk4t2MORBkjX65QXvEVW9BIyGf3W4=
+Received: by 10.35.78.9 with SMTP id f9mr5900950pyl.1195459340159;
+	Mon, 19 Nov 2007 00:02:20 -0800 (PST)
+Received: by 10.35.48.5 with HTTP; Mon, 19 Nov 2007 00:02:20 -0800 (PST)
+Message-ID: <ca0f59980711190002q56bcdf01h1aff1dca68a01979@mail.gmail.com>
+Date: Mon, 19 Nov 2007 16:02:20 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87bq9rrdcd.fsf@xs4all.nl>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20071110213136.GA18400@thorin>
-	<87sl33rdoz.fsf@xs4all.nl>	<20071118115656.GB18369@thorin>
-	<47402C4B.20907@nic.fi>
-In-Reply-To: <47402C4B.20907@nic.fi>
-Content-Type: multipart/alternative;
-	boundary="------------040107020700030408010806"
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: serial port
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_9840_10865682.1195459340150"
+References: <ca0f59980708030906i186b920ch260f55fb14a4c31a@mail.gmail.com>
+	<87fxzedmzp.fsf@xs4all.nl>
+	<ca0f59980711132234h68f29661q4dbbee9a28515dd6@mail.gmail.com>
+	<473B4C8F.1040001@nic.fi> <87bq9rrdcd.fsf@xs4all.nl>
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Transparent decompression with file system filter
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,130 +57,149 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Nov 2007 07:18:36 -0000
+X-List-Received-Date: Mon, 19 Nov 2007 08:02:25 -0000
 
-This is a multi-part message in MIME format.
---------------040107020700030408010806
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 8bit
-
-Vesa Jääskeläinen wrote:
-> Robert Millan wrote:
->   
->> On Sun, Nov 18, 2007 at 12:33:00PM +0100, Marco Gerards wrote:
->>     
->>> Robert Millan <rmh@aybabtu.com> writes:
->>> Perhaps because the serial command sets it up?  Although I agree it
->>> seems a bit weird that it works this way.  Perhaps it should be
->>> enabled with the same defaults from the beginning?
->>>
->>> One problem of initializing it is that hardware will be accessed,
->>> while it might not be desirable.
->>>       
->> Maybe we could move this to grub_term.init ?  This way hardware is not
->> accessed untill user requests a switch.
->>     
->
-> This is the same way it works with gfxterm. You define video mode
-> beforehand of the switch.
->
-> But there is actually a one architectual issue here... How are we going
-> to support graphical terminal and serial terminal at the same time? eg.
-> allow user to enable multiple terminals...
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->   
-Just thought I'd put my two cents in to this discussion, I'm not really 
-planning on contributing code to Grub 2, though I might help stimulate 
-discussion...
-
-If you wanted to enable both serial and graphical terminals (or any 
-other kind(s) of terminals, just that there are more than one enabled at 
-once), you'd really have to switch to using the Model/View/Controller 
-architecture for user interaction.
-
-However there is also the difficulty that when you have two separate 
-terminals into the same session (or whatever else you want to think of), 
-that might become a security issue.
-
-Just my two cents on this matter.
-
-Hope this helps (though it might not),
-Daryl Van Humbeck.
-
---------------040107020700030408010806
-Content-Type: text/html; charset=ISO-8859-1
+------=_Part_9840_10865682.1195459340150
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
-<head>
-  <meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type">
-  <title></title>
-</head>
-<body bgcolor="#ffffff" text="#000000">
-Vesa J&auml;&auml;skel&auml;inen wrote:
-<blockquote cite="mid47402C4B.20907@nic.fi" type="cite">
-  <pre wrap="">Robert Millan wrote:
-  </pre>
-  <blockquote type="cite">
-    <pre wrap="">On Sun, Nov 18, 2007 at 12:33:00PM +0100, Marco Gerards wrote:
-    </pre>
-    <blockquote type="cite">
-      <pre wrap="">Robert Millan <a class="moz-txt-link-rfc2396E" href="mailto:rmh@aybabtu.com">&lt;rmh@aybabtu.com&gt;</a> writes:
-Perhaps because the serial command sets it up?  Although I agree it
-seems a bit weird that it works this way.  Perhaps it should be
-enabled with the same defaults from the beginning?
+Hi,
 
-One problem of initializing it is that hardware will be accessed,
-while it might not be desirable.
-      </pre>
-    </blockquote>
-    <pre wrap="">Maybe we could move this to grub_term.init ?  This way hardware is not
-accessed untill user requests a switch.
-    </pre>
-  </blockquote>
-  <pre wrap=""><!---->
-This is the same way it works with gfxterm. You define video mode
-beforehand of the switch.
+I've just written a patch for this feature. In order to enable gzip
+support, you just need to load the gzio module, then grub_file_open
+will handle gz file just like they're not compressed. If you don't
+want auto decompression, use grub_file_open_raw instead of
+grub_file_open. You can also disable auto decompression by setting
+nocomp=1.
 
-But there is actually a one architectual issue here... How are we going
-to support graphical terminal and serial terminal at the same time? eg.
-allow user to enable multiple terminals...
+btw, the current cvs code seems to have problem, i can't access
+partition from hd! but i'm able to test this feature using (host) in
+grub-emu.
 
+-- 
+Bean
 
+------=_Part_9840_10865682.1195459340150
+Content-Type: application/octet-stream; name=grub2-fshook.diff
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_f96pl0380
+Content-Disposition: attachment; filename=grub2-fshook.diff
 
-_______________________________________________
-Grub-devel mailing list
-<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
-<a class="moz-txt-link-freetext" href="http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu.org/mailman/listinfo/grub-devel</a>
-  </pre>
-</blockquote>
-Just thought I'd put my two cents in to this discussion, I'm not really
-planning on contributing code to Grub 2, though I might help stimulate
-discussion...<br>
-<br>
-If you wanted to enable both serial and graphical terminals (or any
-other kind(s) of terminals, just that there are more than one enabled
-at once), you'd really have to switch to using the
-Model/View/Controller architecture for user interaction.<br>
-<br>
-However there is also the difficulty that when you have two separate
-terminals into the same session (or whatever else you want to think
-of), that might become a security issue.<br>
-<br>
-Just my two cents on this matter.<br>
-<br>
-Hope this helps (though it might not),<br>
-Daryl Van Humbeck.<br>
-</body>
-</html>
-
---------------040107020700030408010806--
+MjAwNy0xMS0xOSAgQmVhbiAgPGJlYW4xMjNjaEBnbWFpbC5jb20+CgoJKiBpbmNsdWRlL2dydWIv
+ZmlsZS5oIChncnViX2ZzaG9vayk6IE5ldyBzdHJ1Y3R1cmUuCgkoZ3J1Yl9mc2hvb2tfcmVnaXN0
+ZXIpOiBOZXcgZnVuY3Rpb24uCgkoZ3J1Yl9mc2hvb2tfdW5yZWdpc3Rlcik6IE5ldyBmdW5jdGlv
+bi4KCShncnViX29wZW5fZmlsZV9yYXcpOiBOZXcgZnVuY3Rpb24uCgoJKiBrZXJuL2ZpbGUuYyAo
+Z3J1Yl9mc2hvb2tfbGlzdCk6IE5ldyB2YXJpYWJsZS4KCShncnViX2ZzaG9va19yZWdpc3Rlcik6
+IE5ldyBmdW5jdGlvbi4KCShncnViX2ZzaG9va191bnJlZ2lzdGVyKTogTmV3IGZ1bmN0aW9uLgoJ
+KGdydWJfb3Blbl9maWxlX3Jhdyk6IFRoZSBvcmlnaW5hbCBncnViX29wZW5fZmlsZS4KCShncnVi
+X29wZW5fZmlsZSk6IE5ldyBmdW5jdGlvbi4KCgkqIGlvL2d6aW8uYyAoZ3J1Yl9mc2hvb2tfb3Bl
+bik6IE5ldyBmdW5jdGlvbi4KCShncnViX2ZzaG9va19nemlvKTogTmV3IHZhcmlhYmxlLgoJCgkq
+IGNvbW1hbmRzL2NhdC5jIChncnViX2NtZF9jYXQpOiBSZXBsYWNlIGdydWJfZ3pmaWxlX29wZW4g
+d2l0aCBncnViX2ZpbGVfb3Blbi4KCgkqIGNvbW1hbmRzL2NtcC5jIChncnViX2NtZF9jbXApOiBU
+aGUgc2FtZS4KCgkqIGNvbW1hbmRzL2hleGR1bXAuYyAoZ3J1Yl9jbWRfaGV4ZHVtcCk6IFRoZSBz
+YW1lLgoKCkluZGV4OiBjb21tYW5kcy9jYXQuYwo9PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ClJDUyBmaWxlOiAvc291cmNl
+cy9ncnViL2dydWIyL2NvbW1hbmRzL2NhdC5jLHYKcmV0cmlldmluZyByZXZpc2lvbiAxLjYKZGlm
+ZiAtdSAtcCAtcjEuNiBjYXQuYwotLS0gY29tbWFuZHMvY2F0LmMJMjEgSnVsIDIwMDcgMjM6MzI6
+MTkgLTAwMDAJMS42CisrKyBjb21tYW5kcy9jYXQuYwkxOSBOb3YgMjAwNyAwNzozODo1MyAtMDAw
+MApAQCAtMjQsNyArMjQsNiBAQAogI2luY2x1ZGUgPGdydWIvZGlzay5oPgogI2luY2x1ZGUgPGdy
+dWIvdGVybS5oPgogI2luY2x1ZGUgPGdydWIvbWlzYy5oPgotI2luY2x1ZGUgPGdydWIvZ3ppby5o
+PgogCiBzdGF0aWMgZ3J1Yl9lcnJfdAogZ3J1Yl9jbWRfY2F0IChzdHJ1Y3QgZ3J1Yl9hcmdfbGlz
+dCAqc3RhdGUgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLApAQCAtMzgsNyArMzcsNyBAQCBncnVi
+X2NtZF9jYXQgKHN0cnVjdCBncnViX2FyZ19saXN0ICpzdGF0CiAgIGlmIChhcmdjICE9IDEpCiAg
+ICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9BUkdVTUVOVCwgImZpbGUgbmFtZSBy
+ZXF1aXJlZCIpOwogCi0gIGZpbGUgPSBncnViX2d6ZmlsZV9vcGVuIChhcmdzWzBdLCAxKTsKKyAg
+ZmlsZSA9IGdydWJfZmlsZV9vcGVuIChhcmdzWzBdKTsKICAgaWYgKCEgZmlsZSkKICAgICByZXR1
+cm4gMDsKICAgCkluZGV4OiBjb21tYW5kcy9jbXAuYwo9PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ClJDUyBmaWxlOiAvc291
+cmNlcy9ncnViL2dydWIyL2NvbW1hbmRzL2NtcC5jLHYKcmV0cmlldmluZyByZXZpc2lvbiAxLjgK
+ZGlmZiAtdSAtcCAtcjEuOCBjbXAuYwotLS0gY29tbWFuZHMvY21wLmMJMjEgSnVsIDIwMDcgMjM6
+MzI6MTkgLTAwMDAJMS44CisrKyBjb21tYW5kcy9jbXAuYwkxOSBOb3YgMjAwNyAwNzozODo1NCAt
+MDAwMApAQCAtMjMsNyArMjMsNiBAQAogI2luY2x1ZGUgPGdydWIvbWlzYy5oPgogI2luY2x1ZGUg
+PGdydWIvZmlsZS5oPgogI2luY2x1ZGUgPGdydWIvbW0uaD4KLSNpbmNsdWRlIDxncnViL2d6aW8u
+aD4KIAogI2RlZmluZSBCVUZGRVJfU0laRSA1MTIKIApAQCAtNDQsOCArNDMsOCBAQCBncnViX2Nt
+ZF9jbXAgKHN0cnVjdCBncnViX2FyZ19saXN0ICpzdGF0CiAgIGdydWJfcHJpbnRmICgiQ29tcGFy
+ZSBgJXMnIGFuZCBgJXMnOlxuIiwgYXJnc1swXSwKIAkgICAgICAgYXJnc1sxXSk7CiAKLSAgZmls
+ZTEgPSBncnViX2d6ZmlsZV9vcGVuIChhcmdzWzBdLCAxKTsKLSAgZmlsZTIgPSBncnViX2d6Zmls
+ZV9vcGVuIChhcmdzWzFdLCAxKTsKKyAgZmlsZTEgPSBncnViX2ZpbGVfb3BlbiAoYXJnc1swXSk7
+CisgIGZpbGUyID0gZ3J1Yl9maWxlX29wZW4gKGFyZ3NbMV0pOwogICBpZiAoISBmaWxlMSB8fCAh
+IGZpbGUyKQogICAgIGdvdG8gY2xlYW51cDsKIApJbmRleDogY29tbWFuZHMvaGV4ZHVtcC5jCj09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT0KUkNTIGZpbGU6IC9zb3VyY2VzL2dydWIvZ3J1YjIvY29tbWFuZHMvaGV4ZHVtcC5j
+LHYKcmV0cmlldmluZyByZXZpc2lvbiAxLjEKZGlmZiAtdSAtcCAtcjEuMSBoZXhkdW1wLmMKLS0t
+IGNvbW1hbmRzL2hleGR1bXAuYwkxOCBOb3YgMjAwNyAwNjo0MTo0NSAtMDAwMAkxLjEKKysrIGNv
+bW1hbmRzL2hleGR1bXAuYwkxOSBOb3YgMjAwNyAwNzozODo1NCAtMDAwMApAQCAtMjMsNyArMjMs
+NiBAQAogI2luY2x1ZGUgPGdydWIvZmlsZS5oPgogI2luY2x1ZGUgPGdydWIvZGlzay5oPgogI2lu
+Y2x1ZGUgPGdydWIvbWlzYy5oPgotI2luY2x1ZGUgPGdydWIvZ3ppby5oPgogI2luY2x1ZGUgPGdy
+dWIvaGV4ZHVtcC5oPgogCiBzdGF0aWMgY29uc3Qgc3RydWN0IGdydWJfYXJnX29wdGlvbiBvcHRp
+b25zW10gPSB7CkBAIC0xMDAsNyArOTksNyBAQCBncnViX2NtZF9oZXhkdW1wIChzdHJ1Y3QgZ3J1
+Yl9hcmdfbGlzdCAqCiAKICAgaWYgKGlzX2ZpbGUpCiAgICAgewotICAgICAgZmlsZSA9IGdydWJf
+Z3pmaWxlX29wZW4gKGFyZ3NbMF0sIDEpOworICAgICAgZmlsZSA9IGdydWJfZmlsZV9vcGVuIChh
+cmdzWzBdKTsKICAgICAgIGlmICghZmlsZSkKIAlyZXR1cm4gMDsKIApJbmRleDogaW5jbHVkZS9n
+cnViL2ZpbGUuaAo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09ClJDUyBmaWxlOiAvc291cmNlcy9ncnViL2dydWIyL2luY2x1
+ZGUvZ3J1Yi9maWxlLmgsdgpyZXRyaWV2aW5nIHJldmlzaW9uIDEuNgpkaWZmIC11IC1wIC1yMS42
+IGZpbGUuaAotLS0gaW5jbHVkZS9ncnViL2ZpbGUuaAkyIEF1ZyAyMDA3IDE4OjQwOjM2IC0wMDAw
+CTEuNgorKysgaW5jbHVkZS9ncnViL2ZpbGUuaAkxOSBOb3YgMjAwNyAwNzozODo1NSAtMDAwMApA
+QCAtNDgsOSArNDgsMjAgQEAgc3RydWN0IGdydWJfZmlsZQogfTsKIHR5cGVkZWYgc3RydWN0IGdy
+dWJfZmlsZSAqZ3J1Yl9maWxlX3Q7CiAKK3N0cnVjdCBncnViX2ZzaG9vaworeworICBncnViX2Zp
+bGVfdCAoKm9wZW5fZnVuYykoZ3J1Yl9maWxlX3QgZmlsZSk7CisgIHN0cnVjdCBncnViX2ZzaG9v
+ayAqbmV4dDsKK307Cit0eXBlZGVmIHN0cnVjdCBncnViX2ZzaG9vayAqZ3J1Yl9mc2hvb2tfdDsK
+Kwordm9pZCBFWFBPUlRfRlVOQyhncnViX2ZzaG9va19yZWdpc3RlcikgKGdydWJfZnNob29rX3Qg
+ZnNob29rKTsKK3ZvaWQgRVhQT1JUX0ZVTkMoZ3J1Yl9mc2hvb2tfdW5yZWdpc3RlcikgKGdydWJf
+ZnNob29rX3QgZnNob29rKTsKKwogLyogR2V0IGEgZGV2aWNlIG5hbWUgZnJvbSBOQU1FLiAgKi8K
+IGNoYXIgKkVYUE9SVF9GVU5DKGdydWJfZmlsZV9nZXRfZGV2aWNlX25hbWUpIChjb25zdCBjaGFy
+ICpuYW1lKTsKIAorZ3J1Yl9maWxlX3QgRVhQT1JUX0ZVTkMoZ3J1Yl9maWxlX29wZW5fcmF3KSAo
+Y29uc3QgY2hhciAqbmFtZSk7CiBncnViX2ZpbGVfdCBFWFBPUlRfRlVOQyhncnViX2ZpbGVfb3Bl
+bikgKGNvbnN0IGNoYXIgKm5hbWUpOwogZ3J1Yl9zc2l6ZV90IEVYUE9SVF9GVU5DKGdydWJfZmls
+ZV9yZWFkKSAoZ3J1Yl9maWxlX3QgZmlsZSwgY2hhciAqYnVmLAogCQkJCQkgIGdydWJfc2l6ZV90
+IGxlbik7CkluZGV4OiBpby9nemlvLmMKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpSQ1MgZmlsZTogL3NvdXJjZXMvZ3J1
+Yi9ncnViMi9pby9nemlvLmMsdgpyZXRyaWV2aW5nIHJldmlzaW9uIDEuNQpkaWZmIC11IC1wIC1y
+MS41IGd6aW8uYwotLS0gaW8vZ3ppby5jCTIxIEp1bCAyMDA3IDIzOjMyOjI1IC0wMDAwCTEuNQor
+KysgaW8vZ3ppby5jCTE5IE5vdiAyMDA3IDA3OjM5OjAzIC0wMDAwCkBAIC0zNiw2ICszNiw3IEBA
+CiAKICNpbmNsdWRlIDxncnViL2Vyci5oPgogI2luY2x1ZGUgPGdydWIvdHlwZXMuaD4KKyNpbmNs
+dWRlIDxncnViL2RsLmg+CiAjaW5jbHVkZSA8Z3J1Yi9tbS5oPgogI2luY2x1ZGUgPGdydWIvbWlz
+Yy5oPgogI2luY2x1ZGUgPGdydWIvZnMuaD4KQEAgLTEyNDEsMyArMTI0MiwyNSBAQCBzdGF0aWMg
+c3RydWN0IGdydWJfZnMgZ3J1Yl9nemlvX2ZzID0KICAgICAubGFiZWwgPSAwLAogICAgIC5uZXh0
+ID0gMAogICB9OworCitzdGF0aWMgZ3J1Yl9maWxlX3QgZ3J1Yl9mc2hvb2tfb3BlbihncnViX2Zp
+bGVfdCBmaWxlKQoreworICByZXR1cm4gZ3J1Yl9nemlvX29wZW4gKGZpbGUsIDEpOworfQorCitz
+dGF0aWMgc3RydWN0IGdydWJfZnNob29rIGdydWJfZnNob29rX2d6aW8gPQorICB7CisgICAgLm9w
+ZW5fZnVuYyA9IGdydWJfZnNob29rX29wZW4sCisgICAgLm5leHQgPSAwCisgIH07CisKK0dSVUJf
+TU9EX0lOSVQoZ3ppbykKK3sKKyAgKHZvaWQpIG1vZDsJCQkvKiBUbyBzdG9wIHdhcm5pbmcuICov
+CisgIGdydWJfZnNob29rX3JlZ2lzdGVyKCZncnViX2ZzaG9va19nemlvKTsKK30KKworR1JVQl9N
+T0RfRklOSShnemlvKQoreworICBncnViX2ZzaG9va191bnJlZ2lzdGVyKCZncnViX2ZzaG9va19n
+emlvKTsKK30KSW5kZXg6IGtlcm4vZmlsZS5jCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KUkNTIGZpbGU6IC9zb3VyY2Vz
+L2dydWIvZ3J1YjIva2Vybi9maWxlLmMsdgpyZXRyaWV2aW5nIHJldmlzaW9uIDEuNwpkaWZmIC11
+IC1wIC1yMS43IGZpbGUuYwotLS0ga2Vybi9maWxlLmMJMjEgSnVsIDIwMDcgMjM6MzI6MjYgLTAw
+MDAJMS43CisrKyBrZXJuL2ZpbGUuYwkxOSBOb3YgMjAwNyAwNzozOTowNyAtMDAwMApAQCAtMjMs
+NiArMjMsMzAgQEAKICNpbmNsdWRlIDxncnViL21tLmg+CiAjaW5jbHVkZSA8Z3J1Yi9mcy5oPgog
+I2luY2x1ZGUgPGdydWIvZGV2aWNlLmg+CisjaW5jbHVkZSA8Z3J1Yi9lbnYuaD4KKworc3RhdGlj
+IGdydWJfZnNob29rX3QgZ3J1Yl9mc2hvb2tfbGlzdDsKKwordm9pZAorZ3J1Yl9mc2hvb2tfcmVn
+aXN0ZXIgKGdydWJfZnNob29rX3QgZnNob29rKQoreworICBmc2hvb2stPm5leHQgPSBncnViX2Zz
+aG9va19saXN0OworICBncnViX2ZzaG9va19saXN0ID0gZnNob29rOworfQorCit2b2lkCitncnVi
+X2ZzaG9va191bnJlZ2lzdGVyIChncnViX2ZzaG9va190IGZzaG9vaykKK3sKKyAgZ3J1Yl9mc2hv
+b2tfdCAqcCwgcTsKKworICBmb3IgKHAgPSAmZ3J1Yl9mc2hvb2tfbGlzdCwgcSA9ICpwOyBxOyBw
+ID0gJihxLT5uZXh0KSwgcSA9IHEtPm5leHQpCisgICAgaWYgKHEgPT0gZnNob29rKQorICAgICAg
+eworCSpwID0gcS0+bmV4dDsKKwlicmVhazsKKyAgICAgIH0KK30KKwogCiAvKiBHZXQgdGhlIGRl
+dmljZSBwYXJ0IG9mIHRoZSBmaWxlbmFtZSBOQU1FLiBJdCBpcyBlbmNsb3NlZCBieSBwYXJlbnRo
+ZXNlcy4gICovCiBjaGFyICoKQEAgLTUyLDcgKzc2LDcgQEAgZ3J1Yl9maWxlX2dldF9kZXZpY2Vf
+bmFtZSAoY29uc3QgY2hhciAqbgogfQogCiBncnViX2ZpbGVfdAotZ3J1Yl9maWxlX29wZW4gKGNv
+bnN0IGNoYXIgKm5hbWUpCitncnViX2ZpbGVfb3Blbl9yYXcgKGNvbnN0IGNoYXIgKm5hbWUpCiB7
+CiAgIGdydWJfZGV2aWNlX3QgZGV2aWNlOwogICBncnViX2ZpbGVfdCBmaWxlID0gMDsKQEAgLTEx
+MCw2ICsxMzQsMzQgQEAgZ3J1Yl9maWxlX29wZW4gKGNvbnN0IGNoYXIgKm5hbWUpCiAgIHJldHVy
+biAwOwogfQogCitncnViX2ZpbGVfdAorZ3J1Yl9maWxlX29wZW4gKGNvbnN0IGNoYXIgKm5hbWUp
+Cit7CisgIGdydWJfZmlsZV90IGZpbGU7CisgIGdydWJfZnNob29rX3QgcDsKKyAgY2hhciAqdmFs
+OworCisgIGZpbGU9Z3J1Yl9maWxlX29wZW5fcmF3IChuYW1lKTsKKworICBpZiAoISBmaWxlKQor
+ICAgIHJldHVybiBmaWxlOworCisgIHZhbD0gZ3J1Yl9lbnZfZ2V0ICgibm9jb21wIik7CisgIGlm
+ICgodmFsKSAmJiAodmFsWzBdPT0nMScpKQorICAgIHJldHVybiBmaWxlOworCisgIGZvciAocD1n
+cnViX2ZzaG9va19saXN0O3A7cD1wLT5uZXh0KQorICAgIHsKKyAgICAgIGdydWJfZmlsZV90IG5l
+d19maWxlOworCisgICAgICBuZXdfZmlsZSA9ICgqcC0+b3Blbl9mdW5jKSAoZmlsZSk7CisgICAg
+ICBpZiAobmV3X2ZpbGUpCisgICAgICAgIHJldHVybiBuZXdfZmlsZTsKKyAgICB9CisKKyAgcmV0
+dXJuIGZpbGU7Cit9CisKIGdydWJfc3NpemVfdAogZ3J1Yl9maWxlX3JlYWQgKGdydWJfZmlsZV90
+IGZpbGUsIGNoYXIgKmJ1ZiwgZ3J1Yl9zaXplX3QgbGVuKQogewo=
+------=_Part_9840_10865682.1195459340150--
 
 
