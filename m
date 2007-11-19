@@ -1,44 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Itr8O-0003vb-7U
-	for mharc-grub-devel@gnu.org; Sun, 18 Nov 2007 15:52:52 -0500
+	id 1Iu0ty-0004fU-SJ
+	for mharc-grub-devel@gnu.org; Mon, 19 Nov 2007 02:18:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Itr8N-0003vM-8v
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 15:52:51 -0500
+	id 1Iu0tv-0004co-Vt
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 02:18:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Itr8K-0003uu-Qf
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 15:52:49 -0500
+	id 1Iu0tv-0004bu-2i
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 02:18:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Itr8K-0003ur-Ki
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 15:52:48 -0500
-Received: from mailout04.sul.t-online.de ([194.25.134.18]
-	helo=mailout04.sul.t-online.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iu0tu-0004bk-P6
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 02:18:34 -0500
+Received: from outbound03.telus.net ([199.185.220.222] helo=defout.telus.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1Itr8J-0000P3-V0
-	for grub-devel@gnu.org; Sun, 18 Nov 2007 15:52:48 -0500
-Received: from fwd27.aul.t-online.de by mailout04.sul.t-online.com with smtp 
-	id 1Itr8I-0004jq-03; Sun, 18 Nov 2007 21:52:46 +0100
-Received: from [10.3.2.2]
-	(SyCEAQZZ8hLgP3lqQBIDsPzqUTUWyaIwtnUnNk3J3HSxgOXMZwBodxD1y934v2qgYY@[217.235.218.178])
-	by fwd27.aul.t-online.de
-	with esmtp id 1Itr8B-1dlkEC0; Sun, 18 Nov 2007 21:52:39 +0100
-Message-ID: <4740A618.2060701@t-online.de>
-Date: Sun, 18 Nov 2007 21:52:40 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
+	(envelope-from <dvanhumb@sfu.ca>) id 1Iu0tu-0006vN-BR
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 02:18:34 -0500
+Received: from priv-edtnaa06.telusplanet.net ([207.216.221.231])
+	by priv-edtnes29.telusplanet.net
+	(InterMail vM.7.08.02.02 201-2186-121-104-20070414) with ESMTP id
+	<20071119071816.RPAT29940.priv-edtnes29.telusplanet.net@priv-edtnaa06.telusplanet.net>
+	for <grub-devel@gnu.org>; Mon, 19 Nov 2007 00:18:16 -0700
+Received: from [192.168.236.104] (d207-216-221-231.bchsia.telus.net
+	[207.216.221.231])
+	by priv-edtnaa06.telusplanet.net (BorderWare MXtreme Infinity Mail
+	Firewall) with ESMTP id 57F9NHGVDG
+	for <grub-devel@gnu.org>; Mon, 19 Nov 2007 00:18:31 -0700 (MST)
+Message-ID: <474138C6.3070508@sfu.ca>
+Date: Sun, 18 Nov 2007 23:18:30 -0800
+From: Daryl Van Humbeck <dvanhumb@sfu.ca>
+User-Agent: Thunderbird 1.5.0.14pre (X11/20071023)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4736009D.3010502@t-online.de>
-	<20071110212421.GI15633@thorin>	<473748F4.4070206@t-online.de>
-	<20071118061841.GB20719@thorin>
-In-Reply-To: <20071118061841.GB20719@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: SyCEAQZZ8hLgP3lqQBIDsPzqUTUWyaIwtnUnNk3J3HSxgOXMZwBodxD1y934v2qgYY
-X-TOI-MSGID: b49517f6-f0b2-4ce7-afd0-0a4d6e17c5c9
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Handle C symbols with leading
-	underscore	(HAVE_ASM_USCORE)
+References: <20071110213136.GA18400@thorin>
+	<87sl33rdoz.fsf@xs4all.nl>	<20071118115656.GB18369@thorin>
+	<47402C4B.20907@nic.fi>
+In-Reply-To: <47402C4B.20907@nic.fi>
+Content-Type: multipart/alternative;
+	boundary="------------040107020700030408010806"
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: serial port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,37 +50,130 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Nov 2007 20:52:51 -0000
+X-List-Received-Date: Mon, 19 Nov 2007 07:18:36 -0000
 
-Robert Millan wrote:
->
->> diff -rup grub2.orig/kern/dl.c grub2/kern/dl.c
->> --- grub2.orig/kern/dl.c	2007-07-22 01:32:26.000000000 +0200
->> +++ grub2/kern/dl.c	2007-11-11 18:01:50.578125000 +0100
->> @@ -53,6 +53,12 @@ typedef Elf64_Sym Elf_Sym;
->>  
->>  #endif
->>  
->> +#ifdef HAVE_ASM_USCORE
->> +# define SYM_USCORE "_"
->> +#else
->> +# define SYM_USCORE ""
->> +#endif
+This is a multi-part message in MIME format.
+--------------040107020700030408010806
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 8bit
+
+Vesa Jääskeläinen wrote:
+> Robert Millan wrote:
+>   
+>> On Sun, Nov 18, 2007 at 12:33:00PM +0100, Marco Gerards wrote:
+>>     
+>>> Robert Millan <rmh@aybabtu.com> writes:
+>>> Perhaps because the serial command sets it up?  Although I agree it
+>>> seems a bit weird that it works this way.  Perhaps it should be
+>>> enabled with the same defaults from the beginning?
+>>>
+>>> One problem of initializing it is that hardware will be accessed,
+>>> while it might not be desirable.
+>>>       
+>> Maybe we could move this to grub_term.init ?  This way hardware is not
+>> accessed untill user requests a switch.
 >>     
 >
-> Should this be global?  We already have START_SYMBOL and END_SYMBOL.  Perhaps
-> this should be next to them?
+> This is the same way it works with gfxterm. You define video mode
+> beforehand of the switch.
 >
+> But there is actually a one architectual issue here... How are we going
+> to support graphical terminal and serial terminal at the same time? eg.
+> allow user to enable multiple terminals...
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 >   
+Just thought I'd put my two cents in to this discussion, I'm not really 
+planning on contributing code to Grub 2, though I might help stimulate 
+discussion...
 
-START_SYMBOL and END_SYMBOL are in config.h. SYM_USCORE is derived from 
-a config.h symbol and therefore cannot be placed there without changing 
-configure.ac.
+If you wanted to enable both serial and graphical terminals (or any 
+other kind(s) of terminals, just that there are more than one enabled at 
+once), you'd really have to switch to using the Model/View/Controller 
+architecture for user interaction.
 
-The symbol is (and likely will be) only used once, so it IMO makes no 
-sense to declare it non-locally.
+However there is also the difficulty that when you have two separate 
+terminals into the same session (or whatever else you want to think of), 
+that might become a security issue.
 
-Christian
+Just my two cents on this matter.
 
+Hope this helps (though it might not),
+Daryl Van Humbeck.
+
+--------------040107020700030408010806
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+  <meta content="text/html;charset=ISO-8859-1" http-equiv="Content-Type">
+  <title></title>
+</head>
+<body bgcolor="#ffffff" text="#000000">
+Vesa J&auml;&auml;skel&auml;inen wrote:
+<blockquote cite="mid47402C4B.20907@nic.fi" type="cite">
+  <pre wrap="">Robert Millan wrote:
+  </pre>
+  <blockquote type="cite">
+    <pre wrap="">On Sun, Nov 18, 2007 at 12:33:00PM +0100, Marco Gerards wrote:
+    </pre>
+    <blockquote type="cite">
+      <pre wrap="">Robert Millan <a class="moz-txt-link-rfc2396E" href="mailto:rmh@aybabtu.com">&lt;rmh@aybabtu.com&gt;</a> writes:
+Perhaps because the serial command sets it up?  Although I agree it
+seems a bit weird that it works this way.  Perhaps it should be
+enabled with the same defaults from the beginning?
+
+One problem of initializing it is that hardware will be accessed,
+while it might not be desirable.
+      </pre>
+    </blockquote>
+    <pre wrap="">Maybe we could move this to grub_term.init ?  This way hardware is not
+accessed untill user requests a switch.
+    </pre>
+  </blockquote>
+  <pre wrap=""><!---->
+This is the same way it works with gfxterm. You define video mode
+beforehand of the switch.
+
+But there is actually a one architectual issue here... How are we going
+to support graphical terminal and serial terminal at the same time? eg.
+allow user to enable multiple terminals...
+
+
+
+_______________________________________________
+Grub-devel mailing list
+<a class="moz-txt-link-abbreviated" href="mailto:Grub-devel@gnu.org">Grub-devel@gnu.org</a>
+<a class="moz-txt-link-freetext" href="http://lists.gnu.org/mailman/listinfo/grub-devel">http://lists.gnu.org/mailman/listinfo/grub-devel</a>
+  </pre>
+</blockquote>
+Just thought I'd put my two cents in to this discussion, I'm not really
+planning on contributing code to Grub 2, though I might help stimulate
+discussion...<br>
+<br>
+If you wanted to enable both serial and graphical terminals (or any
+other kind(s) of terminals, just that there are more than one enabled
+at once), you'd really have to switch to using the
+Model/View/Controller architecture for user interaction.<br>
+<br>
+However there is also the difficulty that when you have two separate
+terminals into the same session (or whatever else you want to think
+of), that might become a security issue.<br>
+<br>
+Just my two cents on this matter.<br>
+<br>
+Hope this helps (though it might not),<br>
+Daryl Van Humbeck.<br>
+</body>
+</html>
+
+--------------040107020700030408010806--
 
 
