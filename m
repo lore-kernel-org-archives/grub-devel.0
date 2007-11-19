@@ -1,35 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IuBsP-0002zK-D3
-	for mharc-grub-devel@gnu.org; Mon, 19 Nov 2007 14:01:45 -0500
+	id 1IuCnX-00089K-Be
+	for mharc-grub-devel@gnu.org; Mon, 19 Nov 2007 15:00:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IuBsO-0002yo-LA
-	for grub-devel@gnu.org; Mon, 19 Nov 2007 14:01:44 -0500
+	id 1IuCnV-00087I-Sd
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 15:00:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IuBsN-0002xx-0j
-	for grub-devel@gnu.org; Mon, 19 Nov 2007 14:01:44 -0500
+	id 1IuCnU-00085g-7J
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 15:00:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IuBsM-0002xp-Ly
-	for grub-devel@gnu.org; Mon, 19 Nov 2007 14:01:42 -0500
-Received: from bigbox.boeglin.org ([88.191.20.48])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IuCnT-00085F-T7
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 15:00:43 -0500
+Received: from mailout09.sul.t-online.de ([194.25.134.84]
+	helo=mailout09.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex@boeglin.org>) id 1IuBsM-0003Jx-41
-	for grub-devel@gnu.org; Mon, 19 Nov 2007 14:01:42 -0500
-Received: by bigbox.boeglin.org (Postfix, from userid 65534)
-	id 243029408A; Mon, 19 Nov 2007 20:01:40 +0100 (CET)
-Received: from boeglin.org (localhost [127.0.0.1])
-	by bigbox.boeglin.org (Postfix) with ESMTP id D0A1094078
-	for <grub-devel@gnu.org>; Mon, 19 Nov 2007 20:01:39 +0100 (CET)
+	(envelope-from <Christian.Franke@t-online.de>) id 1IuCnT-0003EL-Ai
+	for grub-devel@gnu.org; Mon, 19 Nov 2007 15:00:43 -0500
+Received: from fwd26.aul.t-online.de by mailout09.sul.t-online.com with smtp 
+	id 1IuCnR-0004jI-01; Mon, 19 Nov 2007 21:00:41 +0100
+Received: from [10.3.2.2]
+	(SsF+KBZBghsncc-nsypOi8wmEKiF-8jRe-9DzwMWZD+Rg6zdQFeU2e+xvILWwZRZlB@[217.235.205.150])
+	by fwd26.aul.t-online.de
+	with esmtp id 1IuCn1-0HSsb20; Mon, 19 Nov 2007 21:00:15 +0100
+Message-ID: <4741EB4F.7060402@t-online.de>
+Date: Mon, 19 Nov 2007 21:00:15 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
 MIME-Version: 1.0
-Date: Mon, 19 Nov 2007 20:01:39 +0100
-From: Alexandre Boeglin <alex@boeglin.org>
 To: grub-devel@gnu.org
-Message-ID: <27843095acb166434b61dc148eada3b4@boeglin.org>
-X-Sender: alex@boeglin.org
-User-Agent: RoundCube Webmail/0.1b
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [bug] include/grub/efi/efi.h (grub_efi_guid): aligned(8) ?
+Content-Type: multipart/mixed; boundary="------------040708040406010002090208"
+X-ID: SsF+KBZBghsncc-nsypOi8wmEKiF-8jRe-9DzwMWZD+Rg6zdQFeU2e+xvILWwZRZlB
+X-TOI-MSGID: 3f1a9e84-51fa-4c21-876b-5edb19456d2b
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: [PATCH] Load ELF module with bad pc-relative relocation info
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,29 +45,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Nov 2007 19:01:45 -0000
+X-List-Received-Date: Mon, 19 Nov 2007 20:00:46 -0000
 
-Hello,
+This is a multi-part message in MIME format.
+--------------040708040406010002090208
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-It seems that currently, the grub_efi_guid structure is aligned on a 8 by=
-te
-boundary (since the first revision of that file).
+This patch allows to load modules with bad pc-relative relocation info 
+produced by "objcopy -I pe-i386 -O elf32-i386"
+(See also thread "Building GRUB on platforms without ELF support")
 
-From tests I did, it seems that building a device path with a node
-containing a guid, and feeding this device path to the efi
-boot_services->load_image function will not work if the structure contain=
-s
-"padding" bytes due to alignment (in other words, I think that Apple's EF=
-I
-does not expect the guid to be 8 byte aligned, and will fail to parse the
-device path).
+Christian
 
-For me, just removing the aligned attribute did the trick, but I guess it=
-'s
-here for a reason (which I'm affraid I don't know).
+2007-11-19  Christian Franke <franke@computer.org> 
+
+	* kern/i386/dl.c [__CYGWIN__] (fix_pc_rel_relocation): New function
+	to fix bad PC relative relocation produced by objcopy.
+	[__CYGWIN__] (grub_arch_dl_relocate_symbols): Add fix of PC relative relocation.
+	(grub_arch_dl_relocate_symbols): Abort on unknown relocation type.
 
 
-Alex
 
+--------------040708040406010002090208
+Content-Type: text/x-patch;
+ name="grub2-i386_dl-Cygwin.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="grub2-i386_dl-Cygwin.patch"
+
+--- grub2.orig/kern/i386/dl.c	2007-07-22 01:32:26.000000000 +0200
++++ grub2/kern/i386/dl.c	2007-11-19 20:50:52.609375000 +0100
+@@ -37,6 +37,28 @@ grub_arch_dl_check_header (void *ehdr)
+   return GRUB_ERR_NONE;
+ }
+ 
++#ifdef __CYGWIN__
++/* Fix PC relative relocation.  Objcopy does not adjust
++the addent when converting from pe-i386 to elf32-i386.  */
++static int
++fix_pc_rel_relocation (Elf32_Word *addr)
++{
++  /* To be safe, check instruction first.  */
++  const unsigned char * pc = (const unsigned char *)addr - 1;
++  if (!(*pc == 0xe8/*call*/ || *pc == 0xe9/*jmp*/))
++    return grub_error (GRUB_ERR_BAD_MODULE, "unknown pc-relative instruction %02x", *pc);
++  /* Check and adjust offset.  */
++  if (*addr != (Elf32_Word)-4)
++    {
++      if (*addr != 0)
++	return grub_error (GRUB_ERR_BAD_MODULE, "invalid pc-relative relocation base %lx",
++			   (long)(*addr));
++      *addr = (Elf32_Word)-4;
++    }
++  return GRUB_ERR_NONE;
++}
++#endif
++
+ /* Relocate symbols.  */
+ grub_err_t
+ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr)
+@@ -99,9 +121,17 @@ grub_arch_dl_relocate_symbols (grub_dl_t
+ 		    break;
+ 
+ 		  case R_386_PC32:
++#ifdef __CYGWIN__
++		    if (fix_pc_rel_relocation (addr))
++		      return grub_errno;
++#endif
+ 		    *addr += (sym->st_value - (Elf32_Word) seg->addr
+ 			      - rel->r_offset);
+ 		    break;
++
++		  default:
++		    return grub_error (GRUB_ERR_BAD_MODULE, "unknown relocation type %x.",
++				       ELF32_R_TYPE (rel->r_info));
+ 		  }
+ 	      }
+ 	  }
+
+--------------040708040406010002090208--
 
 
