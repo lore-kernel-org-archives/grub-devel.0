@@ -1,45 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IwbCu-0004Qs-G7
-	for mharc-grub-devel@gnu.org; Mon, 26 Nov 2007 05:28:52 -0500
+	id 1Iwbbp-0003Yy-8W
+	for mharc-grub-devel@gnu.org; Mon, 26 Nov 2007 05:54:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IwbCs-0004Ox-QT
-	for grub-devel@gnu.org; Mon, 26 Nov 2007 05:28:50 -0500
+	id 1Iwbbn-0003W7-0X
+	for grub-devel@gnu.org; Mon, 26 Nov 2007 05:54:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IwbCs-0004NU-1S
-	for grub-devel@gnu.org; Mon, 26 Nov 2007 05:28:50 -0500
+	id 1Iwbbl-0003SU-H1
+	for grub-devel@gnu.org; Mon, 26 Nov 2007 05:54:34 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IwbCr-0004NL-TG
-	for grub-devel@gnu.org; Mon, 26 Nov 2007 05:28:49 -0500
-Received: from mx1.redhat.com ([66.187.233.31])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lkundrak@redhat.com>) id 1IwbCr-0004ni-IY
-	for grub-devel@gnu.org; Mon, 26 Nov 2007 05:28:49 -0500
-Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
-	[172.16.52.254])
-	by mx1.redhat.com (8.13.8/8.13.1) with ESMTP id lAQASnMt014232
-	for <grub-devel@gnu.org>; Mon, 26 Nov 2007 05:28:49 -0500
-Received: from pobox.stuttgart.redhat.com (pobox.stuttgart.redhat.com
-	[172.16.2.10])
-	by int-mx1.corp.redhat.com (8.13.1/8.13.1) with ESMTP id lAQASmbJ000388
-	for <grub-devel@gnu.org>; Mon, 26 Nov 2007 05:28:48 -0500
-Received: from [10.32.4.30] (vpn-4-30.str.redhat.com [10.32.4.30])
-	by pobox.stuttgart.redhat.com (8.13.1/8.13.1) with ESMTP id
-	lAQASlVt004226
-	for <grub-devel@gnu.org>; Mon, 26 Nov 2007 05:28:47 -0500
-From: Lubomir Kundrak <lkundrak@redhat.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1196029564.26555.9.camel@localhost.localdomain>
-References: <1195873630.7449.8.camel@dv>
-	<1196029564.26555.9.camel@localhost.localdomain>
-Content-Type: text/plain
-Organization: Red Hat Inc.
-Date: Mon, 26 Nov 2007 11:28:44 +0100
-Message-Id: <1196072924.26555.13.camel@localhost.localdomain>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iwbbl-0003SD-E0
+	for grub-devel@gnu.org; Mon, 26 Nov 2007 05:54:33 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1Iwbbk-0002Mb-QZ
+	for grub-devel@gnu.org; Mon, 26 Nov 2007 05:54:33 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1Iwbba-0003EV-0j
+	for grub-devel@gnu.org; Mon, 26 Nov 2007 10:54:22 +0000
+Received: from p508c528d.dip.t-dialin.net ([80.140.82.141])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Mon, 26 Nov 2007 10:54:22 +0000
+Received: from Markus.Elfring by p508c528d.dip.t-dialin.net with local (Gmexim
+	0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Mon, 26 Nov 2007 10:54:22 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Markus Elfring <Markus.Elfring@web.de>
+Date: Mon, 26 Nov 2007 11:54:11 +0100
+Message-ID: <fie8kj$rad$1@ger.gmane.org>
+References: <fgihln$flh$1@ger.gmane.org>
+	<472F3D31.3010204@nic.fi>	<fgo3rt$83k$1@ger.gmane.org>
+	<4730DE0F.9090103@nic.fi>	<fgrqo0$p1s$1@ger.gmane.org>
+	<4731DD6C.6080807@nic.fi>	<fgt213$ts$1@ger.gmane.org>
+	<4732113E.5070305@nic.fi>	<87abpmgjm9.fsf@xs4all.nl>
+	<fh6cuc$9ki$1@ger.gmane.org> <87pry7stid.fsf@xs4all.nl>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.12.1 (2.12.1-3.fc8) 
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix for linker build ID in Fedora 8
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: p508c528d.dip.t-dialin.net
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
+In-Reply-To: <87pry7stid.fsf@xs4all.nl>
+X-Enigmail-Version: 0.95.3
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: software design clarification
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,29 +59,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Nov 2007 10:28:51 -0000
+X-List-Received-Date: Mon, 26 Nov 2007 10:54:35 -0000
 
+> Why not?  It has been discussed on the list before.
 
-On Sun, 2007-11-25 at 23:26 +0100, Lubomir Kundrak wrote:
-> Hi,
-> 
-> Thanks for the patch!
-> 
-> On Fri, 2007-11-23 at 22:07 -0500, Pavel Roskin wrote:
-> > Hello!
-> > Here's an alternate patch for the issue that appeared on Fedora 8.  The
-> > linker adds a "build ID" (.not.gnu.build-id) by default.  That section
-> > makes objcopy create output files about 128M long when asked to use
-> > binary format.  Needless to say, they are not suitable as grub images.
+Would you like to point to any information sources where I can read about the
+consensus that was achieved on the software design?
+Are the applied design issues only visible in the source code so far?
 
-> I attach the patch I use. The first hunk is basically the same as yours,
-> the second one is self-explanatory.
-
-Actually, the first hunk should better look like this:
-http://lists.gnu.org/archive/html/grub-devel/2007-11/msg00187.html
-
--- 
-Lubomir Kundrak (Red Hat Security Response Team)
+Regards,
+Markus
 
 
 
