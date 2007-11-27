@@ -1,37 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IwtKe-0005gF-KV
-	for mharc-grub-devel@gnu.org; Tue, 27 Nov 2007 00:50:04 -0500
+	id 1Iwz5L-000644-AD
+	for mharc-grub-devel@gnu.org; Tue, 27 Nov 2007 06:58:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IwtKc-0005f0-R8
-	for grub-devel@gnu.org; Tue, 27 Nov 2007 00:50:02 -0500
+	id 1Iwz5J-00063O-Ep
+	for grub-devel@gnu.org; Tue, 27 Nov 2007 06:58:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IwtKc-0005eo-3i
-	for grub-devel@gnu.org; Tue, 27 Nov 2007 00:50:02 -0500
+	id 1Iwz5D-00062H-Pf
+	for grub-devel@gnu.org; Tue, 27 Nov 2007 06:58:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IwtKb-0005el-VG
-	for grub-devel@gnu.org; Tue, 27 Nov 2007 00:50:02 -0500
-Received: from s173.mittwaldmedien.de ([85.199.129.73])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <joydeep@infoservices.in>) id 1IwtKb-0003nv-GK
-	for grub-devel@gnu.org; Tue, 27 Nov 2007 00:50:01 -0500
-Received: from localhost (localhost [127.0.0.1])
-	by s173.mittwaldmedien.de (Postfix) with ESMTP id 4427BD20030
-	for <grub-devel@gnu.org>; Tue, 27 Nov 2007 06:50:00 +0100 (CET)
-Received: from [192.168.1.100] (unknown [202.78.234.117])
-	by s173.mittwaldmedien.de (Postfix) with ESMTP id 2813ED20035
-	for <grub-devel@gnu.org>; Tue, 27 Nov 2007 06:49:55 +0100 (CET)
-Message-ID: <474BB15B.2030002@infoservices.in>
-Date: Tue, 27 Nov 2007 11:25:39 +0530
-From: "J.Bakshi" <joydeep@infoservices.in>
-Organization: Kolkatainfoservices pvt. Ltd
-User-Agent: Thunderbird 1.5.0.12 (X11/20060911)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Iwz5D-00062E-K9
+	for grub-devel@gnu.org; Tue, 27 Nov 2007 06:58:31 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Iwz5D-0002ns-8w
+	for grub-devel@gnu.org; Tue, 27 Nov 2007 06:58:31 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Iwz56-0000Am-M4
+	for grub-devel@gnu.org; Tue, 27 Nov 2007 12:58:29 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Iwz4J-0003zU-AC
+	for grub-devel@gnu.org; Tue, 27 Nov 2007 12:57:35 +0100
+Date: Tue, 27 Nov 2007 12:57:35 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20071127115735.GA15293@thorin>
+References: <20071118104737.GA8445@thorin> <87mytbpw8l.fsf@xs4all.nl>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: by AMaViS snapshot-20020531
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 1)
-Subject: Why GRUB2 ?
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87mytbpw8l.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: objcopy fix (for x86_64)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,28 +50,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Nov 2007 05:50:03 -0000
+X-List-Received-Date: Tue, 27 Nov 2007 11:58:37 -0000
 
-Dear list,
+On Sun, Nov 18, 2007 at 01:35:22PM +0100, Marco Gerards wrote:
+> Robert Millan <rmh@aybabtu.com> writes:
+> 
+> > This prevents objcopy from copying sections other than .text during the
+> > ./configure absolute address test.  On i386, our conftest only has .text
+> > and .comment (which is skipped), but on x86_64 there's an additional
+> > .eh_frame section which isn't skipped unless you tell it to.
+> >
+> > Just one step further towards x86_64 grub ;-)
+> >
+> > Comments?
+> >
+> > -- 
+> > Robert Millan
+> >
+> > <GPLv2> I know my rights; I want my phone call!
+> > <DRM> What use is a phone call, if you are unable to speak?
+> > (as seen on /.)
+> >
+> >
+> > 	* aclocal.m4 (grub_PROG_OBJCOPY_ABSOLUTE): Pass `--only-section=.text'
+> > 	to objcopy.
+> 
+> Looks fine to me.
 
-I am a fan of Legacy GRUB. But also come to know about GRUB2. What is
-the utility of developing GRUB2 ?
-is it more fancy than legacy grub ? if yes then I like to know about it.
-I have not found any documentation on it.
-So needs some guidance from you all. one more point; is grub2 is more
-graphic power than gfx-grub ?
-please enlighten me.
+Uhm actually, I suppose one would need this argument in two separate places
+(the test, and the real thing), which I missed.
 
-thanks
+I'll have a look again later.
 
 -- 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Joydeep Bakshi, Linux System Admin
-Kolkatainfoservices Pvt Ltd,
-23A Royd Street, Kolkata 700016, India
-Work Phone 91 033 40014784
-http://infoservices.in/
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Robert Millan
 
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
