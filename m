@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1IwdfX-00066W-Lc
-	for mharc-grub-devel@gnu.org; Mon, 26 Nov 2007 08:06:35 -0500
+	id 1IwtKe-0005gF-KV
+	for mharc-grub-devel@gnu.org; Tue, 27 Nov 2007 00:50:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1IwdfV-00064I-Qs
-	for grub-devel@gnu.org; Mon, 26 Nov 2007 08:06:33 -0500
+	id 1IwtKc-0005f0-R8
+	for grub-devel@gnu.org; Tue, 27 Nov 2007 00:50:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1IwdfS-000645-Da
-	for grub-devel@gnu.org; Mon, 26 Nov 2007 08:06:33 -0500
+	id 1IwtKc-0005eo-3i
+	for grub-devel@gnu.org; Tue, 27 Nov 2007 00:50:02 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1IwdfS-000642-53
-	for grub-devel@gnu.org; Mon, 26 Nov 2007 08:06:30 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1IwdfR-0000Cz-Oi
-	for grub-devel@gnu.org; Mon, 26 Nov 2007 08:06:29 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 26 Nov 2007 08:06:29 -0500
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 51BA6618FE1;
-	Mon, 26 Nov 2007 08:06:28 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: Lubomir Kundrak <lkundrak@redhat.com>
-In-Reply-To: <1196081685.26555.25.camel@localhost.localdomain>
-References: <1195873630.7449.8.camel@dv>
-	<1196029564.26555.9.camel@localhost.localdomain>
-	<1196072924.26555.13.camel@localhost.localdomain>
-	<1196080540.13422.7.camel@dv>
-	<1196081685.26555.25.camel@localhost.localdomain>
-Content-Type: text/plain
-Date: Mon, 26 Nov 2007 08:06:27 -0500
-Message-Id: <1196082387.14380.6.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.1 (2.12.1-3.fc8) 
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IwtKb-0005el-VG
+	for grub-devel@gnu.org; Tue, 27 Nov 2007 00:50:02 -0500
+Received: from s173.mittwaldmedien.de ([85.199.129.73])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <joydeep@infoservices.in>) id 1IwtKb-0003nv-GK
+	for grub-devel@gnu.org; Tue, 27 Nov 2007 00:50:01 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by s173.mittwaldmedien.de (Postfix) with ESMTP id 4427BD20030
+	for <grub-devel@gnu.org>; Tue, 27 Nov 2007 06:50:00 +0100 (CET)
+Received: from [192.168.1.100] (unknown [202.78.234.117])
+	by s173.mittwaldmedien.de (Postfix) with ESMTP id 2813ED20035
+	for <grub-devel@gnu.org>; Tue, 27 Nov 2007 06:49:55 +0100 (CET)
+Message-ID: <474BB15B.2030002@infoservices.in>
+Date: Tue, 27 Nov 2007 11:25:39 +0530
+From: "J.Bakshi" <joydeep@infoservices.in>
+Organization: Kolkatainfoservices pvt. Ltd
+User-Agent: Thunderbird 1.5.0.12 (X11/20060911)
+MIME-Version: 1.0
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: [PATCH] Fix for linker build ID in Fedora 8
+X-Virus-Scanned: by AMaViS snapshot-20020531
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 1)
+Subject: Why GRUB2 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,37 +44,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Nov 2007 13:06:34 -0000
+X-List-Received-Date: Tue, 27 Nov 2007 05:50:03 -0000
 
-On Mon, 2007-11-26 at 13:54 +0100, Lubomir Kundrak wrote:
-> On Mon, 2007-11-26 at 07:35 -0500, Pavel Roskin wrote:
+Dear list,
 
-> > The objcopy test exists to detect certain breakage in objcopy.  I'm not
-> > sure that testing it in the condition that it only copies .text is
-> > sufficient to find the original problem.  Surely, that will need some
-> > software archeology.  The test comes from GRUB 1.  Anyway, I'll rather
-> > test objcopy under conditions close to those used in the build process.
-> 
-> To be honest, I'm not completely sure either.
+I am a fan of Legacy GRUB. But also come to know about GRUB2. What is
+the utility of developing GRUB2 ?
+is it more fancy than legacy grub ? if yes then I like to know about it.
+I have not found any documentation on it.
+So needs some guidance from you all. one more point; is grub2 is more
+graphic power than gfx-grub ?
+please enlighten me.
 
-OK, I understand that you also want the test to pass on native x86_64.
-I'll try to find more information about the original objcopy problem and
-make a fix that addresses both the build ID issue and the x86_64 issue.
-
-> > And what's the build ID for?  Why do we want to keep it?
-> 
-> It basically makes it possible to match an executable or library with
-> its core dump and sources it was compiled for. The latter is achieved by
-> placing the sources to build-specific directory.
-
-Fair enough.  I've been helped by Fedora's debuginfo more than once.  
-
-I understand it's OK to strip build ID from anything that is used in the
-real boot (whether it's affected by the new objcopy bug or not), as we
-want space saving and we cannot debug it in gdb.
+thanks
 
 -- 
-Regards,
-Pavel Roskin
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Joydeep Bakshi, Linux System Admin
+Kolkatainfoservices Pvt Ltd,
+23A Royd Street, Kolkata 700016, India
+Work Phone 91 033 40014784
+http://infoservices.in/
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 
 
