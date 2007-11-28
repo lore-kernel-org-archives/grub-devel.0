@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ix7F7-0005FB-Ub
-	for mharc-grub-devel@gnu.org; Tue, 27 Nov 2007 15:41:17 -0500
+	id 1IxJX4-00082d-QX
+	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2007 04:48:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ix7F6-0005Ey-T1
-	for grub-devel@gnu.org; Tue, 27 Nov 2007 15:41:16 -0500
+	id 1IxJX2-00080L-2O
+	for grub-devel@gnu.org; Wed, 28 Nov 2007 04:48:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ix7F4-0005Em-Ga
-	for grub-devel@gnu.org; Tue, 27 Nov 2007 15:41:15 -0500
+	id 1IxJX0-0007zL-Ps
+	for grub-devel@gnu.org; Wed, 28 Nov 2007 04:48:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ix7F4-0005Ej-9z
-	for grub-devel@gnu.org; Tue, 27 Nov 2007 15:41:14 -0500
-Received: from mailout11.sul.t-online.de ([194.25.134.85]
-	helo=mailout11.sul.t-online.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1IxJX0-0007zA-Jq
+	for grub-devel@gnu.org; Wed, 28 Nov 2007 04:48:34 -0500
+Received: from s173.mittwaldmedien.de ([85.199.129.73])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1Ix7F3-0004Vy-T5
-	for grub-devel@gnu.org; Tue, 27 Nov 2007 15:41:14 -0500
-Received: from fwd34.aul.t-online.de by mailout11.aul.t-online.de with smtp 
-	id 1Ix7F2-0003rO-01; Tue, 27 Nov 2007 21:41:12 +0100
-Received: from [10.3.2.2]
-	(bpq1ZvZSoh3pJZ6rn+LBekX0VGH-3cvcJgE-2HdYfA-Ad3lOmzLTwZaJ6cWMCy3QRb@[217.235.210.139])
-	by fwd34.aul.t-online.de
-	with esmtp id 1Ix7Ej-0EDrqS0; Tue, 27 Nov 2007 21:40:53 +0100
-Message-ID: <474C80D7.3030202@t-online.de>
-Date: Tue, 27 Nov 2007 21:40:55 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
+	(envelope-from <joydeep@infoservices.in>) id 1IxJX0-0004nC-AU
+	for grub-devel@gnu.org; Wed, 28 Nov 2007 04:48:34 -0500
+Received: from localhost (localhost [127.0.0.1])
+	by s173.mittwaldmedien.de (Postfix) with ESMTP id DC2EAD20020
+	for <grub-devel@gnu.org>; Wed, 28 Nov 2007 10:48:30 +0100 (CET)
+Received: from [192.168.1.100] (unknown [202.78.236.66])
+	by s173.mittwaldmedien.de (Postfix) with ESMTP id 8ADF6D20026
+	for <grub-devel@gnu.org>; Wed, 28 Nov 2007 10:48:21 +0100 (CET)
+Message-ID: <474D3ABE.6060103@infoservices.in>
+Date: Wed, 28 Nov 2007 15:24:06 +0530
+From: "J.Bakshi" <joydeep@infoservices.in>
+Organization: Kolkatainfoservices pvt. Ltd
+User-Agent: Thunderbird 1.5.0.12 (X11/20060911)
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20071118104737.GA8445@thorin>
-	<87mytbpw8l.fsf@xs4all.nl>	<20071127115735.GA15293@thorin>
-	<1196184056.2453.7.camel@dv>
-In-Reply-To: <1196184056.2453.7.camel@dv>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-ID: bpq1ZvZSoh3pJZ6rn+LBekX0VGH-3cvcJgE-2HdYfA-Ad3lOmzLTwZaJ6cWMCy3QRb
-X-TOI-MSGID: 651a60e1-52f3-4a62-95aa-56bab69e4591
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: objcopy fix (for x86_64)
+X-Virus-Scanned: by AMaViS snapshot-20020531
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 1)
+Subject: nwebie needs your kind guiance
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,43 +44,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Nov 2007 20:41:17 -0000
+X-List-Received-Date: Wed, 28 Nov 2007 09:48:36 -0000
 
-Pavel Roskin wrote:
-> On Tue, 2007-11-27 at 12:57 +0100, Robert Millan wrote:
->   
->>>> 	* aclocal.m4 (grub_PROG_OBJCOPY_ABSOLUTE): Pass `--only-section=.text'
->>>> 	to objcopy.
->>>>         
->>> Looks fine to me.
->>>       
->> Uhm actually, I suppose one would need this argument in two separate places
->> (the test, and the real thing), which I missed.
->>     
->
-> It won't work "in the real thing".  There are more sections than
-> just .text that need to be preserved.
->
-> In any case, it will be in the yet to be written conf/x86_64-pc.mk
->
-> We need to find the real reason behind grub_PROG_OBJCOPY_ABSOLUTE and
-> relax the test to only find the original problem without impeding new
-> ports.
->
->   
+Dear list,
 
-The reason for the failing objcopy test may be an unsupported or 
-unsuitable "-N" linker option. The linker possibly adds constant bytes 
-to some section.
+I am a fan of Legacy GRUB. But also come to know about GRUB2. What is
+the utility of developing GRUB2 ?
+is it more fancy than legacy grub ? if yes then I like to know about it.
+I have not found any documentation on it.
+So needs some guidance from you all. one more point; is grub2 is more
+graphic power than gfx-grub ?
+please enlighten me.
 
-Examining the builtin linker script ("ld -N --verbose") may be helpful 
-to track down the problem.
+thanks
 
-If this script does not work, it can be replaced by a target specific 
-version selected by configure. See "[PATCH] Build on Cygwin" for a 
-working example.
 
-Christian
+-- 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Joydeep Bakshi, Linux System Admin
+Kolkatainfoservices Pvt Ltd,
+23A Royd Street, Kolkata 700016, India
+Work Phone 91 033 40014784
+http://infoservices.in/
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
 
