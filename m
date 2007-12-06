@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J0Gza-0001Bb-PD
-	for mharc-grub-devel@gnu.org; Thu, 06 Dec 2007 08:42:18 -0500
+	id 1J0JLY-0002LM-Mq
+	for mharc-grub-devel@gnu.org; Thu, 06 Dec 2007 11:13:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J0GzX-00016E-ON
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 08:42:15 -0500
+	id 1J0JLW-0002Ky-Rv
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 11:13:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J0GzT-00010x-AD
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 08:42:15 -0500
+	id 1J0JLV-0002Ig-8I
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 11:13:06 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J0GzT-00010g-0e
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 08:42:11 -0500
-Received: from rv-out-0910.google.com ([209.85.198.186])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J0JLV-0002IS-1b
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 11:13:05 -0500
+Received: from wr-out-0506.google.com ([64.233.184.232])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1J0GzS-00012T-JO
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 08:42:10 -0500
-Received: by rv-out-0910.google.com with SMTP id c27so399409rvf
-	for <grub-devel@gnu.org>; Thu, 06 Dec 2007 05:42:06 -0800 (PST)
+	(envelope-from <bean123ch@gmail.com>) id 1J0JLU-0007Kk-Jf
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 11:13:04 -0500
+Received: by wr-out-0506.google.com with SMTP id 37so234535wra
+	for <grub-devel@gnu.org>; Thu, 06 Dec 2007 08:13:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=CZXXFziBoNTiA+djZgt25ruOfqiOSgPSNCe9g5cKjmc=;
-	b=axxtAkA0cI3fk7n5Bujpb48uSV3PvLTApUGcKCHrQeIMT+5k6n53NdRbmamdZE0GCGvZCoVngylda4+aMT4oN1d5nFh6n7C6kfFCsMbCQr2vkU0G+FEdmHoyJ0H1gRvB1rCp1Pk9W5Q9JCCJkKOoRWGdWuFmDl4lL+8HU8n4j24=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	bh=3znvIoca9JH/QgrPrkUA+YffxTfruVimGm9C1eLZp2g=;
+	b=L8QCESIp1SlRDMkY8m/f1mFRQwCeZ9qxvHgUpm6igeV54Y4Dpi205kWaT8fBoKWmYD7uvY5X8QEnhBHOszX2qt8YYcRkPdRn/5A0pbfb0dksBXrJAO/D/DwV/MQp68niEtKEi7KJQzJyxlSx4fUAXxd1Isbhrgq3t8Y0GwJu7yA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=YRYVZ3Qs6tZevPkRPJeT1woReNx6wktCIbhUuXJK89MTL6pGwvCbmK2W+FSe2Buq0N5TNRZiPcj3TU0yHzkiZbKvrw1zricMpcfzK1+RbA6B/Ez0JvPqVr3oOJM/ga7eVU5oL4hemRG3Oh6P8JP3H0B9NsEuKVtlKk9p+fU4RvQ=
-Received: by 10.141.20.7 with SMTP id x7mr1962085rvi.1196948526843;
-	Thu, 06 Dec 2007 05:42:06 -0800 (PST)
-Received: by 10.35.123.19 with HTTP; Thu, 6 Dec 2007 05:42:06 -0800 (PST)
-Message-ID: <ca0f59980712060542h7b7c67bfi963ddc99953c91e9@mail.gmail.com>
-Date: Thu, 6 Dec 2007 21:42:06 +0800
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
+	b=S1x45BA+QJ5SFa3Krr/AZlLazbz+x6cRD0EGGek0vsOp1uBq1vhR+Gkhb8B2/5g2IPzmgKajdzQ37x4PQRdBbhquESh3EAgOGJ2DWnYBJfo0il/5XtP4JAxZKNTAbOibmihdofC5ZyKEORbYIk0/FHVCxDQygHMIrOzYKprSmf4=
+Received: by 10.150.96.10 with SMTP id t10mr1257799ybb.1196957583366;
+	Thu, 06 Dec 2007 08:13:03 -0800 (PST)
+Received: by 10.35.123.19 with HTTP; Thu, 6 Dec 2007 08:13:03 -0800 (PST)
+Message-ID: <ca0f59980712060813j54c94077s5b8e9d10b2ab2ed8@mail.gmail.com>
+Date: Fri, 7 Dec 2007 00:13:03 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20071206115646.GB13758@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Convert various startup files to linux kernel format
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_14264_16261868.1196957583336"
+References: <ca0f59980712010616p2791f2c0hb8e76ad9e9b9994e@mail.gmail.com>
+	<20071206115646.GB13758@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: Convert grub2 kernel core.img to linux kernel format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,92 +50,171 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Dec 2007 13:42:16 -0000
+X-List-Received-Date: Thu, 06 Dec 2007 16:13:07 -0000
+
+------=_Part_14264_16261868.1196957583336
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 Hi,
 
-I've just written a new tool loadbin for the GRUB Utilities project.
-It's used to convert various startup files to linux kernel format, so
-that they can be loaded in many boot loaders, such as GRUB Legacy,
-GRUB2, GRUB4DOS, syslinux/isolinux/pxelinux, lilo, etc.
+Added a new file boot/i386/pc/lnxboot.S, which will compile into
+lnxboot.img. You can use it in a few ways:
 
-For each type of startup file, there is a corresponding header, for
-example, ldgrub2.bin is the header for grub2.
+1, Use it as standalone kernel, core.img as initrd
 
-There are three ways to use the header:
+kernel lnxboot.img
+initrd core.img
 
-1, Use the header directly as kernel, and the startup file as initrd:
+For example, you can start grub2 in qemu like this:
 
-    kernel ldgrub2.bin
-    initrd core.img
+qemu -kernel lnxboot.img -initrd core.img ...
 
-2, Combine the header and startup file, to create a single boot file.
-To do this, you need the tool mkimage from loadbin:
+2, Create a combined kernel:
 
-    mkimage ldgrub2.bin core.img grub2.bin
+cat lnxboot.img core.img > grub2.img
 
-then you can start grub2 by loading grub2.bin
+You can then load grub2.img as kernel
 
-    kernel grub2.bin
+kernel grub2.img
 
-3, First create the boot file just as step 2, then you can load it
-using the GRLDR boot sector.
-
-To install boot code to MBR:
-
-    grubinst -b=grub2.bin DEVICE
-
-you also need to copy grub2.bin to the root directory of any
-FAT/NTFS/EXT2 partition.
-
-To load it using the NT boot manager, first create a boot file using grubinst:
-
-    grubinst -o -b=grub2.bin grub2.mbr
-
-Then add the following line to the bottom of BOOT.INI:
-    C:\grub2.mbr=grub2.bin
-
-Because some boot loader doesn't pass the boot drive in %DL to the
-linux kernel, so we need to set it inside the header. You can use
-mkimage to confiure this parameter, for example:
-
-    mkimage -x 0x80 ldgrub2.bin core.img grub2.bin
-
-For some system, like GRUB2, you can also set the partition number, for example:
-
-    mkimage -x 0x80,0 ldgrub2.bin core.img grub2.bin
-
-After GRUB2 takes over, it will use (hd0,1) as root device to load
-menu file and extra modules.
-
-If you are booting from CDROM, you can use 0xe0 as the device number:
-
-    mkimage -x 0xe0 ldgrub.bin stage2 grub.bin
-
-Then, after GRUB takes over, it can access the files in CDROM using device (cd).
-
-Currently, loadbin support the following startup files:
-
-1, GRUB2
-The header is ldgrub2.bin, the correspoding startup file is core.img.
-
-2, GRUB Legcy
-The header is ldgrub.bin, the correspoding startup file is stage2.
-
-3, NTLDR and GRUB4DOS
-The header is ldntldr.bin, the correspoding startup file is ntldr and grldr.
-
-Support for other startup file, such as io.sys (MSDOS) and kernel.sys
-(FreeDOS), might be added later.
-
-You can download the source code and win32 binaries at:
-
-http://download.gna.org/grubutil/
-
-Linux user need to compile using the source code:
-	make
+The image grub2.img can also be loaded using the grldr boot loader.
 
 -- 
 Bean
+
+------=_Part_14264_16261868.1196957583336
+Content-Type: application/octet-stream; name=grub2-lnxboot.diff
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_f9vhliz90
+Content-Disposition: attachment; filename=grub2-lnxboot.diff
+
+MjAwNy0xMi0wNiAgQmVhbiAgPGJlYW4xMjNjaEBnbWFpbC5jb20+CgoJKiBjb25mL2kzODYtcGMu
+cm1rIChwa2dkYXRhX0lNQUdFUyk6IEFkZCBsbnhib290LmltZy4KCShsbnhib290X2ltZ19TT1VS
+Q0VTKTogTmV3IHZhcmlhYmxlLgoJKGxueGJvb3RfaW1nX0FTRkxBR1MpOiBMaWtld2lzZS4KCShs
+bnhib290X2ltZ19MREZMQUdTKTogTGlrZXdpc2UuCgoJKiBib290L2kzODYvcGMvbG54Ym9vdC5T
+OiBOZXcgZmlsZS4KCgpJbmRleDogY29uZi9pMzg2LXBjLnJtawo9PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ClJDUyBmaWxl
+OiAvc291cmNlcy9ncnViL2dydWIyL2NvbmYvaTM4Ni1wYy5ybWssdgpyZXRyaWV2aW5nIHJldmlz
+aW9uIDEuOTQKZGlmZiAtdSAtcCAtcjEuOTQgaTM4Ni1wYy5ybWsKLS0tIGNvbmYvaTM4Ni1wYy5y
+bWsJMTggTm92IDIwMDcgMDY6NDE6NDUgLTAwMDAJMS45NAorKysgY29uZi9pMzg2LXBjLnJtawk2
+IERlYyAyMDA3IDE1OjU2OjAyIC0wMDAwCkBAIC01LDcgKzUsNyBAQCBDT01NT05fQ0ZMQUdTID0g
+LWZuby1idWlsdGluIC1tcnRkIC1tcmVnCiBDT01NT05fTERGTEFHUyA9IC1tMzIgLW5vc3RkbGli
+CiAKICMgSW1hZ2VzLgotcGtnZGF0YV9JTUFHRVMgPSBib290LmltZyBkaXNrYm9vdC5pbWcga2Vy
+bmVsLmltZyBweGVib290LmltZworcGtnZGF0YV9JTUFHRVMgPSBib290LmltZyBkaXNrYm9vdC5p
+bWcga2VybmVsLmltZyBweGVib290LmltZyBsbnhib290LmltZwogCiAjIEZvciBib290LmltZy4K
+IGJvb3RfaW1nX1NPVVJDRVMgPSBib290L2kzODYvcGMvYm9vdC5TCkBAIC0yMiw2ICsyMiwxMSBA
+QCBkaXNrYm9vdF9pbWdfU09VUkNFUyA9IGJvb3QvaTM4Ni9wYy9kaXNrCiBkaXNrYm9vdF9pbWdf
+QVNGTEFHUyA9ICQoQ09NTU9OX0FTRkxBR1MpCiBkaXNrYm9vdF9pbWdfTERGTEFHUyA9ICQoQ09N
+TU9OX0xERkxBR1MpIC1XbCwtTiwtVHRleHQsODAwMAogCisjIEZvciBsbnhib290LmltZy4KK2xu
+eGJvb3RfaW1nX1NPVVJDRVMgPSBib290L2kzODYvcGMvbG54Ym9vdC5TCitsbnhib290X2ltZ19B
+U0ZMQUdTID0gJChDT01NT05fQVNGTEFHUykKK2xueGJvb3RfaW1nX0xERkxBR1MgPSAkKENPTU1P
+Tl9MREZMQUdTKSAtV2wsLU4sLVR0ZXh0LDYwMDAKKwogIyBGb3Iga2VybmVsLmltZy4KIGtlcm5l
+bF9pbWdfU09VUkNFUyA9IGtlcm4vaTM4Ni9wYy9zdGFydHVwLlMga2Vybi9tYWluLmMga2Vybi9k
+ZXZpY2UuYyBcCiAJa2Vybi9kaXNrLmMga2Vybi9kbC5jIGtlcm4vZmlsZS5jIGtlcm4vZnMuYyBr
+ZXJuL2Vyci5jIFwKSW5kZXg6IGJvb3QvaTM4Ni9wYy9sbnhib290LlMKPT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpSQ1Mg
+ZmlsZTogL3NvdXJjZXMvZ3J1Yi9ncnViMi9ib290L2kzODYvcGMvbG54Ym9vdC5TLHYKZGlmZiAt
+TnUgYm9vdC9pMzg2L3BjL2xueGJvb3QuUwotLS0gL2Rldi9udWxsCTIwMDctMTItMDcgMDc6Mzg6
+NDIuMjUyMDQ0MjY1ICswODAwCisrKyBib290L2kzODYvcGMvbG54Ym9vdC5TCTIwMDctMTItMDYg
+MjM6NDk6MDkuMzU5Mzc1MDAwICswODAwCkBAIC0wLDAgKzEsMjkyIEBACisvKiAtKi1Bc20tKi0g
+Ki8KKy8qCisgKiAgR1JVQiAgLS0gIEdSYW5kIFVuaWZpZWQgQm9vdGxvYWRlcgorICogIENvcHly
+aWdodCAoQykgMTk5OSwyMDAwLDIwMDEsMjAwMiwyMDA1LDIwMDYsMjAwNyAgRnJlZSBTb2Z0d2Fy
+ZSBGb3VuZGF0aW9uLCBJbmMuCisgKgorICogIEdSVUIgaXMgZnJlZSBzb2Z0d2FyZTogeW91IGNh
+biByZWRpc3RyaWJ1dGUgaXQgYW5kL29yIG1vZGlmeQorICogIGl0IHVuZGVyIHRoZSB0ZXJtcyBv
+ZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5CisgKiAgdGhl
+IEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUgTGljZW5z
+ZSwgb3IKKyAqICAoYXQgeW91ciBvcHRpb24pIGFueSBsYXRlciB2ZXJzaW9uLgorICoKKyAqICBH
+UlVCIGlzIGRpc3RyaWJ1dGVkIGluIHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1c2VmdWwsCisg
+KiAgYnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxpZWQgd2Fy
+cmFudHkgb2YKKyAqICBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFS
+IFBVUlBPU0UuICBTZWUgdGhlCisgKiAgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgZm9yIG1v
+cmUgZGV0YWlscy4KKyAqCisgKiAgWW91IHNob3VsZCBoYXZlIHJlY2VpdmVkIGEgY29weSBvZiB0
+aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UKKyAqICBhbG9uZyB3aXRoIEdSVUIuICBJZiBu
+b3QsIHNlZSA8aHR0cDovL3d3dy5nbnUub3JnL2xpY2Vuc2VzLz4uCisgKi8KKworI2luY2x1ZGUg
+PGdydWIvYm9vdC5oPgorI2luY2x1ZGUgPGdydWIvbWFjaGluZS9ib290Lmg+CisjaW5jbHVkZSA8
+Z3J1Yi9tYWNoaW5lL2tlcm5lbC5oPgorCisgICAgICAgIC5maWxlICAgImxueGJvb3QuUyIKKwor
+I2RlZmluZSBDT0RFX0FERFIJMHg2MDAwCisjZGVmaW5lIENPREVfTEVORwkoY29kZV9lbmQgLSBz
+dGFydCkKKyNkZWZpbmUgREFUQV9BRERSCSgoR1JVQl9CT09UX01BQ0hJTkVfS0VSTkVMX0FERFIp
+ICsgMHgyMDApCisKKyNkZWZpbmUgQkxDS19MRU5HCTB4NDAwMAorCisJLnRleHQKKworICAgICAg
+ICAuY29kZTE2CisKKyAgICAgICAgLmdsb2JsICBzdGFydCwgX3N0YXJ0CisKK2RhdGFfc3RhcnQ6
+CisJcHVzaHcJJWNzCisJcG9wdwklZHMKKwl4b3JsCSVlYXgsICVlYXgKKwl4b3JsCSVlYngsICVl
+YngKKwljYWxsCWRhdGFfbmV4dAorCitkYXRhX25leHQ6CisJcG9wdwklYngKKwltb3Z3CSVjcywg
+JWF4CisJc2hsbAkkNCwgJWVheAorCWxlYWwJMHgyMDAgKyBkYXRhX3N0YXJ0IC0gZGF0YV9uZXh0
+KCVlYngsJWVheCksICVlYXgKKwltb3Z6YmwJc2V0dXBfc2VjdHMgLSBkYXRhX25leHQoJWJ4KSwg
+JWVjeAorCXNobGwJJDksICVlY3gKKwlhZGRsCSVlY3gsICVlYXgKKwltb3ZsCSVlYXgsIGNvZGUz
+Ml9zdGFydCAtIGRhdGFfbmV4dCglYngpCisKKwlqbXAJbGludXhfbmV4dAorCisJLiA9IGRhdGFf
+c3RhcnQgKyAweDFGMQorCitzZXR1cF9zZWN0czoKKwkuYnl0ZQkoQ09ERV9MRU5HID4+IDkpCity
+b290X2ZsYWdzOgorCS53b3JkCTAKK3N5c3NpemU6CisJLndvcmQJMAorc3dhcF9kZXY6CisJLndv
+cmQJMAorcmFtX3NpemU6CisJLndvcmQJMAordmlkX21vZGU6CisJLndvcmQJMAorcm9vdF9kZXY6
+CisJLndvcmQJMAorYm9vdF9mbGFnOgorCS53b3JkCTB4QUE1NQorCitzdGFydDoKK19zdGFydDoK
+KworCWptcCBsaW51eF9jb2RlCisKKwkuYXNjaWkJIkhkclMiCQkJLy8gSGVhZGVyIHNpZ25hdHVy
+ZQorCS53b3JkCTB4MDIwMwkJCS8vIEhlYWRlciB2ZXJzaW9uIG51bWJlcgorCityZWFsbW9kZV9z
+d3RjaDoKKwkud29yZAkwLCAwCQkJLy8gZGVmYXVsdF9zd2l0Y2gsIFNFVFVQU0VHCitzdGFydF9z
+eXNfc2VnOgorCS53b3JkCTB4MTAwMAkJCS8vIG9ic29sZXRlCit2ZXJzaW9uX3B0cjoKKwkud29y
+ZAkwCQkJLy8gdmVyc2lvbiBzdHJpbmcgcHRyCit0eXBlX29mX2xvYWRlcjoKKwkuYnl0ZQkwCQkJ
+Ly8gRmlsbGVkIGluIGJ5IGJvb3QgbG9hZGVyCitsb2FkZmxhZ3M6CisJLmJ5dGUJMQkJCS8vIFBs
+ZWFzZSBsb2FkIGhpZ2gKK3NldHVwX21vdmVfc2l6ZToKKwkud29yZAkwCQkJLy8gVW51c2VkCitj
+b2RlMzJfc3RhcnQ6CisJLmxvbmcJMHgxMDAwMDAJCS8vIDMyLWJpdCBzdGFydCBhZGRyZXNzCity
+YW1kaXNrX2ltYWdlOgorCS5sb25nCTAJCQkvLyBMb2FkZWQgcmFtZGlzayBpbWFnZSBhZGRyZXNz
+CityYW1kaXNrX3NpemU6CisJLmxvbmcJMAkJCS8vIFNpemUgb2YgbG9hZGVkIHJhbWRpc2sKK2Jv
+b3RzZWN0X2tsdWRnZToKKwkud29yZAkwLCAwCitoZWFwX2VuZF9wdHI6CisJLndvcmQJMAorcGFk
+MToKKwkud29yZAkwCitjbWRfbGluZV9wdHI6CisJLmxvbmcJMAkJCS8vIENvbW1hbmQgbGluZQor
+cmFtZGlza19tYXg6CisJLmxvbmcJMHhmZmZmZmZmZgkJLy8gSGlnaGVzdCBhbGxvd2VkIHJhbWRp
+c2sgYWRkcmVzcworCitnZHQ6CisJLmxvbmcJMCwgMCwgMCwgMAkJLy8gTXVzdCBiZSB6ZXJvCisJ
+LndvcmQJMHhmZmZmCQkJLy8gNjQgSyBzZWdtZW50IHNpemUKK2dkdF9zcmMxOgorCS5ieXRlCTAs
+IDAgLDAJCQkvLyBMb3cgMjQgYml0cyBvZiBzb3VyY2UgYWRkeQorCS5ieXRlCTB4OTMJCQkvLyBB
+Y2Nlc3MgcmlnaHRzCisJLmJ5dGUJMAkJCS8vIEV4dGVuZGVkIGFjY2VzcyByaWdodHMKK2dkdF9z
+cmMyOgorCS5ieXRlCTAJCQkvLyBIaWdoIDggYml0cyBvZiBzb3VyY2UgYWRkeQorCS53b3JkCTB4
+ZmZmZgkJCS8vIDY0IEsgc2VnbWVudCBzaXplCitnZHRfZHN0MToKKwkuYnl0ZQkwLCAwLCAwCQkJ
+Ly8gTG93IDI0IGJpdHMgb2YgdGFyZ2V0IGFkZHkKKwkuYnl0ZQkweDkzCQkJLy8gQWNjZXNzIHJp
+Z2h0cworCS5ieXRlCTAJCQkvLyBFeHRlbmRlZCBhY2Nlc3MgcmlnaHRzCitnZHRfZHN0MjoKKwku
+Ynl0ZQkwCQkJLy8gSGlnaCA4IGJpdHMgb2Ygc291cmNlIGFkZHkKKwkubG9uZwkwLCAwLCAwLCAw
+CQkvLyBNb3JlIHNwYWNlIGZvciB0aGUgQklPUworCityZWdfZWR4OgorCS5ieXRlCTB4ODAsMCww
+eEZGLDB4RkYKKworZGF0YV9sZW5nOgorCS5sb25nCTAKKworbGludXhfY29kZToKKworCW1vdncJ
+JWNzOihyZWdfZWR4IC0gc3RhcnQpLCAlZHgKKworbGludXhfbmV4dDoKKworCWNhbGwJbm9ybWFs
+aXplCisKK25vcm1hbGl6ZToKKwlwb3B3CSVieAorCXN1YncJJChub3JtYWxpemUgLSBzdGFydCks
+ICVieAorCXNocncJJDQsICVieAorCW1vdncJJWNzLCAlYXgKKwlhZGR3CSVieCwgJWF4CisJcHVz
+aHcJJWF4CisJcHVzaHcJJChyZWFsX2NvZGUgLSBzdGFydCkKKwlscmV0CQkJCS8vIGp1bXAgdG8g
+cmVhbF9jb2RlCisKK3JlYWxfY29kZToKKwlzdWJ3CSQweDIwLCAlYXgKKwltb3Z3CSVheCwgJWRz
+CisJbW92dwkoc2V0dXBfc2VjdHMgLSBkYXRhX3N0YXJ0KSwgJWN4CisJc2hsdwkkNywgJWN4CisK
+KwkvLyBTZXR1cCBzdGFjaworCisJeG9ydwklc2ksICVzaQorCW1vdncJJXNpLCAlc3MKKwltb3Z3
+CSQoQ09ERV9BRERSKSwgJXNwCisKKwlwdXNobAklZXNpCisJcHVzaGwJJWVkaQorCisJLy8gTW92
+ZSBpdHNlbGYgdG8gMDpDT0RFX0FERFIKKworCWNsZAorCW1vdncJJWNzLCAlYXgKKwltb3Z3CSVh
+eCwgJWRzCisJbW92dwkkKENPREVfQUREUiA+PiA0KSwgJWF4CisJbW92dwklYXgsICVlcworCW1v
+dncJJXNpLCAlZGkKKworCXJlcAorCW1vdnNsCisKKwlsam1wCSQoQ09ERV9BRERSID4+IDQpLCAk
+KHJlYWxfY29kZV8yICAtIHN0YXJ0KQorCityZWFsX2NvZGVfMjoKKworCXB1c2h3CSVlcworCXBv
+cHcJJWRzCisKKwltb3ZsCShyYW1kaXNrX2ltYWdlIC0gc3RhcnQpLCAlZXNpCisJb3IJJWVzaSwg
+JWVzaQorCWpuegkxZgorCW1vdmwJKGNvZGUzMl9zdGFydCAtIHN0YXJ0KSwgJWVzaQorMToKKwor
+CW1vdmwJJDB4MjAwLCAlZWN4CisJYWRkbAklZWN4LCAlZXNpCisJbW92bAkkREFUQV9BRERSLCAl
+ZWRpCisKKwljYWxsCW1vdmVfbWVtb3J5CisKKwltb3ZzYmwJJWRoLCAlZWF4CisJbW92bAklZWF4
+LCAlc3M6KERBVEFfQUREUiArIEdSVUJfS0VSTkVMX01BQ0hJTkVfSU5TVEFMTF9ET1NfUEFSVCkK
+KworCW1vdnNibAkocmVnX2VkeCArIDIgLSBzdGFydCksICVlYXgKKwltb3ZsCSVlYXgsICVzczoo
+REFUQV9BRERSICsgR1JVQl9LRVJORUxfTUFDSElORV9JTlNUQUxMX0JTRF9QQVJUKQorCisJbW92
+bAklc3M6KERBVEFfQUREUiArIEdSVUJfS0VSTkVMX01BQ0hJTkVfQ09NUFJFU1NFRF9TSVpFKSwg
+JWVjeAorCWFkZGwJJChHUlVCX0tFUk5FTF9NQUNISU5FX1JBV19TSVpFIC0gMHgyMDApLCAlZWN4
+CisKKwljYWxsCW1vdmVfbWVtb3J5CisKKwlwb3BsCSVlZGkKKwlwb3BsCSVlc2kKKworCWxqbXAJ
+JChEQVRBX0FERFIgPj4gNCksICQwCisKKy8vIFBhcmFtZXRlcnM6CisvLyAgIGVzaTogc291cmNl
+IGFkZHJlc3MKKy8vICAgZWRpOiB0YXJnZXQgYWRkcmVzcworLy8gICBlY3g6IG51bWJlciBvZiBi
+eXRlcworbW92ZV9tZW1vcnk6CisJaW5jbAklZWN4CisJYW5kYgkkMHhGRSwgJWNsCisJcHVzaHcJ
+JWR4CisxOgorCXB1c2hsCSVlc2kKKwlwdXNobAklZWRpCisJcHVzaGwJJWVjeAorCWNtcGwJJEJM
+Q0tfTEVORywgJWVjeAorCWpiZQkyZgorCW1vdmwJJEJMQ0tfTEVORywgJWVjeAorMjoKKwlwdXNo
+bAklZWN4CisKKwltb3ZsCSVlc2ksICVlYXgKKwltb3Z3CSVzaSwgKGdkdF9zcmMxIC0gc3RhcnQp
+CisJc2hybAkkMTYsICVlYXgKKwltb3ZiCSVhbCwgKGdkdF9zcmMxICsgMiAtIHN0YXJ0KQorCW1v
+dmIJJWFoLCAoZ2R0X3NyYzIgLSBzdGFydCkKKworCW1vdmwJJWVkaSwgJWVheAorCW1vdncJJWRp
+LCAoZ2R0X2RzdDEgLSBzdGFydCkKKwlzaHJsCSQxNiwgJWVheAorCW1vdmIJJWFsLCAoZ2R0X2Rz
+dDEgKyAyIC0gc3RhcnQpCisJbW92YgklYWgsIChnZHRfZHN0MiAtIHN0YXJ0KQorCisJbW92dwkk
+KGdkdCAtIHN0YXJ0KSwgJXNpCisJbW92YgkkMHg4NywgJWFoCisJc2hydwkkMSwgJWN4CisKKwlp
+bnQJJDB4MTUKKworCXBvcGwJJWVheAorCXBvcGwJJWVjeAorCXBvcGwJJWVkaQorCXBvcGwJJWVz
+aQorCisJam5jCTJmCisJbW92dwkkKGVycl9pbnQxNV9tc2cgLSBzdGFydCksICVzaQorCWptcAlm
+YWlsCisKKzI6CisKKwlsZWFsCSglZXNpLCAlZWF4KSwgJWVzaQorCWxlYWwJKCVlZGksICVlYXgp
+LCAlZWRpCisJc3VibAklZWF4LCAlZWN4CisJam56CTFiCisKKworCXBvcHcJJWR4CisJcmV0CisK
+Ky8vIFBhcmFtZXRlcnM6CisvLyAgIHNpOiBtZXNzYWdlCitmYWlsOgorCW1vdmIJJDB4MGUsICVh
+aAorCXhvcncJJWJ4LCAlYngKKzE6CisJbG9kc2IJKCVzaSksICVhbAorCWludAkkMHgxMAorCWNt
+cGIJJDAsICVhbAorCWpuZQkxYgorMToJam1wCTFiCisKK2Vycl9pbnQxNV9tc2c6CisJLmFzY2lp
+CSJtb3ZlIG1lbW9yeSBmYWlsc1wwIgorCisJLiA9ICguICAmICh+MHgxRkYpKSArIDB4MUZGCisK
+KwkuYnl0ZQkwCisKK2NvZGVfZW5kOgo=
+------=_Part_14264_16261868.1196957583336--
 
 
