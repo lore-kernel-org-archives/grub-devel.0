@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J0FGf-0002J3-MC
-	for mharc-grub-devel@gnu.org; Thu, 06 Dec 2007 06:51:49 -0500
+	id 1J0FMG-0000qQ-5f
+	for mharc-grub-devel@gnu.org; Thu, 06 Dec 2007 06:57:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J0FGd-0002F0-Cd
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 06:51:47 -0500
+	id 1J0FME-0000pI-FK
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 06:57:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J0FGc-0002Cf-SE
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 06:51:46 -0500
+	id 1J0FMD-0000oy-OW
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 06:57:34 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J0FGc-0002CM-2v
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 06:51:46 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J0FMD-0000ov-ME
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 06:57:33 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J0FGa-0003Cn-VB
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 06:51:45 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J0FMC-0004pM-Vb
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 06:57:33 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J0FGX-0007tO-CS
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 12:51:42 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J0FMB-0007ta-Ir
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 12:57:32 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1J0FFp-0003bj-La
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 12:50:57 +0100
-Date: Thu, 6 Dec 2007 12:50:57 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1J0FLS-0003f6-Cv
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 12:56:46 +0100
+Date: Thu, 6 Dec 2007 12:56:46 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071206115057.GA13758@thorin>
-References: <1195872786.7449.2.camel@dv>
+Message-ID: <20071206115646.GB13758@thorin>
+References: <ca0f59980712010616p2791f2c0hb8e76ad9e9b9994e@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1195872786.7449.2.camel@dv>
+In-Reply-To: <ca0f59980712010616p2791f2c0hb8e76ad9e9b9994e@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -37,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Fix grub_cpu_idle() declaration
+Subject: Re: Convert grub2 kernel core.img to linux kernel format
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,79 +50,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Dec 2007 11:51:47 -0000
+X-List-Received-Date: Thu, 06 Dec 2007 11:57:34 -0000
 
+On Sat, Dec 01, 2007 at 10:16:38PM +0800, Bean wrote:
+> Hi,
+> 
+> I've just written a header file that can be used to convert core.img
+> to linux kernel format:
+> 
+> cat lnxhdr.bin core.img > grub2.bin
+> 
+> You can then load grub2.bin from syslinux/isolinux/pxelinux/lilo or
+> any other boot loader that supports linux kernel.
+> 
+> qemu support linux kernel as well. Now you can start grub2 like this:
+> 
+> qemu -kernel grub2.bin -hda aa.dsk
+> 
+> To compile lnxhdr.bin, use the following commands:
+> 
+> gcc -nostdlib -Wl,-N -o lnxhdr lnxhdr.S
+> objcopy -O binary lnxhdr lnxhdr.bin
 
-My mistake.  Please check that in..
-
-On Fri, Nov 23, 2007 at 09:53:06PM -0500, Pavel Roskin wrote:
-> ChangeLog:
-> 
-> 	* include/grub/i386/time.h: use "void" in the argument list
-> 	of grub_cpu_idle().
-> 	* include/grub/powerpc/time.h: Likewise.
-> 	* include/grub/sparc64/time.h: Likewise.
-> 
-> Index: include/grub/i386/time.h
-> ===================================================================
-> RCS file: /cvsroot/grub/grub2/include/grub/i386/time.h,v
-> retrieving revision 1.2
-> diff -u -p -r1.2 time.h
-> --- include/grub/i386/time.h	5 Nov 2007 14:54:00 -0000	1.2
-> +++ include/grub/i386/time.h	24 Nov 2007 02:34:37 -0000
-> @@ -20,7 +20,7 @@
->  #define KERNEL_CPU_TIME_HEADER	1
->  
->  static __inline void
-> -grub_cpu_idle ()
-> +grub_cpu_idle (void)
->  {
->    /* FIXME: this can't work untill we handle interrupts.  */
->  /*  __asm__ __volatile__ ("hlt"); */
-> Index: include/grub/powerpc/time.h
-> ===================================================================
-> RCS file: /cvsroot/grub/grub2/include/grub/powerpc/time.h,v
-> retrieving revision 1.1
-> diff -u -p -r1.1 time.h
-> --- include/grub/powerpc/time.h	22 Oct 2007 20:02:16 -0000	1.1
-> +++ include/grub/powerpc/time.h	24 Nov 2007 02:34:37 -0000
-> @@ -20,7 +20,7 @@
->  #define KERNEL_CPU_TIME_HEADER	1
->  
->  static __inline void
-> -grub_cpu_idle ()
-> +grub_cpu_idle (void)
->  {
->    /* FIXME: not implemented */
->  }
-> Index: include/grub/sparc64/time.h
-> ===================================================================
-> RCS file: /cvsroot/grub/grub2/include/grub/sparc64/time.h,v
-> retrieving revision 1.1
-> diff -u -p -r1.1 time.h
-> --- include/grub/sparc64/time.h	22 Oct 2007 20:02:16 -0000	1.1
-> +++ include/grub/sparc64/time.h	24 Nov 2007 02:34:37 -0000
-> @@ -20,7 +20,7 @@
->  #define KERNEL_CPU_TIME_HEADER	1
->  
->  static __inline void
-> -grub_cpu_idle ()
-> +grub_cpu_idle (void)
->  {
->    /* FIXME: not implemented */
->  }
-> 
-> 
-> -- 
-> Regards,
-> Pavel Roskin
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+Very nice!  Can you resend as a patch that puts it in the tree ?  (+ ChangeLog)
 
 -- 
 Robert Millan
