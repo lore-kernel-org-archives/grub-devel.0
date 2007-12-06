@@ -1,36 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J0KnK-0003gn-7o
-	for mharc-grub-devel@gnu.org; Thu, 06 Dec 2007 12:45:54 -0500
+	id 1J0L5r-0007iR-03
+	for mharc-grub-devel@gnu.org; Thu, 06 Dec 2007 13:05:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J0KnI-0003cv-DQ
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 12:45:52 -0500
+	id 1J0L5q-0007gN-49
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 13:05:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J0KnH-0003aB-6n
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 12:45:51 -0500
+	id 1J0L5m-0007ZM-SZ
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 13:05:01 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J0KnG-0003Zp-Tj
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 12:45:50 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1J0KnG-0005Gs-Q7
-	for grub-devel@gnu.org; Thu, 06 Dec 2007 12:45:50 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 06 Dec 2007 12:45:56 -0500
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 3EC9B618FE1
-	for <grub-devel@gnu.org>; Thu,  6 Dec 2007 12:45:49 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J0L5m-0007Z0-KS
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 13:04:58 -0500
+Received: from spiffy.freedom.ind.br ([201.35.65.91] helo=freedom.ind.br)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <otavio@freedom.ind.br>) id 1J0L5l-0003R5-NT
+	for grub-devel@gnu.org; Thu, 06 Dec 2007 13:04:58 -0500
+Received: from freedom.ind.br (localhost [127.0.0.1])
+	by freedom.ind.br (Postfix) with ESMTP id 0D8EB6CBAF
+	for <grub-devel@gnu.org>; Thu,  6 Dec 2007 16:04:42 -0200 (BRST)
+Received: from lab.ossystems.com.br (localhost [127.0.0.1])
+	by freedom.ind.br (Postfix) with SMTP id D512ECAC8
+	for <grub-devel@gnu.org>; Thu,  6 Dec 2007 16:04:41 -0200 (BRST)
+Received: from 201.40.162.47 ([201.40.162.47] helo=lab.ossystems.com.br) by
+	mail.freedom.ind.br; 6 Dec 2007 16:04:41 -0200
+Received: (nullmailer pid 26239 invoked by uid 1000);
+	Thu, 06 Dec 2007 18:04:41 -0000
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain
-Date: Thu, 06 Dec 2007 12:45:48 -0500
-Message-Id: <1196963148.15804.44.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.1 (2.12.1-3.fc8) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Switching to git?
+References: <1196963148.15804.44.camel@dv>
+From: Otavio Salvador <otavio@debian.org>
+Organization: O.S. Systems Ltda.
+X-URL: http://www.debian.org/~otavio/
+X-Attribution: O.S.
+Date: Thu, 06 Dec 2007 16:04:40 -0200
+In-Reply-To: <1196963148.15804.44.camel@dv> (Pavel Roskin's message of "Thu\,
+	06 Dec 2007 12\:45\:48 -0500")
+Message-ID: <87mysnwvgn.fsf@lab.ossystems.com.br>
+User-Agent: Gnus/5.11 (Gnus v5.11) Emacs/22.0.95 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: Switching to git?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,48 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Dec 2007 17:45:52 -0000
+X-List-Received-Date: Thu, 06 Dec 2007 18:05:02 -0000
 
-Hello!
+Pavel Roskin <proski@gnu.org> writes:
 
-This is a reaction to the "BTS overhaul" post, I just don't want to
-hijack the thread with a separate topic.
+> Other GNU projects have switched to git.  Savannah supports git.  The
+> list of the GNU projects using git is pretty impressive:
+> http://git.sv.gnu.org/gitweb/
+>
+> I think GNU GRUB would be a welcome addition.
 
-If someone asked me what is the project that is not using git but would
-benefit from it most, I would say it's GRUB.
-
-First and foremost, git (together with StGIT and other tools) relieves
-the pressure to commit.  CVS and Subversion allow to work with only one
-patch at a time.  I can have only one patch applied to the working
-directory if I want to commit one of the patches safely.  There is no
-support for refining series of patches.  StGIT exists precisely for
-that, and even bare git is getting better at that.
-
-Another closely related advantage is that git allows parallel
-development.  Branching is built in from the beginning.  There are
-unofficial forks of GRUB 1 already (such as grub4dos).  git would help
-turn forks into branches, bring them under one roof and eventually allow
-merging all useful features together.
-
-Not to be overlooked it the git-bisect command.  No amount of code
-review can prevent bugs, especially for software that interacts with
-"black box" firmware and hardware.  Having an effective mechanism for
-bug isolation is essential.
-
-Tools for viewing history of the git repository, such as qgit, gitk and
-tig have no equivalents for CVS.  And the tools for mailing series of
-patches are great time savers.  git is actively developed and has a
-vibrant community.  Yet it's well past the point where major
-incompatibilities are routinely introduced.
-
-Other GNU projects have switched to git.  Savannah supports git.  The
-list of the GNU projects using git is pretty impressive:
-http://git.sv.gnu.org/gitweb/
-
-I think GNU GRUB would be a welcome addition.
++1. I brought this up to discussion some time ago here but hadn't much
+feedback. I hope we can move forward this time :-D
 
 -- 
-Regards,
-Pavel Roskin
+        O T A V I O    S A L V A D O R
+---------------------------------------------
+ E-mail: otavio@debian.org      UIN: 5906116
+ GNU/Linux User: 239058     GPG ID: 49A5F855
+ Home Page: http://otavio.ossystems.com.br
+---------------------------------------------
+"Microsoft sells you Windows ... Linux gives
+ you the whole house."
 
 
