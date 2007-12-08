@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J0sQ0-0008HE-IR
-	for mharc-grub-devel@gnu.org; Sat, 08 Dec 2007 00:40:04 -0500
+	id 1J0ypR-0002wK-3s
+	for mharc-grub-devel@gnu.org; Sat, 08 Dec 2007 07:30:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J0sPy-0008Go-Bf
-	for grub-devel@gnu.org; Sat, 08 Dec 2007 00:40:02 -0500
+	id 1J0ypP-0002ug-Mv
+	for grub-devel@gnu.org; Sat, 08 Dec 2007 07:30:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J0sPw-0008GR-LQ
-	for grub-devel@gnu.org; Sat, 08 Dec 2007 00:40:01 -0500
+	id 1J0ypN-0002sg-PT
+	for grub-devel@gnu.org; Sat, 08 Dec 2007 07:30:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J0sPw-0008GO-Ie
-	for grub-devel@gnu.org; Sat, 08 Dec 2007 00:40:00 -0500
-Received: from cas-mta3-fe.casema.nl ([83.80.1.28] helo=mta-fe.casema.nl)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J0ypN-0002sM-HY
+	for grub-devel@gnu.org; Sat, 08 Dec 2007 07:30:41 -0500
+Received: from smtp-vbr17.xs4all.nl ([194.109.24.37])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <wli222@casema.nl>) id 1J0sPw-0004v5-6T
-	for grub-devel@gnu.org; Sat, 08 Dec 2007 00:40:00 -0500
-Received: from localhost (cas-filter2.mgmt.casema.nl [10.42.32.69])
-	by mta-fe.casema.nl (Postfix) with ESMTP id F0E12418A
-	for <grub-devel@gnu.org>; Sat,  8 Dec 2007 06:39:57 +0100 (CET)
-X-Virus-Scanned: amavisd-new at casema.nl
-Received: from mta-fe.casema.nl ([10.42.32.28])
-	by localhost (cas-filter2.mgmt.casema.nl [10.42.32.211]) (amavisd-new,
-	port 20024) with ESMTP id vO-QVnpAzG4E for <grub-devel@gnu.org>;
-	Sat,  8 Dec 2007 06:39:57 +0100 (CET)
-Received: from [83.87.29.72] (53571D48.cable.casema.nl [83.87.29.72])
-	by mta-fe.casema.nl (Postfix) with ESMTP id C3D2B4189
-	for <grub-devel@gnu.org>; Sat,  8 Dec 2007 06:39:57 +0100 (CET)
-Message-ID: <475A2E2D.7030702@casema.nl>
-Date: Sat, 08 Dec 2007 06:39:57 +0100
-From: willem <wli222@casema.nl>
-User-Agent: Thunderbird 2.0.0.6 (X11/20071022)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1196963148.15804.44.camel@dv>
-	<87mysnwvgn.fsf@lab.ossystems.com.br> <4758A4EA.4070109@casema.nl>
-	<87ir3awwzq.fsf@lab.ossystems.com.br>
-In-Reply-To: <87ir3awwzq.fsf@lab.ossystems.com.br>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	(envelope-from <janneke-list@xs4all.nl>) id 1J0ypN-0008S8-3E
+	for grub-devel@gnu.org; Sat, 08 Dec 2007 07:30:41 -0500
+Received: from peder.flower (peder.xs4all.nl [82.93.198.126])
+	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id lB8CUc2j065028;
+	Sat, 8 Dec 2007 13:30:38 +0100 (CET)
+	(envelope-from janneke-list@xs4all.nl)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by peder.flower (Postfix) with ESMTP id A440D74273;
+	Sat,  8 Dec 2007 13:30:32 +0100 (CET)
+From: Jan Nieuwenhuizen <janneke-list@xs4all.nl>
+To: grub-devel@gnu.org
+Content-Type: text/plain
+Organization: lilypond-design.org
+Date: Sat, 08 Dec 2007 13:30:32 +0100
+Message-Id: <1197117032.6805.7.camel@peder.flower>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.0 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 9
-Subject: Re: Switching to git?
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: lvm does not work when included in core.img
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,42 +45,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Dec 2007 05:40:02 -0000
+X-List-Received-Date: Sat, 08 Dec 2007 12:30:43 -0000
 
-Otavio Salvador wrote:
-> willem <wli222@casema.nl> writes:
->
->   
->> Otavio Salvador wrote:
->>     
->>> Pavel Roskin <proski@gnu.org> writes:
->>>
->>>   
->>>       
->>>> Other GNU projects have switched to git.  Savannah supports git.  The
->>>> list of the GNU projects using git is pretty impressive:
->>>> http://git.sv.gnu.org/gitweb/
->>>>
->>>> I think GNU GRUB would be a welcome addition.
->>>>     
->>>>         
->>> +1. I brought this up to discussion some time ago here but hadn't much
->>> feedback. I hope we can move forward this time :-D
->>>
->>>   
->>>       
->> I did look at git.
->> I agree , git is better than svn.
->>     
->
-> It's much better and makes the integration work much easier to the
-> team too.
->
-> People can start to provide GIT trees, instead of patches, for review
-> and once it has been accepted, and paper work done, a single git merge
-> does the magic :-)
->
->   
-OOH you are very clever  :-)
+Hi,
+
+I'm trying out Grub2 to for a setup with root on lvm, and it
+almost works :-) (grub2 looks great, btw!)  If I install grub on a
+non-lvm partition without lvm preloaded in core.img, it works
+fine.  It looks as if the lvm module is defunct when it is loaded
+from core.img: ls shows no lvm devices.
+
+Whenever I `insmod lvm' after grub starts (ie: from the grub
+rescue command line reading from a non-lvm partition, or from
+within grub.cfg with grub's root and grub.cfg on a non-lvm
+partition), ls will show my lvm devices.
+
+Here is what I do
+
+    grub-mkimage --output=/boot/grub/core.img lvm ext2 pc gpt biosdisk
+    grub-setup --root-device='(lvmraid-lvm0)' '(hd0)'
+
+(no errors)
+
+    mount |grep '/ '
+    /dev/mapper/lvmraid-lvm0 on / type ext3 (rw,errors=remount-ro)
+
+(reboot)
+
+    grub rescue> set
+    prefix=(lvmraid-lvm0)/boot/grub
+    root=lvmraid-lvm0
+    grub rescue> insmod normal
+    error: unknown device
+    grub rescue> lsmod
+    Name  Ref Count  Dependencies
+    biosdisk 1
+    gpt 1
+    pc 1
+    ext2 1 fshelp
+    fshelp 2
+    lvm 1
+    grub rescue> ls
+    (hd0) (hd0,1) (hd0,5) (hd0,6) (hd0) (hd1,1) (hd1,5) (hd1,6)
+    grub rescue> rmmod lvm
+    grub rescue> insmod (hd1,1)/boot/grub/lvm.mod
+    grub rescue> ls
+    (lvmraid-lvm0) ...
+    grub rescue> insmod normal
+    grub rescue> normal
+
+and the menu appears.
+
+Any ideas?  I'm using grub-pc 20071101-CVS from Ubuntu (on x86_64),
+but I also tried a core.img built using today's CVS.
+
+Greetings,
+Jan.
+
+
+/boot/grub/grub.cfg
+#
+# DO NOT EDIT THIS FILE
+#
+# It is automaticaly generated by /usr/sbin/update-grub using templates
+# from /etc/grub.d and settings from /etc/default/grub
+#
+
+### BEGIN /etc/grub.d/00_header ###
+set default=2
+set timeout=5
+set root=(lvmraid-lvm0)
+font (lvmraid-lvm0)/usr/share/grub/unifont.pff
+set gfxmode=640x480
+insmod gfxterm
+insmod vbe
+terminal gfxterm
+### END /etc/grub.d/00_header ###
+
+### BEGIN /etc/grub.d/10_hurd ###
+### END /etc/grub.d/10_hurd ###
+
+### BEGIN /etc/grub.d/10_linux ###
+menuentry "Debian GNU/Linux, linux 2.6.22-14-generic" {
+        linux   (lvmraid-lvm0)/boot/vmlinuz-2.6.22-14-generic root=/dev/mapper/lvmraid-lvm0 ro 
+        initrd  (lvmraid-lvm0)/boot/initrd.img-2.6.22-14-generic
+}
+menuentry "Debian GNU/Linux, linux 2.6.22-14-generic (single-user mode)" {
+        linux   (lvmraid-lvm0)/boot/vmlinuz-2.6.22-14-generic root=/dev/mapper/lvmraid-lvm0 ro single 
+        initrd  (lvmraid-lvm0)/boot/initrd.img-2.6.22-14-generic
+}
+menuentry "Debian GNU/Linux, linux 2.6.20-16-generic" {
+        linux   (lvmraid-lvm0)/boot/vmlinuz-2.6.20-16-generic root=/dev/mapper/lvmraid-lvm0 ro 
+        initrd  (lvmraid-lvm0)/boot/initrd.img-2.6.20-16-generic-lvm0
+}
+menuentry "Debian GNU/Linux, linux 2.6.20-16-generic (single-user mode)" {
+        linux   (lvmraid-lvm0)/boot/vmlinuz-2.6.20-16-generic root=/dev/mapper/lvmraid-lvm0 ro single 
+        initrd  (lvmraid-lvm0)/boot/initrd.img-2.6.20-16-generic
+}
+### END /etc/grub.d/10_linux ###
+
+### BEGIN /etc/grub.d/20_memtest86+ ###
+menuentry "Memory test (memtest86+)" {
+        linux   (lvmraid-lvm0)/boot/memtest86+.bin
+}
+### END /etc/grub.d/20_memtest86+ ###
+
+-- 
+Jan Nieuwenhuizen <janneke@gnu.org> | GNU LilyPond - The music typesetter
+http://www.xs4all.nl/~jantien       | http://www.lilypond.org
+
 
 
