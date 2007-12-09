@@ -1,38 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J0ypR-0002wK-3s
-	for mharc-grub-devel@gnu.org; Sat, 08 Dec 2007 07:30:45 -0500
+	id 1J1KEO-0001wv-KF
+	for mharc-grub-devel@gnu.org; Sun, 09 Dec 2007 06:21:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J0ypP-0002ug-Mv
-	for grub-devel@gnu.org; Sat, 08 Dec 2007 07:30:43 -0500
+	id 1J1KEM-0001vw-RE
+	for grub-devel@gnu.org; Sun, 09 Dec 2007 06:21:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J0ypN-0002sg-PT
-	for grub-devel@gnu.org; Sat, 08 Dec 2007 07:30:43 -0500
+	id 1J1KEL-0001tP-75
+	for grub-devel@gnu.org; Sun, 09 Dec 2007 06:21:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J0ypN-0002sM-HY
-	for grub-devel@gnu.org; Sat, 08 Dec 2007 07:30:41 -0500
-Received: from smtp-vbr17.xs4all.nl ([194.109.24.37])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J1KEL-0001tF-4X
+	for grub-devel@gnu.org; Sun, 09 Dec 2007 06:21:53 -0500
+Received: from bigbox.boeglin.org ([88.191.20.48])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <janneke-list@xs4all.nl>) id 1J0ypN-0008S8-3E
-	for grub-devel@gnu.org; Sat, 08 Dec 2007 07:30:41 -0500
-Received: from peder.flower (peder.xs4all.nl [82.93.198.126])
-	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id lB8CUc2j065028;
-	Sat, 8 Dec 2007 13:30:38 +0100 (CET)
-	(envelope-from janneke-list@xs4all.nl)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by peder.flower (Postfix) with ESMTP id A440D74273;
-	Sat,  8 Dec 2007 13:30:32 +0100 (CET)
-From: Jan Nieuwenhuizen <janneke-list@xs4all.nl>
+	(envelope-from <alex@boeglin.org>) id 1J1KEK-0001qr-UJ
+	for grub-devel@gnu.org; Sun, 09 Dec 2007 06:21:53 -0500
+Received: by bigbox.boeglin.org (Postfix, from userid 1000)
+	id F13699407B; Sun,  9 Dec 2007 12:21:50 +0100 (CET)
+Date: Sun, 9 Dec 2007 12:21:50 +0100
+From: Alexandre Boeglin <alex@boeglin.org>
 To: grub-devel@gnu.org
-Content-Type: text/plain
-Organization: lilypond-design.org
-Date: Sat, 08 Dec 2007 13:30:32 +0100
-Message-Id: <1197117032.6805.7.camel@peder.flower>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.0 
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: lvm does not work when included in core.img
+Message-ID: <20071209112150.GB30336@boeglin.org>
+References: <2ed765c35bb7a3e57d19e67c0ee96cce@boeglin.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <2ed765c35bb7a3e57d19e67c0ee96cce@boeglin.org>
+User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Additional EFI definitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,114 +41,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Dec 2007 12:30:43 -0000
+X-List-Received-Date: Sun, 09 Dec 2007 11:21:55 -0000
 
-Hi,
+Le Sat, Dec 01, 2007 at 03:33:46PM +0100, Alexandre Boeglin a =E9crit :
+> Then, chainloading to a legacy bios bootloader should be as easy as cal=
+ling
+> the legacy_boot function form the legacy bios protocol. This is what I'=
+ll
+> try now ...
 
-I'm trying out Grub2 to for a setup with root on lvm, and it
-almost works :-) (grub2 looks great, btw!)  If I install grub on a
-non-lvm partition without lvm preloaded in core.img, it works
-fine.  It looks as if the lvm module is defunct when it is loaded
-from core.img: ls shows no lvm devices.
+Well, the good news is that I can now boot a legacy bootloader from grub2=
+-efi.
 
-Whenever I `insmod lvm' after grub starts (ie: from the grub
-rescue command line reading from a non-lvm partition, or from
-within grub.cfg with grub's root and grub.cfg on a non-lvm
-partition), ls will show my lvm devices.
-
-Here is what I do
-
-    grub-mkimage --output=/boot/grub/core.img lvm ext2 pc gpt biosdisk
-    grub-setup --root-device='(lvmraid-lvm0)' '(hd0)'
-
-(no errors)
-
-    mount |grep '/ '
-    /dev/mapper/lvmraid-lvm0 on / type ext3 (rw,errors=remount-ro)
-
-(reboot)
-
-    grub rescue> set
-    prefix=(lvmraid-lvm0)/boot/grub
-    root=lvmraid-lvm0
-    grub rescue> insmod normal
-    error: unknown device
-    grub rescue> lsmod
-    Name  Ref Count  Dependencies
-    biosdisk 1
-    gpt 1
-    pc 1
-    ext2 1 fshelp
-    fshelp 2
-    lvm 1
-    grub rescue> ls
-    (hd0) (hd0,1) (hd0,5) (hd0,6) (hd0) (hd1,1) (hd1,5) (hd1,6)
-    grub rescue> rmmod lvm
-    grub rescue> insmod (hd1,1)/boot/grub/lvm.mod
-    grub rescue> ls
-    (lvmraid-lvm0) ...
-    grub rescue> insmod normal
-    grub rescue> normal
-
-and the menu appears.
-
-Any ideas?  I'm using grub-pc 20071101-CVS from Ubuntu (on x86_64),
-but I also tried a core.img built using today's CVS.
-
-Greetings,
-Jan.
+The not so good news are:
+- I still cannot choose which device I boot from :-/ (I think I'll have t=
+o
+  modify the BBS table priorities to do so, though the CSM specification =
+isn't
+  very clear about this, but it seems that it's what the BootCamp applica=
+tion
+  does)
+- the disk controller is still put back in IDE mode (whereas it's in AHCI=
+ mode
+  when the machine boots, and stays in AHCI mode when booting a EFI OS, s=
+o I
+  guesss one of the CSM drivers is responsible for it)
 
 
-/boot/grub/grub.cfg
-#
-# DO NOT EDIT THIS FILE
-#
-# It is automaticaly generated by /usr/sbin/update-grub using templates
-# from /etc/grub.d and settings from /etc/default/grub
-#
-
-### BEGIN /etc/grub.d/00_header ###
-set default=2
-set timeout=5
-set root=(lvmraid-lvm0)
-font (lvmraid-lvm0)/usr/share/grub/unifont.pff
-set gfxmode=640x480
-insmod gfxterm
-insmod vbe
-terminal gfxterm
-### END /etc/grub.d/00_header ###
-
-### BEGIN /etc/grub.d/10_hurd ###
-### END /etc/grub.d/10_hurd ###
-
-### BEGIN /etc/grub.d/10_linux ###
-menuentry "Debian GNU/Linux, linux 2.6.22-14-generic" {
-        linux   (lvmraid-lvm0)/boot/vmlinuz-2.6.22-14-generic root=/dev/mapper/lvmraid-lvm0 ro 
-        initrd  (lvmraid-lvm0)/boot/initrd.img-2.6.22-14-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.22-14-generic (single-user mode)" {
-        linux   (lvmraid-lvm0)/boot/vmlinuz-2.6.22-14-generic root=/dev/mapper/lvmraid-lvm0 ro single 
-        initrd  (lvmraid-lvm0)/boot/initrd.img-2.6.22-14-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.20-16-generic" {
-        linux   (lvmraid-lvm0)/boot/vmlinuz-2.6.20-16-generic root=/dev/mapper/lvmraid-lvm0 ro 
-        initrd  (lvmraid-lvm0)/boot/initrd.img-2.6.20-16-generic-lvm0
-}
-menuentry "Debian GNU/Linux, linux 2.6.20-16-generic (single-user mode)" {
-        linux   (lvmraid-lvm0)/boot/vmlinuz-2.6.20-16-generic root=/dev/mapper/lvmraid-lvm0 ro single 
-        initrd  (lvmraid-lvm0)/boot/initrd.img-2.6.20-16-generic
-}
-### END /etc/grub.d/10_linux ###
-
-### BEGIN /etc/grub.d/20_memtest86+ ###
-menuentry "Memory test (memtest86+)" {
-        linux   (lvmraid-lvm0)/boot/memtest86+.bin
-}
-### END /etc/grub.d/20_memtest86+ ###
-
--- 
-Jan Nieuwenhuizen <janneke@gnu.org> | GNU LilyPond - The music typesetter
-http://www.xs4all.nl/~jantien       | http://www.lilypond.org
-
+Alex
 
 
