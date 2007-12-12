@@ -1,35 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J2BsJ-00012O-IT
-	for mharc-grub-devel@gnu.org; Tue, 11 Dec 2007 15:38:43 -0500
+	id 1J2ScF-0003OP-Qy
+	for mharc-grub-devel@gnu.org; Wed, 12 Dec 2007 09:31:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J2BsH-000122-PT
-	for grub-devel@gnu.org; Tue, 11 Dec 2007 15:38:41 -0500
+	id 1J2ScD-0003KL-Mj
+	for grub-devel@gnu.org; Wed, 12 Dec 2007 09:31:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J2BsH-00011q-7E
-	for grub-devel@gnu.org; Tue, 11 Dec 2007 15:38:41 -0500
+	id 1J2ScB-0003Gc-SS
+	for grub-devel@gnu.org; Wed, 12 Dec 2007 09:31:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J2BsG-00011m-Tb
-	for grub-devel@gnu.org; Tue, 11 Dec 2007 15:38:41 -0500
-Received: from bigbox.boeglin.org ([88.191.20.48])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex@boeglin.org>) id 1J2BsG-0002WM-LK
-	for grub-devel@gnu.org; Tue, 11 Dec 2007 15:38:40 -0500
-Received: by bigbox.boeglin.org (Postfix, from userid 1000)
-	id 145119407B; Tue, 11 Dec 2007 21:38:39 +0100 (CET)
-Date: Tue, 11 Dec 2007 21:38:39 +0100
-From: Alexandre Boeglin <alex@boeglin.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J2ScB-0003GO-L1
+	for grub-devel@gnu.org; Wed, 12 Dec 2007 09:31:11 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J2ScB-0002SZ-AI
+	for grub-devel@gnu.org; Wed, 12 Dec 2007 09:31:11 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J2Sc8-0003Ro-Ip
+	for grub-devel@gnu.org; Wed, 12 Dec 2007 15:31:09 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1J2Sbx-0001dt-0d
+	for grub-devel@gnu.org; Wed, 12 Dec 2007 15:30:57 +0100
+Date: Wed, 12 Dec 2007 15:30:57 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071211203839.GC28991@boeglin.org>
-References: <2ed765c35bb7a3e57d19e67c0ee96cce@boeglin.org>
-	<200712020112.53541.okuji@enbug.org>
+Message-ID: <20071212143056.GA6180@thorin>
+References: <1196963148.15804.44.camel@dv>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200712020112.53541.okuji@enbug.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Additional EFI definitions
+In-Reply-To: <1196963148.15804.44.camel@dv>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Switching to git?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,36 +50,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Dec 2007 20:38:42 -0000
+X-List-Received-Date: Wed, 12 Dec 2007 14:31:14 -0000
 
-Le Sun, Dec 02, 2007 at 01:12:53AM +0100, Yoshinori K. Okuji a =E9crit :
-> Do you know what these drivers are?
+On Thu, Dec 06, 2007 at 12:45:48PM -0500, Pavel Roskin wrote:
+> 
+> Other GNU projects have switched to git.  Savannah supports git.  The
+> list of the GNU projects using git is pretty impressive:
+> http://git.sv.gnu.org/gitweb/
 
-Here are a few of them:
+Savannah support was the main concern raised by Okuji last time a proposal
+to switch away from CVS was brought up.  It's good that this is solved.
 
-F122A15C-C10B-4D54-8F48-60F4F06DD1AD:
-(probably) legacy bios protocol
+I myself have no objection.  I'd prefer svn, but that's not supported by
+Savannah yet, and anything is better than CVS IMO.  In the event that we
+decide to migrate to svn in the future, though, is there an easy path
+from git to svn?
 
-BC6D08DC-865D-4FFE-8B7A-FB5FB04F12F1:
-(probably) legacy bios platform protocol
+-- 
+Robert Millan
 
-D3709BB4-B194-4B71-B9C0-DBD8D2DA97AD:
-legacy interrupt protocol
-
-208117F2-25F8-479D-B726-10C10BED6DC1:
-legacy region protocol
-
-9F2A114A-834B-4916-945C-1C09F4944819:
-switches the controller to IDE mode, using boot script protocol
-
-29CF55F8-B675-4F5D-8F2F-B87A3ECFD063:
-(probably) driver binding and driver configuration protocols
-
-For two of them, I don't have a clue yet, and two of them are not present=
- in
-the firmware of my machine.
-
-
-Alex
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
