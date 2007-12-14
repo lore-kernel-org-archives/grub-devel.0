@@ -1,40 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J33kP-00020i-9Q
-	for mharc-grub-devel@gnu.org; Fri, 14 Dec 2007 01:10:09 -0500
+	id 1J34KH-0003eh-Ie
+	for mharc-grub-devel@gnu.org; Fri, 14 Dec 2007 01:47:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J33kM-00020I-Aj
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:10:06 -0500
+	id 1J34KF-0003cC-NK
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:47:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J33kK-0001zr-SW
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:10:05 -0500
+	id 1J34KD-0003Y3-Aa
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:47:10 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J33kK-0001zn-7f
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:10:04 -0500
-Received: from py-out-1112.google.com ([64.233.166.178])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1J33kJ-00051S-On
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:10:03 -0500
-Received: by py-out-1112.google.com with SMTP id a73so2663628pye.14
-	for <grub-devel@gnu.org>; Thu, 13 Dec 2007 22:10:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=aO+uZbMhOPlMhu1O8iNCbT8TiOuFCi2FBTdyTeTCOLA=;
-	b=CDka7iR+p2o0Zf8icyIyy9HTsbk/jGEGcq4vjXqg2qM7aPsAEGQvwul49gBGaM23XyWIQYxLgvlR+kBrFBarYQZU9Z1GHYKzQ0ZI+M6fyl+mfGI/h59ReYzOK8zFE992w5ADLeZxfWuzM25EnwXtXhYtZYB9tb7k9Lo50rucHeM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=lWl12tBXIH+FsJAHtBQrSTPZYL/uOMkpIUpHIrz2sYO4eL6c0etz8E3gis7QZxgicyiZt0kdgXoXYUG64n9rKXrw0t6UNU2tImQFSXsNvywhcBWcz4/bu36uxzHWgtVKGj3ZBU8Dzh84qNV0J4DFnVicTLXxTuFvxB254+rOzfU=
-Received: by 10.35.98.6 with SMTP id a6mr3254038pym.10.1197612602124;
-	Thu, 13 Dec 2007 22:10:02 -0800 (PST)
-Received: by 10.35.123.19 with HTTP; Thu, 13 Dec 2007 22:10:02 -0800 (PST)
-Message-ID: <ca0f59980712132210s3df9379aw8d639b8e19bbdfd9@mail.gmail.com>
-Date: Fri, 14 Dec 2007 14:10:02 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20071214004538.pthqu4q1fooookwc@webmail.spamcop.net>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J34KD-0003Xl-4O
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:47:09 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1J34KC-0005ET-KG
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:47:08 -0500
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 14 Dec 2007 01:47:07 -0500
+Received: from pool-71-175-123-81.phlapa.east.verizon.net
+	(pool-71-175-123-81.phlapa.east.verizon.net [71.175.123.81]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Fri, 14 Dec 2007
+	01:47:07 -0500
+Message-ID: <20071214014707.fd3g4ayeoskw0gcs@webmail.spamcop.net>
+Date: Fri, 14 Dec 2007 01:47:07 -0500
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>, Bean <bean123ch@gmail.com>
 References: <1195873630.7449.8.camel@dv>
 	<1196029564.26555.9.camel@localhost.localdomain>
 	<1196072924.26555.13.camel@localhost.localdomain>
@@ -42,7 +31,19 @@ References: <1195873630.7449.8.camel@dv>
 	<1196081685.26555.25.camel@localhost.localdomain>
 	<1196082387.14380.6.camel@dv> <20071212154534.GB8783@thorin>
 	<20071214004538.pthqu4q1fooookwc@webmail.spamcop.net>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+	<ca0f59980712132210s3df9379aw8d639b8e19bbdfd9@mail.gmail.com>
+In-Reply-To: <ca0f59980712132210s3df9379aw8d639b8e19bbdfd9@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: 
 Subject: Re: [PATCH] Fix for linker build ID in Fedora 8
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,36 +57,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Dec 2007 06:10:06 -0000
+X-List-Received-Date: Fri, 14 Dec 2007 06:47:11 -0000
 
-Hi,
+Quoting Bean <bean123ch@gmail.com>:
 
-In fact, i would prefer to use linker script to solve this problem.
-Linker script direct the link process, you can combine the sections in
-any way you want. For example, the following linker script:
+> Hi,
+>
+> In fact, i would prefer to use linker script to solve this problem.
 
-SECTIONS
-     {
-       .=0x8000
-       .text :
-       {
-         *(.text)
-       }
-     }
+OK, one approach would be to have an equivalent to "--build-id=3Dnone" =20
+that would work with all versions of ld.  That would be a nice =20
+simplification, but it would still be working around objcopy bugs =20
+before objcopy.
 
-should only copy .text section to the output expectable.
+Another, more radical approach, would be to make ld work as objcopy =20
+and output the binary, thus avoiding the stage with *.exec files.
 
-To use the linker script:
+We would depend on the fact that if objcopy can output in the binary =20
+format, ld can do it as well.  I think it's a safe assumption.
 
-ld -T my_script ...
+We could have separate ld scripts for different targets and different =20
+outputs, such as *.mod and *.img files.
 
-I use this method to solve a problem in the cygwin ld. Its default
-linker script create __CTOR_LIST__ and __DTOR_LIST__ variable at the
-end of the text section, so it can't get the length right. After using
-the new linker script, I'm able to create the exact content that I
-want.
+> Linker script direct the link process, you can combine the sections in
+> any way you want. For example, the following linker script:
+>
+> SECTIONS
+>      {
+>        .=3D0x8000
+>        .text :
+>        {
+>          *(.text)
+>        }
+>      }
+>
+> should only copy .text section to the output expectable.
 
--- 
-Bean
+We would need a script to remove a section (.note.gnu.build-id) or =20
+maybe all sections with names starting with ".note" and a command to =20
+set output format to  binary (if possible, it can be done on the =20
+command line too).
+
+--=20
+Regards,
+Pavel Roskin
 
 
