@@ -1,47 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J2dTA-0002vT-TF
-	for mharc-grub-devel@gnu.org; Wed, 12 Dec 2007 21:06:36 -0500
+	id 1J32FK-0001jH-0p
+	for mharc-grub-devel@gnu.org; Thu, 13 Dec 2007 23:33:58 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J2dT8-0002vN-KG
-	for grub-devel@gnu.org; Wed, 12 Dec 2007 21:06:34 -0500
+	id 1J32FI-0001j2-32
+	for grub-devel@gnu.org; Thu, 13 Dec 2007 23:33:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J2dT6-0002ts-VN
-	for grub-devel@gnu.org; Wed, 12 Dec 2007 21:06:34 -0500
+	id 1J32FF-0001gX-5e
+	for grub-devel@gnu.org; Thu, 13 Dec 2007 23:33:55 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J2dT6-0002tm-S3
-	for grub-devel@gnu.org; Wed, 12 Dec 2007 21:06:32 -0500
-Received: from py-out-1112.google.com ([64.233.166.179])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1J2dT6-0005LZ-Gd
-	for grub-devel@gnu.org; Wed, 12 Dec 2007 21:06:32 -0500
-Received: by py-out-1112.google.com with SMTP id a73so1320610pye.14
-	for <grub-devel@gnu.org>; Wed, 12 Dec 2007 18:06:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=fMDiP4vzbYgDz0XCvfxwvWYbNFUQXLKAuyZnn5EsCoM=;
-	b=ghoSEpLeoEJgw8K0EEZ4ylYInLDeNRf4+F+JczFlSJRpCIh5EyWfLglqrnJAqnNU3uAP2VXxIp2vRmiJm/Mh/YP1dGJgidPwtQaGzRQdc+kTtG2NqjH87+mOdIUr+/FJDtpfKN9uutaQmeTwHIYuRIC3iPbE3oo3tjNz7ZOC9FA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=Q8KyYH2KpKNL6o3h+Qbispit4mJEPYJQH4RBafX/+Qp9BnMUaQ90BhPbFmlD1d98kjLxB7h9mYim6K8x3LVPrzZUCeYoe+U0CRKXIm5Odigf1VkyptwrxHnKqlmVSV0Yj9iYOEc7IuuuXGvItU+OXeLWWrrXYD18zyrpPAR0oic=
-Received: by 10.35.65.17 with SMTP id s17mr1575501pyk.19.1197511591804;
-	Wed, 12 Dec 2007 18:06:31 -0800 (PST)
-Received: by 10.35.123.19 with HTTP; Wed, 12 Dec 2007 18:06:31 -0800 (PST)
-Message-ID: <ca0f59980712121806oaebdec7j8962e71f2169f3e1@mail.gmail.com>
-Date: Thu, 13 Dec 2007 10:06:31 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980712120820p22622259q81540b9cd91094af@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J32FE-0001gG-U4
+	for grub-devel@gnu.org; Thu, 13 Dec 2007 23:33:52 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1J32FE-0004XM-Sm
+	for grub-devel@gnu.org; Thu, 13 Dec 2007 23:33:53 -0500
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 13 Dec 2007 23:33:51 -0500
+Received: from pool-71-175-123-81.phlapa.east.verizon.net
+	(pool-71-175-123-81.phlapa.east.verizon.net [71.175.123.81]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Thu, 13 Dec 2007
+	23:33:51 -0500
+Message-ID: <20071213233351.pl8no46nr440kowo@webmail.spamcop.net>
+Date: Thu, 13 Dec 2007 23:33:51 -0500
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>, Robert Millan
+	<rmh@aybabtu.com>
+References: <1195873630.7449.8.camel@dv>
+	<1196029564.26555.9.camel@localhost.localdomain>
+	<1196072924.26555.13.camel@localhost.localdomain>
+	<1196080540.13422.7.camel@dv>
+	<1196081685.26555.25.camel@localhost.localdomain>
+	<1196082387.14380.6.camel@dv> <20071212154534.GB8783@thorin>
+In-Reply-To: <20071212154534.GB8783@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
 Content-Disposition: inline
-References: <ca0f59980712010616p2791f2c0hb8e76ad9e9b9994e@mail.gmail.com>
-	<20071206115646.GB13758@thorin>
-	<ca0f59980712060813j54c94077s5b8e9d10b2ab2ed8@mail.gmail.com>
-	<20071212153419.GA7962@thorin>
-	<ca0f59980712120820p22622259q81540b9cd91094af@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Convert grub2 kernel core.img to linux kernel format
+Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Lubomir Kundrak <lkundrak@redhat.com>
+Subject: Re: [PATCH] Fix for linker build ID in Fedora 8
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,13 +56,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Dec 2007 02:06:34 -0000
+X-List-Received-Date: Fri, 14 Dec 2007 04:33:56 -0000
 
-On second thoughts,the original patch is better, because lnxboot.img
-works with core.img, which depends on boot.img, kernel.img and
-grub-mkimage that exist only in i386-pc.
+Quoting Robert Millan <rmh@aybabtu.com>:
+
+> Is this fixed now?
+
+Yes, it's fixed now.  Binaries for the target have build ID stripped.   
+Native binaries have build ID, as it was asked by Lubomir.  Everything  
+compiles out-of-box with no extra options.
+
+Sorry if it was unclear.
 
 -- 
-Bean
+Regards,
+Pavel Roskin
 
 
