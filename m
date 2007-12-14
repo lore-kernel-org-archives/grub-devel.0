@@ -1,42 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J3DEb-00046I-3E
-	for mharc-grub-devel@gnu.org; Fri, 14 Dec 2007 11:17:57 -0500
+	id 1J3Eqe-0001Wc-65
+	for mharc-grub-devel@gnu.org; Fri, 14 Dec 2007 13:01:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J3DEZ-00043p-6w
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 11:17:55 -0500
+	id 1J3Eqb-0001Qg-Us
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 13:01:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J3DEX-000414-Il
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 11:17:54 -0500
+	id 1J3EqY-0001IR-SL
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 13:01:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J3DEX-00040x-B3
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 11:17:53 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1J3DEX-0005bs-2h
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 11:17:53 -0500
-Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 14 Dec 2007 11:17:52 -0500
-Received: from static-72-92-88-10.phlapa.fios.verizon.net
-	(static-72-92-88-10.phlapa.fios.verizon.net [72.92.88.10]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Fri, 14 Dec 2007
-	11:17:51 -0500
-Message-ID: <20071214111751.sg14rfb84koksws0@webmail.spamcop.net>
-Date: Fri, 14 Dec 2007 11:17:51 -0500
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, Bean <bean123ch@gmail.com>
-References: <ca0f59980712140411u1258c990k357776e57b97ae6f@mail.gmail.com>
-In-Reply-To: <ca0f59980712140411u1258c990k357776e57b97ae6f@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J3EqY-0001I5-JH
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 13:01:14 -0500
+Received: from mailout03.sul.t-online.de ([194.25.134.81]
+	helo=mailout03.sul.t-online.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1J3EqY-0001jt-7F
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 13:01:14 -0500
+Received: from fwd30.aul.t-online.de by mailout03.sul.t-online.com with smtp 
+	id 1J3EqV-00089L-02; Fri, 14 Dec 2007 19:01:11 +0100
+Received: from [10.3.2.2]
+	(Xd36noZAghjca8-tp5oUJ3ELo2UY047GrNbz2Pj+USE33NhlUS3RCCSaakwtePRgrW@[217.235.254.92])
+	by fwd30.aul.t-online.de
+	with esmtp id 1J3EqI-2BXBYm0; Fri, 14 Dec 2007 19:00:58 +0100
+Message-ID: <4762C4DE.4020309@t-online.de>
+Date: Fri, 14 Dec 2007 19:01:02 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980712140411u1258c990k357776e57b97ae6f@mail.gmail.com>
+	<20071214111751.sg14rfb84koksws0@webmail.spamcop.net>
+In-Reply-To: <20071214111751.sg14rfb84koksws0@webmail.spamcop.net>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: 
+X-ID: Xd36noZAghjca8-tp5oUJ3ELo2UY047GrNbz2Pj+USE33NhlUS3RCCSaakwtePRgrW
+X-TOI-MSGID: fe10d43a-557b-4df6-8a6d-311ce98a3846
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
 Subject: Re: [PATCH] Use linker script to remove unnecessary sections
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,29 +49,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Dec 2007 16:17:55 -0000
+X-List-Received-Date: Fri, 14 Dec 2007 18:01:18 -0000
 
-Quoting Bean <bean123ch@gmail.com>:
+Bean wrote:
+> ...
+> diff -u -p -r1.7 aclocal.m4
+> --- aclocal.m4	25 Nov 2007 02:01:30 -0000	1.7
+> +++ aclocal.m4	14 Dec 2007 11:51:14 -0000
+> @@ -57,7 +57,7 @@ else
+>  fi
+>  grub_cv_prog_objcopy_absolute=yes
+>  for link_addr in 2000 8000 7C00; do
+> -  if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} ${LDFLAGS} -nostdlib -Wl,-N
+> -Wl,-Ttext -Wl,$link_addr conftest.o -o conftest.exec]); then :
+> +  if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} -nostdlib -Wl,-N -Wl,-T
+> "-Wl,${srcdir}/ldscript" -Wl,-Ttext -Wl,$link_addr conftest.o -o
+> conftest.exec]); then :
+>   
 
-> Hi,
->
-> This patch use customized linker script to build *.img and *.mod
-> files, it should remove unnecessary sections created by the compiler.
+Selecting the builtin "-N" script first has no effect if a custom script 
+is specified later. Therefore, "-Wl,-N" is IMO no longer necessary.
 
-Thanks!  Looks good to me.  Actually, if we stop using objcopy, we  
-don't need to test it at all.  Or we can reuse the test to test ld in  
-place of objcopy.
 
-I tend to prefer the removal of grub_PROG_OBJCOPY_ABSOLUTE, as it's  
-designed to find a specific bug in some old version of objcopy, and if  
-we discover any issues with ld (I hope not), we'll have to use  
-different tests to detect them.
+Pavel Roskin wrote:
+> ...
+> We may want to use architecture specific ld scripts, but that can be 
+> corrected in further patches.
 
-We may want to use architecture specific ld scripts, but that can be  
-corrected in further patches.
+See "[PATCH] Build on Cygwin" for a working example on how to select a 
+platform specific linker script in configure.ac. This can be easily 
+extended, e.g. test more specific scripts first:
 
--- 
-Regards,
-Pavel Roskin
+  for f in \
+    ${target_cpu}-${platform}-${target_os} \
+    ${target_cpu}-${platform} \
+    ${target_cpu}; do
+    if test -f "${srcdir}/conf/$f-img-ld.sc"; then ...
+
+
+Christian
+
 
 
