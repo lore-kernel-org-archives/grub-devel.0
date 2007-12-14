@@ -1,50 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J34KH-0003eh-Ie
-	for mharc-grub-devel@gnu.org; Fri, 14 Dec 2007 01:47:13 -0500
+	id 1J39OH-0002cl-1Z
+	for mharc-grub-devel@gnu.org; Fri, 14 Dec 2007 07:11:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J34KF-0003cC-NK
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:47:11 -0500
+	id 1J39OF-0002aO-Kq
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 07:11:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J34KD-0003Y3-Aa
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:47:10 -0500
+	id 1J39OE-0002Xa-4q
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 07:11:38 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J34KD-0003Xl-4O
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:47:09 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1J34KC-0005ET-KG
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 01:47:08 -0500
-Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 14 Dec 2007 01:47:07 -0500
-Received: from pool-71-175-123-81.phlapa.east.verizon.net
-	(pool-71-175-123-81.phlapa.east.verizon.net [71.175.123.81]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Fri, 14 Dec 2007
-	01:47:07 -0500
-Message-ID: <20071214014707.fd3g4ayeoskw0gcs@webmail.spamcop.net>
-Date: Fri, 14 Dec 2007 01:47:07 -0500
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, Bean <bean123ch@gmail.com>
-References: <1195873630.7449.8.camel@dv>
-	<1196029564.26555.9.camel@localhost.localdomain>
-	<1196072924.26555.13.camel@localhost.localdomain>
-	<1196080540.13422.7.camel@dv>
-	<1196081685.26555.25.camel@localhost.localdomain>
-	<1196082387.14380.6.camel@dv> <20071212154534.GB8783@thorin>
-	<20071214004538.pthqu4q1fooookwc@webmail.spamcop.net>
-	<ca0f59980712132210s3df9379aw8d639b8e19bbdfd9@mail.gmail.com>
-In-Reply-To: <ca0f59980712132210s3df9379aw8d639b8e19bbdfd9@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J39OD-0002XN-Vj
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 07:11:38 -0500
+Received: from wa-out-1112.google.com ([209.85.146.176])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1J39OD-0007F6-Ji
+	for grub-devel@gnu.org; Fri, 14 Dec 2007 07:11:37 -0500
+Received: by wa-out-1112.google.com with SMTP id k34so1738875wah.10
+	for <grub-devel@gnu.org>; Fri, 14 Dec 2007 04:11:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=8NDPUWdO/MEDlqyg4lcSK7Z0LbOngDFkeGwoqaT0VAM=;
+	b=MV2VL52XFJB8IyCu4dXfig3x2kCUvVmlfJf5AlOJJn6creBXjA8RR2HP8zfamxzjUBazxdNFZoxNlSQEz3Uz7SzxSG3LunVSaOTEzkd9H4PlPPyNY3F8TmRLYK6PhcD24+gWs929V8alY7jDd51+8Bl4+fxZlKGeuanb2XupugI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=MNkwIja0Y6+MQeihQ+ra6pePZlcOq/ZL2h9bVnW82rbhpUSXAZwzUeayA0NLosuD49IpizIjF9dDIMrPq5GW23wDHQ/eI8ETPQf5l+/yRnELudzYtsio8kFFkRFaOcbdhA1pjJnKLpoeEoLdfim3dsVvTUjOLaWXglLiefwtTz0=
+Received: by 10.143.16.9 with SMTP id t9mr1367816wfi.164.1197634296688;
+	Fri, 14 Dec 2007 04:11:36 -0800 (PST)
+Received: by 10.35.123.19 with HTTP; Fri, 14 Dec 2007 04:11:36 -0800 (PST)
+Message-ID: <ca0f59980712140411u1258c990k357776e57b97ae6f@mail.gmail.com>
+Date: Fri, 14 Dec 2007 20:11:36 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: 
-Subject: Re: [PATCH] Fix for linker build ID in Fedora 8
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: [PATCH] Use linker script to remove unnecessary sections
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,49 +48,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Dec 2007 06:47:11 -0000
+X-List-Received-Date: Fri, 14 Dec 2007 12:11:39 -0000
 
-Quoting Bean <bean123ch@gmail.com>:
+Hi,
 
-> Hi,
->
-> In fact, i would prefer to use linker script to solve this problem.
+This patch use customized linker script to build *.img and *.mod
+files, it should remove unnecessary sections created by the compiler.
 
-OK, one approach would be to have an equivalent to "--build-id=3Dnone" =20
-that would work with all versions of ld.  That would be a nice =20
-simplification, but it would still be working around objcopy bugs =20
-before objcopy.
 
-Another, more radical approach, would be to make ld work as objcopy =20
-and output the binary, thus avoiding the stage with *.exec files.
+2007-12-14  Bean  <bean123ch@gmail.com>
 
-We would depend on the fact that if objcopy can output in the binary =20
-format, ld can do it as well.  I think it's a safe assumption.
+	* conf/i386-pc.rmk (COMMON_LDFLAGS): Use ldscript to link.
 
-We could have separate ld scripts for different targets and different =20
-outputs, such as *.mod and *.img files.
+	* aclocal.m4 (grub_PROG_OBJCOPY_ABSOLUTE): Test ldscript.
 
-> Linker script direct the link process, you can combine the sections in
-> any way you want. For example, the following linker script:
->
-> SECTIONS
->      {
->        .=3D0x8000
->        .text :
->        {
->          *(.text)
->        }
->      }
->
-> should only copy .text section to the output expectable.
+	* configure.ac : Remove the '--build-id=none' flag.
 
-We would need a script to remove a section (.note.gnu.build-id) or =20
-maybe all sections with names starting with ".note" and a command to =20
-set output format to  binary (if possible, it can be done on the =20
-command line too).
+	* ldscript : New file.
 
---=20
-Regards,
-Pavel Roskin
+
+Index: conf/i386-pc.rmk
+===================================================================
+RCS file: /sources/grub/grub2/conf/i386-pc.rmk,v
+retrieving revision 1.94
+diff -u -p -r1.94 i386-pc.rmk
+--- conf/i386-pc.rmk	18 Nov 2007 06:41:45 -0000	1.94
++++ conf/i386-pc.rmk	14 Dec 2007 11:51:13 -0000
+@@ -2,10 +2,10 @@
+
+ COMMON_ASFLAGS = -nostdinc -fno-builtin -m32
+ COMMON_CFLAGS = -fno-builtin -mrtd -mregparm=3 -m32
+-COMMON_LDFLAGS = -m32 -nostdlib
++COMMON_LDFLAGS = -m32 -nostdlib -T "${srcdir}/ldscript"
+
+ # Images.
+ pkgdata_IMAGES = boot.img diskboot.img kernel.img pxeboot.img
+Index: aclocal.m4
+===================================================================
+RCS file: /sources/grub/grub2/aclocal.m4,v
+retrieving revision 1.7
+diff -u -p -r1.7 aclocal.m4
+--- aclocal.m4	25 Nov 2007 02:01:30 -0000	1.7
++++ aclocal.m4	14 Dec 2007 11:51:14 -0000
+@@ -57,7 +57,7 @@ else
+ fi
+ grub_cv_prog_objcopy_absolute=yes
+ for link_addr in 2000 8000 7C00; do
+-  if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} ${LDFLAGS} -nostdlib -Wl,-N
+-Wl,-Ttext -Wl,$link_addr conftest.o -o conftest.exec]); then :
++  if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} -nostdlib -Wl,-N -Wl,-T
+"-Wl,${srcdir}/ldscript" -Wl,-Ttext -Wl,$link_addr conftest.o -o
+conftest.exec]); then :
+   else
+     AC_MSG_ERROR([${CC-cc} cannot link at address $link_addr])
+   fi
+Index: configure.ac
+===================================================================
+RCS file: /sources/grub/grub2/configure.ac,v
+retrieving revision 1.40
+diff -u -p -r1.40 configure.ac
+--- configure.ac	25 Nov 2007 02:01:30 -0000	1.40
++++ configure.ac	14 Dec 2007 11:51:14 -0000
+@@ -229,16 +229,6 @@ if test "x$target_m32" = x1; then
+   TARGET_LDFLAGS="$TARGET_LDFLAGS -m32"
+ fi
+
+-AC_MSG_CHECKING([whether the linker accepts `--build-id=none'])
+-save_LDFLAGS="$LDFLAGS"
+-LDFLAGS="$LDFLAGS -Wl,--build-id=none"
+-AC_TRY_LINK(, , build_id_flag=yes, build_id_flag=no)
+-AC_MSG_RESULT([$build_id_flag])
+-LDFLAGS="$save_LDFLAGS"
+-if test "x$build_id_flag" = xyes; then
+-  TARGET_LDFLAGS="$TARGET_LDFLAGS -Wl,--build-id=none"
+-fi
+-
+ #
+ # Compiler features.
+ #
+Index: ldscript
+===================================================================
+RCS file: /sources/grub/grub2/ldscript,v
+diff -Nu ldscript
+--- /dev/null	2007-12-15 02:52:31.284046226 +0800
++++ ldscript	2007-12-14 19:37:39.546875000 +0800
+@@ -0,0 +1,12 @@
++SECTIONS
++{
++  .text : { *(.text) } =0x90909090
++  .rodata : { *(.rodata .rodata.*) }
++  .data : { *(.data) }
++  PROVIDE(__bss_start = .);
++  .bss : { *(.bss) *(COMMON) }
++  PROVIDE(end = .);
++  .modname : { *(.modname) }
++  .moddep : { *(.moddep) }
++  /DISCARD/ : { *(*) }
++}
+
+-- 
+Bean
 
 
