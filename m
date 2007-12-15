@@ -1,42 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J3Eqe-0001Wc-65
-	for mharc-grub-devel@gnu.org; Fri, 14 Dec 2007 13:01:20 -0500
+	id 1J3ksL-0001U6-B5
+	for mharc-grub-devel@gnu.org; Sat, 15 Dec 2007 23:13:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J3Eqb-0001Qg-Us
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 13:01:17 -0500
+	id 1J3ksJ-0001Sh-Kq
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:13:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J3EqY-0001IR-SL
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 13:01:17 -0500
+	id 1J3ksH-0001R4-BS
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:13:11 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J3EqY-0001I5-JH
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 13:01:14 -0500
-Received: from mailout03.sul.t-online.de ([194.25.134.81]
-	helo=mailout03.sul.t-online.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1J3EqY-0001jt-7F
-	for grub-devel@gnu.org; Fri, 14 Dec 2007 13:01:14 -0500
-Received: from fwd30.aul.t-online.de by mailout03.sul.t-online.com with smtp 
-	id 1J3EqV-00089L-02; Fri, 14 Dec 2007 19:01:11 +0100
-Received: from [10.3.2.2]
-	(Xd36noZAghjca8-tp5oUJ3ELo2UY047GrNbz2Pj+USE33NhlUS3RCCSaakwtePRgrW@[217.235.254.92])
-	by fwd30.aul.t-online.de
-	with esmtp id 1J3EqI-2BXBYm0; Fri, 14 Dec 2007 19:00:58 +0100
-Message-ID: <4762C4DE.4020309@t-online.de>
-Date: Fri, 14 Dec 2007 19:01:02 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J3ksH-0001Qu-33
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:13:09 -0500
+Received: from mx20.gnu.org ([199.232.41.8])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J3jpZ-00074c-5H
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 22:06:18 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1J3Ugb-00080s-62
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 05:56:01 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J3Ufc-0000aN-Gd
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 11:55:00 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1J3UfV-0004KC-RT
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 11:54:53 +0100
+Date: Sat, 15 Dec 2007 11:54:53 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980712140411u1258c990k357776e57b97ae6f@mail.gmail.com>
-	<20071214111751.sg14rfb84koksws0@webmail.spamcop.net>
-In-Reply-To: <20071214111751.sg14rfb84koksws0@webmail.spamcop.net>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ID: Xd36noZAghjca8-tp5oUJ3ELo2UY047GrNbz2Pj+USE33NhlUS3RCCSaakwtePRgrW
-X-TOI-MSGID: fe10d43a-557b-4df6-8a6d-311ce98a3846
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Use linker script to remove unnecessary sections
+Message-ID: <20071215105453.GB16364@thorin>
+References: <1196963148.15804.44.camel@dv>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1196963148.15804.44.camel@dv>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Switching to git?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,45 +54,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Dec 2007 18:01:18 -0000
-
-Bean wrote:
-> ...
-> diff -u -p -r1.7 aclocal.m4
-> --- aclocal.m4	25 Nov 2007 02:01:30 -0000	1.7
-> +++ aclocal.m4	14 Dec 2007 11:51:14 -0000
-> @@ -57,7 +57,7 @@ else
->  fi
->  grub_cv_prog_objcopy_absolute=yes
->  for link_addr in 2000 8000 7C00; do
-> -  if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} ${LDFLAGS} -nostdlib -Wl,-N
-> -Wl,-Ttext -Wl,$link_addr conftest.o -o conftest.exec]); then :
-> +  if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} -nostdlib -Wl,-N -Wl,-T
-> "-Wl,${srcdir}/ldscript" -Wl,-Ttext -Wl,$link_addr conftest.o -o
-> conftest.exec]); then :
->   
-
-Selecting the builtin "-N" script first has no effect if a custom script 
-is specified later. Therefore, "-Wl,-N" is IMO no longer necessary.
+X-List-Received-Date: Sun, 16 Dec 2007 04:13:11 -0000
 
 
-Pavel Roskin wrote:
-> ...
-> We may want to use architecture specific ld scripts, but that can be 
-> corrected in further patches.
 
-See "[PATCH] Build on Cygwin" for a working example on how to select a 
-platform specific linker script in configure.ac. This can be easily 
-extended, e.g. test more specific scripts first:
-
-  for f in \
-    ${target_cpu}-${platform}-${target_os} \
-    ${target_cpu}-${platform} \
-    ${target_cpu}; do
-    if test -f "${srcdir}/conf/$f-img-ld.sc"; then ...
+So it seems nobody objected.  What do we need to proceed?
 
 
-Christian
+On Thu, Dec 06, 2007 at 12:45:48PM -0500, Pavel Roskin wrote:
+> Hello!
+> 
+> This is a reaction to the "BTS overhaul" post, I just don't want to
+> hijack the thread with a separate topic.
+> 
+> If someone asked me what is the project that is not using git but would
+> benefit from it most, I would say it's GRUB.
+> 
+> First and foremost, git (together with StGIT and other tools) relieves
+> the pressure to commit.  CVS and Subversion allow to work with only one
+> patch at a time.  I can have only one patch applied to the working
+> directory if I want to commit one of the patches safely.  There is no
+> support for refining series of patches.  StGIT exists precisely for
+> that, and even bare git is getting better at that.
+> 
+> Another closely related advantage is that git allows parallel
+> development.  Branching is built in from the beginning.  There are
+> unofficial forks of GRUB 1 already (such as grub4dos).  git would help
+> turn forks into branches, bring them under one roof and eventually allow
+> merging all useful features together.
+> 
+> Not to be overlooked it the git-bisect command.  No amount of code
+> review can prevent bugs, especially for software that interacts with
+> "black box" firmware and hardware.  Having an effective mechanism for
+> bug isolation is essential.
+> 
+> Tools for viewing history of the git repository, such as qgit, gitk and
+> tig have no equivalents for CVS.  And the tools for mailing series of
+> patches are great time savers.  git is actively developed and has a
+> vibrant community.  Yet it's well past the point where major
+> incompatibilities are routinely introduced.
+> 
+> Other GNU projects have switched to git.  Savannah supports git.  The
+> list of the GNU projects using git is pretty impressive:
+> http://git.sv.gnu.org/gitweb/
+> 
+> I think GNU GRUB would be a welcome addition.
+> 
+> -- 
+> Regards,
+> Pavel Roskin
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
