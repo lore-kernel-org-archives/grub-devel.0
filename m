@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J3ktA-0002BE-7t
-	for mharc-grub-devel@gnu.org; Sat, 15 Dec 2007 23:14:04 -0500
+	id 1J3lWz-0000ug-Ip
+	for mharc-grub-devel@gnu.org; Sat, 15 Dec 2007 23:55:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J3kt8-0002An-Rs
-	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:14:02 -0500
+	id 1J3lWy-0000uF-As
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:55:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J3kt5-00029V-Vu
-	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:14:02 -0500
+	id 1J3lWu-0000qu-0k
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:55:12 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J3kt5-00029M-PX
-	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:13:59 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J3lWt-0000qq-N8
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:55:07 -0500
 Received: from mx20.gnu.org ([199.232.41.8])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J3jpf-0007dU-G0
-	for grub-devel@gnu.org; Sat, 15 Dec 2007 22:06:25 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J3j21-0008Ds-Nk
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 21:15:06 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1J3UfA-0007cU-4I
-	for grub-devel@gnu.org; Sat, 15 Dec 2007 05:54:32 -0500
+	(envelope-from <rmh@aybabtu.com>) id 1J3gQA-0004Tp-RH
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 18:27:51 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J3UeB-0000aJ-Ap
-	for grub-devel@gnu.org; Sat, 15 Dec 2007 11:53:31 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J3gM8-0002Ty-Py
+	for grub-devel@gnu.org; Sun, 16 Dec 2007 00:23:41 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1J3Ue4-0004JQ-7z
-	for grub-devel@gnu.org; Sat, 15 Dec 2007 11:53:24 +0100
-Date: Sat, 15 Dec 2007 11:53:24 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1J3fj3-0001QO-79
+	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:43:17 +0100
+Date: Sat, 15 Dec 2007 23:43:17 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071215105324.GA16364@thorin>
-References: <20071206120123.GC13758@thorin> <20071212143728.GA6478@thorin>
-	<20071212165117.GA1406@nubol.oskuro.net>
+To: grub-devel@gnu.org
+Message-ID: <20071215224317.GA5321@thorin>
+References: <20071206120123.GC13758@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20071212165117.GA1406@nubol.oskuro.net>
+In-Reply-To: <20071206120123.GC13758@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -42,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: BTS overhaul
+Subject: BTS for GRUB 2 (Re: BTS overhaul)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,32 +54,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Dec 2007 04:14:03 -0000
+X-List-Received-Date: Sun, 16 Dec 2007 04:55:12 -0000
 
-On Wed, Dec 12, 2007 at 05:51:17PM +0100, Jordi Mallach wrote:
-> On Wed, Dec 12, 2007 at 03:37:28PM +0100, Robert Millan wrote:
-> > No response?  Does anybody object if I proceed?
-> 
-> Did anyone comment on the trac-based solution I mentioned? If someone
-> did, I missed it, sorry.
 
-My comment was:
+The creature has been seized:
 
-> We had this discussion before.  See:
-> 
->   http://lists.gnu.org/archive/html/grub-devel/2007-06/msg00208.html
-> 
-> And:
-> 
->   http://lists.gnu.org/archive/html/grub-devel/2007-07/msg00086.html
->   (funny that we all forget things so easily ;-))
-> 
-> I think Okuji makes valid points.  How about using the tracker in savannah?
-> 
-> It's certainly better than using the mailing list as a bug tracker ;-)
+  http://savannah.gnu.org/bugs/?group=grub
 
-Even if we decide to switch to trac in the future, the BTS in savannah is
-rotting right now and needs a serious cleanup.
+I've left the bugs that apply to documentation since we'll probably reuse
+much of GRUB Legacy's and they will still apply.
+
+Finally the BTS is usable for keeping track of GRUB 2 stuff.
+
+Two thoughts:
+
+  - The website still prompts to send GRUB 2 queries to grub-devel,
+  should we adjust that to make them use the BTS?
+
+  - The BTS sends bug notifications to bug-grub.  Rather than moving those
+  to this list, perhaps it'd be a good idea to claim bug-grub for GRUB 2
+  (and move GRUB Legacy queries to /dev/full), so that bug tracking (which
+  tends to be quite verbose) is separate and this list can be used for
+  general discussion more confortably.
+
+What do you think?
 
 -- 
 Robert Millan
