@@ -1,44 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J3mw2-000329-Pq
-	for mharc-grub-devel@gnu.org; Sun, 16 Dec 2007 01:25:11 -0500
+	id 1J3qgD-0005Js-1X
+	for mharc-grub-devel@gnu.org; Sun, 16 Dec 2007 05:25:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J3mw1-0002zo-4I
-	for grub-devel@gnu.org; Sun, 16 Dec 2007 01:25:09 -0500
+	id 1J3qgB-0005I2-Ev
+	for grub-devel@gnu.org; Sun, 16 Dec 2007 05:25:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J3mvs-0002pJ-CY
-	for grub-devel@gnu.org; Sun, 16 Dec 2007 01:25:08 -0500
+	id 1J3qgA-0005G8-5o
+	for grub-devel@gnu.org; Sun, 16 Dec 2007 05:25:02 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J3mvq-0002mz-D3
-	for grub-devel@gnu.org; Sun, 16 Dec 2007 01:24:59 -0500
-Received: from spiffy.freedom.ind.br ([201.35.65.91] helo=freedom.ind.br)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J3qgA-0005Fu-0c
+	for grub-devel@gnu.org; Sun, 16 Dec 2007 05:25:02 -0500
+Received: from pne-smtpout4-sn1.fre.skanova.net ([81.228.11.168])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <otavio@freedom.ind.br>) id 1J3lBK-00028f-OB
-	for grub-devel@gnu.org; Sat, 15 Dec 2007 23:32:52 -0500
-Received: from freedom.ind.br (localhost [127.0.0.1])
-	by freedom.ind.br (Postfix) with ESMTP id A0B3A1ABC64
-	for <grub-devel@gnu.org>; Sun, 16 Dec 2007 02:32:28 -0200 (BRST)
-Received: from lab.ossystems.com.br (localhost [127.0.0.1])
-	by freedom.ind.br (Postfix) with SMTP id 03B1F191A1F
-	for <grub-devel@gnu.org>; Sun, 16 Dec 2007 02:32:27 -0200 (BRST)
-Received: from 201.40.162.47 ([201.40.162.47] helo=lab.ossystems.com.br) by
-	mail.freedom.ind.br; 16 Dec 2007 02:32:27 -0200
-Received: (nullmailer pid 30882 invoked by uid 1000);
-	Sun, 16 Dec 2007 04:32:30 -0000
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1196963148.15804.44.camel@dv> <20071215105453.GB16364@thorin>
-From: Otavio Salvador <otavio@debian.org>
-Organization: O.S. Systems Ltda.
-X-URL: http://www.debian.org/~otavio/
-X-Attribution: O.S.
-Date: Sun, 16 Dec 2007 02:32:29 -0200
-In-Reply-To: <20071215105453.GB16364@thorin> (Robert Millan's message of "Sat\,
-	15 Dec 2007 11\:54\:53 +0100")
-Message-ID: <87wsrf2raa.fsf@lab.ossystems.com.br>
-User-Agent: Gnus/5.11 (Gnus v5.11) Emacs/22.0.95 (gnu/linux)
+	(envelope-from <chaac@nic.fi>) id 1J3qg9-0004Ip-Ir
+	for grub-devel@gnu.org; Sun, 16 Dec 2007 05:25:01 -0500
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn1.fre.skanova.net
+	(7.3.129) id 474FD021000C802B for grub-devel@gnu.org;
+	Sun, 16 Dec 2007 11:24:42 +0100
+Message-ID: <4764FD77.2090609@nic.fi>
+Date: Sun, 16 Dec 2007 12:27:03 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Switching to git?
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20071206120123.GC13758@thorin> <20071215224317.GA5321@thorin>
+In-Reply-To: <20071215224317.GA5321@thorin>
+X-Enigmail-Version: 0.95.5
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: BTS for GRUB 2 (Re: BTS overhaul)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,23 +42,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Dec 2007 06:25:09 -0000
+X-List-Received-Date: Sun, 16 Dec 2007 10:25:03 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+Robert Millan wrote:
+> The creature has been seized:
+> 
+>   http://savannah.gnu.org/bugs/?group=grub
+> 
+> I've left the bugs that apply to documentation since we'll probably reuse
+> much of GRUB Legacy's and they will still apply.
+> 
+> Finally the BTS is usable for keeping track of GRUB 2 stuff.
+> 
+> Two thoughts:
+> 
+>   - The website still prompts to send GRUB 2 queries to grub-devel,
+>   should we adjust that to make them use the BTS?
 
-> So it seems nobody objected.  What do we need to proceed?
+Yes. And for grub legacy users (and version info what is grub legacy)
+there should be note that these are no longer being processed or
+something like that.
 
-Prepare a file with authors names to be used during the conversion and
-a run to git-cvsimport using it? :-)
+>   - The BTS sends bug notifications to bug-grub.  Rather than moving those
+>   to this list, perhaps it'd be a good idea to claim bug-grub for GRUB 2
+>   (and move GRUB Legacy queries to /dev/full), so that bug tracking (which
+>   tends to be quite verbose) is separate and this list can be used for
+>   general discussion more confortably.
+> 
+> What do you think?
 
--- 
-        O T A V I O    S A L V A D O R
----------------------------------------------
- E-mail: otavio@debian.org      UIN: 5906116
- GNU/Linux User: 239058     GPG ID: 49A5F855
- Home Page: http://otavio.ossystems.com.br
----------------------------------------------
-"Microsoft sells you Windows ... Linux gives
- you the whole house."
+I think now would be good spot to re-configure mailing lists :)
+
+bug-grub@ sounds like a bug list.
+grub-devel@ sound link a development list.
+
+grub-help@ or grub-users@ would be more fit for user discussions. Are
+there any GNU "standards" for these? And perhaps require to switch to
+subscribe only lists.
+
+I think it is important to get notification about new bugs, so some
+feedback is needed, but this does not necessary need to be discussion
+list. I think that this is like commit-grub list is for information
+about changes in reposity.
+
 
 
