@@ -1,50 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J3yMJ-0006iv-B5
-	for mharc-grub-devel@gnu.org; Sun, 16 Dec 2007 13:37:03 -0500
+	id 1J40vf-0004KK-MI
+	for mharc-grub-devel@gnu.org; Sun, 16 Dec 2007 16:21:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J3yMH-0006ig-4I
-	for grub-devel@gnu.org; Sun, 16 Dec 2007 13:37:01 -0500
+	id 1J40vc-0004K8-Ul
+	for grub-devel@gnu.org; Sun, 16 Dec 2007 16:21:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J3yMG-0006iU-1b
-	for grub-devel@gnu.org; Sun, 16 Dec 2007 13:37:00 -0500
+	id 1J40vb-0004Jo-Fc
+	for grub-devel@gnu.org; Sun, 16 Dec 2007 16:21:40 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J3yMF-0006iR-Rt
-	for grub-devel@gnu.org; Sun, 16 Dec 2007 13:36:59 -0500
-Received: from flatline.sindominio.net ([82.144.4.26])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1J3yMF-0001Hh-Lp
-	for grub-devel@gnu.org; Sun, 16 Dec 2007 13:36:59 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id 513C5A0A49C4
-	for <grub-devel@gnu.org>; Sun, 16 Dec 2007 19:36:56 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id brNm8dccqD+T for <grub-devel@gnu.org>;
-	Sun, 16 Dec 2007 19:36:56 +0100 (CET)
-Received: from nubol.oskuro.net (17.pool85-52-167.static.orange.es
-	[85.52.167.17])
-	by flatline.sindominio.net (Postfix) with ESMTP id 181FAA06D960
-	for <grub-devel@gnu.org>; Sun, 16 Dec 2007 19:36:56 +0100 (CET)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id 59C7921F1753; Sun, 16 Dec 2007 19:36:54 +0100 (CET)
-Date: Sun, 16 Dec 2007 19:36:55 +0100
-From: Jordi Mallach <jordi@gnu.org>
-To: grub-devel@gnu.org
-Message-ID: <20071216183655.GA32003@nubol.oskuro.net>
-References: <20071206120123.GC13758@thorin> <20071212143728.GA6478@thorin>
-	<20071212165117.GA1406@nubol.oskuro.net> <87sl24w155.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J40vb-0004Jl-9d
+	for grub-devel@gnu.org; Sun, 16 Dec 2007 16:21:39 -0500
+Received: from mailout01.sul.t-online.de ([194.25.134.80]
+	helo=mailout01.sul.t-online.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1J40vb-0004A1-Id
+	for grub-devel@gnu.org; Sun, 16 Dec 2007 16:21:39 -0500
+Received: from fwd26.aul.t-online.de by mailout01.sul.t-online.com with smtp 
+	id 1J40vY-0003mj-00; Sun, 16 Dec 2007 22:21:36 +0100
+Received: from [10.3.2.2]
+	(bNaRZUZVYhrnDH1DlTLtJw1FSYuxcbDUYsL8aP97EYr3seDABaGqa4b3kxGbY1nwG3@[217.235.208.35])
+	by fwd26.aul.t-online.de
+	with esmtp id 1J40vK-0dEDaK0; Sun, 16 Dec 2007 22:21:22 +0100
+Message-ID: <476596D3.2000101@t-online.de>
+Date: Sun, 16 Dec 2007 22:21:23 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <87sl24w155.fsf@xs4all.nl>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.22-3-k7 i686)
-User-Agent: Mutt/1.5.17 (2007-11-01)
-Content-Transfer-Encoding: quoted-printable
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980712140411u1258c990k357776e57b97ae6f@mail.gmail.com>	<20071216111750.GB7945@thorin>	<20071216112931.jbeer76zkgsgkc8w@webmail.spamcop.net>
+	<20071216163931.GA20727@thorin>
+In-Reply-To: <20071216163931.GA20727@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: bNaRZUZVYhrnDH1DlTLtJw1FSYuxcbDUYsL8aP97EYr3seDABaGqa4b3kxGbY1nwG3
+X-TOI-MSGID: 203834ab-234c-40f3-aa2f-18f083b6d5eb
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: BTS overhaul
+Subject: Re: [PATCH] Use linker script to remove unnecessary sections
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,24 +49,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 16 Dec 2007 18:37:01 -0000
+X-List-Received-Date: Sun, 16 Dec 2007 21:21:41 -0000
 
-On Sat, Dec 15, 2007 at 02:14:30PM +0100, Marco Gerards wrote:
-> No, the reaction to from Okuji was that if we have a bugtracker, it
-> needs to be available.  So if one of us sets up a bugtracker, we have
-> no guarantee about availability.  With savannah we have this.
+Robert Millan wrote:
+> On Sun, Dec 16, 2007 at 11:29:31AM -0500, Pavel Roskin wrote:
+>   
+>> I agree that we should avoid naming highly target-specific linker  
+>> scripts in a generic way.  "i386-pc.ld" might be a better name.
+>>     
+>
+> or i386/pc/ld (more consistent with the rest of grub)
+>
+>   
 
-Well, Savannah isn't free of downtimes or problems. I mean, there are
-community development places like Savannah, Gna! or Alioth only based on
-trac.
+or "i386/pc/img.ld" (ld script to produce .img files).
 
-But don't make me wrong, I'm not personally interested in this at all, I
-was just making sure the suggestion did get to the right people. Now
-that tne BTS is clean, I guess it'll be good enough.
+Should this dir structure reside in "conf" ? This scheme is not yet used 
+for the *mk files in this directory.
 
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
+Christian
+
 
 
