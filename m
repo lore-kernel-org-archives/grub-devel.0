@@ -1,38 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J4A7v-00076j-IG
-	for mharc-grub-devel@gnu.org; Mon, 17 Dec 2007 02:10:59 -0500
+	id 1J4Dsu-0008IP-1h
+	for mharc-grub-devel@gnu.org; Mon, 17 Dec 2007 06:11:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J4A7u-00076X-5V
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 02:10:58 -0500
+	id 1J4Dss-0008Fp-Ov
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:11:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J4A7t-00076J-Ad
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 02:10:57 -0500
+	id 1J4Dsr-0008EA-2n
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:11:42 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J4A7t-00076G-5u
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 02:10:57 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1J4A7s-0001rc-JK
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 02:10:57 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 3990E3EB23
-	for <grub-devel@gnu.org>; Mon, 17 Dec 2007 08:14:28 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 17 Dec 2007 08:10:53 +0100
-User-Agent: KMail/1.9.4
-References: <20071206120123.GC13758@thorin> <4764FD77.2090609@nic.fi>
-	<20071216110235.GA7069@thorin>
-In-Reply-To: <20071216110235.GA7069@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J4Dsq-0008Dy-So
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:11:40 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1J4Dsq-0006F2-EK
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:11:40 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1J4Dsa-0007rU-Iv
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 11:11:25 +0000
+Received: from p508c5654.dip.t-dialin.net ([80.140.86.84])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Mon, 17 Dec 2007 11:11:24 +0000
+Received: from Markus.Elfring by p508c5654.dip.t-dialin.net with local (Gmexim
+	0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Mon, 17 Dec 2007 11:11:24 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Markus Elfring <Markus.Elfring@web.de>
+Date: Mon, 17 Dec 2007 12:11:02 +0100
+Message-ID: <fk5lg6$nc7$1@ger.gmane.org>
+References: <1196963148.15804.44.camel@dv> <20071215105453.GB16364@thorin>
+	<200712170802.54944.okuji@enbug.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200712170810.53995.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: BTS for GRUB 2 (Re: BTS overhaul)
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: p508c5654.dip.t-dialin.net
+User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
+In-Reply-To: <200712170802.54944.okuji@enbug.org>
+X-Enigmail-Version: 0.95.3
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Switching to git?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,28 +55,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Dec 2007 07:10:58 -0000
+X-List-Received-Date: Mon, 17 Dec 2007 11:11:42 -0000
 
-On Sunday 16 December 2007 12:02, Robert Millan wrote:
-> Another question is, how will we do context reply for patches?  The BTS
-> doesn't seem to easily allow this.  Maybe we could followup on our replies
-> via bug-grub ?  But a problem with that is that it'll be hard to see the
-> full context of a discussion when browsing bugs.
+> I do object. Personally, I believe that git is inferior to other modern 
+> version control systems, thus I don't want to move. If we do, I prefer to go 
+> with something better.
 
-This was exactly what I didn't like with (most) bug trackers...
+Which features are you missing?
+http://en.wikipedia.org/wiki/Comparison_of_revision_control_software
 
-Does the Patch Tracker provide any useful feature to this? When I looked at 
-this, it was no different from the Bug Tracker, so I simply disabled it. But 
-this was some years ago.
+Which management software do you prefer at the moment?
 
-> Another problem is that submitter is likely not subscribed to bug-grub
-> (does the message you get when trying to write there without being
-> subscribed say you have to subscribe, or that you have to wait for someone
-> to process your mail (which won't happen) ?).
+Regards,
+Markus
 
-It might be possible to configure the mailman to push through email from 
-savannah.
-
-Okuji
 
 
