@@ -1,47 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J4Dsu-0008IP-1h
-	for mharc-grub-devel@gnu.org; Mon, 17 Dec 2007 06:11:44 -0500
+	id 1J4ELJ-0005g6-UY
+	for mharc-grub-devel@gnu.org; Mon, 17 Dec 2007 06:41:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J4Dss-0008Fp-Ov
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:11:42 -0500
+	id 1J4ELH-0005dZ-Ub
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:41:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J4Dsr-0008EA-2n
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:11:42 -0500
+	id 1J4ELG-0005bG-DW
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:41:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J4Dsq-0008Dy-So
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:11:40 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1J4Dsq-0006F2-EK
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:11:40 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1J4Dsa-0007rU-Iv
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 11:11:25 +0000
-Received: from p508c5654.dip.t-dialin.net ([80.140.86.84])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 17 Dec 2007 11:11:24 +0000
-Received: from Markus.Elfring by p508c5654.dip.t-dialin.net with local (Gmexim
-	0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 17 Dec 2007 11:11:24 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Markus Elfring <Markus.Elfring@web.de>
-Date: Mon, 17 Dec 2007 12:11:02 +0100
-Message-ID: <fk5lg6$nc7$1@ger.gmane.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J4ELG-0005az-4E
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:41:02 -0500
+Received: from drak.ucw.cz ([212.71.128.78])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <ebik@drak.ucw.cz>) id 1J4ELF-0003Jz-GP
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 06:41:01 -0500
+Received: from drak.ucw.cz (localhost [127.0.0.1])
+	by drak.ucw.cz (Postfix) with ESMTP id 614C52D
+	for <grub-devel@gnu.org>; Mon, 17 Dec 2007 12:40:49 +0100 (CET)
+Received: from prg1-v-8-38.static.adsl.vol.cz ([88.146.1.38])
+	(SquirrelMail authenticated user ebik) by drak.ucw.cz with HTTP;
+	Mon, 17 Dec 2007 12:40:49 +0100 (CET)
+Message-ID: <1120.88.146.1.38.1197891649.squirrel@drak.ucw.cz>
+In-Reply-To: <200712170802.54944.okuji@enbug.org>
 References: <1196963148.15804.44.camel@dv> <20071215105453.GB16364@thorin>
 	<200712170802.54944.okuji@enbug.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: p508c5654.dip.t-dialin.net
-User-Agent: Thunderbird 2.0.0.6 (Windows/20070728)
-In-Reply-To: <200712170802.54944.okuji@enbug.org>
-X-Enigmail-Version: 0.95.3
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Date: Mon, 17 Dec 2007 12:40:49 +0100 (CET)
+From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.5.1
+MIME-Version: 1.0
+Content-Type: text/plain;charset=iso-8859-2
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: Switching to git?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -55,19 +45,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Dec 2007 11:11:42 -0000
+X-List-Received-Date: Mon, 17 Dec 2007 11:41:04 -0000
 
-> I do object. Personally, I believe that git is inferior to other modern 
-> version control systems, thus I don't want to move. If we do, I prefer to go 
-> with something better.
 
-Which features are you missing?
+Dne 17 Prosinec 2007, 08:02, Yoshinori K. Okuji napsal(a):
+> I do object. Personally, I believe that git is inferior to other modern
+> version control systems, thus I don't want to move. If we do, I prefer =
+to
+> go with something better.
+>
+> Okuji
+
+Inferior? I see the disadvantage, that now it works only on unix.
+But I think that Linuz had very good reasons to write git.
+Git is young, but it was/is written with very deep knowledge of
+development process, which is not true for other free version systems. (I=
+t
+also uses ideas from BitKeeper, which is commercial, as linux developers
+were using it before.) Git does not need 'server' so it is simple for
+users to clone git repository and track their changes there. (This holds
+not for subversion.)
+
+I took a look on wikipedia's comparison of rcs:
 http://en.wikipedia.org/wiki/Comparison_of_revision_control_software
+E.g. the table 'Features' is interresting. There are very few totally
+green rows, git is one of them. (mercurial is the other noncomercial gree=
+n
+row).
 
-Which management software do you prefer at the moment?
+--=20
 
-Regards,
-Markus
+                            Tomas Ebenlendr
+                            http://drak.ucw.cz/~ebik
 
 
 
