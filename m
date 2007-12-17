@@ -1,39 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J4LB7-00083s-V3
-	for mharc-grub-devel@gnu.org; Mon, 17 Dec 2007 13:59:02 -0500
+	id 1J4Pm4-0001nf-Lc
+	for mharc-grub-devel@gnu.org; Mon, 17 Dec 2007 18:53:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J4LB5-00083W-Vk
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 13:58:59 -0500
+	id 1J4Pm3-0001nN-DH
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 18:53:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J4LB1-00081s-Gt
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 13:58:59 -0500
+	id 1J4Pm1-0001mZ-IK
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 18:53:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J4LB1-00081o-Aq
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 13:58:55 -0500
-Received: from smtp-vbr16.xs4all.nl ([194.109.24.36])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J4Pm1-0001mW-F3
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 18:53:25 -0500
+Received: from cas-mta2-fe.casema.nl ([83.80.1.24] helo=mta-fe.casema.nl)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1J4LB0-0007Cg-WD
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 13:58:55 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr16.xs4all.nl (8.13.8/8.13.8) with ESMTP id lBHIwqY4051892
-	for <grub-devel@gnu.org>; Mon, 17 Dec 2007 19:58:52 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20071216153046.GA11912@thorin> <87prx5nwd5.fsf@xs4all.nl>
-	<1197915991.2541.3.camel@dv>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Mon, 17 Dec 2007 20:01:06 +0100
-In-Reply-To: <1197915991.2541.3.camel@dv> (Pavel Roskin's message of "Mon, 17
-	Dec 2007 13:26:31 -0500")
-Message-ID: <87y7bt9mdp.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <wli222@casema.nl>) id 1J4Pm0-0006Sc-Vq
+	for grub-devel@gnu.org; Mon, 17 Dec 2007 18:53:25 -0500
+Received: from localhost (cas-filter1.mgmt.casema.nl [10.42.32.68])
+	by mta-fe.casema.nl (Postfix) with ESMTP id A7CA9496B
+	for <grub-devel@gnu.org>; Tue, 18 Dec 2007 00:53:22 +0100 (CET)
+X-Virus-Scanned: amavisd-new at casema.nl
+Received: from mta-fe.casema.nl ([10.42.32.24])
+	by localhost (cas-filter1.mgmt.casema.nl [10.42.32.211]) (amavisd-new,
+	port 20024) with ESMTP id aJxV+ZcfZmUn for <grub-devel@gnu.org>;
+	Tue, 18 Dec 2007 00:53:22 +0100 (CET)
+Received: from [83.87.29.72] (53571D48.cable.casema.nl [83.87.29.72])
+	by mta-fe.casema.nl (Postfix) with ESMTP id 7F8864962
+	for <grub-devel@gnu.org>; Tue, 18 Dec 2007 00:53:22 +0100 (CET)
+Message-ID: <47670BF0.5030909@casema.nl>
+Date: Tue, 18 Dec 2007 00:53:20 +0100
+From: willem <wli222@casema.nl>
+User-Agent: Thunderbird 2.0.0.6 (X11/20071022)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: moving ata initialisation to a command
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1196963148.15804.44.camel@dv> <20071215105453.GB16364@thorin>
+	<200712170802.54944.okuji@enbug.org> <fk5lg6$nc7$1@ger.gmane.org>
+In-Reply-To: <fk5lg6$nc7$1@ger.gmane.org>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Solaris 9
+Subject: Re: Switching to git?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,24 +50,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Dec 2007 18:59:00 -0000
+X-List-Received-Date: Mon, 17 Dec 2007 23:53:27 -0000
 
-Pavel Roskin <proski@gnu.org> writes:
-
-> On Mon, 2007-12-17 at 17:01 +0100, Marco Gerards wrote:
->> A better solution, IMO, would be changing grub-mkrescue so it doesn't
->> load all modules.
+Markus Elfring wrote:
+>> I do object. Personally, I believe that git is inferior to other modern 
+>> version control systems, thus I don't want to move. If we do, I prefer to go 
+>> with something better.
+>>     
 >
-> Maybe grub-mkrescue should create a filesystem?  Even FAT should be
-> fine.  This way, it will be possible to load problematic modules from
-> the filesystem.  The only problem would be dependency on filesystem
-> making tools.  Fortunately, mtools is quite common.
-
-This sounds like a good plan.  For the CDROM image, mkisofs can be
-used.
-
---
-Marco
-
+> Which features are you missing?
+> http://en.wikipedia.org/wiki/Comparison_of_revision_control_software
+>
+> Which management software do you prefer at the moment?
+>
+> Regards,
+> Markus
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>   
+There are so many version control systems under active development, so 
+it is hard to
+choose the best one.
 
 
