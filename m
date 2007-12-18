@@ -1,36 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J4SeO-0001Gq-KO
-	for mharc-grub-devel@gnu.org; Mon, 17 Dec 2007 21:57:44 -0500
+	id 1J4bVD-0003yp-Mc
+	for mharc-grub-devel@gnu.org; Tue, 18 Dec 2007 07:24:51 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J4SeN-0001Fk-2X
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 21:57:43 -0500
+	id 1J4bVC-0003xg-0g
+	for grub-devel@gnu.org; Tue, 18 Dec 2007 07:24:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J4SeM-0001FD-F5
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 21:57:42 -0500
+	id 1J4bV9-0003xC-5u
+	for grub-devel@gnu.org; Tue, 18 Dec 2007 07:24:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J4SeM-0001Ev-AA
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 21:57:42 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J4bV8-0003wt-KU
+	for grub-devel@gnu.org; Tue, 18 Dec 2007 07:24:46 -0500
+Received: from spiffy.freedom.ind.br ([201.35.65.91] helo=freedom.ind.br)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1J4SeM-0003Ry-3C
-	for grub-devel@gnu.org; Mon, 17 Dec 2007 21:57:42 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 3F1A43EB23
-	for <grub-devel@gnu.org>; Tue, 18 Dec 2007 04:01:17 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	(envelope-from <otavio@freedom.ind.br>) id 1J4bV8-0005by-3v
+	for grub-devel@gnu.org; Tue, 18 Dec 2007 07:24:46 -0500
+Received: from freedom.ind.br (localhost [127.0.0.1])
+	by freedom.ind.br (Postfix) with ESMTP id 1729319C4B2
+	for <grub-devel@gnu.org>; Tue, 18 Dec 2007 10:05:17 -0200 (BRST)
+Received: from lab.ossystems.com.br (localhost [127.0.0.1])
+	by freedom.ind.br (Postfix) with SMTP id 18F14DAE30
+	for <grub-devel@gnu.org>; Tue, 18 Dec 2007 10:05:15 -0200 (BRST)
+Received: from 201.40.162.47 ([201.40.162.47] helo=lab.ossystems.com.br) by
+	mail.freedom.ind.br; 18 Dec 2007 10:05:15 -0200
+Received: (nullmailer pid 29682 invoked by uid 1000);
+	Tue, 18 Dec 2007 12:05:15 -0000
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 18 Dec 2007 03:57:37 +0100
-User-Agent: KMail/1.9.4
 References: <1196963148.15804.44.camel@dv> <47670FF4.9070701@casema.nl>
 	<20071217202057.ygvk8pyyowsok04g@webmail.spamcop.net>
-In-Reply-To: <20071217202057.ygvk8pyyowsok04g@webmail.spamcop.net>
+	<200712180357.38552.okuji@enbug.org>
+From: Otavio Salvador <otavio@debian.org>
+Organization: O.S. Systems Ltda.
+X-URL: http://www.debian.org/~otavio/
+X-Attribution: O.S.
+Date: Tue, 18 Dec 2007 10:05:15 -0200
+In-Reply-To: <200712180357.38552.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Tue\, 18 Dec 2007 03\:57\:37 +0100")
+Message-ID: <8763yww6mc.fsf@lab.ossystems.com.br>
+User-Agent: Gnus/5.11 (Gnus v5.11) Emacs/22.0.95 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-Message-Id: <200712180357.38552.okuji@enbug.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
 Subject: Re: Switching to git?
 X-BeenThere: grub-devel@gnu.org
@@ -45,114 +54,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Dec 2007 02:57:43 -0000
+X-List-Received-Date: Tue, 18 Dec 2007 12:24:50 -0000
 
-On Tuesday 18 December 2007 02:20, Pavel Roskin wrote:
-> If there are any specific problems with git pertinent to GRUB or
-> preferences of the GRUB developers, I'm ready to convey them to the
-> git developers and take the blame (if any).
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+
+> On Tuesday 18 December 2007 02:20, Pavel Roskin wrote:
+>> If there are any specific problems with git pertinent to GRUB or
+>> preferences of the GRUB developers, I'm ready to convey them to the
+>> git developers and take the blame (if any).
+>>
+>> We don't have to look for the best tool, just for the best tool for
+>> this particular project and those working on it.
 >
-> We don't have to look for the best tool, just for the best tool for
-> this particular project and those working on it.
-
-I bet that you under-estimate the pain of migrating to another SCM. I have=
+> I bet that you under-estimate the pain of migrating to another SCM. I hav=
+e=20
+> experienced such migrations twice, and they were always a pain, something=
 =20
-experienced such migrations twice, and they were always a pain, something=20
-that nobody wants to repeat.
+> that nobody wants to repeat.
 
-Some reasons:
+I experienced such migrations a lot of times and have moved projects
+from:
 
-=2D The repository will be temporarily down (negligible in a long term).
+ - CVS -> SVN
+ - SVN -> Bzr
+ - SVN -> GIT
+ - CVS -> Darcs
 
-=2D All developers are forced to install new software and learn it (always =
+And others too.
+
+> - All developers are forced to install new software and learn it (always =
 a=20
-pain).
+> pain).
 
-=2D All local (pending) changes in working copies become very hard to merge=
-=20
-(extremely painful).
+Developers are used (or ought to) to learn new things since it's of
+programming art. I guess learning wouldn't be a problem.
 
-=2D It is hard to re-select yet another SCM later, because old software is=
+> - All local (pending) changes in working copies become very hard to merge=
 =20
-usually better supported for migrations, i.e. it's not cheap to migrate bac=
-k=20
-and forth (very painful).
+> (extremely painful).
 
-Since Robert was in a hurry so much, I had to stop it immediately with very=
-=20
-terse words. I am sorry about that, but please do not make a haste. I have=
-=20
-discussed (and objected to) possibilities to move to another SCM in the IRC=
-,=20
-the mailing list, etc., but it seems that people forget my words at every=20
-time. It's sad to me, as I must repeat the same thing again and again.
+Just a "cvs diff > /tmp/foo ; cd ~/newrepo ; patch -p1 < /tmp/foo"
+works for most of cases and then it's not a really big problem from my POV.
 
-=46irst of all, this is not a hurry at all. CVS is far from nice, but it ha=
+> - It is hard to re-select yet another SCM later, because old software is=
+=20
+> usually better supported for migrations, i.e. it's not cheap to migrate b=
+ack=20
+> and forth (very painful).
+
+I guess nobody wants to come back to CVS after getting out from it.
+
+> First of all, this is not a hurry at all. CVS is far from nice, but it ha=
 s=20
-worked well for GRUB for the past 10 years, and we haven't had any critical=
-=20
-problem with it. This is because GRUB is a very simple project from the=20
-viewpoint of source code management.
+> worked well for GRUB for the past 10 years, and we haven't had any critic=
+al=20
+> problem with it. This is because GRUB is a very simple project from the=20
+> viewpoint of source code management.
 
-You might be excited with technical innovations, but please don't forget th=
-at=20
-it costs to change things. Note that I don't mean that we should't change,=
-=20
-but that we must be a bit more conservative with regard to SCM. Since we ar=
-e=20
-not developing SCM itself, we should consider carefully pros and cons, befo=
-re=20
-making an action.
+Sure it's. But all developers want to use more time working on code
+then dealing with the bad merging of CVS and dealing with cvsps to
+identify when something has been fixed and like.
 
-Ok, now about the git. As Tom=C3=A1=C5=A1 pointed out, the lack of portabil=
-ity is=20
-regression from CVS. If you think, for example, grub4dos is important, why=
-=20
-can you choose git?
+> You might be excited with technical innovations, but please don't forget =
+that=20
+> it costs to change things. Note that I don't mean that we should't change=
+,=20
+> but that we must be a bit more conservative with regard to SCM. Since we =
+are=20
+> not developing SCM itself, we should consider carefully pros and cons, be=
+fore=20
+> making an action.
 
-Besides the portability, I don't like the merging algorithm. If my knowledg=
-e=20
-is not completely outdated yet, git still uses 3-way merging, right? I don'=
-t=20
-describe the math here, as it is (a little) documented in the revctrl wiki:
+Agree on that. However since git does offer a CVS server this can be
+reduced a lot allowing you and anyother that don't want to move to it
+to stay using CVS for hacking.
 
-http://revctrl.org/CategoryMergeAlgorithm
+> Ok, now about the git. As Tom=C3=A1=C5=A1 pointed out, the lack of portab=
+ility is=20
+> regression from CVS. If you think, for example, grub4dos is important, wh=
+y=20
+> can you choose git?
 
-As long as git uses this naive algorithm, I am not willing to use it.
+Agree on that too.
 
-CVS's merging algorithm is also very simple and stupid, but it is not a big=
-=20
-problem, because CVS is centralized. When getting distributed, things get f=
-ar=20
-more complicated and critical, since there are so many corner cases where o=
-ne=20
-cannot see in a centralized SCM.
+It's not that bad[1] and users can use git with cygwin or via git-cvspserve=
+r.
 
-These are the requirements for a new SCM in the context of GRUB from my poi=
-nt=20
-of view:
+1. http://git.or.cz/gitwiki/WindowsInstall
 
-=2D Free Software (definitely!)
-=2D Good merging algorithm (if distributed)
-=2D Good web interface (as good as viewvc)
-=2D Commit notification by email at the server side
-=2D Good portability (as good as CVS)
-=2D Ability to track changes efficiently, i.e. annotation (probably support=
-ed by=20
-most SCMs)
-=2D Usable interface (not like arch)
-=2D Good user document (like svnbook)
-=2D No conflict in a (main) repository (not like monotone)
+> Besides the portability, I don't like the merging algorithm. If my knowle=
+dge=20
+> is not completely outdated yet, git still uses 3-way merging, right? I do=
+n't=20
+> describe the math here, as it is (a little) documented in the revctrl wik=
+i:
+>
+> http://revctrl.org/CategoryMergeAlgorithm
+>
+> As long as git uses this naive algorithm, I am not willing to use it.
 
-Other features are not so important, since GRUB is small.
+While I agree that it's not the best merging algorithm I also fail to
+see why it could be a blocker.
 
-Here are some examples:
+I've been using GIT for a while and I do not see conflicts very
+ofthen. Linux kernel also does it and I don't see people complaining
+about it.
 
-=2D Subversion (+ svk) is good enough, if we only sometimes want to work=20
-offline.
+Personally I don't like bazaar due performance problem. It's really
+slow for big projects (it wouldn't be a big problem since GRUB is a
+small one) and it changes its data format too ofthen.
 
-=2D Bazaar looks good, if we believe that their claim is all correct.
+If I'd going to choose, I'd go to GIT or Mercurial.
 
-Okuji
+--=20
+        O T A V I O    S A L V A D O R
+---------------------------------------------
+ E-mail: otavio@debian.org      UIN: 5906116
+ GNU/Linux User: 239058     GPG ID: 49A5F855
+ Home Page: http://otavio.ossystems.com.br
+---------------------------------------------
+"Microsoft sells you Windows ... Linux gives
+ you the whole house."
 
 
