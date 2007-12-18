@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J4hAa-0002PT-KI
-	for mharc-grub-devel@gnu.org; Tue, 18 Dec 2007 13:27:56 -0500
+	id 1J4irs-0006On-06
+	for mharc-grub-devel@gnu.org; Tue, 18 Dec 2007 15:16:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J4hAY-0002OR-Vo
-	for grub-devel@gnu.org; Tue, 18 Dec 2007 13:27:55 -0500
+	id 1J4irq-0006Mv-NC
+	for grub-devel@gnu.org; Tue, 18 Dec 2007 15:16:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J4hAX-0002Mm-C1
-	for grub-devel@gnu.org; Tue, 18 Dec 2007 13:27:54 -0500
+	id 1J4irp-0006Kh-24
+	for grub-devel@gnu.org; Tue, 18 Dec 2007 15:16:42 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J4hAX-0002Mb-6S
-	for grub-devel@gnu.org; Tue, 18 Dec 2007 13:27:53 -0500
-Received: from pne-smtpout3-sn1.fre.skanova.net ([81.228.11.120])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J4iro-0006Ke-SC
+	for grub-devel@gnu.org; Tue, 18 Dec 2007 15:16:40 -0500
+Received: from bigbox.boeglin.org ([88.191.20.48])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1J4hAX-0004jR-1R
-	for grub-devel@gnu.org; Tue, 18 Dec 2007 13:27:53 -0500
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn1.fre.skanova.net
-	(7.3.129) id 474FCCB0000EFBA4 for grub-devel@gnu.org;
-	Tue, 18 Dec 2007 19:27:06 +0100
-Message-ID: <476811A8.4010007@nic.fi>
-Date: Tue, 18 Dec 2007 20:30:00 +0200
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
+	(envelope-from <alex@boeglin.org>) id 1J4iro-0002Vo-Gj
+	for grub-devel@gnu.org; Tue, 18 Dec 2007 15:16:40 -0500
+Received: by bigbox.boeglin.org (Postfix, from userid 65534)
+	id CD0AF94090; Tue, 18 Dec 2007 21:16:36 +0100 (CET)
+Received: from boeglin.org (localhost [127.0.0.1])
+	by bigbox.boeglin.org (Postfix) with ESMTP id D23F79408A
+	for <grub-devel@gnu.org>; Tue, 18 Dec 2007 21:16:35 +0100 (CET)
 MIME-Version: 1.0
+Date: Tue, 18 Dec 2007 21:16:35 +0100
+From: Alexandre Boeglin <alex@boeglin.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1196963148.15804.44.camel@dv>
-	<47670FF4.9070701@casema.nl>	<20071217202057.ygvk8pyyowsok04g@webmail.spamcop.net>	<200712180357.38552.okuji@enbug.org>
-	<8763yww6mc.fsf@lab.ossystems.com.br>
-In-Reply-To: <8763yww6mc.fsf@lab.ossystems.com.br>
-X-Enigmail-Version: 0.95.5
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Switching to git?
+In-Reply-To: <20071118181403.GA11941@boeglin.org>
+References: <20071118181403.GA11941@boeglin.org>
+Message-ID: <1c2f080f2d1aa07d2b518dc179bea58c@boeglin.org>
+X-Sender: alex@boeglin.org
+User-Agent: RoundCube Webmail/0.1-rc2
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: grub2 efi patches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,29 +44,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Dec 2007 18:27:55 -0000
+X-List-Received-Date: Tue, 18 Dec 2007 20:16:42 -0000
 
-Otavio Salvador wrote:
-> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
->> Ok, now about the git. As Tom=C3=A1=C5=A1 pointed out, the lack of por=
-tability is=20
->> regression from CVS. If you think, for example, grub4dos is important,=
- why=20
->> can you choose git?
->=20
-> Agree on that too.
->=20
-> It's not that bad[1] and users can use git with cygwin or via git-cvsps=
-erver.
->=20
-> 1. http://git.or.cz/gitwiki/WindowsInstall
+On Sun, 18 Nov 2007 19:14:03 +0100, Alexandre Boeglin <alex@boeglin.org>
+wrote:
+> I also still have to clean the chainloader options patch, but here is t=
+he
+> changelog for the others:
 
-Just leave cygwin out of the box... thank you!
+Hi,
 
-cygwin is one of the worst pieces of software that just does not work
-correctly. In my point-of-view portability means that you can use
-software natively on some platform and it does not include installing
-emulators or such to run software (like cygwin, wine).
+As Marco finally received my copyright application papers, could someone
+have a look at these patches ?
+
+
+Regards,
+Alex
 
 
 
