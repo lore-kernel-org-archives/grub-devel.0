@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J4mX0-0007va-Uv
-	for mharc-grub-devel@gnu.org; Tue, 18 Dec 2007 19:11:26 -0500
+	id 1J5AZA-00029q-0x
+	for mharc-grub-devel@gnu.org; Wed, 19 Dec 2007 20:51:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J4mWz-0007rt-6l
-	for grub-devel@gnu.org; Tue, 18 Dec 2007 19:11:25 -0500
+	id 1J5AZ7-00027z-Rg
+	for grub-devel@gnu.org; Wed, 19 Dec 2007 20:51:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J4mWy-0007q6-Ax
-	for grub-devel@gnu.org; Tue, 18 Dec 2007 19:11:24 -0500
+	id 1J5AZ2-00025I-NL
+	for grub-devel@gnu.org; Wed, 19 Dec 2007 20:51:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J4mWy-0007pi-4N
-	for grub-devel@gnu.org; Tue, 18 Dec 2007 19:11:24 -0500
-Received: from mtiwmhc11.worldnet.att.net ([204.127.131.115])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <hansolofalcon@worldnet.att.net>) id 1J4mWx-0005BO-KQ
-	for grub-devel@gnu.org; Tue, 18 Dec 2007 19:11:23 -0500
-Received: from who8 (h-67-101-30-88.nycmny83.dynamic.covad.net[67.101.30.88])
-	by worldnet.att.net (mtiwmhc11) with SMTP
-	id <2007121900112211100halfme>; Wed, 19 Dec 2007 00:11:23 +0000
-From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-Date: Tue, 18 Dec 2007 19:11:20 -0500
-Message-ID: <006b01c841d3$b5e6dd10$6401a8c0@who8>
-MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-X-Priority: 3 (Normal)
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook, Build 10.0.6822
-Thread-Index: AchBo/SlyzPjhIzFTku3iQR8aqz/awALI/wg
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3198
-In-Reply-To: <476811A8.4010007@nic.fi>
-Importance: Normal
-X-detected-kernel: by monty-python.gnu.org: NetCache Data OnTap 5.x
-Subject: RE: Switching to git?
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J5AZ2-00025F-HZ
+	for grub-devel@gnu.org; Wed, 19 Dec 2007 20:51:08 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1J5AZ2-0005gm-Da
+	for grub-devel@gnu.org; Wed, 19 Dec 2007 20:51:08 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 19 Dec 2007 20:51:07 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 0C5D4618FE1
+	for <grub-devel@gnu.org>; Wed, 19 Dec 2007 20:51:07 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain
+Date: Wed, 19 Dec 2007 20:51:06 -0500
+Message-Id: <1198115466.4414.42.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.2 (2.12.2-2.fc8) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: git mirror available
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,71 +43,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Dec 2007 00:11:25 -0000
+X-List-Received-Date: Thu, 20 Dec 2007 01:51:14 -0000
 
 Hello!
-That comment about Cygwin is decidedly not true.
 
-The collection is unstable as designed. It is an evolving collection of
-ports based within reason on the same framework we have on Linux, and =
-yes on
-the BSD family. The big problem is what it's sitting on, and that's why =
-it
-is a moving target. The groups behind it are continuing to update and =
-revise
-the compatibility layer behind it.
+I have converted the CVS repository to git and put it to my site.  I
+just wanted to see if there will be any problems with it.  I cannot
+promise that I will keep the mirror up to date.  Still, it could be
+useful for development, such as bisecting bugs, working with several
+patches and even sending them to the list.
 
-I am afraid it will continue to be unstable as it continues to be =
-evolving.
+To get the repository, use this command:
+git-clone http://git.80211libre.org/grub2.git
 
-I should also add that the people behind my distribution do not like git
-much either, however but they also include it. I've used it a few times. =
-I
-also do not like it much either.
+It could be initialized for use with StGIT by running "stg init" in the
+resulting grub2 directory.  Please don't use cogito to check out - it's
+obsolete and incompatible with the new packed reference format.  Use
+gitk, tig or qgit to view the history.
 
-I also have ambivalent feelings behind SVN and CVS.=20
+I have verified that the repository can be cloned from Cygwin using git
+distributed as part of the Cygwin collection.  StGIT and gitk worked
+fine.
 
-Both have their good points and their bad points.=20
+A nice surprise is that git-cvsimport works with the CVS server just
+like an anonymous client.  This means that everybody can make a git
+mirror.  The cvs-authors file is available (in UTF-8) here:
+http://git.80211libre.org/grub2.git/cvs-authors
 
-Bazaar and mercurial I am not at all fond of.=20
---
-Gregg C Levine hansolofalcon@worldnet.att.net
-"The Force will be with you always." Obi-Wan Kenobi
-=A0=20
+Now let's consider the issues found so far.
 
+git tools assume that the first line of the comment is a short summary,
+but many committers used the first line of the ChangeLog instead, which
+lists the date and the name of the committer.  There is no way to
+generate summaries automatically.  This means that looking at the
+complete description or the changes in ChangeLog would be more useful
+than looking at the first lines.
 
-> -----Original Message-----
-> From: grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org
-[mailto:grub-devel-
-> bounces+hansolofalcon=3Dworldnet.att.net@gnu.org] On Behalf Of Vesa
-J=E4=E4skel=E4inen
-> Sent: Tuesday, December 18, 2007 1:30 PM
-> To: The development of GRUB 2
-> Subject: Re: Switching to git?
->=20
-> Otavio Salvador wrote:
-> > "Yoshinori K. Okuji" <okuji@enbug.org> writes:
-> >> Ok, now about the git. As TomC!E! pointed out, the lack of =
-portability
-is
-> >> regression from CVS. If you think, for example, grub4dos is =
-important,
-why
-> >> can you choose git?
-> >
-> > Agree on that too.
-> >
-> > It's not that bad[1] and users can use git with cygwin or via
-git-cvspserver.
-> >
-> > 1. http://git.or.cz/gitwiki/WindowsInstall
->=20
-> Just leave cygwin out of the box... thank you!
->=20
-> cygwin is one of the worst pieces of software that just does not work
-> correctly. In my point-of-view portability means that you can use
-> software natively on some platform and it does not include installing
-> emulators or such to run software (like cygwin, wine).
+To be fair to git, it's not an information loss.  The summaries are just
+not there due to different commit conventions.  If the new commits have
+more git friendly comments, they will look better in the git history.
 
+Generally speaking, switching to a distributed development model will
+make ChangeLog obsolete and will put more emphasis on the commit
+comment.  That's not git specific at all.  Linear logs don't work with
+non-linear development.
+
+Distributed development will probably require that generated files (like
+"configure") are not kept under version control.  Otherwise, changes to
+them will have to be kept in separate patches that would need to be
+excluded from sending to the list.  That's too complicated.
+
+To sum up, switching to git takes more than just changing the commands.
+It takes changing some practices as well.  But it doesn't look painful
+to me.
+
+-- 
+Regards,
+Pavel Roskin
 
 
