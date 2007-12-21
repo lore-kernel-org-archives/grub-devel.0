@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J5l2f-0006HF-Km
-	for mharc-grub-devel@gnu.org; Fri, 21 Dec 2007 11:48:09 -0500
+	id 1J5m4t-0007NH-LI
+	for mharc-grub-devel@gnu.org; Fri, 21 Dec 2007 12:54:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J5l2a-0006Ah-6L
-	for grub-devel@gnu.org; Fri, 21 Dec 2007 11:48:04 -0500
+	id 1J5m4s-0007KZ-3K
+	for grub-devel@gnu.org; Fri, 21 Dec 2007 12:54:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J5l2V-00066J-8p
-	for grub-devel@gnu.org; Fri, 21 Dec 2007 11:48:02 -0500
+	id 1J5m4n-00079O-7B
+	for grub-devel@gnu.org; Fri, 21 Dec 2007 12:54:29 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J5l2V-00065v-2Z
-	for grub-devel@gnu.org; Fri, 21 Dec 2007 11:47:59 -0500
-Received: from smtp-vbr2.xs4all.nl ([194.109.24.22])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J5m4n-00079F-2p
+	for grub-devel@gnu.org; Fri, 21 Dec 2007 12:54:25 -0500
+Received: from pne-smtpout3-sn1.fre.skanova.net ([81.228.11.120])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1J5l2U-00064E-2u
-	for grub-devel@gnu.org; Fri, 21 Dec 2007 11:47:58 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id lBLGljJZ063211
-	for <grub-devel@gnu.org>; Fri, 21 Dec 2007 17:47:46 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20071216153046.GA11912@thorin> <87prx5nwd5.fsf@xs4all.nl>
-	<1197915991.2541.3.camel@dv> <20071220173607.GA20508@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 21 Dec 2007 17:47:36 +0100
-In-Reply-To: <20071220173607.GA20508@thorin> (Robert Millan's message of "Thu, 
-	20 Dec 2007 18:36:07 +0100")
-Message-ID: <8763ysyoyf.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <chaac@nic.fi>) id 1J5m4m-0003JL-HZ
+	for grub-devel@gnu.org; Fri, 21 Dec 2007 12:54:24 -0500
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn1.fre.skanova.net
+	(7.3.129) id 474FCCB000121487 for grub-devel@gnu.org;
+	Fri, 21 Dec 2007 18:53:35 +0100
+Message-ID: <476BFDCC.8050605@nic.fi>
+Date: Fri, 21 Dec 2007 19:54:20 +0200
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: moving ata initialisation to a command
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1196963148.15804.44.camel@dv> <47670FF4.9070701@casema.nl>	
+	<20071217202057.ygvk8pyyowsok04g@webmail.spamcop.net>	
+	<200712180357.38552.okuji@enbug.org>
+	<8763yww6mc.fsf@lab.ossystems.com.br>	
+	<476811A8.4010007@nic.fi> <1198013540.19477.31.camel@dv>
+In-Reply-To: <1198013540.19477.31.camel@dv>
+X-Enigmail-Version: 0.95.5
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: Switching to git?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,44 +46,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Dec 2007 16:48:07 -0000
+X-List-Received-Date: Fri, 21 Dec 2007 17:54:30 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+Pavel Roskin wrote:
+> On Tue, 2007-12-18 at 20:30 +0200, Vesa J=E4=E4skel=E4inen wrote:
+>=20
+>> Just leave cygwin out of the box... thank you!
+>>
+>> cygwin is one of the worst pieces of software that just does not work
+>> correctly.
+>=20
+> I wonder if you have actually used the native Windows port of CVS.
 
-> On Mon, Dec 17, 2007 at 01:26:31PM -0500, Pavel Roskin wrote:
->> On Mon, 2007-12-17 at 17:01 +0100, Marco Gerards wrote:
->> > A better solution, IMO, would be changing grub-mkrescue so it doesn't
->> > load all modules.
->> 
->> Maybe grub-mkrescue should create a filesystem?  Even FAT should be
->> fine.  This way, it will be possible to load problematic modules from
->> the filesystem.  The only problem would be dependency on filesystem
->> making tools.  Fortunately, mtools is quite common.
->
-> I'd prefer to support embedding filesystems in core.img instead.  This
-> solves the problem for every situation instead of just PC boot media
-> (e.g. LinuxBIOS ELF payload image).
+Do you want my copy of it ? CVS is quite freely available as native
+version. And what the better, CVS integrates quite nicely to Eclipse.
+Same goes for Subversion too.
 
-Agreed, I would like to see such feature.  Also for stuff like
-diskless boot.
+>>  In my point-of-view portability means that you can use
+>> software natively on some platform and it does not include installing
+>> emulators or such to run software (like cygwin, wine).
 
-What I had in mind was the following.  We could perhaps make it
-possible to add all files using grub-mkimage, not only modules.  When
-you add modules, those will be loaded automatically.  All other files
-will be ignored.
+> Speaking of Cygwin, my experience with it has been much more positive,
+> especially if it's installed for one specific purpose like compiling
+> some project (as opposed to a playground for UNIX wannabees).  I don't
+> think it's a requirement that is going to deter anyone from working on
+> GRUB.
 
-Another filesystem module has to be written.  It scans over these
-files and will make them available.  This can be simple and elegant.
-I do not like the idea of adding a diskimage or so.  Are you
-interested in working on this?
+You answered it yourself ;) IT just doesn't work for doing multiple
+things. You have to carefully keep settings in working order if you want
+to use it for multiple projects. Ever tried to compile Mozilla
+Thunderbird under Windows?
 
-> Anyway, as long as root privileges aren't made necessary, I'm fine with
-> grub-mkrescue creating a filesystem (one saner than FAT, preferably ;-).
+> And if you need any GUI, qgit is a native Windows application compiled
+> with Qt4.  The "Tortoise" like GUI doesn't make much sense for git, as
+> it's file oriented, and git is changeset oriented.  The Eclipse plugin
+> (egit) is available.
 
-Great!  Will you do that? :-)
-
---
-Marco
-
+And have you really used the egit ? Eg. how well it works and so on. I
+prefer not to jump between programs... It is just awkward.
 
 
