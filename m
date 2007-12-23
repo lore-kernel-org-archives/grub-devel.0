@@ -1,43 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J6X3v-0002gb-Iq
-	for mharc-grub-devel@gnu.org; Sun, 23 Dec 2007 15:04:39 -0500
+	id 1J6Y55-0005zr-Ln
+	for mharc-grub-devel@gnu.org; Sun, 23 Dec 2007 16:09:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J6X3t-0002g6-Oz
-	for grub-devel@gnu.org; Sun, 23 Dec 2007 15:04:37 -0500
+	id 1J6Y53-0005zN-O5
+	for grub-devel@gnu.org; Sun, 23 Dec 2007 16:09:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J6X3q-0002eR-E9
-	for grub-devel@gnu.org; Sun, 23 Dec 2007 15:04:37 -0500
+	id 1J6Y52-0005zB-5S
+	for grub-devel@gnu.org; Sun, 23 Dec 2007 16:09:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J6X3q-0002eO-8R
-	for grub-devel@gnu.org; Sun, 23 Dec 2007 15:04:34 -0500
-Received: from py-out-1112.google.com ([64.233.166.178])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1J6X3p-0005xp-Tv
-	for grub-devel@gnu.org; Sun, 23 Dec 2007 15:04:34 -0500
-Received: by py-out-1112.google.com with SMTP id a73so2737328pye.14
-	for <grub-devel@gnu.org>; Sun, 23 Dec 2007 12:04:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=VluY86fet6KxnJuPC1G+wkOE3tsQWx5dosfelnxH/iY=;
-	b=MAeUXNQW6+6koKObVLKJ+Igd6Oagc8qV7BgxC18sLLFKDul7dlU3yFvkyAzwYoWQMfcoQ5U5qNFfYJLB1lo/VxPkmJQfQRECCWSDfj2VrZZ2wFyCRYszDY3SvnWfz4YgLZvsL2B+v40qapMIxEfzQEKltCmeH2afeV9Eh9/E/nU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=m5xDe8ytZJf2T31Cra5x1yhhfCJUh29OFjSeiszwBqGGCt4tsC+NXqfDOpvIoLXagZT/ngkpgPOho1rvBrxGn/MKxlNvWYLKACXaxI8qoYWjEkiTABXdyEcrd/6rxd/9QcjfhzjxE2xY+zjuvZrWCpNDD/gGhjvjUoWVy8YGUHg=
-Received: by 10.35.101.1 with SMTP id d1mr4514522pym.51.1198440271838;
-	Sun, 23 Dec 2007 12:04:31 -0800 (PST)
-Received: by 10.35.76.20 with HTTP; Sun, 23 Dec 2007 12:04:31 -0800 (PST)
-Message-ID: <ca0f59980712231204y61340ba6jb2c82e8fe051dfe8@mail.gmail.com>
-Date: Mon, 24 Dec 2007 04:04:31 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980712231152n2b4ff96bjf13c8a05de04f527@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J6Y51-0005z8-VR
+	for grub-devel@gnu.org; Sun, 23 Dec 2007 16:09:52 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J6Y51-0006v6-B4
+	for grub-devel@gnu.org; Sun, 23 Dec 2007 16:09:51 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J6Y4y-0002jE-QP
+	for grub-devel@gnu.org; Sun, 23 Dec 2007 22:09:50 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1J6Y4m-0007Hr-8n
+	for grub-devel@gnu.org; Sun, 23 Dec 2007 22:09:36 +0100
+Date: Sun, 23 Dec 2007 22:09:36 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20071223210936.GA27776@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="XsQoSWH+UP9D9v3l"
 Content-Disposition: inline
-References: <ca0f59980712231152n2b4ff96bjf13c8a05de04f527@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] cpio and tar filesystem
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] colored menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,480 +48,502 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Dec 2007 20:04:38 -0000
-
-sorry, forget to add cpio.c, here is the new patch:
-
-2007-12-24  Bean  <bean123ch@gmail.com>
-
-	* conf/common.rmk (pkgdata_MODULES): Add cpio.mod.
-	(cpio_mod_SOURCES): New variable.
-	(cpio_mod_CFLAGS): Likewise.
-	(cpio_mod_LDFLAGS): Likewise.
-
-	* fs/cpio.c: New file.
-
-	* disk/loopback.c (grub_loopback_read): Bug fix.
-
-	* conf/i386-pc.rmk (grub_emu_SOURCES): Add cpio.c.
-
-	* conf/i386-efi.rmk (grub_emu_SOURCES): Likewise.
-
-	* conf/i386-linuxbios.rmk (grub_emu_SOURCES): Likewise.
-
-	* conf/powerpc-ieee1275.rmk (grub_emu_SOURCES): Likewise.
+X-List-Received-Date: Sun, 23 Dec 2007 21:09:54 -0000
 
 
-diff --git a/conf/common.rmk b/conf/common.rmk
-index 0e6b81b..72edb37 100644
---- a/conf/common.rmk
-+++ b/conf/common.rmk
-@@ -81,7 +81,7 @@ update-grub_DATA += util/grub.d/README
- # Filing systems.
- pkgdata_MODULES += fshelp.mod fat.mod ufs.mod ext2.mod ntfs.mod		\
- 	ntfscomp.mod minix.mod hfs.mod jfs.mod iso9660.mod xfs.mod	\
--	affs.mod sfs.mod hfsplus.mod
-+	affs.mod sfs.mod hfsplus.mod cpio.mod
+--XsQoSWH+UP9D9v3l
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
- # For fshelp.mod.
- fshelp_mod_SOURCES = fs/fshelp.c
-@@ -153,6 +153,11 @@ hfsplus_mod_SOURCES = fs/hfsplus.c
- hfsplus_mod_CFLAGS = $(COMMON_CFLAGS)
- hfsplus_mod_LDFLAGS = $(COMMON_LDFLAGS)
 
-+# For cpio.mod.
-+cpio_mod_SOURCES = fs/cpio.c
-+cpio_mod_CFLAGS = $(COMMON_CFLAGS)
-+cpio_mod_LDFLAGS = $(COMMON_LDFLAGS)
-+
- # Partition maps.
- pkgdata_MODULES += amiga.mod apple.mod pc.mod sun.mod acorn.mod gpt.mod
+This patch adds a nice looking colored menu like the one you'd obtain on GRUB
+Legacy with "color cyan/blue white/blue" command.  Screenshot is attached as
+well.
 
-diff --git a/conf/i386-efi.rmk b/conf/i386-efi.rmk
-index 305cbe4..397cfbb 100644
---- a/conf/i386-efi.rmk
-+++ b/conf/i386-efi.rmk
-@@ -51,7 +51,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
-commands/cmp.c 	\
- 	disk/loopback.c							\
- 	fs/affs.c fs/ext2.c fs/fat.c fs/fshelp.c fs/hfs.c fs/iso9660.c	\
- 	fs/jfs.c fs/minix.c fs/sfs.c fs/ufs.c fs/xfs.c fs/hfsplus.c	\
--	fs/ntfs.c fs/ntfscomp.c						\
-+	fs/ntfs.c fs/ntfscomp.c	fs/cpio.c				\
- 	io/gzio.c							\
- 	kern/device.c kern/disk.c kern/dl.c kern/elf.c kern/env.c	\
- 	kern/err.c							\
-diff --git a/conf/i386-linuxbios.rmk b/conf/i386-linuxbios.rmk
-index 8b98d3b..c33d937 100644
---- a/conf/i386-linuxbios.rmk
-+++ b/conf/i386-linuxbios.rmk
-@@ -76,7 +76,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
-commands/cmp.c	\
- 	disk/host.c disk/loopback.c	disk/raid.c disk/lvm.c		\
- 	fs/affs.c fs/ext2.c fs/fat.c fs/fshelp.c fs/hfs.c fs/iso9660.c	\
- 	fs/jfs.c fs/minix.c fs/sfs.c fs/ufs.c fs/xfs.c fs/hfsplus.c	\
--	fs/ntfs.c fs/ntfscomp.c						\
-+	fs/ntfs.c fs/ntfscomp.c	fs/cpio.c				\
- 	io/gzio.c							\
- 	kern/device.c kern/disk.c kern/dl.c kern/elf.c kern/env.c	\
- 	kern/err.c							\
-diff --git a/conf/i386-pc.rmk b/conf/i386-pc.rmk
-index 8c100d7..8e0f31b 100644
---- a/conf/i386-pc.rmk
-+++ b/conf/i386-pc.rmk
-@@ -103,7 +103,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
-commands/cmp.c	\
- 	disk/host.c disk/loopback.c	disk/raid.c disk/lvm.c		\
- 	fs/affs.c fs/ext2.c fs/fat.c fs/fshelp.c fs/hfs.c fs/iso9660.c	\
- 	fs/jfs.c fs/minix.c fs/sfs.c fs/ufs.c fs/xfs.c fs/hfsplus.c	\
--	fs/ntfs.c fs/ntfscomp.c						\
-+	fs/ntfs.c fs/ntfscomp.c	fs/cpio.c				\
- 	io/gzio.c							\
- 	kern/device.c kern/disk.c kern/dl.c kern/elf.c kern/env.c	\
- 	kern/err.c							\
-diff --git a/conf/powerpc-ieee1275.rmk b/conf/powerpc-ieee1275.rmk
-index eb440f1..af0773b 100644
---- a/conf/powerpc-ieee1275.rmk
-+++ b/conf/powerpc-ieee1275.rmk
-@@ -62,7 +62,7 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
-commands/cmp.c 	\
- 	disk/loopback.c							\
- 	fs/affs.c fs/ext2.c fs/fat.c fs/fshelp.c fs/hfs.c fs/iso9660.c	\
- 	fs/jfs.c fs/minix.c fs/sfs.c fs/ufs.c fs/xfs.c fs/hfsplus.c	\
--	fs/ntfs.c fs/ntfscomp.c						\
-+	fs/ntfs.c fs/ntfscomp.c	fs/cpio.c				\
- 	io/gzio.c							\
- 	kern/device.c kern/disk.c kern/dl.c kern/elf.c kern/env.c	\
- 	kern/err.c kern/file.c kern/fs.c kern/loader.c kern/main.c	\
-diff --git a/disk/loopback.c b/disk/loopback.c
-index 9d48def..31d8116 100644
---- a/disk/loopback.c
-+++ b/disk/loopback.c
-@@ -214,7 +214,7 @@ grub_loopback_read (grub_disk_t disk,
-grub_disk_addr_t sector,
-   if (pos > file->size)
-     {
-       grub_size_t amount = pos - file->size;
--      grub_memset (buf + size - amount, 0, amount);
-+      grub_memset (buf + (size << GRUB_DISK_SECTOR_BITS) - amount, 0, amount);
-     }
+A pair of notes:
 
-   return 0;
-diff --git a/fs/cpio.c b/fs/cpio.c
-new file mode 100755
-index 0000000..66959cf
---- /dev/null
-+++ b/fs/cpio.c
-@@ -0,0 +1,346 @@
-+/* cpio.c - cpio and tar filesystem.  */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2007 Free Software Foundation, Inc.
-+ *
-+ *  This program is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  This program is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/file.h>
-+#include <grub/mm.h>
-+#include <grub/misc.h>
-+#include <grub/disk.h>
-+#include <grub/dl.h>
-+
-+#define	MAGIC_BCPIO	070707
-+
-+struct HEAD_BCPIO
-+{
-+  grub_uint16_t magic;
-+  grub_uint16_t dev;
-+  grub_uint16_t ino;
-+  grub_uint16_t mode;
-+  grub_uint16_t uid;
-+  grub_uint16_t gid;
-+  grub_uint16_t nlink;
-+  grub_uint16_t rdev;
-+  grub_uint16_t mtime_1;
-+  grub_uint16_t mtime_2;
-+  grub_uint16_t namesize;
-+  grub_uint16_t filesize_1;
-+  grub_uint16_t filesize_2;
-+} __attribute__ ((packed));
-+
-+#define MAGIC_USTAR	"ustar"
-+
-+struct HEAD_USTAR
-+{
-+  char	name[100];
-+  char	mode[8];
-+  char	uid[8];
-+  char	gid[8];
-+  char	size[12];
-+  char	mtime[12];
-+  char	chksum[8];
-+  char	typeflag;
-+  char	linkname[100];
-+  char	magic[6];
-+  char	version[2];
-+  char	uname[32];
-+  char	gname[32];
-+  char	devmajor[8];
-+  char	devminor[8];
-+  char	prefix[155];
-+} __attribute__ ((packed));
-+
-+#define HEAD_LENG	sizeof(struct HEAD_USTAR)
-+
-+#define MODE_BCPIO	1
-+#define MODE_USTAR	2
-+
-+struct grub_cpio_data
-+{
-+  grub_disk_t disk;
-+  grub_uint32_t hofs;
-+  grub_uint32_t dofs;
-+  grub_uint32_t size;
-+  int mode;
-+};
-+
-+#ifndef GRUB_UTIL
-+static grub_dl_t my_mod;
-+#endif
-+
-+static grub_err_t
-+grub_cpio_find_file (struct grub_cpio_data *data, char **name,
-+                     grub_uint32_t *ofs)
-+{
-+  if (data->mode == MODE_BCPIO)
-+    {
-+      struct HEAD_BCPIO hd;
-+
-+      if (grub_disk_read (data->disk, 0, data->hofs, sizeof(hd), (char*)&hd))
-+        return grub_errno;
-+
-+      if (hd.magic != MAGIC_BCPIO)
-+        return grub_error (GRUB_ERR_BAD_FS, "Invalid cpio archive");
-+
-+      data->size = (((grub_uint32_t) hd.filesize_1) << 16) + hd.filesize_2;
-+      if (data->size == 0)
-+        {
-+          *ofs = 0;
-+          return GRUB_ERR_NONE;
-+        }
-+
-+      if (hd.namesize & 1)
-+        hd.namesize++;
-+
-+      if ((*name = grub_malloc (hd.namesize))==NULL)
-+        return grub_errno;
-+
-+      if (grub_disk_read (data->disk, 0, data->hofs + sizeof(hd),
-+                          hd.namesize, *name))
-+        {
-+          grub_free (*name);
-+          return grub_errno;
-+        }
-+
-+      data->dofs = data->hofs + sizeof(hd) + hd.namesize;
-+      *ofs = data->dofs + data->size;
-+      if (data->size & 1)
-+        (*ofs)++;
-+    }
-+  else
-+    {
-+      struct HEAD_USTAR hd;
-+
-+      if (grub_disk_read (data->disk, 0, data->hofs, sizeof(hd), (char*)&hd))
-+        return grub_errno;
-+
-+      if (! hd.name[0])
-+        {
-+          *ofs = 0;
-+          return GRUB_ERR_NONE;
-+        }
-+
-+      if (grub_memcmp(hd.magic, MAGIC_USTAR, sizeof(MAGIC_USTAR) - 1))
-+        return grub_error (GRUB_ERR_BAD_FS, "Invalid tar archive");
-+
-+      if ((*name = grub_strdup (hd.name))==NULL)
-+        return grub_errno;
-+
-+      data->size = grub_strtoul(hd.size, NULL, 8);
-+      data->dofs = data->hofs + GRUB_DISK_SECTOR_SIZE;
-+      *ofs = data->dofs + ((data->size + GRUB_DISK_SECTOR_SIZE - 1) &
-+                           ~(GRUB_DISK_SECTOR_SIZE - 1));
-+    }
-+  return GRUB_ERR_NONE;
-+}
-+
-+static struct grub_cpio_data *
-+grub_cpio_mount (grub_disk_t disk)
-+{
-+  char hd[HEAD_LENG];
-+  struct grub_cpio_data *data;
-+  int mode;
-+
-+  if (grub_disk_read (disk, 0, 0, sizeof (hd), hd))
-+    goto fail;
-+
-+  if (((struct HEAD_BCPIO*)hd)->magic == MAGIC_BCPIO)
-+    mode = MODE_BCPIO;
-+  else if (! grub_memcmp(((struct HEAD_USTAR*)hd)->magic, MAGIC_USTAR,
-+                         sizeof(MAGIC_USTAR)-1))
-+    mode = MODE_USTAR;
-+  else
-+    goto fail;
-+
-+  data = (struct grub_cpio_data *) grub_malloc (sizeof (*data));
-+  if (! data)
-+    goto fail;
-+
-+  data->disk = disk;
-+  data->mode = mode;
-+
-+  return data;
-+
-+fail:
-+  grub_error(GRUB_ERR_BAD_FS, "not a cpio filesystem");
-+  return 0;
-+}
-+
-+static grub_err_t
-+grub_cpio_dir (grub_device_t device, const char *path,
-+               int (*hook) (const char *filename, int dir))
-+{
-+  struct grub_cpio_data *data;
-+  grub_uint32_t ofs;
-+  char *prev, *name, *np;
-+  int len;
-+
-+#ifndef GRUB_UTIL
-+  grub_dl_ref (my_mod);
-+#endif
-+
-+  prev = 0;
-+
-+  data = grub_cpio_mount (device->disk);
-+  if (!data)
-+    goto fail;
-+
-+  np = path + 1;
-+  len = grub_strlen (path) - 1;
-+
-+  data->hofs = 0;
-+  while (1)
-+    {
-+      if (grub_cpio_find_file(data, &name, &ofs))
-+        goto fail;
-+
-+      if (! ofs)
-+        break;
-+
-+      if (grub_memcmp (np, name, len) == 0)
-+        {
-+          char *p,*n;
-+
-+          n = name + len;
-+          if (*n == '/')
-+            n++;
-+
-+          p = grub_strchr (name + len, '/');
-+          if (p)
-+            *p = 0;
-+
-+          if ((! prev) || (grub_strcmp(prev, name) != 0))
-+            {
-+              hook(name + len, p != NULL);
-+              if (prev)
-+                grub_free(prev);
-+              prev=name;
-+            }
-+          else
-+            grub_free(name);
-+        }
-+      data->hofs = ofs;
-+    }
-+
-+fail:
-+
-+  if (prev)
-+    grub_free(prev);
-+
-+  if (data)
-+    grub_free(data);
-+
-+#ifndef GRUB_UTIL
-+  grub_dl_unref (my_mod);
-+#endif
-+
-+  return grub_errno;
-+}
-+
-+static grub_err_t
-+grub_cpio_open (grub_file_t file, const char *name)
-+{
-+  struct grub_cpio_data *data;
-+  grub_uint32_t ofs;
-+  char *fn;
-+
-+#ifndef GRUB_UTIL
-+  grub_dl_ref (my_mod);
-+#endif
-+
-+  data = grub_cpio_mount (file->device->disk);
-+  if (! data)
-+    goto fail;
-+
-+  data->hofs = 0;
-+  while (1)
-+    {
-+      if (grub_cpio_find_file (data, &fn, &ofs))
-+        goto fail;
-+
-+      if (! ofs)
-+        break;
-+
-+      if (grub_strcmp(name + 1, fn) == 0)
-+        {
-+          file->data = data;
-+          file->size = data->size;
-+          grub_free (fn);
-+
-+          return GRUB_ERR_NONE;
-+        }
-+
-+      grub_free(fn);
-+      data->hofs = ofs;
-+    }
-+
-+fail:
-+
-+  if (data)
-+    grub_free(data);
-+
-+#ifndef GRUB_UTIL
-+  grub_dl_unref (my_mod);
-+#endif
-+
-+  return grub_errno;
-+}
-+
-+static grub_ssize_t
-+grub_cpio_read (grub_file_t file, char *buf, grub_size_t len)
-+{
-+  struct grub_cpio_data *data;
-+
-+  data = file->data;
-+  return (grub_disk_read (data->disk, 0, data->dofs + file->offset,
-+                          len, buf))?-1:len;
-+}
-+
-+static grub_err_t
-+grub_cpio_close (grub_file_t file)
-+{
-+  grub_free (file->data);
-+
-+#ifndef GRUB_UTIL
-+  grub_dl_unref (my_mod);
-+#endif
-+
-+  return grub_errno;
-+}
-+
-+static struct grub_fs grub_cpio_fs = {
-+  .name = "cpiofs",
-+  .dir = grub_cpio_dir,
-+  .open = grub_cpio_open,
-+  .read = grub_cpio_read,
-+  .close = grub_cpio_close,
-+  .label = 0,
-+  .next = 0
-+};
-+
-+GRUB_MOD_INIT (cpio)
-+{
-+  grub_fs_register (&grub_cpio_fs);
-+#ifndef GRUB_UTIL
-+  my_mod = mod;
-+#endif
-+}
-+
-+GRUB_MOD_FINI (cpio)
-+{
-+  grub_fs_unregister (&grub_cpio_fs);
-+}
+  - The *_setcolor function stubs are being removed from some terminals
+  because grub_setcolor() from kernel already skips undefined *_setcolor
+  implementations so there's no need for an empty stub.  In fact, not needed
+  for this patch but adds confusion (I had to inspect all them to see if
+  *_getcolor() had to be added).
 
+  - I know that hardcoding colors is not so nice, but I was unsure how would
+  the selection interface have to look like (and lacking time to implement it),
+  and in comparison with defaulting to hardcoded 0x07 (grey on black) I see it
+  as an improvement.
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
+
+--XsQoSWH+UP9D9v3l
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="colored_menu.diff"
+
+
+	* include/grub/term.h (struct grub_term): Add `getcolor' function.
+	(grub_getcolor): New function.
+
+	* kern/term.c (grub_getcolor): New function.
+	* normal/menu.c (GRUB_COLOR_MENU_NORMAL): New macro.
+	(GRUB_COLOR_MENU_HIGHLIGHT): New macro.
+	(print_entry): Set normal and highlight colors to
+	`GRUB_COLOR_MENU_NORMAL' and `GRUB_COLOR_MENU_HIGHLIGHT',
+	respectively, before printing and restore them to old
+	values afterwards.
+	(run_menu): Likewise.
+
+	* term/efi/console.c (grub_console_getcolor): New function.
+	(struct grub_console_term.getcolor): New variable.
+	* term/gfxterm.c (grub_virtual_screen_getcolor): New function.
+	(struct grub_console_term.getcolor): New variable.
+	* term/i386/pc/console.c (grub_console_getcolor): New function.
+	(struct grub_console_term.getcolor): New variable.
+	* term/ieee1275/ofconsole.c (grub_ofconsole_getcolor): New function.
+	(struct grub_console_term.getcolor): New variable.
+
+	* term/i386/pc/serial.c (grub_serial_setcolor): Remove function.
+	(struct grub_console_term.setcolor): Remove variable.
+	* term/i386/pc/vesafb.c (grub_virtual_screen_setcolor): Remove function.
+	(struct grub_console_term.setcolor): Remove variable.
+	* term/i386/pc/vga.c (grub_vga_setcolor): Remove function.
+	(struct grub_console_term.setcolor): Remove variable.
+
+diff -x '*~' -x configure -Nurp ../grub2/include/grub/term.h ./include/grub/term.h
+--- ../grub2/include/grub/term.h	2007-07-22 01:32:22.000000000 +0200
++++ ./include/grub/term.h	2007-12-23 21:20:42.000000000 +0100
+@@ -164,6 +164,10 @@ struct grub_term
+      color is VGA's.  */
+   void (*setcolor) (grub_uint8_t normal_color, grub_uint8_t highlight_color);
+   
++  /* Get the normal color and the highlight color. The format of each
++     color is VGA's.  */
++  void (*getcolor) (grub_uint8_t *normal_color, grub_uint8_t *highlight_color);
++  
+   /* Turn on/off the cursor.  */
+   void (*setcursor) (int on);
+ 
+@@ -197,6 +201,8 @@ void EXPORT_FUNC(grub_cls) (void);
+ void EXPORT_FUNC(grub_setcolorstate) (grub_term_color_state state);
+ void EXPORT_FUNC(grub_setcolor) (grub_uint8_t normal_color,
+ 				 grub_uint8_t highlight_color);
++void EXPORT_FUNC(grub_getcolor) (grub_uint8_t *normal_color,
++				 grub_uint8_t *highlight_color);
+ int EXPORT_FUNC(grub_setcursor) (int on);
+ int EXPORT_FUNC(grub_getcursor) (void);
+ void EXPORT_FUNC(grub_refresh) (void);
+diff -x '*~' -x configure -Nurp ../grub2/kern/term.c ./kern/term.c
+--- ../grub2/kern/term.c	2007-07-22 01:32:26.000000000 +0200
++++ ./kern/term.c	2007-12-23 21:08:10.000000000 +0100
+@@ -230,6 +230,13 @@ grub_setcolor (grub_uint8_t normal_color
+     (grub_cur_term->setcolor) (normal_color, highlight_color);
+ }
+ 
++void
++grub_getcolor (grub_uint8_t *normal_color, grub_uint8_t *highlight_color)
++{
++  if (grub_cur_term->getcolor)
++    (grub_cur_term->getcolor) (normal_color, highlight_color);
++}
++
+ int
+ grub_setcursor (int on)
+ {
+diff -x '*~' -x configure -Nurp ../grub2/normal/menu.c ./normal/menu.c
+--- ../grub2/normal/menu.c	2007-11-10 21:32:32.000000000 +0100
++++ ./normal/menu.c	2007-12-23 21:35:23.000000000 +0100
+@@ -25,6 +25,9 @@
+ #include <grub/env.h>
+ #include <grub/script.h>
+ 
++#define GRUB_COLOR_MENU_NORMAL		0x13
++#define GRUB_COLOR_MENU_HIGHLIGHT	0x1f
++
+ static void
+ draw_border (void)
+ {
+@@ -105,7 +108,8 @@ print_entry (int y, int highlight, grub_
+   grub_ssize_t len;
+   grub_uint32_t *unicode_title;
+   grub_ssize_t i;
+-  
++  grub_uint8_t normal_code, highlight_code;
++
+   title = entry ? entry->title : "";
+   unicode_title = grub_malloc (grub_strlen (title) * sizeof (*unicode_title));
+   if (! unicode_title)
+@@ -121,6 +125,8 @@ print_entry (int y, int highlight, grub_
+       return;
+     }
+   
++  grub_getcolor (&normal_code, &highlight_code);
++  grub_setcolor (GRUB_COLOR_MENU_NORMAL, GRUB_COLOR_MENU_HIGHLIGHT);
+   grub_setcolorstate (highlight
+ 		      ? GRUB_TERM_COLOR_HIGHLIGHT
+ 		      : GRUB_TERM_COLOR_NORMAL);
+@@ -128,7 +134,7 @@ print_entry (int y, int highlight, grub_
+   grub_gotoxy (GRUB_TERM_LEFT_BORDER_X + GRUB_TERM_MARGIN, y);
+ 
+   for (x = GRUB_TERM_LEFT_BORDER_X + GRUB_TERM_MARGIN + 1, i = 0;
+-       x < GRUB_TERM_LEFT_BORDER_X + GRUB_TERM_BORDER_WIDTH - GRUB_TERM_MARGIN;
++       x <= GRUB_TERM_LEFT_BORDER_X + GRUB_TERM_BORDER_WIDTH - GRUB_TERM_MARGIN;
+        i++)
+     {
+       if (i < len
+@@ -155,6 +161,7 @@ print_entry (int y, int highlight, grub_
+     }
+   grub_gotoxy (GRUB_TERM_CURSOR_X, y);
+ 
++  grub_setcolor (normal_code, highlight_code);
+   grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
+   grub_free (unicode_title);
+ }
+@@ -279,6 +286,7 @@ run_menu (grub_menu_t menu, int nested)
+   int first, offset;
+   unsigned long saved_time;
+   int default_entry;
++  grub_uint8_t normal_code, highlight_code;
+   
+   first = 0;
+   
+@@ -301,8 +309,11 @@ run_menu (grub_menu_t menu, int nested)
+ 
+  refresh:
+   grub_setcursor (0);
++  grub_getcolor (&normal_code, &highlight_code);
++  grub_setcolor (GRUB_COLOR_MENU_NORMAL, GRUB_COLOR_MENU_HIGHLIGHT);
+   grub_menu_init_page (nested, 0);
+   print_entries (menu, first, offset);
++  grub_setcolor (normal_code, highlight_code);
+   grub_refresh ();
+ 
+   while (1)
+diff -x '*~' -x configure -Nurp ../grub2/term/efi/console.c ./term/efi/console.c
+--- ../grub2/term/efi/console.c	2007-07-22 01:32:30.000000000 +0200
++++ ./term/efi/console.c	2007-12-23 21:42:35.000000000 +0100
+@@ -260,6 +260,13 @@ grub_console_setcolor (grub_uint8_t norm
+ }
+ 
+ static void
++grub_console_getcolor (grub_uint8_t *normal_color, grub_uint8_t *highlight_color)
++{
++  *normal_color = grub_console_normal_color;
++  *highlight_color = grub_console_highlight_color;
++}
++
++static void
+ grub_console_setcursor (int on)
+ {
+   grub_efi_simple_text_output_interface_t *o;
+@@ -283,6 +290,7 @@ static struct grub_term grub_console_ter
+     .cls = grub_console_cls,
+     .setcolorstate = grub_console_setcolorstate,
+     .setcolor = grub_console_setcolor,
++    .getcolor = grub_console_getcolor,
+     .setcursor = grub_console_setcursor,
+     .flags = 0,
+     .next = 0
+diff -x '*~' -x configure -Nurp ../grub2/term/gfxterm.c ./term/gfxterm.c
+--- ../grub2/term/gfxterm.c	2007-07-22 01:32:30.000000000 +0200
++++ ./term/gfxterm.c	2007-12-23 21:43:40.000000000 +0100
+@@ -848,6 +848,13 @@ grub_virtual_screen_setcolor (grub_uint8
+ }
+ 
+ static void
++grub_virtual_screen_getcolor (grub_uint8_t *normal_color, grub_uint8_t *highlight_color)
++{
++  *normal_color = virtual_screen.fg_color_setting;
++  *highlight_color = virtual_screen.bg_color_setting;
++}
++
++static void
+ grub_gfxterm_setcursor (int on)
+ {
+   if (virtual_screen.cursor_state != on)
+@@ -883,6 +890,7 @@ static struct grub_term grub_video_term 
+     .cls = grub_gfxterm_cls,
+     .setcolorstate = grub_virtual_screen_setcolorstate,
+     .setcolor = grub_virtual_screen_setcolor,
++    .getcolor = grub_virtual_screen_getcolor,
+     .setcursor = grub_gfxterm_setcursor,
+     .refresh = grub_gfxterm_refresh,
+     .flags = 0,
+diff -x '*~' -x configure -Nurp ../grub2/term/i386/pc/console.c ./term/i386/pc/console.c
+--- ../grub2/term/i386/pc/console.c	2007-07-22 01:32:30.000000000 +0200
++++ ./term/i386/pc/console.c	2007-12-23 21:09:59.000000000 +0100
+@@ -117,6 +117,13 @@ grub_console_setcolor (grub_uint8_t norm
+   grub_console_highlight_color = highlight_color;
+ }
+ 
++static void
++grub_console_getcolor (grub_uint8_t *normal_color, grub_uint8_t *highlight_color)
++{
++  *normal_color = grub_console_normal_color;
++  *highlight_color = grub_console_highlight_color;
++}
++
+ static struct grub_term grub_console_term =
+   {
+     .name = "console",
+@@ -132,6 +139,7 @@ static struct grub_term grub_console_ter
+     .cls = grub_console_cls,
+     .setcolorstate = grub_console_setcolorstate,
+     .setcolor = grub_console_setcolor,
++    .getcolor = grub_console_getcolor,
+     .setcursor = grub_console_setcursor,
+     .flags = 0,
+     .next = 0
+diff -x '*~' -x configure -Nurp ../grub2/term/i386/pc/serial.c ./term/i386/pc/serial.c
+--- ../grub2/term/i386/pc/serial.c	2007-11-10 21:23:14.000000000 +0100
++++ ./term/i386/pc/serial.c	2007-12-23 21:41:22.000000000 +0100
+@@ -454,13 +454,6 @@ grub_serial_setcolorstate (const grub_te
+ }
+ 
+ static void
+-grub_serial_setcolor (grub_uint8_t normal_color __attribute__ ((unused)),
+-                      grub_uint8_t highlight_color __attribute__ ((unused)))
+-{
+-  /* FIXME */
+-}
+-
+-static void
+ grub_serial_setcursor (const int on)
+ {
+   if (on)
+@@ -483,7 +476,6 @@ static struct grub_term grub_serial_term
+   .gotoxy = grub_serial_gotoxy,
+   .cls = grub_serial_cls,
+   .setcolorstate = grub_serial_setcolorstate,
+-  .setcolor = grub_serial_setcolor,
+   .setcursor = grub_serial_setcursor,
+   .flags = 0,
+   .next = 0
+diff -x '*~' -x configure -Nurp ../grub2/term/i386/pc/vesafb.c ./term/i386/pc/vesafb.c
+--- ../grub2/term/i386/pc/vesafb.c	2007-07-22 01:32:31.000000000 +0200
++++ ./term/i386/pc/vesafb.c	2007-12-23 21:41:09.000000000 +0100
+@@ -565,13 +565,6 @@ grub_virtual_screen_setcolorstate (grub_
+ }
+ 
+ static void
+-grub_virtual_screen_setcolor (grub_uint8_t normal_color __attribute__ ((unused)),
+-			      grub_uint8_t highlight_color __attribute__ ((unused)))
+-{
+-  /* FIXME */
+-}
+-
+-static void
+ grub_vesafb_setcursor (int on)
+ {
+   if (virtual_screen.cursor_state != on)
+@@ -599,7 +592,6 @@ static struct grub_term grub_vesafb_term
+     .gotoxy = grub_vesafb_gotoxy,
+     .cls = grub_vesafb_cls,
+     .setcolorstate = grub_virtual_screen_setcolorstate,
+-    .setcolor = grub_virtual_screen_setcolor,
+     .setcursor = grub_vesafb_setcursor,
+     .flags = 0,
+     .next = 0
+diff -x '*~' -x configure -Nurp ../grub2/term/i386/pc/vga.c ./term/i386/pc/vga.c
+--- ../grub2/term/i386/pc/vga.c	2007-11-10 19:34:48.000000000 +0100
++++ ./term/i386/pc/vga.c	2007-12-23 21:40:50.000000000 +0100
+@@ -460,13 +460,6 @@ grub_vga_setcolorstate (grub_term_color_
+ }
+ 
+ static void
+-grub_vga_setcolor (grub_uint8_t normal_color __attribute__ ((unused)),
+-		   grub_uint8_t highlight_color __attribute__ ((unused)))
+-{
+-  /* FIXME */
+-}
+-
+-static void
+ grub_vga_setcursor (int on)
+ {
+   if (cursor_state != on)
+@@ -494,7 +487,6 @@ static struct grub_term grub_vga_term =
+     .gotoxy = grub_vga_gotoxy,
+     .cls = grub_vga_cls,
+     .setcolorstate = grub_vga_setcolorstate,
+-    .setcolor = grub_vga_setcolor,
+     .setcursor = grub_vga_setcursor,
+     .flags = 0,
+     .next = 0
+diff -x '*~' -x configure -Nurp ../grub2/term/ieee1275/ofconsole.c ./term/ieee1275/ofconsole.c
+--- ../grub2/term/ieee1275/ofconsole.c	2007-07-22 11:05:11.000000000 +0200
++++ ./term/ieee1275/ofconsole.c	2007-12-23 21:45:11.000000000 +0100
+@@ -129,6 +129,13 @@ grub_ofconsole_setcolor (grub_uint8_t no
+   bgcolor = highlight_color;
+ }
+ 
++static void
++grub_ofconsole_getcolor (grub_uint8_t *normal_color, grub_uint8_t *highlight_color)
++{
++  *normal_color = fgcolor;
++  *highlight_color = bgcolor;
++}
++
+ static int
+ grub_ofconsole_readkey (int *key)
+ {
+@@ -364,6 +371,7 @@ static struct grub_term grub_ofconsole_t
+     .cls = grub_ofconsole_cls,
+     .setcolorstate = grub_ofconsole_setcolorstate,
+     .setcolor = grub_ofconsole_setcolor,
++    .getcolor = grub_ofconsole_getcolor,
+     .setcursor = grub_ofconsole_setcursor,
+     .refresh = grub_ofconsole_refresh,
+     .flags = 0,
+
+--XsQoSWH+UP9D9v3l
+Content-Type: image/png
+Content-Disposition: attachment; filename="colored_menu.png"
+Content-Transfer-Encoding: base64
+
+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
+UWLNl6IfvgAAAABJRU5ErkJggg==
+
+--XsQoSWH+UP9D9v3l--
 
 
