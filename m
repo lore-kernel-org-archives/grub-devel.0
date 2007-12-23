@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J63T4-0007oY-B0
-	for mharc-grub-devel@gnu.org; Sat, 22 Dec 2007 07:28:38 -0500
+	id 1J6Iuk-0001rT-8i
+	for mharc-grub-devel@gnu.org; Sat, 22 Dec 2007 23:58:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J63T3-0007n6-Ho
-	for grub-devel@gnu.org; Sat, 22 Dec 2007 07:28:37 -0500
+	id 1J6Iui-0001pS-Qm
+	for grub-devel@gnu.org; Sat, 22 Dec 2007 23:58:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J63T3-0007mC-1R
-	for grub-devel@gnu.org; Sat, 22 Dec 2007 07:28:37 -0500
+	id 1J6Iue-0001mY-In
+	for grub-devel@gnu.org; Sat, 22 Dec 2007 23:58:11 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J63T2-0007lu-TJ
-	for grub-devel@gnu.org; Sat, 22 Dec 2007 07:28:36 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1J63T2-00038X-VB
-	for grub-devel@gnu.org; Sat, 22 Dec 2007 07:28:37 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 988D03EB23
-	for <grub-devel@gnu.org>; Sat, 22 Dec 2007 13:32:30 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 22 Dec 2007 13:28:35 +0100
-User-Agent: KMail/1.9.4
-References: <1196963148.15804.44.camel@dv> <200712220950.50716.okuji@enbug.org>
-	<20071222112013.GB4788@thorin>
-In-Reply-To: <20071222112013.GB4788@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J6Iue-0001mV-Du
+	for grub-devel@gnu.org; Sat, 22 Dec 2007 23:58:08 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1J6Iue-0007Ja-4L
+	for grub-devel@gnu.org; Sat, 22 Dec 2007 23:58:08 -0500
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 22 Dec 2007 23:58:07 -0500
+Received: from pool-72-82-58-60.rcmdva.east.verizon.net
+	(pool-72-82-58-60.rcmdva.east.verizon.net [72.82.58.60]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Sat, 22 Dec 2007
+	23:58:07 -0500
+Message-ID: <20071222235807.7f3fpatkcgw4w400@webmail.spamcop.net>
+Date: Sat, 22 Dec 2007 23:58:07 -0500
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>, Robert Millan
+	<rmh@aybabtu.com>
+References: <1196963148.15804.44.camel@dv> <200712180357.38552.okuji@enbug.org>
+	<8763yww6mc.fsf@lab.ossystems.com.br>
+	<200712220928.28355.okuji@enbug.org> <20071222111629.GA4788@thorin>
+In-Reply-To: <20071222111629.GA4788@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
 Content-Disposition: inline
-Message-Id: <200712221328.35373.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: 
 Subject: Re: Switching to git?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,20 +53,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Dec 2007 12:28:37 -0000
+X-List-Received-Date: Sun, 23 Dec 2007 04:58:13 -0000
 
-On Saturday 22 December 2007 12:20, Robert Millan wrote:
-> On Sat, Dec 22, 2007 at 09:50:50AM +0100, Yoshinori K. Okuji wrote:
-> > > Finally, things like grub4dos should not be forks, they should be
-> > > branches.  This would give then a better exposure.  CVS branch support
-> > > is pathetic, and the same applies to Subversion, although for
-> > > different reasons.
->
-> What's wrong with Subversion branching ?  Or did you mean merging?
+Quoting Robert Millan <rmh@aybabtu.com>:
 
-Subversion's branches are as stupid as CVS's, because they don't remember what 
-have been merged by themselves.
+> Maybe you find interesting to know that I never use RCS (any of them) merg=
+ing
+> feature at all.  I prefer to extract patches from RCS and manage them myse=
+lf.
+> I often even manage branches by hand as well.
 
-Okuji
+Just to clear any misunderstanding, extracting a patch and applying to =20
+another file is still merging.  Unlike the 3-way merge, the patch =20
+command won't generate a merged file with conflicts that require =20
+manual editing.  But more trivial kinds of merging will happen is the =20
+patch command considers it safe.  Applying a patch cleanly doesn't =20
+guarantee that the resulting file will compile and/or work properly.
+
+Some bugs caused by merging can be avoided like other bugs, i.e. by =20
+using sane programming and testing practices.  Some bugs just need to =20
+be tracked down.  That's just a fact of life.  For instance, some code =20
+could be duplicated in one branch and fixed in another, resulting in =20
+one copy being unfixed.  A patch could introduce a call to a function =20
+that changed its semantic after the base revision of the patch.  Both =20
+can be prevented, but only to a degree.
+
+--=20
+Regards,
+Pavel Roskin
 
 
