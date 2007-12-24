@@ -1,49 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J6igc-0008Tx-LK
-	for mharc-grub-devel@gnu.org; Mon, 24 Dec 2007 03:29:22 -0500
+	id 1J6mut-0006de-HD
+	for mharc-grub-devel@gnu.org; Mon, 24 Dec 2007 08:00:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J6igb-0008SF-Hp
-	for grub-devel@gnu.org; Mon, 24 Dec 2007 03:29:21 -0500
+	id 1J6mur-0006bW-UW
+	for grub-devel@gnu.org; Mon, 24 Dec 2007 08:00:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J6iga-0008Qc-Jg
-	for grub-devel@gnu.org; Mon, 24 Dec 2007 03:29:20 -0500
+	id 1J6mun-0006Vx-Ig
+	for grub-devel@gnu.org; Mon, 24 Dec 2007 08:00:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J6iga-0008QW-DW
-	for grub-devel@gnu.org; Mon, 24 Dec 2007 03:29:20 -0500
-Received: from py-out-1112.google.com ([64.233.166.181])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1J6iga-0008QN-6M
-	for grub-devel@gnu.org; Mon, 24 Dec 2007 03:29:20 -0500
-Received: by py-out-1112.google.com with SMTP id a73so3184829pye.14
-	for <grub-devel@gnu.org>; Mon, 24 Dec 2007 00:29:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=ON+mc351vGLAPoK7pRvqzXtkA85CkK7BUklcCGYKiWI=;
-	b=SPToAlShHmMj/L6usd6iqT0Bffb5+//R2K90NflrkCqUdiyQFPR4ZQelAPEhFdYRi6H+hGqgNMOB+DEsJNah8IRHzIVNpvZDjkDj4aa6bYvMV05D28mQs26qRcaFSWn/lscQP3qHxSfOArTMxGTnZm1ahmW1kOL5Nvk6viPLA6o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=Jxl/aeGZy6t40yJ+cVyrA4oMxjKY0z3f1u3EGS50PqePOxUwJZEcNNJxpPzWMUdOYOiObbLsrHWbuCSMOZbobILZsFy/7kf1KS4vFjlJdcMMA7dwfb789hSvfsL1Smdlu8ymoFuB7lsK4xA8xYrXOHa3VJc+LSDPuLjQ6T4+aME=
-Received: by 10.35.82.16 with SMTP id j16mr5216465pyl.57.1198484959173;
-	Mon, 24 Dec 2007 00:29:19 -0800 (PST)
-Received: by 10.35.76.20 with HTTP; Mon, 24 Dec 2007 00:29:19 -0800 (PST)
-Message-ID: <ca0f59980712240029x20c6430dq9af0617064ecc912@mail.gmail.com>
-Date: Mon, 24 Dec 2007 16:29:19 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20071222121827.GA27503@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J6mum-0006V5-Jg
+	for grub-devel@gnu.org; Mon, 24 Dec 2007 08:00:17 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J6mul-0006nN-70
+	for grub-devel@gnu.org; Mon, 24 Dec 2007 08:00:16 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J6muj-0003zO-2c
+	for grub-devel@gnu.org; Mon, 24 Dec 2007 14:00:13 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1J6muP-00066C-1G
+	for grub-devel@gnu.org; Mon, 24 Dec 2007 13:59:53 +0100
+Date: Mon, 24 Dec 2007 13:59:53 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20071224125952.GA23228@thorin>
+References: <ca0f59980712231152n2b4ff96bjf13c8a05de04f527@mail.gmail.com>
+	<ca0f59980712231204y61340ba6jb2c82e8fe051dfe8@mail.gmail.com>
+	<20071223214851.GB28105@thorin>
+	<ca0f59980712232040o6e612ecdr8cf1cb4b1a8fa87e@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-References: <20071216153046.GA11912@thorin> <87prx5nwd5.fsf@xs4all.nl>
-	<1197915991.2541.3.camel@dv> <20071220173607.GA20508@thorin>
-	<8763ysyoyf.fsf@xs4all.nl> <20071221180405.GA14997@thorin>
-	<20071221205431.GA31264@thorin>
-	<ca0f59980712212028q7718e771y2ca2057c03bfdec8@mail.gmail.com>
-	<20071222121827.GA27503@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: embedding filesystems in core image (Re: moving ata
-	initialisation to a command)
+In-Reply-To: <ca0f59980712232040o6e612ecdr8cf1cb4b1a8fa87e@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] cpio and tar filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,43 +53,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Dec 2007 08:29:21 -0000
+X-List-Received-Date: Mon, 24 Dec 2007 13:00:22 -0000
 
-On Dec 22, 2007 8:18 PM, Robert Millan <rmh@aybabtu.com> wrote:
->
-> Here's a new patch, with some cleanup.  The main difference is that memdisk.c
-> doesn't include any arch-specific code.
->
-> I've spotted a memory management problem.  The memdisk image, at the location
-> that it's usually uncompressed, tends to collide with the payload loading
-> region (grub_os_area_{addr,size}).
->
-> I'm not sure what would be a good solution to this.  Perhaps we could copy it
-> to dynamic memory in grub_memdisk_init() ?  However, if user plays with payload
-> images without booting them, and then loads memdisk.mod manually, things could
-> break.
->
-> Although, embedding a memdisk image without embedding memdisk.mod is kind of
-> silly;  perhaps grub-mkimage shouldn't allow it.
->
-> What do you think?
+On Mon, Dec 24, 2007 at 12:40:06PM +0800, Bean wrote:
+> On Dec 24, 2007 5:48 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> >Perhaps it'd be a good idea to move the arch-independant part of
+> >grub_emu_SOURCES to common.rmk (as grub_emu_SOURCES += foo), to avoid
+> >having to update all the files so often ...
+> 
+> yes, but i think it should be in a separate patch.
 
- I think you can copy the memdisk to the end of memory, and in
-grub_machine_init, make sure to exclude this area:
+Agreed.
 
-	grub_mm_init_region ((void *) (grub_os_area_addr + grub_os_area_size),
-			     quarter);
+> > Btw, this line seems to be the same on both cases.  It can be moved out of
+> > `if (data->mode == MODE_BCPIO)' to save some space?
+> >
+> 
+> In fact, it's not the same, in the first case, hd is of type
+> HEAD_BCPIO, while in the second case, hd is of type HEAD_USTAR.The two
+> structure has different size.
 
-->
+Ah, right.
 
-	grub_mm_init_region ((void *) (grub_os_area_addr + grub_os_area_size),
-			     quarter - memdisk_size);
+> > > +      if (hd.namesize & 1)
+> > > +        hd.namesize++;
+> > > [...]
+> > > +      if (data->size & 1)
+> > > +        (*ofs)++;
+> >
+> > I find this confusing.  AFAICT `hd.namesize == 1' would archieve the same and
+> > seems to be more consistent with your use of this variable as a counter.
+> >
+> When the name size is odd number, cpio pad another byte to make it
+> word align, and the same apply to file size. However, I want to keep
+> the original file size, so it use (*ofs)++ instead of data->size++.
 
-I also recommend to add a variable grub_memdisk_image_base in
-startup.S, normally, this value will be zero, but loader like
-lnxboot.S can set it to the address of the external initrd image.
+Ok.
+
+> > Are you sure these are still needed?  We have a few modules that use them but
+> > AFAIK are not necessary at this time.
+> 
+> This is needed, the my_mod variable is used to stored the module
+> pointer, and we need it to increase the module reference when a file
+> is opened, so that the modules can't be unloaded.
+> 
+> Here is the new patch.
+> 
+> 2007-12-24  Bean  <bean123ch@gmail.com>
+> 
+> 	* conf/common.rmk (pkgdata_MODULES): Add cpio.mod.
+> 	(cpio_mod_SOURCES): New variable.
+> 	(cpio_mod_CFLAGS): Likewise.
+> 	(cpio_mod_LDFLAGS): Likewise.
+> 
+> 	* fs/cpio.c: New file.
+> 
+> 	* conf/i386-pc.rmk (grub_emu_SOURCES): Add cpio.c.
+> 
+> 	* conf/i386-efi.rmk (grub_emu_SOURCES): Likewise.
+> 
+> 	* conf/i386-linuxbios.rmk (grub_emu_SOURCES): Likewise.
+> 
+> 	* conf/powerpc-ieee1275.rmk (grub_emu_SOURCES): Likewise.
+
+Looks good to me.  If nobody has any objection, I'll check this in.
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
