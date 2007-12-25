@@ -1,37 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J6tFz-0001ov-PA
-	for mharc-grub-devel@gnu.org; Mon, 24 Dec 2007 14:46:35 -0500
+	id 1J75oT-0008IE-Vk
+	for mharc-grub-devel@gnu.org; Tue, 25 Dec 2007 04:11:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J6tFy-0001oe-FX
-	for grub-devel@gnu.org; Mon, 24 Dec 2007 14:46:34 -0500
+	id 1J75oS-0008GN-K1
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 04:11:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J6tFx-0001oE-4y
-	for grub-devel@gnu.org; Mon, 24 Dec 2007 14:46:33 -0500
+	id 1J75oQ-0008Do-Rt
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 04:11:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J6tFw-0001o5-Uw
-	for grub-devel@gnu.org; Mon, 24 Dec 2007 14:46:33 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1J6tFw-0002FZ-Na
-	for grub-devel@gnu.org; Mon, 24 Dec 2007 14:46:32 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 132CE3EB23
-	for <grub-devel@gnu.org>; Mon, 24 Dec 2007 20:50:36 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J75oQ-0008Dj-Pl
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 04:10:58 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J75oQ-0007AE-Mj
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 04:10:58 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J75oO-0005dN-Mq
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 10:10:57 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1J75o9-0002wl-4H
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 10:10:41 +0100
+Date: Tue, 25 Dec 2007 10:10:41 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 24 Dec 2007 20:46:29 +0100
-User-Agent: KMail/1.9.4
-References: <20071223210936.GA27776@thorin>
-In-Reply-To: <20071223210936.GA27776@thorin>
+Message-ID: <20071225091041.GA10985@thorin>
+References: <20071223191115.GA9991@thorin> <200712242041.07626.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200712242046.29638.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] colored menu
+In-Reply-To: <200712242041.07626.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] unifont.hex processing
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,33 +50,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Dec 2007 19:46:34 -0000
+X-List-Received-Date: Tue, 25 Dec 2007 09:11:00 -0000
 
-On Sunday 23 December 2007 22:09, Robert Millan wrote:
-> This patch adds a nice looking colored menu like the one you'd obtain on
-> GRUB Legacy with "color cyan/blue white/blue" command.  Screenshot is
-> attached as well.
->
-> A pair of notes:
->
->   - The *_setcolor function stubs are being removed from some terminals
->   because grub_setcolor() from kernel already skips undefined *_setcolor
->   implementations so there's no need for an empty stub.  In fact, not
-> needed for this patch but adds confusion (I had to inspect all them to see
-> if *_getcolor() had to be added).
->
->   - I know that hardcoding colors is not so nice, but I was unsure how
-> would the selection interface have to look like (and lacking time to
-> implement it), and in comparison with defaulting to hardcoded 0x07 (grey on
-> black) I see it as an improvement.
+On Mon, Dec 24, 2007 at 08:41:07PM +0100, Yoshinori K. Okuji wrote:
+> On Sunday 23 December 2007 20:11, Robert Millan wrote:
+> > This adds unifont.hex processing to the build system, when ever that file
+> > is found, and generates/installs common pff files as detailed in
+> > http://grub.enbug.org/gfxterm
+> 
+> This looks good to me. Please go ahead.
 
-I still prefer to keep the default as it is. I like that a user (or a 
-distributor) would modify the colors in grub.cfg.
+Committed.
 
-Anyway, this will be a temporary hack, right? I'd love to see a fancier 
-interface built in. Mmh, I really need to allocate time to implement one...
+-- 
+Robert Millan
 
-Okuji
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
