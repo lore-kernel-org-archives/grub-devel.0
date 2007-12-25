@@ -1,46 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J77ma-0007iF-5p
-	for mharc-grub-devel@gnu.org; Tue, 25 Dec 2007 06:17:12 -0500
+	id 1J77sa-0004qY-Jt
+	for mharc-grub-devel@gnu.org; Tue, 25 Dec 2007 06:23:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J77mX-0007hX-PW
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:17:09 -0500
+	id 1J77sZ-0004p7-88
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:23:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J77mW-0007h3-S0
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:17:09 -0500
+	id 1J77sX-0004mT-EO
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:23:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J77mW-0007h0-PP
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:17:08 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J77mW-0003LW-Cp
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:17:08 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J77mU-0005nL-Ou
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 12:17:07 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1J77mB-0006d4-EP
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 12:16:47 +0100
-Date: Tue, 25 Dec 2007 12:16:47 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J77sX-0004m8-1t
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:23:21 -0500
+Received: from relais.videotron.ca ([24.201.245.36])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <francisgendreau@videotron.ca>) id 1J77sW-0005Gd-Jf
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:23:20 -0500
+MIME-version: 1.0
+Content-transfer-encoding: 7BIT
+Content-type: text/plain; CHARSET=US-ASCII
+Received: from [192.168.0.2] ([66.130.161.69]) by VL-MO-MR003.ip.videotron.ca
+	(Sun Java(tm) System Messaging Server 6.3-4.01 (built Aug  3 2007;
+	32bit))
+	with ESMTP id <0JTL00AGLRMW1N40@VL-MO-MR003.ip.videotron.ca> for
+	grub-devel@gnu.org; Tue, 25 Dec 2007 06:23:20 -0500 (EST)
+From: Francis Gendreau <francisgendreau@videotron.ca>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071225111647.GB22389@thorin>
-References: <20071223210936.GA27776@thorin>
-	<200712242046.29638.okuji@enbug.org>
-	<20071225092618.GB10985@thorin>
-	<200712251127.56197.okuji@enbug.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <200712251127.56197.okuji@enbug.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] colored menu
+In-reply-to: <20071225110756.GA22389@thorin>
+References: <1198575687.6484.25.camel@latsun.main.fg>
+	<20071225110756.GA22389@thorin>
+Date: Tue, 25 Dec 2007 06:23:13 -0500
+Message-id: <1198581793.6484.30.camel@latsun.main.fg>
+X-Mailer: Evolution 2.8.1.1 FreeBSD GNOME Team Port
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: Failed to build grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,29 +44,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Dec 2007 11:17:10 -0000
+X-List-Received-Date: Tue, 25 Dec 2007 11:23:23 -0000
 
-On Tue, Dec 25, 2007 at 11:27:56AM +0100, Yoshinori K. Okuji wrote:
-> > > Anyway, this will be a temporary hack, right?
-> >
-> > No, not really.  That patch will be necessary when colors can be modified
-> > in grub.cfg, too.  The only difference will be that it'll only act based on
-> > user input.
-> >
-> > I plan to implement user input too, just not right now.  In the meantime
-> > it'd be nice to have this feature in CVS.  If you like 0x07 / 0x70 more
-> > than 0x13 / 0x1f, we can have that as default so that distributors (/me
-> > puts debian hat) can change it easily?
+On Tue, 2007-12-25 at 12:07 +0100, Robert Millan wrote:
+> On Tue, Dec 25, 2007 at 04:41:27AM -0500, Francis Gendreau wrote:
+> >             GNU assembler 2.15 [FreeBSD] 2004-05-23
+> > [...]
+> > gcc -Iboot/i386/pc -I./boot/i386/pc -I. -Iinclude -I./include -Wall -W
+> > -DASM_FILE=1  -nostdinc -fno-builtin -m32 -MD -c -o
+> > lnxboot_img-boot_i386_pc_lnxboot.o boot/i386/pc/lnxboot.S
+> > lnxboot.S: Assembler messages:
+> > lnxboot.S:49: Error: `0x200+data_start - data_next(%ebx,%eax)' is not a
+> > valid 16 bit base/index expression
+> > lnxboot.S:264: Error: `(%esi,%eax)' is not a valid 16 bit base/index
+> > expression
+> > lnxboot.S:265: Error: `(%edi,%eax)' is not a valid 16 bit base/index
+> > expression
+> > gmake: *** [lnxboot_img-boot_i386_pc_lnxboot.o] Error 1
+> > 
+> > I hope someone here may have a clue how to fix the problem. I ignore
+> > almost everything about the Assembly language.
 > 
-> It is okay for me.
+> I don't see anything wrong in the code (`(%esi,%eax)' is indeed not a valid
+> 16 bit base/index, but it AFAICT it isn't meant to be).
+> 
+> However, your binutils are a bit old.  Perhaps this is a bug they fixed ?
+> 
+> Anyway, maybe this solves the problem for you:
+> 
+> +       .code32
+>         leal    0x200 + data_start - data_next(%ebx,%eax), %eax
+> +       .code16
+> 
+> (please report if it does)
+> 
+Yes it did, thanks!
 
-Ok, committed.
+I continue to upgrade my applications, like bison, it seems to misbehave
+on the normal/parser.y file on '%' character.
 
--- 
-Robert Millan
+Have a happy year! (in advance)
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Francis
+
+
+
 
 
