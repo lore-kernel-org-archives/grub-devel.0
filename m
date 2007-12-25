@@ -1,37 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J78Jv-0003M9-4W
-	for mharc-grub-devel@gnu.org; Tue, 25 Dec 2007 06:51:39 -0500
+	id 1J7FMC-0000ZQ-5s
+	for mharc-grub-devel@gnu.org; Tue, 25 Dec 2007 14:22:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J78Jt-0003Lz-KV
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:51:37 -0500
+	id 1J7FM9-0000YV-S0
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 14:22:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J78Jt-0003Lf-8A
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:51:37 -0500
+	id 1J7FM8-0000X4-8J
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 14:22:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J78Jt-0003Lb-00
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:51:37 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1J78Js-0001z3-IE
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 06:51:36 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id D163D3EB23
-	for <grub-devel@gnu.org>; Tue, 25 Dec 2007 12:55:42 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 25 Dec 2007 12:51:35 +0100
-User-Agent: KMail/1.9.4
-References: <200710141556.22613.plr.vincent@gmail.com>
-In-Reply-To: <200710141556.22613.plr.vincent@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J7FM7-0000Wh-Pz
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 14:22:23 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J7FM7-0003BR-Lg
+	for grub-devel@gnu.org; Tue, 25 Dec 2007 14:22:23 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1J7FM2-0006Pn-BC; Tue, 25 Dec 2007 20:22:19 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1J7FLa-0001iG-84; Tue, 25 Dec 2007 20:21:50 +0100
+Date: Tue, 25 Dec 2007 20:21:50 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: Philipp Kern <pkern@debian.org>
+Message-ID: <20071225192150.GA6546@thorin>
+References: <20071222194111.GA8254@durotan.0x539.de>
+	<20071225093241.GA12060@thorin>
+	<200712251129.58555.okuji@enbug.org>
+	<20071225105247.GB21880@thorin>
+	<20071225120612.GA16779@durotan.0x539.de>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Message-Id: <200712251251.35371.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [non-finalised patch] reiserfs handling
+In-Reply-To: <20071225120612.GA16779@durotan.0x539.de>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: grub-devel@gnu.org, 457491@bugs.debian.org,
+	"Yoshinori K. Okuji" <okuji@enbug.org>
+Subject: Re: Fwd: grub2: FTBFS on powerpc (__floatundisf in ls is not
+	defined)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,14 +57,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Dec 2007 11:51:37 -0000
+X-List-Received-Date: Tue, 25 Dec 2007 19:22:26 -0000
 
-On Sunday 14 October 2007 15:56, Vincent Pelletier wrote:
-> Attached is my work on reiserfs handling.
+On Tue, Dec 25, 2007 at 01:06:12PM +0100, Philipp Kern wrote:
+> On Tue, Dec 25, 2007 at 11:52:47AM +0100, Robert Millan wrote:
+> > Philipp, I'm attaching a patch for the __floatundisf.  There might be others,
+> > though.  Please, could you check and report ?
+> 
+> With the patch applied, on Debian Lenny:
+> 
+> cc -o kernel.elf kernel_elf-kern_powerpc_ieee1275_crt0.o kernel_elf-kern_powerpc_ieee1275_cmain.o kernel_elf-kern_ieee1275_ieee1275.o kernel_elf-kern_main.o kernel_elf-kern_device.o kernel_elf-kern_disk.o kernel_elf-kern_dl.o kernel_elf-kern_err.o kernel_elf-kern_file.o kernel_elf-kern_fs.o kernel_elf-kern_misc.o kernel_elf-kern_mm.o kernel_elf-kern_loader.o kernel_elf-kern_rescue.o kernel_elf-kern_term.o kernel_elf-kern_powerpc_ieee1275_init.o kernel_elf-term_ieee1275_ofconsole.o kernel_elf-kern_powerpc_ieee1275_openfw.o kernel_elf-disk_ieee1275_ofdisk.o kernel_elf-kern_parser.o kernel_elf-kern_partition.o kernel_elf-kern_env.o kernel_elf-kern_powerpc_dl.o kernel_elf-kernel_elf_symlist.o kernel_elf-kern_powerpc_cache.o  -nostdlib -static-libgcc -lgcc -Wl,-N,-S,-Ttext,0x10000,-Bstatic
+> kernel_elf-kernel_elf_symlist.o:(.data+0x584): undefined reference to `__make_dp'
+> kernel_elf-kernel_elf_symlist.o:(.data+0x58c): undefined reference to `__make_fp'
+> kernel_elf-kernel_elf_symlist.o:(.data+0x5bc): undefined reference to `__pack_d'
+> kernel_elf-kernel_elf_symlist.o:(.data+0x5c4): undefined reference to `__pack_f'
+> kernel_elf-kernel_elf_symlist.o:(.data+0x5dc): undefined reference to `__thenan_df'
+> kernel_elf-kernel_elf_symlist.o:(.data+0x5e4): undefined reference to `__thenan_sf'
+> kernel_elf-kernel_elf_symlist.o:(.data+0x5fc): undefined reference to `__unpack_d'
+> kernel_elf-kernel_elf_symlist.o:(.data+0x604): undefined reference to `__unpack_f'
 
-Has anybody tried his patch? If you have reiserfs, please test it and let me 
-know the result. I am willing to clean up his patch and commit it.
+Are those provided by libgcc on powerpc?
 
-Okuji
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
