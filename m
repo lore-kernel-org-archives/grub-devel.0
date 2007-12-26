@@ -1,47 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J7UCW-0001m6-Kd
-	for mharc-grub-devel@gnu.org; Wed, 26 Dec 2007 06:13:28 -0500
+	id 1J7d0R-0004wP-Nn
+	for mharc-grub-devel@gnu.org; Wed, 26 Dec 2007 15:37:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J7UCU-0001hZ-9c
-	for grub-devel@gnu.org; Wed, 26 Dec 2007 06:13:26 -0500
+	id 1J7d0Q-0004wC-RK
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 15:37:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J7UCR-0001cz-35
-	for grub-devel@gnu.org; Wed, 26 Dec 2007 06:13:25 -0500
+	id 1J7d0P-0004w0-52
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 15:37:34 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J7UCQ-0001cs-VX
-	for grub-devel@gnu.org; Wed, 26 Dec 2007 06:13:23 -0500
-Received: from py-out-1112.google.com ([64.233.166.181])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1J7UCQ-0004WC-Rv
-	for grub-devel@gnu.org; Wed, 26 Dec 2007 06:13:22 -0500
-Received: by py-out-1112.google.com with SMTP id a73so4994201pye.14
-	for <grub-devel@gnu.org>; Wed, 26 Dec 2007 03:13:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=Y8gdrp19iqKN/ODEwuXh/DB//5gwj7lePClMdT2D2qE=;
-	b=YBmcBIqT/TB6AGlhu/lDSBRGyX++jF2O8O0V63IXCQGNU09gIhUj0Zu7xChIBoV6dVW3B0BNex9v8AU8ZQN7ISzoF16NZJ0jRZmMVpvFOQ7BKhIbslYWT+ebIv2z8iO1NqhWDaUhC3aiiAqCTaeszPyRzd1D3s3HJlKfFg3M1QE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=S/Nen3XjIiwUvnVl9c6RrqbjVDIlS4IjW736CdmtpoArKQqXhiuRwEka048DVHEG+Lk1O4yqqXwCHMLUDCTluDl1m0ZTFAdMCk2WqDNLJXEer/gpUDjzgcSjeM9ovMN4qR4vDpFuJDcO4KhIdmiBqBi8kNmKGAwrMAozCUTrEII=
-Received: by 10.35.87.8 with SMTP id p8mr8101912pyl.16.1198667602234;
-	Wed, 26 Dec 2007 03:13:22 -0800 (PST)
-Received: by 10.35.76.20 with HTTP; Wed, 26 Dec 2007 03:13:22 -0800 (PST)
-Message-ID: <ca0f59980712260313j62600cd3o70a4583cf67ed26e@mail.gmail.com>
-Date: Wed, 26 Dec 2007 19:13:22 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20071226071732.GB8632@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J7d0P-0004vx-1n
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 15:37:33 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1J7d0O-00089b-K8
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 15:37:32 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1J7cvP-0005AB-1h
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 20:32:23 +0000
+Received: from adsl-69-234-176-68.dsl.irvnca.pacbell.net ([69.234.176.68])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 26 Dec 2007 20:32:23 +0000
+Received: from wa1ter by adsl-69-234-176-68.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 26 Dec 2007 20:32:23 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Wed, 26 Dec 2007 12:26:03 -0800
+Organization: none
+Message-ID: <fkudco$440$1@ger.gmane.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <1198575687.6484.25.camel@latsun.main.fg>
-	<20071225110756.GA22389@thorin>
-	<1198581793.6484.30.camel@latsun.main.fg>
-	<ca0f59980712250337x6012cfd1ia451d39f21e69522@mail.gmail.com>
-	<20071226071732.GB8632@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Failed to build grub2
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-176-68.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2007122605)
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Some grub2 problems/questions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,54 +52,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Dec 2007 11:13:26 -0000
+X-List-Received-Date: Wed, 26 Dec 2007 20:37:35 -0000
 
-On Dec 26, 2007 3:17 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Tue, Dec 25, 2007 at 07:37:04PM +0800, Bean wrote:
-> >
-> > I use the 32-bit address to save space, maybe your compiler doesn't
-> > support it. anyway, you can try the following transformation:
-> >
-> > leal  0x200 + data_start - data_next(%ebx,%eax), %eax
-> >
-> > ->
-> >
-> > addl %ebx, %eax
-> > addl $(0x200 + data_start - data_next), %eax
-> >
-> > -----------
-> >
-> > leal  (%esi, %eax), %esi
-> > leal  (%edi, %eax), %edi
-> >
-> > ->
-> >
-> > addl %eax, %esi
-> > addl %eax, %edi
->
-> I think it has more to do with the op being "leal" instead of "leaw" than
-> with the addressing argument having 3 members.
+Hi grub group.
 
-It's a trick to do fast arithmetic using the 32-bit address mode, for example,
+Beginning with the commits of 2007-10-31 my two Athlon machines won't
+work properly with grub2, and I'd like to find out why.
 
-leal    10 (%ebx, %eax, 4) , %ecx
+The first machine has two ordinary PATA drives on a VIA 8235 controller
+and grub2 complains that the firmware is tainted.  Grub2 will use (ata1)
+okay and lists all the partitions, but for the second drive grub2 will
+print only (ata2) without listing any partitions.
 
-means
+The other Athlon machine has one PATA drive on a VIA 8235 controller
+and one SATA drive on a Promise controller.  This machine makes it
+through grub_ata_dumpinfo for both disks but then it hangs forever
+without printing anything else.
 
-%ecx = %ebx + %eax * 4 + 10
+As of today, 2007-12-26, should I expect grub2 to work properly in
+these two machines?  Any debugging hints?
 
-But some assembler might not allow to use 32-bit address in 16-bit
-mode, so you can follow the slow path, for example,
+Thanks!
 
-movl   %eax, %ecx
-shll    $2, %ecx
-addl   %ebx, %ecx
-addl   $10, %ecx
 
-The two code segment will get the same result, but the second one
-doesn't use 32-bit address , so it wouldn't trigger an error.
 
--- 
-Bean
+
 
 
