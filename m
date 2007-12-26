@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J7FMC-0000ZQ-5s
-	for mharc-grub-devel@gnu.org; Tue, 25 Dec 2007 14:22:28 -0500
+	id 1J7QUv-0004Zw-TA
+	for mharc-grub-devel@gnu.org; Wed, 26 Dec 2007 02:16:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J7FM9-0000YV-S0
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 14:22:25 -0500
+	id 1J7QUu-0004YH-9y
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 02:16:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J7FM8-0000X4-8J
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 14:22:25 -0500
+	id 1J7QUr-0004Rz-2h
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 02:16:11 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J7FM7-0000Wh-Pz
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 14:22:23 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J7QUq-0004Rn-On
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 02:16:08 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J7FM7-0003BR-Lg
-	for grub-devel@gnu.org; Tue, 25 Dec 2007 14:22:23 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J7QUq-0004IR-MO
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 02:16:08 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1J7FM2-0006Pn-BC; Tue, 25 Dec 2007 20:22:19 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J7QUn-00008U-1R
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 08:16:07 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1J7FLa-0001iG-84; Tue, 25 Dec 2007 20:21:50 +0100
-Date: Tue, 25 Dec 2007 20:21:50 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1J7QUL-0002H1-AU
+	for grub-devel@gnu.org; Wed, 26 Dec 2007 08:15:37 +0100
+Date: Wed, 26 Dec 2007 08:15:37 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: Philipp Kern <pkern@debian.org>
-Message-ID: <20071225192150.GA6546@thorin>
-References: <20071222194111.GA8254@durotan.0x539.de>
-	<20071225093241.GA12060@thorin>
-	<200712251129.58555.okuji@enbug.org>
-	<20071225105247.GB21880@thorin>
-	<20071225120612.GA16779@durotan.0x539.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20071226071537.GA8632@thorin>
+References: <1198575687.6484.25.camel@latsun.main.fg>
+	<20071225110756.GA22389@thorin>
+	<1198581793.6484.30.camel@latsun.main.fg>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20071225120612.GA16779@durotan.0x539.de>
+In-Reply-To: <1198581793.6484.30.camel@latsun.main.fg>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,10 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: grub-devel@gnu.org, 457491@bugs.debian.org,
-	"Yoshinori K. Okuji" <okuji@enbug.org>
-Subject: Re: Fwd: grub2: FTBFS on powerpc (__floatundisf in ls is not
-	defined)
+Subject: Re: Failed to build grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,26 +52,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Dec 2007 19:22:26 -0000
+X-List-Received-Date: Wed, 26 Dec 2007 07:16:12 -0000
 
-On Tue, Dec 25, 2007 at 01:06:12PM +0100, Philipp Kern wrote:
-> On Tue, Dec 25, 2007 at 11:52:47AM +0100, Robert Millan wrote:
-> > Philipp, I'm attaching a patch for the __floatundisf.  There might be others,
-> > though.  Please, could you check and report ?
-> 
-> With the patch applied, on Debian Lenny:
-> 
-> cc -o kernel.elf kernel_elf-kern_powerpc_ieee1275_crt0.o kernel_elf-kern_powerpc_ieee1275_cmain.o kernel_elf-kern_ieee1275_ieee1275.o kernel_elf-kern_main.o kernel_elf-kern_device.o kernel_elf-kern_disk.o kernel_elf-kern_dl.o kernel_elf-kern_err.o kernel_elf-kern_file.o kernel_elf-kern_fs.o kernel_elf-kern_misc.o kernel_elf-kern_mm.o kernel_elf-kern_loader.o kernel_elf-kern_rescue.o kernel_elf-kern_term.o kernel_elf-kern_powerpc_ieee1275_init.o kernel_elf-term_ieee1275_ofconsole.o kernel_elf-kern_powerpc_ieee1275_openfw.o kernel_elf-disk_ieee1275_ofdisk.o kernel_elf-kern_parser.o kernel_elf-kern_partition.o kernel_elf-kern_env.o kernel_elf-kern_powerpc_dl.o kernel_elf-kernel_elf_symlist.o kernel_elf-kern_powerpc_cache.o  -nostdlib -static-libgcc -lgcc -Wl,-N,-S,-Ttext,0x10000,-Bstatic
-> kernel_elf-kernel_elf_symlist.o:(.data+0x584): undefined reference to `__make_dp'
-> kernel_elf-kernel_elf_symlist.o:(.data+0x58c): undefined reference to `__make_fp'
-> kernel_elf-kernel_elf_symlist.o:(.data+0x5bc): undefined reference to `__pack_d'
-> kernel_elf-kernel_elf_symlist.o:(.data+0x5c4): undefined reference to `__pack_f'
-> kernel_elf-kernel_elf_symlist.o:(.data+0x5dc): undefined reference to `__thenan_df'
-> kernel_elf-kernel_elf_symlist.o:(.data+0x5e4): undefined reference to `__thenan_sf'
-> kernel_elf-kernel_elf_symlist.o:(.data+0x5fc): undefined reference to `__unpack_d'
-> kernel_elf-kernel_elf_symlist.o:(.data+0x604): undefined reference to `__unpack_f'
+On Tue, Dec 25, 2007 at 06:23:13AM -0500, Francis Gendreau wrote:
+> On Tue, 2007-12-25 at 12:07 +0100, Robert Millan wrote:
+> > On Tue, Dec 25, 2007 at 04:41:27AM -0500, Francis Gendreau wrote:
+> > >             GNU assembler 2.15 [FreeBSD] 2004-05-23
+> > > [...]
+> > > gcc -Iboot/i386/pc -I./boot/i386/pc -I. -Iinclude -I./include -Wall -W
+> > > -DASM_FILE=1  -nostdinc -fno-builtin -m32 -MD -c -o
+> > > lnxboot_img-boot_i386_pc_lnxboot.o boot/i386/pc/lnxboot.S
+> > > lnxboot.S: Assembler messages:
+> > > lnxboot.S:49: Error: `0x200+data_start - data_next(%ebx,%eax)' is not a
+> > > valid 16 bit base/index expression
+> > > lnxboot.S:264: Error: `(%esi,%eax)' is not a valid 16 bit base/index
+> > > expression
+> > > lnxboot.S:265: Error: `(%edi,%eax)' is not a valid 16 bit base/index
+> > > expression
+> > > gmake: *** [lnxboot_img-boot_i386_pc_lnxboot.o] Error 1
+> > > 
+> > > I hope someone here may have a clue how to fix the problem. I ignore
+> > > almost everything about the Assembly language.
+> > 
+> > I don't see anything wrong in the code (`(%esi,%eax)' is indeed not a valid
+> > 16 bit base/index, but it AFAICT it isn't meant to be).
+> > 
+> > However, your binutils are a bit old.  Perhaps this is a bug they fixed ?
+> > 
+> > Anyway, maybe this solves the problem for you:
+> > 
+> > +       .code32
+> >         leal    0x200 + data_start - data_next(%ebx,%eax), %eax
+> > +       .code16
+> > 
+> > (please report if it does)
+> > 
+> Yes it did, thanks!
 
-Are those provided by libgcc on powerpc?
+You mean upgrading binutils, or appliing my suggested change?
+
+> I continue to upgrade my applications, like bison, it seems to misbehave
+> on the normal/parser.y file on '%' character.
+
+Can you give more details?  Perhaps it'd make sense to work around it.
 
 -- 
 Robert Millan
