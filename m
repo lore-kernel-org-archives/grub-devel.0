@@ -1,51 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J7qaO-0002OG-KH
-	for mharc-grub-devel@gnu.org; Thu, 27 Dec 2007 06:07:36 -0500
+	id 1J7wcg-0001Tu-GT
+	for mharc-grub-devel@gnu.org; Thu, 27 Dec 2007 12:34:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J7qaN-0002Nr-H2
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:07:35 -0500
+	id 1J7wce-0001TM-Iz
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 12:34:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J7qaM-0002NZ-Vf
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:07:35 -0500
+	id 1J7wcb-0001T4-31
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 12:34:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J7qaM-0002NP-S1
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:07:34 -0500
-Received: from py-out-1112.google.com ([64.233.166.179])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1J7qaM-0003xv-NQ
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:07:34 -0500
-Received: by py-out-1112.google.com with SMTP id a73so6068096pye.14
-	for <grub-devel@gnu.org>; Thu, 27 Dec 2007 03:07:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=ceCRwBhTO2E1hVEOrCpET45YOxFZUg1rLrUuhNq3ryA=;
-	b=Q/Zv5A4wi+oQhoYjKmxNwDS1W3hfvl98a/NduNepo3pXcma62zW/akUXgwnBpckDsztMIzmRY46w6FRTpO7Z76McfpNinKYvZpmSsX25OOKOATvP5Kaw4dTM5h8GREEvEWRXAFTSe82++9hZU7BwSI0cycosvYsNiM7y8mwAeDI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=Yj2gqOYSCWTe1sgrwrb20Uni3B+WGne7gZgsyFhFbsq17IyzwT+uVQ9qso6WG4agd0Iy5jxZ1YaAd7CrGIrvGKPAzCjjNyCTvQlxcBiX8H1+VBhAifj/oVObE/fxHYSl7pci+3ErhPpyilYPHoeOWIRVG3S7a7rSNobZzWCsJ+k=
-Received: by 10.35.84.9 with SMTP id m9mr9465807pyl.6.1198753653654;
-	Thu, 27 Dec 2007 03:07:33 -0800 (PST)
-Received: by 10.35.76.20 with HTTP; Thu, 27 Dec 2007 03:07:33 -0800 (PST)
-Message-ID: <ca0f59980712270307s51b099d8q84b26b2740148348@mail.gmail.com>
-Date: Thu, 27 Dec 2007 19:07:33 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20071227110029.GA32072@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J7wcb-0001T1-0J
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 12:34:17 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1J7wca-0005fg-Lm
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 12:34:16 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1J7wcI-0006o3-PO
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 17:33:58 +0000
+Received: from adsl-69-234-176-68.dsl.irvnca.pacbell.net ([69.234.176.68])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 27 Dec 2007 17:33:58 +0000
+Received: from wa1ter by adsl-69-234-176-68.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 27 Dec 2007 17:33:58 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Thu, 27 Dec 2007 09:33:58 -0800
+Organization: none
+Message-ID: <fl0nlt$s1j$1@ger.gmane.org>
+References: <fkudco$440$1@ger.gmane.org> <20071227100553.GB30225@thorin>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <1198575687.6484.25.camel@latsun.main.fg>
-	<20071225110756.GA22389@thorin>
-	<1198581793.6484.30.camel@latsun.main.fg>
-	<ca0f59980712250337x6012cfd1ia451d39f21e69522@mail.gmail.com>
-	<20071226071732.GB8632@thorin>
-	<ca0f59980712260313j62600cd3o70a4583cf67ed26e@mail.gmail.com>
-	<20071227095705.GA30225@thorin>
-	<ca0f59980712270243o7a7381cdl7ec9e27256e7a9fc@mail.gmail.com>
-	<20071227110029.GA32072@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Failed to build grub2
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-176-68.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2007122706)
+In-Reply-To: <20071227100553.GB30225@thorin>
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Some grub2 problems/questions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,20 +54,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Dec 2007 11:07:35 -0000
+X-List-Received-Date: Thu, 27 Dec 2007 17:34:20 -0000
 
-On Dec 27, 2007 7:00 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> Uhm I recall seeing macros for that already:
->
->   kern/i386/pc/startup.S:       DATA32  ADDR32  lgdt    gdtdesc
->
-> I guess those are telling GAS to generate 0x66 and 0x67?
+Robert Millan wrote:
+> On Wed, Dec 26, 2007 at 12:26:03PM -0800, walt wrote:
+...
+>> The first machine has two ordinary PATA drives on a VIA 8235 controller
+>> and grub2 complains that the firmware is tainted.  Grub2 will use (ata1)
+>> okay and lists all the partitions,
+> 
+> Nice.  Is that controller in the PCI bus?  It's strange that you got it
+> working on real hardware (i.e. not qemu) because PCI wasn't implemented
+> yet.
 
-yes, adding the DATA32 ADDR32 prefix might work as well:
+Yes.  However, I'm saying that grub2 works as of today, not 10-31.
 
-DATA32 ADDR32 leal  0x200 + data_start - data_next(%ebx,%eax), %eax
+>> The other Athlon machine has one PATA drive on a VIA 8235 controller
+>> and one SATA drive on a Promise controller.  This machine makes it
+>> through grub_ata_dumpinfo for both disks but then it hangs forever
+>> without printing anything else.
 
--- 
-Bean
+> Could you re-run this part with `debug' variable set to `ata'
+> ("set debug=ata", then "insmod ata") and see what's the last thing
+> printed ?
+
+Ah, I didn't notice before that grub2 only recognizes the PATA drive
+and the cd-burner on the PATA controller.  Grub2 stops dumping
+info after the cd-burner and never gets to the SATA disk on the
+Promise controller.  The Promise controller is built into the mobo
+and the BIOS recognizes it and will boot from it, but the ata module
+in grub2 will not.  Would this explain why grub2 hangs?
+
+I should mention that I've never installed grub2 because I don't
+really want it on my boot record yet.  I build the grub2 image using
+./grub-mkimage -d . -o mygrub *.mod (as I read on the wiki) and then
+use old grub to load grub2.  I loaded ata.mod by accident because I'm
+too lazy to type all of those module names :o)  I certainly don't
+mind testing and debugging the ata module, though, if I can be of
+any help to you.
+
+
 
 
