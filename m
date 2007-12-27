@@ -1,43 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J7qWu-0006j5-Bl
-	for mharc-grub-devel@gnu.org; Thu, 27 Dec 2007 06:04:00 -0500
+	id 1J7qaO-0002OG-KH
+	for mharc-grub-devel@gnu.org; Thu, 27 Dec 2007 06:07:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J7qWs-0006it-JX
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:03:58 -0500
+	id 1J7qaN-0002Nr-H2
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:07:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J7qWq-0006i4-KZ
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:03:57 -0500
+	id 1J7qaM-0002NZ-Vf
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:07:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J7qWq-0006i1-GS
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:03:56 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J7qWq-00032H-55
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:03:56 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J7qWk-0003Um-U9
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 12:03:55 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1J7qW8-0008Ov-2Y
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 12:03:12 +0100
-Date: Thu, 27 Dec 2007 12:03:12 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071227110312.GA32231@thorin>
-References: <fkudco$440$1@ger.gmane.org> <20071227100553.GB30225@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J7qaM-0002NP-S1
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:07:34 -0500
+Received: from py-out-1112.google.com ([64.233.166.179])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1J7qaM-0003xv-NQ
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:07:34 -0500
+Received: by py-out-1112.google.com with SMTP id a73so6068096pye.14
+	for <grub-devel@gnu.org>; Thu, 27 Dec 2007 03:07:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=ceCRwBhTO2E1hVEOrCpET45YOxFZUg1rLrUuhNq3ryA=;
+	b=Q/Zv5A4wi+oQhoYjKmxNwDS1W3hfvl98a/NduNepo3pXcma62zW/akUXgwnBpckDsztMIzmRY46w6FRTpO7Z76McfpNinKYvZpmSsX25OOKOATvP5Kaw4dTM5h8GREEvEWRXAFTSe82++9hZU7BwSI0cycosvYsNiM7y8mwAeDI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=Yj2gqOYSCWTe1sgrwrb20Uni3B+WGne7gZgsyFhFbsq17IyzwT+uVQ9qso6WG4agd0Iy5jxZ1YaAd7CrGIrvGKPAzCjjNyCTvQlxcBiX8H1+VBhAifj/oVObE/fxHYSl7pci+3ErhPpyilYPHoeOWIRVG3S7a7rSNobZzWCsJ+k=
+Received: by 10.35.84.9 with SMTP id m9mr9465807pyl.6.1198753653654;
+	Thu, 27 Dec 2007 03:07:33 -0800 (PST)
+Received: by 10.35.76.20 with HTTP; Thu, 27 Dec 2007 03:07:33 -0800 (PST)
+Message-ID: <ca0f59980712270307s51b099d8q84b26b2740148348@mail.gmail.com>
+Date: Thu, 27 Dec 2007 19:07:33 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20071227110029.GA32072@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20071227100553.GB30225@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Some grub2 problems/questions
+References: <1198575687.6484.25.camel@latsun.main.fg>
+	<20071225110756.GA22389@thorin>
+	<1198581793.6484.30.camel@latsun.main.fg>
+	<ca0f59980712250337x6012cfd1ia451d39f21e69522@mail.gmail.com>
+	<20071226071732.GB8632@thorin>
+	<ca0f59980712260313j62600cd3o70a4583cf67ed26e@mail.gmail.com>
+	<20071227095705.GA30225@thorin>
+	<ca0f59980712270243o7a7381cdl7ec9e27256e7a9fc@mail.gmail.com>
+	<20071227110029.GA32072@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Failed to build grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,29 +58,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Dec 2007 11:03:58 -0000
+X-List-Received-Date: Thu, 27 Dec 2007 11:07:35 -0000
 
-On Thu, Dec 27, 2007 at 11:05:53AM +0100, Robert Millan wrote:
-> On Wed, Dec 26, 2007 at 12:26:03PM -0800, walt wrote:
-> > Hi grub group.
-> > 
-> > Beginning with the commits of 2007-10-31 my two Athlon machines won't
-> > work properly with grub2, and I'd like to find out why.
-> 
-> It's a known problem.  That's when we added the ATA driver.  If you don't
-> include ata.mod in your core.img, everything should be back to normal.
+On Dec 27, 2007 7:00 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> Uhm I recall seeing macros for that already:
+>
+>   kern/i386/pc/startup.S:       DATA32  ADDR32  lgdt    gdtdesc
+>
+> I guess those are telling GAS to generate 0x66 and 0x67?
 
-Btw, how come you enabled ata.mod.  Did you explicitly request it?
+yes, adding the DATA32 ADDR32 prefix might work as well:
 
-It's a problem if our installer tools are misleading about this.  We don't
-want people to use ata.mod unless they understand the implications (e.g. you
-won't be able to boot BIOS-based OSes like OpenBSD).
+DATA32 ADDR32 leal  0x200 + data_start - data_next(%ebx,%eax), %eax
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Bean
 
 
