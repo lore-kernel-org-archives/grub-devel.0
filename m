@@ -1,42 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J7qU7-0004dG-2Q
-	for mharc-grub-devel@gnu.org; Thu, 27 Dec 2007 06:01:07 -0500
+	id 1J7qWu-0006j5-Bl
+	for mharc-grub-devel@gnu.org; Thu, 27 Dec 2007 06:04:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J7qU5-0004c1-IY
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:01:05 -0500
+	id 1J7qWs-0006it-JX
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:03:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J7qU5-0004bP-1a
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:01:05 -0500
+	id 1J7qWq-0006i4-KZ
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:03:57 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J7qU4-0004bD-Nq
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:01:04 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J7qWq-0006i1-GS
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:03:56 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J7qU4-00022E-9n
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:01:04 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J7qWq-00032H-55
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 06:03:56 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J7qTz-0003Ua-Tu
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 12:01:03 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J7qWk-0003Um-U9
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 12:03:55 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1J7qTV-0008NW-HP
-	for grub-devel@gnu.org; Thu, 27 Dec 2007 12:00:29 +0100
-Date: Thu, 27 Dec 2007 12:00:29 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1J7qW8-0008Ov-2Y
+	for grub-devel@gnu.org; Thu, 27 Dec 2007 12:03:12 +0100
+Date: Thu, 27 Dec 2007 12:03:12 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071227110029.GA32072@thorin>
-References: <1198575687.6484.25.camel@latsun.main.fg>
-	<20071225110756.GA22389@thorin>
-	<1198581793.6484.30.camel@latsun.main.fg>
-	<ca0f59980712250337x6012cfd1ia451d39f21e69522@mail.gmail.com>
-	<20071226071732.GB8632@thorin>
-	<ca0f59980712260313j62600cd3o70a4583cf67ed26e@mail.gmail.com>
-	<20071227095705.GA30225@thorin>
-	<ca0f59980712270243o7a7381cdl7ec9e27256e7a9fc@mail.gmail.com>
+Message-ID: <20071227110312.GA32231@thorin>
+References: <fkudco$440$1@ger.gmane.org> <20071227100553.GB30225@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ca0f59980712270243o7a7381cdl7ec9e27256e7a9fc@mail.gmail.com>
+In-Reply-To: <20071227100553.GB30225@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -44,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Failed to build grub2
+Subject: Re: Some grub2 problems/questions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,29 +50,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Dec 2007 11:01:05 -0000
+X-List-Received-Date: Thu, 27 Dec 2007 11:03:58 -0000
 
-On Thu, Dec 27, 2007 at 06:43:22PM +0800, Bean wrote:
-> On Dec 27, 2007 5:57 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> > Why not force it with .code32 / .code16 ?
+On Thu, Dec 27, 2007 at 11:05:53AM +0100, Robert Millan wrote:
+> On Wed, Dec 26, 2007 at 12:26:03PM -0800, walt wrote:
+> > Hi grub group.
+> > 
+> > Beginning with the commits of 2007-10-31 my two Athlon machines won't
+> > work properly with grub2, and I'd like to find out why.
 > 
-> No, you can't use .code32/.code16, it will not cause compile error,
-> but the machine code is wrong. However, you can write it like this:
-> 
-> .byte 0x66, 0x67
-> .code32
-> leal	0x200 + data_start - data_next(%ebx,%eax), %eax
-> .code16
-> 
-> 0x66 and 0x67 is the DATA32 and ADDR32 prefix, it tell the cpu that
-> the next instruction use different registry and address mode. (16-bit
-> %ax -> 32-bit %eax, 16-bit address mode to 32-bit address mode).
+> It's a known problem.  That's when we added the ATA driver.  If you don't
+> include ata.mod in your core.img, everything should be back to normal.
 
-Uhm I recall seeing macros for that already:
+Btw, how come you enabled ata.mod.  Did you explicitly request it?
 
-  kern/i386/pc/startup.S:       DATA32  ADDR32  lgdt    gdtdesc
-
-I guess those are telling GAS to generate 0x66 and 0x67?
+It's a problem if our installer tools are misleading about this.  We don't
+want people to use ata.mod unless they understand the implications (e.g. you
+won't be able to boot BIOS-based OSes like OpenBSD).
 
 -- 
 Robert Millan
