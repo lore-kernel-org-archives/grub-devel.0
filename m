@@ -1,35 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J90hM-0007DL-Et
-	for mharc-grub-devel@gnu.org; Sun, 30 Dec 2007 11:07:36 -0500
+	id 1J90qE-0006An-3A
+	for mharc-grub-devel@gnu.org; Sun, 30 Dec 2007 11:16:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J90hK-0007Ck-2T
-	for grub-devel@gnu.org; Sun, 30 Dec 2007 11:07:34 -0500
+	id 1J90qD-0006Ai-5G
+	for grub-devel@gnu.org; Sun, 30 Dec 2007 11:16:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J90hJ-0007CY-0k
-	for grub-devel@gnu.org; Sun, 30 Dec 2007 11:07:33 -0500
+	id 1J90qB-0006AK-I4
+	for grub-devel@gnu.org; Sun, 30 Dec 2007 11:16:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J90hI-0007CT-UF
-	for grub-devel@gnu.org; Sun, 30 Dec 2007 11:07:32 -0500
-Received: from bigbox.boeglin.org ([88.191.20.48])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J90qB-0006AA-FV
+	for grub-devel@gnu.org; Sun, 30 Dec 2007 11:16:43 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex@boeglin.org>) id 1J90hI-0008M9-Ir
-	for grub-devel@gnu.org; Sun, 30 Dec 2007 11:07:32 -0500
-Received: by bigbox.boeglin.org (Postfix, from userid 1000)
-	id D98F59408B; Sun, 30 Dec 2007 17:07:30 +0100 (CET)
-Date: Sun, 30 Dec 2007 17:07:30 +0100
-From: Alexandre Boeglin <alex@boeglin.org>
+	(envelope-from <okuji@enbug.org>) id 1J90qB-0001On-8o
+	for grub-devel@gnu.org; Sun, 30 Dec 2007 11:16:43 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 5D55C3EB23
+	for <grub-devel@gnu.org>; Sun, 30 Dec 2007 17:21:10 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071230160730.GA18375@boeglin.org>
-References: <200712251249.21842.okuji@enbug.org>
-	<200712301420.26919.okuji@enbug.org>
+Date: Sun, 30 Dec 2007 17:16:41 +0100
+User-Agent: KMail/1.9.4
+References: <20071019210222.GA25328@thorin> <20071230151428.GA24223@thorin>
+In-Reply-To: <20071230151428.GA24223@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <200712301420.26919.okuji@enbug.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: adding some more members
+Message-Id: <200712301716.41366.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] TODO
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,26 +44,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Dec 2007 16:07:34 -0000
+X-List-Received-Date: Sun, 30 Dec 2007 16:16:45 -0000
 
-Le dim 30 d=E9c 2007 =E0 14:20:26 +0100, Yoshinori K. Okuji a =E9crit :
-> On Tuesday 25 December 2007 12:49, Yoshinori K. Okuji wrote:
-> > I think it would be more convenient to allow Bean and Alexandre to ch=
-eck in
-> > changes themselves. Is there any objection?
->=20
-> It seems that I don't get any objection. So can I proceed?
->=20
-> Since I'm a bit tired of writing the same thing many times, I have docu=
-mented=20
-> our policy about membership registration in the wiki:
->=20
-> http://grub.enbug.org/MembershipRegistration?action=3Dshow
+On Sunday 30 December 2007 16:14, Robert Millan wrote:
+> What do we do about this?   Keep updating the TODO file or get rif of it?
 
-Thanks, my account on savannah is boeglin, and I have just submitted an
-inclusion request.
+Personally, I think it is easier to just point to another place, such 
+as "Please look at this URL.", using the wiki (or an issue tracker, if you 
+prefer).
 
-Regards,
-Alex
+Thanks,
+Okuji
 
 
