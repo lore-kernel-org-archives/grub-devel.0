@@ -1,41 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J9Mkh-0007mA-0V
-	for mharc-grub-devel@gnu.org; Mon, 31 Dec 2007 10:40:31 -0500
+	id 1J9Mva-0006Qq-Mk
+	for mharc-grub-devel@gnu.org; Mon, 31 Dec 2007 10:51:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J9Mkf-0007lP-AQ
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 10:40:29 -0500
+	id 1J9MvY-0006Lz-CO
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 10:51:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J9Mke-0007l9-AM
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 10:40:28 -0500
+	id 1J9MvW-0006Is-Vb
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 10:51:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J9Mke-0007l6-7F
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 10:40:28 -0500
-Received: from mailout05.sul.t-online.de ([194.25.134.82]
-	helo=mailout05.sul.t-online.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J9MvW-0006IJ-O8
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 10:51:42 -0500
+Received: from py-out-1112.google.com ([64.233.166.181])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1J9Mkd-0004Hw-QB
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 10:40:27 -0500
-Received: from fwd27.aul.t-online.de by mailout05.sul.t-online.com with smtp 
-	id 1J9Mkb-0002aF-00; Mon, 31 Dec 2007 16:40:25 +0100
-Received: from [10.3.2.2]
-	(GiCvMOZJwhJHXrGX92sREADO112Sw7xcDnfrTY58JCi-uF6hCCgZlzP3S4MdaxFQZ+@[217.235.241.217])
-	by fwd27.aul.t-online.de
-	with esmtp id 1J9MkK-1lJUQ40; Mon, 31 Dec 2007 16:40:08 +0100
-Message-ID: <47790D50.4060000@t-online.de>
-Date: Mon, 31 Dec 2007 16:40:00 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4
+	(envelope-from <bean123ch@gmail.com>) id 1J9MvV-0006Td-W0
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 10:51:42 -0500
+Received: by py-out-1112.google.com with SMTP id u52so7575752pyb.1
+	for <grub-devel@gnu.org>; Mon, 31 Dec 2007 07:51:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=VNyjuLSKNNVKACGeBgy4YgHmJ1ifqmxjzkbz14L1+WY=;
+	b=Mw2cMxUI/MO0wt/PJ8ZnkkNRcBrTHq6ofbh2ab/qoBS8JxlfVooCV2N71AEqRaqWsoa2Nk/9sBkLhmLfGmM2eldT+umcxUu1BWaY3NYjrPpMVU7YSw9pnAdNMu8CqcaT0dLRT9v8QctdkVVexSR301qc0/MeO5cTkjNtp2fJBrM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=qT7EAYNS5EiVyCBuMHqcmmOR4Ghyhc0JQtvr1NaZ9EkbcCmB2c0sjTEjfn05ZrdHvh19pGKigTZOUCoJh0cZUVGcHzgVAyjhq71uIuCGO1S1c5wndCLH8e4CTiF0XTmYS6oN4llo/zdszg4/RGLTxi41zFS93t+e4Hmmvq8T5hc=
+Received: by 10.35.30.8 with SMTP id h8mr15195768pyj.55.1199116299660;
+	Mon, 31 Dec 2007 07:51:39 -0800 (PST)
+Received: by 10.35.76.20 with HTTP; Mon, 31 Dec 2007 07:51:39 -0800 (PST)
+Message-ID: <ca0f59980712310751h3e5af8cet9a729310b008cf0b@mail.gmail.com>
+Date: Mon, 31 Dec 2007 23:51:39 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <471E4628.9030706@t-online.de> <20071118112737.GB16674@thorin>
-	<474202DA.4010001@t-online.de>
-In-Reply-To: <474202DA.4010001@t-online.de>
-Content-Type: multipart/mixed; boundary="------------030205060303060809060906"
-X-ID: GiCvMOZJwhJHXrGX92sREADO112Sw7xcDnfrTY58JCi-uF6hCCgZlzP3S4MdaxFQZ+
-X-TOI-MSGID: 72bff4e3-8f0c-48bb-9a0c-7c9d33b681cc
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix eisa_mmap evaluation, add memory existence check
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_34399_16187041.1199116299643"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: [PATCH] Bug fix for parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,56 +47,178 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Dec 2007 15:40:29 -0000
+X-List-Received-Date: Mon, 31 Dec 2007 15:51:44 -0000
 
-This is a multi-part message in MIME format.
---------------030205060303060809060906
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+------=_Part_34399_16187041.1199116299643
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-This version of the patch contains only the fix for the E801 EISA memory 
-map. The memory existence check was helpful for testing but is not 
-really necessary.
+Hi,
 
-But this bug should be fixed, otherwise GRUB2 would crash if BIOS does 
-not provide the E820 memory map.
+I write a patch for parser related bug, it fix the following problems:
 
-Christian
+1, major modification for parse.y, now it should work better. For example,
 
+if echo aa; echo bb; then echo cc; fi
 
-2007-12-31  Christian Franke  <franke@computer.org>
+it works properly now.
 
-	* kern/i386/pc/init.c (grub_machine_init): Fix
-	evaluation of eisa_mmap.
+2, Check for undefined variable. for example, if AA is not defined,
 
+echo $AA
 
+caused problem in the old version. Now it shows blank line.
 
---------------030205060303060809060906
-Content-Type: text/x-patch;
- name="grub2-init-eisa_mmap-3.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-init-eisa_mmap-3.patch"
+3, This following commands:
 
---- grub2.orig/kern/i386/pc/init.c	2007-10-22 22:22:51.359375000 +0200
-+++ grub2/kern/i386/pc/init.c	2007-12-31 16:05:59.953125000 +0100
-@@ -199,13 +199,8 @@ grub_machine_init (void)
- 
-       if (eisa_mmap)
- 	{
--	  if ((eisa_mmap & 0xFFFF) == 0x3C00)
--	    add_mem_region (0x100000, (eisa_mmap << 16) + 0x100000 * 15);
--	  else
--	    {
--	      add_mem_region (0x100000, (eisa_mmap & 0xFFFF) << 10);
--	      add_mem_region (0x1000000, eisa_mmap << 16);
--	    }
-+	  add_mem_region (0x100000, (eisa_mmap & 0xFFFF) << 10);
-+	  add_mem_region (0x1000000, eisa_mmap & ~0xFFFF);
- 	}
-       else
- 	add_mem_region (0x100000, grub_get_memsize (1) << 10);
+function aa { echo bb; }
+aa
 
---------------030205060303060809060906--
+Shows
+
+bb
+error: unknown command `aa'
+
+Now it is ok.
+
+4, If an command return error in grub.cfg, the following content is
+not parsed, for example
+
+test A=B
+menuentry aa {
+set root=(hd0,1)
+chainloader +1
+}
+
+The menu is not parsed as test A=B set errno to 1.
+
+This bug can be quite tricky, for example, i remember someone report
+that update-grub has problem as the menu is not showed at all, but in
+fact, the problem is caused by the font command.
+
+5, echo module not included in command.lst
+yes, this is problem is very old, but nobody seems to be fixing it.
+
+-- 
+Bean
+
+------=_Part_34399_16187041.1199116299643
+Content-Type: application/octet-stream; name=grub2-parser-new2.diff
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fav6shjq0
+Content-Disposition: attachment; filename=grub2-parser-new2.diff
+
+MjAwNy0xMi0zMSAgQmVhbiAgPGJlYW4xMjNjaEBnbWFpbC5jb20+CgoJKiBub3JtYWwvZXhlY3V0
+ZS5jIChncnViX3NjcmlwdF9leGVjX2FyZ3VtZW50X3RvX3N0cmluZyk6IENoZWNrIGZvciB1bmRl
+ZmluZWQgdmFyaWFibGUuCgkoZ3J1Yl9zY3JpcHRfZXhlY3V0ZV9jbWRsaW5lKTogUmVzZXQgZ3J1
+Yl9lcnJuby4KCgkqIG5vcm1hbC9tYWluLmMgKHJlYWRfY29uZmlnX2ZpbGUpOiBSZXNldCBncnVi
+X2Vycm5vLgoKCSogbm9ybWFsL3BhcnNlLnkgKHNjcmlwdCk6IENoYW5nZWQuCgkoc2NyaXB0XzEp
+OiBOZXcuCgkoZGVsaW1pdGVyKTogTmV3LgoJKGNvbW1hbmQpOiBDaGFuZ2VkLgoJKGNvbW1hbmRz
+KTogQ2hhbmdlZC4KCShjb21tYW5kYmxvY2spOiBDaGFuZ2VkLgoJKG1lbnVlbnRyeSk6IENoYW5n
+ZWQuIAoJKGlmKTogQ2hhbmdlZC4KCgkqIGNvbmYvY29tbW9uLnJtayAocGtnZGF0YV9NT0RVTEVT
+KTogQWRkIGVjaG8ubW9kLgoKCmRpZmYgLS1naXQgYS9jb25mL2NvbW1vbi5ybWsgYi9jb25mL2Nv
+bW1vbi5ybWsKaW5kZXggNDc3M2Y3ZC4uOTk0ZDU2MCAxMDA2NDQKLS0tIGEvY29uZi9jb21tb24u
+cm1rCisrKyBiL2NvbmYvY29tbW9uLnJtawpAQCAtMjA4LDcgKzIwOCw3IEBAIGx2bV9tb2RfTERG
+TEFHUyA9ICQoQ09NTU9OX0xERkxBR1MpCiAjIENvbW1hbmRzLgogcGtnbGliX01PRFVMRVMgKz0g
+aGVsbG8ubW9kIGJvb3QubW9kIHRlcm1pbmFsLm1vZCBscy5tb2QJXAogCWNtcC5tb2QgY2F0Lm1v
+ZCBoZWxwLm1vZCBmb250Lm1vZCBzZWFyY2gubW9kCQlcCi0JbG9vcGJhY2subW9kIGNvbmZpZ2Zp
+bGUubW9kCQkJCVwKKwlsb29wYmFjay5tb2QgY29uZmlnZmlsZS5tb2QgZWNoby5tb2QJCQlcCiAJ
+dGVybWluZm8ubW9kIHRlc3QubW9kIGJsb2NrbGlzdC5tb2QgaGV4ZHVtcC5tb2QKIAogIyBGb3Ig
+aGVsbG8ubW9kLgpkaWZmIC0tZ2l0IGEvbm9ybWFsL2V4ZWN1dGUuYyBiL25vcm1hbC9leGVjdXRl
+LmMKaW5kZXggNDQ2MmRkZC4uYWIwODk3YyAxMDA2NDQKLS0tIGEvbm9ybWFsL2V4ZWN1dGUuYwor
+KysgYi9ub3JtYWwvZXhlY3V0ZS5jCkBAIC00OSw3ICs0OSw4IEBAIGdydWJfc2NyaXB0X2V4ZWN1
+dGVfYXJndW1lbnRfdG9fc3RyaW5nIChzdHJ1Y3QgZ3J1Yl9zY3JpcHRfYXJnICphcmcpCiAgICAg
+ICBpZiAoYXJnaS0+dHlwZSA9PSAxKQogCXsKIAkgIHZhbCA9IGdydWJfZW52X2dldCAoYXJnaS0+
+c3RyKTsKLQkgIHNpemUgKz0gZ3J1Yl9zdHJsZW4gKHZhbCk7CisJICBpZiAodmFsKQorCSAgICBz
+aXplICs9IGdydWJfc3RybGVuICh2YWwpOwogCX0KICAgICAgIGVsc2UKIAlzaXplICs9IGdydWJf
+c3RybGVuIChhcmdpLT5zdHIpOwpAQCAtNjcsNyArNjgsOCBAQCBncnViX3NjcmlwdF9leGVjdXRl
+X2FyZ3VtZW50X3RvX3N0cmluZyAoc3RydWN0IGdydWJfc2NyaXB0X2FyZyAqYXJnKQogICAgICAg
+aWYgKGFyZ2ktPnR5cGUgPT0gMSkKIAl7CiAJICB2YWwgPSBncnViX2Vudl9nZXQgKGFyZ2ktPnN0
+cik7Ci0JICBncnViX3N0cmNhdCAoY2hhcmFyZywgdmFsKTsKKwkgIGlmICh2YWwpCisJICAgIGdy
+dWJfc3RyY2F0IChjaGFyYXJnLCB2YWwpOwogCX0KICAgICAgIGVsc2UKIAlncnViX3N0cmNhdCAo
+Y2hhcmFyZywgYXJnaS0+c3RyKTsKQEAgLTk5LDYgKzEwMSw5IEBAIGdydWJfc2NyaXB0X2V4ZWN1
+dGVfY21kbGluZSAoc3RydWN0IGdydWJfc2NyaXB0X2NtZCAqY21kKQogICBncnViY21kID0gZ3J1
+Yl9jb21tYW5kX2ZpbmQgKGNtZGxpbmUtPmNtZG5hbWUpOwogICBpZiAoISBncnViY21kKQogICAg
+IHsKKyAgICAgIC8qIElnbm9yZSBlcnJvcnMuICAqLworICAgICAgZ3J1Yl9lcnJubyA9IEdSVUJf
+RVJSX05PTkU7CisKICAgICAgIC8qIEl0J3Mgbm90IGEgR1JVQiBjb21tYW5kLCB0cnkgYWxsIGZ1
+bmN0aW9ucy4gICovCiAgICAgICBmdW5jID0gZ3J1Yl9zY3JpcHRfZnVuY3Rpb25fZmluZCAoY21k
+bGluZS0+Y21kbmFtZSk7CiAgICAgICBpZiAoISBmdW5jKQpkaWZmIC0tZ2l0IGEvbm9ybWFsL21h
+aW4uYyBiL25vcm1hbC9tYWluLmMKaW5kZXggY2NlYTQ0Ny4uMzJlNjQ5YyAxMDA2NDQKLS0tIGEv
+bm9ybWFsL21haW4uYworKysgYi9ub3JtYWwvbWFpbi5jCkBAIC0yNjEsNiArMjYxLDkgQEAgcmVh
+ZF9jb25maWdfZmlsZSAoY29uc3QgY2hhciAqY29uZmlnLCBpbnQgbmVzdGVkKQogICAgICAgLyog
+RXhlY3V0ZSB0aGUgY29tbWFuZChzKS4gICovCiAgICAgICBncnViX3NjcmlwdF9leGVjdXRlIChw
+YXJzZWRfc2NyaXB0KTsKIAorICAgICAgLyogSWdub3JlIGVycm9ycy4gICovCisgICAgICBncnVi
+X2Vycm5vID0gR1JVQl9FUlJfTk9ORTsKKwogICAgICAgLyogVGhlIHBhcnNlZCBzY3JpcHQgd2Fz
+IGV4ZWN1dGVkLCB0aHJvdyBpdCBhd2F5LiAgKi8KICAgICAgIGdydWJfc2NyaXB0X2ZyZWUgKHBh
+cnNlZF9zY3JpcHQpOwogICAgIH0KZGlmZiAtLWdpdCBhL25vcm1hbC9wYXJzZXIueSBiL25vcm1h
+bC9wYXJzZXIueQppbmRleCAxOWNkMWJkLi44NzcxNzczIDEwMDY0NAotLS0gYS9ub3JtYWwvcGFy
+c2VyLnkKKysrIGIvbm9ybWFsL3BhcnNlci55CkBAIC00Myw3ICs0Myw3IEBACiAldG9rZW4gR1JV
+Ql9QQVJTRVJfVE9LRU5fRkkJCSJmaSIKICV0b2tlbiBHUlVCX1BBUlNFUl9UT0tFTl9OQU1FCiAl
+dG9rZW4gR1JVQl9QQVJTRVJfVE9LRU5fVkFSCi0ldHlwZSA8Y21kPiBzY3JpcHQgZ3J1YmNtZCBj
+b21tYW5kIGNvbW1hbmRzIGNvbW1hbmRibG9jayBtZW51ZW50cnkgaWYKKyV0eXBlIDxjbWQ+IHNj
+cmlwdCBzY3JpcHRfMSBncnViY21kIGNvbW1hbmQgY29tbWFuZHMgY29tbWFuZGJsb2NrIG1lbnVl
+bnRyeSBpZgogJXR5cGUgPGFyZ2xpc3Q+IGFyZ3VtZW50czsKICV0eXBlIDxhcmc+IGFyZ3VtZW50
+OwogJXR5cGUgPHN0cmluZz4gImlmIiAid2hpbGUiICJmdW5jdGlvbiIgImVsc2UiICJ0aGVuIiAi
+ZmkiCkBAIC01NSwxMiArNTUsMjIgQEAKIAogJSUKIC8qIEl0IHNob3VsZCBiZSBwb3NzaWJsZSB0
+byBkbyB0aGlzIGluIGEgY2xlYW4gd2F5Li4uICAqLwotc2NyaXB0OgkJeyBzdGF0ZS0+ZXJyID0g
+MH0gbmV3bGluZXMgY29tbWFuZHMKK3NjcmlwdDoJCXsgc3RhdGUtPmVyciA9IDB9IHNjcmlwdF8x
+CiAJCSAgewotCQkgICAgc3RhdGUtPnBhcnNlZCA9ICQzOworCQkgICAgc3RhdGUtPnBhcnNlZCA9
+ICQyOwogCQkgIH0KIDsKIAorc2NyaXB0XzE6CWNvbW1hbmRzIHsgJCQgPSAkMTsgfQorCQl8IGZ1
+bmN0aW9uICdcbicgeyAkJCA9IDA7IH0KKwkJfCBtZW51ZW50cnkgJ1xuJyB7ICQkID0gJDE7IH0K
+KzsKKworZGVsaW1pdGVyOgknXG4nCisJCXwgJzsnCisJCXwgZGVsaW1pdGVyICdcbicKKzsKKwog
+bmV3bGluZXM6CS8qIEVtcHR5ICovCiAJCXwgbmV3bGluZXMgJ1xuJwogOwpAQCAtMTI0LDM5ICsx
+MzQsMjkgQEAgZ3J1YmNtZDoJR1JVQl9QQVJTRVJfVE9LRU5fTkFNRSBhcmd1bWVudHMKIDsKIAog
+LyogQSBzaW5nbGUgY29tbWFuZC4gICovCi1jb21tYW5kOglncnViY21kIAl7ICQkID0gJDE7IH0K
+LQkJfCBpZiAJCXsgJCQgPSAkMTsgfQotCQl8IGZ1bmN0aW9uCXsgJCQgPSAwOyAgfQotCQl8IG1l
+bnVlbnRyeQl7ICQkID0gJDE7IH0KK2NvbW1hbmQ6CWdydWJjbWQgZGVsaW1pdGVyIHsgJCQgPSAk
+MTsgfQorCQl8IGlmIGRlbGltaXRlciAJeyAkJCA9ICQxOyB9CisJCXwgY29tbWFuZGJsb2NrIGRl
+bGltaXRlciB7ICQkID0gJDE7IH0KKwkJfCBlcnJvciBkZWxpbWl0ZXIKKwkJICB7CisJCSAgICAk
+JCA9IDA7CisJCSAgICB5eWVycm9yIChzdGF0ZSwgIkluY29ycmVjdCBjb21tYW5kIik7CisJCSAg
+ICBzdGF0ZS0+ZXJyID0gMTsKKwkJICAgIHl5ZXJyb2s7CisJCSAgfQogOwogCiAvKiBBIGJsb2Nr
+IG9mIGNvbW1hbmRzLiAgKi8KLWNvbW1hbmRzOgljb21tYW5kICdcbicKLQkJICB7IAotCQkgICAg
+JCQgPSBncnViX3NjcmlwdF9hZGRfY21kIChzdGF0ZSwgMCwgJDEpOwotCQkgIH0KLQkJfCBjb21t
+YW5kCi0JCSAgeyAKK2NvbW1hbmRzOgljb21tYW5kCisJCSAgewogCQkgICAgJCQgPSBncnViX3Nj
+cmlwdF9hZGRfY21kIChzdGF0ZSwgMCwgJDEpOwogCQkgIH0KLQkJfCBjb21tYW5kICc7JyBjb21t
+YW5kcwotCQkgIHsgCi0JCSAgICBzdHJ1Y3QgZ3J1Yl9zY3JpcHRfY21kYmxvY2sgKmNtZDsKLQkJ
+ICAgIGNtZCA9IChzdHJ1Y3QgZ3J1Yl9zY3JpcHRfY21kYmxvY2sgKikgJDM7Ci0JCSAgICAkJCA9
+IGdydWJfc2NyaXB0X2FkZF9jbWQgKHN0YXRlLCBjbWQsICQxKTsKLQkJICB9Ci0JCXwgY29tbWFu
+ZCAnXG4nIG5ld2xpbmVzIGNvbW1hbmRzCi0JCSAgeyAKKwkJfCBjb21tYW5kIGNvbW1hbmRzCisJ
+CSAgewogCQkgICAgc3RydWN0IGdydWJfc2NyaXB0X2NtZGJsb2NrICpjbWQ7Ci0JCSAgICBjbWQg
+PSAoc3RydWN0IGdydWJfc2NyaXB0X2NtZGJsb2NrICopICQ0OworCQkgICAgY21kID0gKHN0cnVj
+dCBncnViX3NjcmlwdF9jbWRibG9jayAqKSAkMjsKIAkJICAgICQkID0gZ3J1Yl9zY3JpcHRfYWRk
+X2NtZCAoc3RhdGUsIGNtZCwgJDEpOwogCQkgIH0KLQkJfCBlcnJvcgotCQkgIHsKLQkJICAgIHl5
+ZXJyb3IgKHN0YXRlLCAiSW5jb3JyZWN0IGNvbW1hbmQiKTsKLQkJICAgIHN0YXRlLT5lcnIgPSAx
+OwotCQkgICAgeXllcnJvazsKLQkJICB9CiA7CiAKIC8qIEEgZnVuY3Rpb24uICBDYXJlZnVsbHkg
+c2F2ZSB0aGUgbWVtb3J5IHRoYXQgaXMgYWxsb2NhdGVkLiAgRG9uJ3QKQEAgLTE5NCw3ICsxOTQs
+NiBAQCBmdW5jdGlvbjoJImZ1bmN0aW9uIiBHUlVCX1BBUlNFUl9UT0tFTl9OQU1FCiBjb21tYW5k
+YmxvY2s6CSd7JwogCQkgIHsKIAkJICAgIGdydWJfc2NyaXB0X2xleGVyX3JlZiAoc3RhdGUtPmxl
+eGVyc3RhdGUpOwotICAgICAgICAgICAgICAgICAgICBncnViX3NjcmlwdF9sZXhlcl9yZWNvcmRf
+c3RhcnQgKHN0YXRlLT5sZXhlcnN0YXRlKTsKIAkJICB9CiAgICAgICAgICAgICAgICAgbmV3bGlu
+ZXMgY29tbWFuZHMgJ30nCiAgICAgICAgICAgICAgICAgICB7CkBAIC0yMDQsMTAgKzIwMywxNyBA
+QCBjb21tYW5kYmxvY2s6CSd7JwogOwogCiAvKiBBIG1lbnUgZW50cnkuICBDYXJlZnVsbHkgc2F2
+ZSB0aGUgbWVtb3J5IHRoYXQgaXMgYWxsb2NhdGVkLiAgKi8KLW1lbnVlbnRyeToJIm1lbnVlbnRy
+eSIgYXJndW1lbnQgbmV3bGluZXMgY29tbWFuZGJsb2NrCittZW51ZW50cnk6CSJtZW51ZW50cnki
+IGFyZ3VtZW50CisJCSAgeworCQkgICAgZ3J1Yl9zY3JpcHRfbGV4ZXJfcmVmIChzdGF0ZS0+bGV4
+ZXJzdGF0ZSk7CisJCSAgfSBuZXdsaW5lcyAneycKKwkJICB7CisJCSAgICBncnViX3NjcmlwdF9s
+ZXhlcl9yZWNvcmRfc3RhcnQgKHN0YXRlLT5sZXhlcnN0YXRlKTsKKwkJICB9IG5ld2xpbmVzIGNv
+bW1hbmRzICd9JwogCQkgIHsKIAkJICAgIGNoYXIgKm1lbnVfZW50cnk7CiAJCSAgICBtZW51X2Vu
+dHJ5ID0gZ3J1Yl9zY3JpcHRfbGV4ZXJfcmVjb3JkX3N0b3AgKHN0YXRlLT5sZXhlcnN0YXRlKTsK
+KwkJICAgIGdydWJfc2NyaXB0X2xleGVyX2RlcmVmIChzdGF0ZS0+bGV4ZXJzdGF0ZSk7CiAJCSAg
+ICAkJCA9IGdydWJfc2NyaXB0X2NyZWF0ZV9jbWRtZW51IChzdGF0ZSwgJDIsIG1lbnVfZW50cnks
+IDApOwogCQkgIH0KIDsKQEAgLTIxOCwxNCArMjI0LDE0IEBAIGlmX3N0YXRlbWVudDoJImlmIiB7
+IGdydWJfc2NyaXB0X2xleGVyX3JlZiAoc3RhdGUtPmxleGVyc3RhdGUpOyB9CiA7CiAKIC8qIFRo
+ZSBpZiBzdGF0ZW1lbnQuICAqLwotaWY6CQkgaWZfc3RhdGVtZW50IGdydWJjbWQgJzsnICJ0aGVu
+IiBjb21tYW5kcyAiZmkiCitpZjoJCSBpZl9zdGF0ZW1lbnQgY29tbWFuZHMgInRoZW4iIG5ld2xp
+bmVzIGNvbW1hbmRzICJmaSIKIAkJICB7CiAJCSAgICAkJCA9IGdydWJfc2NyaXB0X2NyZWF0ZV9j
+bWRpZiAoc3RhdGUsICQyLCAkNSwgMCk7CiAJCSAgICBncnViX3NjcmlwdF9sZXhlcl9kZXJlZiAo
+c3RhdGUtPmxleGVyc3RhdGUpOwogCQkgIH0KLQkJIHwgaWZfc3RhdGVtZW50IGdydWJjbWQgJzsn
+ICJ0aGVuIiBjb21tYW5kcyAiZWxzZSIgY29tbWFuZHMgICJmaSIKKwkJIHwgaWZfc3RhdGVtZW50
+IGNvbW1hbmRzICJ0aGVuIiBuZXdsaW5lcyBjb21tYW5kcyAiZWxzZSIgbmV3bGluZXMgY29tbWFu
+ZHMgICJmaSIKIAkJICB7Ci0JCSAgICAkJCA9IGdydWJfc2NyaXB0X2NyZWF0ZV9jbWRpZiAoc3Rh
+dGUsICQyLCAkNSwgJDcpOworCQkgICAgJCQgPSBncnViX3NjcmlwdF9jcmVhdGVfY21kaWYgKHN0
+YXRlLCAkMiwgJDUsICQ4KTsKIAkJICAgIGdydWJfc2NyaXB0X2xleGVyX2RlcmVmIChzdGF0ZS0+
+bGV4ZXJzdGF0ZSk7CiAJCSAgfQogOwo=
+------=_Part_34399_16187041.1199116299643--
 
 
