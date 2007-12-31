@@ -1,35 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J9Qs5-0006vm-W4
-	for mharc-grub-devel@gnu.org; Mon, 31 Dec 2007 15:04:26 -0500
+	id 1J9TGQ-0007TG-B3
+	for mharc-grub-devel@gnu.org; Mon, 31 Dec 2007 17:37:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J9Qs4-0006t1-50
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 15:04:24 -0500
+	id 1J9TGP-0007SF-9D
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 17:37:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J9Qs2-0006pO-0T
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 15:04:23 -0500
+	id 1J9TGM-0007Q2-TI
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 17:37:40 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J9Qs1-0006pI-SG
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 15:04:21 -0500
-Received: from pne-smtpout3-sn2.hy.skanova.net ([81.228.8.111])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1J9Qs1-0001xH-AG
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 15:04:21 -0500
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn2.hy.skanova.net
-	(7.3.129) id 471A5695003B47AC for grub-devel@gnu.org;
-	Mon, 31 Dec 2007 21:03:36 +0100
-Message-ID: <47794B47.60403@nic.fi>
-Date: Mon, 31 Dec 2007 22:04:23 +0200
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J9TGM-0007Ps-KY
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 17:37:38 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1J9TGM-0006g6-6S
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 17:37:38 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 31 Dec 2007 17:37:36 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 95083618FE1;
+	Mon, 31 Dec 2007 17:37:36 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20071231152354.GA22762@thorin>
-In-Reply-To: <20071231152354.GA22762@thorin>
-X-Enigmail-Version: 0.95.5
-Content-Type: text/plain; charset=ISO-8859-1
+In-Reply-To: <1199090700.15525.17.camel@peder.flower>
+References: <20071231031229.1ilqcnpcwkc0oww8@webmail.spamcop.net>
+	<1199090700.15525.17.camel@peder.flower>
+Content-Type: text/plain
+Date: Mon, 31 Dec 2007 17:37:35 -0500
+Message-Id: <1199140655.7332.15.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.2 (2.12.2-2.fc8) 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Xbox vesa-like framebuffer
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Jan Nieuwenhuizen <janneke-list@xs4all.nl>
+Subject: Re: Testing on PowerMac G4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,47 +47,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Dec 2007 20:04:24 -0000
+X-List-Received-Date: Mon, 31 Dec 2007 22:37:41 -0000
 
-Robert Millan wrote:
-> It seems the Xbox (hacked) firmware, Cromwell, sets up a vesa-like framebuffer
-> with predefined 640x480x32 RGBX settings at addr *(0xfd600800) [1]
+
+On Mon, 2007-12-31 at 09:45 +0100, Jan Nieuwenhuizen wrote:
+> Pavel Roskin writes:
 > 
-> I just gave a quick look at vbe.c to see how hard would it be to adapt it to
-> use default settings rather than BIOS calls.  Can someone provide a bit of
-> advice on what those settings would be?  In particular, I wonder about:
+> > However, GRUB starts in the rescue mode,  
+> > and I cannot do anything in that mode.
 > 
->   `mode' (as returned by grub_vbe_get_video_mode_info())
->   `active_mode_info.memory_model' (and in case of GRUB_VBE_MEMORY_MODEL_PACKED_PIXEL,
->   do we have to setup vga palette?)
->   `framebuffer.bytes_per_scan_line'
->   `framebuffer.bytes_per_pixel'  --> 4, right?
+> In rescue mode, type
+>  
+>     insmod normal
+>     normal
 > 
-> Anything else I could have missed ?  Also, is there an easy way to get debugging
-> output printed somewhere (before we have to care about font stuff) in the form
-> of raw pixels ?  This thing doesn't seem to have a serial port or any other
-> simple debugging interface.
-> 
-> [1] from http://www.xbox-linux.org/wiki/Porting_an_Operating_System_to_the_Xbox_HOWTO#Video_Driver
-> 
+> That will print the error why the menu is not started, because
+> this should have been automatic, or else it will starts the menu.
 
-If you are just making a new video driver just use vbe*.c as advice and
-get specs from VideoSubsystem section on wiki :). You can most likely
-re-use software blitter code from vbe*.c codes. Most of the vbe specific
-information comes from VBE 3.0 specification.
+Oh well, that PowerMac G4 won't work at all anymore (looks like a
+hardware failure, there is no video output), so I'm trying it on
+PowerMAC G3 (Blue&White).
 
-About grub_video_get_info:
-http://grub.enbug.org/VideoSubsystem#head-eecc170736caecf422b56260e1bacc5e5a7fb12a
+I copied grub.cfg and kernel.elf to the root of the HFS boot partition
+hd:2.  I entered openfirmware on startup by holding Alt-Mac-O-F.  I used
+"dir hd:2,\" to check that kernel.elf is there.  Then I loaded it with
+"boot hd:2,\kernel.elf".  That's what I got:
 
-Basicly it just describes dimensions of the screen and color settings.
+grub rescue> insmod normal
+error: unknown device
+grub rescue> normal
+unknown command `normal'
+Try `help' for usage
+grub rescue> lsmod
+Name    Ref Count     Dependencies
+grub rescue> set
+prefix=(ultra0,2)
+root=ultra0,2
+grub rescue> ls
+(ide0/disk) DISK-LABEL: read of block0 failed
+(cd) DISK-LABEL: read of block0 failed
+(zip) (ide1/disk) (hd) (utltra0)
 
-bytes_per_pixel means how many bytes one pixel takes. Eg. how many times
-I have to multiply X to get correct X coordinate on screen.
-bytes_per_scan_line is same for Y coordinate. If you have larger
-scanline than visual width then this must match that. Eg. if you have
-display width of 1024 pixels and scanline width of 2048 pixels then you
-must multiply Y coordinate with 2048 pixels (* bytes_per_pixel).
+My guess is kernel.elf doesn't include the necessary code.  It's about
+60k long.
 
-If you need some more info just ping me on IRC or on this list.
+-- 
+Regards,
+Pavel Roskin
 
 
