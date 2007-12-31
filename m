@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J9FlC-0005Tt-0H
-	for mharc-grub-devel@gnu.org; Mon, 31 Dec 2007 03:12:34 -0500
+	id 1J9GGh-00007X-UY
+	for mharc-grub-devel@gnu.org; Mon, 31 Dec 2007 03:45:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J9FlA-0005QL-5k
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 03:12:32 -0500
+	id 1J9GGg-00005B-MT
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 03:45:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J9Fl8-0005Mf-Gz
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 03:12:31 -0500
+	id 1J9GGf-0008Sw-9Z
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 03:45:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J9Fl8-0005MQ-6J
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 03:12:30 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1J9Fl8-0004MD-0t
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 03:12:30 -0500
-Received: from unknown (HELO epsilon2) ([192.168.1.60])
-	by c60.cesmail.net with ESMTP; 31 Dec 2007 03:12:29 -0500
-Received: from pool-71-175-122-139.phlapa.east.verizon.net
-	(pool-71-175-122-139.phlapa.east.verizon.net [71.175.122.139]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Mon, 31 Dec 2007
-	03:12:29 -0500
-Message-ID: <20071231031229.1ilqcnpcwkc0oww8@webmail.spamcop.net>
-Date: Mon, 31 Dec 2007 03:12:29 -0500
-From: Pavel Roskin <proski@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J9GGe-0008Sb-SL
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 03:45:04 -0500
+Received: from smtp-vbr17.xs4all.nl ([194.109.24.37])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <janneke-list@xs4all.nl>) id 1J9GGe-00084b-F8
+	for grub-devel@gnu.org; Mon, 31 Dec 2007 03:45:04 -0500
+Received: from peder.flower (peder.xs4all.nl [82.93.198.126])
+	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id lBV8j0kU055624;
+	Mon, 31 Dec 2007 09:45:00 +0100 (CET)
+	(envelope-from janneke-list@xs4all.nl)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by peder.flower (Postfix) with ESMTP id A3388AC5D8;
+	Mon, 31 Dec 2007 09:45:00 +0100 (CET)
+From: Jan Nieuwenhuizen <janneke-list@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
+In-Reply-To: <20071231031229.1ilqcnpcwkc0oww8@webmail.spamcop.net>
+References: <20071231031229.1ilqcnpcwkc0oww8@webmail.spamcop.net>
+Content-Type: text/plain
+Organization: lilypond-design.org
+Date: Mon, 31 Dec 2007 09:45:00 +0100
+Message-Id: <1199090700.15525.17.camel@peder.flower>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.0 
 Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Testing on PowerMac G4
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: Testing on PowerMac G4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,28 +47,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Dec 2007 08:12:32 -0000
+X-List-Received-Date: Mon, 31 Dec 2007 08:45:07 -0000
 
-Hello!
+Pavel Roskin writes:
 
-I have tried the current GRUB on a PowerMac G4 running Fedora 8.
+> However, GRUB starts in the rescue mode,  
+> and I cannot do anything in that mode.
 
-If I follow the instructions at  
-http://grub.enbug.org/TestingOnPowerPC, I cannot load grubof.modules.   
-If I do it directly from openfirmware, I get "CLAIM failed" message.
+In rescue mode, type
+ 
+    insmod normal
+    normal
 
-I tried adding grubof.modules to the OS selection menu in ofboot.b  
-script installed by yaboot, so that grubof.modules is loaded like  
-yaboot.  That doesn't work either.  In some cases, I would get the  
-openfirmware prompt, in other cases, the menu would restart.  It looks  
-like the attempt to load grubof.modules makes openfirmware unstable.
+That will print the error why the menu is not started, because
+this should have been automatic, or else it will starts the menu.
 
-I also tried loading kernel.elf created by the build process.  It  
-loads and shows the prompt.  However, GRUB starts in the rescue mode,  
-and I cannot do anything in that mode.
+Greetings,
+Jan.
 
 -- 
-Regards,
-Pavel Roskin
+Jan Nieuwenhuizen <janneke@gnu.org> | GNU LilyPond - The music typesetter
+http://www.xs4all.nl/~jantien       | http://www.lilypond.org
+
 
 
