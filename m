@@ -1,46 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J9UAF-0005tm-88
-	for mharc-grub-devel@gnu.org; Mon, 31 Dec 2007 18:35:23 -0500
+	id 1J9e7U-0002uV-A1
+	for mharc-grub-devel@gnu.org; Tue, 01 Jan 2008 05:13:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J9UAC-0005pp-Tl
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 18:35:21 -0500
+	id 1J9e7R-0002rH-Jy
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 05:13:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J9UAA-0005mc-PP
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 18:35:19 -0500
+	id 1J9e7M-0002hl-8u
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 05:13:08 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J9UAA-0005mA-Hy
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 18:35:18 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J9UAA-0000qK-G4
-	for grub-devel@gnu.org; Mon, 31 Dec 2007 18:35:18 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1J9UA7-0001Jm-LH; Tue, 01 Jan 2008 00:35:16 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1J9U9j-0001nf-S4; Tue, 01 Jan 2008 00:34:51 +0100
-Date: Tue, 1 Jan 2008 00:34:51 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J9e7M-0002hD-0r
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 05:13:04 -0500
+Received: from relais.videotron.ca ([24.201.245.36])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <francisgendreau@videotron.ca>) id 1J9e7L-00016t-Np
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 05:13:03 -0500
+MIME-version: 1.0
+Content-transfer-encoding: 7BIT
+Content-type: text/plain; CHARSET=US-ASCII
+Received: from [192.168.0.2] ([66.130.161.69]) by VL-MO-MR004.ip.videotron.ca
+	(Sun Java(tm) System Messaging Server 6.3-4.01 (built Aug  3 2007;
+	32bit))
+	with ESMTP id <0JTY0008AN1OG580@VL-MO-MR004.ip.videotron.ca> for
+	grub-devel@gnu.org; Tue, 01 Jan 2008 05:13:01 -0500 (EST)
+From: Francis Gendreau <francisgendreau@videotron.ca>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20071231233451.GA6782@thorin>
-References: <20071231031229.1ilqcnpcwkc0oww8@webmail.spamcop.net>
-	<1199090700.15525.17.camel@peder.flower>
-	<1199140655.7332.15.camel@dv>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1199140655.7332.15.camel@dv>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Jan Nieuwenhuizen <janneke-list@xs4all.nl>
-Subject: Re: Testing on PowerMac G4
+In-reply-to: <200712301338.46883.okuji@enbug.org>
+References: <1198931806.11143.65.camel@latsun.main.fg>
+	<200712301338.46883.okuji@enbug.org>
+Date: Tue, 01 Jan 2008 05:12:59 -0500
+Message-id: <1199182379.11143.73.camel@latsun.main.fg>
+X-Mailer: Evolution 2.8.1.1 FreeBSD GNOME Team Port
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: grub-probe && statfs(2)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,64 +44,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Dec 2007 23:35:21 -0000
+X-List-Received-Date: Tue, 01 Jan 2008 10:13:10 -0000
 
-On Mon, Dec 31, 2007 at 05:37:35PM -0500, Pavel Roskin wrote:
+
+
+On Sun, 2007-12-30 at 13:38 +0100, Yoshinori K. Okuji wrote:
+> Hello,
 > 
-> On Mon, 2007-12-31 at 09:45 +0100, Jan Nieuwenhuizen wrote:
-> > Pavel Roskin writes:
-> > 
-> > > However, GRUB starts in the rescue mode,  
-> > > and I cannot do anything in that mode.
-> > 
-> > In rescue mode, type
-> >  
-> >     insmod normal
-> >     normal
-> > 
-> > That will print the error why the menu is not started, because
-> > this should have been automatic, or else it will starts the menu.
+> On Saturday 29 December 2007 13:36, Francis Gendreau wrote:
+> > My recommendation would be relatively simple. grub_guess_root_device()
+> > could simply call statfs() and extract the device name from struct
+> > statfs f_mntfromname, maybe as simply as the following, but I may lack
+> > of knowledge about some technologies on which this might not work (like
+> > RAID ...).
 > 
-> Oh well, that PowerMac G4 won't work at all anymore (looks like a
-> hardware failure, there is no video output), so I'm trying it on
-> PowerMAC G3 (Blue&White).
+> Unfortunately, statfs in Linux does not return a filename. From statfs(2):
 > 
-> I copied grub.cfg and kernel.elf to the root of the HFS boot partition
-> hd:2.  I entered openfirmware on startup by holding Alt-Mac-O-F.  I used
-> "dir hd:2,\" to check that kernel.elf is there.  Then I loaded it with
-> "boot hd:2,\kernel.elf".  That's what I got:
+>        The Linux statfs was inspired by the 4.4BSD one (but they  do  not  use
+>        the same structure).
 > 
-> grub rescue> insmod normal
-> error: unknown device
-> grub rescue> normal
-> unknown command `normal'
-> Try `help' for usage
-> grub rescue> lsmod
-> Name    Ref Count     Dependencies
-> grub rescue> set
-> prefix=(ultra0,2)
-> root=ultra0,2
-> grub rescue> ls
-> (ide0/disk) DISK-LABEL: read of block0 failed
-> (cd) DISK-LABEL: read of block0 failed
-> (zip) (ide1/disk) (hd) (utltra0)
+> In fact, struct statfs does not contain f_mntfromname or anything equivallent 
+> on Linux.
 > 
-> My guess is kernel.elf doesn't include the necessary code.  It's about
-> 60k long.
+> So I think it would be necessary to use statfs, only on *BSD (or if struct 
+> statfs contains f_mntfromname).
+> 
+> Thanks,
+> Okuji
+> 
 
-Sounds like "DISK-LABEL: read of block0 failed" is printed by the firmware
-and not by GRUB.
+Well, after some googling, which I should have done before submitting, I
+saw that Linux does not contain any informations required for the
+operation. OpenBSD and FreeBSD does, but NetBSD do not offer this system
+call.
 
-Also, device enumeration is the same for all devices, so the fact that it
-only appears for some of them hints at a firmware bug.
+I already wrote a patch for FreeBSD but lots of other errors makes it
+almost useless. I'm currently tring to elaborate the necessary
+alterations to the source so grub2 can be installed from a FreeBSD
+system.
 
-What happens if you set debug=disk ?
+Francis Gendreau
 
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
 
 
