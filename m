@@ -1,43 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J9hOR-00008c-MD
-	for mharc-grub-devel@gnu.org; Tue, 01 Jan 2008 08:42:55 -0500
+	id 1J9hWq-0007ID-7I
+	for mharc-grub-devel@gnu.org; Tue, 01 Jan 2008 08:51:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J9hOP-00008V-Sw
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 08:42:53 -0500
+	id 1J9hWo-0007GF-5U
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 08:51:34 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J9hON-00008J-Hk
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 08:42:52 -0500
+	id 1J9hWn-0007F7-CO
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 08:51:33 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J9hON-00008G-CM
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 08:42:51 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J9hOM-00068Z-VF
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 08:42:51 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J9hOK-0002aP-J0
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 14:42:50 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1J9hM2-0008Oa-Px
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 14:40:26 +0100
-Date: Tue, 1 Jan 2008 14:40:26 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080101134026.GA32057@thorin>
-References: <20080101124728.GA30417@thorin> <477A3CCA.4090908@nic.fi>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J9hWn-0007Es-3b
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 08:51:33 -0500
+Received: from pne-smtpout3-sn2.hy.skanova.net ([81.228.8.111])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1J9hWm-0007Nx-M8
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 08:51:32 -0500
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn2.hy.skanova.net
+	(7.3.129) id 471A5695003B8868 for grub-devel@gnu.org;
+	Tue, 1 Jan 2008 14:50:50 +0100
+Message-ID: <477A456B.2010209@nic.fi>
+Date: Tue, 01 Jan 2008 15:51:39 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <477A3CCA.4090908@nic.fi>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080101124728.GA30417@thorin> <477A3CCA.4090908@nic.fi>
+	<20080101134026.GA32057@thorin>
+In-Reply-To: <20080101134026.GA32057@thorin>
+X-Enigmail-Version: 0.95.5
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
 Subject: Re: [PATCH] allow user-configurable menucolor
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,47 +43,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jan 2008 13:42:54 -0000
+X-List-Received-Date: Tue, 01 Jan 2008 13:51:34 -0000
 
-On Tue, Jan 01, 2008 at 03:14:50PM +0200, Vesa Jääskeläinen wrote:
-> 
-> First some questions ;)
-> 
-> - What happens when you forgot to provide / in this string ;) ?
+Robert Millan wrote:
+> On Tue, Jan 01, 2008 at 03:14:50PM +0200, Vesa J=C3=A4=C3=A4skel=C3=A4i=
+nen wrote:
+>> First some questions ;)
+>>
+>> - What happens when you forgot to provide / in this string ;) ?
+>=20
+> grub_strchr() returns NULL and... whoops!  I'll fix that :-)
+>=20
+>> - What happens when all memory is used?
+>=20
+> What do you mean?
 
-grub_strchr() returns NULL and... whoops!  I'll fix that :-)
+strdup() =3D=3D NULL
 
-> - What happens when all memory is used?
+>> - What happens when you alter list of colors... remove one entry of it
+>> or add one.
+>=20
+> This should never happen.  The list is just a human description of GRUB=
+ color
+> codes.  GRUB VGA-style color codes are never changed in runtime, so nei=
+ther
+> should this list.
 
-What do you mean?
+Yes, but... (below)
 
-> - What happens when you alter list of colors... remove one entry of it
-> or add one.
+>> (eg. hard coding is bad... sizeof...)
+>=20
+> Where can sizeof be used?
 
-This should never happen.  The list is just a human description of GRUB color
-codes.  GRUB VGA-style color codes are never changed in runtime, so neither
-should this list.
+for (i =3D 0; i < 0x10; i++)
+->
+for (i =3D 0; i < sizeof(color_list) / sizeof(*color_list); i++)
 
-> (eg. hard coding is bad... sizeof...)
+or similar compile time calculation for it. If you are using construct
+like this then your code always indexes array correctly. This of course
+requires that color_list is local to source file being compiled. Point
+being taken here is that never use hard-coded indexes to some arrays
+when there is even slight possibility that it can change.
 
-Where can sizeof be used?
+>> Now to your naming issue...
+>>
+>> This code is quite specific to be only local so I would propose follow=
+ing:
+>>
+>> parse_single_color_name -> parse_color_name
+>>
+>> parse_color_name -> parse_color_tuple, parse_color_pair,
+>> parse_text_color or parse_menu_color
+>=20
+> How about `parse_color_name_pair' ?
 
-> Now to your naming issue...
-> 
-> This code is quite specific to be only local so I would propose following:
-> 
-> parse_single_color_name -> parse_color_name
-> 
-> parse_color_name -> parse_color_tuple, parse_color_pair,
-> parse_text_color or parse_menu_color
+this name is good as any and goes well with parse_color_name name.
 
-How about `parse_color_name_pair' ?
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
 
 
