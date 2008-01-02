@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAC0S-000375-Hr
-	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2008 17:24:12 -0500
+	id 1JACry-0004x2-Ru
+	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2008 18:19:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAC0Q-00036T-QI
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 17:24:10 -0500
+	id 1JACrx-0004vB-Fj
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:19:29 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAC0O-000367-Dc
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 17:24:09 -0500
+	id 1JACrw-0004uA-Hf
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:19:29 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAC0O-00035l-7a
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 17:24:08 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAC0N-00054W-Sq
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 17:24:08 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JAC0G-0005a7-TY; Wed, 02 Jan 2008 23:24:04 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JAByx-0003df-3R; Wed, 02 Jan 2008 23:22:39 +0100
-Date: Wed, 2 Jan 2008 23:22:39 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JACrw-0004tl-CO
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:19:28 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1JACrw-0004fg-7h
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:19:28 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 59B113EB24
+	for <grub-devel@gnu.org>; Thu,  3 Jan 2008 00:24:07 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080102222238.GA13898@thorin>
-References: <200710141556.22613.plr.vincent@gmail.com>
-	<200712251251.35371.okuji@enbug.org>
+Date: Thu, 3 Jan 2008 00:19:24 +0100
+User-Agent: KMail/1.9.4
+References: <ca0f59980708030906i186b920ch260f55fb14a4c31a@mail.gmail.com>
+	<ca0f59980711190223p49d1f00fn5437f05393e8f77f@mail.gmail.com>
+	<ca0f59980712310859x4e852e5cvf30ec1b3daac3293@mail.gmail.com>
+In-Reply-To: <ca0f59980712310859x4e852e5cvf30ec1b3daac3293@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <200712251251.35371.okuji@enbug.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: "Yoshinori K. Okuji" <okuji@enbug.org>
-Subject: Re: [non-finalised patch] reiserfs handling
+Message-Id: <200801030019.24885.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: Transparent decompression with file system filter
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,27 +46,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jan 2008 22:24:11 -0000
+X-List-Received-Date: Wed, 02 Jan 2008 23:19:29 -0000
 
-On Tue, Dec 25, 2007 at 12:51:35PM +0100, Yoshinori K. Okuji wrote:
-> On Sunday 14 October 2007 15:56, Vincent Pelletier wrote:
-> > Attached is my work on reiserfs handling.
-> 
-> Has anybody tried his patch? If you have reiserfs, please test it and let me 
-> know the result. I am willing to clean up his patch and commit it.
+On Monday 31 December 2007 17:59, Bean wrote:
+> Hi,
+>
+> Changes in this new patch:
+>
+> 1, change function name grub_file_open_raw to grub_file_ropen
+> 2, replace grub_file_open in command/blocklist.c and
+> util/i386/pc/grub-setup.c to grub_file_ropen.
+>
+> If nobody objects, i would like to commit this in a few days.
 
-I installed a pristine Debian etch with reiserfs to test, and get "unaligned
-pointer" error followed by grub_abort().
+Please wait a minute. Personally, I don't want grub_file_open to decompress a 
+content automatically. The name should stand for what it does. That was why I 
+named grub_file_open and grub_gzfile_open like this. This was really one of 
+what I didn't like in GRUB Legacy.
 
-However, if it works for simple test cases I think it'd still be a good idea
-to clean it up and check it in.  This would encourage other people to debug
-and improve it.
+If you want to have a function to open any kind of compressed file, please add 
+something else (e.g. grub_compressed_file_open).
 
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Okuji
 
 
