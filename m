@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J9z7c-0006ms-6m
-	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2008 03:38:44 -0500
+	id 1JA0br-0004SF-9q
+	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2008 05:14:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J9z7a-0006mh-J5
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 03:38:42 -0500
+	id 1JA0bp-0004Q5-Bx
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 05:14:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J9z7Z-0006mV-3e
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 03:38:42 -0500
+	id 1JA0bo-0004NI-7E
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 05:14:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J9z7Z-0006mS-0s
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 03:38:41 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1J9z7Y-0006M8-NH
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 03:38:40 -0500
-Received: from unknown (HELO epsilon2) ([192.168.1.60])
-	by c60.cesmail.net with ESMTP; 02 Jan 2008 03:38:39 -0500
-Received: from pool-71-185-139-43.phlapa.east.verizon.net
-	(pool-71-185-139-43.phlapa.east.verizon.net [71.185.139.43]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Wed, 02 Jan 2008
-	03:38:39 -0500
-Message-ID: <20080102033839.e0mqd4sbsoo8k0og@webmail.spamcop.net>
-Date: Wed, 02 Jan 2008 03:38:39 -0500
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, Robert Millan
-	<rmh@aybabtu.com>
-References: <20071231025959.bl1lmk1q0wwosgg4@webmail.spamcop.net>
-	<20071231135859.GB17781@thorin>
-In-Reply-To: <20071231135859.GB17781@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JA0bo-0004N2-1w
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 05:14:00 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JA0bn-0005Sf-Ph
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 05:13:59 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JA0bk-0004Pu-R2; Wed, 02 Jan 2008 11:13:58 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JA0bM-0001A5-B1; Wed, 02 Jan 2008 11:13:32 +0100
+Date: Wed, 2 Jan 2008 11:13:32 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080102101332.GA4295@thorin>
+References: <511f47f50801012020l6335235an9d42db865e987ac4@mail.gmail.com>
+	<20080102002218.v3s9922n8k0800s8@webmail.spamcop.net>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+In-Reply-To: <20080102002218.v3s9922n8k0800s8@webmail.spamcop.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: 
-Subject: Re: Treating .old Linux kernels
+Cc: shirish <shirishag75@gmail.com>
+Subject: Re: package for distribution
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,24 +52,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jan 2008 08:38:42 -0000
+X-List-Received-Date: Wed, 02 Jan 2008 10:14:01 -0000
 
-Quoting Robert Millan <rmh@aybabtu.com>:
 
-> I don't have a strong opinion on this, but I'd opt for trying   
-> harder.  Skipping
-> .old breaks compatibility with existing update-grub that is provided with
-> Debian (and derivatives) for GRUB Legacy, which means there's a big userbase
-> that has come to expect this behaviour.
->
-> Not that I care much about compatibility in the proper sense of the word, but
-> rather about output that is visible to the user.
+Hi,
 
-OK, done.  At least the ".old" issue is visible in the code now and  
-can be handled differently if desired.
+On Wed, Jan 02, 2008 at 12:22:18AM -0500, Pavel Roskin wrote:
+> Hello!
+> 
+> Quoting shirish <shirishag75@gmail.com>:
+> 
+> > Hi all,
+> >      I have been trying to see when GRUB2 is packaged so I could try
+> >it, use it & understand all or any differences. I am running Ubuntu
+> >Hardy Heron (unstable).
+> 
+> I think you make a wrong assumption here, that if GRUB2 is packaged,  
+> changing the bootloader will be easy and safe.  I really doubt that  
+> it's possible to make such package at this stage of GRUB2 development.  
+>  Whoever makes such package will be bombarded with questions and  
+> complaints about systems that don't boot.
+> 
+> In particular, the current code is known to be broken on PowerMac.
+> 
+> >AFAIK Ubuntu sources the GRUB2 package from
+> >Debian Sid & the last packaging was done on 20071101-1
+> >http://packages.debian.org/sid/grub2 . I was just wondering if
+> >somebody knows of any discussion as to what kind of decisions are made
+> >for packaging it and/or somehow to get a feed of whenever they package
+> >it i.e. the latest.
+> 
+> If you interested in packaging for Debian and Ubuntu, perhaps you  
+> should talk to the packagers.
+
+I do the packages for Debian Sid.  If you have questions about the
+package provided at http://packages.debian.org/sid/grub2, feel free to
+ask me directly or via Debian BTS.
+
+I expect it should work on any flavour of Debian, including Ubuntu ones.
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
