@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JADHv-0003oK-53
-	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2008 18:46:19 -0500
+	id 1JADRA-0003Ba-KK
+	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2008 18:55:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JADHu-0003mP-5c
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:46:18 -0500
+	id 1JADR9-0003Ab-Cl
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:55:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JADHt-0003ko-Ot
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:46:17 -0500
+	id 1JADR9-0003AO-2s
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:55:51 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JADHt-0003kb-Fo
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:46:17 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JADR8-0003AK-Qp
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:55:50 -0500
 Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JADHt-00007U-8i
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:46:17 -0500
+	(envelope-from <okuji@enbug.org>) id 1JADR8-0001KZ-IF
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 18:55:50 -0500
 Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id B46123EB24
-	for <grub-devel@gnu.org>; Thu,  3 Jan 2008 00:50:57 +0100 (CET)
+	by nexedi.com (Postfix) with ESMTP id C62483EB24
+	for <grub-devel@gnu.org>; Thu,  3 Jan 2008 01:00:30 +0100 (CET)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 3 Jan 2008 00:46:15 +0100
+Date: Thu, 3 Jan 2008 00:55:48 +0100
 User-Agent: KMail/1.9.4
-References: <20080102170533.GA29024@thorin>
-In-Reply-To: <20080102170533.GA29024@thorin>
+References: <20080101124728.GA30417@thorin> <20080101173806.GA3440@thorin>
+	<20080102214831.GA6322@thorin>
+In-Reply-To: <20080102214831.GA6322@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="utf-8"
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200801030046.15405.okuji@enbug.org>
+Message-Id: <200801030055.48575.okuji@enbug.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] memtest86+ fix
+Subject: Re: [PATCH] allow user-configurable menucolor
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,25 +45,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jan 2008 23:46:18 -0000
+X-List-Received-Date: Wed, 02 Jan 2008 23:55:51 -0000
 
-On Wednesday 02 January 2008 18:05, Robert Millan wrote:
-> This fixes boot for memtest86+ (and actually, Linux zImages since they were
-> all affected).
+On Wednesday 02 January 2008 22:48, Robert Millan wrote:
+> On Tue, Jan 01, 2008 at 06:38:06PM +0100, Robert Millan wrote:
+> > `color' command is necessary to propagate user setting from environment
+> > variables to the internal color of our current terminal.
 >
-> The problem was that the first code in grub_linux_boot_zimage copied the
-> payload from  0x100000 to 0x10000.  Since GRUB starts at 0x8200 and is
-> typicaly more than 8 kiB in size, it'll most likely overwrite part of it.
->
-> A bit of reestructuring was necessary to allow grub_dl_unload_all() to
-> happen unconditionally as first step, since the information on whether this
-> is a "big linux" was not promptly available.
->
-> Comments?
+> Vesa suggested (on IRC) to use write hooks (grub_env_write_hook_t) in
+> variables to avoid this.  I tend to agree.  What do others think?
 
-It is okay, except for "grub_linux_big"... I cannot figure out what it wants 
-to say. As you want to make it global, please choose a more expressive name, 
-such as "grub_big_linux_loaded".
+Generally speaking, if you are planning to read settings by scripting, it is 
+better to use a variable. If you are planning to change the behavior by 
+options, it is better to use a command.
+
+Or, semantically, if you want to make an action, a command is suitable. If you 
+want to set a state, a variable is more appropriate.
+
+Anyway, you can accomplish nearly the same thing with both, thanks to the 
+hooks, so the choice is mostly a matter of taste.
+
+Personally, I think this should come up with variables. It is just like a 
+prompt in bash for me.
 
 Okuji
 
