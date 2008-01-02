@@ -1,46 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1J9lvw-0007qs-83
-	for mharc-grub-devel@gnu.org; Tue, 01 Jan 2008 13:33:48 -0500
+	id 1J9v5y-0002me-Nm
+	for mharc-grub-devel@gnu.org; Tue, 01 Jan 2008 23:20:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1J9lvu-0007qn-FA
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 13:33:46 -0500
+	id 1J9v5x-0002mH-Bp
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 23:20:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1J9lvt-0007qD-2z
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 13:33:46 -0500
+	id 1J9v5w-0002ls-0I
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 23:20:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1J9lvs-0007qA-T4
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 13:33:44 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1J9lvs-0003eK-Hx
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 13:33:44 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1J9lvn-0002za-A1
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 19:33:43 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1J9lvL-0003Cw-39
-	for grub-devel@gnu.org; Tue, 01 Jan 2008 19:33:11 +0100
-Date: Tue, 1 Jan 2008 19:33:11 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080101183311.GA12265@thorin>
-References: <471E4628.9030706@t-online.de> <20071118112737.GB16674@thorin>
-	<474202DA.4010001@t-online.de> <47790D50.4060000@t-online.de>
-	<20080101111652.GA8608@thorin> <477A77D9.9020607@t-online.de>
-	<20080101174434.GB3440@thorin> <477A8078.60901@t-online.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1J9v5v-0002ll-QT
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 23:20:43 -0500
+Received: from rv-out-0910.google.com ([209.85.198.191])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <shirishag75@gmail.com>) id 1J9v5v-0005Xq-O9
+	for grub-devel@gnu.org; Tue, 01 Jan 2008 23:20:43 -0500
+Received: by rv-out-0910.google.com with SMTP id c27so6698146rvf.6
+	for <grub-devel@gnu.org>; Tue, 01 Jan 2008 20:20:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=ktxKMK9QJBrlUGHCfIvQr1G/XgGKxd6mR5MuFSogJxA=;
+	b=xQmoGALKLM/71Xn9XXer4Fr+9NlHQ2egpeHQb/BZ+wpFETZXhG2/rT2/Dz5ubKC1+sO0vjAUWqhgkS22wFCrOCjzfhNoQ5BaciYWCL/VBVbJoQG4QxLPzI68yxD1PEhQfERBqzTsJ1WSPC+0C7wKuYl3XwblDPBhZrqpXxvKSuU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=wPU5EIdt5J8x1LZ1zz0ayCtvb5jzXj7+IpcWodVKt430zJagw6VvDqH5EN2FE2Q8MUbfghO/jXmkWsT/2X7S7TNpWzigGq/QoCAXeUWPGARSPZDiIAVQrAMISz2xHhqgYUTAWBhMZNzH4/Myruet2VfF3qHb+LV1BKxMinG/ksk=
+Received: by 10.142.83.4 with SMTP id g4mr3797690wfb.103.1199247640987;
+	Tue, 01 Jan 2008 20:20:40 -0800 (PST)
+Received: by 10.142.212.4 with HTTP; Tue, 1 Jan 2008 20:20:40 -0800 (PST)
+Message-ID: <511f47f50801012020l6335235an9d42db865e987ac4@mail.gmail.com>
+Date: Wed, 2 Jan 2008 09:50:40 +0530
+From: shirish <shirishag75@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <477A8078.60901@t-online.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Fix eisa_mmap evaluation, add memory existence check
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: package for distribution
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,26 +48,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jan 2008 18:33:47 -0000
+X-List-Received-Date: Wed, 02 Jan 2008 04:20:45 -0000
 
-On Tue, Jan 01, 2008 at 07:03:36PM +0100, Christian Franke wrote:
-> >
-> >Ah, ok.  Have you verified that this is so?  (setting debug=mem variable
-> >during init might help on that).
-> 
-> Yes. During testing, I temporarily added some diagnostic output. The 
-> function compact_mem_regions() works as expected.
-
-Ok, if nobody has an objection, I'll check in the last patch sent by Christian.
-
-The memory check would probably be nice as well, feel free to send in a
-separate patch for that.
-
+ Hi all,
+      I have been trying to see when GRUB2 is packaged so I could try
+it, use it & understand all or any differences. I am running Ubuntu
+Hardy Heron (unstable). AFAIK Ubuntu sources the GRUB2 package from
+Debian Sid & the last packaging was done on 20071101-1
+http://packages.debian.org/sid/grub2 . I was just wondering if
+somebody knows of any discussion as to what kind of decisions are made
+for packaging it and/or somehow to get a feed of whenever they package
+it i.e. the latest.
+      I know its nothing to do with GRUB2 development but I'm just
+interested to see & know what you guys have been working hard at :)
+Happy New Year.
 -- 
-Robert Millan
+          Regards,
+          Shirish Agarwal
+  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
 
 
