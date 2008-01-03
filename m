@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAEZD-0005xJ-Az
-	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:15 -0500
+	id 1JAEbG-0006Wo-9p
+	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2008 20:10:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAEZA-0005wQ-SK
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:13 -0500
+	id 1JAEbE-0006WY-If
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:10:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAEZ7-0005uB-TL
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:11 -0500
+	id 1JAEbD-0006WM-3o
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:10:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAEZ7-0005u0-J2
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:09 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JAEbD-0006WJ-0p
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:10:19 -0500
 Received: from mx20.gnu.org ([199.232.41.8])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAEZ7-0003Ma-CK
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:09 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAEbC-0003if-Eo
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:10:18 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1JAEZ6-0005uP-PA
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:08 -0500
+	(envelope-from <rmh@aybabtu.com>) id 1JAEbB-000666-Mh
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:10:17 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAEXb-0005lq-UR
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 02:06:36 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAEZj-0005lz-Qe
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 02:08:48 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JAEVK-0001sA-K6
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 02:04:14 +0100
-Date: Thu, 3 Jan 2008 02:04:14 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JAEXd-0001tq-92
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 02:06:37 +0100
+Date: Thu, 3 Jan 2008 02:06:37 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080103010414.GC6843@thorin>
-References: <20080101124728.GA30417@thorin>
-	<200801030042.01855.okuji@enbug.org>
+Message-ID: <20080103010637.GD6843@thorin>
+References: <20080102170533.GA29024@thorin>
+	<200801030046.15405.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200801030042.01855.okuji@enbug.org>
+In-Reply-To: <200801030046.15405.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -42,7 +42,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] allow user-configurable menucolor
+Subject: Re: [PATCH] memtest86+ fix
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,56 +55,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jan 2008 01:08:13 -0000
+X-List-Received-Date: Thu, 03 Jan 2008 01:10:20 -0000
 
-On Thu, Jan 03, 2008 at 12:42:01AM +0100, Yoshinori K. Okuji wrote:
-> On Tuesday 01 January 2008 13:47, Robert Millan wrote:
-> > This patch allows the following to work:
+On Thu, Jan 03, 2008 at 12:46:15AM +0100, Yoshinori K. Okuji wrote:
+> On Wednesday 02 January 2008 18:05, Robert Millan wrote:
+> > This fixes boot for memtest86+ (and actually, Linux zImages since they were
+> > all affected).
 > >
-> >   set color_normal=cyan/blue
-> >   set color_highlight=white/blue
-> 
-> Although I am not a native speaker, I feel that they should be better 
-> called "normal_color" and "highlight_color".
-
-I like to come up with names that share their prefix, because this makes
-the set more readable:
-
-set color_normal=cyan/blue
-set color_highlight=white/blue
-set normal_color=cyan/blue
-set highlight_color=white/blue
-
-In the first one the "color_" section is easier to identify.  Althogh I
-don't feel strongly about this of course :-)
-
-> > which is equivalent to this command in GRUB Legacy:
+> > The problem was that the first code in grub_linux_boot_zimage copied the
+> > payload from  0x100000 to 0x10000.  Since GRUB starts at 0x8200 and is
+> > typicaly more than 8 kiB in size, it'll most likely overwrite part of it.
 > >
-> >   color cyan/blue white/blue
+> > A bit of reestructuring was necessary to allow grub_dl_unload_all() to
+> > happen unconditionally as first step, since the information on whether this
+> > is a "big linux" was not promptly available.
 > >
-> > I haven't written a ChangeLog entry yet, because I'd like to receive
-> > comments on the function names.  I don't really like
-> > `parse_single_color_name' and `parse_color_name' but I don't know what to
-> > call them :-(.  What conventions are there for referring to single colors
-> > (i.e. those that describe only FG or only BG, not both) and complete colors
-> > (FG + BG) ?
+> > Comments?
 > 
-> No such word, AFAIK. You know, it is ugly, because you want to put two 
-> separate things into one place. ;)
-> 
-> Just look at CSS...
-> 
-> div {
->   color: black;
->   background-color: white;
-> }
-> 
-> So, if you don't hesitate to create so many variables, you can simply 
-> create "normal_color", "normal_background_color", "highlight_color" 
-> and "highlight_background_color", although I don't know who would like it.
+> It is okay, except for "grub_linux_big"... I cannot figure out what it wants 
+> to say. As you want to make it global, please choose a more expressive name, 
+> such as "grub_big_linux_loaded".
 
-Sounds like this could save us some code space.  I'd go for _fg and _bg to
-preserve alignment in the names.
+How about "grub_linux_big_loaded", for consistency with the other vars in
+<machine/kernel.h> that also start with grub_linux_ ?
 
 -- 
 Robert Millan
