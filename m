@@ -1,41 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAT05-00074J-JR
-	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2008 11:32:57 -0500
+	id 1JAT9X-0007LP-EH
+	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2008 11:42:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAT04-00072A-BN
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:32:56 -0500
+	id 1JAT9V-0007Jd-IG
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:42:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAT03-0006zu-6R
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:32:55 -0500
+	id 1JAT9T-0007Gn-Bz
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:42:40 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAT02-0006zh-Ge
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:32:54 -0500
-Received: from fed1rmmtao102.cox.net ([68.230.241.44])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <antonio@moosefactory.com>) id 1JAT02-0001wH-4L
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:32:54 -0500
-Received: from fed1rmimpo03.cox.net ([70.169.32.75]) by fed1rmmtao102.cox.net
-	(InterMail vM.7.08.02.01 201-2186-121-102-20070209) with ESMTP id
-	<20080103163251.BLJX24689.fed1rmmtao102.cox.net@fed1rmimpo03.cox.net>
-	for <grub-devel@gnu.org>; Thu, 3 Jan 2008 11:32:51 -0500
-Received: from Powertec1 ([72.197.44.198]) by fed1rmimpo03.cox.net with bizsmtp
-	id YgYM1Y00K4GYhuG0000000; Thu, 03 Jan 2008 11:32:21 -0500
-Message-ID: <021501c84e26$49116660$6401a8c0@Powertec1>
-From: "Antonio Dupont \(Moose Factory\)" <antonio@moosefactory.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-References: <200801030111.m031Bui8023593@mail.moosefactory.com>
-	<18d205ed0801021900i6093f28k2acd8ca60c879e91@mail.gmail.com>
-Date: Thu, 3 Jan 2008 08:32:52 -0800
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JAT9T-0007GX-5O
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:42:39 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAT9S-0004F3-TY
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:42:39 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAT8t-0007Cf-Pa
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 17:42:07 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JAT5t-0007Av-3C
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 17:38:57 +0100
+Date: Thu, 3 Jan 2008 17:38:57 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080103163857.GA27449@thorin>
+References: <20080101124728.GA30417@thorin>
+	<200801030042.01855.okuji@enbug.org>
+	<20080103010414.GC6843@thorin> <20080103153533.GA24992@thorin>
+	<477D07AB.5000904@nic.fi>
 MIME-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="iso-8859-1";
-	reply-type=original
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-X-MSMail-Priority: Normal
-X-Mailer: Microsoft Outlook Express 6.00.2900.3138
-X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3198
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Conditional Statement in Grub 2
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <477D07AB.5000904@nic.fi>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] allow user-configurable menucolor
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,83 +54,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jan 2008 16:32:56 -0000
+X-List-Received-Date: Thu, 03 Jan 2008 16:42:42 -0000
 
-Thanks for the reply Gregg.  I think 0.97 is the path I will explore 
-further.  One last question.  Do you know where the legacy archives are.  I 
-couldn't find them.
+On Thu, Jan 03, 2008 at 06:04:59PM +0200, Vesa Jääskeläinen wrote:
+> 
+> About error handling:
+> 
+> Why not call grub_error() with error message and just return from
+> callback, and let prompt handle error processing (grub_print_error()).
+> This would keep error reporting centralized.
 
-Regards,  Antonio
------ Original Message ----- 
-From: "Gregg Levine" <gregg.drwho8@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-Sent: Wednesday, January 02, 2008 7:00 PM
-Subject: Re: Conditional Statement in Grub 2
+One thing I don't like about grub_error() is that I never know what value to
+pick for the first parameter.  I find this confusing :-/
 
+-- 
+Robert Millan
 
-> On Jan 2, 2008 8:11 PM, Antonio Dupont <antonio@moosefactory.com> wrote:
->>
->>
->> Hello,
->>
->> I apologize if this is the wrong list, but this is the list I have found
->> through my searches.  Please tell me where to go if this is not the 
->> proper place.
->>
->> I would like to have grub do a conditional statement similar to this:
->>
->> if file_name on /dev/cdrom matches file_name on /dev/sda1 (USB device) 
->> then
->> boot Linux else boot Windows
->>
->> I've search through the Grub site and see there is some support for 
->> scripting,
->> but I don't know how developed it is and if it can do what I'm asking. At 
->> the
->> boot loader stage can it even see the cdrom or USB?
->>
->> I also saw in the older Grub archives ....
->>
->> "For scripting support, there are a lot of uses.  For example booting a
->> specific OS depending on the time.  Some people requested that.  If
->> you look in the pupa-devel archives, you can find the examples Okuji
->> gave."
->>
->> But, I can't find the pupa-devel archives, they seem to be off-line.
->>
->> I'm using CentOS 5.0 and if I can do it with Grub 0.97 that comes with 
->> the
->> distro that would be great.  I can also upgrade if needed.
->>
->> Any comments or direction would be much appreciated.
->>
->> Thanks and regards,
->>
->> Antonio
->>
->>
->>
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> http://lists.gnu.org/mailman/listinfo/grub-devel
->>
-> Hello!
-> This is for the GRUB2 development efforts. Ideally you'd want the one
-> for Grub-Legacy. Oh and if your release of GRUB-0.97 was patched by
-> the Centos builders in some way we'll be able to advise you of course,
-> but your advised to bring the matter to them.
-> -- 
-> Gregg C Levine gregg.drwho8@gmail.com
-> "This signature was once found posting rude
-> messages in English in the Moscow subway."
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel 
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
