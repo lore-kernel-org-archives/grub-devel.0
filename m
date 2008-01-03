@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAWhR-0004iV-DD
-	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2008 15:29:57 -0500
+	id 1JAWnM-0000Kl-Me
+	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2008 15:36:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAWhP-0004fe-BA
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 15:29:55 -0500
+	id 1JAWnL-0000K4-G2
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 15:36:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAWhN-0004dF-1y
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 15:29:54 -0500
+	id 1JAWnI-0000HR-4Y
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 15:36:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAWhM-0004d5-V8
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 15:29:52 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAWhM-0001Mv-M3
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 15:29:52 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JAWeF-0007Y3-9k; Thu, 03 Jan 2008 21:26:40 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JAWa5-0000LP-4a; Thu, 03 Jan 2008 21:22:21 +0100
-Date: Thu, 3 Jan 2008 21:22:21 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JAWnH-0000HC-Mg
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 15:35:59 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JAWnH-0002oI-Dw
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 15:35:59 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 03 Jan 2008 15:35:58 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 2B67F618FE1;
+	Thu,  3 Jan 2008 15:35:58 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080103202221.GA1300@thorin>
+In-Reply-To: <20080103202221.GA1300@thorin>
 References: <94a0ccbc0801030855i3e66ecb3w55484543429b72e2@mail.gmail.com>
-	<1199382544.9480.3.camel@dv>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1199382544.9480.3.camel@dv>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+	<1199382544.9480.3.camel@dv>  <20080103202221.GA1300@thorin>
+Content-Type: text/plain
+Date: Thu, 03 Jan 2008 15:35:57 -0500
+Message-Id: <1199392557.20690.5.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.2 (2.12.2-2.fc8) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Cc: Oleg Strikov <oleg.strikov@gmail.com>
@@ -52,19 +47,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jan 2008 20:29:55 -0000
+X-List-Received-Date: Thu, 03 Jan 2008 20:36:04 -0000
 
-On Thu, Jan 03, 2008 at 12:49:04PM -0500, Pavel Roskin wrote:
+
+On Thu, 2008-01-03 at 21:22 +0100, Robert Millan wrote:
+> On Thu, Jan 03, 2008 at 12:49:04PM -0500, Pavel Roskin wrote:
+> > 
+> > The menu doesn't work in gfxterm yet.
 > 
-> The menu doesn't work in gfxterm yet.
+> It works for me.  What problem did you find?
 
-It works for me.  What problem did you find?
+When in qemu, "configfile (ata2)/grub.cfg" switches to the text mode and
+then shows the menu.  Subsequent "c" shows the prompt in the text mode.
+
+Just in case, I made the iso image with grub-mkrescue using all modules
+(even ata) and then appended unifont.pff and grub.cfg with
+
+growisofs -r -M grub2.iso unifont.pff grub.cfg
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
