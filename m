@@ -1,47 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAT9X-0007LP-EH
-	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2008 11:42:43 -0500
+	id 1JATLr-0001xA-Mv
+	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2008 11:55:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAT9V-0007Jd-IG
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:42:41 -0500
+	id 1JATLp-0001vf-2k
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:55:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAT9T-0007Gn-Bz
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:42:40 -0500
+	id 1JATLl-0001uA-G8
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:55:24 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAT9T-0007GX-5O
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:42:39 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAT9S-0004F3-TY
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:42:39 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAT8t-0007Cf-Pa
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 17:42:07 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JAT5t-0007Av-3C
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 17:38:57 +0100
-Date: Thu, 3 Jan 2008 17:38:57 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080103163857.GA27449@thorin>
-References: <20080101124728.GA30417@thorin>
-	<200801030042.01855.okuji@enbug.org>
-	<20080103010414.GC6843@thorin> <20080103153533.GA24992@thorin>
-	<477D07AB.5000904@nic.fi>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JATLl-0001u2-6d
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:55:21 -0500
+Received: from wa-out-1112.google.com ([209.85.146.176])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <oleg.strikov@gmail.com>) id 1JATLk-00070M-QX
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 11:55:21 -0500
+Received: by wa-out-1112.google.com with SMTP id k34so9723846wah.10
+	for <grub-devel@gnu.org>; Thu, 03 Jan 2008 08:55:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=z7IrQY8tMrBBBbFhaslvJHTzF2U5rwqFLyw4a+S5ZDI=;
+	b=aMVndNzgAstsgOdl9rO3fxEBdL8k1Q0oPQxo9sIwvBINIKmUhWqHbQ6w39n1gsNBrlK9BjMAsFkNTXBwVfvdIvd8KzY8TIuPootlA8ZvlHXzWh4e4Xe9gm/DpvRmJRfoPbFpDlOYbayRwJ7t9gy+KihFaPB0EaCtAaHRlNCOn7s=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=ir028z+OcT6cdZuDyWGzNOwkTM+J3+B8FT2ux7ChqeQy7lYf0L4B4KP9ETYBTu3pEtWlOacvmYLQQfiVYekaUCOn71KdhCYIjkN2hLwhp71U3y6gu49RDAqCA/mvQWO/o/nwjxE0h1zTE/1l+eonmRybGvB0tQnFovRa6gvSCHE=
+Received: by 10.114.156.1 with SMTP id d1mr8087267wae.120.1199379316874;
+	Thu, 03 Jan 2008 08:55:16 -0800 (PST)
+Received: by 10.114.255.15 with HTTP; Thu, 3 Jan 2008 08:55:16 -0800 (PST)
+Message-ID: <94a0ccbc0801030855i3e66ecb3w55484543429b72e2@mail.gmail.com>
+Date: Thu, 3 Jan 2008 16:55:16 +0000
+From: "Oleg Strikov" <oleg.strikov@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <477D07AB.5000904@nic.fi>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] allow user-configurable menucolor
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_35279_15806954.1199379316870"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Using UTF-8 in grub2 env
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,24 +47,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jan 2008 16:42:42 -0000
+X-List-Received-Date: Thu, 03 Jan 2008 16:55:25 -0000
 
-On Thu, Jan 03, 2008 at 06:04:59PM +0200, Vesa Jääskeläinen wrote:
-> 
-> About error handling:
-> 
-> Why not call grub_error() with error message and just return from
-> callback, and let prompt handle error processing (grub_print_error()).
-> This would keep error reporting centralized.
+------=_Part_35279_15806954.1199379316870
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-One thing I don't like about grub_error() is that I never know what value to
-pick for the first parameter.  I find this confusing :-/
+Good day!
+Is there any way to grub_printf() UTF-8 string?
+I wanna make some i18n output using cyrillic symbols (with L"strings"), but
+i get only "?????" :(
+Thanks!
 
--- 
-Robert Millan
+------=_Part_35279_15806954.1199379316870
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Good day!<br>Is there any way to grub_printf() UTF-8 string? <br>I wanna make some i18n output using cyrillic  symbols (with L&quot;strings&quot;), but i get only &quot;?????&quot; :(<br>Thanks!<br>
+
+------=_Part_35279_15806954.1199379316870--
 
 
