@@ -1,50 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAP0M-0007Ve-6E
-	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2008 07:16:58 -0500
+	id 1JAPZb-0008Mv-DF
+	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2008 07:53:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAP0K-0007VV-BU
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 07:16:56 -0500
+	id 1JAPZa-0008Mm-Ig
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 07:53:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAP0H-0007VI-RI
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 07:16:55 -0500
+	id 1JAPZY-0008MS-Gk
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 07:53:21 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAP0H-0007VF-ME
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 07:16:53 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
-	id 1JAP0E-0003wG-62; Thu, 03 Jan 2008 07:16:50 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JAOzD-0006ky-IN; Thu, 03 Jan 2008 13:15:48 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JAOum-00020B-7C; Thu, 03 Jan 2008 13:11:12 +0100
-Date: Thu, 3 Jan 2008 13:11:12 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: Pavel Roskin <proski@gnu.org>
-Message-ID: <20080103121112.GB6169@thorin>
-References: <20071231031229.1ilqcnpcwkc0oww8@webmail.spamcop.net>
-	<1199090700.15525.17.camel@peder.flower>
-	<1199140655.7332.15.camel@dv> <20071231233451.GA6782@thorin>
-	<20080102014604.mokv4nr54w48kcg0@webmail.spamcop.net>
-	<20080102103218.GB4295@thorin>
-	<20080103030917.jl75lsuhkc8gk4w8@webmail.spamcop.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JAPZY-0008MP-DU
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 07:53:20 -0500
+Received: from py-out-1112.google.com ([64.233.166.182])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JAPZY-0002BG-9n
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 07:53:20 -0500
+Received: by py-out-1112.google.com with SMTP id u52so8661746pyb.1
+	for <grub-devel@gnu.org>; Thu, 03 Jan 2008 04:53:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=UyTbAYXEBz1gE4HDMskiGaw9p+4SM7BcpPpCG2OiR48=;
+	b=bylIQOoRQkMqzdz3Rq0+yqmUk2exw59aqFFppwrT+9JwYs54NxbcXzIwPbqS5NIvoP8rx4Id1FawP+/X3ESEYSouxisgWgBu3RUw0ry7CmdfPurPv21olF5Rh1Tu+NZ1fXscO9zX0MHCt7p3E2Mhqg1bv1tDy2qYxVzzT0Io59g=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=RyCt2E0JNiGl83m7W0tBeLTSPZFqcKGpYNuXRjEGga3RgqLkdwLj22TE3oBzeGiV7u8ju2SiVZNgU9AlZU2ZTOgMnpxA9JMRlsXTq6BvyJbERsdZiK/O55FX/k+hy7y9H1VmeW8pCCKPn5ug+dWcKEkMMYwrvfuqunu0qGd3VD0=
+Received: by 10.35.69.11 with SMTP id w11mr10899272pyk.60.1199364799219;
+	Thu, 03 Jan 2008 04:53:19 -0800 (PST)
+Received: by 10.35.76.20 with HTTP; Thu, 3 Jan 2008 04:53:19 -0800 (PST)
+Message-ID: <ca0f59980801030453k3a4f83e4na7141aa5f51a17a9@mail.gmail.com>
+Date: Thu, 3 Jan 2008 20:53:19 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080103113532.GA6358@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <20080103030917.jl75lsuhkc8gk4w8@webmail.spamcop.net>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	Jan Nieuwenhuizen <janneke-list@xs4all.nl>
-Subject: Re: Testing on PowerMac G4
+References: <ca0f59980708030906i186b920ch260f55fb14a4c31a@mail.gmail.com>
+	<ca0f59980711190223p49d1f00fn5437f05393e8f77f@mail.gmail.com>
+	<ca0f59980712310859x4e852e5cvf30ec1b3daac3293@mail.gmail.com>
+	<200801030019.24885.okuji@enbug.org>
+	<ca0f59980801030049w7afb992dk2c06ac8499cb8702@mail.gmail.com>
+	<20080103113532.GA6358@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Transparent decompression with file system filter
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,87 +55,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jan 2008 12:16:56 -0000
+X-List-Received-Date: Thu, 03 Jan 2008 12:53:22 -0000
 
-On Thu, Jan 03, 2008 at 03:09:17AM -0500, Pavel Roskin wrote:
-> Quoting Robert Millan <rmh@aybabtu.com>:
-> 
-> >just take the grub-mkimage.c part of it and try to revert it on CVS HEAD,
-> >that would confirm it's a grub-mkimage problem.  Then apply the hunks
-> >selectively untill you find the exact change that broke it.  And finally
-> >it's just a matter of "looking hard" at that hunk untill it's coerced to
-> >reveal the problem :-)
-> 
-> OK, here's what I have so far.  The patch tries to make the memory  
-> layout more compact.  Two changes are make to the layout.  kernel.elf  
-> is loaded at 64k instead of 2M and the modules are loaded at the  
-> lowest 4k boundary after kernel.elf rather that at 3M.
-> 
-> Moving the kernel.elf load address is fine.  Moving the modules is not.
-> 
-> The module base address is calculated separately in kernel.elf and in  
-> grub-mkimage.  kernel.elf uses the "_end" symbol, whereas grub-mkimage  
-> looks for the ELF segment with the highest end address.
+On Jan 3, 2008 7:35 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> How does grub_zfile_open differ from grub_gzfile_open ?
 
-Ok, so you mean this setting:
-
-  phdr->p_vaddr = grub_host_to_target32 (modbase);
-  phdr->p_paddr = grub_host_to_target32 (modbase);
-
-is not what it's used to calculate _end ?
-
-I thought _end was calculated by the ELF loader (our own ELF loader,
-multiboot.c seems to calculate _end and pass it to its payload).
-
-> One problem in grub-mkimage is the infamous build ID, which is present  
-> in kernel.elf.  It is located in a loadable segment starting at  
-> 0x10000d4 (i.e. just about 256M).  That's what confuses objcopy, and  
-> it must be confusing grub-mkimage as well.
-
-Isn't build ID a recent change in binutils?  We had this problem for a while.
-
-> I actually doubt that it's the right behavior to go through segments.   
-
-No idea about that I'm afraid :-(
-
-> Linux style description.  The first line is the synopsis.  If it  
-> doesn't fit 72 characters, the patch is a candidate for splitting.   
-> Then an empty line.  Then a more detailed description of the patch,  
-> including the motivation behind the changes.  The list of the affected  
-> files can be generated by the version control system.
-
-Looks good.  But I guess you'll have to convince Marco and Okuji about this :-)
-
-> The linear ChangeLog with everybody changing it in the same place (in  
-> the beginning) doesn't work well with parallel development.
-
-It's not that much of a problem, I just write them in the patch header and
-copy them at the last minute before commit.
-
-> >>disk/ieee1275/ofdisk.c:65: Opening `ide1/disk:0'.
-> >>disk/ieee1275/ofdisk.c:74: Opened `ide1/disk:0' as handle 0xff9d1c00.
-> >>kern/disk.c:299: Opening `ide1/disk' failed.
-> >>kern/disk.c:312: Closing `ide1/disk'.
-> >
-> >This seems to be contradictory.  If OF returned a handle, why does the
-> >open fail ?  Looks like GRUB doesn't like something but isn't telling you
-> >what.  I'd investigate that part;  at the least it can mean our error
-> >handling isn't good enough.
-> 
-> Actually, there are no "failures" with the version from 2007-02-20.   
-
-Does a snapshot from 2007-02-21 also have this problem?
-
-> But maybe it's because in the normal mode with all modules loaded,  
-> unlike bare kernel.elf.
-
-But you don't need modules for ofdisk to work, it's built into the kernel.
+grub_gzfile_open only handle gzip file, while grub_zfile_open handle
+compressed file in general. when module like gzio starts, it register
+a structure that grub_zfile_open would use to call the decompression
+routine. the binding is dynamic, the modules that use grub_zfile_open
+doesn't depend on the specific decompression module.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Bean
 
 
