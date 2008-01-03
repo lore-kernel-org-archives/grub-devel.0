@@ -1,43 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JARhF-0000vq-80
-	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2008 10:09:25 -0500
+	id 1JARqU-0004iw-FV
+	for mharc-grub-devel@gnu.org; Thu, 03 Jan 2008 10:18:58 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JARhC-0000us-I4
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 10:09:22 -0500
+	id 1JARqS-0004hv-Qs
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 10:18:56 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JARhB-0000u8-4R
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 10:09:22 -0500
+	id 1JARqR-0004gp-9n
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 10:18:56 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JARhA-0000u1-OA
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 10:09:20 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JARqR-0004gl-1M
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 10:18:55 -0500
+Received: from mx20.gnu.org ([199.232.41.8])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JARhA-0007zW-DL
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 10:09:20 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JARqQ-0001ZT-Ka
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 10:18:54 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1JAQkc-0006yp-Uj
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 09:08:51 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JARgj-00070U-9E
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 16:08:55 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAQev-0006v6-V0
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 15:02:59 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JARdu-0005iN-4o
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 16:05:58 +0100
-Date: Thu, 3 Jan 2008 16:05:58 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JAQbx-0001RT-JT
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 14:59:53 +0100
+Date: Thu, 3 Jan 2008 14:59:53 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-Message-ID: <20080103150558.GA21928@thorin>
-References: <20080103150311.GA20790@thorin>
+Message-ID: <20080103135953.GA5490@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20080103150311.GA20790@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
 X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: variable hooks & global variables
+X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: multiboot.texi
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,42 +52,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jan 2008 15:09:22 -0000
+X-List-Received-Date: Thu, 03 Jan 2008 15:18:57 -0000
 
-On Thu, Jan 03, 2008 at 04:03:11PM +0100, Robert Millan wrote:
-> 
-> When you set a variable hook (grub_register_variable_hook), this hook isn't
-> preserved after someone (e.g. configfile command) opens a new context
-> (grub_env_context_open), unless the variable has been set as global
-> (grub_env_export).
-> 
-> Is this what we want?
-> 
-> The only current user of variable hooks is "root" variable, and that hook
-> contains a sanity check that seems to be more suitable for global scope.
-> 
-> The color-related variables for which I wanted to add hooks would also
-> like to keep their hooks across contexts.
-> 
-> One option is to export these variables, or to modify grub_env_context_open()
-> to preserve hooks as well as exported variables.  I'm more inclined for the
-> latter.
-> 
-> Comments?
 
-Erm, ignore the part about global variables.  Exporting them doesn't help:
+I'd like to copy grub/docs/multiboot.texi into grub2 CVS, and start providing
+it as part of the docs.
 
-      for (var = context->prev->vars[i]; var; var = var->next)
-        {
-          if (var->type == GRUB_ENV_VAR_GLOBAL)
-            if (grub_env_set (var->name, var->value) != GRUB_ERR_NONE)
-              {
-                grub_env_context_close ();
-                return grub_errno;
-              }
-        }
+The copyright holders are:
 
-So, we just preserve hooks ?
+  Copyright @copyright{} 1995,96 Bryan Ford <baford@@cs.utah.edu>
+
+  Copyright @copyright{} 1995,96 Erich Stefan Boleyn <erich@@uruk.org>
+
+  Copyright @copyright{} 1999,2000,2001,2002,2005,2006 Free Software Foundation, Inc.
+
+Is that fine?
+
+After that, we might want to create multiboot2.texi as a draft based on this
+one.
 
 -- 
 Robert Millan
