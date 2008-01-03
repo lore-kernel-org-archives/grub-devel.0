@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAEWN-0004sM-2I
-	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2008 20:05:19 -0500
+	id 1JAEZD-0005xJ-Az
+	for mharc-grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAEWL-0004rJ-Nf
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:05:17 -0500
+	id 1JAEZA-0005wQ-SK
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAEWK-0004q2-92
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:05:17 -0500
+	id 1JAEZ7-0005uB-TL
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:11 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAEWK-0004pz-5r
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:05:16 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JAEZ7-0005u0-J2
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:09 -0500
 Received: from mx20.gnu.org ([199.232.41.8])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAEWJ-0002rp-Tz
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:05:16 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAEZ7-0003Ma-CK
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:09 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1JAEWJ-0005eE-BX
-	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:05:15 -0500
+	(envelope-from <rmh@aybabtu.com>) id 1JAEZ6-0005uP-PA
+	for grub-devel@gnu.org; Wed, 02 Jan 2008 20:08:08 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAEQ4-0005lQ-FR
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 01:58:48 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAEXb-0005lq-UR
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 02:06:36 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JAEOF-0001p5-G4
-	for grub-devel@gnu.org; Thu, 03 Jan 2008 01:56:55 +0100
-Date: Thu, 3 Jan 2008 01:56:55 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JAEVK-0001sA-K6
+	for grub-devel@gnu.org; Thu, 03 Jan 2008 02:04:14 +0100
+Date: Thu, 3 Jan 2008 02:04:14 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080103005655.GB6843@thorin>
-References: <20080101124728.GA30417@thorin> <20080101173806.GA3440@thorin>
-	<20080102214831.GA6322@thorin> <200801030055.48575.okuji@enbug.org>
+Message-ID: <20080103010414.GC6843@thorin>
+References: <20080101124728.GA30417@thorin>
+	<200801030042.01855.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <200801030055.48575.okuji@enbug.org>
+In-Reply-To: <200801030042.01855.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -55,32 +55,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jan 2008 01:05:17 -0000
+X-List-Received-Date: Thu, 03 Jan 2008 01:08:13 -0000
 
-On Thu, Jan 03, 2008 at 12:55:48AM +0100, Yoshinori K. Okuji wrote:
-> On Wednesday 02 January 2008 22:48, Robert Millan wrote:
-> > On Tue, Jan 01, 2008 at 06:38:06PM +0100, Robert Millan wrote:
-> > > `color' command is necessary to propagate user setting from environment
-> > > variables to the internal color of our current terminal.
+On Thu, Jan 03, 2008 at 12:42:01AM +0100, Yoshinori K. Okuji wrote:
+> On Tuesday 01 January 2008 13:47, Robert Millan wrote:
+> > This patch allows the following to work:
 > >
-> > Vesa suggested (on IRC) to use write hooks (grub_env_write_hook_t) in
-> > variables to avoid this.  I tend to agree.  What do others think?
+> >   set color_normal=cyan/blue
+> >   set color_highlight=white/blue
 > 
-> Generally speaking, if you are planning to read settings by scripting, it is 
-> better to use a variable. If you are planning to change the behavior by 
-> options, it is better to use a command.
-> 
-> Or, semantically, if you want to make an action, a command is suitable. If you 
-> want to set a state, a variable is more appropriate.
-> 
-> Anyway, you can accomplish nearly the same thing with both, thanks to the 
-> hooks, so the choice is mostly a matter of taste.
-> 
-> Personally, I think this should come up with variables. It is just like a 
-> prompt in bash for me.
+> Although I am not a native speaker, I feel that they should be better 
+> called "normal_color" and "highlight_color".
 
-Ok, variables then.  It's also more consistent, since the `color' command I
-implemented was reliing on variables anyway.
+I like to come up with names that share their prefix, because this makes
+the set more readable:
+
+set color_normal=cyan/blue
+set color_highlight=white/blue
+set normal_color=cyan/blue
+set highlight_color=white/blue
+
+In the first one the "color_" section is easier to identify.  Althogh I
+don't feel strongly about this of course :-)
+
+> > which is equivalent to this command in GRUB Legacy:
+> >
+> >   color cyan/blue white/blue
+> >
+> > I haven't written a ChangeLog entry yet, because I'd like to receive
+> > comments on the function names.  I don't really like
+> > `parse_single_color_name' and `parse_color_name' but I don't know what to
+> > call them :-(.  What conventions are there for referring to single colors
+> > (i.e. those that describe only FG or only BG, not both) and complete colors
+> > (FG + BG) ?
+> 
+> No such word, AFAIK. You know, it is ugly, because you want to put two 
+> separate things into one place. ;)
+> 
+> Just look at CSS...
+> 
+> div {
+>   color: black;
+>   background-color: white;
+> }
+> 
+> So, if you don't hesitate to create so many variables, you can simply 
+> create "normal_color", "normal_background_color", "highlight_color" 
+> and "highlight_background_color", although I don't know who would like it.
+
+Sounds like this could save us some code space.  I'd go for _fg and _bg to
+preserve alignment in the names.
 
 -- 
 Robert Millan
