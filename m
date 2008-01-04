@@ -1,36 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAl8E-0005eY-Tz
-	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2008 06:54:34 -0500
+	id 1JAlBW-0001Om-Vh
+	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2008 06:57:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAl8C-0005aR-DM
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:54:32 -0500
+	id 1JAlBV-0001N3-UK
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:57:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAl8B-0005YN-7t
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:54:32 -0500
+	id 1JAlBU-0001Kt-Ep
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:57:57 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAl8B-0005YC-2j
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:54:31 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JAlBU-0001Kn-3t
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:57:56 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAl8A-0006r0-Us
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:54:31 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAlBT-0007V2-W0
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:57:56 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAl5w-0000Uv-6Y
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 12:52:12 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAl9M-0000V4-PY
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 12:55:45 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JAl3c-0007UZ-UV
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 12:49:48 +0100
-Date: Fri, 4 Jan 2008 12:49:48 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JAl70-0007Wp-KV
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 12:53:18 +0100
+Date: Fri, 4 Jan 2008 12:53:18 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080104114948.GB3020@thorin>
-References: <471E4628.9030706@t-online.de> <20071118112737.GB16674@thorin>
-	<474202DA.4010001@t-online.de> <47790D50.4060000@t-online.de>
+Message-ID: <20080104115318.GC3020@thorin>
+References: <ca0f59980801020911q1d361171n935bc9352a77c6cb@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <47790D50.4060000@t-online.de>
+In-Reply-To: <ca0f59980801020911q1d361171n935bc9352a77c6cb@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Fix eisa_mmap evaluation, add memory existence check
+Subject: Re: grub-fstest: debug tool for filesystem driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,53 +50,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jan 2008 11:54:32 -0000
+X-List-Received-Date: Fri, 04 Jan 2008 11:57:58 -0000
 
+On Thu, Jan 03, 2008 at 01:11:32AM +0800, Bean wrote:
+> blst FILE
+> display the blocklist of FILE in the image file
 
-Committed.
-
-On Mon, Dec 31, 2007 at 04:40:00PM +0100, Christian Franke wrote:
-> This version of the patch contains only the fix for the E801 EISA memory 
-> map. The memory existence check was helpful for testing but is not 
-> really necessary.
-> 
-> But this bug should be fixed, otherwise GRUB2 would crash if BIOS does 
-> not provide the E820 memory map.
-> 
-> Christian
-> 
-> 
-> 2007-12-31  Christian Franke  <franke@computer.org>
-> 
-> 	* kern/i386/pc/init.c (grub_machine_init): Fix
-> 	evaluation of eisa_mmap.
-> 
-> 
-
-> --- grub2.orig/kern/i386/pc/init.c	2007-10-22 22:22:51.359375000 +0200
-> +++ grub2/kern/i386/pc/init.c	2007-12-31 16:05:59.953125000 +0100
-> @@ -199,13 +199,8 @@ grub_machine_init (void)
->  
->        if (eisa_mmap)
->  	{
-> -	  if ((eisa_mmap & 0xFFFF) == 0x3C00)
-> -	    add_mem_region (0x100000, (eisa_mmap << 16) + 0x100000 * 15);
-> -	  else
-> -	    {
-> -	      add_mem_region (0x100000, (eisa_mmap & 0xFFFF) << 10);
-> -	      add_mem_region (0x1000000, eisa_mmap << 16);
-> -	    }
-> +	  add_mem_region (0x100000, (eisa_mmap & 0xFFFF) << 10);
-> +	  add_mem_region (0x1000000, eisa_mmap & ~0xFFFF);
->  	}
->        else
->  	add_mem_region (0x100000, grub_get_memsize (1) << 10);
-
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
+Is this `blst' analogous to the `blocklist' command we already have?  In
+that case, I'd suggest giving it the same name.
 
 -- 
 Robert Millan
