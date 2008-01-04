@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAlBW-0001Om-Vh
-	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2008 06:57:59 -0500
+	id 1JAlMD-0001qK-Ed
+	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2008 07:09:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAlBV-0001N3-UK
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:57:57 -0500
+	id 1JAlMB-0001q2-7A
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 07:08:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAlBU-0001Kt-Ep
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:57:57 -0500
+	id 1JAlM9-0001pn-Ls
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 07:08:58 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAlBU-0001Kn-3t
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:57:56 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAlBT-0007V2-W0
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 06:57:56 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAl9M-0000V4-PY
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 12:55:45 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JAl70-0007Wp-KV
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 12:53:18 +0100
-Date: Fri, 4 Jan 2008 12:53:18 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080104115318.GC3020@thorin>
-References: <ca0f59980801020911q1d361171n935bc9352a77c6cb@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JAlM9-0001pk-HA
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 07:08:57 -0500
+Received: from py-out-1112.google.com ([64.233.166.183])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JAlM9-0001o2-5t
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 07:08:57 -0500
+Received: by py-out-1112.google.com with SMTP id u52so9104815pyb.1
+	for <grub-devel@gnu.org>; Fri, 04 Jan 2008 04:08:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=S1YvW9Fy0LixUow9kqueb+HMU9H13dM/t52r5yP9sSs=;
+	b=JD0aLTyHxAfoIsJ2z7U6j73U0fWYVQyettnjjRcWVnV/pBTUaCy3iMwMfn8IgjIiS3JmwXRcHz7fBfn6AaEjthAOz+STY3OpIMtLc1a+oGzy38kRV61/s8vwrWJfmdwdhEKkmZeq6kw1vu20cek9ukdsoVuPAki8JwIBgPrwOWg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=ddKjJgLxM05bxMntZEMWS4SgzTz4pdeEVyax7/9hKOnmI9Md0wIa9xpQtDTCnBeuXwJXViceZogFWFUQWtu4jBTFsOtJ0+YUrCNKm/GOsf5kt/7PUbanpURf3iYBusxNxXX6i464CMfWjZ1pfvoInZ2CMrT1ypYn72ycfH32lN0=
+Received: by 10.35.40.10 with SMTP id s10mr7705260pyj.41.1199448536096;
+	Fri, 04 Jan 2008 04:08:56 -0800 (PST)
+Received: by 10.35.76.20 with HTTP; Fri, 4 Jan 2008 04:08:56 -0800 (PST)
+Message-ID: <ca0f59980801040408l55d88017kf0ef8ea336216b8b@mail.gmail.com>
+Date: Fri, 4 Jan 2008 20:08:56 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080104115318.GC3020@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <ca0f59980801020911q1d361171n935bc9352a77c6cb@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+References: <ca0f59980801020911q1d361171n935bc9352a77c6cb@mail.gmail.com>
+	<20080104115318.GC3020@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: grub-fstest: debug tool for filesystem driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,20 +51,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jan 2008 11:57:58 -0000
+X-List-Received-Date: Fri, 04 Jan 2008 12:08:59 -0000
 
-On Thu, Jan 03, 2008 at 01:11:32AM +0800, Bean wrote:
-> blst FILE
-> display the blocklist of FILE in the image file
+On Jan 4, 2008 7:53 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Thu, Jan 03, 2008 at 01:11:32AM +0800, Bean wrote:
+> > blst FILE
+> > display the blocklist of FILE in the image file
+>
+> Is this `blst' analogous to the `blocklist' command we already have?  In
+> that case, I'd suggest giving it the same name.
 
-Is this `blst' analogous to the `blocklist' command we already have?  In
-that case, I'd suggest giving it the same name.
+yep, it's the same.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Bean
 
 
