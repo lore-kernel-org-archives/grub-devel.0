@@ -1,38 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JB7az-0003gc-Qb
-	for mharc-grub-devel@gnu.org; Sat, 05 Jan 2008 06:53:45 -0500
+	id 1JB7bs-0004wr-5q
+	for mharc-grub-devel@gnu.org; Sat, 05 Jan 2008 06:54:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JB7ay-0003fN-Hm
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 06:53:44 -0500
+	id 1JB7bo-0004sN-U4
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 06:54:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JB7aw-0003dG-FU
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 06:53:43 -0500
+	id 1JB7bn-0004pL-6x
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 06:54:36 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JB7aw-0003cy-4p
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 06:53:42 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JB7bn-0004pD-35
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 06:54:35 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JB7av-00078X-OV
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 06:53:41 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JB7bm-0007Gb-OY
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 06:54:34 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JB7au-0002sL-Lb
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 12:53:40 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JB7bl-0002sR-Gn
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 12:54:33 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JB7Zc-0005Cx-HQ
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 12:52:20 +0100
-Date: Sat, 5 Jan 2008 12:52:20 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JB7aT-0005Dc-GZ
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 12:53:13 +0100
+Date: Sat, 5 Jan 2008 12:53:13 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080105115220.GF19370@thorin>
-References: <ca0f59980801020911q1d361171n935bc9352a77c6cb@mail.gmail.com>
-	<20080104115318.GC3020@thorin>
-	<ca0f59980801040408l55d88017kf0ef8ea336216b8b@mail.gmail.com>
-	<ca0f59980801042337o6467b38dnab2df564e1afba89@mail.gmail.com>
+Message-ID: <20080105115313.GA20032@thorin>
+References: <20080103135953.GA5490@thorin> <200801050224.20240.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ca0f59980801042337o6467b38dnab2df564e1afba89@mail.gmail.com>
+In-Reply-To: <200801050224.20240.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -40,7 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub-fstest: debug tool for filesystem driver
+Subject: Re: multiboot.texi
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,41 +50,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Jan 2008 11:53:44 -0000
+X-List-Received-Date: Sat, 05 Jan 2008 11:54:37 -0000
 
-
-Would be nice if you could include inline attachments without base64 encoding;
-that'd make it easier for context-reply.  At least in mutt.
-
-On Sat, Jan 05, 2008 at 03:37:23PM +0800, Bean wrote:
-> On Jan 4, 2008 8:08 PM, Bean <bean123ch@gmail.com> wrote:
-> > On Jan 4, 2008 7:53 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> > > On Thu, Jan 03, 2008 at 01:11:32AM +0800, Bean wrote:
-> > > > blst FILE
-> > > > display the blocklist of FILE in the image file
-> > >
-> > > Is this `blst' analogous to the `blocklist' command we already have?  In
-> > > that case, I'd suggest giving it the same name.
+On Sat, Jan 05, 2008 at 02:24:20AM +0100, Yoshinori K. Okuji wrote:
+> On Thursday 03 January 2008 14:59, Robert Millan wrote:
+> > I'd like to copy grub/docs/multiboot.texi into grub2 CVS, and start
+> > providing it as part of the docs.
 > >
-> > yep, it's the same.
+> > The copyright holders are:
+> >
+> >   Copyright @copyright{} 1995,96 Bryan Ford <baford@@cs.utah.edu>
+> >
+> >   Copyright @copyright{} 1995,96 Erich Stefan Boleyn <erich@@uruk.org>
+> >
+> >   Copyright @copyright{} 1999,2000,2001,2002,2005,2006 Free Software
+> > Foundation, Inc.
+> >
+> > Is that fine?
+> >
+> > After that, we might want to create multiboot2.texi as a draft based on
+> > this one.
 > 
-> Change command names:
-> 
-> dump -> hex
-> blst -> blocklist
-> 
-> Also replace grub_file_open with grub_file_open_ex from my latest
-> filehook patch.
-> 
-> -- 
-> Bean
+> I am still wondering if it is a good idea to bundle the spec with GRUB. For 
+> me, they are different projects, so I might prefer to make a separate 
+> distribution.
 
-
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
+Ok, in that case can we split it off GRUB Legacy ?  Like a separate CVS
+module or so.
 
 -- 
 Robert Millan
