@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JB6RW-0002QB-Ct
-	for mharc-grub-devel@gnu.org; Sat, 05 Jan 2008 05:39:54 -0500
+	id 1JB6Sw-0003ee-Fd
+	for mharc-grub-devel@gnu.org; Sat, 05 Jan 2008 05:41:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JB6RU-0002PB-WD
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 05:39:53 -0500
+	id 1JB6Su-0003bt-Dy
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 05:41:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JB6RT-0002Nc-Lw
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 05:39:51 -0500
+	id 1JB6St-0003aq-Gs
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 05:41:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JB6RS-0002NH-TQ
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 05:39:51 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JB6St-0003aa-5l
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 05:41:19 -0500
 Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JB6RS-0004NG-7J
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 05:39:50 -0500
+	(envelope-from <okuji@enbug.org>) id 1JB6Ss-0004uL-NS
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 05:41:18 -0500
 Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id B35723EB24
-	for <grub-devel@gnu.org>; Sat,  5 Jan 2008 11:44:40 +0100 (CET)
+	by nexedi.com (Postfix) with ESMTP id 4E9B23EB24
+	for <grub-devel@gnu.org>; Sat,  5 Jan 2008 11:46:09 +0100 (CET)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 5 Jan 2008 11:39:48 +0100
+Date: Sat, 5 Jan 2008 11:41:17 +0100
 User-Agent: KMail/1.9.4
-References: <ca0f59980708030906i186b920ch260f55fb14a4c31a@mail.gmail.com>
-	<200801050229.08699.okuji@enbug.org>
-	<ca0f59980801042230h1afb58e8hbe467b15658432ef@mail.gmail.com>
-In-Reply-To: <ca0f59980801042230h1afb58e8hbe467b15658432ef@mail.gmail.com>
+References: <200710141556.22613.plr.vincent@gmail.com>
+	<200712251251.35371.okuji@enbug.org>
+	<20080102222238.GA13898@thorin>
+In-Reply-To: <20080102222238.GA13898@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="utf-8"
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200801051139.48591.okuji@enbug.org>
+Message-Id: <200801051141.17390.okuji@enbug.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Transparent decompression with file system filter
+Subject: Re: [non-finalised patch] reiserfs handling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,19 +46,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Jan 2008 10:39:53 -0000
+X-List-Received-Date: Sat, 05 Jan 2008 10:41:20 -0000
 
-On Saturday 05 January 2008 07:30, Bean wrote:
-> I'm thinking that compressed might not be the right word, as filter
-> doesn't limit to decompression, it can support decryption or format
-> conversion as well. I guess the name grub_file_open_ex may be better.
-> I also add a flag to the function, if flag!=0, filters are used, and
-> if flag=0, grub_file_open_ex is just like grub_file_open.
+On Wednesday 02 January 2008 23:22, Robert Millan wrote:
+> On Tue, Dec 25, 2007 at 12:51:35PM +0100, Yoshinori K. Okuji wrote:
+> > On Sunday 14 October 2007 15:56, Vincent Pelletier wrote:
+> > > Attached is my work on reiserfs handling.
+> >
+> > Has anybody tried his patch? If you have reiserfs, please test it and let
+> > me know the result. I am willing to clean up his patch and commit it.
+>
+> I installed a pristine Debian etch with reiserfs to test, and get
+> "unaligned pointer" error followed by grub_abort().
+>
+> However, if it works for simple test cases I think it'd still be a good
+> idea to clean it up and check it in.  This would encourage other people to
+> debug and improve it.
 
-I feel that this is too theoretical. In reality, if you want to support, say, 
-an encrypted file to be decrypted automatically, you need to supply a private 
-key or a passphrase or something like that. How can this be unified and 
-transparent?
+Thank you for your report. I will work on it.
 
 Okuji
 
