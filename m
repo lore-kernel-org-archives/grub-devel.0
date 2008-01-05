@@ -1,45 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JB7k1-0004KT-7T
-	for mharc-grub-devel@gnu.org; Sat, 05 Jan 2008 07:03:05 -0500
+	id 1JB7kg-0004sQ-KD
+	for mharc-grub-devel@gnu.org; Sat, 05 Jan 2008 07:03:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JB7jz-0004IA-HZ
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 07:03:03 -0500
+	id 1JB7kf-0004py-0U
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 07:03:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JB7jy-0004H1-0W
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 07:03:02 -0500
+	id 1JB7ke-0004ob-7T
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 07:03:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JB7jx-0004Gt-EF
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 07:03:01 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JB7jx-0008OC-0q
-	for grub-devel@gnu.org; Sat, 05 Jan 2008 07:03:01 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JB7jv-0002sy-Nb; Sat, 05 Jan 2008 13:03:00 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JB7id-0005Io-7y; Sat, 05 Jan 2008 13:01:39 +0100
-Date: Sat, 5 Jan 2008 13:01:39 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JB7kd-0004oI-U5
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 07:03:44 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1JB7kd-0008UN-Ik
+	for grub-devel@gnu.org; Sat, 05 Jan 2008 07:03:43 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 2F74F3EB24
+	for <grub-devel@gnu.org>; Sat,  5 Jan 2008 13:08:34 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080105120139.GC20032@thorin>
-References: <20080103221423.GA6243@example.org> <20080103235459.GA7520@thorin>
-	<200801050231.52190.okuji@enbug.org>
+Date: Sat, 5 Jan 2008 13:03:41 +0100
+User-Agent: KMail/1.9.4
+References: <20080101124728.GA30417@thorin>
+	<200801050234.38903.okuji@enbug.org>
+	<20080105114936.GD19370@thorin>
+In-Reply-To: <20080105114936.GD19370@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-In-Reply-To: <200801050231.52190.okuji@enbug.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: "Pascal A. Dupuis" <Pascal.Dupuis@worldonline.be>
-Subject: Re: grub-pc: installation failure under linux + udev
+Message-Id: <200801051303.41887.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: opening new context (was: [PATCH] allow user-configurable
+	menucolor)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,45 +47,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Jan 2008 12:03:04 -0000
+X-List-Received-Date: Sat, 05 Jan 2008 12:03:45 -0000
 
-On Sat, Jan 05, 2008 at 02:31:51AM +0100, Yoshinori K. Okuji wrote:
-> On Friday 04 January 2008 00:54, Robert Millan wrote:
-> > On Thu, Jan 03, 2008 at 11:14:23PM +0100, Pascal A. Dupuis wrote:
-> > > Hello,
+On Saturday 05 January 2008 12:49, Robert Millan wrote:
+> On Sat, Jan 05, 2008 at 02:34:38AM +0100, Yoshinori K. Okuji wrote:
+> > On Friday 04 January 2008 09:02, Robert Millan wrote:
+> > > On Thu, Jan 03, 2008 at 06:04:59PM +0200, Vesa J=C3=A4=C3=A4skel=C3=
+=A4inen wrote:
+> > > > About new context:
+> > > >
+> > > > Shouldn't new context have clone of it's parent contexts settings?
 > > >
-> > > this is a copy of debian bug 450709
-> > > (http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=450709) at
-> > > debian maintainer's (Robert Millan <rmh at aybabtu dot com>) request:
+> > > I wouldn't want to change that without having some input from whoever
+> > > designed (or understands) grub_env_export().  There's probably a reas=
+on
+> > > for it, although I can't see it.
 > >
-> > Thanks Pascal.
-> >
-> > > But ... util/biosdisk.c has another issue with detecting udev. The
-> > > routine has_devfs searchs for /dev/.devfsd, which cames from deprecated
-> > > devfs. Enclosed is a synthetic patch, I compiled and ran it fine on my
-> > > machine. Could you check ?
-> >
-> > The off-by-5 bug is already fixed in CVS.  As for the devfs part, I think
-> > I figured out what you're doing.  You setup udev to emulate devfs-style
-> > devices, right?
-> >
-> > I think the right fix for this is not to check for /dev/.udev, but rather
-> > just probe for devfs-style devices unconditionally.
-> >
-> > As it happens there are other ways in which one could have this layout,
-> > including other /dev implementations such as userdevfs.
-> >
-> > What does everyone else think?
-> 
-> As long as it works fine, no problem. :)
+> > It is analogous to bash. If you invoke another bash from bash, that won=
+'t
+> > inherit variables, unless they are exported.
+>
+> It's not exactly analogous.  bash doesn't commonly use variable hooks (if
+> they even exist).
 
-Ok, fixed.
+It has internally.
 
--- 
-Robert Millan
+> Anyway, I wouldn't want to spend much time discussing this.  I assume my
+> proposed change (propagating read/write hooks for global/exported
+> variables) sounds fine?
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Yes.
+
+Okuji
 
 
