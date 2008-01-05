@@ -1,38 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAxYW-0003lh-4g
-	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2008 20:10:32 -0500
+	id 1JAxg8-00010X-DK
+	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2008 20:18:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAxYU-0003lE-4o
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:10:30 -0500
+	id 1JAxg6-0000xK-Ul
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:18:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAxYT-0003kr-OG
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:10:29 -0500
+	id 1JAxg5-0000sl-5z
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:18:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAxYT-0003kf-Fy
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:10:29 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JAxYS-0003JF-Ov
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:10:29 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 65B823EB24
-	for <grub-devel@gnu.org>; Sat,  5 Jan 2008 02:15:14 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JAxg5-0000sV-1D
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:18:21 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JAxg4-0004Ac-Ny
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:18:20 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 04 Jan 2008 20:18:20 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id E4BDC618FE1
+	for <grub-devel@gnu.org>; Fri,  4 Jan 2008 20:18:19 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 5 Jan 2008 02:10:23 +0100
-User-Agent: KMail/1.9.4
-References: <20071231142629.GA19668@thorin> <20080103005537.GA6843@thorin>
-	<20080103010853.GE6843@thorin>
-In-Reply-To: <20080103010853.GE6843@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+In-Reply-To: <200801050209.14312.okuji@enbug.org>
+References: <20080102170533.GA29024@thorin>
+	<200801030046.15405.okuji@enbug.org> <20080103010637.GD6843@thorin>
+	<200801050209.14312.okuji@enbug.org>
+Content-Type: text/plain
+Date: Fri, 04 Jan 2008 20:18:19 -0500
+Message-Id: <1199495899.25368.10.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.2 (2.12.2-2.fc8) 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200801050210.24061.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: spam in commit-grub
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] memtest86+ fix
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,21 +47,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Jan 2008 01:10:30 -0000
+X-List-Received-Date: Sat, 05 Jan 2008 01:18:23 -0000
 
-On Thursday 03 January 2008 02:08, Robert Millan wrote:
-> On Thu, Jan 03, 2008 at 01:55:37AM +0100, Robert Millan wrote:
-> > I wouldn't like to run the risk of missing legitimate mail, specially in
-> > this case that blocking spam is just a matter of restricting who can post
-> > to commit-grub (like it happens on this list, which thankfuly is
-> > completely spam-free).
->
-> Ah, the irony, I think I remember myself complaining that this list didn't
-> allow post to non-subscribers :-)
+On Sat, 2008-01-05 at 02:09 +0100, Yoshinori K. Okuji wrote:
 
-But actually the list is limited to subscribers. So if you get a spam, 
-probably the from address was identical to a subscriber.
+> "big_loaded" sounds horrible to me. How about grub_linux_big_image_loaded?
 
-Okuji
+"big image" is normally abbreviated as bzimage, as opposed to zimage, so
+I would suggest something of this kind:
+
+grub_is_bzimage
+grub_linux_is_bzimage
+grub_bzimage_loaded
+grub_linux_bzimage_loaded
+
+-- 
+Regards,
+Pavel Roskin
 
 
