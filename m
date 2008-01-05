@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JAtLV-0006VM-HD
-	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2008 15:40:49 -0500
+	id 1JAxXM-0003Ig-QS
+	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2008 20:09:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JAtLT-0006VD-Gm
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 15:40:47 -0500
+	id 1JAxXJ-0003GB-Vi
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:09:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JAtLR-0006Uv-3X
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 15:40:46 -0500
+	id 1JAxXJ-0003Fh-2V
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:09:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JAtLQ-0006Uq-VJ
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 15:40:45 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JAtLR-00021a-1p
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 15:40:45 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JAtLO-0001ai-Je
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 21:40:43 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JAtJz-0003Es-31
-	for grub-devel@gnu.org; Fri, 04 Jan 2008 21:39:15 +0100
-Date: Fri, 4 Jan 2008 21:39:15 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JAxXI-0003Fe-Ug
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:09:16 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1JAxXI-0003DT-JG
+	for grub-devel@gnu.org; Fri, 04 Jan 2008 20:09:16 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 63F943EB24
+	for <grub-devel@gnu.org>; Sat,  5 Jan 2008 02:14:04 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080104203915.GB9375@thorin>
-References: <20071016210907.GA10870@thorin> <87ir29342i.wl@dekkers.cx>
+Date: Sat, 5 Jan 2008 02:09:14 +0100
+User-Agent: KMail/1.9.4
+References: <20080102170533.GA29024@thorin>
+	<200801030046.15405.okuji@enbug.org> <20080103010637.GD6843@thorin>
+In-Reply-To: <20080103010637.GD6843@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <87ir29342i.wl@dekkers.cx>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] split realmode and loader routines out of startup.S
+Message-Id: <200801050209.14312.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] memtest86+ fix
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,42 +45,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jan 2008 20:40:48 -0000
+X-List-Received-Date: Sat, 05 Jan 2008 01:09:18 -0000
 
-On Fri, Jan 04, 2008 at 06:15:17PM +0100, Jeroen Dekkers wrote:
-> At Tue, 16 Oct 2007 23:09:07 +0200,
-> Robert Millan wrote:
-> > This patch splits realmode and loader routines out of startup.S.  The idea
-> > is that the LinuxBIOS port can be adapted to share more code with the rest
-> > of GRUB instead of duplicating it.
-> > 
-> > This is quite critical stuff, so even if the change seems trivial I'd suggest
-> > being careful, since I don't trust myself too much.  Of course, I've tested
-> > that it can still boot Linux and Multiboot (on qemu only).  Perhaps testing
-> > on real hardware would be appropiate (but I don't have this handy atm).
-> <SNIP>
-> > 	* kern/i386/pc/startup.S (protstack): Moved to ...
-> > 	* kern/i386/realmode.S (protstack): ... here.
-> > 	* kern/i386/pc/startup.S (gdt): Moved to ...
-> > 	* kern/i386/realmode.S (gdt): ... here.
-> > 	* kern/i386/pc/startup.S (prot_to_real): Moved to ...
-> > 	* kern/i386/realmode.S (prot_to_real): ... here.
-> > 
-> > 	* kern/i386/pc/startup.S: Include `kern/i386/loader.S' and
-> > 	`kern/i386/realmode.S'.
-> 
-> Why did you move prot_to_real to realmode.S, but not real_to_prot?
-> That seems a bit strange to me...
+On Thursday 03 January 2008 02:06, Robert Millan wrote:
+> On Thu, Jan 03, 2008 at 12:46:15AM +0100, Yoshinori K. Okuji wrote:
+> > On Wednesday 02 January 2008 18:05, Robert Millan wrote:
+> > > This fixes boot for memtest86+ (and actually, Linux zImages since they
+> > > were all affected).
+> > >
+> > > The problem was that the first code in grub_linux_boot_zimage copied
+> > > the payload from  0x100000 to 0x10000.  Since GRUB starts at 0x8200 and
+> > > is typicaly more than 8 kiB in size, it'll most likely overwrite part
+> > > of it.
+> > >
+> > > A bit of reestructuring was necessary to allow grub_dl_unload_all() to
+> > > happen unconditionally as first step, since the information on whether
+> > > this is a "big linux" was not promptly available.
+> > >
+> > > Comments?
+> >
+> > It is okay, except for "grub_linux_big"... I cannot figure out what it
+> > wants to say. As you want to make it global, please choose a more
+> > expressive name, such as "grub_big_linux_loaded".
+>
+> How about "grub_linux_big_loaded", for consistency with the other vars in
+> <machine/kernel.h> that also start with grub_linux_ ?
 
-Because on i386-pc, GRUB wants to do both things, but on i386-linuxbios,
-you start in protected mode and only want to switch once to real mode when
-booting Linux.  There's no way back AFAICT.
+"big_loaded" sounds horrible to me. How about grub_linux_big_image_loaded?
 
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Okuji
 
 
