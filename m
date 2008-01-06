@@ -1,35 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JBeAJ-0007l6-Uw
-	for mharc-grub-devel@gnu.org; Sun, 06 Jan 2008 17:40:23 -0500
+	id 1JBeTX-0007Yx-4s
+	for mharc-grub-devel@gnu.org; Sun, 06 Jan 2008 18:00:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JBeAG-0007iY-P1
-	for grub-devel@gnu.org; Sun, 06 Jan 2008 17:40:21 -0500
+	id 1JBeTV-0007Xl-Un
+	for grub-devel@gnu.org; Sun, 06 Jan 2008 18:00:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JBeAE-0007gb-6n
-	for grub-devel@gnu.org; Sun, 06 Jan 2008 17:40:18 -0500
+	id 1JBeTQ-0007M7-Gc
+	for grub-devel@gnu.org; Sun, 06 Jan 2008 18:00:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JBeAD-0007gM-AL
-	for grub-devel@gnu.org; Sun, 06 Jan 2008 17:40:17 -0500
-Received: from bay0-omc1-s2.bay0.hotmail.com ([65.54.246.74])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JBeTP-0007M1-Vg
+	for grub-devel@gnu.org; Sun, 06 Jan 2008 18:00:08 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rog_per@hotmail.com>) id 1JBeAD-0000go-9H
-	for grub-devel@gnu.org; Sun, 06 Jan 2008 17:40:17 -0500
-Received: from BAY114-W28 ([65.54.169.128]) by bay0-omc1-s2.bay0.hotmail.com
-	with Microsoft SMTPSVC(6.0.3790.3959); 
-	Sun, 6 Jan 2008 14:40:15 -0800
-Message-ID: <BAY114-W28CEF96F3A359CBB4BE1158D4E0@phx.gbl>
-X-Originating-IP: [80.216.161.68]
-From: roger p <rog_per@hotmail.com>
-To: <grub-devel@gnu.org>
-Date: Sun, 6 Jan 2008 23:40:15 +0100
-Importance: Normal
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <okuji@enbug.org>) id 1JBeTP-0003Cr-SI
+	for grub-devel@gnu.org; Sun, 06 Jan 2008 18:00:08 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 773893EB24
+	for <grub-devel@gnu.org>; Mon,  7 Jan 2008 00:05:02 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Mon, 7 Jan 2008 00:00:02 +0100
+User-Agent: KMail/1.9.4
+References: <200710141556.22613.plr.vincent@gmail.com>
+	<20080102222238.GA13898@thorin>
+	<200801051141.17390.okuji@enbug.org>
+In-Reply-To: <200801051141.17390.okuji@enbug.org>
 MIME-Version: 1.0
-X-OriginalArrivalTime: 06 Jan 2008 22:40:15.0454 (UTC)
-	FILETIME=[1B2177E0:01C850B5]
-X-detected-kernel: by monty-python.gnu.org: Windows 2000 SP4, XP SP1+
-Subject: Problems with GRUB + LVM + RAID-6 in Fedora Core 8
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200801070000.02943.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [non-finalised patch] reiserfs handling
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,35 +46,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Jan 2008 22:40:22 -0000
+X-List-Received-Date: Sun, 06 Jan 2008 23:00:14 -0000
 
+On Saturday 05 January 2008 11:41, Yoshinori K. Okuji wrote:
+> On Wednesday 02 January 2008 23:22, Robert Millan wrote:
+> > On Tue, Dec 25, 2007 at 12:51:35PM +0100, Yoshinori K. Okuji wrote:
+> > > On Sunday 14 October 2007 15:56, Vincent Pelletier wrote:
+> > > > Attached is my work on reiserfs handling.
+> > >
+> > > Has anybody tried his patch? If you have reiserfs, please test it and
+> > > let me know the result. I am willing to clean up his patch and commit
+> > > it.
+> >
+> > I installed a pristine Debian etch with reiserfs to test, and get
+> > "unaligned pointer" error followed by grub_abort().
+> >
+> > However, if it works for simple test cases I think it'd still be a good
+> > idea to clean it up and check it in.  This would encourage other people
+> > to debug and improve it.
+>
+> Thank you for your report. I will work on it.
 
-I have installed Fedora Core 8 in a machine with 4 disks each 200 GBytes; s=
-da, sdb, sdc, sdd
+So I have worked with Vincent on the reiserfs support today. Now it's somehow 
+working, although I didn't test it very much.
 
-the partitioning is the following:
-
-md0: /boot     (Raid-0 (2 disks + 2 spare disks))
-md1: /            (RAID-6, (4 disks) + LVM)
-- the LVM has logical volumes:
-  - / for the linux (00)
-  - /home the rest (02)
-  - swap (01)
-
-When I now start the server it stops without any GRUB menu coming up, the e=
-rror message "GRUB hard disk error" is displayed.
-
-When I start through the linux rescue it works fine. It reads the hard disk=
- and no problem when I do the chroot /mnt/sysimage
-
-What is the problem? It seems that the hard disk ctructure can not be read =
-by GRUB.
-
-What to do?
-
-CK
-_________________________________________________________________
-Spara, redigera och organisera dina foton enkelt med Photo Gallery!
-http://get.live.com/photogallery/overview=
+Okuji
 
 
