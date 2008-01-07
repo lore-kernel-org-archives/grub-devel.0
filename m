@@ -1,36 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JByRs-0007FX-NO
-	for mharc-grub-devel@gnu.org; Mon, 07 Jan 2008 15:19:52 -0500
+	id 1JC02P-0000NP-2W
+	for mharc-grub-devel@gnu.org; Mon, 07 Jan 2008 17:01:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JByRr-0007F0-Hz
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 15:19:51 -0500
+	id 1JC02N-0000MC-MH
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 17:01:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JByRm-0007DM-Tq
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 15:19:51 -0500
+	id 1JC02M-0000JC-2H
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 17:01:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JByRm-0007DH-O5
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 15:19:46 -0500
-Received: from smtp8-g19.free.fr ([212.27.42.65])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <braurede@free.fr>) id 1JByRm-0007Q4-33
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 15:19:46 -0500
-Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id C1F4217F523
-	for <grub-devel@gnu.org>; Mon,  7 Jan 2008 21:19:42 +0100 (CET)
-Received: from [192.168.1.2] (error3.dyndns.org [82.236.47.90])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 3A12317F5B9
-	for <grub-devel@gnu.org>; Mon,  7 Jan 2008 21:19:41 +0100 (CET)
-From: Martin Braure de Calignon <braurede@free.fr>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JC02L-0000J3-VO
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 17:01:37 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JC02L-0002OP-I1
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 17:01:37 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JC02J-00087o-06
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 23:01:36 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JC00q-0006An-2F
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 23:00:04 +0100
+Date: Mon, 7 Jan 2008 23:00:04 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-xHAYTmIlVbrqHrcDtOwZ"
-Date: Mon, 07 Jan 2008 21:10:18 +0100
-Message-Id: <1199736618.7025.9.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.2 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: LVM on debian
+Message-ID: <20080107220004.GA23660@thorin>
+References: <1199735509.7308.68.camel@localhost.localdomain>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1199735509.7308.68.camel@localhost.localdomain>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Debian Packaging
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,47 +50,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Jan 2008 20:19:51 -0000
+X-List-Received-Date: Mon, 07 Jan 2008 22:01:40 -0000
 
+On Tue, Jan 08, 2008 at 08:51:49AM +1300, Centurion Computer Technology (2005) Ltd wrote:
+> Hi,
+> 
+> I plan to spend some time working on the raid/lvm support which seems
+> rather broken at the moment.  To make this happen I need to be able to
+> build debian packages directly out of git as the test machines don't
+> have a dev environment, and I don't want to mess with my workstations
+> boot process.
 
---=-xHAYTmIlVbrqHrcDtOwZ
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+Nice!  This is very needed.
 
-I've just try for the first time grub2.
+> Robert, Can you please add the debian packaging specific stuff to the
+> git repo.
 
-I'm on debian/unstable (grub2 version 1.95+20080105)
-I have only one thing to say. It's simply amazing !
-I love it !
-I have an lvm /usr partition. And everything works great.
-I only have to look on /etc/grub.d/10_linux to see what was the variable
-for command line option of the kernel.
-So I had to had GRUB_CMDLINE_LINUX on /etc/default/grub. I also have to
-edit /etc/grub.d/00_header because grub does not work if he cannot
-access to the font (that are on my /usr partition). So I added "insmod
-lvm" before font loading.
-But it work and it looks very promising.
+What git repo?
 
-Thanks all for your work. Now I'm looking forward to the next upload of
-grub2 on debian to have TGA image support :-)
+-- 
+Robert Millan
 
---=20
-Martin Braure de Calignon
-
---=-xHAYTmIlVbrqHrcDtOwZ
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Ceci est une partie de message
-	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBHgocqcHEx8cor214RAmGJAKCxBJPBf25HPzBvxV+WSB511LmmRACgrecs
-K0iO6wlWSdbCJvEfR7IBors=
-=Ti/9
------END PGP SIGNATURE-----
-
---=-xHAYTmIlVbrqHrcDtOwZ--
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
