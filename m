@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JBxY5-0001bk-Hd
-	for mharc-grub-devel@gnu.org; Mon, 07 Jan 2008 14:22:13 -0500
+	id 1JBy12-0007Mi-0p
+	for mharc-grub-devel@gnu.org; Mon, 07 Jan 2008 14:52:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JBxY3-0001an-Uz
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 14:22:11 -0500
+	id 1JBy10-0007MH-LW
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 14:52:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JBxY2-0001Zy-AA
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 14:22:11 -0500
+	id 1JBy0v-0007LU-0l
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 14:52:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JBxY1-0001Zo-VI
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 14:22:10 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JBxY1-0002X8-O4
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 14:22:09 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JBxXy-0006fm-KM
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 20:22:08 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JBxWK-0004hV-BO
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 20:20:24 +0100
-Date: Mon, 7 Jan 2008 20:20:24 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JBy0u-0007LR-UP
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 14:52:00 -0500
+Received: from ironport-smtp02.maxnet.net.nz ([123.100.71.102])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <daniel@centurion.net.nz>) id 1JBy0u-0001NJ-Gu
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 14:52:00 -0500
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: Ao8CAPsQgkfKWSAG/2dsb2JhbACoLA
+Received: from smtp01.maxnet.net.nz ([202.89.32.6])
+	by ironport-smtp02.maxnet.net.nz with ESMTP; 08 Jan 2008 08:51:51 +1300
+Received: from [192.168.2.90] (port166-126.ubs.maxnet.net.nz [203.89.166.126])
+	by smtp01.maxnet.net.nz (Postfix) with ESMTP id 8E50A672251
+	for <grub-devel@gnu.org>; Tue,  8 Jan 2008 08:51:50 +1300 (NZDT)
+From: "Centurion Computer Technology (2005) Ltd" <daniel@centurion.net.nz>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080107192024.GA17947@thorin>
-References: <20071019210222.GA25328@thorin> <20071230151428.GA24223@thorin>
-	<200712301716.41366.okuji@enbug.org>
-	<20071231134530.GA17781@thorin> <87hchpcvtv.fsf@xs4all.nl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87hchpcvtv.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+Content-Type: text/plain
+Organization: Centurion Computer Technology (2005) Ltd
+Date: Tue, 08 Jan 2008 08:51:49 +1300
+Message-Id: <1199735509.7308.68.camel@localhost.localdomain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.0 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] TODO
+Subject: Debian Packaging
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,45 +45,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Jan 2008 19:22:12 -0000
+X-List-Received-Date: Mon, 07 Jan 2008 19:52:07 -0000
 
-On Mon, Jan 07, 2008 at 07:52:12PM +0100, Marco Gerards wrote:
-> Robert Millan <rmh@aybabtu.com> writes:
-> 
-> > On Sun, Dec 30, 2007 at 05:16:41PM +0100, Yoshinori K. Okuji wrote:
-> >> On Sunday 30 December 2007 16:14, Robert Millan wrote:
-> >> > What do we do about this?   Keep updating the TODO file or get rif of it?
-> >> 
-> >> Personally, I think it is easier to just point to another place, such 
-> >> as "Please look at this URL.", using the wiki (or an issue tracker, if you 
-> >> prefer).
-> >
-> > Ok, I propose replacing it with:
-> >
-> > <cut here>
-> > Before working on improving GRUB, it's very important that you
-> > make contact with the core GRUB developers. Things herein might be
-> > slightly out of date or otherwise not easy to understand at first
-> > glance. So write to <grub-devel@gnu.org> first.
-> >
-> > For bug tracking, refer to:
-> >
-> >   http://savannah.gnu.org/bugs/?group=grub
-> >
-> > Our wiki also lists some areas that need work:
-> >
-> >   http://grub.enbug.org/
-> > </cut here>
-> 
-> This sounds like a good idea to me.
+Hi,
 
-Committed then!
+I plan to spend some time working on the raid/lvm support which seems
+rather broken at the moment.  To make this happen I need to be able to
+build debian packages directly out of git as the test machines don't
+have a dev environment, and I don't want to mess with my workstations
+boot process.
 
+Robert, Can you please add the debian packaging specific stuff to the
+git repo.
+
+Thanks,
 -- 
-Robert Millan
+Daniel Reurich
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Centurion Computer Technology (2005) Limited.
+Ph: 021 797 722
+
 
 
