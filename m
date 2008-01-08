@@ -1,51 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JCGyz-0007O0-6l
-	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 11:07:17 -0500
+	id 1JCH0K-0007p2-Gu
+	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 11:08:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JCGyw-0007M5-R8
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 11:07:14 -0500
+	id 1JCH0I-0007nr-Bg
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 11:08:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JCGyv-0007Jy-1n
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 11:07:14 -0500
+	id 1JCH0G-0007mc-H4
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 11:08:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JCGyu-0007Ji-Jq
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 11:07:12 -0500
-Received: from smtp20.orange.fr ([80.12.242.26])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JCH0G-0007mT-Ba
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 11:08:36 -0500
+Received: from wa-out-1112.google.com ([209.85.146.179])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <braurede@free.fr>) id 1JCGyu-0005Ol-5x
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 11:07:12 -0500
-Received: from me-wanadoo.net (localhost [127.0.0.1])
-	by mwinf2006.orange.fr (SMTP Server) with ESMTP id AE9EC1C00081
-	for <grub-devel@gnu.org>; Tue,  8 Jan 2008 17:07:11 +0100 (CET)
-Received: from [192.168.0.21] (ABordeaux-158-1-22-189.w90-55.abo.wanadoo.fr
-	[90.55.77.189])
-	by mwinf2006.orange.fr (SMTP Server) with ESMTP id 3DFD31C00056
-	for <grub-devel@gnu.org>; Tue,  8 Jan 2008 17:07:11 +0100 (CET)
-X-ME-UUID: 20080108160711254.3DFD31C00056@mwinf2006.orange.fr
-From: Martin Braure de Calignon <braurede@free.fr>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080108150140.GA470@thorin>
-References: <1199736618.7025.9.camel@localhost.localdomain>
-	<20080107220751.GB23660@thorin>
-	<1199745077.7025.38.camel@localhost.localdomain>
-	<20080108092431.GB4044@thorin>
-	<1199787703.7671.18.camel@localhost.localdomain>
-	<20080108121314.GC4270@thorin>
-	<1199797210.7601.3.camel@localhost.localdomain>
-	<ca0f59980801080506q4ee27717vbd44ecc23dbe7227@mail.gmail.com>
-	<ca0f59980801080511qa2de925x6844e84e7d1504d1@mail.gmail.com>
-	<1199798453.7601.17.camel@localhost.localdomain>
-	<20080108150140.GA470@thorin>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-YYXIbla3nM3eRXSw8dCR"
-Date: Tue, 08 Jan 2008 17:07:10 +0100
-Message-Id: <1199808430.7970.2.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.2 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: Re: [PATCH] force load of lvm and raid before entering normal mode
-	(Re: LVM on debian)
+	(envelope-from <oleg.strikov@gmail.com>) id 1JCH0G-0005bR-1d
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 11:08:36 -0500
+Received: by wa-out-1112.google.com with SMTP id k34so13321494wah.10
+	for <grub-devel@gnu.org>; Tue, 08 Jan 2008 08:08:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=H/Yrtu2mdyO+mHiJO4KOAp9lvEOSddc7ZWGLFogV7AQ=;
+	b=cZrUK9oMtH0LsurThUbGgpPsUiAb27Un8Ev5ZDD+ZBo9SKsXYMRlLKZxT1U4xS9sHPggmmQUEAx6ky3sdJLl0QbtrD5wEWwO+TCNkxDhyTYMyHwQiLFICV8nZLApOYHtxoPvVeCVWcuvQ1TQbKUYHGAaR2f+BPqWPcP6GuepRY0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=DQHfgN1f66QOnFHBx0Om61NZ+m/dualLMwbzIYAa9f1fTTBWkWCmfkkQ7CIam+jCz0FTxTCs4jyvg4D9HDp2h+zngrZLJi3vA9hqdG/O0Wge5J2SMmbW4Dr4J9x4o47vDwGodZTkD+B6GPZ3JC3RV4ObPgG9p/0uJQ5oQ79x+Ic=
+Received: by 10.114.184.7 with SMTP id h7mr1724848waf.28.1199808515123;
+	Tue, 08 Jan 2008 08:08:35 -0800 (PST)
+Received: by 10.114.255.15 with HTTP; Tue, 8 Jan 2008 08:08:35 -0800 (PST)
+Message-ID: <94a0ccbc0801080808t3cca167bg6ceea43e791ef56e@mail.gmail.com>
+Date: Tue, 8 Jan 2008 16:08:35 +0000
+From: "Oleg Strikov" <oleg.strikov@gmail.com>
+To: grub-devel@gnu.org
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_5535_4914700.1199808515110"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Grub Security Modules :)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,61 +47,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Jan 2008 16:07:15 -0000
+X-List-Received-Date: Tue, 08 Jan 2008 16:08:38 -0000
 
+------=_Part_5535_4914700.1199808515110
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
---=-YYXIbla3nM3eRXSw8dCR
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+Good Day!
+I'm gonna create some grub2 security extensions to make fully functional High
+Assurance Bootloader. Now a have some pre-alpha code, but it seems to be
+functional in short time.
+I'm exporting some code from gnupg (gpl v.3) project (RSA and MD5 impl). Is
+it correct?
 
+Will it be usable for grub2 development?
 
-On mar, 2008-01-08 at 16:01 +0100, Robert Millan wrote:
-> On Tue, Jan 08, 2008 at 02:20:53PM +0100, Martin Braure de Calignon wrote=
-:
-> >=20
-> > On mar, 2008-01-08 at 21:11 +0800, Bean wrote:
-> > > I think the most likely command to cause the error is
-> > >=20
-> > > font (mainvg-usr)/share/grub/unicode.pff
-> > > or
-> > > terminal gfxterm
-> >=20
-> > I think 'font' line can't work because font are on my /usr, and /usr is
-> > LVM and lvm module is not loaded... But I though grub2 know how to deal=
-s
-> > with it.
->=20
-> It's a bit funny.  I tried to fix your problem, and at some point I reali=
-zed
-> I was fixing something else.  Then got back at your problem, and turned o=
-ut
-> we just need to force load of "lvm" and "raid" before entering normal mod=
-e.
->=20
-> Please try attached patch and report (note: this is unrelated to the pars=
-er
-> error Bean fixed;  the parser error simply makes the real problem in your
-> setup go away unnoticed).
+Thanks
 
-my previous post was for this patch testing
---=20
-Martin Braure de Calignon
+------=_Part_5535_4914700.1199808515110
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
---=-YYXIbla3nM3eRXSw8dCR
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Ceci est une partie de message
-	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
+Good Day!<br>I&#39;m gonna create some grub2 security extensions to make fully functional <font size="-1">High Assurance Bootloader. Now a have some pre-alpha code, but it seems to be functional in short time.<br>I&#39;m exporting some code from gnupg (gpl 
+v.3) project (RSA and MD5 impl). Is it correct?<br><br>Will it be usable for grub2 development?<br><br>Thanks<br></font>
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBHg5+ucHEx8cor214RAhaYAKDMeV7L5BwsqkXXKTOBzHe7xvxeEACfVjyg
-Xy8gTNsKU418ATu0HGdjZCw=
-=MYsC
------END PGP SIGNATURE-----
-
---=-YYXIbla3nM3eRXSw8dCR--
-
-
+------=_Part_5535_4914700.1199808515110--
 
 
