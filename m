@@ -1,44 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JCE4A-0005qd-G8
-	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 08:00:26 -0500
+	id 1JCEAJ-0003Xz-JK
+	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 08:06:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JCE48-0005nw-6s
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:00:24 -0500
+	id 1JCEAH-0003WD-C7
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:06:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JCE44-0005kS-Ko
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:00:22 -0500
+	id 1JCEAF-0003U2-Ca
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:06:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JCE44-0005k2-6x
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:00:20 -0500
-Received: from smtp20.orange.fr ([80.12.242.27])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JCEAF-0003Tn-2L
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:06:43 -0500
+Received: from py-out-1112.google.com ([64.233.166.180])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <braurede@free.fr>) id 1JCE43-0001HS-Iu
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:00:19 -0500
-Received: from me-wanadoo.net (localhost [127.0.0.1])
-	by mwinf2009.orange.fr (SMTP Server) with ESMTP id CC94F1C000C5
-	for <grub-devel@gnu.org>; Tue,  8 Jan 2008 14:00:18 +0100 (CET)
-Received: from [192.168.0.21] (ABordeaux-158-1-22-189.w90-55.abo.wanadoo.fr
-	[90.55.77.189])
-	by mwinf2009.orange.fr (SMTP Server) with ESMTP id 4AD9B1C000A0
-	for <grub-devel@gnu.org>; Tue,  8 Jan 2008 14:00:16 +0100 (CET)
-X-ME-UUID: 20080108130016306.4AD9B1C000A0@mwinf2009.orange.fr
-From: Martin Braure de Calignon <braurede@free.fr>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080108121314.GC4270@thorin>
+	(envelope-from <bean123ch@gmail.com>) id 1JCEAE-0003dp-NT
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:06:42 -0500
+Received: by py-out-1112.google.com with SMTP id u52so10669474pyb.1
+	for <grub-devel@gnu.org>; Tue, 08 Jan 2008 05:06:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=O1bHqP9nx67e1fswcgUc7y30nIBOGSHySBf+KRhm2/Y=;
+	b=EPUJfg/w4t7biOfU8coPk6cIwbKyqrzaeLGV24sEMnjLAPW173sHJz/o1A16GTP0ZM36vBtT97rFdiC5OMoQwt0pMZHGYMdhZbezzSzPsJIhGRPunyGDIfq2jcSJSYKvty9BGu0fNtAa4ZPokSIaEQOFJvI4glWqDmHvo7pUcZ8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=mEZ0SQ93D8na/82c3ce6KGkCnsO2LssVelottsGYQczupYivlDRy7mrJPJzeXYauVE7kGgq6qzaLCBpMk3QuynxqlTplALygmESNF+zVvysOmVPSJDrDyd2f/qEWQ8dHNKofOxTYwLstK+AQgVg0GEN6JzBwu1F2O0v0hLxP+GQ=
+Received: by 10.35.91.1 with SMTP id t1mr19677254pyl.5.1199797601200;
+	Tue, 08 Jan 2008 05:06:41 -0800 (PST)
+Received: by 10.35.76.20 with HTTP; Tue, 8 Jan 2008 05:06:41 -0800 (PST)
+Message-ID: <ca0f59980801080506q4ee27717vbd44ecc23dbe7227@mail.gmail.com>
+Date: Tue, 8 Jan 2008 21:06:41 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1199797210.7601.3.camel@localhost.localdomain>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 References: <1199736618.7025.9.camel@localhost.localdomain>
 	<20080107220751.GB23660@thorin>
 	<1199745077.7025.38.camel@localhost.localdomain>
 	<20080108092431.GB4044@thorin>
 	<1199787703.7671.18.camel@localhost.localdomain>
 	<20080108121314.GC4270@thorin>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-mPxfheCgsv2JGPJUc2BX"
-Date: Tue, 08 Jan 2008 14:00:10 +0100
-Message-Id: <1199797210.7601.3.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.2 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+	<1199797210.7601.3.camel@localhost.localdomain>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: LVM on debian
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,92 +56,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Jan 2008 13:00:25 -0000
+X-List-Received-Date: Tue, 08 Jan 2008 13:06:46 -0000
 
+On Jan 8, 2008 9:00 PM, Martin Braure de Calignon <braurede@free.fr> wrote:
+>
+> On mar, 2008-01-08 at 13:13 +0100, Robert Millan wrote:
+> > Ok, so you have fonts.  What are the color settings?  (run "set" and check
+> > for menu_color_* variables)
+> set gives the following output :
+> ?=1
 
---=-mPxfheCgsv2JGPJUc2BX
-Content-Type: multipart/mixed; boundary="=-wG+9mk9JNMsrPbs8aIn9"
+Here is the problem ! Some command return error code, then the script
+is not parsed correctly. this problem can be fixed by my parser patch.
 
-
---=-wG+9mk9JNMsrPbs8aIn9
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-
-
-On mar, 2008-01-08 at 13:13 +0100, Robert Millan wrote:
-> Ok, so you have fonts.  What are the color settings?  (run "set" and chec=
-k
-> for menu_color_* variables)
-set gives the following output :
-?=3D1
-color_highlight=3D
-color_normal=3D
-default=3D0
-prefix=3D(hd0,9)/boot/grub
-root=3D(hd0,9)
-
-so no menu_color* variables
-
-> When you're in command mode, is "normal" module inserted?  (use lsmod)
-yes it is (modules loaded are : font, normal, _chain, biosdisk, pc, ext2 an=
-d fshelp)
-
-> What happens if you don't insmod lvm and try configfile /boot/grub/grub.c=
-fg
-> directly?
-It try to load it, then it seems it can't, because I'm again on the same bl=
-ack & white menu.
-
-Here's my grub.cfg in attachement (it has been generated by update-grub)
-
-Cheers,
---=20
-Martin Braure de Calignon
-
---=-wG+9mk9JNMsrPbs8aIn9
-Content-Disposition: attachment; filename=grub.cfg
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; name=grub.cfg; charset=UTF-8
-
-Iw0KIyBETyBOT1QgRURJVCBUSElTIEZJTEUNCiMNCiMgSXQgaXMgYXV0b21hdGljYWxseSBnZW5l
-cmF0ZWQgYnkgL3Vzci9zYmluL3VwZGF0ZS1ncnViIHVzaW5nIHRlbXBsYXRlcw0KIyBmcm9tIC9l
-dGMvZ3J1Yi5kIGFuZCBzZXR0aW5ncyBmcm9tIC9ldGMvZGVmYXVsdC9ncnViDQojDQoNCiMjIyBC
-RUdJTiAvZXRjL2dydWIuZC8wMF9oZWFkZXIgIyMjDQpzZXQgZGVmYXVsdD0wDQpzZXQgdGltZW91
-dD01DQpzZXQgcm9vdD0oaGQwLDkpDQpmb250IChtYWludmctdXNyKS9zaGFyZS9ncnViL3VuaWNv
-ZGUucGZmDQpzZXQgZ2Z4bW9kZT02NDB4NDgwDQppbnNtb2QgZ2Z4dGVybQ0KaW5zbW9kIHZiZQ0K
-dGVybWluYWwgZ2Z4dGVybQ0KIyMjIEVORCAvZXRjL2dydWIuZC8wMF9oZWFkZXIgIyMjDQoNCiMj
-IyBCRUdJTiAvZXRjL2dydWIuZC8wNV9kZWJpYW5fdGhlbWUgIyMjDQpzZXQgbWVudV9jb2xvcl9u
-b3JtYWw9Y3lhbi9ibHVlDQpzZXQgbWVudV9jb2xvcl9oaWdobGlnaHQ9d2hpdGUvYmx1ZQ0KIyMj
-IEVORCAvZXRjL2dydWIuZC8wNV9kZWJpYW5fdGhlbWUgIyMjDQoNCiMjIyBCRUdJTiAvZXRjL2dy
-dWIuZC8xMF9odXJkICMjIw0KIyMjIEVORCAvZXRjL2dydWIuZC8xMF9odXJkICMjIw0KDQojIyMg
-QkVHSU4gL2V0Yy9ncnViLmQvMTBfbGludXggIyMjDQptZW51ZW50cnkgIkRlYmlhbiBHTlUvTGlu
-dXgsIGxpbnV4IDIuNi4yMy0xLWFtZDY0IiB7DQoJbGludXgJKGhkMCw5KS9ib290L3ZtbGludXot
-Mi42LjIzLTEtYW1kNjQgcm9vdD0vZGV2L2hkYTkgcm8gbm9hcGljdGltZXIgc3BsYXNoIHZnYT03
-OTIgcXVpZXQNCglpbml0cmQJKGhkMCw5KS9ib290L2luaXRyZC5pbWctMi42LjIzLTEtYW1kNjQN
-Cn0NCm1lbnVlbnRyeSAiRGViaWFuIEdOVS9MaW51eCwgbGludXggMi42LjIzLTEtYW1kNjQgKHNp
-bmdsZS11c2VyIG1vZGUpIiB7DQoJbGludXgJKGhkMCw5KS9ib290L3ZtbGludXotMi42LjIzLTEt
-YW1kNjQgcm9vdD0vZGV2L2hkYTkgcm8gc2luZ2xlIG5vYXBpY3RpbWVyIHNwbGFzaCB2Z2E9Nzky
-IHF1aWV0DQoJaW5pdHJkCShoZDAsOSkvYm9vdC9pbml0cmQuaW1nLTIuNi4yMy0xLWFtZDY0DQp9
-DQojIyMgRU5EIC9ldGMvZ3J1Yi5kLzEwX2xpbnV4ICMjIw0K
-
-
---=-wG+9mk9JNMsrPbs8aIn9--
-
---=-mPxfheCgsv2JGPJUc2BX
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Ceci est une partie de message
-	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBHg3PacHEx8cor214RAuIOAKDj9m3ZdYXnpE3duBe8cUKMcaW2XQCfSA1/
-Bze/+FLtA/HTZclTLaIhWto=
-=EF78
------END PGP SIGNATURE-----
-
---=-mPxfheCgsv2JGPJUc2BX--
-
-
+-- 
+Bean
 
 
