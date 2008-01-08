@@ -1,46 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JCDMD-0005gw-Qk
-	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 07:15:01 -0500
+	id 1JCE4A-0005qd-G8
+	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 08:00:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JCDM9-0005ci-Oi
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 07:14:57 -0500
+	id 1JCE48-0005nw-6s
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:00:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JCDM7-0005YY-DN
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 07:14:56 -0500
+	id 1JCE44-0005kS-Ko
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:00:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JCDM7-0005YM-7B
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 07:14:55 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JCDM7-0006cx-Cb
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 07:14:55 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JCDM4-0001mw-N6
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 13:14:54 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JCDKU-0001HM-Cz
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 13:13:14 +0100
-Date: Tue, 8 Jan 2008 13:13:14 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JCE44-0005k2-6x
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:00:20 -0500
+Received: from smtp20.orange.fr ([80.12.242.27])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <braurede@free.fr>) id 1JCE43-0001HS-Iu
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 08:00:19 -0500
+Received: from me-wanadoo.net (localhost [127.0.0.1])
+	by mwinf2009.orange.fr (SMTP Server) with ESMTP id CC94F1C000C5
+	for <grub-devel@gnu.org>; Tue,  8 Jan 2008 14:00:18 +0100 (CET)
+Received: from [192.168.0.21] (ABordeaux-158-1-22-189.w90-55.abo.wanadoo.fr
+	[90.55.77.189])
+	by mwinf2009.orange.fr (SMTP Server) with ESMTP id 4AD9B1C000A0
+	for <grub-devel@gnu.org>; Tue,  8 Jan 2008 14:00:16 +0100 (CET)
+X-ME-UUID: 20080108130016306.4AD9B1C000A0@mwinf2009.orange.fr
+From: Martin Braure de Calignon <braurede@free.fr>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080108121314.GC4270@thorin>
+In-Reply-To: <20080108121314.GC4270@thorin>
 References: <1199736618.7025.9.camel@localhost.localdomain>
 	<20080107220751.GB23660@thorin>
 	<1199745077.7025.38.camel@localhost.localdomain>
 	<20080108092431.GB4044@thorin>
 	<1199787703.7671.18.camel@localhost.localdomain>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1199787703.7671.18.camel@localhost.localdomain>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+	<20080108121314.GC4270@thorin>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-mPxfheCgsv2JGPJUc2BX"
+Date: Tue, 08 Jan 2008 14:00:10 +0100
+Message-Id: <1199797210.7601.3.camel@localhost.localdomain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.2 
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
 Subject: Re: LVM on debian
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -54,39 +52,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Jan 2008 12:14:59 -0000
+X-List-Received-Date: Tue, 08 Jan 2008 13:00:25 -0000
 
-On Tue, Jan 08, 2008 at 11:21:43AM +0100, Martin Braure de Calignon wrote:
-> > Yes, but first I need to understand better what you saw.  Does "graphical"
-> > mean it was in VESA mode?  You can tell that because "terminal" command would
-> > return "gfxterm" rather than "console".  Or does it simply mean you had a
-> > menu?
-> > When you say "with no entry", does this mean you didn't see any text
-> at all
-> > (including the messages at the top and bottom)?  Or just that there were no
-> > options in the menu?
-> > 
-> I've just reinstall the default configuration files of grub2 and reboot.
-> What I have is a black and white screen with "GNU GRub Version 1.95",
-> then a menu without any entry and then the message on the bottom saying
-> me that I can do some commands.
 
-Ok, so you have fonts.  What are the color settings?  (run "set" and check
-for menu_color_* variables)
+--=-mPxfheCgsv2JGPJUc2BX
+Content-Type: multipart/mixed; boundary="=-wG+9mk9JNMsrPbs8aIn9"
 
-> Then I go in 'command mode', do a insmod lvm, then
-> configFile /boot/grub/grub.cfg and it works perfectly.
 
-When you're in command mode, is "normal" module inserted?  (use lsmod)
+--=-wG+9mk9JNMsrPbs8aIn9
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-What happens if you don't insmod lvm and try configfile /boot/grub/grub.cfg
-directly?
 
--- 
-Robert Millan
+On mar, 2008-01-08 at 13:13 +0100, Robert Millan wrote:
+> Ok, so you have fonts.  What are the color settings?  (run "set" and chec=
+k
+> for menu_color_* variables)
+set gives the following output :
+?=3D1
+color_highlight=3D
+color_normal=3D
+default=3D0
+prefix=3D(hd0,9)/boot/grub
+root=3D(hd0,9)
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+so no menu_color* variables
+
+> When you're in command mode, is "normal" module inserted?  (use lsmod)
+yes it is (modules loaded are : font, normal, _chain, biosdisk, pc, ext2 an=
+d fshelp)
+
+> What happens if you don't insmod lvm and try configfile /boot/grub/grub.c=
+fg
+> directly?
+It try to load it, then it seems it can't, because I'm again on the same bl=
+ack & white menu.
+
+Here's my grub.cfg in attachement (it has been generated by update-grub)
+
+Cheers,
+--=20
+Martin Braure de Calignon
+
+--=-wG+9mk9JNMsrPbs8aIn9
+Content-Disposition: attachment; filename=grub.cfg
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; name=grub.cfg; charset=UTF-8
+
+Iw0KIyBETyBOT1QgRURJVCBUSElTIEZJTEUNCiMNCiMgSXQgaXMgYXV0b21hdGljYWxseSBnZW5l
+cmF0ZWQgYnkgL3Vzci9zYmluL3VwZGF0ZS1ncnViIHVzaW5nIHRlbXBsYXRlcw0KIyBmcm9tIC9l
+dGMvZ3J1Yi5kIGFuZCBzZXR0aW5ncyBmcm9tIC9ldGMvZGVmYXVsdC9ncnViDQojDQoNCiMjIyBC
+RUdJTiAvZXRjL2dydWIuZC8wMF9oZWFkZXIgIyMjDQpzZXQgZGVmYXVsdD0wDQpzZXQgdGltZW91
+dD01DQpzZXQgcm9vdD0oaGQwLDkpDQpmb250IChtYWludmctdXNyKS9zaGFyZS9ncnViL3VuaWNv
+ZGUucGZmDQpzZXQgZ2Z4bW9kZT02NDB4NDgwDQppbnNtb2QgZ2Z4dGVybQ0KaW5zbW9kIHZiZQ0K
+dGVybWluYWwgZ2Z4dGVybQ0KIyMjIEVORCAvZXRjL2dydWIuZC8wMF9oZWFkZXIgIyMjDQoNCiMj
+IyBCRUdJTiAvZXRjL2dydWIuZC8wNV9kZWJpYW5fdGhlbWUgIyMjDQpzZXQgbWVudV9jb2xvcl9u
+b3JtYWw9Y3lhbi9ibHVlDQpzZXQgbWVudV9jb2xvcl9oaWdobGlnaHQ9d2hpdGUvYmx1ZQ0KIyMj
+IEVORCAvZXRjL2dydWIuZC8wNV9kZWJpYW5fdGhlbWUgIyMjDQoNCiMjIyBCRUdJTiAvZXRjL2dy
+dWIuZC8xMF9odXJkICMjIw0KIyMjIEVORCAvZXRjL2dydWIuZC8xMF9odXJkICMjIw0KDQojIyMg
+QkVHSU4gL2V0Yy9ncnViLmQvMTBfbGludXggIyMjDQptZW51ZW50cnkgIkRlYmlhbiBHTlUvTGlu
+dXgsIGxpbnV4IDIuNi4yMy0xLWFtZDY0IiB7DQoJbGludXgJKGhkMCw5KS9ib290L3ZtbGludXot
+Mi42LjIzLTEtYW1kNjQgcm9vdD0vZGV2L2hkYTkgcm8gbm9hcGljdGltZXIgc3BsYXNoIHZnYT03
+OTIgcXVpZXQNCglpbml0cmQJKGhkMCw5KS9ib290L2luaXRyZC5pbWctMi42LjIzLTEtYW1kNjQN
+Cn0NCm1lbnVlbnRyeSAiRGViaWFuIEdOVS9MaW51eCwgbGludXggMi42LjIzLTEtYW1kNjQgKHNp
+bmdsZS11c2VyIG1vZGUpIiB7DQoJbGludXgJKGhkMCw5KS9ib290L3ZtbGludXotMi42LjIzLTEt
+YW1kNjQgcm9vdD0vZGV2L2hkYTkgcm8gc2luZ2xlIG5vYXBpY3RpbWVyIHNwbGFzaCB2Z2E9Nzky
+IHF1aWV0DQoJaW5pdHJkCShoZDAsOSkvYm9vdC9pbml0cmQuaW1nLTIuNi4yMy0xLWFtZDY0DQp9
+DQojIyMgRU5EIC9ldGMvZ3J1Yi5kLzEwX2xpbnV4ICMjIw0K
+
+
+--=-wG+9mk9JNMsrPbs8aIn9--
+
+--=-mPxfheCgsv2JGPJUc2BX
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Ceci est une partie de message
+	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQBHg3PacHEx8cor214RAuIOAKDj9m3ZdYXnpE3duBe8cUKMcaW2XQCfSA1/
+Bze/+FLtA/HTZclTLaIhWto=
+=EF78
+-----END PGP SIGNATURE-----
+
+--=-mPxfheCgsv2JGPJUc2BX--
+
+
 
 
