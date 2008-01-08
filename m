@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JCOBM-0005IU-Tp
-	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 18:48:32 -0500
+	id 1JCOEC-0006Mc-93
+	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 18:51:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JCOBL-0005I4-6p
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:48:31 -0500
+	id 1JCOEA-0006M5-Np
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:51:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JCOBJ-0005HS-J7
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:48:30 -0500
+	id 1JCOE7-0006L7-86
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:51:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JCOBJ-0005HM-9H
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:48:29 -0500
-Received: from wa-out-1112.google.com ([209.85.146.183])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JCOE7-0006L2-51
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:51:23 -0500
+Received: from py-out-1112.google.com ([64.233.166.181])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <plr.vincent@gmail.com>) id 1JCOBJ-00084G-0E
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:48:29 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so30662wah.10
-	for <grub-devel@gnu.org>; Tue, 08 Jan 2008 15:48:27 -0800 (PST)
+	(envelope-from <plr.vincent@gmail.com>) id 1JCOE6-0000AZ-UP
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:51:23 -0500
+Received: by py-out-1112.google.com with SMTP id u52so24434pyb.1
+	for <grub-devel@gnu.org>; Tue, 08 Jan 2008 15:51:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=N/Z+3pQSu6r5Gmy3HemSX4aRlnXbVp4It6RzlRReQuY=;
-	b=n84V1m79sKQwQS/EFq4IoWRrAdODcH2+Cefw6tbAGYyuus5ZDiZaGMpCdY23fvw9Lo6NbOgPA6yhIH0VtRFfiOJi4u/zHdaF4lzzdRgz47oFYORhRzZ9GJWqKOLmATjbqzqecmIzuN0XQAyfg6kYKfwZZybHLWUYomEd+vAJKS0=
+	bh=WO9fVp+gCYQdoi0lTF/Qv5g2gHOfWRpem7fiRZsIZ18=;
+	b=kVG5THH7wbrNYOJfNRu9R6IMl61QaCT1hLbna3RmDjuIRSM77tOVUVgcx0pbsrbu1owxY6MAuLkkaGGWE3jjnEYiHIMN03H5dyroBiw/ZsiQpwUb/+KP4kC0P7+RDzE9SXeNMbowMFJiPmXqWeDtNafh4CUR+v2KFG67vjUCJLc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=jgoRAyKHKYumMoGtPE39OMPDAfjeT0Jn0cT3FEJFYXakIXwQPslQV9eZC/3E7T4s7n6Y3Z8NAhxlX/lJ8u96Z0Oj8r8Scv8cc5O+W+dEPw8kzIEKRjzadFACIIy2GaZH18I08kAvjrJ4Q8b677xhekxd8ALZYC/CytovCPRksMY=
-Received: by 10.114.15.1 with SMTP id 1mr44434wao.27.1199836107626;
-	Tue, 08 Jan 2008 15:48:27 -0800 (PST)
-Received: by 10.114.24.20 with HTTP; Tue, 8 Jan 2008 15:48:27 -0800 (PST)
-Message-ID: <6453447c0801081548w517b689fj2c487d9c24667a07@mail.gmail.com>
-Date: Wed, 9 Jan 2008 00:48:27 +0100
+	b=pg9Ufo0W9fY4hoHU2u0gwZmaIQncoqn3kR4tLVNOKnH5uT0/2NM3clSMkAJ7hO77wPC+sgtgziiswZOnPn/girI6MGJIFuvJkjL40KvXHkWYJxxYOTUyuzcybmQvG50Ni0C614LRiZEkhjTgtgcGq94jvKSn/yrcBtCHJQNFSmM=
+Received: by 10.114.156.1 with SMTP id d1mr30249wae.68.1199836281850;
+	Tue, 08 Jan 2008 15:51:21 -0800 (PST)
+Received: by 10.114.24.20 with HTTP; Tue, 8 Jan 2008 15:51:21 -0800 (PST)
+Message-ID: <6453447c0801081551g75947400u12834af0b048eb8d@mail.gmail.com>
+Date: Wed, 9 Jan 2008 00:51:21 +0100
 From: "Vincent Pelletier" <plr.vincent@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080108233718.GB10662@thorin>
+In-Reply-To: <6453447c0801081548w517b689fj2c487d9c24667a07@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
@@ -38,6 +38,7 @@ Content-Disposition: inline
 References: <20080108105057.GA24604@thorin> <1199816665.30874.13.camel@dv>
 	<20080108202455.GA22878@thorin> <1199833036.21357.12.camel@dv>
 	<20080108233718.GB10662@thorin>
+	<6453447c0801081548w517b689fj2c487d9c24667a07@mail.gmail.com>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: contradiction in boot/i386/pc/boot.S
 X-BeenThere: grub-devel@gnu.org
@@ -52,21 +53,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Jan 2008 23:48:31 -0000
+X-List-Received-Date: Tue, 08 Jan 2008 23:51:26 -0000
 
-On Jan 9, 2008 12:37 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Tue, Jan 08, 2008 at 05:57:16PM -0500, Pavel Roskin wrote:
-> > That's
-> > something I'll rather not do without seeing the original bug reports.
->
-> Same here.  Maybe Okuji will know..
+On Jan 9, 2008 12:48 AM, Vincent Pelletier <plr.vincent@gmail.com> wrote:
+> within the next 2 months
 
-I have a box with this bug - sadly, I will not be able to reach it
-within the next 2 months - so I can test various proposals if provided
-with patches :) .
-
-IIRC originaly this fix was dropped from gub to grub2, and I re-raised
-the issue. But that's all, I don't think I touched the code.
+Gah. "next 2 weeks".
 
 Vincent Pelletier
 
