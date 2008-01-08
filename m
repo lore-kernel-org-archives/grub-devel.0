@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JC1HL-0001GR-G5
-	for mharc-grub-devel@gnu.org; Mon, 07 Jan 2008 18:21:11 -0500
+	id 1JC2sD-00010d-DV
+	for mharc-grub-devel@gnu.org; Mon, 07 Jan 2008 20:03:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JC1HK-0001Fb-8K
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 18:21:10 -0500
+	id 1JC2sB-0000zV-Bj
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 20:03:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JC1HI-0001EB-QE
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 18:21:09 -0500
+	id 1JC2s9-0000zE-U5
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 20:03:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JC1HI-0001E2-Gy
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 18:21:08 -0500
-Received: from mbox.unige.ch ([129.194.9.209])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <luca@pca.it>) id 1JC1HI-0000PW-7I
-	for grub-devel@gnu.org; Mon, 07 Jan 2008 18:21:08 -0500
-MIME-version: 1.0
-Content-transfer-encoding: 7BIT
-Content-type: text/plain; charset=us-ascii
-Received: from gismo.pca.it (121-20.1-85.cust.bluewin.ch [85.1.20.121])
-	by mbox.unige.ch
-	(Sun Java(tm) System Messaging Server 6.3-3.01 (built Jul 12 2007;
-	32bit))
-	with ESMTPSA id <0JUA00B7ORIBUP10@mbox.unige.ch> for grub-devel@gnu.org;
-	Tue, 08 Jan 2008 00:20:35 +0100 (CET)
-Received: by gismo.pca.it (Postfix, from userid 1000)	id 64B4059E04; Tue,
-	08 Jan 2008 00:20:34 +0100 (CET)
-From: Luca Capello <luca@pca.it>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JC2s9-0000zB-Ro
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 20:03:17 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JC2s9-0000Pz-3L
+	for grub-devel@gnu.org; Mon, 07 Jan 2008 20:03:17 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 07 Jan 2008 20:03:16 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 74280618FE1;
+	Mon,  7 Jan 2008 20:03:15 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1199736618.7025.9.camel@localhost.localdomain>
-	<20080107220751.GB23660@thorin>
-	<1199745077.7025.38.camel@localhost.localdomain>
-Date: Tue, 08 Jan 2008 00:20:34 +0100
-In-reply-to: <1199745077.7025.38.camel@localhost.localdomain>
-Message-id: <87odbx43zx.fsf@gismo.pca.it>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/23.0.50 (gnu/linux)
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: LVM on debian
+In-Reply-To: <1199744773.7308.86.camel@localhost.localdomain>
+References: <1199735509.7308.68.camel@localhost.localdomain>
+	<20080107220004.GA23660@thorin>
+	<1199743610.7308.77.camel@localhost.localdomain>
+	<20080107221348.GC23660@thorin>
+	<1199744773.7308.86.camel@localhost.localdomain>
+Content-Type: text/plain
+Date: Mon, 07 Jan 2008 20:03:14 -0500
+Message-Id: <1199754194.7072.11.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.2 (2.12.2-2.fc8) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: "Centurion Computer Technology \(2005\) Ltd" <daniel@centurion.net.nz>
+Subject: Re: Debian Packaging
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,44 +50,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Jan 2008 23:21:10 -0000
+X-List-Received-Date: Tue, 08 Jan 2008 01:03:19 -0000
 
-Hi all!
+On Tue, 2008-01-08 at 11:26 +1300, Centurion Computer Technology (2005)
+Ltd wrote:
 
-Maybe a bit too Debian-specific :-)
+> Hopefully Pavel can enlighten us on how  this relates to CVS.  I thought
+> everything was/had moved to git.  I assume that if youa dd it to CVS
+> then it will be magically replicated in the git repository
 
-On Mon, 07 Jan 2008 23:31:17 +0100, Martin Braure de Calignon wrote:
-> On lun, 2008-01-07 at 23:07 +0100, Robert Millan wrote:
->> On Mon, Jan 07, 2008 at 09:10:18PM +0100, Martin Braure de Calignon wrote:
->>> I have an lvm /usr partition. And everything works great.
->>> I only have to look on /etc/grub.d/10_linux to see what was the variable
->>> for command line option of the kernel.
->>
->> Yeah I'm afraid we lack documentation.  We could use some help on that ;-)
->
-> Of course. One possible temporary solution would be to insert all
-> customization variables in 10_linux and other files in /etc/default/grub
-> with no value no and a simple comment over it (all the common used
-> variables). I can try to do it if you want, but I've just discovered
-> grub2 so it's quite risky.
+There is no magic here.  I just run a simple script from time to time
+(it's not even a cron job).  I cannot promise that it will happen
+forever.
 
-Filling /etc/default/grub with all the variables empty by default (or
-commented, as other files in the same dir, e.g. ifupdown) is for sure an
-improvement over the current situation.
+I suggest that you don't rely on the git repository as it is now.  I
+don't want to be in the position that others depend on me running
+something every day or on my machine being up and running.
 
-> Is it complicated to convert kopt= options in grub menu.lst to the
-> GRUB_CMDLINE_LINUX ? in postinst ?
+If you really need a git repository, I suggest that you make your own
+mirror or take over the mirroring process on repo.or.cz and make it
+automatic.  You'll need a user account on repo.or.cz for the later.
 
-This would work for upgrades grub -> grub2, but not for existing
-installations (see Debian bug #459247 [1]).  So, yes, this can be done,
-but having proper documentation (hint, `man update-grub`) would be the
-best thing to do.  What's funny is that I had on my ToDo list a note to
-submit a Debian bug about the same issue ;-)
+Just in case, that's the script I'm using:
 
-Thx, bye,
-Gismo / Luca
+#!/bin/sh
 
-Footnotes: 
-[1] http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=459247
+GRUB2_GIT_DIR=/home/proski/src/grub2-git
+GRUB2_CVS_AUTHORS=/home/proski/local/grub-cvs-authors
+GRUB2_CVS_ROOT=:pserver:anoncvs@cvs.savannah.gnu.org:/cvsroot/grub
+GRUB2_GIT_REPO=git+ssh://repo.or.cz/srv/git/grub2.git
+
+cd "$GRUB2_GIT_DIR"
+git-cvsimport -d "$GRUB2_CVS_ROOT" -C "$GRUB2_GIT_DIR" -k -u -A \
+  "$GRUB2_CVS_AUTHORS" -a grub2
+
+git-update-server-info
+git-gc --prune
+git-push --all "$GRUB2_GIT_REPO"
+
+-- 
+Regards,
+Pavel Roskin
 
 
