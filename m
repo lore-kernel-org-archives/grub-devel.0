@@ -1,39 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JCNNs-0007PD-KC
-	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 17:57:24 -0500
+	id 1JCNyB-0002W7-QI
+	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 18:34:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JCNNq-0007NI-U2
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 17:57:22 -0500
+	id 1JCNyA-0002W0-Dn
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:34:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JCNNp-0007Ly-5e
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 17:57:22 -0500
+	id 1JCNy8-0002Ug-U3
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:34:54 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JCNNo-0007Lp-Ug
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 17:57:21 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JCNNo-0006YL-AN
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 17:57:20 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 08 Jan 2008 17:57:17 -0500
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id E7449618FE1
-	for <grub-devel@gnu.org>; Tue,  8 Jan 2008 17:57:16 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080108202455.GA22878@thorin>
-References: <20080108105057.GA24604@thorin> <1199816665.30874.13.camel@dv>
-	<20080108202455.GA22878@thorin>
-Content-Type: text/plain
-Date: Tue, 08 Jan 2008 17:57:16 -0500
-Message-Id: <1199833036.21357.12.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.2 (2.12.2-2.fc8) 
-Content-Transfer-Encoding: 7bit
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JCNy8-0002UQ-NO
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:34:52 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JCNy8-0005Zb-Eh
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 18:34:52 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JCNy6-0002xS-Si; Wed, 09 Jan 2008 00:34:51 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JCNwk-0002lj-J5; Wed, 09 Jan 2008 00:33:26 +0100
+Date: Wed, 9 Jan 2008 00:33:26 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: Jan Nieuwenhuizen <janneke-list@xs4all.nl>
+Message-ID: <20080108233326.GC10215@thorin>
+References: <20080108121314.GC4270@thorin>
+	<1199797210.7601.3.camel@localhost.localdomain>
+	<ca0f59980801080506q4ee27717vbd44ecc23dbe7227@mail.gmail.com>
+	<ca0f59980801080511qa2de925x6844e84e7d1504d1@mail.gmail.com>
+	<1199798453.7601.17.camel@localhost.localdomain>
+	<20080108150140.GA470@thorin> <20080108152102.GA13078@thorin>
+	<1199826360.6104.19.camel@peder.flower>
+	<20080108214449.GA630@thorin>
+	<1199830708.6104.36.camel@peder.flower>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1199830708.6104.36.camel@peder.flower>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: contradiction in boot/i386/pc/boot.S
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: [PATCH] force load of lvm and raid before entering normal mode
+	(Re: LVM on debian)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,44 +60,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Jan 2008 22:57:23 -0000
+X-List-Received-Date: Tue, 08 Jan 2008 23:34:54 -0000
 
-
-On Tue, 2008-01-08 at 21:24 +0100, Robert Millan wrote:
-> On Tue, Jan 08, 2008 at 01:24:25PM -0500, Pavel Roskin wrote:
-> > On Tue, 2008-01-08 at 11:50 +0100, Robert Millan wrote:
-> > > boot_drive_check:
-> > >         jmp     1f      /* grub-setup may overwrite this jump */
-> > >         testb   $0x80, %dl
-> > >         jnz     1f
-> > >         movb    $0x80, %dl
-> > > 1:
-> > > 
-> > > However, if 0x80 is really "the only possible boot drive", that means the
-> > > test is pointless and can be replaced with:
-> > 
-> > No, I was wrong, I misread "testb" as "cmpb".  Values such as 0x81 are
-> > valid and should be preserved.
+On Tue, Jan 08, 2008 at 11:18:28PM +0100, Jan Nieuwenhuizen wrote:
+> Robert Millan writes:
 > 
-> Yeah I was going to point that..
+> > Try this one.
 > 
-> > Please ignore my previous message.
+> That's better, grub-install now does
 > 
-> All of it, or just partly ?
+>    grub-mkimage --output=/tmp/boot/grub/core.img --prefix=/tmp/boot/grub ext2 lvm biosdisk _chain
 
-All of it, I'm afraid.
+Try putting lvm after biosdisk (I mentioned this in another mail).
 
-However, it's possible to save 2 bytes if we get rid of the first short
-jump and overwrite the whole section (testb, jnz, movb) with NOPs for
-the floppies.
+> I haven't tested yet, but this won't work, gpt (or pc?) is also needed, right?
 
-We can save 4 more bytes if we do "orb $0x80, %dl" unconditionally for
-the hard drives.  However, I'm not sure if there are BIOSes that pass 1
-in %dl and how critical it would be if it becomes 0x81.  That's
-something I'll rather not do without seeing the original bug reports.
+Yep.
+
+> I remember having seen
+> 
+>    grub rescue> ls
+>    (hd0) (hd1)
+> 
+> ie: no partitions when I tried without gpt/pc.  I do not know how to
+> recover from that from withing grub (cannot mount anything to insmod
+> gpt/pc from).
+
+You can't.
+
+>     grub-probe --target=partmap --device-map=/boot/grub/device.map /boot/grub
+>     grub-probe: error: Cannot detect partition map for lvmraid-lvm1
+
+Wait, do lvm devices actually contain a partition map?  If not, then this is
+normal, although in this case grub-probe should tell you the partmap for
+whatever physical partition contains the lvm data.
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
