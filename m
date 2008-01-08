@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JCFQq-0001XI-Mq
-	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 09:27:56 -0500
+	id 1JCFSI-0002UY-B2
+	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2008 09:29:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JCFQo-0001Vm-Hl
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 09:27:54 -0500
+	id 1JCFSF-0002S2-Tn
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 09:29:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JCFQm-0001Up-Qr
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 09:27:54 -0500
+	id 1JCFSF-0002Qo-6s
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 09:29:23 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JCFQm-0001Uk-Kc
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 09:27:52 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JCFSF-0002Qc-3T
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 09:29:23 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JCFQm-0005Hh-Gb
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 09:27:52 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JCFSE-0005fL-QM
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 09:29:23 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JCFQk-00022d-Ia
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 15:27:51 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JCFSD-00022k-Gc
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 15:29:21 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JCFPL-0008Gq-6W
-	for grub-devel@gnu.org; Tue, 08 Jan 2008 15:26:23 +0100
-Date: Tue, 8 Jan 2008 15:26:23 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JCFQe-0008HW-9o
+	for grub-devel@gnu.org; Tue, 08 Jan 2008 15:27:44 +0100
+Date: Tue, 8 Jan 2008 15:27:44 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080108142623.GA31373@thorin>
+Message-ID: <20080108142744.GB31373@thorin>
 References: <1199736618.7025.9.camel@localhost.localdomain>
 	<20080107220751.GB23660@thorin>
 	<1199745077.7025.38.camel@localhost.localdomain>
@@ -33,12 +33,12 @@ References: <1199736618.7025.9.camel@localhost.localdomain>
 	<20080108121314.GC4270@thorin>
 	<1199797210.7601.3.camel@localhost.localdomain>
 	<ca0f59980801080506q4ee27717vbd44ecc23dbe7227@mail.gmail.com>
-	<ca0f59980801080511qa2de925x6844e84e7d1504d1@mail.gmail.com>
-	<1199798453.7601.17.camel@localhost.localdomain>
+	<20080108131433.GB12216@thorin>
+	<ca0f59980801080518r4836d7fahee1d610726a323a4@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1199798453.7601.17.camel@localhost.localdomain>
+In-Reply-To: <ca0f59980801080518r4836d7fahee1d610726a323a4@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -59,25 +59,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Jan 2008 14:27:54 -0000
+X-List-Received-Date: Tue, 08 Jan 2008 14:29:24 -0000
 
-On Tue, Jan 08, 2008 at 02:20:53PM +0100, Martin Braure de Calignon wrote:
+On Tue, Jan 08, 2008 at 09:18:47PM +0800, Bean wrote:
+> On Jan 8, 2008 9:14 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> >
+> > On Tue, Jan 08, 2008 at 09:06:41PM +0800, Bean wrote:
+> > > On Jan 8, 2008 9:00 PM, Martin Braure de Calignon <braurede@free.fr> wrote:
+> > > >
+> > > > On mar, 2008-01-08 at 13:13 +0100, Robert Millan wrote:
+> > > > > Ok, so you have fonts.  What are the color settings?  (run "set" and check
+> > > > > for menu_color_* variables)
+> > > > set gives the following output :
+> > > > ?=1
+> > >
+> > > Here is the problem ! Some command return error code, then the script
+> > > is not parsed correctly. this problem can be fixed by my parser patch.
+> >
+> > Ugh.. I forgot about that one.  Will you check it in soon?
 > 
-> On mar, 2008-01-08 at 21:11 +0800, Bean wrote:
-> > I think the most likely command to cause the error is
-> > 
-> > font (mainvg-usr)/share/grub/unicode.pff
-> > or
-> > terminal gfxterm
-> 
-> I think 'font' line can't work because font are on my /usr, and /usr is
-> LVM and lvm module is not loaded... But I though grub2 know how to deals
-> with it.
+> should i wait for macro to check it first ?
 
-Uhm unfortunately update-grub doesn't know how to detect that this file
-won't be accessible (since this is in fact a bug..).
+I don't know.  You can try mailing him directly.
 
-But I'd rather fix the bug than adding a bug detector in update-grub ;-)
+Anyway, if you did something wrong we can always revert it.
 
 -- 
 Robert Millan
