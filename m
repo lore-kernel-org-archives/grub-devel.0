@@ -1,46 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JCbQH-0003lw-5D
-	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2008 08:56:49 -0500
+	id 1JCbxH-0005M9-8y
+	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2008 09:30:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JCbQF-0003jp-GW
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:56:47 -0500
+	id 1JCbxF-0005KF-U7
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 09:30:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JCbQD-0003hH-SO
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:56:47 -0500
+	id 1JCbxF-0005J7-GF
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 09:30:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JCbQD-0003gz-O8
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:56:45 -0500
-Received: from smtp20.orange.fr ([80.12.242.26])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <braurede@free.fr>) id 1JCbQD-0004UW-JQ
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:56:45 -0500
-Received: from me-wanadoo.net (localhost [127.0.0.1])
-	by mwinf2006.orange.fr (SMTP Server) with ESMTP id 3D9301C000A8
-	for <grub-devel@gnu.org>; Wed,  9 Jan 2008 14:56:44 +0100 (CET)
-Received: from [192.168.0.21] (ABordeaux-158-1-43-20.w90-55.abo.wanadoo.fr
-	[90.55.210.20])
-	by mwinf2006.orange.fr (SMTP Server) with ESMTP id 012911C000A1
-	for <grub-devel@gnu.org>; Wed,  9 Jan 2008 14:56:43 +0100 (CET)
-X-ME-UUID: 20080109135644484.012911C000A1@mwinf2006.orange.fr
-From: Martin Braure de Calignon <braurede@free.fr>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JCbxE-0005If-Uv
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 09:30:53 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JCbxE-0003yd-JJ
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 09:30:52 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JCbx9-0004Pc-0f
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 15:30:49 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JCbvV-0000kq-O2
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 15:29:05 +0100
+Date: Wed, 9 Jan 2008 15:29:05 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080109114134.GB11819@thorin>
-References: <20080108121314.GC4270@thorin>
-	<1199797210.7601.3.camel@localhost.localdomain>
-	<ca0f59980801080506q4ee27717vbd44ecc23dbe7227@mail.gmail.com>
-	<ca0f59980801080511qa2de925x6844e84e7d1504d1@mail.gmail.com>
-	<1199798453.7601.17.camel@localhost.localdomain>
-	<20080108150140.GA470@thorin> <20080108152102.GA13078@thorin>
-	<1199826360.6104.19.camel@peder.flower> <20080108215515.GA7346@thorin>
-	<1199869237.6137.2.camel@peder.flower> <20080109114134.GB11819@thorin>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-zKpFbMNxP10X0KbPEAKy"
-Date: Wed, 09 Jan 2008 14:56:42 +0100
-Message-Id: <1199887002.16753.0.camel@localhost.localdomain>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.2 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Message-ID: <20080109142905.GA2684@thorin>
+References: <20080108152102.GA13078@thorin>
+	<1199826360.6104.19.camel@peder.flower>
+	<20080108214449.GA630@thorin>
+	<1199830708.6104.36.camel@peder.flower>
+	<20080108233326.GC10215@thorin>
+	<1199869730.6137.8.camel@peder.flower>
+	<20080109103523.GA11819@thorin>
+	<1199876033.12433.2.camel@peder.flower>
+	<20080109114812.GC11819@thorin>
+	<1199884040.12433.45.camel@peder.flower>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1199884040.12433.45.camel@peder.flower>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] force load of lvm and raid before entering normal mode
 	(Re: LVM on debian)
 X-BeenThere: grub-devel@gnu.org
@@ -55,37 +60,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Jan 2008 13:56:47 -0000
+X-List-Received-Date: Wed, 09 Jan 2008 14:30:54 -0000
 
+On Wed, Jan 09, 2008 at 02:07:20PM +0100, Jan Nieuwenhuizen wrote:
+> Robert Millan writes:
+> 
+> > The problem with that is it can't really solve the problem, only provide a
+> > half-baked solution.  If you include pc and gpt, you're misusing space in
+> > a component where it's really critical, and you still don't support all
+> > partitions GRUB might be installed on.  For that, you'd have to load _all_
+> > partition maps, which means even more space.
+> 
+> I understand, and I've been wondering about this.  As I do not have much
+> if any knowledge for the sizing constraints of a bootloader, so I cannot
+> appreciate the efforts of reducing space.
 
---=-zKpFbMNxP10X0KbPEAKy
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+The mission of core.img is being able to access /boot/grub, from where you can
+load anything you want.  It has to be as small as possible, because if it won't
+fit in partition boot record, this can be a significant inconvenient.
 
-Is it normal ?
+Ironicaly, the big problem is for LVM/RAID users themselves:
 
-> grub-probe /usr
-> ext2
+  if (must_embed && !able_to_embed)
+    grub_util_error ("Can't embed the core image, but this is required when\n"
+                     "the root device is on a RAID array or LVM volume.");
 
-and not lvm :-/
---=20
-Martin Braure de Calignon
+> As a (blonde) user,
 
---=-zKpFbMNxP10X0KbPEAKy
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Ceci est une partie de message
-	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
+Uhm how is the color of your hear related to this? :-)
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
+> I would think that you'd want to use *as much*
+> rather than as little space you can.  Why not (from a sizing pov,
+> stability could be another issue), after core.img contains
+> all necessary modules, fill up any `remaining' space (if that is how it
+> works) with extra non-essential modules?  Little harm in the ability
+> to read more devices, I would say?
 
-iD8DBQBHhNKacHEx8cor214RAjSaAJ0Q96Vnz0EuLleWvgjaobHxJukKvACg1cdZ
-/RilaHmr0CLaj/ilvo0jgzY=
-=6mUv
------END PGP SIGNATURE-----
+No, the goal in core.img is not to provide useful features, just access
+/boot/grub.  It has to be as small as possible.  The smaller, the more
+chances it'll work.
 
---=-zKpFbMNxP10X0KbPEAKy--
+-- 
+Robert Millan
 
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
