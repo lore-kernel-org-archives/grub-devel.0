@@ -1,27 +1,28 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JCb6g-0000sA-FD
-	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2008 08:36:34 -0500
+	id 1JCbAX-0008TM-R5
+	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2008 08:40:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JCb6e-0000qS-ER
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:36:32 -0500
+	id 1JCbAW-0008Ph-Eb
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:40:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JCb6d-0000ot-J4
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:36:31 -0500
+	id 1JCbAT-0008IC-Mm
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:40:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JCb6d-0000oc-4R
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:36:31 -0500
-Received: from smtp-vbr3.xs4all.nl ([194.109.24.23])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JCbAT-0008Hz-JF
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:40:29 -0500
+Received: from smtp20.orange.fr ([80.12.242.26])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <janneke-list@xs4all.nl>) id 1JCb6c-0007lw-Uv
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:36:31 -0500
-Received: from peder.flower (peder.xs4all.nl [82.93.198.126])
-	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id m09DaT5h005839;
-	Wed, 9 Jan 2008 14:36:29 +0100 (CET)
-	(envelope-from janneke-list@xs4all.nl)
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by peder.flower (Postfix) with ESMTP id E86CBAC7BA;
-	Wed,  9 Jan 2008 14:36:28 +0100 (CET)
-From: Jan Nieuwenhuizen <janneke-list@xs4all.nl>
+	(envelope-from <braurede@free.fr>) id 1JCbAS-0000Tc-Kw
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 08:40:29 -0500
+Received: from me-wanadoo.net (localhost [127.0.0.1])
+	by mwinf2006.orange.fr (SMTP Server) with ESMTP id 529861C00089
+	for <grub-devel@gnu.org>; Wed,  9 Jan 2008 14:40:22 +0100 (CET)
+Received: from [192.168.0.21] (ABordeaux-158-1-43-20.w90-55.abo.wanadoo.fr
+	[90.55.210.20])
+	by mwinf2006.orange.fr (SMTP Server) with ESMTP id EE4121C0008E
+	for <grub-devel@gnu.org>; Wed,  9 Jan 2008 14:40:21 +0100 (CET)
+X-ME-UUID: 20080109134021975.EE4121C0008E@mwinf2006.orange.fr
+From: Martin Braure de Calignon <braurede@free.fr>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 In-Reply-To: <20080109114134.GB11819@thorin>
 References: <20080108121314.GC4270@thorin>
@@ -32,14 +33,14 @@ References: <20080108121314.GC4270@thorin>
 	<20080108150140.GA470@thorin> <20080108152102.GA13078@thorin>
 	<1199826360.6104.19.camel@peder.flower> <20080108215515.GA7346@thorin>
 	<1199869237.6137.2.camel@peder.flower> <20080109114134.GB11819@thorin>
-Content-Type: multipart/mixed; boundary="=-OSdyhiz9Zd/hnNEcqfQs"
-Organization: lilypond-design.org
-Date: Wed, 09 Jan 2008 14:36:28 +0100
-Message-Id: <1199885788.12433.52.camel@peder.flower>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-RhI8p4+6W9VO5MKeokkn"
+Date: Wed, 09 Jan 2008 14:40:20 +0100
+Message-Id: <1199886020.6568.5.camel@localhost.localdomain>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.12.0 
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+X-Mailer: Evolution 2.12.2 
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
 Subject: Re: [PATCH] force load of lvm and raid before entering normal mode
 	(Re: LVM on debian)
 X-BeenThere: grub-devel@gnu.org
@@ -54,125 +55,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Jan 2008 13:36:33 -0000
+X-List-Received-Date: Wed, 09 Jan 2008 13:40:32 -0000
 
 
---=-OSdyhiz9Zd/hnNEcqfQs
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+--=-RhI8p4+6W9VO5MKeokkn
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Robert Millan writes:
 
-> I reworked and cleaned up the patch a bit.  Please, can you test this one?
+Le mercredi 09 janvier 2008 =C3=A0 12:41 +0100, Robert Millan a =C3=A9crit =
+:
+> On Wed, Jan 09, 2008 at 10:00:37AM +0100, Jan Nieuwenhuizen wrote:
+> > Robert Millan writes:
+> >=20
+> > > >     grub-mkimage --output=3D/boot/grub/core.img --prefix=3D/boot/gr=
+ub ext2 lvm pc gpt biosdisk _chain
+> >=20
+> > > What happens if you change grub-mkimage parameter order?  Put "lvm" a=
+s the
+> > > last one.
+> >=20
+> > Yes, that's it.  For the archives, this
+> >=20
+> >     grub-mkimage --output=3D/boot/grub/core.img ext2 pc gpt biosdisk lv=
+m
+> >=20
+> > works for me.  Thanks!
+>=20
+> I reworked and cleaned up the patch a bit.  Please, can you test this one=
+?
 
-This has lvm after biosdisk, which looks ok.
 
-    grub-mkimage --output=/boot/grub/core.img --prefix=/tmp/boot/grub ext2 biosdisk lvm _chain
+Pr=C3=A9paration du remplacement de grub-pc 1.95+20080107-1 (en
+utilisant .../grub-pc_1.95+20080107-1_amd64.deb) ...
+D=C3=A9paquetage de la mise =C3=A0 jour de grub-pc ...
+Param=C3=A9trage de grub-pc (1.95+20080107-1) ...
+Installation de la nouvelle version du fichier de
+configuration /etc/grub.d/00_header ...
+/usr/lib/grub/update-grub_lib: line 103: probe: command not found
+Updating /boot/grub/grub.cfg ...
+Found linux image: /boot/vmlinuz-2.6.23-1-amd64
+Found initrd image: /boot/initrd.img-2.6.23-1-amd64
+done
 
-Haven't boot-tested this yet, but should be ok.
+after dpkg-reocnfigure grub-pc
 
-Btw, I'm editing grub-install all the time to not really install, what about a 
---dry-run option?  (patch against your version attached)
+ dpkg-reconfigure grub-pc
+/usr/lib/grub/update-grub_lib: line 103: probe: command not found
+Updating /boot/grub/grub.cfg ...
+Found linux image: /boot/vmlinuz-2.6.23-1-amd64
+Found initrd image: /boot/initrd.img-2.6.23-1-amd64
+done
 
-Greetings,
-Jan.
 
--- 
-Jan Nieuwenhuizen <janneke@gnu.org> | GNU LilyPond - The music typesetter
-http://www.xs4all.nl/~jantien       | http://www.lilypond.org
+seems that ${grub-probe} =3D probe ?
 
---=-OSdyhiz9Zd/hnNEcqfQs
-Content-Disposition: attachment; filename=grub-install.diff
-Content-Type: text/x-patch; name=grub-install.diff; charset=utf-8
-Content-Transfer-Encoding: 7bit
+--=20
+Martin Braure de Calignon
 
-Index: ChangeLog
-===================================================================
-RCS file: /sources/grub/grub2/ChangeLog,v
-retrieving revision 1.484
-diff -p -u -r1.484 ChangeLog
---- ChangeLog	8 Jan 2008 11:38:18 -0000	1.484
-+++ ChangeLog	9 Jan 2008 13:33:51 -0000
-@@ -1,3 +1,7 @@
-+2008-01-09  Jan Nieuwenhuizen  <janneke@gnu.org>
-+
-+	* util/i386/pc/grub-install.in: Add --dry-run option.
-+
- 2008-01-08  Robert Millan  <rmh@aybabtu.com>
- 
- 	* loader/i386/pc/linux.c (grub_rescue_cmd_linux): For
+--=-RhI8p4+6W9VO5MKeokkn
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Ceci est une partie de message
+	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
 
---- util/i386/pc/grub-install.in~	2008-01-09 14:32:02.000000000 +0100
-+++ util/i386/pc/grub-install.in	2008-01-09 14:28:25.000000000 +0100
-@@ -44,6 +44,7 @@
- force_lba=
- recheck=no
- debug=no
-+dry_run=
- 
- # for make_system_path_relative_to_its_root()
- . ${libdir}/grub/update-grub_lib
-@@ -57,6 +58,7 @@
- 
-   -h, --help              print this message and exit
-   -v, --version           print the version information and exit
-+  -n, --dry-run           do not install grub, just print install commands
-   --modules=MODULES       pre-load specified modules MODULES
-   --root-directory=DIR    install GRUB images under the directory DIR
-                           instead of the root directory
-@@ -86,6 +88,8 @@
-     -v | --version)
- 	echo "grub-install (GNU GRUB ${PACKAGE_VERSION})"
- 	exit 0 ;;
-+    -n | --dry-run)
-+	dry_run=echo ;;
-     --modules=*)
- 	modules=`echo "$option" | sed 's/--modules=//'` ;;
-     --root-directory=*)
-@@ -174,8 +178,8 @@
- fi
- 
- # Create the GRUB directory if it is not present.
--test -d "$bootdir" || mkdir "$bootdir" || exit 1
--test -d "$grubdir" || mkdir "$grubdir" || exit 1
-+test -d "$bootdir" || $dry_run mkdir "$bootdir" || exit 1
-+test -d "$grubdir" || $dry_run mkdir "$grubdir" || exit 1
- 
- # If --recheck is specified, remove the device map, if present.
- if test $recheck = yes; then
-@@ -203,11 +207,11 @@
- # Copy the GRUB images to the GRUB directory.
- for file in ${grubdir}/*.mod ${grubdir}/*.lst ${grubdir}/*.img; do
-     if test -f $file && [ "`basename $file`" != menu.lst ]; then
--	rm -f $file || exit 1
-+	$dry_run rm -f $file || exit 1
-     fi
- done
- for file in ${pkglibdir}/*.mod ${pkglibdir}/*.lst ${pkglibdir}/*.img; do
--    cp -f $file ${grubdir} || exit 1
-+    $dry_run cp -f $file ${grubdir} || exit 1
- done
- 
- # Create the core image. First, auto-detect the filesystem module.
-@@ -229,13 +233,14 @@
- # _chain is often useful
- modules="$modules $fs_module $partmap_module biosdisk $devabstraction_module _chain"
- 
--$grub_mkimage --output=${grubdir}/core.img --prefix=`make_system_path_relative_to_its_root ${grubdir}` $modules || exit 1
-+$dry_run $grub_mkimage --output=${grubdir}/core.img --prefix=`make_system_path_relative_to_its_root ${grubdir}` $modules || exit 1
- 
- # Now perform the installation.
--$grub_setup --directory=${grubdir} --device-map=${device_map} \
-+$dry_run $grub_setup --directory=${grubdir} --device-map=${device_map} \
-     ${install_device} || exit 1
- 
- # Prompt the user to check if the device map is correct.
-+test -n "$dry_run" && echo "DRY RUN: Grub was not (re)installed."
- echo "Installation finished. No error reported."
- echo "This is the contents of the device map $device_map."
- echo "Check if this is correct or not. If any of the lines is incorrect,"
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
 
---=-OSdyhiz9Zd/hnNEcqfQs--
+iD8DBQBHhM7EcHEx8cor214RAuQAAJwLv/lV45okJrfuj+mEsRJAOb1K6gCg25aS
+EfJ5GiP6PhKNgZlRaxxBsz8=
+=aKUs
+-----END PGP SIGNATURE-----
+
+--=-RhI8p4+6W9VO5MKeokkn--
+
 
 
 
