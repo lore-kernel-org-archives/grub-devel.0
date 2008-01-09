@@ -1,43 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JCZRS-0005wJ-Fs
-	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2008 06:49:54 -0500
+	id 1JCa57-0002J7-LX
+	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2008 07:30:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JCZRQ-0005vz-R1
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 06:49:52 -0500
+	id 1JCa55-0002Il-B3
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 07:30:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JCZRP-0005ve-Cp
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 06:49:52 -0500
+	id 1JCa50-0002IP-PE
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 07:30:51 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JCZRP-0005vW-AA
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 06:49:51 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JCa50-0002IM-MH
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 07:30:46 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JCZRN-0007oC-73
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 06:49:51 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JCa4z-0000jP-5X
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 07:30:46 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JCZR8-00040t-7m
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 12:49:34 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JCa4q-00045i-0l; Wed, 09 Jan 2008 13:30:36 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JCZPo-00062p-5L
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 12:48:12 +0100
-Date: Wed, 9 Jan 2008 12:48:12 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JCa3M-0006Oq-To; Wed, 09 Jan 2008 13:29:04 +0100
+Date: Wed, 9 Jan 2008 13:29:04 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080109114812.GC11819@thorin>
-References: <1199798453.7601.17.camel@localhost.localdomain>
-	<20080108150140.GA470@thorin> <20080108152102.GA13078@thorin>
-	<1199826360.6104.19.camel@peder.flower>
-	<20080108214449.GA630@thorin>
-	<1199830708.6104.36.camel@peder.flower>
-	<20080108233326.GC10215@thorin>
-	<1199869730.6137.8.camel@peder.flower>
-	<20080109103523.GA11819@thorin>
-	<1199876033.12433.2.camel@peder.flower>
+To: tim.lists@majoroak.f2s.com
+Message-ID: <20080109122904.GA24553@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1199876033.12433.2.camel@peder.flower>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -45,8 +35,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] force load of lvm and raid before entering normal mode
-	(Re: LVM on debian)
+Cc: grub-devel@gnu.org
+Subject: GRUB / RISC OS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,27 +49,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Jan 2008 11:49:53 -0000
+X-List-Received-Date: Wed, 09 Jan 2008 12:30:51 -0000
 
-On Wed, Jan 09, 2008 at 11:53:53AM +0100, Jan Nieuwenhuizen wrote:
-> Robert Millan writes:
-> 
-> > Partition maps aren't really mandatory;  much like lvm/raid.
-> 
-> Hmm, yes of course.  But having one may save your day if booting fails
-> and
-> you have useful non-lvm partitions.  It is very useful if
-> you can browse/use all your hdx,y if booting fails? 
 
-The problem with that is it can't really solve the problem, only provide a
-half-baked solution.  If you include pc and gpt, you're misusing space in
-a component where it's really critical, and you still don't support all
-partitions GRUB might be installed on.  For that, you'd have to load _all_
-partition maps, which means even more space.
+Hi Timothy,
 
-My point is that if you try at blindly guessing which partition map is needed,
-whether it works or not simply depends on your luck at guessing.  And if you
-pick more than one option, it doesn't come for free.
+I just came across your old mails about RISC OS port in grub-devel archive.
+
+Please, can you tell us what's the current status wrt getting your port
+merged?  I'd like to have a look at what's missing.
+
+Thanks!
 
 -- 
 Robert Millan
