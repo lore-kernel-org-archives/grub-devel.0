@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JCecD-0001yq-KW
-	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2008 12:21:21 -0500
+	id 1JCfA0-000339-Kk
+	for mharc-grub-devel@gnu.org; Wed, 09 Jan 2008 12:56:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JCecB-0001uA-PO
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 12:21:19 -0500
+	id 1JCf9x-000321-OH
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 12:56:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JCec8-0001kX-2b
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 12:21:19 -0500
+	id 1JCf9w-00031C-Kn
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 12:56:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JCec7-0001jy-Og
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 12:21:15 -0500
-Received: from py-out-1112.google.com ([64.233.166.179])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JCf9w-000316-BL
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 12:56:12 -0500
+Received: from wr-out-0506.google.com ([64.233.184.232])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JCec7-0004bY-42
-	for grub-devel@gnu.org; Wed, 09 Jan 2008 12:21:15 -0500
-Received: by py-out-1112.google.com with SMTP id u52so380502pyb.1
-	for <grub-devel@gnu.org>; Wed, 09 Jan 2008 09:21:13 -0800 (PST)
+	(envelope-from <bean123ch@gmail.com>) id 1JCf9v-0004DP-OI
+	for grub-devel@gnu.org; Wed, 09 Jan 2008 12:56:12 -0500
+Received: by wr-out-0506.google.com with SMTP id 37so56245wra.12
+	for <grub-devel@gnu.org>; Wed, 09 Jan 2008 09:56:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=HViPvFTkMbfjhjCqsIxkBw1KASwfc/CM9wZTAkGeKO4=;
-	b=pqvtJrzRg4NPaZFSgCx2dmFqcrkL0XLoF1CnyxRkKl3olLUZ8diBAaoYXTn08Gyx8u2S/bP72YfUpYmrgEqWEl7W+UF+t7XqEoKcv83MKzgyvAgWq7cmVUZWqLtTJtABn6yQT29/6tdrtBb1RxFmcUsfnCYLElwit3tThg0/qmc=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=Om3/lAkLtqLvdaWk3WRWjXnUssnQzZ2cGN97SNAWzW8=;
+	b=sqNqVL3ucX1tig6JgMkxD/0dgfJ52VT+d4jHG7oI18d+L3RnRC6HkV/7n/l4+3RL31A6ohJ1EZxD+wuJWUndJOVWt9Y/FJrLyuJgoIge3NLsqWzwDkzCwv4UvDsejh4/2KxmmWNcI0v6o3ZTECHW6xvAonxfcOr8qd2/J7cTzfQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=NmzIXjZP5/qedJAvOHbEMCEgLgTjjZFqT2aNSGD5Wj7Y+3Yc5QbMhGPWmHJUOuyUGMZnEmMw6hiIxam7AaUxPtTsFQbI3HPmL+S59UrEFIaM3BQEgce5OMeLrvIgI1FpqC3pMavgsxdqTkgJkAww8itJr91S2sx1Jna62F7zh+U=
-Received: by 10.35.70.17 with SMTP id x17mr1043534pyk.43.1199899273139;
-	Wed, 09 Jan 2008 09:21:13 -0800 (PST)
-Received: by 10.35.76.20 with HTTP; Wed, 9 Jan 2008 09:21:13 -0800 (PST)
-Message-ID: <ca0f59980801090921x7403159fjd40f89f4e272574d@mail.gmail.com>
-Date: Thu, 10 Jan 2008 01:21:13 +0800
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=TLLTU02iU15FJkBSjfL9vJep1ZgG3hsNiP+MoviARQs3CKwTcxLj+bQa/30CPKgQX6uLsUeHoASY+VJUIJZrtlkg6k9FfnEhhSDpYs57azBRNlToeMLUc9DJDkzcPzKYnibXHDeR8GFjKr04uMc4vminCTzotKJXFAWUDm7YFH4=
+Received: by 10.150.98.18 with SMTP id v18mr383126ybb.47.1199901370650;
+	Wed, 09 Jan 2008 09:56:10 -0800 (PST)
+Received: by 10.35.76.20 with HTTP; Wed, 9 Jan 2008 09:56:10 -0800 (PST)
+Message-ID: <ca0f59980801090956r42856cfbjdc657d1cc4521d84@mail.gmail.com>
+Date: Thu, 10 Jan 2008 01:56:10 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <ca0f59980801090921x7403159fjd40f89f4e272574d@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [PATCH] jpeg image reader
+References: <ca0f59980801090921x7403159fjd40f89f4e272574d@mail.gmail.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: [PATCH] jpeg image reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,11 +50,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Jan 2008 17:21:20 -0000
+X-List-Received-Date: Wed, 09 Jan 2008 17:56:14 -0000
 
 Hi,
 
-this patch handle jpeg image files.
+I just fix a small bug that can cause color distortion, here is the new patch.
 
 diff --git a/conf/i386-pc.rmk b/conf/i386-pc.rmk
 index a46bc74..4beeeff 100644
