@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JDnh6-0006Zu-9u
-	for mharc-grub-devel@gnu.org; Sat, 12 Jan 2008 16:15:08 -0500
+	id 1JDnlG-0001SX-On
+	for mharc-grub-devel@gnu.org; Sat, 12 Jan 2008 16:19:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JDnh4-0006Vi-1f
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:15:06 -0500
+	id 1JDnlE-0001PV-Pt
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:19:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JDnh1-0006Qo-Un
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:15:05 -0500
+	id 1JDnlD-0001ND-97
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:19:24 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JDnh1-0006QW-OA
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:15:03 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JDnh1-000052-G7
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:15:03 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JDnef-0004ax-VY
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 22:12:40 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JDnbv-0004RT-Oo
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 22:09:47 +0100
-Date: Sat, 12 Jan 2008 22:09:47 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JDnlD-0001N5-5y
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:19:23 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1JDnlC-0001ld-Rq
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:19:23 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 058B93EB24
+	for <grub-devel@gnu.org>; Sat, 12 Jan 2008 22:24:43 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080112210947.GA17029@thorin>
+Date: Sat, 12 Jan 2008 22:19:20 +0100
+User-Agent: KMail/1.9.4
 References: <200801122034.43693.okuji@enbug.org>
+	<20080112210947.GA17029@thorin>
+In-Reply-To: <20080112210947.GA17029@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <200801122034.43693.okuji@enbug.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+Message-Id: <200801122219.20682.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
 Subject: Re: task tracker
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -50,27 +45,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Jan 2008 21:15:06 -0000
+X-List-Received-Date: Sat, 12 Jan 2008 21:19:25 -0000
 
-On Sat, Jan 12, 2008 at 08:34:43PM +0100, Yoshinori K. Okuji wrote:
-> Hello,
-> 
-> I have decided to enable the Task Tracker on Savannah:
-> 
-> https://savannah.gnu.org/task/?group=grub
-> 
-> I have already submitted several tasks from my personal note. For now, only 
-> Project Members are allowed to submit tasks and add comments. If you want to 
-> configure fields, let me know.
+On Saturday 12 January 2008 22:09, Robert Millan wrote:
+> > I have decided to enable the Task Tracker on Savannah:
+> >
+> > https://savannah.gnu.org/task/?group=grub
+> >
+> > I have already submitted several tasks from my personal note. For now,
+> > only Project Members are allowed to submit tasks and add comments. If you
+> > want to configure fields, let me know.
+>
+> I keep a list of ideas on things that would be nice to have, mostly for
+> prospective GSoC events.  Should I dump it to the task tracker?
 
-I keep a list of ideas on things that would be nice to have, mostly for
-prospective GSoC events.  Should I dump it to the task tracker?
+As you wish. This is just a trial. We will see if the Task Tracker will work 
+well.
 
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+Okuji
 
 
