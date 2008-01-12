@@ -1,37 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JDn6s-0003Nd-NN
-	for mharc-grub-devel@gnu.org; Sat, 12 Jan 2008 15:37:42 -0500
+	id 1JDnh6-0006Zu-9u
+	for mharc-grub-devel@gnu.org; Sat, 12 Jan 2008 16:15:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JDn6q-0003LH-Ou
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 15:37:40 -0500
+	id 1JDnh4-0006Vi-1f
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:15:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JDn6p-0003Jv-D4
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 15:37:40 -0500
+	id 1JDnh1-0006Qo-Un
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:15:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JDn6p-0003Jb-5g
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 15:37:39 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JDnh1-0006QW-OA
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:15:03 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JDn6p-0007HG-2y
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 15:37:39 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JDnh1-000052-G7
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 16:15:03 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JDn3w-0004Yq-0B; Sat, 12 Jan 2008 21:34:40 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JDnef-0004ax-VY
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 22:12:40 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JDmzn-00047v-Iw; Sat, 12 Jan 2008 21:30:23 +0100
-Date: Sat, 12 Jan 2008 21:30:23 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JDnbv-0004RT-Oo
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 22:09:47 +0100
+Date: Sat, 12 Jan 2008 22:09:47 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: Mitch Bradley <wmb@laptop.org>
-Message-ID: <20080112203023.GA15723@thorin>
-References: <20080112134230.GA30139@thorin> <20080112140020.GB30139@thorin>
-	<4789009B.8030403@laptop.org> <20080112185843.GA12074@thorin>
-	<47891639.7070500@laptop.org> <47891889.5020402@laptop.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080112210947.GA17029@thorin>
+References: <200801122034.43693.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <47891889.5020402@laptop.org>
+In-Reply-To: <200801122034.43693.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,8 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: grub-devel@gnu.org, devel@lists.laptop.org
-Subject: Re: GRUB on OLPC / XO
+Subject: Re: task tracker
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,21 +50,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Jan 2008 20:37:41 -0000
+X-List-Received-Date: Sat, 12 Jan 2008 21:15:06 -0000
 
-On Sat, Jan 12, 2008 at 09:44:09AM -1000, Mitch Bradley wrote:
+On Sat, Jan 12, 2008 at 08:34:43PM +0100, Yoshinori K. Okuji wrote:
+> Hello,
 > 
-> I was wrong about the mmu thing.
+> I have decided to enable the Task Tracker on Savannah:
 > 
-> I just checked the patch instructions at 
-> http://openbios.org/Open_Firmware and noticed that the patch comments 
-> out "create virtual-mode".  So if you build with that patch, you get 
-> physical addressing.
+> https://savannah.gnu.org/task/?group=grub
 > 
-> I don't know what is "right", because this build configuration is not 
-> for a real product, so the requirements are unclear.
+> I have already submitted several tasks from my personal note. For now, only 
+> Project Members are allowed to submit tasks and add comments. If you want to 
+> configure fields, let me know.
 
-Ok, so for XO it is enabled?
+I keep a list of ideas on things that would be nice to have, mostly for
+prospective GSoC events.  Should I dump it to the task tracker?
 
 -- 
 Robert Millan
