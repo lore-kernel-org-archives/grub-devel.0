@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JE9VS-0004mG-P1
-	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 15:32:34 -0500
+	id 1JE9bQ-0008OC-5j
+	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 15:38:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JE9VQ-0004kG-5a
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:32:32 -0500
+	id 1JE9bO-0008O7-HE
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:38:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JE9VO-0004jx-Oz
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:32:30 -0500
+	id 1JE9bN-0008Nv-6M
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:38:41 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JE9VO-0004ju-JB
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:32:30 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JE9VO-0005nO-5b
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:32:30 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JE9VK-0006uQ-Dk
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 21:32:29 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JE9Td-0006he-4a
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 21:30:41 +0100
-Date: Sun, 13 Jan 2008 21:30:41 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JE9bN-0008Ns-1o
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:38:41 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1JE9bM-0006l1-MD
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:38:40 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id D10B93EB24;
+	Sun, 13 Jan 2008 21:44:04 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: grub-devel@gnu.org
-Message-ID: <20080113203041.GA25702@thorin>
+Date: Sun, 13 Jan 2008 21:38:38 +0100
+User-Agent: KMail/1.9.4
+References: <20071222194111.GA8254@durotan.0x539.de>
+	<200801132053.50100.okuji@enbug.org>
+	<20080113201619.GA23454@thorin>
+In-Reply-To: <20080113201619.GA23454@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="Nq2Wo0NMKNjxTN9z"
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] fix endianess in IEEE-1275 integer properties
+Message-Id: <200801132138.39002.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: Philipp Kern <pkern@debian.org>, 457491@bugs.debian.org,
+	Robert Millan <rmh@aybabtu.com>
+Subject: Re: Fwd: grub2: FTBFS on powerpc (__floatundisf in ls is not
+	defined)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,99 +49,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2008 20:32:32 -0000
+X-List-Received-Date: Sun, 13 Jan 2008 20:38:42 -0000
 
+On Sunday 13 January 2008 21:16, Robert Millan wrote:
+> On Sun, Jan 13, 2008 at 08:53:49PM +0100, Yoshinori K. Okuji wrote:
+> > On Sunday 13 January 2008 13:19, Robert Millan wrote:
+> > > This is becoming a nightmare.  I think it's better if we just exclude
+> > > symbols starting with __ from our checks.  They aren't really meant f=
+or
+> > > us to mess with.
+> >
+> > My original suggestion was that we could extract (required) symbols from
+> > libgcc, and export them from the kernel. I think this can be automated.
+>
+> Yes, but what's the point?  Doesn't libgcc already provide those symbols?
 
---Nq2Wo0NMKNjxTN9z
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+It does, but our kernel doesn't.
 
+> The problem seems to be only with our checker scripts, not with linking
+> itself.
+>
+> Unless I missed something of course..
 
-Integer properties are always in big endian.  This (incomplete) patch is my
-suggested approach to deal with this.  I'd like to receive input about it
-before I complete it (checking all calls to grub_ieee1275_get_property
-through GRUB and replacing with grub_ieee1275_get_integer_property when
-appropiate).
+=46rom my point of view, ignoring all symbols starting with __ is a hack. I=
+=20
+prefer to resolve symbols in the Right Way.
 
-Again, some testing on Apple/IBM/Genesi hardware would be nice.
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
-
---Nq2Wo0NMKNjxTN9z
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="ieee1275_endianess.diff"
-
-diff -urp endianess.old/include/grub/ieee1275/ieee1275.h endianess/include/grub/ieee1275/ieee1275.h
---- endianess.old/include/grub/ieee1275/ieee1275.h	2007-07-22 11:05:10.000000000 +0200
-+++ endianess/include/grub/ieee1275/ieee1275.h	2008-01-13 21:27:19.000000000 +0100
-@@ -97,6 +97,10 @@ int EXPORT_FUNC(grub_ieee1275_get_proper
- 					     const char *property, void *buf,
- 					     grub_size_t size,
- 					     grub_ssize_t *actual);
-+int EXPORT_FUNC(grub_ieee1275_get_integer_property) (grub_ieee1275_phandle_t phandle,
-+						     const char *property, grub_uint32_t *buf,
-+						     grub_size_t size,
-+						     grub_ssize_t *actual);
- int EXPORT_FUNC(grub_ieee1275_next_property) (grub_ieee1275_phandle_t phandle,
- 					      char *prev_prop, char *prop);
- int EXPORT_FUNC(grub_ieee1275_get_property_length) 
-diff -urp endianess.old/kern/ieee1275/ieee1275.c endianess/kern/ieee1275/ieee1275.c
---- endianess.old/kern/ieee1275/ieee1275.c	2007-07-22 01:32:27.000000000 +0200
-+++ endianess/kern/ieee1275/ieee1275.c	2008-01-13 21:27:19.000000000 +0100
-@@ -18,6 +18,7 @@
-  */
- 
- #include <grub/ieee1275/ieee1275.h>
-+#include <grub/types.h>
- 
- #define IEEE1275_PHANDLE_INVALID  ((grub_ieee1275_phandle_t) -1)
- #define IEEE1275_IHANDLE_INVALID  ((grub_ieee1275_ihandle_t) 0)
-@@ -89,6 +90,25 @@ grub_ieee1275_get_property (grub_ieee127
- }
- 
- int
-+grub_ieee1275_get_integer_property (grub_ieee1275_phandle_t phandle,
-+				    const char *property, grub_uint32_t *buf,
-+				    grub_size_t size, grub_ssize_t *actual)
-+{
-+  int ret;
-+  ret = grub_ieee1275_get_property (phandle, property, (void *) buf, size, actual);
-+#ifndef GRUB_CPU_WORDS_BIGENDIAN
-+  /* Integer properties are always in big endian.  */
-+  {
-+    int i;
-+    size /= sizeof (grub_uint32_t);
-+    for (i = 0; i < size; i++)
-+      buf[i] = grub_be_to_cpu32 (buf[i]);
-+  }
-+#endif
-+  return ret;
-+}
-+
-+int
- grub_ieee1275_next_property (grub_ieee1275_phandle_t phandle, char *prev_prop,
- 			     char *prop)
- {
-diff -urp endianess.old/kern/powerpc/ieee1275/openfw.c endianess/kern/powerpc/ieee1275/openfw.c
---- endianess.old/kern/powerpc/ieee1275/openfw.c	2008-01-13 21:27:09.000000000 +0100
-+++ endianess/kern/powerpc/ieee1275/openfw.c	2008-01-13 21:27:19.000000000 +0100
-@@ -157,8 +157,8 @@ grub_err_t grub_available_iterate (int (
-   if (grub_ieee1275_finddevice ("/memory", &memory))
-     return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
- 		       "Couldn't find /memory node");
--  if (grub_ieee1275_get_property (memory, "available", available,
--				  sizeof available, &available_size))
-+  if (grub_ieee1275_get_integer_property (memory, "available", available,
-+					  sizeof available, &available_size))
-     return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
- 		       "Couldn't examine /memory/available property");
- 
-
---Nq2Wo0NMKNjxTN9z--
+Okuji
 
 
