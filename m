@@ -1,51 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JE1w6-0005w8-Ei
-	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 07:27:34 -0500
+	id 1JE1wt-0006Bs-UN
+	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 07:28:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JE1w4-0005vt-1t
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:27:32 -0500
+	id 1JE1wr-0006Bn-OC
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:28:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JE1w2-0005vh-Kr
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:27:30 -0500
+	id 1JE1wq-0006BY-6e
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:28:21 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JE1w2-0005ve-Fk
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:27:30 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JE1wq-0006BV-1o
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:28:20 -0500
+Received: from mx1.apinc.org ([88.191.250.15] helo=smtp.apinc.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JE1w2-0004s8-9p
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:27:30 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JE1tN-0003WU-Kr; Sun, 13 Jan 2008 13:24:47 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JE1nr-0006ht-Km; Sun, 13 Jan 2008 13:19:03 +0100
-Date: Sun, 13 Jan 2008 13:19:03 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: Philipp Kern <pkern@debian.org>
-Message-ID: <20080113121903.GA25723@thorin>
-References: <20071222194111.GA8254@durotan.0x539.de>
-	<20071225093241.GA12060@thorin>
-	<200712251129.58555.okuji@enbug.org>
-	<20071225105247.GB21880@thorin>
-	<20071225120612.GA16779@durotan.0x539.de>
-	<20071225192150.GA6546@thorin> <20071226092116.GA26341@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20071226092116.GA26341@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: grub-devel@gnu.org, 457491@bugs.debian.org,
-	"Yoshinori K. Okuji" <okuji@enbug.org>
-Subject: Re: Fwd: grub2: FTBFS on powerpc (__floatundisf in ls is not
-	defined)
+	(Exim 4.60) (envelope-from <jean-christophe.haessig@dianosis.org>)
+	id 1JE1wp-0005MQ-Ms
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:28:19 -0500
+Received: from astrasbourg-251-1-109-191.w90-26.abo.wanadoo.fr
+	([90.26.218.191] helo=[192.168.1.11])
+	by smtp.apinc.org with esmtpsa (TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <jean-christophe.haessig@dianosis.org>)
+	id 1JE1qm-00016q-SL
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 13:22:05 +0100
+From: Jean-Christophe Haessig <jean-christophe.haessig@dianosis.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080113105746.GB22839@thorin>
+References: <1200146498.2903.13.camel@sycorax> <20080112150447.GA412@thorin>
+	<20080112151203.GA751@thorin> <1200173383.2930.14.camel@sycorax>
+	<20080112232628.GA21256@thorin> <1200183163.2930.21.camel@sycorax>
+	<20080113105746.GB22839@thorin>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-u36Qny/+VNgzPFtVtC6z"
+Date: Sun, 13 Jan 2008 13:12:44 +0100
+Message-Id: <1200226364.2893.15.camel@sycorax>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.10.3 
+X-Scan-Signature: c4ce8f7f57e5ffbef1d2084edd18e93a
+X-auth-smtp-user: jean-christophe.haessig@dianosis.org 
+X-abuse-contact: apinc-admins@apinc.org
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: (still ?) root on LVM problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,46 +52,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2008 12:27:32 -0000
+X-List-Received-Date: Sun, 13 Jan 2008 12:28:22 -0000
 
-On Wed, Dec 26, 2007 at 10:21:16AM +0100, Robert Millan wrote:
-> diff -ur grub2-1.95+20071101/include/grub/powerpc/libgcc.h grub2-1.95+20071101.new/include/grub/powerpc/libgcc.h
-> --- grub2-1.95+20071101/include/grub/powerpc/libgcc.h   2007-07-21 23:32:24.000000000 +0000
-> +++ grub2-1.95+20071101.new/include/grub/powerpc/libgcc.h       2007-12-26 08:42:49.000000000 +0000
-> @@ -26,19 +26,12 @@
->  void EXPORT_FUNC (__floatsidf) (void);
->  void EXPORT_FUNC (__floatsisf) (void);
->  void EXPORT_FUNC (__lshrdi3) (void);
-> -void EXPORT_FUNC (__make_dp) (void);
-> -void EXPORT_FUNC (__make_fp) (void);
->  void EXPORT_FUNC (__muldf3) (void);
->  void EXPORT_FUNC (__mulsf3) (void);
-> -void EXPORT_FUNC (__pack_d) (void);
-> -void EXPORT_FUNC (__pack_f) (void);
->  void EXPORT_FUNC (__subdf3) (void);
->  void EXPORT_FUNC (__subsf3) (void);
-> -void EXPORT_FUNC (__thenan_df) (void);
-> -void EXPORT_FUNC (__thenan_sf) (void);
->  void EXPORT_FUNC (__trampoline_setup) (void);
->  void EXPORT_FUNC (__truncdfsf2) (void);
-> -void EXPORT_FUNC (__unpack_d) (void);
-> -void EXPORT_FUNC (__unpack_f) (void);
->  void EXPORT_FUNC (__floatdisf) (void);
-> +void EXPORT_FUNC (__floatundisf) (void);
->  void EXPORT_FUNC (__cmpdi2) (void);
-> 
-> Is there any way we can preserve compatibility with gcc 3.x ?  Perhaps obtain
-> a list of symbols dynamicaly, but maybe this would bloat the kernel too much.
 
-This is becoming a nightmare.  I think it's better if we just exclude symbols
-starting with __ from our checks.  They aren't really meant for us to mess
-with.
+--=-u36Qny/+VNgzPFtVtC6z
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Robert Millan
+Le dimanche 13 janvier 2008 =C3=A0 11:57 +0100, Robert Millan a =C3=A9crit =
+:
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+> LVM doesn't reserve any space at the beginning of its partitions?  Most
+> filesystems do.
+
+I created a new empty volume group with an empty disk to do some=20
+testing. The lvm label identifying physical disks can be put in
+sector 0, 1, 2 or 3 (default 1). Grub needs the MBR and one sector
+for its "boot image", so that's okay.
+However, LVM metadata starts at block 5 and apparently spans all
+the way down to the first logical volume, so there's no room
+for the core image. Would it be possible to create a small LV at
+the beginning of the disk and put the image there ?
+
+--=20
+AVIS : Falsifier le contenu et usurper l'identit=C3=A9 des auteurs des cour=
+riers
+=C3=A9lectroniques =C3=A9tant simplissime, j'exhorte mes correspondants =C3=
+=A0 utiliser un
+logiciel de signature =C3=A9lectronique. Lire : http://openpgp.vie-privee.o=
+rg/
+
+--=-u36Qny/+VNgzPFtVtC6z
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Ceci est une partie de message
+	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQBHigA8v04Nz8dVki8RAi6aAJ4tGEYlbazcdAP0U1Lj2wM8w9m+owCcCuC7
+00BbvgjDD/We6fRa8zhnhNI=
+=xAmr
+-----END PGP SIGNATURE-----
+
+--=-u36Qny/+VNgzPFtVtC6z--
+
 
 
