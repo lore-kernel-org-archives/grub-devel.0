@@ -1,47 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JE3Ke-0003ML-Ru
-	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 08:57:00 -0500
+	id 1JE70E-0000De-TN
+	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 12:52:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JE3Kd-0003LO-L2
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 08:56:59 -0500
+	id 1JE70C-0000Ck-Ue
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 12:52:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JE3Kb-0003Jk-VX
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 08:56:59 -0500
+	id 1JE70B-0000CT-IJ
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 12:52:08 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JE3Kb-0003JT-OP
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 08:56:57 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JE3Kb-0001pH-Cr
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 08:56:57 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JE3Im-0003dR-C6
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:55:05 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JE3Gl-0007OU-Eo
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:52:59 +0100
-Date: Sun, 13 Jan 2008 14:52:59 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JE70B-0000CQ-7S
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 12:52:07 -0500
+Received: from smtp-vbr1.xs4all.nl ([194.109.24.21])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JE70A-0001hm-Nh
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 12:52:06 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr1.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0DHq20A037008
+	for <grub-devel@gnu.org>; Sun, 13 Jan 2008 18:52:03 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080113135259.GA28120@thorin>
-References: <1200146498.2903.13.camel@sycorax> <20080112150447.GA412@thorin>
-	<20080112151203.GA751@thorin> <1200173383.2930.14.camel@sycorax>
-	<20080112232628.GA21256@thorin> <1200183163.2930.21.camel@sycorax>
-	<20080113105746.GB22839@thorin> <1200226364.2893.15.camel@sycorax>
+References: <4735CDA9.4060501@t-online.de>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Sun, 13 Jan 2008 18:52:53 +0100
+In-Reply-To: <4735CDA9.4060501@t-online.de> (Christian Franke's message of
+	"Sat, 10 Nov 2007 16:26:33 +0100")
+Message-ID: <87fxx1hatm.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1200226364.2893.15.camel@sycorax>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: (still ?) root on LVM problems
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] Use getopt_long() instead of argp_parse() in grub-emu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,30 +45,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2008 13:56:59 -0000
+X-List-Received-Date: Sun, 13 Jan 2008 17:52:09 -0000
 
-On Sun, Jan 13, 2008 at 01:12:44PM +0100, Jean-Christophe Haessig wrote:
-> Le dimanche 13 janvier 2008 à 11:57 +0100, Robert Millan a écrit :
-> 
-> > LVM doesn't reserve any space at the beginning of its partitions?  Most
-> > filesystems do.
-> 
-> I created a new empty volume group with an empty disk to do some 
-> testing. The lvm label identifying physical disks can be put in
-> sector 0, 1, 2 or 3 (default 1). Grub needs the MBR and one sector
-> for its "boot image", so that's okay.
-> However, LVM metadata starts at block 5 and apparently spans all
-> the way down to the first logical volume, so there's no room
-> for the core image. Would it be possible to create a small LV at
-> the beginning of the disk and put the image there ?
+Christian Franke <Christian.Franke@t-online.de> writes:
 
-What happens if you comment out the "must_embed = 1" line?
+> Unlike the other GRUB2 utils, grub-emu uses the glibc extension
+> argp_parse(). It is unavailable on Cygwin, which might also be the
+> case for other platforms where glibc is not the native runtime.
+>
+> This patch changes this back to the more traditional getopt_long().
+>
+> It also fixes the syntax of the path prefix.
 
--- 
-Robert Millan
+There where no objections, so I'll review this patch as promised.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+How did you change the path syntax?
+
+> 2007-11-10  Christian Franke  <franke@computer.org>
+>
+> 	* util/grub-emu.c: Replace argp.h by getopt.h.
+
+Please use <argp.h> and <getopt.h> to show where it comes from.
+
+> 	(parse_opt): Remove.
+
+You also modified options, removed struct arguments, argp and perhaps
+other things I missed.  You should document them properly in the
+changelog entry.
+
+> 	(usage): New function.
+> 	(main): Replace argp_parse() by getopt_long().
+> 	Rename argument variables accordingly.
+> 	Add missing "(...)" for root_dev in prefix.
+
+--
+Marco
+
 
 
