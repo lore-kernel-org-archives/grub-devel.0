@@ -1,38 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JE0bb-0002Yx-DF
-	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 06:02:19 -0500
+	id 1JE1w6-0005w8-Ei
+	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 07:27:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JE0bZ-0002Xk-Ey
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 06:02:17 -0500
+	id 1JE1w4-0005vt-1t
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:27:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JE0bY-0002X5-UU
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 06:02:17 -0500
+	id 1JE1w2-0005vh-Kr
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:27:30 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JE0bY-0002Ww-Sa
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 06:02:16 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JE1w2-0005ve-Fk
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:27:30 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JE0bY-0001Wa-LD
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 06:02:16 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JE1w2-0004s8-9p
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 07:27:30 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JE0ZZ-0003NV-NJ
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 12:00:14 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JE1tN-0003WU-Kr; Sun, 13 Jan 2008 13:24:47 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JE0XC-00061c-KG
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 11:57:46 +0100
-Date: Sun, 13 Jan 2008 11:57:46 +0100
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JE1nr-0006ht-Km; Sun, 13 Jan 2008 13:19:03 +0100
+Date: Sun, 13 Jan 2008 13:19:03 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080113105746.GB22839@thorin>
-References: <1200146498.2903.13.camel@sycorax> <20080112150447.GA412@thorin>
-	<20080112151203.GA751@thorin> <1200173383.2930.14.camel@sycorax>
-	<20080112232628.GA21256@thorin> <1200183163.2930.21.camel@sycorax>
+To: Philipp Kern <pkern@debian.org>
+Message-ID: <20080113121903.GA25723@thorin>
+References: <20071222194111.GA8254@durotan.0x539.de>
+	<20071225093241.GA12060@thorin>
+	<200712251129.58555.okuji@enbug.org>
+	<20071225105247.GB21880@thorin>
+	<20071225120612.GA16779@durotan.0x539.de>
+	<20071225192150.GA6546@thorin> <20071226092116.GA26341@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1200183163.2930.21.camel@sycorax>
+In-Reply-To: <20071226092116.GA26341@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -40,7 +42,10 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: (still ?) root on LVM problems
+Cc: grub-devel@gnu.org, 457491@bugs.debian.org,
+	"Yoshinori K. Okuji" <okuji@enbug.org>
+Subject: Re: Fwd: grub2: FTBFS on powerpc (__floatundisf in ls is not
+	defined)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,43 +58,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2008 11:02:17 -0000
+X-List-Received-Date: Sun, 13 Jan 2008 12:27:32 -0000
 
-On Sun, Jan 13, 2008 at 01:12:42AM +0100, Jean-Christophe Haessig wrote:
-> Le dimanche 13 janvier 2008 à 00:26 +0100, Robert Millan a écrit :
+On Wed, Dec 26, 2007 at 10:21:16AM +0100, Robert Millan wrote:
+> diff -ur grub2-1.95+20071101/include/grub/powerpc/libgcc.h grub2-1.95+20071101.new/include/grub/powerpc/libgcc.h
+> --- grub2-1.95+20071101/include/grub/powerpc/libgcc.h   2007-07-21 23:32:24.000000000 +0000
+> +++ grub2-1.95+20071101.new/include/grub/powerpc/libgcc.h       2007-12-26 08:42:49.000000000 +0000
+> @@ -26,19 +26,12 @@
+>  void EXPORT_FUNC (__floatsidf) (void);
+>  void EXPORT_FUNC (__floatsisf) (void);
+>  void EXPORT_FUNC (__lshrdi3) (void);
+> -void EXPORT_FUNC (__make_dp) (void);
+> -void EXPORT_FUNC (__make_fp) (void);
+>  void EXPORT_FUNC (__muldf3) (void);
+>  void EXPORT_FUNC (__mulsf3) (void);
+> -void EXPORT_FUNC (__pack_d) (void);
+> -void EXPORT_FUNC (__pack_f) (void);
+>  void EXPORT_FUNC (__subdf3) (void);
+>  void EXPORT_FUNC (__subsf3) (void);
+> -void EXPORT_FUNC (__thenan_df) (void);
+> -void EXPORT_FUNC (__thenan_sf) (void);
+>  void EXPORT_FUNC (__trampoline_setup) (void);
+>  void EXPORT_FUNC (__truncdfsf2) (void);
+> -void EXPORT_FUNC (__unpack_d) (void);
+> -void EXPORT_FUNC (__unpack_f) (void);
+>  void EXPORT_FUNC (__floatdisf) (void);
+> +void EXPORT_FUNC (__floatundisf) (void);
+>  void EXPORT_FUNC (__cmpdi2) (void);
 > 
-> > Try re-running grub-setup with verbose flag on, and see what it prints.
-> 
-> orion:/test/grub2# /usr/local/sbin/grub-setup --verbose '(hd1)'
-> grub-setup: info: prefix = /grub
-> grub-setup: info: changing current directory to /dev/mapper
-> grub-setup: info: getting the size of /boot/grub/boot.img
-> grub-setup: info: reading /boot/grub/boot.img
-> grub-setup: info: getting the size of /boot/grub/boot.img
-> grub-setup: info: getting the size of /boot/grub/core.img
-> grub-setup: info: reading /boot/grub/core.img
-> grub-setup: info: getting the size of /boot/grub/core.img
-> grub-setup: info: the size of hd1 is 40088160
-> grub-setup: info: setting the root device to `vg0-boot'
-> grub-setup: info: opening the device `/dev/hdc'
-> grub-setup: info: will embed the core image into after the MBR
-> grub-setup: info: dos partition is -2, bsd partition is -2, prefix is
-> (vg0-boot)/grub
-> grub-setup: info: opening the device `/dev/hdc'
-> grub-setup: info: opening the device `/dev/hdc'
-> grub-setup: info: opening the device `/dev/hdc'
-> grub-setup: info: opening the device `/dev/hdc'
-> 
-> What is this stuff about dos and bsd partitions ? There are no dos nor
-> bsd partitions on that disk.
+> Is there any way we can preserve compatibility with gcc 3.x ?  Perhaps obtain
+> a list of symbols dynamicaly, but maybe this would bloat the kernel too much.
 
-Don't worry about that, it's just unfortunate naming.
-
-> Grub-setup states that it "will embed the core image into after the
-> MBR", which I believe is bad, since the lvm data is here.
-
-LVM doesn't reserve any space at the beginning of its partitions?  Most
-filesystems do.
+This is becoming a nightmare.  I think it's better if we just exclude symbols
+starting with __ from our checks.  They aren't really meant for us to mess
+with.
 
 -- 
 Robert Millan
