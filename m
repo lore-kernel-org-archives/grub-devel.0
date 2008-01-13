@@ -1,46 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JE9ES-0001Vq-GG
-	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 15:15:00 -0500
+	id 1JE9Fk-00028u-0j
+	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 15:16:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JE9EP-0001Ut-Qe
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:14:57 -0500
+	id 1JE9Fh-00028e-LG
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:16:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JE9EO-0001U3-5I
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:14:57 -0500
+	id 1JE9Fg-00026n-1m
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:16:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JE9EO-0001Ty-0g
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:14:56 -0500
-Received: from mx1.apinc.org ([88.191.250.15] helo=smtp.apinc.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <jean-christophe.haessig@dianosis.org>)
-	id 1JE9EN-0002mi-LZ
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:14:55 -0500
-Received: from m14.net195-132-198.noos.fr ([195.132.198.14]
-	helo=[192.168.0.13])
-	by smtp.apinc.org with esmtpsa (TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <jean-christophe.haessig@dianosis.org>)
-	id 1JE98e-00031g-5U
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 21:09:10 +0100
-From: Jean-Christophe Haessig <jean-christophe.haessig@dianosis.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080113135259.GA28120@thorin>
-References: <1200146498.2903.13.camel@sycorax> <20080112150447.GA412@thorin>
-	<20080112151203.GA751@thorin> <1200173383.2930.14.camel@sycorax>
-	<20080112232628.GA21256@thorin> <1200183163.2930.21.camel@sycorax>
-	<20080113105746.GB22839@thorin> <1200226364.2893.15.camel@sycorax>
-	<20080113135259.GA28120@thorin>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-IlFZaL2ZkNItxe0dNuSv"
-Date: Sun, 13 Jan 2008 21:09:49 +0100
-Message-Id: <1200254989.4717.1.camel@sycorax>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.10.3 
-X-Scan-Signature: d3f9ad9ec17a9eaaccb49e33f7719b0e
-X-auth-smtp-user: jean-christophe.haessig@dianosis.org 
-X-abuse-contact: apinc-admins@apinc.org
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: (still ?) root on LVM problems
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JE9Ff-00026i-Uf
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:16:15 -0500
+Received: from an-out-0708.google.com ([209.85.132.242])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JE9Ff-0002xf-Mc
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:16:15 -0500
+Received: by an-out-0708.google.com with SMTP id c25so353229ana.84
+	for <grub-devel@gnu.org>; Sun, 13 Jan 2008 12:16:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=CSuHydA9/WbaKzlx3sHXmuVI2scpnrVlu/A3x1lYnbw=;
+	b=nvEhCDilnisClS1JSiksBTtQIVSRHXViajJ+dSqSeMm7vVieHrBhjxcBqnNPYM5oZkxur3dpn4pUrCoxxQm/Re+eu/gde9zJFx11ceOcnQeTJUAMKIvRv3OAzigMkAv8SLhKt2zP7mDLfhruaKNt+0iBYa0/cWtbm0pEkXeSj2k=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=L19adTL/acD/YZt99/8mM53B4YR7dKNYljky0AkZPJqtGTuqCz7QRQQH4wnGVYbRhVTu6NIE1gcLwdv1QYZcl0i0PaJwzqHJPXd1heUZCqNiSPb3BkT26PvbU5ko/h5533DfjK43FoYiGyz/OhC01NL8et7hjZ6DVWjyGsJL0Vw=
+Received: by 10.100.215.5 with SMTP id n5mr12314491ang.20.1200255375152;
+	Sun, 13 Jan 2008 12:16:15 -0800 (PST)
+Received: by 10.35.76.20 with HTTP; Sun, 13 Jan 2008 12:16:15 -0800 (PST)
+Message-ID: <ca0f59980801131216t1637633ao5f0af7e2bc4f532e@mail.gmail.com>
+Date: Mon, 14 Jan 2008 04:16:15 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <200801132051.53894.okuji@enbug.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <ca0f59980708030906i186b920ch260f55fb14a4c31a@mail.gmail.com>
+	<ca0f59980801050304n1e40425dg1a496cdf0599b7a6@mail.gmail.com>
+	<ca0f59980801122338g72b4bdb3re61d791ea88cf2ae@mail.gmail.com>
+	<200801132051.53894.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Transparent decompression with file system filter
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,51 +53,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2008 20:14:58 -0000
+X-List-Received-Date: Sun, 13 Jan 2008 20:16:18 -0000
+
+On Jan 14, 2008 3:51 AM, Yoshinori K. Okuji <okuji@enbug.org> wrote:
+> On Sunday 13 January 2008 08:38, Bean wrote:
+> > Hi,
+> >
+> > any suggestion about this patch ? i would like to commit it soon.
+>
+> I am sorry that I forgot to reply.
+>
+> I would like to know how you intend to approach the following issues:
+>
+> - If you want to support, for example, an ecrypted and compressed file, in the
+> current implementation, each hook must try other hooks recursively. I believe
+> that this should be done at grub_file_open_ex rather than at every hook. Is
+> there any pitfall with this way?
+
+currently, at most one hook is applied to one file, recursive hook can
+be messy. but we can add a priority value, this would allow the hooks
+to be apply in a particular order.
+
+>
+> - There are some cases where the user wants to skip some decoding features
+> (i.e. decryptions and decompressions). For instance, gunzip does not make
+> sense for initrd, since the linux kernel performs this. But if the user uses
+> other compression algorithms (e.g. LZMA), GRUB must decompress it before
+> transferring control to the kernel. Or, in the case of Multiboot modules, an
+> OS image might want to keep compressed modules as they are, but have GRUB to
+> decrypt them, if they are encrypted. How does the user select which hooks
+> should be applied (from the viewpoint of UI)?
+
+i think this can be controlled by variables, for example, we can use
+filehook.gzip to control whether or not to use gzip, etc.
+
+-- 
+Bean
 
 
---=-IlFZaL2ZkNItxe0dNuSv
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-Le dimanche 13 janvier 2008 =C3=A0 14:52 +0100, Robert Millan a =C3=A9crit =
-:
-
-> What happens if you comment out the "must_embed =3D 1" line?
-
-orion:/test/grub2# /usr/local/sbin/grub-setup --verbose '(hd1)'
-grub-setup: info: prefix =3D /grub
-grub-setup: info: changing current directory to /dev/mapper
-grub-setup: info: getting the size of /boot/grub/boot.img
-grub-setup: info: reading /boot/grub/boot.img
-grub-setup: info: getting the size of /boot/grub/boot.img
-grub-setup: info: getting the size of /boot/grub/core.img
-grub-setup: info: reading /boot/grub/core.img
-grub-setup: info: getting the size of /boot/grub/core.img
-grub-setup: error: unknown device
-
---=20
-AVIS : Falsifier le contenu et usurper l'identit=C3=A9 des auteurs des cour=
-riers
-=C3=A9lectroniques =C3=A9tant simplissime, j'exhorte mes correspondants =C3=
-=A0 utiliser un
-logiciel de signature =C3=A9lectronique. Lire : http://openpgp.vie-privee.o=
-rg/
-
---=-IlFZaL2ZkNItxe0dNuSv
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Ceci est une partie de message
-	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBHinANv04Nz8dVki8RApNAAJ4qnCxa4DCQU/8i22yA0pEfu7Jr5ACfU4a8
-i+7v5/slNopVA8xFn4hpyIY=
-=2+IO
------END PGP SIGNATURE-----
-
---=-IlFZaL2ZkNItxe0dNuSv--
-
+-- 
+Bean
 
 
