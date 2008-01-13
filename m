@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JE8nd-00085O-E0
-	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 14:47:17 -0500
+	id 1JE8sG-0002Cc-91
+	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 14:52:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JE8na-00082Q-AB
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:47:14 -0500
+	id 1JE8sC-00028m-FV
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:52:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JE8nY-00080h-71
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:47:13 -0500
+	id 1JE8sA-000271-VX
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:52:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JE8nX-00080e-Tv
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:47:11 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JE8nX-00069m-Ne
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:47:11 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JE8nW-0006Sp-8N
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 20:47:10 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JE8m7-0005OQ-M9
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 20:45:43 +0100
-Date: Sun, 13 Jan 2008 20:45:43 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080113194543.GA20623@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JE8sA-00026s-N7
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:51:58 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1JE8sA-0007Sk-F1
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:51:58 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 312EC3EB24
+	for <grub-devel@gnu.org>; Sun, 13 Jan 2008 20:57:21 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 13 Jan 2008 20:51:53 +0100
+User-Agent: KMail/1.9.4
+References: <ca0f59980708030906i186b920ch260f55fb14a4c31a@mail.gmail.com>
+	<ca0f59980801050304n1e40425dg1a496cdf0599b7a6@mail.gmail.com>
+	<ca0f59980801122338g72b4bdb3re61d791ea88cf2ae@mail.gmail.com>
+In-Reply-To: <ca0f59980801122338g72b4bdb3re61d791ea88cf2ae@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="vtzGhvizbBRQ85DL"
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] portable exit() in IEEE-1275
+Message-Id: <200801132051.53894.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: Transparent decompression with file system filter
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,50 +46,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2008 19:47:15 -0000
+X-List-Received-Date: Sun, 13 Jan 2008 19:52:01 -0000
 
+On Sunday 13 January 2008 08:38, Bean wrote:
+> Hi,
+>
+> any suggestion about this patch ? i would like to commit it soon.
 
---vtzGhvizbBRQ85DL
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+I am sorry that I forgot to reply.
 
+I would like to know how you intend to approach the following issues:
 
-This patch reimplements grub_exit() portably as a wrapper.  The exit
-client service is defined in IEEE-1275.
+- If you want to support, for example, an ecrypted and compressed file, in the 
+current implementation, each hook must try other hooks recursively. I believe 
+that this should be done at grub_file_open_ex rather than at every hook. Is 
+there any pitfall with this way?
 
-Anyway, just to be sure: Please, can someone test my patch to check it
-won't break on Apple, IBM... ?
+- There are some cases where the user wants to skip some decoding features 
+(i.e. decryptions and decompressions). For instance, gunzip does not make 
+sense for initrd, since the linux kernel performs this. But if the user uses 
+other compression algorithms (e.g. LZMA), GRUB must decompress it before 
+transferring control to the kernel. Or, in the case of Multiboot modules, an 
+OS image might want to keep compressed modules as they are, but have GRUB to 
+decrypt them, if they are encrypted. How does the user select which hooks 
+should be applied (from the viewpoint of UI)?
 
--- 
-Robert Millan
+Because your aim is quite broad (which is a good thing), I think we need to 
+consider possible use cases carefully, to make sure that the API is good 
+enough.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
-
---vtzGhvizbBRQ85DL
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="ieee1275_exit.diff"
-
-
-	* kern/powerpc/ieee1275/init.c (grub_exit): Reimplement as a wrapper
-	for grub_ieee1275_exit(), in order to improve portability.
-
---- ../../grub2/kern/powerpc/ieee1275/init.c	2008-01-03 23:43:46.000000000 +0100
-+++ ./kern/powerpc/ieee1275/init.c	2008-01-13 20:20:50.000000000 +0100
-@@ -55,10 +55,7 @@ grub_millisleep (grub_uint32_t ms)
- void
- grub_exit (void)
- {
--  /* Trap to Open Firmware.  */
--  asm ("trap");
--
--  for (;;);
-+  grub_ieee1275_exit ();
- }
- 
- /* Translate an OF filesystem path (separated by backslashes), into a GRUB
-
---vtzGhvizbBRQ85DL--
+Okuji
 
 
