@@ -1,41 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JE97W-0006eZ-3D
-	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 15:07:50 -0500
+	id 1JE9ES-0001Vq-GG
+	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 15:15:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JE97T-0006d9-Vt
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:07:48 -0500
+	id 1JE9EP-0001Ut-Qe
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:14:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JE97Q-0006ap-6k
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:07:47 -0500
+	id 1JE9EO-0001U3-5I
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:14:57 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JE97Q-0006am-0r
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:07:44 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JE9EO-0001Ty-0g
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:14:56 -0500
+Received: from mx1.apinc.org ([88.191.250.15] helo=smtp.apinc.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JE97N-0001gZ-MF
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:07:43 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JE97G-0006e1-O1
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 21:07:35 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JE95q-00060K-7a
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 21:06:06 +0100
-Date: Sun, 13 Jan 2008 21:06:06 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080113200606.GA23059@thorin>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="3MwIy2ne0vdjdPXF"
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] restrict parsing of `available'
+	(Exim 4.60) (envelope-from <jean-christophe.haessig@dianosis.org>)
+	id 1JE9EN-0002mi-LZ
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:14:55 -0500
+Received: from m14.net195-132-198.noos.fr ([195.132.198.14]
+	helo=[192.168.0.13])
+	by smtp.apinc.org with esmtpsa (TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <jean-christophe.haessig@dianosis.org>)
+	id 1JE98e-00031g-5U
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 21:09:10 +0100
+From: Jean-Christophe Haessig <jean-christophe.haessig@dianosis.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080113135259.GA28120@thorin>
+References: <1200146498.2903.13.camel@sycorax> <20080112150447.GA412@thorin>
+	<20080112151203.GA751@thorin> <1200173383.2930.14.camel@sycorax>
+	<20080112232628.GA21256@thorin> <1200183163.2930.21.camel@sycorax>
+	<20080113105746.GB22839@thorin> <1200226364.2893.15.camel@sycorax>
+	<20080113135259.GA28120@thorin>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-IlFZaL2ZkNItxe0dNuSv"
+Date: Sun, 13 Jan 2008 21:09:49 +0100
+Message-Id: <1200254989.4717.1.camel@sycorax>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.10.3 
+X-Scan-Signature: d3f9ad9ec17a9eaaccb49e33f7719b0e
+X-auth-smtp-user: jean-christophe.haessig@dianosis.org 
+X-abuse-contact: apinc-admins@apinc.org
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: (still ?) root on LVM problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,62 +53,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2008 20:07:48 -0000
+X-List-Received-Date: Sun, 13 Jan 2008 20:14:58 -0000
 
 
---3MwIy2ne0vdjdPXF
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--=-IlFZaL2ZkNItxe0dNuSv
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+Le dimanche 13 janvier 2008 =C3=A0 14:52 +0100, Robert Millan a =C3=A9crit =
+:
 
-Another patch for i386-ieee1275.  Again, I'd appreciate if someone can test
-it on PowerPC hardware.
+> What happens if you comment out the "must_embed =3D 1" line?
 
--- 
-Robert Millan
+orion:/test/grub2# /usr/local/sbin/grub-setup --verbose '(hd1)'
+grub-setup: info: prefix =3D /grub
+grub-setup: info: changing current directory to /dev/mapper
+grub-setup: info: getting the size of /boot/grub/boot.img
+grub-setup: info: reading /boot/grub/boot.img
+grub-setup: info: getting the size of /boot/grub/boot.img
+grub-setup: info: getting the size of /boot/grub/core.img
+grub-setup: info: reading /boot/grub/core.img
+grub-setup: info: getting the size of /boot/grub/core.img
+grub-setup: error: unknown device
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+--=20
+AVIS : Falsifier le contenu et usurper l'identit=C3=A9 des auteurs des cour=
+riers
+=C3=A9lectroniques =C3=A9tant simplissime, j'exhorte mes correspondants =C3=
+=A0 utiliser un
+logiciel de signature =C3=A9lectronique. Lire : http://openpgp.vie-privee.o=
+rg/
 
---3MwIy2ne0vdjdPXF
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="ieee1275_available_size.diff"
+--=-IlFZaL2ZkNItxe0dNuSv
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Ceci est une partie de message
+	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
 
-	* kern/powerpc/ieee1275/openfw.c (grub_available_iterate): Obtain
-	actual size of `available' from grub_ieee1275_get_property(), and
-	restrict parsing to that bound.
+iD8DBQBHinANv04Nz8dVki8RApNAAJ4qnCxa4DCQU/8i22yA0pEfu7Jr5ACfU4a8
+i+7v5/slNopVA8xFn4hpyIY=
+=2+IO
+-----END PGP SIGNATURE-----
 
-diff -urp grub2/kern/powerpc/ieee1275/openfw.c grub2.available/kern/powerpc/ieee1275/openfw.c
---- grub2/kern/powerpc/ieee1275/openfw.c	2007-12-30 09:52:05.000000000 +0100
-+++ grub2.available/kern/powerpc/ieee1275/openfw.c	2008-01-13 21:03:06.000000000 +0100
-@@ -141,6 +141,7 @@ grub_err_t grub_available_iterate (int (
-   grub_ieee1275_phandle_t root;
-   grub_ieee1275_phandle_t memory;
-   grub_uint32_t available[32];
-+  grub_size_t available_size;
-   int address_cells = 1;
-   int size_cells = 1;
-   unsigned int i;
-@@ -157,13 +158,14 @@ grub_err_t grub_available_iterate (int (
-     return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
- 		       "Couldn't find /memory node");
-   if (grub_ieee1275_get_property (memory, "available", available,
--				  sizeof available, 0))
-+				  sizeof available, &available_size))
-     return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
- 		       "Couldn't examine /memory/available property");
- 
-   /* Decode each entry and call `hook'.  */
-   i = 0;
--  while (i < sizeof (available))
-+  available_size /= sizeof (grub_uint32_t);
-+  while (i < available_size)
-     {
-       grub_uint64_t address;
-       grub_uint64_t size;
+--=-IlFZaL2ZkNItxe0dNuSv--
 
---3MwIy2ne0vdjdPXF--
 
 
