@@ -1,49 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JDqV4-0000fB-54
-	for mharc-grub-devel@gnu.org; Sat, 12 Jan 2008 19:14:54 -0500
+	id 1JDqYF-0002hB-EM
+	for mharc-grub-devel@gnu.org; Sat, 12 Jan 2008 19:18:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JDqV1-0000ev-Sw
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 19:14:51 -0500
+	id 1JDqYD-0002fd-JY
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 19:18:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JDqV0-0000ej-Bv
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 19:14:50 -0500
+	id 1JDqYC-0002dW-5W
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 19:18:09 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JDqV0-0000eg-6y
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 19:14:50 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JDqYB-0002dD-UI
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 19:18:07 -0500
+Received: from mx1.apinc.org ([88.191.250.15] helo=smtp.apinc.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JDqV0-0001Fi-4g
-	for grub-devel@gnu.org; Sat, 12 Jan 2008 19:14:50 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JDqUq-00089X-Sg
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 00:14:40 +0000
-Received: from adsl-69-234-217-53.dsl.irvnca.pacbell.net ([69.234.217.53])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sun, 13 Jan 2008 00:14:40 +0000
-Received: from wa1ter by adsl-69-234-217-53.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sun, 13 Jan 2008 00:14:40 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: walt <wa1ter@myrealbox.com>
-Date: Sat, 12 Jan 2008 16:14:38 -0800
-Organization: none
-Message-ID: <fmbl55$d9n$1@ger.gmane.org>
-References: <fkudco$440$1@ger.gmane.org>
-	<20071227100553.GB30225@thorin>	<fl0nlt$s1j$1@ger.gmane.org>
-	<20071230134643.GA21397@thorin>
+	(Exim 4.60) (envelope-from <jean-christophe.haessig@dianosis.org>)
+	id 1JDqYB-0001tD-IC
+	for grub-devel@gnu.org; Sat, 12 Jan 2008 19:18:08 -0500
+Received: from astrasbourg-251-1-54-106.w82-126.abo.wanadoo.fr
+	([82.126.140.106] helo=[192.168.1.10])
+	by smtp.apinc.org with esmtpsa (TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <jean-christophe.haessig@dianosis.org>)
+	id 1JDqRe-0004pq-Eo
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 01:11:25 +0100
+From: Jean-Christophe Haessig <jean-christophe.haessig@dianosis.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080112232628.GA21256@thorin>
+References: <1200146498.2903.13.camel@sycorax> <20080112150447.GA412@thorin>
+	<20080112151203.GA751@thorin> <1200173383.2930.14.camel@sycorax>
+	<20080112232628.GA21256@thorin>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-ma4V43pVVRUNQiMjHSk7"
+Date: Sun, 13 Jan 2008 01:12:42 +0100
+Message-Id: <1200183163.2930.21.camel@sycorax>
 Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-217-53.dsl.irvnca.pacbell.net
-User-Agent: Thunderbird 3.0a1pre (X11/2008011207)
-In-Reply-To: <20071230134643.GA21397@thorin>
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: ata.mod hangs (Re: Some grub2 problems/questions)
+X-Mailer: Evolution 2.10.3 
+X-Scan-Signature: 15e453e5bdc9aade4c72e626fb3019ee
+X-auth-smtp-user: jean-christophe.haessig@dianosis.org 
+X-abuse-contact: apinc-admins@apinc.org
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: (still ?) root on LVM problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,46 +51,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2008 00:14:52 -0000
+X-List-Received-Date: Sun, 13 Jan 2008 00:18:10 -0000
 
-Robert Millan wrote:
-> On Thu, Dec 27, 2007 at 09:33:58AM -0800, walt wrote:
->>>> The other Athlon machine has one PATA drive on a VIA 8235 controller
->>>> and one SATA drive on a Promise controller.  This machine makes it
->>>> through grub_ata_dumpinfo for both disks but then it hangs forever
->>>> without printing anything else.
->>> Could you re-run this part with `debug' variable set to `ata'
->>> ("set debug=ata", then "insmod ata") and see what's the last thing
->>> printed ?
->> Ah, I didn't notice before that grub2 only recognizes the PATA drive
->> and the cd-burner on the PATA controller.  Grub2 stops dumping
->> info after the cd-burner and never gets to the SATA disk on the
->> Promise controller.  The Promise controller is built into the mobo
->> and the BIOS recognizes it and will boot from it, but the ata module
->> in grub2 will not.  Would this explain why grub2 hangs?
->>
->> I should mention that I've never installed grub2 because I don't
->> really want it on my boot record yet.  I build the grub2 image using
->> ./grub-mkimage -d . -o mygrub *.mod (as I read on the wiki) and then
->> use old grub to load grub2.  I loaded ata.mod by accident because I'm
->> too lazy to type all of those module names :o)  I certainly don't
->> mind testing and debugging the ata module, though, if I can be of
->> any help to you.
->
-> Thank you.  Marco knows the ATA side of things better, although he's a bit
-> busy lately.  Let's see if he picks up on this...
->
 
-I'm happy to report that the ata module no longer hangs as I described
-above.  I'm guessing (just a guess) that this commit fixed it:
+--=-ma4V43pVVRUNQiMjHSk7
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-2008-01-10  Robert Millan  <rmh@aybabtu.com>
-     * kern/device.c (grub_device_iterate): Do not abort device iteration
-       when one of the devices cannot be opened.
+Le dimanche 13 janvier 2008 =C3=A0 00:26 +0100, Robert Millan a =C3=A9crit =
+:
 
-Unfortunately, ata.mod still doesn't recognize the disk on the Promise
-sata controller.  But, that's expected at this point?
+> Try re-running grub-setup with verbose flag on, and see what it prints.
 
+orion:/test/grub2# /usr/local/sbin/grub-setup --verbose '(hd1)'
+grub-setup: info: prefix =3D /grub
+grub-setup: info: changing current directory to /dev/mapper
+grub-setup: info: getting the size of /boot/grub/boot.img
+grub-setup: info: reading /boot/grub/boot.img
+grub-setup: info: getting the size of /boot/grub/boot.img
+grub-setup: info: getting the size of /boot/grub/core.img
+grub-setup: info: reading /boot/grub/core.img
+grub-setup: info: getting the size of /boot/grub/core.img
+grub-setup: info: the size of hd1 is 40088160
+grub-setup: info: setting the root device to `vg0-boot'
+grub-setup: info: opening the device `/dev/hdc'
+grub-setup: info: will embed the core image into after the MBR
+grub-setup: info: dos partition is -2, bsd partition is -2, prefix is
+(vg0-boot)/grub
+grub-setup: info: opening the device `/dev/hdc'
+grub-setup: info: opening the device `/dev/hdc'
+grub-setup: info: opening the device `/dev/hdc'
+grub-setup: info: opening the device `/dev/hdc'
+
+What is this stuff about dos and bsd partitions ? There are no dos nor
+bsd partitions on that disk.
+Grub-setup states that it "will embed the core image into after the
+MBR", which I believe is bad, since the lvm data is here.
+
+Thanks,
+JC
+
+--=20
+AVIS : Falsifier le contenu et usurper l'identit=C3=A9 des auteurs des cour=
+riers
+=C3=A9lectroniques =C3=A9tant simplissime, j'exhorte mes correspondants =C3=
+=A0 utiliser un
+logiciel de signature =C3=A9lectronique. Lire : http://openpgp.vie-privee.o=
+rg/
+
+--=-ma4V43pVVRUNQiMjHSk7
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Ceci est une partie de message
+	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQBHiVd6v04Nz8dVki8RAnrkAKDZIjAcFsOruq2waxU4zkotGyxMxgCgxaGr
+ls7bLfyOjkN7+NsOCKqrIfM=
+=ZCkJ
+-----END PGP SIGNATURE-----
+
+--=-ma4V43pVVRUNQiMjHSk7--
 
 
 
