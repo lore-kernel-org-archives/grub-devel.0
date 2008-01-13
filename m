@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JE8xo-0008Ay-7q
-	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 14:57:48 -0500
+	id 1JE97W-0006eZ-3D
+	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 15:07:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JE8xm-0008Af-BW
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:57:46 -0500
+	id 1JE97T-0006d9-Vt
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:07:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JE8xk-0008AT-W6
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:57:45 -0500
+	id 1JE97Q-0006ap-6k
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:07:47 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JE8xk-0008AQ-Qo
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:57:44 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JE8xk-00006j-Ks
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 14:57:44 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 69B773EB24
-	for <grub-devel@gnu.org>; Sun, 13 Jan 2008 21:03:08 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 13 Jan 2008 20:57:43 +0100
-User-Agent: KMail/1.9.4
-References: <20080108115758.GA4270@thorin> <1199915993.14851.1.camel@dv>
-	<87bq7pha7e.fsf@xs4all.nl>
-In-Reply-To: <87bq7pha7e.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JE97Q-0006am-0r
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:07:44 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JE97N-0001gZ-MF
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 15:07:43 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JE97G-0006e1-O1
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 21:07:35 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JE95q-00060K-7a
+	for grub-devel@gnu.org; Sun, 13 Jan 2008 21:06:06 +0100
+Date: Sun, 13 Jan 2008 21:06:06 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20080113200606.GA23059@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="3MwIy2ne0vdjdPXF"
 Content-Disposition: inline
-Message-Id: <200801132057.43222.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: revision control of `configure'
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] restrict parsing of `available'
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,31 +48,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2008 19:57:46 -0000
+X-List-Received-Date: Sun, 13 Jan 2008 20:07:48 -0000
 
-On Sunday 13 January 2008 19:06, Marco Gerards wrote:
-> Pavel Roskin <proski@gnu.org> writes:
-> > On Tue, 2008-01-08 at 12:57 +0100, Robert Millan wrote:
-> >> http://cvs.savannah.gnu.org/viewvc/grub2/configure?root=grub&view=log
-> >>
-> >> Does it make sense to keep `configure' under revision control?  Almost
-> >> every commit for unrelated things tends to change the whole thing.
-> >
-> > I suggested it in the days of GRUB 1 but my suggestion didn't get any
-> > support.
->
-> Personally, I do not care much.  It's annoying to make sure unwanted
-> changed slip in.  I have no strong opinion, but would prefer it is not
-> under revision control.
 
-We should keep it. The concept is that the user should be able to build and 
-test the trunk without installing too many development tools.
+--3MwIy2ne0vdjdPXF
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Nowadays, we don't use any cutting-edge features, so this might be not that 
-important. But when we used Automake in GRUB Legacy, we had to deploy some 
-features present only in newer versions of Automake, so the version 
-requirement was very severe. This made the lives of testers uncomfortable.
 
-Okuji
+Another patch for i386-ieee1275.  Again, I'd appreciate if someone can test
+it on PowerPC hardware.
+
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
+
+--3MwIy2ne0vdjdPXF
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="ieee1275_available_size.diff"
+
+
+	* kern/powerpc/ieee1275/openfw.c (grub_available_iterate): Obtain
+	actual size of `available' from grub_ieee1275_get_property(), and
+	restrict parsing to that bound.
+
+diff -urp grub2/kern/powerpc/ieee1275/openfw.c grub2.available/kern/powerpc/ieee1275/openfw.c
+--- grub2/kern/powerpc/ieee1275/openfw.c	2007-12-30 09:52:05.000000000 +0100
++++ grub2.available/kern/powerpc/ieee1275/openfw.c	2008-01-13 21:03:06.000000000 +0100
+@@ -141,6 +141,7 @@ grub_err_t grub_available_iterate (int (
+   grub_ieee1275_phandle_t root;
+   grub_ieee1275_phandle_t memory;
+   grub_uint32_t available[32];
++  grub_size_t available_size;
+   int address_cells = 1;
+   int size_cells = 1;
+   unsigned int i;
+@@ -157,13 +158,14 @@ grub_err_t grub_available_iterate (int (
+     return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
+ 		       "Couldn't find /memory node");
+   if (grub_ieee1275_get_property (memory, "available", available,
+-				  sizeof available, 0))
++				  sizeof available, &available_size))
+     return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
+ 		       "Couldn't examine /memory/available property");
+ 
+   /* Decode each entry and call `hook'.  */
+   i = 0;
+-  while (i < sizeof (available))
++  available_size /= sizeof (grub_uint32_t);
++  while (i < available_size)
+     {
+       grub_uint64_t address;
+       grub_uint64_t size;
+
+--3MwIy2ne0vdjdPXF--
 
 
