@@ -1,46 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEAf6-0002Go-OK
-	for mharc-grub-devel@gnu.org; Sun, 13 Jan 2008 16:46:36 -0500
+	id 1JEQ2w-0000iH-Nj
+	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2008 09:12:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEAf4-0002GV-FI
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 16:46:34 -0500
+	id 1JEQ2u-0000i9-G0
+	for grub-devel@gnu.org; Mon, 14 Jan 2008 09:12:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEAf2-0002GF-It
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 16:46:33 -0500
+	id 1JEQ2t-0000hs-12
+	for grub-devel@gnu.org; Mon, 14 Jan 2008 09:12:12 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEAf2-0002GC-Du
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 16:46:32 -0500
-Received: from mx1.apinc.org ([88.191.250.15] helo=smtp.apinc.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEQ2s-0000hp-Ql
+	for grub-devel@gnu.org; Mon, 14 Jan 2008 09:12:10 -0500
+Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <jean-christophe.haessig@dianosis.org>)
-	id 1JEAf1-0002DQ-UC
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 16:46:32 -0500
-Received: from m14.net195-132-198.noos.fr ([195.132.198.14]
-	helo=[192.168.0.13])
-	by smtp.apinc.org with esmtpsa (TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <jean-christophe.haessig@dianosis.org>)
-	id 1JEAO0-0000S3-Ri
-	for grub-devel@gnu.org; Sun, 13 Jan 2008 22:28:57 +0100
-From: Jean-Christophe Haessig <jean-christophe.haessig@dianosis.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1200254989.4717.1.camel@sycorax>
-References: <1200146498.2903.13.camel@sycorax> <20080112150447.GA412@thorin>
-	<20080112151203.GA751@thorin> <1200173383.2930.14.camel@sycorax>
-	<20080112232628.GA21256@thorin> <1200183163.2930.21.camel@sycorax>
-	<20080113105746.GB22839@thorin> <1200226364.2893.15.camel@sycorax>
-	<20080113135259.GA28120@thorin>  <1200254989.4717.1.camel@sycorax>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-/AQtYdbh/wBSf2AYl17N"
-Date: Sun, 13 Jan 2008 22:29:52 +0100
-Message-Id: <1200259792.4717.11.camel@sycorax>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.10.3 
-X-Scan-Signature: 9c071ed4f7a757796800ae9e0536c796
-X-auth-smtp-user: jean-christophe.haessig@dianosis.org 
-X-abuse-contact: apinc-admins@apinc.org
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: (still ?) root on LVM problems
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEQ2s-0001xn-NW
+	for grub-devel@gnu.org; Mon, 14 Jan 2008 09:12:10 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEQ2j-0002pO-81
+	for grub-devel@gnu.org; Mon, 14 Jan 2008 15:12:03 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JEQ11-00076e-53
+	for grub-devel@gnu.org; Mon, 14 Jan 2008 15:10:15 +0100
+Date: Mon, 14 Jan 2008 15:10:15 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20080114141015.GA27293@thorin>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="dDRMvlgZJXvWKvBx"
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] fix flickering timeout message for slow terminals (gfxterm)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,53 +48,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Jan 2008 21:46:34 -0000
+X-List-Received-Date: Mon, 14 Jan 2008 14:12:13 -0000
 
 
---=-/AQtYdbh/wBSf2AYl17N
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+--dDRMvlgZJXvWKvBx
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Le dimanche 13 janvier 2008 =C3=A0 21:09 +0100, Jean-Christophe Haessig a
-=C3=A9crit :
-> Le dimanche 13 janvier 2008 =C3=A0 14:52 +0100, Robert Millan a =C3=A9cri=
-t :
->=20
-> > What happens if you comment out the "must_embed =3D 1" line?
->=20
-> orion:/test/grub2# /usr/local/sbin/grub-setup --verbose '(hd1)'
-[=E2=80=A6]
-> grub-setup: error: unknown device
 
-I looked for where the error came from (kern/device.c) and
-printf'ed the device name : vgT-boot, which is the name
-of the logical volume containing /boot for my tests.
-Of course, this is no physical device Grub can make use of=E2=80=A6
+As subject says.  Based on suggestions from Vesa.
 
-JC
+-- 
+Robert Millan
 
---=20
-AVIS : Falsifier le contenu et usurper l'identit=C3=A9 des auteurs des cour=
-riers
-=C3=A9lectroniques =C3=A9tant simplissime, j'exhorte mes correspondants =C3=
-=A0 utiliser un
-logiciel de signature =C3=A9lectronique. Lire : http://openpgp.vie-privee.o=
-rg/
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
---=-/AQtYdbh/wBSf2AYl17N
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Ceci est une partie de message
-	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
+--dDRMvlgZJXvWKvBx
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="flickering_timeout.diff"
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
 
-iD8DBQBHioLQv04Nz8dVki8RAh0IAJ9SKkm3ovtZwhALXWAxeONBaTCv5QCeK1Vr
-vaD0HWOpSjy+2b+kNMkPgdY=
-=Da/l
------END PGP SIGNATURE-----
+	* normal/menu.c (run_menu): Move timeout message to a separate
+	(local) function, print_timeout().  Use print_timeout() once during
+	initial draw to print the whole message, and again in every clock
+	tick to update only the number of seconds.
 
---=-/AQtYdbh/wBSf2AYl17N--
+diff -x '*~' -x configure -x config.h.in -urp grub2/normal/menu.c test/normal/menu.c
+--- grub2/normal/menu.c	2008-01-05 13:10:28.000000000 +0100
++++ test/normal/menu.c	2008-01-14 14:55:16.000000000 +0100
+@@ -314,6 +314,20 @@ run_menu (grub_menu_t menu, int nested)
+   int first, offset;
+   unsigned long saved_time;
+   int default_entry;
++  int timeout;
++
++  auto void print_timeout (int);
++  void print_timeout (int second_stage)
++    {
++      char *prelude = "   The highlighted entry will be booted automatically in";
++
++      grub_gotoxy (second_stage ? grub_strlen (prelude) : 0, GRUB_TERM_HEIGHT - 3);
++      /* NOTE: Do not remove the trailing space characters.
++         They are required to clear the line.  */
++      grub_printf ("%s %ds.    ", second_stage ? "" : prelude, timeout);
++      grub_gotoxy (GRUB_TERM_CURSOR_X, GRUB_TERM_FIRST_ENTRY_Y + offset);
++      grub_refresh ();
++    };
+   
+   first = 0;
+   
+@@ -340,11 +354,14 @@ run_menu (grub_menu_t menu, int nested)
+   print_entries (menu, first, offset);
+   grub_refresh ();
+ 
++  timeout = get_timeout ();
++
++  if (timeout > 0)
++    print_timeout (0);
++
+   while (1)
+     {
+       int c;
+-      int timeout;
+-
+       timeout = get_timeout ();
+       
+       if (timeout > 0)
+@@ -357,16 +374,8 @@ run_menu (grub_menu_t menu, int nested)
+ 	      timeout--;
+ 	      set_timeout (timeout);
+ 	      saved_time = current_time;
++	      print_timeout (1);
+ 	    }
+-	  
+-	  grub_gotoxy (0, GRUB_TERM_HEIGHT - 3);
+-	  /* NOTE: Do not remove the trailing space characters.
+-	     They are required to clear the line.  */
+-	  grub_printf ("\
+-   The highlighted entry will be booted automatically in %d s.    ",
+-		       timeout);
+-	  grub_gotoxy (GRUB_TERM_CURSOR_X, GRUB_TERM_FIRST_ENTRY_Y + offset);
+-	  grub_refresh ();
+ 	}
+ 
+       if (timeout == 0)
 
+--dDRMvlgZJXvWKvBx--
 
 
