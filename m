@@ -1,49 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JESId-0004KI-Cp
-	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2008 11:36:35 -0500
+	id 1JESr8-0003dI-QQ
+	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2008 12:12:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JESIa-0004JB-Ox
-	for grub-devel@gnu.org; Mon, 14 Jan 2008 11:36:32 -0500
+	id 1JESr7-0003dD-Vn
+	for grub-devel@gnu.org; Mon, 14 Jan 2008 12:12:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JESIW-0004IE-Js
-	for grub-devel@gnu.org; Mon, 14 Jan 2008 11:36:31 -0500
+	id 1JESr5-0003co-2P
+	for grub-devel@gnu.org; Mon, 14 Jan 2008 12:12:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JESIW-0004IB-H5
-	for grub-devel@gnu.org; Mon, 14 Jan 2008 11:36:28 -0500
-Received: from py-out-1112.google.com ([64.233.166.176])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JESr4-0003cl-Oy
+	for grub-devel@gnu.org; Mon, 14 Jan 2008 12:12:10 -0500
+Received: from py-out-1112.google.com ([64.233.166.182])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JESIV-0008Qp-W0
-	for grub-devel@gnu.org; Mon, 14 Jan 2008 11:36:28 -0500
-Received: by py-out-1112.google.com with SMTP id u52so2379162pyb.1
-	for <grub-devel@gnu.org>; Mon, 14 Jan 2008 08:36:26 -0800 (PST)
+	(envelope-from <bean123ch@gmail.com>) id 1JESr4-0008Fp-5r
+	for grub-devel@gnu.org; Mon, 14 Jan 2008 12:12:10 -0500
+Received: by py-out-1112.google.com with SMTP id u52so2391777pyb.1
+	for <grub-devel@gnu.org>; Mon, 14 Jan 2008 09:12:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=H4XOz26DptTtJ7bCePmK8DxxDN6sz3saWZaATn7ybeY=;
-	b=o1LjtmilqtPRw9hwmMoDeMtHMz43r6sEpz0fAn10a1EpTqcqg3LhIcksoips1y0mUhCvh8SHaxI7E3lsPdD5rGui9xzH7e3mU1DPQEOFG5c14OOdBwe0KBqWXFfBHNEhUokq+nx3EB4z2rKOqTREraHds1wV7TGHTV3hkUb0dJw=
+	bh=mRZjTVTSIWpcKHVUsqGiJrRtZVIgonVm+0nzJBbdciA=;
+	b=rf6GiZ4/82G6oTwXHe21kbNw0+AgH7jeTTWX4C4nWsmruDp0zgkSi2rqUZ4eN0WSNbfRH6H5um1lbqhaYdGKP0VGmnR1v6vT3zhV5O0xy9gOoCoeKuoPI2/aDxIci9bH73nGI7OUcXDGS/FXVEjPupTVBqk+a/03eE2XQ/gQzh8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=NH6tEkIDJUn0wnqucUyI7e9Lk90wo+w6vC9VXcIdLMfys3LSxzwxmVs7NwCYIWj2//RJl404gPxI6Qp8XFtYk9YdnC0kWJP60cCf5b7Ud5ja9L5pYvxQuDSOBmMZunGo5StTVjKhdu+HJwO236oJN1Y2pVzme8iZggaM3TSRmKw=
-Received: by 10.35.91.1 with SMTP id t1mr7980526pyl.5.1200328586399;
-	Mon, 14 Jan 2008 08:36:26 -0800 (PST)
-Received: by 10.35.76.20 with HTTP; Mon, 14 Jan 2008 08:36:26 -0800 (PST)
-Message-ID: <ca0f59980801140836m429c1db6r9026b49dfb936a51@mail.gmail.com>
-Date: Tue, 15 Jan 2008 00:36:26 +0800
+	b=MzgS3xgve1qdkkgWJdgvOuKURYXuFoIkZwijDnDyXOMZWzQTSN3s4ObGQ1UOfwgKzW+unN69y2ZLy4/YCX9XZpfB7Vs0LmjygPEm2fgIbJ+GNTGHzXcqCFkzZ8b4F9ev1P8otk6l8ZRvwkWkJgyxQRJLeO1iWvjHJVWcexhuMcg=
+Received: by 10.35.27.1 with SMTP id e1mr8030317pyj.1.1200330725795;
+	Mon, 14 Jan 2008 09:12:05 -0800 (PST)
+Received: by 10.35.76.20 with HTTP; Mon, 14 Jan 2008 09:12:05 -0800 (PST)
+Message-ID: <ca0f59980801140912o56231ba1m370624854d132039@mail.gmail.com>
+Date: Tue, 15 Jan 2008 01:12:05 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <874pdhh920.fsf@xs4all.nl>
+In-Reply-To: <ca0f59980801112145o7dd6de5fy3972092ad201080b@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <ca0f59980801090921x7403159fjd40f89f4e272574d@mail.gmail.com>
-	<ca0f59980801090956r42856cfbjdc657d1cc4521d84@mail.gmail.com>
-	<47852F7C.6030407@nic.fi>
-	<ca0f59980801100212w1de85abap7886d925e1998f41@mail.gmail.com>
-	<ca0f59980801120051k33abcf07wc7c387dde7dfa718@mail.gmail.com>
-	<ca0f59980801130049w7f3ab6f9rfe17821510424d6e@mail.gmail.com>
-	<874pdhh920.fsf@xs4all.nl>
+References: <ca0f59980801111514r7198c934h2b6bafd1465bb4f@mail.gmail.com>
+	<ca0f59980801112145o7dd6de5fy3972092ad201080b@mail.gmail.com>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] jpeg image reader
+Subject: Re: [PATCH] PNG image reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,60 +51,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Jan 2008 16:36:32 -0000
+X-List-Received-Date: Mon, 14 Jan 2008 17:12:14 -0000
 
-On Jan 14, 2008 2:31 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> > /*
-> >  *  GRUB  --  GRand Unified Bootloader
-> >  *  Copyright (C) 2008  Free Software Foundation, Inc.
->
-> Did you write all the code yourself?
+Hi,
 
-yes, but i take some code segment from Independent JPEG Group's
-implementation, such as idct transformation and ycrcb -> rgb
-conversion.
-
-> > static grub_uint8_t
-> > get_byte (struct grub_jpeg_data *data)
->
-> How about jpeg_get_byte or so?  Or even add grub_.  I have the feeling
-> this will clash someday.
-
-done.
-
-> >   id = get_byte (data);
-> >   ac = (id >> 4);
-> >   id &= 0xF;
-> >   if (id > 1)
-> >     {
-> >       grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: too many huffman table");
-> >       grub_longjmp (data->jumper, 1);
-> >     }
->
-> How many are normally supported?  Max 4, IIRC?
-
-yes, 2 dc and 2 ac table.
-
-> >   n = 0;
-> >   for (i = 0; i < 16; i++)
-> >     n += count[i];
->
-> What does this do?
-
-it sums up the number of huff codes of length 1 to 16.
-
-> >       ss = get_byte (data);
-> >       if (!id)
-> >       {
-> >         data->vs = ss & 0xF;
-> >         data->hs = ss >> 4;
->
-> What's ss, vs, hs?
-
-ss is sampling factor, vs is vertical sampling, hs is horizontal
-sampling, i add comment in the source.
-
-please remind me if something is left out.
+remove longjmp, also add grub_png prefix to function names.
 
 /*
  *  GRUB  --  GRand Unified Bootloader
@@ -138,745 +84,684 @@ please remind me if something is left out.
 #include <grub/arg.h>
 #include <grub/file.h>
 
-/* Uncomment following define to enable JPEG debug.  */
-//#define JPEG_DEBUG
+/* Uncomment following define to enable PNG debug.  */
+//#define PNG_DEBUG
 
-#define JPEG_ESC_CHAR		0xFF
+#define PNG_COLOR_MASK_PALETTE    1
+#define PNG_COLOR_MASK_COLOR      2
+#define PNG_COLOR_MASK_ALPHA      4
 
-#define JPEG_SAMPLING_1x1	0x11
+#define PNG_COLOR_TYPE_GRAY 0
+#define PNG_COLOR_TYPE_PALETTE  (PNG_COLOR_MASK_COLOR | PNG_COLOR_MASK_PALETTE)
+#define PNG_COLOR_TYPE_RGB        (PNG_COLOR_MASK_COLOR)
+#define PNG_COLOR_TYPE_RGB_ALPHA  (PNG_COLOR_MASK_COLOR | PNG_COLOR_MASK_ALPHA)
+#define PNG_COLOR_TYPE_GRAY_ALPHA (PNG_COLOR_MASK_ALPHA)
+#define PNG_COLOR_TYPE_RGBA  PNG_COLOR_TYPE_RGB_ALPHA
+#define PNG_COLOR_TYPE_GA  PNG_COLOR_TYPE_GRAY_ALPHA
 
-typedef enum
-{				/* JPEG marker codes  */
-  M_SOF0 = 0xc0,
-  M_SOF1 = 0xc1,
-  M_SOF2 = 0xc2,
-  M_SOF3 = 0xc3,
+#define PNG_COMPRESSION_TYPE_BASE 0	/* Deflate method 8, 32K window  */
 
-  M_SOF5 = 0xc5,
-  M_SOF6 = 0xc6,
-  M_SOF7 = 0xc7,
+#define PNG_FILTER_TYPE_BASE      0	/* Single row per-byte filtering  */
 
-  M_JPG = 0xc8,
-  M_SOF9 = 0xc9,
-  M_SOF10 = 0xca,
-  M_SOF11 = 0xcb,
+#define PNG_INTERLACE_NONE        0	/* Non-interlaced image  */
+#define PNG_INTERLACE_ADAM7       1	/* Adam7 interlacing  */
 
-  M_SOF13 = 0xcd,
-  M_SOF14 = 0xce,
-  M_SOF15 = 0xcf,
+#define PNG_FILTER_VALUE_NONE  0
+#define PNG_FILTER_VALUE_SUB   1
+#define PNG_FILTER_VALUE_UP    2
+#define PNG_FILTER_VALUE_AVG   3
+#define PNG_FILTER_VALUE_PAETH 4
+#define PNG_FILTER_VALUE_LAST  5
 
-  M_DHT = 0xc4,
+#define Z_DEFLATED	8
 
-  M_DAC = 0xcc,
+#define Z_FLAG_DICT	32
 
-  M_RST0 = 0xd0,
-  M_RST1 = 0xd1,
-  M_RST2 = 0xd2,
-  M_RST3 = 0xd3,
-  M_RST4 = 0xd4,
-  M_RST5 = 0xd5,
-  M_RST6 = 0xd6,
-  M_RST7 = 0xd7,
+#define INFLATE_STORED	0
+#define INFLATE_FIXED	1
+#define INFLATE_DYNAMIC	2
 
-  M_SOI = 0xd8,
-  M_EOI = 0xd9,
-  M_SOS = 0xda,
-  M_DQT = 0xdb,
-  M_DNL = 0xdc,
-  M_DRI = 0xdd,
-  M_DHP = 0xde,
-  M_EXP = 0xdf,
+#define WSIZE	0x8000
 
-  M_APP0 = 0xe0,
-  M_APP1 = 0xe1,
-  M_APP2 = 0xe2,
-  M_APP3 = 0xe3,
-  M_APP4 = 0xe4,
-  M_APP5 = 0xe5,
-  M_APP6 = 0xe6,
-  M_APP7 = 0xe7,
-  M_APP8 = 0xe8,
-  M_APP9 = 0xe9,
-  M_APP10 = 0xea,
-  M_APP11 = 0xeb,
-  M_APP12 = 0xec,
-  M_APP13 = 0xed,
-  M_APP14 = 0xee,
-  M_APP15 = 0xef,
+#define CHUNK_IHDR	0x49484452
+#define CHUNK_IDAT	0x49444154
+#define CHUNK_IEND	0x49454e44
 
-  M_JPG0 = 0xf0,
-  M_JPG13 = 0xfd,
-  M_COM = 0xfe,
+struct huff_table
+{
+  int *values, *maxval, *offset;
+  int num_values, max_length;
+};
 
-  M_TEM = 0x01,
-
-  M_ERROR = 0x100
-} jpeg_marker_t;
-
-typedef int jpeg_data_unit_t[64];
-
-struct grub_jpeg_data
+struct grub_png_data
 {
   grub_file_t file;
   struct grub_video_bitmap **bitmap;
 
-  int image_width;
-  int image_height;
+  int bit_count, bit_save;
 
-  grub_uint8_t *huff_value[4];
-  int huff_offset[4][16];
-  int huff_maxval[4][16];
+  int image_width, image_height;
 
-  grub_uint8_t quan_table[2][64];
-  int comp_index[3][3];
+  int bpp;
 
-  jpeg_data_unit_t ydu[4];
-  jpeg_data_unit_t crdu;
-  jpeg_data_unit_t cbdu;
+  int inside_idat, idat_remain;
 
-  int crr_tab[256], cbb_tab[256], crg_tab[256], cbg_tab[256];
+  int code_values[286];
+  int code_maxval[16];
+  int code_offset[16];
 
-  int vs, hs;
+  int dist_values[30];
+  int dist_maxval[16];
+  int dist_offset[16];
 
-  int dc_value[3];
+  struct huff_table code_table;
+  struct huff_table dist_table;
 
-  int bit_mask, bit_save;
+  grub_uint8_t slide[WSIZE];
+  int wp;
+
+  grub_uint8_t *cur_rgb;
+
+  int cur_colume, cur_filter, first_line;
 };
 
+static grub_uint32_t
+grub_png_get_dword (struct grub_png_data *data)
+{
+  grub_uint32_t r;
+
+  r = 0;
+  grub_file_read (data->file, (char *) &r, sizeof (grub_uint32_t));
+
+  return grub_be_to_cpu32 (r);
+}
+
 static grub_uint8_t
-grub_jpeg_get_byte (struct grub_jpeg_data *data)
+grub_png_get_byte (struct grub_png_data *data)
 {
   grub_uint8_t r;
+
+  if ((data->inside_idat) && (data->idat_remain == 0))
+    {
+      grub_uint32_t len, type;
+
+      do
+	{
+	  grub_png_get_dword (data);	/* skip crc checksum  */
+	  len = grub_png_get_dword (data);
+	  type = grub_png_get_dword (data);
+	  if (type != CHUNK_IDAT)
+	    {
+	      grub_error (GRUB_ERR_BAD_FILE_TYPE,
+			  "png: unexpected end of data");
+	      return 0;
+	    }
+	}
+      while (len == 0);
+      data->idat_remain = len;
+    }
 
   r = 0;
   grub_file_read (data->file, (char *) &r, 1);
 
+  if (data->inside_idat)
+    data->idat_remain--;
+
   return r;
 }
 
-static grub_uint16_t
-grub_jpeg_get_word (struct grub_jpeg_data *data)
-{
-  grub_uint16_t r;
-
-  r = 0;
-  grub_file_read (data->file, (char *) &r, sizeof (grub_uint16_t));
-
-  return grub_be_to_cpu16 (r);
-}
-
 static int
-grub_jpeg_get_bit (struct grub_jpeg_data *data)
+grub_png_get_bits (struct grub_png_data *data, int num)
 {
-  int ret;
+  int code, shift;
 
-  if (data->bit_mask == 0)
+  if (data->bit_count == 0)
     {
-      data->bit_save = grub_jpeg_get_byte (data);
-      if (data->bit_save == JPEG_ESC_CHAR)
-	{
-	  if (grub_jpeg_get_byte (data) != 0)
-	    {
-	      grub_error (GRUB_ERR_BAD_FILE_TYPE,
-			  "jpeg: invalid 0xFF in data stream");
-	      return 0;
-	    }
-	}
-      data->bit_mask = 0x80;
+      data->bit_save = grub_png_get_byte (data);
+      data->bit_count = 8;
     }
 
-  ret = ((data->bit_save & data->bit_mask) != 0);
-  data->bit_mask >>= 1;
-  return ret;
+  code = 0;
+  shift = 0;
+  while (grub_errno == 0)
+    {
+      int n;
+
+      n = data->bit_count;
+      if (n > num)
+	n = num;
+
+      code += (int) (data->bit_save & ((1 << n) - 1)) << shift;
+      num -= n;
+      if (!num)
+	{
+	  data->bit_count -= n;
+	  data->bit_save >>= n;
+	  break;
+	}
+
+      shift += n;
+
+      data->bit_save = grub_png_get_byte (data);
+      data->bit_count = 8;
+    }
+
+  return code;
 }
 
-static int
-grub_jpeg_get_number (struct grub_jpeg_data *data, int num)
+static grub_err_t
+grub_png_decode_image_header (struct grub_png_data *data)
 {
-  int value, i, msb;
+  int color_type;
 
-  if (num == 0)
-    return 0;
+  data->image_width = grub_png_get_dword (data);
+  data->image_height = grub_png_get_dword (data);
 
-  msb = value = grub_jpeg_get_bit (data);
-  for (i = 1; i < num; i++)
-    value = (value << 1) + (grub_jpeg_get_bit (data) != 0);
-  if (!msb)
-    value += 1 - (1 << num);
+  if ((!data->image_height) || (!data->image_width))
+    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "png: invalid image size");
 
-  return value;
+  if (grub_png_get_byte (data) != 8)
+    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "png: bit depth must be 8");
+
+  color_type = grub_png_get_byte (data);
+  if (color_type == PNG_COLOR_TYPE_RGB)
+    {
+      if (grub_video_bitmap_create (data->bitmap, data->image_width,
+				    data->image_height,
+				    GRUB_VIDEO_BLIT_FORMAT_R8G8B8))
+	return grub_errno;
+      data->bpp = 3;
+    }
+  else if (color_type == PNG_COLOR_TYPE_RGBA)
+    {
+      if (grub_video_bitmap_create (data->bitmap, data->image_width,
+				    data->image_height,
+				    GRUB_VIDEO_BLIT_FORMAT_R8G8B8A8))
+	return grub_errno;
+      data->bpp = 4;
+    }
+  else
+    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
+		       "png: color type not supported");
+
+  data->cur_rgb = (*data->bitmap)->data;
+  data->cur_colume = 0;
+  data->first_line = 1;
+
+  if (grub_png_get_byte (data) != PNG_COMPRESSION_TYPE_BASE)
+    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
+		       "png: compression method not supported");
+
+  if (grub_png_get_byte (data) != PNG_FILTER_TYPE_BASE)
+    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
+		       "png: filter method not supported");
+
+  if (grub_png_get_byte (data) != PNG_INTERLACE_NONE)
+    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
+		       "png: interlace method not supported");
+
+  grub_png_get_dword (data);	/* skip crc checksum  */
+
+  return grub_errno;
+}
+
+static grub_uint8_t bitorder[] = {	/* Order of the bit length code lengths  */
+  16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15
+};
+
+static int cplens[] = {		/* Copy lengths for literal codes 257..285  */
+  3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31,
+  35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258, 0, 0
+};
+
+static grub_uint8_t cplext[] = {	/* Extra bits for literal codes 257..285  */
+  0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2,
+  3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0, 99, 99
+};				/* 99==invalid  */
+
+static int cpdist[] = {		/* Copy offsets for distance codes 0..29  */
+  1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193,
+  257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145,
+  8193, 12289, 16385, 24577
+};
+
+static grub_uint8_t cpdext[] = {	/* Extra bits for distance codes  */
+  0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6,
+  7, 7, 8, 8, 9, 9, 10, 10, 11, 11,
+  12, 12, 13, 13
+};
+
+static void
+grub_png_init_huff_table (struct huff_table *ht, int cur_maxlen,
+			  int *cur_values, int *cur_maxval, int *cur_offset)
+{
+  ht->values = cur_values;
+  ht->maxval = cur_maxval;
+  ht->offset = cur_offset;
+  ht->num_values = 0;
+  ht->max_length = cur_maxlen;
+  grub_memset (cur_maxval, 0, sizeof (int) * cur_maxlen);
+}
+
+static void
+grub_png_insert_huff_item (struct huff_table *ht, int code, int len)
+{
+  int i, n;
+
+  if (len == 0)
+    return;
+
+  if (len > ht->max_length)
+    {
+      grub_error (GRUB_ERR_BAD_FILE_TYPE, "png: invalid code length");
+      return;
+    }
+
+  n = 0;
+  for (i = len; i < ht->max_length; i++)
+    n += ht->maxval[i];
+
+  for (i = 0; i < n; i++)
+    ht->values[ht->num_values - i] = ht->values[ht->num_values - i - 1];
+
+  ht->values[ht->num_values - n] = code;
+  ht->num_values++;
+  ht->maxval[len - 1]++;
+}
+
+static void
+grub_png_build_huff_table (struct huff_table *ht)
+{
+  int base, ofs, i;
+
+  base = 0;
+  ofs = 0;
+  for (i = 0; i < ht->max_length; i++)
+    {
+      base += ht->maxval[i];
+      ofs += ht->maxval[i];
+
+      ht->maxval[i] = base;
+      ht->offset[i] = ofs - base;
+
+      base <<= 1;
+    }
 }
 
 static int
-grub_jpeg_get_huff_code (struct grub_jpeg_data *data, int id)
+grub_png_get_huff_code (struct grub_png_data *data, struct huff_table *ht)
 {
   int code, i;
 
   code = 0;
-  for (i = 0; i < 16; i++)
+  for (i = 0; i < ht->max_length; i++)
     {
-      code <<= 1;
-      if (grub_jpeg_get_bit (data))
-	code++;
-      if (code < data->huff_maxval[id][i])
-	return data->huff_value[id][code + data->huff_offset[id][i]];
+      code = (code << 1) + grub_png_get_bits (data, 1);
+      if (code < ht->maxval[i])
+	return ht->values[code + ht->offset[i]];
     }
-  grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: huffman decode fails");
   return 0;
 }
 
 static grub_err_t
-grub_jpeg_decode_huff_table (struct grub_jpeg_data *data)
+grub_png_init_dynamic_block (struct grub_png_data *data)
 {
-  int id, ac, i, n, base, ofs;
-  grub_uint32_t next_marker;
-  grub_uint8_t count[16];
+  int nl, nd, nb, i, prev;
+  struct huff_table cl;
+  int cl_values[sizeof (bitorder)];
+  int cl_maxval[8];
+  int cl_offset[8];
+  grub_uint8_t lens[20];
 
-  next_marker = data->file->offset;
-  next_marker += grub_jpeg_get_word (data);
+  nl = 257 + grub_png_get_bits (data, 5);
+  nd = 1 + grub_png_get_bits (data, 5);
+  nb = 4 + grub_png_get_bits (data, 4);
 
-  id = grub_jpeg_get_byte (data);
-  ac = (id >> 4);
-  id &= 0xF;
-  if (id > 1)
-    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-		       "jpeg: too many huffman tables");
+  if ((nl > 286) || (nd > 30) || (nb > 19))
+    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "png: too much data");
 
-  if (grub_file_read (data->file, (char *) &count, sizeof (count)) !=
-      sizeof (count))
-    return grub_errno;
+  grub_png_init_huff_table (&cl, 8, cl_values, cl_maxval, cl_offset);
 
-  n = 0;
-  for (i = 0; i < 16; i++)
-    n += count[i];
+  for (i = 0; i < nb; i++)
+    lens[bitorder[i]] = grub_png_get_bits (data, 3);
 
-  id += ac * 2;
-  data->huff_value[id] = grub_malloc (n);
-  if (grub_errno)
-    return grub_errno;
+  for (; i < 19; i++)
+    lens[bitorder[i]] = 0;
 
-  if (grub_file_read (data->file, (char *) data->huff_value[id], n) != n)
-    return grub_errno;
+  for (i = 0; i < 19; i++)
+    grub_png_insert_huff_item (&cl, i, lens[i]);
 
-  base = 0;
-  ofs = 0;
-  for (i = 0; i < 16; i++)
+  grub_png_build_huff_table (&cl);
+
+  grub_png_init_huff_table (&data->code_table, 16, data->code_values,
+			    data->code_maxval, data->code_offset);
+  grub_png_init_huff_table (&data->dist_table, 16, data->dist_values,
+			    data->dist_maxval, data->dist_offset);
+
+  prev = 0;
+  for (i = 0; i < nl + nd; i++)
     {
-      base += count[i];
-      ofs += count[i];
+      int n, code;
+      struct huff_table *ht;
 
-      data->huff_maxval[id][i] = base;
-      data->huff_offset[id][i] = ofs - base;
+      if (grub_errno)
+	return grub_errno;
 
-      base <<= 1;
-    }
-
-  if (data->file->offset != next_marker)
-    grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: extra byte in huffman table");
-
-  return grub_errno;
-}
-
-static grub_err_t
-grub_jpeg_decode_quan_table (struct grub_jpeg_data *data)
-{
-  int id;
-  grub_uint32_t next_marker;
-
-  next_marker = data->file->offset;
-  next_marker += grub_jpeg_get_word (data);
-
-  id = grub_jpeg_get_byte (data);
-  if (id >= 0x10)		/* upper 4-bit is precision  */
-    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-		       "jpeg: only 8-bit precision is supported");
-
-  if (id > 1)
-    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-		       "jpeg: too many quantization tables");
-
-  if (grub_file_read (data->file, (char *) &data->quan_table[id], 64) != 64)
-    return grub_errno;
-
-  if (data->file->offset != next_marker)
-    grub_error (GRUB_ERR_BAD_FILE_TYPE,
-		"jpeg: extra byte in quantization table");
-
-  return grub_errno;
-}
-
-static grub_err_t
-grub_jpeg_decode_sof (struct grub_jpeg_data *data)
-{
-  int i, cc;
-  grub_uint32_t next_marker;
-
-  next_marker = data->file->offset;
-  next_marker += grub_jpeg_get_word (data);
-
-  if (grub_jpeg_get_byte (data) != 8)
-    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-		       "jpeg: only 8-bit precision is supported");
-
-  data->image_height = grub_jpeg_get_word (data);
-  data->image_width = grub_jpeg_get_word (data);
-
-  if ((!data->image_height) || (!data->image_width))
-    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid image size");
-
-  cc = grub_jpeg_get_byte (data);
-  if (cc != 3)
-    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-		       "jpeg: component count must be 3");
-
-  for (i = 0; i < cc; i++)
-    {
-      int id, ss;
-
-      id = grub_jpeg_get_byte (data) - 1;
-      if ((id < 0) || (id >= 3))
-	return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid index");
-
-      ss = grub_jpeg_get_byte (data);	/* sampling factor  */
-      if (!id)
+      if (i < nl)
 	{
-	  data->vs = ss & 0xF;	/* vertical sampling  */
-	  data->hs = ss >> 4;	/* horizontal sampling  */
-	  if ((data->vs > 2) || (data->hs > 2))
-	    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-			       "jpeg: sampling method nor supported");
+	  ht = &data->code_table;
+	  code = i;
 	}
-      else if (ss != JPEG_SAMPLING_1x1)
-	return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-			   "jpeg: sampling method nor supported");
-      data->comp_index[id][0] = grub_jpeg_get_byte (data);
-    }
-
-  if (data->file->offset != next_marker)
-    grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: extra byte in sof");
-
-  return grub_errno;
-}
-
-#define DCTSIZE     8
-
-#define CONST_BITS  8
-#define PASS1_BITS  2
-
-#define AANSCONST_BITS	14
-#define IFAST_SCALE_BITS 2
-
-#define FIX_1_082392200  ((int)  277)	/* FIX(1.082392200)  */
-#define FIX_1_414213562  ((int)  362)	/* FIX(1.414213562)  */
-#define FIX_1_847759065  ((int)  473)	/* FIX(1.847759065)  */
-#define FIX_2_613125930  ((int)  669)	/* FIX(2.613125930)  */
-
-#define ONE	((long) 1)
-#define DESCALE(x,n)  (((x) + (ONE << ((n)-1))) >> (n))
-
-#define MULTIPLY(var,const)  DESCALE((var) * (const), CONST_BITS)
-
-static const grub_uint8_t natural_order[64] = {
-  0, 1, 8, 16, 9, 2, 3, 10,
-  17, 24, 32, 25, 18, 11, 4, 5,
-  12, 19, 26, 33, 40, 48, 41, 34,
-  27, 20, 13, 6, 7, 14, 21, 28,
-  35, 42, 49, 56, 57, 50, 43, 36,
-  29, 22, 15, 23, 30, 37, 44, 51,
-  58, 59, 52, 45, 38, 31, 39, 46,
-  53, 60, 61, 54, 47, 55, 62, 63
-};
-
-static const int aanscales[64] = {
-  /* precomputed values scaled up by 14 bits  */
-  16384, 22725, 21407, 19266, 16384, 12873, 8867, 4520,
-  22725, 31521, 29692, 26722, 22725, 17855, 12299, 6270,
-  21407, 29692, 27969, 25172, 21407, 16819, 11585, 5906,
-  19266, 26722, 25172, 22654, 19266, 15137, 10426, 5315,
-  16384, 22725, 21407, 19266, 16384, 12873, 8867, 4520,
-  12873, 17855, 16819, 15137, 12873, 10114, 6967, 3552,
-  8867, 12299, 11585, 10426, 8867, 6967, 4799, 2446,
-  4520, 6270, 5906, 5315, 4520, 3552, 2446, 1247
-};
-
-static void
-grub_jpeg_idct_transform (jpeg_data_unit_t du)
-{
-  int *pd;
-  int ctr;
-  int tmp0, tmp1, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7;
-  int tmp10, tmp11, tmp12, tmp13;
-  int z5, z10, z11, z12, z13;
-
-  /* Pass 1: process columns from input, store into work array.  */
-
-  pd = du;
-  for (ctr = DCTSIZE; ctr > 0; ctr--)
-    {
-      if ((pd[DCTSIZE * 1] | pd[DCTSIZE * 2] | pd[DCTSIZE * 3] |
-	   pd[DCTSIZE * 4] | pd[DCTSIZE * 5] | pd[DCTSIZE * 6] |
-	   pd[DCTSIZE * 7]) == 0)
+      else
 	{
-	  pd[DCTSIZE * 1] = pd[DCTSIZE * 2]
-	    = pd[DCTSIZE * 3] = pd[DCTSIZE * 4]
-	    = pd[DCTSIZE * 5] = pd[DCTSIZE * 6]
-	    = pd[DCTSIZE * 7] = pd[DCTSIZE * 0];
-
-	  pd++;			/* advance pointers to next column  */
-	  continue;
+	  ht = &data->dist_table;
+	  code = i - nl;
 	}
 
-      /* Even part */
+      n = grub_png_get_huff_code (data, &cl);
+      if (n < 16)
+	{
+	  grub_png_insert_huff_item (ht, code, n);
+	  prev = n;
+	}
+      else if (n == 16)
+	{
+	  int c;
 
-      tmp0 = pd[DCTSIZE * 0];
-      tmp1 = pd[DCTSIZE * 2];
-      tmp2 = pd[DCTSIZE * 4];
-      tmp3 = pd[DCTSIZE * 6];
-
-      tmp10 = tmp0 + tmp2;	/* phase 3  */
-      tmp11 = tmp0 - tmp2;
-
-      tmp13 = tmp1 + tmp3;	/* phases 5-3  */
-      tmp12 = MULTIPLY (tmp1 - tmp3, FIX_1_414213562) - tmp13;	/* 2*c4  */
-
-      tmp0 = tmp10 + tmp13;	/* phase 2  */
-      tmp3 = tmp10 - tmp13;
-      tmp1 = tmp11 + tmp12;
-      tmp2 = tmp11 - tmp12;
-
-      /* Odd part  */
-
-      tmp4 = pd[DCTSIZE * 1];
-      tmp5 = pd[DCTSIZE * 3];
-      tmp6 = pd[DCTSIZE * 5];
-      tmp7 = pd[DCTSIZE * 7];
-
-      z13 = tmp6 + tmp5;	/* phase 6  */
-      z10 = tmp6 - tmp5;
-      z11 = tmp4 + tmp7;
-      z12 = tmp4 - tmp7;
-
-      tmp7 = z11 + z13;		/* phase 5  */
-      tmp11 = MULTIPLY (z11 - z13, FIX_1_414213562);	/* 2*c4  */
-
-      z5 = MULTIPLY (z10 + z12, FIX_1_847759065);	/* 2*c2  */
-      tmp10 = MULTIPLY (z12, FIX_1_082392200) - z5;	/* 2*(c2-c6)  */
-      tmp12 = MULTIPLY (z10, -FIX_2_613125930) + z5;	/* -2*(c2+c6)  */
-
-
-      tmp6 = tmp12 - tmp7;	/* phase 2  */
-      tmp5 = tmp11 - tmp6;
-      tmp4 = tmp10 + tmp5;
-
-      pd[DCTSIZE * 0] = (int) (tmp0 + tmp7);
-      pd[DCTSIZE * 7] = (int) (tmp0 - tmp7);
-      pd[DCTSIZE * 1] = (int) (tmp1 + tmp6);
-      pd[DCTSIZE * 6] = (int) (tmp1 - tmp6);
-      pd[DCTSIZE * 2] = (int) (tmp2 + tmp5);
-      pd[DCTSIZE * 5] = (int) (tmp2 - tmp5);
-      pd[DCTSIZE * 4] = (int) (tmp3 + tmp4);
-      pd[DCTSIZE * 3] = (int) (tmp3 - tmp4);
-
-      pd++;			/* advance pointers to next column  */
-    }
-
-  /* Pass 2: process rows from work array, store into output array.  */
-  /* Note that we must descale the results by a factor of 8 == 2**3,  */
-  /* and also undo the PASS1_BITS scaling.  */
-
-  pd = du;
-  for (ctr = 0; ctr < DCTSIZE; ctr++)
-    {
-      /* Even part  */
-
-      tmp10 = pd[0] + pd[4];
-      tmp11 = pd[0] - pd[4];
-
-      tmp13 = pd[2] + pd[6];
-      tmp12 = MULTIPLY (pd[2] - pd[6], FIX_1_414213562) - tmp13;
-
-      tmp0 = tmp10 + tmp13;
-      tmp3 = tmp10 - tmp13;
-      tmp1 = tmp11 + tmp12;
-      tmp2 = tmp11 - tmp12;
-
-      /* Odd part  */
-
-      z13 = pd[5] + pd[3];
-      z10 = pd[5] - pd[3];
-      z11 = pd[1] + pd[7];
-      z12 = pd[1] - pd[7];
-
-      tmp7 = z11 + z13;		/* phase 5  */
-      tmp11 = MULTIPLY (z11 - z13, FIX_1_414213562);	/* 2*c4  */
-
-      z5 = MULTIPLY (z10 + z12, FIX_1_847759065);	/* 2*c2  */
-      tmp10 = MULTIPLY (z12, FIX_1_082392200) - z5;	/* 2*(c2-c6)  */
-      tmp12 = MULTIPLY (z10, -FIX_2_613125930) + z5;	/* -2*(c2+c6)  */
-
-      tmp6 = tmp12 - tmp7;	/* phase 2  */
-      tmp5 = tmp11 - tmp6;
-      tmp4 = tmp10 + tmp5;
-
-      /* Final output stage: scale down by a factor of 8 and range-limit  */
-
-      pd[0] = DESCALE (tmp0 + tmp7, PASS1_BITS + 3) + 128;
-      pd[7] = DESCALE (tmp0 - tmp7, PASS1_BITS + 3) + 128;
-      pd[1] = DESCALE (tmp1 + tmp6, PASS1_BITS + 3) + 128;
-      pd[6] = DESCALE (tmp1 - tmp6, PASS1_BITS + 3) + 128;
-      pd[2] = DESCALE (tmp2 + tmp5, PASS1_BITS + 3) + 128;
-      pd[5] = DESCALE (tmp2 - tmp5, PASS1_BITS + 3) + 128;
-      pd[4] = DESCALE (tmp3 + tmp4, PASS1_BITS + 3) + 128;
-      pd[3] = DESCALE (tmp3 - tmp4, PASS1_BITS + 3) + 128;
-
-      pd += DCTSIZE;		/* advance pointer to next row  */
-    }
-
-  for (ctr = 0; ctr < 64; ctr++)
-    {
-      if (du[ctr] < 0)
-	du[ctr] = 0;
-      if (du[ctr] > 255)
-	du[ctr] = 255;
-    }
-}
-
-static void
-grub_jpeg_decode_du (struct grub_jpeg_data *data, int id, jpeg_data_unit_t du)
-{
-  int pos, h1, h2, qt;
-
-  grub_memset (du, 0, sizeof (jpeg_data_unit_t));
-
-  qt = data->comp_index[id][0];
-  h1 = data->comp_index[id][1];
-  h2 = data->comp_index[id][2];
-
-  data->dc_value[id] +=
-    grub_jpeg_get_number (data, grub_jpeg_get_huff_code (data, h1));
-
-  du[0] =
-    data->dc_value[id] * DESCALE ((int) data->quan_table[qt][0] *
-				  (int) aanscales[0],
-				  AANSCONST_BITS - IFAST_SCALE_BITS);
-
-  pos = 1;
-  while (pos < 64)
-    {
-      int num, val;
-
-      num = grub_jpeg_get_huff_code (data, h2);
-      if (!num)
-	break;
-      val = grub_jpeg_get_number (data, num & 0xF);
-      num >>= 4;
-      pos += num;
-      du[natural_order[pos]] =
-	val * DESCALE ((int) data->quan_table[qt][pos] *
-		       (int) aanscales[natural_order[pos]], 14 - 2);
-      pos++;
-    }
-
-  grub_jpeg_idct_transform (du);
-}
-
-#define SCALEBITS	16	/* speediest right-shift on some machines */
-#define ONE_HALF	((int) 1 << (SCALEBITS-1))
-#define FIX(x)		((int) ((x) * (1L<<SCALEBITS) + 0.5))
-
-static void
-grub_jpeg_build_color_table (struct grub_jpeg_data *data)
-{
-  int i, x;
-
-  for (i = 0, x = -128; i <= 255; i++, x++)
-    {
-      data->crr_tab[i] = (int) (FIX (1.40200) * x + ONE_HALF) >> SCALEBITS;
-      data->cbb_tab[i] = (int) (FIX (1.77200) * x + ONE_HALF) >> SCALEBITS;
-      data->crg_tab[i] = (-FIX (0.71414)) * x;
-      data->cbg_tab[i] = (-FIX (0.34414)) * x + ONE_HALF;
-    }
-}
-
-static void
-grub_jpeg_ycrcb_to_rgb (struct grub_jpeg_data *data, int yy, int cr, int cb,
-			grub_uint8_t * rgb)
-{
-  int dd;
-
-  /* Red  */
-  dd = yy + data->crr_tab[cr];
-  if (dd < 0)
-    dd = 0;
-  if (dd > 255)
-    dd = 255;
-  *(rgb++) = dd;
-
-  /* Green  */
-  dd = yy + ((data->cbg_tab[cb] + data->crg_tab[cr]) >> SCALEBITS);
-  if (dd < 0)
-    dd = 0;
-  if (dd > 255)
-    dd = 255;
-  *(rgb++) = dd;
-
-  /* Blue  */
-  dd = yy + data->cbb_tab[cb];
-  if (dd < 0)
-    dd = 0;
-  if (dd > 255)
-    dd = 255;
-  *(rgb++) = dd;
-}
-
-static grub_err_t
-grub_jpeg_decode_sos (struct grub_jpeg_data *data)
-{
-  int i, cc, r1, c1, nr1, nc1, vb, hb;
-  grub_uint8_t *ptr1;
-  grub_uint32_t data_offset;
-
-  data_offset = data->file->offset;
-  data_offset += grub_jpeg_get_word (data);
-
-  cc = grub_jpeg_get_byte (data);
-
-  if (cc != 3)
-    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-		       "jpeg: component count must be 3");
-
-  for (i = 0; i < cc; i++)
-    {
-      int id, ht;
-
-      id = grub_jpeg_get_byte (data) - 1;
-      if ((id < 0) || (id >= 3))
-	return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid index");
-
-      ht = grub_jpeg_get_byte (data);
-      data->comp_index[id][1] = (ht >> 4);
-      data->comp_index[id][2] = (ht & 0xF) + 2;
-    }
-
-  grub_jpeg_get_byte (data);	/* skip 3 unused bytes  */
-  grub_jpeg_get_word (data);
-
-  if (data->file->offset != data_offset)
-    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: extra byte in sos");
-
-  if (grub_video_bitmap_create (data->bitmap, data->image_width,
-				data->image_height,
-				GRUB_VIDEO_BLIT_FORMAT_R8G8B8))
-    return grub_errno;
-
-  data->bit_mask = 0x0;
-
-  vb = data->vs * 8;
-  hb = data->hs * 8;
-  nr1 = (data->image_height + vb - 1) / vb;
-  nc1 = (data->image_width + hb - 1) / hb;
-
-  ptr1 = (*data->bitmap)->data;
-  for (r1 = 0; r1 < nr1;
-       r1++, ptr1 += (vb * data->image_width - hb * nc1) * 3)
-    for (c1 = 0; c1 < nc1; c1++, ptr1 += hb * 3)
-      {
-	int r2, c2, nr2, nc2;
-	grub_uint8_t *ptr2;
-
-	for (r2 = 0; r2 < data->vs; r2++)
-	  for (c2 = 0; c2 < data->hs; c2++)
-	    grub_jpeg_decode_du (data, 0, data->ydu[r2 * 2 + c2]);
-
-	grub_jpeg_decode_du (data, 1, data->cbdu);
-	grub_jpeg_decode_du (data, 2, data->crdu);
-
-        if (grub_errno)
-          return grub_errno;
-
-	nr2 = (r1 == nr1 - 1) ? (data->image_height - r1 * vb) : vb;
-	nc2 = (c1 == nc1 - 1) ? (data->image_width - c1 * hb) : hb;
-
-	ptr2 = ptr1;
-	for (r2 = 0; r2 < nr2; r2++, ptr2 += (data->image_width - nc2) * 3)
-	  for (c2 = 0; c2 < nc2; c2++, ptr2 += 3)
+	  c = 3 + grub_png_get_bits (data, 2);
+	  while (c > 0)
 	    {
-	      int i0, yy, cr, cb;
-
-	      i0 = (r2 / data->vs) * 8 + (c2 / data->hs);
-	      cr = data->crdu[i0];
-	      cb = data->cbdu[i0];
-	      yy =
-		data->ydu[(r2 / 8) * 2 + (c2 / 8)][(r2 % 8) * 8 + (c2 % 8)];
-
-	      grub_jpeg_ycrcb_to_rgb (data, yy, cr, cb, ptr2);
+	      grub_png_insert_huff_item (ht, code++, prev);
+	      i++;
+	      c--;
 	    }
-      }
+	  i--;
+	}
+      else if (n == 17)
+	i += 3 + grub_png_get_bits (data, 3) - 1;
+      else
+	i += 11 + grub_png_get_bits (data, 7) - 1;
+    }
+
+  grub_png_build_huff_table (&data->code_table);
+  grub_png_build_huff_table (&data->dist_table);
 
   return grub_errno;
 }
 
-static grub_uint8_t
-grub_jpeg_get_marker (struct grub_jpeg_data *data)
+static grub_err_t
+grub_png_output_byte (struct grub_png_data *data, grub_uint8_t n)
 {
-  grub_uint8_t r;
+  int row_bytes;
 
-  r = grub_jpeg_get_byte (data);
-
-  if (r != JPEG_ESC_CHAR)
+  if (data->cur_colume == 0)
     {
-      grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid maker");
-      return 0;
+      if (n >= PNG_FILTER_VALUE_LAST)
+	return grub_error (GRUB_ERR_BAD_FILE_TYPE, "invalid filter value");
+
+      data->cur_filter = n;
+    }
+  else
+    *(data->cur_rgb++) = n;
+
+  data->cur_colume++;
+  row_bytes = data->image_width * data->bpp;
+  if (data->cur_colume == row_bytes + 1)
+    {
+      grub_uint8_t *blank_line = NULL;
+      grub_uint8_t *cur = data->cur_rgb - row_bytes;
+      grub_uint8_t *left = cur;
+      grub_uint8_t *up;
+
+      if (data->first_line)
+	{
+	  blank_line = grub_malloc (row_bytes);
+	  if (grub_errno)
+	    return grub_errno;
+
+	  grub_memset (blank_line, 0, row_bytes);
+	  up = blank_line;
+	}
+      else
+	up = cur - row_bytes;
+
+      switch (data->cur_filter)
+	{
+	case PNG_FILTER_VALUE_SUB:
+	  {
+	    int i;
+
+	    cur += data->bpp;
+	    for (i = data->bpp; i < row_bytes; i++)
+	      *(cur++) += *(left++);
+	    break;
+	  }
+	case PNG_FILTER_VALUE_UP:
+	  {
+	    int i;
+
+	    for (i = 0; i < row_bytes; i++)
+	      *(cur++) += *(up++);
+
+	    break;
+	  }
+	case PNG_FILTER_VALUE_AVG:
+	  {
+	    int i;
+
+	    for (i = 0; i < data->bpp; i++)
+	      *(cur++) += *(up++) >> 1;
+
+	    for (; i < row_bytes; i++)
+	      *(cur++) += ((int) *(up++) + (int) *(left++)) >> 1;
+
+	    break;
+	  }
+	case PNG_FILTER_VALUE_PAETH:
+	  {
+	    int i;
+	    grub_uint8_t *upper_left = up;
+
+	    for (i = 0; i < data->bpp; i++)
+	      *(cur++) += *(up++);
+
+	    for (; i < row_bytes; i++)
+	      {
+		int a, b, c, pa, pb, pc, p;
+
+		a = *(left++);
+		b = *(up++);
+		c = *(upper_left++);
+
+		p = b - c;
+		pc = a - c;
+
+		pa = p < 0 ? -p : p;
+		pb = pc < 0 ? -pc : pc;
+		pc = (p + pc) < 0 ? -(p + pc) : p + pc;
+
+		p = (pa <= pb && pa <= pc) ? a : (pb <= pc) ? b : c;
+
+		*(cur++) += p;
+	      }
+	  }
+	}
+
+      if (blank_line)
+	grub_free (blank_line);
+
+      data->cur_colume = 0;
+      data->first_line = 0;
     }
 
-  return grub_jpeg_get_byte (data);
+  return grub_errno;
 }
 
 static grub_err_t
-grub_jpeg_decode_jpeg (struct grub_jpeg_data *data)
+grub_png_read_dynamic_block (struct grub_png_data *data)
 {
-  grub_jpeg_build_color_table (data);
+  while (grub_errno == 0)
+    {
+      int n;
 
-  if (grub_jpeg_get_marker (data) != M_SOI)	/* Start Of Image  */
-    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid jpeg file");
+      n = grub_png_get_huff_code (data, &data->code_table);
+      if (n < 256)
+	{
+	  data->slide[data->wp] = n;
+	  grub_png_output_byte (data, n);
+
+	  data->wp++;
+	  if (data->wp >= WSIZE)
+	    data->wp = 0;
+	}
+      else if (n == 256)
+	break;
+      else
+	{
+	  int len, dist, pos;
+
+	  n -= 257;
+	  len = cplens[n];
+	  if (cplext[n])
+	    len += grub_png_get_bits (data, cplext[n]);
+
+	  n = grub_png_get_huff_code (data, &data->dist_table);
+	  dist = cpdist[n];
+	  if (cpdext[n])
+	    dist += grub_png_get_bits (data, cpdext[n]);
+
+	  pos = data->wp - dist;
+	  if (pos < 0)
+	    pos += WSIZE;
+
+	  while (len > 0)
+	    {
+	      data->slide[data->wp] = data->slide[pos];
+	      grub_png_output_byte (data, data->slide[data->wp]);
+
+	      data->wp++;
+	      if (data->wp >= WSIZE)
+		data->wp = 0;
+
+	      pos++;
+	      if (pos >= WSIZE)
+		pos = 0;
+
+	      len--;
+	    }
+	}
+    }
+
+  return grub_errno;
+}
+
+static grub_err_t
+grub_png_decode_image_data (struct grub_png_data *data)
+{
+  grub_uint8_t cmf, flg;
+  int final;
+
+  cmf = grub_png_get_byte (data);
+  flg = grub_png_get_byte (data);
+
+  if ((cmf & 0xF) != Z_DEFLATED)
+    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
+		       "png: only support deflate compression method");
+
+  if (flg & Z_FLAG_DICT)
+    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
+		       "png: dictionary not supported");
+
+  do
+    {
+      int block_type;
+
+      final = grub_png_get_bits (data, 1);
+      block_type = grub_png_get_bits (data, 2);
+
+      switch (block_type)
+	{
+	case INFLATE_STORED:
+	  {
+	    grub_uint16_t i, len;
+
+	    data->bit_count = 0;
+	    len = grub_png_get_byte (data);
+	    len += ((grub_uint16_t) grub_png_get_byte (data)) << 8;
+
+	    grub_png_get_byte (data);	/* skip NLEN field  */
+	    grub_png_get_byte (data);
+
+	    for (i = 0; i < len; i++)
+	      grub_png_output_byte (data, grub_png_get_byte (data));
+
+	    break;
+	  }
+
+	case INFLATE_FIXED:
+	  return grub_error (GRUB_ERR_BAD_FILE_TYPE,
+			     "png: block type fixed not supported");
+
+	case INFLATE_DYNAMIC:
+	  grub_png_init_dynamic_block (data);
+	  grub_png_read_dynamic_block (data);
+	  break;
+
+	default:
+	  return grub_error (GRUB_ERR_BAD_FILE_TYPE,
+			     "png: unknown block type");
+	}
+    }
+  while ((!final) && (grub_errno == 0));
+
+  grub_png_get_dword (data);	/* skip adler checksum  */
+  grub_png_get_dword (data);	/* skip crc checksum  */
+
+  return grub_errno;
+}
+
+static grub_uint8_t png_magic[8] =
+  { 0x89, 0x50, 0x4e, 0x47, 0xd, 0xa, 0x1a, 0x0a };
+
+static grub_err_t
+grub_png_decode_png (struct grub_png_data *data)
+{
+  grub_uint8_t magic[8];
+
+  if (grub_file_read (data->file, (char *) &magic[0], 8) != 8)
+    return grub_errno;
+
+  if (grub_memcmp (magic, png_magic, sizeof (png_magic)))
+    return grub_error (GRUB_ERR_BAD_FILE_TYPE, "png: not a png file");
 
   while (grub_errno == 0)
     {
-      grub_uint8_t marker;
+      grub_uint32_t len, type;
 
-      marker = grub_jpeg_get_marker (data);
-      if (grub_errno)
-	break;
+      len = grub_png_get_dword (data);
+      type = grub_png_get_dword (data);
 
-#ifdef JPEG_DEBUG
-      grub_printf ("jpeg marker: %x\n", marker);
-#endif
-
-      switch (marker)
+      switch (type)
 	{
-	case M_DHT:		/* Define Huffman Table  */
-	  grub_jpeg_decode_huff_table (data);
+	case CHUNK_IHDR:
+	  grub_png_decode_image_header (data);
 	  break;
-	case M_DQT:		/* Define Quantization Table  */
-	  grub_jpeg_decode_quan_table (data);
-	  break;
-	case M_SOF0:		/* Start Of Frame 0  */
-	  grub_jpeg_decode_sof (data);
-	  break;
-	case M_SOS:		/* Start Of Scan  */
-	  grub_jpeg_decode_sos (data);
-	  break;
-	case M_EOI:		/* End Of Image  */
-	  return grub_errno;
-	default:		/* Skip unrecognized marker  */
-	  {
-	    grub_uint16_t sz;
 
-	    sz = grub_jpeg_get_word (data);
-	    if (grub_errno)
-	      return (grub_errno);
-	    grub_file_seek (data->file, data->file->offset + sz - 2);
-	  }
+	case CHUNK_IDAT:
+	  data->inside_idat = 1;
+	  data->idat_remain = len;
+	  data->bit_count = 0;
+
+	  grub_png_decode_image_data (data);
+
+	  data->inside_idat = 0;
+	  break;
+
+	case CHUNK_IEND:
+	  return grub_errno;
+
+	default:
+	  grub_file_seek (data->file, data->file->offset + len + 4);
 	}
     }
 
@@ -884,11 +769,11 @@ grub_jpeg_decode_jpeg (struct grub_jpeg_data *data)
 }
 
 static grub_err_t
-grub_video_reader_jpeg (struct grub_video_bitmap **bitmap,
-			const char *filename)
+grub_video_reader_png (struct grub_video_bitmap **bitmap,
+		       const char *filename)
 {
   grub_file_t file;
-  struct grub_jpeg_data *data;
+  struct grub_png_data *data;
 
   file = grub_file_open (filename);
   if (!file)
@@ -897,16 +782,11 @@ grub_video_reader_jpeg (struct grub_video_bitmap **bitmap,
   data = grub_malloc (sizeof (*data));
   if (data != NULL)
     {
-      int i;
-
       grub_memset (data, 0, sizeof (*data));
       data->file = file;
       data->bitmap = bitmap;
-      grub_jpeg_decode_jpeg (data);
 
-      for (i = 0; i < 4; i++)
-	if (data->huff_value[i])
-	  grub_free (data->huff_value[i]);
+      grub_png_decode_png (data);
 
       grub_free (data);
     }
@@ -921,17 +801,17 @@ grub_video_reader_jpeg (struct grub_video_bitmap **bitmap,
   return grub_errno;
 }
 
-#if defined(JPEG_DEBUG)
+#if defined(PNG_DEBUG)
 static grub_err_t
-grub_cmd_jpegtest (struct grub_arg_list *state __attribute__ ((unused)),
-		   int argc, char **args)
+grub_cmd_pngtest (struct grub_arg_list *state __attribute__ ((unused)),
+		  int argc, char **args)
 {
   struct grub_video_bitmap *bitmap = 0;
 
   if (argc != 1)
     return grub_error (GRUB_ERR_BAD_ARGUMENT, "file name required");
 
-  grub_video_reader_jpeg (&bitmap, args[0]);
+  grub_video_reader_png (&bitmap, args[0]);
   if (grub_errno != GRUB_ERR_NONE)
     return grub_errno;
 
@@ -941,36 +821,28 @@ grub_cmd_jpegtest (struct grub_arg_list *state __attribute__ ((unused)),
 }
 #endif
 
-static struct grub_video_bitmap_reader jpg_reader = {
-  .extension = ".jpg",
-  .reader = grub_video_reader_jpeg,
+static struct grub_video_bitmap_reader png_reader = {
+  .extension = ".png",
+  .reader = grub_video_reader_png,
   .next = 0
 };
 
-static struct grub_video_bitmap_reader jpeg_reader = {
-  .extension = ".jpeg",
-  .reader = grub_video_reader_jpeg,
-  .next = 0
-};
-
-GRUB_MOD_INIT (video_reader_jpeg)
+GRUB_MOD_INIT (video_reader_png)
 {
-  grub_video_bitmap_reader_register (&jpg_reader);
-  grub_video_bitmap_reader_register (&jpeg_reader);
-#if defined(JPEG_DEBUG)
-  grub_register_command ("jpegtest", grub_cmd_jpegtest,
-			 GRUB_COMMAND_FLAG_BOTH, "jpegtest FILE",
-			 "Tests loading of JPEG bitmap.", 0);
+  grub_video_bitmap_reader_register (&png_reader);
+#if defined(PNG_DEBUG)
+  grub_register_command ("pngtest", grub_cmd_pngtest,
+			 GRUB_COMMAND_FLAG_BOTH, "pngtest FILE",
+			 "Tests loading of PNG bitmap.", 0);
 #endif
 }
 
-GRUB_MOD_FINI (video_reader_jpeg)
+GRUB_MOD_FINI (video_reader_png)
 {
-#if defined(JPEG_DEBUG)
-  grub_unregister_command ("jpegtest");
+#if defined(PNG_DEBUG)
+  grub_unregister_command ("pngtest");
 #endif
-  grub_video_bitmap_reader_unregister (&jpeg_reader);
-  grub_video_bitmap_reader_unregister (&jpg_reader);
+  grub_video_bitmap_reader_unregister (&png_reader);
 }
 
 -- 
