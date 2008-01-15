@@ -1,45 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEkgu-0002Kb-OK
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 07:14:52 -0500
+	id 1JEkie-0004MB-4m
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 07:16:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEkgs-0002IH-IV
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:14:50 -0500
+	id 1JEkic-0004Jm-I3
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:16:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEkgq-0002Fs-QT
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:14:50 -0500
+	id 1JEkib-0004Gr-3Y
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:16:38 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEkgq-0002Fg-J5
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:14:48 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEkgq-00082G-A4
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:14:48 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEkgo-0004od-97
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:14:47 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JEkf3-0008U1-Iv
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:12:57 +0100
-Date: Tue, 15 Jan 2008 13:12:57 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEkia-0004Gd-Py
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:16:36 -0500
+Received: from smtp-vbr15.xs4all.nl ([194.109.24.35])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JEkia-0008FT-Cd
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:16:36 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr15.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0FCGZMU034498
+	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 13:16:35 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080115121257.GF31275@thorin>
-References: <20080113203041.GA25702@thorin> <1200320439.13534.4.camel@dv>
-	<20080114142731.GA28109@thorin>
-	<20080114234930.i3cws167e68c8osc@webmail.spamcop.net>
+References: <20080109114134.GB11819@thorin>
+	<1199886020.6568.5.camel@localhost.localdomain>
+	<1199886620.6568.8.camel@localhost.localdomain>
+	<20080109143446.GD2684@thorin>
+	<1199890518.16753.8.camel@localhost.localdomain>
+	<20080109153648.GA8510@thorin>
+	<1199896057.16753.23.camel@localhost.localdomain>
+	<20080109234940.GA5331@thorin> <20080110124317.GA5212@thorin>
+	<87odbn2uzc.fsf@xs4all.nl> <20080115115658.GC31275@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Tue, 15 Jan 2008 13:17:31 +0100
+In-Reply-To: <20080115115658.GC31275@thorin> (Robert Millan's message of "Tue, 
+	15 Jan 2008 12:56:58 +0100")
+Message-ID: <877iib2sh0.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20080114234930.i3cws167e68c8osc@webmail.spamcop.net>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] fix endianess in IEEE-1275 integer properties
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] fix `lvm' and `raid' loading for grub-install/core.img
+	and update-grub/grub.cfg problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,26 +54,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 12:14:50 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 12:16:38 -0000
 
-On Mon, Jan 14, 2008 at 11:49:30PM -0500, Pavel Roskin wrote:
-> Quoting Robert Millan <rmh@aybabtu.com>:
-> 
-> >>> Again, some testing on Apple/IBM/Genesi hardware would be nice.
-> >>
-> >>It doesn't apply cleanly,
-> >
-> >It depends on my previous patch, "restrict parsing of `available'".
-> 
-> Applied both, everything is fine on PowerMac G3.
+Robert Millan <rmh@aybabtu.com> writes:
 
-Ok.  Checked in the first one.  I'll complete the second now.
+> On Tue, Jan 15, 2008 at 12:23:19PM +0100, Marco Gerards wrote:
+>> Robert Millan <rmh@aybabtu.com> writes:
+>> 
+>> > New patch, a bit simpler (after giving it a though, I don't think the gained
+>> > speed is worth the extra complication)
+>> 
+>> What does this patch fix?  Too many problems in one thread...
+>
+> It fixes loading of lvm/raid modules in two situations:
+>
+>   - In core.img, by grub-install, when they're needed to access /boot.
+>     This is still not enough to get it working due to another bug
+>     (detection of partmap).
+>
+>   - In grub.cfg, by update-grub, when they're needed to access /usr
+>     for the font file.
 
--- 
-Robert Millan
+Oh, great.  Why can't this font be put in /boot/grub?  Using /usr can
+mean we need: raid, lvm, fshelp, a fs and a partitioning scheme module
+in addition to what we need to access /boot.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+>> BTW, does it also work for the case both LVM and RAID are used?
+>
+> No, for that we need to handle recursion in grub-probe, which is the same
+> we'll need to get partmap detection working on lvm/raid.
+
+You are working on this?  Or is this bug documented?
+
+--
+Marco
+
 
 
