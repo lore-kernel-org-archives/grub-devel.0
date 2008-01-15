@@ -1,41 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JElFU-0007fq-C2
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 07:50:36 -0500
+	id 1JElxa-0007S0-3a
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 08:36:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JElFS-0007et-RA
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:50:34 -0500
+	id 1JElxZ-0007Rv-6J
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 08:36:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JElFQ-0007eT-8b
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:50:34 -0500
+	id 1JElxW-0007Rj-D2
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 08:36:08 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JElFQ-0007eQ-2o
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:50:32 -0500
-Received: from smtp-vbr2.xs4all.nl ([194.109.24.22])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JElxW-0007Rg-4l
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 08:36:06 -0500
+Received: from py-out-1112.google.com ([64.233.166.182])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JElFP-0005bZ-II
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:50:31 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0FCoRhs025324
-	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 13:50:28 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080114141015.GA27293@thorin>
-	<200801142132.39086.okuji@enbug.org> <20080114204751.GA6888@thorin>
-	<87prw31dje.fsf@xs4all.nl> <20080115124115.GC924@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 15 Jan 2008 13:51:23 +0100
-In-Reply-To: <20080115124115.GC924@thorin> (Robert Millan's message of "Tue,
-	15 Jan 2008 13:41:15 +0100")
-Message-ID: <87wsqbz1ys.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <bean123ch@gmail.com>) id 1JElxV-0004oH-Uz
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 08:36:06 -0500
+Received: by py-out-1112.google.com with SMTP id u52so2789718pyb.1
+	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 05:36:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=Eu/g+HrgIa66ej/Da5jAF5U1yD87pJwuUGO3CkZH57g=;
+	b=S//8EmEQ30qiM12hfv/S52TkOfJDKR3y1oUg6s2iy6hZzv08B5S+x3rZKa2DZpbhqTSHUysv5KcdowlrkeQc04MFF5TGNESMIlQHLBva7a5dV7n6anqw8+ff8qDO/BqXl4Uqu+ZjoyxhJPidJYHCG7+Qe6HINk+KraPKwYPWqaE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=eIEfSKcLYgsu3LS9j0jNPHCFX5zLW8V8pHxA2usPGkaOo2NSOI4bpCzZuyuMUkWdntmtMAT8KPH20F4tNKZuKNu8+zYwFyQ8HaPPoaguwpsUs6kq9gmFGZwScIWpH2y7d0ZFoGvT424x/YbwpyUYfpGej00Guxucgab3060sE+Q=
+Received: by 10.35.21.9 with SMTP id y9mr9210745pyi.11.1200404164928;
+	Tue, 15 Jan 2008 05:36:04 -0800 (PST)
+Received: by 10.35.110.12 with HTTP; Tue, 15 Jan 2008 05:36:04 -0800 (PST)
+Message-ID: <ca0f59980801150536r37b1ece2hcdb5265ae28c42db@mail.gmail.com>
+Date: Tue, 15 Jan 2008 21:36:04 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <8763xv1ckk.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] fix flickering timeout message for slow terminals
-	(gfxterm)
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <ca0f59980801090956r42856cfbjdc657d1cc4521d84@mail.gmail.com>
+	<ca0f59980801120051k33abcf07wc7c387dde7dfa718@mail.gmail.com>
+	<ca0f59980801130049w7f3ab6f9rfe17821510424d6e@mail.gmail.com>
+	<874pdhh920.fsf@xs4all.nl>
+	<ca0f59980801140836m429c1db6r9026b49dfb936a51@mail.gmail.com>
+	<87abn74ajo.fsf@xs4all.nl> <20080115115237.GB31275@thorin>
+	<87y7ar1dqn.fsf@xs4all.nl> <20080115122913.GI31275@thorin>
+	<8763xv1ckk.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] jpeg image reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,60 +57,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 12:50:35 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 13:36:09 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
-
-> On Tue, Jan 15, 2008 at 01:25:25PM +0100, Marco Gerards wrote:
->> Robert Millan <rmh@aybabtu.com> writes:
->> 
->> > On Mon, Jan 14, 2008 at 09:32:39PM +0100, Yoshinori K. Okuji wrote:
->> >> On Monday 14 January 2008 15:10, Robert Millan wrote:
->> >> > As subject says.  Based on suggestions from Vesa.
->> >> 
->> >> Why do you want to use a nested function?
->> >
->> > No special reason;  just to restrict the namespace use to the scope where
->> > it'll be needed, and avoid passing of parameters (offset, timeout).
->> >
->> > I'm fine with moving it out if that's preferred.
->> 
->> If it doesn't uglify your code, that's usually a better thing to do.
+On Jan 15, 2008 8:46 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> Robert Millan <rmh@aybabtu.com> writes:
 >
-> Ok, here's a new patch.
-
-Here's a review :)
-
-> -- 
-> Robert Millan
+> > On Tue, Jan 15, 2008 at 01:21:04PM +0100, Marco Gerards wrote:
+> >> >>
+> >> >> I do not think these algorithms can be copyrighted and are in the
+> >> >> public domain?  Can you check this?
+> >> >
+> >> > Only actual code can be copyrighted.  Algorithms can only be patented.
+> >> >
+> >> > Copyright expires into public domain, but this is only theoretical since
+> >> > they reform copyright law every 20 years to extend it.
+> >> >
+> >> > I think only patents actually expire in practice.
+> >>
+> >> What I meant was, that the code Bean used is public domain already.
+> >> AFAIK that's not uncommon for reference implementations.
+> >
+> > It shouldn't be.  I wouldn't be too sure though.
 >
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone call, if you are unable to speak?
-> (as seen on /.)
->
->
-> 	* normal/menu.c (run_menu): Move timeout message from here ...
-> 	(print_timeout): ... to here.
-> 	(run_menu): Use print_timeout() once during initial draw to print
-> 	the whole message, and again in every clock tick to update only
-> 	the number of seconds.
->
-> diff -x '*~' -x configure -x config.h.in -ur grub2/normal/menu.c flickery/normal/menu.c
-> --- grub2/normal/menu.c	2008-01-05 13:10:28.000000000 +0100
-> +++ flickery/normal/menu.c	2008-01-15 13:37:54.000000000 +0100
-> @@ -308,12 +308,27 @@
->    return entry;
->  }
->  
-> +void
-> +print_timeout (int timeout, int offset, int second_stage)
+> Bean will know :-)
 
-please make this function static.
+I think copyright should not be the problem, the IJG's version can
+practically be used in anyway you wanted.
 
-Otherwise, I do not see any problems.
-
---
-Marco
-
+-- 
+Bean
 
 
