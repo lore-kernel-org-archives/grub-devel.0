@@ -1,43 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEkN7-0001IN-VP
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 06:54:25 -0500
+	id 1JEkRX-0003Vk-U1
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 06:58:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEkN6-0001H7-TF
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:54:24 -0500
+	id 1JEkRV-0003VE-Gj
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:58:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEkN5-0001GD-S9
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:54:24 -0500
+	id 1JEkRU-0003Uk-EX
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:58:57 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEkN5-0001G7-Om
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:54:23 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEkRU-0003Ua-8z
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:58:56 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEkN5-0005FA-BI
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:54:23 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEkRT-00067t-SH
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:58:56 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEkN3-0004n3-Ds
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 12:54:22 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEkRN-0004nN-Ft
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 12:58:55 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JEkLN-0008Ib-PZ
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 12:52:37 +0100
-Date: Tue, 15 Jan 2008 12:52:37 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JEkPa-0008LE-5E
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 12:56:58 +0100
+Date: Tue, 15 Jan 2008 12:56:58 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080115115237.GB31275@thorin>
-References: <ca0f59980801090921x7403159fjd40f89f4e272574d@mail.gmail.com>
-	<ca0f59980801090956r42856cfbjdc657d1cc4521d84@mail.gmail.com>
-	<47852F7C.6030407@nic.fi>
-	<ca0f59980801100212w1de85abap7886d925e1998f41@mail.gmail.com>
-	<ca0f59980801120051k33abcf07wc7c387dde7dfa718@mail.gmail.com>
-	<ca0f59980801130049w7f3ab6f9rfe17821510424d6e@mail.gmail.com>
-	<874pdhh920.fsf@xs4all.nl>
-	<ca0f59980801140836m429c1db6r9026b49dfb936a51@mail.gmail.com>
-	<87abn74ajo.fsf@xs4all.nl>
+Message-ID: <20080115115658.GC31275@thorin>
+References: <20080109114134.GB11819@thorin>
+	<1199886020.6568.5.camel@localhost.localdomain>
+	<1199886620.6568.8.camel@localhost.localdomain>
+	<20080109143446.GD2684@thorin>
+	<1199890518.16753.8.camel@localhost.localdomain>
+	<20080109153648.GA8510@thorin>
+	<1199896057.16753.23.camel@localhost.localdomain>
+	<20080109234940.GA5331@thorin> <20080110124317.GA5212@thorin>
+	<87odbn2uzc.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <87abn74ajo.fsf@xs4all.nl>
+In-Reply-To: <87odbn2uzc.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -45,7 +45,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] jpeg image reader
+Subject: Re: [PATCH] fix `lvm' and `raid' loading for grub-install/core.img
+	and update-grub/grub.cfg problems
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,31 +59,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 11:54:25 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 11:58:57 -0000
 
-On Tue, Jan 15, 2008 at 12:01:47PM +0100, Marco Gerards wrote:
-> Bean <bean123ch@gmail.com> writes:
+On Tue, Jan 15, 2008 at 12:23:19PM +0100, Marco Gerards wrote:
+> Robert Millan <rmh@aybabtu.com> writes:
 > 
-> > On Jan 14, 2008 2:31 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> >> > /*
-> >> >  *  GRUB  --  GRand Unified Bootloader
-> >> >  *  Copyright (C) 2008  Free Software Foundation, Inc.
-> >>
-> >> Did you write all the code yourself?
-> >
-> > yes, but i take some code segment from Independent JPEG Group's
-> > implementation, such as idct transformation and ycrcb -> rgb
-> > conversion.
+> > New patch, a bit simpler (after giving it a though, I don't think the gained
+> > speed is worth the extra complication)
 > 
-> I do not think these algorithms can be copyrighted and are in the
-> public domain?  Can you check this?
+> What does this patch fix?  Too many problems in one thread...
 
-Only actual code can be copyrighted.  Algorithms can only be patented.
+It fixes loading of lvm/raid modules in two situations:
 
-Copyright expires into public domain, but this is only theoretical since
-they reform copyright law every 20 years to extend it.
+  - In core.img, by grub-install, when they're needed to access /boot.
+    This is still not enough to get it working due to another bug
+    (detection of partmap).
 
-I think only patents actually expire in practice.
+  - In grub.cfg, by update-grub, when they're needed to access /usr
+    for the font file.
+
+> BTW, does it also work for the case both LVM and RAID are used?
+
+No, for that we need to handle recursion in grub-probe, which is the same
+we'll need to get partmap detection working on lvm/raid.
 
 -- 
 Robert Millan
