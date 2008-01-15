@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEpoE-00080m-JB
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 12:42:46 -0500
+	id 1JEq6D-0001JO-NH
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 13:01:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEpoC-0007zH-Ig
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 12:42:44 -0500
+	id 1JEq6C-0001I4-EV
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:01:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEpoA-0007yK-1A
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 12:42:44 -0500
+	id 1JEq6B-0001HD-Cf
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:01:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEpo9-0007yC-PH
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 12:42:41 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JEpo9-0003FT-B2
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 12:42:41 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 15 Jan 2008 12:42:40 -0500
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id F23E2618FE1
-	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 12:42:39 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080115171747.GA14625@thorin>
-References: <20080115171747.GA14625@thorin>
-Content-Type: text/plain
-Date: Tue, 15 Jan 2008 12:42:39 -0500
-Message-Id: <1200418959.17542.6.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.2 (2.12.2-3.fc8) 
-Content-Transfer-Encoding: 7bit
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEq6B-0001H3-9y
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:01:19 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEq69-0006z1-I8
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:01:18 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEq5y-0005Mi-N3
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:01:12 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JEq4N-0005ak-01
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 18:59:27 +0100
+Date: Tue, 15 Jan 2008 18:59:26 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20080115175926.GA21483@thorin>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="/9DWx/yDrRhgMJTb"
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] improve grub_mm_init_region() debug message
+Subject: [PATCH] Initial i386-ieee1275 support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,20 +48,270 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 17:42:45 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 18:01:20 -0000
 
 
-On Tue, 2008-01-15 at 18:17 +0100, Robert Millan wrote:
-> -  grub_dprintf ("mem", "Using memory for heap: addr=%p, size=%u\n",
-> addr, (unsigned int) size);
-> +  grub_dprintf ("mem", "Using memory for heap: start=%p, end=%p\n",
-> addr, addr + size);
+--/9DWx/yDrRhgMJTb
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Maybe addr+size-1 would be better?  Inclusive boundaries are more
-intuitive.  Just run "cat /proc/iomem" to see what I mean.
+
+This patch adds initial i386-ieee1275 support.
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
+
+--/9DWx/yDrRhgMJTb
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="i386-ieee1275.diff"
+
+
+	* configure.ac: Add `i386-ieee1275' to the list of supported targets.
+	* conf/i386-ieee1275.rmk: New file.
+	* include/grub/i386/ieee1275/console.h: Likewise.
+	* include/grub/i386/ieee1275/ieee1275.h: Likewise.
+	* include/grub/i386/ieee1275/kernel.h: Likewise.
+	* include/grub/i386/ieee1275/time.h: Likewise.
+	* kern/i386/ieee1275/init.c: Likewise.
+	* kern/i386/ieee1275/startup.S: Likewise.
+
+diff -Nurp grub2/conf/i386-ieee1275.rmk i386-ofw/conf/i386-ieee1275.rmk
+--- grub2/conf/i386-ieee1275.rmk	1970-01-01 01:00:00.000000000 +0100
++++ i386-ofw/conf/i386-ieee1275.rmk	2008-01-15 18:56:44.000000000 +0100
+@@ -0,0 +1,117 @@
++# -*- makefile -*-
++
++COMMON_ASFLAGS	= -m32 -nostdinc -fno-builtin
++COMMON_CFLAGS	= -ffreestanding -mrtd -mregparm=3
++COMMON_LDFLAGS	= -nostdlib -static -lgcc
++
++# Images.
++pkglib_PROGRAMS = kernel.elf
++
++# For kernel.elf.
++kernel_elf_SOURCES = kern/i386/ieee1275/startup.S kern/i386/ieee1275/init.c \
++	kern/powerpc/ieee1275/init.c \
++	kern/powerpc/ieee1275/cmain.c kern/powerpc/ieee1275/openfw.c \
++	kern/main.c kern/device.c \
++	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c \
++	kern/misc.c kern/mm.c kern/loader.c kern/rescue.c kern/term.c \
++	kern/i386/dl.c kern/parser.c kern/partition.c \
++	kern/env.c \
++	kern/ieee1275/ieee1275.c \
++	term/ieee1275/ofconsole.c disk/ieee1275/ofdisk.c \
++	symlist.c
++kernel_elf_HEADERS = arg.h cache.h device.h disk.h dl.h elf.h elfload.h \
++	env.h err.h file.h fs.h kernel.h loader.h misc.h mm.h net.h parser.h \
++	partition.h pc_partition.h rescue.h symbol.h term.h time.h types.h \
++	ieee1275/ieee1275.h
++kernel_elf_CFLAGS = $(COMMON_CFLAGS)
++kernel_elf_LDFLAGS = $(COMMON_LDFLAGS) -Wl,-N,-S,-Ttext,0x10000,-Bstatic
++
++MOSTLYCLEANFILES += symlist.c kernel_syms.lst
++DEFSYMFILES += kernel_syms.lst
++
++symlist.c: $(addprefix include/grub/,$(kernel_elf_HEADERS)) config.h gensymlist.sh
++	/bin/sh gensymlist.sh $(filter %.h,$^) > $@ || (rm -f $@; exit 1)
++
++kernel_syms.lst: $(addprefix include/grub/,$(kernel_elf_HEADERS)) config.h genkernsyms.sh
++	/bin/sh genkernsyms.sh $(filter %.h,$^) > $@ || (rm -f $@; exit 1)
++
++# Utilities.
++bin_UTILITIES = grub-mkimage
++sbin_UTILITIES = grub-mkdevicemap grub-probe
++ifeq ($(enable_grub_emu), yes)
++sbin_UTILITIES += grub-emu
++endif
++
++# For grub-mkimage.
++grub_mkimage_SOURCES = util/elf/grub-mkimage.c util/misc.c \
++	util/resolve.c
++grub_mkimage_LDFLAGS = $(LIBLZO)
++
++# For grub-mkdevicemap.
++grub_mkdevicemap_SOURCES = util/grub-mkdevicemap.c util/misc.c		\
++	util/i386/get_disk_name.c
++
++# For grub-probe.
++util/grub-probe.c_DEPENDENCIES = grub_probe_init.h
++grub_probe_SOURCES = util/grub-probe.c	\
++	util/biosdisk.c	util/misc.c util/getroot.c	\
++	kern/device.c kern/disk.c kern/err.c kern/misc.c fs/fat.c	\
++	fs/ext2.c kern/parser.c kern/partition.c 			\
++	partmap/pc.c partmap/apple.c partmap/gpt.c 			\
++	fs/ufs.c fs/minix.c fs/hfs.c fs/jfs.c fs/ntfs.c fs/ntfscomp.c	\
++	fs/xfs.c fs/affs.c fs/sfs.c fs/hfsplus.c			\
++	kern/fs.c							\
++	kern/env.c fs/fshelp.c 	\
++	disk/lvm.c disk/raid.c grub_probe_init.c
++
++# For grub-emu.
++grub_emu_DEPENDENCIES = grub_script.tab.c grub_script.tab.h		\
++	grub_emu_init.h
++grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c	\
++	commands/configfile.c commands/echo.c commands/help.c		\
++	commands/terminal.c commands/ls.c commands/test.c 		\
++	commands/search.c commands/blocklist.c commands/hexdump.c	\
++	commands/ieee1275/halt.c commands/ieee1275/reboot.c		\
++	commands/i386/cpuid.c						\
++	disk/host.c disk/loopback.c	disk/raid.c disk/lvm.c		\
++	fs/affs.c fs/ext2.c fs/fat.c fs/fshelp.c fs/hfs.c fs/iso9660.c	\
++	fs/jfs.c fs/minix.c fs/sfs.c fs/ufs.c fs/xfs.c fs/hfsplus.c	\
++	fs/ntfs.c fs/ntfscomp.c	fs/cpio.c				\
++	io/gzio.c							\
++	kern/device.c kern/disk.c kern/dl.c kern/elf.c kern/env.c	\
++	kern/err.c							\
++	normal/execute.c kern/file.c kern/fs.c normal/lexer.c 		\
++	kern/loader.c kern/main.c kern/misc.c kern/parser.c		\
++	grub_script.tab.c kern/partition.c kern/rescue.c kern/term.c	\
++	normal/arg.c normal/cmdline.c normal/command.c normal/function.c\
++	normal/completion.c normal/main.c				\
++	normal/menu.c normal/menu_entry.c normal/misc.c normal/script.c	\
++	normal/color.c							\
++	partmap/amiga.c	partmap/apple.c partmap/pc.c partmap/sun.c	\
++	partmap/acorn.c partmap/gpt.c					\
++	util/console.c util/hostfs.c util/grub-emu.c util/misc.c	\
++	util/biosdisk.c util/getroot.c			\
++	util/i386/pc/misc.c grub_emu_init.c
++
++grub_emu_LDFLAGS = $(LIBCURSES)
++
++# Modules.
++pkglib_MODULES = normal.mod cpuid.mod
++
++# For normal.mod.
++normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
++normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
++	normal/completion.c normal/execute.c		 		\
++	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
++	normal/menu_entry.c normal/misc.c grub_script.tab.c 		\
++	normal/script.c normal/i386/setjmp.S normal/color.c
++normal_mod_CFLAGS = $(COMMON_CFLAGS)
++normal_mod_ASFLAGS = $(COMMON_ASFLAGS)
++normal_mod_LDFLAGS = $(COMMON_LDFLAGS)
++
++# For cpuid.mod.
++cpuid_mod_SOURCES = commands/i386/cpuid.c
++cpuid_mod_CFLAGS = $(COMMON_CFLAGS)
++cpuid_mod_LDFLAGS = $(COMMON_LDFLAGS)
++
++include $(srcdir)/conf/common.mk
+diff -Nurp grub2/configure.ac i386-ofw/configure.ac
+--- grub2/configure.ac	2007-12-25 10:09:42.000000000 +0100
++++ i386-ofw/configure.ac	2008-01-15 18:56:44.000000000 +0100
+@@ -1,6 +1,6 @@
+ # Process this file with autoconf to produce a configure script.
+ 
+-# Copyright (C) 2002,2003,2004,2005,2006,2007  Free Software Foundation, Inc.
++# Copyright (C) 2002,2003,2004,2005,2006,2007,2008  Free Software Foundation, Inc.
+ #
+ # This configure.ac is free software; the author
+ # gives unlimited permission to copy and/or distribute it,
+@@ -79,6 +79,7 @@ case "$target_cpu"-"$platform" in
+   i386-efi) ;;
+   i386-pc) ;;
+   i386-linuxbios) ;;
++  i386-ieee1275) ;;
+   powerpc-ieee1275) ;;
+   sparc64-ieee1275) ;;
+   *) AC_MSG_ERROR([unsupported machine type]) ;;
+diff -Nurp grub2/include/grub/i386/ieee1275/console.h i386-ofw/include/grub/i386/ieee1275/console.h
+--- grub2/include/grub/i386/ieee1275/console.h	1970-01-01 01:00:00.000000000 +0100
++++ i386-ofw/include/grub/i386/ieee1275/console.h	2008-01-15 18:56:44.000000000 +0100
+@@ -0,0 +1 @@
++#include <grub/powerpc/ieee1275/console.h>
+diff -Nurp grub2/include/grub/i386/ieee1275/ieee1275.h i386-ofw/include/grub/i386/ieee1275/ieee1275.h
+--- grub2/include/grub/i386/ieee1275/ieee1275.h	1970-01-01 01:00:00.000000000 +0100
++++ i386-ofw/include/grub/i386/ieee1275/ieee1275.h	2008-01-15 18:56:44.000000000 +0100
+@@ -0,0 +1 @@
++#include <grub/powerpc/ieee1275/ieee1275.h>
+diff -Nurp grub2/include/grub/i386/ieee1275/kernel.h i386-ofw/include/grub/i386/ieee1275/kernel.h
+--- grub2/include/grub/i386/ieee1275/kernel.h	1970-01-01 01:00:00.000000000 +0100
++++ i386-ofw/include/grub/i386/ieee1275/kernel.h	2008-01-15 18:56:44.000000000 +0100
+@@ -0,0 +1 @@
++#include <grub/powerpc/ieee1275/kernel.h>
+diff -Nurp grub2/include/grub/i386/ieee1275/time.h i386-ofw/include/grub/i386/ieee1275/time.h
+--- grub2/include/grub/i386/ieee1275/time.h	1970-01-01 01:00:00.000000000 +0100
++++ i386-ofw/include/grub/i386/ieee1275/time.h	2008-01-15 18:56:44.000000000 +0100
+@@ -0,0 +1 @@
++#include <grub/powerpc/ieee1275/time.h>
+diff -Nurp grub2/kern/i386/ieee1275/init.c i386-ofw/kern/i386/ieee1275/init.c
+--- grub2/kern/i386/ieee1275/init.c	1970-01-01 01:00:00.000000000 +0100
++++ i386-ofw/kern/i386/ieee1275/init.c	2008-01-15 18:56:44.000000000 +0100
+@@ -0,0 +1,26 @@
++/*  init.c -- Initialize GRUB on Open Firmware.  */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2003,2004,2005,2007,2008 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/types.h>
++
++void 
++grub_arch_sync_caches (void *address __attribute__ ((unused)),
++		       grub_size_t len __attribute__ ((unused)))
++{
++}
+diff -Nurp grub2/kern/i386/ieee1275/startup.S i386-ofw/kern/i386/ieee1275/startup.S
+--- grub2/kern/i386/ieee1275/startup.S	1970-01-01 01:00:00.000000000 +0100
++++ i386-ofw/kern/i386/ieee1275/startup.S	2008-01-15 18:56:44.000000000 +0100
+@@ -0,0 +1,38 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 1999,2000,2001,2002,2003,2005,2006,2007,2008 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#define ASM_FILE	1
++
++#include <grub/symbol.h>
++
++/*
++ * Note: GRUB is compiled with the options -mrtd and -mregparm=3.
++ *       So the first three arguments are passed in %eax, %edx, and %ecx,
++ *       respectively, and if a function has a fixed number of arguments
++ *       and the number if greater than three, the function must return
++ *       with "ret $N" where N is ((the number of arguments) - 3) * 4.
++ */
++
++	.file	"startup.S"
++	.text
++	.globl	start, _start
++
++start:
++_start:
++	movl %eax, %ecx
++	jmp EXT_C(cmain)
+
+--/9DWx/yDrRhgMJTb--
 
 
