@@ -1,45 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEjXR-0004E5-On
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 06:01:01 -0500
+	id 1JEjeG-0006vc-9f
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 06:08:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEjXQ-0004Dp-HP
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:01:00 -0500
+	id 1JEjeE-0006vA-8y
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:08:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEjXO-0004Db-Sy
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:01:00 -0500
+	id 1JEjeD-0006uh-3K
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:08:01 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEjXO-0004DY-P3
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:00:58 -0500
-Received: from smtp-vbr15.xs4all.nl ([194.109.24.35])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEjeC-0006ue-Pm
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:08:00 -0500
+Received: from smtp-vbr6.xs4all.nl ([194.109.24.26])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JEjXO-0005B0-7A
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:00:58 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1JEjeC-00066E-9f
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:08:00 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr15.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0FB0pEq054247
-	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 12:00:52 +0100 (CET)
+	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0FB7we0005267
+	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 12:07:59 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980801090921x7403159fjd40f89f4e272574d@mail.gmail.com>
-	<ca0f59980801090956r42856cfbjdc657d1cc4521d84@mail.gmail.com>
-	<47852F7C.6030407@nic.fi>
-	<ca0f59980801100212w1de85abap7886d925e1998f41@mail.gmail.com>
-	<ca0f59980801120051k33abcf07wc7c387dde7dfa718@mail.gmail.com>
-	<ca0f59980801130049w7f3ab6f9rfe17821510424d6e@mail.gmail.com>
-	<874pdhh920.fsf@xs4all.nl>
-	<ca0f59980801140836m429c1db6r9026b49dfb936a51@mail.gmail.com>
+References: <ca0f59980712310751h3e5af8cet9a729310b008cf0b@mail.gmail.com>
+	<87ir1xftyi.fsf@xs4all.nl>
+	<ca0f59980801131118p636fa8d1t4c24a32972957d7c@mail.gmail.com>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 15 Jan 2008 12:01:47 +0100
-In-Reply-To: <ca0f59980801140836m429c1db6r9026b49dfb936a51@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Tue, 15 Jan 2008 00:36:26 +0800")
-Message-ID: <87abn74ajo.fsf@xs4all.nl>
+Date: Tue, 15 Jan 2008 12:08:54 +0100
+In-Reply-To: <ca0f59980801131118p636fa8d1t4c24a32972957d7c@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Mon, 14 Jan 2008 03:18:03 +0800")
+Message-ID: <8763xv4a7t.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] jpeg image reader
+Subject: Re: [PATCH] Bug fix for parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,71 +47,159 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 11:01:00 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 11:08:03 -0000
 
 Bean <bean123ch@gmail.com> writes:
 
-> On Jan 14, 2008 2:31 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
->> > /*
->> >  *  GRUB  --  GRand Unified Bootloader
->> >  *  Copyright (C) 2008  Free Software Foundation, Inc.
+> On Jan 14, 2008 2:42 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
+>> > @@ -99,6 +101,9 @@ grub_script_execute_cmdline (struct grub_script_cmd *cmd)
+>> >    grubcmd = grub_command_find (cmdline->cmdname);
+>> >    if (! grubcmd)
+>> >      {
+>> > +      /* Ignore errors.  */
+>> > +      grub_errno = GRUB_ERR_NONE;
+>> > +
 >>
->> Did you write all the code yourself?
+>> What are the implications of this?
 >
-> yes, but i take some code segment from Independent JPEG Group's
-> implementation, such as idct transformation and ycrcb -> rgb
-> conversion.
-
-I do not think these algorithms can be copyrighted and are in the
-public domain?  Can you check this?
-
-Colorspace convertion can be easily done.  I might even have some self
-written code for this.  As for the IDCT, I could do that too, if it is
-problematic?
-
-> please remind me if something is left out.
-
-I don't see anything you missed.  Please see this last comment below.
-
-> static grub_err_t
-> grub_jpeg_decode_sof (struct grub_jpeg_data *data)
-> {
->   int i, cc;
->   grub_uint32_t next_marker;
->
->   next_marker = data->file->offset;
->   next_marker += grub_jpeg_get_word (data);
->
->   if (grub_jpeg_get_byte (data) != 8)
->     return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-> 		       "jpeg: only 8-bit precision is supported");
->
->   data->image_height = grub_jpeg_get_word (data);
->   data->image_width = grub_jpeg_get_word (data);
->
->   if ((!data->image_height) || (!data->image_width))
->     return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid image size");
->
->   cc = grub_jpeg_get_byte (data);
->   if (cc != 3)
->     return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-> 		       "jpeg: component count must be 3");
->
->   for (i = 0; i < cc; i++)
+> here is the function :
+>   /* Lookup the command.  */
+>   grubcmd = grub_command_find (cmdline->cmdname);
+>   if (! grubcmd)
 >     {
->       int id, ss;
+>       /* Ignore errors.  */
+> +     grub_errno = GRUB_ERR_NONE;
 >
->       id = grub_jpeg_get_byte (data) - 1;
->       if ((id < 0) || (id >= 3))
-> 	return grub_error (GRUB_ERR_BAD_FILE_TYPE, "jpeg: invalid index");
->
->       ss = grub_jpeg_get_byte (data);	/* sampling factor  */
->       if (!id)
+>       /* It's not a GRUB command, try all functions.  */
+>       func = grub_script_function_find (cmdline->cmdname);
+>       if (! func)
 > 	{
-> 	  data->vs = ss & 0xF;	/* vertical sampling  */
-> 	  data->hs = ss >> 4;	/* horizontal sampling  */
+>
+> if the command is not found, grub_errno would be set, this will effect
+> the later grub_script_function_find when it try to load the module
+> from disk.
 
-Please use correct interpunction.
+Ah, ok.  Anyways, it looks fine to me in this context.
+
+>> >        /* It's not a GRUB command, try all functions.  */
+>> >        func = grub_script_function_find (cmdline->cmdname);
+>> >        if (! func)
+>> > diff --git a/normal/main.c b/normal/main.c
+>> > index ccea447..32e649c 100644
+>> > --- a/normal/main.c
+>> > +++ b/normal/main.c
+>> > @@ -261,6 +261,9 @@ read_config_file (const char *config, int nested)
+>> >        /* Execute the command(s).  */
+>> >        grub_script_execute (parsed_script);
+>> >
+>> > +      /* Ignore errors.  */
+>> > +      grub_errno = GRUB_ERR_NONE;
+>>
+>> Same for this.  Errors are not shown this way, for example.
+>
+> if grub_error is set, it will effect the parser, caused menu not to be
+> showed, etc.
+
+Right, but do you want to see a menu if not everything is correctly executed?
+
+>>
+>> >        /* The parsed script was executed, throw it away.  */
+>> >        grub_script_free (parsed_script);
+>> >      }
+>> > diff --git a/normal/parser.y b/normal/parser.y
+>> > index 19cd1bd..8771773 100644
+>> > --- a/normal/parser.y
+>> > +++ b/normal/parser.y
+>> > @@ -43,7 +43,7 @@
+>> >  %token GRUB_PARSER_TOKEN_FI          "fi"
+>> >  %token GRUB_PARSER_TOKEN_NAME
+>> >  %token GRUB_PARSER_TOKEN_VAR
+>> > -%type <cmd> script grubcmd command commands commandblock menuentry if
+>> > +%type <cmd> script script_1 grubcmd command commands commandblock menuentry if
+>> >  %type <arglist> arguments;
+>> >  %type <arg> argument;
+>> >  %type <string> "if" "while" "function" "else" "then" "fi"
+>> > @@ -55,12 +55,22 @@
+>> >
+>> >  %%
+>> >  /* It should be possible to do this in a clean way...  */
+>> > -script:              { state->err = 0} newlines commands
+>> > +script:              { state->err = 0} script_1
+>> >                 {
+>> > -                 state->parsed = $3;
+>> > +                 state->parsed = $2;
+>> >                 }
+>> >  ;
+>> >
+>> > +script_1:    commands { $$ = $1; }
+>> > +             | function '\n' { $$ = 0; }
+>> > +             | menuentry '\n' { $$ = $1; }
+>> > +;
+>>
+>> I do not like the name "script_1".
+>
+> what do you suggest ?
+
+Hopefully someone else knows a better name? :-)
+
+>>
+>> Looks fine to me at first sight.
+>>
+>> >  /* A function.  Carefully save the memory that is allocated.  Don't
+>> > @@ -194,7 +194,6 @@ function: "function" GRUB_PARSER_TOKEN_NAME
+>> >  commandblock:        '{'
+>> >                 {
+>> >                   grub_script_lexer_ref (state->lexerstate);
+>> > -                    grub_script_lexer_record_start (state->lexerstate);
+>>
+>> Ehm?  Can you explain this?  If I am not mistaken, this will result in
+>> a memory leak.
+>
+> I split commandblock from menuentry, now it's a standalone statement.
+
+Ah ok, so there is a grub_script_lexer_record_start elsewhere that
+forfills the same role?
+
+> commandblock:	'{'
+> 		  {
+> 		    grub_script_lexer_ref (state->lexerstate);
+> 		  }
+>                 newlines commands '}'
+>                   {
+> 		    grub_script_lexer_deref (state->lexerstate);
+> 		    $$ = $4;
+> 		  }
+>
+>
+>>
+>> >                 }
+>> >                  newlines commands '}'
+>> >                    {
+>> > @@ -204,10 +203,17 @@ commandblock:   '{'
+>> >  ;
+>> >
+>> >  /* A menu entry.  Carefully save the memory that is allocated.  */
+>> > -menuentry:   "menuentry" argument newlines commandblock
+>> > +menuentry:   "menuentry" argument
+>> > +               {
+>> > +                 grub_script_lexer_ref (state->lexerstate);
+>> > +               } newlines '{'
+>> > +               {
+>> > +                 grub_script_lexer_record_start (state->lexerstate);
+>> > +               } newlines commands '}'
+>>
+>>
+>> What was the problem here?
+>
+> I don't like the idea of deref in another statement, and now we can
+> use {} separately.
+
+Of deref?  Can you explain?  The idea of commandblock was that this
+structure might show up more often.  But I have no objections for now
+if a bug is fixed this way.
+
+Btw, does this patch incorporate the previous patch you sent in
+regarding scripting?
 
 --
 Marco
