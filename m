@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEkoU-0000qJ-7e
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 07:22:42 -0500
+	id 1JEkq0-0001j4-05
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 07:24:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEkoS-0000pP-Mq
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:22:40 -0500
+	id 1JEkpy-0001io-PE
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:24:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEkoQ-0000mw-Gn
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:22:39 -0500
+	id 1JEkpy-0001iW-7W
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:24:14 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEkoQ-0000mt-9r
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:22:38 -0500
-Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JEkoP-0000id-Qt
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:22:38 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0FCMYxs040280;
-	Tue, 15 Jan 2008 13:22:35 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEkpy-0001iS-4E
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:24:14 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEkpx-0000yr-KR
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:24:13 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEkpr-0004sB-DB
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:24:12 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JEko6-0000BE-47
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:22:18 +0100
+Date: Tue, 15 Jan 2008 13:22:18 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080112031444.GA30703@thorin> <87hchf2ulp.fsf@xs4all.nl>
-	<20080115120643.GD31275@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 15 Jan 2008 13:23:30 +0100
-In-Reply-To: <20080115120643.GD31275@thorin> (Robert Millan's message of "Tue, 
-	15 Jan 2008 13:06:43 +0100")
-Message-ID: <87tzlf1dml.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080115122218.GG31275@thorin>
+References: <20080113203041.GA25702@thorin> <1200320439.13534.4.camel@dv>
+	<20080114142731.GA28109@thorin>
+	<20080114234930.i3cws167e68c8osc@webmail.spamcop.net>
+	<20080115121257.GF31275@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Cc: devel@lists.laptop.org
-Subject: Re: GRUB on OLPC / XO
+Content-Type: multipart/mixed; boundary="h31gzZEtNLTqOjlF"
+Content-Disposition: inline
+In-Reply-To: <20080115121257.GF31275@thorin>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] fix endianess in IEEE-1275 integer properties
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,100 +53,164 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 12:22:40 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 12:24:15 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
 
-[...]
+--h31gzZEtNLTqOjlF
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
->> Great!  I'll just review the patch! :-)
->
-> Please don't.  It's not meant for review, was just a proof of concept.  The
-> patches I actually intend to get merged are being sent separately (see my later
-> mails on this).
->
-> Oh well, too late.. :-)
+On Tue, Jan 15, 2008 at 01:12:57PM +0100, Robert Millan wrote:
+> 
+> Ok.  Checked in the first one.  I'll complete the second now.
 
-Whoops ;-)
+Here.  Please can you test?
 
->> > +COMMON_ASFLAGS	= -m32 -nostdinc -fno-builtin
->> > +COMMON_CFLAGS	= -ffreestanding -mrtd -mregparm=3
->> > +COMMON_LDFLAGS	= -nostdlib -static -lgcc
->> 
->> Why mregparm?  I don't think we need this for OF?  Do you call
->> assembler functions?
->
-> OFW expects %eax to be the first parameter in callbacks.  Other than this,
-> I assumed -mregparm is a useful size optimization.  Is that not it?  Why
-> do we have it on i386-pc then?
+-- 
+Robert Millan
 
-On i386-pc the size restrictions are more important.  On OF the binary
-is loaded from the filesystem.
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
->> >    /* Load pre-loaded modules and free the space.  */
->> >    grub_register_exported_symbols ();
->> > -  grub_load_modules ();
->> > +//  grub_load_modules ();
->> 
->> Why?
->
-> I still don't know.  Memory corruption I think.  I'm investigating.
+--h31gzZEtNLTqOjlF
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="integer.diff"
 
-Ah :-)
 
->> > diff -x '*.mk' -x '*~' -x CVS -x .svn -x configure -x config.h.in -Nurp ../../grub2/kern/powerpc/ieee1275/cmain.c ./kern/powerpc/ieee1275/cmain.c
->> > --- ../../grub2/kern/powerpc/ieee1275/cmain.c	2007-12-30 09:52:05.000000000 +0100
->> > +++ ./kern/powerpc/ieee1275/cmain.c	2008-01-12 03:12:01.000000000 +0100
->> > @@ -58,7 +58,7 @@ grub_ieee1275_find_options (void)
->> >    grub_ieee1275_finddevice ("/options", &options);
->> >    rc = grub_ieee1275_get_property (options, "real-mode?", &realmode,
->> >  				   sizeof realmode, 0);
->> > -  if ((rc >= 0) && realmode)
->> > +//  if ((rc >= 0) && realmode)
->> >      grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_REAL_MODE);
->> 
->> Ehm?
->
-> Nothing to see here.  Move along.... :-)
+	* include/grub/ieee1275/ieee1275.h
+	(grub_ieee1275_get_integer_property): New function prototype.
 
-:-)
+	* kern/ieee1275/ieee1275.c: Include `<grub/types.h>'.
+	(grub_ieee1275_get_integer_property): New function.  Wraps around
+	grub_ieee1275_get_property() to handle endianess.
 
->> > -  while (i < sizeof (available))
->> > +  while (i < sizeof (available) && available[i])
->> >      {
->> >        grub_uint64_t address;
->> >        grub_uint64_t size;
->> >  
->> > -      address = available[i++];
->> > +      address = grub_be_to_cpu32 (available[i++]);
->> 
->> Why do you do this?  Isn't this information available in native byte order?
->
-> See my other mail about IEEE-1275 and endianess.
+	* kern/powerpc/ieee1275/cmain.c (grub_ieee1275_find_options): Replace
+	grub_ieee1275_get_property() with grub_ieee1275_get_integer_property()
+	where appropiate.
+	* kern/powerpc/ieee1275/openfw.c (grub_available_iterate): Likewise.
+	(grub_map): Likewise.
+	* kern/sparc64/ieee1275/openfw.c (grub_map): Likewise.
 
-Which subject?
+diff -urp grub2/include/grub/ieee1275/ieee1275.h integer/include/grub/ieee1275/ieee1275.h
+--- grub2/include/grub/ieee1275/ieee1275.h	2007-07-22 11:05:10.000000000 +0200
++++ integer/include/grub/ieee1275/ieee1275.h	2008-01-15 13:17:27.000000000 +0100
+@@ -97,6 +97,10 @@ int EXPORT_FUNC(grub_ieee1275_get_proper
+ 					     const char *property, void *buf,
+ 					     grub_size_t size,
+ 					     grub_ssize_t *actual);
++int EXPORT_FUNC(grub_ieee1275_get_integer_property) (grub_ieee1275_phandle_t phandle,
++						     const char *property, grub_uint32_t *buf,
++						     grub_size_t size,
++						     grub_ssize_t *actual);
+ int EXPORT_FUNC(grub_ieee1275_next_property) (grub_ieee1275_phandle_t phandle,
+ 					      char *prev_prop, char *prop);
+ int EXPORT_FUNC(grub_ieee1275_get_property_length) 
+diff -urp grub2/kern/ieee1275/ieee1275.c integer/kern/ieee1275/ieee1275.c
+--- grub2/kern/ieee1275/ieee1275.c	2007-07-22 01:32:27.000000000 +0200
++++ integer/kern/ieee1275/ieee1275.c	2008-01-15 13:17:27.000000000 +0100
+@@ -18,6 +18,7 @@
+  */
+ 
+ #include <grub/ieee1275/ieee1275.h>
++#include <grub/types.h>
+ 
+ #define IEEE1275_PHANDLE_INVALID  ((grub_ieee1275_phandle_t) -1)
+ #define IEEE1275_IHANDLE_INVALID  ((grub_ieee1275_ihandle_t) 0)
+@@ -89,6 +90,26 @@ grub_ieee1275_get_property (grub_ieee127
+ }
+ 
+ int
++grub_ieee1275_get_integer_property (grub_ieee1275_phandle_t phandle,
++				    const char *property, grub_uint32_t *buf,
++				    grub_size_t size, grub_ssize_t *actual)
++{
++  int ret;
++  ret = grub_ieee1275_get_property (phandle, property, (void *) buf, size, actual);
++#ifndef GRUB_CPU_WORDS_BIGENDIAN
++  /* Integer properties are always in big endian.  */
++  if (ret == 0)
++    {
++      int i;
++      size /= sizeof (grub_uint32_t);
++      for (i = 0; i < size; i++)
++	buf[i] = grub_be_to_cpu32 (buf[i]);
++    }
++#endif
++  return ret;
++}
++
++int
+ grub_ieee1275_next_property (grub_ieee1275_phandle_t phandle, char *prev_prop,
+ 			     char *prop)
+ {
+diff -urp grub2/kern/powerpc/ieee1275/cmain.c integer/kern/powerpc/ieee1275/cmain.c
+--- grub2/kern/powerpc/ieee1275/cmain.c	2007-12-30 09:52:05.000000000 +0100
++++ integer/kern/powerpc/ieee1275/cmain.c	2008-01-15 13:17:27.000000000 +0100
+@@ -56,8 +56,8 @@ grub_ieee1275_find_options (void)
+   int is_smartfirmware = 0;
+ 
+   grub_ieee1275_finddevice ("/options", &options);
+-  rc = grub_ieee1275_get_property (options, "real-mode?", &realmode,
+-				   sizeof realmode, 0);
++  rc = grub_ieee1275_get_integer_property (options, "real-mode?", &realmode,
++					   sizeof realmode, 0);
+   if ((rc >= 0) && realmode)
+     grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_REAL_MODE);
+ 
+diff -urp grub2/kern/powerpc/ieee1275/openfw.c integer/kern/powerpc/ieee1275/openfw.c
+--- grub2/kern/powerpc/ieee1275/openfw.c	2008-01-15 13:13:58.000000000 +0100
++++ integer/kern/powerpc/ieee1275/openfw.c	2008-01-15 13:17:27.000000000 +0100
+@@ -148,17 +148,17 @@ grub_err_t grub_available_iterate (int (
+ 
+   /* Determine the format of each entry in `available'.  */
+   grub_ieee1275_finddevice ("/", &root);
+-  grub_ieee1275_get_property (root, "#address-cells", &address_cells,
+-	sizeof address_cells, 0);
+-  grub_ieee1275_get_property (root, "#size-cells", &size_cells,
+-	sizeof size_cells, 0);
++  grub_ieee1275_get_integer_property (root, "#address-cells", &address_cells,
++				      sizeof address_cells, 0);
++  grub_ieee1275_get_integer_property (root, "#size-cells", &size_cells,
++				      sizeof size_cells, 0);
+ 
+   /* Load `/memory/available'.  */
+   if (grub_ieee1275_finddevice ("/memory", &memory))
+     return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
+ 		       "Couldn't find /memory node");
+-  if (grub_ieee1275_get_property (memory, "available", available,
+-				  sizeof available, &available_size))
++  if (grub_ieee1275_get_integer_property (memory, "available", available,
++					  sizeof available, &available_size))
+     return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
+ 		       "Couldn't examine /memory/available property");
+ 
+@@ -203,8 +203,8 @@ grub_map (grub_addr_t phys, grub_addr_t 
+   grub_ieee1275_ihandle_t mmu;
+   int len;
+ 
+-  grub_ieee1275_get_property (grub_ieee1275_chosen, "mmu", &mmu, sizeof mmu,
+-			      &len);
++  grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "mmu", &mmu, sizeof mmu,
++				      &len);
+   if (len != sizeof mmu)
+     return -1;
+ 
+diff -urp grub2/kern/sparc64/ieee1275/openfw.c integer/kern/sparc64/ieee1275/openfw.c
+--- grub2/kern/sparc64/ieee1275/openfw.c	2007-12-30 09:52:05.000000000 +0100
++++ integer/kern/sparc64/ieee1275/openfw.c	2008-01-15 13:17:27.000000000 +0100
+@@ -183,8 +183,8 @@ grub_map (grub_addr_t phys, grub_addr_t 
+   grub_ieee1275_ihandle_t mmu;
+   grub_ssize_t len;
+ 
+-  grub_ieee1275_get_property (grub_ieee1275_chosen, "mmu", &mmu, sizeof mmu,
+-			      &len);
++  grub_ieee1275_get_integer_property (grub_ieee1275_chosen, "mmu", &mmu, sizeof mmu,
++				      &len);
+   if (len != sizeof mmu)
+     return -1;
+ 
 
->> > diff -x '*.mk' -x '*~' -x CVS -x .svn -x configure -x config.h.in -Nurp ../../grub2/term/ieee1275/ofconsole.c ./term/ieee1275/ofconsole.c
->> > --- ../../grub2/term/ieee1275/ofconsole.c	2007-12-25 12:10:47.000000000 +0100
->> > +++ ./term/ieee1275/ofconsole.c	2008-01-12 03:09:02.000000000 +0100
->> > @@ -369,9 +369,6 @@ static struct grub_term grub_ofconsole_t
->> >      .getwh = grub_ofconsole_getwh,
->> >      .gotoxy = grub_ofconsole_gotoxy,
->> >      .cls = grub_ofconsole_cls,
->> > -    .setcolorstate = grub_ofconsole_setcolorstate,
->> > -    .setcolor = grub_ofconsole_setcolor,
->> > -    .getcolor = grub_ofconsole_getcolor,
->> 
->> Why do you do this?
->
-> GRUB still wants to set light-gray/black color when run over serial port
-> (or OFW terminal which could pipe to serial port).  This is very ugly
-> when your serial port is mapped to a black/white gnome-terminal.
-
-I see.
-
---
-Marco
-
+--h31gzZEtNLTqOjlF--
 
 
