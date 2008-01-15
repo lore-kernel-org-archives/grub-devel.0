@@ -1,47 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEmQt-0000n5-Qt
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 09:06:27 -0500
+	id 1JEmih-0005X0-Jh
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 09:24:51 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEmQr-0000mr-UT
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 09:06:25 -0500
+	id 1JEmig-0005WV-5m
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 09:24:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEmQq-0000ma-GO
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 09:06:25 -0500
+	id 1JEmif-0005W8-AC
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 09:24:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEmQq-0000mX-BE
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 09:06:24 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEmQq-000164-2f
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 09:06:24 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEmQo-0004zu-PQ
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 15:06:23 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JEmPS-0002h4-5C
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 15:04:58 +0100
-Date: Tue, 15 Jan 2008 15:04:58 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEmif-0005W4-4g
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 09:24:49 -0500
+Received: from smtp-vbr16.xs4all.nl ([194.109.24.36])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JEmie-0005V6-U7
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 09:24:49 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr16.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0FEOldR094538
+	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 15:24:48 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080115140458.GA10206@thorin>
-References: <20080114141015.GA27293@thorin>
-	<200801142132.39086.okuji@enbug.org>
-	<20080114204751.GA6888@thorin> <87prw31dje.fsf@xs4all.nl>
-	<20080115124115.GC924@thorin> <87wsqbz1ys.fsf@xs4all.nl>
+References: <ca0f59980801090956r42856cfbjdc657d1cc4521d84@mail.gmail.com>
+	<ca0f59980801120051k33abcf07wc7c387dde7dfa718@mail.gmail.com>
+	<ca0f59980801130049w7f3ab6f9rfe17821510424d6e@mail.gmail.com>
+	<874pdhh920.fsf@xs4all.nl>
+	<ca0f59980801140836m429c1db6r9026b49dfb936a51@mail.gmail.com>
+	<87abn74ajo.fsf@xs4all.nl> <20080115115237.GB31275@thorin>
+	<87y7ar1dqn.fsf@xs4all.nl> <20080115122913.GI31275@thorin>
+	<8763xv1ckk.fsf@xs4all.nl>
+	<ca0f59980801150536r37b1ece2hcdb5265ae28c42db@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Tue, 15 Jan 2008 15:25:43 +0100
+In-Reply-To: <ca0f59980801150536r37b1ece2hcdb5265ae28c42db@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Tue, 15 Jan 2008 21:36:04 +0800")
+Message-ID: <87odbnyxlk.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87wsqbz1ys.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] fix flickering timeout message for slow terminals
-	(gfxterm)
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] jpeg image reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,23 +53,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 14:06:26 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 14:24:50 -0000
 
-On Tue, Jan 15, 2008 at 01:51:23PM +0100, Marco Gerards wrote:
-> > +void
-> > +print_timeout (int timeout, int offset, int second_stage)
-> 
-> please make this function static.
-> 
-> Otherwise, I do not see any problems.
+Bean <bean123ch@gmail.com> writes:
 
-Committed.
+> On Jan 15, 2008 8:46 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+>> Robert Millan <rmh@aybabtu.com> writes:
+>>
+>> > On Tue, Jan 15, 2008 at 01:21:04PM +0100, Marco Gerards wrote:
+>> >> >>
+>> >> >> I do not think these algorithms can be copyrighted and are in the
+>> >> >> public domain?  Can you check this?
+>> >> >
+>> >> > Only actual code can be copyrighted.  Algorithms can only be patented.
+>> >> >
+>> >> > Copyright expires into public domain, but this is only theoretical since
+>> >> > they reform copyright law every 20 years to extend it.
+>> >> >
+>> >> > I think only patents actually expire in practice.
+>> >>
+>> >> What I meant was, that the code Bean used is public domain already.
+>> >> AFAIK that's not uncommon for reference implementations.
+>> >
+>> > It shouldn't be.  I wouldn't be too sure though.
+>>
+>> Bean will know :-)
+>
+> I think copyright should not be the problem, the IJG's version can
+> practically be used in anyway you wanted.
 
--- 
-Robert Millan
+What's the copyright statement or is it public domain?  Can you point
+me to the actual license or statement?
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
+--
+Marco
+
 
 
