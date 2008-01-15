@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEq7W-0002aY-G6
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 13:02:42 -0500
+	id 1JEqCQ-00046N-0Z
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 13:07:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEq7V-0002Z7-7l
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:02:41 -0500
+	id 1JEqCO-00045V-32
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:07:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEq7T-0002WU-RJ
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:02:40 -0500
+	id 1JEqCM-00044Z-N8
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:07:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEq7T-0002WJ-Ln
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:02:39 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEqCM-00044W-Hy
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:07:42 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEq7T-0007Hj-6L
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:02:39 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEqCM-0008EK-81
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:07:42 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEq7Q-0005Mu-B1
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:02:38 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEqCH-0005NE-VI
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:07:41 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JEq5n-0005cz-V3
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:00:55 +0100
-Date: Tue, 15 Jan 2008 19:00:55 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JEqAV-0005h5-BG
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:05:47 +0100
+Date: Tue, 15 Jan 2008 19:05:47 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080115180055.GA21551@thorin>
-References: <20080115171747.GA14625@thorin> <1200418959.17542.6.camel@dv>
+Message-ID: <20080115180547.GA21853@thorin>
+References: <fmaua9$kp5$1@ger.gmane.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1200418959.17542.6.camel@dv>
+In-Reply-To: <fmaua9$kp5$1@ger.gmane.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -37,7 +37,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] improve grub_mm_init_region() debug message
+Subject: Re: Using GRUB2 with CoreBoot (formerly known as LinuxBIOS) 1/4:
+	Find tables
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,22 +51,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 18:02:41 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 18:07:44 -0000
 
-On Tue, Jan 15, 2008 at 12:42:39PM -0500, Pavel Roskin wrote:
+On Sat, Jan 12, 2008 at 05:44:42PM +0000, Patrick Georgi wrote:
 > 
-> On Tue, 2008-01-15 at 18:17 +0100, Robert Millan wrote:
-> > -  grub_dprintf ("mem", "Using memory for heap: addr=%p, size=%u\n",
-> > addr, (unsigned int) size);
-> > +  grub_dprintf ("mem", "Using memory for heap: start=%p, end=%p\n",
-> > addr, addr + size);
-> 
-> Maybe addr+size-1 would be better?  Inclusive boundaries are more
-> intuitive.  Just run "cat /proc/iomem" to see what I mean.
+> First issue: Right now, grub2 has a hard coded location for the lbtables 
+> and gives up if they're not there.
+> According to the coreboot sources, these tables can start anywhere 
+> between 0x500 and 0x1000, or between 0xf0000 and 0x100000 at a 16 byte 
+> boundary.
+> To find it, checking for the "LBIO"-signature (as is done already) should 
+> be enough.
 
-Sounds better to me.
-
-Does this change (with addr + size -1) sound fine to everyone else?
+Is the "LBIO" signature schedule to change due to CoreBoot rename?  Should we
+check for another one as well?
 
 -- 
 Robert Millan
