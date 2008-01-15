@@ -1,46 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEkwM-0006YV-Mf
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 07:30:50 -0500
+	id 1JEkwd-0006tw-Il
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 07:31:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEkwK-0006UQ-Fu
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:30:48 -0500
+	id 1JEkwb-0006rA-0F
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:31:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEkwI-0006QN-Hp
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:30:47 -0500
+	id 1JEkwZ-0006oI-AQ
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:31:04 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEkwI-0006QG-DU
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:30:46 -0500
-Received: from py-out-1112.google.com ([64.233.166.183])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JEkwI-00022j-2w
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:30:46 -0500
-Received: by py-out-1112.google.com with SMTP id u52so2768025pyb.1
-	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 04:30:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=FkWjvdYnrdLs1Ol8kN8Hvaool1O7V2zwRwZBIc03q6A=;
-	b=Bt2QlDTWkjEwLwUbOz+rSzEJqJBU24QIZ2xxr9MAhEYo4n0FThh+RK4jUwE/BaW8aykV4s1SMGOXHoKrkw8sVZFgn2+iMzaOBxaEXhW5d+BbwWpydh97/e4sKbGqIPJCnr1UikDweqYKfKTQ0Bnrxi6S+RIw3vkSB+NgoXUMZkA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=k6aMqYMIMyicOOljPDEOFQsWH9YZ6CgRaZzfpQZes1zVg7vAdVvy0wN4OPhZmN7uUfM+MStzAv4EHQMFmD7avB5yIbyea1jI2ZfPAgfz06ZeJUxl1W4OrYfoKOYkZH4+aTF0407v1gSo1uOYlPEZMeNbc7b85OsMiTnCxJLRQLI=
-Received: by 10.35.92.18 with SMTP id u18mr9124387pyl.38.1200400245415;
-	Tue, 15 Jan 2008 04:30:45 -0800 (PST)
-Received: by 10.35.110.12 with HTTP; Tue, 15 Jan 2008 04:30:45 -0800 (PST)
-Message-ID: <ca0f59980801150430y2cd8b1b2l37076e2d0c670fcf@mail.gmail.com>
-Date: Tue, 15 Jan 2008 20:30:45 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <8763xv4a7t.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEkwY-0006o8-PG
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:31:02 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEkwY-00025u-DZ
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 07:31:02 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEkwV-0004sZ-8K
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:31:01 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JEkun-0000En-On
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:29:13 +0100
+Date: Tue, 15 Jan 2008 13:29:13 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080115122913.GI31275@thorin>
+References: <ca0f59980801090956r42856cfbjdc657d1cc4521d84@mail.gmail.com>
+	<47852F7C.6030407@nic.fi>
+	<ca0f59980801100212w1de85abap7886d925e1998f41@mail.gmail.com>
+	<ca0f59980801120051k33abcf07wc7c387dde7dfa718@mail.gmail.com>
+	<ca0f59980801130049w7f3ab6f9rfe17821510424d6e@mail.gmail.com>
+	<874pdhh920.fsf@xs4all.nl>
+	<ca0f59980801140836m429c1db6r9026b49dfb936a51@mail.gmail.com>
+	<87abn74ajo.fsf@xs4all.nl> <20080115115237.GB31275@thorin>
+	<87y7ar1dqn.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-References: <ca0f59980712310751h3e5af8cet9a729310b008cf0b@mail.gmail.com>
-	<87ir1xftyi.fsf@xs4all.nl>
-	<ca0f59980801131118p636fa8d1t4c24a32972957d7c@mail.gmail.com>
-	<8763xv4a7t.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Bug fix for parser
+In-Reply-To: <87y7ar1dqn.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] jpeg image reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,85 +58,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 12:30:49 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 12:31:05 -0000
 
-> > if grub_error is set, it will effect the parser, caused menu not to be
-> > showed, etc.
->
-> Right, but do you want to see a menu if not everything is correctly executed?
-
-the problem is that it's not always an error when grub_errno is set,
-for example, the test command use it to report whether or not two
-strings equals.
-
-> >> I do not like the name "script_1".
+On Tue, Jan 15, 2008 at 01:21:04PM +0100, Marco Gerards wrote:
+> >> 
+> >> I do not think these algorithms can be copyrighted and are in the
+> >> public domain?  Can you check this?
 > >
-> > what do you suggest ?
->
-> Hopefully someone else knows a better name? :-)
-
-how about script_init for the old script, and script here.
-
-> >> >  commandblock:        '{'
-> >> >                 {
-> >> >                   grub_script_lexer_ref (state->lexerstate);
-> >> > -                    grub_script_lexer_record_start (state->lexerstate);
-> >>
-> >> Ehm?  Can you explain this?  If I am not mistaken, this will result in
-> >> a memory leak.
+> > Only actual code can be copyrighted.  Algorithms can only be patented.
 > >
-> > I split commandblock from menuentry, now it's a standalone statement.
->
-> Ah ok, so there is a grub_script_lexer_record_start elsewhere that
-> forfills the same role?
-
-yes, the grub_script_lexer_record_start is in menuentry.
-
-> >> What was the problem here?
+> > Copyright expires into public domain, but this is only theoretical since
+> > they reform copyright law every 20 years to extend it.
 > >
-> > I don't like the idea of deref in another statement, and now we can
-> > use {} separately.
->
-> Of deref?  Can you explain?  The idea of commandblock was that this
-> structure might show up more often.  But I have no objections for now
-> if a bug is fixed this way.
+> > I think only patents actually expire in practice.
+> 
+> What I meant was, that the code Bean used is public domain already.
+> AFAIK that's not uncommon for reference implementations.
 
-in the old implementation,
-
-commandblock:	'{'
-		  {
-		    grub_script_lexer_ref (state->lexerstate);
-		  }
-                newlines commands '}'
-                  {
-		    grub_script_lexer_deref (state->lexerstate);
-                    grub_script_lexer_record_start (state->lexerstate);
-		    $$ = $4;
-		  }
-;
-
-menuentry:	"menuentry" argument newlines commandblock
-		  {
-		    char *menu_entry;
-		    menu_entry = grub_script_lexer_record_stop (state->lexerstate);
-		    $$ = grub_script_create_cmdmenu (state, $2, menu_entry, 0);
-		  }
-
-it calls grub_script_lexer_record_start in commandblock, and
-grub_script_lexer_record_stop in menuentry, but now it's both inside
-menuentry. i think it's better this way. besides, if you use
-commandblock alone in old implemenation, it will cause problem becuase
-there is no matching grub_script_lexer_record_stop.
-
->
-> Btw, does this patch incorporate the previous patch you sent in
-> regarding scripting?
-
-I didn't include the fix on the lexer, for example. ${AA}${BB} should
-expand  to one token instead of two. I think it's better to use a
-separate patch.
+It shouldn't be.  I wouldn't be too sure though.
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
