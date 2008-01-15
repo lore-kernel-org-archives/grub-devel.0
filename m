@@ -1,39 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEjiD-0008C5-ND
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 06:12:09 -0500
+	id 1JEjkL-0000ty-L9
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 06:14:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEjiC-0008Bo-2C
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:12:08 -0500
+	id 1JEjkK-0000td-FV
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:14:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEjiB-0008BR-AU
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:12:07 -0500
+	id 1JEjkJ-0000tP-4T
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:14:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEjiB-0008BI-7h
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:12:07 -0500
-Received: from smtp-vbr16.xs4all.nl ([194.109.24.36])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEjkI-0000tM-TZ
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:14:18 -0500
+Received: from smtp-vbr11.xs4all.nl ([194.109.24.31])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JEjiA-0006a1-TD
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:12:07 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1JEjkI-0006on-I4
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 06:14:18 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr16.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0FBC5pZ088719
-	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 12:12:05 +0100 (CET)
+	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0FBDqJp009207;
+	Tue, 15 Jan 2008 12:13:53 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4735CDA9.4060501@t-online.de> <87fxx1hatm.fsf@xs4all.nl>
-	<478BD609.1040307@t-online.de>
+References: <20071222194111.GA8254@durotan.0x539.de>
+	<20071226092116.GA26341@thorin> <20080113121903.GA25723@thorin>
+	<200801132053.50100.okuji@enbug.org>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 15 Jan 2008 12:13:01 +0100
-In-Reply-To: <478BD609.1040307@t-online.de> (Christian Franke's message of
-	"Mon, 14 Jan 2008 22:37:13 +0100")
-Message-ID: <87wsqb2vgi.fsf@xs4all.nl>
+Date: Tue, 15 Jan 2008 12:14:48 +0100
+In-Reply-To: <200801132053.50100.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Sun, 13 Jan 2008 20:53:49 +0100")
+Message-ID: <87sl0z2vdj.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Use getopt_long() instead of argp_parse() in grub-emu
+Cc: Robert Millan <rmh@aybabtu.com>, 457491@bugs.debian.org,
+	Philipp Kern <pkern@debian.org>
+Subject: Re: Fwd: grub2: FTBFS on powerpc (__floatundisf in ls is not
+	defined)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,29 +50,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 11:12:08 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 11:14:20 -0000
 
-Christian Franke <Christian.Franke@t-online.de> writes:
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
-
-[...]
-
-> 2008-01-14  Christian Franke  <franke@computer.org>
+> On Sunday 13 January 2008 13:19, Robert Millan wrote:
+>> This is becoming a nightmare.  I think it's better if we just exclude
+>> symbols starting with __ from our checks.  They aren't really meant for us
+>> to mess with.
 >
-> 	* util/grub-emu.c: Replace <argp.h> by <getopt.h>.
-> 	(argp_program_version): Remove variable.
-> 	(argp_program_bug_address): Likewise.
-> 	(options): Convert from struct argp_option to struct option.
-> 	(struct arguments): Remove.
-> 	(parse_opt): Remove.
-> 	(usage): New function.
-> 	(main): Replace struct args members by simple variables.
-> 	Replace argp_parse() by getopt_long().
-> 	Add switch to evaluate options.
-> 	Add missing "(...)" around root_dev in prefix string.
+> My original suggestion was that we could extract (required) symbols from 
+> libgcc, and export them from the kernel. I think this can be automated.
 
-This can be committed.  If no one does this, I will do this when I
-have the time to do this.
+Agreed, this is the best solution.  The current one is a hack I
+introduced when I initiated the work on the PPC port.  We need a
+structural solution.
 
 --
 Marco
