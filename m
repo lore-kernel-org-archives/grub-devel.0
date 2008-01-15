@@ -1,35 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEqCQ-00046N-0Z
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 13:07:46 -0500
+	id 1JEqCx-0004Ml-FA
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 13:08:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEqCO-00045V-32
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:07:44 -0500
+	id 1JEqCv-0004M1-86
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:08:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEqCM-00044Z-N8
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:07:43 -0500
+	id 1JEqCt-0004LN-Om
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:08:16 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEqCM-00044W-Hy
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:07:42 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEqCt-0004LG-J0
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:08:15 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEqCM-0008EK-81
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:07:42 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEqCt-0008Mn-8w
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:08:15 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEqCH-0005NE-VI
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:07:41 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEqCo-0005NH-VH
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:08:14 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JEqAV-0005h5-BG
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:05:47 +0100
-Date: Tue, 15 Jan 2008 19:05:47 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JEqB7-0005hk-9T
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:06:25 +0100
+Date: Tue, 15 Jan 2008 19:06:25 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080115180547.GA21853@thorin>
-References: <fmaua9$kp5$1@ger.gmane.org>
+Message-ID: <20080115180625.GB21853@thorin>
+References: <fmaur6$kp5$2@ger.gmane.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <fmaua9$kp5$1@ger.gmane.org>
+In-Reply-To: <fmaur6$kp5$2@ger.gmane.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -37,8 +37,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Using GRUB2 with CoreBoot (formerly known as LinuxBIOS) 1/4:
-	Find tables
+Subject: Re: Using GRUB2 with CoreBoot (formerly known as LinuxBIOS) 2/4:
+	Keyboard controller
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,20 +51,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 18:07:44 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 18:08:17 -0000
 
-On Sat, Jan 12, 2008 at 05:44:42PM +0000, Patrick Georgi wrote:
+On Sat, Jan 12, 2008 at 05:53:42PM +0000, Patrick Georgi wrote:
+> Hi,
 > 
-> First issue: Right now, grub2 has a hard coded location for the lbtables 
-> and gives up if they're not there.
-> According to the coreboot sources, these tables can start anywhere 
-> between 0x500 and 0x1000, or between 0xf0000 and 0x100000 at a 16 byte 
-> boundary.
-> To find it, checking for the "LBIO"-signature (as is done already) should 
-> be enough.
+> second installement of my mini-series:
+> 
+> The AT keyboard driver assumes that the keyboard is set to scancode set 
+> #1. It seems like many keyboards use set #2 (or even #3) by default now, 
+> and some 8042-emulating chipsets don't enable translation (to #1) by 
+> default. The BIOS then enables it to support the legacy compatibility the 
+> PC architecture is famous for - but CoreBoot doesn't.
+> 
+> http://osdever.net/ has some information on programming the 8042 (without 
+> BIOS calls), incl. how to configure the scancode set you want to have.
+> 
+> Also, 0x01 is the scancode for ESC. I didn't look if there's a special 
+> case for escapes, but a simple "\e" instead of "\0" at that code point 
+> might help.
 
-Is the "LBIO" signature schedule to change due to CoreBoot rename?  Should we
-check for another one as well?
+Is there a way to reproduce this problem without specific hardware?  (with
+qemu or so)
 
 -- 
 Robert Millan
