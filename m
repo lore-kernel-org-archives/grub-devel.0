@@ -1,43 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEqQi-0001S1-Bb
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 13:22:32 -0500
+	id 1JEqed-0004WB-Al
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 13:36:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEqQf-0001PM-QP
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:22:30 -0500
+	id 1JEqea-0004RK-UX
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:36:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEqQd-0001O2-4g
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:22:28 -0500
+	id 1JEqeZ-0004OA-FX
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:36:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEqQc-0001Ns-U3
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:22:26 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEqeZ-0004Nf-6o
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:36:51 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEqQc-00033Q-6r
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:22:26 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEqQX-0005Qw-0K
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:22:23 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JEqOn-0008A4-Ud
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 19:20:33 +0100
-Date: Tue, 15 Jan 2008 19:20:33 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080115182033.GB31246@thorin>
-References: <20080115175926.GA21483@thorin> <1200420531.17542.15.camel@dv>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1200420531.17542.15.camel@dv>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Initial i386-ieee1275 support
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JEqeY-000684-Rz
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 13:36:51 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JEqeU-0001YW-2N
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 18:36:46 +0000
+Received: from cable-87-78-194-234.netcologne.de ([87.78.194.234])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 18:36:46 +0000
+Received: from patrick by cable-87-78-194-234.netcologne.de with local (Gmexim
+	0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 18:36:46 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Patrick Georgi <patrick@georgi-clan.de>
+Date: Tue, 15 Jan 2008 18:36:40 +0000 (UTC)
+Message-ID: <fmiufn$vo1$1@ger.gmane.org>
+References: <fmaur6$kp5$2@ger.gmane.org> <20080115180625.GB21853@thorin>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: cable-87-78-194-234.netcologne.de
+User-Agent: Pan/0.129 (Benson & Hedges Moscow Gold)
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Using GRUB2 with CoreBoot (formerly known as LinuxBIOS) 2/4:
+	Keyboard controller
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,29 +53,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 18:22:30 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 18:36:53 -0000
 
-On Tue, Jan 15, 2008 at 01:08:51PM -0500, Pavel Roskin wrote:
-> 
-> What hardware is it for?  XO?
+Am Tue, 15 Jan 2008 19:06:25 +0100 schrieb Robert Millan:
+> Is there a way to reproduce this problem without specific hardware? 
+> (with qemu or so)
+qemu 0.9.0 exhibits this issue here (using coreboot v2 and grub2-cvs). 
+the keys "1","2","3" lead to "u","a","l" because of table mismatch.
 
-Yes.  Although I did the port on qemu (but it's known to work on XO).
 
-> How is it different from i386-linuxbios?  Doesn't LinuxBIOS imply
-> OpenBIOS, which is (or strives to be) ieee1275 compliant?
+Regards,
+Patrick Georgi
 
-LinuxBIOS (now CoreBoot) is just the low level initialization.  OpenBIOS
-is an implementation of IEEE-1275 that can be run on top of CoreBoot as
-payload.
-
-Our i386-linuxbios port makes GRUB run as payload directly, where it has
-to access hardware by itself, etc.
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
 
 
