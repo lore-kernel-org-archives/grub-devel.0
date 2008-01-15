@@ -1,46 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JEoEW-0002jM-G7
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 11:01:48 -0500
+	id 1JEoRO-0004mr-7w
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2008 11:15:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JEoEU-0002hk-5r
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 11:01:46 -0500
+	id 1JEoRM-0004lT-I1
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 11:15:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JEoES-0002g3-Lc
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 11:01:45 -0500
+	id 1JEoRI-0004hv-VR
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 11:15:04 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JEoES-0002ft-Bo
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 11:01:44 -0500
-Received: from smtp-vbr12.xs4all.nl ([194.109.24.32])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JEoER-0007w9-OV
-	for grub-devel@gnu.org; Tue, 15 Jan 2008 11:01:44 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0FG1gO0073048
-	for <grub-devel@gnu.org>; Tue, 15 Jan 2008 17:01:42 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JEoRI-0004ho-Ht
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 11:15:00 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JEoRI-0001Te-E1
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 11:15:00 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JEoRG-0005BM-L2
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 17:14:59 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JEoPf-00074P-Ip
+	for grub-devel@gnu.org; Tue, 15 Jan 2008 17:13:19 +0100
+Date: Tue, 15 Jan 2008 17:13:19 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980712310751h3e5af8cet9a729310b008cf0b@mail.gmail.com>
-	<87ir1xftyi.fsf@xs4all.nl>
-	<ca0f59980801131118p636fa8d1t4c24a32972957d7c@mail.gmail.com>
-	<8763xv4a7t.fsf@xs4all.nl>
-	<ca0f59980801150430y2cd8b1b2l37076e2d0c670fcf@mail.gmail.com>
-	<87abn71ct0.fsf@xs4all.nl>
-	<ca0f59980801150557n5ac870f0ve10db27c7588d782@mail.gmail.com>
-	<87fxwzyx9a.fsf@xs4all.nl>
-	<ca0f59980801150733x7aa53128wa65cb49f7a7d0e39@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 15 Jan 2008 17:02:38 +0100
-In-Reply-To: <ca0f59980801150733x7aa53128wa65cb49f7a7d0e39@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Tue, 15 Jan 2008 23:33:50 +0800")
-Message-ID: <877iibyt41.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080115161319.GA14019@thorin>
+References: <20080113203041.GA25702@thorin> <1200320439.13534.4.camel@dv>
+	<20080114142731.GA28109@thorin>
+	<20080114234930.i3cws167e68c8osc@webmail.spamcop.net>
+	<20080115121257.GF31275@thorin> <20080115122218.GG31275@thorin>
+	<20080115094119.foaqlgzcaogckwsw@webmail.spamcop.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Bug fix for parser
+Content-Disposition: inline
+In-Reply-To: <20080115094119.foaqlgzcaogckwsw@webmail.spamcop.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] fix endianess in IEEE-1275 integer properties
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,23 +54,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2008 16:01:46 -0000
+X-List-Received-Date: Tue, 15 Jan 2008 16:15:04 -0000
 
-Bean <bean123ch@gmail.com> writes:
+On Tue, Jan 15, 2008 at 09:41:19AM -0500, Pavel Roskin wrote:
+> Quoting Robert Millan <rmh@aybabtu.com>:
+> 
+> >On Tue, Jan 15, 2008 at 01:12:57PM +0100, Robert Millan wrote:
+> >>
+> >>Ok.  Checked in the first one.  I'll complete the second now.
+> >
+> >Here.  Please can you test?
+> 
+> It's working fine for me.  I don't see any difference.
 
-[...]
+Thank you.   Committed now.
 
->> > thanks, if there is no problem, i would commit this now.
->>
->> If you mean your patch, that's fine for me.  Please do not forget to
->> rename script_1.  Are there any other issues I brought up?
->
-> ok, commited.
+-- 
+Robert Millan
 
-Thanks! :-)
-
---
-Marco
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
 
 
