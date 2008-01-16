@@ -1,47 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JFFh1-0006yG-D5
-	for mharc-grub-devel@gnu.org; Wed, 16 Jan 2008 16:21:03 -0500
+	id 1JFGBp-00009z-31
+	for mharc-grub-devel@gnu.org; Wed, 16 Jan 2008 16:52:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JFFgz-0006xl-5L
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 16:21:01 -0500
+	id 1JFGBn-00008A-E4
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 16:52:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JFFgx-0006wl-OE
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 16:21:00 -0500
+	id 1JFGBl-000060-QN
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 16:52:50 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JFFgx-0006wa-I2
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 16:20:59 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JFFgx-0007g2-7P
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 16:20:59 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JFFgv-0007kF-9q
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 22:20:58 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JFFfI-0007F5-QP
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 22:19:16 +0100
-Date: Wed, 16 Jan 2008 22:19:16 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JFGBl-00005s-M0
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 16:52:49 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JFGBl-0005w4-9a
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 16:52:49 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 16 Jan 2008 16:52:47 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id BB499618FE1
+	for <grub-devel@gnu.org>; Wed, 16 Jan 2008 16:52:46 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080116211916.GA25740@thorin>
-References: <fmaua9$kp5$1@ger.gmane.org> <20080115180547.GA21853@thorin>
-	<fmiv4q$vo1$3@ger.gmane.org> <20080116134002.GA26468@thorin>
-	<20080116193909.GA15445@greenwood>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080116193909.GA15445@greenwood>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+In-Reply-To: <20080116193344.GA2181@thorin>
+References: <20080116031949.qvrrwl9868o4cwsc@webmail.spamcop.net>
+	<20080116104039.GA10888@thorin> <1200507768.3307.7.camel@dv>
+	<20080116193344.GA2181@thorin>
+Content-Type: text/plain
+Date: Wed, 16 Jan 2008 16:52:46 -0500
+Message-Id: <1200520366.6793.14.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.2 (2.12.2-3.fc8) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Using GRUB2 with CoreBoot (formerly known as LinuxBIOS) 1/4:
-	Find tables
+Subject: Re: [PATCH] Running GRUB under qemu on PowerPC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,43 +47,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Jan 2008 21:21:01 -0000
+X-List-Received-Date: Wed, 16 Jan 2008 21:52:51 -0000
 
-On Wed, Jan 16, 2008 at 08:39:09PM +0100, Uwe Hermann wrote:
-> On Wed, Jan 16, 2008 at 02:40:02PM +0100, Robert Millan wrote:
-> > +  auto int check_signature (grub_linuxbios_table_header_t);
-> > +  int check_signature (grub_linuxbios_table_header_t table_header)
-> > +  {
-> > +    if (! grub_memcmp (table_header->signature, "LBIO", 4))
-> > +      return 1;
-> > +
-> > +    return 0;
-> > +  }
-> > +
-> > +  /* Assuming sizeof(*table_header) alignment.  */
+On Wed, 2008-01-16 at 20:33 +0100, Robert Millan wrote:
+> On Wed, Jan 16, 2008 at 01:22:48PM -0500, Pavel Roskin wrote:
+> > 
+> > I guess the simplest approach would be to assume that we have a certain
+> > amount of memory that would be enough for GRUB.
 > 
-> Maybe a more verbose comment here?
-> 
-> 
-> > +  for (table_header = 0x500; table_header < 0x1000; table_header++)
-> > +    if (check_signature (table_header))
-> > +      goto signature_found;
-> > +
-> > +  for (table_header = 0xf0000; table_header < 0x100000; table_header++)
-> > +    if (check_signature (table_header))
-> > +      goto signature_found;
-> > +
-> > +  grub_fatal ("Could not find CoreBoot table\n");
-> 
-> "coreboot" please.
+> What a mess.  What does Linux do?  They have to support callbacks to get the
+> memory map, so it can't just claim everything.
 
-Fixed, thanks.
+I don't see any references to "available" in the Linux code, except for
+some exotic machines.  Neither does yaboot use anything like that.
+
+yaboot loads under qemu, but hangs trying to load the Linux kernel (both
+extracted from the Fedora 8 rescue disk), so I don't know if Linux would
+boot.
+
+It seems to me that Linux uses "#size-cells" and "#address-cells" (see
+drivers/of/base.c and arch/powerpc/kernel/prom_parse.c)
+
+As for yaboot, I have no idea.  It gets a handle for "/memory" but never
+uses it.  I don't see any references to "cells".
+
+> In any case, if you have to make this assumption, considering reusing the
+> HEAP_MIN_SIZE macro, which has the same meaning.
+
+OK, I'll try.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
