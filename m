@@ -1,45 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JFE2w-0006yb-Rb
-	for mharc-grub-devel@gnu.org; Wed, 16 Jan 2008 14:35:34 -0500
+	id 1JFE6W-0004C9-DS
+	for mharc-grub-devel@gnu.org; Wed, 16 Jan 2008 14:39:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JFE2v-0006wm-Ms
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 14:35:33 -0500
+	id 1JFE6T-000495-TH
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 14:39:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JFE2r-0006pk-SI
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 14:35:32 -0500
+	id 1JFE6Q-00044i-Bq
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 14:39:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JFE2r-0006pV-Ol
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 14:35:29 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JFE2r-0005Nc-Dk
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 14:35:29 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JFE2o-0007aJ-Gy
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 20:35:28 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JFE1A-0000d2-Po
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 20:33:44 +0100
-Date: Wed, 16 Jan 2008 20:33:44 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JFE6Q-00044a-31
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 14:39:10 -0500
+Received: from wp050.webpack.hosteurope.de ([80.237.132.57])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <uwe@hermann-uwe.de>) id 1JFE6P-00077R-Iq
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 14:39:09 -0500
+Received: from dslb-084-056-027-013.pools.arcor-ip.net ([84.56.27.13]
+	helo=greenwood); authenticated
+	by wp050.webpack.hosteurope.de running ExIM using esmtpsa
+	(TLSv1:DES-CBC3-SHA:168)
+	id 1JFE6M-0004XC-D7; Wed, 16 Jan 2008 20:39:06 +0100
+Date: Wed, 16 Jan 2008 20:39:09 +0100
+From: Uwe Hermann <uwe@hermann-uwe.de>
+Sender: Uwe Hermann <uwe@hermann-uwe.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080116193344.GA2181@thorin>
-References: <20080116031949.qvrrwl9868o4cwsc@webmail.spamcop.net>
-	<20080116104039.GA10888@thorin> <1200507768.3307.7.camel@dv>
+Message-ID: <20080116193909.GA15445@greenwood>
+References: <fmaua9$kp5$1@ger.gmane.org> <20080115180547.GA21853@thorin>
+	<fmiv4q$vo1$3@ger.gmane.org> <20080116134002.GA26468@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1200507768.3307.7.camel@dv>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Running GRUB under qemu on PowerPC
+In-Reply-To: <20080116134002.GA26468@thorin>
+User-Agent: Mutt/1.5.17 (2007-12-11)
+X-bounce-key: webpack.hosteurope.de;uwe@hermann-uwe.de;1200512349;5f64fd4b;
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 1)
+Subject: Re: Using GRUB2 with CoreBoot (formerly known as LinuxBIOS) 1/4:
+	Find tables
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,36 +47,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Jan 2008 19:35:34 -0000
+X-List-Received-Date: Wed, 16 Jan 2008 19:39:14 -0000
 
-On Wed, Jan 16, 2008 at 01:22:48PM -0500, Pavel Roskin wrote:
-> 
-> On Wed, 2008-01-16 at 11:40 +0100, Robert Millan wrote:
-> > On Wed, Jan 16, 2008 at 03:19:49AM -0500, Pavel Roskin wrote:
-> > > 
-> > > The unresolved problem is that the "/memory/available" property is not  
-> > > available.  I get the "grub rescue" prompt, but all commands fail with  
-> > > "out of memory".
-> > 
-> > Does this mean all memory is ours to deal with as pleased?  :-)
-> > 
-> > I suggest you try poking it by trying to read all existing memory in your
-> > address space.
-> 
-> I guess the simplest approach would be to assume that we have a certain
-> amount of memory that would be enough for GRUB.
+On Wed, Jan 16, 2008 at 02:40:02PM +0100, Robert Millan wrote:
+> +  auto int check_signature (grub_linuxbios_table_header_t);
+> +  int check_signature (grub_linuxbios_table_header_t table_header)
+> +  {
+> +    if (! grub_memcmp (table_header->signature, "LBIO", 4))
+> +      return 1;
+> +
+> +    return 0;
+> +  }
+> +
+> +  /* Assuming sizeof(*table_header) alignment.  */
 
-What a mess.  What does Linux do?  They have to support callbacks to get the
-memory map, so it can't just claim everything.
+Maybe a more verbose comment here?
 
-In any case, if you have to make this assumption, considering reusing the
-HEAP_MIN_SIZE macro, which has the same meaning.
 
+> +  for (table_header = 0x500; table_header < 0x1000; table_header++)
+> +    if (check_signature (table_header))
+> +      goto signature_found;
+> +
+> +  for (table_header = 0xf0000; table_header < 0x100000; table_header++)
+> +    if (check_signature (table_header))
+> +      goto signature_found;
+> +
+> +  grub_fatal ("Could not find CoreBoot table\n");
+
+"coreboot" please.
+
+
+Uwe.
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+http://www.hermann-uwe.de  | http://www.holsham-traders.de
+http://www.crazy-hacks.org | http://www.unmaintained-free-software.org
 
 
