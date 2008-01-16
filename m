@@ -1,47 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JFCB3-0005Pp-1v
-	for mharc-grub-devel@gnu.org; Wed, 16 Jan 2008 12:35:49 -0500
+	id 1JFCub-0006g9-Ii
+	for mharc-grub-devel@gnu.org; Wed, 16 Jan 2008 13:22:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JFCB0-0005OL-4g
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 12:35:46 -0500
+	id 1JFCua-0006ea-JD
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 13:22:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JFCAy-0005O9-KX
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 12:35:45 -0500
+	id 1JFCuY-0006bj-Uv
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 13:22:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JFCAy-0005O6-EO
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 12:35:44 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JFCAy-0007SH-Jw
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 12:35:44 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JFCAu-0003Fd-Sb
-	for grub-devel@gnu.org; Wed, 16 Jan 2008 17:35:40 +0000
-Received: from cable-81-173-167-254.netcologne.de ([81.173.167.254])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 16 Jan 2008 17:35:40 +0000
-Received: from patrick by cable-81-173-167-254.netcologne.de with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 16 Jan 2008 17:35:40 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Patrick Georgi <patrick@georgi-clan.de>
-Date: Wed, 16 Jan 2008 17:35:26 +0000 (UTC)
-Message-ID: <fmlf8u$d88$1@ger.gmane.org>
-References: <fmavb2$kp5$3@ger.gmane.org> <20080115180919.GC21853@thorin>
-	<fmiuqc$vo1$2@ger.gmane.org> <20080116134738.GB26595@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JFCuY-0006bG-M6
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 13:22:50 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JFCuY-0001GV-Ck
+	for grub-devel@gnu.org; Wed, 16 Jan 2008 13:22:50 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 16 Jan 2008 13:22:49 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 408AA618FE1
+	for <grub-devel@gnu.org>; Wed, 16 Jan 2008 13:22:49 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080116104039.GA10888@thorin>
+References: <20080116031949.qvrrwl9868o4cwsc@webmail.spamcop.net>
+	<20080116104039.GA10888@thorin>
+Content-Type: text/plain
+Date: Wed, 16 Jan 2008 13:22:48 -0500
+Message-Id: <1200507768.3307.7.camel@dv>
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: cable-81-173-167-254.netcologne.de
-User-Agent: Pan/0.129 (Benson & Hedges Moscow Gold)
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Using GRUB2 with CoreBoot (formerly known as LinuxBIOS) 3/3:
-	grub-mkimage should create streamable ELFs
+X-Mailer: Evolution 2.12.2 (2.12.2-3.fc8) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Running GRUB under qemu on PowerPC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,16 +46,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 Jan 2008 17:35:46 -0000
-
-Am Wed, 16 Jan 2008 14:47:38 +0100 schrieb Robert Millan:
-> What do you mean "splits" ?  Is ELF supported as a build option?
-You give it an ELF file and it adds per-segment files to the LAR image. 
-Mostly transparent to the user.
+X-List-Received-Date: Wed, 16 Jan 2008 18:22:52 -0000
 
 
+On Wed, 2008-01-16 at 11:40 +0100, Robert Millan wrote:
+> On Wed, Jan 16, 2008 at 03:19:49AM -0500, Pavel Roskin wrote:
+> > 
+> > The unresolved problem is that the "/memory/available" property is not  
+> > available.  I get the "grub rescue" prompt, but all commands fail with  
+> > "out of memory".
+> 
+> Does this mean all memory is ours to deal with as pleased?  :-)
+> 
+> I suggest you try poking it by trying to read all existing memory in your
+> address space.
+
+I guess the simplest approach would be to assume that we have a certain
+amount of memory that would be enough for GRUB.  The issue with
+"/memory/available" is known to Open Hack'Ware developers:
+
+http://perso.magic.fr/l_indien/OpenHackWare/0.4-pre2/README
+
+I guess they didn't implement a decent memory probe.
+
+-- 
 Regards,
-Patrick Georgi
-
+Pavel Roskin
 
 
