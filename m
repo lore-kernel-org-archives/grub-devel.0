@@ -1,45 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JFWyK-0001Ku-Va
-	for mharc-grub-devel@gnu.org; Thu, 17 Jan 2008 10:48:05 -0500
+	id 1JFYZM-0000hh-FZ
+	for mharc-grub-devel@gnu.org; Thu, 17 Jan 2008 12:30:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JFWyJ-0001KU-1s
-	for grub-devel@gnu.org; Thu, 17 Jan 2008 10:48:03 -0500
+	id 1JFYZK-0000gs-6f
+	for grub-devel@gnu.org; Thu, 17 Jan 2008 12:30:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JFWyH-0001Jo-JB
-	for grub-devel@gnu.org; Thu, 17 Jan 2008 10:48:02 -0500
+	id 1JFYZJ-0000gW-I6
+	for grub-devel@gnu.org; Thu, 17 Jan 2008 12:30:21 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JFWyH-0001Jk-BZ
-	for grub-devel@gnu.org; Thu, 17 Jan 2008 10:48:01 -0500
-Received: from nz-out-0506.google.com ([64.233.162.228])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JFWyH-0004Rf-16
-	for grub-devel@gnu.org; Thu, 17 Jan 2008 10:48:01 -0500
-Received: by nz-out-0506.google.com with SMTP id f1so526214nzc.21
-	for <grub-devel@gnu.org>; Thu, 17 Jan 2008 07:47:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=zytnD4gKhI1gJRiTubtspY4YFXkhUnjge6w6DeTZCZg=;
-	b=CPnpwxx3Jl7c0v6XO4XkulEtQoK66O7D5kq32qdNSuZyC0B45/CbMFuHBaa1j8P+ysvgnSQDOwQcf4iQTlD7qTdDzKDaeQVUrm8Ll83cw0yokT06zTQx6FW0eXEC2WTloSAaJ+MlQQmGwQ7RAXgYnwVjwef1GQ7rGsvj8yutuZM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=ljdu2ErqXbja5ChA95NYYPE3azigwYAhB8F5+lu5350aItC4q4x+qCv6XSQ1zwg1vzstclKSecVMmbrkxMacoFvnQNk9cqqmhzplbEbQ/UTNB/qvEGd0ZIidzU1gaRVEK2h+QvWTMIU9IjabNXJJgU1bqJLw3U3vCxxt7sc/Q+8=
-Received: by 10.110.31.5 with SMTP id e5mr1138722tie.37.1200584870757;
-	Thu, 17 Jan 2008 07:47:50 -0800 (PST)
-Received: by 10.110.20.10 with HTTP; Thu, 17 Jan 2008 07:47:50 -0800 (PST)
-Message-ID: <ca0f59980801170747v6461ca04p91def54d6cf96e54@mail.gmail.com>
-Date: Thu, 17 Jan 2008 23:47:50 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080117122130.GB2399@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JFYZJ-0000gS-FB
+	for grub-devel@gnu.org; Thu, 17 Jan 2008 12:30:21 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JFYZJ-00020D-2w
+	for grub-devel@gnu.org; Thu, 17 Jan 2008 12:30:21 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 17 Jan 2008 12:30:20 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id E43AB618FE3
+	for <grub-devel@gnu.org>; Thu, 17 Jan 2008 12:30:19 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080117121758.GA2399@thorin>
+References: <20080113191251.GA9050@thorin> <20080115200824.GA2881@thorin>
+	<20080117025433.ez1grtxjdcc4ckgk@webmail.spamcop.net>
+	<20080117121758.GA2399@thorin>
+Content-Type: text/plain
+Date: Thu, 17 Jan 2008 12:30:19 -0500
+Message-Id: <1200591019.6845.28.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.2 (2.12.2-3.fc8) 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <20080116230529.GA28677@thorin>
-	<ca0f59980801170015v10c42e4ah367c7f2172143df4@mail.gmail.com>
-	<20080117122130.GB2399@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: nested functions used by multiboot2 loader corrupt stack
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: help with powerpc asm (moving grub_ieee1275_entry_fn
+	initialization to crt0.S)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,41 +48,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Jan 2008 15:48:03 -0000
+X-List-Received-Date: Thu, 17 Jan 2008 17:30:22 -0000
 
-On Jan 17, 2008 8:21 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Thu, Jan 17, 2008 at 04:15:23PM +0800, Bean wrote:
-> >
-> > You need to add NESTED_FUNC_ATTR to nested callback function that use
-> > local variable. here is the patch:
->
-> Glad to see you found the reason!
->
-> But I don't get it.  I see that:
->
-> #define NESTED_FUNC_ATTR __attribute__ ((__regparm__ (2)))
->
-> so does this mean in one of the calls the caller and callee disagreed about
-> how the third param is passed?
->
-> Also, we have a lot of nested functions without this macro.  How does one
-> distinguish the ones that need it from the ones that don't?
 
-Embedded function used %ecx to store the pointer to it's parent's
-stack. However, the program is compiled using option -mregparm=3,
-which means it can use up to 3 registry to pass parameter.In
-grub_elf32_load_segment, there are three parameter elf, phdr and hook,
-which will take up %eax, %edx and %ecx. The value of %ecx, hook, will
-be overwritten. Use NESTED_FUNC_ATTR ensure that only the first two
-parameter will be passed using registry
+On Thu, 2008-01-17 at 13:17 +0100, Robert Millan wrote:
+> On Thu, Jan 17, 2008 at 02:54:33AM -0500, Pavel Roskin wrote:
+> > Quoting Robert Millan <rmh@aybabtu.com>:
+> > 
+> > >Here's an incomplete (missing powerpc & sparc) version of the patch that
+> > >would sanitize this function call.
+> > 
+> > I don't see why it needs to be done across the board.  Maybe you have  
+> > further simplifications in mind?
+> 
+> What do you mean?  The problem I find is that forcing this to be the third
+> parameter of cmain makes it look like cmain has been adapted to accomodate
+> for this particular cpu.
 
-This problem can occur when the following conditions are true:
+Oh, I didn't realize that kern/powerpc/ieee1275/cmain.c is actually used
+by the i386-ieee1275 build.  That's misleading!  Perhaps it should be
+moved to kern/ieee1275/
 
-1, Use embedded function as callback.
-2, The embedded function use local variable in it's parent's stack.
-3, The embedded function has at least three parameters.
+Anyway, Sparc code doesn't use cmain() in any way.  It starts
+immediately with the function _start() written in C.  So you shouldn't
+worry about breaking Sparc.
+
+Please feel free to integrate the PowerPC part of my patch into your
+patch, as it indeed needs to be committed at once.
+
+> Another option would be to have just one param.  This would be the cleanest
+> on i386, since the call from OFW already uses -mregparm=1 for the callback
+> address, but I don't know about powerpc.
+
+I would prefer that we don't choose global CFLAGS to adjust one
+function.  There is a "regparm" attribute that can be used on cmain() on
+i386 architecture.
+
+But if you want to keep cmain() shared between architectures, then the
+cleanest approach would be to take care of grub_ieee1275_entry_fn before
+cmain() is called.  It doesn't have to be in assembly.  Sparc can still
+use its _start function to set grub_ieee1275_entry_fn and then call
+cmain().
+
+> > --- a/kern/powerpc/ieee1275/crt0.S
+> > +++ b/kern/powerpc/ieee1275/crt0.S
+> > @@ -38,5 +38,9 @@ _start:
+> >  2:	stwu	2, 4(6) /* We know r2 is already 0 from above.  */
+> >  	bdnz	2b
+> > 
+> > +	/* Store r5 in grub_ieee1275_entry_fn */
+> > +	lis	9, grub_ieee1275_entry_fn@ha
+> > +	stw	5, grub_ieee1275_entry_fn@l(9)
+> 
+> I thought you'd also need to remove stuff.  Isn't there code above this that
+> pushes the 3 parameters onto the stack?
+
+Arguments are transmitted in registers r3, r4 and r5.  Nothing is passed
+on the stack.  r5 has the data we want to be in grub_ieee1275_entry_fn.
+
+The first instruction takes the high 16 bits of the
+grub_ieee1275_entry_fn address and put is to register 9.  Register 9 is
+the favorite choice for memory operations, as it has no special purpose
+and doesn't need to be preserved.
+
+The second instruction places the contents of register 5 into an address
+pointed to by the register 9 plus the lower 16 bits of the 
+grub_ieee1275_entry_fn address.
+
+A 32-bit constant cannot be loaded in one operation, since all PowerPC
+commands are 32-bit, and it simply won't fit one command.
 
 -- 
-Bean
+Regards,
+Pavel Roskin
 
 
