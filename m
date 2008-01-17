@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JFTim-0002a5-N1
-	for mharc-grub-devel@gnu.org; Thu, 17 Jan 2008 07:19:48 -0500
+	id 1JFTmO-0005MS-WE
+	for mharc-grub-devel@gnu.org; Thu, 17 Jan 2008 07:23:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JFTil-0002Zr-9d
-	for grub-devel@gnu.org; Thu, 17 Jan 2008 07:19:47 -0500
+	id 1JFTmK-0005GQ-4y
+	for grub-devel@gnu.org; Thu, 17 Jan 2008 07:23:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JFTij-0002Ze-ND
-	for grub-devel@gnu.org; Thu, 17 Jan 2008 07:19:46 -0500
+	id 1JFTmG-0005Dp-Lw
+	for grub-devel@gnu.org; Thu, 17 Jan 2008 07:23:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JFTij-0002Zb-HO
-	for grub-devel@gnu.org; Thu, 17 Jan 2008 07:19:45 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JFTmG-0005DX-DI
+	for grub-devel@gnu.org; Thu, 17 Jan 2008 07:23:24 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JFTij-0002lv-AW
-	for grub-devel@gnu.org; Thu, 17 Jan 2008 07:19:45 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JFTmG-0003t6-5U
+	for grub-devel@gnu.org; Thu, 17 Jan 2008 07:23:24 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JFTig-0000br-7C
-	for grub-devel@gnu.org; Thu, 17 Jan 2008 13:19:44 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JFTmD-0000c0-Cq
+	for grub-devel@gnu.org; Thu, 17 Jan 2008 13:23:23 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JFTh1-0000gZ-2b
-	for grub-devel@gnu.org; Thu, 17 Jan 2008 13:17:59 +0100
-Date: Thu, 17 Jan 2008 13:17:59 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JFTkQ-0000if-PN
+	for grub-devel@gnu.org; Thu, 17 Jan 2008 13:21:30 +0100
+Date: Thu, 17 Jan 2008 13:21:30 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080117121758.GA2399@thorin>
-References: <20080113191251.GA9050@thorin> <20080115200824.GA2881@thorin>
-	<20080117025433.ez1grtxjdcc4ckgk@webmail.spamcop.net>
+Message-ID: <20080117122130.GB2399@thorin>
+References: <20080116230529.GA28677@thorin>
+	<ca0f59980801170015v10c42e4ah367c7f2172143df4@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080117025433.ez1grtxjdcc4ckgk@webmail.spamcop.net>
+In-Reply-To: <ca0f59980801170015v10c42e4ah367c7f2172143df4@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,8 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: help with powerpc asm (moving grub_ieee1275_entry_fn
-	initialization to crt0.S)
+Subject: Re: nested functions used by multiboot2 loader corrupt stack
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,44 +52,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Jan 2008 12:19:47 -0000
+X-List-Received-Date: Thu, 17 Jan 2008 12:23:29 -0000
 
-On Thu, Jan 17, 2008 at 02:54:33AM -0500, Pavel Roskin wrote:
-> Quoting Robert Millan <rmh@aybabtu.com>:
+On Thu, Jan 17, 2008 at 04:15:23PM +0800, Bean wrote:
 > 
-> >Here's an incomplete (missing powerpc & sparc) version of the patch that
-> >would sanitize this function call.
-> 
-> I don't see why it needs to be done across the board.  Maybe you have  
-> further simplifications in mind?
+> You need to add NESTED_FUNC_ATTR to nested callback function that use
+> local variable. here is the patch:
 
-What do you mean?  The problem I find is that forcing this to be the third
-parameter of cmain makes it look like cmain has been adapted to accomodate
-for this particular cpu.
+Glad to see you found the reason!
 
-Another option would be to have just one param.  This would be the cleanest
-on i386, since the call from OFW already uses -mregparm=1 for the callback
-address, but I don't know about powerpc.
+But I don't get it.  I see that:
 
-> By the way, please don't remove the declaration of cmain().  It may be  
-> useful to prevent a gcc warning (missing declaration).  cmain() is  
-> really an rare case that doesn't need a declaration, since it's not  
-> called by any C code, but gcc doesn't know that.
+#define NESTED_FUNC_ATTR __attribute__ ((__regparm__ (2)))
 
-Ah yes.  Right.
+so does this mean in one of the calls the caller and callee disagreed about
+how the third param is passed?
 
-> --- a/kern/powerpc/ieee1275/crt0.S
-> +++ b/kern/powerpc/ieee1275/crt0.S
-> @@ -38,5 +38,9 @@ _start:
->  2:	stwu	2, 4(6) /* We know r2 is already 0 from above.  */
->  	bdnz	2b
-> 
-> +	/* Store r5 in grub_ieee1275_entry_fn */
-> +	lis	9, grub_ieee1275_entry_fn@ha
-> +	stw	5, grub_ieee1275_entry_fn@l(9)
-
-I thought you'd also need to remove stuff.  Isn't there code above this that
-pushes the 3 parameters onto the stack?
+Also, we have a lot of nested functions without this macro.  How does one
+distinguish the ones that need it from the ones that don't?
 
 -- 
 Robert Millan
