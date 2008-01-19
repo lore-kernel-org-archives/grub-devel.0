@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JGC58-0000Lu-WF
-	for mharc-grub-devel@gnu.org; Sat, 19 Jan 2008 06:41:51 -0500
+	id 1JGC9G-0001gM-Nl
+	for mharc-grub-devel@gnu.org; Sat, 19 Jan 2008 06:46:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JGC56-0000Lg-Pq
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 06:41:48 -0500
+	id 1JGC9E-0001gA-O7
+	for grub-devel@gnu.org; Sat, 19 Jan 2008 06:46:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JGC54-0000LB-U8
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 06:41:48 -0500
+	id 1JGC9D-0001fv-Ay
+	for grub-devel@gnu.org; Sat, 19 Jan 2008 06:46:04 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JGC54-0000L1-O6
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 06:41:46 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JGC9D-0001fs-4U
+	for grub-devel@gnu.org; Sat, 19 Jan 2008 06:46:03 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JGC54-0005vQ-DS
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 06:41:46 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JGC9C-0006eY-Pv
+	for grub-devel@gnu.org; Sat, 19 Jan 2008 06:46:02 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JGC4y-0005Y2-7j
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 12:41:40 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JGC98-0005YE-79
+	for grub-devel@gnu.org; Sat, 19 Jan 2008 12:46:01 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JGC3Z-0002jD-Pu
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 12:40:13 +0100
-Date: Sat, 19 Jan 2008 12:40:13 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JGC7O-0002lS-Fv
+	for grub-devel@gnu.org; Sat, 19 Jan 2008 12:44:10 +0100
+Date: Sat, 19 Jan 2008 12:44:10 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080119114013.GA10079@thorin>
-References: <20080113191251.GA9050@thorin> <20080115200824.GA2881@thorin>
-	<20080117025433.ez1grtxjdcc4ckgk@webmail.spamcop.net>
-	<20080117121758.GA2399@thorin> <1200591019.6845.28.camel@dv>
-	<20080117191156.GA15371@thorin> <1200600504.27353.1.camel@dv>
+Message-ID: <20080119114410.GB10079@thorin>
+References: <fmaur6$kp5$2@ger.gmane.org> <20080116134641.GA26595@thorin>
+	<20080116162100.GA21670@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1200600504.27353.1.camel@dv>
+In-Reply-To: <20080116162100.GA21670@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,8 +39,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: help with powerpc asm (moving grub_ieee1275_entry_fn
-	initialization to crt0.S)
+Subject: Re: Using GRUB2 with CoreBoot (formerly known as LinuxBIOS) 2/4:
+	Keyboard controller
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,19 +53,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Jan 2008 11:41:49 -0000
+X-List-Received-Date: Sat, 19 Jan 2008 11:46:05 -0000
 
-On Thu, Jan 17, 2008 at 03:08:24PM -0500, Pavel Roskin wrote:
-> On Thu, 2008-01-17 at 20:11 +0100, Robert Millan wrote:
-> 
-> > > Please feel free to integrate the PowerPC part of my patch into your
-> > > patch, as it indeed needs to be committed at once.
+On Wed, Jan 16, 2008 at 05:21:00PM +0100, Robert Millan wrote:
+> On Wed, Jan 16, 2008 at 02:46:41PM +0100, Robert Millan wrote:
 > > 
-> > Ok.  I'm attaching the complete patch.
+> > See attached patch.
+> > 
+> > I don't like the way I had to hook initialisation in console.c, but solving
+> > this properly would require some redesign (converting at_keyboard to a
+> > module, and adding abstraction to handle input and output separately, etc).
+> > 
+> > But for now I think it's a valid compromise.  I'll wait a bit and see if
+> > nobody objects to it before committing.
 > 
-> Fine with me.
+> I forgot to macroify KEYBOARD_SCANCODE_SET1.  Here's an updated patch.
 
-Ok, checked in.
+Ok, committed.  Hopefuly, this will look better when we start using
+at_keyboard.c on PC/BIOS systems.
 
 -- 
 Robert Millan
