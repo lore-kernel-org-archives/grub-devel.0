@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JGGzj-0006ri-J2
-	for mharc-grub-devel@gnu.org; Sat, 19 Jan 2008 11:56:35 -0500
+	id 1JGH4g-00012K-2m
+	for mharc-grub-devel@gnu.org; Sat, 19 Jan 2008 12:01:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JGGzh-0006qp-0M
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 11:56:33 -0500
+	id 1JGH4f-00011y-26
+	for grub-devel@gnu.org; Sat, 19 Jan 2008 12:01:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JGGze-0006qd-JJ
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 11:56:31 -0500
+	id 1JGH4Z-00011I-S6
+	for grub-devel@gnu.org; Sat, 19 Jan 2008 12:01:40 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JGGze-0006qY-De
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 11:56:30 -0500
-Received: from fmmailgate01.web.de ([217.72.192.221])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JGH4Z-00011E-D8
+	for grub-devel@gnu.org; Sat, 19 Jan 2008 12:01:35 -0500
+Received: from kollasch.net ([168.103.54.221] helo=mail.kollasch.net)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fabian.greffrath@web.de>) id 1JGGze-0001lF-5X
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 11:56:30 -0500
-Received: from smtp07.web.de (fmsmtp07.dlan.cinetic.de [172.20.5.215])
-	by fmmailgate01.web.de (Postfix) with ESMTP id 4ACC9CBAD759
-	for <grub-devel@gnu.org>; Sat, 19 Jan 2008 17:56:29 +0100 (CET)
-Received: from [83.135.102.89] (helo=[192.168.0.100])
-	by smtp07.web.de with asmtp (WEB.DE 4.109 #226) id 1JGGzd-0005vF-00
-	for grub-devel@gnu.org; Sat, 19 Jan 2008 17:56:29 +0100
-From: Fabian Greffrath <fabian.greffrath@web.de>
+	(envelope-from <jakllsch@kollasch.net>) id 1JGH4Y-0002ur-TS
+	for grub-devel@gnu.org; Sat, 19 Jan 2008 12:01:35 -0500
+Received: from kirkkit.kollasch.net (unknown
+	[IPv6:2002:a867:36dd:1:216:3eff:fed1:27c5])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	(Authenticated sender: jakllsch@KOLLASCH.NET)
+	by mail.kollasch.net (Postfix) with ESMTP id C4D373C126
+	for <grub-devel@gnu.org>; Sat, 19 Jan 2008 17:00:56 +0000 (UTC)
+Date: Sat, 19 Jan 2008 11:01:05 -0600
+From: jakllsch@kollasch.net
 To: grub-devel@gnu.org
-Content-Type: text/plain
-Date: Sat, 19 Jan 2008 17:56:28 +0100
-Message-Id: <1200761788.2836.0.camel@beppo>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.2 
-Content-Transfer-Encoding: 7bit
-Sender: fabian.greffrath@web.de
-X-Sender: fabian.greffrath@web.de
-X-Provags-ID: V01U2FsdGVkX1/drolQm8Xfla9kerndpqQHnfVQ2ucKQ4efKTFK
-	69zdceIY1AN2gKX4nkWXGD6VBEHpMRs2j1P/79Hawbz3UKO14T
-	vpmU03Vwbi0+adSVXZOg==
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: How to return control to GRUB
+Message-ID: <20080119170105.GJ1341@kirkkit.kollasch.net>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="SLfjTIIQuAzj8yil"
+Content-Disposition: inline
+User-Agent: Mutt/1.5.16 (2007-06-09)
+X-detected-kernel: by monty-python.gnu.org: NetBSD 3.0 (DF)
+Subject: UFS (FFS) support seems broken in grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,32 +44,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Jan 2008 16:56:33 -0000
+X-List-Received-Date: Sat, 19 Jan 2008 17:01:41 -0000
 
-Dear GRUB developers,
 
-I take care of the Debian package 'grub-invaders'. This is a multiboot
-compliant kernel-game that resembles Space Invaders, but I guess you
-knew that already.
+--SLfjTIIQuAzj8yil
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-One thing that annoys me about the game is, that you cannot return to
-the GRUB menu. The only chance to leave the game is rebooting the
-machine.
+Hi,
 
-I'd like to implement a feature that makes the game return the control
-back to GRUB when the ESC key is pressed (I wrote a small patch which
-called the PC-BIOS cold-boot routine as found in GRUB, but this of
-course will not work with iee1275 or linuxbios). Robert Milan already
-pointed me to the multiboot docs, but I did not find what I was looking
-for.
+The UFS (or FFS as it's known to NetBSD)
+support in grub2 does not seem to work for me.
 
-Can you please help me find the information needed to implement this
-feature?
+I've tried multiple configurations of partitioning
+(MBR, MBR & BSD disklabel, and even no partitioning),
+the best I get is "Unknown filesystem".
+This happens with either [UF]FSv[12].
 
-Thank you very much.
+Judging by some printfs i added, it is seeing the
+correct magic in the superblock, but tracking down
+the location it's actually bailing out is a bit
+more eluding to me.
 
-Cheers,
-Fabian
+I'm using a checkout of grub2 CVS from today,
+compiling on Debian GNU/Linux (etch).
 
+The newfs(8) is from NetBSD 4.99.34,
+if that makes any difference.
+
+At the very least some tips on tracking this
+down would be helpful.
+
+Thanks,
+
+	Jonathan Kollasch
+
+--SLfjTIIQuAzj8yil
+Content-Type: application/pgp-signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.7 (GNU/Linux)
+
+iD8DBQFHkizROjx1ye3hmokRAoeZAJwPG2OgLM6A4/9Se1RW68hG+3PQKQCfcfdi
+ORRzETtmnj6/XLmCeZecUuE=
+=wiX0
+-----END PGP SIGNATURE-----
+
+--SLfjTIIQuAzj8yil--
 
 
