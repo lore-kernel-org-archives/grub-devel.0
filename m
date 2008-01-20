@@ -1,40 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JGiJ5-0007Wm-CQ
-	for mharc-grub-devel@gnu.org; Sun, 20 Jan 2008 17:06:23 -0500
+	id 1JGjVy-0006wV-Ly
+	for mharc-grub-devel@gnu.org; Sun, 20 Jan 2008 18:23:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JGiJ2-0007U4-V7
-	for grub-devel@gnu.org; Sun, 20 Jan 2008 17:06:20 -0500
+	id 1JGjVw-0006vZ-Ss
+	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:23:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JGiJ1-0007Qo-4x
-	for grub-devel@gnu.org; Sun, 20 Jan 2008 17:06:20 -0500
+	id 1JGjVu-0006uT-Td
+	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:23:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JGiJ1-0007Qb-1B
-	for grub-devel@gnu.org; Sun, 20 Jan 2008 17:06:19 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JGiJ0-0003oa-NB
-	for grub-devel@gnu.org; Sun, 20 Jan 2008 17:06:18 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 20 Jan 2008 17:06:17 -0500
-Received: from [192.168.1.28] (pool-96-227-20-21.phlapa.east.verizon.net
-	[96.227.20.21])
-	by relay.cesmail.net (Postfix) with ESMTP id 3D067618FE1;
-	Sun, 20 Jan 2008 17:06:17 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, Bean <bean123ch@gmail.com>
-In-Reply-To: <ca0f59980801182312h1c275f2m44ca7ce88cef73ca@mail.gmail.com>
-References: <1200443894.16148.16.camel@dv>
-	<ca0f59980801182312h1c275f2m44ca7ce88cef73ca@mail.gmail.com>
-Content-Type: text/plain
-Date: Sun, 20 Jan 2008 17:06:16 -0500
-Message-Id: <1200866776.3793.48.camel@rd>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.2 (2.12.2-3.fc8) 
-Content-Transfer-Encoding: 7bit
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JGjVu-0006uJ-Kc
+	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:23:42 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JGjVu-0007Bf-A6
+	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:23:42 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JGjVr-0007d9-Uz
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 00:23:41 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JGjUD-0004Zg-Tz
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 00:21:57 +0100
+Date: Mon, 21 Jan 2008 00:21:57 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080120232157.GA16365@thorin>
+References: <20071216153046.GA11912@thorin>
+	<ca0f59980712212028q7718e771y2ca2057c03bfdec8@mail.gmail.com>
+	<20071222121827.GA27503@thorin>
+	<200712221324.54150.okuji@enbug.org>
+	<20071223184421.GA12870@thorin> <87fxwxmszt.fsf@xs4all.nl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <87fxwxmszt.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: 
-Subject: Re: hfs breakage
+Subject: Re: embedding filesystems in core image (Re: moving ata
+	initialisation to a command)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,16 +56,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jan 2008 22:06:21 -0000
+X-List-Received-Date: Sun, 20 Jan 2008 23:23:45 -0000
 
-On Sat, 2008-01-19 at 15:12 +0800, Bean wrote:
+On Wed, Jan 16, 2008 at 09:10:30PM +0100, Marco Gerards wrote:
+> Robert Millan <rmh@aybabtu.com> writes:
+> 
+> > On Sat, Dec 22, 2007 at 01:24:53PM +0100, Yoshinori K. Okuji wrote:
+> >> On Saturday 22 December 2007 13:18, Robert Millan wrote:
+> >> > Here's a new patch, with some cleanup.  The main difference is that
+> >> > memdisk.c doesn't include any arch-specific code.
+> >> 
+> >> You forgot to attach it. :)
+> >
+> > Oops.  Here it is.
+> 
+> Hopefully this is the newest version?  You forgot the changelog entry.
+> 
+> Some comments below, otherwise it is fine :-)
 
-> I think i figure out the problem, please try the following patch.
-
-It's working.  Thank you!
+Ok, fixed and committed!
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
