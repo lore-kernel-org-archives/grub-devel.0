@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JGjVy-0006wV-Ly
-	for mharc-grub-devel@gnu.org; Sun, 20 Jan 2008 18:23:46 -0500
+	id 1JGjYT-00007J-4z
+	for mharc-grub-devel@gnu.org; Sun, 20 Jan 2008 18:26:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JGjVw-0006vZ-Ss
-	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:23:44 -0500
+	id 1JGjYR-00006w-Sc
+	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:26:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JGjVu-0006uT-Td
-	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:23:44 -0500
+	id 1JGjYP-00006b-Ov
+	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:26:18 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JGjVu-0006uJ-Kc
-	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:23:42 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JGjYP-00006X-LB
+	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:26:17 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JGjVu-0007Bf-A6
-	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:23:42 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JGjYP-0007ag-9V
+	for grub-devel@gnu.org; Sun, 20 Jan 2008 18:26:17 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JGjVr-0007d9-Uz
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 00:23:41 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JGjYM-0007dN-Gy
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 00:26:16 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JGjUD-0004Zg-Tz
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 00:21:57 +0100
-Date: Mon, 21 Jan 2008 00:21:57 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JGjWl-0004ao-9N
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 00:24:35 +0100
+Date: Mon, 21 Jan 2008 00:24:35 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080120232157.GA16365@thorin>
-References: <20071216153046.GA11912@thorin>
-	<ca0f59980712212028q7718e771y2ca2057c03bfdec8@mail.gmail.com>
-	<20071222121827.GA27503@thorin>
-	<200712221324.54150.okuji@enbug.org>
-	<20071223184421.GA12870@thorin> <87fxwxmszt.fsf@xs4all.nl>
+Message-ID: <20080120232435.GB16365@thorin>
+References: <ca0f59980712290105m2565457dx56ce59b5debfeedb@mail.gmail.com>
+	<20071230134824.GB21397@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <87fxwxmszt.fsf@xs4all.nl>
+In-Reply-To: <20071230134824.GB21397@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -42,8 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: embedding filesystems in core image (Re: moving ata
-	initialisation to a command)
+Subject: Re: [PATCH] memdisk plus lnxboot extension
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,25 +52,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jan 2008 23:23:45 -0000
+X-List-Received-Date: Sun, 20 Jan 2008 23:26:20 -0000
 
-On Wed, Jan 16, 2008 at 09:10:30PM +0100, Marco Gerards wrote:
-> Robert Millan <rmh@aybabtu.com> writes:
+On Sun, Dec 30, 2007 at 02:48:24PM +0100, Robert Millan wrote:
+> On Sat, Dec 29, 2007 at 05:05:16PM +0800, Bean wrote:
+> > Hi,
+> > 
+> > This patch is based on robert's memdisk patch. I also modify lnxboot
+> > so that it can load the memdisk using initrd. Changes:
 > 
-> > On Sat, Dec 22, 2007 at 01:24:53PM +0100, Yoshinori K. Okuji wrote:
-> >> On Saturday 22 December 2007 13:18, Robert Millan wrote:
-> >> > Here's a new patch, with some cleanup.  The main difference is that
-> >> > memdisk.c doesn't include any arch-specific code.
-> >> 
-> >> You forgot to attach it. :)
-> >
-> > Oops.  Here it is.
+> I'd really like to keep this separate, and get memdisk merged first.
 > 
-> Hopefully this is the newest version?  You forgot the changelog entry.
-> 
-> Some comments below, otherwise it is fine :-)
+> I recall Marco had some objections to memdisk, so I'd like to get that sorted
+> out before we start building on it.
 
-Ok, fixed and committed!
+memdisk is merged now, but as for supporting an initrd hack to load it, I'm not
+sure if that's a good idea.
+
+Currently, you can do:
+
+  grub-mkimage -m filesystem -o core.img
+  cat lnxboot.img core.img > linux_image
+
+what you propose would be:
+
+  grub-mkimage -o core.img
+  cat lnxboot.img core.img > linux_image
+  [ use filesystem as initrd ]
+
+but, what is the advantage in that?  Is there any use case in which the first
+option is not good but the second is?
 
 -- 
 Robert Millan
