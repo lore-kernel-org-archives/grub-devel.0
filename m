@@ -1,47 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JGuvg-0005it-P2
-	for mharc-grub-devel@gnu.org; Mon, 21 Jan 2008 06:35:04 -0500
+	id 1JGxTk-0000dM-MC
+	for mharc-grub-devel@gnu.org; Mon, 21 Jan 2008 09:18:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JGuve-0005hZ-3x
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:35:02 -0500
+	id 1JGxTj-0000dF-94
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 09:18:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JGuvc-0005gH-0Q
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:35:01 -0500
+	id 1JGxTh-0000cu-NM
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 09:18:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JGuvb-0005g5-Kt
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:34:59 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JGuva-0001ZY-T9
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:34:59 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JGuvY-0000MP-0f; Mon, 21 Jan 2008 12:34:58 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JGutr-00026K-84; Mon, 21 Jan 2008 12:33:11 +0100
-Date: Mon, 21 Jan 2008 12:33:11 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JGxTh-0000cr-Kn
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 09:18:21 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JGxTh-0001Je-Ct
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 09:18:21 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 21 Jan 2008 09:18:20 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 252EE618FE1
+	for <grub-devel@gnu.org>; Mon, 21 Jan 2008 09:18:20 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080121113311.GB7949@thorin>
-References: <20080112031444.GA30703@thorin> <87hchf2ulp.fsf@xs4all.nl>
-	<20080115120643.GD31275@thorin> <20080115163612.GA4905@thorin>
-	<87d4rvxyq3.fsf@xs4all.nl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <87d4rvxyq3.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+In-Reply-To: <878x2jxyc2.fsf@xs4all.nl>
+References: <20080114141015.GA27293@thorin>
+	<20080114203225.GA21792@nubol.oskuro.net>
+	<20080114231855.GA18277@thorin>
+	<20080115225435.GA21928@nubol.oskuro.net>  <878x2jxyc2.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Mon, 21 Jan 2008 09:18:19 -0500
+Message-Id: <1200925099.15198.16.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.2 (2.12.2-3.fc8) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: devel@lists.laptop.org
-Subject: Re: GRUB on OLPC / XO
+Subject: Re: [PATCH] fix flickering timeout message for slow terminals
+	(gfxterm)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,40 +49,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jan 2008 11:35:02 -0000
+X-List-Received-Date: Mon, 21 Jan 2008 14:18:23 -0000
 
-On Mon, Jan 21, 2008 at 11:24:52AM +0100, Marco Gerards wrote:
-> >
-> > _start: 0x10000, _end: 0x1f804
-> > Using memory for heap: addr=0x100000, end=0x400000
-> > Using memory for heap: addr=0x2000, end=0x9ffff
-> > Welcome to GRUB!
-> >
-> > See how our core image and the second heap chunk overlap.  I'm not sure if this
-> > is a bug in OFW's /memory/available, but in any case it doesn't hurt to add a
-> > generic sanity check in our memory manager to avoid this sort of breakage.
-> >
-> > It's also be useful to protect our own stack, etc..
-> >
-> > What do you think?
+
+On Mon, 2008-01-21 at 11:33 +0100, Marco Gerards wrote:
+> Jordi Mallach <jordi@gnu.org> writes:
 > 
-> At least some kind of check should be available.  It could also be in
-> init.c.
+> > On Tue, Jan 15, 2008 at 12:18:55AM +0100, Robert Millan wrote:
+> >> Is this better?
+> >> +      char *msg = "   The highlighted entry will be booted automatically in %ds.    ";
+> >> +      char *msg_end = grub_strchr (msg, '%');
+> >> +
+> >> +      grub_printf (second_stage ? msg_end : msg, timeout);
+> >
+> > Yes; however as discussed on IRC we'll eventually have to take into
+> > account plural form handling. I need to discuss this with Danilo Segan
+> > or Christian Perrier for this particular case.
+> 
+> Is gettext capable of this?
 
-Yep.
+Yes.  It's very good at it.  But I don't know how heavy the runtime part
+is going to be.  I don't think we can just link a library into GRUB, so
+perhaps it will need to be copied to the GRUB sources and stripped down.
 
-I concluded that there's nothing usefuly portable about having this in kern/,
-and proposed:
+But I still think it would be an overkill.  Even the Linux kernel
+doesn't offer any translation for its boot messages.
 
-  [PATCH] safety check in claim_heap()
-
-see my other mail below.
+And if we go with the translation, I think it should be possible for any
+language to rephrase messages in a way that would not require plural
+handling.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
