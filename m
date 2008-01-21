@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JH3kH-0004V8-9c
-	for mharc-grub-devel@gnu.org; Mon, 21 Jan 2008 15:59:53 -0500
+	id 1JH3kd-0004mA-Qh
+	for mharc-grub-devel@gnu.org; Mon, 21 Jan 2008 16:00:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JH3kE-0004RB-UV
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 15:59:50 -0500
+	id 1JH3kc-0004lj-FT
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 16:00:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JH3k6-0004LE-AQ
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 15:59:50 -0500
+	id 1JH3kY-0004ji-7E
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 16:00:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JH3k6-0004L3-2N
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 15:59:42 -0500
-Received: from wa-out-1112.google.com ([209.85.146.181])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <oleg.strikov@gmail.com>) id 1JH3k3-0003LI-VO
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 15:59:41 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so3941110wah.10
-	for <grub-devel@gnu.org>; Mon, 21 Jan 2008 12:59:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=Ir4HSV+Ic0WmLgaz3WOOJPZYxsY6tbZrqdFWm2vUwLs=;
-	b=JQaRfDmPlOITmEWHOvsso3+C7E2oAOMA2LYNtiblw07//30eMRa9KgjoiTxibw/60J/sSoULP1YpCXXcE0aTp+QnpHK7lV640tKFjSbVKvuP+xhCP3nPyyv93Uz6j/CZlIB98fUM/8n01b1CbZAcoahV+5FL1xvWR/JIaBd6Ipw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=o0+bgg2olsvmvSuB7GqfnqcH+ZVPPvYRN2p1Ksjq0VMNEBj+wuJdWE8IOL44SUdfdCgDtjmqF6aU3Rg2RvToxktjdgiItAoJq1Ez/Eu00XWLRRMURvaQdpU0xd1tdTxcvUcGKi40Dv6uzrCbcBaavvuEvKUT25y4myR/S9yH1aM=
-Received: by 10.114.66.2 with SMTP id o2mr5604242waa.111.1200949175262;
-	Mon, 21 Jan 2008 12:59:35 -0800 (PST)
-Received: by 10.114.254.10 with HTTP; Mon, 21 Jan 2008 12:59:35 -0800 (PST)
-Message-ID: <94a0ccbc0801211259x60ad9640md7a0fbdc36edbc83@mail.gmail.com>
-Date: Mon, 21 Jan 2008 20:59:35 +0000
-From: "Oleg Strikov" <oleg.strikov@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JH3kX-0004jb-NV
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 16:00:09 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JH3kW-0003U8-Gc
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 16:00:09 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JH3kK-0001BD-1v
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 21:59:56 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JH3is-0003xe-Qg
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 21:58:26 +0100
+Date: Mon, 21 Jan 2008 21:58:26 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080121205826.GA15119@thorin>
+References: <20080115171747.GA14625@thorin> <1200418959.17542.6.camel@dv>
+	<20080115180055.GA21551@thorin> <87prvv863n.fsf@xs4all.nl>
+	<20080121171151.GA3343@thorin> <87hch7848d.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_20899_26564728.1200949175257"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: gfxterm / font from grub.cfg
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <87hch7848d.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] improve grub_mm_init_region() debug message
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,31 +53,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jan 2008 20:59:51 -0000
+X-List-Received-Date: Mon, 21 Jan 2008 21:00:14 -0000
 
-------=_Part_20899_26564728.1200949175257
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Mon, Jan 21, 2008 at 06:42:42PM +0100, Marco Gerards wrote:
+> 
+> Well, it is fine for me.  If I need the size, I will bring this up
+> again.  Feel free to commit the patch as suggested.
 
-Good day!
-Can i use something like
+Ok then.
 
-font (hd0,1)/...
-set gfxmode=800x600
-terminal gfxterm
+-- 
+Robert Millan
 
-from my grub.cfg file?
-
-When i do that i get empty menu without menuentries and :( gfxterm
-
-------=_Part_20899_26564728.1200949175257
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-Good day!<br>Can i use something like<br><br>font (hd0,1)/...<br>set gfxmode=800x600<br>terminal gfxterm<br><br>from my grub.cfg file?<br><br>When i do that i get empty menu without menuentries and :( gfxterm<br>
-
-------=_Part_20899_26564728.1200949175257--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
