@@ -1,41 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JGyHC-0001An-IS
-	for mharc-grub-devel@gnu.org; Mon, 21 Jan 2008 10:09:30 -0500
+	id 1JGyrE-0002jY-4G
+	for mharc-grub-devel@gnu.org; Mon, 21 Jan 2008 10:46:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JGyHB-0001AD-9E
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 10:09:29 -0500
+	id 1JGyrB-0002gX-OB
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 10:46:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JGyH9-00019j-NR
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 10:09:28 -0500
+	id 1JGyr9-0002eR-SG
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 10:46:41 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JGyH9-00019g-L6
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 10:09:27 -0500
-Received: from smtp-vbr15.xs4all.nl ([194.109.24.35])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JGyH9-0007a2-De
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 10:09:27 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr15.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0LF9QSs033398
-	for <grub-devel@gnu.org>; Mon, 21 Jan 2008 16:09:26 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JGyr9-0002e9-Ag
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 10:46:39 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JGyr9-0005FA-6n
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 10:46:39 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JGyr0-0000hT-FK
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 16:46:32 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JGypM-0001pl-8u
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 16:44:48 +0100
+Date: Mon, 21 Jan 2008 16:44:48 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080121154448.GA6988@thorin>
 References: <20080114141015.GA27293@thorin>
 	<20080114203225.GA21792@nubol.oskuro.net>
 	<20080114231855.GA18277@thorin>
-	<20080115225435.GA21928@nubol.oskuro.net> <878x2jxyc2.fsf@xs4all.nl>
-	<1200925099.15198.16.camel@dv>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Mon, 21 Jan 2008 16:10:37 +0100
-In-Reply-To: <1200925099.15198.16.camel@dv> (Pavel Roskin's message of "Mon,
-	21 Jan 2008 09:18:19 -0500")
-Message-ID: <87zluzuscy.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	<20080115225435.GA21928@nubol.oskuro.net>
+	<878x2jxyc2.fsf@xs4all.nl> <1200925099.15198.16.camel@dv>
+	<87zluzuscy.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <87zluzuscy.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] fix flickering timeout message for slow terminals
 	(gfxterm)
 X-BeenThere: grub-devel@gnu.org
@@ -50,43 +57,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jan 2008 15:09:29 -0000
+X-List-Received-Date: Mon, 21 Jan 2008 15:46:42 -0000
 
-Pavel Roskin <proski@gnu.org> writes:
+On Mon, Jan 21, 2008 at 04:10:37PM +0100, Marco Gerards wrote:
+> 
+> If done efficiently, code shouldn't get too big.  Perhaps it is better
+> to integrate this into normal.mod?  I wouldn't mind a few extra KB
+> there for such a feature.
 
-> On Mon, 2008-01-21 at 11:33 +0100, Marco Gerards wrote:
->> Jordi Mallach <jordi@gnu.org> writes:
->> 
->> > On Tue, Jan 15, 2008 at 12:18:55AM +0100, Robert Millan wrote:
->> >> Is this better?
->> >> +      char *msg = "   The highlighted entry will be booted automatically in %ds.    ";
->> >> +      char *msg_end = grub_strchr (msg, '%');
->> >> +
->> >> +      grub_printf (second_stage ? msg_end : msg, timeout);
->> >
->> > Yes; however as discussed on IRC we'll eventually have to take into
->> > account plural form handling. I need to discuss this with Danilo Segan
->> > or Christian Perrier for this particular case.
->> 
->> Is gettext capable of this?
->
-> Yes.  It's very good at it.  But I don't know how heavy the runtime part
-> is going to be.  I don't think we can just link a library into GRUB, so
-> perhaps it will need to be copied to the GRUB sources and stripped down.
->
-> But I still think it would be an overkill.  Even the Linux kernel
-> doesn't offer any translation for its boot messages.
->
-> And if we go with the translation, I think it should be possible for any
-> language to rephrase messages in a way that would not require plural
-> handling.
+I don't think code size matters that much for a non-kernel feature.  Anyway,
+I'd still prefer not bloating normal.mod with it.  It's very good that users
+have choice of which features they want;  why not preserve that philosophy?
 
-If done efficiently, code shouldn't get too big.  Perhaps it is better
-to integrate this into normal.mod?  I wouldn't mind a few extra KB
-there for such a feature.
+-- 
+Robert Millan
 
---
-Marco
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
