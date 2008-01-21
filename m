@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JGuSv-00004t-2F
-	for mharc-grub-devel@gnu.org; Mon, 21 Jan 2008 06:05:21 -0500
+	id 1JGujt-0004FH-Tw
+	for mharc-grub-devel@gnu.org; Mon, 21 Jan 2008 06:22:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JGuSs-0008Uk-LY
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:05:18 -0500
+	id 1JGujr-0004D0-AY
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:22:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JGuSq-0008TH-RZ
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:05:18 -0500
+	id 1JGujp-0004BV-Ib
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:22:50 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JGuSq-0008TA-Ib
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:05:16 -0500
-Received: from smtp-vbr3.xs4all.nl ([194.109.24.23])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JGuSp-0001d9-Fe
-	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:05:15 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0LB5DGk029144
-	for <grub-devel@gnu.org>; Mon, 21 Jan 2008 12:05:14 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1200761788.2836.0.camel@beppo>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Mon, 21 Jan 2008 12:06:25 +0100
-In-Reply-To: <1200761788.2836.0.camel@beppo> (Fabian Greffrath's message of
-	"Sat, 19 Jan 2008 17:56:28 +0100")
-Message-ID: <87lk6jwi8e.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JGujp-0004BI-Ce
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:22:49 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JGujo-0006Oe-SM
+	for grub-devel@gnu.org; Mon, 21 Jan 2008 06:22:48 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JGujk-0000Lg-0i; Mon, 21 Jan 2008 12:22:47 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JGuhv-0001yr-LM; Mon, 21 Jan 2008 12:20:51 +0100
+Date: Mon, 21 Jan 2008 12:20:51 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: Torsten Duwe <duwe@lst.de>
+Message-ID: <20080121112051.GB7378@thorin>
+References: <20080121013836.GA8887@thorin> <200801210813.41382.duwe@lst.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: How to return control to GRUB
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <200801210813.41382.duwe@lst.de>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] enable multiboot2 loader on i386-ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,35 +52,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jan 2008 11:05:19 -0000
+X-List-Received-Date: Mon, 21 Jan 2008 11:22:51 -0000
 
-Fabian Greffrath <fabian.greffrath@web.de> writes:
+On Mon, Jan 21, 2008 at 08:13:36AM +0100, Torsten Duwe wrote:
+> On Monday 21 January 2008, Robert Millan wrote:
+> > This makes multiboot2 work on i386-ieee1275.  Tested both with elf32 and
+> > elf64 images.
+> 
+> > grub2/loader/powerpc/ieee1275
+>                ^^^^^^
+> > #elif defined(__i386__)
+> 
+> NAK.
+> 
+> Please do not commit that. It's a nice hack I can try, but the real solution 
+> needs cleanup! Once you start serious Open Firmware support for x86, ieee1275 
+> must not reside beneath PPC any longer. BTW sparc has OFW, too.
 
-Hi,
+This file needs to move.  There's nothing powerpc-specific about it, really,
+other than this line.  Writing new files or duplicating code when there's no
+reason to, leads to bitrot.  This happened to the sparc64 port, and I want to
+avoid it.
 
-> I take care of the Debian package 'grub-invaders'. This is a multiboot
-> compliant kernel-game that resembles Space Invaders, but I guess you
-> knew that already.
->
-> One thing that annoys me about the game is, that you cannot return to
-> the GRUB menu. The only chance to leave the game is rebooting the
-> machine.
+What I had in mind is getting the i386-ieee1275 port fully functional, and then
+move the files that are in powerpc/ directories to their corresponding
+ieee1275/ ones.
 
-[...]
+-- 
+Robert Millan
 
-Officially, this is not possible, if you want to do something like
-"return to GRUB".  Before a multiboot kernel is started, the state of
-GRUB 2 is destroyed.
-
-One solution might be switching back to real-mode, making sure the
-computer is in a normal state (graphics, IRQs, memory, hardware, etc).
-In that case you can just load GRUB 2 from disk and jump to it.
-
-An alternative solution is, if the license for the game is GPLv3,
-making it a GRUB 2 module ;-)
-
---
-Marco
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
