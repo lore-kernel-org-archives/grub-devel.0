@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHJfc-0005Hb-CS
-	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2008 09:00:08 -0500
+	id 1JHJk7-0002D7-5T
+	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHJfa-0005GK-HK
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:00:06 -0500
+	id 1JHJk5-0002A8-38
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHJfW-0005Dk-T7
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:00:05 -0500
+	id 1JHJk3-00027f-Mx
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHJfW-0005DX-Ke
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:00:02 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHJk3-00027N-CB
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:43 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHJfW-0007bt-Az
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:00:02 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHJk2-0000Vz-Vm
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:43 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHJfO-0002cS-Cv
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 14:59:57 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHJjz-0002cg-3q
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 15:04:41 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JHJdV-00032Q-6d
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 14:57:57 +0100
-Date: Tue, 22 Jan 2008 14:57:57 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JHJiF-00034Y-TT
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 15:02:51 +0100
+Date: Tue, 22 Jan 2008 15:02:51 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080122135757.GA11484@thorin>
-References: <ca0f59980712290105m2565457dx56ce59b5debfeedb@mail.gmail.com>
-	<20071230134824.GB21397@thorin> <20080120232435.GB16365@thorin>
-	<ca0f59980801212025l719a6f00rff20417ba3022328@mail.gmail.com>
+Message-ID: <20080122140251.GB11484@thorin>
+References: <20080121165209.GA2557@thorin> <1200937626.4686.17.camel@dv>
+	<20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980801212025l719a6f00rff20417ba3022328@mail.gmail.com>
+In-Reply-To: <1200967864.32578.52.camel@dv>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -40,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] memdisk plus lnxboot extension
+Subject: Re: [PATCH] memdisk + grub-mkrescue
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,32 +52,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jan 2008 14:00:07 -0000
+X-List-Received-Date: Tue, 22 Jan 2008 14:04:45 -0000
 
-On Tue, Jan 22, 2008 at 12:25:49PM +0800, Bean wrote:
-> > but, what is the advantage in that?  Is there any use case in which the first
-> > option is not good but the second is?
+On Mon, Jan 21, 2008 at 09:11:04PM -0500, Pavel Roskin wrote:
 > 
-> Some advantages of using external initrd:
+> I wish I could use it on PowerPC to work around the "claim failed"
+> problem, but I'll still need to link "memdisk" and "cpio" with
+> grub-mkimage.
+
+I don't understand.  How would this work around the problem?
+
+> I have a patch for PowerPC, but I think I'll hold it until your patch is
+> committed.  I could change my patch to be more in-sync with i386, in
+> particular use /boot/grub as the blessed directory.
+
+Cool!  Could you send it to the list?  I'd like to see if it'll work on
+i386-elf targets.
+
+> > I just added it because we don't seem to have a way to define which modules
+> > should be autoloaded (other than grub.cfg itself).  And I'm afraid not loading
+> > it by default will confuse users.  I don't know how to improve this, but ideas
+> > are welcome, of course.
 > 
-> 1, Resolve size limit for core.img
-> core.img can't be too large, otherwise it doesn't fit inside
-> conventional memory. external initrd doesn't have this problem.
+> Actually, if biosdisk is a part of the core image, other modules are
+> preloaded.  I don't quite understand the mechanism.
 
-Ok.
+Ah.  Could be, yes.  The mechanism is basicaly that GRUB checks for an *.lst
+file (I forgot which) which teaches it which dependencies each module has.
 
-> 2. Easy to modify
-> users may not know how to create core.img, but modifying files in a,
-> say, tar or cpio archive is very easy. They can do simple tasks like
-> replacing splash image without too much knowledge of grub2.
->
-> 3. Multiple configuration
-> We can use the same core.img, but different initrd to start grub2 with
-> different configuration.
-
-I don't think these two make a big difference, but well.
-
-No objection from me, then.
+In core.img build time I don't know, but it's probably the same.
 
 -- 
 Robert Millan
