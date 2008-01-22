@@ -1,45 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHGXN-0001z6-B7
-	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2008 05:39:25 -0500
+	id 1JHIxi-0003LV-VL
+	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2008 08:14:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHGXK-0001vb-EG
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 05:39:22 -0500
+	id 1JHIxg-0003Hq-ML
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 08:14:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHGXI-0001tr-Je
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 05:39:21 -0500
+	id 1JHIxd-0003CS-O4
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 08:14:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHGXI-0001sv-3s
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 05:39:20 -0500
-Received: from nz-out-0506.google.com ([64.233.162.225])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JHGXI-0008Fe-4i
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 05:39:20 -0500
-Received: by nz-out-0506.google.com with SMTP id f1so1326824nzc.21
-	for <grub-devel@gnu.org>; Tue, 22 Jan 2008 02:39:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=f/+eGoAzWKV1JExKP9IbM8Gku71cg1GoIUqcrj8MKd8=;
-	b=FiuPpKdn/H8eBIA+A6OGnaPycvJN+hfJQjxN9hn3pmCS5mrhv9eS1fitulPL/ciCsKCqJKPNPcyJoOmk9d4091LIPHhAFVoFiY76ZU6YDX52Axiu0w/kuVJF4EZkgSTBxSej2X2GqZcnS2wVoAg+DiSI/vikixaThjYdRMN1Afw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=riRfYM1Ouesy5FC5nf4t9u8sn6wYp3GN387Xtx+tgmI6bpu1Id5en/n0dXoewdDaOmEjsPjWcL0TjH+4uSUgZbE6nYhSA/KoE/UmHUIJcMTCGEQZNLlcdrkl+L/Midp9FlDxJD6LM2Ckh2XXE4REseUkJPyvRt/KzLvTg+FZOsc=
-Received: by 10.110.42.13 with SMTP id p13mr3335574tip.34.1200998357788;
-	Tue, 22 Jan 2008 02:39:17 -0800 (PST)
-Received: by 10.110.31.8 with HTTP; Tue, 22 Jan 2008 02:39:17 -0800 (PST)
-Message-ID: <ca0f59980801220239k4dd301d1jcd63bd8c6335cc67@mail.gmail.com>
-Date: Tue, 22 Jan 2008 18:39:17 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <874pd7xy3b.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHIxd-0003CK-L7
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 08:14:41 -0500
+Received: from mx1.rz.ruhr-uni-bochum.de ([134.147.32.86])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <greffrath@leat.rub.de>) id 1JHIxd-0004BZ-AZ
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 08:14:41 -0500
+X-Queued: (qmail 3408 invoked by uid 281); 22 Jan 2008 13:14:38 -0000
+X-Qmailscanner: from 134.147.252.214 by mx1.rz.ruhr-uni-bochum.de
+	(envelope-from <greffrath@leat.rub.de>,
+	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
+	Clear:RC:1(134.147.252.214):. 
+	Processed in 0.041188 secs); 22 Jan 2008 13:14:38 -0000
+Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
+	by mx1.rz.ruhr-uni-bochum.de with SMTP; 22 Jan 2008 13:14:38 -0000
+Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
+	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
+	with ESMTP id m0MDIi1l010903; Tue, 22 Jan 2008 14:18:44 +0100
+Message-ID: <4795EC4D.5020207@leat.rub.de>
+Date: Tue, 22 Jan 2008 14:14:53 +0100
+From: Fabian Greffrath <greffrath@leat.rub.de>
+User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <1200443894.16148.16.camel@dv>
-	<ca0f59980801182312h1c275f2m44ca7ce88cef73ca@mail.gmail.com>
-	<874pd7xy3b.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: hfs breakage
+To: Robert Millan <rmh@aybabtu.com>
+References: <4790C888.6040007@leat.rub.de> <87sl0v6iod.fsf@ossystems.com.br>
+	<20080119114939.GB10722@thorin> <479450A9.90601@leat.rub.de>
+	<20080121112448.GD7378@thorin> <47948422.8000208@leat.rub.de>
+	<20080121121828.GA9244@thorin> <4795B435.20102@leat.rub.de>
+	<20080122124642.GC2017@thorin>
+In-Reply-To: <20080122124642.GC2017@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Cc: grub-devel@gnu.org, Otavio Salvador <otavio@debian.org>,
+	461442@bugs.debian.org
+Subject: Re: Bug#461442: detection of other OSes in update-grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,94 +55,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jan 2008 10:39:23 -0000
+X-List-Received-Date: Tue, 22 Jan 2008 13:14:44 -0000
 
-On Jan 21, 2008 6:38 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> Bean <bean123ch@gmail.com> writes:
->
-> Hi Bean,
->
-> Thanks for picking this one up!
->
-> [...]
->
-> >> Moreover, if I mount the image as loop in Linux and remove files "grub"
-> >> and "grub.cfg", "ls" in grub-emu will go into infinite loop and print
-> >> "ofboot.b pc.mod raid.mod reboot.mod reiserfs.mod search.mod sfs.mod
-> >> sun.mod suspend.mod terminal.mod" over and over again.
-> >
-> > I think i figure out the problem, please try the following patch.
-> >
-> >       * fs/hfs.c : Add magic values for cnid
->
-> Did you forget the function name?
+Robert Millan schrieb:
+> Sure, we can fix grub-probe.  This was already needed for something else
+> (but I forgot what ;-)).
+>   
 
-perhaps i should use a name for the enum, something like hfs_cnid_t.
+Nevertheless it will be very very convenient to have this in grub-probe.
 
->
-> >       (grub_hfs_iterate_records): Use the correct file number for extents
-> > and catalog file. Fix problem in next index calculation.
->
-> This line is too long, I think?  Can you wrap this manually?
+> Can you propose a CLI by which grub-probe would be told to process devices
+> rather than mount points (in grub-devel)?  The hard part here is not the code,
+> but coming up with a consistent interface (the code is rather trivial, since
+> the conversion operation is completely isolated).
+Sure, CCing grub-devel.
 
-ok.
+We should stay with the '-t drive' option to print the GRUB drive. If no 
+further option is given, the next item on the command line is expected 
+to be a path - just like before.
+Then, another option, e.g. '-o', should be introduced to specify the 
+origin of the said item if it is different from "path", e.g.:
 
->
-> >       (grub_hfs_find_node): Replace recursive function call with loop.
-> >       (grub_hfs_iterate_dir): Replace recursive function call with loop.
->
-> :-)
->
-> I guess this code sucked a bit ;-)
+$ grub-probe
+Usage: grub-probe [OPTION]... [ORIGIN]
 
-is the fix ok ?
+Probe device information for a given path or, if the -o option is given, 
+for a given GRUB drive or system device.
 
->
-> > diff --git a/fs/hfs.c b/fs/hfs.c
-> > index e8e9c3e..3480d3e 100644
-> > --- a/fs/hfs.c
-> > +++ b/fs/hfs.c
-> > @@ -43,6 +43,16 @@ enum
-> >      GRUB_HFS_FILETYPE_FILE = 2
-> >    };
-> >
-> > +/* Catalog node ID (CNID).  */
-> > +enum
-> > +  {
-> > +    GRUB_HFS_CNID_ROOT_PARENT = 1,
-> > +    GRUB_HFS_CNID_ROOT = 2,
-> > +    GRUB_HFS_CNID_EXT = 3,
-> > +    GRUB_HFS_CNID_CAT = 4,
-> > +    GRUB_HFS_CNID_BAD = 5
-> > +  };
->
-> This is missing in the changelog entry.
->
-> >  /* A node descriptor.  This is the header of every node.  */
-> >  struct grub_hfs_node
-> >  {
-> > @@ -447,7 +457,8 @@ grub_hfs_iterate_records (struct grub_hfs_data
-> > *data, int type, int idx,
-> >
-> >        /* Read the node into memory.  */
-> >        blk = grub_hfs_block (data, dat,
-> > -                         0, idx / (data->blksz / nodesize), 0);
-> > +                            (type == 0) ? GRUB_HFS_CNID_CAT :
-> > GRUB_HFS_CNID_EXT,
-> > +                         idx / (data->blksz / nodesize), 0);
->
-> What was the problem here?
+  -m, --device-map=FILE     use FILE as the device map 
+[default=/boot/grub/device.map]
+  -t, --target=(fs|drive|device|partmap|abstraction)
+                            print filesystem module, GRUB drive, system 
+device, partition map module or abstraction module [default=fs]
+  -o, --origin=(path|drive|device)
+                            expect to read from path, GRUB drive or 
+system device [default=path]
+  -h, --help                display this message and exit
+  -V, --version             print version information and exit
+  -v, --verbose             print verbose messages
 
-extents file and catalog file uses special file number, 3 and 4,
-respectively. for example, in sda.img, sector 5:
+This way it will be possible to even convert back and forth between GRUB 
+drives and system devices.
+The conversion that is needed to translate os-prober output to GRUB menu 
+input will read:
+GRUB_DEVICE="`grub-probe -t drive -o device ${PARTITION}`".
 
-00 00 00 00 00 00 00 00 FF 01 00 01 00 00 07 00
-00 00 00 04 00 2D 04 C3 00 0F 00 00 00 00 00 00
+Hope you like this proposal (of course, "origin" is subject to change; 
+it's just the first word that came to my mind that might be fitting)!
 
-this is the first extent of catalog file that's not stored in super
-block, you can see that it use 4 as the file number.
+Cheers,
+Fabian
 
 -- 
-Bean
+Dipl.-Phys. Fabian Greffrath
+
+Ruhr-Universität Bochum
+Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)
+Universitätsstr. 150, IB 3/134
+D-44780 Bochum
+
+Telefon: +49 (0)234 / 32-26334
+Fax:     +49 (0)234 / 32-14227
+E-Mail:  greffrath@leat.ruhr-uni-bochum.de
+
 
 
