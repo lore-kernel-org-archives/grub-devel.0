@@ -1,45 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHJk7-0002D7-5T
-	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:47 -0500
+	id 1JHJkJ-0002Qt-DD
+	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHJk5-0002A8-38
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:45 -0500
+	id 1JHJkI-0002PS-5Q
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHJk3-00027f-Mx
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:44 -0500
+	id 1JHJkF-0002LO-DJ
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:56 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHJk3-00027N-CB
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:43 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHJk2-0000Vz-Vm
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:43 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHJjz-0002cg-3q
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 15:04:41 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JHJiF-00034Y-TT
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 15:02:51 +0100
-Date: Tue, 22 Jan 2008 15:02:51 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080122140251.GB11484@thorin>
-References: <20080121165209.GA2557@thorin> <1200937626.4686.17.camel@dv>
-	<20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHJkF-0002LE-3L
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:55 -0500
+Received: from rv-out-0910.google.com ([209.85.198.185])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JHJkE-0000Z9-DL
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:54 -0500
+Received: by rv-out-0910.google.com with SMTP id c27so3538280rvf.6
+	for <grub-devel@gnu.org>; Tue, 22 Jan 2008 06:04:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=M0KCMqS2BryURqohpofcCscq5CZIK2OqBj061rNlkiM=;
+	b=Yz7bkeIlUKpcUTFpmKMCvOr3rCG4kjB3Z+58cTbDPf1HHZY0iDn7OUr1667qE37qru6xpfHQ4yqH9kojI8/Fgj540/2yDZdbLzXwYZux196ms8oEMzh72VJgTbpi9dBdC69AA/9k5sqYqtS9Mc3wgG2ziUA03ynMK8zW8+QNB2o=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=pyihIO4sgNXMTI+yyLpBmmVZAW9qfWSO+hBHyma9BZJPy2UnLeMAKVRa9/MZbvOIAeHWEDhFP8DoDu9ROufU2b52p2eM2lD22WL9OOWO1qStYvMQOvD2GcmhfES4e3A6mLorBgeQ01yQrJ4KW4GH9ZRJhsxY0nwQM9cc1RHSBgc=
+Received: by 10.140.187.10 with SMTP id k10mr1880456rvf.95.1201010682271;
+	Tue, 22 Jan 2008 06:04:42 -0800 (PST)
+Received: by 10.141.82.5 with HTTP; Tue, 22 Jan 2008 06:04:42 -0800 (PST)
+Message-ID: <ca0f59980801220604s12e1cebfgbdf3bda1207d3413@mail.gmail.com>
+Date: Tue, 22 Jan 2008 22:04:42 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87hch7xyvt.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1200967864.32578.52.camel@dv>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] memdisk + grub-mkrescue
+References: <ca0f59980801090921x7403159fjd40f89f4e272574d@mail.gmail.com>
+	<ca0f59980801140836m429c1db6r9026b49dfb936a51@mail.gmail.com>
+	<87abn74ajo.fsf@xs4all.nl>
+	<ca0f59980801150554hf8c173egef24ee00134340b0@mail.gmail.com>
+	<87k5mbyxj4.fsf@xs4all.nl>
+	<ca0f59980801150636t114baa79h76c6253d3cea8ff5@mail.gmail.com>
+	<87bq7nyt5b.fsf@xs4all.nl>
+	<ca0f59980801150815jac5a02fm821bce0e95bfebdc@mail.gmail.com>
+	<ca0f59980801151248t6c4c5debjc3a61318b74f98c2@mail.gmail.com>
+	<87hch7xyvt.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] jpeg image reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,41 +59,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jan 2008 14:04:45 -0000
+X-List-Received-Date: Tue, 22 Jan 2008 14:04:58 -0000
 
-On Mon, Jan 21, 2008 at 09:11:04PM -0500, Pavel Roskin wrote:
-> 
-> I wish I could use it on PowerPC to work around the "claim failed"
-> problem, but I'll still need to link "memdisk" and "cpio" with
-> grub-mkimage.
+On Jan 21, 2008 6:21 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> Bean <bean123ch@gmail.com> writes:
+>
+> Hi,
+>
+> > i finish converting the idct and color code, now it should be ok.
+>
+> If you are 100% sure all code is yours and there are no legal issues,
+> feel free to commit it.  Your code looks good to me :-)
 
-I don't understand.  How would this work around the problem?
-
-> I have a patch for PowerPC, but I think I'll hold it until your patch is
-> committed.  I could change my patch to be more in-sync with i386, in
-> particular use /boot/grub as the blessed directory.
-
-Cool!  Could you send it to the list?  I'd like to see if it'll work on
-i386-elf targets.
-
-> > I just added it because we don't seem to have a way to define which modules
-> > should be autoloaded (other than grub.cfg itself).  And I'm afraid not loading
-> > it by default will confuse users.  I don't know how to improve this, but ideas
-> > are welcome, of course.
-> 
-> Actually, if biosdisk is a part of the core image, other modules are
-> preloaded.  I don't quite understand the mechanism.
-
-Ah.  Could be, yes.  The mechanism is basicaly that GRUB checks for an *.lst
-file (I forgot which) which teaches it which dependencies each module has.
-
-In core.img build time I don't know, but it's probably the same.
+Committed. when you have time, please review my png patch as well.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Bean
 
 
