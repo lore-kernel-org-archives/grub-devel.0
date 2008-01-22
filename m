@@ -1,52 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHJkJ-0002Qt-DD
-	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:59 -0500
+	id 1JHKXa-0004r4-Br
+	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2008 09:55:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHJkI-0002PS-5Q
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:58 -0500
+	id 1JHKXX-0004mJ-LZ
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:55:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHJkF-0002LO-DJ
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:56 -0500
+	id 1JHKXW-0004kP-Dj
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:55:51 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHJkF-0002LE-3L
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:55 -0500
-Received: from rv-out-0910.google.com ([209.85.198.185])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JHJkE-0000Z9-DL
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:04:54 -0500
-Received: by rv-out-0910.google.com with SMTP id c27so3538280rvf.6
-	for <grub-devel@gnu.org>; Tue, 22 Jan 2008 06:04:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=M0KCMqS2BryURqohpofcCscq5CZIK2OqBj061rNlkiM=;
-	b=Yz7bkeIlUKpcUTFpmKMCvOr3rCG4kjB3Z+58cTbDPf1HHZY0iDn7OUr1667qE37qru6xpfHQ4yqH9kojI8/Fgj540/2yDZdbLzXwYZux196ms8oEMzh72VJgTbpi9dBdC69AA/9k5sqYqtS9Mc3wgG2ziUA03ynMK8zW8+QNB2o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=pyihIO4sgNXMTI+yyLpBmmVZAW9qfWSO+hBHyma9BZJPy2UnLeMAKVRa9/MZbvOIAeHWEDhFP8DoDu9ROufU2b52p2eM2lD22WL9OOWO1qStYvMQOvD2GcmhfES4e3A6mLorBgeQ01yQrJ4KW4GH9ZRJhsxY0nwQM9cc1RHSBgc=
-Received: by 10.140.187.10 with SMTP id k10mr1880456rvf.95.1201010682271;
-	Tue, 22 Jan 2008 06:04:42 -0800 (PST)
-Received: by 10.141.82.5 with HTTP; Tue, 22 Jan 2008 06:04:42 -0800 (PST)
-Message-ID: <ca0f59980801220604s12e1cebfgbdf3bda1207d3413@mail.gmail.com>
-Date: Tue, 22 Jan 2008 22:04:42 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87hch7xyvt.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHKXW-0004k9-5s
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:55:50 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JHKXV-00066p-Q1
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:55:50 -0500
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 22 Jan 2008 09:55:43 -0500
+Received: from pool-96-227-20-21.phlapa.east.verizon.net
+	(pool-96-227-20-21.phlapa.east.verizon.net [96.227.20.21]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Tue, 22 Jan 2008
+	09:55:43 -0500
+Message-ID: <20080122095543.tou1iwfz5woc08c4@webmail.spamcop.net>
+Date: Tue, 22 Jan 2008 09:55:43 -0500
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>, Robert Millan
+	<rmh@aybabtu.com>
+References: <20080121165209.GA2557@thorin> <1200937626.4686.17.camel@dv>
+	<20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
+	<20080122140251.GB11484@thorin>
+In-Reply-To: <20080122140251.GB11484@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: multipart/mixed;
+	boundary="=_7osino6jh7z"
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980801090921x7403159fjd40f89f4e272574d@mail.gmail.com>
-	<ca0f59980801140836m429c1db6r9026b49dfb936a51@mail.gmail.com>
-	<87abn74ajo.fsf@xs4all.nl>
-	<ca0f59980801150554hf8c173egef24ee00134340b0@mail.gmail.com>
-	<87k5mbyxj4.fsf@xs4all.nl>
-	<ca0f59980801150636t114baa79h76c6253d3cea8ff5@mail.gmail.com>
-	<87bq7nyt5b.fsf@xs4all.nl>
-	<ca0f59980801150815jac5a02fm821bce0e95bfebdc@mail.gmail.com>
-	<ca0f59980801151248t6c4c5debjc3a61318b74f98c2@mail.gmail.com>
-	<87hch7xyvt.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] jpeg image reader
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: 
+Subject: Re: [PATCH] memdisk + grub-mkrescue
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,21 +50,266 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jan 2008 14:04:58 -0000
+X-List-Received-Date: Tue, 22 Jan 2008 14:55:52 -0000
 
-On Jan 21, 2008 6:21 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> Bean <bean123ch@gmail.com> writes:
->
-> Hi,
->
-> > i finish converting the idct and color code, now it should be ok.
->
-> If you are 100% sure all code is yours and there are no legal issues,
-> feel free to commit it.  Your code looks good to me :-)
+This message is in MIME format.
 
-Committed. when you have time, please review my png patch as well.
+--=_7osino6jh7z
+Content-Type: text/plain;
+	charset=UTF-8;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
--- 
-Bean
+Quoting Robert Millan <rmh@aybabtu.com>:
+
+> On Mon, Jan 21, 2008 at 09:11:04PM -0500, Pavel Roskin wrote:
+>>
+>> I wish I could use it on PowerPC to work around the "claim failed"
+>> problem, but I'll still need to link "memdisk" and "cpio" with
+>> grub-mkimage.
+>
+> I don't understand.  How would this work around the problem?
+
+It would work around the problem if appending modules to kernel.elf =20
+with grub-mkimage could be completely avoided.
+
+>> I have a patch for PowerPC, but I think I'll hold it until your patch is
+>> committed.  I could change my patch to be more in-sync with i386, in
+>> particular use /boot/grub as the blessed directory.
+>
+> Cool!  Could you send it to the list?  I'd like to see if it'll work on
+> i386-elf targets.
+
+OK, attached.  Sorry, this mailer would break the patch otherwise.
+
+> Ah.  Could be, yes.  The mechanism is basicaly that GRUB checks for an *.l=
+st
+> file (I forgot which) which teaches it which dependencies each module has.
+>
+> In core.img build time I don't know, but it's probably the same.
+
+That explains why biosdisk is not loaded by itself.  No module depends =20
+on it (which is correct).
+
+--=20
+Regards,
+Pavel Roskin
+
+
+--=_7osino6jh7z
+Content-Type: text/x-patch;
+	charset=UTF-8;
+	name="05-ppc-mkrescue.patch"
+Content-Disposition: attachment;
+	filename="05-ppc-mkrescue.patch"
+Content-Transfer-Encoding: quoted-printable
+
+Create mkrescue for PowerPC
+
+From: Pavel Roskin <proski@gnu.org>
+
+
+---
+
+ DISTLIST                               |    1=20
+ conf/powerpc-ieee1275.mk               |   10 +++
+ conf/powerpc-ieee1275.rmk              |    4 +
+ util/powerpc/ieee1275/grub-mkrescue.in |  115 +++++++++++++++++++++++++++++=
++++
+ 4 files changed, 130 insertions(+), 0 deletions(-)
+ create mode 100644 util/powerpc/ieee1275/grub-mkrescue.in
+
+
+diff --git a/DISTLIST b/DISTLIST
+index c2766b4..bf164b6 100644
+--- a/DISTLIST
++++ b/DISTLIST
+@@ -326,6 +326,7 @@ util/i386/pc/misc.c
+ util/i386/pc/grub-mkrescue.in
+ util/ieee1275/get_disk_name.c
+ util/powerpc/ieee1275/grub-install.in
++util/powerpc/ieee1275/grub-mkrescue.in
+ util/powerpc/ieee1275/misc.c
+ video/bitmap.c
+ video/video.c
+diff --git a/conf/powerpc-ieee1275.mk b/conf/powerpc-ieee1275.mk
+index 1dc4b3f..efe912e 100644
+--- a/conf/powerpc-ieee1275.mk
++++ b/conf/powerpc-ieee1275.mk
+@@ -663,6 +663,7 @@ kernel_elf_LDFLAGS =3D $(COMMON_LDFLAGS) -static-libgcc =
+-lgcc \
+=20
+ # Scripts.
+ sbin_SCRIPTS =3D grub-install
++bin_SCRIPTS =3D grub-mkrescue
+=20
+ # For grub-install.
+ grub_install_SOURCES =3D util/powerpc/ieee1275/grub-install.in
+@@ -673,6 +674,15 @@ grub-install: util/powerpc/ieee1275/grub-install.in con=
+fig.status
+ =09chmod +x $@
+=20
+=20
++# For grub-mkrescue.
++grub_mkrescue_SOURCES =3D util/powerpc/ieee1275/grub-mkrescue.in
++CLEANFILES +=3D grub-mkrescue
++
++grub-mkrescue: util/powerpc/ieee1275/grub-mkrescue.in config.status
++=09./config.status --file=3Dgrub-mkrescue:util/powerpc/ieee1275/grub-mkresc=
+ue.in
++=09chmod +x $@
++
++
+ # Modules.
+ pkglib_MODULES =3D halt.mod \
+ =09_linux.mod \
+diff --git a/conf/powerpc-ieee1275.rmk b/conf/powerpc-ieee1275.rmk
+index d26bcb5..e05565d 100644
+--- a/conf/powerpc-ieee1275.rmk
++++ b/conf/powerpc-ieee1275.rmk
+@@ -97,10 +97,14 @@ kernel_elf_LDFLAGS =3D $(COMMON_LDFLAGS) -static-libgcc =
+-lgcc \
+=20
+ # Scripts.
+ sbin_SCRIPTS =3D grub-install
++bin_SCRIPTS =3D grub-mkrescue
+=20
+ # For grub-install.
+ grub_install_SOURCES =3D util/powerpc/ieee1275/grub-install.in
+=20
++# For grub-mkrescue.
++grub_mkrescue_SOURCES =3D util/powerpc/ieee1275/grub-mkrescue.in
++
+ # Modules.
+ pkglib_MODULES =3D halt.mod \
+ =09_linux.mod \
+diff --git a/util/powerpc/ieee1275/grub-mkrescue.in b/util/powerpc/ieee1275/=
+grub-mkrescue.in
+new file mode 100644
+index 0000000..3b33d16
+--- /dev/null
++++ b/util/powerpc/ieee1275/grub-mkrescue.in
+@@ -0,0 +1,115 @@
++#! /bin/sh -e
++
++# Make GRUB rescue image
++# Copyright (C) 1999,2000,2001,2002,2003,2004,2005,2006,2007  Free Software=
+ Foundation, Inc.
++#
++# GRUB is free software: you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation, either version 3 of the License, or
++# (at your option) any later version.
++#
++# GRUB is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++
++# Initialize some variables.
++transform=3D"@program_transform_name@"
++
++prefix=3D@prefix@
++exec_prefix=3D@exec_prefix@
++bindir=3D@bindir@
++libdir=3D@libdir@
++PACKAGE_NAME=3D@PACKAGE_NAME@
++PACKAGE_TARNAME=3D@PACKAGE_TARNAME@
++PACKAGE_VERSION=3D@PACKAGE_VERSION@
++target_cpu=3D@target_cpu@
++platform=3D@platform@
++pkglibdir=3D${libdir}/`echo ${PACKAGE_TARNAME}/${target_cpu}-${platform} | =
+sed ${transform}`
++
++grub_mkimage=3D${bindir}/`echo grub-mkimage | sed ${transform}`
++
++# Usage: usage
++# Print the usage.
++usage () {
++    cat <<EOF
++Usage: grub-mkrescue [OPTION] output_image
++Make GRUB rescue image.
++
++  -h, --help              print this message and exit
++  -v, --version           print the version information and exit
++  --modules=3DMODULES       pre-load specified modules MODULES
++  --pkglibdir=3DDIR         use images from directory DIR
++                          default: ${pkglibdir}
++  --grub-mkimage=3DFILE     use FILE as grub-mkimage
++
++grub-mkimage generates a bootable rescue CD image.
++
++Report bugs to <grub-devel@gnu.org>.
++EOF
++}
++
++input_dir=3D${pkglibdir}
++grub_mkimage=3Dgrub-mkimage
++
++# Check the arguments.
++for option in "$@"; do
++    case "$option" in
++    -h | --help)
++=09usage
++=09exit 0 ;;
++    -v | --version)
++=09echo "grub-install (GNU GRUB ${PACKAGE_VERSION})"
++=09exit 0 ;;
++    --modules=3D*)
++=09modules=3D`echo "$option" | sed 's/--modules=3D//'` ;;
++    --pkglibdir=3D*)
++=09input_dir=3D`echo "$option" | sed 's/--pkglibdir=3D//'` ;;
++    --grub-mkimage=3D*)
++=09grub_mkimage=3D`echo "$option" | sed 's/--grub-mkimage=3D//'` ;;
++    -*)
++=09echo "Unrecognized option \`$option'" 1>&2
++=09usage
++=09exit 1
++=09;;
++    *)
++=09if test "x$output_image" !=3D x; then
++=09    echo "Unrecognized option \`$option'" 1>&2
++=09    usage
++=09    exit 1
++=09fi
++=09output_image=3D"${option}" ;;
++    esac
++done
++
++if test "x$output_image" =3D x; then
++  usage
++  exit 1
++fi
++
++if [ "x${modules}" =3D "x" ] ; then
++  modules=3D`cd ${input_dir}/ && ls *.mod`
++fi
++
++map_file=3D`mktemp`
++cat >${map_file} <<EOF
++# EXTN          XLate   CREATOR   TYPE     Comment
++grub.img        Raw     'UNIX'    'tbxi'   "bootstrap"
++EOF
++
++iso_dir=3D`mktemp -d`
++boot_dir=3D${iso_dir}/boot/grub
++mkdir ${iso_dir}/boot
++mkdir ${boot_dir}
++core_img=3D${boot_dir}/grub.img
++${grub_mkimage} -d ${input_dir}/ -o ${core_img} ${modules}
++genisoimage -hfs -part -no-desktop -r -J -o ${output_image} \
++ -map ${map_file} -hfs-bless ${boot_dir} ${iso_dir}
++
++rm -rf ${iso_dir}
++rm -f ${map_file}
++
++exit 0
+
+--=_7osino6jh7z--
 
 
