@@ -1,48 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHIxi-0003LV-VL
-	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2008 08:14:46 -0500
+	id 1JHJfc-0005Hb-CS
+	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2008 09:00:08 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHIxg-0003Hq-ML
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 08:14:44 -0500
+	id 1JHJfa-0005GK-HK
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:00:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHIxd-0003CS-O4
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 08:14:44 -0500
+	id 1JHJfW-0005Dk-T7
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:00:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHIxd-0003CK-L7
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 08:14:41 -0500
-Received: from mx1.rz.ruhr-uni-bochum.de ([134.147.32.86])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <greffrath@leat.rub.de>) id 1JHIxd-0004BZ-AZ
-	for grub-devel@gnu.org; Tue, 22 Jan 2008 08:14:41 -0500
-X-Queued: (qmail 3408 invoked by uid 281); 22 Jan 2008 13:14:38 -0000
-X-Qmailscanner: from 134.147.252.214 by mx1.rz.ruhr-uni-bochum.de
-	(envelope-from <greffrath@leat.rub.de>,
-	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
-	Clear:RC:1(134.147.252.214):. 
-	Processed in 0.041188 secs); 22 Jan 2008 13:14:38 -0000
-Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
-	by mx1.rz.ruhr-uni-bochum.de with SMTP; 22 Jan 2008 13:14:38 -0000
-Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
-	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
-	with ESMTP id m0MDIi1l010903; Tue, 22 Jan 2008 14:18:44 +0100
-Message-ID: <4795EC4D.5020207@leat.rub.de>
-Date: Tue, 22 Jan 2008 14:14:53 +0100
-From: Fabian Greffrath <greffrath@leat.rub.de>
-User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHJfW-0005DX-Ke
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:00:02 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHJfW-0007bt-Az
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 09:00:02 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHJfO-0002cS-Cv
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 14:59:57 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JHJdV-00032Q-6d
+	for grub-devel@gnu.org; Tue, 22 Jan 2008 14:57:57 +0100
+Date: Tue, 22 Jan 2008 14:57:57 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080122135757.GA11484@thorin>
+References: <ca0f59980712290105m2565457dx56ce59b5debfeedb@mail.gmail.com>
+	<20071230134824.GB21397@thorin> <20080120232435.GB16365@thorin>
+	<ca0f59980801212025l719a6f00rff20417ba3022328@mail.gmail.com>
 MIME-Version: 1.0
-To: Robert Millan <rmh@aybabtu.com>
-References: <4790C888.6040007@leat.rub.de> <87sl0v6iod.fsf@ossystems.com.br>
-	<20080119114939.GB10722@thorin> <479450A9.90601@leat.rub.de>
-	<20080121112448.GD7378@thorin> <47948422.8000208@leat.rub.de>
-	<20080121121828.GA9244@thorin> <4795B435.20102@leat.rub.de>
-	<20080122124642.GC2017@thorin>
-In-Reply-To: <20080122124642.GC2017@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Cc: grub-devel@gnu.org, Otavio Salvador <otavio@debian.org>,
-	461442@bugs.debian.org
-Subject: Re: Bug#461442: detection of other OSes in update-grub
+In-Reply-To: <ca0f59980801212025l719a6f00rff20417ba3022328@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] memdisk plus lnxboot extension
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,68 +53,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jan 2008 13:14:44 -0000
+X-List-Received-Date: Tue, 22 Jan 2008 14:00:07 -0000
 
-Robert Millan schrieb:
-> Sure, we can fix grub-probe.  This was already needed for something else
-> (but I forgot what ;-)).
->   
+On Tue, Jan 22, 2008 at 12:25:49PM +0800, Bean wrote:
+> > but, what is the advantage in that?  Is there any use case in which the first
+> > option is not good but the second is?
+> 
+> Some advantages of using external initrd:
+> 
+> 1, Resolve size limit for core.img
+> core.img can't be too large, otherwise it doesn't fit inside
+> conventional memory. external initrd doesn't have this problem.
 
-Nevertheless it will be very very convenient to have this in grub-probe.
+Ok.
 
-> Can you propose a CLI by which grub-probe would be told to process devices
-> rather than mount points (in grub-devel)?  The hard part here is not the code,
-> but coming up with a consistent interface (the code is rather trivial, since
-> the conversion operation is completely isolated).
-Sure, CCing grub-devel.
+> 2. Easy to modify
+> users may not know how to create core.img, but modifying files in a,
+> say, tar or cpio archive is very easy. They can do simple tasks like
+> replacing splash image without too much knowledge of grub2.
+>
+> 3. Multiple configuration
+> We can use the same core.img, but different initrd to start grub2 with
+> different configuration.
 
-We should stay with the '-t drive' option to print the GRUB drive. If no 
-further option is given, the next item on the command line is expected 
-to be a path - just like before.
-Then, another option, e.g. '-o', should be introduced to specify the 
-origin of the said item if it is different from "path", e.g.:
+I don't think these two make a big difference, but well.
 
-$ grub-probe
-Usage: grub-probe [OPTION]... [ORIGIN]
-
-Probe device information for a given path or, if the -o option is given, 
-for a given GRUB drive or system device.
-
-  -m, --device-map=FILE     use FILE as the device map 
-[default=/boot/grub/device.map]
-  -t, --target=(fs|drive|device|partmap|abstraction)
-                            print filesystem module, GRUB drive, system 
-device, partition map module or abstraction module [default=fs]
-  -o, --origin=(path|drive|device)
-                            expect to read from path, GRUB drive or 
-system device [default=path]
-  -h, --help                display this message and exit
-  -V, --version             print version information and exit
-  -v, --verbose             print verbose messages
-
-This way it will be possible to even convert back and forth between GRUB 
-drives and system devices.
-The conversion that is needed to translate os-prober output to GRUB menu 
-input will read:
-GRUB_DEVICE="`grub-probe -t drive -o device ${PARTITION}`".
-
-Hope you like this proposal (of course, "origin" is subject to change; 
-it's just the first word that came to my mind that might be fitting)!
-
-Cheers,
-Fabian
+No objection from me, then.
 
 -- 
-Dipl.-Phys. Fabian Greffrath
+Robert Millan
 
-Ruhr-Universität Bochum
-Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)
-Universitätsstr. 150, IB 3/134
-D-44780 Bochum
-
-Telefon: +49 (0)234 / 32-26334
-Fax:     +49 (0)234 / 32-14227
-E-Mail:  greffrath@leat.ruhr-uni-bochum.de
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
