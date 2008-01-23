@@ -1,51 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHm27-0006HC-Rn
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 15:17:15 -0500
+	id 1JHmAp-0007Qp-Nd
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHm26-0006El-At
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:17:14 -0500
+	id 1JHmAn-0007PJ-WF
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHm24-0006BE-Mu
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:17:14 -0500
+	id 1JHmAm-0007O3-QN
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHm24-0006B0-Hq
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:17:12 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHm24-00062u-8G
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:17:12 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHm1v-0005qU-OJ
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 21:17:04 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JHm0U-0006fL-52
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 21:15:34 +0100
-Date: Wed, 23 Jan 2008 21:15:34 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080123201534.GA25534@thorin>
-References: <ca0f59980712290105m2565457dx56ce59b5debfeedb@mail.gmail.com>
-	<20071230134824.GB21397@thorin> <20080120232435.GB16365@thorin>
-	<ca0f59980801212025l719a6f00rff20417ba3022328@mail.gmail.com>
-	<20080122135757.GA11484@thorin> <873asoudkm.fsf@xs4all.nl>
-	<ca0f59980801230818r7978a084o8c75de8ff6269795@mail.gmail.com>
-	<ca0f59980801231101k146c19e8g3a305a20f6b630a2@mail.gmail.com>
-	<20080123191449.GB15742@thorin>
-	<ca0f59980801231124u3f01c4fbv9eaf53f11cf4b358@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHmAm-0007Nq-Ls
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:12 -0500
+Received: from rv-out-0910.google.com ([209.85.198.190])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JHmAj-0007u5-RN
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:12 -0500
+Received: by rv-out-0910.google.com with SMTP id c27so4199430rvf.6
+	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 12:26:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=yoqwjD8NcObinMvg+2IXlOfSKMZVP82whGgN+5DMdqM=;
+	b=THRlfGg4JwcWRHM88p8Hlw3aYp3bZzYKs58yvLIEuGcBdfvVbl6UPJc7S7mkcguzgf/ftIJVNWN4/HmpPrLULpwh1CZillsvrk+j9S77lLvkURKtkmD0LQhgznCjyWKzD9oDNdHl7JYXF+lvg2ywuosmqQiAy786cwvf7hLZiqc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=xfXhfWAZkjNyyrc4pmXoPTr4og706B+8tg8RNVvCiX3UgpBNWoO+wxd8htaJnu2yq7bEFfan4wMWMT/kObdTw+2axdPYlqBH6BKpITMyq/RI6nc3HsTx3Pc8SfygSUMUxJwwHKqmKhe8OL6CBTMzecxqY9jnx46dpj4Jg9GkThI=
+Received: by 10.140.251.1 with SMTP id y1mr6650423rvh.149.1201119967138;
+	Wed, 23 Jan 2008 12:26:07 -0800 (PST)
+Received: by 10.141.82.5 with HTTP; Wed, 23 Jan 2008 12:26:07 -0800 (PST)
+Message-ID: <ca0f59980801231226o32f1915fx50a4a4226d562647@mail.gmail.com>
+Date: Thu, 24 Jan 2008 04:26:07 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <873asocotz.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980801231124u3f01c4fbv9eaf53f11cf4b358@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] memdisk plus lnxboot extension
+References: <1200443894.16148.16.camel@dv>
+	<ca0f59980801182312h1c275f2m44ca7ce88cef73ca@mail.gmail.com>
+	<874pd7xy3b.fsf@xs4all.nl>
+	<ca0f59980801220239k4dd301d1jcd63bd8c6335cc67@mail.gmail.com>
+	<87tzl4syoq.fsf@xs4all.nl>
+	<ca0f59980801230856i5882577v4bd23dd1d95c882@mail.gmail.com>
+	<873asocotz.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: hfs breakage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,46 +56,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 20:17:14 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 20:26:14 -0000
 
-On Thu, Jan 24, 2008 at 03:24:37AM +0800, Bean wrote:
-> On Jan 24, 2008 3:14 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> > On Thu, Jan 24, 2008 at 03:01:33AM +0800, Bean wrote:
-> > > On Jan 24, 2008 12:18 AM, Bean <bean123ch@gmail.com> wrote:
-> > > > On Jan 23, 2008 4:54 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> > > > > When is this feature useful?  Can you give an example?  More features
-> > > > > can mean more bugs, more maintainance work, etc.  If the feature is
-> > > > > not worthwhile for more than one person, I am not sure if it should be
-> > > > > included.  Perhaps a better explaination of the problem to solve,
-> > > > > instead of what the patch does might help here.
-> > > >
-> > > > the most important usage of external initrd is to overcome the size
-> > > > limit of core.img.
-> > >
-> > > this is the new patch, now no need to modify grub-mkimage, use cat
-> > > just as before.
-> >
-> > Well..  even though I still don't see the motivation, I'm less concerned about
-> > this if it's just added to lnxboot.img.
-> >
-> > > +VARIABLE(grub_memdisk_image_addr)
-> > > +     .long   0
-> >
-> > I recall you said use of this variable could be avoided ?
-> 
-> This variable can't be avoided. it's used by grub_arch_memdisk_addr to
-> return the address of initrd. however, i can copy initrd to the
-> location to make it look like core.img load it, but that means an
-> extra memory copy.
-
-The region where memdisk is normally put has no size limit, only the core
-image itself does.  Why not load it at the same address?
+Committed.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Bean
 
 
