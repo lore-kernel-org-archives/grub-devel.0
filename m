@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHdOI-0004Cv-TY
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 06:03:34 -0500
+	id 1JHdRN-0008S2-48
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 06:06:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHdOF-00049P-L0
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:03:31 -0500
+	id 1JHdRL-0008QM-Fu
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:06:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHdOD-00046m-0q
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:03:29 -0500
+	id 1JHdRK-0008Nt-Vd
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:06:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHdOC-00046O-LG
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:03:28 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHdOC-0001AM-7P
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:03:28 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHdOA-000507-Jj
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 12:03:27 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JHdMk-0006fv-BH
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 12:01:58 +0100
-Date: Wed, 23 Jan 2008 12:01:58 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHdRK-0008NU-Gy
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:06:42 -0500
+Received: from smtp-vbr5.xs4all.nl ([194.109.24.25])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JHdRK-0001uC-3I
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:06:42 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0NB6exT073415
+	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 12:06:41 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080123110158.GA25594@thorin>
-References: <20080121165209.GA2557@thorin> <871w88stvk.fsf@xs4all.nl>
+References: <20080116031949.qvrrwl9868o4cwsc@webmail.spamcop.net>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 23 Jan 2008 12:07:57 +0100
+In-Reply-To: <20080116031949.qvrrwl9868o4cwsc@webmail.spamcop.net> (Pavel
+	Roskin's message of "Wed, 16 Jan 2008 03:19:49 -0500")
+Message-ID: <87sl0ore9e.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <871w88stvk.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] memdisk + grub-mkrescue
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] Running GRUB under qemu on PowerPC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,52 +45,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 11:03:32 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 11:06:43 -0000
 
-On Wed, Jan 23, 2008 at 11:45:19AM +0100, Marco Gerards wrote:
-> Robert Millan <rmh@aybabtu.com> writes:
-> 
-> > These two were predestined to get together..  attached patch for their
-> > wedding.
-> >
-> > Comments?
-> >
-> > -- 
-> > Robert Millan
-> >
-> > <GPLv2> I know my rights; I want my phone call!
-> > <DRM> What use is a phone call… if you are unable to speak?
-> > (as seen on /.)
-> >
-> >
-> > 	* kern/i386/pc/init.c (make_install_device): When memdisk image is
-> > 	present, "(memdisk)/boot/grub" becomes the default prefix.
-> 
-> Sounds sane to me.
-> 
-> > 	* util/i386/pc/grub-mkrescue.in: Switch to a minimal core.img plus
-> > 	a memdisk tarball with all the modules.  Add --overlay=DIR option that
-> > 	allows users to overlay additional files into the image.
-> 
-> Overlay means that I can add a grub.cfg easily?
+Pavel Roskin <proski@gnu.org> writes:
 
-It means you can do:
+Hi,
 
-mkdir -p boot/grub
-zile boot/grub/grub.cfg
-grub-mkrescue --overlay=boot
+[...]
 
-Of course, it'd be easier if you could just add it directly, but I really
-think having this in a separate directory is a good idea (in case user wants
-to add random stuff to her memdisk).
+> ChangeLog:
+>
+>         * include/grub/ieee1275/ieee1275.h: Introduce a flag for
+>         broken color support, needed for Open Hack'Ware.
+>         * kern/powerpc/ieee1275/cmain.c (grub_ieee1275_find_options):
+>         Recognize Open Hack'Ware.
+>         * term/ieee1275/ofconsole.c (grub_ofconsole_init): Skip color
+>         initialization for Open Hack'Ware.
 
-So I'm not sure if it can be improved.  Does it seem fine as-is ?
+This looks fine to me.  Robert, what do you think about this patch
+specifically?  I see no reason why this can't be committed, but I am
+not working on the PPC port lately.
 
--- 
-Robert Millan
+--
+Marco
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
 
 
