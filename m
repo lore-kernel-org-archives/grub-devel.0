@@ -1,40 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHZ0I-0004oC-0E
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 01:22:30 -0500
+	id 1JHaO3-0008OY-05
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 02:51:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHZ0F-0004kv-Mv
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 01:22:27 -0500
+	id 1JHaO1-0008OO-7x
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 02:51:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHZ0D-0004i5-Mp
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 01:22:27 -0500
+	id 1JHaNy-0008NC-R1
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 02:51:04 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHZ0D-0004hm-BZ
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 01:22:25 -0500
-Received: from wa-out-1112.google.com ([209.85.146.180])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <oleg.strikov@gmail.com>) id 1JHZ0D-0001OU-1a
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 01:22:25 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so4845311wah.10
-	for <grub-devel@gnu.org>; Tue, 22 Jan 2008 22:22:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=jBZF2YK0MYM5mPZPoQooVH3RO3fPxpYuW5tP8hsfEMQ=;
-	b=MjSlkBQrbah1b61Lvy8buEJXVx3KYowBXcuaFF87d85DgMukMZoWyM4OjnspjkYYjPwNyjnhnTUGhtgqbL1GPOBEeFvas+xLZ2a1YHRS5Y7P8Qa2Kr14KUtJacVtmiX8oWHjFwsIlU2T8B1U9paktPMOcsIUfPXj9BDGVj1Wc6A=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=UKmgIfRpFojE0cFXOm7oP8SuyavP4iBFoTgKxHocCtxTKZLDI8Vde1p0yZISS83fh8gE1RhRA6dQzL8HxpT1b8QV36PMtoKzJnckkWVJh0owS3q9XCqhx0M7QD7DdRVhIcin1y2AvYK0J9eU/RoV9ySkA/m0Jt26uIkyKMlGIW4=
-Received: by 10.114.75.1 with SMTP id x1mr8120786waa.137.1201069343782;
-	Tue, 22 Jan 2008 22:22:23 -0800 (PST)
-Received: by 10.114.254.10 with HTTP; Tue, 22 Jan 2008 22:22:23 -0800 (PST)
-Message-ID: <94a0ccbc0801222222i5423e23coadc7b5bc752eabd4@mail.gmail.com>
-Date: Wed, 23 Jan 2008 06:22:23 +0000
-From: "Oleg Strikov" <oleg.strikov@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHaNy-0008N9-O8
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 02:51:02 -0500
+Received: from mx20.gnu.org ([199.232.41.8])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JHaNy-0003oN-Ax
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 02:51:02 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <proski@gnu.org>) id 1JHaNx-000671-HL
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 02:51:01 -0500
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 23 Jan 2008 02:51:01 -0500
+Received: from pool-96-227-20-21.phlapa.east.verizon.net
+	(pool-96-227-20-21.phlapa.east.verizon.net [96.227.20.21]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Wed, 23 Jan 2008
+	02:51:00 -0500
+Message-ID: <20080123025100.kom2z5wm2o0okk40@webmail.spamcop.net>
+Date: Wed, 23 Jan 2008 02:51:00 -0500
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>, Robert Millan
+	<rmh@aybabtu.com>
+References: <20080121165209.GA2557@thorin> <1200937626.4686.17.camel@dv>
+	<20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
+	<20080122140251.GB11484@thorin>
+	<20080122095543.tou1iwfz5woc08c4@webmail.spamcop.net>
+	<20080122151701.GB13487@thorin>
+In-Reply-To: <20080122151701.GB13487@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_31206_20485160.1201069343773"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Grub2 Scripts
+Content-Type: text/plain;
+	charset=UTF-8;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: [PATCH] memdisk + grub-mkrescue
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,26 +59,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 06:22:28 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 07:51:05 -0000
 
-------=_Part_31206_20485160.1201069343773
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Quoting Robert Millan <rmh@aybabtu.com>:
 
-Hi,
-where i can read about grub scripting language?
-For example, can i process command return code in if/else expression?
+> On Tue, Jan 22, 2008 at 09:55:43AM -0500, Pavel Roskin wrote:
+>> >On Mon, Jan 21, 2008 at 09:11:04PM -0500, Pavel Roskin wrote:
+>> >>
+>> >>I wish I could use it on PowerPC to work around the "claim failed"
+>> >>problem, but I'll still need to link "memdisk" and "cpio" with
+>> >>grub-mkimage.
+>> >
+>> >I don't understand.  How would this work around the problem?
+>>
+>> It would work around the problem if appending modules to kernel.elf
+>> with grub-mkimage could be completely avoided.
+>
+> Ah, I see.  But as you point out, you still need memdisk and cpio.  Maybe =
+we
+> could put these two in kernel when we have "grub-mkimage -m" support for E=
+LF,
+> but it looks very ugly to me! :-)
 
-Thanks
+I think I'll submit a patch that introduces the gap between the core =20
+end and the modules.  It's better that nothing.  There was a gap =20
+before, just much bigger.
 
-------=_Part_31206_20485160.1201069343773
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+>> >>I have a patch for PowerPC, but I think I'll hold it until your patch i=
+s
+>> >>committed.  I could change my patch to be more in-sync with i386, in
+>> >>particular use /boot/grub as the blessed directory.
+>> >
+>> >Cool!  Could you send it to the list?  I'd like to see if it'll work on
+>> >i386-elf targets.
+>>
+>> OK, attached.  Sorry, this mailer would break the patch otherwise.
+>
+> Ah, I think I missunderstood.  I thought you implemented "grub-mkimage -m"
+> switch.
 
-Hi,<br>where i can read about grub scripting language?<br>For example, can i process command return code in if/else expression?<br><br>Thanks<br>
+Sorry, not yet.
 
-------=_Part_31206_20485160.1201069343773--
+>> +# Make GRUB rescue image
+>> +# Copyright (C) 1999,2000,2001,2002,2003,2004,2005,2006,2007  Free =20
+>>  Software Foundation, Inc.
+>
+> Missing 2008 here.
+>
+>> +map_file=3D`mktemp`
+>> +cat >${map_file} <<EOF
+>> +# EXTN          XLate   CREATOR   TYPE     Comment
+>> +grub.img        Raw     'UNIX'    'tbxi'   "bootstrap"
+>> +EOF
+>
+> How standard is this format?  Is this targetted only at one OFW vendor?
+
+The text format is probably specific to genisoimage.  But the =20
+attributes themselves are used by PowerPC based Apple machines.  Macs =20
+look for bootloader in the "blessed" directory.  The bootloader should =20
+have "tbxi" type.
+
+I haven't tried to emulate CHRP and PREP yet.  I know that Fedora =20
+LiveCD generator uses additional tricks for both.  I think it's =20
+possible to support them.
+
+>> +genisoimage -hfs -part -no-desktop -r -J -o ${output_image} \
+>> + -map ${map_file} -hfs-bless ${boot_dir} ${iso_dir}
+>
+> Same here.
+
+It's all hfs specific.
+
+> Perhaps this should be mentioned in --help or something?
+
+Maybe.
+
+> In the future we could add --image-type=3D options for other platforms
+> like i386-pc does with floppy/cdrom ?
+
+My Mac has no floppy, but if qemu emulates it correctly, I could try it.
+
+I understand that PREP need some "boot image" that needs to be put on =20
+the CD, so that's another possible image type.
+
+--=20
+Regards,
+Pavel Roskin
 
 
