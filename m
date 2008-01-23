@@ -1,42 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHl8s-0005vT-6b
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 14:20:10 -0500
+	id 1JHlAO-0008Vl-EL
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 14:21:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHl8p-0005ra-Ig
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:20:07 -0500
+	id 1JHlAN-0008Sz-0I
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:21:43 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHl8k-0005gi-OA
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:20:06 -0500
+	id 1JHlAL-0008QP-CP
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:21:42 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHl8k-0005gQ-7v
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:20:02 -0500
-Received: from smtp-vbr4.xs4all.nl ([194.109.24.24])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JHl8k-0000wR-0J
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:20:02 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr4.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0NJJvbr009639
-	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 20:20:01 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHlAL-0008Q4-2I
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:21:41 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHlAK-0001Me-U9
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:21:41 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHlAJ-0005nR-Jm
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 20:21:40 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JHl8t-0004HE-1i
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 20:20:11 +0100
+Date: Wed, 23 Jan 2008 20:20:11 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080119170105.GJ1341@kirkkit.kollasch.net>
-	<fmtfdf$ano$1@ger.gmane.org>
-	<ca0f59980801221058u7472148g236121871a0d40db@mail.gmail.com>
-	<fn7p5q$77r$1@ger.gmane.org>
-	<ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 23 Jan 2008 20:21:13 +0100
-In-Reply-To: <ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Thu, 24 Jan 2008 00:31:29 +0800")
-Message-ID: <87abmwcpqu.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080123192011.GC15742@thorin>
+References: <20080123132318.GA29666@thorin> <87sl0oocwk.fsf@xs4all.nl>
+	<20080123145349.GA32203@thorin> <87r6g8cra3.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: UFS (FFS) support seems broken in grub2
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <87r6g8cra3.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] loader cleanup for i386-ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,40 +52,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 19:20:07 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 19:21:43 -0000
 
-Bean <bean123ch@gmail.com> writes:
+On Wed, Jan 23, 2008 at 07:48:04PM +0100, Marco Gerards wrote:
+> >> You can make this conditional in the ChangeLog entry.
+> >
+> > What do you mean?
+> 
+> 	* include/grub/i386/pc/memory.h: Include `<grub/machine/machine.h>'.
+>         [!GRUB_IEEE1275] (grub_lower_mem, grub_upper_mem): Disabled.
+> 
+> I didn't check if this is the name of the macro, so please do not
+> blindly copy this.  But this is the right approach.
 
-> On Jan 24, 2008 12:15 AM, walt <wa1ter@myrealbox.com> wrote:
->> Bean wrote:
->> > This patch should fix the problem...
->>
->> Yes, thanks!  I had to use the -l flag before patch would use it,
->> and even then the last hunk needed increased fuzz.
->>
->> Are you going to commit it today?
->
-> thanks for the testing, if you have ufs2, please check it as well.
+Ok, done.
 
-Hopefully it can be tested.
+-- 
+Robert Millan
 
-> this is the new patch after adding changelog:
->
->
-> 	* fs/ufs.c (GRUB_UFS_MAX_VOLLEN) : New constant.
-
-s/constant/macro/
-
-VOLNAME_LEN would be better, I think
-
-> 	(grub_ufs_sblock) : New member volume name.
-> 	(grub_ufs_find_file) : Fix string copy bug.
-> 	(grub_ufs_label) : Implement this function properly.
-
-If you can make these changes, feel free to commit the patch.
-
---
-Marco
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
