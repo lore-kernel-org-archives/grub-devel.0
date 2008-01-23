@@ -1,40 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHoak-0003sF-Vf
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 18:01:11 -0500
+	id 1JHpRI-0002Nz-4m
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 18:55:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHoak-0003qd-15
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 18:01:10 -0500
+	id 1JHpRG-0002LE-4X
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 18:55:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHoaj-0003pY-JH
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 18:01:09 -0500
+	id 1JHpRE-0002JC-8d
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 18:55:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHoaj-0003pO-AQ
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 18:01:09 -0500
-Received: from wa-out-1112.google.com ([209.85.146.183])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <oleg.strikov@gmail.com>) id 1JHoai-0007L7-NA
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 18:01:09 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so5304737wah.10
-	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 15:01:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=AnQ+svw3gIReLBuI9gboqZ8ywn7TXVF+ZurJsBiRLD4=;
-	b=Kb5ErtCBV+KsG6fvJP6QdpViUbRXSoc32VUGrnAwsfRcKTEyFbzE2ZjH6PhK39Qkovap4CC5jjCG0P1ZfgVoQokZj8drTiNybo00q8j2G3q+mn43yk8RE3Z/T6VOvX3iFBSIfAo2WfS2C3EqIKpKMppjsE/xboMnjU+EF9pDjuM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=P79JfDpSjJuqm0jShh96d0rS3u38nc8u/ccA3FLQjWEhLT6sM8HievezaAHQYibQkUahIeA2F1O7TV0pVfrL/hXjxHDnExTn6mfU1alOO7oXips5ZM2BdH0AbIu+D1VJEZ1tsjTMdJfrNlKOU7ml22RQgp0z1Aa0ZF7aGoTszNY=
-Received: by 10.114.89.1 with SMTP id m1mr8295367wab.77.1201129257821;
-	Wed, 23 Jan 2008 15:00:57 -0800 (PST)
-Received: by 10.114.254.10 with HTTP; Wed, 23 Jan 2008 15:00:57 -0800 (PST)
-Message-ID: <94a0ccbc0801231500g752f72acodc37c733726d8919@mail.gmail.com>
-Date: Wed, 23 Jan 2008 23:00:57 +0000
-From: "Oleg Strikov" <oleg.strikov@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHpRE-0002J0-1c
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 18:55:24 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHpRD-0002SN-Kp
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 18:55:23 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHpRA-0006BY-6y
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 00:55:22 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JHpPN-0008Uf-Hh
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 00:53:29 +0100
+Date: Thu, 24 Jan 2008 00:53:29 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080123235329.GA32503@thorin>
+References: <20080119170105.GJ1341@kirkkit.kollasch.net>
+	<fmtfdf$ano$1@ger.gmane.org>
+	<ca0f59980801221058u7472148g236121871a0d40db@mail.gmail.com>
+	<fn7p5q$77r$1@ger.gmane.org>
+	<ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
+	<fn8ga3$urg$1@ger.gmane.org>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_36411_23287204.1201129257780"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: /kern/file.c BUG
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <fn8ga3$urg$1@ger.gmane.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: UFS (FFS) support seems broken in grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,78 +56,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 23:01:10 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 23:55:26 -0000
 
-------=_Part_36411_23287204.1201129257780
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Wed, Jan 23, 2008 at 02:49:55PM -0800, walt wrote:
+> 
+> I recompiled my NetBSD kernel with the MULTIBOOT option enabled, but
+> I still get a 'magic broken' error when doing 'multiboot /netbsd'.
 
-Incorrect behavior of grub_file_open () function in e.g. loop context:
+The kernel of NetBSD supports multiboot now?  Or maybe it's referring to
+something else?
 
-char *file_names[] =
-{
-"(hd0,1)/file1", //file do not exist
-"(hd0,1)/file2"  //file exist
-};
-grub_file_t file;
-int i;
-for (i = 0; i < 2; i++)
-{
-     file  = grub_file_open (file_names[i]);
-     if (file) {...}
-}
+What's the exact error message?
 
-There, we should get positive return in the second case (i == 1), but
-grub_file_open() returns 0.
+> On FreeBSD I use grub0.95 to load /boot/loader as 'the kernel' and
+> everything just works.  Using grub2, I can't tell exactly what I am
+> supposed to use, e.g. insmod, module, or [whatever].  There is no
+> 'kernel' command any more, right?
 
-Using gdb i've found that this problem connected with incorrect errno check
-in /kern/file.c
+Someone should write a new loader for that.
 
-Let's look:
+-- 
+Robert Millan
 
->grub_file_t
->grub_file_open (const char *name)
->{
->  grub_device_t device;
->  grub_file_t file = 0;
->  char *device_name;
->  char *file_name;
-
->  device_name = grub_file_get_device_name (name);
->  if (grub_errno)
->    return 0;
-
-But, we DO NOT set grub_errno to 0 at the begining of the function, thats
-why next loop round it always returns 0
-
-
-
-PATCH:
---- ./grub2.stable/kern/file.c.orig    2008-01-23 22:30:17.850755634 +0000
-+++ ./grub2.stable/kern/file.c    2008-01-23 22:45:17.788904935 +0000
-@@ -59,6 +59,8 @@ grub_file_open (const char *name)
-   char *device_name;
-   char *file_name;
-
-+  grub_errno = 0;
-+
-   device_name = grub_file_get_device_name (name);
-   if (grub_errno)
-     return 0;
-
-------=_Part_36411_23287204.1201129257780
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-Incorrect behavior of grub_file_open () function in e.g. loop context:<br><br>char *file_names[] = <br>{<br>&quot;(hd0,1)/file1&quot;, //file do not exist<br>&quot;(hd0,1)/file2&quot;&nbsp; //file exist<br>};<br>grub_file_t file;
-<br>int i;<br>for (i = 0; i &lt; 2; i++)<br>{<br>&nbsp;&nbsp;&nbsp;&nbsp; file&nbsp; = grub_file_open (file_names[i]);<br>&nbsp;&nbsp;&nbsp;&nbsp; if (file) {...}<br>}<br><br>There, we should get positive return in the second case (i == 1), but grub_file_open() returns 0.
-<br><br>Using gdb i&#39;ve found that this problem connected with incorrect errno check in /kern/file.c<br><br>Let&#39;s look:<br><br>&gt;grub_file_t<br>&gt;grub_file_open (const char *name)<br>&gt;{<br>&gt;&nbsp; grub_device_t device;
-<br>&gt;&nbsp; grub_file_t file = 0;<br>&gt;&nbsp; char *device_name;<br>&gt;&nbsp; char *file_name;<br><br>&gt;&nbsp; device_name = grub_file_get_device_name (name);<br>&gt;&nbsp; if (grub_errno)<br>&gt;&nbsp;&nbsp;&nbsp; return 0;<br><br>But, we DO NOT set grub_errno to 0 at the begining of the function, thats why next loop round it always returns 0
-<br><br><br><br>PATCH:<br>--- ./grub2.stable/kern/file.c.orig&nbsp;&nbsp;&nbsp; 2008-01-23 22:30:17.850755634 +0000<br>+++ ./grub2.stable/kern/file.c&nbsp;&nbsp;&nbsp; 2008-01-23 22:45:17.788904935 +0000<br>@@ -59,6 +59,8 @@ grub_file_open (const char *name)
-<br>&nbsp;&nbsp; char *device_name;<br>&nbsp;&nbsp; char *file_name;<br>&nbsp;<br>+&nbsp; grub_errno = 0;<br>+<br>&nbsp;&nbsp; device_name = grub_file_get_device_name (name);<br>&nbsp;&nbsp; if (grub_errno)<br>&nbsp;&nbsp;&nbsp;&nbsp; return 0;<br>
-
-------=_Part_36411_23287204.1201129257780--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
