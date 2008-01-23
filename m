@@ -1,44 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHeFx-0003SE-5k
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 06:59:01 -0500
+	id 1JHeaL-0006e6-Nh
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 07:20:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHeFv-0003Rk-Qw
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:58:59 -0500
+	id 1JHeaK-0006dK-7s
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 07:20:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHeFu-0003R7-A1
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:58:59 -0500
+	id 1JHeaI-0006bc-BZ
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 07:20:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHeFu-0003R0-7J
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:58:58 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHeFt-0008Hz-NF
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:58:57 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHeFr-00056B-Ic
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 12:58:56 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JHeEO-0000CP-Rf
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 12:57:24 +0100
-Date: Wed, 23 Jan 2008 12:57:24 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHeaI-0006bL-1u
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 07:20:02 -0500
+Received: from smtp-vbr11.xs4all.nl ([194.109.24.31])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JHeaH-0007IS-Ii
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 07:20:01 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0NCJxXO018651
+	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 13:19:59 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080123115724.GF27060@thorin>
-References: <4794EC4B.8080301@prolly.org> <87bq7crcug.fsf@xs4all.nl>
+References: <20071118181403.GA11941@boeglin.org>
+	<1c2f080f2d1aa07d2b518dc179bea58c@boeglin.org>
+	<873asorcso.fsf@xs4all.nl> <20080123114429.GB27060@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 23 Jan 2008 13:21:16 +0100
+In-Reply-To: <20080123114429.GB27060@thorin> (Robert Millan's message of "Wed, 
+	23 Jan 2008 12:44:29 +0100")
+Message-ID: <87tzl4pwar.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <87bq7crcug.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: netboot/UNDI status
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: grub2 efi patches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,21 +47,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 11:59:00 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 12:20:04 -0000
 
-On Wed, Jan 23, 2008 at 12:38:31PM +0100, Marco Gerards wrote:
-> 
-> But to be honest, there are more important issues than networking in
-> the short term...
+Robert Millan <rmh@aybabtu.com> writes:
 
-ACK.  Let's focus on what GRUB excels at, instead of trying to compete
-with etherboot just yet...
+> On Wed, Jan 23, 2008 at 12:39:35PM +0100, Marco Gerards wrote:
+>> Alexandre Boeglin <alex@boeglin.org> writes:
+>> 
+>> > On Sun, 18 Nov 2007 19:14:03 +0100, Alexandre Boeglin <alex@boeglin.org>
+>> > wrote:
+>> >> I also still have to clean the chainloader options patch, but here is the
+>> >> changelog for the others:
+>> >
+>> > Hi,
+>> >
+>> > As Marco finally received my copyright application papers, could someone
+>> > have a look at these patches ?
+>> 
+>> Just to be very sure: did this happen?
+>
+> I don't know about this particular question, but Okuji added him to CVS
+> group.  This should mean the paperwork is sorted out?
 
--- 
-Robert Millan
+Yes.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+--
+Marco
+
 
 
