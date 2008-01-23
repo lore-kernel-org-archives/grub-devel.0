@@ -1,48 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHmBH-0007ey-Vg
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:44 -0500
+	id 1JHmP9-0000Bt-Mx
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 15:41:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHmBF-0007dM-BR
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:41 -0500
+	id 1JHmP8-0000BM-5h
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:41:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHmBB-0007bD-NP
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:38 -0500
+	id 1JHmP6-0000AX-7p
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:41:01 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHmBB-0007b6-F7
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:37 -0500
-Received: from rv-out-0910.google.com ([209.85.198.190])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHmP6-0000AS-1o
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:41:00 -0500
+Received: from mailout05.sul.t-online.de ([194.25.134.82]
+	helo=mailout05.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JHmBA-0007u5-Si
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:37 -0500
-Received: by rv-out-0910.google.com with SMTP id c27so4199430rvf.6
-	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 12:26:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=yoqwjD8NcObinMvg+2IXlOfSKMZVP82whGgN+5DMdqM=;
-	b=DBTBBgGcfsBJiVuv2ft6r6ebVD3s3Ejg/iBsbiAoeOsKrWIgvc+R1nhFJJBof8QwIuXrosKAStR2HEAR6Jm8aR/ZmfPlF57DO8k9yRlLeBfrKNsIwRUXvRc0II0s9+MKs0oCf/JlWNYLlybRJGUHnIp1FxzF9mD1Z09/2bUkkJk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=e+TCgnF9Js+g0Z+tSd8ewc67rUnrm/bX0smo15GCK/f7Uy22P52R+4FNq0evpN7r+dult6viz1bJaFP7VazFvXLQll5KfKpN/Gxnxex0dI5Zq3+13mueU3JiFTUMTAjCy+ffB4qlQu/og6wTtZFxLySfksQvfZqZQWntGfYDbJs=
-Received: by 10.140.203.9 with SMTP id a9mr6636079rvg.203.1201119995565;
-	Wed, 23 Jan 2008 12:26:35 -0800 (PST)
-Received: by 10.141.82.5 with HTTP; Wed, 23 Jan 2008 12:26:35 -0800 (PST)
-Message-ID: <ca0f59980801231226m375409b3s25fd202ea15dbef8@mail.gmail.com>
-Date: Thu, 24 Jan 2008 04:26:35 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87abmwcpqu.fsf@xs4all.nl>
+	(envelope-from <Christian.Franke@t-online.de>) id 1JHmP5-00030w-Jp
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:40:59 -0500
+Received: from fwd29.aul.t-online.de by mailout05.sul.t-online.com with smtp 
+	id 1JHmP3-0000zY-01; Wed, 23 Jan 2008 21:40:57 +0100
+Received: from [10.3.2.2]
+	(bHqF3QZdwhESeTG4II4y8BOyqOkUeet5bJ6TbjEo+1szcCdtkXsRd0iayNkNfojQ+0@[217.235.245.194])
+	by fwd29.aul.t-online.de
+	with esmtp id 1JHmOk-1fPlNA0; Wed, 23 Jan 2008 21:40:38 +0100
+Message-ID: <4797A64B.6040603@t-online.de>
+Date: Wed, 23 Jan 2008 21:40:43 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <473A0C32.5000001@t-online.de>
+	<20071206121504.GF13758@thorin>	<47751992.9030008@t-online.de>
+	<87y7agpy6s.fsf@xs4all.nl>	<20080123114530.GC27060@thorin>
+	<87prvspw8t.fsf@xs4all.nl>
+In-Reply-To: <87prvspw8t.fsf@xs4all.nl>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <20080119170105.GJ1341@kirkkit.kollasch.net>
-	<fmtfdf$ano$1@ger.gmane.org>
-	<ca0f59980801221058u7472148g236121871a0d40db@mail.gmail.com>
-	<fn7p5q$77r$1@ger.gmane.org>
-	<ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
-	<87abmwcpqu.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: UFS (FFS) support seems broken in grub2
+X-ID: bHqF3QZdwhESeTG4II4y8BOyqOkUeet5bJ6TbjEo+1szcCdtkXsRd0iayNkNfojQ+0
+X-TOI-MSGID: 9c87050b-7528-4424-aa65-b203d837b59d
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] mkdevicemap for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,11 +51,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 20:26:42 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 20:41:02 -0000
 
-Committed.
+Marco Gerards wrote:
 
--- 
-Bean
+> Robert Millan <rmh@aybabtu.com> writes:
+>   
+>>
+>> It looks fine to me.
+>>     
+>
+> As far as I am concerned it can be committed.  We can even add
+> Christian to savannah so he can commit it.
+>
+>   
+
+Thanks, my savannah account is chrfranke.
+
+Christian
+
 
 
