@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHbUC-0000Nt-0b
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 04:01:32 -0500
+	id 1JHbZa-0003n0-Bk
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 04:07:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHbU9-0000MG-30
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 04:01:29 -0500
+	id 1JHbZX-0003kU-IO
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 04:07:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHbU7-0000L2-5p
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 04:01:28 -0500
+	id 1JHbZV-0003i2-Ax
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 04:07:02 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHbU6-0000Kk-Mi
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 04:01:26 -0500
-Received: from smtp-vbr5.xs4all.nl ([194.109.24.25])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHbZU-0003hP-KQ
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 04:07:00 -0500
+Received: from smtp-vbr1.xs4all.nl ([194.109.24.21])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JHbU6-0003i5-4a
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 04:01:26 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1JHbZS-0005jy-S5
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 04:07:00 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0N91OH6006429
-	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 10:01:25 +0100 (CET)
+	by smtp-vbr1.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0N96qub023671;
+	Wed, 23 Jan 2008 10:06:57 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080119170105.GJ1341@kirkkit.kollasch.net>
-	<fmtfdf$ano$1@ger.gmane.org>
-	<ca0f59980801221058u7472148g236121871a0d40db@mail.gmail.com>
-	<20080122200422.GC21526@thorin>
+References: <20080121013836.GA8887@thorin>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 23 Jan 2008 10:02:41 +0100
-In-Reply-To: <20080122200422.GC21526@thorin> (Robert Millan's message of "Tue, 
-	22 Jan 2008 21:04:22 +0100")
-Message-ID: <87prvssymm.fsf@xs4all.nl>
+Date: Wed, 23 Jan 2008 10:08:08 +0100
+In-Reply-To: <20080121013836.GA8887@thorin> (Robert Millan's message of "Mon, 
+	21 Jan 2008 02:38:36 +0100")
+Message-ID: <87lk6gsydj.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: UFS (FFS) support seems broken in grub2
+Cc: Torsten Duwe <duwe@lst.de>
+Subject: Re: [PATCH] enable multiboot2 loader on i386-ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,22 +46,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 09:01:29 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 09:07:04 -0000
 
 Robert Millan <rmh@aybabtu.com> writes:
 
-> On Wed, Jan 23, 2008 at 02:58:02AM +0800, Bean wrote:
->> This patch should fix the problem.
->
-> Nice!
->
->> -grub_ufs_label (grub_device_t device __attribute ((unused)),
->> -		char **label __attribute ((unused)))
->> +grub_ufs_label (grub_device_t device,char **label)
->
-> Please add a space after the comma ;-)
+> This makes multiboot2 work on i386-ieee1275.  Tested both with elf32 and
+> elf64 images.
 
-And a changelog entry ;-)
+It looks ok to me.
+
+> In case of elf32 OFW images, they won't work because EAX is used for multiboot
+> information and can't hold the needed pointer to OFW callback interface.  See
+> the comment I added to the draft:
+>
+>   http://grub.enbug.org/MultibootDraft#head-84d7c3521d0235f08f7fffaf35e2d06ced2f0a68
+
+Can't you use a tag for the pointer?
 
 --
 Marco
