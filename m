@@ -1,39 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHdwr-0005e3-5O
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 06:39:17 -0500
+	id 1JHe2U-0006W2-Jj
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 06:45:06 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHdwp-0005ar-2H
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:39:15 -0500
+	id 1JHe2S-0006VY-UN
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:45:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHdwm-0005Xb-Qh
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:39:14 -0500
+	id 1JHe2Q-0006VM-EV
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:45:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHdwm-0005XR-MN
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:39:12 -0500
-Received: from smtp-vbr17.xs4all.nl ([194.109.24.37])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JHdwm-0002Dm-5o
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:39:12 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0NBdAMc082407
-	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 12:39:11 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHe2Q-0006VJ-9x
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:45:02 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHe2Q-0003lg-26
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:45:02 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHe2O-00055J-IJ
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 12:45:01 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JHe0x-00074Y-KC
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 12:43:31 +0100
+Date: Wed, 23 Jan 2008 12:43:31 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <473A0C32.5000001@t-online.de> <20071206121504.GF13758@thorin>
-	<47751992.9030008@t-online.de>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 23 Jan 2008 12:40:27 +0100
-In-Reply-To: <47751992.9030008@t-online.de> (Christian Franke's message of
-	"Fri, 28 Dec 2007 16:43:14 +0100")
-Message-ID: <87y7agpy6s.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080123114331.GA27060@thorin>
+References: <20071103230631.GA2875@boeglin.org> <87hcjuhzo8.fsf@xs4all.nl>
+	<20071118181403.GA11941@boeglin.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] mkdevicemap for Cygwin
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20071118181403.GA11941@boeglin.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub2 efi patches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,18 +52,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 11:39:15 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 11:45:05 -0000
 
-Christian Franke <Christian.Franke@t-online.de> writes:
+On Sun, Nov 18, 2007 at 07:14:03PM +0100, Alexandre Boeglin wrote:
+> Index: commands/i386/efi/halt.c
+> ===================================================================
+> RCS file: commands/i386/efi/halt.c
+> diff -N commands/i386/efi/halt.c
 
-> New version of the patch is attached.
+> [...]
 
-[...]
+> +static grub_err_t
+> +grub_cmd_halt (struct grub_arg_list *state __attribute__ ((unused)),
+> +	       int argc __attribute__ ((unused)),
+> +	       char **args __attribute__ ((unused)))
+> +
+> +{
+> +  grub_halt ();
+> +  return 0;
+> +}
+> +
+> +
+> +
+> +GRUB_MOD_INIT(halt)
+> +{
+> +  (void)mod;			/* To stop warning. */
+> +  grub_register_command ("halt", grub_cmd_halt, GRUB_COMMAND_FLAG_BOTH,
+> +			 "halt", "Halt the computer", 0);
+> +}
+> +
+> +GRUB_MOD_FINI(halt)
+> +{
+> +  grub_unregister_command ("halt");
+> +}
 
-Robert, did you review it again?
+commands/ieee1275/halt.c looks like the same thing to me.  Perhaps it'd make
+more sense to move that to commands/halt.c and use it as the "generic" version
+of halt command?
 
---
-Marco
+> Index: commands/i386/efi/reboot.c
+> ===================================================================
+> RCS file: commands/i386/efi/reboot.c
+> diff -N commands/i386/efi/reboot.c
+> --- /dev/null	1 Jan 1970 00:00:00 -0000
+> +++ commands/i386/efi/reboot.c	18 Nov 2007 17:49:37 -0000
 
+Possibly the same applies here.
+
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
