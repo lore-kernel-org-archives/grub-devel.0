@@ -1,44 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHh14-0006PZ-8P
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 09:55:50 -0500
+	id 1JHhQm-0007Hm-Q3
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 10:22:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHh11-0006NN-RM
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 09:55:47 -0500
+	id 1JHhQk-0007Gu-K5
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 10:22:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHh0z-0006Kf-EP
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 09:55:46 -0500
+	id 1JHhQi-0007G8-Rr
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 10:22:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHh0z-0006KR-73
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 09:55:45 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHh0y-00039I-O9
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 09:55:44 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHh0v-0005MA-Hw
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:55:43 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JHgz7-0008Og-T7
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:53:49 +0100
-Date: Wed, 23 Jan 2008 15:53:49 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080123145349.GA32203@thorin>
-References: <20080123132318.GA29666@thorin> <87sl0oocwk.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHhQi-0007G5-LC
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 10:22:20 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JHhQi-0005kA-F8
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 10:22:20 -0500
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 23 Jan 2008 10:22:19 -0500
+Received: from pool-96-227-20-21.phlapa.east.verizon.net
+	(pool-96-227-20-21.phlapa.east.verizon.net [96.227.20.21]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Wed, 23 Jan 2008
+	10:22:19 -0500
+Message-ID: <20080123102219.ihmctn7ddcsk8ko0@webmail.spamcop.net>
+Date: Wed, 23 Jan 2008 10:22:19 -0500
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>, Robert Millan
+	<rmh@aybabtu.com>
+References: <20080121165209.GA2557@thorin> <1200937626.4686.17.camel@dv>
+	<20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
+	<20080122140251.GB11484@thorin>
+	<20080122095543.tou1iwfz5woc08c4@webmail.spamcop.net>
+	<20080122151701.GB13487@thorin>
+	<20080123025100.kom2z5wm2o0okk40@webmail.spamcop.net>
+	<20080123091543.GC31675@thorin>
+In-Reply-To: <20080123091543.GC31675@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain;
+	charset=UTF-8;
+	DelSp="Yes";
+	format="flowed"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <87sl0oocwk.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] loader cleanup for i386-ieee1275
+Cc: 
+Subject: Re: [PATCH] memdisk + grub-mkrescue
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,38 +57,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 14:55:48 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 15:22:23 -0000
 
-On Wed, Jan 23, 2008 at 03:05:31PM +0100, Marco Gerards wrote:
-> Robert Millan <rmh@aybabtu.com> writes:
-> 
-> > Some cleanup for i386-ieee1275.
-> 
-> Can you please give a bit more information?
+Quoting Robert Millan <rmh@aybabtu.com>:
 
-The multiboot module on i386-ieee1275 was using variables that only have a
-meaning on i386-pc (and i386-linuxbios):  grub_os_area_addr,
-grub_os_area_size, grub_lower_mem and grub_upper_mem.  A bunch of
-unnecessary cruft from i386-pc port was being included, because at the
-beginning I thought I would base the multiboot loader on i386-pc (like I
-did for i386-linuxbios), but this turned out to be a wrong approach.
+> On Wed, Jan 23, 2008 at 02:51:00AM -0500, Pavel Roskin wrote:
+>>
+>> I think I'll submit a patch that introduces the gap between the core
+>> end and the modules.  It's better that nothing.  There was a gap
+>> before, just much bigger.
+>
+> Ah, we had this before?  You mean before Hollis removed it, right?
 
-> > 	* include/grub/i386/ieee1275/loader.h: Include `<grub/types.h>',
-> > 	`<grub/symbol.h>' and `<grub/multiboot.h>'.
-> > 	(grub_multiboot2_real_boot): New function prototype.
-> >
-> > 	* include/grub/i386/pc/memory.h: Include `<grub/machine/machine.h>'.
-> > 	(grub_lower_mem, grub_upper_mem): Disable for IEEE1275.
-> 
-> You can make this conditional in the ChangeLog entry.
+Yes.  That's it:
 
-What do you mean?
+-/* Where grub-mkimage places the core modules in memory.  */
+-#define GRUB_IEEE1275_MODULE_BASE 0x00300000
+
+It's not exactly a gap per se, but if the modules are placed at 3 Mb,  
+there would be a gap.
+
+> What I mean is that we have things like --image-type=prep|whatever.  Although
+> maybe it is confusing..
+
+I see.  Considering that there is enough space on a CD, I'd go with  
+universal images, if at all possible.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
