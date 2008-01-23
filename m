@@ -1,49 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHmAp-0007Qp-Nd
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:15 -0500
+	id 1JHmBH-0007ey-Vg
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHmAn-0007PJ-WF
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:14 -0500
+	id 1JHmBF-0007dM-BR
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHmAm-0007O3-QN
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:13 -0500
+	id 1JHmBB-0007bD-NP
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:38 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHmAm-0007Nq-Ls
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:12 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHmBB-0007b6-F7
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:37 -0500
 Received: from rv-out-0910.google.com ([209.85.198.190])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JHmAj-0007u5-RN
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:12 -0500
+	(envelope-from <bean123ch@gmail.com>) id 1JHmBA-0007u5-Si
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 15:26:37 -0500
 Received: by rv-out-0910.google.com with SMTP id c27so4199430rvf.6
-	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 12:26:07 -0800 (PST)
+	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 12:26:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
 	bh=yoqwjD8NcObinMvg+2IXlOfSKMZVP82whGgN+5DMdqM=;
-	b=THRlfGg4JwcWRHM88p8Hlw3aYp3bZzYKs58yvLIEuGcBdfvVbl6UPJc7S7mkcguzgf/ftIJVNWN4/HmpPrLULpwh1CZillsvrk+j9S77lLvkURKtkmD0LQhgznCjyWKzD9oDNdHl7JYXF+lvg2ywuosmqQiAy786cwvf7hLZiqc=
+	b=DBTBBgGcfsBJiVuv2ft6r6ebVD3s3Ejg/iBsbiAoeOsKrWIgvc+R1nhFJJBof8QwIuXrosKAStR2HEAR6Jm8aR/ZmfPlF57DO8k9yRlLeBfrKNsIwRUXvRc0II0s9+MKs0oCf/JlWNYLlybRJGUHnIp1FxzF9mD1Z09/2bUkkJk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=xfXhfWAZkjNyyrc4pmXoPTr4og706B+8tg8RNVvCiX3UgpBNWoO+wxd8htaJnu2yq7bEFfan4wMWMT/kObdTw+2axdPYlqBH6BKpITMyq/RI6nc3HsTx3Pc8SfygSUMUxJwwHKqmKhe8OL6CBTMzecxqY9jnx46dpj4Jg9GkThI=
-Received: by 10.140.251.1 with SMTP id y1mr6650423rvh.149.1201119967138;
-	Wed, 23 Jan 2008 12:26:07 -0800 (PST)
-Received: by 10.141.82.5 with HTTP; Wed, 23 Jan 2008 12:26:07 -0800 (PST)
-Message-ID: <ca0f59980801231226o32f1915fx50a4a4226d562647@mail.gmail.com>
-Date: Thu, 24 Jan 2008 04:26:07 +0800
+	b=e+TCgnF9Js+g0Z+tSd8ewc67rUnrm/bX0smo15GCK/f7Uy22P52R+4FNq0evpN7r+dult6viz1bJaFP7VazFvXLQll5KfKpN/Gxnxex0dI5Zq3+13mueU3JiFTUMTAjCy+ffB4qlQu/og6wTtZFxLySfksQvfZqZQWntGfYDbJs=
+Received: by 10.140.203.9 with SMTP id a9mr6636079rvg.203.1201119995565;
+	Wed, 23 Jan 2008 12:26:35 -0800 (PST)
+Received: by 10.141.82.5 with HTTP; Wed, 23 Jan 2008 12:26:35 -0800 (PST)
+Message-ID: <ca0f59980801231226m375409b3s25fd202ea15dbef8@mail.gmail.com>
+Date: Thu, 24 Jan 2008 04:26:35 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <873asocotz.fsf@xs4all.nl>
+In-Reply-To: <87abmwcpqu.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <1200443894.16148.16.camel@dv>
-	<ca0f59980801182312h1c275f2m44ca7ce88cef73ca@mail.gmail.com>
-	<874pd7xy3b.fsf@xs4all.nl>
-	<ca0f59980801220239k4dd301d1jcd63bd8c6335cc67@mail.gmail.com>
-	<87tzl4syoq.fsf@xs4all.nl>
-	<ca0f59980801230856i5882577v4bd23dd1d95c882@mail.gmail.com>
-	<873asocotz.fsf@xs4all.nl>
+References: <20080119170105.GJ1341@kirkkit.kollasch.net>
+	<fmtfdf$ano$1@ger.gmane.org>
+	<ca0f59980801221058u7472148g236121871a0d40db@mail.gmail.com>
+	<fn7p5q$77r$1@ger.gmane.org>
+	<ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
+	<87abmwcpqu.fsf@xs4all.nl>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: hfs breakage
+Subject: Re: UFS (FFS) support seems broken in grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,7 +55,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 20:26:14 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 20:26:42 -0000
 
 Committed.
 
