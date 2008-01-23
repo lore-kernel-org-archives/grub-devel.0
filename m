@@ -1,46 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHdRk-0000Tn-Ik
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 06:07:08 -0500
+	id 1JHdYV-0001NR-OS
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 06:14:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHdRj-0000Ry-4O
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:07:07 -0500
+	id 1JHdYT-0001KV-PL
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:14:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHdRi-0000Qu-CW
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:07:06 -0500
+	id 1JHdYR-0001HK-TY
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:14:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHdRi-0000Qe-4W
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:07:06 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHdRh-00020g-O9
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:07:05 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHdRb-00050G-IZ
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 12:06:59 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JHdQB-0006iO-QK
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 12:05:31 +0100
-Date: Wed, 23 Jan 2008 12:05:31 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080123110531.GB25594@thorin>
-References: <20080121013836.GA8887@thorin> <87lk6gsydj.fsf@xs4all.nl>
-	<20080123095758.GB1159@thorin> <87hch4svd0.fsf@xs4all.nl>
-	<20080123102517.GA4127@thorin> <878x2gsu6f.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHdYR-0001Gw-Ou
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:14:03 -0500
+Received: from wa-out-1112.google.com ([209.85.146.176])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <oleg.strikov@gmail.com>) id 1JHdYR-0003im-HJ
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:14:03 -0500
+Received: by wa-out-1112.google.com with SMTP id k34so4986423wah.10
+	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 03:14:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=Ll7LM0JlzYIDrj8HApWsqgGYOE3YAu/9hilFw6T67UI=;
+	b=jqVJLTi9mbBcOQ5mvIbfuUBPIkJstmTwXbQn5uPl9h4IFtka1lpQPPBjoerPbgDop/EtH4Beu31V1UPt6rYCBXszbX27PK+kJPO22yU9QYS1TQL69K4yVTM33SwKVKwyLGcwdzf7gsdYyqKE3WikzHCD+28q9a7x07j7RvJP/o0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=ZnQULT2gTtLSP5gxJ+aBrP2xq08UTBluSG9qzglMt6hQStOD9EhIOgyp7izC6B0Ild7yeY7G5WDWetvzlSMtLvC0drqs8NCxlHbtfTvtwLK5Tp+lTyTNRd9xIOvoAbxEHdW6DyZk7ozEBKFKg+uhOvG95JVxDDQ1i1ngR9jXFlM=
+Received: by 10.114.79.1 with SMTP id c1mr6633998wab.148.1201086842322;
+	Wed, 23 Jan 2008 03:14:02 -0800 (PST)
+Received: by 10.114.254.10 with HTTP; Wed, 23 Jan 2008 03:14:02 -0800 (PST)
+Message-ID: <94a0ccbc0801230314v547ddfabtf40840021b7190c7@mail.gmail.com>
+Date: Wed, 23 Jan 2008 14:14:02 +0300
+From: "Oleg Strikov" <oleg.strikov@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <878x2gsu6f.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] enable multiboot2 loader on i386-ieee1275
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_32159_11735859.1201086842312"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Grub2 Scripts
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,35 +47,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 11:07:07 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 11:14:06 -0000
 
-On Wed, Jan 23, 2008 at 11:38:48AM +0100, Marco Gerards wrote:
-> >> > Though I don't see why not do it.  The boot abi is already compatible on
-> >> > PowerPC:
-> >> >
-> >> >   http://grub.enbug.org/MultibootDraft#head-198f9346038a3782a8263de281dd9cf2eb2759a8
-> >> 
-> >> Do you suggest to change the interface for x86?
-> >
-> > Yes.  Multiboot2 is still a draft and not widely used (not even in comparison to
-> > Multiboot1).  I don't think it's a big problem to change this.
-> 
-> We could use ebx or so.  Or will this cause new problems?
+------=_Part_32159_11735859.1201086842312
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Well, EBX itself is being used for the MBI, so not a good choice ;-)
+>> Hi,
+>> where i can read about grub scripting language?
 
-About using a free register (I think ECX and EDX aren't used), this might
-cause the inconvenience that you might need to reestructure startup code, in
-case it is laid out in a way that already makes use of that register.
+>Did you check in the wiki?
 
-I don't think this is the case for the average OFW application that is written
-in C and just has a few lines of asm in _start.
+ > http://grub.enbug.org/ <http://grub.enbug.org/>
 
--- 
-Robert Millan
+Yep, but there is no info there :(
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+------=_Part_32159_11735859.1201086842312
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+&gt;&gt; Hi,<br>&gt;&gt; where i can read about grub scripting language?<br><br>&gt;Did you check in the wiki?<br><br>&nbsp;<a href="http://grub.enbug.org/" target="_blank">&gt; http://grub.enbug.org/</a><br><br>Yep, but there is no info there :(
+<br>
+
+------=_Part_32159_11735859.1201086842312--
 
 
