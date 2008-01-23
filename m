@@ -1,33 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHko4-0004rK-EN
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 13:58:40 -0500
+	id 1JHkq7-0005hF-4O
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 14:00:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHko2-0004qo-N2
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:58:38 -0500
+	id 1JHkq5-0005h7-15
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:00:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHko0-0004qc-7J
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:58:37 -0500
+	id 1JHkq2-0005gv-Tj
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:00:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHko0-0004qZ-24
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:58:36 -0500
-Received: from smtp-vbr12.xs4all.nl ([194.109.24.32])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHkq2-0005gs-QK
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:00:42 -0500
+Received: from smtp-vbr6.xs4all.nl ([194.109.24.26])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JHknz-0003qC-K1
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:58:35 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1JHkq2-0004OY-CL
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:00:42 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0NIwY8U012899
-	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 19:58:34 +0100 (CET)
+	by smtp-vbr6.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0NJ0f7S007475
+	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 20:00:41 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <4794EC4B.8080301@prolly.org> <87bq7crcug.fsf@xs4all.nl>
 	<20080123115724.GF27060@thorin> <47976145.8050507@prolly.org>
+	<ca0f59980801230902i1905fdf5m90689b1ad450e457@mail.gmail.com>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 23 Jan 2008 19:59:51 +0100
-In-Reply-To: <47976145.8050507@prolly.org> (Douglas Ward's message of "Wed, 23
-	Jan 2008 10:46:13 -0500")
-Message-ID: <87myqwcqqg.fsf@xs4all.nl>
+Date: Wed, 23 Jan 2008 20:01:58 +0100
+In-Reply-To: <ca0f59980801230902i1905fdf5m90689b1ad450e457@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Thu, 24 Jan 2008 01:02:23 +0800")
+Message-ID: <87ir1kcqmx.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
@@ -46,29 +47,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 18:58:38 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 19:00:45 -0000
 
-Douglas Ward <douglas.ward@prolly.org> writes:
+Bean <bean123ch@gmail.com> writes:
 
-> Robert Millan wrote:
->> On Wed, Jan 23, 2008 at 12:38:31PM +0100, Marco Gerards wrote:
->>   
->>> But to be honest, there are more important issues than networking in
->>> the short term...
->>>     
->>
->> ACK.  Let's focus on what GRUB excels at, instead of trying to compete
->> with etherboot just yet...
->>   
-> actually what i need isn't something that competes with etherboot/gpxe
-> but something that competes with pxelinux.
+> On Jan 23, 2008 11:46 PM, Douglas Ward <douglas.ward@prolly.org> wrote:
+>> Robert Millan wrote:
+>> > On Wed, Jan 23, 2008 at 12:38:31PM +0100, Marco Gerards wrote:
+>> >
+>> >> But to be honest, there are more important issues than networking in
+>> >> the short term...
+>> >>
+>> >
+>> > ACK.  Let's focus on what GRUB excels at, instead of trying to compete
+>> > with etherboot just yet...
+>> >
+>> >
+>> actually what i need isn't something that competes with etherboot/gpxe
+>> but something that competes with pxelinux.
+>
+> UNDI support is not difficult, i have written one for grub4dos. maybe
+> i can port it to grub2 sometime.
 
-I am not a networking expert.  pxelinux means that you load it over
-PXE, not that it adds such capabilities?
-
-You can make a PXE binary from GRUB 2.  So GRUB 2 can be transferred
-over PXE.  But GRUB cannot access the network after that.  This is
-work in progress, but this will not happen the next few months.
+That would be nice, especially when the Ethernet code is in place.
+Can you wait for that, so common interfaces are used?
 
 --
 Marco
