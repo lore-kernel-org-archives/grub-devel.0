@@ -1,46 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHksN-0006Xr-NS
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 14:03:07 -0500
+	id 1JHl1a-0003tl-Lt
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 14:12:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHksK-0006Ws-Jl
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:03:04 -0500
+	id 1JHl1Z-0003qB-4R
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:12:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHksH-0006Vb-N1
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:03:04 -0500
+	id 1JHl1X-0003mB-E5
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:12:36 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHksH-0006VU-LA
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:03:01 -0500
-Received: from smtp-vbr13.xs4all.nl ([194.109.24.33])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JHksH-0004ta-7j
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:03:01 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0NJ2jFF046278;
-	Wed, 23 Jan 2008 20:02:50 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHl1X-0003lt-Aa
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:12:35 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JHl1X-0007Pz-4v
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 14:12:35 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JHl1P-0005jd-Gl
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 20:12:28 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JHkzw-0004B0-UU
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 20:10:56 +0100
+Date: Wed, 23 Jan 2008 20:10:56 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080121165209.GA2557@thorin> <1200937626.4686.17.camel@dv>
-	<20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
-	<20080122140251.GB11484@thorin>
-	<20080122095543.tou1iwfz5woc08c4@webmail.spamcop.net>
-	<20080122151701.GB13487@thorin>
-	<20080123025100.kom2z5wm2o0okk40@webmail.spamcop.net>
-	<20080123091543.GC31675@thorin>
-	<20080123102219.ihmctn7ddcsk8ko0@webmail.spamcop.net>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 23 Jan 2008 20:03:59 +0100
-In-Reply-To: <20080123102219.ihmctn7ddcsk8ko0@webmail.spamcop.net> (Pavel
-	Roskin's message of "Wed, 23 Jan 2008 10:22:19 -0500")
-Message-ID: <87ejc8cqjk.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080123191056.GA15742@thorin>
+References: <ca0f59980712290105m2565457dx56ce59b5debfeedb@mail.gmail.com>
+	<20071230134824.GB21397@thorin> <20080120232435.GB16365@thorin>
+	<ca0f59980801212025l719a6f00rff20417ba3022328@mail.gmail.com>
+	<20080122135757.GA11484@thorin> <873asoudkm.fsf@xs4all.nl>
+	<ca0f59980801230818r7978a084o8c75de8ff6269795@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Cc: Robert Millan <rmh@aybabtu.com>
-Subject: Re: [PATCH] memdisk + grub-mkrescue
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980801230818r7978a084o8c75de8ff6269795@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] memdisk plus lnxboot extension
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,38 +55,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 19:03:04 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 19:12:37 -0000
 
-Pavel Roskin <proski@gnu.org> writes:
+On Thu, Jan 24, 2008 at 12:18:43AM +0800, Bean wrote:
+> On Jan 23, 2008 4:54 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> > When is this feature useful?  Can you give an example?  More features
+> > can mean more bugs, more maintainance work, etc.  If the feature is
+> > not worthwhile for more than one person, I am not sure if it should be
+> > included.  Perhaps a better explaination of the problem to solve,
+> > instead of what the patch does might help here.
+> 
+> the most important usage of external initrd is to overcome the size
+> limit of core.img.
 
-> Quoting Robert Millan <rmh@aybabtu.com>:
->
->> On Wed, Jan 23, 2008 at 02:51:00AM -0500, Pavel Roskin wrote:
->>>
->>> I think I'll submit a patch that introduces the gap between the core
->>> end and the modules.  It's better that nothing.  There was a gap
->>> before, just much bigger.
->>
->> Ah, we had this before?  You mean before Hollis removed it, right?
->
-> Yes.  That's it:
->
-> -/* Where grub-mkimage places the core modules in memory.  */
-> -#define GRUB_IEEE1275_MODULE_BASE 0x00300000
->
-> It's not exactly a gap per se, but if the modules are placed at 3 Mb,
-> there would be a gap.
->
->> What I mean is that we have things like --image-type=prep|whatever.  Although
->> maybe it is confusing..
->
-> I see.  Considering that there is enough space on a CD, I'd go with
-> universal images, if at all possible.
+I understand that it overcomes a size limit, but, in which situations would
+this be used?  core.img is primarily targetted at being used with grub-setup
+(where memdisk isn't needed), to be chainloaded from GRUB Legacy (where
+memdisk isn't necessary either), or to build a rescue floppy (where this
+feature, in principle, can't be used).  Do you have other uses of core.img
+in mind?
 
-If you mean UDF, it is not supported (yet).
+And in the case of rescue floppies, if we find a way to overcome the size
+limit via loading memdisk image separately, I don't think using Linux boot
+semantics is the best way to do it.  Linux excels at a lot of things, but its
+boot mechanism is full of legacy cruft.  I don't think it's the best option
+to take as a reference to implement GRUB.
 
---
-Marco
+-- 
+Robert Millan
 
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
