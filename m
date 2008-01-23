@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHdYV-0001NR-OS
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 06:14:07 -0500
+	id 1JHdce-0003cy-Tp
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 06:18:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHdYT-0001KV-PL
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:14:05 -0500
+	id 1JHdcc-0003cm-Q4
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:18:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHdYR-0001HK-TY
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:14:05 -0500
+	id 1JHdcb-0003cJ-8S
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:18:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHdYR-0001Gw-Ou
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:14:03 -0500
-Received: from wa-out-1112.google.com ([209.85.146.176])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHdcb-0003cG-6I
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:18:21 -0500
+Received: from smtp-vbr17.xs4all.nl ([194.109.24.37])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <oleg.strikov@gmail.com>) id 1JHdYR-0003im-HJ
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:14:03 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so4986423wah.10
-	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 03:14:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=Ll7LM0JlzYIDrj8HApWsqgGYOE3YAu/9hilFw6T67UI=;
-	b=jqVJLTi9mbBcOQ5mvIbfuUBPIkJstmTwXbQn5uPl9h4IFtka1lpQPPBjoerPbgDop/EtH4Beu31V1UPt6rYCBXszbX27PK+kJPO22yU9QYS1TQL69K4yVTM33SwKVKwyLGcwdzf7gsdYyqKE3WikzHCD+28q9a7x07j7RvJP/o0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=ZnQULT2gTtLSP5gxJ+aBrP2xq08UTBluSG9qzglMt6hQStOD9EhIOgyp7izC6B0Ild7yeY7G5WDWetvzlSMtLvC0drqs8NCxlHbtfTvtwLK5Tp+lTyTNRd9xIOvoAbxEHdW6DyZk7ozEBKFKg+uhOvG95JVxDDQ1i1ngR9jXFlM=
-Received: by 10.114.79.1 with SMTP id c1mr6633998wab.148.1201086842322;
-	Wed, 23 Jan 2008 03:14:02 -0800 (PST)
-Received: by 10.114.254.10 with HTTP; Wed, 23 Jan 2008 03:14:02 -0800 (PST)
-Message-ID: <94a0ccbc0801230314v547ddfabtf40840021b7190c7@mail.gmail.com>
-Date: Wed, 23 Jan 2008 14:14:02 +0300
-From: "Oleg Strikov" <oleg.strikov@gmail.com>
-To: grub-devel@gnu.org
+	(envelope-from <mgerards@xs4all.nl>) id 1JHdca-0004py-Uy
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 06:18:21 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0NBIJ7i061265
+	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 12:18:20 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080121013836.GA8887@thorin> <87lk6gsydj.fsf@xs4all.nl>
+	<20080123095758.GB1159@thorin> <87hch4svd0.fsf@xs4all.nl>
+	<20080123102517.GA4127@thorin> <878x2gsu6f.fsf@xs4all.nl>
+	<20080123110531.GB25594@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 23 Jan 2008 12:19:36 +0100
+In-Reply-To: <20080123110531.GB25594@thorin> (Robert Millan's message of "Wed, 
+	23 Jan 2008 12:05:31 +0100")
+Message-ID: <87odbcrdpz.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_32159_11735859.1201086842312"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Grub2 Scripts
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] enable multiboot2 loader on i386-ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,30 +48,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 11:14:06 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 11:18:23 -0000
 
-------=_Part_32159_11735859.1201086842312
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Robert Millan <rmh@aybabtu.com> writes:
 
->> Hi,
->> where i can read about grub scripting language?
+> On Wed, Jan 23, 2008 at 11:38:48AM +0100, Marco Gerards wrote:
+>> >> > Though I don't see why not do it.  The boot abi is already compatible on
+>> >> > PowerPC:
+>> >> >
+>> >> >   http://grub.enbug.org/MultibootDraft#head-198f9346038a3782a8263de281dd9cf2eb2759a8
+>> >> 
+>> >> Do you suggest to change the interface for x86?
+>> >
+>> > Yes.  Multiboot2 is still a draft and not widely used (not even in comparison to
+>> > Multiboot1).  I don't think it's a big problem to change this.
+>> 
+>> We could use ebx or so.  Or will this cause new problems?
+>
+> Well, EBX itself is being used for the MBI, so not a good choice ;-)
+>
+> About using a free register (I think ECX and EDX aren't used), this might
+> cause the inconvenience that you might need to reestructure startup code, in
+> case it is laid out in a way that already makes use of that register.
 
->Did you check in the wiki?
+You can move it to EAX in case you do not care about OFW.  In that
+case you get the old situation back.  In case of OFW the old situation
+never worked :-)
 
- > http://grub.enbug.org/ <http://grub.enbug.org/>
+> I don't think this is the case for the average OFW application that is written
+> in C and just has a few lines of asm in _start.
 
-Yep, but there is no info there :(
+Right.  And like I said, other kernels can just move ECX to EAX and
+the old code can be used.
 
-------=_Part_32159_11735859.1201086842312
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+--
+Marco
+ 
 
-&gt;&gt; Hi,<br>&gt;&gt; where i can read about grub scripting language?<br><br>&gt;Did you check in the wiki?<br><br>&nbsp;<a href="http://grub.enbug.org/" target="_blank">&gt; http://grub.enbug.org/</a><br><br>Yep, but there is no info there :(
-<br>
-
-------=_Part_32159_11735859.1201086842312--
 
 
