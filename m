@@ -1,43 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHkMW-0001c8-55
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 13:30:12 -0500
+	id 1JHkcg-0005Jz-WB
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 13:46:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHkMU-0001bK-4O
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:30:10 -0500
+	id 1JHkcf-0005IF-GA
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:46:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHkMT-0001b8-Ie
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:30:09 -0500
+	id 1JHkcc-0005CR-0e
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:46:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHkMT-0001b5-CW
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:30:09 -0500
-Received: from durga.via.ecp.fr ([138.195.130.75])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <dionoea@via.ecp.fr>) id 1JHkMT-0003qC-3z
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:30:09 -0500
-Received: from localhost (durga.via.ecp.fr [127.0.0.1])
-	by durga.via.ecp.fr (Postfix) with ESMTP id 8233C4B03B
-	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 19:30:04 +0100 (CET)
-X-Virus-Scanned: by amavisd-new-2.4.2 (20060627) (Debian) at via.ecp.fr
-Received: from durga.via.ecp.fr ([127.0.0.1])
-	by localhost (durga.via.ecp.fr [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id VtD7p-4Ci0KS for <grub-devel@gnu.org>;
-	Wed, 23 Jan 2008 19:30:04 +0100 (CET)
-Received: from zen.via.ecp.fr (zen.via.ecp.fr [138.195.130.72])
-	by durga.via.ecp.fr (Postfix) with ESMTP id 69EDD4B00A
-	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 19:30:04 +0100 (CET)
-Received: by zen.via.ecp.fr (Postfix, from userid 10118)
-	id 6638141A2; Wed, 23 Jan 2008 19:30:04 +0100 (CET)
-Date: Wed, 23 Jan 2008 19:30:04 +0100
-From: Antoine Cellerier <dionoea+grub@via.ecp.fr>
-To: grub-devel@gnu.org
-Message-ID: <20080123183004.GA19087@via.ecp.fr>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHkcb-0005C1-Ji
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:46:49 -0500
+Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JHkcb-0000OB-56
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 13:46:49 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0NIklEA094957
+	for <grub-devel@gnu.org>; Wed, 23 Jan 2008 19:46:47 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080123132318.GA29666@thorin> <87sl0oocwk.fsf@xs4all.nl>
+	<20080123145349.GA32203@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 23 Jan 2008 19:48:04 +0100
+In-Reply-To: <20080123145349.GA32203@thorin> (Robert Millan's message of "Wed, 
+	23 Jan 2008 15:53:49 +0100")
+Message-ID: <87r6g8cra3.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Incomplete file listing with reiserfs partition
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] loader cleanup for i386-ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,30 +46,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jan 2008 18:30:10 -0000
+X-List-Received-Date: Wed, 23 Jan 2008 18:46:53 -0000
 
-Hello,
+Robert Millan <rmh@aybabtu.com> writes:
 
-I've been trying to use grub2 with a reiserfs partition and noticed that
-it couldn't find all my files and folders. nyu and marco_g on IRC
-suggested that I send a small test case. So here it comes.
+> On Wed, Jan 23, 2008 at 03:05:31PM +0100, Marco Gerards wrote:
+>> Robert Millan <rmh@aybabtu.com> writes:
+>> 
+>> > Some cleanup for i386-ieee1275.
+>> 
+>> Can you please give a bit more information?
+>
+> The multiboot module on i386-ieee1275 was using variables that only have a
+> meaning on i386-pc (and i386-linuxbios):  grub_os_area_addr,
+> grub_os_area_size, grub_lower_mem and grub_upper_mem.  A bunch of
+> unnecessary cruft from i386-pc port was being included, because at the
+> beginning I thought I would base the multiboot loader on i386-pc (like I
+> did for i386-linuxbios), but this turned out to be a wrong approach.
 
-The attached disk-image.bz2 file is a 100 MB reiserfs partition with
-folders 1, 2, 3, etc up to 199. When listing the folders in grub-emu
-using ls (hd1)/ it only lists folders up to 163.
+I see.
 
-  grub> ls (hd1)/164
-  error: file not found
+>> > 	* include/grub/i386/ieee1275/loader.h: Include `<grub/types.h>',
+>> > 	`<grub/symbol.h>' and `<grub/multiboot.h>'.
+>> > 	(grub_multiboot2_real_boot): New function prototype.
+>> >
+>> > 	* include/grub/i386/pc/memory.h: Include `<grub/machine/machine.h>'.
+>> > 	(grub_lower_mem, grub_upper_mem): Disable for IEEE1275.
+>> 
+>> You can make this conditional in the ChangeLog entry.
+>
+> What do you mean?
 
-Thanks for your help,
+	* include/grub/i386/pc/memory.h: Include `<grub/machine/machine.h>'.
+        [!GRUB_IEEE1275] (grub_lower_mem, grub_upper_mem): Disabled.
 
-(Looks like the first version of the email with the attached diskimage
-didn't make it, so here it is:
-http://people.videolan.org/~dionoea/disk-image.bz2 . It's only 57KB
-compressed)
+I didn't check if this is the name of the macro, so please do not
+blindly copy this.  But this is the right approach.
 
--- 
-Antoine Cellerier
-dionoea
+--
+Marco
+
+
 
 
