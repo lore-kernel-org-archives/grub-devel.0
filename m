@@ -1,41 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI0lB-0005EA-St
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 07:00:45 -0500
+	id 1JI0mu-0005yE-GB
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 07:02:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI0l9-0005Dx-Sy
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:00:43 -0500
+	id 1JI0ms-0005xL-8z
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:02:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI0l8-0005Dc-59
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:00:43 -0500
+	id 1JI0mr-0005wi-A7
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:02:29 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI0l7-0005DR-W5
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:00:42 -0500
-Received: from smtp-vbr2.xs4all.nl ([194.109.24.22])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI0mq-0005wW-VB
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:02:29 -0500
+Received: from py-out-1112.google.com ([64.233.166.178])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JI0l7-0001WZ-Cl
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:00:41 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0OC0e9q080128
-	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 13:00:40 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1201037771.6688.2.camel@solid.paris.klabs.be>
-	<1201125050.20596.29.camel@solid.paris.klabs.be>
-	<20080123222741.GB29822@thorin> <200801241005.05806.okuji@enbug.org>
-	<41627.195.182.17.33.1201172875.squirrel@www.klabs.be>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 24 Jan 2008 13:01:59 +0100
-In-Reply-To: <41627.195.182.17.33.1201172875.squirrel@www.klabs.be> (Franklin
-	PIAT's message of "Thu, 24 Jan 2008 12:07:55 +0100 (CET)")
-Message-ID: <874pd35t54.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <bean123ch@gmail.com>) id 1JI0mq-000212-Fg
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:02:28 -0500
+Received: by py-out-1112.google.com with SMTP id u52so251535pyb.1
+	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 04:02:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=SqtWPR9I+6dPXVRLkIiRoOjnklGxkW6DAzbTmPGIQDU=;
+	b=ge99gEmiE0tbfyiMijx2sF5tonw7kScjE3awcaJ+ov07P2BwNli00GGFpEc8yTGvzCFQtmZ6NGBHlgmVjH8jNPw3Duhr2hMyx8OdF9798Y3Hj2CeSUVUC76C5rY7Duo1iNo/gZ0ffKKdoowIsZqWn4X7KaXxkR1LuMWWX60ucZA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=AvkxCILQcfPujkToXIhl6Fw9TPGUDre99WatgdtN0v9svA7VZnqKIjlwK+IbXAIFuGJuqIoo42FBNliTYUVVRS6Ou9kCJx++rA+TZPPpuTA+QNFHRGozkXWEMn4eKh7Cjmz6KnSMRKaHeGAUIWy4+aO2zrwxO4wtGxG9sU3U8js=
+Received: by 10.110.20.17 with SMTP id 17mr60849tit.45.1201176146379;
+	Thu, 24 Jan 2008 04:02:26 -0800 (PST)
+Received: by 10.110.31.8 with HTTP; Thu, 24 Jan 2008 04:02:26 -0800 (PST)
+Message-ID: <ca0f59980801240402g7b725aa0p463aefa24c95252b@mail.gmail.com>
+Date: Thu, 24 Jan 2008 20:02:26 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87r6g7zkx3.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: grub manpages...
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <ca0f59980801111514r7198c934h2b6bafd1465bb4f@mail.gmail.com>
+	<ca0f59980801112145o7dd6de5fy3972092ad201080b@mail.gmail.com>
+	<ca0f59980801140912o56231ba1m370624854d132039@mail.gmail.com>
+	<87d4rssu9h.fsf@xs4all.nl>
+	<ca0f59980801231012y684cc181k712cb423c13d2064@mail.gmail.com>
+	<87r6g7zkx3.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] PNG image reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,47 +55,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 12:00:44 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 12:02:31 -0000
 
-"Franklin PIAT" <fpiat@bigfoot.com> writes:
-
-> On Thu, January 24, 2008 10:05, Yoshinori K. Okuji wrote:
->> On Wednesday 23 January 2008 23:27, Robert Millan wrote:
->>> On Wed, Jan 23, 2008 at 10:50:50PM +0100, Franklin PIAT wrote:
->>> > Hello,
->>> >
->>> > I've started more manpages :
-> [..]
->>> > What would be your preferred file format ?
->> Info is mandantory to be fully compatible with the GNU Coding Standards.
->> And, Info is very convenient to write detailed information, such as a
->> tutorial.
-> I personnaly don't like info (actually, I never fount a proper info
-> browser). However I'm willing to do what you prefer.
-
-Please have a look at the GRUB Legacy manual.  It's quite big and the
-approach cannot directly be compared to a manpage.
-
->> So having a manual in Info format is a must.
-> Fine.
+On Jan 24, 2008 4:29 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> Bean <bean123ch@gmail.com> writes:
 >
->> Manpages are convenient for quick references. Of course, they are good
->> to have. However, maintaining two separate manuals is a pain. That was
->> why GRUB Legacy simply used automatically generated manpages.
-> I guess we can do it again.
+> > On Jan 23, 2008 6:36 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> >> > static grub_uint32_t
+> >> > grub_png_get_dword (struct grub_png_data *data)
+> >> > {
+> >> >   grub_uint32_t r;
+> >> >
+> >> >   r = 0;
+> >>
+> >> Why this?
+> >
+> > just to make sure if grub_file_read fails, this function will return 0.
 >
->> So, I accept manually written manpages, only if someone is going to
->> maintain them seriously for a long, long time (years).
-> I'm not planning to maintain grub infopages for long time. I'll try
-> to keep up-to-date until it gets stable (hopefully not much more than a
-> year ;).
+> It would better to do proper error handling.  This error is never
+> picked up...  How about:
+>
+> static grub_err_t
+> grub_png_get_dword (struct grub_png_data *data,  grub_uint32_t *val)
+>
+>
 
-Okuji meant manpages.  We are willing to maintain an info manual.
-Although your willingness to maintain it for a while will certainly
-help.
+because grub_png_get_byte and grub_png_get_dword appear in many
+places, checking every call is not efficient. i have added test in
+critical place to ensure error will be caught. however, if you think
+strict checking is necessary, i can make the change.
 
---
-Marco
 
+-- 
+Bean
 
 
