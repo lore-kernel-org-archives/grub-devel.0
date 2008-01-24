@@ -1,44 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI0MS-0008PQ-TQ
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 06:35:12 -0500
+	id 1JI0Zv-0001Sv-O9
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 06:49:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI0MR-0008P7-64
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:35:11 -0500
+	id 1JI0Zt-0001Sp-Br
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:49:05 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI0MP-0008OI-Ec
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:35:10 -0500
+	id 1JI0Zq-0001SL-SI
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:49:04 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI0MP-0008OB-0w
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:35:09 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI0Zq-0001SH-Pl
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:49:02 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JI0MO-0002ym-HV
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:35:08 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JI0Zq-0006jJ-Cy
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:49:02 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JI0MF-0007IR-1Z
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 12:35:02 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JI0Zk-0007J6-Fn
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 12:48:58 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JI0K4-0000eS-Nh
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 12:32:44 +0100
-Date: Thu, 24 Jan 2008 12:32:44 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JI0Xv-0000nl-Gv
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 12:47:03 +0100
+Date: Thu, 24 Jan 2008 12:47:03 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080124113244.GA2249@thorin>
-References: <20080122135757.GA11484@thorin> <873asoudkm.fsf@xs4all.nl>
-	<ca0f59980801230818r7978a084o8c75de8ff6269795@mail.gmail.com>
-	<ca0f59980801231101k146c19e8g3a305a20f6b630a2@mail.gmail.com>
-	<20080123191449.GB15742@thorin>
-	<ca0f59980801231124u3f01c4fbv9eaf53f11cf4b358@mail.gmail.com>
-	<20080123201534.GA25534@thorin>
-	<ca0f59980801231304q41a25f54q4db1bafa20a2ceab@mail.gmail.com>
-	<20080123211506.GA27338@thorin>
-	<ca0f59980801231940t114abdd9kbee2beb603c04e2b@mail.gmail.com>
+Message-ID: <20080124114703.GB2249@thorin>
+References: <20080123195839.GA24785@thorin>
+	<200801240957.45953.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980801231940t114abdd9kbee2beb603c04e2b@mail.gmail.com>
+In-Reply-To: <200801240957.45953.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -46,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] memdisk plus lnxboot extension
+Subject: Re: grub_dl_unload_all()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,35 +52,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 11:35:11 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 11:49:05 -0000
 
-On Thu, Jan 24, 2008 at 11:40:25AM +0800, Bean wrote:
-> On Jan 24, 2008 5:15 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> >
-> > On Thu, Jan 24, 2008 at 05:04:56AM +0800, Bean wrote:
-> > > On Jan 24, 2008 4:15 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> > > > The region where memdisk is normally put has no size limit, only the core
-> > > > image itself does.  Why not load it at the same address?
-> > >
-> > > I just check, the lzo decompression will overwrite the area, so we
-> > > can't copy initrd there.
-> >
-> > So where does your code copy it?
+On Thu, Jan 24, 2008 at 09:57:45AM +0100, Yoshinori K. Okuji wrote:
+> > How important is it to unload all modules?  What do you suggest?  Do we fix
+> > everything to unload all modules (is that even possible?)?  Do we unload
+> > all modules on i386-pc "because we can" and not do this on ieee1275
+> > platforms?
 > 
-> currently, i don't copy it. i save the initrd address to variable
-> grub_memdisk_image_addr, which is then used by grub_arch_memdisk_addr
-> to locate the memdisk.
+> It is important so that we can make sure that all cleanups are executed before 
+> transferring control. For example, if serial settings have been tweaked by 
+> GRUB, they should be reverted to the original state. At least, this is 
+> considered to be a good manner. Another example is video settings. Let's say, 
+> GRUB changes video mode to show a fancy menu. Some operating systems may not 
+> work well in graphical mode, then GRUB must turn it back to text mode.
 
-Sorry, my question was confusing;  what I meant is, where is it located when
-core.img is started.  But Just checked in our Linux loader, and it seems to be
-at a very high address.
+I remember about the video mode issue, but IIRC it only affects i386-pc.  Also,
+I don't think anyone will assume serial port to be in a particular state during
+boot.  Do we have similar concerns on ieee1275 ?
 
-However, a very high address doesn't garantee that it won't be overwritten by
-lzo decompression, just makes it less likely.
+Anyway, any suggestions on how we can archieve this?  Unless I missed
+something, the ieee1275/multiboot2 loader puts the OS image at its link
+address, whatever it may be, which leaves us with no provisions in case it
+overwrote something.
 
-Overall, this is why I don't like having to stick to a particular boot
-mechanism.  If our goal is overcome the size limit in memdisk, why not design
-the boot mechanism ourselves?
+It's unlikely that it overwrites our boot routine, but when we try to unload
+all modules, things break.
+
+Makes it sound like we'll have to:
+
+  - add a relocator in our final jump routine
+  - put OS image in dynamic memory
+  - put the relocator/final routine in dynamic memory
+  - unload all modules
+  - jump to the relocator/final routine, passing it the parameters indicating
+    it has to copy OS image from dynamic memory to the target area, whichever
+    it may be.
+
+(in both cases of dynamic alloc, ensuring they won't overlap with target OS
+load area)
+
+Is this _really_ the only way to solve this problem?
 
 -- 
 Robert Millan
