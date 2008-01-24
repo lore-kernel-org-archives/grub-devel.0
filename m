@@ -1,47 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI1X5-0000ax-ET
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 07:50:15 -0500
+	id 1JI1bz-0003Bi-TS
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 07:55:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI1X3-0000aX-Si
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:50:13 -0500
+	id 1JI1by-0003Au-F9
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:55:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI1X2-0000Zs-8x
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:50:13 -0500
+	id 1JI1bv-00037r-N0
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:55:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI1X2-0000Zp-3C
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:50:12 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JI1X1-0005Kg-MQ
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:50:11 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JI1Wx-0007Oj-03
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:50:09 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JI1Uz-0001JR-On
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:48:05 +0100
-Date: Thu, 24 Jan 2008 13:48:05 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI1bv-00037W-Ds
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:55:15 -0500
+Received: from smtp-vbr3.xs4all.nl ([194.109.24.23])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JI1bu-0006dj-QT
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:55:15 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0OCtDFU014911
+	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 13:55:13 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080124124805.GI2249@thorin>
-References: <20080123195839.GA24785@thorin>
-	<200801240957.45953.okuji@enbug.org>
-	<20080124114703.GB2249@thorin> <878x2f5t8v.fsf@xs4all.nl>
-	<20080124122647.GD2249@thorin>
+References: <20080123104737.GA24943@thorin> <20080123111822.GC25594@thorin>
+	<87fxword4x.fsf@xs4all.nl> <200801240940.31521.okuji@enbug.org>
+	<20080124123909.GF2249@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 24 Jan 2008 13:56:32 +0100
+In-Reply-To: <20080124123909.GF2249@thorin> (Robert Millan's message of "Thu, 
+	24 Jan 2008 13:39:09 +0100")
+Message-ID: <87r6g74c1r.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="Dxnq1zWXvFF0Q93v"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080124122647.GD2249@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub_dl_unload_all()
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] use at_keyboard.c on i386-ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,65 +47,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 12:50:14 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 12:55:18 -0000
 
+Robert Millan <rmh@aybabtu.com> writes:
 
---Dxnq1zWXvFF0Q93v
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+> On Thu, Jan 24, 2008 at 09:40:31AM +0100, Yoshinori K. Okuji wrote:
+>> 
+>> All I need is ping from Robert. My preference is to publish a new version 
+>> regularly, no matter whatever bugs remain (yeah, I am very aggressive in GRUB 
+>> 2), but he stopped me releasing 1.96 previosly, IIRC.
+>
+> I didn't mean to stop you.  I just pointed out that there are regressions, and
+> that I don't think it's a good idea to release with (significant) regressions.
+> But if you disagree, it's not a big concern to me.  :-)
+>
+> Anyway, the regressions are still there.  Although we're closer to fixing them:
+>
+>   - I fixed one of the known problems with LVM/RAID, but others (2, I think)
+>     remain.
+>
+>   - Apple hardware still won't boot, but Pavel has put quite an effort in
+>     tracing this and IIRC he's very close to a fix.
+>
+> Besides, I'm afraid I tell everyone to use CVS rather than 1.95, since 1.95 has
+> much worse problems that affect a wider audience; the ones I fixed in my first
+> commit (ignore 1st, 2nd breaks all udev users, 3rd breaks all users without
+> floppy drive):
+>
+> 2006-09-14  Robert Millan  <rmh@aybabtu.com>
+>
+>         * util/i386/pc/grub-install.in: Skip menu.lst when removing
+>         /boot/grub/*.lst.
+>
+>         * util/i386/pc/getroot.c: Don't recurse into dotdirs (e.g. ".static").
+>
+>         * util/i386/pc/grub-mkdevicemap.c: Make sure the floppy device exists
+>         before adding it to device.map.
+>
+> So perhaps it's a good idea to release 1.96 with known regressions after all.
 
-On Thu, Jan 24, 2008 at 01:26:47PM +0100, Robert Millan wrote:
-> 
-> I had preliminar (working!) code to implement this, but it's a hack.  We really
-> need to think this over first, as it might imply some redesign of the memory
-> manager, etc.
+Personally, I am in favor of releasing often.
 
-In the meantime what do you think of doing the same powerpc does?
+--
+Marco
 
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
-
---Dxnq1zWXvFF0Q93v
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="module_unload.diff"
-
-
-	* kern/i386/loader.S (grub_multiboot2_real_boot)
-	[GRUB_MACHINE_IEEE1275]: Copy `grub_ieee1275_entry_fn' handler to %edx.
-	Avoid calling grub_dl_unload_all() or grub_stop_floppy(), since
-	grub_dl_unload_all() is not usable at this point.
-
-diff -ur grub2/kern/i386/loader.S tmp/kern/i386/loader.S
---- grub2/kern/i386/loader.S	2008-01-05 13:14:05.000000000 +0100
-+++ tmp/kern/i386/loader.S	2008-01-23 21:12:14.000000000 +0100
-@@ -16,6 +16,7 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
-+#include <grub/machine/machine.h>
- 
- /*
-  * Note: These functions defined in this file may be called from C.
-@@ -151,9 +152,13 @@
-         /* Move the address of the multiboot information structure to ebx.  */
-         movl    %edx,%ebx
- 
-+#ifdef GRUB_MACHINE_IEEE1275
-+	movl EXT_C(grub_ieee1275_entry_fn), %edx
-+#else
-         /* Unload all modules and stop the floppy driver.  */
-         call    EXT_C(grub_dl_unload_all)
-         call    EXT_C(grub_stop_floppy)
-+#endif
- 
-         /* Interrupts should be disabled.  */
-         cli
-
---Dxnq1zWXvFF0Q93v--
 
 
