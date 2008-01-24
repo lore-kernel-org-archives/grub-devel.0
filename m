@@ -1,48 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI0mu-0005yE-GB
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 07:02:32 -0500
+	id 1JI0td-0002Xf-AG
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 07:09:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI0ms-0005xL-8z
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:02:30 -0500
+	id 1JI0tc-0002Vo-6J
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:09:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI0mr-0005wi-A7
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:02:29 -0500
+	id 1JI0ta-0002Sq-Ko
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:09:27 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI0mq-0005wW-VB
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:02:29 -0500
-Received: from py-out-1112.google.com ([64.233.166.178])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JI0mq-000212-Fg
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:02:28 -0500
-Received: by py-out-1112.google.com with SMTP id u52so251535pyb.1
-	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 04:02:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=SqtWPR9I+6dPXVRLkIiRoOjnklGxkW6DAzbTmPGIQDU=;
-	b=ge99gEmiE0tbfyiMijx2sF5tonw7kScjE3awcaJ+ov07P2BwNli00GGFpEc8yTGvzCFQtmZ6NGBHlgmVjH8jNPw3Duhr2hMyx8OdF9798Y3Hj2CeSUVUC76C5rY7Duo1iNo/gZ0ffKKdoowIsZqWn4X7KaXxkR1LuMWWX60ucZA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=AvkxCILQcfPujkToXIhl6Fw9TPGUDre99WatgdtN0v9svA7VZnqKIjlwK+IbXAIFuGJuqIoo42FBNliTYUVVRS6Ou9kCJx++rA+TZPPpuTA+QNFHRGozkXWEMn4eKh7Cjmz6KnSMRKaHeGAUIWy4+aO2zrwxO4wtGxG9sU3U8js=
-Received: by 10.110.20.17 with SMTP id 17mr60849tit.45.1201176146379;
-	Thu, 24 Jan 2008 04:02:26 -0800 (PST)
-Received: by 10.110.31.8 with HTTP; Thu, 24 Jan 2008 04:02:26 -0800 (PST)
-Message-ID: <ca0f59980801240402g7b725aa0p463aefa24c95252b@mail.gmail.com>
-Date: Thu, 24 Jan 2008 20:02:26 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87r6g7zkx3.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI0ta-0002Sg-Ha
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:09:26 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JI0ta-0003dr-5K
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:09:26 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JI0tW-0007Jt-Fc
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:09:22 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JI0rs-0000wp-0o
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:07:40 +0100
+Date: Thu, 24 Jan 2008 13:07:40 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080124120740.GC2249@thorin>
+References: <1201124004.20596.24.camel@solid.paris.klabs.be>
+	<20080123222609.GA29822@thorin>
+	<1201134078.20596.61.camel@solid.paris.klabs.be>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <ca0f59980801111514r7198c934h2b6bafd1465bb4f@mail.gmail.com>
-	<ca0f59980801112145o7dd6de5fy3972092ad201080b@mail.gmail.com>
-	<ca0f59980801140912o56231ba1m370624854d132039@mail.gmail.com>
-	<87d4rssu9h.fsf@xs4all.nl>
-	<ca0f59980801231012y684cc181k712cb423c13d2064@mail.gmail.com>
-	<87r6g7zkx3.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] PNG image reader
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1201134078.20596.61.camel@solid.paris.klabs.be>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub disk-image builder.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,38 +53,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 12:02:31 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 12:09:28 -0000
 
-On Jan 24, 2008 4:29 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> Bean <bean123ch@gmail.com> writes:
->
-> > On Jan 23, 2008 6:36 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> >> > static grub_uint32_t
-> >> > grub_png_get_dword (struct grub_png_data *data)
-> >> > {
-> >> >   grub_uint32_t r;
-> >> >
-> >> >   r = 0;
-> >>
-> >> Why this?
-> >
-> > just to make sure if grub_file_read fails, this function will return 0.
->
-> It would better to do proper error handling.  This error is never
-> picked up...  How about:
->
-> static grub_err_t
-> grub_png_get_dword (struct grub_png_data *data,  grub_uint32_t *val)
->
->
+On Thu, Jan 24, 2008 at 01:21:18AM +0100, Franklin PIAT wrote:
+> I've just had a look at yesterday's commit, which introduces --overlay.
+> great ! (Debian's Unstable is a few day behind cvs)
+> 
+> Since I wanted to test splashscreen, I needed to put unicode.pff
+> (1480KiB) + a tga image (1200KiB uncompressed)... That's why i came up
+> with hard disk images.
+> 
+> But now, with RLE'd TGA, JPEG and PNG, 2.88MiB floppy should do in most
+> case (I haven't tested it).
 
-because grub_png_get_byte and grub_png_get_dword appear in many
-places, checking every call is not efficient. i have added test in
-critical place to ensure error will be caught. however, if you think
-strict checking is necessary, i can make the change.
+Unfrotunately it can't use more than ~600 kiB without overwriting the vga
+region (and others), so this is prevented in grub-mkimage.
 
+This limitation can be resolved by putting the filesystem at the beginning
+of the device, and moving our code out of the way, just like we do for normal
+boot from hard disk.
+
+You should be able to do this with grub-install (either on floppy or bigger
+devices).  Does this work for you?
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
