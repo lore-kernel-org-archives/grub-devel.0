@@ -1,36 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI6VE-0002eP-1h
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 13:08:40 -0500
+	id 1JI6bG-0006lU-1K
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 13:14:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI6VB-0002e3-UN
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:08:37 -0500
+	id 1JI6bD-0006lE-GQ
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:14:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI6VA-0002dr-Pn
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:08:37 -0500
+	id 1JI6bA-0006io-Lk
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:14:50 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI6VA-0002do-NE
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:08:36 -0500
-Received: from pne-smtpout4-sn1.fre.skanova.net ([81.228.11.168])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI6bA-0006ik-Ff
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:14:48 -0500
+Received: from smtp-vbr5.xs4all.nl ([194.109.24.25])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1JI6VA-0007KH-Bs
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:08:36 -0500
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn1.fre.skanova.net
-	(7.3.129) id 474FD021002B50AF for grub-devel@gnu.org;
-	Thu, 24 Jan 2008 19:08:11 +0100
-Message-ID: <4798D42E.7030506@nic.fi>
-Date: Thu, 24 Jan 2008 20:08:46 +0200
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
-MIME-Version: 1.0
+	(envelope-from <mgerards@xs4all.nl>) id 1JI6bA-0000AL-2k
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:14:48 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0OIEjKA031017
+	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 19:14:47 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <94a0ccbc0801231500g752f72acodc37c733726d8919@mail.gmail.com>
-	<20080124000544.GB32503@thorin>
-In-Reply-To: <20080124000544.GB32503@thorin>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: /kern/file.c BUG
+References: <20080119170105.GJ1341@kirkkit.kollasch.net>
+	<fmtfdf$ano$1@ger.gmane.org>
+	<ca0f59980801221058u7472148g236121871a0d40db@mail.gmail.com>
+	<fn7p5q$77r$1@ger.gmane.org>
+	<ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
+	<fn8ga3$urg$1@ger.gmane.org> <87myqvzkqk.fsf@xs4all.nl>
+	<fna6pi$jlr$1@ger.gmane.org>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 24 Jan 2008 19:16:06 +0100
+In-Reply-To: <fna6pi$jlr$1@ger.gmane.org> (wa1ter@myrealbox.com's message of
+	"Thu, 24 Jan 2008 06:20:07 -0800")
+Message-ID: <87ejc73x95.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: UFS (FFS) support seems broken in grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,52 +51,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 18:08:38 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 18:14:52 -0000
 
-Robert Millan wrote:
-> On Wed, Jan 23, 2008 at 11:00:57PM +0000, Oleg Strikov wrote:
->> Incorrect behavior of grub_file_open () function in e.g. loop context:
->>
->> char *file_names[] =
->> {
->> "(hd0,1)/file1", //file do not exist
->> "(hd0,1)/file2"  //file exist
->> };
->> grub_file_t file;
->> int i;
->> for (i = 0; i < 2; i++)
->> {
->>      file  = grub_file_open (file_names[i]);
->>      if (file) {...}
->> }
->>
->> There, we should get positive return in the second case (i == 1), but
->> grub_file_open() returns 0.
->>
->> Using gdb i've found that this problem connected with incorrect errno check
->> in /kern/file.c
->>
->> Let's look:
->>
->>> grub_file_t
->>> grub_file_open (const char *name)
->>> {
->>>  grub_device_t device;
->>>  grub_file_t file = 0;
->>>  char *device_name;
->>>  char *file_name;
->>>  device_name = grub_file_get_device_name (name);
->>>  if (grub_errno)
->>>    return 0;
->> But, we DO NOT set grub_errno to 0 at the begining of the function, thats
->> why next loop round it always returns 0
-> 
-> Fixed, thank you.
+walt <wa1ter@myrealbox.com> writes:
 
-Now you broke it ;)
+> Marco Gerards wrote:
+>> walt<wa1ter@myrealbox.com>  writes:
+>>
+> ...
+>>> I recompiled my NetBSD kernel with the MULTIBOOT option enabled, but
+>>> I still get a 'magic broken' error when doing 'multiboot /netbsd'.
+>
+>> Can it be loaded from GRUB Legacy using its multiboot capabilities?
+>
+> Yes!
 
-Previous behavior was working correctly. You have to handle errorcodes 
-at some point and that means when error is handled it is zeroed (or 
-GRUB_ERR_NONE). So code is in callee where that loop was.
+The error cannot be found in the sourcecode.  Can you provide the
+*exact* error?  Providing a kernel might help as well.
+
+>> Do you want to work on a loader for BSD?  That would be the ideal
+>> solution and a nice opportunity for you to learn :-)
+>
+> Sure, but don't expect very much :o)  We know that grub legacy can
+> boot NetBSD, so maybe I can get grub2 to do the same.  Debugging
+> a free-standing program like grub is something I've never tried.
+> How would you approach the problem if you were going to do it
+> yourself?
+
+Read how the loader should work (*BSD documents), get a test kernel,
+write a loader and see if it works.  Possibly on qemu, dprintf helps a
+lot for debugging.
+
+--
+Marco
+
 
 
