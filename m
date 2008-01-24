@@ -1,46 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI0td-0002Xf-AG
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 07:09:29 -0500
+	id 1JI0ws-0005lU-2N
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 07:12:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI0tc-0002Vo-6J
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:09:28 -0500
+	id 1JI0wq-0005jG-93
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:12:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI0ta-0002Sq-Ko
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:09:27 -0500
+	id 1JI0wn-0005fp-Qg
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:12:47 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI0ta-0002Sg-Ha
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:09:26 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JI0ta-0003dr-5K
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:09:26 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JI0tW-0007Jt-Fc
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:09:22 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JI0rs-0000wp-0o
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:07:40 +0100
-Date: Thu, 24 Jan 2008 13:07:40 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI0wn-0005fe-NR
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:12:45 -0500
+Received: from smtp-vbr13.xs4all.nl ([194.109.24.33])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JI0wn-0004JC-9W
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:12:45 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0OCCiFS082793
+	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 13:12:44 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080124120740.GC2249@thorin>
-References: <1201124004.20596.24.camel@solid.paris.klabs.be>
-	<20080123222609.GA29822@thorin>
-	<1201134078.20596.61.camel@solid.paris.klabs.be>
+References: <ca0f59980801111514r7198c934h2b6bafd1465bb4f@mail.gmail.com>
+	<ca0f59980801112145o7dd6de5fy3972092ad201080b@mail.gmail.com>
+	<ca0f59980801140912o56231ba1m370624854d132039@mail.gmail.com>
+	<87d4rssu9h.fsf@xs4all.nl>
+	<ca0f59980801231012y684cc181k712cb423c13d2064@mail.gmail.com>
+	<87r6g7zkx3.fsf@xs4all.nl>
+	<ca0f59980801240402g7b725aa0p463aefa24c95252b@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 24 Jan 2008 13:14:03 +0100
+In-Reply-To: <ca0f59980801240402g7b725aa0p463aefa24c95252b@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Thu, 24 Jan 2008 20:02:26 +0800")
+Message-ID: <87ve5j4e0k.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1201134078.20596.61.camel@solid.paris.klabs.be>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub disk-image builder.
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] PNG image reader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,34 +51,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 12:09:28 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 12:12:49 -0000
 
-On Thu, Jan 24, 2008 at 01:21:18AM +0100, Franklin PIAT wrote:
-> I've just had a look at yesterday's commit, which introduces --overlay.
-> great ! (Debian's Unstable is a few day behind cvs)
-> 
-> Since I wanted to test splashscreen, I needed to put unicode.pff
-> (1480KiB) + a tga image (1200KiB uncompressed)... That's why i came up
-> with hard disk images.
-> 
-> But now, with RLE'd TGA, JPEG and PNG, 2.88MiB floppy should do in most
-> case (I haven't tested it).
+Bean <bean123ch@gmail.com> writes:
 
-Unfrotunately it can't use more than ~600 kiB without overwriting the vga
-region (and others), so this is prevented in grub-mkimage.
+> On Jan 24, 2008 4:29 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+>> Bean <bean123ch@gmail.com> writes:
+>>
+>> > On Jan 23, 2008 6:36 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+>> >> > static grub_uint32_t
+>> >> > grub_png_get_dword (struct grub_png_data *data)
+>> >> > {
+>> >> >   grub_uint32_t r;
+>> >> >
+>> >> >   r = 0;
+>> >>
+>> >> Why this?
+>> >
+>> > just to make sure if grub_file_read fails, this function will return 0.
+>>
+>> It would better to do proper error handling.  This error is never
+>> picked up...  How about:
+>>
+>> static grub_err_t
+>> grub_png_get_dword (struct grub_png_data *data,  grub_uint32_t *val)
+>>
+>>
+>
+> because grub_png_get_byte and grub_png_get_dword appear in many
+> places, checking every call is not efficient. i have added test in
+> critical place to ensure error will be caught. however, if you think
+> strict checking is necessary, i can make the change.
 
-This limitation can be resolved by putting the filesystem at the beginning
-of the device, and moving our code out of the way, just like we do for normal
-boot from hard disk.
+It would be nice, not required.  I don't expect too much problems
+here...
 
-You should be able to do this with grub-install (either on floppy or bigger
-devices).  Does this work for you?
+Perhaps a better approach would be possible to do a check after
+reading a size:
 
--- 
-Robert Millan
+int size = foo();
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Check the size of the file here
+
+while (size--)
+{
+  read pixels;
+}
+
+
+Or just check for grub_errno or so after reading the picture?
+
+--
+Marco
+
 
 
