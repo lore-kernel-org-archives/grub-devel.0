@@ -1,37 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHpqO-0007iU-BL
-	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 19:21:24 -0500
+	id 1JHqmc-0004fI-Ej
+	for mharc-grub-devel@gnu.org; Wed, 23 Jan 2008 20:21:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHpqM-0007g5-7z
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 19:21:22 -0500
+	id 1JHqma-0004cs-GR
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 20:21:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHpqK-0007d3-Fm
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 19:21:20 -0500
+	id 1JHqmY-0004aL-NY
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 20:21:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHpqK-0007cf-9a
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 19:21:20 -0500
-Received: from smtp8-g19.free.fr ([212.27.42.65])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fpiat@bigfoot.com>) id 1JHpqJ-0007g1-QW
-	for grub-devel@gnu.org; Wed, 23 Jan 2008 19:21:20 -0500
-Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 0D90017F520
-	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 01:21:19 +0100 (CET)
-Received: from [192.168.0.20] (klabs.be [82.224.65.140])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id D5C1A17F51D
-	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 01:21:18 +0100 (CET)
-From: Franklin PIAT <fpiat@bigfoot.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080123222609.GA29822@thorin>
-References: <1201124004.20596.24.camel@solid.paris.klabs.be>
-	<20080123222609.GA29822@thorin>
-Content-Type: multipart/mixed; boundary="=-NKG0rW/VSqc7FmGdRDhb"
-Date: Thu, 24 Jan 2008 01:21:18 +0100
-Message-Id: <1201134078.20596.61.camel@solid.paris.klabs.be>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHqmY-0004a0-ID
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 20:21:30 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JHqmY-0001U8-65
+	for grub-devel@gnu.org; Wed, 23 Jan 2008 20:21:30 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JHqmS-0005vm-G0
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 01:21:24 +0000
+Received: from adsl-69-234-179-184.dsl.irvnca.pacbell.net ([69.234.179.184])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 01:21:24 +0000
+Received: from wa1ter by adsl-69-234-179-184.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 01:21:24 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Wed, 23 Jan 2008 17:21:26 -0800
+Organization: none
+Message-ID: <fn8p6c$nhg$1@ger.gmane.org>
+References: <20080119170105.GJ1341@kirkkit.kollasch.net>	<fmtfdf$ano$1@ger.gmane.org>	<ca0f59980801221058u7472148g236121871a0d40db@mail.gmail.com>	<fn7p5q$77r$1@ger.gmane.org>	<ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>	<fn8ga3$urg$1@ger.gmane.org>
+	<20080123235329.GA32503@thorin>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.10.3 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: grub disk-image builder.
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-179-184.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2008012305)
+In-Reply-To: <20080123235329.GA32503@thorin>
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: UFS (FFS) support seems broken in grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,105 +55,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 00:21:22 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 01:21:32 -0000
+
+Robert Millan wrote:
+> On Wed, Jan 23, 2008 at 02:49:55PM -0800, walt wrote:
+>> I recompiled my NetBSD kernel with the MULTIBOOT option enabled, but
+>> I still get a 'magic broken' error when doing 'multiboot /netbsd'.
+>
+> The kernel of NetBSD supports multiboot now?  Or maybe it's referring to
+> something else?
+
+I'm referring to NetBSD-HEAD, not RELEASE.  I'm sure you will understand
+the commit messages better than I do (search for multiboot):
+
+http://cvsweb.netbsd.org/bsdweb.cgi/src/sys/arch/i386/conf/GENERIC
+
+> What's the exact error message?
+
+free magic is broken at 0x5cb60: 0xbb<etc>
+
+>
+>> On FreeBSD I use grub0.95 to load /boot/loader as 'the kernel' and
+>> everything just works.  Using grub2, I can't tell exactly what I am
+>> supposed to use, e.g. insmod, module, or [whatever].  There is no
+>> 'kernel' command any more, right?
+>
+> Someone should write a new loader for that.
+
+Would it be better to add multiboot support to the kernel and eliminate
+/boot/loader?
 
 
---=-NKG0rW/VSqc7FmGdRDhb
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-On Wed, 2008-01-23 at 23:26 +0100, Robert Millan wrote:
-> On Wed, Jan 23, 2008 at 10:33:24PM +0100, Franklin PIAT wrote:
-> > Hello,
-> > 
-> > For my personal needs, i've written a script to build floppy or
-> > hard-disk images.
-> > 
-> > It's very similar to mkgrub-rescue.sh (and slightly based on it),
-> > except the images are formatted. Therefore it's possible to put
-> > a grub.cfg and splash images on it.
-> 
-> It's already possible to put arbitrary files in grub-mkrescue.  Is that
-> what you needed?
-> 
-> If you find that something is missing in grub-mkrescue, I think it's better
-> to get it integrated in the same script rather than providing a collection
-> of utilities.
-I've just had a look at yesterday's commit, which introduces --overlay.
-great ! (Debian's Unstable is a few day behind cvs)
-
-Since I wanted to test splashscreen, I needed to put unicode.pff
-(1480KiB) + a tga image (1200KiB uncompressed)... That's why i came up
-with hard disk images.
-
-But now, with RLE'd TGA, JPEG and PNG, 2.88MiB floppy should do in most
-case (I haven't tested it).
-
-I've attached a patch for "--image-size" option. (it's GPL)
-
-The one feature that one could miss, is the ability to mount and modify
-the image, to easily customize rescue's grub.cfg, from a random
-Operating system that understand fat. -- I don't need that feature.
-
-Franklin
-
-> grub-mkrescue is only aimed at creating floppies (or CD images, although
-> we don't support that too well yet).  For disks or disk-like media, grub-install
-> should work.  Did you find any drawback or limitation in that method?  It's
-> very useful for us that you tell us, since we can't think of every possible
-> use case.
-
-
-
---=-NKG0rW/VSqc7FmGdRDhb
-Content-Disposition: attachment; filename=grub.diff
-Content-Type: text/x-patch; name=grub.diff; charset=utf-8
-Content-Transfer-Encoding: 7bit
-
---- grub-mkrescue.in?revision=1.5-orig	2008-01-24 01:01:13.000000000 +0100
-+++ grub-mkrescue.in?revision=1.5	2008-01-24 01:08:35.000000000 +0100
-@@ -46,6 +46,7 @@
-   --pkglibdir=DIR         use images from directory DIR instead of ${pkglibdir}
-   --grub-mkimage=FILE     use FILE as grub-mkimage
-   --image-type=TYPE       select floppy or cdrom (default)
-+  --image-size=1440       size of the image size (720, 1440 or 2880 KiB).
- 
- grub-mkimage generates a bootable rescue image of the specified type.
- 
-@@ -54,6 +55,7 @@
- }
- 
- image_type=cdrom
-+image_size=1440
- input_dir=${pkglibdir}
- grub_mkimage=grub-mkimage
- 
-@@ -82,6 +84,14 @@
-             echo "Unknown image type \`$image_type'" 1>&2
-             exit 1 ;;
-         esac ;;
-+    --image-size=*)
-+    	image_size=`echo "$option" | sed 's/--image-size=//'`
-+        case "$image_size" in
-+          720|1440|2880) ;;
-+          *)
-+            echo "Invalid image size \`$image_size'" 1>&2
-+            exit 1 ;;
-+        esac ;;
-     -*)
- 	echo "Unrecognized option \`$option'" 1>&2
- 	usage
-@@ -125,7 +135,7 @@
- core_img=`mktemp`
- ${grub_mkimage} -d ${input_dir}/ -m ${memdisk_img} -o ${core_img} memdisk cpio biosdisk ${modules}
- rm -f ${memdisk_img}
--cat ${input_dir}/boot.img ${core_img} /dev/zero | dd bs=1024 count=1440 > $floppy_image
-+cat ${input_dir}/boot.img ${core_img} /dev/zero | dd bs=1024 count=${image_size} > $floppy_image
- rm -f ${core_img}
- 
- if [ "x${image_type}" = "xfloppy" ] ; then
-
---=-NKG0rW/VSqc7FmGdRDhb--
 
 
 
