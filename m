@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI9rf-0000xS-R9
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 16:44:03 -0500
+	id 1JIA7L-0000wW-Q2
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 17:00:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI9rd-0000va-NI
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 16:44:01 -0500
+	id 1JIA7K-0000vp-0Q
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 17:00:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI9rb-0000uH-Q6
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 16:44:01 -0500
+	id 1JIA7I-0000uk-17
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 17:00:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI9rb-0000u8-KS
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 16:43:59 -0500
-Received: from nz-out-0506.google.com ([64.233.162.232])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <oleg.strikov@gmail.com>) id 1JI9rb-0000ef-9P
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 16:43:59 -0500
-Received: by nz-out-0506.google.com with SMTP id f1so309616nzc.21
-	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 13:43:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=1iQjy8J+TuQlSZfx9+uR9ICIrAtzPzCPF87aqe9L0qU=;
-	b=xNsU80iU5w8+DMSgJHXdQewExEd0NmlKSynaPj91RyWu594bCfoP77lVODe6u0y1v1Yefy0RjIGh5xcd6RqRWptMo84haefrTGji9mrSEFA03p04QaB0pClW8TMrMZwPrJud0auJrlI10YEMIfgP7chLnmUOCIOsTniKu4MPVSs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=cTicr1bdEnY+hUnJv8BqCJeq4eWy3AqDGOpNXMRtG2qInGwseldBu9aDRoU64Fn/w73LwJparkGEPbB7YzHZFIzS9vo8UMMoGFOs/7kupDdASdsHEUDNBGC676w8N+pQWel3BmTnD9OemfInPjUUFV+1PlDkvHYuICZ/QO18rig=
-Received: by 10.114.202.15 with SMTP id z15mr1364177waf.72.1201211037725;
-	Thu, 24 Jan 2008 13:43:57 -0800 (PST)
-Received: by 10.114.254.10 with HTTP; Thu, 24 Jan 2008 13:43:57 -0800 (PST)
-Message-ID: <94a0ccbc0801241343p75ec7033h1ddb9d819163f846@mail.gmail.com>
-Date: Thu, 24 Jan 2008 21:43:57 +0000
-From: "Oleg Strikov" <oleg.strikov@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JIA7H-0000ub-Nv
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 17:00:11 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JIA7H-0003yv-A5
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 17:00:11 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JIA5B-0008PX-PY
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 22:58:03 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JIA2n-0007N9-3u
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 22:55:33 +0100
+Date: Thu, 24 Jan 2008 22:55:33 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080124215533.GA28302@thorin>
+References: <20080123104737.GA24943@thorin>
+	<200801240940.31521.okuji@enbug.org> <20080124123909.GF2249@thorin>
+	<200801242226.48948.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_42141_25531406.1201211037717"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: /kern/file.c BUG
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <200801242226.48948.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] use at_keyboard.c on i386-ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,52 +53,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 21:44:02 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 22:00:14 -0000
 
-------=_Part_42141_25531406.1201211037717
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Thu, Jan 24, 2008 at 10:26:48PM +0100, Yoshinori K. Okuji wrote:
+> On Thursday 24 January 2008 13:39, Robert Millan wrote:
+> > So perhaps it's a good idea to release 1.96 with known regressions after
+> > all.
+> 
+> I think that would be a nicer approach at this stage. Anyway, nobody expects 
+> that GRUB 2 is rock-solid (am I wrong?),
 
-On Jan 24, 2008 9:42 PM, Oleg Strikov <oleg.strikov@gmail.com> wrote:
+Not yet.  But in Debian, we plan to start stabilizing on March (we expect to
+make GRUB 2 the default in unstable by then).
 
->
-> >> Previous behavior was working correctly. You have to handle
-> > >> errorcodes
-> > >> at some point and that means when error is handled it is zeroed (or
-> > >> GRUB_ERR_NONE). So code is in callee where that loop was.
-> >
-> > >I suggest that we never set grub_errno to 0 (except the
-> > initialization).
-> > >That would match the standard errno behavior:
-> >
-> > >http://www.opengroup.org/onlinepubs/009695399/functions/errno.html
-> > <http://www.opengroup.org/onlinepubs/009695399/functions/errno.html>
-> >
-> > >--
-> > >Regards,
-> > >Pavel Roskin
->
->
-> But is it correct to check and handle  errno in some `library` function
-> (now we do) ?  I CAN, but i do not have to examine  errno after each
-> non-error-free call; is it right?
->
->
+-- 
+Robert Millan
 
-------=_Part_42141_25531406.1201211037717
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-On Jan 24, 2008 9:42 PM, Oleg Strikov &lt;<a href="mailto:oleg.strikov@gmail.com">oleg.strikov@gmail.com</a>&gt; wrote:<br><div class="gmail_quote"><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
-<br><div class="gmail_quote"><div class="Ih2E3d"><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">&gt;&gt; Previous behavior was working correctly. You have to handle
-<br>&gt;&gt; errorcodes<br>&gt;&gt; at some point and that means when error is handled it is zeroed (or<br>&gt;&gt; GRUB_ERR_NONE). So code is in callee where that loop was.<br><br>&gt;I suggest that we never set grub_errno to 0 (except the initialization).
-<br>&gt;That would match the standard errno behavior:<br><br><a href="http://www.opengroup.org/onlinepubs/009695399/functions/errno.html" target="_blank">&gt;http://www.opengroup.org/onlinepubs/009695399/functions/errno.html
-</a><br><br>&gt;--<br>&gt;Regards,<br>&gt;Pavel Roskin</blockquote></div><div><br>But is it correct to check and handle&nbsp; errno in some `library` function (now we do) ?&nbsp; I CAN, but i do not have to examine&nbsp; errno after each non-error-free call; is it right?
-<br></div></div><br>
-</blockquote></div><br>
-
-------=_Part_42141_25531406.1201211037717--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
