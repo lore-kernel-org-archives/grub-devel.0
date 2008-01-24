@@ -1,41 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHzw9-0002cm-Rv
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 06:08:02 -0500
+	id 1JI0MS-0008PQ-TQ
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 06:35:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHzw7-0002c5-Si
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:07:59 -0500
+	id 1JI0MR-0008P7-64
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:35:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHzw6-0002bt-7Y
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:07:59 -0500
+	id 1JI0MP-0008OI-Ec
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:35:10 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHzw6-0002bq-3q
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:07:58 -0500
-Received: from klabs.be ([82.224.65.140] helo=slxmrml1.dmz1.klabs.be)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI0MP-0008OB-0w
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:35:09 -0500
+Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <fpiat@bigfoot.com>) id 1JHzw5-0004RT-JV
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:07:57 -0500
-Received: from [192.168.0.33] (helo=www.klabs.be)
-	by slxmrml1.dmz1.klabs.be with esmtp (Exim 4.63)
-	(envelope-from <fpiat@bigfoot.com>) id 1JHzw3-0000lS-DD
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 12:07:55 +0100
-Received: from 195.182.17.33 (SquirrelMail authenticated user fpiat)
-	by www.klabs.be with HTTP; Thu, 24 Jan 2008 12:07:55 +0100 (CET)
-Message-ID: <41627.195.182.17.33.1201172875.squirrel@www.klabs.be>
-In-Reply-To: <200801241005.05806.okuji@enbug.org>
-References: <1201037771.6688.2.camel@solid.paris.klabs.be>
-	<1201125050.20596.29.camel@solid.paris.klabs.be>
-	<20080123222741.GB29822@thorin> <200801241005.05806.okuji@enbug.org>
-Date: Thu, 24 Jan 2008 12:07:55 +0100 (CET)
-From: "Franklin PIAT" <fpiat@bigfoot.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.4.9a
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JI0MO-0002ym-HV
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:35:08 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JI0MF-0007IR-1Z
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 12:35:02 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JI0K4-0000eS-Nh
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 12:32:44 +0100
+Date: Thu, 24 Jan 2008 12:32:44 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080124113244.GA2249@thorin>
+References: <20080122135757.GA11484@thorin> <873asoudkm.fsf@xs4all.nl>
+	<ca0f59980801230818r7978a084o8c75de8ff6269795@mail.gmail.com>
+	<ca0f59980801231101k146c19e8g3a305a20f6b630a2@mail.gmail.com>
+	<20080123191449.GB15742@thorin>
+	<ca0f59980801231124u3f01c4fbv9eaf53f11cf4b358@mail.gmail.com>
+	<20080123201534.GA25534@thorin>
+	<ca0f59980801231304q41a25f54q4db1bafa20a2ceab@mail.gmail.com>
+	<20080123211506.GA27338@thorin>
+	<ca0f59980801231940t114abdd9kbee2beb603c04e2b@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Priority: 3 (Normal)
-Importance: Normal
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: grub manpages...
+In-Reply-To: <ca0f59980801231940t114abdd9kbee2beb603c04e2b@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] memdisk plus lnxboot extension
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,37 +59,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 11:08:00 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 11:35:11 -0000
 
-On Thu, January 24, 2008 10:05, Yoshinori K. Okuji wrote:
-> On Wednesday 23 January 2008 23:27, Robert Millan wrote:
->> On Wed, Jan 23, 2008 at 10:50:50PM +0100, Franklin PIAT wrote:
->> > Hello,
->> >
->> > I've started more manpages :
-[..]
->> > What would be your preferred file format ?
-> Info is mandantory to be fully compatible with the GNU Coding Standards.
-> And, Info is very convenient to write detailed information, such as a
-> tutorial.
-I personnaly don't like info (actually, I never fount a proper info
-browser). However I'm willing to do what you prefer.
+On Thu, Jan 24, 2008 at 11:40:25AM +0800, Bean wrote:
+> On Jan 24, 2008 5:15 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> >
+> > On Thu, Jan 24, 2008 at 05:04:56AM +0800, Bean wrote:
+> > > On Jan 24, 2008 4:15 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> > > > The region where memdisk is normally put has no size limit, only the core
+> > > > image itself does.  Why not load it at the same address?
+> > >
+> > > I just check, the lzo decompression will overwrite the area, so we
+> > > can't copy initrd there.
+> >
+> > So where does your code copy it?
+> 
+> currently, i don't copy it. i save the initrd address to variable
+> grub_memdisk_image_addr, which is then used by grub_arch_memdisk_addr
+> to locate the memdisk.
 
-> So having a manual in Info format is a must.
-Fine.
+Sorry, my question was confusing;  what I meant is, where is it located when
+core.img is started.  But Just checked in our Linux loader, and it seems to be
+at a very high address.
 
-> Manpages are convenient for quick references. Of course, they are good
-> to have. However, maintaining two separate manuals is a pain. That was
-> why GRUB Legacy simply used automatically generated manpages.
-I guess we can do it again.
+However, a very high address doesn't garantee that it won't be overwritten by
+lzo decompression, just makes it less likely.
 
-> So, I accept manually written manpages, only if someone is going to
-> maintain them seriously for a long, long time (years).
-I'm not planning to maintain grub infopages for long time. I'll try
-to keep up-to-date until it gets stable (hopefully not much more than a
-year ;).
+Overall, this is why I don't like having to stick to a particular boot
+mechanism.  If our goal is overcome the size limit in memdisk, why not design
+the boot mechanism ourselves?
 
-Franklin
+-- 
+Robert Millan
 
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
