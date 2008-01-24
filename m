@@ -1,44 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI0ws-0005lU-2N
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 07:12:50 -0500
+	id 1JI18p-0003dt-AT
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 07:25:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI0wq-0005jG-93
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:12:48 -0500
+	id 1JI18n-0003ac-As
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:25:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI0wn-0005fp-Qg
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:12:47 -0500
+	id 1JI18l-0003YI-CW
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:25:08 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI0wn-0005fe-NR
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:12:45 -0500
-Received: from smtp-vbr13.xs4all.nl ([194.109.24.33])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JI0wn-0004JC-9W
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:12:45 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0OCCiFS082793
-	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 13:12:44 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980801111514r7198c934h2b6bafd1465bb4f@mail.gmail.com>
-	<ca0f59980801112145o7dd6de5fy3972092ad201080b@mail.gmail.com>
-	<ca0f59980801140912o56231ba1m370624854d132039@mail.gmail.com>
-	<87d4rssu9h.fsf@xs4all.nl>
-	<ca0f59980801231012y684cc181k712cb423c13d2064@mail.gmail.com>
-	<87r6g7zkx3.fsf@xs4all.nl>
-	<ca0f59980801240402g7b725aa0p463aefa24c95252b@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 24 Jan 2008 13:14:03 +0100
-In-Reply-To: <ca0f59980801240402g7b725aa0p463aefa24c95252b@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Thu, 24 Jan 2008 20:02:26 +0800")
-Message-ID: <87ve5j4e0k.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI18l-0003Y5-8e
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:25:07 -0500
+Received: from mx1.rz.ruhr-uni-bochum.de ([134.147.32.86])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <greffrath@leat.rub.de>) id 1JI18k-0007Fc-Fa
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 07:25:07 -0500
+X-Queued: (qmail 25192 invoked by uid 281); 24 Jan 2008 12:25:04 -0000
+X-Qmailscanner: from 134.147.252.214 by mx1.rz.ruhr-uni-bochum.de
+	(envelope-from <greffrath@leat.rub.de>,
+	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
+	Clear:RC:1(134.147.252.214):. 
+	Processed in 0.657184 secs); 24 Jan 2008 12:25:04 -0000
+Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
+	by mx1.rz.ruhr-uni-bochum.de with SMTP; 24 Jan 2008 12:25:03 -0000
+Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
+	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
+	with ESMTP id m0OCTD1l018466; Thu, 24 Jan 2008 13:29:13 +0100
+Message-ID: <479883AD.6060005@leat.rub.de>
+Date: Thu, 24 Jan 2008 13:25:17 +0100
+From: Fabian Greffrath <greffrath@leat.rub.de>
+User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] PNG image reader
+To: grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="------------000804070605070903080609"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Cc: 461442@bugs.debian.org
+Subject: please add support for os-prober to detect other OSes in update-grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,58 +47,131 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 12:12:49 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 12:25:09 -0000
 
-Bean <bean123ch@gmail.com> writes:
+This is a multi-part message in MIME format.
+--------------000804070605070903080609
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> On Jan 24, 2008 4:29 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
->> Bean <bean123ch@gmail.com> writes:
->>
->> > On Jan 23, 2008 6:36 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
->> >> > static grub_uint32_t
->> >> > grub_png_get_dword (struct grub_png_data *data)
->> >> > {
->> >> >   grub_uint32_t r;
->> >> >
->> >> >   r = 0;
->> >>
->> >> Why this?
->> >
->> > just to make sure if grub_file_read fails, this function will return 0.
->>
->> It would better to do proper error handling.  This error is never
->> picked up...  How about:
->>
->> static grub_err_t
->> grub_png_get_dword (struct grub_png_data *data,  grub_uint32_t *val)
->>
->>
->
-> because grub_png_get_byte and grub_png_get_dword appear in many
-> places, checking every call is not efficient. i have added test in
-> critical place to ensure error will be caught. however, if you think
-> strict checking is necessary, i can make the change.
+Dear GRUB-developers,
 
-It would be nice, not required.  I don't expect too much problems
-here...
+I recently had a discussion with the GRUB-maintainers in Debian if it 
+will be possible to add other (maybe proprietary, preinstalled) OSes to 
+the GRUB boot menu when update-grub is run [1]. This happens 
+automatically when Debian is installed (via the Debian-Installer) using 
+a tool called 'os-prober'. This tool mounts all possible partitions and 
+reports if it finds an OS on these partitions. This means it should be 
+possible to run 'os-prober' and interpret it's output to generate 
+further GRUB menu entries every time update-grub is started. For this 
+purpose, please find my approach for an /etc/grub.d/30_os-prober script 
+attached. It is only 1.5 kB, tab-indented and full of comments and 
+paranoid tests. If it is considered usefull, though, I'd like to hand it 
+over (including copyright!) to the GRUB-developers.
 
-Perhaps a better approach would be possible to do a check after
-reading a size:
+At the moment there is still one problem left: os-prober returns the 
+partition on which it finds the OS as a system device name, e.g. 
+/dev/hda2. At the moment, GRUB does not provide an (easy) way to 
+translate these into GRUB drives, e.g. (hd0,1). This is why I allready 
+requested such a feature on this list [2].
+Another problem (or: missing feature) is, that at the moment my script 
+can only add chainloaded OSes to grub.cfg. To add kernels like Linux or 
+HURD it is necessary to mount these partitions again to find out exactly 
+where the kernel and initrd images reside. This is something I want to 
+avoid, because the partitions have allready been mounted by os-prober 
+and I don't want to duplicate it's code for this purpose. Maybe 
+os-prober could be modified to be more verbose in such cases and report 
+the entire path to the images.
 
-int size = foo();
+You may consider this a very Debian specific problem/feature, but I 
+believe once os-prober finds more attention by other Linux distributions 
+it will provide a very valuable means to automatically detect other OSes 
+and add them to the boot menu.
 
-Check the size of the file here
+Cheers,
+Fabian
 
-while (size--)
-{
-  read pixels;
+[1] http://bugs.debian.org/461442
+[2] http://lists.gnu.org/archive/html/grub-devel/2008-01/msg00446.html
+http://bugs.debian.org/462218
+
+-- 
+Dipl.-Phys. Fabian Greffrath
+
+Ruhr-Universität Bochum
+Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)
+Universitätsstr. 150, IB 3/134
+D-44780 Bochum
+
+Telefon: +49 (0)234 / 32-26334
+Fax:     +49 (0)234 / 32-14227
+E-Mail:  greffrath@leat.ruhr-uni-bochum.de
+
+
+--------------000804070605070903080609
+Content-Type: text/plain;
+ name="30_os-prober"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="30_os-prober"
+
+#! /bin/sh -e
+
+# update-grub helper script.
+# <insert copyright and license blurb here>
+
+if [ -x "`which os-prober 2>/dev/null`" ] ; then
+	# os-prober output contains the partition and the name, a label and
+	# a boot keyword, separated by colons (:) for each detected OS.
+	# It may contain space characters and linebreaks,
+	# e.g. "/dev/hda2:Windows XP Professional:Windows:chain".
+	# Convert space characters to underscores and linebreaks to spaces.
+	RESULT="`os-prober | tr ' ' '_' | tr '\n' ' '`"
+fi
+
+if [ "x${RESULT}" != "x" ] ; then
+	for OS in "${RESULT}" ; do
+		# e.g. "/dev/hda2:Windows_XP_Professional:Windows:chain"
+		PARTITION="`echo ${OS} | cut -d ':' -f 1`"
+		LONGNAME="`echo ${OS} | cut -d ':' -f 2 | tr '_' ' '`"
+		LABEL="`echo ${OS} | cut -d ':' -f 3`"
+		BOOT="`echo ${OS} | cut -d ':' -f 4`"
+
+		if [ "x${LONGNAME}" = "x" ] ; then
+			# is this likely to happen?
+			LONGNAME="${LABEL}"
+		fi
+
+		case "${BOOT}" in
+			chain)
+				echo "Found ${LONGNAME} on ${PARTITION}" >&2
+				if [ -x "`which grub-probe 2>/dev/null`" ] ; then
+					# need to convert partition device to GRUB drive here!
+					GRUB_DEVICE="`grub-probe --something ${PARTITION}`"
+					cat << EOF
+menuentry "${LONGNAME} (on ${PARTITION})" {
+	set root=${GRUB_DEVICE}
+	chainloader +1
 }
+EOF
+				else # wtf?!
+					echo "  Error: Missing grub-probe!" >&2
+				fi
+			;;
+			macos|macosx)
+				# can't macos* also be chainloaded?
+			;;
+			hurd|linux)
+				# other Linux/HURD-Systems are not (yet) supported
+				# with the given output of os-prober
+			;;
+			*)
+				# is it possible to reach here?
+			;;
+		esac
+	done
+fi
 
-
-Or just check for grub_errno or so after reading the picture?
-
---
-Marco
-
+--------------000804070605070903080609--
 
 
