@@ -1,39 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JHzAU-0002gp-45
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 05:18:46 -0500
+	id 1JHzw9-0002cm-Rv
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 06:08:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JHzAR-0002ga-SL
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 05:18:43 -0500
+	id 1JHzw7-0002c5-Si
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:07:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JHzAQ-0002fy-10
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 05:18:43 -0500
+	id 1JHzw6-0002bt-7Y
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:07:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JHzAP-0002fv-Jj
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 05:18:41 -0500
-Received: from smtp-vbr9.xs4all.nl ([194.109.24.29])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JHzAO-0005X8-Uj
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 05:18:41 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0OAIdfq045822
-	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 11:18:40 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1201124004.20596.24.camel@solid.paris.klabs.be>
-	<20080123222609.GA29822@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 24 Jan 2008 11:19:58 +0100
-In-Reply-To: <20080123222609.GA29822@thorin> (Robert Millan's message of "Wed, 
-	23 Jan 2008 23:26:09 +0100")
-Message-ID: <87sl0ny181.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JHzw6-0002bq-3q
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:07:58 -0500
+Received: from klabs.be ([82.224.65.140] helo=slxmrml1.dmz1.klabs.be)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <fpiat@bigfoot.com>) id 1JHzw5-0004RT-JV
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 06:07:57 -0500
+Received: from [192.168.0.33] (helo=www.klabs.be)
+	by slxmrml1.dmz1.klabs.be with esmtp (Exim 4.63)
+	(envelope-from <fpiat@bigfoot.com>) id 1JHzw3-0000lS-DD
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 12:07:55 +0100
+Received: from 195.182.17.33 (SquirrelMail authenticated user fpiat)
+	by www.klabs.be with HTTP; Thu, 24 Jan 2008 12:07:55 +0100 (CET)
+Message-ID: <41627.195.182.17.33.1201172875.squirrel@www.klabs.be>
+In-Reply-To: <200801241005.05806.okuji@enbug.org>
+References: <1201037771.6688.2.camel@solid.paris.klabs.be>
+	<1201125050.20596.29.camel@solid.paris.klabs.be>
+	<20080123222741.GB29822@thorin> <200801241005.05806.okuji@enbug.org>
+Date: Thu, 24 Jan 2008 12:07:55 +0100 (CET)
+From: "Franklin PIAT" <fpiat@bigfoot.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.4.9a
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: grub disk-image builder.
+Content-Type: text/plain;charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
+X-Priority: 3 (Normal)
+Importance: Normal
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: grub manpages...
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,39 +48,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 10:18:44 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 11:08:00 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+On Thu, January 24, 2008 10:05, Yoshinori K. Okuji wrote:
+> On Wednesday 23 January 2008 23:27, Robert Millan wrote:
+>> On Wed, Jan 23, 2008 at 10:50:50PM +0100, Franklin PIAT wrote:
+>> > Hello,
+>> >
+>> > I've started more manpages :
+[..]
+>> > What would be your preferred file format ?
+> Info is mandantory to be fully compatible with the GNU Coding Standards.
+> And, Info is very convenient to write detailed information, such as a
+> tutorial.
+I personnaly don't like info (actually, I never fount a proper info
+browser). However I'm willing to do what you prefer.
 
-> On Wed, Jan 23, 2008 at 10:33:24PM +0100, Franklin PIAT wrote:
->> Hello,
->> 
->> For my personal needs, i've written a script to build floppy or
->> hard-disk images.
->> 
->> It's very similar to mkgrub-rescue.sh (and slightly based on it),
->> except the images are formatted. Therefore it's possible to put
->> a grub.cfg and splash images on it.
->
-> It's already possible to put arbitrary files in grub-mkrescue.  Is that
-> what you needed?
->
-> If you find that something is missing in grub-mkrescue, I think it's better
-> to get it integrated in the same script rather than providing a collection
-> of utilities.
->
-> grub-mkrescue is only aimed at creating floppies (or CD images, although
-> we don't support that too well yet).  For disks or disk-like media, grub-install
-> should work.  Did you find any drawback or limitation in that method?  It's
-> very useful for us that you tell us, since we can't think of every possible
-> use case.
+> So having a manual in Info format is a must.
+Fine.
 
-It would be useful, for testing, if grub-mkrescue can make a floppy/hd
-image with a filesystem on it.  IIRC it can't make hd images yet,
-right?
+> Manpages are convenient for quick references. Of course, they are good
+> to have. However, maintaining two separate manuals is a pain. That was
+> why GRUB Legacy simply used automatically generated manpages.
+I guess we can do it again.
 
---
-Marco
+> So, I accept manually written manpages, only if someone is going to
+> maintain them seriously for a long, long time (years).
+I'm not planning to maintain grub infopages for long time. I'll try
+to keep up-to-date until it gets stable (hopefully not much more than a
+year ;).
+
+Franklin
 
 
 
