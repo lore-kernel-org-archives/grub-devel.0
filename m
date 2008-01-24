@@ -1,43 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI6bG-0006lU-1K
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 13:14:54 -0500
+	id 1JI6i9-0002ee-Ik
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 13:22:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI6bD-0006lE-GQ
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:14:51 -0500
+	id 1JI6i8-0002dZ-Mb
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:22:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI6bA-0006io-Lk
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:14:50 -0500
+	id 1JI6i7-0002bW-8R
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:22:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI6bA-0006ik-Ff
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:14:48 -0500
-Received: from smtp-vbr5.xs4all.nl ([194.109.24.25])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JI6bA-0000AL-2k
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:14:48 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0OIEjKA031017
-	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 19:14:47 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI6i6-0002bK-Ts
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:21:58 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JI6i6-0001zZ-Kf
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:21:58 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JI6hr-000884-8u
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 19:21:45 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JI6fZ-0005fz-QX
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 19:19:21 +0100
+Date: Thu, 24 Jan 2008 19:19:21 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080124181921.GA21763@thorin>
 References: <20080119170105.GJ1341@kirkkit.kollasch.net>
 	<fmtfdf$ano$1@ger.gmane.org>
 	<ca0f59980801221058u7472148g236121871a0d40db@mail.gmail.com>
 	<fn7p5q$77r$1@ger.gmane.org>
 	<ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
 	<fn8ga3$urg$1@ger.gmane.org> <87myqvzkqk.fsf@xs4all.nl>
-	<fna6pi$jlr$1@ger.gmane.org>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 24 Jan 2008 19:16:06 +0100
-In-Reply-To: <fna6pi$jlr$1@ger.gmane.org> (wa1ter@myrealbox.com's message of
-	"Thu, 24 Jan 2008 06:20:07 -0800")
-Message-ID: <87ejc73x95.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	<fna6pi$jlr$1@ger.gmane.org> <87ejc73x95.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <87ejc73x95.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: UFS (FFS) support seems broken in grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,39 +57,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 18:14:52 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 18:22:01 -0000
 
-walt <wa1ter@myrealbox.com> writes:
+On Thu, Jan 24, 2008 at 07:16:06PM +0100, Marco Gerards wrote:
+> 
+> The error cannot be found in the sourcecode.  Can you provide the
+> *exact* error?  Providing a kernel might help as well.
 
-> Marco Gerards wrote:
->> walt<wa1ter@myrealbox.com>  writes:
->>
-> ...
->>> I recompiled my NetBSD kernel with the MULTIBOOT option enabled, but
->>> I still get a 'magic broken' error when doing 'multiboot /netbsd'.
->
->> Can it be loaded from GRUB Legacy using its multiboot capabilities?
->
-> Yes!
+He did:  "free magic is broken at 0x5cb60: 0xbb<etc>"
 
-The error cannot be found in the sourcecode.  Can you provide the
-*exact* error?  Providing a kernel might help as well.
+Memory corruption, it seems.
 
->> Do you want to work on a loader for BSD?  That would be the ideal
->> solution and a nice opportunity for you to learn :-)
->
-> Sure, but don't expect very much :o)  We know that grub legacy can
-> boot NetBSD, so maybe I can get grub2 to do the same.  Debugging
-> a free-standing program like grub is something I've never tried.
-> How would you approach the problem if you were going to do it
-> yourself?
+> Read how the loader should work (*BSD documents), get a test kernel,
+> write a loader and see if it works.  Possibly on qemu, dprintf helps a
+> lot for debugging.
 
-Read how the loader should work (*BSD documents), get a test kernel,
-write a loader and see if it works.  Possibly on qemu, dprintf helps a
-lot for debugging.
+Actually, it's a multiboot image.  I tested it with GRUB Legacy:
 
---
-Marco
+  http://people.debian.org/~rmh/grub/multiboot_netbsd.gz
 
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
