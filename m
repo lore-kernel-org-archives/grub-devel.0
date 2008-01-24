@@ -1,50 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI6i9-0002ee-Ik
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 13:22:01 -0500
+	id 1JI6uC-0000xp-Aq
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 13:34:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI6i8-0002dZ-Mb
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:22:00 -0500
+	id 1JI6uA-0000xL-Ez
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:34:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI6i7-0002bW-8R
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:22:00 -0500
+	id 1JI6u8-0000x1-HP
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:34:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI6i6-0002bK-Ts
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:21:58 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JI6i6-0001zZ-Kf
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:21:58 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JI6hr-000884-8u
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 19:21:45 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JI6fZ-0005fz-QX
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 19:19:21 +0100
-Date: Thu, 24 Jan 2008 19:19:21 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI6u8-0000wy-Cp
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:34:24 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JI6u8-0005ax-1w
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 13:34:24 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 24 Jan 2008 13:34:22 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id B40CB618FE1
+	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 13:34:22 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080124181921.GA21763@thorin>
-References: <20080119170105.GJ1341@kirkkit.kollasch.net>
-	<fmtfdf$ano$1@ger.gmane.org>
-	<ca0f59980801221058u7472148g236121871a0d40db@mail.gmail.com>
-	<fn7p5q$77r$1@ger.gmane.org>
-	<ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
-	<fn8ga3$urg$1@ger.gmane.org> <87myqvzkqk.fsf@xs4all.nl>
-	<fna6pi$jlr$1@ger.gmane.org> <87ejc73x95.fsf@xs4all.nl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+In-Reply-To: <4798D42E.7030506@nic.fi>
+References: <94a0ccbc0801231500g752f72acodc37c733726d8919@mail.gmail.com>
+	<20080124000544.GB32503@thorin>  <4798D42E.7030506@nic.fi>
+Content-Type: text/plain; charset=ISO-8859-1
+Date: Thu, 24 Jan 2008 13:34:22 -0500
+Message-Id: <1201199662.19286.4.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <87ejc73x95.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: UFS (FFS) support seems broken in grub2
+Subject: Re: /kern/file.c BUG
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,30 +46,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 18:22:01 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 18:34:26 -0000
 
-On Thu, Jan 24, 2008 at 07:16:06PM +0100, Marco Gerards wrote:
-> 
-> The error cannot be found in the sourcecode.  Can you provide the
-> *exact* error?  Providing a kernel might help as well.
+On Thu, 2008-01-24 at 20:08 +0200, Vesa J‰‰skel‰inen wrote:
 
-He did:  "free magic is broken at 0x5cb60: 0xbb<etc>"
+> Previous behavior was working correctly. You have to handle
+> errorcodes 
+> at some point and that means when error is handled it is zeroed (or 
+> GRUB_ERR_NONE). So code is in callee where that loop was.
 
-Memory corruption, it seems.
+I suggest that we never set grub_errno to 0 (except the initialization).
+That would match the standard errno behavior:
 
-> Read how the loader should work (*BSD documents), get a test kernel,
-> write a loader and see if it works.  Possibly on qemu, dprintf helps a
-> lot for debugging.
-
-Actually, it's a multiboot image.  I tested it with GRUB Legacy:
-
-  http://people.debian.org/~rmh/grub/multiboot_netbsd.gz
+http://www.opengroup.org/onlinepubs/009695399/functions/errno.html
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call‚Ä¶ if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
