@@ -1,39 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JI4ec-0001jv-2o
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 11:10:14 -0500
+	id 1JI5FP-0004si-PT
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 11:48:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JI4ea-0001it-4r
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 11:10:12 -0500
+	id 1JI5FO-0004sV-Ix
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 11:48:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JI4eX-0001iE-J9
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 11:10:10 -0500
+	id 1JI5FN-0004sE-30
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 11:48:14 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JI4eX-0001iB-Dn
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 11:10:09 -0500
-Received: from smtp-vbr4.xs4all.nl ([194.109.24.24])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JI4eX-000570-E9
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 11:10:09 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr4.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0OGA7s5054074
-	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 17:10:08 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080123183004.GA19087@via.ecp.fr>
-	<ca0f59980801240754x2c2eb506tb3db77c6430892cb@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 24 Jan 2008 17:11:27 +0100
-In-Reply-To: <ca0f59980801240754x2c2eb506tb3db77c6430892cb@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Thu, 24 Jan 2008 23:54:17 +0800")
-Message-ID: <87myqv430w.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Incomplete file listing with reiserfs partition
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JI5FM-0004sB-Sq
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 11:48:12 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JI5FM-00063l-Sy
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 11:48:13 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JI5FH-00072E-Fo
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 16:48:07 +0000
+Received: from adsl-69-234-209-26.dsl.irvnca.pacbell.net ([69.234.209.26])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 16:48:07 +0000
+Received: from wa1ter by adsl-69-234-209-26.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 16:48:07 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Thu, 24 Jan 2008 08:47:52 -0800
+Organization: gmane
+Message-ID: <1201193272.334.2.camel@k9.localnet>
+References: <20080119170105.GJ1341@kirkkit.kollasch.net>
+	<fmtfdf$ano$1@ger.gmane.org>
+	<ca0f59980801221058u7472148g236121871a0d40db@mail.gmail.com>
+	<fn7p5q$77r$1@ger.gmane.org>
+	<ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
+	<fn8ga3$urg$1@ger.gmane.org> <87myqvzkqk.fsf@xs4all.nl>
+	<fna6pi$jlr$1@ger.gmane.org> <20080124143306.GB8248@thorin>
+	<20080124145317.GA9385@thorin>
+Mime-Version: 1.0
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-209-26.dsl.irvnca.pacbell.net
+In-Reply-To: <20080124145317.GA9385@thorin>
+X-Mailer: Evolution 2.12.3 
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: booting kernel of NetBSD (Re: UFS (FFS) support seems broken
+	in grub2)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,39 +62,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 16:10:12 -0000
+X-List-Received-Date: Thu, 24 Jan 2008 16:48:14 -0000
 
-Bean <bean123ch@gmail.com> writes:
 
-> On Jan 24, 2008 2:30 AM, Antoine Cellerier <dionoea+grub@via.ecp.fr> wrote:
->> Hello,
->>
->> I've been trying to use grub2 with a reiserfs partition and noticed that
->> it couldn't find all my files and folders. nyu and marco_g on IRC
->> suggested that I send a small test case. So here it comes.
->>
->> The attached disk-image.bz2 file is a 100 MB reiserfs partition with
->> folders 1, 2, 3, etc up to 199. When listing the folders in grub-emu
->> using ls (hd1)/ it only lists folders up to 163.
->>
->>   grub> ls (hd1)/164
->>   error: file not found
->>
->> Thanks for your help,
->>
->> (Looks like the first version of the email with the attached diskimage
->> didn't make it, so here it is:
->> http://people.videolan.org/~dionoea/disk-image.bz2 . It's only 57KB
->> compressed)
->
-> i can see the problem here. grub_reiserfs_iterate_dir only enum items
-> in a block. when the items span over a block, the rest will be lost.
+On Thu, 2008-01-24 at 15:53 +0100, Robert Millan wrote:
+> Btw, if you put that kernel image somewhere, chances are higher that someone
+> gives it a try...
 
-Are you able to fix this?  This is one of the most important missing
-features.
+http://rapidshare.com/files/86269193/netbsd.html
 
---
-Marco
+grub2 will certainly get fixed faster if one of you does the fixing :o)
+
+
 
 
 
