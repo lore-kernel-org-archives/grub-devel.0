@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JIXVh-0005ia-Cr
-	for mharc-grub-devel@gnu.org; Fri, 25 Jan 2008 17:58:57 -0500
+	id 1JIYRS-0005BM-Gc
+	for mharc-grub-devel@gnu.org; Fri, 25 Jan 2008 18:58:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JIXVf-0005gB-Vc
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 17:58:56 -0500
+	id 1JIYRQ-0005BH-9R
+	for grub-devel@gnu.org; Fri, 25 Jan 2008 18:58:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JIXVe-0005dc-6O
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 17:58:55 -0500
+	id 1JIYRN-0005B5-Ul
+	for grub-devel@gnu.org; Fri, 25 Jan 2008 18:58:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JIXVe-0005dU-2E
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 17:58:54 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JIYRN-0005B2-Ox
+	for grub-devel@gnu.org; Fri, 25 Jan 2008 18:58:33 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JIXVd-000688-RR
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 17:58:53 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JIYRN-00009p-Jy
+	for grub-devel@gnu.org; Fri, 25 Jan 2008 18:58:33 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JIXVa-0002iN-El
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 23:58:52 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JIYRK-00035x-36
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 00:58:30 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JIXTu-0005yB-5I
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 23:57:06 +0100
-Date: Fri, 25 Jan 2008 23:57:06 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JIYPs-0006Ul-P4
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 00:57:00 +0100
+Date: Sat, 26 Jan 2008 00:57:00 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080125225706.GA22900@thorin>
-References: <20080123104737.GA24943@thorin>
-	<200801242226.48948.okuji@enbug.org> <87fxwml1uz.fsf@xs4all.nl>
-	<200801252222.13721.okuji@enbug.org>
+Message-ID: <20080125235700.GA24946@thorin>
+References: <94a0ccbc0801231500g752f72acodc37c733726d8919@mail.gmail.com>
+	<20080124000544.GB32503@thorin> <4798D42E.7030506@nic.fi>
+	<87odbal261.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="IJpNTDwzlM2Ie8A6"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <200801252222.13721.okuji@enbug.org>
+In-Reply-To: <87odbal261.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -40,8 +40,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: next release & NEWS file (Re: [PATCH] use at_keyboard.c on
-	i386-ieee1275)
+Subject: Re: /kern/file.c BUG
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,22 +53,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Jan 2008 22:58:56 -0000
+X-List-Received-Date: Fri, 25 Jan 2008 23:58:36 -0000
 
-
---IJpNTDwzlM2Ie8A6
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-
-On Fri, Jan 25, 2008 at 10:22:13PM +0100, Yoshinori K. Okuji wrote:
+On Fri, Jan 25, 2008 at 09:50:14AM +0100, Marco Gerards wrote:
+> Vesa Jääskeläinen <chaac@nic.fi> writes:
 > 
-> So, for the next release, I will make it in next weekend (on the 2nd or the 
-> 3rd), if nobody objects. Meanwhile, if you know user-visible changes which 
-> are not written in NEWS yet, please fill them up in that file.
+> (replying to this mail, I didn't receive the first mail over the list...)
+> 
+> > Robert Millan wrote:
+> >> On Wed, Jan 23, 2008 at 11:00:57PM +0000, Oleg Strikov wrote:
+> >>> Incorrect behavior of grub_file_open () function in e.g. loop context:
+> >>>
+> >>> char *file_names[] =
+> >>> {
+> >>> "(hd0,1)/file1", //file do not exist
+> >>> "(hd0,1)/file2"  //file exist
+> >>> };
+> >>> grub_file_t file;
+> >>> int i;
+> >>> for (i = 0; i < 2; i++)
+> >>> {
+> >>>      file  = grub_file_open (file_names[i]);
+> >>>      if (file) {...}
+> >>> }
+> >>>
+> >>> There, we should get positive return in the second case (i == 1), but
+> >>> grub_file_open() returns 0.
+> 
+> No, that is not right.  This behavior is correct.
+> 
+> When you open the first file, you get an error which you ignore.  If
+> you think this error is harmless, clear it.  So your code is wrong.
 
-I came up with a few things.  Before I add them, please can you review the
-list to make sure all the items are important enough to be mentioned?
+Ok, I reverted it.  This will uncover another bug somewhere else.  I can't
+remember what it was about, though.
 
 -- 
 Robert Millan
@@ -77,48 +94,5 @@ Robert Millan
 <GPLv2> I know my rights; I want my phone call!
 <DRM> What use is a phone call… if you are unable to speak?
 (as seen on /.)
-
---IJpNTDwzlM2Ie8A6
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="news.diff"
-
-diff -ur grub2/NEWS tmp/NEWS
---- grub2/NEWS	2008-01-06 15:14:31.000000000 +0100
-+++ tmp/NEWS	2008-01-25 23:54:06.000000000 +0100
-@@ -9,10 +9,31 @@
- 
- * grub-emu can access the host filesystem now.
- 
--* Add support for the NTFS and Reiserfs filesystems.
-+* Add support for the NTFS, cpio/tar and Reiserfs filesystems.
- 
- * Add support for ATA/ATAPI.
- 
-+* Add update-grub script to generate grub.cfg.
-+
-+* Add grub-mkrescue script to generate floppy or ElTorito images
-+  (i386-pc only).
-+
-+* Add support for background images in gfxterm (background_image command).
-+
-+* Add support for detection of 64-bit support in CPU (cpuid command).
-+
-+* GPT is now enabled in i386-pc target.
-+
-+* Add grub-install for EFI.
-+
-+* Ported to the following new platforms: Efika, Open Hack'Ware
-+  (qemu-system-ppc), coreboot a.k.a. LinuxBIOS, OLPC XO.
-+
-+* Add support for colored menu (menu_color_normal and menu_color_highlight
-+  variables).
-+
-+* Fix support for loading Linux zImages (such as memtest86).
-+
- New in 1.95 - 2006-10-15:
- 
- * Number partitions from 1 instead of 0. For instance, the first
-
---IJpNTDwzlM2Ie8A6--
 
 
