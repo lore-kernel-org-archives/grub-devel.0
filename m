@@ -1,39 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JIKIE-0005hi-RJ
-	for mharc-grub-devel@gnu.org; Fri, 25 Jan 2008 03:52:10 -0500
+	id 1JIKLc-0008O4-Jb
+	for mharc-grub-devel@gnu.org; Fri, 25 Jan 2008 03:55:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JIKIA-0005fu-EX
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 03:52:06 -0500
+	id 1JIKLa-0008LI-Hy
+	for grub-devel@gnu.org; Fri, 25 Jan 2008 03:55:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JIKI8-0005et-0s
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 03:52:05 -0500
+	id 1JIKLV-0008GV-I5
+	for grub-devel@gnu.org; Fri, 25 Jan 2008 03:55:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JIKI7-0005ep-MV
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 03:52:03 -0500
-Received: from smtp-vbr3.xs4all.nl ([194.109.24.23])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JIKLU-0008Fz-Hd
+	for grub-devel@gnu.org; Fri, 25 Jan 2008 03:55:33 -0500
+Received: from smtp-vbr16.xs4all.nl ([194.109.24.36])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JIKI7-0004AY-6I
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 03:52:03 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1JIKLU-00060Z-4W
+	for grub-devel@gnu.org; Fri, 25 Jan 2008 03:55:32 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0P8q1ER000902
-	for <grub-devel@gnu.org>; Fri, 25 Jan 2008 09:52:02 +0100 (CET)
+	by smtp-vbr16.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0P8tU2B007748
+	for <grub-devel@gnu.org>; Fri, 25 Jan 2008 09:55:30 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4798fefb.04d2260a.2430.ffffbc6bSMTPIN_ADDED@mx.google.com>
-	<94a0ccbc0801241342h677d79devf4cdd8987a0c9921@mail.gmail.com>
+References: <20080123104737.GA24943@thorin>
+	<200801240940.31521.okuji@enbug.org> <20080124123909.GF2249@thorin>
+	<200801242226.48948.okuji@enbug.org>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 25 Jan 2008 09:53:23 +0100
-In-Reply-To: <94a0ccbc0801241342h677d79devf4cdd8987a0c9921@mail.gmail.com>
-	(Oleg Strikov's message of "Thu, 24 Jan 2008 21:42:19 +0000")
-Message-ID: <87k5lyl20s.fsf@xs4all.nl>
+Date: Fri, 25 Jan 2008 09:56:52 +0100
+In-Reply-To: <200801242226.48948.okuji@enbug.org> (Yoshinori K. Okuji's
+	message of "Thu, 24 Jan 2008 22:26:48 +0100")
+Message-ID: <87fxwml1uz.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Grub-devel Digest, Vol 47, Issue 99
+Subject: Re: [PATCH] use at_keyboard.c on i386-ieee1275
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,36 +47,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Jan 2008 08:52:08 -0000
+X-List-Received-Date: Fri, 25 Jan 2008 08:55:39 -0000
 
-"Oleg Strikov" <oleg.strikov@gmail.com> writes:
+"Yoshinori K. Okuji" <okuji@enbug.org> writes:
 
->> >> Previous behavior was working correctly. You have to handle
->> >> errorcodes
->> >> at some point and that means when error is handled it is zeroed (or
->> >> GRUB_ERR_NONE). So code is in callee where that loop was.
->>
->> >I suggest that we never set grub_errno to 0 (except the initialization).
->> >That would match the standard errno behavior:
->>
->> >http://www.opengroup.org/onlinepubs/009695399/functions/errno.html<http://www.opengroup.org/onlinepubs/009695399/functions/errno.html>
+> On Thursday 24 January 2008 13:39, Robert Millan wrote:
+>> So perhaps it's a good idea to release 1.96 with known regressions after
+>> all.
 >
-> But is it correct to check and handle  errno in some `library` function (now
-> we do) ?  I CAN, but i do not have to examine  errno after each
-> non-error-free call; is it right?
+> I think that would be a nicer approach at this stage. Anyway, nobody expects 
+> that GRUB 2 is rock-solid (am I wrong?), so it would be more convenient for 
+> the development to have a release frequently.
 
-This documentation about errno does NOT match grub_errno, please keep
-that in mind :-)
-
-You should *always* check for errors.  *always* check if memory
-allocation succeeded, etc.  If you write code that ignored errors, it
-is broken.
-
-A more explicit approach would be letting every function return
-grub_err_t.
+Agreed.  Often, people just use a release instead of CVS and report
+bugs.  It would be better for us if newer versions were tested.
+Perhaps nightly snapshots would be nice, if there was an easy way to
+set this up...
 
 --
 Marco
+
 
 
 
