@@ -1,43 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JIBYD-0008Ks-Eb
-	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 18:32:05 -0500
+	id 1JIF95-00044y-AB
+	for mharc-grub-devel@gnu.org; Thu, 24 Jan 2008 22:22:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JIBYC-0008Jq-Ky
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 18:32:04 -0500
+	id 1JIF93-00041B-GR
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 22:22:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JIBYA-0008Gi-Qd
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 18:32:04 -0500
+	id 1JIF91-0003xF-OP
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 22:22:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JIBYA-0008GY-NK
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 18:32:02 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JIBYA-0005B0-DZ
-	for grub-devel@gnu.org; Thu, 24 Jan 2008 18:32:02 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JIBWC-00007t-7E
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 00:30:00 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JIBTu-000887-98
-	for grub-devel@gnu.org; Fri, 25 Jan 2008 00:27:38 +0100
-Date: Fri, 25 Jan 2008 00:27:38 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JIF91-0003x1-I1
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 22:22:19 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JIF91-0004iv-GL
+	for grub-devel@gnu.org; Thu, 24 Jan 2008 22:22:19 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 24 Jan 2008 22:22:18 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 54424618FE1
+	for <grub-devel@gnu.org>; Thu, 24 Jan 2008 22:22:18 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080124232738.GA31192@thorin>
-References: <94a0ccbc0801231500g752f72acodc37c733726d8919@mail.gmail.com>
-	<4798D42E.7030506@nic.fi> <1201199662.19286.4.camel@dv>
-	<200801242219.55828.okuji@enbug.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <200801242219.55828.okuji@enbug.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+In-Reply-To: <94a0ccbc0801241343p75ec7033h1ddb9d819163f846@mail.gmail.com>
+References: <94a0ccbc0801241343p75ec7033h1ddb9d819163f846@mail.gmail.com>
+Content-Type: text/plain
+Date: Thu, 24 Jan 2008 22:22:17 -0500
+Message-Id: <1201231337.2811.7.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: /kern/file.c BUG
@@ -53,34 +45,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jan 2008 23:32:04 -0000
+X-List-Received-Date: Fri, 25 Jan 2008 03:22:21 -0000
 
-On Thu, Jan 24, 2008 at 10:19:55PM +0100, Yoshinori K. Okuji wrote:
-> On Thursday 24 January 2008 19:34, Pavel Roskin wrote:
-> > On Thu, 2008-01-24 at 20:08 +0200, Vesa Jääskeläinen wrote:
-> > > Previous behavior was working correctly. You have to handle
-> > > errorcodes
-> > > at some point and that means when error is handled it is zeroed (or
-> > > GRUB_ERR_NONE). So code is in callee where that loop was.
-> >
-> > I suggest that we never set grub_errno to 0 (except the initialization).
-> > That would match the standard errno behavior:
-> >
-> > http://www.opengroup.org/onlinepubs/009695399/functions/errno.html
-> 
-> Marco is right. As you pointed out, our error handling is different from errno 
-> on Unix, but this is intentional, because I stole the model from GRUB Legacy 
-> and Parted.
+On Thu, 2008-01-24 at 21:43 +0000, Oleg Strikov wrote:
 
-Could you explain how is it supposed to work?  There were clearly two bugs,
-which I "fixed" in grub_disk_open first, and in grub_file_open.  The solution
-can be wrong, but the bugs still existed.
+>         But is it correct to check and handle  errno in some `library`
+>         function (now we do) ?  I CAN, but i do not have to examine
+>         errno after each non-error-free call; is it right? 
+
+I don't know how grub_errno is supposed to work, so I cannot comment on
+that.
+
+But normally it's OK to read errno if it's known that some error has
+happened.  It makes it possible to have one error handler that would not
+specify which exactly call has failed.  For instance, it's not important
+if an I/O error happened when opening the file or when reading from it,
+or when closing it.
+
+It should be OK to set errno to 0 only if it's definitely known that the
+callers (not necessarily the immediate caller) don't expect errno to be
+preserved.  Therefore, setting errno to 0 in a library would be wrong.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
