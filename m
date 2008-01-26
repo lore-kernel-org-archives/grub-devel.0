@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JIoV0-0007B7-PX
-	for mharc-grub-devel@gnu.org; Sat, 26 Jan 2008 12:07:22 -0500
+	id 1JIoWI-0007xz-Sr
+	for mharc-grub-devel@gnu.org; Sat, 26 Jan 2008 12:08:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JIoUy-0007AH-Hd
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 12:07:20 -0500
+	id 1JIoWH-0007wl-3F
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 12:08:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JIoUw-00079f-VW
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 12:07:20 -0500
+	id 1JIoWF-0007vY-90
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 12:08:40 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JIoUw-00079a-SH
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 12:07:18 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JIoWE-0007vI-Ux
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 12:08:39 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JIoUw-00005M-IG
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 12:07:18 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JIoUv-0004hl-94
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 18:07:17 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JIoTS-0000x8-C2
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 18:05:46 +0100
-Date: Sat, 26 Jan 2008 18:05:46 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080126170546.GB3482@thorin>
-References: <23dcc150801260648i32e06160k4c1d46af85ab3bd5@mail.gmail.com>
-	<23dcc150801260658u1b81dd13w9ff3eb2b8ca55ea3@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <23dcc150801260658u1b81dd13w9ff3eb2b8ca55ea3@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: install grub problem with scsi usb
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JIoWE-0000Nb-Jw
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 12:08:38 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JIoWA-0006p1-Ay
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 17:08:34 +0000
+Received: from adsl-69-234-204-161.dsl.irvnca.pacbell.net ([69.234.204.161])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sat, 26 Jan 2008 17:08:34 +0000
+Received: from wa1ter by adsl-69-234-204-161.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sat, 26 Jan 2008 17:08:34 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Sat, 26 Jan 2008 09:08:59 -0800
+Organization: none
+Message-ID: <fnfpeb$pdh$1@ger.gmane.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-204-161.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2008012604)
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Compiling grub2 on *BSD?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,34 +52,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Jan 2008 17:07:20 -0000
+X-List-Received-Date: Sat, 26 Jan 2008 17:08:41 -0000
 
-On Sat, Jan 26, 2008 at 04:58:41PM +0200, tsah marco wrote:
->  Hi all,
-> 
->  help is needed  ?
-> 
->  I am trying to install grub on usb inorder to load linux from grub,
->  when i am connecting the usb i see that sg2 is added to /dev,(with dmesg)
-> 
->  the usb is empty, so i will add /boot/grub/stage1 and stage2 and fat_stage1_5,
->  then i will enter grub shell and do
->  -find /boot/grub/stage1
->  (hd0,1)
-> 
->  only the Hard disk will be shown the sg2 will not appear,
->  I don't understand why ?
->  any one knows why? because i can't continue
+As a test of my tolerance for frustration I'm building grub2 on FreeBSD,
+DragonFlyBSD, NetBSD, and OpenBSD, and (naturally) each build fails in a
+different way, but all the problems seem related to mutations of gcc.
 
-Hi,
+NetBSD:
 
-Please try with GRUB 2 and come back if you still have this problem.
+The problem is the -nostdlib flag when linking kernel.exec.  Adding -lc
+and -lgcc solves part of the problem, but then libc wants crt0.o:
 
--- 
-Robert Millan
+# nm --defined-only /usr/lib/crt0.o
+00000018 T ___start
+00000000 D __progname  <---- Needed by libc
+00000000 B __ps_strings
+00000000 T __start
+000000f0 T _rtld_setup
+00000000 T _start   <----- Conflicts with i386/pc/startup.S
+00000004 C environ  <----- Needed by libc
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+OpenBSD:
+
+OBSD is off on another planet, as usual.  They use a non-standard
+definition of memcpy in <string.h>:
+void    *memcpy(void *, const void *, size_t)
+                 __attribute__ ((__bounded__(__buffer__,1,3)))
+                 __attribute__ ((__bounded__(__buffer__,2,3)));
+
+FreeBSD:
+
+lnxboot.S: Assembler messages:
+lnxboot.S:49: Error: `0x200+data_start - data_next(%ebx,%eax)' is not a valid 16 bit base/index expression
+lnxboot.S:264: Error: `(%esi,%eax)' is not a valid 16 bit base/index expression
+lnxboot.S:265: Error: `(%edi,%eax)' is not a valid 16 bit base/index expression
+
+DragonFlyBSD:
+
+This was easy.  All I did was add -lc and -lgcc to kernel_img_LDFLAGS in
+i386-pc.mk.  I have no idea why the same trick doesn't work for NetBSD.
+
+Anyone have any ideas for elegant ways to fix these four problems?
+
+Thanks!
+
 
 
