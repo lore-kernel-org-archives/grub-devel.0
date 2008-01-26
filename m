@@ -1,47 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JIrNs-0006Ic-Nt
-	for mharc-grub-devel@gnu.org; Sat, 26 Jan 2008 15:12:12 -0500
+	id 1JIrbt-00052Y-3V
+	for mharc-grub-devel@gnu.org; Sat, 26 Jan 2008 15:26:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JIrNq-0006IL-Hy
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 15:12:10 -0500
+	id 1JIrbr-00051G-C5
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 15:26:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JIrNo-0006I9-7s
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 15:12:09 -0500
+	id 1JIrbp-0004zX-G5
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 15:26:38 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JIrNo-0006I6-4t
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 15:12:08 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JIrbp-0004zU-AN
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 15:26:37 -0500
+Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JIrNn-0007Ks-MO
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 15:12:08 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JIrNg-0006cZ-SN
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 20:12:00 +0000
-Received: from adsl-69-234-204-161.dsl.irvnca.pacbell.net ([69.234.204.161])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sat, 26 Jan 2008 20:12:00 +0000
-Received: from wa1ter by adsl-69-234-204-161.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sat, 26 Jan 2008 20:12:00 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: walt <wa1ter@myrealbox.com>
-Date: Sat, 26 Jan 2008 12:11:48 -0800
-Organization: gmane
-Message-ID: <1201378308.10461.10.camel@k9.localnet>
-References: <fnfpeb$pdh$1@ger.gmane.org>  <20080126172120.GA4119@thorin>
-Mime-Version: 1.0
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-204-161.dsl.irvnca.pacbell.net
-In-Reply-To: <20080126172120.GA4119@thorin>
-X-Mailer: Evolution 2.12.3 
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Compiling grub2 on *BSD?
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
+	id 1JIrbl-0003Xu-L2; Sat, 26 Jan 2008 15:26:33 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JIrbk-0005BC-2P; Sat, 26 Jan 2008 21:26:32 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JIraE-0001vS-05; Sat, 26 Jan 2008 21:24:58 +0100
+Date: Sat, 26 Jan 2008 21:24:57 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: Pavel Roskin <proski@gnu.org>
+Message-ID: <20080126202457.GA7323@thorin>
+References: <20080126194444.16214.26226.stgit@dv.roinet.com>
+	<20080126195937.GC6486@thorin>
+	<20080126151102.lo2xgh1bi88ksw4k@webmail.spamcop.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20080126151102.lo2xgh1bi88ksw4k@webmail.spamcop.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: [PATCH] Don't abort if prefix is not set
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,43 +54,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Jan 2008 20:12:10 -0000
+X-List-Received-Date: Sat, 26 Jan 2008 20:26:39 -0000
 
-
-On Sat, 2008-01-26 at 18:21 +0100, Robert Millan wrote:
-> On Sat, Jan 26, 2008 at 09:08:59AM -0800, walt wrote:
-> > As a test of my tolerance for frustration I'm building grub2 on FreeBSD,
-> > DragonFlyBSD, NetBSD, and OpenBSD, and (naturally) each build fails in a
-> > different way, but all the problems seem related to mutations of gcc.
-> > 
-> > NetBSD:
-> > 
-> > The problem is the -nostdlib flag when linking kernel.exec.
+On Sat, Jan 26, 2008 at 03:11:02PM -0500, Pavel Roskin wrote:
+> Quoting Robert Millan <rmh@aybabtu.com>:
 > 
-> What is the problem initially?
+> >>+  if (! grub_dl_dir) {
+> >>+    grub_error (GRUB_ERR_FILE_NOT_FOUND, "\"prefix\" is not set");
+> >>+    return 0;
+> >
+> >Seems fine, but are you sure this error is handled somewhere?
+> 
+> If prefix is not set, the module is not loaded.  What other handling  
+> do we need?
 
-kernel_img-kern_device.o: In function `grub_device_iterate':
-../kern/device.c:84: undefined reference to `__enable_execute_stack'
+What I mean is, is the error message printed?  I recall it had to be handled
+somewhere.  Or maybe I'm confused...
 
-That's defined in libgcc so I add -lgcc to the link flags:
+> I found that prefix would not be set on PowerPC if /memory/available  
+> is missing.
 
-/usr/lib/libgcc.a(_enable_execute_stack.o): In function
-`__enable_execute_stack':
-_enable_execute_stack.c:(.text+0x40): undefined reference to `__sysctl'
-_enable_execute_stack.c:(.text+0x6f): undefined reference to `mprotect'
+Sounds strange.. how is that so?
 
-Both of those symbols are defined in libc.a, so I included that, too.
-Any ideas?
+> Even though I have a better workaround for it now, I  
+> still think that aborting for such minor reason is wrong.  After all,  
+> the user may unset prefix.
 
-> > FreeBSD:
+Agreed..
 
-Bean's lnxboot.S patch fixed this.  Thanks Bean!
+-- 
+Robert Millan
 
-> > DragonFlyBSD:
-
-Correction:  grub2 builds correctly right out of the box.  Dunno why
-I had problems the first time.  Black Magic!
-
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
