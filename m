@@ -1,45 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJ2SB-0007JE-3O
-	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 03:01:23 -0500
+	id 1JJ31f-00033S-Rr
+	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 03:38:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJ2S8-0007IT-S5
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:01:20 -0500
+	id 1JJ31e-00032l-8v
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:38:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJ2S7-0007HW-Jz
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:01:20 -0500
+	id 1JJ31c-00032D-UU
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:38:01 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJ2S7-0007HR-Gi
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:01:19 -0500
-Received: from mx20.gnu.org ([199.232.41.8])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJ31c-00031w-Qm
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:38:00 -0500
+Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JJ2S7-00044J-7s
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:01:19 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <proski@gnu.org>) id 1JJ2S6-0006R7-8M
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:01:18 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 27 Jan 2008 03:01:17 -0500
-Received: from [192.168.1.28] (pool-96-227-20-21.phlapa.east.verizon.net
-	[96.227.20.21])
-	by relay.cesmail.net (Postfix) with ESMTP id 773E7618FE1
-	for <grub-devel@gnu.org>; Sun, 27 Jan 2008 03:01:16 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080125225706.GA22900@thorin>
-References: <20080123104737.GA24943@thorin>
-	<200801242226.48948.okuji@enbug.org> <87fxwml1uz.fsf@xs4all.nl>
-	<200801252222.13721.okuji@enbug.org>  <20080125225706.GA22900@thorin>
-Content-Type: text/plain
-Date: Sun, 27 Jan 2008 03:01:15 -0500
-Message-Id: <1201420875.10510.8.camel@rd>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: next release & NEWS file (Re: [PATCH] use at_keyboard.c on
-	i386-ieee1275)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
+	id 1JJ31Y-00088R-TP; Sun, 27 Jan 2008 03:37:57 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JJ31Q-00051b-22; Sun, 27 Jan 2008 09:37:49 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JJ2zl-0002he-Fy; Sun, 27 Jan 2008 09:36:05 +0100
+Date: Sun, 27 Jan 2008 09:36:05 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: Pavel Roskin <proski@gnu.org>
+Message-ID: <20080127083605.GB10238@thorin>
+References: <20080126194444.16214.26226.stgit@dv.roinet.com>
+	<20080126195937.GC6486@thorin>
+	<20080126151102.lo2xgh1bi88ksw4k@webmail.spamcop.net>
+	<20080126202457.GA7323@thorin>
+	<20080126153134.cvlkgjudc04w08co@webmail.spamcop.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20080126153134.cvlkgjudc04w08co@webmail.spamcop.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: [PATCH] Don't abort if prefix is not set
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,29 +56,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jan 2008 08:01:21 -0000
+X-List-Received-Date: Sun, 27 Jan 2008 08:38:02 -0000
 
-On Fri, 2008-01-25 at 23:57 +0100, Robert Millan wrote:
-> On Fri, Jan 25, 2008 at 10:22:13PM +0100, Yoshinori K. Okuji wrote:
-> > 
-> > So, for the next release, I will make it in next weekend (on the 2nd or the 
-> > 3rd), if nobody objects. Meanwhile, if you know user-visible changes which 
-> > are not written in NEWS yet, please fill them up in that file.
+On Sat, Jan 26, 2008 at 03:31:34PM -0500, Pavel Roskin wrote:
+> >>I found that prefix would not be set on PowerPC if /memory/available
+> >>is missing.
+> >
+> >Sounds strange.. how is that so?
 > 
-> I came up with a few things.  Before I add them, please can you review the
-> list to make sure all the items are important enough to be mentioned?
+> Because the environment is allocated in the heap, I believe.
 
-Either the fallback for missing /memory/available is applied, or it
-would be better not to mention qemu-system-ppc.  That's not to put any
-pressure - I'm fine either way.
-
-And by the way, Open Hack'Ware has a dumb terminal with no ANSI
-sequences.  It's not as bad as hanging on startup or printing "our of
-memory" for every command, but it makes it hard to see what's being
-typed on the command line.
+It is, but I'd have expected GRUB to issue grub_fatal() when this happens. :-/
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
