@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJ3IO-0001Td-Pj
-	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 03:55:20 -0500
+	id 1JJ3LW-0003JK-GK
+	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 03:58:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJ3IM-0001TY-Lq
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:55:18 -0500
+	id 1JJ3LV-0003J5-7P
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:58:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJ3IL-0001TM-I8
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:55:18 -0500
+	id 1JJ3LU-0003IJ-C3
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:58:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJ3IL-0001TJ-EM
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:55:17 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJ3LU-0003I8-5l
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:58:32 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJ3IK-0002je-Fh
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:55:17 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJ3LT-0003Kq-Ho
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:58:32 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJ3I6-00052R-PF
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 09:55:04 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJ3LO-00052d-Qq
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 09:58:27 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JJ3Gb-0002yw-Or
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 09:53:29 +0100
-Date: Sun, 27 Jan 2008 09:53:29 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JJ3Jq-0003OG-VR
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 09:56:50 +0100
+Date: Sun, 27 Jan 2008 09:56:50 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080127085329.GA11381@thorin>
-References: <ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
-	<fn8ga3$urg$1@ger.gmane.org> <87myqvzkqk.fsf@xs4all.nl>
-	<fna6pi$jlr$1@ger.gmane.org> <20080124143306.GB8248@thorin>
-	<20080124145317.GA9385@thorin> <1201193272.334.2.camel@k9.localnet>
-	<20080124171206.GA1515@thorin>
-	<ca0f59980801260701t33fa019ct1a0175c9a63a8462@mail.gmail.com>
-	<1201382697.541.11.camel@k9.localnet>
+Message-ID: <20080127085650.GB11381@thorin>
+References: <fnfpeb$pdh$1@ger.gmane.org> <20080126172120.GA4119@thorin>
+	<1201378308.10461.10.camel@k9.localnet>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1201382697.541.11.camel@k9.localnet>
+In-Reply-To: <1201378308.10461.10.camel@k9.localnet>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -44,8 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: booting kernel of NetBSD (Re: UFS (FFS) support seems broken in
-	grub2)
+Subject: Re: Compiling grub2 on *BSD?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,24 +52,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jan 2008 08:55:18 -0000
+X-List-Received-Date: Sun, 27 Jan 2008 08:58:33 -0000
 
-On Sat, Jan 26, 2008 at 01:24:57PM -0800, walt wrote:
+On Sat, Jan 26, 2008 at 12:11:48PM -0800, walt wrote:
+> > What is the problem initially?
 > 
-> Yes!  I just discovered that I can multiboot the netbsd kernel off
-> of a FAT32 fs or even an NTFS fs, but *not* off of a UFS fs :o/
+> kernel_img-kern_device.o: In function `grub_device_iterate':
+> ../kern/device.c:84: undefined reference to `__enable_execute_stack'
 > 
-> Apparently "something bad" happens to the kernel in the process of
-> reading or loading it from the UFS fs.  I can read small text files
-> from a UFS fs, however, so I'm thinking maybe this has something to
-> do with the size of the netbsd kernel?
+> That's defined in libgcc so I add -lgcc to the link flags:
+> 
+> /usr/lib/libgcc.a(_enable_execute_stack.o): In function
+> `__enable_execute_stack':
+> _enable_execute_stack.c:(.text+0x40): undefined reference to `__sysctl'
+> _enable_execute_stack.c:(.text+0x6f): undefined reference to `mprotect'
+> 
+> Both of those symbols are defined in libc.a, so I included that, too.
+> Any ideas?
 
-I just committed a check in grub-probe that attempts to read and verify files
-using GRUB filesystems and compares them with output from your system.  E.g.
-if you do:  grub-probe -t fs /full/path/to/file it will compare and verify it
-using fs/ufs.c.
+Do you see this line in ./configure ?
 
-Bean, IIRC you planned add something similar.  Is this feature useful to you?
+  checking whether `gcc' accepts `-fstack-protector'... yes
 
 -- 
 Robert Millan
