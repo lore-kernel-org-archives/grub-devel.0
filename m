@@ -1,46 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJDnh-0004sG-Ek
-	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 15:08:21 -0500
+	id 1JJDp4-0005mp-Se
+	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 15:09:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJDnf-0004qU-IT
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:08:19 -0500
+	id 1JJDp3-0005lC-7m
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:09:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJDnd-0004qI-79
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:08:18 -0500
+	id 1JJDox-0005e3-Cq
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:09:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJDnd-0004qF-1S
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:08:17 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJDox-0005dq-99
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:09:39 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJDnc-0008Lt-Ri
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:08:17 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJDna-000603-Ck
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 21:08:15 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JJDly-0002Bs-6N
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 21:06:34 +0100
-Date: Sun, 27 Jan 2008 21:06:34 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080127200634.GA8249@thorin>
-References: <ca0f59980801271053s49b8dfbes356e6e496687759b@mail.gmail.com>
-	<20080127194135.GA7041@thorin>
-	<ca0f59980801271155w1890348fr7c0ac3a0f0e7c60c@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980801271155w1890348fr7c0ac3a0f0e7c60c@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] a.out kernel loader
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JJDox-0000A1-1m
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:09:39 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JJDos-0007D4-Nw
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 20:09:34 +0000
+Received: from adsl-69-234-223-32.dsl.irvnca.pacbell.net ([69.234.223.32])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 27 Jan 2008 20:09:34 +0000
+Received: from wa1ter by adsl-69-234-223-32.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 27 Jan 2008 20:09:34 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Sun, 27 Jan 2008 12:09:20 -0800
+Message-ID: <1201464560.964.19.camel@k9>
+References: <ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
+	<fn8ga3$urg$1@ger.gmane.org> <87myqvzkqk.fsf@xs4all.nl>
+	<fna6pi$jlr$1@ger.gmane.org> <20080124143306.GB8248@thorin>
+	<20080124145317.GA9385@thorin> <1201193272.334.2.camel@k9.localnet>
+	<20080124171206.GA1515@thorin>
+	<ca0f59980801260701t33fa019ct1a0175c9a63a8462@mail.gmail.com>
+	<1201382697.541.11.camel@k9.localnet> <20080127085329.GA11381@thorin>
+Mime-Version: 1.0
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-223-32.dsl.irvnca.pacbell.net
+In-Reply-To: <20080127085329.GA11381@thorin>
+X-Mailer: Evolution 2.12.3 
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: booting kernel of NetBSD (Re: UFS (FFS) support seems broken
+	in grub2)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,32 +60,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jan 2008 20:08:19 -0000
+X-List-Received-Date: Sun, 27 Jan 2008 20:09:45 -0000
 
-On Mon, Jan 28, 2008 at 03:55:19AM +0800, Bean wrote:
-> On Jan 28, 2008 3:41 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> > On Mon, Jan 28, 2008 at 02:53:14AM +0800, Bean wrote:
-> > > Hi,
-> > >
-> > > This patch add support for a.out kernel, which includes the 4th loader
-> > > of BSD system. For example, to start FreeBSD:
-> >
-> > Cool!
-> >
-> > How FreeBSD-specific is this?  Will the same module apply to other a.out
-> > binaries ?  (I ask since you gave it a generic name)
-> 
-> it's an old format of the unix system:
-> 
-> http://en.wikipedia.org/wiki/A.out
 
-I know.. I was referring to your loader.
+On Sun, 2008-01-27 at 09:53 +0100, Robert Millan wrote:
 
--- 
-Robert Millan
+> I just committed a check in grub-probe that attempts to read and verify files
+> using GRUB filesystems and compares them with output from your system.  E.g.
+> if you do:  grub-probe -t fs /full/path/to/file it will compare and verify it
+> using fs/ufs.c.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+A few problems.  grub-mkdevicemap generates an incomplete file 
+containing only a very long list of (hd0), (hd1) ... (hd35) with
+no matching device names.  I edited the file by hand to this:
+(hd0)   /dev/ad0
+(hd1)   /dev/ad1
+
+# grub-probe /           
+grub-probe: error: cannot find a device for /.
+
+# grub-probe -t fs /kernel
+grub-probe: error: cannot find a device for /kernel.
+
+It seems that grub2 doesn't detect the existing devices including (fd0)
+on a *BSD system, though it works great on linux.  Oh, and I have a
+FAT32 fs mounted on /c and grub-probe still gives me the same error,
+so it seems device related rather than fs related.
+
+I still have some ideas to try on the different BSD's to see if they
+all act the same.
+
+BTW, gcc on NetBSD *does* support -fstack-protector :o/
+
+
+
+
 
 
