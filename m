@@ -1,50 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJE4a-0003wA-8W
-	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 15:25:48 -0500
+	id 1JJE6N-0004qf-V8
+	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 15:27:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJE4Y-0003vx-4V
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:25:46 -0500
+	id 1JJE6M-0004qG-1i
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:27:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJE4V-0003vl-P9
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:25:44 -0500
+	id 1JJE6K-0004pr-J5
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:27:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJE4V-0003vi-HU
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:25:43 -0500
-Received: from wa-out-1112.google.com ([209.85.146.181])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJE6K-0004pm-FS
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:27:36 -0500
+Received: from wa-out-1112.google.com ([209.85.146.176])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JJE4V-0003DR-DL
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:25:43 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so3312008wah.10
-	for <grub-devel@gnu.org>; Sun, 27 Jan 2008 12:25:42 -0800 (PST)
+	(envelope-from <autocrosser1@gmail.com>) id 1JJE6K-0003ct-A5
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:27:36 -0500
+Received: by wa-out-1112.google.com with SMTP id k34so3313038wah.10
+	for <grub-devel@gnu.org>; Sun, 27 Jan 2008 12:27:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=T6J5ODqa99UzX1t9Hl1DOqswua1ND+W7rRpPefCQtlw=;
-	b=usyenHHHMXDB0d3Pzcvo+IDiqiDcEwkaqiEZ51KRYwpFOk9Xy7eJvfZ0T5MGGQp4VN7JBbLb7Pr+JB9F9htmCzGvM/OF3Z2GBQOkizdiq9HwyCvtzQB0vRdW8Rx9+2wWLZ4lMPN8zSnsjOoxJ9BkmSe6HvUhNoVf6q5BT+E25SI=
+	h=domainkey-signature:received:received:message-id:date:from:user-agent:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=mDSab4x/8cHwdz8IhxxB+lzCH+kFGlULE5RfkDWDcqE=;
+	b=BQ0IB80zmVP39cSc+fvE+ldv0Gft2OLWuRp7qPc3/IBmoMWk3ZnTzkJJ9ucKdSC3BaVBZdaU+leBKOMhVOpAY6z0DiBPGG8ZlgDyHPjXGhDfVHG6uqWJPG0WrbYrX6N2kozVa30eBjrivE6PxxG3NBex73VW2esIIIfOBCZ9fMU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=tZOkNcTMid3ACJjoaixsHDOK16hiSJlCCOUXEyOkOkPWw3luUEKlglPfJ80Q5ZpoiWJDNcLse2qypnubCz6aXmxZwrzWGOGqMZvCxChHCiCyn/zjjcBWQbi7R4VoZmYTUTy/KPGgrAlTWoE50HRUvUA+mgisiglzYFokx4etOJY=
-Received: by 10.110.17.6 with SMTP id 6mr1730127tiq.0.1201465540929;
-	Sun, 27 Jan 2008 12:25:40 -0800 (PST)
-Received: by 10.110.31.8 with HTTP; Sun, 27 Jan 2008 12:25:40 -0800 (PST)
-Message-ID: <ca0f59980801271225u306a6fadt5e5ed0effd4ea529@mail.gmail.com>
-Date: Mon, 28 Jan 2008 04:25:40 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1201464791.964.23.camel@k9>
+	h=message-id:date:from:user-agent:mime-version:to:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=E7C8OZjd1wEILcujSjmD6er1I2yhR1+PZq4Hdx16xBMtdyyARIA/kJBjUMvVc1a3it6iYSwOjgrtEonTefjvx9tZMgzIIeGZ8G3LDyiR0MpGR7EIrUCs5O4sjZrTnrh/0m28cqYdm7bZuzRukb2mM/MYRiEOVbTrdpabQJBnLfs=
+Received: by 10.114.133.1 with SMTP id g1mr1136453wad.81.1201465654756;
+	Sun, 27 Jan 2008 12:27:34 -0800 (PST)
+Received: from ?192.168.1.101? ( [71.54.207.73])
+	by mx.google.com with ESMTPS id m34sm7195753waf.48.2008.01.27.12.27.33
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Sun, 27 Jan 2008 12:27:34 -0800 (PST)
+Message-ID: <479CE936.5090902@gmail.com>
+Date: Sun, 27 Jan 2008 12:27:34 -0800
+From: Dean Loros <autocrosser1@gmail.com>
+User-Agent: Thunderbird 2.0.0.9 (X11/20071031)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+To: grub-devel@gnu.org
+References: <479ce4d6.2c99260a.0d02.ffff95d7SMTPIN_ADDED@mx.google.com>
+In-Reply-To: <479ce4d6.2c99260a.0d02.ffff95d7SMTPIN_ADDED@mx.google.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <fmtfdf$ano$1@ger.gmane.org> <fna6pi$jlr$1@ger.gmane.org>
-	<20080124143306.GB8248@thorin> <20080124145317.GA9385@thorin>
-	<1201193272.334.2.camel@k9.localnet> <20080124171206.GA1515@thorin>
-	<ca0f59980801260701t33fa019ct1a0175c9a63a8462@mail.gmail.com>
-	<1201382697.541.11.camel@k9.localnet>
-	<ca0f59980801261735h28939fe7s38b1d126fa4e60f6@mail.gmail.com>
-	<1201464791.964.23.camel@k9>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: booting kernel of NetBSD (Re: UFS (FFS) support seems broken in
-	grub2)
+Subject: Re: Grub-devel Digest, Vol 47, Issue 110
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,32 +53,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jan 2008 20:25:46 -0000
+X-List-Received-Date: Sun, 27 Jan 2008 20:27:38 -0000
 
-On Jan 28, 2008 4:13 AM, walt <wa1ter@myrealbox.com> wrote:
+> 
+> On Sun, Jan 27, 2008 at 09:44:48AM -0800, Dean Loros wrote:
+>> Hi--
+>>
+>> I've been following the list (sort-of) for some time now & I have 
+>> several questions--
+>>
+>> 1. Is Grub2 up to the usability of Grub?
+> 
+> Mostly (depends a lot on what you want to do with it).
 >
-> On Sun, 2008-01-27 at 09:35 +0800, Bean wrote:
-> > On Jan 27, 2008 5:24 AM, walt <wa1ter@myrealbox.com> wrote:
-> > >
-> > > Apparently "something bad" happens to the kernel in the process of
-> > > reading or loading it from the UFS fs.  I can read small text files
-> > > from a UFS fs, however, so I'm thinking maybe this has something to
-> > > do with the size of the netbsd kernel?
+just boot Ubuntu--dual 7.10/8.04
+
+>> 2. I've been using Grub-GFXboot--Is Grub2 capable of similar eyecandy yet?
+> 
+> Yes, check gfxterm and the background_image command.  Unfortunately not
+> quite documented yet.
 >
-> > please make a small ufs image containing the netbsd kernel, i don't a
-> > a bsd system at hand.
+got any tips on the docs?
+
+>> 3. Has UUID been implemented yet?
+> 
+> In which way is UUID needed?
 >
-> I can use dd to copy a UFS fs to a file.  Is that what you mean?  Are
-> you planning to use the loopback feature in grub2 to use the image?
-> (I want to test the image before I send it to you.)
+saw in the wiki info--UUID instead of /dev/hxx--my system is set up UUID
 
-yes, thanks.
+>> 4. How stable is the current CVS?
+> 
+> Better than 1.95 ;-)
+>
+Sounds good!!
 
-btw, if you have time, please try the a.out loader, it should be able
-to boot /boot/loader of freebsd, i don't know if openbsd and netbsd
-use the same booting method.
+>> 5. My system is dual-boot---Testing Ubuntu (Hardy) & Stable (Gutsy)--No 
+>> Windoze--any config issues?
+> 
+> Not that I know about.
+>
+Thanks for the heads-up. Anything else I need to know on set-up?
 
--- 
-Bean
+
 
 
