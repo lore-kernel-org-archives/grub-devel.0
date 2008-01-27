@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJ31f-00033S-Rr
-	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 03:38:04 -0500
+	id 1JJ3IO-0001Td-Pj
+	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 03:55:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJ31e-00032l-8v
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:38:02 -0500
+	id 1JJ3IM-0001TY-Lq
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:55:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJ31c-00032D-UU
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:38:01 -0500
+	id 1JJ3IL-0001TM-I8
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:55:18 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJ31c-00031w-Qm
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:38:00 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJ3IL-0001TJ-EM
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:55:17 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
-	id 1JJ31Y-00088R-TP; Sun, 27 Jan 2008 03:37:57 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJ3IK-0002je-Fh
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:55:17 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JJ31Q-00051b-22; Sun, 27 Jan 2008 09:37:49 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJ3I6-00052R-PF
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 09:55:04 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JJ2zl-0002he-Fy; Sun, 27 Jan 2008 09:36:05 +0100
-Date: Sun, 27 Jan 2008 09:36:05 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JJ3Gb-0002yw-Or
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 09:53:29 +0100
+Date: Sun, 27 Jan 2008 09:53:29 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: Pavel Roskin <proski@gnu.org>
-Message-ID: <20080127083605.GB10238@thorin>
-References: <20080126194444.16214.26226.stgit@dv.roinet.com>
-	<20080126195937.GC6486@thorin>
-	<20080126151102.lo2xgh1bi88ksw4k@webmail.spamcop.net>
-	<20080126202457.GA7323@thorin>
-	<20080126153134.cvlkgjudc04w08co@webmail.spamcop.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080127085329.GA11381@thorin>
+References: <ca0f59980801230831y118c9064hb394f264d49509db@mail.gmail.com>
+	<fn8ga3$urg$1@ger.gmane.org> <87myqvzkqk.fsf@xs4all.nl>
+	<fna6pi$jlr$1@ger.gmane.org> <20080124143306.GB8248@thorin>
+	<20080124145317.GA9385@thorin> <1201193272.334.2.camel@k9.localnet>
+	<20080124171206.GA1515@thorin>
+	<ca0f59980801260701t33fa019ct1a0175c9a63a8462@mail.gmail.com>
+	<1201382697.541.11.camel@k9.localnet>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080126153134.cvlkgjudc04w08co@webmail.spamcop.net>
+In-Reply-To: <1201382697.541.11.camel@k9.localnet>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -42,8 +44,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: [PATCH] Don't abort if prefix is not set
+Subject: Re: booting kernel of NetBSD (Re: UFS (FFS) support seems broken in
+	grub2)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,17 +58,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jan 2008 08:38:02 -0000
+X-List-Received-Date: Sun, 27 Jan 2008 08:55:18 -0000
 
-On Sat, Jan 26, 2008 at 03:31:34PM -0500, Pavel Roskin wrote:
-> >>I found that prefix would not be set on PowerPC if /memory/available
-> >>is missing.
-> >
-> >Sounds strange.. how is that so?
+On Sat, Jan 26, 2008 at 01:24:57PM -0800, walt wrote:
 > 
-> Because the environment is allocated in the heap, I believe.
+> Yes!  I just discovered that I can multiboot the netbsd kernel off
+> of a FAT32 fs or even an NTFS fs, but *not* off of a UFS fs :o/
+> 
+> Apparently "something bad" happens to the kernel in the process of
+> reading or loading it from the UFS fs.  I can read small text files
+> from a UFS fs, however, so I'm thinking maybe this has something to
+> do with the size of the netbsd kernel?
 
-It is, but I'd have expected GRUB to issue grub_fatal() when this happens. :-/
+I just committed a check in grub-probe that attempts to read and verify files
+using GRUB filesystems and compares them with output from your system.  E.g.
+if you do:  grub-probe -t fs /full/path/to/file it will compare and verify it
+using fs/ufs.c.
+
+Bean, IIRC you planned add something similar.  Is this feature useful to you?
 
 -- 
 Robert Millan
