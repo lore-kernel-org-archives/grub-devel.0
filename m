@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJ3LW-0003JK-GK
-	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 03:58:34 -0500
+	id 1JJ3R3-0004sn-HX
+	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 04:04:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJ3LV-0003J5-7P
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:58:33 -0500
+	id 1JJ3R1-0004rL-Kz
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 04:04:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJ3LU-0003IJ-C3
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:58:32 -0500
+	id 1JJ3R0-0004qu-JS
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 04:04:14 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJ3LU-0003I8-5l
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:58:32 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJ3R0-0004qk-02
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 04:04:14 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJ3LT-0003Kq-Ho
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 03:58:32 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJ3Qz-0004A3-Ga
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 04:04:13 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJ3LO-00052d-Qq
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 09:58:27 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJ3Qt-00052u-Qw
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 10:04:08 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JJ3Jq-0003OG-VR
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 09:56:50 +0100
-Date: Sun, 27 Jan 2008 09:56:50 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JJ3PN-0003Qo-LL
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 10:02:33 +0100
+Date: Sun, 27 Jan 2008 10:02:33 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080127085650.GB11381@thorin>
-References: <fnfpeb$pdh$1@ger.gmane.org> <20080126172120.GA4119@thorin>
-	<1201378308.10461.10.camel@k9.localnet>
+Message-ID: <20080127090233.GC11381@thorin>
+References: <20080126232811.19279.49191.stgit@dv.roinet.com>
+	<20080126232823.19279.25498.stgit@dv.roinet.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1201378308.10461.10.camel@k9.localnet>
+In-Reply-To: <20080126232823.19279.25498.stgit@dv.roinet.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Compiling grub2 on *BSD?
+Subject: Re: [PATCH 3/3] Work around "CLAIM failed" on PowerMac
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,27 +52,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jan 2008 08:58:33 -0000
+X-List-Received-Date: Sun, 27 Jan 2008 09:04:16 -0000
 
-On Sat, Jan 26, 2008 at 12:11:48PM -0800, walt wrote:
-> > What is the problem initially?
-> 
-> kernel_img-kern_device.o: In function `grub_device_iterate':
-> ../kern/device.c:84: undefined reference to `__enable_execute_stack'
-> 
-> That's defined in libgcc so I add -lgcc to the link flags:
-> 
-> /usr/lib/libgcc.a(_enable_execute_stack.o): In function
-> `__enable_execute_stack':
-> _enable_execute_stack.c:(.text+0x40): undefined reference to `__sysctl'
-> _enable_execute_stack.c:(.text+0x6f): undefined reference to `mprotect'
-> 
-> Both of those symbols are defined in libc.a, so I included that, too.
-> Any ideas?
+On Sat, Jan 26, 2008 at 06:28:23PM -0500, Pavel Roskin wrote:
+> -  return ALIGN_UP(_end, GRUB_MOD_ALIGN);
+> +  return ALIGN_UP(_end + GRUB_MOD_GAP, GRUB_MOD_ALIGN);
 
-Do you see this line in ./configure ?
-
-  checking whether `gcc' accepts `-fstack-protector'... yes
+Did you check if the requirement is just a bigger alignment rather than
+a gap?
 
 -- 
 Robert Millan
