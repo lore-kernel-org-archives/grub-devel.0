@@ -1,38 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JIuRo-0007Z9-03
-	for mharc-grub-devel@gnu.org; Sat, 26 Jan 2008 18:28:28 -0500
+	id 1JIwQX-0005Mc-ST
+	for mharc-grub-devel@gnu.org; Sat, 26 Jan 2008 20:35:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JIuRm-0007YC-TS
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 18:28:27 -0500
+	id 1JIwQW-0005M8-LR
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 20:35:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JIuRl-0007Wm-2n
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 18:28:26 -0500
+	id 1JIwQV-0005LV-4X
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 20:35:16 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JIuRk-0007WV-QV
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 18:28:24 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JIuRk-0006wD-Jq
-	for grub-devel@gnu.org; Sat, 26 Jan 2008 18:28:24 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 26 Jan 2008 18:28:23 -0500
-Received: from dv.roinet.com (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id D1CA4618FE1
-	for <grub-devel@gnu.org>; Sat, 26 Jan 2008 18:28:23 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
-Date: Sat, 26 Jan 2008 18:28:23 -0500
-Message-ID: <20080126232823.19279.25498.stgit@dv.roinet.com>
-In-Reply-To: <20080126232811.19279.49191.stgit@dv.roinet.com>
-References: <20080126232811.19279.49191.stgit@dv.roinet.com>
-User-Agent: StGIT/0.14.1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JIwQV-0005LO-0w
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 20:35:15 -0500
+Received: from wa-out-1112.google.com ([209.85.146.179])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JIwQU-0000lh-VB
+	for grub-devel@gnu.org; Sat, 26 Jan 2008 20:35:15 -0500
+Received: by wa-out-1112.google.com with SMTP id k34so2654674wah.10
+	for <grub-devel@gnu.org>; Sat, 26 Jan 2008 17:35:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=rwZNF8WTtwgOGrsE2Fll4qMyHb2Hi7ttzZ/qlJudEx0=;
+	b=VdbjLJD6QWXNJBufadrKwbBLAkNw4b71aB+8qjdq2T1axUxkf3W2h0SSokRgxZw4T6uO/e3C+VbiXbxLdy/jqZHD9mut9YUtA8M4FozoM9+NalB7YtK1724j2Pu/iGon3HR9MqEm3grOQugiEkti6so4KAVu5VjE4+Jrd+na35s=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=OhXsyXl1wSjHhTfVgNid9Rk/qIznGXtlg9K9e8Xd8xmKUSga2Kl48F3CuXNgzb7Ta5SRU+b1O8TjOnjTnTU+enzaPSVSHouJFICKTpwexBJRynsaxph6iwipHmFRhJKYVxzNDYFBxG3wrTXyhPxpcniUn8EQw6Ly1e8FsVY2mDQ=
+Received: by 10.110.31.5 with SMTP id e5mr1708755tie.35.1201397711072;
+	Sat, 26 Jan 2008 17:35:11 -0800 (PST)
+Received: by 10.110.31.8 with HTTP; Sat, 26 Jan 2008 17:35:11 -0800 (PST)
+Message-ID: <ca0f59980801261735h28939fe7s38b1d126fa4e60f6@mail.gmail.com>
+Date: Sun, 27 Jan 2008 09:35:11 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1201382697.541.11.camel@k9.localnet>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH 3/3] Work around "CLAIM failed" on PowerMac
+Content-Disposition: inline
+References: <fmtfdf$ano$1@ger.gmane.org> <fn8ga3$urg$1@ger.gmane.org>
+	<87myqvzkqk.fsf@xs4all.nl> <fna6pi$jlr$1@ger.gmane.org>
+	<20080124143306.GB8248@thorin> <20080124145317.GA9385@thorin>
+	<1201193272.334.2.camel@k9.localnet> <20080124171206.GA1515@thorin>
+	<ca0f59980801260701t33fa019ct1a0175c9a63a8462@mail.gmail.com>
+	<1201382697.541.11.camel@k9.localnet>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: booting kernel of NetBSD (Re: UFS (FFS) support seems broken in
+	grub2)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,59 +56,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Jan 2008 23:28:27 -0000
+X-List-Received-Date: Sun, 27 Jan 2008 01:35:16 -0000
 
-* include/grub/powerpc/ieee1275/kernel.h: Introduce GRUB_MOD_GAP
-to create a gap between _end and the modules added to the image
-with grub-mkrescue.  That fixes "CLAIM failed" on PowerMAC.
-* kern/powerpc/ieee1275/init.c: Use GRUB_MOD_GAP.
-* util/elf/grub-mkimage.c (add_segments): Likewise.
----
+On Jan 27, 2008 5:24 AM, walt <wa1ter@myrealbox.com> wrote:
+>
+> On Sat, 2008-01-26 at 23:01 +0800, Bean wrote:
+> > this is the patch, problems found:
+> >
+> > 1, the mbi structure is not initialized to all zeros, this means some
+> > important member, like mods_count, will contain trash.
+> > 2, the entry point in the header is virtual address, we need to
+> > translate it to physical address...
+>
+> Yes!  I just discovered that I can multiboot the netbsd kernel off
+> of a FAT32 fs or even an NTFS fs, but *not* off of a UFS fs :o/
+>
+> Apparently "something bad" happens to the kernel in the process of
+> reading or loading it from the UFS fs.  I can read small text files
+> from a UFS fs, however, so I'm thinking maybe this has something to
+> do with the size of the netbsd kernel?
+>
+> BTW, I've tried booting the netbsd kernel off of a FreeBSD UFS1 fs
+> but I can't tell if my NetBSD partition is UFS1 or UFS2 -- dumpfs
+> doesn't say which kind it is.  I confess I really don't remember if
+> I have any UFS2 partitions or not.
+>
+> Excellent work so far in just one day!  Got any other tricks? :o)
 
- include/grub/powerpc/ieee1275/kernel.h |    5 +++++
- kern/powerpc/ieee1275/init.c           |    2 +-
- util/elf/grub-mkimage.c                |    2 +-
- 3 files changed, 7 insertions(+), 2 deletions(-)
+please make a small ufs image containing the netbsd kernel, i don't a
+a bsd system at hand.
 
-diff --git a/include/grub/powerpc/ieee1275/kernel.h b/include/grub/powerpc/ieee1275/kernel.h
-index 107b928..129ee20 100644
---- a/include/grub/powerpc/ieee1275/kernel.h
-+++ b/include/grub/powerpc/ieee1275/kernel.h
-@@ -23,6 +23,11 @@
- 
- #define GRUB_MOD_ALIGN 0x1000
- 
-+/* Minimal gap between _end and the start of the modules.  It's a hack
-+   for PowerMac to prevent "CLAIM failed" error.  The real fix is to
-+   rewrite grub-mkimage to generate valid ELF files.  */
-+#define GRUB_MOD_GAP 0x8000
-+
- void EXPORT_FUNC (grub_reboot) (void);
- void EXPORT_FUNC (grub_halt) (void);
- 
-diff --git a/kern/powerpc/ieee1275/init.c b/kern/powerpc/ieee1275/init.c
-index b38f017..6d08140 100644
---- a/kern/powerpc/ieee1275/init.c
-+++ b/kern/powerpc/ieee1275/init.c
-@@ -242,5 +242,5 @@ grub_get_rtc (void)
- grub_addr_t
- grub_arch_modules_addr (void)
- {
--  return ALIGN_UP(_end, GRUB_MOD_ALIGN);
-+  return ALIGN_UP(_end + GRUB_MOD_GAP, GRUB_MOD_ALIGN);
- }
-diff --git a/util/elf/grub-mkimage.c b/util/elf/grub-mkimage.c
-index 9e44af1..316169f 100644
---- a/util/elf/grub-mkimage.c
-+++ b/util/elf/grub-mkimage.c
-@@ -218,7 +218,7 @@ add_segments (char *dir, FILE *out, int chrp, char *mods[])
-       grub_addr_t modbase;
- 
-       /* Place modules just after grub segment.  */
--      modbase = ALIGN_UP(grub_end, GRUB_MOD_ALIGN);
-+      modbase = ALIGN_UP(grub_end + GRUB_MOD_GAP, GRUB_MOD_ALIGN);
- 
-       /* Construct new segment header for modules.  */
-       phdr = phdrs + grub_target_to_host16 (ehdr.e_phnum);
+-- 
+Bean
 
 
