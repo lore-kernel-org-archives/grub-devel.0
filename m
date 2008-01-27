@@ -1,43 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJEEX-0000sj-DX
-	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 15:36:05 -0500
+	id 1JJEwz-0003cg-2I
+	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 16:22:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJEEW-0000sa-I3
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:36:04 -0500
+	id 1JJEwx-0003cb-SM
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 16:21:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJEEV-0000sA-3W
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:36:04 -0500
+	id 1JJEwu-0003c5-Fd
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 16:21:58 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJEEU-0000s7-V7
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:36:02 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JJEEU-0005FB-RC
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 15:36:02 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 27 Jan 2008 15:36:01 -0500
-Received: from [192.168.1.28] (pool-96-227-20-21.phlapa.east.verizon.net
-	[96.227.20.21])
-	by relay.cesmail.net (Postfix) with ESMTP id 4A0AF618FE1;
-	Sun, 27 Jan 2008 15:36:01 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: Robert Millan <rmh@aybabtu.com>
-In-Reply-To: <20080127101341.GA15445@thorin>
-References: <20080126232811.19279.49191.stgit@dv.roinet.com>
-	<20080126232823.19279.25498.stgit@dv.roinet.com>
-	<20080127090233.GC11381@thorin>
-	<20080127042731.4y2181hfk04so848@webmail.spamcop.net>
-	<20080127101341.GA15445@thorin>
-Content-Type: text/plain
-Date: Sun, 27 Jan 2008 15:36:00 -0500
-Message-Id: <1201466160.3548.0.camel@rd>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
-Content-Transfer-Encoding: 7bit
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJEwu-0003c2-A0
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 16:21:56 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJEwu-00064l-0l
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 16:21:56 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJEwo-00069E-P9
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 22:21:55 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JJEVI-0003DO-81
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 21:53:24 +0100
+Date: Sun, 27 Jan 2008 21:53:24 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080127205324.GB8496@thorin>
+References: <479ce4d6.2c99260a.0d02.ffff95d7SMTPIN_ADDED@mx.google.com>
+	<479CE936.5090902@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <479CE936.5090902@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: [PATCH 3/3] Work around "CLAIM failed" on PowerMac
+Subject: Re: Grub-devel Digest, Vol 47, Issue 110
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,28 +52,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jan 2008 20:36:04 -0000
+X-List-Received-Date: Sun, 27 Jan 2008 21:22:00 -0000
 
+On Sun, Jan 27, 2008 at 12:27:34PM -0800, Dean Loros wrote:
+> >>2. I've been using Grub-GFXboot--Is Grub2 capable of similar eyecandy yet?
+> >
+> >Yes, check gfxterm and the background_image command.  Unfortunately not
+> >quite documented yet.
+> >
+> got any tips on the docs?
 
-On Sun, 2008-01-27 at 11:13 +0100, Robert Millan wrote:
-> On Sun, Jan 27, 2008 at 04:27:31AM -0500, Pavel Roskin wrote:
-> > Quoting Robert Millan <rmh@aybabtu.com>:
-> > 
-> > >On Sat, Jan 26, 2008 at 06:28:23PM -0500, Pavel Roskin wrote:
-> > >>-  return ALIGN_UP(_end, GRUB_MOD_ALIGN);
-> > >>+  return ALIGN_UP(_end + GRUB_MOD_GAP, GRUB_MOD_ALIGN);
-> > >
-> > >Did you check if the requirement is just a bigger alignment rather than
-> > >a gap?
-> > 
-> > Yes, I checked that.  I wish it would be bigger alignment, but it's not.
-> 
-> Ah, ok.
-
-Applied.
+See:  http://grub.enbug.org/
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
