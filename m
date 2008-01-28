@@ -1,53 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJTd9-0000cN-14
-	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 08:02:31 -0500
+	id 1JJUIF-0000F7-0v
+	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 08:44:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJTd7-0000cI-RW
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 08:02:29 -0500
+	id 1JJUID-0000Ey-5D
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 08:44:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJTd6-0000c6-CZ
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 08:02:29 -0500
+	id 1JJUIC-0000Em-0f
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 08:44:56 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJTd6-0000c3-6r
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 08:02:28 -0500
-Received: from hs-out-0708.google.com ([64.233.178.244]
-	helo=hs-out-2122.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JJTd6-0000po-0g
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 08:02:28 -0500
-Received: by hs-out-2122.google.com with SMTP id 55so1659614hsc.10
-	for <grub-devel@gnu.org>; Mon, 28 Jan 2008 05:02:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=9n67UbECKu4QV6zSmNmLawFNPHBqBsGVQcwQ9J4opRA=;
-	b=pxHduiW++BKVDQcNGm+aUb1GWF7mBESRd1J1hfG5QJoC41vqdAx2/PLU5PfjBgQp6jLXmudP9MFkKE/jKpRxKgCmHu3UJ3YdZ4CuTxfUlqRHlLEl0HakXuG/EEAI0OL94kHJvoJBAcBrWBGzO/25v6kfq7h+3MPFiJXoPMTDl6E=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=cs8Y3NnrqQx08KDK0n4R44sQX35zEOeOmk5dn3njlYTkSWaIgbB1REB7hTuNAeqLqKkOMj2TSVQ0vIUDXyXH16hwL33haayoRWDpM59HSPk0V608KBgYFskDVfLF9kcN4ah59x8mIG/pOxnH/zMFKpppYUM8llO+zNlxR7Lg+ng=
-Received: by 10.110.11.10 with SMTP id 10mr1853548tik.43.1201525345044;
-	Mon, 28 Jan 2008 05:02:25 -0800 (PST)
-Received: by 10.110.31.8 with HTTP; Mon, 28 Jan 2008 05:02:24 -0800 (PST)
-Message-ID: <ca0f59980801280502ma7b2736td40932603f49190d@mail.gmail.com>
-Date: Mon, 28 Jan 2008 21:02:24 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87tzkym7f8.fsf@xs4all.nl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJUIB-0000Ej-Tn
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 08:44:55 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JJUIB-0003JY-T5
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 08:44:56 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 28 Jan 2008 08:44:55 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id D5C3D618FE1
+	for <grub-devel@gnu.org>; Mon, 28 Jan 2008 08:44:53 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080128093028.GA29689@thorin>
+References: <1201490732.20392.15.camel@rd> <20080128090910.GC13368@thorin>
+	<20080128093028.GA29689@thorin>
+Content-Type: text/plain
+Date: Mon, 28 Jan 2008 08:44:51 -0500
+Message-Id: <1201527891.15848.6.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <fmtfdf$ano$1@ger.gmane.org> <20080124171206.GA1515@thorin>
-	<ca0f59980801260701t33fa019ct1a0175c9a63a8462@mail.gmail.com>
-	<1201382697.541.11.camel@k9.localnet>
-	<ca0f59980801261735h28939fe7s38b1d126fa4e60f6@mail.gmail.com>
-	<1201464791.964.23.camel@k9>
-	<ca0f59980801271225u306a6fadt5e5ed0effd4ea529@mail.gmail.com>
-	<1201485266.11624.12.camel@k9.localnet>
-	<ca0f59980801280202l1bcfacfbye48053dc15f4c211@mail.gmail.com>
-	<87tzkym7f8.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: booting kernel of NetBSD (Re: UFS (FFS) support seems broken in
-	grub2)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: GRUB_MOD_GAP for non-ieee1275 ELF platforms
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,50 +46,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jan 2008 13:02:30 -0000
+X-List-Received-Date: Mon, 28 Jan 2008 13:44:57 -0000
 
-On Jan 28, 2008 9:00 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> Bean <bean123ch@gmail.com> writes:
->
-> > On Jan 28, 2008 9:54 AM, walt <wa1ter@myrealbox.com> wrote:
-> >>
-> >> On Mon, 2008-01-28 at 04:25 +0800, Bean wrote:
-> >> ...
-> >> > > > please make a small ufs image containing the netbsd kernel, i don't a
-> >> > > > a bsd system at hand
-> >>
-> >> http://leaf.dragonflybsd.org/~wa1ter/ufs.gz
-> >>
-> >> I included a small text file (motd) to demonstrate that you can cat it
-> >> okay, but when you try 'multiboot /netbsd' you should get the same error
-> >> I've been describing.
-> >>
-> >>
-> >> > btw, if you have time, please try the a.out loader, it should be able
-> >> > to boot /boot/loader of freebsd, i don't know if openbsd and netbsd
-> >> > use the same booting method.
-> >>
-> >> diff --git a/conf/i386-pc.rmk b/conf/i386-pc.rmk
-> >>
-> >> Heh.  I'm assuming an .rmk file involves ruby somehow?  The bonehead
-> >> build process that I'm using doesn't turn an .rmk into a .mk AFAICT,
-> >> but I'd like to know how to do it.
-> >
-> > all you need to do is do install ruby.
-> >
-> > here is a patch for ufs, it fix the indirect block calculation problem.
-> >
-> >       * fs/ufs.c (INODE_BLKSZ): Fix incorrect value.
-> >       (grub_ufs_get_file_block): Fix indirect block calculation problem.
->
-> Fine for me, if you tested this.
->
-> This patch fixes this specific problem regarding loading this
-> multiboot kernel from UFS?
+On Mon, 2008-01-28 at 10:30 +0100, Robert Millan wrote:
+> On Mon, Jan 28, 2008 at 10:09:10AM +0100, Robert Millan wrote:
+> > > Also, I don't see how GRUB_MOD_GAP would not be defined to 0x8000 for
+> > > i386-ieee1275 platform considering that
+> > > include/grub/i386/ieee1275/kernel.h simply includes
+> > > include/grub/powerpc/ieee1275/kernel.h
+> > 
+> > Sounds strange.. I'm wondering that myself.  Will check..
+> 
+> Ah, right.  The problem is not on i386-ieee1275 but on i386-linuxbios,
+> which uses util/elf/grub-mkimage.c.
 
-yes, it works for me.
+Sorry, I didn't realize that i386-linuxbios was affected by my patch.
+
+> So, we define GRUB_MOD_GAP for every port that wants to use ELF ?  Or we
+> put the fallback only in grub-mkimage.c ?  I don't like either of the
+> solutions very much :-(
+> 
+> What do you suggest?
+
+I would prefer to have GRUB_MOD_GAP is all headers.  Once it's not
+needed, it could be removed across the board.
 
 -- 
-Bean
+Regards,
+Pavel Roskin
 
 
