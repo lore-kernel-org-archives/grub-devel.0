@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJKct-0004lr-FG
-	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 22:25:39 -0500
+	id 1JJPfI-0006ht-RY
+	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 03:48:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJKcr-0004jf-P5
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 22:25:37 -0500
+	id 1JJPfG-0006eV-KR
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:48:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJKcp-0004hM-Qo
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 22:25:37 -0500
+	id 1JJPfF-0006cB-34
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:48:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJKcp-0004hH-Ne
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 22:25:35 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JJKcp-0000RZ-PM
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 22:25:35 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 27 Jan 2008 22:25:34 -0500
-Received: from [192.168.1.28] (pool-96-227-20-21.phlapa.east.verizon.net
-	[96.227.20.21])
-	by relay.cesmail.net (Postfix) with ESMTP id 95522618FE1;
-	Sun, 27 Jan 2008 22:25:33 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: Robert Millan <rmh@aybabtu.com>,
-	The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: text/plain
-Date: Sun, 27 Jan 2008 22:25:32 -0500
-Message-Id: <1201490732.20392.15.camel@rd>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: 
-Subject: Redefining GRUB_MOD_GAP in init.c
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJPfE-0006bt-Tk
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:48:24 -0500
+Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JJPfE-0008Bg-A0
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:48:24 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0S8mLum057679
+	for <grub-devel@gnu.org>; Mon, 28 Jan 2008 09:48:22 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <479CC310.2010607@gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Mon, 28 Jan 2008 09:49:51 +0100
+In-Reply-To: <479CC310.2010607@gmail.com> (Dean Loros's message of "Sun, 27
+	Jan 2008 09:44:48 -0800")
+Message-ID: <87r6g2xrkg.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: What is the current status?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,35 +45,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jan 2008 03:25:38 -0000
+X-List-Received-Date: Mon, 28 Jan 2008 08:48:27 -0000
 
-Hi Robert,
+Dean Loros <autocrosser1@gmail.com> writes:
 
-I'm concerned about your latest commit:
+Hi,
 
-        * kern/powerpc/ieee1275/init.c (grub_arch_modules_addr): Skip
-        `GRUB_MOD_GAP' for platforms in which it's not defined.
+> I've been following the list (sort-of) for some time now & I have
+> several questions--
+>
+> 1. Is Grub2 up to the usability of Grub?
 
-The algorithm for calculating the start of the modules should be exactly
-the same in grub-mkimage and in the core.  Any fallbacks should be
-coherent if possible.  Therefore, I think it would be better to define
-GRUB_MOD_GAP only in header files.
+If it isn't, please report so.  We are close to having something
+stable.  Bug reports can help us a lot.
 
-It's hard for me to understand why kern/powerpc/ieee1275/init.c can be
-used on any platform other than PowerPC.  I was assuming that my changes
-would not affect other platforms.
+> 2. I've been using Grub-GFXboot--Is Grub2 capable of similar eyecandy yet?
 
-Also, I don't see how GRUB_MOD_GAP would not be defined to 0x8000 for
-i386-ieee1275 platform considering that
-include/grub/i386/ieee1275/kernel.h simply includes
-include/grub/powerpc/ieee1275/kernel.h
+This is work in progress.
 
-I suggest that i386-ieee1275 stops using any files for PowerPC.
-kernel.h is not big, so it shouldn't be a problem to copy it.  As for
-init.c, it should be either copied or moved to a more suitable place.
+> 3. Has UUID been implemented yet?
 
--- 
-Regards,
-Pavel Roskin
+Not yet.  Do you want to do this?  It shouldn't be hard to do, a good
+task for someone who wants to works on GRUB 2.
+
+> 4. How stable is the current CVS?
+
+What is the unit this is measured in?
+
+> 5. My system is dual-boot---Testing Ubuntu (Hardy) & Stable
+> (Gutsy)--No Windoze--any config issues?
+
+Not that we know of.  It would help if people report bugs :-)
+
+--
+Marco
+
 
 
