@@ -1,38 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJPfI-0006ht-RY
-	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 03:48:28 -0500
+	id 1JJPhj-0008Ce-Lj
+	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 03:50:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJPfG-0006eV-KR
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:48:26 -0500
+	id 1JJPhh-0008CL-Nc
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:50:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJPfF-0006cB-34
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:48:26 -0500
+	id 1JJPhe-0008C9-At
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:50:56 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJPfE-0006bt-Tk
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:48:24 -0500
-Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JJPfE-0008Bg-A0
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:48:24 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJPhe-0008C6-5s
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:50:54 -0500
+Received: from mx20.gnu.org ([199.232.41.8])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <mgerards@xs4all.nl>) id 1JJPhd-00009k-RS
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:50:53 -0500
+Received: from smtp-vbr8.xs4all.nl ([194.109.24.28])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JJPhd-0000ir-7F
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:50:53 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0S8mLum057679
-	for <grub-devel@gnu.org>; Mon, 28 Jan 2008 09:48:22 +0100 (CET)
+	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0S8oi0E020955;
+	Mon, 28 Jan 2008 09:50:49 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <479CC310.2010607@gmail.com>
+References: <20080127091257.GB13434@thorin>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Mon, 28 Jan 2008 09:49:51 +0100
-In-Reply-To: <479CC310.2010607@gmail.com> (Dean Loros's message of "Sun, 27
-	Jan 2008 09:44:48 -0800")
-Message-ID: <87r6g2xrkg.fsf@xs4all.nl>
+Date: Mon, 28 Jan 2008 09:52:10 +0100
+In-Reply-To: <20080127091257.GB13434@thorin> (Robert Millan's message of "Sun, 
+	27 Jan 2008 10:12:57 +0100")
+Message-ID: <87myqqxrgl.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: What is the current status?
+X-detected-kernel: by mx20.gnu.org: FreeBSD 4.6-4.9
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Cc: devel@lists.laptop.org
+Subject: Re: status of GRUB on XO
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,37 +51,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jan 2008 08:48:27 -0000
+X-List-Received-Date: Mon, 28 Jan 2008 08:50:58 -0000
 
-Dean Loros <autocrosser1@gmail.com> writes:
+Robert Millan <rmh@aybabtu.com> writes:
 
-Hi,
+Hi Robert,
 
-> I've been following the list (sort-of) for some time now & I have
-> several questions--
+> Reporting current status of GRUB on XO:
 >
-> 1. Is Grub2 up to the usability of Grub?
+>   - Missing some parts of AT keyboard driver (arrows don't work).
 
-If it isn't, please report so.  We are close to having something
-stable.  Bug reports can help us a lot.
+Is this a general issue with your driver?  For arrow keys you need to
+process multiple scancodes, IIRC.
 
-> 2. I've been using Grub-GFXboot--Is Grub2 capable of similar eyecandy yet?
+>   - Can only access SD cards (via OFW callbacks), in any of the filesystems
+>     supported by GRUB.  Accessing the NAND or USB drives will require adding
+>     new drivers (I expect the latter will come soon, since it is also needed
+>     on i386-pc).
 
-This is work in progress.
+What kind of interface does the NAND drive have?  ATA? ;-)
 
-> 3. Has UUID been implemented yet?
+>   - Supports serial terminal (I couldn't try this on real hardware, but I
+>     assume it works).
 
-Not yet.  Do you want to do this?  It shouldn't be hard to do, a good
-task for someone who wants to works on GRUB 2.
+So this is not an issue now?
 
-> 4. How stable is the current CVS?
+>   - Loader only supports Multiboot2 images for now.
 
-What is the unit this is measured in?
+There are multiboot kernels already? :-)
 
-> 5. My system is dual-boot---Testing Ubuntu (Hardy) & Stable
-> (Gutsy)--No Windoze--any config issues?
-
-Not that we know of.  It would help if people report bugs :-)
+It would be nice if something like Xen will be converted to
+multiboot2.
 
 --
 Marco
