@@ -1,54 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJJD2-0006Rd-To
-	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 20:54:53 -0500
+	id 1JJKct-0004lr-FG
+	for mharc-grub-devel@gnu.org; Sun, 27 Jan 2008 22:25:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJJD1-0006RD-AY
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 20:54:51 -0500
+	id 1JJKcr-0004jf-P5
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 22:25:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJJCy-0006Qh-II
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 20:54:49 -0500
+	id 1JJKcp-0004hM-Qo
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 22:25:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJJCy-0006Qe-Cg
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 20:54:48 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JJJCy-0004zT-1T
-	for grub-devel@gnu.org; Sun, 27 Jan 2008 20:54:48 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JJJCt-0003pH-Id
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 01:54:43 +0000
-Received: from adsl-69-234-211-197.dsl.irvnca.pacbell.net ([69.234.211.197])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 28 Jan 2008 01:54:43 +0000
-Received: from wa1ter by adsl-69-234-211-197.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 28 Jan 2008 01:54:43 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: walt <wa1ter@myrealbox.com>
-Date: Sun, 27 Jan 2008 17:54:26 -0800
-Message-ID: <1201485266.11624.12.camel@k9.localnet>
-References: <fmtfdf$ano$1@ger.gmane.org> <fna6pi$jlr$1@ger.gmane.org>
-	<20080124143306.GB8248@thorin> <20080124145317.GA9385@thorin>
-	<1201193272.334.2.camel@k9.localnet> <20080124171206.GA1515@thorin>
-	<ca0f59980801260701t33fa019ct1a0175c9a63a8462@mail.gmail.com>
-	<1201382697.541.11.camel@k9.localnet>
-	<ca0f59980801261735h28939fe7s38b1d126fa4e60f6@mail.gmail.com>
-	<1201464791.964.23.camel@k9>
-	<ca0f59980801271225u306a6fadt5e5ed0effd4ea529@mail.gmail.com>
-Mime-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJKcp-0004hH-Ne
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 22:25:35 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JJKcp-0000RZ-PM
+	for grub-devel@gnu.org; Sun, 27 Jan 2008 22:25:35 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 27 Jan 2008 22:25:34 -0500
+Received: from [192.168.1.28] (pool-96-227-20-21.phlapa.east.verizon.net
+	[96.227.20.21])
+	by relay.cesmail.net (Postfix) with ESMTP id 95522618FE1;
+	Sun, 27 Jan 2008 22:25:33 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
+To: Robert Millan <rmh@aybabtu.com>,
+	The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain
+Date: Sun, 27 Jan 2008 22:25:32 -0500
+Message-Id: <1201490732.20392.15.camel@rd>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
 Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-211-197.dsl.irvnca.pacbell.net
-In-Reply-To: <ca0f59980801271225u306a6fadt5e5ed0effd4ea529@mail.gmail.com>
-X-Mailer: Evolution 2.12.2 
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: booting kernel of NetBSD (Re: UFS (FFS) support seems broken
-	in grub2)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: 
+Subject: Redefining GRUB_MOD_GAP in init.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,32 +45,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jan 2008 01:54:51 -0000
+X-List-Received-Date: Mon, 28 Jan 2008 03:25:38 -0000
 
+Hi Robert,
 
-On Mon, 2008-01-28 at 04:25 +0800, Bean wrote:
-...
-> > > please make a small ufs image containing the netbsd kernel, i don't a
-> > > a bsd system at hand
+I'm concerned about your latest commit:
 
-http://leaf.dragonflybsd.org/~wa1ter/ufs.gz
+        * kern/powerpc/ieee1275/init.c (grub_arch_modules_addr): Skip
+        `GRUB_MOD_GAP' for platforms in which it's not defined.
 
-I included a small text file (motd) to demonstrate that you can cat it
-okay, but when you try 'multiboot /netbsd' you should get the same error
-I've been describing.
+The algorithm for calculating the start of the modules should be exactly
+the same in grub-mkimage and in the core.  Any fallbacks should be
+coherent if possible.  Therefore, I think it would be better to define
+GRUB_MOD_GAP only in header files.
 
+It's hard for me to understand why kern/powerpc/ieee1275/init.c can be
+used on any platform other than PowerPC.  I was assuming that my changes
+would not affect other platforms.
 
-> btw, if you have time, please try the a.out loader, it should be able
-> to boot /boot/loader of freebsd, i don't know if openbsd and netbsd
-> use the same booting method.
+Also, I don't see how GRUB_MOD_GAP would not be defined to 0x8000 for
+i386-ieee1275 platform considering that
+include/grub/i386/ieee1275/kernel.h simply includes
+include/grub/powerpc/ieee1275/kernel.h
 
-diff --git a/conf/i386-pc.rmk b/conf/i386-pc.rmk
+I suggest that i386-ieee1275 stops using any files for PowerPC.
+kernel.h is not big, so it shouldn't be a problem to copy it.  As for
+init.c, it should be either copied or moved to a more suitable place.
 
-Heh.  I'm assuming an .rmk file involves ruby somehow?  The bonehead
-build process that I'm using doesn't turn an .rmk into a .mk AFAICT,
-but I'd like to know how to do it.
-
-
-
+-- 
+Regards,
+Pavel Roskin
 
 
