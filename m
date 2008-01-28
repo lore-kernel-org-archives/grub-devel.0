@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJPrs-0003LJ-4g
-	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 04:01:28 -0500
+	id 1JJQ18-00005X-NJ
+	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 04:11:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJPrq-0003Kv-7l
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 04:01:26 -0500
+	id 1JJQ16-00004w-Ow
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 04:11:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJPrn-0003Jx-OA
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 04:01:24 -0500
+	id 1JJQ15-0008W6-Se
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 04:11:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJPrn-0003Ju-IP
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 04:01:23 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJQ15-0008Vz-LZ
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 04:10:59 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJPrn-0001rK-25
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 04:01:23 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJQ15-0003I0-FU
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 04:10:59 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JJPrl-0007L8-B8; Mon, 28 Jan 2008 10:01:22 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJQ12-0007La-TQ
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 10:10:58 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JJPq8-0003YM-Mw; Mon, 28 Jan 2008 09:59:40 +0100
-Date: Mon, 28 Jan 2008 09:59:40 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JJPzK-0003eP-NQ
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 10:09:10 +0100
+Date: Mon, 28 Jan 2008 10:09:10 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080128085940.GB13368@thorin>
-References: <20080127091257.GB13434@thorin> <87myqqxrgl.fsf@xs4all.nl>
+Message-ID: <20080128090910.GC13368@thorin>
+References: <1201490732.20392.15.camel@rd>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="HlL+5n6rz5pIUxbD"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <87myqqxrgl.fsf@xs4all.nl>
+In-Reply-To: <1201490732.20392.15.camel@rd>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,8 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: devel@lists.laptop.org
-Subject: Re: status of GRUB on XO
+Subject: Re: Redefining GRUB_MOD_GAP in init.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,47 +51,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jan 2008 09:01:26 -0000
+X-List-Received-Date: Mon, 28 Jan 2008 09:11:01 -0000
 
-
---HlL+5n6rz5pIUxbD
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-
-On Mon, Jan 28, 2008 at 09:52:10AM +0100, Marco Gerards wrote:
-> >
-> >   - Missing some parts of AT keyboard driver (arrows don't work).
+On Sun, Jan 27, 2008 at 10:25:32PM -0500, Pavel Roskin wrote:
+> Hi Robert,
 > 
-> Is this a general issue with your driver?  For arrow keys you need to
-> process multiple scancodes, IIRC.
-
-Yes.  Other keys that are composed in the same way aren't captured either.
-Should be trivial to fix but I haven't had time so far :-/
-
-> >   - Can only access SD cards (via OFW callbacks), in any of the filesystems
-> >     supported by GRUB.  Accessing the NAND or USB drives will require adding
-> >     new drivers (I expect the latter will come soon, since it is also needed
-> >     on i386-pc).
+> I'm concerned about your latest commit:
 > 
-> What kind of interface does the NAND drive have?  ATA? ;-)
-
-No way, there's no room for legacy cruft in such a small laptop ;-)
-
-> >   - Supports serial terminal (I couldn't try this on real hardware, but I
-> >     assume it works).
+>         * kern/powerpc/ieee1275/init.c (grub_arch_modules_addr): Skip
+>         `GRUB_MOD_GAP' for platforms in which it's not defined.
 > 
-> So this is not an issue now?
+> The algorithm for calculating the start of the modules should be exactly
+> the same in grub-mkimage and in the core.  Any fallbacks should be
+> coherent if possible.  Therefore, I think it would be better to define
+> GRUB_MOD_GAP only in header files.
 
-Real hardware has a serial port, but only if you have an adaptor (which I
-don't).
+Sorry, I should've really sent this for review;  it wasn't such an obvious fix
+as you pointed out.  I'll get that moved to headers as you suggest.
 
-> >   - Loader only supports Multiboot2 images for now.
+> Also, I don't see how GRUB_MOD_GAP would not be defined to 0x8000 for
+> i386-ieee1275 platform considering that
+> include/grub/i386/ieee1275/kernel.h simply includes
+> include/grub/powerpc/ieee1275/kernel.h
+
+Sounds strange.. I'm wondering that myself.  Will check..
+
+> It's hard for me to understand why kern/powerpc/ieee1275/init.c can be
+> used on any platform other than PowerPC.  I was assuming that my changes
+> would not affect other platforms.
 > 
-> There are multiboot kernels already? :-)
+> [...]
+> I suggest that i386-ieee1275 stops using any files for PowerPC.
+> kernel.h is not big, so it shouldn't be a problem to copy it.  As for
+> init.c, it should be either copied or moved to a more suitable place.
 
-I wrote two of them, hang.S and crash.S.  They aren't very useful but serve as
-testcase most of the time.
+I think it's safe to say that the only part of kern/powerpc/ieee1275/init.c
+that only works on PowerPC is its name ;-)
+
+Maybe it's time we move out those generic files under powerpc directory.  I
+propose moving the following:
+
+kern/powerpc/ieee1275/init.c
+kern/powerpc/ieee1275/cmain.c
+kern/powerpc/ieee1275/openfw.c
+loader/powerpc/ieee1275/multiboot2.c
+
+Does that seem fine?
 
 -- 
 Robert Millan
@@ -100,45 +104,5 @@ Robert Millan
 <GPLv2> I know my rights; I want my phone call!
 <DRM> What use is a phone call… if you are unable to speak?
 (as seen on /.)
-
---HlL+5n6rz5pIUxbD
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: attachment; filename="hang.S"
-
-/* Trivial multiboot2 program.
-
-   gcc -fno-builtin -nostdinc -m32 -nostdlib -Wl,-N -Wl,-Ttext -Wl,0x100000 -o hang hang.S
-*/
-
-	.file	"startup.S"
-	.text
-	.globl	_start
-
-_start:
-	jmp _start
-
-	.long	0xe85250d6
-	.long	0
-	.long	-0xe85250d6
-
---HlL+5n6rz5pIUxbD
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: attachment; filename="crash.S"
-
-/* Trivial multiboot2 program.
-
-   gcc -fno-builtin -nostdinc -m32 -nostdlib -Wl,-N -Wl,-Ttext -Wl,0x100000 -o crash crash.S
-*/
-
-	.file	"startup.S"
-	.text
-	.globl	_start
-
-_start:
-	.long	0xe85250d6
-	.long	0
-	.long	-0xe85250d6
-
---HlL+5n6rz5pIUxbD--
 
 
