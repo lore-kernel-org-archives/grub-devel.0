@@ -1,40 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJPj7-0000Xi-TJ
-	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 03:52:25 -0500
+	id 1JJPld-0000jO-Dz
+	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 03:55:01 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJPj5-0000XL-6i
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:52:23 -0500
+	id 1JJPlb-0000j8-JP
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:54:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJPj3-0000X8-Go
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:52:22 -0500
+	id 1JJPlW-0000ic-8r
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:54:58 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJPj3-0000X5-BE
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:52:21 -0500
-Received: from smtp-vbr2.xs4all.nl ([194.109.24.22])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JJPj2-0000Nb-RZ
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:52:21 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0S8qJhk098558
-	for <grub-devel@gnu.org>; Mon, 28 Jan 2008 09:52:20 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJPlW-0000iZ-33
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:54:54 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJPlV-0000oi-Mq
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 03:54:53 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJPlR-0007Ki-Va
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 09:54:52 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JJPjV-0003U3-Ua
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 09:52:49 +0100
+Date: Mon, 28 Jan 2008 09:52:49 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080123104737.GA24943@thorin>
-	<200801242226.48948.okuji@enbug.org> <87fxwml1uz.fsf@xs4all.nl>
-	<200801252222.13721.okuji@enbug.org>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Mon, 28 Jan 2008 09:53:49 +0100
-In-Reply-To: <200801252222.13721.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Fri, 25 Jan 2008 22:22:13 +0100")
-Message-ID: <87fxwixrdu.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080128085249.GA13368@thorin>
+References: <20080124143306.GB8248@thorin> <20080124145317.GA9385@thorin>
+	<1201193272.334.2.camel@k9.localnet> <20080124171206.GA1515@thorin>
+	<ca0f59980801260701t33fa019ct1a0175c9a63a8462@mail.gmail.com>
+	<1201382697.541.11.camel@k9.localnet>
+	<ca0f59980801261735h28939fe7s38b1d126fa4e60f6@mail.gmail.com>
+	<1201464791.964.23.camel@k9>
+	<ca0f59980801271225u306a6fadt5e5ed0effd4ea529@mail.gmail.com>
+	<1201485266.11624.12.camel@k9.localnet>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] use at_keyboard.c on i386-ieee1275
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1201485266.11624.12.camel@k9.localnet>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: booting kernel of NetBSD (Re: UFS (FFS) support seems broken in
+	grub2)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,38 +59,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jan 2008 08:52:23 -0000
+X-List-Received-Date: Mon, 28 Jan 2008 08:54:59 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Sun, Jan 27, 2008 at 05:54:26PM -0800, walt wrote:
+> 
+> Heh.  I'm assuming an .rmk file involves ruby somehow?  The bonehead
+> build process that I'm using doesn't turn an .rmk into a .mk AFAICT,
+> but I'd like to know how to do it.
 
-> On Friday 25 January 2008 09:56, Marco Gerards wrote:
->> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
->> > On Thursday 24 January 2008 13:39, Robert Millan wrote:
->> >> So perhaps it's a good idea to release 1.96 with known regressions after
->> >> all.
->> >
->> > I think that would be a nicer approach at this stage. Anyway, nobody
->> > expects that GRUB 2 is rock-solid (am I wrong?), so it would be more
->> > convenient for the development to have a release frequently.
->>
->> Agreed.  Often, people just use a release instead of CVS and report
->> bugs.  It would be better for us if newer versions were tested.
->> Perhaps nightly snapshots would be nice, if there was an easy way to
->> set this up...
->
-> I have heard that savannah hackers can set up a nightly snapshot, so I can ask 
-> them, if you really want.
+Try ./autogen.sh
 
-Please do! :-)
+-- 
+Robert Millan
 
-> So, for the next release, I will make it in next weekend (on the 2nd or the 
-> 3rd), if nobody objects. Meanwhile, if you know user-visible changes which 
-> are not written in NEWS yet, please fill them up in that file.
-
-I will go over the ChangeLog to see if more has to be added.
-
---
-Marco
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
