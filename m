@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJmWn-0000DZ-Ct
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:13:13 -0500
+	id 1JJmcv-000339-90
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:19:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJmWm-0000DJ-6r
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:13:12 -0500
+	id 1JJmct-00032h-68
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:19:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJmWh-0000Co-Md
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:13:11 -0500
+	id 1JJmcs-00032D-D1
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:19:30 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmWh-0000Cl-K0
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:13:07 -0500
-Received: from smtp-vbr10.xs4all.nl ([194.109.24.30])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JJmWh-0004F6-Be
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:13:07 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr10.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0T9D0k5044736
-	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 10:13:06 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmcs-000329-3t
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:19:30 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJmcr-0005iv-1j
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:19:29 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJmcm-00015v-RO
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:19:28 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JJmb2-00081E-Q7
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:17:36 +0100
+Date: Tue, 29 Jan 2008 10:17:36 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980801271053s49b8dfbes356e6e496687759b@mail.gmail.com>
-	<20080127194135.GA7041@thorin>
-	<ca0f59980801271155w1890348fr7c0ac3a0f0e7c60c@mail.gmail.com>
-	<20080127200634.GA8249@thorin>
-	<ca0f59980801271210o276831acs9ca4eca2badf4f8a@mail.gmail.com>
-	<20080128091133.GA14058@thorin>
-	<ca0f59980801280348r686d3445qc24a7641228ffd29@mail.gmail.com>
-	<87y7a9auga.fsf@xs4all.nl>
-	<ca0f59980801290102y192a3fddjcfd9f80818e967d3@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 29 Jan 2008 10:14:33 +0100
-In-Reply-To: <ca0f59980801290102y192a3fddjcfd9f80818e967d3@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Tue, 29 Jan 2008 17:02:37 +0800")
-Message-ID: <87bq75at8m.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080129091736.GG30048@thorin>
+References: <20080128160905.GA2739@saphi> <20080128165504.GB9715@thorin>
+	<20080129051252.GA2504@saphi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] a.out kernel loader
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20080129051252.GA2504@saphi>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: IA64 port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,63 +52,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 09:13:12 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 09:19:31 -0000
 
-Bean <bean123ch@gmail.com> writes:
+On Tue, Jan 29, 2008 at 06:12:52AM +0100, Tristan Gingold wrote:
+> > Have you checked if this trick works on other ports?  Maybe it'd be a good idea
+> > to merge this first.
+> 
+> I don't really understand what do you mean by 'works on other ports'.  It is
+> designed to be an optionnal feature used only by ia64.  Nothing IA64 specific
+> and other ports may use it.  If we go this way, it would be good to slightly
+> improve it.
 
-> On Jan 29, 2008 4:48 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
->> Bean <bean123ch@gmail.com> writes:
->>
->> > On Jan 28, 2008 5:11 PM, Robert Millan <rmh@aybabtu.com> wrote:
->> >> On Mon, Jan 28, 2008 at 04:10:42AM +0800, Bean wrote:
->> >> > > > >
->> >> > > > > How FreeBSD-specific is this?  Will the same module apply to other a.out
->> >> > > > > binaries ?  (I ask since you gave it a generic name)
->> >> > > >
->> >> > > > it's an old format of the unix system:
->> >> > > >
->> >> > > > http://en.wikipedia.org/wiki/A.out
->> >> > >
->> >> > > I know.. I was referring to your loader.
->> >> >
->> >> > it should be generic, but i only test it using the loader from freebsd.
->> >>
->> >> In that case, I'd suggest putting it directly in loader/ (without i386/pc/).
->> >>
->> >> Moving files on CVS is a PITA :-/
->> >
->> > ok, here is the new patch.
->>
->> It would be nice if a.out support could be shared so it can be used
->> for multiboot as well.
->
-> you mean adding it to the multiboot module ?
+I suggest you just make sure it'll be usable on other ports in case a need
+arises, without going out of your way to support it.
 
-The multiboot standard supports a.out.  It would be nice if it was
-also capable of a.out.  So this code can somehow be shared, like ELF
-support is shared now.
+> > > +GRUB_MOD_INIT(linux_normal)
+> > > +{
+> > > +  (void) mod; /* To stop warning.  */
+> > > +  grub_register_command
+> > > +    ("linux", grub_normal_linux_command,
+> > > +     GRUB_COMMAND_FLAG_BOTH | GRUB_COMMAND_FLAG_NO_ARG_PARSE,
+> > > +     "linux FILE [ARGS...]",
+> > > +     "Load a linux kernel.", 0);
+> > > +  
+> > > +  grub_register_command
+> > > +    ("initrd", grub_normal_initrd_command,
+> > > +     GRUB_COMMAND_FLAG_BOTH | GRUB_COMMAND_FLAG_NO_ARG_PARSE,
+> > > +     "initrd FILE",
+> > > +     "Load an initrd.", 0);
+> > > +
+> > > +  grub_register_command
+> > > +    ("module", grub_normal_cmd_module,
+> > > +     GRUB_COMMAND_FLAG_BOTH | GRUB_COMMAND_FLAG_NO_ARG_PARSE,
+> > > +     "module FILE [ARGS...]",
+> > > +     "Load a Multiboot module.", 0);
+> > 
+> > Multiboot module loader in linux_normal.mod ?
+> 
+> Well, well well.  Long question :-)
+> 
+> Ia64 doesn't really fit in multiboot: it's a full 64 bits processor,
 
->> > +/* a_mid */
->> > +#define      MID_ZERO        0       /* unknown - implementation dependent */
->> > +#define      MID_SUN010      1       /* sun 68010/68020 binary */
->> > +#define      MID_SUN020      2       /* sun 68020-only binary */
->> > +#define MID_I386     134     /* i386 BSD binary */
->> > +#define MID_SPARC    138     /* sparc */
->> > +#define      MID_HP200       200     /* hp200 (68010) BSD binary */
->> > +#define      MID_HP300       300     /* hp300 (68020+68881) BSD binary */
->> > +#define      MID_HPUX        0x20C   /* hp200/300 HP-UX binary */
->> > +#define      MID_HPUX800     0x20B   /* hp800 HP-UX binary */
->>
->> Like Robert asked, did you type this yourself?
->
-> the header is copied from grub legacy image_aout.h, maybe i can format
-> it properly.
+But there's multiboot2.
 
-Please do not blindly assume the copyright assignments for GRUB Legacy
-are ok...  Perhaps they are not, I can't check...
+> there
+> may be no room for an header in the 8KB (or you have to waste a lot of memory
+> to keep alignment), no room for EFI pointers in the header and no Ia64 OS
+> uses it.  Well this were my conclusion when I read MB specs.
 
---
-Marco
+Does this affect only EFI, or ia64 in general (e.g. ia64-coreboot, when that
+exists) ?
 
+Also note the string "Load a Multiboot module." is present.
+
+If this is not multiboot, I'd suggest renaming the command to avoid name
+collisions (not only if multiboot is added later, but also user confusion).
+
+> > > diff -ruNp -x '*~' -x CVS grub2.orig/util/ia64/efi/elf2pe.c grub2/util/ia64/efi/elf2pe.c
+> > > --- grub2.orig/util/ia64/efi/elf2pe.c	1970-01-01 01:00:00.000000000 +0100
+> > > +++ grub2/util/ia64/efi/elf2pe.c	2008-01-28 16:29:58.000000000 +0100
+> [...]
+> > 
+> > This utility seems to be usable on i386 too?  In that case, better to put it
+> > outside ia64/ dir?
+> 
+> It should work on i386 too, but not tested.
+> I have written this utility for my port of EFI and adapted the style for
+> grub.  It may be nice to share this code with i386 but not really required
+> now IMHO.
+
+util/i386/efi/grub-mkimage.c already generates PE, right?  Why a different
+way to handle this?  Sound like it'd be more consistent to either use elf2pe
+on both or share the same grub-mkimage.  What do you think?
+ 
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
