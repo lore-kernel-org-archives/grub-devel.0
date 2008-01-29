@@ -1,39 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJqjn-0007Hc-Tk
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 08:42:55 -0500
+	id 1JJqlk-000074-PZ
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 08:44:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJqjm-0007Gm-2H
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:42:54 -0500
+	id 1JJqlj-000069-3C
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:44:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJqjk-0007G2-IK
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:42:53 -0500
+	id 1JJqlh-00004z-45
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:44:54 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJqjk-0007Fx-Di
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:42:52 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJqlg-0008WN-QJ
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:44:52 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJqjk-0006OB-9h
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:42:52 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJqlg-00076t-N0
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:44:52 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJqjj-0001T8-0i
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 14:42:51 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJqla-0001TI-8t
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 14:44:46 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JJqiG-0000S0-4m
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 14:41:20 +0100
-Date: Tue, 29 Jan 2008 14:41:20 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JJqk7-0000TI-LW
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 14:43:15 +0100
+Date: Tue, 29 Jan 2008 14:43:15 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080129134120.GC27435@thorin>
-References: <5cc84b460801281910v5fb8ac79pda9491c57b5cc585@mail.gmail.com>
-	<87fxwhc9uv.fsf@xs4all.nl> <20080129085932.GB30048@thorin>
-	<87fxwhatda.fsf@xs4all.nl> <20080129091932.GH30048@thorin>
-	<ca0f59980801290132s7514c9fexdb8fa812cc95124f@mail.gmail.com>
+Message-ID: <20080129134315.GD27435@thorin>
+References: <511f47f50801290358o5e94d94cpd548ecf737447ef9@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980801290132s7514c9fexdb8fa812cc95124f@mail.gmail.com>
+In-Reply-To: <511f47f50801290358o5e94d94cpd548ecf737447ef9@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: eltorito support ..
+Subject: Re: Menu.lst doesn't get updated with grub 1.95+20071101-1 release
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,21 +51,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 13:42:54 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 13:44:55 -0000
 
-On Tue, Jan 29, 2008 at 05:32:15PM +0800, Bean wrote:
-> >
-> > Besides, unlike floppy or disk boot, code size is not that much of an issue
-> > for cdrom boot.
+On Tue, Jan 29, 2008 at 05:28:45PM +0530, shirish wrote:
+> Hi all,
+> This might be no longer the matter at head but since I've the issue
+> hence posting the same. Might be a repost in which I'm sorry.
 > 
-> i think biosdisk support for cd access shouldn't be too difficult,
-> there is similar code in grub legacy.
+>  I'm running grub 1.95+20071101-1 release on Hardy.
+> 
+> This is the pastebin of menu.lst http://pastebin.ca/877007
+> 
+> while this is the pastebin of grub.cfg http://pastebin.ca/877010
+> 
+> when I do sudo update-grub I get this :-
+> 
+> shirish@Mugglewille:~$ sudo update-grub
+> [sudo] password for shirish:
+> Updating /boot/grub/grub.cfg ...
+> Found linux image: /boot/vmlinuz-2.6.24-5-generic
+> Found initrd image: /boot/initrd.img-2.6.24-5-generic
+> Found linux image: /boot/vmlinuz-2.6.24-4-generic
+> Found initrd image: /boot/initrd.img-2.6.24-4-generic
+> Found linux image: /boot/vmlinuz-2.6.24-2-generic
+> Found initrd image: /boot/initrd.img-2.6.24-2-generic
+> Found memtest86+ image: /boot/memtest86+.bin
+> done
+> 
+> Now this doesn't effect menu.lst & unfortunately grub2 doesn't work
+> (the menu doesn't work something to do with unifont.pff). So each time
+> I've to manually add entries to /boot/grub/menu.lst to tell where the
+> new kernels are.
+> 
+> Any ideas, suggestions other than installing grub 0.97 ?
 
-There's code to do this in GRUB 2 at:
-
-  http://code.google.com/p/google-summer-of-code-2007-gnu/downloads/list
-
-but it isn't in a working state :-/
+GRUB 2 uses grub.cfg, not menu.lst.
 
 -- 
 Robert Millan
