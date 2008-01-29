@@ -1,50 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJmMg-0002Wx-RQ
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:02:46 -0500
+	id 1JJmQG-0004ma-5G
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:06:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJmMe-0002Vl-0W
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:02:44 -0500
+	id 1JJmQE-0004ks-Ox
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:06:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJmMb-0002Uo-Ga
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:02:42 -0500
+	id 1JJmQA-0004e6-8u
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:06:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmMb-0002UM-5t
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:02:41 -0500
-Received: from rv-out-0910.google.com ([209.85.198.186])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JJmMa-0001lA-Jo
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:02:40 -0500
-Received: by rv-out-0910.google.com with SMTP id c27so3009928rvf.6
-	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 01:02:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=ecggfK2L9jxu1N3sFmjl/GynI8kdanWTbHgswhfr/5s=;
-	b=gKwUQdgpfugDR2nJiiAv1nEpTRuZ0vA+E7pxqwGbm3gUj1cSUCF5nYsn50HQ033UMHYaI6A2pdVSL7KLU+NYUSBAHZRk6pVVcud4bWWCgl4BNNjdTJXfr8Dus9Q2wFSVIAdxXPBl+gGd6jFYGWX/uBclGaabmNnX6yk5ERG7ods=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=gCw2NdopZ4H/7Ch0ap+5geiemD1xYYvFM36mMJKqeiT3MvXBvGhTeOwQldNlOiGNQxvTRiHTCnZyMGEZLCf1gCUzXCnNJz4ur9K1ejXHG+jYq+nMYOvQ42k6yywXklVNuHSOB3uuswbOWjzXGDcN4SK1xrX6d1/Nrgzsgg27pXw=
-Received: by 10.141.50.17 with SMTP id c17mr4236682rvk.33.1201597357777;
-	Tue, 29 Jan 2008 01:02:37 -0800 (PST)
-Received: by 10.141.82.5 with HTTP; Tue, 29 Jan 2008 01:02:37 -0800 (PST)
-Message-ID: <ca0f59980801290102y192a3fddjcfd9f80818e967d3@mail.gmail.com>
-Date: Tue, 29 Jan 2008 17:02:37 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87y7a9auga.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmQA-0004e2-6h
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:06:22 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJmQ9-0002dP-FD
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:06:21 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJmQ6-00012F-Nj
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:06:20 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JJmOP-0007uF-Oy
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:04:33 +0100
+Date: Tue, 29 Jan 2008 10:04:33 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080129090433.GC30048@thorin>
+References: <1201592792.6241.17.camel@solid.paris.klabs.be>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <ca0f59980801271053s49b8dfbes356e6e496687759b@mail.gmail.com>
-	<20080127194135.GA7041@thorin>
-	<ca0f59980801271155w1890348fr7c0ac3a0f0e7c60c@mail.gmail.com>
-	<20080127200634.GA8249@thorin>
-	<ca0f59980801271210o276831acs9ca4eca2badf4f8a@mail.gmail.com>
-	<20080128091133.GA14058@thorin>
-	<ca0f59980801280348r686d3445qc24a7641228ffd29@mail.gmail.com>
-	<87y7a9auga.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] a.out kernel loader
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1201592792.6241.17.camel@solid.paris.klabs.be>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub-emu screen is black.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,53 +51,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 09:02:44 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 09:06:27 -0000
 
-On Jan 29, 2008 4:48 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> Bean <bean123ch@gmail.com> writes:
->
-> > On Jan 28, 2008 5:11 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> >> On Mon, Jan 28, 2008 at 04:10:42AM +0800, Bean wrote:
-> >> > > > >
-> >> > > > > How FreeBSD-specific is this?  Will the same module apply to other a.out
-> >> > > > > binaries ?  (I ask since you gave it a generic name)
-> >> > > >
-> >> > > > it's an old format of the unix system:
-> >> > > >
-> >> > > > http://en.wikipedia.org/wiki/A.out
-> >> > >
-> >> > > I know.. I was referring to your loader.
-> >> >
-> >> > it should be generic, but i only test it using the loader from freebsd.
-> >>
-> >> In that case, I'd suggest putting it directly in loader/ (without i386/pc/).
-> >>
-> >> Moving files on CVS is a PITA :-/
-> >
-> > ok, here is the new patch.
->
-> It would be nice if a.out support could be shared so it can be used
-> for multiboot as well.
+On Tue, Jan 29, 2008 at 08:46:32AM +0100, Franklin PIAT wrote:
+> Hello,
+> 
+> I'm not sure if you are aware of this behaviour when a grub.cfg is
+> present : 
+> 
+> When I start grub-emu, only "GNU GRUB  version 1.95" is shown. The
+> menu isn't displayed (I have to press "c" then "esc" twice).
+> 
+> Even worse, If I set "set color_normal=white/black", grub-emu is
+> completely black  (I have to press "c" then "esc" twice).
 
-you mean adding it to the multiboot module ?
-
-> > +/* a_mid */
-> > +#define      MID_ZERO        0       /* unknown - implementation dependent */
-> > +#define      MID_SUN010      1       /* sun 68010/68020 binary */
-> > +#define      MID_SUN020      2       /* sun 68020-only binary */
-> > +#define MID_I386     134     /* i386 BSD binary */
-> > +#define MID_SPARC    138     /* sparc */
-> > +#define      MID_HP200       200     /* hp200 (68010) BSD binary */
-> > +#define      MID_HP300       300     /* hp300 (68020+68881) BSD binary */
-> > +#define      MID_HPUX        0x20C   /* hp200/300 HP-UX binary */
-> > +#define      MID_HPUX800     0x20B   /* hp800 HP-UX binary */
->
-> Like Robert asked, did you type this yourself?
-
-the header is copied from grub legacy image_aout.h, maybe i can format
-it properly.
+Color support in our ncurses glue might not be complete.  Anyway, as long as
+you can type commands I don't see it as a big problem.  Feel free to try
+fixing it if you like (check the setcolor/getcolor support in util/).
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
