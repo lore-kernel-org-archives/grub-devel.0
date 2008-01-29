@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJxAh-0002Qp-1p
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 15:35:07 -0500
+	id 1JJxVg-0004rU-35
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 15:56:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJxAe-0002Q9-NG
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:35:04 -0500
+	id 1JJxVe-0004r5-3T
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:56:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJxAd-0002Pp-7R
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:35:04 -0500
+	id 1JJxVb-0004qs-NE
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:56:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJxAd-0002Pm-1k
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:35:03 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJxAc-0005Kv-TJ
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:35:03 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJxAa-0002fh-F6
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:35:02 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JJx8q-0004Xb-Vo
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:33:12 +0100
-Date: Tue, 29 Jan 2008 21:33:12 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJxVb-0004qp-Hk
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:56:43 -0500
+Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JJxVb-0002IO-8l
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:56:43 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0TKufgC014341
+	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 21:56:42 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080129203312.GB17207@thorin>
 References: <ca0f59980801291122i70412c03u2dd4982b1b9c97ac@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Tue, 29 Jan 2008 21:58:15 +0100
 In-Reply-To: <ca0f59980801291122i70412c03u2dd4982b1b9c97ac@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+	(bean123ch@gmail.com's message of "Wed, 30 Jan 2008 03:22:58 +0800")
+Message-ID: <874pcwl57c.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
 Subject: Re: [PATCH] eltorito cdrom boot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,31 +45,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 20:35:05 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 20:56:46 -0000
 
-On Wed, Jan 30, 2008 at 03:22:58AM +0800, Bean wrote:
-> Hi,
-> 
+Bean <bean123ch@gmail.com> writes:
+
+Hi Bean!
+
 > This patch enable grub2 to read files from cdrom using int13 service.
-> 
-> [...]
-> + *  Copyright (C) 1994-2002  H. Peter Anvin
-> [...]
-> +
+
+Wow, you are active! :-)
+
+> To create bootable cdrom:
+>
+> mkdir cdroot
+> cat cdboot.img core.img > cdroot/grub2cd.bin
+> mkisofs -R -no-emul-boot -boot-info-table --boot-load-size 4 -b
+> grub2cd.bin -o aa.iso cdroot
+>
+>
+> diff --git a/boot/i386/pc/cdboot.S b/boot/i386/pc/cdboot.S
+> new file mode 100755
+> index 0000000..d020651
+> --- /dev/null
+> +++ b/boot/i386/pc/cdboot.S
+> @@ -0,0 +1,292 @@
 > +/*
-> + Most of this file was originally "isolinux.asm" from SYSLINUX package.
-> + It has been very heavily modified.
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 1994-2002  H. Peter Anvin
+> + *  Copyright (C) 1999,2000,2001,2004	Free Software Foundation, Inc.
 
-This was, unfortunately, the part of Alex's work that we couldn't merge due
-to legal problems.
+Please be careful with patches that include code from other sources.
+If you do so, please mention it explicitly.
 
-I think the rest is fine (legal-wise) and only has technical issues.
+You know that very often, it cannot just be merged... :-/
 
--- 
-Robert Millan
+--
+Marco
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+
 
 
