@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJmcv-000339-90
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:19:33 -0500
+	id 1JJmdz-0003KE-FQ
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:20:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJmct-00032h-68
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:19:31 -0500
+	id 1JJmdy-0003K4-6E
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:20:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJmcs-00032D-D1
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:19:30 -0500
+	id 1JJmdw-0003JB-NW
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:20:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmcs-000329-3t
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:19:30 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJmcr-0005iv-1j
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:19:29 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJmcm-00015v-RO
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:19:28 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JJmb2-00081E-Q7
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:17:36 +0100
-Date: Tue, 29 Jan 2008 10:17:36 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmdv-0003Iq-KX
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:20:35 -0500
+Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JJmdv-0005yT-Ak
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:20:35 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0T9KRes073332
+	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 10:20:33 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080129091736.GG30048@thorin>
-References: <20080128160905.GA2739@saphi> <20080128165504.GB9715@thorin>
-	<20080129051252.GA2504@saphi>
+References: <1201490732.20392.15.camel@rd> <20080128090910.GC13368@thorin>
+	<87bq75c9k6.fsf@xs4all.nl> <20080129090525.GD30048@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Tue, 29 Jan 2008 10:21:59 +0100
+In-Reply-To: <20080129090525.GD30048@thorin> (Robert Millan's message of "Tue, 
+	29 Jan 2008 10:05:25 +0100")
+Message-ID: <877ihtasw8.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080129051252.GA2504@saphi>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: IA64 port
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: Redefining GRUB_MOD_GAP in init.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,84 +46,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 09:19:31 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 09:20:38 -0000
 
-On Tue, Jan 29, 2008 at 06:12:52AM +0100, Tristan Gingold wrote:
-> > Have you checked if this trick works on other ports?  Maybe it'd be a good idea
-> > to merge this first.
-> 
-> I don't really understand what do you mean by 'works on other ports'.  It is
-> designed to be an optionnal feature used only by ia64.  Nothing IA64 specific
-> and other ports may use it.  If we go this way, it would be good to slightly
-> improve it.
+Robert Millan <rmh@aybabtu.com> writes:
 
-I suggest you just make sure it'll be usable on other ports in case a need
-arises, without going out of your way to support it.
+> On Tue, Jan 29, 2008 at 09:36:41AM +0100, Marco Gerards wrote:
+>> >
+>> > Maybe it's time we move out those generic files under powerpc directory.  I
+>> > propose moving the following:
+>> >
+>> > kern/powerpc/ieee1275/init.c
+>> > kern/powerpc/ieee1275/cmain.c
+>> > kern/powerpc/ieee1275/openfw.c
+>> > loader/powerpc/ieee1275/multiboot2.c
+>> 
+>> Move it where?
+>
+> To s,powerpc/,,g
 
-> > > +GRUB_MOD_INIT(linux_normal)
-> > > +{
-> > > +  (void) mod; /* To stop warning.  */
-> > > +  grub_register_command
-> > > +    ("linux", grub_normal_linux_command,
-> > > +     GRUB_COMMAND_FLAG_BOTH | GRUB_COMMAND_FLAG_NO_ARG_PARSE,
-> > > +     "linux FILE [ARGS...]",
-> > > +     "Load a linux kernel.", 0);
-> > > +  
-> > > +  grub_register_command
-> > > +    ("initrd", grub_normal_initrd_command,
-> > > +     GRUB_COMMAND_FLAG_BOTH | GRUB_COMMAND_FLAG_NO_ARG_PARSE,
-> > > +     "initrd FILE",
-> > > +     "Load an initrd.", 0);
-> > > +
-> > > +  grub_register_command
-> > > +    ("module", grub_normal_cmd_module,
-> > > +     GRUB_COMMAND_FLAG_BOTH | GRUB_COMMAND_FLAG_NO_ARG_PARSE,
-> > > +     "module FILE [ARGS...]",
-> > > +     "Load a Multiboot module.", 0);
-> > 
-> > Multiboot module loader in linux_normal.mod ?
-> 
-> Well, well well.  Long question :-)
-> 
-> Ia64 doesn't really fit in multiboot: it's a full 64 bits processor,
+Fine for me...
 
-But there's multiboot2.
+It would be nice if we could switch to SVN or so soon.  SVN is
+available on savannah and works almost the same as CVS.  I know there
+are better systems to work with, but this is a no brainer I hope.
+Moving files is no fun with CVS :-(
 
-> there
-> may be no room for an header in the 8KB (or you have to waste a lot of memory
-> to keep alignment), no room for EFI pointers in the header and no Ia64 OS
-> uses it.  Well this were my conclusion when I read MB specs.
+What was the outcome of the previous discussions on this?  All these
+threads explode with mails on which system is the best, because of
+that I ignore the thread and nothing happens... :-)
 
-Does this affect only EFI, or ia64 in general (e.g. ia64-coreboot, when that
-exists) ?
+--
+Marco
 
-Also note the string "Load a Multiboot module." is present.
-
-If this is not multiboot, I'd suggest renaming the command to avoid name
-collisions (not only if multiboot is added later, but also user confusion).
-
-> > > diff -ruNp -x '*~' -x CVS grub2.orig/util/ia64/efi/elf2pe.c grub2/util/ia64/efi/elf2pe.c
-> > > --- grub2.orig/util/ia64/efi/elf2pe.c	1970-01-01 01:00:00.000000000 +0100
-> > > +++ grub2/util/ia64/efi/elf2pe.c	2008-01-28 16:29:58.000000000 +0100
-> [...]
-> > 
-> > This utility seems to be usable on i386 too?  In that case, better to put it
-> > outside ia64/ dir?
-> 
-> It should work on i386 too, but not tested.
-> I have written this utility for my port of EFI and adapted the style for
-> grub.  It may be nice to share this code with i386 but not really required
-> now IMHO.
-
-util/i386/efi/grub-mkimage.c already generates PE, right?  Why a different
-way to handle this?  Sound like it'd be more consistent to either use elf2pe
-on both or share the same grub-mkimage.  What do you think?
- 
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
 
 
