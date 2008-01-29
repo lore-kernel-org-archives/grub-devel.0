@@ -1,46 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJnoe-0002B2-CJ
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 05:35:44 -0500
+	id 1JJoCO-0003Tm-Mh
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 06:00:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJnob-00029G-Pk
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:35:41 -0500
+	id 1JJoCN-0003TL-Ai
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:00:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJnoX-00026B-TU
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:35:40 -0500
+	id 1JJoCL-0003Sk-F9
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:00:14 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJnoX-00025t-9r
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:35:37 -0500
-Received: from smtp8-g19.free.fr ([212.27.42.65])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJoCL-0003Sf-5i
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:00:13 -0500
+Received: from py-out-1112.google.com ([64.233.166.180])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <tgingold@free.fr>) id 1JJnoX-0007Vz-1U
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:35:37 -0500
-Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 004EC17F555;
-	Tue, 29 Jan 2008 11:35:29 +0100 (CET)
-Received: from imp6-g19.free.fr (imp6-g19.free.fr [212.27.42.6])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id E146317F54B;
-	Tue, 29 Jan 2008 11:35:28 +0100 (CET)
-Received: by imp6-g19.free.fr (Postfix, from userid 33)
-	id 5CC4442BA; Tue, 29 Jan 2008 11:35:26 +0100 (CET)
-Received: from dhcp-guest.act-europe.fr (dhcp-guest.act-europe.fr
-	[212.99.106.127]) by imp.free.fr (IMP) with HTTP 
-	for <tgingold@212.27.42.71>; Tue, 29 Jan 2008 11:35:26 +0100
-Message-ID: <1201602926.479f016e27f08@imp.free.fr>
-Date: Tue, 29 Jan 2008 11:35:26 +0100
-From: tgingold@free.fr
-To: The development of GRUB 2 <grub-devel@gnu.org>,
-	Robert Millan <rmh@aybabtu.com>
-References: <20080128160905.GA2739@saphi> <20080128165504.GB9715@thorin>
-	<20080129051252.GA2504@saphi> <20080129095922.GA31756@thorin>
-In-Reply-To: <20080129095922.GA31756@thorin>
+	(envelope-from <bean123ch@gmail.com>) id 1JJoCK-0007s9-Og
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:00:12 -0500
+Received: by py-out-1112.google.com with SMTP id u52so2290316pyb.1
+	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 03:00:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=4mHK6PPiazyy/MQLsEaMIPoccvLTPqjyTEODARTbukw=;
+	b=ELxTTGS5v+uIXecz8d8SozWcsmK+GkGy87zIsGIdvu+XzSbJEatVLYhMI9V44bZgJqLK63rYjqTO5L629yTj1DvXkMW6yEbPVYHGJf7PW22sc3lEoT7SdT+zXYGwvLU+FzUvd5wB2RuZb1hIvXwfJK7p/WiCU6EYcC4SE0RYZuI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=wD1LjfgkWbL+YC1X71Pj02YzceZMOPSANS393JCd3s4KYhW5PmcBX+RtQUMMqTfHvOroZf4bcRsZTgjOqTLV6EVDTiqrj9wmgFL+fshWOg9pa7gXzixD+3tuUjL99BmVFfYcdyKjIrUXbx3OEwW5tndz7OAC3tZVpUD+Wt+Z+fI=
+Received: by 10.110.61.7 with SMTP id j7mr2628777tia.25.1201604410494;
+	Tue, 29 Jan 2008 03:00:10 -0800 (PST)
+Received: by 10.110.31.8 with HTTP; Tue, 29 Jan 2008 03:00:10 -0800 (PST)
+Message-ID: <ca0f59980801290300w38734b42m1b7ec4fb79389300@mail.gmail.com>
+Date: Tue, 29 Jan 2008 19:00:10 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87y7aam7lx.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
-User-Agent: Internet Messaging Program (IMP) 3.2.8
-X-Originating-IP: 212.99.106.127
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: IA64 port
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <fnfpeb$pdh$1@ger.gmane.org> <20080126172120.GA4119@thorin>
+	<ca0f59980801261015s24517b87yfff3e1b95c888729@mail.gmail.com>
+	<ca0f59980801280214t41d48bdfs12856ab2da8ac61d@mail.gmail.com>
+	<20080128104750.GB32702@thorin> <87y7aam7lx.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Compiling grub2 on *BSD?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,28 +53,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 10:35:42 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 11:00:15 -0000
 
-Quoting Robert Millan <rmh@aybabtu.com>:
-> > > Why is this needed?  I'm not sure if it's good to exploit this
-> "unreliability"
-> > > feature that fat provides us ;-)
-> >
-> > On EFI, the prefix is extracted from an EFI path, whose case may not =
-match
-> > the FAT entries.
+On Jan 28, 2008 8:56 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> Robert Millan <rmh@aybabtu.com> writes:
 >
-> Can you be more specific about this?  What do the specs say?  We wrote
-> /boot/grub ourselves via grub-install;  is an EFI-compliant firmware
-> allowed to actively mess up case in paths we provided?
+> >> > -       movsbl  %dh, %eax
+> >> > -       movl    %eax, %ss:(DATA_ADDR + GRUB_KERNEL_MACHINE_INSTALL_DOS_PART)
+> >> > +       // Check for the multiboot signature
+> >> > +       cmpl    $0x1badb002, %ss:(DATA_ADDR + 0x50)
+> >> > +       jz      1f
+> >> [...]
+> >>
+> >> if there is no objection, I'd like to check in this patch.
+> >
+> > I don't like that you hardcode 0x1badb002.  Could you use the macro from
+> > multiboot.h ?
+> >
+> > Also for the comments, I think /* */ is preferred (at least, it is consistent
+> > with the rest of GRUB).
+>
+> And do not forget "." :-)
 
-On EFI, we don't really know where grub is stored.  There is a filesystem
-layout convention we'd better to follow.  As a consequence, we extract th=
-e
-path from an EFI structure (I didn't write this code - it's in the EFI co=
-mmon
-code).
+Fixed and committed.
 
-Did I answer to all your concerns on this topic ?
+-- 
+Bean
 
 
