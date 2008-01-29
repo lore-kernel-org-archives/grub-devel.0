@@ -1,38 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJoKn-00059P-5d
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 06:08:57 -0500
+	id 1JJoLv-0005v1-Qj
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 06:10:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJoKl-00057i-SN
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:08:55 -0500
+	id 1JJoLu-0005uN-LD
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:10:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJoKj-00056u-9A
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:08:55 -0500
+	id 1JJoLr-0005tA-Nn
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:10:06 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJoKj-00056r-62
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:08:53 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJoLr-0005t3-JW
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:10:03 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJoKi-000226-VZ
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:08:53 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJoLr-0002OH-CK
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 06:10:03 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JJoKg-0001Dk-93; Tue, 29 Jan 2008 12:08:52 +0100
+	id 1JJoLo-0001E8-CF; Tue, 29 Jan 2008 12:10:02 +0100
 Received: from rmh by thorin with local (Exim 4.63)
 	(envelope-from <rmh@aybabtu.com>)
-	id 1JJoJ3-0005pa-KE; Tue, 29 Jan 2008 12:07:09 +0100
-Date: Tue, 29 Jan 2008 12:07:09 +0100
+	id 1JJoK7-0005qA-Cq; Tue, 29 Jan 2008 12:08:15 +0100
+Date: Tue, 29 Jan 2008 12:08:15 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: tgingold@free.fr
-Message-ID: <20080129110709.GA21934@thorin>
+Message-ID: <20080129110815.GB21934@thorin>
 References: <20080128160905.GA2739@saphi> <20080128165504.GB9715@thorin>
-	<20080129054931.GA12985@saphi> <20080129090858.GF30048@thorin>
-	<1201601421.479efb8dd6956@imp.free.fr>
+	<20080129051252.GA2504@saphi> <20080129091736.GG30048@thorin>
+	<1201602681.479f00799cde3@imp.free.fr>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1201601421.479efb8dd6956@imp.free.fr>
+In-Reply-To: <1201602681.479f00799cde3@imp.free.fr>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -54,29 +54,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 11:08:56 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 11:10:06 -0000
 
-On Tue, Jan 29, 2008 at 11:10:21AM +0100, tgingold@free.fr wrote:
-> Quoting Robert Millan <rmh@aybabtu.com>:
+On Tue, Jan 29, 2008 at 11:31:21AM +0100, tgingold@free.fr wrote:
+> > util/i386/efi/grub-mkimage.c already generates PE, right?  Why a different
+> > way to handle this?  Sound like it'd be more consistent to either use elf2pe
+> > on both or share the same grub-mkimage.  What do you think?
 > 
-> > On Tue, Jan 29, 2008 at 06:49:31AM +0100, Tristan Gingold wrote:
-> > > -MAINTAINER_CLEANFILES = $(srcdir)/configure $(addprefix
-> > $(srcdir)/,$(MKFILES))
-> > > +MAINTAINER_CLEANFILES = $(srcdir)/configure $(MKFILES)
-> > >
-> > >  # The default target.
-> > >  all: all-local
-> > >
-> > >  ### Include an arch-specific Makefile.
-> > > -$(addprefix $(srcdir)/,$(MKFILES)): %.mk: %.rmk genmk.rb
-> > > +$(MKFILES): %.mk: %.rmk genmk.rb
-> >
-> > Don't these two break srcdir != objdir builds?
+> Having only one implementation is for sure a goal.  But there are many
+> differences between the two implementations:
 > 
-> We wrote .mk files in srcdir, and this behaviour is kept.  Did I miss your point
-> ?
+> * grub-mkimage can only handle PE and I386.
+> * grub-mkimage can put modules image in a section.
+> * elf2pe can generate PE and PE+ and read I386 or IA64 ELF.
+> 
+> Enhancing grub-mkimage is not a small work as there are a lot of 32 bits types.
+> And in any case we have to test the two implementations (doable).
+> 
+> In my opinion, there is no need to hurry here.  The both implementations work,
+> they do slightly different job, do not require maintainance and we can do
+> the merge later.
 
-But mkfile generation itself can also happen when srcdir != objdir, can it?
+No objection from me.
 
 -- 
 Robert Millan
