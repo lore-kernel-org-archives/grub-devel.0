@@ -1,53 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJqsS-00043J-9w
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 08:51:52 -0500
+	id 1JJqxE-0007Qo-G9
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 08:56:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJqsQ-00042Q-Eb
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:51:50 -0500
+	id 1JJqxC-0007QM-JH
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:56:46 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJqsP-000420-5V
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:51:50 -0500
+	id 1JJqx7-0007Oc-G5
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:56:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJqsP-00041w-0X
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:51:49 -0500
-Received: from hs-out-0708.google.com ([64.233.178.251]
-	helo=hs-out-2122.google.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJqx7-0007OX-9f
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:56:41 -0500
+Received: from wx-out-0506.google.com ([66.249.82.234])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JJqsO-0000vQ-RB
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:51:49 -0500
-Received: by hs-out-2122.google.com with SMTP id 55so2085470hsc.10
-	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 05:51:48 -0800 (PST)
+	(envelope-from <bean123ch@gmail.com>) id 1JJqx7-00025t-6Q
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 08:56:41 -0500
+Received: by wx-out-0506.google.com with SMTP id s7so1693098wxc.24
+	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 05:56:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=M60hM/fzZq3wtFmBI+GXuJQWS/D607DZEY1EEuhgli8=;
-	b=FM1q9TJkn54vDubxsF+3KAJ0F/UykJJZHMEKbuXhzIUGmAB7k7kiVYlssUhO5IDxHxOUTO8hIMAxPaCcFbTSS8UUvmJCMZes8g/tkO/1KPN1jWdmYef7MiB8Q1V6aHPoPbOGcmtQbp9L0NiOpQZqPxLEg4u4ChwQmx+XswlO9LA=
+	bh=kohamDJZxMgJYnop7Pa9XhPQQ7Fyo7AQluaHdNfqauY=;
+	b=trZVibyCaqSRIv4qEFfUP+dn1WOXrkY7fiWwmEp0CaQPK2M1o1T3mL10oOfL3nZDEcqIeXcoKjtFTgbJ/TS9d5mRZqzF9rDq+ZxL/Fo+rKlcJp7eJ90S2vVylnB/kSempSeigvAJJF2nppkffATHhnLDbBx1+19yMJ315ihTTD4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=p316mvzmtpofS8EYDigbcf4LC+B5pF6k3sG8dVUTkUnjCG9JdmpQOrGULruwu4OBj6T7nYoJE7sJMIa/6A3PX9ovV46/NOfVRQEgzRUZSBItHCIMUHQN6unl2xFJTqM/Sj1Lchr4b9Bz5JAqG+Nv4psVLlzhu8gedzxNpWB1Wys=
-Received: by 10.110.3.15 with SMTP id 15mr2731643tic.51.1201614706201;
-	Tue, 29 Jan 2008 05:51:46 -0800 (PST)
-Received: by 10.110.31.8 with HTTP; Tue, 29 Jan 2008 05:51:46 -0800 (PST)
-Message-ID: <ca0f59980801290551w173ab7c9w97ea0e903344656f@mail.gmail.com>
-Date: Tue, 29 Jan 2008 21:51:46 +0800
+	b=Znscsco3DCJsdh3B5MVMPozPZQ6E9m2Bj1nziCeX39tY8Y2ZREiWvB4GCCOUvnOQ/SQM2jxaYjdnpyXTLKJJ60U5PgYGBzAQxyXX9qj44dbSZWYvKm+MWx2jxQmifsdQds/VHBO3YWhl2Q3L13Tw4VJqbNJYV1b3hkFiBPdYxJ4=
+Received: by 10.110.11.10 with SMTP id 10mr2736564tik.42.1201614998393;
+	Tue, 29 Jan 2008 05:56:38 -0800 (PST)
+Received: by 10.110.31.8 with HTTP; Tue, 29 Jan 2008 05:56:38 -0800 (PST)
+Message-ID: <ca0f59980801290556h345d451djb1128bcf311ddeaa@mail.gmail.com>
+Date: Tue, 29 Jan 2008 21:56:38 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080129134530.GE27435@thorin>
+In-Reply-To: <87bq75at8m.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <ca0f59980801040408l55d88017kf0ef8ea336216b8b@mail.gmail.com>
-	<20080105115220.GF19370@thorin>
-	<ca0f59980801050411k15fcb7cye5c83d9d7bc534b2@mail.gmail.com>
-	<20080128104516.GA323@thorin>
-	<ca0f59980801280648o20e0a9b3n2789c33488d03752@mail.gmail.com>
-	<20080128172704.GB17624@thorin>
-	<ca0f59980801280935r59ca7bc6la2ed0675686e6c68@mail.gmail.com>
-	<20080128181355.GA19336@thorin>
-	<ca0f59980801290218v1f9a51cm3625d0aa1e63ab1@mail.gmail.com>
-	<20080129134530.GE27435@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: grub-fstest: debug tool for filesystem driver
+References: <ca0f59980801271053s49b8dfbes356e6e496687759b@mail.gmail.com>
+	<20080127194135.GA7041@thorin>
+	<ca0f59980801271155w1890348fr7c0ac3a0f0e7c60c@mail.gmail.com>
+	<20080127200634.GA8249@thorin>
+	<ca0f59980801271210o276831acs9ca4eca2badf4f8a@mail.gmail.com>
+	<20080128091133.GA14058@thorin>
+	<ca0f59980801280348r686d3445qc24a7641228ffd29@mail.gmail.com>
+	<87y7a9auga.fsf@xs4all.nl>
+	<ca0f59980801290102y192a3fddjcfd9f80818e967d3@mail.gmail.com>
+	<87bq75at8m.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] a.out kernel loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,48 +59,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 13:51:50 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 13:56:47 -0000
 
-On Jan 29, 2008 9:45 PM, Robert Millan <rmh@aybabtu.com> wrote:
+On Jan 29, 2008 5:14 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> Bean <bean123ch@gmail.com> writes:
 >
-> On Tue, Jan 29, 2008 at 06:18:35PM +0800, Bean wrote:
-> > --- a/conf/i386-pc.rmk
-> > +++ b/conf/i386-pc.rmk
-> > @@ -61,6 +61,9 @@ sbin_UTILITIES = grub-setup grub-mkdevicemap grub-probe
-> >  ifeq ($(enable_grub_emu), yes)
-> >  sbin_UTILITIES += grub-emu
-> >  endif
-> > +ifeq ($(enable_grub_fstest), yes)
-> > +bin_UTILITIES += grub-fstest
-> > +endif
+> > On Jan 29, 2008 4:48 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> >> Bean <bean123ch@gmail.com> writes:
+> >>
+> >> > On Jan 28, 2008 5:11 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> >> >> On Mon, Jan 28, 2008 at 04:10:42AM +0800, Bean wrote:
+> >> >> > > > >
+> >> >> > > > > How FreeBSD-specific is this?  Will the same module apply to other a.out
+> >> >> > > > > binaries ?  (I ask since you gave it a generic name)
+> >> >> > > >
+> >> >> > > > it's an old format of the unix system:
+> >> >> > > >
+> >> >> > > > http://en.wikipedia.org/wiki/A.out
+> >> >> > >
+> >> >> > > I know.. I was referring to your loader.
+> >> >> >
+> >> >> > it should be generic, but i only test it using the loader from freebsd.
+> >> >>
+> >> >> In that case, I'd suggest putting it directly in loader/ (without i386/pc/).
+> >> >>
+> >> >> Moving files on CVS is a PITA :-/
+> >> >
+> >> > ok, here is the new patch.
+> >>
+> >> It would be nice if a.out support could be shared so it can be used
+> >> for multiboot as well.
 > >
-> >  # For grub-mkimage.
-> >  grub_mkimage_SOURCES = util/i386/pc/grub-mkimage.c util/misc.c \
-> > @@ -139,6 +142,22 @@ grub_emu_SOURCES = commands/boot.c commands/cat.c
-> > commands/cmp.c        \
-> >
-> >  grub_emu_LDFLAGS = $(LIBCURSES)
-> >
-> > +# For grub-fstest.
-> > +util/grub-fstest.c_DEPENDENCIES = grub_fstest_init.h
-> > +grub_fstest_SOURCES = util/grub-fstest.c util/hostfs.c util/misc.c   \
-> > +     kern/file.c kern/device.c kern/disk.c kern/err.c kern/misc.c    \
-> > +     disk/host.c disk/loopback.c  normal/arg.c normal/misc.c         \
-> > +     io/gzio.c commands/hexdump.c commands/blocklist.c commands/ls.c \
-> > +     \
-> > +     fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c                 \
-> > +     fs/hfsplus.c fs/iso9660.c fs/jfs.c fs/minix.c                   \
-> > +     fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c                  \
-> > +     fs/ufs.c fs/xfs.c                                               \
-> > +     \
-> > +     kern/partition.c partmap/pc.c partmap/apple.c partmap/gpt.c     \
-> > +     kern/fs.c kern/env.c fs/fshelp.c disk/lvm.c disk/raid.c \
-> > +     grub_fstest_init.c
-> > +
+> > you mean adding it to the multiboot module ?
 >
-> Can this be in common.rmk ?
+> The multiboot standard supports a.out.  It would be nice if it was
+> also capable of a.out.  So this code can somehow be shared, like ELF
+> support is shared now.
 
-it seems so, all the required modules are platform independent.
+but it doesn't have the multiboot header, or the header is not
+necessary in multiboot 2 ?
+
+btw, where can i find spec on multiboot 2 ?
 
 -- 
 Bean
