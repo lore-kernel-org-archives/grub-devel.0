@@ -1,50 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJtTi-0007O6-6A
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 11:38:30 -0500
+	id 1JJuqG-0004NR-Ee
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 13:05:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJtTg-0007NO-OQ
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 11:38:28 -0500
+	id 1JJuqE-0004LH-I8
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 13:05:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJtTf-0007MB-75
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 11:38:28 -0500
+	id 1JJuqD-0004Ja-91
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 13:05:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJtTe-0007M7-T2
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 11:38:26 -0500
-Received: from smtp8-g19.free.fr ([212.27.42.65])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJuqC-0004J6-Pi
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 13:05:48 -0500
+Received: from el-out-1112.google.com ([209.85.162.176])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <tgingold@free.fr>) id 1JJtTe-0003n6-AP
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 11:38:26 -0500
-Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id BA01817F562;
-	Tue, 29 Jan 2008 17:38:25 +0100 (CET)
-Received: from imp6-g19.free.fr (imp6-g19.free.fr [212.27.42.6])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id B659A17F523;
-	Tue, 29 Jan 2008 17:38:25 +0100 (CET)
-Received: by imp6-g19.free.fr (Postfix, from userid 33)
-	id 60A5942A1; Tue, 29 Jan 2008 17:38:20 +0100 (CET)
-Received: from dhcp-guest.act-europe.fr (dhcp-guest.act-europe.fr
-	[212.99.106.127]) by imp.free.fr (IMP) with HTTP 
-	for <tgingold@212.27.42.71>; Tue, 29 Jan 2008 17:38:20 +0100
-Message-ID: <1201624700.479f567c0784f@imp.free.fr>
-Date: Tue, 29 Jan 2008 17:38:20 +0100
-From: tgingold@free.fr
-To: Robert Millan <rmh@aybabtu.com>
-References: <20080128160905.GA2739@saphi> <20080128165504.GB9715@thorin>
-	<20080129051252.GA2504@saphi> <20080129095922.GA31756@thorin>
-	<1201602926.479f016e27f08@imp.free.fr>
-	<20080129113219.GA22894@thorin>
-	<1201611409.479f22918bed6@imp.free.fr>
-	<20080129131934.GB26291@thorin> <871w80adut.fsf@xs4all.nl>
-	<20080129153052.GA5363@thorin>
-In-Reply-To: <20080129153052.GA5363@thorin>
+	(envelope-from <shirishag75@gmail.com>) id 1JJuqC-0006Oj-9q
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 13:05:48 -0500
+Received: by el-out-1112.google.com with SMTP id m34so472259ele.10
+	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 10:05:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=XK3IjbfOq91JfDHUaOiONLMDfUEDsU0w/qMs+X+zUSY=;
+	b=cXAbyJmZTjw0J9s8AxrSPxs+rRhUQvgG3rrSeMt4HYSI8Nv/aI8g9+Dtpbfm17mOaHxt1HJl131F4l8j+dGSbVRgZ3gEnPS1FPHB3SCv9v9xSr+WEWn5VrXrEjtEMckXh32vPq7pLDcUa6Gn2ChJerAKjWlP4jwLhm/nlZBrq+c=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=UTygVIZTPPVETF4ak5AZAgrnrXG9deRTrSwKnpKDXjqiKVEzBnYHlvejFWNirbWqtHcMPKgla04R9v3DfMo6ZxtEMYTB0kpJBieHAeoN4nd5oUjlORK7tORz//7GwHNrq53btgrzHgORp7I1bUbDI7OTPeuY15GtHPVF7sQEwB0=
+Received: by 10.142.242.8 with SMTP id p8mr3499812wfh.166.1201629946627;
+	Tue, 29 Jan 2008 10:05:46 -0800 (PST)
+Received: by 10.142.212.4 with HTTP; Tue, 29 Jan 2008 10:05:46 -0800 (PST)
+Message-ID: <511f47f50801291005l782e6b8flb23083afa51b050e@mail.gmail.com>
+Date: Tue, 29 Jan 2008 23:35:46 +0530
+From: shirish <shirishag75@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-User-Agent: Internet Messaging Program (IMP) 3.2.8
-X-Originating-IP: 212.99.106.127
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: tgingold@free.fr, The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: IA64 port
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6 (Google crawlbot)
+Subject: No entries seen in grub 2 menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,50 +48,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 16:38:29 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 18:05:50 -0000
 
-Quoting Robert Millan <rmh@aybabtu.com>:
+Hi all,
+   First of all Robert, thanx for answering.  I know grub2 uses
+grub2.cfg & not menu.lst but was thinking if there is some way
+whatever is in grub.cfg can be passed to menu.lst so in some way I can
+see the menu without changing the entries manually, but now it seems
+there is no way to do it unless I just am on grub 0.97
+   Now there is another thing which has been the same for the last 6
+months. There is no menu entries in grub2. I get the rectangular box &
+that's it. Just for reference here are the same 2 links :-
 
-> On Tue, Jan 29, 2008 at 03:46:50PM +0100, Marco Gerards wrote:
-> > In this case, FAT is modified so fit the need of EFI.  However, FAT i=
-s
-> > case insensitive.  On windows C:\FOO.TXT is the same as c:\foo.txt.
-> > Although I have troubles believing people want to use a technically
-> > flawed non-free OS that costs a lot of money.  But that might be
-> > something personally ;-)
-> >
-> > What matters is that it is normal that FAT is not case sensitive.
-> > It's defined that way.  This change can't and won't be made for ext2,
-> > for example.  You can have a ~/foo and ~/FOO side by side.  AFAIK,
-> > this is not possible with FAT.  So I think this patch is ok :-)
->
-> I may lack some perspective on how FAT works internally, so please bear=
- with
-> me, but as far as I can see:
->
->   - FAT is not really case insensitive any more than its path names are
->     8.3-limited.  It originally was, but latest revisions don't enforce
->     these limitations.
+http://pastebin.ca/877007 menu.lst (which is of grub 0.97 or grub legacy)
 
-FAT is now case preserving but still case insensitive.  Like MacOS filesy=
-stem.
+http://pastebin.ca/877010 grub.cfg ( the newer grub uses this)
 
->   - For backwards compatibility with legacy applications we don't reall=
-y
->     care about, the _OS_ that usually operates on FAT uses case insensi=
-tive
->     file access (but not case insensitive directory listing!).
->
->   - The only remnant that we have from all of this, is that two differe=
-nt
->     files can't have names that match a case-insensitive comparison, wh=
-ich
->     doesn't really affect our problem which is finding a match through =
-case
->     insensitive search.
+Now from what little I understand when I click on the first option it
+chainloads to grub2 & tries to read grub.cfg . Now something or the
+other doesn't get it right for I'm not able to see any of the entries.
+I don't know whether it has anything to do with unifont.pff or
+something else?
 
-Right.
+I know unifont has been having some problems. I reported one such
+thing about 6-7 months which hasn't moved anywhere till now.
+https://bugs.launchpad.net/ubuntu/+source/unifont/+bug/122565 .
+Subsequently I see this mail
+http://www.mail-archive.com/debian-qa-packages@lists.debian.org/msg19430.html
+& it isn't encouraging. If unifont has some issues how can we use
+other fonts? What is the *.pff extension?  This again may be a repost
+hence apologies if they are.
+-- 
+          Regards,
+          Shirish Agarwal
+  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
 
-Tristan.
+065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
 
 
