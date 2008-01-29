@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJnHK-00047G-0r
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 05:01:19 -0500
+	id 1JJnJU-0004Z0-Ks
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 05:03:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJnHG-00046i-DU
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:01:14 -0500
+	id 1JJnJT-0004YS-E4
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:03:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJnHF-00046W-DC
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:01:13 -0500
+	id 1JJnJR-0004Xr-Nl
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:03:30 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJnHE-00046T-SX
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:01:13 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJnJR-0004Xi-BN
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:03:29 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJnHE-00074j-Hv
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:01:12 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJnJQ-0007ae-Ny
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 05:03:28 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJnHB-00017h-M0
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 11:01:11 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJnJM-00017q-Bw
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 11:03:27 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JJnFS-0008LI-Dg
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:59:22 +0100
-Date: Tue, 29 Jan 2008 10:59:22 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JJnHR-0008MI-O8
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 11:01:25 +0100
+Date: Tue, 29 Jan 2008 11:01:25 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080129095922.GA31756@thorin>
-References: <20080128160905.GA2739@saphi> <20080128165504.GB9715@thorin>
-	<20080129051252.GA2504@saphi>
+Message-ID: <20080129100125.GB31756@thorin>
+References: <5cc84b460801281910v5fb8ac79pda9491c57b5cc585@mail.gmail.com>
+	<87fxwhc9uv.fsf@xs4all.nl> <20080129085932.GB30048@thorin>
+	<87fxwhatda.fsf@xs4all.nl> <20080129091932.GH30048@thorin>
+	<873ashasjk.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080129051252.GA2504@saphi>
+In-Reply-To: <873ashasjk.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: IA64 port
+Subject: Re: eltorito support ..
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,39 +54,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 10:01:14 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 10:03:31 -0000
 
-On Tue, Jan 29, 2008 at 06:12:52AM +0100, Tristan Gingold wrote:
-> > > --- grub2.orig/fs/fat.c	2007-08-02 20:40:36.000000000 +0200
-> > > +++ grub2/fs/fat.c	2008-01-28 16:29:57.000000000 +0100
-> > > @@ -568,7 +568,7 @@ grub_fat_find_dir (grub_disk_t disk, str
-> > >  		  continue;
-> > >  		}
-> > >  
-> > > -	      if (grub_strcmp (dirname, filename) == 0)
-> > > +	      if (grub_strcasecmp (dirname, filename) == 0)
-> > >  		{
-> > >  		  if (call_hook)
-> > >  		    hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY);
-> > > @@ -601,7 +601,7 @@ grub_fat_find_dir (grub_disk_t disk, str
-> > >  	  if (hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY))
-> > >  	    break;
-> > >  	}
-> > > -      else if (grub_strcmp (dirname, filename) == 0)
-> > > +      else if (grub_strcasecmp (dirname, filename) == 0)
-> > >  	{
-> > >  	  if (call_hook)
-> > >  	    hook (filename, dir.attr & GRUB_FAT_ATTR_DIRECTORY);
-> > 
-> > Why is this needed?  I'm not sure if it's good to exploit this "unreliability"
-> > feature that fat provides us ;-)
+On Tue, Jan 29, 2008 at 10:29:35AM +0100, Marco Gerards wrote:
+> >> 
+> >> I prefer both.  Not all CDROM drives are ATA drives.
+> >
+> > But we are likely to get USB support this summer :-)
 > 
-> On EFI, the prefix is extracted from an EFI path, whose case may not match
-> the FAT entries.
+> And how about SCSI?
 
-Can you be more specific about this?  What do the specs say?  We wrote
-/boot/grub ourselves via grub-install;  is an EFI-compliant firmware
-allowed to actively mess up case in paths we provided?
+SCSI CDROMs ?  Mostly dead.  Even SCSI in general is diing nowadays.
 
 -- 
 Robert Millan
