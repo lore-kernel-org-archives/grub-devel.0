@@ -1,39 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJmdz-0003KE-FQ
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:20:39 -0500
+	id 1JJmen-0003YZ-CF
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:21:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJmdy-0003K4-6E
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:20:38 -0500
+	id 1JJmej-0003XL-HS
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:21:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJmdw-0003JB-NW
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:20:37 -0500
+	id 1JJmef-0003Wa-S7
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:21:23 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmdv-0003Iq-KX
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:20:35 -0500
-Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JJmdv-0005yT-Ak
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:20:35 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0T9KRes073332
-	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 10:20:33 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmef-0003WC-BN
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:21:21 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJmef-00068D-53
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:21:21 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJmec-000164-De
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:21:20 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JJmcu-00082F-RN
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:19:32 +0100
+Date: Tue, 29 Jan 2008 10:19:32 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1201490732.20392.15.camel@rd> <20080128090910.GC13368@thorin>
-	<87bq75c9k6.fsf@xs4all.nl> <20080129090525.GD30048@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 29 Jan 2008 10:21:59 +0100
-In-Reply-To: <20080129090525.GD30048@thorin> (Robert Millan's message of "Tue, 
-	29 Jan 2008 10:05:25 +0100")
-Message-ID: <877ihtasw8.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080129091932.GH30048@thorin>
+References: <5cc84b460801281910v5fb8ac79pda9491c57b5cc585@mail.gmail.com>
+	<87fxwhc9uv.fsf@xs4all.nl> <20080129085932.GB30048@thorin>
+	<87fxwhatda.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Redefining GRUB_MOD_GAP in init.c
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <87fxwhatda.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: eltorito support ..
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,37 +53,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 09:20:38 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 09:21:26 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+On Tue, Jan 29, 2008 at 10:11:45AM +0100, Marco Gerards wrote:
+> Robert Millan <rmh@aybabtu.com> writes:
+> 
+> > On Tue, Jan 29, 2008 at 09:30:16AM +0100, Marco Gerards wrote:
+> >> Kalamatee <kalamatee@gmail.com> writes:
+> >> 
+> >> Hi,
+> >> 
+> >> > I read in previous mails that eltorito support would be getting worked on
+> >> > for the summer of code projects, and that it should be getting merged into
+> >> > the grub2 codebase at somepoint.
+> >> >
+> >> > Im just wondering what is the current situation with this? Is there any
+> >> > timeline when it will be completed?
+> >> 
+> >> Actually, I have no idea...  Alex Roman worked on this.  Perhaps you
+> >> can contact him?  The code is on the GSoC projects page.  Robert tried
+> >> to get it to work, but IIRC there were problems.
+> >
+> > I think using the ata driver would be a better approach.  When our driver
+> > doesn't "taint" bios-based CD access, we could merge the eltorito loader from
+> > GSoC codebase, without having to solve the problems in biosdisk CD access.
+> 
+> I prefer both.  Not all CDROM drives are ATA drives.
 
-> On Tue, Jan 29, 2008 at 09:36:41AM +0100, Marco Gerards wrote:
->> >
->> > Maybe it's time we move out those generic files under powerpc directory.  I
->> > propose moving the following:
->> >
->> > kern/powerpc/ieee1275/init.c
->> > kern/powerpc/ieee1275/cmain.c
->> > kern/powerpc/ieee1275/openfw.c
->> > loader/powerpc/ieee1275/multiboot2.c
->> 
->> Move it where?
->
-> To s,powerpc/,,g
+But we are likely to get USB support this summer :-)
 
-Fine for me...
+Besides, unlike floppy or disk boot, code size is not that much of an issue
+for cdrom boot.
 
-It would be nice if we could switch to SVN or so soon.  SVN is
-available on savannah and works almost the same as CVS.  I know there
-are better systems to work with, but this is a no brainer I hope.
-Moving files is no fun with CVS :-(
+-- 
+Robert Millan
 
-What was the outcome of the previous discussions on this?  All these
-threads explode with mails on which system is the best, because of
-that I ignore the thread and nothing happens... :-)
-
---
-Marco
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
