@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJx8R-0000q4-Sd
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 15:32:47 -0500
+	id 1JJxAh-0002Qp-1p
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 15:35:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJx8P-0000ox-JR
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:32:45 -0500
+	id 1JJxAe-0002Q9-NG
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:35:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJx8O-0000of-54
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:32:45 -0500
+	id 1JJxAd-0002Pp-7R
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:35:04 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJx8O-0000oc-0z
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:32:44 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJxAd-0002Pm-1k
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:35:03 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJx8N-0004nU-Rn
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:32:44 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJxAc-0005Kv-TJ
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:35:03 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJx8K-0002fb-V3
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:32:42 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJxAa-0002fh-F6
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:35:02 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JJx6c-0004WV-5K
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:30:54 +0100
-Date: Tue, 29 Jan 2008 21:30:54 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JJx8q-0004Xb-Vo
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:33:12 +0100
+Date: Tue, 29 Jan 2008 21:33:12 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080129203054.GA17337@thorin>
-References: <63863.201.21.145.69.1201632364.squirrel@webmail.sistemafenix.com.br>
-	<20080129202910.GA17207@thorin>
+Message-ID: <20080129203312.GB17207@thorin>
+References: <ca0f59980801291122i70412c03u2dd4982b1b9c97ac@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080129202910.GA17207@thorin>
+In-Reply-To: <ca0f59980801291122i70412c03u2dd4982b1b9c97ac@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Grub Change HELP
+Subject: Re: [PATCH] eltorito cdrom boot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,15 +51,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 20:32:45 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 20:35:05 -0000
 
-On Tue, Jan 29, 2008 at 09:29:10PM +0100, Robert Millan wrote:
-> > 
-> > But I need help to make this. Please help me. If necessary I will pay.
+On Wed, Jan 30, 2008 at 03:22:58AM +0800, Bean wrote:
+> Hi,
+> 
+> This patch enable grub2 to read files from cdrom using int13 service.
+> 
+> [...]
+> + *  Copyright (C) 1994-2002  H. Peter Anvin
+> [...]
+> +
+> +/*
+> + Most of this file was originally "isolinux.asm" from SYSLINUX package.
+> + It has been very heavily modified.
 
-You could consider donating to the FSF to protect our freedom:
+This was, unfortunately, the part of Alex's work that we couldn't merge due
+to legal problems.
 
-  http://www.fsf.org/
+I think the rest is fine (legal-wise) and only has technical issues.
 
 -- 
 Robert Millan
