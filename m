@@ -1,39 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJmTx-0006o5-FG
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:10:17 -0500
+	id 1JJmUT-0007HK-RH
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:10:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJmTv-0006nr-Qr
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:10:15 -0500
+	id 1JJmUS-0007F5-1x
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:10:48 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJmTu-0006nH-D1
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:10:15 -0500
+	id 1JJmUQ-0007Du-Ch
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:10:47 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmTu-0006nD-A7
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:10:14 -0500
-Received: from smtp-vbr12.xs4all.nl ([194.109.24.32])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JJmTt-0003bI-Tx
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:10:14 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0T9ACR9094432
-	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 10:10:13 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmUQ-0007Do-7n
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:10:46 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJmUP-0003lZ-T5
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:10:46 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJmUN-00012l-5Z
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:10:45 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JJmSg-0007wk-UL
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 10:08:58 +0100
+Date: Tue, 29 Jan 2008 10:08:58 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <5cc84b460801281910v5fb8ac79pda9491c57b5cc585@mail.gmail.com>
-	<87fxwhc9uv.fsf@xs4all.nl> <20080129085932.GB30048@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 29 Jan 2008 10:11:45 +0100
-In-Reply-To: <20080129085932.GB30048@thorin> (Robert Millan's message of "Tue, 
-	29 Jan 2008 09:59:32 +0100")
-Message-ID: <87fxwhatda.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080129090858.GF30048@thorin>
+References: <20080128160905.GA2739@saphi> <20080128165504.GB9715@thorin>
+	<20080129054931.GA12985@saphi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: eltorito support ..
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20080129054931.GA12985@saphi>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: IA64 port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,34 +52,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 09:10:15 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 09:10:48 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+On Tue, Jan 29, 2008 at 06:49:31AM +0100, Tristan Gingold wrote:
+> -MAINTAINER_CLEANFILES = $(srcdir)/configure $(addprefix $(srcdir)/,$(MKFILES))
+> +MAINTAINER_CLEANFILES = $(srcdir)/configure $(MKFILES)
+>  
+>  # The default target.
+>  all: all-local
+>  
+>  ### Include an arch-specific Makefile.
+> -$(addprefix $(srcdir)/,$(MKFILES)): %.mk: %.rmk genmk.rb
+> +$(MKFILES): %.mk: %.rmk genmk.rb
 
-> On Tue, Jan 29, 2008 at 09:30:16AM +0100, Marco Gerards wrote:
->> Kalamatee <kalamatee@gmail.com> writes:
->> 
->> Hi,
->> 
->> > I read in previous mails that eltorito support would be getting worked on
->> > for the summer of code projects, and that it should be getting merged into
->> > the grub2 codebase at somepoint.
->> >
->> > Im just wondering what is the current situation with this? Is there any
->> > timeline when it will be completed?
->> 
->> Actually, I have no idea...  Alex Roman worked on this.  Perhaps you
->> can contact him?  The code is on the GSoC projects page.  Robert tried
->> to get it to work, but IIRC there were problems.
->
-> I think using the ata driver would be a better approach.  When our driver
-> doesn't "taint" bios-based CD access, we could merge the eltorito loader from
-> GSoC codebase, without having to solve the problems in biosdisk CD access.
+Don't these two break srcdir != objdir builds?
 
-I prefer both.  Not all CDROM drives are ATA drives.
+-- 
+Robert Millan
 
---
-Marco
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
