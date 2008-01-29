@@ -1,48 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJc5w-0004BD-8v
-	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 17:04:48 -0500
+	id 1JJgsI-0004kR-28
+	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2008 22:11:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJc5u-00048Z-O9
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 17:04:46 -0500
+	id 1JJgsG-0004j8-7d
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 22:11:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJc5t-000474-O9
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 17:04:46 -0500
+	id 1JJgsE-0004if-QR
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 22:10:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJc5t-00046m-IQ
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 17:04:45 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JJc5t-0005Wx-1S
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 17:04:45 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JJc5p-0004CD-01
-	for grub-devel@gnu.org; Mon, 28 Jan 2008 22:04:41 +0000
-Received: from adsl-69-234-217-152.dsl.irvnca.pacbell.net ([69.234.217.152])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 28 Jan 2008 22:04:40 +0000
-Received: from wa1ter by adsl-69-234-217-152.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 28 Jan 2008 22:04:40 +0000
-X-Injected-Via-Gmane: http://gmane.org/
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJgsE-0004ic-Ks
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 22:10:58 -0500
+Received: from wa-out-1112.google.com ([209.85.146.178])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <kalamatee@gmail.com>) id 1JJgsE-0001QR-MR
+	for grub-devel@gnu.org; Mon, 28 Jan 2008 22:10:58 -0500
+Received: by wa-out-1112.google.com with SMTP id k34so4461733wah.10
+	for <grub-devel@gnu.org>; Mon, 28 Jan 2008 19:10:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=x6gHbCwB77qprZ7nQh3Vb3W/RhwBY0WsLOrdmz8GLC0=;
+	b=nTYM8tHyrowsnt0ijYkfJvUQPMVR6knq/2zmHvR2eEKQmgvunJAzFazIsj6LVrV8LPMQm1HfQJwbxyfw6aPrLs4r8Vnow/efacM+S3gSnO00CoT0BJ/p/Tqz5UrwtC3Q0P25KjkNihxg0CVIG2qahfWnXbUEOIvocq3iPI90dtY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=priQY+11SUXJlPouFkQIqKlc4eEp6EqpnnM/wuGJapxBJq36qHqEAntt6eqMNmw5lgnid3Awjr9bUQPF6nOuCb/cojiI2aTryXpqEz1mksuCui7b8gS+8KIIncrl0WK/ZjF7LMTMZBiVlZa/jBqWyfL0t7/P+E9Bb9fzEbjD6rw=
+Received: by 10.141.211.13 with SMTP id n13mr4028731rvq.12.1201576257090;
+	Mon, 28 Jan 2008 19:10:57 -0800 (PST)
+Received: by 10.70.44.20 with HTTP; Mon, 28 Jan 2008 19:10:57 -0800 (PST)
+Message-ID: <5cc84b460801281910v5fb8ac79pda9491c57b5cc585@mail.gmail.com>
+Date: Tue, 29 Jan 2008 03:10:57 +0000
+From: Kalamatee <kalamatee@gmail.com>
 To: grub-devel@gnu.org
-From: walt <wa1ter@myrealbox.com>
-Date: Mon, 28 Jan 2008 14:04:54 -0800
-Organization: none
-Message-ID: <fnljhg$hjj$1@ger.gmane.org>
-References: <ca0f59980801271053s49b8dfbes356e6e496687759b@mail.gmail.com>	<20080127194135.GA7041@thorin>	<ca0f59980801271155w1890348fr7c0ac3a0f0e7c60c@mail.gmail.com>	<20080127200634.GA8249@thorin>	<ca0f59980801271210o276831acs9ca4eca2badf4f8a@mail.gmail.com>	<20080128091133.GA14058@thorin>	<ca0f59980801280348r686d3445qc24a7641228ffd29@mail.gmail.com>	<1201531036.5105.12.camel@k9.localnet>
-	<ca0f59980801280642x2d08ae7ax26b77711ec8c9cba@mail.gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-217-152.dsl.irvnca.pacbell.net
-User-Agent: Thunderbird 3.0a1pre (X11/2008012805)
-In-Reply-To: <ca0f59980801280642x2d08ae7ax26b77711ec8c9cba@mail.gmail.com>
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] a.out kernel loader
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_8614_4722232.1201576257057"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: eltorito support ..
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,29 +47,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jan 2008 22:04:47 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 03:11:00 -0000
 
-Bean wrote:
-> On Jan 28, 2008 10:37 PM, walt<wa1ter@myrealbox.com>  wrote:
-...
->> Good news and bad news.  With this patch and your most recent ufs patch
->> I can aout /boot/loader or multiboot /netbsd from a UFS partition, that
->> is the good news.
->>
->> The bad news is that when I type 'boot', /boot/loader prints out its one
->> line of text to identify itself and then hangs forever.
->>
->> When I type 'boot' after loading the netbsd kernel with multiboot, the
->> machine reboots instantly instead of starting the OS.
->>
->> Any ideas?
+------=_Part_8614_4722232.1201576257057
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-> is grub legacy ok ?
+ Hi,
 
-I'm not sure what information you are asking for.  Nothing has changed
-at my end concerning legacy.  It still works, but why should it not?
+I read in previous mails that eltorito support would be getting worked on
+for the summer of code projects, and that it should be getting merged into
+the grub2 codebase at somepoint.
 
+Im just wondering what is the current situation with this? Is there any
+timeline when it will be completed?
 
+The reason I ask is we (www.aros.org) currently use grub-legacy to boot our
+x86 iso's and systems however lately we are seeing a lot of development
+towards ppc ports and x86_64, and therefore would like to use grub2 instead
+since it supports these architectures. However atm there seems to be no
+information on using grub2 to boot a cd-rom in eltorito mode or indeed how
+to create/install grub2 to the iso image.
 
+ANy information on how this can be achieved or the current state of play
+would be much appreciated.
+
+------=_Part_8614_4722232.1201576257057
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<div id="mb_0">
+<div>Hi,</div>
+<div>&nbsp;</div>
+<div>I read in previous mails that eltorito support would be getting worked on for the summer of code projects, and that it should be getting merged into the grub2 codebase at somepoint.</div>
+<div>&nbsp;</div>
+<div>Im just wondering what is the current situation with this? Is there any timeline when it will be completed?</div>
+<div>&nbsp;</div>
+<div>The reason I ask is we (<a onclick="return top.js.OpenExtLink(window,event,this)" href="http://www.aros.org/" target="_blank">www.aros.org</a>) currently use grub-legacy to boot our x86 iso&#39;s and systems however lately we are seeing a lot of development towards ppc ports and x86_64, and therefore would like to use grub2 instead since it supports these architectures. However atm there seems to be no information on using grub2 to boot a cd-rom in eltorito mode or indeed how to create/install grub2 to the iso image.</div>
+
+<div>&nbsp;</div>
+<div>ANy information on how this can be achieved or the current state of play would be much appreciated.</div>
+<div>&nbsp;</div></div>
+
+------=_Part_8614_4722232.1201576257057--
 
 
