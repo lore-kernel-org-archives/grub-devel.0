@@ -1,38 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJmEW-0007B1-6n
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 03:54:20 -0500
+	id 1JJmIw-0000u3-Hw
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 03:58:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJmEU-00079z-Gb
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 03:54:18 -0500
+	id 1JJmIu-0000tj-WC
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 03:58:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJmET-00079C-84
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 03:54:17 -0500
+	id 1JJmIt-0000tL-CL
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 03:58:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmES-00078s-To
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 03:54:17 -0500
-Received: from smtp-vbr17.xs4all.nl ([194.109.24.37])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JJmES-0007rz-Cs
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 03:54:16 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0T8sFWe077460
-	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 09:54:15 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmIt-0000tG-6n
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 03:58:51 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JJmIs-0000ky-QC
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 03:58:50 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JJmIk-00011o-0q
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 09:58:44 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JJmGr-0007qI-Vw
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 09:56:45 +0100
+Date: Tue, 29 Jan 2008 09:56:45 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080126232811.19279.49191.stgit@dv.roinet.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 29 Jan 2008 09:55:47 +0100
-In-Reply-To: <20080126232811.19279.49191.stgit@dv.roinet.com> (Pavel Roskin's
-	message of "Sat, 26 Jan 2008 18:28:12 -0500")
-Message-ID: <87tzkxau3w.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080129085645.GA30048@thorin>
+References: <ca0f59980801271053s49b8dfbes356e6e496687759b@mail.gmail.com>
+	<20080127194135.GA7041@thorin>
+	<ca0f59980801271155w1890348fr7c0ac3a0f0e7c60c@mail.gmail.com>
+	<20080127200634.GA8249@thorin>
+	<ca0f59980801271210o276831acs9ca4eca2badf4f8a@mail.gmail.com>
+	<20080128091133.GA14058@thorin>
+	<ca0f59980801280348r686d3445qc24a7641228ffd29@mail.gmail.com>
+	<1201531036.5105.12.camel@k9.localnet>
+	<20080129071156.GZ1341@kirkkit.kollasch.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH 1/3] Implement grub-mkrescue for PowerMac and CHRP
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20080129071156.GZ1341@kirkkit.kollasch.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] a.out kernel loader
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,30 +59,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 08:54:18 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 08:58:53 -0000
 
-Pavel Roskin <proski@gnu.org> writes:
+On Tue, Jan 29, 2008 at 01:11:57AM -0600, jakllsch@kollasch.net wrote:
+> 
+> Now if only I was having more luck when grub2 was loaded from coreboot.
+> But that's another thread maybe.
 
-> * DISTLIST: Add util/powerpc/ieee1275/grub-mkrescue.in.
-> * conf/powerpc-ieee1275.mk: Add grub-mkrescue support.
+Could you bring this up?  (please change Subject if you do)
 
-I guess you mean .rmk?  Please mention the changes you made.
+-- 
+Robert Millan
 
-> * conf/powerpc-ieee1275.mk: Regenerate.
-
-No need to mention regenerated files.
-
-> * util/powerpc/ieee1275/grub-mkrescue.in: Implement
-> grub-mkrescue for PowerMac and CHRP.
-
-This is a new file?  In that case please say that.
-
-Can you please include a proper changelog entry including its header
-and tabs?  It's important that you describe what you change, not what
-it is supposed to do.
-
---
-Marco
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
