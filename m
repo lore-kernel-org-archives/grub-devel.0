@@ -1,38 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJxVg-0004rU-35
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 15:56:48 -0500
+	id 1JJy5q-0002tJ-97
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 16:34:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJxVe-0004r5-3T
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:56:46 -0500
+	id 1JJy5o-0002t3-Gj
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 16:34:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJxVb-0004qs-NE
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:56:44 -0500
+	id 1JJy5n-0002sr-95
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 16:34:08 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJxVb-0004qp-Hk
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:56:43 -0500
-Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJy5n-0002so-5e
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 16:34:07 -0500
+Received: from heisenberg.zen.co.uk ([212.23.3.141])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JJxVb-0002IO-8l
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 15:56:43 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0TKufgC014341
-	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 21:56:42 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980801291122i70412c03u2dd4982b1b9c97ac@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 29 Jan 2008 21:58:15 +0100
-In-Reply-To: <ca0f59980801291122i70412c03u2dd4982b1b9c97ac@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Wed, 30 Jan 2008 03:22:58 +0800")
-Message-ID: <874pcwl57c.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <peter.hicks@poggs.co.uk>) id 1JJy5n-00020v-4P
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 16:34:07 -0500
+Received: from [82.70.132.73] (helo=angel.st-albans.poggs.net)
+	by heisenberg.zen.co.uk with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <peter.hicks@poggs.co.uk>)
+	id 1JJy5k-0004IL-HJ; Tue, 29 Jan 2008 21:34:04 +0000
+Received: from [127.0.1.1] (angel.st-albans.poggs.net [127.0.1.1])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client did not present a certificate)
+	by angel.st-albans.poggs.net (Postfix) with ESMTP id EFD6D228016C;
+	Tue, 29 Jan 2008 21:34:03 +0000 (GMT)
+Message-ID: <479F9BCB.2070208@poggs.co.uk>
+Date: Tue, 29 Jan 2008 21:34:03 +0000
+From: Peter Hicks <peter.hicks@poggs.co.uk>
+Organization: Poggs Computer Services
+User-Agent: Mozilla-Thunderbird 2.0.0.9 (X11/20080110)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] eltorito cdrom boot
+To: grub-devel@gnu.org
+References: <20080129115843.3620.68940.reportbug@neasden.st-albans.poggs.net>
+	<20080129122733.GA24823@thorin>
+	<20080129124316.GC18831@tufnell.london.poggs.net>
+	<20080129132922.GC26291@thorin>
+	<20080129144733.GF18831@tufnell.london.poggs.net>
+	<20080129151529.GB3869@thorin>
+	<20080129155021.GG18831@tufnell.london.poggs.net>
+	<20080129183005.GC12993@thorin> <479F8A02.9050901@poggs.co.uk>
+	<20080129212257.GA4487@thorin>
+In-Reply-To: <20080129212257.GA4487@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Originating-Heisenberg-IP: [82.70.132.73]
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: 463081@bugs.debian.org, Robert Millan <rmh@aybabtu.com>
+Subject: grub2 resets machine when reading from an xfs filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,42 +59,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 20:56:46 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 21:34:08 -0000
 
-Bean <bean123ch@gmail.com> writes:
+Hello
 
-Hi Bean!
+Please see http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=463081 - it
+outlines a bug I discovered in the CVS from 20080128, packaged in to Debian
+unstable.
 
-> This patch enable grub2 to read files from cdrom using int13 service.
+It appears that grub is no longer able to read from an xfs filesystem, and an
+example 32Mb image is contained in a .bz2 file linked to from the bug page above.
 
-Wow, you are active! :-)
+I can reproduce the problem on qemu, so I don't believe it's limited to my
+hardware platform.  To get around the issue, I've copied some files over to
+/boot, which is ext3 on my system.
 
-> To create bootable cdrom:
->
-> mkdir cdroot
-> cat cdboot.img core.img > cdroot/grub2cd.bin
-> mkisofs -R -no-emul-boot -boot-info-table --boot-load-size 4 -b
-> grub2cd.bin -o aa.iso cdroot
->
->
-> diff --git a/boot/i386/pc/cdboot.S b/boot/i386/pc/cdboot.S
-> new file mode 100755
-> index 0000000..d020651
-> --- /dev/null
-> +++ b/boot/i386/pc/cdboot.S
-> @@ -0,0 +1,292 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 1994-2002  H. Peter Anvin
-> + *  Copyright (C) 1999,2000,2001,2004	Free Software Foundation, Inc.
+Please let me know if you need any further information on how to reproduce the
+problem, I'm happy to help.
 
-Please be careful with patches that include code from other sources.
-If you do so, please mention it explicitly.
+Best wishes,
 
-You know that very often, it cannot just be merged... :-/
 
---
-Marco
+Peter
+
+-- 
+Peter Hicks | e: my.name@poggs.co.uk | g: 0xE7C839F4 | w: www.poggs.com
+
+   A: Because it destroys the flow of the conversation
+   Q: Why is top-posting bad?
 
 
 
