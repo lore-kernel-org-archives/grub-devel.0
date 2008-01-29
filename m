@@ -1,41 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JJmoE-0006OM-TZ
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:31:15 -0500
+	id 1JJmpO-00073H-Em
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 04:32:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JJmo9-0006Mr-3J
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:31:09 -0500
+	id 1JJmpN-00072f-E9
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:32:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JJmo6-0006Lx-UC
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:31:08 -0500
+	id 1JJmpI-0006ye-7r
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:32:24 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmo6-0006Ln-5S
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:31:06 -0500
-Received: from smtp-vbr16.xs4all.nl ([194.109.24.36])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JJmpH-0006yO-Q9
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:32:19 -0500
+Received: from rv-out-0910.google.com ([209.85.198.186])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JJmo5-00087B-NV
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:31:06 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr16.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0T9V3L9091684
-	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 10:31:04 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1201490732.20392.15.camel@rd> <20080128090910.GC13368@thorin>
-	<20080128093028.GA29689@thorin> <1201527891.15848.6.camel@dv>
-	<20080128162900.GA9715@thorin> <877ihtc9h4.fsf@xs4all.nl>
-	<20080129090610.GE30048@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 29 Jan 2008 10:32:36 +0100
-In-Reply-To: <20080129090610.GE30048@thorin> (Robert Millan's message of "Tue, 
-	29 Jan 2008 10:06:10 +0100")
-Message-ID: <87y7a99du3.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <bean123ch@gmail.com>) id 1JJmpH-0008Lv-3A
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 04:32:19 -0500
+Received: by rv-out-0910.google.com with SMTP id c27so3021217rvf.6
+	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 01:32:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=MCnl6hnkbfMaEIisfE8nmaynrtKCNlL3tH6lyZWPdOE=;
+	b=VPbS1+xdqKyIeiCaYQLA0fzLZts/qwo/ZiOgk7+nhRo7NRTKb/qm/o1+B4VLFa9+uC+LywUOseGtOdVNCo8LEzVUNM3an4SFe2Z0W2aG31CYUb55OXZocySulej7dY268/8pVFfrGcSU1btktAjVercpIzlEFGfup/REaljj1Dw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=CsqRsxsho57sNYUKdJHQFCUPZCwpEA2SueXVNhU13JAeaeyFgSrpe92XgP+o1qyXB9L2RVUnfF60oqqvL8SrANvb3XZkXO2qGZpkNNp9ZVXJ1nWeoc0zoLkiL6xzXHJAbzgu0qZuOkyQ4Zt1A0oSlUHiZ87kNNJ920uLxNLHuBI=
+Received: by 10.140.147.18 with SMTP id u18mr4227486rvd.202.1201599135722;
+	Tue, 29 Jan 2008 01:32:15 -0800 (PST)
+Received: by 10.141.82.5 with HTTP; Tue, 29 Jan 2008 01:32:15 -0800 (PST)
+Message-ID: <ca0f59980801290132s7514c9fexdb8fa812cc95124f@mail.gmail.com>
+Date: Tue, 29 Jan 2008 17:32:15 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080129091932.GH30048@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: GRUB_MOD_GAP for non-ieee1275 ELF platforms
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <5cc84b460801281910v5fb8ac79pda9491c57b5cc585@mail.gmail.com>
+	<87fxwhc9uv.fsf@xs4all.nl> <20080129085932.GB30048@thorin>
+	<87fxwhatda.fsf@xs4all.nl> <20080129091932.GH30048@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: eltorito support ..
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,31 +52,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2008 09:31:10 -0000
+X-List-Received-Date: Tue, 29 Jan 2008 09:32:25 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
-
-> On Tue, Jan 29, 2008 at 09:38:31AM +0100, Marco Gerards wrote:
->> Robert Millan <rmh@aybabtu.com> writes:
->> 
->> > On Mon, Jan 28, 2008 at 08:44:51AM -0500, Pavel Roskin wrote:
->> >> > What do you suggest?
->> >> 
->> >> I would prefer to have GRUB_MOD_GAP is all headers.  Once it's not
->> >> needed, it could be removed across the board.
->> >
->> > Ok, does this seem fine?
->> 
->> Am I missing something, or didn't you explain what GRUB_MOD_GAP is
->> supposed to do...?  To be honest, I do not know what it is about.
+On Jan 29, 2008 5:19 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Tue, Jan 29, 2008 at 10:11:45AM +0100, Marco Gerards wrote:
+> > Robert Millan <rmh@aybabtu.com> writes:
+> >
+> > > On Tue, Jan 29, 2008 at 09:30:16AM +0100, Marco Gerards wrote:
+> > >> Kalamatee <kalamatee@gmail.com> writes:
+> > >>
+> > >> Hi,
+> > >>
+> > >> > I read in previous mails that eltorito support would be getting worked on
+> > >> > for the summer of code projects, and that it should be getting merged into
+> > >> > the grub2 codebase at somepoint.
+> > >> >
+> > >> > Im just wondering what is the current situation with this? Is there any
+> > >> > timeline when it will be completed?
+> > >>
+> > >> Actually, I have no idea...  Alex Roman worked on this.  Perhaps you
+> > >> can contact him?  The code is on the GSoC projects page.  Robert tried
+> > >> to get it to work, but IIRC there were problems.
+> > >
+> > > I think using the ata driver would be a better approach.  When our driver
+> > > doesn't "taint" bios-based CD access, we could merge the eltorito loader from
+> > > GSoC codebase, without having to solve the problems in biosdisk CD access.
+> >
+> > I prefer both.  Not all CDROM drives are ATA drives.
 >
-> Pavel did.  Check previous mails.
+> But we are likely to get USB support this summer :-)
+>
+> Besides, unlike floppy or disk boot, code size is not that much of an issue
+> for cdrom boot.
 
-I just see him raising his concerns.  Or do I have to look at some
-other thread?
+i think biosdisk support for cd access shouldn't be too difficult,
+there is similar code in grub legacy.
 
---
-Marco
-
+-- 
+Bean
 
 
