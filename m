@@ -1,53 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JK2Pd-0000Ik-Vi
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 21:10:54 -0500
+	id 1JK5Il-0007vJ-T7
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 00:15:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JK2Pc-0000IV-Rm
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:10:52 -0500
+	id 1JK5Ik-0007uJ-JW
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 00:15:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JK2Pb-0000IB-Bw
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:10:52 -0500
+	id 1JK5Ii-0007st-Vz
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 00:15:58 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JK2Pb-0000I8-5w
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:10:51 -0500
-Received: from mail.conntrust.com ([200.162.222.37] helo=srv001.conntrust.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JK5Ii-0007sk-Qw
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 00:15:56 -0500
+Received: from smtp6-g19.free.fr ([212.27.42.36])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gilberto@sistemafenix.com.br>) id 1JK2Pa-0004Nv-B0
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:10:51 -0500
-Received: (qmail 9524 invoked by uid 514); 30 Jan 2008 00:10:47 -0200
-Received: from 127.0.0.1 by srv001.conntrust.com (envelope-from
-	<gilberto@sistemafenix.com.br>,
-	uid 512) with qmail-scanner-1.25-st-qms 
-	(clamdscan: 0.91.2/5600. spamassassin: 3.2.3. perlscan: 1.25-st-qms. 
-	Clear:RC:1(127.0.0.1):. 
-	Processed in 1.060485 secs); 30 Jan 2008 02:10:47 -0000
-X-Antivirus-MYDOMAIN-Mail-From: gilberto@sistemafenix.com.br via
-	srv001.conntrust.com
-X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in
-	1.060485 secs Process 9517)
-Received: from unknown (HELO webmail.sistemafenix.com.br)
-	(gilberto@sistemafenix.com.br@127.0.0.1)
-	by srv001.conntrust.com with SMTP; 30 Jan 2008 00:10:44 -0200
-Received: from 201.21.145.69
-	(SquirrelMail authenticated user gilberto@sistemafenix.com.br)
-	by webmail.sistemafenix.com.br with HTTP;
-	Wed, 30 Jan 2008 00:10:44 -0200 (BRST)
-Message-ID: <63853.201.21.145.69.1201659044.squirrel@webmail.sistemafenix.com.br>
-In-Reply-To: <20080129202910.GA17207@thorin>
-References: <63863.201.21.145.69.1201632364.squirrel@webmail.sistemafenix.com.br>
-	<20080129202910.GA17207@thorin>
-Date: Wed, 30 Jan 2008 00:10:44 -0200 (BRST)
-From: gilberto@sistemafenix.com.br
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.4.5
-MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
-X-Priority: 3 (Normal)
-Importance: Normal
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Grub Change HELP
+	(envelope-from <tgingold@free.fr>) id 1JK5Ii-0004LJ-HU
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 00:15:56 -0500
+Received: from smtp6-g19.free.fr (localhost.localdomain [127.0.0.1])
+	by smtp6-g19.free.fr (Postfix) with ESMTP id A71DA5FDAD;
+	Wed, 30 Jan 2008 06:15:55 +0100 (CET)
+Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
+	by smtp6-g19.free.fr (Postfix) with ESMTP id 8CEBB5FD80;
+	Wed, 30 Jan 2008 06:15:53 +0100 (CET)
+Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
+	id 1JK5Ph-0000f6-00; Wed, 30 Jan 2008 06:23:09 +0100
+Date: Wed, 30 Jan 2008 06:23:09 +0100
+To: Robert Millan <rmh@aybabtu.com>
+Message-ID: <20080130052309.GA2528@saphi>
+References: <20080129051252.GA2504@saphi> <20080129095922.GA31756@thorin>
+	<1201602926.479f016e27f08@imp.free.fr>
+	<20080129113219.GA22894@thorin>
+	<1201611409.479f22918bed6@imp.free.fr>
+	<20080129131934.GB26291@thorin> <871w80adut.fsf@xs4all.nl>
+	<20080129153052.GA5363@thorin>
+	<1201624700.479f567c0784f@imp.free.fr>
+	<20080129184829.GE12993@thorin>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20080129184829.GE12993@thorin>
+User-Agent: Mutt/1.5.9i
+From: Tristan Gingold <tgingold@free.fr>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: tgingold@free.fr, The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: IA64 port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,66 +54,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 02:10:53 -0000
+X-List-Received-Date: Wed, 30 Jan 2008 05:15:58 -0000
 
-Hi, comunity of GNU Linux, Robert please see my idea about my problem:
-This file is builtins.c line 3974 more less. I add more commands.
-I set variable localiza to adress 0x000ffa17 , I am not sure but I think
-the function  grub_sprintf, read the menu.lst if it is true I made the
-condicional expression to verify the variable localiza, depend of the
-value if read menu.lst or menu2.lst this form I can load the linux gnu
-system or other system. Depended of the value of the variable localiza. It
-is correct???
+On Tue, Jan 29, 2008 at 07:48:29PM +0100, Robert Millan wrote:
+[...]
+> AFAIK, there's no standard specifiing FAT, only a few implementations that act
+> de-facto as a "reference".  Because of this, it is up to us to decide what is
+> "standard" and what is just an OS-dependant oddity.
 
-  localiza=0x000ffa17;
-  grub_printf ("Endereço de 0x000ffa17\"contem= %d\"... ", *localiza);
-  if ( *localiza == 0 )
-  grub_sprintf (config_filename, "%s%s", prefix, "/menu.lst");
-  else
-  grub_sprintf (config_filename, "%s%s", prefix, "/menuw.lst");
+There are spefications from MS, eg:
+Microsoft Extensible Firmware Initiative FAT32 File System Specification, rev. 1.03, December 6, 2000,
+(http://www.microsoft.com/whdc/system/platform/firmware/fatgen.mspx)
 
-Regards
-Gilberto
-FeniX Linux
+or even ECMA 107.
 
-> On Tue, Jan 29, 2008 at 04:46:04PM -0200, gilberto@sistemafenix.com.br
-> wrote:
->>
->> Hi, People, my name is Gilberto I from Brazil, I am development of Linux
->> FeniX - www.sistemafenix.com.br
->> I need your help about grub.
->> I have a problem with grub source and I need your help urgently, I need
->> change the code of the grub I need modify the boot loader code(grub) to
->> check the  byte at memory location 0x000ffa17. If
->> this byte is 0x00, then go to the normal Windows booting, if this byte
->> is
->> 0x01, then
->> go to the Instant On booting.
->>
->> But I need help to make this. Please help me. If necessary I will pay.
->
-> Try inserting something like this in the right place (e.g.
-> grub_machine_init):
->
-> if (*((grub_uint8_t *) 0x000ffa17))
->   grub_env_set ("default", "1");
-> else
->   grub_env_set ("default", "0");
->
-> --
-> Robert Millan
->
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone callâ€¦ if you are unable to speak?
-> (as seen on /.)
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> Since the choice is arbitrary, why not choose based on the merits of each
+> option, rather than based on what some implementations do?
 
-
+Tristan.
 
 
