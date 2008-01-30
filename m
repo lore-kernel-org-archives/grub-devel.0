@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKCyn-0006Sc-0F
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 08:27:53 -0500
+	id 1JKDFV-0006yq-42
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 08:45:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKCyl-0006SB-3j
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:27:51 -0500
+	id 1JKDFU-0006ye-5G
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:45:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKCyj-0006Rt-LK
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:27:50 -0500
+	id 1JKDFP-0006vM-2I
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:45:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKCyj-0006Rk-GA
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:27:49 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKDFO-0006vI-V2
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:45:02 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKCyi-0000VM-I3
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:27:49 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKDFO-0000k8-G0
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:45:02 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JKCya-000479-4e; Wed, 30 Jan 2008 14:27:41 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKDFL-000483-Kj
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 14:45:01 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JKCwx-00041u-AL; Wed, 30 Jan 2008 14:25:59 +0100
-Date: Wed, 30 Jan 2008 14:25:59 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JKDDg-0004C6-Hc
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 14:43:16 +0100
+Date: Wed, 30 Jan 2008 14:43:16 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080130132559.GA15395@thorin>
-References: <20080128160905.GA2739@saphi> <20080128165504.GB9715@thorin>
-	<20080129051252.GA2504@saphi> <20080129095922.GA31756@thorin>
-	<1201602926.479f016e27f08@imp.free.fr>
-	<20080129113219.GA22894@thorin>
-	<1201611409.479f22918bed6@imp.free.fr>
-	<20080129131934.GB26291@thorin> <871w80adut.fsf@xs4all.nl>
-	<20080130055734.GD4665@saphi>
+Message-ID: <20080130134316.GA15861@thorin>
+References: <20080129144733.GF18831@tufnell.london.poggs.net>
+	<20080129151529.GB3869@thorin>
+	<20080129155021.GG18831@tufnell.london.poggs.net>
+	<20080129183005.GC12993@thorin> <479F8A02.9050901@poggs.co.uk>
+	<20080129212257.GA4487@thorin> <479F9B60.1080509@poggs.co.uk>
+	<20080129213911.GA4954@thorin>
+	<ca0f59980801292311q4240d378ue86399033f1d3a1f@mail.gmail.com>
+	<ca0f59980801300217n748009abvfe4d3327c9f93136@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080130055734.GD4665@saphi>
+In-Reply-To: <ca0f59980801300217n748009abvfe4d3327c9f93136@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -44,8 +45,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: tgingold@free.fr
-Subject: Re: IA64 port
+Subject: Re: grub2 resets machine when reading from an xfs filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,33 +58,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 13:27:51 -0000
+X-List-Received-Date: Wed, 30 Jan 2008 13:45:08 -0000
 
-On Wed, Jan 30, 2008 at 06:57:34AM +0100, Tristan Gingold wrote:
-> On Tue, Jan 29, 2008 at 03:46:50PM +0100, Marco Gerards wrote:
-> > Robert suggested some changes.  I also noticed in the discussion that
-> > you didn't follow common practise (like an existing grub-mkimage
-> > implementation).  Personally, as maintainer, I am against maintaining
-> > two different approaches of the same problem.  It costs us time to
-> > maintain this and both case have separate bugs.  So I rather see the
-> > code shared, one way or the other.  To safe time, it might save you
-> > some work if you initiate a discussion about this.
+On Wed, Jan 30, 2008 at 06:17:18PM +0800, Bean wrote:
+> I figure it out, the problem is caused by nested function:
 > 
-> The facts:
+> int call_hook (grub_uint64_t ino, char *filename)
 > 
-> util/i386/efi/grub-mkimage.c and elf2pe.c do almost the same thing: converting
-> an ELF file to a PE file.  But:
+> it would take 3 registry to pass the parameter ! (2 for ino), so %ecx
+> will be overwritten agian.
 > 
-> * the input format is slightly different (Elf32 vs Elf64)
-> * the output format is slightly different (PE vs PE+)
-> * the relocating work is different (x86 vs ia64, Rel vs Rela)
-> * The entry point is a descriptor on ia64
-> * grub-mkimage.c can insert modules in a section.
+> NESTED_FUNC_ATTR doesn't help, because there is only 2 parameters
+> here, so you need to use  __attribute__ ((regparm (1))) explicitly.
 
-Sounds like they're very different.  Maybe it'd be fine to just change
-the name and user interface from elf2pe.c to util/ia64/efi/grub-mkimage.c ?
-
-What do you think?
+Cool.  I wonder, how do you manage to catch this kind of things.  Do you
+use a debugger in qemu, or just read the code and then you see it :-) ?
 
 -- 
 Robert Millan
