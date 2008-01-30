@@ -1,39 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKHAO-0005b3-NV
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 12:56:08 -0500
+	id 1JKHrI-0002M9-S8
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 13:40:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKHAN-0005aq-KC
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 12:56:07 -0500
+	id 1JKHrH-0002Ka-5e
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 13:40:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKHAL-0005ZJ-5O
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 12:56:06 -0500
+	id 1JKHrF-0002Ie-FU
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 13:40:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKHAK-0005ZE-VT
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 12:56:05 -0500
-Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JKHAK-0001ba-HJ
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 12:56:04 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0UHu2u6065253;
-	Wed, 30 Jan 2008 18:56:03 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <87prvmm4i2.fsf@xs4all.nl>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 30 Jan 2008 18:57:38 +0100
-In-Reply-To: <87prvmm4i2.fsf@xs4all.nl> (Marco Gerards's message of "Mon, 28
-	Jan 2008 15:03:33 +0100")
-Message-ID: <87y7a7i4bx.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKHrF-0002IP-B0
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 13:40:25 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKHrE-0004SW-Ta
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 13:40:25 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JKHrD-0004cK-BV; Wed, 30 Jan 2008 19:40:24 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JKHpf-0008Vc-7p; Wed, 30 Jan 2008 19:38:47 +0100
+Date: Wed, 30 Jan 2008 19:38:47 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: tgingold@free.fr
+Message-ID: <20080130183847.GD32040@thorin>
+References: <20080129051252.GA2504@saphi> <20080129095922.GA31756@thorin>
+	<1201602926.479f016e27f08@imp.free.fr>
+	<20080129113219.GA22894@thorin>
+	<1201611409.479f22918bed6@imp.free.fr>
+	<20080129131934.GB26291@thorin> <871w80adut.fsf@xs4all.nl>
+	<20080130054811.GA4665@saphi> <20080130150701.GA25196@thorin>
+	<1201710120.47a0a428d9cb7@imp.free.fr>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Cc: 
-Subject: Re: PCI support
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1201710120.47a0a428d9cb7@imp.free.fr>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: IA64 port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,35 +58,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 17:56:07 -0000
+X-List-Received-Date: Wed, 30 Jan 2008 18:40:27 -0000
 
-Marco Gerards <mgerards@xs4all.nl> writes:
+On Wed, Jan 30, 2008 at 05:22:00PM +0100, tgingold@free.fr wrote:
+> > Is gpt mandatory?
+> 
+> Almost.
+> 
+> >  We can use gpt without efi;  I wonder if we can also use
+> > efi without gpt.  If you can access the raw disk, any partition map (even no
+> > partition map at all!) could be used, right?
+> 
+> Not really.  EFI has to load grub, and EFI only always knows GPT+FAT.
 
-> 2009-01-28  Marco Gerards  <marco@gnu.org>
->
-> 	* bus/pci.c: New file.
->
-> 	* include/grub/pci.h: Likewise.
->
-> 	* include/grub/i386/pc/pci.h: Likewise.
->
-> 	* commands/lspci.c: Likewise.
->
-> 	* conf/i386-pc.rmk (pkglib_MODULES): Add `pci.mod' and
-> 	`lspci.mod'.
-> 	(pci_mod_SOURCES): New variable.
-> 	(pci_mod_CFLAGS): Likewise.
-> 	(pci_mod_LDFLAGS): Likewise.
-> 	(lspci_mod_SOURCES): Likewise.
-> 	(lspci_mod_CFLAGS): Likewise.
-> 	(lspci_mod_LDFLAGS): Likewise.	
+I see.  Anyway, I still think it'd be a good idea to probe for it.  Say,
+if someone makes an extended version of EFI that supports other partition
+maps, or so.  And since we have the instruments to do it, why not?
 
-No objections?  Did everyone have a (quick) look at the interfaces?
+> > Btw has this been tested on i386-efi ?
+> 
+> No.  I only have access to an EFI simulator on i386.
 
-If I hear nothing, I will commit this patch Friday.
+It doesn't cause regression on the simulator then? :-)
 
---
-Marco
+-- 
+Robert Millan
 
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
