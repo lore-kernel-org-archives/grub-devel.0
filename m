@@ -1,42 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JK0y8-0007PI-E8
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 19:38:24 -0500
+	id 1JK2Pd-0000Ik-Vi
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2008 21:10:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JK0y7-0007OV-1J
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 19:38:23 -0500
+	id 1JK2Pc-0000IV-Rm
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:10:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JK0y4-0007Lo-1W
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 19:38:22 -0500
+	id 1JK2Pb-0000IB-Bw
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:10:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JK0y3-0007Ld-O9
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 19:38:19 -0500
-Received: from kollasch.net ([168.103.54.221] helo=mail.kollasch.net)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JK2Pb-0000I8-5w
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:10:51 -0500
+Received: from mail.conntrust.com ([200.162.222.37] helo=srv001.conntrust.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jakllsch@kollasch.net>) id 1JK0y2-00057u-Tl
-	for grub-devel@gnu.org; Tue, 29 Jan 2008 19:38:19 -0500
-Received: from kirkkit.kollasch.net (unknown
-	[IPv6:2002:a867:36dd:1:216:3eff:fed1:27c5])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	(Authenticated sender: jakllsch@KOLLASCH.NET)
-	by mail.kollasch.net (Postfix) with ESMTP id 410773C126
-	for <grub-devel@gnu.org>; Wed, 30 Jan 2008 00:37:06 +0000 (UTC)
-Date: Tue, 29 Jan 2008 18:37:50 -0600
-From: jakllsch@kollasch.net
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080130003750.GB1341@kirkkit.kollasch.net>
-References: <fnfpeb$pdh$1@ger.gmane.org> <20080126172120.GA4119@thorin>
-	<1201378308.10461.10.camel@k9.localnet>
-	<20080127085650.GB11381@thorin>
-	<20080129053051.GY1341@kirkkit.kollasch.net>
-	<20080129134707.GF27435@thorin>
+	(envelope-from <gilberto@sistemafenix.com.br>) id 1JK2Pa-0004Nv-B0
+	for grub-devel@gnu.org; Tue, 29 Jan 2008 21:10:51 -0500
+Received: (qmail 9524 invoked by uid 514); 30 Jan 2008 00:10:47 -0200
+Received: from 127.0.0.1 by srv001.conntrust.com (envelope-from
+	<gilberto@sistemafenix.com.br>,
+	uid 512) with qmail-scanner-1.25-st-qms 
+	(clamdscan: 0.91.2/5600. spamassassin: 3.2.3. perlscan: 1.25-st-qms. 
+	Clear:RC:1(127.0.0.1):. 
+	Processed in 1.060485 secs); 30 Jan 2008 02:10:47 -0000
+X-Antivirus-MYDOMAIN-Mail-From: gilberto@sistemafenix.com.br via
+	srv001.conntrust.com
+X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in
+	1.060485 secs Process 9517)
+Received: from unknown (HELO webmail.sistemafenix.com.br)
+	(gilberto@sistemafenix.com.br@127.0.0.1)
+	by srv001.conntrust.com with SMTP; 30 Jan 2008 00:10:44 -0200
+Received: from 201.21.145.69
+	(SquirrelMail authenticated user gilberto@sistemafenix.com.br)
+	by webmail.sistemafenix.com.br with HTTP;
+	Wed, 30 Jan 2008 00:10:44 -0200 (BRST)
+Message-ID: <63853.201.21.145.69.1201659044.squirrel@webmail.sistemafenix.com.br>
+In-Reply-To: <20080129202910.GA17207@thorin>
+References: <63863.201.21.145.69.1201632364.squirrel@webmail.sistemafenix.com.br>
+	<20080129202910.GA17207@thorin>
+Date: Wed, 30 Jan 2008 00:10:44 -0200 (BRST)
+From: gilberto@sistemafenix.com.br
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.4.5
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20080129134707.GF27435@thorin>
-User-Agent: Mutt/1.5.16 (2007-06-09)
-X-detected-kernel: by monty-python.gnu.org: NetBSD 3.0 (DF)
-Subject: Re: Compiling grub2 on *BSD?
+Content-Type: text/plain;charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
+X-Priority: 3 (Normal)
+Importance: Normal
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Grub Change HELP
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,51 +60,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 00:38:23 -0000
+X-List-Received-Date: Wed, 30 Jan 2008 02:10:53 -0000
 
-On Tue, Jan 29, 2008 at 02:47:07PM +0100, Robert Millan wrote:
-> On Mon, Jan 28, 2008 at 11:30:51PM -0600, jakllsch@kollasch.net wrote:
-> > On Sun, Jan 27, 2008 at 09:56:50AM +0100, Robert Millan wrote:
-> > > On Sat, Jan 26, 2008 at 12:11:48PM -0800, walt wrote:
-> > > > > What is the problem initially?
-> > > > 
-> > > > kernel_img-kern_device.o: In function `grub_device_iterate':
-> > > > ../kern/device.c:84: undefined reference to `__enable_execute_stack'
-> > > > 
-> > > > That's defined in libgcc so I add -lgcc to the link flags:
-> > > > 
-> > > > /usr/lib/libgcc.a(_enable_execute_stack.o): In function
-> > > > `__enable_execute_stack':
-> > > > _enable_execute_stack.c:(.text+0x40): undefined reference to `__sysctl'
-> > > > _enable_execute_stack.c:(.text+0x6f): undefined reference to `mprotect'
-> > > > 
-> > > > Both of those symbols are defined in libc.a, so I included that, too.
-> > > > Any ideas?
-> > > 
-> > > Do you see this line in ./configure ?
-> > > 
-> > >   checking whether `gcc' accepts `-fstack-protector'... yes
-> > 
-> > Yes.
-> > 
-> > Apparently -fno-stack-protector doesn't actually work the way
-> > I/we would expect.
-> > 
-> > But, I'm surprised that this doesn't affect the building
-> > of NetBSD's own 'stand' code.
-> 
-> Maybe we need another flag?  Could you check the link command in NetBSD's
-> kernel ?
+Hi, comunity of GNU Linux, Robert please see my idea about my problem:
+This file is builtins.c line 3974 more less. I add more commands.
+I set variable localiza to adress 0x000ffa17 , I am not sure but I think
+the function  grub_sprintf, read the menu.lst if it is true I made the
+condicional expression to verify the variable localiza, depend of the
+value if read menu.lst or menu2.lst this form I can load the linux gnu
+system or other system. Depended of the value of the variable localiza. It
+is correct???
 
-I couldn't find anything that looked like it would fix this.
+  localiza=0x000ffa17;
+  grub_printf ("Endereço de 0x000ffa17\"contem= %d\"... ", *localiza);
+  if ( *localiza == 0 )
+  grub_sprintf (config_filename, "%s%s", prefix, "/menu.lst");
+  else
+  grub_sprintf (config_filename, "%s%s", prefix, "/menuw.lst");
 
-I believe the reason that NetBSD's own code isn't affected by this is
-because they (apparently) do not use nested functions in
-their stand-alone code.
+Regards
+Gilberto
+FeniX Linux
 
-I did see OpenBSD had a -ftrampolines flag, I'm not quite sure what
-it exactly does, but it may be related to this.
+> On Tue, Jan 29, 2008 at 04:46:04PM -0200, gilberto@sistemafenix.com.br
+> wrote:
+>>
+>> Hi, People, my name is Gilberto I from Brazil, I am development of Linux
+>> FeniX - www.sistemafenix.com.br
+>> I need your help about grub.
+>> I have a problem with grub source and I need your help urgently, I need
+>> change the code of the grub I need modify the boot loader code(grub) to
+>> check the  byte at memory location 0x000ffa17. If
+>> this byte is 0x00, then go to the normal Windows booting, if this byte
+>> is
+>> 0x01, then
+>> go to the Instant On booting.
+>>
+>> But I need help to make this. Please help me. If necessary I will pay.
+>
+> Try inserting something like this in the right place (e.g.
+> grub_machine_init):
+>
+> if (*((grub_uint8_t *) 0x000ffa17))
+>   grub_env_set ("default", "1");
+> else
+>   grub_env_set ("default", "0");
+>
+> --
+> Robert Millan
+>
+> <GPLv2> I know my rights; I want my phone call!
+> <DRM> What use is a phone callâ€¦ if you are unable to speak?
+> (as seen on /.)
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-	Jonathan Kollasch
+
 
 
