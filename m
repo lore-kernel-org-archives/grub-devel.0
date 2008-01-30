@@ -1,35 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKLCS-00047g-TU
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 17:14:32 -0500
+	id 1JKLD3-0004UY-8r
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 17:15:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKLCR-000472-ED
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:14:31 -0500
+	id 1JKLD1-0004U4-LR
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:15:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKLCQ-00045W-0K
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:14:31 -0500
+	id 1JKLCz-0004TQ-Tr
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:15:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKLCP-00045Q-O6
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:14:29 -0500
-Received: from smtp8-g19.free.fr ([212.27.42.65])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fpiat@bigfoot.com>) id 1JKLCP-0001oY-CG
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:14:29 -0500
-Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 8B7F017F518
-	for <grub-devel@gnu.org>; Wed, 30 Jan 2008 23:13:50 +0100 (CET)
-Received: from [192.168.0.20] (klabs.be [82.224.65.140])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 564D817F56A
-	for <grub-devel@gnu.org>; Wed, 30 Jan 2008 23:13:50 +0100 (CET)
-From: Franklin PIAT <fpiat@bigfoot.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKLCz-0004TK-JP
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:15:05 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JKLCz-000243-Cv
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:15:05 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 30 Jan 2008 17:15:04 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 2504A619058
+	for <grub-devel@gnu.org>; Wed, 30 Jan 2008 17:15:04 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080130220320.GB6731@thorin>
+References: <1201490732.20392.15.camel@rd> <20080128090910.GC13368@thorin>
+	<20080128093028.GA29689@thorin> <1201527891.15848.6.camel@dv>
+	<20080128162900.GA9715@thorin> <877ihtc9h4.fsf@xs4all.nl>
+	<1201729345.8103.36.camel@dv>  <20080130220320.GB6731@thorin>
 Content-Type: text/plain
-Date: Wed, 30 Jan 2008 23:13:50 +0100
-Message-Id: <1201731230.15073.45.camel@solid.paris.klabs.be>
+Date: Wed, 30 Jan 2008 17:15:03 -0500
+Message-Id: <1201731303.8103.41.camel@dv>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Questions for writing manpages
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: GRUB_MOD_GAP for non-ieee1275 ELF platforms
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,34 +48,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 22:14:31 -0000
-
-Hello,
-
-I have some questions for the writing the documentation[1].
-
-** How to use "If [ $x=foo ] Then Else fi" statement ? 
-
-I've successfully used :
- if [ A=B ] ; then echo "foo" ; else echo "bar" ; fi" 
-
-But I cannot use variables, with either :
- if [ $i=B ] ; then echo "foo" ; else echo "bar" ; fi" 
- if [ X$i=XB ] ; then echo "foo" ; else echo "bar" ; fi" 
+X-List-Received-Date: Wed, 30 Jan 2008 22:15:08 -0000
 
 
-** How would you define the "rescue" mode ? In what situation 
-can it be useful to the user ?
+On Wed, 2008-01-30 at 23:03 +0100, Robert Millan wrote:
+> On Wed, Jan 30, 2008 at 04:42:25PM -0500, Pavel Roskin wrote:
+> > 
+> > I assume that if the result of grub-mkimage is a valid ELF file, like
+> > kernel.elf, "CLAIM failed" would not happen.
+> 
+> But you don't have to assume.  Did you try booting kernel.elf directly?
 
-** Does the "ofconsole" console supports unicode ?
+Yes.  It was fine.  No "CLAIM failed".
 
-Thanks for your help.
+The only problem is that is was useless because it could not load any
+module without "apple" and "hfs".
 
-Franklin
+I only said "I assume" because there is a subtle difference between a
+"valid ELF file" and "indistinguishable for kernel.elf".  It should be
+valid and acceptable to the OpenFirmware, and the later is a black box
+to me.
 
-
-
-[1] "manpages" : http://wiki.debian.org/Grub/Grub2 
-
+-- 
+Regards,
+Pavel Roskin
 
 
