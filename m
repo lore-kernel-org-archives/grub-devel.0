@@ -1,53 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKCGd-0003qz-9D
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 07:42:15 -0500
+	id 1JKCsa-0004JP-Eu
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 08:21:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKCGb-0003qr-IE
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:42:13 -0500
+	id 1JKCsV-0004HH-BP
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:21:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKCGa-0003qT-1A
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:42:13 -0500
+	id 1JKCsS-0004GQ-UA
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:21:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKCGZ-0003qQ-QI
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:42:11 -0500
-Received: from hs-out-0708.google.com ([64.233.178.244]
-	helo=hs-out-2122.google.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JKCGZ-0001Nv-Jy
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:42:11 -0500
-Received: by hs-out-2122.google.com with SMTP id 55so217277hsc.10
-	for <grub-devel@gnu.org>; Wed, 30 Jan 2008 04:42:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=YNiHDt+nqR8Omd0vsVJTq0p6lDUmUg2Y/Gq1RMIYhmU=;
-	b=VF3dCDYDeZwr68feQybx/nJWXJcaONcK0iqtIDqKMCwOx+axSq6mtBlnz+NZdh0wBZqz+9e13hy9d3AXacYsDqjjI3B4SNF78UXHQ+7lXJ5Gy50JQnqWATAtG1br+HFwlFUQGcxMZjYlfGKOz7DuwvjYbhh4d4e2aMvU4VM224o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=TFl09jrai3v7AyH1fVxeDRg+KQXW8NlKgPZLGWBMLdHi7ej1edGAKkPeObJftykSrs0Ox2Tu/TOSVcXPoE1aW6Sgey4leOUNlNfQV1/PcOGJ2sypY019S7IN3lu9Y9TwYeNWhanvtWLiAT9YKUKeQ0ggijR5rrz5xFWglCGDShw=
-Received: by 10.110.2.2 with SMTP id 2mr23521tib.14.1201696928772;
-	Wed, 30 Jan 2008 04:42:08 -0800 (PST)
-Received: by 10.110.31.8 with HTTP; Wed, 30 Jan 2008 04:42:07 -0800 (PST)
-Message-ID: <ca0f59980801300442r363bfabdm56c53a12b1057cab@mail.gmail.com>
-Date: Wed, 30 Jan 2008 20:42:07 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1201695867.5117.6.camel@k9.localnet>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKCsS-0004Fy-HS
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:21:20 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKCsS-0005n7-4G
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:21:20 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JKCsO-00046e-Q9; Wed, 30 Jan 2008 14:21:18 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JKCqb-0003xi-3V; Wed, 30 Jan 2008 14:19:25 +0100
+Date: Wed, 30 Jan 2008 14:19:25 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: Tristan Gingold <tgingold@free.fr>
+Message-ID: <20080130131925.GA14402@thorin>
+References: <20080129095922.GA31756@thorin>
+	<1201602926.479f016e27f08@imp.free.fr>
+	<20080129113219.GA22894@thorin>
+	<1201611409.479f22918bed6@imp.free.fr>
+	<20080129131934.GB26291@thorin> <871w80adut.fsf@xs4all.nl>
+	<20080129153052.GA5363@thorin>
+	<1201624700.479f567c0784f@imp.free.fr>
+	<20080129184829.GE12993@thorin> <20080130052309.GA2528@saphi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <ca0f59980801271053s49b8dfbes356e6e496687759b@mail.gmail.com>
-	<20080127200634.GA8249@thorin>
-	<ca0f59980801271210o276831acs9ca4eca2badf4f8a@mail.gmail.com>
-	<20080128091133.GA14058@thorin>
-	<ca0f59980801280348r686d3445qc24a7641228ffd29@mail.gmail.com>
-	<1201531036.5105.12.camel@k9.localnet>
-	<ca0f59980801280642x2d08ae7ax26b77711ec8c9cba@mail.gmail.com>
-	<fnljhg$hjj$1@ger.gmane.org>
-	<ca0f59980801282253l6a6b2e61j96360f2b197d85b1@mail.gmail.com>
-	<1201695867.5117.6.camel@k9.localnet>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6 (Google crawlbot)
-Subject: Re: [PATCH] a.out kernel loader
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20080130052309.GA2528@saphi>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: IA64 port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,27 +59,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 12:42:14 -0000
+X-List-Received-Date: Wed, 30 Jan 2008 13:21:24 -0000
 
-On Jan 30, 2008 8:24 PM, walt <wa1ter@myrealbox.com> wrote:
-> Sorry, I gave you incomplete information.  I can use 'multiboot' to load
-> the netbsd from any kind of fs, but it makes no difference:  'boot' then
-> causes the machine to reboot instantly.  The same applies to aout:  I
-> can aout load from any fs, but then 'boot' make the machine hang.  The
-> type of fs makes no difference.
->
-> I can still 'chainload +1' or 'linux' successfully.
->
-> All of the above applies to the latest grub2 from cvs with your most
-> recent ufs and aout patches applied.
+On Wed, Jan 30, 2008 at 06:23:09AM +0100, Tristan Gingold wrote:
+> On Tue, Jan 29, 2008 at 07:48:29PM +0100, Robert Millan wrote:
+> [...]
+> > AFAIK, there's no standard specifiing FAT, only a few implementations that act
+> > de-facto as a "reference".  Because of this, it is up to us to decide what is
+> > "standard" and what is just an OS-dependant oddity.
+> 
+> There are spefications from MS, eg:
+> Microsoft Extensible Firmware Initiative FAT32 File System Specification, rev. 1.03, December 6, 2000,
+> (http://www.microsoft.com/whdc/system/platform/firmware/fatgen.mspx)
 
-in this case, the ufs driver should be ok.
+Ok, I have downloaded the document without accepting their license (which is
+completely legal where I live), and had a look it (or at least the part of it
+that can be deciphered from MS-Office internal format).
 
-btw, do you remember to apply the multiboot patch ? you can also make
-a qemu image for me to test.
+I can't legally quote it, but it seems the requirement of case insensitivity
+is present.  I really think it is completely broken to describe a filesystem
+structure saying, not how the data is organized, but how your implementation
+must present it to the upper layer.
 
+It is simply out of scope.  Consider there was a document describing ext2 that
+said /dev/zero, if present, must output an endless stream of 0xff.
+
+> or even ECMA 107.
+
+Also, note that neither of these qualify as "standards".  The first is a
+Microsoft internal document, the second is just a rubber-stamp organization.
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
