@@ -1,56 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKBzi-0004yK-H3
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 07:24:46 -0500
+	id 1JKCBc-0001Z6-8b
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 07:37:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKBzh-0004y4-3c
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:24:45 -0500
+	id 1JKCBa-0001YU-Dn
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:37:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKBzf-0004xc-Eq
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:24:44 -0500
+	id 1JKCBZ-0001Y1-HX
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:37:02 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKBzf-0004xT-4c
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:24:43 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JKBze-0005WF-RD
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:24:43 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JKBzW-00065e-Sx
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 12:24:34 +0000
-Received: from adsl-69-234-183-100.dsl.irvnca.pacbell.net ([69.234.183.100])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 30 Jan 2008 12:24:34 +0000
-Received: from wa1ter by adsl-69-234-183-100.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 30 Jan 2008 12:24:34 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: walt <wa1ter@myrealbox.com>
-Date: Wed, 30 Jan 2008 04:24:27 -0800
-Message-ID: <1201695867.5117.6.camel@k9.localnet>
-References: <ca0f59980801271053s49b8dfbes356e6e496687759b@mail.gmail.com>
-	<20080127194135.GA7041@thorin>
-	<ca0f59980801271155w1890348fr7c0ac3a0f0e7c60c@mail.gmail.com>
-	<20080127200634.GA8249@thorin>
-	<ca0f59980801271210o276831acs9ca4eca2badf4f8a@mail.gmail.com>
-	<20080128091133.GA14058@thorin>
-	<ca0f59980801280348r686d3445qc24a7641228ffd29@mail.gmail.com>
-	<1201531036.5105.12.camel@k9.localnet>
-	<ca0f59980801280642x2d08ae7ax26b77711ec8c9cba@mail.gmail.com>
-	<fnljhg$hjj$1@ger.gmane.org>
-	<ca0f59980801282253l6a6b2e61j96360f2b197d85b1@mail.gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKCBZ-0001Xy-A0
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:37:01 -0500
+Received: from py-out-1112.google.com ([64.233.166.180])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JKCBZ-0000Co-3I
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 07:37:01 -0500
+Received: by py-out-1112.google.com with SMTP id u52so267656pyb.1
+	for <grub-devel@gnu.org>; Wed, 30 Jan 2008 04:37:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=hqQ44U4GCoQlJ51Kwi69BUXBoMlE97Krzrd0T4CaO2M=;
+	b=T1XnzvRMKzsEOn6SssrGSvW7sA3e3SXtELpPeGbprH182iAb/WAON5W4nK/xsfG6H/EFvU8qu2Xdm0j4aQhG7qn0BnSqtMGZHUyoQRTFOan9eoY96bapkybNsHuqnEyzmPvoG4vYNY6zmcTK2kB1wAzLdiviylb/ZLRRloDQ/A0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=wOL+STynYtz+EuA2nj91Jq8hmXMNfk+5BcWiX32kR1+4bjRcTBD7Dcn7VT2+un0iQUc9ICdqa9HOmLa74Mk1QeqFTokdSx2bs6RZWQxnEMSzKcTB8Xq38cBUEMqVEa/3cbVZmrHsFF06c9YsGz3MmGnVmjRPcGi/o1LVjeajOPA=
+Received: by 10.110.8.5 with SMTP id 5mr17042tih.53.1201696618885;
+	Wed, 30 Jan 2008 04:36:58 -0800 (PST)
+Received: by 10.110.31.8 with HTTP; Wed, 30 Jan 2008 04:36:58 -0800 (PST)
+Message-ID: <ca0f59980801300436t1675975fme1c6a897ea2657ee@mail.gmail.com>
+Date: Wed, 30 Jan 2008 20:36:58 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87ve5bjz2j.fsf@xs4all.nl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-183-100.dsl.irvnca.pacbell.net
-In-Reply-To: <ca0f59980801282253l6a6b2e61j96360f2b197d85b1@mail.gmail.com>
-X-Mailer: Evolution 2.12.3 
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] a.out kernel loader
+Content-Disposition: inline
+References: <20080129122733.GA24823@thorin>
+	<20080129155021.GG18831@tufnell.london.poggs.net>
+	<20080129183005.GC12993@thorin> <479F8A02.9050901@poggs.co.uk>
+	<20080129212257.GA4487@thorin> <479F9B60.1080509@poggs.co.uk>
+	<20080129213911.GA4954@thorin>
+	<ca0f59980801292311q4240d378ue86399033f1d3a1f@mail.gmail.com>
+	<ca0f59980801300217n748009abvfe4d3327c9f93136@mail.gmail.com>
+	<87ve5bjz2j.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: grub2 resets machine when reading from an xfs filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,54 +57,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 12:24:45 -0000
+X-List-Received-Date: Wed, 30 Jan 2008 12:37:02 -0000
 
-
-On Tue, 2008-01-29 at 14:53 +0800, Bean wrote:
-> On Jan 29, 2008 6:04 AM, walt <wa1ter@myrealbox.com> wrote:
-> > Bean wrote:
-> > > On Jan 28, 2008 10:37 PM, walt<wa1ter@myrealbox.com>  wrote:
-> > ...
-> > >> Good news and bad news.  With this patch and your most recent ufs patch
-> > >> I can aout /boot/loader or multiboot /netbsd from a UFS partition, that
-> > >> is the good news.
-> > >>
-> > >> The bad news is that when I type 'boot', /boot/loader prints out its one
-> > >> line of text to identify itself and then hangs forever.
-> > >>
-> > >> When I type 'boot' after loading the netbsd kernel with multiboot, the
-> > >> machine reboots instantly instead of starting the OS.
-> > >>
-> > >> Any ideas?
+On Jan 30, 2008 8:08 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+>
+> Bean <bean123ch@gmail.com> writes:
+>
+> > I figure it out, the problem is caused by nested function:
 > >
-> > > is grub legacy ok ?
+> > int call_hook (grub_uint64_t ino, char *filename)
 > >
-> > I'm not sure what information you are asking for.  Nothing has changed
-> > at my end concerning legacy.  It still works, but why should it not?
-> 
-> this is strange, it's working for me. perhaps you can try to load
-> netnsd kernel from the ufs image you sent.
-> 
-> loopback loop (hd0,0)/ufs
-> multiboot (loop)/netbsd
-> boot
-> 
-> ufs is better placed in non ufs partition.
-> 
-> If this works, then it means there is still bug in the ufs driver.
+> > it would take 3 registry to pass the parameter ! (2 for ino), so %ecx
+> > will be overwritten agian.
+> >
+> > NESTED_FUNC_ATTR doesn't help, because there is only 2 parameters
+> > here, so you need to use  __attribute__ ((regparm (1))) explicitly.
+> >
+> > diff --git a/fs/xfs.c b/fs/xfs.c
+> > index b3154c7..0e5f323 100644
+> > --- a/fs/xfs.c
+> > +++ b/fs/xfs.c
+> > @@ -306,9 +306,9 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+> >                               grub_fshelp_node_t node))
+> >  {
+> >    struct grub_fshelp_node *diro = (struct grub_fshelp_node *) dir;
+> > -  auto int call_hook (grub_uint64_t ino, char *filename);
+> > +  auto int __attribute__ ((regparm(1))) call_hook (grub_uint64_t ino,
+> > char *filename);
+> >
+> > -  int call_hook (grub_uint64_t ino, char *filename)
+> > +  int __attribute__ ((regparm(1))) call_hook (grub_uint64_t ino, char
+> > *filename)
+> >      {
+> >        struct grub_fshelp_node *fdiro;
+>
+> Do you have a more generic solution to this?  Something that can be
+> compared with NESTED_FUNC_ATTR?  This is an i386 only bug...
 
-Sorry, I gave you incomplete information.  I can use 'multiboot' to load
-the netbsd from any kind of fs, but it makes no difference:  'boot' then
-causes the machine to reboot instantly.  The same applies to aout:  I
-can aout load from any fs, but then 'boot' make the machine hang.  The
-type of fs makes no difference.
+perhaps define NESTED_FUNC_ADDR2 as __attribute__ ((regparm(1)))  ?
 
-I can still 'chainload +1' or 'linux' successfully.
+> Besides that, XFS is still not finished as BTrees are not yet
+> supported.  So big files/directories cannot be accessed yet :-/
 
-All of the above applies to the latest grub2 from cvs with your most
-recent ufs and aout patches applied.
+i'll check this out later.
 
-
-
+-- 
+Bean
 
 
