@@ -1,43 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKDFV-0006yq-42
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 08:45:09 -0500
+	id 1JKDIl-00087d-Tp
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 08:48:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKDFU-0006ye-5G
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:45:08 -0500
+	id 1JKDIk-000870-Mk
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:48:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKDFP-0006vM-2I
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:45:07 -0500
+	id 1JKDIi-00086D-PV
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:48:29 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKDFO-0006vI-V2
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:45:02 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKDIi-000868-Ld
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:48:28 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKDFO-0000k8-G0
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:45:02 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKDIi-0001vP-7N
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 08:48:28 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKDFL-000483-Kj
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 14:45:01 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKDIf-00048G-BE
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 14:48:27 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JKDDg-0004C6-Hc
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 14:43:16 +0100
-Date: Wed, 30 Jan 2008 14:43:16 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JKDGp-0004Dk-3C
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 14:46:31 +0100
+Date: Wed, 30 Jan 2008 14:46:31 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080130134316.GA15861@thorin>
-References: <20080129144733.GF18831@tufnell.london.poggs.net>
-	<20080129151529.GB3869@thorin>
-	<20080129155021.GG18831@tufnell.london.poggs.net>
-	<20080129183005.GC12993@thorin> <479F8A02.9050901@poggs.co.uk>
-	<20080129212257.GA4487@thorin> <479F9B60.1080509@poggs.co.uk>
-	<20080129213911.GA4954@thorin>
-	<ca0f59980801292311q4240d378ue86399033f1d3a1f@mail.gmail.com>
-	<ca0f59980801300217n748009abvfe4d3327c9f93136@mail.gmail.com>
+Message-ID: <20080130134631.GB15861@thorin>
+References: <63863.201.21.145.69.1201632364.squirrel@webmail.sistemafenix.com.br>
+	<20080129202910.GA17207@thorin>
+	<61569.201.21.145.69.1201653198.squirrel@webmail.sistemafenix.com.br>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980801300217n748009abvfe4d3327c9f93136@mail.gmail.com>
+In-Reply-To: <61569.201.21.145.69.1201653198.squirrel@webmail.sistemafenix.com.br>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -45,7 +40,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub2 resets machine when reading from an xfs filesystem
+Subject: Re: Grub Change HELP
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,21 +53,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 13:45:08 -0000
+X-List-Received-Date: Wed, 30 Jan 2008 13:48:31 -0000
 
-On Wed, Jan 30, 2008 at 06:17:18PM +0800, Bean wrote:
-> I figure it out, the problem is caused by nested function:
+On Tue, Jan 29, 2008 at 10:33:18PM -0200, gilberto@sistemafenix.com.br wrote:
+> Robert thank you, You are great person, because worry with problems of the
+> others people. The best demonstration of the spirit GNU is this.
 > 
-> int call_hook (grub_uint64_t ino, char *filename)
+> I will try put this code, in source grub,
 > 
-> it would take 3 registry to pass the parameter ! (2 for ino), so %ecx
-> will be overwritten agian.
+> > if (*((grub_uint8_t *) 0x000ffa17))
+> >   grub_env_set ("default", "1");
+> > else
+> >   grub_env_set ("default", "0");
 > 
-> NESTED_FUNC_ATTR doesn't help, because there is only 2 parameters
-> here, so you need to use  __attribute__ ((regparm (1))) explicitly.
+> but the problem is where??? I thought put in stage2.c. What do you think?
 
-Cool.  I wonder, how do you manage to catch this kind of things.  Do you
-use a debugger in qemu, or just read the code and then you see it :-) ?
+That was for GRUB 2, which is the only version in development right now.  For
+GRUB Legacy it'd be a bit more complicated I think.
+
+In init.c / grub_machine_init; you want to do that after heap has been
+initialized, so that grub_env_set() will have an effect.
 
 -- 
 Robert Millan
