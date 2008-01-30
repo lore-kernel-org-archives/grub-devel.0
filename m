@@ -1,45 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JK5q3-0000bf-5E
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 00:50:23 -0500
+	id 1JK76I-0003Ua-7d
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 02:11:14 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JK5q1-0000at-4r
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 00:50:21 -0500
+	id 1JK76G-0003Th-74
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 02:11:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JK5pz-0000Zo-JP
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 00:50:19 -0500
+	id 1JK76E-0003Sz-HF
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 02:11:11 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JK5pz-0000ZW-0T
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 00:50:19 -0500
-Received: from smtp6-g19.free.fr ([212.27.42.36])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JK76E-0003Ss-CC
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 02:11:10 -0500
+Received: from wa-out-1112.google.com ([209.85.146.181])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <tgingold@free.fr>) id 1JK5py-0001Lh-NX
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 00:50:18 -0500
-Received: from smtp6-g19.free.fr (localhost.localdomain [127.0.0.1])
-	by smtp6-g19.free.fr (Postfix) with ESMTP id 1D1CD5FE34;
-	Wed, 30 Jan 2008 06:50:18 +0100 (CET)
-Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
-	by smtp6-g19.free.fr (Postfix) with ESMTP id 01BCB5FDD3;
-	Wed, 30 Jan 2008 06:50:18 +0100 (CET)
-Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
-	id 1JK5x0-0001Du-00; Wed, 30 Jan 2008 06:57:34 +0100
-Date: Wed, 30 Jan 2008 06:57:34 +0100
-To: Marco Gerards <mgerards@xs4all.nl>
-Message-ID: <20080130055734.GD4665@saphi>
-References: <20080128160905.GA2739@saphi> <20080128165504.GB9715@thorin>
-	<20080129051252.GA2504@saphi> <20080129095922.GA31756@thorin>
-	<1201602926.479f016e27f08@imp.free.fr>
-	<20080129113219.GA22894@thorin>
-	<1201611409.479f22918bed6@imp.free.fr>
-	<20080129131934.GB26291@thorin> <871w80adut.fsf@xs4all.nl>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	(envelope-from <bean123ch@gmail.com>) id 1JK76E-0006KI-0n
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 02:11:10 -0500
+Received: by wa-out-1112.google.com with SMTP id k34so212116wah.10
+	for <grub-devel@gnu.org>; Tue, 29 Jan 2008 23:11:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=dnS8yrZcqeinmlorCMoWxLNxC10lVgv7HDDrdvn9AHg=;
+	b=BStOXi493BTpoOc0kLLuTr/Fdq7in9+7BddzyWmvZ19JzAs2CHvKxR9pO7xQ1v/39V/Z31yMJ22Ckj3CsnacLio6HEaOAWu18P6WSXX3QAztIoy86LRNblyTWdfVQDZRbbtdfjE/Y3HwjwMX4fVHjaPma50uTEZsrIUVHTw074s=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=AyjkcwBphAHXvLgE7jwOrMikBzFKvcRouqXlRq2TjY+P4HAtKCJnKEaSPAxt4llDihLC10dNbPS9qipCEHZ6lQt5rsmiAnjK3SK4Sbj49Ot4HY0widyEQQlEnAHqPVW3hqbS12LEAM50XvVqFk6rsbXqepvmcNljMqmEEH1pSDI=
+Received: by 10.110.21.17 with SMTP id 17mr10105tiu.49.1201677066409;
+	Tue, 29 Jan 2008 23:11:06 -0800 (PST)
+Received: by 10.110.31.8 with HTTP; Tue, 29 Jan 2008 23:11:06 -0800 (PST)
+Message-ID: <ca0f59980801292311q4240d378ue86399033f1d3a1f@mail.gmail.com>
+Date: Wed, 30 Jan 2008 15:11:06 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080129213911.GA4954@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-In-Reply-To: <871w80adut.fsf@xs4all.nl>
-User-Agent: Mutt/1.5.9i
-From: Tristan Gingold <tgingold@free.fr>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: tgingold@free.fr, The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: IA64 port
+References: <20080129122733.GA24823@thorin> <20080129132922.GC26291@thorin>
+	<20080129144733.GF18831@tufnell.london.poggs.net>
+	<20080129151529.GB3869@thorin>
+	<20080129155021.GG18831@tufnell.london.poggs.net>
+	<20080129183005.GC12993@thorin> <479F8A02.9050901@poggs.co.uk>
+	<20080129212257.GA4487@thorin> <479F9B60.1080509@poggs.co.uk>
+	<20080129213911.GA4954@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: grub2 resets machine when reading from an xfs filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,36 +56,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 05:50:21 -0000
+X-List-Received-Date: Wed, 30 Jan 2008 07:11:12 -0000
 
-On Tue, Jan 29, 2008 at 03:46:50PM +0100, Marco Gerards wrote:
-> Robert suggested some changes.  I also noticed in the discussion that
-> you didn't follow common practise (like an existing grub-mkimage
-> implementation).  Personally, as maintainer, I am against maintaining
-> two different approaches of the same problem.  It costs us time to
-> maintain this and both case have separate bugs.  So I rather see the
-> code shared, one way or the other.  To safe time, it might save you
-> some work if you initiate a discussion about this.
+On Jan 30, 2008 5:39 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Tue, Jan 29, 2008 at 09:32:16PM +0000, Peter Hicks wrote:
+> >
+> > It appears that grub is no longer able to read from an xfs filesystem, and
+> > an example 32Mb image is contained in a .bz2 file linked to from the bug
+> > page above.
+>
+> Available at:  http://stash.poggs.com/grub-xfs-example.bz2
+>
+> It can be reproduced with qemu at least.  I gave it a try but get lost too
+> easily on filesystem stuff.  Anyone feels like having a look? Bean what do
+> you think? :-)
 
-The facts:
+when using grub-fstest, i can list and compare files in the example
+xfs, but if i run it in qemu, it shows
 
-util/i386/efi/grub-mkimage.c and elf2pe.c do almost the same thing: converting
-an ELF file to a PE file.  But:
+qemu: fatal: Trying to execute code outside RAM or ROM at 0x2e2e002e
 
-* the input format is slightly different (Elf32 vs Elf64)
-* the output format is slightly different (PE vs PE+)
-* the relocating work is different (x86 vs ia64, Rel vs Rela)
-* The entry point is a descriptor on ia64
-* grub-mkimage.c can insert modules in a section.
+i guess it's caused by invalid memory access somewhere.
 
-I propose to extend grub-mkimage.c so that it can handle ia64.  I propose to
-select at compile time which convertion to do through macro (see beginning
-of elf2pe file to see an example).  I don't think it is worth making a
-generic grub-mkimage binary that can do any convertion: it's too much
-code duplication.
-
-Ok for this approach ?
-
-Tristan. 
+-- 
+Bean
 
 
