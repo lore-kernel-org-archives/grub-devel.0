@@ -1,45 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKKCs-0005FH-03
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 16:10:54 -0500
+	id 1JKKaW-0000N0-4Y
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 16:35:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKKCq-0005Bb-9B
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 16:10:52 -0500
+	id 1JKKaU-0000Kr-EZ
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 16:35:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKKCl-00052g-Ei
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 16:10:51 -0500
+	id 1JKKaS-0000IH-Sv
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 16:35:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKKCl-00052Y-BU
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 16:10:47 -0500
-Received: from wa-out-1112.google.com ([209.85.146.176])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <tsahmarco@gmail.com>) id 1JKKCk-0005Su-SW
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 16:10:47 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so573213wah.10
-	for <grub-devel@gnu.org>; Wed, 30 Jan 2008 13:10:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=NnXldYFuVsxnTsrOELO0ifKYpsZScwxAKT9X/MjbNvU=;
-	b=V2SConlSADKs5MikH/fPL4tlUvNsVsusAVw6upfeMIjnniYFQP5L7DOqdPy9sQfixy1Obwu0En6SRMHnhCcR/+7Mq5xGGnz5gFBwsZCMB4y4DIfDdIbSFh34HlT28HjSMiyLdxiUCxysYDJFdehOY6CktqrO02G4Io1bGnoR3eI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=beCgcNix2tuMD0Q7TLqqxPux0Jg0Poll/zZF/s2ZQ+nE/CKsN5gwk/01ZyJYPb1QUTGJqPk1sxTUPiLf9Gpxm4Ryl7f6s+posmxxQ1dEqws86b0GS6olUBit6MOGnCqEAOkaGVdfXxOIn/yfDXbTEJ5hp8M1sVBIA78z/TqsTek=
-Received: by 10.115.55.1 with SMTP id h1mr1422092wak.69.1201727441873;
-	Wed, 30 Jan 2008 13:10:41 -0800 (PST)
-Received: by 10.114.200.11 with HTTP; Wed, 30 Jan 2008 13:10:41 -0800 (PST)
-Message-ID: <23dcc150801301310h3c720cb3g8aee7831cd0dd1ab@mail.gmail.com>
-Date: Wed, 30 Jan 2008 23:10:41 +0200
-From: "tsah marco" <tsahmarco@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080126170546.GB3482@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=WINDOWS-1252
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-References: <23dcc150801260648i32e06160k4c1d46af85ab3bd5@mail.gmail.com>
-	<23dcc150801260658u1b81dd13w9ff3eb2b8ca55ea3@mail.gmail.com>
-	<20080126170546.GB3482@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: install grub problem with scsi usb
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKKaS-0000Hz-Ba
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 16:35:16 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JKKaS-0002bG-0G
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 16:35:16 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 30 Jan 2008 16:35:15 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 0CA52619058
+	for <grub-devel@gnu.org>; Wed, 30 Jan 2008 16:35:15 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <87ir1can5m.fsf@xs4all.nl>
+References: <1201490732.20392.15.camel@rd> <20080128090910.GC13368@thorin>
+	<87bq75c9k6.fsf@xs4all.nl> <20080129090525.GD30048@thorin>
+	<877ihtasw8.fsf@xs4all.nl> <20080129092754.GA31098@thorin>
+	<87ir1can5m.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Wed, 30 Jan 2008 16:35:14 -0500
+Message-Id: <1201728914.8103.29.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: CVS (Re: Redefining GRUB_MOD_GAP in init.c)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,63 +48,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 21:10:52 -0000
-
-i download the grub1.95.tar.gz
-and tar it .
-./configure
-make install
-
-is  it the right way to install grub ?
-Can i download RPM/or any other packsge and from were ?
-
-thanks
-tsah
-
-On 1/26/08, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sat, Jan 26, 2008 at 04:58:41PM +0200, tsah marco wrote:
-> >  Hi all,
-> >
-> >  help is needed  ?
-> >
-> >  I am trying to install grub on usb inorder to load linux from grub,
-> >  when i am connecting the usb i see that sg2 is added to /dev,(with dme=
-sg)
-> >
-> >  the usb is empty, so i will add /boot/grub/stage1 and stage2 and fat_s=
-tage1_5,
-> >  then i will enter grub shell and do
-> >  -find /boot/grub/stage1
-> >  (hd0,1)
-> >
-> >  only the Hard disk will be shown the sg2 will not appear,
-> >  I don't understand why ?
-> >  any one knows why? because i can't continue
->
-> Hi,
->
-> Please try with GRUB 2 and come back if you still have this problem.
->
-> --
-> Robert Millan
->
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone call=85 if you are unable to speak?
-> (as seen on /.)
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+X-List-Received-Date: Wed, 30 Jan 2008 21:35:18 -0000
 
 
---=20
-Tsah
-Marco
-Cel - 972-54-5414357
-Home - 972-774240642
-Fax - 972-77-4240642
+On Tue, 2008-01-29 at 12:25 +0100, Marco Gerards wrote:
+> Robert Millan <rmh@aybabtu.com> writes:
+> 
+> [...]
+> 
+> > I personaly think we should just ditch CVS, because CVS has these annoying
+> > limitations, but not try to do something fancy.  SVN is the logical
+> > evolution of CVS, so why not just do that.
+> 
+> GNU Arch is supported already:
+> https://savannah.gnu.org/maintenance/GNUArch
+> 
+> It seems subversion is not officially supported yet:
+> https://savannah.gnu.org/maintenance/WhenSvN
+
+Sorry for being late to the discussion.  Subversion is clearly superior
+to CVS, but the difference between CVS and Subversion in terms of
+project organization is insignificant, at least for a project like GRUB.
+
+Considering that Subversion is not supported by Savannah, I think it's
+not worth it to move the repository to another site just to use
+Subversion.  
+
+A commit that moves a file from one place to another will be understood
+by the converters as a move.
+
+As for git, I made a mirror at git://repo.or.cz/grub2.git that is
+updated by a cron job every 2 hours.   I make all my patches in my local
+git repository.
+
+git can import from Subversion too.
+
+-- 
+Regards,
+Pavel Roskin
 
 
