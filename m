@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKL3C-0007lT-VH
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 17:04:58 -0500
+	id 1JKL3h-0007yP-LL
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 17:05:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKL3B-0007lJ-Fc
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:04:57 -0500
+	id 1JKL3f-0007xa-57
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:05:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKL38-0007kx-Vq
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:04:56 -0500
+	id 1JKL3d-0007wj-FU
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:05:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKL38-0007km-LX
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:04:54 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKL3d-0007wd-7r
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:05:25 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKL37-000060-CT
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:04:54 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKL3c-0000BS-Mp
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 17:05:24 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKL36-0004tV-F1
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 23:04:52 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKL3W-0004tb-Kb
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 23:05:18 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JKL1d-0001mu-0f
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 23:03:21 +0100
-Date: Wed, 30 Jan 2008 23:03:21 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JKL23-0001nE-3s
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 23:03:47 +0100
+Date: Wed, 30 Jan 2008 23:03:47 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080130220320.GB6731@thorin>
-References: <1201490732.20392.15.camel@rd> <20080128090910.GC13368@thorin>
-	<20080128093028.GA29689@thorin> <1201527891.15848.6.camel@dv>
-	<20080128162900.GA9715@thorin> <877ihtc9h4.fsf@xs4all.nl>
-	<1201729345.8103.36.camel@dv>
+Message-ID: <20080130220347.GC6731@thorin>
+References: <23dcc150801260648i32e06160k4c1d46af85ab3bd5@mail.gmail.com>
+	<23dcc150801260658u1b81dd13w9ff3eb2b8ca55ea3@mail.gmail.com>
+	<20080126170546.GB3482@thorin>
+	<23dcc150801301310h3c720cb3g8aee7831cd0dd1ab@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1201729345.8103.36.camel@dv>
+In-Reply-To: <23dcc150801301310h3c720cb3g8aee7831cd0dd1ab@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: GRUB_MOD_GAP for non-ieee1275 ELF platforms
+Subject: Re: install grub problem with scsi usb
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,14 +54,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 22:04:57 -0000
+X-List-Received-Date: Wed, 30 Jan 2008 22:05:27 -0000
 
-On Wed, Jan 30, 2008 at 04:42:25PM -0500, Pavel Roskin wrote:
+On Wed, Jan 30, 2008 at 11:10:41PM +0200, tsah marco wrote:
+> i download the grub1.95.tar.gz
+> and tar it .
+> ./configure
+> make install
 > 
-> I assume that if the result of grub-mkimage is a valid ELF file, like
-> kernel.elf, "CLAIM failed" would not happen.
+> is  it the right way to install grub ?
 
-But you don't have to assume.  Did you try booting kernel.elf directly?
+CVS is preferred.  1.95 is very old now.
 
 -- 
 Robert Millan
