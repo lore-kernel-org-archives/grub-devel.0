@@ -1,44 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKfd3-00009a-Od
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 15:03:21 -0500
+	id 1JKfnP-0006Ag-R4
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 15:14:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKfd2-00009J-6z
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 15:03:20 -0500
+	id 1JKfnN-00068L-W0
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 15:14:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKfd0-00008z-PO
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 15:03:19 -0500
+	id 1JKfnM-000672-0V
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 15:14:01 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKfd0-00008w-Jt
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 15:03:18 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKfd0-0004f7-6A
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 15:03:18 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKfb5-0006w3-5U
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 21:01:21 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JKfYd-0007Zp-0g
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:58:47 +0100
-Date: Thu, 31 Jan 2008 20:58:47 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKfnL-00066r-Tn
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 15:13:59 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JKfnL-0006ip-Ku
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 15:13:59 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 31 Jan 2008 15:13:58 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 669EE619055
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 15:13:58 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080131195846.GA29048@thorin>
-References: <ca0f59980801311140x669d2e91p629ad46483684f1e@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980801311140x669d2e91p629ad46483684f1e@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+In-Reply-To: <87tzktg77r.fsf@xs4all.nl>
+References: <20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
+	<20080122140251.GB11484@thorin>
+	<20080122095543.tou1iwfz5woc08c4@webmail.spamcop.net>
+	<20080122151701.GB13487@thorin>
+	<20080123025100.kom2z5wm2o0okk40@webmail.spamcop.net>
+	<20080123091543.GC31675@thorin>
+	<20080123102219.ihmctn7ddcsk8ko0@webmail.spamcop.net>
+	<87ejc8cqjk.fsf@xs4all.nl> <1201116505.2134.0.camel@dv>
+	<20080131143549.GB18526@thorin> <1201799530.14129.4.camel@dv>
+	<87y7a5gaou.fsf@xs4all.nl> <1201802438.14129.30.camel@dv>
+	<87tzktg77r.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Thu, 31 Jan 2008 15:13:57 -0500
+Message-Id: <1201810437.3537.0.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] btree support in xfs driver
+Subject: Re: [PATCH] memdisk + grub-mkrescue
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,35 +55,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 20:03:20 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 20:14:02 -0000
 
-On Fri, Feb 01, 2008 at 03:40:20AM +0800, Bean wrote:
-> Hi,
-> 
-> I add btree support for the xfs driver, and fix a few bugs. Now i' m
-> able to list a directory of over 5000 files, please test it.
+On Thu, 2008-01-31 at 19:50 +0100, Marco Gerards wrote:
 
-You're truly impressive...
+> What do you mean?  Please check the latest changelog entries.  Changes
+> are described in detail.  Like when you add a variable, which is what
+> you did twice.  Can you please correct this, so the history is
+> complete? :-)
 
-One comment:
-
->  {
->    struct grub_fshelp_node *diro = (struct grub_fshelp_node *) dir;
-> -  auto int call_hook (grub_uint64_t ino, char *filename);
-> +  auto int __attribute__ ((regparm(1))) call_hook (grub_uint64_t ino,
-> char *filename);
-> 
-> -  int call_hook (grub_uint64_t ino, char *filename)
-> +  int __attribute__ ((regparm(1))) call_hook (grub_uint64_t ino, char
-> *filename)
-
-would this break on non-i386 ?
+Done.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
