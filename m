@@ -1,49 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKWF9-0000RE-4a
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 05:02:03 -0500
+	id 1JKWL5-0003At-Qd
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 05:08:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKWF5-0000QQ-8L
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:01:59 -0500
+	id 1JKWL4-000396-Co
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:08:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKWF2-0000PH-8i
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:01:57 -0500
+	id 1JKWL0-000370-Lb
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:08:09 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKWF0-0000P3-5y
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:01:55 -0500
-Received: from mail.physik.uni-muenchen.de ([192.54.42.129])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <christoph.anton.mitterer@physik.uni-muenchen.de>)
-	id 1JKWEz-0006mh-S1
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:01:54 -0500
-Received: from localhost (unknown [127.0.0.1])
-	by mail.physik.uni-muenchen.de (Postfix) with ESMTP id 6903920033
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 11:01:52 +0100 (CET)
-X-Virus-Scanned: amavisd-new at physik.uni-muenchen.de
-Received: from mail.physik.uni-muenchen.de ([127.0.0.1])
-	by localhost (mail.physik.uni-muenchen.de [127.0.0.1]) (amavisd-new,
-	port 10023) with LMTP id 2q3f2LAyjzGX for <grub-devel@gnu.org>;
-	Thu, 31 Jan 2008 11:01:52 +0100 (CET)
-Received: from [129.187.180.214] (etppc19.garching.physik.uni-muenchen.de
-	[129.187.180.214]) (using TLSv1 with cipher RC4-MD5 (128/128 bits))
-	(No client certificate requested)
-	by mail.physik.uni-muenchen.de (Postfix) with ESMTP id 5122A20031
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 11:01:52 +0100 (CET)
-From: Christoph Anton Mitterer
-	<christoph.anton.mitterer@physik.uni-muenchen.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKWL0-00036i-E9
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:08:06 -0500
+Received: from spiffy.freedom.ind.br ([201.35.65.91] helo=freedom.ind.br)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <otavio@freedom.ind.br>) id 1JKWL0-0008E8-9R
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:08:06 -0500
+Received: from freedom.ind.br (localhost [127.0.0.1])
+	by freedom.ind.br (Postfix) with ESMTP id 82259192236
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 08:07:59 -0200 (BRST)
+Received: from internet.ossystems.com.br (localhost [127.0.0.1])
+	by freedom.ind.br (Postfix) with ESMTP id 4E2FB14BBB4
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 08:07:59 -0200 (BRST)
+Received: from 201.40.162.47 ([201.40.162.47] helo=internet.ossystems.com.br)
+	by mail.freedom.ind.br; 31 Jan 2008 08:07:59 -0200
+Received: from neumann (unknown [10.1.0.243])
+	by internet.ossystems.com.br (Postfix) with ESMTP id 947C6C4D1
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 08:08:00 -0200 (BRST)
+Received: by neumann (Postfix, from userid 1000)
+	id A8CD7C97BF9; Thu, 31 Jan 2008 08:08:44 -0200 (BRST)
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <878x26iaqq.fsf@xs4all.nl>
-References: <1201772455.3262.5.camel@etppc19>  <878x26iaqq.fsf@xs4all.nl>
-Content-Type: text/plain
-Organization: =?ISO-8859-1?Q?Ludwig-Maximilians-Unive?=
-	=?ISO-8859-1?Q?rsit=E4t?= =?ISO-8859-1?Q?_M=FCnchen?=
-Date: Thu, 31 Jan 2008 11:01:52 +0100
-Message-Id: <1201773712.3262.8.camel@etppc19>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.8.0 (2.8.0-40.el5) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: Re: GRUB1 on USB-Stick
+References: <62243.201.21.145.69.1201745077.squirrel@webmail.sistemafenix.com.br>
+From: Otavio Salvador <otavio@debian.org>
+Organization: O.S. Systems Ltda.
+X-URL: http://www.debian.org/~otavio/
+X-Attribution: O.S.
+Date: Thu, 31 Jan 2008 08:08:44 -0200
+In-Reply-To: <62243.201.21.145.69.1201745077.squirrel@webmail.sistemafenix.com.br>
+	(gilberto@sistemafenix.com.br's message of "Thu\,
+	31 Jan 2008 00\:04\:37 -0200 \(BRST\)")
+Message-ID: <878x261f4j.fsf@ossystems.com.br>
+User-Agent: Gnus/5.11 (Gnus v5.11) Emacs/22.1 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: Grub Change HELP***
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,30 +55,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 10:01:59 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 10:08:10 -0000
 
-On Thu, 2008-01-31 at 10:51 +0100, Marco Gerards wrote:
-> This list is about the development of GRUB 2.  Better send an email to
-> bug-grub.
-Uhm,.. ok,.. then another question.
-Is GRUB2 already considered to be stable, an when will we get the
-missing features (like the password keyword, and manpages and other
-documentation)? ;)
+gilberto@sistemafenix.com.br writes:
 
-Is there anybody who has made some experiences with GRUB2 on Debian
-(sid)?
-There is a package, but I'm not sure whether it already integrates very
-well into the Debian stuff (like kernel packages and so on)
- 
+> I tried this code, but I have some errors, I define the variable but
+> didn't resolve, the people of the clevo notebook make the especial BIOS to
+> me,and I need get this value and make the logical comparation!!! Could you
+> help me? Don't me alone with this problem. I already said before, If
+> necessary I will pay, It's very important to my company resolve this
+> situation. My time is over now.
 
-> > btw: Please CC me, as I'm currently not subscribed.
-> How can you post without being subscribed!?
-Oh sry,.. from the mailman site I thought one wouldn't have to be
-subscribed, but I got an error, and resent the message without removing
-that part ;)
+You want it to provide a boot on for the recover partition? 
 
-Best wishes,
-Chris.
-
+-- 
+        O T A V I O    S A L V A D O R
+---------------------------------------------
+ E-mail: otavio@debian.org      UIN: 5906116
+ GNU/Linux User: 239058     GPG ID: 49A5F855
+ Home Page: http://otavio.ossystems.com.br
+---------------------------------------------
+"Microsoft sells you Windows ... Linux gives
+ you the whole house."
 
 
