@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKfGt-0003Qq-Ez
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 14:40:27 -0500
+	id 1JKfVo-0003Kz-WB
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 14:55:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKfGr-0003OY-2b
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:40:25 -0500
+	id 1JKfVm-0003Ka-Ur
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:55:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKfGp-0003NA-CK
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:40:23 -0500
+	id 1JKfVi-0003JP-Cm
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:55:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKfGp-0003My-8A
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:40:23 -0500
-Received: from wx-out-0506.google.com ([66.249.82.229])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKfVi-0003JD-4J
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:55:46 -0500
+Received: from smtp-vbr11.xs4all.nl ([194.109.24.31])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JKfGp-0000yf-0f
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:40:23 -0500
-Received: by wx-out-0506.google.com with SMTP id s7so823996wxc.24
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 11:40:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=v1D5a7CpauzCfHaAwsuvWwwZn730C/xzBlsHBI+OkTc=;
-	b=yBi8BhI43d1XCZN8p2XwK9+FCSBDcFQAhP4/EhMGG56g9A+393YHMP8PpznU3UiACtdzlTyBK8sCoUMsxiKwZv7zHqf/TcOTVIAYaoZwikmSvCLPfSeNTH+BD87Yx/4NUcxVcW3uNE7RKpjqqvit1pGEOyBYTV9eLGHmE5FwbKA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=JpkyAwvHQU7NptHkShc8JjnGSnox9V68in7Lg5yv5LVEbnffFCacjLbfwD1EXC19Jgr54ab3j2H8s19xKZL7xvL+zxB7UlqQK+nPbVw13iuLmNrc4vA8cqrCxdeFcvFv9Vb0qfRaII7HcCkgaHMwL61Nd66uD/LMYY0LKL4NIgo=
-Received: by 10.110.11.10 with SMTP id 10mr1457739tik.44.1201808420188;
-	Thu, 31 Jan 2008 11:40:20 -0800 (PST)
-Received: by 10.110.31.8 with HTTP; Thu, 31 Jan 2008 11:40:20 -0800 (PST)
-Message-ID: <ca0f59980801311140x669d2e91p629ad46483684f1e@mail.gmail.com>
-Date: Fri, 1 Feb 2008 03:40:20 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
+	(envelope-from <mgerards@xs4all.nl>) id 1JKfVh-0003Sl-Qb
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:55:46 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0VJtiiS097303
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 20:55:44 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980801311140x669d2e91p629ad46483684f1e@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 31 Jan 2008 20:57:21 +0100
+In-Reply-To: <ca0f59980801311140x669d2e91p629ad46483684f1e@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Fri, 1 Feb 2008 03:40:20 +0800")
+Message-ID: <87prvhg44e.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [PATCH] btree support in xfs driver
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] btree support in xfs driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,282 +45,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 19:40:25 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 19:55:51 -0000
 
-Hi,
+Bean <bean123ch@gmail.com> writes:
 
-I add btree support for the xfs driver, and fix a few bugs. Now i' m
-able to list a directory of over 5000 files, please test it.
+Hi Bean!
 
+> I add btree support for the xfs driver, and fix a few bugs. Now i' m
+> able to list a directory of over 5000 files, please test it.
 
-2008-02-01  Bean  <bean123ch@gmail.com>
-	
-	* fs/xfs.h (grub_xfs_sblock): New member log2_dirblk.
-	(grub_xfs_btree_node): New structure.
-	(grub_xfs_btree_root): New structure.
-	(grub_xfs_inode): New member nblocks, extsize, nextents and btree.
-	(GRUB_XFS_EXTENT_OFFSET): Use exts instead of inode->data.extents.
-	(GRUB_XFS_EXTENT_BLOCK): Likewise.
-	(GRUB_XFS_EXTENT_SIZE): Likewise.
-	(grub_xfs_read_block): Support btree format type.
-	(grub_xfs_iterate_dir): Use regparm(1) attribute in call_hook.
-	Use directory block as basic unit.
+You rock!
 
-diff --git a/fs/xfs.c b/fs/xfs.c
-index b3154c7..fc5dc04 100644
---- a/fs/xfs.c
-+++ b/fs/xfs.c
-@@ -47,6 +46,8 @@ struct grub_xfs_sblock
-   grub_uint8_t unused4[2];
-   grub_uint8_t log2_inop;
-   grub_uint8_t log2_agblk;
-+  grub_uint8_t unused5[67];
-+  grub_uint8_t log2_dirblk;
- } __attribute__ ((packed));
+Can you load big files now, that are stored in BTrees.  Did you use
+code from elsewhere?
 
- struct grub_xfs_dir_header
-@@ -72,6 +73,23 @@ struct grub_xfs_dir2_entry
+> 2008-02-01  Bean  <bean123ch@gmail.com>
+> 	
+> 	* fs/xfs.h (grub_xfs_sblock): New member log2_dirblk.
+> 	(grub_xfs_btree_node): New structure.
+> 	(grub_xfs_btree_root): New structure.
+> 	(grub_xfs_inode): New member nblocks, extsize, nextents and btree.
 
- typedef grub_uint32_t grub_xfs_extent[4];
+members
 
-+struct grub_xfs_btree_node
-+{
-+  grub_uint8_t magic[4];
-+  grub_uint16_t level;
-+  grub_uint16_t numrecs;
-+  grub_uint64_t left;
-+  grub_uint64_t right;
-+  grub_uint64_t keys[1];
-+}  __attribute__ ((packed));
-+
-+struct grub_xfs_btree_root
-+{
-+  grub_uint16_t level;
-+  grub_uint16_t numrecs;
-+  grub_uint64_t keys[1];
-+}  __attribute__ ((packed));
-+
- struct grub_xfs_inode
- {
-   grub_uint8_t magic[2];
-@@ -80,7 +98,10 @@ struct grub_xfs_inode
-   grub_uint8_t format;
-   grub_uint8_t unused2[50];
-   grub_uint64_t size;
--  grub_uint8_t unused3[36];
-+  grub_uint64_t nblocks;
-+  grub_uint32_t extsize;
-+  grub_uint32_t nextents;
-+  grub_uint8_t unused3[20];
-   union
-   {
-     char raw[156];
-@@ -90,6 +111,7 @@ struct grub_xfs_inode
-       struct grub_xfs_dir_entry direntry[1];
-     } dir;
-     grub_xfs_extent extents[XFS_INODE_EXTENTS];
-+    struct grub_xfs_btree_root btree;
-   } data __attribute__ ((packed));
- } __attribute__ ((packed));
+> 	(GRUB_XFS_EXTENT_OFFSET): Use exts instead of inode->data.extents.
+> 	(GRUB_XFS_EXTENT_BLOCK): Likewise.
+> 	(GRUB_XFS_EXTENT_SIZE): Likewise.
+> 	(grub_xfs_read_block): Support btree format type.
+> 	(grub_xfs_iterate_dir): Use regparm(1) attribute in call_hook.
+> 	Use directory block as basic unit.
 
-@@ -138,18 +160,18 @@ static grub_dl_t my_mod;
- #define GRUB_XFS_INO_AG(data,ino)		\
-   (grub_be_to_cpu64 (ino) >> GRUB_XFS_INO_AGBITS (data))
+This won't work on non-i386.  So I think this has to be fixed like
+that other bug, for example with the autoconf check extension you
+proposed.
 
--#define GRUB_XFS_EXTENT_OFFSET(inode,ex) \
--	((grub_be_to_cpu32 ((inode)->data.extents[ex][0]) & ~(1 << 31)) << 23 \
--	| grub_be_to_cpu32 ((inode)->data.extents[ex][1]) >> 9)
-+#define GRUB_XFS_EXTENT_OFFSET(exts,ex) \
-+	((grub_be_to_cpu32 (exts[ex][0]) & ~(1 << 31)) << 23 \
-+	| grub_be_to_cpu32 (exts[ex][1]) >> 9)
+--
+Marco
 
--#define GRUB_XFS_EXTENT_BLOCK(inode,ex)		\
--  ((grub_uint64_t) (grub_be_to_cpu32 ((inode)->data.extents[ex][1]) \
-+#define GRUB_XFS_EXTENT_BLOCK(exts,ex)		\
-+  ((grub_uint64_t) (grub_be_to_cpu32 (exts[ex][1]) \
- 	  	  & (~255)) << 43 \
--   | (grub_uint64_t) grub_be_to_cpu32 ((inode)->data.extents[ex][2]) << 11 \
--   | grub_be_to_cpu32 ((inode)->data.extents[ex][3]) >> 21)
-+   | (grub_uint64_t) grub_be_to_cpu32 (exts[ex][2]) << 11 \
-+   | grub_be_to_cpu32 (exts[ex][3]) >> 21)
-
--#define GRUB_XFS_EXTENT_SIZE(inode,ex)		\
--  (grub_be_to_cpu32 ((inode)->data.extents[ex][3]) & ((1 << 20) - 1))
-+#define GRUB_XFS_EXTENT_SIZE(exts,ex)		\
-+  (grub_be_to_cpu32 (exts[ex][3]) & ((1 << 20) - 1))
-
- #define GRUB_XFS_ROUND_TO_DIRENT(pos)	((((pos) + 8 - 1) / 8) * 8)
- #define GRUB_XFS_NEXT_DIRENT(pos,len)		\
-@@ -200,9 +221,60 @@ grub_xfs_read_inode (struct grub_xfs_data *data,
-grub_uint64_t ino,
- static int
- grub_xfs_read_block (grub_fshelp_node_t node, int fileblock)
- {
--  int ex;
-+  struct grub_xfs_btree_node *leaf = 0;
-+  int ex, nrec;
-+  grub_xfs_extent *exts;
-+
-+  if (node->inode.format == XFS_INODE_FORMAT_BTREE)
-+    {
-+      grub_uint64_t *keys;
-+
-+      leaf = grub_malloc (node->data->sblock.bsize);
-+      if (leaf == 0)
-+        return 0;
-+
-+      nrec = grub_be_to_cpu16 (node->inode.data.btree.numrecs);
-+      keys = &node->inode.data.btree.keys[0];
-+      do
-+        {
-+          int i;
-+
-+          for (i = 0; i < nrec; i++)
-+            {
-+              if ((grub_uint64_t) fileblock >= grub_be_to_cpu64 (keys[i]))
-+                break;
-+            }
-
--  if (node->inode.format != XFS_INODE_FORMAT_EXT)
-+          /* Not found, it's a sparse block.  */
-+          if (i == nrec)
-+            {
-+              grub_free (leaf);
-+              return 0;
-+            }
-+
-+          if (grub_disk_read(node->data->disk,
-+                             grub_be_to_cpu64(keys[i +
-XFS_INODE_EXTENTS]) << (node->data->sblock.log2_bsize -
-GRUB_DISK_SECTOR_BITS),
-+                             0, node->data->sblock.bsize, (char *) leaf))
-+            return 0;
-+
-+          if (grub_strncmp ((char *) leaf->magic, "BMAP", 4))
-+            {
-+              grub_free (leaf);
-+              grub_error (GRUB_ERR_BAD_FS, "not a correct XFS BMAP node.\n");
-+              return 0;
-+            }
-+
-+          nrec = grub_be_to_cpu16 (leaf->numrecs);
-+          keys = &leaf->keys[0];
-+        } while (leaf->level);
-+      exts = (grub_xfs_extent *) keys;
-+    }
-+  else if (node->inode.format == XFS_INODE_FORMAT_EXT)
-+    {
-+      nrec = grub_be_to_cpu32 (node->inode.nextents);
-+      exts = &node->inode.data.extents[0];
-+    }
-+  else
-     {
-       grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 		  "xfs does not support inode format %d yet",
-@@ -212,22 +284,23 @@ grub_xfs_read_block (grub_fshelp_node_t node,
-int fileblock)
-
-   /* Iterate over each extent to figure out which extent has
-      the block we are looking for.  */
--  for (ex = 0; ex < XFS_INODE_EXTENTS; ex++)
-+  for (ex = 0; ex < nrec; ex++)
-     {
--      grub_uint64_t start = GRUB_XFS_EXTENT_BLOCK (&node->inode, ex);
--      int offset = GRUB_XFS_EXTENT_OFFSET (&node->inode, ex);
--      int size = GRUB_XFS_EXTENT_SIZE (&node->inode, ex);
--
--      unsigned int ag = start >> node->data->sblock.log2_agblk;
--      unsigned int block = start & ((1 << node->data->sblock.log2_agblk) - 1);
-+      grub_uint64_t start = GRUB_XFS_EXTENT_BLOCK (exts, ex);
-+      int offset = GRUB_XFS_EXTENT_OFFSET (exts, ex);
-+      int size = GRUB_XFS_EXTENT_SIZE (exts, ex);
-
-       if (fileblock < offset + size)
--	return (fileblock - offset + block) + ag * node->data->agsize;
-+        {
-+          if (leaf)
-+            grub_free (leaf);
-+          return (fileblock - offset + start);
-+        }
-     }
-
--  grub_error (GRUB_ERR_FILE_READ_ERROR,
--	      "xfs block %d for inode %d is not in an extent.\n",
--	      fileblock, grub_be_to_cpu64 (node->ino));
-+  if (leaf)
-+    grub_free (leaf);
-+
-   return 0;
- }
-
-@@ -306,9 +379,9 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
- 				grub_fshelp_node_t node))
- {
-   struct grub_fshelp_node *diro = (struct grub_fshelp_node *) dir;
--  auto int call_hook (grub_uint64_t ino, char *filename);
-+  auto int __attribute__ ((regparm(1))) call_hook (grub_uint64_t ino,
-char *filename);
-
--  int call_hook (grub_uint64_t ino, char *filename)
-+  int __attribute__ ((regparm(1))) call_hook (grub_uint64_t ino, char
-*filename)
-     {
-       struct grub_fshelp_node *fdiro;
-
-@@ -393,38 +466,42 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
- 	grub_ssize_t numread;
- 	char *dirblock;
- 	grub_uint64_t blk;
-+        int dirblk_size, dirblk_log2;
-
--	dirblock = grub_malloc (dir->data->bsize);
-+        dirblk_log2 = dir->data->sblock.log2_bsize +
-dir->data->sblock.log2_dirblk;
-+        dirblk_size = 1 << dirblk_log2;
-+
-+	dirblock = grub_malloc (dirblk_size);
- 	if (! dirblock)
- 	  return 0;
-
- 	/* Iterate over every block the directory has.  */
- 	for (blk = 0;
- 	     blk < (grub_be_to_cpu64 (dir->inode.size)
--		    >> dir->data->sblock.log2_bsize);
-+		    >> dirblk_log2);
- 	     blk++)
- 	  {
- 	    /* The header is skipped, the first direntry is stored
- 	       from byte 16.  */
- 	    int pos = 16;
- 	    int entries;
--	    int tail_start = (dir->data->bsize
-+	    int tail_start = (dirblk_size
- 			      - sizeof (struct grub_xfs_dirblock_tail));
-
- 	    struct grub_xfs_dirblock_tail *tail;
- 	    tail = (struct grub_xfs_dirblock_tail *) &dirblock[tail_start];
-
- 	    numread = grub_xfs_read_file (dir, 0,
--					  blk << dir->data->sblock.log2_bsize,
--					  dir->data->bsize, dirblock);
--	    if (numread != dir->data->bsize)
-+					  blk << dirblk_log2,
-+					  dirblk_size, dirblock);
-+	    if (numread != dirblk_size)
- 	      return 0;
-
- 	    entries = (grub_be_to_cpu32 (tail->leaf_count)
- 		       - grub_be_to_cpu32 (tail->leaf_stale));
-
- 	    /* Iterate over all entries within this block.  */
--	    while (pos < (dir->data->bsize
-+	    while (pos < (dirblk_size
- 			  - (int) sizeof (struct grub_xfs_dir2_entry)))
- 	      {
- 		struct grub_xfs_dir2_entry *direntry;
-
-
--- 
-Bean
 
 
