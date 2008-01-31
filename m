@@ -1,39 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKWgD-000119-L8
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 05:30:01 -0500
+	id 1JKWzx-0002vf-Cc
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 05:50:25 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKWgC-0000zd-Hb
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:30:00 -0500
+	id 1JKWzu-0002uK-MA
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:50:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKWgB-0000yw-IH
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:29:59 -0500
+	id 1JKWzr-0002sw-76
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:50:21 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKWgB-0000yh-1h
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:29:59 -0500
-Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JKWgA-0004ri-Vn
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:29:59 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0VATv3r014327
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 11:29:57 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKWzr-0002sq-1j
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:50:19 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKWzr-0000zm-1r
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:50:19 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKWzf-0005yN-Ag
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:50:07 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JKWxb-0002tH-Bl
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:47:59 +0100
+Date: Thu, 31 Jan 2008 11:47:59 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1201772455.3262.5.camel@etppc19> <878x26iaqq.fsf@xs4all.nl>
-	<1201773712.3262.8.camel@etppc19>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 31 Jan 2008 11:31:35 +0100
-In-Reply-To: <1201773712.3262.8.camel@etppc19> (Christoph Anton Mitterer's
-	message of "Thu, 31 Jan 2008 11:01:52 +0100")
-Message-ID: <874pcui8vs.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080131104759.GA10889@thorin>
+References: <20080128090910.GC13368@thorin> <20080128093028.GA29689@thorin>
+	<1201527891.15848.6.camel@dv> <20080128162900.GA9715@thorin>
+	<877ihtc9h4.fsf@xs4all.nl> <1201729345.8103.36.camel@dv>
+	<20080130220320.GB6731@thorin> <1201731303.8103.41.camel@dv>
+	<20080130222628.GB7679@thorin> <1201733294.8103.67.camel@dv>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: GRUB1 on USB-Stick
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1201733294.8103.67.camel@dv>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: GRUB_MOD_GAP for non-ieee1275 ELF platforms
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,39 +55,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 10:30:00 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 10:50:23 -0000
 
-Christoph Anton Mitterer
-<christoph.anton.mitterer@physik.uni-muenchen.de> writes:
+On Wed, Jan 30, 2008 at 05:48:14PM -0500, Pavel Roskin wrote:
+> On Wed, 2008-01-30 at 23:26 +0100, Robert Millan wrote:
+> > > I only said "I assume" because there is a subtle difference between a
+> > > "valid ELF file" and "indistinguishable for kernel.elf".  It should be
+> > > valid and acceptable to the OpenFirmware, and the later is a black box
+> > > to me.
+> > 
+> > Uhm.. I wonder what'd happen if you pre-link all the stuff into kernel.elf.
+> 
+> I tried to prelink "apple" and "hfs" by changing the makefiles.  The
+> functionality wasn't available.  It makes sense, because the core
+> doesn't know that the modules are linked.  The modules are never
+> registered with the core.
 
-> On Thu, 2008-01-31 at 10:51 +0100, Marco Gerards wrote:
->> This list is about the development of GRUB 2.  Better send an email to
->> bug-grub.
-> Uhm,.. ok,.. then another question.
-> Is GRUB2 already considered to be stable, an when will we get the
-> missing features (like the password keyword, and manpages and other
-> documentation)? ;)
+You can easily work around that by removing the GRUB_MOD_INIT() wrap and
+calling the functions manually.
 
-We are working on this.  But any help is wanted, so if you would like
-to help...? :-)
+However, to determine if the "CLAIM failed" problem also affects "sane" elven,
+you don't need to initialize these modules, just link them in.
 
-> Is there anybody who has made some experiences with GRUB2 on Debian
-> (sid)?
-> There is a package, but I'm not sure whether it already integrates very
-> well into the Debian stuff (like kernel packages and so on)
->  
->
->> > btw: Please CC me, as I'm currently not subscribed.
->> How can you post without being subscribed!?
-> Oh sry,.. from the mailman site I thought one wouldn't have to be
-> subscribed, but I got an error, and resent the message without removing
-> that part ;)
+> It would be nice to have some linker trick to tell the code about the
+> prelinked modules.  That could make grub-mkimage a very thin wrapper
+> around "ld -r", perhaps written as a shell script.
 
-Ah, I was already doubting myself, which is usually a good thing to do
-;)
+Sure it would.  Shouldn't be too hard, geninit.sh does half of what you want
+already.
 
---
-Marco
+-- 
+Robert Millan
 
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
