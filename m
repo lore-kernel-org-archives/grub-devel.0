@@ -1,40 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKcjq-0003eV-4t
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 11:58:10 -0500
+	id 1JKcxT-0002ss-Q9
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 12:12:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKcjo-0003eE-9G
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:58:08 -0500
+	id 1JKcxS-0002s7-2j
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:12:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKcjj-0003dc-Qc
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:58:07 -0500
+	id 1JKcxQ-0002rS-D7
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:12:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKcjj-0003dZ-Jg
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:58:03 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKcxQ-0002rL-8R
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:12:12 -0500
 Received: from c60.cesmail.net ([216.154.195.49])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JKcjj-0007U9-BU
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:58:03 -0500
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JKcxQ-0001gV-0x
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:12:12 -0500
 Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 31 Jan 2008 11:58:02 -0500
+	by c60.cesmail.net with ESMTP; 31 Jan 2008 12:12:11 -0500
 Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id E900A619058;
-	Thu, 31 Jan 2008 11:58:01 -0500 (EST)
+	by relay.cesmail.net (Postfix) with ESMTP id 403AC619058
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 12:12:11 -0500 (EST)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080131160805.GA6114@io.com>
-References: <20080131160805.GA6114@io.com>
+In-Reply-To: <20080131143549.GB18526@thorin>
+References: <20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
+	<20080122140251.GB11484@thorin>
+	<20080122095543.tou1iwfz5woc08c4@webmail.spamcop.net>
+	<20080122151701.GB13487@thorin>
+	<20080123025100.kom2z5wm2o0okk40@webmail.spamcop.net>
+	<20080123091543.GC31675@thorin>
+	<20080123102219.ihmctn7ddcsk8ko0@webmail.spamcop.net>
+	<87ejc8cqjk.fsf@xs4all.nl> <1201116505.2134.0.camel@dv>
+	<20080131143549.GB18526@thorin>
 Content-Type: text/plain
-Date: Thu, 31 Jan 2008 11:58:01 -0500
-Message-Id: <1201798681.14129.2.camel@dv>
+Date: Thu, 31 Jan 2008 12:12:10 -0500
+Message-Id: <1201799530.14129.4.camel@dv>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: Paul Elliott <pelliott@io.com>
-Subject: Re: Does grub2 solve this problem I am having with grub1? RE:
-	usbsticks.
+Subject: Re: [PATCH] memdisk + grub-mkrescue
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,22 +53,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 16:58:08 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 17:12:14 -0000
 
-On Thu, 2008-01-31 at 10:08 -0600, Paul Elliott wrote:
-
-> Is there a solution for this in grub2? That is in writting
-> the equivalent of menu.lst for grub2, is there a way to
-> specify "the device that my menu.lst and my stage files
-> are on" without knowing in advance where that will be?
+On Thu, 2008-01-31 at 15:35 +0100, Robert Millan wrote:
+> On Wed, Jan 23, 2008 at 02:28:25PM -0500, Pavel Roskin wrote:
+> > On Wed, 2008-01-23 at 20:03 +0100, Marco Gerards wrote:
+> > > > I see.  Considering that there is enough space on a CD, I'd go with
+> > > > universal images, if at all possible.
+> > > 
+> > > If you mean UDF, it is not supported (yet).
+> > 
+> > I mean Apple/CHRP/PREP.
 > 
-> If so, how would one do this in grub2?
+> Were you going to check this in?  I didn't see any problems with it, IIRC.
 
-I think that device will be in the root variable.  You'll just need to
-use paths without the device name, e.g.
-
-linux /boot/vmlinuz
-initrd /boot/initrd.img
+Checked in with ChangeLog fixes suggested by Marco.
 
 -- 
 Regards,
