@@ -1,51 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKOnX-0005et-Rx
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 21:05:03 -0500
+	id 1JKUpn-0005SQ-Er
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 03:31:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKOnW-0005ed-Ox
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 21:05:02 -0500
+	id 1JKUpl-0005SJ-Ox
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:31:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKOnU-0005eI-67
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 21:05:02 -0500
+	id 1JKUpj-0005Ro-5o
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:31:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKOnU-0005eF-0X
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 21:05:00 -0500
-Received: from spamproxy.conntrust.com ([200.162.222.11]
-	helo=srv001.conntrust.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKOnT-00013a-Au
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 21:04:59 -0500
-Received: (qmail 7928 invoked by uid 514); 31 Jan 2008 00:04:38 -0200
-Received: from 127.0.0.1 by srv001.conntrust.com (envelope-from
-	<gilberto@sistemafenix.com.br>,
-	uid 512) with qmail-scanner-1.25-st-qms 
-	(clamdscan: 0.91.2/5619. spamassassin: 3.2.3. perlscan: 1.25-st-qms. 
-	Clear:RC:1(127.0.0.1):. 
-	Processed in 0.230907 secs); 31 Jan 2008 02:04:38 -0000
-X-Antivirus-MYDOMAIN-Mail-From: gilberto@sistemafenix.com.br via
-	srv001.conntrust.com
-X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in
-	0.230907 secs Process 7921)
-Received: from unknown (HELO webmail.sistemafenix.com.br)
-	(gilberto@sistemafenix.com.br@127.0.0.1)
-	by srv001.conntrust.com with SMTP; 31 Jan 2008 00:04:37 -0200
-Received: from 201.21.145.69
-	(SquirrelMail authenticated user gilberto@sistemafenix.com.br)
-	by webmail.sistemafenix.com.br with HTTP;
-	Thu, 31 Jan 2008 00:04:37 -0200 (BRST)
-Message-ID: <62243.201.21.145.69.1201745077.squirrel@webmail.sistemafenix.com.br>
-Date: Thu, 31 Jan 2008 00:04:37 -0200 (BRST)
-From: gilberto@sistemafenix.com.br
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.4.5
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKUph-0005Rh-Ia
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:31:41 -0500
+Received: from mx1.rz.ruhr-uni-bochum.de ([134.147.32.86])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <greffrath@leat.rub.de>) id 1JKUph-0001TZ-9G
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:31:41 -0500
+X-Queued: (qmail 14137 invoked by uid 281); 31 Jan 2008 08:31:40 -0000
+X-Qmailscanner: from 134.147.252.214 by mx1.rz.ruhr-uni-bochum.de
+	(envelope-from <greffrath@leat.rub.de>,
+	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
+	Clear:RC:1(134.147.252.214):. 
+	Processed in 0.046409 secs); 31 Jan 2008 08:31:40 -0000
+Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
+	by mx1.rz.ruhr-uni-bochum.de with SMTP; 31 Jan 2008 08:31:39 -0000
+Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
+	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
+	with ESMTP id m0V8aA1l008712; Thu, 31 Jan 2008 09:36:10 +0100
+Message-ID: <47A1877D.7020009@leat.rub.de>
+Date: Thu, 31 Jan 2008 09:31:57 +0100
+From: Fabian Greffrath <greffrath@leat.rub.de>
+User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
+To: Robert Millan <rmh@aybabtu.com>
+References: <87sl0v6iod.fsf@ossystems.com.br> <20080119114939.GB10722@thorin>
+	<479450A9.90601@leat.rub.de> <20080121112448.GD7378@thorin>
+	<47948422.8000208@leat.rub.de> <20080121121828.GA9244@thorin>
+	<4795B435.20102@leat.rub.de> <20080122124642.GC2017@thorin>
+	<4795EC4D.5020207@leat.rub.de> <47A05477.5030300@leat.rub.de>
+	<20080130194854.GA2143@thorin>
+In-Reply-To: <20080130194854.GA2143@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Priority: 3 (Normal)
-Importance: Normal
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Grub Change HELP***
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Cc: The development of GRUB 2 <grub-devel@gnu.org>, 462218@bugs.debian.org,
+	Otavio Salvador <otavio@debian.org>
+Subject: Re: Bug#461442: detection of other OSes in update-grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,69 +56,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 02:05:03 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 08:31:45 -0000
 
-Robert I tried read the value of the memory in grub, but didn't work very
-well.
-How I can get the value of the adress 0x000ffa17  and put its on pointer.
-I am sorry but I need help.
-How i make this?
+Robert Millan schrieb:
+> Suggestions?
 
-I tried this code, but I have some errors, I define the variable but
-didn't resolve, the people of the clevo notebook make the especial BIOS to
-me,and I need get this value and make the logical comparation!!! Could you
-help me? Don't me alone with this problem. I already said before, If
-necessary I will pay, It's very important to my company resolve this
-situation. My time is over now.
+For the time being I could duplicate the convert() function from 
+Debian's grub-installer to convert the device names.
 
-> > if (*((grub_uint8_t *) 0x000ffa17))
-> >   grub_env_set ("default", "1");
-> > else
-> >   grub_env_set ("default", "0");
+However, I believe that there are plenty of cases in which you could use 
+a generic device name conversion tool...
 
+-- 
+Dipl.-Phys. Fabian Greffrath
 
+Ruhr-Universität Bochum
+Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)
+Universitätsstr. 150, IB 3/134
+D-44780 Bochum
 
-
-> On Wed, Jan 30, 2008 at 12:10:44AM -0200, gilberto@sistemafenix.com.br
-> wrote:
->> Hi, comunity of GNU Linux, Robert please see my idea about my problem:
->> This file is builtins.c line 3974 more less. I add more commands.
->> I set variable localiza to adress 0x000ffa17 , I am not sure but I think
->> the function  grub_sprintf, read the menu.lst if it is true I made the
->> condicional expression to verify the variable localiza, depend of the
->> value if read menu.lst or menu2.lst this form I can load the linux gnu
->> system or other system. Depended of the value of the variable localiza.
->> It
->> is correct???
->>
->>   localiza=0x000ffa17;
->>   grub_printf ("Endereço de 0x000ffa17\"contem= %d\"... ", *localiza);
->>   if ( *localiza == 0 )
->>   grub_sprintf (config_filename, "%s%s", prefix, "/menu.lst");
->>   else
->>   grub_sprintf (config_filename, "%s%s", prefix, "/menuw.lst");
->
-> Sorry I can't tell.  I don't see any obvious mistakes in this code, but
-> I'm
-> only familiar with GRUB 2.  Try switching to that.  It'll also make it
-> easier
-> to debug your problem (since you can poke at variables in rescue mode,
-> etc).
->
-> --
-> Robert Millan
->
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone call… if you are unable to speak?
-> (as seen on /.)
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
-
+Telefon: +49 (0)234 / 32-26334
+Fax:     +49 (0)234 / 32-14227
+E-Mail:  greffrath@leat.ruhr-uni-bochum.de
 
 
 
