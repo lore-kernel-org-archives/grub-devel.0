@@ -1,28 +1,26 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKcxT-0002ss-Q9
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 12:12:15 -0500
+	id 1JKdIQ-0000g3-Q8
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 12:33:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKcxS-0002s7-2j
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:12:14 -0500
+	id 1JKdIP-0000fH-9P
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:33:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKcxQ-0002rS-D7
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:12:13 -0500
+	id 1JKdIO-0000eo-Ca
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:33:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKcxQ-0002rL-8R
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:12:12 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JKcxQ-0001gV-0x
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:12:12 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 31 Jan 2008 12:12:11 -0500
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 403AC619058
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 12:12:11 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKdIO-0000ej-66
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:33:52 -0500
+Received: from smtp-vbr17.xs4all.nl ([194.109.24.37])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JKdIN-0006E6-PO
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:33:52 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr17.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0VHXo1e001977
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 18:33:50 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080131143549.GB18526@thorin>
 References: <20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
 	<20080122140251.GB11484@thorin>
 	<20080122095543.tou1iwfz5woc08c4@webmail.spamcop.net>
@@ -31,15 +29,17 @@ References: <20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
 	<20080123091543.GC31675@thorin>
 	<20080123102219.ihmctn7ddcsk8ko0@webmail.spamcop.net>
 	<87ejc8cqjk.fsf@xs4all.nl> <1201116505.2134.0.camel@dv>
-	<20080131143549.GB18526@thorin>
-Content-Type: text/plain
-Date: Thu, 31 Jan 2008 12:12:10 -0500
-Message-Id: <1201799530.14129.4.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+	<20080131143549.GB18526@thorin> <1201799530.14129.4.camel@dv>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 31 Jan 2008 18:35:29 +0100
+In-Reply-To: <1201799530.14129.4.camel@dv> (Pavel Roskin's message of "Thu, 31
+	Jan 2008 12:12:10 -0500")
+Message-ID: <87y7a5gaou.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
 Subject: Re: [PATCH] memdisk + grub-mkrescue
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,24 +53,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 17:12:14 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 17:33:53 -0000
 
-On Thu, 2008-01-31 at 15:35 +0100, Robert Millan wrote:
-> On Wed, Jan 23, 2008 at 02:28:25PM -0500, Pavel Roskin wrote:
-> > On Wed, 2008-01-23 at 20:03 +0100, Marco Gerards wrote:
-> > > > I see.  Considering that there is enough space on a CD, I'd go with
-> > > > universal images, if at all possible.
-> > > 
-> > > If you mean UDF, it is not supported (yet).
-> > 
-> > I mean Apple/CHRP/PREP.
-> 
-> Were you going to check this in?  I didn't see any problems with it, IIRC.
+Pavel Roskin <proski@gnu.org> writes:
 
-Checked in with ChangeLog fixes suggested by Marco.
+> On Thu, 2008-01-31 at 15:35 +0100, Robert Millan wrote:
+>> On Wed, Jan 23, 2008 at 02:28:25PM -0500, Pavel Roskin wrote:
+>> > On Wed, 2008-01-23 at 20:03 +0100, Marco Gerards wrote:
+>> > > > I see.  Considering that there is enough space on a CD, I'd go with
+>> > > > universal images, if at all possible.
+>> > > 
+>> > > If you mean UDF, it is not supported (yet).
+>> > 
+>> > I mean Apple/CHRP/PREP.
+>> 
+>> Were you going to check this in?  I didn't see any problems with it, IIRC.
+>
+> Checked in with ChangeLog fixes suggested by Marco.
 
--- 
-Regards,
-Pavel Roskin
+Not entirely, you missed this one:
+
+"> * conf/powerpc-ieee1275.mk: Add grub-mkrescue support.
+
+I guess you mean .rmk?  Please mention the changes you made."
+
+--
+Marco
+
 
 
