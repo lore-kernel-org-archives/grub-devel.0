@@ -1,51 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKi3w-0003td-VW
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 17:39:17 -0500
+	id 1JKiKK-0008L0-EQ
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 17:56:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKi3v-0003t4-LY
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:39:15 -0500
+	id 1JKiKI-0008Jt-GX
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:56:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKi3s-0003rb-T2
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:39:15 -0500
+	id 1JKiKG-0008JC-EV
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:56:09 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKi3s-0003rQ-Of
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:39:12 -0500
-Received: from spamproxy.conntrust.com ([200.162.222.11]
-	helo=srv001.conntrust.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKi3s-0002LV-5S
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:39:12 -0500
-Received: (qmail 11425 invoked by uid 514); 31 Jan 2008 20:39:08 -0200
-Received: from 127.0.0.1 by srv001.conntrust.com (envelope-from
-	<gilberto@sistemafenix.com.br>,
-	uid 512) with qmail-scanner-1.25-st-qms 
-	(clamdscan: 0.91.2/5619. spamassassin: 3.2.3. perlscan: 1.25-st-qms. 
-	Clear:RC:1(127.0.0.1):. 
-	Processed in 0.205614 secs); 31 Jan 2008 22:39:08 -0000
-X-Antivirus-MYDOMAIN-Mail-From: gilberto@sistemafenix.com.br via
-	srv001.conntrust.com
-X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in
-	0.205614 secs Process 11418)
-Received: from unknown (HELO webmail.sistemafenix.com.br)
-	(gilberto@sistemafenix.com.br@127.0.0.1)
-	by srv001.conntrust.com with SMTP; 31 Jan 2008 20:39:07 -0200
-Received: from 201.21.145.69
-	(SquirrelMail authenticated user gilberto@sistemafenix.com.br)
-	by webmail.sistemafenix.com.br with HTTP;
-	Thu, 31 Jan 2008 20:39:07 -0200 (BRST)
-Message-ID: <60851.201.21.145.69.1201819147.squirrel@webmail.sistemafenix.com.br>
-In-Reply-To: <20080131221856.GA21803@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKiKG-0008J1-6r
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:56:08 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKiKF-0005Ni-IT
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:56:07 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKiKD-0007Iy-Vm
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 23:56:06 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JKiIf-00064T-7V
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 23:54:29 +0100
+Date: Thu, 31 Jan 2008 23:54:29 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080131225429.GA23112@thorin>
 References: <61125.201.21.145.69.1201816431.squirrel@webmail.sistemafenix.com.br>
 	<20080131221856.GA21803@thorin>
-Date: Thu, 31 Jan 2008 20:39:07 -0200 (BRST)
-From: gilberto@sistemafenix.com.br
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.4.5
+	<60851.201.21.145.69.1201819147.squirrel@webmail.sistemafenix.com.br>
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Priority: 3 (Normal)
-Importance: Normal
+In-Reply-To: <60851.201.21.145.69.1201819147.squirrel@webmail.sistemafenix.com.br>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: who want money????
@@ -61,37 +53,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 22:39:15 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 22:56:11 -0000
 
-Could You this rotine in grub2 to me? It�s a bussiness proposal to you!
-If you can't make its. What is the better way?
+On Thu, Jan 31, 2008 at 08:39:07PM -0200, gilberto@sistemafenix.com.br wrote:
+> Could You this rotine in grub2 to me? It´s a bussiness proposal to you!
+> If you can't make its. What is the better way?
 
-> On Thu, Jan 31, 2008 at 07:53:51PM -0200, gilberto@sistemafenix.com.br
-> wrote:
->>
->> I don't know the code of the GRUB I need instructions to find the things
->> there.My objective is simply I need take the value of the adreess memory
->> 0x000ffa17 and make a verication with this value is 0x01 or not!! After
->> that I will load the menu.lst or menu2.lst, I need make only this, but
->> anybody answer my question. It's urgent. I necessary I will pay or not.
->> Depend of you!
->
-> I think I told you.  What's the problem?
->
-> --
-> Robert Millan
->
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone call… if you are unable to speak?
-> (as seen on /.)
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+I think I told you before, but here it goes again:
 
+diff -ur grub2.old/kern/i386/pc/init.c grub2/kern/i386/pc/init.c
+--- grub2.old/kern/i386/pc/init.c       2008-01-23 12:25:52.000000000 +0100
++++ grub2/kern/i386/pc/init.c   2008-01-31 23:53:03.000000000 +0100
+@@ -229,6 +229,11 @@
+       }
+     else
+       grub_mm_init_region ((void *) mem_regions[i].addr, mem_regions[i].size);
++
++  if (*((grub_uint8_t *) 0x000ffa17))
++    grub_env_set ("default", "1");
++  else
++    grub_env_set ("default", "0");
 
+   if (! grub_os_area_addr)
+     grub_fatal ("no upper memory");
+
+Then just add two menuentries, and grub will pick the default depending on
+the value in that memory position.
+
+Btw, if you don't mind me asking, what is this for?
+
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
