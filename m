@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKX1C-0003NN-KD
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 05:51:42 -0500
+	id 1JKX2n-0003sS-C8
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 05:53:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKX19-0003MK-Ph
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:51:39 -0500
+	id 1JKX2k-0003rj-C6
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:53:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKX14-0003K6-Kp
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:51:38 -0500
+	id 1JKX2i-0003qp-PE
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:53:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKX14-0003Jq-Bv
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:51:34 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKX2h-0003qd-NJ
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:53:16 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKX14-0001K0-7n
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:51:34 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKX2h-0001nB-Li
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 05:53:15 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKX0t-0005yR-Vz
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:51:24 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKX2c-0005yY-5U
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:53:10 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JKWyx-0002u0-Q1
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:49:23 +0100
-Date: Thu, 31 Jan 2008 11:49:23 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JKX0j-00032W-3F
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:51:13 +0100
+Date: Thu, 31 Jan 2008 11:51:13 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080131104923.GB10889@thorin>
+Message-ID: <20080131105113.GC10889@thorin>
 References: <1201731230.15073.45.camel@solid.paris.klabs.be>
-	<20080130222921.GC7679@thorin>
-	<1201736725.15073.70.camel@solid.paris.klabs.be>
+	<1201732983.8103.62.camel@dv>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1201736725.15073.70.camel@solid.paris.klabs.be>
+In-Reply-To: <1201732983.8103.62.camel@dv>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -53,18 +52,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 10:51:40 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 10:53:18 -0000
 
-On Thu, Jan 31, 2008 at 12:45:25AM +0100, Franklin PIAT wrote:
-> > > ** How would you define the "rescue" mode ? In what situation 
-> > > can it be useful to the user ?
-> > 
-> > Only when something breaks.  For example, when GRUB can't load normal.mod
-> > (and its associated modules), it dumps you to rescue mode.
-> I'll try to simulate that.
+On Wed, Jan 30, 2008 at 05:43:03PM -0500, Pavel Roskin wrote:
+> > ** How would you define the "rescue" mode ? In what situation 
+> > can it be useful to the user ?
+> 
+> I think the idea was to move most interactivity to a separate module
+> called normal.  If that module is not available, the internal "rescue"
+> mode is used to make it possible to load modules.  I don't know how
+> practical it is.
 
-Simply skip loading of an essential module in core.img, like the partmap or
-fs modules for accessing /boot/grub.
+Very much.  In GRUB Legacy, when something went wrong, you usually just
+got a cryptic error.  Now you can go through the whole thing interactively
+and see what prevents you from loading normal.mod.
 
 -- 
 Robert Millan
