@@ -1,43 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKV4q-0005q3-BT
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 03:47:20 -0500
+	id 1JKV7b-0007JP-IA
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 03:50:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKV4o-0005oS-4q
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:47:18 -0500
+	id 1JKV7W-0007JD-IO
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:50:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKV4l-0005mK-Ot
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:47:16 -0500
+	id 1JKV7T-0007Iv-UY
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:50:05 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKV4l-0005m9-Eo
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:47:15 -0500
-Received: from smtp-vbr8.xs4all.nl ([194.109.24.28])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKV7S-0007Io-MR
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:50:02 -0500
+Received: from smtp-vbr14.xs4all.nl ([194.109.24.34])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JKV4l-0004sc-0J
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:47:15 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1JKV7S-0005gZ-EB
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 03:50:02 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0V8lDRF049706
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 09:47:13 +0100 (CET)
+	by smtp-vbr14.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0V8o0f5047194
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 09:50:01 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1201490732.20392.15.camel@rd> <20080128090910.GC13368@thorin>
-	<20080128093028.GA29689@thorin> <1201527891.15848.6.camel@dv>
-	<20080128162900.GA9715@thorin> <877ihtc9h4.fsf@xs4all.nl>
-	<1201729345.8103.36.camel@dv> <20080130220320.GB6731@thorin>
-	<1201731303.8103.41.camel@dv> <20080130222628.GB7679@thorin>
-	<1201733294.8103.67.camel@dv>
+References: <87prvmm4i2.fsf@xs4all.nl> <87y7a7i4bx.fsf@xs4all.nl>
+	<20080130184423.GB32727@thorin> <87prvjhy9p.fsf@xs4all.nl>
+	<20080130220155.GA6731@thorin> <87lk67hsaa.fsf@xs4all.nl>
+	<20080130222506.GA7679@thorin>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 31 Jan 2008 09:48:51 +0100
-In-Reply-To: <1201733294.8103.67.camel@dv> (Pavel Roskin's message of "Wed, 30
-	Jan 2008 17:48:14 -0500")
-Message-ID: <87hcguidn0.fsf@xs4all.nl>
+Date: Thu, 31 Jan 2008 09:51:38 +0100
+In-Reply-To: <20080130222506.GA7679@thorin> (Robert Millan's message of "Wed, 
+	30 Jan 2008 23:25:06 +0100")
+Message-ID: <87d4riidid.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: GRUB_MOD_GAP for non-ieee1275 ELF platforms
+Subject: Re: PCI support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,32 +48,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 08:47:18 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 08:50:07 -0000
 
-Pavel Roskin <proski@gnu.org> writes:
+Robert Millan <rmh@aybabtu.com> writes:
 
-> On Wed, 2008-01-30 at 23:26 +0100, Robert Millan wrote:
->> > I only said "I assume" because there is a subtle difference between a
->> > "valid ELF file" and "indistinguishable for kernel.elf".  It should be
->> > valid and acceptable to the OpenFirmware, and the later is a black box
->> > to me.
+> On Wed, Jan 30, 2008 at 11:17:49PM +0100, Marco Gerards wrote:
+>> >> IO addresses are Intel only, AFAIK.  Almost all architectures have
+>> >> mmapped IO.  It's really arch specific.
+>> >
+>> > Are you sure that makes grub_inl / grub_outl arch-specific ?  They can't be
+>> > implemented as wrappers for direct memory access?
 >> 
->> Uhm.. I wonder what'd happen if you pre-link all the stuff into kernel.elf.
+>> No, AFAIK that is not possible.  However, PCI gives you the mmapped IO
+>> addresses we can use, for example for the ATA driver.
 >
-> I tried to prelink "apple" and "hfs" by changing the makefiles.  The
-> functionality wasn't available.  It makes sense, because the core
-> doesn't know that the modules are linked.  The modules are never
-> registered with the core.
+> Why not?
 >
-> It would be nice to have some linker trick to tell the code about the
-> prelinked modules.  That could make grub-mkimage a very thin wrapper
-> around "ld -r", perhaps written as a shell script.
+> What's wrong with:
+>
+> grub_uint32_t
+> grub_inl (grub_uint32_t *addr)
+> {
+>   return *addr;
+> }
 
-We have a trick for grub-emu, a list of init functions that have to be
-called is created, a function that does this is created and it is
-called when grub-emu is started.
+Nothing, except the missing volatile I guess.  This just isn't an IO
+port.  So you can't use IO port 0x60 to access the keyboard or so.
+But sure, we need an abstraction.
 
-You could do this manually when testing.
 
 --
 Marco
