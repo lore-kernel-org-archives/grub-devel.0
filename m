@@ -1,39 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKZi0-0001GV-Pt
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 08:44:04 -0500
+	id 1JKaMn-0004sd-5F
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 09:26:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKZhy-0001Fo-Rx
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:44:02 -0500
+	id 1JKaMl-0004rx-Jj
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 09:26:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKZhy-0001FL-5b
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:44:02 -0500
+	id 1JKaMk-0004qw-BJ
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 09:26:10 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKZhx-0001FE-NP
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:44:01 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JKZhx-0003NG-8S
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:44:01 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 2B3693EB26
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 14:50:36 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 31 Jan 2008 14:43:59 +0100
-User-Agent: KMail/1.9.4
-References: <1201769188.10303.21.camel@solid.paris.klabs.be>
-	<200801311228.51594.okuji@enbug.org>
-	<20080131125000.GC15484@thorin>
-In-Reply-To: <20080131125000.GC15484@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKaMk-0004qm-7F
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 09:26:10 -0500
+Received: from mx2.rz.ruhr-uni-bochum.de ([134.147.64.30])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <greffrath@leat.rub.de>) id 1JKaMj-0004xV-Sa
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 09:26:10 -0500
+X-Queued: (qmail 20846 invoked by uid 281); 31 Jan 2008 14:26:07 -0000
+X-Qmailscanner: from 134.147.252.214 by mx2.rz.ruhr-uni-bochum.de
+	(envelope-from <greffrath@leat.rub.de>,
+	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
+	Clear:RC:1(134.147.252.214):. 
+	Processed in 0.040231 secs); 31 Jan 2008 14:26:07 -0000
+Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
+	by mx2.rz.ruhr-uni-bochum.de with SMTP; 31 Jan 2008 14:26:07 -0000
+Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
+	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
+	with ESMTP id m0VEUc1l010048; Thu, 31 Jan 2008 15:30:38 +0100
+Message-ID: <47A1DA90.30003@leat.rub.de>
+Date: Thu, 31 Jan 2008 15:26:24 +0100
+From: Fabian Greffrath <greffrath@leat.rub.de>
+User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200801311443.59316.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Docs
+To: Robert Millan <rmh@aybabtu.com>
+References: <479450A9.90601@leat.rub.de> <20080121112448.GD7378@thorin>
+	<47948422.8000208@leat.rub.de> <20080121121828.GA9244@thorin>
+	<4795B435.20102@leat.rub.de> <20080122124642.GC2017@thorin>
+	<4795EC4D.5020207@leat.rub.de> <47A05477.5030300@leat.rub.de>
+	<20080130194854.GA2143@thorin> <47A1877D.7020009@leat.rub.de>
+	<20080131115855.GA13960@thorin>
+In-Reply-To: <20080131115855.GA13960@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Cc: The development of GRUB 2 <grub-devel@gnu.org>, 462218@bugs.debian.org,
+	Otavio Salvador <otavio@debian.org>
+Subject: Re: Bug#461442: detection of other OSes in update-grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,38 +56,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 13:44:03 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 14:26:11 -0000
 
-On Thursday 31 January 2008 13:50, Robert Millan wrote:
-> On Thu, Jan 31, 2008 at 12:28:50PM +0100, Yoshinori K. Okuji wrote:
-> > Anyway, the best way of using texinfo is to start from examples. In our
-> > case, you can copy the manual from GRUB Legacy, and tweak it. FYI, Emacs
-> > supports texinfo very well.
->
-> If the manual from GRUB Legacy (or a derived version under the same
-> license) is in GFDL with invariant sections or front/back cover texts, I
-> won't be able to add this in the Debian package.
->
-> Is there a way we can get around this?  GFDL is fine as far as Debian is
-> concerned, only invariant sections and front/back cover texts are a
-> problem.
+Robert Millan schrieb:
+> Sorry, I got confused.  The generic linux-device / grub-drive conversion tool
+> is no problem.  I think it's fine to add it.
+>   
 
-The GRUB manual is licensed under the traditional "as-is" term. It was only 
-because GFDL hadn't been born yet when I wrote the manual, and I stopped 
-working on GRUB Legacy when the FSF urged me to change the license.
+Fine!
 
-As the manual is not so long, and the FSF hasn't published a paper version, we 
-can omit Invariant Sections. However, we must change the license to GFDL in 
-GRUB 2, anyway. You can see more info here:
+> The problem is if you need grub-probe to work with an input different than
+> a filesystem path.
+>   
 
-http://www.gnu.org/prep/maintain/html_node/License-Notices-for-Documentation.html
+I won't need grub-probe at all as soon as the aforementioned tool exists.
+(My initial idea was to integrate the functionality into grub-probe, but 
+a separate tool is fine as well.)
 
-If the FSF wants to print it out, I will not hesitate to add Invariant 
-Sections. Actually, there was a chance that a printed version would be 
-published, but it was not done, because I pointed out that it had some 
-incomplete chapters, so not tolerable for the payment, and I didn't make 
-effort on finishing them.
+> If you want the former, feel free to send a patch to grub-devel.
 
-Okuji
+Hey, I'm allready proud of my little shell script... ;)
+
+>   For the
+> latter, look at my questions and send some feedback.
+>   
+
+Sorry, Robert, but which questions?
+
+-- 
+Dipl.-Phys. Fabian Greffrath
+
+Ruhr-Universität Bochum
+Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)
+Universitätsstr. 150, IB 3/134
+D-44780 Bochum
+
+Telefon: +49 (0)234 / 32-26334
+Fax:     +49 (0)234 / 32-14227
+E-Mail:  greffrath@leat.ruhr-uni-bochum.de
+
 
 
