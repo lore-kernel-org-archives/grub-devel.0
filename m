@@ -1,47 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKZ5W-0004jq-Ox
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 08:04:18 -0500
+	id 1JKZVO-0007fq-1g
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 08:31:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKZ5V-0004jl-R4
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:04:17 -0500
+	id 1JKZVM-0007fG-Dx
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:31:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKZ5V-0004jZ-4n
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:04:17 -0500
+	id 1JKZVK-0007ep-JJ
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:30:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKZ5U-0004jW-Sb
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:04:16 -0500
-Received: from py-out-1112.google.com ([64.233.166.178])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKZVK-0007em-7y
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:30:58 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JKZ5U-0001yx-Fw
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:04:16 -0500
-Received: by py-out-1112.google.com with SMTP id u52so765538pyb.1
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 05:04:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=zUsJ14Q3L2WFnXpgsFrMF2aNRAGDpQ/miAJOIBffCjM=;
-	b=R+gVTDKbLSI4RIhEU3LRC5bUw0CWd+v1eV2xwEG6LNOwcxU2rSePL+fGEvQdSByKY09PMlApSIyIWSlwH5uvRKbPoEQcxUay4nxE2/+FjrQqPGFYClOiMiIn70m++zCM2QXIQavsmbjD+/wbCA7hIu8Lr63VvhrkIelnci4Xs4w=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=rc1JC8zb7GzKA/qM6Iw/fyRpEBRusmY9kdlJ65HWHmO4bpfFMTGKjlfGIDHwrX5q5AnuvtFdjxaPr9yygqAEmgL8qU00mL8+2bZo/V5lilLj1lERy3FbqM5aLfYdCbO/u2hodpQyc/nxXZubGh9b+FarHS0c2Qh1tSO/4qrJHEU=
-Received: by 10.110.73.3 with SMTP id v3mr911219tia.27.1201784652258;
-	Thu, 31 Jan 2008 05:04:12 -0800 (PST)
-Received: by 10.110.31.8 with HTTP; Thu, 31 Jan 2008 05:04:12 -0800 (PST)
-Message-ID: <ca0f59980801310504m442139b3xf44f72d8ba5c2507@mail.gmail.com>
-Date: Thu, 31 Jan 2008 21:04:12 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080131124752.GB15484@thorin>
+	(envelope-from <okuji@enbug.org>) id 1JKZVJ-00086G-MT
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 08:30:57 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 556153EB26
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 14:37:32 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Thu, 31 Jan 2008 14:30:54 +0100
+User-Agent: KMail/1.9.4
+References: <20080128090910.GC13368@thorin>
+	<200801311238.01385.okuji@enbug.org>
+	<20080131124708.GA15484@thorin>
+In-Reply-To: <20080131124708.GA15484@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain;
+  charset="utf-8"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <ca0f59980801291122i70412c03u2dd4982b1b9c97ac@mail.gmail.com>
-	<874pcwl57c.fsf@xs4all.nl>
-	<ca0f59980801300713o5da6ad6ck43d70e235633a793@mail.gmail.com>
-	<ca0f59980801310038w61dc3815t1521f023cb822bc@mail.gmail.com>
-	<20080131110906.GC12043@thorin> <20080131124752.GB15484@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] eltorito cdrom boot
+Message-Id: <200801311430.55109.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: GRUB_MOD_GAP for non-ieee1275 ELF platforms
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,21 +46,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 13:04:18 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 13:31:00 -0000
 
-On Jan 31, 2008 8:47 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Thu, Jan 31, 2008 at 12:09:06PM +0100, Robert Millan wrote:
+On Thursday 31 January 2008 13:47, Robert Millan wrote:
+> On Thu, Jan 31, 2008 at 12:38:01PM +0100, Yoshinori K. Okuji wrote:
+> > On Thursday 31 January 2008 11:47, Robert Millan wrote:
+> > > > It would be nice to have some linker trick to tell the code about the
+> > > > prelinked modules.  That could make grub-mkimage a very thin wrapper
+> > > > around "ld -r", perhaps written as a shell script.
+> > >
+> > > Sure it would.  Shouldn't be too hard, geninit.sh does half of what you
+> > > want already.
 > >
-> > Typo (i396).
-> >
-> > Do we really want to mix linux boot with eltorito boot?  Is much core from
-> > original lnxboot reused by eltorito boot?
+> > What does it mean? Do you want to use ld from grub-mkimage?
 >
-> I meant `code' of course.
+> No, not grub-mkimage.  We were talking about the possibility that a C file
+> can be used as a module or linked in kernel.elf just by changing the
+> makefiles, without need to modify the code itself (to get grub_foo_init()
+> working).
+>
+> (Note that, ia64 patch just submitted uses ld in grub-install;  have a look
+> if you're concerned about that)
 
-the error report routine is shared, other code is separate.
+Ah, ok. Understood. :)
 
--- 
-Bean
+Thanks,
+Okuji
 
 
