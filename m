@@ -1,38 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKMcY-0002MH-6a
-	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 18:45:34 -0500
+	id 1JKOnX-0005et-Rx
+	for mharc-grub-devel@gnu.org; Wed, 30 Jan 2008 21:05:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKMcW-0002L1-Sp
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 18:45:32 -0500
+	id 1JKOnW-0005ed-Ox
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 21:05:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKMcU-0002HT-Ax
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 18:45:31 -0500
+	id 1JKOnU-0005eI-67
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 21:05:02 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKMcU-0002HL-7c
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 18:45:30 -0500
-Received: from smtp8-g19.free.fr ([212.27.42.65])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKOnU-0005eF-0X
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 21:05:00 -0500
+Received: from spamproxy.conntrust.com ([200.162.222.11]
+	helo=srv001.conntrust.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fpiat@bigfoot.com>) id 1JKMcT-000293-MI
-	for grub-devel@gnu.org; Wed, 30 Jan 2008 18:45:30 -0500
-Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 1577817F51D
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 00:45:29 +0100 (CET)
-Received: from [192.168.0.20] (klabs.be [82.224.65.140])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 0B6C617F52C
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 00:45:26 +0100 (CET)
-From: Franklin PIAT <fpiat@bigfoot.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080130222921.GC7679@thorin>
-References: <1201731230.15073.45.camel@solid.paris.klabs.be>
-	<20080130222921.GC7679@thorin>
-Content-Type: text/plain
-Date: Thu, 31 Jan 2008 00:45:25 +0100
-Message-Id: <1201736725.15073.70.camel@solid.paris.klabs.be>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Questions for writing manpages
+	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKOnT-00013a-Au
+	for grub-devel@gnu.org; Wed, 30 Jan 2008 21:04:59 -0500
+Received: (qmail 7928 invoked by uid 514); 31 Jan 2008 00:04:38 -0200
+Received: from 127.0.0.1 by srv001.conntrust.com (envelope-from
+	<gilberto@sistemafenix.com.br>,
+	uid 512) with qmail-scanner-1.25-st-qms 
+	(clamdscan: 0.91.2/5619. spamassassin: 3.2.3. perlscan: 1.25-st-qms. 
+	Clear:RC:1(127.0.0.1):. 
+	Processed in 0.230907 secs); 31 Jan 2008 02:04:38 -0000
+X-Antivirus-MYDOMAIN-Mail-From: gilberto@sistemafenix.com.br via
+	srv001.conntrust.com
+X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in
+	0.230907 secs Process 7921)
+Received: from unknown (HELO webmail.sistemafenix.com.br)
+	(gilberto@sistemafenix.com.br@127.0.0.1)
+	by srv001.conntrust.com with SMTP; 31 Jan 2008 00:04:37 -0200
+Received: from 201.21.145.69
+	(SquirrelMail authenticated user gilberto@sistemafenix.com.br)
+	by webmail.sistemafenix.com.br with HTTP;
+	Thu, 31 Jan 2008 00:04:37 -0200 (BRST)
+Message-ID: <62243.201.21.145.69.1201745077.squirrel@webmail.sistemafenix.com.br>
+Date: Thu, 31 Jan 2008 00:04:37 -0200 (BRST)
+From: gilberto@sistemafenix.com.br
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.4.5
+MIME-Version: 1.0
+Content-Type: text/plain;charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
+X-Priority: 3 (Normal)
+Importance: Normal
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Grub Change HELP***
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,112 +58,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jan 2008 23:45:33 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 02:05:03 -0000
 
+Robert I tried read the value of the memory in grub, but didn't work very
+well.
+How I can get the value of the adress 0x000ffa17  and put its on pointer.
+I am sorry but I need help.
+How i make this?
 
-On Wed, 2008-01-30 at 23:29 +0100, Robert Millan wrote:
-> On Wed, Jan 30, 2008 at 11:13:50PM +0100, Franklin PIAT wrote:
-> > Hello,
-> > 
-> > I have some questions for the writing the documentation[1].
-> > 
-> > ** How to use "If [ $x=foo ] Then Else fi" statement ? 
-> > 
-> > I've successfully used :
-> >  if [ A=B ] ; then echo "foo" ; else echo "bar" ; fi" 
-> > 
-> > But I cannot use variables, with either :
-> >  if [ $i=B ] ; then echo "foo" ; else echo "bar" ; fi" 
-> >  if [ X$i=XB ] ; then echo "foo" ; else echo "bar" ; fi" 
-> 
-> Did you try ${i} and $(i)? (just guessing).
+I tried this code, but I have some errors, I define the variable but
+didn't resolve, the people of the clevo notebook make the especial BIOS to
+me,and I need get this value and make the logical comparation!!! Could you
+help me? Don't me alone with this problem. I already said before, If
+necessary I will pay, It's very important to my company resolve this
+situation. My time is over now.
 
-It seems that variable expansion adds a space before and after the variable's value.
-Since the test must be "A=B", without space, results seems to be wrong 
-(unless i'm doing something wrong).
+> > if (*((grub_uint8_t *) 0x000ffa17))
+> >   grub_env_set ("default", "1");
+> > else
+> >   grub_env_set ("default", "0");
 
 
 
-if [ A=A ]; then echo "foo" ; fi
-foo
-if [ A=B ]; then echo "foo" ; else echo "bar"; fi
-bar
-error: false
 
-## WRONG
-if [ A = A ]; then echo "foo" ; fi
-foo
-if [ A = B ]; then echo "foo" ; fi
-foo
+> On Wed, Jan 30, 2008 at 12:10:44AM -0200, gilberto@sistemafenix.com.br
+> wrote:
+>> Hi, comunity of GNU Linux, Robert please see my idea about my problem:
+>> This file is builtins.c line 3974 more less. I add more commands.
+>> I set variable localiza to adress 0x000ffa17 , I am not sure but I think
+>> the function  grub_sprintf, read the menu.lst if it is true I made the
+>> condicional expression to verify the variable localiza, depend of the
+>> value if read menu.lst or menu2.lst this form I can load the linux gnu
+>> system or other system. Depended of the value of the variable localiza.
+>> It
+>> is correct???
+>>
+>>   localiza=0x000ffa17;
+>>   grub_printf ("Endereço de 0x000ffa17\"contem= %d\"... ", *localiza);
+>>   if ( *localiza == 0 )
+>>   grub_sprintf (config_filename, "%s%s", prefix, "/menu.lst");
+>>   else
+>>   grub_sprintf (config_filename, "%s%s", prefix, "/menuw.lst");
+>
+> Sorry I can't tell.  I don't see any obvious mistakes in this code, but
+> I'm
+> only familiar with GRUB 2.  Try switching to that.  It'll also make it
+> easier
+> to debug your problem (since you can poke at variables in rescue mode,
+> etc).
+>
+> --
+> Robert Millan
+>
+> <GPLv2> I know my rights; I want my phone call!
+> <DRM> What use is a phone call… if you are unable to speak?
+> (as seen on /.)
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-## WRONG
-if [ "A" = "A" ]; then echo "foo" ; fi
-foo
-if [ "A" = "B" ]; then echo "foo" ; fi
-foo
-
-## WRONG
-if [ "A" == "A" ]; then echo "foo" ; fi
-foo
-if [ "A" == "B" ]; then echo "foo" ; fi
-foo
-
-## WRONG
-if [ A = A ]; then echo "foo" ; fi
-foo
-if [ A = B ]; then echo "foo" ; fi
-foo
-
-## WRONG
-if [ A==A ]; then echo "foo" ; fi
-error: false
-if [ A==B ]; then echo "foo" ; fi
-error: false
-
-
-#### WITH VARIABLES ######
-set X=A
-echo $X
-A
-echo $(X)
-
-echo ${X}
-A
-
-## WRONG
-if [ $X=A ]; then echo "foo" ; fi
-foo
-if [ $X=B ]; then echo "foo" ; fi
-foo
-
-if [ ${X}=A ]; then echo "foo" ; fi
-foo
-if [ ${X}=B ]; then echo "foo" ; fi
-foo
-
-## Variables 
-echo ${X}=A
-A =A
-echo A=${X}
-A= A
-echo A=$X
-A= A
-echo "A=$X"
-A= A
-
-
-> > ** How would you define the "rescue" mode ? In what situation 
-> > can it be useful to the user ?
-> 
-> Only when something breaks.  For example, when GRUB can't load normal.mod
-> (and its associated modules), it dumps you to rescue mode.
-I'll try to simulate that.
-
-> > ** Does the "ofconsole" console supports unicode ?
-> No.
-Doc updated, thanks.
-
-Franklin
 
 
 
