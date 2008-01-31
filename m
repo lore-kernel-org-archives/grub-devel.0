@@ -1,47 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKXGx-0005pZ-Ll
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 06:07:59 -0500
+	id 1JKXIj-0007Rv-NX
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 06:09:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKXGu-0005lf-Iu
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:07:56 -0500
+	id 1JKXIh-0007PP-Br
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:09:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKXGq-0005hx-MZ
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:07:54 -0500
+	id 1JKXIf-0007NU-I9
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:09:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKXGq-0005hQ-8U
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:07:52 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKXGq-0006c6-2Q
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:07:52 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKXGg-0005zh-N8
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:07:43 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JKXEv-0003AR-U5
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 12:05:53 +0100
-Date: Thu, 31 Jan 2008 12:05:53 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKXIf-0007ND-9e
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:09:45 -0500
+Received: from smtp-vbr9.xs4all.nl ([194.109.24.29])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JKXIf-00079O-Dq
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:09:45 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr9.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0VB9hii064221;
+	Thu, 31 Jan 2008 12:09:43 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080131110553.GB12043@thorin>
-References: <87prvmm4i2.fsf@xs4all.nl> <87y7a7i4bx.fsf@xs4all.nl>
-	<20080130184423.GB32727@thorin> <87prvjhy9p.fsf@xs4all.nl>
-	<20080130220155.GA6731@thorin> <87lk67hsaa.fsf@xs4all.nl>
-	<20080130222506.GA7679@thorin> <87d4riidid.fsf@xs4all.nl>
+References: <1201772455.3262.5.camel@etppc19> <878x26iaqq.fsf@xs4all.nl>
+	<20080131110017.GB11830@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 31 Jan 2008 12:11:21 +0100
+In-Reply-To: <20080131110017.GB11830@thorin> (Robert Millan's message of "Thu, 
+	31 Jan 2008 12:00:17 +0100")
+Message-ID: <87ve5agsh2.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <87d4riidid.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: PCI support
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Cc: christoph.anton.mitterer@physik.uni-muenchen.de
+Subject: Re: GRUB1 on USB-Stick
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,28 +47,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 11:07:58 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 11:09:47 -0000
 
-On Thu, Jan 31, 2008 at 09:51:38AM +0100, Marco Gerards wrote:
-> >
-> > grub_uint32_t
-> > grub_inl (grub_uint32_t *addr)
-> > {
-> >   return *addr;
-> > }
-> 
-> Nothing, except the missing volatile I guess.  This just isn't an IO
-> port.  So you can't use IO port 0x60 to access the keyboard or so.
-> But sure, we need an abstraction.
+Robert Millan <rmh@aybabtu.com> writes:
 
-AT keyboard is too arch-specific, but ATA and PCI aren't.  Anyway, I suppose
-it's no big deal as we can always move the code later.
+> On Thu, Jan 31, 2008 at 10:51:25AM +0100, Marco Gerards wrote:
+>> Christoph Anton Mitterer
+>> <christoph.anton.mitterer@physik.uni-muenchen.de> writes:
+>> 
+>> Hi,
+>> 
+>> [...]
+>> 
+>> > Note, that switching to grub2 is not really an option for me,... on
+>> > reason are still missing features in grub2 like password protection.
+>> 
+>> This list is about the development of GRUB 2.  Better send an email to
+>> bug-grub.
+>
+> Wait, isn't bug-grub for development of GRUB 2 too? :-)
 
--- 
-Robert Millan
+Perhaps (sigh ;), but also for GRUB Legacy), but this one certainly
+isn't about GRUB Legacy.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+--
+Marco
+
 
 
