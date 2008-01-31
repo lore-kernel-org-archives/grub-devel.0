@@ -1,47 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKeT6-0003XJ-11
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 13:49:00 -0500
+	id 1JKeu9-0004oF-2j
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 14:16:57 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKeT3-0003VC-Ea
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 13:48:57 -0500
+	id 1JKeu7-0004ml-7H
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:16:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKeT1-0003Te-Rp
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 13:48:56 -0500
+	id 1JKeu2-0004ku-8y
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:16:54 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKeT0-0003Tb-Ue
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 13:48:54 -0500
-Received: from smtp-vbr15.xs4all.nl ([194.109.24.35])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JKeT0-00065f-GV
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 13:48:54 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr15.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0VImrqJ098939
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 19:48:53 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKeu2-0004kp-4o
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:16:50 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKeu1-0003uE-RC
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:16:50 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKes1-0006qW-Ar
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:14:48 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JKepb-00076c-Vh
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:12:15 +0100
+Date: Thu, 31 Jan 2008 20:12:15 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080121210641.GC15119@thorin> <1200967864.32578.52.camel@dv>
-	<20080122140251.GB11484@thorin>
-	<20080122095543.tou1iwfz5woc08c4@webmail.spamcop.net>
-	<20080122151701.GB13487@thorin>
-	<20080123025100.kom2z5wm2o0okk40@webmail.spamcop.net>
-	<20080123091543.GC31675@thorin>
-	<20080123102219.ihmctn7ddcsk8ko0@webmail.spamcop.net>
-	<87ejc8cqjk.fsf@xs4all.nl> <1201116505.2134.0.camel@dv>
-	<20080131143549.GB18526@thorin> <1201799530.14129.4.camel@dv>
-	<87y7a5gaou.fsf@xs4all.nl> <1201802438.14129.30.camel@dv>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 31 Jan 2008 19:50:32 +0100
-In-Reply-To: <1201802438.14129.30.camel@dv> (Pavel Roskin's message of "Thu,
-	31 Jan 2008 13:00:38 -0500")
-Message-ID: <87tzktg77r.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080131191215.GA27276@thorin>
+References: <20080130232646.GA25637@nubol.oskuro.net>
+	<20080131105522.GD10889@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] memdisk + grub-mkrescue
+Content-Type: multipart/mixed; boundary="cWoXeonUoKmBZSoM"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20080131105522.GD10889@thorin>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: powerpc fixes
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,44 +52,224 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 18:48:58 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 19:16:55 -0000
 
-Pavel Roskin <proski@gnu.org> writes:
 
-> On Thu, 2008-01-31 at 18:35 +0100, Marco Gerards wrote:
->> Pavel Roskin <proski@gnu.org> writes:
->> 
->> > On Thu, 2008-01-31 at 15:35 +0100, Robert Millan wrote:
->> >> On Wed, Jan 23, 2008 at 02:28:25PM -0500, Pavel Roskin wrote:
->> >> > On Wed, 2008-01-23 at 20:03 +0100, Marco Gerards wrote:
->> >> > > > I see.  Considering that there is enough space on a CD, I'd go with
->> >> > > > universal images, if at all possible.
->> >> > > 
->> >> > > If you mean UDF, it is not supported (yet).
->> >> > 
->> >> > I mean Apple/CHRP/PREP.
->> >> 
->> >> Were you going to check this in?  I didn't see any problems with it, IIRC.
->> >
->> > Checked in with ChangeLog fixes suggested by Marco.
->> 
->> Not entirely, you missed this one:
->> 
->> "> * conf/powerpc-ieee1275.mk: Add grub-mkrescue support.
->> 
->> I guess you mean .rmk?  Please mention the changes you made."
->
-> I fixed that part.  It's "rmk" now.  And I don't understand what kind of
-> changes you want me to describe.  I don't see long descriptions for
-> changes in *.rmk files.
+--cWoXeonUoKmBZSoM
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-What do you mean?  Please check the latest changelog entries.  Changes
-are described in detail.  Like when you add a variable, which is what
-you did twice.  Can you please correct this, so the history is
-complete? :-)
+On Thu, Jan 31, 2008 at 11:55:22AM +0100, Robert Millan wrote:
+> > diff -Nuar grub2-1.95+20080128/conf/powerpc-ieee1275.mk buildd/grub2-1.95+20080128/conf/powerpc-ieee1275.mk
+> > --- grub2-1.95+20080128/conf/powerpc-ieee1275.mk	2008-01-27 22:44:02.000000000 +0000
+> > +++ buildd/grub2-1.95+20080128/conf/powerpc-ieee1275.mk	2008-01-30 22:45:59.000000000 +0000
 
---
-Marco
+This should handle the .rmk part of the problem.  It does also cleanup
+some things and get rid of unused variables.
 
+Please can you test?
+
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
+
+--cWoXeonUoKmBZSoM
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="fixdeps.diff"
+
+2008-01-31  Robert Millan  <rmh@aybabtu.com>
+
+	* conf/i386-efi.rmk (normal/execute.c_DEPENDENCIES): Move to the
+	top.
+	(normal/command.c_DEPENDENCIES): New variable.
+	(grub-emu_DEPENDENCIES, normal_mod_DEPENDENCIES): Remove variables.
+	* conf/i386-ieee1275.rmk: Likewise.
+	* conf/i386-linuxbios.rmk: Likewise.
+	* conf/i386-pc.rmk: Likewise.
+	* conf/sparc64-ieee1275.rmk: Likewise.
+	* conf/powerpc-ieee1275.rmk: Likewise.
+	(grub_emu_SOURCES): Add `fs/fshelp.c'.
+
+diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/i386-efi.rmk ./conf/i386-efi.rmk
+--- ../grub2/conf/i386-efi.rmk	2008-01-30 16:32:55.000000000 +0100
++++ ./conf/i386-efi.rmk	2008-01-31 16:56:45.000000000 +0100
+@@ -4,6 +4,10 @@ COMMON_ASFLAGS = -nostdinc -fno-builtin 
+ COMMON_CFLAGS = -fno-builtin -m32
+ COMMON_LDFLAGS = -melf_i386 -nostdlib
+ 
++# Used by various components.  These rules need to precede them.
++normal/execute.c_DEPENDENCIES = grub_script.tab.h
++normal/command.c_DEPENDENCIES = grub_script.tab.h
++
+ # Utilities.
+ bin_UTILITIES = grub-mkimage
+ sbin_UTILITIES = grub-mkdevicemap
+@@ -29,8 +33,6 @@ grub_mkdevicemap_SOURCES = util/grub-mkd
+ 
+ # For grub-emu.
+ util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
+-normal/execute.c_DEPENDENCIES = grub_script.tab.h
+-grub-emu_DEPENDENCIES = grub_script.tab.c
+ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c 	\
+ 	commands/configfile.c commands/help.c				\
+ 	commands/terminal.c commands/ls.c commands/test.c 		\
+@@ -99,7 +101,6 @@ kernel_syms.lst: $(addprefix include/gru
+ 	/bin/sh genkernsyms.sh $(filter %.h,$^) > $@ || (rm -f $@; exit 1)
+ 
+ # For normal.mod.
+-normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+ 	normal/completion.c normal/execute.c 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/i386-ieee1275.rmk ./conf/i386-ieee1275.rmk
+--- ../grub2/conf/i386-ieee1275.rmk	2008-01-30 16:32:55.000000000 +0100
++++ ./conf/i386-ieee1275.rmk	2008-01-31 16:55:57.000000000 +0100
+@@ -4,6 +4,10 @@ COMMON_ASFLAGS	= -m32 -nostdinc -fno-bui
+ COMMON_CFLAGS	= -ffreestanding -mrtd -mregparm=3
+ COMMON_LDFLAGS	= -nostdlib -static -lgcc
+ 
++# Used by various components.  These rules need to precede them.
++normal/execute.c_DEPENDENCIES = grub_script.tab.h
++normal/command.c_DEPENDENCIES = grub_script.tab.h
++
+ # Images.
+ pkglib_PROGRAMS = kernel.elf
+ 
+@@ -54,8 +58,6 @@ grub_mkdevicemap_SOURCES = util/grub-mkd
+ 
+ # For grub-emu.
+ util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
+-normal/execute.c_DEPENDENCIES = grub_script.tab.h
+-grub-emu_DEPENDENCIES = grub_script.tab.c
+ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c	\
+ 	commands/configfile.c commands/echo.c commands/help.c		\
+ 	commands/terminal.c commands/ls.c commands/test.c 		\
+@@ -93,7 +95,6 @@ pkglib_MODULES = normal.mod halt.mod reb
+ 	multiboot.mod _multiboot.mod serial.mod
+ 
+ # For normal.mod.
+-normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+ 	normal/completion.c normal/execute.c		 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/i386-linuxbios.rmk ./conf/i386-linuxbios.rmk
+--- ../grub2/conf/i386-linuxbios.rmk	2008-01-30 16:32:55.000000000 +0100
++++ ./conf/i386-linuxbios.rmk	2008-01-31 16:57:11.000000000 +0100
+@@ -4,6 +4,10 @@ COMMON_ASFLAGS	= -m32 -nostdinc -fno-bui
+ COMMON_CFLAGS	= -ffreestanding -mrtd -mregparm=3
+ COMMON_LDFLAGS	= -nostdlib -static -lgcc
+ 
++# Used by various components.  These rules need to precede them.
++normal/execute.c_DEPENDENCIES = grub_script.tab.h
++normal/command.c_DEPENDENCIES = grub_script.tab.h
++
+ # Images.
+ pkglib_PROGRAMS = kernel.elf
+ 
+@@ -53,8 +57,6 @@ grub_mkdevicemap_SOURCES = util/grub-mkd
+ 
+ # For grub-emu.
+ util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
+-normal/execute.c_DEPENDENCIES = grub_script.tab.h
+-grub-emu_DEPENDENCIES = grub_script.tab.c
+ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c	\
+ 	commands/configfile.c commands/echo.c commands/help.c		\
+ 	commands/terminal.c commands/ls.c commands/test.c 		\
+@@ -103,7 +105,6 @@ linux_mod_CFLAGS = $(COMMON_CFLAGS)
+ linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
+ # For normal.mod.
+-normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+ 	normal/completion.c normal/execute.c		 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/i386-pc.rmk ./conf/i386-pc.rmk
+--- ../grub2/conf/i386-pc.rmk	2008-01-30 16:32:56.000000000 +0100
++++ ./conf/i386-pc.rmk	2008-01-31 16:56:51.000000000 +0100
+@@ -89,8 +89,6 @@ grub_mkdevicemap_SOURCES = util/grub-mkd
+ 
+ # For grub-emu.
+ util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
+-normal/execute.c_DEPENDENCIES = grub_script.tab.h
+-grub-emu_DEPENDENCIES = grub_script.tab.c
+ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c	\
+ 	commands/configfile.c commands/echo.c commands/help.c		\
+ 	commands/terminal.c commands/ls.c commands/test.c 		\
+@@ -166,7 +164,6 @@ linux_mod_CFLAGS = $(COMMON_CFLAGS)
+ linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
+ # For normal.mod.
+-normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+ 	normal/completion.c normal/execute.c		 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/powerpc-ieee1275.rmk ./conf/powerpc-ieee1275.rmk
+--- ../grub2/conf/powerpc-ieee1275.rmk	2008-01-30 16:32:56.000000000 +0100
++++ ./conf/powerpc-ieee1275.rmk	2008-01-31 17:02:45.000000000 +0100
+@@ -5,6 +5,10 @@ COMMON_ASFLAGS = -nostdinc -D__ASSEMBLY_
+ COMMON_CFLAGS = -ffreestanding -msoft-float
+ COMMON_LDFLAGS += -nostdlib
+ 
++# Used by various components.  These rules need to precede them.
++normal/execute.c_DEPENDENCIES = grub_script.tab.h
++normal/command.c_DEPENDENCIES = grub_script.tab.h
++
+ # Images.
+ 
+ MOSTLYCLEANFILES += kernel_elf_symlist.c kernel_syms.lst
+@@ -41,8 +45,6 @@ grub_mkdevicemap_SOURCES = util/grub-mkd
+ 
+ # For grub-emu
+ util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
+-normal/execute.c_DEPENDENCIES = grub_script.tab.h
+-grub-emu_DEPENDENCIES = grub_script.tab.c
+ grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c 	\
+ 	commands/configfile.c commands/help.c				\
+ 	commands/search.c commands/terminal.c commands/test.c 		\
+@@ -59,7 +61,7 @@ grub_emu_SOURCES = commands/boot.c comma
+ 	kern/device.c kern/disk.c kern/dl.c kern/elf.c kern/env.c	\
+ 	kern/err.c kern/file.c kern/fs.c kern/loader.c kern/main.c	\
+ 	kern/misc.c kern/parser.c kern/partition.c kern/rescue.c	\
+-	kern/term.c							\
++	kern/term.c fs/fshelp.c						\
+ 	normal/arg.c normal/cmdline.c normal/command.c			\
+ 	normal/completion.c normal/execute.c		 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c 	\
+@@ -114,7 +116,6 @@ linux_mod_CFLAGS = $(COMMON_CFLAGS)
+ linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
+ # For normal.mod.
+-normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+ 	normal/completion.c normal/execute.c		 		\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/sparc64-ieee1275.rmk ./conf/sparc64-ieee1275.rmk
+--- ../grub2/conf/sparc64-ieee1275.rmk	2007-12-25 10:09:43.000000000 +0100
++++ ./conf/sparc64-ieee1275.rmk	2008-01-31 16:57:39.000000000 +0100
+@@ -5,6 +5,10 @@ COMMON_ASFLAGS = -nostdinc
+ COMMON_CFLAGS = -ggdb -ffreestanding -m64 -mno-app-regs
+ COMMON_LDFLAGS = -melf64_sparc -nostdlib
+ 
++# Used by various components.  These rules need to precede them.
++normal/execute.c_DEPENDENCIES = grub_script.tab.h
++normal/command.c_DEPENDENCIES = grub_script.tab.h
++
+ # Images.
+ 
+ MOSTLYCLEANFILES += kernel_elf_symlist.c kernel_syms.lst
+@@ -151,7 +155,6 @@ sfs_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ #linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
+ 
+ # For normal.mod.
+-normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
+ normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
+ 	normal/completion.c normal/execute.c				\
+ 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
+
+--cWoXeonUoKmBZSoM--
 
 
