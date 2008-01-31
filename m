@@ -1,47 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKby6-0004nI-Oq
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 11:08:50 -0500
+	id 1JKcib-0002Ok-Tg
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 11:56:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKby5-0004mH-L9
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:08:49 -0500
+	id 1JKciZ-0002LZ-JQ
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:56:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKby5-0004lf-1r
-	for Grub-devel@gnu.org; Thu, 31 Jan 2008 11:08:49 -0500
+	id 1JKciY-0002Ir-87
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:56:51 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKby4-0004lZ-LC
-	for Grub-devel@gnu.org; Thu, 31 Jan 2008 11:08:48 -0500
-Received: from smtp.prismnet.com ([209.198.128.91])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <pelliott@io.com>) id 1JKby4-00043k-DC
-	for Grub-devel@gnu.org; Thu, 31 Jan 2008 11:08:48 -0500
-Received: from hrnowl.io.com (206-224-83-42-dialup.io.com [206.224.83.42])
-	by smtp.prismnet.com (8.14.1/8.14.1) with ESMTP id m0VG8CIY091802
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
-	for <Grub-devel@gnu.org>; Thu, 31 Jan 2008 10:08:17 -0600 (CST)
-	(envelope-from pelliott@io.com)
-Received: from hrnowl.io.com (localhost [127.0.0.1])
-	by hrnowl.io.com (8.13.8/8.13.8/SuSE Linux 0.8) with ESMTP id
-	m0VG868D007004
-	for <Grub-devel@gnu.org>; Thu, 31 Jan 2008 10:08:06 -0600
-Received: (from pelliott@localhost)
-	by hrnowl.io.com (8.13.8/8.12.6/Submit) id m0VG86Pk007003
-	for Grub-devel@gnu.org; Thu, 31 Jan 2008 10:08:06 -0600
-Date: Thu, 31 Jan 2008 10:08:05 -0600
-From: Paul Elliott <pelliott@io.com>
-To: Grub-devel@gnu.org
-Message-ID: <20080131160805.GA6114@io.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKciY-0002Ih-0b
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:56:50 -0500
+Received: from spamproxy.conntrust.com ([200.162.222.11]
+	helo=srv001.conntrust.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKciW-0007Fz-Eq
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 11:56:49 -0500
+Received: (qmail 26689 invoked by uid 514); 31 Jan 2008 14:56:42 -0200
+Received: from 127.0.0.1 by srv001.conntrust.com (envelope-from
+	<gilberto@sistemafenix.com.br>,
+	uid 512) with qmail-scanner-1.25-st-qms 
+	(clamdscan: 0.91.2/5619. spamassassin: 3.2.3. perlscan: 1.25-st-qms. 
+	Clear:RC:1(127.0.0.1):. 
+	Processed in 0.411343 secs); 31 Jan 2008 16:56:42 -0000
+X-Antivirus-MYDOMAIN-Mail-From: gilberto@sistemafenix.com.br via
+	srv001.conntrust.com
+X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in
+	0.411343 secs Process 26682)
+Received: from unknown (HELO webmail.sistemafenix.com.br)
+	(gilberto@sistemafenix.com.br@127.0.0.1)
+	by srv001.conntrust.com with SMTP; 31 Jan 2008 14:56:41 -0200
+Received: from 201.21.145.69
+	(SquirrelMail authenticated user gilberto@sistemafenix.com.br)
+	by webmail.sistemafenix.com.br with HTTP;
+	Thu, 31 Jan 2008 14:56:41 -0200 (BRST)
+Message-ID: <62031.201.21.145.69.1201798601.squirrel@webmail.sistemafenix.com.br>
+In-Reply-To: <878x261f4j.fsf@ossystems.com.br>
+References: <62243.201.21.145.69.1201745077.squirrel@webmail.sistemafenix.com.br>
+	<878x261f4j.fsf@ossystems.com.br>
+Date: Thu, 31 Jan 2008 14:56:41 -0200 (BRST)
+From: gilberto@sistemafenix.com.br
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.4.5
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="x+6KMIRAuhnl3hBn"
-Content-Disposition: inline
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-Virus-Scanned: ClamAV version 0.91.2,
-	clamav-milter version 0.91.2 on smtp.prismnet.com
-X-Virus-Status: Clean
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
-Cc: 
-Subject: Does grub2 solve this problem I am having with grub1? RE: usbsticks.
+Content-Type: text/plain;charset=iso-8859-1
+Content-Transfer-Encoding: 8bit
+X-Priority: 3 (Normal)
+Importance: Normal
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Grub Change HELP***
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,56 +61,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 16:08:49 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 16:56:51 -0000
+
+Yes could be or to MBR too.
+
+Normal grub with modification with bellow.
+
+Gilberto
+
+> gilberto@sistemafenix.com.br writes:
+>
+>> I tried this code, but I have some errors, I define the variable but
+>> didn't resolve, the people of the clevo notebook make the especial BIOS
+>> to
+>> me,and I need get this value and make the logical comparation!!! Could
+>> you
+>> help me? Don't me alone with this problem. I already said before, If
+>> necessary I will pay, It's very important to my company resolve this
+>> situation. My time is over now.
+>
+> You want it to provide a boot on for the recover partition?
+>
+> --
+>         O T A V I O    S A L V A D O R
+> ---------------------------------------------
+>  E-mail: otavio@debian.org      UIN: 5906116
+>  GNU/Linux User: 239058     GPG ID: 49A5F855
+>  Home Page: http://otavio.ossystems.com.br
+> ---------------------------------------------
+> "Microsoft sells you Windows ... Linux gives
+>  you the whole house."
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
---x+6KMIRAuhnl3hBn
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-
-I am having this problem with grub1 and I wonder if grub2
-solves it.
-
-The problem is at the time I setup the grub system I do
-not know what device my usbstick will be on.
-
-To be explicit I am writting menu.lst for a grub
-booter on a usbstick and I do not know what to
-put for X in the following statement:
-
-root (hdX,0)
-
-
-The usb stick will be used on many different computers
-with different number of hard drives. Therefore X
-actually varries.
-
-Is there a solution for this in grub2? That is in writting
-the equivalent of menu.lst for grub2, is there a way to
-specify "the device that my menu.lst and my stage files
-are on" without knowing in advance where that will be?
-
-If so, how would one do this in grub2?
-
---=20
-Paul Elliott                       1(512)837-1096
-pelliott@io.com                    PMB 181, 11900 Metric Blvd Suite J
-http://www.io.com/~pelliott/pme/   Austin TX 78758-3117
-
---x+6KMIRAuhnl3hBn
-Content-Type: application/pgp-signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.5 (GNU/Linux)
-
-iD8DBQFHofJliv9zpDRc3ZkRAhB+AKCVXSGqcf63BX+vq5Bxc7aRd39hVACgotXE
-3rlQA98cah4REm+Yp/1iFKg=
-=/005
------END PGP SIGNATURE-----
-
---x+6KMIRAuhnl3hBn--
 
 
