@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKXRM-0002z7-JX
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 06:18:44 -0500
+	id 1JKXbT-0001Ht-HE
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 06:29:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKXRK-0002y4-D7
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:18:42 -0500
+	id 1JKXbP-0001BV-3B
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:29:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKXRI-0002xd-Np
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:18:41 -0500
+	id 1JKXbE-0000w3-T9
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:28:58 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKXRI-0002xT-ER
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:18:40 -0500
-Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKXbE-0000va-FA
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:28:56 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JKXRI-0000zV-HD
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:18:40 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m0VBIYd8071259
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 12:18:39 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	(envelope-from <okuji@enbug.org>) id 1JKXbD-0003WM-I4
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:28:55 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id E87613EB27
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 12:35:28 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1201772455.3262.5.camel@etppc19> <878x26iaqq.fsf@xs4all.nl>
-	<1201773712.3262.8.camel@etppc19> <20080131110123.GC11830@thorin>
-	<1201777936.3262.12.camel@etppc19>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 31 Jan 2008 12:20:13 +0100
-In-Reply-To: <1201777936.3262.12.camel@etppc19> (Christoph Anton Mitterer's
-	message of "Thu, 31 Jan 2008 12:12:16 +0100")
-Message-ID: <87odb2gs2a.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Date: Thu, 31 Jan 2008 12:28:50 +0100
+User-Agent: KMail/1.9.4
+References: <1201769188.10303.21.camel@solid.paris.klabs.be>
+In-Reply-To: <1201769188.10303.21.camel@solid.paris.klabs.be>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: GRUB1 on USB-Stick
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200801311228.51594.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: Docs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,20 +44,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 11:18:42 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 11:29:10 -0000
 
-Christoph Anton Mitterer
-<christoph.anton.mitterer@physik.uni-muenchen.de> writes:
+On Thursday 31 January 2008 09:46, Franklin PIAT wrote:
+> After some thoughts, I'll release the documentation[1] I wrote, with
+> copyright assignments to FSF, Dual licensed under GPL+GFDL.
 
-> On Thu, 2008-01-31 at 12:01 +0100, Robert Millan wrote:
->> If you're not sure, why don't you try it?
-> ;) anyway... there's still the missing password protection :-P
-> When will this be added to grub2?
+Thank you very much.
 
-Soon.
+> I wish I could have left it on a Wiki, then do docbook/xml export, then
+> converting it to info+manpages...
+>
+> * But I guess it won't be possible if we need copyright assignments
+>   from contributors (although I think it might be possible to make some
+>   group based ACLs in Moinmoin wiki).
 
---
-Marco
+I (or maybe Marco as well?) can set up an ACL, if you wish.
 
+> * What do you think about maintaining the documentation in docbook
+>   then converting it to texinfo ? Would it fit FSF Coding style ?
+
+Docbook is acceptable. In fact, it is used in some projects in GNU (such as 
+GNOME, IIRC).
+
+But I think the problem is mostly the reusability. I believe that we can reuse 
+several parts of the GRUB manual (for GRUB Legacy) as they are, and this is 
+in texinfo format.
+
+>   I've had a deeper look at Texinfo : The specification are larger
+>   that html (i don't have the time to learn it)... And I haven't
+>   fount authoring tool, etc...
+
+It looks big, only because the texinfo manual contains a lot of examples. In 
+reality, much smaller than the Docbook spec. And, you know, HTML does not 
+specify printing.
+
+Anyway, the best way of using texinfo is to start from examples. In our case, 
+you can copy the manual from GRUB Legacy, and tweak it. FYI, Emacs supports 
+texinfo very well.
+
+Okuji
 
 
