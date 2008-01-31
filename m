@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKhPb-0006DS-Iv
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 16:57:35 -0500
+	id 1JKhm3-0001vc-5i
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 17:20:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKhPZ-0006D7-Tq
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 16:57:33 -0500
+	id 1JKhm1-0001vF-Ub
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:20:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKhPY-0006Ce-12
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 16:57:32 -0500
+	id 1JKhm0-0001u8-6B
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:20:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKhPX-0006CY-IU
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 16:57:31 -0500
-Received: from flatline.sindominio.net ([82.144.4.26])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1JKhPW-0002z9-NT
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 16:57:31 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id C0D15A0071EF
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 22:57:21 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id JbviaiQqLHx6 for <grub-devel@gnu.org>;
-	Thu, 31 Jan 2008 22:57:21 +0100 (CET)
-Received: from nubol.oskuro.net (17.pool85-52-167.static.orange.es
-	[85.52.167.17])
-	by flatline.sindominio.net (Postfix) with ESMTP id 25FBBA0D2C66
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 22:57:16 +0100 (CET)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id 6F6CA3AED85; Thu, 31 Jan 2008 22:57:12 +0100 (CET)
-Date: Thu, 31 Jan 2008 22:57:12 +0100
-From: Jordi Mallach <jordi@gnu.org>
-To: grub-devel@gnu.org
-Message-ID: <20080131215712.GA16531@nubol.oskuro.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKhm0-0001tw-38
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:20:44 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKhlz-0007IA-R3
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 17:20:43 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKhlx-0007H6-8t
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 23:20:42 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JKhkG-0005gQ-Lb
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 23:18:56 +0100
+Date: Thu, 31 Jan 2008 23:18:56 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080131221856.GA21803@thorin>
+References: <61125.201.21.145.69.1201816431.squirrel@webmail.sistemafenix.com.br>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: OF device names and util/biosdisk.c
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <61125.201.21.145.69.1201816431.squirrel@webmail.sistemafenix.com.br>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: who want money????
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,31 +51,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 21:57:34 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 22:20:46 -0000
 
-jordi@horta:~$ sudo grub-mkdevicemap --device-map=3D/dev/stdout
-(hd)	/dev/hda
+On Thu, Jan 31, 2008 at 07:53:51PM -0200, gilberto@sistemafenix.com.br wrote:
+> 
+> I don't know the code of the GRUB I need instructions to find the things
+> there.My objective is simply I need take the value of the adreess memory
+> 0x000ffa17 and make a verication with this value is 0x01 or not!! After
+> that I will load the menu.lst or menu2.lst, I need make only this, but
+> anybody answer my question. It's urgent. I necessary I will pay or not.
+> Depend of you!
 
-However, grub-probe totally doesn't like the lack of drive number:
-jordi@horta:~$ sudo grub-probe /boot/grub=20
-grub-probe: error: /boot/grub/device.map:1: Bad device name
+I think I told you.  What's the problem?
 
-If I edit my device.map and add a drive number, say hd0:
+-- 
+Robert Millan
 
-jordi@horta:~$ sudo grub-probe /boot/grub
-hfs
-
-util/biosdisk.c assumes:
-
-      if (drive < 0 || drive >=3D (int) (sizeof (map) / sizeof (map[0])))
-        show_error ("Bad device name");
-
-Can this be ifndef GRUB_MACHINE_PCBIOS'd?
-
-Jordi
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
