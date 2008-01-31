@@ -1,38 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKXqn-00085o-QB
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 06:45:01 -0500
+	id 1JKY8K-00028k-Vz
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 07:03:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKXqa-00081m-H5
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:44:49 -0500
+	id 1JKY8J-00027Z-S8
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 07:03:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKXqR-0007rW-Ea
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:44:41 -0500
+	id 1JKY8F-00022a-4x
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 07:03:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKXqM-0007eZ-V0
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:44:37 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JKXk3-0005ed-9d
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 06:38:03 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 8DE653EB27
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 12:44:37 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 31 Jan 2008 12:38:01 +0100
-User-Agent: KMail/1.9.4
-References: <20080128090910.GC13368@thorin> <1201733294.8103.67.camel@dv>
-	<20080131104759.GA10889@thorin>
-In-Reply-To: <20080131104759.GA10889@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKY8E-00022Q-WD
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 07:03:03 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKY8F-0004ZM-3S
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 07:03:03 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JKY7k-00065c-Nb; Thu, 31 Jan 2008 13:02:33 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JKY4F-0003f3-FG; Thu, 31 Jan 2008 12:58:55 +0100
+Date: Thu, 31 Jan 2008 12:58:55 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: Fabian Greffrath <greffrath@leat.rub.de>
+Message-ID: <20080131115855.GA13960@thorin>
+References: <479450A9.90601@leat.rub.de> <20080121112448.GD7378@thorin>
+	<47948422.8000208@leat.rub.de> <20080121121828.GA9244@thorin>
+	<4795B435.20102@leat.rub.de> <20080122124642.GC2017@thorin>
+	<4795EC4D.5020207@leat.rub.de> <47A05477.5030300@leat.rub.de>
+	<20080130194854.GA2143@thorin> <47A1877D.7020009@leat.rub.de>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Message-Id: <200801311238.01385.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: GRUB_MOD_GAP for non-ieee1275 ELF platforms
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <47A1877D.7020009@leat.rub.de>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: The development of GRUB 2 <grub-devel@gnu.org>, 462218@bugs.debian.org,
+	Otavio Salvador <otavio@debian.org>
+Subject: Re: Bug#461442: detection of other OSes in update-grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,18 +57,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 11:44:54 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 12:03:08 -0000
 
-On Thursday 31 January 2008 11:47, Robert Millan wrote:
-> > It would be nice to have some linker trick to tell the code about the
-> > prelinked modules.  That could make grub-mkimage a very thin wrapper
-> > around "ld -r", perhaps written as a shell script.
->
-> Sure it would.  Shouldn't be too hard, geninit.sh does half of what you
-> want already.
+On Thu, Jan 31, 2008 at 09:31:57AM +0100, Fabian Greffrath wrote:
+> Robert Millan schrieb:
+> >Suggestions?
+> 
+> For the time being I could duplicate the convert() function from 
+> Debian's grub-installer to convert the device names.
+> 
+> However, I believe that there are plenty of cases in which you could use 
+> a generic device name conversion tool...
 
-What does it mean? Do you want to use ld from grub-mkimage?
+Sorry, I got confused.  The generic linux-device / grub-drive conversion tool
+is no problem.  I think it's fine to add it.
 
-Okuji
+The problem is if you need grub-probe to work with an input different than
+a filesystem path.
+
+If you want the former, feel free to send a patch to grub-devel.  For the
+latter, look at my questions and send some feedback.
+
+Or, if nobody wants to send feedback, I guess I'll have to propose something
+myself.  But I prefer if this is discussed (given that we have time).
+
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
