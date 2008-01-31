@@ -1,45 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKeu9-0004oF-2j
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 14:16:57 -0500
+	id 1JKfGt-0003Qq-Ez
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 14:40:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKeu7-0004ml-7H
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:16:55 -0500
+	id 1JKfGr-0003OY-2b
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:40:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKeu2-0004ku-8y
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:16:54 -0500
+	id 1JKfGp-0003NA-CK
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:40:23 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKeu2-0004kp-4o
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:16:50 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JKeu1-0003uE-RC
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:16:50 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JKes1-0006qW-Ar
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:14:48 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JKepb-00076c-Vh
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:12:15 +0100
-Date: Thu, 31 Jan 2008 20:12:15 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080131191215.GA27276@thorin>
-References: <20080130232646.GA25637@nubol.oskuro.net>
-	<20080131105522.GD10889@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKfGp-0003My-8A
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:40:23 -0500
+Received: from wx-out-0506.google.com ([66.249.82.229])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JKfGp-0000yf-0f
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 14:40:23 -0500
+Received: by wx-out-0506.google.com with SMTP id s7so823996wxc.24
+	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 11:40:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=v1D5a7CpauzCfHaAwsuvWwwZn730C/xzBlsHBI+OkTc=;
+	b=yBi8BhI43d1XCZN8p2XwK9+FCSBDcFQAhP4/EhMGG56g9A+393YHMP8PpznU3UiACtdzlTyBK8sCoUMsxiKwZv7zHqf/TcOTVIAYaoZwikmSvCLPfSeNTH+BD87Yx/4NUcxVcW3uNE7RKpjqqvit1pGEOyBYTV9eLGHmE5FwbKA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=JpkyAwvHQU7NptHkShc8JjnGSnox9V68in7Lg5yv5LVEbnffFCacjLbfwD1EXC19Jgr54ab3j2H8s19xKZL7xvL+zxB7UlqQK+nPbVw13iuLmNrc4vA8cqrCxdeFcvFv9Vb0qfRaII7HcCkgaHMwL61Nd66uD/LMYY0LKL4NIgo=
+Received: by 10.110.11.10 with SMTP id 10mr1457739tik.44.1201808420188;
+	Thu, 31 Jan 2008 11:40:20 -0800 (PST)
+Received: by 10.110.31.8 with HTTP; Thu, 31 Jan 2008 11:40:20 -0800 (PST)
+Message-ID: <ca0f59980801311140x669d2e91p629ad46483684f1e@mail.gmail.com>
+Date: Fri, 1 Feb 2008 03:40:20 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="cWoXeonUoKmBZSoM"
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080131105522.GD10889@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: powerpc fixes
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: [PATCH] btree support in xfs driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,224 +48,282 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 19:16:55 -0000
+X-List-Received-Date: Thu, 31 Jan 2008 19:40:25 -0000
+
+Hi,
+
+I add btree support for the xfs driver, and fix a few bugs. Now i' m
+able to list a directory of over 5000 files, please test it.
 
 
---cWoXeonUoKmBZSoM
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+2008-02-01  Bean  <bean123ch@gmail.com>
+	
+	* fs/xfs.h (grub_xfs_sblock): New member log2_dirblk.
+	(grub_xfs_btree_node): New structure.
+	(grub_xfs_btree_root): New structure.
+	(grub_xfs_inode): New member nblocks, extsize, nextents and btree.
+	(GRUB_XFS_EXTENT_OFFSET): Use exts instead of inode->data.extents.
+	(GRUB_XFS_EXTENT_BLOCK): Likewise.
+	(GRUB_XFS_EXTENT_SIZE): Likewise.
+	(grub_xfs_read_block): Support btree format type.
+	(grub_xfs_iterate_dir): Use regparm(1) attribute in call_hook.
+	Use directory block as basic unit.
 
-On Thu, Jan 31, 2008 at 11:55:22AM +0100, Robert Millan wrote:
-> > diff -Nuar grub2-1.95+20080128/conf/powerpc-ieee1275.mk buildd/grub2-1.95+20080128/conf/powerpc-ieee1275.mk
-> > --- grub2-1.95+20080128/conf/powerpc-ieee1275.mk	2008-01-27 22:44:02.000000000 +0000
-> > +++ buildd/grub2-1.95+20080128/conf/powerpc-ieee1275.mk	2008-01-30 22:45:59.000000000 +0000
+diff --git a/fs/xfs.c b/fs/xfs.c
+index b3154c7..fc5dc04 100644
+--- a/fs/xfs.c
++++ b/fs/xfs.c
+@@ -47,6 +46,8 @@ struct grub_xfs_sblock
+   grub_uint8_t unused4[2];
+   grub_uint8_t log2_inop;
+   grub_uint8_t log2_agblk;
++  grub_uint8_t unused5[67];
++  grub_uint8_t log2_dirblk;
+ } __attribute__ ((packed));
 
-This should handle the .rmk part of the problem.  It does also cleanup
-some things and get rid of unused variables.
+ struct grub_xfs_dir_header
+@@ -72,6 +73,23 @@ struct grub_xfs_dir2_entry
 
-Please can you test?
+ typedef grub_uint32_t grub_xfs_extent[4];
+
++struct grub_xfs_btree_node
++{
++  grub_uint8_t magic[4];
++  grub_uint16_t level;
++  grub_uint16_t numrecs;
++  grub_uint64_t left;
++  grub_uint64_t right;
++  grub_uint64_t keys[1];
++}  __attribute__ ((packed));
++
++struct grub_xfs_btree_root
++{
++  grub_uint16_t level;
++  grub_uint16_t numrecs;
++  grub_uint64_t keys[1];
++}  __attribute__ ((packed));
++
+ struct grub_xfs_inode
+ {
+   grub_uint8_t magic[2];
+@@ -80,7 +98,10 @@ struct grub_xfs_inode
+   grub_uint8_t format;
+   grub_uint8_t unused2[50];
+   grub_uint64_t size;
+-  grub_uint8_t unused3[36];
++  grub_uint64_t nblocks;
++  grub_uint32_t extsize;
++  grub_uint32_t nextents;
++  grub_uint8_t unused3[20];
+   union
+   {
+     char raw[156];
+@@ -90,6 +111,7 @@ struct grub_xfs_inode
+       struct grub_xfs_dir_entry direntry[1];
+     } dir;
+     grub_xfs_extent extents[XFS_INODE_EXTENTS];
++    struct grub_xfs_btree_root btree;
+   } data __attribute__ ((packed));
+ } __attribute__ ((packed));
+
+@@ -138,18 +160,18 @@ static grub_dl_t my_mod;
+ #define GRUB_XFS_INO_AG(data,ino)		\
+   (grub_be_to_cpu64 (ino) >> GRUB_XFS_INO_AGBITS (data))
+
+-#define GRUB_XFS_EXTENT_OFFSET(inode,ex) \
+-	((grub_be_to_cpu32 ((inode)->data.extents[ex][0]) & ~(1 << 31)) << 23 \
+-	| grub_be_to_cpu32 ((inode)->data.extents[ex][1]) >> 9)
++#define GRUB_XFS_EXTENT_OFFSET(exts,ex) \
++	((grub_be_to_cpu32 (exts[ex][0]) & ~(1 << 31)) << 23 \
++	| grub_be_to_cpu32 (exts[ex][1]) >> 9)
+
+-#define GRUB_XFS_EXTENT_BLOCK(inode,ex)		\
+-  ((grub_uint64_t) (grub_be_to_cpu32 ((inode)->data.extents[ex][1]) \
++#define GRUB_XFS_EXTENT_BLOCK(exts,ex)		\
++  ((grub_uint64_t) (grub_be_to_cpu32 (exts[ex][1]) \
+ 	  	  & (~255)) << 43 \
+-   | (grub_uint64_t) grub_be_to_cpu32 ((inode)->data.extents[ex][2]) << 11 \
+-   | grub_be_to_cpu32 ((inode)->data.extents[ex][3]) >> 21)
++   | (grub_uint64_t) grub_be_to_cpu32 (exts[ex][2]) << 11 \
++   | grub_be_to_cpu32 (exts[ex][3]) >> 21)
+
+-#define GRUB_XFS_EXTENT_SIZE(inode,ex)		\
+-  (grub_be_to_cpu32 ((inode)->data.extents[ex][3]) & ((1 << 20) - 1))
++#define GRUB_XFS_EXTENT_SIZE(exts,ex)		\
++  (grub_be_to_cpu32 (exts[ex][3]) & ((1 << 20) - 1))
+
+ #define GRUB_XFS_ROUND_TO_DIRENT(pos)	((((pos) + 8 - 1) / 8) * 8)
+ #define GRUB_XFS_NEXT_DIRENT(pos,len)		\
+@@ -200,9 +221,60 @@ grub_xfs_read_inode (struct grub_xfs_data *data,
+grub_uint64_t ino,
+ static int
+ grub_xfs_read_block (grub_fshelp_node_t node, int fileblock)
+ {
+-  int ex;
++  struct grub_xfs_btree_node *leaf = 0;
++  int ex, nrec;
++  grub_xfs_extent *exts;
++
++  if (node->inode.format == XFS_INODE_FORMAT_BTREE)
++    {
++      grub_uint64_t *keys;
++
++      leaf = grub_malloc (node->data->sblock.bsize);
++      if (leaf == 0)
++        return 0;
++
++      nrec = grub_be_to_cpu16 (node->inode.data.btree.numrecs);
++      keys = &node->inode.data.btree.keys[0];
++      do
++        {
++          int i;
++
++          for (i = 0; i < nrec; i++)
++            {
++              if ((grub_uint64_t) fileblock >= grub_be_to_cpu64 (keys[i]))
++                break;
++            }
+
+-  if (node->inode.format != XFS_INODE_FORMAT_EXT)
++          /* Not found, it's a sparse block.  */
++          if (i == nrec)
++            {
++              grub_free (leaf);
++              return 0;
++            }
++
++          if (grub_disk_read(node->data->disk,
++                             grub_be_to_cpu64(keys[i +
+XFS_INODE_EXTENTS]) << (node->data->sblock.log2_bsize -
+GRUB_DISK_SECTOR_BITS),
++                             0, node->data->sblock.bsize, (char *) leaf))
++            return 0;
++
++          if (grub_strncmp ((char *) leaf->magic, "BMAP", 4))
++            {
++              grub_free (leaf);
++              grub_error (GRUB_ERR_BAD_FS, "not a correct XFS BMAP node.\n");
++              return 0;
++            }
++
++          nrec = grub_be_to_cpu16 (leaf->numrecs);
++          keys = &leaf->keys[0];
++        } while (leaf->level);
++      exts = (grub_xfs_extent *) keys;
++    }
++  else if (node->inode.format == XFS_INODE_FORMAT_EXT)
++    {
++      nrec = grub_be_to_cpu32 (node->inode.nextents);
++      exts = &node->inode.data.extents[0];
++    }
++  else
+     {
+       grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+ 		  "xfs does not support inode format %d yet",
+@@ -212,22 +284,23 @@ grub_xfs_read_block (grub_fshelp_node_t node,
+int fileblock)
+
+   /* Iterate over each extent to figure out which extent has
+      the block we are looking for.  */
+-  for (ex = 0; ex < XFS_INODE_EXTENTS; ex++)
++  for (ex = 0; ex < nrec; ex++)
+     {
+-      grub_uint64_t start = GRUB_XFS_EXTENT_BLOCK (&node->inode, ex);
+-      int offset = GRUB_XFS_EXTENT_OFFSET (&node->inode, ex);
+-      int size = GRUB_XFS_EXTENT_SIZE (&node->inode, ex);
+-
+-      unsigned int ag = start >> node->data->sblock.log2_agblk;
+-      unsigned int block = start & ((1 << node->data->sblock.log2_agblk) - 1);
++      grub_uint64_t start = GRUB_XFS_EXTENT_BLOCK (exts, ex);
++      int offset = GRUB_XFS_EXTENT_OFFSET (exts, ex);
++      int size = GRUB_XFS_EXTENT_SIZE (exts, ex);
+
+       if (fileblock < offset + size)
+-	return (fileblock - offset + block) + ag * node->data->agsize;
++        {
++          if (leaf)
++            grub_free (leaf);
++          return (fileblock - offset + start);
++        }
+     }
+
+-  grub_error (GRUB_ERR_FILE_READ_ERROR,
+-	      "xfs block %d for inode %d is not in an extent.\n",
+-	      fileblock, grub_be_to_cpu64 (node->ino));
++  if (leaf)
++    grub_free (leaf);
++
+   return 0;
+ }
+
+@@ -306,9 +379,9 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 				grub_fshelp_node_t node))
+ {
+   struct grub_fshelp_node *diro = (struct grub_fshelp_node *) dir;
+-  auto int call_hook (grub_uint64_t ino, char *filename);
++  auto int __attribute__ ((regparm(1))) call_hook (grub_uint64_t ino,
+char *filename);
+
+-  int call_hook (grub_uint64_t ino, char *filename)
++  int __attribute__ ((regparm(1))) call_hook (grub_uint64_t ino, char
+*filename)
+     {
+       struct grub_fshelp_node *fdiro;
+
+@@ -393,38 +466,42 @@ grub_xfs_iterate_dir (grub_fshelp_node_t dir,
+ 	grub_ssize_t numread;
+ 	char *dirblock;
+ 	grub_uint64_t blk;
++        int dirblk_size, dirblk_log2;
+
+-	dirblock = grub_malloc (dir->data->bsize);
++        dirblk_log2 = dir->data->sblock.log2_bsize +
+dir->data->sblock.log2_dirblk;
++        dirblk_size = 1 << dirblk_log2;
++
++	dirblock = grub_malloc (dirblk_size);
+ 	if (! dirblock)
+ 	  return 0;
+
+ 	/* Iterate over every block the directory has.  */
+ 	for (blk = 0;
+ 	     blk < (grub_be_to_cpu64 (dir->inode.size)
+-		    >> dir->data->sblock.log2_bsize);
++		    >> dirblk_log2);
+ 	     blk++)
+ 	  {
+ 	    /* The header is skipped, the first direntry is stored
+ 	       from byte 16.  */
+ 	    int pos = 16;
+ 	    int entries;
+-	    int tail_start = (dir->data->bsize
++	    int tail_start = (dirblk_size
+ 			      - sizeof (struct grub_xfs_dirblock_tail));
+
+ 	    struct grub_xfs_dirblock_tail *tail;
+ 	    tail = (struct grub_xfs_dirblock_tail *) &dirblock[tail_start];
+
+ 	    numread = grub_xfs_read_file (dir, 0,
+-					  blk << dir->data->sblock.log2_bsize,
+-					  dir->data->bsize, dirblock);
+-	    if (numread != dir->data->bsize)
++					  blk << dirblk_log2,
++					  dirblk_size, dirblock);
++	    if (numread != dirblk_size)
+ 	      return 0;
+
+ 	    entries = (grub_be_to_cpu32 (tail->leaf_count)
+ 		       - grub_be_to_cpu32 (tail->leaf_stale));
+
+ 	    /* Iterate over all entries within this block.  */
+-	    while (pos < (dir->data->bsize
++	    while (pos < (dirblk_size
+ 			  - (int) sizeof (struct grub_xfs_dir2_entry)))
+ 	      {
+ 		struct grub_xfs_dir2_entry *direntry;
+
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
-
---cWoXeonUoKmBZSoM
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="fixdeps.diff"
-
-2008-01-31  Robert Millan  <rmh@aybabtu.com>
-
-	* conf/i386-efi.rmk (normal/execute.c_DEPENDENCIES): Move to the
-	top.
-	(normal/command.c_DEPENDENCIES): New variable.
-	(grub-emu_DEPENDENCIES, normal_mod_DEPENDENCIES): Remove variables.
-	* conf/i386-ieee1275.rmk: Likewise.
-	* conf/i386-linuxbios.rmk: Likewise.
-	* conf/i386-pc.rmk: Likewise.
-	* conf/sparc64-ieee1275.rmk: Likewise.
-	* conf/powerpc-ieee1275.rmk: Likewise.
-	(grub_emu_SOURCES): Add `fs/fshelp.c'.
-
-diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/i386-efi.rmk ./conf/i386-efi.rmk
---- ../grub2/conf/i386-efi.rmk	2008-01-30 16:32:55.000000000 +0100
-+++ ./conf/i386-efi.rmk	2008-01-31 16:56:45.000000000 +0100
-@@ -4,6 +4,10 @@ COMMON_ASFLAGS = -nostdinc -fno-builtin 
- COMMON_CFLAGS = -fno-builtin -m32
- COMMON_LDFLAGS = -melf_i386 -nostdlib
- 
-+# Used by various components.  These rules need to precede them.
-+normal/execute.c_DEPENDENCIES = grub_script.tab.h
-+normal/command.c_DEPENDENCIES = grub_script.tab.h
-+
- # Utilities.
- bin_UTILITIES = grub-mkimage
- sbin_UTILITIES = grub-mkdevicemap
-@@ -29,8 +33,6 @@ grub_mkdevicemap_SOURCES = util/grub-mkd
- 
- # For grub-emu.
- util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
--normal/execute.c_DEPENDENCIES = grub_script.tab.h
--grub-emu_DEPENDENCIES = grub_script.tab.c
- grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c 	\
- 	commands/configfile.c commands/help.c				\
- 	commands/terminal.c commands/ls.c commands/test.c 		\
-@@ -99,7 +101,6 @@ kernel_syms.lst: $(addprefix include/gru
- 	/bin/sh genkernsyms.sh $(filter %.h,$^) > $@ || (rm -f $@; exit 1)
- 
- # For normal.mod.
--normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
- normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
- 	normal/completion.c normal/execute.c 		\
- 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
-diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/i386-ieee1275.rmk ./conf/i386-ieee1275.rmk
---- ../grub2/conf/i386-ieee1275.rmk	2008-01-30 16:32:55.000000000 +0100
-+++ ./conf/i386-ieee1275.rmk	2008-01-31 16:55:57.000000000 +0100
-@@ -4,6 +4,10 @@ COMMON_ASFLAGS	= -m32 -nostdinc -fno-bui
- COMMON_CFLAGS	= -ffreestanding -mrtd -mregparm=3
- COMMON_LDFLAGS	= -nostdlib -static -lgcc
- 
-+# Used by various components.  These rules need to precede them.
-+normal/execute.c_DEPENDENCIES = grub_script.tab.h
-+normal/command.c_DEPENDENCIES = grub_script.tab.h
-+
- # Images.
- pkglib_PROGRAMS = kernel.elf
- 
-@@ -54,8 +58,6 @@ grub_mkdevicemap_SOURCES = util/grub-mkd
- 
- # For grub-emu.
- util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
--normal/execute.c_DEPENDENCIES = grub_script.tab.h
--grub-emu_DEPENDENCIES = grub_script.tab.c
- grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c	\
- 	commands/configfile.c commands/echo.c commands/help.c		\
- 	commands/terminal.c commands/ls.c commands/test.c 		\
-@@ -93,7 +95,6 @@ pkglib_MODULES = normal.mod halt.mod reb
- 	multiboot.mod _multiboot.mod serial.mod
- 
- # For normal.mod.
--normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
- normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
- 	normal/completion.c normal/execute.c		 		\
- 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
-diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/i386-linuxbios.rmk ./conf/i386-linuxbios.rmk
---- ../grub2/conf/i386-linuxbios.rmk	2008-01-30 16:32:55.000000000 +0100
-+++ ./conf/i386-linuxbios.rmk	2008-01-31 16:57:11.000000000 +0100
-@@ -4,6 +4,10 @@ COMMON_ASFLAGS	= -m32 -nostdinc -fno-bui
- COMMON_CFLAGS	= -ffreestanding -mrtd -mregparm=3
- COMMON_LDFLAGS	= -nostdlib -static -lgcc
- 
-+# Used by various components.  These rules need to precede them.
-+normal/execute.c_DEPENDENCIES = grub_script.tab.h
-+normal/command.c_DEPENDENCIES = grub_script.tab.h
-+
- # Images.
- pkglib_PROGRAMS = kernel.elf
- 
-@@ -53,8 +57,6 @@ grub_mkdevicemap_SOURCES = util/grub-mkd
- 
- # For grub-emu.
- util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
--normal/execute.c_DEPENDENCIES = grub_script.tab.h
--grub-emu_DEPENDENCIES = grub_script.tab.c
- grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c	\
- 	commands/configfile.c commands/echo.c commands/help.c		\
- 	commands/terminal.c commands/ls.c commands/test.c 		\
-@@ -103,7 +105,6 @@ linux_mod_CFLAGS = $(COMMON_CFLAGS)
- linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For normal.mod.
--normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
- normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
- 	normal/completion.c normal/execute.c		 		\
- 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
-diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/i386-pc.rmk ./conf/i386-pc.rmk
---- ../grub2/conf/i386-pc.rmk	2008-01-30 16:32:56.000000000 +0100
-+++ ./conf/i386-pc.rmk	2008-01-31 16:56:51.000000000 +0100
-@@ -89,8 +89,6 @@ grub_mkdevicemap_SOURCES = util/grub-mkd
- 
- # For grub-emu.
- util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
--normal/execute.c_DEPENDENCIES = grub_script.tab.h
--grub-emu_DEPENDENCIES = grub_script.tab.c
- grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c	\
- 	commands/configfile.c commands/echo.c commands/help.c		\
- 	commands/terminal.c commands/ls.c commands/test.c 		\
-@@ -166,7 +164,6 @@ linux_mod_CFLAGS = $(COMMON_CFLAGS)
- linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For normal.mod.
--normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
- normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
- 	normal/completion.c normal/execute.c		 		\
- 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
-diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/powerpc-ieee1275.rmk ./conf/powerpc-ieee1275.rmk
---- ../grub2/conf/powerpc-ieee1275.rmk	2008-01-30 16:32:56.000000000 +0100
-+++ ./conf/powerpc-ieee1275.rmk	2008-01-31 17:02:45.000000000 +0100
-@@ -5,6 +5,10 @@ COMMON_ASFLAGS = -nostdinc -D__ASSEMBLY_
- COMMON_CFLAGS = -ffreestanding -msoft-float
- COMMON_LDFLAGS += -nostdlib
- 
-+# Used by various components.  These rules need to precede them.
-+normal/execute.c_DEPENDENCIES = grub_script.tab.h
-+normal/command.c_DEPENDENCIES = grub_script.tab.h
-+
- # Images.
- 
- MOSTLYCLEANFILES += kernel_elf_symlist.c kernel_syms.lst
-@@ -41,8 +45,6 @@ grub_mkdevicemap_SOURCES = util/grub-mkd
- 
- # For grub-emu
- util/grub-emu.c_DEPENDENCIES = grub_emu_init.h
--normal/execute.c_DEPENDENCIES = grub_script.tab.h
--grub-emu_DEPENDENCIES = grub_script.tab.c
- grub_emu_SOURCES = commands/boot.c commands/cat.c commands/cmp.c 	\
- 	commands/configfile.c commands/help.c				\
- 	commands/search.c commands/terminal.c commands/test.c 		\
-@@ -59,7 +61,7 @@ grub_emu_SOURCES = commands/boot.c comma
- 	kern/device.c kern/disk.c kern/dl.c kern/elf.c kern/env.c	\
- 	kern/err.c kern/file.c kern/fs.c kern/loader.c kern/main.c	\
- 	kern/misc.c kern/parser.c kern/partition.c kern/rescue.c	\
--	kern/term.c							\
-+	kern/term.c fs/fshelp.c						\
- 	normal/arg.c normal/cmdline.c normal/command.c			\
- 	normal/completion.c normal/execute.c		 		\
- 	normal/function.c normal/lexer.c normal/main.c normal/menu.c 	\
-@@ -114,7 +116,6 @@ linux_mod_CFLAGS = $(COMMON_CFLAGS)
- linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For normal.mod.
--normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
- normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
- 	normal/completion.c normal/execute.c		 		\
- 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
-diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/conf/sparc64-ieee1275.rmk ./conf/sparc64-ieee1275.rmk
---- ../grub2/conf/sparc64-ieee1275.rmk	2007-12-25 10:09:43.000000000 +0100
-+++ ./conf/sparc64-ieee1275.rmk	2008-01-31 16:57:39.000000000 +0100
-@@ -5,6 +5,10 @@ COMMON_ASFLAGS = -nostdinc
- COMMON_CFLAGS = -ggdb -ffreestanding -m64 -mno-app-regs
- COMMON_LDFLAGS = -melf64_sparc -nostdlib
- 
-+# Used by various components.  These rules need to precede them.
-+normal/execute.c_DEPENDENCIES = grub_script.tab.h
-+normal/command.c_DEPENDENCIES = grub_script.tab.h
-+
- # Images.
- 
- MOSTLYCLEANFILES += kernel_elf_symlist.c kernel_syms.lst
-@@ -151,7 +155,6 @@ sfs_mod_LDFLAGS = $(COMMON_LDFLAGS)
- #linux_mod_LDFLAGS = $(COMMON_LDFLAGS)
- 
- # For normal.mod.
--normal_mod_DEPENDENCIES = grub_script.tab.c grub_script.tab.h
- normal_mod_SOURCES = normal/arg.c normal/cmdline.c normal/command.c	\
- 	normal/completion.c normal/execute.c				\
- 	normal/function.c normal/lexer.c normal/main.c normal/menu.c	\
-
---cWoXeonUoKmBZSoM--
+Bean
 
 
