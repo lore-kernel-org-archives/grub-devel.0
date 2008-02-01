@@ -1,45 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKjPO-00086m-JZ
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 19:05:30 -0500
+	id 1JKjX4-0006kh-8b
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 19:13:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKjPM-00084c-I0
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:05:28 -0500
+	id 1JKjX3-0006kX-0H
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:13:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKjPL-00083l-Mf
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:05:28 -0500
+	id 1JKjX1-0006k9-3F
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:13:23 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKjPL-00083g-II
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:05:27 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKjX1-0006k6-0E
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:13:23 -0500
 Received: from spamproxy.conntrust.com ([200.162.222.11]
 	helo=srv001.conntrust.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKjPL-0000wK-05
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:05:27 -0500
-Received: (qmail 23846 invoked by uid 514); 31 Jan 2008 22:05:25 -0200
+	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKjX0-0001z1-Ml
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:13:23 -0500
+Received: (qmail 25218 invoked by uid 514); 31 Jan 2008 22:13:19 -0200
 Received: from 127.0.0.1 by srv001.conntrust.com (envelope-from
 	<gilberto@sistemafenix.com.br>,
 	uid 512) with qmail-scanner-1.25-st-qms 
 	(clamdscan: 0.91.2/5619. spamassassin: 3.2.3. perlscan: 1.25-st-qms. 
 	Clear:RC:1(127.0.0.1):. 
-	Processed in 1.0811 secs); 01 Feb 2008 00:05:25 -0000
+	Processed in 0.214631 secs); 01 Feb 2008 00:13:19 -0000
 X-Antivirus-MYDOMAIN-Mail-From: gilberto@sistemafenix.com.br via
 	srv001.conntrust.com
-X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in 1.0811
-	secs Process 23831)
+X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in
+	0.214631 secs Process 25211)
 Received: from unknown (HELO webmail.sistemafenix.com.br)
 	(gilberto@sistemafenix.com.br@127.0.0.1)
-	by srv001.conntrust.com with SMTP; 31 Jan 2008 22:05:23 -0200
+	by srv001.conntrust.com with SMTP; 31 Jan 2008 22:13:18 -0200
 Received: from 201.21.145.69
 	(SquirrelMail authenticated user gilberto@sistemafenix.com.br)
 	by webmail.sistemafenix.com.br with HTTP;
-	Thu, 31 Jan 2008 22:05:23 -0200 (BRST)
-Message-ID: <63683.201.21.145.69.1201824323.squirrel@webmail.sistemafenix.com.br>
-In-Reply-To: <20080131225429.GA23112@thorin>
+	Thu, 31 Jan 2008 22:13:18 -0200 (BRST)
+Message-ID: <65113.201.21.145.69.1201824798.squirrel@webmail.sistemafenix.com.br>
+In-Reply-To: <63683.201.21.145.69.1201824323.squirrel@webmail.sistemafenix.com.br>
 References: <61125.201.21.145.69.1201816431.squirrel@webmail.sistemafenix.com.br>
 	<20080131221856.GA21803@thorin>
 	<60851.201.21.145.69.1201819147.squirrel@webmail.sistemafenix.com.br>
 	<20080131225429.GA23112@thorin>
-Date: Thu, 31 Jan 2008 22:05:23 -0200 (BRST)
+	<63683.201.21.145.69.1201824323.squirrel@webmail.sistemafenix.com.br>
+Date: Thu, 31 Jan 2008 22:13:18 -0200 (BRST)
 From: gilberto@sistemafenix.com.br
 To: "The development of GRUB 2" <grub-devel@gnu.org>
 User-Agent: SquirrelMail/1.4.5
@@ -50,7 +51,7 @@ X-Priority: 3 (Normal)
 Importance: Normal
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Gilberto -Problem Grub2 compilation
+Subject: Re: Gilberto -Problem Grub2 compilation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,88 +64,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Feb 2008 00:05:28 -0000
+X-List-Received-Date: Fri, 01 Feb 2008 00:13:25 -0000
 
-Hi, Robert I try make the compilation I installed some libs
-and the .config is ok!
-but there are some wrongs bellow:
-
-util/console.c: In function 'grub_ncurses_setcursor':
-util/console.c:256: warning: implicit declaration of function 'curs_set'
-util/console.c: In function 'grub_ncurses_init':
-util/console.c:268: warning: implicit declaration of function 'initscr'
-util/console.c:269: warning: implicit declaration of function 'raw'
-util/console.c:270: warning: implicit declaration of function 'noecho'
-util/console.c:271: warning: implicit declaration of function 'scrollok'
-util/console.c:271: error: 'stdscr' undeclared (first use in this function)
-util/console.c:271: error: 'TRUE' undeclared (first use in this function)
-util/console.c:273: warning: implicit declaration of function 'nonl'
-util/console.c:274: warning: implicit declaration of function 'intrflush'
-util/console.c:274: error: 'FALSE' undeclared (first use in this function)
-util/console.c:275: warning: implicit declaration of function 'keypad'
-util/console.c:276: warning: implicit declaration of function 'start_color'
-util/console.c: In function 'grub_ncurses_fini':
-util/console.c:284: warning: implicit declaration of function 'endwin'
-make: ** [grub_emu-util_console.o] Erro 1
-
-my system is FeniX based debian testing
-
-uhmm!! What is the problem??
-
+People already can resolv the problem with compilatin. I only need
+libncurses5-dev
 Thanks
-Gilberto
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-> On Thu, Jan 31, 2008 at 08:39:07PM -0200, gilberto@sistemafenix.com.br
-> wrote:
->> Could You this rotine in grub2 to me? It´s a bussiness proposal to you!
->> If you can't make its. What is the better way?
+> Hi, Robert I try make the compilation I installed some libs
+> and the .config is ok!
+> but there are some wrongs bellow:
 >
-> I think I told you before, but here it goes again:
+> util/console.c: In function 'grub_ncurses_setcursor':
+> util/console.c:256: warning: implicit declaration of function 'curs_set'
+> util/console.c: In function 'grub_ncurses_init':
+> util/console.c:268: warning: implicit declaration of function 'initscr'
+> util/console.c:269: warning: implicit declaration of function 'raw'
+> util/console.c:270: warning: implicit declaration of function 'noecho'
+> util/console.c:271: warning: implicit declaration of function 'scrollok'
+> util/console.c:271: error: 'stdscr' undeclared (first use in this
+> function)
+> util/console.c:271: error: 'TRUE' undeclared (first use in this function)
+> util/console.c:273: warning: implicit declaration of function 'nonl'
+> util/console.c:274: warning: implicit declaration of function 'intrflush'
+> util/console.c:274: error: 'FALSE' undeclared (first use in this function)
+> util/console.c:275: warning: implicit declaration of function 'keypad'
+> util/console.c:276: warning: implicit declaration of function
+> 'start_color'
+> util/console.c: In function 'grub_ncurses_fini':
+> util/console.c:284: warning: implicit declaration of function 'endwin'
+> make: ** [grub_emu-util_console.o] Erro 1
 >
-> diff -ur grub2.old/kern/i386/pc/init.c grub2/kern/i386/pc/init.c
-> --- grub2.old/kern/i386/pc/init.c       2008-01-23 12:25:52.000000000
-> +0100
-> +++ grub2/kern/i386/pc/init.c   2008-01-31 23:53:03.000000000 +0100
-> @@ -229,6 +229,11 @@
->        }
->      else
->        grub_mm_init_region ((void *) mem_regions[i].addr,
-> mem_regions[i].size);
-> +
-> +  if (*((grub_uint8_t *) 0x000ffa17))
-> +    grub_env_set ("default", "1");
-> +  else
-> +    grub_env_set ("default", "0");
+> my system is FeniX based debian testing
 >
->    if (! grub_os_area_addr)
->      grub_fatal ("no upper memory");
+> uhmm!! What is the problem??
 >
-> Then just add two menuentries, and grub will pick the default depending on
-> the value in that memory position.
+> Thanks
+> Gilberto
 >
-> Btw, if you don't mind me asking, what is this for?
 >
-> --
-> Robert Millan
 >
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone call… if you are unable to speak?
-> (as seen on /.)
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>
+>> On Thu, Jan 31, 2008 at 08:39:07PM -0200, gilberto@sistemafenix.com.br
+>> wrote:
+>>> Could You this rotine in grub2 to me? It´s a bussiness proposal to
+>>> you!
+>>> If you can't make its. What is the better way?
+>>
+>> I think I told you before, but here it goes again:
+>>
+>> diff -ur grub2.old/kern/i386/pc/init.c grub2/kern/i386/pc/init.c
+>> --- grub2.old/kern/i386/pc/init.c       2008-01-23 12:25:52.000000000
+>> +0100
+>> +++ grub2/kern/i386/pc/init.c   2008-01-31 23:53:03.000000000 +0100
+>> @@ -229,6 +229,11 @@
+>>        }
+>>      else
+>>        grub_mm_init_region ((void *) mem_regions[i].addr,
+>> mem_regions[i].size);
+>> +
+>> +  if (*((grub_uint8_t *) 0x000ffa17))
+>> +    grub_env_set ("default", "1");
+>> +  else
+>> +    grub_env_set ("default", "0");
+>>
+>>    if (! grub_os_area_addr)
+>>      grub_fatal ("no upper memory");
+>>
+>> Then just add two menuentries, and grub will pick the default depending
+>> on
+>> the value in that memory position.
+>>
+>> Btw, if you don't mind me asking, what is this for?
+>>
+>> --
+>> Robert Millan
+>>
+>> <GPLv2> I know my rights; I want my phone call!
+>> <DRM> What use is a phone call… if you are unable to speak?
+>> (as seen on /.)
+>>
+>>
+>> _______________________________________________
+>> Grub-devel mailing list
+>> Grub-devel@gnu.org
+>> http://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>
+>
 >
 >
 > _______________________________________________
