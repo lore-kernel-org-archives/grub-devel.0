@@ -1,59 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKkac-0003HA-Bb
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 20:21:10 -0500
+	id 1JKkl6-0008T7-JB
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 20:32:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKkaa-0003Fb-Qi
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:21:08 -0500
+	id 1JKkl5-0008R8-CO
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:31:59 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKkaZ-0003EN-18
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:21:08 -0500
+	id 1JKkl3-0008Oc-Uu
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:31:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKkaY-0003EH-O1
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:21:06 -0500
-Received: from spamproxy.conntrust.com ([200.162.222.11]
-	helo=srv001.conntrust.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKkaY-0004X9-35
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:21:06 -0500
-Received: (qmail 3493 invoked by uid 514); 31 Jan 2008 23:21:01 -0200
-Received: from 127.0.0.1 by srv001.conntrust.com (envelope-from
-	<gilberto@sistemafenix.com.br>,
-	uid 512) with qmail-scanner-1.25-st-qms 
-	(clamdscan: 0.91.2/5619. spamassassin: 3.2.3. perlscan: 1.25-st-qms. 
-	Clear:RC:1(127.0.0.1):. 
-	Processed in 1.533232 secs); 01 Feb 2008 01:21:01 -0000
-X-Antivirus-MYDOMAIN-Mail-From: gilberto@sistemafenix.com.br via
-	srv001.conntrust.com
-X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in
-	1.533232 secs Process 3437)
-Received: from unknown (HELO webmail.sistemafenix.com.br)
-	(gilberto@sistemafenix.com.br@127.0.0.1)
-	by srv001.conntrust.com with SMTP; 31 Jan 2008 23:20:57 -0200
-Received: from 201.21.145.69
-	(SquirrelMail authenticated user gilberto@sistemafenix.com.br)
-	by webmail.sistemafenix.com.br with HTTP;
-	Thu, 31 Jan 2008 23:20:57 -0200 (BRST)
-Message-ID: <64787.201.21.145.69.1201828857.squirrel@webmail.sistemafenix.com.br>
-In-Reply-To: <20080201005211.GA1185@thorin>
-References: <61125.201.21.145.69.1201816431.squirrel@webmail.sistemafenix.com.br>
-	<20080131221856.GA21803@thorin>
-	<60851.201.21.145.69.1201819147.squirrel@webmail.sistemafenix.com.br>
-	<20080131225429.GA23112@thorin>
-	<63683.201.21.145.69.1201824323.squirrel@webmail.sistemafenix.com.br>
-	<65113.201.21.145.69.1201824798.squirrel@webmail.sistemafenix.com.br>
-	<20080201005211.GA1185@thorin>
-Date: Thu, 31 Jan 2008 23:20:57 -0200 (BRST)
-From: gilberto@sistemafenix.com.br
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.4.5
-MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-1
-Content-Transfer-Encoding: 8bit
-X-Priority: 3 (Normal)
-Importance: Normal
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Gilberto -Problem Grub2 compilation
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKkl3-0008OE-H9
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:31:57 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JKkl3-00065I-4e
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 20:31:57 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JKkky-0003LN-IB
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 01:31:52 +0000
+Received: from adsl-69-234-195-142.dsl.irvnca.pacbell.net ([69.234.195.142])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 01 Feb 2008 01:31:52 +0000
+Received: from wa1ter by adsl-69-234-195-142.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 01 Feb 2008 01:31:52 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Thu, 31 Jan 2008 17:32:32 -0800
+Organization: none
+Message-ID: <fntsq1$7jd$1@ger.gmane.org>
+References: <1201772455.3262.5.camel@etppc19>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-195-142.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2008013004)
+In-Reply-To: <1201772455.3262.5.camel@etppc19>
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: GRUB1 on USB-Stick
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,52 +54,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Feb 2008 01:21:09 -0000
+X-List-Received-Date: Fri, 01 Feb 2008 01:31:59 -0000
 
-oot@fenix:/etc/apt# grub-install /dev/hda
-cannot find a GRUB drive for /dev/ide/host0/bus0/target0/lun0/part4.
-Auto-detection of a filesystem module failed.
-Please specify the module with the option `--modules' explicitly.
-
-Report bugs to <bug-grub@gnu.org>.
-root@fenix:/etc/apt# grub-install --modules=ext3 /dev/hda
-cannot find a GRUB drive for /dev/ide/host0/bus0/target0/lun0/part4.
-grub-mkimage: error: cannot stat /usr/local/lib/grub/i386-pc/ext3.mod
-
-
-Why happen this?
-It's strange!!
-
-Regards
-Gilberto
-
-
- On Thu, Jan 31, 2008 at 10:13:18PM -0200, gilberto@sistemafenix.com.br
-> wrote:
->> People already can resolv the problem with compilatin. I only need
->> libncurses5-dev
+Christoph Anton Mitterer wrote:
+> Hello.
 >
-> Does it work now?
->
-> Anyway, you don't have to build with --enable-grub-emu, that's an optional
-> feature.
->
-> --
-> Robert Millan
->
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone call… if you are unable to speak?
-> (as seen on /.)
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> I've just tried to install grub1 on an USB-stick in order to boot from
+> it, but it continues to fail:
+<mucho snippage>
 
+I installed grub to a USB stick for the purpose of using it as an emergency
+boot drive so I can use it to reinstall grub from the USB stick onto a hard
+disk (after M$ deliberately trashes the MBR ;o).  Here is how I did it:
 
+Format the USB stick with any filesystem that grub supports (FAT,ext2,UFS)
+and copy all of the grub installation files into /boot/grub/ on the USB stick.
+(I'm referring to files like  e2fs_stage1_5, fat_stage1_5, ffs_stage1_5, etc.)
 
+Next, unmount the USB stick and start a grub shell from a command prompt.
+
+ From inside the running grub shell, set 'root' to whichever partition on your
+hard drive contains /boot/grub/<grub installation files>.
+
+Now you need to determine exactly how your USB stick appears to the grub
+shell, e.g. (hd2), (hd3), or whatever.  Let's say the USB stick is (hd3).
+
+ From inside the running grub shell type 'setup (hd3)'.  You should see
+some messages confirming that grub has been installed okay, and then you
+can exit the grub shell and reboot.  If your BIOS is set to boot from the
+USB stick first, you should get the usual grub prompt.  If you copied a
+valid menu.lst into /boot/grub on the USB stick, then you should actually
+see your grub menu displayed in the usual way (fingers crossed).
 
 
 
