@@ -1,46 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKjX4-0006kh-8b
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 19:13:26 -0500
+	id 1JKjYO-0007Zv-RV
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 19:14:48 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKjX3-0006kX-0H
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:13:25 -0500
+	id 1JKjYN-0007YG-6w
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:14:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKjX1-0006k9-3F
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:13:23 -0500
+	id 1JKjYM-0007XZ-Qb
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:14:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKjX1-0006k6-0E
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:13:23 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKjYM-0007XE-B4
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:14:46 -0500
 Received: from spamproxy.conntrust.com ([200.162.222.11]
 	helo=srv001.conntrust.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKjX0-0001z1-Ml
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:13:23 -0500
-Received: (qmail 25218 invoked by uid 514); 31 Jan 2008 22:13:19 -0200
+	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKjYL-0002AT-VY
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:14:46 -0500
+Received: (qmail 25257 invoked by uid 514); 31 Jan 2008 22:14:41 -0200
 Received: from 127.0.0.1 by srv001.conntrust.com (envelope-from
 	<gilberto@sistemafenix.com.br>,
 	uid 512) with qmail-scanner-1.25-st-qms 
 	(clamdscan: 0.91.2/5619. spamassassin: 3.2.3. perlscan: 1.25-st-qms. 
 	Clear:RC:1(127.0.0.1):. 
-	Processed in 0.214631 secs); 01 Feb 2008 00:13:19 -0000
+	Processed in 0.074771 secs); 01 Feb 2008 00:14:41 -0000
 X-Antivirus-MYDOMAIN-Mail-From: gilberto@sistemafenix.com.br via
 	srv001.conntrust.com
 X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in
-	0.214631 secs Process 25211)
+	0.074771 secs Process 25250)
 Received: from unknown (HELO webmail.sistemafenix.com.br)
 	(gilberto@sistemafenix.com.br@127.0.0.1)
-	by srv001.conntrust.com with SMTP; 31 Jan 2008 22:13:18 -0200
+	by srv001.conntrust.com with SMTP; 31 Jan 2008 22:14:41 -0200
 Received: from 201.21.145.69
 	(SquirrelMail authenticated user gilberto@sistemafenix.com.br)
 	by webmail.sistemafenix.com.br with HTTP;
-	Thu, 31 Jan 2008 22:13:18 -0200 (BRST)
-Message-ID: <65113.201.21.145.69.1201824798.squirrel@webmail.sistemafenix.com.br>
+	Thu, 31 Jan 2008 22:14:41 -0200 (BRST)
+Message-ID: <59975.201.21.145.69.1201824881.squirrel@webmail.sistemafenix.com.br>
 In-Reply-To: <63683.201.21.145.69.1201824323.squirrel@webmail.sistemafenix.com.br>
 References: <61125.201.21.145.69.1201816431.squirrel@webmail.sistemafenix.com.br>
 	<20080131221856.GA21803@thorin>
 	<60851.201.21.145.69.1201819147.squirrel@webmail.sistemafenix.com.br>
 	<20080131225429.GA23112@thorin>
 	<63683.201.21.145.69.1201824323.squirrel@webmail.sistemafenix.com.br>
-Date: Thu, 31 Jan 2008 22:13:18 -0200 (BRST)
+Date: Thu, 31 Jan 2008 22:14:41 -0200 (BRST)
 From: gilberto@sistemafenix.com.br
 To: "The development of GRUB 2" <grub-devel@gnu.org>
 User-Agent: SquirrelMail/1.4.5
@@ -64,11 +64,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Feb 2008 00:13:25 -0000
+X-List-Received-Date: Fri, 01 Feb 2008 00:14:47 -0000
 
-People already can resolv the problem with compilatin. I only need
+People already can resolve the problem with compilatin. I only need
 libncurses5-dev
-Thanks
+Robert will send report to you. And I will make pay in your accont if this
+will be correct!! It's serius!
+
+
+Thanks again!!
+
+Gilberto
 
 
 
