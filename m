@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKjHN-0003ok-IA
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 18:57:13 -0500
+	id 1JKjPO-00086m-JZ
+	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 19:05:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKjHM-0003oN-DT
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 18:57:12 -0500
+	id 1JKjPM-00084c-I0
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:05:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKjHJ-0003nS-0s
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 18:57:12 -0500
+	id 1JKjPL-00083l-Mf
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:05:28 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKjHI-0003nP-QR
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 18:57:08 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKjPL-00083g-II
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:05:27 -0500
 Received: from spamproxy.conntrust.com ([200.162.222.11]
 	helo=srv001.conntrust.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKjHI-00087x-7w
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 18:57:08 -0500
-Received: (qmail 22785 invoked by uid 514); 31 Jan 2008 21:57:06 -0200
+	(envelope-from <gilberto@sistemafenix.com.br>) id 1JKjPL-0000wK-05
+	for grub-devel@gnu.org; Thu, 31 Jan 2008 19:05:27 -0500
+Received: (qmail 23846 invoked by uid 514); 31 Jan 2008 22:05:25 -0200
 Received: from 127.0.0.1 by srv001.conntrust.com (envelope-from
 	<gilberto@sistemafenix.com.br>,
 	uid 512) with qmail-scanner-1.25-st-qms 
 	(clamdscan: 0.91.2/5619. spamassassin: 3.2.3. perlscan: 1.25-st-qms. 
 	Clear:RC:1(127.0.0.1):. 
-	Processed in 0.610118 secs); 31 Jan 2008 23:57:06 -0000
+	Processed in 1.0811 secs); 01 Feb 2008 00:05:25 -0000
 X-Antivirus-MYDOMAIN-Mail-From: gilberto@sistemafenix.com.br via
 	srv001.conntrust.com
-X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in
-	0.610118 secs Process 22778)
+X-Antivirus-MYDOMAIN: 1.25-st-qms (Clear:RC:1(127.0.0.1):. Processed in 1.0811
+	secs Process 23831)
 Received: from unknown (HELO webmail.sistemafenix.com.br)
 	(gilberto@sistemafenix.com.br@127.0.0.1)
-	by srv001.conntrust.com with SMTP; 31 Jan 2008 21:57:05 -0200
+	by srv001.conntrust.com with SMTP; 31 Jan 2008 22:05:23 -0200
 Received: from 201.21.145.69
 	(SquirrelMail authenticated user gilberto@sistemafenix.com.br)
 	by webmail.sistemafenix.com.br with HTTP;
-	Thu, 31 Jan 2008 21:57:05 -0200 (BRST)
-Message-ID: <59419.201.21.145.69.1201823825.squirrel@webmail.sistemafenix.com.br>
+	Thu, 31 Jan 2008 22:05:23 -0200 (BRST)
+Message-ID: <63683.201.21.145.69.1201824323.squirrel@webmail.sistemafenix.com.br>
 In-Reply-To: <20080131225429.GA23112@thorin>
 References: <61125.201.21.145.69.1201816431.squirrel@webmail.sistemafenix.com.br>
 	<20080131221856.GA21803@thorin>
 	<60851.201.21.145.69.1201819147.squirrel@webmail.sistemafenix.com.br>
 	<20080131225429.GA23112@thorin>
-Date: Thu, 31 Jan 2008 21:57:05 -0200 (BRST)
+Date: Thu, 31 Jan 2008 22:05:23 -0200 (BRST)
 From: gilberto@sistemafenix.com.br
 To: "The development of GRUB 2" <grub-devel@gnu.org>
 User-Agent: SquirrelMail/1.4.5
@@ -50,7 +50,7 @@ X-Priority: 3 (Normal)
 Importance: Normal
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: who want money????
+Subject: Gilberto -Problem Grub2 compilation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,14 +63,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jan 2008 23:57:12 -0000
+X-List-Received-Date: Fri, 01 Feb 2008 00:05:28 -0000
 
-Hi, thank you by reply my email. I made the download of the source with
-grub2 and I will compile now with your suggests. If I understand this code
-it's has the capabity of the load automatic the correct option in Grub2 I
-will compile now!! Please wait !!! One few moments!!!
+Hi, Robert I try make the compilation I installed some libs
+and the .config is ok!
+but there are some wrongs bellow:
 
+util/console.c: In function 'grub_ncurses_setcursor':
+util/console.c:256: warning: implicit declaration of function 'curs_set'
+util/console.c: In function 'grub_ncurses_init':
+util/console.c:268: warning: implicit declaration of function 'initscr'
+util/console.c:269: warning: implicit declaration of function 'raw'
+util/console.c:270: warning: implicit declaration of function 'noecho'
+util/console.c:271: warning: implicit declaration of function 'scrollok'
+util/console.c:271: error: 'stdscr' undeclared (first use in this function)
+util/console.c:271: error: 'TRUE' undeclared (first use in this function)
+util/console.c:273: warning: implicit declaration of function 'nonl'
+util/console.c:274: warning: implicit declaration of function 'intrflush'
+util/console.c:274: error: 'FALSE' undeclared (first use in this function)
+util/console.c:275: warning: implicit declaration of function 'keypad'
+util/console.c:276: warning: implicit declaration of function 'start_color'
+util/console.c: In function 'grub_ncurses_fini':
+util/console.c:284: warning: implicit declaration of function 'endwin'
+make: ** [grub_emu-util_console.o] Erro 1
+
+my system is FeniX based debian testing
+
+uhmm!! What is the problem??
+
+Thanks
 Gilberto
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 > On Thu, Jan 31, 2008 at 08:39:07PM -0200, gilberto@sistemafenix.com.br
