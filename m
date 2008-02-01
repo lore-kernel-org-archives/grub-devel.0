@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JKnrO-0001Fb-V1
-	for mharc-grub-devel@gnu.org; Thu, 31 Jan 2008 23:50:42 -0500
+	id 1JKogB-0000AX-Eo
+	for mharc-grub-devel@gnu.org; Fri, 01 Feb 2008 00:43:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JKnrO-0001FW-0n
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 23:50:42 -0500
+	id 1JKog9-00008j-4V
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 00:43:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JKnrM-0001FK-0E
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 23:50:40 -0500
+	id 1JKog6-00006F-Bd
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 00:43:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JKnrL-0001FH-Sg
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 23:50:39 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JKnrL-0000oA-Fq
-	for grub-devel@gnu.org; Thu, 31 Jan 2008 23:50:39 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 31 Jan 2008 23:50:38 -0500
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 47F7E619055
-	for <grub-devel@gnu.org>; Thu, 31 Jan 2008 23:50:38 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JKog6-000067-7s
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 00:43:06 -0500
+Received: from smtp-vbr10.xs4all.nl ([194.109.24.30])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1JKog5-00083m-Rw
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 00:43:06 -0500
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr10.xs4all.nl (8.13.8/8.13.8) with ESMTP id m115h31O089299
+	for <grub-devel@gnu.org>; Fri, 1 Feb 2008 06:43:04 +0100 (CET)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080201043402.GA5385@io.com>
-References: <20080131160805.GA6114@io.com> <1201798681.14129.2.camel@dv>
-	<20080201043402.GA5385@io.com>
-Content-Type: text/plain
-Date: Thu, 31 Jan 2008 23:50:37 -0500
-Message-Id: <1201841437.18433.70.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Does grub2 solve this problem I am having with grub1? RE:
-	usbsticks.
+References: <ca0f59980801311140x669d2e91p629ad46483684f1e@mail.gmail.com>
+	<87prvhg44e.fsf@xs4all.nl>
+	<ca0f59980801311931v3e0796dkd9667a68df1efe57@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Fri, 01 Feb 2008 06:44:44 +0100
+In-Reply-To: <ca0f59980801311931v3e0796dkd9667a68df1efe57@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Fri, 1 Feb 2008 11:31:36 +0800")
+Message-ID: <87lk65fcxf.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] btree support in xfs driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,23 +47,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Feb 2008 04:50:42 -0000
+X-List-Received-Date: Fri, 01 Feb 2008 05:43:09 -0000
 
-On Thu, 2008-01-31 at 22:34 -0600, Paul Elliott wrote:
+Bean <bean123ch@gmail.com> writes:
 
-> Ok, but how do I say the same device as I am in now, but the
-> 3rd partiton, rather than the first.
-> 
-> How do I say (hdX,3) where X in the device I am in now? And
-> X may vary at boot time depending on the number of hard disks
-> on the target system?
+> On Feb 1, 2008 3:57 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
+>> Bean <bean123ch@gmail.com> writes:
+>>
+>> Hi Bean!
+>>
+>> > I add btree support for the xfs driver, and fix a few bugs. Now i' m
+>> > able to list a directory of over 5000 files, please test it.
+>>
+>> You rock!
+>>
+>> Can you load big files now, that are stored in BTrees.  Did you use
+>> code from elsewhere?
+>
+> it should be, grub_xfs_read_block is used by both file and directory.
+>
+>>
+>> > 2008-02-01  Bean  <bean123ch@gmail.com>
+>> >
+>> >       * fs/xfs.h (grub_xfs_sblock): New member log2_dirblk.
+>> >       (grub_xfs_btree_node): New structure.
+>> >       (grub_xfs_btree_root): New structure.
+>> >       (grub_xfs_inode): New member nblocks, extsize, nextents and btree.
+>>
+>> members
+>>
+>> >       (GRUB_XFS_EXTENT_OFFSET): Use exts instead of inode->data.extents.
+>> >       (GRUB_XFS_EXTENT_BLOCK): Likewise.
+>> >       (GRUB_XFS_EXTENT_SIZE): Likewise.
+>> >       (grub_xfs_read_block): Support btree format type.
+>> >       (grub_xfs_iterate_dir): Use regparm(1) attribute in call_hook.
+>> >       Use directory block as basic unit.
+>>
+>> This won't work on non-i386.  So I think this has to be fixed like
+>> that other bug, for example with the autoconf check extension you
+>> proposed.
+>
+> i take a look at the aclocal.m4, the place where NESTED_FUNC_ATTR is defined:
+>
+> AC_MSG_RESULT([$grub_cv_i386_check_nested_functions])
+>
+> if test "x$grub_cv_i386_check_nested_functions" = xyes; then
+>   AC_DEFINE([NESTED_FUNC_ATTR],
+> 	[__attribute__ ((__regparm__ (2)))],
+> 	[Catch gcc bug])
+> else
+> dnl Unfortunately, the above test does not detect a bug in gcc-4.0.
+> dnl So use regparm 2 until a better test is found.
+>   AC_DEFINE([NESTED_FUNC_ATTR],
+> 	[__attribute__ ((__regparm__ (2)))],
+> 	[Catch gcc bug])
+> fi
+>
+> is there a problem here ? i think NESTED_FUNC_ATTR is defined
+> regardless of the test result.
 
-I wish I knew the answer.  There is some undocumented scripting
-functionality, but it doesn't appear to be capable of that yet.  Perhaps
-there should be a "boot_device" variable for that purpose.
+Ehm, this is weird.  This wasn't here from the beginning, right?
 
--- 
-Regards,
-Pavel Roskin
+But at least this is on i386 only...
+
+--
+Marco
+
 
 
