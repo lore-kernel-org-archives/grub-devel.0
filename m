@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JL1zV-0003CH-KN
-	for mharc-grub-devel@gnu.org; Fri, 01 Feb 2008 14:56:01 -0500
+	id 1JL23g-0004jb-BY
+	for mharc-grub-devel@gnu.org; Fri, 01 Feb 2008 15:00:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JL1zT-0003BV-Jg
-	for grub-devel@gnu.org; Fri, 01 Feb 2008 14:55:59 -0500
+	id 1JL23f-0004i2-4g
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 15:00:19 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JL1zS-0003AZ-5E
-	for grub-devel@gnu.org; Fri, 01 Feb 2008 14:55:59 -0500
+	id 1JL23d-0004gP-BS
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 15:00:18 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JL1zR-0003AT-SG
-	for grub-devel@gnu.org; Fri, 01 Feb 2008 14:55:57 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JL23c-0004gA-Uk
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 15:00:17 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JL1zR-0005hx-IW
-	for grub-devel@gnu.org; Fri, 01 Feb 2008 14:55:57 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JL23c-0006Sr-IB
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 15:00:16 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JL1zQ-0000ga-AE
-	for grub-devel@gnu.org; Fri, 01 Feb 2008 20:55:56 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JL23b-0000gv-E6
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 21:00:15 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JL1xx-0007PO-0Q
-	for grub-devel@gnu.org; Fri, 01 Feb 2008 20:54:25 +0100
-Date: Fri, 1 Feb 2008 20:54:25 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JL222-0007UI-UJ
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 20:58:38 +0100
+Date: Fri, 1 Feb 2008 20:58:38 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-Message-ID: <20080201195424.GA28459@thorin>
+Message-ID: <20080201195838.GA28745@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
@@ -36,7 +36,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: hello command
+Subject: read_config_file() is missleading
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,11 +49,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Feb 2008 19:56:00 -0000
+X-List-Received-Date: Fri, 01 Feb 2008 20:00:19 -0000
 
 
-How useful is the `hello' command?  Is it more useful than `echo' ?  How
-about getting rid of it?
+The following function name:
+
+  normal/main.c:read_config_file (const char *config, int nested)
+
+is missleading.  It does actually execute the config file, not just
+read it.  Does it seem fine to rename it?
+
+How about `process_config_file' ?
+
+Or maybe I am missing something.
 
 -- 
 Robert Millan
