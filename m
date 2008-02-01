@@ -1,40 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JL3It-0001zA-0F
-	for mharc-grub-devel@gnu.org; Fri, 01 Feb 2008 16:20:07 -0500
+	id 1JL3ce-0000b2-0K
+	for mharc-grub-devel@gnu.org; Fri, 01 Feb 2008 16:40:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JL3Iq-0001xa-W7
-	for grub-devel@gnu.org; Fri, 01 Feb 2008 16:20:05 -0500
+	id 1JL3cc-0000Wm-4M
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 16:40:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JL3Io-0001vO-V5
-	for grub-devel@gnu.org; Fri, 01 Feb 2008 16:20:04 -0500
+	id 1JL3ca-0000SX-Ky
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 16:40:29 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JL3Io-0001vH-RK
-	for grub-devel@gnu.org; Fri, 01 Feb 2008 16:20:02 -0500
-Received: from wa-out-1112.google.com ([209.85.146.180])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <oleg.strikov@gmail.com>) id 1JL3In-0003JO-9B
-	for grub-devel@gnu.org; Fri, 01 Feb 2008 16:20:02 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so760101wah.10
-	for <grub-devel@gnu.org>; Fri, 01 Feb 2008 13:19:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=+OII05CvqusegUbRoM+kAJYA34eYnMh+PDmw8fxig00=;
-	b=cF/2izNfizJuXdpGRGBbHrtl1QC6l6gkFzn0uDwAAZ5+fT4UTYElo7RVUJ77sap+k2YvwyJkIsYgWprkJp69miCT9UX76u4ocgcXLG4mhNTI5WTY1Qp2CBFwWDfOrjCVjxuph6QBZgx+hPBSO1zsexAcJ2ALD4XgO9cdguZ5h8U=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=Ss0gFK4pMp1a4YYGIiOvr72Lr0OCw10l1TLQCZyS5G7Zt9lVMRySRC3TzQ0EWMX6LzO0Jg5ppu2/9XH5RgIJu1pPmG/6L9HtbmOBLtF1h7aSK23Cr5cWXg0lya4kAw/msrTYTMKb/MlYl2fXKqHNLSyecLfjM9+uiUZ7YI+xm7U=
-Received: by 10.114.194.1 with SMTP id r1mr4555728waf.40.1201900797916;
-	Fri, 01 Feb 2008 13:19:57 -0800 (PST)
-Received: by 10.114.255.15 with HTTP; Fri, 1 Feb 2008 13:19:57 -0800 (PST)
-Message-ID: <94a0ccbc0802011319v21f1904aj628bebc48a614bf6@mail.gmail.com>
-Date: Fri, 1 Feb 2008 21:19:57 +0000
-From: "Oleg Strikov" <oleg.strikov@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JL3ca-0000SK-Gr
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 16:40:28 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JL3ca-0006dO-E8
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 16:40:28 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JL3cW-0000sM-Ox
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 22:40:26 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JL3al-0001Ix-Lf
+	for grub-devel@gnu.org; Fri, 01 Feb 2008 22:38:35 +0100
+Date: Fri, 1 Feb 2008 22:38:35 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080201213835.GA4855@thorin>
+References: <20080129134707.GF27435@thorin>
+	<20080130003750.GB1341@kirkkit.kollasch.net>
+	<20080130132314.GA15277@thorin>
+	<1201701103.17791.9.camel@k9.localnet>
+	<20080130140017.GA16576@thorin> <fnq94r$9fc$1@ger.gmane.org>
+	<1201720010.27623.26.camel@k9.localnet>
+	<20080130215559.GC1341@kirkkit.kollasch.net>
+	<20080131110328.GA12043@thorin>
+	<1201900266.744.3.camel@k9.localnet>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_34289_29935043.1201900797902"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: grub_cmdline_get() i18n problem
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1201900266.744.3.camel@k9.localnet>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Compiling grub2 on *BSD?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,50 +59,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Feb 2008 21:20:05 -0000
+X-List-Received-Date: Fri, 01 Feb 2008 21:40:30 -0000
 
-------=_Part_34289_29935043.1201900797902
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Fri, Feb 01, 2008 at 01:11:06PM -0800, walt wrote:
+> > ... if we remove -lgcc, what happens if it becomes necessary for other versions
+> > of GCC?  Or does gcc already add libgcc per demand?
+> 
+> I got grub2 compiled on NetBSD using the fake in those pkgsrc patches.
+> I regenerated the patches below against grub2 cvs.  They are the same
+> ideas you suggested earlier, I just didn't use them all at the same
+> time:
 
-Good day!
+Nice.  Some comments:
 
-Let's look at grub_cmdline_get() func code:
+> --- include/grub/mm.h   21 Jul 2007 23:32:22 -0000      1.8
+> +++ include/grub/mm.h   1 Feb 2008 21:04:27 -0000
+> @@ -33,6 +33,7 @@
+>  void EXPORT_FUNC(grub_free) (void *ptr);
+>  void *EXPORT_FUNC(grub_realloc) (void *ptr, grub_size_t size);
+>  void *EXPORT_FUNC(grub_memalign) (grub_size_t align, grub_size_t size);
+> +void EXPORT_FUNC(__enable_execute_stack) (void);
+>  
+>  /* For debugging.  */
+>  #if defined(MM_DEBUG) && !defined(GRUB_UTIL)
+> Index: kern/mm.c
+> ===================================================================
+> RCS file: /sources/grub/grub2/kern/mm.c,v
+> retrieving revision 1.19
+> diff -u -r1.19 mm.c
+> --- kern/mm.c   23 Jan 2008 14:57:40 -0000      1.19
+> +++ kern/mm.c   1 Feb 2008 21:04:28 -0000
+> @@ -66,6 +66,9 @@
+>  #include <grub/disk.h>
+>  #include <grub/dl.h>
+>  
+> +void __enable_execute_stack(void);
 
-/* normal/cmdline.c  - line 300 */
-plen = grub_utf8_strlen (prompt);
-  lpos = llen = 0;
-  buf[0] = '\0';
+Why this declaration; doesn't it duplicate the one in mm.h?
 
-  if ((grub_getxy () >> 8) != 0)
-    grub_putchar ('\n');
+> +void __enable_execute_stack(void) {}
 
-  grub_printf (prompt);
+We need a comment explaining why we have this "weird" function in GRUB.
+Also, please follow grub code style:
 
-  xpos = plen;
+void
+foo (void)
+{
+}
 
-Idea is very simple - we move cursor `plen` times.
-All is OK when `promt` contains only ASCII symblos. If we use UTF8 strings -
-we get incorrect cursor moving (grub_strlen returns incorrect length due to
-UTF-8 symbol floating byte size).
-There are two ways:
-* encode smth like grub_utf8_strlen ()
-* modify grub_strlen () func and add this feature
+And, could you provide a ChangeLog entry with your patch?
 
-I do my best to solve this problem, but what way do you recommend?
+-- 
+Robert Millan
 
-Thanks
-
-------=_Part_34289_29935043.1201900797902
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-Good day!<br><br>Let&#39;s look at grub_cmdline_get() func code:<br><br>/* normal/cmdline.c&nbsp; - line 300 */<br>plen = grub_utf8_strlen (prompt);<br>&nbsp; lpos = llen = 0;<br>&nbsp; buf[0] = &#39;\0&#39;;<br><br>&nbsp; if ((grub_getxy () &gt;&gt; 8) != 0)<br>
-&nbsp;&nbsp;&nbsp; grub_putchar (&#39;\n&#39;);<br>&nbsp; <br>&nbsp; grub_printf (prompt);<br>&nbsp; <br>&nbsp; xpos = plen;<br><br>Idea is very simple - we move cursor `plen` times. <br>All is OK when `promt` contains only ASCII symblos. If we use UTF8 strings - we get incorrect cursor moving (grub_strlen returns incorrect length due to UTF-8 symbol floating byte size).<br>
-There are two ways:<br>* encode smth like grub_utf8_strlen ()<br>* modify grub_strlen () func and add this feature<br><br>I do my best to solve this problem, but what way do you recommend?<br><br>Thanks<br>
-
-------=_Part_34289_29935043.1201900797902--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
