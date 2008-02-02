@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLLLz-0000U9-Kw
-	for mharc-grub-devel@gnu.org; Sat, 02 Feb 2008 11:36:31 -0500
+	id 1JLLOI-0003Jx-Qh
+	for mharc-grub-devel@gnu.org; Sat, 02 Feb 2008 11:38:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLLLy-0000SI-4i
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 11:36:30 -0500
+	id 1JLLOG-0003Hh-PW
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 11:38:52 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLLLx-0000RP-5Q
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 11:36:29 -0500
+	id 1JLLOB-0003Go-6D
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 11:38:51 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLLLw-0000RD-UM
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 11:36:28 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLLOB-0003Gd-3x
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 11:38:47 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JLLLw-0002uE-Kt
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 11:36:28 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JLLOA-0003I9-MJ
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 11:38:46 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JLLLj-0002Qr-0R
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 17:36:17 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JLLNt-0002Qx-Os
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 17:38:31 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JLLJR-0006St-7U
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 17:33:53 +0100
-Date: Sat, 2 Feb 2008 17:33:53 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JLLLT-0006UY-HR
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 17:35:59 +0100
+Date: Sat, 2 Feb 2008 17:35:59 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080202163353.GA24700@thorin>
-References: <ca0f59980801291122i70412c03u2dd4982b1b9c97ac@mail.gmail.com>
-	<ca0f59980801310038w61dc3815t1521f023cb822bc@mail.gmail.com>
-	<20080131110906.GC12043@thorin>
-	<200801311236.44594.okuji@enbug.org>
-	<ca0f59980801310443q1f39145bu4a41d0c592313480@mail.gmail.com>
-	<ca0f59980802020619l7099e0bdm6ded748df07a9e1f@mail.gmail.com>
+Message-ID: <20080202163559.GB24700@thorin>
+References: <20080201195424.GA28459@thorin> <877ihne89l.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980802020619l7099e0bdm6ded748df07a9e1f@mail.gmail.com>
+In-Reply-To: <877ihne89l.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -43,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] eltorito cdrom boot
+Subject: Re: hello command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,21 +51,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Feb 2008 16:36:30 -0000
+X-List-Received-Date: Sat, 02 Feb 2008 16:38:53 -0000
 
-On Sat, Feb 02, 2008 at 10:19:55PM +0800, Bean wrote:
+On Sat, Feb 02, 2008 at 03:35:18PM +0100, Marco Gerards wrote:
+> Robert Millan <rmh@aybabtu.com> writes:
 > 
-> any objection for this patch ? i would like to commit it soon.
+> > How useful is the `hello' command?  Is it more useful than `echo' ?  How
+> > about getting rid of it?
+> 
+> It's a good and simple example of how to write a module.  So I think
+> it serves its purpose.  `echo' has the purpose of being useful to end
+> users.
 
-Looks fine to me.  Just a minor comment:
+If it's just an example, why not exclude it from the default builds?  It
+clutters the command list and doesn't serve any purpose to end users.
 
-> +#define GRUB_BIOSDISK_MACHINE_CDROM_START 0xe0
-> +#define GRUB_BIOSDISK_MACHINE_CDROM_END 0xf0
-
-could you make this tab-indented?
-
-Also, I notice that GRUB_BIOSDISK_MACHINE_CDROM_END is not used.  Did you plan
-to add a sanity check in init.c using this macro ?
+I'd also suggest moving it to commands/.  It isn't that important to have
+its own directory IMHO ;-)
 
 -- 
 Robert Millan
