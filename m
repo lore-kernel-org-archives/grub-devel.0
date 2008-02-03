@@ -1,38 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLi5z-00086g-C6
-	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 11:53:31 -0500
+	id 1JLiMo-0005cs-R8
+	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 12:10:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLi5y-00086E-64
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:53:30 -0500
+	id 1JLiMn-0005cb-3x
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 12:10:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLi5w-00085w-FV
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:53:29 -0500
+	id 1JLiMl-0005cJ-Mu
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 12:10:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLi5w-00085t-D5
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:53:28 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JLi5w-0000Z0-6B
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:53:28 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 889123EB23
-	for <grub-devel@gnu.org>; Sun,  3 Feb 2008 18:00:14 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 3 Feb 2008 17:53:23 +0100
-User-Agent: KMail/1.9.4
-References: <47A4E372.2050000@comcast.net> <47A5D3F5.8030009@comcast.net>
-	<20080203151843.GA1863@thorin>
-In-Reply-To: <20080203151843.GA1863@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLiMl-0005cG-EN
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 12:10:51 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JLiMl-0002zm-2r
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 12:10:51 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JLiMd-0000w1-Q9
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 17:10:43 +0000
+Received: from adsl-69-234-187-100.dsl.irvnca.pacbell.net ([69.234.187.100])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 03 Feb 2008 17:10:43 +0000
+Received: from wa1ter by adsl-69-234-187-100.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 03 Feb 2008 17:10:43 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Sun, 03 Feb 2008 09:11:23 -0800
+Organization: none
+Message-ID: <fo4si9$21c$1@ger.gmane.org>
+References: <20080203163933.GJ1756@kirkkit.kollasch.net>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200802031753.23905.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: root seems to be incorrectly set after install
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-187-100.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2008020304)
+In-Reply-To: <20080203163933.GJ1756@kirkkit.kollasch.net>
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: multiboot2 vs. grub2 implementation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,60 +54,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 16:53:30 -0000
+X-List-Received-Date: Sun, 03 Feb 2008 17:10:53 -0000
 
-On Sunday 03 February 2008 16:18, Robert Millan wrote:
-> On Sun, Feb 03, 2008 at 09:47:17AM -0500, George Lengel wrote:
-> > Dear Robert,
-> >
-> > I now get a 0x80 at the top of the screen just before the rescue mode
-> > line. This indicates I am using my compiled version and also confirms
-> > your suspicion about the BIOS, right?
-> >
-> > >What version of GRUB Legacy did you install in that system?  Did you
-> > > modify GRUB Legacy when you installed it, or something like that?
-> >
-> > I use Grub legacy from Debian which is 0.97. It has worked for years and
-> > years without any problem and I never did anything past a simple apt-get
-> > and accept the defaults when configuring it.
+jakllsch@kollasch.net wrote:
+> Hi,
 >
-> Can you check if you can override the root device by invoking grub-setup
-> manually with --root-device parameter?
+> In the course of actually trying to use the MultibootDraft, I've discovered
+> some places where the draft and the grub2 implementation differ...
 
-I have looked at this problem deeply, and I think the following changes would 
-be required:
+Hi Jonathan,
 
-- A variable to specify where grub.cfg and modules are present. Currently, we 
-have it only for a prefix without a drive. So grub_root_drive or something 
-must be added. It could be added to kern/i386/pc/startup.S, but 
-boot/i386/pc/boot.S might be more appropriate (if there is space large 
-enough).
+Are you using grub2/cvs with or without Bean's latest multiboot patch?
+It still hasn't been committed, and I was about to ask about it anyway.
+Without that patch, multiboot doesn't work.
 
-- grub-setup must handle a root drive independently, of a boot drive or an 
-embedding drive.
-
-- kern/i386/pc/init.c must be modified accordingly.
-
-The scinarii would be the following:
-
-- If a core image is embedded, and a grub directory is in the same drive, all 
-drives should be set to -1, thus a boot drive passed by BIOS or another boot 
-loader will be used.
-
-- If a core image is embedded, and a grub directory is in a different drive, a 
-root drive must be explicitly set by grub-setup. The other drives will be set 
-by BIOS or another boot loader.
-
-- If a core image is not embedded, and it is in the same drive, the same as 
-the first example.
-
-- If a core image is not embedded, and it is in a different drive, an 
-embedding drive is identical to a root drive, and must be set explicitly by 
-grub-setup.
-
-I am planning to fix it myself, but if I look too slow, please feel free to 
-fix it instead of me.
-
-Okuji
 
 
