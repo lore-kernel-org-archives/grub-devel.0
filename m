@@ -1,44 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLVAh-0001si-RL
-	for mharc-grub-devel@gnu.org; Sat, 02 Feb 2008 22:05:31 -0500
+	id 1JLVmc-0002vS-Ce
+	for mharc-grub-devel@gnu.org; Sat, 02 Feb 2008 22:44:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLVAg-0001sU-HM
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:05:30 -0500
+	id 1JLVmb-0002vN-5E
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:44:41 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLVAf-0001sF-43
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:05:30 -0500
+	id 1JLVmY-0002vA-Mn
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:44:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLVAe-0001sC-Ty
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:05:28 -0500
-Received: from ti-out-0910.google.com ([209.85.142.188])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLVmY-0002v5-Ia
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:44:38 -0500
+Received: from qmta03.emeryville.ca.mail.comcast.net ([76.96.30.32])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JLVAe-0001PU-9k
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:05:28 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so44829tia.10
-	for <grub-devel@gnu.org>; Sat, 02 Feb 2008 19:05:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=Lh+UYrar9Gz8T29ER7ICSl7h/18JcrhxlNkdb9n6/pU=;
-	b=nUb8wUpEYrNKweEJlZOO1CX+xdT/yCr+cWzAwI/yAuReorhdKA/7qBRcvmp3NqFlBtVOtlaSeHH5kpo1GsxqWc0wN9wsMmXg/yb47h2fevvvEY1rCJYFemKxZRUMt0JEYTvWuXNlQccOK+J2kc5/9eTNfE+T/cSxMR+jicA9Zjw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=WeVE7lVn08u9QIG9rxgBEMbiCsIBe4yYsuehv5djOJnw2unzi/WQBNfIkUjHI0CpUNrLSbVGzw/p9i6EPGS76DU2DNI9LmAdrt7eicWd0oTm3BVun/Y0K3C4eiNIFlvQ0G/zap8gyBLRk8JA28NHCbwZVvRm7Br9EnSmJ7MlTbc=
-Received: by 10.110.2.2 with SMTP id 2mr2754600tib.14.1202007926423;
-	Sat, 02 Feb 2008 19:05:26 -0800 (PST)
-Received: by 10.110.62.19 with HTTP; Sat, 2 Feb 2008 19:05:26 -0800 (PST)
-Message-ID: <ca0f59980802021905ndce3e3j5ef8ac84a13a1a18@mail.gmail.com>
-Date: Sun, 3 Feb 2008 11:05:26 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080202210714.GA7593@thorin>
+	(envelope-from <lengel1@comcast.net>) id 1JLVmY-0005WR-0l
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:44:38 -0500
+Received: from OMTA09.emeryville.ca.mail.comcast.net ([76.96.30.20])
+	by QMTA03.emeryville.ca.mail.comcast.net with comcast
+	id keXX1Y0040S2fkCA30eT00; Sun, 03 Feb 2008 03:44:30 +0000
+Received: from [192.168.15.203] ([68.61.16.43])
+	by OMTA09.emeryville.ca.mail.comcast.net with comcast
+	id krkc1Y0010vkq988V00000; Sun, 03 Feb 2008 03:44:37 +0000
+X-Authority-Analysis: v=1.0 c=1 a=UhUrQsxbYUUA:10 a=gd2oPaTIHeKMjCQaF04A:9
+	a=gy_gD1F_YAFxtrITvsUA:7 a=C58uFO-jncEzxT47q9tTy2kmxPIA:4
+	a=Dqp-bWOt5EsA:10
+Message-ID: <47A538A3.50904@comcast.net>
+Date: Sat, 02 Feb 2008 22:44:35 -0500
+From: George Lengel <lengel1@comcast.net>
+User-Agent: Mozilla-Thunderbird 2.0.0.6 (X11/20071009)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <47A4E372.2050000@comcast.net> <20080202223923.GA5661@thorin>
+In-Reply-To: <20080202223923.GA5661@thorin>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <20080202204400.GA346@thorin> <87r6fvcbw2.fsf@xs4all.nl>
-	<20080202210714.GA7593@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: grub.cfg parser still doesn't abort on error
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: root seems to be incorrectly set after install
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,37 +48,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 03:05:30 -0000
+X-List-Received-Date: Sun, 03 Feb 2008 03:44:41 -0000
 
-On Feb 3, 2008 5:07 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sat, Feb 02, 2008 at 09:59:57PM +0100, Marco Gerards wrote:
-> > Robert Millan <rmh@aybabtu.com> writes:
-> >
-> > > Try the following grub.cfg:
-> > >
-> > >   cat (memdisk)/non-existant-file
-> > >   echo this point should never be reached
-> > >   read
-> > >
-> > > You'll see that the echo is reached, even if cat returned an error.
-> > >
-> > > This becomes much worse when found in situations like:
-> > >
-> > >   font (xxx)/some-file.pff
-> > >   terminal gfxterm
-> > >
-> > > and the font wasn't loaded.
-> >
-> > Urgh!  Bean committed a patch that zero'ed the error.  Perhaps it was
-> > wrong? ;-)
-> >
-> > Can you try reverting it? :-)
+Robert Millan wrote:
 >
-> Actually, it was wrong before that.
+>
+> Sounds like grub_boot_drive not having the right info.  It works when received
+> via multiboot, but not from boot.img.
+>
+> Does the attached patch fix your problem?  Just a guess ...
+>   
 
-i think you can use the if statement to test command result.
+Hello,
 
--- 
-Bean
+Thanks for the try. It did not appear to make a difference, though I 
+cannot rule out I did not apply the patch and recompile correctly. I 
+hope I did though and everything I checked indicated I was using my 
+compiled version and not the original Debian package. Is there something 
+I can check so we can be convinced I am using the patched version?
+
+What you said in the comments of the patch actually makes sense. I 
+remember many years ago I had an odd issue with OS/2 Boot Manager acting 
+strange. Eventually, the culprit seemed to be something buggy with my 
+BIOS and the way it booted drives. It has been a long time and I don't 
+remember the specific details, but I am sure there was something similar 
+to your idea.
+
 
 
