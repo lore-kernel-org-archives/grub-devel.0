@@ -1,44 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLjcz-00076x-8x
-	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 13:31:41 -0500
+	id 1JLjnL-0005jS-Lu
+	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 13:42:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLjcx-00074t-2i
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 13:31:39 -0500
+	id 1JLjnK-0005he-E0
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 13:42:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLjcu-00070t-Ii
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 13:31:37 -0500
+	id 1JLjnI-0005ge-N3
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 13:42:21 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLjcu-00070n-Cy
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 13:31:36 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLjnI-0005gb-IJ
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 13:42:20 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JLjcu-0005qK-3F
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 13:31:36 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JLjcs-0002QZ-TP
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 19:31:35 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JLjbO-0004TQ-NA
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 19:30:02 +0100
-Date: Sun, 3 Feb 2008 19:30:02 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JLjnI-0007G3-3v
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 13:42:20 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JLjnF-00054W-M8
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 18:42:17 +0000
+Received: from adsl-69-234-177-153.dsl.irvnca.pacbell.net ([69.234.177.153])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 03 Feb 2008 18:42:17 +0000
+Received: from wa1ter by adsl-69-234-177-153.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sun, 03 Feb 2008 18:42:17 +0000
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-Message-ID: <20080203183002.GB16677@thorin>
-References: <20080203133340.GA6151@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080203133340.GA6151@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] use cdboot.img in grub-mkrescue
+From: walt <wa1ter@myrealbox.com>
+Date: Sun, 03 Feb 2008 10:42:07 -0800
+Organization: gmane
+Message-ID: <1202064126.6655.8.camel@k9.localnet>
+References: <87ve57cifg.fsf@xs4all.nl>  <fo4ubu$7jc$1@ger.gmane.org>
+Mime-Version: 1.0
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-177-153.dsl.irvnca.pacbell.net
+In-Reply-To: <fo4ubu$7jc$1@ger.gmane.org>
+X-Mailer: Evolution 2.12.3 
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: PCI+ATA
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,22 +54,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 18:31:39 -0000
+X-List-Received-Date: Sun, 03 Feb 2008 18:42:22 -0000
 
-On Sun, Feb 03, 2008 at 02:33:40PM +0100, Robert Millan wrote:
-> 
-> Thanks to Bean's latest effort (and to Alex Roman, I assume), grub-mkrescue can
-> be made a bit cleaner by using cdboot.img instead of the floppy emulation hack.
-> 
-> See attached patch.
 
-Committed.
+On Sun, 2008-02-03 at 09:42 -0800, walt wrote:
+> Marco Gerards wrote:
+> > Hi,
+> >
+> > Here is a patch for testing purposes.  I hope people can test this on
+> > actual hardware.  Testing will help a lot for the development of the
+> > ATA driver.
+> > ...
+> > Please tell me (read this before testing!):
+> >
+> > 1) Does it work perfectly (yes/no) as in, all devices are detected and
+> >     can be accessed.  If no: what's the problem.
+> ...
+> I'll also try the patch on my other machine, which has a promise sata
+> controller.
 
--- 
-Robert Millan
+This is the machine with the sata controller and sata disk:
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+ata.c:470: PCI dev (0,17,1) compat=0 rega=1f0 regb=3f6
+ata.c:339: detecting device 0,0 (1f0, 3f6)
+ata.c:376: Registers: 1 1 00
+ata.c:397: ATA detected
+<prints out model, firmware, sectors correctly for the pata drive>
+ata.c:339: detecting device 0,1 (1f0, 3f6)
+ata.c:376: Registers: 1 1 00
+ata.c:397: ATA detected  <==== I'm guessing this is the sata drive.
+<hangs forever>
+
+
+
+
 
 
