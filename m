@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLf0g-000807-0h
-	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 08:35:50 -0500
+	id 1JLfYd-0004vQ-DW
+	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 09:10:55 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLf0d-0007zn-Kj
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:35:47 -0500
+	id 1JLfYc-0004u5-55
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 09:10:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLf0c-0007zT-6s
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:35:47 -0500
+	id 1JLfYb-0004tT-Hv
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 09:10:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLf0c-0007zQ-1z
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:35:46 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JLf0b-0000Lu-LT
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:35:45 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JLf0S-0001xS-TL
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 14:35:37 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JLeya-0001bc-7M
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 14:33:40 +0100
-Date: Sun, 3 Feb 2008 14:33:40 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080203133340.GA6151@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1JLfYZ-0004qt-CU; Sun, 03 Feb 2008 09:10:51 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>)
+	id 1JLfYZ-0004Ue-4k; Sun, 03 Feb 2008 09:10:51 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 3C59F3EB23;
+	Sun,  3 Feb 2008 15:17:38 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: bug-grub@gnu.org
+Date: Sun, 3 Feb 2008 15:10:48 +0100
+User-Agent: KMail/1.9.4
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="+HP7ph2BbKc20aGI"
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] use cdboot.img in grub-mkrescue
+Message-Id: <200802031510.49159.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: grub-devel@gnu.org
+Subject: GRUB 1.96 is released
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,121 +43,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 13:35:48 -0000
+X-List-Received-Date: Sun, 03 Feb 2008 14:10:54 -0000
 
+I'm happy to announce the release of GRUB 1.96. This is the seventh of
+our prereleases leading up to GRUB 2.0. We encourage you to try it, as
+we have done a significant amount of work towards GRUB 2. Note that this 
+release is mainly for developers who are willing to contribute to our 
+project. If you need a working solution immediately, you'd better to stick to 
+GRUB Legacy at the moment.
 
---+HP7ph2BbKc20aGI
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+The source distribution is available from <ftp://alpha.gnu.org/gnu/grub/>.
 
+Send any questions, ideas, bug reports to <bug-grub@gnu.org>. For discussions 
+about the development, to <grub-devel@gnu.org>.
 
-Thanks to Bean's latest effort (and to Alex Roman, I assume), grub-mkrescue can
-be made a bit cleaner by using cdboot.img instead of the floppy emulation hack.
+Here is the relevant NEWS:
 
-See attached patch.
+New in 1.96 - 2008-02-03:
 
--- 
-Robert Millan
+* The license term is changed to GNU General Public License Version 3.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+* grub-emu is made optional.  Now you have to use
+  `--enable-grub-emu' to enable it.
 
---+HP7ph2BbKc20aGI
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="cdboot.diff"
+* Add Multiboot2 support.
 
+* grub-emu can access the host filesystem now.
 
-	* util/i386/pc/grub-mkrescue.in: Rewrite most of image generation to
-	use `cdboot.img' for cdrom images.
+* Add support for the NTFS, cpio/tar and Reiserfs filesystems.
 
-diff -x CVS -x '*~' -x '*.mk' -urp ../grub2/util/i386/pc/grub-mkrescue.in ./util/i386/pc/grub-mkrescue.in
---- ../grub2/util/i386/pc/grub-mkrescue.in	2008-01-23 12:25:52.000000000 +0100
-+++ ./util/i386/pc/grub-mkrescue.in	2008-02-03 14:15:19.000000000 +0100
-@@ -1,7 +1,7 @@
- #! /bin/sh -e
- 
- # Make GRUB rescue image
--# Copyright (C) 1999,2000,2001,2002,2003,2004,2005,2006,2007  Free Software Foundation, Inc.
-+# Copyright (C) 1999,2000,2001,2002,2003,2004,2005,2006,2007,2008  Free Software Foundation, Inc.
- #
- # GRUB is free software: you can redistribute it and/or modify
- # it under the terms of the GNU General Public License as published by
-@@ -102,41 +102,45 @@ if test "x$output_image" = x; then
-   exit 1
- fi
- 
--if [ "x${image_type}" = "xfloppy" ] ; then
--  floppy_image=${output_image}
--else
--  floppy_image=`mktemp`
--fi
-+aux_dir=`mktemp -d`
-+mkdir -p ${aux_dir}/boot/grub
- 
--memdisk_dir=`mktemp -d`
--mkdir -p ${memdisk_dir}/boot/grub
- cp ${input_dir}/*.mod \
-   ${input_dir}/command.lst ${input_dir}/moddep.lst ${input_dir}/fs.lst \
--  ${memdisk_dir}/boot/grub/
-+  ${aux_dir}/boot/grub/
- 
- if test "x$overlay" = x ; then : ; else
--  cp -dpR ${overlay}/* ${memdisk_dir}/
-+  cp -dpR ${overlay}/* ${aux_dir}/
- fi
- 
--memdisk_img=`mktemp`
--tar -C ${memdisk_dir} -cf ${memdisk_img} boot
--rm -rf ${memdisk_dir}
--
--core_img=`mktemp`
--${grub_mkimage} -d ${input_dir}/ -m ${memdisk_img} -o ${core_img} memdisk cpio biosdisk ${modules}
--rm -f ${memdisk_img}
--cat ${input_dir}/boot.img ${core_img} /dev/zero | dd bs=1024 count=1440 > $floppy_image
--rm -f ${core_img}
--
- if [ "x${image_type}" = "xfloppy" ] ; then
--  exit 0
-+  # build memdisk
-+  memdisk_img=`mktemp`
-+  tar -C ${aux_dir} -cf ${memdisk_img} boot
-+  rm -rf ${aux_dir}
-+
-+  # build core.img
-+  core_img=`mktemp`
-+  ${grub_mkimage} -d ${input_dir}/ -m ${memdisk_img} -o ${core_img} memdisk cpio biosdisk ${modules}
-+  rm -f ${memdisk_img}
-+
-+  # build floppy image
-+  cat ${input_dir}/boot.img ${core_img} /dev/zero | dd bs=1024 count=1440 > $output_image
-+  rm -f ${core_img}
-+else
-+  # build core.img
-+  core_img=`mktemp`
-+  ${grub_mkimage} -d ${input_dir}/ -o ${core_img} biosdisk iso9660 ${modules}
-+
-+  # build grub_eltorito image
-+  cat ${input_dir}/cdboot.img ${core_img} > ${aux_dir}/boot/grub/grub_eltorito
-+  rm -f ${core_img}
-+
-+  # build iso image
-+  genisoimage -b boot/grub/grub_eltorito \
-+    -no-emul-boot -boot-load-size 4 -boot-info-table \
-+    -o ${output_image} -r ${aux_dir}
-+  rm -rf ${aux_dir}
- fi
- 
--iso_dir=`mktemp -d`
--cp $floppy_image ${iso_dir}/floppy.img
--genisoimage -b floppy.img -o ${output_image} -r ${iso_dir}
--rm -rf ${iso_dir}
--
--rm -f ${floppy_image}
--
- exit 0
+* Add support for ATA/ATAPI.
 
---+HP7ph2BbKc20aGI--
+* Add update-grub script to generate grub.cfg.
+
+* Add grub-mkrescue script to generate floppy or ElTorito images
+  (i386-pc only).
+
+* Add support for background images in gfxterm (background_image command).
+
+* Add support for detection of 64-bit support in CPU (cpuid command).
+
+* GPT is now enabled in i386-pc target.
+
+* Add grub-install for EFI.
+
+* Ported to the following new platforms: Efika, coreboot (a.k.a. LinuxBIOS),
+  OLPC XO.
+
+* Add support for colored menu (menu_color_normal and menu_color_highlight
+  variables).
+
+* Fix support for loading Linux zImages (such as memtest86).
+
+Thanks,
+Okuji
 
 
