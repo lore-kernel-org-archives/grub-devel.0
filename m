@@ -1,37 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLht3-00011a-Gj
-	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 11:40:09 -0500
+	id 1JLi5z-00086g-C6
+	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 11:53:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLht1-000118-AU
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:40:07 -0500
+	id 1JLi5y-00086E-64
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:53:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLhsw-00010Q-Tn
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:40:06 -0500
+	id 1JLi5w-00085w-FV
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:53:29 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLhsw-00010M-JV
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:40:02 -0500
-Received: from kollasch.net ([168.103.54.221] helo=mail.kollasch.net)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLi5w-00085t-D5
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:53:28 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jakllsch@kollasch.net>) id 1JLhsw-00079n-CZ
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:40:02 -0500
-Received: from kirkkit.kollasch.net (unknown
-	[IPv6:2002:a867:36dd:1:216:3eff:fed1:27c5])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	(Authenticated sender: jakllsch@KOLLASCH.NET)
-	by mail.kollasch.net (Postfix) with ESMTP id 3DF623C126
-	for <grub-devel@gnu.org>; Sun,  3 Feb 2008 16:38:33 +0000 (UTC)
-Date: Sun, 3 Feb 2008 10:39:33 -0600
-From: jakllsch@kollasch.net
-To: grub-devel@gnu.org
-Message-ID: <20080203163933.GJ1756@kirkkit.kollasch.net>
+	(envelope-from <okuji@enbug.org>) id 1JLi5w-0000Z0-6B
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 11:53:28 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 889123EB23
+	for <grub-devel@gnu.org>; Sun,  3 Feb 2008 18:00:14 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 3 Feb 2008 17:53:23 +0100
+User-Agent: KMail/1.9.4
+References: <47A4E372.2050000@comcast.net> <47A5D3F5.8030009@comcast.net>
+	<20080203151843.GA1863@thorin>
+In-Reply-To: <20080203151843.GA1863@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="RNGrj7vazCqBHNw7"
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-User-Agent: Mutt/1.5.16 (2007-06-09)
-X-detected-kernel: by monty-python.gnu.org: NetBSD 3.0 (DF)
-Subject: multiboot2 vs. grub2 implementation
+Message-Id: <200802031753.23905.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: root seems to be incorrectly set after install
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,63 +45,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 16:40:08 -0000
+X-List-Received-Date: Sun, 03 Feb 2008 16:53:30 -0000
 
+On Sunday 03 February 2008 16:18, Robert Millan wrote:
+> On Sun, Feb 03, 2008 at 09:47:17AM -0500, George Lengel wrote:
+> > Dear Robert,
+> >
+> > I now get a 0x80 at the top of the screen just before the rescue mode
+> > line. This indicates I am using my compiled version and also confirms
+> > your suspicion about the BIOS, right?
+> >
+> > >What version of GRUB Legacy did you install in that system?  Did you
+> > > modify GRUB Legacy when you installed it, or something like that?
+> >
+> > I use Grub legacy from Debian which is 0.97. It has worked for years and
+> > years without any problem and I never did anything past a simple apt-get
+> > and accept the defaults when configuring it.
+>
+> Can you check if you can override the root device by invoking grub-setup
+> manually with --root-device parameter?
 
---RNGrj7vazCqBHNw7
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+I have looked at this problem deeply, and I think the following changes would 
+be required:
 
-Hi,
+- A variable to specify where grub.cfg and modules are present. Currently, we 
+have it only for a prefix without a drive. So grub_root_drive or something 
+must be added. It could be added to kern/i386/pc/startup.S, but 
+boot/i386/pc/boot.S might be more appropriate (if there is space large 
+enough).
 
-In the course of actually trying to use the MultibootDraft, I've discovered
-some places where the draft and the grub2 implementation differ.
+- grub-setup must handle a root drive independently, of a boot drive or an 
+embedding drive.
 
- * Multiboot Information Tags
-  * Start Tag
-    The Draft says key is 0x0000, grub2 says 0x0001.
-  * Boot Loader Name tag is different
-    The Draft says 0x0001, grub2 says 0x0002.
-  * Module/Kernel Tags
-    These tags seem to have different keys and different data formats
-    than the draft indicates.
-  * Memory Map Tag
-    Does not seem to be implemented.
+- kern/i386/pc/init.c must be modified accordingly.
 
-Additionally, the word-length of the values does not seem consistent.
-bit 17 of the flags does not seem to affect the word size used in the
-Multiboot Information structure.=20
+The scinarii would be the following:
 
-The Operating System Image header's load_addr and entry_addr fields
-do not seem to be recognized, even with bit 8 in the flags set.  But
-I did use 64-bit values for the addresses, so this may be the same
-as the issue in the preceding paragraph.
+- If a core image is embedded, and a grub directory is in the same drive, all 
+drives should be set to -1, thus a boot drive passed by BIOS or another boot 
+loader will be used.
 
+- If a core image is embedded, and a grub directory is in a different drive, a 
+root drive must be explicitly set by grub-setup. The other drives will be set 
+by BIOS or another boot loader.
 
-The entry physical address field is very useful to the kernel I'm
-using, as the ELF64 entry address supplied by the kernel I'm working
-with is the virtual address, not the physical address.
-The load address information in the ELF64 kernel I have are presently
-also virtual addresses though this could/should probably be
-changed in the linker script.  The kernel command line,
-as well as the memory map are also useful tags for this x86_64 kernel.
+- If a core image is not embedded, and it is in the same drive, the same as 
+the first example.
 
+- If a core image is not embedded, and it is in a different drive, an 
+embedding drive is identical to a root drive, and must be set explicitly by 
+grub-setup.
 
-	Jonathan Kollasch
+I am planning to fix it myself, but if I look too slow, please feel free to 
+fix it instead of me.
 
---RNGrj7vazCqBHNw7
-Content-Type: application/pgp-signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.7 (GNU/Linux)
-
-iD8DBQFHpe5FOjx1ye3hmokRAgwhAKCVoHdQej6u2ARSkbeL1yRSjBp23ACgol2P
-mWZboY53kznAt/Kw/kox9g0=
-=LtWj
------END PGP SIGNATURE-----
-
---RNGrj7vazCqBHNw7--
+Okuji
 
 
