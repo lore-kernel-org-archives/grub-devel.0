@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLUch-0004nn-IB
-	for mharc-grub-devel@gnu.org; Sat, 02 Feb 2008 21:30:23 -0500
+	id 1JLVAh-0001si-RL
+	for mharc-grub-devel@gnu.org; Sat, 02 Feb 2008 22:05:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLUcf-0004lO-DG
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 21:30:21 -0500
+	id 1JLVAg-0001sU-HM
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:05:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLUcd-0004jA-TS
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 21:30:20 -0500
+	id 1JLVAf-0001sF-43
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:05:30 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLUcd-0004j7-Op
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 21:30:19 -0500
-Received: from kollasch.net ([168.103.54.221] helo=mail.kollasch.net)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLVAe-0001sC-Ty
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:05:28 -0500
+Received: from ti-out-0910.google.com ([209.85.142.188])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jakllsch@kollasch.net>) id 1JLUcd-0006PO-HM
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 21:30:19 -0500
-Received: from kirkkit.kollasch.net (unknown
-	[IPv6:2002:a867:36dd:1:216:3eff:fed1:27c5])
-	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
-	(Client did not present a certificate)
-	(Authenticated sender: jakllsch@KOLLASCH.NET)
-	by mail.kollasch.net (Postfix) with ESMTP id 733163C126
-	for <grub-devel@gnu.org>; Sun,  3 Feb 2008 02:28:50 +0000 (UTC)
-Date: Sat, 2 Feb 2008 20:29:48 -0600
-From: jakllsch@kollasch.net
-To: grub-devel@gnu.org
-Message-ID: <20080203022948.GH1756@kirkkit.kollasch.net>
+	(envelope-from <bean123ch@gmail.com>) id 1JLVAe-0001PU-9k
+	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:05:28 -0500
+Received: by ti-out-0910.google.com with SMTP id a20so44829tia.10
+	for <grub-devel@gnu.org>; Sat, 02 Feb 2008 19:05:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=Lh+UYrar9Gz8T29ER7ICSl7h/18JcrhxlNkdb9n6/pU=;
+	b=nUb8wUpEYrNKweEJlZOO1CX+xdT/yCr+cWzAwI/yAuReorhdKA/7qBRcvmp3NqFlBtVOtlaSeHH5kpo1GsxqWc0wN9wsMmXg/yb47h2fevvvEY1rCJYFemKxZRUMt0JEYTvWuXNlQccOK+J2kc5/9eTNfE+T/cSxMR+jicA9Zjw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=WeVE7lVn08u9QIG9rxgBEMbiCsIBe4yYsuehv5djOJnw2unzi/WQBNfIkUjHI0CpUNrLSbVGzw/p9i6EPGS76DU2DNI9LmAdrt7eicWd0oTm3BVun/Y0K3C4eiNIFlvQ0G/zap8gyBLRk8JA28NHCbwZVvRm7Br9EnSmJ7MlTbc=
+Received: by 10.110.2.2 with SMTP id 2mr2754600tib.14.1202007926423;
+	Sat, 02 Feb 2008 19:05:26 -0800 (PST)
+Received: by 10.110.62.19 with HTTP; Sat, 2 Feb 2008 19:05:26 -0800 (PST)
+Message-ID: <ca0f59980802021905ndce3e3j5ef8ac84a13a1a18@mail.gmail.com>
+Date: Sun, 3 Feb 2008 11:05:26 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080202210714.GA7593@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="VSaCG/zfRnOiPJtU"
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-User-Agent: Mutt/1.5.16 (2007-06-09)
-X-detected-kernel: by monty-python.gnu.org: NetBSD 3.0 (DF)
-Subject: kernel arguments in multiboot2?
+References: <20080202204400.GA346@thorin> <87r6fvcbw2.fsf@xs4all.nl>
+	<20080202210714.GA7593@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: grub.cfg parser still doesn't abort on error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,32 +51,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 02:30:22 -0000
+X-List-Received-Date: Sun, 03 Feb 2008 03:05:30 -0000
 
+On Feb 3, 2008 5:07 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Sat, Feb 02, 2008 at 09:59:57PM +0100, Marco Gerards wrote:
+> > Robert Millan <rmh@aybabtu.com> writes:
+> >
+> > > Try the following grub.cfg:
+> > >
+> > >   cat (memdisk)/non-existant-file
+> > >   echo this point should never be reached
+> > >   read
+> > >
+> > > You'll see that the echo is reached, even if cat returned an error.
+> > >
+> > > This becomes much worse when found in situations like:
+> > >
+> > >   font (xxx)/some-file.pff
+> > >   terminal gfxterm
+> > >
+> > > and the font wasn't loaded.
+> >
+> > Urgh!  Bean committed a patch that zero'ed the error.  Perhaps it was
+> > wrong? ;-)
+> >
+> > Can you try reverting it? :-)
+>
+> Actually, it was wrong before that.
 
---VSaCG/zfRnOiPJtU
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+i think you can use the if statement to test command result.
 
-Hi,
-
-Are there any plans for a kernel command line tag
-in the multiboot2 draft?
-
-	Jonathan Kollasch
-
---VSaCG/zfRnOiPJtU
-Content-Type: application/pgp-signature
-Content-Disposition: inline
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.7 (GNU/Linux)
-
-iD8DBQFHpSccOjx1ye3hmokRAuVKAKClvZwf2JcQhNmnCPuML2FxJ7WN/ACcCy01
-du08ZnD89zY7OvYunyqhrs0=
-=CIuQ
------END PGP SIGNATURE-----
-
---VSaCG/zfRnOiPJtU--
+-- 
+Bean
 
 
