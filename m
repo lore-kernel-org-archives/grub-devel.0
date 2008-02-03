@@ -1,50 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLaCd-0000Gl-JN
-	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 03:27:51 -0500
+	id 1JLeO8-0003Rt-EN
+	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 07:56:00 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLaCb-0000FH-Lt
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 03:27:49 -0500
+	id 1JLeO5-0003OO-RK
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 07:55:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLaCZ-0000E9-Gx
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 03:27:48 -0500
+	id 1JLeO4-0003N8-Ru
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 07:55:57 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLaCZ-0000E6-6D
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 03:27:47 -0500
-Received: from ti-out-0910.google.com ([209.85.142.190])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JLaCY-0002gd-Na
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 03:27:47 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so50936tia.10
-	for <grub-devel@gnu.org>; Sun, 03 Feb 2008 00:27:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=yoqwjD8NcObinMvg+2IXlOfSKMZVP82whGgN+5DMdqM=;
-	b=KjHhGbYoOpvjKajDiJJXORvGwgOS8+VpV/r3N3AQQ0/m4gRQ62QwI5KOu376SA4YrzLJYyYYO415dFuksw6tdzMBI9CaCtWN1KbH+78xACqj16a6cWRZLCBCqpK+tEHrHt4/VKdYkjLm6eHvTMiY4QepGCrTHFwIIarq/1sIcoI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=n9hPw87a4lJB7J8uzz4gmWgN7Q4l9+DICkwkW4BoDG5b/L4rpTxCjIZJgleoj3IwOMnhEDHm85wxn8GiYOr25DaqkOyAa4PUOfI+sZz8ySTQSR7EWto3+KFiCbC2Xx67taI6BSHOea1RvftcVGq9Va/6YARVRKVBHPyR1tzbusk=
-Received: by 10.110.8.5 with SMTP id 5mr2754530tih.53.1202027265002;
-	Sun, 03 Feb 2008 00:27:45 -0800 (PST)
-Received: by 10.110.62.19 with HTTP; Sun, 3 Feb 2008 00:27:44 -0800 (PST)
-Message-ID: <ca0f59980802030027p1933d318y3630bd5a1f1182e@mail.gmail.com>
-Date: Sun, 3 Feb 2008 16:27:44 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080202172434.GA13635@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLeO4-0003N1-OQ
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 07:55:56 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JLeO4-0008Tu-DG
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 07:55:56 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JLeM4-0001sL-DA
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 13:53:52 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JLcaN-0005Fu-70
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 12:00:31 +0100
+Date: Sun, 3 Feb 2008 12:00:31 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080203110031.GB19947@thorin>
+References: <47A4E372.2050000@comcast.net> <20080202223923.GA5661@thorin>
+	<47A538A3.50904@comcast.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <ca0f59980801291122i70412c03u2dd4982b1b9c97ac@mail.gmail.com>
-	<ca0f59980801310038w61dc3815t1521f023cb822bc@mail.gmail.com>
-	<20080131110906.GC12043@thorin> <200801311236.44594.okuji@enbug.org>
-	<ca0f59980801310443q1f39145bu4a41d0c592313480@mail.gmail.com>
-	<ca0f59980802020619l7099e0bdm6ded748df07a9e1f@mail.gmail.com>
-	<20080202163353.GA24700@thorin>
-	<ca0f59980802020916m33f11bd2qd4d3f97b5fa014e9@mail.gmail.com>
-	<20080202172434.GA13635@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] eltorito cdrom boot
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <47A538A3.50904@comcast.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: root seems to be incorrectly set after install
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,11 +52,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 08:27:50 -0000
+X-List-Received-Date: Sun, 03 Feb 2008 12:55:58 -0000
 
-Committed.
+On Sat, Feb 02, 2008 at 10:44:35PM -0500, George Lengel wrote:
+> Robert Millan wrote:
+> >
+> >
+> >Sounds like grub_boot_drive not having the right info.  It works when 
+> >received
+> >via multiboot, but not from boot.img.
+> >
+> >Does the attached patch fix your problem?  Just a guess ...
+> >  
+> 
+> Hello,
+> 
+> Thanks for the try. It did not appear to make a difference, though I 
+> cannot rule out I did not apply the patch and recompile correctly. I 
+> hope I did though and everything I checked indicated I was using my 
+> compiled version and not the original Debian package.
+
+You need to be sure.  It's hard enough to try guessing what the problem may
+be, to make it even harder this way.
+
+> Is there something 
+> I can check so we can be convinced I am using the patched version?
+
+Try:
+
+diff -ur grub2/kern/i386/pc/init.c tmp/kern/i386/pc/init.c
+--- grub2/kern/i386/pc/init.c   2008-01-23 12:25:52.000000000 +0100
++++ tmp/kern/i386/pc/init.c     2008-02-03 11:58:31.000000000 +0100
+@@ -232,6 +232,8 @@
+
+   if (! grub_os_area_addr)
+     grub_fatal ("no upper memory");
++
++  grub_printf ("%p\n", grub_boot_drive);
+ }
+
+ void
+
+this will also tell you the grub_boot_drive value (let us know).
+
+> What you said in the comments of the patch actually makes sense. I 
+> remember many years ago I had an odd issue with OS/2 Boot Manager acting 
+> strange. Eventually, the culprit seemed to be something buggy with my 
+> BIOS and the way it booted drives. It has been a long time and I don't 
+> remember the specific details, but I am sure there was something similar 
+> to your idea.
+
+What version of GRUB Legacy did you install in that system?  Did you modify
+GRUB Legacy when you installed it, or something like that?
+
+Does a recent GRUB Legacy install work on that board?
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
