@@ -1,36 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLfYd-0004vQ-DW
-	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 09:10:55 -0500
+	id 1JLg7u-0000Qi-Nb
+	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 09:47:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLfYc-0004u5-55
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 09:10:54 -0500
+	id 1JLg7t-0000OT-8m
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 09:47:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLfYb-0004tT-Hv
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 09:10:53 -0500
+	id 1JLg7r-0000Ky-P6
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 09:47:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43)
-	id 1JLfYZ-0004qt-CU; Sun, 03 Feb 2008 09:10:51 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLg7r-0000Kk-Kl
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 09:47:19 -0500
+Received: from qmta07.westchester.pa.mail.comcast.net ([76.96.62.64])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>)
-	id 1JLfYZ-0004Ue-4k; Sun, 03 Feb 2008 09:10:51 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 3C59F3EB23;
-	Sun,  3 Feb 2008 15:17:38 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: bug-grub@gnu.org
-Date: Sun, 3 Feb 2008 15:10:48 +0100
-User-Agent: KMail/1.9.4
+	(envelope-from <lengel1@comcast.net>) id 1JLg7r-0001pX-C4
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 09:47:19 -0500
+Received: from OMTA07.westchester.pa.mail.comcast.net ([76.96.62.59])
+	by QMTA07.westchester.pa.mail.comcast.net with comcast
+	id l0PD1Y0021GhbT85707n00; Sun, 03 Feb 2008 14:47:14 +0000
+Received: from [192.168.15.203] ([68.61.16.43])
+	by OMTA07.westchester.pa.mail.comcast.net with comcast
+	id l2nJ1Y0010vkq983T00000; Sun, 03 Feb 2008 14:47:18 +0000
+X-Authority-Analysis: v=1.0 c=1 a=UhUrQsxbYUUA:10 a=FooXZ1lzPTFYEPlbLwQA:9
+	a=y67eUtKY9GnDjMlSgAMA:7 a=JcRasa_ITIMSc06gBJC5JLWC8hwA:4
+	a=Dqp-bWOt5EsA:10
+Message-ID: <47A5D3F5.8030009@comcast.net>
+Date: Sun, 03 Feb 2008 09:47:17 -0500
+From: George Lengel <lengel1@comcast.net>
+User-Agent: Mozilla-Thunderbird 2.0.0.6 (X11/20071009)
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <47A4E372.2050000@comcast.net>
+	<20080202223923.GA5661@thorin>	<47A538A3.50904@comcast.net>
+	<20080203110031.GB19947@thorin>
+In-Reply-To: <20080203110031.GB19947@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200802031510.49159.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: grub-devel@gnu.org
-Subject: GRUB 1.96 is released
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: root seems to be incorrectly set after install
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,59 +50,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 14:10:54 -0000
+X-List-Received-Date: Sun, 03 Feb 2008 14:47:21 -0000
 
-I'm happy to announce the release of GRUB 1.96. This is the seventh of
-our prereleases leading up to GRUB 2.0. We encourage you to try it, as
-we have done a significant amount of work towards GRUB 2. Note that this 
-release is mainly for developers who are willing to contribute to our 
-project. If you need a working solution immediately, you'd better to stick to 
-GRUB Legacy at the moment.
+Robert Millan wrote:
+> On Sat, Feb 02, 2008 at 10:44:35PM -0500, George Lengel wrote:
+>   
+>> Robert Millan wrote:
+>>     
+>>> Sounds like grub_boot_drive not having the right info.  It works when 
+>>> received
+>>> via multiboot, but not from boot.img.
+>>>
+>>> Does the attached patch fix your problem?  Just a guess ...
+>>>  
+>>>       
+>> Hello,
+>>
+>> Thanks for the try. It did not appear to make a difference, though I 
+>> cannot rule out I did not apply the patch and recompile correctly. I 
+>> hope I did though and everything I checked indicated I was using my 
+>> compiled version and not the original Debian package.
+>>     
+>
+> You need to be sure.  It's hard enough to try guessing what the problem may
+> be, to make it even harder this way.
+>
+>   
+>> Is there something 
+>> I can check so we can be convinced I am using the patched version?
+>>     
+>
+> Try:
+>
+> diff -ur grub2/kern/i386/pc/init.c tmp/kern/i386/pc/init.c
+> --- grub2/kern/i386/pc/init.c   2008-01-23 12:25:52.000000000 +0100
+> +++ tmp/kern/i386/pc/init.c     2008-02-03 11:58:31.000000000 +0100
+> @@ -232,6 +232,8 @@
+>
+>    if (! grub_os_area_addr)
+>      grub_fatal ("no upper memory");
+> +
+> +  grub_printf ("%p\n", grub_boot_drive);
+>  }
+>
+>  void
+>
+> this will also tell you the grub_boot_drive value (let us know).
+>   
 
-The source distribution is available from <ftp://alpha.gnu.org/gnu/grub/>.
+Dear Robert,
 
-Send any questions, ideas, bug reports to <bug-grub@gnu.org>. For discussions 
-about the development, to <grub-devel@gnu.org>.
+I now get a 0x80 at the top of the screen just before the rescue mode 
+line. This indicates I am using my compiled version and also confirms 
+your suspicion about the BIOS, right?
 
-Here is the relevant NEWS:
+>
+> What version of GRUB Legacy did you install in that system?  Did you modify
+> GRUB Legacy when you installed it, or something like that?
+>   
 
-New in 1.96 - 2008-02-03:
+I use Grub legacy from Debian which is 0.97. It has worked for years and 
+years without any problem and I never did anything past a simple apt-get 
+and accept the defaults when configuring it.
 
-* The license term is changed to GNU General Public License Version 3.
 
-* grub-emu is made optional.  Now you have to use
-  `--enable-grub-emu' to enable it.
 
-* Add Multiboot2 support.
-
-* grub-emu can access the host filesystem now.
-
-* Add support for the NTFS, cpio/tar and Reiserfs filesystems.
-
-* Add support for ATA/ATAPI.
-
-* Add update-grub script to generate grub.cfg.
-
-* Add grub-mkrescue script to generate floppy or ElTorito images
-  (i386-pc only).
-
-* Add support for background images in gfxterm (background_image command).
-
-* Add support for detection of 64-bit support in CPU (cpuid command).
-
-* GPT is now enabled in i386-pc target.
-
-* Add grub-install for EFI.
-
-* Ported to the following new platforms: Efika, coreboot (a.k.a. LinuxBIOS),
-  OLPC XO.
-
-* Add support for colored menu (menu_color_normal and menu_color_highlight
-  variables).
-
-* Fix support for loading Linux zImages (such as memtest86).
-
-Thanks,
-Okuji
 
 
