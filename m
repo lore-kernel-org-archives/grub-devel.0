@@ -1,38 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLebC-00061e-6b
-	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 08:09:30 -0500
+	id 1JLex5-0004se-OI
+	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 08:32:07 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLebA-00061H-VC
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:09:29 -0500
+	id 1JLex4-0004sK-In
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:32:06 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLeb9-00060s-C8
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:09:28 -0500
+	id 1JLex3-0004rh-83
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:32:06 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLeb9-00060p-4C
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:09:27 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JLeb8-000476-OL
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:09:26 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 639D23EB23
-	for <grub-devel@gnu.org>; Sun,  3 Feb 2008 14:16:12 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLex2-0004ra-S0
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:32:04 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JLex2-0008GG-Ha
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 08:32:04 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JLewt-0001xH-EB
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 14:31:55 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JLeux-0001Zc-OQ
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 14:29:55 +0100
+Date: Sun, 3 Feb 2008 14:29:55 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 3 Feb 2008 14:09:21 +0100
-User-Agent: KMail/1.9.4
-References: <20080202204400.GA346@thorin>
+Message-ID: <20080203132955.GA5989@thorin>
+References: <20080202204400.GA346@thorin> <87r6fvcbw2.fsf@xs4all.nl>
+	<20080202210714.GA7593@thorin>
 	<ca0f59980802021905ndce3e3j5ef8ac84a13a1a18@mail.gmail.com>
 	<20080203105506.GA19947@thorin>
-In-Reply-To: <20080203105506.GA19947@thorin>
+	<ca0f59980802030505m636c4425x9c2e130788cf7d9@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Message-Id: <200802031409.21922.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980802030505m636c4425x9c2e130788cf7d9@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: grub.cfg parser still doesn't abort on error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,18 +55,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 13:09:29 -0000
+X-List-Received-Date: Sun, 03 Feb 2008 13:32:06 -0000
 
-On Sunday 03 February 2008 11:55, Robert Millan wrote:
-> You mean it is intentional?  I think it's a bad plan to assume user will
-> check for error status of each command, specially in situations like
-> font/gfxterm.
+On Sun, Feb 03, 2008 at 09:05:38PM +0800, Bean wrote:
+> 
+> if font (xxx)/some-file.pff ; then
+>   # graphic mode setting
+> else
+>   # text mode setting
+> fi
+> 
+> i think this behavior is consistent with sh, an error code returned
+> from command should not cause the script to abort.
 
-It is quite intentional. This behavior is consistent with Bash and GRUB 
-Legacy. The concept is that the user still gets something, even if there is a 
-small error. Since GRUB supports rewriting menu entries at runtime, this is 
-generally a good thing.
+Urg, part of update-grub was written with the idea that this ought to be
+handled in "build" time.  I guess I'll have to overhaul some of it...
 
-Okuji
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
