@@ -1,41 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLVmc-0002vS-Ce
-	for mharc-grub-devel@gnu.org; Sat, 02 Feb 2008 22:44:42 -0500
+	id 1JLXsF-0001Dw-Ib
+	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 00:58:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLVmb-0002vN-5E
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:44:41 -0500
+	id 1JLXsB-0001DC-Rp
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 00:58:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLVmY-0002vA-Mn
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:44:39 -0500
+	id 1JLXs9-0001Ce-PW
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 00:58:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLVmY-0002v5-Ia
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:44:38 -0500
-Received: from qmta03.emeryville.ca.mail.comcast.net ([76.96.30.32])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lengel1@comcast.net>) id 1JLVmY-0005WR-0l
-	for grub-devel@gnu.org; Sat, 02 Feb 2008 22:44:38 -0500
-Received: from OMTA09.emeryville.ca.mail.comcast.net ([76.96.30.20])
-	by QMTA03.emeryville.ca.mail.comcast.net with comcast
-	id keXX1Y0040S2fkCA30eT00; Sun, 03 Feb 2008 03:44:30 +0000
-Received: from [192.168.15.203] ([68.61.16.43])
-	by OMTA09.emeryville.ca.mail.comcast.net with comcast
-	id krkc1Y0010vkq988V00000; Sun, 03 Feb 2008 03:44:37 +0000
-X-Authority-Analysis: v=1.0 c=1 a=UhUrQsxbYUUA:10 a=gd2oPaTIHeKMjCQaF04A:9
-	a=gy_gD1F_YAFxtrITvsUA:7 a=C58uFO-jncEzxT47q9tTy2kmxPIA:4
-	a=Dqp-bWOt5EsA:10
-Message-ID: <47A538A3.50904@comcast.net>
-Date: Sat, 02 Feb 2008 22:44:35 -0500
-From: George Lengel <lengel1@comcast.net>
-User-Agent: Mozilla-Thunderbird 2.0.0.6 (X11/20071009)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLXs9-0001Cb-LI
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 00:58:33 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JLXs9-0002bk-8z
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 00:58:33 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 03 Feb 2008 00:58:32 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 3BB31619055
+	for <grub-devel@gnu.org>; Sun,  3 Feb 2008 00:58:32 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <47A4E372.2050000@comcast.net> <20080202223923.GA5661@thorin>
-In-Reply-To: <20080202223923.GA5661@thorin>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+In-Reply-To: <20080202143446.GA6583@io.com>
+References: <20080131160805.GA6114@io.com> <1201886730.7586.22.camel@dv>
+	<20080201184413.GA9474@io.com> <200802021311.19111.okuji@enbug.org>
+	<20080202143446.GA6583@io.com>
+Content-Type: text/plain
+Date: Sun, 03 Feb 2008 00:58:31 -0500
+Message-Id: <1202018311.28138.7.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: root seems to be incorrectly set after install
+Subject: Re: Does grub2 solve this problem I am having with grub1? RE:
+	usbsticks.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,31 +48,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 03:44:41 -0000
+X-List-Received-Date: Sun, 03 Feb 2008 05:58:36 -0000
 
-Robert Millan wrote:
->
->
-> Sounds like grub_boot_drive not having the right info.  It works when received
-> via multiboot, but not from boot.img.
->
-> Does the attached patch fix your problem?  Just a guess ...
->   
+On Sat, 2008-02-02 at 08:34 -0600, Paul Elliott wrote:
+> On Sat, Feb 02, 2008 at 01:11:18PM +0100, Yoshinori K. Okuji wrote:
+> > 
+> > It is already there. GRUB 2 already supports setting a root based on a 
+> > filesystem label or a path.
 
-Hello,
+Indeed!  That's much easier that LVM :-)
 
-Thanks for the try. It did not appear to make a difference, though I 
-cannot rule out I did not apply the patch and recompile correctly. I 
-hope I did though and everything I checked indicated I was using my 
-compiled version and not the original Debian package. Is there something 
-I can check so we can be convinced I am using the patched version?
+> What is the syntax? How do I set it up? Are there example grub2 setups?
 
-What you said in the comments of the patch actually makes sense. I 
-remember many years ago I had an odd issue with OS/2 Boot Manager acting 
-strange. Eventually, the culprit seemed to be something buggy with my 
-BIOS and the way it booted drives. It has been a long time and I don't 
-remember the specific details, but I am sure there was something similar 
-to your idea.
+grub> help search
+Usage: search [-f|-l|-s] NAME
+Search devices by a file or a filesystem label. If --set is specified,
+the first device found is set to a variable. If no variable name is
+specified, "root" is used.
 
+-f, --file                search devices by a file (default)
+-l, --label               search devices by a filesystem label
+-s, --set=VAR             set a variable to the first device found
+-h, --help                display this help and exit
+-u, --usage               display the usage of this command and exit
+grub>
+
+
+That means, you can use unique labels like "usbstick-fedora8" and then
+use:
+
+search -f usbstick-fedora8
+linux /boot/vmlinuz-2.6.24-f8
+initrd /boot/initrd-2.6.24-f8.img
+
+or something like that.
+
+-- 
+Regards,
+Pavel Roskin
 
 
