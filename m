@@ -1,40 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JM3nm-0003Zy-G2
-	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 11:04:10 -0500
+	id 1JM3sn-0000rv-6O
+	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 11:09:21 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JM3nl-0003XZ-1U
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:04:09 -0500
+	id 1JM3sk-0000lw-Pd
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:09:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JM3nj-0003TU-5e
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:04:08 -0500
+	id 1JM3si-0000eF-CN
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:09:17 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JM3ni-0003Sw-Vg
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:04:07 -0500
-Received: from smtp-vbr12.xs4all.nl ([194.109.24.32])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JM3ni-0007eL-Lh
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:04:06 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id m14G45A9063052
-	for <grub-devel@gnu.org>; Mon, 4 Feb 2008 17:04:05 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JM3sh-0000dL-R6
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:09:15 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JM3sh-00008O-EJ
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:09:15 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JM3sf-000610-Hk; Mon, 04 Feb 2008 17:09:13 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JM3rA-0004MM-VK; Mon, 04 Feb 2008 17:07:40 +0100
+Date: Mon, 4 Feb 2008 17:07:40 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980802020515t70f73024g344fab02a9de6ee9@mail.gmail.com>
-	<878x2090ru.fsf@xs4all.nl>
-	<b6a2187b0802040759s1c347eb2ycde4f0621bbf182f@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Mon, 04 Feb 2008 17:05:54 +0100
-In-Reply-To: <b6a2187b0802040759s1c347eb2ycde4f0621bbf182f@mail.gmail.com>
-	(Jeff Chua's message of "Mon, 4 Feb 2008 23:59:36 +0800")
-Message-ID: <87ejbs7llp.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+Message-ID: <20080204160740.GA16651@thorin>
+References: <20080128165504.GB9715@thorin> <20080129051252.GA2504@saphi>
+	<20080129095922.GA31756@thorin>
+	<1201602926.479f016e27f08@imp.free.fr>
+	<20080129113219.GA22894@thorin>
+	<1201611409.479f22918bed6@imp.free.fr>
+	<20080129131934.GB26291@thorin> <871w80adut.fsf@xs4all.nl>
+	<20080130054811.GA4665@saphi> <87d4rc9145.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] support joliet extension in iso9660 filesystem
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <87d4rc9145.fsf@xs4all.nl>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Tristan Gingold <tgingold@free.fr>
+Subject: Re: IA64 port
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,33 +58,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Feb 2008 16:04:09 -0000
+X-List-Received-Date: Mon, 04 Feb 2008 16:09:19 -0000
 
-"Jeff Chua" <jeff.chua.linux@gmail.com> writes:
+On Mon, Feb 04, 2008 at 04:45:30PM +0100, Marco Gerards wrote:
+> Tristan Gingold <tgingold@free.fr> writes:
+> 
+> > On Tue, Jan 29, 2008 at 03:46:50PM +0100, Marco Gerards wrote:
+> >> If you send in a new patch that addresses Robert's concerns +
+> >> Changelog entry, I will go over it ASAP :-).  Giving the same comments
+> >> as Robert does seems like a waste of time for everyone.  Is this ok
+> >> for you?
+> >
+> > Here is the IA64 port patch.  I will send separately the FAT patch (optionnal)
+> > and I will mail my proposal to merge the both efi tools.
+> 
+> Is this patch still relevant, or if I reply to this, will I comment on
+> old code?
 
-> On Feb 4, 2008 11:52 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
->> Bean <bean123ch@gmail.com> writes:
->>
->> Hi,
->>
->> > This patch add joliet extension support for iso9660.
->>
->> Great!  Hopefully Rockridge still works?
->
-> How do this test this? Grub1's stage2_eltorito boot up fine. But I
-> tried "cat cdboot.img core.img >grub2cd.bin" and doesn't seem to read
-> from the cd. I got as far as the grub command line after bootup, and
-> can't locate the linux boot file on the cd.
+I think it is.
 
-What is "this"?  This patch?
+-- 
+Robert Millan
 
-> Any idea on how to read from the cd? I've tried "ls", but can't read
-> from (ata)/.
-
-You need iso9660.mod.  Did you see my post on ATA from two days ago?
-
---
-Marco
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
