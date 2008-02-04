@@ -1,37 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLmqg-00017H-O1
-	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 16:58:02 -0500
+	id 1JLsIB-0003cZ-20
+	for mharc-grub-devel@gnu.org; Sun, 03 Feb 2008 22:46:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLmqf-00015p-7L
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 16:58:01 -0500
+	id 1JLsI9-0003bj-NM
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 22:46:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLmqe-00015X-IC
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 16:58:00 -0500
+	id 1JLsI8-0003bX-Hh
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 22:46:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLmqe-00015U-E3
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 16:58:00 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JLmqd-0003LB-U4
-	for grub-devel@gnu.org; Sun, 03 Feb 2008 16:58:00 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 733C23EB23
-	for <grub-devel@gnu.org>; Sun,  3 Feb 2008 23:04:48 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JLsI8-0003bU-Do
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 22:46:44 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JLsI8-0001aj-EN
+	for grub-devel@gnu.org; Sun, 03 Feb 2008 22:46:44 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 03 Feb 2008 22:46:43 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id F1622619055
+	for <grub-devel@gnu.org>; Sun,  3 Feb 2008 22:46:42 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 3 Feb 2008 22:57:58 +0100
-User-Agent: KMail/1.9.4
-References: <1202067291.21357.11.camel@rd>
-In-Reply-To: <1202067291.21357.11.camel@rd>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+In-Reply-To: <1202018311.28138.7.camel@dv>
+References: <20080131160805.GA6114@io.com> <1201886730.7586.22.camel@dv>
+	<20080201184413.GA9474@io.com> <200802021311.19111.okuji@enbug.org>
+	<20080202143446.GA6583@io.com>  <1202018311.28138.7.camel@dv>
+Content-Type: text/plain
+Date: Sun, 03 Feb 2008 22:46:42 -0500
+Message-Id: <1202096802.21665.2.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200802032257.58423.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Requiring Autoconf 2.61
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Does grub2 solve this problem I am having with grub1? RE:
+	usbsticks.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,17 +48,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Feb 2008 21:58:01 -0000
+X-List-Received-Date: Mon, 04 Feb 2008 03:46:46 -0000
 
-On Sunday 03 February 2008 20:34, Pavel Roskin wrote:
-> I suggest that we require Autoconf 2.61 in configure.ac.  It has been
-> out for over a year.  It's easy to install locally without breaking
-> anything.  It generates more portable configure scripts than older
-> version of Autoconf (at least it's supposed to, unless there are
-> regressions).
+On Sun, 2008-02-03 at 00:58 -0500, Pavel Roskin wrote:
 
-I am sorry, but I am not planning to upgrade my environment quite soon now.
+> grub> help search
+> Usage: search [-f|-l|-s] NAME
+> Search devices by a file or a filesystem label. If --set is specified,
+> the first device found is set to a variable. If no variable name is
+> specified, "root" is used.
 
-Okuji
+Actually, I was wrong to assume that "root" is used even if "--set" is
+not specified.
+
+> That means, you can use unique labels like "usbstick-fedora8" and then
+> use:
+> 
+> search -f usbstick-fedora8
+
+That should be:
+
+search -f usbstick-fedora8 -s
+
+-- 
+Regards,
+Pavel Roskin
 
 
