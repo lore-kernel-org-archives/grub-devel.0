@@ -1,48 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JM0l9-0008Ui-5J
-	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 07:49:15 -0500
+	id 1JM1KQ-0004EF-9q
+	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 08:25:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JM0l7-0008UO-Am
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 07:49:13 -0500
+	id 1JM1KO-0004E7-Te
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 08:25:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JM0l5-0008U0-P8
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 07:49:12 -0500
+	id 1JM1KN-0004Dl-Mo
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 08:25:40 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JM0l5-0008Tx-Iy
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 07:49:11 -0500
-Received: from wa-out-1112.google.com ([209.85.146.183])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <tsahmarco@gmail.com>) id 1JM0l5-0002Ob-9p
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 07:49:11 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so2301065wah.10
-	for <grub-devel@gnu.org>; Mon, 04 Feb 2008 04:49:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=q1AkFuGovBngj3jm53h3EJi1C2PqjLXUs76Qrkbx0sg=;
-	b=vBI9zlW6P58tei/W8UXOLEStniEU3sQ3IlZ1QVDULvf+P4XfOHVJJlDF8TMdfTknhbdSyiSAIWyDiaLivSv/98TjTLn9rrBxNgUcIu4ucpvwpql1xJG36mthYUwqSQaDOHUlLCQVf+wvy6JWCpG8hif+wXWOkpL0pgdd0xpZWms=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=wCMhxqKZlBqbHRSlVx6ApSgbs2VoarG9ocEzpPZowPeffqZkiVLxFlqXYoOQWE7VXSJaos7o859B74hwZI6F7M8CAzGxek5cy4IdqSbRt+bkucw+KioXwOMwIZA0iVc2QXT1OpfNYwojsgL/IHdT3gjKWmeXuB6ZsOMVKg/B1OU=
-Received: by 10.114.78.1 with SMTP id a1mr6842036wab.102.1202129346208;
-	Mon, 04 Feb 2008 04:49:06 -0800 (PST)
-Received: by 10.114.201.16 with HTTP; Mon, 4 Feb 2008 04:49:06 -0800 (PST)
-Message-ID: <23dcc150802040449j4a16b107nba544a5846e1ba7c@mail.gmail.com>
-Date: Mon, 4 Feb 2008 14:49:06 +0200
-From: "tsah marco" <tsahmarco@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>, rmh@aybabtu.com
-In-Reply-To: <20080130220347.GC6731@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JM1KN-0004Di-I4
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 08:25:39 -0500
+Received: from smtp.prismnet.com ([209.198.128.91])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <pelliott@io.com>) id 1JM1KN-0007Cn-Ds
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 08:25:39 -0500
+Received: from hrnowl.io.com (206-224-83-47-dialup.io.com [206.224.83.47])
+	by smtp.prismnet.com (8.14.1/8.14.1) with ESMTP id m14DP4rw013979
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NOT)
+	for <grub-devel@gnu.org>; Mon, 4 Feb 2008 07:25:09 -0600 (CST)
+	(envelope-from pelliott@io.com)
+Received: from hrnowl.io.com (localhost [127.0.0.1])
+	by hrnowl.io.com (8.13.8/8.13.8/SuSE Linux 0.8) with ESMTP id
+	m14DOtEn005784
+	for <grub-devel@gnu.org>; Mon, 4 Feb 2008 07:24:55 -0600
+Received: (from pelliott@localhost)
+	by hrnowl.io.com (8.13.8/8.12.6/Submit) id m14DOraV005783
+	for grub-devel@gnu.org; Mon, 4 Feb 2008 07:24:53 -0600
+Date: Mon, 4 Feb 2008 07:24:52 -0600
+From: Paul Elliott <pelliott@io.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080204132452.GA5757@io.com>
+References: <20080131160805.GA6114@io.com> <1201886730.7586.22.camel@dv>
+	<20080201184413.GA9474@io.com> <200802021311.19111.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=WINDOWS-1252
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="VbJkn9YxBvnuCH5J"
 Content-Disposition: inline
-References: <23dcc150801260648i32e06160k4c1d46af85ab3bd5@mail.gmail.com>
-	<23dcc150801260658u1b81dd13w9ff3eb2b8ca55ea3@mail.gmail.com>
-	<20080126170546.GB3482@thorin>
-	<23dcc150801301310h3c720cb3g8aee7831cd0dd1ab@mail.gmail.com>
-	<20080130220347.GC6731@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Cc: 
-Subject: Re: install grub problem with scsi usb
+In-Reply-To: <200802021311.19111.okuji@enbug.org>
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-Virus-Scanned: ClamAV version 0.91.2,
+	clamav-milter version 0.91.2 on smtp.prismnet.com
+X-Virus-Status: Clean
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Re: Does grub2 solve this problem I am having with grub1? RE:
+	usbsticks.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,47 +57,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Feb 2008 12:49:13 -0000
+X-List-Received-Date: Mon, 04 Feb 2008 13:25:41 -0000
 
-thanks Robert,
 
-what is CVS and were can i find it ?
+--VbJkn9YxBvnuCH5J
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-thanks tsah
+On Sat, Feb 02, 2008 at 01:11:18PM +0100, Yoshinori K. Okuji wrote:
+>=20
+> Nope. If you boot from a usb disk, it is always hd0. This is the PC BIOS.
+>=20
 
-On Jan 31, 2008 12:03 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Wed, Jan 30, 2008 at 11:10:41PM +0200, tsah marco wrote:
-> > i download the grub1.95.tar.gz
-> > and tar it .
-> > ./configure
-> > make install
-> >
-> > is  it the right way to install grub ?
->
-> CVS is preferred.  1.95 is very old now.
->
-> --
->
-> Robert Millan
->
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone call=85 if you are unable to speak?
-> (as seen on /.)
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+I just tried this on my nephew's Dell. Durring boot I pushed F12
+to bring up the boot device menu. I choose usb device.
+
+I had a usbstick with super grub disk on it.
+
+When it booted, it showed the boot device was hd1.
 
 
 
 --=20
-Tsah
-Marco
-Cel - 972-54-5414357
-Home - 972-774240642
-Fax - 972-77-4240642
+Paul Elliott                       1(512)837-1096
+pelliott@io.com                    PMB 181, 11900 Metric Blvd Suite J
+http://www.io.com/~pelliott/pme/   Austin TX 78758-3117
+
+--VbJkn9YxBvnuCH5J
+Content-Type: application/pgp-signature
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.5 (GNU/Linux)
+
+iD8DBQFHpxIkiv9zpDRc3ZkRAkqbAKCM3aEXb2SO6k9MX4rPcg6eG9bsAwCfUhZ/
+uyrI1DUofHrC2LTboDelf1s=
+=YMRs
+-----END PGP SIGNATURE-----
+
+--VbJkn9YxBvnuCH5J--
 
 
