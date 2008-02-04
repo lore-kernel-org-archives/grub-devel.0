@@ -1,45 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JM3Di-0008EU-QL
-	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 10:26:54 -0500
+	id 1JM3HL-0001Rc-Qo
+	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 10:30:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JM3Df-0008DH-Jn
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 10:26:51 -0500
+	id 1JM3HJ-0001Qe-NM
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 10:30:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JM3DY-0008AQ-N6
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 10:26:51 -0500
+	id 1JM3HH-0001Pb-LU
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 10:30:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JM3DY-0008AI-I3
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 10:26:44 -0500
-Received: from smtp-vbr7.xs4all.nl ([194.109.24.27])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JM3HH-0001PU-Fz
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 10:30:35 -0500
+Received: from smtp-vbr8.xs4all.nl ([194.109.24.28])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JM3DW-0000dl-V3
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 10:26:44 -0500
+	(envelope-from <mgerards@xs4all.nl>) id 1JM3HH-0001Yx-BC
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 10:30:35 -0500
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr7.xs4all.nl (8.13.8/8.13.8) with ESMTP id m14FQ1pJ002355;
-	Mon, 4 Feb 2008 16:26:02 +0100 (CET)
+	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id m14FUX0n009823
+	for <grub-devel@gnu.org>; Mon, 4 Feb 2008 16:30:33 +0100 (CET)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <479450A9.90601@leat.rub.de> <20080121112448.GD7378@thorin>
-	<47948422.8000208@leat.rub.de> <20080121121828.GA9244@thorin>
-	<4795B435.20102@leat.rub.de> <20080122124642.GC2017@thorin>
-	<4795EC4D.5020207@leat.rub.de> <47A05477.5030300@leat.rub.de>
-	<20080130194854.GA2143@thorin> <47A1877D.7020009@leat.rub.de>
-	<20080131115855.GA13960@thorin> <47A6D04E.4070106@leat.rub.de>
+References: <20080127085650.GB11381@thorin>
+	<20080129053051.GY1341@kirkkit.kollasch.net>
+	<20080129134707.GF27435@thorin>
+	<20080130003750.GB1341@kirkkit.kollasch.net>
+	<20080130132314.GA15277@thorin> <1201701103.17791.9.camel@k9.localnet>
+	<20080130140017.GA16576@thorin> <fnq94r$9fc$1@ger.gmane.org>
+	<1201720010.27623.26.camel@k9.localnet>
+	<20080130215559.GC1341@kirkkit.kollasch.net>
+	<20080131110328.GA12043@thorin> <1201900266.744.3.camel@k9.localnet>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Mon, 04 Feb 2008 16:27:50 +0100
-In-Reply-To: <47A6D04E.4070106@leat.rub.de> (Fabian Greffrath's message of
-	"Mon, 04 Feb 2008 09:43:58 +0100")
-Message-ID: <87lk6091xl.fsf@xs4all.nl>
+Date: Mon, 04 Feb 2008 16:32:22 +0100
+In-Reply-To: <1201900266.744.3.camel@k9.localnet> (wa1ter@myrealbox.com's
+	message of "Fri, 01 Feb 2008 13:11:06 -0800")
+Message-ID: <87hcgo91q1.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Cc: 462218@bugs.debian.org, Otavio Salvador <otavio@debian.org>,
-	Robert Millan <rmh@aybabtu.com>
-Subject: Re: Bug#461442: detection of other OSes in update-grub
+Subject: Re: Compiling grub2 on *BSD?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,247 +53,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Feb 2008 15:26:52 -0000
+X-List-Received-Date: Mon, 04 Feb 2008 15:30:38 -0000
 
-Fabian Greffrath <greffrath@leat.rub.de> writes:
+walt <wa1ter@myrealbox.com> writes:
 
-Hi!
-
-> Robert Millan schrieb:
->> If you want the former, feel free to send a patch to grub-devel.  For the
->> latter, look at my questions and send some feedback.
+> On Thu, 2008-01-31 at 12:03 +0100, Robert Millan wrote:
+>> On Wed, Jan 30, 2008 at 03:55:59PM -0600, jakllsch@kollasch.net wrote:
+>> > On Wed, Jan 30, 2008 at 11:06:50AM -0800, walt wrote:
+>> > > 
+>> > > You can tell I'm desperate because I'm putting -lgcc everywhere I can
+>> > > think of.  Here is the symbol in libgcc.a:
+>> > 
+>> > I (like I found in pkgsrc-wip/grub2) am using a fake __enable_execute_stack(),
+>> 
+>> Ok, we could add that dummy __enable_execute_stack() but ...
+>> 
+>> > -lgcc isn't necessary.
+>> 
+>> ... if we remove -lgcc, what happens if it becomes necessary for other versions
+>> of GCC?  Or does gcc already add libgcc per demand?
 >
-> please find attached a patch that adds a new parameter '--device, -d'
-> to grub-probe. If this parameter is set, grub-probe expects the given
-> argument to be a block device. All of the '--target' parameters work
-> with this option as well. If the '--device' parameter is not set,
-> grub-probe will work as before.
-> Furthermore I had to add a new public function to getroot.c that
-> returns the given argument if it is a block device and returns NULL
-> else. This was necessary, because else you could force grub-probe to
-> print 'foobar' if run as 'grub-probe --target=device --device foobar'.
-
-Thanks for this patch, however you didn't really describe the problem
-you are solving.  I am not sure if this patch replaces your patch.
-This thread was initiated with a follow up to a mail Robert sent
-off-list.  So can you please describe what you are doing and why,
-otherwise this is simply a piece of code to me that I have to review
-;-)
-
-So please explain what this is, I cannot accept patches if I do not
-know why I should accept them.
-
-> I consider this (i.e. adding a new option to grub-probe) a better
-> solution than writing a separate tool only for this purpose.
+> I got grub2 compiled on NetBSD using the fake in those pkgsrc patches.
+> I regenerated the patches below against grub2 cvs.  They are the same
+> ideas you suggested earlier, I just didn't use them all at the same
+> time:
 >
-> The second file that I attached is the 30_os-prober script making use
-> of the new grub-probe feature. Please note that the 'case ... in' part
-> is only run if 'grub-probe --device' actually returns something
-> usefull.
->
-> I am looking forward to your feedback.
+> Index: include/grub/mm.h
+> ===================================================================
+> RCS file: /sources/grub/grub2/include/grub/mm.h,v
+> retrieving revision 1.8
+> diff -u -r1.8 mm.h
+> --- include/grub/mm.h   21 Jul 2007 23:32:22 -0000      1.8
+> +++ include/grub/mm.h   1 Feb 2008 21:04:27 -0000
+> @@ -33,6 +33,7 @@
+>  void EXPORT_FUNC(grub_free) (void *ptr);
+>  void *EXPORT_FUNC(grub_realloc) (void *ptr, grub_size_t size);
+>  void *EXPORT_FUNC(grub_memalign) (grub_size_t align, grub_size_t size);
+> +void EXPORT_FUNC(__enable_execute_stack) (void);
 
-Here it is ;-)
-
-First of all, a ChangeLog entry is missing.
-
-Is this code only yours or did you use code from other places?
-
-> diff -urNad grub2-1.95+20080201~/include/grub/util/getroot.h grub2-1.95+20080201/include/grub/util/getroot.h
-> --- grub2-1.95+20080201~/include/grub/util/getroot.h	2008-01-12 16:11:56.000000000 +0100
-> +++ grub2-1.95+20080201/include/grub/util/getroot.h	2008-02-03 18:14:11.000000000 +0100
-> @@ -29,5 +29,6 @@
->  char *grub_get_prefix (const char *dir);
->  int grub_util_get_dev_abstraction (const char *os_dev);
->  char *grub_util_get_grub_dev (const char *os_dev);
-> +char *grub_util_check_block_device (const char *blk_dev);
+Is this arch specific?
+  
+>  /* For debugging.  */
+>  #if defined(MM_DEBUG) && !defined(GRUB_UTIL)
+> Index: kern/mm.c
+> ===================================================================
+> RCS file: /sources/grub/grub2/kern/mm.c,v
+> retrieving revision 1.19
+> diff -u -r1.19 mm.c
+> --- kern/mm.c   23 Jan 2008 14:57:40 -0000      1.19
+> +++ kern/mm.c   1 Feb 2008 21:04:28 -0000
+> @@ -66,6 +66,9 @@
+>  #include <grub/disk.h>
+>  #include <grub/dl.h>
 >  
->  #endif /* ! GRUB_UTIL_GETROOT_HEADER */
-> diff -urNad grub2-1.95+20080201~/util/getroot.c grub2-1.95+20080201/util/getroot.c
-> --- grub2-1.95+20080201~/util/getroot.c	2008-01-12 16:11:56.000000000 +0100
-> +++ grub2-1.95+20080201/util/getroot.c	2008-02-03 21:56:29.000000000 +0100
-> @@ -327,3 +327,17 @@
->  
->    return grub_dev;
->  }
+> +void __enable_execute_stack(void);
+> +void __enable_execute_stack(void) {}
 > +
-> +char *
-> +grub_util_check_block_device (const char *blk_dev)
-> +{
-> +  struct stat st;
-> +
-> +  if (stat (blk_dev, &st) < 0)
-> +    grub_util_error ("Cannot stat `%s'", blk_dev);
-> +
-> +  if (S_ISBLK (st.st_mode))
-> +    return strdup(blk_dev);
 
-strdup (blk_dev);
+Is this arch specific?  Please put braces on separate lines.
 
-> +  else
-> +    return 0;
-> +}
-> diff -urNad grub2-1.95+20080201~/util/grub-probe.c grub2-1.95+20080201/util/grub-probe.c
-> --- grub2-1.95+20080201~/util/grub-probe.c	2008-01-25 23:33:57.000000000 +0100
-> +++ grub2-1.95+20080201/util/grub-probe.c	2008-02-03 19:30:50.000000000 +0100
-> @@ -50,6 +50,7 @@
->  };
->  
->  int print = PRINT_FS;
-> +unsigned int argument_is_device = 0;
+Won't this break on GNU/Linux?  Or on other architectures?  Did you
+test this?
 
-Shouldn't this be static?
+--
+Marco
 
->  void
->  grub_putchar (int c)
-> @@ -84,9 +85,18 @@
->    int abstraction_type;
->    grub_device_t dev = NULL;
->    
-> -  device_name = grub_guess_root_device (path);
-> +  if (argument_is_device)
-> +    device_name = grub_util_check_block_device (path);
-> +  else
-> +    device_name = grub_guess_root_device (path);
-> +  
->    if (! device_name)
-> -    grub_util_error ("cannot find a device for %s.\n", path);
-> +    {
-> +      if (argument_is_device)
-> +        grub_util_error ("%s is not a block device.\n", path);
-> +      else
-> +        grub_util_error ("cannot find a device for %s.\n", path);
-> +    }
->  
->    if (print == PRINT_DEVICE)
->      {
-> @@ -201,6 +211,7 @@
->  
->  static struct option options[] =
->    {
-> +    {"device", no_argument, 0, 'd'},
->      {"device-map", required_argument, 0, 'm'},
->      {"target", required_argument, 0, 't'},
->      {"help", no_argument, 0, 'h'},
-> @@ -217,10 +228,11 @@
->  	     "Try ``grub-probe --help'' for more information.\n");
->    else
->      printf ("\
-> -Usage: grub-probe [OPTION]... PATH\n\
-> +Usage: grub-probe [OPTION]... [PATH|DEVICE]\n\
->  \n\
-> -Probe device information for a given path.\n\
-> +Probe device information for a given path or device.\n\
->  \n\
-> +  -d, --device              given argument is a system device, not a path\n\
->    -m, --device-map=FILE     use FILE as the device map [default=%s]\n\
->    -t, --target=(fs|drive|device|partmap|abstraction)\n\
->                              print filesystem module, GRUB drive, system device, partition map module or abstraction module [default=fs]\n\
-> @@ -246,13 +258,17 @@
->    /* Check for options.  */
->    while (1)
->      {
-> -      int c = getopt_long (argc, argv, "m:t:hVv", options, 0);
-> +      int c = getopt_long (argc, argv, "dm:t:hVv", options, 0);
->        
->        if (c == -1)
->  	break;
->        else
->  	switch (c)
->  	  {
-> +	  case 'd':
-> +	    argument_is_device = 1;
-> +	    break;
-> +
->  	  case 'm':
->  	    if (dev_map)
->  	      free (dev_map);
-> #! /bin/sh -e
-
-
-Huh, you are mixing C code with a shellscript?
-
-What does this code below do and why does it appear to be in this .c
-file?
-
-> # update-grub helper script.
-> # <insert copyright and license blurb here>
->
-> if [ -x "`which os-prober 2>/dev/null`" ] ; then
->   OSPROBED="`os-prober | tr ' ' '|' | paste -s -d ' '`"
-> fi
->
-> if [ -n "${OSPROBED}" ] ; then
->   for OS in ${OSPROBED} ; do
->     DEVICE="`echo ${OS} | cut -d ':' -f 1`"
->     LONGNAME="`echo ${OS} | cut -d ':' -f 2 | tr '|' ' '`"
->     LABEL="`echo ${OS} | cut -d ':' -f 3 | tr '|' ' '`"
->     BOOT="`echo ${OS} | cut -d ':' -f 4`"
->
->     if [ -z "${LONGNAME}" ] ; then
->       LONGNAME="${LABEL}"
->     fi
->
->     echo "Found ${LONGNAME} on ${DEVICE}" >&2
->     
->     TESTDEVICE="`grub-probe --target=device $0`"
->     if [ -n "`grub-probe --target=drive --device ${TESTDEVICE} 2>/dev/null`" ] ; then
->       case "${BOOT}" in
->         chain)
->           CHAINROOT="`grub-probe --target=drive --device ${DEVICE}`"
->
->           cat << EOF
-> menuentry "${LONGNAME} (on ${DEVICE})" {
-> 	set root=${CHAINROOT}
-> 	chainloader +1
-> }
-> EOF
->         ;;
->         linux)
->           if [ -x "`which linux-boot-prober 2>/dev/null`" ] ; then
->             LINUXPROBED="`linux-boot-prober ${DEVICE} | tr ' ' '|' | paste -s -d ' '`"
->           fi
->
->           if [ -n "${LINUXPROBED}" ] ; then
->             for LINUX in ${LINUXPROBED} ; do
->               LROOT="`echo ${LINUX} | cut -d ':' -f 1`"
->               LBOOT="`echo ${LINUX} | cut -d ':' -f 2`"
->               LLABEL="`echo ${LINUX} | cut -d ':' -f 3 | tr '|' ' '`"
->               LKERNEL="`echo ${LINUX} | cut -d ':' -f 4`"
->               LINITRD="`echo ${LINUX} | cut -d ':' -f 5`"
->               LPARAMS="`echo ${LINUX} | cut -d ':' -f 6 | tr '|' ' '`"
->
->               LINUXROOT="`grub-probe --target=drive --device ${LBOOT}`"
->
->               if [ -z "${LLABEL}" ] ; then
->                 LLABEL="${LONGNAME}"
->               fi
->
->               cat << EOF
-> menuentry "${LLABEL} (on ${DEVICE})" {
-> 	set root=${LINUXROOT}
-> 	linux ${LKERNEL} ${LPARAMS}
-> EOF
->               if [ -n "${LINITRD}" ] ; then
->                 cat << EOF
-> 	initrd ${LINITRD}
-> EOF
->               fi
->               cat << EOF
-> }
-> EOF
->             done
->           fi
->         ;;
->         hurd)
->           # not yet...
->         ;;
->         *)
->         ;;
->       esac
->     fi
->   done
-> fi
 
 
 
