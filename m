@@ -1,51 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JM3sn-0000rv-6O
-	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 11:09:21 -0500
+	id 1JM4LB-0008BG-Fr
+	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 11:38:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JM3sk-0000lw-Pd
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:09:18 -0500
+	id 1JM4L9-00089N-Ts
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:38:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JM3si-0000eF-CN
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:09:17 -0500
+	id 1JM4L7-00085b-3l
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:38:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JM3sh-0000dL-R6
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:09:15 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JM3sh-00008O-EJ
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:09:15 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JM3sf-000610-Hk; Mon, 04 Feb 2008 17:09:13 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JM3rA-0004MM-VK; Mon, 04 Feb 2008 17:07:40 +0100
-Date: Mon, 4 Feb 2008 17:07:40 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080204160740.GA16651@thorin>
-References: <20080128165504.GB9715@thorin> <20080129051252.GA2504@saphi>
-	<20080129095922.GA31756@thorin>
-	<1201602926.479f016e27f08@imp.free.fr>
-	<20080129113219.GA22894@thorin>
-	<1201611409.479f22918bed6@imp.free.fr>
-	<20080129131934.GB26291@thorin> <871w80adut.fsf@xs4all.nl>
-	<20080130054811.GA4665@saphi> <87d4rc9145.fsf@xs4all.nl>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JM4L6-00085N-Pe
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:38:36 -0500
+Received: from wr-out-0506.google.com ([64.233.184.232])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <jeff.chua.linux@gmail.com>) id 1JM4L6-000684-DC
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 11:38:36 -0500
+Received: by wr-out-0506.google.com with SMTP id 58so1547243wri.10
+	for <grub-devel@gnu.org>; Mon, 04 Feb 2008 08:38:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=tGNTHVpBWtalpexScgst+LfF41tsc1OBT55RQgWvtdI=;
+	b=U+yr0WWQdIUqJlLE6RaDTjJpWO8Ln1xp3bYDEDRmmwIXwMv0naJN6MtWeoxJWN98XxKzzL/NQ2z0k2EgOFcEqVqNH9U6S/59Q7zxS9tERhrBERCobzBWOJMIJiKoykZC+a3warLwpauj6it9vQ0mucajByuH/wyEJQpz+dOcr90=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=Xph2FUhIFnmRTsBC1OHQT4+Giixh7Xct0g0ETvIY8/yLjzzBTSa5Ez4VmYbY2fzAPSpQykZC5Fcl4N5cPws/9CLbWlj913iqBa2+KtPL/BqzudJT1Jg4IyROH19iHgGhecmgzqDMZ6QSOBNt1MFKpyHmlV7edKD8aT7q9e2T3Dw=
+Received: by 10.115.55.1 with SMTP id h1mr7117988wak.69.1202143114404;
+	Mon, 04 Feb 2008 08:38:34 -0800 (PST)
+Received: by 10.114.196.4 with HTTP; Mon, 4 Feb 2008 08:38:34 -0800 (PST)
+Message-ID: <b6a2187b0802040838t63c29939na66a29694e70becb@mail.gmail.com>
+Date: Tue, 5 Feb 2008 00:38:34 +0800
+From: "Jeff Chua" <jeff.chua.linux@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87ejbs7llp.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <87d4rc9145.fsf@xs4all.nl>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Tristan Gingold <tgingold@free.fr>
-Subject: Re: IA64 port
+References: <ca0f59980802020515t70f73024g344fab02a9de6ee9@mail.gmail.com>
+	<878x2090ru.fsf@xs4all.nl>
+	<b6a2187b0802040759s1c347eb2ycde4f0621bbf182f@mail.gmail.com>
+	<87ejbs7llp.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6 (Google crawlbot)
+Subject: Re: [PATCH] support joliet extension in iso9660 filesystem
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,30 +53,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Feb 2008 16:09:19 -0000
+X-List-Received-Date: Mon, 04 Feb 2008 16:38:40 -0000
 
-On Mon, Feb 04, 2008 at 04:45:30PM +0100, Marco Gerards wrote:
-> Tristan Gingold <tgingold@free.fr> writes:
-> 
-> > On Tue, Jan 29, 2008 at 03:46:50PM +0100, Marco Gerards wrote:
-> >> If you send in a new patch that addresses Robert's concerns +
-> >> Changelog entry, I will go over it ASAP :-).  Giving the same comments
-> >> as Robert does seems like a waste of time for everyone.  Is this ok
-> >> for you?
-> >
-> > Here is the IA64 port patch.  I will send separately the FAT patch (optionnal)
-> > and I will mail my proposal to merge the both efi tools.
-> 
-> Is this patch still relevant, or if I reply to this, will I comment on
-> old code?
+On Feb 5, 2008 12:05 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> "Jeff Chua" <jeff.chua.linux@gmail.com> writes:
 
-I think it is.
+> What is "this"?  This patch?
 
--- 
-Robert Millan
+Sorry. I meant testing grub2 booting from cd.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+> > Any idea on how to read from the cd? I've tried "ls", but can't read
+> > from (ata)/.
+> You need iso9660.mod.  Did you see my post on ATA from two days ago?
+
+Sorry, missed that. Just read it, and still having problems reading
+from the cdrom. "ls (ata2)/" hangs the vmware guest (that's where I
+was testing from).
+
+This is what I did ...
+
+# cp /usr/local/lib/grub/i386-pc/* /tmp/cd/boot/grub
+# grub-mkimage -o core.img iso9660 pc biosdisk configfile chain linux
+ls blocklist.mod reboot help lspci pci ata
+# cat cdboot.img core.img >grub2cd.bin
+# mkisofs -R -b boot/grub/grub2cd.bin -no-emul-boot -boot-load-size 4
+-boot-info-table -o /v6/cd.iso /tmp/cd/
+
+Jeff.
 
 
