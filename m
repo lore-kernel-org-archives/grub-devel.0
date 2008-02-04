@@ -1,52 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JLwy5-000642-41
-	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 03:46:21 -0500
+	id 1JM0l9-0008Ui-5J
+	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 07:49:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JLwy3-00062G-MW
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 03:46:19 -0500
+	id 1JM0l7-0008UO-Am
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 07:49:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JLwy2-0005zY-0u
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 03:46:19 -0500
+	id 1JM0l5-0008U0-P8
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 07:49:12 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JLwy1-0005zE-4h
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 03:46:17 -0500
-Received: from ti-out-0910.google.com ([209.85.142.185])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JM0l5-0008Tx-Iy
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 07:49:11 -0500
+Received: from wa-out-1112.google.com ([209.85.146.183])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JLwy1-0000mn-Im
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 03:46:17 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so94664tia.10
-	for <grub-devel@gnu.org>; Mon, 04 Feb 2008 00:46:12 -0800 (PST)
+	(envelope-from <tsahmarco@gmail.com>) id 1JM0l5-0002Ob-9p
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 07:49:11 -0500
+Received: by wa-out-1112.google.com with SMTP id k34so2301065wah.10
+	for <grub-devel@gnu.org>; Mon, 04 Feb 2008 04:49:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=yoqwjD8NcObinMvg+2IXlOfSKMZVP82whGgN+5DMdqM=;
-	b=wbsfapT5N+aNYRvDZKOrV7EFYw75B3HZkDvnwYI8eqlloF1oQrXKKcNYheiz0g4pzIatjjKR3YQBW8CHRuOjlQwGJHgfmaIaZ4Z6G/UPrjASRj5W0bNUxS1taeP+isZOtIw31EbDmYQaZ9d1uVoMWoukFdZxjmujcXeI6Dg8FkQ=
+	bh=q1AkFuGovBngj3jm53h3EJi1C2PqjLXUs76Qrkbx0sg=;
+	b=vBI9zlW6P58tei/W8UXOLEStniEU3sQ3IlZ1QVDULvf+P4XfOHVJJlDF8TMdfTknhbdSyiSAIWyDiaLivSv/98TjTLn9rrBxNgUcIu4ucpvwpql1xJG36mthYUwqSQaDOHUlLCQVf+wvy6JWCpG8hif+wXWOkpL0pgdd0xpZWms=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=jNqreE77ZG6kTlzRsbnnnDNb8VE6nmopP5Hey1/57ZYesOAwA1+EfETrsriqfZRD6j/hTW2uyeGuAr8JQy8bIsOC3NisX9U5f3CpdyNGLFnra9/7mS2FFlqKHnkQH0YUUFPE8dE1H32ieRYQFYohSAvOBWtL5NkQVkVIGDU6nio=
-Received: by 10.110.63.6 with SMTP id l6mr2831622tia.36.1202114772608;
-	Mon, 04 Feb 2008 00:46:12 -0800 (PST)
-Received: by 10.110.62.19 with HTTP; Mon, 4 Feb 2008 00:46:12 -0800 (PST)
-Message-ID: <ca0f59980802040046n44bb35edra2c8c972032ac58a@mail.gmail.com>
-Date: Mon, 4 Feb 2008 16:46:12 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980802030956n28f57ee0j7b491d0ae32b2be6@mail.gmail.com>
+	b=wCMhxqKZlBqbHRSlVx6ApSgbs2VoarG9ocEzpPZowPeffqZkiVLxFlqXYoOQWE7VXSJaos7o859B74hwZI6F7M8CAzGxek5cy4IdqSbRt+bkucw+KioXwOMwIZA0iVc2QXT1OpfNYwojsgL/IHdT3gjKWmeXuB6ZsOMVKg/B1OU=
+Received: by 10.114.78.1 with SMTP id a1mr6842036wab.102.1202129346208;
+	Mon, 04 Feb 2008 04:49:06 -0800 (PST)
+Received: by 10.114.201.16 with HTTP; Mon, 4 Feb 2008 04:49:06 -0800 (PST)
+Message-ID: <23dcc150802040449j4a16b107nba544a5846e1ba7c@mail.gmail.com>
+Date: Mon, 4 Feb 2008 14:49:06 +0200
+From: "tsah marco" <tsahmarco@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>, rmh@aybabtu.com
+In-Reply-To: <20080130220347.GC6731@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-References: <ca0f59980801040408l55d88017kf0ef8ea336216b8b@mail.gmail.com>
-	<20080128104516.GA323@thorin>
-	<ca0f59980801280648o20e0a9b3n2789c33488d03752@mail.gmail.com>
-	<20080128172704.GB17624@thorin>
-	<ca0f59980801280935r59ca7bc6la2ed0675686e6c68@mail.gmail.com>
-	<20080128181355.GA19336@thorin>
-	<ca0f59980801290218v1f9a51cm3625d0aa1e63ab1@mail.gmail.com>
-	<20080129134530.GE27435@thorin>
-	<ca0f59980801290551w173ab7c9w97ea0e903344656f@mail.gmail.com>
-	<ca0f59980802030956n28f57ee0j7b491d0ae32b2be6@mail.gmail.com>
+References: <23dcc150801260648i32e06160k4c1d46af85ab3bd5@mail.gmail.com>
+	<23dcc150801260658u1b81dd13w9ff3eb2b8ca55ea3@mail.gmail.com>
+	<20080126170546.GB3482@thorin>
+	<23dcc150801301310h3c720cb3g8aee7831cd0dd1ab@mail.gmail.com>
+	<20080130220347.GC6731@thorin>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: grub-fstest: debug tool for filesystem driver
+Cc: 
+Subject: Re: install grub problem with scsi usb
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,11 +55,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Feb 2008 08:46:20 -0000
+X-List-Received-Date: Mon, 04 Feb 2008 12:49:13 -0000
 
-Committed.
+thanks Robert,
 
--- 
-Bean
+what is CVS and were can i find it ?
+
+thanks tsah
+
+On Jan 31, 2008 12:03 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Wed, Jan 30, 2008 at 11:10:41PM +0200, tsah marco wrote:
+> > i download the grub1.95.tar.gz
+> > and tar it .
+> > ./configure
+> > make install
+> >
+> > is  it the right way to install grub ?
+>
+> CVS is preferred.  1.95 is very old now.
+>
+> --
+>
+> Robert Millan
+>
+> <GPLv2> I know my rights; I want my phone call!
+> <DRM> What use is a phone call=85 if you are unable to speak?
+> (as seen on /.)
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+
+
+--=20
+Tsah
+Marco
+Cel - 972-54-5414357
+Home - 972-774240642
+Fax - 972-77-4240642
 
 
