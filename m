@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JMJWr-0001h5-W4
-	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2008 03:51:46 -0500
+	id 1JMKEc-0005Wx-7r
+	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2008 04:36:58 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JMJWp-0001f4-UQ
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 03:51:43 -0500
+	id 1JMKEZ-0005WA-OA
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 04:36:55 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JMJWo-0001dU-MI
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 03:51:43 -0500
+	id 1JMKEY-0005Vi-NE
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 04:36:54 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JMJWo-0001d0-DG
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 03:51:42 -0500
-Received: from an-out-0708.google.com ([209.85.132.249])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <pkoukousoulas@gmail.com>) id 1JMJWn-0000jJ-Qb
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 03:51:42 -0500
-Received: by an-out-0708.google.com with SMTP id c25so524510ana.84
-	for <grub-devel@gnu.org>; Tue, 05 Feb 2008 00:51:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=vaQnrYCp/e1grwtPoUcJhfZma4Q45yJaLw4zDyMtKsc=;
-	b=EKCDB+35wcndizvR9eJqiKYxH6BD7MlIkRPHBvKvjDtRzErlkKt37RlwKpLidVQuenQ2pBnjjYcl2ZhcyZY4y3j768R15VGe+DUTP2GgR7d5GPf17z7x6v/5I9qA/ILxvkq8mcYI4IexMlXtv0mg823IHa6GtZY5XpLCEExuGRs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=sQCBkrimEdWr8iE5v82AS+AEEYrldPa3cx2TgCXlM41ENGAOtbAjkV+O+VKWcg9r2KIcFLGJflE3M4vNo7WOkfr0tVSGZ/S4TkbHnuI/lsF1dSvew23G/DhlZS7BD6T8RyAGRNaJSms/hj1XAx22CEdJXabfRHZ2q2FBud2AsIQ=
-Received: by 10.100.112.6 with SMTP id k6mr17267372anc.110.1202201499959;
-	Tue, 05 Feb 2008 00:51:39 -0800 (PST)
-Received: by 10.100.242.7 with HTTP; Tue, 5 Feb 2008 00:51:39 -0800 (PST)
-Message-ID: <bc8c1be60802050051n583772e3vf5c68a6fc5ca114b@mail.gmail.com>
-Date: Tue, 5 Feb 2008 10:51:39 +0200
-From: "Pantelis Koukousoulas" <pkoukousoulas@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JMKEY-0005Vc-96
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 04:36:54 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JMKEY-00064f-2n
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 04:36:54 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JMKEW-0007nv-GD
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 10:36:52 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JMKD1-00081Q-Eo
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 10:35:19 +0100
+Date: Tue, 5 Feb 2008 10:35:19 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080205093519.GA30578@thorin>
+References: <1202161005.7223.38.camel@xerces> <20080204224338.GC28299@thorin>
+	<pan.2008.02.05.01.32.45@robots.org.uk>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_10034_11122075.1202201499950"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Fallback/savedefault
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <pan.2008.02.05.01.32.45@robots.org.uk>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub2 and Linux software RAID devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,82 +52,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Feb 2008 08:51:44 -0000
+X-List-Received-Date: Tue, 05 Feb 2008 09:36:56 -0000
 
-------=_Part_10034_11122075.1202201499950
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Tue, Feb 05, 2008 at 01:32:46AM +0000, Sam Morris wrote:
+> 
+> Version 1.96+20080203-1 behaves differently; I am simply dropped to the 
+> rescue shell, and I can't load any modules (because root is set to 
+> (hd1,2) which does not show up when I run 'ls'). I guessed that this is 
+> because 'pc' is not in the list of modules included when grub-install 
+> creates core.img.
 
-Hello, everyone :-)
+Did you make sure 'pc' is loaded before 'raid' ?  This was required, at least
+for LVM.
 
-Grub legacy has a very nice feature called fallback(savedefault) that allows
-one to
-tell grub to modify the next boot entry number everytime it boots.
+> If I add 'pc' to core.img then things are much healthier: I am still 
+> dropped into the rescue shell, but I can load the 'normal' module, issue 
+> the 'normal' command and then I get the (pretty!) menu and am able to 
+> boot normally. I'm still not sure why I'm dropped into the rescue shell 
+> in the first place, however. There's a flash of text before the prompt 
+> appears, but the screen is cleared much to fast to read any of it.
 
-This is obviously very useful (in combination with some other kernel/init
-measures)
-when doing a remote kernel update, since you can ask grub to boot back to
-the old
-kernel should the new one fail to come up no matter what the failure was (as
-long
-as grub itself is not misconfigured of course).
+Please can you take a picture of what you see right after the text is
+cleared?
 
-It would be nice to have this in grub2 as well, if for no other reason but
-to achieve
-feature parity with grub-legacy and lilo so that people can migrate to grub2
-from those
-bootloaders without a regression.
+> ISTR that when I tried Jeroen Dekkers' patch before, I was no longer 
+> booted into the rescue shell; but I can't remember (and I don't 
+> understand why, if I was kicked into the rescue shell becuase grub tried 
+> to read past the 'end' of my disk, why I can immediatly issue the 
+> 'normal' command to go to the menu and have everything working).
 
-Unfortunately, there have been quite a few problems with savedefault in
-grub-legacy
-(debian and ubuntu bugzillas have the relevant details), so I 'd like to
-start the discussion
-on how to port this feature in a way that most people are happy about it (it
-may be that
-just a little bit more documentation on limitations/pitfalls is enough).
+Sounds strange, yes.  I suggest we try to fix the clearing error that
+prevents you from reading that text, then see if that helps us make progress.
 
-The main problem is that to implement fallback, grub must be able to write
-the next default
-boot entry *some* location, before it brings up the kernel. This location
-could be
-  * the MBR (if there is room, lilo does it this way I think)
-  * whatever is the replacement of the old stage2 file (fedora's grub-legacy
-uses the stage2)
-  * an auxilliary file in /boot (latest upstream grub-legacy uses
-/boot/grub/default - a text file)
+-- 
+Robert Millan
 
-No matter which of the above is chosen, there *will* be pitfalls and
-limitations. I can see
-no perfect, 100% foolproof solution. On the other hand, this feature is such
-a life saver
-and I hope it can be implemented so that most people who really need this
-feature can
-at least use it and all the rest just have it out of their way and don't
-have to think about it.
-
-So, what do you think? Which write location would you prefer? Would you like
-me to try
-and elaborate on the pros and cons of each approach?
-
-Thanks in advance,
-Pantelis
-
-------=_Part_10034_11122075.1202201499950
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-Hello, everyone :-)<br><br>Grub legacy has a very nice feature called fallback(savedefault) that allows one to<br>tell grub to modify the next boot entry number everytime it boots.<br><br>This is obviously very useful (in combination with some other kernel/init measures)<br>
-when doing a remote kernel update, since you can ask grub to boot back to the old<br>kernel should the new one fail to come up no matter what the failure was (as long<br>as grub itself is not misconfigured of course).<br>
-<br>It would be nice to have this in grub2 as well, if for no other reason but to achieve<br>feature parity with grub-legacy and lilo so that people can migrate to grub2 from those<br>bootloaders without a regression.<br>
-<br>Unfortunately, there have been quite a few problems with savedefault in grub-legacy<br>(debian and ubuntu bugzillas have the relevant details), so I &#39;d like to start the discussion<br>on how to port this feature in a way that most people are happy about it (it may be that<br>
-just a little bit more documentation on limitations/pitfalls is enough).<br><br>The main problem is that to implement fallback, grub must be able to write the next default<br>boot entry *some* location, before it brings up the kernel. This location could be <br>
-&nbsp; * the MBR (if there is room, lilo does it this way I think)<br>&nbsp; * whatever is the replacement of the old stage2 file (fedora&#39;s grub-legacy uses the stage2)<br>&nbsp; * an auxilliary file in /boot (latest upstream grub-legacy uses /boot/grub/default - a text file)<br>
-<br>No matter which of the above is chosen, there *will* be pitfalls and limitations. I can see<br>no perfect, 100% foolproof solution. On the other hand, this feature is such a life saver<br>and I hope it can be implemented so that most people who really need this feature can <br>
-at least use it and all the rest just have it out of their way and don&#39;t have to think about it.<br><br>So, what do you think? Which write location would you prefer? Would you like me to try<br>and elaborate on the pros and cons of each approach?<br>
-<br>Thanks in advance,<br>Pantelis<br>
-
-------=_Part_10034_11122075.1202201499950--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
