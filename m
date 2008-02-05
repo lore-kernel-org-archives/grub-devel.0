@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JMAnl-0008Qv-38
-	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 18:32:37 -0500
+	id 1JMBvn-0005Sn-Se
+	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 19:44:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JMAni-0008Qq-TH
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 18:32:34 -0500
+	id 1JMBvm-0005SE-5l
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 19:44:58 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JMAne-0008Qa-9R
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 18:32:34 -0500
+	id 1JMBvl-0005Rn-CP
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 19:44:57 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JMAne-0008QX-4L
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 18:32:30 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JMBvl-0005Ri-4z
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 19:44:57 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JMAne-0000Rt-8D
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 18:32:30 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JMAnY-0006p0-FP
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 00:32:28 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JMAlq-0007z9-8w
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 00:30:38 +0100
-Date: Tue, 5 Feb 2008 00:30:38 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080204233038.GA30630@thorin>
-References: <1202074413.560.7.camel@k9.localnet> <874pco90mm.fsf@xs4all.nl>
-	<1202156471.582.11.camel@k9.localnet>
-	<20080204222712.GA28299@thorin> <fo853p$es5$1@ger.gmane.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JMBvl-0003Gs-2i
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 19:44:57 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JMBva-0000dG-SM
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 00:44:46 +0000
+Received: from crypt.ethx.net ([82.165.27.140])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 05 Feb 2008 00:44:46 +0000
+Received: from sam by crypt.ethx.net with local (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Tue, 05 Feb 2008 00:44:46 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Sam Morris <sam@robots.org.uk>
+Date: Tue, 5 Feb 2008 00:44:38 +0000 (UTC)
+Message-ID: <pan.2008.02.05.00.44.36@robots.org.uk>
+References: <1202161005.7223.38.camel@xerces> <20080204224338.GC28299@thorin>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <fo853p$es5$1@ger.gmane.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] to make grub2 compile on NetBSD
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: crypt.ethx.net
+User-Agent: Pan/0.132 (Waxed in Black)
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: grub2 and Linux software RAID devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,33 +52,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Feb 2008 23:32:35 -0000
+X-List-Received-Date: Tue, 05 Feb 2008 00:44:58 -0000
 
-On Mon, Feb 04, 2008 at 02:55:34PM -0800, walt wrote:
+On Mon, 04 Feb 2008 23:43:38 +0100, Robert Millan wrote:
+> On Mon, Feb 04, 2008 at 09:36:45PM +0000, Sam Morris wrote:
+>> Hi there,
+>> 
+>> A while ago, I tried grub2 on my Debian system, which has my root
+>> filesystem on a Linux software RAID-1 array. I ran into some problems,
+>> and while they were raised here, nothing really came of them. Robert
+>> Millan suggested I post my problem again to see if anything can be done
+>> to fix it.
+>> 
+>> I think my problems stem from the Promise IDE controller that my second
+>> disk is connected to. It does not support 48-bit LBA addressing, and so
+>> any attempt to read the end of the disk using BIOS calls will fail. Of
+>> course, once an operating system has loaded its own driver for the
+>> controller, the disk can be read correctly.
+>> 
+>> Here's what the two disks look like:
+>> 
+>>         Model: Maxtor 6L300R0 (ide)
+>>         Disk /dev/hdb: 300GB
+>>         Sector size (logical/physical): 512B/512B Partition Table:
+>>         msdos
+>>         
+>>         Number  Start   End    Size   Type     File system  Flags
+>>          1      32.3kB  543MB  543MB  primary
+>>          2      543MB   300GB  300GB  primary  ext3         raid
+>> 
+>> The first partition is swap, the second is the root filesystem.
+>> 
+>> The first problem is the operation of the grub-probe partition.
+>> Debian's post-install script runs the following command to determine
+>> which modules to include in the generated core.img file:
+>> 
+>>         grub-probe --target=partmap --device-map=/boot/grub/device.map
+>>         /boot/grub
+>> 
+>> Which fails with the error:
+>> 
+>>         grub-probe: error: Cannot detect partition map for md0
+>> 
+>> It appears that grub-probe expects to find a partition table inside the
+>> RAID device, when of course, it is really in its containing device,
+>> /dev/hdb.
 > 
-> Okay, thanks.  Does the [__NetBSD__] token denote an #ifdef?  How
-> would I indicate a patch for, say, Net/Free/Dragonfly BSD's at the
-> same time?
+> This is a known problem, and I roughly have a solution in mind, but I
+> haven't been able to reproduce it.  When I try to install Debian with
+> /boot inside an LVM, the installer hangs.  This option doesn't seem to
+> be supported at all.
 
-No idea, you just caught me on this ;-)
+Ouch... I have never tried /boot on LVM myself (since grub legacy can't 
+handle it). However /boot on RAID works fine, I suggest you try that 
+instead.
 
-Anyway, if we come to this, maybe it is better to just add an autoconf
-check.
+> 
+> Furthermore, how do you boot that system with GRUB Legacy?
 
-> Oh, and should you mention that the new function does nothing?
+As far as grub1 is concerned, /dev/hdb2 is a normal partition containing 
+an ext3 filesystem.
 
-That's optional.
+> If you give me some details on how to reproduce the scheme in which
+> /boot is behind a lvm/raid abstraction, I could try to get this fixed.
 
-> Marco:  I didn't add the header for the changelog because I don't
-> know who (if anyone) is going to commit it.
+It's pretty simple, assuming you are using d-i. When partitioning, 
+configure two disks with identical partition layouts (a single partition 
+on each is sufficient). Then, tell partman that you want to use them as 
+'physical volumes for RAID'. A new option should appear, 'configure 
+RAID' (or something similar). Here you can create a RAID1 array using 
+both the partitions, which you can use as an ext3 filesystem, mounted 
+at /.
 
-Just put your name in it.
+>> Debian's post-install script has actually been written to substitute
+>> 'pc gpt' if the partmap probing fails,
+> 
+> Actually, this was reverted a while ago.
+> 
+>> manually. However, I now hit the second problem: the menu that grub
+>> presents has no text! It seems to have an entry, however, as there is a
+>> highlighted line.
+> 
+> Which version did you try?  Is it more recent than 1.96 ?  We fixed bugs
+> producing this result recently.
+
+Damn, I installed the version from testing by mistake. I will try again 
+with version 1.96+20080203-1.
+
+>> Jeroen Dekkers previously suggested a patch to suppress the 'out of
+>> disk' error, at
+>> <http://www.mail-archive.com/grub-devel@gnu.org/msg02873.html> but no
+>> one ever committed it.
+>
+> Ah, I see.  The patch looks correct to me;  only the description you
+> gave before isn't.
+
+Hmm, I don't understand the difference between your changelog entry and 
+my description, but ok. :)
 
 -- 
-Robert Millan
+Sam Morris
+http://robots.org.uk/
+ 
+PGP key id 1024D/5EA01078
+3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
 
 
