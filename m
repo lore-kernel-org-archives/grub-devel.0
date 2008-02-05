@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JMCgJ-0001cb-Iy
-	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 20:33:03 -0500
+	id 1JMFgl-0008Hj-Rh
+	for mharc-grub-devel@gnu.org; Mon, 04 Feb 2008 23:45:43 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JMCgF-0001aL-5n
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 20:32:59 -0500
+	id 1JMFgk-0008Fs-ID
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 23:45:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JMCgD-0001Yc-PF
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 20:32:58 -0500
+	id 1JMFgi-0008Ek-VF
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 23:45:42 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JMCgD-0001YU-Kw
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 20:32:57 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JMCgD-0003Pm-K2
-	for grub-devel@gnu.org; Mon, 04 Feb 2008 20:32:58 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JMCgA-0002ZG-Fd
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 01:32:54 +0000
-Received: from crypt.ethx.net ([82.165.27.140])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 05 Feb 2008 01:32:54 +0000
-Received: from sam by crypt.ethx.net with local (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 05 Feb 2008 01:32:54 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Sam Morris <sam@robots.org.uk>
-Date: Tue, 5 Feb 2008 01:32:46 +0000 (UTC)
-Message-ID: <pan.2008.02.05.01.32.45@robots.org.uk>
-References: <1202161005.7223.38.camel@xerces> <20080204224338.GC28299@thorin>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: crypt.ethx.net
-User-Agent: Pan/0.132 (Waxed in Black)
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: grub2 and Linux software RAID devices
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JMFgi-0008Eh-RE
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 23:45:40 -0500
+Received: from ti-out-0910.google.com ([209.85.142.184])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JMFgj-0002kw-AH
+	for grub-devel@gnu.org; Mon, 04 Feb 2008 23:45:41 -0500
+Received: by ti-out-0910.google.com with SMTP id a20so184948tia.10
+	for <grub-devel@gnu.org>; Mon, 04 Feb 2008 20:45:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=VJPZ79n/Q69x+9gC5GkIBGH7OqddqQ7RHhBXWarJHJE=;
+	b=cFj3SaMnriit8p6txbWadTaBtS7n1DmNqhK8afJYDDiGBoWv6RAaBGg1mQttWcDOJ+fUVjgdTXQE4gxTAoOIrknP2BfvMjoDAC5o/4K4EOJkZ/nwaE3Bdg3xZIb0Rb+QTF2D6rckZipV2pa331rfIhANoxiYsjRPhjyWGA7v0XA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=rhHe2/Vb4WzaAZR8odKFmymya6SxXjrTDbgVPlWPCFBbuK25D9fFjYxv7g18a3qVDEbubRJ4d6SWkew1yijqb/2hFlO8oJaQ+yZukGF5LaJJfxdFTOgg9aq6Bm5nrp+mKHjWtnLVdRyk9YQW4LuNmLyY1X0+IZ81CZojCLlsEXg=
+Received: by 10.110.52.5 with SMTP id z5mr3599346tiz.17.1202186737361;
+	Mon, 04 Feb 2008 20:45:37 -0800 (PST)
+Received: by 10.110.62.19 with HTTP; Mon, 4 Feb 2008 20:45:37 -0800 (PST)
+Message-ID: <ca0f59980802042045m36723379gef677efd7534fc79@mail.gmail.com>
+Date: Tue, 5 Feb 2008 12:45:37 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080204223110.GB28299@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <ca0f59980802041251q67b6f4c3le5a42b7fd610f53@mail.gmail.com>
+	<20080204223110.GB28299@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] udf filesystem driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,60 +51,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Feb 2008 01:32:59 -0000
+X-List-Received-Date: Tue, 05 Feb 2008 04:45:42 -0000
 
-On Mon, 04 Feb 2008 23:43:38 +0100, Robert Millan wrote:
->> Debian's post-install script has actually been written to substitute
->> 'pc gpt' if the partmap probing fails,
-> 
-> Actually, this was reverted a while ago.
-> 
->> manually. However, I now hit the second problem: the menu that grub
->> presents has no text! It seems to have an entry, however, as there is a
->> highlighted line.
-> 
-> Which version did you try?  Is it more recent than 1.96 ?  We fixed bugs
-> producing this result recently.
+On Feb 5, 2008 6:31 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Tue, Feb 05, 2008 at 04:51:43AM +0800, Bean wrote:
+> > Hi,
+> >
+> > This patch add support for the udf filesystem.
+>
+> Yay.  :-)
+>
+> > 2007-02-04  Bean  <bean123ch@gmail.com>
+> >
+> >       * conf/common.rmk (pkgdata_MODULES): Add udf.mod.
+> >       (udf_mod_SOURCES): New variable.
+> >       (udf_mod_CFLAGS): Likewise.
+> >       (udf_mod_LDFLAGS): Likewise.
+> >       (grub_setup_SOURCES): Add fs/udf.c.
+> >       (grub_fstest_SOURCES): Likewise.
+> >
+> >       * conf/i386-pc.rmk (grub_setup_SOURCES): Add fs/udf.c.
+> >       (grub_emu_SOURCES): Likewise.
+> >
+> >       * conf/i386-efi.rmk (grub_emu_SOURCES): Likewise.
+> >
+> >       * conf/i386-ieee1275.rmk (grub_emu_SOURCES): Likewise.
+> >
+> >       * conf/i386-linuxbios.rmk (grub_emu_SOURCES): Likewise.
+> >
+> >       * conf/powerpc-ieee1275.rmk (grub_emu_SOURCES): Add fs/ntfs.c.
+>
+> fs/ntfs.c ?
 
-This now works fine (and looks nice and pretty!) with version 1.96
-+20080203-1. :)
+the changelog was modified from the ntfs patch, i forget to change this line.
 
->> The third problem is that if I press enter, or wait for the timeout to
->> finish, or the screen blanks, and I get the message "Booting '". The
->> system then freezes and I have to use the hardware reset switch to
->> continue (ctrl+alt+del does not work). Pressing 'e', or the up or down
->> keys also freeze the system, without the "Booting '" message.
-> 
-> Where does GRUB get its grub.cfg from?  What are its contents? (from the
-> POV of GRUB;  use 'cat' to determine).
+>
+> > +ifeq ($(enable_grub_fstest), yes)
+> > +bin_UTILITIES += grub-fstest
+> > +endif
+> > +
+> > +# For grub-fstest.
+> > +util/grub-fstest.c_DEPENDENCIES = grub_fstest_init.h
+> > +grub_fstest_SOURCES = util/grub-fstest.c util/hostfs.c util/misc.c   \
+> > +     kern/file.c kern/device.c kern/disk.c kern/err.c kern/misc.c    \
+> > +     disk/host.c disk/loopback.c  normal/arg.c normal/misc.c         \
+> > +     io/gzio.c commands/hexdump.c commands/blocklist.c commands/ls.c \
+> > +     \
+> > +     fs/affs.c fs/cpio.c fs/ext2.c fs/fat.c fs/hfs.c                 \
+> > +     fs/hfsplus.c fs/iso9660.c fs/udf.c fs/jfs.c fs/minix.c          \
+> > +     fs/ntfs.c fs/ntfscomp.c fs/reiserfs.c fs/sfs.c                  \
+> > +     fs/ufs.c fs/xfs.c                                               \
+> > +     \
+> > +     kern/partition.c partmap/pc.c partmap/apple.c partmap/gpt.c     \
+> > +     kern/fs.c kern/env.c fs/fshelp.c disk/lvm.c disk/raid.c \
+> > +     grub_fstest_init.c
+>
+> It seems your patch got accidentally mixed with other things.  Please can you
+> re-send?
 
-Version 1.96+20080203-1 behaves differently; I am simply dropped to the 
-rescue shell, and I can't load any modules (because root is set to 
-(hd1,2) which does not show up when I run 'ls'). I guessed that this is 
-because 'pc' is not in the list of modules included when grub-install 
-creates core.img.
+last time i commit the fstest patch, i put it in the end of
+common.rmk, but it seems it's better to put alongside grub-proble, so
+i move it in this patch.
 
-If I add 'pc' to core.img then things are much healthier: I am still 
-dropped into the rescue shell, but I can load the 'normal' module, issue 
-the 'normal' command and then I get the (pretty!) menu and am able to 
-boot normally. I'm still not sure why I'm dropped into the rescue shell 
-in the first place, however. There's a flash of text before the prompt 
-appears, but the screen is cleared much to fast to read any of it.
-
-ISTR that when I tried Jeroen Dekkers' patch before, I was no longer 
-booted into the rescue shell; but I can't remember (and I don't 
-understand why, if I was kicked into the rescue shell becuase grub tried 
-to read past the 'end' of my disk, why I can immediatly issue the 
-'normal' command to go to the menu and have everything working). Anyway, 
-I'll wait to see how things improve after a new grub-pc is uploaded. 
-Thanks for your help & advice so far!
 
 -- 
-Sam Morris
-http://robots.org.uk/
- 
-PGP key id 1024D/5EA01078
-3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
-
+Bean
 
 
