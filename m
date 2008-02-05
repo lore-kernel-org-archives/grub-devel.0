@@ -1,44 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JMNTz-00071w-QU
-	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2008 08:05:03 -0500
+	id 1JMOaP-0004Xn-Bs
+	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2008 09:15:45 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JMNTw-0006ya-BX
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 08:05:00 -0500
+	id 1JMOaO-0004WD-0t
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 09:15:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JMNTt-0006vH-Lm
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 08:04:59 -0500
+	id 1JMOaL-0004VN-Mi
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 09:15:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JMNTt-0006ug-5M
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 08:04:57 -0500
-Received: from smtp8-g19.free.fr ([212.27.42.65])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <tgingold@free.fr>) id 1JMNTs-0003Rf-AD
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 08:04:56 -0500
-Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 460D817F560;
-	Tue,  5 Feb 2008 14:04:44 +0100 (CET)
-Received: from imp6-g19.free.fr (imp6-g19.free.fr [212.27.42.6])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 397E117F548;
-	Tue,  5 Feb 2008 14:04:44 +0100 (CET)
-Received: by imp6-g19.free.fr (Postfix, from userid 33)
-	id 95788441F; Tue,  5 Feb 2008 14:04:40 +0100 (CET)
-Received: from dhcp-guest.act-europe.fr (dhcp-guest.act-europe.fr
-	[212.99.106.127]) by imp.free.fr (IMP) with HTTP 
-	for <tgingold@212.27.42.71>; Tue, 05 Feb 2008 14:04:40 +0100
-Message-ID: <1202216680.47a85ee867d7e@imp.free.fr>
-Date: Tue, 05 Feb 2008 14:04:40 +0100
-From: tgingold@free.fr
-To: The development of GRUB 2 <grub-devel@gnu.org>,
-	G vijaya Bhaskar Muppana <mgvbhaskar@gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JMOaL-0004VK-Jv
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 09:15:41 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JMOaL-0005wR-C6
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 09:15:41 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JMOaK-0008F3-1T
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 15:15:40 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JMOYl-0006we-QA
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 15:14:03 +0100
+Date: Tue, 5 Feb 2008 15:14:03 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080205141403.GA26667@thorin>
 References: <a3e372390802050426l2a98d26bjaaaa04df5b866c2d@mail.gmail.com>
-In-Reply-To: <a3e372390802050426l2a98d26bjaaaa04df5b866c2d@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-User-Agent: Internet Messaging Program (IMP) 3.2.8
-X-Originating-IP: 212.99.106.127
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: grub-devel@gnu.org
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <a3e372390802050426l2a98d26bjaaaa04df5b866c2d@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: Testing Grub2 on EFI
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -52,22 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Feb 2008 13:05:01 -0000
+X-List-Received-Date: Tue, 05 Feb 2008 14:15:44 -0000
 
-Quoting G vijaya Bhaskar Muppana <mgvbhaskar@gmail.com>:
-
+On Tue, Feb 05, 2008 at 05:56:37PM +0530, G vijaya Bhaskar Muppana wrote:
 > Hi,
-
+> 
+> I am new to firmware world. I am trying to load Linux using Grub2 on EFI. I
+> am trying this on my desktop with intel dual core processor (It's not a Mac
+> machine). I have created a DUET USB for EFI environment.  When I try to
+> boot with grub, it is failing to find the device name and unable to set the
+> prefix. Consequently, it is failing to load  "normal.mod".
+> 
 > Please share your experiences, if any of you tried to use grub on EFI
 > through USB.
 
-Was is the result of 'map' ?
+Did you try if USB boot works via bootcamp?
 
-FYI, I was able to use grub on Ia64 (EFI based), although it requires a f=
-ew
-patches to fix general EFI issues.
+-- 
+Robert Millan
 
-Tristan.
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
