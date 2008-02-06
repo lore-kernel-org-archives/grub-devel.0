@@ -1,47 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JMYTq-0002AL-M7
-	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2008 19:49:38 -0500
+	id 1JMZ1G-0006vg-MN
+	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2008 20:24:10 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JMYTp-0002A2-7n
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:49:37 -0500
+	id 1JMZ1E-0006vP-Uq
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 20:24:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JMYTo-00029i-J5
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:49:36 -0500
+	id 1JMZ1B-0006un-H1
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 20:24:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JMYTo-00029f-Ce
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:49:36 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JMZ1B-0006uk-BT
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 20:24:05 -0500
 Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JMYTn-0001NT-Vr
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:49:36 -0500
+	id 1JMZ1A-0005PJ-LS
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 20:24:05 -0500
 Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JMYTj-0005Jo-0k
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 00:49:31 +0000
-Received: from crypt.ethx.net ([82.165.27.140])
+	id 1JMZ12-0006kn-Kc
+	for grub-devel@gnu.org; Wed, 06 Feb 2008 01:23:56 +0000
+Received: from adsl-69-234-233-149.dsl.irvnca.pacbell.net ([69.234.233.149])
 	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
 	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 06 Feb 2008 00:49:31 +0000
-Received: from sam by crypt.ethx.net with local (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 06 Feb 2008 00:49:31 +0000
+	for <grub-devel@gnu.org>; Wed, 06 Feb 2008 01:23:56 +0000
+Received: from wa1ter by adsl-69-234-233-149.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 06 Feb 2008 01:23:56 +0000
 X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-From: Sam Morris <sam@robots.org.uk>
-Date: Wed, 6 Feb 2008 00:49:24 +0000 (UTC)
-Message-ID: <pan.2008.02.06.00.49.21@robots.org.uk>
-References: <1202161005.7223.38.camel@xerces>
-	<20080204224338.GC28299@thorin> <pan.2008.02.05.01.32.45@robots.org.uk>
-	<20080205093519.GA30578@thorin>
+From: walt <wa1ter@myrealbox.com>
+Date: Tue, 05 Feb 2008 17:23:44 -0800
+Organization: gmane
+Message-ID: <1202261023.460.4.camel@k9.localnet>
+References: <20080203163933.GJ1756@kirkkit.kollasch.net>
+	<fo4si9$21c$1@ger.gmane.org>
+	<20080205202322.GL1756@kirkkit.kollasch.net>
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed; boundary="=-BbiKxABCgbUH9TKHvFTl"
 X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: crypt.ethx.net
-User-Agent: Pan/0.132 (Waxed in Black)
+X-Gmane-NNTP-Posting-Host: adsl-69-234-233-149.dsl.irvnca.pacbell.net
+In-Reply-To: <20080205202322.GL1756@kirkkit.kollasch.net>
+X-Mailer: Evolution 2.12.3nb1 
 Sender: news <news@ger.gmane.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: grub2 and Linux software RAID devices
+Subject: Re: multiboot2 vs. grub2 implementation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,63 +55,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Feb 2008 00:49:37 -0000
+X-List-Received-Date: Wed, 06 Feb 2008 01:24:09 -0000
 
-On Tue, 05 Feb 2008 10:35:19 +0100, Robert Millan wrote:
 
-> On Tue, Feb 05, 2008 at 01:32:46AM +0000, Sam Morris wrote:
->> 
->> Version 1.96+20080203-1 behaves differently; I am simply dropped to the
->> rescue shell, and I can't load any modules (because root is set to
->> (hd1,2) which does not show up when I run 'ls'). I guessed that this is
->> because 'pc' is not in the list of modules included when grub-install
->> creates core.img.
+--=-BbiKxABCgbUH9TKHvFTl
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
+
+
+On Tue, 2008-02-05 at 14:23 -0600, jakllsch@kollasch.net wrote:
+> On Sun, Feb 03, 2008 at 09:11:23AM -0800, walt wrote:
+> > jakllsch@kollasch.net wrote:
+> >> Hi,
+> >>
+> >> In the course of actually trying to use the MultibootDraft, I've 
+> >> discovered
+> >> some places where the draft and the grub2 implementation differ...
+> >
+> > Hi Jonathan,
+> >
+> > Are you using grub2/cvs with or without Bean's latest multiboot patch?
 > 
-> Did you make sure 'pc' is loaded before 'raid' ?  This was required, at
-> least for LVM.
-
-Yes, the exact command I ran was: 'grub-mkimage --output=/boot/grub/
-core.img --prefix=/boot/grub ext2 pc biosdisk raid _chain'.
-
->> If I add 'pc' to core.img then things are much healthier: I am still
->> dropped into the rescue shell, but I can load the 'normal' module,
->> issue the 'normal' command and then I get the (pretty!) menu and am
->> able to boot normally. I'm still not sure why I'm dropped into the
->> rescue shell in the first place, however. There's a flash of text
->> before the prompt appears, but the screen is cleared much to fast to
->> read any of it.
+> I tend not to be aware of these things.  I'm using stock sources.
 > 
-> Please can you take a picture of what you see right after the text is
-> cleared?
+> > It still hasn't been committed, and I was about to ask about it anyway.
+> > Without that patch, multiboot doesn't work.
+> 
+> Hmm.
 
-Ok, I discovered that I can use the Pause key to read what's on the 
-screen. Unfortunately, it's not very useful... it's just the text printed 
-by grub (legacy) as it loads the core.img file!
+Agreed :o)  Bean's patch had some whitespace corruption anyway, so here
+it is again, diffed against today's latest cvs grub2:
+========================================================================
 
- Booting 'Chainload into GRUB 2'
- root (hd1,1)
-  Filesystem type is ext2fs, partition type 0xfd
- kernel /boot/grub/core.img
-   [Multiboot-kludge, loadaddr=0x100000, text-and-data=0x7676, bss=0x0,  
-entry=0x1002903]
- savedefault
+this is the patch, problems found:
 
-Then the screen blanks, and the next thing printed is:
+1, the mbi structure is not initialized to all zeros, this means some
+important member, like mods_count, will contain trash.
+2, the entry point in the header is virtual address, we need to
+translate it to physical address.
 
- Welcome to GRUB!
+        * loader/i386/pc/multiboot.c (grub_multiboot_load_elf32): Get
+physical
+        address of entry.
+        (grub_multiboot_load_elf64): Likewise.
+        (grub_multiboot): Initialize mbi structure.
 
- Entering into rescue mode...
- grub rescue>
 
-Whereupon I can enter 'insmod normal' and then 'normal' to get to the 
-regular boot menu.
 
--- 
-Sam Morris
-http://robots.org.uk/
- 
-PGP key id 1024D/5EA01078
-3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
+--=-BbiKxABCgbUH9TKHvFTl
+Content-Disposition: attachment; filename=multiboot.patch
+Content-Type: text/x-patch; name=multiboot.patch; charset=us-ascii
+Content-Transfer-Encoding: base64
+
+SW5kZXg6IGxvYWRlci9pMzg2L3BjL211bHRpYm9vdC5jDQo9PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09DQpSQ1MgZmlsZTog
+L3NvdXJjZXMvZ3J1Yi9ncnViMi9sb2FkZXIvaTM4Ni9wYy9tdWx0aWJvb3QuYyx2DQpyZXRyaWV2
+aW5nIHJldmlzaW9uIDEuMTUNCmRpZmYgLXUgLXIxLjE1IG11bHRpYm9vdC5jDQotLS0gbG9hZGVy
+L2kzODYvcGMvbXVsdGlib290LmMJMiBKYW4gMjAwOCAxMTo1NToyMyAtMDAwMAkxLjE1DQorKysg
+bG9hZGVyL2kzODYvcGMvbXVsdGlib290LmMJNiBGZWIgMjAwOCAwMToxNjoyNiAtMDAwMA0KQEAg
+LTk2LDYgKzk2LDcgQEANCiB7DQogICBFbGYzMl9FaGRyICplaGRyID0gKEVsZjMyX0VoZHIgKikg
+YnVmZmVyOw0KICAgRWxmMzJfUGhkciAqcGhkcjsNCisgIGdydWJfYWRkcl90IHJlYWxfZW50cnkg
+PSAwOw0KICAgaW50IGk7DQogDQogICBpZiAoZWhkci0+ZV9pZGVudFtFSV9DTEFTU10gIT0gRUxG
+Q0xBU1MzMikNCkBAIC0xNDQsOSArMTQ1LDE2IEBADQogICAgICAgICAgIGlmIChwaGRyLT5wX2Zp
+bGVzeiA8IHBoZHItPnBfbWVtc3opDQogICAgICAgICAgICAgZ3J1Yl9tZW1zZXQgKChjaGFyICop
+IHBoZHItPnBfcGFkZHIgKyBwaGRyLT5wX2ZpbGVzeiwgMCwNCiAJCQkgcGhkci0+cF9tZW1zeiAt
+IHBoZHItPnBfZmlsZXN6KTsNCisNCisgICAgICAgICAgaWYgKChlbnRyeSA+PSBwaGRyLT5wX3Zh
+ZGRyKSAmJg0KKwkgICAgICAoZW50cnkgPCBwaGRyLT5wX3ZhZGRyICsgcGhkci0+cF9tZW1zeikp
+DQorCSAgICByZWFsX2VudHJ5ID0gZW50cnkgKyBwaGRyLT5wX3BhZGRyIC0gcGhkci0+cF92YWRk
+cjsNCiAgICAgICAgIH0NCiAgICAgfQ0KLSAgDQorDQorICBpZiAocmVhbF9lbnRyeSkNCisgICAg
+ZW50cnkgPSByZWFsX2VudHJ5Ow0KKw0KICAgcmV0dXJuIGdydWJfZXJybm87DQogfQ0KIA0KQEAg
+LTE2NCw2ICsxNzIsNyBAQA0KIHsNCiAgIEVsZjY0X0VoZHIgKmVoZHIgPSAoRWxmNjRfRWhkciAq
+KSBidWZmZXI7DQogICBFbGY2NF9QaGRyICpwaGRyOw0KKyAgZ3J1Yl9hZGRyX3QgcmVhbF9lbnRy
+eSA9IDA7DQogICBpbnQgaTsNCiANCiAgIGlmIChlaGRyLT5lX2lkZW50W0VJX0NMQVNTXSAhPSBF
+TEZDTEFTUzY0KQ0KQEAgLTIyNiw5ICsyMzUsMTYgQEANCiAJCQkgICsgcGhkci0+cF9maWxlc3op
+LA0KIAkJCSAwLA0KIAkJCSBwaGRyLT5wX21lbXN6IC0gcGhkci0+cF9maWxlc3opOw0KKw0KKwkg
+IGlmICgoZW50cnkgPj0gcGhkci0+cF92YWRkcikgJiYNCisJICAgICAgKGVudHJ5IDwgcGhkci0+
+cF92YWRkciArIHBoZHItPnBfbWVtc3opKQ0KKwkgICAgcmVhbF9lbnRyeSA9IGVudHJ5ICsgcGhk
+ci0+cF9wYWRkciAtIHBoZHItPnBfdmFkZHI7DQogICAgICAgICB9DQogICAgIH0NCi0gIA0KKw0K
+KyAgaWYgKHJlYWxfZW50cnkpDQorICAgIGVudHJ5ID0gcmVhbF9lbnRyeTsNCisNCiAgIHJldHVy
+biBncnViX2Vycm5vOw0KIH0NCiANCkBAIC0zMDYsNiArMzIyLDggQEANCiAgIGlmICghIG1iaSkN
+CiAgICAgZ290byBmYWlsOw0KIA0KKyAgZ3J1Yl9tZW1zZXQgKG1iaSwgMCwgc2l6ZW9mIChzdHJ1
+Y3QgZ3J1Yl9tdWx0aWJvb3RfaW5mbykpOw0KKw0KICAgbWJpLT5mbGFncyA9IE1VTFRJQk9PVF9J
+TkZPX01FTU9SWTsNCiANCiAgIC8qIENvbnZlcnQgZnJvbSBieXRlcyB0byBraWxvYnl0ZXMuICAq
+Lw0K
+
+
+--=-BbiKxABCgbUH9TKHvFTl--
+
 
 
 
