@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JMppC-00083q-4R
-	for mharc-grub-devel@gnu.org; Wed, 06 Feb 2008 14:20:50 -0500
+	id 1JMprE-0000SE-6j
+	for mharc-grub-devel@gnu.org; Wed, 06 Feb 2008 14:22:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JMpp9-00082o-Mp
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 14:20:47 -0500
+	id 1JMprC-0000RS-8w
+	for grub-devel@gnu.org; Wed, 06 Feb 2008 14:22:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JMpp9-000829-0H
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 14:20:47 -0500
+	id 1JMprA-0000QY-Ia
+	for grub-devel@gnu.org; Wed, 06 Feb 2008 14:22:53 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JMpp8-000823-Gp
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 14:20:46 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JMprA-0000QS-Eh
+	for grub-devel@gnu.org; Wed, 06 Feb 2008 14:22:52 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JMpp8-0001SR-68
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 14:20:46 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JMpp1-0002kB-3l
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 20:20:40 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JMpnI-00029y-KT
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 20:18:52 +0100
-Date: Wed, 6 Feb 2008 20:18:52 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080206191852.GA7986@thorin>
-References: <47A8EB0D.6070103@t-online.de>
-	<ca0f59980802052329y2f336a19ra1cd1ee81a4da9d1@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980802052329y2f336a19ra1cd1ee81a4da9d1@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Fix crash on open of nonexisting tar/cpio file,
-	fix cpio trailer detection
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JMprA-0001zT-3s
+	for grub-devel@gnu.org; Wed, 06 Feb 2008 14:22:52 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JMpr2-0006cG-5C
+	for grub-devel@gnu.org; Wed, 06 Feb 2008 19:22:44 +0000
+Received: from adsl-69-234-176-11.dsl.irvnca.pacbell.net ([69.234.176.11])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 06 Feb 2008 19:22:44 +0000
+Received: from wa1ter by adsl-69-234-176-11.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 06 Feb 2008 19:22:44 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Wed, 06 Feb 2008 11:23:14 -0800
+Organization: none
+Message-ID: <fod1dq$frc$1@ger.gmane.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-176-11.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2008020604)
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: aout support almost working now
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,25 +52,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Feb 2008 19:20:48 -0000
+X-List-Received-Date: Wed, 06 Feb 2008 19:22:54 -0000
 
-On Wed, Feb 06, 2008 at 03:29:45PM +0800, Bean wrote:
-> > This patch fixes both issues.
-> 
-> Actually, the first version of grub_cpio_find_file returned
-> GRUB_ERR_FILE_NONE when the end of file is encounter, but then,
-> somebody find out that opening non existent file have problem, and the
-> result is changed  to GRUB_ERR_FILE_NOT_FOUND. I guess it still have
-> problem, the fix you are providing seems ok.
+With Bean's last two commits I can almost replace legacy with grub2
+at least on x86.  I have still one problem with the aout support that
+Bean posted as a patch on Jan 27.
 
-Christian doesn't have write perms.  Bean, since you're more familiar with
-this code, will you check that in?
+Using legacy, which loads the FreeBSD /boot/loader as the 'kernel',
+loader then reads its config files from the /boot directory so it
+knows what parameters to pass to the real kernel and also what menu
+items to show the user.
 
--- 
-Robert Millan
+Using grub2 with Bean's aout patch,  I can load /boot/loader and
+then boot it successfully, but it seems that 'loader' can't find
+its config files in the /boot directory.  This is what it prints:
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Can't work out which disk we are booting from.
+Guessed BIOS device 0xffffffff not found by probes,
+defaulting to disk0:  can't load "kernel".
+
+At least on my machine, disk0 is the floppy drive and loader does
+actually go to try to read it before printing the error messages
+I listed, and then it drops to its interactive prompt.
+
+By examining the loader's variables it's clear that it never found
+its usual config files in /boot.
+
+BTW, I did set 'root' and 'prefix' to point at the correct partition
+before booting the loader.
+
+Any ideas what else to try?
+
 
 
