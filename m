@@ -1,45 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JMY7X-00034I-KG
-	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2008 19:26:35 -0500
+	id 1JMYH1-0006Bc-6I
+	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2008 19:36:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JMY7W-000349-CE
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:26:34 -0500
+	id 1JMYGz-0006B2-IV
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:36:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JMY7U-00033h-Kd
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:26:33 -0500
+	id 1JMYGy-0006Af-OP
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:36:21 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JMY7U-00033e-Ew
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:26:32 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JMY7U-0006hk-9B
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:26:32 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JMY7R-0000xc-3e
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 01:26:31 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JMY5f-0002bG-D5
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 01:24:39 +0100
-Date: Wed, 6 Feb 2008 01:24:39 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080206002439.GC2704@thorin>
-References: <47A8EB0D.6070103@t-online.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JMYGy-0006AZ-K8
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:36:20 -0500
+Received: from mtiwmhc11.worldnet.att.net ([204.127.131.115])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <hansolofalcon@worldnet.att.net>) id 1JMYGy-0008GC-FF
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:36:20 -0500
+Received: from who8
+	(h-67-101-158-164.nycmny83.dynamic.covad.net[67.101.158.164])
+	by worldnet.att.net (mtiwmhc11) with SMTP
+	id <2008020600361911100haqnae>; Wed, 6 Feb 2008 00:36:19 +0000
+From: "Gregg C Levine" <hansolofalcon@worldnet.att.net>
+To: "'The development of GRUB 2'" <grub-devel@gnu.org>
+Date: Tue, 5 Feb 2008 19:36:34 -0500
+Message-ID: <00ab01c86858$54619070$6401a8c0@who8>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <47A8EB0D.6070103@t-online.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Fix crash on open of nonexisting tar/cpio file,
-	fix cpio trailer detection
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 3 (Normal)
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook, Build 10.0.6822
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3198
+Importance: Normal
+Thread-Index: AchoVXCPrBmC9U2+SbWDvNGCQsyF6wAArPWA
+In-Reply-To: <20080206001358.GB2704@thorin>
+X-detected-kernel: by monty-python.gnu.org: NetCache Data OnTap 5.x
+Subject: RE: legal problem with cs89x0 driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,37 +47,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Feb 2008 00:26:34 -0000
+X-List-Received-Date: Wed, 06 Feb 2008 00:36:21 -0000
+
+Hello!
+Huh?
+Robert the whole message was seen in UTF-8, not just the signature. So =
+what
+were you using last week, and even all month?
+
+--
+Gregg C Levine hansolofalcon@worldnet.att.net
+"The Force will be with you always." Obi-Wan Kenobi
+=A0=20
 
 
-Hi Christian,
+> -----Original Message-----
+> From: grub-devel-bounces+hansolofalcon=3Dworldnet.att.net@gnu.org
+[mailto:grub-devel-
+> bounces+hansolofalcon=3Dworldnet.att.net@gnu.org] On Behalf Of Robert =
+Millan
+> Sent: Tuesday, February 05, 2008 7:14 PM
+> To: The development of GRUB 2
+> Subject: Re: legal problem with cs89x0 driver
+>=20
+> On Tue, Feb 05, 2008 at 05:30:22PM -0500, Gregg C Levine wrote:
+> > Side issue: Robert what mail client are you using this week? It's
+causing
+> > the messages to arrive here as UTF-8.
+>=20
+> Same as last.  But there's utf-8 in my signature now ;-)
+>=20
+> --
+> Robert Millan
+>=20
+> <GPLv2> I know my rights; I want my phone call!
+> <DRM> What use is a phone callb& if you are unable to speak?
+> (as seen on /.)
+>=20
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-On Wed, Feb 06, 2008 at 12:02:37AM +0100, Christian Franke wrote:
-> Two issues found in current CVS:
-> 
-> 1. Booting a grub2-mkrescue floppy crashes if 
-> "(memdisk)/boot/grub/grub.cfg" does not exist. This is because 
-> grub_cpio_open does not set grub_errno if a file does not exist.
-
-I can't reproduce this with qemu:
-
-  ./grub-mkrescue --pkglibdir=`pwd` --grub-mkimage=`pwd`/grub-mkimage --image-type=floppy /tmp/grub-rescue-floppy.img
-  qemu -fda /tmp/grub-rescue-floppy.img -boot a
-
-is this supposed to be a spurious problem?
-
-> 2008-02-05  Christian Franke  <franke@computer.org>
-> 
-> 	* fs/cpio.c (grub_cpio_find_file): Return GRUB_ERR_NONE
-> 	and (*ofs = 0) instead of GRUB_ERR_FILE_NOT_FOUND on last
-
-I would suggest "(and set *ofs = 0)" here to make it clearer.
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
 
 
