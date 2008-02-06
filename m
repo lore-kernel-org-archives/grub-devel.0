@@ -1,40 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JMXuH-0005vX-EE
-	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2008 19:12:53 -0500
+	id 1JMXxA-0006nH-Ry
+	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2008 19:15:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JMXuF-0005vK-Jc
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:12:51 -0500
+	id 1JMXx8-0006mN-BP
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:15:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JMXuF-0005v8-01
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:12:51 -0500
+	id 1JMXx2-0006k0-Ny
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:15:48 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JMXuE-0005v5-RO
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:12:50 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JMXx2-0006js-LP
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:15:44 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JMXuE-0004xl-Ow
-	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:12:50 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JMXx2-0005Pb-Hm
+	for grub-devel@gnu.org; Tue, 05 Feb 2008 19:15:44 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JMXuC-0000tx-5Q
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 01:12:49 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JMXwy-0000uE-Vf
+	for grub-devel@gnu.org; Wed, 06 Feb 2008 01:15:43 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JMXsW-0000iL-Tj
-	for grub-devel@gnu.org; Wed, 06 Feb 2008 01:11:04 +0100
-Date: Wed, 6 Feb 2008 01:11:04 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JMXvK-0000jZ-RA
+	for grub-devel@gnu.org; Wed, 06 Feb 2008 01:13:58 +0100
+Date: Wed, 6 Feb 2008 01:13:58 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080206001104.GA2704@thorin>
-References: <20071118181403.GA11941@boeglin.org>
-	<1c2f080f2d1aa07d2b518dc179bea58c@boeglin.org>
-	<873asorcso.fsf@xs4all.nl> <20080205213409.GA21086@boeglin.org>
-	<20080205221152.GB30724@thorin>
-	<20080205231141.GD21086@boeglin.org>
+Message-ID: <20080206001358.GB2704@thorin>
+References: <1202246757.7569.16.camel@dv> <008b01c86846$b45aad20$6401a8c0@who8>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080205231141.GD21086@boeglin.org>
+In-Reply-To: <008b01c86846$b45aad20$6401a8c0@who8>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -42,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub2 efi patches
+Subject: Re: legal problem with cs89x0 driver
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,37 +51,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Feb 2008 00:12:52 -0000
+X-List-Received-Date: Wed, 06 Feb 2008 00:15:51 -0000
 
-On Wed, Feb 06, 2008 at 12:11:41AM +0100, Alexandre Boeglin wrote:
-> Le mar 05 fév 2008 à 23:11:52 +0100, Robert Millan a écrit :
-> > On Tue, Feb 05, 2008 at 10:34:09PM +0100, Alexandre Boeglin wrote:
-> > > - "--" handling is trivial, I think this can be commited.
-> > 
-> > Please can you add a follow-up in the relevant thread(s) ?  I get easily
-> > confused in this gazillon of mails.  Not to mention those who check the
-> > list less frequently...
-> 
-> This was just a one line fix:
-> 
-> Index: normal/arg.c
-> ===================================================================
-> RCS file: /sources/grub/grub2/normal/arg.c,v
-> retrieving revision 1.7
-> diff -u -p -r1.7 arg.c
-> --- normal/arg.c        21 Jul 2007 23:32:28 -0000      1.7
-> +++ normal/arg.c        18 Nov 2007 15:12:05 -0000
-> @@ -313,7 +313,7 @@ grub_arg_parse (grub_command_t cmd, int
->           if (grub_strlen (arg) == 2)
->             {
->               for (curarg++; curarg < argc; curarg++)
-> -               if (add_arg (arg) != 0)
-> +               if (add_arg (argv[curarg]) != 0)
->                   goto fail;
->               break;
->             }
+On Tue, Feb 05, 2008 at 05:30:22PM -0500, Gregg C Levine wrote:
+> Side issue: Robert what mail client are you using this week? It's causing
+> the messages to arrive here as UTF-8.
 
-No idea what this is about.  Is there a thread that explains it?  :-)
+Same as last.  But there's utf-8 in my signature now ;-)
 
 -- 
 Robert Millan
