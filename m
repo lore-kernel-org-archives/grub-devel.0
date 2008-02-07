@@ -1,38 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNDwc-0008Qv-0b
-	for mharc-grub-devel@gnu.org; Thu, 07 Feb 2008 16:06:06 -0500
+	id 1JNEOI-0005yw-Iv
+	for mharc-grub-devel@gnu.org; Thu, 07 Feb 2008 16:34:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNDwa-0008Ou-DP
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 16:06:04 -0500
+	id 1JNEOF-0005yT-Vd
+	for grub-devel@gnu.org; Thu, 07 Feb 2008 16:34:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNDwY-0008N8-Nw
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 16:06:03 -0500
+	id 1JNEOE-0005yH-RJ
+	for grub-devel@gnu.org; Thu, 07 Feb 2008 16:34:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNDwY-0008N5-Ku
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 16:06:02 -0500
-Received: from mailout03.sul.t-online.de ([194.25.134.81]
-	helo=mailout03.sul.t-online.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1JNDwY-00045h-7m
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 16:06:02 -0500
-Received: from fwd30.aul.t-online.de by mailout03.sul.t-online.com with smtp 
-	id 1JNDwW-0007Sb-05; Thu, 07 Feb 2008 22:06:00 +0100
-Received: from [10.3.2.2]
-	(X6Egh4ZbYh4l3kI9ht97SXyBZ2VrAOegcbQkAg5n+Evtn04+qCif08+8V8OpTDVZ08@[217.235.193.69])
-	by fwd30.aul.t-online.de
-	with esmtp id 1JNDwO-0fv8Gu0; Thu, 7 Feb 2008 22:05:52 +0100
-Message-ID: <47AB72B4.2070909@t-online.de>
-Date: Thu, 07 Feb 2008 22:05:56 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNEOE-0005yE-NV
+	for grub-devel@gnu.org; Thu, 07 Feb 2008 16:34:38 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNEOE-00024k-Ez
+	for grub-devel@gnu.org; Thu, 07 Feb 2008 16:34:38 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JNENz-0005ES-W7
+	for grub-devel@gnu.org; Thu, 07 Feb 2008 22:34:26 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JNEM5-00068W-NU
+	for grub-devel@gnu.org; Thu, 07 Feb 2008 22:32:25 +0100
+Date: Thu, 7 Feb 2008 22:32:25 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080207213225.GA23492@thorin>
+References: <1202161005.7223.38.camel@xerces> <20080204224338.GC28299@thorin>
+	<pan.2008.02.05.00.44.36@robots.org.uk>
+	<20080205093850.GB30578@thorin>
+	<1202416532.5048.59.camel@peder.flower>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------080808030700040908010404"
-X-ID: X6Egh4ZbYh4l3kI9ht97SXyBZ2VrAOegcbQkAg5n+Evtn04+qCif08+8V8OpTDVZ08
-X-TOI-MSGID: d8df6ea5-ac0b-405b-af5a-b71f024d8c89
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] Large image file support for grub-fstest
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1202416532.5048.59.camel@peder.flower>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub2 and Linux software RAID devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,63 +54,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Feb 2008 21:06:04 -0000
+X-List-Received-Date: Thu, 07 Feb 2008 21:34:40 -0000
 
-This is a multi-part message in MIME format.
---------------080808030700040908010404
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+On Thu, Feb 07, 2008 at 09:35:32PM +0100, Jan Nieuwenhuizen wrote:
+> Robert Millan:
+> 
+> > Ah, I see.  What remains puzzling is how do other people manage to boot from
+> > /boot on LVM (we had reports about that).
+> 
+> Ah, that's possibly what your request is about that I still have
+> standing out.  I don't think I've ever installed Debian using d-i,
+> you've got much more uptime when doing it from a running system.
+> 
+> In this case I simply started from my plain Debian install (actually
+> Ubuntu).  Add another disk, create lvm on that, copy whole system over
+> to lvm.  Boot new system with / on lvm using old /boot on plain disk.
+> Some playing with lvm, mkinitrd and grub2 is required here.  
+> 
+> Then play with grub2's /boot device and ordering of modules until it
+> will also boot from the new copied /boot on lvm.  Trash old plain disk.
 
-The new command "grub-fstest" may not work for large image files or 
-/dev/sdX devices on 32-bit platforms.
+I don't think I could handle this.  My experience with lvm as a user is
+minimal.
 
-Legacy C89 functions fseek() and ftell() always use "long" as offset 
-type. The attached patch changes this to fseeko() and ftello() which use 
-off_t. These are part of POSIX, so new ./configure stuff should be not 
-necessary.
+If you can provide a disk image that I can use to reproduce the problem in
+qemu, that would help me look into the problem(s).
 
-Christian
+-- 
+Robert Millan
 
-2008-02-07  Christian Franke  <franke@computer.org>
-
-	* util/hostfs.c (grub_hostfs_open): Use fseeko and ftello
-	instead of fseek and ftell to support large files.
-	(grub_hostfs_read): Likewise.
-
-
-
---------------080808030700040908010404
-Content-Type: text/x-patch;
- name="grub2-hostfs-largefile.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-hostfs-largefile.patch"
-
---- grub2.orig/util/hostfs.c	2007-11-18 17:57:02.531250000 +0100
-+++ grub2/util/hostfs.c	2008-02-07 21:44:25.531250000 +0100
-@@ -100,9 +100,9 @@ grub_hostfs_open (struct grub_file *file
- 		       "can't open `%s'", name);
-   file->data = f;
- 
--  fseek (f, 0, SEEK_END);
--  file->size = ftell (f);
--  fseek (f, 0, SEEK_SET);
-+  fseeko (f, 0, SEEK_END);
-+  file->size = ftello (f);
-+  fseeko (f, 0, SEEK_SET);
- 
-   return GRUB_ERR_NONE;
- }
-@@ -113,7 +113,7 @@ grub_hostfs_read (grub_file_t file, char
-   FILE *f;
- 
-   f = (FILE *) file->data;
--  fseek (f, file->offset, SEEK_SET);
-+  fseeko (f, file->offset, SEEK_SET);
-   int s = fread (buf, 1, len, f);
- 
-   return s;
-
---------------080808030700040908010404--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
