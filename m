@@ -1,43 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNcS0-0003Uv-Ju
-	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 18:16:08 -0500
+	id 1JNcTR-00045a-1R
+	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 18:17:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNcRz-0003Ua-7r
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 18:16:07 -0500
+	id 1JNcTP-00044p-2s
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 18:17:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNcRx-0003UG-MK
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 18:16:06 -0500
+	id 1JNcTM-00044B-N2
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 18:17:33 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNcRx-0003UD-HX
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 18:16:05 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNcRx-0003BG-4a
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 18:16:05 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JNcRu-0007pq-BW
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 00:16:04 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JNcQ7-0004ZJ-2i
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 00:14:11 +0100
-Date: Sat, 9 Feb 2008 00:14:11 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080208231411.GC17287@thorin>
-References: <47ACA35C.6080803@t-online.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNcTM-000448-HQ
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 18:17:32 -0500
+Received: from mailout01.sul.t-online.de ([194.25.134.80]
+	helo=mailout01.sul.t-online.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1JNcTM-0003fv-7U
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 18:17:32 -0500
+Received: from fwd25.aul.t-online.de by mailout01.sul.t-online.com with smtp 
+	id 1JNcTK-0004um-01; Sat, 09 Feb 2008 00:17:30 +0100
+Received: from [10.3.2.2]
+	(JJQrIGZbZh5imnz1LzHcM2fRdzwX1POnZI3OQOPfNv4Jvl2NoSP+alebzY8Xm2twLl@[217.235.224.72])
+	by fwd25.aul.t-online.de
+	with esmtp id 1JNcT8-1KJwlk0; Sat, 9 Feb 2008 00:17:18 +0100
+Message-ID: <47ACE2FC.6040009@t-online.de>
+Date: Sat, 09 Feb 2008 00:17:16 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <47ACA35C.6080803@t-online.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <47ACA35C.6080803@t-online.de>
+	<20080208191743.GB24599@thorin>	<47ACD19B.8040702@t-online.de>
+	<20080208224510.GB12839@thorin>
+In-Reply-To: <20080208224510.GB12839@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: JJQrIGZbZh5imnz1LzHcM2fRdzwX1POnZI3OQOPfNv4Jvl2NoSP+alebzY8Xm2twLl
+X-TOI-MSGID: 263ec3f0-7ed6-4223-8b0f-813308471877
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
 Subject: Re: [PATCH] Create floppy emulation boot CD with grub-mkimage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,28 +50,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Feb 2008 23:16:07 -0000
+X-List-Received-Date: Fri, 08 Feb 2008 23:17:35 -0000
 
-On Fri, Feb 08, 2008 at 07:45:48PM +0100, Christian Franke wrote:
->    --overlay=DIR           overlay directory DIR in the memdisk image
->    --pkglibdir=DIR         use images from directory DIR instead of ${pkglibdir}
->    --grub-mkimage=FILE     use FILE as grub-mkimage
-> -  --image-type=TYPE       select floppy or cdrom (default)
-> +  --image-type=TYPE       select floppy, floppycd, or cdrom (default)
+Robert Millan wrote:
+> On Fri, Feb 08, 2008 at 11:03:07PM +0100, Christian Franke wrote:
+>   
+>> Yes, all of my boot CDs work :-)
+>>
+>> Meantime, I found the problem: cdboot.img was > 512 bytes. I forgot to 
+>> add the ld script necessary for the Cygwin build (-N does not work). 
+>> Should have checked this first, sorry.
+>>     
+>
+> Is this a remaining patch that was needed for Cygwin?
+>
+>   
 
-I find this user interface confusing.  How does one know what "floppycd" means?
+This it is a small update to the "[PATCH] Build on Cygwin" posted here 
+2007-11-23, no feedback yet.
 
-I think it'd be much easier to understand if this was a separate option,
-something like:
 
---image-type=TYPE       select floppy or cdrom (default)
---some-option           explain what it does
+>> Now the CD boots, but the result is interesting:
+>>
+>> Real PC: escape to rescue mode, root=hd31, no (cd0) device, no modules.
+>>
+>> VMWare: same.
+>>
+>> VirtualPC: escape to rescue mode, root=cd15, (cd0) exists, normal mode 
+>> can be started manually.
+>>
+>> VirtualBox: Works as expected.
+>>     
+>
+> Interesting, yes.  But no idea what it means :-(
+>
+>   
 
--- 
-Robert Millan
+I will investigate this further ...
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Christian
+
 
 
