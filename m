@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNHmw-0000Nl-JP
-	for mharc-grub-devel@gnu.org; Thu, 07 Feb 2008 20:12:22 -0500
+	id 1JNRYX-0004NL-JZ
+	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 06:38:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNHmu-0000Lr-Vy
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 20:12:21 -0500
+	id 1JNRYV-0004N1-UR
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 06:38:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNHmu-0000LA-FZ
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 20:12:20 -0500
+	id 1JNRYV-0004Mp-Eb
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 06:38:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNHmu-0000L4-9M
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 20:12:20 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNHmu-0005p7-0n
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 20:12:20 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JNHmr-0005VH-L2; Fri, 08 Feb 2008 02:12:18 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JNHl7-0001Ec-NF; Fri, 08 Feb 2008 02:10:29 +0100
-Date: Fri, 8 Feb 2008 02:10:29 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNRYV-0004Mm-8P
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 06:38:07 -0500
+Received: from bigbox.boeglin.org ([88.191.20.48])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex@boeglin.org>) id 1JNRYU-0004ec-VO
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 06:38:07 -0500
+Received: by bigbox.boeglin.org (Postfix, from userid 1000)
+	id 18B549408A; Fri,  8 Feb 2008 12:38:06 +0100 (CET)
+Date: Fri, 8 Feb 2008 12:38:06 +0100
+From: Alexandre Boeglin <alex@boeglin.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080208011029.GA4418@thorin>
-References: <1202409267.5010.2.camel@xerces>
+Message-ID: <20080208113806.GA3167@boeglin.org>
+References: <20071118181403.GA11941@boeglin.org>
+	<1c2f080f2d1aa07d2b518dc179bea58c@boeglin.org>
+	<873asorcso.fsf@xs4all.nl> <20080205213409.GA21086@boeglin.org>
+	<20080205221152.GB30724@thorin>
+	<20080205231141.GD21086@boeglin.org> <20080206001104.GA2704@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1202409267.5010.2.camel@xerces>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: grub-devel@lists.gnu.org
-Subject: Re: [PATCH] tell the user why they are in rescue mode
+In-Reply-To: <20080206001104.GA2704@thorin>
+User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: grub2 efi patches
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,57 +45,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Feb 2008 01:12:21 -0000
+X-List-Received-Date: Fri, 08 Feb 2008 11:38:08 -0000
 
+Le mer 06 f=E9v 2008 =E0 01:11:04 +0100, Robert Millan a =E9crit :
+> On Wed, Feb 06, 2008 at 12:11:41AM +0100, Alexandre Boeglin wrote:
+> > This was just a one line fix:
+> >=20
+> > Index: normal/arg.c
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> > RCS file: /sources/grub/grub2/normal/arg.c,v
+> > retrieving revision 1.7
+> > diff -u -p -r1.7 arg.c
+> > --- normal/arg.c        21 Jul 2007 23:32:28 -0000      1.7
+> > +++ normal/arg.c        18 Nov 2007 15:12:05 -0000
+> > @@ -313,7 +313,7 @@ grub_arg_parse (grub_command_t cmd, int
+> >           if (grub_strlen (arg) =3D=3D 2)
+> >             {
+> >               for (curarg++; curarg < argc; curarg++)
+> > -               if (add_arg (arg) !=3D 0)
+> > +               if (add_arg (argv[curarg]) !=3D 0)
+> >                   goto fail;
+> >               break;
+> >             }
+>=20
+> No idea what this is about.  Is there a thread that explains it?  :-)
 
-Hi Sam,
+Sorry, I should have been more verbose ... This is discussed in the begin=
+ning
+of this thread. Basically, when you type in the grub console
+"echo -- a b", it will echo "-- --" instead of "a b"
 
-On Thu, Feb 07, 2008 at 06:34:26PM +0000, Sam Morris wrote:
-> diff -ru grub2-1.96+20080203+orig/kern/main.c grub2-1.96+20080203+sam/kern/main.c
-> --- grub2-1.96+20080203+orig/kern/main.c	2008-01-05 12:04:35.000000000 +0000
-> +++ grub2-1.96+20080203+sam/kern/main.c	2008-02-07 08:41:01.000000000 +0000
-> @@ -102,8 +102,13 @@
->    /* Load the module.  */
->    grub_dl_load ("normal");
->    
-> -  /* Ignore any error, because we have the rescue mode anyway.  */
-> -  grub_errno = GRUB_ERR_NONE;
-> +  if (grub_errno != GRUB_ERR_NONE)
-> +    {
-> +      grub_printf ("Unable to enter 'normal' mode (error %d: %s)\n", grub_errno, grub_errmsg);
-> +
-> +      /* We're about to continue into rescue mode, so clear the error. */
-> +      grub_errno = GRUB_ERR_NONE;
-> +    }
-
-I just checked, and it seems we already have a function for this:
-grub_print_error().  If you just invoke this function, do you get the
-desired result?
-
-Also, I wonder why the existing grub_print_error() call in the rescue loop
-doesn't handle this already (in kern/rescue.c).
-
-Perhaps all you need to do is remove these two lines?
-
-diff -ur grub2/kern/main.c tmp/kern/main.c
---- grub2/kern/main.c   2008-01-05 13:04:35.000000000 +0100
-+++ tmp/kern/main.c     2008-02-08 02:09:03.000000000 +0100
-@@ -101,9 +101,6 @@
- {
-   /* Load the module.  */
-   grub_dl_load ("normal");
--
--  /* Ignore any error, because we have the rescue mode anyway.  */
--  grub_errno = GRUB_ERR_NONE;
- }
-
- /* The main routine.  */
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Alex
 
 
