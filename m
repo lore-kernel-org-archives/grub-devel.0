@@ -1,41 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNYMM-000370-7L
-	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 13:54:02 -0500
+	id 1JNYj9-00014X-FB
+	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 14:17:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNYMK-00036v-Le
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:54:00 -0500
+	id 1JNYj7-00013I-LP
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 14:17:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNYMI-00036b-5h
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:53:59 -0500
+	id 1JNYj6-000112-6c
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 14:17:33 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNYMH-00036F-TV
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:53:57 -0500
-Received: from wr-out-0506.google.com ([64.233.184.224])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <shirishag75@gmail.com>) id 1JNYMH-00044y-Oj
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:53:57 -0500
-Received: by wr-out-0506.google.com with SMTP id 58so3653531wri.10
-	for <grub-devel@gnu.org>; Fri, 08 Feb 2008 10:53:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=t6Dmp9PMKQoBJtwtczQlZexXMF2y8C/GKZx7L5wzhSU=;
-	b=bTL4AOo+X2IcAn8hXSO5ceYnL1iHyBMVDVHEUZxEqsLYyJkRzKpIAbzYAKc6WfyJun59/FggiUxAHBMrc6EEQr1RpOg8GdtxTHeseTIYala/feCR6UY6XOkqjppUdtEDsamqDbCu0dEwhvBaKovbDLx7zYf4O9+8oiP0QO8HI/8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=eG9vjXHEVGttbXmw3zV0QHPfo+brCQEaQ7Y1JeIBStJj7XFQV7rH1nBP+pByyzHNNgGlxBEp28qygeqaS7xGIB1eFFTTNByx/Sywz/yudoU9oLgEGnz5g78QSNy2olDY3ieIYEI5WwDatl9IiGPfRiY2alCopH3UHRuthLrYIGE=
-Received: by 10.142.79.15 with SMTP id c15mr7228240wfb.18.1202496833121;
-	Fri, 08 Feb 2008 10:53:53 -0800 (PST)
-Received: by 10.142.212.4 with HTTP; Fri, 8 Feb 2008 10:53:53 -0800 (PST)
-Message-ID: <511f47f50802081053v6ad5efc1y889747ccbcf67883@mail.gmail.com>
-Date: Sat, 9 Feb 2008 00:23:53 +0530
-From: shirish <shirishag75@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNYj6-00010z-2E
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 14:17:32 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNYj5-0001dO-P2
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 14:17:31 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JNYj3-0007KD-Im
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 20:17:30 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JNYhH-0006Tx-7I
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 20:15:39 +0100
+Date: Fri, 8 Feb 2008 20:15:39 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080208191539.GA24599@thorin>
+References: <1202409267.5010.2.camel@xerces> <20080208011029.GA4418@thorin>
+	<pan.2008.02.08.18.44.27@robots.org.uk>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="9jxsPFA5p3P2qPhR"
 Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6 (Google crawlbot)
-Subject: The menu passes too quickly.
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <pan.2008.02.08.18.44.27@robots.org.uk>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] tell the user why they are in rescue mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,121 +52,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Feb 2008 18:54:01 -0000
+X-List-Received-Date: Fri, 08 Feb 2008 19:17:33 -0000
 
-Hi all,
- First of all let me congratulate everybody on 1.96 release. Just one
-of the users who has been waiting to see what u guys cook :)
 
-Now for the first time I'm able to see something other than the
-rectangular box but the problem is it passes too quickly. I want to
-make sure that it takes atleast 10 mins or infinity till I make a
-choice.
+--9jxsPFA5p3P2qPhR
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-There was a minor bug that it was going in a loop but somebody
-reported it & it has been documented & a workaround done.
+On Fri, Feb 08, 2008 at 06:44:26PM +0000, Sam Morris wrote:
+> 
+> While that works, the output looks like this:
+> 
+>  Entering rescue mode...
+>  error: out of disk
+>  > _
+> 
+> Which does not present the information in the clearest possible way: it 
+> looks like the error happened in the rescue mode code, instead of the 
+> normal mode code.
+> 
+> Also, the error message could be lost if any of the code between the 
+> start of grub_enter_rescue_mode and its call to grub_print_error itself 
+> triggers an error.
+> 
+> For these reasons I think it's better to call grub_print_error from 
+> within grub_load_normal.
 
-https://bugs.edge.launchpad.net/ubuntu/+source/grub2/+bug/190147/
-
-For increasing the timeout in the menu nothing helped :(  I get to see
-something like a menu & it goes away & I see a bar where I don't know
-what is to be done.
-
-I tried to find some documentation but there doesn't seem to be any
-documentation. No manuals or anything in /usr/share/doc . So here's
-the output
-
-This is the output of /boot/grub/grub.cfg
-
-#
-# DO NOT EDIT THIS FILE
-#
-# It is automatically generated by /usr/sbin/update-grub using templates
-# from /etc/grub.d and settings from /etc/default/grub
-#
-
-### BEGIN /etc/grub.d/00_header ###
-set default=0
-set timeout=100
-set root=(hd1,1)
-  font (hd1,1)/usr/share/grub/unicode.pff ; then
-  set gfxmode=640x480
-  insmod gfxterm
-  insmod vbe
-  terminal gfxterm
-
-### END /etc/grub.d/00_header ###
-
-### BEGIN /etc/grub.d/05_debian_theme ###
-set menu_color_normal=cyan/blue
-set menu_color_highlight=white/blue
-### END /etc/grub.d/05_debian_theme ###
-
-### BEGIN /etc/grub.d/10_hurd ###
-### END /etc/grub.d/10_hurd ###
-
-### BEGIN /etc/grub.d/10_linux ###
-menuentry "Debian GNU/Linux, linux 2.6.24-7-generic" {
-	linux	(hd1,1)/boot/vmlinuz-2.6.24-7-generic root=/dev/sdb1 ro
-	initrd	(hd1,1)/boot/initrd.img-2.6.24-7-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.24-7-generic (single-user mode)" {
-	linux	(hd1,1)/boot/vmlinuz-2.6.24-7-generic root=/dev/sdb1 ro single
-	initrd	(hd1,1)/boot/initrd.img-2.6.24-7-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.24-5-generic" {
-	linux	(hd1,1)/boot/vmlinuz-2.6.24-5-generic root=/dev/sdb1 ro
-	initrd	(hd1,1)/boot/initrd.img-2.6.24-5-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.24-5-generic (single-user mode)" {
-	linux	(hd1,1)/boot/vmlinuz-2.6.24-5-generic root=/dev/sdb1 ro single
-	initrd	(hd1,1)/boot/initrd.img-2.6.24-5-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.24-4-generic" {
-	linux	(hd1,1)/boot/vmlinuz-2.6.24-4-generic root=/dev/sdb1 ro
-	initrd	(hd1,1)/boot/initrd.img-2.6.24-4-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.24-4-generic (single-user mode)" {
-	linux	(hd1,1)/boot/vmlinuz-2.6.24-4-generic root=/dev/sdb1 ro single
-	initrd	(hd1,1)/boot/initrd.img-2.6.24-4-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.24-2-generic" {
-	linux	(hd1,1)/boot/vmlinuz-2.6.24-2-generic root=/dev/sdb1 ro
-	initrd	(hd1,1)/boot/initrd.img-2.6.24-2-generic
-}
-menuentry "Debian GNU/Linux, linux 2.6.24-2-generic (single-user mode)" {
-	linux	(hd1,1)/boot/vmlinuz-2.6.24-2-generic root=/dev/sdb1 ro single
-	initrd	(hd1,1)/boot/initrd.img-2.6.24-2-generic
-}
-### END /etc/grub.d/10_linux ###
-
-### BEGIN /etc/grub.d/20_memtest86+ ###
-menuentry "Memory test (memtest86+)" {
-	linux	(hd1,1)/boot/memtest86+.bin
-}
-### END /etc/grub.d/20_memtest86+ ###
-
-I changed the timeout from 100 to 1000
-
-This is from the /etc/default/grub
-
-shirish@Mugglewille:~$ cat /etc/default/grub
-# This file is sourced by update-grub, and its variables are propagated
-# to its childs in /etc/grub.d/
-GRUB_DEFAULT=0
-GRUB_TIMEOUT=100
-GRUB_DISTRIBUTOR=Debian
-
-From this it seems I need to run the sudo update-grub argument but
-with some argument/option. I tried to see if update-grub has some
-documentation but even update-grub. So any help would be appreciated
-as to how do I go about changing the timeout to a more better process.
+Agreed.  See attached patch.  Does this work as expected ?
 
 -- 
-          Regards,
-          Shirish Agarwal
-  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
+Robert Millan
 
-065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
+
+--9jxsPFA5p3P2qPhR
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="rescue_mode.diff"
+
+2008-02-08  Robert Millan  <rmh@aybabtu.com>
+
+	* kern/main.c (grub_load_normal_mode): Do not reset `grub_errno'.  Call
+	grub_print_error() instead.  This will let user know why we're entering
+	rescue mode.
+	Based on suggestions from Sam Morris.
+
+diff -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp -N ../grub2/kern/main.c ./kern/main.c
+--- ../grub2/kern/main.c	2008-01-05 13:04:35.000000000 +0100
++++ ./kern/main.c	2008-02-08 20:11:52.000000000 +0100
+@@ -102,8 +102,8 @@ grub_load_normal_mode (void)
+   /* Load the module.  */
+   grub_dl_load ("normal");
+   
+-  /* Ignore any error, because we have the rescue mode anyway.  */
+-  grub_errno = GRUB_ERR_NONE;
++  /* Something went wrong.  Print errors here to let user know why we're entering rescue mode.  */
++  grub_print_error ();
+ }
+ 
+ /* The main routine.  */
+
+--9jxsPFA5p3P2qPhR--
 
 
