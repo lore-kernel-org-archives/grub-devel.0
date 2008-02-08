@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNGfi-00078H-KC
-	for mharc-grub-devel@gnu.org; Thu, 07 Feb 2008 19:00:50 -0500
+	id 1JNHmw-0000Nl-JP
+	for mharc-grub-devel@gnu.org; Thu, 07 Feb 2008 20:12:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNGfg-00078A-Jd
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 19:00:48 -0500
+	id 1JNHmu-0000Lr-Vy
+	for grub-devel@gnu.org; Thu, 07 Feb 2008 20:12:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNGfe-00077e-0e
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 19:00:47 -0500
+	id 1JNHmu-0000LA-FZ
+	for grub-devel@gnu.org; Thu, 07 Feb 2008 20:12:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNGfd-00077b-SE
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 19:00:45 -0500
-Received: from crypt.ethx.net ([82.165.27.140])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNHmu-0000L4-9M
+	for grub-devel@gnu.org; Thu, 07 Feb 2008 20:12:20 -0500
+Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <sam@robots.org.uk>) id 1JNGfd-00017L-3O
-	for grub-devel@gnu.org; Thu, 07 Feb 2008 19:00:45 -0500
-Received: from 79-66-223-159.dynamic.dsl.as9105.com ([79.66.223.159]
-	helo=xerces)
-	by crypt.ethx.net with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <sam@robots.org.uk>) id 1JNBZw-0000XJ-7O
-	for grub-devel@lists.gnu.org; Thu, 07 Feb 2008 18:34:32 +0000
-Received: from sam by xerces with local (Exim 4.68)
-	(envelope-from <sam@robots.org.uk>) id 1JNBZr-0001Ox-8Y
-	for grub-devel@lists.gnu.org; Thu, 07 Feb 2008 18:34:27 +0000
-From: Sam Morris <sam@robots.org.uk>
-To: grub-devel@lists.gnu.org
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-hieRNuEo2kN/IMFAmVXG"
-Date: Thu, 07 Feb 2008 18:34:26 +0000
-Message-Id: <1202409267.5010.2.camel@xerces>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 
-X-Spam-Bars: /
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: 
-Subject: [PATCH] tell the user why they are in rescue mode
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNHmu-0005p7-0n
+	for grub-devel@gnu.org; Thu, 07 Feb 2008 20:12:20 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JNHmr-0005VH-L2; Fri, 08 Feb 2008 02:12:18 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JNHl7-0001Ec-NF; Fri, 08 Feb 2008 02:10:29 +0100
+Date: Fri, 8 Feb 2008 02:10:29 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080208011029.GA4418@thorin>
+References: <1202409267.5010.2.camel@xerces>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1202409267.5010.2.camel@xerces>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: grub-devel@lists.gnu.org
+Subject: Re: [PATCH] tell the user why they are in rescue mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,74 +52,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Feb 2008 00:00:48 -0000
+X-List-Received-Date: Fri, 08 Feb 2008 01:12:21 -0000
 
 
---=-hieRNuEo2kN/IMFAmVXG
-Content-Type: multipart/mixed; boundary="=-Tv+jF0qzlpYO6L7EQBrT"
+Hi Sam,
 
+On Thu, Feb 07, 2008 at 06:34:26PM +0000, Sam Morris wrote:
+> diff -ru grub2-1.96+20080203+orig/kern/main.c grub2-1.96+20080203+sam/kern/main.c
+> --- grub2-1.96+20080203+orig/kern/main.c	2008-01-05 12:04:35.000000000 +0000
+> +++ grub2-1.96+20080203+sam/kern/main.c	2008-02-07 08:41:01.000000000 +0000
+> @@ -102,8 +102,13 @@
+>    /* Load the module.  */
+>    grub_dl_load ("normal");
+>    
+> -  /* Ignore any error, because we have the rescue mode anyway.  */
+> -  grub_errno = GRUB_ERR_NONE;
+> +  if (grub_errno != GRUB_ERR_NONE)
+> +    {
+> +      grub_printf ("Unable to enter 'normal' mode (error %d: %s)\n", grub_errno, grub_errmsg);
+> +
+> +      /* We're about to continue into rescue mode, so clear the error. */
+> +      grub_errno = GRUB_ERR_NONE;
+> +    }
 
---=-Tv+jF0qzlpYO6L7EQBrT
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+I just checked, and it seems we already have a function for this:
+grub_print_error().  If you just invoke this function, do you get the
+desired result?
 
-Here's a patch that explains to the user why they are being sent to
-rescue mode in cast normal mode fails.
+Also, I wonder why the existing grub_print_error() call in the rescue loop
+doesn't handle this already (in kern/rescue.c).
 
-I've also corrected a grammatical error in the 'entering rescue mode'
-message.
+Perhaps all you need to do is remove these two lines?
 
---=20
-Sam Morris
-http://robots.org.uk/
+diff -ur grub2/kern/main.c tmp/kern/main.c
+--- grub2/kern/main.c   2008-01-05 13:04:35.000000000 +0100
++++ tmp/kern/main.c     2008-02-08 02:09:03.000000000 +0100
+@@ -101,9 +101,6 @@
+ {
+   /* Load the module.  */
+   grub_dl_load ("normal");
+-
+-  /* Ignore any error, because we have the rescue mode anyway.  */
+-  grub_errno = GRUB_ERR_NONE;
+ }
 
-PGP key id 1024D/5EA01078
-3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
+ /* The main routine.  */
 
---=-Tv+jF0qzlpYO6L7EQBrT
-Content-Disposition: attachment; filename=verbose_error.patch
-Content-Type: text/x-patch; name=verbose_error.patch; charset=UTF-8
-Content-Transfer-Encoding: base64
+-- 
+Robert Millan
 
-ZGlmZiAtcnUgZ3J1YjItMS45NisyMDA4MDIwMytvcmlnL2tlcm4vbWFpbi5jIGdydWIyLTEuOTYr
-MjAwODAyMDMrc2FtL2tlcm4vbWFpbi5jDQotLS0gZ3J1YjItMS45NisyMDA4MDIwMytvcmlnL2tl
-cm4vbWFpbi5jCTIwMDgtMDEtMDUgMTI6MDQ6MzUuMDAwMDAwMDAwICswMDAwDQorKysgZ3J1YjIt
-MS45NisyMDA4MDIwMytzYW0va2Vybi9tYWluLmMJMjAwOC0wMi0wNyAwODo0MTowMS4wMDAwMDAw
-MDAgKzAwMDANCkBAIC0xMDIsOCArMTAyLDEzIEBADQogICAvKiBMb2FkIHRoZSBtb2R1bGUuICAq
-Lw0KICAgZ3J1Yl9kbF9sb2FkICgibm9ybWFsIik7DQogICANCi0gIC8qIElnbm9yZSBhbnkgZXJy
-b3IsIGJlY2F1c2Ugd2UgaGF2ZSB0aGUgcmVzY3VlIG1vZGUgYW55d2F5LiAgKi8NCi0gIGdydWJf
-ZXJybm8gPSBHUlVCX0VSUl9OT05FOw0KKyAgaWYgKGdydWJfZXJybm8gIT0gR1JVQl9FUlJfTk9O
-RSkNCisgICAgew0KKyAgICAgIGdydWJfcHJpbnRmICgiVW5hYmxlIHRvIGVudGVyICdub3JtYWwn
-IG1vZGUgKGVycm9yICVkOiAlcylcbiIsIGdydWJfZXJybm8sIGdydWJfZXJybXNnKTsNCisNCisg
-ICAgICAvKiBXZSdyZSBhYm91dCB0byBjb250aW51ZSBpbnRvIHJlc2N1ZSBtb2RlLCBzbyBjbGVh
-ciB0aGUgZXJyb3IuICovDQorICAgICAgZ3J1Yl9lcnJubyA9IEdSVUJfRVJSX05PTkU7DQorICAg
-IH0NCiB9DQogDQogLyogVGhlIG1haW4gcm91dGluZS4gICovDQpkaWZmIC1ydSBncnViMi0xLjk2
-KzIwMDgwMjAzK29yaWcva2Vybi9yZXNjdWUuYyBncnViMi0xLjk2KzIwMDgwMjAzK3NhbS9rZXJu
-L3Jlc2N1ZS5jDQotLS0gZ3J1YjItMS45NisyMDA4MDIwMytvcmlnL2tlcm4vcmVzY3VlLmMJMjAw
-OC0wMS0zMCAxNDo0MjowOS4wMDAwMDAwMDAgKzAwMDANCisrKyBncnViMi0xLjk2KzIwMDgwMjAz
-K3NhbS9rZXJuL3Jlc2N1ZS5jCTIwMDgtMDItMDcgMDg6Mzg6NDYuMDAwMDAwMDAwICswMDAwDQpA
-QCAtNjE4LDcgKzYxOCw3IEBADQogICAvKiBGaXJzdCBvZiBhbGwsIGF0dGVtcHQgdG8gZXhlY3V0
-ZSB0aGUgbm9ybWFsIG1vZGUuICAqLw0KICAgYXR0ZW1wdF9ub3JtYWxfbW9kZSAoKTsNCiANCi0g
-IGdydWJfcHJpbnRmICgiRW50ZXJpbmcgaW50byByZXNjdWUgbW9kZS4uLlxuIik7DQorICBncnVi
-X3ByaW50ZiAoIkVudGVyaW5nIHJlc2N1ZSBtb2RlLi4uXG4iKTsNCiAgIA0KICAgZ3J1Yl9yZXNj
-dWVfcmVnaXN0ZXJfY29tbWFuZCAoImJvb3QiLCBncnViX3Jlc2N1ZV9jbWRfYm9vdCwNCiAJCQkJ
-ImJvb3QgYW4gb3BlcmF0aW5nIHN5c3RlbSIpOw0K
-
-
---=-Tv+jF0qzlpYO6L7EQBrT--
-
---=-hieRNuEo2kN/IMFAmVXG
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: This is a digitally signed message part
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBHq08yshl/216gEHgRAgWbAKCxfGO9FEdOJc17qcyYkLicKDnzbwCg2atN
-PBn4I6ABGLrGTWmJ27xjbT0=
-=So3L
------END PGP SIGNATURE-----
-
---=-hieRNuEo2kN/IMFAmVXG--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
