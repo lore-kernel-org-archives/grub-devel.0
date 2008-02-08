@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNYEc-0007bD-I2
-	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 13:46:02 -0500
+	id 1JNYMM-000370-7L
+	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 13:54:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNYEb-0007Y8-1c
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:46:01 -0500
+	id 1JNYMK-00036v-Le
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:54:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNYEX-0007RW-Ue
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:46:00 -0500
+	id 1JNYMI-00036b-5h
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:53:59 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNYEX-0007RO-RL
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:45:57 -0500
-Received: from mailout11.sul.t-online.de ([194.25.134.85]
-	helo=mailout11.sul.t-online.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNYMH-00036F-TV
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:53:57 -0500
+Received: from wr-out-0506.google.com ([64.233.184.224])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1JNYEX-00025k-HO
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:45:57 -0500
-Received: from fwd35.aul.t-online.de by mailout11.sul.t-online.com with smtp 
-	id 1JNYEW-0007PD-02; Fri, 08 Feb 2008 19:45:56 +0100
-Received: from [10.3.2.2]
-	(TEQbf6ZQrh72npT-CAbAcHv+VwYNFusQvfh4CA6PcZHFDhqZ56JkFsQOzePL2H7w1-@[217.235.230.3])
-	by fwd35.aul.t-online.de
-	with esmtp id 1JNYEJ-1DAfvk0; Fri, 8 Feb 2008 19:45:43 +0100
-Message-ID: <47ACA35C.6080803@t-online.de>
-Date: Fri, 08 Feb 2008 19:45:48 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
-MIME-Version: 1.0
+	(envelope-from <shirishag75@gmail.com>) id 1JNYMH-00044y-Oj
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:53:57 -0500
+Received: by wr-out-0506.google.com with SMTP id 58so3653531wri.10
+	for <grub-devel@gnu.org>; Fri, 08 Feb 2008 10:53:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=t6Dmp9PMKQoBJtwtczQlZexXMF2y8C/GKZx7L5wzhSU=;
+	b=bTL4AOo+X2IcAn8hXSO5ceYnL1iHyBMVDVHEUZxEqsLYyJkRzKpIAbzYAKc6WfyJun59/FggiUxAHBMrc6EEQr1RpOg8GdtxTHeseTIYala/feCR6UY6XOkqjppUdtEDsamqDbCu0dEwhvBaKovbDLx7zYf4O9+8oiP0QO8HI/8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=eG9vjXHEVGttbXmw3zV0QHPfo+brCQEaQ7Y1JeIBStJj7XFQV7rH1nBP+pByyzHNNgGlxBEp28qygeqaS7xGIB1eFFTTNByx/Sywz/yudoU9oLgEGnz5g78QSNy2olDY3ieIYEI5WwDatl9IiGPfRiY2alCopH3UHRuthLrYIGE=
+Received: by 10.142.79.15 with SMTP id c15mr7228240wfb.18.1202496833121;
+	Fri, 08 Feb 2008 10:53:53 -0800 (PST)
+Received: by 10.142.212.4 with HTTP; Fri, 8 Feb 2008 10:53:53 -0800 (PST)
+Message-ID: <511f47f50802081053v6ad5efc1y889747ccbcf67883@mail.gmail.com>
+Date: Sat, 9 Feb 2008 00:23:53 +0530
+From: shirish <shirishag75@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------040009070508080406050204"
-X-ID: TEQbf6ZQrh72npT-CAbAcHv+VwYNFusQvfh4CA6PcZHFDhqZ56JkFsQOzePL2H7w1-
-X-TOI-MSGID: 9dbc3bce-b02a-415d-a4d9-c0154d8373b1
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] Create floppy emulation boot CD with grub-mkimage
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6 (Google crawlbot)
+Subject: The menu passes too quickly.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,89 +48,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Feb 2008 18:46:01 -0000
+X-List-Received-Date: Fri, 08 Feb 2008 18:54:01 -0000
 
-This is a multi-part message in MIME format.
---------------040009070508080406050204
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Hi all,
+ First of all let me congratulate everybody on 1.96 release. Just one
+of the users who has been waiting to see what u guys cook :)
 
-A CD created by "grub-mkrescue --image-type=cdrom" does not work for me 
-for some reason. Is it probably necessary to supply -boot-load-seg to 
-genisoimage?
+Now for the first time I'm able to see something other than the
+rectangular box but the problem is it passes too quickly. I want to
+make sure that it takes atleast 10 mins or infinity till I make a
+choice.
 
-But booting a grub2 rescue floppy image in El Torito emulation mode 
-works. This patch adds the image type "floppycd" to create such a CD.
+There was a minor bug that it was going in a loop but somebody
+reported it & it has been documented & a workaround done.
 
-Christian
+https://bugs.edge.launchpad.net/ubuntu/+source/grub2/+bug/190147/
 
-2008-02-08  Christian Franke  <franke@computer.org>
+For increasing the timeout in the menu nothing helped :(  I get to see
+something like a menu & it goes away & I see a bar where I don't know
+what is to be done.
 
-	* util/i386/pc/grub-mkrescue.in: Add --image-type=floppycd
-	to create a floppy emulation boot CD when non emulation mode
-	does not work.
+I tried to find some documentation but there doesn't seem to be any
+documentation. No manuals or anything in /usr/share/doc . So here's
+the output
 
+This is the output of /boot/grub/grub.cfg
 
+#
+# DO NOT EDIT THIS FILE
+#
+# It is automatically generated by /usr/sbin/update-grub using templates
+# from /etc/grub.d and settings from /etc/default/grub
+#
 
---------------040009070508080406050204
-Content-Type: text/x-patch;
- name="grub2-mkrescue-floppycd.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-mkrescue-floppycd.patch"
+### BEGIN /etc/grub.d/00_header ###
+set default=0
+set timeout=100
+set root=(hd1,1)
+  font (hd1,1)/usr/share/grub/unicode.pff ; then
+  set gfxmode=640x480
+  insmod gfxterm
+  insmod vbe
+  terminal gfxterm
 
---- grub2.orig/util/i386/pc/grub-mkrescue.in	2008-02-03 20:29:54.562500000 +0100
-+++ grub2/util/i386/pc/grub-mkrescue.in	2008-02-08 18:21:27.734375000 +0100
-@@ -45,7 +45,7 @@ Make GRUB rescue image.
-   --overlay=DIR           overlay directory DIR in the memdisk image
-   --pkglibdir=DIR         use images from directory DIR instead of ${pkglibdir}
-   --grub-mkimage=FILE     use FILE as grub-mkimage
--  --image-type=TYPE       select floppy or cdrom (default)
-+  --image-type=TYPE       select floppy, floppycd, or cdrom (default)
- 
- grub-mkimage generates a bootable rescue image of the specified type.
- 
-@@ -77,7 +77,7 @@ for option in "$@"; do
-     --image-type=*)
-     	image_type=`echo "$option" | sed 's/--image-type=//'`
-         case "$image_type" in
--          floppy|cdrom) ;;
-+          floppy|floppycd|cdrom) ;;
-           *)
-             echo "Unknown image type \`$image_type'" 1>&2
-             exit 1 ;;
-@@ -113,7 +113,7 @@ if test "x$overlay" = x ; then : ; else
-   cp -dpR ${overlay}/* ${aux_dir}/
- fi
- 
--if [ "x${image_type}" = "xfloppy" ] ; then
-+if [ "x${image_type}" = "xfloppy" -o "x${image_type}" = "xfloppycd" ] ; then
-   # build memdisk
-   memdisk_img=`mktemp`
-   tar -C ${aux_dir} -cf ${memdisk_img} boot
-@@ -125,8 +125,20 @@ if [ "x${image_type}" = "xfloppy" ] ; th
-   rm -f ${memdisk_img}
- 
-   # build floppy image
--  cat ${input_dir}/boot.img ${core_img} /dev/zero | dd bs=1024 count=1440 > $output_image
-+  if [ "x${image_type}" = "xfloppycd" ] ; then
-+    floppy_dir=`mktemp -d`
-+    floppy_img=${floppy_dir}/grub_floppy
-+  else
-+    floppy_img=${output_image}
-+  fi
-+  cat ${input_dir}/boot.img ${core_img} /dev/zero | dd bs=1024 count=1440 > ${floppy_img}
-   rm -f ${core_img}
-+
-+  if [ "x${image_type}" = "xfloppycd" ] ; then
-+    # build iso image
-+    genisoimage -b grub_floppy -o ${output_image} -r ${floppy_dir}
-+    rm -rf ${floppy_dir}
-+  fi
- else
-   # build core.img
-   core_img=`mktemp`
+### END /etc/grub.d/00_header ###
 
---------------040009070508080406050204--
+### BEGIN /etc/grub.d/05_debian_theme ###
+set menu_color_normal=cyan/blue
+set menu_color_highlight=white/blue
+### END /etc/grub.d/05_debian_theme ###
+
+### BEGIN /etc/grub.d/10_hurd ###
+### END /etc/grub.d/10_hurd ###
+
+### BEGIN /etc/grub.d/10_linux ###
+menuentry "Debian GNU/Linux, linux 2.6.24-7-generic" {
+	linux	(hd1,1)/boot/vmlinuz-2.6.24-7-generic root=/dev/sdb1 ro
+	initrd	(hd1,1)/boot/initrd.img-2.6.24-7-generic
+}
+menuentry "Debian GNU/Linux, linux 2.6.24-7-generic (single-user mode)" {
+	linux	(hd1,1)/boot/vmlinuz-2.6.24-7-generic root=/dev/sdb1 ro single
+	initrd	(hd1,1)/boot/initrd.img-2.6.24-7-generic
+}
+menuentry "Debian GNU/Linux, linux 2.6.24-5-generic" {
+	linux	(hd1,1)/boot/vmlinuz-2.6.24-5-generic root=/dev/sdb1 ro
+	initrd	(hd1,1)/boot/initrd.img-2.6.24-5-generic
+}
+menuentry "Debian GNU/Linux, linux 2.6.24-5-generic (single-user mode)" {
+	linux	(hd1,1)/boot/vmlinuz-2.6.24-5-generic root=/dev/sdb1 ro single
+	initrd	(hd1,1)/boot/initrd.img-2.6.24-5-generic
+}
+menuentry "Debian GNU/Linux, linux 2.6.24-4-generic" {
+	linux	(hd1,1)/boot/vmlinuz-2.6.24-4-generic root=/dev/sdb1 ro
+	initrd	(hd1,1)/boot/initrd.img-2.6.24-4-generic
+}
+menuentry "Debian GNU/Linux, linux 2.6.24-4-generic (single-user mode)" {
+	linux	(hd1,1)/boot/vmlinuz-2.6.24-4-generic root=/dev/sdb1 ro single
+	initrd	(hd1,1)/boot/initrd.img-2.6.24-4-generic
+}
+menuentry "Debian GNU/Linux, linux 2.6.24-2-generic" {
+	linux	(hd1,1)/boot/vmlinuz-2.6.24-2-generic root=/dev/sdb1 ro
+	initrd	(hd1,1)/boot/initrd.img-2.6.24-2-generic
+}
+menuentry "Debian GNU/Linux, linux 2.6.24-2-generic (single-user mode)" {
+	linux	(hd1,1)/boot/vmlinuz-2.6.24-2-generic root=/dev/sdb1 ro single
+	initrd	(hd1,1)/boot/initrd.img-2.6.24-2-generic
+}
+### END /etc/grub.d/10_linux ###
+
+### BEGIN /etc/grub.d/20_memtest86+ ###
+menuentry "Memory test (memtest86+)" {
+	linux	(hd1,1)/boot/memtest86+.bin
+}
+### END /etc/grub.d/20_memtest86+ ###
+
+I changed the timeout from 100 to 1000
+
+This is from the /etc/default/grub
+
+shirish@Mugglewille:~$ cat /etc/default/grub
+# This file is sourced by update-grub, and its variables are propagated
+# to its childs in /etc/grub.d/
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=100
+GRUB_DISTRIBUTOR=Debian
+
+From this it seems I need to run the sudo update-grub argument but
+with some argument/option. I tried to see if update-grub has some
+documentation but even update-grub. So any help would be appreciated
+as to how do I go about changing the timeout to a more better process.
+
+-- 
+          Regards,
+          Shirish Agarwal
+  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
+
+065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
 
 
