@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNYDK-0005U7-1m
-	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 13:44:42 -0500
+	id 1JNYEc-0007bD-I2
+	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 13:46:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNYDI-0005Sh-QE
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:44:40 -0500
+	id 1JNYEb-0007Y8-1c
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:46:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNYDG-0005PY-Vy
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:44:39 -0500
+	id 1JNYEX-0007RW-Ue
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:46:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNYDG-0005PK-Nt
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:44:38 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JNYDG-0001ks-Ei
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:44:38 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JNYDB-0007zl-JV
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 18:44:33 +0000
-Received: from crypt.ethx.net ([82.165.27.140])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Fri, 08 Feb 2008 18:44:33 +0000
-Received: from sam by crypt.ethx.net with local (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Fri, 08 Feb 2008 18:44:33 +0000
-X-Injected-Via-Gmane: http://gmane.org/
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNYEX-0007RO-RL
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:45:57 -0500
+Received: from mailout11.sul.t-online.de ([194.25.134.85]
+	helo=mailout11.sul.t-online.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1JNYEX-00025k-HO
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 13:45:57 -0500
+Received: from fwd35.aul.t-online.de by mailout11.sul.t-online.com with smtp 
+	id 1JNYEW-0007PD-02; Fri, 08 Feb 2008 19:45:56 +0100
+Received: from [10.3.2.2]
+	(TEQbf6ZQrh72npT-CAbAcHv+VwYNFusQvfh4CA6PcZHFDhqZ56JkFsQOzePL2H7w1-@[217.235.230.3])
+	by fwd35.aul.t-online.de
+	with esmtp id 1JNYEJ-1DAfvk0; Fri, 8 Feb 2008 19:45:43 +0100
+Message-ID: <47ACA35C.6080803@t-online.de>
+Date: Fri, 08 Feb 2008 19:45:48 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-From: Sam Morris <sam@robots.org.uk>
-Date: Fri, 8 Feb 2008 18:44:26 +0000 (UTC)
-Message-ID: <pan.2008.02.08.18.44.27@robots.org.uk>
-References: <1202409267.5010.2.camel@xerces> <20080208011029.GA4418@thorin>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: crypt.ethx.net
-User-Agent: Pan/0.132 (Waxed in Black)
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] tell the user why they are in rescue mode
+Content-Type: multipart/mixed; boundary="------------040009070508080406050204"
+X-ID: TEQbf6ZQrh72npT-CAbAcHv+VwYNFusQvfh4CA6PcZHFDhqZ56JkFsQOzePL2H7w1-
+X-TOI-MSGID: 9dbc3bce-b02a-415d-a4d9-c0154d8373b1
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: [PATCH] Create floppy emulation boot CD with grub-mkimage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,81 +45,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Feb 2008 18:44:41 -0000
+X-List-Received-Date: Fri, 08 Feb 2008 18:46:01 -0000
 
-On Fri, 08 Feb 2008 02:10:29 +0100, Robert Millan wrote:
+This is a multi-part message in MIME format.
+--------------040009070508080406050204
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> Hi Sam,
-> 
-> On Thu, Feb 07, 2008 at 06:34:26PM +0000, Sam Morris wrote:
->> diff -ru grub2-1.96+20080203+orig/kern/main.c
->> grub2-1.96+20080203+sam/kern/main.c ---
->> grub2-1.96+20080203+orig/kern/main.c	2008-01-05 12:04:35.000000000
->> +0000 +++ grub2-1.96+20080203+sam/kern/main.c	2008-02-07
->> 08:41:01.000000000 +0000 @@ -102,8 +102,13 @@
->>    /* Load the module.  */
->>    grub_dl_load ("normal");
->>    
->> -  /* Ignore any error, because we have the rescue mode anyway.  */ - 
->> grub_errno = GRUB_ERR_NONE;
->> +  if (grub_errno != GRUB_ERR_NONE)
->> +    {
->> +      grub_printf ("Unable to enter 'normal' mode (error %d: %s)\n",
->> grub_errno, grub_errmsg); +
->> +      /* We're about to continue into rescue mode, so clear the error.
->> */ +      grub_errno = GRUB_ERR_NONE;
->> +    }
-> 
-> I just checked, and it seems we already have a function for this:
-> grub_print_error().  If you just invoke this function, do you get the
-> desired result?
+A CD created by "grub-mkrescue --image-type=cdrom" does not work for me 
+for some reason. Is it probably necessary to supply -boot-load-seg to 
+genisoimage?
 
-Yes, it works fine.
+But booting a grub2 rescue floppy image in El Torito emulation mode 
+works. This patch adds the image type "floppycd" to create such a CD.
 
-> Also, I wonder why the existing grub_print_error() call in the rescue
-> loop doesn't handle this already (in kern/rescue.c).
-> 
-> Perhaps all you need to do is remove these two lines?
-> 
-> diff -ur grub2/kern/main.c tmp/kern/main.c --- grub2/kern/main.c  
-> 2008-01-05 13:04:35.000000000 +0100 +++ tmp/kern/main.c     2008-02-08
-> 02:09:03.000000000 +0100 @@ -101,9 +101,6 @@
->  {
->    /* Load the module.  */
->    grub_dl_load ("normal");
-> -
-> -  /* Ignore any error, because we have the rescue mode anyway.  */ - 
-> grub_errno = GRUB_ERR_NONE;
->  }
-> 
->  /* The main routine.  */
+Christian
 
-While that works, the output looks like this:
+2008-02-08  Christian Franke  <franke@computer.org>
 
- Entering rescue mode...
- error: out of disk
- > _
+	* util/i386/pc/grub-mkrescue.in: Add --image-type=floppycd
+	to create a floppy emulation boot CD when non emulation mode
+	does not work.
 
-Which does not present the information in the clearest possible way: it 
-looks like the error happened in the rescue mode code, instead of the 
-normal mode code.
 
-Also, the error message could be lost if any of the code between the 
-start of grub_enter_rescue_mode and its call to grub_print_error itself 
-triggers an error.
 
-For these reasons I think it's better to call grub_print_error from 
-within grub_load_normal.
+--------------040009070508080406050204
+Content-Type: text/x-patch;
+ name="grub2-mkrescue-floppycd.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="grub2-mkrescue-floppycd.patch"
 
-BTW, does anyone know the first thing grub_enter_rescue_mode does is call 
-attempt_normal_mode?
-
--- 
-Sam Morris
-http://robots.org.uk/
+--- grub2.orig/util/i386/pc/grub-mkrescue.in	2008-02-03 20:29:54.562500000 +0100
++++ grub2/util/i386/pc/grub-mkrescue.in	2008-02-08 18:21:27.734375000 +0100
+@@ -45,7 +45,7 @@ Make GRUB rescue image.
+   --overlay=DIR           overlay directory DIR in the memdisk image
+   --pkglibdir=DIR         use images from directory DIR instead of ${pkglibdir}
+   --grub-mkimage=FILE     use FILE as grub-mkimage
+-  --image-type=TYPE       select floppy or cdrom (default)
++  --image-type=TYPE       select floppy, floppycd, or cdrom (default)
  
-PGP key id 1024D/5EA01078
-3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
+ grub-mkimage generates a bootable rescue image of the specified type.
+ 
+@@ -77,7 +77,7 @@ for option in "$@"; do
+     --image-type=*)
+     	image_type=`echo "$option" | sed 's/--image-type=//'`
+         case "$image_type" in
+-          floppy|cdrom) ;;
++          floppy|floppycd|cdrom) ;;
+           *)
+             echo "Unknown image type \`$image_type'" 1>&2
+             exit 1 ;;
+@@ -113,7 +113,7 @@ if test "x$overlay" = x ; then : ; else
+   cp -dpR ${overlay}/* ${aux_dir}/
+ fi
+ 
+-if [ "x${image_type}" = "xfloppy" ] ; then
++if [ "x${image_type}" = "xfloppy" -o "x${image_type}" = "xfloppycd" ] ; then
+   # build memdisk
+   memdisk_img=`mktemp`
+   tar -C ${aux_dir} -cf ${memdisk_img} boot
+@@ -125,8 +125,20 @@ if [ "x${image_type}" = "xfloppy" ] ; th
+   rm -f ${memdisk_img}
+ 
+   # build floppy image
+-  cat ${input_dir}/boot.img ${core_img} /dev/zero | dd bs=1024 count=1440 > $output_image
++  if [ "x${image_type}" = "xfloppycd" ] ; then
++    floppy_dir=`mktemp -d`
++    floppy_img=${floppy_dir}/grub_floppy
++  else
++    floppy_img=${output_image}
++  fi
++  cat ${input_dir}/boot.img ${core_img} /dev/zero | dd bs=1024 count=1440 > ${floppy_img}
+   rm -f ${core_img}
++
++  if [ "x${image_type}" = "xfloppycd" ] ; then
++    # build iso image
++    genisoimage -b grub_floppy -o ${output_image} -r ${floppy_dir}
++    rm -rf ${floppy_dir}
++  fi
+ else
+   # build core.img
+   core_img=`mktemp`
 
+--------------040009070508080406050204--
 
 
