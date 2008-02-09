@@ -1,47 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNxh8-0004wn-Nf
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 16:57:10 -0500
+	id 1JNy5R-00028a-2Z
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNxh6-0004wi-PB
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:57:08 -0500
+	id 1JNy5P-00026k-If
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNxh3-0004wW-Bp
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:57:07 -0500
+	id 1JNy5N-00024I-TC
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:15 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNxh3-0004wT-4T
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:57:05 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNy5N-00024B-PF
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:13 -0500
+Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JNxh2-0007cH-Ml
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:57:04 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JNxgz-0002Gm-74
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 21:57:01 +0000
-Received: from adsl-69-234-226-14.dsl.irvnca.pacbell.net ([69.234.226.14])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sat, 09 Feb 2008 21:57:01 +0000
-Received: from wa1ter by adsl-69-234-226-14.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sat, 09 Feb 2008 21:57:01 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: walt <wa1ter@myrealbox.com>
-Date: Sat, 09 Feb 2008 13:57:35 -0800
-Organization: none
-Message-ID: <fol7j5$481$1@ger.gmane.org>
-References: <ca0f59980802091041g7971cffeq74083b91bb229c5e@mail.gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-226-14.dsl.irvnca.pacbell.net
-User-Agent: Thunderbird 3.0a1pre (X11/2008020905)
-In-Reply-To: <ca0f59980802091041g7971cffeq74083b91bb229c5e@mail.gmail.com>
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] a.out support for multiboot and freebsd
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNy5N-0002xi-HT
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:13 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JNy5L-0001uo-6f
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 23:22:12 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JNxuB-0006d4-EK
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 23:10:39 +0100
+Date: Sat, 9 Feb 2008 23:10:39 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080209221039.GD25086@thorin>
+References: <47A4E372.2050000@comcast.net> <20080203151843.GA1863@thorin>
+	<200802031753.23905.okuji@enbug.org>
+	<200802032255.36171.okuji@enbug.org>
+	<47AD28D3.9020709@comcast.net> <20080209102627.GA20685@thorin>
+	<47AE0025.2@comcast.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <47AE0025.2@comcast.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: screen corruption
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,33 +55,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2008 21:57:08 -0000
+X-List-Received-Date: Sat, 09 Feb 2008 22:22:15 -0000
 
-Bean wrote:
-> Hi,
->
-> This patch add a.out support for multiboot. It also support the boot2
-> loader (a.out format) of freebsd:
->
-> set root=(hd0,0,a)
-> aout_freebsd /boot/loader
-> boot
->
-> 2008-02-10  Bean<bean123ch@gmail.com> ...
+On Sat, Feb 09, 2008 at 02:33:57PM -0500, George Lengel wrote:
+> Robert Millan wrote:
+> >On Fri, Feb 08, 2008 at 11:15:15PM -0500, George Lengel wrote:
+> >  
+> >>I did encounter one problem. My screen is corrupted and the menu is 
+> >>unreadable. Grub is loading the menu correctly and if I wait for the 
+> >>timeout, everything boots fine. This is not a problem unless at some 
+> >>point I need to read the screen. :)
+> >>    
+> >
+> >Can you take a picture of that?
+> >
+> >  
+> I hope you can tell what is going on even though the picture is a bit 
+> out of focus. Each character is a fuzzy gray box instead of a letter.
 
-Hi Bean, and thanks for the patch.  Unfortunately, the patch is malformed
-in at least two places and also has whitespace corruption.  I did my best
-to edit the patch by hand until it seemed to apply okay, but I don't trust
-my results.
+What's in your grub.cfg ?
 
-I have this same patch corruption problem with many of your posts.  Can
-you change the way you attach patches somehow?  Maybe change email client?
-Anyone else have a suggestion?
+-- 
+Robert Millan
 
-Bean, can you download your own patch from the mailing list and see if it
-will apply to your own code?
-
-Thanks!
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
