@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNgLP-0006Ih-UC
-	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 22:25:35 -0500
+	id 1JNh7b-0000nd-R4
+	for mharc-grub-devel@gnu.org; Fri, 08 Feb 2008 23:15:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNgLO-0006HY-FH
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 22:25:34 -0500
+	id 1JNh7Z-0000jq-Ge
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 23:15:21 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNgLN-0006H8-3w
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 22:25:34 -0500
+	id 1JNh7Y-0000i8-Dc
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 23:15:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNgLM-0006H5-UG
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 22:25:32 -0500
-Received: from rv-out-0910.google.com ([209.85.198.185])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNh7Y-0000hu-7T
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 23:15:20 -0500
+Received: from qmta10.westchester.pa.mail.comcast.net ([76.96.62.17])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <shirishag75@gmail.com>) id 1JNgLM-0001bV-6N
-	for grub-devel@gnu.org; Fri, 08 Feb 2008 22:25:32 -0500
-Received: by rv-out-0910.google.com with SMTP id c27so4907711rvf.6
-	for <grub-devel@gnu.org>; Fri, 08 Feb 2008 19:25:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=xdA5kJiOVa+LfuZYRtfbrFRtzUXCTbLsJU+USeSLd6o=;
-	b=tfa7f9d1n2E1mIWFd7jJ+6WqI6ugj7+0lVn4b8a+fZ+ttyqI98NYNxPVldyvMCMkYfhhhKrOB9pvOW/RPNTK9qsgkgkmXarMJygLIMlsPBwOZWCmwLddatBwbfZXo9+izFKVOyDMBH/62HOrb56ZCED3KqOTep3aL3u0A7YtAzI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=RhnBFW5FuXYedSWJBpOM+GGtqf/81nabErSYzSGjoxQaWFE5ImdHQJZNOHmHwNM9qcjsBEnkmUNgTLd8BLbIfqmAIUvLSTr56JteCJjYZ+msHy93r8Lghsbj0UVSF5JPw6jykGJMuNc4aJ+3V2PvX49oun9n0fN2ShAp1DgAfSQ=
-Received: by 10.142.49.4 with SMTP id w4mr7448839wfw.185.1202527530866;
-	Fri, 08 Feb 2008 19:25:30 -0800 (PST)
-Received: by 10.142.212.4 with HTTP; Fri, 8 Feb 2008 19:25:30 -0800 (PST)
-Message-ID: <511f47f50802081925q2d83c9c3wa92fd9cd27f5f381@mail.gmail.com>
-Date: Sat, 9 Feb 2008 08:55:30 +0530
-From: shirish <shirishag75@gmail.com>
-To: grub-devel@gnu.org
+	(envelope-from <lengel1@comcast.net>) id 1JNh7Y-0007p6-3I
+	for grub-devel@gnu.org; Fri, 08 Feb 2008 23:15:20 -0500
+Received: from OMTA04.westchester.pa.mail.comcast.net ([76.96.62.35])
+	by QMTA10.westchester.pa.mail.comcast.net with comcast
+	id n1b71Y0040ldTLk5A0jJ00; Sat, 09 Feb 2008 04:15:00 +0000
+Received: from [192.168.15.201] ([68.61.16.43])
+	by OMTA04.westchester.pa.mail.comcast.net with comcast
+	id nGFF1Y0030vkq983Q00000; Sat, 09 Feb 2008 04:15:15 +0000
+X-Authority-Analysis: v=1.0 c=1 a=_P-fUE5obo4A:10 a=wcMntn-gnJua1Je3B8AA:9
+	a=1YgNQmZ_ahDfCw_UrTuzjWlRYwgA:4 a=M3PvEdNFSBYA:10
+Message-ID: <47AD28D3.9020709@comcast.net>
+Date: Fri, 08 Feb 2008 23:15:15 -0500
+From: George Lengel <lengel1@comcast.net>
+User-Agent: Mozilla-Thunderbird 2.0.0.6 (X11/20071009)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <47A4E372.2050000@comcast.net>
+	<20080203151843.GA1863@thorin>	<200802031753.23905.okuji@enbug.org>
+	<200802032255.36171.okuji@enbug.org>
+In-Reply-To: <200802032255.36171.okuji@enbug.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: The menu passes too quickly
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: root seems to be incorrectly set after install (patch works)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,21 +49,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2008 03:25:34 -0000
+X-List-Received-Date: Sat, 09 Feb 2008 04:15:22 -0000
 
-Hi all,
-    Some more info. I have 2 hard disk drives. One is a 160 IDE HDD &
-the other 80 GB IDE HDD.
 
-160 GB = Other OSS = IDE0
-  80 GB = GNU/Linux = IDE1
+>> I have looked at this problem deeply, and I think the following changes
+>> would be required:
+>>
+>> - A variable to specify where grub.cfg and modules are present. Currently,
+>> we have it only for a prefix without a drive. So grub_root_drive or
+>> something must be added. It could be added to kern/i386/pc/startup.S, but
+>> boot/i386/pc/boot.S might be more appropriate (if there is space large
+>> enough).
+>>
+>> - grub-setup must handle a root drive independently, of a boot drive or an
+>> embedding drive.
+>>
+>> - kern/i386/pc/init.c must be modified accordingly.
+>>
+>> The scinarii would be the following:
+>>
+>> - If a core image is embedded, and a grub directory is in the same drive,
+>> all drives should be set to -1, thus a boot drive passed by BIOS or another
+>> boot loader will be used.
+>>
+>> - If a core image is embedded, and a grub directory is in a different
+>> drive, a root drive must be explicitly set by grub-setup. The other drives
+>> will be set by BIOS or another boot loader.
+>>
+>> - If a core image is not embedded, and it is in the same drive, the same as
+>> the first example.
+>>
+>> - If a core image is not embedded, and it is in a different drive, an
+>> embedding drive is identical to a root drive, and must be set explicitly by
+>> grub-setup.
+>>
+>> I am planning to fix it myself, but if I look too slow, please feel free to
+>> fix it instead of me.
+>>     
+>
+> I think I have fixed it. Please test it, if you can.
+>   
 
-I hope somebody can help me, thanx.
--- 
-          Regards,
-          Shirish Agarwal
-  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
+Hello,
 
-065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
+I pulled the latest source from CVS tonight and after compiling and 
+installing, it looks like your patch works! I no longer was dropped into 
+rescue mode and my system booted.
+
+I did encounter one problem. My screen is corrupted and the menu is 
+unreadable. Grub is loading the menu correctly and if I wait for the 
+timeout, everything boots fine. This is not a problem unless at some 
+point I need to read the screen. :)
+
+
 
 
