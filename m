@@ -1,44 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNoJj-0005nJ-5Z
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 06:56:23 -0500
+	id 1JNosR-0001kG-HA
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 07:32:15 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNoJh-0005lK-Up
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 06:56:21 -0500
+	id 1JNosP-0001jE-Ec
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 07:32:13 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNoJg-0005iJ-4E
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 06:56:21 -0500
+	id 1JNosO-0001iK-4G
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 07:32:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNoJf-0005i4-TZ
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 06:56:19 -0500
-Received: from ti-out-0910.google.com ([209.85.142.186])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JNoJf-0003K4-HB
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 06:56:19 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so164890tia.10
-	for <grub-devel@gnu.org>; Sat, 09 Feb 2008 03:56:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=AX8lGoI6npWYqSwGFu2duFizw/52dhCq98hCf5gr19s=;
-	b=NJK/uVeN8ze1Rs/1dslqLRhMGIo21yOPO1MKMe3IdBrG0QBLTsnMP61lD7w8/tFuhREjHQ1UmsP9I2jLGIRDjKwI3SIh+fTO1ud/XeKHhktj7FL95ebHs/afAz+2VnqIhFlAlVdSDtDWJIhxdepw44Ei1nZJMbLKdMGiYEd62g4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=Ooth1FDBIJkz/psqx9NgSJp/90PRr41iGKIEZNhn3InvzPsyqUhI2hFIisFeWiS5TSJjaYrRyMjcFsosIpIxF3FetDwU9OO+1VL2Jz4wQqEmD3Qaepn+/GnDq+FglCpg/JkkrNbND3D9761NUmICHvJ/95+KIGMzW5eVLDirhBQ=
-Received: by 10.110.32.9 with SMTP id f9mr7869129tif.33.1202558176290;
-	Sat, 09 Feb 2008 03:56:16 -0800 (PST)
-Received: by 10.110.62.19 with HTTP; Sat, 9 Feb 2008 03:56:16 -0800 (PST)
-Message-ID: <ca0f59980802090356i2bcacd4ch91931f9e8d61b567@mail.gmail.com>
-Date: Sat, 9 Feb 2008 19:56:16 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080208224510.GB12839@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNosN-0001iG-OH
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 07:32:11 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNosN-0001zP-Nz
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 07:32:11 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JNosM-0000c6-5p
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 13:32:10 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JNoqp-0000fT-FX
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 13:30:35 +0100
+Date: Sat, 9 Feb 2008 13:30:35 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20080209123035.GA970@thorin>
+References: <20080208212900.GA30078@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <47ACA35C.6080803@t-online.de> <20080208191743.GB24599@thorin>
-	<47ACD19B.8040702@t-online.de> <20080208224510.GB12839@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Create floppy emulation boot CD with grub-mkimage
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20080208212900.GA30078@thorin>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] manpages for everything
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,56 +51,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2008 11:56:22 -0000
+X-List-Received-Date: Sat, 09 Feb 2008 12:32:13 -0000
 
-On Feb 9, 2008 6:45 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Fri, Feb 08, 2008 at 11:03:07PM +0100, Christian Franke wrote:
-> >
-> > Yes, all of my boot CDs work :-)
-> >
-> > Meantime, I found the problem: cdboot.img was > 512 bytes. I forgot to
-> > add the ld script necessary for the Cygwin build (-N does not work).
-> > Should have checked this first, sorry.
->
-> Is this a remaining patch that was needed for Cygwin?
->
-> > Now the CD boots, but the result is interesting:
-> >
-> > Real PC: escape to rescue mode, root=hd31, no (cd0) device, no modules.
-> >
-> > VMWare: same.
-> >
-> > VirtualPC: escape to rescue mode, root=cd15, (cd0) exists, normal mode
-> > can be started manually.
-> >
-> > VirtualBox: Works as expected.
+On Fri, Feb 08, 2008 at 10:29:00PM +0100, Robert Millan wrote:
 
-For VirtualPC, try the following patch:
+> 2008-02-08  Robert Millan  <rmh@aybabtu.com>
+> 
+> 	* configure.ac: Probe for `help2man'.
+> 	* Makefile.in (builddir): New variable.
+> 	(HELP2MAN): Likewise.  Set to `true' when @HELP2MAN@ doesn't provide it.
+> 	(install-local): For every executable
+> 	utility or script that is installed, invoke $(HELP2MAN) to install a
+> 	manpage based on --help output.
+> 
+> 	* util/i386/pc/grub-install.in: Move down `update-grub_lib' sourcing, so
+> 	that it doesn't prevent --help from working in build tree.
+> 
+> 	* util/i386/pc/grub-mkrescue.in (usage): Replace `grub-devel@gnu.org'
+> 	with `bug-grub@gnu.org'.
+> 	* util/powerpc/ieee1275/grub-mkrescue.in (usage): Likewise.
+> 	* util/update-grub.in (usage): New function.
+> 	Implement proper argument check, with support for --help and --version
+> 	(as well as existing -y).
 
-diff --git a/kern/i386/pc/init.c b/kern/i386/pc/init.c
-index 7237492..5eb5484 100644
---- a/kern/i386/pc/init.c
-+++ b/kern/i386/pc/init.c
-@@ -77,9 +77,9 @@ make_install_device (void)
-       if (grub_root_drive == 0xFF)
-         grub_root_drive = grub_boot_drive;
-
--      if (grub_root_drive >= GRUB_BIOSDISK_MACHINE_CDROM_START)
--        grub_sprintf (dev, "(cd%u",
--		      grub_root_drive - GRUB_BIOSDISK_MACHINE_CDROM_START);
-+      if ((grub_root_drive >= GRUB_BIOSDISK_MACHINE_CDROM_START) &&
-+          (grub_root_drive < GRUB_BIOSDISK_MACHINE_CDROM_END))
-+	grub_strcpy (dev, "(cd0)");
-       else
-         grub_sprintf (dev, "(%cd%u",
- 		      (grub_root_drive & 0x80) ? 'h' : 'f',
-
-For Real PC, you should be able to fix it by setting
-GRUB_BIOSDISK_MACHINE_CDROM_START to 0x9F in
-/include/grub/i386/pc/biosdisk.h, but i don't recommend using it as
-default value.
+Committed, with some minor corrections.
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
