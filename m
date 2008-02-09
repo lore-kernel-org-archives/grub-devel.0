@@ -1,40 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNy5R-00028a-2Z
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:17 -0500
+	id 1JNy5g-0002Rm-8d
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNy5P-00026k-If
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:15 -0500
+	id 1JNy5e-0002Pg-Hx
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:30 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNy5N-00024I-TC
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:15 -0500
+	id 1JNy5d-0002OD-8x
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:29 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNy5N-00024B-PF
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:13 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNy5c-0002No-T9
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:28 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNy5N-0002xi-HT
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:13 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNy5c-00031E-Hs
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:22:28 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JNy5L-0001uo-6f
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 23:22:12 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JNy5Z-0001uo-C4
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 23:22:27 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JNxuB-0006d4-EK
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 23:10:39 +0100
-Date: Sat, 9 Feb 2008 23:10:39 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JNxsb-0006cG-Cs
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 23:09:01 +0100
+Date: Sat, 9 Feb 2008 23:09:01 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080209221039.GD25086@thorin>
-References: <47A4E372.2050000@comcast.net> <20080203151843.GA1863@thorin>
-	<200802031753.23905.okuji@enbug.org>
-	<200802032255.36171.okuji@enbug.org>
-	<47AD28D3.9020709@comcast.net> <20080209102627.GA20685@thorin>
-	<47AE0025.2@comcast.net>
+Message-ID: <20080209220901.GC25086@thorin>
+References: <20080208161855.GA19377@thorin>
+	<200802092103.09542.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <47AE0025.2@comcast.net>
+In-Reply-To: <200802092103.09542.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -42,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: screen corruption
+Subject: Re: [PATCH] if timeout is set to zero, don't bother drawing the menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,25 +52,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2008 22:22:15 -0000
+X-List-Received-Date: Sat, 09 Feb 2008 22:22:30 -0000
 
-On Sat, Feb 09, 2008 at 02:33:57PM -0500, George Lengel wrote:
-> Robert Millan wrote:
-> >On Fri, Feb 08, 2008 at 11:15:15PM -0500, George Lengel wrote:
-> >  
-> >>I did encounter one problem. My screen is corrupted and the menu is 
-> >>unreadable. Grub is loading the menu correctly and if I wait for the 
-> >>timeout, everything boots fine. This is not a problem unless at some 
-> >>point I need to read the screen. :)
-> >>    
+On Sat, Feb 09, 2008 at 09:03:09PM +0100, Yoshinori K. Okuji wrote:
+> On Friday 08 February 2008 17:18, Robert Millan wrote:
+> > Fixes an ugly result of setting timeout=0.
 > >
-> >Can you take a picture of that?
+> > When this is combined with the "sleep" patch I just sent, user can
+> > implement hiddenmenu-like functionality via scripting:
 > >
-> >  
-> I hope you can tell what is going on even though the picture is a bit 
-> out of focus. Each character is a fuzzy gray box instead of a letter.
+> > echo -n "Press `ESC' to enter the menu... "
+> > if sleep -v -i 10 ; then
+> >   set timeout=10
+> > else
+> >   set timeout=0
+> > fi
+> 
+> I think this is a bit strange. I don't think anybody expects that "sleep" 
+> outputs a counter or is interrupted by a key input. It is too different from 
+> POSIX's sleep.
+> 
+> My preference is rather to extend "read". Bash's "read" accepts a timeout and 
+> some other options.
 
-What's in your grub.cfg ?
+Ok, so you suggest:
+
+  read --timeout N --verbose --interruptible
+
+  ?
 
 -- 
 Robert Millan
