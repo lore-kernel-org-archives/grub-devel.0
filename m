@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNykN-0007Ja-Uu
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 18:04:36 -0500
+	id 1JNz6m-0005YG-T6
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 18:27:44 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNykM-0007Iw-46
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 18:04:34 -0500
+	id 1JNz6k-0005Vy-Rq
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 18:27:42 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNykK-0007Ig-N0
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 18:04:33 -0500
+	id 1JNz6j-0005US-7Q
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 18:27:42 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNykK-0007Id-JE
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 18:04:32 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JNykK-0000hW-3h
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 18:04:32 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 09 Feb 2008 18:04:31 -0500
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 70EAB619058
-	for <grub-devel@gnu.org>; Sat,  9 Feb 2008 18:04:31 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNz6j-0005UL-3W
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 18:27:41 -0500
+Received: from qmta10.westchester.pa.mail.comcast.net ([76.96.62.17])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <lengel1@comcast.net>) id 1JNz6i-0003jK-NO
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 18:27:40 -0500
+Received: from OMTA14.westchester.pa.mail.comcast.net ([76.96.62.60])
+	by QMTA10.westchester.pa.mail.comcast.net with comcast
+	id nTdv1Y0041HzFnQ5A0bj00; Sat, 09 Feb 2008 23:27:22 +0000
+Received: from [192.168.15.201] ([68.61.16.43])
+	by OMTA14.westchester.pa.mail.comcast.net with comcast
+	id nbTg1Y0010vkq983a00000; Sat, 09 Feb 2008 23:27:40 +0000
+X-Authority-Analysis: v=1.0 c=1 a=1pixu-aAPrYni3is2HkA:9
+	a=n-M1GF_aw2QXe65_K-iktvw2_LcA:4 a=M3PvEdNFSBYA:10
+Message-ID: <47AE36EB.3000207@comcast.net>
+Date: Sat, 09 Feb 2008 18:27:39 -0500
+From: George Lengel <lengel1@comcast.net>
+User-Agent: Mozilla-Thunderbird 2.0.0.6 (X11/20071009)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080209215923.GA25086@thorin>
-References: <47ACA35C.6080803@t-online.de> <20080208231411.GC17287@thorin>
-	<47ACE69B.7070101@t-online.de> <47ADDD07.3080203@t-online.de>
-	<20080209215923.GA25086@thorin>
-Content-Type: text/plain
-Date: Sat, 09 Feb 2008 18:04:30 -0500
-Message-Id: <1202598270.2418.6.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
+References: <47A4E372.2050000@comcast.net>	<20080203151843.GA1863@thorin>	<200802031753.23905.okuji@enbug.org>	<200802032255.36171.okuji@enbug.org>	<47AD28D3.9020709@comcast.net>	<20080209102627.GA20685@thorin>
+	<47AE0025.2@comcast.net> <47AE0C82.10101@nic.fi>
+In-Reply-To: <47AE0C82.10101@nic.fi>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Create floppy emulation boot CD with grub-mkimage
+Subject: Re: screen corruption
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,23 +48,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2008 23:04:34 -0000
+X-List-Received-Date: Sat, 09 Feb 2008 23:27:43 -0000
 
-On Sat, 2008-02-09 at 22:59 +0100, Robert Millan wrote:
 
-> > --boot-type=(native|emulation)
-> >                     select cdrom native (default) or floppy emulation 
-> > boot type
-> 
-> Since it is a flag for enabling a compatibility option, I think it's more
-> like a boolean.
+>> I hope you can tell what is going on even though the picture is a bit 
+>> out of focus. Each character is a fuzzy gray box instead of a letter.
+>
+> missing fonts?
 
-Actually, there is also hard drive emulation, which might be useful for
-USB flash keys eventually, so it's not a boolean option.  But we can
-always change it later.
+Hi,
 
--- 
-Regards,
-Pavel Roskin
+Thanks for the hint. This was the problem. From what I can tell when I 
+switched from the Debian package to compiling it on my own from CVS, 
+removing the Debian package removed the font and I had not realized this.
+
+Everything looks perfect now.
+
+You guys are a great group of developers. My original problem with the 
+wrong boot drive passed was fixed very quickly and now my silly font 
+problem was also diagnosed right away.
+
 
 
