@@ -1,42 +1,32 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNx4v-0002nw-V5
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 16:17:42 -0500
+	id 1JNxEM-0006Ga-9d
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 16:27:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNx4u-0002ka-4M
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:17:40 -0500
+	id 1JNxEK-0006Fp-Nd
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:27:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNx4p-0002dc-Dz
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:17:39 -0500
+	id 1JNxEH-0006Ct-14
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:27:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNx4p-0002dE-7D
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:17:35 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNx4o-000893-Le
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:17:35 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JNx4h-0001oq-T8
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 22:17:28 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JNx3A-0002VV-Fe
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 22:15:52 +0100
-Date: Sat, 9 Feb 2008 22:15:52 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080209211552.GA9582@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNxEG-0006Cj-Ou
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:27:20 -0500
+Received: from pne-smtpout3-sn2.hy.skanova.net ([81.228.8.111])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1JNxEG-0001ss-Bd
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 16:27:20 -0500
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn2.hy.skanova.net
+	(7.3.129) id 478BDB960016587E for grub-devel@gnu.org;
+	Sat, 9 Feb 2008 22:26:15 +0100
+Message-ID: <47AE1ABA.4020703@nic.fi>
+Date: Sat, 09 Feb 2008 23:27:22 +0200
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: parser eats '=' after variable names
+To: The development of GRUB 2 <grub-devel@gnu.org>
+X-Enigmail-Version: 0.95.6
+Content-Type: multipart/mixed; boundary="------------000606060801040903000201"
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: [patch] more descriptive unknown glyph picture
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,28 +39,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2008 21:17:40 -0000
+X-List-Received-Date: Sat, 09 Feb 2008 21:27:25 -0000
 
+This is a multi-part message in MIME format.
+--------------000606060801040903000201
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: Quoted-Printable
 
-It seems that the parser eats the extra '=' when used after a variable
-evaluation:
+Hi All,
 
-grub> set a=a
-grub> echo $a
-a
-grub> echo $a=
+Here is a patch that changes this gray pattern for unknown glyphs to=20
+rounded question mark. This way user knows that something is missing :)=20
+(and it is easily visible).
 
-grub>
+Another story is, should we provide default fonts and/or use system=20
+fonts where available.
 
-This breaks e.g. variable comparison via "test $a=b".  Does someone have an
-idea on how to fix it?  I assume it involves the bison stuff which is highly
-confusing to me... :-/
+Thanks,
+Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
--- 
-Robert Millan
+--------------000606060801040903000201
+Content-Type: text/plain;
+ name="unknown_glyph.diff"
+Content-Disposition: inline;
+ filename="unknown_glyph.diff"
+Content-Transfer-Encoding: Base64
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+SW5kZXg6IENoYW5nZUxvZwo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09ClJDUyBmaWxlOiAvc291cmNlcy9ncnVi
+L2dydWIyL0NoYW5nZUxvZyx2CnJldHJpZXZpbmcgcmV2aXNpb24gMS41ODAKZGlmZiAtdSAt
+cCAtcjEuNTgwIENoYW5nZUxvZwotLS0gQ2hhbmdlTG9nCTkgRmViIDIwMDggMTI6MzE6MTAg
+LTAwMDAJMS41ODAKKysrIENoYW5nZUxvZwk5IEZlYiAyMDA4IDIxOjIyOjQzIC0wMDAwCkBA
+IC0xLDMgKzEsOSBAQAorMjAwOC0wMi0wOSAgVmVzYSBKYWFza2VsYWluZW4gIDxjaGFhY0Bu
+aWMuZmk+CisKKwkqIGZvbnQvbWFuYWdlci5jICh1bmtub3duX2dseXBoKTogQWRkZWQgdmFy
+aWFibGUgZm9yIHVua25vd24gZ2x5cGguCisJKGZpbGxfd2l0aF9kZWZhdWx0X2dseXBoKTog
+Q2hhbmdlZCB0byB1c2UgdW5rbm93bl9nbHlwaCBmb3IgZmlsbAorCXBhdHRlcm4gZm9yIHVu
+a25vd24gZ2x5cGhzLgorCiAyMDA4LTAyLTA5ICBSb2JlcnQgTWlsbGFuICA8cm1oQGF5YmFi
+dHUuY29tPgogCiAJKiBjb25maWd1cmUuYWM6IFByb2JlIGZvciBgaGVscDJtYW4nLgpJbmRl
+eDogZm9udC9tYW5hZ2VyLmMKPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpSQ1MgZmlsZTogL3NvdXJjZXMvZ3J1
+Yi9ncnViMi9mb250L21hbmFnZXIuYyx2CnJldHJpZXZpbmcgcmV2aXNpb24gMS4xMQpkaWZm
+IC11IC1wIC1yMS4xMSBtYW5hZ2VyLmMKLS0tIGZvbnQvbWFuYWdlci5jCTIxIEp1bCAyMDA3
+IDIzOjMyOjIwIC0wMDAwCTEuMTEKKysrIGZvbnQvbWFuYWdlci5jCTkgRmViIDIwMDggMjE6
+MjI6NDMgLTAwMDAKQEAgLTQwLDYgKzQwLDI3IEBAIHN0cnVjdCBmb250CiAKIHN0YXRpYyBz
+dHJ1Y3QgZm9udCAqZm9udF9saXN0OwogCisvKiBGaWxsIHVua25vd24gZ2x5cGgncyB3aXRo
+IHJvdW5kZWQgcXVlc3Rpb24gbWFyay4gICovCitzdGF0aWMgZ3J1Yl91aW50OF90IHVua25v
+d25fZ2x5cGhbMTZdID0KK3sgICAgICAgLyogNzY1NDMyMTAgKi8KKyAgMHg3QywgLyogIG9v
+b29vICAgKi8KKyAgMHg4MiwgLyogbyAgICAgbyAgKi8KKyAgMHhCQSwgLyogbyBvb28gbyAg
+Ki8KKyAgMHhBQSwgLyogbyBvIG8gbyAgKi8KKyAgMHhBQSwgLyogbyBvIG8gbyAgKi8KKyAg
+MHg4QSwgLyogbyAgIG8gbyAgKi8KKyAgMHg5QSwgLyogbyAgb28gbyAgKi8KKyAgMHg5Miwg
+LyogbyAgbyAgbyAgKi8KKyAgMHg5MiwgLyogbyAgbyAgbyAgKi8KKyAgMHg5MiwgLyogbyAg
+byAgbyAgKi8KKyAgMHg5MiwgLyogbyAgbyAgbyAgKi8KKyAgMHg4MiwgLyogbyAgICAgbyAg
+Ki8KKyAgMHg5MiwgLyogbyAgbyAgbyAgKi8KKyAgMHg4MiwgLyogbyAgICAgbyAgKi8KKyAg
+MHg3QywgLyogIG9vb29vICAgKi8KKyAgMHgwMCAgLyogICAgICAgICAgKi8KK307CisKIHN0
+YXRpYyBpbnQKIGFkZF9mb250IChjb25zdCBjaGFyICpmaWxlbmFtZSkKIHsKQEAgLTE1NCw4
+ICsxNzUsOSBAQCBmaWxsX3dpdGhfZGVmYXVsdF9nbHlwaCAoZ3J1Yl9mb250X2dseXBoCiB7
+CiAgIHVuc2lnbmVkIGk7CiAKKyAgLyogVXNlIHByZS1kZWZpbmVkIHBhdHRlcm4gdG8gZmls
+bCB1bmtub3duIGdseXBocy4gICovCiAgIGZvciAoaSA9IDA7IGkgPCAxNjsgaSsrKQotICAg
+IGdseXBoLT5iaXRtYXBbaV0gPSAoaSAmIDEpID8gMHg1NSA6IDB4YWE7CisgICAgZ2x5cGgt
+PmJpdG1hcFtpXSA9IHVua25vd25fZ2x5cGhbaV07CiAKICAgZ2x5cGgtPmNoYXJfd2lkdGgg
+PSAxOwogICBnbHlwaC0+d2lkdGggPSBnbHlwaC0+Y2hhcl93aWR0aCAqIDg7Cg==
+--------------000606060801040903000201--
 
 
