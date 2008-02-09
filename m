@@ -1,46 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNoye-0004Yt-Po
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 07:38:40 -0500
+	id 1JNpZH-00071S-9L
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 08:16:31 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNoyc-0004Vn-P6
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 07:38:38 -0500
+	id 1JNpZE-0006yy-Ot
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 08:16:28 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNoyb-0004T0-CI
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 07:38:38 -0500
+	id 1JNpZC-0006wp-VB
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 08:16:28 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNoyb-0004Sc-2R
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 07:38:37 -0500
-Received: from ti-out-0910.google.com ([209.85.142.189])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JNoya-0003C8-V2
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 07:38:37 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so165557tia.10
-	for <grub-devel@gnu.org>; Sat, 09 Feb 2008 04:38:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=xA+UJCvXdK/TRS0yaH7hm2hMCqf2Hm81G8h0r5JAgfw=;
-	b=WKKd44EhYcznS79GdZydupcZ3J6GdB9co+DRrT1R8Mx28+9Vb6nkC6xqmZ4DQjmDlHe3TvNGhZlA1phUJ20L34g3zFkxDeiwp6IQfzG7LBOs6F1F0ApXXp56RvHzKkQWZSdUp9eJnrFmCj0knE74Q6lFBcliyMgL3eXkCiOYZMY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=t605UZj/CHYXlg0AJoq/lPftkca/PHhAGA3XDqK9nUFFYlsHsqizBqnH7SiWCUpmIk799W9VmUNZWGkV1qHyeQbLgiFCrp6hDA645BDjZOFdvcXjdZQsRANf0+XZdbm7zEOXv9rOLnlH0zpA01OqIt4YAsvTPt5IldmiqKtRzok=
-Received: by 10.110.41.17 with SMTP id o17mr7877461tio.29.1202560714588;
-	Sat, 09 Feb 2008 04:38:34 -0800 (PST)
-Received: by 10.110.62.19 with HTTP; Sat, 9 Feb 2008 04:38:34 -0800 (PST)
-Message-ID: <ca0f59980802090438r77db4520x6750280d47dd1c63@mail.gmail.com>
-Date: Sat, 9 Feb 2008 20:38:34 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080209123230.GB970@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNpZC-0006wZ-L7
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 08:16:26 -0500
+Received: from flatline.sindominio.net ([82.144.4.26])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <jordi@gnu.org>) id 1JNpZB-0003OX-Ip
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 08:16:26 -0500
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by flatline.sindominio.net (Postfix) with ESMTP id 2F191A0D5904
+	for <grub-devel@gnu.org>; Sat,  9 Feb 2008 14:16:19 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at sindominio.net
+Received: from flatline.sindominio.net ([127.0.0.1])
+	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
+	port 10024) with ESMTP id ESADHBSrNxi6 for <grub-devel@gnu.org>;
+	Sat,  9 Feb 2008 14:16:16 +0100 (CET)
+Received: from nubol.oskuro.net (17.pool85-52-167.static.orange.es
+	[85.52.167.17])
+	by flatline.sindominio.net (Postfix) with ESMTP id BFAE8A0D58CB
+	for <grub-devel@gnu.org>; Sat,  9 Feb 2008 14:16:14 +0100 (CET)
+Received: by nubol.oskuro.net (Postfix, from userid 1000)
+	id C3BEE3AE9FF; Sat,  9 Feb 2008 14:16:10 +0100 (CET)
+Date: Sat, 9 Feb 2008 14:16:10 +0100
+From: Jordi Mallach <jordi@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080209131610.GA26503@nubol.oskuro.net>
+References: <20080208212900.GA30078@thorin> <20080209001716.GA19605@thorin>
+	<20080209030205.GA12545@nubol.oskuro.net>
+	<20080209103042.GB20685@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-References: <47ACA35C.6080803@t-online.de> <20080208191743.GB24599@thorin>
-	<47ACD19B.8040702@t-online.de> <20080208224510.GB12839@thorin>
-	<ca0f59980802090356i2bcacd4ch91931f9e8d61b567@mail.gmail.com>
-	<20080209123230.GB970@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Create floppy emulation boot CD with grub-mkimage
+In-Reply-To: <20080209103042.GB20685@thorin>
+Organization: SinDominio
+X-Operating-System: Debian GNU/Linux sid (Linux 2.6.24-1-686 i686)
+User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] manpages for everything
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,31 +58,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2008 12:38:39 -0000
+X-List-Received-Date: Sat, 09 Feb 2008 13:16:28 -0000
 
-On Feb 9, 2008 8:32 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sat, Feb 09, 2008 at 07:56:16PM +0800, Bean wrote:
-> >        if (grub_root_drive == 0xFF)
-> >          grub_root_drive = grub_boot_drive;
-> >
-> > -      if (grub_root_drive >= GRUB_BIOSDISK_MACHINE_CDROM_START)
-> > -        grub_sprintf (dev, "(cd%u",
-> > -                   grub_root_drive - GRUB_BIOSDISK_MACHINE_CDROM_START);
-> > +      if ((grub_root_drive >= GRUB_BIOSDISK_MACHINE_CDROM_START) &&
-> > +          (grub_root_drive < GRUB_BIOSDISK_MACHINE_CDROM_END))
-> > +     grub_strcpy (dev, "(cd0)");
-> >        else
-> >          grub_sprintf (dev, "(%cd%u",
-> >                     (grub_root_drive & 0x80) ? 'h' : 'f',
->
-> I'm confused by this.  Did you mean the opposite?  I.e. when grub_root_drive
-> is out of bounds, set dev to cd0.
+On Sat, Feb 09, 2008 at 11:30:42AM +0100, Robert Millan wrote:
+> >   desc=3D`$prefix/bin/$program --help | sed -n '2s/.*-- //p'`
+> >   $help2man -N -i debian/mangen.inc -s 1 -S FSF -n "$desc" $prefix/bi=
+n/$program >$program.1
+> Do we need $desc/-n ?  It looks like a workaround for a limitation in h=
+elp2man
+> (or for some oddness in mailutils output).
 
-in biosdisk, cdrom drive is probed from
-GRUB_BIOSDISK_MACHINE_CDROM_START to GRUB_BIOSDISK_MACHINE_CDROM_END,
-the first one found is treated as (cd0).
+If I remember correctly, the default description in help2man manpages is
+a generic one, not useful at all.
 
--- 
-Bean
+readmsg --help gives me:
+jordi@nubol:~$ readmsg --help
+Forma d'=FAs: readmsg [OPCI=D3...]
+GNU readmsg -- mostra missatges
+
+I extract the "show messages part" from this and use it as the
+description.
+
+I now found a bug report: #368628. In short, I think we need this here
+too.
+
+> Btw, what will we need when we support l10n in those utils' --help outp=
+ut?  LANG=3DC
+> for English manpages, plus some logic to enable each other supported la=
+nguage?  Do
+> we have to take something into account right now?
+
+Not for now. When we do have utils translations, the tricky part will be
+assuring the --help output is translated, or it'll be of little use, or
+will be half in English, half translated, etc. So we'd have to make some
+kind of rule, like "only generate l10n'd manpages if the po is up to
+date and 100% translated".
+
+This, if we want to go with autogenerated manpages forever. If we'd use
+the autogenerated manpages as a base for manually maintained manpages,
+then we would use "po4a" to maintain translations of the original
+documents.
+
+Jordi
+--=20
+Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
+jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
+GnuPG public key information available at http://oskuro.net/
 
 
