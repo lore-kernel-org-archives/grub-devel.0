@@ -1,47 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNs9C-0006v0-N8
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 11:01:46 -0500
+	id 1JNsxP-00023m-G1
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 11:53:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNs9B-0006t1-5s
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 11:01:45 -0500
+	id 1JNsxN-00022Z-L7
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 11:53:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNs99-0006oH-48
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 11:01:44 -0500
+	id 1JNsxM-00022J-UT
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 11:53:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNs98-0006nu-Rw
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 11:01:42 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JNs98-000738-He
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 11:01:42 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JNs96-0000uh-Vo
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:01:41 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JNs7Z-00051H-Ax
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 17:00:05 +0100
-Date: Sat, 9 Feb 2008 17:00:05 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080209160005.GA19212@thorin>
-References: <20080208212900.GA30078@thorin> <20080209001716.GA19605@thorin>
-	<20080209030205.GA12545@nubol.oskuro.net>
-	<20080209103042.GB20685@thorin>
-	<20080209131610.GA26503@nubol.oskuro.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNsxM-00022D-Qp
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 11:53:36 -0500
+Received: from mailout01.sul.t-online.de ([194.25.134.80]
+	helo=mailout01.sul.t-online.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1JNsxM-00012Q-8x
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 11:53:36 -0500
+Received: from fwd31.aul.t-online.de by mailout01.sul.t-online.com with smtp 
+	id 1JNsxI-00017I-01; Sat, 09 Feb 2008 17:53:32 +0100
+Received: from [10.3.2.2]
+	(bHtZyeZArhpoNeFV13g1R0S48vUvspHnYEPdwMW0dQluWkMjent9ugGrmNB0Jx5Q0a@[217.235.233.86])
+	by fwd31.aul.t-online.de
+	with esmtp id 1JNswy-0wnRMe0; Sat, 9 Feb 2008 17:53:12 +0100
+Message-ID: <47ADDA78.5020602@t-online.de>
+Date: Sat, 09 Feb 2008 17:53:12 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080209131610.GA26503@nubol.oskuro.net>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] manpages for everything
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <47ACA35C.6080803@t-online.de>
+	<20080208191743.GB24599@thorin>	<47ACD19B.8040702@t-online.de>
+	<20080208224510.GB12839@thorin>
+	<ca0f59980802090356i2bcacd4ch91931f9e8d61b567@mail.gmail.com>
+In-Reply-To: <ca0f59980802090356i2bcacd4ch91931f9e8d61b567@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: bHtZyeZArhpoNeFV13g1R0S48vUvspHnYEPdwMW0dQluWkMjent9ugGrmNB0Jx5Q0a
+X-TOI-MSGID: a279fb8d-1970-44d1-9bc3-26da0f2dcb4b
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Create floppy emulation boot CD with grub-mkimage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,45 +51,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2008 16:01:45 -0000
+X-List-Received-Date: Sat, 09 Feb 2008 16:53:37 -0000
 
-On Sat, Feb 09, 2008 at 02:16:10PM +0100, Jordi Mallach wrote:
-> On Sat, Feb 09, 2008 at 11:30:42AM +0100, Robert Millan wrote:
-> > >   desc=`$prefix/bin/$program --help | sed -n '2s/.*-- //p'`
-> > >   $help2man -N -i debian/mangen.inc -s 1 -S FSF -n "$desc" $prefix/bin/$program >$program.1
-> > Do we need $desc/-n ?  It looks like a workaround for a limitation in help2man
-> > (or for some oddness in mailutils output).
-> 
-> If I remember correctly, the default description in help2man manpages is
-> a generic one, not useful at all.
-> 
-> readmsg --help gives me:
-> jordi@nubol:~$ readmsg --help
-> Forma d'ús: readmsg [OPCIÓ...]
-> GNU readmsg -- mostra missatges
-> 
-> I extract the "show messages part" from this and use it as the
-> description.
-> 
-> I now found a bug report: #368628. In short, I think we need this here
-> too.
+Bean wrote:
+>> ...
+>>     
+>>> Now the CD boots, but the result is interesting:
+>>>
+>>> Real PC: escape to rescue mode, root=hd31, no (cd0) device, no modules.
+>>>
+>>> VMWare: same.
+>>>
+>>> VirtualPC: escape to rescue mode, root=cd15, (cd0) exists, normal mode
+>>> can be started manually.
+>>>
+>>> VirtualBox: Works as expected.
+>>>       
+>
+> For VirtualPC, try the following patch:
+>
+> diff --git a/kern/i386/pc/init.c b/kern/i386/pc/init.c
+> index 7237492..5eb5484 100644
+> --- a/kern/i386/pc/init.c
+> +++ b/kern/i386/pc/init.c
+> @@ -77,9 +77,9 @@ make_install_device (void)
+>        if (grub_root_drive == 0xFF)
+>          grub_root_drive = grub_boot_drive;
+>
+> -      if (grub_root_drive >= GRUB_BIOSDISK_MACHINE_CDROM_START)
+> -        grub_sprintf (dev, "(cd%u",
+> -		      grub_root_drive - GRUB_BIOSDISK_MACHINE_CDROM_START);
+> +      if ((grub_root_drive >= GRUB_BIOSDISK_MACHINE_CDROM_START) &&
+> +          (grub_root_drive < GRUB_BIOSDISK_MACHINE_CDROM_END))
+> +	grub_strcpy (dev, "(cd0)");
+>        else
+>          grub_sprintf (dev, "(%cd%u",
+>  		      (grub_root_drive & 0x80) ? 'h' : 'f',
+>
+>   
 
-I see.  Well, I didn't do the $dest part this time since I'm short in time atm.
-:-/
+Thanks. This works, after changing "(cd0)" to "(cd0" :-)
 
-> Not for now. When we do have utils translations, the tricky part will be
-> assuring the --help output is translated, or it'll be of little use, or
-> will be half in English, half translated, etc. So we'd have to make some
-> kind of rule, like "only generate l10n'd manpages if the po is up to
-> date and 100% translated".
 
-Ok.
+> For Real PC, you should be able to fix it by setting
+> GRUB_BIOSDISK_MACHINE_CDROM_START to 0x9F in
+> /include/grub/i386/pc/biosdisk.h, but i don't recommend using it as
+> default value.
+>
+>   
 
--- 
-Robert Millan
+With this change, the rescue CD works also on the real PC (Asus MB with 
+Phoenix Award BIOS) and VMware.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+I have added this to get diagnostic output of boot/root_drive:
+
+--- grub2.orig/kern/i386/pc/init.c    2008-02-03 20:29:53.125000000 +0100
++++ grub2/kern/i386/pc/init.c    2008-02-09 17:01:17.093750000 +0100
+@@ -247,6 +247,12 @@
+ void
+ grub_machine_set_prefix (void)
+ {
++  char val[20];
++  grub_sprintf (val, "0x%02x", grub_boot_drive);
++  grub_env_set ("drive_boot", val);
++  grub_sprintf (val, "0x%02x", grub_root_drive);
++  grub_env_set ("drive_root", val);
++
+   /* Initialize the prefix.  */
+   grub_env_set ("prefix", make_install_device ());
+ }
+
+
+Results:
+
+PC: grub_boot_drive=0x9f, but INT13 Extensions reported for 0x9f
+
+VMware: grub_boot_drive=0x9f
+
+VirtualPC: grub_boot_drive=0xef
+
+VirtualBox: grub_boot_drive=0xe0
+
+GRUB_MOD_INIT(biosdisk) detects INT13 Extensions for 0x9f on the real 
+PC, therefore "(cd0)" does not appear in "ls" output.
+Nevertheless, access to (cd0) and everthing else works as expected due 
+to the default setting of
+biosdisk.c::cd_start = 0x9f.
+
+But this won't work with any other setting of 
+GRUB_BIOSDISK_MACHINE_CDROM_START.
+
+
+Conclusions:
+- I like standards, because there are so many to choose from :-)
+- We probably should discuss boot CD drive detection in a new thread.
+- A floppy emulation rescue CD as a last resort makes sense ;-)
+
+Christian
+
 
 
