@@ -1,51 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JNpZH-00071S-9L
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 08:16:31 -0500
+	id 1JNrqo-0003Qj-6v
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2008 10:42:46 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JNpZE-0006yy-Ot
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 08:16:28 -0500
+	id 1JNrqm-0003Pe-4m
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 10:42:44 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JNpZC-0006wp-VB
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 08:16:28 -0500
+	id 1JNrqh-0003Oc-9T
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 10:42:43 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JNpZC-0006wZ-L7
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 08:16:26 -0500
-Received: from flatline.sindominio.net ([82.144.4.26])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1JNpZB-0003OX-Ip
-	for grub-devel@gnu.org; Sat, 09 Feb 2008 08:16:26 -0500
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id 2F191A0D5904
-	for <grub-devel@gnu.org>; Sat,  9 Feb 2008 14:16:19 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id ESADHBSrNxi6 for <grub-devel@gnu.org>;
-	Sat,  9 Feb 2008 14:16:16 +0100 (CET)
-Received: from nubol.oskuro.net (17.pool85-52-167.static.orange.es
-	[85.52.167.17])
-	by flatline.sindominio.net (Postfix) with ESMTP id BFAE8A0D58CB
-	for <grub-devel@gnu.org>; Sat,  9 Feb 2008 14:16:14 +0100 (CET)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id C3BEE3AE9FF; Sat,  9 Feb 2008 14:16:10 +0100 (CET)
-Date: Sat, 9 Feb 2008 14:16:10 +0100
-From: Jordi Mallach <jordi@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080209131610.GA26503@nubol.oskuro.net>
-References: <20080208212900.GA30078@thorin> <20080209001716.GA19605@thorin>
-	<20080209030205.GA12545@nubol.oskuro.net>
-	<20080209103042.GB20685@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <20080209103042.GB20685@thorin>
-Organization: SinDominio
-X-Operating-System: Debian GNU/Linux sid (Linux 2.6.24-1-686 i686)
-User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] manpages for everything
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JNrqh-0003OP-0d
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 10:42:39 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JNrqg-0003Sh-Nw
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 10:42:38 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JNrqZ-0000Zw-Av
+	for grub-devel@gnu.org; Sat, 09 Feb 2008 15:42:31 +0000
+Received: from crypt.ethx.net ([82.165.27.140])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sat, 09 Feb 2008 15:42:31 +0000
+Received: from sam by crypt.ethx.net with local (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sat, 09 Feb 2008 15:42:31 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Sam Morris <sam@robots.org.uk>
+Date: Sat, 9 Feb 2008 15:42:24 +0000 (UTC)
+Message-ID: <pan.2008.02.09.15.42.23@robots.org.uk>
+References: <1202409267.5010.2.camel@xerces> <20080208011029.GA4418@thorin>
+	<pan.2008.02.08.18.44.27@robots.org.uk> <20080208191539.GA24599@thorin>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: crypt.ethx.net
+User-Agent: Pan/0.132 (Waxed in Black)
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: [PATCH] tell the user why they are in rescue mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,51 +53,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2008 13:16:28 -0000
+X-List-Received-Date: Sat, 09 Feb 2008 15:42:44 -0000
 
-On Sat, Feb 09, 2008 at 11:30:42AM +0100, Robert Millan wrote:
-> >   desc=3D`$prefix/bin/$program --help | sed -n '2s/.*-- //p'`
-> >   $help2man -N -i debian/mangen.inc -s 1 -S FSF -n "$desc" $prefix/bi=
-n/$program >$program.1
-> Do we need $desc/-n ?  It looks like a workaround for a limitation in h=
-elp2man
-> (or for some oddness in mailutils output).
+On Fri, 08 Feb 2008 20:15:39 +0100, Robert Millan wrote:
 
-If I remember correctly, the default description in help2man manpages is
-a generic one, not useful at all.
+> On Fri, Feb 08, 2008 at 06:44:26PM +0000, Sam Morris wrote:
+>> 
+>> While that works, the output looks like this:
+>> 
+>>  Entering rescue mode...
+>>  error: out of disk
+>>  > _
+>> 
+>> Which does not present the information in the clearest possible way: it
+>> looks like the error happened in the rescue mode code, instead of the
+>> normal mode code.
+>> 
+>> Also, the error message could be lost if any of the code between the
+>> start of grub_enter_rescue_mode and its call to grub_print_error itself
+>> triggers an error.
+>> 
+>> For these reasons I think it's better to call grub_print_error from
+>> within grub_load_normal.
+> 
+> Agreed.  See attached patch.  Does this work as expected ?
 
-readmsg --help gives me:
-jordi@nubol:~$ readmsg --help
-Forma d'=FAs: readmsg [OPCI=D3...]
-GNU readmsg -- mostra missatges
+Yes, it works fine.
 
-I extract the "show messages part" from this and use it as the
-description.
+-- 
+Sam Morris
+http://robots.org.uk/
+ 
+PGP key id 1024D/5EA01078
+3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
 
-I now found a bug report: #368628. In short, I think we need this here
-too.
-
-> Btw, what will we need when we support l10n in those utils' --help outp=
-ut?  LANG=3DC
-> for English manpages, plus some logic to enable each other supported la=
-nguage?  Do
-> we have to take something into account right now?
-
-Not for now. When we do have utils translations, the tricky part will be
-assuring the --help output is translated, or it'll be of little use, or
-will be half in English, half translated, etc. So we'd have to make some
-kind of rule, like "only generate l10n'd manpages if the po is up to
-date and 100% translated".
-
-This, if we want to go with autogenerated manpages forever. If we'd use
-the autogenerated manpages as a base for manually maintained manpages,
-then we would use "po4a" to maintain translations of the original
-documents.
-
-Jordi
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
 
 
