@@ -1,48 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOGtO-00041S-CH
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 13:27:06 -0500
+	id 1JOI3R-00013k-PT
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 14:41:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOGtM-00041N-CT
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:27:04 -0500
+	id 1JOI3Q-00012O-Ar
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 14:41:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOGtK-00041B-R6
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:27:03 -0500
+	id 1JOI3P-000114-IW
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 14:41:31 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOGtK-000418-M6
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:27:02 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOI3P-00010s-EQ
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 14:41:31 -0500
+Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JOGtK-0001QB-9Q
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:27:02 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JOGtD-00009u-V8
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 18:26:55 +0000
-Received: from adsl-69-234-204-125.dsl.irvnca.pacbell.net ([69.234.204.125])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 18:26:55 +0000
-Received: from wa1ter by adsl-69-234-204-125.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 18:26:55 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: walt <wa1ter@myrealbox.com>
-Date: Sun, 10 Feb 2008 10:27:35 -0800
-Organization: none
-Message-ID: <fonfl2$kj5$1@ger.gmane.org>
-References: <ca0f59980802091041g7971cffeq74083b91bb229c5e@mail.gmail.com>	<fol7j5$481$1@ger.gmane.org>
-	<ca0f59980802092133k7e02406et94f7daf26df44367@mail.gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-204-125.dsl.irvnca.pacbell.net
-User-Agent: Thunderbird 3.0a1pre (X11/2008021007)
-In-Reply-To: <ca0f59980802092133k7e02406et94f7daf26df44367@mail.gmail.com>
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] a.out support for multiboot and freebsd
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JOI3P-0007ER-9Z
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 14:41:31 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JOI3K-0003Zd-1s
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 20:41:30 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JOI1E-0005ow-K2
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 20:39:16 +0100
+Date: Sun, 10 Feb 2008 20:39:16 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080210193916.GA22265@thorin>
+References: <20080210131656.GA4168@thorin>
+	<47AF0282.4000307@isaac.cedarswampstudios.org>
+	<20080210152226.GB7404@thorin>
+	<47AF293F.8070804@isaac.cedarswampstudios.org>
+	<20080210170026.GA12941@thorin>
+	<47AF3BD2.6060305@isaac.cedarswampstudios.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <47AF3BD2.6060305@isaac.cedarswampstudios.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] read --echo=[yes|no|wildcard]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,40 +56,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 18:27:04 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 19:41:32 -0000
 
-Bean wrote:
-> On Feb 10, 2008 5:57 AM, walt<wa1ter@myrealbox.com>  wrote:
->> Bean wrote:
->>> Hi,
->>>
->>> This patch add a.out support for multiboot. It also support the boot2
->>> loader (a.out format) of freebsd:
->>>
->>> set root=(hd0,0,a)
->>> aout_freebsd /boot/loader
->>> boot
->>>
-> ...
-> i'm using the web interface to send patch, maybe it cause some
-> problem. here is the raw diff file, it should be fine.
+On Sun, Feb 10, 2008 at 01:00:50PM -0500, Isaac Dupree wrote:
+> anyway if a hash is used that takes (by design) around one second on the 
+> machine (e.g. sha256 repeated thousands? millions? of times), then I 
+> suppose the time taken to erase the memory used by GRUB would be trivial 
+> in comparison, assuming(rightly or wrongly) a good implementation...
 
-Yes, the patch is perfect this time, thanks.  I'm still seeing
-two (small?) problems with aout /boot/loader.
+The problem is not time, it's just to find the right way to do it.
 
-The FreeBSD loader has a variable 'currdev' that is not being
-set correctly.  'currdev' must point to the partition containing
-/boot/kernel, otherwise loader will say "can't load 'kernel'".
-If I use the loader interactive shell to set currdev to the
-correct partition then it will boot the kernel correctly.
+-- 
+Robert Millan
 
-Well, almost correctly :o)  The second problem is that once the
-kernel starts running, the console never shows the normal dmesg
-messages.  I thought the kernel had died or rebooted until I saw
-the normal login prompt finally appear.  Is this maybe some setting
-for the console that I can change in grub2 before starting loader?
-
-Thanks for all your time and help with this!
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
