@@ -1,40 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOIFK-00084y-Ij
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 14:53:50 -0500
+	id 1JOILg-0007C0-Bh
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 15:00:24 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOIFI-00082s-T0
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 14:53:48 -0500
+	id 1JOILe-00079F-G8
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:00:22 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOIFI-000825-Aa
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 14:53:48 -0500
+	id 1JOILd-00077L-28
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:00:22 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOIFI-00081o-3p
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 14:53:48 -0500
-Received: from bigbox.boeglin.org ([88.191.20.48])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOILc-000778-Nw
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:00:20 -0500
+Received: from mute.marlboro.edu ([206.192.68.75])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex@boeglin.org>) id 1JOIFH-0001XA-PE
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 14:53:48 -0500
-Received: by bigbox.boeglin.org (Postfix, from userid 1000)
-	id 919AC94097; Sun, 10 Feb 2008 20:54:08 +0100 (CET)
-Date: Sun, 10 Feb 2008 20:54:08 +0100
-From: Alexandre Boeglin <alex@boeglin.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080210195408.GB1165@boeglin.org>
-References: <20071103230631.GA2875@boeglin.org> <87hcjuhzo8.fsf@xs4all.nl>
-	<20071118181403.GA11941@boeglin.org>
-	<20080123114331.GA27060@thorin>
-	<20080205213929.GB21086@boeglin.org>
-	<20080205221023.GA30724@thorin>
-	<20080210163727.GA32575@boeglin.org>
-	<20080210165612.GA12707@thorin>
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1JOILc-0002oO-HU
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:00:20 -0500
+Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
+	by mute.marlboro.edu (Postfix) with ESMTP id 7D60E1F9257
+	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 15:00:14 -0500 (EST)
+Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
+	by akbar.marlboro.edu (Postfix) with ESMTP id 7A29311E55D
+	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 15:00:14 -0500 (EST)
+Received: from [10.1.4.164] (mdhcp164.marlboro.edu [10.1.4.164])
+	by xyz.marlboro.edu (Postfix) with ESMTP id B28B43AC3AC
+	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 16:03:10 -0500 (EST)
+Message-ID: <47AF57DF.1000306@isaac.cedarswampstudios.org>
+Date: Sun, 10 Feb 2008 15:00:31 -0500
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.6 (X11/20071022)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <20080210165612.GA12707@thorin>
-User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Generic halt and reboot commands (was: Re: grub2 efi patches)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080210131656.GA4168@thorin>	<47AF0282.4000307@isaac.cedarswampstudios.org>	<20080210152226.GB7404@thorin>	<47AF293F.8070804@isaac.cedarswampstudios.org>	<20080210170026.GA12941@thorin>	<47AF3BD2.6060305@isaac.cedarswampstudios.org>
+	<20080210193916.GA22265@thorin>
+In-Reply-To: <20080210193916.GA22265@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Marlboro-MailScanner: Found to be clean, clean
+X-Marlboro-MailScanner-From: id@isaac.cedarswampstudios.org
+X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
+	for more information
+X-Marlboro-SpamCheck: not spam (whitelisted), SpamAssassin (not cached,
+	score=-4.399, required 6, autolearn=not spam, ALL_TRUSTED -1.80,
+	BAYES_00 -2.60)
+X-MailScanner-From: id@isaac.cedarswampstudios.org
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: [PATCH] read --echo=[yes|no|wildcard]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,159 +56,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 19:53:49 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 20:00:22 -0000
 
-Le dim 10 f=E9v 2008 =E0 17:56:12 +0100, Robert Millan a =E9crit :
-> On Sun, Feb 10, 2008 at 05:37:27PM +0100, Alexandre Boeglin wrote:
-> >=20
-> > * commands/halt.c: ... to here.
-> >   Add some precompiler directive to include the correct header for ea=
-ch
-> >   machine.
->=20
-> Can we simplify this?  Since grub_halt() is put in kernel anyway, why n=
-ot
-> always export it from kernel.h ?
+Robert Millan wrote:
+> On Sun, Feb 10, 2008 at 01:00:50PM -0500, Isaac Dupree wrote:
+>> anyway if a hash is used that takes (by design) around one second on the 
+>> machine (e.g. sha256 repeated thousands? millions? of times), then I 
+>> suppose the time taken to erase the memory used by GRUB would be trivial 
+>> in comparison, assuming(rightly or wrongly) a good implementation...
+> 
+> The problem is not time, it's just to find the right way to do it.
 
-Well, efi, for instance, is not machine dependant, and so the header is n=
-ot
-located in include/grub/i386/efi but in include/grub/efi
+yeah. probably involves thinking about GRUB's allocation and 
+deallocation mechanisms, which I don't know anything about and don't 
+have time to investigate :-/
 
-> Also, could you provide the diff after you have issued
-> "mv commands/ieee1275/halt.c commands/halt.c" or so?  That will make it=
- much
-> easier to read than comparing files by hand.
-
-Ok, here are the diffs.
-
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
---- grub2_commit/commands/ieee1275/halt.c       2007-07-22 01:32:19.00000=
-0000 +0200
-+++ grub2_clean/commands/halt.c 2008-02-10 17:07:47.847689750 +0100
-@@ -19,8 +19,13 @@
-=20
- #include <grub/normal.h>
- #include <grub/dl.h>
--#include <grub/misc.h>
-+#include <grub/machine/machine.h>
-+
-+#ifdef GRUB_MACHINE_IEEE1275
- #include <grub/machine/kernel.h>
-+#elif defined GRUB_MACHINE_EFI
-+#include <grub/efi/efi.h>
-+#endif
-=20
- static grub_err_t
- grub_cmd_halt (struct grub_arg_list *state __attribute__ ((unused)),
-@@ -32,7 +37,7 @@ grub_cmd_halt (struct grub_arg_list *sta
- }
-=20
-=20
-
--GRUB_MOD_INIT(ieee1275_halt)
-+GRUB_MOD_INIT(halt)
- {
-   (void)mod;                   /* To stop warning. */
-   grub_register_command ("halt", grub_cmd_halt, GRUB_COMMAND_FLAG_BOTH,
-@@ -40,7 +45,7 @@ GRUB_MOD_INIT(ieee1275_halt)
-                         " work on all firmware.", 0);
- }
-=20
--GRUB_MOD_FINI(ieee1275_halt)
-+GRUB_MOD_FINI(halt)
- {
-   grub_unregister_command ("halt");
- }
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
---- grub2_commit/commands/ieee1275/reboot.c     2007-07-22 01:32:20.00000=
-0000 +0200
-+++ grub2_clean/commands/reboot.c       2008-02-10 17:04:14.486355500 +01=
-00
-@@ -19,8 +19,16 @@
-=20
- #include <grub/normal.h>
- #include <grub/dl.h>
--#include <grub/misc.h>
-+#include <grub/machine/machine.h>
-+
-+#ifdef GRUB_MACHINE_IEEE1275
- #include <grub/machine/kernel.h>
-+#elif defined GRUB_MACHINE_EFI
-+#include <grub/efi/efi.h>
-+#elif defined GRUB_MACHINE_PCBIOS
-+#include <grub/machine/init.h>
-+#endif
-+
-=20
- static grub_err_t
- grub_cmd_reboot (struct grub_arg_list *state __attribute__ ((unused)),
-@@ -32,14 +40,14 @@ grub_cmd_reboot (struct grub_arg_list *s
- }
-=20
-=20
-
--GRUB_MOD_INIT(ieee1275_reboot)
-+GRUB_MOD_INIT(reboot)
- {
-   (void)mod;                   /* To stop warning. */
-   grub_register_command ("reboot", grub_cmd_reboot, GRUB_COMMAND_FLAG_BO=
-TH,
-                         "reboot", "Reboot the computer", 0);
- }
-=20
--GRUB_MOD_FINI(ieee1275_reboot)
-+GRUB_MOD_FINI(reboot)
- {
-   grub_unregister_command ("reboot");
- }
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
---- grub2_commit/commands/i386/pc/reboot.c      2007-07-22 01:32:19.00000=
-0000 +0200
-+++ grub2_clean/commands/reboot.c       2008-02-10 17:04:14.486355500 +01=
-00
-@@ -19,20 +19,26 @@
-=20
- #include <grub/normal.h>
- #include <grub/dl.h>
--#include <grub/arg.h>
-+#include <grub/machine/machine.h>
-+
-+#ifdef GRUB_MACHINE_IEEE1275
-+#include <grub/machine/kernel.h>
-+#elif defined GRUB_MACHINE_EFI
-+#include <grub/efi/efi.h>
-+#elif defined GRUB_MACHINE_PCBIOS
- #include <grub/machine/init.h>
-+#endif
-+
-=20
- static grub_err_t
- grub_cmd_reboot (struct grub_arg_list *state __attribute__ ((unused)),
-                 int argc __attribute__ ((unused)),
-                 char **args __attribute__ ((unused)))
--
- {
-   grub_reboot ();
-   return 0;
- }
-=20
--
-=20
-
- GRUB_MOD_INIT(reboot)
- {
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D
+-Isaac
 
 
