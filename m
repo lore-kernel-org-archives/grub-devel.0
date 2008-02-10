@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOB7G-0001aQ-FY
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:02 -0500
+	id 1JOB7k-0002Fg-SL
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:32 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOB7E-0001Xk-Fa
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:00 -0500
+	id 1JOB7j-0002EU-T4
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:31 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOB7C-0001V0-QD
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:00 -0500
+	id 1JOB7i-0002Cw-T5
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:31 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOB7C-0001Ub-FK
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:16:58 -0500
-Received: from ti-out-0910.google.com ([209.85.142.185])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOB7i-0002Ci-Na
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:30 -0500
+Received: from mailout01.sul.t-online.de ([194.25.134.80]
+	helo=mailout01.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JOB7C-0003jG-1g
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:16:58 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so184316tia.10
-	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 04:16:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=9QTT62N4nJ0jLeSK8H63uu3HhO0WcLLqMAo0V2LIen0=;
-	b=Fl0+PEsr8QwXLbg91RprPnt6XrywD+AuffPXmZdNVP4Cf28MhvIKO0d0032nu4/4jx6Yj7SDy/y5P1jaozhRDY4qH1nNsLj362N1xOaio+qbESuzwop3tuj1IKCczBAWc4rG+16n05UHLJptt0ZvFt6soLuzusXGoy1sbBxsdso=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=X98crKnctrxMojkB/k2pp1EULPHKkdFrv9R64EZq8hG7d+DHejmLXGC6xF4Ui2R9JGugR2X0N92vl/7DBcMCwkkYHS5hOv9tBDCGyz9gysUWxO0a2TSD9BN1S+pidwLS8G3h+1T3vdMBoA/fF/sbWel8ciecke31DbFUL0CpikM=
-Received: by 10.110.28.2 with SMTP id b2mr7925368tib.39.1202645815369;
-	Sun, 10 Feb 2008 04:16:55 -0800 (PST)
-Received: by 10.110.62.19 with HTTP; Sun, 10 Feb 2008 04:16:55 -0800 (PST)
-Message-ID: <ca0f59980802100416p23113e54u3873d274b32bfa5e@mail.gmail.com>
-Date: Sun, 10 Feb 2008 20:16:55 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080210121017.GB1828@thorin>
+	(envelope-from <Christian.Franke@t-online.de>) id 1JOB7i-0003pK-Da
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:30 -0500
+Received: from fwd29.aul.t-online.de by mailout01.sul.t-online.com with smtp 
+	id 1JOB7g-0000LI-00; Sun, 10 Feb 2008 13:17:28 +0100
+Received: from [10.3.2.2]
+	(bjkh6wZbQhFMOX74SBRIFFZ+2yNXZLd3yHSuMFHHax83sMgG+8JjPTkMysG+oD4we8@[217.235.212.46])
+	by fwd29.aul.t-online.de
+	with esmtp id 1JOB7Z-20p6Rs0; Sun, 10 Feb 2008 13:17:21 +0100
+Message-ID: <47AEEB52.7@t-online.de>
+Date: Sun, 10 Feb 2008 13:17:22 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <47ACA35C.6080803@t-online.de>
+	<20080208191743.GB24599@thorin>	<47ACD19B.8040702@t-online.de>
+	<20080208224510.GB12839@thorin>	<ca0f59980802090356i2bcacd4ch91931f9e8d61b567@mail.gmail.com>	<47ADDA78.5020602@t-online.de>
+	<ca0f59980802090915w14eb069sae94f9ae0880d413@mail.gmail.com>
+In-Reply-To: <ca0f59980802090915w14eb069sae94f9ae0880d413@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <20080209211552.GA9582@thorin>
-	<ca0f59980802100155l32db655l24c96c096402ced2@mail.gmail.com>
-	<20080210121017.GB1828@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: parser eats '=' after variable names
+X-ID: bjkh6wZbQhFMOX74SBRIFFZ+2yNXZLd3yHSuMFHHax83sMgG+8JjPTkMysG+oD4we8
+X-TOI-MSGID: 9d5be29d-3e65-4b47-9541-2b8e3ad91df7
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Create floppy emulation boot CD with grub-mkimage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,41 +51,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 12:17:00 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 12:17:32 -0000
 
-On Feb 10, 2008 8:10 PM, Robert Millan <rmh@aybabtu.com> wrote:
+Bean wrote:
+> On Feb 10, 2008 12:53 AM, Christian Franke <...> wrote:
+>   
+>> ...
+>> Results:
+>>
+>> PC: grub_boot_drive=0x9f, but INT13 Extensions reported for 0x9f
+>>
+>> VMware: grub_boot_drive=0x9f
+>>
+>> VirtualPC: grub_boot_drive=0xef
+>>
+>> VirtualBox: grub_boot_drive=0xe0
+>>
+>> GRUB_MOD_INIT(biosdisk) detects INT13 Extensions for 0x9f on the real
+>> PC, therefore "(cd0)" does not appear in "ls" output.
+>> Nevertheless, access to (cd0) and everthing else works as expected due
+>> to the default setting of
+>> biosdisk.c::cd_start = 0x9f.
+>>
+>> ...
+>>     
 >
-> On Sun, Feb 10, 2008 at 05:55:25PM +0800, Bean wrote:
-> > On Feb 10, 2008 5:15 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> > >
-> > > It seems that the parser eats the extra '=' when used after a variable
-> > > evaluation:
-> > >
-> > > grub> set a=a
-> > > grub> echo $a
-> > > a
-> > > grub> echo $a=
-> > >
-> > > grub>
-> > >
-> > > This breaks e.g. variable comparison via "test $a=b".  Does someone have an
-> > > idea on how to fix it?  I assume it involves the bison stuff which is highly
-> > > confusing to me... :-/
-> >
-> > This problem is caused by the lexer, the token is broken when a
-> > variable is found. so $a will be a token, and =b will be another one.
-> > I have written a patch some time ago, it works by constructing a
-> > GRUB_PARSER_TOKEN_VAR inside grub_script_yylex2, and return it to the
-> > parser.
+> I don't know which drive to start scanning for cdrom. 0x9F means at
+> most 31 hard drives, i think it's fine for the most time.
 >
-> Ah, I thought all your lexer changes had been committed.  Do you remember
-> the mail subject?
+>   
 
-The parser part have been committed, but the lexer part is not. the
-patch is very old, i think it can't be applied directly.
+Agree.
+
+Sorry, my info was wrong, it should read:
+
+PC: Reports INT13 Extensions *not* available for drive 0x9f.
+
+All VMs: INT13 Extensions available for grub_boot_drive.
 
 
--- 
-Bean
+CD device scanning fails if BIOS reports no INT13 Extensions for the 
+boot CD drive. I will post a patch in a new thread.
+Please apply your init.c "(cd0" patch also, as it is necessary if 
+grub_boot_drive is not equal to ..._CDROM_START.
+
+Christian
+
 
 
