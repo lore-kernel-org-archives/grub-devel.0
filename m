@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOB6r-0000z3-UP
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 07:16:37 -0500
+	id 1JOB7G-0001aQ-FY
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:02 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOB6q-0000wN-Ia
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:16:36 -0500
+	id 1JOB7E-0001Xk-Fa
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:00 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOB6o-0000sZ-Ki
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:16:35 -0500
+	id 1JOB7C-0001V0-QD
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:17:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOB6o-0000sH-GB
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:16:34 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JOB6o-0003eW-5f
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:16:34 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JOB6l-0002pP-Ic
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:16:33 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JOB4q-0000au-0U
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:14:32 +0100
-Date: Sun, 10 Feb 2008 13:14:32 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080210121431.GE1828@thorin>
-References: <200802100759.38456.okuji@enbug.org> <47AEC359.5070801@nic.fi>
-	<200802101124.40494.okuji@enbug.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOB7C-0001Ub-FK
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:16:58 -0500
+Received: from ti-out-0910.google.com ([209.85.142.185])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JOB7C-0003jG-1g
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:16:58 -0500
+Received: by ti-out-0910.google.com with SMTP id a20so184316tia.10
+	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 04:16:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=9QTT62N4nJ0jLeSK8H63uu3HhO0WcLLqMAo0V2LIen0=;
+	b=Fl0+PEsr8QwXLbg91RprPnt6XrywD+AuffPXmZdNVP4Cf28MhvIKO0d0032nu4/4jx6Yj7SDy/y5P1jaozhRDY4qH1nNsLj362N1xOaio+qbESuzwop3tuj1IKCczBAWc4rG+16n05UHLJptt0ZvFt6soLuzusXGoy1sbBxsdso=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=X98crKnctrxMojkB/k2pp1EULPHKkdFrv9R64EZq8hG7d+DHejmLXGC6xF4Ui2R9JGugR2X0N92vl/7DBcMCwkkYHS5hOv9tBDCGyz9gysUWxO0a2TSD9BN1S+pidwLS8G3h+1T3vdMBoA/fF/sbWel8ciecke31DbFUL0CpikM=
+Received: by 10.110.28.2 with SMTP id b2mr7925368tib.39.1202645815369;
+	Sun, 10 Feb 2008 04:16:55 -0800 (PST)
+Received: by 10.110.62.19 with HTTP; Sun, 10 Feb 2008 04:16:55 -0800 (PST)
+Message-ID: <ca0f59980802100416p23113e54u3873d274b32bfa5e@mail.gmail.com>
+Date: Sun, 10 Feb 2008 20:16:55 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080210121017.GB1828@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <200802101124.40494.okuji@enbug.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: help-grub
+References: <20080209211552.GA9582@thorin>
+	<ca0f59980802100155l32db655l24c96c096402ced2@mail.gmail.com>
+	<20080210121017.GB1828@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: parser eats '=' after variable names
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,22 +52,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 12:16:36 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 12:17:00 -0000
 
-On Sun, Feb 10, 2008 at 11:24:40AM +0100, Yoshinori K. Okuji wrote:
-> > Was it intentional to not have reply-to set?
-> 
-> Yes. help-grub is not a member-only list, as well as bug-grub, so it is better 
-> to reply to all.
+On Feb 10, 2008 8:10 PM, Robert Millan <rmh@aybabtu.com> wrote:
+>
+> On Sun, Feb 10, 2008 at 05:55:25PM +0800, Bean wrote:
+> > On Feb 10, 2008 5:15 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> > >
+> > > It seems that the parser eats the extra '=' when used after a variable
+> > > evaluation:
+> > >
+> > > grub> set a=a
+> > > grub> echo $a
+> > > a
+> > > grub> echo $a=
+> > >
+> > > grub>
+> > >
+> > > This breaks e.g. variable comparison via "test $a=b".  Does someone have an
+> > > idea on how to fix it?  I assume it involves the bison stuff which is highly
+> > > confusing to me... :-/
+> >
+> > This problem is caused by the lexer, the token is broken when a
+> > variable is found. so $a will be a token, and =b will be another one.
+> > I have written a patch some time ago, it works by constructing a
+> > GRUB_PARSER_TOKEN_VAR inside grub_script_yylex2, and return it to the
+> > parser.
+>
+> Ah, I thought all your lexer changes had been committed.  Do you remember
+> the mail subject?
 
-IIRC the last time you explained why using reply-to, you also mentioned
-prevention of private replies from users as a reason.
+The parser part have been committed, but the lexer part is not. the
+patch is very old, i think it can't be applied directly.
+
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Bean
 
 
