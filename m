@@ -1,49 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOIj3-00089r-MH
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 15:24:33 -0500
+	id 1JOJ7V-0006Xj-SN
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 15:49:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOIj2-00089l-FX
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:24:32 -0500
+	id 1JOJ7T-0006XT-Hi
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:49:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOIj1-00089U-JS
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:24:31 -0500
+	id 1JOJ7S-0006XD-Ev
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:49:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOIj1-00089R-Es
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:24:31 -0500
-Received: from mute.marlboro.edu ([206.192.68.75])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <id@isaac.cedarswampstudios.org>) id 1JOIj1-0007iw-ER
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:24:31 -0500
-Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
-	by mute.marlboro.edu (Postfix) with ESMTP id A42861F936D
-	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 15:24:24 -0500 (EST)
-Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
-	by akbar.marlboro.edu (Postfix) with ESMTP id 9FDA011E55D
-	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 15:24:24 -0500 (EST)
-Received: from [10.1.4.164] (mdhcp164.marlboro.edu [10.1.4.164])
-	by xyz.marlboro.edu (Postfix) with ESMTP id 1561C3AC12C
-	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 16:27:22 -0500 (EST)
-Message-ID: <47AF5D8B.1000000@isaac.cedarswampstudios.org>
-Date: Sun, 10 Feb 2008 15:24:43 -0500
-From: Isaac Dupree <id@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.6 (X11/20071022)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOJ7S-0006XA-8M
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:49:46 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JOJ7S-00043M-4o
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:49:46 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JOJ7L-0003gq-4P
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 21:49:40 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JOJ5O-0001JP-Af
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 21:47:38 +0100
+Date: Sun, 10 Feb 2008 21:47:38 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080208161855.GA19377@thorin>	<200802100810.13574.okuji@enbug.org>
-	<20080210125533.GF1828@thorin> <200802102107.27787.okuji@enbug.org>
-In-Reply-To: <200802102107.27787.okuji@enbug.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Marlboro-MailScanner: Found to be clean, clean
-X-Marlboro-MailScanner-From: id@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
-	for more information
-X-Marlboro-SpamCheck: not spam (whitelisted), SpamAssassin (not cached,
-	score=-4.399, required 6, autolearn=not spam, ALL_TRUSTED -1.80,
-	BAYES_00 -2.60)
-X-MailScanner-From: id@isaac.cedarswampstudios.org
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] if timeout is set to zero, don't bother drawing the menu
+Message-ID: <20080210204738.GA4916@thorin>
+References: <20080210131656.GA4168@thorin>
+	<47AF0282.4000307@isaac.cedarswampstudios.org>
+	<20080210152226.GB7404@thorin>
+	<47AF293F.8070804@isaac.cedarswampstudios.org>
+	<20080210170026.GA12941@thorin>
+	<47AF3BD2.6060305@isaac.cedarswampstudios.org>
+	<20080210193916.GA22265@thorin>
+	<47AF57DF.1000306@isaac.cedarswampstudios.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="HcAYCG3uE/tztfnV"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <47AF57DF.1000306@isaac.cedarswampstudios.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] erase variable data on user unset
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,36 +58,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 20:24:32 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 20:49:47 -0000
 
-Yoshinori K. Okuji wrote:
-> On Sunday 10 February 2008 13:55, Robert Millan wrote:
->> We could make the behaviour be, that if ESC is pressed at any time before
->> an input line is completed, the operation is aborted, read returns
->> non-zero, and it doesn't save the line to any variable.  What do you think?
+
+--HcAYCG3uE/tztfnV
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+
+On Sun, Feb 10, 2008 at 03:00:31PM -0500, Isaac Dupree wrote:
+> Robert Millan wrote:
+> >On Sun, Feb 10, 2008 at 01:00:50PM -0500, Isaac Dupree wrote:
+> >>anyway if a hash is used that takes (by design) around one second on the 
+> >>machine (e.g. sha256 repeated thousands? millions? of times), then I 
+> >>suppose the time taken to erase the memory used by GRUB would be trivial 
+> >>in comparison, assuming(rightly or wrongly) a good implementation...
+> >
+> >The problem is not time, it's just to find the right way to do it.
 > 
-> Not bad. :)
+> yeah. probably involves thinking about GRUB's allocation and 
+> deallocation mechanisms, which I don't know anything about and don't 
+> have time to investigate :-/
 
-:)
+This should address your concern.  As to why I propose to put this in unset
+command rather than kernel, since GRUB itself doesn't have any mechanisms
+where a variable would contain sensible information, I think it's better to
+protect user variables only.
 
->>> In GRUB Legacy, the hidden menu uses ESC, because if it uses ENTER, and
->>> the user pushes ENTER too long, and a key repeat occurs, then the first
->>> item may be selected quick as a flash. But we could avoid this problem by
->>> vacuuming all inputs before showing a menu, so it might be acceptable to
->>> use ENTER instead.
->> This is still error-prone.  Even if you vacuum the input buffer, we still
->> have a race between user unholding ENTER and GRUB showing the menu. 
->> Vacuuming the buffer just gives us more time, but doesn't garantee good
->> results.
-> 
-> Sure, but I think it would be good enough in reality.
+-- 
+Robert Millan
 
-most realities.  Probably it will bite someone some day.
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
-A 1/10th second delay or so after display before listening for input 
-might reduce the chances of that, though increase the very same chances 
-of the enter-press for the menu being intentional but dropped.
+--HcAYCG3uE/tztfnV
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="unset.diff"
 
--Isaac
+2008-02-10  Robert Millan  <rmh@aybabtu.com>
+
+	* normal/command.c (unset_command): Erase the contents of the variable
+	we're about to unset, before actually unsetting it.
+
+diff -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/normal/command.c ./normal/command.c
+--- ../grub2/normal/command.c	2007-07-22 01:32:29.000000000 +0200
++++ ./normal/command.c	2008-02-10 21:42:44.000000000 +0100
+@@ -274,10 +274,19 @@ static grub_err_t
+ unset_command (struct grub_arg_list *state __attribute__ ((unused)),
+ 	       int argc, char **args)
+ {
++  char *value;
++
+   if (argc < 1)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT,
+ 		       "no environment variable specified");
+ 
++  value = grub_env_get (args[0]);
++
++  /* Users may store sensitive information in their variables (e.g. passwords),
++     so erase its content here when they choose to unset them.  */
++  if (value)
++    grub_memset (value, 0, grub_strlen (value));
++
+   grub_env_unset (args[0]);
+   return 0;
+ }
+
+--HcAYCG3uE/tztfnV--
 
 
