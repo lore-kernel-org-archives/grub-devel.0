@@ -1,39 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOBkL-0005pH-A3
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 07:57:25 -0500
+	id 1JOBy6-0001xm-QM
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 08:11:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOBkI-0005oD-Ct
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:57:22 -0500
+	id 1JOBy5-0001wM-69
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 08:11:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOBkH-0005nc-Bp
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:57:21 -0500
+	id 1JOBy0-0001uv-Ef
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 08:11:36 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOBkH-0005nV-6H
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:57:21 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOBy0-0001ul-9l
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 08:11:32 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JOBkG-00035F-M4
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 07:57:20 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JOBxz-00075c-RU
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 08:11:32 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JOBkD-0002uD-Rm
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:57:19 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JOBxv-0002v7-TS
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 14:11:31 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JOBiX-0000uR-B4
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:55:33 +0100
-Date: Sun, 10 Feb 2008 13:55:33 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JOBwC-00011P-4a
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 14:09:40 +0100
+Date: Sun, 10 Feb 2008 14:09:40 +0100
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080210125533.GF1828@thorin>
-References: <20080208161855.GA19377@thorin>
-	<200802092103.09542.okuji@enbug.org>
-	<20080209220901.GC25086@thorin>
-	<200802100810.13574.okuji@enbug.org>
+To: grub-devel@gnu.org
+Message-ID: <20080210130940.GA3879@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/mixed; boundary="7AUc2qLy4jB3hD7Z"
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <200802100810.13574.okuji@enbug.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,7 +36,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] if timeout is set to zero, don't bother drawing the menu
+Subject: [PATCH] implement menu_lock
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,71 +49,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 12:57:22 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 13:11:37 -0000
 
-On Sun, Feb 10, 2008 at 08:10:13AM +0100, Yoshinori K. Okuji wrote:
-> On Saturday 09 February 2008 23:09, Robert Millan wrote:
-> > On Sat, Feb 09, 2008 at 09:03:09PM +0100, Yoshinori K. Okuji wrote:
-> > > On Friday 08 February 2008 17:18, Robert Millan wrote:
-> > > > Fixes an ugly result of setting timeout=0.
-> > > >
-> > > > When this is combined with the "sleep" patch I just sent, user can
-> > > > implement hiddenmenu-like functionality via scripting:
-> > > >
-> > > > echo -n "Press `ESC' to enter the menu... "
-> > > > if sleep -v -i 10 ; then
-> > > >   set timeout=10
-> > > > else
-> > > >   set timeout=0
-> > > > fi
-> > >
-> > > I think this is a bit strange. I don't think anybody expects that "sleep"
-> > > outputs a counter or is interrupted by a key input. It is too different
-> > > from POSIX's sleep.
-> > >
-> > > My preference is rather to extend "read". Bash's "read" accepts a timeout
-> > > and some other options.
-> >
-> > Ok, so you suggest:
-> >
-> >   read --timeout N --verbose --interruptible
-> >
-> >   ?
-> 
-> "read" exits when an input is passed by default, so "interruptible" sounds 
-> odd. Here, I think what you want is a behavior that "read" does not wait for 
-> ENTER, but reads immediately any character (or only ESC).
 
-We could make the behaviour be, that if ESC is pressed at any time before an
-input line is completed, the operation is aborted, read returns non-zero, and
-it doesn't save the line to any variable.  What do you think?
+--7AUc2qLy4jB3hD7Z
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-> In GRUB Legacy, the hidden menu uses ESC, because if it uses ENTER, and the 
-> user pushes ENTER too long, and a key repeat occurs, then the first item may 
-> be selected quick as a flash. But we could avoid this problem by vacuuming 
-> all inputs before showing a menu, so it might be acceptable to use ENTER 
-> instead.
 
-This is still error-prone.  Even if you vacuum the input buffer, we still have
-a race between user unholding ENTER and GRUB showing the menu.  Vacuuming the
-buffer just gives us more time, but doesn't garantee good results.
+Implement menu_lock.  This is a variable that locks the menu when set.
 
-> (Actually, this should be implemented, regardless of this issue, because some 
-> BIOSes may leave garbage in a key buffer. I don't remember if this has been 
-> done for GRUB 2.)
-
-You mean garbage is present when control is transfered to GRUB, or generated
-afterwards?  I assume the first, but then if any user input is attempted
-before removing the garbage, it may be corrupted.  So it should be done as
-early as possible, shouldn't it?  Perhaps in grub_console_init()?
-
-> To count down, I don't think it should be named "--verbose". For me, this is 
-> like "--print-timeout".
-
-Ok.
-
-I had another patch for read already, for an unrelated extension.  If you
-don't mind, I'll send that in first, since it's already implemented.
+It can be used by users to lock the menu, although there's no way to
+authenticate users for unlocking it, yet (but the procedure would be
+independant from this interface).
 
 -- 
 Robert Millan
@@ -126,5 +70,95 @@ Robert Millan
 <GPLv2> I know my rights; I want my phone call!
 <DRM> What use is a phone call… if you are unable to speak?
 (as seen on /.)
+
+--7AUc2qLy4jB3hD7Z
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="menu_lock.diff"
+
+2008-02-10  Robert Millan  <rmh@aybabtu.com>
+
+	* normal/misc.c (grub_normal_env_getint): New function.  Generic method
+	to obtain the integer value of an environment variable whose string
+	represents an integer.
+	* normal/menu.c (print_message): When `menu_lock' environment variable
+	is set to 1, tell user that editor and command-line are locked instead
+	of the hotkeys to access them.
+	(run_menu): When `menu_lock' environment variable is set to 1, disallow
+	access to editor or command-line.
+	(grub_menu_run): When processing an entry, say that we're "Processing"
+	it rather than "Booting" it, since user might setup entries to set or
+	unset menu_lock without booting an OS.
+
+diff -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/normal/menu.c ./normal/menu.c
+--- ../grub2/normal/menu.c	2008-02-09 12:23:50.000000000 +0100
++++ ./normal/menu.c	2008-02-09 22:17:38.000000000 +0100
+@@ -91,8 +91,15 @@ print_message (int nested, int edit)
+       Use the %C and %C keys to select which entry is highlighted.\n",
+ 		   (grub_uint32_t) GRUB_TERM_DISP_UP, (grub_uint32_t) GRUB_TERM_DISP_DOWN);
+       grub_printf ("\
+-      Press enter to boot the selected OS, \'e\' to edit the\n\
++      Press enter to boot the selected OS");
++
++      if (grub_normal_env_getint ("menu_lock") == 1)
++	grub_printf (                   ".  Access to command\n\
++      editor or command-line is currently locked.");
++      else
++	grub_printf (                   ", \'e\' to edit the\n\
+       commands before booting or \'c\' for a command-line.");
++
+       if (nested)
+ 	grub_printf ("\n\
+       ESC to return previous menu.");
+@@ -457,15 +464,21 @@ run_menu (grub_menu_t menu, int nested)
+ 	      break;
+ 	      
+ 	    case 'c':
++	      if (grub_normal_env_getint ("menu_lock") == 1)
++		break;
++
+ 	      grub_cmdline_run (1);
+ 	      goto refresh;
+ 
+ 	    case 'e':
+-		{
++	      if (grub_normal_env_getint ("menu_lock") == 1)
++		break;
++
++	        {
+ 		  grub_menu_entry_t e = get_entry (menu, first + offset);
+ 		  if (e)
+ 		    grub_menu_entry_run (e);
+-		}
++	        }
+ 	      goto refresh;
+ 	      
+ 	    default:
+@@ -511,7 +524,7 @@ grub_menu_run (grub_menu_t menu, int nes
+       grub_cls ();
+       grub_setcursor (1);
+ 
+-      grub_printf ("  Booting \'%s\'\n\n", e->title);
++      grub_printf ("  Processing \'%s\'\n\n", e->title);
+   
+       run_menu_entry (e);
+ 
+diff -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/normal/misc.c ./normal/misc.c
+--- ../grub2/normal/misc.c	2007-10-15 12:59:38.000000000 +0200
++++ ./normal/misc.c	2008-02-09 21:32:39.000000000 +0100
+@@ -73,3 +73,12 @@ grub_normal_print_device_info (const cha
+   grub_printf ("\n");
+   return grub_errno;
+ }
++
++int
++grub_normal_env_getint (char *name)
++{
++  char *value = grub_env_get (name);
++  if (! value)
++    return -1;
++  return grub_strtoul (value, 0, 10);
++}
+
+--7AUc2qLy4jB3hD7Z--
 
 
