@@ -1,33 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JO5Sf-0003oe-Ed
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 01:14:45 -0500
+	id 1JO5Uj-0005DG-MX
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 01:16:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JO5Sd-0003oH-7g
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:14:43 -0500
+	id 1JO5Uh-0005DB-My
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:16:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JO5Sb-0003nx-Nl
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:14:42 -0500
+	id 1JO5Ug-0005Bh-1W
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:16:51 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JO5Sb-0003np-Ju
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:14:41 -0500
-Received: from wa-out-1112.google.com ([209.85.146.183])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JO5Uf-0005BO-QA
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:16:49 -0500
+Received: from wa-out-1112.google.com ([209.85.146.179])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <shirishag75@gmail.com>) id 1JO5Sb-0008L2-B2
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:14:41 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so1301155wah.10
-	for <grub-devel@gnu.org>; Sat, 09 Feb 2008 22:14:40 -0800 (PST)
+	(envelope-from <shirishag75@gmail.com>) id 1JO5Uf-0000F3-DW
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:16:49 -0500
+Received: by wa-out-1112.google.com with SMTP id k34so1301783wah.10
+	for <grub-devel@gnu.org>; Sat, 09 Feb 2008 22:16:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=Ak82j/zEBqPmltroQkNPDUgbOoeWC5/O2FpWuFNExxk=;
-	b=l3V9Hf1sbVmbFpIjrUsVkVkuP+gtHzf5Xr/b0I1irLIlzFRNYiE17UFUV9aRqRgKeJQ2k8EvGBJKseVmfCoz18XtqksZJ37nY25QfgvUT3lqMBgWIV+SftamlNWEg9t14HreKIT52f5zGra3lsevzZicNaysFsxrnQrKtHkvO0g=
+	bh=wlSjQNAEZHi6M/IElwRkRJchT2c0EYXO3OsHYYZbCtI=;
+	b=XtZ5Uy3/csttRjebPZho4pdagp/m/XoGlkx3F7TbIpAk0XlrykMRLRu6NChysPk9YY6SeP5b+9dAtqlV11Ow3RCFCrwyi1kzz4KNSmSADwfayjPesPxNlf8iPrttjfnAK6FDJCpNvqlN1fM83B5jD/gU4emt91V/x40UZAz8IDM=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=W0ngJ36qi7MkdHEd3dte5NRZaBaCCo5/21WjFZsjC/5rL6bsQJEJrJKopDg5tFuce6+KRWtjRF6lDFviLQX7Xsw/Ebgs9Mh+KkQ3qhwxLvIfj+qWYUcoxT1Jfl7WEBTsaANqmOk0HLkGlq7CirE9L1hEfw1BQNKrrQhmJAMjScY=
-Received: by 10.142.239.11 with SMTP id m11mr7655038wfh.76.1202624080399;
-	Sat, 09 Feb 2008 22:14:40 -0800 (PST)
-Received: by 10.142.212.4 with HTTP; Sat, 9 Feb 2008 22:14:40 -0800 (PST)
-Message-ID: <511f47f50802092214j3fab3a97u568f6ac68642d03a@mail.gmail.com>
-Date: Sun, 10 Feb 2008 11:44:40 +0530
+	b=th0Dzq83S3uCGIbzPg8NtxXoEMFpfgkls1E0I1jfJBGypDHo7rTfOYZHXkzT6VCbdSqFNOQiKCUCGhMS5GmELX94ZZP3hPz35eJwi20q+4xaeiSb9X+AWwe43/58+JhnmqsBZEjg8XapQSKNXXGeNXv5bcP1o1YFk716zVPDFWc=
+Received: by 10.142.245.10 with SMTP id s10mr3179070wfh.156.1202624208460;
+	Sat, 09 Feb 2008 22:16:48 -0800 (PST)
+Received: by 10.142.212.4 with HTTP; Sat, 9 Feb 2008 22:16:48 -0800 (PST)
+Message-ID: <511f47f50802092216o13c28fdo5e50626806fb0378@mail.gmail.com>
+Date: Sun, 10 Feb 2008 11:46:48 +0530
 From: shirish <shirishag75@gmail.com>
 To: grub-devel@gnu.org
 MIME-Version: 1.0
@@ -48,12 +48,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 06:14:43 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 06:16:52 -0000
 
-Hi all,
-     Somebody has made a help-grub mailing list so users like me can
-get their queries asked & solved. I would request some of the whizzes
-to also subscribe to the same so queries can be solved.
+Damn , forgot the mailing list links & address to give.
+
+http://lists.gnu.org/mailman/listinfo/help-grub
+http://lists.gnu.org/archive/html/help-grub/
+
+Mailing list address :- help-grub@gnu.org
+
 -- 
           Regards,
           Shirish Agarwal
