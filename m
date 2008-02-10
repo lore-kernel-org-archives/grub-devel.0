@@ -1,49 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOILg-0007C0-Bh
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 15:00:24 -0500
+	id 1JOISd-0007D3-UL
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 15:07:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOILe-00079F-G8
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:00:22 -0500
+	id 1JOISb-0007CV-5Q
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:07:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOILd-00077L-28
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:00:22 -0500
+	id 1JOISZ-0007Bd-7t
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:07:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOILc-000778-Nw
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:00:20 -0500
-Received: from mute.marlboro.edu ([206.192.68.75])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOISZ-0007BT-1U
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:07:31 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <id@isaac.cedarswampstudios.org>) id 1JOILc-0002oO-HU
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:00:20 -0500
-Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
-	by mute.marlboro.edu (Postfix) with ESMTP id 7D60E1F9257
-	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 15:00:14 -0500 (EST)
-Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
-	by akbar.marlboro.edu (Postfix) with ESMTP id 7A29311E55D
-	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 15:00:14 -0500 (EST)
-Received: from [10.1.4.164] (mdhcp164.marlboro.edu [10.1.4.164])
-	by xyz.marlboro.edu (Postfix) with ESMTP id B28B43AC3AC
-	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 16:03:10 -0500 (EST)
-Message-ID: <47AF57DF.1000306@isaac.cedarswampstudios.org>
-Date: Sun, 10 Feb 2008 15:00:31 -0500
-From: Isaac Dupree <id@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.6 (X11/20071022)
-MIME-Version: 1.0
+	(envelope-from <okuji@enbug.org>) id 1JOISY-000465-Sk
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 15:07:31 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id CAD623EB24
+	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 21:14:45 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080210131656.GA4168@thorin>	<47AF0282.4000307@isaac.cedarswampstudios.org>	<20080210152226.GB7404@thorin>	<47AF293F.8070804@isaac.cedarswampstudios.org>	<20080210170026.GA12941@thorin>	<47AF3BD2.6060305@isaac.cedarswampstudios.org>
-	<20080210193916.GA22265@thorin>
-In-Reply-To: <20080210193916.GA22265@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Date: Sun, 10 Feb 2008 21:07:27 +0100
+User-Agent: KMail/1.9.4
+References: <20080208161855.GA19377@thorin>
+	<200802100810.13574.okuji@enbug.org> <20080210125533.GF1828@thorin>
+In-Reply-To: <20080210125533.GF1828@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Marlboro-MailScanner: Found to be clean, clean
-X-Marlboro-MailScanner-From: id@isaac.cedarswampstudios.org
-X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
-	for more information
-X-Marlboro-SpamCheck: not spam (whitelisted), SpamAssassin (not cached,
-	score=-4.399, required 6, autolearn=not spam, ALL_TRUSTED -1.80,
-	BAYES_00 -2.60)
-X-MailScanner-From: id@isaac.cedarswampstudios.org
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] read --echo=[yes|no|wildcard]
+Content-Disposition: inline
+Message-Id: <200802102107.27787.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] if timeout is set to zero, don't bother drawing the menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,21 +45,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 20:00:22 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 20:07:34 -0000
 
-Robert Millan wrote:
-> On Sun, Feb 10, 2008 at 01:00:50PM -0500, Isaac Dupree wrote:
->> anyway if a hash is used that takes (by design) around one second on the 
->> machine (e.g. sha256 repeated thousands? millions? of times), then I 
->> suppose the time taken to erase the memory used by GRUB would be trivial 
->> in comparison, assuming(rightly or wrongly) a good implementation...
-> 
-> The problem is not time, it's just to find the right way to do it.
+On Sunday 10 February 2008 13:55, Robert Millan wrote:
+> We could make the behaviour be, that if ESC is pressed at any time before
+> an input line is completed, the operation is aborted, read returns
+> non-zero, and it doesn't save the line to any variable.  What do you think?
 
-yeah. probably involves thinking about GRUB's allocation and 
-deallocation mechanisms, which I don't know anything about and don't 
-have time to investigate :-/
+Not bad. :)
 
--Isaac
+> > In GRUB Legacy, the hidden menu uses ESC, because if it uses ENTER, and
+> > the user pushes ENTER too long, and a key repeat occurs, then the first
+> > item may be selected quick as a flash. But we could avoid this problem by
+> > vacuuming all inputs before showing a menu, so it might be acceptable to
+> > use ENTER instead.
+>
+> This is still error-prone.  Even if you vacuum the input buffer, we still
+> have a race between user unholding ENTER and GRUB showing the menu. 
+> Vacuuming the buffer just gives us more time, but doesn't garantee good
+> results.
+
+Sure, but I think it would be good enough in reality.
+
+> > (Actually, this should be implemented, regardless of this issue, because
+> > some BIOSes may leave garbage in a key buffer. I don't remember if this
+> > has been done for GRUB 2.)
+>
+> You mean garbage is present when control is transfered to GRUB, or
+> generated afterwards?  I assume the first, but then if any user input is
+> attempted before removing the garbage, it may be corrupted.  So it should
+> be done as early as possible, shouldn't it?  Perhaps in
+> grub_console_init()?
+
+Maybe. Personally, I don't mind even if it is done at the startup.
+
+Okuji
 
 
