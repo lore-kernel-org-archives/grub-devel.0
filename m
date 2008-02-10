@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JO5Uj-0005DG-MX
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 01:16:54 -0500
+	id 1JO6AH-0001FJ-HK
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 01:59:49 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JO5Uh-0005DB-My
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:16:51 -0500
+	id 1JO6AD-0001Ah-P1
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:59:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JO5Ug-0005Bh-1W
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:16:51 -0500
+	id 1JO6AD-0001AH-7o
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:59:45 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JO5Uf-0005BO-QA
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:16:49 -0500
-Received: from wa-out-1112.google.com ([209.85.146.179])
+	by lists.gnu.org with esmtp (Exim 4.43)
+	id 1JO6AA-00014f-Dl; Sun, 10 Feb 2008 01:59:42 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <shirishag75@gmail.com>) id 1JO5Uf-0000F3-DW
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 01:16:49 -0500
-Received: by wa-out-1112.google.com with SMTP id k34so1301783wah.10
-	for <grub-devel@gnu.org>; Sat, 09 Feb 2008 22:16:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=wlSjQNAEZHi6M/IElwRkRJchT2c0EYXO3OsHYYZbCtI=;
-	b=XtZ5Uy3/csttRjebPZho4pdagp/m/XoGlkx3F7TbIpAk0XlrykMRLRu6NChysPk9YY6SeP5b+9dAtqlV11Ow3RCFCrwyi1kzz4KNSmSADwfayjPesPxNlf8iPrttjfnAK6FDJCpNvqlN1fM83B5jD/gU4emt91V/x40UZAz8IDM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=th0Dzq83S3uCGIbzPg8NtxXoEMFpfgkls1E0I1jfJBGypDHo7rTfOYZHXkzT6VCbdSqFNOQiKCUCGhMS5GmELX94ZZP3hPz35eJwi20q+4xaeiSb9X+AWwe43/58+JhnmqsBZEjg8XapQSKNXXGeNXv5bcP1o1YFk716zVPDFWc=
-Received: by 10.142.245.10 with SMTP id s10mr3179070wfh.156.1202624208460;
-	Sat, 09 Feb 2008 22:16:48 -0800 (PST)
-Received: by 10.142.212.4 with HTTP; Sat, 9 Feb 2008 22:16:48 -0800 (PST)
-Message-ID: <511f47f50802092216o13c28fdo5e50626806fb0378@mail.gmail.com>
-Date: Sun, 10 Feb 2008 11:46:48 +0530
-From: shirish <shirishag75@gmail.com>
-To: grub-devel@gnu.org
+	(envelope-from <okuji@enbug.org>)
+	id 1JO6AA-0005qJ-08; Sun, 10 Feb 2008 01:59:42 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 09A2D3EB24;
+	Sun, 10 Feb 2008 08:06:56 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 10 Feb 2008 07:59:37 +0100
+User-Agent: KMail/1.9.4
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+  charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [OT] A help-grub mailing is now there.
+Message-Id: <200802100759.38456.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: bug-grub@gnu.org
+Subject: help-grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,20 +43,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 06:16:52 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 06:59:45 -0000
 
-Damn , forgot the mailing list links & address to give.
+Hello,
+
+We have created a new mailing list specific to support requests: help-grub.=
+=20
+=46rom now on, if you need help on how to use GRUB, please post a message t=
+o=20
+help-grub instead of bug-grub or grub-devel.
 
 http://lists.gnu.org/mailman/listinfo/help-grub
-http://lists.gnu.org/archive/html/help-grub/
 
-Mailing list address :- help-grub@gnu.org
-
--- 
-          Regards,
-          Shirish Agarwal
-  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
-
-065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
+Okuji
 
 
