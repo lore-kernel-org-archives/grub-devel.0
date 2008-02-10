@@ -1,47 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOFhP-0000eA-OA
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 12:10:39 -0500
+	id 1JOGUB-0004rf-FF
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 13:01:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOFhO-0000d1-C1
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 12:10:38 -0500
+	id 1JOGU9-0004nz-1S
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:01:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOFhM-0000b0-QH
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 12:10:38 -0500
+	id 1JOGU8-0004mL-23
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:01:00 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOFhM-0000ax-Nt
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 12:10:36 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JOFhM-0003fO-Ne
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 12:10:36 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JOFhD-0003Ij-4I
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 18:10:28 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JOFfK-0003Tz-3M
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 18:08:30 +0100
-Date: Sun, 10 Feb 2008 18:08:30 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080210170830.GA13058@thorin>
-References: <1202409267.5010.2.camel@xerces> <20080208011029.GA4418@thorin>
-	<pan.2008.02.08.18.44.27@robots.org.uk>
-	<20080208191539.GA24599@thorin>
-	<pan.2008.02.09.15.42.23@robots.org.uk>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOGU7-0004m2-SR
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:00:59 -0500
+Received: from mute.marlboro.edu ([206.192.68.75])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1JOGU7-0005ct-Pw
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 13:01:00 -0500
+Received: from akbar.marlboro.edu (akbar.marlboro.edu [10.1.2.5])
+	by mute.marlboro.edu (Postfix) with ESMTP id 676AE1F923B
+	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 13:00:36 -0500 (EST)
+Received: from xyz.marlboro.edu (xyz.marlboro.edu [10.1.2.29])
+	by akbar.marlboro.edu (Postfix) with ESMTP id 42C1B11E55D
+	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 13:00:36 -0500 (EST)
+Received: from [10.1.4.164] (mdhcp164.marlboro.edu [10.1.4.164])
+	by xyz.marlboro.edu (Postfix) with ESMTP id 642593AC3AC
+	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 14:03:30 -0500 (EST)
+Message-ID: <47AF3BD2.6060305@isaac.cedarswampstudios.org>
+Date: Sun, 10 Feb 2008 13:00:50 -0500
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.6 (X11/20071022)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <pan.2008.02.09.15.42.23@robots.org.uk>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] tell the user why they are in rescue mode
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080210131656.GA4168@thorin>	<47AF0282.4000307@isaac.cedarswampstudios.org>	<20080210152226.GB7404@thorin>	<47AF293F.8070804@isaac.cedarswampstudios.org>
+	<20080210170026.GA12941@thorin>
+In-Reply-To: <20080210170026.GA12941@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Marlboro-MailScanner: Found to be clean, clean
+X-Marlboro-MailScanner-From: id@isaac.cedarswampstudios.org
+X-Marlboro-MailScanner-Information: Please contact techsupport@marlboro.edu
+	for more information
+X-Marlboro-SpamCheck: not spam (whitelisted), SpamAssassin (not cached,
+	score=-4.399, required 6, autolearn=not spam, ALL_TRUSTED -1.80,
+	BAYES_00 -2.60)
+X-MailScanner-From: id@isaac.cedarswampstudios.org
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: [PATCH] read --echo=[yes|no|wildcard]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,21 +56,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 17:10:38 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 18:01:01 -0000
 
-On Sat, Feb 09, 2008 at 03:42:24PM +0000, Sam Morris wrote:
-> > 
-> > Agreed.  See attached patch.  Does this work as expected ?
-> 
-> Yes, it works fine.
+Robert Millan wrote:
+> I think that it'd be better to just erase all our environment in
+> grub_machine_fini() or a similar routine, than to give read specific knowledge
+> that its data needs this kind of special protection.  Besides, it wouldn't be
+> that simple since the data is controlled by the user via grub.cfg, not directly
+> by GRUB.
 
-Ok, committed.
+I wonder if this erasing would take any significant amount of time (in 
+which case there would be a reason not to implement that to happen all 
+the time)
 
--- 
-Robert Millan
+> Anyway, untill we support hashing this doesn't provide any additional security,
+> since you can get the same from grub.cfg ;-)
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+fairly true, assuming nothing weird happens like grub.cfg being 
+thoroughly deleted in the meantime :-)
+
+anyway if a hash is used that takes (by design) around one second on the 
+machine (e.g. sha256 repeated thousands? millions? of times), then I 
+suppose the time taken to erase the memory used by GRUB would be trivial 
+in comparison, assuming(rightly or wrongly) a good implementation...
+
+-Isaac
 
 
