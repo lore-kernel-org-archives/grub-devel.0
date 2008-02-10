@@ -1,43 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JO8uK-0002TE-F6
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 04:55:32 -0500
+	id 1JO9Md-0006jM-Jf
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 05:24:47 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JO8uI-0002Sq-41
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 04:55:30 -0500
+	id 1JO9Mb-0006gS-En
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 05:24:45 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JO8uG-0002Se-R1
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 04:55:29 -0500
+	id 1JO9MZ-0006dd-KE
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 05:24:44 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JO8uG-0002Sa-Fi
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 04:55:28 -0500
-Received: from ti-out-0910.google.com ([209.85.142.185])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JO9MZ-0006dK-Dl
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 05:24:43 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JO8uG-0001C8-1E
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 04:55:28 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so182326tia.10
-	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 01:55:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=AOVxr2RYeaEb8G5iafYCZad6eDRGM5QVPgxJXqn9wOE=;
-	b=shZGjUsWirHN2J//o7BxUoJtnPy8Cy2MvYq7CX4PfaC2lOEB0xbcPZ2pCx2AJllbvlr8bO/WiXWLm9BEBIBoqORoWCgmVqjv5zGEBJpM5b78Ir6xINTPjZCvyDoyGlPMO/qgwA53vzRxTm8VCTjB5lRSDNWOiu4bbI5KhcmxV6Y=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=nmFhWsUWvciSV3gEP2Huz1xWxbt8lr+8EcAloUZAiwxPC4YcLQKBbFwq65v53eVhLx01yFRsyPs7boQLozpCm/0M2Fsf2pHNzDbllBI9Q5/CbGZq9oWdBXpivZWm8O7RMJQKCh4M+z8gCpmnJ46oH+Kt61JsjH8gQKALd0eGdlY=
-Received: by 10.110.47.17 with SMTP id u17mr7937646tiu.6.1202637325936;
-	Sun, 10 Feb 2008 01:55:25 -0800 (PST)
-Received: by 10.110.62.19 with HTTP; Sun, 10 Feb 2008 01:55:25 -0800 (PST)
-Message-ID: <ca0f59980802100155l32db655l24c96c096402ced2@mail.gmail.com>
-Date: Sun, 10 Feb 2008 17:55:25 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080209211552.GA9582@thorin>
+	(envelope-from <okuji@enbug.org>) id 1JO9MZ-0005ba-3M
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 05:24:43 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 998153EB24
+	for <grub-devel@gnu.org>; Sun, 10 Feb 2008 11:31:57 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sun, 10 Feb 2008 11:24:40 +0100
+User-Agent: KMail/1.9.4
+References: <200802100759.38456.okuji@enbug.org> <47AEC359.5070801@nic.fi>
+In-Reply-To: <47AEC359.5070801@nic.fi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-References: <20080209211552.GA9582@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: parser eats '=' after variable names
+Message-Id: <200802101124.40494.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: help-grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,31 +44,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 09:55:30 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 10:24:45 -0000
 
-On Feb 10, 2008 5:15 AM, Robert Millan <rmh@aybabtu.com> wrote:
+On Sunday 10 February 2008 10:26, Vesa J=E4=E4skel=E4inen wrote:
+> Yoshinori K. Okuji wrote:
+> > We have created a new mailing list specific to support requests:
+> > help-grub. From now on, if you need help on how to use GRUB, please post
+> > a message to help-grub instead of bug-grub or grub-devel.
+> >
+> > http://lists.gnu.org/mailman/listinfo/help-grub
 >
-> It seems that the parser eats the extra '=' when used after a variable
-> evaluation:
+> Hi Okuji,
 >
-> grub> set a=a
-> grub> echo $a
-> a
-> grub> echo $a=
->
-> grub>
->
-> This breaks e.g. variable comparison via "test $a=b".  Does someone have an
-> idea on how to fix it?  I assume it involves the bison stuff which is highly
-> confusing to me... :-/
+> Was it intentional to not have reply-to set?
 
-This problem is caused by the lexer, the token is broken when a
-variable is found. so $a will be a token, and =b will be another one.
-I have written a patch some time ago, it works by constructing a
-GRUB_PARSER_TOKEN_VAR inside grub_script_yylex2, and return it to the
-parser.
+Yes. help-grub is not a member-only list, as well as bug-grub, so it is bet=
+ter=20
+to reply to all.
 
--- 
-Bean
+Regards,
+Okuji
 
 
