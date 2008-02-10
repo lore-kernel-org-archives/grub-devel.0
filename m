@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JODua-0004rD-5U
-	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 10:16:08 -0500
+	id 1JOE2e-0000N8-7n
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2008 10:24:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JODuY-0004qx-KW
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 10:16:06 -0500
+	id 1JOE2c-0000J9-Er
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 10:24:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JODuW-0004ql-7V
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 10:16:05 -0500
+	id 1JOE2Y-0000Ih-Ki
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 10:24:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JODuW-0004qi-25
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 10:16:04 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOE2Y-0000IY-Dz
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 10:24:22 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JODuV-0004mC-UY
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 10:16:04 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JOE2Y-0006S1-Bf
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 10:24:22 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JODuT-00036W-Gk
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 16:16:02 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JOE2V-0003A5-No
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 16:24:21 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JODsi-0001wl-9e
-	for grub-devel@gnu.org; Sun, 10 Feb 2008 16:14:12 +0100
-Date: Sun, 10 Feb 2008 16:14:12 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JOE0g-000229-OC
+	for grub-devel@gnu.org; Sun, 10 Feb 2008 16:22:26 +0100
+Date: Sun, 10 Feb 2008 16:22:26 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080210151412.GA7404@thorin>
-References: <47ACA35C.6080803@t-online.de> <20080208231411.GC17287@thorin>
-	<47ACE69B.7070101@t-online.de> <47ADDD07.3080203@t-online.de>
-	<20080209215923.GA25086@thorin> <1202598270.2418.6.camel@dv>
-	<47AEFF8C.6090505@t-online.de>
+Message-ID: <20080210152226.GB7404@thorin>
+References: <20080210131656.GA4168@thorin>
+	<47AF0282.4000307@isaac.cedarswampstudios.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <47AEFF8C.6090505@t-online.de>
+In-Reply-To: <47AF0282.4000307@isaac.cedarswampstudios.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Create floppy emulation boot CD with grub-mkimage
+Subject: Re: [PATCH] read --echo=[yes|no|wildcard]
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,24 +52,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 Feb 2008 15:16:07 -0000
+X-List-Received-Date: Sun, 10 Feb 2008 15:24:26 -0000
 
-On Sun, Feb 10, 2008 at 02:43:40PM +0100, Christian Franke wrote:
+On Sun, Feb 10, 2008 at 08:56:18AM -0500, Isaac Dupree wrote:
+> Robert Millan wrote:
+> >Adds a parameter to define echoing behaviour in read.  Then one can use
+> >--echo=no or --echo=wildcard to make it suitable for reading passwords.
 > 
-> This results in 6 possible image variants:
-> 
-> 1. Floppy:                 --image-type=floppy
-> 2. CD, no emulation:       --image-type=cdrom [--emulation=none]
-> 3. CD, floppy emulation:   --image-type=cdrom --emulation=floppy
-> 4. CD, hdd emulation:      --image-type=cdrom --emulation=hdd
-> 5. USB without partitions: --image-type=superfloppy
-> 6. USB with partitions:    --image-type=hdd
-> 
-> It may be possible to use the image #1 as image #5.
+> I wonder how suitable it is for passwords -- is the memory always erased 
+> before jumping to e.g. Linux? (and is it important to hide it from the 
+> prying eyes of the root system? Probably...)
 
-I don't think it is really practical to support USB drives in grub-mkrescue.
-You'd have to require root permissions, which IMO beats the point of having
-a separate script from grub-install in first place.
+Why?  This suggests that the Linux image you just booted is not trusted, which
+I find a bit strange.
 
 -- 
 Robert Millan
