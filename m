@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JObIZ-0002IJ-Dm
-	for mharc-grub-devel@gnu.org; Mon, 11 Feb 2008 11:14:27 -0500
+	id 1JOdZV-0006dC-08
+	for mharc-grub-devel@gnu.org; Mon, 11 Feb 2008 13:40:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JObIX-0002HQ-7a
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 11:14:25 -0500
+	id 1JOdZT-0006cw-Ln
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 13:40:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JObIV-0002Gd-7f
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 11:14:24 -0500
+	id 1JOdZR-0006bI-VV
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 13:40:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JObIU-0002GP-Io
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 11:14:22 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JObIU-0005aX-80
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 11:14:22 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JObIR-0006TW-Vo
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 17:14:21 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JObGg-00022o-Lf
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 17:12:30 +0100
-Date: Mon, 11 Feb 2008 17:12:30 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOdZR-0006bD-Pc
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 13:40:01 -0500
+Received: from edu-smtp-02.edutel.nl ([88.159.1.222])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <janneke-list@xs4all.nl>) id 1JOdZR-0004mM-LT
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 13:40:01 -0500
+Received: from peder.flower (100-195-ftth.onsbrabantnet.nl [88.159.195.100])
+	by edu-smtp-02.edutel.nl (Postfix) with ESMTP id 07B8211E639;
+	Mon, 11 Feb 2008 19:44:53 +0100 (CET)
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by peder.flower (Postfix) with ESMTP id C3DD7AC5DE;
+	Mon, 11 Feb 2008 19:39:57 +0100 (CET)
+From: Jan Nieuwenhuizen <janneke-list@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080211161230.GA7585@thorin>
-References: <47B06E4A.9070801@leat.rub.de>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <47B06E4A.9070801@leat.rub.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Add option to grub-probe to accept system devices as
-	arguments
+In-Reply-To: <20080211160152.GA7448@thorin>
+References: <20080211160152.GA7448@thorin>
+Content-Type: text/plain
+Organization: lilypond-design.org
+Date: Mon, 11 Feb 2008 19:39:56 +0100
+Message-Id: <1202755197.24963.17.camel@peder.flower>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.0 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] improve error handling in util/
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,58 +45,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Feb 2008 16:14:25 -0000
+X-List-Received-Date: Mon, 11 Feb 2008 18:40:03 -0000
 
-On Mon, Feb 11, 2008 at 04:48:26PM +0100, Fabian Greffrath wrote:
-> >Is there really a need to strdup() it?
+Robert Millan:
+> This improves error handling notably in util/.  For example, from:
 > 
-> Yep. If you return the pointer (i.e. to `path') you'll get memory 
-> corruption as soon as you try to free (device_name).
+> $ ./grub-probe -t fs /
+> grub-probe: error: cannot find a GRUB drive for /dev/sda1.
 
-You put that function in a separate file, which indicates it is meant to be
-a general-purpose function, but its spec is constrained by the code in
-grub-probe (i.e. you strdup() not because it is needed for the purpose of
-this function, but because grub-probe already calls free()).
+Sorry, still get the constant error message.
 
-In case of a general-purpose function, it doesn't make much sense to strdup
-it.  Consider what would a caller have to do in case it wasn't using free()
-already:
+$ ./grub-probe -t partmap /boot
+error: unknown device
+grub-probe: error: unknown device
 
-ret = check (device);
-if (! ret)
-  fatal ("%s is bad", device);
-free (ret);
+Also, had to make grub-probe specifically, this patch introduces  a
+problem with grub-mkimage
 
-instead of just:
+$ make
+gcc -o grub-mkimage grub_mkimage-util_i386_pc_grub_mkimage.o
+grub_mkimage-util_misc.o grub_mkimage-util_resolve.o  -llzo2
+grub_mkimage-util_misc.o: In function `grub_util_error':
+/home/janneke/vc/grub2/util/misc.c:65: undefined reference to
+`grub_print_error'
+collect2: ld returned 1 exit status
+make: *** [grub-mkimage] Fout 1
 
-if (! check (device))
-  fatal ("%s is bad", device);
-
-> >I find it confusing that you change the meaning of the `path' variable 
-> >without
-> >renaming it.  Also, the variable that describes what `path' is
-> >(argument_is_device) is passed separately.
-> 
-> Allright. Maybe the `path' variable should be renamed to `argument'.
-
-That works too ... but please put them together (i.e. both as arguments to
-probe()).
-
-> >I suspect advertising it here might lead users to think they can pass a 
-> >device
-> >to it, without caring about [...] this option.
-> 
-> Allright, this should be changed to something like this:
-> "Probe device information for a given path (or device, if the -d option is 
-> given)."
-
-Ok.
+Greetings,
+Jan.
 
 -- 
-Robert Millan
+Jan Nieuwenhuizen <janneke@gnu.org> | GNU LilyPond - The music typesetter
+http://www.xs4all.nl/~jantien       | http://www.lilypond.org
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
 
 
