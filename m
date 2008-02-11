@@ -1,40 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOV3R-0006Yt-SU
-	for mharc-grub-devel@gnu.org; Mon, 11 Feb 2008 04:34:26 -0500
+	id 1JOZKG-0005H5-EN
+	for mharc-grub-devel@gnu.org; Mon, 11 Feb 2008 09:08:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOV3P-0006Xz-5T
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 04:34:23 -0500
+	id 1JOZKE-0005FM-Qa
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 09:08:02 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOV3N-0006XF-Pq
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 04:34:22 -0500
+	id 1JOZKC-0005Bq-J3
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 09:08:01 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOV3N-0006Wt-HF
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 04:34:21 -0500
-Received: from mx2.rz.ruhr-uni-bochum.de ([134.147.64.30])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <greffrath@leat.rub.de>) id 1JOV3N-0008Ny-0Z
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 04:34:21 -0500
-X-Queued: (qmail 16266 invoked by uid 281); 11 Feb 2008 09:34:19 -0000
-X-Qmailscanner: from 134.147.252.214 by mx2.rz.ruhr-uni-bochum.de
-	(envelope-from <greffrath@leat.rub.de>,
-	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
-	Clear:RC:1(134.147.252.214):. 
-	Processed in 0.125888 secs); 11 Feb 2008 09:34:19 -0000
-Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
-	by mx2.rz.ruhr-uni-bochum.de with SMTP; 11 Feb 2008 09:34:18 -0000
-Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
-	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
-	with ESMTP id m1B9dJ1l010048
-	for <grub-devel@gnu.org>; Mon, 11 Feb 2008 10:39:19 +0100
-Message-ID: <47B016B0.4030309@leat.rub.de>
-Date: Mon, 11 Feb 2008 10:34:40 +0100
-From: Fabian Greffrath <greffrath@leat.rub.de>
-User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOZKC-0005Bi-GB
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 09:08:00 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
+	id 1JOZK4-0003AB-NX; Mon, 11 Feb 2008 09:07:52 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JOZJm-0005bu-3u; Mon, 11 Feb 2008 15:07:37 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JOZHz-0005L7-Pa; Mon, 11 Feb 2008 15:05:43 +0100
+Date: Mon, 11 Feb 2008 15:05:43 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: Jan Nieuwenhuizen <janneke@gnu.org>
+Message-ID: <20080211140543.GA20492@thorin>
+References: <20080206211840.GA13360@thorin> <20080206231401.GA17655@thorin>
+	<20080208145236.GA19517@thorin>
+	<1202733801.24963.11.camel@peder.flower>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------010808000308090006060205"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: Re: [PATCH] Use os-prober to detect other OSes during update-grub
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1202733801.24963.11.camel@peder.flower>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: grub-devel@gnu.org, Sam Morris <sam@robots.org.uk>,
+	Thomas Wendt <thoemy@gmail.com>
+Subject: Re: [PATCH] fix for partmap detection on RAID/LVM
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,120 +55,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Feb 2008 09:34:23 -0000
+X-List-Received-Date: Mon, 11 Feb 2008 14:08:03 -0000
 
-This is a multi-part message in MIME format.
---------------010808000308090006060205
-Content-Type: text/plain; charset=ISO-8859-15; format=flowed
-Content-Transfer-Encoding: 7bit
+On Mon, Feb 11, 2008 at 01:43:21PM +0100, Jan Nieuwenhuizen wrote:
+> Robert Millan writes:
+> 
+> > This is only known to work on proof-of-concept test systems.  *Please* anyone
+> > who was affected on real, production systems, test it (against latest CVS) and
+> > send feedback.  The problem was that:
+> > 
+> >   grub-probe -t partmap /some_path
+> > 
+> > is unable to detect the partition map when /some_path was part of some LVM or
+> > RAID abstraction.
+> 
+> Yes, works fine for me.
+> 
+> 13:41:19 janneke@peder:~/vc/grub2
+> $ /home/janneke/pkg/grub2/sbin/grub-probe -t abstraction /boot
+> lvm
+> 13:41:23 janneke@peder:~/vc/grub2
+> $ /home/janneke/pkg/grub2/sbin/grub-probe -t partmap /boot
+> grub-probe: error: unknown device
+> [1]13:41:33 janneke@peder:~/vc/grub2
+> $ sudo /home/janneke/pkg/grub2/sbin/grub-probe -t partmap /boot
+> pc
 
-I should not forget to say that this script *depends* on the patch I sent in for 
-grub-probe in my previous mail.
+But the first time it reports unknown device?  What did you change?
 
---------------010808000308090006060205
-Content-Type: text/plain;
- name="30_os-prober"
-Content-Transfer-Encoding: 8bit
-Content-Disposition: inline;
- filename="30_os-prober"
+-- 
+Robert Millan
 
-﻿#! /bin/sh -e
-
-# update-grub helper script.
-# Copyright (C) 2006,2007,2008  Free Software Foundation, Inc.
-#
-# GRUB is free software: you can redistribute it and/or modify
-# it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 3 of the License, or
-# (at your option) any later version.
-#
-# GRUB is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU General Public License for more details.
-#
-# You should have received a copy of the GNU General Public License
-# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-
-if [ -x "`which os-prober 2>/dev/null`" ] ; then
-  OSPROBED="`os-prober | tr ' ' '|' | paste -s -d ' '`"
-fi
-
-if [ -n "${OSPROBED}" ] ; then
-  for OS in ${OSPROBED} ; do
-    DEVICE="`echo ${OS} | cut -d ':' -f 1`"
-    LONGNAME="`echo ${OS} | cut -d ':' -f 2 | tr '|' ' '`"
-    LABEL="`echo ${OS} | cut -d ':' -f 3 | tr '|' ' '`"
-    BOOT="`echo ${OS} | cut -d ':' -f 4`"
-
-    if [ -z "${LONGNAME}" ] ; then
-      LONGNAME="${LABEL}"
-    fi
-
-    echo "Found ${LONGNAME} on ${DEVICE}" >&2
-    
-    TESTDEVICE="`grub-probe --target=device $0`"
-    if [ -n "`grub-probe --target=drive --device ${TESTDEVICE} 2>/dev/null`" ] ; then
-      case "${BOOT}" in
-        chain)
-          CHAINROOT="`grub-probe --target=drive --device ${DEVICE}`"
-
-          cat << EOF
-menuentry "${LONGNAME} (on ${DEVICE})" {
-	set root=${CHAINROOT}
-	chainloader +1
-}
-EOF
-        ;;
-        linux)
-          if [ -x "`which linux-boot-prober 2>/dev/null`" ] ; then
-            LINUXPROBED="`linux-boot-prober ${DEVICE} | tr ' ' '|' | paste -s -d ' '`"
-          fi
-
-          if [ -n "${LINUXPROBED}" ] ; then
-            for LINUX in ${LINUXPROBED} ; do
-              LROOT="`echo ${LINUX} | cut -d ':' -f 1`"
-              LBOOT="`echo ${LINUX} | cut -d ':' -f 2`"
-              LLABEL="`echo ${LINUX} | cut -d ':' -f 3 | tr '|' ' '`"
-              LKERNEL="`echo ${LINUX} | cut -d ':' -f 4`"
-              LINITRD="`echo ${LINUX} | cut -d ':' -f 5`"
-              LPARAMS="`echo ${LINUX} | cut -d ':' -f 6- | tr '|' ' '`"
-
-              LINUXROOT="`grub-probe --target=drive --device ${LBOOT}`"
-
-              if [ -z "${LLABEL}" ] ; then
-                LLABEL="${LONGNAME}"
-              fi
-
-              cat << EOF
-menuentry "${LLABEL} (on ${DEVICE})" {
-	set root=${LINUXROOT}
-	linux ${LKERNEL} ${LPARAMS}
-EOF
-              if [ -n "${LINITRD}" ] ; then
-                cat << EOF
-	initrd ${LINITRD}
-EOF
-              fi
-              cat << EOF
-}
-EOF
-            done
-          fi
-        ;;
-        hurd)
-          # not yet...
-        ;;
-        *)
-        ;;
-      esac
-    fi
-  done
-fi
-
-
-
-
---------------010808000308090006060205--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
