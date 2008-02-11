@@ -1,48 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOZKG-0005H5-EN
-	for mharc-grub-devel@gnu.org; Mon, 11 Feb 2008 09:08:04 -0500
+	id 1JOZMc-0006l2-6w
+	for mharc-grub-devel@gnu.org; Mon, 11 Feb 2008 09:10:30 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOZKE-0005FM-Qa
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 09:08:02 -0500
+	id 1JOZMZ-0006iB-7w
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 09:10:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOZKC-0005Bq-J3
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 09:08:01 -0500
+	id 1JOZMW-0006fM-G2
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 09:10:26 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOZKC-0005Bi-GB
-	for grub-devel@gnu.org; Mon, 11 Feb 2008 09:08:00 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOZMW-0006fA-Bo
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 09:10:24 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>)
-	id 1JOZK4-0003AB-NX; Mon, 11 Feb 2008 09:07:52 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JOZJm-0005bu-3u; Mon, 11 Feb 2008 15:07:37 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JOZHz-0005L7-Pa; Mon, 11 Feb 2008 15:05:43 +0100
-Date: Mon, 11 Feb 2008 15:05:43 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: Jan Nieuwenhuizen <janneke@gnu.org>
-Message-ID: <20080211140543.GA20492@thorin>
-References: <20080206211840.GA13360@thorin> <20080206231401.GA17655@thorin>
-	<20080208145236.GA19517@thorin>
-	<1202733801.24963.11.camel@peder.flower>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1202733801.24963.11.camel@peder.flower>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: grub-devel@gnu.org, Sam Morris <sam@robots.org.uk>,
-	Thomas Wendt <thoemy@gmail.com>
-Subject: Re: [PATCH] fix for partmap detection on RAID/LVM
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JOZMW-0003nO-5s
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 09:10:24 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JOZMN-0000qm-Q1
+	for grub-devel@gnu.org; Mon, 11 Feb 2008 14:10:15 +0000
+Received: from adsl-69-234-204-125.dsl.irvnca.pacbell.net ([69.234.204.125])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Mon, 11 Feb 2008 14:10:15 +0000
+Received: from wa1ter by adsl-69-234-204-125.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Mon, 11 Feb 2008 14:10:15 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Mon, 11 Feb 2008 06:11:08 -0800
+Organization: none
+Message-ID: <fopl01$k6u$1@ger.gmane.org>
+References: <ca0f59980802091041g7971cffeq74083b91bb229c5e@mail.gmail.com>	<fol7j5$481$1@ger.gmane.org>	<ca0f59980802092133k7e02406et94f7daf26df44367@mail.gmail.com>	<fonfl2$kj5$1@ger.gmane.org>
+	<ca0f59980802101428j33f31b63t3ec0f1d2575c78fb@mail.gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-204-125.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2008021105)
+In-Reply-To: <ca0f59980802101428j33f31b63t3ec0f1d2575c78fb@mail.gmail.com>
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: [PATCH] a.out support for multiboot and freebsd
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,39 +55,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Feb 2008 14:08:03 -0000
+X-List-Received-Date: Mon, 11 Feb 2008 14:10:27 -0000
 
-On Mon, Feb 11, 2008 at 01:43:21PM +0100, Jan Nieuwenhuizen wrote:
-> Robert Millan writes:
-> 
-> > This is only known to work on proof-of-concept test systems.  *Please* anyone
-> > who was affected on real, production systems, test it (against latest CVS) and
-> > send feedback.  The problem was that:
-> > 
-> >   grub-probe -t partmap /some_path
-> > 
-> > is unable to detect the partition map when /some_path was part of some LVM or
-> > RAID abstraction.
-> 
-> Yes, works fine for me.
-> 
-> 13:41:19 janneke@peder:~/vc/grub2
-> $ /home/janneke/pkg/grub2/sbin/grub-probe -t abstraction /boot
-> lvm
-> 13:41:23 janneke@peder:~/vc/grub2
-> $ /home/janneke/pkg/grub2/sbin/grub-probe -t partmap /boot
-> grub-probe: error: unknown device
-> [1]13:41:33 janneke@peder:~/vc/grub2
-> $ sudo /home/janneke/pkg/grub2/sbin/grub-probe -t partmap /boot
-> pc
+Bean wrote:
+> Hi,
+>
+> The following patch support freebsd a.out and elf, now you can load
+> the kernel directly.
+>
+> 1. Boot through loader:
+>
+> set root=(hd0,0,a)
+> freebsd /boot/loader
+>
+> It should be able to deduce the root device from the root variable.
 
-But the first time it reports unknown device?  What did you change?
+I still see currdev=disk0s1c but that should be s1a, not s1c.
 
--- 
-Robert Millan
+>
+> 2. Booting directly:
+> freebsd (hd0,0,a)/boot/kernel/kernel
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+At this point I see 'broken magic at 0x6b30'.  I'm running FreeBSD
+CURRENT, not stable.  Could that be the problem?
+
 
 
