@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JP290-0006yt-IF
-	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2008 15:54:22 -0500
+	id 1JP3kr-0007Wm-7Q
+	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2008 17:37:33 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JP28y-0006xf-AL
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 15:54:20 -0500
+	id 1JP3kq-0007Wh-LH
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 17:37:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JP28v-0006vj-CY
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 15:54:19 -0500
+	id 1JP3km-0007Vt-5z
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 17:37:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JP28v-0006vg-9L
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 15:54:17 -0500
-Received: from smtp8-g19.free.fr ([212.27.42.65])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fpiat@bigfoot.com>) id 1JP28u-0000k1-PF
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 15:54:17 -0500
-Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 2F35617F510
-	for <grub-devel@gnu.org>; Tue, 12 Feb 2008 21:54:16 +0100 (CET)
-Received: from [192.168.0.20] (klabs.be [82.224.65.140])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 048EF17F557
-	for <grub-devel@gnu.org>; Tue, 12 Feb 2008 21:54:15 +0100 (CET)
-From: Franklin PIAT <fpiat@bigfoot.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JP3km-0007Vq-1d
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 17:37:28 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JP3kl-0008Vp-Na
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 17:37:27 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 12 Feb 2008 17:37:27 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id C3F67619058
+	for <grub-devel@gnu.org>; Tue, 12 Feb 2008 17:37:26 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080212114709.GC19144@thorin>
-References: <1202805123.5459.23.camel@solid.paris.klabs.be>
-	<20080212114709.GC19144@thorin>
+In-Reply-To: <20080212113451.GB19144@thorin>
+References: <20080212005113.nlirwi2ko4gkg80s@webmail.spamcop.net>
+	<20080212113451.GB19144@thorin>
 Content-Type: text/plain
-Date: Tue, 12 Feb 2008 21:54:15 +0100
-Message-Id: <1202849655.7106.30.camel@solid.paris.klabs.be>
+Date: Tue, 12 Feb 2008 17:37:26 -0500
+Message-Id: <1202855846.20992.12.camel@dv>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: comments about /etc/default/grub
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Rename update-grub to grub-update?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,68 +46,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Feb 2008 20:54:20 -0000
+X-List-Received-Date: Tue, 12 Feb 2008 22:37:32 -0000
 
-
-On Tue, 2008-02-12 at 12:47 +0100, Robert Millan wrote:
-> On Tue, Feb 12, 2008 at 09:32:03AM +0100, Franklin PIAT wrote:
-
-> > The variable GRUB_DEFAULT seems to be counted from 0 currently. Couldn't
-> > it be changed to count from 1.
+On Tue, 2008-02-12 at 12:34 +0100, Robert Millan wrote:
+> On Tue, Feb 12, 2008 at 12:51:13AM -0500, Pavel Roskin wrote:
+> > Hello!
+> > 
+> > All grub binaries installed in $prefix/bin and $prefix/sbin start with  
+> > "grub-" except mbchk and update-grub.  mbchk is probably not meant to  
+> > be grub specific, but update-grub is.
+> > 
+> > I think it would be logical to rename update-grub to grub-update.  
+> > Objections?
 > 
-> But why?  :-)
+> I picked this name for historical reasons, since it was aimed at replacing
+> a Debian-specific script that performed the same functionality.
 
-Human brain usually starts counting at 1 ;)
+Fedora has grubby, which manages not only GRUB configuration, but also
+configuration files for lilo, elilo and yaboot.  I never needed to run
+it manually.  I expect it to support GRUB 2 when it's adopted by Fedora.
 
-You will probably oppose "It's already a big leap to migrate from GRUB
-Legacy to GRUB 2;  I suggest we don't make it bigger yet."
-Which would be a good argument not to change that behaviour.
+I would actually prefer to avoid outright replacement of an existing
+distribution-specific tool.  Debian could continue installing
+update-grub, perhaps as a wrapper for grub-update or whatever we call
+our utility.
 
+> Calling it "update-grub" has a big advantage: for many GRUB Legacy users,
+> when seeing a script called like this they will instantly know what it
+> does.
 
-> > Could we add some comments, within /etc/default/grub (especially
-> > GRUB_CMDLINE_LINUX, since many people will use it).
-> 
-> Fine with me.  Note, however, that this file started being provided as
-> distro-specific (official GRUB doesn't ship it), and at least one of its
-> variables (GRUB_DISTRIBUTOR) is.
-> 
-> I suppose a distro-agnostic template should really be added, but I didn't
-> find an ellegant way to solve the GRUB_DISTRIBUTOR "problem".
+I think grub-update is just as descriptive, and grub-update-config even
+more so.  I don't think Debian users actually need to run update-grub
+manually.  Any good distribution should provide /sbin/installkernel,
+which would be run when a new kernel is being installed.
 
-I would love to remove GRUB_DISTRIBUTOR from the /etc/default/grub file,
-since it's a user configuration file.
+> That aside, I agree the name is quite unfortunate.  What would you think of
+> postponing this untill GRUB Legacy has been replaced?  It's already a big leap
+> to migrate from GRUB Legacy to GRUB 2;  I suggest we don't make it bigger yet.
 
-Couldn't GRUB_DISTRIBUTOR be set in /util/update-grub.in (just before
-the line where ${sysconfdir}/default/grub is sourced)
+I don't insist on the change.  But please consider my arguments.
 
-
-> For other reasons, I was thinking in a directory (let's call it
-> /etc/grub.source.d/) where add-ons are sourced rather than executed.  This
-> was in fact my initial motivation when writing update-grub (sigh ;-)).  My
-> idea was that specific programs could put POSIX sh scripts, for example with
-> things like:
-> 
->   GRUB_CMDLINE_LINUX="${GRUB_CMDLINE_LINUX} foo=bar"
-
-There could be some file like "/etc/grub.d/C05_foo" where the "C" range
-is reserved for "pre-configure". It could be generalized :
- "/etc/grub.d/H05_foo" => Header
- "/etc/grub.d/M05_foo" => Menu entries
- "/etc/grub.d/F05_bar" => Footer (???)
-Or we could use subfolders, rather than letter prefix (like exim which
-has /etc/exim4/conf.d/auth,  /etc/exim4/conf.d/transport ...)
-
-But right now, _I_ don't know if we need such complexity.
-
-> in case a specific Linux parameter is preferred for running such program.
-> 
-> This would also solve the GRUB_DISTRIBUTOR problem simply by setting that
-> variable from /etc/grub.source.d/xx_debian or so:
-> 
->   GRUB_DISTRIBUTOR=Debian
-
-
-Franklin
-
+-- 
+Regards,
+Pavel Roskin
 
 
