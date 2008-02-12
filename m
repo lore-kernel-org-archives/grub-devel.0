@@ -1,50 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JOtfV-0006T5-2U
-	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2008 06:51:21 -0500
+	id 1JOv0G-0002TF-TJ
+	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2008 08:16:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JOtfT-0006T0-9S
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 06:51:19 -0500
+	id 1JOv0E-0002Sm-VI
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 08:16:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JOtfQ-0006SU-SM
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 06:51:17 -0500
+	id 1JOv0D-0002Sa-F5
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 08:16:50 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JOtfQ-0006SR-My
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 06:51:16 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JOtfQ-0007Lf-Cc
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 06:51:16 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JOtfM-0002SY-Af
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 12:51:15 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JOtdX-0005By-Gp
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 12:49:19 +0100
-Date: Tue, 12 Feb 2008 12:49:19 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080212114919.GD19144@thorin>
-References: <20080205221023.GA30724@thorin>
-	<20080210163727.GA32575@boeglin.org>
-	<20080210165612.GA12707@thorin> <20080210195408.GB1165@boeglin.org>
-	<20080210210546.GE4916@thorin> <20080210215802.GC1165@boeglin.org>
-	<20080211141144.GA20863@thorin> <20080211221550.GA4553@boeglin.org>
-	<20080212104726.GA18073@thorin>
-	<20080212113745.GA18120@boeglin.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JOv0D-0002SX-Cl
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 08:16:49 -0500
+Received: from mx3.rz.ruhr-uni-bochum.de ([134.147.64.33])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <greffrath@leat.rub.de>) id 1JOv0D-0001Ms-08
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 08:16:49 -0500
+X-Queued: (qmail 26185 invoked by uid 271); 12 Feb 2008 13:16:48 -0000
+X-Qmailscanner: from 134.147.252.214 by mx3.rz.ruhr-uni-bochum.de
+	(envelope-from <greffrath@leat.rub.de>,
+	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
+	Clear:RC:1(134.147.252.214):. 
+	Processed in 0.036133 secs); 12 Feb 2008 13:16:48 -0000
+Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
+	by mx3.rz.ruhr-uni-bochum.de with SMTP; 12 Feb 2008 13:16:47 -0000
+Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
+	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
+	with ESMTP id m1CDLr1l014835
+	for <grub-devel@gnu.org>; Tue, 12 Feb 2008 14:21:53 +0100
+Message-ID: <47B19C57.9020902@leat.rub.de>
+Date: Tue, 12 Feb 2008 14:17:11 +0100
+From: Fabian Greffrath <greffrath@leat.rub.de>
+User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080212113745.GA18120@boeglin.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Generic halt and reboot commands (was: Re: grub2 efi patches)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: 20080212112859.GA19144@thorin
+Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Subject: Re: [PATCH] Add option to grub-probe to accept system devices as
+ arguments
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,29 +50,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Feb 2008 11:51:20 -0000
+X-List-Received-Date: Tue, 12 Feb 2008 13:16:51 -0000
 
-On Tue, Feb 12, 2008 at 12:37:45PM +0100, Alexandre Boeglin wrote:
-> Le mar 12 fév 2008 à 11:47:26 +0100, Robert Millan a écrit :
-> > On Mon, Feb 11, 2008 at 11:15:50PM +0100, Alexandre Boeglin wrote:
-> > > Le lun 11 fév 2008 à 15:11:44 +0100, Robert Millan a écrit :
-> > > > No.  See how other parts of GRUB do it.
-> > > 
-> > > Ok, here's the patch. I also added 2008 to the copyright statement of modified
-> > > files.
-> > 
-> > You forgot the changelog entry ;-)
-> 
-> Yes, but it's the same as the one I provided a few emails back, I think.
-
-Ah, ok.  You forgot to tab-indent it, and also added two extra spaces in
-"non-*" lines.
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Please have a look at the patch I provided in my last mail, too. This is a 
+different approach which requires no further command line option but *detects* 
+whether the given argument is a path or a device.
 
 
