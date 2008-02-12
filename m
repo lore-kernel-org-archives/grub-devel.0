@@ -1,53 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JP0xn-0008W0-Ad
-	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2008 14:38:43 -0500
+	id 1JP290-0006yt-IF
+	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2008 15:54:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JP0xm-0008VS-2f
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 14:38:42 -0500
+	id 1JP28y-0006xf-AL
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 15:54:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JP0xk-0008Um-CK
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 14:38:41 -0500
+	id 1JP28v-0006vj-CY
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 15:54:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JP0xk-0008Ui-5V
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 14:38:40 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JP0xj-0007AK-U0
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 14:38:40 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JP0xh-0003Ow-Gg
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 20:38:38 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JP0vy-0000v7-Ts
-	for grub-devel@gnu.org; Tue, 12 Feb 2008 20:36:50 +0100
-Date: Tue, 12 Feb 2008 20:36:50 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JP28v-0006vg-9L
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 15:54:17 -0500
+Received: from smtp8-g19.free.fr ([212.27.42.65])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fpiat@bigfoot.com>) id 1JP28u-0000k1-PF
+	for grub-devel@gnu.org; Tue, 12 Feb 2008 15:54:17 -0500
+Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
+	by smtp8-g19.free.fr (Postfix) with ESMTP id 2F35617F510
+	for <grub-devel@gnu.org>; Tue, 12 Feb 2008 21:54:16 +0100 (CET)
+Received: from [192.168.0.20] (klabs.be [82.224.65.140])
+	by smtp8-g19.free.fr (Postfix) with ESMTP id 048EF17F557
+	for <grub-devel@gnu.org>; Tue, 12 Feb 2008 21:54:15 +0100 (CET)
+From: Franklin PIAT <fpiat@bigfoot.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080212193650.GA3319@thorin>
-References: <ca0f59980802092133k7e02406et94f7daf26df44367@mail.gmail.com>
-	<fonfl2$kj5$1@ger.gmane.org>
-	<ca0f59980802101428j33f31b63t3ec0f1d2575c78fb@mail.gmail.com>
-	<fopl01$k6u$1@ger.gmane.org>
-	<ca0f59980802110628n5813d59bq7bc204c42ca6166e@mail.gmail.com>
-	<ca0f59980802111245u20674c61h9435e19d3053c49a@mail.gmail.com>
-	<ca0f59980802111246v35aadc23s85c0e12910950d6a@mail.gmail.com>
-	<1202766709.5108.7.camel@k9.localnet>
-	<20080212111902.GC18073@thorin>
-	<ca0f59980802121047i1b482dacvb606b120fbdfc5b6@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980802121047i1b482dacvb606b120fbdfc5b6@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] a.out support for multiboot and freebsd
+In-Reply-To: <20080212114709.GC19144@thorin>
+References: <1202805123.5459.23.camel@solid.paris.klabs.be>
+	<20080212114709.GC19144@thorin>
+Content-Type: text/plain
+Date: Tue, 12 Feb 2008 21:54:15 +0100
+Message-Id: <1202849655.7106.30.camel@solid.paris.klabs.be>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: comments about /etc/default/grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,20 +45,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Feb 2008 19:38:42 -0000
+X-List-Received-Date: Tue, 12 Feb 2008 20:54:20 -0000
 
-On Wed, Feb 13, 2008 at 02:47:30AM +0800, Bean wrote:
-> +        /* ... and put our return address in its place (the kernel will ignore
-> +          it, but it expects %esp to point to it.  */
-> +        call	*%eax
 
-Unmatched parenthesis here (sorry I guess that's my fault ;-)).
+On Tue, 2008-02-12 at 12:47 +0100, Robert Millan wrote:
+> On Tue, Feb 12, 2008 at 09:32:03AM +0100, Franklin PIAT wrote:
 
--- 
-Robert Millan
+> > The variable GRUB_DEFAULT seems to be counted from 0 currently. Couldn't
+> > it be changed to count from 1.
+> 
+> But why?  :-)
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Human brain usually starts counting at 1 ;)
+
+You will probably oppose "It's already a big leap to migrate from GRUB
+Legacy to GRUB 2;  I suggest we don't make it bigger yet."
+Which would be a good argument not to change that behaviour.
+
+
+> > Could we add some comments, within /etc/default/grub (especially
+> > GRUB_CMDLINE_LINUX, since many people will use it).
+> 
+> Fine with me.  Note, however, that this file started being provided as
+> distro-specific (official GRUB doesn't ship it), and at least one of its
+> variables (GRUB_DISTRIBUTOR) is.
+> 
+> I suppose a distro-agnostic template should really be added, but I didn't
+> find an ellegant way to solve the GRUB_DISTRIBUTOR "problem".
+
+I would love to remove GRUB_DISTRIBUTOR from the /etc/default/grub file,
+since it's a user configuration file.
+
+Couldn't GRUB_DISTRIBUTOR be set in /util/update-grub.in (just before
+the line where ${sysconfdir}/default/grub is sourced)
+
+
+> For other reasons, I was thinking in a directory (let's call it
+> /etc/grub.source.d/) where add-ons are sourced rather than executed.  This
+> was in fact my initial motivation when writing update-grub (sigh ;-)).  My
+> idea was that specific programs could put POSIX sh scripts, for example with
+> things like:
+> 
+>   GRUB_CMDLINE_LINUX="${GRUB_CMDLINE_LINUX} foo=bar"
+
+There could be some file like "/etc/grub.d/C05_foo" where the "C" range
+is reserved for "pre-configure". It could be generalized :
+ "/etc/grub.d/H05_foo" => Header
+ "/etc/grub.d/M05_foo" => Menu entries
+ "/etc/grub.d/F05_bar" => Footer (???)
+Or we could use subfolders, rather than letter prefix (like exim which
+has /etc/exim4/conf.d/auth,  /etc/exim4/conf.d/transport ...)
+
+But right now, _I_ don't know if we need such complexity.
+
+> in case a specific Linux parameter is preferred for running such program.
+> 
+> This would also solve the GRUB_DISTRIBUTOR problem simply by setting that
+> variable from /etc/grub.source.d/xx_debian or so:
+> 
+>   GRUB_DISTRIBUTOR=Debian
+
+
+Franklin
+
 
 
