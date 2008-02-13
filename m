@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JPK2L-0005in-Eg
-	for mharc-grub-devel@gnu.org; Wed, 13 Feb 2008 11:00:41 -0500
+	id 1JPKPw-0004Tb-9i
+	for mharc-grub-devel@gnu.org; Wed, 13 Feb 2008 11:25:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JPK2J-0005hH-6N
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:00:39 -0500
+	id 1JPKPv-0004SE-AA
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:25:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JPK2H-0005gK-3q
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:00:38 -0500
+	id 1JPKPt-0004Ps-Hu
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:25:02 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JPK2G-0005g7-PT
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:00:36 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JPKPs-0004PN-V0
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:25:01 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JPK2G-0002kQ-9t
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:00:36 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JPK0P-0006Ii-0P
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 16:58:46 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JPJyA-0007yo-0V
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 16:56:22 +0100
-Date: Wed, 13 Feb 2008 16:56:22 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080213155621.GD30040@thorin>
-References: <1202805123.5459.23.camel@solid.paris.klabs.be>
-	<20080212114709.GC19144@thorin> <1202856910.20992.30.camel@dv>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1202856910.20992.30.camel@dv>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: comments about /etc/default/grub
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JPKPs-0000yD-CO
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:25:00 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JPKPk-0004z3-MB
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 16:24:53 +0000
+Received: from cpe-58-170-108-206.sa.bigpond.net.au ([58.170.108.206])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 13 Feb 2008 16:24:52 +0000
+Received: from arthur.marsh by cpe-58-170-108-206.sa.bigpond.net.au with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 13 Feb 2008 16:24:52 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Arthur Marsh <arthur.marsh@internode.on.net>
+Date: Thu, 14 Feb 2008 02:49:50 +1030
+Message-ID: <cuhb85-797.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: cpe-58-170-108-206.sa.bigpond.net.au
+User-Agent: Mozilla-Thunderbird 2.0.0.9 (X11/20080110)
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Starting grub 2 from grub legacy?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,46 +51,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Feb 2008 16:00:39 -0000
+X-List-Received-Date: Wed, 13 Feb 2008 16:25:03 -0000
 
-On Tue, Feb 12, 2008 at 05:55:10PM -0500, Pavel Roskin wrote:
-> 
-> Let's use the same grub.d (in /usr/local/etc for local install and
-> in /etc for system install).  What we need is a site template and a
-> vendor template.
-> 
-> I think the templates should be sourced before 00_header.  Maybe the
-> numbers should be shifted, so that we have 10_site, 20_vendor, 30_header
-> etc and still have gaps for more stuff.  Or the templates should have a
-> distinctive suffix.
+  Hi, I am running Debian unstable on i386 (Pentium II) and have:
 
-That would require some redesign;  note that the current process is:
+grub-pc 1.96+20080210-1 installed, although the grub menu I am presented 
+with is from grub-legacy.
 
-  - update-grub sources /etc/default/grub
-  - update-grub exports a number of predefined variables
-  - update-grub execs every script in /etc/grub.d/
+It used to be possible to boot grub 2 from a menu entry in 
+/boot/grub/menu.lst of grub-legacy but that entry was removed by a 
+recent upgrade and I didn't save a copy )-:.
 
-So right now variables set in /etc/grub.d/00_foo can't be used by
-/etc/grub.d/10_bar.
+What entry should be put in grub-legacy's menu.lst to present the option 
+to run grub 2?
 
-> The assignments should be written like this:
-> 
-> : ${GRUB_CMDLINE_LINUX=foo=bar quux=1}
+Regards,
 
-What does this do?  It doesn't seem to have effect when GRUB_CMDLINE_LINUX
-is already set.
+Arthur.
 
-> In some cases, appending more stuff would be preferred, but for
-> GRUB_CMDLINE_LINUX, it's better to allow the earlier templates or the
-> environment to cancel the additions.
-
-How would this work?
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
 
 
