@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JPJwL-0003UC-Fc
-	for mharc-grub-devel@gnu.org; Wed, 13 Feb 2008 10:54:29 -0500
+	id 1JPK2L-0005in-Eg
+	for mharc-grub-devel@gnu.org; Wed, 13 Feb 2008 11:00:41 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JPJwK-0003Ta-4o
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 10:54:28 -0500
+	id 1JPK2J-0005hH-6N
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:00:39 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JPJwI-0003SV-O2
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 10:54:27 -0500
+	id 1JPK2H-0005gK-3q
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:00:38 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JPJwH-0003S9-Hn
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 10:54:26 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JPK2G-0005g7-PT
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:00:36 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JPJwG-0001G4-MI
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 10:54:24 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JPK2G-0002kQ-9t
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 11:00:36 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JPJuI-0006IB-25
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 16:52:26 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JPK0P-0006Ii-0P
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 16:58:46 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JPJrz-0007us-1Z
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 16:49:59 +0100
-Date: Wed, 13 Feb 2008 16:49:59 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JPJyA-0007yo-0V
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 16:56:22 +0100
+Date: Wed, 13 Feb 2008 16:56:22 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080213154958.GC30040@thorin>
-References: <20080212005113.nlirwi2ko4gkg80s@webmail.spamcop.net>
-	<20080212113451.GB19144@thorin> <1202855846.20992.12.camel@dv>
+Message-ID: <20080213155621.GD30040@thorin>
+References: <1202805123.5459.23.camel@solid.paris.klabs.be>
+	<20080212114709.GC19144@thorin> <1202856910.20992.30.camel@dv>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1202855846.20992.12.camel@dv>
+In-Reply-To: <1202856910.20992.30.camel@dv>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Rename update-grub to grub-update?
+Subject: Re: comments about /etc/default/grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,45 +52,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Feb 2008 15:54:28 -0000
+X-List-Received-Date: Wed, 13 Feb 2008 16:00:39 -0000
 
-On Tue, Feb 12, 2008 at 05:37:26PM -0500, Pavel Roskin wrote:
+On Tue, Feb 12, 2008 at 05:55:10PM -0500, Pavel Roskin wrote:
 > 
-> I would actually prefer to avoid outright replacement of an existing
-> distribution-specific tool.  Debian could continue installing
-> update-grub, perhaps as a wrapper for grub-update or whatever we call
-> our utility.
-
-update-grub never was really distribution-specific.  Someone wrote it for
-Debian ages ago, when they could have tried to cooperate with GRUB maintainers
-like I did, but that's all.
-
-> > Calling it "update-grub" has a big advantage: for many GRUB Legacy users,
-> > when seeing a script called like this they will instantly know what it
-> > does.
+> Let's use the same grub.d (in /usr/local/etc for local install and
+> in /etc for system install).  What we need is a site template and a
+> vendor template.
 > 
-> I think grub-update is just as descriptive, and grub-update-config even
-> more so.  I don't think Debian users actually need to run update-grub
-> manually.  Any good distribution should provide /sbin/installkernel,
-> which would be run when a new kernel is being installed.
+> I think the templates should be sourced before 00_header.  Maybe the
+> numbers should be shifted, so that we have 10_site, 20_vendor, 30_header
+> etc and still have gaps for more stuff.  Or the templates should have a
+> distinctive suffix.
 
-Debian has:
+That would require some redesign;  note that the current process is:
 
-/etc/kernel-img.conf:postinst_hook = update-grub
-/etc/kernel-img.conf:postrm_hook = update-grub
+  - update-grub sources /etc/default/grub
+  - update-grub exports a number of predefined variables
+  - update-grub execs every script in /etc/grub.d/
 
-which as you can guess it's a PITA to update in maintainer scripts (I
-already went through this once).
+So right now variables set in /etc/grub.d/00_foo can't be used by
+/etc/grub.d/10_bar.
 
-In addition, a number of packages that provide GRUB add-ons (memtest86,
-grub-invaders, desktop-base) have started providing update-grub hooks
-and calling that script in their scripts.  This behaviour is GRUB 2 specific
-(the older update-grub was a monolithic script with all the cruft), and AFAICT
-to the date only in Debian, but there's no reason it can't be merged with
-their upstreams.
+> The assignments should be written like this:
+> 
+> : ${GRUB_CMDLINE_LINUX=foo=bar quux=1}
 
-All in all, even if you want to change it I think there should be a smooth
-transition that doesn't break current usage.
+What does this do?  It doesn't seem to have effect when GRUB_CMDLINE_LINUX
+is already set.
+
+> In some cases, appending more stuff would be preferred, but for
+> GRUB_CMDLINE_LINUX, it's better to allow the earlier templates or the
+> environment to cancel the additions.
+
+How would this work?
 
 -- 
 Robert Millan
