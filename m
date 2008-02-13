@@ -1,46 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JPNSW-0008Qb-6A
-	for mharc-grub-devel@gnu.org; Wed, 13 Feb 2008 14:39:56 -0500
+	id 1JPOG1-0001ua-GT
+	for mharc-grub-devel@gnu.org; Wed, 13 Feb 2008 15:31:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JPNSU-0008OU-3y
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 14:39:54 -0500
+	id 1JPOG0-0001uM-3F
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 15:31:04 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JPNSS-0008M4-IO
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 14:39:53 -0500
+	id 1JPOFr-0001tO-Gu
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 15:31:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JPNSS-0008Ls-5Q
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 14:39:52 -0500
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JPOFr-0001tJ-Bq
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 15:30:55 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JPNSR-0003mG-Q0
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 14:39:51 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JPNQd-0006hd-So
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 20:38:02 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JPNOI-0007VV-UP
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 20:35:34 +0100
-Date: Wed, 13 Feb 2008 20:35:34 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080213193534.GA28711@thorin>
-References: <47B19C57.9020902@leat.rub.de> <20080213154224.GB30040@thorin>
-	<47B32029.200@leat.rub.de>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <47B32029.200@leat.rub.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Add option to grub-probe to accept system devices as
-	arguments
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JPOFX-0000uO-Jr
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 15:30:55 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JPOFB-0001ZW-PW
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 20:30:13 +0000
+Received: from adsl-69-234-191-77.dsl.irvnca.pacbell.net ([69.234.191.77])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 13 Feb 2008 20:30:13 +0000
+Received: from wa1ter by adsl-69-234-191-77.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Wed, 13 Feb 2008 20:30:13 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Wed, 13 Feb 2008 12:31:09 -0800
+Organization: none
+Message-ID: <fovk0e$j4c$1@ger.gmane.org>
+References: <ca0f59980802092133k7e02406et94f7daf26df44367@mail.gmail.com>	<ca0f59980802110628n5813d59bq7bc204c42ca6166e@mail.gmail.com>	<ca0f59980802111245u20674c61h9435e19d3053c49a@mail.gmail.com>	<ca0f59980802111246v35aadc23s85c0e12910950d6a@mail.gmail.com>	<1202766709.5108.7.camel@k9.localnet>
+	<20080212111902.GC18073@thorin>	<ca0f59980802121047i1b482dacvb606b120fbdfc5b6@mail.gmail.com>	<20080212193650.GA3319@thorin>	<ca0f59980802130240nfa34e5fw8b02ddf297ea6c84@mail.gmail.com>	<fov95d$7sn$1@ger.gmane.org>
+	<ca0f59980802130937w19d47caap68e43c19ebcb90d7@mail.gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-191-77.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2008021304)
+In-Reply-To: <ca0f59980802130937w19d47caap68e43c19ebcb90d7@mail.gmail.com>
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: [PATCH] a.out support for multiboot and freebsd
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,54 +56,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Feb 2008 19:39:54 -0000
+X-List-Received-Date: Wed, 13 Feb 2008 20:31:04 -0000
 
-On Wed, Feb 13, 2008 at 05:51:53PM +0100, Fabian Greffrath wrote:
-> Robert Millan schrieb:
-> >I find that too unreliable.  How do you reproduce current behaviour with
-> >the command "grub-probe -t fs /dev/sda1" ?
-> 
-> I don't see the problem. Why should this be unreliable?
-> 
-> If the device does not exist, grub-probe will throw a "cannot stat 
-> /dev/sda1" error with and without the patch. If the device does exist, 
-> grub-probe will throw a "cannot find device for /dev/sda1" error without 
-> the patch and will return "ext2" with the patch applied.
-> 
-> See the following examples (I have /dev/hda1, but not /dev/sda1):
-> 
-> 	Patched grub-probe:
-> 	# grub-probe -t fs /dev/sda1
-> 	grub-probe: error: cannot stat /dev/sda1.
-> 	# grub-probe -t fs /dev/hda1
-> 	ext2
-> 	
-> 	Current grub-probe:
-> 	# grub-probe -t fs /dev/sda1
-> 	grub-probe: error: Cannot stat `/dev/sda1'
-> 	# grub-probe -t fs /dev/hda1
-> 	grub-probe: error: cannot find a device for /dev/hda1.
+Bean wrote:
+> On Feb 14, 2008 1:25 AM, walt<wa1ter@myrealbox.com>  wrote:
 
-The last one sounds like a bug.
+>> ...
+>> I'm wondering if you have commited all of your UFS/FFS patches to
+>> cvs.  Seems like I'm seeing some old UFS problems that you fixed
+>> once already(?).
 
-> >I'd prefer exposed user options than hidden behaviour like this one.
-> 
-> I still don't see the problem. The program will behave absolutely 
-> predictable: If the argument is a block device it will print the device's 
-> file system. If the argument is a valid path, it will prints the 
-> corresponding device's file system. If the argument is none of both, it 
-> will throw an error.
+> Is it possible that your build is not clean ? you can try to run make
+> distclean and then configure and make, see if there is any difference.
 
-Yes, but does the user know that?  Which interface is easier to figure out
-for the user, one in which different actions require different parameters,
-or one where the same parameters act in completely different way depending
-on the file?
+Yes, I do that every time.  I'm betting that your source tree is not
+the same as mine -- i.e. you have some patches I don't have.  Could
+you perhaps put up a tarball of your working source tree so I can
+compare it to mine?
 
--- 
-Robert Millan
+> i'm also putting my compiled version at:
+>
+> http://grub4dos.sourceforge.net/grub2/g2ldr
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Yes, this works perfectly except that I still can't read my openbsd
+filesystem correctly.  I can list / but none of the subdirectories,
+and I can't even read a small text file from /.  (I guess that also
+means I can't properly read the directories in /).  Everything I try
+gives me 'out of partition' or similar.
+
+Progress! :o)
+
+
+
 
 
