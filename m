@@ -1,48 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JPLMC-0006KM-Sr
-	for mharc-grub-devel@gnu.org; Wed, 13 Feb 2008 12:25:16 -0500
+	id 1JPLYS-0004d9-29
+	for mharc-grub-devel@gnu.org; Wed, 13 Feb 2008 12:37:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JPLMA-0006Hc-L8
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 12:25:14 -0500
+	id 1JPLYP-0004cR-4q
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 12:37:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JPLM8-0006HG-Bh
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 12:25:13 -0500
+	id 1JPLYN-0004bR-Ev
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 12:37:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JPLM8-0006HD-3x
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 12:25:12 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JPLM7-0001BF-TQ
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 12:25:12 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JPLM5-0000Pd-45
-	for grub-devel@gnu.org; Wed, 13 Feb 2008 17:25:09 +0000
-Received: from adsl-69-234-191-77.dsl.irvnca.pacbell.net ([69.234.191.77])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 13 Feb 2008 17:25:09 +0000
-Received: from wa1ter by adsl-69-234-191-77.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Wed, 13 Feb 2008 17:25:09 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: walt <wa1ter@myrealbox.com>
-Date: Wed, 13 Feb 2008 09:25:53 -0800
-Organization: none
-Message-ID: <fov95d$7sn$1@ger.gmane.org>
-References: <ca0f59980802092133k7e02406et94f7daf26df44367@mail.gmail.com>	<ca0f59980802101428j33f31b63t3ec0f1d2575c78fb@mail.gmail.com>	<fopl01$k6u$1@ger.gmane.org>	<ca0f59980802110628n5813d59bq7bc204c42ca6166e@mail.gmail.com>	<ca0f59980802111245u20674c61h9435e19d3053c49a@mail.gmail.com>	<ca0f59980802111246v35aadc23s85c0e12910950d6a@mail.gmail.com>	<1202766709.5108.7.camel@k9.localnet>
-	<20080212111902.GC18073@thorin>	<ca0f59980802121047i1b482dacvb606b120fbdfc5b6@mail.gmail.com>	<20080212193650.GA3319@thorin>
-	<ca0f59980802130240nfa34e5fw8b02ddf297ea6c84@mail.gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JPLYN-0004bJ-6K
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 12:37:51 -0500
+Received: from ti-out-0910.google.com ([209.85.142.184])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JPLYM-0007Vv-Nj
+	for grub-devel@gnu.org; Wed, 13 Feb 2008 12:37:51 -0500
+Received: by ti-out-0910.google.com with SMTP id a20so100348tia.10
+	for <grub-devel@gnu.org>; Wed, 13 Feb 2008 09:37:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=lD2N/aaqCFZ8VKRd6KdPlqIbwA3TwvXtbmIVjXkjLHY=;
+	b=ndfBfkUA3VyX2yN6wV88vBpwWX65byMXzi3BRQgt+nzjQhpsidfP6N/D8Jf3TRqOysQfxkEwOFsP47VSmWXKNUpBxOZvIJNsmOEe7yuaNZaUgdFAutWjq2yDmWNNk2eK3O6lTQCDOrRaVfYylHryjGcHc7bkwArFS5q9GoUrujk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=wU48Z1kuULU5z/iiICrHOen/YFoNaUliKbd4BRFI0DbVeh/+Y0EGiEIQ2l1OG+nh9pPDlzubTE9BVasRFp3dY/NHINeiqSTogvi9ztwvdgtcZexVo6KDOw1aOvRql49XlswUrbqnFOxNWoY82BNNyTNqoxM5IEEglYWkcKz+jgY=
+Received: by 10.110.42.13 with SMTP id p13mr202090tip.34.1202924267808;
+	Wed, 13 Feb 2008 09:37:47 -0800 (PST)
+Received: by 10.110.62.19 with HTTP; Wed, 13 Feb 2008 09:37:47 -0800 (PST)
+Message-ID: <ca0f59980802130937w19d47caap68e43c19ebcb90d7@mail.gmail.com>
+Date: Thu, 14 Feb 2008 01:37:47 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <fov95d$7sn$1@ger.gmane.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-191-77.dsl.irvnca.pacbell.net
-User-Agent: Thunderbird 3.0a1pre (X11/2008021304)
-In-Reply-To: <ca0f59980802130240nfa34e5fw8b02ddf297ea6c84@mail.gmail.com>
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Content-Disposition: inline
+References: <ca0f59980802092133k7e02406et94f7daf26df44367@mail.gmail.com>
+	<ca0f59980802110628n5813d59bq7bc204c42ca6166e@mail.gmail.com>
+	<ca0f59980802111245u20674c61h9435e19d3053c49a@mail.gmail.com>
+	<ca0f59980802111246v35aadc23s85c0e12910950d6a@mail.gmail.com>
+	<1202766709.5108.7.camel@k9.localnet> <20080212111902.GC18073@thorin>
+	<ca0f59980802121047i1b482dacvb606b120fbdfc5b6@mail.gmail.com>
+	<20080212193650.GA3319@thorin>
+	<ca0f59980802130240nfa34e5fw8b02ddf297ea6c84@mail.gmail.com>
+	<fov95d$7sn$1@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: [PATCH] a.out support for multiboot and freebsd
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,39 +58,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Feb 2008 17:25:14 -0000
+X-List-Received-Date: Wed, 13 Feb 2008 17:37:54 -0000
 
-Bean wrote:
-
-> Ok. I also fix the alloc magic broken problem, it's caused by
-> grub_elf_file, which will close the file when the elf magic is not
-> found. However, the upper level still use that file, that cause the
-> memory problem.
+On Feb 14, 2008 1:25 AM, walt <wa1ter@myrealbox.com> wrote:
+> Bean wrote:
 >
-> The patch should be applied after the previous bsd.diff...
+> > Ok. I also fix the alloc magic broken problem, it's caused by
+> > grub_elf_file, which will close the file when the elf magic is not
+> > found. However, the upper level still use that file, that cause the
+> > memory problem.
+> >
+> > The patch should be applied after the previous bsd.diff...
+>
+> I'm very confused by the results :o/  I'm now running today's cvs
+> plus bsd.diff plus bsd_2.diff.  Some things work and some don't.
+>
+> I can boot openbsd perfectly -- but only if I load the 'bsd' kernel
+> from a different filesystem e.g. FAT32.  I can't read any files from
+> the FFS/UFS on my openbsd partition -- I get 'outside of partition'.
+>
+> I can multiboot netbsd perfectly -- but not from the netbsd partition.
+> If I 'multiboot /netbsd' from the netbsd partition I get 'broken magic'.
+> However, I can 'netbsd /netbsd' perfectly from the netbsd partition.
+> (See why I'm confused?)
+>
+> When I 'freebsd /boot/loader' or 'freebsd /boot/kernel/kernel' from
+> the FreeBSD partition I get 'broken magic'.  If I 'freebsd /kernel'
+> from a FAT32 partition the kernel seems to load okay but then when
+> I 'boot' nothing prints to the console and the OS never starts.
+> If I 'freebsd /loader' from a FAT fs then the loader runs correctly
+> but of course I need to set 'currdev' by hand.
+>
+> I'm wondering if you have commited all of your UFS/FFS patches to
+> cvs.  Seems like I'm seeing some old UFS problems that you fixed
+> once already(?).
 
-I'm very confused by the results :o/  I'm now running today's cvs
-plus bsd.diff plus bsd_2.diff.  Some things work and some don't.
+Is it possible that your build is not clean ? you can try to run make
+distclean and then configure and make, see if there is any difference.
 
-I can boot openbsd perfectly -- but only if I load the 'bsd' kernel
-from a different filesystem e.g. FAT32.  I can't read any files from
-the FFS/UFS on my openbsd partition -- I get 'outside of partition'.
+i'm also putting my compiled version at:
 
-I can multiboot netbsd perfectly -- but not from the netbsd partition.
-If I 'multiboot /netbsd' from the netbsd partition I get 'broken magic'.
-However, I can 'netbsd /netbsd' perfectly from the netbsd partition.
-(See why I'm confused?)
+http://grub4dos.sourceforge.net/grub2/g2ldr
 
-When I 'freebsd /boot/loader' or 'freebsd /boot/kernel/kernel' from
-the FreeBSD partition I get 'broken magic'.  If I 'freebsd /kernel'
-from a FAT32 partition the kernel seems to load okay but then when
-I 'boot' nothing prints to the console and the OS never starts.
-If I 'freebsd /loader' from a FAT fs then the loader runs correctly
-but of course I need to set 'currdev' by hand.
+you can load it as linux kernel, please see if it helps.
 
-I'm wondering if you have commited all of your UFS/FFS patches to
-cvs.  Seems like I'm seeing some old UFS problems that you fixed
-once already(?).
-
+-- 
+Bean
 
 
