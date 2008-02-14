@@ -1,47 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JPitl-0005vL-RD
-	for mharc-grub-devel@gnu.org; Thu, 14 Feb 2008 13:33:29 -0500
+	id 1JPkqt-0002we-E8
+	for mharc-grub-devel@gnu.org; Thu, 14 Feb 2008 15:38:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JPitj-0005uZ-St
-	for grub-devel@gnu.org; Thu, 14 Feb 2008 13:33:27 -0500
+	id 1JPkqs-0002vY-Bh
+	for grub-devel@gnu.org; Thu, 14 Feb 2008 15:38:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JPiti-0005uJ-1k
-	for grub-devel@gnu.org; Thu, 14 Feb 2008 13:33:26 -0500
+	id 1JPkqp-0002uU-NR
+	for grub-devel@gnu.org; Thu, 14 Feb 2008 15:38:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JPith-0005uG-T5
-	for grub-devel@gnu.org; Thu, 14 Feb 2008 13:33:25 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JPith-0006M8-Bw
-	for grub-devel@gnu.org; Thu, 14 Feb 2008 13:33:25 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JPite-0005ri-Lo
-	for grub-devel@gnu.org; Thu, 14 Feb 2008 18:33:22 +0000
-Received: from cpe-58-170-108-206.sa.bigpond.net.au ([58.170.108.206])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Thu, 14 Feb 2008 18:33:22 +0000
-Received: from arthur.marsh by cpe-58-170-108-206.sa.bigpond.net.au with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Thu, 14 Feb 2008 18:33:22 +0000
-X-Injected-Via-Gmane: http://gmane.org/
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JPkqp-0002uQ-Fc
+	for grub-devel@gnu.org; Thu, 14 Feb 2008 15:38:35 -0500
+Received: from mailout01.sul.t-online.de ([194.25.134.80]
+	helo=mailout01.sul.t-online.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1JPkqo-0003yo-Ry
+	for grub-devel@gnu.org; Thu, 14 Feb 2008 15:38:35 -0500
+Received: from fwd34.aul.t-online.de by mailout01.sul.t-online.com with smtp 
+	id 1JPkql-00051V-01; Thu, 14 Feb 2008 21:38:31 +0100
+Received: from [10.3.2.2]
+	(Zq0e7sZdrh7G4n2GQHbEbC3jfb+L7gXCdRLb8ajpYoD+9n4tPJJwV-RnaytFKpBZtq@[217.235.197.144])
+	by fwd34.aul.t-online.de
+	with esmtp id 1JPkpw-0RFUUC0; Thu, 14 Feb 2008 21:37:40 +0100
+Message-ID: <47B4A696.4080109@t-online.de>
+Date: Thu, 14 Feb 2008 21:37:42 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-From: Arthur Marsh <arthur.marsh@internode.on.net>
-Date: Fri, 15 Feb 2008 04:58:41 +1030
-Message-ID: <ksde85-sd6.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
-References: <cuhb85-797.ln1@CPE-124-182-119-184.sa.bigpond.net.au>	<b80f61010802130841l68c25816v9dc37072a462a373@mail.gmail.com>
-	<b80f61010802131050j323fd9fek89cf769377ce0ac7@mail.gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: cpe-58-170-108-206.sa.bigpond.net.au
-User-Agent: Mozilla-Thunderbird 2.0.0.9 (X11/20080110)
-In-Reply-To: <b80f61010802131050j323fd9fek89cf769377ce0ac7@mail.gmail.com>
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Starting grub 2 from grub legacy?
+Content-Type: multipart/mixed; boundary="------------000207040003080901050900"
+X-ID: Zq0e7sZdrh7G4n2GQHbEbC3jfb+L7gXCdRLb8ajpYoD+9n4tPJJwV-RnaytFKpBZtq
+X-TOI-MSGID: 088aa3f2-4dc5-461d-a2c4-7b57dfec8cb8
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: [PATCH] Abort cat command with ESC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,99 +45,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Feb 2008 18:33:28 -0000
+X-List-Received-Date: Thu, 14 Feb 2008 20:38:38 -0000
 
-ardoRic wrote, on 2008-02-14 05:20:
-> Hi.
-> 
-> I tried it and didn't exactly work.
-> 
-> the grub entry you are looking for is:
-> 
-> title Chainload Grub2
-> root (hd0,0) # or whatever your root is
-> kernel /boot/grub/core.img
-> savedefault
-> 
-> This is what i had before commenting it out, and i tried it out and works.
-> 
-> Regards,
-> Ricardo Silva
-> 
-> On Feb 13, 2008 4:41 PM, ardoRic <ardoric@gmail.com> wrote:
->> Hello there,
->>
->> running 'dpkg-reconfigure grub-pc' doesnt get you that option back ?
->>
->> Ricardo Silva
+This is a multi-part message in MIME format.
+--------------000207040003080901050900
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-I have in /boot/grub/menu.lst for grub-legacy:
+A minor feature addition.
 
-[edit]
+2008-02-14  Christian Franke  <franke@computer.org>
+
+	* commands/cat.c (grub_cmd_cat): Add break on
+	GRUB_TERM_ESC key.
 
 
-title           Debian GNU/Linux, kernel 2.6.23 (recovery mode)
-root            (hd0,4)
-kernel          /boot/vmlinuz-2.6.23 root=/dev/hda5 ro noisapnp single
-initrd          /boot/initrd.img-2.6.23
-savedefault
 
-title Chainload Grub2
-root (hd0,4) # or whatever your root is
-kernel /boot/grub/core.img
-savedefault
+--------------000207040003080901050900
+Content-Type: text/x-patch;
+ name="grub2-cat-abort.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="grub2-cat-abort.patch"
 
-[end quote]
+--- grub2.orig/commands/cat.c	2008-02-09 14:02:53.557039500 +0100
++++ grub2/commands/cat.c	2008-02-12 22:56:57.125000000 +0100
+@@ -59,6 +59,12 @@ grub_cmd_cat (struct grub_arg_list *stat
+ 	      grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
+ 	    }
+ 	}
++
++      if (GRUB_TERM_ASCII_CHAR (grub_checkkey ()) == GRUB_TERM_ESC)
++	{
++	  grub_getkey ();
++	  break;
++	}
+     }
+ 
+   grub_putchar ('\n');
 
-and I get a looping invalid syntax error when I select the "Chainload 
-Grub2" option on the grub-legacy menu, but I can load kernels like the 
-one listed above alright from grub-legacy.
-
-Could the:
-
-# or whatever your root is
-
-on the same line as:
-
-root (hd0,4)
-
-be the problem?
-
-ls /boot/grub
-acorn.mod       gfxterm.mod                     normal.mod
-affs.mod        gpt.mod                         pc.mod
-amiga.mod       grub.cfg                        play.mod
-apple.mod       gzio.mod                        pxeboot.img
-bitmap.mod      halt.mod                        raid.mod
-blocklist.mod   hello.mod                       reboot.mod
-boot.img        help.mod                        reiserfs_stage1_5
-boot.mod        hfs.mod                         search.mod
-cat.mod         hfsplus.mod                     sfs.mod
-_chain.mod      iso9660.mod                     stage1
-chain.mod       iso9660_stage1_5                stage2
-cmp.mod         jfs.mod                         sun.mod
-command.lst     jfs_stage1_5                    terminal.mod
-configfile.mod  kernel.img                      terminfo.mod
-core.img        _linux.mod                      test.mod
-default         linux.mod                       tga.mod
-device.map      loopback.mod                    ufs2_stage1_5
-diskboot.img    ls.mod                          ufs.mod
-e2fs_stage1_5   lvm.mod                         vbeinfo.mod
-elf.mod         menu.lst                        vbe.mod
-ext2.mod        menu.lst~                       vbetest.mod
-fat.mod         menu.lst_backup_by_grub2_prerm  video.mod
-fat_stage1_5    minix.mod                       videotest.mod
-ffs_stage1_5    minix_stage1_5                  vstafs_stage1_5
-font.mod        moddep.lst                      xfs.mod
-fshelp.mod      _multiboot.mod                  xfs_stage1_5
-fs.lst          multiboot.mod
-
-dpkg -l grub-pc
-...
-||/ Name           Version        Description
-+++-==============-==============-============================================
-ii  grub-pc        1.96+20080213- GRand Unified Bootloader, version 2 
-(PC/BIOS
-
+--------------000207040003080901050900--
 
 
