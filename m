@@ -1,38 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JPmQQ-0001Wg-Ck
-	for mharc-grub-devel@gnu.org; Thu, 14 Feb 2008 17:19:26 -0500
+	id 1JQ0cr-0003Ru-Og
+	for mharc-grub-devel@gnu.org; Fri, 15 Feb 2008 08:29:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JPmQO-0001W6-DD
-	for grub-devel@gnu.org; Thu, 14 Feb 2008 17:19:24 -0500
+	id 1JQ0cp-0003R2-Gx
+	for grub-devel@gnu.org; Fri, 15 Feb 2008 08:29:11 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JPmQL-0001Uu-Gc
-	for grub-devel@gnu.org; Thu, 14 Feb 2008 17:19:23 -0500
+	id 1JQ0cm-0003Pe-O6
+	for grub-devel@gnu.org; Fri, 15 Feb 2008 08:29:10 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JPmQL-0001Um-AI
-	for grub-devel@gnu.org; Thu, 14 Feb 2008 17:19:21 -0500
-Received: from mailout02.sul.t-online.de ([194.25.134.17]
-	helo=mailout02.sul.t-online.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1JPmQK-000676-Rh
-	for grub-devel@gnu.org; Thu, 14 Feb 2008 17:19:21 -0500
-Received: from fwd34.aul.t-online.de by mailout02.sul.t-online.com with smtp 
-	id 1JPmQK-00046v-00; Thu, 14 Feb 2008 23:19:20 +0100
-Received: from [10.3.2.2]
-	(Sy-gVuZOghcc6cV1vORtCcv92n42iWjClSyq+OenePyrCNWFA+J9+iSGsW1fkwKwVt@[217.235.206.156])
-	by fwd34.aul.t-online.de
-	with esmtp id 1JPmQA-0Pf2ye0; Thu, 14 Feb 2008 23:19:10 +0100
-Message-ID: <47B4BE63.5050703@t-online.de>
-Date: Thu, 14 Feb 2008 23:19:15 +0100
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JQ0cm-0003PY-FB
+	for grub-devel@gnu.org; Fri, 15 Feb 2008 08:29:08 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JQ0cm-0007Mv-Ax
+	for grub-devel@gnu.org; Fri, 15 Feb 2008 08:29:08 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JQ0ce-0008OB-Qj
+	for grub-devel@gnu.org; Fri, 15 Feb 2008 13:29:00 +0000
+Received: from adsl-69-234-212-241.dsl.irvnca.pacbell.net ([69.234.212.241])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 15 Feb 2008 13:29:00 +0000
+Received: from wa1ter by adsl-69-234-212-241.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Fri, 15 Feb 2008 13:29:00 +0000
+X-Injected-Via-Gmane: http://gmane.org/
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------030008020708030609000305"
-X-ID: Sy-gVuZOghcc6cV1vORtCcv92n42iWjClSyq+OenePyrCNWFA+J9+iSGsW1fkwKwVt
-X-TOI-MSGID: 7935a75b-7cb1-4351-aa5f-23ccb63a6cb2
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] Detect line wrap and ESC in pager
+From: walt <wa1ter@myrealbox.com>
+Date: Fri, 15 Feb 2008 05:29:53 -0800
+Organization: none
+Message-ID: <fp442l$dpl$1@ger.gmane.org>
+References: <ca0f59980802092133k7e02406et94f7daf26df44367@mail.gmail.com>	<ca0f59980802111246v35aadc23s85c0e12910950d6a@mail.gmail.com>	<1202766709.5108.7.camel@k9.localnet>
+	<20080212111902.GC18073@thorin>	<ca0f59980802121047i1b482dacvb606b120fbdfc5b6@mail.gmail.com>	<20080212193650.GA3319@thorin>	<ca0f59980802130240nfa34e5fw8b02ddf297ea6c84@mail.gmail.com>	<fov95d$7sn$1@ger.gmane.org>	<ca0f59980802130937w19d47caap68e43c19ebcb90d7@mail.gmail.com>	<fovk0e$j4c$1@ger.gmane.org>
+	<ca0f59980802131843u7524dc5ew1d32cc07448306c7@mail.gmail.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-212-241.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2008021503)
+In-Reply-To: <ca0f59980802131843u7524dc5ew1d32cc07448306c7@mail.gmail.com>
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: [PATCH] a.out support for multiboot and freebsd
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,159 +56,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Feb 2008 22:19:25 -0000
+X-List-Received-Date: Fri, 15 Feb 2008 13:29:11 -0000
 
-This is a multi-part message in MIME format.
---------------030008020708030609000305
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+Bean wrote:
+> On Feb 14, 2008 4:31 AM, walt<wa1ter@myrealbox.com>  wrote:
+>> Yes, this works perfectly except that I still can't read my openbsd
+>> filesystem correctly.  I can list / but none of the subdirectories,
+>> and I can't even read a small text file from /.  (I guess that also
+>> means I can't properly read the directories in /).  Everything I try
+>> gives me 'out of partition' or similar.
+>>
+>> Progress! :o)
+>
+> In that case, it should be a fs problem, what's the disk layout, how
+> big is your ufs partition ? It could be handy if you can make a small
+> image that produce similar results.
 
-The pager=1 setting is not effective for files with very long (or no) lines.
-This patch fixes this and allows to disable the pager with ESC.
-The latter is useful in conjunction with the "abort cat command" patch.
+I made a small openbsd image to send you, but it works perfectly with
+your g2ldr so there's no point in sending it :o)  I think that problem
+is not worth your time or mine.
 
-Christian
+I still have the bigger problem that my grub2 doesn't work like your
+g2ldr.  My version still halts with 'broken magic' or reboots instantly
+when I type 'boot'.  These are bugs that I was seeing several weeks
+ago and you already fixed them once, but now they are back again.
 
-2008-02-14  Christian Franke  <franke@computer.org>
+I still think that a patch or two never got committed to cvs, but I
+don't know which one(s).  Could you try applying your bsd.diff and
+bsd_2.diff to current cvs sources and see if it works for you?
 
-	* kern/term.c (grub_more_columns): New variable.
-	(grub_putcode): Add detection of line wrap for pager.
-	Disable pager on GRUB_TERM_ESC.
-	(grub_set_more): Initialize grub_more_columns.
+Here is what I do:
+
+Apply the two patches to a clean cvs tree.
+./autogen.sh  [because you patched an rmk file]
+mkdir build
+cd build
+../configure && make
+rm ata.mod
+./grub-mkimage -d . -o grub2 *.mod
+
+Then I use grub legacy to boot grub2 as the 'kernel'.
+
+Do you see any problems with the above?  Does it work properly for
+you?
+
+Thanks, Bean!
 
 
 
---------------030008020708030609000305
-Content-Type: text/x-patch;
- name="grub2-term-pager.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-term-pager.patch"
 
---- grub2.orig/kern/term.c	2007-12-25 23:15:24.671875000 +0100
-+++ grub2/kern/term.c	2008-02-14 21:44:49.640625000 +0100
-@@ -31,6 +31,9 @@ static grub_term_t grub_cur_term;
- /* The amount of lines counted by the pager.  */
- static int grub_more_lines;
- 
-+/* The last column count seen by the pager.  */
-+static int grub_more_columns;
-+
- /* If the more pager is active.  */
- static int grub_more;
- 
-@@ -94,8 +97,6 @@ grub_term_get_current (void)
- void
- grub_putcode (grub_uint32_t code)
- {
--  int height = grub_getwh () & 255;
--
-   if (code == '\t' && grub_cur_term->getxy)
-     {
-       int n;
-@@ -110,36 +111,70 @@ grub_putcode (grub_uint32_t code)
-   (grub_cur_term->putchar) (code);
-   
-   if (code == '\n')
--    {
--      grub_putcode ('\r');
-+    (grub_cur_term->putchar) ('\r');
- 
--      grub_more_lines++;
-+  /* Return if pager is disabled.  */
-+  if (! grub_more)
-+    return;
- 
--      if (grub_more && grub_more_lines == height - 1)
-+  /* Return on if no line feed and no line wrap.  */ 
-+  if (code == '\n')
-+    grub_more_columns = 0;
-+  else if (code == '\r')
-+    {
-+      grub_more_columns = 0;
-+      return;
-+    }
-+  else if (grub_cur_term->getxy)
-+    {
-+      int column = grub_getxy () >> 8;
-+      if (column >= grub_more_columns)
- 	{
--	  char key;
--	  int pos = grub_getxy ();
--
--	  /* Show --MORE-- on the lower left side of the screen.  */
--	  grub_gotoxy (1, height - 1);
--	  grub_setcolorstate (GRUB_TERM_COLOR_HIGHLIGHT);
--	  grub_printf ("--MORE--");
--	  grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
--
--	  key = grub_getkey ();
--	  
--	  /* Remove the message.  */
--	  grub_gotoxy (1, height - 1);
--	  grub_printf ("        ");
--	  grub_gotoxy (pos >> 8, pos & 0xFF);
--	  
--	  /* Scroll one lines or an entire page, depending on the key.  */
--	  if (key == '\r' || key =='\n')
--	    grub_more_lines--;
--	  else
--	    grub_more_lines = 0;
-+          grub_more_columns = column;
-+	  return;
- 	}
-+      grub_more_columns = column;
-     }
-+  else
-+    return;
-+
-+  /* Return if line count not exceeded.  */
-+  grub_more_lines++;
-+  int height = grub_getwh () & 0xff;
-+
-+  if (grub_more_lines < height - 1)
-+    return;
-+
-+  /* Reset pager to avoid recursion arrives here.  */
-+  int more_lines = grub_more_lines;
-+  grub_more_lines = 0;
-+  grub_more_columns = 0;
-+
-+  int pos = grub_getxy ();
-+
-+  /* Show --MORE-- on the lower left side of the screen.  */
-+  grub_gotoxy (1, height - 1);
-+  grub_setcolorstate (GRUB_TERM_COLOR_HIGHLIGHT);
-+  grub_printf ("--MORE--");
-+  grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
-+
-+  int key = GRUB_TERM_ASCII_CHAR (grub_getkey ());
-+
-+  /* Remove the message.  */
-+  grub_gotoxy (1, height - 1);
-+  grub_printf ("        ");
-+  grub_gotoxy (pos >> 8, pos & 0xFF);
-+
-+  grub_more_columns = pos >> 8;
-+
-+  /* Scroll one lines or an entire page, depending on the key.
-+     Turn pager off with ESC to allow command abort with another ESC.  */
-+  if (key == '\r' || key == '\n')
-+    grub_more_lines = more_lines - 0;
-+  else if (key == GRUB_TERM_ESC)
-+    grub_more_lines = -10000;
-+  else
-+    grub_more_lines = 0;
- }
- 
- /* Put a character. C is one byte of a UTF-8 stream.
-@@ -273,4 +308,5 @@ grub_set_more (int onoff)
-     grub_more--;
- 
-   grub_more_lines = 0;
-+  grub_more_columns = grub_getxy () >> 8;
- }
-
---------------030008020708030609000305--
 
 
