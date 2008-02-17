@@ -1,44 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JQk1P-0008Sq-FF
-	for mharc-grub-devel@gnu.org; Sun, 17 Feb 2008 08:57:35 -0500
+	id 1JQkL8-0002xT-Vo
+	for mharc-grub-devel@gnu.org; Sun, 17 Feb 2008 09:17:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JQk1N-0008R6-BH
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 08:57:33 -0500
+	id 1JQkL7-0002x2-Ds
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 09:17:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JQk1K-0008O1-VT
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 08:57:32 -0500
+	id 1JQkL5-0002w0-OK
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 09:17:56 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JQk1J-0008Nn-VW
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 08:57:30 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JQk1J-0000bT-7n
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 08:57:29 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JQk13-00032k-MX
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 14:57:14 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JQjyx-0004J7-7Z
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 14:55:03 +0100
-Date: Sun, 17 Feb 2008 14:55:03 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JQkL5-0002vr-H3
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 09:17:55 -0500
+Received: from bigbox.boeglin.org ([88.191.20.48])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex@boeglin.org>) id 1JQkL5-0005ZN-65
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 09:17:55 -0500
+Received: by bigbox.boeglin.org (Postfix, from userid 1000)
+	id 3FAF69408A; Sun, 17 Feb 2008 15:18:23 +0100 (CET)
+Date: Sun, 17 Feb 2008 15:18:23 +0100
+From: Alexandre Boeglin <alex@boeglin.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080217135503.GD15576@thorin>
-References: <47B4A696.4080109@t-online.de>
+Message-ID: <20080217141823.GE8497@boeglin.org>
+References: <20080208161534.GA19324@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <47B4A696.4080109@t-online.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Abort cat command with ESC
+In-Reply-To: <20080208161534.GA19324@thorin>
+User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] sleep.mod
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,48 +41,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Feb 2008 13:57:33 -0000
+X-List-Received-Date: Sun, 17 Feb 2008 14:17:58 -0000
 
-
-Committed.
-
-On Thu, Feb 14, 2008 at 09:37:42PM +0100, Christian Franke wrote:
-> A minor feature addition.
-> 
-> 2008-02-14  Christian Franke  <franke@computer.org>
-> 
-> 	* commands/cat.c (grub_cmd_cat): Add break on
-> 	GRUB_TERM_ESC key.
-> 
-> 
-
-> --- grub2.orig/commands/cat.c	2008-02-09 14:02:53.557039500 +0100
-> +++ grub2/commands/cat.c	2008-02-12 22:56:57.125000000 +0100
-> @@ -59,6 +59,12 @@ grub_cmd_cat (struct grub_arg_list *stat
->  	      grub_setcolorstate (GRUB_TERM_COLOR_STANDARD);
->  	    }
->  	}
+Le ven 08 f=E9v 2008 =E0 17:15:35 +0100, Robert Millan a =E9crit :
+> +static int
+> +grub_interruptible_millisleep (grub_uint32_t ms)
+> +{
+> +  grub_uint32_t end_at;
+> + =20
+> +  end_at =3D grub_get_rtc () + grub_div_roundup (ms * GRUB_TICKS_PER_S=
+ECOND, 1000);
+> + =20
+> +  while (grub_get_rtc () < end_at)
+> +    if (GRUB_TERM_ASCII_CHAR (grub_checkkey ()) =3D=3D GRUB_TERM_ESC)
+> +      return 1;
 > +
-> +      if (GRUB_TERM_ASCII_CHAR (grub_checkkey ()) == GRUB_TERM_ESC)
-> +	{
-> +	  grub_getkey ();
-> +	  break;
-> +	}
->      }
->  
->    grub_putchar ('\n');
+> +  return 0;
+> +}
 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
+I have a few issues with this on a EFI machine:
+- if I press any other key but ESC, the sleep command is not interruptibl=
+e
+  anymore
+- the keys I press are read when the command returns
 
+Does this happen on other machines as well ?
 
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Alex
 
 
