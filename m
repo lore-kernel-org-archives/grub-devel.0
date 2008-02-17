@@ -1,52 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JQRms-0007KK-Sm
-	for mharc-grub-devel@gnu.org; Sat, 16 Feb 2008 13:29:22 -0500
+	id 1JQi4B-0002fj-3d
+	for mharc-grub-devel@gnu.org; Sun, 17 Feb 2008 06:52:19 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JQRmq-0007K0-Ja
-	for grub-devel@gnu.org; Sat, 16 Feb 2008 13:29:20 -0500
+	id 1JQi49-0002fO-CS
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 06:52:17 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JQRmp-0007IK-Oa
-	for grub-devel@gnu.org; Sat, 16 Feb 2008 13:29:20 -0500
+	id 1JQi47-0002eo-Ae
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 06:52:16 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JQRmp-0007IE-Jb
-	for grub-devel@gnu.org; Sat, 16 Feb 2008 13:29:19 -0500
-Received: from ti-out-0910.google.com ([209.85.142.187])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JQi47-0002el-1j
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 06:52:15 -0500
+Received: from bigbox.boeglin.org ([88.191.20.48])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JQRmp-0003bp-Av
-	for grub-devel@gnu.org; Sat, 16 Feb 2008 13:29:19 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so711575tia.10
-	for <grub-devel@gnu.org>; Sat, 16 Feb 2008 10:29:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=SEbn9eReJZTIQPXBg6RfopyloF4HcRpYofaqfaRmAMg=;
-	b=HUM3nj4V7/tVOQb+ayzLeZ7sW0NFh+pc0JG79BFBrp28n9+HNlVIu3vZiNkbS3/3hoVxgHudGgCK53o6CdPF8QZkEi3oIVhOI2/n3f9BmRqslJMZBt0lrED46FRO55ecDh+dmVUG/x6dH/JVfbETvozQWMKZ21iOzJq9OZGeXd0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=l0Z1X3tpV/6THdgmWipp+kOQQsOWOrx9aZce/icc4K8wb+Hd4Nbw2o3IKMp5IcIBqhs/m8m1IZNB4A5+lajQfdxBTuqURCU+nWwIYP08XnYQvYBVO/zcsxhjIC0CGEZSNZ1Y/9i8NWWRzOvTXosB65a06qZ+ReXvllp9VfKqc/U=
-Received: by 10.110.3.15 with SMTP id 15mr2841987tic.51.1203186556585;
-	Sat, 16 Feb 2008 10:29:16 -0800 (PST)
-Received: by 10.110.62.19 with HTTP; Sat, 16 Feb 2008 10:29:16 -0800 (PST)
-Message-ID: <ca0f59980802161029j484e7c5erd60640e4c2fc05ad@mail.gmail.com>
-Date: Sun, 17 Feb 2008 02:29:16 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1203185563.5135.5.camel@k9.localnet>
+	(envelope-from <alex@boeglin.org>) id 1JQi47-0001Q9-0y
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 06:52:15 -0500
+Received: by bigbox.boeglin.org (Postfix, from userid 1000)
+	id A73459408A; Sun, 17 Feb 2008 12:52:40 +0100 (CET)
+Date: Sun, 17 Feb 2008 12:52:40 +0100
+From: Alexandre Boeglin <alex@boeglin.org>
+To: grub-devel@gnu.org
+Message-ID: <20080217115240.GB8497@boeglin.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="9jxsPFA5p3P2qPhR"
 Content-Disposition: inline
-References: <ca0f59980802092133k7e02406et94f7daf26df44367@mail.gmail.com>
-	<fov95d$7sn$1@ger.gmane.org>
-	<ca0f59980802130937w19d47caap68e43c19ebcb90d7@mail.gmail.com>
-	<fovk0e$j4c$1@ger.gmane.org>
-	<ca0f59980802131843u7524dc5ew1d32cc07448306c7@mail.gmail.com>
-	<fp442l$dpl$1@ger.gmane.org>
-	<ca0f59980802150614k5b1e1295s29c9a4648db73ed8@mail.gmail.com>
-	<fp4mft$nog$1@ger.gmane.org>
-	<ca0f59980802160843w57dd776bybd4bbec1d0479913@mail.gmail.com>
-	<1203185563.5135.5.camel@k9.localnet>
+User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] a.out support for multiboot and freebsd
+Subject: [PATCH] fix GRUB_TICKS_PER_SECOND in include/grub/efi/time.h
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,29 +38,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 16 Feb 2008 18:29:21 -0000
+X-List-Received-Date: Sun, 17 Feb 2008 11:52:18 -0000
 
-On Feb 17, 2008 2:12 AM, walt <wa1ter@myrealbox.com> wrote:
->
-> On Sun, 2008-02-17 at 00:43 +0800, Bean wrote:
-> > ...
-> > Anyway, i think the bsd module should be fine, here is the whole
-> > patch, if nobody objects, i would like to commit it soon...
->
-> I vote yes, thanks.  I can boot freebsd directly, openbsd directly,
-> netbsd directly or using multiboot.  The only problem is that 'aout'
-> doesn't appear as one of the commands I can choose, so I couldn't
-> try it.  When I used grub-mkimage I included aout.mod -- should that
-> be needed in addition to bsd.mod?
->
-> Great work, Bean, thanks.
 
-aout is shared code for a.out support, bsd module use it to load the
-a.out format kernel (/boot/loader in freebsd). you don't need to
-specify it directly, grub-mkimage can figure out bsd depend on aout
-and load it automatically.
+--9jxsPFA5p3P2qPhR
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
--- 
-Bean
+Hi,
+
+This small patch fixes grub_get_rtc on EFI architecture. If I understood
+correctly, one minute is 60000 milliseconds, not 3600.
+
+Alex
+
+--9jxsPFA5p3P2qPhR
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="grub2_efitime.patch"
+
+Index: ChangeLog
+===================================================================
+RCS file: /sources/grub/grub2/ChangeLog,v
+retrieving revision 1.591
+diff -u -p -r1.591 ChangeLog
+--- ChangeLog	17 Feb 2008 10:32:02 -0000	1.591
++++ ChangeLog	17 Feb 2008 11:47:50 -0000
+@@ -1,3 +1,8 @@
++2008-02-17  Alexandre Boeglin  <alex@boeglin.org>
++
++	* include/grub/efi/time.h (GRUB_TICKS_PER_SECOND): One minute is 60 * 1000
++	milliseconds.
++
+ 2008-02-17  Robert Millan  <rmh@aybabtu.com>
+ 
+ 	* util/i386/pc/grub-setup.c (setup): In find_first_partition_start(),
+Index: include/grub/efi/time.h
+===================================================================
+RCS file: /sources/grub/grub2/include/grub/efi/time.h,v
+retrieving revision 1.2
+diff -u -p -r1.2 time.h
+--- include/grub/efi/time.h	21 Jul 2007 23:32:23 -0000	1.2
++++ include/grub/efi/time.h	17 Feb 2008 11:47:50 -0000
+@@ -1,6 +1,6 @@
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2006,2007  Free Software Foundation, Inc.
++ *  Copyright (C) 2006,2007,2008  Free Software Foundation, Inc.
+  *
+  *  GRUB is free software: you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -22,7 +22,7 @@
+ #include <grub/symbol.h>
+ 
+ /* This is destined to overflow when one minute passes by.  */
+-#define GRUB_TICKS_PER_SECOND	((1UL << 31) / 60 / 60 * 2)
++#define GRUB_TICKS_PER_SECOND	((1UL << 31) / 60 / 1000 * 2)
+ 
+ /* Return the real time in ticks.  */
+ grub_uint32_t EXPORT_FUNC (grub_get_rtc) (void);
+
+--9jxsPFA5p3P2qPhR--
 
 
