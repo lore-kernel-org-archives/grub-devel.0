@@ -1,35 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JQkum-0001tS-UF
-	for mharc-grub-devel@gnu.org; Sun, 17 Feb 2008 09:54:48 -0500
+	id 1JQlSV-0007hT-5L
+	for mharc-grub-devel@gnu.org; Sun, 17 Feb 2008 10:29:39 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JQkum-0001t5-2D
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 09:54:48 -0500
+	id 1JQlST-0007hE-3t
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 10:29:37 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JQkul-0001sW-1I
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 09:54:47 -0500
+	id 1JQlSR-0007gv-OY
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 10:29:36 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JQkuk-0001sT-O0
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 09:54:46 -0500
-Received: from bigbox.boeglin.org ([88.191.20.48])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JQlSR-0007gs-GQ
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 10:29:35 -0500
+Received: from mailout02.sul.t-online.de ([194.25.134.17]
+	helo=mailout02.sul.t-online.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <alex@boeglin.org>) id 1JQkuk-0005o3-Az
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 09:54:46 -0500
-Received: by bigbox.boeglin.org (Postfix, from userid 1000)
-	id D63B39408A; Sun, 17 Feb 2008 15:55:14 +0100 (CET)
-Date: Sun, 17 Feb 2008 15:55:14 +0100
-From: Alexandre Boeglin <alex@boeglin.org>
-To: grub-devel@gnu.org
-Message-ID: <20080217145514.GA10562@boeglin.org>
-References: <20080217115240.GB8497@boeglin.org>
-	<20080217121554.GD8497@boeglin.org>
+	(envelope-from <Christian.Franke@t-online.de>) id 1JQlSR-0005jJ-2K
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 10:29:35 -0500
+Received: from fwd35.aul.t-online.de by mailout02.sul.t-online.com with smtp 
+	id 1JQlSP-0000eC-00; Sun, 17 Feb 2008 16:29:33 +0100
+Received: from [10.3.2.2]
+	(rfhVDTZ-Zh0AsDmFRKHJZGpsGvqJnFgSq7lhsBSei2uAo8WsE1efPtzmJgpBFkOwXT@[217.235.237.148])
+	by fwd35.aul.t-online.de
+	with esmtp id 1JQlSM-0xO0rw0; Sun, 17 Feb 2008 16:29:30 +0100
+Message-ID: <47B852D9.1060807@t-online.de>
+Date: Sun, 17 Feb 2008 16:29:29 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="XsQoSWH+UP9D9v3l"
-Content-Disposition: inline
-In-Reply-To: <20080217121554.GD8497@boeglin.org>
-User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <47ACA35C.6080803@t-online.de>
+	<20080208231411.GC17287@thorin>	<47ACE69B.7070101@t-online.de>
+	<47ADDD07.3080203@t-online.de>	<20080209215923.GA25086@thorin>
+	<1202598270.2418.6.camel@dv>	<47AEFF8C.6090505@t-online.de>
+	<20080210151412.GA7404@thorin>	<47B61311.90005@t-online.de>
+	<20080217133107.GA15576@thorin>
+In-Reply-To: <20080217133107.GA15576@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] fix GRUB_TICKS_PER_SECOND in include/grub/efi/time.h
+X-ID: rfhVDTZ-Zh0AsDmFRKHJZGpsGvqJnFgSq7lhsBSei2uAo8WsE1efPtzmJgpBFkOwXT
+X-TOI-MSGID: e5ecd6b5-c725-4963-9431-930ca1af9805
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Create floppy emulation boot CD with grub-mkimage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,111 +53,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Feb 2008 14:54:48 -0000
+X-List-Received-Date: Sun, 17 Feb 2008 15:29:37 -0000
+
+Robert Millan wrote:
+> On Fri, Feb 15, 2008 at 11:32:49PM +0100, Christian Franke wrote:
+>   
+>>> I don't think it is really practical to support USB drives in 
+>>> grub-mkrescue.
+>>> You'd have to require root permissions, which IMO beats the point of having
+>>> a separate script from grub-install in first place.
+>>>       
+>> It may be useful to create small rescue images which can be later put on 
+>> USB key with dd.
+>> (BTW: The "floppy" image actually boots from USB at least on one of my 
+>> PC. It appears as hd0).
+>>     
+>
+> Yes, but how different would those be from floppy output?  As you point out,
+> floppy images work as well.
+>
+>   
+
+For a BIOS which handles USB flash drives like USB hard drives, a valid 
+hard disk boot sector with a partition table should be present.
+With the floppy image, GRUB detects bogus partitions on (hd0), because 
+boot.img contains the "floppy_probe" code in the partition table space. 
+The boot sector is also not properly patched for hdd (need to replace 
+jmp by nop at "boot_drive_check").
+
+But it actually works without any change.
 
 
---XsQoSWH+UP9D9v3l
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> Besides, dd'ing a grub image to that stick would render the rest of the device
+> useless for filesystem data.
+>
+>   
 
-Le dim 17 f=E9v 2008 =E0 13:15:54 +0100, Alexandre Boeglin a =E9crit :
-> Ah, actually, it seems it's not good enough, as it still hangs on minut=
-e
-> leaps...
+Yes. But if you need a rescue boot device when floppy or CD cannot be 
+used for some reason, you probably do not care about this :-)
 
-This one seems to work (returning unix time), but I don't know if it's
-acceptable.
+It may be possible to produce a rescue image with a valid partition 
+table such that a filesystem partition can be added later.
 
-Alex
+Otherwise, grub-setup/install may work to install grub on an USB flash 
+drive which has partition table and filesystem.
 
---XsQoSWH+UP9D9v3l
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="grub2_efitime.patch"
 
-Index: include/grub/efi/time.h
-===================================================================
-RCS file: /sources/grub/grub2/include/grub/efi/time.h,v
-retrieving revision 1.2
-diff -u -r1.2 time.h
---- include/grub/efi/time.h	21 Jul 2007 23:32:23 -0000	1.2
-+++ include/grub/efi/time.h	17 Feb 2008 14:52:00 -0000
-@@ -1,6 +1,6 @@
- /*
-  *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2006,2007  Free Software Foundation, Inc.
-+ *  Copyright (C) 2006,2007,2008  Free Software Foundation, Inc.
-  *
-  *  GRUB is free software: you can redistribute it and/or modify
-  *  it under the terms of the GNU General Public License as published by
-@@ -21,8 +21,7 @@
- 
- #include <grub/symbol.h>
- 
--/* This is destined to overflow when one minute passes by.  */
--#define GRUB_TICKS_PER_SECOND	((1UL << 31) / 60 / 60 * 2)
-+#define GRUB_TICKS_PER_SECOND	1
- 
- /* Return the real time in ticks.  */
- grub_uint32_t EXPORT_FUNC (grub_get_rtc) (void);
-Index: kern/efi/efi.c
-===================================================================
-RCS file: /sources/grub/grub2/kern/efi/efi.c,v
-retrieving revision 1.10
-diff -u -r1.10 efi.c
---- kern/efi/efi.c	12 Feb 2008 23:47:07 -0000	1.10
-+++ kern/efi/efi.c	17 Feb 2008 14:52:00 -0000
-@@ -194,15 +194,46 @@
- {
-   grub_efi_time_t time;
-   grub_efi_runtime_services_t *r;
-+  grub_uint32_t rtc_time;
-+  grub_uint16_t cur_year;
- 
-   r = grub_efi_system_table->runtime_services;
-   if (r->get_time (&time, 0) != GRUB_EFI_SUCCESS)
-     /* What is possible in this case?  */
-     return 0;
- 
--  return (((time.minute * 60 + time.second) * 1000
--	   + time.nanosecond / 1000000)
--	  * GRUB_TICKS_PER_SECOND / 1000);
-+  rtc_time = 0;
-+  for (cur_year = time.year -1; cur_year >= 1970; cur_year--)
-+    {
-+      if (!(cur_year % 400) || ((cur_year % 100) && !(cur_year % 4)))
-+	rtc_time += 366;
-+      else
-+	rtc_time += 365;
-+    }
-+  /* Months have 30 days by default.  */
-+  rtc_time += (time.month - 1) * 30;
-+  /* February has fewer days.  */
-+  if (time.month > 2)
-+    {
-+      if (!(time.year % 400) || ((time.year % 100) && !(time.year % 4)))
-+	rtc_time -= 1;
-+      else
-+	rtc_time -= 2;
-+    }
-+  /* Odd months have 31 days.  */
-+  rtc_time += time.month / 2;
-+  /* August also has 31 days.  */
-+  if (time.month == 9 || time.month == 11)
-+    rtc_time += 1;
-+  rtc_time += (time.day - 1);
-+  rtc_time *= 24;
-+  rtc_time += time.hour;
-+  rtc_time *= 60;
-+  rtc_time += time.minute;
-+  rtc_time *= 60;
-+  rtc_time += time.second;
-+
-+  return rtc_time;
- }
- 
- /* Search the mods section from the PE32/PE32+ image. This code uses
+>> The patch also adds a --joliet option, useful to access the long file 
+>> names on Windows (which has no RR support).
+>>     
+>
+> Is there any drawback in using --joliet ?  If not, I think it's better to do
+> it by default to avoid "option creep".
+>
+>   
 
---XsQoSWH+UP9D9v3l--
+I'm not aware of any drawback.
+
+Christian
+
 
 
