@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JQorq-0001CA-3G
-	for mharc-grub-devel@gnu.org; Sun, 17 Feb 2008 14:08:02 -0500
+	id 1JQqfe-0007UT-Nj
+	for mharc-grub-devel@gnu.org; Sun, 17 Feb 2008 16:03:34 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JQoro-0001C5-RN
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 14:08:00 -0500
+	id 1JQqfc-0007SL-Dd
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 16:03:32 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JQorn-0001Bt-3C
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 14:08:00 -0500
+	id 1JQqfb-0007RU-C8
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 16:03:31 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JQorm-0001Bq-Vt
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 14:07:59 -0500
-Received: from ti-out-0910.google.com ([209.85.142.186])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JQorl-0004Ke-Ji
-	for grub-devel@gnu.org; Sun, 17 Feb 2008 14:07:58 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so743592tia.10
-	for <grub-devel@gnu.org>; Sun, 17 Feb 2008 11:07:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=aLY79/w6lIKr51AVXRKv1HVyB1sn5pLhdm6spUfUUYQ=;
-	b=UM7A6C1q/GnS1aR2eb/6KLlnRkBGkX7ykID4cK81bo078tkeIiDdZgFQmE/0FS7Dm8EnyrJWNqmKR9uWK4tW0L33ZTfsN+oPLlJVWW2/eB/OvXmz25acDbMqu1i5QBBZ3BPRwXe2pMh1XIAZlZAOGCkWSS1s+bvvKSBLYD38D1o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=k7Y9jpb/nlltLYom2lTTXPTit9DNnKYdgIpLXxknzyG9z7M4Gz5uStT/XKYwaPN2Epxf5fE5QlFusBMT7ELcEv/sehbtIpYMHh7yQG/wHqDBu050zLJg1rksWT8L+cUzqsDcbWnutP3pIt7MssGbM9XWSGKV4eG6P7RzxLGZfd0=
-Received: by 10.110.63.6 with SMTP id l6mr2985967tia.36.1203275274512;
-	Sun, 17 Feb 2008 11:07:54 -0800 (PST)
-Received: by 10.110.62.19 with HTTP; Sun, 17 Feb 2008 11:07:54 -0800 (PST)
-Message-ID: <ca0f59980802171107y7fdf8cf1xb6d93c46dea10c1e@mail.gmail.com>
-Date: Mon, 18 Feb 2008 03:07:54 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JQqfb-0007RF-1F
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 16:03:31 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JQqfa-0004Xa-Kb
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 16:03:30 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JQqfL-0003pM-26
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 22:03:16 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JQqcy-0007fJ-7G
+	for grub-devel@gnu.org; Sun, 17 Feb 2008 22:00:48 +0100
+Date: Sun, 17 Feb 2008 22:00:48 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20080217210047.GA29388@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_6066_11647814.1203275274522"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [PATCH] Journal support for ext2
+Content-Type: multipart/mixed; boundary="82I3+IH0IqGh5yIs"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] improve GPT support on PC/BIOS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,301 +49,337 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 17 Feb 2008 19:08:01 -0000
+X-List-Received-Date: Sun, 17 Feb 2008 21:03:33 -0000
 
-------=_Part_6066_11647814.1203275274522
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+
+--82I3+IH0IqGh5yIs
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hi,
 
-This patch extends fshelp for general journal handling, it also
-implement journaling for ext2 file system.
+This patch improves GPT support on PC/BIOS systems by allowing grub-setup to
+locate usable regions for embedding our core.img (akin to sector 0x1 on PC
+partmap), and use them accordingly.
 
-2008-02-18  Bean  <bean123ch@gmail.com>
-
-	* fs/ext2.c (EXT3_FEATURE_COMPAT_HAS_JOURNAL): New macro.
-	(EXT3_JOURNAL_MAGIC_NUMBER): Likewise.
-	(EXT3_JOURNAL_DESCRIPTOR_BLOCK): Likewise.
-	(EXT3_JOURNAL_COMMIT_BLOCK): Likewise.
-	(EXT3_JOURNAL_SUPERBLOCK_V1): Likewise.
-	(EXT3_JOURNAL_SUPERBLOCK_V2): Likewise.
-	(EXT3_JOURNAL_REVOKE_BLOCK): Likewise.
-	(EXT3_JOURNAL_FLAG_ESCAPE): Likewise.
-	(EXT3_JOURNAL_FLAG_SAME_UUID): Likewise.
-	(EXT3_JOURNAL_FLAG_DELETED): Likewise.
-	(EXT3_JOURNAL_FLAG_LAST_TAG): Likewise.
-	(grub_ext2_sblock): New members for journal support.
-	(grub_ext3_journal_header): New structure.
-	(grub_ext3_journal_revoke_header): Likewise.
-	(grub_ext3_journal_block_tag): Likewise.
-	(grub_ext3_journal_sblock): Likewise.
-	(grub_fshelp_node): New members logfile and journal.
-	(grub_ext2_blockgroup): Moved behind grub_ext2_read_block, use
-	grub_fshelp_map_block to get real block number.
-	(grub_ext2_read_block): use grub_fshelp_map_block to get real block
-	number.
-	(grub_ext2_read_inode): Likewise.
-	(grub_ext3_get_journal): New function.
-	(grub_read_inode): Initialize journal structure by calling
-	grub_ext3_get_journal.
-	(grub_ext2_close): Release memory used by journal.
-
-	* fs/fshelp.c (grub_fshelp_map_block): New function.
-
-	* include/grub/fshelp.h (grub_fshelp_journal_type): New enum.
-	(GRUB_FSHELP_JOURNAL_UNUSED_MAPPING): New macro.
-	(grub_fshelp_journal): New structure.
-	(grub_fshelp_map_block): New function prototype.
+Comments?
 
 -- 
-Bean
+Robert Millan
 
-------=_Part_6066_11647814.1203275274522
-Content-Type: text/plain; name=jour.diff
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fcrz0ep00
-Content-Disposition: attachment; filename=jour.diff
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
-ZGlmZiAtLWdpdCBhL2ZzL2V4dDIuYyBiL2ZzL2V4dDIuYwppbmRleCBlYzY2NTgyLi4xYTk4NzFl
-IDEwMDY0NAotLS0gYS9mcy9leHQyLmMKKysrIGIvZnMvZXh0Mi5jCkBAIC03MSw2ICs3MSwyMSBA
-QAogICAgICAgICAgPyBFWFQyX0dPT0RfT0xEX0lOT0RFX1NJWkUgXAogICAgICAgICAgOiBncnVi
-X2xlX3RvX2NwdTE2IChkYXRhLT5zYmxvY2suaW5vZGVfc2l6ZSkpCiAKKyNkZWZpbmUgRVhUM19G
-RUFUVVJFX0NPTVBBVF9IQVNfSk9VUk5BTAkweDAwMDQKKworI2RlZmluZSBFWFQzX0pPVVJOQUxf
-TUFHSUNfTlVNQkVSCTB4YzAzYjM5OThVCisKKyNkZWZpbmUgRVhUM19KT1VSTkFMX0RFU0NSSVBU
-T1JfQkxPQ0sJMQorI2RlZmluZSBFWFQzX0pPVVJOQUxfQ09NTUlUX0JMT0NLCTIKKyNkZWZpbmUg
-RVhUM19KT1VSTkFMX1NVUEVSQkxPQ0tfVjEJMworI2RlZmluZSBFWFQzX0pPVVJOQUxfU1VQRVJC
-TE9DS19WMgk0CisjZGVmaW5lIEVYVDNfSk9VUk5BTF9SRVZPS0VfQkxPQ0sJNQorCisjZGVmaW5l
-IEVYVDNfSk9VUk5BTF9GTEFHX0VTQ0FQRQkxCisjZGVmaW5lIEVYVDNfSk9VUk5BTF9GTEFHX1NB
-TUVfVVVJRAkyCisjZGVmaW5lIEVYVDNfSk9VUk5BTF9GTEFHX0RFTEVURUQJNAorI2RlZmluZSBF
-WFQzX0pPVVJOQUxfRkxBR19MQVNUX1RBRwk4CisKIC8qIFRoZSBleHQyIHN1cGVyYmxvY2suICAq
-Lwogc3RydWN0IGdydWJfZXh0Ml9zYmxvY2sKIHsKQEAgLTEwOSw2ICsxMjQsMjEgQEAgc3RydWN0
-IGdydWJfZXh0Ml9zYmxvY2sKICAgY2hhciB2b2x1bWVfbmFtZVsxNl07CiAgIGNoYXIgbGFzdF9t
-b3VudGVkX29uWzY0XTsKICAgZ3J1Yl91aW50MzJfdCBjb21wcmVzc2lvbl9pbmZvOworICBncnVi
-X3VpbnQ4X3QgcHJlYWxsb2NfYmxvY2tzOworICBncnViX3VpbnQ4X3QgcHJlYWxsb2NfZGlyX2Js
-b2NrczsKKyAgZ3J1Yl91aW50MTZfdCByZXNlcnZlZF9nZHRfYmxvY2tzOworICBncnViX3VpbnQ4
-X3Qgam91cm5hbF91dWlkWzE2XTsKKyAgZ3J1Yl91aW50MzJfdCBqb3VybmFsX2ludW07CisgIGdy
-dWJfdWludDMyX3Qgam91cm5hbF9kZXY7CisgIGdydWJfdWludDMyX3QgbGFzdF9vcnBoYW47Cisg
-IGdydWJfdWludDMyX3QgaGFzaF9zZWVkWzRdOworICBncnViX3VpbnQ4X3QgZGVmX2hhc2hfdmVy
-c2lvbjsKKyAgZ3J1Yl91aW50OF90IGpubF9iYWNrdXBfdHlwZTsKKyAgZ3J1Yl91aW50MTZfdCBy
-ZXNlcnZlZF93b3JkX3BhZDsKKyAgZ3J1Yl91aW50MzJfdCBkZWZhdWx0X21vdW50X29wdHM7Cisg
-IGdydWJfdWludDMyX3QgZmlyc3RfbWV0YV9iZzsKKyAgZ3J1Yl91aW50MzJfdCBta2ZzX3RpbWU7
-CisgIGdydWJfdWludDMyX3Qgam5sX2Jsb2Nrc1sxN107CiB9OwogCiAvKiBUaGUgZXh0MiBibG9j
-a2dyb3VwLiAgKi8KQEAgLTE2Niw2ICsxOTYsMzYgQEAgc3RydWN0IGV4dDJfZGlyZW50CiAgIGdy
-dWJfdWludDhfdCBmaWxldHlwZTsKIH07CiAKK3N0cnVjdCBncnViX2V4dDNfam91cm5hbF9oZWFk
-ZXIKK3sKKyAgZ3J1Yl91aW50MzJfdCBtYWdpYzsKKyAgZ3J1Yl91aW50MzJfdCBibG9ja190eXBl
-OworICBncnViX3VpbnQzMl90IHNlcXVlbmNlOworfTsKKworc3RydWN0IGdydWJfZXh0M19qb3Vy
-bmFsX3Jldm9rZV9oZWFkZXIKK3sKKyAgc3RydWN0IGdydWJfZXh0M19qb3VybmFsX2hlYWRlciBo
-ZWFkZXI7CisgIGdydWJfdWludDMyX3QgY291bnQ7CisgIGdydWJfdWludDMyX3QgZGF0YVswXTsK
-K307CisKK3N0cnVjdCBncnViX2V4dDNfam91cm5hbF9ibG9ja190YWcKK3sKKyAgZ3J1Yl91aW50
-MzJfdCBibG9jazsKKyAgZ3J1Yl91aW50MzJfdCBmbGFnczsKK307CisKK3N0cnVjdCBncnViX2V4
-dDNfam91cm5hbF9zYmxvY2sKK3sKKyAgc3RydWN0IGdydWJfZXh0M19qb3VybmFsX2hlYWRlciBo
-ZWFkZXI7CisgIGdydWJfdWludDMyX3QgYmxvY2tfc2l6ZTsKKyAgZ3J1Yl91aW50MzJfdCBtYXhs
-ZW47CisgIGdydWJfdWludDMyX3QgZmlyc3Q7CisgIGdydWJfdWludDMyX3Qgc2VxdWVuY2U7Cisg
-IGdydWJfdWludDMyX3Qgc3RhcnQ7Cit9OworCiBzdHJ1Y3QgZ3J1Yl9mc2hlbHBfbm9kZQogewog
-ICBzdHJ1Y3QgZ3J1Yl9leHQyX2RhdGEgKmRhdGE7CkBAIC0xODEsNiArMjQxLDggQEAgc3RydWN0
-IGdydWJfZXh0Ml9kYXRhCiAgIGdydWJfZGlza190IGRpc2s7CiAgIHN0cnVjdCBncnViX2V4dDJf
-aW5vZGUgKmlub2RlOwogICBzdHJ1Y3QgZ3J1Yl9mc2hlbHBfbm9kZSBkaXJvcGVuOworICBzdHJ1
-Y3QgZ3J1Yl9mc2hlbHBfbm9kZSBsb2dmaWxlOworICBncnViX2ZzaGVscF9qb3VybmFsX3Qgam91
-cm5hbDsKIH07CiAKICNpZm5kZWYgR1JVQl9VVElMCkBAIC0xODgsMjEgKzI1MCw2IEBAIHN0YXRp
-YyBncnViX2RsX3QgbXlfbW9kOwogI2VuZGlmCiAKIAwKLQotLyogUmVhZCBpbnRvIEJMS0dSUCB0
-aGUgYmxvY2tncm91cCBkZXNjcmlwdG9yIG9mIGJsb2NrZ3JvdXAgR1JPVVAgb2YKLSAgIHRoZSBt
-b3VudGVkIGZpbGVzeXN0ZW0gREFUQS4gICovCi1pbmxpbmUgc3RhdGljIGdydWJfZXJyX3QKLWdy
-dWJfZXh0Ml9ibG9ja2dyb3VwIChzdHJ1Y3QgZ3J1Yl9leHQyX2RhdGEgKmRhdGEsIGludCBncm91
-cCwgCi0JCSAgICAgIHN0cnVjdCBncnViX2V4dDJfYmxvY2tfZ3JvdXAgKmJsa2dycCkKLXsKLSAg
-cmV0dXJuIGdydWJfZGlza19yZWFkIChkYXRhLT5kaXNrLAotCQkJICgoZ3J1Yl9sZV90b19jcHUz
-MiAoZGF0YS0+c2Jsb2NrLmZpcnN0X2RhdGFfYmxvY2spICsgMSkKLQkJCSAgPDwgTE9HMl9FWFQy
-X0JMT0NLX1NJWkUgKGRhdGEpKSwKLQkJCSBncm91cCAqIHNpemVvZiAoc3RydWN0IGdydWJfZXh0
-Ml9ibG9ja19ncm91cCksIAotCQkJIHNpemVvZiAoc3RydWN0IGdydWJfZXh0Ml9ibG9ja19ncm91
-cCksIChjaGFyICopIGJsa2dycCk7Ci19Ci0KLQogc3RhdGljIGludAogZ3J1Yl9leHQyX3JlYWRf
-YmxvY2sgKGdydWJfZnNoZWxwX25vZGVfdCBub2RlLCBpbnQgZmlsZWJsb2NrKQogewpAQCAtMjIx
-LDcgKzI2OCw5IEBAIGdydWJfZXh0Ml9yZWFkX2Jsb2NrIChncnViX2ZzaGVscF9ub2RlX3Qgbm9k
-ZSwgaW50IGZpbGVibG9jaykKICAgICAgIGdydWJfdWludDMyX3QgaW5kaXJbYmxrc3ogLyA0XTsK
-IAogICAgICAgaWYgKGdydWJfZGlza19yZWFkIChkYXRhLT5kaXNrLCAKLQkJCSAgZ3J1Yl9sZV90
-b19jcHUzMiAoaW5vZGUtPmJsb2Nrcy5pbmRpcl9ibG9jaykKKwkJCSAgZ3J1Yl9mc2hlbHBfbWFw
-X2Jsb2NrKGRhdGEtPmpvdXJuYWwsCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICBncnViX2xlX3RvX2NwdTMyIChpbm9kZS0+YmxvY2tzLmluZGlyX2Jsb2Nr
-KSwKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGdydWJf
-ZXh0Ml9yZWFkX2Jsb2NrKQogCQkJICA8PCBsb2cyX2Jsa3N6LAogCQkJICAwLCBibGtzeiwgKGNo
-YXIgKikgaW5kaXIpKQogCXJldHVybiBncnViX2Vycm5vOwpAQCAtMjM3LDEzICsyODYsMTcgQEAg
-Z3J1Yl9leHQyX3JlYWRfYmxvY2sgKGdydWJfZnNoZWxwX25vZGVfdCBub2RlLCBpbnQgZmlsZWJs
-b2NrKQogICAgICAgZ3J1Yl91aW50MzJfdCBpbmRpcltibGtzeiAvIDRdOwogCiAgICAgICBpZiAo
-Z3J1Yl9kaXNrX3JlYWQgKGRhdGEtPmRpc2ssIAotCQkJICBncnViX2xlX3RvX2NwdTMyIChpbm9k
-ZS0+YmxvY2tzLmRvdWJsZV9pbmRpcl9ibG9jaykgCisJCQkgIGdydWJfZnNoZWxwX21hcF9ibG9j
-ayhkYXRhLT5qb3VybmFsLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgZ3J1Yl9sZV90b19jcHUzMiAoaW5vZGUtPmJsb2Nrcy5kb3VibGVfaW5kaXJfYmxv
-Y2spLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZ3J1
-Yl9leHQyX3JlYWRfYmxvY2spCiAJCQkgIDw8IGxvZzJfYmxrc3osCiAJCQkgIDAsIGJsa3N6LCAo
-Y2hhciAqKSBpbmRpcikpCiAJcmV0dXJuIGdydWJfZXJybm87CiAKICAgICAgIGlmIChncnViX2Rp
-c2tfcmVhZCAoZGF0YS0+ZGlzaywKLQkJCSAgZ3J1Yl9sZV90b19jcHUzMiAoaW5kaXJbcmJsb2Nr
-IC8gcGVyYmxvY2tdKQorCQkJICBncnViX2ZzaGVscF9tYXBfYmxvY2soZGF0YS0+am91cm5hbCwK
-KyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGdydWJfbGVf
-dG9fY3B1MzIgKGluZGlyW3JibG9jayAvIHBlcmJsb2NrXSksCisgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBncnViX2V4dDJfcmVhZF9ibG9jaykKIAkJCSAg
-PDwgbG9nMl9ibGtzeiwKIAkJCSAgMCwgYmxrc3osIChjaGFyICopIGluZGlyKSkKIAlyZXR1cm4g
-Z3J1Yl9lcnJubzsKQEAgLTI1OSw5ICszMTIsMjMgQEAgZ3J1Yl9leHQyX3JlYWRfYmxvY2sgKGdy
-dWJfZnNoZWxwX25vZGVfdCBub2RlLCBpbnQgZmlsZWJsb2NrKQogICAgICAgYmxrbnIgPSAtMTsK
-ICAgICB9CiAKLSAgcmV0dXJuIGJsa25yOworICByZXR1cm4gZ3J1Yl9mc2hlbHBfbWFwX2Jsb2Nr
-IChkYXRhLT5qb3VybmFsLCBibGtuciwgZ3J1Yl9leHQyX3JlYWRfYmxvY2spOwogfQogCisvKiBS
-ZWFkIGludG8gQkxLR1JQIHRoZSBibG9ja2dyb3VwIGRlc2NyaXB0b3Igb2YgYmxvY2tncm91cCBH
-Uk9VUCBvZgorICAgdGhlIG1vdW50ZWQgZmlsZXN5c3RlbSBEQVRBLiAgKi8KK2lubGluZSBzdGF0
-aWMgZ3J1Yl9lcnJfdAorZ3J1Yl9leHQyX2Jsb2NrZ3JvdXAgKHN0cnVjdCBncnViX2V4dDJfZGF0
-YSAqZGF0YSwgaW50IGdyb3VwLAorCQkgICAgICBzdHJ1Y3QgZ3J1Yl9leHQyX2Jsb2NrX2dyb3Vw
-ICpibGtncnApCit7CisgIHJldHVybiBncnViX2Rpc2tfcmVhZCAoZGF0YS0+ZGlzaywKKwkJCSAo
-Z3J1Yl9mc2hlbHBfbWFwX2Jsb2NrIChkYXRhLT5qb3VybmFsLAorICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGdydWJfbGVfdG9fY3B1MzIgKGRhdGEtPnNi
-bG9jay5maXJzdF9kYXRhX2Jsb2NrKSArIDEsCisgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgZ3J1Yl9leHQyX3JlYWRfYmxvY2spCisJCQkgIDw8IExPRzJf
-RVhUMl9CTE9DS19TSVpFIChkYXRhKSksCisJCQkgZ3JvdXAgKiBzaXplb2YgKHN0cnVjdCBncnVi
-X2V4dDJfYmxvY2tfZ3JvdXApLAorCQkJIHNpemVvZiAoc3RydWN0IGdydWJfZXh0Ml9ibG9ja19n
-cm91cCksIChjaGFyICopIGJsa2dycCk7Cit9CiAKIC8qIFJlYWQgTEVOIGJ5dGVzIGZyb20gdGhl
-IGZpbGUgZGVzY3JpYmVkIGJ5IERBVEEgc3RhcnRpbmcgd2l0aCBieXRlCiAgICBQT1MuICBSZXR1
-cm4gdGhlIGFtb3VudCBvZiByZWFkIGJ5dGVzIGluIFJFQUQuICAqLwpAQCAtMzA4LDggKzM3NSwx
-MCBAQCBncnViX2V4dDJfcmVhZF9pbm9kZSAoc3RydWN0IGdydWJfZXh0Ml9kYXRhICpkYXRhLAog
-ICAKICAgLyogUmVhZCB0aGUgaW5vZGUuICAqLwogICBpZiAoZ3J1Yl9kaXNrX3JlYWQgKGRhdGEt
-PmRpc2ssIAotCQkgICAgICAoKGdydWJfbGVfdG9fY3B1MzIgKGJsa2dycC5pbm9kZV90YWJsZV9p
-ZCkgKyBibGtubykKLQkJICAgICAgIDw8IExPRzJfRVhUMl9CTE9DS19TSVpFIChkYXRhKSksCisJ
-CSAgICAgIGdydWJfZnNoZWxwX21hcF9ibG9jayhkYXRhLT5qb3VybmFsLAorICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBncnViX2xlX3RvX2NwdTMyIChibGtncnAu
-aW5vZGVfdGFibGVfaWQpICsgYmxrbm8sCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgIGdydWJfZXh0Ml9yZWFkX2Jsb2NrKQorICAgICAgICAgICAgICAgICAgICAg
-IDw8IExPRzJfRVhUMl9CTE9DS19TSVpFIChkYXRhKSwKIAkJICAgICAgRVhUMl9JTk9ERV9TSVpF
-IChkYXRhKSAqIGJsa29mZiwKIAkJICAgICAgc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9leHQyX2lub2Rl
-KSwgKGNoYXIgKikgaW5vZGUpKQogICAgIHJldHVybiBncnViX2Vycm5vOwpAQCAtMzE3LDYgKzM4
-NiwxNjMgQEAgZ3J1Yl9leHQyX3JlYWRfaW5vZGUgKHN0cnVjdCBncnViX2V4dDJfZGF0YSAqZGF0
-YSwKICAgcmV0dXJuIDA7CiB9CiAKK3N0YXRpYyB2b2lkCitncnViX2V4dDNfZ2V0X2pvdXJuYWwg
-KHN0cnVjdCBncnViX2V4dDJfZGF0YSAqZGF0YSkKK3sKKyAgY2hhciBidWZbMSA8PCAoTE9HMl9C
-TE9DS19TSVpFIChkYXRhKSldOworICBzdHJ1Y3QgZ3J1Yl9leHQzX2pvdXJuYWxfc2Jsb2NrICpq
-c2I7CisgIGdydWJfZnNoZWxwX2pvdXJuYWxfdCBsb2c7CisgIGludCBsYXN0X251bSwgbnVtLCBi
-bG9jaywgbG9nMmJzOworICBncnViX3VpbnQzMl90IHNlcTsKKworICBhdXRvIHZvaWQgbmV4dF9i
-bG9jayAodm9pZCk7CisgIHZvaWQgbmV4dF9ibG9jayAodm9pZCkKKyAgICB7CisgICAgICBibG9j
-aysrOworICAgICAgaWYgKGJsb2NrID49IGxvZy0+bGFzdF9ibG9jaykKKyAgICAgICAgYmxvY2sg
-PSBsb2ctPmZpcnN0X2Jsb2NrOworICAgIH0KKworICBkYXRhLT5qb3VybmFsID0gMDsKKworICBp
-ZiAoISAoZGF0YS0+c2Jsb2NrLmZlYXR1cmVfY29tcGF0aWJpbGl0eSAmIEVYVDNfRkVBVFVSRV9D
-T01QQVRfSEFTX0pPVVJOQUwpKQorICAgIHJldHVybjsKKworICBpZiAoISBkYXRhLT5zYmxvY2su
-am91cm5hbF9pbnVtKQorICAgIHJldHVybjsKKworICBkYXRhLT5sb2dmaWxlLmRhdGEgPSBkYXRh
-OworICBkYXRhLT5sb2dmaWxlLmlubyA9IGRhdGEtPnNibG9jay5qb3VybmFsX2ludW07CisgIGRh
-dGEtPmxvZ2ZpbGUuaW5vZGVfcmVhZCA9IDE7CisKKyAgaWYgKGdydWJfZXh0Ml9yZWFkX2lub2Rl
-IChkYXRhLCBkYXRhLT5sb2dmaWxlLmlubywgJmRhdGEtPmxvZ2ZpbGUuaW5vZGUpKQorICAgIHJl
-dHVybjsKKworICBsb2cyYnMgPSBMT0cyX0VYVDJfQkxPQ0tfU0laRSAoZGF0YSk7CisgIGlmIChn
-cnViX2ZzaGVscF9yZWFkX2ZpbGUgKGRhdGEtPmRpc2ssICZkYXRhLT5sb2dmaWxlLCAwLAorICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAwLCBzaXplb2YgKHN0cnVjdCBncnViX2V4dDNfam91
-cm5hbF9zYmxvY2spLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICBidWYsIGdydWJfZXh0
-Ml9yZWFkX2Jsb2NrLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICBzaXplb2YgKGJ1Ziks
-IGxvZzJicykgIT0KKyAgICAgIHNpemVvZiAoc3RydWN0IGdydWJfZXh0M19qb3VybmFsX3NibG9j
-aykpCisgICAgcmV0dXJuOworCisgIGpzYiA9IChzdHJ1Y3QgZ3J1Yl9leHQzX2pvdXJuYWxfc2Js
-b2NrICopICZidWZbMF07CisgIGlmIChncnViX2JlX3RvX2NwdTMyIChqc2ItPmhlYWRlci5tYWdp
-YykgIT0gRVhUM19KT1VSTkFMX01BR0lDX05VTUJFUikKKyAgICByZXR1cm47CisKKyAgLyogRW1w
-dHkgam91cm5hbC4gICovCisgIGlmICghIGpzYi0+c3RhcnQpCisgICAgcmV0dXJuOworCisgIGxv
-ZyA9IGdydWJfbWFsbG9jIChzaXplb2YgKHN0cnVjdCBncnViX2ZzaGVscF9qb3VybmFsKSArCisg
-ICAgICAgICAgICAgICAgICAgICBncnViX2JlX3RvX2NwdTMyIChqc2ItPm1heGxlbikgKiBzaXpl
-b2YgKGdydWJfdWludDMyX3QpKTsKKyAgaWYgKCEgbG9nKQorICAgIHJldHVybjsKKworICBsb2ct
-PnR5cGUgPSBHUlVCX0ZTSEVMUF9KT1VSTkFMX1RZUEVfRklMRTsKKyAgbG9nLT5ub2RlID0gJmRh
-dGEtPmxvZ2ZpbGU7CisgIGxvZy0+Zmlyc3RfYmxvY2sgPSBncnViX2JlX3RvX2NwdTMyIChqc2It
-PmZpcnN0KTsKKyAgbG9nLT5sYXN0X2Jsb2NrID0gZ3J1Yl9iZV90b19jcHUzMiAoanNiLT5tYXhs
-ZW4pOworICBsb2ctPnN0YXJ0X2Jsb2NrID0gZ3J1Yl9iZV90b19jcHUzMiAoanNiLT5zdGFydCk7
-CisKKyAgbGFzdF9udW0gPSBudW0gPSAwOworICBibG9jayA9IGxvZy0+c3RhcnRfYmxvY2s7Cisg
-IHNlcSA9IGdydWJfYmVfdG9fY3B1MzIgKGpzYi0+c2VxdWVuY2UpOworCisgIHdoaWxlICgxKQor
-ICAgIHsKKyAgICAgIHN0cnVjdCBncnViX2V4dDNfam91cm5hbF9oZWFkZXIgKmpoOworCisgICAg
-ICBpZiAoZ3J1Yl9mc2hlbHBfcmVhZF9maWxlIChkYXRhLT5kaXNrLCAmZGF0YS0+bG9nZmlsZSwg
-MCwKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGJsb2NrIDw8IChsb2cyYnMgKyA5
-KSwgc2l6ZW9mIChidWYpLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYnVmLCBn
-cnViX2V4dDJfcmVhZF9ibG9jaywKKyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGxv
-Zy0+bGFzdF9ibG9jayA8PCAobG9nMmJzICsgOSksCisgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICBsb2cyYnMpICE9CisgICAgICAgICAgKGludCkgc2l6ZW9mIChidWYpKQorICAgICAg
-ICBicmVhazsKKworICAgICAgamggPSAoc3RydWN0IGdydWJfZXh0M19qb3VybmFsX2hlYWRlciAq
-KSAmYnVmWzBdOworICAgICAgaWYgKGdydWJfYmVfdG9fY3B1MzIgKGpoLT5tYWdpYykgIT0gRVhU
-M19KT1VSTkFMX01BR0lDX05VTUJFUikKKyAgICAgICAgYnJlYWs7CisKKyAgICAgIGlmIChncnVi
-X2JlX3RvX2NwdTMyIChqaC0+c2VxdWVuY2UpICE9IHNlcSkKKyAgICAgICAgYnJlYWs7CisKKyAg
-ICAgIGxvZy0+bWFwcGluZ1tudW0rK10gPSBHUlVCX0ZTSEVMUF9KT1VSTkFMX1VOVVNFRF9NQVBQ
-SU5HOworICAgICAgbmV4dF9ibG9jaygpOworCisgICAgICBzd2l0Y2ggKGdydWJfYmVfdG9fY3B1
-MzIgKGpoLT5ibG9ja190eXBlKSkKKyAgICAgICAgeworICAgICAgICBjYXNlIEVYVDNfSk9VUk5B
-TF9ERVNDUklQVE9SX0JMT0NLOgorICAgICAgICAgIHsKKyAgICAgICAgICAgIHN0cnVjdCBncnVi
-X2V4dDNfam91cm5hbF9ibG9ja190YWcgKnRhZzsKKyAgICAgICAgICAgIGludCBvZnMsIGZsYWdz
-OworCisgICAgICAgICAgICBvZnMgPSBzaXplb2YgKHN0cnVjdCBncnViX2V4dDNfam91cm5hbF9o
-ZWFkZXIpOworCisgICAgICAgICAgICBkbworICAgICAgICAgICAgICB7CisgICAgICAgICAgICAg
-ICAgdGFnID0gKHN0cnVjdCBncnViX2V4dDNfam91cm5hbF9ibG9ja190YWcgKikgJmJ1ZltvZnNd
-OworICAgICAgICAgICAgICAgIG9mcyArPSBzaXplb2YgKHN0cnVjdCBncnViX2V4dDNfam91cm5h
-bF9ibG9ja190YWcpOworCisgICAgICAgICAgICAgICAgaWYgKG9mcyA+IChpbnQpIHNpemVvZiAo
-YnVmKSkKKyAgICAgICAgICAgICAgICAgIGJyZWFrOworCisgICAgICAgICAgICAgICAgZmxhZ3Mg
-PSBncnViX2JlX3RvX2NwdTMyICh0YWctPmZsYWdzKTsKKyAgICAgICAgICAgICAgICBpZiAoISAo
-ZmxhZ3MgJiBFWFQzX0pPVVJOQUxfRkxBR19TQU1FX1VVSUQpKQorICAgICAgICAgICAgICAgICAg
-b2ZzICs9IDE2OworCisgICAgICAgICAgICAgICAgbG9nLT5tYXBwaW5nW251bSsrXSA9IGdydWJf
-YmVfdG9fY3B1MzIgKHRhZy0+YmxvY2spOworICAgICAgICAgICAgICAgIG5leHRfYmxvY2soKTsK
-KyAgICAgICAgICAgICAgfQorICAgICAgICAgICAgd2hpbGUgKCEgKGZsYWdzICYgRVhUM19KT1VS
-TkFMX0ZMQUdfTEFTVF9UQUcpKTsKKworICAgICAgICAgICAgY29udGludWU7CisgICAgICAgICAg
-fQorCisgICAgICAgIGNhc2UgRVhUM19KT1VSTkFMX0NPTU1JVF9CTE9DSzoKKyAgICAgICAgICB7
-CisgICAgICAgICAgICBzZXErKzsKKyAgICAgICAgICAgIGxhc3RfbnVtID0gbnVtIC0gMTsKKyAg
-ICAgICAgICAgIGNvbnRpbnVlOworICAgICAgICAgIH0KKworICAgICAgICBjYXNlIEVYVDNfSk9V
-Uk5BTF9SRVZPS0VfQkxPQ0s6CisgICAgICAgICAgeworICAgICAgICAgICAgc3RydWN0IGdydWJf
-ZXh0M19qb3VybmFsX3Jldm9rZV9oZWFkZXIgKmpyaDsKKyAgICAgICAgICAgIGdydWJfdWludDMy
-X3QgaTsKKworICAgICAgICAgICAganJoID0gKHN0cnVjdCBncnViX2V4dDNfam91cm5hbF9yZXZv
-a2VfaGVhZGVyICopIGpoOworCisgICAgICAgICAgICBmb3IgKGkgPSAwOyBpIDwgZ3J1Yl9iZV90
-b19jcHUzMiAoanJoLT5jb3VudCk7IGkrKykKKyAgICAgICAgICAgICAgeworICAgICAgICAgICAg
-ICAgIGludCBqOworICAgICAgICAgICAgICAgIGdydWJfdWludDMyX3QgbWFwOworCisgICAgICAg
-ICAgICAgICAgbWFwID0gZ3J1Yl9iZV90b19jcHUzMiAoanJoLT5kYXRhW2ldKTsKKyAgICAgICAg
-ICAgICAgICBmb3IgKGogPSAwOyBqIDwgbnVtOyBqKyspCisgICAgICAgICAgICAgICAgICBpZiAo
-bG9nLT5tYXBwaW5nW2pdID09IG1hcCkKKyAgICAgICAgICAgICAgICAgICAgbG9nLT5tYXBwaW5n
-W2pdID0gR1JVQl9GU0hFTFBfSk9VUk5BTF9VTlVTRURfTUFQUElORzsKKyAgICAgICAgICAgICAg
-fQorCisgICAgICAgICAgICBjb250aW51ZTsKKyAgICAgICAgICB9CisgICAgICAgIGRlZmF1bHQ6
-CisgICAgICAgICAgbnVtID0gMDsKKyAgICAgICAgICBnb3RvIHF1aXQ7CisgICAgICAgIH0KKyAg
-ICB9CisKK3F1aXQ6CisgIGlmICghIGxhc3RfbnVtKQorICAgIGdydWJfZnJlZSAobG9nKTsKKyAg
-ZWxzZQorICAgIHsKKyAgICAgIGxvZy0+bnVtX21hcHBpbmdzID0gbGFzdF9udW07CisgICAgICBk
-YXRhLT5qb3VybmFsID0gbG9nOworICAgIH0KK30KKwogc3RhdGljIHN0cnVjdCBncnViX2V4dDJf
-ZGF0YSAqCiBncnViX2V4dDJfbW91bnQgKGdydWJfZGlza190IGRpc2spCiB7CkBAIC0zMzYsMTIg
-KzU2MiwxNCBAQCBncnViX2V4dDJfbW91bnQgKGdydWJfZGlza190IGRpc2spCiAgIGlmIChncnVi
-X2xlX3RvX2NwdTE2IChkYXRhLT5zYmxvY2subWFnaWMpICE9IEVYVDJfTUFHSUMpCiAgICAgZ290
-byBmYWlsOwogICAKKyAgZGF0YS0+ZGlzayA9IGRpc2s7CisgIGdydWJfZXh0M19nZXRfam91cm5h
-bCAoZGF0YSk7CisKICAgZGF0YS0+ZGlyb3Blbi5kYXRhID0gZGF0YTsKICAgZGF0YS0+ZGlyb3Bl
-bi5pbm8gPSAyOwogICBkYXRhLT5kaXJvcGVuLmlub2RlX3JlYWQgPSAxOwogCiAgIGRhdGEtPmlu
-b2RlID0gJmRhdGEtPmRpcm9wZW4uaW5vZGU7Ci0gIGRhdGEtPmRpc2sgPSBkaXNrOwogCiAgIGdy
-dWJfZXh0Ml9yZWFkX2lub2RlIChkYXRhLCAyLCBkYXRhLT5pbm9kZSk7CiAgIGlmIChncnViX2Vy
-cm5vKQpAQCAtNTQwLDcgKzc2OCwxMSBAQCBncnViX2V4dDJfb3BlbiAoc3RydWN0IGdydWJfZmls
-ZSAqZmlsZSwgY29uc3QgY2hhciAqbmFtZSkKIHN0YXRpYyBncnViX2Vycl90CiBncnViX2V4dDJf
-Y2xvc2UgKGdydWJfZmlsZV90IGZpbGUpCiB7Ci0gIGdydWJfZnJlZSAoZmlsZS0+ZGF0YSk7Cisg
-IGlmIChmaWxlLT5kYXRhKQorICAgIHsKKyAgICAgIGdydWJfZnJlZSAoKChzdHJ1Y3QgZ3J1Yl9l
-eHQyX2RhdGEgKikgZmlsZS0+ZGF0YSktPmpvdXJuYWwpOworICAgICAgZ3J1Yl9mcmVlIChmaWxl
-LT5kYXRhKTsKKyAgICB9CiAKICNpZm5kZWYgR1JVQl9VVElMCiAgIGdydWJfZGxfdW5yZWYgKG15
-X21vZCk7CmRpZmYgLS1naXQgYS9mcy9mc2hlbHAuYyBiL2ZzL2ZzaGVscC5jCmluZGV4IGJiYjU4
-YWMuLjVlZWZlZmQgMTAwNjQ0Ci0tLSBhL2ZzL2ZzaGVscC5jCisrKyBiL2ZzL2ZzaGVscC5jCkBA
-IC0zMTAsMyArMzEwLDMxIEBAIGdydWJfZnNoZWxwX2xvZzJibGtzaXplICh1bnNpZ25lZCBpbnQg
-Ymxrc2l6ZSwgdW5zaWduZWQgaW50ICpwb3cpCiAKICAgcmV0dXJuIEdSVUJfRVJSX05PTkU7CiB9
-CisKK2ludAorZ3J1Yl9mc2hlbHBfbWFwX2Jsb2NrIChncnViX2ZzaGVscF9qb3VybmFsX3QgbG9n
-LCBpbnQgYmxvY2ssCisgICAgICAgICAgICAgICAgICAgICAgIGludCAoKmdldF9ibG9jaykgKGdy
-dWJfZnNoZWxwX25vZGVfdCBub2RlLCBpbnQgYmxvY2spKQoreworICBpbnQgbWFwX2Jsb2NrOwor
-CisgIGlmICgoISBsb2cpIHx8IChsb2ctPnR5cGUgPT0gR1JVQl9GU0hFTFBfSk9VUk5BTF9UWVBF
-X05PTkUpKQorICAgIHJldHVybiBibG9jazsKKworICBmb3IgKG1hcF9ibG9jayA9IGxvZy0+bnVt
-X21hcHBpbmdzIC0gMTsgbWFwX2Jsb2NrID49IDA7IG1hcF9ibG9jay0tKQorICAgIHsKKyAgICAg
-IGlmIChsb2ctPm1hcHBpbmdbbWFwX2Jsb2NrXSA9PSBibG9jaykKKyAgICAgICAgYnJlYWs7Cisg
-ICAgfQorCisgIGlmIChtYXBfYmxvY2sgPCAwKQorICAgIHJldHVybiBibG9jazsKKworICBtYXBf
-YmxvY2sgKz0gbG9nLT5zdGFydF9ibG9jazsKKyAgaWYgKG1hcF9ibG9jayA+PSBsb2ctPmxhc3Rf
-YmxvY2spCisgICAgbWFwX2Jsb2NrIC09IGxvZy0+bGFzdF9ibG9jayAtIGxvZy0+Zmlyc3RfYmxv
-Y2s7CisKKyAgaWYgKGxvZy0+dHlwZSA9PSBHUlVCX0ZTSEVMUF9KT1VSTkFMX1RZUEVfQkxPQ0sp
-CisgICAgcmV0dXJuIGxvZy0+Ymxrbm8gKyBtYXBfYmxvY2s7CisgIGVsc2UKKyAgICByZXR1cm4g
-Z2V0X2Jsb2NrIChsb2ctPm5vZGUsIG1hcF9ibG9jayk7Cit9CmRpZmYgLS1naXQgYS9pbmNsdWRl
-L2dydWIvZnNoZWxwLmggYi9pbmNsdWRlL2dydWIvZnNoZWxwLmgKaW5kZXggZTI1ZGQxNi4uZGE4
-ZTVhNSAxMDA2NDQKLS0tIGEvaW5jbHVkZS9ncnViL2ZzaGVscC5oCisrKyBiL2luY2x1ZGUvZ3J1
-Yi9mc2hlbHAuaApAQCAtMzQsNiArMzQsMzEgQEAgZW51bSBncnViX2ZzaGVscF9maWxldHlwZQog
-ICAgIEdSVUJfRlNIRUxQX1NZTUxJTksKICAgfTsKIAorZW51bSBncnViX2ZzaGVscF9qb3VybmFs
-X3R5cGUKKyAgeworICAgIEdSVUJfRlNIRUxQX0pPVVJOQUxfVFlQRV9OT05FLAorICAgIEdSVUJf
-RlNIRUxQX0pPVVJOQUxfVFlQRV9CTE9DSywKKyAgICBHUlVCX0ZTSEVMUF9KT1VSTkFMX1RZUEVf
-RklMRQorICB9OworCisjZGVmaW5lIEdSVUJfRlNIRUxQX0pPVVJOQUxfVU5VU0VEX01BUFBJTkcJ
-KGdydWJfdWludDMyX3QpIC0xCisKK3N0cnVjdCBncnViX2ZzaGVscF9qb3VybmFsCit7CisgIGlu
-dCB0eXBlOworICB1bmlvbgorICAgIHsKKyAgICAgIGdydWJfZnNoZWxwX25vZGVfdCBub2RlOwor
-ICAgICAgZ3J1Yl91aW50MzJfdCBibGtubzsKKyAgICB9OworICBpbnQgZmlyc3RfYmxvY2s7Cisg
-IGludCBsYXN0X2Jsb2NrOworICBpbnQgc3RhcnRfYmxvY2s7CisgIGludCBudW1fbWFwcGluZ3M7
-CisgIGdydWJfdWludDMyX3QgbWFwcGluZ1swXTsKK307Cit0eXBlZGVmIHN0cnVjdCBncnViX2Zz
-aGVscF9qb3VybmFsICpncnViX2ZzaGVscF9qb3VybmFsX3Q7CisKIC8qIExvb2t1cCB0aGUgbm9k
-ZSBQQVRILiAgVGhlIG5vZGUgUk9PVE5PREUgZGVzY3JpYmVzIHRoZSByb290IG9mIHRoZQogICAg
-ZGlyZWN0b3J5IHRyZWUuICBUaGUgbm9kZSBmb3VuZCBpcyByZXR1cm5lZCBpbiBGT1VORE5PREUs
-IHdoaWNoIGlzCiAgICBlaXRoZXIgYSBST09UTk9ERSBvciBhIG5ldyBtYWxsb2MnZWQgbm9kZS4g
-IElURVJBVEVfRElSIGlzIHVzZWQgdG8KQEAgLTc1LDQgKzEwMCw4IEBAIHVuc2lnbmVkIGludAog
-RVhQT1JUX0ZVTkMoZ3J1Yl9mc2hlbHBfbG9nMmJsa3NpemUpICh1bnNpZ25lZCBpbnQgYmxrc2l6
-ZSwKIAkJCQkgICAgICB1bnNpZ25lZCBpbnQgKnBvdyk7CiAKK2ludAorRVhQT1JUX0ZVTkMoZ3J1
-Yl9mc2hlbHBfbWFwX2Jsb2NrKSAoZ3J1Yl9mc2hlbHBfam91cm5hbF90IGxvZywgaW50IGJsb2Nr
-LAorCQkJCSAgICBpbnQgKCpnZXRfYmxvY2spIChncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSwgaW50
-IGJsb2NrKSk7CisKICNlbmRpZiAvKiAhIEdSVUJfRlNIRUxQX0hFQURFUiAqLwo=
-------=_Part_6066_11647814.1203275274522--
+--82I3+IH0IqGh5yIs
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="gpt.diff"
+
+2008-02-17  Robert Millan  <rmh@aybabtu.com>
+
+	* partmap/gpt.c: Include `<grub/gpt_partition.h>'.
+	(grub_gpt_partition_type_empty): Redefine with macro from
+	`<grub/gpt_partition.h>'.
+	(gpt_partition_map_iterate): Adjust partition type comparison.
+
+	Export `entry' as partmap-specific `part.data' struct.
+	(grub_gpt_header, grub_gpt_partentry): Move from here ...
+
+	* include/grub/gpt_partition.h (grub_gpt_header)
+	(grub_gpt_partentry): ... to here (new file).
+
+	* util/i386/pc/grub-setup.c: Include `<grub/gpt_partition.h>'.
+
+	(grub_gpt_partition_type_bios_boot): New const variable, defined
+	with macro from `<grub/gpt_partition.h>'.
+
+	(setup): Replace `first_start' with `embed_region', which keeps
+	track of the embed region (and is partmap-agnostic).
+
+	Replace find_first_partition_start() with find_usable_region(),
+	which finds a usable region for embedding using partmap-specific
+	knowledge (supports PC/MSDOS and GPT).
+
+	Fix all assumptions that the embed region start at sector 1, using
+	`embed_region.start' from now on.  Similarly, use `embed_region.end'
+	rather than `first_start' to calculate available size.
+
+	In grub_util_info() message, replace "into after the MBR" with an
+	indication of the specific sector our embed region starts at.
+
+diff -x '*~' -Nurp ../grub2/partmap/gpt.c ./partmap/gpt.c
+--- ../grub2/partmap/gpt.c	2007-07-21 19:32:30.000000000 -0400
++++ ./partmap/gpt.c	2008-02-16 19:49:14.000000000 -0500
+@@ -1,7 +1,7 @@
+ /* gpt.c - Read GUID Partition Tables (GPT).  */
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2002,2005,2006,2007  Free Software Foundation, Inc.
++ *  Copyright (C) 2002,2005,2006,2007,2008  Free Software Foundation, Inc.
+  *
+  *  GRUB is free software: you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -23,41 +23,14 @@
+ #include <grub/partition.h>
+ #include <grub/dl.h>
+ #include <grub/pc_partition.h>
+-
+-struct grub_gpt_header
+-{
+-  grub_uint8_t magic[8];
+-  grub_uint32_t version;
+-  grub_uint32_t headersize;
+-  grub_uint32_t crc32;
+-  grub_uint32_t unused1;
+-  grub_uint64_t primary;
+-  grub_uint64_t backup;
+-  grub_uint64_t start;
+-  grub_uint64_t end;
+-  grub_uint8_t guid[16];
+-  grub_uint64_t partitions;
+-  grub_uint32_t maxpart;
+-  grub_uint32_t partentry_size;
+-  grub_uint32_t partentry_crc32;
+-} __attribute__ ((packed));
+-
+-struct grub_gpt_partentry
+-{
+-  grub_uint8_t type[16];
+-  grub_uint8_t guid[16];
+-  grub_uint64_t start;
+-  grub_uint64_t end;
+-  grub_uint8_t attrib;
+-  char name[72];
+-} __attribute__ ((packed));
++#include <grub/gpt_partition.h>
+ 
+ static grub_uint8_t grub_gpt_magic[8] =
+   {
+     45, 46, 49, 20, 50, 41, 52, 54
+   };
+ 
+-static grub_uint8_t grub_gpt_partition_type_empty[16] = { 0 };
++static const grub_gpt_part_type_t grub_gpt_partition_type_empty = GRUB_GPT_PARTITION_TYPE_EMPTY;
+ 
+ static struct grub_partition_map grub_gpt_partition_map;
+ 
+@@ -114,7 +87,7 @@ gpt_partition_map_iterate (grub_disk_t d
+ 			  sizeof (entry), (char *) &entry))
+ 	return grub_errno;
+ 
+-      if (grub_memcmp (grub_gpt_partition_type_empty, entry.type,
++      if (grub_memcmp (&grub_gpt_partition_type_empty, &entry.type,
+ 		       sizeof (grub_gpt_partition_type_empty)))
+ 	{
+ 	  /* Calculate the first block and the size of the partition.  */
+@@ -124,6 +97,7 @@ gpt_partition_map_iterate (grub_disk_t d
+ 	  part.offset = entries;
+ 	  part.index = partno;
+ 	  part.partmap = &grub_gpt_partition_map;
++	  part.data = &entry;
+ 
+ 	  grub_dprintf ("gpt", "GPT entry %d: start=%lld, length=%lld\n",
+ 			partno, part.start, part.len);
+diff -x '*~' -Nurp ../grub2/include/grub/gpt_partition.h ./include/grub/gpt_partition.h
+--- ../grub2/include/grub/gpt_partition.h	1969-12-31 19:00:00.000000000 -0500
++++ ./include/grub/gpt_partition.h	2008-02-16 19:46:30.000000000 -0500
+@@ -0,0 +1,71 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2002,2005,2006,2007,2008  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_GPT_PARTITION_HEADER
++#define GRUB_GPT_PARTITION_HEADER	1
++
++#include <grub/types.h>
++
++struct grub_gpt_part_type
++{
++  grub_uint32_t data1;
++  grub_uint16_t data2;
++  grub_uint16_t data3;
++  grub_uint8_t data4[8];
++} __attribute__ ((aligned(8)));
++typedef struct grub_gpt_part_type grub_gpt_part_type_t;
++
++#define GRUB_GPT_PARTITION_TYPE_EMPTY \
++  { 0x0, 0x0, 0x0, \
++    { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 } \
++  }
++
++#define GRUB_GPT_PARTITION_TYPE_BIOS_BOOT \
++  { 0x6b6f6f4c, 0x6449, 0x6e6f, \
++    { 0x74, 0x4e, 0x65, 0x65, 0x64, 0x45, 0x46, 0x49 } \
++  }
++
++struct grub_gpt_header
++{
++  grub_uint8_t magic[8];
++  grub_uint32_t version;
++  grub_uint32_t headersize;
++  grub_uint32_t crc32;
++  grub_uint32_t unused1;
++  grub_uint64_t primary;
++  grub_uint64_t backup;
++  grub_uint64_t start;
++  grub_uint64_t end;
++  grub_uint8_t guid[16];
++  grub_uint64_t partitions;
++  grub_uint32_t maxpart;
++  grub_uint32_t partentry_size;
++  grub_uint32_t partentry_crc32;
++} __attribute__ ((packed));
++
++struct grub_gpt_partentry
++{
++  grub_gpt_part_type_t type;
++  grub_uint8_t guid[16];
++  grub_uint64_t start;
++  grub_uint64_t end;
++  grub_uint8_t attrib;
++  char name[72];
++} __attribute__ ((packed));
++
++#endif /* ! GRUB_GPT_PARTITION_HEADER */
+diff -x '*~' -Nurp ../grub2/util/i386/pc/grub-setup.c ./util/i386/pc/grub-setup.c
+--- ../grub2/util/i386/pc/grub-setup.c	2008-02-16 18:45:53.000000000 -0500
++++ ./util/i386/pc/grub-setup.c	2008-02-16 19:47:21.000000000 -0500
+@@ -1,7 +1,7 @@
+ /* grub-setup.c - make GRUB usable */
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 1999,2000,2001,2002,2003,2004,2005,2006,2007  Free Software Foundation, Inc.
++ *  Copyright (C) 1999,2000,2001,2002,2003,2004,2005,2006,2007,2008  Free Software Foundation, Inc.
+  *
+  *  GRUB is free software: you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -26,6 +26,7 @@
+ #include <grub/fs.h>
+ #include <grub/partition.h>
+ #include <grub/pc_partition.h>
++#include <grub/gpt_partition.h>
+ #include <grub/env.h>
+ #include <grub/util/biosdisk.h>
+ #include <grub/machine/boot.h>
+@@ -34,6 +35,8 @@
+ #include <grub/util/raid.h>
+ #include <grub/util/lvm.h>
+ 
++static const grub_gpt_part_type_t grub_gpt_partition_type_bios_boot = GRUB_GPT_PARTITION_TYPE_BIOS_BOOT;
++
+ #include <grub_setup_init.h>
+ 
+ #include <stdio.h>
+@@ -106,7 +109,8 @@ setup (const char *prefix, const char *d
+   grub_uint16_t last_length = GRUB_DISK_SECTOR_SIZE;
+   grub_file_t file;
+   FILE *fp;
+-  unsigned long first_start = ~0UL;
++  struct { grub_uint64_t start; grub_uint64_t end; } embed_region;
++  embed_region.start = embed_region.end = ~0UL;
+   int able_to_embed = 1;
+   
+   auto void NESTED_FUNC_ATTR save_first_sector (grub_disk_addr_t sector, unsigned offset,
+@@ -114,25 +118,37 @@ setup (const char *prefix, const char *d
+   auto void NESTED_FUNC_ATTR save_blocklists (grub_disk_addr_t sector, unsigned offset,
+ 			     unsigned length);
+ 
+-  auto int find_first_partition_start (grub_disk_t disk,
+-				       const grub_partition_t p);
+-  
+-  int find_first_partition_start (grub_disk_t disk __attribute__ ((unused)),
+-				  const grub_partition_t p)
++  auto int find_usable_region (grub_disk_t disk,
++			       const grub_partition_t p);
++  int find_usable_region (grub_disk_t disk __attribute__ ((unused)),
++			  const grub_partition_t p)
+     {
+       if (! strcmp (p->partmap->name, "pc_partition_map"))
+ 	{
+ 	  struct grub_pc_partition *pcdata = p->data;
+ 	  
++	  /* There's always an embed region, and it starts right after the MBR.  */
++	  embed_region.start = 1;
++	  
++	  /* For its end offset, include as many dummy partitions as we can.  */
+ 	  if (! grub_pc_partition_is_empty (pcdata->dos_type)
+ 	      && ! grub_pc_partition_is_bsd (pcdata->dos_type)
+-	      && first_start > p->start)
+-	    first_start = p->start;
++	      && embed_region.end > p->start)
++	    embed_region.end = p->start;
+ 	}
+       else
+-	/* In other partition maps, the region after MBR and before first
+-	   partition is not reserved (on GPT, it contains the primary header).  */
+-	first_start = 0;
++	{
++	  struct grub_gpt_partentry *gptdata = p->data;
++	  
++	  /* If there's an embed region, it is in a dedicated partition.  */
++	  if (! memcmp (&gptdata->type, &grub_gpt_partition_type_bios_boot, 16))
++	    {
++	      embed_region.start = p->start;
++	      embed_region.end = p->start + p->len;
++	      
++	      return 1;
++	    }
++	}
+ 
+       return 0;
+     }
+@@ -262,15 +278,15 @@ setup (const char *prefix, const char *d
+      try to embed the core image into after the MBR.  */
+   if (dest_dev->disk->has_partitions && ! dest_dev->disk->partition)
+     {
+-      grub_partition_iterate (dest_dev->disk, find_first_partition_start);
++      grub_partition_iterate (dest_dev->disk, find_usable_region);
+ 
+       /* If there is enough space...  */
+-      if ((unsigned long) core_sectors + 1 <= first_start)
++      if ((unsigned long) core_sectors <= embed_region.end - embed_region.start)
+ 	{
+-	  grub_util_info ("will embed the core image into after the MBR");
+-	  
++	  grub_util_info ("will embed the core image at sector 0x%llx", embed_region.start);
++
+ 	  /* The first blocklist contains the whole sectors.  */
+-	  first_block->start = grub_cpu_to_le64 (2);
++	  first_block->start = grub_cpu_to_le64 (embed_region.start + 1);
+ 	  first_block->len = grub_cpu_to_le16 (core_sectors - 1);
+ 	  first_block->segment
+ 	    = grub_cpu_to_le16 (GRUB_BOOT_MACHINE_KERNEL_SEG
+@@ -316,13 +332,13 @@ setup (const char *prefix, const char *d
+ 	  strcpy (install_prefix, prefix);
+ 	  
+ 	  /* Write the core image onto the disk.  */
+-	  if (grub_disk_write (dest_dev->disk, 1, 0, core_size, core_img))
++	  if (grub_disk_write (dest_dev->disk, embed_region.start, 0, core_size, core_img))
+ 	    grub_util_error ("%s", grub_errmsg);
+ 
+ 	  /* The boot image and the core image are on the same drive,
+ 	     so there is no need to specify the boot drive explicitly.  */
+ 	  *boot_drive = 0xff;
+-	  *kernel_sector = grub_cpu_to_le64 (1);
++	  *kernel_sector = grub_cpu_to_le64 (embed_region.start);
+ 
+           /* If the root device is different from the destination device,
+              it is necessary to embed the root drive explicitly.  */
+
+--82I3+IH0IqGh5yIs--
 
 
