@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JR7OG-0000bI-Gc
-	for mharc-grub-devel@gnu.org; Mon, 18 Feb 2008 09:54:44 -0500
+	id 1JREDM-0006if-8u
+	for mharc-grub-devel@gnu.org; Mon, 18 Feb 2008 17:11:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JR7OE-0000as-0W
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 09:54:42 -0500
+	id 1JREDK-0006iH-Il
+	for grub-devel@gnu.org; Mon, 18 Feb 2008 17:11:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JR7OA-0000aU-9C
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 09:54:41 -0500
+	id 1JREDI-0006hM-TO
+	for grub-devel@gnu.org; Mon, 18 Feb 2008 17:11:54 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JR7OA-0000aR-6g
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 09:54:38 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JR7O9-00015H-Oa
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 09:54:37 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JR7O5-0005Rn-1P
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 15:54:36 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JR7M9-0002qW-Ru
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 15:52:33 +0100
-Date: Mon, 18 Feb 2008 15:52:33 +0100
-From: Robert Millan <rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JREDI-0006hJ-PM
+	for grub-devel@gnu.org; Mon, 18 Feb 2008 17:11:52 -0500
+Received: from smtp8-g19.free.fr ([212.27.42.65])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fpiat@bigfoot.com>) id 1JREDI-00033e-I9
+	for grub-devel@gnu.org; Mon, 18 Feb 2008 17:11:52 -0500
+Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
+	by smtp8-g19.free.fr (Postfix) with ESMTP id 1804717F559
+	for <grub-devel@gnu.org>; Mon, 18 Feb 2008 23:08:51 +0100 (CET)
+Received: from [192.168.0.20] (klabs.be [82.224.65.140])
+	by smtp8-g19.free.fr (Postfix) with ESMTP id D818C17F57C
+	for <grub-devel@gnu.org>; Mon, 18 Feb 2008 23:08:50 +0100 (CET)
+From: Franklin PIAT <fpiat@bigfoot.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080218145233.GB10877@thorin>
-References: <47B9545C.1010009@centrum.sk> <1203339130.11754.3.camel@dv>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1203339130.11754.3.camel@dv>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub 2 and booting xen dom0
+In-Reply-To: <200801311228.51594.okuji@enbug.org>
+References: <1201769188.10303.21.camel@solid.paris.klabs.be>
+	<200801311228.51594.okuji@enbug.org>
+Content-Type: text/plain
+Date: Mon, 18 Feb 2008 23:08:50 +0100
+Message-Id: <1203372530.6288.14.camel@solid.paris.klabs.be>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: Docs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,33 +45,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Feb 2008 14:54:42 -0000
+X-List-Received-Date: Mon, 18 Feb 2008 22:11:54 -0000
 
-On Mon, Feb 18, 2008 at 07:52:10AM -0500, Pavel Roskin wrote:
-> On Mon, 2008-02-18 at 10:48 +0100, Matthew wrote:
-> 
-> > The xen docs instruct to use:
-> > 
-> > title Xen 3.0 / XenLinux 2.6
-> > 	kernel /boot/xen-3.0.gz dom0_mem=262144
-> > 	module /boot/vmlinuz-2.6-xen0 root=/dev/sda4 ro console=tty0
-> > 	module /boot/my_initrd.gz
-> > 
-> > 
-> > for specifying the xenLinux kernel and initrd. For kernel we have the
-> > linux command in grub2, but what (or how) to use insted of the module
-> > (of course, with the former meaning as in grub legacy).
-> 
-> "kernel" is "multiboot" in GRUB 2, not "linux",
+Hi,
 
-Well, it can even be "linux"!  Too bad "kernel" in GRUB Legacy meant so
-many things ;-)
+On Thu, 2008-01-31 at 12:28 +0100, Yoshinori K. Okuji wrote:
+> On Thursday 31 January 2008 09:46, Franklin PIAT wrote:
+> > After some thoughts, I'll release the documentation[1] I wrote, with
+> > copyright assignments to FSF, Dual licensed under GPL+GFDL.
 
--- 
-Robert Millan
+I've received my FSF copyright assignments this morning. I'll post it tomorrow !
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Currently I can't merge my work in a grub-v1 manual, as you explained.
+What shall we do ?
+As an alternative, we could go for a lighter grub documentation, and keep 
+the rest on the wiki http://grub.enbug.org/
+
+Franklin
+
 
 
