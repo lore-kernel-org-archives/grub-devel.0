@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JREDM-0006if-8u
-	for mharc-grub-devel@gnu.org; Mon, 18 Feb 2008 17:11:56 -0500
+	id 1JRGnX-00076K-Lu
+	for mharc-grub-devel@gnu.org; Mon, 18 Feb 2008 19:57:27 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JREDK-0006iH-Il
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 17:11:54 -0500
+	id 1JRGnV-00074U-Do
+	for grub-devel@gnu.org; Mon, 18 Feb 2008 19:57:25 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JREDI-0006hM-TO
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 17:11:54 -0500
+	id 1JRGnU-000748-UU
+	for grub-devel@gnu.org; Mon, 18 Feb 2008 19:57:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JREDI-0006hJ-PM
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 17:11:52 -0500
-Received: from smtp8-g19.free.fr ([212.27.42.65])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JRGnU-000740-N8
+	for grub-devel@gnu.org; Mon, 18 Feb 2008 19:57:24 -0500
+Received: from qmta01.westchester.pa.mail.comcast.net ([76.96.62.16])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fpiat@bigfoot.com>) id 1JREDI-00033e-I9
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 17:11:52 -0500
-Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 1804717F559
-	for <grub-devel@gnu.org>; Mon, 18 Feb 2008 23:08:51 +0100 (CET)
-Received: from [192.168.0.20] (klabs.be [82.224.65.140])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id D818C17F57C
-	for <grub-devel@gnu.org>; Mon, 18 Feb 2008 23:08:50 +0100 (CET)
-From: Franklin PIAT <fpiat@bigfoot.com>
+	(envelope-from <lengel1@comcast.net>) id 1JRGnU-0003gb-3g
+	for grub-devel@gnu.org; Mon, 18 Feb 2008 19:57:24 -0500
+Received: from OMTA10.westchester.pa.mail.comcast.net ([76.96.62.28])
+	by QMTA01.westchester.pa.mail.comcast.net with comcast
+	id rCtl1Y0020cZkys5100a00; Tue, 19 Feb 2008 00:56:54 +0000
+Received: from [192.168.15.201] ([68.61.16.43])
+	by OMTA10.westchester.pa.mail.comcast.net with comcast
+	id rCxA1Y0010vkq983W00000; Tue, 19 Feb 2008 00:57:10 +0000
+X-Authority-Analysis: v=1.0 c=1 a=s9Y-xMFLLkt1f_1uLZ4A:9
+	a=VBAYtBivsFzoDhkgme59ymawZLsA:4 a=M3PvEdNFSBYA:10
+Message-ID: <47BA2968.3090100@comcast.net>
+Date: Mon, 18 Feb 2008 19:57:12 -0500
+From: George Lengel <lengel1@comcast.net>
+User-Agent: Mozilla-Thunderbird 2.0.0.6 (X11/20071009)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200801311228.51594.okuji@enbug.org>
-References: <1201769188.10303.21.camel@solid.paris.klabs.be>
-	<200801311228.51594.okuji@enbug.org>
-Content-Type: text/plain
-Date: Mon, 18 Feb 2008 23:08:50 +0100
-Message-Id: <1203372530.6288.14.camel@solid.paris.klabs.be>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 
+References: <cuhb85-797.ln1@CPE-124-182-119-184.sa.bigpond.net.au>	<b80f61010802130841l68c25816v9dc37072a462a373@mail.gmail.com>	<b80f61010802131050j323fd9fek89cf769377ce0ac7@mail.gmail.com>
+	<rieo85-ek6.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
+In-Reply-To: <rieo85-ek6.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Docs
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Starting grub 2 from grub legacy?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,23 +48,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Feb 2008 22:11:54 -0000
+X-List-Received-Date: Tue, 19 Feb 2008 00:57:25 -0000
 
-Hi,
 
-On Thu, 2008-01-31 at 12:28 +0100, Yoshinori K. Okuji wrote:
-> On Thursday 31 January 2008 09:46, Franklin PIAT wrote:
-> > After some thoughts, I'll release the documentation[1] I wrote, with
-> > copyright assignments to FSF, Dual licensed under GPL+GFDL.
+>
+> What should be the correct lines in /boot/grub/menu.lst to start grub 
+> 2 from grub legacy?
 
-I've received my FSF copyright assignments this morning. I'll post it tomorrow !
+I installed this about two weeks ago and this was the entry that was 
+added for me by the process.
 
-Currently I can't merge my work in a grub-v1 manual, as you explained.
-What shall we do ?
-As an alternative, we could go for a lighter grub documentation, and keep 
-the rest on the wiki http://grub.enbug.org/
 
-Franklin
+title           Grb2 chainload
+root            (hd2,6)
+kernel          /boot/grub/core.img
+boot
+savedefault
+
 
 
 
