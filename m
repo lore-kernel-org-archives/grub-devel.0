@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JRGnX-00076K-Lu
-	for mharc-grub-devel@gnu.org; Mon, 18 Feb 2008 19:57:27 -0500
+	id 1JRLvT-0003Su-0v
+	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2008 01:25:59 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JRGnV-00074U-Do
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 19:57:25 -0500
+	id 1JRLvR-0003SK-6g
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 01:25:57 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JRGnU-000748-UU
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 19:57:25 -0500
+	id 1JRLvO-0003OT-H4
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 01:25:55 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JRGnU-000740-N8
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 19:57:24 -0500
-Received: from qmta01.westchester.pa.mail.comcast.net ([76.96.62.16])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lengel1@comcast.net>) id 1JRGnU-0003gb-3g
-	for grub-devel@gnu.org; Mon, 18 Feb 2008 19:57:24 -0500
-Received: from OMTA10.westchester.pa.mail.comcast.net ([76.96.62.28])
-	by QMTA01.westchester.pa.mail.comcast.net with comcast
-	id rCtl1Y0020cZkys5100a00; Tue, 19 Feb 2008 00:56:54 +0000
-Received: from [192.168.15.201] ([68.61.16.43])
-	by OMTA10.westchester.pa.mail.comcast.net with comcast
-	id rCxA1Y0010vkq983W00000; Tue, 19 Feb 2008 00:57:10 +0000
-X-Authority-Analysis: v=1.0 c=1 a=s9Y-xMFLLkt1f_1uLZ4A:9
-	a=VBAYtBivsFzoDhkgme59ymawZLsA:4 a=M3PvEdNFSBYA:10
-Message-ID: <47BA2968.3090100@comcast.net>
-Date: Mon, 18 Feb 2008 19:57:12 -0500
-From: George Lengel <lengel1@comcast.net>
-User-Agent: Mozilla-Thunderbird 2.0.0.6 (X11/20071009)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <cuhb85-797.ln1@CPE-124-182-119-184.sa.bigpond.net.au>	<b80f61010802130841l68c25816v9dc37072a462a373@mail.gmail.com>	<b80f61010802131050j323fd9fek89cf769377ce0ac7@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JRLvO-0003OL-6b
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 01:25:54 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JRLvN-0007jy-Em
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 01:25:53 -0500
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 19 Feb 2008 01:25:52 -0500
+Received: from pool-96-227-20-21.phlapa.east.verizon.net
+	(pool-96-227-20-21.phlapa.east.verizon.net [96.227.20.21]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Tue, 19 Feb 2008
+	01:25:52 -0500
+Message-ID: <20080219012552.07zm93ch40okkosw@webmail.spamcop.net>
+Date: Tue, 19 Feb 2008 01:25:52 -0500
+From: Pavel Roskin <proski@gnu.org>
+To: grub-devel@gnu.org
+References: <cuhb85-797.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
+	<b80f61010802130841l68c25816v9dc37072a462a373@mail.gmail.com>
+	<b80f61010802131050j323fd9fek89cf769377ce0ac7@mail.gmail.com>
 	<rieo85-ek6.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
-In-Reply-To: <rieo85-ek6.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+	<47BA2968.3090100@comcast.net>
+In-Reply-To: <47BA2968.3090100@comcast.net>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
 Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: Starting grub 2 from grub legacy?
@@ -48,23 +53,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Feb 2008 00:57:25 -0000
+X-List-Received-Date: Tue, 19 Feb 2008 06:25:57 -0000
 
+Quoting George Lengel <lengel1@comcast.net>:
 
+>> What should be the correct lines in /boot/grub/menu.lst to start   
+>> grub 2 from grub legacy?
 >
-> What should be the correct lines in /boot/grub/menu.lst to start grub 
-> 2 from grub legacy?
+> I installed this about two weeks ago and this was the entry that was
+> added for me by the process.
+>
+>
+> title           Grb2 chainload
+> root            (hd2,6)
+> kernel          /boot/grub/core.img
+> boot
+> savedefault
 
-I installed this about two weeks ago and this was the entry that was 
-added for me by the process.
+Yes, I installed both GRUB 1 and GRUB 2, and loading core.img from  
+GRUB 1 is working fine.  But GRUB 2 cannot load its own core.img, and  
+neither can it load stage2:
 
+grub> multiboot /boot/grub/core.img
+error: unknown ELF class
+grub> multiboot /boot/grub/stage2
+alloc magic is broken at 0x93c50
+Aborted. Press any key to exit.
 
-title           Grb2 chainload
-root            (hd2,6)
-kernel          /boot/grub/core.img
-boot
-savedefault
+That's current CVS versions of GRUB 1 and GRUB 2.  Compiled on Fedora  
+8 x86_64 with all updates.
 
-
+-- 
+Regards,
+Pavel Roskin
 
 
