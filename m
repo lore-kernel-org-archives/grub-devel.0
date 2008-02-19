@@ -1,52 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JRVXA-000772-GZ
-	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2008 11:41:32 -0500
+	id 1JRX4V-0000js-UT
+	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2008 13:20:03 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JRVX8-00075x-UF
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 11:41:30 -0500
+	id 1JRX4T-0000jY-GU
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 13:20:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JRVX4-00074M-T2
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 11:41:30 -0500
+	id 1JRX4R-0000iu-WA
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 13:20:01 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JRVX4-00074F-LZ
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 11:41:26 -0500
-Received: from ti-out-0910.google.com ([209.85.142.189])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JRVX4-0002nQ-0S
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 11:41:26 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so975254tia.10
-	for <grub-devel@gnu.org>; Tue, 19 Feb 2008 08:41:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=Ek2a9QXXGLZ+U7DaYss4AzNmR/HsiK+0lGbMLJlzFr0=;
-	b=gH01Gv66MRUS1abtCAfaDeZeRvLBopireGK8sRzDreIPR3xZ+N/qjCH1s9KesUHi744jFlxJmJdHkPc9jkO6xRYb0y/cPzyUdfMFMUaEotpv0OylvKcmiUOMnPqwyI84gdHELIoPnz46YDtuASgeYcGMX4d6w1WJFcNsC+Hn9pM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=mtHg8MK8WYArTi4lUcs7gBtELCV+NessO1kJ6Z0+B4JVX7PuVt+cfSgt8KFfexPj0VDSdXMiMW6vt/R7aZSz3nTLggwoV3DQg0UJbXqBsIx+lceUampkcNGXZDU/KCw495V5/q94mC+UH1IWKbOp2u+heZxp443mCGxepTcDkgQ=
-Received: by 10.110.92.8 with SMTP id p8mr4548727tib.20.1203439283513;
-	Tue, 19 Feb 2008 08:41:23 -0800 (PST)
-Received: by 10.110.62.19 with HTTP; Tue, 19 Feb 2008 08:41:23 -0800 (PST)
-Message-ID: <ca0f59980802190841j1462956ak89c248119efa40b5@mail.gmail.com>
-Date: Wed, 20 Feb 2008 00:41:23 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980802161029j484e7c5erd60640e4c2fc05ad@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JRX4R-0000io-SG
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 13:19:59 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JRX4R-0006Cg-Ja
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 13:19:59 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 19 Feb 2008 13:19:58 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 87D8D619058
+	for <grub-devel@gnu.org>; Tue, 19 Feb 2008 13:19:58 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <ca0f59980802182314i543c43c0p644603fc96493501@mail.gmail.com>
+References: <cuhb85-797.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
+	<b80f61010802130841l68c25816v9dc37072a462a373@mail.gmail.com>
+	<b80f61010802131050j323fd9fek89cf769377ce0ac7@mail.gmail.com>
+	<rieo85-ek6.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
+	<47BA2968.3090100@comcast.net>
+	<20080219012552.07zm93ch40okkosw@webmail.spamcop.net>
+	<ca0f59980802182314i543c43c0p644603fc96493501@mail.gmail.com>
+Content-Type: text/plain
+Date: Tue, 19 Feb 2008 13:19:57 -0500
+Message-Id: <1203445197.27944.13.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980802092133k7e02406et94f7daf26df44367@mail.gmail.com>
-	<ca0f59980802130937w19d47caap68e43c19ebcb90d7@mail.gmail.com>
-	<fovk0e$j4c$1@ger.gmane.org>
-	<ca0f59980802131843u7524dc5ew1d32cc07448306c7@mail.gmail.com>
-	<fp442l$dpl$1@ger.gmane.org>
-	<ca0f59980802150614k5b1e1295s29c9a4648db73ed8@mail.gmail.com>
-	<fp4mft$nog$1@ger.gmane.org>
-	<ca0f59980802160843w57dd776bybd4bbec1d0479913@mail.gmail.com>
-	<1203185563.5135.5.camel@k9.localnet>
-	<ca0f59980802161029j484e7c5erd60640e4c2fc05ad@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] a.out support for multiboot and freebsd
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Starting grub 2 from grub legacy?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,32 +51,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Feb 2008 16:41:31 -0000
+X-List-Received-Date: Tue, 19 Feb 2008 18:20:01 -0000
 
-On Feb 17, 2008 2:29 AM, Bean <bean123ch@gmail.com> wrote:
-> On Feb 17, 2008 2:12 AM, walt <wa1ter@myrealbox.com> wrote:
-> >
-> > On Sun, 2008-02-17 at 00:43 +0800, Bean wrote:
-> > > ...
-> > > Anyway, i think the bsd module should be fine, here is the whole
-> > > patch, if nobody objects, i would like to commit it soon...
-> >
-> > I vote yes, thanks.  I can boot freebsd directly, openbsd directly,
-> > netbsd directly or using multiboot.  The only problem is that 'aout'
-> > doesn't appear as one of the commands I can choose, so I couldn't
-> > try it.  When I used grub-mkimage I included aout.mod -- should that
-> > be needed in addition to bsd.mod?
-> >
-> > Great work, Bean, thanks.
->
-> aout is shared code for a.out support, bsd module use it to load the
-> a.out format kernel (/boot/loader in freebsd). you don't need to
-> specify it directly, grub-mkimage can figure out bsd depend on aout
-> and load it automatically.
+On Tue, 2008-02-19 at 15:14 +0800, Bean wrote:
 
-Committed.
+> That's because core.img is a.out format multiboot kernel, but the
+> current multiboot loader can only handle elf format. My bsd patch add
+> a.out support for multiboot. with that, you can load core.img
+> successfully.
+
+It's working, thanks!  Just one minor issue - the new core.img is
+confused about the root device:
+
+Welcome to GRUB!
+
+error: unknown device
+Entering into rescue mode...
+grub rescue> set
+prefix=(fd0,1,a)/boot/grub
+root=fd0,1,a
+grub rescue>
+
+
+That's qemu with one hard drive and no floppies.  By the way, "Entering
+into rescue mode" should be "Entering rescue mode".
+
+> > grub> multiboot /boot/grub/stage2
+> > alloc magic is broken at 0x93c50
+> > Aborted. Press any key to exit.
+> 
+> stage2 is not multiboot format, actually, it's not of any format. The
+> alloc magic broken is caused by a bug in the multiboot loader, my bsd
+> also fit this, it will print the error message: "currently only ELF is
+> supported"
+
+Yes, it's better now.
+
+Actually, GRUB 2 modules still confuse multiboot.  Loading _bsd.mod or
+affs.mod would cause GRUB to hand.  But "multiboot configfile.mod"
+actually crashed qemu 0.9.1 with "qemu: fatal: triple fault"!
+
+> however, it's still possible to load GRUB Legacy with my grubutil
+> package. It contain several header file which you can use to load
+> various boot loader from any loader that support linux kernel. For
+> example, the header for grub legacy is ldgrub.bin, you can use it like
+> this:
+> 
+> linux ldgrub.bin
+> initrd stage2
+
+I'm thinking maybe the final GRUB 1 should make stage2 multiboot
+compliant, if we are going to release it one day.
 
 -- 
-Bean
+Regards,
+Pavel Roskin
 
 
