@@ -1,47 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JRphe-0005dh-3M
-	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2008 09:13:42 -0500
+	id 1JRwLr-0000Jj-VP
+	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2008 16:19:40 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JRphc-0005cT-Ll
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 09:13:40 -0500
+	id 1JRwLq-0000GO-AQ
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 16:19:38 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JRpha-0005bT-LZ
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 09:13:39 -0500
+	id 1JRwLl-00009i-KC
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 16:19:37 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JRpha-0005bN-De
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 09:13:38 -0500
-Received: from mx2.rz.ruhr-uni-bochum.de ([134.147.64.30])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <greffrath@leat.rub.de>) id 1JRpha-0001Jt-0Q
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 09:13:38 -0500
-X-Queued: (qmail 13063 invoked by uid 281); 20 Feb 2008 14:13:35 -0000
-X-Qmailscanner: from 134.147.252.214 by mx2.rz.ruhr-uni-bochum.de
-	(envelope-from <greffrath@leat.rub.de>,
-	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
-	Clear:RC:1(134.147.252.214):. 
-	Processed in 0.037774 secs); 20 Feb 2008 14:13:35 -0000
-Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
-	by mx2.rz.ruhr-uni-bochum.de with SMTP; 20 Feb 2008 14:13:35 -0000
-Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
-	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
-	with ESMTP id m1KEJ41l010205
-	for <grub-devel@gnu.org>; Wed, 20 Feb 2008 15:19:04 +0100
-Message-ID: <47BC35A9.10007@leat.rub.de>
-Date: Wed, 20 Feb 2008 15:14:01 +0100
-From: Fabian Greffrath <greffrath@leat.rub.de>
-User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JRwLl-00009Y-GX
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 16:19:33 -0500
+Received: from bigbox.boeglin.org ([88.191.20.48])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <alex@boeglin.org>) id 1JRwLl-0006ZC-7b
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 16:19:33 -0500
+Received: by bigbox.boeglin.org (Postfix, from userid 1000)
+	id B15DD9408A; Wed, 20 Feb 2008 22:20:30 +0100 (CET)
+Date: Wed, 20 Feb 2008 22:20:30 +0100
+From: Alexandre Boeglin <alex@boeglin.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <47B19C57.9020902@leat.rub.de>
-	<20080213154224.GB30040@thorin>	<47B32029.200@leat.rub.de>
-	<20080213193534.GA28711@thorin>	<47B3FCEC.6020107@leat.rub.de>
-	<20080217134219.GB15576@thorin>
-In-Reply-To: <20080217134219.GB15576@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: Re: [PATCH] Add option to grub-probe to accept system devices as
- arguments
+Message-ID: <20080220212030.GA26472@boeglin.org>
+References: <351467290802191105t30355cc3o9d66ba7f9954f613@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <351467290802191105t30355cc3o9d66ba7f9954f613@mail.gmail.com>
+User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Grub 2 on Intel Macs?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,17 +41,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Feb 2008 14:13:41 -0000
+X-List-Received-Date: Wed, 20 Feb 2008 21:19:38 -0000
 
-Now that the FSF has received my copyright assignment paper back, I'd like to 
-become productive on this issue again. From what we've discussed so far I assume 
-that you prefer
-- the introduction of a new command line option
-- passing two parameters to probe(), a path and a device, of which one is NULL
-- not exporting the IF_BLKDEV test into a new function as long as strdup() of 
-the returned string cannot be avoided.
+Le mar 19 f=E9v 2008 =E0 13:05:32 -0600, Daedius a =E9crit :
+> I was wondering if anyone is doing any testing of Grub 2 on intel
+> Macintosh computers.
 
-Cheers,
-Fabian
+Hello,
+
+Basically, booting Mac OS X and a efi-aware Linux have been tested and sh=
+ould
+work, and everything else does not yet ;)
+
+> A test matrix someone would be nice for the
+> status status of the various systems (mac mini, macbooks, mac pro, and
+> xserve).
+
+Here again, it's quite easy: 32bit EFI works, 64bit EFI does not work yet=
+.
+Apple provided firmware updates that should fix the keyboard issues that =
+have
+been reported some time ago, so make sure to update your machine if you h=
+ave
+such troubles.
+
+
+Alex
 
 
