@@ -1,82 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JRd48-0005ru-PA
-	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2008 19:44:04 -0500
+	id 1JRphe-0005dh-3M
+	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2008 09:13:42 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JRd45-0005oT-NT
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 19:44:01 -0500
+	id 1JRphc-0005cT-Ll
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 09:13:40 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JRd44-0005lP-3N
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 19:44:01 -0500
+	id 1JRpha-0005bT-LZ
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 09:13:39 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JRd44-0005lI-0E
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 19:44:00 -0500
-Received: from mk-outboundfilter-3.mail.uk.tiscali.com ([212.74.114.23])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1JRd43-0007ot-KP
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 19:43:59 -0500
-X-Trace: 44295418/mk-outboundfilter-1.mail.uk.tiscali.com/F2S/$ACCEPTED/freedom2Surf-customers/195.137.1.136
-X-SBRS: None
-X-RemoteIP: 195.137.1.136
-X-IP-MAIL-FROM: rmh@aybabtu.com
-X-IP-BHB: Once
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-Anti-Spam-Result: ApkZANsGu0fDiQGI/2dsb2JhbACBWY9ZIQudcgQ
-X-IP-Direction: IN
-Received: from i-195-137-1-136.freedom2surf.net (HELO bfg.majoroak.f2s.com)
-	([195.137.1.136])
-	by smtp.f2s.tiscali.co.uk with ESMTP/TLS/DHE-RSA-AES256-SHA;
-	20 Feb 2008 00:43:58 +0000
-Received: from localhost ([127.0.0.1] helo=bfg.majoroak.f2s.com)
-	by bfg.majoroak.f2s.com with esmtp (Exim 4.68)
-	(envelope-from <rmh@aybabtu.com>) id 1JCfjy-00016h-PP
-	for tim@localhost; Wed, 09 Jan 2008 18:33:26 +0000
-Received: from imap.freedom2surf.net [195.224.192.54]
-	by bfg.majoroak.f2s.com with POP3 (fetchmail-6.3.8)
-	for <tim@localhost> (single-drop); Wed, 09 Jan 2008 18:33:26 +0000 (GMT)
-Received: from murder ([unix socket])
-	by imap1.freedom2surf.net (Cyrus v2.2.12-Invoca-RPM-2.2.12-3.RHEL4.1)
-	with LMTPA; Wed, 09 Jan 2008 12:30:40 +0000
-X-Sieve: CMU Sieve 2.2
-Received: from avs02.freedom2surf.net (avs02.freedom2surf.net
-	[195.224.224.199])
-	by imap1.freedom2surf.net (Postfix) with ESMTP id B92DCC11027
-	for <tim.lists@majoroak.f2s.com>; Wed,  9 Jan 2008 12:30:40 +0000 (GMT)
-Received: from localhost ([127.0.0.1] helo=avs02.freedom2surf.net)
-	by avs02.freedom2surf.net with esmtp (Exim 4.43) id 1JCa4s-0008Kv-Ec
-	for tim.lists@majoroak.f2s.com; Wed, 09 Jan 2008 12:30:40 +0000
-Received: from mx2.freedom2surf.net ([194.106.33.236])
-	by avs02.freedom2surf.net with esmtp (Exim 4.43) id 1JCa4s-0008KW-6F
-	for tim.lists@majoroak.f2s.com; Wed, 09 Jan 2008 12:30:38 +0000
-Received: from aybabtu.com ([69.60.117.155])
-	by mx2.freedom2surf.net with esmtp (Exim 4.67)
-	(envelope-from <rmh@aybabtu.com>) id 1JCa4s-0005ym-0C
-	for tim.lists@majoroak.f2s.com; Wed, 09 Jan 2008 12:30:38 +0000
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JCa4q-00045i-0l; Wed, 09 Jan 2008 13:30:36 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JCa3M-0006Oq-To; Wed, 09 Jan 2008 13:29:04 +0100
-Date: Wed, 20 Feb 2008 01:43:50 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: tim.lists@majoroak.f2s.com
-Message-Id: <200802200043.50578.rmh@aybabtu.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JRpha-0005bN-De
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 09:13:38 -0500
+Received: from mx2.rz.ruhr-uni-bochum.de ([134.147.64.30])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <greffrath@leat.rub.de>) id 1JRpha-0001Jt-0Q
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 09:13:38 -0500
+X-Queued: (qmail 13063 invoked by uid 281); 20 Feb 2008 14:13:35 -0000
+X-Qmailscanner: from 134.147.252.214 by mx2.rz.ruhr-uni-bochum.de
+	(envelope-from <greffrath@leat.rub.de>,
+	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
+	Clear:RC:1(134.147.252.214):. 
+	Processed in 0.037774 secs); 20 Feb 2008 14:13:35 -0000
+Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
+	by mx2.rz.ruhr-uni-bochum.de with SMTP; 20 Feb 2008 14:13:35 -0000
+Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
+	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
+	with ESMTP id m1KEJ41l010205
+	for <grub-devel@gnu.org>; Wed, 20 Feb 2008 15:19:04 +0100
+Message-ID: <47BC35A9.10007@leat.rub.de>
+Date: Wed, 20 Feb 2008 15:14:01 +0100
+From: Fabian Greffrath <greffrath@leat.rub.de>
+User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-F2S-Spam-Score: 9
-Content-Type: text/plain;
-  charset="us-ascii"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <47B19C57.9020902@leat.rub.de>
+	<20080213154224.GB30040@thorin>	<47B32029.200@leat.rub.de>
+	<20080213193534.GA28711@thorin>	<47B3FCEC.6020107@leat.rub.de>
+	<20080217134219.GB15576@thorin>
+In-Reply-To: <20080217134219.GB15576@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: grub-devel@gnu.org
-Subject: GRUB / RISC OS
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Subject: Re: [PATCH] Add option to grub-probe to accept system devices as
+ arguments
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -89,25 +54,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Feb 2008 00:44:02 -0000
+X-List-Received-Date: Wed, 20 Feb 2008 14:13:41 -0000
 
+Now that the FSF has received my copyright assignment paper back, I'd like to 
+become productive on this issue again. From what we've discussed so far I assume 
+that you prefer
+- the introduction of a new command line option
+- passing two parameters to probe(), a path and a device, of which one is NULL
+- not exporting the IF_BLKDEV test into a new function as long as strdup() of 
+the returned string cannot be avoided.
 
-Hi Timothy,
-
-I just came across your old mails about RISC OS port in grub-devel archive.
-
-Please, can you tell us what's the current status wrt getting your port
-merged?  I'd like to have a look at what's missing.
-
-Thanks!
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call, if you are unable to speak?
-(as seen on /.)
-
-
+Cheers,
+Fabian
 
 
