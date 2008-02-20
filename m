@@ -1,46 +1,82 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JRZWH-0006OF-Qu
-	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2008 15:56:53 -0500
+	id 1JRd48-0005ru-PA
+	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2008 19:44:04 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JRZWF-0006Lz-SC
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 15:56:51 -0500
+	id 1JRd45-0005oT-NT
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 19:44:01 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JRZWE-0006Jn-Kx
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 15:56:50 -0500
+	id 1JRd44-0005lP-3N
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 19:44:01 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JRZWE-0006JQ-DV
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 15:56:50 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JRZWD-0000lT-I5
-	for grub-devel@gnu.org; Tue, 19 Feb 2008 15:56:49 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 19 Feb 2008 15:56:54 -0500
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 0B27D61905A
-	for <grub-devel@gnu.org>; Tue, 19 Feb 2008 15:56:48 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980802191033h41828089r2e558066f928ab1b@mail.gmail.com>
-References: <cuhb85-797.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
-	<b80f61010802130841l68c25816v9dc37072a462a373@mail.gmail.com>
-	<b80f61010802131050j323fd9fek89cf769377ce0ac7@mail.gmail.com>
-	<rieo85-ek6.ln1@CPE-124-182-119-184.sa.bigpond.net.au>
-	<47BA2968.3090100@comcast.net>
-	<20080219012552.07zm93ch40okkosw@webmail.spamcop.net>
-	<ca0f59980802182314i543c43c0p644603fc96493501@mail.gmail.com>
-	<1203445197.27944.13.camel@dv>
-	<ca0f59980802191033h41828089r2e558066f928ab1b@mail.gmail.com>
-Content-Type: text/plain
-Date: Tue, 19 Feb 2008 15:56:47 -0500
-Message-Id: <1203454607.6203.28.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JRd44-0005lI-0E
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 19:44:00 -0500
+Received: from mk-outboundfilter-3.mail.uk.tiscali.com ([212.74.114.23])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1JRd43-0007ot-KP
+	for grub-devel@gnu.org; Tue, 19 Feb 2008 19:43:59 -0500
+X-Trace: 44295418/mk-outboundfilter-1.mail.uk.tiscali.com/F2S/$ACCEPTED/freedom2Surf-customers/195.137.1.136
+X-SBRS: None
+X-RemoteIP: 195.137.1.136
+X-IP-MAIL-FROM: rmh@aybabtu.com
+X-IP-BHB: Once
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: ApkZANsGu0fDiQGI/2dsb2JhbACBWY9ZIQudcgQ
+X-IP-Direction: IN
+Received: from i-195-137-1-136.freedom2surf.net (HELO bfg.majoroak.f2s.com)
+	([195.137.1.136])
+	by smtp.f2s.tiscali.co.uk with ESMTP/TLS/DHE-RSA-AES256-SHA;
+	20 Feb 2008 00:43:58 +0000
+Received: from localhost ([127.0.0.1] helo=bfg.majoroak.f2s.com)
+	by bfg.majoroak.f2s.com with esmtp (Exim 4.68)
+	(envelope-from <rmh@aybabtu.com>) id 1JCfjy-00016h-PP
+	for tim@localhost; Wed, 09 Jan 2008 18:33:26 +0000
+Received: from imap.freedom2surf.net [195.224.192.54]
+	by bfg.majoroak.f2s.com with POP3 (fetchmail-6.3.8)
+	for <tim@localhost> (single-drop); Wed, 09 Jan 2008 18:33:26 +0000 (GMT)
+Received: from murder ([unix socket])
+	by imap1.freedom2surf.net (Cyrus v2.2.12-Invoca-RPM-2.2.12-3.RHEL4.1)
+	with LMTPA; Wed, 09 Jan 2008 12:30:40 +0000
+X-Sieve: CMU Sieve 2.2
+Received: from avs02.freedom2surf.net (avs02.freedom2surf.net
+	[195.224.224.199])
+	by imap1.freedom2surf.net (Postfix) with ESMTP id B92DCC11027
+	for <tim.lists@majoroak.f2s.com>; Wed,  9 Jan 2008 12:30:40 +0000 (GMT)
+Received: from localhost ([127.0.0.1] helo=avs02.freedom2surf.net)
+	by avs02.freedom2surf.net with esmtp (Exim 4.43) id 1JCa4s-0008Kv-Ec
+	for tim.lists@majoroak.f2s.com; Wed, 09 Jan 2008 12:30:40 +0000
+Received: from mx2.freedom2surf.net ([194.106.33.236])
+	by avs02.freedom2surf.net with esmtp (Exim 4.43) id 1JCa4s-0008KW-6F
+	for tim.lists@majoroak.f2s.com; Wed, 09 Jan 2008 12:30:38 +0000
+Received: from aybabtu.com ([69.60.117.155])
+	by mx2.freedom2surf.net with esmtp (Exim 4.67)
+	(envelope-from <rmh@aybabtu.com>) id 1JCa4s-0005ym-0C
+	for tim.lists@majoroak.f2s.com; Wed, 09 Jan 2008 12:30:38 +0000
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JCa4q-00045i-0l; Wed, 09 Jan 2008 13:30:36 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JCa3M-0006Oq-To; Wed, 09 Jan 2008 13:29:04 +0100
+Date: Wed, 20 Feb 2008 01:43:50 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: tim.lists@majoroak.f2s.com
+Message-Id: <200802200043.50578.rmh@aybabtu.com>
+MIME-Version: 1.0
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-F2S-Spam-Score: 9
+Content-Type: text/plain;
+  charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Starting grub 2 from grub legacy?
+Cc: grub-devel@gnu.org
+Subject: GRUB / RISC OS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,86 +89,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Feb 2008 20:56:52 -0000
+X-List-Received-Date: Wed, 20 Feb 2008 00:44:02 -0000
 
-On Wed, 2008-02-20 at 02:33 +0800, Bean wrote:
-> On Feb 20, 2008 2:19 AM, Pavel Roskin <proski@gnu.org> wrote:
-> > On Tue, 2008-02-19 at 15:14 +0800, Bean wrote:
-> >
-> > > That's because core.img is a.out format multiboot kernel, but the
-> > > current multiboot loader can only handle elf format. My bsd patch add
-> > > a.out support for multiboot. with that, you can load core.img
-> > > successfully.
-> >
-> > It's working, thanks!  Just one minor issue - the new core.img is
-> > confused about the root device:
-> >
-> > Welcome to GRUB!
-> >
-> > error: unknown device
-> > Entering into rescue mode...
-> > grub rescue> set
-> > prefix=(fd0,1,a)/boot/grub
-> > root=fd0,1,a
-> > grub rescue>
-> >
-> >
-> > That's qemu with one hard drive and no floppies.  By the way, "Entering
-> > into rescue mode" should be "Entering rescue mode".
-> >
-> 
-> The boot drive isn't passed to core.img.
 
-I think it should be passed (see "boot_device" in the specification).
-Perhaps core.img doesn't use it?  That would be more understandable.
+Hi Timothy,
 
-> > > > grub> multiboot /boot/grub/stage2
-> > > > alloc magic is broken at 0x93c50
-> > > > Aborted. Press any key to exit.
-> > >
-> > > stage2 is not multiboot format, actually, it's not of any format. The
-> > > alloc magic broken is caused by a bug in the multiboot loader, my bsd
-> > > also fit this, it will print the error message: "currently only ELF is
-> > > supported"
-> >
-> > Yes, it's better now.
-> >
-> > Actually, GRUB 2 modules still confuse multiboot.  Loading _bsd.mod or
-> > affs.mod would cause GRUB to hand.  But "multiboot configfile.mod"
-> > actually crashed qemu 0.9.1 with "qemu: fatal: triple fault"!
-> 
-> Multiboot loader would try to load elf kernel if the multiboot header
-> is not found. The modules file have the elf header, but they're not
-> really kernels, so it cause the problem.
+I just came across your old mails about RISC OS port in grub-devel archive.
 
-Oh, well, I don't really care about foolproofing GRUB too much.
+Please, can you tell us what's the current status wrt getting your port
+merged?  I'd like to have a look at what's missing.
 
-But it made me think whether it's right for the "multiboot" command to
-try ELF if multiboot fails.  Either we should go with one universal
-"kernel" command as in GRUB 1 (perhaps with switches to force specific
-loading algorithm) or we was a multitude of commands for every kernel
-type (linux, multiboot, elf, a.out, bsd, bsdloader).  Having "multiboot"
-fallback to ELF is inconsistent.
-
-> > > however, it's still possible to load GRUB Legacy with my grubutil
-> > > package. It contain several header file which you can use to load
-> > > various boot loader from any loader that support linux kernel. For
-> > > example, the header for grub legacy is ldgrub.bin, you can use it like
-> > > this:
-> > >
-> > > linux ldgrub.bin
-> > > initrd stage2
-> >
-> > I'm thinking maybe the final GRUB 1 should make stage2 multiboot
-> > compliant, if we are going to release it one day.
-> 
-> it should be trivial, but i think grub1 is not updated any more ?
-
-The CVS is still exists, and there was a discussion about making a
-release with cs89x0 removed.
+Thanks!
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call, if you are unable to speak?
+(as seen on /.)
+
+
 
 
