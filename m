@@ -1,39 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JRwd7-00081P-2r
-	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2008 16:37:29 -0500
+	id 1JRzIz-0007Fh-0H
+	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2008 19:28:53 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JRwd4-00080B-Dj
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 16:37:26 -0500
+	id 1JRzIx-0007Du-Gl
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 19:28:51 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JRwd3-0007yp-1t
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 16:37:25 -0500
+	id 1JRzIv-0007BD-5r
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 19:28:50 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JRwd2-0007yj-UV
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 16:37:24 -0500
-Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JRwd2-0002j7-Jk
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 16:37:24 -0500
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id E672E3D92A
-	for <grub-devel@gnu.org>; Wed, 20 Feb 2008 22:45:21 +0100 (CET)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 20 Feb 2008 22:37:23 +0100
-User-Agent: KMail/1.9.4
-References: <ca0f59980802171107y7fdf8cf1xb6d93c46dea10c1e@mail.gmail.com>
-	<ca0f59980802171434g7d383de7tdc5f53b997bee6e9@mail.gmail.com>
-	<ca0f59980802171525k2f27af0do8942da7d3168bed@mail.gmail.com>
-In-Reply-To: <ca0f59980802171525k2f27af0do8942da7d3168bed@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JRzIv-0007Ar-0F
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 19:28:49 -0500
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JRzIu-00019K-FJ
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 19:28:48 -0500
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JRzIq-0001gK-Ay
+	for grub-devel@gnu.org; Thu, 21 Feb 2008 00:28:44 +0000
+Received: from adsl-69-234-178-125.dsl.irvnca.pacbell.net ([69.234.178.125])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 21 Feb 2008 00:28:44 +0000
+Received: from wa1ter by adsl-69-234-178-125.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Thu, 21 Feb 2008 00:28:44 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <wa1ter@myrealbox.com>
+Date: Wed, 20 Feb 2008 16:29:31 -0800
+Organization: none
+Message-ID: <fpigjk$s32$1@ger.gmane.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200802202237.23419.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Journal support for ext2
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-178-125.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird 3.0a1pre (X11/2008022005)
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Anyone using the new aout support?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,21 +52,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Feb 2008 21:37:26 -0000
+X-List-Received-Date: Thu, 21 Feb 2008 00:28:51 -0000
 
-On Monday 18 February 2008 00:25, Bean wrote:
-> Some adjustment in this patch: as the get_block function is only used
-> when journal type is GRUB_FSHELP_JOURNAL_TYPE_FILE, i move it to
-> grub_fshelp_journal instead of using it as a parameter for
-> grub_fshelp_map_block. also add changelog for reiserfs.c.
+I just built grub2 from cvs to try all of Bean's wonderful work
+with BSD/UFS and aout.  I added no patches, and built on linux.
 
-Thanks for your effort. However, I don't like one part. It is about types. 
-Although I understand why you did this way, it is not a good thing that you 
-use "int" for block addressing. This is a fundamental issue in fshelp. 
-Because of this, filesystem support is not 64-bit safe.
+Everything seems to work very well indeed, except that the 'aout'
+command is still not available to me at the grub2 shell prompt.
+It just doesn't appear on the list of available commands when I
+hit 'tab'.
 
-I don't urge you to fix everything, but please don't increase the mess.
+Grub2 is very close to being ready for prime time on pc/x86, so
+I'd like to find and fix this one little problem before I start
+using it as my real boot program.
 
-Okuji
+Can anyone confirm my result using plain vanilla grub2 from cvs?
+
+
+
 
 
