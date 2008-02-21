@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JRzRo-000587-Fh
-	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2008 19:38:00 -0500
+	id 1JS1pU-0007qE-R0
+	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2008 22:10:36 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JRzRn-00057k-9G
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 19:37:59 -0500
+	id 1JS1pT-0007oM-Bg
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 22:10:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JRzRl-00057J-NY
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 19:37:58 -0500
+	id 1JS1pS-0007nE-IS
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 22:10:34 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JRzRl-00057G-KV
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 19:37:57 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JRzRk-0002gM-U9
-	for grub-devel@gnu.org; Wed, 20 Feb 2008 19:37:57 -0500
-Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 20 Feb 2008 19:37:55 -0500
-Received: from static-72-92-88-10.phlapa.fios.verizon.net
-	(static-72-92-88-10.phlapa.fios.verizon.net [72.92.88.10]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Wed, 20 Feb 2008
-	19:37:55 -0500
-Message-ID: <20080220193755.yyuvzz28g8c480so@webmail.spamcop.net>
-Date: Wed, 20 Feb 2008 19:37:55 -0500
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
-References: <fpigjk$s32$1@ger.gmane.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JS1pS-0007n3-EN
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 22:10:34 -0500
+Received: from ti-out-0910.google.com ([209.85.142.188])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JS1pR-0006TZ-WE
+	for grub-devel@gnu.org; Wed, 20 Feb 2008 22:10:34 -0500
+Received: by ti-out-0910.google.com with SMTP id a20so1428216tia.10
+	for <grub-devel@gnu.org>; Wed, 20 Feb 2008 19:10:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=RDN3XWo45uf8ltsxnswxMXhApA75dORhw3BfSrCEZvQ=;
+	b=LXKt6n3j6Q6edafu1WXelnHNLjtKSjZQByABQfmbQ8230fyjRauWtmzOtzwsajIVb/7Z4RzDXwjEx1EI1EjeJj6/HkpaqOXt8SaHh+SmTFfh1OcroA4fohmGhQqjmLUzgVKG+Vfn3vpptEB2iwqsQ/jxBZiZDyVJgq5fDeOqyu0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=AQKOhIFU+4/sRfUeEILj9nVTZyOrtziPAUb1TfxzXBogfHFSeh20xzoes/oxQjC4Fcb1TWui618wt/0EOrv28vjgfCinvJq3sDGMVwCWWDONkxx5MIe1O6/O4seBYAcRjHFfm5BrekA0SLfljLajJHCql53QNs8FOiHn3VbglzA=
+Received: by 10.110.92.8 with SMTP id p8mr6405052tib.23.1203563430639;
+	Wed, 20 Feb 2008 19:10:30 -0800 (PST)
+Received: by 10.110.62.19 with HTTP; Wed, 20 Feb 2008 19:10:30 -0800 (PST)
+Message-ID: <ca0f59980802201910v72d2578l3fd3dbc8c8c9973b@mail.gmail.com>
+Date: Thu, 21 Feb 2008 11:10:30 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 In-Reply-To: <fpigjk$s32$1@ger.gmane.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+Content-Disposition: inline
+References: <fpigjk$s32$1@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: Anyone using the new aout support?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,22 +50,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Feb 2008 00:37:59 -0000
+X-List-Received-Date: Thu, 21 Feb 2008 03:10:35 -0000
 
-Quoting walt <wa1ter@myrealbox.com>:
-
+On Thu, Feb 21, 2008 at 8:29 AM, walt <wa1ter@myrealbox.com> wrote:
 > I just built grub2 from cvs to try all of Bean's wonderful work
-> with BSD/UFS and aout.  I added no patches, and built on linux.
+>  with BSD/UFS and aout.  I added no patches, and built on linux.
 >
-> Everything seems to work very well indeed, except that the 'aout'
-> command is still not available to me at the grub2 shell prompt.
-> It just doesn't appear on the list of available commands when I
-> hit 'tab'.
+>  Everything seems to work very well indeed, except that the 'aout'
+>  command is still not available to me at the grub2 shell prompt.
+>  It just doesn't appear on the list of available commands when I
+>  hit 'tab'.
+>
+>  Grub2 is very close to being ready for prime time on pc/x86, so
+>  I'd like to find and fix this one little problem before I start
+>  using it as my real boot program.
+>
+>  Can anyone confirm my result using plain vanilla grub2 from cvs?
 
-But you should have "freebsd", "netbsd" and "openbsd".  Try one of them.
+Unlike the first version, aout is not a standalone command now, it's
+just some helper function used by the bsd and multiboot module.
 
 -- 
-Regards,
-Pavel Roskin
+Bean
 
 
