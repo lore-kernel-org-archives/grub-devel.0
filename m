@@ -1,46 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JSYwI-0002bN-T6
-	for mharc-grub-devel@gnu.org; Fri, 22 Feb 2008 09:31:50 -0500
+	id 1JSZwe-0005Qj-BT
+	for mharc-grub-devel@gnu.org; Fri, 22 Feb 2008 10:36:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JSYwE-0002a0-HB
-	for grub-devel@gnu.org; Fri, 22 Feb 2008 09:31:46 -0500
+	id 1JSZwc-0005Oa-32
+	for grub-devel@gnu.org; Fri, 22 Feb 2008 10:36:14 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JSYw9-0002Y3-6p
-	for grub-devel@gnu.org; Fri, 22 Feb 2008 09:31:45 -0500
+	id 1JSZwZ-0005MG-Qg
+	for grub-devel@gnu.org; Fri, 22 Feb 2008 10:36:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JSYw9-0002Y0-32
-	for grub-devel@gnu.org; Fri, 22 Feb 2008 09:31:41 -0500
-Received: from mx3.rz.ruhr-uni-bochum.de ([134.147.64.33])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JSZwZ-0005M4-II
+	for grub-devel@gnu.org; Fri, 22 Feb 2008 10:36:11 -0500
+Received: from mx1.rz.ruhr-uni-bochum.de ([134.147.32.86])
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <greffrath@leat.rub.de>) id 1JSYw8-0004KL-Go
-	for grub-devel@gnu.org; Fri, 22 Feb 2008 09:31:40 -0500
-X-Queued: (qmail 14873 invoked by uid 271); 22 Feb 2008 14:31:37 -0000
-X-Qmailscanner: from 134.147.252.214 by mx3.rz.ruhr-uni-bochum.de
+	(envelope-from <greffrath@leat.rub.de>) id 1JSZwY-0006WC-Mt
+	for grub-devel@gnu.org; Fri, 22 Feb 2008 10:36:11 -0500
+X-Queued: (qmail 2284 invoked by uid 281); 22 Feb 2008 15:36:09 -0000
+X-Qmailscanner: from 134.147.252.214 by mx1.rz.ruhr-uni-bochum.de
 	(envelope-from <greffrath@leat.rub.de>,
 	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
 	Clear:RC:1(134.147.252.214):. 
-	Processed in 0.105831 secs); 22 Feb 2008 14:31:37 -0000
+	Processed in 0.050006 secs); 22 Feb 2008 15:36:09 -0000
 Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
-	by mx3.rz.ruhr-uni-bochum.de with SMTP; 22 Feb 2008 14:31:37 -0000
+	by mx1.rz.ruhr-uni-bochum.de with SMTP; 22 Feb 2008 15:36:09 -0000
 Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
 	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
-	with ESMTP id m1MEbB1l017301
-	for <grub-devel@gnu.org>; Fri, 22 Feb 2008 15:37:11 +0100
-Message-ID: <47BEDCE2.3000301@leat.rub.de>
-Date: Fri, 22 Feb 2008 15:32:02 +0100
+	with ESMTP id m1MFfh1l017519
+	for <grub-devel@gnu.org>; Fri, 22 Feb 2008 16:41:44 +0100
+Message-ID: <47BEEC03.9050902@leat.rub.de>
+Date: Fri, 22 Feb 2008 16:36:35 +0100
 From: Fabian Greffrath <greffrath@leat.rub.de>
 User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <47B19C57.9020902@leat.rub.de>
-	<20080213154224.GB30040@thorin>	<47B32029.200@leat.rub.de>
-	<20080213193534.GA28711@thorin>	<47B3FCEC.6020107@leat.rub.de>
-	<20080217134219.GB15576@thorin>
-In-Reply-To: <20080217134219.GB15576@thorin>
-Content-Type: multipart/mixed; boundary="------------090606090605020808070704"
+References: <47B19C57.9020902@leat.rub.de>	<20080213154224.GB30040@thorin>	<47B32029.200@leat.rub.de>	<20080213193534.GA28711@thorin>	<47B3FCEC.6020107@leat.rub.de>	<20080217134219.GB15576@thorin>
+	<47BEDCE2.3000301@leat.rub.de>
+In-Reply-To: <47BEDCE2.3000301@leat.rub.de>
+Content-Type: multipart/mixed; boundary="------------030607080006040502090903"
 X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: [NEW PATCH] Add option to grub-probe to accept system devices as
- arguments
+Subject: Re: [NEW PATCH] Add option to grub-probe to accept system devices
+ as arguments
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,26 +51,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Feb 2008 14:31:47 -0000
+X-List-Received-Date: Fri, 22 Feb 2008 15:36:14 -0000
 
 This is a multi-part message in MIME format.
---------------090606090605020808070704
+--------------030607080006040502090903
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Robert,
+Well, the solution seems to be easier than I expected. Is the attached patch 
+acceptable?
 
-I have created another patch which introduces some of your suggestions, e.g. 
-probe() is called with two arguments and grub_util_check_block_device() does not 
-  strdup() the returned string. However, grub-probe crashes with a double free 
-error message if run with the -d option. I am somehow stuck in this situation, 
-can you please help me?
-
-I promise I'll provide a changelog as soon as there is a chance that my patch 
-will get applied. ;)
-
-Cheers,
+Have a nice weekend,
 Fabian
+
 -- 
 Dipl.-Phys. Fabian Greffrath
 
@@ -85,12 +76,14 @@ Telefon: +49 (0)234 / 32-26334
 Fax:     +49 (0)234 / 32-14227
 E-Mail:  greffrath@leat.ruhr-uni-bochum.de
 
---------------090606090605020808070704
+
+
+--------------030607080006040502090903
 Content-Type: text/x-diff;
- name="grub-probe-20080222-1.patch"
+ name="grub-probe-20080222-2.patch"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline;
- filename="grub-probe-20080222-1.patch"
+ filename="grub-probe-20080222-2.patch"
 
 diff -Naru grub2-1.96+20080219~/include/grub/util/getroot.h grub2-1.96+20080219/include/grub/util/getroot.h
 --- grub2-1.96+20080219~/include/grub/util/getroot.h	2008-01-12 16:11:56.000000000 +0100
@@ -125,7 +118,7 @@ diff -Naru grub2-1.96+20080219~/util/getroot.c grub2-1.96+20080219/util/getroot.
 +}
 diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-probe.c
 --- grub2-1.96+20080219~/util/grub-probe.c	2008-02-09 11:49:29.000000000 +0100
-+++ grub2-1.96+20080219/util/grub-probe.c	2008-02-22 14:56:28.000000000 +0100
++++ grub2-1.96+20080219/util/grub-probe.c	2008-02-22 16:00:01.000000000 +0100
 @@ -50,6 +50,7 @@
  };
  
@@ -139,7 +132,7 @@ diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-
  
  static void
 -probe (const char *path)
-+probe (const char *path, const char *device_name)
++probe (const char *path, char *device_name)
  {
 -  char *device_name;
    char *drive_name = NULL;
@@ -152,7 +145,7 @@ diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-
 +  if (path == NULL)
 +    {
 +      if ( ! grub_util_check_block_device (device_name))
-+        grub_util_error ("%s is not a block device.\n", path);
++        grub_util_error ("%s is not a block device.\n", device_name);
 +    }
 +  else
 +    device_name = grub_guess_root_device (path);
@@ -160,7 +153,13 @@ diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-
    if (! device_name)
      grub_util_error ("cannot find a device for %s.\n", path);
  
-@@ -226,6 +233,7 @@
+@@ -220,12 +227,12 @@
+   free (grub_path);
+   free (filebuf_via_grub);
+   free (filebuf_via_sys);
+-  free (device_name);
+   free (drive_name);
+ }
  
  static struct option options[] =
    {
@@ -168,7 +167,7 @@ diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-
      {"device-map", required_argument, 0, 'm'},
      {"target", required_argument, 0, 't'},
      {"help", no_argument, 0, 'h'},
-@@ -242,10 +250,11 @@
+@@ -242,10 +249,11 @@
  	     "Try ``grub-probe --help'' for more information.\n");
    else
      printf ("\
@@ -182,7 +181,7 @@ diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-
    -m, --device-map=FILE     use FILE as the device map [default=%s]\n\
    -t, --target=(fs|drive|device|partmap|abstraction)\n\
                              print filesystem module, GRUB drive, system device, partition map module or abstraction module [default=fs]\n\
-@@ -264,20 +273,24 @@
+@@ -264,20 +272,24 @@
  main (int argc, char *argv[])
  {
    char *dev_map = 0;
@@ -209,7 +208,7 @@ diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-
  	  case 'm':
  	    if (dev_map)
  	      free (dev_map);
-@@ -321,10 +334,10 @@
+@@ -321,10 +333,10 @@
    if (verbosity > 1)
      grub_env_set ("debug", "all");
  
@@ -222,7 +221,7 @@ diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-
        usage (1);
      }
  
-@@ -334,7 +347,7 @@
+@@ -334,7 +346,7 @@
        usage (1);
      }
  
@@ -231,7 +230,7 @@ diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-
    
    /* Initialize the emulated biosdisk driver.  */
    grub_util_biosdisk_init (dev_map ? : DEFAULT_DEVICE_MAP);
-@@ -343,7 +356,10 @@
+@@ -343,7 +355,10 @@
    grub_init_all ();
  
    /* Do it.  */
@@ -244,6 +243,6 @@ diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-
    /* Free resources.  */
    grub_fini_all ();
 
---------------090606090605020808070704--
+--------------030607080006040502090903--
 
 
