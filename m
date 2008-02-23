@@ -1,44 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JSZwe-0005Qj-BT
-	for mharc-grub-devel@gnu.org; Fri, 22 Feb 2008 10:36:16 -0500
+	id 1JT1oE-0008H8-OC
+	for mharc-grub-devel@gnu.org; Sat, 23 Feb 2008 16:21:26 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JSZwc-0005Oa-32
-	for grub-devel@gnu.org; Fri, 22 Feb 2008 10:36:14 -0500
+	id 1JT1oC-0008Em-IG
+	for grub-devel@gnu.org; Sat, 23 Feb 2008 16:21:24 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JSZwZ-0005MG-Qg
-	for grub-devel@gnu.org; Fri, 22 Feb 2008 10:36:13 -0500
+	id 1JT1oA-0008EM-A6
+	for grub-devel@gnu.org; Sat, 23 Feb 2008 16:21:23 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JSZwZ-0005M4-II
-	for grub-devel@gnu.org; Fri, 22 Feb 2008 10:36:11 -0500
-Received: from mx1.rz.ruhr-uni-bochum.de ([134.147.32.86])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <greffrath@leat.rub.de>) id 1JSZwY-0006WC-Mt
-	for grub-devel@gnu.org; Fri, 22 Feb 2008 10:36:11 -0500
-X-Queued: (qmail 2284 invoked by uid 281); 22 Feb 2008 15:36:09 -0000
-X-Qmailscanner: from 134.147.252.214 by mx1.rz.ruhr-uni-bochum.de
-	(envelope-from <greffrath@leat.rub.de>,
-	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.52/4.24.  
-	Clear:RC:1(134.147.252.214):. 
-	Processed in 0.050006 secs); 22 Feb 2008 15:36:09 -0000
-Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
-	by mx1.rz.ruhr-uni-bochum.de with SMTP; 22 Feb 2008 15:36:09 -0000
-Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
-	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
-	with ESMTP id m1MFfh1l017519
-	for <grub-devel@gnu.org>; Fri, 22 Feb 2008 16:41:44 +0100
-Message-ID: <47BEEC03.9050902@leat.rub.de>
-Date: Fri, 22 Feb 2008 16:36:35 +0100
-From: Fabian Greffrath <greffrath@leat.rub.de>
-User-Agent: Thunderbird 2.0.0.9 (Windows/20071031)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <47B19C57.9020902@leat.rub.de>	<20080213154224.GB30040@thorin>	<47B32029.200@leat.rub.de>	<20080213193534.GA28711@thorin>	<47B3FCEC.6020107@leat.rub.de>	<20080217134219.GB15576@thorin>
-	<47BEDCE2.3000301@leat.rub.de>
-In-Reply-To: <47BEDCE2.3000301@leat.rub.de>
-Content-Type: multipart/mixed; boundary="------------030607080006040502090903"
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JT1oA-0008EJ-52
+	for grub-devel@gnu.org; Sat, 23 Feb 2008 16:21:22 -0500
+Received: from lvps87-230-0-242.dedicated.hosteurope.de ([87.230.0.242])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <mike@it-loops.com>) id 1JT1o9-0003vG-MM
+	for grub-devel@gnu.org; Sat, 23 Feb 2008 16:21:21 -0500
+Received: (qmail 31904 invoked from network); 23 Feb 2008 21:54:37 +0100
+Received: from m2819p018.adsl.highway.telekom.at (HELO ?192.168.0.96?)
+	(88.117.0.82) by lvps87-230-0-242.dedicated.hosteurope.de with SMTP;
+	23 Feb 2008 21:54:37 +0100
+Mime-Version: 1.0 (Apple Message framework v753)
+To: The GRUB 2 development of <grub-devel@gnu.org>
+Message-Id: <CA499705-8705-4B82-BE03-871258EE6442@it-loops.com>
+Content-Type: multipart/signed; micalg=sha1; boundary=Apple-Mail-3-7092684;
+	protocol="application/pkcs7-signature"
+From: Michael Guntsche <mike@it-loops.com>
+Date: Sat, 23 Feb 2008 21:54:35 +0100
+X-Mailer: Apple Mail (2.753)
 X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: Re: [NEW PATCH] Add option to grub-probe to accept system devices
- as arguments
+X-Greylist: delayed 1601 seconds by postgrey-1.27 at monty-python;
+	Sat, 23 Feb 2008 16:21:20 EST
+Subject: [PATCH] Fix prefix problem with LVM on RAID
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,198 +43,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Feb 2008 15:36:14 -0000
-
-This is a multi-part message in MIME format.
---------------030607080006040502090903
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-
-Well, the solution seems to be easier than I expected. Is the attached patch 
-acceptable?
-
-Have a nice weekend,
-Fabian
-
--- 
-Dipl.-Phys. Fabian Greffrath
-
-Ruhr-Universität Bochum
-Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)
-Universitätsstr. 150, IB 3/134
-D-44780 Bochum
-
-Telefon: +49 (0)234 / 32-26334
-Fax:     +49 (0)234 / 32-14227
-E-Mail:  greffrath@leat.ruhr-uni-bochum.de
+X-List-Received-Date: Sat, 23 Feb 2008 21:21:24 -0000
 
 
+--Apple-Mail-3-7092684
+Content-Type: multipart/mixed;
+	boundary=Apple-Mail-2-7092554
 
---------------030607080006040502090903
-Content-Type: text/x-diff;
- name="grub-probe-20080222-2.patch"
+
+--Apple-Mail-2-7092554
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub-probe-20080222-2.patch"
+Content-Type: text/plain;
+	charset=US-ASCII;
+	delsp=yes;
+	format=flowed
 
-diff -Naru grub2-1.96+20080219~/include/grub/util/getroot.h grub2-1.96+20080219/include/grub/util/getroot.h
---- grub2-1.96+20080219~/include/grub/util/getroot.h	2008-01-12 16:11:56.000000000 +0100
-+++ grub2-1.96+20080219/include/grub/util/getroot.h	2008-02-22 14:40:41.000000000 +0100
-@@ -29,5 +29,6 @@
- char *grub_get_prefix (const char *dir);
- int grub_util_get_dev_abstraction (const char *os_dev);
- char *grub_util_get_grub_dev (const char *os_dev);
-+char *grub_util_check_block_device (const char *blk_dev);
- 
- #endif /* ! GRUB_UTIL_GETROOT_HEADER */
-diff -Naru grub2-1.96+20080219~/util/getroot.c grub2-1.96+20080219/util/getroot.c
---- grub2-1.96+20080219~/util/getroot.c	2008-02-12 23:45:58.000000000 +0100
-+++ grub2-1.96+20080219/util/getroot.c	2008-02-22 14:45:52.000000000 +0100
-@@ -332,3 +332,17 @@
- 
-   return grub_dev;
- }
-+
-+char *
-+grub_util_check_block_device (const char *blk_dev)
-+{
-+  struct stat st;
-+
-+  if (stat (blk_dev, &st) < 0)
-+    grub_util_error ("Cannot stat `%s'", blk_dev);
-+
-+  if (S_ISBLK (st.st_mode))
-+    return (blk_dev);
-+  else
-+    return 0;
-+}
-diff -Naru grub2-1.96+20080219~/util/grub-probe.c grub2-1.96+20080219/util/grub-probe.c
---- grub2-1.96+20080219~/util/grub-probe.c	2008-02-09 11:49:29.000000000 +0100
-+++ grub2-1.96+20080219/util/grub-probe.c	2008-02-22 16:00:01.000000000 +0100
-@@ -50,6 +50,7 @@
- };
- 
- int print = PRINT_FS;
-+static unsigned int argument_is_device = 0;
- 
- void
- grub_putchar (int c)
-@@ -100,16 +101,22 @@
- }
- 
- static void
--probe (const char *path)
-+probe (const char *path, char *device_name)
- {
--  char *device_name;
-   char *drive_name = NULL;
-   char *grub_path = NULL;
-   char *filebuf_via_grub = NULL, *filebuf_via_sys = NULL;
-   int abstraction_type;
-   grub_device_t dev = NULL;
-   
--  device_name = grub_guess_root_device (path);
-+  if (path == NULL)
-+    {
-+      if ( ! grub_util_check_block_device (device_name))
-+        grub_util_error ("%s is not a block device.\n", device_name);
-+    }
-+  else
-+    device_name = grub_guess_root_device (path);
-+
-   if (! device_name)
-     grub_util_error ("cannot find a device for %s.\n", path);
- 
-@@ -220,12 +227,12 @@
-   free (grub_path);
-   free (filebuf_via_grub);
-   free (filebuf_via_sys);
--  free (device_name);
-   free (drive_name);
- }
- 
- static struct option options[] =
-   {
-+    {"device", no_argument, 0, 'd'},
-     {"device-map", required_argument, 0, 'm'},
-     {"target", required_argument, 0, 't'},
-     {"help", no_argument, 0, 'h'},
-@@ -242,10 +249,11 @@
- 	     "Try ``grub-probe --help'' for more information.\n");
-   else
-     printf ("\
--Usage: grub-probe [OPTION]... PATH\n\
-+Usage: grub-probe [OPTION]... [PATH|DEVICE]\n\
- \n\
--Probe device information for a given path.\n\
-+Probe device information for a given path (or device, if the -d option is given).\n\
- \n\
-+  -d, --device              given argument is a system device, not a path\n\
-   -m, --device-map=FILE     use FILE as the device map [default=%s]\n\
-   -t, --target=(fs|drive|device|partmap|abstraction)\n\
-                             print filesystem module, GRUB drive, system device, partition map module or abstraction module [default=fs]\n\
-@@ -264,20 +272,24 @@
- main (int argc, char *argv[])
- {
-   char *dev_map = 0;
--  char *path;
-+  char *argument;
-   
-   progname = "grub-probe";
-   
-   /* Check for options.  */
-   while (1)
-     {
--      int c = getopt_long (argc, argv, "m:t:hVv", options, 0);
-+      int c = getopt_long (argc, argv, "dm:t:hVv", options, 0);
-       
-       if (c == -1)
- 	break;
-       else
- 	switch (c)
- 	  {
-+	  case 'd':
-+	    argument_is_device = 1;
-+	    break;
-+
- 	  case 'm':
- 	    if (dev_map)
- 	      free (dev_map);
-@@ -321,10 +333,10 @@
-   if (verbosity > 1)
-     grub_env_set ("debug", "all");
- 
--  /* Obtain PATH.  */
-+  /* Obtain ARGUMENT.  */
-   if (optind >= argc)
-     {
--      fprintf (stderr, "No path is specified.\n");
-+      fprintf (stderr, "No path or device is specified.\n");
-       usage (1);
-     }
- 
-@@ -334,7 +346,7 @@
-       usage (1);
-     }
- 
--  path = argv[optind];
-+  argument = argv[optind];
-   
-   /* Initialize the emulated biosdisk driver.  */
-   grub_util_biosdisk_init (dev_map ? : DEFAULT_DEVICE_MAP);
-@@ -343,7 +355,10 @@
-   grub_init_all ();
- 
-   /* Do it.  */
--  probe (path);
-+  if (argument_is_device)
-+    probe (NULL,argument);
-+  else
-+    probe (argument,NULL);
-   
-   /* Free resources.  */
-   grub_fini_all ();
+Hello,
 
---------------030607080006040502090903--
+While testing a soon to be deployed setup here I noticed that grub- 
+setup is setting the prefix wrong if you run
+LVM on Software RAID
+
+grub-setup -v /dev/md0
+...
+grub-setup: info: dos partition is -2, bsd partition is -2, prefix is  
+(md0)(fatoftheland-main)/boot/grub
+...
+
+As you can see the there is also (md0) in the prefix which does not  
+work.
+Attached a small patch that fixes this problem for me. I am not sure  
+if it is the best way to fix it so please take a look.
+If the root device is on LVM only add the LVM part if it is on RAID  
+only add the RAID part.
+
+Kind regards,
+Michael
+
+
+
+--Apple-Mail-2-7092554
+Content-Transfer-Encoding: 7bit
+Content-Type: application/octet-stream;
+	x-unix-mode=0644;
+	name=lvm-on-raid.patch
+Content-Disposition: attachment;
+	filename=lvm-on-raid.patch
+
+Index: util/i386/pc/grub-setup.c
+===================================================================
+RCS file: /sources/grub/grub2/util/i386/pc/grub-setup.c,v
+retrieving revision 1.34
+diff -u -r1.34 grub-setup.c
+--- util/i386/pc/grub-setup.c	19 Feb 2008 14:00:11 -0000	1.34
++++ util/i386/pc/grub-setup.c	23 Feb 2008 19:10:34 -0000
+@@ -610,6 +610,7 @@
+   char *prefix;
+   char *dest_dev;
+   int must_embed = 0;
++  int is_lvm = 0;
+   
+   progname = "grub-setup";
+ 
+@@ -742,6 +743,7 @@
+     {
+       char *newprefix;
+       must_embed = 1;
++      is_lvm = 1;
+ 
+       newprefix = xmalloc (1 + strlen (root_dev) + 1 + strlen (prefix) + 1);
+       sprintf (newprefix, "(%s)%s", root_dev, prefix);
+@@ -764,7 +766,7 @@
+ 
+       for (i = 0; devicelist[i]; i++)
+ 	{
+-	  setup (raid_prefix,
++	  setup (is_lvm ? prefix : raid_prefix,
+ 		 dir ? : DEFAULT_DIRECTORY,
+ 		 boot_file ? : DEFAULT_BOOT_FILE,
+ 		 core_file ? : DEFAULT_CORE_FILE,
+
+--Apple-Mail-2-7092554--
+
+--Apple-Mail-3-7092684
+Content-Transfer-Encoding: base64
+Content-Type: application/pkcs7-signature;
+	name=smime.p7s
+Content-Disposition: attachment;
+	filename=smime.p7s
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIGIzCCAtww
+ggJFoAMCAQICEBd4Zp9b22liUjK/V/e8ZTUwDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UEBhMCWkEx
+JTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
+ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA3MTAzMTE2MDMwMVoXDTA4MTAzMDE2MDMw
+MVowQzEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEgMB4GCSqGSIb3DQEJARYRbWlr
+ZUBpdC1sb29wcy5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC/D9ePLG2ZNk/Z
+NXTRfUq7Rs+3k5M/nqmZ8riQYRnt8sCTj6o/fPS4qjaDf9jRfgbxViROiShFWMoBNJkKg91doJFk
+FYdive8ujFfKpPR6FVGu8rN/sHUZM/gowZUcqDyIMAJVr7iiWhQYxP3U4hmprJsmUaGkjBU37Bcw
+vJnEZ4gDCgYiZLiHUACDDfsl2xl5r6XvtXV9TsjWA3eQSeju68nQFP0PjFU+UtYfr3z1nFMJpuzE
+xStjCEZ+EkYBOHK+RmBaOLEfF2Rq8175oaX5ScotY61s7wjADYesS//bvdcZ11jf/R+UCE90p8iC
+Y1TjqqRv+zMc+VpyfG1dt9ELAgMBAAGjLjAsMBwGA1UdEQQVMBOBEW1pa2VAaXQtbG9vcHMuY29t
+MAwGA1UdEwEB/wQCMAAwDQYJKoZIhvcNAQEFBQADgYEAgVh3S3v4j1ydxqgc/DWXcO5RRnyfLTjU
+bJwYwTdaQVuykeXrT+2ITDIpOpVEqZ7xV/N9aKMM/izyQ8oMvw/J13TUm1N77kNCp5jYy1S+Ntuz
+bCdOdFVA5tFVn/nMfmK1Is6NjK+0GmryYPEpn8vaP9ZGy57wCpKZrwmytgm3oPQwggM/MIICqKAD
+AgECAgENMA0GCSqGSIb3DQEBBQUAMIHRMQswCQYDVQQGEwJaQTEVMBMGA1UECBMMV2VzdGVybiBD
+YXBlMRIwEAYDVQQHEwlDYXBlIFRvd24xGjAYBgNVBAoTEVRoYXd0ZSBDb25zdWx0aW5nMSgwJgYD
+VQQLEx9DZXJ0aWZpY2F0aW9uIFNlcnZpY2VzIERpdmlzaW9uMSQwIgYDVQQDExtUaGF3dGUgUGVy
+c29uYWwgRnJlZW1haWwgQ0ExKzApBgkqhkiG9w0BCQEWHHBlcnNvbmFsLWZyZWVtYWlsQHRoYXd0
+ZS5jb20wHhcNMDMwNzE3MDAwMDAwWhcNMTMwNzE2MjM1OTU5WjBiMQswCQYDVQQGEwJaQTElMCMG
+A1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNv
+bmFsIEZyZWVtYWlsIElzc3VpbmcgQ0EwgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJAoGBAMSmPFVz
+VftOucqZWh5owHUEcJ3f6f+jHuy9zfVb8hp2vX8MOmHyv1HOAdTlUAow1wJjWiyJFXCO3cnwK4Va
+qj9xVsuvPAsH5/EfkTYkKhPPK9Xzgnc9A74r/rsYPge/QIACZNenprufZdHFKlSFD0gEf6e20Txh
+BEAeZBlyYLf7AgMBAAGjgZQwgZEwEgYDVR0TAQH/BAgwBgEB/wIBADBDBgNVHR8EPDA6MDigNqA0
+hjJodHRwOi8vY3JsLnRoYXd0ZS5jb20vVGhhd3RlUGVyc29uYWxGcmVlbWFpbENBLmNybDALBgNV
+HQ8EBAMCAQYwKQYDVR0RBCIwIKQeMBwxGjAYBgNVBAMTEVByaXZhdGVMYWJlbDItMTM4MA0GCSqG
+SIb3DQEBBQUAA4GBAEiM0VCD6gsuzA2jZqxnD3+vrL7CF6FDlpSdf0whuPg2H6otnzYvwPQcUCCT
+cDz9reFhYsPZOhl+hLGZGwDFGguCdJ4lUJRix9sncVcljd2pnDmOjCBPZV+V2vf3h9bGCE6u9uo0
+5RAaWzVNd+NWIXiC3CEZNd4ksdMdRv9dX2VPMYIDEDCCAwwCAQEwdjBiMQswCQYDVQQGEwJaQTEl
+MCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBl
+cnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEBd4Zp9b22liUjK/V/e8ZTUwCQYFKw4DAhoFAKCC
+AW8wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUxDxcNMDgwMjIzMjA1NDM2
+WjAjBgkqhkiG9w0BCQQxFgQUodFF2/Eqe1v4k0zeH/L2m23bXPkwgYUGCSsGAQQBgjcQBDF4MHYw
+YjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAq
+BgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBAhAXeGafW9tpYlIyv1f3
+vGU1MIGHBgsqhkiG9w0BCRACCzF4oHYwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBD
+b25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJ
+c3N1aW5nIENBAhAXeGafW9tpYlIyv1f3vGU1MA0GCSqGSIb3DQEBAQUABIIBAAka5Nq69VbBd6ov
+leCMX2XFFBHquQG7GnJLRmC+pFMgKHuBN4oFjNhDjYlVzAmZIsu+SWVOpnV5KNiorPDjuoo5/hQy
+glHiKcit/QV8tGFmGMIwA6qOG0w3YrNEcApQ7nrk1X0NTp3oBe0Dc4WRLSL9qIVTsMUQVyWgiGd4
+rM3iZK/Rjw6VA9QggaXiKDfP77KVzNOoMkCsR3/wQ4JXMQuZ22te/NWnTPkbgKqGZ4jYgZJB+8xw
+Mxv3BgsRiwJj/iJSbNVOqVjjzDGL6v5C4MXXgHkf5JyB9RuYdy3shse7McCNireD8aL3lLLHm9L5
+C+S/a+B8UkFjbnwxiRdXlCEAAAAAAAA=
+
+--Apple-Mail-3-7092684--
 
 
