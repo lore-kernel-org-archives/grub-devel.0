@@ -1,42 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JTFXZ-0004g5-QO
-	for mharc-grub-devel@gnu.org; Sun, 24 Feb 2008 07:01:09 -0500
+	id 1JTIg9-0006Wr-Kf
+	for mharc-grub-devel@gnu.org; Sun, 24 Feb 2008 10:22:13 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JTFXY-0004fK-0e
-	for grub-devel@gnu.org; Sun, 24 Feb 2008 07:01:08 -0500
+	id 1JTIg6-0006Sh-Ap
+	for grub-devel@gnu.org; Sun, 24 Feb 2008 10:22:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JTFXT-0004dL-B4
-	for grub-devel@gnu.org; Sun, 24 Feb 2008 07:01:07 -0500
+	id 1JTIg3-0006P3-Sd
+	for grub-devel@gnu.org; Sun, 24 Feb 2008 10:22:09 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JTFXT-0004dI-4r
-	for grub-devel@gnu.org; Sun, 24 Feb 2008 07:01:03 -0500
-Received: from rv-out-0910.google.com ([209.85.198.184])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <vegard.nossum@gmail.com>) id 1JTFXS-0000Yl-GC
-	for grub-devel@gnu.org; Sun, 24 Feb 2008 07:01:02 -0500
-Received: by rv-out-0910.google.com with SMTP id c27so1496062rvf.6
-	for <grub-devel@gnu.org>; Sun, 24 Feb 2008 04:01:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:cc:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=wGjMB2jPd/R39MPB7v3ZSN9GgB6EgB1EivYndjehXck=;
-	b=SW6vs/t7OItSixYUh7WvdblW4qll/mkSYJ1oaiVE9wOyWiw2xX23OPBdz1mmPy/gOxpFAzNb/80GIxWpcrhJNqw0CTT7+2+g3JlKUAHbV7zW8MNafM4DTWc7sK+DH0oufU6pHcdYhu20oe9EAkuuaXoixE8MiuJYYMILiPrI1ts=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:cc:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=SIqGO/3ldXLOySHh2U0SNL5NHSK9c4WKpWDAbCEbg1FVmg4y5920+I2+RRQ5+P907fEnWY/qCDbriA+NJOH/V9zJhRIHBlSHIQn/Dt7A0uQfH0dKUZq+z+d1jk/UKydkCEuQKqOpLAY/xvvAIWOeV8buA5aEc861P85di9azFXo=
-Received: by 10.140.177.15 with SMTP id z15mr1028483rve.70.1203854460597;
-	Sun, 24 Feb 2008 04:01:00 -0800 (PST)
-Received: by 10.140.178.6 with HTTP; Sun, 24 Feb 2008 04:01:00 -0800 (PST)
-Message-ID: <19f34abd0802240401m29b95768tb0d69b8f1af6a1f9@mail.gmail.com>
-Date: Sun, 24 Feb 2008 13:01:00 +0100
-From: "Vegard Nossum" <vegard.nossum@gmail.com>
-To: grub-devel@gnu.org, bug-grub@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JTIg3-0006OX-5n
+	for grub-devel@gnu.org; Sun, 24 Feb 2008 10:22:07 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JTIg2-000666-KG
+	for grub-devel@gnu.org; Sun, 24 Feb 2008 10:22:06 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JTIdm-0004hg-Ce
+	for grub-devel@gnu.org; Sun, 24 Feb 2008 16:19:49 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JTIal-0006lj-0e
+	for grub-devel@gnu.org; Sun, 24 Feb 2008 16:16:39 +0100
+Date: Sun, 24 Feb 2008 16:16:39 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080224151639.GA25984@thorin>
+References: <1201769188.10303.21.camel@solid.paris.klabs.be>
+	<200801311228.51594.okuji@enbug.org>
+	<1203372530.6288.14.camel@solid.paris.klabs.be>
+	<200802202228.22550.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Cc: Bryan Ford <baford@cs.utah.edu>
-Subject: Multiboot Specification
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <200802202228.22550.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Docs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,28 +54,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 Feb 2008 12:01:08 -0000
+X-List-Received-Date: Sun, 24 Feb 2008 15:22:12 -0000
 
-Hello,
+On Wed, Feb 20, 2008 at 10:28:22PM +0100, Yoshinori K. Okuji wrote:
+> > Currently I can't merge my work in a grub-v1 manual, as you explained.
+> > What shall we do ?
+> 
+> Why not? What we should do is to relicense the GRUB manual under GFDL with no 
+> Invariant Sections, and exchange the content. I already have an agreement 
+> with the FSF to change the license term to GFDL, so there is no problem.
 
-I have a question/comment regarding the Multiboot Specification. Since
-loaders need to read/load an object file anyway, wouldn't it be more
-appropriate to look for the multiboot header by looking up either a
-symbol name or a section name, rather than searching for a magic
-number within the first 8K bytes of the image?
+That is great news.  If it is with no front/back cover texts either, I'll be
+able to include that in Debian!
 
-This shouldn't be very difficult to implement for loaders, it would
-make loading safer (more reliable), and it would remove an otherwise
-artificial limitation. (It wouldn't have to be a requirement, but it
-could be a supplement to the magic number solution.)
+Thanks for the effort,
 
-How would I proceed to suggest this change? :-)
+-- 
+Robert Millan
 
-Kind regards,
-Vegard Nossum
-
-
-PS: It wasn't entirely clear who is responsible for the specification.
-If I hit the wrong address, please disregard this message :-)
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
