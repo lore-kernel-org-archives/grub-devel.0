@@ -1,43 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JTXUB-0004FK-B3
-	for mharc-grub-devel@gnu.org; Mon, 25 Feb 2008 02:10:51 -0500
+	id 1JTY1U-0003Ep-V5
+	for mharc-grub-devel@gnu.org; Mon, 25 Feb 2008 02:45:16 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JTXUA-0004EW-CE
-	for grub-devel@gnu.org; Mon, 25 Feb 2008 02:10:50 -0500
+	id 1JTY1T-0003Eg-B1
+	for grub-devel@gnu.org; Mon, 25 Feb 2008 02:45:15 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JTXU8-0004Cx-Eq
-	for grub-devel@gnu.org; Mon, 25 Feb 2008 02:10:49 -0500
+	id 1JTY1Q-0003EU-SA
+	for grub-devel@gnu.org; Mon, 25 Feb 2008 02:45:13 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JTXU8-0004Ci-4H
-	for grub-devel@gnu.org; Mon, 25 Feb 2008 02:10:48 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JTXU7-0004Wp-QG
-	for grub-devel@gnu.org; Mon, 25 Feb 2008 02:10:47 -0500
-Received: from unknown (HELO epsilon2) ([192.168.1.60])
-	by c60.cesmail.net with ESMTP; 25 Feb 2008 02:10:47 -0500
-Received: from pool-96-227-20-21.phlapa.east.verizon.net
-	(pool-96-227-20-21.phlapa.east.verizon.net [96.227.20.21]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Mon, 25 Feb 2008
-	02:10:46 -0500
-Message-ID: <20080225021046.e0sy9t06o0o8gwcc@webmail.spamcop.net>
-Date: Mon, 25 Feb 2008 02:10:46 -0500
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, Bean <bean123ch@gmail.com>
-References: <ca0f59980802242255w2189d241s4d317522121f8f48@mail.gmail.com>
-In-Reply-To: <ca0f59980802242255w2189d241s4d317522121f8f48@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JTY1Q-0003ER-MW
+	for grub-devel@gnu.org; Mon, 25 Feb 2008 02:45:12 -0500
+Received: from mx20.gnu.org ([199.232.41.8])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <fpiat@bigfoot.com>) id 1JTY1Q-0000y1-81
+	for grub-devel@gnu.org; Mon, 25 Feb 2008 02:45:12 -0500
+Received: from smtp8-g19.free.fr ([212.27.42.65])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fpiat@bigfoot.com>) id 1JTY0h-0006Vv-QP
+	for grub-devel@gnu.org; Mon, 25 Feb 2008 02:44:28 -0500
+Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
+	by smtp8-g19.free.fr (Postfix) with ESMTP id 6EDBF17F53E
+	for <grub-devel@gnu.org>; Mon, 25 Feb 2008 08:43:19 +0100 (CET)
+Received: from [192.168.0.20] (klabs.be [82.224.65.140])
+	by smtp8-g19.free.fr (Postfix) with ESMTP id 1874817F50E
+	for <grub-devel@gnu.org>; Mon, 25 Feb 2008 08:43:19 +0100 (CET)
+From: Franklin PIAT <fpiat@bigfoot.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080224151639.GA25984@thorin>
+References: <1201769188.10303.21.camel@solid.paris.klabs.be>
+	<200801311228.51594.okuji@enbug.org>
+	<1203372530.6288.14.camel@solid.paris.klabs.be>
+	<200802202228.22550.okuji@enbug.org>  <20080224151639.GA25984@thorin>
+Content-Type: text/plain
+Date: Mon, 25 Feb 2008 08:43:18 +0100
+Message-Id: <1203925398.10525.5.camel@solid.paris.klabs.be>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 
 Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: 
-Subject: Re: [PATCH] Handling command line option for core.img and g2ldr
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 3)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Docs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,22 +52,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Feb 2008 07:10:50 -0000
+X-List-Received-Date: Mon, 25 Feb 2008 07:45:15 -0000
 
-Quoting Bean <bean123ch@gmail.com>:
+Hello,
 
-> This patch allow passing command line options to core.img or g2ldr:
+On Sun, 2008-02-24 at 16:16 +0100, Robert Millan wrote:
+> On Wed, Feb 20, 2008 at 10:28:22PM +0100, Yoshinori K. Okuji wrote:
+> > > Currently I can't merge my work in a grub-v1 manual, as you explained.
+> > > What shall we do ?
+> > 
+> > Why not? What we should do is to relicense the GRUB manual under GFDL with no 
+> > Invariant Sections, and exchange the content. I already have an agreement 
+> > with the FSF to change the license term to GFDL, so there is no problem.
+> 
+> That is great news.  If it is with no front/back cover texts either, I'll be
+> able to include that in Debian!
+> 
+> Thanks for the effort,
 
-Isn't it an overkill?  When do you think it would be really needed in  
-practice?  I don't feel good about adding code just because we can.
+I'm a bit confused on how we can move on...
+I would be more comfortable if you could you publish somewhere a
+re-licensed version of the manual, so I can work on it.
 
-> This patch also set the boot device in the multiboot loader, for example:
+Franklin
 
-Now that's good!  We should follow the standards we want others to  
-accept.  Would not it be better to keep only this part?
-
--- 
-Regards,
-Pavel Roskin
 
 
