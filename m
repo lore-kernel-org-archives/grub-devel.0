@@ -1,49 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JTtAK-0003RL-46
-	for mharc-grub-devel@gnu.org; Tue, 26 Feb 2008 01:19:48 -0500
+	id 1JTuoK-0004Qi-On
+	for mharc-grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:12 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JTtAH-0003Qo-TX
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 01:19:45 -0500
+	id 1JTuoI-0004QU-25
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:10 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JTtAF-0003Pt-OF
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 01:19:44 -0500
+	id 1JTuoG-0004QH-8O
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:09 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JTtAF-0003Pq-LJ
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 01:19:43 -0500
-Received: from ti-out-0910.google.com ([209.85.142.185])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JTtAF-0006V2-CE
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 01:19:43 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so1375391tia.10
-	for <grub-devel@gnu.org>; Mon, 25 Feb 2008 22:19:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=dgi/TSF1l1PgwbNAo0lR1mBwTwZ24RSZhLiFY1MaDH0=;
-	b=fwoFxAH6hiw/O1o9VEXfSIQ1Zn7971gQhkfMT5YvWcEC4w+7Wva1HyO8Eh7tiyLstfBcBSZmlCQTSbbDjxC4Pw+Cw9nYNXXY88DBr8sCb83EXV3Q2dN5wCDHFjSZR5wMfFFXftJq6px/bHhSbsqYQm9lfIJMSz9fWDtvLt9ALBg=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=R7oxTnCK9ocKdg2Wp3UQPLsUTRn5lcZdHcmJA26Vab944fK9lZTgvGoGWURqsI3teUZYWruoLFwzONtxAOFVSl+fsEaVY5H/mZoO4xKZ0EglVeh89h9/tSkmVobJUXV0W7blHG/5e2gPWNYllRLLw15dw7aM7Ej8oxHprHfrI8Y=
-Received: by 10.110.17.6 with SMTP id 6mr3342452tiq.0.1204006781286;
-	Mon, 25 Feb 2008 22:19:41 -0800 (PST)
-Received: by 10.110.20.10 with HTTP; Mon, 25 Feb 2008 22:19:41 -0800 (PST)
-Message-ID: <ca0f59980802252219v5ac3252dibb98a1927cd4bb92@mail.gmail.com>
-Date: Tue, 26 Feb 2008 14:19:41 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <fpvllf$tkq$1@ger.gmane.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JTuoG-0004QE-3W
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:08 -0500
+Received: from mx20.gnu.org ([199.232.41.8])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <c2h5oh@web.de>) id 1JTuoF-0000DI-FX
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:07 -0500
+Received: from fmmailgate09.web.de ([217.72.192.184])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <c2h5oh@web.de>) id 1JTuoE-0005sA-N6
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:06 -0500
+Received: from web.de 
+	by fmmailgate09.web.de (Postfix) with SMTP id A2EC219DAA66
+	for <grub-devel@gnu.org>; Tue, 26 Feb 2008 09:05:04 +0100 (CET)
+Received: from [84.175.67.250] by freemailng0803.web.de with HTTP;
+	Tue, 26 Feb 2008 09:05:04 +0100
+Date: Tue, 26 Feb 2008 09:05:04 +0100
+Message-Id: <55681502@web.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <fpigjk$s32$1@ger.gmane.org>
-	<ca0f59980802201910v72d2578l3fd3dbc8c8c9973b@mail.gmail.com>
-	<fpl9cd$1p2$1@ger.gmane.org> <20080224152927.GE25984@thorin>
-	<fpvllf$tkq$1@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Anyone using the new aout support?
+From: Christian Meyer <c2h5oh@web.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Precedence: fm-user
+Organization: http://freemail.web.de/
+X-Provags-Id: V01U2FsdGVkX1+xz726VHhmyroApTTiJ4jTTwSG4VnB12FdlToDHfEWYQZyr
+	ADj5vTAt4nCLLMMIo3DXCBEErbNOh0ctN/XlKBGrIFp1pSkfb8=
+Content-Type: text/plain; charset=iso-8859-15
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: by mx20.gnu.org: Linux 2.4-2.6
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: grub2: symlink on reiserfs: error: file not found
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
-Precedence: list
 Reply-To: The development of GRUB 2 <grub-devel@gnu.org>
 List-Id: The development of GRUB 2 <grub-devel.gnu.org>
 List-Unsubscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
@@ -53,43 +48,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Feb 2008 06:19:46 -0000
+X-List-Received-Date: Tue, 26 Feb 2008 08:05:10 -0000
 
-On Tue, Feb 26, 2008 at 8:15 AM, walt <wa1ter@myrealbox.com> wrote:
-> Robert Millan wrote:
->  > On Thu, Feb 21, 2008 at 05:44:28PM -0800, walt wrote:
->  >> Bean wrote:
->  >>> On Thu, Feb 21, 2008 at 8:29 AM, walt<wa1ter@myrealbox.com>   wrote:
->  >>>> I just built grub2 from cvs to try all of Bean's wonderful work
->  >>>>   with BSD/UFS and aout.  I added no patches, and built on linux.
->  >>>>
->  >>>>   Everything seems to work very well indeed, except that the 'aout'
->  >>>>   command is still not available to me at the grub2 shell prompt.
->  >>>> ...
->  >>
->  >>> Unlike the first version, aout is not a standalone command now, it's
->  >>> just some helper function used by the bsd and multiboot module.
->  >> Yes, thanks!  I can use 'freebsd /boot/loader' now, and also the more
->  >> modern 'freebsd /boot/kernel/kernel' to load the kernel directly.
->  >>
->  >> Most excellent work, Bean, and thanks again.
->  >
->  > Btw, if you feel like it, you could write the missing add-on script so that
->  > update-grub works (i.e. like 10_linux, 10_hurd, etc).
->
->  Hm.  Bean hasn't replied, so maybe you were talking to me?  I'm not
->  opposed to trying, but I don't know what update-grub is designed to do.
->  Remember, I've never actually installed grub2 to a disk or even attempted
->  it, so I know nothing about the grub2 infrastructure.  I just boot grub2
->  from grub1 and admire the result :o)
+Vincent Pelletier <plr.vincent@gmail.com> schrieb am 25.02.2008 23:58:37:
+>=20
+> Le Monday 25 February 2008 15:08:31 Bean, vous avez =E9crit=A0:
+> > The test file have problem, the link is pointed to /mnt/boot/test
+> > instead of /boot/test.
+>=20
+> BTW, I wonder if the initial problam is similar...
+> Christian: can you double-check that the symlink is consistent with its=20
+> containing partition =3F
+> For example, having a partition mounted on /boot with symlinks inside it=
+ which=20
+> are absolute from OS point of view will be broken from grub point of vie=
+w, as=20
+> it has no fstab notion.
+> Of course, if you don't have a separate /boot partition, having an absol=
+ute=20
+> symlink should work, and if it doesn't it's a bug.
 
-10_xxx are scripts that output menuentry for a specific os. For
-example, for 10_freebsd, you first check for boot files like
-/boot/loader and /boot/kernel/kernel, if they exist, then the system
-could be freebsd. Then, you output the menuentry to load this os. You
-can check 10_linux to see how to write it.
+I want grub to be independent from any OS installed:
+grub1 is on hda1, grub2 on hda9.
 
--- 
-Bean
+Debians '/boot/' and '/' (containing the symlink) lives on hda3
+cat /etc/fstab | grep boot
+cat /etc/fstab | grep hda1
+cat /etc/fstab | grep hda9
+there is no entry (boot, hda1 or hda9) in (hda3)/etc/fstab
+
+grub1 (sees it from hda1) works with symlink 'vmlinuz', grub2 (from hda9) =
+doesn't.
+But grub2 works properly with symlink 'initrd.img' on the same partition, =
+created by the same Debian-script.
+
+Booting from hda3:
+ls -l /
+lrwxrwxrwx   1 root root     27 2008-01-30 18:21 initrd.img -> boot/initrd=
+.img-2.6.18-6-k7
+lrwxrwxrwx   1 root root     24 2008-01-30 18:21 vmlinuz -> boot/vmlinuz-2=
+.6.18-6-k7
+
+Booting from Kanotix-Live-CD:
+ls -l /media/hda3
+lrwxrwxrwx   1 root root     27 2008-01-30 18:21 initrd.img -> boot/initrd=
+.img-2.6.18-6-k7
+lrwxrwxrwx   1 root root     24 2008-01-30 18:21 vmlinuz -> boot/vmlinuz-2=
+.6.18-6-k7
+
+Christian
+=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F
+GRATIS: Movie-FLAT. Jetzt freischalten!
+http://freemail.web.de/club/maxdome.htm
+
 
 
