@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JU8Nl-0005Ge-Po
-	for mharc-grub-devel@gnu.org; Tue, 26 Feb 2008 17:34:41 -0500
+	id 1JU8Og-0005Yj-17
+	for mharc-grub-devel@gnu.org; Tue, 26 Feb 2008 17:35:38 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JU8Ni-0005FY-NN
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 17:34:38 -0500
+	id 1JU8Oe-0005Ya-RF
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 17:35:36 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JU8Nh-0005F9-2S
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 17:34:37 -0500
+	id 1JU8Od-0005YF-Pq
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 17:35:36 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JU8Ng-0005F6-Ta
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 17:34:36 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JU8Od-0005Y9-JD
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 17:35:35 -0500
 Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JU8Ng-0001rG-KR
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 17:34:36 -0500
+	(envelope-from <okuji@enbug.org>) id 1JU8Od-00022I-9C
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 17:35:35 -0500
 Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id C3B0E3D92A
-	for <grub-devel@gnu.org>; Tue, 26 Feb 2008 23:42:57 +0100 (CET)
+	by nexedi.com (Postfix) with ESMTP id 6B6073D92A
+	for <grub-devel@gnu.org>; Tue, 26 Feb 2008 23:43:56 +0100 (CET)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 26 Feb 2008 23:34:34 +0100
+Date: Tue, 26 Feb 2008 23:35:32 +0100
 User-Agent: KMail/1.9.4
-References: <1201769188.10303.21.camel@solid.paris.klabs.be>
-	<20080224151639.GA25984@thorin>
-	<1203925398.10525.5.camel@solid.paris.klabs.be>
-In-Reply-To: <1203925398.10525.5.camel@solid.paris.klabs.be>
+References: <55071222@web.de>
+	<ca0f59980802252137o1b41db2jb0aa1cb1e3a5b530@mail.gmail.com>
+In-Reply-To: <ca0f59980802252137o1b41db2jb0aa1cb1e3a5b530@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="utf-8"
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200802262334.34358.okuji@enbug.org>
+Message-Id: <200802262335.33015.okuji@enbug.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Docs
+Subject: Re: grub2: symlink on reiserfs: error: file not found
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,31 +45,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Feb 2008 22:34:38 -0000
+X-List-Received-Date: Tue, 26 Feb 2008 22:35:37 -0000
 
-On Monday 25 February 2008 08:43, Franklin PIAT wrote:
-> Hello,
->
-> On Sun, 2008-02-24 at 16:16 +0100, Robert Millan wrote:
-> > On Wed, Feb 20, 2008 at 10:28:22PM +0100, Yoshinori K. Okuji wrote:
-> > > > Currently I can't merge my work in a grub-v1 manual, as you
-> > > > explained. What shall we do ?
+On Tuesday 26 February 2008 06:37, Bean wrote:
+> On Tue, Feb 26, 2008 at 3:09 AM, Christian Meyer <c2h5oh@web.de> wrote:
+> > Bean <bean123ch@gmail.com> schrieb am 25.02.2008 15:08:56:
+> >  > On Mon, Feb 25, 2008 at 7:57 PM, Christian Meyer <c2h5oh@web.de> wrote:
+> > > >  The diskimage http://www.chbmeyer.de/1.reiserfs.gz has a size of 35
+> > > > MB (compressed: 36kb).
 > > >
-> > > Why not? What we should do is to relicense the GRUB manual under GFDL
-> > > with no Invariant Sections, and exchange the content. I already have an
-> > > agreement with the FSF to change the license term to GFDL, so there is
-> > > no problem.
+> > > The test file have problem, the link is pointed to /mnt/boot/test
+> > >
+> >  > instead of /boot/test.
 > >
-> > That is great news.  If it is with no front/back cover texts either, I'll
-> > be able to include that in Debian!
+> >  Oh, I'm really sorry about it, too stupid.
+> >  Fixed it with http://www.chbmeyer.de/1.reiserfs.gz
 > >
-> > Thanks for the effort,
+> >  I used the symlink that caused the trouble:
+> >  cp -dp /media/hda3/vmlinuz /mnt/
+> >  and exchanged the kernel by a textfile.
 >
-> I'm a bit confused on how we can move on...
-> I would be more comfortable if you could you publish somewhere a
-> re-licensed version of the manual, so I can work on it.
+> Ok, i found the bug, symbol link name in reiserfs is not null-ended,
+> so we need to add 0 at the end of string:
 
-OK. I will do it later. Maybe at this weekend.
+Great. :)
 
 Okuji
 
