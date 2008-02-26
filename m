@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JTnTN-0006Bh-4s
-	for mharc-grub-devel@gnu.org; Mon, 25 Feb 2008 19:15:05 -0500
+	id 1JTpCt-0003pD-5I
+	for mharc-grub-devel@gnu.org; Mon, 25 Feb 2008 21:06:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JTnTM-0006Bc-0D
-	for grub-devel@gnu.org; Mon, 25 Feb 2008 19:15:04 -0500
+	id 1JTpCr-0003oz-Lv
+	for grub-devel@gnu.org; Mon, 25 Feb 2008 21:06:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JTnTJ-0006BJ-Nt
-	for grub-devel@gnu.org; Mon, 25 Feb 2008 19:15:02 -0500
+	id 1JTpCq-0003oP-6Z
+	for grub-devel@gnu.org; Mon, 25 Feb 2008 21:06:09 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JTnTJ-0006BG-Kl
-	for grub-devel@gnu.org; Mon, 25 Feb 2008 19:15:01 -0500
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JTnTJ-0004A8-8Z
-	for grub-devel@gnu.org; Mon, 25 Feb 2008 19:15:01 -0500
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JTnT8-0005Wj-6X
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 00:14:50 +0000
-Received: from adsl-69-234-188-21.dsl.irvnca.pacbell.net ([69.234.188.21])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 26 Feb 2008 00:14:50 +0000
-Received: from wa1ter by adsl-69-234-188-21.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Tue, 26 Feb 2008 00:14:50 +0000
-X-Injected-Via-Gmane: http://gmane.org/
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JTpCp-0003oF-V5
+	for grub-devel@gnu.org; Mon, 25 Feb 2008 21:06:07 -0500
+Received: from nf-out-0910.google.com ([64.233.182.184])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <shirishag75@gmail.com>) id 1JTpCp-0001kJ-IT
+	for grub-devel@gnu.org; Mon, 25 Feb 2008 21:06:07 -0500
+Received: by nf-out-0910.google.com with SMTP id f5so1097225nfh.26
+	for <grub-devel@gnu.org>; Mon, 25 Feb 2008 18:06:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=uTZiRLjEEV5w+JyfoCbRagMXgfghcPmpn2tI4bad6+w=;
+	b=UAm0IdVRpeD4VZ00QFD2Sajb1buwLfUzfXF9hATeV/bixm7p1wHMFXVv8kwXKKxgxK5Unr65Fd4WUHAm7GzPoGISVZBpge8B98kKN096CzOlic7G6jnXk6iFeKNwDxLDNBz2HXsPi7NDyKcS08IK1JS+ELFdj1IBeEzHk7uZ360=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=AuOFQjGFqMN8IViaBnbttGdaomuNelktaYQ0DW+npMtGr0CvD4ilAg3FiRX3sd/pYWZ9fBmohak0GLt4TjbtQDjSR3DZBdSFRtwKVYqxCbMxYTAHKwXxsugSlp07jqvpxHqrx0fke+nILDXb9TWot3vGFr5KnS1UVHH88OrGpjc=
+Received: by 10.142.126.17 with SMTP id y17mr3065517wfc.170.1203991565187;
+	Mon, 25 Feb 2008 18:06:05 -0800 (PST)
+Received: by 10.142.212.4 with HTTP; Mon, 25 Feb 2008 18:06:05 -0800 (PST)
+Message-ID: <511f47f50802251806w6ed7e8f3wafd658a2de73cc18@mail.gmail.com>
+Date: Tue, 26 Feb 2008 07:36:05 +0530
+From: shirish <shirishag75@gmail.com>
 To: grub-devel@gnu.org
-From: walt <wa1ter@myrealbox.com>
-Date: Mon, 25 Feb 2008 16:15:32 -0800
-Organization: none
-Message-ID: <fpvllf$tkq$1@ger.gmane.org>
-References: <fpigjk$s32$1@ger.gmane.org>	<ca0f59980802201910v72d2578l3fd3dbc8c8c9973b@mail.gmail.com>	<fpl9cd$1p2$1@ger.gmane.org>
-	<20080224152927.GE25984@thorin>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8; format=flowed
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-188-21.dsl.irvnca.pacbell.net
-User-Agent: Thunderbird 3.0a1pre (X11/2008022504)
-In-Reply-To: <20080224152927.GE25984@thorin>
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Anyone using the new aout support?
+Content-Disposition: inline
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: grub2 doesn't parse .jpeg files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,36 +48,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Feb 2008 00:15:04 -0000
+X-List-Received-Date: Tue, 26 Feb 2008 02:06:09 -0000
 
-Robert Millan wrote:
-> On Thu, Feb 21, 2008 at 05:44:28PM -0800, walt wrote:
->> Bean wrote:
->>> On Thu, Feb 21, 2008 at 8:29 AM, walt<wa1ter@myrealbox.com>   wrote:
->>>> I just built grub2 from cvs to try all of Bean's wonderful work
->>>>   with BSD/UFS and aout.  I added no patches, and built on linux.
->>>>
->>>>   Everything seems to work very well indeed, except that the 'aout'
->>>>   command is still not available to me at the grub2 shell prompt.
->>>> ...
->>
->>> Unlike the first version, aout is not a standalone command now, it's
->>> just some helper function used by the bsd and multiboot module.
->> Yes, thanks!  I can use 'freebsd /boot/loader' now, and also the more
->> modern 'freebsd /boot/kernel/kernel' to load the kernel directly.
->>
->> Most excellent work, Bean, and thanks again.
 >
-> Btw, if you feel like it, you could write the missing add-on script so that
-> update-grub works (i.e. like 10_linux, 10_hurd, etc).
+>  Message: 5
+>  Date: Mon, 25 Feb 2008 21:53:19 +0800
+>  From: Bean <bean123ch@gmail.com>
+>  Subject: Re: grub2 doesn't parse .jpeg files
+>  To: "The development of GRUB 2" <grub-devel@gnu.org>
+>  Message-ID:
+>         <ca0f59980802250553u2f0f7b0amcba5b41e6388fed1@mail.gmail.com>
+>  Content-Type: text/plain; charset=ISO-8859-1
+>
+>  On Mon, Feb 25, 2008 at 9:45 PM, shirish <shirishag75@gmail.com> wrote:
+>  > Hi all,
+>  >           I'm using grub 1.96+20080203-1ubuntu1 . Now in the directory
+>  >  /usr/share/images/desktop-base/ there are quite few images which are
+>  >  there. While some of the images work some didn't . Especially the
+>  >  .jpg/,jpeg files. (I don't remember which extension it was for I'm on
+>  >  a different machine atm. )
+>  >           Another thing can one have any stuff from deviantart.com or
+>  >  openclipart.org which is .png & has the required resolution or not? I
+>  >  just have to add it to the path & that's it or something else also has
+>  >  to be done?
+>  >  --
+>
+>  Please upload the ones that doesn't work.
+>
+>  --
+>  Bean
 
-Hm.  Bean hasn't replied, so maybe you were talking to me?  I'm not
-opposed to trying, but I don't know what update-grub is designed to do.
-Remember, I've never actually installed grub2 to a disk or even attempted
-it, so I know nothing about the grub2 infrastructure.  I just boot grub2
-from grub1 and admire the result :o)
+>  ------------------------------
+
+Hi all,
+ I think I know why the .jpg & the .svg files don't work. This is the
+section of /boot/grub/grub.cfg
+
+### BEGIN /etc/grub.d/05_debian_theme ###
+insmod png
+if background_image
+(hd0,1)/usr/share/images/desktop-base/debblue-1600x1200.png ; then
+  set color_normal=black/black
+  set color_highlight=magenta/black
+else
+  set menu_color_normal=cyan/blue
+  set menu_color_highlight=white/blue
+fi
+### END /etc/grub.d/05_debian_theme ###
 
 
+And there is a module called png.mod
 
+shirish@Mugglewille:~$ ll -h /boot/grub/png.mod
+-rw-r--r-- 1 root root 6.1K 2008-02-09 20:01 /boot/grub/png.mod
+
+I'm guessing this is the reason those are parsed while others are not.
+And I can see all the other images in the browser.  Maybe there needs
+to be svg.mod & jpg.mod . There are no modules with this name in the
+/boot/grub/ directory.
+
+-- 
+          Regards,
+          Shirish Agarwal
+  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
+
+065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
 
 
