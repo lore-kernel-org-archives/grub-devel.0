@@ -1,44 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JTuoK-0004Qi-On
-	for mharc-grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:12 -0500
+	id 1JTxHI-0002by-Lh
+	for mharc-grub-devel@gnu.org; Tue, 26 Feb 2008 05:43:17 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JTuoI-0004QU-25
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:10 -0500
+	id 1JTxHE-0002ah-0M
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 05:43:12 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JTuoG-0004QH-8O
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:09 -0500
+	id 1JTxHA-0002ZJ-PX
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 05:43:10 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JTuoG-0004QE-3W
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:08 -0500
-Received: from mx20.gnu.org ([199.232.41.8])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <c2h5oh@web.de>) id 1JTuoF-0000DI-FX
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:07 -0500
-Received: from fmmailgate09.web.de ([217.72.192.184])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <c2h5oh@web.de>) id 1JTuoE-0005sA-N6
-	for grub-devel@gnu.org; Tue, 26 Feb 2008 03:05:06 -0500
-Received: from web.de 
-	by fmmailgate09.web.de (Postfix) with SMTP id A2EC219DAA66
-	for <grub-devel@gnu.org>; Tue, 26 Feb 2008 09:05:04 +0100 (CET)
-Received: from [84.175.67.250] by freemailng0803.web.de with HTTP;
-	Tue, 26 Feb 2008 09:05:04 +0100
-Date: Tue, 26 Feb 2008 09:05:04 +0100
-Message-Id: <55681502@web.de>
-MIME-Version: 1.0
-From: Christian Meyer <c2h5oh@web.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JTxH8-0002Ym-QU
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 05:43:07 -0500
+Received: from victor.unige.ch ([129.194.9.224])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <luca@pca.it>) id 1JTxH8-0003n8-Ic
+	for grub-devel@gnu.org; Tue, 26 Feb 2008 05:43:06 -0500
+MIME-version: 1.0
+Content-transfer-encoding: 7BIT
+Content-type: text/plain; charset=us-ascii
+Received: from gismo.pca.it ([129.194.56.110])
+	by victor.unige.ch (Sun Java(tm) System Messaging Server 6.3-3.01
+	(built Jul
+	12 2007; 32bit)) with ESMTPSA id <0JWU00B02DQXXY00@victor.unige.ch> for
+	grub-devel@gnu.org; Tue, 26 Feb 2008 11:42:33 +0100 (MET)
+Received: by gismo.pca.it (Postfix, from userid 1000)	id 9CCC559E86; Tue,
+	26 Feb 2008 11:42:33 +0100 (CET)
+From: Luca Capello <luca@pca.it>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Precedence: fm-user
-Organization: http://freemail.web.de/
-X-Provags-Id: V01U2FsdGVkX1+xz726VHhmyroApTTiJ4jTTwSG4VnB12FdlToDHfEWYQZyr
-	ADj5vTAt4nCLLMMIo3DXCBEErbNOh0ctN/XlKBGrIFp1pSkfb8=
-Content-Type: text/plain; charset=iso-8859-15
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by mx20.gnu.org: Linux 2.4-2.6
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: grub2: symlink on reiserfs: error: file not found
+References: <511f47f50802251806w6ed7e8f3wafd658a2de73cc18@mail.gmail.com>
+Date: Tue, 26 Feb 2008 11:42:31 +0100
+In-reply-to: <511f47f50802251806w6ed7e8f3wafd658a2de73cc18@mail.gmail.com>
+Message-id: <87ejb0robs.fsf@gismo.pca.it>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/23.0.60 (gnu/linux)
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Subject: Re: grub2 doesn't parse .jpeg files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
+Precedence: list
 Reply-To: The development of GRUB 2 <grub-devel@gnu.org>
 List-Id: The development of GRUB 2 <grub-devel.gnu.org>
 List-Unsubscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
@@ -48,58 +45,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Feb 2008 08:05:10 -0000
+X-List-Received-Date: Tue, 26 Feb 2008 10:43:13 -0000
 
-Vincent Pelletier <plr.vincent@gmail.com> schrieb am 25.02.2008 23:58:37:
->=20
-> Le Monday 25 February 2008 15:08:31 Bean, vous avez =E9crit=A0:
-> > The test file have problem, the link is pointed to /mnt/boot/test
-> > instead of /boot/test.
->=20
-> BTW, I wonder if the initial problam is similar...
-> Christian: can you double-check that the symlink is consistent with its=20
-> containing partition =3F
-> For example, having a partition mounted on /boot with symlinks inside it=
- which=20
-> are absolute from OS point of view will be broken from grub point of vie=
-w, as=20
-> it has no fstab notion.
-> Of course, if you don't have a separate /boot partition, having an absol=
-ute=20
-> symlink should work, and if it doesn't it's a bug.
+Hi there!
 
-I want grub to be independent from any OS installed:
-grub1 is on hda1, grub2 on hda9.
+On Tue, 26 Feb 2008 03:06:05 +0100, shirish wrote:
+>  I think I know why the .jpg & the .svg files don't work. This is the
+> section of /boot/grub/grub.cfg
+>
+> ### BEGIN /etc/grub.d/05_debian_theme ###
+> insmod png
+> if background_image
+> (hd0,1)/usr/share/images/desktop-base/debblue-1600x1200.png ; then
 
-Debians '/boot/' and '/' (containing the symlink) lives on hda3
-cat /etc/fstab | grep boot
-cat /etc/fstab | grep hda1
-cat /etc/fstab | grep hda9
-there is no entry (boot, hda1 or hda9) in (hda3)/etc/fstab
+It seems that you've modified the stock /etc/grub.d/05_debian_theme [1]:
 
-grub1 (sees it from hda1) works with symlink 'vmlinuz', grub2 (from hda9) =
-doesn't.
-But grub2 works properly with symlink 'initrd.img' on the same partition, =
-created by the same Debian-script.
+--8<---------------cut here---------------start------------->8---
+# check for usable backgrounds
+use_bg=false
+if [ "$GRUB_TERMINAL" = "gfxterm" ] ; then
+  for i in {/usr/share/images/desktop-base,/boot/grub}/debian-blueish-wallpaper-640x480.{png,tga} ; do
+    if bg=`convert_system_path_to_grub_path $i` ; then
+      case ${bg} in
+        *.png)          reader=png ;;
+        *.tga)          reader=tga ;;
+        *.jpg|*.jpeg)   reader=jpeg ;;
+      esac
+      if test -e /boot/grub/${reader}.mod ; then
+        echo "Found Debian background: `basename ${bg}`" >&2
+        use_bg=true
+        break
+      fi
+    fi
+  done
+fi
+--8<---------------cut here---------------end--------------->8---
 
-Booting from hda3:
-ls -l /
-lrwxrwxrwx   1 root root     27 2008-01-30 18:21 initrd.img -> boot/initrd=
-.img-2.6.18-6-k7
-lrwxrwxrwx   1 root root     24 2008-01-30 18:21 vmlinuz -> boot/vmlinuz-2=
-.6.18-6-k7
+Since the check is only performed for a specific image either in png or
+tga format, jpg images are not taken into account.
 
-Booting from Kanotix-Live-CD:
-ls -l /media/hda3
-lrwxrwxrwx   1 root root     27 2008-01-30 18:21 initrd.img -> boot/initrd=
-.img-2.6.18-6-k7
-lrwxrwxrwx   1 root root     24 2008-01-30 18:21 vmlinuz -> boot/vmlinuz-2=
-.6.18-6-k7
+Yesterday night I worked on a solution which enables something more
+configurable, but I haven't had time to submit upstream yet.
 
-Christian
-=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F
-GRATIS: Movie-FLAT. Jetzt freischalten!
-http://freemail.web.de/club/maxdome.htm
+Thx, bye,
+Gismo / Luca
 
+Footnotes: 
+[1] http://svn.debian.org/wsvn/pkg-grub/grub2/trunk/debian/grub.d/05_debian_theme?op=file&rev=689&sc=0
 
 
