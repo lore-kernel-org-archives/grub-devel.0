@@ -1,35 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JUTTP-0005R9-JM
-	for mharc-grub-devel@gnu.org; Wed, 27 Feb 2008 16:05:55 -0500
+	id 1JUTWn-0007Oe-FR
+	for mharc-grub-devel@gnu.org; Wed, 27 Feb 2008 16:09:25 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JUTTN-0005Qj-6S
-	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:05:53 -0500
+	id 1JUTWl-0007Nx-M0
+	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:09:23 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JUTTL-0005QK-Jd
-	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:05:52 -0500
+	id 1JUTWk-0007N4-1r
+	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:09:23 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JUTTL-0005QH-Fs
-	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:05:51 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JUTWj-0007N0-Ur
+	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:09:21 -0500
 Received: from smtp8-g19.free.fr ([212.27.42.65])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fpiat@bigfoot.com>) id 1JUTTL-0007sF-6s
-	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:05:51 -0500
+	(envelope-from <fpiat@bigfoot.com>) id 1JUTWj-000091-NR
+	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:09:21 -0500
 Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 2304517F559;
-	Wed, 27 Feb 2008 22:02:49 +0100 (CET)
+	by smtp8-g19.free.fr (Postfix) with ESMTP id 166EA17F519
+	for <grub-devel@gnu.org>; Wed, 27 Feb 2008 22:06:20 +0100 (CET)
 Received: from [192.168.0.20] (klabs.be [82.224.65.140])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id B9B2A17F510;
-	Wed, 27 Feb 2008 22:02:46 +0100 (CET)
+	by smtp8-g19.free.fr (Postfix) with ESMTP id D9E6F17F56F
+	for <grub-devel@gnu.org>; Wed, 27 Feb 2008 22:06:19 +0100 (CET)
 From: Franklin PIAT <fpiat@bigfoot.com>
-To: Robert Millan <rmh@aybabtu.com>, GRUB Dev Mailing List <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="=-N8sASvNnWBpF2vly2CzT"
-Date: Wed, 27 Feb 2008 22:02:46 +0100
-Message-Id: <1204146166.4950.7.camel@solid.paris.klabs.be>
+To: GRUB Dev Mailing List <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="=-rwd7uaw7g78i2Oc1X2/3"
+Date: Wed, 27 Feb 2008 22:06:19 +0100
+Message-Id: <1204146379.4950.11.camel@solid.paris.klabs.be>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.12.3 
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: 
-Subject: Commented /etc/default/grub [for Debian, and others]
+Subject: allow GRUB_TERMINAL=gfxterm to be specified in /etc/default/grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,49 +41,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Feb 2008 21:05:53 -0000
+X-List-Received-Date: Wed, 27 Feb 2008 21:09:23 -0000
 
 
---=-N8sASvNnWBpF2vly2CzT
+--=-rwd7uaw7g78i2Oc1X2/3
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 Hello,
 
-I've attached a commented /etc/default/grub file for Debian.
+Currently, if one sets "GRUB_TERMINAL=gfxterm" in /etc/default/grub,
+then update-grub dies with error :
 
-I post it here as it can be useful for other distros too.
+   Invalid terminal "gfxterm"
+
+I've attached a patch to allow this.
 
 Franklin
 
+
 P.S. Of course, it's licensed under GPL.
 
---=-N8sASvNnWBpF2vly2CzT
-Content-Disposition: attachment; filename=etc_default_grub
-Content-Type: text/plain; name=etc_default_grub; charset=UTF-8
+--=-rwd7uaw7g78i2Oc1X2/3
+Content-Disposition: attachment; filename=update-grub.diff
+Content-Type: text/x-patch; name=update-grub.diff; charset=utf-8
 Content-Transfer-Encoding: 7bit
 
-# This file is sourced by update-grub, and its variables are propagated
-# to its children in /etc/grub.d/
+--- /usr/sbin/update-grub	2008-02-21 10:02:38.000000000 +0100
++++ update-grub	2008-02-21 10:01:11.000000000 +0100
+@@ -123,7 +123,7 @@
+ # if ${GRUB_TERMINAL} is set, check it has a sane value.  if undefined,
+ # fallback to our default
+ case ${platform}:${GRUB_TERMINAL} in
+   pc:)				GRUB_TERMINAL=gfxterm ;;
+-  pc:console | pc:serial)	;;
++  pc:console | pc:serial | pc:gfxterm)	;;
+   ieee1275:)			GRUB_TERMINAL=ofconsole ;;
+   ieee1275:ofconsole)		;;
 
-# Menu entry to be booted on timeout
-GRUB_DEFAULT=0
-
-# Menu timeout ( -1 to wait forever )
-GRUB_TIMEOUT=5
-
-# Distributor's name (for labels of menu entries)
-GRUB_DISTRIBUTOR=Debian
-
-# Parameters to be appended to Linux menu-entries.
-#GRUB_CMDLINE_LINUX=
-
-# Force Grub terminal mode. "console" disable graphic
-# mode. (read the manual before using "serial")
-#GRUB_TERMINAL=console
-
-
---=-N8sASvNnWBpF2vly2CzT--
+--=-rwd7uaw7g78i2Oc1X2/3--
 
 
 
