@@ -1,44 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JUcuN-0004Ob-Gl
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 02:10:23 -0500
+	id 1JUefe-00031x-Eb
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 04:03:18 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JUcuL-0004OK-Ru
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 02:10:21 -0500
+	id 1JUefc-00030Y-7n
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:03:16 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JUcuK-0004O4-CF
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 02:10:21 -0500
+	id 1JUefY-0002zW-V1
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:03:15 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JUcuK-0004Ny-77
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 02:10:20 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JUcuJ-00076S-S1
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 02:10:20 -0500
-Received: from unknown (HELO epsilon2) ([192.168.1.60])
-	by c60.cesmail.net with ESMTP; 28 Feb 2008 02:10:19 -0500
-Received: from pool-96-227-20-21.phlapa.east.verizon.net
-	(pool-96-227-20-21.phlapa.east.verizon.net [96.227.20.21]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Thu, 28 Feb 2008
-	02:10:18 -0500
-Message-ID: <20080228021018.ufh0qbr20wc8coww@webmail.spamcop.net>
-Date: Thu, 28 Feb 2008 02:10:18 -0500
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, shirish
-	<shirishag75@gmail.com>
-References: <511f47f50802272300l143d3d4cw1c33acb4bd4710f6@mail.gmail.com>
-In-Reply-To: <511f47f50802272300l143d3d4cw1c33acb4bd4710f6@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JUefY-0002zH-Jf
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:03:12 -0500
+Received: from lvps87-230-0-242.dedicated.hosteurope.de ([87.230.0.242])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <mike@it-loops.com>) id 1JUefX-00032q-Su
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:03:12 -0500
+Received: (qmail 20834 invoked from network); 28 Feb 2008 08:16:27 +0100
+Received: from m2893p000.adsl.highway.telekom.at (HELO gibson.comsick.at)
+	(88.117.9.128)
+	by lvps87-230-0-242.dedicated.hosteurope.de with (AES256-SHA encrypted)
+	SMTP; 28 Feb 2008 08:16:27 +0100
+Received: from [127.0.0.1] (helo=mail.maru.homelinux.org ident=d84RAIhm)
+	by gibson.comsick.at with esmtp (Exim 4.69)
+	(envelope-from <mike@it-loops.com>) id 1JUcv6-0002AD-Fs
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 08:11:08 +0100
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=UTF-8;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: 
-Subject: Re: Latest kernel shown at last
+Date: Thu, 28 Feb 2008 08:11:08 +0100
+From: Michael Guntsche <mike@it-loops.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <00b201c879c8$7a2f00e0$9300a8c0@outsourcing.local>
+References: <00b201c879c8$7a2f00e0$9300a8c0@outsourcing.local>
+Message-ID: <f0d349cb2928325593ce30972b276d06@localhost>
+X-Sender: mike@it-loops.com
+User-Agent: RoundCube Webmail/0.1b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Subject: Re: patch for [xfs, grub-probe -t fs]  and a question about lvm
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,52 +49,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Feb 2008 07:10:22 -0000
+X-List-Received-Date: Thu, 28 Feb 2008 09:03:16 -0000
 
-Quoting shirish <shirishag75@gmail.com>:
 
-> Hi all,
->  Please look at the following :-
->
-> shirish@Mugglewille:~$ sudo update-grub
-> [sudo] password for shirish:
-> Updating /boot/grub/grub.cfg ...
-> Found Debian background: debian-blueish-wallpaper-640x480.png
-> Found linux image: /boot/vmlinuz-2.6.24-8-generic
-> Found initrd image: /boot/initrd.img-2.6.24-8-generic
-> Found linux image: /boot/vmlinuz-2.6.24-7-generic
-> Found initrd image: /boot/initrd.img-2.6.24-7-generic
-> Found linux image: /boot/vmlinuz-2.6.24-5-generic
-> Found initrd image: /boot/initrd.img-2.6.24-5-generic
-> Found linux image: /boot/vmlinuz-2.6.24-10-generic
-> Found initrd image: /boot/initrd.img-2.6.24-10-generic
-> Found memtest86+ image: /boot/memtest86+.bin
-> done
-[skip]
-> AFAIK the convention has been always that the latest kernel shows at the t=
-op.
 
-Yes.  At least that's the idea.
+On Thu, 28 Feb 2008 13:12:08 +0800, "Adrian Migraso"
+<adrian.migraso@outsourcing.ph> wrote:
+<snip>
 
-> This is on grub2 (1.96+20080203-1ubuntu1) dunno whether its a bug
-> which should be filed in grub2 here or something which got messed up
-> while packaging it for ubuntu. Any help/guidance would be nice.
+> Also,... i have been trying to use the lvm.mod with the grub, the problem
+> is, my logical volumes are not detected by 'ls' command during grub
+> resucue>
+> 
+> is lvm.mod ok?
+> 
+> can i have a peek of how grub2 works? I mean its flow... thanks guys...
 
-Please note that 1 is less than 5.  The Debian revision is compared as =20
-string, not as number.
+FYI I boot off a LV with grub2 for months now without a problem. I am
+running ext3 on it though but I do not think that XFS is the problem. For
+testing purposes, do you see your LVs in grub-emu?
 
-Correct comparing of Linux versions is very hard.  At very least, all =20
-sequences of digits should be compared numerically.  I don't think GNU =20
-sort can do that.  And then there is an issue with comparing "-pre", =20
-"-rc", "-test", "-mm" and other suffixes.  And the separators have =20
-different meanings - think of comparing 2.6.24-10 and 2.6.24.2-1.
 
-I was thinking of fixing it, but I'm not sure it can even be done in =20
-shell script.  We may need to write a helper in C just for that, or =20
-resort to bashisms.
+Kind regards,
+Michael
 
---=20
-Regards,
-Pavel Roskin
 
 
