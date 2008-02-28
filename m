@@ -1,42 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JUefe-00031x-Eb
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 04:03:18 -0500
+	id 1JUepd-0001Om-Fv
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 04:13:37 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JUefc-00030Y-7n
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:03:16 -0500
+	id 1JUepb-0001Mh-TJ
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:13:35 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JUefY-0002zW-V1
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:03:15 -0500
+	id 1JUepa-0001K5-Hm
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:13:35 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JUefY-0002zH-Jf
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:03:12 -0500
-Received: from lvps87-230-0-242.dedicated.hosteurope.de ([87.230.0.242])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <mike@it-loops.com>) id 1JUefX-00032q-Su
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:03:12 -0500
-Received: (qmail 20834 invoked from network); 28 Feb 2008 08:16:27 +0100
-Received: from m2893p000.adsl.highway.telekom.at (HELO gibson.comsick.at)
-	(88.117.9.128)
-	by lvps87-230-0-242.dedicated.hosteurope.de with (AES256-SHA encrypted)
-	SMTP; 28 Feb 2008 08:16:27 +0100
-Received: from [127.0.0.1] (helo=mail.maru.homelinux.org ident=d84RAIhm)
-	by gibson.comsick.at with esmtp (Exim 4.69)
-	(envelope-from <mike@it-loops.com>) id 1JUcv6-0002AD-Fs
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 08:11:08 +0100
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JUepa-0001Jx-Av
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:13:34 -0500
+Received: from mx2.rz.ruhr-uni-bochum.de ([134.147.64.30])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <greffrath@leat.rub.de>) id 1JUepZ-0004uF-W4
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 04:13:34 -0500
+X-Queued: (qmail 31319 invoked by uid 281); 28 Feb 2008 07:26:23 -0000
+X-Qmailscanner: from 134.147.252.214 by mx2.rz.ruhr-uni-bochum.de
+	(envelope-from <greffrath@leat.rub.de>,
+	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.71/4.27.  
+	Clear:RC:1(134.147.252.214):. 
+	Processed in 0.034205 secs); 28 Feb 2008 07:26:23 -0000
+Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
+	by mx2.rz.ruhr-uni-bochum.de with SMTP; 28 Feb 2008 07:26:22 -0000
+Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
+	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
+	with ESMTP id m1S7WC1l002291; Thu, 28 Feb 2008 08:32:13 +0100
+Message-ID: <47C66239.9020709@leat.rub.de>
+Date: Thu, 28 Feb 2008 08:26:49 +0100
+From: Fabian Greffrath <greffrath@leat.rub.de>
+User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
 MIME-Version: 1.0
-Date: Thu, 28 Feb 2008 08:11:08 +0100
-From: Michael Guntsche <mike@it-loops.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <00b201c879c8$7a2f00e0$9300a8c0@outsourcing.local>
-References: <00b201c879c8$7a2f00e0$9300a8c0@outsourcing.local>
-Message-ID: <f0d349cb2928325593ce30972b276d06@localhost>
-X-Sender: mike@it-loops.com
-User-Agent: RoundCube Webmail/0.1b
-Content-Type: text/plain; charset="UTF-8"
+References: <47B19C57.9020902@leat.rub.de>
+	<20080213154224.GB30040@thorin>	<47B32029.200@leat.rub.de>
+	<20080213193534.GA28711@thorin>	<47B3FCEC.6020107@leat.rub.de>
+	<20080217134219.GB15576@thorin>	<47BEDCE2.3000301@leat.rub.de>
+	<47BEEC03.9050902@leat.rub.de>	<20080224152237.GB25984@thorin>
+	<47C28F0D.7090703@leat.rub.de> <20080225142009.GJ14597@thorin>
+In-Reply-To: <20080225142009.GJ14597@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: Re: patch for [xfs, grub-probe -t fs]  and a question about lvm
+Cc: Robert Millan <rmh@aybabtu.com>
+Subject: Re: [NEW PATCH] Add option to grub-probe to accept system devices
+ as arguments
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,29 +56,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Feb 2008 09:03:16 -0000
+X-List-Received-Date: Thu, 28 Feb 2008 09:13:36 -0000
+
+Robert Millan schrieb:
+> Ok.  Does anybody object to Fabian's patch?  I'd like to commit it.
+
+Silence is consense. ;)
 
 
+-- 
+Dipl.-Phys. Fabian Greffrath
 
-On Thu, 28 Feb 2008 13:12:08 +0800, "Adrian Migraso"
-<adrian.migraso@outsourcing.ph> wrote:
-<snip>
+Ruhr-Universität Bochum
+Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)
+Universitätsstr. 150, IB 3/134
+D-44780 Bochum
 
-> Also,... i have been trying to use the lvm.mod with the grub, the problem
-> is, my logical volumes are not detected by 'ls' command during grub
-> resucue>
-> 
-> is lvm.mod ok?
-> 
-> can i have a peek of how grub2 works? I mean its flow... thanks guys...
-
-FYI I boot off a LV with grub2 for months now without a problem. I am
-running ext3 on it though but I do not think that XFS is the problem. For
-testing purposes, do you see your LVs in grub-emu?
-
-
-Kind regards,
-Michael
-
+Telefon: +49 (0)234 / 32-26334
+Fax:     +49 (0)234 / 32-14227
+E-Mail:  greffrath@leat.ruhr-uni-bochum.de
 
 
