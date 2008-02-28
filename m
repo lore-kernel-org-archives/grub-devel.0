@@ -1,49 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JUmGI-0004eX-4R
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 12:09:38 -0500
+	id 1JUr7z-0007Pv-0v
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 17:21:23 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JUmGF-0004Zo-GI
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 12:09:35 -0500
+	id 1JUr7w-0007Pj-Gg
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:21:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JUmGC-0004Us-Ki
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 12:09:33 -0500
+	id 1JUr7u-0007PT-Cd
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:21:19 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JUmGC-0004Uf-4D
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 12:09:32 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JUmGB-0005LS-Q5
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 12:09:31 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JUmGA-0008Jl-HQ
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 18:09:30 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JUmEM-000780-JF
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 18:07:38 +0100
-Date: Thu, 28 Feb 2008 18:07:38 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080228170738.GB26926@thorin>
-References: <47BEDCE2.3000301@leat.rub.de> <47BEEC03.9050902@leat.rub.de>
-	<20080224152237.GB25984@thorin> <47C28F0D.7090703@leat.rub.de>
-	<20080225142009.GJ14597@thorin> <47C66239.9020709@leat.rub.de>
-	<20080228101000.GA350@thorin> <47C68CBD.8020601@leat.rub.de>
-	<20080228104156.GJ350@thorin> <47C69F1D.9090405@leat.rub.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JUr7u-0007PQ-6q
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:21:18 -0500
+Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1JUr7t-0007gA-FP
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:21:18 -0500
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id F31733D930;
+	Thu, 28 Feb 2008 23:29:44 +0100 (CET)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
+To: grub-devel@gnu.org
+Date: Thu, 28 Feb 2008 23:21:14 +0100
+User-Agent: KMail/1.9.4
+References: <511f47f50802272300l143d3d4cw1c33acb4bd4710f6@mail.gmail.com>
+	<20080228021018.ufh0qbr20wc8coww@webmail.spamcop.net>
+	<20080228104114.GI350@thorin>
+In-Reply-To: <20080228104114.GI350@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <47C69F1D.9090405@leat.rub.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [NEW PATCH] Add option to grub-probe to accept system devices
-	as arguments
+Message-Id: <200802282321.14466.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: shirish <shirishag75@gmail.com>, Robert Millan <rmh@aybabtu.com>
+Subject: Re: Latest kernel shown at last
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,41 +47,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Feb 2008 17:09:37 -0000
+X-List-Received-Date: Thu, 28 Feb 2008 22:21:21 -0000
 
-On Thu, Feb 28, 2008 at 12:46:37PM +0100, Fabian Greffrath wrote:
-> 
-> if [ -x "`which os-prober 2>/dev/null`" ] ; then
+On Thursday 28 February 2008 11:41, Robert Millan wrote:
+> On Thu, Feb 28, 2008 at 02:10:18AM -0500, Pavel Roskin wrote:
+> > >This is on grub2 (1.96+20080203-1ubuntu1) dunno whether its a bug
+> > >which should be filed in grub2 here or something which got messed up
+> > >while packaging it for ubuntu. Any help/guidance would be nice.
+> >
+> > Please note that 1 is less than 5.  The Debian revision is compared as
+> > string, not as number.
+> >
+> > Correct comparing of Linux versions is very hard.  At very least, all
+> > sequences of digits should be compared numerically.  I don't think GNU
+> > sort can do that.  And then there is an issue with comparing "-pre",
+> > "-rc", "-test", "-mm" and other suffixes.  And the separators have
+> > different meanings - think of comparing 2.6.24-10 and 2.6.24.2-1.
+> >
+> > I was thinking of fixing it, but I'm not sure it can even be done in
+> > shell script.  We may need to write a helper in C just for that, or
+> > resort to bashisms.
+>
+> Okuji doesn't like bash scripts, but I really don't see what's the problem
+> with requiring bash just like you could require perl or python.  Okuji,
+> would you reconsider about this?
 
-Better do this like it's done in other scripts (check grub-install).  Not sure
-why, I guess it's more portable that way...
+What feature of bash do you need to use?
 
->           if [ -x "`which linux-boot-prober 2>/dev/null`" ] ; then
-
-same here.
-
->         hurd)
->           # not yet...
->         ;;
-
-For this one, I think it'd be much better to rework 10_hurd so that code is
-shared, rather than duplicating the whole blurb.
-
-Do you plan to do that later?
-
-Btw, what about *BSD?  Does os-prober detect those as "chain" or ... ?
-
->         *)
->         ;;
-
-Maybe it's better to echo something here, otherwise it gives the impression
-OS FooBar was just detected and properly added.
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Okuji
 
 
