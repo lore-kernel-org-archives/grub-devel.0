@@ -1,42 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JUftg-0003Oq-Kr
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:52 -0500
+	id 1JUfvt-0004LZ-3Y
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 05:24:09 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JUfte-0003Nz-Oe
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:50 -0500
+	id 1JUfvr-0004KK-D7
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:24:07 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JUftd-0003NO-RV
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:50 -0500
+	id 1JUfvp-0004IV-9s
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:24:06 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JUftd-0003NA-L6
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:49 -0500
-Received: from mail.windriver.com ([147.11.1.11] helo=mail.wrs.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <daveh@dholloway.com>) id 1JUftd-0005LR-8w
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:49 -0500
-Received: from ALA-MAIL03.corp.ad.wrs.com (ala-mail03 [147.11.57.144])
-	by mail.wrs.com (8.13.6/8.13.6) with ESMTP id m1SALiA9017479
-	for <grub-devel@gnu.org>; Thu, 28 Feb 2008 02:21:44 -0800 (PST)
-Received: from ala-mail06.corp.ad.wrs.com ([147.11.57.147]) by
-	ALA-MAIL03.corp.ad.wrs.com with Microsoft SMTPSVC(6.0.3790.1830); 
-	Thu, 28 Feb 2008 02:21:44 -0800
-Received: from [192.168.114.110] ([192.168.114.110]) by
-	ala-mail06.corp.ad.wrs.com with Microsoft SMTPSVC(6.0.3790.1830); 
-	Thu, 28 Feb 2008 02:21:44 -0800
-Message-ID: <47C68B38.3050203@dholloway.com>
-Date: Thu, 28 Feb 2008 02:21:44 -0800
-From: David Holloway <daveh@dholloway.com>
-User-Agent: Thunderbird 1.5.0.14 (Windows/20071210)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JUfvo-0004IP-WF
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:24:05 -0500
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JUfvo-00062z-Kj
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:24:04 -0500
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JUfvn-0007EO-JQ
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 11:24:03 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JUfu7-0000It-26
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 11:22:19 +0100
+Date: Thu, 28 Feb 2008 11:22:19 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080228102219.GD350@thorin>
+References: <511f47f50802250545v250797bdm8d2b6f8bc0d90ece@mail.gmail.com>
 MIME-Version: 1.0
-To: grub-devel@gnu.org
-References: <200802271909.m1RJ9Rdc001108@shoebox.dholloway.com>
-In-Reply-To: <200802271909.m1RJ9Rdc001108@shoebox.dholloway.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-OriginalArrivalTime: 28 Feb 2008 10:21:44.0443 (UTC)
-	FILETIME=[B79A84B0:01C879F3]
-X-detected-kernel: by monty-python.gnu.org: Solaris 9
-Subject: Re: Multiboot Specification
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <511f47f50802250545v250797bdm8d2b6f8bc0d90ece@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub2 doesn't parse .jpeg files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,26 +51,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Feb 2008 10:21:51 -0000
+X-List-Received-Date: Thu, 28 Feb 2008 10:24:08 -0000
 
-On Sunday 24 February 2008 13:01, Vegard Nossum wrote:
->My rationale is that it may be difficult to ensure that the header in 
->fact resides within the first 8 KB of the kernel image.
+On Mon, Feb 25, 2008 at 07:15:03PM +0530, shirish wrote:
+> Hi all,
+>           I'm using grub 1.96+20080203-1ubuntu1 . Now in the directory
+> /usr/share/images/desktop-base/ there are quite few images which are
+> there. While some of the images work some didn't . Especially the
+> .jpg/,jpeg files. (I don't remember which extension it was for I'm on
+> a different machine atm. )
+>           Another thing can one have any stuff from deviantart.com or
+> openclipart.org which is .png & has the required resolution or not? I
+> just have to add it to the path & that's it or something else also has
+> to be done?
 
-Actually it is quite easy to ensure the header is within the first 8KB.
-Just pad the custom-object-format-of-choice with the multiboot header.
-The actual file will no longer be a standard object type, but will work.
+Before attributing the problem to the jpeg parser, I suggest you try converting
+them to tga or png.
 
-In practice, the 8KB limitation is not severe.  Nearly every OS has
-a small assembly language file that ends up at the beginning of the image.
+-- 
+Robert Millan
 
-Frequently, operating system vendors put pretty little copyright notices
-in this small assembly file.  Adding a multiboot header is trivial.
-
-If one must mingle the multiboot header with executable code, just add
-a jmp instruction around the header.
-
-
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
