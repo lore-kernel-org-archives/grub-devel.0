@@ -1,43 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JUchp-0003NG-8c
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 01:57:25 -0500
+	id 1JUclN-00009R-7V
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 02:01:05 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JUchn-0003Mh-Sf
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 01:57:23 -0500
+	id 1JUclL-00005g-H2
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 02:01:03 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JUchm-0003LK-Hz
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 01:57:23 -0500
+	id 1JUclJ-0008VP-T9
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 02:01:03 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JUchm-0003L7-8A
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 01:57:22 -0500
-Received: from ti-out-0910.google.com ([209.85.142.187])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JUclJ-0008VE-NE
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 02:01:01 -0500
+Received: from wf-out-1314.google.com ([209.85.200.172])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JUchl-0003IV-Jl
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 01:57:21 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so2775784tia.10
-	for <grub-devel@gnu.org>; Wed, 27 Feb 2008 22:57:18 -0800 (PST)
+	(envelope-from <shirishag75@gmail.com>) id 1JUclJ-0004R1-55
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 02:01:01 -0500
+Received: by wf-out-1314.google.com with SMTP id 29so3054655wff.24
+	for <grub-devel@gnu.org>; Wed, 27 Feb 2008 23:00:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=Ak5vLKzoAhRk3eGvo3TgBnRSmnC/4hjJFO6l4zRb8Qg=;
-	b=h/1hyjEKFXinLC1VuFlgwSLv61NrFNQ/kqu7dot3ZPfdq9RqS+gTOYylVXbVKq+EukSwx1RJK7T8PKHsyJK+W4qqpYUunS2muHIvZ9+woZD9PISAMUn8yoT4UCIqT1WzkQQqgg+gVs/odg7DCY1Vn5clCuE8F3CclK4dtrIVXqo=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=3cImF8jCxIjdiIUfOyYb1cgHlFyFE09tmaG6mAhJjQA=;
+	b=LiWsbdwrcZddRTXcQgWlBnXpgjn9XCjlWThSPT0g+c0iOyCPkZ/NfrUt9rFnByzFpriMQKE00W8nRDFwTQJ+cJnv1hlE1eJCzuLFBSRQSeR5WW6wRcSUaKMlB623KRyHi96PCVL5oeu4YpN51JapvDkJNhQTyDD6XzMTxWCbWws=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=SzdvIgimB8OsVBmG7rCdVZqNNsN2MZxJRqqma2iTbQ/jUNzw+1NqhC8YkgXSD1tOubb7OY6L9XB2lUw8YTV/rjcgX7DWmDsws0kPuNR4rwc9XBDiycZTb2uzWXJcZuYlN3xN1GMUf7b3SpZYdWHBwVK7UQtCUsXsLK+0u/QnTK4=
-Received: by 10.110.17.6 with SMTP id 6mr6864543tiq.0.1204181838692;
-	Wed, 27 Feb 2008 22:57:18 -0800 (PST)
-Received: by 10.110.20.10 with HTTP; Wed, 27 Feb 2008 22:57:18 -0800 (PST)
-Message-ID: <ca0f59980802272257q38aba140gd18dacca76ded0b9@mail.gmail.com>
-Date: Thu, 28 Feb 2008 14:57:18 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <00b201c879c8$7a2f00e0$9300a8c0@outsourcing.local>
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=H4/D2MB+UQTZCQD0U7a1eqwGEEBUsjMNtO+ftPuyNO2/eLXkfJ0ToXGYxK9VrT2sb2x+mn0+coVXnAX0LdxwEP3i7Dc9oKE+J9W/rrxUVNY3De+wd7VEv7A1uPPQ76IXmTZj7E5gKYujiBNSjtd22Hj1LQKh1Xv2984q2hI7g/0=
+Received: by 10.142.131.18 with SMTP id e18mr6116846wfd.36.1204182059020;
+	Wed, 27 Feb 2008 23:00:59 -0800 (PST)
+Received: by 10.142.212.4 with HTTP; Wed, 27 Feb 2008 23:00:58 -0800 (PST)
+Message-ID: <511f47f50802272300l143d3d4cw1c33acb4bd4710f6@mail.gmail.com>
+Date: Thu, 28 Feb 2008 12:30:58 +0530
+From: shirish <shirishag75@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <00b201c879c8$7a2f00e0$9300a8c0@outsourcing.local>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: patch for [xfs, grub-probe -t fs] and a question about lvm
+Subject: Latest kernel shown at last
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,64 +48,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Feb 2008 06:57:24 -0000
+X-List-Received-Date: Thu, 28 Feb 2008 07:01:03 -0000
 
-On Thu, Feb 28, 2008 at 1:12 PM, Adrian Migraso
-<adrian.migraso@outsourcing.ph> wrote:
->
->
-> hi... can we add this patch... at least the first patch @ lines 249, i was
-> trying to grub-probe the xfs filesystem under the lvm, and got some error...
->
-> Also,... i have been trying to use the lvm.mod with the grub, the problem
-> is, my logical volumes are not detected by 'ls' command during grub resucue>
->
-> is lvm.mod ok?
->
-> can i have a peek of how grub2 works? I mean its flow... thanks guys...
->
->
-> --- 20080226/grub2/kern/disk.c  2008-02-08 12:22:51.000000000 +0000
-> +++ grub2/kern/disk.c   2008-02-26 15:58:58.000000000 +0000
-> @@ -246,7 +246,8 @@
->
->    for (dev = grub_disk_dev_list; dev; dev = dev->next)
->      {
-> -      if ((dev->open) (raw, disk) == GRUB_ERR_NONE)
-> +      grub_errno = (dev->open) (raw, disk);
-> +      if (grub_errno == GRUB_ERR_NONE)
->         break;
->        else if (grub_errno == GRUB_ERR_UNKNOWN_DEVICE)
->         grub_errno = GRUB_ERR_NONE;
-> @@ -364,7 +365,8 @@
->    grub_dprintf ("disk", "Reading `%s'...\n", disk->name);
->
->    /* First of all, check if the region is within the disk.  */
-> -  if (grub_disk_check_range (disk, &sector, &offset, size) !=
-> GRUB_ERR_NONE)
-> +  grub_errno = grub_disk_check_range (disk, &sector, &offset, size);
-> +  if (grub_errno != GRUB_ERR_NONE)
->      {
->        grub_error_push ();
->        grub_dprintf ("disk", "Read out of range: sector 0x%llx (%s).\n",
-> @@ -407,9 +409,9 @@
->        else
->         {
->           /* Otherwise read data from the disk actually.  */
-> -         if ((disk->dev->read) (disk, start_sector,
-> -                                GRUB_DISK_CACHE_SIZE, tmp_buf)
-> -             != GRUB_ERR_NONE)
-> +         grub_errno = (disk->dev->read) (disk, start_sector,
-> +                                GRUB_DISK_CACHE_SIZE, tmp_buf);
-> +         if (grub_errno != GRUB_ERR_NONE)
->             {
->               /* Uggh... Failed. Instead, just read necessary data.  */
->               unsigned num;
+Hi all,
+ Please look at the following :-
 
-It's generally not a good idea to set grub_errno directly, have you
-got a reason to do so ?
+shirish@Mugglewille:~$ sudo update-grub
+[sudo] password for shirish:
+Updating /boot/grub/grub.cfg ...
+Found Debian background: debian-blueish-wallpaper-640x480.png
+Found linux image: /boot/vmlinuz-2.6.24-8-generic
+Found initrd image: /boot/initrd.img-2.6.24-8-generic
+Found linux image: /boot/vmlinuz-2.6.24-7-generic
+Found initrd image: /boot/initrd.img-2.6.24-7-generic
+Found linux image: /boot/vmlinuz-2.6.24-5-generic
+Found initrd image: /boot/initrd.img-2.6.24-5-generic
+Found linux image: /boot/vmlinuz-2.6.24-10-generic
+Found initrd image: /boot/initrd.img-2.6.24-10-generic
+Found memtest86+ image: /boot/memtest86+.bin
+done
 
+shirish@Mugglewille:~$ cat /boot/grub/grub.cfg
+#
+# DO NOT EDIT THIS FILE
+#
+# It is automatically generated by /usr/sbin/update-grub using templates
+# from /etc/grub.d and settings from /etc/default/grub
+#
+
+### BEGIN /etc/grub.d/00_header ###
+set default=0
+set timeout=100
+set root=(hd0,1)
+if font (hd0,1)/usr/share/grub/unicode.pff ; then
+  set gfxmode=640x480
+  insmod gfxterm
+  insmod vbe
+  terminal gfxterm
+fi
+### END /etc/grub.d/00_header ###
+
+### BEGIN /etc/grub.d/05_debian_theme ###
+insmod png
+if background_image
+(hd0,1)/usr/share/images/desktop-base/debian-blueish-wallpaper-640x480.png
+; then
+  set color_normal=black/black
+  set color_highlight=magenta/black
+else
+  set menu_color_normal=cyan/blue
+  set menu_color_highlight=white/blue
+fi
+### END /etc/grub.d/05_debian_theme ###
+
+### BEGIN /etc/grub.d/10_hurd ###
+### END /etc/grub.d/10_hurd ###
+
+### BEGIN /etc/grub.d/10_linux ###
+menuentry "Debian, linux 2.6.24-8-generic" {
+	linux	(hd0,1)/boot/vmlinuz-2.6.24-8-generic
+root=UUID=7eedd8c9-0471-4a63-af65-939402ec5b4e ro
+	initrd	(hd0,1)/boot/initrd.img-2.6.24-8-generic
+}
+menuentry "Debian, linux 2.6.24-8-generic (single-user mode)" {
+	linux	(hd0,1)/boot/vmlinuz-2.6.24-8-generic
+root=UUID=7eedd8c9-0471-4a63-af65-939402ec5b4e ro single
+	initrd	(hd0,1)/boot/initrd.img-2.6.24-8-generic
+}
+menuentry "Debian, linux 2.6.24-7-generic" {
+	linux	(hd0,1)/boot/vmlinuz-2.6.24-7-generic
+root=UUID=7eedd8c9-0471-4a63-af65-939402ec5b4e ro
+	initrd	(hd0,1)/boot/initrd.img-2.6.24-7-generic
+}
+menuentry "Debian, linux 2.6.24-7-generic (single-user mode)" {
+	linux	(hd0,1)/boot/vmlinuz-2.6.24-7-generic
+root=UUID=7eedd8c9-0471-4a63-af65-939402ec5b4e ro single
+	initrd	(hd0,1)/boot/initrd.img-2.6.24-7-generic
+}
+menuentry "Debian, linux 2.6.24-5-generic" {
+	linux	(hd0,1)/boot/vmlinuz-2.6.24-5-generic
+root=UUID=7eedd8c9-0471-4a63-af65-939402ec5b4e ro
+	initrd	(hd0,1)/boot/initrd.img-2.6.24-5-generic
+}
+menuentry "Debian, linux 2.6.24-5-generic (single-user mode)" {
+	linux	(hd0,1)/boot/vmlinuz-2.6.24-5-generic
+root=UUID=7eedd8c9-0471-4a63-af65-939402ec5b4e ro single
+	initrd	(hd0,1)/boot/initrd.img-2.6.24-5-generic
+}
+menuentry "Debian, linux 2.6.24-10-generic" {
+	linux	(hd0,1)/boot/vmlinuz-2.6.24-10-generic
+root=UUID=7eedd8c9-0471-4a63-af65-939402ec5b4e ro
+	initrd	(hd0,1)/boot/initrd.img-2.6.24-10-generic
+}
+menuentry "Debian, linux 2.6.24-10-generic (single-user mode)" {
+	linux	(hd0,1)/boot/vmlinuz-2.6.24-10-generic
+root=UUID=7eedd8c9-0471-4a63-af65-939402ec5b4e ro single
+	initrd	(hd0,1)/boot/initrd.img-2.6.24-10-generic
+}
+### END /etc/grub.d/10_linux ###
+
+### BEGIN /etc/grub.d/20_memtest86+ ###
+menuentry "Memory test (memtest86+)" {
+	linux	(hd0,1)/boot/memtest86+.bin
+}
+### END /etc/grub.d/20_memtest86+ ###
+
+AFAIK the convention has been always that the latest kernel shows at the top.
+
+This is on grub2 (1.96+20080203-1ubuntu1) dunno whether its a bug
+which should be filed in grub2 here or something which got messed up
+while packaging it for ubuntu. Any help/guidance would be nice.
 -- 
-Bean
+          Regards,
+          Shirish Agarwal
+  This email is licensed under http://creativecommons.org/licenses/by-nc/3.0/
+
+065C 6D79 A68C E7EA 52B3  8D70 950D 53FB 729A 8B17
 
 
