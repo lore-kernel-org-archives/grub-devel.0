@@ -1,34 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JUTWn-0007Oe-FR
-	for mharc-grub-devel@gnu.org; Wed, 27 Feb 2008 16:09:25 -0500
+	id 1JUb1m-0004P7-VR
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 00:09:54 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JUTWl-0007Nx-M0
-	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:09:23 -0500
+	id 1JUb1l-0004OT-EM
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 00:09:53 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JUTWk-0007N4-1r
-	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:09:23 -0500
+	id 1JUb1g-0004Ny-QQ
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 00:09:52 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JUTWj-0007N0-Ur
-	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:09:21 -0500
-Received: from smtp8-g19.free.fr ([212.27.42.65])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JUb1g-0004Nv-GS
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 00:09:48 -0500
+Received: from mail.securedc.com ([70.86.221.226])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fpiat@bigfoot.com>) id 1JUTWj-000091-NR
-	for grub-devel@gnu.org; Wed, 27 Feb 2008 16:09:21 -0500
-Received: from smtp8-g19.free.fr (localhost [127.0.0.1])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id 166EA17F519
-	for <grub-devel@gnu.org>; Wed, 27 Feb 2008 22:06:20 +0100 (CET)
-Received: from [192.168.0.20] (klabs.be [82.224.65.140])
-	by smtp8-g19.free.fr (Postfix) with ESMTP id D9E6F17F56F
-	for <grub-devel@gnu.org>; Wed, 27 Feb 2008 22:06:19 +0100 (CET)
-From: Franklin PIAT <fpiat@bigfoot.com>
-To: GRUB Dev Mailing List <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="=-rwd7uaw7g78i2Oc1X2/3"
-Date: Wed, 27 Feb 2008 22:06:19 +0100
-Message-Id: <1204146379.4950.11.camel@solid.paris.klabs.be>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: allow GRUB_TERMINAL=gfxterm to be specified in /etc/default/grub
+	(envelope-from <adrian.migraso@outsourcing.ph>) id 1JUb1f-0003K2-Vz
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 00:09:48 -0500
+Received: (qmail 2458 invoked by uid 399); 28 Feb 2008 05:03:10 -0000
+Received: from unknown (HELO Dexter) (58.71.7.245)
+	by mail.securedc.com with ESMTPM; 28 Feb 2008 05:03:10 -0000
+X-Originating-IP: 58.71.7.245
+Message-ID: <00b201c879c8$7a2f00e0$9300a8c0@outsourcing.local>
+From: "Adrian Migraso" <adrian.migraso@outsourcing.ph>
+To: <grub-devel@gnu.org>
+Date: Thu, 28 Feb 2008 13:12:08 +0800
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_00AF_01C87A0B.85FE17B0"
+X-Priority: 3
+X-MSMail-Priority: Normal
+X-Mailer: Microsoft Outlook Express 6.00.2900.3138
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3198
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Subject: patch for [xfs, grub-probe -t fs]  and a question about lvm
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,45 +43,164 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Feb 2008 21:09:23 -0000
+X-List-Received-Date: Thu, 28 Feb 2008 05:09:53 -0000
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_00AF_01C87A0B.85FE17B0
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+hi... can we add this patch... at least the first patch @ lines 249, i =
+was trying to grub-probe the xfs filesystem under the lvm, and got some =
+error...
+
+Also,... i have been trying to use the lvm.mod with the grub, the =
+problem is, my logical volumes are not detected by 'ls' command during =
+grub resucue>
+
+is lvm.mod ok?
+
+can i have a peek of how grub2 works? I mean its flow... thanks guys...
 
 
---=-rwd7uaw7g78i2Oc1X2/3
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+--- 20080226/grub2/kern/disk.c  2008-02-08 12:22:51.000000000 +0000
++++ grub2/kern/disk.c   2008-02-26 15:58:58.000000000 +0000
+@@ -246,7 +246,8 @@
 
-Hello,
+   for (dev =3D grub_disk_dev_list; dev; dev =3D dev->next)
+     {
+-      if ((dev->open) (raw, disk) =3D=3D GRUB_ERR_NONE)
++      grub_errno =3D (dev->open) (raw, disk);
++      if (grub_errno =3D=3D GRUB_ERR_NONE)
+        break;
+       else if (grub_errno =3D=3D GRUB_ERR_UNKNOWN_DEVICE)
+        grub_errno =3D GRUB_ERR_NONE;
+@@ -364,7 +365,8 @@
+   grub_dprintf ("disk", "Reading `%s'...\n", disk->name);
 
-Currently, if one sets "GRUB_TERMINAL=gfxterm" in /etc/default/grub,
-then update-grub dies with error :
+   /* First of all, check if the region is within the disk.  */
+-  if (grub_disk_check_range (disk, &sector, &offset, size) !=3D =
+GRUB_ERR_NONE)
++  grub_errno =3D grub_disk_check_range (disk, &sector, &offset, size);
++  if (grub_errno !=3D GRUB_ERR_NONE)
+     {
+       grub_error_push ();
+       grub_dprintf ("disk", "Read out of range: sector 0x%llx (%s).\n",
+@@ -407,9 +409,9 @@
+       else
+        {
+          /* Otherwise read data from the disk actually.  */
+-         if ((disk->dev->read) (disk, start_sector,
+-                                GRUB_DISK_CACHE_SIZE, tmp_buf)
+-             !=3D GRUB_ERR_NONE)
++         grub_errno =3D (disk->dev->read) (disk, start_sector,
++                                GRUB_DISK_CACHE_SIZE, tmp_buf);
++         if (grub_errno !=3D GRUB_ERR_NONE)
+            {
+              /* Uggh... Failed. Instead, just read necessary data.  */
+              unsigned num;
 
-   Invalid terminal "gfxterm"
+------=_NextPart_000_00AF_01C87A0B.85FE17B0
+Content-Type: text/html;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-I've attached a patch to allow this.
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<META http-equiv=3DContent-Type content=3D"text/html; =
+charset=3Diso-8859-1">
+<META content=3D"MSHTML 6.00.6000.16608" name=3DGENERATOR>
+<STYLE></STYLE>
+</HEAD>
+<BODY bgColor=3D#ffffff>
+<DIV><FONT face=3DArial size=3D2>hi... can we add this patch... at least =
+the first=20
+patch @ lines 249, i was trying to grub-probe the xfs filesystem under =
+the lvm,=20
+and got some error...</FONT></DIV>
+<DIV><FONT face=3DArial size=3D2></FONT>&nbsp;</DIV>
+<DIV><FONT face=3DArial size=3D2>Also,... i have been trying to use the =
+lvm.mod with=20
+the grub, the problem is, my logical volumes are not detected by 'ls' =
+command=20
+during grub resucue&gt;</FONT></DIV>
+<DIV><FONT face=3DArial size=3D2></FONT>&nbsp;</DIV>
+<DIV><FONT face=3DArial size=3D2>is lvm.mod ok?</FONT></DIV>
+<DIV><FONT face=3DArial size=3D2></FONT>&nbsp;</DIV>
+<DIV><FONT face=3DArial size=3D2>can i have a peek of how grub2 works? I =
+mean its=20
+flow... thanks guys...</FONT></DIV>
+<DIV><FONT face=3DArial size=3D2></FONT>&nbsp;</DIV>
+<DIV><FONT face=3DArial size=3D2></FONT>&nbsp;</DIV>
+<DIV><FONT face=3DArial size=3D2>--- 20080226/grub2/kern/disk.c&nbsp; =
+2008-02-08=20
+12:22:51.000000000 +0000<BR>+++ grub2/kern/disk.c&nbsp;&nbsp; 2008-02-26 =
 
-Franklin
+15:58:58.000000000 +0000<BR>@@ -246,7 +246,8 @@</FONT></DIV>
+<DIV>&nbsp;</DIV>
+<DIV><FONT face=3DArial size=3D2>&nbsp;&nbsp; for (dev =3D =
+grub_disk_dev_list; dev;=20
+dev =3D dev-&gt;next)<BR>&nbsp;&nbsp;&nbsp;&nbsp;=20
+{<BR>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if ((dev-&gt;open) (raw, disk) =
+=3D=3D=20
+GRUB_ERR_NONE)<BR>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grub_errno =3D =
+(dev-&gt;open)=20
+(raw, disk);<BR>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if (grub_errno =3D=3D=20
+GRUB_ERR_NONE)<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=20
+break;<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; else if (grub_errno =
+=3D=3D=20
+GRUB_ERR_UNKNOWN_DEVICE)<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=20
+grub_errno =3D GRUB_ERR_NONE;<BR>@@ -364,7 +365,8 @@<BR>&nbsp;&nbsp; =
+grub_dprintf=20
+("disk", "Reading `%s'...\n", disk-&gt;name);</FONT></DIV>
+<DIV>&nbsp;</DIV>
+<DIV><FONT face=3DArial size=3D2>&nbsp;&nbsp; /* First of all, check if =
+the region=20
+is within the disk.&nbsp; */<BR>-&nbsp; if (grub_disk_check_range (disk, =
 
+&amp;sector, &amp;offset, size) !=3D GRUB_ERR_NONE)<BR>+&nbsp; =
+grub_errno =3D=20
+grub_disk_check_range (disk, &amp;sector, &amp;offset, size);<BR>+&nbsp; =
+if=20
+(grub_errno !=3D GRUB_ERR_NONE)<BR>&nbsp;&nbsp;&nbsp;&nbsp;=20
+{<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grub_error_push=20
+();<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; grub_dprintf ("disk", "Read =
+out of=20
+range: sector 0x%llx (%s).\n",<BR>@@ -407,9 +409,9=20
+@@<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=20
+else<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=20
+{<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /* Otherwise =
+read=20
+data from the disk actually.&nbsp;=20
+*/<BR>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if=20
+((disk-&gt;dev-&gt;read) (disk,=20
+start_sector,<BR>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=20
+GRUB_DISK_CACHE_SIZE,=20
+tmp_buf)<BR>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;=20
+!=3D GRUB_ERR_NONE)<BR>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; =
 
-P.S. Of course, it's licensed under GPL.
+grub_errno =3D (disk-&gt;dev-&gt;read) (disk,=20
+start_sector,<BR>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=20
+GRUB_DISK_CACHE_SIZE,=20
+tmp_buf);<BR>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if =
+(grub_errno !=3D=20
+GRUB_ERR_NONE)<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;=20
+{<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;=20
+/* Uggh... Failed. Instead, just read necessary data.&nbsp;=20
+*/<BR>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;=20
+unsigned num;<BR></FONT></DIV></BODY></HTML>
 
---=-rwd7uaw7g78i2Oc1X2/3
-Content-Disposition: attachment; filename=update-grub.diff
-Content-Type: text/x-patch; name=update-grub.diff; charset=utf-8
-Content-Transfer-Encoding: 7bit
-
---- /usr/sbin/update-grub	2008-02-21 10:02:38.000000000 +0100
-+++ update-grub	2008-02-21 10:01:11.000000000 +0100
-@@ -123,7 +123,7 @@
- # if ${GRUB_TERMINAL} is set, check it has a sane value.  if undefined,
- # fallback to our default
- case ${platform}:${GRUB_TERMINAL} in
-   pc:)				GRUB_TERMINAL=gfxterm ;;
--  pc:console | pc:serial)	;;
-+  pc:console | pc:serial | pc:gfxterm)	;;
-   ieee1275:)			GRUB_TERMINAL=ofconsole ;;
-   ieee1275:ofconsole)		;;
-
---=-rwd7uaw7g78i2Oc1X2/3--
+------=_NextPart_000_00AF_01C87A0B.85FE17B0--
 
 
 
