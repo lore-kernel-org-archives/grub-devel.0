@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JUrBq-0000du-8t
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 17:25:22 -0500
+	id 1JUrFg-0001zq-O0
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 17:29:20 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JUrBo-0000dE-RS
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:25:20 -0500
+	id 1JUrFe-0001zb-SN
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:29:18 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JUrBo-0000cn-02
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:25:20 -0500
+	id 1JUrFe-0001zM-CG
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:29:18 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JUrBn-0000ci-Qt
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:25:19 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JUrFe-0001zI-7C
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:29:18 -0500
 Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JUrBn-0000P4-I9
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:25:19 -0500
+	(envelope-from <okuji@enbug.org>) id 1JUrFd-0001Mu-FX
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:29:18 -0500
 Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 7459F3D97C
-	for <grub-devel@gnu.org>; Thu, 28 Feb 2008 23:33:48 +0100 (CET)
+	by nexedi.com (Postfix) with ESMTP id 67CCC3D930
+	for <grub-devel@gnu.org>; Thu, 28 Feb 2008 23:37:45 +0100 (CET)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Thu, 28 Feb 2008 23:25:17 +0100
+Date: Thu, 28 Feb 2008 23:29:14 +0100
 User-Agent: KMail/1.9.4
-References: <20080208161855.GA19377@thorin>
-	<200802092103.09542.okuji@enbug.org> <20080228105756.GA2341@thorin>
-In-Reply-To: <20080228105756.GA2341@thorin>
+References: <ca0f59980802242255w2189d241s4d317522121f8f48@mail.gmail.com>
+	<ca0f59980802280814w2eb2c57h3c7129ddf458e12a@mail.gmail.com>
+	<20080228165859.GA26926@thorin>
+In-Reply-To: <20080228165859.GA26926@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="utf-8"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200802282325.17822.okuji@enbug.org>
+Message-Id: <200802282329.14736.okuji@enbug.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] if timeout is set to zero, don't bother drawing the menu
+Subject: Re: [PATCH] Handling command line option for core.img and g2ldr
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,39 +46,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Feb 2008 22:25:21 -0000
+X-List-Received-Date: Thu, 28 Feb 2008 22:29:19 -0000
 
-On Thursday 28 February 2008 11:57, Robert Millan wrote:
-> On Sat, Feb 09, 2008 at 09:03:09PM +0100, Yoshinori K. Okuji wrote:
-> > On Friday 08 February 2008 17:18, Robert Millan wrote:
-> > > Fixes an ugly result of setting timeout=0.
+On Thursday 28 February 2008 17:58, Robert Millan wrote:
+> On Fri, Feb 29, 2008 at 12:14:06AM +0800, Bean wrote:
+> > >  There are worse situations in fact (in that they're more common), like
+> > > RAID and LVM drives (which can be the boot device too).
 > > >
-> > > When this is combined with the "sleep" patch I just sent, user can
-> > > implement hiddenmenu-like functionality via scripting:
-> > >
-> > > echo -n "Press `ESC' to enter the menu... "
-> > > if sleep -v -i 10 ; then
-> > >   set timeout=10
-> > > else
-> > >   set timeout=0
-> > > fi
+> > >  But I don't think we need parser code for that.  The path part of the
+> > > prefix (/boot/grub, but sometimes /grub) is already hardcoded in by
+> > > grub-mkimage, so why not extend that to storing the whole path?  It's
+> > > just a few bytes more (typically 4), which is much less than code to
+> > > parse cmdline params.
 > >
-> > I think this is a bit strange. I don't think anybody expects that "sleep"
-> > outputs a counter or is interrupted by a key input. It is too different
-> > from POSIX's sleep.
-> >
-> > My preference is rather to extend "read". Bash's "read" accepts a timeout
-> > and some other options.
+> > I think this could work, it actually avoid a lot of trouble by storing
+> > the device name as well.
 >
-> I started implementing this, and then noticed that it is a bit odd that
-> read prints timeout at the same time it is trying to obtain input from the
-> user.
+> One thing I overlooked is that it wouldn't allow for 0xFF effect (i.e. get
+> the root drive from bios), which is also desirable (or even is that the
+> default?).
 >
-> Timeout printing uses gotoxy() and erases current line.  Don't you think
-> it'd look annoying?
+> > A little setback is that we need to create
+> > different core.img for different boot device,
+>
+> I don't think that's a big problem since core.img is generated every time
+> in grub-install (but in most cases, 0xFF setup will handle it, is that
+> correct?).
 
-Maybe. But we don't care about the character entered by the user in this case, 
-so we could simply disable echoing.
+No, no, no. It is one of the most important features in GRUB that you can boot 
+it, even if a disk is migrated. We must avoid hardcoding whenever possible.
 
 Okuji
 
