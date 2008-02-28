@@ -1,46 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JUfsy-000365-3M
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:08 -0500
+	id 1JUftg-0003Oq-Kr
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JUfsw-00035U-4h
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:06 -0500
+	id 1JUfte-0003Nz-Oe
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:50 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JUfst-00034k-Li
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:05 -0500
+	id 1JUftd-0003NO-RV
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:50 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JUfst-00034Q-20
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:03 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JUfss-00058O-K9
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:02 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JUfsq-0007EA-MH
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 11:21:01 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JUfr0-0000Gv-FE
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 11:19:06 +0100
-Date: Thu, 28 Feb 2008 11:19:06 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080228101906.GC350@thorin>
-References: <47B9545C.1010009@centrum.sk> <1203339130.11754.3.camel@dv>
-	<47C28F57.9080101@centrum.sk>
-	<ca0f59980802250338t7790e54cwe02cdc1fde30b924@mail.gmail.com>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JUftd-0003NA-L6
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:49 -0500
+Received: from mail.windriver.com ([147.11.1.11] helo=mail.wrs.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <daveh@dholloway.com>) id 1JUftd-0005LR-8w
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 05:21:49 -0500
+Received: from ALA-MAIL03.corp.ad.wrs.com (ala-mail03 [147.11.57.144])
+	by mail.wrs.com (8.13.6/8.13.6) with ESMTP id m1SALiA9017479
+	for <grub-devel@gnu.org>; Thu, 28 Feb 2008 02:21:44 -0800 (PST)
+Received: from ala-mail06.corp.ad.wrs.com ([147.11.57.147]) by
+	ALA-MAIL03.corp.ad.wrs.com with Microsoft SMTPSVC(6.0.3790.1830); 
+	Thu, 28 Feb 2008 02:21:44 -0800
+Received: from [192.168.114.110] ([192.168.114.110]) by
+	ala-mail06.corp.ad.wrs.com with Microsoft SMTPSVC(6.0.3790.1830); 
+	Thu, 28 Feb 2008 02:21:44 -0800
+Message-ID: <47C68B38.3050203@dholloway.com>
+Date: Thu, 28 Feb 2008 02:21:44 -0800
+From: David Holloway <daveh@dholloway.com>
+User-Agent: Thunderbird 1.5.0.14 (Windows/20071210)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980802250338t7790e54cwe02cdc1fde30b924@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub 2 and booting xen dom0
+To: grub-devel@gnu.org
+References: <200802271909.m1RJ9Rdc001108@shoebox.dholloway.com>
+In-Reply-To: <200802271909.m1RJ9Rdc001108@shoebox.dholloway.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-OriginalArrivalTime: 28 Feb 2008 10:21:44.0443 (UTC)
+	FILETIME=[B79A84B0:01C879F3]
+X-detected-kernel: by monty-python.gnu.org: Solaris 9
+Subject: Re: Multiboot Specification
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,20 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Feb 2008 10:21:06 -0000
+X-List-Received-Date: Thu, 28 Feb 2008 10:21:51 -0000
 
-On Mon, Feb 25, 2008 at 07:38:35PM +0800, Bean wrote:
-> 
-> The old multiboot loader doesn't set the boot device, perhaps you can
-> try my patch and see if it works:
+On Sunday 24 February 2008 13:01, Vegard Nossum wrote:
+>My rationale is that it may be difficult to ensure that the header in 
+>fact resides within the first 8 KB of the kernel image.
 
-You forgot to attach it.
+Actually it is quite easy to ensure the header is within the first 8KB.
+Just pad the custom-object-format-of-choice with the multiboot header.
+The actual file will no longer be a standard object type, but will work.
 
--- 
-Robert Millan
+In practice, the 8KB limitation is not severe.  Nearly every OS has
+a small assembly language file that ends up at the beginning of the image.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Frequently, operating system vendors put pretty little copyright notices
+in this small assembly file.  Adding a multiboot header is trivial.
+
+If one must mingle the multiboot header with executable code, just add
+a jmp instruction around the header.
+
+
+
 
 
