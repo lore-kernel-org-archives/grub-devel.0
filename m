@@ -1,40 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JUr7z-0007Pv-0v
-	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 17:21:23 -0500
+	id 1JUrBq-0000du-8t
+	for mharc-grub-devel@gnu.org; Thu, 28 Feb 2008 17:25:22 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JUr7w-0007Pj-Gg
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:21:20 -0500
+	id 1JUrBo-0000dE-RS
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:25:20 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JUr7u-0007PT-Cd
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:21:19 -0500
+	id 1JUrBo-0000cn-02
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:25:20 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JUr7u-0007PQ-6q
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:21:18 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JUrBn-0000ci-Qt
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:25:19 -0500
 Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JUr7t-0007gA-FP
-	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:21:18 -0500
+	(envelope-from <okuji@enbug.org>) id 1JUrBn-0000P4-I9
+	for grub-devel@gnu.org; Thu, 28 Feb 2008 17:25:19 -0500
 Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id F31733D930;
-	Thu, 28 Feb 2008 23:29:44 +0100 (CET)
+	by nexedi.com (Postfix) with ESMTP id 7459F3D97C
+	for <grub-devel@gnu.org>; Thu, 28 Feb 2008 23:33:48 +0100 (CET)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
-To: grub-devel@gnu.org
-Date: Thu, 28 Feb 2008 23:21:14 +0100
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Thu, 28 Feb 2008 23:25:17 +0100
 User-Agent: KMail/1.9.4
-References: <511f47f50802272300l143d3d4cw1c33acb4bd4710f6@mail.gmail.com>
-	<20080228021018.ufh0qbr20wc8coww@webmail.spamcop.net>
-	<20080228104114.GI350@thorin>
-In-Reply-To: <20080228104114.GI350@thorin>
+References: <20080208161855.GA19377@thorin>
+	<200802092103.09542.okuji@enbug.org> <20080228105756.GA2341@thorin>
+In-Reply-To: <20080228105756.GA2341@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain;
   charset="utf-8"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200802282321.14466.okuji@enbug.org>
+Message-Id: <200802282325.17822.okuji@enbug.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: shirish <shirishag75@gmail.com>, Robert Millan <rmh@aybabtu.com>
-Subject: Re: Latest kernel shown at last
+Subject: Re: [PATCH] if timeout is set to zero, don't bother drawing the menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,32 +45,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 Feb 2008 22:21:21 -0000
+X-List-Received-Date: Thu, 28 Feb 2008 22:25:21 -0000
 
-On Thursday 28 February 2008 11:41, Robert Millan wrote:
-> On Thu, Feb 28, 2008 at 02:10:18AM -0500, Pavel Roskin wrote:
-> > >This is on grub2 (1.96+20080203-1ubuntu1) dunno whether its a bug
-> > >which should be filed in grub2 here or something which got messed up
-> > >while packaging it for ubuntu. Any help/guidance would be nice.
+On Thursday 28 February 2008 11:57, Robert Millan wrote:
+> On Sat, Feb 09, 2008 at 09:03:09PM +0100, Yoshinori K. Okuji wrote:
+> > On Friday 08 February 2008 17:18, Robert Millan wrote:
+> > > Fixes an ugly result of setting timeout=0.
+> > >
+> > > When this is combined with the "sleep" patch I just sent, user can
+> > > implement hiddenmenu-like functionality via scripting:
+> > >
+> > > echo -n "Press `ESC' to enter the menu... "
+> > > if sleep -v -i 10 ; then
+> > >   set timeout=10
+> > > else
+> > >   set timeout=0
+> > > fi
 > >
-> > Please note that 1 is less than 5.  The Debian revision is compared as
-> > string, not as number.
+> > I think this is a bit strange. I don't think anybody expects that "sleep"
+> > outputs a counter or is interrupted by a key input. It is too different
+> > from POSIX's sleep.
 > >
-> > Correct comparing of Linux versions is very hard.  At very least, all
-> > sequences of digits should be compared numerically.  I don't think GNU
-> > sort can do that.  And then there is an issue with comparing "-pre",
-> > "-rc", "-test", "-mm" and other suffixes.  And the separators have
-> > different meanings - think of comparing 2.6.24-10 and 2.6.24.2-1.
-> >
-> > I was thinking of fixing it, but I'm not sure it can even be done in
-> > shell script.  We may need to write a helper in C just for that, or
-> > resort to bashisms.
+> > My preference is rather to extend "read". Bash's "read" accepts a timeout
+> > and some other options.
 >
-> Okuji doesn't like bash scripts, but I really don't see what's the problem
-> with requiring bash just like you could require perl or python.  Okuji,
-> would you reconsider about this?
+> I started implementing this, and then noticed that it is a bit odd that
+> read prints timeout at the same time it is trying to obtain input from the
+> user.
+>
+> Timeout printing uses gotoxy() and erases current line.  Don't you think
+> it'd look annoying?
 
-What feature of bash do you need to use?
+Maybe. But we don't care about the character entered by the user in this case, 
+so we could simply disable echoing.
 
 Okuji
 
