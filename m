@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JVVXz-0003IW-EQ
-	for mharc-grub-devel@gnu.org; Sat, 01 Mar 2008 12:30:55 -0500
+	id 1JVVaT-0003w3-Nj
+	for mharc-grub-devel@gnu.org; Sat, 01 Mar 2008 12:33:29 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JVVXx-0003IG-6K
-	for grub-devel@gnu.org; Sat, 01 Mar 2008 12:30:53 -0500
+	id 1JVVaR-0003vn-Rw
+	for grub-devel@gnu.org; Sat, 01 Mar 2008 12:33:27 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JVVXw-0003I3-3j
-	for grub-devel@gnu.org; Sat, 01 Mar 2008 12:30:52 -0500
+	id 1JVVaR-0003vV-Cy
+	for grub-devel@gnu.org; Sat, 01 Mar 2008 12:33:27 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JVVXv-0003I0-UR
-	for grub-devel@gnu.org; Sat, 01 Mar 2008 12:30:51 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JVVaR-0003vK-6S
+	for grub-devel@gnu.org; Sat, 01 Mar 2008 12:33:27 -0500
 Received: from ns39764.ovh.net ([91.121.25.85] helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1JVVXv-0002gC-Lz
-	for grub-devel@gnu.org; Sat, 01 Mar 2008 12:30:51 -0500
+	(envelope-from <okuji@enbug.org>) id 1JVVaQ-0003Sf-Rw
+	for grub-devel@gnu.org; Sat, 01 Mar 2008 12:33:27 -0500
 Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id CA7903D930
-	for <grub-devel@gnu.org>; Sat,  1 Mar 2008 18:39:21 +0100 (CET)
+	by nexedi.com (Postfix) with ESMTP id 0F1EF3D930
+	for <grub-devel@gnu.org>; Sat,  1 Mar 2008 18:42:03 +0100 (CET)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 1 Mar 2008 18:30:43 +0100
+Date: Sat, 1 Mar 2008 18:33:25 +0100
 User-Agent: KMail/1.9.4
-References: <20080217115240.GB8497@boeglin.org>
-	<200802220924.24766.okuji@enbug.org>
-	<20080229125240.GA13522@boeglin.org>
-In-Reply-To: <20080229125240.GA13522@boeglin.org>
+References: <1201769188.10303.21.camel@solid.paris.klabs.be>
+	<1203925398.10525.5.camel@solid.paris.klabs.be>
+	<200802262334.34358.okuji@enbug.org>
+In-Reply-To: <200802262334.34358.okuji@enbug.org>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200803011830.44030.okuji@enbug.org>
+Message-Id: <200803011833.25642.okuji@enbug.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] fix GRUB_TICKS_PER_SECOND in include/grub/efi/time.h
+Subject: Re: Docs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,21 +46,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 01 Mar 2008 17:30:53 -0000
+X-List-Received-Date: Sat, 01 Mar 2008 17:33:28 -0000
 
-On Friday 29 February 2008 13:52, Alexandre Boeglin wrote:
-> Le ven 22 f=E9v 2008 =E0 09:24:23 +0100, Yoshinori K. Okuji a =E9crit :
-> > > Then, I think the problem is the same, as the current grub_get_rtc
-> > > returns a number of milliseconds. So, shouldn'it be 60 * 60 * 1000 ?
+On Tuesday 26 February 2008 23:34, Yoshinori K. Okuji wrote:
+> On Monday 25 February 2008 08:43, Franklin PIAT wrote:
+> > Hello,
 > >
-> > No. Why do you think it returns milliseconds?
+> > On Sun, 2008-02-24 at 16:16 +0100, Robert Millan wrote:
+> > > On Wed, Feb 20, 2008 at 10:28:22PM +0100, Yoshinori K. Okuji wrote:
+> > > > > Currently I can't merge my work in a grub-v1 manual, as you
+> > > > > explained. What shall we do ?
+> > > >
+> > > > Why not? What we should do is to relicense the GRUB manual under GFDL
+> > > > with no Invariant Sections, and exchange the content. I already have
+> > > > an agreement with the FSF to change the license term to GFDL, so
+> > > > there is no problem.
+> > >
+> > > That is great news.  If it is with no front/back cover texts either,
+> > > I'll be able to include that in Debian!
+> > >
+> > > Thanks for the effort,
+> >
+> > I'm a bit confused on how we can move on...
+> > I would be more comfortable if you could you publish somewhere a
+> > re-licensed version of the manual, so I can work on it.
 >
-> Ah, it does not exactly "return" milliseconds, sorry. But currently it
-> seems GRUB_TICKS_PER_SECOND "overflows" a value in milliseconds, so I thi=
-nk
-> it should use milliseconds and not seconds as its "base".
+> OK. I will do it later. Maybe at this weekend.
 
-I am sorry, but I don't understand. What problem do you really see?
+So I have committed some files into the repository. I haven't written rules to 
+generate info yet, but you can start to modify grub.texi. I will finish the 
+build rules today.
 
 Okuji
 
