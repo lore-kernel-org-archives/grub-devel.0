@@ -1,52 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JVjmF-0003Q3-BL
-	for mharc-grub-devel@gnu.org; Sun, 02 Mar 2008 03:42:35 -0500
+	id 1JVkDL-0008VO-62
+	for mharc-grub-devel@gnu.org; Sun, 02 Mar 2008 04:10:35 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JVjmD-0003PX-NL
-	for grub-devel@gnu.org; Sun, 02 Mar 2008 03:42:33 -0500
+	id 1JVkDI-0008Sh-W1
+	for grub-devel@gnu.org; Sun, 02 Mar 2008 04:10:33 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JVjmC-0003PH-4j
-	for grub-devel@gnu.org; Sun, 02 Mar 2008 03:42:33 -0500
+	id 1JVkDD-0008LQ-Rt
+	for grub-devel@gnu.org; Sun, 02 Mar 2008 04:10:32 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JVjmC-0003PE-0p
-	for grub-devel@gnu.org; Sun, 02 Mar 2008 03:42:32 -0500
-Received: from mx20.gnu.org ([199.232.41.8])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1JVjmB-0000bC-Cz
-	for grub-devel@gnu.org; Sun, 02 Mar 2008 03:42:31 -0500
-Received: from ti-out-0910.google.com ([209.85.142.186])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JVjmA-0000oQ-Go
-	for grub-devel@gnu.org; Sun, 02 Mar 2008 03:42:30 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so5129872tia.10
-	for <grub-devel@gnu.org>; Sun, 02 Mar 2008 00:42:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=PBfcqzztM/ogjSVNsrJS4jZB1LjmPTzSf/sdlw4beI0=;
-	b=haJzXOZLdNLxaj2wqxGorNSA3Dm1sCpP5vLgX9QFIHlxKONgiROI79cxCrB4N4Z9DE2H/C2pASXleB0x6xQEaqlfitvEQU6XN2m++52+pMG9iyOylKbsOHz11x8nO7xV6DB5GNoUhXyW/9nRYggoSqmvWSkWBbcHcSjcXtes274=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=d2EUtDBI0ceS6t9FvscH5NNO1qjLdERegq8pIeRxEBErldM0puALL8fV3v0MocvDc7WfoNY4JD7cizpCz6YiIOVvWxMiIjtnR1LDl9ZmXN778Ip5jFifNZrOTNasnm22Ci/EXc0XxcZLdEQXoAU6Ek/1CQG2eGP9WnOml3kxdag=
-Received: by 10.110.2.2 with SMTP id 2mr7362769tib.14.1204447347939;
-	Sun, 02 Mar 2008 00:42:27 -0800 (PST)
-Received: by 10.110.20.10 with HTTP; Sun, 2 Mar 2008 00:42:27 -0800 (PST)
-Message-ID: <ca0f59980803020042l6eb6a346i88c38a7a958fdb0f@mail.gmail.com>
-Date: Sun, 2 Mar 2008 16:42:27 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <47B60083.2090102@t-online.de>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <47AEECBD.4070906@t-online.de>
-	<ca0f59980802100437p49852d90h35ba3314aafd1e33@mail.gmail.com>
-	<47AEF27B.2090403@t-online.de>
-	<ca0f59980802100456v75d063c0x3bfd74eb96637bff@mail.gmail.com>
-	<47AF0D4E.5040001@t-online.de> <47B60083.2090102@t-online.de>
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] Ensure boot CD can be accessed
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JVkDD-0008L7-K8
+	for grub-devel@gnu.org; Sun, 02 Mar 2008 04:10:27 -0500
+Received: from lvps87-230-0-242.dedicated.hosteurope.de ([87.230.0.242])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <mike@it-loops.com>) id 1JVkDD-0005ii-43
+	for grub-devel@gnu.org; Sun, 02 Mar 2008 04:10:27 -0500
+Received: (qmail 8788 invoked from network); 2 Mar 2008 09:43:42 +0100
+Received: from m2902p002.adsl.highway.telekom.at (HELO ?192.168.0.96?)
+	(88.117.10.162)
+	by lvps87-230-0-242.dedicated.hosteurope.de with SMTP;
+	2 Mar 2008 09:43:42 +0100
+Mime-Version: 1.0 (Apple Message framework v753)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-Id: <C540120C-6292-40B5-B7EF-D11E7FD37018@it-loops.com>
+Content-Type: multipart/signed; micalg=sha1; boundary=Apple-Mail-1-654437335;
+	protocol="application/pkcs7-signature"
+From: Michael Guntsche <mike@it-loops.com>
+Date: Sun, 2 Mar 2008 09:43:40 +0100
+X-Mailer: Apple Mail (2.753)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Subject: Segfaults and reboots with certain LVM-on-RAID setups
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,59 +42,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Mar 2008 08:42:33 -0000
+X-List-Received-Date: Sun, 02 Mar 2008 09:10:33 -0000
 
-On Sat, Feb 16, 2008 at 5:13 AM, Christian Franke
-<Christian.Franke@t-online.de> wrote:
-> Christian Franke wrote:
->  > ...
->  > New patch below.
->  >
->
->  Further testing outdated this patch. The boot CD appeared under the
->  following drive numbers:
->
->  0x82 (old Toshiba Laptop with unknown BIOS)
->  0x9f (PC with Phoenix-Award BIOS, VMware)
->  0xe0 (VirtualBox)
->  0xef (PC with AMI BIOS, VirtualPC)
->
->  Current CVS would only work for 0xe0, with the previous patch it works
->  for all >= 0x9f.
->
->  This new patch also handles the case that the CD appears under the
->  legacy controller drive number (0x82 = secondary master). It is accessed
->  as "hd2" in this case.
->
->  Christian
->
->  2008-02-15  Christian Franke  <franke@computer.org>
->
->
->         * disk/i386/pc/biosdisk.c: Include <grub/machine/kernel.h>.
->         (grub_biosdisk_iterate): Always list boot drive.
->         (grub_biosdisk_open): Assume CD if get diskinfo fails for boot drive
->         not detected as CD before.
->
->         (GRUB_MOD_INIT): Make boot CD accessible even if BIOS does not report
->         INT13 Extensions for boot drive. Start CD scanning from
->
->
->         grub_boot_drive + 1.
->         * include/grub/i386/pc/biosdisk.h (GRUB_BIOSDISK_MACHINE_CDROM_START):
->         Change from 0xe0 to 0x9f to cover more BIOS variants.
->         * include/grub/i386/pc/kernel.h (grub_boot_drive): Add EXPORT_VAR.
->         * kern/i386/pc/init.c (make_install_device): Always set boot CD device
->         name to "(cd0)". Patch was provided by Bean.
 
-I'm thinking, is there a more generic way to test for cd drive ? also,
-if the cd drive can appear as (hd2), maybe we can use (hdx) for other
-cases as well, such as (hd96), etc. The name might be a little
-strange, but we can get the bios drive number quite easily, which can
-be useful sometimes (some boot loader need to know the boot drive
-number).
+--Apple-Mail-1-654437335
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+	charset=US-ASCII;
+	delsp=yes;
+	format=flowed
 
--- 
-Bean
+Ok, I finally got my hardware and was able to test grub2 on a real  
+software RAID.
+Apparently I found yet another problem with the lvm code. This yields  
+to either complete segfaults with all the grub tools,
+or an instant reboot if the lvm module is loaded at boot time.
+
+What is happening exactly.
+
+Setup:
+
+LVM on a RAID-5 software raid with a 1.0 superblock. The 1.0  
+superblock is crucial here.
+
+Problem:
+
+The lvm module iterates over every disk. It also checks the raw RAID  
+partitions. Now in my case it does find part of the LVM2 header  
+(GRUB_LVM_FMTT_MAGIC,...) see disk/lvmc:286. But apparently this is  
+only part of the information, the rest is scattered over the other  
+RAID disks. So we have the header but the rest of the metadata is  
+garbage. The code does not check for this and SEGFAULTS in line 311  
+grub_memcpy since p is just FUBAR in this case.
+
+The following patch fixes this for me but as you can see there must  
+be a better way to check for this case.
+
+
+Index: disk/lvm.c
+===================================================================
+RCS file: /sources/grub/grub2/disk/lvm.c,v
+retrieving revision 1.6
+diff -u -r1.6 lvm.c
+--- disk/lvm.c  9 Feb 2008 10:49:29 -0000 1.6
++++ disk/lvm.c  2 Mar 2008 08:41:01 -0000
+@@ -295,6 +295,10 @@
+    rlocn = mdah->raw_locns;
+    p = q = metadatabuf + grub_le_to_cpu64 (rlocn->offset);
+
++  /* FIXME find a better way to detect broken LVM metadata */
++  if (!grub_strstr(q, "id = \""))
++    goto fail;
++
+    while (*q != ' ')
+      q++;
+
+
+--Apple-Mail-1-654437335
+Content-Transfer-Encoding: base64
+Content-Type: application/pkcs7-signature;
+	name=smime.p7s
+Content-Disposition: attachment;
+	filename=smime.p7s
+
+MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIIGIzCCAtww
+ggJFoAMCAQICEBd4Zp9b22liUjK/V/e8ZTUwDQYJKoZIhvcNAQEFBQAwYjELMAkGA1UEBhMCWkEx
+JTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQ
+ZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBMB4XDTA3MTAzMTE2MDMwMVoXDTA4MTAzMDE2MDMw
+MVowQzEfMB0GA1UEAxMWVGhhd3RlIEZyZWVtYWlsIE1lbWJlcjEgMB4GCSqGSIb3DQEJARYRbWlr
+ZUBpdC1sb29wcy5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQC/D9ePLG2ZNk/Z
+NXTRfUq7Rs+3k5M/nqmZ8riQYRnt8sCTj6o/fPS4qjaDf9jRfgbxViROiShFWMoBNJkKg91doJFk
+FYdive8ujFfKpPR6FVGu8rN/sHUZM/gowZUcqDyIMAJVr7iiWhQYxP3U4hmprJsmUaGkjBU37Bcw
+vJnEZ4gDCgYiZLiHUACDDfsl2xl5r6XvtXV9TsjWA3eQSeju68nQFP0PjFU+UtYfr3z1nFMJpuzE
+xStjCEZ+EkYBOHK+RmBaOLEfF2Rq8175oaX5ScotY61s7wjADYesS//bvdcZ11jf/R+UCE90p8iC
+Y1TjqqRv+zMc+VpyfG1dt9ELAgMBAAGjLjAsMBwGA1UdEQQVMBOBEW1pa2VAaXQtbG9vcHMuY29t
+MAwGA1UdEwEB/wQCMAAwDQYJKoZIhvcNAQEFBQADgYEAgVh3S3v4j1ydxqgc/DWXcO5RRnyfLTjU
+bJwYwTdaQVuykeXrT+2ITDIpOpVEqZ7xV/N9aKMM/izyQ8oMvw/J13TUm1N77kNCp5jYy1S+Ntuz
+bCdOdFVA5tFVn/nMfmK1Is6NjK+0GmryYPEpn8vaP9ZGy57wCpKZrwmytgm3oPQwggM/MIICqKAD
+AgECAgENMA0GCSqGSIb3DQEBBQUAMIHRMQswCQYDVQQGEwJaQTEVMBMGA1UECBMMV2VzdGVybiBD
+YXBlMRIwEAYDVQQHEwlDYXBlIFRvd24xGjAYBgNVBAoTEVRoYXd0ZSBDb25zdWx0aW5nMSgwJgYD
+VQQLEx9DZXJ0aWZpY2F0aW9uIFNlcnZpY2VzIERpdmlzaW9uMSQwIgYDVQQDExtUaGF3dGUgUGVy
+c29uYWwgRnJlZW1haWwgQ0ExKzApBgkqhkiG9w0BCQEWHHBlcnNvbmFsLWZyZWVtYWlsQHRoYXd0
+ZS5jb20wHhcNMDMwNzE3MDAwMDAwWhcNMTMwNzE2MjM1OTU5WjBiMQswCQYDVQQGEwJaQTElMCMG
+A1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBlcnNv
+bmFsIEZyZWVtYWlsIElzc3VpbmcgQ0EwgZ8wDQYJKoZIhvcNAQEBBQADgY0AMIGJAoGBAMSmPFVz
+VftOucqZWh5owHUEcJ3f6f+jHuy9zfVb8hp2vX8MOmHyv1HOAdTlUAow1wJjWiyJFXCO3cnwK4Va
+qj9xVsuvPAsH5/EfkTYkKhPPK9Xzgnc9A74r/rsYPge/QIACZNenprufZdHFKlSFD0gEf6e20Txh
+BEAeZBlyYLf7AgMBAAGjgZQwgZEwEgYDVR0TAQH/BAgwBgEB/wIBADBDBgNVHR8EPDA6MDigNqA0
+hjJodHRwOi8vY3JsLnRoYXd0ZS5jb20vVGhhd3RlUGVyc29uYWxGcmVlbWFpbENBLmNybDALBgNV
+HQ8EBAMCAQYwKQYDVR0RBCIwIKQeMBwxGjAYBgNVBAMTEVByaXZhdGVMYWJlbDItMTM4MA0GCSqG
+SIb3DQEBBQUAA4GBAEiM0VCD6gsuzA2jZqxnD3+vrL7CF6FDlpSdf0whuPg2H6otnzYvwPQcUCCT
+cDz9reFhYsPZOhl+hLGZGwDFGguCdJ4lUJRix9sncVcljd2pnDmOjCBPZV+V2vf3h9bGCE6u9uo0
+5RAaWzVNd+NWIXiC3CEZNd4ksdMdRv9dX2VPMYIDEDCCAwwCAQEwdjBiMQswCQYDVQQGEwJaQTEl
+MCMGA1UEChMcVGhhd3RlIENvbnN1bHRpbmcgKFB0eSkgTHRkLjEsMCoGA1UEAxMjVGhhd3RlIFBl
+cnNvbmFsIEZyZWVtYWlsIElzc3VpbmcgQ0ECEBd4Zp9b22liUjK/V/e8ZTUwCQYFKw4DAhoFAKCC
+AW8wGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0BCQUxDxcNMDgwMzAyMDg0MzQw
+WjAjBgkqhkiG9w0BCQQxFgQUIzuk4DKM+uQmcsO4c2aBMHiPWlUwgYUGCSsGAQQBgjcQBDF4MHYw
+YjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBDb25zdWx0aW5nIChQdHkpIEx0ZC4xLDAq
+BgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJc3N1aW5nIENBAhAXeGafW9tpYlIyv1f3
+vGU1MIGHBgsqhkiG9w0BCRACCzF4oHYwYjELMAkGA1UEBhMCWkExJTAjBgNVBAoTHFRoYXd0ZSBD
+b25zdWx0aW5nIChQdHkpIEx0ZC4xLDAqBgNVBAMTI1RoYXd0ZSBQZXJzb25hbCBGcmVlbWFpbCBJ
+c3N1aW5nIENBAhAXeGafW9tpYlIyv1f3vGU1MA0GCSqGSIb3DQEBAQUABIIBADyDCOS1N9+kbC+r
+9UOqhZuCEnRZmweAiizxGaywTxCcz2BtautumD9CZ4IyF2VX+MLaVkEVj1rPHeXEmPgqd5gtdE0S
+HjYUAoA9on/CQRirl4w3l4cb3+1bNk/oDtgIIc8H+brXqvVH+FV0n8xfhvPWP46J37DdvTQjU5AM
+qIFWJMrSJazBHHLV5l3pyfvM6Bwej02TLk3AKxvlCUfLYCFaqj6whndhVRwWfKJgU2HCWYicR0Ok
+82IXeaSb+xQjxJtXBJdrK5M58gtDHOB0BRl9ZHUva+RW6iAj3TdL1sEyYTd+FtZGooTb/Ho0gnDH
+Cf1gE3lWacXALfV6yAuYjvIAAAAAAAA=
+
+--Apple-Mail-1-654437335--
 
 
