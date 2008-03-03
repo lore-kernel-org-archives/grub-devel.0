@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JWHit-0005R2-Dz
-	for mharc-grub-devel@gnu.org; Mon, 03 Mar 2008 15:57:23 -0500
+	id 1JWHmK-0002Kl-IV
+	for mharc-grub-devel@gnu.org; Mon, 03 Mar 2008 16:00:56 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JWHir-0005Nb-B5
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 15:57:21 -0500
+	id 1JWHmI-0002I5-Jt
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 16:00:54 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JWHip-0005L5-Sb
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 15:57:20 -0500
+	id 1JWHmG-0002HC-Rj
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 16:00:54 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JWHip-0005Ks-EN
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 15:57:19 -0500
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JWHmG-0002H6-MD
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 16:00:52 -0500
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JWHio-00027x-LP
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 15:57:18 -0500
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JWHmG-0002gf-0h
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 16:00:52 -0500
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JWHic-0001Lx-LV
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 21:57:07 +0100
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JWHmC-0001M8-Gf
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 22:00:50 +0100
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JWHgv-0005wc-M4
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 21:55:21 +0100
-Date: Mon, 3 Mar 2008 21:55:21 +0100
+	(envelope-from <rmh@aybabtu.com>) id 1JWHkF-0005y8-FX
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 21:58:47 +0100
+Date: Mon, 3 Mar 2008 21:58:47 +0100
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080303205521.GB22431@thorin>
-References: <ca0f59980802242255w2189d241s4d317522121f8f48@mail.gmail.com>
-	<ca0f59980802280814w2eb2c57h3c7129ddf458e12a@mail.gmail.com>
-	<20080228165859.GA26926@thorin>
-	<200802282329.14736.okuji@enbug.org>
-	<ca0f59980803020010v2ee0bacey29182774bdc4de2b@mail.gmail.com>
+Message-ID: <20080303205847.GC22431@thorin>
+References: <20080224152237.GB25984@thorin> <47C28F0D.7090703@leat.rub.de>
+	<20080225142009.GJ14597@thorin> <47C66239.9020709@leat.rub.de>
+	<20080228101000.GA350@thorin> <47C68CBD.8020601@leat.rub.de>
+	<20080228104156.GJ350@thorin> <47C69F1D.9090405@leat.rub.de>
+	<20080228170738.GB26926@thorin> <47C80CA9.9020000@leat.rub.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980803020010v2ee0bacey29182774bdc4de2b@mail.gmail.com>
+In-Reply-To: <47C80CA9.9020000@leat.rub.de>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -42,7 +42,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Handling command line option for core.img and g2ldr
+Subject: Re: [NEW PATCH] Add option to grub-probe to accept system devices
+	as arguments
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,15 +56,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Mar 2008 20:57:21 -0000
+X-List-Received-Date: Mon, 03 Mar 2008 21:00:54 -0000
 
-On Sun, Mar 02, 2008 at 04:10:35PM +0800, Bean wrote:
-> Hi,
+On Fri, Feb 29, 2008 at 02:46:17PM +0100, Fabian Greffrath wrote:
+> Robert Millan schrieb:
+> >Better do this like it's done in other scripts (check grub-install).  Not 
+> >sure
+> >why, I guess it's more portable that way...
 > 
-> Perhaps i can check in the part that sets boot device for multiboot
-> loader first.
+> Ah, now I know what you ment. However, I cannot really see the 
+> advantage in
+> 
+>  grub_probe=${sbindir}/`echo grub-probe | sed ${transform}`
+> 
+> with ${transform}="s,x,x,".
+> 
+> I rather reads like WTF to me... ;)
 
-I think we all agree that this part is desirable :-)
+Maybe Okuji knows... ;-)
+
+> BTW, in another mail from 4 Feb you asked my if the
+> "echo ... | cut ..." mess in my script could be simplified with the
+> "echo ... | read ..." feature. I am sorry, but the answer is "no".
+> 
+> This is because read will run in a separate process and cannot set the 
+> variables in the parent shell, see 
+> <http://www.unixguide.net/unix/bash/E4.shtml>.
+
+Ok no big deal.
 
 -- 
 Robert Millan
