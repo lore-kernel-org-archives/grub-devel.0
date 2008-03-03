@@ -1,49 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JWHu3-0001L3-1w
-	for mharc-grub-devel@gnu.org; Mon, 03 Mar 2008 16:08:55 -0500
+	id 1JWIry-0001n5-6u
+	for mharc-grub-devel@gnu.org; Mon, 03 Mar 2008 17:10:50 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JWHu2-0001KV-8U
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 16:08:54 -0500
+	id 1JWIrv-0001hF-Km
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 17:10:47 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JWHtz-0001IY-U5
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 16:08:53 -0500
+	id 1JWIrs-0001Zj-9O
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 17:10:46 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JWHtz-0001IG-JX
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 16:08:51 -0500
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JWHtz-0004Ay-40
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 16:08:51 -0500
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JWHtw-0001Mh-8d
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 22:08:49 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JWHs8-00061o-Ka
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 22:06:56 +0100
-Date: Mon, 3 Mar 2008 22:06:56 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080303210656.GD22431@thorin>
-References: <20080224152237.GB25984@thorin> <47C28F0D.7090703@leat.rub.de>
-	<20080225142009.GJ14597@thorin> <47C66239.9020709@leat.rub.de>
-	<20080228101000.GA350@thorin> <47C68CBD.8020601@leat.rub.de>
-	<20080228104156.GJ350@thorin> <47C69F1D.9090405@leat.rub.de>
-	<20080228170738.GB26926@thorin> <47C7C349.6040303@leat.rub.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JWIrs-0001ZX-33
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 17:10:44 -0500
+Received: from mailout04.sul.t-online.de ([194.25.134.18]
+	helo=mailout04.sul.t-online.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1JWIrr-0001Kp-Op
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 17:10:44 -0500
+Received: from fwd32.aul.t-online.de by mailout04.sul.t-online.com with smtp 
+	id 1JWIrq-0001yW-01; Mon, 03 Mar 2008 23:10:42 +0100
+Received: from [10.3.2.2]
+	(GcHOcvZbwhhool+zaD6f+BSurrdF1gVfEgj-L2sgcu0tPfZ1vkjiaT+IyntFLHUQ4J@[217.235.219.185])
+	by fwd32.aul.t-online.de
+	with esmtp id 1JWIrd-1K6kQC0; Mon, 3 Mar 2008 23:10:29 +0100
+Message-ID: <47CC7757.9070103@t-online.de>
+Date: Mon, 03 Mar 2008 23:10:31 +0100
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <47C7C349.6040303@leat.rub.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [NEW PATCH] Add option to grub-probe to accept system devices
-	as arguments
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080208231411.GC17287@thorin>
+	<47ACE69B.7070101@t-online.de>	<47ADDD07.3080203@t-online.de>
+	<20080209215923.GA25086@thorin>	<1202598270.2418.6.camel@dv>
+	<47AEFF8C.6090505@t-online.de>	<20080210151412.GA7404@thorin>
+	<47B61311.90005@t-online.de>	<20080217133107.GA15576@thorin>
+	<47C9C512.4090009@t-online.de> <20080303204619.GA22431@thorin>
+In-Reply-To: <20080303204619.GA22431@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: GcHOcvZbwhhool+zaD6f+BSurrdF1gVfEgj-L2sgcu0tPfZ1vkjiaT+IyntFLHUQ4J
+X-TOI-MSGID: da8f63d6-ed04-4f84-82f5-a5b30b521d14
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Create floppy emulation boot CD with grub-mkimage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,59 +53,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Mar 2008 21:08:54 -0000
+X-List-Received-Date: Mon, 03 Mar 2008 22:10:48 -0000
 
-On Fri, Feb 29, 2008 at 09:33:13AM +0100, Fabian Greffrath wrote:
-> >For this one, I think it'd be much better to rework 10_hurd so that code is
-> >shared, rather than duplicating the whole blurb.
-> 
-> Yes, we could source out the complete linux/hurd kernel-adding blurbs 
-> into an external shell library that is shared with 10_* and 30_os-prober.
-> 
-> However, please don't forget these are two different things. 10_* look 
-> on / and /boot, while os-prober looks on all *other* partitions.
+Robert Millan wrote:
+> On Sat, Mar 01, 2008 at 10:05:22PM +0100, Christian Franke wrote:
+>   
+> ...
+>> --- grub2.orig/util/i386/pc/grub-mkrescue.in	2008-02-09 14:02:56.057039500 +0100
+>> +++ grub2/util/i386/pc/grub-mkrescue.in	2008-03-01 21:52:23.493466900 +0100
+>> @@ -46,6 +46,7 @@
+>>    --pkglibdir=DIR         use images from directory DIR instead of ${pkglibdir}
+>>    --grub-mkimage=FILE     use FILE as grub-mkimage
+>>    --image-type=TYPE       select floppy or cdrom (default)
+>> +  --emulation=TYPE        select boot emulation type floppy or none (default)
+>>     
+>
+> Uhm maybe it'd be better to mention what the emulation is for.  As it is, user
+> might wonder what is the appropiate --emulation value for --image-type=floppy,
+> or even why --emulation=floppy doesn't produce floppy images.
+>
+> What do you think?
+>
+>   
 
-For 10_linux it isn't that important since the boot parameters are so small,
-it's 10_hurd that has more reusable stuff (that big blurb).
+OK, e.g.
 
-> >Do you plan to do that later?
-> 
-> Not a concrete plan yet, However, we should first get thinks *working* 
-> before we care about cosmetics, IMHO. ;)
+. --emulation=TYPE        select El Torito boot emulation type floppy
+.                         or none (default) (cdrom only)
 
-In that case maybe it's better to leave Hurd support for later, than
-duplicating the whole thing.
 
-> >Maybe it's better to echo something here, otherwise it gives the impression
-> >OS FooBar was just detected and properly added.
-> 
-> Definitely. I'll add a short warning message.
-> 
-> Furthermore, I am going to modify the script to immediately 'exit 0' 
-> if it turns out it misses the tools required to update the boot menu 
-> (i.e. os-prober, linux-boot-prober, grub-probe (>= 20080228)). These 
-> tests are spread all over the script at the moment.
+Or with the help syntax used by the grub binaries:
 
-Ok.
+. --emulation=(floppy|none) select El Torito boot emulation type (cdrom 
+only)
+.                           [default=none]
 
-> PS: Shouldn't 30_os-prober be an upstream feature of os-prober?!
 
-Not sure about that.  My initial intention was that in general one could plug
-in scripts from other system components, but often the code in them depends on
-many update-grub interfaces which makes it likely to break if something is
-changed.
+Christian
 
-For now only very simple add-ons exist (memtest86, invaders...).  But this
-one will probably end up being more intermangled with other GRUB parts (see
-that we're already discussing how to reduce code duplication with 10_hurd).
-
-I'd suggest putting it in GRUB, at least for now, if that is fine with you.
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
 
 
