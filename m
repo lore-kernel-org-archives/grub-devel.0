@@ -1,39 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JWW9w-0004Tr-3p
-	for mharc-grub-devel@gnu.org; Tue, 04 Mar 2008 07:22:16 -0500
+	id 1JWZOq-0000WE-Rn
+	for mharc-grub-devel@gnu.org; Tue, 04 Mar 2008 10:49:52 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JWW9t-0004Sq-36
-	for grub-devel@gnu.org; Tue, 04 Mar 2008 07:22:13 -0500
+	id 1JWZOn-0000VG-Sv
+	for grub-devel@gnu.org; Tue, 04 Mar 2008 10:49:49 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JWW9p-0004Rk-KQ
-	for grub-devel@gnu.org; Tue, 04 Mar 2008 07:22:12 -0500
+	id 1JWZOm-0000UR-05
+	for grub-devel@gnu.org; Tue, 04 Mar 2008 10:49:49 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JWW9p-0004Rh-HK
-	for grub-devel@gnu.org; Tue, 04 Mar 2008 07:22:09 -0500
-Received: from ti-out-0910.google.com ([209.85.142.191])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kalamatee@gmail.com>) id 1JWW9p-00052v-5e
-	for grub-devel@gnu.org; Tue, 04 Mar 2008 07:22:09 -0500
-Received: by ti-out-0910.google.com with SMTP id a20so971425tia.10
-	for <grub-devel@gnu.org>; Tue, 04 Mar 2008 04:22:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=qZI4pPkg8F6lruTEQRjDvDvZTxhfgyRRpjVrxKenD/U=;
-	b=fRPDT99hjNrbKQSvuJ9IttP+v5h3PBdt7qCMJHFfNiTqrKeWQVB+byCtuNjAjOoTR44c3Zws5bulTxKXOhgX1mZyDumxAV1g9APx9OZOK3JW1CNSZoXziT5QshRJ7R8ZMOsi5wGmYRkcjkpq40GE74VQmDcapygQ5htkzxQU4UI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=rHT7U+xhUyzPDwf2cIsffxIWPllw/25A2BBBNhdx/p8FeEsJvhcOiuYamPURVEJRWQsEybInKaBL9PUxexdC1oVXlUPVncSoA06h5Xn+i/dtaaP0uA4ccpU3uSp2+c+tNkzJ/GHOfdQSqJ4VXyoEAbPl2fdFaEsRNQQ5dLN+Kew=
-Received: by 10.150.200.8 with SMTP id x8mr448846ybf.80.1204633325207;
-	Tue, 04 Mar 2008 04:22:05 -0800 (PST)
-Received: by 10.70.16.20 with HTTP; Tue, 4 Mar 2008 04:22:05 -0800 (PST)
-Message-ID: <5cc84b460803040422m650f23cbkd09e8a2f7702bae7@mail.gmail.com>
-Date: Tue, 4 Mar 2008 12:22:05 +0000
-From: Kalamatee <kalamatee@gmail.com>
-To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_284_33485976.1204633325210"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JWZOl-0000UF-NA
+	for grub-devel@gnu.org; Tue, 04 Mar 2008 10:49:47 -0500
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JWZOl-0003ie-8y
+	for grub-devel@gnu.org; Tue, 04 Mar 2008 10:49:47 -0500
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 04 Mar 2008 10:49:46 -0500
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id C7E39619058
+	for <grub-devel@gnu.org>; Tue,  4 Mar 2008 10:49:45 -0500 (EST)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <5cc84b460803040422m650f23cbkd09e8a2f7702bae7@mail.gmail.com>
+References: <5cc84b460803040422m650f23cbkd09e8a2f7702bae7@mail.gmail.com>
+Content-Type: text/plain
+Date: Tue, 04 Mar 2008 10:49:44 -0500
+Message-Id: <1204645784.27739.14.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: eltorito support ..
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,59 +45,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Mar 2008 12:22:14 -0000
+X-List-Received-Date: Tue, 04 Mar 2008 15:49:50 -0000
 
-------=_Part_284_33485976.1204633325210
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Tue, 2008-03-04 at 12:22 +0000, Kalamatee wrote: 
+> >Im not having much joy testing the eltorito support ATM.
+>  
+> >Ive made the image using grub-mkimage, then used cat to merge the
+> cdboot.img with the core file generated >using grub-mkimage, and
+> generated an iso with this file but when trying to boot it the
+> following is displayed ..
+>  
+> >http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action="">
+> >Any ideas?
+>  
+> Oops... gmails reply broke the link I was meaning to show... this is
+> the correct screenshot of what happens..
+>  
+> http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action=view&current=x86_64-grub2cd.jpg
 
- >Im not having much joy testing the eltorito support ATM.
+It's possible that you have hit the same problem I encountered a while
+ago.  gensymlist.sh doesn't have protection against compiler errors.
+So, if you set CC to something with a space, like "gcc -Dfoo", it will
+fail silently but produce symlist.c without any symbols, that would
+still be a valid C file.
 
->Ive made the image using grub-mkimage, then used cat to merge the
-cdboot.img with the core file generated >using grub-mkimage, and generated
-an iso with this file but when trying to boot it the following is displayed
-..
+The bug is still there.
 
- >http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action="">
->Any ideas?
+./configure CC="gcc -Dfoo"
+make
+./grub-mkrescue --grub-mkimage=./grub-mkimage --pkglibdir=. grub.iso
+qemu -cdrom grub.iso
 
-Oops... gmails reply broke the link I was meaning to show... this is the
-correct screenshot of what happens..
+The error message is just like yours.  symlist.c has an empty symbol
+table: 
 
-http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action=view&current=x86_64-grub2cd.jpg
+static struct symtab tab[] =
+  {
+    {0, 0}
+  };
 
-As you can see, it attempts to boot (the "welcome to grub" displays) but it
-cant find one of the biosdisk funcs.
+Sorry, I should have reported it earlier.  
 
-I created the core image using biosdisk and iso9660 the same as in
-grub-mkrescue.
+The right fix would be to ensure that symlist.c would be invalid if the
+compiler fails, to protect compiler arguments, to capture compiler
+errors in gensymlist.sh and to recognize gensymlist.sh failure in the
+makefile.  We have several layers of protection failing here.
 
-------=_Part_284_33485976.1204633325210
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-<div>
-<div>
-<div>&gt;Im not having much joy testing the eltorito support ATM.</div>
-<div>&nbsp;</div>
-<div>&gt;Ive made the image using grub-mkimage, then used cat to merge the cdboot.img with the core file generated &gt;using grub-mkimage, and generated an iso with this file but when trying to boot it the following is displayed ..</div>
-
-<div>&nbsp;</div>
-<div>
-<div>&gt;<a href="http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action=&quot;&quot;&gt;">http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action=&quot;&quot;&gt;</a></div>
-<div>&gt;Any ideas?</div></div></div></div>
-<div>&nbsp;</div>
-<div>Oops... gmails reply broke the link I was meaning to show... this is the correct screenshot of what happens..</div>
-<div>&nbsp;</div>
-<div><a href="http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action=view&amp;current=x86_64-grub2cd.jpg">http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action=view&amp;current=x86_64-grub2cd.jpg</a></div>
-
-<div>&nbsp;</div>
-<div>As you can see, it attempts to boot (the &quot;welcome to grub&quot; displays) but it cant find one of the biosdisk funcs.</div>
-<div>&nbsp;</div>
-<div>I created the core image using biosdisk and iso9660 the same as in grub-mkrescue.</div>
-
-------=_Part_284_33485976.1204633325210--
+-- 
+Regards,
+Pavel Roskin
 
 
