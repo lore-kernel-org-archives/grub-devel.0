@@ -1,42 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JWMPc-0001gv-55
-	for mharc-grub-devel@gnu.org; Mon, 03 Mar 2008 20:57:48 -0500
+	id 1JWMcZ-0001p4-Jp
+	for mharc-grub-devel@gnu.org; Mon, 03 Mar 2008 21:11:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JWMPa-0001fZ-D7
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 20:57:46 -0500
+	id 1JWMcX-0001oI-AM
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 21:11:09 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JWMPY-0001dO-PZ
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 20:57:46 -0500
+	id 1JWMcV-0001na-R9
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 21:11:08 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JWMPY-0001d1-JU
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 20:57:44 -0500
-Received: from wx-out-0506.google.com ([66.249.82.237])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JWMcV-0001nT-In
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 21:11:07 -0500
+Received: from hs-out-0708.google.com ([64.233.178.247])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kalamatee@gmail.com>) id 1JWMPY-0001TA-5E
-	for grub-devel@gnu.org; Mon, 03 Mar 2008 20:57:44 -0500
-Received: by wx-out-0506.google.com with SMTP id s7so532402wxc.24
-	for <grub-devel@gnu.org>; Mon, 03 Mar 2008 17:57:42 -0800 (PST)
+	(envelope-from <kalamatee@gmail.com>) id 1JWMcV-0004Ms-2a
+	for grub-devel@gnu.org; Mon, 03 Mar 2008 21:11:07 -0500
+Received: by hs-out-0708.google.com with SMTP id 55so287189hsc.10
+	for <grub-devel@gnu.org>; Mon, 03 Mar 2008 18:11:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	bh=IUdpXpOE0nb5ViYdGqFibUvfkAQipNaKqC5ZWPJfSR4=;
-	b=IWFiJTMhFcxfMnDLx/A2xi2WVsa1MnxcHE8ZBSQwmgxxZTt1AoDOjylDsNSGI7fDrLJ0LqGXykSdbfGeIHPYehvDlDJ29xzgpisGCD1DuLgjB3o4uhPEY4cUjk7AF+OcAYJsNoXn1+hW/14ZkCYF+Cn4VS5CenCUg8wT/yPMAcM=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=a5R0yBFzxPUxViv/y08h90p18cKssBGmMHez/RQWj94=;
+	b=GEVJ/mPH7HuL9TiaOSkP266Gfa+uT85c39VR1UIb/NDyWdlNN+A5JTZ5hpx5GMRdTBmmqQ2+ay1ocnPDbKCvmWcWbHVFwgV7AKA4foW2jBeu540bAPrF+Eypm5W/q2JQsVujGD/d4zGxwrZVRBqax/pY2URjBh2+BkZ+sVuTQ8o=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:references;
-	b=wzS5l0nzsfKWqkq6b/sYILlDnIu7aDatmyy+l5M1KXzchvEHTLaQtwLAm/fgzW18kOEqMM38KEtQFpAiYgUc+s4H0EnpzyckrSIJ6bjAHIK0e5hj5Xo7A9odL9otLXzUdJV/jRS4EquMk0NLvRlzwitJnRlUQUUHY1wxUK6iX/c=
-Received: by 10.100.202.9 with SMTP id z9mr781272anf.115.1204595861720;
-	Mon, 03 Mar 2008 17:57:41 -0800 (PST)
-Received: by 10.70.16.20 with HTTP; Mon, 3 Mar 2008 17:57:41 -0800 (PST)
-Message-ID: <5cc84b460803031757u70e7d967ve550969c438b91bf@mail.gmail.com>
-Date: Tue, 4 Mar 2008 01:57:41 +0000
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=mduwbG1qK1+RljjZC2e3GxF4f67m98/9pRvQbuweLwV9vNV9r7eRvFKpIfZEDxrmdd8/NMB15pYln8RLh/iOXXlKS9smmCkAQGjezD/FUqkFg73z7Jj3u4WvcKf6CDGPpc+BLwxnZCI+DSRf7zvk6kxyDXTGw+wv7cjV5TYlqLk=
+Received: by 10.100.134.10 with SMTP id h10mr880183and.8.1204596666078;
+	Mon, 03 Mar 2008 18:11:06 -0800 (PST)
+Received: by 10.70.16.20 with HTTP; Mon, 3 Mar 2008 18:11:06 -0800 (PST)
+Message-ID: <5cc84b460803031811i41a8702chc5159133e9c6f5d3@mail.gmail.com>
+Date: Tue, 4 Mar 2008 02:11:06 +0000
 From: Kalamatee <kalamatee@gmail.com>
 To: grub-devel@gnu.org
-In-Reply-To: <5cc84b460801281910v5fb8ac79pda9491c57b5cc585@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: multipart/alternative; 
-	boundary="----=_Part_15129_2642194.1204595861730"
-References: <5cc84b460801281910v5fb8ac79pda9491c57b5cc585@mail.gmail.com>
+	boundary="----=_Part_15152_2240308.1204596666080"
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: eltorito support ..
+Subject: Re: [PATCH] Create floppy emulation boot CD with grub-mkimage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,42 +47,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Mar 2008 01:57:46 -0000
+X-List-Received-Date: Tue, 04 Mar 2008 02:11:09 -0000
 
-------=_Part_15129_2642194.1204595861730
+------=_Part_15152_2240308.1204596666080
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
- Im not having much joy testing the eltorito support ATM.
+>>* *>* OK, e.g.*
+>>* *
+>>* . --emulation=TYPE        select El Torito boot emulation type floppy*
+>>* .                         or none (default) (cdrom only)*
+>>* *
+>>* *
+>>* Or with the help syntax used by the grub binaries:*
+>>* *
+>>* . --emulation=(floppy|none) select El Torito boot emulation type (cdrom
+*
+>>* only)*
+>>* .                           [default=none]*
 
-Ive made the image using grub-mkimage, then used cat to merge the
-cdboot.imgwith the core file generated using grub-mkimage, and
-generated an iso with
-this file but when trying to boot it the following is displayed ..
+>I don't mind either way.  Anyone else does?
 
+Doesnt "El Torito" mean using no emulation?
 
-http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action=view&current=x86_64-grub2cd.jpg
+if so id word it differently since it is confusing otherwise...
 
-Any ideas?
+*--emulation=(floppy|eltorito)   if '--image-type=cdrom', this specifies the
+method used to boot **[default=eltorito]*
 
-------=_Part_15129_2642194.1204595861730
+------=_Part_15152_2240308.1204596666080
 Content-Type: text/html; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-<div>
-<div>Im not having much joy testing the eltorito support ATM.</div>
+<div>&gt;&gt;<i> </i>&gt;<i> OK, e.g.</i><br>&gt;&gt;<i> </i><br>&gt;&gt;<i> . --emulation=TYPE&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; select El Torito boot emulation type floppy</i><br>&gt;&gt;<i> .&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; or none (default) (cdrom only)</i><br>
+&gt;&gt;<i> </i><br>&gt;&gt;<i> </i><br>&gt;&gt;<i> Or with the help syntax used by the grub binaries:</i><br>&gt;&gt;<i> </i><br>&gt;&gt;<i> . --emulation=(floppy|none) select El Torito boot emulation type (cdrom </i><br>
+&gt;&gt;<i> only)</i><br>&gt;&gt;<i> .&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [default=none]</i><br><br>&gt;I don&#39;t mind either way.&nbsp; Anyone else does?<br><br>Doesnt&nbsp;&quot;El Torito&quot; mean using no emulation?</div>
 <div>&nbsp;</div>
-<div>Ive made the image using grub-mkimage, then used cat to merge the cdboot.img with the core file generated using grub-mkimage, and generated an iso with this file but when trying to boot it the following is displayed ..</div>
-
+<div>if so id word it differently since it is confusing otherwise...</div>
 <div>&nbsp;</div>
-<div>
-<div><a href="http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action=view&amp;current=x86_64-grub2cd.jpg">http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action=view&amp;current=x86_64-grub2cd.jpg</a></div>
+<div><i>--emulation=(floppy|eltorito)&nbsp;&nbsp; if &#39;<em>--image-type=cdrom&#39;, this specifies the method used to boot&nbsp;</em></i><i>[default=eltorito]</i></div>
 
-<div>&nbsp;</div>
-<div>Any ideas?</div></div></div>
-
-------=_Part_15129_2642194.1204595861730--
+------=_Part_15152_2240308.1204596666080--
 
 
