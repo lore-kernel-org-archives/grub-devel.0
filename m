@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JWZOq-0000WE-Rn
-	for mharc-grub-devel@gnu.org; Tue, 04 Mar 2008 10:49:52 -0500
+	id 1JWjSN-0004lJ-40
+	for mharc-grub-devel@gnu.org; Tue, 04 Mar 2008 21:34:11 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JWZOn-0000VG-Sv
-	for grub-devel@gnu.org; Tue, 04 Mar 2008 10:49:49 -0500
+	id 1JWjSK-0004kA-3y
+	for grub-devel@gnu.org; Tue, 04 Mar 2008 21:34:08 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JWZOm-0000UR-05
-	for grub-devel@gnu.org; Tue, 04 Mar 2008 10:49:49 -0500
+	id 1JWjSH-0004j6-Du
+	for grub-devel@gnu.org; Tue, 04 Mar 2008 21:34:07 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JWZOl-0000UF-NA
-	for grub-devel@gnu.org; Tue, 04 Mar 2008 10:49:47 -0500
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JWZOl-0003ie-8y
-	for grub-devel@gnu.org; Tue, 04 Mar 2008 10:49:47 -0500
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 04 Mar 2008 10:49:46 -0500
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id C7E39619058
-	for <grub-devel@gnu.org>; Tue,  4 Mar 2008 10:49:45 -0500 (EST)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <5cc84b460803040422m650f23cbkd09e8a2f7702bae7@mail.gmail.com>
-References: <5cc84b460803040422m650f23cbkd09e8a2f7702bae7@mail.gmail.com>
-Content-Type: text/plain
-Date: Tue, 04 Mar 2008 10:49:44 -0500
-Message-Id: <1204645784.27739.14.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-1.fc8) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JWjSH-0004ix-7p
+	for grub-devel@gnu.org; Tue, 04 Mar 2008 21:34:05 -0500
+Received: from ti-out-0910.google.com ([209.85.142.187])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <kalamatee@gmail.com>) id 1JWjSG-0004US-MM
+	for grub-devel@gnu.org; Tue, 04 Mar 2008 21:34:05 -0500
+Received: by ti-out-0910.google.com with SMTP id a20so1573114tia.10
+	for <grub-devel@gnu.org>; Tue, 04 Mar 2008 18:34:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=SuHEvBbo9uZ3q1qTUwg7hDgm9cibqQ2T2T5NjC+LJtw=;
+	b=cbqjXb0WNR0j5Moz+zD5KuoN7S7umWW2BrsipOIDL6KZIc3MqgnJe2EbfQVt0joqJib6gQM4Df5HDVlfostVJTB5HGS1WJ8xV7941oWjqxD0xRiQ8cLSnMPWWNdNoJSvjp7a/YS/6RVXa8i/bpYlVlxYIMB4fyhnhEMA3PPyk0I=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=jiO74x+bP2pQl5HbTqyhzCshkT5rPHe5ToZNZReh9eZ/e3aqhB+8PuHQDyUWwg2e4A3XVtO0GS/wP25FnwUt2gaSQeYW+KK8jQ0rIr6IR9ZlcxfYu7X4zxV81MZBTlpqmKT2wwMLogW7uotTlnIQnLOVCXPcJGU4scnldk982Y0=
+Received: by 10.150.195.21 with SMTP id s21mr884088ybf.114.1204684440047;
+	Tue, 04 Mar 2008 18:34:00 -0800 (PST)
+Received: by 10.70.16.20 with HTTP; Tue, 4 Mar 2008 18:33:59 -0800 (PST)
+Message-ID: <5cc84b460803041833w328be3c7x4af3b5808395eee6@mail.gmail.com>
+Date: Wed, 5 Mar 2008 02:34:00 +0000
+From: Kalamatee <kalamatee@gmail.com>
+To: grub-devel@gnu.org
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_3235_26460242.1204684440034"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: eltorito support ..
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,54 +47,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Mar 2008 15:49:50 -0000
+X-List-Received-Date: Wed, 05 Mar 2008 02:34:08 -0000
 
-On Tue, 2008-03-04 at 12:22 +0000, Kalamatee wrote: 
-> >Im not having much joy testing the eltorito support ATM.
->  
-> >Ive made the image using grub-mkimage, then used cat to merge the
-> cdboot.img with the core file generated >using grub-mkimage, and
-> generated an iso with this file but when trying to boot it the
-> following is displayed ..
->  
-> >http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action="">
-> >Any ideas?
->  
-> Oops... gmails reply broke the link I was meaning to show... this is
-> the correct screenshot of what happens..
->  
-> http://s175.photobucket.com/albums/w131/Kalamatee/AROS64/?action=view&current=x86_64-grub2cd.jpg
+------=_Part_3235_26460242.1204684440034
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-It's possible that you have hit the same problem I encountered a while
-ago.  gensymlist.sh doesn't have protection against compiler errors.
-So, if you set CC to something with a space, like "gcc -Dfoo", it will
-fail silently but produce symlist.c without any symbols, that would
-still be a valid C file.
+Pavel Roskin wrote ..
+>Sorry, I should have reported it earlier.
 
-The bug is still there.
+>The right fix would be to ensure that symlist.c would be invalid if the
+>compiler fails, to protect compiler arguments, to capture compiler
+>errors in gensymlist.sh and to recognize gensymlist.sh failure in the
+>makefile.  We have several layers of protection failing here.
 
-./configure CC="gcc -Dfoo"
-make
-./grub-mkrescue --grub-mkimage=./grub-mkimage --pkglibdir=. grub.iso
-qemu -cdrom grub.iso
+Ahh thanks! yes that IS the problem here.
 
-The error message is just like yours.  symlist.c has an empty symbol
-table: 
+Ive worked around it locally and ..
 
-static struct symtab tab[] =
-  {
-    {0, 0}
-  };
+On VmWare LS doesnt list the cd currently - only (fd0) and (hd0)
+- but atleast it boots to the rescue prompt =D
+On Qemu though it seems to be working as expected - thanks for all your
+help.
 
-Sorry, I should have reported it earlier.  
+Ill watch for activity in the repository and see when the vmware cd issue is
+resolved.
 
-The right fix would be to ensure that symlist.c would be invalid if the
-compiler fails, to protect compiler arguments, to capture compiler
-errors in gensymlist.sh and to recognize gensymlist.sh failure in the
-makefile.  We have several layers of protection failing here.
+------=_Part_3235_26460242.1204684440034
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
--- 
-Regards,
-Pavel Roskin
+<div>Pavel Roskin wrote ..</div>
+<div>&gt;Sorry, I should have reported it earlier.&nbsp; <br><br>&gt;The right fix would be to ensure that symlist.c would be invalid if the<br>&gt;compiler fails, to protect compiler arguments, to capture compiler<br>&gt;errors in gensymlist.sh and to recognize gensymlist.sh failure in the<br>
+&gt;makefile.&nbsp; We have several layers of protection failing here.</div>
+<div>&nbsp;</div>
+<div>Ahh thanks! yes that IS the problem here.</div>
+<div>&nbsp;</div>
+<div>Ive worked around it locally and ..</div>
+<div>&nbsp;</div>
+<div>On VmWare LS doesnt list the cd currently - only (fd0) and (hd0) -&nbsp;but&nbsp;atleast it boots to the rescue prompt =D&nbsp;</div>
+<div>On Qemu though it seems to be working as expected - thanks for all your help.<br>&nbsp;</div>
+<div>Ill watch for activity in the repository and see when the vmware cd issue is resolved.</div>
+
+------=_Part_3235_26460242.1204684440034--
 
 
