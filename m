@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JXzOk-00061y-VM
-	for mharc-grub-devel@gnu.org; Sat, 08 Mar 2008 08:47:39 -0500
+	id 1JY0Cu-0000K7-1V
+	for mharc-grub-devel@gnu.org; Sat, 08 Mar 2008 09:39:28 -0500
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JXzOj-00061g-4r
-	for grub-devel@gnu.org; Sat, 08 Mar 2008 08:47:37 -0500
+	id 1JY0Cs-0000I9-97
+	for grub-devel@gnu.org; Sat, 08 Mar 2008 09:39:26 -0500
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JXzOg-00060e-EI
-	for grub-devel@gnu.org; Sat, 08 Mar 2008 08:47:35 -0500
+	id 1JY0Cq-0000Fb-Fx
+	for grub-devel@gnu.org; Sat, 08 Mar 2008 09:39:25 -0500
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JXzOg-00060b-8o
-	for grub-devel@gnu.org; Sat, 08 Mar 2008 08:47:34 -0500
-Received: from smtp-vbr3.xs4all.nl ([194.109.24.23])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JY0Cq-0000FS-59
+	for grub-devel@gnu.org; Sat, 08 Mar 2008 09:39:24 -0500
+Received: from ti-out-0910.google.com ([209.85.142.190])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JXzOf-0003A7-Ip
-	for grub-devel@gnu.org; Sat, 08 Mar 2008 08:47:34 -0500
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id m28DlSGo099599
-	for <grub-devel@gnu.org>; Sat, 8 Mar 2008 14:47:32 +0100 (CET)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1204977538.598.43.camel@msi.lan.chilibi.org>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 08 Mar 2008 14:50:45 +0100
-In-Reply-To: <1204977538.598.43.camel@msi.lan.chilibi.org> (Alain Greppin's
-	message of "Sat, 08 Mar 2008 12:58:58 +0100")
-Message-ID: <873ar1tjd6.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <bean123ch@gmail.com>) id 1JY0Cp-0000Oh-Jz
+	for grub-devel@gnu.org; Sat, 08 Mar 2008 09:39:23 -0500
+Received: by ti-out-0910.google.com with SMTP id a20so680095tia.10
+	for <grub-devel@gnu.org>; Sat, 08 Mar 2008 06:39:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=Z7gYsdbUnZN+H2nHiJXJcLeALjf488SYL4+7d5iZNEE=;
+	b=f9ASyQpeCiwWdypF7bQDfJY7MP+jBr3v/AjPliUYAGvDVBNm8LL+tyv/S56OpIbhuRrLKgdZb7hKHBQtFdXhdcQxdNxIfgZKrVrTY8mHMSVp61fzYH3LpQP0NLNSRG5s0AH+tkOt4Odb+7iq4R7qL6sqIn3T20AxpA4qpmeTvXI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=YF+vtkocs1gc7c5DTJt4IXoyQw9VyoEm6e0P8kZ6Fgf97QUlse1nlPnMYvm8zaw0FVYQPE3XmpcAPZpgk6+AptLHQqgZaBRO2BNEl48LEagcpv1M5ntrnSwWPuIhAubau2wt1YFJbAPKfNSYdo/GHKVOSSVBnNPBymxIJjsIYjY=
+Received: by 10.110.10.11 with SMTP id 11mr736547tij.3.1204987157838;
+	Sat, 08 Mar 2008 06:39:17 -0800 (PST)
+Received: by 10.110.62.19 with HTTP; Sat, 8 Mar 2008 06:39:17 -0800 (PST)
+Message-ID: <ca0f59980803080639t185b16bdo2d097c762cd68aae@mail.gmail.com>
+Date: Sat, 8 Mar 2008 22:39:17 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87bq5ptqss.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: RDB partition tables in AROS
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <200803070011.09384.okuji@enbug.org> <87bq5ptqss.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: summer of code 2008
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,27 +50,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Mar 2008 13:47:37 -0000
+X-List-Received-Date: Sat, 08 Mar 2008 14:39:26 -0000
 
-Alain Greppin <al@chilibi.org> writes:
-
-Hi,
-
-> I'm participating in the AROS project which is an Amiga like system but
-> on PC (some other machines also).
+On Sat, Mar 8, 2008 at 7:10 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> "Yoshinori K. Okuji" <okuji@enbug.org> writes:
 >
-> To allow AROS be installed beside Linux and others, we needed to embed
-> the RDB tables into the PC MBR, and this is the only way for AROS to
-> boot from a PC BIOS.
+>  > FYI, if we want to participate the Google Summer of Code as a part of the GNU
+>  > Project, we must provide information now or soon. The question is not about
+>  > ideas for students, but who wants to be the mentor. If you are willing to do,
+>  > let me know.
 >
-> I've made some changes to GRUB2 to allow this. Can I have access to your
-> source code repository ?
+>  Unfortunately, I cannot be a mentor because I want to participate as a
+>  student.  So most likely you will see an application from me for
+>  networking, USB or whatever ;-)
 
-Please send in a patch(+ChangeLog entry).  How can we accept a patch of which we do not
-know if it is good enough?
+that's great, network support for grub2 is really important.
 
---
-Marco
+maybe i can work on fancy menu or improved scripting engine.
 
+-- 
+Bean
 
 
