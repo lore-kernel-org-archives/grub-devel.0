@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JY5TN-0002wY-Pd
-	for mharc-grub-devel@gnu.org; Sat, 08 Mar 2008 15:16:49 -0500
+	id 1JYJbK-0001aT-Ju
+	for mharc-grub-devel@gnu.org; Sun, 09 Mar 2008 07:21:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JY5TL-0002sX-R6
-	for grub-devel@gnu.org; Sat, 08 Mar 2008 15:16:47 -0500
+	id 1JYJbI-0001aD-SJ
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 07:21:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JY5TK-0002pp-F9
-	for grub-devel@gnu.org; Sat, 08 Mar 2008 15:16:47 -0500
+	id 1JYJbH-0001ZZ-3a
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 07:21:56 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JY5TK-0002pZ-7P
-	for grub-devel@gnu.org; Sat, 08 Mar 2008 15:16:46 -0500
-Received: from wx-out-0506.google.com ([66.249.82.230])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kalamatee@gmail.com>) id 1JY5TK-0002nX-0L
-	for grub-devel@gnu.org; Sat, 08 Mar 2008 15:16:46 -0500
-Received: by wx-out-0506.google.com with SMTP id s7so1119566wxc.24
-	for <grub-devel@gnu.org>; Sat, 08 Mar 2008 12:16:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=ZKvIx7MJeNVUJtsUbwe6vp82ISc8Szthxr0kZ9WVnZY=;
-	b=bdy6z4+TToIvTuFa2wXSkUpqriEM7VeZzs5ruRFpMlqhyGnjYhkubYLIkr1gKT+71j3t4Ym4P0492MMvBTb+Yi2BXfyXSytQdhIWc030BIYxEuKZi2i9U+vAYfGYPVLrZVhNLHpmAmx2OoSFSCToLsmlPCARpcKEXYJuRrhQBYo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=Vl7HQ4DbNWKhYeN+JWl7ntFUR71BkplzhAIFksF6AcWTx6cUWpau6sKZ0GbH/l3B9GW5PzwA2GRjLopx0sVPaDAr2XaqvK9KXN5/OhfupQ9TBXNXarWzOdK4vDY9NDJh/U7jXC3X/HOJh57KNhpM2NzKOVPpt3MhJPlCPznvAIM=
-Received: by 10.70.48.13 with SMTP id v13mr3062895wxv.67.1205007405273;
-	Sat, 08 Mar 2008 12:16:45 -0800 (PST)
-Received: by 10.70.16.20 with HTTP; Sat, 8 Mar 2008 12:16:45 -0800 (PST)
-Message-ID: <5cc84b460803081216j3b95c94ud1345e61cfb0034c@mail.gmail.com>
-Date: Sat, 8 Mar 2008 20:16:45 +0000
-From: Kalamatee <kalamatee@gmail.com>
-To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_15725_30735424.1205007405249"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] cdrom access patch
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JYJbG-0001ZV-WA
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 07:21:55 -0400
+Received: from va27-cr1.mx.dnspark.net ([216.22.50.27])
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <al@chilibi.org>) id 1JYJbG-0002X8-VK
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 07:21:55 -0400
+Received: by va27-cr1.mx.dnspark.net (Postfix, from userid 45)
+	id B1D71F73F1; Sun,  9 Mar 2008 06:21:53 -0500 (CDT)
+Received: from msi.lan.chilibi.org (84-74-219-33.dclient.hispeed.ch
+	[84.74.219.33]) (using TLSv1 with cipher AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by va27-cr1.mx.dnspark.net (Postfix) with ESMTP id 50A67F7344
+	for <grub-devel@gnu.org>; Sun,  9 Mar 2008 06:21:53 -0500 (CDT)
+Received: from localhost ([127.0.0.1] ident=BTazxI85)
+	by msi.lan.chilibi.org with esmtp (Exim 4.69)
+	(envelope-from <al@chilibi.org>) id 1JYJbD-0007ll-Ih
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 12:21:51 +0100
+From: Alain Greppin <al@chilibi.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <5cc84b460803081056x7d8f0b84id3d438f5a707bb11@mail.gmail.com>
+References: <5cc84b460803081056x7d8f0b84id3d438f5a707bb11@mail.gmail.com>
+Content-Type: text/plain
+Date: Sun, 09 Mar 2008 12:21:49 +0100
+Message-Id: <1205061709.29129.17.camel@msi.lan.chilibi.org>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 
+Content-Transfer-Encoding: 7bit
+X-Sanitizer: DNS Park mail filtering.  For more information see
+X-Sanitizer: http://www.dnspark.com/services/mailProtection.php
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: RDB partition tables in AROS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,37 +52,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Mar 2008 20:16:48 -0000
+X-List-Received-Date: Sun, 09 Mar 2008 11:21:57 -0000
 
-------=_Part_15725_30735424.1205007405249
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Sat, 2008-03-08 at 18:56 +0000, Kalamatee wrote:
+> # The support shouldnt be limited to grub2 compiled on AROS only .. it
+> should be possible to take grub2 from any linux flavour and so long as
+> the modules are loaded and the correct grub.cfg entries present, load
+> AROS from MBR embedded RDB/SFS partitions. (my comment on the #AROS
+> IRC channel about the ifdef __AROS__'s)
 
-Vesa  wrote ..
->I would prefer that CD's would be counted like (cd0) for first CD-ROM
-device, (cd1) for >second CD-ROM device, ... and so on. I think it is OK to
-first allocate BIOS devices for >CD's and after that use ATA driver for rest
-of them. Ata driver can of course be accessed >with ata name too.
+Yes, sure. But we are not in the hurry; those __AROS__ code blocks are a
+mean to show clearly what was modified. They will be removed once the
+code is reviewved.
+ 
+> # Some of the code appears to "expect" the correct modules to be
+> loaded rather than check that they are? not sure how you should do
+> this correctly but hopefully someone here can point out what needs
+> corrected.
 
-Ahh great .. yes I would prefer that also but would it cause confusion with
-ls120 etc drivers?
+I tryed to keep dependencies to a minimum. But I don't know how to
+overcome the amiga.mod -> pc.mod one. Waiting for advice...
+ 
+> # AFAIK SFS can be in big or little endian so the code should check
+> this before doing "grub_uint16_t nodescount =
+> grub_be_to_cpu16(tree->nodes);"
 
-Those funcs do sound the way to go though .. I hope Been can do something
-with it =)
+We agreed whith M.Schulz, the SFS author on AROS, that SFS will be used
+in it's big endian version also on little endian computers. The
+performance difference is not woth the assle of maintaining two version.
+And I suppose that SFS does actually exists only - on non AROS - only in
+the big endian version. Can someone confirm this ?
 
-------=_Part_15725_30735424.1205007405249
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Thanks,
+Alain Greppin
 
-<div><font face="Courier New">Vesa&nbsp; wrote ..</font></div>
-<div><font face="Courier New">&gt;I would prefer that CD&#39;s would be counted like (cd0) for first CD-ROM device, (cd1) for &gt;second CD-ROM device, ... and so on. I think it is OK to first allocate BIOS devices for &gt;CD&#39;s and after that use ATA driver for rest of them. Ata driver can of course be accessed &gt;with ata name too.</font><br>
-&nbsp;</div>
-<div>Ahh great .. yes I would prefer that also but would it cause confusion with ls120 etc drivers?</div>
-<div>&nbsp;</div>
-<div>Those funcs do sound the way to go though .. I hope Been can do something with it =)</div>
 
-------=_Part_15725_30735424.1205007405249--
 
 
