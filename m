@@ -1,47 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JYPAK-0006Cg-8E
-	for mharc-grub-devel@gnu.org; Sun, 09 Mar 2008 13:18:28 -0400
+	id 1JYUca-0002zr-2i
+	for mharc-grub-devel@gnu.org; Sun, 09 Mar 2008 19:08:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JYPAH-00069C-5f
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 13:18:25 -0400
+	id 1JYUcY-0002yB-Gy
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 19:07:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JYPAF-00065u-5W
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 13:18:24 -0400
+	id 1JYUcX-0002wb-1v
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 19:07:58 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JYPAE-00065i-UM
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 13:18:22 -0400
-Received: from ti-out-0910.google.com ([209.85.142.186])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JYUcW-0002wY-Uc
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 19:07:56 -0400
+Received: from wf-out-1314.google.com ([209.85.200.172])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JYPAE-000560-4r
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 13:18:23 -0400
-Received: by ti-out-0910.google.com with SMTP id a20so714942tia.10
-	for <grub-devel@gnu.org>; Sun, 09 Mar 2008 10:18:19 -0700 (PDT)
+	(envelope-from <jellegeerts@gmail.com>) id 1JYUcW-0004iJ-UB
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 19:07:57 -0400
+Received: by wf-out-1314.google.com with SMTP id 29so1544961wff.24
+	for <grub-devel@gnu.org>; Sun, 09 Mar 2008 16:07:54 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=9Pnu1rhlCGIQ4Vk7RtKIeE27yJ7v+d7nTkPrDol/dUc=;
-	b=UuiDMHYuY8QZmR5iTG/GyPuLvtJ+/Idz0IbR2rXMzQl/0/6cEM2qN61Jt0kShRy+lbZw+nEGPq6CNChmVlO0g2EIkshfgZwj4MXs5nV2xhjQVGSTt79TLjbYeJs6BMVTP49nN6uRK/iL9JR4Nkij0mlxr2AaIIJgRKkJ5Bsu28E=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=D0DsR+aNehp+NXQva8BItXsxgaHAbwEbYV42QjlWY6g=;
+	b=pKMh+NRyT8MjwvTBko/VSBZdu0IoN78ub+9xx6ONQAwayjMTdwr1Z8BuF6aVuMUXUtBamJYUMZGsztAldVecqDTB5oBxXUUMWkBTEIgesAPTHOLPZm8CjQk8BDSZ8t8q82LB1Mnv+pr+G4S+DGbg5Resc71Fe9vFvqZ5NHSrd0Y=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=k4LZMT+GaGd6GBW2hPB5M3tqg2np+7NwiSt8T6jHK68PcQGy0Qs5edx+EgvFBzSe+eEw/FFIazblNNmDzlCFL32CMNrUvU02scbxNYrDwNbdchytcDaX+nNuH7kJdNpcsUTJ5ejkp+QyY4s0S7Qwxz1Vi3OHs++VaqL6vUxhmy4=
-Received: by 10.110.53.11 with SMTP id b11mr830299tia.57.1205083099717;
-	Sun, 09 Mar 2008 10:18:19 -0700 (PDT)
-Received: by 10.110.62.19 with HTTP; Sun, 9 Mar 2008 10:18:19 -0700 (PDT)
-Message-ID: <ca0f59980803091018y684de098l9ec5eef5313f74d6@mail.gmail.com>
-Date: Mon, 10 Mar 2008 01:18:19 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87pru5rvo1.fsf@xs4all.nl>
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=CT48l1/ANbDJUgbLmriy7t4tFhB8BdK/Nr6GAHPCTE6CJGcXIyL5WTlMBRiDvmzA7respqeBegwld/OqvFrQtszGKbQFlYDz9HCB3VJmJ4krpmzZ1il9eD/kswcvd05yAe9GCDqtllzRmVwTV9o2CtDvo/zYeuUQ6WbOBjAFB4Y=
+Received: by 10.142.222.21 with SMTP id u21mr1419008wfg.231.1205104074823;
+	Sun, 09 Mar 2008 16:07:54 -0700 (PDT)
+Received: by 10.142.174.17 with HTTP; Sun, 9 Mar 2008 16:07:54 -0700 (PDT)
+Message-ID: <bf2cff050803091607p6a50d05aiad48f77280e3f15a@mail.gmail.com>
+Date: Mon, 10 Mar 2008 00:07:54 +0100
+From: "Jelle Geerts" <jellegeerts@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <200803070011.09384.okuji@enbug.org> <87bq5ptqss.fsf@xs4all.nl>
-	<ca0f59980803080639t185b16bdo2d097c762cd68aae@mail.gmail.com>
-	<87y78trz35.fsf@xs4all.nl>
-	<ca0f59980803080856u3ea5846dqde5924855dff2391@mail.gmail.com>
-	<87pru5rvo1.fsf@xs4all.nl>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: summer of code 2008
+Subject: GRUB-1.96 won't boot, boots into rescue prompt
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,36 +48,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Mar 2008 17:18:26 -0000
+X-List-Received-Date: Sun, 09 Mar 2008 23:07:58 -0000
 
->  http://lists.gnu.org/archive/html/grub-devel/2006-10/msg00017.html
+Hello,
 
-Thanks for the link. I've gone through all the posts in the thread, it
-seems some important function is still not implemented, maybe i can
-look into it when i have time.
+After installing Gentoo + GRUB 1.96 and rebooting; I get a
+"grub rescue>" prompt. I've ran `grub-install /dev/sda' and
+`update-grub'.
 
-btw, i have an idea about the iteration of grub objects. perhaps we
-can add a new file system (proc), so that we can write the commands
-like this:
+I had to modify `/etc/grub.d/10_linux' in order to let it find
+`/boot/kernel-2.6.23-gentoo-r9'. I don't think that this should
+matter since `update-grub' displayed a message that Linux was
+found (and the exact kernel filename matched the one I wanted).
 
-for x in (proc)/modules/* ; do commands; done
+Now some debugging information. In the "grub rescue>" prompt,
+`insmod normal' resulted in `error: unknown device'.
 
-Modules that export iterator can call a function like this:
+`set' returned:
+prefix=(hd0,2)/boot/grub
+root=hd0,2
 
-register_procfs(name, func);
+In Linux, my /dev/sda1 is swap and /dev/sda2 is the Linux ext3
+partition.
 
-Also, about the local path, we can implement it using variable $pwd,
-for example:
+Please CC me in responses.
 
-root=(hd0,0)
-pwd=/boot/
-
-then,
-
-/aa -> (hd0,0)/aa
-aa -> (hd0,0)/boot/aa
-
--- 
-Bean
+Thanks in advance,
+Jelle Geerts
 
 
