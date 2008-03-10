@@ -1,39 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JYVPw-0003X6-39
-	for mharc-grub-devel@gnu.org; Sun, 09 Mar 2008 19:59:00 -0400
+	id 1JYZ0s-0004ld-8n
+	for mharc-grub-devel@gnu.org; Sun, 09 Mar 2008 23:49:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JYVPu-0003Wt-PL
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 19:58:58 -0400
+	id 1JYZ0q-0004ko-GE
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 23:49:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JYVPr-0003Wg-AE
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 19:58:57 -0400
+	id 1JYZ0p-0004ju-TS
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 23:49:20 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JYVPr-0003WZ-6r
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 19:58:55 -0400
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JYVPr-00054k-2X
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 19:58:55 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 09 Mar 2008 19:58:51 -0400
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 311CC619058;
-	Sun,  9 Mar 2008 19:58:51 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <bf2cff050803091607p6a50d05aiad48f77280e3f15a@mail.gmail.com>
-References: <bf2cff050803091607p6a50d05aiad48f77280e3f15a@mail.gmail.com>
-Content-Type: text/plain
-Date: Sun, 09 Mar 2008 19:58:50 -0400
-Message-Id: <1205107130.2142.10.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JYZ0p-0004jr-Oj
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 23:49:19 -0400
+Received: from wf-out-1314.google.com ([209.85.200.172])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <jellegeerts@gmail.com>) id 1JYZ0p-00034p-Li
+	for grub-devel@gnu.org; Sun, 09 Mar 2008 23:49:19 -0400
+Received: by wf-out-1314.google.com with SMTP id 29so1641606wff.24
+	for <grub-devel@gnu.org>; Sun, 09 Mar 2008 20:49:17 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=nORiG0vJ6AEIUtxWrY9crMTtMYgDKUk9MCln87Jf/C4=;
+	b=WuOpWWOD30holZ5XhFTCBwMkfCQCTSzna8aUOj16hvkDI+Rd2oo6r4mKCferreatw+p1T11wk0RocV8vTGFZ1WNt4Qi5kQQJI2dw4mn1VHfWoNEGD/ZerLGtmExdXlUCgu5bjpQhjNWSMTXx3fljQAEBbDmH1ZyZovSdnbEBMGM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=hcJwnXd54sEG9UEoVfQuhG57wwpcn/vAMQl8Ht5PpRRDLSNSxnSlNki/PcwPMr/6c9nUE4oO3Hflk9FOXOLwORFtYRGd7koDrJFTo1Obmf6TcZTyyz39Y22onjRUK4B7EI2oqhA8/Mzi2XoWlIE5B1Du64rBwSZMXd0biDLzM70=
+Received: by 10.143.36.15 with SMTP id o15mr1457135wfj.182.1205120957830;
+	Sun, 09 Mar 2008 20:49:17 -0700 (PDT)
+Received: by 10.142.174.17 with HTTP; Sun, 9 Mar 2008 20:49:17 -0700 (PDT)
+Message-ID: <bf2cff050803092049l1c34c2c3s3a7b9d4d220b91a2@mail.gmail.com>
+Date: Mon, 10 Mar 2008 04:49:17 +0100
+From: "Jelle Geerts" <jellegeerts@gmail.com>
+To: grub-devel@gnu.org
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Jelle Geerts <jellegeerts@gmail.com>
-Subject: Re: GRUB-1.96 won't boot, boots into rescue prompt
+Content-Disposition: inline
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: GRUB-1.96 won't boot, boots into rescue prompt
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,31 +48,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 09 Mar 2008 23:58:58 -0000
+X-List-Received-Date: Mon, 10 Mar 2008 03:49:20 -0000
 
-On Mon, 2008-03-10 at 00:07 +0100, Jelle Geerts wrote:
+It's a laptop from Acer. It's the Acer 5633WLMi (the one with a
+120GB harddrive):
+	CPU: Intel Core2 Duo 1666MHz
+	Motherboard: not sure about this one
 
-> After installing Gentoo + GRUB 1.96 and rebooting; I get a
-> "grub rescue>" prompt. I've ran `grub-install /dev/sda' and
-> `update-grub'.
-> 
-> I had to modify `/etc/grub.d/10_linux' in order to let it find
-> `/boot/kernel-2.6.23-gentoo-r9'. I don't think that this should
-> matter since `update-grub' displayed a message that Linux was
-> found (and the exact kernel filename matched the one I wanted).
-> 
-> Now some debugging information. In the "grub rescue>" prompt,
-> `insmod normal' resulted in `error: unknown device'.
-> 
-> `set' returned:
-> prefix=(hd0,2)/boot/grub
-> root=hd0,2
+I used GRUB-1.96 on ArchLinux before with my own patch to fix a
+lag in booting up and it worked. I have tried GRUB with and
+without the patch, neither did work (on Gentoo). While 2 weeks
+ago on ArchLinux it did.
 
-Try the "ls" command without arguments.  It will show the available
-drives.
+Output of `ls` in the GRUB rescue prompt doesn't display anything
+at all but a newline.
 
--- 
-Regards,
-Pavel Roskin
+Please CC me in responses.
 
 
