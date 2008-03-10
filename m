@@ -1,41 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JYZ0s-0004ld-8n
-	for mharc-grub-devel@gnu.org; Sun, 09 Mar 2008 23:49:22 -0400
+	id 1JYir5-0004bL-U3
+	for mharc-grub-devel@gnu.org; Mon, 10 Mar 2008 10:19:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JYZ0q-0004ko-GE
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 23:49:20 -0400
+	id 1JYir3-0004Yj-TT
+	for grub-devel@gnu.org; Mon, 10 Mar 2008 10:19:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JYZ0p-0004ju-TS
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 23:49:20 -0400
+	id 1JYir0-0004V6-W0
+	for grub-devel@gnu.org; Mon, 10 Mar 2008 10:19:53 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JYZ0p-0004jr-Oj
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 23:49:19 -0400
-Received: from wf-out-1314.google.com ([209.85.200.172])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jellegeerts@gmail.com>) id 1JYZ0p-00034p-Li
-	for grub-devel@gnu.org; Sun, 09 Mar 2008 23:49:19 -0400
-Received: by wf-out-1314.google.com with SMTP id 29so1641606wff.24
-	for <grub-devel@gnu.org>; Sun, 09 Mar 2008 20:49:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=nORiG0vJ6AEIUtxWrY9crMTtMYgDKUk9MCln87Jf/C4=;
-	b=WuOpWWOD30holZ5XhFTCBwMkfCQCTSzna8aUOj16hvkDI+Rd2oo6r4mKCferreatw+p1T11wk0RocV8vTGFZ1WNt4Qi5kQQJI2dw4mn1VHfWoNEGD/ZerLGtmExdXlUCgu5bjpQhjNWSMTXx3fljQAEBbDmH1ZyZovSdnbEBMGM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=hcJwnXd54sEG9UEoVfQuhG57wwpcn/vAMQl8Ht5PpRRDLSNSxnSlNki/PcwPMr/6c9nUE4oO3Hflk9FOXOLwORFtYRGd7koDrJFTo1Obmf6TcZTyyz39Y22onjRUK4B7EI2oqhA8/Mzi2XoWlIE5B1Du64rBwSZMXd0biDLzM70=
-Received: by 10.143.36.15 with SMTP id o15mr1457135wfj.182.1205120957830;
-	Sun, 09 Mar 2008 20:49:17 -0700 (PDT)
-Received: by 10.142.174.17 with HTTP; Sun, 9 Mar 2008 20:49:17 -0700 (PDT)
-Message-ID: <bf2cff050803092049l1c34c2c3s3a7b9d4d220b91a2@mail.gmail.com>
-Date: Mon, 10 Mar 2008 04:49:17 +0100
-From: "Jelle Geerts" <jellegeerts@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JYir0-0004Ut-Re
+	for grub-devel@gnu.org; Mon, 10 Mar 2008 10:19:50 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JYir0-0002AG-K7
+	for grub-devel@gnu.org; Mon, 10 Mar 2008 10:19:50 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JYiqp-0004nv-O4
+	for grub-devel@gnu.org; Mon, 10 Mar 2008 15:19:40 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JYiox-0000yd-HS
+	for grub-devel@gnu.org; Mon, 10 Mar 2008 15:17:43 +0100
+Date: Mon, 10 Mar 2008 15:17:43 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080310141743.GA2829@thorin>
+References: <200803070011.09384.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: GRUB-1.96 won't boot, boots into rescue prompt
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <200803070011.09384.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: summer of code 2008
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,21 +51,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 10 Mar 2008 03:49:20 -0000
+X-List-Received-Date: Mon, 10 Mar 2008 14:19:54 -0000
 
-It's a laptop from Acer. It's the Acer 5633WLMi (the one with a
-120GB harddrive):
-	CPU: Intel Core2 Duo 1666MHz
-	Motherboard: not sure about this one
+On Fri, Mar 07, 2008 at 12:11:09AM +0100, Yoshinori K. Okuji wrote:
+> FYI, if we want to participate the Google Summer of Code as a part of the GNU 
+> Project, we must provide information now or soon. The question is not about 
+> ideas for students, but who wants to be the mentor. If you are willing to do, 
+> let me know.
 
-I used GRUB-1.96 on ArchLinux before with my own patch to fix a
-lag in booting up and it worked. I have tried GRUB with and
-without the patch, neither did work (on Gentoo). While 2 weeks
-ago on ArchLinux it did.
+You can count me as mentor if you like.
 
-Output of `ls` in the GRUB rescue prompt doesn't display anything
-at all but a newline.
+-- 
+Robert Millan
 
-Please CC me in responses.
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
