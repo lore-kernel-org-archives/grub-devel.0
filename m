@@ -1,37 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JZ0Pa-0001aa-MT
-	for mharc-grub-devel@gnu.org; Tue, 11 Mar 2008 05:04:42 -0400
+	id 1JZ1HP-0006QG-O2
+	for mharc-grub-devel@gnu.org; Tue, 11 Mar 2008 06:00:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JZ0PZ-0001aN-TE
-	for grub-devel@gnu.org; Tue, 11 Mar 2008 05:04:41 -0400
+	id 1JZ1HL-0006Nh-UU
+	for grub-devel@gnu.org; Tue, 11 Mar 2008 06:00:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JZ0PY-0001YD-Am
-	for grub-devel@gnu.org; Tue, 11 Mar 2008 05:04:41 -0400
+	id 1JZ1HG-0006Kd-91
+	for grub-devel@gnu.org; Tue, 11 Mar 2008 06:00:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JZ0PY-0001Y2-36
-	for grub-devel@gnu.org; Tue, 11 Mar 2008 05:04:40 -0400
-Received: from [128.121.145.168] (helo=mail.twitter.com)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JZ1HG-0006KX-2c
+	for grub-devel@gnu.org; Tue, 11 Mar 2008 06:00:10 -0400
+Received: from wf-out-1314.google.com ([209.85.200.174])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <gopi.daiict@gmail.com>) id 1JZ0PX-00006O-Dx
-	for grub-devel@gnu.org; Tue, 11 Mar 2008 05:04:39 -0400
-Received: from twitter-web049 (web049.twitter.com [10.209.32.84])
-	by mail.twitter.com (Postfix) with ESMTP id 6CF3919D0A6F
-	for <grub-devel@gnu.org>; Tue, 11 Mar 2008 08:32:23 +0000 (UTC)
-Received: from twitter.com (localhost [127.0.0.1])
-	by twitter-web049 (Postfix) with ESMTP id E4C7B2048111
-	for <grub-devel@gnu.org>; Tue, 11 Mar 2008 08:32:23 +0000 (UTC)
-Date: Tue, 11 Mar 2008 08:32:23 +0000
-From: phoenix24 <gopi.daiict@gmail.com>
-To: grub-devel@gnu.org
-Message-Id: <47d64397e3880_3efc155558adf88c13382@twitter-web049.twitter.com.tmail>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-X-Campaignid: twitter20080313004040
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-X-Greylist: delayed 1934 seconds by postgrey-1.27 at monty-python;
-	Tue, 11 Mar 2008 05:04:38 EDT
-Subject: phoenix24 wants to keep up with you on Twitter
+	(envelope-from <jellegeerts@gmail.com>) id 1JZ1HF-0006Xd-7j
+	for grub-devel@gnu.org; Tue, 11 Mar 2008 06:00:09 -0400
+Received: by wf-out-1314.google.com with SMTP id 29so2302592wff.24
+	for <grub-devel@gnu.org>; Tue, 11 Mar 2008 03:00:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=Tab/VE57H01Hs8AmaOHj6XDt59s/DRigve4ZXv0fdUA=;
+	b=jhMNvGwJAJJnwzv3B6mVMbvVaQweGvdDTin1S9Ilvnl5SGRFa+y4oqaN3JRpJZo/hyFUNellZlh8I0TROErNYProBoFVLz2eBzvhJjxdalxCaePDciv9OQLMcqCz+x2IuuC5QprvodGaMQb1LUD6Ep4pICZVd038v7CoQmoYHNY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=IllWuZNkrHn2UGTkjj0NSVQPWPjxEWzmSL0ooPtkvS9JbC1a7R6Upn35OWXAWgM5LjLwCzAufmTDO1Qm9/BM2Tr2rcsnTjOa6WLgx00+/eKYsDIA0MT2y4FaHVkUJA/o+Yq7hhfbKLjhbILb5qs55tsAYyMPmD9C8BeYmMsDxuM=
+Received: by 10.142.241.10 with SMTP id o10mr2375833wfh.155.1205229602727;
+	Tue, 11 Mar 2008 03:00:02 -0700 (PDT)
+Received: by 10.142.174.17 with HTTP; Tue, 11 Mar 2008 03:00:01 -0700 (PDT)
+Message-ID: <bf2cff050803110300n21dd0152m4358d4fbc7d2034@mail.gmail.com>
+Date: Tue, 11 Mar 2008 11:00:01 +0100
+From: "Jelle Geerts" <jellegeerts@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080310142019.GB2829@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+References: <bf2cff050803092049l1c34c2c3s3a7b9d4d220b91a2@mail.gmail.com>
+	<20080310142019.GB2829@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: GRUB-1.96 won't boot, boots into rescue prompt
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,17 +51,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Mar 2008 09:04:42 -0000
+X-List-Received-Date: Tue, 11 Mar 2008 10:00:16 -0000
 
-To find out more about Twitter, visit the link below:
+Phew, I uninstalled Gentoo and reinstalled Arch so I can't remember
+for sure what modules were listed :(
+I can remember 'ext2' was loaded.
 
-http://twitter.com/i/ac59ad4375dd27a5f315c813ee29f288547705aa
+Also, 'insmod normal' resulted in the same "error: unknown device" error.
 
-Thanks,
--The Twitter Team
-
-About Twitter
-
-Twitter is a unique approach to communication and networking based on the simple concept of status. What are you doing? What are your friends doing—right now? With Twitter, you may answer this question over SMS, IM, or the Web and the responses are shared between contacts.
+On Mon, Mar 10, 2008 at 3:20 PM, Robert Millan <rmh@aybabtu.com> wrote:
+>
+> On Mon, Mar 10, 2008 at 04:49:17AM +0100, Jelle Geerts wrote:
+> > It's a laptop from Acer. It's the Acer 5633WLMi (the one with a
+> > 120GB harddrive):
+> >       CPU: Intel Core2 Duo 1666MHz
+> >       Motherboard: not sure about this one
+> >
+> > I used GRUB-1.96 on ArchLinux before with my own patch to fix a
+> > lag in booting up and it worked. I have tried GRUB with and
+> > without the patch, neither did work (on Gentoo). While 2 weeks
+> > ago on ArchLinux it did.
+> >
+> > Output of `ls` in the GRUB rescue prompt doesn't display anything
+> > at all but a newline.
+>
+> `lsmod' then.
+>
+> --
+> Robert Millan
+>
+> <GPLv2> I know my rights; I want my phone call!
+> <DRM> What use is a phone call=85 if you are unable to speak?
+> (as seen on /.)
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
