@@ -1,46 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JZBpP-0001Rk-5F
-	for mharc-grub-devel@gnu.org; Tue, 11 Mar 2008 17:16:07 -0400
+	id 1JZIPT-000161-68
+	for mharc-grub-devel@gnu.org; Wed, 12 Mar 2008 00:17:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JZBpO-0001Q4-9E
-	for grub-devel@gnu.org; Tue, 11 Mar 2008 17:16:06 -0400
+	id 1JZIPR-00015Y-63
+	for grub-devel@gnu.org; Wed, 12 Mar 2008 00:17:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JZBpM-0001NC-TW
-	for grub-devel@gnu.org; Tue, 11 Mar 2008 17:16:06 -0400
+	id 1JZIPP-000153-0o
+	for grub-devel@gnu.org; Wed, 12 Mar 2008 00:17:44 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JZBpM-0001N2-O9
-	for grub-devel@gnu.org; Tue, 11 Mar 2008 17:16:04 -0400
-Received: from wf-out-1314.google.com ([209.85.200.169])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <jellegeerts@gmail.com>) id 1JZBpM-0006eX-JE
-	for grub-devel@gnu.org; Tue, 11 Mar 2008 17:16:04 -0400
-Received: by wf-out-1314.google.com with SMTP id 29so2554338wff.24
-	for <grub-devel@gnu.org>; Tue, 11 Mar 2008 14:16:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=plfGCrP2K/aK/AZbfLNuu8vmQubCEb5j0xe+rpYeWfY=;
-	b=Q4Q+P1NQShsI6eDvAk63Ma9u//M92zRgeghKZ6p6tGCZwqj9aZJ33oNaO7fk8noVoUv4p2kzRds42fk+TS4nUNgshpAkk4KUc712udBCru2vuHPhn4djWKxysH+QLqmKnFSiuOia6jtOUaE6nKZPoXInxuITSvbdue+48bvZVXQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=E/ODVy83JZLRBdJ/WXCIi88yMIgeahxWDfN19nLuSlmxzqRV6VmWwZ2REtjyiC1yJMJvKrG7iY9OgJNKuXPYhITLRbONBGri+LluFxtOl+DIFmjDayceRp3WPs9qfBnEVsIvC2MqnsS17CjGf+FAkDrtlWJAkYCyUiwWQeat1aw=
-Received: by 10.142.251.9 with SMTP id y9mr3175243wfh.43.1205270163644;
-	Tue, 11 Mar 2008 14:16:03 -0700 (PDT)
-Received: by 10.142.174.17 with HTTP; Tue, 11 Mar 2008 14:16:03 -0700 (PDT)
-Message-ID: <bf2cff050803111416i76a6e53bu9039385d61b5b1a4@mail.gmail.com>
-Date: Tue, 11 Mar 2008 22:16:03 +0100
-From: "Jelle Geerts" <jellegeerts@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1205251035.7067.12.camel@dv>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JZIPO-00014u-Tu
+	for grub-devel@gnu.org; Wed, 12 Mar 2008 00:17:42 -0400
+Received: from [159.226.39.252] (helo=nrchpc.ac.cn)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <zhanghuan@nrchpc.ac.cn>) id 1JZIPO-0001Zk-05
+	for grub-devel@gnu.org; Wed, 12 Mar 2008 00:17:42 -0400
+Received: from zhanghuan ([159.226.39.251])
+	by nrchpc.ac.cn (8.13.7/8.13.7) with ESMTP id m2C3EqwL019630
+	for <grub-devel@gnu.org>; Wed, 12 Mar 2008 11:14:53 +0800
+From: "zhanghuan" <zhanghuan@nrchpc.ac.cn>
+To: <grub-devel@gnu.org>
+Date: Wed, 12 Mar 2008 11:03:51 +0800
+Organization: =?utf-8?B?5Zu95a626auY5oCn6IO96K6h566X5py65bel56iL5oqA5pyv56CU56m25Lit5b+D?=
+Message-ID: <000601c883ed$b35bba00$14280a0a@zhanghuan>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <bf2cff050803092049l1c34c2c3s3a7b9d4d220b91a2@mail.gmail.com>
-	<20080310142019.GB2829@thorin>
-	<bf2cff050803110300n21dd0152m4358d4fbc7d2034@mail.gmail.com>
-	<1205251035.7067.12.camel@dv>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: GRUB-1.96 won't boot, boots into rescue prompt
+Content-Type: multipart/mixed;
+	boundary="----=_NextPart_000_0007_01C88430.C17EFA00"
+X-Mailer: Microsoft Office Outlook 11
+Thread-Index: AciD7bK5eFLi9eXoQDyCE7Al5HiMEQ==
+X-MimeOLE: Produced By Microsoft MimeOLE V6.00.2900.3198
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+X-Greylist: delayed 4419 seconds by postgrey-1.27 at monty-python;
+	Wed, 12 Mar 2008 00:17:37 EDT
+Subject: bug on context
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,52 +45,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 11 Mar 2008 21:16:06 -0000
+X-List-Received-Date: Wed, 12 Mar 2008 04:17:46 -0000
 
-Nice, I'll remember this for future debugging :)
-As I installed Arch now, everything works as normal again.
+This is a multi-part message in MIME format.
 
-Thank you.
+------=_NextPart_000_0007_01C88430.C17EFA00
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Mar 11, 2008 at 4:57 PM, Pavel Roskin <proski@gnu.org> wrote:
-> On Tue, 2008-03-11 at 11:00 +0100, Jelle Geerts wrote:
->
->  > Phew, I uninstalled Gentoo and reinstalled Arch so I can't remember
->  > for sure what modules were listed :(
->  > I can remember 'ext2' was loaded.
->
->  Interesting.  If some modules were loaded, then disk access was working
->  initially.  But it stopped working at some point.  Maybe it was the
->  "ata" module?  It should not be loaded by default, but maybe it was
->  loaded for some reason.
->
->
->  > Also, 'insmod normal' resulted in the same "error: unknown device" error.
->
->  That's not surprising considering that no devices can be accessed.
->
->  I normally verify the GRUB installation by running this as root:
->
->  qemu -hda /dev/sda
->
->  where /dev/sda is the bootable hard drive.  It should be safe if you
->  don't try to boot anything.  It's even possible to install GRUB 2, test
->  it with qemu and then install GRUB 1 without having to reboot.
->
->  Checking with qemu can separate BIOS issues from issues with GRUB 2
->  itself (wrong module dependencies) and grub.cfg (loading "ata" module).
->
->  --
->  Regards,
->  Pavel Roskin
->
->
->
->
->  _______________________________________________
->  Grub-devel mailing list
->  Grub-devel@gnu.org
->  http://lists.gnu.org/mailman/listinfo/grub-devel
->
+hi all.
+
+Here is a patch fixing a bug on MM error while returning to previous =
+menu.=20
+The following steps should issue the bug:
+1. write a menuentry using configfile command to load another menu file;
+2. press 'ESC' to return to previous one;
+3. repeat 1 and then repeat 2.
+
+After looking into the code, I found that when a context is close, it =
+frees all variables of the previous context instead of what it owned.
+
+
+
+Zhang Huan
+Tel: (86)10-6260-0549
+Mailing: P. O. Box 2704# Beijing
+Postcode: 100080
+National Research Centre for High Performance Computers
+Institute of Computing Technology, Chinese Academy of Sciences
+No. 6, South Kexueyuan Road, Haidian District
+Beijing, China
+
+
+------=_NextPart_000_0007_01C88430.C17EFA00
+Content-Type: application/octet-stream;
+	name="xxx.patch"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+	filename="xxx.patch"
+
+diff -ur grub-1.96/kern/env.c grub-1.96fix/kern/env.c=0A=
+--- grub-1.96/kern/env.c	2008-01-06 15:15:07.000000000 +0800=0A=
++++ grub-1.96fix/kern/env.c	2008-03-12 10:02:07.000000000 +0800=0A=
+@@ -124,7 +124,7 @@=0A=
+     {=0A=
+       struct grub_env_var *p, *q;=0A=
+       =0A=
+-      for (p =3D current_context->prev->vars[i]; p; p =3D q)=0A=
++      for (p =3D current_context->vars[i]; p; p =3D q)=0A=
+ 	{=0A=
+ 	  q =3D p->next;=0A=
+ 	  grub_free (p);=0A=
+
+------=_NextPart_000_0007_01C88430.C17EFA00--
+
 
 
