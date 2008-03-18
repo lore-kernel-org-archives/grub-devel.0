@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jbbws-0004SI-Nv
-	for mharc-grub-devel@gnu.org; Tue, 18 Mar 2008 09:33:50 -0400
+	id 1JbhYM-0005Ys-LE
+	for mharc-grub-devel@gnu.org; Tue, 18 Mar 2008 15:32:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jbbwq-0004Qa-R9
-	for grub-devel@gnu.org; Tue, 18 Mar 2008 09:33:48 -0400
+	id 1JbhYK-0005WI-EZ
+	for grub-devel@gnu.org; Tue, 18 Mar 2008 15:32:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jbbwn-0004Mx-E6
-	for grub-devel@gnu.org; Tue, 18 Mar 2008 09:33:47 -0400
+	id 1JbhYJ-0005Ug-6x
+	for grub-devel@gnu.org; Tue, 18 Mar 2008 15:32:51 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jbbwn-0004Mp-8W
-	for grub-devel@gnu.org; Tue, 18 Mar 2008 09:33:45 -0400
-Received: from [67.55.143.10] (helo=thinix-laptop.local.rdi1.com)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <albrecht@rdi1.com>) id 1Jbbwm-0003YQ-SD
-	for grub-devel@gnu.org; Tue, 18 Mar 2008 09:33:45 -0400
-Received: from thinix-laptop.local.rdi1.com (localhost [127.0.0.1])
-	by thinix-laptop.local.rdi1.com (8.14.1/8.14.1/Debian-8ubuntu1) with
-	ESMTP id m2IDXi8I009818
-	for <grub-devel@gnu.org>; Tue, 18 Mar 2008 08:33:44 -0500
-Received: (from thinix@localhost)
-	by thinix-laptop.local.rdi1.com (8.14.1/8.14.1/Submit) id
-	m2IDXhOj009817
-	for grub-devel@gnu.org; Tue, 18 Mar 2008 08:33:43 -0500
-X-Authentication-Warning: thinix-laptop.local.rdi1.com: thinix set sender to
-	albrecht@rdi1.com using -f
-From: Paul Albrecht <albrecht@rdi1.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1205791861.7778.16.camel@dv>
-References: <1205785592.12352.1.camel@thinix-laptop>
-	<1205788836.7778.0.camel@dv> <1205791169.12850.4.camel@thinix-laptop>
-	<1205791861.7778.16.camel@dv>
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-Date: Tue, 18 Mar 2008 08:33:43 -0500
-Message-Id: <1205847223.9480.4.camel@thinix-laptop>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.1 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 1)
-Subject: Re: Does grub have to write to the boot device to boot a system?
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JbhYI-0005UJ-Uc
+	for grub-devel@gnu.org; Tue, 18 Mar 2008 15:32:51 -0400
+Received: from mtaout4.012.net.il ([84.95.2.10])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bhyoram@zahav.net.il>) id 1JbhYI-0003Pe-Hg
+	for grub-devel@gnu.org; Tue, 18 Mar 2008 15:32:50 -0400
+Received: from [10.0.0.1] ([192.117.162.160]) by i_mtaout4.012.net.il
+	(HyperSendmail v2004.12) with ESMTPA id
+	<0JXX00JJ6YW9H611@i_mtaout4.012.net.il> for grub-devel@gnu.org;
+	Tue, 18 Mar 2008 21:45:45 +0200 (IST)
+Date: Tue, 18 Mar 2008 21:31:28 +0200
+From: yoram bar haim <bhyoram@zahav.net.il>
+In-reply-to: <20080318120213.GA13822@thorin>
+X-012-Sender: bhyoram@inter.net.il
+To: grub-devel@gnu.org
+Message-id: <200803182131.29217.bhyoram@zahav.net.il>
+MIME-version: 1.0
+Content-type: text/plain; charset=utf-8
+Content-transfer-encoding: 7BIT
+Content-disposition: inline
+References: <200803162241.25560.bhyoram@zahav.net.il>
+	<1205700552.10969.15.camel@dv> <20080318120213.GA13822@thorin>
+User-Agent: KMail/1.9.7
+X-detected-kernel: by monty-python.gnu.org: Solaris 9.1
+Subject: Re: whereis grub shell ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,35 +45,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Mar 2008 13:33:49 -0000
+X-List-Received-Date: Tue, 18 Mar 2008 19:32:52 -0000
 
+On Tuesday 18 March 2008 14:02:13 Robert Millan wrote:
+> But it isn't the "grub shell" any
 
-On Mon, 2008-03-17 at 18:11 -0400, Pavel Roskin wrote:
-> On Mon, 2008-03-17 at 16:59 -0500, Paul Albrecht wrote:
-> > On Mon, 2008-03-17 at 17:20 -0400, Pavel Roskin wrote:
-> > > On Mon, 2008-03-17 at 15:26 -0500, Paul Albrecht wrote:
-> > > > Hi,
-> > > > 
-> > > > A question: Does grub have to write to the boot device to boot a system?
-> > > 
-> > > No.
-> > > 
-> > 
-> > I'm booting linux with grub and have setup a separate boot partition.
-> > After I boot the system, I md5sum'ed the boot device and compared it
-> > with one saved from a prior boot. They're always different.
-> > 
-> > Any idea why the md5sums for the boot device differ?
-> 
-> Perhaps it's the mount counter and the mount timestamp (if it's ext2 or
-> ext3).
+So a real grub-hsell functionality does not exist anymore ?
+I work on grub2 support in the restart menu of kde4 everything (parsing 
+grub.cfg and letting the user choose boot option) works except of really 
+settings the defualt option for next boot... I can modify grub.cfg but is 
+ugly. is there a good way to do this ?
 
-Yes, That's it ... nautilus mounted the boot partition which updated the
-last mount time. Thanks!
-
-> 
+on leggacy grub it is done simply by running "grub --batch" with pipe and 
+writing "savedefault --defualt=n" to the pipe, what can be done in grub2 ?
 -- 
-
-Paul Albrecht
+This message was sent from Debian GNU/Linux lenny/sid
 
 
