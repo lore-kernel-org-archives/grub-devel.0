@@ -1,39 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JbNXw-0004jF-1T
-	for mharc-grub-devel@gnu.org; Mon, 17 Mar 2008 18:11:08 -0400
+	id 1JbaWe-0002jX-DT
+	for mharc-grub-devel@gnu.org; Tue, 18 Mar 2008 08:02:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JbNXt-0004hW-Og
-	for grub-devel@gnu.org; Mon, 17 Mar 2008 18:11:05 -0400
+	id 1JbaWd-0002iT-0B
+	for grub-devel@gnu.org; Tue, 18 Mar 2008 08:02:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JbNXs-0004gv-6s
-	for grub-devel@gnu.org; Mon, 17 Mar 2008 18:11:05 -0400
+	id 1JbaWa-0002hQ-7x
+	for grub-devel@gnu.org; Tue, 18 Mar 2008 08:02:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JbNXs-0004gq-1p
-	for grub-devel@gnu.org; Mon, 17 Mar 2008 18:11:04 -0400
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JbNXr-0000v0-QR
-	for grub-devel@gnu.org; Mon, 17 Mar 2008 18:11:03 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 17 Mar 2008 18:11:02 -0400
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 3B93561905A
-	for <grub-devel@gnu.org>; Mon, 17 Mar 2008 18:11:02 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JbaWa-0002hN-57
+	for grub-devel@gnu.org; Tue, 18 Mar 2008 08:02:36 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JbaWZ-0003p6-LR
+	for grub-devel@gnu.org; Tue, 18 Mar 2008 08:02:35 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JbaWW-0005Ux-Kk
+	for grub-devel@gnu.org; Tue, 18 Mar 2008 13:02:33 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JbaWD-0003cR-P4
+	for grub-devel@gnu.org; Tue, 18 Mar 2008 13:02:13 +0100
+Date: Tue, 18 Mar 2008 13:02:13 +0100
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1205791169.12850.4.camel@thinix-laptop>
-References: <1205785592.12352.1.camel@thinix-laptop>
-	<1205788836.7778.0.camel@dv> <1205791169.12850.4.camel@thinix-laptop>
-Content-Type: text/plain
-Date: Mon, 17 Mar 2008 18:11:01 -0400
-Message-Id: <1205791861.7778.16.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
-Content-Transfer-Encoding: 7bit
+Message-ID: <20080318120213.GA13822@thorin>
+References: <200803162241.25560.bhyoram@zahav.net.il>
+	<1205700552.10969.15.camel@dv>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1205700552.10969.15.camel@dv>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Does grub have to write to the boot device to boot a system?
+Subject: Re: whereis grub shell ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,29 +52,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Mar 2008 22:11:06 -0000
+X-List-Received-Date: Tue, 18 Mar 2008 12:02:39 -0000
 
-On Mon, 2008-03-17 at 16:59 -0500, Paul Albrecht wrote:
-> On Mon, 2008-03-17 at 17:20 -0400, Pavel Roskin wrote:
-> > On Mon, 2008-03-17 at 15:26 -0500, Paul Albrecht wrote:
-> > > Hi,
-> > > 
-> > > A question: Does grub have to write to the boot device to boot a system?
-> > 
-> > No.
-> > 
+On Sun, Mar 16, 2008 at 04:49:12PM -0400, Pavel Roskin wrote:
+> On Sun, 2008-03-16 at 22:41 +0200, yoram bar haim wrote:
+> > Hello all
+> > I am new to this list so I first would like to thank all the people doing good 
+> > work here.
+> > and after that, I complied grub 1.96, and could not find anything look like a 
+> > grub shell that can be run from user-space. am i missing something here ? 
+> > where is it ?
 > 
-> I'm booting linux with grub and have setup a separate boot partition.
-> After I boot the system, I md5sum'ed the boot device and compared it
-> with one saved from a prior boot. They're always different.
-> 
-> Any idea why the md5sums for the boot device differ?
+> It's optional.  Please give "--enable-grub-emu" to configure.  The name
+> of the executable is "grub-emu".
 
-Perhaps it's the mount counter and the mount timestamp (if it's ext2 or
-ext3).
+But it isn't the "grub shell" anymore.  We call it grub-emu because it's simply
+meant to emulate grub, and is only useful for debugging (unlike the grub shell).
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
