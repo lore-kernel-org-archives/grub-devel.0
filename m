@@ -1,40 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jc7LA-0001fC-Se
-	for mharc-grub-devel@gnu.org; Wed, 19 Mar 2008 19:05:00 -0400
+	id 1Jc8PE-0005sw-6R
+	for mharc-grub-devel@gnu.org; Wed, 19 Mar 2008 20:13:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jc7L9-0001db-1B
-	for grub-devel@gnu.org; Wed, 19 Mar 2008 19:04:59 -0400
+	id 1Jc8PC-0005si-T7
+	for grub-devel@gnu.org; Wed, 19 Mar 2008 20:13:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jc7L8-0001cy-DT
-	for grub-devel@gnu.org; Wed, 19 Mar 2008 19:04:58 -0400
+	id 1Jc8PB-0005sC-D0
+	for grub-devel@gnu.org; Wed, 19 Mar 2008 20:13:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jc7L8-0001cu-Av
-	for grub-devel@gnu.org; Wed, 19 Mar 2008 19:04:58 -0400
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Jc7L7-0004gy-PZ
-	for grub-devel@gnu.org; Wed, 19 Mar 2008 19:04:58 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 19 Mar 2008 19:04:56 -0400
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 51450619058
-	for <grub-devel@gnu.org>; Wed, 19 Mar 2008 19:04:56 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200803192358.54130.bhyoram@zahav.net.il>
-References: <200803162241.25560.bhyoram@zahav.net.il>
-	<200803182131.29217.bhyoram@zahav.net.il> <1205872633.29205.6.camel@dv>
-	<200803192358.54130.bhyoram@zahav.net.il>
-Content-Type: text/plain
-Date: Wed, 19 Mar 2008 19:04:55 -0400
-Message-Id: <1205967895.7538.31.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
-Content-Transfer-Encoding: 7bit
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jc8PB-0005s9-71
+	for grub-devel@gnu.org; Wed, 19 Mar 2008 20:13:13 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Jc8PA-0000tY-U4
+	for grub-devel@gnu.org; Wed, 19 Mar 2008 20:13:13 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Jc8P8-0000Z7-HR
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 01:13:11 +0100
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1Jc8Oo-000622-HC
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 01:12:50 +0100
+Date: Thu, 20 Mar 2008 01:12:50 +0100
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20080320001250.GA22998@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+In-Reply-To: ca0f59980803050924v779f67a2x86c7564653423e46@mail.gmail.com
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: whereis grub shell ?
+Subject: Re: [PATCH] Journal support for ext2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,61 +50,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Mar 2008 23:04:59 -0000
+X-List-Received-Date: Thu, 20 Mar 2008 00:13:15 -0000
 
-On Wed, 2008-03-19 at 23:58 +0200, yoram bar haim wrote:
-> On Tuesday 18 March 2008 22:37:13 Pavel Roskin wrote:
-> > There is no "savedefault".  It hasn't been implemented yet.  And if it's
-> > implemented, I would actually prefer that grub-emu is only allowed to do
-> > it by the means of hostfs, not directly.
-> 
-> I respcetfully disagree. I think that if possible, host filesystems should 
-> only be accessed as "readonly" by a bootloader.
 
-We are talking about different things.  grub-emu is not a bootloader,
-it's a userspace program.
+Hi!
 
-Anyway, the functionality for writing to files from the bootloader was
-present in GRUB 1, and I think it can be ported to GRUB 2.  Perhaps it
-would be nice to have extra sanity checks for the filesystems that
-checksum, compress or mirror the data.
+Is this patch supposed to fix > 32-bit disk addressing in filesystems?  I
+just setup a ~4 TB hard disk for testing (in qemu), and added a (gpt) partition
+at the end of it, surely above the 2 TiB barrier.
 
-But generally, it's a widely used feature, and I'm not aware of many
-users having their filesystems trashed by GRUB 1.
+What I found puzzling is that grub-emu is capable of listing files in that
+partition _without_ this patch.  Any idea why?  This wasn't really supposed
+to work was it?
 
->  that also saves the efforts 
-> of implementing safe writing capabilities to all filesystems that grub can 
-> possibly read configuration from.
-
-Please note that it's not a general writing capability.  It's a
-capability of writing to a certain short file without changing its
-length or any metadata (timestamps etc).  If necessary, the file can be
-created by a userspace utility that would try to ensure that the file is
-contiguous and uncompressed.  The file could also include its sector
-number at the time of creation, so that the bootloader would not write
-to the file if it was relocated.
-
-> I understand that any alternative (probably exploiting reserved byte at the 
-> MBR or bootsector) is durty hack, so if there is an agreed way to 
-> implement "savedefault" but no time to do that, I will be happy to help by 
-> implementing it in any way that is agreed by the good people here.
-
-It should be possible to write to the GRUB bootloader in the MBR or in
-the reserved part of the filesystem, but it's actually less portable.
-The low-level details of GRUB installation may be different on different
-systems.  Besides, there is less space there.  It would be nice to have
-a whole sector (512 bytes) available.
-
-I think nobody would object that we need savedefault functionality that
-is safe and reasonably portable.  As for the details, perhaps whoever
-supplies the patch should have a choice.
-
-I don't think anyone expects savedefault to work under any conditions,
-such as RAID, LVM and particularly nasty filesystems.  But ext2 and fat
-should work.
+Note: grub itself can't read it yet, but this must be due to disk io problems
+(asides from the lba32 limit in bochsbios).
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
