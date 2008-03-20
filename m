@@ -1,49 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JcI8k-0006pc-UW
-	for mharc-grub-devel@gnu.org; Thu, 20 Mar 2008 06:36:55 -0400
+	id 1JcJsZ-0004VH-G7
+	for mharc-grub-devel@gnu.org; Thu, 20 Mar 2008 08:28:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JcI8h-0006mS-NX
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 06:36:51 -0400
+	id 1JcJsX-0004Ul-MG
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 08:28:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JcI8e-0006is-M3
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 06:36:50 -0400
+	id 1JcJsV-0004UV-Sx
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 08:28:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JcI8e-0006iX-Dr
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 06:36:48 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JcI8d-0002aO-Vn
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 06:36:48 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JcI8Z-0001VS-To; Thu, 20 Mar 2008 11:36:47 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JcI8I-0002iR-Mr; Thu, 20 Mar 2008 11:36:26 +0100
-Date: Thu, 20 Mar 2008 11:36:26 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080320103626.GA10347@thorin>
-References: <20080228104156.GJ350@thorin> <47C69F1D.9090405@leat.rub.de>
-	<20080228170738.GB26926@thorin> <47C7C349.6040303@leat.rub.de>
-	<20080303210656.GD22431@thorin> <47CE91CC.5010603@leat.rub.de>
-	<20080319143815.GA885@thorin> <47E12ED2.2000302@leat.rub.de>
-	<20080319161025.GA4572@thorin> <47E2363B.3020509@leat.rub.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JcJsV-0004US-O4
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 08:28:15 -0400
+Received: from ti-out-0910.google.com ([209.85.142.184])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JcJsV-0004d7-1g
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 08:28:15 -0400
+Received: by ti-out-0910.google.com with SMTP id a20so362433tia.10
+	for <grub-devel@gnu.org>; Thu, 20 Mar 2008 05:28:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=Xu4l2OHt24jq9562gXquo2TNULEv/S/rU55myu6PcRQ=;
+	b=QMB4i6NfbMNqKhozqYIV2Kg3GcVZtuhGlLBdO/Xp02Ou/LcoHmTB8JKU+ilUWWJH7rRFhZjAGOMWohThn2jaGys3E1j7t6Uztenpr3DmOV+iCRnvvCwFa8hGO6SGj0glCqR0pgvr99c5WTXYCV0YtUaqWzIIv7P+gDGt2s5sO64=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=qz8EajRLhWVR5lTh2w06QoHJE9XkWrNMHZB+qJ/99epyZTzFKDydJCjzevbm7+t7jR2I4cyea1bokjBDCB2HMZxGsqybeGbtU5H8loBf6/h/Z/U4dzUyV8xWHCcwEikWoH1Bcq8gHVtPz0PNTQbEG7ohoQJ5q7zxNiH91TRiPAA=
+Received: by 10.110.86.3 with SMTP id j3mr199391tib.9.1206016093088;
+	Thu, 20 Mar 2008 05:28:13 -0700 (PDT)
+Received: by 10.110.62.19 with HTTP; Thu, 20 Mar 2008 05:28:13 -0700 (PDT)
+Message-ID: <ca0f59980803200528p6879cf6an2f06565947e78fb3@mail.gmail.com>
+Date: Thu, 20 Mar 2008 20:28:13 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080320040905.9tndjqzqf4so880g@webmail.spamcop.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <47E2363B.3020509@leat.rub.de>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: "Yoshinori K. Okuji" <okuji@enbug.org>
-Subject: Re: [NEW PATCH] os-prober output parser
+References: <20080320040905.9tndjqzqf4so880g@webmail.spamcop.net>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Proposal for savedefault implementation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,29 +50,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Mar 2008 10:36:52 -0000
+X-List-Received-Date: Thu, 20 Mar 2008 12:28:17 -0000
 
-On Thu, Mar 20, 2008 at 11:02:35AM +0100, Fabian Greffrath wrote:
-> Robert Millan schrieb:
-> >which is very ugly if you ask me.  Okuji, do you have any comments on this?
-> 
-> Apart from this issue, is the script allright?
+On Thu, Mar 20, 2008 at 4:09 PM, Pavel Roskin <proski@gnu.org> wrote:
+> Hello!
+>
+>  I cannot promise I'll do the coding myself, but I've been thinking of
+>  a safe approach to savedefault implementation, and I'd like to share
+>  some of my thoughts.
+>
+>  GRUB should support only one kind of writing to the disk, namely
+>  writing to one sector at a specified offset.  Even that is not
+>  trivial, as we should try to support BIOS, openfirmware and ATA.  And
+>  maybe we should try to support RAID at some point.
+>
+>  There should be a utility capable of creating a "blessed sector" where
+>  GRUB would be allowed to write.  Choosing the location is up to that
+>  utility and the user running it.  It could be a bootloader area of a
+>  partition, a sector on the first track of the hard drive or a file on
+>  the filesystem.
+>
+>  The utility must ensure that GRUB can write to that sector safely at
+>  the boot time.  In particular, it should be indeed aligned at the
+>  sector boundary, it should not be compressed or fragmented.  If it's
+>  on RAID, the bootloader should know what to do.  Only GRUB and the
+>  utility should ever write to that sector.  Using any other tools
+>  should be discouraged.
+>
+>  What could be in the "blessed sector":
+>
+>  version of the utility that created it
+>  minimal version of GRUB allowed to write
+>  sector size
+>  sector number on the drive
+>  data length
+>  modification time?
+>  counter, which is incremented on write?
+>  drives and sectors to write copies to?
+>  settings, perhaps stored as 0-terminated strings in the format key=value
+>
+>  GRUB should read the sector first, perhaps using the filesystem.  It
+>  should check that its version is at least the required one.  Then it
+>  should re-read the sector by the sector number.  The data should be
+>  exactly the same.  That should allow writing by the sector number.
+>
+>  The command for writing should save variables from the environment.
+>  Likewise, reading from the file should copy variables to the
+>  environment.
 
-Also, you can remove this check now:
+Hi,
 
-if [ -z "`grub-probe --help 2> /dev/null | grep '\-d,\ \-\-device'`" ] ; then
-  # grub-probe does not support '--device' option yet (introduced in 1.96+20080228)
-  exit 0
-fi
+I think using a separate sector to store the information is not very
+practical. First of all, we need to modify all of the file system
+modules  to support this new feature, which require non trivial work
+and testing. Besides, some file system doesn't have space for extra
+sector, for example, fat12/fat16. It would be annoying if this
+function can't be used on such fs.
 
-and please include a ChangeLog entry.  As far as I'm concerned, there's nothing
-else missing.
+Perhaps we can just embed the information in core.img itself. We use
+blocklist to find out the disk location and write to it. As core.img
+is normally too big to fit within a filesystem cluster, we don't have
+to worry about inline data. Also, we can read from the sector and
+verify its content first, so that we won't overwrite other area even
+if blocklist give incorrect result.
+
+About the format, i think storing key=value pairs is all we need.
+Other information can be converted to such form. Inside grub2, we can
+add a command to mark some variable as persistent, so that its value
+will be written to disk automatically (or manually).
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Bean
 
 
