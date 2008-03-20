@@ -1,47 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JcEEk-0000Cj-Cw
-	for mharc-grub-devel@gnu.org; Thu, 20 Mar 2008 02:26:50 -0400
+	id 1JcFpl-0002Jh-Vs
+	for mharc-grub-devel@gnu.org; Thu, 20 Mar 2008 04:09:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JcEEi-0000Bm-5E
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 02:26:48 -0400
+	id 1JcFpk-0002Jc-Ii
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 04:09:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JcEEd-0000Ar-Mj
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 02:26:47 -0400
+	id 1JcFpj-0002JB-51
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 04:09:08 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JcEEd-0000Aj-KD
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 02:26:43 -0400
-Received: from smtp6-g19.free.fr ([212.27.42.36])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <tgingold@free.fr>) id 1JcEEd-0003aK-9h
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 02:26:43 -0400
-Received: from smtp6-g19.free.fr (localhost.localdomain [127.0.0.1])
-	by smtp6-g19.free.fr (Postfix) with ESMTP id BC5925FD7C;
-	Thu, 20 Mar 2008 07:26:39 +0100 (CET)
-Received: from saphi (boi78-1-82-232-198-173.fbx.proxad.net [82.232.198.173])
-	by smtp6-g19.free.fr (Postfix) with ESMTP id A00075FD80;
-	Thu, 20 Mar 2008 07:26:39 +0100 (CET)
-Received: from gingold by saphi with local (Exim 3.36 #1 (Debian))
-	id 1JcEM4-0000fH-00; Thu, 20 Mar 2008 07:34:24 +0100
-Date: Thu, 20 Mar 2008 07:34:24 +0100
-To: Robert Millan <rmh@aybabtu.com>
-Message-ID: <20080320063424.GA2553@saphi>
-References: <20080129095922.GA31756@thorin>
-	<1201602926.479f016e27f08@imp.free.fr>
-	<20080129113219.GA22894@thorin>
-	<1201611409.479f22918bed6@imp.free.fr>
-	<20080129131934.GB26291@thorin> <871w80adut.fsf@xs4all.nl>
-	<20080130055734.GD4665@saphi> <20080130132559.GA15395@thorin>
-	<1201709058.47a0a0021e1f3@imp.free.fr>
-	<20080319171130.GA21872@thorin>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JcFpi-0002J8-Vo
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 04:09:07 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JcFpi-000780-J3
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 04:09:06 -0400
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 20 Mar 2008 04:09:06 -0400
+Received: from pool-96-227-21-83.phlapa.east.verizon.net
+	(pool-96-227-21-83.phlapa.east.verizon.net [96.227.21.83]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Thu, 20 Mar 2008
+	04:09:05 -0400
+Message-ID: <20080320040905.9tndjqzqf4so880g@webmail.spamcop.net>
+Date: Thu, 20 Mar 2008 04:09:05 -0400
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
 Content-Disposition: inline
-In-Reply-To: <20080319171130.GA21872@thorin>
-User-Agent: Mutt/1.5.9i
-From: Tristan Gingold <tgingold@free.fr>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: tgingold@free.fr, The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: IA64 port
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Proposal for savedefault implementation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,16 +47,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Mar 2008 06:26:48 -0000
+X-List-Received-Date: Thu, 20 Mar 2008 08:09:08 -0000
 
-On Wed, Mar 19, 2008 at 06:11:31PM +0100, Robert Millan wrote:
-[...]
-> > Fine for me.
-> 
-> Will you send a new patch for this?
+Hello!
 
-Yes, I still plan to update my patches.  But I am currently out of time...
+I cannot promise I'll do the coding myself, but I've been thinking of =20
+a safe approach to savedefault implementation, and I'd like to share =20
+some of my thoughts.
 
-Tristan.
+GRUB should support only one kind of writing to the disk, namely =20
+writing to one sector at a specified offset.  Even that is not =20
+trivial, as we should try to support BIOS, openfirmware and ATA.  And =20
+maybe we should try to support RAID at some point.
+
+There should be a utility capable of creating a "blessed sector" where =20
+GRUB would be allowed to write.  Choosing the location is up to that =20
+utility and the user running it.  It could be a bootloader area of a =20
+partition, a sector on the first track of the hard drive or a file on =20
+the filesystem.
+
+The utility must ensure that GRUB can write to that sector safely at =20
+the boot time.  In particular, it should be indeed aligned at the =20
+sector boundary, it should not be compressed or fragmented.  If it's =20
+on RAID, the bootloader should know what to do.  Only GRUB and the =20
+utility should ever write to that sector.  Using any other tools =20
+should be discouraged.
+
+What could be in the "blessed sector":
+
+version of the utility that created it
+minimal version of GRUB allowed to write
+sector size
+sector number on the drive
+data length
+modification time?
+counter, which is incremented on write?
+drives and sectors to write copies to?
+settings, perhaps stored as 0-terminated strings in the format key=3Dvalue
+
+GRUB should read the sector first, perhaps using the filesystem.  It =20
+should check that its version is at least the required one.  Then it =20
+should re-read the sector by the sector number.  The data should be =20
+exactly the same.  That should allow writing by the sector number.
+
+The command for writing should save variables from the environment.  =20
+Likewise, reading from the file should copy variables to the =20
+environment.
+
+--=20
+Regards,
+Pavel Roskin
 
 
