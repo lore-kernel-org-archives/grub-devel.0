@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JcMYp-0002PD-Vh
-	for mharc-grub-devel@gnu.org; Thu, 20 Mar 2008 11:20:08 -0400
+	id 1JcMk0-0001AV-9O
+	for mharc-grub-devel@gnu.org; Thu, 20 Mar 2008 11:31:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JcMYn-0002O1-3U
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 11:20:05 -0400
+	id 1JcMjy-00018L-Dx
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 11:31:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JcMYl-0002NJ-NP
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 11:20:04 -0400
+	id 1JcMjw-00017R-MB
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 11:31:37 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JcMYl-0002NC-CQ
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 11:20:03 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JcMYl-0002yA-Bq
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 11:20:03 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1JcMYY-0001uI-5V; Thu, 20 Mar 2008 16:19:51 +0100
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1JcMY8-0005iw-Fi; Thu, 20 Mar 2008 16:19:24 +0100
-Date: Thu, 20 Mar 2008 16:19:24 +0100
-From: Robert Millan <rmh@aybabtu.com>
-To: "Yoshinori K. Okuji" <okuji@enbug.org>
-Message-ID: <20080320151924.GA21883@thorin>
-References: <200803201137.49444.okuji@enbug.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <200803201137.49444.okuji@enbug.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JcMjw-00017H-FG
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 11:31:36 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JcMjw-0005SY-AS
+	for grub-devel@gnu.org; Thu, 20 Mar 2008 11:31:36 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 20 Mar 2008 11:31:33 -0400
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id B6537619058
+	for <grub-devel@gnu.org>; Thu, 20 Mar 2008 11:31:33 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080320131046.GA16344@thorin>
+References: <20080212005113.nlirwi2ko4gkg80s@webmail.spamcop.net>
+	<20080212113451.GB19144@thorin>  <20080320131046.GA16344@thorin>
+Content-Type: text/plain
+Date: Thu, 20 Mar 2008 11:31:33 -0400
+Message-Id: <1206027093.31267.21.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: Bean <bean123ch@gmail.com>, grub-devel@gnu.org
-Subject: Re: Summer of Code mailing lists and ideas
+Subject: Re: Rename update-grub to grub-update?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,25 +46,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Mar 2008 15:20:05 -0000
+X-List-Received-Date: Thu, 20 Mar 2008 15:31:38 -0000
 
+On Thu, 2008-03-20 at 14:10 +0100, Robert Millan wrote:
 
-Hi!
+> On a second thought, this wouldn't be much of an issue if Debian can have its
+> own "update-grub" which wraps around "grub-mkconfig" or whatever you want to
+> call it.
+> 
+> Additionally, this would allow us to change the CLI to something that doesn't
+> hardcode /boot/grub/grub.cfg and provides greater flexibility, e.g.:
+> 
+>   grub-mkconfig -o /boot/grub/grub.cfg
+> 
+> which is also useful for Debian.
 
-I checked in a few of ideas in the GRUB web site (also updated it removed some
-obsolete stuff).  Would be nice if you can review them and comment/improve
-before mentioning them to summer-of-code@gnu.org.  They are:
-
-USB support
-ATA (parallel and serial)
-Accessing encrypted partitions
-Localisation infrastructure
+Fine with me.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
