@@ -1,43 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jcf7G-0006T5-HT
-	for mharc-grub-devel@gnu.org; Fri, 21 Mar 2008 07:08:54 -0400
+	id 1JcfRJ-00012S-AP
+	for mharc-grub-devel@gnu.org; Fri, 21 Mar 2008 07:29:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jcf7F-0006SN-Cz
-	for grub-devel@gnu.org; Fri, 21 Mar 2008 07:08:53 -0400
+	id 1JcfRH-00012G-Hk
+	for grub-devel@gnu.org; Fri, 21 Mar 2008 07:29:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jcf7D-0006Rn-OZ
-	for grub-devel@gnu.org; Fri, 21 Mar 2008 07:08:52 -0400
+	id 1JcfRF-00011u-4g
+	for grub-devel@gnu.org; Fri, 21 Mar 2008 07:29:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jcf7D-0006Rk-Id
-	for grub-devel@gnu.org; Fri, 21 Mar 2008 07:08:51 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JcfRE-00011p-VW
+	for grub-devel@gnu.org; Fri, 21 Mar 2008 07:29:33 -0400
+Received: from wx-out-0506.google.com ([66.249.82.224])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Jcf7D-0002ns-1f
-	for grub-devel@gnu.org; Fri, 21 Mar 2008 07:08:51 -0400
-Received: by ti-out-0910.google.com with SMTP id a20so480574tia.10
-	for <grub-devel@gnu.org>; Fri, 21 Mar 2008 04:08:49 -0700 (PDT)
+	(envelope-from <kalamatee@gmail.com>) id 1JcfRE-0007hX-J1
+	for grub-devel@gnu.org; Fri, 21 Mar 2008 07:29:32 -0400
+Received: by wx-out-0506.google.com with SMTP id s7so1500585wxc.24
+	for <grub-devel@gnu.org>; Fri, 21 Mar 2008 04:29:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=gpfmkkKW1houj4moyFDyldFmv7FAcEH3pm/62edEMF0=;
-	b=jQb6Q8cJLjmWVqE3lndDSaHaHqFGPa1b3Y+eJuQI80U7SHIZHrX45ytg4Zn0evTtxldZr4HpBbMocH+fGSNwKIttVgboD13TI5vvKOuJ1BuSS49KMkES+a9YLlr9W3aDoZnWXkxNWL70iZcBU09I7rV5+JX75clGzak7bmZXDio=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=KsZabUN0M8tDRVYa+07PaaEDPAV6FZtkPGho4MFv4fI=;
+	b=rExvJ0BxAiWVfSg2eaZ1TX87A9p1LPsmZ9EFg9BkNqQxjh+G0qVnAVZJkJd/x/SMpWTrlmCXrfHl/MwoZo0sUp0fxVY4CYR4oJV0nuQ+8aGJqCKgvBrKW6Bd+GywJC3fRgQFemNWg+ANOz+lQxDliF4TGJQdPz1QDwuSyq0D9Y4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=YHwSkYcGUer/xDwCSi+zWsyyJnpG7zwLuOpYhhPq4W6gPyl48kSgY66JoDC+axwViQDm5rLYUR3tky1cEVGIcQkpPTWN8bIlAAtqoXrOyME82HU/93Es4BFL5P7avnNYGdvM7sCt1ev+R95o2O0tDsU67cfD/H3CWkZsMJ3MOyk=
-Received: by 10.110.49.6 with SMTP id w6mr887451tiw.2.1206097728983;
-	Fri, 21 Mar 2008 04:08:48 -0700 (PDT)
-Received: by 10.110.62.19 with HTTP; Fri, 21 Mar 2008 04:08:48 -0700 (PDT)
-Message-ID: <ca0f59980803210408j5f2b3921hec4aff3aa44058e5@mail.gmail.com>
-Date: Fri, 21 Mar 2008 19:08:48 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <5cc84b460803201753j2c1dbc85mc4e28e3ddfecf07b@mail.gmail.com>
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=jcMZq1sTfRLGgUOV3Y6dQQHtbu//ey7oMWVq6XMXNWr/Vi4TTmSjQwBlTCmPnZDTKvDczTEHs9M8OCB9RBrSVu24W3Qp0tGkJyp9Zd2TIDnLDuhFUiI2F9sU8p9J5kDIGKLTbuFlMx1urIcvYpX8YBrp3NNgRGSXkZER7fTBDQw=
+Received: by 10.70.29.7 with SMTP id c7mr4038521wxc.77.1206098971776;
+	Fri, 21 Mar 2008 04:29:31 -0700 (PDT)
+Received: by 10.70.48.7 with HTTP; Fri, 21 Mar 2008 04:29:31 -0700 (PDT)
+Message-ID: <5cc84b460803210429j26398ffdnd9fa3856c287bf62@mail.gmail.com>
+Date: Fri, 21 Mar 2008 11:29:31 +0000
+From: Kalamatee <kalamatee@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <5cc84b460803201753j2c1dbc85mc4e28e3ddfecf07b@mail.gmail.com>
+Content-Type: multipart/mixed; boundary="----=_Part_573_1966739.1206098971762"
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Problems booting AROS64's bootstrap with grub2..
+Subject: [PATCH] Silently ignore grub_file_read when p_filesz == 0
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,54 +46,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Mar 2008 11:08:53 -0000
+X-List-Received-Date: Fri, 21 Mar 2008 11:29:35 -0000
 
-On Fri, Mar 21, 2008 at 8:53 AM, Kalamatee <kalamatee@gmail.com> wrote:
-> OK,
->
-> Currently theres 2 problems im aware of that I could use some verification
-> of ..
->
-> Firstly... Grub2 currently fails in loader/i386/pc/multiboot.c line 145 when
-> trying to load the elf-32 boostrap code.
->
-> heres a readelf dump of the file in question ..
->
-> http://rafb.net/p/AH4Qkx97.html
->
-> As you can see, the first program segment has a FileSiz of 0x00000, but a
-> MemSiz of 0x0f400.
->
-> Im not familiar with the elf specification and cant find any solid
-> information that says whether this is legal or not, so ive tried playing
-> with grub2s multboot elf loader code and found the following.
->
-> If I skip this segment completely AROS64 fails to jump into its 64bit
-> environment using ljmp (presumably since the bss section contains random
-> data causing it to jump somewhere outside of the valid memory range).  If I
-> change the elf loader so it only attempts the grub_read_file when
-> phdr->p_filesz > 0, AROS64 continues to boot as it is expected to. From this
-> I suspect only attempting to load the file data when filesz > 0 is the
-> correct behaviour (and if it is 0 but memsz > 0, it should still clear the
-> segments memory range) - but could do with some verification from someone
-> who understands the elf spec's.
+------=_Part_573_1966739.1206098971762
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_574_16301763.1206098971763"
 
-I take a look at the grub_file_read, when len = 0, it actually means
-reading until the end of file. So i guess you should skip the
-grub_file_read call if the size is 0.
+------=_Part_574_16301763.1206098971763
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
->
-> Secondly, After addressing the first issue, AROS64 bails out further on.
-> Studying its code it appears to "require" the mmap data that grub legacy
-> provided - however I cant seem to find mention of it in grub2.  Am i correct
-> in assuming grub2 only currently passes a flat memory region to multiboot
-> os'es via mem_upper/mem_lower? If yes, I can atleast look at fixing AROS to
-> use this single region if the mmap data is unavailable.
+After reading through the ELF specs (
+http://www.muppetlabs.com/~breadbox/software/ELF.txt) its become clear that
+a PT_LOAD with p_filesz == 0,is valid - and after checking some elf binaries
+ive found a number of cases where this is true (including the bootstrap of
+AROS64)
 
-Yes, the multiboot loader of grub2 doesn't pass the mmap information,
-but mem_upper/mem_lower is available.
+please find a patch enclosed to change the behaviour of multiboot.c's elf
+loader to silently ignore loading the data if p_filesz == 0
 
--- 
-Bean
+2008-03-21  Kalamatee kalamatee@gmail.com
+
+        * loader/i386/pc/multiboot.c
+        (grub_multiboot_load_elf32): If p_filesz == 0, do not attempt to
+read data from the file.
+        (grub_multiboot_load_elf64): If p_filesz == 0, do not attempt to
+read data from the file.
+
+------=_Part_574_16301763.1206098971763
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<div>After reading through the ELF specs (<a href="http://www.muppetlabs.com/~breadbox/software/ELF.txt">http://www.muppetlabs.com/~breadbox/software/ELF.txt</a>)&nbsp;its become clear that a PT_LOAD with p_filesz == 0,is valid - and after checking some elf binaries ive found a number of cases where this is true (including the bootstrap of AROS64)</div>
+
+<div>&nbsp;</div>
+<div>please find a patch enclosed to change the behaviour of multiboot.c&#39;s elf loader to silently ignore loading the data if p_filesz == 0</div>
+<div>&nbsp;</div>
+<div>2008-03-21&nbsp; Kalamatee <a href="mailto:kalamatee@gmail.com">kalamatee@gmail.com</a><br><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * loader/i386/pc/multiboot.c</div>
+<div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (grub_multiboot_load_elf32): If p_filesz == 0, do not attempt to read data from the file.<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (grub_multiboot_load_elf64): If p_filesz == 0, do not attempt to read data from the file.</div>
+<div>&nbsp;</div>
+
+------=_Part_574_16301763.1206098971763--
+
+------=_Part_573_1966739.1206098971762
+Content-Type: application/octet-stream; name=multiboot.diff
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fe2nzvgm
+Content-Disposition: attachment; filename=multiboot.diff
+
+ZGlmZiAtdSAtOCAtcCAtcjEuMTkgbXVsdGlib290LmMKLS0tIGxvYWRlci9pMzg2L3BjL211bHRp
+Ym9vdC5jICA1IE1hciAyMDA4IDA1OjA5OjM1IC0wMDAwICAgICAgIDEuMTkKKysrIGxvYWRlci9p
+Mzg2L3BjL211bHRpYm9vdC5jICAyMSBNYXIgMjAwOCAxMToyMDowMSAtMDAwMApAQCAtMTM0LDE4
+ICsxMzQsMTggQEAgZ3J1Yl9tdWx0aWJvb3RfbG9hZF9lbGYzMiAoZ3J1Yl9maWxlX3QgZgogICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgcGhkci0+cF9wYWRkciArIHBoZHItPnBfbWVtc3os
+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBncnViX29zX2FyZWFfYWRkciArIGdydWJf
+b3NfYXJlYV9zaXplKTsKIAogICAgICAgICAgIGlmIChncnViX2ZpbGVfc2VlayAoZmlsZSwgKGdy
+dWJfb2ZmX3QpIHBoZHItPnBfb2Zmc2V0KQogICAgICAgICAgICAgID09IChncnViX29mZl90KSAt
+MSkKICAgICAgICAgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9PUywKICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICJpbnZhbGlkIG9mZnNldCBpbiBwcm9ncmFtIGhlYWRl
+ciIpOwogCi0gICAgICAgICAgaWYgKGdydWJfZmlsZV9yZWFkIChmaWxlLCAodm9pZCAqKSBwaGRy
+LT5wX3BhZGRyLCBwaGRyLT5wX2ZpbGVzeikKLSAgICAgICAgICAgICAgIT0gKGdydWJfc3NpemVf
+dCkgcGhkci0+cF9maWxlc3opCisgICAgICAgICAgaWYgKChwaGRyLT5wX2ZpbGVzeiA+IDApICYm
+IChncnViX2ZpbGVfcmVhZCAoZmlsZSwgKHZvaWQgKikgcGhkci0+cF9wYWRkciwgcGhkci0+cF9m
+aWxlc3opCisgICAgICAgICAgICAgICE9IChncnViX3NzaXplX3QpIHBoZHItPnBfZmlsZXN6KSkK
+ICAgICAgICAgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9PUywKICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICJjb3VsZG4ndCByZWFkIHNlZ21lbnQgZnJvbSBmaWxlIik7
+CiAKICAgICAgICAgICBpZiAocGhkci0+cF9maWxlc3ogPCBwaGRyLT5wX21lbXN6KQogICAgICAg
+ICAgICAgZ3J1Yl9tZW1zZXQgKChjaGFyICopIHBoZHItPnBfcGFkZHIgKyBwaGRyLT5wX2ZpbGVz
+eiwgMCwKICAgICAgICAgICAgICAgICAgICAgICAgIHBoZHItPnBfbWVtc3ogLSBwaGRyLT5wX2Zp
+bGVzeik7CiAKICAgICAgICAgICBpZiAoKGVudHJ5ID49IHBoZHItPnBfdmFkZHIpICYmCkBAIC0y
+MjEsMTggKzIyMSwxOCBAQCBncnViX211bHRpYm9vdF9sb2FkX2VsZjY0IChncnViX2ZpbGVfdCBm
+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBwaGRyLT5wX3BhZGRyICsgcGhkci0+cF9t
+ZW1zeiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIChncnViX3VpbnQ2NF90KSBncnVi
+X29zX2FyZWFfYWRkciArIChncnViX3VpbnQ2NF90KSBncnViX29zX2FyZWFfc2l6ZSk7CiAKICAg
+ICAgICAgIGlmIChncnViX2ZpbGVfc2VlayAoZmlsZSwgKGdydWJfb2ZmX3QpIHBoZHItPnBfb2Zm
+c2V0KQogICAgICAgICAgICAgID09IChncnViX29mZl90KSAtMSkKICAgICAgICAgICAgcmV0dXJu
+IGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9PUywKICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICJpbnZhbGlkIG9mZnNldCBpbiBwcm9ncmFtIGhlYWRlciIpOwogCi0gICAgICAgICBpZiAo
+Z3J1Yl9maWxlX3JlYWQgKGZpbGUsICh2b2lkICopICgoZ3J1Yl91aW50MzJfdCkgcGhkci0+cF9w
+YWRkciksCi0gICAgICAgICAgICAgICAgICAgICAgICAgICAgIHBoZHItPnBfZmlsZXN6KQorICAg
+ICAgICAgaWYgKChwaGRyLT5wX2ZpbGVzeiA+IDApICYmIChncnViX2ZpbGVfcmVhZCAoZmlsZSwg
+KHZvaWQgKikgKChncnViX3VpbnQzMl90KSBwaGRyLT5wX3BhZGRyKSwKKyAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgcGhkci0+cF9maWxlc3opKQogICAgICAgICAgICAgICAhPSAoZ3J1Yl9z
+c2l6ZV90KSBwaGRyLT5wX2ZpbGVzeikKICAgICAgICAgICAgcmV0dXJuIGdydWJfZXJyb3IgKEdS
+VUJfRVJSX0JBRF9PUywKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJjb3VsZG4ndCBy
+ZWFkIHNlZ21lbnQgZnJvbSBmaWxlIik7CiAKICAgICAgICAgICBpZiAocGhkci0+cF9maWxlc3og
+PCBwaGRyLT5wX21lbXN6KQogICAgICAgICAgICBncnViX21lbXNldCAoKChjaGFyICopICgoZ3J1
+Yl91aW50MzJfdCkgcGhkci0+cF9wYWRkcikKICAgICAgICAgICAgICAgICAgICAgICAgICArIHBo
+ZHItPnBfZmlsZXN6KSwKICAgICAgICAgICAgICAgICAgICAgICAgIDAsCg==
+------=_Part_573_1966739.1206098971762--
 
 
