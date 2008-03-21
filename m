@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JcVW1-0002Ry-5C
-	for mharc-grub-devel@gnu.org; Thu, 20 Mar 2008 20:53:49 -0400
+	id 1Jcd49-0000RD-OQ
+	for mharc-grub-devel@gnu.org; Fri, 21 Mar 2008 04:57:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JcVVy-0002RE-He
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 20:53:46 -0400
+	id 1Jcd48-0000R6-CN
+	for grub-devel@gnu.org; Fri, 21 Mar 2008 04:57:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JcVVx-0002Ph-9l
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 20:53:45 -0400
+	id 1Jcd46-0000QZ-KF
+	for grub-devel@gnu.org; Fri, 21 Mar 2008 04:57:31 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JcVVx-0002PY-2d
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 20:53:45 -0400
-Received: from wx-out-0506.google.com ([66.249.82.232])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jcd46-0000QV-Aa
+	for grub-devel@gnu.org; Fri, 21 Mar 2008 04:57:30 -0400
+Received: from ti-out-0910.google.com ([209.85.142.187])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kalamatee@gmail.com>) id 1JcVVw-0004KJ-Jh
-	for grub-devel@gnu.org; Thu, 20 Mar 2008 20:53:44 -0400
-Received: by wx-out-0506.google.com with SMTP id s7so1270087wxc.24
-	for <grub-devel@gnu.org>; Thu, 20 Mar 2008 17:53:43 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1Jcd45-0006TA-Lp
+	for grub-devel@gnu.org; Fri, 21 Mar 2008 04:57:30 -0400
+Received: by ti-out-0910.google.com with SMTP id a20so475873tia.10
+	for <grub-devel@gnu.org>; Fri, 21 Mar 2008 01:57:26 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=oew/Ev7qhTH6bEQzpKiVrEilli4UIGEp9twJ3ewKHsg=;
-	b=iXVkcKbQ3QcQ8Joo6TiDtBwPudz2M1Qtc9ZYu1dwoKjeMpBlMaugAS4io9fO/xjDK4eBcRx7kT6rw8duBLOrNFIiT3INYjqO8SqhwLN54S3yeZUsP7bmh0PT9k6g9URW60td8Setp6Li+dhMVhJvnRqF93FPCibxjY9dN9rCaF8=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=nKS+X+GQFYMiKTzswFa5e87+e3SzLON+8eelwLjbje4=;
+	b=nzmQn1atg5+5piGT0LE3pVl9YS8K/nLs75Blpg4uj8LEbUFNGsKs24eyrMSrG040AkE+i1qnVxgrSDVaV88MgTrRXwxLizK4s5GuMqvFeZjz6cZ/s9FeuLnjNh1sP99X7S3r5Hrunw2sjd7HJuAa8No+54ykI9mPPEBTK58OoT4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=N7CfXE9GyqWLDuJo/OQFx1Yjm47JPGSQ5pFmIaU5UaKLDUEPXzjaaKOj6BFKngWjK0iZEJKDgtraDyVi76mKaBZR7n6lj6XlJbuQVnrf7g9fQvDAARD8ODeCLzAUZdJFtKiZuBgei4lW45JiU59rxtRVNYj0qiacDbl/SR/V9cg=
-Received: by 10.70.24.3 with SMTP id 3mr3393715wxx.15.1206060822899;
-	Thu, 20 Mar 2008 17:53:42 -0700 (PDT)
-Received: by 10.70.48.7 with HTTP; Thu, 20 Mar 2008 17:53:41 -0700 (PDT)
-Message-ID: <5cc84b460803201753j2c1dbc85mc4e28e3ddfecf07b@mail.gmail.com>
-Date: Fri, 21 Mar 2008 00:53:41 +0000
-From: Kalamatee <kalamatee@gmail.com>
-To: grub-devel@gnu.org
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=tLoivi1YvwjomqQqqpF8Ceug9eEOIbuAwhdn2OC4a/df7OwYN2aWe+6YLB70vql1JeEdUdTjbCELr2AlD4MZRh/Arci18ki0cjUGqVg+T0rBWFdj+6bQrPoRiCEpHvZWGg1mBAGKGaew+WxdToRJMRmzu3CLsyAFxpUDZfb0N/w=
+Received: by 10.110.43.18 with SMTP id q18mr875770tiq.52.1206089846026;
+	Fri, 21 Mar 2008 01:57:26 -0700 (PDT)
+Received: by 10.110.62.19 with HTTP; Fri, 21 Mar 2008 01:57:25 -0700 (PDT)
+Message-ID: <ca0f59980803210157v3c3467bh2e25e5d5754eaf33@mail.gmail.com>
+Date: Fri, 21 Mar 2008 16:57:25 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1206030362.31267.48.camel@dv>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_6070_32070315.1206060822901"
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <20080320040905.9tndjqzqf4so880g@webmail.spamcop.net>
+	<ca0f59980803200528p6879cf6an2f06565947e78fb3@mail.gmail.com>
+	<1206030362.31267.48.camel@dv>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Problems booting AROS64's bootstrap with grub2..
+Subject: Re: Proposal for savedefault implementation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,78 +52,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Mar 2008 00:53:47 -0000
+X-List-Received-Date: Fri, 21 Mar 2008 08:57:32 -0000
 
-------=_Part_6070_32070315.1206060822901
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Fri, Mar 21, 2008 at 12:26 AM, Pavel Roskin <proski@gnu.org> wrote:
+> On Thu, 2008-03-20 at 20:28 +0800, Bean wrote:
+>
+>  > I think using a separate sector to store the information is not very
+>  > practical. First of all, we need to modify all of the file system
+>  > modules  to support this new feature, which require non trivial work
+>  > and testing.
+>
+>  I'm afraid you misunderstood something.  Are you talking about the
+>  bootloader or about the utility for creating the sector?  The bootloader
+>  should write only by the block number.  No filesystem code is involved.
+>
+>  The utility only needs to know which filesystems are safe to write to.
+>  It should also know the sector number, but I think LILO can do it
+>  somehow without any filesystem support.  Even GRUB should be able to do
+>  it if it doesn't embed the core image.  The worst case scenario is that
+>  we add some tracing code to our filesystem implementation (userspace
+>  only), which would record the last sector accessed for reading.  This
+>  way we'll know the location of the file by reading from it.
+>
+>
+>  >  Besides, some file system doesn't have space for extra
+>  > sector, for example, fat12/fat16. It would be annoying if this
+>  > function can't be used on such fs.
+>
+>  What extra space are you talking about?  I actually think FAT is one of
+>  the easiest filesystems to support because it has no checksums, no
+>  compression, no tail packing and no sparse files.  A 512-byte long file
+>  would always occupy exactly one sector.
 
-OK,
+I'm sorry, i do misunderstand your point. i thought you mean saving
+the information in some reserved sector of file system.
 
-Currently theres 2 problems im aware of that I could use some verification
-of ..
+>
+>
+>  > Perhaps we can just embed the information in core.img itself. We use
+>  > blocklist to find out the disk location and write to it. As core.img
+>  > is normally too big to fit within a filesystem cluster, we don't have
+>  > to worry about inline data. Also, we can read from the sector and
+>  > verify its content first, so that we won't overwrite other area even
+>  > if blocklist give incorrect result.
+>
+>  I don't see much difference between using core.img and a separate file,
+>  except that using a separate file gives more flexibility.
+>
+>  By the way, you are inconsistent here.  If writing a separate file
+>  requires changes to all filesystems, how come writing to core.img
+>  doesn't require it?
+>
+>  The only difference in my proposal is to have the blocklist (consisting
+>  of one sector) in the writable file itself, not in the bootloader.
+>
 
-Firstly... Grub2 currently fails in loader/i386/pc/multiboot.c line 145 when
-trying to load the elf-32 boostrap code.
+Yes, using core.img and a separate file is not that different. but if
+we use normal file, we must create a large enough one.
 
-heres a readelf dump of the file in question ..
-
-http://rafb.net/p/AH4Qkx97.html
-
-As you can see, the first program segment has a FileSiz of 0x00000, but a
-MemSiz of 0x0f400.
-
-Im not familiar with the elf specification and cant find any solid
-information that says whether this is legal or not, so ive tried playing
-with grub2s multboot elf loader code and found the following.
-
-If I skip this segment completely AROS64 fails to jump into its 64bit
-environment using ljmp (presumably since the bss section contains random
-data causing it to jump somewhere outside of the valid memory range).  If I
-change the elf loader so it only attempts the grub_read_file when
-phdr->p_filesz > 0, AROS64 continues to boot as it is expected to. From this
-I suspect only attempting to load the file data when filesz > 0 is the
-correct behaviour (and if it is 0 but memsz > 0, it should still clear
-the segments memory range) - but could do with some verification from
-someone who understands the elf spec's.
-
-Secondly, After addressing the first issue, AROS64 bails out further on.
-Studying its code it appears to "require" the mmap data that grub legacy
-provided - however I cant seem to find mention of it in grub2.  Am i correct
-in assuming grub2 only currently passes a flat memory region to multiboot
-os'es via mem_upper/mem_lower? If yes, I can atleast look at fixing AROS to
-use this single region if the mmap data is unavailable.
-
-Any help regarding these two issues would be greatly appreciated
-
-------=_Part_6070_32070315.1206060822901
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-<div>OK,</div>
-<div>&nbsp;</div>
-<div>Currently theres 2 problems im aware of that I could use some verification of ..</div>
-<div>&nbsp;</div>
-<div>Firstly... Grub2 currently fails in loader/i386/pc/multiboot.c line 145 when trying to load the elf-32 boostrap code.</div>
-<div>&nbsp;</div>
-<div>heres a readelf dump of the file in question ..</div>
-<div>&nbsp;</div>
-<div><a href="http://rafb.net/p/AH4Qkx97.html">http://rafb.net/p/AH4Qkx97.html</a></div>
-<div>&nbsp;</div>
-<div>As you can see, the first program segment has a FileSiz of 0x00000, but a MemSiz&nbsp;of 0x0f400.</div>
-<div>&nbsp;</div>
-<div>Im not familiar with the elf specification and cant find any solid information that says whether this is legal or not, so ive tried playing with grub2s multboot elf loader code and found the following.</div>
-<div>&nbsp;</div>
-<div>If I skip this segment completely AROS64 fails to jump into its 64bit environment using ljmp (presumably since the bss section contains random data causing it to jump somewhere outside of the valid memory range).&nbsp; If I change the elf loader so it only attempts the grub_read_file when phdr-&gt;p_filesz&nbsp;&gt; 0, AROS64 continues to boot as it is expected to. From this I suspect only attempting to load the file data when filesz &gt; 0&nbsp;is the correct behaviour (and if it is 0 but memsz &gt; 0, it should still clear the&nbsp;segments memory range)&nbsp;- but could do with some verification from someone who understands the elf spec&#39;s.</div>
-
-<div>&nbsp;</div>
-<div>Secondly, After addressing the first issue, AROS64 bails out further on.&nbsp; Studying its code it appears to &quot;require&quot; the mmap data that grub legacy provided - however I cant seem to find mention of it in grub2.&nbsp; Am i correct in assuming grub2 only currently passes a flat memory region to multiboot os&#39;es via mem_upper/mem_lower? If yes, I can atleast look at fixing AROS to use this single region if the mmap data is unavailable.</div>
-
-<div>&nbsp;</div>
-<div>Any help regarding these two issues would be greatly appreciated</div>
-
-------=_Part_6070_32070315.1206060822901--
+-- 
+Bean
 
 
