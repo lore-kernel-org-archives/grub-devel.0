@@ -1,53 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jcy4i-0001IZ-C5
-	for mharc-grub-devel@gnu.org; Sat, 22 Mar 2008 03:23:32 -0400
+	id 1JdX0u-0004rj-AZ
+	for mharc-grub-devel@gnu.org; Sun, 23 Mar 2008 16:41:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jcy4h-0001IU-OB
-	for grub-devel@gnu.org; Sat, 22 Mar 2008 03:23:31 -0400
+	id 1JdX0s-0004rM-8V
+	for grub-devel@gnu.org; Sun, 23 Mar 2008 16:41:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jcy4g-0001Ha-3V
-	for grub-devel@gnu.org; Sat, 22 Mar 2008 03:23:31 -0400
+	id 1JdX0q-0004qx-Mk
+	for grub-devel@gnu.org; Sun, 23 Mar 2008 16:41:54 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jcy4f-0001HJ-Uk
-	for grub-devel@gnu.org; Sat, 22 Mar 2008 03:23:29 -0400
-Received: from mx20.gnu.org ([199.232.41.8])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1Jcy4f-000143-BU
-	for grub-devel@gnu.org; Sat, 22 Mar 2008 03:23:29 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1Jcy4e-0008Ue-DN
-	for grub-devel@gnu.org; Sat, 22 Mar 2008 03:23:28 -0400
-Received: by ti-out-0910.google.com with SMTP id a20so529672tia.10
-	for <grub-devel@gnu.org>; Sat, 22 Mar 2008 00:23:24 -0700 (PDT)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JdX0q-0004qu-GC
+	for grub-devel@gnu.org; Sun, 23 Mar 2008 16:41:52 -0400
+Received: from wf-out-1314.google.com ([209.85.200.168])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <proyvind@gmail.com>) id 1JdX0p-0001sL-Vb
+	for grub-devel@gnu.org; Sun, 23 Mar 2008 16:41:52 -0400
+Received: by wf-out-1314.google.com with SMTP id 29so2684260wff.24
+	for <grub-devel@gnu.org>; Sun, 23 Mar 2008 13:41:50 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=xgJwyhGOG4/qmMkuMgWtxnj80jx5HbMJTNecmbCpUK0=;
-	b=ky+vacxmnzA6VjXcFihcvW6wsRiv91qof+b49O9JWNsmrPeQeu0sStadcRZsU28giJIfjfSM8YQht7f+TdzBpN7Ps0xoqm+qVUb5tX3v17xUJfGsZgoebF03UTGoEd1vYy4pM+jQClp/oVARgYo7UqLNnsmGKUjIXe4/NqA33L8=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=s4wuJrUUnsDbJbOM8REB5LZ7n2dSw4c2V6brqroerwA=;
+	b=BsLcvJ8N058OLSqSuKpw4gTV5WOKc6VG3yIQ7zQGYwdSS/wMpCRdzSnVljHo/qLRGp1GSO0o6of4JlRWoQF4RbmUnwyQ0t8v/UrDUBGRw7zvqgefeYfCjdY0DUKAzGEDECd95ODU+lTGkvfuYggHmZkJlqtcpg1Ag4YYnsJrBBU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=iHgdq1SxOB0Z+B9iZA0ZKvpSw0LQEUtpSsFZxhW00M/kLv53cqO24ZECpTqmcUWb9PhN8cmdkMvmWuzcmZZ5L3u+9V6TbPtyY8IhzVLQAkrvc7ca/UZPxcLOMb5AOGgu/lFHSkROnKIiDPzyAFkL6fi+/gbYy1iPF/IJCd30dvQ=
-Received: by 10.110.2.2 with SMTP id 2mr962735tib.14.1206170604097;
-	Sat, 22 Mar 2008 00:23:24 -0700 (PDT)
-Received: by 10.110.62.19 with HTTP; Sat, 22 Mar 2008 00:23:24 -0700 (PDT)
-Message-ID: <ca0f59980803220023o1967d58ewaba7cd3afcde0bf9@mail.gmail.com>
-Date: Sat, 22 Mar 2008 15:23:24 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1206167819.22775.46.camel@dv>
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=fThJhwaEAZSNkJQvhxve3Iw+CGeHFSeMeBzlCxg5fmelb1mrcPfzAlUtxx5q+9Lmqfqp7HH7zecxMuyUQWL3T01jIevvhNmm+cT0spQsN/E2KppxJN87AwP2x0JmWhdZ6Vic4NO1LScw0QhlvFM9C+prh1kdmIR1UwkEMczJJg0=
+Received: by 10.142.212.19 with SMTP id k19mr3926039wfg.86.1206304910466;
+	Sun, 23 Mar 2008 13:41:50 -0700 (PDT)
+Received: by 10.142.12.12 with HTTP; Sun, 23 Mar 2008 13:41:50 -0700 (PDT)
+Message-ID: <534660c60803231341s7f98810dp934b96e8bd319018@mail.gmail.com>
+Date: Sun, 23 Mar 2008 21:41:50 +0100
+From: "=?ISO-8859-1?Q?Per_=D8yvind_Karlsen?=" <proyvind@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <20080320040905.9tndjqzqf4so880g@webmail.spamcop.net>
-	<ca0f59980803200528p6879cf6an2f06565947e78fb3@mail.gmail.com>
-	<1206030362.31267.48.camel@dv>
-	<ca0f59980803210157v3c3467bh2e25e5d5754eaf33@mail.gmail.com>
-	<ca0f59980803210431gb9c4b74i74b1c1301d881943@mail.gmail.com>
-	<1206167819.22775.46.camel@dv>
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Proposal for savedefault implementation
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_7679_25209844.1206304910438"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: grub-setup fails to set device (regression in cvs since 0.96)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,85 +47,208 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 22 Mar 2008 07:23:32 -0000
+X-List-Received-Date: Sun, 23 Mar 2008 20:41:54 -0000
 
-On Sat, Mar 22, 2008 at 2:36 PM, Pavel Roskin <proski@gnu.org> wrote:
-> On Fri, 2008-03-21 at 19:31 +0800, Bean wrote:
->  > Hi,
->  >
->  > I'm think about the following implementation, please see if it's all right.
->  >
->  > Config information is saved in a file named `defaults' in the grub
->  > directory, it's format is something like this:
->
->  It would be great not to hardcode the name, or at least make it possible
->  to override the name.
+------=_Part_7679_25209844.1206304910438
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_7680_16076133.1206304910438"
 
-yes, we can optionally use a filename parameter:
+------=_Part_7680_16076133.1206304910438
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-load_exports [FILE]
-save_exports [FILE]
+grub-setup is no longer able to set what device to use, it will always give
+'grub-setup: error: unknown device' on all valid devices used. This doesn't
+happen with 0.96.
 
-It's even better if we don't use hardcode name at all, but due to a
-bug in lexer, we can't do this:
+I've included verbosive output of both version, hopefully it will be of some
+help.. :)
 
-load_exports ${prefix}/defaults
+------=_Part_7680_16076133.1206304910438
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-it's just not easy to specify a file in the grub directory.
+grub-setup is no longer able to set what device to use, it will always give &#39;grub-setup: error: unknown device&#39; on all valid devices used. This doesn&#39;t happen with 0.96.<br><br>I&#39;ve included verbosive output of both version, hopefully it will be of some help.. :)<br>
 
->
->
->  > GRUBENV \0
->  > key1=value1 \0
->  > key2=value2 \0
->  > ...
->  > keyN=valueN \0 \0
->  >
->  > This file should be at least 8192 bytes, this should be ok for most file system.
->
->  Why this number?  Is it to avoid some filesystem issues, like tail
->  packing?  Or is it just to ensure that there is enough space for the
->  variables?
->
+------=_Part_7680_16076133.1206304910438--
 
-it's used to avoid tail packing.
+------=_Part_7679_25209844.1206304910438
+Content-Type: text/plain; name=grub-setup-0.96.txt
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fe62m4ls
+Content-Disposition: attachment; filename=grub-setup-0.96.txt
 
->
->  > In grub2, we use load_exports to load global variables, and
->  > save_exports to save them. For example:
->  >
->  > load_exports
->  >
->  > menuentry "aa" {
->  >   default=0
->  >   export default
->  >   save_exports
->  > }
->
->  It feels too verbose to me.  I think "export default=0" could do all
->  three operations at once.  Also, "default" or some other variable should
->  be set to the menu entry number automatically, so that the entries don't
->  need to be renumbered every time.
->
->
+Z3J1Yi1zZXR1cCAtdiAnKG1kMCknCmdydWItc2V0dXA6IGluZm86IHByZWZpeCA9IC9ncnViCmdy
+dWItc2V0dXA6IGluZm86IGNoYW5naW5nIGN1cnJlbnQgZGlyZWN0b3J5IHRvIC9kZXYvbWFwcGVy
+CmdydWItc2V0dXA6IGluZm86IC9kZXYvc2RhIHN0YXJ0cyBmcm9tIDAKZ3J1Yi1zZXR1cDogaW5m
+bzogZ2V0dGluZyB0aGUgc2l6ZSBvZiAvYm9vdC9ncnViL2Jvb3QuaW1nCmdydWItc2V0dXA6IGlu
+Zm86IHJlYWRpbmcgL2Jvb3QvZ3J1Yi9ib290LmltZwpncnViLXNldHVwOiBpbmZvOiBnZXR0aW5n
+IHRoZSBzaXplIG9mIC9ib290L2dydWIvYm9vdC5pbWcKZ3J1Yi1zZXR1cDogaW5mbzogZ2V0dGlu
+ZyB0aGUgc2l6ZSBvZiAvYm9vdC9ncnViL2NvcmUuaW1nCmdydWItc2V0dXA6IGluZm86IHJlYWRp
+bmcgL2Jvb3QvZ3J1Yi9jb3JlLmltZwpncnViLXNldHVwOiBpbmZvOiBnZXR0aW5nIHRoZSBzaXpl
+IG9mIC9ib290L2dydWIvY29yZS5pbWcKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQw
+IGlzIDQ4ODM5NzE2OApncnViLXNldHVwOiBpbmZvOiBzZXR0aW5nIHRoZSByb290IGRldmljZSB0
+byBgbWQwJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RhJwpn
+cnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RhJwpncnViLXNldHVw
+OiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RhJwpncnViLXNldHVwOiBpbmZvOiBv
+cGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RhJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRo
+ZSBkZXZpY2UgYC9kZXYvc2RhJwpncnViLXNldHVwOiBpbmZvOiB3aWxsIGVtYmVkIHRoZSBjb3Jl
+IGltYWdlIGludG8gYWZ0ZXIgdGhlIE1CUgpncnViLXNldHVwOiBpbmZvOiBkb3MgcGFydGl0aW9u
+IGlzIC0yLCBic2QgcGFydGl0aW9uIGlzIC0yLCBwcmVmaXggaXMgKG1kMCkobWQwKS9ncnViCmdy
+dWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGEnCmdydWItc2V0dXA6
+IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGEnCmdydWItc2V0dXA6IGluZm86IG9w
+ZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGEnCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhl
+IGRldmljZSBgL2Rldi9zZGEnCmdydWItc2V0dXA6IGluZm86IC9kZXYvc2RiIHN0YXJ0cyBmcm9t
+IDAKZ3J1Yi1zZXR1cDogaW5mbzogZ2V0dGluZyB0aGUgc2l6ZSBvZiAvYm9vdC9ncnViL2Jvb3Qu
+aW1nCmdydWItc2V0dXA6IGluZm86IHJlYWRpbmcgL2Jvb3QvZ3J1Yi9ib290LmltZwpncnViLXNl
+dHVwOiBpbmZvOiBnZXR0aW5nIHRoZSBzaXplIG9mIC9ib290L2dydWIvYm9vdC5pbWcKZ3J1Yi1z
+ZXR1cDogaW5mbzogZ2V0dGluZyB0aGUgc2l6ZSBvZiAvYm9vdC9ncnViL2NvcmUuaW1nCmdydWIt
+c2V0dXA6IGluZm86IHJlYWRpbmcgL2Jvb3QvZ3J1Yi9jb3JlLmltZwpncnViLXNldHVwOiBpbmZv
+OiBnZXR0aW5nIHRoZSBzaXplIG9mIC9ib290L2dydWIvY29yZS5pbWcKZ3J1Yi1zZXR1cDogaW5m
+bzogdGhlIHNpemUgb2YgaGQxIGlzIDQ4ODM5NzE2OApncnViLXNldHVwOiBpbmZvOiBzZXR0aW5n
+IHRoZSByb290IGRldmljZSB0byBgbWQwJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBk
+ZXZpY2UgYC9kZXYvc2RiJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9k
+ZXYvc2RiJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RiJwpn
+cnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RiJwpncnViLXNldHVw
+OiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RiJwpncnViLXNldHVwOiBpbmZvOiB3
+aWxsIGVtYmVkIHRoZSBjb3JlIGltYWdlIGludG8gYWZ0ZXIgdGhlIE1CUgpncnViLXNldHVwOiBp
+bmZvOiBkb3MgcGFydGl0aW9uIGlzIC0yLCBic2QgcGFydGl0aW9uIGlzIC0yLCBwcmVmaXggaXMg
+KG1kMCkobWQwKS9ncnViCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rl
+di9zZGInCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGInCmdy
+dWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGInCmdydWItc2V0dXA6
+IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGInCmdydWItc2V0dXA6IGluZm86IC9k
+ZXYvc2RjIHN0YXJ0cyBmcm9tIDAKZ3J1Yi1zZXR1cDogaW5mbzogZ2V0dGluZyB0aGUgc2l6ZSBv
+ZiAvYm9vdC9ncnViL2Jvb3QuaW1nCmdydWItc2V0dXA6IGluZm86IHJlYWRpbmcgL2Jvb3QvZ3J1
+Yi9ib290LmltZwpncnViLXNldHVwOiBpbmZvOiBnZXR0aW5nIHRoZSBzaXplIG9mIC9ib290L2dy
+dWIvYm9vdC5pbWcKZ3J1Yi1zZXR1cDogaW5mbzogZ2V0dGluZyB0aGUgc2l6ZSBvZiAvYm9vdC9n
+cnViL2NvcmUuaW1nCmdydWItc2V0dXA6IGluZm86IHJlYWRpbmcgL2Jvb3QvZ3J1Yi9jb3JlLmlt
+ZwpncnViLXNldHVwOiBpbmZvOiBnZXR0aW5nIHRoZSBzaXplIG9mIC9ib290L2dydWIvY29yZS5p
+bWcKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQyIGlzIDQ4ODM5NzE2OApncnViLXNl
+dHVwOiBpbmZvOiBzZXR0aW5nIHRoZSByb290IGRldmljZSB0byBgbWQwJwpncnViLXNldHVwOiBp
+bmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RjJwpncnViLXNldHVwOiBpbmZvOiBvcGVu
+aW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RjJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBk
+ZXZpY2UgYC9kZXYvc2RjJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9k
+ZXYvc2RjJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RjJwpn
+cnViLXNldHVwOiBpbmZvOiB3aWxsIGVtYmVkIHRoZSBjb3JlIGltYWdlIGludG8gYWZ0ZXIgdGhl
+IE1CUgpncnViLXNldHVwOiBpbmZvOiBkb3MgcGFydGl0aW9uIGlzIC0yLCBic2QgcGFydGl0aW9u
+IGlzIC0yLCBwcmVmaXggaXMgKG1kMCkobWQwKS9ncnViCmdydWItc2V0dXA6IGluZm86IG9wZW5p
+bmcgdGhlIGRldmljZSBgL2Rldi9zZGMnCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRl
+dmljZSBgL2Rldi9zZGMnCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rl
+di9zZGMnCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGMnCmdy
+dWItc2V0dXA6IGluZm86IC9kZXYvc2RkIHN0YXJ0cyBmcm9tIDAKZ3J1Yi1zZXR1cDogaW5mbzog
+Z2V0dGluZyB0aGUgc2l6ZSBvZiAvYm9vdC9ncnViL2Jvb3QuaW1nCmdydWItc2V0dXA6IGluZm86
+IHJlYWRpbmcgL2Jvb3QvZ3J1Yi9ib290LmltZwpncnViLXNldHVwOiBpbmZvOiBnZXR0aW5nIHRo
+ZSBzaXplIG9mIC9ib290L2dydWIvYm9vdC5pbWcKZ3J1Yi1zZXR1cDogaW5mbzogZ2V0dGluZyB0
+aGUgc2l6ZSBvZiAvYm9vdC9ncnViL2NvcmUuaW1nCmdydWItc2V0dXA6IGluZm86IHJlYWRpbmcg
+L2Jvb3QvZ3J1Yi9jb3JlLmltZwpncnViLXNldHVwOiBpbmZvOiBnZXR0aW5nIHRoZSBzaXplIG9m
+IC9ib290L2dydWIvY29yZS5pbWcKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQzIGlz
+IDQ4ODM5NzE2OApncnViLXNldHVwOiBpbmZvOiBzZXR0aW5nIHRoZSByb290IGRldmljZSB0byBg
+bWQwJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RkJwpncnVi
+LXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RkJwpncnViLXNldHVwOiBp
+bmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RkJwpncnViLXNldHVwOiBpbmZvOiBvcGVu
+aW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RkJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBk
+ZXZpY2UgYC9kZXYvc2RkJwpncnViLXNldHVwOiBpbmZvOiB3aWxsIGVtYmVkIHRoZSBjb3JlIGlt
+YWdlIGludG8gYWZ0ZXIgdGhlIE1CUgpncnViLXNldHVwOiBpbmZvOiBkb3MgcGFydGl0aW9uIGlz
+IC0yLCBic2QgcGFydGl0aW9uIGlzIC0yLCBwcmVmaXggaXMgKG1kMCkobWQwKS9ncnViCmdydWIt
+c2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGQnCmdydWItc2V0dXA6IGlu
+Zm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGQnCmdydWItc2V0dXA6IGluZm86IG9wZW5p
+bmcgdGhlIGRldmljZSBgL2Rldi9zZGQnCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRl
+dmljZSBgL2Rldi9zZGQnCgo=
+------=_Part_7679_25209844.1206304910438
+Content-Type: text/plain; name=grub-setup-cvs.txt
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fe62mejf
+Content-Disposition: attachment; filename=grub-setup-cvs.txt
 
-Currently, the export command of grub2 doesn't support usage like
-"export default=0", but it's trivial to add this feature.
-
-i agree that the menu entry should be set automatically, and perhaps
-the title is better than plain number. we can store the current menu
-selection in a global variable like menu_title.
-
->  > we can also add a new tool such as grub-editenv to edit the config
->  > file.
->
->  Maybe I'm too obsessed with safety, but that tool should also check that
->  the "default" file is located in a place that is safe for GRUB to use.
->
-
-It's a good idea.
-
--- 
-Bean
+Z3J1Yi1zZXR1cCAtdiAnKG1kMCknCmdydWItc2V0dXA6IGluZm86IHRoZSBzaXplIG9mIGhkMCBp
+cyA0ODgzOTcxNjgKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQwIGlzIDQ4ODM5NzE2
+OApncnViLXNldHVwOiBpbmZvOiB0aGUgc2l6ZSBvZiBoZDEgaXMgNDg4Mzk3MTY4CmdydWItc2V0
+dXA6IGluZm86IHRoZSBzaXplIG9mIGhkMSBpcyA0ODgzOTcxNjgKZ3J1Yi1zZXR1cDogaW5mbzog
+dGhlIHNpemUgb2YgaGQyIGlzIDQ4ODM5NzE2OApncnViLXNldHVwOiBpbmZvOiB0aGUgc2l6ZSBv
+ZiBoZDIgaXMgNDg4Mzk3MTY4CmdydWItc2V0dXA6IGluZm86IHRoZSBzaXplIG9mIGhkMyBpcyA0
+ODgzOTcxNjgKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQzIGlzIDQ4ODM5NzE2OApn
+cnViLXNldHVwOiBpbmZvOiB0aGUgc2l6ZSBvZiBoZDAgaXMgNDg4Mzk3MTY4CmdydWItc2V0dXA6
+IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGEnCmdydWItc2V0dXA6IGluZm86IHRo
+ZSBzaXplIG9mIGhkMCBpcyA0ODgzOTcxNjgKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2Yg
+aGQwIGlzIDQ4ODM5NzE2OApncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9k
+ZXYvc2RhMScKZ3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkYTEn
+CmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGExJwpncnViLXNl
+dHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RhJwpncnViLXNldHVwOiBpbmZv
+OiB0aGUgc2l6ZSBvZiBoZDAgaXMgNDg4Mzk3MTY4CmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcg
+dGhlIGRldmljZSBgL2Rldi9zZGEnCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmlj
+ZSBgL2Rldi9zZGEnCmdydWItc2V0dXA6IGluZm86IHRoZSBzaXplIG9mIGhkMCBpcyA0ODgzOTcx
+NjgKZ3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkYScKZ3J1Yi1z
+ZXR1cDogaW5mbzogb3BlbmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkYScKZ3J1Yi1zZXR1cDogaW5m
+bzogb3BlbmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkYScKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNp
+emUgb2YgaGQwIGlzIDQ4ODM5NzE2OApncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZp
+Y2UgYC9kZXYvc2RhJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYv
+c2RhJwpncnViLXNldHVwOiBpbmZvOiB0aGUgc2l6ZSBvZiBoZDAgaXMgNDg4Mzk3MTY4CmdydWIt
+c2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGEnCmdydWItc2V0dXA6IGlu
+Zm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGEnCmdydWItc2V0dXA6IGluZm86IHRoZSBz
+aXplIG9mIGhkMSBpcyA0ODgzOTcxNjgKZ3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0aGUgZGV2
+aWNlIGAvZGV2L3NkYicKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQxIGlzIDQ4ODM5
+NzE2OApncnViLXNldHVwOiBpbmZvOiB0aGUgc2l6ZSBvZiBoZDEgaXMgNDg4Mzk3MTY4CmdydWIt
+c2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGIxJwpncnViLXNldHVwOiBp
+bmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RiMScKZ3J1Yi1zZXR1cDogaW5mbzogb3Bl
+bmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkYjEnCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhl
+IGRldmljZSBgL2Rldi9zZGInCmdydWItc2V0dXA6IGluZm86IHRoZSBzaXplIG9mIGhkMSBpcyA0
+ODgzOTcxNjgKZ3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkYicK
+Z3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkYicKZ3J1Yi1zZXR1
+cDogaW5mbzogdGhlIHNpemUgb2YgaGQxIGlzIDQ4ODM5NzE2OApncnViLXNldHVwOiBpbmZvOiBv
+cGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RiJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRo
+ZSBkZXZpY2UgYC9kZXYvc2RiJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2Ug
+YC9kZXYvc2RiJwpncnViLXNldHVwOiBpbmZvOiB0aGUgc2l6ZSBvZiBoZDEgaXMgNDg4Mzk3MTY4
+CmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGInCmdydWItc2V0
+dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGInCmdydWItc2V0dXA6IGluZm86
+IHRoZSBzaXplIG9mIGhkMSBpcyA0ODgzOTcxNjgKZ3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0
+aGUgZGV2aWNlIGAvZGV2L3NkYicKZ3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0aGUgZGV2aWNl
+IGAvZGV2L3NkYicKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQyIGlzIDQ4ODM5NzE2
+OApncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RjJwpncnViLXNl
+dHVwOiBpbmZvOiB0aGUgc2l6ZSBvZiBoZDIgaXMgNDg4Mzk3MTY4CmdydWItc2V0dXA6IGluZm86
+IHRoZSBzaXplIG9mIGhkMiBpcyA0ODgzOTcxNjgKZ3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0
+aGUgZGV2aWNlIGAvZGV2L3NkYzEnCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmlj
+ZSBgL2Rldi9zZGMxJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYv
+c2RjMScKZ3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkYycKZ3J1
+Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQyIGlzIDQ4ODM5NzE2OApncnViLXNldHVwOiBp
+bmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RjJwpncnViLXNldHVwOiBpbmZvOiBvcGVu
+aW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RjJwpncnViLXNldHVwOiBpbmZvOiB0aGUgc2l6ZSBvZiBo
+ZDIgaXMgNDg4Mzk3MTY4CmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rl
+di9zZGMnCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGMnCmdy
+dWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGMnCmdydWItc2V0dXA6
+IGluZm86IHRoZSBzaXplIG9mIGhkMiBpcyA0ODgzOTcxNjgKZ3J1Yi1zZXR1cDogaW5mbzogb3Bl
+bmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkYycKZ3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0aGUg
+ZGV2aWNlIGAvZGV2L3NkYycKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQyIGlzIDQ4
+ODM5NzE2OApncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RjJwpn
+cnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RjJwpncnViLXNldHVw
+OiBpbmZvOiB0aGUgc2l6ZSBvZiBoZDMgaXMgNDg4Mzk3MTY4CmdydWItc2V0dXA6IGluZm86IG9w
+ZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGQnCmdydWItc2V0dXA6IGluZm86IHRoZSBzaXplIG9m
+IGhkMyBpcyA0ODgzOTcxNjgKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQzIGlzIDQ4
+ODM5NzE2OApncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RkMScK
+Z3J1Yi1zZXR1cDogaW5mbzogb3BlbmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkZDEnCmdydWItc2V0
+dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGQxJwpncnViLXNldHVwOiBpbmZv
+OiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RkJwpncnViLXNldHVwOiBpbmZvOiB0aGUgc2l6
+ZSBvZiBoZDMgaXMgNDg4Mzk3MTY4CmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmlj
+ZSBgL2Rldi9zZGQnCmdydWItc2V0dXA6IGluZm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9z
+ZGQnCmdydWItc2V0dXA6IGluZm86IHRoZSBzaXplIG9mIGhkMyBpcyA0ODgzOTcxNjgKZ3J1Yi1z
+ZXR1cDogaW5mbzogb3BlbmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkZCcKZ3J1Yi1zZXR1cDogaW5m
+bzogb3BlbmluZyB0aGUgZGV2aWNlIGAvZGV2L3NkZCcKZ3J1Yi1zZXR1cDogaW5mbzogb3Blbmlu
+ZyB0aGUgZGV2aWNlIGAvZGV2L3NkZCcKZ3J1Yi1zZXR1cDogaW5mbzogdGhlIHNpemUgb2YgaGQz
+IGlzIDQ4ODM5NzE2OApncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYv
+c2RkJwpncnViLXNldHVwOiBpbmZvOiBvcGVuaW5nIHRoZSBkZXZpY2UgYC9kZXYvc2RkJwpncnVi
+LXNldHVwOiBpbmZvOiB0aGUgc2l6ZSBvZiBoZDMgaXMgNDg4Mzk3MTY4CmdydWItc2V0dXA6IGlu
+Zm86IG9wZW5pbmcgdGhlIGRldmljZSBgL2Rldi9zZGQnCmdydWItc2V0dXA6IGluZm86IG9wZW5p
+bmcgdGhlIGRldmljZSBgL2Rldi9zZGQnCmdydWItc2V0dXA6IGluZm86IHByZWZpeCA9IC9ncnVi
+CmdydWItc2V0dXA6IGluZm86IGNoYW5naW5nIGN1cnJlbnQgZGlyZWN0b3J5IHRvIC9kZXYvbWFw
+cGVyCmdydWItc2V0dXA6IGluZm86IC9kZXYvc2RhIHN0YXJ0cyBmcm9tIDAKZ3J1Yi1zZXR1cDog
+aW5mbzogZ2V0dGluZyB0aGUgc2l6ZSBvZiAvYm9vdC9ncnViL2Jvb3QuaW1nCmdydWItc2V0dXA6
+IGluZm86IHJlYWRpbmcgL2Jvb3QvZ3J1Yi9ib290LmltZwpncnViLXNldHVwOiBpbmZvOiBnZXR0
+aW5nIHRoZSBzaXplIG9mIC9ib290L2dydWIvYm9vdC5pbWcKZ3J1Yi1zZXR1cDogaW5mbzogZ2V0
+dGluZyB0aGUgc2l6ZSBvZiAvYm9vdC9ncnViL2NvcmUuaW1nCmdydWItc2V0dXA6IGluZm86IHJl
+YWRpbmcgL2Jvb3QvZ3J1Yi9jb3JlLmltZwpncnViLXNldHVwOiBpbmZvOiBnZXR0aW5nIHRoZSBz
+aXplIG9mIC9ib290L2dydWIvY29yZS5pbWcKZ3J1Yi1zZXR1cDogZXJyb3I6IHVua25vd24gZGV2
+aWNlCg==
+------=_Part_7679_25209844.1206304910438--
 
 
