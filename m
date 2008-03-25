@@ -1,48 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Je3yv-0005zk-FY
-	for mharc-grub-devel@gnu.org; Tue, 25 Mar 2008 03:54:05 -0400
+	id 1JeIK0-0007P8-MN
+	for mharc-grub-devel@gnu.org; Tue, 25 Mar 2008 19:12:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Je3yt-0005xr-Hv
-	for grub-devel@gnu.org; Tue, 25 Mar 2008 03:54:03 -0400
+	id 1JeIJy-0007Od-C2
+	for grub-devel@gnu.org; Tue, 25 Mar 2008 19:12:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Je3ys-0005wU-Jd
-	for grub-devel@gnu.org; Tue, 25 Mar 2008 03:54:02 -0400
+	id 1JeIJw-0007NR-QY
+	for grub-devel@gnu.org; Tue, 25 Mar 2008 19:12:46 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Je3ys-0005w5-21
-	for grub-devel@gnu.org; Tue, 25 Mar 2008 03:54:02 -0400
-Received: from mx3.rz.ruhr-uni-bochum.de ([134.147.64.33])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <greffrath@leat.rub.de>) id 1Je3yr-0003pC-E0
-	for grub-devel@gnu.org; Tue, 25 Mar 2008 03:54:01 -0400
-X-Queued: (qmail 1140 invoked by uid 271); 25 Mar 2008 07:27:19 -0000
-X-Qmailscanner: from 134.147.252.214 by mx3.rz.ruhr-uni-bochum.de
-	(envelope-from <greffrath@leat.rub.de>,
-	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.71/4.27.  
-	Clear:RC:1(134.147.252.214):. 
-	Processed in 0.035382 secs); 25 Mar 2008 07:27:19 -0000
-Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
-	by mx3.rz.ruhr-uni-bochum.de with SMTP; 25 Mar 2008 07:27:19 -0000
-Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
-	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
-	with ESMTP id m2P7YN1l013651; Tue, 25 Mar 2008 08:34:23 +0100
-Message-ID: <47E8A979.8080009@leat.rub.de>
-Date: Tue, 25 Mar 2008 08:27:53 +0100
-From: Fabian Greffrath <greffrath@leat.rub.de>
-User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JeIJw-0007N9-DB
+	for grub-devel@gnu.org; Tue, 25 Mar 2008 19:12:44 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <gopi.daiict@gmail.com>) id 1JeIJv-0004Ge-L9
+	for grub-devel@gnu.org; Tue, 25 Mar 2008 19:12:44 -0400
+Received: by ti-out-0910.google.com with SMTP id a20so1190471tia.10
+	for <grub-devel@gnu.org>; Tue, 25 Mar 2008 16:12:40 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:reply-to:to:subject:mime-version:content-type;
+	bh=6gUv0pFGNxAnkdG8+XQL9uJXkr2MZGgapr5jAKQgsn8=;
+	b=b/v19/A98zzvxq///PwTmb0BgUG5ZFAPW3QT+rEppWzsqCMjMtBmut/Nc95x/tw4nboq4HUYYf/0ySz5aOyBe5TdHiZkYluEYNv9/St9cYjnrSQ7CV0uQsG+9au5RggzDO3kt/bixRJVORwy5iJSYw4QxeHrqcuQ3Y9MhDTxiYg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=message-id:date:from:reply-to:to:subject:mime-version:content-type;
+	b=mhgez2RvoreA6T4zcyR7wdf9l9oNEkdYXm+fQ+hYDdL/mCK4BFme3EkgztTDa3fIaoHjncMjlSAmvJjqDpPNC9KzRd4FoYIMi2uAAzWBEkd0+XWyivkGMLIHR+3KxsGKnXK8JkoVwgdUFo4fo+25Plz08+qNGQ35d6V/kbhzTWc=
+Received: by 10.110.39.5 with SMTP id m5mr3795065tim.55.1206486760911;
+	Tue, 25 Mar 2008 16:12:40 -0700 (PDT)
+Received: by 10.110.3.13 with HTTP; Tue, 25 Mar 2008 16:12:40 -0700 (PDT)
+Message-ID: <64fb0d6c0803251612x1018451h3af62fa796dec69b@mail.gmail.com>
+Date: Wed, 26 Mar 2008 04:57:40 +0545
+From: gopi <gopi.daiict@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080228104156.GJ350@thorin>
-	<47C69F1D.9090405@leat.rub.de>	<20080228170738.GB26926@thorin>
-	<47C7C349.6040303@leat.rub.de>	<20080303210656.GD22431@thorin>
-	<47CE91CC.5010603@leat.rub.de>	<20080319143815.GA885@thorin>
-	<47E12ED2.2000302@leat.rub.de>	<20080319161025.GA4572@thorin>
-	<47E2363B.3020509@leat.rub.de> <20080320103626.GA10347@thorin>
-In-Reply-To: <20080320103626.GA10347@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Cc: "Yoshinori K. Okuji" <okuji@enbug.org>
-Subject: Re: [NEW PATCH] os-prober output parser
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_4958_19751613.1206486760905"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: GSoC Idea - Fancy Menu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,24 +47,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Mar 2008 07:54:03 -0000
+X-List-Received-Date: Tue, 25 Mar 2008 23:12:46 -0000
 
-Robert Millan schrieb:
-> and please include a ChangeLog entry.  As far as I'm concerned, there's nothing
-> else missing.
+------=_Part_4958_19751613.1206486760905
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Fine! However, should the script utilize the 'which' command or not?
+Hi!
 
--- 
-Dipl.-Phys. Fabian Greffrath
+I'm GSoC student keen on taking up the "GRUB - Fancy Menu Inter face".
 
-Ruhr-Universität Bochum
-Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)
-Universitätsstr. 150, IB 3/134
-D-44780 Bochum
+I seen the Project Idea to have been already listed for past two SoC's held
+in 2007.
+Is it the case that the said Project has received lesser than deserving
+applications,
+or that is it infact a low priority and less favored as a Summer Project by
+the Grub developers.
 
-Telefon: +49 (0)234 / 32-26334
-Fax:     +49 (0)234 / 32-14227
-E-Mail:  greffrath@leat.ruhr-uni-bochum.de
+Eagerly awaiting for valuable feedback!
+
+Thanking you
+phoenix24!
+
+------=_Part_4958_19751613.1206486760905
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+Hi!<br><br>I&#39;m GSoC student keen on taking up the &quot;GRUB - Fancy Menu Inter face&quot;.<br><br>I seen the Project Idea to have been already listed for past two SoC&#39;s held in 2007.<br>Is it the case that the said Project has received lesser than deserving applications,<br>
+or that is it infact a low priority and less favored as a Summer Project by the Grub developers.<br><br>Eagerly awaiting for valuable feedback!<br><br>Thanking you<br>phoenix24!<br><br><br><br>
+
+------=_Part_4958_19751613.1206486760905--
 
 
