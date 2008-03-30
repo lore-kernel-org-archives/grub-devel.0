@@ -1,35 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JfYzb-0004Cz-Sy
-	for mharc-grub-devel@gnu.org; Sat, 29 Mar 2008 07:12:59 -0400
+	id 1JfoqD-0005nU-7P
+	for mharc-grub-devel@gnu.org; Sun, 30 Mar 2008 00:08:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JfYza-0004CV-Gs
-	for grub-devel@gnu.org; Sat, 29 Mar 2008 07:12:58 -0400
+	id 1JfoqA-0005mC-Oh
+	for grub-devel@gnu.org; Sun, 30 Mar 2008 00:08:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JfYzV-0004Ba-I8
-	for grub-devel@gnu.org; Sat, 29 Mar 2008 07:12:57 -0400
+	id 1Jfoq8-0005lr-RR
+	for grub-devel@gnu.org; Sun, 30 Mar 2008 00:08:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JfYzV-0004BX-9C
-	for grub-devel@gnu.org; Sat, 29 Mar 2008 07:12:53 -0400
-Received: from pne-smtpout3-sn2.hy.skanova.net ([81.228.8.111])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1JfYzV-0004wM-6J
-	for grub-devel@gnu.org; Sat, 29 Mar 2008 07:12:53 -0400
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn2.hy.skanova.net
-	(7.3.129) id 478BDB960040A6FD for grub-devel@gnu.org;
-	Sat, 29 Mar 2008 12:12:52 +0100
-Message-ID: <47EE2452.80304@nic.fi>
-Date: Sat, 29 Mar 2008 13:13:22 +0200
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jfoq8-0005lo-Nk
+	for grub-devel@gnu.org; Sun, 30 Mar 2008 00:08:16 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Jfoq8-0007TR-AN
+	for grub-devel@gnu.org; Sun, 30 Mar 2008 00:08:16 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 30 Mar 2008 00:08:15 -0400
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 2A43F619058
+	for <grub-devel@gnu.org>; Sun, 30 Mar 2008 00:08:15 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080326220948.xw0fmregqocog0s0@webmail.spamcop.net>	<ca0f59980803270124j125b58baoa6dd70fd537d320@mail.gmail.com>	<1206631822.2380.2.camel@dv>
-	<1206726009.20032.11.camel@dv>
-In-Reply-To: <1206726009.20032.11.camel@dv>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+In-Reply-To: <47EE2452.80304@nic.fi>
+References: <20080326220948.xw0fmregqocog0s0@webmail.spamcop.net>
+	<ca0f59980803270124j125b58baoa6dd70fd537d320@mail.gmail.com>
+	<1206631822.2380.2.camel@dv> <1206726009.20032.11.camel@dv>
+	<47EE2452.80304@nic.fi>
+Content-Type: text/plain; charset=ISO-8859-1
+Date: Sun, 30 Mar 2008 00:08:14 -0400
+Message-Id: <1206850094.8818.15.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
+Content-Transfer-Encoding: 8bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: Native CD test results
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,28 +48,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Mar 2008 11:12:59 -0000
+X-List-Received-Date: Sun, 30 Mar 2008 04:08:19 -0000
 
-Pavel Roskin wrote:
-> And while "looking deeper", it turned out that there is a scary timebomb
-> in kern/i386/pc/startup.S.  Only the initial part of that file is
-> supposed to be uncompressed, but in fact, the error handlers of the
-> decompression function itself were spilling into the compressed area.
-> Adding even minimal debugging code would push the main part of
-> lzo1x_decompress() beyond the boundary defined by
-> GRUB_KERNEL_MACHINE_RAW_SIZE, which would crash even before "Welcome to
-> GRUB".
-> 
-> So I've applied another patch that assures that to uncompressed code
-> stays below GRUB_KERNEL_MACHINE_RAW_SIZE.  It would be nice to avoid any
-> constant here and make grub-mkimage.c use a label in the image, but it
-> would need more work and more testing.
+On Sat, 2008-03-29 at 13:13 +0200, Vesa Jääskeläinen wrote:
 
-Yeah... I noticed that too when I was playing with IDT's some time ago 
-and Bean found out the reason. I think we need to update this so that it 
-will never happen. Perhaps divide code to sections or so? We could 
-provide this in LD variable... hmm... I could investigate what would be 
-required for it... Good place to learn more about LD scripts.
+> Yeah... I noticed that too when I was playing with IDT's some time ago 
+> and Bean found out the reason. I think we need to update this so that it 
+> will never happen. Perhaps divide code to sections or so? We could 
+> provide this in LD variable... hmm... I could investigate what would be 
+> required for it... Good place to learn more about LD scripts.
 
+If I understand correctly, kernel.img is a binary, so grub-mkimage won't
+be able to get any linker data.
+
+I think we could use one of the fields in the beginning of startup.S to
+store the size of the part that should not be compressed.  For instance,
+grub_compressed_size could be used for that, and grub-mkimage read it,
+use it instead of GRUB_KERNEL_MACHINE_RAW_SIZE and then replace it with
+the value it would normally put there.
+
+That's the change in startup.S
+
+--- kern/i386/pc/startup.S
++++ kern/i386/pc/startup.S
+@@ -91,7 +91,7 @@
+ VARIABLE(grub_kernel_image_size)
+        .long   0
+ VARIABLE(grub_compressed_size)
+-       .long   0
++       .long   grub_stop - _start
+ VARIABLE(grub_install_dos_part)
+        .long   0xFFFFFFFF
+ VARIABLE(grub_install_bsd_part)
+
+Of course, we could put another label next to grub_stop with a more
+descriptive name, like grub_uncompressed_end.
+
+lnxboot.S needs to be changed to remove GRUB_KERNEL_MACHINE_RAW_SIZE as
+well.  I don't understand at the first glance why lnxboot.S needs it.
+Perhaps it could be calculated in a different way.
+
+-- 
+Regards,
+Pavel Roskin
 
 
