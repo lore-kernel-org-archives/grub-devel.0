@@ -1,33 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jh6do-0004wj-7l
-	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2008 13:20:52 -0400
+	id 1JhB7N-0008Rk-Ht
+	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2008 18:07:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jh6dn-0004w3-5R
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 13:20:51 -0400
+	id 1JhB7L-0008Qi-0G
+	for grub-devel@gnu.org; Wed, 02 Apr 2008 18:07:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jh6dl-0004uL-D8
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 13:20:50 -0400
+	id 1JhB7I-0008Pt-Kr
+	for grub-devel@gnu.org; Wed, 02 Apr 2008 18:07:38 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jh6dl-0004u5-2H
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 13:20:49 -0400
-Received: from pne-smtpout4-sn1.fre.skanova.net ([81.228.11.168])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JhB7I-0008Pp-9J
+	for grub-devel@gnu.org; Wed, 02 Apr 2008 18:07:36 -0400
+Received: from mailout05.t-online.de ([194.25.134.82])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1Jh6dj-0004jq-Uq
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 13:20:48 -0400
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn1.fre.skanova.net
-	(7.3.129) id 47A7970A0033A0ED for grub-devel@gnu.org;
-	Wed, 2 Apr 2008 19:20:44 +0200
-Message-ID: <47F3C094.1000601@nic.fi>
-Date: Wed, 02 Apr 2008 20:21:24 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
+	(envelope-from <Christian.Franke@t-online.de>) id 1JhB7H-0006Ag-Sb
+	for grub-devel@gnu.org; Wed, 02 Apr 2008 18:07:36 -0400
+Received: from fwd35.aul.t-online.de by mailout05.sul.t-online.de with smtp 
+	id 1JhB7G-0005x7-01; Thu, 03 Apr 2008 00:07:34 +0200
+Received: from [10.3.2.2]
+	(rAiV02ZXghsf3Py-3j3tfXnQZWL1Tz+FYwRH1LAwSzS4RA9ygcdGoBIm1UDTRlMZ3T@[217.235.224.115])
+	by fwd35.aul.t-online.de
+	with esmtp id 1JhB7D-0GPz3Q0; Thu, 3 Apr 2008 00:07:31 +0200
+Message-ID: <47F403A7.80707@t-online.de>
+Date: Thu, 03 Apr 2008 00:07:35 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Google's Summer of Code 2008 application deadline extended
+References: <1Ihl95-0ez6x60@fwd32.aul.t-online.de>
+In-Reply-To: <1Ihl95-0ez6x60@fwd32.aul.t-online.de>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ID: rAiV02ZXghsf3Py-3j3tfXnQZWL1Tz+FYwRH1LAwSzS4RA9ygcdGoBIm1UDTRlMZ3T
+X-TOI-MSGID: 4ad1ed14-96a5-451f-a6b8-9d74a236c0c0
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] grub2 for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -40,40 +47,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Apr 2008 17:20:51 -0000
+X-List-Received-Date: Wed, 02 Apr 2008 22:07:39 -0000
 
-Hi All,
+On Tue, Oct 16, 2007, Christian Franke wrote:
+> I would like to contribute my Cygwin port of grub2.
+>   
 
-If you are student and you were wondering should you participate in=20
-Google's Summer of Code... They have extended application deadline to=20
-April 7, 5:00 PM PDT / 00:00 UTC April 8, 2008. So there is plenty of=20
-time left and we still have a room for new applications :). So keep em=20
-coming :)
+Just for info: GRUB2 is now available as an experimental package in the 
+Cygwin distribution.
 
-If you want to read more about the Google Summer of Code program please=20
-visit following site:
+Christian
 
-http://code.google.com/soc/2008/
-
-GRUB 2 is located under GNU Project.
-
-You can see our GSoC 2008 ideas page in:
-
-http://www.gnu.org/software/grub/grub-soc.html
-
-You are of course free to propose project that is not included in this=20
-list. You never know if it will end up as being selected.
-
-You may also want to check out our Wiki at address:
-http://grub.enbug.org/
-
-Please read guidelines for application in that ideas page, GSoC=20
-guidelines and for GNU projects there are special guidelines described=20
-in following URL that should be followed:
-
-http://www.gnu.org/software/soc-projects/guidelines.html
-
-Thanks,
-Vesa J=C3=A4=C3=A4skel=C3=A4inen
 
 
