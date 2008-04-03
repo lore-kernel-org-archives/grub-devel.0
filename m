@@ -1,38 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JhF4n-0000mH-9d
-	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2008 22:21:17 -0400
+	id 1JhFVN-0005Pp-KW
+	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2008 22:48:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JhF4l-0000mC-9p
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:21:15 -0400
+	id 1JhFVL-0005PK-Nc
+	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:48:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JhF4i-0000lY-Na
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:21:14 -0400
+	id 1JhFVK-0005Or-B9
+	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:48:43 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JhF4i-0000lV-KL
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:21:12 -0400
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JhF4i-0001yH-8Y
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:21:12 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 02 Apr 2008 22:21:10 -0400
-Received: from [192.168.1.28] (pool-96-227-100-231.phlapa.east.verizon.net
-	[96.227.100.231])
-	by relay.cesmail.net (Postfix) with ESMTP id 74CBA619058
-	for <grub-devel@gnu.org>; Wed,  2 Apr 2008 22:21:07 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JhFVK-0005On-4k
+	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:48:42 -0400
+Received: from gateway03.websitewelcome.com ([69.93.37.21])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1JhFVJ-0006hB-If
+	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:48:41 -0400
+Received: (qmail 11734 invoked from network); 3 Apr 2008 02:53:53 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway03.websitewelcome.com with SMTP; 3 Apr 2008 02:53:53 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:34471
+	helo=[192.168.1.101])
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1JhFVD-0005U3-Gz
+	for grub-devel@gnu.org; Wed, 02 Apr 2008 21:48:35 -0500
+Message-ID: <47F44586.3030901@gibibit.com>
+Date: Wed, 02 Apr 2008 19:48:38 -0700
+From: Colin D Bennett <colin@gibibit.com>
+User-Agent: Thunderbird 2.0.0.12 (X11/20080228)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <47F438D5.4030401@gibibit.com>
-References: <47F42817.6040303@gibibit.com> <1207184704.3063.1.camel@rd>
-	<47F438D5.4030401@gibibit.com>
-Content-Type: text/plain
-Date: Wed, 02 Apr 2008 22:20:49 -0400
-Message-Id: <1207189249.3063.6.camel@rd>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
+References: <47F42817.6040303@gibibit.com>
+	<1207184704.3063.1.camel@rd>	<47F438D5.4030401@gibibit.com>
+	<1207189249.3063.6.camel@rd>
+In-Reply-To: <1207189249.3063.6.camel@rd>
+X-Enigmail-Version: 0.95.6
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
 Subject: Re: Google SoC, Fancy Menus or USB keyboard
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,20 +55,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Apr 2008 02:21:15 -0000
+X-List-Received-Date: Thu, 03 Apr 2008 02:48:44 -0000
 
-On Wed, 2008-04-02 at 18:54 -0700, Colin D Bennett wrote:
+Pavel Roskin wrote:
+> On Wed, 2008-04-02 at 18:54 -0700, Colin D Bennett wrote:
+>   
+> I was debugging the code to switch to the protected mode lately, so I
+> can assure you that the address space is linear :)
+>   
+Is there anyone in particular on the GRUB project that I should be in 
+contact with about the fancy menus task before submitting my SoC 
+application?
 
-> Thanks for the info. Of course I also agree that the menu should be 
-> portable; my mention of real mode was, I guess, a question of whether we 
-> have a 32-bit linear address space, rather than specifics about the 
-> processor mode.
-
-I was debugging the code to switch to the protected mode lately, so I
-can assure you that the address space is linear :)
-
--- 
-Regards,
-Pavel Roskin
+Thanks,
+Colin
 
 
