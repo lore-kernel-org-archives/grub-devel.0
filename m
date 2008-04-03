@@ -1,48 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JhFVN-0005Pp-KW
-	for mharc-grub-devel@gnu.org; Wed, 02 Apr 2008 22:48:45 -0400
+	id 1JhKWa-0004uT-27
+	for mharc-grub-devel@gnu.org; Thu, 03 Apr 2008 04:10:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JhFVL-0005PK-Nc
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:48:43 -0400
+	id 1JhKWX-0004sE-OA
+	for grub-devel@gnu.org; Thu, 03 Apr 2008 04:10:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JhFVK-0005Or-B9
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:48:43 -0400
+	id 1JhKWU-0004oj-Tn
+	for grub-devel@gnu.org; Thu, 03 Apr 2008 04:10:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JhFVK-0005On-4k
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:48:42 -0400
-Received: from gateway03.websitewelcome.com ([69.93.37.21])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1JhFVJ-0006hB-If
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 22:48:41 -0400
-Received: (qmail 11734 invoked from network); 3 Apr 2008 02:53:53 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway03.websitewelcome.com with SMTP; 3 Apr 2008 02:53:53 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:34471
-	helo=[192.168.1.101])
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES256-SHA:256)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1JhFVD-0005U3-Gz
-	for grub-devel@gnu.org; Wed, 02 Apr 2008 21:48:35 -0500
-Message-ID: <47F44586.3030901@gibibit.com>
-Date: Wed, 02 Apr 2008 19:48:38 -0700
-From: Colin D Bennett <colin@gibibit.com>
-User-Agent: Thunderbird 2.0.0.12 (X11/20080228)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JhKWU-0004od-QJ
+	for grub-devel@gnu.org; Thu, 03 Apr 2008 04:10:14 -0400
+Received: from ti-out-0910.google.com ([209.85.142.189])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JhKWU-00059u-EI
+	for grub-devel@gnu.org; Thu, 03 Apr 2008 04:10:14 -0400
+Received: by ti-out-0910.google.com with SMTP id a20so1127476tia.10
+	for <grub-devel@gnu.org>; Thu, 03 Apr 2008 01:10:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=beta;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=+NvFL9r0orfUDVPM+7c5OlkADKut3n50MP2oYnyenlU=;
+	b=MgqieOaiwzlnMJ2ubB419jimUMHGwvsoja+UfeShxFQsUR09qQHgvZkDW61VvpH/IC6DN/66PawTIZci5zfxbnDzG3VwNG1XIWLNcvOPk/gEtK1uW1dUWW5zTtdMInHpEiVhbjntMWfZEnqLCwjdVfhlwWb018H2+wg0iMHFRjg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=beta;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=IGNC6EJi08TCGAyzB/uj/uFtUVpk0+hQlf+7LaVxm8PWEVs2OD2U5T/4xpF4/jjaOQjTvfHwrojrKhbqYNRISo8PNl7OYC9z+I5NLyU3ozVKkR1aDpaJewjqfmdFmiUAwT5BTM+n+P+TTOQwRmIEjYKj5DllVSaefIFeAB2tZH4=
+Received: by 10.110.105.10 with SMTP id d10mr4424125tic.52.1207209807797;
+	Thu, 03 Apr 2008 01:03:27 -0700 (PDT)
+Received: by 10.110.62.19 with HTTP; Thu, 3 Apr 2008 01:03:27 -0700 (PDT)
+Message-ID: <ca0f59980804030103k34726ec6yc12c5e3404b07a0b@mail.gmail.com>
+Date: Thu, 3 Apr 2008 16:03:27 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <47F403A7.80707@t-online.de>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <47F42817.6040303@gibibit.com>
-	<1207184704.3063.1.camel@rd>	<47F438D5.4030401@gibibit.com>
-	<1207189249.3063.6.camel@rd>
-In-Reply-To: <1207189249.3063.6.camel@rd>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Google SoC, Fancy Menus or USB keyboard
+Content-Disposition: inline
+References: <1Ihl95-0ez6x60@fwd32.aul.t-online.de> <47F403A7.80707@t-online.de>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] grub2 for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,19 +50,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Apr 2008 02:48:44 -0000
+X-List-Received-Date: Thu, 03 Apr 2008 08:10:17 -0000
 
-Pavel Roskin wrote:
-> On Wed, 2008-04-02 at 18:54 -0700, Colin D Bennett wrote:
->   
-> I was debugging the code to switch to the protected mode lately, so I
-> can assure you that the address space is linear :)
->   
-Is there anyone in particular on the GRUB project that I should be in 
-contact with about the fancy menus task before submitting my SoC 
-application?
+On Thu, Apr 3, 2008 at 6:07 AM, Christian Franke
+<Christian.Franke@t-online.de> wrote:
+> On Tue, Oct 16, 2007, Christian Franke wrote:
+>
+> > I would like to contribute my Cygwin port of grub2.
+> >
+> >
+>
+>  Just for info: GRUB2 is now available as an experimental package in the
+> Cygwin distribution.
 
-Thanks,
-Colin
+Hi,
+
+That's nice, but how do you create elf file in cygwin, use cross
+compilation tools ? Also, are tools like grub-setup working in cygwin
+environment ?
+
+-- 
+Bean
 
 
