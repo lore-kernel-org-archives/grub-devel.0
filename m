@@ -1,35 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JiWgD-0004lh-By
-	for mharc-grub-devel@gnu.org; Sun, 06 Apr 2008 11:21:13 -0400
+	id 1JiYYj-0005Qj-Tl
+	for mharc-grub-devel@gnu.org; Sun, 06 Apr 2008 13:21:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JiWgB-0004kq-7q
-	for grub-devel@gnu.org; Sun, 06 Apr 2008 11:21:11 -0400
+	id 1JiYYh-0005O9-TL
+	for grub-devel@gnu.org; Sun, 06 Apr 2008 13:21:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JiWg9-0004kC-NJ
-	for grub-devel@gnu.org; Sun, 06 Apr 2008 11:21:10 -0400
+	id 1JiYYf-0005Lq-IB
+	for grub-devel@gnu.org; Sun, 06 Apr 2008 13:21:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JiWg9-0004k7-FF
-	for grub-devel@gnu.org; Sun, 06 Apr 2008 11:21:09 -0400
-Received: from pne-smtpout3-sn1.fre.skanova.net ([81.228.11.120])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1JiWg8-0000Jb-Uv
-	for grub-devel@gnu.org; Sun, 06 Apr 2008 11:21:09 -0400
-Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn1.fre.skanova.net
-	(7.3.129) id 47A788570036F7CD for grub-devel@gnu.org;
-	Sun, 6 Apr 2008 17:21:04 +0200
-Message-ID: <47F8EA90.4090406@nic.fi>
-Date: Sun, 06 Apr 2008 18:21:52 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JiYYf-0005Lb-AE
+	for grub-devel@gnu.org; Sun, 06 Apr 2008 13:21:33 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JiYYf-0001Hd-4U
+	for grub-devel@gnu.org; Sun, 06 Apr 2008 13:21:33 -0400
+Received: from unknown (HELO epsilon2) ([192.168.1.60])
+	by c60.cesmail.net with ESMTP; 06 Apr 2008 13:21:31 -0400
+Received: from pool-96-227-100-231.phlapa.east.verizon.net
+	(pool-96-227-100-231.phlapa.east.verizon.net [96.227.100.231]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Sun, 06 Apr 2008
+	13:21:31 -0400
+Message-ID: <20080406132131.jlcomedo2og0ocwc@webmail.spamcop.net>
+Date: Sun, 06 Apr 2008 13:21:31 -0400
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>, Christian Franke
+	<Christian.Franke@t-online.de>
+References: <47F7643D.2070204@t-online.de>
+In-Reply-To: <47F7643D.2070204@t-online.de>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <5ff88e940804060608g79345afbh7ceacc94bebe9407@mail.gmail.com>
-In-Reply-To: <5ff88e940804060608g79345afbh7ceacc94bebe9407@mail.gmail.com>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
-Subject: Re: Start with Driver Development
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: grub-devel@gnu.org
+Subject: Re: Infinite loop regression due to recent change in hostfs.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,35 +51,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Apr 2008 15:21:12 -0000
+X-List-Received-Date: Sun, 06 Apr 2008 17:21:36 -0000
 
-mohammed mt wrote:
-> Hi
-> I have just started with driver development in linux?
-> Any one suggest me a better resource, please...
-> I got something in googling...any official gnu sites there to promote 
-> driver development?
-> Is it helpful the driver development kit WinDriver etc, I got when 
-> googling, when doing with USB?
+Quoting Christian Franke <Christian.Franke@t-online.de>:
 
-google: linux device driver
+> The change in hostfs.c introduces an interesting regression: hostfs now
+> appears in *_init.lst and grub_hostfs_init() is called twice in
+> grub-emu and grub-fstest. This results in a infinite loop because the
+> hostfs entry of grub_fs_list points to itself.
 
-http://lwn.net/Kernel/LDD3/
+Thanks for noticing the problem and for the analysis!
 
-Which is OK book, but there are other books that I think fits better... 
-but hey... you can get official copy for free as PDF's... thou I prefer 
-the book my self.
+> You should either undo this change or remove extra calls to
+> grub_hostfs_init/fini from grub-emu.c and grub-fstest.c. The latter
+> might not work if it is necessary to init hostfs first for some reason.
 
-Now if we think about grub, Linux driver development books do not help a 
-bit, as we cannot use code from Linux in GRUB 2 development. Eg. it's 
-licensing model does not fit for usage in GRUB 2.
+I've removed the extra calls.  I don't see any reasons why hostfs  
+should be registered first.
 
-About Jungo's WinDriver... depends on what you want to do with it... if 
-you want to develop custom driver to be ran on multiple systems (win, 
-wince, linux) then it may be useful, but again for GRUB 2 it does not 
-help a thing.
-
-For USB development there exists several good books, try Amazon... You 
-may want to also check out USB specs, host controller specs and so on...
+-- 
+Regards,
+Pavel Roskin
 
 
