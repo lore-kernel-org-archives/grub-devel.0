@@ -1,43 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jimsm-0000GE-FQ
-	for mharc-grub-devel@gnu.org; Mon, 07 Apr 2008 04:39:16 -0400
+	id 1JivsK-0005w4-MM
+	for mharc-grub-devel@gnu.org; Mon, 07 Apr 2008 14:15:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jimsi-0000EJ-Qf
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 04:39:12 -0400
+	id 1JivsJ-0005vo-Iu
+	for grub-devel@gnu.org; Mon, 07 Apr 2008 14:15:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jimsi-0000Dd-6C
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 04:39:12 -0400
+	id 1JivsH-0005vW-Vv
+	for grub-devel@gnu.org; Mon, 07 Apr 2008 14:15:23 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jimsh-0000DQ-NZ
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 04:39:11 -0400
-Received: from mx3.rz.ruhr-uni-bochum.de ([134.147.64.33])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <greffrath@leat.rub.de>) id 1Jimsh-0000T4-7Y
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 04:39:11 -0400
-X-Queued: (qmail 14955 invoked by uid 271); 7 Apr 2008 08:39:09 -0000
-X-Qmailscanner: from 134.147.252.214 by mx3.rz.ruhr-uni-bochum.de
-	(envelope-from <greffrath@leat.rub.de>,
-	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.71/4.27.  
-	Clear:RC:1(134.147.252.214):. 
-	Processed in 0.046904 secs); 07 Apr 2008 08:39:09 -0000
-Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
-	by mx3.rz.ruhr-uni-bochum.de with SMTP; 7 Apr 2008 08:39:09 -0000
-Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
-	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
-	with ESMTP id m378ko1l021005; Mon, 7 Apr 2008 10:46:50 +0200
-Message-ID: <47F9DDD2.8060101@leat.rub.de>
-Date: Mon, 07 Apr 2008 10:39:46 +0200
-From: Fabian Greffrath <greffrath@leat.rub.de>
-User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JivsH-0005vT-R2
+	for grub-devel@gnu.org; Mon, 07 Apr 2008 14:15:21 -0400
+Received: from py-out-1112.google.com ([64.233.166.177])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <komputes@gmail.com>) id 1JivsH-0000OQ-Id
+	for grub-devel@gnu.org; Mon, 07 Apr 2008 14:15:21 -0400
+Received: by py-out-1112.google.com with SMTP id u52so1746727pyb.1
+	for <grub-devel@gnu.org>; Mon, 07 Apr 2008 11:15:18 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:user-agent:mime-version:to:cc:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=wo7D3O1ED4R+Wcd5gUUgyM/gvnOzRtByagxHK+rV/cc=;
+	b=nci2nHHE3SHX1DhwzJwf9VujOCXWq6EoLnToXRiApqGo5LByEYPVtyZqxWTjX2wF6zSZZ8tfZfzvphVpiAkohoNmXVlXxejYsULBFb8wbnl6r92oufEL/Rt3h/ESayuX+VsJp0gRpUpvXfgQQihqviPfy54x5zdXwPcmuTtm4D4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=CXAfotTUgLurAA2UN9BF11qy7NrxoMX6d3EkIhOYYeUintjy7F4MlXFpM6rQx0uED8iVuYjd0dpPk5WwKaRI6oDdPcG9Uf0kmNsimQg8Mhi1vxxzTCGj2JqP/7zm1Xu7nm5V8xr7vcDuNjGE5Hm8tkZFRRH67iLIvK2A08hSbXI=
+Received: by 10.35.86.19 with SMTP id o19mr9312214pyl.43.1207592118544;
+	Mon, 07 Apr 2008 11:15:18 -0700 (PDT)
+Received: from ?192.168.1.155? ( [69.70.77.178])
+	by mx.google.com with ESMTPS id f55sm24001494pyh.28.2008.04.07.11.15.15
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Mon, 07 Apr 2008 11:15:16 -0700 (PDT)
+Message-ID: <47FA64AF.1010501@gmail.com>
+Date: Mon, 07 Apr 2008 14:15:11 -0400
+From: komputes <komputes@gmail.com>
+User-Agent: Thunderbird 2.0.0.12 (X11/20080227)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080228104156.GJ350@thorin>	<47C69F1D.9090405@leat.rub.de>	<20080228170738.GB26926@thorin>	<47C7C349.6040303@leat.rub.de>	<20080303210656.GD22431@thorin>	<47CE91CC.5010603@leat.rub.de>	<20080319143815.GA885@thorin>	<47E12ED2.2000302@leat.rub.de>	<20080319161025.GA4572@thorin>	<47E2363B.3020509@leat.rub.de>
-	<20080320103626.GA10347@thorin> <47E8A979.8080009@leat.rub.de>
-In-Reply-To: <47E8A979.8080009@leat.rub.de>
-Content-Type: multipart/mixed; boundary="------------000009060402080407060508"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Cc: "Yoshinori K. Okuji" <okuji@enbug.org>
-Subject: Re: [NEW PATCH] os-prober output parser
+References: <20080321163500.GA25127@thorin>
+In-Reply-To: <20080321163500.GA25127@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Cc: summer-of-code@gnu.org
+Subject: Re: Some GRUB ideas
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,96 +54,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Apr 2008 08:39:13 -0000
+X-List-Received-Date: Mon, 07 Apr 2008 18:15:23 -0000
 
-This is a multi-part message in MIME format.
---------------000009060402080407060508
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Hi Robert,
 
-Fabian Greffrath schrieb:
-> Fine! However, should the script utilize the 'which' command or not?
+I had a few more ideas for GRUB that may be useful.
 
-Allright, since I haven't heard any further complaints regarding the 
-usage of the 'which' command, here's my proposed script. Please remove 
-the UTF-8 crap from the shebang line if it is still there.
+A way for the user to know which hard drives/partitions are available to 
+the computer in a "(hd0,0)" format which can then be used in a menu.lst 
+file. This would greatly save time and confusion in the grub 
+configuration process. This would be like a devices.map, but way more 
+useful. I would imagine it would look like this:
+
+$ grub --pitty-da-foo #this command doesn't exist (...yet)
+Checking disks...
+
+                                 Mem  Used
+(hd0)      /dev/sda
+           (hd0,0)   /dev/sda1  50GB  25%
+           (hd0,1)   /dev/sda2  50GB  25%
+
+(hd1)   /dev/sdb
+           (hd1,0)   /dev/sdb1  50GB  25%
+           (hd1,1)   /dev/sdb2  50GB  25%
 
 
-2008-04-07  Fabian Greffrath  <fabian.greffrath@web.de>
+Something like that would be nice. Or at least a passing mention in 
+menu.lst that Grub starts counting from 0 not 1 in its drive/partition 
+designations--i.e. (hd0,1) = /dev/sda2, etc. That confuses a lot of 
+newcommers to linux, who would appreciate a command that will help them 
+select or at least see how to correctly transport hard disk "locations" 
+from a shell to a menu.lst. I just thought I would bring this to the 
+attention of GRUB developers to see if this can be included in an 
+upcoming version/update.
 
-	* util\grub.d\30_os-prober: New script. Use `os-prober' and
-	`linux-boot-prober' (if installed) to detect other operating
-	systems which are installed on the computer and add them to
-	the boot menu.
+-k
 
-
--- 
-Dipl.-Phys. Fabian Greffrath
-
-Ruhr-Universität Bochum
-Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)
-Universitätsstr. 150, IB 3/134
-D-44780 Bochum
-
-Telefon: +49 (0)234 / 32-26334
-Fax:     +49 (0)234 / 32-14227
-E-Mail:  greffrath@leat.ruhr-uni-bochum.de
-
---------------000009060402080407060508
-Content-Type: text/plain;
- name="30_os-prober"
-Content-Transfer-Encoding: base64
-Content-Disposition: inline;
- filename="30_os-prober"
-
-77u/IyEgL2Jpbi9zaCAtZQoKIyB1cGRhdGUtZ3J1YiBoZWxwZXIgc2NyaXB0LgojIENvcHly
-aWdodCAoQykgMjAwNiwyMDA3LDIwMDggIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5j
-LgojCiMgR1JVQiBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBh
-bmQvb3IgbW9kaWZ5CiMgaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQ
-dWJsaWMgTGljZW5zZSBhcyBwdWJsaXNoZWQgYnkKIyB0aGUgRnJlZSBTb2Z0d2FyZSBGb3Vu
-ZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvcgojIChhdCB5b3Vy
-IG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uCiMKIyBHUlVCIGlzIGRpc3RyaWJ1dGVkIGlu
-IHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1c2VmdWwsCiMgYnV0IFdJVEhPVVQgQU5ZIFdB
-UlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxpZWQgd2FycmFudHkgb2YKIyBNRVJDSEFO
-VEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBVUlBPU0UuICBTZWUgdGhl
-CiMgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgZm9yIG1vcmUgZGV0YWlscy4KIwojIFlv
-dSBzaG91bGQgaGF2ZSByZWNlaXZlZCBhIGNvcHkgb2YgdGhlIEdOVSBHZW5lcmFsIFB1Ymxp
-YyBMaWNlbnNlCiMgYWxvbmcgd2l0aCBHUlVCLiAgSWYgbm90LCBzZWUgPGh0dHA6Ly93d3cu
-Z251Lm9yZy9saWNlbnNlcy8+LgoKaWYgWyAteiAiYHdoaWNoIG9zLXByb2JlciAyPiAvZGV2
-L251bGxgIiAtbyAteiAiYHdoaWNoIGxpbnV4LWJvb3QtcHJvYmVyIDI+IC9kZXYvbnVsbGAi
-IF0gOyB0aGVuCiAgIyBtaXNzaW5nIG9zLXByb2JlciBhbmQvb3IgbGludXgtYm9vdC1wcm9i
-ZXIKICBleGl0IDAKZmkKCk9TUFJPQkVEPSJgb3MtcHJvYmVyIDI+IC9kZXYvbnVsbCB8IHRy
-ICcgJyAnXicgfCBwYXN0ZSAtcyAtZCAnICdgIgppZiBbIC16ICIke09TUFJPQkVEfSIgXSA7
-IHRoZW4KICAjIGVtcHR5IG9zLXByb2JlciBvdXRwdXQsIG5vdGhpbmcgZG9pbmcKICBleGl0
-IDAKZmkKCmZvciBPUyBpbiAke09TUFJPQkVEfSA7IGRvCiAgREVWSUNFPSJgZWNobyAke09T
-fSB8IGN1dCAtZCAnOicgLWYgMWAiCiAgTE9OR05BTUU9ImBlY2hvICR7T1N9IHwgY3V0IC1k
-ICc6JyAtZiAyIHwgdHIgJ14nICcgJ2AiCiAgTEFCRUw9ImBlY2hvICR7T1N9IHwgY3V0IC1k
-ICc6JyAtZiAzIHwgdHIgJ14nICcgJ2AiCiAgQk9PVD0iYGVjaG8gJHtPU30gfCBjdXQgLWQg
-JzonIC1mIDRgIgoKICBpZiBbIC16ICIke0xPTkdOQU1FfSIgXSA7IHRoZW4KICAgIExPTkdO
-QU1FPSIke0xBQkVMfSIKICBmaQoKICBlY2hvICJGb3VuZCAke0xPTkdOQU1FfSBvbiAke0RF
-VklDRX0iID4mMgoKICBjYXNlICR7Qk9PVH0gaW4KICAgIGNoYWluKQogICAgICBDSEFJTlJP
-T1Q9ImBncnViLXByb2JlIC0tdGFyZ2V0PWRyaXZlIC0tZGV2aWNlICR7REVWSUNFfSAyPiAv
-ZGV2L251bGxgIgoKICAgICAgY2F0IDw8IEVPRgptZW51ZW50cnkgIiR7TE9OR05BTUV9IChv
-biAke0RFVklDRX0pIiB7CglzZXQgcm9vdD0ke0NIQUlOUk9PVH0KCWNoYWlubG9hZGVyICsx
-Cn0KRU9GCiAgICA7OwogICAgbGludXgpCiAgICAgIExJTlVYUFJPQkVEPSJgbGludXgtYm9v
-dC1wcm9iZXIgJHtERVZJQ0V9IDI+IC9kZXYvbnVsbCB8IHRyICcgJyAnXicgfCBwYXN0ZSAt
-cyAtZCAnICdgIgogCiAgICAgIGZvciBMSU5VWCBpbiAke0xJTlVYUFJPQkVEfSA7IGRvCiAg
-ICAgICAgTFJPT1Q9ImBlY2hvICR7TElOVVh9IHwgY3V0IC1kICc6JyAtZiAxYCIKICAgICAg
-ICBMQk9PVD0iYGVjaG8gJHtMSU5VWH0gfCBjdXQgLWQgJzonIC1mIDJgIgogICAgICAgIExM
-QUJFTD0iYGVjaG8gJHtMSU5VWH0gfCBjdXQgLWQgJzonIC1mIDMgfCB0ciAnXicgJyAnYCIK
-ICAgICAgICBMS0VSTkVMPSJgZWNobyAke0xJTlVYfSB8IGN1dCAtZCAnOicgLWYgNGAiCiAg
-ICAgICAgTElOSVRSRD0iYGVjaG8gJHtMSU5VWH0gfCBjdXQgLWQgJzonIC1mIDVgIgogICAg
-ICAgIExQQVJBTVM9ImBlY2hvICR7TElOVVh9IHwgY3V0IC1kICc6JyAtZiA2LSB8IHRyICde
-JyAnICdgIgoKICAgICAgICBMSU5VWFJPT1Q9ImBncnViLXByb2JlIC0tdGFyZ2V0PWRyaXZl
-IC0tZGV2aWNlICR7TEJPT1R9IDI+IC9kZXYvbnVsbGAiCgogICAgICAgIGlmIFsgLXogIiR7
-TExBQkVMfSIgXSA7IHRoZW4KICAgICAgICAgIExMQUJFTD0iJHtMT05HTkFNRX0iCiAgICAg
-ICAgZmkKCiAgICAgICAgY2F0IDw8IEVPRgptZW51ZW50cnkgIiR7TExBQkVMfSAob24gJHtE
-RVZJQ0V9KSIgewoJc2V0IHJvb3Q9JHtMSU5VWFJPT1R9CglsaW51eCAke0xLRVJORUx9ICR7
-TFBBUkFNU30KRU9GCiAgICAgICAgaWYgWyAtbiAiJHtMSU5JVFJEfSIgXSA7IHRoZW4KICAg
-ICAgICAgIGNhdCA8PCBFT0YKCWluaXRyZCAke0xJTklUUkR9CkVPRgogICAgICAgIGZpCiAg
-ICAgICAgY2F0IDw8IEVPRgp9CkVPRgogICAgICBkb25lCiAgICA7OwogICAgaHVyZHwqKQog
-ICAgICBlY2hvICIgICR7TE9OR05BTUV9IGlzIG5vdCB5ZXQgc3VwcG9ydGVkIGJ5IHVwZGF0
-ZS1ncnViLiIgPiYyCiAgICA7OwogIGVzYWMKZG9uZQo=
---------------000009060402080407060508--
+Robert Millan wrote:
+> Hi there,
+>
+> I'm one of the folks volunteering as mentors for this year's GRUB GSoC
+> participation.  Okuji asked us to provide ideas and notify this list about
+> them.
+>
+> Our full list of ideas is hosted at:
+>
+>   http://www.gnu.org/software/grub/grub-soc.html
+>
+> The following have been added as new ideas for this year:
+>
+>   - USB support (UHCI + keyboard/storage drivers)
+>   - ATA (finish pATA driver + SATA / AHCI)
+>   - Accessing encrypted partitions (LUKS)
+>   - Localisation infrastructure
+>
+> More details about them are available at the URL above.
+>
+>   
 
 
