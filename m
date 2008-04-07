@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JixCT-0007J6-6C
-	for mharc-grub-devel@gnu.org; Mon, 07 Apr 2008 15:40:17 -0400
+	id 1JixIq-00030e-9k
+	for mharc-grub-devel@gnu.org; Mon, 07 Apr 2008 15:46:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JixCR-0007Gm-RK
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:40:15 -0400
+	id 1JixIp-0002yX-5b
+	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:46:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JixCR-0007Fv-3S
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:40:15 -0400
+	id 1JixIn-0002w6-Cv
+	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:46:50 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JixCQ-0007Fl-Qb
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:40:14 -0400
-Received: from mailout10.t-online.de ([194.25.134.21])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JixIn-0002vy-9D
+	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:46:49 -0400
+Received: from mailout08.t-online.de ([194.25.134.20])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1JixCQ-0003Wf-GP
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:40:14 -0400
-Received: from fwd25.aul.t-online.de by mailout10.sul.t-online.de with smtp 
-	id 1JixCG-00058y-02; Mon, 07 Apr 2008 21:40:04 +0200
+	(envelope-from <Christian.Franke@t-online.de>) id 1JixIn-0005Dr-45
+	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:46:49 -0400
+Received: from fwd25.aul.t-online.de by mailout08.sul.t-online.de with smtp 
+	id 1JixIl-0004Wi-04; Mon, 07 Apr 2008 21:46:47 +0200
 Received: from [10.3.2.2]
-	(Gi-OOYZVZhKs2HdQT7a8QDOuLi1xVpc92ajx2I-nBliTyK2TGNFiZ6sWGZ9F-75g6M@[217.235.253.131])
+	(rAjnfZZZ8hV1IHJgarEuoLRcQOKUvmtC1TH0C6bkpxwJmuz7yaU9pWkbjItN-J9Q7q@[217.235.253.131])
 	by fwd25.aul.t-online.de
-	with esmtp id 1JixC6-0HMHQG0; Mon, 7 Apr 2008 21:39:54 +0200
-Message-ID: <47FA788B.7070303@t-online.de>
-Date: Mon, 07 Apr 2008 21:39:55 +0200
+	with esmtp id 1JixIb-0KHDbU0; Mon, 7 Apr 2008 21:46:37 +0200
+Message-ID: <47FA7A1E.3030707@t-online.de>
+Date: Mon, 07 Apr 2008 21:46:38 +0200
 From: Christian Franke <Christian.Franke@t-online.de>
 User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
 	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <47F7643D.2070204@t-online.de>
-	<20080406132131.jlcomedo2og0ocwc@webmail.spamcop.net>
-In-Reply-To: <20080406132131.jlcomedo2og0ocwc@webmail.spamcop.net>
+References: <1JhPUa-0XNW4m0@fwd35.aul.t-online.de>	<ca0f59980804030902p225149cva1522b0b0938e115@mail.gmail.com>	<47F53689.30307@t-online.de>
+	<1207255136.2447.14.camel@dv>	<47F77418.2020906@t-online.de>
+	<1207534040.8725.26.camel@dv>
+In-Reply-To: <1207534040.8725.26.camel@dv>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ID: Gi-OOYZVZhKs2HdQT7a8QDOuLi1xVpc92ajx2I-nBliTyK2TGNFiZ6sWGZ9F-75g6M
-X-TOI-MSGID: 8cfcd08e-5c8a-4683-83d3-8328f35ab3e1
+X-ID: rAjnfZZZ8hV1IHJgarEuoLRcQOKUvmtC1TH0C6bkpxwJmuz7yaU9pWkbjItN-J9Q7q
+X-TOI-MSGID: c7568484-6b0f-40cd-a02e-31884317fd20
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Infinite loop regression due to recent change in hostfs.c
+Subject: Re: [PATCH] grub2 for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,20 +49,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Apr 2008 19:40:16 -0000
+X-List-Received-Date: Mon, 07 Apr 2008 19:46:51 -0000
 
 Pavel Roskin wrote:
-> Quoting Christian Franke <...>:
+> On Sat, 2008-04-05 at 14:44 +0200, Christian Franke wrote:
 >
->> You should either undo this change or remove extra calls to
->> grub_hostfs_init/fini from grub-emu.c and grub-fstest.c. The latter
->> might not work if it is necessary to init hostfs first for some reason.
+>   
+>> OK, then I would suggest to (re)start with the small change for 
+>> grub-mkdevicemap.
+>>
+>> http://lists.gnu.org/archive/html/grub-devel/2007-12/msg00179.html
+>>
+>> The patch is still current and already got positive feedback from Marco 
+>> and Robert.
+>> I can also repost it, if desired.
+>>     
 >
-> I've removed the extra calls.  I don't see any reasons why hostfs 
-> should be registered first.
+> I understand you were asked to commit it yourself.  Did you get the
+> write access to the repository?
 >
+>   
 
-It now works as expected.
+No. Last post of this thread was:
+http://lists.gnu.org/archive/html/grub-devel/2008-01/msg00540.html
 
 Christian
 
