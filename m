@@ -1,49 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JjZbO-0004Fa-Aa
-	for mharc-grub-devel@gnu.org; Wed, 09 Apr 2008 08:40:34 -0400
+	id 1Jja1C-0006qr-En
+	for mharc-grub-devel@gnu.org; Wed, 09 Apr 2008 09:07:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JjZbM-0004Eu-Lt
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 08:40:32 -0400
+	id 1Jja1A-0006oj-LL
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:07:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JjZbK-0004Dc-7U
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 08:40:32 -0400
+	id 1Jja19-0006np-U7
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:07:12 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JjZbJ-0004DU-Rn
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 08:40:29 -0400
-Received: from mx3.rz.ruhr-uni-bochum.de ([134.147.64.33])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <greffrath@leat.rub.de>) id 1JjZbJ-0006nX-DA
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 08:40:29 -0400
-X-Queued: (qmail 12296 invoked by uid 271); 9 Apr 2008 12:40:28 -0000
-X-Qmailscanner: from 134.147.252.214 by mx3.rz.ruhr-uni-bochum.de
-	(envelope-from <greffrath@leat.rub.de>,
-	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.71/4.27.  
-	Clear:RC:1(134.147.252.214):. 
-	Processed in 0.037157 secs); 09 Apr 2008 12:40:28 -0000
-Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
-	by mx3.rz.ruhr-uni-bochum.de with SMTP; 9 Apr 2008 12:40:28 -0000
-Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
-	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
-	with ESMTP id m39CmE1l029489; Wed, 9 Apr 2008 14:48:14 +0200
-Message-ID: <47FCB961.1010804@leat.rub.de>
-Date: Wed, 09 Apr 2008 14:41:05 +0200
-From: Fabian Greffrath <greffrath@leat.rub.de>
-User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jja19-0006nW-Nu
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:07:11 -0400
+Received: from yw-out-1718.google.com ([74.125.46.156])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <markryde@gmail.com>) id 1Jja19-0005eE-AZ
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:07:11 -0400
+Received: by yw-out-1718.google.com with SMTP id 9so539665ywk.66
+	for <grub-devel@gnu.org>; Wed, 09 Apr 2008 06:07:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=jH9Jq8mOp7XIXtXcSflb3qAAEXzvd4tRF6AAFgugej8=;
+	b=AHBL3ECRYGs1sH4RiR9KUvOD9jWp46EfW7x+fxNyshGidbsqOdnG5Ev4hjRezQUCbeWU85Eup0eiPRdLj3vAZM8T+eO6l1wTreKyp90LjsyhqEKU8zyVJc24Y3x83J7jPL8r18wObr1BbtwPEAwJx/8w3hVqwkWCjnwpuww6wTo=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=IR2WB86IXPKzMaLO+aj4v81GkLXWQTKGiXslWP9IGunwT6lR5/fYRBVmudF8j8KulxoGfNSKwyaY0Y+XzFU7Ikb23qGDtbMonGtNEheR4E5L+5243XmX29Bk1TI58kykhjcl0C2U9ct/IVHHF7BFyGgVmfQjdZCJkRT03QEBUUg=
+Received: by 10.151.154.12 with SMTP id g12mr231704ybo.202.1207746428826;
+	Wed, 09 Apr 2008 06:07:08 -0700 (PDT)
+Received: by 10.151.9.12 with HTTP; Wed, 9 Apr 2008 06:07:08 -0700 (PDT)
+Message-ID: <dac45060804090607r5b369fbat754ac3787baba7eb@mail.gmail.com>
+Date: Wed, 9 Apr 2008 16:07:08 +0300
+From: "Mark Ryden" <markryde@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1207725547.8539.101.camel@rd>
 MIME-Version: 1.0
-To: Robert Millan <rmh@aybabtu.com>
-References: <20080303210656.GD22431@thorin> <47CE91CC.5010603@leat.rub.de>
-	<20080319143815.GA885@thorin> <47E12ED2.2000302@leat.rub.de>
-	<20080319161025.GA4572@thorin> <47E2363B.3020509@leat.rub.de>
-	<20080320103626.GA10347@thorin> <47E8A979.8080009@leat.rub.de>
-	<47F9DDD2.8060101@leat.rub.de> <47FC7F2F.8030206@leat.rub.de>
-	<20080409101103.GG24521@thorin>
-In-Reply-To: <20080409101103.GG24521@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	"Yoshinori K. Okuji" <okuji@enbug.org>
-Subject: Re: [NEW PATCH] os-prober output parser
+Content-Disposition: inline
+References: <dac45060804090001n3141e04ct6e6fb94c7071888a@mail.gmail.com>
+	<1207725547.8539.101.camel@rd>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Booting into a different entry without changing grub.conf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,13 +51,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Apr 2008 12:40:33 -0000
+X-List-Received-Date: Wed, 09 Apr 2008 13:07:13 -0000
 
-Robert Millan schrieb:
-> I'll look at your last patch when I have time; which I currently don't.
+Hi,
 
-Allright, thanks for the reply!
+ I tried it but it did not work. could it be that I was wrong somewhere?
+below is the grub.conf.
+
+It was with  default=1, and I changed it to default=2.
+I added savedefault=1 to the second error (see below).
+I rebooted, got panic, again rebooted, and also in the second
+time it rebooted to the 2 , and got again a panic
+Any ideas?
+following is grub.conf
+
+...
+
+default=2
+timeout=5
+splashimage=(hd0,1)/boot/grub/splash.xpm.gz
+hiddenmenu
+title Fedora (2.6.23.1-42.fc8)
+	root (hd0,1)
+	kernel /boot/vmlinuz-2.6.23.1-42.fc8 ro root=LABEL=/
+	initrd /boot/initrd-2.6.23.1-42.fc8.img
+title myFedora (2.6.23)
+	root (hd0,1)
+	kernel /boot/myvmlinz_2_6_23_1 ro root=LABEL=/
+	initrd /boot/myinitrd-2.6.23.1.img
+	
+title netdev (2.6.23)
+	root (hd0,1)
+	kernel /boot/vmlinuzNetdev ro root=LABEL=/
+	initrd /boot/netdev.img
+	savedefault=1
+
+Regards,
+MR
 
 
+On Wed, Apr 9, 2008 at 10:19 AM, Pavel Roskin <proski@gnu.org> wrote:
+> On Wed, 2008-04-09 at 10:01 +0300, Mark Ryden wrote:
+>  > Hello,
+>  >
+>  > I have in my grub.conf this entry: default=0.
+>
+>  grub.conf was used in GRUB 1 only, which should be discussed in
+>  bug-grub@gnu.org.  GRUB 2 uses grub.cfg.
+>
+>
+>
+>  > This entry has the original kernel and initrd which came with my Linux
+>  > distribution.
+>  > Instead of booting to the first entry (default=0) , I want to reboot into the
+>  > second entry (which will point to a linux kernel I had build myself
+>  > for tests).
+>  > ; but **withouth** changing the (default=0) entry
+>  > in grub.conf to the second grub entry (which contains paths to images which
+>  > are selected for boot when default=1); this because in
+>  > case I will have a panic when booting (which sometimes occur, for
+>  > various reasons)
+>  > , I want to be able to reboot the machine immedaitely back to default=0.
+>  > (In order that I will NOT have the panic again)
+>  > Is it possible ?
+>
+>  GRUB 1 has "savedefault" for that.  Adding "savedefault 0" to the second
+>  entry would tell grub to boot the first entry next time.  GRUB 2 doesn't
+>  have such facility yet.
+>
+>  --
+>  Regards,
+>  Pavel Roskin
+>
+>
+>  _______________________________________________
+>  Grub-devel mailing list
+>  Grub-devel@gnu.org
+>  http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
