@@ -1,42 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JjUao-00053N-NQ
-	for mharc-grub-devel@gnu.org; Wed, 09 Apr 2008 03:19:38 -0400
+	id 1JjVjA-0007g8-K9
+	for mharc-grub-devel@gnu.org; Wed, 09 Apr 2008 04:32:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JjUan-00053G-Hh
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 03:19:37 -0400
+	id 1JjVj8-0007ck-Kj
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 04:32:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JjUaj-0004z8-Ub
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 03:19:36 -0400
+	id 1JjVj3-0007QC-C6
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 04:32:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JjUaj-0004yz-RK
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 03:19:33 -0400
-Received: from mx20.gnu.org ([199.232.41.8])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JjUae-00027I-R0
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 03:19:33 -0400
-Received: from c60.cesmail.net ([216.154.195.49])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <proski@gnu.org>) id 1JjUaS-0007E8-Bf
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 03:19:16 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 09 Apr 2008 03:19:08 -0400
-Received: from [192.168.1.28] (pool-96-227-102-7.phlapa.east.verizon.net
-	[96.227.102.7])
-	by relay.cesmail.net (Postfix) with ESMTP id A65C4619058
-	for <grub-devel@gnu.org>; Wed,  9 Apr 2008 03:19:08 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <dac45060804090001n3141e04ct6e6fb94c7071888a@mail.gmail.com>
-References: <dac45060804090001n3141e04ct6e6fb94c7071888a@mail.gmail.com>
-Content-Type: text/plain
-Date: Wed, 09 Apr 2008 03:19:07 -0400
-Message-Id: <1207725547.8539.101.camel@rd>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Booting into a different entry without changing grub.conf
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JjVj2-0007Pa-WB
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 04:32:13 -0400
+Received: from mx1.rz.ruhr-uni-bochum.de ([134.147.32.86])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <greffrath@leat.rub.de>) id 1JjVj2-0005TO-J4
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 04:32:12 -0400
+X-Queued: (qmail 14996 invoked by uid 281); 9 Apr 2008 08:32:10 -0000
+X-Qmailscanner: from 134.147.252.214 by mx1.rz.ruhr-uni-bochum.de
+	(envelope-from <greffrath@leat.rub.de>,
+	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.71/4.27.  
+	Clear:RC:1(134.147.252.214):. 
+	Processed in 0.040945 secs); 09 Apr 2008 08:32:10 -0000
+Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
+	by mx1.rz.ruhr-uni-bochum.de with SMTP; 9 Apr 2008 08:32:10 -0000
+Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
+	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
+	with ESMTP id m398du1l028421; Wed, 9 Apr 2008 10:39:56 +0200
+Message-ID: <47FC7F2F.8030206@leat.rub.de>
+Date: Wed, 09 Apr 2008 10:32:47 +0200
+From: Fabian Greffrath <greffrath@leat.rub.de>
+User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>,
+	Robert Millan <rmh@aybabtu.com>
+References: <20080228104156.GJ350@thorin>	<47C69F1D.9090405@leat.rub.de>	<20080228170738.GB26926@thorin>	<47C7C349.6040303@leat.rub.de>	<20080303210656.GD22431@thorin>	<47CE91CC.5010603@leat.rub.de>	<20080319143815.GA885@thorin>	<47E12ED2.2000302@leat.rub.de>	<20080319161025.GA4572@thorin>	<47E2363B.3020509@leat.rub.de>	<20080320103626.GA10347@thorin>
+	<47E8A979.8080009@leat.rub.de> <47F9DDD2.8060101@leat.rub.de>
+In-Reply-To: <47F9DDD2.8060101@leat.rub.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Cc: "Yoshinori K. Okuji" <okuji@enbug.org>
+Subject: Re: [NEW PATCH] os-prober output parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,36 +52,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Apr 2008 07:19:37 -0000
+X-List-Received-Date: Wed, 09 Apr 2008 08:32:18 -0000
 
-On Wed, 2008-04-09 at 10:01 +0300, Mark Ryden wrote:
-> Hello,
+Hi Robert,
+
+I am curious why this didn't make it into the last Debian upload?
+
+Cheers,
+Fabian
+
+Fabian Greffrath schrieb:
+> Fabian Greffrath schrieb:
+>> Fine! However, should the script utilize the 'which' command or not?
 > 
-> I have in my grub.conf this entry: default=0.
+> Allright, since I haven't heard any further complaints regarding the 
+> usage of the 'which' command, here's my proposed script. Please remove 
+> the UTF-8 crap from the shebang line if it is still there.
+> 
+> 
+> 2008-04-07  Fabian Greffrath  <fabian.greffrath@web.de>
+> 
+>     * util\grub.d\30_os-prober: New script. Use `os-prober' and
+>     `linux-boot-prober' (if installed) to detect other operating
+>     systems which are installed on the computer and add them to
+>     the boot menu.
+> 
+> 
+> 
+> ------------------------------------------------------------------------
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-grub.conf was used in GRUB 1 only, which should be discussed in
-bug-grub@gnu.org.  GRUB 2 uses grub.cfg.
-
-> This entry has the original kernel and initrd which came with my Linux
-> distribution.
-> Instead of booting to the first entry (default=0) , I want to reboot into the
-> second entry (which will point to a linux kernel I had build myself
-> for tests).
-> ; but **withouth** changing the (default=0) entry
-> in grub.conf to the second grub entry (which contains paths to images which
-> are selected for boot when default=1); this because in
-> case I will have a panic when booting (which sometimes occur, for
-> various reasons)
-> , I want to be able to reboot the machine immedaitely back to default=0.
-> (In order that I will NOT have the panic again)
-> Is it possible ?
-
-GRUB 1 has "savedefault" for that.  Adding "savedefault 0" to the second
-entry would tell grub to boot the first entry next time.  GRUB 2 doesn't
-have such facility yet.
 
 -- 
-Regards,
-Pavel Roskin
+Dipl.-Phys. Fabian Greffrath
+
+Ruhr-Universität Bochum
+Lehrstuhl für Energieanlagen und Energieprozesstechnik (LEAT)
+Universitätsstr. 150, IB 3/134
+D-44780 Bochum
+
+Telefon: +49 (0)234 / 32-26334
+Fax:     +49 (0)234 / 32-14227
+E-Mail:  greffrath@leat.ruhr-uni-bochum.de
 
 
