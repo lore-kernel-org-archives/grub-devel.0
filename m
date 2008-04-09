@@ -1,42 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JixIq-00030e-9k
-	for mharc-grub-devel@gnu.org; Mon, 07 Apr 2008 15:46:52 -0400
+	id 1JjUJo-0006Op-Kl
+	for mharc-grub-devel@gnu.org; Wed, 09 Apr 2008 03:02:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JixIp-0002yX-5b
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:46:51 -0400
+	id 1JjUJm-0006O8-Pu
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 03:02:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JixIn-0002w6-Cv
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:46:50 -0400
+	id 1JjUJl-0006Ng-Vm
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 03:02:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JixIn-0002vy-9D
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:46:49 -0400
-Received: from mailout08.t-online.de ([194.25.134.20])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JjUJl-0006Nb-Pf
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 03:02:01 -0400
+Received: from yw-out-1718.google.com ([74.125.46.155])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1JixIn-0005Dr-45
-	for grub-devel@gnu.org; Mon, 07 Apr 2008 15:46:49 -0400
-Received: from fwd25.aul.t-online.de by mailout08.sul.t-online.de with smtp 
-	id 1JixIl-0004Wi-04; Mon, 07 Apr 2008 21:46:47 +0200
-Received: from [10.3.2.2]
-	(rAjnfZZZ8hV1IHJgarEuoLRcQOKUvmtC1TH0C6bkpxwJmuz7yaU9pWkbjItN-J9Q7q@[217.235.253.131])
-	by fwd25.aul.t-online.de
-	with esmtp id 1JixIb-0KHDbU0; Mon, 7 Apr 2008 21:46:37 +0200
-Message-ID: <47FA7A1E.3030707@t-online.de>
-Date: Mon, 07 Apr 2008 21:46:38 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
+	(envelope-from <markryde@gmail.com>) id 1JjUJl-0000B4-24
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 03:02:01 -0400
+Received: by yw-out-1718.google.com with SMTP id 9so493933ywk.66
+	for <grub-devel@gnu.org>; Wed, 09 Apr 2008 00:01:58 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=1AfHXtyoq2kDEcvuk4ChQdCTtSNRVAzXvCYJIPoJcaM=;
+	b=ItCWfnNhYoY215U5yRjC+js4Y5cXydX2LMpFnn2FBs4vkZ0wLgjeO0TvtnRvk03dtgUBnlCXcqFttPyvACF3QrS+uwK1gIcTMGszdXJ+9/l0EKhTn2lJl/659pMt4w+veE145Pz4/BXTni5aunKaF97SReEqG1XFLJGOZP8uzb8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=CgxgKGnXD0nIg1wSghipDXv/qkTM/bVB3e0BfWkXKAUFHZlfJ23iwco9JvHtRg/QBnpp+YD6f53Whokn5NTjqNfxywz/kVL7j2IiCE9k+X5x16vF+TQnwY7lGZ3wpUjJhQ0QrtGF8t3Hr7UkTluIxHyoRyQw+WPeC0ruY1io874=
+Received: by 10.151.113.5 with SMTP id q5mr4547050ybm.245.1207724518215;
+	Wed, 09 Apr 2008 00:01:58 -0700 (PDT)
+Received: by 10.151.9.12 with HTTP; Wed, 9 Apr 2008 00:01:58 -0700 (PDT)
+Message-ID: <dac45060804090001n3141e04ct6e6fb94c7071888a@mail.gmail.com>
+Date: Wed, 9 Apr 2008 10:01:58 +0300
+From: "Mark Ryden" <markryde@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1JhPUa-0XNW4m0@fwd35.aul.t-online.de>	<ca0f59980804030902p225149cva1522b0b0938e115@mail.gmail.com>	<47F53689.30307@t-online.de>
-	<1207255136.2447.14.camel@dv>	<47F77418.2020906@t-online.de>
-	<1207534040.8725.26.camel@dv>
-In-Reply-To: <1207534040.8725.26.camel@dv>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-ID: rAjnfZZZ8hV1IHJgarEuoLRcQOKUvmtC1TH0C6bkpxwJmuz7yaU9pWkbjItN-J9Q7q
-X-TOI-MSGID: c7568484-6b0f-40cd-a02e-31884317fd20
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] grub2 for Cygwin
+Content-Disposition: inline
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Booting into a different entry without changing grub.conf
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,31 +48,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Apr 2008 19:46:51 -0000
+X-List-Received-Date: Wed, 09 Apr 2008 07:02:03 -0000
 
-Pavel Roskin wrote:
-> On Sat, 2008-04-05 at 14:44 +0200, Christian Franke wrote:
->
->   
->> OK, then I would suggest to (re)start with the small change for 
->> grub-mkdevicemap.
->>
->> http://lists.gnu.org/archive/html/grub-devel/2007-12/msg00179.html
->>
->> The patch is still current and already got positive feedback from Marco 
->> and Robert.
->> I can also repost it, if desired.
->>     
->
-> I understand you were asked to commit it yourself.  Did you get the
-> write access to the repository?
->
->   
+Hello,
 
-No. Last post of this thread was:
-http://lists.gnu.org/archive/html/grub-devel/2008-01/msg00540.html
+I have in my grub.conf this entry: default=0.
+This entry has the original kernel and initrd which came with my Linux
+distribution.
+Instead of booting to the first entry (default=0) , I want to reboot into the
+second entry (which will point to a linux kernel I had build myself
+for tests).
+; but **withouth** changing the (default=0) entry
+in grub.conf to the second grub entry (which contains paths to images which
+are selected for boot when default=1); this because in
+case I will have a panic when booting (which sometimes occur, for
+various reasons)
+, I want to be able to reboot the machine immedaitely back to default=0.
+(In order that I will NOT have the panic again)
+Is it possible ?
 
-Christian
-
+Regards,
+Mark Ryden
 
 
