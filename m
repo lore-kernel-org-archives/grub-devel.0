@@ -1,44 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jja1C-0006qr-En
-	for mharc-grub-devel@gnu.org; Wed, 09 Apr 2008 09:07:14 -0400
+	id 1Jjanx-0006N8-Ah
+	for mharc-grub-devel@gnu.org; Wed, 09 Apr 2008 09:57:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jja1A-0006oj-LL
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:07:12 -0400
+	id 1Jjanw-0006LW-1t
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:57:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jja19-0006np-U7
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:07:12 -0400
+	id 1Jjant-0006Ir-Ic
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:57:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jja19-0006nW-Nu
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:07:11 -0400
-Received: from yw-out-1718.google.com ([74.125.46.156])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jjant-0006Im-Fl
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:57:33 -0400
+Received: from py-out-1112.google.com ([64.233.166.179])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <markryde@gmail.com>) id 1Jja19-0005eE-AZ
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:07:11 -0400
-Received: by yw-out-1718.google.com with SMTP id 9so539665ywk.66
-	for <grub-devel@gnu.org>; Wed, 09 Apr 2008 06:07:08 -0700 (PDT)
+	(envelope-from <komputes@gmail.com>) id 1Jjant-00015E-3j
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 09:57:33 -0400
+Received: by py-out-1112.google.com with SMTP id u52so2788258pyb.1
+	for <grub-devel@gnu.org>; Wed, 09 Apr 2008 06:57:30 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=jH9Jq8mOp7XIXtXcSflb3qAAEXzvd4tRF6AAFgugej8=;
-	b=AHBL3ECRYGs1sH4RiR9KUvOD9jWp46EfW7x+fxNyshGidbsqOdnG5Ev4hjRezQUCbeWU85Eup0eiPRdLj3vAZM8T+eO6l1wTreKyp90LjsyhqEKU8zyVJc24Y3x83J7jPL8r18wObr1BbtwPEAwJx/8w3hVqwkWCjnwpuww6wTo=
+	h=domainkey-signature:received:received:message-id:date:from:user-agent:mime-version:to:cc:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	bh=tnni5EFhINgrxyqVE+/IXbSnsT4ATADYKqCRZR+Z7bo=;
+	b=XLa3LWJzR+ongbBhGSmVxyLAOluUO7YrDL2dnQzbJ6zATP/JFzLCF4lo5LJQujoqXZNIpOGVma2kkj7QDismbdLmjiM3C7gtGIol9ibCm/5CVoCJ0J1RcNg/732DXvhFjgWwbsrV2oCb3hI1cQnIlZio31AHd6cgol0Tx4nBDuI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=IR2WB86IXPKzMaLO+aj4v81GkLXWQTKGiXslWP9IGunwT6lR5/fYRBVmudF8j8KulxoGfNSKwyaY0Y+XzFU7Ikb23qGDtbMonGtNEheR4E5L+5243XmX29Bk1TI58kykhjcl0C2U9ct/IVHHF7BFyGgVmfQjdZCJkRT03QEBUUg=
-Received: by 10.151.154.12 with SMTP id g12mr231704ybo.202.1207746428826;
-	Wed, 09 Apr 2008 06:07:08 -0700 (PDT)
-Received: by 10.151.9.12 with HTTP; Wed, 9 Apr 2008 06:07:08 -0700 (PDT)
-Message-ID: <dac45060804090607r5b369fbat754ac3787baba7eb@mail.gmail.com>
-Date: Wed, 9 Apr 2008 16:07:08 +0300
-From: "Mark Ryden" <markryde@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1207725547.8539.101.camel@rd>
+	h=message-id:date:from:user-agent:mime-version:to:cc:subject:references:in-reply-to:content-type:content-transfer-encoding;
+	b=ANfTsF61fYAAPy8qBYthGyF7upXhgUbyEhpkoCQ+D2/hYnVHb+NfsExSc3YFylPfWw+urTG0270nEUlaFNVRDJLPLB1BSlWaPUv3UDb/Yk3bZKqjCLv8c7miFwPrZEOGLvOpiGerV/ZUWFy4p6zjxAlVA+3t0pszKWVQjI7SvD4=
+Received: by 10.35.82.12 with SMTP id j12mr309300pyl.6.1207749449308;
+	Wed, 09 Apr 2008 06:57:29 -0700 (PDT)
+Received: from ?192.168.1.156? ( [69.70.77.178])
+	by mx.google.com with ESMTPS id y67sm501773pyg.39.2008.04.09.06.57.26
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 09 Apr 2008 06:57:27 -0700 (PDT)
+Message-ID: <47FCCB45.5090702@gmail.com>
+Date: Wed, 09 Apr 2008 09:57:25 -0400
+From: komputes <komputes@gmail.com>
+User-Agent: Thunderbird 2.0.0.12 (X11/20080227)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+To: Neil Jerram <neil@ossau.uklinux.net>
+References: <20080321163500.GA25127@thorin> <47FA64AF.1010501@gmail.com>
+	<87skxwkppr.fsf@ossau.uklinux.net>
+In-Reply-To: <87skxwkppr.fsf@ossau.uklinux.net>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <dac45060804090001n3141e04ct6e6fb94c7071888a@mail.gmail.com>
-	<1207725547.8539.101.camel@rd>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Booting into a different entry without changing grub.conf
+Cc: The development of GRUB 2 <grub-devel@gnu.org>, summer-of-code@gnu.org
+Subject: Re: Some GRUB ideas
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,83 +55,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Apr 2008 13:07:13 -0000
+X-List-Received-Date: Wed, 09 Apr 2008 13:57:36 -0000
 
-Hi,
+You're probably right, although the focus of my question/feature request 
+is on the (hd0,0) syntax and not on the device file. I was thinking it 
+could prompt devices.map for the drive names. Grub can't use /dev/sda1 
+style syntax, you are correct, and I can't think of a logical workaround 
+other than that.
 
- I tried it but it did not work. could it be that I was wrong somewhere?
-below is the grub.conf.
+That being said, it would still be useful for the user to be able to see 
+what drive a grub has access to. Going back to the basic concept of the 
+request which was to simplify grub for the new user by displaying which 
+hard drives/partitions are available for grub to boot from (in (hd0,0) 
+syntax). This could help the user easily create a menu.lst from the grub 
+prompt/shell/menu.
 
-It was with  default=1, and I changed it to default=2.
-I added savedefault=1 to the second error (see below).
-I rebooted, got panic, again rebooted, and also in the second
-time it rebooted to the 2 , and got again a panic
-Any ideas?
-following is grub.conf
+-k
 
-...
-
-default=2
-timeout=5
-splashimage=(hd0,1)/boot/grub/splash.xpm.gz
-hiddenmenu
-title Fedora (2.6.23.1-42.fc8)
-	root (hd0,1)
-	kernel /boot/vmlinuz-2.6.23.1-42.fc8 ro root=LABEL=/
-	initrd /boot/initrd-2.6.23.1-42.fc8.img
-title myFedora (2.6.23)
-	root (hd0,1)
-	kernel /boot/myvmlinz_2_6_23_1 ro root=LABEL=/
-	initrd /boot/myinitrd-2.6.23.1.img
-	
-title netdev (2.6.23)
-	root (hd0,1)
-	kernel /boot/vmlinuzNetdev ro root=LABEL=/
-	initrd /boot/netdev.img
-	savedefault=1
-
-Regards,
-MR
-
-
-On Wed, Apr 9, 2008 at 10:19 AM, Pavel Roskin <proski@gnu.org> wrote:
-> On Wed, 2008-04-09 at 10:01 +0300, Mark Ryden wrote:
->  > Hello,
->  >
->  > I have in my grub.conf this entry: default=0.
+Neil Jerram wrote:
+> komputes <komputes@gmail.com> writes:
 >
->  grub.conf was used in GRUB 1 only, which should be discussed in
->  bug-grub@gnu.org.  GRUB 2 uses grub.cfg.
+>   
+>> $ grub --pitty-da-foo #this command doesn't exist (...yet)
+>> Checking disks...
+>>
+>>                                 Mem  Used
+>> (hd0)      /dev/sda
+>>           (hd0,0)   /dev/sda1  50GB  25%
+>>           (hd0,1)   /dev/sda2  50GB  25%
+>>
+>> (hd1)   /dev/sdb
+>>           (hd1,0)   /dev/sdb1  50GB  25%
+>>           (hd1,1)   /dev/sdb2  50GB  25%
+>>     
+>
+> Just a thought: but if Grub could do that, couldn't it just accept the
+> "/dev/sda1"-style syntax everywhere?
+>
+> Regards,
+>         Neil
 >
 >
->
->  > This entry has the original kernel and initrd which came with my Linux
->  > distribution.
->  > Instead of booting to the first entry (default=0) , I want to reboot into the
->  > second entry (which will point to a linux kernel I had build myself
->  > for tests).
->  > ; but **withouth** changing the (default=0) entry
->  > in grub.conf to the second grub entry (which contains paths to images which
->  > are selected for boot when default=1); this because in
->  > case I will have a panic when booting (which sometimes occur, for
->  > various reasons)
->  > , I want to be able to reboot the machine immedaitely back to default=0.
->  > (In order that I will NOT have the panic again)
->  > Is it possible ?
->
->  GRUB 1 has "savedefault" for that.  Adding "savedefault 0" to the second
->  entry would tell grub to boot the first entry next time.  GRUB 2 doesn't
->  have such facility yet.
->
->  --
->  Regards,
->  Pavel Roskin
->
->
->  _______________________________________________
->  Grub-devel mailing list
->  Grub-devel@gnu.org
->  http://lists.gnu.org/mailman/listinfo/grub-devel
->
+>   
 
 
