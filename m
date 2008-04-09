@@ -1,36 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JjYjM-0004uP-JS
-	for mharc-grub-devel@gnu.org; Wed, 09 Apr 2008 07:44:44 -0400
+	id 1JjZbO-0004Fa-Aa
+	for mharc-grub-devel@gnu.org; Wed, 09 Apr 2008 08:40:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JjYjK-0004t2-8H
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 07:44:42 -0400
+	id 1JjZbM-0004Eu-Lt
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 08:40:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JjYjD-0004p4-So
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 07:44:40 -0400
+	id 1JjZbK-0004Dc-7U
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 08:40:32 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JjYjD-0004ov-II
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 07:44:35 -0400
-Received: from web39808.mail.mud.yahoo.com ([209.191.106.69])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JjZbJ-0004DU-Rn
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 08:40:29 -0400
+Received: from mx3.rz.ruhr-uni-bochum.de ([134.147.64.33])
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <mj.blue@yahoo.com>) id 1JjYjC-0008Sq-Qf
-	for grub-devel@gnu.org; Wed, 09 Apr 2008 07:44:35 -0400
-Received: (qmail 87512 invoked by uid 60001); 9 Apr 2008 11:44:33 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=X-YMail-OSG:Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Message-ID;
-	b=XgZ9Fb/1YhvJ1W/RM0zaJCQKptESuk8q95sLVdqM4dlKhBF5vb1TGZDivSff6np1eUKvxFL+qafszOV3UyTb4w8chMqNj0bIEr/ixK6RL4dgSZjBIN2Kla5LQUjLOPqsmtGIIx1/gNHvbvzDk9yDIr7FrKFQNj09mHZ0BB+zt98=;
-X-YMail-OSG: 01ewJQEVM1mw0UNjavgRUzBoOeCnLqCqeIne62v2HSZ.AFVABqV6DkZQXCgldOqrUFDcFc06to5aU.gQdq5yQrhBSNURGuAaLl78fFxBPiGCvjZ0Fxlh4M._Y1yDrQ--
-Received: from [81.28.34.224] by web39808.mail.mud.yahoo.com via HTTP;
-	Wed, 09 Apr 2008 04:44:33 PDT
-X-Mailer: YahooMailRC/902.40 YahooMailWebService/0.7.185
-Date: Wed, 9 Apr 2008 04:44:33 -0700 (PDT)
-From: Maryam <mj.blue@yahoo.com>
-To: grub-devel@gnu.org
+	(envelope-from <greffrath@leat.rub.de>) id 1JjZbJ-0006nX-DA
+	for grub-devel@gnu.org; Wed, 09 Apr 2008 08:40:29 -0400
+X-Queued: (qmail 12296 invoked by uid 271); 9 Apr 2008 12:40:28 -0000
+X-Qmailscanner: from 134.147.252.214 by mx3.rz.ruhr-uni-bochum.de
+	(envelope-from <greffrath@leat.rub.de>,
+	uid 80) with qmail-scanner-2.01 (sophie: 3.05/2.71/4.27.  
+	Clear:RC:1(134.147.252.214):. 
+	Processed in 0.037157 secs); 09 Apr 2008 12:40:28 -0000
+Received: from router.leat.ruhr-uni-bochum.de (134.147.252.214)
+	by mx3.rz.ruhr-uni-bochum.de with SMTP; 9 Apr 2008 12:40:28 -0000
+Received: from [134.147.55.45] (frodo.leat.ruhr-uni-bochum.de [134.147.55.45])
+	by router.leat.ruhr-uni-bochum.de (8.12.2/8.12.2/SuSE Linux 0.6)
+	with ESMTP id m39CmE1l029489; Wed, 9 Apr 2008 14:48:14 +0200
+Message-ID: <47FCB961.1010804@leat.rub.de>
+Date: Wed, 09 Apr 2008 14:41:05 +0200
+From: Fabian Greffrath <greffrath@leat.rub.de>
+User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-993210864-1207741473=:87499"
-Message-ID: <899208.87499.qm@web39808.mail.mud.yahoo.com>
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.7-5.2 (or MacOS X
-	10.2-10.4) (2)
-Subject: grub2 network
+To: Robert Millan <rmh@aybabtu.com>
+References: <20080303210656.GD22431@thorin> <47CE91CC.5010603@leat.rub.de>
+	<20080319143815.GA885@thorin> <47E12ED2.2000302@leat.rub.de>
+	<20080319161025.GA4572@thorin> <47E2363B.3020509@leat.rub.de>
+	<20080320103626.GA10347@thorin> <47E8A979.8080009@leat.rub.de>
+	<47F9DDD2.8060101@leat.rub.de> <47FC7F2F.8030206@leat.rub.de>
+	<20080409101103.GG24521@thorin>
+In-Reply-To: <20080409101103.GG24521@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	"Yoshinori K. Okuji" <okuji@enbug.org>
+Subject: Re: [NEW PATCH] os-prober output parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,25 +56,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Apr 2008 11:44:42 -0000
+X-List-Received-Date: Wed, 09 Apr 2008 12:40:33 -0000
 
---0-993210864-1207741473=:87499
-Content-Type: text/plain; charset=us-ascii
+Robert Millan schrieb:
+> I'll look at your last patch when I have time; which I currently don't.
 
-Hi!
-I want to add network support to grub2, For this reason i want add netboot to grub2. 
-Now how do this work?
+Allright, thanks for the reply!
 
 
-
-__________________________________________________
-Do You Yahoo!?
-Tired of spam?  Yahoo! Mail has the best spam protection around 
-http://mail.yahoo.com 
---0-993210864-1207741473=:87499
-Content-Type: text/html; charset=us-ascii
-
-<html><head><style type="text/css"><!-- DIV {margin:0px;} --></style></head><body><div style="font-family:times new roman, new york, times, serif;font-size:12pt"><div>Hi!<br>I want to add network support to grub2, For this reason i want add netboot to grub2. <br>Now how do this work?<br></div></div><br>__________________________________________________<br>Do You Yahoo!?<br>Tired of spam?  Yahoo! Mail has the best spam protection around <br>http://mail.yahoo.com </body></html>
---0-993210864-1207741473=:87499--
 
 
