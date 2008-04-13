@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JkvNJ-0000DG-WA
-	for mharc-grub-devel@gnu.org; Sun, 13 Apr 2008 02:07:38 -0400
+	id 1Jkweq-00020R-1N
+	for mharc-grub-devel@gnu.org; Sun, 13 Apr 2008 03:29:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JkvNI-0000D0-6B
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 02:07:36 -0400
+	id 1Jkweo-0001xT-0F
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 03:29:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JkvNF-0000Co-Fh
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 02:07:35 -0400
+	id 1Jkwem-0001uG-BO
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 03:29:45 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JkvNF-0000Cl-CY
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 02:07:33 -0400
-Received: from wf-out-1314.google.com ([209.85.200.171])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mohammedmtpma@gmail.com>) id 1JkvNF-0001js-2x
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 02:07:33 -0400
-Received: by wf-out-1314.google.com with SMTP id 29so1128104wff.24
-	for <grub-devel@gnu.org>; Sat, 12 Apr 2008 23:07:31 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=2UUIqPnzFthCNw5Q5BUT2PdlMfOAWz3nPr5PgPKeGzU=;
-	b=vPXXz242KdDVDjPqGA+TpJtc7ceoJUouoERBcjNfHP3xVoS5nIuQ1sv2LQfWHlmIHV5G0UZs3KHrQelzMaYNGi3E9MGawg89iavW7mItjGymbztlpsfiuh6GgsHmEnorHBKpOrQJjO7sxQfKHi/95/G/iGI9VjTT2Lt5otSAyL4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=t+YooJnyn0zz8ppsx6CgCOk8cSbLFf0Dc0YN1U+FPFOjlvIyNiwovK4O7y5yzbxZb97Q1E2w0WPeyEcI0+f9RMncLHKbns7Rl16zJRpjfqq5RTbrkYkpm4x8r1F8tWB8VsAKO7rwqZohuE13tSCbb6cE/Nkzj6q2BIVcLUsBgVk=
-Received: by 10.143.31.4 with SMTP id i4mr1363706wfj.87.1208066851077;
-	Sat, 12 Apr 2008 23:07:31 -0700 (PDT)
-Received: by 10.142.253.5 with HTTP; Sat, 12 Apr 2008 23:07:30 -0700 (PDT)
-Message-ID: <5ff88e940804122307l3ece3785o344124f977f9f946@mail.gmail.com>
-Date: Sun, 13 Apr 2008 11:37:30 +0530
-From: "mohammed mt" <mohammedmtpma@gmail.com>
-To: grub-devel@gnu.org
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jkwem-0001u3-6V
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 03:29:44 -0400
+Received: from mx20.gnu.org ([199.232.41.8])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <chaac@nic.fi>) id 1Jkwem-00013J-9b
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 03:29:44 -0400
+Received: from pne-smtpout3-sn1.fre.skanova.net ([81.228.11.120])
+	by mx20.gnu.org with esmtp (Exim 4.60) (envelope-from <chaac@nic.fi>)
+	id 1Jkwei-0002Bm-Or
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 03:29:40 -0400
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout3-sn1.fre.skanova.net
+	(7.3.129) id 47A78857003DD9A2 for grub-devel@gnu.org;
+	Sun, 13 Apr 2008 09:29:34 +0200
+Message-ID: <4801B668.4070905@nic.fi>
+Date: Sun, 13 Apr 2008 10:29:44 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_27416_9353650.1208066851073"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: grub_usb
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <5ff88e940804122307l3ece3785o344124f977f9f946@mail.gmail.com>
+In-Reply-To: <5ff88e940804122307l3ece3785o344124f977f9f946@mail.gmail.com>
+X-Enigmail-Version: 0.95.6
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by mx20.gnu.org: Solaris 10 (beta)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: grub_usb
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,26 +47,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Apr 2008 06:07:36 -0000
+X-List-Received-Date: Sun, 13 Apr 2008 07:29:46 -0000
 
-------=_Part_27416_9353650.1208066851073
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+mohammed mt wrote:
+> Hi all...
+> I wishes to do USB support for GRUB...What are the important things whe=
+n=20
+> doing a device support for GRUB, that is not much taken=20
+> into consideration when doing the same for Kernel?
 
-Hi all...
-I wishes to do USB support for GRUB...What are the important things when
-doing a device support for GRUB, that is not much taken into consideration
-when doing the same for Kernel?
+Hi Mohammed,
 
-------=_Part_27416_9353650.1208066851073
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Well, depends on the platform you are doing the driver. But let assume=20
+x86. Basically you should write lean code, use as less of resources than=20
+possible. Then again, make it as much portable as you can. You do not=20
+put code in GRUB's kernel unless there is really pressing matter to do=20
+that. All code should reside on modules.
 
-<div>Hi all...</div>
-<div>I wishes to do USB&nbsp;support for GRUB...What are the important things when doing a device support for GRUB, that is not much taken into&nbsp;consideration when doing the same for Kernel?</div>
+This means, making some interfaces, where one interface is public for=20
+all platforms and on top of that there is code that is common between=20
+all architectures, below that are hardware/platform specific code. Rest=20
+basically is up to driver design, but more likely will also have=20
+additional interfaces to make it more pluggable.
 
-------=_Part_27416_9353650.1208066851073--
+Usually all code is in C, meaning that it is easy to maintain and port=20
+code to other systems. Only for specific parts of the code when it is=20
+impossible to use C, then you would write assembler code.
+
+In addition to these, general GPLv3 things apply, like it has to=20
+compatible with it. Meaning you cannot copy code from unknown sources=20
+(we usually say not from any sources), if source is shared, then it=20
+should not be maintenance nightmare, and license should match.
+
+With major contributions you will also have to assign your copyright to=20
+FSF. Code has to be also reviewed in order to be accepted in.
+
+But, please wait for couple of weeks before starting, because there is=20
+GSoC 2008 going on and student application evaluations are currently=20
+going on. There are couple of USB applications in there... and we do not=20
+want to duplicate the effort.
+
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
