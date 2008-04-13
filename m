@@ -1,48 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JkPM3-0003nR-U1
-	for mharc-grub-devel@gnu.org; Fri, 11 Apr 2008 15:56:11 -0400
+	id 1JkvNJ-0000DG-WA
+	for mharc-grub-devel@gnu.org; Sun, 13 Apr 2008 02:07:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JkPM0-0003j2-Fh
-	for grub-devel@gnu.org; Fri, 11 Apr 2008 15:56:08 -0400
+	id 1JkvNI-0000D0-6B
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 02:07:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JkPLz-0003gQ-45
-	for grub-devel@gnu.org; Fri, 11 Apr 2008 15:56:07 -0400
+	id 1JkvNF-0000Co-Fh
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 02:07:35 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JkPLy-0003fs-RN
-	for grub-devel@gnu.org; Fri, 11 Apr 2008 15:56:06 -0400
-Received: from idcmail-mo1so.shaw.ca ([24.71.223.10]
-	helo=pd4mo1so.prod.shaw.ca)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JkvNF-0000Cl-CY
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 02:07:33 -0400
+Received: from wf-out-1314.google.com ([209.85.200.171])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <julian.salazar@shaw.ca>) id 1JkPLx-0007Zg-6j
-	for grub-devel@gnu.org; Fri, 11 Apr 2008 15:56:06 -0400
-Received: from pd3mr5so.prod.shaw.ca (pd3mr5so-qfe3.prod.shaw.ca [10.0.141.12])
-	by l-daemon (Sun ONE Messaging Server 6.0 HotFix 1.01 (built Mar 15
-	2004))
-	with ESMTP id <0JZ6004MDFDAHG30@l-daemon> for grub-devel@gnu.org; Fri,
-	11 Apr 2008 13:55:58 -0600 (MDT)
-Received: from pn2ml7so.prod.shaw.ca ([10.0.121.151])
-	by pd3mr5so.prod.shaw.ca (Sun Java System Messaging Server 6.2-7.05
-	(built Sep
-	5 2006)) with ESMTP id <0JZ6004USFDAAID0@pd3mr5so.prod.shaw.ca> for
-	grub-devel@gnu.org; Fri, 11 Apr 2008 13:55:58 -0600 (MDT)
-Received: from JerryPC ([68.144.163.175])
-	by l-daemon (Sun ONE Messaging Server 6.0 HotFix 1.01 (built Mar 15
-	2004))
-	with ESMTP id <0JZ600MLAFD9J4B0@l-daemon> for grub-devel@gnu.org; Fri,
-	11 Apr 2008 13:55:57 -0600 (MDT)
-Date: Fri, 11 Apr 2008 13:55:57 -0600
-From: Julian Salazar <julian.salazar@shaw.ca>
+	(envelope-from <mohammedmtpma@gmail.com>) id 1JkvNF-0001js-2x
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 02:07:33 -0400
+Received: by wf-out-1314.google.com with SMTP id 29so1128104wff.24
+	for <grub-devel@gnu.org>; Sat, 12 Apr 2008 23:07:31 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
+	bh=2UUIqPnzFthCNw5Q5BUT2PdlMfOAWz3nPr5PgPKeGzU=;
+	b=vPXXz242KdDVDjPqGA+TpJtc7ceoJUouoERBcjNfHP3xVoS5nIuQ1sv2LQfWHlmIHV5G0UZs3KHrQelzMaYNGi3E9MGawg89iavW7mItjGymbztlpsfiuh6GgsHmEnorHBKpOrQJjO7sxQfKHi/95/G/iGI9VjTT2Lt5otSAyL4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=t+YooJnyn0zz8ppsx6CgCOk8cSbLFf0Dc0YN1U+FPFOjlvIyNiwovK4O7y5yzbxZb97Q1E2w0WPeyEcI0+f9RMncLHKbns7Rl16zJRpjfqq5RTbrkYkpm4x8r1F8tWB8VsAKO7rwqZohuE13tSCbb6cE/Nkzj6q2BIVcLUsBgVk=
+Received: by 10.143.31.4 with SMTP id i4mr1363706wfj.87.1208066851077;
+	Sat, 12 Apr 2008 23:07:31 -0700 (PDT)
+Received: by 10.142.253.5 with HTTP; Sat, 12 Apr 2008 23:07:30 -0700 (PDT)
+Message-ID: <5ff88e940804122307l3ece3785o344124f977f9f946@mail.gmail.com>
+Date: Sun, 13 Apr 2008 11:37:30 +0530
+From: "mohammed mt" <mohammedmtpma@gmail.com>
 To: grub-devel@gnu.org
-Message-id: <D9ABFF67D4DD4866BF5E002A7BDEA530@JerryPC>
-MIME-version: 1.0
-X-MIMEOLE: Produced By Microsoft MimeOLE V6.0.6001.18000
-X-Mailer: Microsoft Office Outlook 11
-Content-type: text/plain; charset=us-ascii
-Content-transfer-encoding: 7bit
-Thread-index: AcicDg71LVqq0AeuQoSExFTVT2rBgQ==
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: GRUB2 and Multiboot?
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_27416_9353650.1208066851073"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: grub_usb
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,33 +47,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Apr 2008 19:56:09 -0000
+X-List-Received-Date: Sun, 13 Apr 2008 06:07:36 -0000
 
-Hello,
+------=_Part_27416_9353650.1208066851073
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-I've got some questions about GRUB2 relating to the Multiboot Draft:
+Hi all...
+I wishes to do USB support for GRUB...What are the important things when
+doing a device support for GRUB, that is not much taken into consideration
+when doing the same for Kernel?
 
-It seems like GRUB2 passes the start tag with a key of 1, bootloader name
-with a key of 2, etc.
-But the Multiboot draft says that the start tag has a key of 0, bootloader
-name has a key of 1, etc.
-Which one is right? One or the other has to be changed...
+------=_Part_27416_9353650.1208066851073
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Suggestions:
-I think that the multiboot tags should be explicitly (in the multiboot spec)
-passed in order (i.e. that a tag with a key of 5 should always go before one
-with a key of 7) Maybe a bootloader should give an x86-64 kernel the option
-to either boot it into 32 or 64 bit mode? Or is that asking for too much?
+<div>Hi all...</div>
+<div>I wishes to do USB&nbsp;support for GRUB...What are the important things when doing a device support for GRUB, that is not much taken into&nbsp;consideration when doing the same for Kernel?</div>
 
-Also, I'm really interested in the GRUB2 project, and I've noticed a
-staggering lack of documentation for it. I'd be perfectly willing to help
-write a manual of some kind for GRUB2, so how could I go about doing that?
-
-I'd like to hear your thoughts.
-
-Thanks,
-Julian S.
-
-
+------=_Part_27416_9353650.1208066851073--
 
 
