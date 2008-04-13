@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jl056-0006fT-6d
-	for mharc-grub-devel@gnu.org; Sun, 13 Apr 2008 07:09:08 -0400
+	id 1Jl0B5-00006s-1j
+	for mharc-grub-devel@gnu.org; Sun, 13 Apr 2008 07:15:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jl052-0006Zd-T6
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:09:04 -0400
+	id 1Jl0B2-0008Ty-Mg
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:15:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jl051-0006Vd-Bj
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:09:04 -0400
+	id 1Jl0Ay-0008M5-Gp
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:15:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jl051-0006VP-5A
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:09:03 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jl0Ay-0008Lv-Ao
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:15:12 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Jl050-0007o5-QY
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:09:03 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Jl0Ay-0000NW-6X
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:15:12 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Jl04z-0006Io-L5
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 13:09:02 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Jl0Ax-0006J7-4K
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 13:15:11 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Jl04g-0005Sr-If
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 13:08:42 +0200
-Date: Sun, 13 Apr 2008 13:08:42 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Jl0Ae-0005W4-Eo
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 13:14:52 +0200
+Date: Sun, 13 Apr 2008 13:14:52 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080413110842.GB20737@thorin>
-References: <20080326220948.xw0fmregqocog0s0@webmail.spamcop.net>
+Message-ID: <20080413111452.GC20737@thorin>
+References: <ca0f59980803271623tb985e85te296e26072ffd975@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080326220948.xw0fmregqocog0s0@webmail.spamcop.net>
+In-Reply-To: <ca0f59980803271623tb985e85te296e26072ffd975@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Native CD test results
+Subject: Re: [PATCH] Linux loader for OLPC
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,26 +51,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Apr 2008 11:09:05 -0000
+X-List-Received-Date: Sun, 13 Apr 2008 11:15:17 -0000
 
-On Wed, Mar 26, 2008 at 10:09:48PM -0400, Pavel Roskin wrote:
+On Fri, Mar 28, 2008 at 07:23:07AM +0800, Bean wrote:
+> Hi,
 > 
-> I was surprised to see that "ls" would not show partitions on the hard  
-> drives.  It turns out the "pc" module wasn't loaded.  Perhaps it  
-> should be preloaded, or maybe it would be autoloaded when a PC style  
-> partition table is detected.
+> This patch add support for the linux loader in OLPC.
 
-I think my last commit fixed that:
+Just in 2 days!  You're truly impressive :-)
 
-        * util/i386/pc/grub-mkrescue.in: Generate grub.cfg that loads needed
-        modules (including all partition maps), instead of preloading them.
+Note that the following files you modify were recently moved out of their
+powerpc/ directories:
 
-> Perhaps we should enable more warnings.  Also, it would be great to  
-> make the build system less noisy by default, so that the warnings  
-> stand out as they should.  And I'd like to be able to check GRUB with  
-> sparse one day.
-
-I would even go for -Werror mode.
+  kern/powerpc/ieee1275/init.c
+  kern/powerpc/ieee1275/openfw.c
 
 -- 
 Robert Millan
