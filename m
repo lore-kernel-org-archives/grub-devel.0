@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jl0b5-0003u9-Hl
-	for mharc-grub-devel@gnu.org; Sun, 13 Apr 2008 07:42:11 -0400
+	id 1Jl0eJ-00060O-IO
+	for mharc-grub-devel@gnu.org; Sun, 13 Apr 2008 07:45:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jl0b4-0003tT-8K
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:42:10 -0400
+	id 1Jl0eI-00060I-5T
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:45:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jl0b0-0003sR-Kj
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:42:09 -0400
+	id 1Jl0eF-000606-Qc
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:45:28 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jl0b0-0003sO-HE
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:42:06 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jl0eF-000603-LB
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:45:27 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Jl0b0-0004rm-90
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:42:06 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Jl0eF-0005TU-Dc
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 07:45:27 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Jl0ay-0006MX-PX
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 13:42:05 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Jl0eE-0006Mf-3I
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 13:45:26 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Jl0ae-0005ia-Li
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 13:41:44 +0200
-Date: Sun, 13 Apr 2008 13:41:44 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Jl0du-0005km-60
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 13:45:06 +0200
+Date: Sun, 13 Apr 2008 13:45:06 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080413114144.GD20737@thorin>
-References: <ca0f59980803271623tb985e85te296e26072ffd975@mail.gmail.com>
-	<ca0f59980803311247o4e83e097yce3017f9cc9bd7d6@mail.gmail.com>
-	<ca0f59980804030819p431d78dfo9411af0646563310@mail.gmail.com>
+Message-ID: <20080413114506.GE20737@thorin>
+References: <512600.60355.qm@web52306.mail.re2.yahoo.com>
+	<ca0f59980803272244p44d8a8a8t39a7b1791ad8c5f9@mail.gmail.com>
+	<20080328023334.0wubz7sasksw404w@webmail.spamcop.net>
+	<ca0f59980803280023x17d1dfeajef3dd75ebbd127d4@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980804030819p431d78dfo9411af0646563310@mail.gmail.com>
+In-Reply-To: <ca0f59980803280023x17d1dfeajef3dd75ebbd127d4@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -40,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Linux loader for OLPC
+Subject: Re: Testing Grub 1.96 on RS/6000 7025-F50
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,61 +54,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Apr 2008 11:42:10 -0000
+X-List-Received-Date: Sun, 13 Apr 2008 11:45:30 -0000
 
-On Thu, Apr 03, 2008 at 11:19:32PM +0800, Bean wrote:
-> Hi,
+On Fri, Mar 28, 2008 at 03:23:55PM +0800, Bean wrote:
+> On Fri, Mar 28, 2008 at 2:33 PM, Pavel Roskin <proski@gnu.org> wrote:
+> > Quoting Bean <bean123ch@gmail.com>:
+> >
+> >  > You can add the command you need to use with grub-mkimage, so that
+> >  > they'll be built into the kernel. After grub2 starts, use ls to find
+> >  > out if the disk has been detected.
+> >
+> >  The ls command is available in the rescue mode, but its result is very
+> >  likely to be "out of memory".  The memory is the real problem here,
+> >  not disks.
+> >
+> >  I've seen a similar problem in qemu-system-ppc, where is was caused by
+> >  the limitations of the open firmware that comes with qemu.  But it
+> >  would not print "attempt to claim over our own code".
 > 
-> The new patch add support for the nand flash device in OLPC. However,
-> the flash use jffs2 file system, so you can't list file in it yet, but
-> you can dump the disk with hexdump.
+> This warning is from grub_claim_heap in kern/powerpc/ieee1275/init.c,
+> i think the problem is it can't find memory to allocate, perhaps we
+> can add some grub_dprintf to list the memory map.
 > 
-> This patch also include an improvement for hexdump that would allow it
-> to dump device as well as file, for example:
+> you can also check the memory info in openfirmware:
 > 
-> hexdump (nand)
+> dev /memory .properties dend
 
-I'm surprised that the nand works via ieee1275 calls.  See my comment in
-cmain.c:
+Or perhaps it's something wrong with the higher-layer logic that decides
+which regions are suitable and which are best avoided.  See HEAP_MAX_SIZE
+& HEAP_MAX_ADDR.
 
-  if (is_olpc)
-    {
-      /* OLPC / XO laptops have three kinds of storage devices:
-
-         - NAND flash.  These are accessible via OFW callbacks, but:
-           - Follow strange semantics, imposed by hardware constraints.
-           - Its ABI is undocumented, and not stable.
-           They lack "device_type" property, which conveniently makes GRUB
-           skip them.
-
-         - USB drives.  Not accessible, because OFW shuts down the controller
-           in order to prevent collisions with applications accessing it
-           directly.  Even worse, attempts to access it will NOT return
-           control to the caller, so we have to avoid probing them.
-
-         - SD cards.  These work fine.
-
-         To avoid brekage, we only need to skip USB probing.  However,
-         since detecting SD cards is more reliable, we do that instead.
-      */
-
-      grub_ieee1275_set_flag (GRUB_IEEE1275_FLAG_OFDISK_SDCARD_ONLY);
-    }
-
-but your patch doesn't seem to disable the GRUB_IEEE1275_FLAG_OFDISK_SDCARD_ONLY
-hack.
-
-Also, I'm not sure how stable this will be.  Perhaps it breaks in the future
-with firmware updates :-(
-
-> I also add a new function grub_getcrc32 in kern/misc.c, this function
-> is useful in many places, for example, jffs2 use it to verify data. A
-> new command crc is also included that would allow user to calculate
-> the crc checksum of file.
-
-That sounds very useful.  But I'm not sure if it's a good idea to put it in
-kernel.  Perhaps a "crypt" module would be better?  (so that we can add more
-crypto-related functions when we support LUKS, etc).
+(I hate this hack...)
 
 -- 
 Robert Millan
