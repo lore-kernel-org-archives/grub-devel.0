@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JlAAI-0003no-5b
-	for mharc-grub-devel@gnu.org; Sun, 13 Apr 2008 17:55:10 -0400
+	id 1JlDCB-00023W-Sm
+	for mharc-grub-devel@gnu.org; Sun, 13 Apr 2008 21:09:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JlAAG-0003mq-8T
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 17:55:08 -0400
+	id 1JlDCA-00020M-7c
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 21:09:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JlAAE-0003l4-KX
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 17:55:07 -0400
+	id 1JlDC8-0001wq-I0
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 21:09:17 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JlAAE-0003ku-Eq
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 17:55:06 -0400
-Received: from [96.56.121.228] (helo=orac.ofobscurity.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
-	id 1JlAAE-0004bj-F1
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 17:55:06 -0400
-Received: from user-160u3fb.cable.mindspring.com ([76.15.13.235]
-	helo=anon7.local) by orac.ofobscurity.com with esmtp (Exim 4.63)
-	(envelope-from <Chris.Knadle@coredump.us>) id 1Jl9qm-0004WL-Nz
-	for grub-devel@gnu.org; Sun, 13 Apr 2008 17:35:00 -0400
-From: Chris Knadle <Chris.Knadle@coredump.us>
-Organization: CoreDump.us
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JlDC8-0001wR-8J
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 21:09:16 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JlDC8-00060M-4Z
+	for grub-devel@gnu.org; Sun, 13 Apr 2008 21:09:16 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 13 Apr 2008 21:09:12 -0400
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id CAFA3619058
+	for <grub-devel@gnu.org>; Sun, 13 Apr 2008 21:09:11 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 13 Apr 2008 17:34:50 -0400
-User-Agent: KMail/1.9.9
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="us-ascii"
+In-Reply-To: <20080413110842.GB20737@thorin>
+References: <20080326220948.xw0fmregqocog0s0@webmail.spamcop.net>
+	<20080413110842.GB20737@thorin>
+Content-Type: text/plain
+Date: Sun, 13 Apr 2008 21:09:11 -0400
+Message-Id: <1208135351.5319.16.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200804131734.50447.Chris.Knadle@coredump.us>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-X-Greylist: delayed 1210 seconds by postgrey-1.27 at monty-python;
-	Sun, 13 Apr 2008 17:55:00 EDT
-Subject: grub-probe fails to find PC partition due to Apple disklabel
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Native CD test results
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,33 +46,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 13 Apr 2008 21:55:08 -0000
+X-List-Received-Date: Mon, 14 Apr 2008 01:09:18 -0000
 
-Greetings.
+On Sun, 2008-04-13 at 13:08 +0200, Robert Millan wrote:
+> On Wed, Mar 26, 2008 at 10:09:48PM -0400, Pavel Roskin wrote:
+> > 
+> > I was surprised to see that "ls" would not show partitions on the hard  
+> > drives.  It turns out the "pc" module wasn't loaded.  Perhaps it  
+> > should be preloaded, or maybe it would be autoloaded when a PC style  
+> > partition table is detected.
+> 
+> I think my last commit fixed that:
+> 
+>         * util/i386/pc/grub-mkrescue.in: Generate grub.cfg that loads needed
+>         modules (including all partition maps), instead of preloading them.
 
-   I've run into an interesting problem on a PC running Debian Sid (Linux) 
-where grub-probe fails to find partitions on the first hard disk because it 
-finds an Apple disklabel, causing the 'update-grub' program to fail and thus 
-not allow installing a new Linux kernel.  [The drive may at one time been in 
-an Apple or in an external drive enclosure used by both Apple and PC's 
-running Linux.]  The latest grub on Debian Sid now uses grub2 code for the 
-grub-common package, so even though the bug report is for grub 0.97-36, it's 
-using grub2 code.
+Yes, it's working now.
 
-      http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=475718
+> > Perhaps we should enable more warnings.  Also, it would be great to  
+> > make the build system less noisy by default, so that the warnings  
+> > stand out as they should.  And I'd like to be able to check GRUB with  
+> > sparse one day.
+> 
+> I would even go for -Werror mode.
 
-   As far as I can tell, (and forgive me if my terminology is slightly off), 
-this boils down to the question of how to handle the situation where a disk 
-has multiple disklabels / partition maps from different architectures but 
-only has allocated partitions in one of the partition maps.
+We cannot go there yet.  There are some format string warnings that are
+hard to fix nicely.  Sure, we can cast everything to long long and use
+"%llx" to be sure, but it doesn't look nice to me.  There are some other
+warnings that need work.
 
-   Is there, or can we think of, a good way of handling this?
-
-   -- Chris
+But we could use -Werror-implicit-function-declaration for the compilers
+that understand it.  Missing declarations can cause some pretty weird
+errors.
 
 -- 
-
-Chris Knadle
-Chris.Knadle@coredump.us
+Regards,
+Pavel Roskin
 
 
