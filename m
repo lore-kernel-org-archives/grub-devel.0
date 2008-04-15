@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jlpy9-0000uX-0S
-	for mharc-grub-devel@gnu.org; Tue, 15 Apr 2008 14:33:25 -0400
+	id 1JlqKg-0001pc-8a
+	for mharc-grub-devel@gnu.org; Tue, 15 Apr 2008 14:56:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jlpy7-0000sl-Bj
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 14:33:23 -0400
+	id 1JlqKe-0001oQ-3O
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 14:56:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jlpy5-0000qA-Hd
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 14:33:22 -0400
+	id 1JlqKa-0001o0-QZ
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 14:56:38 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jlpy5-0000pu-8c
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 14:33:21 -0400
-Received: from [96.56.121.228] (helo=orac.ofobscurity.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
-	id 1Jlpy4-0000ck-RA
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 14:33:21 -0400
-Received: from user-160u3fb.cable.mindspring.com ([76.15.13.235]
-	helo=anon7.local) by orac.ofobscurity.com with esmtp (Exim 4.63)
-	(envelope-from <Chris.Knadle@coredump.us>) id 1JlpxZ-0006C3-6B
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 14:32:49 -0400
-From: Chris Knadle <Chris.Knadle@coredump.us>
-Organization: CoreDump.us
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JlqKa-0001nx-Kz
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 14:56:36 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JlqKa-0006L5-8O
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 14:56:36 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 15 Apr 2008 14:56:32 -0400
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 4314761905A
+	for <grub-devel@gnu.org>; Tue, 15 Apr 2008 14:56:32 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 15 Apr 2008 14:32:48 -0400
-User-Agent: KMail/1.9.9
+In-Reply-To: <200804151432.49014.Chris.Knadle@coredump.us>
 References: <1208211768.3971.44.camel@localhost.localdomain>
 	<20080415132011.GC21548@thorin>
-In-Reply-To: <20080415132011.GC21548@thorin>
-MIME-Version: 1.0
-Content-Disposition: inline
-Message-Id: <200804151432.49014.Chris.Knadle@coredump.us>
-Content-Type: text/plain;
-  charset="utf-8"
+	<200804151432.49014.Chris.Knadle@coredump.us>
+Content-Type: text/plain
+Date: Tue, 15 Apr 2008 14:56:31 -0400
+Message-Id: <1208285791.23006.3.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] Extend the code to ignore junk files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,44 +47,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Apr 2008 18:33:23 -0000
+X-List-Received-Date: Tue, 15 Apr 2008 18:56:40 -0000
 
-On Tuesday 15 April 2008, Robert Millan wrote:
-> On Tue, Apr 15, 2008 at 12:22:48AM +0200, Lubomir Kundrak wrote:
-> > --- grub-1.96.orig/util/update-grub_lib.in	2008-04-15 00:16:12.000000000
-> > +0200 +++ grub-1.96/util/update-grub_lib.in	2008-04-15 00:15:04.000000000
-> > +0200 @@ -115,6 +115,8 @@ grub_file_is_not_garbage ()
-> >    if test -f "$1" ; then
-> >      case "$1" in
-> >        *.dpkg-dist|*.dpkg-old|*.dpkg-tmp) return 1 ;; # debian dpkg
-> > +      *.rpmnew|*.rpmsave) return 1 ;; # Fedora rpm
-> > +      *.bak|*~|.*.swp) return 1 ;;    # backup and swap files from
-> > editors
->
-> This has the side-effect that Linux images whose name ends with ~ are
-> excluded, which is probably not that uncommon.  E.g.
-> /boot/vmlinuz-2.6.24.foobar~
->
-> Is this really what we want?
+On Tue, 2008-04-15 at 14:32 -0400, Chris Knadle wrote:
+> On Tuesday 15 April 2008, Robert Millan wrote:
+> > This has the side-effect that Linux images whose name ends with ~ are
+> > excluded, which is probably not that uncommon.  E.g.
+> > /boot/vmlinuz-2.6.24.foobar~
+> >
+> > Is this really what we want?
+> 
+>    I don't know of any localversion policy requiring that the last character 
+> not be a tilde character.  However, I can say that 'fakeroot make-kpkg 
+> kernel_image' fails at the very last stage during making a .deb if the last 
+> character in the localversion ends in a tilde.  i.e. you can't build a 
+> kernel "the Debian way" that has a localversion ending in a tilde.
 
-   I don't know of any localversion policy requiring that the last character 
-not be a tilde character.  However, I can say that 'fakeroot make-kpkg 
-kernel_image' fails at the very last stage during making a .deb if the last 
-character in the localversion ends in a tilde.  i.e. you can't build a 
-kernel "the Debian way" that has a localversion ending in a tilde.
-
-     dpkg-gencontrol: error: Illegal package name `linux-image-2.6.24.4-yee~'
-     make[1]: *** [debian/linux-image-2.6.24.4-yee~] Error 255
-
-   But a localversion ending in a tilde is fine as far as the Linux 'make' 
-system is concerned, so the generic 'make install' method which is commonly 
-used on many systems will still allow it.
-
-   -- Chris
+Let's remember a simple rule: "be liberal in what you accept and
+conservative in what you send".  Unless we know that the tilde is used
+for junk (i.e. kernels that nobody would want to boot), let's accept it.
 
 -- 
-
-Chris Knadle
-Chris.Knadle@coredump.us
+Regards,
+Pavel Roskin
 
 
