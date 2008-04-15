@@ -1,36 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JllI4-0000Yu-C0
-	for mharc-grub-devel@gnu.org; Tue, 15 Apr 2008 09:33:40 -0400
+	id 1JllJm-0000qJ-Ln
+	for mharc-grub-devel@gnu.org; Tue, 15 Apr 2008 09:35:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JllI1-0000Yp-WD
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:33:38 -0400
+	id 1JllJl-0000qB-Ad
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:35:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JllI0-0000Yc-MT
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:33:37 -0400
+	id 1JllJj-0000pf-Db
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:35:24 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JllI0-0000YZ-K9
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:33:36 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JllJj-0000pa-AV
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:35:23 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JllI0-0005ZP-2w
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:33:36 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JllJi-0005vp-4t
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:35:22 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JllHy-0004p6-Pf
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 15:33:35 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JllJh-0004pC-3X
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 15:35:21 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JllHc-0005r1-Ni
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 15:33:12 +0200
-Date: Tue, 15 Apr 2008 15:33:12 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1JllJN-0005rq-8d
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 15:35:01 +0200
+Date: Tue, 15 Apr 2008 15:35:01 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080415133312.GE21548@thorin>
-References: <1208211148.3971.38.camel@localhost.localdomain>
+Message-ID: <20080415133501.GF21548@thorin>
+References: <1208212910.3971.53.camel@localhost.localdomain>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1208211148.3971.38.camel@localhost.localdomain>
+In-Reply-To: <1208212910.3971.53.camel@localhost.localdomain>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Fix file name transformations (mostly)
+Subject: Re: [PATCH] Preserve build IDs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,32 +51,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Apr 2008 13:33:38 -0000
+X-List-Received-Date: Tue, 15 Apr 2008 13:35:25 -0000
 
-On Tue, Apr 15, 2008 at 12:12:28AM +0200, Lubomir Kundrak wrote:
-> diff -urp grub-1.96.orig/util/update-grub.in grub-1.96/util/update-grub.in
-> --- grub-1.96.orig/util/update-grub.in	2008-03-16 17:52:32.000000000 +0100
-> +++ grub-1.96/util/update-grub.in	2008-03-16 17:59:42.000000000 +0100
-> @@ -23,7 +23,7 @@ exec_prefix=@exec_prefix@
->  sbindir=@sbindir@
->  libdir=@libdir@
->  sysconfdir=@sysconfdir@
-> -grub_prefix=`echo /boot/grub | sed ${transform}`
-> +grub_prefix=/boot/`echo /grub | sed ${transform}`
+On Tue, Apr 15, 2008 at 12:41:50AM +0200, Lubomir Kundrak wrote:
+> This will make Fedora packagers have good sleep. I think we discussed
+> this already on the list. Rationale behind disabling build-ids
+> completely was that it caused images to grow a lot. Correct solution is
+> to disable it from images only and let it exists in elf files for
+> debugging purposes.
+> 
+> 2008-04-15  Lubomir Kundrak  <lkundrak@redhat.com>
+> 
+> 	* aclocal.m4 (grub_PROG_OBJCOPY_ABSOLUTE): take only .text
+> 	section into account, newer toolchains generate unique build ids
+> 	* configure.ac: remove the test for --build-id=none acceptance,
+> 	we want build ids to bre preserved
+> 	* genmk.rb: add -R .note.gnu.build-id to objcopy, so build id
+> 	far from other sections don't cause the raw binary images grow
+> 	size
 
-Is the second slash intentional?
-
-> --- grub-1.96.orig/util/update-grub_lib.in.transform	2008-03-23 11:46:14.000000000 +0100
-> +++ grub-1.96/util/update-grub_lib.in	2008-03-23 11:49:21.000000000 +0100
-> @@ -95,7 +95,8 @@
->  {
->    # Prefer system path for space reasons (/boot/grub might be a very small
->    # partition in case of OpenFirmware, etc).
-> -  for dir in ${pkgdatadir} /usr/share/grub /boot/grub ; do
-> +  for dir in ${pkgdatadir} ${pkgdatadir}/`echo grub | sed ${transform}` \
-> +             /boot/`echo grub | sed ${transform}`; do
-
-I'd prefer is grub_prefix was defined here too (for readability).
+Looks good to me.  Pavel will probably know better though.
 
 -- 
 Robert Millan
