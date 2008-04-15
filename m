@@ -1,41 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jllnj-0003RP-Vh
-	for mharc-grub-devel@gnu.org; Tue, 15 Apr 2008 10:06:24 -0400
+	id 1Jlm7r-0002Fo-Su
+	for mharc-grub-devel@gnu.org; Tue, 15 Apr 2008 10:27:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jllnj-0003QX-4k
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 10:06:23 -0400
+	id 1Jlm7q-0002Dh-0Q
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 10:27:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jllnh-0003OG-MP
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 10:06:22 -0400
+	id 1Jlm7o-0002BT-65
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 10:27:09 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jllnh-0003O6-6e
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 10:06:21 -0400
-Received: from [96.56.121.228] (helo=orac.ofobscurity.com)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
-	id 1Jllng-0005HM-QF
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 10:06:20 -0400
-Received: from user-160u3fb.cable.mindspring.com ([76.15.13.235]
-	helo=anon7.local) by orac.ofobscurity.com with esmtp (Exim 4.63)
-	(envelope-from <Chris.Knadle@coredump.us>) id 1Jllnc-0004Gw-FO
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 10:06:16 -0400
-From: Chris Knadle <Chris.Knadle@coredump.us>
-Organization: CoreDump.us
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Tue, 15 Apr 2008 10:06:13 -0400
-User-Agent: KMail/1.9.9
-References: <200804131734.50447.Chris.Knadle@coredump.us>
-	<200804141021.49995.Chris.Knadle@coredump.us>
-	<1208193649.4027.19.camel@dv>
-In-Reply-To: <1208193649.4027.19.camel@dv>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jlm7n-0002BI-Rk
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 10:27:07 -0400
+Received: from mailout02.t-online.de ([194.25.134.17])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1Jlm7n-0001au-HV
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 10:27:07 -0400
+Received: from fwd30.aul.t-online.de by mailout02.sul.t-online.de with smtp 
+	id 1Jlm7l-0005MI-00; Tue, 15 Apr 2008 16:27:05 +0200
+Received: from localhost
+	(Sro1yyZc8hPOtkkf4Bbl2q3Sgi3OK6ULeIe54CxLfiV-Qxme6G0r8xQ5V2rFgTNQHM@[172.20.101.250])
+	by fwd30.aul.t-online.de
+	with esmtp id 1Jlm7d-1i2HHE0; Tue, 15 Apr 2008 16:26:57 +0200
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+In-Reply-To: <20080415131236.GA21548@thorin>
+References: <1JhPUa-0XNW4m0@fwd35.aul.t-online.de>
+	<20080413103939.GB19533@thorin> <48026C18.1090106@t-online.de>
+	<20080414120032.GA24443@thorin> <1JlOrY-1BZxNA0@fwd28.aul.t-online.de>
+	<20080415131236.GA21548@thorin>
+Date: Tue, 15 Apr 2008 16:26:57 +0200
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+X-UMS: email
+X-Mailer: TOI Kommunikationscenter V9-2-4
+From: "Christian Franke" <Christian.Franke@t-online.de>
+Content-Type: text/plain; charset="ISO-8859-1"
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200804151006.13598.Chris.Knadle@coredump.us>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: grub-probe fails to find PC partition due to Apple disklabel
+Message-ID: <1Jlm7d-1i2HHE0@fwd30.aul.t-online.de>
+X-ID: Sro1yyZc8hPOtkkf4Bbl2q3Sgi3OK6ULeIe54CxLfiV-Qxme6G0r8xQ5V2rFgTNQHM@t-dialin.net
+X-TOI-MSGID: 7122eac4-5d6f-4064-a781-a468d5204935
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] grub2 for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,47 +50,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Apr 2008 14:06:23 -0000
+X-List-Received-Date: Tue, 15 Apr 2008 14:27:10 -0000
 
-On Monday 14 April 2008, Pavel Roskin wrote:
-> On Mon, 2008-04-14 at 10:21 -0400, Chris Knadle wrote:
-> >    Instead of probing for partmaps in a particular order, it seems that
-> > solving for this might best be done by probing for all of the possible
-> > partmaps for the architecture and trying to figure out which one best
-> > fits. grub2's grub-probe is clearly already doing this; _however_,
-> > somehow the PC partmap probe is subtly different depending on whether
-> > partmap/apple.c is included in the search.
+Robert Millan wrote:
+> > 
+> > I already have such a tool (based on objcopy with a small fix for
+> > PE->ELF added). See this thread:
+> > http://lists.gnu.org/archive/html/grub-devel/2007-11/msg00174.html
+> 
+> I understand that it may be difficult to fix this in a way the
+> binutils maintainers will accept, but in your own words (from that
+> thread), the alternative of fixing it in GRUB is a workaround.
+> 
+
+Yes, I will remove this hack.
+
+
+> I think you should really try either fixing BFD or
+> working around the problem somewhere else (the runtime ELF loader
+> seems like the worst of all the options to me).
 >
-> Apple and PC partition maps can coexist.  The place occupied by the PC
-> partition and the PC magic is not used by the Apple partition.
->
-> The way to differentiate them would be to check at the first sector.  If
-> it starts with 0x45 0x52, then it's an Apple partition.  A PC partition
-> would have an executable entry there.
 
-   I can verify that this disk does not have 0x45 0x52 in the first sector.  
-To check I used 'hexedit /dev/hde' as root, and I've copy-pasted the relevant 
-text of the first 2120 bytes.
+Fixing this in BFD is difficult, the PE and ELF backends don't care
+about relocation format conversion.
 
-   Rather than attach it (some mailing lists don't appreciate attachments -- 
-let me know if you'd prefer an attachment), I've placed the above file at the 
-link below if you want to have a look.  Regardless of the fact that there are 
-bits of text like "Apple", "Apple_partition_map", "Apple_Free", "Apple_HFS", 
-etc, I assure you that this disk is not in an Apple and has been in my 
-Desktop IBM PC for six months as the main boot disk.
+To provide a self-contained package for Cygwin in the future, I will add
+the reduced+fixed objcopy to my branch of the source tree and modify
+Makefile accordingly.
 
-   I regularly build and install new Linux kernels on this disk, and grub + 
-update-grub handled all of those very well up until this point, which in 
-itself is amazing given that the first couple of sectors seem to be full of 
-false information as far as reading it as a human being goes.  ;-)
+I don't see any other option which fits into the limited time I have for
+this project.
 
-      ftp://ftp.coredump.us/grub-debug/Linux-apple-disk_2120bytes.txt
+Christian
 
-   -- Chris
 
--- 
 
-Chris Knadle
-Chris.Knadle@coredump.us
 
 
