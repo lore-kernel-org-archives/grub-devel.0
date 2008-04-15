@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JlkyE-000195-9G
-	for mharc-grub-devel@gnu.org; Tue, 15 Apr 2008 09:13:10 -0400
+	id 1Jll1C-0002dH-DM
+	for mharc-grub-devel@gnu.org; Tue, 15 Apr 2008 09:16:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JlkyA-00016x-Ds
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:13:06 -0400
+	id 1Jll19-0002aS-RQ
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:16:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jlky8-00015L-Hz
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:13:05 -0400
+	id 1Jll18-0002Z9-NS
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:16:11 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jlky8-000159-ET
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:13:04 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jll18-0002Yw-FP
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:16:10 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Jlky7-0008Jo-Vj
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:13:04 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Jll17-0000mc-V3
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 09:16:10 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Jlky0-0004l5-An
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 15:12:56 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1Jll15-0004lO-3R
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 15:16:07 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Jlkxg-0005eU-Ai
-	for grub-devel@gnu.org; Tue, 15 Apr 2008 15:12:36 +0200
-Date: Tue, 15 Apr 2008 15:12:36 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1Jll0l-0005g4-CY
+	for grub-devel@gnu.org; Tue, 15 Apr 2008 15:15:47 +0200
+Date: Tue, 15 Apr 2008 15:15:47 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080415131236.GA21548@thorin>
-References: <1JhPUa-0XNW4m0@fwd35.aul.t-online.de>
-	<20080413103939.GB19533@thorin> <48026C18.1090106@t-online.de>
-	<20080414120032.GA24443@thorin>
-	<1JlOrY-1BZxNA0@fwd28.aul.t-online.de>
+Message-ID: <20080415131547.GB21548@thorin>
+References: <200804131734.50447.Chris.Knadle@coredump.us>
+	<20080414120742.GB24443@thorin>
+	<200804141021.49995.Chris.Knadle@coredump.us>
+	<1208193649.4027.19.camel@dv>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1JlOrY-1BZxNA0@fwd28.aul.t-online.de>
+In-Reply-To: <1208193649.4027.19.camel@dv>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] grub2 for Cygwin
+Subject: Re: grub-probe fails to find PC partition due to Apple disklabel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,29 +54,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Apr 2008 13:13:06 -0000
+X-List-Received-Date: Tue, 15 Apr 2008 13:16:12 -0000
 
-On Mon, Apr 14, 2008 at 03:36:48PM +0200, Christian Franke wrote:
-> Robert Millan wrote:
-> > 
-> > Alternatively, why don't you convert PE to ELF somewhere in util/ or
-> > so?  See how the EFI port handles the reverse conversion (the ia64
-> > patch adds more of this).
-> > 
+On Mon, Apr 14, 2008 at 01:20:49PM -0400, Pavel Roskin wrote:
+> On Mon, 2008-04-14 at 10:21 -0400, Chris Knadle wrote:
 > 
-> I already have such a tool (based on objcopy with a small fix for
-> PE->ELF added). See this thread:
-> http://lists.gnu.org/archive/html/grub-devel/2007-11/msg00174.html
+> >    Instead of probing for partmaps in a particular order, it seems that
+> > solving for this might best be done by probing for all of the possible
+> > partmaps for the architecture and trying to figure out which one best fits. 
+> > grub2's grub-probe is clearly already doing this; _however_, somehow the PC
+> > partmap probe is subtly different depending on whether partmap/apple.c is
+> > included in the search.
+> 
+> Apple and PC partition maps can coexist.  The place occupied by the PC
+> partition and the PC magic is not used by the Apple partition.
+> 
+> The way to differentiate them would be to check at the first sector.  If
+> it starts with 0x45 0x52, then it's an Apple partition.  A PC partition
+> would have an executable entry there.  The Apple magic would decode to:
+> 
+> inc    %bp
+> push   %dx
+> 
+> It's highly unlikely to be used in the first two instructions of the PC
+> boot code.
+> 
+> partmap/apple.c starts reading with the second sector (unsigned pos =
+> GRUB_DISK_SECTOR_SIZE).  Perhaps it should read the first sector to
+> check the magic.
 
-I understand that it may be difficult to fix this in a way the binutils
-maintainers will accept, but in your own words (from that thread), the
-alternative of fixing it in GRUB is a workaround.
+Are you sure checking for the code part would be a good idea?  One could be
+using i8088 bootstrap code in an Apple first sector, or vice-versa.
 
-GRUB (and specially this part of GRUB) is very constrained in size.  A few
-bytes can make the difference between safely embedding core.img in the post-MBR
-area or jumping directly to a hard-coded offset in your filesystem.  I think
-you should really try either fixing BFD or working around the problem somewhere
-else (the runtime ELF loader seems like the worst of all the options to me).
+Btw, how does Linux handle this?  Maybe this issue has been beaten to death
+already.
 
 -- 
 Robert Millan
