@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JmaOZ-0003y3-DO
-	for mharc-grub-devel@gnu.org; Thu, 17 Apr 2008 16:07:47 -0400
+	id 1JmaSG-00064K-Ef
+	for mharc-grub-devel@gnu.org; Thu, 17 Apr 2008 16:11:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JmaOX-0003x6-KE
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 16:07:45 -0400
+	id 1JmaSE-000635-IU
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 16:11:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JmaOV-0003w1-11
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 16:07:45 -0400
+	id 1JmaSD-00062M-0w
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 16:11:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JmaOU-0003vs-TV
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 16:07:42 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JmaSC-000625-Up
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 16:11:32 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JmaOU-0002Yi-Lf
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 16:07:42 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JmaSA-0003DN-TL
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 16:11:31 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JmaON-0001qJ-St
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 22:07:36 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JmaS9-0001qs-MR
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 22:11:30 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JmaNz-0003bB-T2
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 22:07:11 +0200
-Date: Thu, 17 Apr 2008 22:07:11 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1JmaRn-0003dG-MA
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 22:11:07 +0200
+Date: Thu, 17 Apr 2008 22:11:07 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080417200711.GA13794@thorin>
-References: <1208211148.3971.38.camel@localhost.localdomain>
-	<1208287199.23118.18.camel@dv>
-	<1208432952.770.35.camel@localhost.localdomain>
-	<1208460029.27241.32.camel@dv>
+Message-ID: <20080417201107.GB13794@thorin>
+References: <1208212240.3971.48.camel@localhost.localdomain>
+	<20080415133805.GG21548@thorin>
+	<1208433201.770.43.camel@localhost.localdomain>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1208460029.27241.32.camel@dv>
+In-Reply-To: <1208433201.770.43.camel@localhost.localdomain>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,7 +40,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Fix file name transformations (mostly)
+Subject: Re: [PATCH] Make gdb debugging a bit less painful
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,26 +53,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Apr 2008 20:07:45 -0000
+X-List-Received-Date: Thu, 17 Apr 2008 20:11:34 -0000
 
-On Thu, Apr 17, 2008 at 03:20:29PM -0400, Pavel Roskin wrote:
-> On Thu, 2008-04-17 at 13:49 +0200, Lubomir Kundrak wrote:
+On Thu, Apr 17, 2008 at 01:53:21PM +0200, Lubomir Kundrak wrote:
 > 
-> > > As for /boot/grub, we are not installing anything there on "make
-> > > install".  I don't think it should be transformed.  But we could accept
-> > > a configuration option to change that directory.
+> On Tue, 2008-04-15 at 15:38 +0200, Robert Millan wrote:
+> > On Tue, Apr 15, 2008 at 12:30:40AM +0200, Lubomir Kundrak wrote:
+> > > diff -rup grub-1.95.orig/kern/main.c grub-1.95/kern/main.c
+> > > --- grub-1.95.orig/kern/main.c	2007-01-29 15:31:36.000000000 +0100
+> > > +++ grub-1.95/kern/main.c	2007-01-30 18:29:55.000000000 +0100
+> > > @@ -106,6 +106,14 @@ grub_load_normal_mode (void)
+> > >    grub_errno = GRUB_ERR_NONE;
+> > >  }
+> > >  
+> > > +#ifndef GRUB_UTIL
+> > > +/*
+> > > + * Let GDB find the stack top
+> > > + */
+> > > +void
+> > > +main (void) __attribute__ ((alias("grub_main")));
+> > > +#endif
 > > 
-> > We should have a sensible default that wouldn't clash with GRUB Legacy's
-> > default.
+> > grub_main() isn't always the function we want for top of the stack.  For
+> > example cmain() in kern/ieee1275/cmain.c does quite a bit of things already.
+> > 
+> > I'm not sure what would be an ellegant way to solve this... :-/
 > 
-> There is no clash here.  Names of all files under /boot/grub are
-> different, except device.map.  But device.map has the same format and is
-> system specific.
+> Well, then more preprocessor conditionals come into play. Wold there be
+> any problems with that?
 
-Lubomir, if you're worried about making GRUB 2 and Legacy coexist, I can
-confirm you it's perfectly possible using the same directory.  In Debian we
-do that in fact (I only had to fix grub-install removing menu.lst, but that's
-all).
+Now that I think of it, is there any reason for doing all the cmain()
+cruft before grub_main() ?  Getting to grub_main() only requires a working
+stack, which we have, and grub_main() inmediately returns control back to
+architecture-specific code in grub_machine_init().
+
+So why not move from:
+
+  _start -> cmain -> grub_main
+
+to:
+
+  _start -> grub_main -> grub_machine_init -> cmain
+
+?
 
 -- 
 Robert Millan
