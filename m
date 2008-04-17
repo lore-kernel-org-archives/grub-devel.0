@@ -1,44 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JmV2c-0003q5-TS
-	for mharc-grub-devel@gnu.org; Thu, 17 Apr 2008 10:24:46 -0400
+	id 1JmWYD-0007Uq-Fv
+	for mharc-grub-devel@gnu.org; Thu, 17 Apr 2008 12:01:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JmV2a-0003oS-HI
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 10:24:44 -0400
+	id 1JmWYC-0007UV-53
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 12:01:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JmV2Y-0003nM-Pa
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 10:24:44 -0400
+	id 1JmWYA-0007UB-6p
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 12:01:27 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JmV2Y-0003nG-GV
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 10:24:42 -0400
-Received: from flatline.sindominio.net ([82.144.4.26])
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <jordi@gnu.org>) id 1JmV2Y-00080r-2b
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 10:24:42 -0400
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by flatline.sindominio.net (Postfix) with ESMTP id B6B5EA159E15
-	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 16:24:29 +0200 (CEST)
-X-Virus-Scanned: Debian amavisd-new at sindominio.net
-Received: from flatline.sindominio.net ([127.0.0.1])
-	by localhost (flatline.sindominio.net [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id g968V41TDZDD for <grub-devel@gnu.org>;
-	Thu, 17 Apr 2008 16:24:29 +0200 (CEST)
-Received: from nubol.oskuro.net (unknown [85.52.167.17])
-	by flatline.sindominio.net (Postfix) with ESMTP id 0F708A159C06
-	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 16:24:29 +0200 (CEST)
-Received: by nubol.oskuro.net (Postfix, from userid 1000)
-	id C150B3B0169; Thu, 17 Apr 2008 16:24:29 +0200 (CEST)
-Date: Thu, 17 Apr 2008 16:24:29 +0200
-From: Jordi Mallach <jordi@gnu.org>
-To: grub-devel@gnu.org
-Message-ID: <20080417142429.GA20342@nubol.oskuro.net>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-User-Agent: Mutt/1.5.17+20080114 (2008-01-14)
-Content-Transfer-Encoding: quoted-printable
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JmWY9-0007U6-Mu
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 12:01:25 -0400
+Received: from mx1.redhat.com ([66.187.233.31])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <lkundrak@redhat.com>) id 1JmWY9-0002qH-4w
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 12:01:25 -0400
+Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
+	[172.16.52.254])
+	by mx1.redhat.com (8.13.8/8.13.8) with ESMTP id m3HG1MLM001583
+	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 12:01:22 -0400
+Received: from pobox.stuttgart.redhat.com (pobox.stuttgart.redhat.com
+	[172.16.2.10])
+	by int-mx1.corp.redhat.com (8.13.1/8.13.1) with ESMTP id m3HG1F5u018366
+	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 12:01:21 -0400
+Received: from [10.32.4.90] (vpn-4-90.str.redhat.com [10.32.4.90])
+	by pobox.stuttgart.redhat.com (8.13.1/8.13.1) with ESMTP id
+	m3HG1ETp017950
+	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 12:01:14 -0400
+From: Lubomir Kundrak <lkundrak@redhat.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <200804151432.49014.Chris.Knadle@coredump.us>
+References: <1208211768.3971.44.camel@localhost.localdomain>
+	<20080415132011.GC21548@thorin>
+	<200804151432.49014.Chris.Knadle@coredump.us>
+Content-Type: text/plain
+Organization: Red Hat Inc.
+Date: Thu, 17 Apr 2008 18:01:16 +0200
+Message-Id: <1208448076.770.68.camel@localhost.localdomain>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 2.58 on 172.16.52.254
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Regression on powerpc-ieee2375
+Subject: Re: [PATCH] Extend the code to ignore junk files
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,76 +54,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Apr 2008 14:24:45 -0000
-
-Hi,
-
-I've found some time to try to find out a small time gap where the
-following bug was introduced.
-
-I had a January or early February snapshot of grub installed in my Apple
-PowerBook. Installing it involves working around some problems, most
-notably grub-probe not liking that my boot device is called "hd" and not
-"hd0" in Apple's OpenFirmware. This makes grub-install unusable,
-although grub-mkdevicemap does write a correct file.
-
-To install, I need to copy the mod files to my bootstrap partition
-manually, create the core image and modify the correctly generated
-device.map so it reads "(hd0) /dev/hda" instead of "(hd) /dev/hda".
-After this, update-grub generates a grub.cfg, which I then need to
-correct back to "hd,X" values, and then I can boot.
-
-The other day I installed a recent grub snapshot, version 1.96+20080408-1=
-,
-and grub stopped being able to boot Linux.
-
-The menu loads correctly, and when an entry gets selected, I get:
-
-Booting Debian GNU/Linux, linux 2.6.25-rc8-powerpc (single-user mode)
-Invalid memory access a t %SRR0:  00139d4    %SRR1: 00003030 load-size=3D=
-5a474 adler32=3D50409797
-
-and am dropped to an OF prompt.
-
-I've found out the last version that works is 1.96+20080219-2, with
-latest changelog entry:
+X-List-Received-Date: Thu, 17 Apr 2008 16:01:28 -0000
 
 
-2008-02-19  Robert Millan  <rmh@aybabtu.com>
+On Tue, 2008-04-15 at 14:32 -0400, Chris Knadle wrote:
+> On Tuesday 15 April 2008, Robert Millan wrote:
+> > On Tue, Apr 15, 2008 at 12:22:48AM +0200, Lubomir Kundrak wrote:
+> > > --- grub-1.96.orig/util/update-grub_lib.in	2008-04-15 00:16:12.000000000
+> > > +0200 +++ grub-1.96/util/update-grub_lib.in	2008-04-15 00:15:04.000000000
+> > > +0200 @@ -115,6 +115,8 @@ grub_file_is_not_garbage ()
+> > >    if test -f "$1" ; then
+> > >      case "$1" in
+> > >        *.dpkg-dist|*.dpkg-old|*.dpkg-tmp) return 1 ;; # debian dpkg
+> > > +      *.rpmnew|*.rpmsave) return 1 ;; # Fedora rpm
+> > > +      *.bak|*~|.*.swp) return 1 ;;    # backup and swap files from
+> > > editors
+> >
+> > This has the side-effect that Linux images whose name ends with ~ are
+> > excluded, which is probably not that uncommon.  E.g.
+> > /boot/vmlinuz-2.6.24.foobar~
+> >
+> > Is this really what we want?
 
-        * partmap/gpt.c: Include `<grub/gpt_partition.h>'.
-        (grub_gpt_partition_type_empty): Redefine with macro from
-        `<grub/gpt_partition.h>'.
-        (gpt_partition_map_iterate): Adjust partition type comparison.
+Not uncommon; well -- I've never seen that, nor heard about if as being
+a custom -- but it might be just that have not seen enough.
 
-	[...]
+>    I don't know of any localversion policy requiring that the last character 
+> not be a tilde character.
 
-The next Debian version available is 20080228-1, with the following
-changelog entry:
+I think the localversion policy doesn't forbid the names ending
+with .dpkg-dist or .bak as well.
 
-2008-02-28  Robert Millan  <rmh@aybabtu.com>
+> However, I can say that 'fakeroot make-kpkg 
+> kernel_image' fails at the very last stage during making a .deb if the last 
+> character in the localversion ends in a tilde.  i.e. you can't build a 
+> kernel "the Debian way" that has a localversion ending in a tilde.
+> 
+>      dpkg-gencontrol: error: Illegal package name `linux-image-2.6.24.4-yee~'
+>      make[1]: *** [debian/linux-image-2.6.24.4-yee~] Error 255
 
-        * conf/i386-linuxbios.rmk (pkglib_MODULES): Add aout.mod.
-        (aout_mod_SOURCES): New variable.
-        (aout_mod_CFLAGS): Likewise.
-        (aout_mod_LDFLAGS): Likewise.
+I'm fairly sure rpm doesn't allow this too.
 
-        * conf/i386-ieee1275.rmk: Likewise.
+-- 
+Lubomir Kundrak (Red Hat Security Response Team)
 
-Does anyone have an educated guess of what commit could have broken
-powerpc? I'm more or less available for testing, when I have the laptop
-with me, and can be contacted on IRC as well.
-
-I mentioned the grub-probe "(hd)" problem back in February, but I don't
-remember reaching any conclusion on what the correct behaviour should
-be. I think Pavel suggested that grub translated these unusual device
-names to add a number between OF and grub, but that's all I can
-remember. Any help to get grub-probe functional on Apple would be cool.
-
-Jordi
---=20
-Jordi Mallach P=E9rez  --  Debian developer     http://www.debian.org/
-jordi@sindominio.net     jordi@debian.org     http://www.sindominio.net/
-GnuPG public key information available at http://oskuro.net/
 
 
