@@ -1,40 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JmSal-0008Eb-Nm
-	for mharc-grub-devel@gnu.org; Thu, 17 Apr 2008 07:47:51 -0400
+	id 1JmSc8-0001NL-OY
+	for mharc-grub-devel@gnu.org; Thu, 17 Apr 2008 07:49:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JmSak-0008EN-KG
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 07:47:50 -0400
+	id 1JmSc7-0001MA-KZ
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 07:49:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JmSai-0008Dv-1a
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 07:47:50 -0400
+	id 1JmSc4-0001J0-Vx
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 07:49:15 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JmSah-0008Dr-Tj
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 07:47:47 -0400
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JmSc4-0001IY-Fh
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 07:49:12 -0400
 Received: from mx1.redhat.com ([66.187.233.31])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lkundrak@redhat.com>) id 1JmSah-0004Nm-Df
-	for grub-devel@gnu.org; Thu, 17 Apr 2008 07:47:47 -0400
+	(envelope-from <lkundrak@redhat.com>) id 1JmSc4-0004iF-2B
+	for grub-devel@gnu.org; Thu, 17 Apr 2008 07:49:12 -0400
 Received: from int-mx1.corp.redhat.com (int-mx1.corp.redhat.com
 	[172.16.52.254])
-	by mx1.redhat.com (8.13.8/8.13.8) with ESMTP id m3HBlfvY015903
-	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 07:47:41 -0400
+	by mx1.redhat.com (8.13.8/8.13.8) with ESMTP id m3HBnB88016656
+	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 07:49:11 -0400
 Received: from pobox.stuttgart.redhat.com (pobox.stuttgart.redhat.com
 	[172.16.2.10])
-	by int-mx1.corp.redhat.com (8.13.1/8.13.1) with ESMTP id m3HBlePs007266
-	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 07:47:40 -0400
+	by int-mx1.corp.redhat.com (8.13.1/8.13.1) with ESMTP id m3HBnAnE007785
+	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 07:49:11 -0400
 Received: from [10.34.1.17] (gopher.brq.redhat.com [10.34.1.17])
 	by pobox.stuttgart.redhat.com (8.13.1/8.13.1) with ESMTP id
-	m3HBldbR030946
-	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 07:47:39 -0400
+	m3HBnAxu031074
+	for <grub-devel@gnu.org>; Thu, 17 Apr 2008 07:49:10 -0400
 From: Lubomir Kundrak <lkundrak@redhat.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080415133312.GE21548@thorin>
+In-Reply-To: <1208287199.23118.18.camel@dv>
 References: <1208211148.3971.38.camel@localhost.localdomain>
-	<20080415133312.GE21548@thorin>
+	<1208287199.23118.18.camel@dv>
 Content-Type: text/plain
 Organization: Red Hat Inc.
-Date: Thu, 17 Apr 2008 13:47:41 +0200
-Message-Id: <1208432861.770.32.camel@localhost.localdomain>
+Date: Thu, 17 Apr 2008 13:49:12 +0200
+Message-Id: <1208432952.770.35.camel@localhost.localdomain>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.12.3 (2.12.3-3.fc8) 
 Content-Transfer-Encoding: 7bit
@@ -53,38 +53,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Apr 2008 11:47:50 -0000
+X-List-Received-Date: Thu, 17 Apr 2008 11:49:16 -0000
 
 
-On Tue, 2008-04-15 at 15:33 +0200, Robert Millan wrote:
-> On Tue, Apr 15, 2008 at 12:12:28AM +0200, Lubomir Kundrak wrote:
-> > diff -urp grub-1.96.orig/util/update-grub.in grub-1.96/util/update-grub.in
-> > --- grub-1.96.orig/util/update-grub.in	2008-03-16 17:52:32.000000000 +0100
-> > +++ grub-1.96/util/update-grub.in	2008-03-16 17:59:42.000000000 +0100
-> > @@ -23,7 +23,7 @@ exec_prefix=@exec_prefix@
-> >  sbindir=@sbindir@
-> >  libdir=@libdir@
-> >  sysconfdir=@sysconfdir@
-> > -grub_prefix=`echo /boot/grub | sed ${transform}`
-> > +grub_prefix=/boot/`echo /grub | sed ${transform}`
+On Tue, 2008-04-15 at 15:19 -0400, Pavel Roskin wrote:
+> On Tue, 2008-04-15 at 00:12 +0200, Lubomir Kundrak wrote:
+> > Hi,
+> > 
+> > Attaching the patch that fixes ./configure's --program-transform-name
+> > option. Tested with --program-transform-name=s,grub,grub2, quite
+> > extensively. Only one more modification is needed to completely support
+> > this -- define DEFAULT_DIRECTORY with -D option of the preprocessor
+> > instead of hardcoding in include/grub/util/misc.h. Should be fairly
+> > trivial though.
 > 
-> Is the second slash intentional?
+> I would prefer if we don't rush with "program-transform-name" at the
+> expense of readability, but rather make other simplifications what would
+> have a similar effect.  I think ${libdir}/grub should be given a name
+> (e.g. grublibdir) in configure.ac and substituted in the scripts.
 
-No.
+That makes sense. Another solution would be to have shell library to
+include by all scripts and define variables with substituted names
+there.
 
-> > --- grub-1.96.orig/util/update-grub_lib.in.transform	2008-03-23 11:46:14.000000000 +0100
-> > +++ grub-1.96/util/update-grub_lib.in	2008-03-23 11:49:21.000000000 +0100
-> > @@ -95,7 +95,8 @@
-> >  {
-> >    # Prefer system path for space reasons (/boot/grub might be a very small
-> >    # partition in case of OpenFirmware, etc).
-> > -  for dir in ${pkgdatadir} /usr/share/grub /boot/grub ; do
-> > +  for dir in ${pkgdatadir} ${pkgdatadir}/`echo grub | sed ${transform}` \
-> > +             /boot/`echo grub | sed ${transform}`; do
-> 
-> I'd prefer is grub_prefix was defined here too (for readability).
+> As for /boot/grub, we are not installing anything there on "make
+> install".  I don't think it should be transformed.  But we could accept
+> a configuration option to change that directory.
 
-Yep, there's space for improvement. See Pavel's reply to that mail.
+We should have a sensible default that wouldn't clash with GRUB Legacy's
+default.
 
 Thanks,
 -- 
