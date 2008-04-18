@@ -1,48 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JmoqS-0007pZ-Hm
-	for mharc-grub-devel@gnu.org; Fri, 18 Apr 2008 07:33:32 -0400
+	id 1JmpN6-0006NU-I8
+	for mharc-grub-devel@gnu.org; Fri, 18 Apr 2008 08:07:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JmoqQ-0007oP-6t
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 07:33:30 -0400
+	id 1JmpN4-0006NF-W3
+	for grub-devel@gnu.org; Fri, 18 Apr 2008 08:07:15 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JmoqN-0007o8-Ie
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 07:33:28 -0400
+	id 1JmpN4-0006N3-CG
+	for grub-devel@gnu.org; Fri, 18 Apr 2008 08:07:14 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JmoqN-0007o5-Cq
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 07:33:27 -0400
-Received: from aybabtu.com ([69.60.117.155])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JmoqM-00063x-VC
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 07:33:27 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JmoqK-0003YR-RX
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 13:33:26 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1Jmopv-00070W-S6
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 13:32:59 +0200
-Date: Fri, 18 Apr 2008 13:32:59 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080418113259.GD26239@thorin>
-References: <1208212240.3971.48.camel@localhost.localdomain>
-	<20080415133805.GG21548@thorin>
-	<1208433201.770.43.camel@localhost.localdomain>
-	<20080417201107.GB13794@thorin>
-	<20080417222114.reel0vq6f40gsskc@webmail.spamcop.net>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JmpN4-0006N0-93
+	for grub-devel@gnu.org; Fri, 18 Apr 2008 08:07:14 -0400
+Received: from an-out-0708.google.com ([209.85.132.246])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <laurent.dufrechou@gmail.com>) id 1JmpN3-0004zf-TF
+	for grub-devel@gnu.org; Fri, 18 Apr 2008 08:07:14 -0400
+Received: by an-out-0708.google.com with SMTP id c25so119678ana.84
+	for <grub-devel@gnu.org>; Fri, 18 Apr 2008 05:07:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:sender:to:subject:in-reply-to:mime-version:content-type:references:x-google-sender-auth;
+	bh=/rSxPnYKwFDCEGzeBLldquT+uMfJ+opveZqhbHnfVW0=;
+	b=RuF5BXKeOatGXI0T3nnhGZBBwzr+OYegTBO5OjifHQKs8r+N/IFrXjzONT8NmA4d48FdIi4BpAApHXgntj3kmiOIf7ds6wXuaEeaeAiNcbrJbTEY1q/x48EWFzIWejMU8BcNTkLZGw9sOiGfCsTavxn0HdR5j5a5NDfMSg8j7Mk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:sender:to:subject:in-reply-to:mime-version:content-type:references:x-google-sender-auth;
+	b=p4aKUwm4CvqnL3ImIpmaVjydTDCRUh01kHUsWtwLZHPDH7aNHgRBZLzoTDdAFPWqtL4jIKBe2F8Qy+pL0Qz2ghflJX+/G6YptmmcJsnBabmemPlEqg9WEWb6J/kxylsvHGuq435WrKN4zJnAlaA99cqvG4iOyVlevp8n+gRQLsU=
+Received: by 10.100.5.16 with SMTP id 16mr4982962ane.139.1208520432861;
+	Fri, 18 Apr 2008 05:07:12 -0700 (PDT)
+Received: by 10.100.172.5 with HTTP; Fri, 18 Apr 2008 05:07:12 -0700 (PDT)
+Message-ID: <7ced318f0804180507u45c305dyf4b6bdedf28aab2e@mail.gmail.com>
+Date: Fri, 18 Apr 2008 14:07:12 +0200
+From: "=?ISO-8859-1?Q?Laurent_Dufr=E9chou?=" <ldufrechou@marport.com>
+Sender: laurent.dufrechou@gmail.com
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080418112720.GC26239@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="2fHTh5uZTiUOsy+g"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080417222114.reel0vq6f40gsskc@webmail.spamcop.net>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Make gdb debugging a bit less painful
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_6796_4194599.1208520432832"
+References: <48086495.1c365e0a.2f2f.107f@mx.google.com>
+	<20080418112720.GC26239@thorin>
+X-Google-Sender-Auth: eeb8cce013bb58cd
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: TPM support with SATA drives
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,120 +52,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Apr 2008 11:33:30 -0000
+X-List-Received-Date: Fri, 18 Apr 2008 12:07:15 -0000
 
-
---2fHTh5uZTiUOsy+g
-Content-Type: text/plain; charset=utf-8
+------=_Part_6796_4194599.1208520432832
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 
-On Thu, Apr 17, 2008 at 10:21:14PM -0400, Pavel Roskin wrote:
-> Quoting Robert Millan <rmh@aybabtu.com>:
-> 
-> >Now that I think of it, is there any reason for doing all the cmain()
-> >cruft before grub_main() ?  Getting to grub_main() only requires a working
-> >stack, which we have, and grub_main() inmediately returns control back to
-> >architecture-specific code in grub_machine_init().
+Yeah I see what you mean., and I agree a lot. I got a TPM chip in my
+computer that I could use to encrypt my hard dsk but I will never use it as
+I don't have access to all the thing.
+In fact what i'm askig is for a special use case.
+My use case is that I provide an embedded computer running linux operating
+system, and I want to be sure that the all system that I can't remotly
+manage isn't corrupted to its task.
+In this case I'm in the case of the "Hostile party Bad Guy wanting to
+measure you" ;).
+I think TPM chip can only be used for that. Not for like they claim to give
+to classical user a trusted computer.
+I want to use it to trust MY computer used by another guy (that can be an
+attacker). (industry market, not consumer one)
+I think in this use case it is ehicaly correct as I try to measure and
+ensure my system is not corrupted. (Must be the only case where TPM chip ar=
+e
+good at :) )
+
+Laurent
+
+2008/4/18, Robert Millan <rmh@aybabtu.com>:
+>
+> On Fri, Apr 18, 2008 at 11:06:19AM +0200, Laurent Dufr=E9chou wrote:
 > >
-> >So why not move from:
+>
+> > Now, I've just discovered Grub2.
 > >
-> >  _start -> cmain -> grub_main
-> >
-> >to:
-> >
-> >  _start -> grub_main -> grub_machine_init -> cmain
-> >
-> >?
-> 
-> I think it would be great.  We should try to make the code for  
-> different architectures more uniform to simplify maintenance.
+> > I'm wondering if there is some patch to add support for TPM chip and
+> > measurement of files on system, thus on sata drive.
+>
+>
+> Just in case my last message was a bit too confusing, measurement is
+> something
+> that I think would be nice to have.  It just happens that we don't need a
+> TPM
+> at all to implement it (TPM is not about measuring but _being_ measured,
+> and
+> by an hostile party).
+>
+>
+> --
+> Robert Millan
+>
+> <GPLv2> I know my rights; I want my phone call!
+> <DRM> What use is a phone call=85 if you are unable to speak?
+> (as seen on /.)
+>
+>
 
-Here.  Unfortunately I can't test it as I have no ieee1275 at hand currently.
+------=_Part_6796_4194599.1208520432832
+Content-Type: text/html; charset=WINDOWS-1252
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-Anyone?
+Yeah I see what you mean., and I agree a lot. I got a TPM chip in my comput=
+er that I could use to encrypt my hard dsk but I will never use it as I don=
+&#39;t have access to all the thing.<br>In fact what i&#39;m askig is for a=
+ special use case.<br>
+My use case is that I provide an embedded computer running linux operating =
+system, and I want to be sure that the all system that I can&#39;t remotly =
+manage isn&#39;t corrupted to its task.<br>In this case I&#39;m in the case=
+ of the &quot;Hostile party Bad Guy wanting to measure you&quot; ;).<br>
+I think TPM chip can only be used for that. Not for like they claim to give=
+ to classical user a trusted computer.<br>I want to use it to trust MY comp=
+uter used by another guy (that can be an attacker). (industry market, not c=
+onsumer one)<br>
+I think in this use case it is ehicaly correct as I try to measure and ensu=
+re my system is not corrupted. (Must be the only case where TPM chip are go=
+od at :) )<br><br>Laurent<br><br><div><span class=3D"gmail_quote">2008/4/18=
+, Robert Millan &lt;<a href=3D"mailto:rmh@aybabtu.com">rmh@aybabtu.com</a>&=
+gt;:</span><blockquote class=3D"gmail_quote" style=3D"border-left: 1px soli=
+d rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+On Fri, Apr 18, 2008 at 11:06:19AM +0200, Laurent Dufr=E9chou wrote:<br> &g=
+t;<br> <br>&gt; Now, I've just discovered Grub2.<br> &gt;<br> &gt; I'm wond=
+ering if there is some patch to add support for TPM chip and<br> &gt; measu=
+rement of files on system, thus on sata drive.<br>
+ <br> <br>Just in case my last message was a bit too confusing, measurement=
+ is something<br> that I think would be nice to have.&nbsp;&nbsp;It just ha=
+ppens that we don&#39;t need a TPM<br> at all to implement it (TPM is not a=
+bout measuring but _being_ measured, and<br>
+ by an hostile party).<br> <br><br> --<br> Robert Millan<br> <br> &lt;GPLv2=
+&gt; I know my rights; I want my phone call!<br> &lt;DRM&gt; What use is a =
+phone call=85 if you are unable to speak?<br> (as seen on /.)<br> <br> </bl=
+ockquote>
+</div>
 
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
-
---2fHTh5uZTiUOsy+g
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="cmain.diff"
-
-diff -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/include/grub/ieee1275/ieee1275.h ./include/grub/ieee1275/ieee1275.h
---- ../grub2/include/grub/ieee1275/ieee1275.h	2008-01-24 09:21:43.000000000 +0100
-+++ ./include/grub/ieee1275/ieee1275.h	2008-04-18 13:31:27.000000000 +0200
-@@ -97,6 +97,7 @@ extern void EXPORT_FUNC(grub_ieee1275_se
- 
- 
- 
-+void EXPORT_FUNC(grub_ieee1275_init) (void);
- int EXPORT_FUNC(grub_ieee1275_finddevice) (char *name,
- 					   grub_ieee1275_phandle_t *phandlep);
- int EXPORT_FUNC(grub_ieee1275_get_property) (grub_ieee1275_phandle_t phandle,
-diff -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/kern/i386/ieee1275/startup.S ./kern/i386/ieee1275/startup.S
---- ../grub2/kern/i386/ieee1275/startup.S	2008-01-23 10:57:26.000000000 +0100
-+++ ./kern/i386/ieee1275/startup.S	2008-04-18 13:29:57.000000000 +0200
-@@ -39,7 +39,7 @@
- start:
- _start:
- 	movl %eax, EXT_C(grub_ieee1275_entry_fn)
--	jmp EXT_C(cmain)
-+	jmp EXT_C(grub_main)
- 
- /*
-  *  This call is special...  it never returns...  in fact it should simply
-diff -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/kern/ieee1275/cmain.c ./kern/ieee1275/cmain.c
---- ../grub2/kern/ieee1275/cmain.c	2008-04-12 23:09:35.000000000 +0200
-+++ ./kern/ieee1275/cmain.c	2008-04-18 13:30:43.000000000 +0200
-@@ -151,9 +151,8 @@ grub_ieee1275_find_options (void)
- #undef SF
- #undef OHW
- 
--void cmain (void);
- void
--cmain (void)
-+grub_ieee1275_init (void)
- {
-   grub_ieee1275_finddevice ("/chosen", &grub_ieee1275_chosen);
- 
-@@ -162,9 +161,4 @@ cmain (void)
-     grub_ieee1275_mmu = 0;
- 
-   grub_ieee1275_find_options ();
--
--  /* Now invoke the main function.  */
--  grub_main ();
--
--  /* Never reached.  */
- }
-diff -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/kern/ieee1275/init.c ./kern/ieee1275/init.c
---- ../grub2/kern/ieee1275/init.c	2008-04-12 23:09:36.000000000 +0200
-+++ ./kern/ieee1275/init.c	2008-04-18 13:31:51.000000000 +0200
-@@ -180,6 +180,8 @@ grub_machine_init (void)
-   char args[256];
-   int actual;
- 
-+  grub_ieee1275_init ();
-+
-   grub_console_init ();
- #ifdef __i386__
-   grub_keyboard_controller_init ();
-diff -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/kern/powerpc/ieee1275/crt0.S ./kern/powerpc/ieee1275/crt0.S
---- ../grub2/kern/powerpc/ieee1275/crt0.S	2008-01-19 12:41:00.000000000 +0100
-+++ ./kern/powerpc/ieee1275/crt0.S	2008-04-18 13:30:12.000000000 +0200
-@@ -42,5 +42,5 @@ _start:	
- 	lis	9, grub_ieee1275_entry_fn@ha
- 	stw	5, grub_ieee1275_entry_fn@l(9)
- 
--	bl	cmain
-+	bl	grub_main
- 1:	b	1b
-
---2fHTh5uZTiUOsy+g--
+------=_Part_6796_4194599.1208520432832--
 
 
