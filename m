@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JmuNp-00038x-PP
-	for mharc-grub-devel@gnu.org; Fri, 18 Apr 2008 13:28:21 -0400
+	id 1JmvCr-00062I-Cn
+	for mharc-grub-devel@gnu.org; Fri, 18 Apr 2008 14:21:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JmuNn-00038n-EB
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 13:28:19 -0400
+	id 1JmvCp-000605-Fn
+	for grub-devel@gnu.org; Fri, 18 Apr 2008 14:21:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JmuNl-00038b-CO
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 13:28:18 -0400
+	id 1JmvCn-0005y7-RE
+	for grub-devel@gnu.org; Fri, 18 Apr 2008 14:21:02 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JmuNl-00038Y-8s
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 13:28:17 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JmuNl-0007ol-DL
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 13:28:17 -0400
-Received: by ti-out-0910.google.com with SMTP id a20so109903tia.10
-	for <grub-devel@gnu.org>; Fri, 18 Apr 2008 10:28:14 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=/09SjmD3z3j9OO2x38dj/cH04zSVcMFYmvhvYMJ8BrY=;
-	b=tByR7Yt0vfV08EeSTBPAeHEy+jj8UdzRCFnVpjzRwnw2s7T8Aabzf0hTE0QJXk79wulIHTPDiSn9rPkwJxgBSf0tsaLoy7KKWJg7NO7WUuDi6yn/INKPAHdInJb9ilI7/b3K/st4ofOTK/I9BXJpU9lQRb049eF7YMjftl8rUXw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=d6Ze0Ej5KmNV3Qs8WEyi0Z+QV8pGfQEAKrs60M2Ms84aC/owo1YGxWNHbhl/mQ6DUp7MK/P72QyVxBn49lhkXvpGS5BNVHFtNDz6SVzwdi22G22FZnVLI9g8C5SLP3WJTeR1mMSQfzdsrrHb5wO64gtEemc7N17lbW3s/87xG/0=
-Received: by 10.110.14.12 with SMTP id 12mr298772tin.1.1208539694826;
-	Fri, 18 Apr 2008 10:28:14 -0700 (PDT)
-Received: by 10.110.62.19 with HTTP; Fri, 18 Apr 2008 10:28:14 -0700 (PDT)
-Message-ID: <ca0f59980804181028u64a4d44fwdada43edb652d7d4@mail.gmail.com>
-Date: Sat, 19 Apr 2008 01:28:14 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JmvCn-0005y0-Iv
+	for grub-devel@gnu.org; Fri, 18 Apr 2008 14:21:01 -0400
+Received: from orchitis.omgwallhack.org ([66.179.21.205]
+	helo=smtp.omgwallhack.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <jblake+grub@omgwallhack.org>)
+	id 1JmvCn-0001n8-Rz
+	for grub-devel@gnu.org; Fri, 18 Apr 2008 14:21:02 -0400
+Received: from [75.164.200.165] (helo=[172.16.0.168])
+	by smtp.omgwallhack.org with esmtpsa
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.69)
+	(envelope-from <jblake+grub@omgwallhack.org>) id 1JmvCf-0006uS-KS
+	for grub-devel@gnu.org; Fri, 18 Apr 2008 11:20:53 -0700
+From: Julian Blake Kongslie <jblake+grub@omgwallhack.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080418112203.GB26239@thorin>
+References: <48086495.1c365e0a.2f2f.107f@mx.google.com>
+	<20080418112203.GB26239@thorin>
+Content-Type: text/plain
+Date: Fri, 18 Apr 2008 11:20:46 -0700
+Message-Id: <1208542846.6642.30.camel@dukephillips.omgwallhack.org>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.1 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [PATCH] bug fix for ieee1275 console
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: TPM support with SATA drives
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,32 +46,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Apr 2008 17:28:19 -0000
+X-List-Received-Date: Fri, 18 Apr 2008 18:21:03 -0000
 
-Hi,
+On Fri, 2008-04-18 at 13:22 +0200, Robert Millan wrote:
+> Hi Laurent,
+> 
+> The problem with these TPM chips is that they have the hidden purpose of
+> restricting you as user.  Despite that you paid for the hardware and are its
+> owner, the chip will never give you its master key.
 
-diff --git a/term/ieee1275/ofconsole.c b/term/ieee1275/ofconsole.c
-index b449507..0d3ba46 100644
---- a/term/ieee1275/ofconsole.c
-+++ b/term/ieee1275/ofconsole.c
-@@ -84,7 +84,10 @@ grub_ofconsole_putchar (grub_uint32_t c)
-     {
-       grub_curr_x++;
-       if (grub_curr_x > grub_ofconsole_width)
--	grub_putcode ('\n');
-+        {
-+          grub_putcode ('\n');
-+          grub_curr_x++;
-+        }
-     }
-   grub_ieee1275_write (stdout_ihandle, &chr, 1, 0);
- }
+Sorry, but this message is confusing me. Having the TPM in my machine
+act as a cryptographic proxy on my behalf is the entire point of the
+TPM: if the software stack has access to the SRK then attackers would
+prefer to attack dead swap space or temp files rather than the TPM
+itself.
 
-The reason for this patch is that after grub_putcode('\n'),
-grub_curr_x will be reset to 0, we need to increment it again for the
-current character.
+> The idea behind this is that you can be coerced into accepting that someone
+> else can spy on your computer (they call it "remote attestation").  When
+> enough users accept this form of blackmail, it will become impossible to
+> resist to it in practice.
+
+And this is the really confusing part. How can someone else spy on my
+computer because of my TPM? I can *voluntarily* enter into a remote
+attestation system, but to do that I would need to tell my peers the
+public key I will be using to sign the attestations; if I was so
+inclined, I could choose any key that I like for this purpose, and
+instruct the software on my machine to get the unencrypted PCRs from my
+TPM, modify their values as I saw fit, and sign that configuration
+instead.
+
+Even if the software that runs the remote attestation is honest (say,
+because I'm running some Windows-based scheme that I can't easily
+change), I can still elect to boot into Linux, authenticate to the TPM
+with the owner password, and ask it to perform whatever operations I
+want with whatever PCR configuration I want.
+
+> For these reasons, I'd like to encourage you to consider the ethical
+> implications of using and supporting this technology, and look for
+> alternatives that would satisfy whatever needs you had in it (I'd welcome
+> some discussion about that, to see how GRUB can help).
 
 -- 
-Bean
+-Julian Blake Kongslie
+<jblake@omgwallhack.org>
+
+If this is a mailing list, please CC me on replies.
+vim: set ft=text :
+
 
 
