@@ -1,47 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JnBRr-0000u3-6E
-	for mharc-grub-devel@gnu.org; Sat, 19 Apr 2008 07:41:39 -0400
+	id 1JnBVo-0003mZ-OZ
+	for mharc-grub-devel@gnu.org; Sat, 19 Apr 2008 07:45:44 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JnBRo-0000ru-T6
-	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:41:36 -0400
+	id 1JnBVm-0003li-2p
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:45:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JnBRn-0000qJ-52
-	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:41:36 -0400
+	id 1JnBVl-0003lI-GH
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:45:41 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JnBRm-0000q2-W5
-	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:41:35 -0400
-Received: from aybabtu.com ([69.60.117.155])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JnBVl-0003lF-9P
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:45:41 -0400
+Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JnBRm-00070j-U5
-	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:41:35 -0400
-Received: from [192.168.10.6] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JnBRl-0003US-92
-	for grub-devel@gnu.org; Sat, 19 Apr 2008 13:41:33 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JnBRI-00066e-9V
-	for grub-devel@gnu.org; Sat, 19 Apr 2008 13:41:04 +0200
-Date: Sat, 19 Apr 2008 13:41:04 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080419114104.GB22920@thorin>
-References: <48086495.1c365e0a.2f2f.107f@mx.google.com>
-	<20080418112203.GB26239@thorin>
-	<1208542846.6642.30.camel@dukephillips.omgwallhack.org>
-	<4808e96e.0405560a.5eff.2665@mx.google.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1JnBVl-0007l3-4S
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:45:41 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1JnBVg-0000PD-8f
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 11:45:36 +0000
+Received: from cable-87-78-199-75.netcologne.de ([87.78.199.75])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sat, 19 Apr 2008 11:45:36 +0000
+Received: from patrick by cable-87-78-199-75.netcologne.de with local (Gmexim
+	0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Sat, 19 Apr 2008 11:45:36 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: Patrick Georgi <patrick@georgi-clan.de>
+Date: Sat, 19 Apr 2008 11:45:27 +0000 (UTC)
+Message-ID: <fucm0n$dct$1@ger.gmane.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4808e96e.0405560a.5eff.2665@mx.google.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: TPM support with SATA drives
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: cable-87-78-199-75.netcologne.de
+User-Agent: Pan/0.132 (Waxed in Black)
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Issue with OpenSolaris kernels on GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,28 +51,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Apr 2008 11:41:37 -0000
+X-List-Received-Date: Sat, 19 Apr 2008 11:45:42 -0000
 
-On Fri, Apr 18, 2008 at 08:33:07PM +0200, Laurent Dufréchou wrote:
-> So, will grub2 will one day support TPM ? ;)
+Hi,
 
-It doesn't really matter.  GRUB 2 is free software, so if it doesn't support
-TPM, someone else will provide a modified version.
+OpenSolaris uses GRUB (legacy) to boot using the multiboot interface. I 
+tried loading the kernel with GRUB2 tonight, and it failed (with a very 
+confusing message: "attempt to seek outside of the file").
 
-We can't stop the evil by refusing to implement it, but at least we can speak
-out about it, and let people know that TPMs are inherently designed to restrict
-against the legitimate owner of a device.
+Investigating this a bit, I found the issue:
+It's the aout loader that complains, and it fails because it gets to 
+parse an ELF file.
+How comes this? The kernel contains the MULTIBOOT_AOUT_KLUDGE in the 
+header flags (0x10000), while it's delivered as ELF image. I reported 
+this to OpenSolaris, and I guess they'll fix it eventually.
 
-I once came across this comment on slashdot, which summarises the problem
-very well IMHO:
+Yet, GRUB2 differs in behaviour from GRUB legacy:
 
-  http://it.slashdot.org/comments.pl?sid=221046&cid=17934808
+GRUB first looks if the file is multiboot and an ELF image. If not, it 
+looks for the aout flag, and handles the file accordingly. So in case of 
+the OpenSolaris kernel, it never looks at the flag.
 
--- 
-Robert Millan
+GRUB2 first looks if the flag is set and assumes the file is aout (and 
+fails), and only if not, tries ELF.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What use is a phone call… if you are unable to speak?
-(as seen on /.)
+I'm not sure if that change in behaviour is intended, which is why I ask 
+here. If the new behaviour is to stay, making the aout parser more 
+robust, and fail with a more meaningful error, might be a good idea.
+
+
+Thanks,
+Patrick Georgi
+
 
 
