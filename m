@@ -1,50 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JmvOq-0004Le-QD
-	for mharc-grub-devel@gnu.org; Fri, 18 Apr 2008 14:33:28 -0400
+	id 1JnBL3-0005Od-HJ
+	for mharc-grub-devel@gnu.org; Sat, 19 Apr 2008 07:34:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JmvOp-0004LV-GX
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 14:33:27 -0400
+	id 1JnBL2-0005OV-57
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:34:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JmvOn-0004LB-Dk
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 14:33:26 -0400
+	id 1JnBL0-0005OF-Je
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:34:34 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JmvOn-0004L7-6O
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 14:33:25 -0400
-Received: from fg-out-1718.google.com ([72.14.220.157])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <laurent.dufrechou@gmail.com>) id 1JmvOn-0004Ev-En
-	for grub-devel@gnu.org; Fri, 18 Apr 2008 14:33:25 -0400
-Received: by fg-out-1718.google.com with SMTP id d23so866297fga.30
-	for <grub-devel@gnu.org>; Fri, 18 Apr 2008 11:33:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:from:to:references:in-reply-to:subject:date:mime-version:content-type:content-transfer-encoding:x-mailer:thread-index:content-language:message-id;
-	bh=u8HRYNZfQLjuvJxK3gjN2K6oyRCAVAuLo1k3Ujf41q0=;
-	b=qw3RSsR7ptkn57DgWbvxKSkidhPx5T3XFI4Xdrijy7GFa61OoyGy8WSr6CIIK0trgBueHmQ05fqYQxo3eTlfHi4vFPDqEWZYL+GZ/49krRyASqoiqY/spXQb+UnapT+HO0NxUo9kb/edTuCd8z45aPGu4pdeb2fN0BUGFESEo0Y=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=from:to:references:in-reply-to:subject:date:mime-version:content-type:content-transfer-encoding:x-mailer:thread-index:content-language:message-id;
-	b=FF+2kSWCgw5asvElA5goOeUiviAc9BjBsk3lZGkZlQyVei1gbILZx/JGFzNglqH+KMC6qHbSFE6AKLKWpi0IY4ALDdMKAXKPc7chl/qdhty5ZThegjJ3li+Y5HYXaAB/pOjPkCfyk5UqLYPpIZtduldIGRuFo60UnAquNBRZfJw=
-Received: by 10.86.80.5 with SMTP id d5mr77435fgb.20.1208543600215;
-	Fri, 18 Apr 2008 11:33:20 -0700 (PDT)
-Received: from Pep ( [88.182.84.63])
-	by mx.google.com with ESMTPS id 4sm236039fge.3.2008.04.18.11.33.18
-	(version=TLSv1/SSLv3 cipher=OTHER);
-	Fri, 18 Apr 2008 11:33:18 -0700 (PDT)
-From: =?iso-8859-1?Q?Laurent_Dufr=E9chou?= <laurent.dufrechou@gmail.com>
-To: "'The development of GRUB 2'" <grub-devel@gnu.org>
-References: <48086495.1c365e0a.2f2f.107f@mx.google.com>	<20080418112203.GB26239@thorin>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JnBL0-0005OC-DB
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:34:34 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JnBL0-0005fS-BB
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 07:34:34 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JnBKx-0003U2-ND
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 13:34:33 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JnBKT-00063f-Vu
+	for grub-devel@gnu.org; Sat, 19 Apr 2008 13:34:01 +0200
+Date: Sat, 19 Apr 2008 13:34:01 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080419113401.GA22920@thorin>
+References: <48086495.1c365e0a.2f2f.107f@mx.google.com>
+	<20080418112203.GB26239@thorin>
 	<1208542846.6642.30.camel@dukephillips.omgwallhack.org>
-In-Reply-To: <1208542846.6642.30.camel@dukephillips.omgwallhack.org>
-Date: Fri, 18 Apr 2008 20:33:07 +0200
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Microsoft Office Outlook 12.0
-Thread-Index: AcihgQBsLKPSImiERGKWnDGTYhHU8QAAZWIw
-Content-Language: fr
-Message-ID: <4808e96e.0405560a.5eff.2665@mx.google.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: RE: TPM support with SATA drives
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1208542846.6642.30.camel@dukephillips.omgwallhack.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: TPM support with SATA drives
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,77 +53,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Apr 2008 18:33:27 -0000
+X-List-Received-Date: Sat, 19 Apr 2008 11:34:36 -0000
 
-So, will grub2 will one day support TPM ? ;)
+On Fri, Apr 18, 2008 at 11:20:46AM -0700, Julian Blake Kongslie wrote:
+> 
+> Sorry, but this message is confusing me. Having the TPM in my machine
+> act as a cryptographic proxy on my behalf is the entire point of the
+> TPM:
 
------Message d'origine-----
-De=A0: grub-devel-bounces+laurent.dufrechou=3Dgmail.com@gnu.org
-[mailto:grub-devel-bounces+laurent.dufrechou=3Dgmail.com@gnu.org] De la =
-part
-de Julian Blake Kongslie
-Envoy=E9=A0: vendredi 18 avril 2008 20:21
-=C0=A0: The development of GRUB 2
-Objet=A0: Re: TPM support with SATA drives
+It's part of the point, but there's more to it.  You can see evidence of that
+in two facts:
 
-On Fri, 2008-04-18 at 13:22 +0200, Robert Millan wrote:
-> Hi Laurent,
->=20
-> The problem with these TPM chips is that they have the hidden purpose =
-of
-> restricting you as user.  Despite that you paid for the hardware and =
-are
-its
-> owner, the chip will never give you its master key.
+  - The TPM has a master key that the owner never gets a copy of.  Not even
+    if she requests it to the vendor.
+  - The TPM refuses to sign things with its master key when it doesn't feel
+    like it.  So if you want to use the TPM to emmit a certificate that
+    proves you're running Microsoft Windows, but you're not, the TPM will
+    refuse to help you.
 
-Sorry, but this message is confusing me. Having the TPM in my machine
-act as a cryptographic proxy on my behalf is the entire point of the
-TPM: if the software stack has access to the SRK then attackers would
-prefer to attack dead swap space or temp files rather than the TPM
-itself.
+> if the software stack has access to the SRK then attackers would
+> prefer to attack dead swap space or temp files rather than the TPM
+> itself.
 
-> The idea behind this is that you can be coerced into accepting that
-someone
-> else can spy on your computer (they call it "remote attestation").  =
-When
-> enough users accept this form of blackmail, it will become impossible =
-to
-> resist to it in practice.
+Of course.  But we're talking about the *owner* having control.  The software
+stack is not the only way the owner can control her own hardware.  For example,
+she could get a printed copy of the master key.  Or there could be a
+jumper/button in the TPM that overrides the restrictions I explained above
+(So-called "owner override", which was proposed and rejected because "it was
+against the purpose of providing TPMs" -- draw conclussions from what that
+means).
 
-And this is the really confusing part. How can someone else spy on my
-computer because of my TPM? I can *voluntarily* enter into a remote
-attestation system, but to do that I would need to tell my peers the
-public key I will be using to sign the attestations; if I was so
-inclined, I could choose any key that I like for this purpose, and
-instruct the software on my machine to get the unencrypted PCRs from my
-TPM, modify their values as I saw fit, and sign that configuration
-instead.
+> > The idea behind this is that you can be coerced into accepting that someone
+> > else can spy on your computer (they call it "remote attestation").  When
+> > enough users accept this form of blackmail, it will become impossible to
+> > resist to it in practice.
+> 
+> And this is the really confusing part. How can someone else spy on my
+> computer because of my TPM? I can *voluntarily* enter into a remote
+> attestation system, but to do that I would need to tell my peers the
+> public key I will be using to sign the attestations; if I was so
+> inclined, I could choose any key that I like for this purpose, and
+> instruct the software on my machine to get the unencrypted PCRs from my
+> TPM, modify their values as I saw fit, and sign that configuration
+> instead.
+> 
+> Even if the software that runs the remote attestation is honest (say,
+> because I'm running some Windows-based scheme that I can't easily
+> change), I can still elect to boot into Linux, authenticate to the TPM
+> with the owner password, and ask it to perform whatever operations I
+> want with whatever PCR configuration I want.
 
-Even if the software that runs the remote attestation is honest (say,
-because I'm running some Windows-based scheme that I can't easily
-change), I can still elect to boot into Linux, authenticate to the TPM
-with the owner password, and ask it to perform whatever operations I
-want with whatever PCR configuration I want.
+You think remote attestation is voluntary, but by its nature it cannot be
+made voluntary.  Voluntary means I can refuse to participate without giving
+the challenger any information about my system.  However, my refusal to
+participate *IS* already information.  In fact, if you add to it another
+piece of information -- namely, the (future) fact that everyone has a
+complete Treacherous stack --, what do you get?  Right!  You get the ability
+to distinguish who is running your CrapWare 2000[tm] DRM program and who
+isn't.
 
-> For these reasons, I'd like to encourage you to consider the ethical
-> implications of using and supporting this technology, and look for
-> alternatives that would satisfy whatever needs you had in it (I'd =
-welcome
-> some discussion about that, to see how GRUB can help).
+Which means that in the future (unless computer users reject it outright),
+DRM proponents will have a very powerful tool in order to coerce everyone
+into using the anti-features they put in their programs (which obviously
+nobody *wants* to have, that's why they have to make it so confusing).
 
---=20
--Julian Blake Kongslie
-<jblake@omgwallhack.org>
+-- 
+Robert Millan
 
-If this is a mailing list, please CC me on replies.
-vim: set ft=3Dtext :
-
-
-
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-http://lists.gnu.org/mailman/listinfo/grub-devel
-
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
