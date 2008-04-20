@@ -1,51 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JnLFP-0000XA-Q1
-	for mharc-grub-devel@gnu.org; Sat, 19 Apr 2008 18:09:27 -0400
+	id 1JnWKK-0004AJ-9C
+	for mharc-grub-devel@gnu.org; Sun, 20 Apr 2008 05:59:16 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JnLFO-0000Vh-CO
-	for grub-devel@gnu.org; Sat, 19 Apr 2008 18:09:26 -0400
+	id 1JnWKI-00049v-4z
+	for grub-devel@gnu.org; Sun, 20 Apr 2008 05:59:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JnLFK-0000S3-Tl
-	for grub-devel@gnu.org; Sat, 19 Apr 2008 18:09:25 -0400
+	id 1JnWKH-00049j-Ao
+	for grub-devel@gnu.org; Sun, 20 Apr 2008 05:59:13 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JnLFK-0000Rx-Qz
-	for grub-devel@gnu.org; Sat, 19 Apr 2008 18:09:22 -0400
-Received: from idcmail-mo1so.shaw.ca ([24.71.223.10]
-	helo=pd2mo3so.prod.shaw.ca)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <julian.salazar@shaw.ca>) id 1JnLFK-0007RT-MH
-	for grub-devel@gnu.org; Sat, 19 Apr 2008 18:09:22 -0400
-Received: from pd2mr3so.prod.shaw.ca
-	(pd2mr3so-qfe3.prod.shaw.ca [10.0.141.108]) by l-daemon
-	(Sun ONE Messaging Server 6.0 HotFix 1.01 (built Mar 15 2004))
-	with ESMTP id <0JZL00LN6EVHLUD0@l-daemon> for grub-devel@gnu.org; Sat,
-	19 Apr 2008 16:09:17 -0600 (MDT)
-Received: from pn2ml9so.prod.shaw.ca ([10.0.121.7])
-	by pd2mr3so.prod.shaw.ca (Sun Java System Messaging Server 6.2-7.05
-	(built Sep
-	5 2006)) with ESMTP id <0JZL00KUPEVHL730@pd2mr3so.prod.shaw.ca> for
-	grub-devel@gnu.org; Sat, 19 Apr 2008 16:09:18 -0600 (MDT)
-Received: from JerryPC ([68.144.163.175])
-	by l-daemon (Sun ONE Messaging Server 6.0 HotFix 1.01 (built Mar 15
-	2004))
-	with ESMTP id <0JZL00MO9EVGB930@l-daemon> for grub-devel@gnu.org; Sat,
-	19 Apr 2008 16:09:16 -0600 (MDT)
-Date: Sat, 19 Apr 2008 16:09:15 -0600
-From: Julian Salazar <julian.salazar@shaw.ca>
-In-reply-to: <20080419213217.GG28507@fencepost.gnu.org>
-To: 'The development of GRUB 2' <grub-devel@gnu.org>
-Message-id: <5F1F44A7E1F44C4BAD769D5F4F7CE197@JerryPC>
-MIME-version: 1.0
-X-MIMEOLE: Produced By Microsoft MimeOLE V6.0.6001.18000
-X-Mailer: Microsoft Office Outlook 11
-Content-type: multipart/mixed;
-	boundary="----=_NextPart_000_0013_01C8A237.B6ED38C0"
-Thread-index: AciiZOrQVXCwWMapTZ2GTwYABxVrQQABKtxA
-References: <9749AF5472B1456697B81669920AE810@JerryPC>
-	<20080419213217.GG28507@fencepost.gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JnWKG-00049g-Tc
+	for grub-devel@gnu.org; Sun, 20 Apr 2008 05:59:13 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JnWKG-0002PB-Cw
+	for grub-devel@gnu.org; Sun, 20 Apr 2008 05:59:12 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1JnWKD-0003H3-7a; Sun, 20 Apr 2008 11:59:10 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1JnWJq-0004H4-2m; Sun, 20 Apr 2008 11:58:46 +0200
+Date: Sun, 20 Apr 2008 11:58:46 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: Julian Blake Kongslie <jblake@omgwallhack.org>
+Message-ID: <20080420095846.GB15479@thorin>
+References: <1208675222.25233.32.camel@dukephillips.omgwallhack.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1208675222.25233.32.camel@dukephillips.omgwallhack.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: RE: [PATCH] GRUB2 does not provide Multiboot Legacy memory map
+Cc: grub-devel@gnu.org
+Subject: Re: TPM support with SATA drives
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,150 +52,155 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Apr 2008 22:09:26 -0000
+X-List-Received-Date: Sun, 20 Apr 2008 09:59:14 -0000
 
-This is a multi-part message in MIME format.
+On Sun, Apr 20, 2008 at 12:07:01AM -0700, Julian Blake Kongslie wrote:
+> I'm taking this sub-discussion off-list because we're clearly no longer
+> particularly relevant to Grub. If you particularly want to keep it
+> on-list, feel free to forward this message to the list on your own.
 
-------=_NextPart_000_0013_01C8A237.B6ED38C0
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Ok.  With your permission, I will.  But I encourage you to reconsider keeping
+it on-list.  I think it's beneficial to have this discussion in public, and
+also think it's relevant to GRUB.  We get enquiries about this all the time,
+and I believe it's critical that information about this problem can be spread
+as much as possible.
 
-Attached is the patch. Since I'm not completely familiar with GRUB2's
-internals, there might be a more efficient way of implementing this.
+> On Sat, 2008-04-19 at 13:34 +0200, Robert Millan wrote:
+> > It's part of the point, but there's more to it.  You can see evidence of that
+> > in two facts:
+> >
+> >   - The TPM has a master key that the owner never gets a copy of.  Not even
+> >     if she requests it to the vendor.
+> 
+> Note that the vendor may not have the master key, either. In the TPM I
+> have, taking ownership changes the keys stored on-chip, including the
+> endorsement key and the SRK.
+> 
+> >   - The TPM refuses to sign things with its master key when it doesn't feel
+> >     like it.  So if you want to use the TPM to emmit a certificate that
+> >     proves you're running Microsoft Windows, but you're not, the TPM will
+> >     refuse to help you.
+> 
+> Or, you can boot into Linux, feed in the same PCR updates that windows
+> would, and generate the same certificate.
+> 
+> Note that TPM, as specified, is actually weaker than this: in my case,
+> once I have informed someone of my true endorsement key, I cannot rerun
+> the take ownership functionality of my TPM without being forced to
+> notify them that my endorsement key has changed. In the normal TPM
+> situation, I could freely give out my true endorsement public key,
+> possibly running whatever software they wanted me to in the process,
+> then wipe my system, rerun the take ownership function, and ask my
+> (presumably free-software) operating system to send whatever PCR updates
+> and endorse whatever messages I wanted, with the same key.
 
-Thoughts/improvements?
+You're getting into very specific details, that I can't follow.  I haven't
+studied how the TCG stack works in depth.  What I know are the fundamentals:
 
-> -----Original Message-----
-> From: grub-devel-bounces+julian.salazar=shaw.ca@gnu.org [mailto:grub-
-> devel-bounces+julian.salazar=shaw.ca@gnu.org] On Behalf Of Thomas Schwinge
-> Sent: April-19-08 3:32 PM
-> To: Julian Salazar
-> Cc: grub-devel@gnu.org
-> Subject: Re: [PATCH] GRUB2 does not provide Multiboot Legacy memory map
-> 
-> Hello!
-> 
-> On Sat, Apr 19, 2008 at 03:11:43PM -0600, Julian Salazar wrote:
-> > I'm developing a small kernel and I've been using GRUB2 with the Legacy
-> > Multiboot Specification for some time now. I've noticed that it does not
-> > provide some of the things in the Multiboot Information structure that
-> GRUB
-> > Legacy does, like the memory map. So I've created a small patch which
-> works
-> > in QEMU and real hardware so that GRUB2 will pass the memory map to my
-> > kernel or any multiboot-compliant kernel for the i386-pc.
-> 
-> Now this is interesting as I've just today seen an incompatibility
-> between booting a multiboot kernel with GRUB legacy and GRUB2.  It might
-> actually be the same issue, but I didn't fully investigate yet.
-> Therefore I'm quite interested in seeing your patch.
-> 
-> 
-> > Since I've never actually contributed code to a GNU project before, are
-> 
-> Welcome!
-> 
-> > there certain rules and regulations of some sort that I have to comply
-> with
-> 
-> Your guessed right: sure there are :-).  See, for example, (parts of) the
-> GNU Coding Standards, <http://www.gnu.org/prep/standards/html_node/>.
-> Not everything is relevant in your case, though.
-> 
-> > before I can send my patch here?
-> 
-> Feel free to simply send it here and we'll tell you what needs to be
-> changed.
-> 
-> 
-> Regards,
->  Thomas
+  - They say you can use that to implement remote attestation.
+  - You can't implement remote attestation without a master key that the
+    TPM can use to sign things, but is not under your control.
 
-------=_NextPart_000_0013_01C8A237.B6ED38C0
-Content-Type: application/octet-stream;
-	name="multiboot_memmap.patch"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
-	filename="multiboot_memmap.patch"
+This is enough of a point for me.  Unless you can deny them, there's no reason
+that we start discussing specific details.
 
-Index: loader/i386/pc/multiboot.c=0A=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=0A=
-RCS file: /sources/grub/grub2/loader/i386/pc/multiboot.c,v=0A=
-retrieving revision 1.19=0A=
-diff -u -p -r1.19 multiboot.c=0A=
---- loader/i386/pc/multiboot.c	5 Mar 2008 05:09:35 -0000	1.19=0A=
-+++ loader/i386/pc/multiboot.c	19 Apr 2008 20:36:54 -0000=0A=
-@@ -24,7 +24,6 @@=0A=
-  *  - a.out support=0A=
-  *  - boot device=0A=
-  *  - symbol table=0A=
-- *  - memory map=0A=
-  *  - drives table=0A=
-  *  - ROM configuration table=0A=
-  *  - APM table=0A=
-@@ -74,6 +73,7 @@ grub_multiboot_unload (void)=0A=
- 	}=0A=
-       grub_free ((void *) mbi->mods_addr);=0A=
-       grub_free ((void *) mbi->cmdline);=0A=
-+      grub_free ((void *) mbi->mmap_addr);=0A=
-       grub_free (mbi);=0A=
-     }=0A=
- =0A=
-@@ -314,6 +314,10 @@ grub_multiboot (int argc, char *argv[])=0A=
-   char buffer[MULTIBOOT_SEARCH], *cmdline =3D 0, *p;=0A=
-   struct grub_multiboot_header *header;=0A=
-   grub_ssize_t len;=0A=
-+  struct grub_machine_mmap_entry *mmap_entry=0A=
-+    =3D (struct grub_machine_mmap_entry *) =
-GRUB_MEMORY_MACHINE_SCRATCH_ADDR;=0A=
-+  struct grub_machine_mmap_entry *mmap;=0A=
-+  grub_uint32_t cont;=0A=
-   int i;=0A=
- =0A=
-   grub_loader_unset ();=0A=
-@@ -411,6 +415,26 @@ grub_multiboot (int argc, char *argv[])=0A=
-   mbi->flags |=3D MULTIBOOT_INFO_CMDLINE;=0A=
-   mbi->cmdline =3D (grub_uint32_t) cmdline;=0A=
- =0A=
-+  /* Create memory map */=0A=
-+  cont =3D grub_get_mmap_entry (mmap_entry, 0);=0A=
-+=0A=
-+  if (mmap_entry->size)=0A=
-+    {=0A=
-+      /* Allocate space for 32 memory map entries */=0A=
-+      mmap =3D grub_malloc (sizeof (struct grub_machine_mmap_entry) * =
-32);=0A=
-+      if (! mmap)=0A=
-+        goto fail;=0A=
-+      mmap[0] =3D *mmap_entry;=0A=
-+      for (i =3D 1; cont; i++)=0A=
-+        {=0A=
-+          cont =3D grub_get_mmap_entry (mmap_entry, cont);=0A=
-+          mmap[i] =3D *mmap_entry;=0A=
-+        }=0A=
-+      mbi->flags |=3D MULTIBOOT_INFO_MEM_MAP;=0A=
-+      mbi->mmap_length =3D sizeof (struct grub_machine_mmap_entry) * i;=0A=
-+      mbi->mmap_addr =3D (grub_uint32_t) mmap;=0A=
-+    }=0A=
-+=0A=
-   mbi->flags |=3D MULTIBOOT_INFO_BOOT_LOADER_NAME;=0A=
-   mbi->boot_loader_name =3D (grub_uint32_t) grub_strdup =
-(PACKAGE_STRING);=0A=
- =0A=
-@@ -426,6 +450,8 @@ grub_multiboot (int argc, char *argv[])=0A=
-   if (grub_errno !=3D GRUB_ERR_NONE)=0A=
-     {=0A=
-       grub_free (cmdline);=0A=
-+      if (mbi->flags & MULTIBOOT_INFO_MEM_MAP)=0A=
-+        grub_free (mmap);=0A=
-       grub_free (mbi);=0A=
-       grub_dl_unref (my_mod);=0A=
-     }=0A=
+> > Of course.  But we're talking about the *owner* having control.  The software
+> > stack is not the only way the owner can control her own hardware.  For example,
+> > she could get a printed copy of the master key.  Or there could be a
+> > jumper/button in the TPM that overrides the restrictions I explained above
+> > (So-called "owner override", which was proposed and rejected because "it was
+> > against the purpose of providing TPMs" -- draw conclussions from what that
+> > means).
+> 
+> Owner override is a means of directly changing PCRs instead of following
+> the PCR update protocol -- this very nearly removes the point of the
+> PCRs entirely, yes. That said, I suspect tieing it to the physical
+> access bit and adding another control bit would be acceptable, as there
+> are already ways to arrange for an arbitrary final PCR configuration
+> with work and a cooperative OS
 
-------=_NextPart_000_0013_01C8A237.B6ED38C0--
+When you say "cooperative OS", do you mean an OS that will cooperate with
+the user, or that will cooperate with someone else in order to implement
+remote attestation?
 
+> -- I, personally, would be quite happy
+> with a tainted bit that was set on any PCR configuration which had been
+> overridden, and could not be used as a dependant bit by the TPM sealing
+> mechanism (a purely informative bit), but I would be very hesitant of a
+> completely invisible override. I am not aware of the exact proposals or
+> reasons for rejection that the TCG has made.
+
+Because otherwise remote attestation can't be implemented.  It's obvious
+they wanted to embed that mallicious feature in their TPMs in a way that
+users can't put it off.
+
+> > You think remote attestation is voluntary, but by its nature it cannot be
+> > made voluntary.  Voluntary means I can refuse to participate without giving
+> > the challenger any information about my system.  However, my refusal to
+> > participate *IS* already information.  In fact, if you add to it another
+> > piece of information -- namely, the (future) fact that everyone has a
+> > complete Treacherous stack --, what do you get?  Right!  You get the ability
+> > to distinguish who is running your CrapWare 2000[tm] DRM program and who
+> > isn't.
+> 
+> Alternatively, you could "elect to participate" by sending the
+> challenger an arbitrary public key that you claim is from your TPM, but
+> is not. How do you propose they tell the difference?
+
+I demand they *DON'T*.  It is my right to claim I'm running CrapWare 2000[tm]
+any time I want to, whether I'm really running it or not.  It is in fact a
+very basic right.  If you live in the US, it's protected under the First
+Amendment.  And TPM proponents are trying to jeopardize it by use of technical
+means.
+
+And in fact the consequences are terrible.  Next time you see, your right to
+run a free operating system will have disappeared.  Websites you visit will
+insist you run Adobe Flash or Microsoft Silverlight, since they want to use
+DRM features on these programs.  Heck, maybe even your ISP will forbid you
+from using the Internet unless you agree to let them spy on you.
+
+> > Which means that in the future (unless computer users reject it outright),
+> > DRM proponents will have a very powerful tool in order to coerce everyone
+> > into using the anti-features they put in their programs (which obviously
+> > nobody *wants* to have, that's why they have to make it so confusing).
+> 
+> It seems, to me, like you are heavily confusing the hardware features
+> provided by a TPM and the software dis-features commonly provided by,
+> for example, the Windows operating system. They really don't depend on
+> eachother
+
+I know that.  In fact remote attestation is not completely implemented yet.
+
+But it's only a matter of time untill existing anti-features are ported to
+it, or new anti-features are developed.
+
+> - a TPM is a wonderful tool for me, as a free-software user,
+> to gain significant extra security on my system. If you're using an
+> operating system you already don't trust to act in your interest, the
+> hardware's cooperation isn't particularly required for it to make your
+> life torture and deny you access to your own files.
+
+It would be a wonderful tool if they hadn't added poison to it.  When you can
+buy a TPM and get a printed copy of its master key at the same time, *then*
+I'll agree with you on this.
+
+Really, we're on the same boat.  You just want security features, which is
+fine.  The only problem is that hardware vendors who would provide these
+features to you, put a poison pill in them.  Instead of accepting their
+blackmail, demand that they provide those features without the poison.  It'll
+work wonders for you if they do, and you won't be acting against the freedoms
+of users.
+
+Btw, my expertise with hardware engineering is very limited.  How difficult
+would it be for a small group to develop schematics for a TPM chip that
+doesn't restrict the user?  Then its licensing terms could demand that its
+master key is always passed along to its owner, or something like that.
+
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
