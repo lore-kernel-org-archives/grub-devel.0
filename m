@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jo3Qj-0005fF-VY
-	for mharc-grub-devel@gnu.org; Mon, 21 Apr 2008 17:20:06 -0400
+	id 1Jo6Yh-0001YS-Lz
+	for mharc-grub-devel@gnu.org; Mon, 21 Apr 2008 20:40:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jo3Qj-0005fA-DO
-	for grub-devel@gnu.org; Mon, 21 Apr 2008 17:20:05 -0400
+	id 1Jo6Yf-0001YC-O4
+	for grub-devel@gnu.org; Mon, 21 Apr 2008 20:40:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jo3Qd-0005eO-RJ
-	for grub-devel@gnu.org; Mon, 21 Apr 2008 17:20:04 -0400
+	id 1Jo6YY-0001Xj-V6
+	for grub-devel@gnu.org; Mon, 21 Apr 2008 20:40:29 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jo3Qd-0005eL-KD
-	for grub-devel@gnu.org; Mon, 21 Apr 2008 17:19:59 -0400
-Received: from mailout06.t-online.de ([194.25.134.19])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1Jo3Qc-0004Pw-4a
-	for grub-devel@gnu.org; Mon, 21 Apr 2008 17:19:59 -0400
-Received: from fwd32.aul.t-online.de by mailout06.sul.t-online.de with smtp 
-	id 1Jo3QC-000192-02; Mon, 21 Apr 2008 23:19:32 +0200
-Received: from [10.3.2.2]
-	(rIAKlrZOwh4KyhvyN8GBjAxloe1G0cV1Fp2-P6MCqXC24uy-ST+afHPJ01alzKFwIE@[217.235.226.119])
-	by fwd32.aul.t-online.de
-	with esmtp id 1Jo3Q9-1cMIfw0; Mon, 21 Apr 2008 23:19:29 +0200
-Message-ID: <480D04E2.3050808@t-online.de>
-Date: Mon, 21 Apr 2008 23:19:30 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
-MIME-Version: 1.0
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jo6YY-0001XY-QQ
+	for grub-devel@gnu.org; Mon, 21 Apr 2008 20:40:22 -0400
+Received: from gateway12.websitewelcome.com ([69.93.164.3])
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1Jo6YX-00080w-68
+	for grub-devel@gnu.org; Mon, 21 Apr 2008 20:40:22 -0400
+Received: (qmail 7908 invoked from network); 22 Apr 2008 00:40:16 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway12.websitewelcome.com with SMTP; 22 Apr 2008 00:40:16 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:37113
+	helo=gamma.bennetthome.net)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1Jo6Xv-0000r3-Uk
+	for grub-devel@gnu.org; Mon, 21 Apr 2008 19:39:44 -0500
+Date: Mon, 21 Apr 2008 17:39:36 -0700
+From: Colin D Bennett <colin@gibibit.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="------------010901040007070508050108"
-X-ID: rIAKlrZOwh4KyhvyN8GBjAxloe1G0cV1Fp2-P6MCqXC24uy-ST+afHPJ01alzKFwIE
-X-TOI-MSGID: b3657df1-e2d0-426a-b9d7-daef45b12d11
+Message-ID: <20080421173936.35123e63@gamma.bennetthome.net>
+In-Reply-To: <480D0056.8030603@nic.fi>
+References: <480D0056.8030603@nic.fi>
+X-Mailer: Claws Mail 3.3.1 (GTK+ 2.12.9; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/x=I2fF6Jnk31uK0.NLgq5nj";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] Improve ESC key interrupt of cat and sleep
+Subject: Re: Google's Summer of Code 2008 / GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,89 +52,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Apr 2008 21:20:05 -0000
+X-List-Received-Date: Tue, 22 Apr 2008 00:40:30 -0000
 
-This is a multi-part message in MIME format.
---------------010901040007070508050108
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+--Sig_/x=I2fF6Jnk31uK0.NLgq5nj
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-A minor improvement of the ESC handling for 'sleep -i' and 'cat'.
+On Tue, 22 Apr 2008 00:00:06 +0300
+Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi> wrote:
+> We want to welcome both Colin and Marco to be part of GRUB 2!
 
-It may also make sense to add this to the 'hexdump' command. But this 
-requires more changes, because the hexdump() function is also used in 
-grub-fstest.c
+Hi,
+I'm going to be working on the "Fancy Menus" feature for GRUB 2.
 
-Christian
+Once I begin producing real code, I will have my Bazaar VCS
+development branch available on my web site for anyone interested, as
+well as periodic tarballs. I'll use the GRUB 2 wiki to document the
+design and implementation as things move forward.
 
-2008-04-21  Christian Franke  <franke@computer.org>
+Currently I am getting familiar with the GRUB codebase and design. I'm
+going to try to get GRUB 2 booting in QEMU so I can get faster feedback
+during development.
 
-	* commands/cat.c (grub_cmd_cat): Remove non-ESC keys from keyboard queue
-	to ensure that break with ESC will always work.
-	* commands/sleep.c (grub_interruptible_millisleep): Likewise.
-	Remove ESC from keyboard queue.
+Best Regards,
+Colin
 
+--Sig_/x=I2fF6Jnk31uK0.NLgq5nj
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
 
---------------010901040007070508050108
-Content-Type: text/x-patch;
- name="grub2-cat-sleep-break.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub2-cat-sleep-break.patch"
+iEYEARECAAYFAkgNM8wACgkQokx8fzcGbYdgTQCfTA/8LWUa3PbHywtE674KR09S
+ZSAAnizt/hw5fcuSwGFrL5G9emZwA4Hv
+=v8EW
+-----END PGP SIGNATURE-----
 
-diff --git a/commands/cat.c b/commands/cat.c
-index 3a0d1f8..01fa3a4 100644
---- a/commands/cat.c
-+++ b/commands/cat.c
-@@ -34,6 +34,7 @@ grub_cmd_cat (struct grub_arg_list *state __attribute__ ((unused)),
-   grub_file_t file;
-   char buf[GRUB_DISK_SECTOR_SIZE];
-   grub_ssize_t size;
-+  int key = 0;
- 
-   if (argc != 1)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "file name required");
-@@ -42,7 +43,8 @@ grub_cmd_cat (struct grub_arg_list *state __attribute__ ((unused)),
-   if (! file)
-     return 0;
-   
--  while ((size = grub_file_read (file, buf, sizeof (buf))) > 0)
-+  while ((size = grub_file_read (file, buf, sizeof (buf))) > 0
-+	 && key != GRUB_TERM_ESC)
-     {
-       int i;
-       
-@@ -60,11 +62,9 @@ grub_cmd_cat (struct grub_arg_list *state __attribute__ ((unused)),
- 	    }
- 	}
- 
--      if (GRUB_TERM_ASCII_CHAR (grub_checkkey ()) == GRUB_TERM_ESC)
--	{
--	  grub_getkey ();
--	  break;
--	}
-+      while (grub_checkkey () >= 0 &&
-+	     (key = GRUB_TERM_ASCII_CHAR (grub_getkey ())) != GRUB_TERM_ESC)
-+	;
-     }
- 
-   grub_putchar ('\n');
-diff --git a/commands/sleep.c b/commands/sleep.c
-index b239ef9..c4744c5 100644
---- a/commands/sleep.c
-+++ b/commands/sleep.c
-@@ -52,7 +52,8 @@ grub_interruptible_millisleep (grub_uint32_t ms)
-   end_at = grub_get_rtc () + grub_div_roundup (ms * GRUB_TICKS_PER_SECOND, 1000);
-   
-   while (grub_get_rtc () < end_at)
--    if (GRUB_TERM_ASCII_CHAR (grub_checkkey ()) == GRUB_TERM_ESC)
-+    if (grub_checkkey () >= 0 &&
-+	GRUB_TERM_ASCII_CHAR (grub_getkey ()) == GRUB_TERM_ESC)
-       return 1;
- 
-   return 0;
-
---------------010901040007070508050108--
+--Sig_/x=I2fF6Jnk31uK0.NLgq5nj--
 
 
