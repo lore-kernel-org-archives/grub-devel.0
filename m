@@ -1,45 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jo6Yh-0001YS-Lz
-	for mharc-grub-devel@gnu.org; Mon, 21 Apr 2008 20:40:31 -0400
+	id 1JoNRg-0000rL-Pw
+	for mharc-grub-devel@gnu.org; Tue, 22 Apr 2008 14:42:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jo6Yf-0001YC-O4
-	for grub-devel@gnu.org; Mon, 21 Apr 2008 20:40:29 -0400
+	id 1JoNRf-0000r7-Tl
+	for grub-devel@gnu.org; Tue, 22 Apr 2008 14:42:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jo6YY-0001Xj-V6
-	for grub-devel@gnu.org; Mon, 21 Apr 2008 20:40:29 -0400
+	id 1JoNRd-0000qd-UW
+	for grub-devel@gnu.org; Tue, 22 Apr 2008 14:42:23 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jo6YY-0001XY-QQ
-	for grub-devel@gnu.org; Mon, 21 Apr 2008 20:40:22 -0400
-Received: from gateway12.websitewelcome.com ([69.93.164.3])
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JoNRd-0000qY-S9
+	for grub-devel@gnu.org; Tue, 22 Apr 2008 14:42:21 -0400
+Received: from mail.gmx.net ([213.165.64.20])
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1Jo6YX-00080w-68
-	for grub-devel@gnu.org; Mon, 21 Apr 2008 20:40:22 -0400
-Received: (qmail 7908 invoked from network); 22 Apr 2008 00:40:16 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway12.websitewelcome.com with SMTP; 22 Apr 2008 00:40:16 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:37113
-	helo=gamma.bennetthome.net)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1Jo6Xv-0000r3-Uk
-	for grub-devel@gnu.org; Mon, 21 Apr 2008 19:39:44 -0500
-Date: Mon, 21 Apr 2008 17:39:36 -0700
-From: Colin D Bennett <colin@gibibit.com>
+	(envelope-from <Dominik.Epple@gmx.de>) id 1JoNRd-0004Zd-Az
+	for grub-devel@gnu.org; Tue, 22 Apr 2008 14:42:21 -0400
+Received: (qmail 23228 invoked by uid 0); 22 Apr 2008 18:42:19 -0000
+Received: from 85.216.75.242 by www109.gmx.net with HTTP;
+	Tue, 22 Apr 2008 20:42:18 +0200 (CEST)
+Content-Type: text/plain; charset="us-ascii"
+Date: Tue, 22 Apr 2008 20:42:19 +0200
+From: "Dominik Epple" <Dominik.Epple@gmx.de>
+Message-ID: <20080422184219.44620@gmx.net>
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Message-ID: <20080421173936.35123e63@gamma.bennetthome.net>
-In-Reply-To: <480D0056.8030603@nic.fi>
-References: <480D0056.8030603@nic.fi>
-X-Mailer: Claws Mail 3.3.1 (GTK+ 2.12.9; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/x=I2fF6Jnk31uK0.NLgq5nj";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Google's Summer of Code 2008 / GRUB 2
+X-Authenticated: #6279403
+X-Flags: 0001
+X-Mailer: WWW-Mail 6100 (Global Message Exchange)
+X-Priority: 3
+X-Provags-ID: V01U2FsdGVkX1/QPfM9cYbQNWUUR5Av8kYb9aKQaksZV/BXQdiPdE
+	ZCCxJEjhF2GIogERFEQ4doQg5FIJRdndW/DQ== 
+Content-Transfer-Encoding: 7bit
+X-GMX-UID: vwM3cFgkYW0tco+jPmZp/Up8amthc9v2
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: First keystroke works, more do not
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,43 +45,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Apr 2008 00:40:30 -0000
-
---Sig_/x=I2fF6Jnk31uK0.NLgq5nj
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-
-On Tue, 22 Apr 2008 00:00:06 +0300
-Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi> wrote:
-> We want to welcome both Colin and Marco to be part of GRUB 2!
+X-List-Received-Date: Tue, 22 Apr 2008 18:42:24 -0000
 
 Hi,
-I'm going to be working on the "Fancy Menus" feature for GRUB 2.
 
-Once I begin producing real code, I will have my Bazaar VCS
-development branch available on my web site for anyone interested, as
-well as periodic tarballs. I'll use the GRUB 2 wiki to document the
-design and implementation as things move forward.
+using grub-pc 1.96 from debian testing, booting with grub works fine. If one does not touch the keyboard. If I touch any key, the following things happen:
 
-Currently I am getting familiar with the GRUB codebase and design. I'm
-going to try to get GRUB 2 booting in QEMU so I can get faster feedback
-during development.
+1. The keytroke has the expected result, e.g. selecting the next boot image, or going into the command editor when pressing 'e', etc.
+2. The count down for automatic booting stops
+3. Further keystrokes do not work
+4. The combination of 2. and 3. means that the system will not boot, and I need to reset the machine.
 
-Best Regards,
-Colin
+Well... this is on a Mac Pro (early 2008) with its standard USB keyboard. Grub is invoked after rEFIt has done the first stage of booting. Grub is installed into the MBR of the linux partition. The disk is partitioned like bootcamp does it (using a GPT Partition Table, and mirroring the partion layout into the MBR partition (that should be the protective MBR partition...)), with four partitions (standard bootcamp partitioning includes three partitions).
 
---Sig_/x=I2fF6Jnk31uK0.NLgq5nj
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+I did read a lot of stuff about "USB keyboard not working", but none of them seem to show the behavior that a single first keystroke is working. However, the large number of search results prevent me from finding anything related to my problem.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
+And please apologize if this list is inappropriate for this question. I know this is not really a "grub-devel" question, more a "grub-users" question, but there is no such list as "grub-users"?
 
-iEYEARECAAYFAkgNM8wACgkQokx8fzcGbYdgTQCfTA/8LWUa3PbHywtE674KR09S
-ZSAAnizt/hw5fcuSwGFrL5G9emZwA4Hv
-=v8EW
------END PGP SIGNATURE-----
+What can I do to get this working? Can I do some testing, provide you with any kind of information?
 
---Sig_/x=I2fF6Jnk31uK0.NLgq5nj--
+Regards,
+
+Dominik
+-- 
+Ist Ihr Browser Vista-kompatibel? Jetzt die neuesten 
+Browser-Versionen downloaden: http://www.gmx.net/de/go/browser
 
 
