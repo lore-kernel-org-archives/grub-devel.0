@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JoQ9j-0003oQ-8f
-	for mharc-grub-devel@gnu.org; Tue, 22 Apr 2008 17:36:03 -0400
+	id 1JoQNL-0000F8-VJ
+	for mharc-grub-devel@gnu.org; Tue, 22 Apr 2008 17:50:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JoQ9i-0003nv-3x
-	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:36:02 -0400
+	id 1JoQNJ-0000EJ-7T
+	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:50:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JoQ9g-0003m9-Rs
-	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:36:01 -0400
+	id 1JoQNH-0000Cx-MS
+	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:50:04 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JoQ9g-0003lo-Lv
-	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:36:00 -0400
-Received: from fmmailgate09.web.de ([217.72.192.184])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <c2h5oh@web.de>) id 1JoQ9g-0008Jl-Az
-	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:36:00 -0400
-Received: from web.de 
-	by fmmailgate09.web.de (Postfix) with SMTP id 4A1CF2112651
-	for <grub-devel@gnu.org>; Tue, 22 Apr 2008 23:34:40 +0200 (CEST)
-Received: from [84.175.118.43] by freemailng0801.web.de with HTTP;
-	Tue, 22 Apr 2008 23:34:38 +0200
-Date: Tue, 22 Apr 2008 23:34:38 +0200
-Message-Id: <136646332@web.de>
-MIME-Version: 1.0
-From: Christian Meyer <c2h5oh@web.de>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JoQNH-0000Cp-Jo
+	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:50:03 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JoQNG-0002Bj-PH
+	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:50:03 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 22 Apr 2008 17:50:00 -0400
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 23FFB619058
+	for <grub-devel@gnu.org>; Tue, 22 Apr 2008 17:50:00 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Precedence: fm-user
-Organization: http://freemail.web.de/
-X-Provags-Id: V01U2FsdGVkX1+2wnkOzaD8Eioaw4qE7/nIliHMcTXhTNiiDXEL/vER7HoY0
-	M01xi6L7+7vNN5GiZs2gQpk+QjN/IxE5zZgID1kQY6q+3VGGeE=
-Content-Type: text/plain; charset=iso-8859-15
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: Re: grub2: symlink on reiserfs: error: file not found
+In-Reply-To: <20080421173936.35123e63@gamma.bennetthome.net>
+References: <480D0056.8030603@nic.fi>
+	<20080421173936.35123e63@gamma.bennetthome.net>
+Content-Type: text/plain; charset=ISO-8859-1
+Date: Tue, 22 Apr 2008 17:49:59 -0400
+Message-Id: <1208900999.25452.7.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.12.3 (2.12.3-4.fc8) 
+Content-Transfer-Encoding: 8bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Google's Summer of Code 2008 / GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
+Precedence: list
 Reply-To: The development of GRUB 2 <grub-devel@gnu.org>
 List-Id: The development of GRUB 2 <grub-devel.gnu.org>
 List-Unsubscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
@@ -43,54 +46,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Apr 2008 21:36:02 -0000
-
-Bean <bean123ch@gmail.com> schrieb am 26.02.2008 06:37:47:
-
-> Ok, i found the bug, symbol link name in reiserfs is not null-ended,
-> so we need to add 0 at the end of string:
-
-I am no programmer, so I had to wait for this:
-Robert Millan closed the bug at Debian bug tracking system:
-http://bugs.debian.org/cgi-bin/bugreport.cgi=3Fbug=3D467025
-but I cannot confirm that the bug is gone in Debians current (sid) version=
-: 1.96+20080413-1
-
-The standard-install of the mentioned version links directly to kernel and=
- ramdisk, so it works.
-But if you change grub.cfg to load kernel and ramdisk via symlink the erro=
-r still exists:
-
-menuentry "Debian GNU/Linux (4.0) (on /dev/hda3)" {
-	set root=3D(hd0,3)
-	linux /vmlinuz root=3D/dev/hda3 ramdisk=5Fsize=3D100000 lang=3Dde apm=3Dpower-off n=
-omce vga=3D0x317 quiet noresume splash=20
-	initrd /initrd.img
-}
-
-results in:
-error: you must load the kernel first
-
-typing the commands manually at grub-prompt leads to
-error: file not found
-after the linux /vmlinuz ... line.
+X-List-Received-Date: Tue, 22 Apr 2008 21:50:05 -0000
 
 
-An interesting behavior of the older version (before February 25, 2008) se=
-ems to be gone:
-(I discovered it after you committed your changes so I thought it is usele=
-ss)=20
-If you waited for the boot-countdown the symlinks worked as expected (syst=
-em-boot), but
-if you selected the same line manually (e.g. by just pressing enter) leads=
- to
-error: you must load the kernel first
+On Mon, 2008-04-21 at 17:39 -0700, Colin D Bennett wrote:
+> On Tue, 22 Apr 2008 00:00:06 +0300
+> Vesa J‰‰skel‰inen <chaac@nic.fi> wrote:
+> > We want to welcome both Colin and Marco to be part of GRUB 2!
+> 
+> Hi,
+> I'm going to be working on the "Fancy Menus" feature for GRUB 2.
+> 
+> Once I begin producing real code, I will have my Bazaar VCS
+> development branch available on my web site for anyone interested, as
+> well as periodic tarballs. I'll use the GRUB 2 wiki to document the
+> design and implementation as things move forward.
 
-Please let me know if I can provide additional information.
-Christian
-=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F=5F
-Unbegrenzter Speicherplatz f=FCr Ihr E-Mail Postfach=3F Jetzt aktivieren!
-http://freemail.web.de/club/landingpage.htm/=3Fmc=3D025555
+Just in case, there is a git mirror of the repository, updated every 2
+hours.  More information here: http://repo.or.cz/w/grub2.git
 
+> Currently I am getting familiar with the GRUB codebase and design. I'm
+> going to try to get GRUB 2 booting in QEMU so I can get faster feedback
+> during development.
+
+./autogen.sh && ./configure && make -j2
+./grub-mkrescue --pkglibdir=. --grub-mkimage=./grub-mkimage grub.iso
+qemu -cdrom grub.iso
+
+That will make a bootable CD image using only files from the source
+directory and boot it in qemu.  You may need to use the --overlay option
+to grub-mkrescue to include fonts, the menu, the fancy stuff etc :-)
+
+-- 
+Regards,
+Pavel Roskin
 
 
