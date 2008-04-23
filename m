@@ -1,45 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JofQG-00051k-K3
-	for mharc-grub-devel@gnu.org; Wed, 23 Apr 2008 09:54:08 -0400
+	id 1JomeQ-00046K-HM
+	for mharc-grub-devel@gnu.org; Wed, 23 Apr 2008 17:37:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JofQD-0004zk-PE
-	for grub-devel@gnu.org; Wed, 23 Apr 2008 09:54:05 -0400
+	id 1JomeN-00044L-FU
+	for grub-devel@gnu.org; Wed, 23 Apr 2008 17:37:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JofQA-0004wh-CQ
-	for grub-devel@gnu.org; Wed, 23 Apr 2008 09:54:02 -0400
-Received: from [199.232.76.173] (port=33886 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JofQ9-0004wP-VH
-	for grub-devel@gnu.org; Wed, 23 Apr 2008 09:54:02 -0400
-Received: from gateway07.websitewelcome.com ([67.18.34.4])
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1JofQ9-0002u8-Ej
-	for grub-devel@gnu.org; Wed, 23 Apr 2008 09:54:01 -0400
-Received: (qmail 6075 invoked from network); 23 Apr 2008 13:58:14 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway07.websitewelcome.com with SMTP; 23 Apr 2008 13:58:14 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:56229
-	helo=gamma.bennetthome.net)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1JofQ2-0007HI-SS
-	for grub-devel@gnu.org; Wed, 23 Apr 2008 08:53:55 -0500
-Date: Wed, 23 Apr 2008 06:53:47 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20080423065347.1be7ed2a@gamma.bennetthome.net>
+	id 1JomeK-00041K-Cs
+	for grub-devel@gnu.org; Wed, 23 Apr 2008 17:37:10 -0400
+Received: from [199.232.76.173] (port=49156 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JomeJ-00040y-Mb
+	for grub-devel@gnu.org; Wed, 23 Apr 2008 17:37:07 -0400
+Received: from pne-smtpout4-sn2.hy.skanova.net ([81.228.8.154])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1JomeI-0007Rp-PW
+	for grub-devel@gnu.org; Wed, 23 Apr 2008 17:37:07 -0400
+Received: from [127.0.0.1] (88.193.32.97) by pne-smtpout4-sn2.hy.skanova.net
+	(7.3.129) id 478BE663005C0DEE for grub-devel@gnu.org;
+	Wed, 23 Apr 2008 23:37:02 +0200
+Message-ID: <480FAC00.10904@nic.fi>
+Date: Thu, 24 Apr 2008 00:37:04 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.12 (Windows/20080213)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <480D0056.8030603@nic.fi> <8763u8j41z.fsf@xs4all.nl>
 In-Reply-To: <8763u8j41z.fsf@xs4all.nl>
-References: <480D0056.8030603@nic.fi>
-	<8763u8j41z.fsf@xs4all.nl>
-X-Mailer: Claws Mail 3.3.1 (GTK+ 2.12.9; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/b36XkizDqh5TzrAGeDR.gw+";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+X-Enigmail-Version: 0.95.6
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
 Subject: Re: Google's Summer of Code 2008 / GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -53,17 +42,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Apr 2008 13:54:06 -0000
+X-List-Received-Date: Wed, 23 Apr 2008 21:37:12 -0000
 
---Sig_/b36XkizDqh5TzrAGeDR.gw+
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Marco Gerards wrote:
+> Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
+>> We want to welcome both Colin and Marco to be part of GRUB 2!
+>=20
+> Thanks for welcoming me to the project ;-)
 
-Hi Marco,
-Nice to meet you!
-
-On Wed, 23 Apr 2008 11:47:36 +0200
-Marco Gerards <mgerards@xs4all.nl> wrote:
+You looked like needing that :)
 
 > First of all, the code.  I think it would be a good idea if I would
 > send in patches for my code so it will be immediately integrated into
@@ -72,41 +59,21 @@ Marco Gerards <mgerards@xs4all.nl> wrote:
 > Otherwise I can work in a branch, my own bzr repository or whatever.
 > I hope I will get feedback on this :-)
 
-I'm going to be using bzr for my personal development work. Currently I
-am using 'tailor' to synchronize my local bzr "upstream GRUB 2" branch
-from CVS. It seems to work fairly well. If you want more info on
-setting up tailor, let me know and I can send you my config file
-(really simple, actually).
+Please remember that after GSoC coding period is over you have to upload=20
+your code to Google Code as per:
 
-Pavel Roskin posted a link yesterday to his git mirror of the GRUB CVS.
-(http://repo.or.cz/w/grub2.git) That would be another option, and I
-need to consider whether I should mirror directly from CVS or via the
-git mirror. Interfacing bzr to git is a more direct mapping since they
-both have the concept of changesets (revisions of the entire
-repository). There is a bzr-git tool (https://launchpad.net/bzr-git)
-that is supposed to integrate with git in a really slick way. I might
-go straight to CVS, though, since the git repository is just a mirror
-itself.
+12. Student uploads completed code to a Google Code hosted project.
 
-Something else you might find useful is the 'loom' plugin for Bazaar.
-It helps you manage sets of patches against an upstream branch of a
-project.
+http://code.google.com/opensource/gsoc/2008/faqs.html#0.1_program_works
 
-Regards,
-Colin
+> There are other students working on USB (for other projects), perhaps
+> I should contact them at some point.
 
---Sig_/b36XkizDqh5TzrAGeDR.gw+
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+I think there is special student only mailing list related to GSoC so=20
+perhaps you can communicate there? Unless of course you want to discuss=20
+this publicly :)
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkgPP3EACgkQokx8fzcGbYcnlgCgibYEGhhVXe7ipLWxC8KVklrp
-lcUAnimLbtTfA3PA7KkXFHomRDkwrHFq
-=i92b
------END PGP SIGNATURE-----
-
---Sig_/b36XkizDqh5TzrAGeDR.gw+--
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
