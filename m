@@ -1,38 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JoQNL-0000F8-VJ
-	for mharc-grub-devel@gnu.org; Tue, 22 Apr 2008 17:50:07 -0400
+	id 1Joc6T-0003W3-L4
+	for mharc-grub-devel@gnu.org; Wed, 23 Apr 2008 06:21:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JoQNJ-0000EJ-7T
-	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:50:05 -0400
+	id 1Joc6P-0003UX-SS
+	for grub-devel@gnu.org; Wed, 23 Apr 2008 06:21:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JoQNH-0000Cx-MS
-	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:50:04 -0400
+	id 1Joc6L-0003Ti-Nh
+	for grub-devel@gnu.org; Wed, 23 Apr 2008 06:21:24 -0400
 Received: from [199.232.76.173] (helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JoQNH-0000Cp-Jo
-	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:50:03 -0400
-Received: from c60.cesmail.net ([216.154.195.49])
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JoQNG-0002Bj-PH
-	for grub-devel@gnu.org; Tue, 22 Apr 2008 17:50:03 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 22 Apr 2008 17:50:00 -0400
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 23FFB619058
-	for <grub-devel@gnu.org>; Tue, 22 Apr 2008 17:50:00 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Joc6K-0003TV-L8
+	for grub-devel@gnu.org; Wed, 23 Apr 2008 06:21:21 -0400
+Received: from smtp-vbr12.xs4all.nl ([194.109.24.32])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1Joc6J-0006AV-L4
+	for grub-devel@gnu.org; Wed, 23 Apr 2008 06:21:20 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id m3N9kYtd066630
+	for <grub-devel@gnu.org>; Wed, 23 Apr 2008 11:46:49 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080421173936.35123e63@gamma.bennetthome.net>
 References: <480D0056.8030603@nic.fi>
-	<20080421173936.35123e63@gamma.bennetthome.net>
-Content-Type: text/plain; charset=ISO-8859-1
-Date: Tue, 22 Apr 2008 17:49:59 -0400
-Message-Id: <1208900999.25452.7.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 (2.12.3-4.fc8) 
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Wed, 23 Apr 2008 11:47:36 +0200
+In-Reply-To: <480D0056.8030603@nic.fi> (Vesa =?iso-8859-1?Q?J=E4=E4skel=E4?=
+	=?iso-8859-1?Q?inen's?= message of "Tue,
+	22 Apr 2008 00:00:06 +0300")
+Message-ID: <8763u8j41z.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
 Subject: Re: Google's Summer of Code 2008 / GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -46,39 +47,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Apr 2008 21:50:05 -0000
+X-List-Received-Date: Wed, 23 Apr 2008 10:21:26 -0000
 
+Hi,
 
-On Mon, 2008-04-21 at 17:39 -0700, Colin D Bennett wrote:
-> On Tue, 22 Apr 2008 00:00:06 +0300
-> Vesa J‰‰skel‰inen <chaac@nic.fi> wrote:
-> > We want to welcome both Colin and Marco to be part of GRUB 2!
-> 
-> Hi,
-> I'm going to be working on the "Fancy Menus" feature for GRUB 2.
-> 
-> Once I begin producing real code, I will have my Bazaar VCS
-> development branch available on my web site for anyone interested, as
-> well as periodic tarballs. I'll use the GRUB 2 wiki to document the
-> design and implementation as things move forward.
+Vesa J=E4=E4skel=E4inen <chaac@nic.fi> writes:
 
-Just in case, there is a git mirror of the repository, updated every 2
-hours.  More information here: http://repo.or.cz/w/grub2.git
+> I am happy to announce that we have received two slots for GRUB 2
+> projects as a part of GNU Project:
+>
+> http://code.google.com/soc/2008/gnu/about.html
+>
+> We want to welcome both Colin and Marco to be part of GRUB 2!
 
-> Currently I am getting familiar with the GRUB codebase and design. I'm
-> going to try to get GRUB 2 booting in QEMU so I can get faster feedback
-> during development.
+Thanks for welcoming me to the project ;-)
 
-./autogen.sh && ./configure && make -j2
-./grub-mkrescue --pkglibdir=. --grub-mkimage=./grub-mkimage grub.iso
-qemu -cdrom grub.iso
+First of all, the code.  I think it would be a good idea if I would
+send in patches for my code so it will be immediately integrated into
+GRUB 2.  This would work as everyone will make sure that this code
+will not be touched by anyone and patches to this will be ignored.
+Otherwise I can work in a branch, my own bzr repository or whatever.
+I hope I will get feedback on this :-)
 
-That will make a bootable CD image using only files from the source
-directory and boot it in qemu.  You may need to use the --overlay option
-to grub-mkrescue to include fonts, the menu, the fancy stuff etc :-)
+As for time, this is something I mentioned to the mentors of the GNU
+project.  I will start by working myself through all the USB
+specifications and books I can find.  This is a *LOT* of
+documentation.  Besides that, I am working on my master thesis now.
+So I cannot say how much code will be produced for July, but as you
+know I have no problems with working a lot and will spit out plenty of
+code in July.
 
--- 
-Regards,
-Pavel Roskin
+Related to this, I had very little time last months (this is not
+related to me working on GRUB 2 as student, but as regular
+developer).  I will go over the list next week, so if something is
+important, please point me to it.
+
+There are other students working on USB (for other projects), perhaps
+I should contact them at some point.
+
+If someone wants to know anything about my project, feel free to
+contact me at any time!  The abstract can be found on the gsoc
+website, so you can see what I will and won't do.
+
+--
+Marco
+
 
 
