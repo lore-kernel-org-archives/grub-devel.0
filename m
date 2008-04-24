@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jowdo-0008I9-2q
-	for mharc-grub-devel@gnu.org; Thu, 24 Apr 2008 04:17:16 -0400
+	id 1JowyE-0006DU-PM
+	for mharc-grub-devel@gnu.org; Thu, 24 Apr 2008 04:38:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jowdn-0008Ho-8i
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:17:15 -0400
+	id 1JowyB-00069k-08
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:38:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jowdm-0008HZ-MM
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:17:14 -0400
-Received: from [199.232.76.173] (port=54057 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jowdm-0008HW-KG
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:17:14 -0400
+	id 1Jowy4-00065G-3B
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:38:16 -0400
+Received: from [199.232.76.173] (port=57744 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jowy3-00064w-UT
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:38:12 -0400
 Received: from mx20.gnu.org ([199.232.41.8])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Jowdm-0008RE-TV
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:17:15 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1Jowy1-0004NB-Ux
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:38:10 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1JowCd-0006rb-1q
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 03:49:11 -0400
+	(envelope-from <rmh@aybabtu.com>) id 1JowKV-0008Ic-8K
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 03:57:19 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JowBH-0000JZ-EP
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 09:47:47 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JowJA-0000K2-Sd
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 09:55:57 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JowAK-0007Xl-Te
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 09:46:48 +0200
-Date: Thu, 24 Apr 2008 09:46:48 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1JowIC-0007bm-LO
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 09:54:56 +0200
+Date: Thu, 24 Apr 2008 09:54:56 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080424074648.GA28907@thorin>
-References: <136646332@web.de>
+Message-ID: <20080424075456.GC28907@thorin>
+References: <480D0056.8030603@nic.fi> <8763u8j41z.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <136646332@web.de>
+In-Reply-To: <8763u8j41z.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: grub2: symlink on reiserfs: error: file not found
+Subject: Re: Google's Summer of Code 2008 / GRUB 2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,45 +54,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Apr 2008 08:17:15 -0000
+X-List-Received-Date: Thu, 24 Apr 2008 08:38:21 -0000
 
-On Tue, Apr 22, 2008 at 11:34:38PM +0200, Christian Meyer wrote:
-> Bean <bean123ch@gmail.com> schrieb am 26.02.2008 06:37:47:
+On Wed, Apr 23, 2008 at 11:47:36AM +0200, Marco Gerards wrote:
 > 
-> > Ok, i found the bug, symbol link name in reiserfs is not null-ended,
-> > so we need to add 0 at the end of string:
-> 
-> I am no programmer, so I had to wait for this:
-> Robert Millan closed the bug at Debian bug tracking system:
-> http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=467025
-> but I cannot confirm that the bug is gone in Debians current (sid) version: 1.96+20080413-1
-> 
-> The standard-install of the mentioned version links directly to kernel and ramdisk, so it works.
-> But if you change grub.cfg to load kernel and ramdisk via symlink the error still exists:
-> 
-> menuentry "Debian GNU/Linux (4.0) (on /dev/hda3)" {
-> 	set root=(hd0,3)
-> 	linux /vmlinuz root=/dev/hda3 ramdisk_size=100000 lang=de apm=power-off nomce vga=0x317 quiet noresume splash 
-> 	initrd /initrd.img
-> }
-> 
-> results in:
-> error: you must load the kernel first
-> 
-> typing the commands manually at grub-prompt leads to
-> error: file not found
-> after the linux /vmlinuz ... line.
-> 
-> 
-> An interesting behavior of the older version (before February 25, 2008) seems to be gone:
-> (I discovered it after you committed your changes so I thought it is useless) 
-> If you waited for the boot-countdown the symlinks worked as expected (system-boot), but
-> if you selected the same line manually (e.g. by just pressing enter) leads to
-> error: you must load the kernel first
-> 
-> Please let me know if I can provide additional information.
+> First of all, the code.  I think it would be a good idea if I would
+> send in patches for my code so it will be immediately integrated into
+> GRUB 2.
 
-Please provide a filesystem image where we can reproduce this
+I'd prefer if the GSoC stuff was merged at the end of summer, or at least
+when it is fully functional.
+
+My concern is not as mentor but as Debian maintainer.  We're trying to
+stabilize for a release currently;  major reorganization of the code
+without enough timeframe to stabilize will force us to branch quite early,
+which I'd rather avoid if possible.
+
+Thanks for considering ;-)
 
 -- 
 Robert Millan
