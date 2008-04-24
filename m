@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JowH7-0002Ul-Lw
-	for mharc-grub-devel@gnu.org; Thu, 24 Apr 2008 03:53:49 -0400
+	id 1JowRX-0008Ui-Aq
+	for mharc-grub-devel@gnu.org; Thu, 24 Apr 2008 04:04:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JowH6-0002UY-Md
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 03:53:48 -0400
+	id 1JowRV-0008UV-No
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:04:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JowH4-0002Ti-RA
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 03:53:48 -0400
-Received: from [199.232.76.173] (port=39042 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JowH4-0002Tf-Mv
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 03:53:46 -0400
+	id 1JowRU-0008UG-8d
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:04:33 -0400
+Received: from [199.232.76.173] (port=41077 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JowRU-0008UD-4p
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:04:32 -0400
 Received: from mx20.gnu.org ([199.232.41.8])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JowH4-0004Dy-Nw
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 03:53:46 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JowRU-0005yA-70
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:04:32 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1JowFR-0007ME-OT
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 03:52:05 -0400
+	(envelope-from <rmh@aybabtu.com>) id 1JowPp-0000MY-Ra
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 04:02:50 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JowE5-0000Jh-77
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 09:50:41 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JowOR-0000KG-AZ
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 10:01:24 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JowD2-0007ZB-8j
-	for grub-devel@gnu.org; Thu, 24 Apr 2008 09:49:36 +0200
-Date: Thu, 24 Apr 2008 09:49:36 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1JowNO-0007eT-9K
+	for grub-devel@gnu.org; Thu, 24 Apr 2008 10:00:18 +0200
+Date: Thu, 24 Apr 2008 10:00:18 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080424074936.GB28907@thorin>
-References: <480D0056.8030603@nic.fi>
-	<20080421173936.35123e63@gamma.bennetthome.net>
+Message-ID: <20080424080018.GE28907@thorin>
+References: <20080422184219.44620@gmx.net> <87y774hk9w.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080421173936.35123e63@gamma.bennetthome.net>
+In-Reply-To: <87y774hk9w.fsf@xs4all.nl>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -43,7 +41,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Google's Summer of Code 2008 / GRUB 2
+Subject: Re: First keystroke works, more do not
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,28 +54,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Apr 2008 07:53:48 -0000
+X-List-Received-Date: Thu, 24 Apr 2008 08:04:33 -0000
 
-On Mon, Apr 21, 2008 at 05:39:36PM -0700, Colin D Bennett wrote:
-> On Tue, 22 Apr 2008 00:00:06 +0300
-> Vesa Jääskeläinen <chaac@nic.fi> wrote:
-> > We want to welcome both Colin and Marco to be part of GRUB 2!
+On Wed, Apr 23, 2008 at 01:40:11PM +0200, Marco Gerards wrote:
 > 
-> Hi,
-> I'm going to be working on the "Fancy Menus" feature for GRUB 2.
+> This is a known problem when working with the Mac.  Actually, GRUB
+> Legacy has the same problem.  Here a hack is used by some
+> distributions to work around this problem.  So I assume a firmware
+> update might fix this.
 > 
-> Once I begin producing real code, I will have my Bazaar VCS
-> development branch available on my web site for anyone interested, as
-> well as periodic tarballs. I'll use the GRUB 2 wiki to document the
-> design and implementation as things move forward.
-> 
-> Currently I am getting familiar with the GRUB codebase and design. I'm
-> going to try to get GRUB 2 booting in QEMU so I can get faster feedback
-> during development.
+> I am not sure if I want this hack in GRUB 2, as it involved busy
+> waiting...
 
-Hi Colin,
-
-Welcome on-board, I hope you enjoy the stay.  Happy hacking :-)
+Why not just use grub_cpu_idle() then?
 
 -- 
 Robert Millan
