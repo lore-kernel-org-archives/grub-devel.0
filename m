@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JpdrC-00061F-4s
-	for mharc-grub-devel@gnu.org; Sat, 26 Apr 2008 02:25:58 -0400
+	id 1Jpx5x-0004aP-Ls
+	for mharc-grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jpdr9-0005xX-Gm
-	for grub-devel@gnu.org; Sat, 26 Apr 2008 02:25:55 -0400
+	id 1Jpx5u-0004Z6-8E
+	for grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jpdr7-0005ul-TW
-	for grub-devel@gnu.org; Sat, 26 Apr 2008 02:25:54 -0400
-Received: from [199.232.76.173] (port=58252 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jpdr7-0005ua-Jj
-	for grub-devel@gnu.org; Sat, 26 Apr 2008 02:25:53 -0400
-Received: from an-out-0708.google.com ([209.85.132.243])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <elhamrastgoo@gmail.com>) id 1Jpdr7-0000bT-OZ
-	for grub-devel@gnu.org; Sat, 26 Apr 2008 02:25:53 -0400
-Received: by an-out-0708.google.com with SMTP id c25so927898ana.84
-	for <grub-devel@gnu.org>; Fri, 25 Apr 2008 23:25:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=4h4YgV77D22V3bK8adpVWkI5I7xHsTPjmu3STo8IpuU=;
-	b=TN9VarWjsdgy8BSbYwGVlqjfvnuDRWKzTNjEnOJw5MLfhMDdhIPJaMYkuCruHQjeBBv2lBwJOy/RywFBYfuVfMogF73esCJjhA0nQZSgeIFHJvonTFVHJ4PnrrIY3QsFvUggcwmM3NIG5sUUUPzKcbdT5yXwuKPveX/6VwTeKuI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=Zz07yG0+UmnZ6erqtMOhGFDhEaMOelb4AR/w6RHRmj+eh/w5AfJUgQ4mKPDxBf1d8UCbAtiU3f/LeJSRoY0+He4++VDFMnCNokL8Z04Gjn/P9J9XOpNNYSwTHXb4juxwIfdSwh/KIo/K9R/ywgsSEkdMvjeznlpWpIRyuQiVxk4=
-Received: by 10.100.37.20 with SMTP id k20mr8918339ank.5.1209191152919;
-	Fri, 25 Apr 2008 23:25:52 -0700 (PDT)
-Received: by 10.100.251.14 with HTTP; Fri, 25 Apr 2008 23:25:52 -0700 (PDT)
-Message-ID: <cbce21fb0804252325n46019e09n739ee3a427a8cf48@mail.gmail.com>
-Date: Sat, 26 Apr 2008 10:55:52 +0430
-From: E.R <elhamrastgoo@gmail.com>
-To: grub-devel@gnu.org
+	id 1Jpx5s-0004YY-CD
+	for grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:25 -0400
+Received: from [199.232.76.173] (port=57794 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jpx5s-0004YV-4A
+	for grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:24 -0400
+Received: from [96.56.121.228] (helo=orac.ofobscurity.com)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
+	id 1Jpx5r-0002Xz-Dq
+	for grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:23 -0400
+Received: from user-160u3fb.cable.mindspring.com ([76.15.13.235]
+	helo=anan7.local) by orac.ofobscurity.com with esmtp (Exim 4.63)
+	(envelope-from <Chris.Knadle@coredump.us>) id 1Jpx5t-0000oE-Qe
+	for grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:25 -0400
+From: Chris Knadle <Chris.Knadle@coredump.us>
+Organization: CoreDump.us
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Sat, 26 Apr 2008 22:58:14 -0400
+User-Agent: KMail/1.9.9
+References: <48086495.1c365e0a.2f2f.107f@mx.google.com>
+	<1208542846.6642.30.camel@dukephillips.omgwallhack.org>
+	<20080419113401.GA22920@thorin>
+In-Reply-To: <20080419113401.GA22920@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_215_491283.1209191152915"
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200804262258.14459.Chris.Knadle@coredump.us>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: grub2-1.96.src.rpm
+Subject: Re: TPM support with SATA drives
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,34 +48,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Apr 2008 06:25:55 -0000
+X-List-Received-Date: Sun, 27 Apr 2008 02:58:26 -0000
 
-------=_Part_215_491283.1209191152915
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Saturday 19 April 2008, Robert Millan wrote:
+> You think remote attestation is voluntary, but by its nature it cannot be
+> made voluntary.  Voluntary means I can refuse to participate without giving
+> the challenger any information about my system.  However, my refusal to
+> participate *IS* already information.  In fact, if you add to it another
+> piece of information -- namely, the (future) fact that everyone has a
+> complete Treacherous stack --, what do you get?  Right!  You get the
+> ability to distinguish who is running your CrapWare 2000[tm] DRM program
+> and who isn't.
+>
+> Which means that in the future (unless computer users reject it outright),
+> DRM proponents will have a very powerful tool in order to coerce everyone
+> into using the anti-features they put in their programs (which obviously
+> nobody *wants* to have, that's why they have to make it so confusing).
 
-Hi!
-i found grunb2-1.96-2mamba.src.rpm & build rpm with its spec file, & put it
-in fc8.iso. when i install fc8.iso  then this box pm was shown: installing
-bootloader... & dont continue installation, plz help me!!
+   I think you're right about TPM, Robert.  :-/
+
+   I recently acquired a laptop that came with a TPM chip; thankfully I was 
+aware of what TPM was indended to be used for and had read warnings on the 
+matter from privacy advocates.  The laptop came with Vista preloaded, which 
+asked a vague [and perhaps intentionally misleading] question, something 
+along the lines of: "This device has a TPM chip which has not yet been 
+activated, would you like to activate it now?  It will help security if you 
+do."  [To which I answered NO.]
+
+   And in the BIOS settings, sure enough there are some TPM feature settings 
+that are very clearly not to the benefit of the user/owner:
+
+   Security Reporting Options: (each below has enable/disable option)
+      BIOS ROM String Reporting
+      ESCD Reporting
+      CMOS Reporting
+      NVRAM Reporting
+      SMBIOS Reporting
+   Clear Security Chip (enable/disable)
+      Note says: "It will not be possible to access already-encrypted data
+                  after these keys are cleared"
+
+   I think it's pretty clear that the intent is to report the above 
+information to the OS manufacturer rather than to the user or owner.
+
+   -- Chris
 
 -- 
-e.r
 
-------=_Part_215_491283.1209191152915
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-<br clear="all">Hi!<br>
-i found grunb2-1.96-2mamba.src.rpm &amp; build rpm with its spec
-file, &amp; put it in fc8.iso. when i install fc8.iso&nbsp; then this box pm
-was shown: installing bootloader... &amp; dont continue installation,
-plz help me!!<br>
-
-<br>-- <br>e.r
-
-------=_Part_215_491283.1209191152915--
+Chris Knadle
+Chris.Knadle@coredump.us
 
 
