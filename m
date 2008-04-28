@@ -1,44 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jpx5x-0004aP-Ls
-	for mharc-grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:29 -0400
+	id 1JqN9i-0002ga-WB
+	for mharc-grub-devel@gnu.org; Mon, 28 Apr 2008 02:48:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jpx5u-0004Z6-8E
-	for grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:26 -0400
+	id 1JqN9g-0002ev-Ts
+	for grub-devel@gnu.org; Mon, 28 Apr 2008 02:48:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jpx5s-0004YY-CD
-	for grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:25 -0400
-Received: from [199.232.76.173] (port=57794 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jpx5s-0004YV-4A
-	for grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:24 -0400
-Received: from [96.56.121.228] (helo=orac.ofobscurity.com)
+	id 1JqN9e-0002bM-9T
+	for grub-devel@gnu.org; Mon, 28 Apr 2008 02:48:03 -0400
+Received: from [199.232.76.173] (port=49697 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JqN9e-0002b2-2w
+	for grub-devel@gnu.org; Mon, 28 Apr 2008 02:48:02 -0400
+Received: from mx20.gnu.org ([199.232.41.8])
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
-	id 1Jpx5r-0002Xz-Dq
-	for grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:23 -0400
-Received: from user-160u3fb.cable.mindspring.com ([76.15.13.235]
-	helo=anan7.local) by orac.ofobscurity.com with esmtp (Exim 4.63)
-	(envelope-from <Chris.Knadle@coredump.us>) id 1Jpx5t-0000oE-Qe
-	for grub-devel@gnu.org; Sat, 26 Apr 2008 22:58:25 -0400
-From: Chris Knadle <Chris.Knadle@coredump.us>
-Organization: CoreDump.us
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 26 Apr 2008 22:58:14 -0400
-User-Agent: KMail/1.9.9
-References: <48086495.1c365e0a.2f2f.107f@mx.google.com>
-	<1208542846.6642.30.camel@dukephillips.omgwallhack.org>
-	<20080419113401.GA22920@thorin>
-In-Reply-To: <20080419113401.GA22920@thorin>
+	(Exim 4.60) (envelope-from <c2h5oh@web.de>) id 1JqN9d-0002kR-PP
+	for grub-devel@gnu.org; Mon, 28 Apr 2008 02:48:01 -0400
+Received: from fmmailgate05.web.de ([217.72.192.243])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <c2h5oh@web.de>) id 1JqN9c-0006qH-4p
+	for grub-devel@gnu.org; Mon, 28 Apr 2008 02:48:00 -0400
+Received: from web.de 
+	by fmmailgate05.web.de (Postfix) with SMTP id 404195081D31
+	for <grub-devel@gnu.org>; Mon, 28 Apr 2008 08:47:58 +0200 (CEST)
+Received: from [84.175.114.98] by freemailng0803.web.de with HTTP;
+	Mon, 28 Apr 2008 08:47:56 +0200
+Date: Mon, 28 Apr 2008 08:47:56 +0200
+Message-Id: <143520381@web.de>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+From: Christian Meyer <c2h5oh@web.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Precedence: fm-user
+Organization: http://freemail.web.de/
+X-Provags-Id: V01U2FsdGVkX19s3bfJy2jZ1AOK6HWxGPaqkhzKQRdM94Zr4wWU0ZiP+xqJZ
+	WJqDUfunLb9ylOSEJT7x2m3a/wqRpxMyYH0pqEk32sfhUXSVtI=
+Content-Type: text/plain; charset=iso-8859-15
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200804262258.14459.Chris.Knadle@coredump.us>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: TPM support with SATA drives
+X-detected-kernel: by mx20.gnu.org: Linux 2.4-2.6
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: grub2: symlink on reiserfs: error: file not found SOLVED
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
-Precedence: list
 Reply-To: The development of GRUB 2 <grub-devel@gnu.org>
 List-Id: The development of GRUB 2 <grub-devel.gnu.org>
 List-Unsubscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
@@ -48,54 +48,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Apr 2008 02:58:26 -0000
+X-List-Received-Date: Mon, 28 Apr 2008 06:48:05 -0000
 
-On Saturday 19 April 2008, Robert Millan wrote:
-> You think remote attestation is voluntary, but by its nature it cannot be
-> made voluntary.  Voluntary means I can refuse to participate without giving
-> the challenger any information about my system.  However, my refusal to
-> participate *IS* already information.  In fact, if you add to it another
-> piece of information -- namely, the (future) fact that everyone has a
-> complete Treacherous stack --, what do you get?  Right!  You get the
-> ability to distinguish who is running your CrapWare 2000[tm] DRM program
-> and who isn't.
->
-> Which means that in the future (unless computer users reject it outright),
-> DRM proponents will have a very powerful tool in order to coerce everyone
-> into using the anti-features they put in their programs (which obviously
-> nobody *wants* to have, that's why they have to make it so confusing).
+Bean <bean123ch@gmail.com> schrieb am 25.04.2008 22:49:32:
 
-   I think you're right about TPM, Robert.  :-/
+> I just test your image using qemu and it works well, are you sure it's
+> not working on your side ?
 
-   I recently acquired a laptop that came with a TPM chip; thankfully I was 
-aware of what TPM was indended to be used for and had read warnings on the 
-matter from privacy advocates.  The laptop came with Vista preloaded, which 
-asked a vague [and perhaps intentionally misleading] question, something 
-along the lines of: "This device has a TPM chip which has not yet been 
-activated, would you like to activate it now?  It will help security if you 
-do."  [To which I answered NO.]
+Of course I've been sure because I updated grub2 via apt / synaptic (the Debian way).
+But how to verify? Lets see:
+- uninstall all grub stuff with synaptic.
+- search for files left on disk by uninstall: oops: /boot/grub/ still exists!
+- deleting all grub relevant files manually (/boot/grub/ and /etc/grub.d/)
+- emptying apt-cache (/var/apt/cache)
+- reinstall grub-pc via synaptic: only 2 files in /boot/grub
+- grub-install /dev/hda9: still no /boot/grub/grub.cfg there.
+- update-grub & restoring my modified grub.cfg
+- reboot
 
-   And in the BIOS settings, sure enough there are some TPM feature settings 
-that are very clearly not to the benefit of the user/owner:
+-> Now it works properly
+-> Seemed to be an interferrence between old versions.
+-> I'm sorry for the trouble, its fine now. Thanks a lot.
 
-   Security Reporting Options: (each below has enable/disable option)
-      BIOS ROM String Reporting
-      ESCD Reporting
-      CMOS Reporting
-      NVRAM Reporting
-      SMBIOS Reporting
-   Clear Security Chip (enable/disable)
-      Note says: "It will not be possible to access already-encrypted data
-                  after these keys are cleared"
+Christian
 
-   I think it's pretty clear that the intent is to report the above 
-information to the OS manufacturer rather than to the user or owner.
+__________________________________________________
+GRATIS: Movie-FLAT. Jetzt freischalten!
+http://freemail.web.de/club/maxdome.htm/?mc=025557
 
-   -- Chris
-
--- 
-
-Chris Knadle
-Chris.Knadle@coredump.us
 
 
