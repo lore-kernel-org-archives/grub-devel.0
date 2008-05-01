@@ -1,44 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JrZoY-00045c-Fk
-	for mharc-grub-devel@gnu.org; Thu, 01 May 2008 10:31:14 -0400
+	id 1JrbFX-0001zT-2j
+	for mharc-grub-devel@gnu.org; Thu, 01 May 2008 12:03:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JrZoW-00045M-RT
-	for grub-devel@gnu.org; Thu, 01 May 2008 10:31:12 -0400
+	id 1JrbFV-0001yi-D6
+	for grub-devel@gnu.org; Thu, 01 May 2008 12:03:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JrZoT-00044q-HB
-	for grub-devel@gnu.org; Thu, 01 May 2008 10:31:11 -0400
-Received: from [199.232.76.173] (port=48711 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JrZoT-00044h-Af
-	for grub-devel@gnu.org; Thu, 01 May 2008 10:31:09 -0400
-Received: from main.gmane.org ([80.91.229.2] helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1JrZoS-0004KZ-VW
-	for grub-devel@gnu.org; Thu, 01 May 2008 10:31:09 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1JrZoK-0001l6-Sw
-	for grub-devel@gnu.org; Thu, 01 May 2008 14:31:00 +0000
-Received: from cable-87-78-199-83.netcologne.de ([87.78.199.83])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Thu, 01 May 2008 14:31:00 +0000
-Received: from patrick by cable-87-78-199-83.netcologne.de with local (Gmexim
-	0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Thu, 01 May 2008 14:31:00 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Patrick Georgi <patrick@georgi-clan.de>
-Date: Thu, 1 May 2008 14:30:49 +0000 (UTC)
-Message-ID: <fvck6o$6pa$1@ger.gmane.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: cable-87-78-199-83.netcologne.de
-User-Agent: Pan/0.132 (Waxed in Black)
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Booting Linux from coreboot+grub2
+	id 1JrbFT-0001y4-Iz
+	for grub-devel@gnu.org; Thu, 01 May 2008 12:03:08 -0400
+Received: from [199.232.76.173] (port=50599 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JrbFT-0001xy-ED
+	for grub-devel@gnu.org; Thu, 01 May 2008 12:03:07 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186])
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1JrbFR-00014r-4U
+	for grub-devel@gnu.org; Thu, 01 May 2008 12:03:07 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so198679tia.10
+	for <grub-devel@gnu.org>; Thu, 01 May 2008 09:02:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=NEYwUQNBzueu1RYCJ7XZvTCr68aG/QBd0z3aIg31pVI=;
+	b=AtvyJq6BITQvumzyjIRymjjhv+xYVijJmndRcqUAu5St5V19KdgdNifNDxAOBOG83eGvYrrSFZXg1jtgD2zOE3X/IQ+TaPNHeJdYFBy/f4NrtmHDZLPPKyFSTxutd6Qtc272R/idOwqNRqm1rY5WA73PAF2U6kSeRl0nQ8GO8IU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=jVImqNmrGz91mn2T3Be5RsUl65ac9G8rP8rdIf6ArXCNuF+jsgpOSn+y23ZFyPLRMOXrII7wMaMa6gW+uU2yHb2eX3ROU2QXlqauVQ3BFmn8XZ+6673upLVTsQXOOYa4mHz71qB5wlvt6Eqzk3PZipCu487e0DBhk9skonbsJbg=
+Received: by 10.110.46.14 with SMTP id t14mr202596tit.16.1209654417019;
+	Thu, 01 May 2008 08:06:57 -0700 (PDT)
+Received: by 10.110.62.19 with HTTP; Thu, 1 May 2008 08:06:56 -0700 (PDT)
+Message-ID: <ca0f59980805010806y35ad1ef7g3a1f48f76505af87@mail.gmail.com>
+Date: Thu, 1 May 2008 23:06:56 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <fvck6o$6pa$1@ger.gmane.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <fvck6o$6pa$1@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Booting Linux from coreboot+grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,35 +50,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 May 2008 14:31:13 -0000
+X-List-Received-Date: Thu, 01 May 2008 16:03:09 -0000
 
-Hi,
+On Thu, May 1, 2008 at 10:30 PM, Patrick Georgi <patrick@georgi-clan.de> wrote:
+> Hi,
+>
+>  I just want to report that booting linux from grub2/i386-linuxbios
+>  doesn't work in my tests.
+>
+>  To solve this, I'd propose to start from the i386-efi loader, which
+>  (other than the i386-pc loader which is currently used by the linuxbios
+>  platform) doesn't use the real mode code of linux (which relies on bios
+>  calls)
+>
+>  In my tests, it mostly works (initrd has issues, but linux boots) when
+>  stripping all the EFI bits, while replacing all memory allocations with
+>  simple grub_malloc() calls (and not copy the real mode code at all).
 
-I just want to report that booting linux from grub2/i386-linuxbios 
-doesn't work in my tests.
+I encounter similar problem when writing the linux loader for
+i386-ieee1275. The fix is quite simple, besides setting ramdisk_image
+and ramdisk_size, you also need to set type_of_loader to a non-zero
+value:
 
-To solve this, I'd propose to start from the i386-efi loader, which 
-(other than the i386-pc loader which is currently used by the linuxbios 
-platform) doesn't use the real mode code of linux (which relies on bios 
-calls)
+lh->type_of_loader = 1;
 
-In my tests, it mostly works (initrd has issues, but linux boots) when 
-stripping all the EFI bits, while replacing all memory allocations with 
-simple grub_malloc() calls (and not copy the real mode code at all).
+>  That's probably nothing to rely on, given that the 32bit-boot
+>  specification of linux gives some "hints" on where things should be
+>  stored.
+>
+>  Some more capable memory management functions might help reconcile the
+>  i386-{efi,ieee1275,linuxbios} loaders eventually, such as a generic way
+>  to request "page aligned memory in the memory range (x,y) of size z", and
+>  a generic way to get a memory map. Currently that seems to be done as-
+>  needed in the various loaders.
 
-That's probably nothing to rely on, given that the 32bit-boot 
-specification of linux gives some "hints" on where things should be 
-stored.
+That would be nice.
 
-Some more capable memory management functions might help reconcile the 
-i386-{efi,ieee1275,linuxbios} loaders eventually, such as a generic way 
-to request "page aligned memory in the memory range (x,y) of size z", and 
-a generic way to get a memory map. Currently that seems to be done as-
-needed in the various loaders.
-
-
-Regards,
-Patrick
-
+-- 
+Bean
 
 
