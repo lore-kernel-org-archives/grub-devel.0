@@ -1,37 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jrzd7-0003KO-9h
-	for mharc-grub-devel@gnu.org; Fri, 02 May 2008 14:05:09 -0400
+	id 1JrziV-00061m-80
+	for mharc-grub-devel@gnu.org; Fri, 02 May 2008 14:10:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jrzd4-0003I3-5z
-	for grub-devel@gnu.org; Fri, 02 May 2008 14:05:06 -0400
+	id 1JrziT-00061T-Rn
+	for grub-devel@gnu.org; Fri, 02 May 2008 14:10:41 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jrzd1-0003GZ-Q5
-	for grub-devel@gnu.org; Fri, 02 May 2008 14:05:04 -0400
-Received: from [199.232.76.173] (port=60834 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jrzd1-0003GF-GN
-	for grub-devel@gnu.org; Fri, 02 May 2008 14:05:03 -0400
-Received: from mta-out.inet.fi ([195.156.147.13] helo=kirsi2.rokki.sonera.fi)
+	id 1JrziS-000612-4I
+	for grub-devel@gnu.org; Fri, 02 May 2008 14:10:41 -0400
+Received: from [199.232.76.173] (port=54448 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JrziS-00060z-0x
+	for grub-devel@gnu.org; Fri, 02 May 2008 14:10:40 -0400
+Received: from ug-out-1314.google.com ([66.249.92.175])
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1Jrzct-0000HG-P1
-	for grub-devel@gnu.org; Fri, 02 May 2008 14:04:56 -0400
-Received: from [127.0.0.1] (88.193.32.97) by kirsi2.rokki.sonera.fi (8.0.013.9)
-	id 481B0A250002F4EB for grub-devel@gnu.org;
-	Fri, 2 May 2008 21:04:53 +0300
-Message-ID: <481B57CB.5080702@nic.fi>
-Date: Fri, 02 May 2008 21:04:59 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
+	(envelope-from <alon.barlev@gmail.com>) id 1JrziR-0001fz-Lc
+	for grub-devel@gnu.org; Fri, 02 May 2008 14:10:39 -0400
+Received: by ug-out-1314.google.com with SMTP id a2so104638ugf.48
+	for <grub-devel@gnu.org>; Fri, 02 May 2008 11:10:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=MW685O37dHUVB5GJrdjTwEgQCFqad3YjNNOYTCX0Wus=;
+	b=cv0YAkD8o92AVCmZxr4sIDmP7/T9Y1mjQJmINOyLPb6NZ9GFjyIthet3wzddZJzmEiMmBhGpMPoeoqDYTGjSLN70pWWR/hrwe3gk71omcZGd3zfLfFuZEIq9qndTNKN+0eR9+wChOVvoog7oIVLCIMQWr2GjA8fCKvL33lSPZks=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=AmSzLq0GruzdM/xYPjRd2/aUcNbZj1zFUe3d6A5DUfMfpALu13mWg1KaoNFeIhHXr2i59xBcay8VErRwwQkZiZmWbMxF1fFcVYJe0J9NDxABS8D2MfnBAzdT217tl3gV5QmOCzIJM+6FK5d4OZ3eaKcYjCegaSHNk39ojdNMifQ=
+Received: by 10.66.221.6 with SMTP id t6mr300640ugg.0.1209751836789;
+	Fri, 02 May 2008 11:10:36 -0700 (PDT)
+Received: by 10.66.225.9 with HTTP; Fri, 2 May 2008 11:10:36 -0700 (PDT)
+Message-ID: <9e0cf0bf0805021110j678dd775qa9ad3de7a4974ff6@mail.gmail.com>
+Date: Fri, 2 May 2008 21:10:36 +0300
+From: "Alon Bar-Lev" <alon.barlev@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <481B57CB.5080702@nic.fi>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <200805021936.02614.alon.barlev@gmail.com>	<481B4673.8060701@nic.fi>	<9e0cf0bf0805020959xc8bbd57u889988bc2a2111ca@mail.gmail.com>	<481B4A3A.5020305@nic.fi>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+References: <200805021936.02614.alon.barlev@gmail.com>
+	<481B4673.8060701@nic.fi>
+	<9e0cf0bf0805020959xc8bbd57u889988bc2a2111ca@mail.gmail.com>
+	<481B4A3A.5020305@nic.fi>
 	<9e0cf0bf0805021017m40aad2ffk954ce2f5a6a475f4@mail.gmail.com>
-In-Reply-To: <9e0cf0bf0805021017m40aad2ffk954ce2f5a6a475f4@mail.gmail.com>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH/DRAFT] Support linux boot protocol >= 2.02
-	long	command-lines
+	<481B57CB.5080702@nic.fi>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH/DRAFT] Support linux boot protocol >= 2.02 long
+	command-lines
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,49 +56,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 May 2008 18:05:07 -0000
+X-List-Received-Date: Fri, 02 May 2008 18:10:42 -0000
 
-Alon Bar-Lev wrote:
-> On 5/2/08, Vesa J=E4=E4skel=E4inen <chaac@nic.fi> wrote:
->>  Hi Alon,
->>
->>  Actually I meant that I have used it before in vmware desktop and it =
-worked
->> fine. So I was wondering when it got broken and how did exactly you tr=
-y it
->> out to reproduce the issue here. Because grub 2 "has to" work in vmwar=
-e too
->> :)
->>
->>  Eg. tell that you ran this and this. And then did that.
->=20
-> I run:
-> grub-install /dev/hda
->=20
-> Nothing special... on boot I grub starts and goes into rescue prompt.
-> There is no proper documentation... So I don't know what else I can do.
-> I think I have a proper grub.cfg but I don't think I got to the stage
-> it actually can be read. As ls command command shows empty output.
-
-I just built current CVS and tried it with my old scripts. Didn't=20
-install it to /dev/hda as cannot test it without reinstall ;)... but=20
-made core.img with modules: chain fat biosdisk. Installed it to floppy=20
-and then booted that floppy in vmware desktop 5.5.4.
-
-Even graphics mode seem to work.
-
-I can provide this test floppy if you want to test it out?
-
->>  I think lspci might also need some device database. So if it cannot l=
-oad it
->> may fail. But lets first tackle this vmware problem :)
->=20
-> But this is basic... the module is loaded... I understand that the
-> disk may not be detected, but I expect command to be available.
-
-insmod pci
-insmod lspci
-lspci
-
+T24gNS8yLzA4LCBWZXNhIErDpMOkc2tlbMOkaW5lbiA8Y2hhYWNAbmljLmZpPiB3cm90ZToKPiAg
+SSBqdXN0IGJ1aWx0IGN1cnJlbnQgQ1ZTIGFuZCB0cmllZCBpdCB3aXRoIG15IG9sZCBzY3JpcHRz
+LiBEaWRuJ3QgaW5zdGFsbAo+IGl0IHRvIC9kZXYvaGRhIGFzIGNhbm5vdCB0ZXN0IGl0IHdpdGhv
+dXQgcmVpbnN0YWxsIDspLi4uIGJ1dCBtYWRlIGNvcmUuaW1nCj4gd2l0aCBtb2R1bGVzOiBjaGFp
+biBmYXQgYmlvc2Rpc2suIEluc3RhbGxlZCBpdCB0byBmbG9wcHkgYW5kIHRoZW4gYm9vdGVkCj4g
+dGhhdCBmbG9wcHkgaW4gdm13YXJlIGRlc2t0b3AgNS41LjQuCgpJIHVzZSBncnViLTEuOTYsIHNo
+b3VsZCBJIHVzZSBDVlMuCkFueXdheSwgSSBuZWVkIGV4dDIgdG8gbWFrZSBpdCB3b3JrLi4uCgo+
+ICBJIGNhbiBwcm92aWRlIHRoaXMgdGVzdCBmbG9wcHkgaWYgeW91IHdhbnQgdG8gdGVzdCBpdCBv
+dXQ/CgpTdXJlLiBCdXQgcGxlYXMgYWRkIGV4dDIgc28gaXQgd2lsbCBiZSB1c2FibGUuCgo+ICBp
+bnNtb2QgcGNpCj4gIGluc21vZCBsc3BjaQo+ICBsc3BjaQo+CgpJIGFkZGVkIHRoaXMgdG8gdGhl
+IC0tbW9kdWxlcyBhdCBncnViLWluc3RhbGwsIEkgY2FuIHNlZSBpdCBpcyBsb2FkZWQKdXNpbmcg
+bHNtb2QsIGJ1dCBubyBjb21tYW5kLgoKQWxvbi4K
 
 
