@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JtUE9-00043y-2B
-	for mharc-grub-devel@gnu.org; Tue, 06 May 2008 16:57:33 -0400
+	id 1JtUmv-000521-OW
+	for mharc-grub-devel@gnu.org; Tue, 06 May 2008 17:33:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JtUE7-00043P-6G
-	for grub-devel@gnu.org; Tue, 06 May 2008 16:57:31 -0400
+	id 1JtUmu-00051t-9x
+	for grub-devel@gnu.org; Tue, 06 May 2008 17:33:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JtUE5-00042z-No
-	for grub-devel@gnu.org; Tue, 06 May 2008 16:57:30 -0400
-Received: from [199.232.76.173] (port=43383 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JtUE5-00042u-IZ
-	for grub-devel@gnu.org; Tue, 06 May 2008 16:57:29 -0400
-Received: from mx.gbnetc.it ([62.123.21.220] helo=firemaiden.gbnetc.it)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <vega+grub@gbnetc.it>) id 1JtUE5-00020Z-0L
-	for grub-devel@gnu.org; Tue, 06 May 2008 16:57:29 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by firemaiden.gbnetc.it (Postfix) with ESMTP id 14780936F26
-	for <grub-devel@gnu.org>; Tue,  6 May 2008 23:07:25 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at gbnetc.it
-Received: from firemaiden.gbnetc.it ([127.0.0.1])
-	by localhost (firemaiden.gbnetc.it [127.0.0.1]) (amavisd-new,
-	port 10024) with ESMTP id uetpf5VHR6+U for <grub-devel@gnu.org>;
-	Tue,  6 May 2008 23:07:19 +0200 (CEST)
-Received: from posta.micomnet.it (unknown [62.123.21.221])
-	by firemaiden.gbnetc.it (Postfix) with ESMTP id CB8CE88CC9F
-	for <grub-devel@gnu.org>; Tue,  6 May 2008 23:07:19 +0200 (CEST)
-MIME-Version: 1.0
-Date: Tue, 06 May 2008 23:00:24 +0200
-From: Marco "Vega" Trucillo <vega+grub@gbnetc.it>
+	id 1JtUms-0004zn-Ma
+	for grub-devel@gnu.org; Tue, 06 May 2008 17:33:27 -0400
+Received: from [199.232.76.173] (port=59429 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JtUms-0004zi-JK
+	for grub-devel@gnu.org; Tue, 06 May 2008 17:33:26 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JtUms-0000Nu-4X
+	for grub-devel@gnu.org; Tue, 06 May 2008 17:33:26 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 06 May 2008 17:33:24 -0400
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 6781F619058
+	for <grub-devel@gnu.org>; Tue,  6 May 2008 17:33:24 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <85435b1d711ef483c0288b254c266918@62.123.21.220>
-References: <bebc4b35e0b8a60a4675e1cb936e55ec@62.123.21.220>
-	<1209855594.24895.5.camel@dv> <20080506150553.GD23773@thorin>
-	<85435b1d711ef483c0288b254c266918@62.123.21.220>
-Message-ID: <5b3bc376dffa6f027b8537baf9bdade3@62.123.21.220>
-X-Sender: vega+grub@gbnetc.it
-User-Agent: RoundCube Webmail/0.1
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: ata.c and sata disks
+In-Reply-To: <1210087760.30746.44.camel@zakaz.uk.xensource.com>
+References: <1209065321.2063.8.camel@localhost.localdomain>
+	<1210087760.30746.44.camel@zakaz.uk.xensource.com>
+Content-Type: text/plain
+Date: Tue, 06 May 2008 17:33:23 -0400
+Message-Id: <1210109603.20736.14.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Please support installation on Xen virtual block devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,25 +46,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 May 2008 20:57:31 -0000
+X-List-Received-Date: Tue, 06 May 2008 21:33:28 -0000
 
-On Tue, 06 May 2008 21:57:37 +0200, Marco "Vega" Trucillo
-<vega+grub@gbnetc.it> wrote:
-> On Tue, 6 May 2008 17:05:53 +0200, Robert Millan <rmh@aybabtu.com> wrot=
-e:
->=20
->> Marco Gerards sent a patch to add PCI support to ata.c, but it had som=
-e
-> bugs that nobody has looked into yet.=20
->=20
+On Tue, 2008-05-06 at 16:29 +0100, Ian Campbell wrote:
+> Any comments on this patch?
 
-I looked on Gerard's code and seems that if there is bug is it on origina=
-l
-code of ata.c not in patch. However I've not tried yet Gerard's pach
-beacuse I can't now, I only looked his code and
-compared with my. My code is still very disorganised
-(http://62.123.21.220/ata.c). I think that
-tomorrow I'll try to modify Gerard's code that is written well.
+It's basically OK, bug please provide the GNU style ChangeLog entry.
+The second part of the patch doesn't need preprocessor conditionals
+because it's already compiled for Linux only.  Please use tabs for
+indentation rather than 8 spaces.  The innermost block is indented two
+spaces too far.
 
+In the long term, I would prefer that we don't need device.map at all.
+This is discussed in a separate thread.
+
+-- 
+Regards,
+Pavel Roskin
 
 
