@@ -1,46 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JtnSy-0005dz-Do
-	for mharc-grub-devel@gnu.org; Wed, 07 May 2008 13:30:08 -0400
+	id 1JtnW4-0006h6-Qw
+	for mharc-grub-devel@gnu.org; Wed, 07 May 2008 13:33:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JtnSv-0005d4-VK
-	for grub-devel@gnu.org; Wed, 07 May 2008 13:30:06 -0400
+	id 1JtnW3-0006gp-Qp
+	for grub-devel@gnu.org; Wed, 07 May 2008 13:33:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JtnSt-0005cc-UG
-	for grub-devel@gnu.org; Wed, 07 May 2008 13:30:05 -0400
-Received: from [199.232.76.173] (port=40284 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JtnSt-0005cY-Pz
-	for grub-devel@gnu.org; Wed, 07 May 2008 13:30:03 -0400
-Received: from ti-out-0910.google.com ([209.85.142.184])
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JtnSt-0006cU-Ae
-	for grub-devel@gnu.org; Wed, 07 May 2008 13:30:03 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so130215tia.10
-	for <grub-devel@gnu.org>; Wed, 07 May 2008 10:29:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=URdVDKSkNhwPB1q62394m04c8sqCm+nU/hjWA6P/myo=;
-	b=Va/cNM8LTFues4ySMcqBcLdhlKJA9kJk4ZmLRnx0hi3C8xRQ/BCkI++05jq+oCkiKU1lDNlsfmd3T/HSy+DcbEsQPF4u+9QqkJiL+sUeVd4yk9oRHb0YFEn1LuvP6vJvrzqj4N+gSBKo9BJvtG4kbbR4ZqeeLc5jJCP+bPi1dig=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=wgZKLH/ZiemPOhHM1q73JMOujDdzp+c5oKQPkjNLMKOMWh44vCqmyYLJ5bM40iKzlEeMAS8Au7ftqfY8QKrx24PCsBxUW/8Lc/lPTHXr7TqoYngcKS4je5MEe/N2npI1rEub0Kbm4tt19oe+YGE+GRQuxqoldA0XkRlp7WhLla0=
-Received: by 10.110.84.2 with SMTP id h2mr216870tib.45.1210181396517;
-	Wed, 07 May 2008 10:29:56 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Wed, 7 May 2008 10:29:56 -0700 (PDT)
-Message-ID: <ca0f59980805071029l5b2ff70bq87c668f17099f95b@mail.gmail.com>
-Date: Thu, 8 May 2008 01:29:56 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1210180170.2321.6.camel@dv>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
-Content-Disposition: inline
-References: <ca0f59980805061012w7825308cifa52bbcedb5785dd@mail.gmail.com>
-	<20080507125554.GC16492@thorin>
-	<ca0f59980805070655m4c66104dweb561582807f340d@mail.gmail.com>
-	<1210180170.2321.6.camel@dv>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Workaround for the keyboard hang problem in intel mac
+	id 1JtnW2-0006fC-78
+	for grub-devel@gnu.org; Wed, 07 May 2008 13:33:18 -0400
+Received: from [199.232.76.173] (port=40409 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JtnW2-0006ey-3b
+	for grub-devel@gnu.org; Wed, 07 May 2008 13:33:18 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JtnW1-0007WD-Fj
+	for grub-devel@gnu.org; Wed, 07 May 2008 13:33:17 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 07 May 2008 13:33:16 -0400
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id BEB45619058
+	for <grub-devel@gnu.org>; Wed,  7 May 2008 13:33:15 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080507124326.GA16492@thorin>
+References: <1209065321.2063.8.camel@localhost.localdomain>
+	<1210087760.30746.44.camel@zakaz.uk.xensource.com>
+	<1210109603.20736.14.camel@dv>  <20080507124326.GA16492@thorin>
+Content-Type: text/plain
+Date: Wed, 07 May 2008 13:33:15 -0400
+Message-Id: <1210181595.2321.22.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Please support installation on Xen virtual block devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,31 +47,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 May 2008 17:30:06 -0000
+X-List-Received-Date: Wed, 07 May 2008 17:33:20 -0000
 
-T24gVGh1LCBNYXkgOCwgMjAwOCBhdCAxOjA5IEFNLCBQYXZlbCBSb3NraW4gPHByb3NraUBnbnUu
-b3JnPiB3cm90ZToKPiBPbiBXZWQsIDIwMDgtMDUtMDcgYXQgMjE6NTUgKzA4MDAsIEJlYW4gd3Jv
-dGU6Cj4KPiAgPiArICAgICAvKgo+ICA+ICsgICAgICAqIER1ZSB0byBhIGJ1ZyBpbiBhcHBsZSdz
-IGJvb3RjYW1wIGltcGxlbWVudGF0aW9uLCBJTlQgMTYvQUggPSAwIHdvdWxkCj4gID4gKyAgICAg
-ICogY2F1c2UgdGhlIG1hY2hpbmUgdG8gaGFuZyBhdCB0aGUgc2Vjb25kIGtleXN0cm9rZS4gSG93
-ZXZlciwgd2UgY2FuCj4gID4gKyAgICAgICogd29yayBhcm91bmQgdGhpcyBwcm9ibGVtIGJ5IGVu
-c3VyaW5nIHRoZSBwcmVzZW5jZSBvZiBrZXlzdHJva2Ugd2l0aAo+ICA+ICsgICAgICAqIElOVCAx
-Ni9BSCA9IDEgYmVmb3JlIGNhbGxpbmcgSU5UIDE2L0FIID0gMC4KPiAgPiArICAgICAgKi8KPgo+
-ICBDYW4gaXQgYmUgYmVjYXVzZSBpbnRlcnJ1cHRzIGFyZSBub3QgZW5hYmxlZCBkdXJpbmcgdGhl
-IGNhbGw/CgpJIGp1c3QgY2hlY2ssIGVuYWJsaW5nIGludGVycnVwdCBhbG9uZSBkb2Vzbid0IHNv
-bHZlIHRoZSBwcm9ibGVtLgpBY2NvcmRpbmcgdG8gdGhlIGRpc2N1c3Npb24gYXQ6CgpodHRwczov
-L3d3dy5vcGVuc29sYXJpcy5vcmcvaml2ZS90aHJlYWQuanNwYT90aHJlYWRJRD03NTU0JnRzdGFy
-dD0wCgpTb21lIEkvTyBwb3J0IGlzIG5vdCBpbXBsZW1lbnRlZCwgSSBndWVzcyB0aGlzIGNhdXNl
-IElOVCAxNi9BSCA9IDAgdG8Kd2FpdCBmb3JldmVyLgoKPgo+ICA+ICsgICAgIHB1c2hmdwo+ICA+
-ICsgICAgIHN0aQo+ICDvu78uLi4KPiAgPiArICAgICBwb3Bmdwo+Cj4gIEkgd291bGQgcHJlZmVy
-IGV4cGxpY2l0IHN0aSBhbmQgY2xpIHdpdGhvdXQgc2F2aW5nIGZsYWdzIG9uIHRoZSBzdGFjaywK
-PiAgdW5sZXNzIHdlIHdhbnQgdGhlIGNvZGUgd29yayB3aXRoIGJvdGggZW5hYmxlZCBhbmQgZGlz
-YWJsZWQgaW50ZXJydXB0cy4KPgo+ICBSb2J1c3RuZXNzIGlzIG5vdCBhbHdheXMgaGFuZGxpbmcg
-dW5leHBlY3RlZCBzaXR1YXRpb25zLiAgU29tZXRpbWVzIGl0J3MKPiAgZW5mb3JjaW5nIHRoZSBy
-dWxlcyBhbmQgYmVpbmcgY2xlYXIgYWJvdXQgaXQuCj4KPiAgSXQncyBqdXN0IGEgc3VnZ2VzdGlv
-biwgbm90IGFuIGludml0YXRpb24gZm9yIGEgbG9uZyBkaXNjdXNzaW9uIGFib3V0Cj4gIHRocmVl
-IGluc3RydWN0aW9ucyA6LSkKClllcCwgYWN0dWFsbHksIEkgdGhpbmsgZXZlbiB0aGUgZW5kaW5n
-IGNsaSBjYW4gYmUgb21pdHRlZCwgYmVjYXVzZSBpdAp3aWxsIGp1bXAgcmlnaHQgYmFjayB0byBw
-cm90ZWN0ZWQgbW9kZSBhZnRlciB0aGUga2V5c3Ryb2tlIGlzCnJlY2VpdmVkLgoKLS0gCkJlYW4K
+On Wed, 2008-05-07 at 14:43 +0200, Robert Millan wrote:
+> On Tue, May 06, 2008 at 05:33:23PM -0400, Pavel Roskin wrote:
+> > On Tue, 2008-05-06 at 16:29 +0100, Ian Campbell wrote:
+> > > Any comments on this patch?
+> > 
+> > It's basically OK, bug please provide the GNU style ChangeLog entry.
+> > The second part of the patch doesn't need preprocessor conditionals
+> > because it's already compiled for Linux only.  Please use tabs for
+> > indentation rather than 8 spaces.  The innermost block is indented two
+> > spaces too far.
+> 
+> Ian, it looks like you copied this style from existing code.  Is that so?
+> 
+> In that case, I don't think the indentation issue concerns your patch (if we
+> have to fix indentation, we could just do it in the whole file).
+
+Apparently, it was copied from the code that was inside an extra "for"
+loop.  Anyway, it's a very minor issue, and I would just apply the patch
+right now, but I prefer not to write changelog entries for others.
+
+-- 
+Regards,
+Pavel Roskin
 
 
