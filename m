@@ -1,49 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Ju9bT-0005Lw-0s
-	for mharc-grub-devel@gnu.org; Thu, 08 May 2008 13:08:23 -0400
+	id 1JuEP4-0001YH-6a
+	for mharc-grub-devel@gnu.org; Thu, 08 May 2008 18:15:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Ju9bR-0005La-8J
-	for grub-devel@gnu.org; Thu, 08 May 2008 13:08:21 -0400
+	id 1JuEP1-0001Xo-Ew
+	for grub-devel@gnu.org; Thu, 08 May 2008 18:15:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Ju9bP-0005LO-7E
-	for grub-devel@gnu.org; Thu, 08 May 2008 13:08:20 -0400
-Received: from [199.232.76.173] (port=55772 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Ju9bP-0005LL-3a
-	for grub-devel@gnu.org; Thu, 08 May 2008 13:08:19 -0400
-Received: from gateway12.websitewelcome.com ([67.18.88.9]:33111)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1Ju9bO-0008J3-L6
-	for grub-devel@gnu.org; Thu, 08 May 2008 13:08:18 -0400
-Received: (qmail 18177 invoked from network); 8 May 2008 17:09:39 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway12.websitewelcome.com with SMTP; 8 May 2008 17:09:39 -0000
-Received: from [146.187.134.225] (port=51117 helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1Ju9bJ-00075Z-Kg
-	for grub-devel@gnu.org; Thu, 08 May 2008 12:08:13 -0500
-Date: Thu, 8 May 2008 10:08:01 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20080508100801.2f926976@gibibit.com>
-In-Reply-To: <ca0f59980805071039oe1c098ao9048ec39e1e22e19@mail.gmail.com>
-References: <4807AA02.1020909@mail.berlios.de> <20080418132858.GH29226@thorin>
-	<480A02F3.7000504@mail.berlios.de> <20080420100713.GA16764@thorin>
-	<1208773866.29071.11.camel@dv> <20080506151800.GA25697@thorin>
-	<1210088628.2796.14.camel@dv> <20080507130307.GD16492@thorin>
-	<1210180970.2321.17.camel@dv>
-	<ca0f59980805071039oe1c098ao9048ec39e1e22e19@mail.gmail.com>
-X-Mailer: Claws Mail 3.3.1 (GTK+ 2.12.9; i686-pc-linux-gnu)
+	id 1JuEOz-0001XS-Vj
+	for grub-devel@gnu.org; Thu, 08 May 2008 18:15:51 -0400
+Received: from [199.232.76.173] (port=42623 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JuEOz-0001XP-RB
+	for grub-devel@gnu.org; Thu, 08 May 2008 18:15:49 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:50809)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JuEOz-0001My-G1
+	for grub-devel@gnu.org; Thu, 08 May 2008 18:15:49 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 08 May 2008 18:15:33 -0400
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 7595D619058
+	for <grub-devel@gnu.org>; Thu,  8 May 2008 18:15:33 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <200805081153.24513.isaacmarcos100010@gmail.com>
+References: <200805080454.54578.isaacmarcos100010@gmail.com>
+	<1210262124.23398.18.camel@dv>
+	<200805081153.24513.isaacmarcos100010@gmail.com>
+Content-Type: text/plain
+Date: Thu, 08 May 2008 18:15:27 -0400
+Message-Id: <1210284927.9311.9.camel@dv>
 Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/=QJtp/wwNbvZMpp3/CvvlK4";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: retiring device.map
+X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub-probe gets a segfault
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,61 +47,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 May 2008 17:08:21 -0000
+X-List-Received-Date: Thu, 08 May 2008 22:15:52 -0000
 
---Sig_/=QJtp/wwNbvZMpp3/CvvlK4
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+On Thu, 2008-05-08 at 11:53 -0430, Isaac M. Marcos wrote:
 
-On Thu, 8 May 2008 01:39:47 +0800
-Bean <bean123ch@gmail.com> wrote:
+> Does:
+> # grub-probe -t device / 
+> involve anything Debian specific ????????
 
-> On Thu, May 8, 2008 at 1:22 AM, Pavel Roskin <proski@gnu.org> wrote:
-> > On Wed, 2008-05-07 at 15:03 +0200, Robert Millan wrote:
-> >  > On Tue, May 06, 2008 at 11:43:48AM -0400, Pavel Roskin wrote:
-> >  > > On Tue, 2008-05-06 at 17:18 +0200, Robert Millan wrote:
-> >  > >
-> >  > > > I completely agree.  How do we go about this?  First of all
-> >  > > > we need support for labels, right?
-> >  > >
-> >  > > We have it already in the "search" command.  Of course, there
-> >  > > is always room for improvement.  GRUB doesn't recognize Linux
-> >  > > swap labels.  It cannot set root to, say, partition 3 on a
-> >  > > disk where partition 1 has the given label.
-> >  >
-> >  > Sorry, I was confusing labels with UUIDs.  The problem with
-> >  > labels is they're not garanteed to be unique, right?  So maybe
-> >  > we need support for UUIDs..
-> >
-> >  Right.
->=20
-> Yes, UUID can be useful, it's better to add it to grub2.
+It was a generic recommendation.  But if grub-probe was compiled by
+Debian, it's Debian specific in a certain sense.
 
-I think that while labels (like "linux boot", "swap 2", etc.) are
-useful and easy to use for fixed disk drives (and conveniently avoid
-problems when drive order is changed!), they are inadequate for
-removable drives such as USB flash drives or external hard drives,
-where it is easy to run into name clashes--for instance, when swapping
-external drives between machines, they might have the same name but have
-slightly different purposes/content and need different treatment. In
-some cases like this, the UUID seems a better choice than a label (copy
-and paste is your friend, however).
+I cannot reproduce the crash, even on a Fedora installed on a LVM
+volume.
 
+> >  Try the CVS version.  Try debugging the codedump.
+> 
+> Sure, only if i knew how, :-)
+
+That's how to check out GRUB from CVS:
+
+cvs -d :pserver:anoncvs@cvs.savannah.gnu.org:/cvsroot/grub co grub2
+
+To build it, use:
+
+./configure
+make
+
+As for debugging, I see you have found something already.
+
+> Good, next step?
+
+Try the version from CVS.  Describe the problem in a concise way, so
+that nobody has to go through the whole discussion in the Debian bug
+tracker.  Try using grub-probe on paths that are not on LVM (like a
+mounted floppy or a flash drive).
+
+-- 
 Regards,
-Colin
-
---Sig_/=QJtp/wwNbvZMpp3/CvvlK4
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkgjM34ACgkQokx8fzcGbYdKtgCfQj0IxinK69vQgQ5p55uzto8F
-olQAn31cPeIvvCkw0vZSS5/94Dua3Zlv
-=WwWJ
------END PGP SIGNATURE-----
-
---Sig_/=QJtp/wwNbvZMpp3/CvvlK4--
+Pavel Roskin
 
 
