@@ -1,47 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JuSak-000473-Ly
-	for mharc-grub-devel@gnu.org; Fri, 09 May 2008 09:24:55 -0400
+	id 1JuVh7-0004Jv-9X
+	for mharc-grub-devel@gnu.org; Fri, 09 May 2008 12:43:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JuSah-00046w-6G
-	for grub-devel@gnu.org; Fri, 09 May 2008 09:24:51 -0400
+	id 1JuVh6-0004Jp-Ce
+	for grub-devel@gnu.org; Fri, 09 May 2008 12:43:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JuSaf-00045z-0n
-	for grub-devel@gnu.org; Fri, 09 May 2008 09:24:50 -0400
-Received: from [199.232.76.173] (port=55238 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JuSae-00045l-Ti
-	for grub-devel@gnu.org; Fri, 09 May 2008 09:24:48 -0400
-Received: from ti-out-0910.google.com ([209.85.142.188]:24181)
+	id 1JuVh2-0004ID-Tq
+	for grub-devel@gnu.org; Fri, 09 May 2008 12:43:40 -0400
+Received: from [199.232.76.173] (port=34106 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JuVh2-0004IA-PV
+	for grub-devel@gnu.org; Fri, 09 May 2008 12:43:36 -0400
+Received: from an-out-0708.google.com ([209.85.132.246]:59880)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1JuSac-0002hk-HQ
-	for grub-devel@gnu.org; Fri, 09 May 2008 09:24:47 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so465814tia.10
-	for <grub-devel@gnu.org>; Fri, 09 May 2008 06:24:40 -0700 (PDT)
+	(envelope-from <isaacmarcos100010@gmail.com>) id 1JuVh2-0002mP-C4
+	for grub-devel@gnu.org; Fri, 09 May 2008 12:43:36 -0400
+Received: by an-out-0708.google.com with SMTP id c38so263721ana.84
+	for <grub-devel@gnu.org>; Fri, 09 May 2008 09:43:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=fpMYE2WiNGq8MN21Bxm9UVFELIaUZK10ZLj0gNwE6T4=;
-	b=gdyETa8YIV8IRcgGlRsYG9Qiam70GmM432jRnB7fL/XJb3IiHXLFPOnqdFvlxbUcou0Db8PzW/PKpSHmYrp2fLTzkkvnmsTfRkaNYHBIAIKgXYszhe3nfHHiFTeA1Rvo4nJPLYzAsmS6aeBR8EVv9SfSI0lthp1z0AlG1t8DX8k=
+	h=domainkey-signature:received:received:from:to:subject:date:user-agent:references:in-reply-to:x-face:mime-version:content-type:content-transfer-encoding:content-disposition:message-id;
+	bh=HILktYmYY8BWKSjdFFd7+TUaryU67SfHWUkRGJoJYq0=;
+	b=xMTso7rjiCawH7CbGDfozsnk9osvSLfOvE6haPDhIuGwUoZS848uDLLp6/1RU5pJeS0C9BXRAuVTgNjc/slv4lwjJyJqQLeJXmbAZ/8/+IGIcFzgDR03D6qtj0ZHTYQOrXYGVbaC7N1nRkiSEpPx0TF2ot+UjOaj6ykZ/PR+LaI=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=PMZty8lmdJ0sHZnogAS36r+rYSXZfdjMRsA0Xh67fnjC0YACXzyqMoEXsRoF5cg2IwHDzEVC2264TWiYUttD58478UVplY74zhYpcGZogeHEMuCxxNrjJZ24K1OvEtGXS3hl7NbnC8jH63F5vpho/Mp0gwc12y2jzQEI+Ik/JE4=
-Received: by 10.110.40.8 with SMTP id n8mr441878tin.7.1210339480089;
-	Fri, 09 May 2008 06:24:40 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 9 May 2008 06:24:40 -0700 (PDT)
-Message-ID: <ca0f59980805090624w563d03fbke7e849b41bdc96f6@mail.gmail.com>
-Date: Fri, 9 May 2008 21:24:40 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080509125624.GD3705@thorin>
+	h=from:to:subject:date:user-agent:references:in-reply-to:x-face:mime-version:content-type:content-transfer-encoding:content-disposition:message-id;
+	b=PieFW0x2B25kefM0USyM3iJivSUFL9zJ9slsHyRv9WSnaoxCIRsm/ghsyY5i6lFrD5yWB2xbN03K6aIdt38ZuNCcD4eKzgyM7/0iXT45svUyhHJkX6L0A3qPhVpdR6cq0Z1Hjc+yDKWUyMXfzE0i9v7Vy7Ackxbexzx51eaL7VQ=
+Received: by 10.100.122.8 with SMTP id u8mr6021609anc.103.1210351411600;
+	Fri, 09 May 2008 09:43:31 -0700 (PDT)
+Received: from dsktop01.iafcg.loc ( [190.75.165.30])
+	by mx.google.com with ESMTPS id c13sm7951861anc.32.2008.05.09.09.43.30
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Fri, 09 May 2008 09:43:30 -0700 (PDT)
+From: "Isaac M. Marcos" <isaacmarcos100010@gmail.com>
+To: grub-devel@gnu.org
+Date: Fri, 9 May 2008 12:13:24 -0430
+User-Agent: KMail/1.9.9
+References: <200805080454.54578.isaacmarcos100010@gmail.com>
+	<1210284927.9311.9.camel@dv> <20080509130200.GE3705@thorin>
+In-Reply-To: <20080509130200.GE3705@thorin>
+X-Face: x-y\t15800Zgk#"~:Drp1}fo=N%pB*F8(J'>p}vH!s^cOfk.OkJcPPD#tY{V}N3:"-2Y>=?utf-8?q?B=0A=09RudWYi=5BV?=(q[woD:$pX],WnaV2Pp"&mBYiTK3g}RJsiBF<mI:j:.411!]GX-#ZsM"(=?utf-8?q?n=5CdLM=0A=09=3FR=7CJ+A?="=+~22>y3IGy'H<B92"bv+8SdP(jBt!1'eS/(w9]R",U0SZL"N1jn\^}68bmX(=?utf-8?q?Fq=0A=09?="IrCdS*|mA1vM>+&N,g0%lZ5;
+	$Ows7Zyv1D2r8s=]C=]6QHY=YyEr\;
+	1=F4C76~*(=?utf-8?q?2l=7B9=23=0A=09Z=5Db1dNIHPtCCvypAZi-0=5D=25kTcGn=27x8A=5C=5F-/?=
+	=?utf-8?q?7PW8=60?=<n`.yipecolK{0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-References: <1210114813.1721.3.camel@thinkpad.homenetwork>
-	<ca0f59980805070331k253e4654la3e85d7c888852c1@mail.gmail.com>
-	<1210189669.2210.0.camel@thinkpad.homenetwork>
-	<ca0f59980805071335s4e15dbd3k3936c5dbfed72deb@mail.gmail.com>
-	<20080509125624.GD3705@thorin>
+Message-Id: <200805091213.27785.isaacmarcos100010@gmail.com>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: grub2 and efi-1.x
+Subject: Re: grub-probe gets a segfault
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,31 +60,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 May 2008 13:24:51 -0000
+X-List-Received-Date: Fri, 09 May 2008 16:43:40 -0000
 
-On Fri, May 9, 2008 at 8:56 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Thu, May 08, 2008 at 04:35:35AM +0800, Bean wrote:
->> On Thu, May 8, 2008 at 3:47 AM, Peter Weber <peterle@hottemptation.org> wrote:
->> > refit is just an interface and not an "bootloader", it need always
->> >  grub/lilo (legcay-bios) or elilo (efi) as far as i know
->>
->> I mean you should use refit + grub/lilo (legcay-bios) to load your
->> system.
+El Friday 09 May 2008 08:32:01 Robert Millan escribi=C3=B3:
+> On Thu, May 08, 2008 at 06:15:27PM -0400, Pavel Roskin wrote:
+> > On Thu, 2008-05-08 at 11:53 -0430, Isaac M. Marcos wrote:
+> > > Does:
+> > > # grub-probe -t device /
+> > > involve anything Debian specific ????????
+> >
+> > It was a generic recommendation.  But if grub-probe was compiled by
+> > Debian, it's Debian specific in a certain sense.
 >
-> So refit is actually an equivalent of bootcamp?
+> I don't think there's any change in Debian affecting this area.  But anyw=
+ay
+> I recommend that you follow Pavel's advice and run it from CVS directly.
 
-No, but refit is capable of booting legacy system (perhaps using efi
-service), and have a pretty nice interface.Refit is quite smart in
-finding efi image as well, you can just put them in the root or
-/efi/xxx/ directory and they will show up in the boot menu
-automatically.
+Yes, i will, but it would have to wait a bit. There are other things to do.
 
-However, since refit 0.10, it uses multi arch efi image containing
-i386 and x86_64. I have tried the efi image created by grub and they
-don't boot at all (neither does refit 0.9 and previous), it seems
-apple have changed the firmware to support this structure only.
+> > I cannot reproduce the crash, even on a Fedora installed on a LVM
+> > volume.
+>
+> Neither could I :-(
 
--- 
-Bean
+It does not happen in other two AMD64 machines here!!
+Only on this one.
+
+> > > Good, next step?
+>
+> I'm thinking that perhaps we can check the offset values against the boun=
+ds
+> of the structure we have allocated, and abort if they miss.  We need to do
+> this anyway to support broken PVs, but I don't know if this is hiding a b=
+ug
+> in our code somewhere else.
+
+Could you hold your idea for a little time? Thanks.
+
+=2D-=20
+Isaac M. Marcos
 
 
