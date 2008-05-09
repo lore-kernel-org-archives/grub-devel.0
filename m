@@ -1,36 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JuRzB-0004L2-Bx
-	for mharc-grub-devel@gnu.org; Fri, 09 May 2008 08:46:05 -0400
+	id 1JuS5V-0006S1-7f
+	for mharc-grub-devel@gnu.org; Fri, 09 May 2008 08:52:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JuRz9-0004JP-BR
-	for grub-devel@gnu.org; Fri, 09 May 2008 08:46:03 -0400
+	id 1JuS5S-0006QI-KO
+	for grub-devel@gnu.org; Fri, 09 May 2008 08:52:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JuRz7-0004Ib-Mm
-	for grub-devel@gnu.org; Fri, 09 May 2008 08:46:02 -0400
-Received: from [199.232.76.173] (port=44350 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JuRz7-0004IT-CK
-	for grub-devel@gnu.org; Fri, 09 May 2008 08:46:01 -0400
-Received: from aybabtu.com ([69.60.117.155]:36767)
+	id 1JuS5Q-0006Pr-8N
+	for grub-devel@gnu.org; Fri, 09 May 2008 08:52:33 -0400
+Received: from [199.232.76.173] (port=56220 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JuS5P-0006Pk-JB
+	for grub-devel@gnu.org; Fri, 09 May 2008 08:52:31 -0400
+Received: from aybabtu.com ([69.60.117.155]:55746)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JuRz7-0004CV-AE
-	for grub-devel@gnu.org; Fri, 09 May 2008 08:46:01 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JuS5P-0005B1-FS
+	for grub-devel@gnu.org; Fri, 09 May 2008 08:52:31 -0400
 Received: from [192.168.10.6] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JuRz4-0001qE-35
-	for grub-devel@gnu.org; Fri, 09 May 2008 14:46:00 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JuS5M-0001qm-Hn
+	for grub-devel@gnu.org; Fri, 09 May 2008 14:52:30 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1JuRyE-0004Z3-IV
-	for grub-devel@gnu.org; Fri, 09 May 2008 14:45:06 +0200
-Date: Fri, 9 May 2008 14:45:06 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1JuS4e-0008Hz-Gg
+	for grub-devel@gnu.org; Fri, 09 May 2008 14:51:44 +0200
+Date: Fri, 9 May 2008 14:51:44 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080509124506.GA3705@thorin>
-References: <47473879.1020004@t-online.de> <4822142F.1040505@t-online.de>
+Message-ID: <20080509125144.GB3705@thorin>
+References: <4807AA02.1020909@mail.berlios.de> <20080418132858.GH29226@thorin>
+	<480A02F3.7000504@mail.berlios.de>
+	<20080420100713.GA16764@thorin> <1208773866.29071.11.camel@dv>
+	<20080506151800.GA25697@thorin> <1210088628.2796.14.camel@dv>
+	<20080507130307.GD16492@thorin> <1210180970.2321.17.camel@dv>
+	<ca0f59980805071039oe1c098ao9048ec39e1e22e19@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4822142F.1040505@t-online.de>
+In-Reply-To: <ca0f59980805071039oe1c098ao9048ec39e1e22e19@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -38,7 +43,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] biosdisk, getroot for Cygwin
+Subject: Re: retiring device.map
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,64 +56,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 May 2008 12:46:03 -0000
+X-List-Received-Date: Fri, 09 May 2008 12:52:35 -0000
 
-On Wed, May 07, 2008 at 10:42:23PM +0200, Christian Franke wrote:
-> +
-> +  /* Check signature.  */
-> +  if (!(buf[0x1fe] == 0x55 && buf[0x1ff] == 0xaa))
-> +    return ~0;
-> +
-> +  /* Serial number offset depends on boot sector type.  */
-> +  if (mbr)
-> +    n = 0x1b8;
-> +  else if (memcmp (buf + 0x03, "NTFS", 4) == 0)
-> +    n = 0x048;
-> +  else if (memcmp (buf + 0x52, "FAT32", 5) == 0)
-> +    n = 0x043;
-> +  else if (memcmp (buf + 0x36, "FAT", 3) == 0)
-> +    n = 0x027;
+On Thu, May 08, 2008 at 01:39:47AM +0800, Bean wrote:
+> 
+> Yes, UUID can be useful, it's better to add it to grub2.
+> 
+> UUID itself is quite easy to get, but the question is how to integrate
+> it with the existing disk layer. I'm thinking of the following three
+> implementation:
+> 
+> 1, Add a function pointer to fs structure to retrieve UUID, just like label.
+> 2. Add a data pointer to the disk structure, the fs driver allocated
+> memory when it found UUID.
+> 3. Use a separate module to handle UUID. fs driver that found UUID can
+> add disk to uuid mapping using exported service.
+> 
+> Would someone comment on the ideas ?
 
-Did you consider using a struct here?
+I'm not completely filled on the basics of UUID.  The location of this
+information is defined by the filesystem implementation, right?
 
-> +  /* Cygwin returns the partition serial number in stat.st_dev.
-> +     This is never identical to the device number of the emulated
-> +     /dev/sdXN device, so above find_root_device () does not work.
-> +     Search the partion with the same serial in boot sector instead.  */
-> +  char devpath[sizeof ("/dev/sda15") + 13];
+In that case, I'd suggest a function to fetch it from grub_fs rather than
+a location where it's always copied to.  This allows filesystems that don't
+implement it to leave a NULL in it, and doesn't force GRUB to process it
+every time (saving time when loading filesystems where UUID isn't going to
+be used).
 
-Where does this 13 come from?  Would be nice to make it explicit (e.g.
-sizeof(something) or so).
+Then search.mod could simply do:
 
-> +#ifndef __CYGWIN__
->  #ifdef __linux__
->    /* We first try to find the device in the /dev/mapper directory.  If
->       we don't do this, we get useless device names like /dev/dm-0 for
-> @@ -242,12 +373,19 @@ grub_guess_root_device (const char *dir)
->        os_dev = find_root_device ("/dev", st.st_dev);
->      }
->  
-> +#else
-> +  /* Cygwin specific function.  */
-> +  os_dev = find_cygwin_root_device (dir, st.st_dev);
-> +
-> +#endif /* __CYGWIN__ */
+  if (fs->get_uuid)
+    my_uuid = fs->get_uuid ();
 
-The logic here seems a bit over-complicated.  Surely whenever you have __linux__
-you don't have __CYGWIN__.  Are you sure it can't be simplified?
-
-> +#ifndef __CYGWIN__
->    /* Check for LVM.  */
->    if (!strncmp (os_dev, "/dev/mapper/", 12))
->      return GRUB_DEV_ABSTRACTION_LVM;
-> @@ -255,6 +393,7 @@ grub_util_get_dev_abstraction (const char *os_dev)
->    /* Check for RAID.  */
->    if (!strncmp (os_dev, "/dev/md", 7))
->      return GRUB_DEV_ABSTRACTION_RAID;
-> +#endif /* !__CYGWIN__ */
-
-I think what we're missing here is "ifdef __linux__" since both LVM and
-dmRAID are Linux-specific.
+would that be enough?
 
 -- 
 Robert Millan
