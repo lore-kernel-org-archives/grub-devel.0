@@ -1,46 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1Jv4Ds-0000ym-7z
-	for mharc-grub-devel@gnu.org; Sun, 11 May 2008 01:35:48 -0400
+	id 1Jv7zF-0003GV-5u
+	for mharc-grub-devel@gnu.org; Sun, 11 May 2008 05:36:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1Jv4Dq-0000yZ-Tv
-	for grub-devel@gnu.org; Sun, 11 May 2008 01:35:46 -0400
+	id 1Jv7zC-0003GP-SC
+	for grub-devel@gnu.org; Sun, 11 May 2008 05:36:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1Jv4Dq-0000yN-BB
-	for grub-devel@gnu.org; Sun, 11 May 2008 01:35:46 -0400
-Received: from [199.232.76.173] (port=53480 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1Jv4Dq-0000yK-7V
-	for grub-devel@gnu.org; Sun, 11 May 2008 01:35:46 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:20895)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1Jv4Dp-00007J-PT
-	for grub-devel@gnu.org; Sun, 11 May 2008 01:35:46 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 11 May 2008 01:35:44 -0400
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id AE68D619058
-	for <grub-devel@gnu.org>; Sun, 11 May 2008 01:35:43 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1Jv7zB-0003GD-8c
+	for grub-devel@gnu.org; Sun, 11 May 2008 05:36:54 -0400
+Received: from [199.232.76.173] (port=56365 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1Jv7zA-0003GA-WC
+	for grub-devel@gnu.org; Sun, 11 May 2008 05:36:53 -0400
+Received: from mtaout01-winn.ispmail.ntl.com ([81.103.221.47]:12369)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <ijc@hellion.org.uk>) id 1Jv7zA-0000Xa-Ii
+	for grub-devel@gnu.org; Sun, 11 May 2008 05:36:52 -0400
+Received: from aamtaout01-winn.ispmail.ntl.com ([81.103.221.35])
+	by mtaout01-winn.ispmail.ntl.com with ESMTP id
+	<20080511094019.HMLH14647.mtaout01-winn.ispmail.ntl.com@aamtaout01-winn.ispmail.ntl.com>;
+	Sun, 11 May 2008 10:40:19 +0100
+Received: from hopkins.hellion.org.uk ([81.102.157.50])
+	by aamtaout01-winn.ispmail.ntl.com with ESMTP id
+	<20080511094132.WFBO219.aamtaout01-winn.ispmail.ntl.com@hopkins.hellion.org.uk>;
+	Sun, 11 May 2008 10:41:32 +0100
+Received: from azathoth.hellion.org.uk ([192.168.1.5])
+	by hopkins.hellion.org.uk with esmtp (Exim 4.63)
+	(envelope-from <ijc@hellion.org.uk>)
+	id 1Jv7yw-0003NP-G7; Sun, 11 May 2008 10:36:44 +0100
+From: Ian Campbell <ijc@hellion.org.uk>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1210420988.14928.10.camel@localhost.localdomain>
-References: <1209065321.2063.8.camel@localhost.localdomain>
-	<1210087760.30746.44.camel@zakaz.uk.xensource.com>
-	<1210109603.20736.14.camel@dv> <20080507124326.GA16492@thorin>
-	<1210181595.2321.22.camel@dv>
-	<1210186300.18090.16.camel@localhost.localdomain>
-	<1210193368.17396.7.camel@dv>
-	<1210194461.18090.61.camel@localhost.localdomain>
-	<20080509125333.GC3705@thorin>
-	<1210420988.14928.10.camel@localhost.localdomain>
-Content-Type: text/plain
-Date: Sun, 11 May 2008 01:35:42 -0400
-Message-Id: <1210484142.31198.59.camel@dv>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-hii4XUKLAij5qTi0XHvK"
+Date: Sun, 11 May 2008 10:36:38 +0100
+Message-Id: <1210498598.14928.36.camel@localhost.localdomain>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Please support installation on Xen virtual block devices
+X-Mailer: Evolution 2.22.1.1 
+X-SA-Exim-Connect-IP: 192.168.1.5
+X-SA-Exim-Mail-From: ijc@hellion.org.uk
+X-SA-Exim-Version: 4.2.1 (built Tue, 09 Jan 2007 17:23:22 +0000)
+X-SA-Exim-Scanned: Yes (on hopkins.hellion.org.uk)
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Cc: Robert Millan <rmh@aybabtu.com>
+Subject: Behaviour of update-grub when Xen enabled kernels are installed.
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,37 +54,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 May 2008 05:35:47 -0000
+X-List-Received-Date: Sun, 11 May 2008 09:36:55 -0000
 
-On Sat, 2008-05-10 at 13:03 +0100, Ian Campbell wrote:
-> On Fri, 2008-05-09 at 14:53 +0200, Robert Millan wrote:
-> > If you want to test the full functionality, try using grub-probe to convert
-> > /dev/xvda1 to a grub drive (this checks GRUB knows how to count partitions
-> > in Xen devices).
-> 
-> I get these results:
->         d-i:~# grub-probe -t drive /
->         (hd0,1)
->         d-i:~# grub-probe -t drive -d /dev/xvda
->         (hd0)
->         d-i:~# grub-probe -t drive -d /dev/xvda1
->         (hd0,1)
->         
-> Seems correct to me, right?
 
-Actually, linux_find_partition() does something different - it converts
-an offset on the disk to a partition in Linux notation.
+--=-hii4XUKLAij5qTi0XHvK
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-I understand that linux_find_partition() is only used for cache
-synchronization.  It may fail in more subtle ways.  And it looks like
-support for other devices, such as /dev/i2o, is also missing.
+Hi all,
 
-Perhaps linux_find_partition() should default to adding the bare number
-(format="%d") and only specifically handle the cases where something
-different is needed.
+The version of update-grub in Debian's grub-legacy packages[0] has an
+interesting feature where it attempts to detect when I kernel is
+compiled for Xen and chooses to include it in the menu depending on
+whether it is running inside a Xen guest domain or not[1].
 
--- 
-Regards,
-Pavel Roskin
+As described at [2] this behaviour has been broken by the latest kernels
+which due to the paravirt_ops (CONFIG_PARAVIRT) framework which means
+that these kernels are now bootable both native and as a Xen guest
+domain.
+
+Robert asked me to bring the issue here and to ask the question of
+whether or not this behaviour would be welcomed as a patch to grub 2.
+
+Personally I am not a fan of this behaviour since it causes the wrong
+thing to occur in several circumstances, i.e. installing into a chroot
+or switching back and forth between fully- and para-virtualised
+operation and as time moves on CONFIG_PARAVIRT will become the norm and
+the behaviour less necessary in general. What is the opinion of the grub
+2 devs?
+
+Cheers,
+Ian.
+[0] For those not familiar with Xen the classical Xen kernels cannot be
+run on bare metal so there is an argument that it makes little sense to
+include them in the menu for the control domain, conversely including a
+native kernel in the menu for a guest domain is not terribly useful
+either. CONFIG_PARAVIRT (2.6.22+) changes this and such kernel is now
+bootable on native and under Xen.
+[1]
+http://svn.debian.org/viewsvn/pkg-grub/grub/trunk/debian/update-grub?view=
+=3Dauto
+[2]
+http://lists.alioth.debian.org/pipermail/pkg-grub-devel/2008-April/004701.h=
+tml http://lists.alioth.debian.org/pipermail/pkg-grub-devel/2008-May/004821=
+.html
+
+
+--=20
+Ian Campbell
+
+Waste not fresh tears over old griefs.
+		-- Euripides
+
+--=-hii4XUKLAij5qTi0XHvK
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: This is a digitally signed message part
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQBIJr4mM0+0qS9rzVkRAiaDAJ9HpEFMLBbdP0XfuNkgiha7HTw08ACdFneG
+Q2Y495GoZQQs9PVbakE5VS4=
+=s49N
+-----END PGP SIGNATURE-----
+
+--=-hii4XUKLAij5qTi0XHvK--
+
 
 
