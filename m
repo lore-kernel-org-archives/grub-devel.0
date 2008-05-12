@@ -1,41 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JvIiz-0003Vs-FX
-	for mharc-grub-devel@gnu.org; Sun, 11 May 2008 17:04:53 -0400
+	id 1JvM00-0002rc-Bc
+	for mharc-grub-devel@gnu.org; Sun, 11 May 2008 20:34:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JvIiy-0003Vn-Hd
-	for grub-devel@gnu.org; Sun, 11 May 2008 17:04:52 -0400
+	id 1JvLzy-0002qu-Dc
+	for grub-devel@gnu.org; Sun, 11 May 2008 20:34:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JvIix-0003VT-Sf
-	for grub-devel@gnu.org; Sun, 11 May 2008 17:04:52 -0400
-Received: from [199.232.76.173] (port=44688 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JvIix-0003VQ-MW
-	for grub-devel@gnu.org; Sun, 11 May 2008 17:04:51 -0400
-Received: from mailout06.t-online.de ([194.25.134.19]:33535)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1JvIix-0000Xf-5s
-	for grub-devel@gnu.org; Sun, 11 May 2008 17:04:51 -0400
-Received: from fwd35.aul.t-online.de by mailout06.sul.t-online.de with smtp 
-	id 1JvIis-0002dY-00; Sun, 11 May 2008 23:04:46 +0200
-Received: from [10.3.2.2]
-	(S+CuI4ZHwhkSXN7NRgbtW5TMrKBbBconEPAeBKMplqttMCUayRu9XQfEascNOUEQmb@[217.235.254.246])
-	by fwd35.aul.t-online.de
-	with esmtp id 1JvIik-0yVaF60; Sun, 11 May 2008 23:04:38 +0200
-Message-ID: <48275F67.8050408@t-online.de>
-Date: Sun, 11 May 2008 23:04:39 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
-MIME-Version: 1.0
+	id 1JvLzx-0002qc-3h
+	for grub-devel@gnu.org; Sun, 11 May 2008 20:34:38 -0400
+Received: from [199.232.76.173] (port=47215 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JvLzw-0002qZ-NZ
+	for grub-devel@gnu.org; Sun, 11 May 2008 20:34:36 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:9548)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1JvLzw-0008Rf-5I
+	for grub-devel@gnu.org; Sun, 11 May 2008 20:34:36 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 11 May 2008 20:34:34 -0400
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 64AAF619058
+	for <grub-devel@gnu.org>; Sun, 11 May 2008 20:34:34 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <47473879.1020004@t-online.de> <4822142F.1040505@t-online.de>
-	<20080509124506.GA3705@thorin> <48248ABA.5010704@t-online.de>
-In-Reply-To: <48248ABA.5010704@t-online.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain
+Date: Sun, 11 May 2008 20:34:33 -0400
+Message-Id: <1210552473.24691.18.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
 Content-Transfer-Encoding: 7bit
-X-ID: S+CuI4ZHwhkSXN7NRgbtW5TMrKBbBconEPAeBKMplqttMCUayRu9XQfEascNOUEQmb
-X-TOI-MSGID: 328c5d06-28b2-4af6-a9d2-8c1fb0989ecf
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] biosdisk, getroot for Cygwin
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH RFC] Simplifying linux_find_partition()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,89 +43,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 May 2008 21:04:52 -0000
+X-List-Received-Date: Mon, 12 May 2008 00:34:38 -0000
 
-Christian Franke wrote:
-> Robert Millan wrote:
->> On Wed, May 07, 2008 at 10:42:23PM +0200, Christian Franke wrote:
->>> +#ifndef __CYGWIN__
->>>  #ifdef __linux__
->>>    /* We first try to find the device in the /dev/mapper directory.  If
->>>       we don't do this, we get useless device names like /dev/dm-0 for
->>> @@ -242,12 +373,19 @@ grub_guess_root_device (const char *dir)
->>>        os_dev = find_root_device ("/dev", st.st_dev);
->>>      }
->>>  
->>> +#else
->>> +  /* Cygwin specific function.  */
->>> +  os_dev = find_cygwin_root_device (dir, st.st_dev);
->>> +
->>> +#endif /* __CYGWIN__ */
->>>     
->>
->> The logic here seems a bit over-complicated.  Surely whenever you 
->> have __linux__
->> you don't have __CYGWIN__.  Are you sure it can't be simplified?
->>
->>   
->
-> An alternative would be to move the #ifndef __CYGWIN__ behind the 
-> #ifdef __linux__ block:
->
-> #ifdef __linux__
-> ...
->  os_dev = find_root_device ("/dev/mapper", st.st_dev);
-> ...
->  if (! os_dev)
-> #endif
-> #ifndef __CYGWIN__
->    {
->      /* This might be truly slow, but is there any better way?  */
->      os_dev = find_root_device ("/dev", st.st_dev);
->    }
->
-> #else /* __CYGWIN__ */
->  /* Cygwin specific function.  */
->  os_dev = find_cygwin_root_device (dir, st.st_dev);
->
-> #endif /* __CYGWIN__ */
->
->
-> I'm not sure whether this would be more readable.
->
+Hello!
+
+linux_find_partition() is used to make it possible to access partitions
+using the native OS devices for the partitions, rather than the device
+for the whole drive.
+
+As new devices are supported by GRUB, linux_find_partition() should be
+updated to support them, but this is not always done.  The reason is
+that the problem is not obvious and doesn't prevent the basic
+functionality.
+
+This patch simplifies the code and makes it handle all devices supported
+by Linux, perhaps even all devices that will be supported.
+
+I'm assuming that linux_find_partition() is only called for whole
+drives, not for partitions, so the code doesn't need to strip anything
+from the device name.  We only need to strip "disc" from devfs names.
+
+Also, I checked devices.txt from Linux, and I see a simple pattern
+there.  If the device ends in a number, the partitions are made by
+adding "p" and the number.  Otherwise, only the number is added.
+
+ChangeLog:
+
+	* util/biosdisk.c (linux_find_partition): Don't try to handle
+	anything but whole drives.  Simplify logic.  Add "p%d" after
+	numbers and "%d" after other characters.
 
 
-Probably more readable and extensible - Use early returns:
+diff --git a/util/biosdisk.c b/util/biosdisk.c
+index fcf01a4..7079a97 100644
+--- a/util/biosdisk.c
++++ b/util/biosdisk.c
+@@ -226,40 +226,16 @@ linux_find_partition (char *dev, unsigned long sector)
+       p = real_dev + len - 4;
+       format = "part%d";
+     }
+-  else if ((strncmp (real_dev + 5, "hd", 2) == 0
+-	    || strncmp (real_dev + 5, "vd", 2) == 0
+-	    || strncmp (real_dev + 5, "sd", 2) == 0)
+-	   && real_dev[7] >= 'a' && real_dev[7] <= 'z')
++  else if (real_dev[len - 1] >= '0' && real_dev[len - 1] <= '9')
+     {
+-      p = real_dev + 8;
+-      format = "%d";
+-    }
+-  else if (strncmp (real_dev + 5, "rd/c", 4) == 0)	/* dac960 */
+-    {
+-      p = strchr (real_dev + 9, 'd');
+-      if (! p)
+-	return 0;
+-
+-      p++;
+-      while (*p && isdigit (*p))
+-	p++;
+-
++      p = real_dev + len;
+       format = "p%d";
+     }
+-  else if (strncmp (real_dev + 5, "cciss/c", sizeof("cciss/c")-1) == 0)
++  else
+     {
+-      p = strchr (real_dev + 5 + sizeof("cciss/c")-1, 'd');
+-      if (! p)
+-	return 0;
+-
+-      p++;
+-      while (*p && isdigit (*p))
+-	p++;
+-
+-      format = "p%d";
++      p = real_dev + len;
++      format = "%d";
+     }
+-  else
+-    return 0;
+ 
+   for (i = 1; i < 10000; i++)
+     {
 
-#ifdef __linux__
-  /* We first try to find the device in the /dev/mapper directory.  If
-     we don't do this, we get useless device names like /dev/dm-0 for
-     LVM.  */
-  os_dev = find_root_device ("/dev/mapper", st.st_dev);
-  if (os_dev)
-    return os_dev;
 
-  /* The same applies to /dev/evms directory (for EVMS volumes).  */
-  os_dev = find_root_device ("/dev/evms", st.st_dev);
-  if (os_dev)
-    return os_dev;
-#endif /* __linux__ */
-
-#ifndef __CYGWIN__
-  /* This might be truly slow, but is there any better way?  */
-  os_dev = find_root_device ("/dev", st.st_dev);
-
-#else /* __CYGWIN__ */
-  /* Cygwin specific function.  */
-  os_dev = find_cygwin_root_device (dir, st.st_dev);
-
-#endif /* __CYGWIN__ */
-
-  return os_dev;
-}
-
-
-Christian
-
+-- 
+Regards,
+Pavel Roskin
 
 
