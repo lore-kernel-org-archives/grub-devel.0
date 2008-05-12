@@ -1,55 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JvYph-0001Fn-Rj
-	for mharc-grub-devel@gnu.org; Mon, 12 May 2008 10:16:53 -0400
+	id 1JvZuo-0007nK-U7
+	for mharc-grub-devel@gnu.org; Mon, 12 May 2008 11:26:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JvYpf-0001E1-Uu
-	for grub-devel@gnu.org; Mon, 12 May 2008 10:16:51 -0400
+	id 1JvZum-0007me-U4
+	for grub-devel@gnu.org; Mon, 12 May 2008 11:26:12 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JvYpe-0001C2-Dj
-	for grub-devel@gnu.org; Mon, 12 May 2008 10:16:51 -0400
-Received: from [199.232.76.173] (port=38676 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JvYpe-0001Bw-Bd
-	for grub-devel@gnu.org; Mon, 12 May 2008 10:16:50 -0400
-Received: from an-out-0708.google.com ([209.85.132.248]:10003)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <isaacmarcos100010@gmail.com>) id 1JvYpd-0005lu-Cy
-	for grub-devel@gnu.org; Mon, 12 May 2008 10:16:49 -0400
-Received: by an-out-0708.google.com with SMTP id c38so452886ana.84
-	for <grub-devel@gnu.org>; Mon, 12 May 2008 07:16:49 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:from:to:subject:date:user-agent:cc:references:in-reply-to:x-face:mime-version:content-type:content-transfer-encoding:content-disposition:message-id;
-	bh=fFzl9eLa3YZjMlfvAUETn5YjhAGx9evlo0tC6/Wa+0o=;
-	b=ALwQ1zGm2J2dSiLYGCurcXdecVx3g2ka3M+pHdNmsgoqtPEVQwU/sH2qJ9idI4IjRi8umgmWLylvlQ/k1lJdLycup0NwdaWAV0i3fjYbIkXVEUakC7S9E546hl9i51KfhAJl0uDBbsbGGJV3dNxSAp6ErUQqH42sac2w/dx5V1U=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=from:to:subject:date:user-agent:cc:references:in-reply-to:x-face:mime-version:content-type:content-transfer-encoding:content-disposition:message-id;
-	b=hKgT8tyNpEjos/YKWvUaG6fnEjB9LkY/foRIFtR/yYZv1qcjF7WcoX0eNHttxK9ffU6EpSYS4NA5/wUsMcrDfkexeup1K3knhf0BlZV9ymVwAo9s6EHe2PP3VQEBfY6JCPFHImtaksZopkx5qilNVczJv+OoHi6RzJKh9d40XlQ=
-Received: by 10.100.37.20 with SMTP id k20mr8229523ank.5.1210601808897;
-	Mon, 12 May 2008 07:16:48 -0700 (PDT)
-Received: from dsktop01.iafcg.loc ( [190.75.165.30])
-	by mx.google.com with ESMTPS id d21sm13482689and.0.2008.05.12.07.16.46
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 12 May 2008 07:16:48 -0700 (PDT)
-From: "Isaac M. Marcos" <isaacmarcos100010@gmail.com>
-To: grub-devel@gnu.org
-Date: Mon, 12 May 2008 09:46:42 -0430
-User-Agent: KMail/1.9.9
-References: <200805080454.54578.isaacmarcos100010@gmail.com>
-	<200805081153.24513.isaacmarcos100010@gmail.com>
-	<1210284927.9311.9.camel@dv>
-In-Reply-To: <1210284927.9311.9.camel@dv>
-X-Face: x-y\t15800Zgk#"~:Drp1}fo=N%pB*F8(J'>p}vH!s^cOfk.OkJcPPD#tY{V}N3:"-2Y>=?utf-8?q?B=0A=09RudWYi=5BV?=(q[woD:$pX],WnaV2Pp"&mBYiTK3g}RJsiBF<mI:j:.411!]GX-#ZsM"(=?utf-8?q?n=5CdLM=0A=09=3FR=7CJ+A?="=+~22>y3IGy'H<B92"bv+8SdP(jBt!1'eS/(w9]R",U0SZL"N1jn\^}68bmX(=?utf-8?q?Fq=0A=09?="IrCdS*|mA1vM>+&N,g0%lZ5;
-	$Ows7Zyv1D2r8s=]C=]6QHY=YyEr\;
-	1=F4C76~*(=?utf-8?q?2l=7B9=23=0A=09Z=5Db1dNIHPtCCvypAZi-0=5D=25kTcGn=27x8A=5C=5F-/?=
-	=?utf-8?q?7PW8=60?=<n`.yipecolK{0
+	id 1JvZuk-0007lk-8H
+	for grub-devel@gnu.org; Mon, 12 May 2008 11:26:11 -0400
+Received: from [199.232.76.173] (port=53588 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JvZuk-0007lh-4j
+	for grub-devel@gnu.org; Mon, 12 May 2008 11:26:10 -0400
+Received: from aybabtu.com ([69.60.117.155]:54926)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1JvZuj-0005xU-SS
+	for grub-devel@gnu.org; Mon, 12 May 2008 11:26:10 -0400
+Received: from [192.168.10.6] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1JvZuh-0000Xq-Dt
+	for grub-devel@gnu.org; Mon, 12 May 2008 17:26:07 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1JvZu3-0000aa-UE
+	for grub-devel@gnu.org; Mon, 12 May 2008 17:25:28 +0200
+Date: Mon, 12 May 2008 17:25:27 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080512152527.GA1841@thorin>
+References: <47473879.1020004@t-online.de> <4822142F.1040505@t-online.de>
+	<20080509124506.GA3705@thorin> <48248ABA.5010704@t-online.de>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Message-Id: <200805120946.44036.isaacmarcos100010@gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Cc: Pavel Roskin <proski@gnu.org>
-Subject: Re: grub-probe gets a segfault
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <48248ABA.5010704@t-online.de>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] biosdisk, getroot for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,68 +52,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 12 May 2008 14:16:52 -0000
+X-List-Received-Date: Mon, 12 May 2008 15:26:13 -0000
 
-On Thursday 08 May 2008 17:45:27 Pavel Roskin wrote:
-> On Thu, 2008-05-08 at 11:53 -0430, Isaac M. Marcos wrote:
-> > >  Try the CVS version.  Try debugging the codedump.
+On Fri, May 09, 2008 at 07:32:42PM +0200, Christian Franke wrote:
+> >>+  char devpath[sizeof ("/dev/sda15") + 13];
+> >>    
 > >
+> >Where does this 13 come from?  Would be nice to make it explicit (e.g.
+> >sizeof(something) or so).
+> 
+> 13 "paranoia" bytes added to the required size :-)
 
-Done, same segfault.
+A comment saying that would be nice.
 
-> As for debugging, I see you have found something already.
+On Sun, May 11, 2008 at 11:04:39PM +0200, Christian Franke wrote:
 >
-> > Good, next step?
+> Probably more readable and extensible - Use early returns:
+
+Yeah I like that better too.
+
+> #ifndef __CYGWIN__
+>  /* This might be truly slow, but is there any better way?  */
+>  os_dev = find_root_device ("/dev", st.st_dev);
 >
-> Try the version from CVS.  Describe the problem in a concise way, so
-> that nobody has to go through the whole discussion in the Debian bug
-> tracker.  Try using grub-probe on paths that are not on LVM (like a
-> mounted floppy or a flash drive).
+> #else /* __CYGWIN__ */
+>  /* Cygwin specific function.  */
+>  os_dev = find_cygwin_root_device (dir, st.st_dev);
+>
+> #endif /* __CYGWIN__ */
 
-Neither" /" or "/boot" are in a LVM partition!!!!!!!!!
+I'd suggest removing the double-negation here;  it looks more readable
+with "#ifdef / #else" IMHO (and is easier to add more OS-specific checks
+like "#if defined(__CYGWIN__) / #elif defined(...) / #else".
 
-cvs version=20
-# ./grub-probe -t device /
-	Violaci=C3=B3n de segmento
-# ./grub-probe -t device /boot
-	Violaci=C3=B3n de segmento
-# ./grub-probe -t device /dev/cdrom		# cd
-	Violaci=C3=B3n de segmento
-# ./grub-probe -t device /fd0				# floppy
-	Violaci=C3=B3n de segmento
-# ./grub-probe -t device dvd				# dvd
-	Violaci=C3=B3n de segmento
-# ./grub-probe -t device /dev/	sdg1			# USB pen drive
-	Violaci=C3=B3n de segmento
-# ./grub-probe help						# ?? anything
-	Violaci=C3=B3n de segmento
-# ./grub-probe -help
-	Works
-# ./grub-probe --help
-	Works
+-- 
+Robert Millan
 
-system version
-# grub-probe -t device /
-	Violaci=C3=B3n de segmento
-# grub-probe -t device /boot
-	Violaci=C3=B3n de segmento
-# grub-probe help						# ?? again
-	Violaci=C3=B3n de segmento
-# grub-probe -help
-	Works ok!
-
-Same commands tested on two other machines (one with lvm's one without)
-All commands don't segfault on the system version (not cvs).
-
-Could you make anything out of this?
-Does this help in any way?
-
-=2D-=20
-Isaac M. Marcos
-GPG key 0xC9045C1B
-5633 ECAF 44B1 8A5D 9371 DCDA 4620 A016 C904 5C1B
-
-The only place success comes before work is in the dictionary.
-VINCE LOMBARDI
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What use is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
