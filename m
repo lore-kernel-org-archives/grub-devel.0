@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JyVWE-0001F2-HB
-	for mharc-grub-devel@gnu.org; Tue, 20 May 2008 13:20:58 -0400
+	id 1JyVvM-0002GN-JO
+	for mharc-grub-devel@gnu.org; Tue, 20 May 2008 13:46:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JyVWB-00019c-M0
-	for grub-devel@gnu.org; Tue, 20 May 2008 13:20:55 -0400
+	id 1JyVvL-0002G1-EA
+	for grub-devel@gnu.org; Tue, 20 May 2008 13:46:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JyVWA-00016J-2C
-	for grub-devel@gnu.org; Tue, 20 May 2008 13:20:55 -0400
-Received: from [199.232.76.173] (port=59295 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JyVW9-00015r-Pk
-	for grub-devel@gnu.org; Tue, 20 May 2008 13:20:53 -0400
-Received: from gateway16.websitewelcome.com ([69.56.233.8]:33656)
+	id 1JyVvJ-0002FG-Ur
+	for grub-devel@gnu.org; Tue, 20 May 2008 13:46:55 -0400
+Received: from [199.232.76.173] (port=33727 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JyVvJ-0002F2-Nd
+	for grub-devel@gnu.org; Tue, 20 May 2008 13:46:53 -0400
+Received: from gateway07.websitewelcome.com ([67.18.53.18]:35371)
 	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1JyVW9-0001HA-J2
-	for grub-devel@gnu.org; Tue, 20 May 2008 13:20:53 -0400
-Received: (qmail 4313 invoked from network); 20 May 2008 17:22:57 -0000
+	(envelope-from <colin@gibibit.com>) id 1JyVvJ-0008O0-EV
+	for grub-devel@gnu.org; Tue, 20 May 2008 13:46:53 -0400
+Received: (qmail 27576 invoked from network); 20 May 2008 17:52:34 -0000
 Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway16.websitewelcome.com with SMTP; 20 May 2008 17:22:57 -0000
-Received: from [146.187.134.203] (port=44287 helo=localhost)
+	by gateway07.websitewelcome.com with SMTP; 20 May 2008 17:52:34 -0000
+Received: from [146.187.134.203] (port=60682 helo=localhost)
 	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1JyVW4-000200-Uo
-	for grub-devel@gnu.org; Tue, 20 May 2008 12:20:49 -0500
-Date: Tue, 20 May 2008 10:20:47 -0700
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1JyVvF-00044T-U2
+	for grub-devel@gnu.org; Tue, 20 May 2008 12:46:50 -0500
+Date: Tue, 20 May 2008 10:46:46 -0700
 From: Colin D Bennett <colin@gibibit.com>
 To: grub-devel@gnu.org
-Message-ID: <20080520102047.23b0456e@gibibit.com>
-In-Reply-To: <483058D9.6060701@nic.fi>
+Message-ID: <20080520104646.18dfaf47@gibibit.com>
+In-Reply-To: <20080512093354.2770e1cf@gibibit.com>
 References: <20080512093354.2770e1cf@gibibit.com>
-	<483058D9.6060701@nic.fi>
 X-Mailer: Claws Mail 3.4.0 (GTK+ 2.12.9; i686-pc-linux-gnu)
 Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; boundary="Sig_/lAWebzjABU7wr97kkhAAq9F";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
 X-AntiAbuse: This header was added to track abuse,
 	please include it with any abuse report
 X-AntiAbuse: Primary Hostname - gator297.hostgator.com
@@ -52,74 +51,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 May 2008 17:20:55 -0000
+X-List-Received-Date: Tue, 20 May 2008 17:46:55 -0000
 
-On Sun, 18 May 2008 19:27:05 +0300
-Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi> wrote:
+--Sig_/lAWebzjABU7wr97kkhAAq9F
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-> Colin D Bennett wrote:
-> > I think that using the TSC (w/ RDTSC instruction) and calibrating it
-> > with a quick 2-3 RTC tick loop at startup might be the easiest
-> > option.
->=20
-> Hi Colin,
->=20
-> What kind of accuracy would you need?
->=20
-> I am just wondering if you just define function like:
->=20
-> grub_uint64_t
-> grub_timer_[nu]time(void);
->=20
-> This could return time in nanoseconds, or microseconds from epoch.
->=20
-> Then during grub init you would call some platform function to=20
-> initialize time (calibrate when using rdtsc), and set proper offset=20
-> value so you get correct time when asking for time. On every system
-> it would return time in this format, but granularity would be
-> different.
->=20
-> This could be:
->=20
-> void
-> grub_timer_init(void)
->=20
-> What do you think?
+On Mon, 12 May 2008 09:33:54 -0700
+Colin D Bennett <colin@gibibit.com> wrote:
 
-Vesa,
-It sounds good.  Actually, for the kind of the situations I am
-thinking of, high resolution timing is not required to be based on any
-absolute real time, so we would not necessarily need to base it on RTC
-time. Synchronizing it to RTC time would probably not be difficult, but
-I thought I would mention what my requirements will be.
+> I think that using the TSC (w/ RDTSC instruction) and calibrating it
+> with a quick 2-3 RTC tick loop at startup might be the easiest option.
 
-Here is the kind of situation I envision, in an event loop that handles
-accepting user input and updating the screen at regular intervals
-(possibly at 30 to 60 frames/sec, hence the need for higher resolution
-timers) to support the user interface:
+Just wondered if something like this would be a practical way to go:
 
- /* Event loop */
- grub_uint32_t nextframe_time =3D 0;
- grub_uint32_t now;
- while (1)
- {
-   now =3D grub_timer_utime();
-   if (now >=3D nextframe_time)
-   {
-     /* Schedule the next frame. */
-     nextframe_time =3D now + 1000000 / FRAMES_PER_SEC;
-     do_animation_step();
-   }
-   if (key_is_pressed())
-   {
-     /* Handle key presses... */
-   }
- }
+/*******************************************************************/
+/* How many ticks to use for calibration loop. (>=3D 1) */
+#define CALIBRATION_TICKS 2
 
-So all I care about is the value relative to other calls to
-grub_timer_utime() during a particular runtime of grub. It could start
-at 0 if that is easier, but either way is fine.
+/* Output: Number of TSC cycles per second. */
+grub_uint64_t tsc_cycles_per_second;
+
+void grub_timer_tsc_calibrate(void)
+{
+	/* Calibrate to real time (relative, not absolute). */
+	grub_uint64_t start_tsc;
+	grub_uint64_t end_tsc;
+	grub_uint32_t initial_tick;
+	grub_uint32_t start_tick;
+	grub_uint32_t end_tick;
+
+	/* Wait for the start of the next tick;
+	   we'll base out timing off this edge. */
+	initial_tick =3D grub_get_rtc();
+	do=20
+	{
+		start_tick =3D grub_get_rtc();
+	}
+	while (start_tick =3D=3D initial_tick);
+	start_tsc =3D rdtsc();
+
+	/* Wait for the start of the next tick.  This will
+	   be the end of the 1-tick period. */
+	do=20
+	{
+		end_tick =3D grub_get_rtc();
+	}
+	while (end_tick - start_tick < CALIBRATION_TICKS);
+	end_tsc =3D rdtsc();
+
+	tsc_cycles_per_second =3D=20
+		(end_tsc - start_tsc) / (end_tick - start_tick)=20
+		* GRUB_TICKS_PER_SEC;
+}
+/*******************************************************************/
+
 
 Colin
+
+--Sig_/lAWebzjABU7wr97kkhAAq9F
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
+
+iEYEARECAAYFAkgzDooACgkQokx8fzcGbYeR2wCgoQuq1V+3MXkunvhOny0kDuT9
+qH4Ani5j2ey2vEZ3Dzf5C1s9/oe/7Sn/
+=6FIv
+-----END PGP SIGNATURE-----
+
+--Sig_/lAWebzjABU7wr97kkhAAq9F--
 
 
