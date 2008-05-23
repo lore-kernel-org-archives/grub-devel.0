@@ -1,32 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JzViK-00010k-5J
-	for mharc-grub-devel@gnu.org; Fri, 23 May 2008 07:45:36 -0400
+	id 1JzVp0-0004Cz-T7
+	for mharc-grub-devel@gnu.org; Fri, 23 May 2008 07:52:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JzViI-0000zG-IG
-	for grub-devel@gnu.org; Fri, 23 May 2008 07:45:34 -0400
+	id 1JzVoz-0004C0-A2
+	for grub-devel@gnu.org; Fri, 23 May 2008 07:52:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JzViH-0000xk-Ig
-	for grub-devel@gnu.org; Fri, 23 May 2008 07:45:33 -0400
-Received: from [199.232.76.173] (port=33973 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JzViH-0000xV-Dr
-	for grub-devel@gnu.org; Fri, 23 May 2008 07:45:33 -0400
-Received: from smtp-vbr1.xs4all.nl ([194.109.24.21]:1248)
+	id 1JzVoy-0004Be-Cs
+	for grub-devel@gnu.org; Fri, 23 May 2008 07:52:28 -0400
+Received: from [199.232.76.173] (port=49798 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JzVoy-0004BT-43
+	for grub-devel@gnu.org; Fri, 23 May 2008 07:52:28 -0400
+Received: from smtp-vbr11.xs4all.nl ([194.109.24.31]:2064)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1JzViH-0004vh-04
-	for grub-devel@gnu.org; Fri, 23 May 2008 07:45:33 -0400
+	(envelope-from <mgerards@xs4all.nl>) id 1JzVox-0006SN-C6
+	for grub-devel@gnu.org; Fri, 23 May 2008 07:52:27 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr1.xs4all.nl (8.13.8/8.13.8) with ESMTP id m4NBjVp1096109
-	for <grub-devel@gnu.org>; Fri, 23 May 2008 13:45:31 +0200 (CEST)
+	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id m4NBqP7n032917
+	for <grub-devel@gnu.org>; Fri, 23 May 2008 13:52:26 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <20080512093354.2770e1cf@gibibit.com>
+	<20080520104646.18dfaf47@gibibit.com>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Fri, 23 May 2008 13:48:27 +0200
-In-Reply-To: <20080512093354.2770e1cf@gibibit.com> (Colin D. Bennett's message
-	of "Mon, 12 May 2008 09:33:54 -0700")
-Message-ID: <87fxs98cms.fsf@xs4all.nl>
+Date: Fri, 23 May 2008 13:55:21 +0200
+In-Reply-To: <20080520104646.18dfaf47@gibibit.com> (Colin D. Bennett's message
+	of "Tue, 20 May 2008 10:46:46 -0700")
+Message-ID: <87bq2x8cba.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
@@ -45,48 +46,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 May 2008 11:45:34 -0000
-
-Hi Colin,
+X-List-Received-Date: Fri, 23 May 2008 11:52:29 -0000
 
 Colin D Bennett <colin@gibibit.com> writes:
 
-> To implement a nice GUI with some animations, it will be important to
-> have a timer with a better resolution than 1/18 second (which appears
-> to be the current GRUB timer resolution on the PC).
-
-Such patch will me more than welcome.  We actually need this to get
-the ATA driver working on Coreboot.  Furthermore, there are many other
-things we will need this for.  I hope you can, when you have such a
-thing, can send in a patch for this?  This will avoid duplicate work
-because we really need this soon.
-
-I expect I will need this for USB as well.
-
-> What would be the best way to do this? Possibilities that I am aware of
-> are: 
->  * RDTSC instruction (must calibrate with RTC at startup?)
->  * HPET (complex to use?)
->  * RTC (can we set the timer interrupt rate to >18 Hz?)
+> On Mon, 12 May 2008 09:33:54 -0700
+> Colin D Bennett <colin@gibibit.com> wrote:
 >
-> Does anyone have any thoughts on these options?
+>> I think that using the TSC (w/ RDTSC instruction) and calibrating it
+>> with a quick 2-3 RTC tick loop at startup might be the easiest option.
 >
-> I think that using the TSC (w/ RDTSC instruction) and calibrating it
-> with a quick 2-3 RTC tick loop at startup might be the easiest option.
+> Just wondered if something like this would be a practical way to go:
 
-Only something that really returns a time seems like a good choise to
-me.  AFAIK RDTSC returns clock cycles that passed since the system was
-switched on.  This means that code will run faster on a processor with
-a higher clock speed.  Am I mistaken?
+Well, I only had a quick look and this might be a good way to measure
+the clock speed.  BTW, can you please make sure you use our coding
+style?  Are the 2-3 loops based on some calculations or only a guess?
 
-So I prefer something that can be used to wait a microsecond and not a
-certain amount of clock cycles.  Using the RTC seems a good choice,
-but we have to keep in mind the BIOS uses it as well.
-
-Isn't HPET only available on newer processors?
+There might be a problem with using this instruction.  Are clock
+cycles actually measured after using the "halt" instruction?  If not,
+the use of such instruction might not generally used in GRUB :-/
 
 --
 Marco
+
+
+
 
 
 
