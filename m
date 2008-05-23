@@ -1,46 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JzYGU-0000cV-Vz
-	for mharc-grub-devel@gnu.org; Fri, 23 May 2008 10:29:03 -0400
+	id 1JzdTx-0000FS-R2
+	for mharc-grub-devel@gnu.org; Fri, 23 May 2008 16:03:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JzYGR-0000bf-TW
-	for grub-devel@gnu.org; Fri, 23 May 2008 10:28:59 -0400
+	id 1JzdTw-0000FN-PV
+	for grub-devel@gnu.org; Fri, 23 May 2008 16:03:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JzYGR-0000bA-44
-	for grub-devel@gnu.org; Fri, 23 May 2008 10:28:59 -0400
-Received: from [199.232.76.173] (port=33858 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JzYGQ-0000b6-TK
-	for grub-devel@gnu.org; Fri, 23 May 2008 10:28:58 -0400
-Received: from gateway13.websitewelcome.com ([69.56.160.10]:58299)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1JzYGQ-0002kB-9n
-	for grub-devel@gnu.org; Fri, 23 May 2008 10:28:58 -0400
-Received: (qmail 2148 invoked from network); 23 May 2008 14:31:09 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway13.websitewelcome.com with SMTP; 23 May 2008 14:31:09 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:49658
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1JzYGL-0002rZ-01
-	for grub-devel@gnu.org; Fri, 23 May 2008 09:28:53 -0500
-Date: Fri, 23 May 2008 07:28:44 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20080523072844.3189b53a@gibibit.com>
-In-Reply-To: <87bq2x8cba.fsf@xs4all.nl>
-References: <20080512093354.2770e1cf@gibibit.com>
-	<20080520104646.18dfaf47@gibibit.com> <87bq2x8cba.fsf@xs4all.nl>
-X-Mailer: Claws Mail 3.4.0 (GTK+ 2.12.9; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/2FtfQXwfHvoZRynFTP.XEmq";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Higher resolution timers
+	id 1JzdTv-0000FA-CK
+	for grub-devel@gnu.org; Fri, 23 May 2008 16:03:16 -0400
+Received: from [199.232.76.173] (port=55414 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JzdTv-0000F7-7v
+	for grub-devel@gnu.org; Fri, 23 May 2008 16:03:15 -0400
+Received: from py-out-1112.google.com ([64.233.166.180]:34636)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <michael@gorven.za.net>) id 1JzdTu-0000VY-TS
+	for grub-devel@gnu.org; Fri, 23 May 2008 16:03:15 -0400
+Received: by py-out-1112.google.com with SMTP id p76so442754pyb.1
+	for <grub-devel@gnu.org>; Fri, 23 May 2008 13:03:12 -0700 (PDT)
+Received: by 10.65.81.9 with SMTP id i9mr3414274qbl.8.1211572991992;
+	Fri, 23 May 2008 13:03:11 -0700 (PDT)
+Received: from molech ( [41.241.52.170])
+	by mx.google.com with ESMTPS id e10sm5418476qbe.24.2008.05.23.13.03.10
+	(version=SSLv3 cipher=RC4-MD5); Fri, 23 May 2008 13:03:11 -0700 (PDT)
+From: Michael Gorven <michael@gorven.za.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Fri, 23 May 2008 22:02:53 +0200
+User-Agent: KMail/1.9.9
+References: <ed88bdf20805230650j6540449h34a7d53eb9e33a7e@mail.gmail.com>
+In-Reply-To: <ed88bdf20805230650j6540449h34a7d53eb9e33a7e@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart1306208.Ve9iYU0j8s";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
+Content-Transfer-Encoding: 7bit
+Message-Id: <200805232203.00323.michael@gorven.za.net>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [RFC] Grub2 lock and password implementation
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,80 +46,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 May 2008 14:29:00 -0000
+X-List-Received-Date: Fri, 23 May 2008 20:03:16 -0000
 
---Sig_/2FtfQXwfHvoZRynFTP.XEmq
-Content-Type: text/plain; charset=US-ASCII
+--nextPart1306208.Ve9iYU0j8s
+Content-Type: text/plain;
+  charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-On Fri, 23 May 2008 13:55:21 +0200
-Marco Gerards <mgerards@xs4all.nl> wrote:
+On Friday 23 May 2008 15:50:53 Julien Ranc wrote:
+> method handler that registered with this name. It could be, for
+> example "plain" for plain texts, "md5", "sha256", etc.
 
-> Colin D Bennett <colin@gibibit.com> writes:
->=20
-> > On Mon, 12 May 2008 09:33:54 -0700
-> > Colin D Bennett <colin@gibibit.com> wrote:
-> >
-> >> I think that using the TSC (w/ RDTSC instruction) and calibrating
-> >> it with a quick 2-3 RTC tick loop at startup might be the easiest
-> >> option.
-> >
-> > Just wondered if something like this would be a practical way to go:
->=20
-> Well, I only had a quick look and this might be a good way to measure
-> the clock speed.  BTW, can you please make sure you use our coding
-> style?  Are the 2-3 loops based on some calculations or only a guess?
+I am currently implementing support for LUKS encrypted partitions in GRUB a=
+nd=20
+have working SHA1, SHA256 and SHA512 modules. It would make sense to use=20
+those instead of reimplementing them. I can add an MD5 module fairly easily=
+,=20
+and restore SHA224 and SHA384 functions if necessary.
 
-Of course I will adhere to the GRUB coding style.  The snippet I posted
-was just basically just quick pseudocode (not actually compiled) based
-on 10 minutes of thought.  I did not take time to format the code style
-but surely I would before submitting an actual patch.
+Michael
 
-I think we only need 1 full RTC timer tick (i.e. 1/18 of a
-second) to figure out how many TSC cycles correspond to one second of
-real time.  The code has to first synchronize to the starting edge of
-an RTC tick, so that is the loop:
-   do { ... } while (start_tick =3D=3D initial_tick);
-Then the number of elapsed TSC cycles until the next RTC tick is
-calculated and the TSC cycles per second is calculated.
+=2D-=20
+http://michael.gorven.za.net
+PGP Key ID 6612FE85
+S/MIME Key ID D33AEB31
 
-(As I said, this is untested and incomplete scratch work as a starting
-point for a discussion, and it might not even compile.)
-
-
-> There might be a problem with using this instruction.  Are clock
-> cycles actually measured after using the "halt" instruction?  If not,
-> the use of such instruction might not generally used in GRUB :-/
-
-Thanks for thinking of that. According to
-<http://www.scl.ameslab.gov/Projects/Rabbit/menu4.html>, the TSC
-continues counting even when the CPU executes the HLT instruction:
-
-   The TSC is set to 0 at system reset. It presently increments once per
-   processor cycle, and is 64 bits wide. Only CPL =3D 0 can modify TSC,
-   and then only the lower 32 bits can be set, while the upper 32 bits
-   are cleared. We do not recommend changing TSC, and the library does
-   not permit it. The TSC will continue to increment in the halt state
-   (HLT instruction).
-
-Therefore, I think that that the HLT instruction in GRUB will not
-negatively impact the use of RDTSC.
-
-Regards,
-Colin
-
---Sig_/2FtfQXwfHvoZRynFTP.XEmq
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
+--nextPart1306208.Ve9iYU0j8s
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
+Version: GnuPG v1.4.6 (GNU/Linux)
 
-iEYEARECAAYFAkg21KQACgkQokx8fzcGbYdujgCeLbXjJ2T+97aR6Q1ZxtxKIS32
-FhEAn3nJks72W2XY8owcozPIrGkyZgry
-=qZgu
+iD8DBQBINyL0O9SWvWYS/oURAtcjAKCRR9QDV6Abh+tBqqeanT5PmDfJOgCgrxn1
+2StJP96QoxHvFRp3iPe9a2Q=
+=egwV
 -----END PGP SIGNATURE-----
 
---Sig_/2FtfQXwfHvoZRynFTP.XEmq--
+--nextPart1306208.Ve9iYU0j8s--
 
 
