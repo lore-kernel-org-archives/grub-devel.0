@@ -1,54 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JzhM6-00023E-G0
-	for mharc-grub-devel@gnu.org; Fri, 23 May 2008 20:11:26 -0400
+	id 1JzpvK-0004B1-Qu
+	for mharc-grub-devel@gnu.org; Sat, 24 May 2008 05:20:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JzhM4-000232-KK
-	for grub-devel@gnu.org; Fri, 23 May 2008 20:11:24 -0400
+	id 1JzpvH-00049x-IG
+	for grub-devel@gnu.org; Sat, 24 May 2008 05:20:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JzhM3-00022b-3h
-	for grub-devel@gnu.org; Fri, 23 May 2008 20:11:24 -0400
-Received: from [199.232.76.173] (port=60571 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JzhM2-00022X-O0
-	for grub-devel@gnu.org; Fri, 23 May 2008 20:11:22 -0400
-Received: from an-out-0708.google.com ([209.85.132.246]:58429)
+	id 1JzpvE-000497-Md
+	for grub-devel@gnu.org; Sat, 24 May 2008 05:20:18 -0400
+Received: from [199.232.76.173] (port=40595 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1JzpvE-000494-6S
+	for grub-devel@gnu.org; Sat, 24 May 2008 05:20:16 -0400
+Received: from smtp-vbr3.xs4all.nl ([194.109.24.23]:4589)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <isaacmarcos100010@gmail.com>) id 1JzhM3-0000Sr-15
-	for grub-devel@gnu.org; Fri, 23 May 2008 20:11:23 -0400
-Received: by an-out-0708.google.com with SMTP id c38so193623ana.84
-	for <grub-devel@gnu.org>; Fri, 23 May 2008 17:11:17 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:from:to:subject:date:user-agent:cc:references:in-reply-to:x-face:mime-version:content-type:content-transfer-encoding:message-id;
-	bh=to+myaWYIgtSnFHxBL/1NrJam/d2jlN5Xd0uc9I1JhU=;
-	b=vCtX23DzFV1BgRks8pAPn+jOBYJovAh6k9CIqZ79Ez0vYhzMj4LnMEBtbcC9alAKOQJWJ+UYZ9NBYM+lXWtBX5YZDaSZbA2M43HdjGaXdBV3P7BK4po8hvFiHCgYMYwG5UhJZl8hwmVwrCx+zOpf0QJRuRQkgd2ptCurvMeARw0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=from:to:subject:date:user-agent:cc:references:in-reply-to:x-face:mime-version:content-type:content-transfer-encoding:message-id;
-	b=GKzFLckU8LwvireUa96Mp77z24sq2VGC1AFJyymIWemK5jeb7+Uxx5w+VrLi7sdNGzgiWmyXDPfPWcGGWRL8TMcj6wg0KRditlyskrclcl2RPNFLaWoMDFzVxBjRZ97Bha9tLayEWitxZXjeNYTovkYJ+7DggU02nxn6DEC3S6A=
-Received: by 10.100.201.16 with SMTP id y16mr3137068anf.26.1211587877580;
-	Fri, 23 May 2008 17:11:17 -0700 (PDT)
-Received: from dsktop01.iafcg.loc ( [190.75.165.30])
-	by mx.google.com with ESMTPS id q34sm983008wrq.8.2008.05.23.17.11.15
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Fri, 23 May 2008 17:11:16 -0700 (PDT)
-From: "Isaac M. Marcos" <isaacmarcos100010@gmail.com>
-To: Pavel Roskin <proski@gnu.org>
-Date: Fri, 23 May 2008 19:40:52 -0430
-User-Agent: KMail/1.9.9
-References: <200805080454.54578.isaacmarcos100010@gmail.com>
-	<200805212021.11751.isaacmarcos100010@gmail.com>
-	<1211453522.24846.3.camel@dv>
-In-Reply-To: <1211453522.24846.3.camel@dv>
-X-Face: x-y\t15800Zgk#"~:Drp1}fo=N%pB*F8(J'>p}vH!s^cOfk.OkJcPPD#tY{V}N3:"-2Y>=?utf-8?q?B=0A=09RudWYi=5BV?=(q[woD:$pX],WnaV2Pp"&mBYiTK3g}RJsiBF<mI:j:.411!]GX-#ZsM"(=?utf-8?q?n=5CdLM=0A=09=3FR=7CJ+A?="=+~22>y3IGy'H<B92"bv+8SdP(jBt!1'eS/(w9]R",U0SZL"N1jn\^}68bmX(=?utf-8?q?Fq=0A=09?="IrCdS*|mA1vM>+&N,g0%lZ5;
-	$Ows7Zyv1D2r8s=]C=]6QHY=YyEr\;
-	1=F4C76~*(=?utf-8?q?2l=7B9=23=0A=09Z=5Db1dNIHPtCCvypAZi-0=5D=25kTcGn=27x8A=5C=5F-/?=
-	=?utf-8?q?7PW8=60?=<n`.yipecolK{0
+	(envelope-from <mgerards@xs4all.nl>) id 1JzpvD-0008Mv-JC
+	for grub-devel@gnu.org; Sat, 24 May 2008 05:20:15 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr3.xs4all.nl (8.13.8/8.13.8) with ESMTP id m4O9KBJD038259
+	for <grub-devel@gnu.org>; Sat, 24 May 2008 11:20:12 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080512093354.2770e1cf@gibibit.com>
+	<20080520104646.18dfaf47@gibibit.com> <87bq2x8cba.fsf@xs4all.nl>
+	<20080523072844.3189b53a@gibibit.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Sat, 24 May 2008 11:23:14 +0200
+In-Reply-To: <20080523072844.3189b53a@gibibit.com> (Colin D. Bennett's message
+	of "Fri, 23 May 2008 07:28:44 -0700")
+Message-ID: <87iqx4awe5.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart1343937.ycoCaJ79ll";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <200805231941.03147.isaacmarcos100010@gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Cc: grub-devel@gnu.org
-Subject: Re: grub-probe gets a segfault
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: Higher resolution timers
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,75 +47,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 May 2008 00:11:25 -0000
+X-List-Received-Date: Sat, 24 May 2008 09:20:20 -0000
 
---nextPart1343937.ycoCaJ79ll
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Colin D Bennett <colin@gibibit.com> writes:
 
-El Thursday 22 May 2008 06:22:02 Pavel Roskin escribi=C3=B3:
-> On Wed, 2008-05-21 at 20:20 -0430, Isaac M. Marcos wrote:
-> > Today, I bump on this problem again on updating kernel. Because of this
-> > fault, update-initramfs reports a failure. It can't find "/".
-> >
-> > grub-probe -t device /	-->	segfault!!
+> On Fri, 23 May 2008 13:55:21 +0200
+> Marco Gerards <mgerards@xs4all.nl> wrote:
 >
-> This patch should help.  It checks for the buffer overrun.  I still feel
-> uneasy about applying it because it hides a bigger problem.
-
-I *completely* agree with you.
-
-> diff --git a/disk/lvm.c b/disk/lvm.c
-> index 1d898ff..997d15c 100644
-> --- a/disk/lvm.c
-> +++ b/disk/lvm.c
-> @@ -302,9 +302,12 @@ grub_lvm_scan_device (const char *name)
->    rlocn =3D mdah->raw_locns;
->    p =3D q =3D metadatabuf + grub_le_to_cpu64 (rlocn->offset);
+>> Colin D Bennett <colin@gibibit.com> writes:
+>> 
+>> > On Mon, 12 May 2008 09:33:54 -0700
+>> > Colin D Bennett <colin@gibibit.com> wrote:
+>> >
+>> >> I think that using the TSC (w/ RDTSC instruction) and calibrating
+>> >> it with a quick 2-3 RTC tick loop at startup might be the easiest
+>> >> option.
+>> >
+>> > Just wondered if something like this would be a practical way to go:
+>> 
+>> Well, I only had a quick look and this might be a good way to measure
+>> the clock speed.  BTW, can you please make sure you use our coding
+>> style?  Are the 2-3 loops based on some calculations or only a guess?
 >
-> -  while (*q !=3D ' ')
-> +  while (*q !=3D ' ' && q < metadatabuf + mda_size)
->      q++;
+> Of course I will adhere to the GRUB coding style.  The snippet I posted
+> was just basically just quick pseudocode (not actually compiled) based
+> on 10 minutes of thought.  I did not take time to format the code style
+> but surely I would before submitting an actual patch.
+
+Great.  I hope you didn't mind that I asked.  I always feel evil after
+asking this question when someone sends in a great amount of code, so
+I rather ask it now :-)
+
+> I think we only need 1 full RTC timer tick (i.e. 1/18 of a
+> second) to figure out how many TSC cycles correspond to one second of
+> real time.  The code has to first synchronize to the starting edge of
+> an RTC tick, so that is the loop:
+>    do { ... } while (start_tick == initial_tick);
+> Then the number of elapsed TSC cycles until the next RTC tick is
+> calculated and the TSC cycles per second is calculated.
+
+I agree! :-)
+
+> (As I said, this is untested and incomplete scratch work as a starting
+> point for a discussion, and it might not even compile.)
+
+It's perfectly clear for discussion.
+
+>> There might be a problem with using this instruction.  Are clock
+>> cycles actually measured after using the "halt" instruction?  If not,
+>> the use of such instruction might not generally used in GRUB :-/
 >
-> +  if (q =3D=3D metadatabuf + mda_size)
-> +    goto fail2;
-> +
->    vgname_len =3D q - p;
->    vgname =3D grub_malloc (vgname_len + 1);
->    if (!vgname)
+> Thanks for thinking of that. According to
+> <http://www.scl.ameslab.gov/Projects/Rabbit/menu4.html>, the TSC
+> continues counting even when the CPU executes the HLT instruction:
+>
+>    The TSC is set to 0 at system reset. It presently increments once per
+>    processor cycle, and is 64 bits wide. Only CPL = 0 can modify TSC,
+>    and then only the lower 32 bits can be set, while the upper 32 bits
+>    are cleared. We do not recommend changing TSC, and the library does
+>    not permit it. The TSC will continue to increment in the halt state
+>    (HLT instruction).
+>
+> Therefore, I think that that the HLT instruction in GRUB will not
+> negatively impact the use of RDTSC.
 
-Sorry for the delay, other problems had higher priority :-)
+Great!
 
-=46ine, to the problem at hand:
+Will you keep in mind that we have to switch back the RTC in case this
+instruction is not available?  In that case this patch will not work
+perfectly on older hardware, but it will at least not crash the
+computer.
 
-Patch applied, compiled, and  working OK:
-	$ sudo grub-probe -t device /
-	/dev/sda2
+--
+Marco
 
-Would this change be committed to cvs?
 
-=2D-=20
-Isaac M. Marcos
-GPG key 0xC9045C1B
-5633 ECAF 44B1 8A5D 9371 DCDA 4620 A016 C904 5C1B
-
-The only place success comes before work is in the dictionary.
-VINCE LOMBARDI
-
---nextPart1343937.ycoCaJ79ll
-Content-Type: application/pgp-signature; name=signature.asc 
-Content-Description: This is a digitally signed message part.
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBIN10XRiCgFskEXBsRAriAAKCfYGLNvwxv/NMGoKsrHGsg1QjNTACcCWO3
-SfghjV6JFWm66Xw0ip0JFcI=
-=74Ou
------END PGP SIGNATURE-----
-
---nextPart1343937.ycoCaJ79ll--
 
 
