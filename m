@@ -1,35 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1JzvcI-00063e-OO
-	for mharc-grub-devel@gnu.org; Sat, 24 May 2008 11:25:06 -0400
+	id 1K0ESt-0002jM-Fb
+	for mharc-grub-devel@gnu.org; Sun, 25 May 2008 07:32:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1JzvcG-0005zV-BF
-	for grub-devel@gnu.org; Sat, 24 May 2008 11:25:04 -0400
+	id 1K0ESr-0002ij-Mg
+	for grub-devel@gnu.org; Sun, 25 May 2008 07:32:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1JzvcE-0005wC-Iv
-	for grub-devel@gnu.org; Sat, 24 May 2008 11:25:03 -0400
-Received: from [199.232.76.173] (port=49630 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1JzvcE-0005w2-Bp
-	for grub-devel@gnu.org; Sat, 24 May 2008 11:25:02 -0400
-Received: from [195.156.147.13] (port=42388 helo=kirsi2.rokki.sonera.fi)
+	id 1K0ESq-0002hx-62
+	for grub-devel@gnu.org; Sun, 25 May 2008 07:32:37 -0400
+Received: from [199.232.76.173] (port=45988 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K0ESp-0002hr-Pf
+	for grub-devel@gnu.org; Sun, 25 May 2008 07:32:35 -0400
+Received: from ti-out-0910.google.com ([209.85.142.190]:31011)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1JzvcD-0007aw-TX
-	for grub-devel@gnu.org; Sat, 24 May 2008 11:25:02 -0400
-Received: from [127.0.0.1] (88.193.32.97) by kirsi2.rokki.sonera.fi (8.5.014)
-	id 482C7FD600665D99 for grub-devel@gnu.org;
-	Sat, 24 May 2008 18:25:00 +0300
-Message-ID: <48383352.3000801@nic.fi>
-Date: Sat, 24 May 2008 18:25:06 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
+	(envelope-from <bean123ch@gmail.com>) id 1K0ESp-0008Fy-Ea
+	for grub-devel@gnu.org; Sun, 25 May 2008 07:32:35 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1946094tia.10
+	for <grub-devel@gnu.org>; Sun, 25 May 2008 04:32:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=aLNcBmXGhPpC0an57N+0MJ+boIypUGHfWipXuNfBHMI=;
+	b=QJnRienHBVv3CP9eQ6miMaNFoBv5Dl6/Pc2zf1lOwYqv6MSsKIqPpCmiUopFq1raVyKfB3b2GBahvnq9Eg5PALtZOWfoySPeSAbg4+kF1MgG9Fy/1afuHVjL4nWY3b1dbdrrSKGBm25XhlU/qoLPRFmlIRMWtKR6djHtvCf4JEU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=COVpRSoRPoAyt2avItZbEYVyvohT7F4+R2PmAkUSd7TizLm7SadLmXd+T35tLrGjzRaWUbHWHd16E8zUpIhmwjo9CUBI0Wk67gReaAYhbP3BzCfIUSGjbOdhHGTJM1tzl3QrRZWEE1U5lx28vMOEHtqdR6te/OZTSUhcsKMRsvk=
+Received: by 10.110.43.18 with SMTP id q18mr215091tiq.57.1211715147964;
+	Sun, 25 May 2008 04:32:27 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Sun, 25 May 2008 04:32:27 -0700 (PDT)
+Message-ID: <ca0f59980805250432u2a98b224of9aa709fc0db6510@mail.gmail.com>
+Date: Sun, 25 May 2008 19:32:27 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080512093354.2770e1cf@gibibit.com> <87fxs98cms.fsf@xs4all.nl>
-In-Reply-To: <87fxs98cms.fsf@xs4all.nl>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Higher resolution timers
+Content-Disposition: inline
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: x86_64 EFI support for grub2 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -42,44 +48,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 24 May 2008 15:25:04 -0000
+X-List-Received-Date: Sun, 25 May 2008 11:32:38 -0000
 
-Marco Gerards wrote:
-> Hi Colin,
-> 
-> Colin D Bennett <colin@gibibit.com> writes:
->> What would be the best way to do this? Possibilities that I am aware of
->> are: 
->>  * RDTSC instruction (must calibrate with RTC at startup?)
->>  * HPET (complex to use?)
->>  * RTC (can we set the timer interrupt rate to >18 Hz?)
->>
->> Does anyone have any thoughts on these options?
->>
->> I think that using the TSC (w/ RDTSC instruction) and calibrating it
->> with a quick 2-3 RTC tick loop at startup might be the easiest option.
-> 
-> Only something that really returns a time seems like a good choise to
-> me.  AFAIK RDTSC returns clock cycles that passed since the system was
-> switched on.  This means that code will run faster on a processor with
-> a higher clock speed.  Am I mistaken?
+Hi,
 
-That's way you calibrate it :) Then you can get pretty good accuracy :)
+I just wonder if anybody is working on x86_64 EFI support ? If none,
+I'd like to add it soon, as it's essential for grub2 to work with
+Apple's 64-bit Intel Mac.
 
-> So I prefer something that can be used to wait a microsecond and not a
-> certain amount of clock cycles.  Using the RTC seems a good choice,
-> but we have to keep in mind the BIOS uses it as well.
+BTW, I notice that grub-mkimage for efi convert elf to efi internally,
+how about use the gnu-efi tool chain, this could make it more portable
+between ia32 and x86_64.
 
-Default rate for RTC is bad for any accuracy. At least in this case.
-
-> 
-> Isn't HPET only available on newer processors?
-
-Yes.
-
-But the idea is to use best possible resolution available. So if choice 
-A is not there then fallback for choice B. Of course in some cases 
-animation will not be so smooth. But at least it will work.
-
+-- 
+Bean
 
 
