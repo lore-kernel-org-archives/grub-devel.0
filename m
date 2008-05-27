@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K0ic3-0005GW-Fa
-	for mharc-grub-devel@gnu.org; Mon, 26 May 2008 15:44:07 -0400
+	id 1K0o7W-0007Zz-W5
+	for mharc-grub-devel@gnu.org; Mon, 26 May 2008 21:36:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K0ic0-0005GP-MY
-	for grub-devel@gnu.org; Mon, 26 May 2008 15:44:04 -0400
+	id 1K0o7U-0007ZX-It
+	for grub-devel@gnu.org; Mon, 26 May 2008 21:36:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K0iby-0005GA-N5
-	for grub-devel@gnu.org; Mon, 26 May 2008 15:44:03 -0400
-Received: from [199.232.76.173] (port=59100 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K0iby-0005G7-Ht
-	for grub-devel@gnu.org; Mon, 26 May 2008 15:44:02 -0400
-Received: from ti-out-0910.google.com ([209.85.142.186]:38136)
+	id 1K0o7T-0007ZL-2w
+	for grub-devel@gnu.org; Mon, 26 May 2008 21:36:55 -0400
+Received: from [199.232.76.173] (port=52619 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K0o7S-0007ZI-Tb
+	for grub-devel@gnu.org; Mon, 26 May 2008 21:36:54 -0400
+Received: from rv-out-0708.google.com ([209.85.198.240]:22181)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K0ibx-0002g1-VX
-	for grub-devel@gnu.org; Mon, 26 May 2008 15:44:02 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so2382743tia.10
-	for <grub-devel@gnu.org>; Mon, 26 May 2008 12:43:58 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1K0o7S-0002MZ-HN
+	for grub-devel@gnu.org; Mon, 26 May 2008 21:36:54 -0400
+Received: by rv-out-0708.google.com with SMTP id k29so2636314rvb.6
+	for <grub-devel@gnu.org>; Mon, 26 May 2008 18:36:49 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=8wMUoYtleFrs8yIkTUVRwt/GBTzsqMg/rXClzFxzEGA=;
-	b=E5izgDKUKozyKz75tV9u1fyJprHn29sPwnTnSdFLfIMXF5x5nCANtswXVEz0mOtk/1sN9GVrDXH4rVFHBQ4zfosJZIvWjZeAiA+dkI3M8Unz7DKi/dNcMrdy8tH1W/4NTSlFF3gTLtTVkB17sxKpnKgATdjXOkDfWwj9LR3rLzY=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=01DX0VLVhAwyo+8gscXoeUBnzU03eM8YwDqAMsM8jR0=;
+	b=uhBk8p91sJDK+VZQ0jNMHRYPIHLy202pN102is51JzNMIwDfjb/TYd43riyUPU9v1D8Td27mfxZP5Wc4oBHgqbkkAqELks4Q7PLul/hHdL6ucMze9kajTKzkq46lLBcrQKbe6wN/5TEpI370eOXuNUpQuUAcKn5q9ORFwse0+7I=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=hm1pCK15SFqwq7Ga4sP+kn5sq8hkbbLyX0sSKRJFLzymaC/pqoT/txLXOceMDafyfUdCu+2/ubJ2Amgj4xmqYQZA0eMS2Md6dgOfiFJhaSfYta0FQ48ewNGW6g8QCEUGMWpcNNQNoIgN1stcXANNsLPf/qRuL57fLUrW6D6YLAE=
-Received: by 10.110.3.15 with SMTP id 15mr66770tic.15.1211831038519;
-	Mon, 26 May 2008 12:43:58 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Mon, 26 May 2008 12:43:58 -0700 (PDT)
-Message-ID: <ca0f59980805261243k5a4baf59m61d6b8539bcc4c64@mail.gmail.com>
-Date: Tue, 27 May 2008 03:43:58 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <483B0B53.1090001@isaac.cedarswampstudios.org>
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=X7kffnydLC5yDBtmsFIQgDjeMgb+ban1U2BOeRU57yMoybaqelM6KHjyhJf0tGj7KLtmHhHITnUvoLt8EAZRvzaVg2Aws2SFK88OwMpMPKxBMLMkYGbImADjCSFUHVwyAi6yLgZ5lbUho08OcXAXhxbH1OslzKS3xm4NVpYUVLE=
+Received: by 10.141.142.15 with SMTP id u15mr271336rvn.238.1211852209788;
+	Mon, 26 May 2008 18:36:49 -0700 (PDT)
+Received: by 10.140.162.3 with HTTP; Mon, 26 May 2008 18:36:49 -0700 (PDT)
+Message-ID: <bda1cfca0805261836m6e44c78bjda1cfe88335b8754@mail.gmail.com>
+Date: Tue, 27 May 2008 03:36:49 +0200
+From: "=?UTF-8?Q?Javier_Mart=C3=ADn?=" <lordhabbit@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <ca0f59980805250432u2a98b224of9aa709fc0db6510@mail.gmail.com>
-	<48398A66.5010902@isaac.cedarswampstudios.org>
-	<ca0f59980805250944h31c183a6lfe0cbb09007b6aa9@mail.gmail.com>
-	<483ABA62.6080308@isaac.cedarswampstudios.org>
-	<ca0f59980805260723r12e3b828y7a45b89c48786fe7@mail.gmail.com>
-	<483B0B53.1090001@isaac.cedarswampstudios.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: x86_64 EFI support for grub2 ?
+Subject: Replacing the legacy "map" command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,35 +48,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 May 2008 19:44:05 -0000
+X-List-Received-Date: Tue, 27 May 2008 01:36:56 -0000
 
-On Tue, May 27, 2008 at 3:11 AM, Isaac Dupree
-<id@isaac.cedarswampstudios.org> wrote:
-> Bean wrote:
->>>
->>> And I meant that if I had to compile anything grub2, I wasn't sure if a
->>> 32bit Linux could make a 64bit grub efi image.. but if you can make the
->>> image, then no problem at all!
->>
->> With the cross compilation tool, it's possible to create 64bit image
->> in 32bit environment. In debian, all you need to do is install the
->> grub-multilib package and use the -m64 compile option in gcc.
->
-> I'm using Ubuntu (the newest version, Hardy 8.04).  Perhaps you meant
-> gcc-multilib?
+First of all, hi there! I'm a 19-old Spanish student and this is my
+first post in this list. On to GRUB now:
 
-Oh yep, some typo.
+I'm interested in reimplementing the "map" command from GRUB legacy,
+since it may be required by some OSes, specifically M$ Windows, to
+boot if they are installed on an HD that was the "first drive" (for
+the BIOS) but that is no longer. In particular, my setup is:
 
-BTW, you can check out the firmware info in "About rEFIt" icon in the
-refit boot menu. Here is my info:
+SATA channel 1: Samsung 500GB, Windows XP Pro x64
+SATA channel 2: Maxtor 300GB, Ubuntu Linux, GRUB installation
 
-EFI Revision 1.10
-Platform: x86_64 (64 bit)
-Firmware: Apple 1.10
+However, the BIOS is set to boot from the 300GB drive, and thus at
+boot time the Windows drive becomes (hd1): while in GRUB Legacy I
+succeeded in booting if I swapped the two BIOS drives with the "map"
+command, in GRUB 2 the best result I've got is an "Error loading
+operating system" from the Windows boot sector (confirmed after dding
+it and grepping for the message).
 
-I guess your firmware is 32-bit, even though the cpu is 64-bit.
+This message is mainly concerned with "how should I implement it"?
+Since this functionality is AFAIK exclusive to the x86/amd64 PC-BIOS
+target, it should be confined there, but there are at least two paths
+of action that I can think of:
+ 1.- Given that only the chain OS loader makes use of such a switch, I
+could add it as an option to the "chainloader" command. This is the
+simplest path, as it would only require modifying
+loader/i386/pc/chainloader* and kern/i386/pc/startup.S (where
+grub_chainloader_real_boot resides). Such an option would most
+probably be named something like "mapdrivefirst", as in "chainloader
+--mapdrivefirst (hd1)+1".
+ 2.- The other option would be to add a new command that managed the
+BIOS drive mappings (like, "biosdrivesmap", duh), with three main
+options: "show", "map" and "reset". I'm still unsure of what files
+should be modified for this change, and this might be overkill.
+No matter how the UI (the commands) actually ends up, the mappings
+would just be stored in a variable, and not applied until the "boot"
+command is issued. Thus, actual functionality should probably be
+implemented in grub_chainloader_real_boot, and the logic is pretty
+simple, with most of it available in the GRUB Legacy code.
 
--- 
-Bean
+All in all, I'm asking for your thoughts, opinions, advices and
+whatever, since I'm the new guy here and I'd like to learn from this.
+I might not be able to start right away, since I'm flooded with exams
+right now: I could take it as a summer project, though I don't expect
+it to take too long - an experienced GRUB hacker could even do it in
+the day, but I'm not included in that set, so I think I could have a
+testable version within a week if I don't find any problems.
+Well, if you have read through all this, thanks for your attention and cheers!
+Habbit
 
 
