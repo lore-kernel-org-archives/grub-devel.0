@@ -1,42 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K11pR-0007Iu-Bu
-	for mharc-grub-devel@gnu.org; Tue, 27 May 2008 12:15:13 -0400
+	id 1K11sj-0001Mp-GH
+	for mharc-grub-devel@gnu.org; Tue, 27 May 2008 12:18:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K11pQ-0007IB-Ag
-	for grub-devel@gnu.org; Tue, 27 May 2008 12:15:12 -0400
+	id 1K11sh-0001LT-Uk
+	for grub-devel@gnu.org; Tue, 27 May 2008 12:18:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K11pP-0007Hm-Pw
-	for grub-devel@gnu.org; Tue, 27 May 2008 12:15:11 -0400
-Received: from [199.232.76.173] (port=57418 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K11pP-0007Hd-MM
-	for grub-devel@gnu.org; Tue, 27 May 2008 12:15:11 -0400
-Received: from fg-out-1718.google.com ([72.14.220.157]:28993)
+	id 1K11sh-0001KX-4z
+	for grub-devel@gnu.org; Tue, 27 May 2008 12:18:35 -0400
+Received: from [199.232.76.173] (port=34606 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K11sg-0001K6-V3
+	for grub-devel@gnu.org; Tue, 27 May 2008 12:18:35 -0400
+Received: from fg-out-1718.google.com ([72.14.220.155]:35198)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <urjaman@gmail.com>) id 1K11pP-0000np-IT
-	for grub-devel@gnu.org; Tue, 27 May 2008 12:15:11 -0400
-Received: by fg-out-1718.google.com with SMTP id l26so1840261fgb.30
-	for <grub-devel@gnu.org>; Tue, 27 May 2008 09:15:09 -0700 (PDT)
+	(envelope-from <urjaman@gmail.com>) id 1K11sf-0001YQ-Mq
+	for grub-devel@gnu.org; Tue, 27 May 2008 12:18:34 -0400
+Received: by fg-out-1718.google.com with SMTP id l26so1841066fgb.30
+	for <grub-devel@gnu.org>; Tue, 27 May 2008 09:18:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=saFddP13Nd2Cjjecqxxkor+VyId+A5tS+VBWJzROWWg=;
-	b=NJ8dLpRBwqJLnMJXNRsV2AnV1Tt+9yq9FmJ1DcNXKGc0DI7U8/1fzJqEbVVjiYPm6gdjN3N4t+TbliPiV4WZNDHlwyM5pyCtr+MqJlY8TIL1jcNBKrwKo0OsMBQSrjVdQADfNiWCJfjMgbk1lX+zropjGOenKf4NkkbDEqAF1ss=
+	bh=+SOMNJLWL4A9GrUIe+wZvG2elfP6o0JumcMLcL47Nmw=;
+	b=IYhgSvseYRAkHSa+hYF5O6XtUcM6RnEoLZgE/vCXGVL8B4SvanyO38nMSw93vyBJCtKP5XsgSqbXawmXt6xyYObMNigAMDNoJB9NkTCCmqEXs7Jn1iEztGBXLZFnnUKJM/Pa/MdKR5Up0/Me4CCIvkgnk3z3wMWMRgFd32BKjl8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=gLafZX84Pmk3+T9M88196H3APWaxrbJcu01MEK3qNQw71G0ywOAGm3Xx+Rm8DQ/8QFoeHmG4+NHd2NaD5+B0z2HKmH+hYJ0ih8a7fs3G5JwmJOjovOttVrW+BnlH3pbZMTqDB/o6nh8m/divAC07CTkAr4SrUGsPPeK0FWHLr+U=
-Received: by 10.86.100.19 with SMTP id x19mr2445937fgb.12.1211904909041;
-	Tue, 27 May 2008 09:15:09 -0700 (PDT)
-Received: by 10.86.65.7 with HTTP; Tue, 27 May 2008 09:15:09 -0700 (PDT)
-Message-ID: <460f92b70805270915j49480a01ue37b78dce606f627@mail.gmail.com>
-Date: Tue, 27 May 2008 19:15:09 +0300
+	b=kO+d6Tzu5nZYEawqjvQaqve7MQq5lEhcrD+0iigg/VJIRXvfZ4jqgiFSiDKDqgaX++U5mhE8wZRZjjm3q3EZKcqyNkU7/X8cJu3P4IYOXKmify1x7z9D5AjmxwLZJ5+tPyuqbXsazC/hE1AOnr5cRl3wMp7Ns3HXHpc0BRUYqy0=
+Received: by 10.86.51.2 with SMTP id y2mr3112412fgy.5.1211905111651;
+	Tue, 27 May 2008 09:18:31 -0700 (PDT)
+Received: by 10.86.65.7 with HTTP; Tue, 27 May 2008 09:18:31 -0700 (PDT)
+Message-ID: <460f92b70805270918o452c1e1ma01c6d1513117f5b@mail.gmail.com>
+Date: Tue, 27 May 2008 19:18:31 +0300
 From: "Urja Rannikko" <urjaman@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1211903962.29738.21.camel@dv>
+In-Reply-To: <483C3103.8080903@nic.fi>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 References: <bda1cfca0805261836m6e44c78bjda1cfe88335b8754@mail.gmail.com>
-	<1211903962.29738.21.camel@dv>
+	<483C3103.8080903@nic.fi>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: Replacing the legacy "map" command
 X-BeenThere: grub-devel@gnu.org
@@ -51,40 +51,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 May 2008 16:15:12 -0000
+X-List-Received-Date: Tue, 27 May 2008 16:18:36 -0000
 
 >
-> By the way, I can imagine that some kernels not loaded with
-> "chainloader" may benefit from the remapping as well.
+> Well what we actually want is to have support to install interrup service
+> chains for real mode. There are couple of users for this service, one of
+> them being drive mapping (to int 13h) and then El Torito support (to int
+> 13h).
 >
-> Again, I'd like to see the command name shortened, perhaps to "drivemap"
-> or "map".  It's not like users will need to distinguish BIOS and
-> non-BIOS mappings.
+> So you would have function to install interrupt chain and this would be
+> installed right away, or at point when you are leaving grub. You may want to
+> have those services even if you are not chainloading. In example you have
+> multiboot capable kernel, but you want to still use BIOS services.
+>
+> In case of drive mapping it would work in user interface in same way as in
+> GRUB Legacy. But what happens under the hood:
+>
+> 1. You load drive mapping module (map.mod?)
+> 2. User configures mapping with map command (or similar)
+> 3. If even one map command is issued this installs custom software interrupt
+> handler to tweak int13h requests. Map command data is installed to this
+> handler.
 >
 
-[/lurkermode]
-
-Since the mapping (internally) works on bios drive numbers, the
-simplest syntax i think of would be
-map [oldhex newhex] ...
-eg. map 0x81 0x80 0x80 0x81
-would swap the first two drives.
-
-For grub, i'd suggest
-map [olddrive newdrive] ...
-eg. map (hd1) (hd0) (hd0) (hd1)
-
-I don't know whether the brevity of this format is very user friendly,
-but it would work very well for me
-
-The map command would just store the given parameters (converted to
-bios hex drive numbers) to a table/array.
-When the boot command is issued, grub would install an int 0x13
-handler that uses this data as an lookup table
-to convert requests and "forward" them to the original int 0x13 handler.
-
-
-[lurkermode]
+This is exactly what i meant in my message, just took me a while to
+write it so you beat me to it.
 
 -- 
 urjaman
