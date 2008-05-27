@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K0rOT-0006T7-P3
-	for mharc-grub-devel@gnu.org; Tue, 27 May 2008 01:06:41 -0400
+	id 1K0w7b-0002nt-Rg
+	for mharc-grub-devel@gnu.org; Tue, 27 May 2008 06:09:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K0rOR-0006Sy-Qi
-	for grub-devel@gnu.org; Tue, 27 May 2008 01:06:39 -0400
+	id 1K0w7Z-0002nj-76
+	for grub-devel@gnu.org; Tue, 27 May 2008 06:09:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K0rOQ-0006Re-2u
-	for grub-devel@gnu.org; Tue, 27 May 2008 01:06:39 -0400
-Received: from [199.232.76.173] (port=47380 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K0rOP-0006RW-O2
-	for grub-devel@gnu.org; Tue, 27 May 2008 01:06:37 -0400
-Received: from an-out-0708.google.com ([209.85.132.250]:52527)
+	id 1K0w7Y-0002nX-I6
+	for grub-devel@gnu.org; Tue, 27 May 2008 06:09:32 -0400
+Received: from [199.232.76.173] (port=53798 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K0w7Y-0002nU-8s
+	for grub-devel@gnu.org; Tue, 27 May 2008 06:09:32 -0400
+Received: from mta11.charter.net ([216.33.127.80]:52511)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <elhamrastgoo@gmail.com>) id 1K0rOP-0001KU-S3
-	for grub-devel@gnu.org; Tue, 27 May 2008 01:06:38 -0400
-Received: by an-out-0708.google.com with SMTP id c38so464296ana.84
-	for <grub-devel@gnu.org>; Mon, 26 May 2008 22:06:36 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=c3qW3WZuI2j56sf/A72kp2iwEkqXLzSL1n2T5HHIyPE=;
-	b=sM+CPfS1R/0wR3XuR4lXdKWkpcptwqpQPVwcy1GCuJDeut+V5E9genPrUnZuk1Mlc5ni1/GeykQCqsTOYTd9JApGQIGd1NBgpNqmU89Kg6MC3+ULHVzPXiXH2U0lO9owkKz2FDIwCsUSJKFgio0ns/XajUZwDcxVQl78AabEF34=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=Yad04zM0Kkh1780Wi44Ih12pNGLER97Cs3zmY1tIb0OnjchPYqg8VUNqZgANl0Bqnwc7n/gRpUKiyO+x7Q1JrUgqkbnwUS7Mmz9fLM9bcFEN6qorinvFpuu1n+sUgX2prMjI40GXhl44AHx2meYKGO79n2cHl+vUYvxNt4ZdEKA=
-Received: by 10.100.214.19 with SMTP id m19mr874374ang.50.1211864796397;
-	Mon, 26 May 2008 22:06:36 -0700 (PDT)
-Received: by 10.100.205.7 with HTTP; Mon, 26 May 2008 22:06:36 -0700 (PDT)
-Message-ID: <cbce21fb0805262206g25672b5dve679da1f9cf054a3@mail.gmail.com>
-Date: Tue, 27 May 2008 09:36:36 +0430
-From: E.R <elhamrastgoo@gmail.com>
-To: grub-devel@gnu.org
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1K0w7X-0005aW-Tl
+	for grub-devel@gnu.org; Tue, 27 May 2008 06:09:32 -0400
+Received: from aarprv06.charter.net ([10.20.200.76]) by mta11.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080527100923.YDOU5653.mta11.charter.net@aarprv06.charter.net>
+	for <grub-devel@gnu.org>; Tue, 27 May 2008 06:09:23 -0400
+Received: from [192.168.0.104] (really [71.10.234.12])
+	by aarprv06.charter.net with ESMTP
+	id <20080527100923.WGTC3194.aarprv06.charter.net@[192.168.0.104]>
+	for <grub-devel@gnu.org>; Tue, 27 May 2008 06:09:23 -0400
+Message-ID: <483BDDD2.1010608@isaac.cedarswampstudios.org>
+Date: Tue, 27 May 2008 06:09:22 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_11473_28885271.1211864796388"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: grub-install
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980805250432u2a98b224of9aa709fc0db6510@mail.gmail.com>	<48398A66.5010902@isaac.cedarswampstudios.org>	<ca0f59980805250944h31c183a6lfe0cbb09007b6aa9@mail.gmail.com>	<483ABA62.6080308@isaac.cedarswampstudios.org>	<ca0f59980805260723r12e3b828y7a45b89c48786fe7@mail.gmail.com>	<483B0B53.1090001@isaac.cedarswampstudios.org>
+	<ca0f59980805261243k5a4baf59m61d6b8539bcc4c64@mail.gmail.com>
+In-Reply-To: <ca0f59980805261243k5a4baf59m61d6b8539bcc4c64@mail.gmail.com>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
+Subject: Re: x86_64 EFI support for grub2 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,27 +48,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 May 2008 05:06:40 -0000
+X-List-Received-Date: Tue, 27 May 2008 10:09:33 -0000
 
-------=_Part_11473_28885271.1211864796388
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Bean wrote:
+> BTW, you can check out the firmware info in "About rEFIt" icon in the
+> refit boot menu. Here is my info:
+> 
+> EFI Revision 1.10
+> Platform: x86_64 (64 bit)
+> Firmware: Apple 1.10
+> 
+> I guess your firmware is 32-bit, even though the cpu is 64-bit.
 
-hi!
-i can't install grub2 into sdb hard, it install in sda but dont install in
-sdb, how to do  it?
+Dunno.  All my rEFIt says about itself of substance in that "About 
+rEFIt" is that it's version 0.9.  Is yours one of those newer ("Santa 
+Rosa") MacBooks that require at least refit 0.10? (I think it's because 
+those firmwares require 64-bit EFI image)
 
--- 
-e.r
+[rEFIt] "Version 0.10 (June 14, 2007):
+     * Supports the new “Santa Rosa” generation of MacBook Pro models.
+     * All binaries built as “fat” 32-bit and 64-bit. (May not work on 
+non-Apple EFI firmwares.)" http://refit.sourceforge.net/history.html
 
-------=_Part_11473_28885271.1211864796388
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+But we (GRUB) aren't refit -- we just need to know that we can't use 
+that kind of multi-arch image to support all x86 and x86-64 EFI platforms.
 
-hi!<br>i can&#39;t install grub2 into sdb hard, it install in sda but dont install in sdb, how to do&nbsp; it?<br clear="all"><br>-- <br>e.r
-
-------=_Part_11473_28885271.1211864796388--
+-Isaac
 
 
