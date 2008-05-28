@@ -1,41 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K1P6X-0005SH-5a
-	for mharc-grub-devel@gnu.org; Wed, 28 May 2008 13:06:25 -0400
+	id 1K1QOa-0006f8-Ai
+	for mharc-grub-devel@gnu.org; Wed, 28 May 2008 14:29:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K1P6U-0005Rr-P6
-	for grub-devel@gnu.org; Wed, 28 May 2008 13:06:22 -0400
+	id 1K1QOY-0006ez-Kr
+	for grub-devel@gnu.org; Wed, 28 May 2008 14:29:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K1P6T-0005Rb-8g
-	for grub-devel@gnu.org; Wed, 28 May 2008 13:06:22 -0400
-Received: from [199.232.76.173] (port=55157 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K1P6T-0005RR-0e
-	for grub-devel@gnu.org; Wed, 28 May 2008 13:06:21 -0400
-Received: from ug-out-1314.google.com ([66.249.92.174]:33131)
+	id 1K1QOW-0006en-7D
+	for grub-devel@gnu.org; Wed, 28 May 2008 14:29:05 -0400
+Received: from [199.232.76.173] (port=44634 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K1QOW-0006ek-2k
+	for grub-devel@gnu.org; Wed, 28 May 2008 14:29:04 -0400
+Received: from an-out-0708.google.com ([209.85.132.242]:6212)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <michael@gorven.za.net>) id 1K1P6S-0005iq-JI
-	for grub-devel@gnu.org; Wed, 28 May 2008 13:06:20 -0400
-Received: by ug-out-1314.google.com with SMTP id l31so180556ugc.48
-	for <grub-devel@gnu.org>; Wed, 28 May 2008 10:06:19 -0700 (PDT)
-Received: by 10.67.40.15 with SMTP id s15mr3888834ugj.53.1211994378981;
-	Wed, 28 May 2008 10:06:18 -0700 (PDT)
-Received: from molech ( [41.241.6.219])
-	by mx.google.com with ESMTPS id y7sm15585575ugc.3.2008.05.28.10.06.16
-	(version=SSLv3 cipher=RC4-MD5); Wed, 28 May 2008 10:06:18 -0700 (PDT)
-From: Michael Gorven <michael@gorven.za.net>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 28 May 2008 19:06:00 +0200
+	(envelope-from <isaacmarcos100010@gmail.com>) id 1K1QOV-0005Qg-Mc
+	for grub-devel@gnu.org; Wed, 28 May 2008 14:29:03 -0400
+Received: by an-out-0708.google.com with SMTP id c38so645540ana.84
+	for <grub-devel@gnu.org>; Wed, 28 May 2008 11:29:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:from:to:subject:date:user-agent:cc:references:in-reply-to:x-face:mime-version:content-type:content-transfer-encoding:content-disposition:message-id;
+	bh=sS87QQC8HvSe9es46cHE0cOnMKqRkigJXWLjJ8p11RQ=;
+	b=BXNuhk+EHY8jCKmErU9h6xNdasJIfZxcbpwA0n5Zl02/4cL70s7Y3qkZviycN8NGYlr0pQuXlr1xpDv/gzxtO/zf10SlMjjd0qZ4vKi9i6XyIVHlTgQ+ATh+LrEV65TqfFZ2ac+BM1OXPogWByra/jZs4Wy8sNQcnBZGOTogC80=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=from:to:subject:date:user-agent:cc:references:in-reply-to:x-face:mime-version:content-type:content-transfer-encoding:content-disposition:message-id;
+	b=d8l3hk/Vm852Y8TSY+wwevnU9fEM+zou9GSh44hF03ppmqHyzib8DlVQ5mFsrKIN8N+EUjq16GL8EqFV1WPFV3owtBtOWksPYL0+ZlQm2d2MQjF3T+qPUTVmh4vW5mZo7RK4ncz0ks10BDwWq6ES/5k4rH9KV9Pe2ai6vQcs7Ko=
+Received: by 10.100.166.9 with SMTP id o9mr4421977ane.91.1211999341908;
+	Wed, 28 May 2008 11:29:01 -0700 (PDT)
+Received: from dsktop01.iafcg.loc ( [190.75.165.30])
+	by mx.google.com with ESMTPS id c37sm17438092ana.11.2008.05.28.11.28.58
+	(version=TLSv1/SSLv3 cipher=RC4-MD5);
+	Wed, 28 May 2008 11:29:00 -0700 (PDT)
+From: "Isaac M. Marcos" <isaacmarcos100010@gmail.com>
+To: Robert Millan <rmh@aybabtu.com>
+Date: Wed, 28 May 2008 13:58:53 -0430
 User-Agent: KMail/1.9.9
-References: <200805221557.00974.michael@gorven.za.net>
-	<200805281841.52752.michael@gorven.za.net>
-	<483D8F2C.3040903@nic.fi>
-In-Reply-To: <483D8F2C.3040903@nic.fi>
+References: <200805080454.54578.isaacmarcos100010@gmail.com>
+	<1211453522.24846.3.camel@dv> <20080528133651.GA26495@thorin>
+In-Reply-To: <20080528133651.GA26495@thorin>
+X-Face: x-y\t15800Zgk#"~:Drp1}fo=N%pB*F8(J'>p}vH!s^cOfk.OkJcPPD#tY{V}N3:"-2Y>=?utf-8?q?B=0A=09RudWYi=5BV?=(q[woD:$pX],WnaV2Pp"&mBYiTK3g}RJsiBF<mI:j:.411!]GX-#ZsM"(=?utf-8?q?n=5CdLM=0A=09=3FR=7CJ+A?="=+~22>y3IGy'H<B92"bv+8SdP(jBt!1'eS/(w9]R",U0SZL"N1jn\^}68bmX(=?utf-8?q?Fq=0A=09?="IrCdS*|mA1vM>+&N,g0%lZ5;
+	$Ows7Zyv1D2r8s=]C=]6QHY=YyEr\;
+	1=F4C76~*(=?utf-8?q?2l=7B9=23=0A=09Z=5Db1dNIHPtCCvypAZi-0=5D=25kTcGn=27x8A=5C=5F-/?=
+	=?utf-8?q?7PW8=60?=<n`.yipecolK{0
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart10278818.1hW8iYqHJV";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
-Content-Transfer-Encoding: 7bit
-Message-Id: <200805281906.12892.michael@gorven.za.net>
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+Message-Id: <200805281358.56089.isaacmarcos100010@gmail.com>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: LUKS Cryptography Support
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: grub-probe gets a segfault
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,62 +61,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 May 2008 17:06:23 -0000
+X-List-Received-Date: Wed, 28 May 2008 18:29:06 -0000
 
---nextPart10278818.1hW8iYqHJV
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-
-On Wednesday 28 May 2008 18:58:20 Vesa J=C3=A4=C3=A4skel=C3=A4inen wrote:
-> Michael Gorven wrote:
-> > On Wednesday 28 May 2008 18:26:09 Vesa J=C3=A4=C3=A4skel=C3=A4inen wrot=
-e:
-> >> Michael Gorven wrote:
-> >>> Numerous ciphers and hashes from libgcrypt: Copyright FSF and LGPL 2.1
-> >>> AES cipher from Simon's patch: LGPL 2.1
-> >>
-> >> If we are to go with libgcrypt way... why you are not using AES from
-> >> there? (or is it not available for some reason?)
+El Wednesday 28 May 2008 09:06:51 Robert Millan escribi=C3=B3:
+> On Thu, May 22, 2008 at 06:52:02AM -0400, Pavel Roskin wrote:
+> > On Wed, 2008-05-21 at 20:20 -0430, Isaac M. Marcos wrote:
+> > > Today, I bump on this problem again on updating kernel. Because of th=
+is
+> > > fault, update-initramfs reports a failure. It can't find "/".
+> > >
+> > > grub-probe -t device /	-->	segfault!!
 > >
-> > Because Simon had an AES implementation in his patch already. I can
-> > replace it with libgcrypt's implementation if necessary.
+> > This patch should help.  It checks for the buffer overrun.  I still feel
+> > uneasy about applying it because it hides a bigger problem.
 >
-> My point being that, if we have minimal set of dependencies to elsewhere
-> it is easier to upgrade code to newer version if there is a need to.
-> Also now you only have to monitor one software source for changes. Using
-> more common implementation also benefits for some extra eyes looking at
-> the code.
+> The constraints are a bit unusual here.  We don't have a handler for
+> exceptions, so this error could mean your machine stops booting.  And
+> additionally this code is in fact run in situations where LVM might not
+> be used (e.g. grub-probe is probing something in an unrelated partition).
 >
-> I know that ppl here prefer to write code from scratch, but perhaps in
-> this case it would be good idea to use another GNU project for
-> additional code. Security is not the easiest topic in there to write
-> properly.
+> In both cases IMHO it's much more desireable to avoid the problem and
+> accept the lesser evil that our LVM code might not be as complete, but at
+> least it's robust.
+>
+> So I'd recommend to get this patch in.  If that makes you feel better abo=
+ut
+> this, how about adding a warning message in this fail condition?  (though,
+> note we have many fail conditions like this one in that function, and the=
+se
+> don't have any warning atm).
 
-I agree. I certainly wasn't going to write my own ciphers! I'll replace the=
-=20
-AES implementation with libgcrypt's.
+I also believe It should be included. How is that done?
 
-Michael
+> > diff --git a/disk/lvm.c b/disk/lvm.c
+> > index 1d898ff..997d15c 100644
+> > --- a/disk/lvm.c
+> > +++ b/disk/lvm.c
+> > @@ -302,9 +302,12 @@ grub_lvm_scan_device (const char *name)
+> >    rlocn =3D mdah->raw_locns;
+> >    p =3D q =3D metadatabuf + grub_le_to_cpu64 (rlocn->offset);
+> >
+> > -  while (*q !=3D ' ')
+> > +  while (*q !=3D ' ' && q < metadatabuf + mda_size)
+> >      q++;
+> >
+> > +  if (q =3D=3D metadatabuf + mda_size)
+> > +    goto fail2;
+> > +
+> >    vgname_len =3D q - p;
+> >    vgname =3D grub_malloc (vgname_len + 1);
+> >    if (!vgname)
+
+
 
 =2D-=20
-http://michael.gorven.za.net
-PGP Key ID 6612FE85
-S/MIME Key ID D33AEB31
+Isaac M. Marcos
+GPG key 0xC9045C1B
+5633 ECAF 44B1 8A5D 9371 DCDA 4620 A016 C904 5C1B
 
---nextPart10278818.1hW8iYqHJV
-Content-Type: application/pgp-signature; name=signature.asc 
-Content-Description: This is a digitally signed message part.
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iD8DBQBIPZEEO9SWvWYS/oURAvpLAJ9NOW7CwH5PXwNQXNlArT3PnLxxVQCgqpeu
-Ifm6XNdW37PIMXCw08nc3Sw=
-=Z938
------END PGP SIGNATURE-----
-
---nextPart10278818.1hW8iYqHJV--
+The only place success comes before work is in the dictionary.
+VINCE LOMBARDI
 
 
