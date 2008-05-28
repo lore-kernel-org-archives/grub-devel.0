@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K1Ehn-0005Jr-14
-	for mharc-grub-devel@gnu.org; Wed, 28 May 2008 02:00:11 -0400
+	id 1K1LX6-0000Wv-6u
+	for mharc-grub-devel@gnu.org; Wed, 28 May 2008 09:17:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K1Ehk-0005Jm-LT
-	for grub-devel@gnu.org; Wed, 28 May 2008 02:00:08 -0400
+	id 1K1LX4-0000Vp-FV
+	for grub-devel@gnu.org; Wed, 28 May 2008 09:17:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K1Ehi-0005JT-Gl
-	for grub-devel@gnu.org; Wed, 28 May 2008 02:00:08 -0400
-Received: from [199.232.76.173] (port=38218 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K1Ehi-0005JQ-C1
-	for grub-devel@gnu.org; Wed, 28 May 2008 02:00:06 -0400
-Received: from an-out-0708.google.com ([209.85.132.241]:19614)
+	id 1K1LX2-0000UQ-UN
+	for grub-devel@gnu.org; Wed, 28 May 2008 09:17:34 -0400
+Received: from [199.232.76.173] (port=55615 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K1LX2-0000UN-Oz
+	for grub-devel@gnu.org; Wed, 28 May 2008 09:17:32 -0400
+Received: from py-out-1112.google.com ([64.233.166.183]:18314)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <elhamrastgoo@gmail.com>) id 1K1Ehh-0007OK-UP
-	for grub-devel@gnu.org; Wed, 28 May 2008 02:00:06 -0400
-Received: by an-out-0708.google.com with SMTP id c38so582400ana.84
-	for <grub-devel@gnu.org>; Tue, 27 May 2008 23:00:04 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1K1LX2-0000Y6-T2
+	for grub-devel@gnu.org; Wed, 28 May 2008 09:17:33 -0400
+Received: by py-out-1112.google.com with SMTP id p76so1823920pyb.1
+	for <grub-devel@gnu.org>; Wed, 28 May 2008 06:17:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type;
-	bh=IQjke8qG5TM8JiWY3KC9hZFCZVf2vR5AQ59HCjQNSkY=;
-	b=ccB93ItbhiV+B4bYKZg0rQTYHUdiYFEv2GgHxEaWfJtIbApmeJ1+2UzNDla1MNscpb7XG8C7h5el5mN9tkSuGok6ieWPfXB1xQmXec7K81pwsKg68/3b3MY/vw82N5/cnYnjUS4HI0slLXponSQJmf9o3JHr+f+da5BsaXk0jKM=
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	bh=ibfgG7+BdeNVMaY/cJnF+XB1X3Edu+XXYCC5ZGvxj94=;
+	b=szl0kArKHsLVJElEOX6Yk+FsjT4AT9A2NpN8k6bxnBHeQFHcBojIEcwQm4YiS3/fuCQl5fpfA2N3Uwnx9Zj9XTIeaqh74AY6QVxnayYxwLQAB70lfnhbrUWw23kh/fK9gfrl8J5P76NbUhQUruNyFzkuCM5XnpdIV4/MKh4Zezs=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=prbhdx2bVliRn7TnHa+I+XH+NTnPfydlrHEtNkEpQkch7/BOpfAXCUownF+VOEIDicVb2fMf7+ptSHlxC6V713D8sZIrTav58UYluIWLfJZ/UvC5DtEiC8aU5ax3LPQErVcK9vP9pAioXcSg8QVstMjcGwhcLxbQ64Qzcg6N3ZE=
-Received: by 10.100.58.19 with SMTP id g19mr3087012ana.44.1211954404199;
-	Tue, 27 May 2008 23:00:04 -0700 (PDT)
-Received: by 10.100.205.7 with HTTP; Tue, 27 May 2008 23:00:04 -0700 (PDT)
-Message-ID: <cbce21fb0805272300i80c4f79j5ad7d3dd67534e30@mail.gmail.com>
-Date: Wed, 28 May 2008 10:30:04 +0430
-From: E.R <elhamrastgoo@gmail.com>
+	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
+	b=j0kyFtyewqvGu72FwqTWSkZDN5EjL2H08RdPetGGfJ+a3/HeivagPCSjCaKTRaLaFhybPJVHQhFaPX777dlg/pVw22DZM7hmvTrf3BNUP+N7EfjQ0A9whgZbIRlWqeimULQnIfzvzynGe0x174UWXGgNejbhRWlhJqBCNqf9Sdg=
+Received: by 10.140.178.21 with SMTP id a21mr294424rvf.209.1211980650994;
+	Wed, 28 May 2008 06:17:30 -0700 (PDT)
+Received: by 10.140.162.3 with HTTP; Wed, 28 May 2008 06:17:30 -0700 (PDT)
+Message-ID: <bda1cfca0805280617r41e13f00n577efc1a9c7fd93b@mail.gmail.com>
+Date: Wed, 28 May 2008 15:17:30 +0200
+From: "=?UTF-8?Q?Javier_Mart=C3=ADn?=" <lordhabbit@gmail.com>
 To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_18406_26241896.1211954404185"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: grub-install
+Subject: Re: Replacing the legacy 'map' command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,50 +48,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 May 2008 06:00:09 -0000
+X-List-Received-Date: Wed, 28 May 2008 13:17:34 -0000
 
-------=_Part_18406_26241896.1211954404185
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+> The cooperation between modules is not hard, but I think
+> map -first (hdx) will be more useful. Such command just swaps hd0 and hdx
+> drives. This also covers the scenarios when we chainload something else
+> than first sector of given partition.
+>
+> And maybe we can also consider following syntax:
+> map -pos (hd2) (hd0) (hd4)
+> with meaning:
+>   hd0->hd1,
+>   hd1->nothing
+>   hd2->hd0,
+>   hd3 not touch,
+>   hd4->hd2
+> I.e. positional syntax, first argument is mapped to (hd0), second to (hd1),
+>   and so on.
+>
+> This syntax will be sufficient most times and writing
+>   chainloader --automap (hd1,0)+1
+> is same as writing
+>   map -first (hd1)
+>   chainloader (hd1,0)+1
+> or
+>   setting grub root to (hd1,0)
+>   map -root
+>   chainloader +1
+>
+> --
+> Tomas Ebenlendr
 
-hi!
-very thnx Pavel Roskin, i do :
+Well, such "additional" UIs will be useful, and there seems to be some
+consensus on how this should be done:
+   1.- There should be a new command called somethink like "drivemap"
+and based on a new module that would provide the drive mapping
+capabilities.
+   2.- This module would be available in x86/PC (and, if it is ever
+split from it, AMD64/PC), and would work by saving the user requested
+mappings and installing a pre-boot GRUB routine.
+   3.- Such a routine would, before the execution of grub_X_real_boot,
+install the appropate ISRs (which are mostly available in GRUB Legacy
+code) to make the mappings effective, no matter what the OS loader is
+- chain, multiboot, etc.
 
-mount /dev/sdb1 /mnt/tmp
-grub-install --root-directory=/mnt/tmp /dev/sdb
-umount  /mnt/tmp
+Therefore, if there are no objections to this plan, I can start the
+implementation (when I finish my exams, of course u_u). I think I will
+initially place the ISR installation code in
+grub_chainloader_real_boot in order to have a working version right
+away, then move it away into its own function and, however the way,
+"register" it with the boot routines so that it is executed as
+mentioned above. Other modules/commands would be later modified to add
+drivemap-related functionality. Is there any site/document (apart from
+the sources themselves) in which I can learn more about the internals
+of GRUB2 and, specifically, the "boot" command sequence?.
 
-but grub2 don't install in sdb, i have 2 hard, sda & sdb , & my linux is
-into sdb. i want to change my grub-0.97  to grub-1.96, i bulid grub-1.96.rpm
-and install it with command :
+Habbit
 
-rpm -ivh grub-1.96.rpm
-
-, but it don't work in sdb . so i install grub-1.96.tar.gz in sdb and use :
-grub-install /dev/sda , i see this error:
-
-*welcome in grub!
-Enterin into rescue mode ...
-grub rescue >
-
-*again thnx a lot for your answer
-
--- 
-e.r
-
-------=_Part_18406_26241896.1211954404185
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-hi!<br>very thnx Pavel Roskin, i do : <br><br>
-mount /dev/sdb1 /mnt/tmp<br>
-grub-install --root-directory=/mnt/tmp /dev/sdb<br>
-umount&nbsp; /mnt/tmp<br><br>but grub2 don&#39;t install in sdb, i have 2 hard, sda &amp; sdb , &amp; my linux is into sdb. i want to change my grub-0.97&nbsp; to grub-1.96, i bulid grub-1.96.rpm and install it with command : <br>
-<br>rpm -ivh grub-1.96.rpm<br><br>, but it don&#39;t work in sdb . so i install grub-1.96.tar.gz in sdb and use :<br>grub-install /dev/sda , i see this error:<br><br><b>welcome in grub!<br>Enterin into rescue mode ...<br>
-grub rescue &gt;<br><br></b>again thnx a lot for your answer<br clear="all"><br>-- <br>e.r
-
-------=_Part_18406_26241896.1211954404185--
+---no PGP signature, I'm writing from the uni---
 
 
