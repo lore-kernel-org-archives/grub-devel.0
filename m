@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K1Rog-0001AV-0J
-	for mharc-grub-devel@gnu.org; Wed, 28 May 2008 16:00:10 -0400
+	id 1K1S3u-0004lb-Bz
+	for mharc-grub-devel@gnu.org; Wed, 28 May 2008 16:15:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K1Roe-0001AQ-AR
-	for grub-devel@gnu.org; Wed, 28 May 2008 16:00:08 -0400
+	id 1K1S3t-0004lG-Fw
+	for grub-devel@gnu.org; Wed, 28 May 2008 16:15:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K1Roc-0001AE-43
-	for grub-devel@gnu.org; Wed, 28 May 2008 16:00:06 -0400
-Received: from [199.232.76.173] (port=49903 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K1Roc-0001AB-16
-	for grub-devel@gnu.org; Wed, 28 May 2008 16:00:06 -0400
-Received: from aybabtu.com ([69.60.117.155]:38022)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K1Rob-0004XS-JQ
-	for grub-devel@gnu.org; Wed, 28 May 2008 16:00:05 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K1RoK-0007MK-U0
-	for grub-devel@gnu.org; Wed, 28 May 2008 21:59:49 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K1RoO-0002r1-Gc
-	for grub-devel@gnu.org; Wed, 28 May 2008 21:59:52 +0200
-Date: Wed, 28 May 2008 21:59:52 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080528195952.GA10859@thorin>
-References: <200805221557.00974.michael@gorven.za.net>
-	<200805281630.10598.michael@gorven.za.net>
-	<483D87A1.4090201@nic.fi>
-	<200805281841.52752.michael@gorven.za.net>
-	<483D8F2C.3040903@nic.fi>
+	id 1K1S3s-0004ks-46
+	for grub-devel@gnu.org; Wed, 28 May 2008 16:15:53 -0400
+Received: from [199.232.76.173] (port=37911 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K1S3r-0004kp-Uv
+	for grub-devel@gnu.org; Wed, 28 May 2008 16:15:51 -0400
+Received: from mta21.charter.net ([216.33.127.81]:47261)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1K1S3r-0006mj-Pj
+	for grub-devel@gnu.org; Wed, 28 May 2008 16:15:51 -0400
+Received: from aarprv06.charter.net ([10.20.200.76]) by mta21.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080528201542.KAGW23078.mta21.charter.net@aarprv06.charter.net>
+	for <grub-devel@gnu.org>; Wed, 28 May 2008 16:15:42 -0400
+Received: from [192.168.0.104] (really [71.10.234.12])
+	by aarprv06.charter.net with ESMTP
+	id <20080528201542.IWJB3194.aarprv06.charter.net@[192.168.0.104]>
+	for <grub-devel@gnu.org>; Wed, 28 May 2008 16:15:42 -0400
+Message-ID: <483DBD66.5030407@isaac.cedarswampstudios.org>
+Date: Wed, 28 May 2008 16:15:34 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <483D8F2C.3040903@nic.fi>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: LUKS Cryptography Support
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <48398A66.5010902@isaac.cedarswampstudios.org>	<ca0f59980805250944h31c183a6lfe0cbb09007b6aa9@mail.gmail.com>	<483ABA62.6080308@isaac.cedarswampstudios.org>	<ca0f59980805260723r12e3b828y7a45b89c48786fe7@mail.gmail.com>	<483B0B53.1090001@isaac.cedarswampstudios.org>	<ca0f59980805261243k5a4baf59m61d6b8539bcc4c64@mail.gmail.com>	<483BDDD2.1010608@isaac.cedarswampstudios.org>	<ca0f59980805270338qfd3492cnc100759195b51a42@mail.gmail.com>	<483BF949.6020708@isaac.cedarswampstudios.org>	<ca0f59980805270523w7b28818ewc789d16d00588b91@mail.gmail.com>
+	<20080528141735.GI26495@thorin>
+In-Reply-To: <20080528141735.GI26495@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
+Subject: Re: x86_64 EFI support for grub2 ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,22 +48,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 May 2008 20:00:08 -0000
+X-List-Received-Date: Wed, 28 May 2008 20:15:53 -0000
 
-On Wed, May 28, 2008 at 07:58:20PM +0300, Vesa Jääskeläinen wrote:
+Robert Millan wrote:
+> On Tue, May 27, 2008 at 08:23:09PM +0800, Bean wrote:
+>> It's possible to create multiple arch image, but it requires some
+>> extra work. We need to compile i386-efi and x86_64-efi separately,
+>> then use a tool to merge them. This can't be done in a single step.
 > 
-> I know that ppl here prefer to write code from scratch, but perhaps in 
-> this case it would be good idea to use another GNU project for 
-> additional code. Security is not the easiest topic in there to write 
-> properly.
+> Why not just drop the -m32 and always build "native" images?  So if you
+> build the i386-efi target on i386, you get a 32-bit image and if you build
+> it on x86_64 you get a 64-bit one?
 
-I second that.
+take the MacBook.  There are different versions, let's call them (A), 
+the original MacBook, 32-bit CPU; (B), mine, 64-bit CPU; and (C), 
+Bean's, 64-bit CPU.
 
--- 
-Robert Millan
+A and B require 32-bit EFI image. (actually, B might accept both 32 and 
+64 bits images, I'm not sure)
+C requires 64-bit EFI image.
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+I can run a 32-bit distro and linux-kernel on any of them -- A, B or C. 
+  I can run a 64-bit distro on B or C.
+
+Basically, neither CPU nor system arch tells you what kind of EFI image 
+is "native".  There must be some way to find out what kind of image *is* 
+native -- but I have no idea what it is.
+
+-Isaac
 
 
