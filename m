@@ -1,37 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K1OUf-0008SJ-3d
-	for mharc-grub-devel@gnu.org; Wed, 28 May 2008 12:27:17 -0400
+	id 1K1Oj0-0003NR-6y
+	for mharc-grub-devel@gnu.org; Wed, 28 May 2008 12:42:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K1OUd-0008Rp-EN
-	for grub-devel@gnu.org; Wed, 28 May 2008 12:27:15 -0400
+	id 1K1Oix-0003MT-WB
+	for grub-devel@gnu.org; Wed, 28 May 2008 12:42:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K1OUb-0008R6-Sg
-	for grub-devel@gnu.org; Wed, 28 May 2008 12:27:15 -0400
-Received: from [199.232.76.173] (port=47978 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K1OUb-0008Qy-NL
-	for grub-devel@gnu.org; Wed, 28 May 2008 12:27:13 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:56000
-	helo=jenni2.rokki.sonera.fi)
+	id 1K1Oiw-0003LT-FL
+	for grub-devel@gnu.org; Wed, 28 May 2008 12:42:03 -0400
+Received: from [199.232.76.173] (port=39910 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K1Oiw-0003LO-7Y
+	for grub-devel@gnu.org; Wed, 28 May 2008 12:42:02 -0400
+Received: from ug-out-1314.google.com ([66.249.92.172]:2612)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1K1OUb-00044w-Cd
-	for grub-devel@gnu.org; Wed, 28 May 2008 12:27:13 -0400
-Received: from [127.0.0.1] (88.193.32.97) by jenni2.rokki.sonera.fi (8.5.014)
-	id 483BB47A00169CCB for grub-devel@gnu.org;
-	Wed, 28 May 2008 19:27:12 +0300
-Message-ID: <483D87E2.6080304@nic.fi>
-Date: Wed, 28 May 2008 19:27:14 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
-MIME-Version: 1.0
+	(envelope-from <michael@gorven.za.net>) id 1K1Oiv-0007mA-Se
+	for grub-devel@gnu.org; Wed, 28 May 2008 12:42:02 -0400
+Received: by ug-out-1314.google.com with SMTP id l31so175474ugc.48
+	for <grub-devel@gnu.org>; Wed, 28 May 2008 09:42:00 -0700 (PDT)
+Received: by 10.67.100.12 with SMTP id c12mr1145674ugm.0.1211992919451;
+	Wed, 28 May 2008 09:41:59 -0700 (PDT)
+Received: from molech ( [41.241.6.219])
+	by mx.google.com with ESMTPS id w28sm4260988uge.50.2008.05.28.09.41.56
+	(version=SSLv3 cipher=RC4-MD5); Wed, 28 May 2008 09:41:58 -0700 (PDT)
+From: Michael Gorven <michael@gorven.za.net>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <48398A66.5010902@isaac.cedarswampstudios.org>	<ca0f59980805250944h31c183a6lfe0cbb09007b6aa9@mail.gmail.com>	<483ABA62.6080308@isaac.cedarswampstudios.org>	<ca0f59980805260723r12e3b828y7a45b89c48786fe7@mail.gmail.com>	<483B0B53.1090001@isaac.cedarswampstudios.org>	<ca0f59980805261243k5a4baf59m61d6b8539bcc4c64@mail.gmail.com>	<483BDDD2.1010608@isaac.cedarswampstudios.org>	<ca0f59980805270338qfd3492cnc100759195b51a42@mail.gmail.com>	<483BF949.6020708@isaac.cedarswampstudios.org>	<ca0f59980805270523w7b28818ewc789d16d00588b91@mail.gmail.com>
-	<20080528141735.GI26495@thorin>
-In-Reply-To: <20080528141735.GI26495@thorin>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Date: Wed, 28 May 2008 18:41:45 +0200
+User-Agent: KMail/1.9.9
+References: <200805221557.00974.michael@gorven.za.net>
+	<200805281630.10598.michael@gorven.za.net>
+	<483D87A1.4090201@nic.fi>
+In-Reply-To: <483D87A1.4090201@nic.fi>
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="nextPart8141860.egv9JHfvT9";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: x86_64 EFI support for grub2 ?
+Message-Id: <200805281841.52752.michael@gorven.za.net>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: LUKS Cryptography Support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,19 +48,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 May 2008 16:27:15 -0000
+X-List-Received-Date: Wed, 28 May 2008 16:42:04 -0000
 
-Robert Millan wrote:
-> On Tue, May 27, 2008 at 08:23:09PM +0800, Bean wrote:
->> It's possible to create multiple arch image, but it requires some
->> extra work. We need to compile i386-efi and x86_64-efi separately,
->> then use a tool to merge them. This can't be done in a single step.
-> 
-> Why not just drop the -m32 and always build "native" images?  So if you
-> build the i386-efi target on i386, you get a 32-bit image and if you build
-> it on x86_64 you get a 64-bit one?
+--nextPart8141860.egv9JHfvT9
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-No. Consider build farm.
+On Wednesday 28 May 2008 18:26:09 Vesa J=C3=A4=C3=A4skel=C3=A4inen wrote:
+> Michael Gorven wrote:
+> > Numerous ciphers and hashes from libgcrypt: Copyright FSF and LGPL 2.1
+> > AES cipher from Simon's patch: LGPL 2.1
+>
+> If we are to go with libgcrypt way... why you are not using AES from
+> there? (or is it not available for some reason?)
 
+Because Simon had an AES implementation in his patch already. I can replace=
+ it=20
+with libgcrypt's implementation if necessary.
+
+> > Two pieces of code I've used: GPL 2 or later
+>
+> Those being?
+
+AFsplitter [1] and a PBKDF2 implementation [2], both of which are used in L=
+UKS=20
+key management. I noticed now that the PBKDF2 is copyright by the FSF, whic=
+h=20
+might simplify things.
+
+Michael
+
+[1] http://clemens.endorphin.org/AFsplitter
+[2] http://www.koders.com/c/fidB24883CA02C26631C5E52CBCB84E74E0EE58840A.aspx
+
+=2D-=20
+http://michael.gorven.za.net
+PGP Key ID 6612FE85
+S/MIME Key ID D33AEB31
+
+--nextPart8141860.egv9JHfvT9
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQBIPYtQO9SWvWYS/oURAu9SAKCplzAARJvmpk4FJc3+SQwlbWYacACgkUkU
+POky4Nyed3qNyG5VGywAiJs=
+=/Mv0
+-----END PGP SIGNATURE-----
+
+--nextPart8141860.egv9JHfvT9--
 
 
