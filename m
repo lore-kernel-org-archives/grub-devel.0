@@ -1,41 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K1LX6-0000Wv-6u
-	for mharc-grub-devel@gnu.org; Wed, 28 May 2008 09:17:36 -0400
+	id 1K1Lqb-0007dp-AO
+	for mharc-grub-devel@gnu.org; Wed, 28 May 2008 09:37:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K1LX4-0000Vp-FV
-	for grub-devel@gnu.org; Wed, 28 May 2008 09:17:34 -0400
+	id 1K1LqZ-0007ct-Ho
+	for grub-devel@gnu.org; Wed, 28 May 2008 09:37:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K1LX2-0000UQ-UN
-	for grub-devel@gnu.org; Wed, 28 May 2008 09:17:34 -0400
-Received: from [199.232.76.173] (port=55615 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K1LX2-0000UN-Oz
-	for grub-devel@gnu.org; Wed, 28 May 2008 09:17:32 -0400
-Received: from py-out-1112.google.com ([64.233.166.183]:18314)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1K1LX2-0000Y6-T2
-	for grub-devel@gnu.org; Wed, 28 May 2008 09:17:33 -0400
-Received: by py-out-1112.google.com with SMTP id p76so1823920pyb.1
-	for <grub-devel@gnu.org>; Wed, 28 May 2008 06:17:31 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	bh=ibfgG7+BdeNVMaY/cJnF+XB1X3Edu+XXYCC5ZGvxj94=;
-	b=szl0kArKHsLVJElEOX6Yk+FsjT4AT9A2NpN8k6bxnBHeQFHcBojIEcwQm4YiS3/fuCQl5fpfA2N3Uwnx9Zj9XTIeaqh74AY6QVxnayYxwLQAB70lfnhbrUWw23kh/fK9gfrl8J5P76NbUhQUruNyFzkuCM5XnpdIV4/MKh4Zezs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type:content-transfer-encoding:content-disposition;
-	b=j0kyFtyewqvGu72FwqTWSkZDN5EjL2H08RdPetGGfJ+a3/HeivagPCSjCaKTRaLaFhybPJVHQhFaPX777dlg/pVw22DZM7hmvTrf3BNUP+N7EfjQ0A9whgZbIRlWqeimULQnIfzvzynGe0x174UWXGgNejbhRWlhJqBCNqf9Sdg=
-Received: by 10.140.178.21 with SMTP id a21mr294424rvf.209.1211980650994;
-	Wed, 28 May 2008 06:17:30 -0700 (PDT)
-Received: by 10.140.162.3 with HTTP; Wed, 28 May 2008 06:17:30 -0700 (PDT)
-Message-ID: <bda1cfca0805280617r41e13f00n577efc1a9c7fd93b@mail.gmail.com>
-Date: Wed, 28 May 2008 15:17:30 +0200
-From: "=?UTF-8?Q?Javier_Mart=C3=ADn?=" <lordhabbit@gmail.com>
-To: grub-devel@gnu.org
+	id 1K1LqW-0007bi-NW
+	for grub-devel@gnu.org; Wed, 28 May 2008 09:37:43 -0400
+Received: from [199.232.76.173] (port=32836 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K1LqW-0007bX-HF
+	for grub-devel@gnu.org; Wed, 28 May 2008 09:37:40 -0400
+Received: from aybabtu.com ([69.60.117.155]:53331)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K1LqW-0005HQ-FN
+	for grub-devel@gnu.org; Wed, 28 May 2008 09:37:40 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1K1Lpu-0006nY-HY; Wed, 28 May 2008 15:37:14 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1K1Lpj-0006x3-U0; Wed, 28 May 2008 15:36:52 +0200
+Date: Wed, 28 May 2008 15:36:51 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080528133651.GA26495@thorin>
+References: <200805080454.54578.isaacmarcos100010@gmail.com>
+	<3ac92b10805161048q6b4e12b4kd8cca66644d904a9@mail.gmail.com>
+	<1210960960.19414.6.camel@dv>
+	<200805212021.11751.isaacmarcos100010@gmail.com>
+	<1211453522.24846.3.camel@dv>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Replacing the legacy 'map' command
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1211453522.24846.3.camel@dv>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: "Isaac M. Marcos" <isaacmarcos100010@gmail.com>
+Subject: Re: grub-probe gets a segfault
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,63 +56,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 May 2008 13:17:34 -0000
+X-List-Received-Date: Wed, 28 May 2008 13:37:43 -0000
 
-> The cooperation between modules is not hard, but I think
-> map -first (hdx) will be more useful. Such command just swaps hd0 and hdx
-> drives. This also covers the scenarios when we chainload something else
-> than first sector of given partition.
->
-> And maybe we can also consider following syntax:
-> map -pos (hd2) (hd0) (hd4)
-> with meaning:
->   hd0->hd1,
->   hd1->nothing
->   hd2->hd0,
->   hd3 not touch,
->   hd4->hd2
-> I.e. positional syntax, first argument is mapped to (hd0), second to (hd1),
->   and so on.
->
-> This syntax will be sufficient most times and writing
->   chainloader --automap (hd1,0)+1
-> is same as writing
->   map -first (hd1)
->   chainloader (hd1,0)+1
-> or
->   setting grub root to (hd1,0)
->   map -root
->   chainloader +1
->
-> --
-> Tomas Ebenlendr
+On Thu, May 22, 2008 at 06:52:02AM -0400, Pavel Roskin wrote:
+> On Wed, 2008-05-21 at 20:20 -0430, Isaac M. Marcos wrote:
+> > Today, I bump on this problem again on updating kernel. Because of this fault, 
+> > update-initramfs reports a failure. It can't find "/".
+> > 
+> > grub-probe -t device /	-->	segfault!!
+> 
+> This patch should help.  It checks for the buffer overrun.  I still feel
+> uneasy about applying it because it hides a bigger problem.
 
-Well, such "additional" UIs will be useful, and there seems to be some
-consensus on how this should be done:
-   1.- There should be a new command called somethink like "drivemap"
-and based on a new module that would provide the drive mapping
-capabilities.
-   2.- This module would be available in x86/PC (and, if it is ever
-split from it, AMD64/PC), and would work by saving the user requested
-mappings and installing a pre-boot GRUB routine.
-   3.- Such a routine would, before the execution of grub_X_real_boot,
-install the appropate ISRs (which are mostly available in GRUB Legacy
-code) to make the mappings effective, no matter what the OS loader is
-- chain, multiboot, etc.
+The constraints are a bit unusual here.  We don't have a handler for
+exceptions, so this error could mean your machine stops booting.  And
+additionally this code is in fact run in situations where LVM might not
+be used (e.g. grub-probe is probing something in an unrelated partition).
 
-Therefore, if there are no objections to this plan, I can start the
-implementation (when I finish my exams, of course u_u). I think I will
-initially place the ISR installation code in
-grub_chainloader_real_boot in order to have a working version right
-away, then move it away into its own function and, however the way,
-"register" it with the boot routines so that it is executed as
-mentioned above. Other modules/commands would be later modified to add
-drivemap-related functionality. Is there any site/document (apart from
-the sources themselves) in which I can learn more about the internals
-of GRUB2 and, specifically, the "boot" command sequence?.
+In both cases IMHO it's much more desireable to avoid the problem and accept
+the lesser evil that our LVM code might not be as complete, but at least it's
+robust.
 
-Habbit
+So I'd recommend to get this patch in.  If that makes you feel better about
+this, how about adding a warning message in this fail condition?  (though,
+note we have many fail conditions like this one in that function, and these
+don't have any warning atm).
 
----no PGP signature, I'm writing from the uni---
+> diff --git a/disk/lvm.c b/disk/lvm.c
+> index 1d898ff..997d15c 100644
+> --- a/disk/lvm.c
+> +++ b/disk/lvm.c
+> @@ -302,9 +302,12 @@ grub_lvm_scan_device (const char *name)
+>    rlocn = mdah->raw_locns;
+>    p = q = metadatabuf + grub_le_to_cpu64 (rlocn->offset);
+>  
+> -  while (*q != ' ')
+> +  while (*q != ' ' && q < metadatabuf + mda_size)
+>      q++;
+>  
+> +  if (q == metadatabuf + mda_size)
+> +    goto fail2;
+> +
+>    vgname_len = q - p;
+>    vgname = grub_malloc (vgname_len + 1);
+>    if (!vgname)
+
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
