@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K19O6-0003Jv-El
-	for mharc-grub-devel@gnu.org; Tue, 27 May 2008 20:19:30 -0400
+	id 1K19vv-0007sg-Kf
+	for mharc-grub-devel@gnu.org; Tue, 27 May 2008 20:54:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K19O4-0003Hm-Bn
-	for grub-devel@gnu.org; Tue, 27 May 2008 20:19:28 -0400
+	id 1K19vt-0007s3-LO
+	for grub-devel@gnu.org; Tue, 27 May 2008 20:54:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K19O1-0003Dk-QN
-	for grub-devel@gnu.org; Tue, 27 May 2008 20:19:27 -0400
-Received: from [199.232.76.173] (port=39177 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K19O1-0003Db-NR
-	for grub-devel@gnu.org; Tue, 27 May 2008 20:19:25 -0400
-Received: from drak.ucw.cz ([212.71.128.78]:48371)
+	id 1K19vr-0007rJ-Rk
+	for grub-devel@gnu.org; Tue, 27 May 2008 20:54:25 -0400
+Received: from [199.232.76.173] (port=34481 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K19vr-0007rG-Pp
+	for grub-devel@gnu.org; Tue, 27 May 2008 20:54:23 -0400
+Received: from wr-out-0506.google.com ([64.233.184.233]:2599)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ebik@drak.ucw.cz>) id 1K19O1-00034s-F0
-	for grub-devel@gnu.org; Tue, 27 May 2008 20:19:25 -0400
-Received: from drak.ucw.cz (localhost [127.0.0.1])
-	by drak.ucw.cz (Postfix) with ESMTP id 85BFD2B
-	for <grub-devel@gnu.org>; Wed, 28 May 2008 02:19:24 +0200 (CEST)
-Received: from prg1-v-8-38.static.adsl.vol.cz ([88.146.1.38])
-	(SquirrelMail authenticated user ebik) by drak.ucw.cz with HTTP;
-	Wed, 28 May 2008 02:19:24 +0200 (CEST)
-Message-ID: <59806.88.146.1.38.1211933964.squirrel@drak.ucw.cz>
-In-Reply-To: <1211924822.1372.25.camel@localhost>
-References: <483c317b.0c1e640a.2bd9.7c7eSMTPIN_ADDED@mx.google.com>
-	<1211924822.1372.25.camel@localhost>
-Date: Wed, 28 May 2008 02:19:24 +0200 (CEST)
-From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
+	(envelope-from <gregg.drwho8@gmail.com>) id 1K19vr-00074N-Hu
+	for grub-devel@gnu.org; Tue, 27 May 2008 20:54:23 -0400
+Received: by wr-out-0506.google.com with SMTP id 57so1688552wri.12
+	for <grub-devel@gnu.org>; Tue, 27 May 2008 17:54:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=A5iZBeT9yB6CizVKcCEe50UTgUEZlLZiFMttFWBLiaM=;
+	b=M2K7NPhvLwC5hdBGhZU5C/ZFspd5q8ocvpHQ9YMGpqJeUvQbsVQKiT7Bin6Lcb4zYfL5n2uvyWZ2x49vVJfMiff0UBLX/Vt2ExwgVf/gQQt3PENXs7rv0p0H+zgBRmvQESEvktWlk3bU6RIRrpA9KvoPlELTcGz+GM1KUbc4NL8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=xDr/Hpp/x0aoOY33Vy59PFszBL/Mwwu3R7Qz4Q6+l9pTvOWXzf/7zK0os4qDvBbPCKgIVLwN2BIKR44BAI56ykAjf3ewniWNRhGeE7RWvY+MceVJJZZcCq0IRSxkhvSyKrZWCHNFD0jEpxOS2mtNL2U60VmJCfZHEAoqSKyaCTs=
+Received: by 10.100.214.19 with SMTP id m19mr2469820ang.50.1211936062116;
+	Tue, 27 May 2008 17:54:22 -0700 (PDT)
+Received: by 10.100.57.18 with HTTP; Tue, 27 May 2008 17:54:22 -0700 (PDT)
+Message-ID: <18d205ed0805271754g489dbb6bi5c9180ecdfa5e2e1@mail.gmail.com>
+Date: Tue, 27 May 2008 20:54:22 -0400
+From: "Gregg Levine" <gregg.drwho8@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.5.1
+In-Reply-To: <cbce21fb0805262206g25672b5dve679da1f9cf054a3@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-2
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <cbce21fb0805262206g25672b5dve679da1f9cf054a3@mail.gmail.com>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Replacing the legacy 'map' command
+Subject: Re: grub-install
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,54 +50,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 May 2008 00:19:28 -0000
+X-List-Received-Date: Wed, 28 May 2008 00:54:26 -0000
 
+On Tue, May 27, 2008 at 1:06 AM, E. R <elhamrastgoo@gmail.com> wrote:
+> hi!
+> i can't install grub2 into sdb hard, it install in sda but dont install in
+> sdb, how to do  it?
+>
+> --
+> e.r
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+(Reposting my earlier message from another known working ID because it
+hasn't arrived from my regular one. Please complain directly if it
+finally does regarding duplicates.)
 
-Dne 27 Kv=ECten 2008, 23:47, Javier Mart=EDn napsal(a):
->>> For grub, i'd suggest
->>> map [olddrive newdrive] ... eg. map (hd1) (hd0) (hd0) (hd1)
-> That was the syntax used in GRUB Legacy, it was successful and could be
-> reused, but I'd prefer the "drivemap" command I suggested earlier, with
-> options not just to map drives, but also to show the mappings and to re=
-set
-> them to the BIOS defaults. I'd still consider a "--automap" flag in the
-> "chainloader" command quite useful, but I don't know how could
-> this be set up, since there would be two modules involved: "chain" and =
-the
-> new "map" module. Chainloader would need to check whether the "map" mod=
-ule
-> is available and/or loaded ~_~
+Hello!
+Instead of repeating the earlier question, why not present us with
+more information on your setup?
 
-The cooperation between modules is not hard, but I think
-map -first (hdx) will be more useful. Such command just swaps hd0 and hdx
-drives. This also covers the scenarios when we chainload something else
-than first sector of given partition.
-
-And maybe we can also consider following syntax:
-map -pos (hd2) (hd0) (hd4)
-with meaning:
-  hd0->hd1,
-  hd1->nothing
-  hd2->hd0,
-  hd3 not touch,
-  hd4->hd2
-I.e. positional syntax, first argument is mapped to (hd0), second to (hd1=
-),
-  and so on.
-
-This syntax will be sufficient most times and writing
-  chainloader --automap (hd1,0)+1
-is same as writing
-  map -first (hd1)
-  chainloader (hd1,0)+1
-or
-  setting grub root to (hd1,0)
-  map -root
-  chainloader +1
-
---=20
-Tomas Ebenlendr
-                            http://drak.ucw.cz/~ebik
-
+Also please try not to use the Google Mail HTML mail settings for all
+communications, it is not the default setting, plain text is. This
+list, and all for the GNU lists, prefer to use plain text e-mail.
+-- 
+Gregg C Levine gregg.drwho8@gmail.com
+"This signature was once found posting rude
+ messages in English in the Moscow subway."
 
 
