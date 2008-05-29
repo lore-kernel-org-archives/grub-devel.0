@@ -1,38 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K1gVv-0006qA-JC
-	for mharc-grub-devel@gnu.org; Thu, 29 May 2008 07:41:47 -0400
+	id 1K1gtV-0006Yi-RE
+	for mharc-grub-devel@gnu.org; Thu, 29 May 2008 08:06:10 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K1gVu-0006pV-G3
-	for grub-devel@gnu.org; Thu, 29 May 2008 07:41:46 -0400
+	id 1K1gtT-0006Xm-AO
+	for grub-devel@gnu.org; Thu, 29 May 2008 08:06:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K1gVq-0006p6-V4
-	for grub-devel@gnu.org; Thu, 29 May 2008 07:41:46 -0400
-Received: from [199.232.76.173] (port=36386 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K1gVq-0006ow-Rq
-	for grub-devel@gnu.org; Thu, 29 May 2008 07:41:42 -0400
-Received: from smtp-vbr8.xs4all.nl ([194.109.24.28]:1043)
+	id 1K1gtR-0006Wm-Fn
+	for grub-devel@gnu.org; Thu, 29 May 2008 08:06:06 -0400
+Received: from [199.232.76.173] (port=38221 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K1gtR-0006Wg-2u
+	for grub-devel@gnu.org; Thu, 29 May 2008 08:06:05 -0400
+Received: from drak.ucw.cz ([212.71.128.78]:46852)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1K1gVq-0005RP-Dw
-	for grub-devel@gnu.org; Thu, 29 May 2008 07:41:42 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id m4TBfXxM044897
-	for <grub-devel@gnu.org>; Thu, 29 May 2008 13:41:38 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980805290109m2faa1efsba905c8a0c13ce3@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 29 May 2008 13:45:17 +0200
-In-Reply-To: <ca0f59980805290109m2faa1efsba905c8a0c13ce3@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Thu, 29 May 2008 16:09:54 +0800")
-Message-ID: <87fxs1uyeq.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <ebik@drak.ucw.cz>) id 1K1gtQ-0004Jr-5a
+	for grub-devel@gnu.org; Thu, 29 May 2008 08:06:04 -0400
+Received: from drak.ucw.cz (localhost [127.0.0.1])
+	by drak.ucw.cz (Postfix) with ESMTP id E0EF12D
+	for <grub-devel@gnu.org>; Thu, 29 May 2008 14:05:59 +0200 (CEST)
+Received: from u-pl18.ms.mff.cuni.cz ([195.113.21.148])
+	(SquirrelMail authenticated user ebik) by drak.ucw.cz with HTTP;
+	Thu, 29 May 2008 14:05:59 +0200 (CEST)
+Message-ID: <57693.195.113.21.148.1212062759.squirrel@drak.ucw.cz>
+In-Reply-To: <ca0f59980805290346v40ba9e26vf29ace2ec88462c@mail.gmail.com>
+References: <ca0f59980805200322q7415b242mf4f3fd6ba4cc3401@mail.gmail.com>
+	<20080528135402.GE26495@thorin>
+	<ca0f59980805280753q5f51ce75h88899815958620c9@mail.gmail.com>
+	<20080529095812.GA28156@thorin>
+	<ca0f59980805290346v40ba9e26vf29ace2ec88462c@mail.gmail.com>
+Date: Thu, 29 May 2008 14:05:59 +0200 (CEST)
+From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+User-Agent: SquirrelMail/1.5.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Sugguestion: separate input and output driver
+Content-Type: text/plain;charset=iso-8859-2
+Content-Transfer-Encoding: quoted-printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Scan root device dynamically at startup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,34 +48,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 May 2008 11:41:46 -0000
+X-List-Received-Date: Thu, 29 May 2008 12:06:07 -0000
 
-Bean <bean123ch@gmail.com> writes:
 
-> Currently, input and output are bundled together, this make it quite
-> difficult to extend.
+Dne 29 Kv=ECten 2008, 12:46, Bean napsal(a):
+
+> I think this is the most convenient way of installing grub2 in vista.
+> User don't need any customization. They just add the entry and copy
+> /boot/grub to any supported partition. Besides, our driver currently
+> don't support UUID, and some partition doesn't have UUID (like FAT).
 >
-> Input:
-> Keyboard, Serial
->
-> Output:
-> Text mode, Video mode
->
-> Now, the binding is fixed using individual module:
->
-> Keyboard + Text = console
-> Keyboard + Video = gfxterm
-> Serial + Text = serial
-> Serial + Video = ?
 
-What do you mean by text?  For the PC console, output is different
-than that of the serial console.
+Every FAT has serial number, generated when first formating of partition,
+it is only 4 bytes, so it is not as unique as UUID but it suffices.
 
-Besides that, this seams like a good plan.  This is something we need,
-but no one took the time to implement this.
+Other filesystems often have similar identifiers.
 
---
-Marco
+--=20
+Tomas Ebenlendr
+                            http://drak.ucw.cz/~ebik
 
 
 
