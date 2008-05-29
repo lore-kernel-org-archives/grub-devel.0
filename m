@@ -1,37 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K1nlY-0001vV-2L
-	for mharc-grub-devel@gnu.org; Thu, 29 May 2008 15:26:24 -0400
+	id 1K1rIq-0007g5-81
+	for mharc-grub-devel@gnu.org; Thu, 29 May 2008 19:13:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K1nlW-0001uU-FZ
-	for grub-devel@gnu.org; Thu, 29 May 2008 15:26:22 -0400
+	id 1K1rIo-0007fm-Ms
+	for grub-devel@gnu.org; Thu, 29 May 2008 19:12:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K1nlU-0001tj-Ir
-	for grub-devel@gnu.org; Thu, 29 May 2008 15:26:21 -0400
-Received: from [199.232.76.173] (port=49156 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K1nlU-0001tW-D6
-	for grub-devel@gnu.org; Thu, 29 May 2008 15:26:20 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:34889
-	helo=jenni1.rokki.sonera.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1K1nlT-00029k-BK
-	for grub-devel@gnu.org; Thu, 29 May 2008 15:26:19 -0400
-Received: from [127.0.0.1] (88.193.32.97) by jenni1.rokki.sonera.fi (8.5.014)
-	id 483E82F100066A21 for grub-devel@gnu.org;
-	Thu, 29 May 2008 22:26:16 +0300
-Message-ID: <483F035C.4070000@nic.fi>
-Date: Thu, 29 May 2008 22:26:20 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
-MIME-Version: 1.0
+	id 1K1rIm-0007fD-Na
+	for grub-devel@gnu.org; Thu, 29 May 2008 19:12:57 -0400
+Received: from [199.232.76.173] (port=36157 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K1rIm-0007f9-Iz
+	for grub-devel@gnu.org; Thu, 29 May 2008 19:12:56 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:23675)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K1rIm-0006mE-BT
+	for grub-devel@gnu.org; Thu, 29 May 2008 19:12:56 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 29 May 2008 19:12:53 -0400
+Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 4A420619058;
+	Thu, 29 May 2008 19:12:53 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <03CD1BFAE1C5E943B6268B7A573E96037F25B3@deeres01.ebgroup.elektrobit.com>
-	<1212088837.4265.3.camel@dv>
-In-Reply-To: <1212088837.4265.3.camel@dv>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+In-Reply-To: <20080528213614.GA18932@thorin>
+References: <20080528213614.GA18932@thorin>
+Content-Type: text/plain
+Date: Thu, 29 May 2008 19:12:52 -0400
+Message-Id: <1212102772.4265.53.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Grub long delays loading
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: Jordi Mallach <jordi@sindominio.net>
+Subject: Re: [PATCH] arbitrary drive names in device.map
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,16 +46,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 May 2008 19:26:22 -0000
+X-List-Received-Date: Thu, 29 May 2008 23:12:59 -0000
 
-Pavel Roskin wrote:
-> The mailing list about GRUB1 is bug-grub@gnu.org
+On Wed, 2008-05-28 at 23:36 +0200, Robert Millan wrote:
+> Hi,
+> 
+> This patch fixed the device.map handlers to accept any device name for grub
+> drives, rather than just BIOS-style "hd[0-9]" and "fd[0-9]".  It makes
+> update-grub usable on OFW, Coreboot, etc.
+> 
+> Any comments?
 
-Now a days more descriptive:
+That's a very welcome change!
 
-help-grub@gnu.org
+By the way, biosdisk.c becomes a misnomer.  If I understand correctly,
+biosdisk.c is not going to be emulating anything BIOS specific with your
+patch.
 
-http://lists.gnu.org/mailman/listinfo/help-grub
-
+-- 
+Regards,
+Pavel Roskin
 
 
