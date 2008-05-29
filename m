@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K1ng3-0007x6-Hv
-	for mharc-grub-devel@gnu.org; Thu, 29 May 2008 15:20:43 -0400
+	id 1K1nlY-0001vV-2L
+	for mharc-grub-devel@gnu.org; Thu, 29 May 2008 15:26:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K1ng1-0007wO-No
-	for grub-devel@gnu.org; Thu, 29 May 2008 15:20:41 -0400
+	id 1K1nlW-0001uU-FZ
+	for grub-devel@gnu.org; Thu, 29 May 2008 15:26:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K1ng0-0007vf-3S
-	for grub-devel@gnu.org; Thu, 29 May 2008 15:20:41 -0400
-Received: from [199.232.76.173] (port=44200 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K1nfz-0007vX-Tt
-	for grub-devel@gnu.org; Thu, 29 May 2008 15:20:39 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:8475)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K1nfz-0000yI-KZ
-	for grub-devel@gnu.org; Thu, 29 May 2008 15:20:39 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 29 May 2008 15:20:38 -0400
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 850D5619058
-	for <grub-devel@gnu.org>; Thu, 29 May 2008 15:20:38 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1K1nlU-0001tj-Ir
+	for grub-devel@gnu.org; Thu, 29 May 2008 15:26:21 -0400
+Received: from [199.232.76.173] (port=49156 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K1nlU-0001tW-D6
+	for grub-devel@gnu.org; Thu, 29 May 2008 15:26:20 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:34889
+	helo=jenni1.rokki.sonera.fi)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1K1nlT-00029k-BK
+	for grub-devel@gnu.org; Thu, 29 May 2008 15:26:19 -0400
+Received: from [127.0.0.1] (88.193.32.97) by jenni1.rokki.sonera.fi (8.5.014)
+	id 483E82F100066A21 for grub-devel@gnu.org;
+	Thu, 29 May 2008 22:26:16 +0300
+Message-ID: <483F035C.4070000@nic.fi>
+Date: Thu, 29 May 2008 22:26:20 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <03CD1BFAE1C5E943B6268B7A573E96037F25B3@deeres01.ebgroup.elektrobit.com>
 References: <03CD1BFAE1C5E943B6268B7A573E96037F25B3@deeres01.ebgroup.elektrobit.com>
-Content-Type: text/plain
-Date: Thu, 29 May 2008 15:20:37 -0400
-Message-Id: <1212088837.4265.3.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
+	<1212088837.4265.3.camel@dv>
+In-Reply-To: <1212088837.4265.3.camel@dv>
+X-Enigmail-Version: 0.95.6
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
 Subject: Re: Grub long delays loading
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,26 +44,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 May 2008 19:20:42 -0000
+X-List-Received-Date: Thu, 29 May 2008 19:26:22 -0000
 
-On Thu, 2008-05-29 at 10:41 +0200, Guenter.Ebermann@elektrobit.com
-wrote:
-> Hello,
-> 
-> I'am running Grub on a standard i386 compatible PC. Grub comes pre-compiled
-> from debian stable distribution.
+Pavel Roskin wrote:
+> The mailing list about GRUB1 is bug-grub@gnu.org
 
-This mailing list is about GRUB2.  I heard it's available in Debian, but
-I'm not sure about the stable distribution.
+Now a days more descriptive:
 
-If you want to try GRUB2, please get the current version:
+help-grub@gnu.org
 
-cvs -d :pserver:anoncvs@cvs.savannah.gnu.org:/cvsroot/grub co grub2
+http://lists.gnu.org/mailman/listinfo/help-grub
 
-The mailing list about GRUB1 is bug-grub@gnu.org
-
--- 
-Regards,
-Pavel Roskin
 
 
