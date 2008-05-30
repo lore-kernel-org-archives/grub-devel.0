@@ -1,45 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K22Bw-0006Wr-Hy
-	for mharc-grub-devel@gnu.org; Fri, 30 May 2008 06:50:36 -0400
+	id 1K22Dm-0007A8-1V
+	for mharc-grub-devel@gnu.org; Fri, 30 May 2008 06:52:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K22Bv-0006Wi-BZ
-	for grub-devel@gnu.org; Fri, 30 May 2008 06:50:35 -0400
+	id 1K22Dk-00079a-Fn
+	for grub-devel@gnu.org; Fri, 30 May 2008 06:52:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K22Bt-0006WF-OI
-	for grub-devel@gnu.org; Fri, 30 May 2008 06:50:34 -0400
-Received: from [199.232.76.173] (port=55329 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K22Bt-0006W5-El
-	for grub-devel@gnu.org; Fri, 30 May 2008 06:50:33 -0400
-Received: from aybabtu.com ([69.60.117.155]:47739)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K22Bs-0005Yx-FP
-	for grub-devel@gnu.org; Fri, 30 May 2008 06:50:33 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
-	id 1K22BP-00032M-6V; Fri, 30 May 2008 12:50:03 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1K22Bf-0005fi-Di; Fri, 30 May 2008 12:50:19 +0200
-Date: Fri, 30 May 2008 12:50:19 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080530105019.GB21035@thorin>
-References: <20080528213614.GA18932@thorin> <1212102772.4265.53.camel@dv>
+	id 1K22Dj-000794-0e
+	for grub-devel@gnu.org; Fri, 30 May 2008 06:52:28 -0400
+Received: from [199.232.76.173] (port=53005 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K22Di-00078z-IH
+	for grub-devel@gnu.org; Fri, 30 May 2008 06:52:26 -0400
+Received: from horsea.3ti.be ([62.213.193.164]:33525)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <dag@wieers.com>) id 1K22Di-0006F1-3z
+	for grub-devel@gnu.org; Fri, 30 May 2008 06:52:26 -0400
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by horsea.3ti.be (Postfix) with ESMTP id 4236A2A806B;
+	Fri, 30 May 2008 12:52:25 +0200 (CEST)
+X-Virus-Scanned: amavisd-new at 3ti.be
+Received: from horsea.3ti.be ([127.0.0.1])
+	by localhost (horsea.3ti.be [127.0.0.1]) (amavisd-new, port 10024)
+	with LMTP id K0uFRUZ15rE8; Fri, 30 May 2008 12:52:24 +0200 (CEST)
+Received: by horsea.3ti.be (Postfix, from userid 546)
+	id 6CC3D2A8076; Fri, 30 May 2008 12:52:24 +0200 (CEST)
+Received: from localhost (localhost [127.0.0.1])
+	by horsea.3ti.be (Postfix) with ESMTP id 594312A806B;
+	Fri, 30 May 2008 12:52:24 +0200 (CEST)
+Date: Fri, 30 May 2008 12:52:24 +0200 (CEST)
+From: Dag Wieers <dag@wieers.com>
+Sender: dag@horsea.3ti.be
+To: grub-devel@gnu.org
+Message-ID: <alpine.LRH.1.10.0805301224580.27348@horsea.3ti.be>
+User-Agent: Alpine 1.10 (LRH 962 2008-03-14)
+Organization: DAGIT Linux Solutions
+X-Extra: We know Linux is the best. It can do infinite loops in five seconds.
+	- Linus Torvalds
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1212102772.4265.53.camel@dv>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: Jordi Mallach <jordi@sindominio.net>
-Subject: Re: [PATCH] arbitrary drive names in device.map
+Content-Type: TEXT/PLAIN; format=flowed; charset=US-ASCII
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: Tim Verhoeven <tim.verhoeven.be@gmail.com>,
+	Alasdair Kergon <agk@redhat.com>
+Subject: LVM and LVM2 support in Grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,33 +53,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 May 2008 10:50:35 -0000
+X-List-Received-Date: Fri, 30 May 2008 10:52:28 -0000
 
-On Thu, May 29, 2008 at 07:12:52PM -0400, Pavel Roskin wrote:
-> On Wed, 2008-05-28 at 23:36 +0200, Robert Millan wrote:
-> > Hi,
-> > 
-> > This patch fixed the device.map handlers to accept any device name for grub
-> > drives, rather than just BIOS-style "hd[0-9]" and "fd[0-9]".  It makes
-> > update-grub usable on OFW, Coreboot, etc.
-> > 
-> > Any comments?
-> 
-> That's a very welcome change!
+Hi guys,
 
-Ok. Committed.
+Today I met Alasdair Kergon again and Tim brought up the question when we 
+can expect LVM support in Grub. This is a feature that is now missing for 
+some time and a lot of people are waiting for this.
 
-> By the way, biosdisk.c becomes a misnomer.  If I understand correctly,
-> biosdisk.c is not going to be emulating anything BIOS specific with your
-> patch.
+Alasdair is very interested to make it possible to have Grub use some of 
+the LVM functionality to allow for this directly which would probably work 
+much better than the existing SoC project that apparently does not support 
+the full set of LVM installations that exist.
 
-How about renaming to util/disk.c ?
+Would it be posible to have this discussed or have a patch accepted for 
+this ? Alasdair said that here at LinuxTag the past few days 7 of Red 
+Hat's LVM engineers were present and they had some internal meetings. I 
+am pretty sure Red Hat can make some resources available to make this 
+work.
 
+What is necessary to get this thing going and committed upstream ? Who can 
+help with this from the Grub community ?
+
+PS I am just trying to ignite some discussion so that I can use this 
+myself as a happy Linux, Grub and LVM user ;-)
+
+Thanks in advance,
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+--   dag wieers,  dag@wieers.com,  http://dag.wieers.com/   --
+[Any errors in spelling, tact or fact are transmission errors]
 
 
