@@ -1,41 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K2Bjj-0001bQ-Fc
-	for mharc-grub-devel@gnu.org; Fri, 30 May 2008 17:02:07 -0400
+	id 1K2C1x-0001Rk-IP
+	for mharc-grub-devel@gnu.org; Fri, 30 May 2008 17:20:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K2Bjh-0001ad-Ey
-	for grub-devel@gnu.org; Fri, 30 May 2008 17:02:05 -0400
+	id 1K2C1v-0001RJ-SK
+	for grub-devel@gnu.org; Fri, 30 May 2008 17:20:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K2Bje-0001ZU-Js
-	for grub-devel@gnu.org; Fri, 30 May 2008 17:02:05 -0400
-Received: from [199.232.76.173] (port=51728 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K2Bje-0001ZR-2n
-	for grub-devel@gnu.org; Fri, 30 May 2008 17:02:02 -0400
-Received: from mta31.charter.net ([216.33.127.82]:63693)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <id@isaac.cedarswampstudios.org>) id 1K2Bjd-00057A-NJ
-	for grub-devel@gnu.org; Fri, 30 May 2008 17:02:01 -0400
-Received: from aarprv04.charter.net ([10.20.200.74]) by mta31.charter.net
-	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
-	id <20080530210150.UWDY2641.mta31.charter.net@aarprv04.charter.net>
-	for <grub-devel@gnu.org>; Fri, 30 May 2008 17:01:50 -0400
-Received: from [192.168.0.102] (really [71.10.234.12])
-	by aarprv04.charter.net with ESMTP
-	id <20080530210150.DXG4495.aarprv04.charter.net@[192.168.0.102]>
-	for <grub-devel@gnu.org>; Fri, 30 May 2008 17:01:50 -0400
-Message-ID: <48406B3F.1070704@isaac.cedarswampstudios.org>
-Date: Fri, 30 May 2008 17:01:51 -0400
-From: Isaac Dupree <id@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
+	id 1K2C1t-0001Qv-4O
+	for grub-devel@gnu.org; Fri, 30 May 2008 17:20:55 -0400
+Received: from [199.232.76.173] (port=34885 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K2C1s-0001Qs-Tw
+	for grub-devel@gnu.org; Fri, 30 May 2008 17:20:52 -0400
+Received: from aybabtu.com ([69.60.117.155]:35724)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K2C1s-0007yn-OJ
+	for grub-devel@gnu.org; Fri, 30 May 2008 17:20:52 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K2C1N-0003wP-4y
+	for grub-devel@gnu.org; Fri, 30 May 2008 23:20:21 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K2C1Y-0000U9-U5
+	for grub-devel@gnu.org; Fri, 30 May 2008 23:20:32 +0200
+Date: Fri, 30 May 2008 23:20:32 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20080530212032.GA1672@thorin>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <4840123A.5020003@isaac.cedarswampstudios.org>	<20080530151837.GA7529@thorin>	<48402600.8090805@isaac.cedarswampstudios.org>	<ca0f59980805300917n69ec5010s5c89dd30bf15b9e9@mail.gmail.com>	<48402B87.6060201@isaac.cedarswampstudios.org>
-	<20080530192626.GA29768@thorin>
-In-Reply-To: <20080530192626.GA29768@thorin>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Chzlrs: 0
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
-Subject: Re: macbook EFI experiences
+Content-Type: multipart/mixed; boundary="IJpNTDwzlM2Ie8A6"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: backwards compatibility in grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,48 +49,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 May 2008 21:02:06 -0000
-
-Robert Millan wrote:
-> On Fri, May 30, 2008 at 12:29:59PM -0400, Isaac Dupree wrote:
->> It's fixed now for my hardware, Intel's new video driver in Xorg 7.3 
->> doesn't need any BIOS hacks or anything, I believe.  Anyway, I'll find 
->> out if it works just as soon as I manage to actually get into 
->> linux-kernel under EFI, so *if* it doesn't break, then I can keep using 
->> that and avoid (1) the unnecessary and potentially buggy CSM, (2) the 
->> hassles of installing a pc-bios-style bootloader on the header of one of 
->> my partitions. (and (3) be able to report bugs (in whatever software is 
->> affected) that happen later on when doing it that way.)  It can't hurt 
->> to try...
-> 
-> You don't need to use the header of one of your partitions.  You can use
-> the MBR or even have a dedicated partition for core.img.  Then you can install
-> the rest of GRUB in a filesystem that's not case unsensitive! ;-P
-
-I know, but I don't entirely understand how it works and I'd rather 
-not... and it gives me limited options: theoretical maximum of 5 I 
-think, 1 in MBR and 1 in each of first four partitions (each with their 
-own hacks).  I much prefer being able to put as many .efi files as fit 
-all on one partition, for refit to find.  As it is, when I upgrade GRUB, 
-there always has to be the fear that I did something wrong that I can't 
-easily fix because it's not just in the location of my files (it's 
-hidden in mbr/partition headers), and because I can't boot into Linux 
-anymore because I broke the bootloader :-)  It's been very lucky that I 
-can so far always boot into OS X without going through GRUB, and edit my 
-grub.cfg from there... That, and keeping 10.4 updated, are the two main 
-reasons I ever boot into MacOS :-)
-
-> Btw what's a CSM?
-
-"Compatibility Support Modules", it's a name for the BIOS substitute 
-that Apple added to EFI to support their "Boot Camp"/Windows.
+X-List-Received-Date: Fri, 30 May 2008 21:20:56 -0000
 
 
-Looking at the page http://refit.sourceforge.net/myths/ "Fact: You need 
-BIOS compatibility for 2D/3D accelleration" (which hasn't been updated 
-for a long time...) it looks like if I want the console (rather than X) 
-to display anything, I'll still need video BIOS... good to know when 
-testing to see if anything works
+--IJpNTDwzlM2Ie8A6
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+
+Hi,
+
+I'm adding this to the Debian package.  We need this for backwards
+compatibility in case the new update-grub is used in combination with an
+older install of GRUB in /boot/grub (which will surely happen a lot).
+
+I'm wondering if it makes sense to commit this in official GRUB too.  For
+people installing by hand it's not a problem, and distributors can sort it
+out themselves, I guess, but it may also be helpful.  What do you think?
+
+(we have similar checks like "if font " in 00_header, but this is much
+uglier)
+
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
+
+--IJpNTDwzlM2Ie8A6
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="compat.diff"
+
+diff -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/util/update-grub_lib.in ./util/update-grub_lib.in
+--- ../grub2/util/update-grub_lib.in	2008-05-30 22:55:35.000000000 +0200
++++ ./util/update-grub_lib.in	2008-05-30 23:16:53.000000000 +0200
+@@ -116,10 +116,9 @@ prepare_grub_to_access_device ()
+ 
+   # If there's a filesystem UUID that GRUB is capable of identifiing, use it;
+   # otherwise set root as per value in device.map.
++  echo "set root=`${grub_probe} --device ${device} --target=drive`"
+   if fs_uuid="`grub-probe --device ${device} --target=fs_uuid 2> /dev/null`" ; then
+     echo "search --fs-uuid --set ${fs_uuid}"
+-  else
+-    echo "set root=`${grub_probe} --device ${device} --target=drive`"
+   fi
+ 
+   # Abstraction modules aren't auto-loaded.
+
+--IJpNTDwzlM2Ie8A6--
 
 
