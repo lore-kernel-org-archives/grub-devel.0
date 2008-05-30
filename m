@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K1rIq-0007g5-81
-	for mharc-grub-devel@gnu.org; Thu, 29 May 2008 19:13:00 -0400
+	id 1K1sti-00064q-Vw
+	for mharc-grub-devel@gnu.org; Thu, 29 May 2008 20:55:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K1rIo-0007fm-Ms
-	for grub-devel@gnu.org; Thu, 29 May 2008 19:12:58 -0400
+	id 1K1sth-00064d-5a
+	for grub-devel@gnu.org; Thu, 29 May 2008 20:55:09 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K1rIm-0007fD-Na
-	for grub-devel@gnu.org; Thu, 29 May 2008 19:12:57 -0400
-Received: from [199.232.76.173] (port=36157 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K1rIm-0007f9-Iz
-	for grub-devel@gnu.org; Thu, 29 May 2008 19:12:56 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:23675)
+	id 1K1stf-00064R-Q6
+	for grub-devel@gnu.org; Thu, 29 May 2008 20:55:08 -0400
+Received: from [199.232.76.173] (port=42361 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K1stf-00064O-KM
+	for grub-devel@gnu.org; Thu, 29 May 2008 20:55:07 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:32593)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K1rIm-0006mE-BT
-	for grub-devel@gnu.org; Thu, 29 May 2008 19:12:56 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K1stf-0003aN-7k
+	for grub-devel@gnu.org; Thu, 29 May 2008 20:55:07 -0400
 Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 29 May 2008 19:12:53 -0400
+	by c60.cesmail.net with ESMTP; 29 May 2008 20:55:06 -0400
 Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 4A420619058;
-	Thu, 29 May 2008 19:12:53 -0400 (EDT)
+	by relay.cesmail.net (Postfix) with ESMTP id 0E238619058
+	for <grub-devel@gnu.org>; Thu, 29 May 2008 20:55:06 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080528213614.GA18932@thorin>
-References: <20080528213614.GA18932@thorin>
+In-Reply-To: <20080528142438.GK26495@thorin>
+References: <bda1cfca0805261836m6e44c78bjda1cfe88335b8754@mail.gmail.com>
+	<1211903962.29738.21.camel@dv>  <20080528142438.GK26495@thorin>
 Content-Type: text/plain
-Date: Thu, 29 May 2008 19:12:52 -0400
-Message-Id: <1212102772.4265.53.camel@dv>
+Date: Thu, 29 May 2008 20:55:05 -0400
+Message-Id: <1212108905.4265.59.camel@dv>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: Jordi Mallach <jordi@sindominio.net>
-Subject: Re: [PATCH] arbitrary drive names in device.map
+Subject: Re: Replacing the legacy "map" command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,22 +46,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 May 2008 23:12:59 -0000
+X-List-Received-Date: Fri, 30 May 2008 00:55:09 -0000
 
-On Wed, 2008-05-28 at 23:36 +0200, Robert Millan wrote:
-> Hi,
+On Wed, 2008-05-28 at 16:24 +0200, Robert Millan wrote:
+> On Tue, May 27, 2008 at 11:59:22AM -0400, Pavel Roskin wrote:
+> > 
+> > Again, I'd like to see the command name shortened, perhaps to "drivemap"
+> > or "map".  It's not like users will need to distinguish BIOS and
+> > non-BIOS mappings.
 > 
-> This patch fixed the device.map handlers to accept any device name for grub
-> drives, rather than just BIOS-style "hd[0-9]" and "fd[0-9]".  It makes
-> update-grub usable on OFW, Coreboot, etc.
-> 
-> Any comments?
+> But then we're occupping generic namespace with arch-specific features.
 
-That's a very welcome change!
+I think it's OK.  If another architecture supports similar
+functionality, then "drivemap" would still be fine, even if the
+implementation is different.  If an architecture doesn't support it, the
+command won't exist.
 
-By the way, biosdisk.c becomes a misnomer.  If I understand correctly,
-biosdisk.c is not going to be emulating anything BIOS specific with your
-patch.
+It's very unlikely that there will be two different mechanisms for drive
+remapping, each of which should be available to the users.  And even
+then, a switch could be added to force the preferred mechanism.
 
 -- 
 Regards,
