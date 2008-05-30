@@ -1,49 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K24lk-0004N5-A6
-	for mharc-grub-devel@gnu.org; Fri, 30 May 2008 09:35:44 -0400
+	id 1K25Gm-0007l4-Pb
+	for mharc-grub-devel@gnu.org; Fri, 30 May 2008 10:07:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K24li-0004LS-Gi
-	for grub-devel@gnu.org; Fri, 30 May 2008 09:35:42 -0400
+	id 1K25Gl-0007ke-Mo
+	for grub-devel@gnu.org; Fri, 30 May 2008 10:07:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K24lg-0004Ja-MQ
-	for grub-devel@gnu.org; Fri, 30 May 2008 09:35:41 -0400
-Received: from [199.232.76.173] (port=60178 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K24lg-0004JW-Ef
-	for grub-devel@gnu.org; Fri, 30 May 2008 09:35:40 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187]:14316)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K24lf-0005VR-UP
-	for grub-devel@gnu.org; Fri, 30 May 2008 09:35:40 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so3721484tia.10
-	for <grub-devel@gnu.org>; Fri, 30 May 2008 06:35:38 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=4Wgc79/wrBiEL8XBrCqlT6R9ZvdfVDfH4DM/NF16dok=;
-	b=IMyjPkH26VKjX5dmtJ5zDMseKtqUfVL0KuOubVle11UajQ2/P/DzvuZf0rD+mDtpAKQsMRCWYked42t2TK0CxZtqRDuVliCu6+/NGu8c989Qyz6KhrnKGoCpF2ozUpgQefhpP46r/POgfxPKuhEMVj7xAhRP3006Z1MvxQCfSZI=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=GSvF2GULJBm0+1Y10YxBTZN10BNsBvB6FwejNnkVjxJJfqeFRqkjagQbizZlMHXbU4WMhSSooBF7G22qoVtokKkbN3ckYIm+5AZ/N7FmeBDh2UuDI1KsKc2PASPV55iMl/GsbaHR8wJCrmHHfklmIG51ofGgySG6tYKY9tEn1f4=
-Received: by 10.110.16.13 with SMTP id 13mr733062tip.24.1212154538497;
-	Fri, 30 May 2008 06:35:38 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 30 May 2008 06:35:38 -0700 (PDT)
-Message-ID: <ca0f59980805300635v7879d996ycb679b71ae377df6@mail.gmail.com>
-Date: Fri, 30 May 2008 21:35:38 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080530132936.GC962@thorin>
+	id 1K25Gk-0007k8-2g
+	for grub-devel@gnu.org; Fri, 30 May 2008 10:07:47 -0400
+Received: from [199.232.76.173] (port=32878 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K25Gj-0007k1-If
+	for grub-devel@gnu.org; Fri, 30 May 2008 10:07:45 -0400
+Received: from aybabtu.com ([69.60.117.155]:32833)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K25Gj-0005R0-6x
+	for grub-devel@gnu.org; Fri, 30 May 2008 10:07:45 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K25GH-0003IO-G3
+	for grub-devel@gnu.org; Fri, 30 May 2008 16:07:17 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K25GY-0000tG-7y
+	for grub-devel@gnu.org; Fri, 30 May 2008 16:07:34 +0200
+Date: Fri, 30 May 2008 16:07:34 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080530140734.GA3184@thorin>
+References: <20080529151336.GA6158@thorin>
+	<ca0f59980805290950y3a44c921y3aadb9d2e2fd9c6d@mail.gmail.com>
+	<20080529181709.GA26058@thorin>
+	<ca0f59980805291149t7239364eybee8103677bda839@mail.gmail.com>
+	<20080530104115.GA21035@thorin> <20080530131453.GA962@thorin>
+	<ca0f59980805300626o69a58b69y3a74f18947d3a04@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=WINDOWS-1252
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <ca0f59980805200322q7415b242mf4f3fd6ba4cc3401@mail.gmail.com>
-	<20080528135402.GE26495@thorin>
-	<ca0f59980805280753q5f51ce75h88899815958620c9@mail.gmail.com>
-	<20080529095812.GA28156@thorin>
-	<ca0f59980805290346v40ba9e26vf29ace2ec88462c@mail.gmail.com>
-	<57693.195.113.21.148.1212062759.squirrel@drak.ucw.cz>
-	<20080530132936.GC962@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Scan root device dynamically at startup
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980805300626o69a58b69y3a74f18947d3a04@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] UUID support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,26 +56,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 May 2008 13:35:43 -0000
+X-List-Received-Date: Fri, 30 May 2008 14:07:48 -0000
 
-On Fri, May 30, 2008 at 9:29 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Thu, May 29, 2008 at 02:05:59PM +0200, Tom=E1=9A Ebenlendr wrote:
->>
->> Every FAT has serial number, generated when first formating of partition=
-,
->> it is only 4 bytes, so it is not as unique as UUID but it suffices.
->>
->> Other filesystems often have similar identifiers.
->
-> Now that we have a framework for filesystem UUIDs, it should be simple to
-> support FAT serial numbers like it is done in the ext2 driver.
->
-> If you're familiar with FAT, would you like to help us on this?
+On Fri, May 30, 2008 at 09:26:05PM +0800, Bean wrote:
+> >
+> > However, a problem with this is that it only works for i386-pc, untill we
+> > define a way to store this for each variant.
+> >
+> > Perhaps we could instead use memdisk to store it?  Rather than put a grub.cfg
+> > in memdisk, which would require builtin normal.mod, we could put a simpler
+> > file (let's call it 'env') with initial environment, in the binary format
+> > you describe.  Does that work?
+> >
+> > Then to support it in other platforms, we just need to implement memdisk in
+> > them.
+> 
+> We can use some function like grub_machine_get_env to return a pointer
+> to the environment block, and parse it in main.c. The env block is
+> string base, it can be used in any platform.
 
-Well, the FAT signature is the unsigned long value after the extended
-boot signature 0x29, I can add it later.
+Sounds fine.
 
---=20
-Bean
+> BTW, since you have changed the filesystem structure, you need to add
+> the uuid member to other fs modules as well, otherwise it will cause
+> compile error.
+
+Optional struct members are allowed (at least by gcc).  I think we have many
+incomplete struct declarations throurough the code.
+
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
