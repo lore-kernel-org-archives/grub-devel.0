@@ -1,44 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K1vmN-0006dd-4X
-	for mharc-grub-devel@gnu.org; Thu, 29 May 2008 23:59:47 -0400
+	id 1K1yuJ-0004gR-1s
+	for mharc-grub-devel@gnu.org; Fri, 30 May 2008 03:20:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K1vmL-0006dH-51
-	for grub-devel@gnu.org; Thu, 29 May 2008 23:59:45 -0400
+	id 1K1yuG-0004fW-Ty
+	for grub-devel@gnu.org; Fri, 30 May 2008 03:20:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K1vmJ-0006cW-5U
-	for grub-devel@gnu.org; Thu, 29 May 2008 23:59:44 -0400
-Received: from [199.232.76.173] (port=54747 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K1vmI-0006cT-SL
-	for grub-devel@gnu.org; Thu, 29 May 2008 23:59:42 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:4396)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K1vmI-00038y-Ac
-	for grub-devel@gnu.org; Thu, 29 May 2008 23:59:42 -0400
-Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 29 May 2008 23:59:39 -0400
-Received: from pool-71-185-134-182.phlapa.east.verizon.net
-	(pool-71-185-134-182.phlapa.east.verizon.net [71.185.134.182]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Thu, 29 May 2008
-	23:59:39 -0400
-Message-ID: <20080529235939.58gss5bncw04wwk4-cebfxv@fcnzpbc.arg@webmail.spamcop.net>
-Date: Thu, 29 May 2008 23:59:39 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: grub-devel@gnu.org
-References: <200805080454.54578.isaacmarcos100010@gmail.com>
-	<1211453522.24846.3.camel@dv> <20080528133651.GA26495@thorin>
-	<200805281358.56089.isaacmarcos100010@gmail.com>
-In-Reply-To: <200805281358.56089.isaacmarcos100010@gmail.com>
+	id 1K1yuF-0004fB-3p
+	for grub-devel@gnu.org; Fri, 30 May 2008 03:20:08 -0400
+Received: from [199.232.76.173] (port=42886 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K1yuE-0004f8-TC
+	for grub-devel@gnu.org; Fri, 30 May 2008 03:20:06 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:49565)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K1yuE-0007xw-Qz
+	for grub-devel@gnu.org; Fri, 30 May 2008 03:20:06 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1K1yuB-0006uL-Lh
+	for grub-devel@gnu.org; Fri, 30 May 2008 03:20:03 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>)
+	id 1K1ytY-0002kO-Jr; Fri, 30 May 2008 09:19:26 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1K1ytV-00048i-PA; Fri, 30 May 2008 09:19:21 +0200
+Date: Fri, 30 May 2008 09:19:21 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080530071921.GA15720@thorin>
+References: <bda1cfca0805261836m6e44c78bjda1cfe88335b8754@mail.gmail.com>
+	<1211903962.29738.21.camel@dv> <20080528142438.GK26495@thorin>
+	<1212108905.4265.59.camel@dv> <1212113587.27442.7.camel@localhost>
+	<20080529234833.j9uz97o7kckw04sw-cebfxv@fcnzpbc.arg@webmail.spamcop.net>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=UTF-8;
-	DelSp="Yes";
-	format="flowed"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub-probe gets a segfault
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20080529234833.j9uz97o7kckw04sw-cebfxv@fcnzpbc.arg@webmail.spamcop.net>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Cc: Javier =?utf-8?Q?Mart=C3=ADn?= <lordhabbit@gmail.com>
+Subject: Re: Replacing the legacy "map" command
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,21 +59,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 May 2008 03:59:45 -0000
+X-List-Received-Date: Fri, 30 May 2008 07:20:09 -0000
 
-Quoting "Isaac M. Marcos" <isaacmarcos100010@gmail.com>:
+On Thu, May 29, 2008 at 11:48:33PM -0400, Pavel Roskin wrote:
+> 
+> We may still want to map a hard drive as a floppy.  I can imagine that  
+> some floppy readers may be seen as hard drives by the BIOS.
 
->> So I'd recommend to get this patch in.  If that makes you feel better about
->> this, how about adding a warning message in this fail condition?  (though,
->> note we have many fail conditions like this one in that function, and these
->> don't have any warning atm).
->
-> I also believe It should be included. How is that done?
-
-OK, I've applied the patch.
+And some BIOSes see USB drives as floppies too :-/
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
