@@ -1,51 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K20jq-0001qh-6B
-	for mharc-grub-devel@gnu.org; Fri, 30 May 2008 05:17:30 -0400
+	id 1K223A-0003KY-Qz
+	for mharc-grub-devel@gnu.org; Fri, 30 May 2008 06:41:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K20jo-0001q4-It
-	for grub-devel@gnu.org; Fri, 30 May 2008 05:17:28 -0400
+	id 1K2237-0003Iv-U6
+	for grub-devel@gnu.org; Fri, 30 May 2008 06:41:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K20jl-0001oj-Pv
-	for grub-devel@gnu.org; Fri, 30 May 2008 05:17:28 -0400
-Received: from [199.232.76.173] (port=59929 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K20jl-0001oe-G0
-	for grub-devel@gnu.org; Fri, 30 May 2008 05:17:25 -0400
-Received: from smtpgw2us.elektrobit.com ([207.170.229.72]:33705)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <Guenter.Ebermann@elektrobit.com>) id 1K20jl-0003h0-EF
-	for grub-devel@gnu.org; Fri, 30 May 2008 05:17:25 -0400
-Received: from usrdes01.ebgroup.elektrobit.com
-	(usrdes01.us.ebgroup.elektrobit.com [172.18.145.16])
-	by smtpgw2us.elektrobit.com (8.13.8/8.13.6) with ESMTP id
-	m4U9Gdrt028580
-	for <grub-devel@gnu.org>; Fri, 30 May 2008 02:16:45 -0700
-Received: from deeres01.ebgroup.elektrobit.com ([10.1.1.176]) by
-	usrdes01.ebgroup.elektrobit.com with Microsoft
-	SMTPSVC(5.0.2195.6713); Fri, 30 May 2008 02:16:45 -0700
-X-MimeOLE: Produced By Microsoft Exchange V6.5
-Content-class: urn:content-classes:message
+	id 1K2235-0003Hm-Io
+	for grub-devel@gnu.org; Fri, 30 May 2008 06:41:28 -0400
+Received: from [199.232.76.173] (port=40952 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K2235-0003HI-6Y
+	for grub-devel@gnu.org; Fri, 30 May 2008 06:41:27 -0400
+Received: from aybabtu.com ([69.60.117.155]:37133)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K2234-0003OM-3A
+	for grub-devel@gnu.org; Fri, 30 May 2008 06:41:26 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K222d-000324-CG
+	for grub-devel@gnu.org; Fri, 30 May 2008 12:40:59 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K222t-0005b2-D8
+	for grub-devel@gnu.org; Fri, 30 May 2008 12:41:15 +0200
+Date: Fri, 30 May 2008 12:41:15 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080530104115.GA21035@thorin>
+References: <20080529151336.GA6158@thorin>
+	<ca0f59980805290950y3a44c921y3aadb9d2e2fd9c6d@mail.gmail.com>
+	<20080529181709.GA26058@thorin>
+	<ca0f59980805291149t7239364eybee8103677bda839@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="----------=_1212139005-24732-18"
-Date: Fri, 30 May 2008 11:16:35 +0200
-Message-ID: <03CD1BFAE1C5E943B6268B7A573E96037F29AC@deeres01.ebgroup.elektrobit.com>
-In-Reply-To: <483F035C.4070000@nic.fi>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: Grub long delays loading
-Thread-Index: AcjBwhyHWci1kstvQOuuxJHaBEyQCwAcM2ZA
-References: <03CD1BFAE1C5E943B6268B7A573E96037F25B3@deeres01.ebgroup.elektrobit.com><1212088837.4265.3.camel@dv>
-	<483F035C.4070000@nic.fi>
-From: <Guenter.Ebermann@elektrobit.com>
-To: <grub-devel@gnu.org>
-X-OriginalArrivalTime: 30 May 2008 09:16:45.0287 (UTC)
-	FILETIME=[E1878770:01C8C235]
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-3.0
-	(smtpgw2us.elektrobit.com [10.127.1.12]);
-	Fri, 30 May 2008 02:16:45 -0700 (PDT)
-X-Virus-Scanned: at elektrobit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Grub long delays loading
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980805291149t7239364eybee8103677bda839@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] UUID support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,48 +54,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 May 2008 09:17:28 -0000
+X-List-Received-Date: Fri, 30 May 2008 10:41:30 -0000
 
-This is a multi-part message in MIME format...
+On Fri, May 30, 2008 at 02:49:22AM +0800, Bean wrote:
+> On Fri, May 30, 2008 at 2:17 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> > On Fri, May 30, 2008 at 12:50:42AM +0800, Bean wrote:
+> >>
+> >> BTW, I think we can embed the UUID of the root device in
+> >> core.img/grub.elf, so that when the traditional root device fails to
+> >> locate normal.mod, it uses the UUID to scan for root device.
+> >
+> > Good idea.  But I'd check for UUID first.  When you find a UUID match, it's
+> > much more reliable than a filename one.
+> 
+> Here are some thought about how to store it. We can reuse the space
+> occupied by prefix. Instead of one variable, we use zero-end strings
+> like:
+> 
+> path=/boot/grub \0 uuid=xxx-xxx-xxxx \0 \0
+> 
+> We can also add other variable, for example, debug and default. debug
+> is useful as it can show message before grub.cfg is loaded, and
+> default is used to control the default menu entry. Other variable
+> should be set in grub.cfg, as space is quite limited here.
+> 
+> path=/boot/grub \0 uuid=xxx-xxx-xxxx \0 debug=all \0 default=1 \0 \0
+> 
+> The space need to expand slightly, I guess something about 100 byte is
+> more than enough. The whole block is prefixed by a magic number and
+> block length, so that it's easy to locate by utility.
+> 
+> This also solve the savedefault issue, we can add a command like this:
+> 
+> save_env /path_to_core.img variable_name ..
+> 
+> It finds the magic number, and store the value of selected variable in
+> the embedded environment block.
 
-------------=_1212139005-24732-18
-Content-class: urn:content-classes:message
-Content-Type: text/plain;
-	charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Then I suppose we could have a module that gets $uuid from environment and
+searches for it to set $prefix?
 
-Vesa J=E4=E4skel=E4inen wrote:
-> Pavel Roskin wrote:
->> The mailing list about GRUB1 is bug-grub@gnu.org
->=20
-> Now a days more descriptive:
->=20
-> help-grub@gnu.org
->=20
-> http://lists.gnu.org/mailman/listinfo/help-grub
+Maybe we could search for everything else in the same module too, this way
+we only have to iterate once.  It could check for things like:
 
-Thank you very much, but I already wrote a to this mailing
-about a while ago, but nobody answered.
-I though there are no developers around there who could
-answer my questions so I tried the developer mailing list.
+  - filesystem uuid
+  - partmap uuid (when we support it)
+  - filename (based on user input via variable, rather than hardcoded
+    normal.mod?)
+  - filesystem label
 
-Sorry I did not know this list is for GRUB2. I reckon GRUB1
-further-development is dead now. I will try to further investigate
-this problem using GRUB2 and will keep you informed on the issue.
+-- 
+Robert Millan
 
--Guenter
-
-
-
-----------------------------------------------------------------
-Please note: This e-mail may contain confidential information
-intended solely for the addressee. If you have received this
-e-mail in error, please do not disclose it to anyone, notify
-the sender promptly, and delete the message from your system.
-Thank you.
-
-
-------------=_1212139005-24732-18--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
