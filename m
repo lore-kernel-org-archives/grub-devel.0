@@ -1,44 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K2Js8-0002mi-HV
-	for mharc-grub-devel@gnu.org; Sat, 31 May 2008 01:43:20 -0400
+	id 1K2NUc-00019A-DT
+	for mharc-grub-devel@gnu.org; Sat, 31 May 2008 05:35:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K2Js5-0002m8-Vj
-	for grub-devel@gnu.org; Sat, 31 May 2008 01:43:18 -0400
+	id 1K2NUY-000188-J0
+	for grub-devel@gnu.org; Sat, 31 May 2008 05:35:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K2Js4-0002kr-DT
-	for grub-devel@gnu.org; Sat, 31 May 2008 01:43:17 -0400
-Received: from [199.232.76.173] (port=47696 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K2Js4-0002kc-52
-	for grub-devel@gnu.org; Sat, 31 May 2008 01:43:16 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187]:12147)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K2Js4-0001Ac-3u
-	for grub-devel@gnu.org; Sat, 31 May 2008 01:43:16 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so91406tia.10
-	for <grub-devel@gnu.org>; Fri, 30 May 2008 22:43:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=d/Zf/qBeGrAhJY1FA7JmUvpwuIYuYwzSNnNrvmc4O5Y=;
-	b=sC6KUKqid16H5xwZtK9ItSUTJPTO3DJDEJunk+5pL07N0yGrQSV5UCgyfrL82Km1d5cWJu8d3VtMj9zVD5a+brGWvUvECnhR0owYm02xqO9TcCgOm1FPLFSBYQm805nLBoFTaOPXBDr7uWovTucHcH9idTxaz382aS/4jKm/jYc=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=NGja3of3GHkQ/kVHycc14lhSvHLJxNR9FrQbhgMn4Dg92vaWSqkf2ZrBE6Qym0xWZd4ZXXohBT1t2pARBopSRIaHhkaCgcYTA/HfD76l4LXly34xWiMKE3oCjIqaTqgbtlyPu7bTVabaewcgtZLWrpsv402LBoQi2KOOMLrcTH4=
-Received: by 10.110.92.8 with SMTP id p8mr852484tib.9.1212212593834;
-	Fri, 30 May 2008 22:43:13 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 30 May 2008 22:43:13 -0700 (PDT)
-Message-ID: <ca0f59980805302243v6c3174f5i544510b9ef89d136@mail.gmail.com>
-Date: Sat, 31 May 2008 13:43:13 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980805302238r53909795ve80685d6d57c4acd@mail.gmail.com>
+	id 1K2NUX-00017n-8Y
+	for grub-devel@gnu.org; Sat, 31 May 2008 05:35:13 -0400
+Received: from [199.232.76.173] (port=60350 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K2NUW-00017j-VB
+	for grub-devel@gnu.org; Sat, 31 May 2008 05:35:13 -0400
+Received: from aybabtu.com ([69.60.117.155]:52296)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K2NUW-00019J-PO
+	for grub-devel@gnu.org; Sat, 31 May 2008 05:35:12 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K2NU0-0004t1-8I
+	for grub-devel@gnu.org; Sat, 31 May 2008 11:34:40 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K2NUL-0001mZ-DY
+	for grub-devel@gnu.org; Sat, 31 May 2008 11:35:01 +0200
+Date: Sat, 31 May 2008 11:35:01 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080531093501.GA6619@thorin>
+References: <4840123A.5020003@isaac.cedarswampstudios.org>
+	<20080530151837.GA7529@thorin>
+	<48402600.8090805@isaac.cedarswampstudios.org>
+	<ca0f59980805300917n69ec5010s5c89dd30bf15b9e9@mail.gmail.com>
+	<48402B87.6060201@isaac.cedarswampstudios.org>
+	<20080530192626.GA29768@thorin>
+	<48406B3F.1070704@isaac.cedarswampstudios.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <1212185676.18496.9.camel@dv>
-	<ca0f59980805302238r53909795ve80685d6d57c4acd@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Searching UUID on floppies
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <48406B3F.1070704@isaac.cedarswampstudios.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: macbook EFI experiences
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,39 +57,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 May 2008 05:43:18 -0000
+X-List-Received-Date: Sat, 31 May 2008 09:35:14 -0000
 
-On Sat, May 31, 2008 at 1:38 PM, Bean <bean123ch@gmail.com> wrote:
-> On Sat, May 31, 2008 at 6:14 AM, Pavel Roskin <proski@gnu.org> wrote:
->> Hello!
->>
->> An old system with a floppy drive has a minor regression with the
->> current GRUB.  It makes some noises for a second or two when GRUB loads,
->> apparently trying to find a floppy disk in the drive.
->>
->> It's possible that some misconfigured systems may even hang or wait for
->> a long time if the floppy drive is absent, but BIOS expects it to be
->> present.  It's easy to blame users, but it will be seen as a regression.
->>
->> Perhaps the UUID search should start with the hard drives and then go to
->> the floppies as the last resort?
->
-> Good point, but I think we shouldn't hard coded the scan method in
-> search. Perhaps we can add a option to search to skip some device,
-> something such as:
->
-> search --ignore-device=fd /file
->
-> Or we can use a variable like:
->
-> noscan=fd
->
-> The advantage of using variable is that we can use it in findroot as well.
+On Fri, May 30, 2008 at 05:01:51PM -0400, Isaac Dupree wrote:
+> >
+> >You don't need to use the header of one of your partitions.  You can use
+> >the MBR or even have a dedicated partition for core.img.  Then you can 
+> >install
+> >the rest of GRUB in a filesystem that's not case unsensitive! ;-P
+> 
+> I know, but I don't entirely understand how it works and I'd rather 
+> not... and it gives me limited options: theoretical maximum of 5 I 
+> think, 1 in MBR and 1 in each of first four partitions (each with their 
+> own hacks).
 
-BTW, if you merely need to change the scan order instead of disabling
-it, you can just change the order the device is reported in biosdisk.
+You're confusing BIOS-based boot with msdos partition labels.  You can use
+GPT just fine when booting from BIOS (although Intel tries to hide that
+fact by embedding the GPT spec inside the EFI spec).
+
+> I much prefer being able to put as many .efi files as fit 
+> all on one partition, for refit to find.  As it is, when I upgrade GRUB, 
+> there always has to be the fear that I did something wrong that I can't 
+> easily fix because it's not just in the location of my files (it's 
+> hidden in mbr/partition headers), and because I can't boot into Linux 
+> anymore because I broke the bootloader :-)  It's been very lucky that I 
+> can so far always boot into OS X without going through GRUB, and edit my 
+> grub.cfg from there... That, and keeping 10.4 updated, are the two main 
+> reasons I ever boot into MacOS :-)
+
+I think what we need here is to support MacOS boot from GRUB.  Then you
+can use GRUB as your bootloader and don't need to use it as a piece of
+glue between Refit and Linux..
+
+Want to help us on that? :-)
+
+> >Btw what's a CSM?
+> 
+> "Compatibility Support Modules", it's a name for the BIOS substitute 
+> that Apple added to EFI to support their "Boot Camp"/Windows.
+
+Notice that, like "EFI", "BIOS" doesn't imply any underliing implementation;
+it just defines an interface (Intel uses this confusion to pretend their
+firmware is free, when in fact only its shell -EFI- is).  Unless I missed
+something, Apple's BIOS is as much a BIOS as is any other one.
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
