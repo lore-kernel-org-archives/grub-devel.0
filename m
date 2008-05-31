@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K2WkH-0003TC-7y
-	for mharc-grub-devel@gnu.org; Sat, 31 May 2008 15:28:05 -0400
+	id 1K2WnF-0005TG-CG
+	for mharc-grub-devel@gnu.org; Sat, 31 May 2008 15:31:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K2WkF-0003Sm-9B
-	for grub-devel@gnu.org; Sat, 31 May 2008 15:28:03 -0400
+	id 1K2WnE-0005So-Bp
+	for grub-devel@gnu.org; Sat, 31 May 2008 15:31:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K2WkD-0003SO-J2
-	for grub-devel@gnu.org; Sat, 31 May 2008 15:28:02 -0400
-Received: from [199.232.76.173] (port=40793 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K2WkD-0003SL-Ei
-	for grub-devel@gnu.org; Sat, 31 May 2008 15:28:01 -0400
-Received: from aybabtu.com ([69.60.117.155]:37615)
+	id 1K2WnD-0005SW-LI
+	for grub-devel@gnu.org; Sat, 31 May 2008 15:31:08 -0400
+Received: from [199.232.76.173] (port=40899 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K2WnD-0005SN-Er
+	for grub-devel@gnu.org; Sat, 31 May 2008 15:31:07 -0400
+Received: from aybabtu.com ([69.60.117.155]:34980)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K2WkD-0002Pi-D6
-	for grub-devel@gnu.org; Sat, 31 May 2008 15:28:01 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K2WnD-0002vL-E0
+	for grub-devel@gnu.org; Sat, 31 May 2008 15:31:07 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K2Wje-0005fq-7L
-	for grub-devel@gnu.org; Sat, 31 May 2008 21:27:26 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K2Wme-0005fx-5E
+	for grub-devel@gnu.org; Sat, 31 May 2008 21:30:32 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K2Wk1-0006mS-L1
-	for grub-devel@gnu.org; Sat, 31 May 2008 21:27:49 +0200
-Date: Sat, 31 May 2008 21:27:49 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1K2Wn1-0006nq-8B
+	for grub-devel@gnu.org; Sat, 31 May 2008 21:30:55 +0200
+Date: Sat, 31 May 2008 21:30:55 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080531192749.GB25920@thorin>
+Message-ID: <20080531193055.GC25920@thorin>
 References: <1212185676.18496.9.camel@dv>
 	<ca0f59980805302238r53909795ve80685d6d57c4acd@mail.gmail.com>
-	<20080531095311.GE6619@thorin>
-	<4841A1B6.8050607@isaac.cedarswampstudios.org>
+	<ca0f59980805302243v6c3174f5i544510b9ef89d136@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <4841A1B6.8050607@isaac.cedarswampstudios.org>
+In-Reply-To: <ca0f59980805302243v6c3174f5i544510b9ef89d136@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -54,24 +53,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 May 2008 19:28:03 -0000
+X-List-Received-Date: Sat, 31 May 2008 19:31:08 -0000
 
-On Sat, May 31, 2008 at 03:06:30PM -0400, Isaac Dupree wrote:
-> Robert Millan wrote:
-> >Some of our commands use --no-floppy.  Also supported in GRUB Legacy (by 
-> >'find'
-> >or so, can't remember).  Perhaps it's better to use that for consistency?  
-> >It
-> >is the floppy scan which everyone hates; for other devices I don't think
-> >people will mind if GRUB spends a few ms on them.
+On Sat, May 31, 2008 at 01:43:13PM +0800, Bean wrote:
 > 
-> I don't know if it's relevant... but there is a situation that is maybe 
-> similar when my MacBook boots up (before it even gets to GRUB), if 
-> there's a CD in the drive, it wastes about 15 extra seconds spinning it 
-> up to look at it, even if I'm not booting from CD.  So that might be a 
-> sort of thing to watch out for, when making GRUB search?
+> BTW, if you merely need to change the scan order instead of disabling
+> it, you can just change the order the device is reported in biosdisk.
 
-Does it happen before or after you get the "Welcome to GRUB!" message?
+Sounds nice.  I see you already included this change with your patch in
+the "findroot" thread.  Do you mind if we check this in before resolving
+the other stuff?  I uploaded the UUID-capable version to Debian yesterday
+and almost can hear the users complaining about annoying floppy probes ;-)
 
 -- 
 Robert Millan
