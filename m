@@ -1,38 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K2D0v-0007lu-WE
-	for mharc-grub-devel@gnu.org; Fri, 30 May 2008 18:23:58 -0400
+	id 1K2JnA-0001Cl-P4
+	for mharc-grub-devel@gnu.org; Sat, 31 May 2008 01:38:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K2D0u-0007lp-ER
-	for grub-devel@gnu.org; Fri, 30 May 2008 18:23:56 -0400
+	id 1K2Jn8-0001CJ-Nk
+	for grub-devel@gnu.org; Sat, 31 May 2008 01:38:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K2D0t-0007ld-0e
-	for grub-devel@gnu.org; Fri, 30 May 2008 18:23:55 -0400
-Received: from [199.232.76.173] (port=40633 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K2D0s-0007la-SZ
-	for grub-devel@gnu.org; Fri, 30 May 2008 18:23:54 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:4824)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K2D0s-00009o-HP
-	for grub-devel@gnu.org; Fri, 30 May 2008 18:23:54 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 30 May 2008 18:23:57 -0400
-Received: from [192.168.1.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id CA6D2619058
-	for <grub-devel@gnu.org>; Fri, 30 May 2008 18:23:53 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080530212032.GA1672@thorin>
-References: <20080530212032.GA1672@thorin>
-Content-Type: text/plain
-Date: Fri, 30 May 2008 18:23:52 -0400
-Message-Id: <1212186232.18496.16.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
+	id 1K2Jn8-0001Br-6d
+	for grub-devel@gnu.org; Sat, 31 May 2008 01:38:10 -0400
+Received: from [199.232.76.173] (port=59040 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K2Jn7-0001Ba-SA
+	for grub-devel@gnu.org; Sat, 31 May 2008 01:38:09 -0400
+Received: from ti-out-0910.google.com ([209.85.142.187]:11650)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1K2Jn7-0000Tc-R7
+	for grub-devel@gnu.org; Sat, 31 May 2008 01:38:10 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so91016tia.10
+	for <grub-devel@gnu.org>; Fri, 30 May 2008 22:38:07 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	bh=3PkbzeJ3F78VaYP+naLpJrxuyp7dMxPOPkoFZ5sH3Po=;
+	b=BJ8x8wUyC5Fu9tgj5uMRqJot8qiNhli1biFY2fzkL7Lg/h5ckhy/RpxoqGLIphWJ5oku8Ycoxwdug7+fqBjIaJdbeZi6dmSkhOPMZl10jk4EqD7QA57VJzzExGRNUbfxdUbo0dJH9tF302BIFBtNFkPz/OWKq98Yp8MJkYfMP70=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
+	b=atVi6yNK6dY+p8rlHq1pLd8X1a1hB8/T+kkCBLqewuu9fFbXU6Djn/zkTbeSPxgvDmLBTr+27D0wY7bpURr2S/trTTGO7/zTvYA7EABTH0i1+aPm9n/XS3wAIEQnJa4sLzaf4hcSWTcfolJoJx/zRpyEfNSSczeRePalFpYAgQE=
+Received: by 10.110.84.2 with SMTP id h2mr849752tib.45.1212212287672;
+	Fri, 30 May 2008 22:38:07 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Fri, 30 May 2008 22:38:07 -0700 (PDT)
+Message-ID: <ca0f59980805302238r53909795ve80685d6d57c4acd@mail.gmail.com>
+Date: Sat, 31 May 2008 13:38:07 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1212185676.18496.9.camel@dv>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: backwards compatibility in grub.cfg
+Content-Disposition: inline
+References: <1212185676.18496.9.camel@dv>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Searching UUID on floppies
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,30 +50,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 May 2008 22:23:57 -0000
+X-List-Received-Date: Sat, 31 May 2008 05:38:10 -0000
 
-On Fri, 2008-05-30 at 23:20 +0200, Robert Millan wrote:
-> Hi,
-> 
-> I'm adding this to the Debian package.  We need this for backwards
-> compatibility in case the new update-grub is used in combination with an
-> older install of GRUB in /boot/grub (which will surely happen a lot).
-> 
-> I'm wondering if it makes sense to commit this in official GRUB too.
+On Sat, May 31, 2008 at 6:14 AM, Pavel Roskin <proski@gnu.org> wrote:
+> Hello!
+>
+> An old system with a floppy drive has a minor regression with the
+> current GRUB.  It makes some noises for a second or two when GRUB loads,
+> apparently trying to find a floppy disk in the drive.
+>
+> It's possible that some misconfigured systems may even hang or wait for
+> a long time if the floppy drive is absent, but BIOS expects it to be
+> present.  It's easy to blame users, but it will be seen as a regression.
+>
+> Perhaps the UUID search should start with the hard drives and then go to
+> the floppies as the last resort?
 
-I think it's a good idea.  Suppose that UUID changes for whatever
-reason.  Then it would be a fallback.
+Good point, but I think we shouldn't hard coded the scan method in
+search. Perhaps we can add a option to search to skip some device,
+something such as:
 
-Maybe we could put a conditional into grub.cfg:
+search --ignore-device=fd /file
 
-if !search --fs-uuid ...
-  set root=...
-fi
+Or we can use a variable like:
 
-Just make sure that the old GRUB will actually grok it.
+noscan=fd
+
+The advantage of using variable is that we can use it in findroot as well.
 
 -- 
-Regards,
-Pavel Roskin
+Bean
 
 
