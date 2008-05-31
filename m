@@ -1,46 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K2PuH-00050M-55
-	for mharc-grub-devel@gnu.org; Sat, 31 May 2008 08:09:57 -0400
+	id 1K2SIh-0001AA-BP
+	for mharc-grub-devel@gnu.org; Sat, 31 May 2008 10:43:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K2PuE-0004zW-83
-	for grub-devel@gnu.org; Sat, 31 May 2008 08:09:54 -0400
+	id 1K2SIf-00019b-RN
+	for grub-devel@gnu.org; Sat, 31 May 2008 10:43:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K2PuD-0004zI-Os
-	for grub-devel@gnu.org; Sat, 31 May 2008 08:09:53 -0400
-Received: from [199.232.76.173] (port=52539 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K2PuC-0004zF-UR
-	for grub-devel@gnu.org; Sat, 31 May 2008 08:09:52 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190]:41700)
+	id 1K2SId-00018e-CX
+	for grub-devel@gnu.org; Sat, 31 May 2008 10:43:17 -0400
+Received: from [199.232.76.173] (port=38647 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K2SId-00018Z-7C
+	for grub-devel@gnu.org; Sat, 31 May 2008 10:43:15 -0400
+Received: from ctb-mesg-2-3.saix.net ([196.25.240.83]:51459)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K2PuC-0005M6-0s
-	for grub-devel@gnu.org; Sat, 31 May 2008 08:09:52 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so120420tia.10
-	for <grub-devel@gnu.org>; Sat, 31 May 2008 05:09:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	bh=LS61jqkkpafA2Mq+fw/3DpbvtZyeanSaBhrpl3R8nks=;
-	b=cjCg17Zb3oBFwvyAXfgz+teD8OszPcYt24RDOKEvHWomTp299utF+YD7CT7UxUNjlbeVsuQsdlFzSerEMcmCf/uJdb4ZJXUY5rqV58S72R6ECuVvhAYkUtrbU/XXgn01EAgNCNx9c7/CG0FUS/G0XzjZ48LoCVTwREXYwE+zJtY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version:content-type:content-transfer-encoding:content-disposition:references;
-	b=GOmFD14GQJD7nTBP31QerVVwAf8Yx6UDSM/jcULrgruc9U6r/s+45UG7FA3riJx2hNA/B9+Cw8KAW5sNpJX1SkM5ecCCVRzaj3nXTRYei+NbfboaOk3sxF9jFluJTDPAuDcdOTw9nkuYttpHeN59h9uR6Ur4FPwc2Dfjt+Y6m+c=
-Received: by 10.110.53.14 with SMTP id b14mr915587tia.8.1212235790389;
-	Sat, 31 May 2008 05:09:50 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sat, 31 May 2008 05:09:50 -0700 (PDT)
-Message-ID: <ca0f59980805310509r1c066583ra5c6e71c795e8f58@mail.gmail.com>
-Date: Sat, 31 May 2008 20:09:50 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080531113901.GA20946@thorin>
+	(envelope-from <michael@gorven.za.net>) id 1K2SIc-0007kq-NN
+	for grub-devel@gnu.org; Sat, 31 May 2008 10:43:15 -0400
+Received: from molech (dsl-241-87-150.telkomadsl.co.za [41.241.87.150])
+	by ctb-mesg-2-3.saix.net (Postfix) with ESMTP id EA3A5FB92
+	for <grub-devel@gnu.org>; Sat, 31 May 2008 16:42:57 +0200 (SAST)
+Resent-From: Michael Gorven <michael@gorven.za.net>
+Resent-To: The development of GRUB 2 <grub-devel@gnu.org>
+Resent-Date: Sat, 31 May 2008 16:42:50 +0200
+Resent-Message-ID: <200805311642.50539.michael@gorven.za.net>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+From: Michael Gorven <michael@gorven.za.net>
+Date: Sat, 31 May 2008 16:42:14 +0200
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: multipart/signed; boundary="nextPart1507902.Pbm3Zy8XT7";
+	protocol="application/pgp-signature"; micalg=pgp-sha1
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980805301327w7a5aa4c3n2b15777a15ef9032@mail.gmail.com>
-	<20080531101042.GF6619@thorin>
-	<ca0f59980805310354m4d40cd0rc0ea248cb13babb9@mail.gmail.com>
-	<20080531113901.GA20946@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Environment block support for grub2
+Message-Id: <200805311642.14955.michael@gorven.za.net>
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (beta)
+Resent-Date: Sat, 31 May 2008 10:43:16 -0400
+Subject: [PATCH] vt100 cursor on and off sequences
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,36 +44,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 May 2008 12:09:54 -0000
+X-List-Received-Date: Sat, 31 May 2008 14:43:18 -0000
 
-On Sat, May 31, 2008 at 7:39 PM, Robert Millan <rmh@aybabtu.com> wrote:
->
-> I think the method is sound;  what I'm complaining about (and it's not
-> something specific to your patch) is that we're referring to two different
-> things by the same name ("root"), and even put them in the same variable.
->
-> In the initialization phase, "root" is the device that contains our GRUB
-> directory.
->
-> Afterwards, "root" is the device we're currently accessing (be it for loading
-> fonts, backgrounds, Linux images, whatever).
->
-> If "root" means "just a placeholder for whatever device we're acessing at the
-> moment", then it would make sense, but in our code (i.e. in the names we're
-> giving to commands and functions) it's assumed to mean "the device containing
-> /boot/grub".
->
-> So what do we want to do with this?  Should we have different variables for
-> each thing (and in that case, is "root" for initial stage or for grub.cfg)
-> or should we use "root" as a placeholder for any path reference, and adjust
-> our function names etc to reflect that?
+--nextPart1507902.Pbm3Zy8XT7
+Content-Type: multipart/mixed;
+  boundary="Boundary-01=_GPWQIomqz8P0Iw0"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-root is used in loaders as well, we shouldn't change its name. We
-could use another variable to store the root device at initial stage,
-it could actually be useful as it always points to the boot media.
-Perhaps we can name it "boot". What's your idea ?
+--Boundary-01=_GPWQIomqz8P0Iw0
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
--- 
-Bean
+I've been testing GRUB using the serial terminal and noticed that there was=
+ no=20
+cursor (and that my terminal window also lost its cursor after running GRUB=
+).=20
+I looked into this today and found that the escape sequences for turning th=
+e=20
+cursor on and off were the wrong way round. The attached patch fixes this s=
+o=20
+that the serial terminal now has a cursor :-)
+
+Michael
+
+=2D-=20
+http://michael.gorven.za.net
+PGP Key ID 6612FE85
+S/MIME Key ID D33AEB31
+
+--Boundary-01=_GPWQIomqz8P0Iw0
+Content-Type: text/x-diff;
+  charset="utf-8";
+  name="vt100-cursor.diff"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment;
+	filename="vt100-cursor.diff"
+
+diff -rN -u old-grub-devel/ChangeLog new-grub-devel/ChangeLog
+=2D-- old-grub-devel/ChangeLog	2008-05-31 16:31:29.000000000 +0200
++++ new-grub-devel/ChangeLog	2008-05-31 16:31:29.000000000 +0200
+@@ -1,3 +1,8 @@
++2008-05-31  Michael Gorven  <michael@gorven.za.net>
++
++	* term/terminfo.c (grub_terminfo_set_current): Correct vt100 cursor
++	on and off sequences.
++
+ 2008-05-31  Robert Millan  <rmh@aybabtu.com>
+=20
+ 	* util/update-grub_lib.in: Replace `grub-probe' with `${grub_probe}'.
+diff -rN -u old-grub-devel/term/terminfo.c new-grub-devel/term/terminfo.c
+=2D-- old-grub-devel/term/terminfo.c	2008-05-31 16:31:29.000000000 +0200
++++ new-grub-devel/term/terminfo.c	2008-05-31 16:31:29.000000000 +0200
+@@ -98,8 +98,8 @@
+       term.cls               =3D grub_strdup ("\e[H\e[J");
+       term.reverse_video_on  =3D grub_strdup ("\e[7m");
+       term.reverse_video_off =3D grub_strdup ("\e[m");
+=2D      term.cursor_on         =3D grub_strdup ("\e[?25l");
+=2D      term.cursor_off        =3D grub_strdup ("\e[?25h");
++      term.cursor_on         =3D grub_strdup ("\e[?25h");
++      term.cursor_off        =3D grub_strdup ("\e[?25l");
+       return grub_errno;
+     }
+  =20
+
+
+--Boundary-01=_GPWQIomqz8P0Iw0--
+
+--nextPart1507902.Pbm3Zy8XT7
+Content-Type: application/pgp-signature; name=signature.asc 
+Content-Description: This is a digitally signed message part.
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iD8DBQBIQWPGO9SWvWYS/oURAlfxAKCtIjCggcBP3fRVmuZGrO1v8nS5aQCgl/hq
+Dwai9SgYkgACQhBH8Im57ks=
+=4HPf
+-----END PGP SIGNATURE-----
+
+--nextPart1507902.Pbm3Zy8XT7--
 
 
