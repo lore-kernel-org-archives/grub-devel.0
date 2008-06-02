@@ -1,44 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K3Ah9-0004yu-CJ
-	for mharc-grub-devel@gnu.org; Mon, 02 Jun 2008 10:07:31 -0400
+	id 1K3AlR-0008To-DA
+	for mharc-grub-devel@gnu.org; Mon, 02 Jun 2008 10:11:57 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K3Ah8-0004yW-1w
-	for grub-devel@gnu.org; Mon, 02 Jun 2008 10:07:30 -0400
+	id 1K3AlP-0008Sh-G8
+	for grub-devel@gnu.org; Mon, 02 Jun 2008 10:11:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K3Ah7-0004yA-9N
-	for grub-devel@gnu.org; Mon, 02 Jun 2008 10:07:29 -0400
-Received: from [199.232.76.173] (port=43829 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K3Ah7-0004y7-6D
-	for grub-devel@gnu.org; Mon, 02 Jun 2008 10:07:29 -0400
-Received: from main.gmane.org ([80.91.229.2]:41140 helo=ciao.gmane.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1K3Ah6-00006E-V6
-	for grub-devel@gnu.org; Mon, 02 Jun 2008 10:07:29 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1K3Ah1-0002yH-Po
-	for grub-devel@gnu.org; Mon, 02 Jun 2008 14:07:23 +0000
-Received: from cable-87-78-192-253.netcologne.de ([87.78.192.253])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 02 Jun 2008 14:07:23 +0000
-Received: from patrick by cable-87-78-192-253.netcologne.de with local (Gmexim
-	0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Mon, 02 Jun 2008 14:07:23 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: Patrick Georgi <patrick@georgi-clan.de>
-Date: Mon, 02 Jun 2008 16:07:26 +0200
-Message-ID: <g20uqh$djc$1@ger.gmane.org>
+	id 1K3AlN-0008S7-Ut
+	for grub-devel@gnu.org; Mon, 02 Jun 2008 10:11:55 -0400
+Received: from [199.232.76.173] (port=33194 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K3AlN-0008Rx-Jh
+	for grub-devel@gnu.org; Mon, 02 Jun 2008 10:11:53 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:58265)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K3AlN-0001Ma-El
+	for grub-devel@gnu.org; Mon, 02 Jun 2008 10:11:53 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 02 Jun 2008 10:11:51 -0400
+Received: from [192.168.10.132] (72-165-98-67.dia.static.qwest.net
+	[72.165.98.67])
+	by relay.cesmail.net (Postfix) with ESMTP id CADF4619058
+	for <grub-devel@gnu.org>; Mon,  2 Jun 2008 10:11:51 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080602135014.GA4563@thorin>
+References: <20080602135014.GA4563@thorin>
+Content-Type: text/plain
+Date: Mon, 02 Jun 2008 10:11:50 -0400
+Message-Id: <1212415910.3659.0.camel@rd>
 Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-15; format=flowed
+X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
 Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: cable-87-78-192-253.netcologne.de
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: grub_term.checkkey behaviour in GRUB2
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] register dummy drive
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,20 +45,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Jun 2008 14:07:30 -0000
+X-List-Received-Date: Mon, 02 Jun 2008 14:11:55 -0000
 
-Hi,
+On Mon, 2008-06-02 at 15:50 +0200, Robert Millan wrote:
+> There's no reason grub-probe should fail if it can't resolve drive, when we
+> just asked for -t fs, -t fs_uuid or -t partmap.
+> 
+> This patch solves the problem by spliting device/drive map[] entry registration
+> into a separate function, and using that from grub-probe.c to register a dummy
+> drive that will last during the current execution.
 
-I'm working on a multiplexer terminal device (which sends requests to 
-several terminals in the backend, eg. console and serial in parallel) 
-and ran into different behaviour in checkkey on console and serial.
+Cannot hostfs be used by default for all userspace utilities?
 
-console's checkkey consumes the keypress it returns (if there is one), 
-serial's doesn't. What's the intended behaviour?
-
-
+-- 
 Regards,
-Patrick
-
+Pavel Roskin
 
 
