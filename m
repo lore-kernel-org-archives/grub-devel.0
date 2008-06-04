@@ -1,40 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K3wCJ-0002kW-F5
-	for mharc-grub-devel@gnu.org; Wed, 04 Jun 2008 12:50:51 -0400
+	id 1K41Ec-0002Qt-Ky
+	for mharc-grub-devel@gnu.org; Wed, 04 Jun 2008 18:13:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K3wCH-0002kH-77
-	for grub-devel@gnu.org; Wed, 04 Jun 2008 12:50:49 -0400
+	id 1K41Ea-0002Mh-DA
+	for grub-devel@gnu.org; Wed, 04 Jun 2008 18:13:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K3wCF-0002jx-Qv
-	for grub-devel@gnu.org; Wed, 04 Jun 2008 12:50:48 -0400
-Received: from [199.232.76.173] (port=56343 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K3wCF-0002ju-NR
-	for grub-devel@gnu.org; Wed, 04 Jun 2008 12:50:47 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:18703)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K3w35-0004Gv-8I
-	for grub-devel@gnu.org; Wed, 04 Jun 2008 12:41:19 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 04 Jun 2008 12:41:16 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id D675F619058
-	for <grub-devel@gnu.org>; Wed,  4 Jun 2008 12:41:15 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080604120757.GA23648@thorin>
-References: <20080602135014.GA4563@thorin> <1212415910.3659.0.camel@rd>
-	<20080603211257.GB10712@thorin> <1212530631.11375.4.camel@dv>
-	<20080604120757.GA23648@thorin>
-Content-Type: text/plain
-Date: Wed, 04 Jun 2008 12:41:14 -0400
-Message-Id: <1212597674.15804.2.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.1 (2.22.1-2.fc9) 
-Content-Transfer-Encoding: 7bit
+	id 1K41EY-0002J6-Mo
+	for grub-devel@gnu.org; Wed, 04 Jun 2008 18:13:31 -0400
+Received: from [199.232.76.173] (port=44876 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K41EY-0002Ie-D4
+	for grub-devel@gnu.org; Wed, 04 Jun 2008 18:13:30 -0400
+Received: from aybabtu.com ([69.60.117.155]:42196)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K41EY-0000D1-6i
+	for grub-devel@gnu.org; Wed, 04 Jun 2008 18:13:30 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K41DO-0002K6-8C
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 00:12:18 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K41E1-0006Ek-Gd
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 00:12:57 +0200
+Date: Thu, 5 Jun 2008 00:12:57 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20080604221257.GA23843@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] register dummy drive
+Subject: regression in fs/ext2.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,39 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Jun 2008 16:50:49 -0000
+X-List-Received-Date: Wed, 04 Jun 2008 22:13:32 -0000
 
-On Wed, 2008-06-04 at 14:07 +0200, Robert Millan wrote:
-> On Tue, Jun 03, 2008 at 06:03:51PM -0400, Pavel Roskin wrote:
-> > > > > 
-> > > > > This patch solves the problem by spliting device/drive map[] entry registration
-> > > > > into a separate function, and using that from grub-probe.c to register a dummy
-> > > > > drive that will last during the current execution.
-> > > 
-> > > Part of what makes grub-probe interesting is that it shares a lot of code with
-> > > the freestanding GRUB you will run later, so when it is used during
-> > > grub-install & update-grub, it is very useful to catch possible problems.  I
-> > > think hostfs would defeat that purpose.
-> > 
-> > Well, then we probably don't want to ignore any errors.  When do you
-> > have the situation that the drive cannot be resolved?
-> 
-> For example, when the next version of Linux decides to rename all devices (it
-> tends to do that often) and suddenly none of them match any device.map entry.
-> 
-> The thing is, for what we're trying to do (-t fs, -t fs_uuid, -t partmap) we
-> don't care how will GRUB identify those devices when it's running on the BIOS,
-> so just any string that uniquely identifies them will be enough so we can
-> run our filesystem / partmap probes.
 
-OK, then the "dummy drive" is not really dummy.  Those in device.map are
-dummy :-)
+The following commit:
 
-I'm basically fine with anything that gets rid on device.map at least
-for single-drive installs.
+2008-05-20  Bean  <bean123ch@gmail.com>
+
+introduced a regression in fs/ext2.c.  The effect is that when attempting
+to access an ext2 filesystem from grub-emu (and AFAICT only from grub-emu),
+it will spend a lot of time (a minute or so) in a loop that calls lseek()
+repeatedly (with increasingly higher offsets).
+
+I'm sorry, I spent a while looking into this, but haven't been able to
+find the source of the problem.
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
