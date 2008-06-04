@@ -1,45 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K3rmr-0006qe-67
-	for mharc-grub-devel@gnu.org; Wed, 04 Jun 2008 08:08:17 -0400
+	id 1K3seh-00062v-Ll
+	for mharc-grub-devel@gnu.org; Wed, 04 Jun 2008 09:03:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K3rmo-0006pz-W5
-	for grub-devel@gnu.org; Wed, 04 Jun 2008 08:08:15 -0400
+	id 1K3sef-00062H-F7
+	for grub-devel@gnu.org; Wed, 04 Jun 2008 09:03:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K3rmm-0006o3-VB
-	for grub-devel@gnu.org; Wed, 04 Jun 2008 08:08:14 -0400
-Received: from [199.232.76.173] (port=55603 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K3rmm-0006nx-FG
-	for grub-devel@gnu.org; Wed, 04 Jun 2008 08:08:12 -0400
-Received: from aybabtu.com ([69.60.117.155]:40910)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K3rmm-0005gv-1Y
-	for grub-devel@gnu.org; Wed, 04 Jun 2008 08:08:12 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K3rlp-0001Qt-IB
-	for grub-devel@gnu.org; Wed, 04 Jun 2008 14:07:13 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K3rmX-0006D3-GE
-	for grub-devel@gnu.org; Wed, 04 Jun 2008 14:07:57 +0200
-Date: Wed, 4 Jun 2008 14:07:57 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080604120757.GA23648@thorin>
-References: <20080602135014.GA4563@thorin> <1212415910.3659.0.camel@rd>
-	<20080603211257.GB10712@thorin> <1212530631.11375.4.camel@dv>
+	id 1K3sed-000625-M4
+	for grub-devel@gnu.org; Wed, 04 Jun 2008 09:03:52 -0400
+Received: from [199.232.76.173] (port=59552 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K3sed-000622-FR
+	for grub-devel@gnu.org; Wed, 04 Jun 2008 09:03:51 -0400
+Received: from mta31.charter.net ([216.33.127.82]:61787)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1K3sed-0007XI-1Y
+	for grub-devel@gnu.org; Wed, 04 Jun 2008 09:03:51 -0400
+Received: from aarprv06.charter.net ([10.20.200.76]) by mta31.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080604130340.BLDA2641.mta31.charter.net@aarprv06.charter.net>
+	for <grub-devel@gnu.org>; Wed, 4 Jun 2008 09:03:40 -0400
+Received: from [192.168.0.104] (really [71.10.234.12])
+	by aarprv06.charter.net with ESMTP
+	id <20080604130340.LQMY3194.aarprv06.charter.net@[192.168.0.104]>
+	for <grub-devel@gnu.org>; Wed, 4 Jun 2008 09:03:40 -0400
+Message-ID: <484692AC.8080904@isaac.cedarswampstudios.org>
+Date: Wed, 04 Jun 2008 09:03:40 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1212530631.11375.4.camel@dv>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] register dummy drive
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4840123A.5020003@isaac.cedarswampstudios.org>	<48419F91.3070408@isaac.cedarswampstudios.org>	<20080531192640.GA25920@thorin>	<4841C728.5070008@isaac.cedarswampstudios.org>	<ca0f59980806022306s18ce9fc2y32aff0f645aea128@mail.gmail.com>	<48457141.3020405@isaac.cedarswampstudios.org>	<ca0f59980806031128q3753f536s72bf3cb3d90ac1a5@mail.gmail.com>	<48467600.9090203@isaac.cedarswampstudios.org>	<ca0f59980806040408v47d389dfr4993b11f1958fde3@mail.gmail.com>	<48467C1D.5000204@isaac.cedarswampstudios.org>
+	<ca0f59980806040435g2568dac2qdf7727ce172bb2e7@mail.gmail.com>
+In-Reply-To: <ca0f59980806040435g2568dac2qdf7727ce172bb2e7@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
+Subject: Re: macbook EFI experiences
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,41 +48,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Jun 2008 12:08:15 -0000
+X-List-Received-Date: Wed, 04 Jun 2008 13:03:54 -0000
 
-On Tue, Jun 03, 2008 at 06:03:51PM -0400, Pavel Roskin wrote:
-> > > > 
-> > > > This patch solves the problem by spliting device/drive map[] entry registration
-> > > > into a separate function, and using that from grub-probe.c to register a dummy
-> > > > drive that will last during the current execution.
-> > 
-> > Part of what makes grub-probe interesting is that it shares a lot of code with
-> > the freestanding GRUB you will run later, so when it is used during
-> > grub-install & update-grub, it is very useful to catch possible problems.  I
-> > think hostfs would defeat that purpose.
-> 
-> Well, then we probably don't want to ignore any errors.  When do you
-> have the situation that the drive cannot be resolved?
+Bean wrote:
+> Use -l option in patch to ignore space. If it still not work, you can
+> make the changes manually, it's quite simple:
 
-For example, when the next version of Linux decides to rename all devices (it
-tends to do that often) and suddenly none of them match any device.map entry.
+/naive me thanks you for mentioning -l
 
-The thing is, for what we're trying to do (-t fs, -t fs_uuid, -t partmap) we
-don't care how will GRUB identify those devices when it's running on the BIOS,
-so just any string that uniquely identifies them will be enough so we can
-run our filesystem / partmap probes.
+> Ok, I can basically make everything else work, even chainloading OS X,
+> but it just don't boot Linux. Kernel and initrd loads properly, but it
+> hangs when boot. I start to wonder if this is the kernel's fault. I
+> apply the patches from mactel-linux.org, not working either. And elilo
+> also fails to load linux.
 
-> My concern is that introducing a dummy object for non-testing purposes
-> could indicate bad code quality.
+same here, initrd loading looks to be working properly now with your 
+patch, and Linux seems to get equally stuck even when I boot a kernel 
+that doesn't need/have an initrd (despite all with CONFIG_EFI=y, and 
+other _EFI_ things on too; in particular, it wasn't on the network when 
+I had ethernet cable plugged in, and it normally would be, so that's my 
+evidence that it definitely didn't boot). (though I didn't try 
+chainloading OSX).  So it seems your patches improve matters; but we're 
+not in paradise yet :-), and may not be for a while, so the patches 
+should probably go into grub and the symptoms documented?
 
-It got a bit stuck anyway; see my other mail about -t partmap not working
-with this method.
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+-Isaac
 
 
