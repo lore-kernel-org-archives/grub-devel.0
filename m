@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K4MTR-0004J5-7n
-	for mharc-grub-devel@gnu.org; Thu, 05 Jun 2008 16:54:17 -0400
+	id 1K4Mk9-00049f-Qk
+	for mharc-grub-devel@gnu.org; Thu, 05 Jun 2008 17:11:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K4MTQ-0004Is-4x
-	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:54:16 -0400
+	id 1K4Mk8-00048Z-Mv
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 17:11:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K4MTO-0004IR-JT
-	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:54:15 -0400
-Received: from [199.232.76.173] (port=53398 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K4MTO-0004IM-DG
-	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:54:14 -0400
-Received: from aybabtu.com ([69.60.117.155]:54090)
+	id 1K4Mk7-00046r-K8
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 17:11:32 -0400
+Received: from [199.232.76.173] (port=48227 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K4Mk7-00046R-DL
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 17:11:31 -0400
+Received: from aybabtu.com ([69.60.117.155]:50821)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K4MTO-0001lU-0f
-	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:54:14 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K4Mk7-00049f-4o
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 17:11:31 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K4MSD-0004C5-I6
-	for grub-devel@gnu.org; Thu, 05 Jun 2008 22:53:02 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K4Mj2-0004Ct-0i
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 23:10:24 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K4MT3-0003YN-E1
-	for grub-devel@gnu.org; Thu, 05 Jun 2008 22:53:53 +0200
-Date: Thu, 5 Jun 2008 22:53:53 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1K4Mjs-0007Cc-3w
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 23:11:16 +0200
+Date: Thu, 5 Jun 2008 23:11:16 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080605205353.GA13515@thorin>
-References: <1212598032.15804.9.camel@dv> <4848025A.9010302@gmx.de>
-	<200806052201.42032.plr.vincent@gmail.com>
+Message-ID: <20080605211115.GB13515@thorin>
+References: <20080604233019.GA21645@thorin> <1212631708.26365.26.camel@dv>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <200806052201.42032.plr.vincent@gmail.com>
+In-Reply-To: <1212631708.26365.26.camel@dv>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Floating point usage
+Subject: Re: [PATCH] missleading function name
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,18 +51,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Jun 2008 20:54:16 -0000
+X-List-Received-Date: Thu, 05 Jun 2008 21:11:33 -0000
 
-On Thu, Jun 05, 2008 at 10:01:38PM +0200, Vincent Pelletier wrote:
-> And there is an except to this except: If -lgcc is specified it will be used, 
-> and it is for the following archs, as far as I can see:
->  - powerpc-ieee1275
->  - i386-linuxbios
->  - i386-ieee1275
+On Wed, Jun 04, 2008 at 10:08:28PM -0400, Pavel Roskin wrote:
+> On Thu, 2008-06-05 at 01:30 +0200, Robert Millan wrote:
+> > IMHO the name of this function is highly misleading.  It makes one think
+> > it just checks something, but it actually modifies our variables.  I think
+> > "adjust" would fit better than "check".
+> 
+> But nothing can be better that a good old-fashioned connect before the
+> function.
 
-Why would i386-linuxbios and i386-ieee1275 need libgcc but i386-pc don't?
-IIRC the tendency is that CISC platforms tend not to need libgcc for floating
-point but RISC ones do.  Did I make a mistake on these two ports?
+What do you mean?
+
+> It looks like it does several things:
+> 
+> 1) it makes sectors disk relative from partition relative (I guess
+> that's what grub-emu forgets)
+
+Ah, that explains it.  Maybe the code in util/biosdisk.c comes from a time
+in which kern/disk.c didn't do this.
 
 -- 
 Robert Millan
