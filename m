@@ -1,35 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K4Loq-0005gq-5J
-	for mharc-grub-devel@gnu.org; Thu, 05 Jun 2008 16:12:20 -0400
+	id 1K4MTR-0004J5-7n
+	for mharc-grub-devel@gnu.org; Thu, 05 Jun 2008 16:54:17 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K4Loo-0005gV-P9
-	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:12:18 -0400
+	id 1K4MTQ-0004Is-4x
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:54:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K4Lon-0005gA-Am
-	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:12:18 -0400
-Received: from [199.232.76.173] (port=34707 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K4Lon-0005g7-8V
-	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:12:17 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:51890
-	helo=jenni2.rokki.sonera.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1K4Lom-0003Kq-SZ
-	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:12:17 -0400
-Received: from [127.0.0.1] (88.193.32.97) by jenni2.rokki.sonera.fi (8.5.014)
-	id 483E832F0062EC69 for grub-devel@gnu.org;
-	Thu, 5 Jun 2008 23:12:13 +0300
-Message-ID: <484848A1.4010902@nic.fi>
-Date: Thu, 05 Jun 2008 23:12:17 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
-MIME-Version: 1.0
+	id 1K4MTO-0004IR-JT
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:54:15 -0400
+Received: from [199.232.76.173] (port=53398 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K4MTO-0004IM-DG
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:54:14 -0400
+Received: from aybabtu.com ([69.60.117.155]:54090)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K4MTO-0001lU-0f
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 16:54:14 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K4MSD-0004C5-I6
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 22:53:02 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K4MT3-0003YN-E1
+	for grub-devel@gnu.org; Thu, 05 Jun 2008 22:53:53 +0200
+Date: Thu, 5 Jun 2008 22:53:53 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1212598032.15804.9.camel@dv>
-In-Reply-To: <1212598032.15804.9.camel@dv>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Message-ID: <20080605205353.GA13515@thorin>
+References: <1212598032.15804.9.camel@dv> <4848025A.9010302@gmx.de>
+	<200806052201.42032.plr.vincent@gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <200806052201.42032.plr.vincent@gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: Floating point usage
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -43,26 +52,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Jun 2008 20:12:19 -0000
+X-List-Received-Date: Thu, 05 Jun 2008 20:54:16 -0000
 
-Pavel Roskin wrote:
-> Hello!
-> 
-> I tried to compile the current grub on Fedora 9 for PowerPC, but it
-> failed due to floating point usage in ls.  Sorry, I don't have the exact
-> message handy.
-> 
-> Anyway, there are several references to "float" and "double" in the
-> code, and I think it's wrong.  GRUB should be able to work on systems
-> with no floating point support and on systems where the floating point
-> device needs to be activated.  Even Linux kernel avoids using floating
-> point.
-> 
-> If everyone is fine, I'll try to remove all floating point stuff from
-> the code.
+On Thu, Jun 05, 2008 at 10:01:38PM +0200, Vincent Pelletier wrote:
+> And there is an except to this except: If -lgcc is specified it will be used, 
+> and it is for the following archs, as far as I can see:
+>  - powerpc-ieee1275
+>  - i386-linuxbios
+>  - i386-ieee1275
 
-Its only for printing units in human readable format. So its only small 
-arithmetics to get it going nicely with integers. While you are there, 
-can you modify it to use more proper units... MiB , KiB,...
+Why would i386-linuxbios and i386-ieee1275 need libgcc but i386-pc don't?
+IIRC the tendency is that CISC platforms tend not to need libgcc for floating
+point but RISC ones do.  Did I make a mistake on these two ports?
+
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
