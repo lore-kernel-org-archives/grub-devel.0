@@ -1,53 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K4Y6L-0007AU-0r
-	for mharc-grub-devel@gnu.org; Fri, 06 Jun 2008 05:19:13 -0400
+	id 1K4YWJ-0004C2-M4
+	for mharc-grub-devel@gnu.org; Fri, 06 Jun 2008 05:46:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K4Y6E-00079l-G5
-	for grub-devel@gnu.org; Fri, 06 Jun 2008 05:19:06 -0400
+	id 1K4YWG-0004Ad-8V
+	for grub-devel@gnu.org; Fri, 06 Jun 2008 05:46:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K4Y69-000794-H6
-	for grub-devel@gnu.org; Fri, 06 Jun 2008 05:19:04 -0400
-Received: from [199.232.76.173] (port=57908 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K4Y67-00078u-UT
-	for grub-devel@gnu.org; Fri, 06 Jun 2008 05:19:00 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:3991)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K4Y64-0004xS-U5
-	for grub-devel@gnu.org; Fri, 06 Jun 2008 05:18:59 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so321408tia.10
-	for <grub-devel@gnu.org>; Fri, 06 Jun 2008 02:18:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=dYgIb/KsHCp88wf5GILJzOVQdlIbIMT9kNjY5u30a2w=;
-	b=IXpf9ONHEeE7JN+EAbtf7/PgPEuQ94OjD/FIzf80Y71JIpJD/1+5zOgDaCXOVW8yXR
-	PzWHztOd1SDaVJ7hqAYfEuwTQOmVWH0VevUG+VF6ELuOqYlA7Z0Ilz23FeqvKymBnjhb
-	bCj14WgAyR1UIhBLq5i2nrkFkJGyEp8vYODvA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=KYgQebrOHWAJznSSvzc52VF/eDi0xaZ00sCYJH/4OBEY9X8//ZDD2r/JHiWJljUTHY
-	BHutasqFIarz/ztd3J3CWUlM9xe+OaEggWVuHnu7rtIXq/qEZVUB7GS3VzeU4c9JxrUL
-	vjrKPEtZPxORB2RYIKKsAnWLXRYi+XsxUmn6Q=
-Received: by 10.110.43.20 with SMTP id q20mr637268tiq.14.1212743927823;
-	Fri, 06 Jun 2008 02:18:47 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 6 Jun 2008 02:18:47 -0700 (PDT)
-Message-ID: <ca0f59980806060218o66a87ad6v742e7463bc80f330@mail.gmail.com>
-Date: Fri, 6 Jun 2008 17:18:47 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980806060212k73c4dd15s58b6b7ace6d1e796@mail.gmail.com>
+	id 1K4YWD-00049v-LN
+	for grub-devel@gnu.org; Fri, 06 Jun 2008 05:45:59 -0400
+Received: from [199.232.76.173] (port=38184 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K4YWB-00049i-Lx
+	for grub-devel@gnu.org; Fri, 06 Jun 2008 05:45:56 -0400
+Received: from mx01.lb01.inode.at ([62.99.145.1]:52335 helo=mx.inode.at)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <cs@gup.uni-linz.ac.at>)
+	id 1K4YWB-0008QS-5l
+	for grub-devel@gnu.org; Fri, 06 Jun 2008 05:45:55 -0400
+Received: from [83.65.55.34] (port=15008 helo=[192.168.0.11])
+	by smartmx-01.inode.at with esmtpa (Exim 4.50) id 1K4YW8-0004YE-SK
+	for grub-devel@gnu.org; Fri, 06 Jun 2008 11:45:52 +0200
+Message-ID: <4849074F.7010308@gup.uni-linz.ac.at>
+Date: Fri, 06 Jun 2008 11:45:51 +0200
+From: Christian Schaubschlaeger <cs@gup.uni-linz.ac.at>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080508)
 MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4848F5C6.1060706@gup.uni-linz.ac.at>	<ca0f59980806060156m4f994907ge632d63b5213570b@mail.gmail.com>	<4848FD8B.4040902@gup.uni-linz.ac.at>
+	<ca0f59980806060212k73c4dd15s58b6b7ace6d1e796@mail.gmail.com>
+In-Reply-To: <ca0f59980806060212k73c4dd15s58b6b7ace6d1e796@mail.gmail.com>
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <4848F5C6.1060706@gup.uni-linz.ac.at>
-	<ca0f59980806060156m4f994907ge632d63b5213570b@mail.gmail.com>
-	<4848FD8B.4040902@gup.uni-linz.ac.at>
-	<ca0f59980806060212k73c4dd15s58b6b7ace6d1e796@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
 Subject: Re: Grub-2 Multiboot
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,28 +43,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Jun 2008 09:19:08 -0000
+X-List-Received-Date: Fri, 06 Jun 2008 09:46:01 -0000
 
-On Fri, Jun 6, 2008 at 5:12 PM, Bean <bean123ch@gmail.com> wrote:
-> On Fri, Jun 6, 2008 at 5:04 PM, Christian Schaubschlaeger
-> <cs@gup.uni-linz.ac.at> wrote:
->>
->>> Hi,
->>>
->>> you should use core.img created by grub-mkimage.
->>
->> core.img apparently is not an ELF image. When I try to load it,
->> grub says:
->>
->> error: unknown ELF class
->
+
 > It's an a.out format multiboot kernel, you should be able to load it in grub2.
 
-Oh, btw, I take a look at the changelog. The a.out support is added
-after 1.96 have been released, so you need to use the cvs version.
+Is it really a.out?
 
+> file core.img
+core.img: data
+> objdump -D core.img
+objdump: core.img: File format not recognized
 
--- 
-Bean
+Christian
+
 
 
