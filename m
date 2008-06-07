@@ -1,47 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K4rEA-0005DF-AN
-	for mharc-grub-devel@gnu.org; Sat, 07 Jun 2008 01:44:34 -0400
+	id 1K4rzM-0007GE-4V
+	for mharc-grub-devel@gnu.org; Sat, 07 Jun 2008 02:33:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K4rE7-0005BQ-D0
-	for grub-devel@gnu.org; Sat, 07 Jun 2008 01:44:31 -0400
+	id 1K4rzK-0007G9-0m
+	for grub-devel@gnu.org; Sat, 07 Jun 2008 02:33:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K4rE5-0005Aa-J7
-	for grub-devel@gnu.org; Sat, 07 Jun 2008 01:44:30 -0400
-Received: from [199.232.76.173] (port=56401 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K4rE5-0005AQ-DT
-	for grub-devel@gnu.org; Sat, 07 Jun 2008 01:44:29 -0400
-Received: from drak.ucw.cz ([212.71.128.78]:56084)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <ebik@drak.ucw.cz>) id 1K4rE5-0003j5-3P
-	for grub-devel@gnu.org; Sat, 07 Jun 2008 01:44:29 -0400
-Received: from drak.ucw.cz (localhost [127.0.0.1])
-	by drak.ucw.cz (Postfix) with ESMTP id DB8282B
-	for <grub-devel@gnu.org>; Sat,  7 Jun 2008 07:44:26 +0200 (CEST)
-Received: from 88.146.1.38 (SquirrelMail authenticated user ebik)
-	by drak.ucw.cz with HTTP; Sat, 7 Jun 2008 07:44:26 +0200 (CEST)
-Message-ID: <1470.88.146.1.38.1212817466.squirrel@drak.ucw.cz>
-In-Reply-To: <20080606233131.GA7956@thorin>
-References: <ca0f59980805301327w7a5aa4c3n2b15777a15ef9032@mail.gmail.com>
-	<20080531101042.GF6619@thorin>
-	<ca0f59980805310354m4d40cd0rc0ea248cb13babb9@mail.gmail.com>
-	<20080531113901.GA20946@thorin>
-	<ca0f59980805310509r1c066583ra5c6e71c795e8f58@mail.gmail.com>
-	<ca0f59980805310809p45b3b99fy5d4b6bd585287c83@mail.gmail.com>
-	<20080603210925.GA10712@thorin>
-	<ca0f59980806032049i6ae386c0p33d82f793626d147@mail.gmail.com>
-	<20080606164300.GA14910@thorin>
-	<ca0f59980806061022s336d0b90ie4a4643c3cb66dc0@mail.gmail.com>
-	<20080606233131.GA7956@thorin>
-Date: Sat, 7 Jun 2008 07:44:26 +0200 (CEST)
-From: =?iso-8859-2?Q?Tom=E1=B9_Ebenlendr?= <ebik@drak.ucw.cz>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-User-Agent: SquirrelMail/1.5.1
+	id 1K4rzI-0007Fx-T8
+	for grub-devel@gnu.org; Sat, 07 Jun 2008 02:33:17 -0400
+Received: from [199.232.76.173] (port=33788 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K4rzI-0007Fu-Ps
+	for grub-devel@gnu.org; Sat, 07 Jun 2008 02:33:16 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:15526)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K4rzI-0003As-EN
+	for grub-devel@gnu.org; Sat, 07 Jun 2008 02:33:16 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <proski@gnu.org>) id 1K4rzH-0000oT-KT
+	for grub-devel@gnu.org; Sat, 07 Jun 2008 02:33:15 -0400
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 07 Jun 2008 02:33:14 -0400
+Received: from c-76-98-11-151.hsd1.pa.comcast.net
+	(c-76-98-11-151.hsd1.pa.comcast.net [76.98.11.151]) by
+	webmail.spamcop.net
+	(Horde MIME library) with HTTP; Sat, 07 Jun 2008 02:33:14 -0400
+Message-ID: <20080607023314.kftgc01au2o4c8sw-cebfxv@webmail.spamcop.net>
+Date: Sat, 07 Jun 2008 02:33:14 -0400
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>, Robert Millan
+	<rmh@aybabtu.com>
+References: <20080604233536.GA21711@thorin> <20080606155649.GA13255@thorin>
+	<1212792832.1893.17.camel@dv> <20080606233843.GB7956@thorin>
+In-Reply-To: <20080606233843.GB7956@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain;charset=iso-8859-2
-Content-Transfer-Encoding: quoted-printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] ntfs UUIDs (Re: UUID-based boot (Re: [PATCH] 
- Environment block support for grub2))
+Content-Type: text/plain;
+	charset=UTF-8;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Cc: 
+Subject: Re: [PATCH] biosdisk / open_device() messing up offsets
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,25 +56,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Jun 2008 05:44:32 -0000
+X-List-Received-Date: Sat, 07 Jun 2008 06:33:18 -0000
 
+Quoting Robert Millan <rmh@aybabtu.com>:
 
-Dne 7 =C8erven 2008, 01:31, Robert Millan napsal(a):
-> This patch adds the 64-bit serial number as UUID.  But I'm not sure wha=
-t
-> is the "standard" method to stringify this number.  Apparently, Windows
-> only prints half of it in the dir command.
+> If not, then we'd have
+> to figure out why sector 0 of the partition can be accessed directly via
+> hexdump.
 
-That seems to me as some backward (pronounce: awkward) compatibility of
-M$ Volume ID. Volume ID in M$ windows is (as you say) 'xxxx-xxxx' two
-16 bit hexadecimal numbers. And all programs I tested report the number
-this way. So if we want user to enter these numbers manually we should
-ignore the remaining four bits. Alternatively we can provide utility that
-prints out whole serial number.
+As I understand, "(hd0,1)" doesn't refer to an extent of data, i.e. it  
+not a file or a block list that can be opened like a file.   
+"(hd0,1)+1" is the first sector of the partition.  But "(hd0,1)" is  
+not all sectors of the partition.  It the partition name.  It can be  
+used in the "ls" command, whereas "(hd0,1)+1" cannot.
 
---=20
-                            Tomas Ebenlendr
-                            http://drak.ucw.cz/~ebik
+>> By the way, the current GRUB just failed to install on my test system.
+>> After I rebooted it, GRUB hung on startup after showing "GRUB".
+>
+> Please run a regression test, if you can.
 
+The installation was broken by that patch, so I reverted it.  It's  
+easy to check the installation by doing it on a mounted flash drive,  
+so that the real boot device is not at risk.
+
+-- 
+Regards,
+Pavel Roskin
 
 
