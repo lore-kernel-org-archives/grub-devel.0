@@ -1,60 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K5Q4w-0004i0-0d
-	for mharc-grub-devel@gnu.org; Sun, 08 Jun 2008 14:57:22 -0400
+	id 1K5QR9-00034X-GU
+	for mharc-grub-devel@gnu.org; Sun, 08 Jun 2008 15:20:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K5Q4t-0004hp-G5
-	for grub-devel@gnu.org; Sun, 08 Jun 2008 14:57:19 -0400
+	id 1K5QR7-00032G-Hc
+	for grub-devel@gnu.org; Sun, 08 Jun 2008 15:20:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K5Q4s-0004hL-6t
-	for grub-devel@gnu.org; Sun, 08 Jun 2008 14:57:19 -0400
-Received: from [199.232.76.173] (port=50319 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K5Q4s-0004hH-0d
-	for grub-devel@gnu.org; Sun, 08 Jun 2008 14:57:18 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:47723)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K5Q4r-0002bw-GF
-	for grub-devel@gnu.org; Sun, 08 Jun 2008 14:57:17 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so509853tia.10
-	for <grub-devel@gnu.org>; Sun, 08 Jun 2008 11:57:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=lBKxKoVVd2J5Ss2DgEhZsu1eIajlzndAAd9rsSkzs3k=;
-	b=vCNKosgLtTGSfm1nsXceX9Gr4Jv+XpMR/cKj4qEkacFVgRbdOvo3eChrRObDNi3KFE
-	2t7TDiQjnpBZPXN/jEH/PWTiW13jHsLOebjW7UtLpDSTVj/GqRpJYKbR9HZx/luK3Ujm
-	nSwwYDR4XVCX9MI1NW99zyWf+qGMK8kToLIeA=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=fCDXsJjARBfj0LrZeH+LH1iUPNDeaWBe+pdBi/oTTojUw7tqU68ThBg7URQzLu7Nq0
-	DEEoEq9WHWx9KP+dKCEpLDI1mkR6UW4XfPdeJrSiXQv8i878WvT5sbX99TslJHL+6SN2
-	a+ksssSV4AAMYonAM/vJsyF3hSz13iHly5/pw=
-Received: by 10.110.70.5 with SMTP id s5mr589484tia.21.1212951433898;
-	Sun, 08 Jun 2008 11:57:13 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sun, 8 Jun 2008 11:57:13 -0700 (PDT)
-Message-ID: <ca0f59980806081157v1d6fd59ducd9998c52a2196bc@mail.gmail.com>
-Date: Mon, 9 Jun 2008 02:57:13 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1212950530.8619.7.camel@dv>
+	id 1K5QR5-000302-QP
+	for grub-devel@gnu.org; Sun, 08 Jun 2008 15:20:17 -0400
+Received: from [199.232.76.173] (port=55079 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K5QR5-0002zx-Fo
+	for grub-devel@gnu.org; Sun, 08 Jun 2008 15:20:15 -0400
+Received: from aybabtu.com ([69.60.117.155]:41288)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K5QR5-0006FT-GO
+	for grub-devel@gnu.org; Sun, 08 Jun 2008 15:20:15 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K5QPh-00005N-Fk
+	for grub-devel@gnu.org; Sun, 08 Jun 2008 21:18:49 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K5QQn-0000Io-Q2
+	for grub-devel@gnu.org; Sun, 08 Jun 2008 21:19:57 +0200
+Date: Sun, 8 Jun 2008 21:19:57 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080608191957.GA21687@thorin>
+References: <20080531113901.GA20946@thorin>
+	<ca0f59980805310509r1c066583ra5c6e71c795e8f58@mail.gmail.com>
+	<ca0f59980805310809p45b3b99fy5d4b6bd585287c83@mail.gmail.com>
+	<20080603210925.GA10712@thorin>
+	<ca0f59980806032049i6ae386c0p33d82f793626d147@mail.gmail.com>
+	<20080606164300.GA14910@thorin>
+	<ca0f59980806061022s336d0b90ie4a4643c3cb66dc0@mail.gmail.com>
+	<20080606233131.GA7956@thorin>
+	<1470.88.146.1.38.1212817466.squirrel@drak.ucw.cz>
+	<1212896079.3071.45.camel@rd>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <20080604233536.GA21711@thorin>
-	<20080607023314.kftgc01au2o4c8sw-cebfxv@webmail.spamcop.net>
-	<ca0f59980806070048g4d150845jeb8c145b14b2f7fc@mail.gmail.com>
-	<1212904845.3071.52.camel@rd>
-	<ca0f59980806072344mccc9ac6l7a3dcd0d41a6ba0e@mail.gmail.com>
-	<1212907952.31548.2.camel@rd>
-	<ca0f59980806080011w6859c047v54bf72f680893183@mail.gmail.com>
-	<1212910148.14564.4.camel@rd>
-	<ca0f59980806080449q1982d4f6r7d3f89b9abae9ac@mail.gmail.com>
-	<1212950530.8619.7.camel@dv>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] biosdisk / open_device() messing up offsets
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1212896079.3071.45.camel@rd>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] ntfs UUIDs (Re: UUID-based boot (Re: [PATCH]
+	Environment block support for grub2))
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,65 +61,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Jun 2008 18:57:20 -0000
+X-List-Received-Date: Sun, 08 Jun 2008 19:20:17 -0000
 
-On Mon, Jun 9, 2008 at 2:42 AM, Pavel Roskin <proski@gnu.org> wrote:
-> On Sun, 2008-06-08 at 19:49 +0800, Bean wrote:
->
->> Can you use grub-fstest ?
->>
->> Also, the header is from
->>
->> +  grub_printf ("header: %d %d %d\n", log->first_block,
->> log->last_block, log->start_block);
->>
->> I don't know why the number doesn't show, unless log is invalid
->> pointer. Perhaps the size is invalid, try to add a debug line to show
->> the allocated size of log:
->>
->>   log = grub_malloc (sizeof (struct grub_fshelp_journal) +
->>                      grub_be_to_cpu32 (jsb->maxlen) * sizeof
->> (grub_disk_addr_t));
->
-> The debug output must be getting split somewhere.  If I replace colons
-> and spaces with underscores, I get some numbers.  Anyway, the
-> installation with the patch is unnecessary.
->
-> I made a short partition and installed grub on it, but there are no
-> problems with it in qemu.
->
-> But I can reproduce the problem with grub-fstest on the root partition.
->
-> [root@dv grub2]# grub-fstest /dev/sda1 ls /
-> lost+found/ bin/ boot/ data/ dev/ etc/ home/ lib/ lib64/ media/ mnt/
-> opt/ proc/ root/ sbin/ scratchbox/ selinux/ srv/ sys/ tftpboot/ tmp/
-> usr/ var/ debug/ tftpboot;4834754b
-> [root@dv grub2]# grub-fstest /dev/sda1 ls /boot
->
-> [root@dv grub2]# ls /
-> bin   debug  home   lost+found  opt   sbin        srv
-> tftpboot;4834754b  var
-> boot  dev    lib    media       proc  scratchbox  sys       tmp
-> data  etc    lib64  mnt         root  selinux     tftpboot  usr
-> [root@dv grub2]# ls /boot
-> System.map                    grub                      vmlinuz
-> System.map-2.6.26-rc4-wl      initrd-2.6.26-rc4-wl.img
-> vmlinuz-2.6.26-rc4-wl
-> System.map-2.6.26-rc4-wl.old  memtest86+-2.01
-> vmlinuz-2.6.26-rc4-wl.old
-> [root@dv grub2]#
->
-> As you can see, "grub-fstest /dev/sda1 ls /boot" fails to find any
-> files.  Then I patched grub with your patch.  The output of the same
-> command is attached (compressed).
+On Sat, Jun 07, 2008 at 11:34:39PM -0400, Pavel Roskin wrote:
+> On Sat, 2008-06-07 at 07:44 +0200, Tomáš Ebenlendr wrote:
+> > Dne 7 Červen 2008, 01:31, Robert Millan napsal(a):
+> > > This patch adds the 64-bit serial number as UUID.  But I'm not sure what
+> > > is the "standard" method to stringify this number.  Apparently, Windows
+> > > only prints half of it in the dir command.
+> > 
+> > That seems to me as some backward (pronounce: awkward) compatibility of
+> > M$ Volume ID. Volume ID in M$ windows is (as you say) 'xxxx-xxxx' two
+> > 16 bit hexadecimal numbers. And all programs I tested report the number
+> > this way. So if we want user to enter these numbers manually we should
+> > ignore the remaining four bits. Alternatively we can provide utility that
+> > prints out whole serial number.
+> 
+> I suggest that you check udev sources:
+> http://www.us.kernel.org/pub/linux/utils/kernel/hotplug/
+> 
+> It calculates UUID for many filesystems (see extras/lib/volime_id/lib).
+> It would be nice to stay compatible with udev.
 
-Hi,
-
-Thanks, can you also give me the output of dumpe2fs ?
-
-dumpe2fs /dev/sda1
+Ok.  I adjusted it to output the same format as vol_id and committed.  Turns
+out this was the simplest to implement (get a 64-bit LE and print right away).
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
