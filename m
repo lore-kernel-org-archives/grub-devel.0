@@ -1,41 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K5jSn-0003pE-Hc
-	for mharc-grub-devel@gnu.org; Mon, 09 Jun 2008 11:39:17 -0400
+	id 1K5jTY-00042H-Mz
+	for mharc-grub-devel@gnu.org; Mon, 09 Jun 2008 11:40:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K5jSl-0003ox-P7
-	for grub-devel@gnu.org; Mon, 09 Jun 2008 11:39:15 -0400
+	id 1K5jTX-000429-Q9
+	for grub-devel@gnu.org; Mon, 09 Jun 2008 11:40:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K5jSj-0003ok-El
-	for grub-devel@gnu.org; Mon, 09 Jun 2008 11:39:14 -0400
-Received: from [199.232.76.173] (port=57571 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K5jSj-0003oh-8W
-	for grub-devel@gnu.org; Mon, 09 Jun 2008 11:39:13 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:24296)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K5jSi-0000rY-U2
-	for grub-devel@gnu.org; Mon, 09 Jun 2008 11:39:13 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 09 Jun 2008 11:39:10 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 297E3619058;
-	Mon,  9 Jun 2008 11:39:10 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: Colin D Bennett <colin@gibibit.com>
-In-Reply-To: <20080609073005.35ebdf2f@gibibit.com>
-References: <20080605224516.5f0eae02@gibibit.com>
-	<20080606021101.swp2mg5r8kksk0kw-cebfxv@webmail.spamcop.net>
-	<1212793059.1893.22.camel@dv>  <20080609073005.35ebdf2f@gibibit.com>
-Content-Type: text/plain
-Date: Mon, 09 Jun 2008 11:39:09 -0400
-Message-Id: <1213025949.22401.2.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+	id 1K5jTV-00041c-5l
+	for grub-devel@gnu.org; Mon, 09 Jun 2008 11:40:02 -0400
+Received: from [199.232.76.173] (port=37493 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K5jTV-00041Y-2M
+	for grub-devel@gnu.org; Mon, 09 Jun 2008 11:40:01 -0400
+Received: from lvps87-230-0-242.dedicated.hosteurope.de ([87.230.0.242]:57299)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <mike@it-loops.com>) id 1K5jTU-00010O-E3
+	for grub-devel@gnu.org; Mon, 09 Jun 2008 11:40:00 -0400
+Received: (qmail 22916 invoked from network); 9 Jun 2008 17:39:57 +0200
+Received: from 88-117-13-7.adsl.highway.telekom.at (HELO trillian.comsick.at)
+	(88.117.13.7) by lvps87-230-0-242.dedicated.hosteurope.de with SMTP;
+	9 Jun 2008 17:39:57 +0200
+Message-Id: <FAE63F05-20CA-42DA-93A7-039435A67800@it-loops.com>
+From: Guntsche Michael <mike@it-loops.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset=US-ASCII; format=flowed; delsp=yes
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: Installing GRUB 2 on a CompactFlash card
+Mime-Version: 1.0 (Apple Message framework v924)
+Date: Mon, 9 Jun 2008 17:39:55 +0200
+X-Mailer: Apple Mail (2.924)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Subject: Latest LVM/RAID patch in CVS
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,27 +41,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Jun 2008 15:39:16 -0000
+X-List-Received-Date: Mon, 09 Jun 2008 15:40:04 -0000
 
-On Mon, 2008-06-09 at 07:30 -0700, Colin D Bennett wrote:
-> On Fri, 06 Jun 2008 18:57:39 -0400
-> Pavel Roskin <proski@gnu.org> wrote:
-> 
-> > P.S. Current GRUB is broken.  Please use the version as of June 5.  If
-> > ext3 is involved, use the version from May 19.  That won't have UUID,
-> > but it would be safer.
-> > 
-> > Things may be fixed soon, even hours from now, but I cannot give any
-> > promises.  Sorry for inconvenience.
-> 
-> What is the problem with post-June 5 GRUB?  Has it been fixed?  I will
-> use June 5 CVS for now then.
+Hi,
 
-It's fixed now.  It was an incorrect change to the code handling
-partitions in userspace utilities.
+Looking at the latest change in CVS
 
--- 
-Regards,
-Pavel Roskin
+2008-06-08  Robert Millan  <rmh@aybabtu.com>
+
+   * util/i386/pc/grub-setup.c (main): If install drive is an LVM,
+   don't append the RAID prefix afterwards.
+   Reported by Clint Adams.
+
+
+I noticed that this might cause problems with LVM on RAID setups.
+If you have LVM on a RAID "setup" needs to be called for every disk  
+that is part of the RAID.
+Now in this case, setup is only called once and not for every disk. I  
+haven't looked if setup takes care of this situation itself but I  
+doubt that.
+If you look in the archives you find emails dating back to April that  
+already took care of this problem. I wonder what happened to these  
+changes.
+
+http://lists.gnu.org/archive/html/grub-devel/2008-04/msg00052.html
+
+Right now I am running a simple Boot on RAID setup so I do not have a  
+problem here.
+
+Kind regards,
+Michael
+
+
 
 
