@@ -1,31 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K68YF-0006uZ-DL
-	for mharc-grub-devel@gnu.org; Tue, 10 Jun 2008 14:26:35 -0400
+	id 1K68wX-00021U-R2
+	for mharc-grub-devel@gnu.org; Tue, 10 Jun 2008 14:51:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K68YE-0006u6-4d
-	for grub-devel@gnu.org; Tue, 10 Jun 2008 14:26:34 -0400
+	id 1K68wV-00021E-Tm
+	for grub-devel@gnu.org; Tue, 10 Jun 2008 14:51:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K68YC-0006sN-Iu
-	for grub-devel@gnu.org; Tue, 10 Jun 2008 14:26:33 -0400
-Received: from [199.232.76.173] (port=54835 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K68YC-0006sI-Fi
-	for grub-devel@gnu.org; Tue, 10 Jun 2008 14:26:32 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:58817)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K68YC-000466-2g
-	for grub-devel@gnu.org; Tue, 10 Jun 2008 14:26:32 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 10 Jun 2008 14:26:31 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 1ED77619058
-	for <grub-devel@gnu.org>; Tue, 10 Jun 2008 14:26:31 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980806100016k4f1307a9y16a260aab94a7887@mail.gmail.com>
+	id 1K68wV-000210-9y
+	for grub-devel@gnu.org; Tue, 10 Jun 2008 14:51:39 -0400
+Received: from [199.232.76.173] (port=33296 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K68wV-00020x-4M
+	for grub-devel@gnu.org; Tue, 10 Jun 2008 14:51:39 -0400
+Received: from po-out-1718.google.com ([72.14.252.154]:31670)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1K68wU-0000Go-0c
+	for grub-devel@gnu.org; Tue, 10 Jun 2008 14:51:38 -0400
+Received: by po-out-1718.google.com with SMTP id c31so5487120poi.1
+	for <grub-devel@gnu.org>; Tue, 10 Jun 2008 11:51:37 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type:references;
+	bh=JWZChFJF0Suw+CIa/vry15atOV7WMCttuME1QKSvFsg=;
+	b=D9t6SL73UbtA59YbaBJcola/p+iQnf/8Sa6mmwOpV7fBNxqYlMmb+KcLEqfs7sN+Qd
+	5BJzN0ZIc4xOrIHm7ud2XSZ32S6VRHqQzc0929Ax1czcrSCYeSWPYf3S8XMUNufhoNBD
+	G8Czas6mMNarZBauo8ijBg8iRtgVeahPXPp8w=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:references;
+	b=VihXZjNlaVqbcYZkHHz5bRLBcXw2n1Eth4PrTAKleQOoR9V2A2ITXB9sVXuTLL1cOR
+	673LAQ+4tYHWmDvPxcjld8XaKL98JdApsHxEDEPxtB9FgiT5IeYp6EBLEsMbRfp891wr
+	ejFxJ0YGsxqjaAM+d5GzVdxLfVtPgPwA5XCgo=
+Received: by 10.110.7.18 with SMTP id 18mr1190107tig.39.1213123896888;
+	Tue, 10 Jun 2008 11:51:36 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 10 Jun 2008 11:51:36 -0700 (PDT)
+Message-ID: <ca0f59980806101151m34dcd9a0pd575051d6f01398e@mail.gmail.com>
+Date: Wed, 11 Jun 2008 02:51:36 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1213122389.2348.21.camel@dv>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_4180_6664172.1213123896875"
 References: <20080604233536.GA21711@thorin>
-	<ca0f59980806072344mccc9ac6l7a3dcd0d41a6ba0e@mail.gmail.com>
-	<1212907952.31548.2.camel@rd>
 	<ca0f59980806080011w6859c047v54bf72f680893183@mail.gmail.com>
 	<1212910148.14564.4.camel@rd>
 	<ca0f59980806080449q1982d4f6r7d3f89b9abae9ac@mail.gmail.com>
@@ -34,14 +49,8 @@ References: <20080604233536.GA21711@thorin>
 	<1212975838.3863.35.camel@dv>
 	<ca0f59980806091130n679c5d6av7301ccc738d92699@mail.gmail.com>
 	<ca0f59980806100016k4f1307a9y16a260aab94a7887@mail.gmail.com>
-Content-Type: text/plain
-Date: Tue, 10 Jun 2008 14:26:29 -0400
-Message-Id: <1213122389.2348.21.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+	<1213122389.2348.21.camel@dv>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: [PATCH] biosdisk / open_device() messing up offsets
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -55,76 +64,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jun 2008 18:26:34 -0000
+X-List-Received-Date: Tue, 10 Jun 2008 18:51:40 -0000
 
-On Tue, 2008-06-10 at 15:16 +0800, Bean wrote:
-> Hi,
-> 
-> Ok, I fix some bugs, please see if the new patch works.
+------=_Part_4180_6664172.1213123896875
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-It doesn't work.  i sent the logs privately.  I also checked the logs
-and it looks like that GRUB is reading the log properly.  Then I guess
-we are not using the log correctly.
+Hi,
 
-I changed fs/ext2.c to see how the results would differ if
-grub_fshelp_map_block() is bypassed:
-
-diff --git a/fs/ext2.c b/fs/ext2.c
-index ffe9e33..7b4bfd6 100644
---- a/fs/ext2.c
-+++ b/fs/ext2.c
-@@ -257,12 +257,24 @@ inline static grub_err_t
- grub_ext2_blockgroup (struct grub_ext2_data *data, int group, 
- 		      struct grub_ext2_block_group *blkgrp)
- {
--  return grub_disk_read (data->disk,
--			 (grub_fshelp_map_block (data->journal,
--                                                 grub_le_to_cpu32 (data->sblock.first_data_block) + 1)
--			  << LOG2_EXT2_BLOCK_SIZE (data)),
-+  grub_err_t ret;
-+  int block;
-+
-+  block = grub_le_to_cpu32 (data->sblock.first_data_block) + 1;
-+  ret = grub_disk_read (data->disk,
-+			 block << LOG2_EXT2_BLOCK_SIZE (data),
-+			 group * sizeof (struct grub_ext2_block_group), 
-+			 sizeof (struct grub_ext2_block_group), (char *) blkgrp);
-+  grub_printf("direct:  ret = %d, block = %d, inode_table_id = %d\n", ret, block,
-+	      blkgrp->inode_table_id);
-+  block = grub_fshelp_map_block(data->journal, block);
-+  ret = grub_disk_read (data->disk,
-+			 block << LOG2_EXT2_BLOCK_SIZE (data),
- 			 group * sizeof (struct grub_ext2_block_group), 
- 			 sizeof (struct grub_ext2_block_group), (char *) blkgrp);
-+  grub_printf("journal: ret = %d, block = %d, inode_table_id = %d\n", ret, block,
-+	      blkgrp->inode_table_id);
-+  return ret;
- }
- 
- 
-
-
-That's the output:
-
-direct:  ret = 0, block = 1, inode_table_id = 1027
-journal: ret = 0, block = 1, inode_table_id = 1027
-direct:  ret = 0, block = 1, inode_table_id = 1027
-journal: ret = 0, block = 17707, inode_table_id = 1027
-direct:  ret = 0, block = 1, inode_table_id = 1027
-journal: ret = 0, block = 1, inode_table_id = 1027
-direct:  ret = 0, block = 1, inode_table_id = 1027
-journal: ret = 0, block = 17707, inode_table_id = 1027
-direct:  ret = 0, block = 1, inode_table_id = 15237122
-journal: ret = 0, block = 17707, inode_table_id = 6895416
-
-
-So, originally we didn't have the journal opened, so the mapping was
-trivial, then 1 became mapped to 17707.  But at some point the data in
-that block became different from what it used to be and different in the
-journaled and non-journaled blocks.
+I spot another bug, please try the new patch.
 
 -- 
-Regards,
-Pavel Roskin
+Bean
+
+------=_Part_4180_6664172.1213123896875
+Content-Type: text/x-diff; name=e3.diff
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fhaulxxw0
+Content-Disposition: attachment; filename=e3.diff
+
+ZGlmZiAtLWdpdCBhL2ZzL2V4dDIuYyBiL2ZzL2V4dDIuYwppbmRleCBmZmU5ZTMzLi4wOTNjZTdi
+IDEwMDY0NAotLS0gYS9mcy9leHQyLmMKKysrIGIvZnMvZXh0Mi5jCkBAIC0yNTcsMTIgKzI1Nywx
+OCBAQCBpbmxpbmUgc3RhdGljIGdydWJfZXJyX3QKIGdydWJfZXh0Ml9ibG9ja2dyb3VwIChzdHJ1
+Y3QgZ3J1Yl9leHQyX2RhdGEgKmRhdGEsIGludCBncm91cCwgCiAJCSAgICAgIHN0cnVjdCBncnVi
+X2V4dDJfYmxvY2tfZ3JvdXAgKmJsa2dycCkKIHsKKyAgaW50IGJsa25vLCBibGtvZmY7CisKKyAg
+Z3JvdXAgKj0gc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9leHQyX2Jsb2NrX2dyb3VwKTsKKyAgYmxrbm8g
+PSBncm91cCA+PiBMT0cyX0VYVDJfQkxPQ0tfU0laRSAoZGF0YSk7CisgIGJsa29mZiA9IGdyb3Vw
+ICAtIChibGtubyA8PCBMT0cyX0VYVDJfQkxPQ0tfU0laRSAoZGF0YSkpOworCiAgIHJldHVybiBn
+cnViX2Rpc2tfcmVhZCAoZGF0YS0+ZGlzaywKIAkJCSAoZ3J1Yl9mc2hlbHBfbWFwX2Jsb2NrIChk
+YXRhLT5qb3VybmFsLAotICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgIGdydWJfbGVfdG9fY3B1MzIgKGRhdGEtPnNibG9jay5maXJzdF9kYXRhX2Jsb2NrKSAr
+IDEpCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZ3J1
+Yl9sZV90b19jcHUzMiAoZGF0YS0+c2Jsb2NrLmZpcnN0X2RhdGFfYmxvY2spICsgMSArIGJsa25v
+KQogCQkJICA8PCBMT0cyX0VYVDJfQkxPQ0tfU0laRSAoZGF0YSkpLAotCQkJIGdyb3VwICogc2l6
+ZW9mIChzdHJ1Y3QgZ3J1Yl9leHQyX2Jsb2NrX2dyb3VwKSwgCi0JCQkgc2l6ZW9mIChzdHJ1Y3Qg
+Z3J1Yl9leHQyX2Jsb2NrX2dyb3VwKSwgKGNoYXIgKikgYmxrZ3JwKTsKKwkJCSBibGtvZmYsCisg
+ICAgICAgICAgICAgICAgICAgICAgICAgc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9leHQyX2Jsb2NrX2dy
+b3VwKSwgKGNoYXIgKikgYmxrZ3JwKTsKIH0KIAogCkBAIC00NDMsMjAgKzQ0OSwyNSBAQCBncnVi
+X2V4dDNfZ2V0X2pvdXJuYWwgKHN0cnVjdCBncnViX2V4dDJfZGF0YSAqZGF0YSkKICAgbG9nLT5s
+YXN0X2Jsb2NrID0gZ3J1Yl9iZV90b19jcHUzMiAoanNiLT5tYXhsZW4pOwogICBsb2ctPnN0YXJ0
+X2Jsb2NrID0gZ3J1Yl9iZV90b19jcHUzMiAoanNiLT5zdGFydCk7CiAKKyAgZ3J1Yl9wcmludGYg
+KCJoZWFkZXI6ICVkICVkICVkXG4iLCBsb2ctPmZpcnN0X2Jsb2NrLCBsb2ctPmxhc3RfYmxvY2ss
+IGxvZy0+c3RhcnRfYmxvY2spOworCiAgIGxhc3RfbnVtID0gbnVtID0gMDsKICAgYmxvY2sgPSBs
+b2ctPnN0YXJ0X2Jsb2NrOwogICBzZXEgPSBncnViX2JlX3RvX2NwdTMyIChqc2ItPnNlcXVlbmNl
+KTsKKyAgZ3J1Yl9wcmludGYgKCJzZXE6ICVkXG4iLCBzZXEpOwogCiAgIHdoaWxlICgxKQogICAg
+IHsKICAgICAgIHN0cnVjdCBncnViX2V4dDNfam91cm5hbF9oZWFkZXIgKmpoOwogCi0gICAgICBp
+ZiAoZ3J1Yl9mc2hlbHBfcmVhZF9maWxlIChkYXRhLT5kaXNrLCAmZGF0YS0+bG9nZmlsZSwgMCwK
+LSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGJsb2NrIDw8IChsb2cyYnMgKyA5KSwg
+c2l6ZW9mIChidWYpLAotICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgYnVmLCBncnVi
+X2V4dDJfcmVhZF9ibG9jaywKLSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGxvZy0+
+bGFzdF9ibG9jayA8PCAobG9nMmJzICsgOSksCi0gICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICBsb2cyYnMpICE9Ci0gICAgICAgICAgKGludCkgc2l6ZW9mIChidWYpKQorICAgICAgZ3J1
+Yl9wcmludGYgKCJibG9jazogJWRcbiIsIGJsb2NrKTsKKworICAgICAgZ3J1Yl9mc2hlbHBfcmVh
+ZF9maWxlIChkYXRhLT5kaXNrLCAmZGF0YS0+bG9nZmlsZSwgMCwKKyAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgYmxvY2sgPDwgKGxvZzJicyArIDkpLCBzaXplb2YgKGJ1ZiksCisgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgIGJ1ZiwgZ3J1Yl9leHQyX3JlYWRfYmxvY2ssCisgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgIGxvZy0+bGFzdF9ibG9jayA8PCAobG9nMmJzICsgOSksCisg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgIGxvZzJicyk7CisgICAgICBpZiAoZ3J1Yl9lcnJu
+bykKICAgICAgICAgYnJlYWs7CiAKICAgICAgIGpoID0gKHN0cnVjdCBncnViX2V4dDNfam91cm5h
+bF9oZWFkZXIgKikgJmJ1ZlswXTsKQEAgLTQ3Niw2ICs0ODcsNyBAQCBncnViX2V4dDNfZ2V0X2pv
+dXJuYWwgKHN0cnVjdCBncnViX2V4dDJfZGF0YSAqZGF0YSkKICAgICAgICAgICAgIHN0cnVjdCBn
+cnViX2V4dDNfam91cm5hbF9ibG9ja190YWcgKnRhZzsKICAgICAgICAgICAgIGludCBvZnMsIGZs
+YWdzOwogCisgICAgICAgICAgICBncnViX3ByaW50ZiAoImRibG9jazogIik7CiAgICAgICAgICAg
+ICBvZnMgPSBzaXplb2YgKHN0cnVjdCBncnViX2V4dDNfam91cm5hbF9oZWFkZXIpOwogCiAgICAg
+ICAgICAgICBkbwpAQCAtNDkxLDE1ICs1MDMsMTkgQEAgZ3J1Yl9leHQzX2dldF9qb3VybmFsIChz
+dHJ1Y3QgZ3J1Yl9leHQyX2RhdGEgKmRhdGEpCiAgICAgICAgICAgICAgICAgICBvZnMgKz0gMTY7
+CiAKICAgICAgICAgICAgICAgICBsb2ctPm1hcHBpbmdbbnVtKytdID0gZ3J1Yl9iZV90b19jcHUz
+MiAodGFnLT5ibG9jayk7CisgICAgICAgICAgICAgICAgZ3J1Yl9wcmludGYgKCIlZCAiLCBncnVi
+X2JlX3RvX2NwdTMyICh0YWctPmJsb2NrKSk7CiAgICAgICAgICAgICAgICAgbmV4dF9ibG9jaygp
+OwogICAgICAgICAgICAgICB9CiAgICAgICAgICAgICB3aGlsZSAoISAoZmxhZ3MgJiBFWFQzX0pP
+VVJOQUxfRkxBR19MQVNUX1RBRykpOwogCisgICAgICAgICAgICBncnViX3ByaW50ZiAoIlxuIik7
+CisKICAgICAgICAgICAgIGNvbnRpbnVlOwogICAgICAgICAgIH0KIAogICAgICAgICBjYXNlIEVY
+VDNfSk9VUk5BTF9DT01NSVRfQkxPQ0s6CiAgICAgICAgICAgeworICAgICAgICAgICAgZ3J1Yl9w
+cmludGYgKCJjYmxvY2s6ICVkXG4iLCBzZXEpOwogICAgICAgICAgICAgc2VxKys7CiAgICAgICAg
+ICAgICBsYXN0X251bSA9IG51bSAtIDE7CiAgICAgICAgICAgICBjb250aW51ZTsKQEAgLTUwOCwy
+MSArNTI0LDI0IEBAIGdydWJfZXh0M19nZXRfam91cm5hbCAoc3RydWN0IGdydWJfZXh0Ml9kYXRh
+ICpkYXRhKQogICAgICAgICBjYXNlIEVYVDNfSk9VUk5BTF9SRVZPS0VfQkxPQ0s6CiAgICAgICAg
+ICAgewogICAgICAgICAgICAgc3RydWN0IGdydWJfZXh0M19qb3VybmFsX3Jldm9rZV9oZWFkZXIg
+KmpyaDsKLSAgICAgICAgICAgIGdydWJfdWludDMyX3QgaTsKKyAgICAgICAgICAgIGdydWJfdWlu
+dDMyX3QgaSwgY250OwogCiAgICAgICAgICAgICBqcmggPSAoc3RydWN0IGdydWJfZXh0M19qb3Vy
+bmFsX3Jldm9rZV9oZWFkZXIgKikgamg7CisgICAgICAgICAgICBjbnQgPSAoZ3J1Yl9iZV90b19j
+cHUzMiAoanJoLT5jb3VudCkgLQorICAgICAgICAgICAgICAgICAgIHNpemVvZiAoc3RydWN0IGdy
+dWJfZXh0M19qb3VybmFsX3Jldm9rZV9oZWFkZXIpKSA+PiAyOwogCi0gICAgICAgICAgICBmb3Ig
+KGkgPSAwOyBpIDwgZ3J1Yl9iZV90b19jcHUzMiAoanJoLT5jb3VudCk7IGkrKykKKyAgICAgICAg
+ICAgIGZvciAoaSA9IDA7IGkgPCBjbnQ7IGkrKykKICAgICAgICAgICAgICAgewogICAgICAgICAg
+ICAgICAgIGludCBqOwogICAgICAgICAgICAgICAgIGdydWJfdWludDMyX3QgbWFwOwogCiAgICAg
+ICAgICAgICAgICAgbWFwID0gZ3J1Yl9iZV90b19jcHUzMiAoanJoLT5kYXRhW2ldKTsKKyAgICAg
+ICAgICAgICAgICBncnViX3ByaW50ZiAoIiVkICIsIG1hcCk7CiAgICAgICAgICAgICAgICAgZm9y
+IChqID0gMDsgaiA8IG51bTsgaisrKQogICAgICAgICAgICAgICAgICAgaWYgKGxvZy0+bWFwcGlu
+Z1tqXSA9PSBtYXApCiAgICAgICAgICAgICAgICAgICAgIGxvZy0+bWFwcGluZ1tqXSA9IEdSVUJf
+RlNIRUxQX0pPVVJOQUxfVU5VU0VEX01BUFBJTkc7CiAgICAgICAgICAgICAgIH0KLQorICAgICAg
+ICAgICAgZ3J1Yl9wcmludGYgKCJcbiIpOwogICAgICAgICAgICAgY29udGludWU7CiAgICAgICAg
+ICAgfQogICAgICAgICBkZWZhdWx0OgpAQCAtNTM4LDYgKzU1Nyw3IEBAIHF1aXQ6CiAgICAgewog
+ICAgICAgaW50IHNpemU7CiAKKyAgICAgIGdydWJfcHJpbnRmICgibnVtOiAlZFxuIiwgbGFzdF9u
+dW0pOwogICAgICAgc2l6ZSA9IHNpemVvZiAoc3RydWN0IGdydWJfZnNoZWxwX2pvdXJuYWwpICsK
+ICAgICAgICAgICAgIGxhc3RfbnVtICogc2l6ZW9mIChncnViX2Rpc2tfYWRkcl90KTsKIAo=
+------=_Part_4180_6664172.1213123896875--
 
 
