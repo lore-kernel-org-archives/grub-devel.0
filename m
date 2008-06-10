@@ -1,43 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K66gi-0007N2-N3
-	for mharc-grub-devel@gnu.org; Tue, 10 Jun 2008 12:27:12 -0400
+	id 1K677K-0007JP-PB
+	for mharc-grub-devel@gnu.org; Tue, 10 Jun 2008 12:54:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K66gg-0007Lg-Rl
-	for grub-devel@gnu.org; Tue, 10 Jun 2008 12:27:10 -0400
+	id 1K677I-0007I0-17
+	for grub-devel@gnu.org; Tue, 10 Jun 2008 12:54:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K66ge-0007Kt-KT
-	for grub-devel@gnu.org; Tue, 10 Jun 2008 12:27:09 -0400
-Received: from [199.232.76.173] (port=49778 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K66ge-0007Kq-HY
-	for grub-devel@gnu.org; Tue, 10 Jun 2008 12:27:08 -0400
-Received: from gateway01.websitewelcome.com ([69.93.126.19]:47388)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1K66gd-0007l9-UD
-	for grub-devel@gnu.org; Tue, 10 Jun 2008 12:27:08 -0400
-Received: (qmail 21303 invoked from network); 10 Jun 2008 16:38:23 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway01.websitewelcome.com with SMTP; 10 Jun 2008 16:38:23 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:53787
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1K66gZ-0000PH-5V
-	for grub-devel@gnu.org; Tue, 10 Jun 2008 11:27:03 -0500
-Date: Tue, 10 Jun 2008 09:26:42 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20080610092642.500b86c4@gibibit.com>
-X-Mailer: Claws Mail 3.4.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/kPjy1kfKf/e.TyT7/1QfaQ3";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: 64 bit arithmetic?
+	id 1K677G-0007Gp-8L
+	for grub-devel@gnu.org; Tue, 10 Jun 2008 12:54:39 -0400
+Received: from [199.232.76.173] (port=46407 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K677F-0007GZ-VT
+	for grub-devel@gnu.org; Tue, 10 Jun 2008 12:54:38 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191]:29190)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1K677F-0004GA-0W
+	for grub-devel@gnu.org; Tue, 10 Jun 2008 12:54:37 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so748855tia.10
+	for <grub-devel@gnu.org>; Tue, 10 Jun 2008 09:54:35 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=CWcDh+UaRP0fhTlM5yVKvjdCBiTwiONKzHTjfAzSnJ8=;
+	b=qVYMxzCNcXAumTc0/R+GvPnE13aY1GxyLOEvCQ9ZNFtJzQuNaPMBk57YPteVkaZH9I
+	KyxL2mM5YjfcmSEYkMlPQeM90ApkjD1K7BVbitNkUQLjPruSaUWzYTXGnt/0XJ5bajrq
+	7ygm8vusQK6bCcWtcB0JrmikPT7UVv75V7M94=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=S/QsBwdAr109jJ/O9vYVEZTgafq8++9KKN6srvXDcUT1ap/4+RNP69hEK4uNRQ+AhS
+	L2nW/VlSqz1P1ZKwogJLQHrPzeqwRjFKHSO2mAImNvA+qbC09LM1jamIdcR5bEhaCMOE
+	qv9oGicgXLPRUGDIQTq5byyF8HXfoStns1iqA=
+Received: by 10.110.33.15 with SMTP id g15mr1162735tig.54.1213116875300;
+	Tue, 10 Jun 2008 09:54:35 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 10 Jun 2008 09:54:35 -0700 (PDT)
+Message-ID: <ca0f59980806100954x276bff26m83519b9e7a35114e@mail.gmail.com>
+Date: Wed, 11 Jun 2008 00:54:35 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080610092642.500b86c4@gibibit.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <20080610092642.500b86c4@gibibit.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: 64 bit arithmetic?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,44 +58,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Jun 2008 16:27:11 -0000
+X-List-Received-Date: Tue, 10 Jun 2008 16:54:40 -0000
 
---Sig_/kPjy1kfKf/e.TyT7/1QfaQ3
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+On Wed, Jun 11, 2008 at 12:26 AM, Colin D Bennett <colin@gibibit.com> wrote:
+> I'm working on implementing a higher resolution timer using the x86
+> TSC.  However, this entails 64-bit arithmetic since on a 2GHz machine
+> it will overflow a 32-bit number every couple of seconds (the TSC
+> counter CPU cycles since boot).
+>
+> So to convert the TSC value into a value in milliseconds, I need to do
+> 64-bit division, but when I try to build GRUB now, I get
+>
+>   undefined reference to `__udivdi3'
+>
+> Is this expected?  Should it be possible for me to do division on
+> grub_uint64_t types?
+>
+> BTW, I'm trying to add it to the kernel image, if this makes a
+> difference.
 
-I'm working on implementing a higher resolution timer using the x86
-TSC.  However, this entails 64-bit arithmetic since on a 2GHz machine
-it will overflow a 32-bit number every couple of seconds (the TSC
-counter CPU cycles since boot).
+Hi.
 
-So to convert the TSC value into a value in milliseconds, I need to do
-64-bit division, but when I try to build GRUB now, I get
+You can use grub_divmod64, which is defined in kern/misc.c
 
-   undefined reference to `__udivdi3'
-
-Is this expected?  Should it be possible for me to do division on
-grub_uint64_t types?
-
-BTW, I'm trying to add it to the kernel image, if this makes a
-difference.
-
-Thanks,
-Colin
-
-
---Sig_/kPjy1kfKf/e.TyT7/1QfaQ3
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkhOq0oACgkQokx8fzcGbYcqjgCaA+hqwZOpSq7ckzwKBttq8vKe
-z1QAoI8TbNClA+Gv3ZVaOwJi/mjOff8b
-=xZRw
------END PGP SIGNATURE-----
-
---Sig_/kPjy1kfKf/e.TyT7/1QfaQ3--
+-- 
+Bean
 
 
