@@ -1,48 +1,28 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K6jTJ-0004BE-LV
-	for mharc-grub-devel@gnu.org; Thu, 12 Jun 2008 05:51:57 -0400
+	id 1K6pc4-0004HD-T2
+	for mharc-grub-devel@gnu.org; Thu, 12 Jun 2008 12:25:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K6jTH-00049t-Al
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 05:51:55 -0400
+	id 1K6pc2-0004Ex-Rl
+	for grub-devel@gnu.org; Thu, 12 Jun 2008 12:25:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K6jTD-00045m-Gq
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 05:51:54 -0400
-Received: from [199.232.76.173] (port=54688 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K6jTD-00045b-Ar
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 05:51:51 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187]:50152)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K6jTC-0001CO-Jk
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 05:51:51 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1022086tia.10
-	for <grub-devel@gnu.org>; Thu, 12 Jun 2008 02:51:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=KVJBW6AGIomIYpaawN1TwJO9soNtnKhXBSPOw7JtJ0Y=;
-	b=cfZRDy578Baw6tid/qCG8DfZPDzJ2Ta7pvM4QO82bhB/GTfKmjcEhWOuO7vXpVZylG
-	PkkWmY5M+TfmlmSz4B1nmcVNhzdcb9ua/8BSJQDxAeMK2GI/9Jgr8TbCG9OMV91vOz+f
-	zq6xbv01/CyE2cpLahPrpYIE8ghUOnhXTnmSk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=VKX3+mAKXAEXYPSb/jAXOa48A/xZFuY44aBhTVVokRv08m2ms9Rt2qhdabuxZUQIF7
-	WdGQzkIjJXBtJD4nalXikwR7qWUkTRDHllLghIEamHiR+sYom+Wg2LHgQz+XQ3UI5JLd
-	hteAEs2I3cIkR5Rfk4Gj4yFu/N6GY9G+vmBGU=
-Received: by 10.110.84.2 with SMTP id h2mr598113tib.47.1213264307396;
-	Thu, 12 Jun 2008 02:51:47 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Thu, 12 Jun 2008 02:51:47 -0700 (PDT)
-Message-ID: <ca0f59980806120251m7d3ef9cbq8c073079c983718f@mail.gmail.com>
-Date: Thu, 12 Jun 2008 17:51:47 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080612022223.4xwra53cw0go0s8w-cebfxv@webmail.spamcop.net>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+	id 1K6pc0-0004CW-Rl
+	for grub-devel@gnu.org; Thu, 12 Jun 2008 12:25:22 -0400
+Received: from [199.232.76.173] (port=55096 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K6pc0-0004CG-MK
+	for grub-devel@gnu.org; Thu, 12 Jun 2008 12:25:20 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:18393)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K6pc0-0007xd-J7
+	for grub-devel@gnu.org; Thu, 12 Jun 2008 12:25:20 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 12 Jun 2008 12:25:19 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 4A2C4619058
+	for <grub-devel@gnu.org>; Thu, 12 Jun 2008 12:25:19 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <ca0f59980806120251m7d3ef9cbq8c073079c983718f@mail.gmail.com>
 References: <20080604233536.GA21711@thorin>
 	<ca0f59980806081157v1d6fd59ducd9998c52a2196bc@mail.gmail.com>
 	<1212975838.3863.35.camel@dv>
@@ -53,7 +33,15 @@ References: <20080604233536.GA21711@thorin>
 	<1213138695.2345.4.camel@dv>
 	<ca0f59980806102225i3cd88ef2o7369981219e2f117@mail.gmail.com>
 	<20080612022223.4xwra53cw0go0s8w-cebfxv@webmail.spamcop.net>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+	<ca0f59980806120251m7d3ef9cbq8c073079c983718f@mail.gmail.com>
+Content-Type: text/plain
+Date: Thu, 12 Jun 2008 12:25:18 -0400
+Message-Id: <1213287918.20094.4.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] biosdisk / open_device() messing up offsets
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -67,36 +55,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Jun 2008 09:51:55 -0000
+X-List-Received-Date: Thu, 12 Jun 2008 16:25:23 -0000
 
-On Thu, Jun 12, 2008 at 2:22 PM, Pavel Roskin <proski@gnu.org> wrote:
-> Quoting Bean <bean123ch@gmail.com>:
->
->> This should be all right, but we need to move the journal support from
->> fshelp.c to disk.c, anyone objects ?
->
-> I've converted ext2.c.  The patch is attached.  The interface should be OK
-> for reiserfs.  It looks like the call to grub_fshelp_map_block() from
-> grub_ext2_read_inode() was also wrong.  I'm afraid there are some wrong
-> places in reiserfs as well.
+On Thu, 2008-06-12 at 17:51 +0800, Bean wrote:
 
-The call in grub_ext2_read_inode should be ok, blkoff would limit the
-read access to within a block.
+> The call in grub_ext2_read_inode should be ok, blkoff would limit the
+> read access to within a block.
 
->
-> I would like to commit the patch as soon as possible.  It's a serious issue,
-> and we don't want to scare away potential testers and contributors.
->
-> ChangeLog:
->        * fs/fshelp.c (grub_fshelp_read): New function.  Implement linear
->        disk read with journal translation.
->        * fs/ext2.c: Use grub_fshelp_read() instead of grub_disk_read().
->        * include/grub/fshelp.h: Declare grub_fshelp_read().
+You are right.  Now that we have grub_fshelp_read(), we don't need that
+code, so I'm removing it.  The block normalization should be done in one
+place.
 
-Seems fine to me. grub_ext3_get_journal still have some issue, but I
-can fix it after you commit it.
+> Seems fine to me.
+
+Committed.
+
+>  grub_ext3_get_journal still have some issue, but I
+> can fix it after you commit it.
+
+Please go ahead.  And please take care of reiserfs if you can.
 
 -- 
-Bean
+Regards,
+Pavel Roskin
 
 
