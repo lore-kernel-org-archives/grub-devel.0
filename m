@@ -1,60 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K70Gy-00089P-82
-	for mharc-grub-devel@gnu.org; Thu, 12 Jun 2008 23:48:20 -0400
+	id 1K70bW-0008GE-Iw
+	for mharc-grub-devel@gnu.org; Fri, 13 Jun 2008 00:09:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K70Gv-00089E-S1
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 23:48:17 -0400
+	id 1K70bV-0008G9-2I
+	for grub-devel@gnu.org; Fri, 13 Jun 2008 00:09:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K70Gt-000892-G4
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 23:48:16 -0400
-Received: from [199.232.76.173] (port=57171 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K70Gt-00088z-9P
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 23:48:15 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:63266)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K70Gs-00053C-Ip
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 23:48:15 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1155266tia.10
-	for <grub-devel@gnu.org>; Thu, 12 Jun 2008 20:48:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=hYV8c7CU3VK0Y+LEa3I/B7XlW5gjenpJgEnzEsOz82s=;
-	b=VDds7JQdF/iZ2z1WTtV3lANEHNb3fRCA/3OmQFrOsWfE7pMotA+f1s+5uhjKLEaCeE
-	Gj8IVnetPmeMIMVT5n3k7sppH2Y6J9QhkrYRb4FWu5HvluPOzGSADn2thInNQnmef7sC
-	ezuWRErnOU3Hqy8udK1ox5ul19CaolsFi6fDY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=Bz+PnxIlM3Mbq+Y95CaxahcJpXppUI6yciT1XeQzpImleqgfbvu5J5vEy08S6q3IhR
-	3jQJYWqOoVQHzSsRUAZh5uP9YfWuoi8MyysarOUOsFJZlv0aUWtyW4sqUs/vtR+fWkcB
-	CyCkynjD2I2XhOUJjt29lMLlgGdyoSBqaosbo=
-Received: by 10.110.46.3 with SMTP id t3mr1293987tit.33.1213328892463;
-	Thu, 12 Jun 2008 20:48:12 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Thu, 12 Jun 2008 20:48:11 -0700 (PDT)
-Message-ID: <ca0f59980806122048n799ef52eue7af82888e0f0fee@mail.gmail.com>
-Date: Fri, 13 Jun 2008 11:48:11 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1213287918.20094.4.camel@dv>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	id 1K70bU-0008Fx-KG
+	for grub-devel@gnu.org; Fri, 13 Jun 2008 00:09:32 -0400
+Received: from [199.232.76.173] (port=39386 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K70bU-0008Fu-Fr
+	for grub-devel@gnu.org; Fri, 13 Jun 2008 00:09:32 -0400
+Received: from gateway10.websitewelcome.com ([69.93.179.7]:46380)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1K70bU-0000A4-0Q
+	for grub-devel@gnu.org; Fri, 13 Jun 2008 00:09:32 -0400
+Received: (qmail 11227 invoked from network); 13 Jun 2008 04:13:16 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway10.websitewelcome.com with SMTP; 13 Jun 2008 04:13:16 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:43147
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1K70bP-0002at-05
+	for grub-devel@gnu.org; Thu, 12 Jun 2008 23:09:27 -0500
+Date: Thu, 12 Jun 2008 21:09:10 -0700
+From: Colin D Bennett <colin@gibibit.com>
+To: grub-devel@gnu.org
+Message-ID: <20080612210910.62e2f411@gibibit.com>
+In-Reply-To: <1213318821.20744.12.camel@dv>
+References: <1213128551.1287.17.camel@localhost> <484EE2AD.5090602@nic.fi>
+	<1213133486.1287.19.camel@localhost> <1213302675.6690.12.camel@dv>
+	<1213310611.8288.18.camel@localhost>
+	<20080612155828.3d1be792@gibibit.com>
+	<1213318821.20744.12.camel@dv>
+X-Mailer: Claws Mail 3.4.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <20080604233536.GA21711@thorin>
-	<ca0f59980806091130n679c5d6av7301ccc738d92699@mail.gmail.com>
-	<ca0f59980806100016k4f1307a9y16a260aab94a7887@mail.gmail.com>
-	<1213122389.2348.21.camel@dv>
-	<ca0f59980806101151m34dcd9a0pd575051d6f01398e@mail.gmail.com>
-	<1213138695.2345.4.camel@dv>
-	<ca0f59980806102225i3cd88ef2o7369981219e2f117@mail.gmail.com>
-	<20080612022223.4xwra53cw0go0s8w-cebfxv@webmail.spamcop.net>
-	<ca0f59980806120251m7d3ef9cbq8c073079c983718f@mail.gmail.com>
-	<1213287918.20094.4.camel@dv>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] biosdisk / open_device() messing up offsets
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Drivemap module
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,36 +56,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Jun 2008 03:48:18 -0000
+X-List-Received-Date: Fri, 13 Jun 2008 04:09:33 -0000
 
-On Fri, Jun 13, 2008 at 12:25 AM, Pavel Roskin <proski@gnu.org> wrote:
-> On Thu, 2008-06-12 at 17:51 +0800, Bean wrote:
->
->> The call in grub_ext2_read_inode should be ok, blkoff would limit the
->> read access to within a block.
->
-> You are right.  Now that we have grub_fshelp_read(), we don't need that
-> code, so I'm removing it.  The block normalization should be done in one
-> place.
->
->> Seems fine to me.
->
-> Committed.
->
->>  grub_ext3_get_journal still have some issue, but I
->> can fix it after you commit it.
->
-> Please go ahead.  And please take care of reiserfs if you can.
+On Thu, 12 Jun 2008 21:00:21 -0400
+Pavel Roskin <proski@gnu.org> wrote:
+> On Thu, 2008-06-12 at 15:58 -0700, Colin D Bennett wrote:
+> > I highly recommend running 
+> > 
+> >   indent --no-tabs
+> 
+> Why no tabs?  Tabs are heavily used in the code.  GNU indent is
+> supposed to default to GNU Coding Standards, and it uses tabs.
 
-Hi,
+The video module code uses only spaces for indentation.
+Since I've been working mostly on the video module, so far, I was
+misled to believe that spaces are the preferred GRUB style.
 
-After more thoughts, I think the current method still have problem.
-grub_disk_read reads up to 8192 bytes at a time, which can be larger
-than the block size. Unless all or none of the sectors in the same
-block is mapped, we end up reading the wrong sector. So we need to do
-the mapping inside grub_disk_read.
+I checked all the C files in GRUB2 CVS and found that you are right,
+tabs are heavily used, except in the code that I have been focused
+on.   The following C files do not contains any tabs:
 
--- 
-Bean
+./kern/i386/efi/init.c
+./commands/videotest.c
+./util/powerpc/ieee1275/misc.c
+./util/i386/pc/misc.c
+./util/i386/get_disk_name.c
+./util/ieee1275/get_disk_name.c
+./util/lvm.c
+./video/video.c
+./video/i386/pc/vbeutil.c
+./video/i386/pc/vbefill.c
+./video/i386/pc/vbeblit.c
+./video/i386/pc/vbe.c
+./video/readers/tga.c
+./video/bitmap.c
+./disk/ieee1275/nand.c
+
+> > on your source code, as long as it doesn't cause too many spurious
+> > changes to pre-existing code.
+> 
+> It will.
+
+This depends on the file.  Running format (with the same choice of
+tabs+spaces or spaces-only for indentation) on a GRUB source file
+usually results in minimal changes, in my experience.
+
+> > This should take care of most formatting
+> > inconsistencies and frees you a little but from concerning yourself
+> > with trivial details.
+> 
+> We can use a script to re-indent everything.  Then new patches could
+> be easily run through the same script.  Otherwise, it's not going to
+> be simple.
+
+Interesting idea!
+
+Anyway, my point is not to get into the religious war of spaces vs.
+tabs in indentation, since I am comfortable with both, although I think
+that mixing spaces and tabs together (using TAB characters as a
+substitute for 8 spaces) negates the benefits of both approaches.  But
+that's all I'll say on that.
+
+I will indent code that I work on with the same style that it already
+has, so that my patches are clean and contain, in general, only changes
+related to actual features that the patch adds.
+
+Colin
 
 
