@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K6xeW-0000vU-5v
-	for mharc-grub-devel@gnu.org; Thu, 12 Jun 2008 21:00:28 -0400
+	id 1K6yEb-0000Rj-C5
+	for mharc-grub-devel@gnu.org; Thu, 12 Jun 2008 21:37:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K6xeU-0000uu-1f
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 21:00:26 -0400
+	id 1K6yEZ-0000Rc-Km
+	for grub-devel@gnu.org; Thu, 12 Jun 2008 21:37:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K6xeS-0000u0-J5
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 21:00:25 -0400
-Received: from [199.232.76.173] (port=57442 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K6xeS-0000tx-Cq
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 21:00:24 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:51926)
+	id 1K6yEY-0000RB-3c
+	for grub-devel@gnu.org; Thu, 12 Jun 2008 21:37:43 -0400
+Received: from [199.232.76.173] (port=38427 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K6yEX-0000Qr-V8
+	for grub-devel@gnu.org; Thu, 12 Jun 2008 21:37:41 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:54980)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K6xeS-0007HK-6Q
-	for grub-devel@gnu.org; Thu, 12 Jun 2008 21:00:24 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K6yEX-0002IT-Jp
+	for grub-devel@gnu.org; Thu, 12 Jun 2008 21:37:41 -0400
 Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 12 Jun 2008 21:00:22 -0400
+	by c60.cesmail.net with ESMTP; 12 Jun 2008 21:37:26 -0400
 Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 56336619058
-	for <grub-devel@gnu.org>; Thu, 12 Jun 2008 21:00:22 -0400 (EDT)
+	by relay.cesmail.net (Postfix) with ESMTP id E84B6619058
+	for <grub-devel@gnu.org>; Thu, 12 Jun 2008 21:37:25 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080612155828.3d1be792@gibibit.com>
-References: <1213128551.1287.17.camel@localhost> <484EE2AD.5090602@nic.fi>
-	<1213133486.1287.19.camel@localhost> <1213302675.6690.12.camel@dv>
+In-Reply-To: <1213310611.8288.18.camel@localhost>
+References: <1213128551.1287.17.camel@localhost>  <484EE2AD.5090602@nic.fi>
+	<1213133486.1287.19.camel@localhost>  <1213302675.6690.12.camel@dv>
 	<1213310611.8288.18.camel@localhost>
-	<20080612155828.3d1be792@gibibit.com>
-Content-Type: text/plain
-Date: Thu, 12 Jun 2008 21:00:21 -0400
-Message-Id: <1213318821.20744.12.camel@dv>
+Content-Type: text/plain; charset=ISO-8859-1
+Date: Thu, 12 Jun 2008 21:37:24 -0400
+Message-Id: <1213321044.20744.22.camel@dv>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: [PATCH] Drivemap module
@@ -48,35 +47,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Jun 2008 01:00:26 -0000
+X-List-Received-Date: Fri, 13 Jun 2008 01:37:44 -0000
 
-On Thu, 2008-06-12 at 15:58 -0700, Colin D Bennett wrote:
+On Fri, 2008-06-13 at 00:43 +0200, Javier Martín wrote:
 
-> I think Pavel meant the lines added by the patch, i.e., beginning with
-> a plus in the patch, not in the original source.
+> El jue, 12-06-2008 a las 16:31 -0400, Pavel Roskin escribió:
+> > Please don't add any trailing whitespace.  Line in the patch that start
+> > with a plus should not end with a space or a tab.
+> I could not find the line you were referring to. I could only find one
+> line starting with a plus (in install_int13_handler), but it does not
+> end with a space/tab. However, I did find one trailing tab after a
+> comment, and removed it.
 
-Yes, I meant added lines.  There is a lot of code that needs
-reformatting, but the patch shouldn't add more to that.
+I mean the lines your patch adds.
 
-> I highly recommend running 
-> 
->   indent --no-tabs
+> > Please avoid camelCase names, such as bpaMemInKb and retVal.  Local
+> > variables should generally be short, like "ret" and "bpa_mem".
+> > 
+> > Some strings are excessively long.  While there may be exception of the
+> > 80 column limit, I see a 118 character long line that can be trivially
+> > wrapped.
+> Both corrected.
 
-Why no tabs?  Tabs are heavily used in the code.  GNU indent is supposed
-to default to GNU Coding Standards, and it uses tabs.
+retVal is still there.  Please call it "ret", it's the traditional name
+of the variable to be returned.
 
-> on your source code, as long as it doesn't cause too many spurious
-> changes to pre-existing code.
+>  Sorry, I work on a wide screen and, tough I tried to
+> uphold the 80-char line rule, I'm not used to it. I think there was a
+> switch in gedit to graphically display the 80-char limit, but I can't
+> find it now...
 
-It will.
+Edit->Preferences->View->Right Margin
 
-> This should take care of most formatting
-> inconsistencies and frees you a little but from concerning yourself
-> with trivial details.
+> OOC: do you know if there is a syntax highlighting mode for gas/x86
+> assembly code in gedit? Right now the program thinks the code is C, and
+> the only opcode it highlights is "int". Even a gas-only highlighting
+> (i.e. only the directives, not the opcodes) would be useful.
 
-We can use a script to re-indent everything.  Then new patches could be
-easily run through the same script.  Otherwise, it's not going to be
-simple.
+There are some possibly useful attachments here:
+http://bugzilla.gnome.org/show_bug.cgi?id=152267
+
+I hope that others will comment on the patch contents.
 
 -- 
 Regards,
