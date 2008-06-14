@@ -1,57 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K7aV4-00044R-L7
-	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 14:29:18 -0400
+	id 1K7aZG-00055c-V7
+	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 14:33:39 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K7aV2-00043q-F5
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:29:16 -0400
+	id 1K7aZF-00054i-37
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:33:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K7aV2-00043Y-3y
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:29:16 -0400
-Received: from [199.232.76.173] (port=49455 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K7aV1-00043V-VF
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:29:16 -0400
-Received: from po-out-1718.google.com ([72.14.252.158]:28411)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K7aV1-0000fb-8P
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:29:15 -0400
-Received: by po-out-1718.google.com with SMTP id c31so8624208poi.1
-	for <grub-devel@gnu.org>; Sat, 14 Jun 2008 11:29:14 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=J7+pyzZE1zS4JZdSDTZNuASpvhV8pj2yvSBXFxL3GPE=;
-	b=rBuXoHC+lrV+EZkOC9wWV+w8WKnpYOqRvfcs1hU3sS/QOtcEu5w/xd3x7gnHz8BsND
-	lxZJUy2ykhjseTFNnO6ZtYaI7rmp6od6nI0z92qF8nhEF+uuv+jFKjADObzsrvt6/hZY
-	MaiaQ45Kvxn/pA0TFfzZRwQ7btDJc553tyXwE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=LKGRJQrIvV5FTzKWyCjHCqSGfeeGDIZmVn1AE8vZM1viIxAtRSv+UqGUwXTjBgXgdv
-	akvbU6S6Cp5hEy3bQiUgaHeHfJ8o24SAL5QCdOWQyJwIK46tSPphGLVmHbIDTk01nCqz
-	5VplIVxq9pHKGuXlivOXA4hTgiVCNhkULaOAc=
-Received: by 10.141.48.10 with SMTP id a10mr2715397rvk.4.1213468153972;
-	Sat, 14 Jun 2008 11:29:13 -0700 (PDT)
-Received: by 10.141.66.21 with HTTP; Sat, 14 Jun 2008 11:29:13 -0700 (PDT)
-Message-ID: <ca0f59980806141129x4d3cdd16q242159a8dd931d78@mail.gmail.com>
-Date: Sun, 15 Jun 2008 02:29:13 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080614180630.GD5636@thorin>
+	id 1K7aZD-00053H-13
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:33:36 -0400
+Received: from [199.232.76.173] (port=50444 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K7aZC-000537-PZ
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:33:34 -0400
+Received: from aybabtu.com ([69.60.117.155]:45905)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K7aZA-00019u-Pj
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:33:34 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K7aX0-0001Fd-6d
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 20:31:19 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K7aYb-0006HJ-QV
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 20:32:57 +0200
+Date: Sat, 14 Jun 2008 20:32:57 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080614183257.GG5636@thorin>
+References: <ca0f59980805301327w7a5aa4c3n2b15777a15ef9032@mail.gmail.com>
+	<ca0f59980805310509r1c066583ra5c6e71c795e8f58@mail.gmail.com>
+	<20080531152125.GA14263@thorin>
+	<200806140048.45062.okuji@enbug.org>
+	<ca0f59980806132041v4bd62e6ch9feb69672bcbbe50@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <ca0f59980806130205g1d54b349o5e110ba6ab57bb13@mail.gmail.com>
-	<1213372559.29669.14.camel@dv>
-	<ca0f59980806131005u7f2c375uf5d536e297598af6@mail.gmail.com>
-	<1213388057.21899.20.camel@dv> <20080614114344.GB5636@thorin>
-	<ca0f59980806140917k53181c54ld00df1847015098d@mail.gmail.com>
-	<ca0f59980806141032y354f48d2o4aab4655285b2157@mail.gmail.com>
-	<20080614180630.GD5636@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Some concern about the journal support
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980806132041v4bd62e6ch9feb69672bcbbe50@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Environment block support for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,33 +55,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Jun 2008 18:29:16 -0000
+X-List-Received-Date: Sat, 14 Jun 2008 18:33:37 -0000
 
-On Sun, Jun 15, 2008 at 2:06 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sun, Jun 15, 2008 at 01:32:23AM +0800, Bean wrote:
->> -/* Read LEN bytes from the block BLOCK on disk DISK into the buffer BUF,
->> -   beginning with the block POS.  Apply mappings from LOG.  The blocks
->> -   have a size of LOG2BLOCKSIZE (in log2).  */
->> -grub_err_t grub_fshelp_read (grub_disk_t disk, grub_fshelp_journal_t log,
->> -                          grub_disk_addr_t block, grub_off_t pos,
->> -                          grub_size_t len, char *buf, int log2blocksize)
->> -{
->> [...]
->> -
->> -grub_disk_addr_t
->> -grub_fshelp_map_block (grub_fshelp_journal_t log, grub_disk_addr_t block)
->> -{
->
-> Why are these functions removed?  I suppose they were only useful for journal
-> handling?  But they predate journal support, which is a bit confusing..
+On Sat, Jun 14, 2008 at 11:41:18AM +0800, Bean wrote:
+> 
+> Hi,
+> 
+> No problem, I can find another name.
 
-Hi,
+Sorry, my mistake.  I complained about $root being inappropiate for early
+stage use, but after that I noticed that $root is used in every stage to
+refer to "whatever drive we're currently accessing";  even before $prefix
+is initialised!
 
-grub_fshelp_map_block is used to map a fs block to the one in journal.
-grub_fshelp_read is added a few days ago to fix a mapping issue. These
-two function are only used by journal.
+I'm fine with $root if nobody objects.
+
+> BTW, there are now two schemes for locating device at boot, the
+> environment block and robert's uuid device, which one do you favor, or
+> is there other scheme you prefer ?
+
+I think there's no problem with having two schemes as long as they don't
+take extra core.img space (except for the rare use cases they're intended
+to) and don't conflict with each other.
+
+As for the "findroot" approach, I have two comments/ideas:
+
+  - Since findroot.mod is basicaly an heuristic, and it's possible we may
+    want different kinds of methods that work similarly, how about
+    calling it "findroot_by_file" or something like that?  Then we could
+    have a separate module for "findroot_by_uuid", etc.
+
+  - I think your idea has the potential of obsoleting some parts of our
+    init routines, maybe (if we're lucky) making kernel.img smaller.  For
+    example, we currently make grub_prefix a static length string (could it
+    be dynamic? -> less space); then try to extract $root from it, since we
+    embedded it in the same place (if we had a scheme to specify it
+    separately -> less code to parse it).
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
