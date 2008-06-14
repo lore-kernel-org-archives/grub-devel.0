@@ -1,52 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K7bBR-0004OP-Eh
-	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 15:13:05 -0400
+	id 1K7bIy-0008WU-71
+	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 15:20:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K7bBO-0004Nt-Ol
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:13:02 -0400
+	id 1K7bIw-0008WP-9r
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:20:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K7bBM-0004NQ-Qs
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:13:02 -0400
-Received: from [199.232.76.173] (port=46287 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K7bBM-0004NL-Ke
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:13:00 -0400
-Received: from wa-out-1112.google.com ([209.85.146.182]:54955)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <michael.grunditz@gmail.com>) id 1K7bBM-0006ZJ-H5
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:13:00 -0400
-Received: by wa-out-1112.google.com with SMTP id m34so3663531wag.10
-	for <grub-devel@gnu.org>; Sat, 14 Jun 2008 12:12:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=z/DoR7+sj7DOM0Zz3Bfdx4kgdJd8pxsN4dfRbeSOfPg=;
-	b=aNTptGTK/RhRouPk1T2xaxds44uV9d4zYylGp3rleF+6BKXEILScgCXu6XXPIFIbbg
-	LFpVqQgJb2vNcinO+lZdb3DPj2HHFTG6qjbNpGxRpwaTUbdDlnIIC0bKRRDPL4rSr6cK
-	W2Zb8v8q7zFktrnaqhtaTVDW+7aO56ivFz2BM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=gQNTXWw09MXUQG1ZFxTVr9qfUDNKVyu76NTaDvI7F3/CsNlypwWsX8OxR/u5HxszIO
-	9daMk7NDP059WXJm/w1JMBT1N1yMATpTFMY8ywID3ntuIrBQa+uTmZf6MxYJfrUR+hJK
-	kJE+pIVrFe7esLItnrhCXUKvlv0L2lxxRpeF0=
-Received: by 10.114.39.16 with SMTP id m16mr4576458wam.98.1213470779030;
-	Sat, 14 Jun 2008 12:12:59 -0700 (PDT)
-Received: by 10.115.49.10 with HTTP; Sat, 14 Jun 2008 12:12:58 -0700 (PDT)
-Message-ID: <275d2ee70806141212t58f8ee1cg7ce175acf596ec87@mail.gmail.com>
-Date: Sat, 14 Jun 2008 21:12:58 +0200
-From: "Michael Grunditz" <michael.grunditz@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080614114430.GC5636@thorin>
+	id 1K7bIt-0008WD-Ux
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:20:49 -0400
+Received: from [199.232.76.173] (port=58291 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K7bIt-0008WA-Ke
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:20:47 -0400
+Received: from aybabtu.com ([69.60.117.155]:32857)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K7bIt-0007Yx-Ig
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:20:47 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K7bGr-0001KU-AV
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 21:18:43 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K7bIJ-0000Go-7O
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 21:20:11 +0200
+Date: Sat, 14 Jun 2008 21:20:11 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080614192011.GA840@thorin>
+References: <ca0f59980806130007u25b35b31l70028fe2c488ca8e@mail.gmail.com>
+	<20080614184757.GH5636@thorin>
+	<ca0f59980806141203g3c692e8bocfc3f9deefa85b5a@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <275d2ee70806130834r54e97d41h44588683ae7c9f3@mail.gmail.com>
-	<20080614114430.GC5636@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: riscos grub2
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980806141203g3c692e8bocfc3f9deefa85b5a@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Save/Load environment variable support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,25 +53,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Jun 2008 19:13:03 -0000
+X-List-Received-Date: Sat, 14 Jun 2008 19:20:50 -0000
 
->
-> There was someone working on a riscos port of GRUB, but it wasn't finished.
->
-Update:
+On Sun, Jun 15, 2008 at 03:03:43AM +0800, Bean wrote:
+> 
+> Hi,
+> 
+> Yes, this is a standalone command, it's used to support persistent
+> variable. For example, we can archive the result of savedefault using
+> the following command:
+> 
+> load_env
+> 
+> menuentry aa {
+>   save_env default
+> }
+> 
+> load_env loads the environment variable from $prefix/grubenv, and
+> save_env save selected variable to it. grubenv contain a environment
+> block, so that we can manage it using grub-editenv, just like the
+> environment block in the kernel.
 
-I have been able to run my own builds compiled with a arm-elf compiler.
+Sounds interesting.. does the 8 kiB size assure us that we won't have any
+trouble with filesystems when writing to it?
 
-I have another question. In riscos grub there is no multiboot option
-only the linux loader. I want to specify the address in the kernel
-that is the starting point, my case 0x164 . I have looked at the
-source , but I only found such things in the multiboot module. The
-kernel is linked with the -e flag to specify the start function , but
-it seems like the linux loader is not using this information.
+Also, which parts of this would be reused by findroot?
 
-I have been able to run the same code , in a standalone file , where
-the code starts at 0x0.
+-- 
+Robert Millan
 
-/Michael Grunditz
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
