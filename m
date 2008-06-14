@@ -1,53 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K7bQi-0002oC-SW
-	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 15:28:52 -0400
+	id 1K7bSx-0005Uq-BR
+	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 15:31:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K7bQg-0002lb-Lh
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:28:50 -0400
+	id 1K7bSu-0005Th-83
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:31:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K7bQf-0002kP-PY
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:28:49 -0400
-Received: from [199.232.76.173] (port=33830 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K7bQf-0002kK-NB
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:28:49 -0400
-Received: from po-out-1718.google.com ([72.14.252.154]:24318)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K7bQf-0000LE-Fr
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:28:49 -0400
-Received: by po-out-1718.google.com with SMTP id c31so8658239poi.1
-	for <grub-devel@gnu.org>; Sat, 14 Jun 2008 12:28:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=nSauG8KqZ/75BWqd1oPMiVeDIkL45UvarPhpYudQyzM=;
-	b=luqFOmhX72kPxjIHYI/7xov7Vm7zPfuKZkyxSFhFTkCTevbAjgSsWIQ7dYIhpi3ipu
-	/GWHNhEKCOsj15Ru3wAlqrszz05vXp6vf5OxJt9wnlE+cbHsENEhspJbV5vFuI9DuF7T
-	iKxfJNdkPPCyzNgh+OOlLBEQJcden8ZvxlbNU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=M7znYTlqfimSBouF1kILsuMNrWNj0QeHFBWvECuvgzHA2SqE7r6znXz/W9nJ2624bG
-	Y7hIZWzNOW1Nd7HAAachjiAcADKglfSVfPvlkm6aR3+p1gyK5NkH+MGeNFyH/UBA4mC0
-	wnToQx7QeucvXrobQQxEq/Cm+Knk9N2E5PsW8=
-Received: by 10.140.247.11 with SMTP id u11mr2727315rvh.37.1213471728528;
-	Sat, 14 Jun 2008 12:28:48 -0700 (PDT)
-Received: by 10.141.66.21 with HTTP; Sat, 14 Jun 2008 12:28:48 -0700 (PDT)
-Message-ID: <ca0f59980806141228u28a1122ax20f7d106b0ad6702@mail.gmail.com>
-Date: Sun, 15 Jun 2008 03:28:48 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080614192011.GA840@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+	id 1K7bSt-0005TA-8x
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:31:07 -0400
+Received: from [199.232.76.173] (port=33889 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K7bSs-0005T2-WB
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:31:07 -0400
+Received: from aybabtu.com ([69.60.117.155]:52002)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K7bSs-0000dY-B1
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:31:06 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K7bQp-0001LB-Ke
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 21:29:02 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K7bSG-0000MR-5K
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 21:30:28 +0200
+Date: Sat, 14 Jun 2008 21:30:28 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080614193028.GB840@thorin>
 References: <ca0f59980806130007u25b35b31l70028fe2c488ca8e@mail.gmail.com>
-	<20080614184757.GH5636@thorin>
-	<ca0f59980806141203g3c692e8bocfc3f9deefa85b5a@mail.gmail.com>
-	<20080614192011.GA840@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980806130007u25b35b31l70028fe2c488ca8e@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] Save/Load environment variable support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,41 +51,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Jun 2008 19:28:51 -0000
+X-List-Received-Date: Sat, 14 Jun 2008 19:31:08 -0000
 
-On Sun, Jun 15, 2008 at 3:20 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sun, Jun 15, 2008 at 03:03:43AM +0800, Bean wrote:
->>
->> Hi,
->>
->> Yes, this is a standalone command, it's used to support persistent
->> variable. For example, we can archive the result of savedefault using
->> the following command:
->>
->> load_env
->>
->> menuentry aa {
->>   save_env default
->> }
->>
->> load_env loads the environment variable from $prefix/grubenv, and
->> save_env save selected variable to it. grubenv contain a environment
->> block, so that we can manage it using grub-editenv, just like the
->> environment block in the kernel.
->
-> Sounds interesting.. does the 8 kiB size assure us that we won't have any
-> trouble with filesystems when writing to it?
+On Fri, Jun 13, 2008 at 03:07:54PM +0800, Bean wrote:
+>  # Misc.
+> -pkglib_MODULES += gzio.mod elf.mod
+> +pkglib_MODULES += gzio.mod elf.mod findroot.mod
+>  
+> [...]
+> +# For findroot.mod.
+> +findroot_mod_SOURCES = kern/findroot.c
+> +findroot_mod_CFLAGS = $(COMMON_CFLAGS)
+> +findroot_mod_LDFLAGS = $(COMMON_LDFLAGS)
 
-I first read from the disk, compare content, then write back. If it's
-tail packing by the file system, it would fail at the compare stage.
+Some findroot bits were mixed up in the patch.
 
->
-> Also, which parts of this would be reused by findroot?
+> +/* Names of important environment variables.  */
+> +#define GRUB_ENVBLK_RDIR	"rdir"
+> +#define GRUB_ENVBLK_UUID	"uuid"
+> +#define GRUB_ENVBLK_LABEL	"label"
+> +#define GRUB_ENVBLK_IDFILE	"idfile"
 
-No parts is shared by findroot. Actually, findroot only work on
-variable, whose value is fetched in main.c.
+I'd prefer if the envblk part was agnostic about which variables have a
+meaning.
+
+> +++ b/util/envblk.c
+> @@ -0,0 +1,171 @@
+> +/* envblk.c - Common function for environment block.  */
+> [...]
+> +
+> +#ifdef GRUB_UTIL
+
+Files that are meant to be used both by grub and util are usually put in
+the non-util dir (I'm not sure which non-util dir would fit, though, as it
+depends on what you want to do next).
+
+> +#include <string.h>
+> +
+> +#define grub_strlen	strlen
+> +#define grub_strcpy	strcpy
+> +#define grub_strchr	strchr
+> +#define grub_memcmp	memcmp
+> +#define grub_memcpy	memcpy
+
+Uhm can we avoid this?  The rest of non-util code just calls the grub_*
+functions (linking with kern/misc.c in this case).
+
+> +grub_envblk_t
+> +grub_envblk_find (char *buf)
+> +{
+> +  grub_uint32_t *pd;
+> +  int len;
+> +
+> +  pd = (grub_uint32_t *) buf;
+> +
+> +  for (len = GRUB_ENVBLK_MAXLEN - 6; len > 0; len -= 4, pd++)
+> +    if (*pd == GRUB_ENVBLK_SIGNATURE)
+
+I wonder if this would be dangerous when run on files where env block
+presence is optional, like core.img (though we can always think about this
+later when that option is added).
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
