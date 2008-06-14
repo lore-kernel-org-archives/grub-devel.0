@@ -1,51 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K7aol-0002on-7y
-	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 14:49:39 -0400
+	id 1K7b2S-0001Rq-DT
+	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 15:03:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K7aoj-0002oA-I3
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:49:37 -0400
+	id 1K7b2Q-0001Q1-Md
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:03:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K7aoi-0002na-1C
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:49:37 -0400
-Received: from [199.232.76.173] (port=46717 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K7aoh-0002nT-QR
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:49:35 -0400
-Received: from aybabtu.com ([69.60.117.155]:51152)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K7aoh-0003P7-IE
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:49:35 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K7ame-0001GH-DK
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 20:47:32 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K7ao3-0006QF-QL
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 20:48:55 +0200
-Date: Sat, 14 Jun 2008 20:48:55 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080614184855.GI5636@thorin>
-References: <ca0f59980806130205g1d54b349o5e110ba6ab57bb13@mail.gmail.com>
-	<1213372559.29669.14.camel@dv>
-	<ca0f59980806131005u7f2c375uf5d536e297598af6@mail.gmail.com>
-	<1213388057.21899.20.camel@dv> <20080614114344.GB5636@thorin>
-	<ca0f59980806140917k53181c54ld00df1847015098d@mail.gmail.com>
-	<ca0f59980806141032y354f48d2o4aab4655285b2157@mail.gmail.com>
-	<20080614180630.GD5636@thorin>
-	<ca0f59980806141129x4d3cdd16q242159a8dd931d78@mail.gmail.com>
+	id 1K7b2P-0001O5-6n
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:03:46 -0400
+Received: from [199.232.76.173] (port=53238 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K7b2P-0001Ns-0b
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:03:45 -0400
+Received: from po-out-1718.google.com ([72.14.252.159]:63038)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1K7b2O-0005Xo-Jj
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 15:03:44 -0400
+Received: by po-out-1718.google.com with SMTP id c31so8644285poi.1
+	for <grub-devel@gnu.org>; Sat, 14 Jun 2008 12:03:43 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=BrjfNMOK6xDWbSquW87Ten4ZQ1JvEHfy6QhWausJiNY=;
+	b=ao4iNeLtu06YZxwo7gpHiTQTc6u8NnMVgJKtOMCZ1Zvtt4mvjDoTnYr0V7iZYuidaB
+	7yW8Y3G3SEMoT8Y6heBpTb2mLJ1Rz7DN0mqKhKFyy3DJBrtli0EQeexgvXk3p0hyrBP5
+	mKHStVWaSzqkKjk6WtvTEd2M1c7p9I6hdogtk=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=EDkZxbPY/8y8KFfkaiXmLCa4LRKK3zVYSib/s6Ogd8q/G1qwPcd1WWT8NC2/bvU+Cn
+	81sHd9czhWH58mxrvouhoSqIqvxVyFc5+5HYx4/AzFf0MJqCqlRm+s5cymteb+nu1D5N
+	EjTfR0FAK2qhn7sawWeBVJ2cFY3OQxZiWoN10=
+Received: by 10.141.63.20 with SMTP id q20mr2649383rvk.291.1213470223613;
+	Sat, 14 Jun 2008 12:03:43 -0700 (PDT)
+Received: by 10.141.66.21 with HTTP; Sat, 14 Jun 2008 12:03:43 -0700 (PDT)
+Message-ID: <ca0f59980806141203g3c692e8bocfc3f9deefa85b5a@mail.gmail.com>
+Date: Sun, 15 Jun 2008 03:03:43 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080614184757.GH5636@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980806141129x4d3cdd16q242159a8dd931d78@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Some concern about the journal support
+References: <ca0f59980806130007u25b35b31l70028fe2c488ca8e@mail.gmail.com>
+	<20080614184757.GH5636@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Save/Load environment variable support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,23 +59,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Jun 2008 18:49:38 -0000
+X-List-Received-Date: Sat, 14 Jun 2008 19:03:46 -0000
 
-On Sun, Jun 15, 2008 at 02:29:13AM +0800, Bean wrote:
-> 
-> Hi,
-> 
-> grub_fshelp_map_block is used to map a fs block to the one in journal.
-> grub_fshelp_read is added a few days ago to fix a mapping issue. These
-> two function are only used by journal.
+On Sun, Jun 15, 2008 at 2:47 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Fri, Jun 13, 2008 at 03:07:54PM +0800, Bean wrote:
+>> Hi,
+>>
+>> I separate the save/load environment variable function from my
+>> previous patch on environment block. It contains the command
+>> save_env/load_env/list_env and tool grub-editenv, but without the
+>> kernel patch.
+>> --
+>> Bean
+>
+>>
+>> diff --git a/commands/loadenv.c b/commands/loadenv.c
+>> new file mode 100755
+>> index 0000000..970baf3
+>> --- /dev/null
+>> +++ b/commands/loadenv.c
+>> @@ -0,0 +1,250 @@
+>> +/* loadenv.c - command to load/save environment variable.  */
+>
+> Is this useful as a standalone command?  If we're in a stage in which commands
+> can be executed, the same effect could be archieved with the "." command on
+> a grub.cfg-like formatted file?
+>
+> IIRC you explained that this feature could be useful as the basis for
+> findroot style search, or to override existing variables like "root", "prefix"
+> or "default".  In both cases (if I understood correctly) you want it to be run
+> automaticaly as the init routine for your module.
+>
+> However if your code is small enough, maybe it could replace the existing
+> use of grub_prefix (I commented this on the other mail), thereby reducing
+> kernel size and making it preferable to be part of kernel than a separate
+> module.  Do you think that's possible?
 
-Ah, I think I was confusing it with grub_fshelp_read_file()
+Hi,
+
+Yes, this is a standalone command, it's used to support persistent
+variable. For example, we can archive the result of savedefault using
+the following command:
+
+load_env
+
+menuentry aa {
+  save_env default
+}
+
+load_env loads the environment variable from $prefix/grubenv, and
+save_env save selected variable to it. grubenv contain a environment
+block, so that we can manage it using grub-editenv, just like the
+environment block in the kernel.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+Bean
 
 
