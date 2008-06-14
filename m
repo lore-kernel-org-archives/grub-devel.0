@@ -1,53 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K7N6X-0000Lv-TW
-	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 00:11:05 -0400
+	id 1K7Xxc-0005PF-HM
+	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 11:46:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K7N6V-0000Ke-9S
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 00:11:03 -0400
+	id 1K7XxZ-0005O1-SP
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 11:46:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K7N6U-0000Jn-HJ
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 00:11:02 -0400
-Received: from [199.232.76.173] (port=50638 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K7N6U-0000Je-DR
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 00:11:02 -0400
-Received: from po-out-1718.google.com ([72.14.252.152]:10570)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K7N6T-0003IV-Si
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 00:11:02 -0400
-Received: by po-out-1718.google.com with SMTP id c31so8106137poi.1
-	for <grub-devel@gnu.org>; Fri, 13 Jun 2008 21:11:00 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type:references;
-	bh=lFiCkS3OFjXWyNGhCyP8dURiTc2dCMuyED5+ZbpAb1o=;
-	b=hXR6yrGc2ILF6S/FkHAMSagVbK/Hz54WdRPjODRKAcgYuU75aBnW7XYH4E84cc4Q+n
-	1foMSzR7S41fZ5yVINzEFq/OTyM7LW/fwOLeuHKCdXT5WRYchjtaI+d/9XVjWZ4aIMGW
-	XYVLfblGkWQEuAcYdZu1PI4lK4eHXYpRyhBFQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:references;
-	b=qFb19O3huM7euPtpDNzkoPwivzpwmi9ov09PeyOtNfTKl2wfZhOtjNvhaKbD8T9mAK
-	Xxr018WGMLUQClxQlmWCWSXTRMKrX1y0AGZ7+pQmleQE6piAuBhduECPNvn/aoFCxzD7
-	YiEJ0Wq9Yo4IBkBc8Ed8CdHxM785mD/xX3K6w=
-Received: by 10.110.43.18 with SMTP id q18mr2239510tiq.57.1213416660444;
-	Fri, 13 Jun 2008 21:11:00 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 13 Jun 2008 21:11:00 -0700 (PDT)
-Message-ID: <ca0f59980806132111y1b9b91bvf6ad2ea82eacfa70@mail.gmail.com>
-Date: Sat, 14 Jun 2008 12:11:00 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980806132032s8aedf15o38efdb1d1cdad494@mail.gmail.com>
+	id 1K7XxX-0005MX-TG
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 11:46:33 -0400
+Received: from [199.232.76.173] (port=41544 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K7XxX-0005MQ-Od
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 11:46:31 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:39611)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K7XWc-0004iI-7G
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 11:18:42 -0400
+Received: from aybabtu.com ([69.60.117.155])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <rmh@aybabtu.com>) id 1K7U4f-0007Ao-05
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 07:37:37 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K7U2b-0000hv-AO
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 13:35:30 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K7U47-0001UE-Hk
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 13:37:03 +0200
+Date: Sat, 14 Jun 2008 13:37:03 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080614113703.GA5636@thorin>
+References: <ca0f59980806020841u348a74b7h2455c8af4cc29e75@mail.gmail.com>
+	<ca0f59980806130008j1e64b42em2d383f3b827aabc0@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_16428_3847132.1213416660461"
-References: <ca0f59980806130205g1d54b349o5e110ba6ab57bb13@mail.gmail.com>
-	<1213372559.29669.14.camel@dv>
-	<ca0f59980806131005u7f2c375uf5d536e297598af6@mail.gmail.com>
-	<4852CE60.1060605@isaac.cedarswampstudios.org>
-	<1213389635.22425.11.camel@dv>
-	<ca0f59980806132032s8aedf15o38efdb1d1cdad494@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Some concern about the journal support
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980806130008j1e64b42em2d383f3b827aabc0@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Move ELF program header
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,166 +57,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Jun 2008 04:11:03 -0000
+X-List-Received-Date: Sat, 14 Jun 2008 15:46:34 -0000
 
-------=_Part_16428_3847132.1213416660461
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On Fri, Jun 13, 2008 at 03:08:44PM +0800, Bean wrote:
+> On Mon, Jun 2, 2008 at 11:41 PM, Bean <bean123ch@gmail.com> wrote:
+> > Hi,
+> >
+> > This patch move the elf program header to the beginning, it should
+> > solve the problem with coreboot.
+> >
+> > --
+> > Bean
+> >
+> 
+> Any comment ?
 
-On Sat, Jun 14, 2008 at 11:32 AM, Bean <bean123ch@gmail.com> wrote:
-> On Sat, Jun 14, 2008 at 4:40 AM, Pavel Roskin <proski@gnu.org> wrote:
->> On Fri, 2008-06-13 at 15:45 -0400, Isaac Dupree wrote:
->>> can you send a message when GRUB2 CVS is considered no longer broken for
->>> use with ext3? (so I'll know when is a good time for me to install a
->>> newer version -- since I'm not in a hurry -- or is it a better bet
->>> stability-wise within the next month, to go with a revision from May
->>> instead?)
->>
->> I'm afraid it's not going to work this way.  I can imagine that some
->> fixes will be applied, but it's also possible that they will be
->> incomplete.  That would require further fixes.  I don't think anybody
->> would want to be in the position to announce that ext3 is fixed and then
->> announce the opposite, possibly within hours.
->>
->> The true stability is proven by testing and time.
->
-> Hi,
->
-> You're right, the journal code is not quite stable right now. Perhaps
-> we can use variable journal to control it. By default, it's not set so
-> that journal is disabled. After all, even if the fs is uncleaned, it
-> can still be bootable. If automatic booting fails, users can set
-> journal=1 and retry, if they're lucky, it could work without using fs
-> recover tools.
-
-Hi,
-
-This is the patch.
+I don't have time to check atm, but please make sure it doesn't break
+ieee1275 support.
 
 -- 
-Bean
+Robert Millan
 
-------=_Part_16428_3847132.1213416660461
-Content-Type: text/x-diff; name=e2.diff
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fhfox7ku0
-Content-Disposition: attachment; filename=e2.diff
-
-ZGlmZiAtLWdpdCBhL2ZzL2V4dDIuYyBiL2ZzL2V4dDIuYwppbmRleCAxODRiOTczLi5lMmIxYTZm
-IDEwMDY0NAotLS0gYS9mcy9leHQyLmMKKysrIGIvZnMvZXh0Mi5jCkBAIC01MCw2ICs1MCw3IEBA
-CiAjaW5jbHVkZSA8Z3J1Yi9kbC5oPgogI2luY2x1ZGUgPGdydWIvdHlwZXMuaD4KICNpbmNsdWRl
-IDxncnViL2ZzaGVscC5oPgorI2luY2x1ZGUgPGdydWIvZW52Lmg+CiAKIC8qIExvZzIgc2l6ZSBv
-ZiBleHQyIGJsb2NrIGluIDUxMiBibG9ja3MuICAqLwogI2RlZmluZSBMT0cyX0VYVDJfQkxPQ0tf
-U0laRShkYXRhKQkJCVwKQEAgLTMxOCw3ICszMTksNyBAQCBncnViX2V4dDJfcmVhZF9ibG9jayAo
-Z3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUsIGdydWJfZGlza19hZGRyX3QgZmlsZWJsb2NrKQogICAg
-ICAgYmxrbnIgPSAtMTsKICAgICB9CiAKLSAgcmV0dXJuIGdydWJfZnNoZWxwX21hcF9ibG9jayAo
-ZGF0YS0+am91cm5hbCwgYmxrbnIpOworICByZXR1cm4gYmxrbnI7CiB9CiAKIC8qIFJlYWQgTEVO
-IGJ5dGVzIGZyb20gdGhlIGZpbGUgZGVzY3JpYmVkIGJ5IERBVEEgc3RhcnRpbmcgd2l0aCBieXRl
-CkBAIC0zMjksNyArMzMwLDggQEAgZ3J1Yl9leHQyX3JlYWRfZmlsZSAoZ3J1Yl9mc2hlbHBfbm9k
-ZV90IG5vZGUsCiAJCQkJCXVuc2lnbmVkIG9mZnNldCwgdW5zaWduZWQgbGVuZ3RoKSwKIAkJICAg
-ICBpbnQgcG9zLCBncnViX3NpemVfdCBsZW4sIGNoYXIgKmJ1ZikKIHsKLSAgcmV0dXJuIGdydWJf
-ZnNoZWxwX3JlYWRfZmlsZSAobm9kZS0+ZGF0YS0+ZGlzaywgbm9kZSwgcmVhZF9ob29rLAorICBy
-ZXR1cm4gZ3J1Yl9mc2hlbHBfcmVhZF9qb3VyIChub2RlLT5kYXRhLT5qb3VybmFsLAorCQkJCW5v
-ZGUtPmRhdGEtPmRpc2ssIG5vZGUsIHJlYWRfaG9vaywKIAkJCQlwb3MsIGxlbiwgYnVmLCBncnVi
-X2V4dDJfcmVhZF9ibG9jaywKIAkJCQlub2RlLT5pbm9kZS5zaXplLAogCQkJCUxPRzJfRVhUMl9C
-TE9DS19TSVpFIChub2RlLT5kYXRhKSk7CkBAIC0zODUsOCArMzg3LDYgQEAgZ3J1Yl9leHQzX2dl
-dF9qb3VybmFsIChzdHJ1Y3QgZ3J1Yl9leHQyX2RhdGEgKmRhdGEpCiAgICAgICAgIGJsb2NrID0g
-bG9nLT5maXJzdF9ibG9jazsKICAgICB9CiAKLSAgZGF0YS0+am91cm5hbCA9IDA7Ci0KICAgaWYg
-KCEgKGRhdGEtPnNibG9jay5mZWF0dXJlX2NvbXBhdGliaWxpdHkgJiBFWFQzX0ZFQVRVUkVfQ09N
-UEFUX0hBU19KT1VSTkFMKSkKICAgICByZXR1cm47CiAKQEAgLTU1Myw3ICs1NTMsMTAgQEAgZ3J1
-Yl9leHQyX21vdW50IChncnViX2Rpc2tfdCBkaXNrKQogICAgIGdvdG8gZmFpbDsKICAgCiAgIGRh
-dGEtPmRpc2sgPSBkaXNrOwotICBncnViX2V4dDNfZ2V0X2pvdXJuYWwgKGRhdGEpOworICBkYXRh
-LT5qb3VybmFsID0gMDsKKworICBpZiAoZ3J1Yl9lbnZfZ2V0ICgiam91cm5hbCIpKQorICAgIGdy
-dWJfZXh0M19nZXRfam91cm5hbCAoZGF0YSk7CiAKICAgZGF0YS0+ZGlyb3Blbi5kYXRhID0gZGF0
-YTsKICAgZGF0YS0+ZGlyb3Blbi5pbm8gPSAyOwpkaWZmIC0tZ2l0IGEvZnMvZnNoZWxwLmMgYi9m
-cy9mc2hlbHAuYwppbmRleCAyZmFlMDY1Li4yM2EwMTllIDEwMDY0NAotLS0gYS9mcy9mc2hlbHAu
-YworKysgYi9mcy9mc2hlbHAuYwpAQCAtMjY5LDYgKzI2OSwyMSBAQCBncnViX2ZzaGVscF9yZWFk
-X2ZpbGUgKGdydWJfZGlza190IGRpc2ssIGdydWJfZnNoZWxwX25vZGVfdCBub2RlLAogICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgZ3J1Yl9kaXNr
-X2FkZHJfdCBibG9jayksCiAJCSAgICAgICBncnViX29mZl90IGZpbGVzaXplLCBpbnQgbG9nMmJs
-b2Nrc2l6ZSkKIHsKKyAgcmV0dXJuIGdydWJfZnNoZWxwX3JlYWRfam91ciAoMCwgZGlzaywgbm9k
-ZSwgcmVhZF9ob29rLCBwb3MsIGxlbiwgYnVmLCBnZXRfYmxvY2ssCisgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgIGZpbGVzaXplLCBsb2cyYmxvY2tzaXplKTsKK30KKworZ3J1Yl9zc2l6
-ZV90CitncnViX2ZzaGVscF9yZWFkX2pvdXIgKGdydWJfZnNoZWxwX2pvdXJuYWxfdCBsb2csCisJ
-CSAgICAgICBncnViX2Rpc2tfdCBkaXNrLCBncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSwKKwkJICAg
-ICAgIHZvaWQgTkVTVEVEX0ZVTkNfQVRUUiAoKnJlYWRfaG9vaykgKGdydWJfZGlza19hZGRyX3Qg
-c2VjdG9yLAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICB1bnNpZ25lZCBvZmZzZXQsCisgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHVuc2lnbmVkIGxlbmd0aCksCisJCSAgICAg
-ICBncnViX29mZl90IHBvcywgZ3J1Yl9zaXplX3QgbGVuLCBjaGFyICpidWYsCisJCSAgICAgICBn
-cnViX2Rpc2tfYWRkcl90ICgqZ2V0X2Jsb2NrKSAoZ3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUsCisg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBncnVi
-X2Rpc2tfYWRkcl90IGJsb2NrKSwKKwkJICAgICAgIGdydWJfb2ZmX3QgZmlsZXNpemUsIGludCBs
-b2cyYmxvY2tzaXplKQorewogICBncnViX2Rpc2tfYWRkcl90IGksIGJsb2NrY250OwogICBpbnQg
-YmxvY2tzaXplID0gMSA8PCAobG9nMmJsb2Nrc2l6ZSArIEdSVUJfRElTS19TRUNUT1JfQklUUyk7
-CiAKQEAgLTMxNCw2ICszMjksOCBAQCBncnViX2ZzaGVscF9yZWFkX2ZpbGUgKGdydWJfZGlza190
-IGRpc2ssIGdydWJfZnNoZWxwX25vZGVfdCBub2RlLAogICAgICAgaWYgKGJsa25yKQogCXsKIAkg
-IGRpc2stPnJlYWRfaG9vayA9IHJlYWRfaG9vazsJICAKKwkgIGlmICghIHJlYWRfaG9vaykKKwkg
-ICAgYmxrbnIgPSBncnViX2ZzaGVscF9tYXBfYmxvY2sgKGxvZywgYmxrbnIpOwogCiAJICBncnVi
-X2Rpc2tfcmVhZCAoZGlzaywgYmxrbnIsIHNraXBmaXJzdCwKIAkJCSAgYmxvY2tlbmQsIGJ1Zik7
-CmRpZmYgLS1naXQgYS9mcy9yZWlzZXJmcy5jIGIvZnMvcmVpc2VyZnMuYwppbmRleCA5YTA1OWUz
-Li45NDc1NGFhIDEwMDY0NAotLS0gYS9mcy9yZWlzZXJmcy5jCisrKyBiL2ZzL3JlaXNlcmZzLmMK
-QEAgLTM5LDYgKzM5LDcgQEAKICNpbmNsdWRlIDxncnViL2RsLmg+CiAjaW5jbHVkZSA8Z3J1Yi90
-eXBlcy5oPgogI2luY2x1ZGUgPGdydWIvZnNoZWxwLmg+CisjaW5jbHVkZSA8Z3J1Yi9lbnYuaD4K
-IAogI2RlZmluZSBNSU4oYSwgYikgXAogICAoeyB0eXBlb2YgKGEpIF9hID0gKGEpOyBcCkBAIC02
-OTQsOCArNjk1LDYgQEAgZ3J1Yl9yZWlzZXJmc19nZXRfam91cm5hbCAoc3RydWN0IGdydWJfcmVp
-c2VyZnNfZGF0YSAqZGF0YSkKICAgaW50IGJhc2VfYmxvY2sgPSBncnViX2xlX3RvX2NwdTMyIChk
-YXRhLT5zdXBlcmJsb2NrLmpvdXJuYWxfYmxvY2spOwogICBpbnQgbGFzdF9udW0sIG51bSwgYmxv
-Y2s7CiAKLSAgZGF0YS0+am91cm5hbCA9IDA7Ci0KICAgaWYgKCEgZGF0YS0+c3VwZXJibG9jay5q
-b3VybmFsX2Jsb2NrKQogICAgIHJldHVybjsKIApAQCAtODE5LDcgKzgxOCwxMSBAQCBncnViX3Jl
-aXNlcmZzX21vdW50IChncnViX2Rpc2tfdCBkaXNrKQogICAgICAgZ290byBmYWlsOwogICAgIH0K
-ICAgZGF0YS0+ZGlzayA9IGRpc2s7Ci0gIGdydWJfcmVpc2VyZnNfZ2V0X2pvdXJuYWwgKGRhdGEp
-OworICBkYXRhLT5qb3VybmFsID0gMDsKKworICBpZiAoZ3J1Yl9lbnZfZ2V0ICgiam91cm5hbCIp
-KQorICAgIGdydWJfcmVpc2VyZnNfZ2V0X2pvdXJuYWwgKGRhdGEpOworCiAgIHJldHVybiBkYXRh
-OwogCiAgZmFpbDoKZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi9mc2hlbHAuaCBiL2luY2x1ZGUv
-Z3J1Yi9mc2hlbHAuaAppbmRleCA4NDdmNzhlLi5kYTcwZTRlIDEwMDY0NAotLS0gYS9pbmNsdWRl
-L2dydWIvZnNoZWxwLmgKKysrIGIvaW5jbHVkZS9ncnViL2ZzaGVscC5oCkBAIC0xMDgsNiArMTA4
-LDE3IEBAIEVYUE9SVF9GVU5DKGdydWJfZnNoZWxwX3JlYWRfZmlsZSkgKGdydWJfZGlza190IGRp
-c2ssIGdydWJfZnNoZWxwX25vZGVfdCBub2RlLAogICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGdydWJfZGlza19hZGRyX3Qg
-YmxvY2spLAogCQkJCSAgICBncnViX29mZl90IGZpbGVzaXplLCBpbnQgbG9nMmJsb2Nrc2l6ZSk7
-CiAKK2dydWJfc3NpemVfdAorRVhQT1JUX0ZVTkMoZ3J1Yl9mc2hlbHBfcmVhZF9qb3VyKSAoZ3J1
-Yl9mc2hlbHBfam91cm5hbF90IGxvZywKKwkJCQkgICAgZ3J1Yl9kaXNrX3QgZGlzaywgZ3J1Yl9m
-c2hlbHBfbm9kZV90IG5vZGUsCisJCQkJICAgIHZvaWQgTkVTVEVEX0ZVTkNfQVRUUiAoKnJlYWRf
-aG9vaykgKGdydWJfZGlza19hZGRyX3Qgc2VjdG9yLAorICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgdW5zaWduZWQg
-b2Zmc2V0LAorICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgdW5zaWduZWQgbGVuZ3RoKSwKKwkJCQkgICAgZ3J1Yl9v
-ZmZfdCBwb3MsIGdydWJfc2l6ZV90IGxlbiwgY2hhciAqYnVmLAorCQkJCSAgICBncnViX2Rpc2tf
-YWRkcl90ICgqZ2V0X2Jsb2NrKSAoZ3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUsCisgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-Z3J1Yl9kaXNrX2FkZHJfdCBibG9jayksCisJCQkJICAgIGdydWJfb2ZmX3QgZmlsZXNpemUsIGlu
-dCBsb2cyYmxvY2tzaXplKTsKKwogdW5zaWduZWQgaW50CiBFWFBPUlRfRlVOQyhncnViX2ZzaGVs
-cF9sb2cyYmxrc2l6ZSkgKHVuc2lnbmVkIGludCBibGtzaXplLAogCQkJCSAgICAgIHVuc2lnbmVk
-IGludCAqcG93KTsKZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi1mc3Rlc3QuYyBiL3V0aWwvZ3J1Yi1m
-c3Rlc3QuYwppbmRleCAzODcyZmYxLi5lMjFmYmRiIDEwMDY0NAotLS0gYS91dGlsL2dydWItZnN0
-ZXN0LmMKKysrIGIvdXRpbC9ncnViLWZzdGVzdC5jCkBAIC0zMzEsNiArMzMxLDcgQEAgc3RhdGlj
-IHN0cnVjdCBvcHRpb24gb3B0aW9uc1tdID0gewogICB7Imxlbmd0aCIsIHJlcXVpcmVkX2FyZ3Vt
-ZW50LCAwLCAnbid9LAogICB7ImRlYnVnIiwgcmVxdWlyZWRfYXJndW1lbnQsIDAsICdkJ30sCiAg
-IHsicmF3Iiwgbm9fYXJndW1lbnQsIDAsICdyJ30sCisgIHsiam91cm5hbCIsIG5vX2FyZ3VtZW50
-LCAwLCAnaid9LAogICB7ImxvbmciLCBub19hcmd1bWVudCwgMCwgJ2wnfSwKICAgeyJoZWxwIiwg
-bm9fYXJndW1lbnQsIDAsICdoJ30sCiAgIHsidmVyc2lvbiIsIG5vX2FyZ3VtZW50LCAwLCAnVid9
-LApAQCAtMzYxLDYgKzM2Miw3IEBAIERlYnVnIHRvb2wgZm9yIGZpbGVzeXN0ZW0gZHJpdmVyLlxu
-XAogICAtbiwgLS1sZW5ndGg9TiAgICAgICAgICAgIGhhbmRsZSBOIGJ5dGVzIGluIG91dHB1dCBm
-aWxlXG5cCiAgIC1kLCAtLWRlYnVnPVMgICAgICAgICAgICAgU2V0IGRlYnVnIGVudmlyb25tZW50
-IHZhcmlhYmxlXG5cCiAgIC1yLCAtLXJhdyAgICAgICAgICAgICAgICAgZGlzYWJsZSBhdXRvIGRl
-Y29tcHJlc3Npb25cblwKKyAgLWosIC0tam91cm5hbCAgICAgICAgICAgICBlbmFibGUgam91cm5h
-bCBzdXBwb3J0XG5cCiAgIC1sLCAtLWxvbmcgICAgICAgICAgICAgICAgc2hvdyBsb25nIGRpcmVj
-dG9yeSBsaXN0XG5cCiAgIC1oLCAtLWhlbHAgICAgICAgICAgICAgICAgZGlzcGxheSB0aGlzIG1l
-c3NhZ2UgYW5kIGV4aXRcblwKICAgLVYsIC0tdmVyc2lvbiAgICAgICAgICAgICBwcmludCB2ZXJz
-aW9uIGluZm9ybWF0aW9uIGFuZCBleGl0XG5cCkBAIC0zNzUsNyArMzc3LDcgQEAgaW50CiBtYWlu
-IChpbnQgYXJnYywgY2hhciAqYXJndltdKQogewogICBjaGFyICppbWFnZV9wYXRoLCAqZGVidWdf
-c3RyID0gMDsKLSAgaW50IGNtZCwgaXNfcmF3ID0gMCwgaXNfbG9uZyA9IDA7CisgIGludCBjbWQs
-IGlzX3JhdyA9IDAsIHVzZV9qb3VybmFsID0gMCwgaXNfbG9uZyA9IDA7CiAKICAgcHJvZ25hbWUg
-PSAiZ3J1Yi1mc3Rlc3QiOwogCkBAIC00MDksNiArNDExLDEwIEBAIG1haW4gKGludCBhcmdjLCBj
-aGFyICphcmd2W10pCiAJICAgIGlzX3JhdyA9IDE7CiAJICAgIGJyZWFrOwogCisJICBjYXNlICdq
-JzoKKwkgICAgdXNlX2pvdXJuYWwgPSAxOworCSAgICBicmVhazsKKwogCSAgY2FzZSAnbCc6CiAJ
-ICAgIGlzX2xvbmcgPSAxOwogCSAgICBicmVhazsKQEAgLTUwNiw2ICs1MTIsOSBAQCBtYWluIChp
-bnQgYXJnYywgY2hhciAqYXJndltdKQogICBpZiAoaXNfcmF3KQogICAgIGdydWJfZW52X3NldCAo
-ImZpbGVob29rIiwgIjAiKTsKIAorICBpZiAodXNlX2pvdXJuYWwpCisgICAgZ3J1Yl9lbnZfc2V0
-ICgiam91cm5hbCIsICIxIik7CisKICAgaWYgKGRlYnVnX3N0cikKICAgICBncnViX2Vudl9zZXQg
-KCJkZWJ1ZyIsIGRlYnVnX3N0cik7CiAK
-------=_Part_16428_3847132.1213416660461--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
