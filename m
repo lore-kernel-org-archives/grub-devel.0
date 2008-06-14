@@ -1,54 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K7YS4-00074Z-Qk
-	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 12:18:04 -0400
+	id 1K7YfH-0006X3-Iy
+	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 12:31:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K7YS2-00073g-HE
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 12:18:02 -0400
+	id 1K7YfC-0006Ry-U2
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 12:31:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K7YS1-00073B-DL
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 12:18:02 -0400
-Received: from [199.232.76.173] (port=52091 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K7YS1-00072x-57
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 12:18:01 -0400
-Received: from ti-out-0910.google.com ([209.85.142.189]:22015)
+	id 1K7Yf4-0006Kk-Fq
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 12:31:32 -0400
+Received: from [199.232.76.173] (port=59719 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K7Yf3-0006KD-CU
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 12:31:29 -0400
+Received: from ti-out-0910.google.com ([209.85.142.184]:20794)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K7YRz-0003A5-Vh
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 12:18:00 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1399093tia.10
-	for <grub-devel@gnu.org>; Sat, 14 Jun 2008 09:17:57 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1K7Yf0-0006Gd-1i
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 12:31:27 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1399844tia.10
+	for <grub-devel@gnu.org>; Sat, 14 Jun 2008 09:31:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type
 	:content-transfer-encoding:content-disposition:references;
-	bh=ZyJl+VITsFlouZG9QwEovaCD//aiCYJMZFAlexuTE3M=;
-	b=J9TJpFcLqU9NSCro+6LvLfTV5/8sVv/WNXeVGx5N6E+HfOtxZCbwpnISWZGIExsUtG
-	Xbt8Mv0dYW6b4NsLUdIeOCohhyDtatQAACOggq/S1ywdSFctmx9uHIa0QA8oNyWSm5ri
-	DPnlmwDLdp+kkJnrqje5BQhBA6CsekJXauqPc=
+	bh=9D3H6+qTZ0621PsW3tHiwYLWqQTOddUKIdd4/Cm/Zgc=;
+	b=rlHbl9Odn8uxwsbfz5B1UVAicRpI31E7ipN4JCKDa1K7s1Rw1K7rFHneVSLYCkjGsr
+	k2sZIYhJfcAogkL7B82XEj/TFcZn+/C51wgn5BgSNZ+XZD6OoYDhvtpDBo8fFRH30L2t
+	p3YE3D3w+7JmTadbSZPqoiogW0oZos4b7SaA0=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
 	:references;
-	b=ccWy1Y6szphKMTRjd56nkEcLcLvks/YR39TpXb+Ce4sJwgAylvIdAqR2v5yKKx3U4y
-	pdxksly6UPpNVSorA3RRHZEdNSofXF2EAeUblFHMY+8lpD1LFWDrRapBvVnXNe48gP+J
-	YgFtPEgD6oKi6QUEqKF2PoXrL2ylJAEqhyJ2g=
-Received: by 10.110.28.15 with SMTP id b15mr2787982tib.26.1213460277600;
-	Sat, 14 Jun 2008 09:17:57 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sat, 14 Jun 2008 09:17:57 -0700 (PDT)
-Message-ID: <ca0f59980806140917k53181c54ld00df1847015098d@mail.gmail.com>
-Date: Sun, 15 Jun 2008 00:17:57 +0800
+	b=tnmzGUu+J2kzcnHlsC0QcqldSxHKAiQCXvmdIvNJWfbb0y0Mkvd2g/JGVPfH6ETmHP
+	BPiTeEeAfaVgy7OQtha2wZx3sQLoAxn3fy2hBRo4XtzYuum/h2Ur+rR7LMlfuMZG2Mgp
+	oRFDsMs44qOMiMicWjOMM/gSt26T3vbf4NC6A=
+Received: by 10.110.70.5 with SMTP id s5mr2803121tia.21.1213461083800;
+	Sat, 14 Jun 2008 09:31:23 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Sat, 14 Jun 2008 09:31:23 -0700 (PDT)
+Message-ID: <ca0f59980806140931wbfa825fw39c1e396d0ca5e8d@mail.gmail.com>
+Date: Sun, 15 Jun 2008 00:31:23 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080614114344.GB5636@thorin>
+In-Reply-To: <20080614113703.GA5636@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <ca0f59980806130205g1d54b349o5e110ba6ab57bb13@mail.gmail.com>
-	<1213372559.29669.14.camel@dv>
-	<ca0f59980806131005u7f2c375uf5d536e297598af6@mail.gmail.com>
-	<1213388057.21899.20.camel@dv> <20080614114344.GB5636@thorin>
+References: <ca0f59980806020841u348a74b7h2455c8af4cc29e75@mail.gmail.com>
+	<ca0f59980806130008j1e64b42em2d383f3b827aabc0@mail.gmail.com>
+	<20080614113703.GA5636@thorin>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Some concern about the journal support
+Subject: Re: [PATCH] Move ELF program header
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,51 +60,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Jun 2008 16:18:02 -0000
+X-List-Received-Date: Sat, 14 Jun 2008 16:31:41 -0000
 
-On Sat, Jun 14, 2008 at 7:43 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Fri, Jun 13, 2008 at 04:14:17PM -0400, Pavel Roskin wrote:
+On Sat, Jun 14, 2008 at 7:37 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Fri, Jun 13, 2008 at 03:08:44PM +0800, Bean wrote:
+>> On Mon, Jun 2, 2008 at 11:41 PM, Bean <bean123ch@gmail.com> wrote:
+>> > Hi,
+>> >
+>> > This patch move the elf program header to the beginning, it should
+>> > solve the problem with coreboot.
+>> >
+>> > --
+>> > Bean
+>> >
 >>
->> Your patch should fix the issue with hardcoding block locations, if I
->> understand correctly.
+>> Any comment ?
 >
-> Notice that hardcoding block locations only happens when core.img doesn't
-> fit in the post-mbr area.
->
-> Which is a situation we should try to avoid by making core.img small, which
-> means a smaller ext2.mod also helps ;-)
->
->> I was asking where journal support would be beneficial in userspace at
->> all.  And it has to be asked if journal support is useful at the boot
->> time.
->>
->> We have some code that is hard to get right and hard to test.  Yet it
->> will be run every time an unclean ext3 filesystem is found at the boot
->> time.  What are we gaining?  What is the situation where using the
->> journal is beneficial?  How likely is it to happen?  Is it possible that
->> we may be better off not using the journal?  How likely is that?
->>
->> The standard use of the journal is to make the filesystem consistent
->> after an unclean shutdown without having to run a time-consuming fsck.
->> Since grub is not writing anything to the disk, consistency is not
->> really important.  What's important got grub is reliability and ability
->> to access all files on the filesystem.
->>
->> > btw, the reiserfs driver is a little strange, it don't follow the
->> > normal path of grub_fshelp_read_file, perhaps we just disable the
->> > journal at the moment.
->>
->> My impression is that we need to make journal support experimental and
->> disabled by default for both ext3 and reiserfs.  It should only be
->> enabled by default if there are a good arguments why it's useful and a
->> testsuite to prove that it's reliable.
->
-> How about a separate module?
+> I don't have time to check atm, but please make sure it doesn't break
+> ieee1275 support.
 
 Hi,
 
-It's a good idea, perhaps I can add a journal layer on top of disk to
-do the mapping transparently.
+I test it with olpc and it works. I don't have ppc, would someone check it ?
 
 -- 
 Bean
