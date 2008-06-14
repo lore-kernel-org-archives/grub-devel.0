@@ -1,30 +1,30 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K7aIA-0006C0-Gg
-	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 14:15:58 -0400
+	id 1K7aJE-0006bm-Md
+	for mharc-grub-devel@gnu.org; Sat, 14 Jun 2008 14:17:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K7aI8-0006Bv-Ok
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:15:56 -0400
+	id 1K7aJC-0006bT-Lx
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:17:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K7aI7-0006BX-Bv
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:15:56 -0400
-Received: from [199.232.76.173] (port=38675 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K7aI7-0006BU-9h
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:15:55 -0400
-Received: from aybabtu.com ([69.60.117.155]:41032)
+	id 1K7aJB-0006bG-74
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:17:02 -0400
+Received: from [199.232.76.173] (port=38710 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K7aJB-0006bD-3u
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:17:01 -0400
+Received: from aybabtu.com ([69.60.117.155]:41035)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K7aI7-0006bQ-4W
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:15:55 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K7aJA-0006mK-Rq
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 14:17:01 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K7aG7-0001CA-W2
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 20:13:52 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K7aHB-0001CH-2Y
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 20:14:58 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K7aHl-00068i-OJ
-	for grub-devel@gnu.org; Sat, 14 Jun 2008 20:15:33 +0200
-Date: Sat, 14 Jun 2008 20:15:33 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1K7aIk-00069G-4n
+	for grub-devel@gnu.org; Sat, 14 Jun 2008 20:16:34 +0200
+Date: Sat, 14 Jun 2008 20:16:34 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080614181533.GE5636@thorin>
+Message-ID: <20080614181633.GF5636@thorin>
 References: <1210661039.29440.4.camel@localhost.localdomain>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
@@ -51,19 +51,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Jun 2008 18:15:56 -0000
+X-List-Received-Date: Sat, 14 Jun 2008 18:17:02 -0000
 
 On Tue, May 13, 2008 at 08:43:59AM +0200, Lubomir Rintel wrote:
-> Please run make DISTLIST before commiting, and either commit updated
-> DISTLIST,
+> +	geninitheader.sh geninit.sh genmoddep.awk \
+> +        docs/grub.cfg docs/mdate-sh docs/texinfo.tex"
 
-Sometimes we forget...
-
-> or remove it altogether from CVS?
-
-Can't; Okuji needs it when making releases.
-
-Please go ahead with your fix.
+Inconsistent indentation here :-)
 
 -- 
 Robert Millan
