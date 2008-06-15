@@ -1,54 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K7sup-0000su-8D
-	for mharc-grub-devel@gnu.org; Sun, 15 Jun 2008 10:09:07 -0400
+	id 1K7uwU-0004vS-Jy
+	for mharc-grub-devel@gnu.org; Sun, 15 Jun 2008 12:18:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K7suo-0000sp-88
-	for grub-devel@gnu.org; Sun, 15 Jun 2008 10:09:06 -0400
+	id 1K7uwR-0004tG-Tb
+	for grub-devel@gnu.org; Sun, 15 Jun 2008 12:18:55 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K7sun-0000sd-8j
-	for grub-devel@gnu.org; Sun, 15 Jun 2008 10:09:05 -0400
-Received: from [199.232.76.173] (port=38117 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K7sun-0000sa-6I
-	for grub-devel@gnu.org; Sun, 15 Jun 2008 10:09:05 -0400
-Received: from po-out-1718.google.com ([72.14.252.155]:45759)
+	id 1K7uwN-0004po-3X
+	for grub-devel@gnu.org; Sun, 15 Jun 2008 12:18:55 -0400
+Received: from [199.232.76.173] (port=59184 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K7uwM-0004pf-UB
+	for grub-devel@gnu.org; Sun, 15 Jun 2008 12:18:50 -0400
+Received: from wx-out-0506.google.com ([66.249.82.239]:6179)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K7sum-0004rX-Mo
-	for grub-devel@gnu.org; Sun, 15 Jun 2008 10:09:04 -0400
-Received: by po-out-1718.google.com with SMTP id c31so9300345poi.1
-	for <grub-devel@gnu.org>; Sun, 15 Jun 2008 07:09:03 -0700 (PDT)
+	(envelope-from <kalamatee@gmail.com>) id 1K7uwM-0000WJ-Q3
+	for grub-devel@gnu.org; Sun, 15 Jun 2008 12:18:51 -0400
+Received: by wx-out-0506.google.com with SMTP id h28so2092902wxd.24
+	for <grub-devel@gnu.org>; Sun, 15 Jun 2008 09:18:49 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=iTR0djZNkmlJX/lSJzk6+QUBZQIFCGgiq5spUD7rKV0=;
-	b=URY/N450OGKLPkqZVihwxYCZGpFgzj7O8Xf8oQfQnCmQHV0zeZ+YAF/vN90Kp1r2eF
-	7JkKd2Nk8bRrdsS4lGP9INSx9HjlmzqMZVqJynbQLW7AjmgxZnAwrMkRER1HLeKocCZe
-	A7G0hLd0CosdHWA00WDiH9IUQxy+kSln/sayw=
+	:subject:mime-version:content-type;
+	bh=UY877mkYtw4AR4/D3m4RWnKeNQTv83t5d9zdgkVzkX4=;
+	b=s5G0ACCz0ZHd6KxRSD0hZBvps3G1Upuh/eSkGsugZQDFjWXCseYRdRbwal8jPr4s36
+	WMcp8vbFhYgo6vFFgaCbN8pYQ3ZKiNWFN8C2UNdwmxmbW9wZCVa2Tm+ESywUIrUFXlmj
+	HDkhhcXcm+yxMncybdUsCjnFE24aShERzUPLo=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=UAIu0VvC8/egaC+9hW2hOMf5MmyaKioh+Bw++W1V/k3qW0WEQYO92mwadXl+G3bDcP
-	mIQb7yERsvRXy0Nxgm5uinJw269J/qmeP5gSv3ChmUEjeKjIw2jD5ijTshfAA0msrvZs
-	Dt/B/N9NBdybUOtlbQgr9dTyMzOEHAwQBgHUQ=
-Received: by 10.110.41.17 with SMTP id o17mr3466673tio.18.1213538943084;
-	Sun, 15 Jun 2008 07:09:03 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sun, 15 Jun 2008 07:09:02 -0700 (PDT)
-Message-ID: <ca0f59980806150709w386f9fc7q132aecda13c87bc3@mail.gmail.com>
-Date: Sun, 15 Jun 2008 22:09:02 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080615132552.GA17222@thorin>
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=j6hPIUgzAZ9tjlFBcOy4/3sDY0Y0wG4DP2DAE9UivlEIy/wVdz+mR5wwW7LMimzdIz
+	IYF9InTlg5LO0kF/Q0WpokjP96rTr3i327rmBJJDgYkCFFzOVevZMgX8nEJf3Rf/7YVL
+	h1JBCG8pQHzmYUC0A8Vs2P8r2KY03scGcJLHY=
+Received: by 10.70.111.20 with SMTP id j20mr6393717wxc.8.1213546729488;
+	Sun, 15 Jun 2008 09:18:49 -0700 (PDT)
+Received: by 10.70.117.1 with HTTP; Sun, 15 Jun 2008 09:18:49 -0700 (PDT)
+Message-ID: <5cc84b460806150918r1d24fd43p80853567127faf26@mail.gmail.com>
+Date: Sun, 15 Jun 2008 17:18:49 +0100
+From: Kalamatee <kalamatee@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980806130007u25b35b31l70028fe2c488ca8e@mail.gmail.com>
-	<20080614193028.GB840@thorin>
-	<ca0f59980806141244t6ed39f11x7768c1cbd8105472@mail.gmail.com>
-	<20080615132552.GA17222@thorin>
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_7712_14268254.1213546729549"
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Save/Load environment variable support
+Subject: Allow AFFS on mbr style partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,47 +52,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Jun 2008 14:09:06 -0000
+X-List-Received-Date: Sun, 15 Jun 2008 16:18:56 -0000
 
-On Sun, Jun 15, 2008 at 9:25 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sun, Jun 15, 2008 at 03:44:56AM +0800, Bean wrote:
->> >> +#define grub_strlen  strlen
->> >> +#define grub_strcpy  strcpy
->> >> +#define grub_strchr  strchr
->> >> +#define grub_memcmp  memcmp
->> >> +#define grub_memcpy  memcpy
->> >
->> > Uhm can we avoid this?  The rest of non-util code just calls the grub_*
->> > functions (linking with kern/misc.c in this case).
->>
->> I fount out that if I use grub_*, I end up adding quite a few of extra
->> modules that serve no purpose other than string manipulation. Perhaps
->> we should separate those routines from kern/misc.c ?
->
-> Which modules?  If these functions are part of kernel, they shouldn't be
-> dragging modules in, AFAICT.
+------=_Part_7712_14268254.1213546729549
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Oh, I actually means the files, in kern/misc.c, there is reference to
-other function, which requires other unrelated files to be included.
+Im resubmitting an individual patch by Alain Greppin which was originaly
+provided as part of a much larger patch (and declined for that reason). This
+patch is required for support of the AROS operating system (www.aros.org).
 
->
->> >> +  for (len = GRUB_ENVBLK_MAXLEN - 6; len > 0; len -= 4, pd++)
->> >> +    if (*pd == GRUB_ENVBLK_SIGNATURE)
->> >
->> > I wonder if this would be dangerous when run on files where env block
->> > presence is optional, like core.img (though we can always think about this
->> > later when that option is added).
->>
->> Yes, perhaps we should store a pointer to environment block so that we
->> don't need to scan for it.
->
-> If the env block could have variable length (in core.img, not the filesystem
-> one), then maybe a zero-length block could be embedded unconditionaly.
+ 2008-03-08  Alain Greppin  <al@chilibi.org>
+ * fs/affs.c (grub_sfs_read_extent ): Allow AFFS to be used on MBR style
+partitions.
+Index: fs/affs.c
+===================================================================
+--- fs/affs.c    (revision 27991)
++++ fs/affs.c    (working copy)
+@@ -25,6 +25,7 @@
+ #include <grub/dl.h>
+ #include <grub/types.h>
+ #include <grub/fshelp.h>
++#include <grub/partition.h>
 
-It can have zero length. The len variable is used to count the distant
-to the end of buffer.
+ /* The affs bootblock.  */
+ struct grub_affs_bblock
+@@ -166,6 +167,8 @@
+   struct grub_affs_data *data;
+   grub_uint32_t *rootblock = 0;
+   struct grub_affs_rblock *rblock;
++  grub_uint64_t rdb_blockcount, rdb_reserved;
++  grub_disk_addr_t rblknum;
 
--- 
-Bean
+   int checksum = 0;
+   int checksumr = 0;
+@@ -210,8 +213,16 @@
+   rblock = (struct grub_affs_rblock *) rootblock;
+
+   /* Read the rootblock.  */
+-  grub_disk_read (disk, (disk->total_sectors >> 1) + blocksize, 0,
+-    GRUB_DISK_SECTOR_SIZE * 16, (char *) rootblock);
++  rdb_blockcount = disk->total_sectors;
++  rdb_reserved = 2;
++
++  if (disk->partition)
++    rdb_blockcount = disk->partition->len;
++
++  rblknum = (rdb_blockcount - 1 + rdb_reserved) >> 1;
++
++  grub_disk_read (disk, rblknum, 0,
++                 GRUB_DISK_SECTOR_SIZE * 16, (char *) rootblock);
+   if (grub_errno)
+     goto fail;
+
+@@ -242,7 +253,7 @@
+   data->disk = disk;
+   data->htsize = grub_be_to_cpu32 (rblock->htsize);
+   data->diropen.data = data;
+-  data->diropen.block = (disk->total_sectors >> 1);
++  data->diropen.block = rblknum;
+
+   grub_free (rootblock);
+
+------=_Part_7712_14268254.1213546729549
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<div>Im resubmitting an individual patch by Alain Greppin&nbsp;which was originaly</div>
+<div>provided as part of a much larger patch (and declined for that reason).&nbsp;This</div>
+<div>patch is required for support of the AROS operating system (<a href="http://www.aros.org/">www.aros.org</a>).</div>
+<div>&nbsp;</div>
+<div>
+<div>2008-03-08&nbsp; Alain Greppin&nbsp; &lt;<a href="mailto:al@chilibi.org">al@chilibi.org</a>&gt;</div>
+<div>&nbsp;* fs/affs.c (grub_sfs_read_extent ): Allow AFFS to be used on MBR style partitions.<br></div>
+<div>Index: fs/affs.c<br>===================================================================<br>--- fs/affs.c&nbsp;&nbsp;&nbsp; (revision 27991)<br>+++ fs/affs.c&nbsp;&nbsp;&nbsp; (working copy)<br>@@ -25,6 +25,7 @@<br>&nbsp;#include &lt;grub/dl.h&gt;<br>
+&nbsp;#include &lt;grub/types.h&gt;<br>&nbsp;#include &lt;grub/fshelp.h&gt;<br>+#include &lt;grub/partition.h&gt;<br>&nbsp;<br>&nbsp;/* The affs bootblock.&nbsp; */<br>&nbsp;struct grub_affs_bblock<br>@@ -166,6 +167,8 @@<br>&nbsp;&nbsp; struct grub_affs_data *data;<br>
+&nbsp;&nbsp; grub_uint32_t *rootblock = 0;<br>&nbsp;&nbsp; struct grub_affs_rblock *rblock;<br>+&nbsp; grub_uint64_t rdb_blockcount, rdb_reserved;<br>+&nbsp; grub_disk_addr_t rblknum;<br>&nbsp;<br>&nbsp;&nbsp; int checksum = 0;<br>&nbsp;&nbsp; int checksumr = 0;<br>@@ -210,8 +213,16 @@<br>
+&nbsp;&nbsp; rblock = (struct grub_affs_rblock *) rootblock;<br>&nbsp;<br>&nbsp;&nbsp; /* Read the rootblock.&nbsp; */<br>-&nbsp; grub_disk_read (disk, (disk-&gt;total_sectors &gt;&gt; 1) + blocksize, 0,<br>-&nbsp;&nbsp;&nbsp; GRUB_DISK_SECTOR_SIZE * 16, (char *) rootblock);<br>
++&nbsp; rdb_blockcount = disk-&gt;total_sectors;<br>+&nbsp; rdb_reserved = 2;<br>+<br>+&nbsp; if (disk-&gt;partition)<br>+&nbsp;&nbsp;&nbsp; rdb_blockcount = disk-&gt;partition-&gt;len;<br>+<br>+&nbsp; rblknum = (rdb_blockcount - 1 + rdb_reserved) &gt;&gt; 1;<br>
++<br>+&nbsp; grub_disk_read (disk, rblknum, 0,<br>+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; GRUB_DISK_SECTOR_SIZE * 16, (char *) rootblock);<br>&nbsp;&nbsp; if (grub_errno)<br>&nbsp;&nbsp;&nbsp;&nbsp; goto fail;<br>&nbsp;<br>@@ -242,7 +253,7 @@<br>&nbsp;&nbsp; data-&gt;disk = disk;<br>&nbsp;&nbsp; data-&gt;htsize = grub_be_to_cpu32 (rblock-&gt;htsize);<br>
+&nbsp;&nbsp; data-&gt;diropen.data = data;<br>-&nbsp; data-&gt;diropen.block = (disk-&gt;total_sectors &gt;&gt; 1);<br>+&nbsp; data-&gt;diropen.block = rblknum;<br>&nbsp;<br>&nbsp;&nbsp; grub_free (rootblock);<br>&nbsp;<br></div></div>
+
+------=_Part_7712_14268254.1213546729549--
 
 
