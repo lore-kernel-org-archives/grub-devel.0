@@ -1,48 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K7uzD-0007hW-8L
-	for mharc-grub-devel@gnu.org; Sun, 15 Jun 2008 12:21:47 -0400
+	id 1K7wLV-0005Wk-NE
+	for mharc-grub-devel@gnu.org; Sun, 15 Jun 2008 13:48:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K7uzB-0007gh-QP
-	for grub-devel@gnu.org; Sun, 15 Jun 2008 12:21:45 -0400
+	id 1K7wLT-0005Vr-If
+	for grub-devel@gnu.org; Sun, 15 Jun 2008 13:48:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K7uzA-0007fX-9z
-	for grub-devel@gnu.org; Sun, 15 Jun 2008 12:21:45 -0400
-Received: from [199.232.76.173] (port=59228 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K7uz9-0007fO-Uc
-	for grub-devel@gnu.org; Sun, 15 Jun 2008 12:21:44 -0400
-Received: from wx-out-0506.google.com ([66.249.82.237]:7034)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <kalamatee@gmail.com>) id 1K7uz9-0000yg-QS
-	for grub-devel@gnu.org; Sun, 15 Jun 2008 12:21:43 -0400
-Received: by wx-out-0506.google.com with SMTP id h28so2093190wxd.24
-	for <grub-devel@gnu.org>; Sun, 15 Jun 2008 09:21:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type:references;
-	bh=/nAShwMYE0Yo6mVdnD6SV/9KJ4NVbMYL8G1uZzAhOXE=;
-	b=U94LVWPYykKo9ImDAzC9HcNYtJ6TtoPDp6vqmCRj4v+vGebltWWgrJIpD86ONdordx
-	RWQ3PNdihAuxMkI0S7tKkU4ALz5e9LhqN42d1ZOgGmhQ7s8XLer4eCmjx1UHqt/6Uljl
-	AFtIApRq2n1o6iAtf8WSZBUbI8U6Q+ejTb4u4=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:references;
-	b=H8o1t5UTYo7sJjqhT7uAWBs9r3XhGpPyDGA/9qy5Mpm1PBYnBCRCyG856uoYPByrOQ
-	F1qIpRhGMDSSD5lt+bsP7YdWQjQKcGi5UgBa5HV82rr/APK0Mhl3QYfsD2NnD0an4SOz
-	InKmxPpWqnqGF84R4Ev/va7oQlyT9znpKQF/Y=
-Received: by 10.70.102.9 with SMTP id z9mr6350771wxb.68.1213546902770;
-	Sun, 15 Jun 2008 09:21:42 -0700 (PDT)
-Received: by 10.70.117.1 with HTTP; Sun, 15 Jun 2008 09:21:42 -0700 (PDT)
-Message-ID: <5cc84b460806150921y398f845hcf22204ae7d2a55b@mail.gmail.com>
-Date: Sun, 15 Jun 2008 17:21:42 +0100
-From: Kalamatee <kalamatee@gmail.com>
+	id 1K7wLR-0005Vf-67
+	for grub-devel@gnu.org; Sun, 15 Jun 2008 13:48:50 -0400
+Received: from [199.232.76.173] (port=37508 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K7wLR-0005Vc-1J
+	for grub-devel@gnu.org; Sun, 15 Jun 2008 13:48:49 -0400
+Received: from aybabtu.com ([69.60.117.155]:52108)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K7wLR-0006Uo-0b
+	for grub-devel@gnu.org; Sun, 15 Jun 2008 13:48:49 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K7wJE-00079M-PW
+	for grub-devel@gnu.org; Sun, 15 Jun 2008 19:46:33 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K7wKx-0000vP-IS
+	for grub-devel@gnu.org; Sun, 15 Jun 2008 19:48:19 +0200
+Date: Sun, 15 Jun 2008 19:48:19 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-In-Reply-To: <5cc84b460806150918r1d24fd43p80853567127faf26@mail.gmail.com>
+Message-ID: <20080615174819.GA3506@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; 
-	boundary="----=_Part_7718_26651878.1213546902749"
-References: <5cc84b460806150918r1d24fd43p80853567127faf26@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Allow AFFS on mbr style partitions
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [RFC] split floppy support off biosdisk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,46 +49,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Jun 2008 16:21:46 -0000
+X-List-Received-Date: Sun, 15 Jun 2008 17:48:51 -0000
 
-------=_Part_7718_26651878.1213546902749
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
-2008/6/15 Kalamatee kalamatee@gmail.com:
+Floppy support seems to be a constant source of trouble because it's the
+only disk type that can't be probed for reliably without causing unacceptable
+delays on some systems.
 
->
->  2008-03-08  Alain Greppin  <al@chilibi.org>
->  * fs/affs.c (grub_sfs_read_extent ): Allow AFFS to be used on MBR style
-> partitions.
->
+How would you think about splitting it off biosdisk into a separate module?
 
-that should read ..
+This will probably add some code redundancy, but it also saves a small
+space in the typical core.img, which is a good trade-off IMHO.
 
- 2008-03-08  Alain Greppin  <al@chilibi.org>
- * fs/affs.c (grub_affs_mount): Allow AFFS to be used on MBR style
-partitions.
+-- 
+Robert Millan
 
-------=_Part_7718_26651878.1213546902749
-Content-Type: text/html; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-<br>
-<div class="gmail_quote">2008/6/15 Kalamatee <a href="mailto:kalamatee@gmail.com">kalamatee@gmail.com</a>:<br>
-<blockquote class="gmail_quote" style="PADDING-LEFT: 1ex; MARGIN: 0px 0px 0px 0.8ex; BORDER-LEFT: #ccc 1px solid">
-<div>&nbsp;</div>
-<div>
-<div>2008-03-08&nbsp; Alain Greppin&nbsp; &lt;<a href="mailto:al@chilibi.org" target="_blank">al@chilibi.org</a>&gt;</div>
-<div>&nbsp;* fs/affs.c (grub_sfs_read_extent ): Allow AFFS to be used on MBR style partitions.<br></div></div></blockquote>
-<div>&nbsp;</div>
-<div>that should read ..</div>
-<div>&nbsp;</div>
-<div>
-<div>2008-03-08&nbsp; Alain Greppin&nbsp; &lt;<a href="mailto:al@chilibi.org" target="_blank">al@chilibi.org</a>&gt;</div>
-<div>&nbsp;* fs/affs.c (grub_affs_mount): Allow AFFS to be used on MBR style partitions.<br></div></div></div>
-
-------=_Part_7718_26651878.1213546902749--
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
