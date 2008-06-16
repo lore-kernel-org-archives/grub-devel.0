@@ -1,57 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8JyV-00053w-0p
-	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 15:02:43 -0400
+	id 1K8M0D-0001pU-7B
+	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 17:12:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8JyS-00051q-SU
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 15:02:40 -0400
+	id 1K8M0B-0001pP-Da
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 17:12:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8JyP-00050S-8e
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 15:02:40 -0400
-Received: from [199.232.76.173] (port=39372 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8JyO-00050K-RR
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 15:02:36 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:24319)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K8JyO-0002V4-5A
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 15:02:36 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1690689tia.10
-	for <grub-devel@gnu.org>; Mon, 16 Jun 2008 12:02:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=YfpOXNsWLAai4yk7ws8Zhd3ukwWG+qmo/CuiuYNjBn0=;
-	b=e0dtjHlIbGALJT08e0TMOgC7et/T2CF63UHFAFvTCwJNsxMznYrf2Jak6V/8mXLSeQ
-	OdKUWhFjIMewgOr71DB0TE3p6667Dbnk/1Wr0TX0XJBDi/VcQh6LLO1mu9IVmCr6Bpp6
-	XZDKMV0UU+TQYPsEUqU2GHlb5XzSEXYLaeej8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=hRa7RiQ0Fk6WZQVJhsqugS1HE30Whm+SKYKeA7EJwNqhf06r9ZleeT98p59d2UIWGl
-	uS+zzA5v27z2gxeBiGS6j6/WiGRxEi4Yo3PU8ghez3PZdVHOlq/G/GRMXdpgyg3iUlTb
-	Z46sH+hv+QiDo2hc3WvyntEX2rI455MCvHRvs=
-Received: by 10.110.16.13 with SMTP id 13mr4535431tip.24.1213642954050;
-	Mon, 16 Jun 2008 12:02:34 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Mon, 16 Jun 2008 12:02:34 -0700 (PDT)
-Message-ID: <ca0f59980806161202w5135ad3bhb4bbfe8d6bb9b7e8@mail.gmail.com>
-Date: Tue, 17 Jun 2008 03:02:34 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1213579668.24272.1.camel@dv>
+	id 1K8M09-0001ot-NG
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 17:12:34 -0400
+Received: from [199.232.76.173] (port=33484 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8M09-0001oq-Av
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 17:12:33 -0400
+Received: from aybabtu.com ([69.60.117.155]:45197)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K8M08-0004T7-Mw
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 17:12:32 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K8Lxv-00033n-B1
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 23:10:15 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1K8Lzk-0001c5-NQ
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 23:12:08 +0200
+Date: Mon, 16 Jun 2008 23:12:08 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080616211208.GA6108@thorin>
+References: <20080615174819.GA3506@thorin> <1213576320.12833.3.camel@dv>
+	<ca0f59980806152330l4345be3eu9ba33609e81c3e3b@mail.gmail.com>
+	<20080616091535.GA17206@thorin>
+	<ca0f59980806160403m3ac170b9u10df79138fdadb72@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <ca0f59980806130205g1d54b349o5e110ba6ab57bb13@mail.gmail.com>
-	<1213372559.29669.14.camel@dv>
-	<ca0f59980806131005u7f2c375uf5d536e297598af6@mail.gmail.com>
-	<1213388057.21899.20.camel@dv> <20080614114344.GB5636@thorin>
-	<ca0f59980806140917k53181c54ld00df1847015098d@mail.gmail.com>
-	<ca0f59980806141032y354f48d2o4aab4655285b2157@mail.gmail.com>
-	<1213579668.24272.1.camel@dv>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Some concern about the journal support
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980806160403m3ac170b9u10df79138fdadb72@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [RFC] split floppy support off biosdisk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,20 +54,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Jun 2008 19:02:41 -0000
+X-List-Received-Date: Mon, 16 Jun 2008 21:12:35 -0000
 
-On Mon, Jun 16, 2008 at 9:27 AM, Pavel Roskin <proski@gnu.org> wrote:
-> On Sun, 2008-06-15 at 01:32 +0800, Bean wrote:
->
->> This patch revert ext2 and reiserfs driver to pre journal state. The
->> new journal support would be in a separate module and provide a
->> transparent mapping layer for the fs driver.
->
-> Sounds good to me.
+On Mon, Jun 16, 2008 at 07:03:50PM +0800, Bean wrote:
+> On Mon, Jun 16, 2008 at 5:15 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> > On Mon, Jun 16, 2008 at 02:30:38PM +0800, Bean wrote:
+> >>
+> >> The fd and hd device share many code, separating them is not a good
+> >> idea.
+> >
+> > If code duplication is a problem, we could link the same code staticaly for
+> > each module.  Size of biosdisk module is an issue, because it's always used
+> > in core.img, but size of floppy module isn't, because it's never needed for
+> > bootstrap.
+> >
+> >> Perhaps what we need is a way to optionally disable the floppy
+> >> device, for example, with a variable such as no_floppy.
+> >
+> > But that makes biosdisk bigger, not smaller :-(
+> 
+> Hi,
+> 
+> Is size really that important ? I think even if you split the module,
+> it would only save very little space, which doesn't matter in the big
+> picture, unless you have a situation where the current size is very
+> closed to the upper limit.
 
-Committed.
+No, not really..  I think I'm being overzealous.  I'll see about using
+that variable.
+
+> In that case, I suggest more dramatic
+> action, like replacing lzo with a strong compression algorithm, like
+> lzma, which would save a few thousand bytes.
+
+I recall this being discussed before.  Possibly this would make the
+decompressor bigger, too.  Did you check the trade-off is good?
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
