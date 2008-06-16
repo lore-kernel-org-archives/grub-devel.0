@@ -1,54 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8FeK-0004k7-LY
-	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 10:25:36 -0400
+	id 1K8FmK-0000Eo-3y
+	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 10:33:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8FeI-0004iu-LD
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:25:34 -0400
+	id 1K8FmI-0000ES-Ir
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:33:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8FeF-0004gs-9L
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:25:34 -0400
-Received: from [199.232.76.173] (port=60652 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8FeF-0004gp-32
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:25:31 -0400
-Received: from ti-out-0910.google.com ([209.85.142.187]:55178)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K8FeE-0006F0-1H
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:25:30 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1660329tia.10
-	for <grub-devel@gnu.org>; Mon, 16 Jun 2008 07:25:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=IEmEoEGiyuNJh+JJ+RSNqguaFTts9w0nlM5EXIo5kIo=;
-	b=RrVwqX026EreZ7TeOVrCwn3qZt0uDdtRcyrPpsPtJqyIFYllAD7FvXRt3Jcy+Lnzhh
-	Katu97kiVo+Lcmmjtyc+vm3sDThfJx6WE84z2NoJZANn0838qqqE0w6qHeJZpeTIHuxw
-	8kXctYd/fjmp0uXgJaHJrWVP+uV/mX1TSnjAU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=Z7Regru8MFSgpQFozGEyBE7gWgusua8zA3tcla/E+vWjUchRTVerMNe3+bV8sB10bY
-	H3HiNXyLh8ReGaAzbpr+BfIod6QqhVgr/51vgGh95U2ea3XX/ysAj8t2R3b7JfAVoldV
-	j13RChYtrukRGAHxDJ/E5eJ1LlyZl1WqSCLNg=
-Received: by 10.110.46.14 with SMTP id t14mr4348541tit.28.1213626327876;
-	Mon, 16 Jun 2008 07:25:27 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Mon, 16 Jun 2008 07:25:27 -0700 (PDT)
-Message-ID: <ca0f59980806160725w641afa7cpecd1f428ef1840dc@mail.gmail.com>
-Date: Mon, 16 Jun 2008 22:25:27 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1213594807.5323.8.camel@dv>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+	id 1K8FmG-0000EG-F1
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:33:49 -0400
+Received: from [199.232.76.173] (port=49910 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8FmG-0000ED-8G
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:33:48 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:61366)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K8FmF-0007Xn-2R
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:33:47 -0400
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 16 Jun 2008 10:33:45 -0400
+Received: from static-72-92-88-10.phlapa.fios.verizon.net
+	(static-72-92-88-10.phlapa.fios.verizon.net [72.92.88.10]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Mon, 16 Jun 2008
+	10:33:45 -0400
+Message-ID: <20080616103345.z8afx71pssscs4oo-cebfxv@webmail.spamcop.net>
+Date: Mon, 16 Jun 2008 10:33:45 -0400
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>, Bean <bean123ch@gmail.com>
 References: <ca0f59980806020841u348a74b7h2455c8af4cc29e75@mail.gmail.com>
 	<ca0f59980806130008j1e64b42em2d383f3b827aabc0@mail.gmail.com>
 	<20080614113703.GA5636@thorin>
 	<ca0f59980806140931wbfa825fw39c1e396d0ca5e8d@mail.gmail.com>
 	<1213594807.5323.8.camel@dv>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+	<ca0f59980806160725w641afa7cpecd1f428ef1840dc@mail.gmail.com>
+In-Reply-To: <ca0f59980806160725w641afa7cpecd1f428ef1840dc@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
+Content-Transfer-Encoding: 7bit
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: 
 Subject: Re: [PATCH] Move ELF program header
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -62,31 +55,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Jun 2008 14:25:34 -0000
+X-List-Received-Date: Mon, 16 Jun 2008 14:33:50 -0000
 
-On Mon, Jun 16, 2008 at 1:40 PM, Pavel Roskin <proski@gnu.org> wrote:
-> On Sun, 2008-06-15 at 00:31 +0800, Bean wrote:
->
->> I test it with olpc and it works. I don't have ppc, would someone check it ?
->
-> I could make CVS GRUB compile on PowerPC after removing floating point
-> code, but I could not get the rescue image to boot in qemu, with or
-> without the patch.  I know that it worked before (it would show "out of
-> memory" due to Open Hack'Ware limitations, but at least the GRUB code
-> was loaded and running).
->
-> I'm afraid I won't be able to spend any more time on the PowerPC port.
-> If anyone cares, they would need to fix a lot of stuff.
+Quoting Bean <bean123ch@gmail.com>:
 
-Hi,
+> I see, you're using qemu to test ppc, maybe I can try it some time. Is
+> the emulation good, how close to the real hardware ?
 
-I see, you're using qemu to test ppc, maybe I can try it some time. Is
-the emulation good, how close to the real hardware ?
+qemu uses so called Open Hack'Ware, which doesn't have proper terminal  
+support for the menu and doesn't report available memory in the way  
+GRUB expects.  The later causes "out of memory" messages, but it can  
+be worked around in GRUB by hardcoding memory size.
 
-btw, do you remember which version works ? We can track down the
-problem from there.
+> btw, do you remember which version works ? We can track down the
+> problem from there.
+
+It was working when grub-mkrescue was added for PowerPC.  According to  
+the logs, that's January 31, 2008.
+
+It looks like my G3 PowerMac died yesterday and won't turn on anymore.  
+  The same thing happened to my G4 PowerMac several months ago.  So, I  
+guess qemu remains the only option for me.
 
 -- 
-Bean
+Regards,
+Pavel Roskin
 
 
