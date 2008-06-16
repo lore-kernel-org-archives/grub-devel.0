@@ -1,51 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8CVA-0007yX-KN
-	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 07:03:56 -0400
+	id 1K8Cl1-0004dB-Va
+	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 07:20:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8CV8-0007xf-Qt
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 07:03:54 -0400
+	id 1K8Ckz-0004bq-NU
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 07:20:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8CV7-0007vi-Cm
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 07:03:54 -0400
-Received: from [199.232.76.173] (port=49366 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8CV7-0007va-1G
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 07:03:53 -0400
-Received: from ti-out-0910.google.com ([209.85.142.191]:18492)
+	id 1K8Ckx-0004bb-EV
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 07:20:16 -0400
+Received: from [199.232.76.173] (port=47208 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8Ckx-0004bY-5e
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 07:20:15 -0400
+Received: from an-out-0708.google.com ([209.85.132.250]:32731)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K8CV6-000736-It
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 07:03:52 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1632556tia.10
-	for <grub-devel@gnu.org>; Mon, 16 Jun 2008 04:03:50 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1K8Ckw-000138-Vj
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 07:20:15 -0400
+Received: by an-out-0708.google.com with SMTP id c38so956730ana.84
+	for <grub-devel@gnu.org>; Mon, 16 Jun 2008 04:20:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=tgjR2kzCqX/3qjEzE6P2MF59/fvhPzHLz+iiPLXQSwQ=;
-	b=tIZ31gVq65KICaRXsv2nlR670PBx0NxIvn5WvRG4MwRiNqGn/YYvyD+KfvvfkyMgGa
-	hQDSHrIEAebaJo5tUetDo8wDVR7vJ8qrHuXY2RLywFUdhMde/8K/C+PxusrBIC6f6qVR
-	ZmiiQRIFKe3S3Sb496PJXuLqvOVOq4fN39cNM=
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=vjiNFt5dJdWkMtxOpVgLu/y7cOa3EAZKxN7Yvreh+So=;
+	b=F4gbZmFZsohQMRfZNd5yGiDoxH8HcD/pFW+oFJS/g2nCOfPzX18OcLZgTgqRH8EEu3
+	n7zBXZMdPzlVmyoETeZv8eK4/3ts2elNSW8ITrtc4HcCfsRUpzSEzJhgYDL1YMtpsE3Q
+	IcvvoiE/HYqvTbmhmQOiwmf0Ya71g6PPW8pz4=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=aQtNqKj8B80hTPimy4xN/6ADFhCwju3KgYvXaJY40PCyGjRag7zjoJQkXSd/MBsSwM
-	z+k6pRZo/BgWbnU5TfjPN0E4z+YjZ5cwoAJJ+eEmFP9a0t4mby6DvcoVzCotQmEfgczC
-	y6iRMNmjF3G4xP8ES5lf7bqWbLXMf4a8porHw=
-Received: by 10.110.92.8 with SMTP id p8mr4267617tib.9.1213614230426;
-	Mon, 16 Jun 2008 04:03:50 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Mon, 16 Jun 2008 04:03:50 -0700 (PDT)
-Message-ID: <ca0f59980806160403m3ac170b9u10df79138fdadb72@mail.gmail.com>
-Date: Mon, 16 Jun 2008 19:03:50 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080616091535.GA17206@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=UAhZVKGdg7OS0ufp0eZUbUzNryGGDZYJTUQbhNSMEx88pMQ05mbNA7G45RW4Os5ZzG
+	im26iDhxcqXzi9rlP76swaA0GTp1ihkVxMGviNTDztQE1CERUH9WKVAXIXGLxCwNrkyw
+	oJxw7/uxgJrGC2iTUc3vySxN2L061IiEA5M0I=
+Received: by 10.100.208.6 with SMTP id f6mr8225763ang.126.1213615207169;
+	Mon, 16 Jun 2008 04:20:07 -0700 (PDT)
+Received: from ?192.168.1.101? ( [213.37.137.93])
+	by mx.google.com with ESMTPS id b37sm9341893ana.33.2008.06.16.04.20.05
+	(version=SSLv3 cipher=RC4-MD5); Mon, 16 Jun 2008 04:20:06 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <ca0f59980806160403m3ac170b9u10df79138fdadb72@mail.gmail.com>
 References: <20080615174819.GA3506@thorin> <1213576320.12833.3.camel@dv>
 	<ca0f59980806152330l4345be3eu9ba33609e81c3e3b@mail.gmail.com>
 	<20080616091535.GA17206@thorin>
+	<ca0f59980806160403m3ac170b9u10df79138fdadb72@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-tl9Is1GIjvZZ6JWurEsl"
+Date: Mon, 16 Jun 2008 13:20:27 +0200
+Message-Id: <1213615227.6330.3.camel@localhost>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: [RFC] split floppy support off biosdisk
 X-BeenThere: grub-devel@gnu.org
@@ -60,34 +62,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Jun 2008 11:03:55 -0000
+X-List-Received-Date: Mon, 16 Jun 2008 11:20:17 -0000
 
-On Mon, Jun 16, 2008 at 5:15 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Mon, Jun 16, 2008 at 02:30:38PM +0800, Bean wrote:
->>
->> The fd and hd device share many code, separating them is not a good
->> idea.
->
-> If code duplication is a problem, we could link the same code staticaly for
-> each module.  Size of biosdisk module is an issue, because it's always used
-> in core.img, but size of floppy module isn't, because it's never needed for
-> bootstrap.
->
->> Perhaps what we need is a way to optionally disable the floppy
->> device, for example, with a variable such as no_floppy.
->
-> But that makes biosdisk bigger, not smaller :-(
 
-Hi,
+--=-tl9Is1GIjvZZ6JWurEsl
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Is size really that important ? I think even if you split the module,
-it would only save very little space, which doesn't matter in the big
-picture, unless you have a situation where the current size is very
-closed to the upper limit. In that case, I suggest more dramatic
-action, like replacing lzo with a strong compression algorithm, like
-lzma, which would save a few thousand bytes.
+El lun, 16-06-2008 a las 19:03 +0800, Bean escribi=C3=B3:
+> In that case, I suggest more dramatic
+> action, like replacing lzo with a strong compression algorithm, like
+> lzma, which would save a few thousand bytes.
+>=20
+Hmm.. that could be done without too much fuss (except the part of
+implementing the decompressor in assembly for each platform...), but
+we'd probably need to test both the change of size in the decompressor
+code and the gains in compression. Since lzma is quite complex, the
+substitution might not pay off...
 
--- 
-Bean
+--=-tl9Is1GIjvZZ6JWurEsl
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
+	digitalmente
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
+
+iQIVAwUASFZMe6Sl+Fbdeo72AQJJ7xAAh8gxp3FsZg01Pjbv0DFFfB571OQfYUbF
+m872wga3MXlmtpMKBqBvUANSwduzPWYtoD4Jxuo3gs2FQQgouB1PVncrIFLGa9pP
+A4JkS6fUwwGGiFwU9LKudT/zf/HoNWE4SU+ojTwRzu5J4dsmMqgNQ4bmKDPs5CV5
+4gfLO5mNyhTlEBK+pfiTRoOA1OrxN0GAeupAKEm7Xe4yan5gF4HszzGGiuBGkThl
+2DjcpCANLDvvrAyC1iemRi/jRJsIMX0RUmztgdvuODPoxa3vAcszEg2I2twfNsDv
+CRSNdkc/3mzDh1Zevub65PcJNihFCNMPyIkAlgQrTiFZJQcztUB5ezRwKxCLj8by
+i+7DyxpGxdq2cW0xGy0Yh2JqsqfqAlcL1jYnFFlzbpfkFRFvTnWBQ4ZJNAP2cOtC
+mlcbsuuQ8bChLPksZXUC3H3wY474Lraa5gBPD5zWhZqr417wEnFfFFzYDqkD8Lmb
+ZDfsWcwHt0eoiX8eYxppKzd+pRygC3be59q6GjfH6I4oxtT0cU1W+AhaeEr/G255
+8MYAKYhuPiO5Ze5U8wXvQxnrouCt7p59/Bh7ke7/Nq1WI0KNUbN7sELZ7XiaP8yI
+tN3IXMjeht0AOyowBM8oE+g8Z1PUaVjV+J0Atz8Hmr9A2Vl5XRdJGKvB0Iq97RaE
+V6sGczepovk=
+=d7zU
+-----END PGP SIGNATURE-----
+
+--=-tl9Is1GIjvZZ6JWurEsl--
+
 
 
