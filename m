@@ -1,36 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8FmK-0000Eo-3y
-	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 10:33:52 -0400
+	id 1K8Fr3-0002Cy-Nu
+	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 10:38:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8FmI-0000ES-Ir
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:33:50 -0400
+	id 1K8Fr1-0002B0-HL
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:38:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8FmG-0000EG-F1
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:33:49 -0400
-Received: from [199.232.76.173] (port=49910 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8FmG-0000ED-8G
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:33:48 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:61366)
+	id 1K8Fr0-00029x-LC
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:38:42 -0400
+Received: from [199.232.76.173] (port=45079 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8Fqz-00029f-UM
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:38:42 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:9330)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K8FmF-0007Xn-2R
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:33:47 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K8Fqz-0008Sc-IY
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:38:41 -0400
 Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 16 Jun 2008 10:33:45 -0400
+	by c60.cesmail.net with ESMTP; 16 Jun 2008 10:38:41 -0400
 Received: from static-72-92-88-10.phlapa.fios.verizon.net
 	(static-72-92-88-10.phlapa.fios.verizon.net [72.92.88.10]) by
 	webmail.spamcop.net (Horde MIME library) with HTTP; Mon, 16 Jun 2008
-	10:33:45 -0400
-Message-ID: <20080616103345.z8afx71pssscs4oo-cebfxv@webmail.spamcop.net>
-Date: Mon, 16 Jun 2008 10:33:45 -0400
+	10:38:40 -0400
+Message-ID: <20080616103840.ggmr36husw448ws0-cebfxv@webmail.spamcop.net>
+Date: Mon, 16 Jun 2008 10:38:40 -0400
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>, Bean <bean123ch@gmail.com>
-References: <ca0f59980806020841u348a74b7h2455c8af4cc29e75@mail.gmail.com>
-	<ca0f59980806130008j1e64b42em2d383f3b827aabc0@mail.gmail.com>
-	<20080614113703.GA5636@thorin>
-	<ca0f59980806140931wbfa825fw39c1e396d0ca5e8d@mail.gmail.com>
-	<1213594807.5323.8.camel@dv>
-	<ca0f59980806160725w641afa7cpecd1f428ef1840dc@mail.gmail.com>
-In-Reply-To: <ca0f59980806160725w641afa7cpecd1f428ef1840dc@mail.gmail.com>
+References: <20080615174819.GA3506@thorin> <1213576320.12833.3.camel@dv>
+	<ca0f59980806152330l4345be3eu9ba33609e81c3e3b@mail.gmail.com>
+	<20080616091535.GA17206@thorin>
+	<ca0f59980806160403m3ac170b9u10df79138fdadb72@mail.gmail.com>
+	<1213615227.6330.3.camel@localhost>
+	<ca0f59980806160447h7875e703qb59902b1d05789ee@mail.gmail.com>
+	<1213618146.6330.6.camel@localhost> <1213621614.11521.16.camel@dv>
+	<ca0f59980806160706y3d9f531bh610453fe8102ace0@mail.gmail.com>
+In-Reply-To: <ca0f59980806160706y3d9f531bh610453fe8102ace0@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain;
 	charset=ISO-8859-1;
@@ -42,7 +44,7 @@ User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Cc: 
-Subject: Re: [PATCH] Move ELF program header
+Subject: Re: [RFC] split floppy support off biosdisk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,27 +57,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Jun 2008 14:33:50 -0000
+X-List-Received-Date: Mon, 16 Jun 2008 14:38:44 -0000
 
 Quoting Bean <bean123ch@gmail.com>:
 
-> I see, you're using qemu to test ppc, maybe I can try it some time. Is
-> the emulation good, how close to the real hardware ?
+> On Mon, Jun 16, 2008 at 9:06 PM, Pavel Roskin <proski@gnu.org> wrote:
+>> No, it was uncompressed.  GRUB 0.97 doesn't use LZO compression.
+>
+> Yes, grub 0.97 don't use lzo, but I use external lzo tool to get the
+> result. It illustrates the result of lzo and lzma  algorithm on an
+> uncompressed file.
 
-qemu uses so called Open Hack'Ware, which doesn't have proper terminal  
-support for the menu and doesn't report available memory in the way  
-GRUB expects.  The later causes "out of memory" messages, but it can  
-be worked around in GRUB by hardcoding memory size.
+I know all that.
 
-> btw, do you remember which version works ? We can track down the
-> problem from there.
+>> Anyway, we need to check savings on the GRUB 2 core image, which is much
+>> shorter than stage2, and factor out the decompressor size.  My gut
+>> feeling is that block sorting algorithms like lzma and bzip2 would be an
+>> overkill, and even switching to gzip would be only marginally useful.
+>
+> core.img is already compressed using lzo, so lzma's effect is not
+> apparent, but if we use lzma as the primary compressor, the saving
+> would be more significant.
 
-It was working when grub-mkrescue was added for PowerPC.  According to  
-the logs, that's January 31, 2008.
+I realize it.
 
-It looks like my G3 PowerMac died yesterday and won't turn on anymore.  
-  The same thing happened to my G4 PowerMac several months ago.  So, I  
-guess qemu remains the only option for me.
+Still, uncompressed core.img would be shorter than stage2 from GRUB 1,  
+as a lot of code it modularized.
 
 -- 
 Regards,
