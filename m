@@ -1,50 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8Fr3-0002Cy-Nu
-	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 10:38:45 -0400
+	id 1K8JyV-00053w-0p
+	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 15:02:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8Fr1-0002B0-HL
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:38:43 -0400
+	id 1K8JyS-00051q-SU
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 15:02:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8Fr0-00029x-LC
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:38:42 -0400
-Received: from [199.232.76.173] (port=45079 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8Fqz-00029f-UM
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:38:42 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:9330)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K8Fqz-0008Sc-IY
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 10:38:41 -0400
-Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 16 Jun 2008 10:38:41 -0400
-Received: from static-72-92-88-10.phlapa.fios.verizon.net
-	(static-72-92-88-10.phlapa.fios.verizon.net [72.92.88.10]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Mon, 16 Jun 2008
-	10:38:40 -0400
-Message-ID: <20080616103840.ggmr36husw448ws0-cebfxv@webmail.spamcop.net>
-Date: Mon, 16 Jun 2008 10:38:40 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, Bean <bean123ch@gmail.com>
-References: <20080615174819.GA3506@thorin> <1213576320.12833.3.camel@dv>
-	<ca0f59980806152330l4345be3eu9ba33609e81c3e3b@mail.gmail.com>
-	<20080616091535.GA17206@thorin>
-	<ca0f59980806160403m3ac170b9u10df79138fdadb72@mail.gmail.com>
-	<1213615227.6330.3.camel@localhost>
-	<ca0f59980806160447h7875e703qb59902b1d05789ee@mail.gmail.com>
-	<1213618146.6330.6.camel@localhost> <1213621614.11521.16.camel@dv>
-	<ca0f59980806160706y3d9f531bh610453fe8102ace0@mail.gmail.com>
-In-Reply-To: <ca0f59980806160706y3d9f531bh610453fe8102ace0@mail.gmail.com>
+	id 1K8JyP-00050S-8e
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 15:02:40 -0400
+Received: from [199.232.76.173] (port=39372 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8JyO-00050K-RR
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 15:02:36 -0400
+Received: from ti-out-0910.google.com ([209.85.142.185]:24319)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1K8JyO-0002V4-5A
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 15:02:36 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1690689tia.10
+	for <grub-devel@gnu.org>; Mon, 16 Jun 2008 12:02:34 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=YfpOXNsWLAai4yk7ws8Zhd3ukwWG+qmo/CuiuYNjBn0=;
+	b=e0dtjHlIbGALJT08e0TMOgC7et/T2CF63UHFAFvTCwJNsxMznYrf2Jak6V/8mXLSeQ
+	OdKUWhFjIMewgOr71DB0TE3p6667Dbnk/1Wr0TX0XJBDi/VcQh6LLO1mu9IVmCr6Bpp6
+	XZDKMV0UU+TQYPsEUqU2GHlb5XzSEXYLaeej8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=hRa7RiQ0Fk6WZQVJhsqugS1HE30Whm+SKYKeA7EJwNqhf06r9ZleeT98p59d2UIWGl
+	uS+zzA5v27z2gxeBiGS6j6/WiGRxEi4Yo3PU8ghez3PZdVHOlq/G/GRMXdpgyg3iUlTb
+	Z46sH+hv+QiDo2hc3WvyntEX2rI455MCvHRvs=
+Received: by 10.110.16.13 with SMTP id 13mr4535431tip.24.1213642954050;
+	Mon, 16 Jun 2008 12:02:34 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Mon, 16 Jun 2008 12:02:34 -0700 (PDT)
+Message-ID: <ca0f59980806161202w5135ad3bhb4bbfe8d6bb9b7e8@mail.gmail.com>
+Date: Tue, 17 Jun 2008 03:02:34 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1213579668.24272.1.camel@dv>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
-Content-Disposition: inline
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: 
-Subject: Re: [RFC] split floppy support off biosdisk
+Content-Disposition: inline
+References: <ca0f59980806130205g1d54b349o5e110ba6ab57bb13@mail.gmail.com>
+	<1213372559.29669.14.camel@dv>
+	<ca0f59980806131005u7f2c375uf5d536e297598af6@mail.gmail.com>
+	<1213388057.21899.20.camel@dv> <20080614114344.GB5636@thorin>
+	<ca0f59980806140917k53181c54ld00df1847015098d@mail.gmail.com>
+	<ca0f59980806141032y354f48d2o4aab4655285b2157@mail.gmail.com>
+	<1213579668.24272.1.camel@dv>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Some concern about the journal support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -57,35 +64,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Jun 2008 14:38:44 -0000
+X-List-Received-Date: Mon, 16 Jun 2008 19:02:41 -0000
 
-Quoting Bean <bean123ch@gmail.com>:
-
-> On Mon, Jun 16, 2008 at 9:06 PM, Pavel Roskin <proski@gnu.org> wrote:
->> No, it was uncompressed.  GRUB 0.97 doesn't use LZO compression.
+On Mon, Jun 16, 2008 at 9:27 AM, Pavel Roskin <proski@gnu.org> wrote:
+> On Sun, 2008-06-15 at 01:32 +0800, Bean wrote:
 >
-> Yes, grub 0.97 don't use lzo, but I use external lzo tool to get the
-> result. It illustrates the result of lzo and lzma  algorithm on an
-> uncompressed file.
-
-I know all that.
-
->> Anyway, we need to check savings on the GRUB 2 core image, which is much
->> shorter than stage2, and factor out the decompressor size.  My gut
->> feeling is that block sorting algorithms like lzma and bzip2 would be an
->> overkill, and even switching to gzip would be only marginally useful.
+>> This patch revert ext2 and reiserfs driver to pre journal state. The
+>> new journal support would be in a separate module and provide a
+>> transparent mapping layer for the fs driver.
 >
-> core.img is already compressed using lzo, so lzma's effect is not
-> apparent, but if we use lzma as the primary compressor, the saving
-> would be more significant.
+> Sounds good to me.
 
-I realize it.
-
-Still, uncompressed core.img would be shorter than stage2 from GRUB 1,  
-as a lot of code it modularized.
+Committed.
 
 -- 
-Regards,
-Pavel Roskin
+Bean
 
 
