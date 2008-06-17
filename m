@@ -1,44 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8etX-00081u-1v
-	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 13:22:59 -0400
+	id 1K8evK-0008Mi-3V
+	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 13:24:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8etV-000815-Cf
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:22:57 -0400
+	id 1K8evF-0008LJ-TE
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:24:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8etS-000806-Bf
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:22:56 -0400
-Received: from [199.232.76.173] (port=43935 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8etS-000800-5S
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:22:54 -0400
-Received: from mail.windriver.com ([147.11.1.11]:43813 helo=mail.wrs.com)
+	id 1K8evE-0008L5-EY
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:24:45 -0400
+Received: from [199.232.76.173] (port=43972 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8evE-0008Ky-7K
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:24:44 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186]:12690)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <daveh@dholloway.com>) id 1K8etR-0002wB-R8
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:22:54 -0400
-Received: from ALA-MAIL03.corp.ad.wrs.com (ala-mail03 [147.11.57.144])
-	by mail.wrs.com (8.13.6/8.13.6) with ESMTP id m5HHMSHA023115;
-	Tue, 17 Jun 2008 10:22:29 -0700 (PDT)
-Received: from ala-mail06.corp.ad.wrs.com ([147.11.57.147]) by
-	ALA-MAIL03.corp.ad.wrs.com with Microsoft SMTPSVC(6.0.3790.1830); 
-	Tue, 17 Jun 2008 10:22:27 -0700
-Received: from [192.168.114.110] ([192.168.114.110]) by
-	ala-mail06.corp.ad.wrs.com with Microsoft SMTPSVC(6.0.3790.1830); 
-	Tue, 17 Jun 2008 10:22:28 -0700
-Message-ID: <4857F2D3.1080703@dholloway.com>
-Date: Tue, 17 Jun 2008 10:22:27 -0700
-From: David Holloway <daveh@dholloway.com>
-User-Agent: Thunderbird 1.5.0.14 (Windows/20071210)
+	(envelope-from <bean123ch@gmail.com>) id 1K8evD-0003Bw-PE
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:24:44 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1871897tia.10
+	for <grub-devel@gnu.org>; Tue, 17 Jun 2008 10:24:42 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=yM3kz7ds15JOJ8CDqno3jGvF45IqYTUw3heRSItwTNE=;
+	b=B1W6VlmD2Idss/NdLAx1mzHu/MY6hDuqMJRz47oF0hbQkSLRWiTR4xmos7eBpycGlV
+	tByi7N6e50lpF/C0UxrpGwd3FPB0mUfKhx3Szx9ChdOkc/Epymn+FLfnyDiEJetan3hF
+	28m0q9W4jbFTI+hr86LWSyOvQiuV7aD7ThvZs=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=Maili5KmCXiL9eLOXCGu9MhEvu+1wv+ZVA/U9W/O2f4ci+CwNli7vQ1kwjWdFzR4Wu
+	742x7Tb82+Bp4yCmWUMjmV5ylC/B12Icdt38qK5kQskMIaMSrz0J6rt/6Cud1Eo/VkoV
+	5SGoRhYIgG+8uxEs6bkfQqdhPlWXrize0KePQ=
+Received: by 10.110.46.3 with SMTP id t3mr5589231tit.30.1213723482152;
+	Tue, 17 Jun 2008 10:24:42 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 17 Jun 2008 10:24:42 -0700 (PDT)
+Message-ID: <ca0f59980806171024s10427206iebda0edcc22e7165@mail.gmail.com>
+Date: Wed, 18 Jun 2008 01:24:42 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1213723080.20084.6.camel@dv>
 MIME-Version: 1.0
-To: daveh@dholloway.com
-References: <200806170307.m5H37DjU073382@shoebox.dholloway.com>
-	<48576165.1000002@dholloway.com> <48577CA8.5000604@dholloway.com>
-In-Reply-To: <48577CA8.5000604@dholloway.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-OriginalArrivalTime: 17 Jun 2008 17:22:28.0185 (UTC)
-	FILETIME=[B77C5C90:01C8D09E]
-X-detected-kernel: by monty-python.gnu.org: Solaris 9
-Cc: grub-devel@gnu.org
-Subject: Re: grub EFI "too little memory"
+Content-Disposition: inline
+References: <ca0f59980806020841u348a74b7h2455c8af4cc29e75@mail.gmail.com>
+	<ca0f59980806160725w641afa7cpecd1f428ef1840dc@mail.gmail.com>
+	<20080616103345.z8afx71pssscs4oo-cebfxv@webmail.spamcop.net>
+	<ca0f59980806170721t61ce9ceep3c262efe2d693250@mail.gmail.com>
+	<20080617151708.GA7284@thorin> <1213716735.11567.6.camel@dv>
+	<ca0f59980806170847r7785ea44qb98945a595a63de@mail.gmail.com>
+	<1213718105.11567.26.camel@dv>
+	<ca0f59980806170902m212eedebv281ce25550990745@mail.gmail.com>
+	<1213723080.20084.6.camel@dv>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Move ELF program header
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,48 +66,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jun 2008 17:22:57 -0000
+X-List-Received-Date: Tue, 17 Jun 2008 17:24:46 -0000
 
+On Wed, Jun 18, 2008 at 1:18 AM, Pavel Roskin <proski@gnu.org> wrote:
+> On Wed, 2008-06-18 at 00:02 +0800, Bean wrote:
+>> >> Are you using the native compiler, or cross compile from i386 ? It
+>> >> could have some effect.
+>> >
+>> > I'm compiling natively on PowerPC.
+>>
+>> It could be an endian problem. Check the elf header, see if the fields are ok.
 >
-> On Tue, Jun 17, 2008 at 3:01 PM, David Holloway <address@hidden> wrote:
-> >/ Intended for Robert Millan, et. al./
-> >
-> >/ I have an Intel 1U server board that fails with the current version of grub/
-> >/ with the message "too little memory", as in line 312 of CVS version 1.4 of/
-> >/ grub2/kern/efi/mm.c/
-> >/ The board is described here:/
-> >/ http://www.intel.com/design/telecom/products/cbp/ipserver/9979/overview.htm/
-> >
-> >/ I added some debug and I think "required_pages" at line 312 has a value of/
-> >/ 1MB (256 pages), consistent with MIN_HEAP./
-> >/ mmap from the EFI shell reports just 38 pages of LoaderData and just 196/
-> >/ pages of LoaderCode./
-> >
-> >/ It's my intention to bone up on EFI, but I'm not there yet./
-> >
-> >/ The question: does just 38 pages of LoaderData make sense in this/
-> >/ implemetation? is MIN_HEAP too large or does this EFI implementation provide/
-> >/ too little memory to be practical?/
+> That's the headers, I don't see anything wrong.  The sections are
+> missing, but it has always been like that.  The version is current from
+> CVS.
 >
-> Hi,
+> $ ./grub-mkimage -o grub.img -d . *.mod
+> $ objdump -x grub.img
 >
-> I think this problem is caused by memory map. In new machine, the
-> memory map is quite large, the default value in mm.c is too low for
-> the whole map. You can change the value of
+> grub.img:     file format elf32-powerpc
+> grub.img
+> architecture: powerpc:common, flags 0x00000102:
+> EXEC_P, D_PAGED
+> start address 0x00010000
 >
-> #define MEMORY_MAP_SIZE 0x1000
+> Program Header:
+>    LOAD off    0x000000c0 vaddr 0x00010000 paddr 0x00010000 align 2**4
+>         filesz 0x0000bf04 memsz 0x000133a8 flags rwx
+>    LOAD off    0x0000bfc4 vaddr 0x100000b4 paddr 0x100000b4 align 2**2
+>         filesz 0x00000024 memsz 0x00000024 flags r--
+>    NOTE off    0x0000bfc4 vaddr 0x100000b4 paddr 0x100000b4 align 2**2
+>         filesz 0x00000024 memsz 0x00000024 flags r--
+>   STACK off    0x00000000 vaddr 0x00000000 paddr 0x00000000 align 2**2
+>         filesz 0x00000000 memsz 0x00000000 flags rwx
+>    LOAD off    0x0000bfe8 vaddr 0x10009000 paddr 0x10009000 align 2**2
+>         filesz 0x00052104 memsz 0x00052104 flags rwx
 >
-> and retry again. For example, with my macbook, I need to set this
-> value to 0x4000.
->   
+> Sections:
+> Idx Name          Size      VMA       LMA       File off  Algn
+> SYMBOL TABLE:
+> no symbols
+>
+>
+> The image loads, complains about "cursor-on", shows "Welcome to GRUB"
+> and the prompt.  "lsmod" shows an empty list.
 
-Exactly on target.  Then we need a more robust and permanent solution I 
-think right?
+Hi,
 
-How about asking with 0 sized buffer first knowing it will fail then 
-asking with a rounded-up buffer the 2nd time.
-I can coded it, but I can't check it in of course.
+You can also add some printf in kern/elf.c to see if grub can parse it
+properly, for example, grub_elf_check_header is a common place where
+problem occurs.
 
-
+-- 
+Bean
 
 
