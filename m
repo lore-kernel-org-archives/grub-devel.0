@@ -1,48 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8QXZ-0006MH-Gr
-	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 22:03:21 -0400
+	id 1K8REE-0002KV-Km
+	for mharc-grub-devel@gnu.org; Mon, 16 Jun 2008 22:47:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8QXY-0006KQ-4U
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 22:03:20 -0400
+	id 1K8REC-0002JZ-QC
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 22:47:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8QXX-0006Jc-LO
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 22:03:19 -0400
-Received: from [199.232.76.173] (port=41723 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8QXX-0006JV-IO
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 22:03:19 -0400
-Received: from ag-out-0708.google.com ([72.14.246.242]:22790)
+	id 1K8REA-0002J3-Rf
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 22:47:24 -0400
+Received: from [199.232.76.173] (port=51334 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8REA-0002J0-Mm
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 22:47:22 -0400
+Received: from ik-out-1112.google.com ([66.249.90.181]:25702)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K8QXX-0000lG-6X
-	for grub-devel@gnu.org; Mon, 16 Jun 2008 22:03:19 -0400
-Received: by ag-out-0708.google.com with SMTP id 31so26922agc.10
-	for <grub-devel@gnu.org>; Mon, 16 Jun 2008 19:03:18 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1K8REA-0005wX-BA
+	for grub-devel@gnu.org; Mon, 16 Jun 2008 22:47:22 -0400
+Received: by ik-out-1112.google.com with SMTP id c21so4391031ika.2
+	for <grub-devel@gnu.org>; Mon, 16 Jun 2008 19:47:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=Uqkn0lGTrmNUpHUWL4RaR1ekgwZi4oEno+i4bzdyf3E=;
-	b=sbEBOrJosvE7fkrjg/iuhGTthftZ9D0SmlQj9bUBDW6TByxkpmpZSczof/N1nHHJNI
-	0wZ+solkVv3xMZZaBTrKZQzN6nJvgPnpRsPtwoU7Yu8IDjdKXZeBGNVKjoCvUozVyhjU
-	lS9YgPk7UgaoBNJD1w6eAzCGodOU80cmLoBqk=
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=wA1xR+vlqOW5Zk6bbht9UypMg8P8CjA6XQgMBGQoteg=;
+	b=eJHrlbKZQ0IpgVbBUz7SaHJQJ2G+7DuBGioDsdOgmgHVwGVx9GCoVWdUwVXVpJKtD+
+	ty0VEFIFZzSLtcsVw7mPi0iFXqsBQgCRmUEnAz0tdqmRL3id2eS0nyetFOSXQu4qeRAt
+	RgDzJbnUSGOaeHMx8zDHYLXubY+5PWKug1cxU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=FonCKRxPeP0IZiVIbEWCjQ1sUf15aYKh9qvDl1ztIbpJtGL21Dxw72lS4lI5iEG+Xp
-	p++Yg5WiFvbBHfFCbGk65Ur4mS/hgQBAr/ge310OD2bFRRGLzBuACg5I9QoTfxgHF0vB
-	63BZB9x4A9FsvMoa9MaTARnUOSXEYY4bk3GMw=
-Received: by 10.110.70.5 with SMTP id s5mr4925801tia.21.1213668195428;
-	Mon, 16 Jun 2008 19:03:15 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Mon, 16 Jun 2008 19:03:15 -0700 (PDT)
-Message-ID: <ca0f59980806161903y63a30b6m7e56da1fd367bfb3@mail.gmail.com>
-Date: Tue, 17 Jun 2008 10:03:15 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080616213116.GC6108@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=g0PATEnxuaLi8bdlbNi2GILD/rWjMzO/EG79pd1X+1n6aMFPwvk2SYRwI7bDwX3OWB
+	+r43iNvSUFphQlxW7raXxOiSKxHRkzqOtr54/AtDJgNQSkoIkVxwkdltg66xSMypDNuN
+	JrbYAUj1IEEI6mFLbKGARfCc7sPX3YmY617Cc=
+Received: by 10.210.47.7 with SMTP id u7mr6905267ebu.147.1213670840943;
+	Mon, 16 Jun 2008 19:47:20 -0700 (PDT)
+Received: from ?192.168.1.101? ( [213.37.137.93])
+	by mx.google.com with ESMTPS id c24sm9747176ika.4.2008.06.16.19.47.19
+	(version=SSLv3 cipher=RC4-MD5); Mon, 16 Jun 2008 19:47:19 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <ca0f59980806161903y63a30b6m7e56da1fd367bfb3@mail.gmail.com>
 References: <20080615174819.GA3506@thorin> <1213576320.12833.3.camel@dv>
 	<ca0f59980806152330l4345be3eu9ba33609e81c3e3b@mail.gmail.com>
 	<20080616091535.GA17206@thorin>
@@ -52,6 +46,14 @@ References: <20080615174819.GA3506@thorin> <1213576320.12833.3.camel@dv>
 	<1213618146.6330.6.camel@localhost>
 	<ca0f59980806160537k2f0f9171je3c70250f255b811@mail.gmail.com>
 	<20080616213116.GC6108@thorin>
+	<ca0f59980806161903y63a30b6m7e56da1fd367bfb3@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-affn5FFfwjagA+Jixk7C"
+Date: Tue, 17 Jun 2008 04:47:49 +0200
+Message-Id: <1213670869.6330.12.camel@localhost>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: [RFC] split floppy support off biosdisk
 X-BeenThere: grub-devel@gnu.org
@@ -66,95 +68,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jun 2008 02:03:20 -0000
+X-List-Received-Date: Tue, 17 Jun 2008 02:47:25 -0000
 
-On Tue, Jun 17, 2008 at 5:31 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Mon, Jun 16, 2008 at 08:37:43PM +0800, Bean wrote:
->>
->> But do we really need those space ?
->
-> The typical use case where space is a PITA is boot an LVM system without a
-> separate /boot partition.  There we don't have the ressort of using a
-> blocklist (which is already bad), so embedding core.img is mandatory, but
-> at the same time, we have to load lvm.mod in (possibly raid.mod as well),
-> and then you see where I'm going...
->
-> For example, with current CVS:
->
-> $ ./grub-mkimage -d . biosdisk pc ext2 lvm -o /tmp/core.img && du -b /tmp/core.img
-> 30511   /tmp/core.img
->
-> $ ./grub-mkimage -d . biosdisk pc ext2 lvm raid -o /tmp/core.img && du -b /tmp/core.img
-> 32940   /tmp/core.img
->
-> The first is close to the limit (32256 B) and the second surpasses it, so
-> boot from LVM on RAID with DOS label and ext2 is a use case we can't support
-> right now.
 
-I run some tests on the your situation:
+--=-affn5FFfwjagA+Jixk7C
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Current CVS:
+El mar, 17-06-2008 a las 10:03 +0800, Bean escribi=C3=B3:
+> The decompresser is about 2K, we should also exclude the uncompressed
+> part at the beginning of kernel, but there is still plenty room left.
+The problem is not just the decompresser size itself, but how much
+memory it uses. LZO is pretty special (though not unique) in that its
+requisites in that area are very low; as low as just the source and
+destination buffers. With LZMA (and other algorithms) we would need
+intermediate buffers and other memory-consuming things like dictionaries
+and such. I'm neither a compression expert nor an assembly guru, but the
+tradeoff might not be up to the task.
 
-/grub-mkimage -d . biosdisk pc ext2 lvm raid -o c1.img && du -b c1.img
-32735   c1.img
+--=-affn5FFfwjagA+Jixk7C
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
+	digitalmente
 
-Then I comment out the lzo compression in grub-mkimage with this patch:
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
 
-diff --git a/util/i386/pc/grub-mkimage.c b/util/i386/pc/grub-mkimage.c
-index 189ec4e..cb069ec 100644
---- a/util/i386/pc/grub-mkimage.c
-+++ b/util/i386/pc/grub-mkimage.c
-@@ -59,9 +59,11 @@ compress_kernel (char *kernel_img, size_t kernel_size,
-   *core_img = xmalloc (kernel_size + kernel_size / 64 + 16 + 3);
-   wrkmem = xmalloc (LZO1X_999_MEM_COMPRESS);
+iQIVAwUASFcl1KSl+Fbdeo72AQIJfA/8CzAzXDFFy9aKc9QoGZDfh3O+HGH/dc4i
+RHbxd5FAfq7/yom2Sy/OvLmUqMYCg+5xiNEhvW/9SaBfDLmMNGMPWech4E4rl9m4
+7Okl9ZuHLTRvQwZ1JgFrpnXpfL/mvDYLFBiUQKTHdsrEFoV+gvxoiD4oNLnkVuG7
+nQGT0s1lHVIvETDcMjO0FCpD9uXAJ/Irk++JsBhwuUNDuXuT/yXhBbolXcT2PJ7Q
+Y0ed0m/qym867Jz6pUm9/vG/AF7d35ZqgNv+GiHro/Cj6f1cmgCEDkon5up/x3Gs
+UyVShd8Z9NoLBAFmr0c40GpKVmcQtxGwJvoo8U95NTZRgknEG3pd6R5zp5AYyNWQ
+Oq6mEtoZNPMKkhxOr4VNGVkiAux+pvsiIOHoY+FLICOto45jrRSh0t60NsR/Yq8k
+lsTERfrPVSc4187iS4zz1Oe1fCTXdUhErBcrdGifoMEohb4i7Qw/VMVdqkUTjSzq
+FF/CZEcAiSIDc3Ah7fT0op0TK2WeAKwzg3LDTkUgY7Xktydn6BYWEeRgcqImecA7
+S5mmPas/Xuzw9k3kG1nG9F3+E0MObMU74GCgz3VS8Vxyi/SCfDh7mue+5nMVUzMX
+sdCo2gtVbKoAlXSEFvt420jd0NSnosWINzB7n7fumcR58CFfPwmZYOYwgJSPYzp+
+SXGRjwCCTpk=
+=se00
+-----END PGP SIGNATURE-----
 
--  memcpy (*core_img, kernel_img, GRUB_KERNEL_MACHINE_RAW_SIZE);
-+  //memcpy (*core_img, kernel_img, GRUB_KERNEL_MACHINE_RAW_SIZE);
-+  memcpy (*core_img, kernel_img, kernel_size);
+--=-affn5FFfwjagA+Jixk7C--
 
-   grub_util_info ("compressing the core image");
-+/*
-   if (lzo1x_999_compress ((const lzo_byte *) (kernel_img
- 					      + GRUB_KERNEL_MACHINE_RAW_SIZE),
- 			  kernel_size - GRUB_KERNEL_MACHINE_RAW_SIZE,
-@@ -70,10 +72,12 @@ compress_kernel (char *kernel_img, size_t kernel_size,
- 			  &size, wrkmem)
-       != LZO_E_OK)
-     grub_util_error ("cannot compress the kernel image");
--
-+*/
-   free (wrkmem);
-
--  *core_size = (size_t) size + GRUB_KERNEL_MACHINE_RAW_SIZE;
-+  //*core_size = (size_t) size + GRUB_KERNEL_MACHINE_RAW_SIZE;
-+
-+  *core_size = kernel_size;
- }
-
- static void
-
-/grub-mkimage -d . biosdisk pc ext2 lvm raid -o c2.img && du -b c2.img
-55572   c2.img
-
-Finally, I use lzma to compress it:
-
-lzma c2.img && du -b c2.img.lzma
-26737   c2.img.lzma
-
-The decompresser is about 2K, we should also exclude the uncompressed
-part at the beginning of kernel, but there is still plenty room left.
-
->
->> I think lzo is working fine, we
->> should avoid switching unless there is a good reason to do so.
->
-> ISTR Okuji didn't like it;  can't remember why.
-
-He is concerned about compression ratio, but doesn't mind in the end:
-
-http://lists.gnu.org/archive/html/grub-devel/2007-12/msg00120.html
-
--- 
-Bean
 
 
