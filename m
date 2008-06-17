@@ -1,39 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8iBa-0006yy-Qg
-	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 16:53:50 -0400
+	id 1K8iPg-0007jA-MQ
+	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 17:08:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8iBZ-0006yd-GQ
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 16:53:49 -0400
+	id 1K8iPb-0007eF-CJ
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 17:08:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8iBX-0006y5-VH
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 16:53:49 -0400
-Received: from [199.232.76.173] (port=51071 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8iBX-0006xx-Ou
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 16:53:47 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:11336)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K8iBX-0002Ew-21
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 16:53:47 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 17 Jun 2008 16:53:46 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id D3FE3619058
-	for <grub-devel@gnu.org>; Tue, 17 Jun 2008 16:53:45 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080617203710.GA31785@thorin>
-References: <20080617104448.2b43f109@gibibit.com>
-	<20080617203710.GA31785@thorin>
-Content-Type: text/plain
-Date: Tue, 17 Jun 2008 16:53:44 -0400
-Message-Id: <1213736024.32234.16.camel@dv>
+	id 1K8iPW-0007Xg-4r
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 17:08:14 -0400
+Received: from [199.232.76.173] (port=32882 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8iPU-0007X9-J1
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 17:08:12 -0400
+Received: from gateway13.websitewelcome.com ([67.18.137.85]:58273)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1K8hxw-0002aR-T4
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 16:39:45 -0400
+Received: (qmail 10296 invoked from network); 17 Jun 2008 20:43:20 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway13.websitewelcome.com with SMTP; 17 Jun 2008 20:43:20 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:34951
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1K8hxp-0005aG-Gk
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 15:39:37 -0500
+Date: Tue, 17 Jun 2008 13:39:10 -0700
+From: Colin D Bennett <colin@gibibit.com>
+To: grub-devel@gnu.org
+Message-ID: <20080617133910.6858ac56@gibibit.com>
+In-Reply-To: <1213731972.31285.13.camel@dv>
+References: <20080617105123.6547c227@gibibit.com>
+	<1213731972.31285.13.camel@dv>
+X-Mailer: Claws Mail 3.4.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Tidy up 'make' output
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Fix grub-install to use prefix for modules dir
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,35 +53,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jun 2008 20:53:49 -0000
+X-List-Received-Date: Tue, 17 Jun 2008 21:08:22 -0000
 
-On Tue, 2008-06-17 at 22:37 +0200, Robert Millan wrote:
+On Tue, 17 Jun 2008 15:46:12 -0400
+Pavel Roskin <proski@gnu.org> wrote:
 
-> I don't like the idea of hiding information this way.
+> On Tue, 2008-06-17 at 10:51 -0700, Colin D Bennett wrote:
+> > I fixed ``grub-install`` so it can function when installed
+> > to a prefix other than ``/usr/local``.  This simply meant adding
+> > 
+> >   --directory="${pkglibdir}
+> > 
+> > to the command line arguments for grub_mkimage.
+> 
+> The default is GRUB_LIBDIR, which is set to pkglibdir at the compile
+> time.  Your patch would have no effect if anything is compiled and
+> installed properly.
 
-If something fails, "make V=1" can be used to find the command.
 
-> If the goal is to
-> catch warnings, I think -Werror can do a much better job (and catching
-> errors shouldn't be a problem unless you're using make -j or -k).
+Ok, I tried it again with current GRUB CVS and it works.  I was working
+with a CVS version from a couple of weeks ago; maybe the problem was
+related to that.
 
-Even with -j and -k, rerunning make would show the error at the end.
+Anyway, it sounds like my patch is unnecessary, so you can ignore it
+now.
 
-But -Werror would not help for linker warnings and whatever else some
-utility may want to tell users.  Also, projects that use -Werror often
-find the build fail because a new, stricter compiler finds warnings in
-headers of older libraries.
-
-Also, using -Werror would put pressure on developers to fix warnings in
-a provisional way rather than address the real issue. 
-
-The GRUB build is especially noisy.  It's hard to say what's being
-generated at the given time without looking very closely.  Shorter
-output could possibly help improve the build system, because it would be
-clear where the build is spending most of the time.
-
--- 
 Regards,
-Pavel Roskin
+Colin
 
 
