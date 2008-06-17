@@ -1,59 +1,59 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8evK-0008Mi-3V
-	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 13:24:50 -0400
+	id 1K8f62-0003qS-EE
+	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 13:35:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8evF-0008LJ-TE
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:24:45 -0400
+	id 1K8f60-0003oM-EF
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:35:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8evE-0008L5-EY
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:24:45 -0400
-Received: from [199.232.76.173] (port=43972 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8evE-0008Ky-7K
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:24:44 -0400
-Received: from ti-out-0910.google.com ([209.85.142.186]:12690)
+	id 1K8f5y-0003mQ-Ue
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:35:52 -0400
+Received: from [199.232.76.173] (port=35609 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8f5y-0003m8-CS
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:35:50 -0400
+Received: from ti-out-0910.google.com ([209.85.142.190]:7919)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K8evD-0003Bw-PE
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:24:44 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1871897tia.10
-	for <grub-devel@gnu.org>; Tue, 17 Jun 2008 10:24:42 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1K8f5x-0005Ag-Sp
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 13:35:50 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1873227tia.10
+	for <grub-devel@gnu.org>; Tue, 17 Jun 2008 10:35:47 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type
 	:content-transfer-encoding:content-disposition:references;
-	bh=yM3kz7ds15JOJ8CDqno3jGvF45IqYTUw3heRSItwTNE=;
-	b=B1W6VlmD2Idss/NdLAx1mzHu/MY6hDuqMJRz47oF0hbQkSLRWiTR4xmos7eBpycGlV
-	tByi7N6e50lpF/C0UxrpGwd3FPB0mUfKhx3Szx9ChdOkc/Epymn+FLfnyDiEJetan3hF
-	28m0q9W4jbFTI+hr86LWSyOvQiuV7aD7ThvZs=
+	bh=pahKqqvhc2K7KYvcJiYzgLgiuWnshD1hpfTl1YSdH0k=;
+	b=kY7t1Ck32wjeWJ7/ZJrDWBs4wMxd6wYCHOI+JAzvL/gUTs6CIyMPgKtL1/RSMiJY4z
+	aTil8+8vwdumMKmKBCe1Wr8pVrW96r9PNRzZdR3RwLco/rFk7kmYsV4d8INzzL3AbPOW
+	ofWZdOL0CX+JCOPPo9+0Vz80Q02EVXyzcK7bs=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
 	:references;
-	b=Maili5KmCXiL9eLOXCGu9MhEvu+1wv+ZVA/U9W/O2f4ci+CwNli7vQ1kwjWdFzR4Wu
-	742x7Tb82+Bp4yCmWUMjmV5ylC/B12Icdt38qK5kQskMIaMSrz0J6rt/6Cud1Eo/VkoV
-	5SGoRhYIgG+8uxEs6bkfQqdhPlWXrize0KePQ=
-Received: by 10.110.46.3 with SMTP id t3mr5589231tit.30.1213723482152;
-	Tue, 17 Jun 2008 10:24:42 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Tue, 17 Jun 2008 10:24:42 -0700 (PDT)
-Message-ID: <ca0f59980806171024s10427206iebda0edcc22e7165@mail.gmail.com>
-Date: Wed, 18 Jun 2008 01:24:42 +0800
+	b=Pcxbf8Med5enFmIj6mIYRtGhoB0kZTXSDUaFD09dj0Vo5A/AkIqKCXup0iooDlViwl
+	xvM1QNp2qajXquKvKtHrHptY25SRhc6B7LaCUmWRLUi0ACPSrL3UOAxCol6slho3aR/Q
+	tux3rv1Q/qd/biRHerxf9R7tGD+6ni+KhLIG0=
+Received: by 10.110.14.12 with SMTP id 12mr5597139tin.31.1213724147898;
+	Tue, 17 Jun 2008 10:35:47 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 17 Jun 2008 10:35:47 -0700 (PDT)
+Message-ID: <ca0f59980806171035j60abc0cesd5be7f44a765542f@mail.gmail.com>
+Date: Wed, 18 Jun 2008 01:35:47 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1213723080.20084.6.camel@dv>
+In-Reply-To: <1213723385.6330.35.camel@localhost>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-References: <ca0f59980806020841u348a74b7h2455c8af4cc29e75@mail.gmail.com>
-	<ca0f59980806160725w641afa7cpecd1f428ef1840dc@mail.gmail.com>
-	<20080616103345.z8afx71pssscs4oo-cebfxv@webmail.spamcop.net>
-	<ca0f59980806170721t61ce9ceep3c262efe2d693250@mail.gmail.com>
-	<20080617151708.GA7284@thorin> <1213716735.11567.6.camel@dv>
-	<ca0f59980806170847r7785ea44qb98945a595a63de@mail.gmail.com>
-	<1213718105.11567.26.camel@dv>
-	<ca0f59980806170902m212eedebv281ce25550990745@mail.gmail.com>
-	<1213723080.20084.6.camel@dv>
+References: <20080615174819.GA3506@thorin> <1213618146.6330.6.camel@localhost>
+	<ca0f59980806160537k2f0f9171je3c70250f255b811@mail.gmail.com>
+	<20080616213116.GC6108@thorin>
+	<ca0f59980806161903y63a30b6m7e56da1fd367bfb3@mail.gmail.com>
+	<1213670869.6330.12.camel@localhost>
+	<ca0f59980806162006ocace82cw47f264945d56bc22@mail.gmail.com>
+	<1213713543.6330.24.camel@localhost>
+	<ca0f59980806170752i1a809977qf0053f112ec4e780@mail.gmail.com>
+	<1213723385.6330.35.camel@localhost>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Move ELF program header
+Subject: Re: [RFC] split floppy support off biosdisk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,58 +66,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jun 2008 17:24:46 -0000
+X-List-Received-Date: Tue, 17 Jun 2008 17:35:52 -0000
 
-On Wed, Jun 18, 2008 at 1:18 AM, Pavel Roskin <proski@gnu.org> wrote:
-> On Wed, 2008-06-18 at 00:02 +0800, Bean wrote:
->> >> Are you using the native compiler, or cross compile from i386 ? It
->> >> could have some effect.
->> >
->> > I'm compiling natively on PowerPC.
+On Wed, Jun 18, 2008 at 1:23 AM, Javier Mart=EDn <lordhabbit@gmail.com> wro=
+te:
+> El mar, 17-06-2008 a las 22:52 +0800, Bean escribi=F3:
+>> Hi,
 >>
->> It could be an endian problem. Check the elf header, see if the fields are ok.
+>> I think memory is not a problem here, as grub2 can use upper memory:
+>>
+>> src =3D raw data
+>> dest =3D 0x100000
+>> buf =3D dest + kernel_size
+>>
+> We could do that, but since the code would execute at the very first
+> stages, where we still don't have a memory map, we could overwrite
+> something important and wreak havoc. It's unlikely, since most computers
+> have a wide space at 1MB with most or all of the RAM, before the ACPI
+> structures and the BIOS area at the end. However, we should contemplate
+> the possibility of things going awry and prepare to receive bug reports
+> about failures on esoterically nonstandard computers, such as "GRUB
+> triple-faults my HP Vectra 75".
+> Alternatively, we could first check the BDA and, if we have enough
+> "lower" memory for the operation, use it before venturing into post-1MB
+> territory.
 >
-> That's the headers, I don't see anything wrong.  The sections are
-> missing, but it has always been like that.  The version is current from
-> CVS.
->
-> $ ./grub-mkimage -o grub.img -d . *.mod
-> $ objdump -x grub.img
->
-> grub.img:     file format elf32-powerpc
-> grub.img
-> architecture: powerpc:common, flags 0x00000102:
-> EXEC_P, D_PAGED
-> start address 0x00010000
->
-> Program Header:
->    LOAD off    0x000000c0 vaddr 0x00010000 paddr 0x00010000 align 2**4
->         filesz 0x0000bf04 memsz 0x000133a8 flags rwx
->    LOAD off    0x0000bfc4 vaddr 0x100000b4 paddr 0x100000b4 align 2**2
->         filesz 0x00000024 memsz 0x00000024 flags r--
->    NOTE off    0x0000bfc4 vaddr 0x100000b4 paddr 0x100000b4 align 2**2
->         filesz 0x00000024 memsz 0x00000024 flags r--
->   STACK off    0x00000000 vaddr 0x00000000 paddr 0x00000000 align 2**2
->         filesz 0x00000000 memsz 0x00000000 flags rwx
->    LOAD off    0x0000bfe8 vaddr 0x10009000 paddr 0x10009000 align 2**2
->         filesz 0x00052104 memsz 0x00052104 flags rwx
->
-> Sections:
-> Idx Name          Size      VMA       LMA       File off  Algn
-> SYMBOL TABLE:
-> no symbols
->
->
-> The image loads, complains about "cursor-on", shows "Welcome to GRUB"
-> and the prompt.  "lsmod" shows an empty list.
+> I'm currently checking the memory requisites of LZMA decompression
+> depending on the -1..9 compression setting, and will report back when
+> finished
 
 Hi,
 
-You can also add some printf in kern/elf.c to see if grub can parse it
-properly, for example, grub_elf_check_header is a common place where
-problem occurs.
+Well, actually current lzo decompresser uses similar method,
+decompress the data directly to 0x100000. The compressed kernel is
+only used in i386-pc platform, and space at 0x100000 should be
+available, as Linux kernel will be loaded at this address as well.
 
--- 
+About lzma setting, although I can't be sure, but the default seems to
+gain the best result.
+
+--=20
 Bean
 
 
