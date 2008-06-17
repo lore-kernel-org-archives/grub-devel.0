@@ -1,45 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8aOD-0000z6-MB
-	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 08:34:21 -0400
+	id 1K8aPV-00026w-4A
+	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 08:35:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8aOB-0000xR-BJ
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:34:19 -0400
+	id 1K8aPT-00023z-NN
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:35:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8aO9-0000wB-OR
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:34:18 -0400
-Received: from [199.232.76.173] (port=46713 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8aO9-0000vv-HI
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:34:17 -0400
-Received: from aybabtu.com ([69.60.117.155]:58201)
+	id 1K8aPT-00023P-9H
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:35:39 -0400
+Received: from [199.232.76.173] (port=46789 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8aPT-00023I-6K
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:35:39 -0400
+Received: from aybabtu.com ([69.60.117.155]:53435)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K8aO9-0004fA-4O
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:34:17 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K8aPS-0004xv-PZ
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:35:38 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K8aLs-0004OD-2G
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 14:31:56 +0200
+	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K8aNC-0004ON-7q
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 14:33:18 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K8aNg-0003RY-Os
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 14:33:48 +0200
-Date: Tue, 17 Jun 2008 14:33:48 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1K8aP6-0003SG-1V
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 14:35:16 +0200
+Date: Tue, 17 Jun 2008 14:35:16 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080617123348.GC12117@thorin>
-References: <ca0f59980806152330l4345be3eu9ba33609e81c3e3b@mail.gmail.com>
-	<20080616091535.GA17206@thorin>
-	<ca0f59980806160403m3ac170b9u10df79138fdadb72@mail.gmail.com>
-	<1213615227.6330.3.camel@localhost>
-	<ca0f59980806160447h7875e703qb59902b1d05789ee@mail.gmail.com>
-	<1213618146.6330.6.camel@localhost>
-	<ca0f59980806160537k2f0f9171je3c70250f255b811@mail.gmail.com>
-	<20080616213116.GC6108@thorin>
-	<ca0f59980806161903y63a30b6m7e56da1fd367bfb3@mail.gmail.com>
-	<20080617122215.GB12117@thorin>
+Message-ID: <20080617123516.GD12117@thorin>
+References: <200806170307.m5H37DjU073382@shoebox.dholloway.com>
+	<48576165.1000002@dholloway.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080617122215.GB12117@thorin>
+In-Reply-To: <48576165.1000002@dholloway.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -47,7 +39,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [RFC] split floppy support off biosdisk
+Subject: Re: grub EFI "too little memory"
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,22 +52,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jun 2008 12:34:19 -0000
+X-List-Received-Date: Tue, 17 Jun 2008 12:35:39 -0000
 
-On Tue, Jun 17, 2008 at 02:22:15PM +0200, Robert Millan wrote:
-> 
-> A problem I see here is that LZMA is licensed under GPLv2-only, so it'd
-> probably take a rewrite of the decompressor for us to use it, or ask the
-> author to make it "or later".
-> 
-> By the looks (no explicit license header in individual files) I doubt it
-> was an explicit decision to exclude GPLv3.  I'll try contact him.
+On Tue, Jun 17, 2008 at 12:01:57AM -0700, David Holloway wrote:
+> Intended for Robert Millan, et. al.
 
-Actually, after checking:
-
-  http://www.gnu.org/licenses/gpl-faq.html#AllCompatibility
-
-it seems there's no problem.  But I'd like to see what Okuji thinks about it.
+Me?  But I barely know anything about EFI :-)
 
 -- 
 Robert Millan
