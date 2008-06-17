@@ -1,41 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8cXx-0000wn-9P
-	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 10:52:33 -0400
+	id 1K8chb-0005AE-VK
+	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 11:02:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8cXv-0000vV-P2
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 10:52:31 -0400
+	id 1K8chZ-00058U-7T
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 11:02:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8cXt-0000uv-N8
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 10:52:30 -0400
-Received: from [199.232.76.173] (port=52223 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8cXt-0000uo-KJ
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 10:52:29 -0400
-Received: from ti-out-0910.google.com ([209.85.142.189]:55464)
+	id 1K8chX-00057L-Dd
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 11:02:28 -0400
+Received: from [199.232.76.173] (port=39588 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8chX-00057C-7D
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 11:02:27 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191]:56996)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K8cXs-00089l-UU
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 10:52:29 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1853204tia.10
-	for <grub-devel@gnu.org>; Tue, 17 Jun 2008 07:52:27 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1K8chW-0001qX-OM
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 11:02:27 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1854729tia.10
+	for <grub-devel@gnu.org>; Tue, 17 Jun 2008 08:02:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type
 	:content-transfer-encoding:content-disposition:references;
-	bh=rEtrMF8wuF3PgWB1Fm51vK+OCr3UqGhy3da41YwNpBc=;
-	b=biGlwHQ4XAS6h2FjMw6twFiYU5ga6/NjPbx+pLpSof50XnR7oNqoB3JBPWX5OiG7iE
-	Ra5v2zRyb1rGcaHA34BhgGeN7r1ByZLF8wI0Avx4eITKZl9vNZNvqcgpuIVp9BO83df/
-	bCUqoIGCYPGnv+k/pXKtR+DOQ+JNBsaD4E3Vo=
+	bh=BhUNsTs9qhn4VlElji4vu0vu2K1G7edX5UgMwL3/Yx0=;
+	b=NvN0phS7zdUcvuBgg4NLGdz9qG6W5R16ebC6252UiyisYxI1JpOMTBuDXSL9zvvJDU
+	Tge/jlByImytL4lIVKQnMmaH/dLjBMcSxdHXUjGuGR2l0EbL9mQMKuIf50IBIao6PGVH
+	e/jG5+vWOfwpgJqWAFLV7nFTCughkdX7NSz/E=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
 	:references;
-	b=a4iY9AxWc5rSKxohIryjA5fZrtryBHn21eNPE+FY/aasSauY8MT+ATsm9KAw4EJJEG
-	x0Gq+e0FceXiutvfODcFeIPXYXVjHWYgPquOuhkbSQ1siP3ynEK1SzNkVaBd+KYTRhug
-	tcrrx7LeOcxki1r+DQtGgzBt52weCcY5ssiao=
-Received: by 10.110.57.6 with SMTP id f6mr5479655tia.35.1213714347015;
-	Tue, 17 Jun 2008 07:52:27 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Tue, 17 Jun 2008 07:52:26 -0700 (PDT)
-Message-ID: <ca0f59980806170752i1a809977qf0053f112ec4e780@mail.gmail.com>
-Date: Tue, 17 Jun 2008 22:52:26 +0800
+	b=CFg86EjQLc6zij3kkHzw3bvl6iZ18e/zyt4+0Y2IBIXA+ANrRKX9BG0c9QVU99eRX7
+	iSgFQ8v4XNTwNReyQSpazUS/8Av/+2cuic6Fi8Qx3lMXbUJrxwlxmX0u1pl/Y1jBNH+j
+	THsjURSQ/tiSffa/8b4Af07XMiC6JyyS7JWUY=
+Received: by 10.110.7.18 with SMTP id 18mr5466425tig.32.1213714944791;
+	Tue, 17 Jun 2008 08:02:24 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 17 Jun 2008 08:02:24 -0700 (PDT)
+Message-ID: <ca0f59980806170802l29bc2733j37058897f893e95@mail.gmail.com>
+Date: Tue, 17 Jun 2008 23:02:24 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
 In-Reply-To: <1213713543.6330.24.camel@localhost>
@@ -66,41 +66,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jun 2008 14:52:31 -0000
+X-List-Received-Date: Tue, 17 Jun 2008 15:02:29 -0000
 
 On Tue, Jun 17, 2008 at 10:39 PM, Javier Mart=EDn <lordhabbit@gmail.com> wr=
 ote:
-> El mar, 17-06-2008 a las 11:06 +0800, Bean escribi=F3:
->> AFAIK, lzma decompresser don't need intermediate buffers, it operates
->> directly on the input and output buffer, for example, the lzmadecoder
->> in coreboot:
-> I think you didn't see the intermediate buffer because it is hidden in
-> the Probs field passed through the decoderstate struct. I've googled my
-> way through the net to find what the hell "probs" mean, and I still
-> don't understand ten contiguous lines of the LZMA code. What I could
-> find is that
->
-> http://qa.coreboot.org/docs/doxygen/lzma_8c-source.html
->
-> provides the decoder with about 32KiB of "scratchpad" memory and will
-> reject decompressing files which "require" (as somehow indicated by the
-> first 5 bytes of the LZMA stream) more than that. I don't know if that
-> space is used for dictionaries, trees, forests or a Matrix full of
-> virtual monkeys hitting keys at random until the decompressed stream is
-> achieved, but its size seems to impose constraints at the time of
-> compression (probably a maximum -n level) that merit investigation.
->
 > PS: have you tested the performance of other compression algorithms like
 > gzip-deflate (much simpler) or bzip2 (near LZMA for small files but with
 > less memory requisites)?
 
 Hi,
 
-I think memory is not a problem here, as grub2 can use upper memory:
+I'm not against other compression algorithm, but lzma seems to be the
+best, for example, for the previous c2.img:
 
-src =3D raw data
-dest =3D 0x100000
-buf =3D dest + kernel_size
+bzip2 c2.img && du -b c2.img.bz2
+29247   c2.img.bz2
+
+gzip c2.img && du -b c2.img.gz
+29825   c2.img.gz
 
 --=20
 Bean
