@@ -1,45 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8aPV-00026w-4A
-	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 08:35:41 -0400
+	id 1K8aWL-0004Ex-Us
+	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 08:42:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8aPT-00023z-NN
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:35:39 -0400
+	id 1K8aWJ-0004DS-KR
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:42:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8aPT-00023P-9H
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:35:39 -0400
-Received: from [199.232.76.173] (port=46789 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8aPT-00023I-6K
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:35:39 -0400
-Received: from aybabtu.com ([69.60.117.155]:53435)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K8aPS-0004xv-PZ
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:35:38 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K8aNC-0004ON-7q
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 14:33:18 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K8aP6-0003SG-1V
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 14:35:16 +0200
-Date: Tue, 17 Jun 2008 14:35:16 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1K8aWH-0004Co-Ud
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:42:43 -0400
+Received: from [199.232.76.173] (port=51799 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8aWH-0004Ci-Ok
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:42:41 -0400
+Received: from smtp-vbr10.xs4all.nl ([194.109.24.30]:4432)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1K8aWH-0006GZ-8k
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 08:42:41 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr10.xs4all.nl (8.13.8/8.13.8) with ESMTP id m5HCgZ84092826;
+	Tue, 17 Jun 2008 14:42:36 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080617123516.GD12117@thorin>
-References: <200806170307.m5H37DjU073382@shoebox.dholloway.com>
-	<48576165.1000002@dholloway.com>
+References: <ca0f59980806162027i4a034ecdld74f1b44cb7616cd@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Tue, 17 Jun 2008 14:48:52 +0200
+In-Reply-To: <ca0f59980806162027i4a034ecdld74f1b44cb7616cd@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Tue, 17 Jun 2008 11:27:00 +0800")
+Message-ID: <87od60qlaj.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <48576165.1000002@dholloway.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: grub EFI "too little memory"
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Cc: "Yoshinori K. Okuji" <okuji@enbug.org>
+Subject: Re: Switch to SVN ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,18 +46,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jun 2008 12:35:39 -0000
+X-List-Received-Date: Tue, 17 Jun 2008 12:42:43 -0000
 
-On Tue, Jun 17, 2008 at 12:01:57AM -0700, David Holloway wrote:
-> Intended for Robert Millan, et. al.
+Hi,
 
-Me?  But I barely know anything about EFI :-)
+Bean <bean123ch@gmail.com> writes:
 
--- 
-Robert Millan
+> It seems svn is available at savannah:
+>
+> https://savannah.gnu.org/forum/forum.php?forum_id=5340
+>
+> any plan to switch ?
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+This seems like a good idea to me.  I put Okuji on the Cc, in case he
+doesn't watch the list closely.  Okuji, what do you think?
+
+Subversion does not have the disadvantages of CVS and it is supported
+by savannah.  It is not the best VC system that exists, so I would
+like to avoid that unproductive discussion, I know this like most of
+us do.  I think everyone can agree CVS -> svn is a step forwards we
+should take.
+
+Does anyone of the core developers disagree?  Otherwise I think we
+should make the switch soon :-)
+
+--
+Marco
+
 
 
