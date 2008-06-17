@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8ipu-000703-92
-	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 17:35:30 -0400
+	id 1K8jZh-0007UZ-A6
+	for mharc-grub-devel@gnu.org; Tue, 17 Jun 2008 18:22:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8ipr-0006yS-Us
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 17:35:28 -0400
+	id 1K8jZg-0007Tb-5D
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 18:22:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8ipo-0006uw-Da
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 17:35:25 -0400
-Received: from [199.232.76.173] (port=38850 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8ipo-0006ui-6J
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 17:35:24 -0400
-Received: from gateway09.websitewelcome.com ([67.18.124.12]:53071)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1K8hPz-0008KD-Pp
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 16:04:40 -0400
-Received: (qmail 27503 invoked from network); 17 Jun 2008 20:08:19 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway09.websitewelcome.com with SMTP; 17 Jun 2008 20:08:19 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:46774
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1K8hPr-0007pA-P6
-	for grub-devel@gnu.org; Tue, 17 Jun 2008 15:04:31 -0500
-Date: Tue, 17 Jun 2008 13:04:04 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20080617130404.1e225725@gibibit.com>
-In-Reply-To: <1213731972.31285.13.camel@dv>
-References: <20080617105123.6547c227@gibibit.com>
-	<1213731972.31285.13.camel@dv>
-X-Mailer: Claws Mail 3.4.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix grub-install to use prefix for modules dir
+	id 1K8jZe-0007SW-Hn
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 18:22:47 -0400
+Received: from [199.232.76.173] (port=40017 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8jZe-0007SI-9y
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 18:22:46 -0400
+Received: from khepri.openbios.org ([80.190.231.112]:7712)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <stepan@coresystems.de>) id 1K8jZd-00064t-RU
+	for grub-devel@gnu.org; Tue, 17 Jun 2008 18:22:46 -0400
+Received: from dslb-088-066-048-048.pools.arcor-ip.net ([88.66.48.48]
+	helo=[192.168.0.27])
+	by khepri.openbios.org with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.69) (envelope-from <stepan@coresystems.de>)
+	id 1K8jZJ-0006mG-Pf
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 00:22:25 +0200
+Message-ID: <48583933.4080208@coresystems.de>
+Date: Wed, 18 Jun 2008 00:22:43 +0200
+From: Stefan Reinauer <stepan@coresystems.de>
+Organization: coresystems GmbH
+User-Agent: Thunderbird 2.0.0.14 (Macintosh/20080421)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080617104448.2b43f109@gibibit.com>
+	<20080617203710.GA31785@thorin>
+In-Reply-To: <20080617203710.GA31785@thorin>
+X-Enigmail-Version: 0.95.6
+OpenPGP: id=3134D111
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
+	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Tidy up 'make' output
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,36 +52,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jun 2008 21:35:29 -0000
+X-List-Received-Date: Tue, 17 Jun 2008 22:22:48 -0000
 
-On Tue, 17 Jun 2008 15:46:12 -0400
-Pavel Roskin <proski@gnu.org> wrote:
+Robert Millan wrote:
+> On Tue, Jun 17, 2008 at 10:44:48AM -0700, Colin D Bennett wrote:
+>   
+>> with output that, in my opinion, makes it easier to see warnings and
+>> errors:
+>>
+>>   COMPILE         ../util/getroot.c
+>>   COMPILE         ../kern/device.c
+>>   ../kern/device.c: In function 'grub_device_iterate':
+>>   ../kern/device.c:84: warning: generating trampoline in object
+>>   (requires executable stack)
+>>   ../kern/device.c:84: warning: generating trampoline in object
+>>   (requires executable stack)
+>>   COMPILE         ../kern/disk.c 
+>>   COMPILE         ../kern/err.c
+>>   COMPILE         ../kern/misc.c
+>>     
+>
+> I don't like the idea of hiding information this way.  If the goal is to
+> catch warnings, I think -Werror can do a much better job (and catching
+> errors shouldn't be a problem unless you're using make -j or -k).
+>   
+I would not consider this "hiding information". The information you see
+(CFLAGS for example) don't really change across the lines and there's
+always the chance to say V=1 to see all the compiler lines. The
+opposite: The current forest of duplicate information is really what is
+hiding the relevant information between a lot of uninteresting fuzz.
+Maybe, you guys would prefer to set V=1 as the default, so one would
+have to say V=0 to get above output? I am currently only compiling grub
+with make -s, because that is the only way to get any decently parsable
+output for finding issues in the code.
 
-> On Tue, 2008-06-17 at 10:51 -0700, Colin D Bennett wrote:
-> > I fixed ``grub-install`` so it can function when installed
-> > to a prefix other than ``/usr/local``.  This simply meant adding
-> > 
-> >   --directory="${pkglibdir}
-> > 
-> > to the command line arguments for grub_mkimage.
-> 
-> The default is GRUB_LIBDIR, which is set to pkglibdir at the compile
-> time.  Your patch would have no effect if anything is compiled and
-> installed properly.
-> 
-> Maybe you are trying to change prefix during "make install"?  That's
-> not the best approach.  DESTDIR should be used to install to a
-> temporary location.
-> 
-> Or maybe you have some other scenario in mind?
+Please, please, don't use -Werror.  GRUB2 is currently hard enough to
+build and the build system is less than optimal and elegant. While I
+agree that clean code never throughs warnings, the amazing number of
+different gccs and build environments out there would make developing
+for grub2 and compiling it very hard. There are quite a number of
+warnings that do not matter because the developers simply know better
+than the compiler. -Werror will lead to ugly workarounds to suppress
+these warnings and make adoption of new tool chain versions a task from
+hell.
 
-I'm not sure.  All I know is that I did 
-  ./configure --prefix=/home/cdb/bin/grub && make && make install,
-then I tried to do /home/cdb/bin/grub/bin/grub-install /media/sdc1 and
-grub-mkimage was getting called with /usr/local/lib/something.  Since I
-specified --prefix to configure, I expect grub never ever to refer
-to /usr/local.  This patch fixed my problem.
+Stefan
 
-Colin
+-- 
+coresystems GmbH • Brahmsstr. 16 • D-79104 Freiburg i. Br.
+      Tel.: +49 761 7668825 • Fax: +49 761 7664613
+Email: info@coresystems.de  • http://www.coresystems.de/
+Registergericht: Amtsgericht Freiburg • HRB 7656
+Geschäftsführer: Stefan Reinauer • Ust-IdNr.: DE245674866
+
 
 
