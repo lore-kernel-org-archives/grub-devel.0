@@ -1,39 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K91wQ-0002oW-Ej
-	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 13:59:30 -0400
+	id 1K91zD-0003vl-Nr
+	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 14:02:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K91wN-0002nr-1o
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:59:27 -0400
+	id 1K91zB-0003vc-Vm
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 14:02:22 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K91wL-0002nL-JV
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:59:25 -0400
-Received: from [199.232.76.173] (port=42149 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K91wL-0002nI-CP
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:59:25 -0400
-Received: from ns39764.ovh.net ([91.121.25.85]:36855 helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1K91wL-0003en-3g
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:59:25 -0400
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 2EF773D985
-	for <grub-devel@gnu.org>; Wed, 18 Jun 2008 20:03:16 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	id 1K91zA-0003vQ-FU
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 14:02:21 -0400
+Received: from [199.232.76.173] (port=42214 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K91zA-0003vN-Co
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 14:02:20 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:59289)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K91zA-0004AQ-4Q
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 14:02:20 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 18 Jun 2008 14:02:18 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id AAF66619058
+	for <grub-devel@gnu.org>; Wed, 18 Jun 2008 14:02:18 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 18 Jun 2008 19:59:22 +0200
-User-Agent: KMail/1.9.9
-References: <200806171725.m5HHPQfx078913@shoebox.dholloway.com>
-	<48581F63.4070400@dholloway.com>
-	<ca0f59980806172327k2eb5f06dqaa75633a2de3faad@mail.gmail.com>
-In-Reply-To: <ca0f59980806172327k2eb5f06dqaa75633a2de3faad@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200806181959.22611.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: efi platform and multiboot kernel
+In-Reply-To: <20080618174607.GE25553@thorin>
+References: <20080617104448.2b43f109@gibibit.com>
+	<20080617203710.GA31785@thorin> <20080617153154.143e2e20@gibibit.com>
+	<20080618174607.GE25553@thorin>
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 18 Jun 2008 14:02:17 -0400
+Message-Id: <1213812137.2688.14.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+Content-Transfer-Encoding: 8bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Tidy up 'make' output
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,28 +47,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jun 2008 17:59:27 -0000
+X-List-Received-Date: Wed, 18 Jun 2008 18:02:22 -0000
 
-On Wednesday 18 June 2008 08:27:09 Bean wrote:
-> On Wed, Jun 18, 2008 at 4:32 AM, David Holloway <daveh@dholloway.com> wrote:
-> > I've just edumacated myself about how the platforms are defined.
-> >
-> > Let me get this straight, the efi platform does not yet support loading a
-> > multiboot kernel?
-> >
-> > I'm working with embedded kernels here, not just Linux.
->
-> Hi,
->
-> It's not difficult to add multiboot support, but the question is, can
-> they support efi ? In linux, we can pass the efi system table using
-> boot parameter, but there is no such thing in multiboot, so the kernel
-> need to be able to access hardware directly after taking over.
+On Wed, 2008-06-18 at 19:46 +0200, Robert Millan wrote:
+> On Tue, Jun 17, 2008 at 03:31:54PM -0700, Colin D Bennett wrote:
+> > I'm all for warning-free code, but if we try to
+> > use -Werror, the code won't even begin to compile in the current state.
+> 
+> Of course, I wasn't proposing to add -Werror in the current state and just
+> throw the hot potato into everyone ;-)
+> 
+> Ideally, someone (or all of us ;-)) could do the work to eliminate those
+> warnings, then add -Werror, and at that point it's the responsibility of
+> every contributor that new code is warning-free.
 
-Note that the Multiboot Specificatin 2 is designed to be capable of supporting 
-a wide range of platforms. All you must do is define the spec for EFI (and 
-implement it).
+There will be some combinations of gcc and libraries that will produce
+warnings.  It should be easy to turn off -Werror on the make command
+line if necessary.
 
-Okuji
+> So is the proposed situation you don't like, or the path that would be
+> needed to archieve it?
+
+That's OK, but it's doesn't make build system changes unnecessary.  The
+less noisy build system will help find other messages that -Werror won't
+catch, such as linker warnings.  It will help understand what is
+happening and what is potentially wrong or suboptimal.
+
+For example, I'm seeing warnings from xfs.c that nobody is fixing.  I
+can fix the warning by changing the code so that it does exactly what
+it's doing now but doesn't cause a warning.  The problem is, ﻿I don't
+see corresponding structures in the Linux xfs code.  I don't have time
+to investigate xfs implementation to see if I'm possibly hiding a bug.
+
+I can imagine that somebody knows more about xfs but doesn't see the
+warning.  Once we make the warning visible, maybe that person will have
+a look and make a better patch.
+
+It's also possible that somebody who want to install GRUB in xfs will be
+extra cautious when seeing the warning.  It's actually a good thing.
+Sure, not having the warning will be even better.
+
+-- 
+Regards,
+Pavel Roskin
 
 
