@@ -1,47 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K9649-0006JK-Rr
-	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 18:23:45 -0400
+	id 1K97WM-0003O8-3c
+	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 19:56:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K9649-0006Ix-0u
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 18:23:45 -0400
+	id 1K97WK-0003No-Sp
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 19:56:56 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K9647-0006IH-Cr
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 18:23:44 -0400
-Received: from [199.232.76.173] (port=43956 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K9647-0006I9-8m
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 18:23:43 -0400
-Received: from aybabtu.com ([69.60.117.155]:35082)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K9646-00029X-R0
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 18:23:43 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1K961c-00026v-1W
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 00:21:08 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K963d-0006ZL-Se
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 00:23:13 +0200
-Date: Thu, 19 Jun 2008 00:23:13 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1K97WJ-0003NG-7X
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 19:56:55 -0400
+Received: from [199.232.76.173] (port=53586 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K97WJ-0003NA-23
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 19:56:55 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:54698)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1K97WI-0005q9-JI
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 19:56:54 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 18 Jun 2008 19:56:53 -0400
+Received: from [192.168.0.101] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 0C997619058
+	for <grub-devel@gnu.org>; Wed, 18 Jun 2008 19:56:53 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080618222313.GC24751@thorin>
-References: <200806171725.m5HHPQfx078913@shoebox.dholloway.com>
-	<48581F63.4070400@dholloway.com>
-	<ca0f59980806172327k2eb5f06dqaa75633a2de3faad@mail.gmail.com>
-	<200806181959.22611.okuji@enbug.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <200806181959.22611.okuji@enbug.org>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+In-Reply-To: <20080618221502.GA24751@thorin>
+References: <20080616091535.GA17206@thorin> <20080617123348.GC12117@thorin>
+	<20080617125423.GA13883@thorin> <200806181952.27260.okuji@enbug.org>
+	<20080618221502.GA24751@thorin>
+Content-Type: text/plain
+Date: Wed, 18 Jun 2008 19:56:52 -0400
+Message-Id: <1213833412.5258.5.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: efi platform and multiboot kernel
+Subject: Re: [RFC] split floppy support off biosdisk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,38 +47,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jun 2008 22:23:45 -0000
+X-List-Received-Date: Wed, 18 Jun 2008 23:56:57 -0000
 
-On Wed, Jun 18, 2008 at 07:59:22PM +0200, Yoshinori K. Okuji wrote:
-> On Wednesday 18 June 2008 08:27:09 Bean wrote:
-> > On Wed, Jun 18, 2008 at 4:32 AM, David Holloway <daveh@dholloway.com> wrote:
-> > > I've just edumacated myself about how the platforms are defined.
-> > >
-> > > Let me get this straight, the efi platform does not yet support loading a
-> > > multiboot kernel?
-> > >
-> > > I'm working with embedded kernels here, not just Linux.
-> >
-> > Hi,
-> >
-> > It's not difficult to add multiboot support, but the question is, can
-> > they support efi ? In linux, we can pass the efi system table using
-> > boot parameter, but there is no such thing in multiboot, so the kernel
-> > need to be able to access hardware directly after taking over.
+On Thu, 2008-06-19 at 00:15 +0200, Robert Millan wrote:
+
+> > Which implementation of LZMA do you refer to? I think LZMA SDK is available 
+> > under LGPL, and most of LZMA Utils is also under LGPL. So there should be no 
+> > problem.
 > 
-> Note that the Multiboot Specificatin 2 is designed to be capable of supporting 
-> a wide range of platforms. All you must do is define the spec for EFI (and 
-> implement it).
+> I expected that LGPL 2.1 wouldn't be compatible with GPL 3, but it seems
+> that it is;  so unless I missed something there's no problem at all.
 
-Wouldn't it be better to make it firmware-agnostic?  Then loadees can choose
-to either be firmware-specific or (better, IMHO) use standalone drivers like
-Linux and most kernels do.
+It would be fine if we were just linking against lzma.  In this case,
+software using GPLv3 would have at least the same rights as proprietary
+software that is allowed to do that.
+
+But we are going to incorporate the decompression function into the
+bootloader, and that may not be allowed by LGPL.  I don't think it would
+be allowed for proprietary software.  It would be a derived work
+regardless of the library exceptions.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
