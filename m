@@ -1,49 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8xSL-0004JR-6p
-	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 09:12:09 -0400
+	id 1K8xi0-0004o8-8q
+	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 09:28:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8xSI-0004Hw-5V
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:12:06 -0400
+	id 1K8xhx-0004mN-Uj
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:28:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8xSG-0004H7-5u
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:12:05 -0400
-Received: from [199.232.76.173] (port=34036 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8xSG-0004Gt-26
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:12:04 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190]:46068)
+	id 1K8xhx-0004lY-3M
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:28:17 -0400
+Received: from [199.232.76.173] (port=53876 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8xhw-0004lF-N5
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:28:16 -0400
+Received: from po-out-1718.google.com ([72.14.252.158]:57337)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1K8xSF-0000NK-FH
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:12:04 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so134699tia.10
-	for <grub-devel@gnu.org>; Wed, 18 Jun 2008 06:12:01 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1K8xhw-00056g-LG
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:28:16 -0400
+Received: by po-out-1718.google.com with SMTP id c31so11577601poi.1
+	for <grub-devel@gnu.org>; Wed, 18 Jun 2008 06:28:15 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type
 	:content-transfer-encoding:content-disposition:references;
-	bh=gc+SozMdkS6DeEM4BeU4vbJTEFlLjPTzfrT8gBskDng=;
-	b=Q/2/hJlj2egtOM5KbyWSslPcl/cMhpRle5qdKHbaw36lh1ToVf0kjZuXSF2MY+tUeI
-	m1OBoMtRof+FSJ1b3cLPf2UqZ68AbDNF/DhH5l5XGCKyeHAH1LzZ3X+R7iSARoQNOq6V
-	fxZVsjqbd29K6Q4Y7qsb/HThz72vmbfcs4tDQ=
+	bh=9ycq4Q/ckecgiZTg2deC7Vtoo3FAOFVuiDW8zqJ6jrE=;
+	b=CNiDOSzm/CG49wD7wJyy28lXJs3VXUcGb2KWF2Ehzvs1SEt6+e1wOzfigZbFO71Wbq
+	QEzfdznkSw/c1coB1IlR4h9pHVwp2gnfJw/PM+WKdQ1N2jEKUaxFUO0Co4Wcdy7GFj0L
+	uARHMreSXEJ7eF1buB9y69RS5417H2n8owpww=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
 	:references;
-	b=Cj9bYLQeED+z8b+4W3nH8mDa3sbr9IyhFpjOkS6BG7Sg+RW4/Vwi1Q3z83ImdG0Oqm
-	/3uKb39UA6HA8BjsTnuaKXNcVXa2wZnahz/EGCxqgh2ujAro9OzquiZBGneNe38a4TWC
-	OgOjcWKvfb8FdOu20WGWt7ARldaoTv/C4hAm0=
-Received: by 10.110.11.1 with SMTP id 1mr423395tik.2.1213794721298;
-	Wed, 18 Jun 2008 06:12:01 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Wed, 18 Jun 2008 06:12:01 -0700 (PDT)
-Message-ID: <ca0f59980806180612j672d2d63oc90fccb84da4b9c1@mail.gmail.com>
-Date: Wed, 18 Jun 2008 21:12:01 +0800
+	b=Enc2mg0kl3N/eyqQjHXrnruhArc7VNJdxfUkFLgfOO3kBS30EEsdhxyk8nFs3laXtP
+	Q01HyybgaoshQYtNyAk92Ek2ohgJ0MHto/twhMczVP391WIlkFiEn8KNF9tHtvcBl83C
+	53+0MUDofsw2rpcp9b3crxlmacu99M7NgVG1w=
+Received: by 10.141.146.4 with SMTP id y4mr5260021rvn.272.1213795695461;
+	Wed, 18 Jun 2008 06:28:15 -0700 (PDT)
+Received: by 10.141.66.21 with HTTP; Wed, 18 Jun 2008 06:28:15 -0700 (PDT)
+Message-ID: <ca0f59980806180628x4f5f8d51u233401f9c08d586c@mail.gmail.com>
+Date: Wed, 18 Jun 2008 21:28:15 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1213789226.7112.29.camel@localhost>
+In-Reply-To: <ca0f59980806180612j672d2d63oc90fccb84da4b9c1@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <20080615174819.GA3506@thorin> <1213670869.6330.12.camel@localhost>
+References: <20080615174819.GA3506@thorin>
 	<ca0f59980806162006ocace82cw47f264945d56bc22@mail.gmail.com>
 	<1213713543.6330.24.camel@localhost>
 	<ca0f59980806170752i1a809977qf0053f112ec4e780@mail.gmail.com>
@@ -51,6 +51,7 @@ References: <20080615174819.GA3506@thorin> <1213670869.6330.12.camel@localhost>
 	<ca0f59980806171035j60abc0cesd5be7f44a765542f@mail.gmail.com>
 	<1213758847.6330.59.camel@localhost> <1213760967.2940.8.camel@rd>
 	<1213789226.7112.29.camel@localhost>
+	<ca0f59980806180612j672d2d63oc90fccb84da4b9c1@mail.gmail.com>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: [RFC] split floppy support off biosdisk
 X-BeenThere: grub-devel@gnu.org
@@ -65,79 +66,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jun 2008 13:12:07 -0000
+X-List-Received-Date: Wed, 18 Jun 2008 13:28:19 -0000
 
-T24gV2VkLCBKdW4gMTgsIDIwMDggYXQgNzo0MCBQTSwgSmF2aWVyIE1hcnTDrW4gPGxvcmRoYWJi
-aXRAZ21haWwuY29tPiB3cm90ZToKPiBFbCBtYXIsIDE3LTA2LTIwMDggYSBsYXMgMjM6NDkgLTA0
-MDAsIFBhdmVsIFJvc2tpbiBlc2NyaWJpw7M6Cj4+IE9uIFdlZCwgMjAwOC0wNi0xOCBhdCAwNTox
-NCArMDIwMCwgSmF2aWVyIE1hcnTDrW4gd3JvdGU6Cj4+Cj4+ID4gT1JJR0lOQUwgRklMRTogL2Jv
-b3QvZ3J1Yi9jb3JlLmltZyAoMjg0NDkgYnl0ZXMgaW4gVWJ1bnR1IEhhcmR5IGRlZmF1bHQpCj4+
-Cj4+IFRoYXQncyBhbiBhbHJlYWR5IGNvbXByZXNzZWQgZmlsZSEgIFBsZWFzZSBzZWUgbXkgcG9z
-dHMgaW4gdGhlIHRocmVhZC4KPj4gV2Ugc2hvdWxkIGJlIHRlc3RpbmcgY29tcHJlc3Npb24gb24g
-dGhlIGRhdGEgd2UgYXJlIGFjdHVhbGx5Cj4+IGNvbXByZXNzaW5nLgo+IFllYWgsIEkgbm90aWNl
-ZCBpdCBfYWZ0ZXJfIHBvc3RpbmcgYW5kIHNlbnQgYW5vdGhlciBtZXNzYWdlIHRvIHRoZQo+IGVm
-ZmVjdC4gSSByZXBlYXRlZCB0aGUgdGVzdHMsIG5vdyB3aXRoIGFuIHVuY29tcHJlc3NlZCBpbWFn
-ZS4gRm9yIHRoZQo+ICJzY2llbnRpZmljIG1ldGhvZCIgZ3V5cyB3YW50aW5nIHRvIHJlcGVhdCBv
-ciBleHRlbmQgdGhlIHRlc3QsIHRoaXMgaXMKPiBob3cgdGhlIGl0IHdhcyBwZXJmb3JtZWQ6Cj4K
-PiAvYm9vdC9ncnViJCBjYXQga2VybmVsLmltZyBwYy5tb2QgZnNoZWxwLm1vZCBleHQyLm1vZCA+
-IH4vY29yZS5pbWcKPiAvYm9vdC9ncnViJCBjZAo+IH4kIHN0YXQgLWMgJXMgY29yZS5pbWcKPiA0
-MDQxMiAgICMgU2l6ZSBvZiB0aGUgdW5jb21wcmVzc2VkIGZpbGUgKGZvciBsYXRlcikKPiB+JCBm
-b3IgbiBpbiB7MS4uOX07IGRvCj4gICAgICAgIGx6b3AgY29yZS5pbWcgLWMgLSRuID4gLi9jb3Jl
-LiRuLmx6bwo+ICAgICAgICBnemlwIGNvcmUuaW1nIC1jIC0kbiA+IC4vY29yZS4kbi5nego+ICAg
-ICAgICBiemlwMiBjb3JlLmltZyAtYyAtayAtJG4gPiAuL2NvcmUuJG4uYnoyCj4gICAgICAgIGx6
-bWEgY29yZS5pbWcgLWMgLWsgLSRuID4gLi9jb3JlLiRuLmx6bWEKPiBkb25lCj4gfiQgZm9yIGNv
-bXAgaW4gbHpvIGd6IGJ6MiBsem1hOyBkbwo+ICAgICAgICBlY2hvICRjb21wCj4gICAgICAgIGZv
-ciBuIGluIHsxLi45fTsgZG8KPiAgICAgICAgICAgICAgICBlY2hvICQoc3RhdCAtYyAlcyAuL2Nv
-cmUuJG4uJGNvbXApLSQoZGMgLWUgIjIgayAxMDAgJChzdGF0IC1jICUKPiBzIC4vY29yZS4kbi4k
-Y29tcCkgNDA0LjEyIC8gLSBwIikKPiAgICAgICAgZG9uZQo+IGRvbmUKPgo+IEZvciBtZSwgdGhl
-IHJlc3VsdHMgYXJlOgo+Cj4gQ0wgICAgIExaTy0lc2F2ICAgIEdaSVAtJXNhdiAg77u/IEJaSVAy
-LSVzYXYgICAgTFpNQS0lc2F2Cj4gIDEgICAyOTM5MS0yNy4zICAg77u/MjQxNzEtNDAuMiAg77u/
-IDIyOTc5LTQzLjIgICDvu78yMTU2OS00Ni43Cj4gIDIgICAyOTI3OS0yNy42ICAg77u/MjM5MTMt
-NDAuOSAgICAgICAgeCAgICAgICDvu78yMTU2Ny00Ni43Cj4gIDMgICogICAgIHggICAgICAg77u/
-77u/MjM3ODUtNDEuMiAgICAgICAgeCAgICAgICDvu78yMDkyMi00OC4zCj4gIDQgICAgICAgIHgg
-ICAgICAg77u/MjMzNTAtNDIuMyAgICAgICAgeCAgICAgICAgICAgIHgKPiAgNSAgICAgICAgeCAg
-ICAgICDvu78yMzE0OC00Mi44ICAgICAgICB4ICAgICAgIO+7vzIwOTI0LTQ4LjMKPiAgNiAgICAg
-ICAgeCAgICAgICrvu78yMzA3NC00My4wICAgICAgICB4ICAgICAgICAgICAgeAo+ICA3ICAg77u/
-MjUyNTAtMzcuNiAgIO+7vzIzMDcxLTQzLjAgICAgICAgIHggICAgICAq77u/ICAgICB4Cj4gIDgg
-ICDvu78yNTE2My0zNy44ICAg77u/MjMwNDUtNDMuMCAgICAgICAgeCAgICAgICDvu78yMDkyOS00
-OC4zCj4gIDkgICAyNTE2Mi0zNy44ICAgMjMwMzUtNDMuMCAgKiAgICAgeCAgICAgICAgICAgIHgK
-PiBXaGVyZToKPiAqIGluZGljYXRlcyB0aGUgZGVmYXVsdCBjb21wcmVzc2lvbiBsZXZlbAo+IHgg
-aW5kaWNhdGVzICJzYW1lIGFzIGFib3ZlIgo+IFRoZSBvcmlnaW5hbCBmaWxlIHNpemUgd2FzIDQw
-NDEyIGJ5dGVzCj4KPiBJIGhvcGUgdGhlIHJlc3VsdHMgYXJlIGEgYml0IG1vcmUgdXNlZnVsIHRo
-aXMgdGltZS4gVGhlICJ1bmNvbXByZXNzZWQKPiBjaHVuayIgb2YgbmVhcmx5IDFLaUIgd2FzIG5v
-dCB0YWtlbiBpbnRvIGFjY291bnQsIGkuZS4gdGhlIHdob2xlIGZpbGUKPiB3YXMgY29tcHJlc3Nl
-ZCBieSBldmVyeSBhbGdvcml0aG0uIE15IGNvbmNsdXNpb25zIGFyZToKPiAqIExaTyBpcyBwcmV0
-dHkgYmFkIHVubGVzcyB3ZSBzZXQgdGhlIG1heGltdW0gY29tcHJlc3Npb24gbGV2ZWwsIHdoaWNo
-Cj4gaXMgbm90IGEgcHJvYmxlbSBiZWNhdXNlIHJlcXVpcmVkIG1lbW9yeSBhbmQgQ1BVIGlzIHN0
-aWxsIG5lYXJseSB6ZXJvLgo+IFNlZW1pbmdseSwgZ3J1Yi1ta2ltYWdlIGFscmVhZHkgY29tcHJl
-c3NlcyB3aXRoIGhpZ2ggQ0xzIGJlY2F1c2UgdGhlCj4gY29yZS5pbWcgaXQgZ2VuZXJhdGVkIHdp
-dGggdGhlIHNhbWUgcGFyYW1ldGVycyB0aGFuIG15IGNhdCdlZCB0ZXN0IGltYWdlCj4gd2FzIDI1
-OTI4IGJ5dGVzIGxvbmcsIHdpdGggdGhlIHVuY29tcHJlc3NlZCBwYXJ0IGFuZCB0aGUgZGVjb21w
-cmVzc29yLgo+ICogR1ppcCBpcyBva2F5IGluIGl0cyBkZWZhdWx0IGNvbXByZXNzaW9uIGxldmVs
-IG9mIC02LCBidXQsIGFzIExaTywgd2UKPiBkb24ndCBsb3NlIG5lYXJseSBhbnl0aGluZyBpbiB0
-ZXJtcyBvZiBDUFUgYW5kIG1lbW9yeSBieSBwdXNoaW5nIGl0IHRvCj4gLTkuIFRoZSBwYXJ0aWN1
-bGFyIGFkdmFudGFnZSBvZiB0aGlzIGFsZ29yaXRobSBpcyB0aGF0IGlzIGFscmVhZHkKPiBpbXBs
-ZW1lbnRlZCBmb3IgdGhpcyBzYW1lIHB1cnBvc2UgaW4gdGhlIExpbnV4IGtlcm5lbCwgc28gbWF5
-IGJlIHdlCj4gY291bGQgdXNlIGNvcHktcGFzdGUgdG8gc29tZSBwb2ludCBhbmQgcmVsaWV2ZSB1
-cyBzb21lIHdvcmsuIFdlJ2Qgc2F2ZQo+IHVwIHRvIDIgS2lCIGluIG15IHRlc3QgaW1hZ2UsIGFz
-c3VtaW5nIHNpbWlsYXIgZGVjb21wcmVzc29yIHNpemUuCj4gKiBCWmlwMiBpcyBhbHNvIGZpbmUg
-LSBpdHMgcmVzdWx0cyBhcmUgaW1tdXRhYmxlIHRocm91Z2hvdXQgdGhlIENMcywgSQo+IHN1cHBv
-c2UgYmVjYXVzZSB0aGUgd2hvbGUgZmlsZSBmaXRzIGluIGl0cyAtMSBjb21wcmVzc2lvbiBkaWN0
-aW9uYXJ5IG9mCj4gMTAwIEtpQi4gSSBkb24ndCB0aGluayB3ZSdkIGJlbmVmaXQgYSBsb3QgZnJv
-bSB0aGlzIHBhcnRpY3VsYXIgYWxnb3JpdGhtCj4gd2l0aCBmaWxlcyB0aGlzIHNtYWxsLCBhbmQg
-dGh1cyBJIHByZWZlciBHWmlwIG92ZXIgaXQuCj4gKiBMWk1BIGlzIHRoZSBraW5nIG9mIGNvbXBy
-ZXNzaW9uLCBhbmQgc28gd2UgZ2FpbiBtb3JlIGJ5dGVzIGZvciBjb2RlLAo+IGJ1dCBhdCB0aGUg
-Y29zdCBvZiBhbiBpbXBsZW1lbnRhdGlvbiBvZiB1bmtub3duIHNpemUgLSB0aGUgQyB2ZXJzaW9u
-IG9mCj4gdGhlIGRlY29tcHJlc3NvciBpbiB0aGUgY29yZWJvb3QgcHJvamVjdCBzZWVtZWQgdG8g
-YmUgYSBiaXQgYmlnLCBidXQKPiBtYXliZSBvdXIgbG9jYWwgYXNzZW1ibHkgZ3VydXMgY291bGQg
-dHVuZSBpdCBkb3duLiBXZSdkIHNhdmUgdXAgdG8gNCBLaUIKPiBpbiBteSB0ZXN0IGltYWdlLCBh
-c3N1bWluZyBzaW1pbGFyIGRlY29tcHJlc3NvciBzaXplLgo+Cj4gSSBob3BlIEkgZGlkIG5vdCBt
-YWtlIGFueSBlbWJhcnJhc3NpbmcgbWlzdGFrZXMgdGhpcyB0aW1lIDotKQoKSGksCgpXZSBhbHNv
-IG5lZWQgdG8gY29uc2lkZXIgaG93IGNsb3NlIGl0J3MgdG8gdGhlIHVwcGVyIGxpbWl0LCAzMjI1
-NiwKd2hpY2ggaXMgdGhlIGF2YWlsYWJsZSBmcmVlIHNwYWNlIGluIHRoZSBtYnIuIFRvIGFjY2Vz
-cyBwYXJ0aXRpb24gd2l0aApsdm0gYW5kIHJhaWQgZW5hYmxlZCwgd2UgbmVlZCB0byB1c2U6Cgpi
-aW9zZGlzayBwYyBleHQyIGZzaGVscCBsdm0gcmFpZAoKSWYgeW91IHJlcnVuIHRoZSB0ZXN0IHVz
-aW5nIHRoZSBhYm92ZSBtb2R1bGVzLCB5b3Ugd2lsbCBub3RpY2UgdGhhdApiZXNpZGVzIGx6bWEs
-IG90aGVycyBhcmUgY2xvc2UgdG8gdGhlIHVwcGVyIGxpbWl0LgoKLS0gCkJlYW4K
+On Wed, Jun 18, 2008 at 9:12 PM, Bean <bean123ch@gmail.com> wrote:
+> Hi,
+>
+> We also need to consider how close it's to the upper limit, 32256,
+> which is the available free space in the mbr. To access partition with
+> lvm and raid enabled, we need to use:
+>
+> biosdisk pc ext2 fshelp lvm raid
+>
+> If you rerun the test using the above modules, you will notice that
+> besides lzma, others are close to the upper limit.
+
+Also, ext2 is not the only fs that can be used to install linux, some
+system may prefer to use xfs or reiserfs, which requires even more
+space that ext2.
+
+-- 
+Bean
 
 
