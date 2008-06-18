@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K91qw-0000yy-Nx
-	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 13:53:50 -0400
+	id 1K91s7-0001OI-2V
+	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 13:55:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K91qv-0000yd-Q0
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:53:49 -0400
+	id 1K91s6-0001O7-7g
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:55:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K91qv-0000yG-8R
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:53:49 -0400
-Received: from [199.232.76.173] (port=42988 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K91qv-0000yC-2i
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:53:49 -0400
-Received: from ns39764.ovh.net ([91.121.25.85]:55038 helo=nexedi.com)
+	id 1K91s5-0001Ne-Es
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:55:01 -0400
+Received: from [199.232.76.173] (port=43061 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K91s5-0001NV-8J
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:55:01 -0400
+Received: from ns39764.ovh.net ([91.121.25.85]:36438 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1K91qu-0002Yr-O3
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:53:48 -0400
+	(envelope-from <okuji@enbug.org>) id 1K91s4-0002pn-C9
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:55:00 -0400
 Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 7BEA03D985
-	for <grub-devel@gnu.org>; Wed, 18 Jun 2008 19:57:39 +0200 (CEST)
+	by nexedi.com (Postfix) with ESMTP id 593813D985
+	for <grub-devel@gnu.org>; Wed, 18 Jun 2008 19:58:51 +0200 (CEST)
 From: "Yoshinori K. Okuji" <okuji@enbug.org>
 Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Wed, 18 Jun 2008 19:53:45 +0200
+Date: Wed, 18 Jun 2008 19:54:57 +0200
 User-Agent: KMail/1.9.9
-References: <20080615174819.GA3506@thorin>
-	<ca0f59980806170802l29bc2733j37058897f893e95@mail.gmail.com>
-	<1213718067.11567.24.camel@dv>
-In-Reply-To: <1213718067.11567.24.camel@dv>
+References: <ca0f59980806162027i4a034ecdld74f1b44cb7616cd@mail.gmail.com>
+	<87od60qlaj.fsf@xs4all.nl>
+In-Reply-To: <87od60qlaj.fsf@xs4all.nl>
 MIME-Version: 1.0
 Content-Type: text/plain;
-  charset="utf-8"
+  charset="iso-8859-1"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200806181953.45882.okuji@enbug.org>
+Message-Id: <200806181954.57882.okuji@enbug.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [RFC] split floppy support off biosdisk
+Subject: Re: Switch to SVN ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,30 +45,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jun 2008 17:53:50 -0000
+X-List-Received-Date: Wed, 18 Jun 2008 17:55:02 -0000
 
-On Tuesday 17 June 2008 17:54:27 Pavel Roskin wrote:
-> On Tue, 2008-06-17 at 23:02 +0800, Bean wrote:
-> > I'm not against other compression algorithm, but lzma seems to be the
-> > best, for example, for the previous c2.img:
-> >
-> > bzip2 c2.img && du -b c2.img.bz2
-> > 29247   c2.img.bz2
-> >
-> > gzip c2.img && du -b c2.img.gz
-> > 29825   c2.img.gz
+On Tuesday 17 June 2008 14:48:52 Marco Gerards wrote:
+> Hi,
 >
-> We need numbers for all compression algorithms for the code that would
-> actually be compressed, not the whole image, which includes the
-> multiboot header, the lzo uncompression implementation and some other
-> functions.
+> Bean <bean123ch@gmail.com> writes:
+> > It seems svn is available at savannah:
+> >
+> > https://savannah.gnu.org/forum/forum.php?forum_id=5340
+> >
+> > any plan to switch ?
 >
-> Anyway, it looks like gzip is doing a good job.  By the way, gzip
-> uncompression is used in Linux kernel on i386.
+> This seems like a good idea to me.  I put Okuji on the Cc, in case he
+> doesn't watch the list closely.  Okuji, what do you think?
 
-Maybe as I said before, I already measured the size with LZO and gzip in PUPA, 
-and LZO won (after adding the decompression code). That was why I chose LZO.
+Not bad.
 
-Okuji 
+Okuji
 
 
