@@ -1,46 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K91jw-0005i6-Dp
-	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 13:46:36 -0400
+	id 1K91pj-0000SG-70
+	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 13:52:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K91jt-0005h1-L9
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:46:33 -0400
+	id 1K91pi-0000RU-97
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:52:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K91jr-0005fk-Sj
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:46:33 -0400
-Received: from [199.232.76.173] (port=45962 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K91jr-0005fh-QE
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:46:31 -0400
-Received: from aybabtu.com ([69.60.117.155]:34768)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K91jr-0001DD-Jg
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:46:31 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <rmh@aybabtu.com>) id 1K91hS-00070E-Tv
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 19:44:03 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K91jT-0006lP-Nr
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 19:46:07 +0200
-Date: Wed, 18 Jun 2008 19:46:07 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1K91pg-0000Pn-Mh
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:52:33 -0400
+Received: from [199.232.76.173] (port=42954 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K91pg-0000Pe-GT
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:52:32 -0400
+Received: from ns39764.ovh.net ([91.121.25.85]:54920 helo=nexedi.com)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <okuji@enbug.org>) id 1K91pg-0002LK-81
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 13:52:32 -0400
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 50EB23D985
+	for <grub-devel@gnu.org>; Wed, 18 Jun 2008 19:56:22 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080618174607.GE25553@thorin>
-References: <20080617104448.2b43f109@gibibit.com>
-	<20080617203710.GA31785@thorin>
-	<20080617153154.143e2e20@gibibit.com>
+Date: Wed, 18 Jun 2008 19:52:26 +0200
+User-Agent: KMail/1.9.9
+References: <20080616091535.GA17206@thorin> <20080617123348.GC12117@thorin>
+	<20080617125423.GA13883@thorin>
+In-Reply-To: <20080617125423.GA13883@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080617153154.143e2e20@gibibit.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Tidy up 'make' output
+Message-Id: <200806181952.27260.okuji@enbug.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [RFC] split floppy support off biosdisk
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,27 +45,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jun 2008 17:46:34 -0000
+X-List-Received-Date: Wed, 18 Jun 2008 17:52:34 -0000
 
-On Tue, Jun 17, 2008 at 03:31:54PM -0700, Colin D Bennett wrote:
-> I'm all for warning-free code, but if we try to
-> use -Werror, the code won't even begin to compile in the current state.
+On Tuesday 17 June 2008 14:54:23 Robert Millan wrote:
+> On Tue, Jun 17, 2008 at 02:33:48PM +0200, Robert Millan wrote:
+> > On Tue, Jun 17, 2008 at 02:22:15PM +0200, Robert Millan wrote:
+> > > A problem I see here is that LZMA is licensed under GPLv2-only, so it'd
+> > > probably take a rewrite of the decompressor for us to use it, or ask
+> > > the author to make it "or later".
+> > >
+> > > By the looks (no explicit license header in individual files) I doubt
+> > > it was an explicit decision to exclude GPLv3.  I'll try contact him.
+> >
+> > Actually, after checking:
+> >
+> >   http://www.gnu.org/licenses/gpl-faq.html#AllCompatibility
+> >
+> > it seems there's no problem.  But I'd like to see what Okuji thinks about
+> > it.
+>
+> CCing him.
 
-Of course, I wasn't proposing to add -Werror in the current state and just
-throw the hot potato into everyone ;-)
+Which implementation of LZMA do you refer to? I think LZMA SDK is available 
+under LGPL, and most of LZMA Utils is also under LGPL. So there should be no 
+problem.
 
-Ideally, someone (or all of us ;-)) could do the work to eliminate those
-warnings, then add -Werror, and at that point it's the responsibility of
-every contributor that new code is warning-free.
-
-So is the proposed situation you don't like, or the path that would be
-needed to archieve it?
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+Okuji
 
 
