@@ -1,60 +1,56 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8w1l-0001Rk-Mn
-	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 07:40:37 -0400
+	id 1K8xSL-0004JR-6p
+	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 09:12:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8w1k-0001RE-5x
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 07:40:36 -0400
+	id 1K8xSI-0004Hw-5V
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:12:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8w1h-0001QV-8S
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 07:40:35 -0400
-Received: from [199.232.76.173] (port=37175 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8w1h-0001QS-1D
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 07:40:33 -0400
-Received: from wx-out-0506.google.com ([66.249.82.231]:2042)
+	id 1K8xSG-0004H7-5u
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:12:05 -0400
+Received: from [199.232.76.173] (port=34036 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8xSG-0004Gt-26
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:12:04 -0400
+Received: from ti-out-0910.google.com ([209.85.142.190]:46068)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1K8w1g-00050k-Cm
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 07:40:32 -0400
-Received: by wx-out-0506.google.com with SMTP id h28so65565wxd.24
-	for <grub-devel@gnu.org>; Wed, 18 Jun 2008 04:40:31 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1K8xSF-0000NK-FH
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 09:12:04 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so134699tia.10
+	for <grub-devel@gnu.org>; Wed, 18 Jun 2008 06:12:01 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=YPuEd70asBvw/Z+RpHbZXJCIwJQNZUgUyLdUqinRxnw=;
-	b=VCKWcfZRFAmkcpLwntarVfCKtEQgqG1MgLOoWdzXUmoV8V0JJnGpYhsR/4ovFjZjz0
-	o06j4LkvZzwJBgfIJlyW2YoPMPdksIb+rLMp/Kw2YOJAyqwPrl3liNK2IFoVsEnZ/z6E
-	3hPPA19hQ5P8aHJ076vKS2/Ju9I2G5RMhuTUI=
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=gc+SozMdkS6DeEM4BeU4vbJTEFlLjPTzfrT8gBskDng=;
+	b=Q/2/hJlj2egtOM5KbyWSslPcl/cMhpRle5qdKHbaw36lh1ToVf0kjZuXSF2MY+tUeI
+	m1OBoMtRof+FSJ1b3cLPf2UqZ68AbDNF/DhH5l5XGCKyeHAH1LzZ3X+R7iSARoQNOq6V
+	fxZVsjqbd29K6Q4Y7qsb/HThz72vmbfcs4tDQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=PMb0tDOYqcGBrm3AzgFmN2lGMB8ojEZnfwaUlKsyuMc5ipCnqJX3yx6EIzCyjdQyd4
-	DvSUvSyiQnghOa0yJd2QVHSKzFgBLAAKheJyLsZ1gHrxbxYFl6qUxFquaC2t/WgBvIeT
-	ZS3TEEn9Ckd/vLLiQG4KjMt/cY/smkQaVnTSQ=
-Received: by 10.70.40.1 with SMTP id n1mr624934wxn.5.1213789231436;
-	Wed, 18 Jun 2008 04:40:31 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id i18sm11761636wxd.16.2008.06.18.04.40.29
-	(version=SSLv3 cipher=RC4-MD5); Wed, 18 Jun 2008 04:40:30 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1213760967.2940.8.camel@rd>
-References: <20080615174819.GA3506@thorin> <1213618146.6330.6.camel@localhost>
-	<ca0f59980806160537k2f0f9171je3c70250f255b811@mail.gmail.com>
-	<20080616213116.GC6108@thorin>
-	<ca0f59980806161903y63a30b6m7e56da1fd367bfb3@mail.gmail.com>
-	<1213670869.6330.12.camel@localhost>
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=Cj9bYLQeED+z8b+4W3nH8mDa3sbr9IyhFpjOkS6BG7Sg+RW4/Vwi1Q3z83ImdG0Oqm
+	/3uKb39UA6HA8BjsTnuaKXNcVXa2wZnahz/EGCxqgh2ujAro9OzquiZBGneNe38a4TWC
+	OgOjcWKvfb8FdOu20WGWt7ARldaoTv/C4hAm0=
+Received: by 10.110.11.1 with SMTP id 1mr423395tik.2.1213794721298;
+	Wed, 18 Jun 2008 06:12:01 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Wed, 18 Jun 2008 06:12:01 -0700 (PDT)
+Message-ID: <ca0f59980806180612j672d2d63oc90fccb84da4b9c1@mail.gmail.com>
+Date: Wed, 18 Jun 2008 21:12:01 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1213789226.7112.29.camel@localhost>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+References: <20080615174819.GA3506@thorin> <1213670869.6330.12.camel@localhost>
 	<ca0f59980806162006ocace82cw47f264945d56bc22@mail.gmail.com>
 	<1213713543.6330.24.camel@localhost>
 	<ca0f59980806170752i1a809977qf0053f112ec4e780@mail.gmail.com>
 	<1213723385.6330.35.camel@localhost>
 	<ca0f59980806171035j60abc0cesd5be7f44a765542f@mail.gmail.com>
-	<1213758847.6330.59.camel@localhost>  <1213760967.2940.8.camel@rd>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-RxCBogIlFxfz9egncAZQ"
-Date: Wed, 18 Jun 2008 13:40:26 +0200
-Message-Id: <1213789226.7112.29.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 
+	<1213758847.6330.59.camel@localhost> <1213760967.2940.8.camel@rd>
+	<1213789226.7112.29.camel@localhost>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: [RFC] split floppy support off biosdisk
 X-BeenThere: grub-devel@gnu.org
@@ -69,117 +65,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jun 2008 11:40:36 -0000
+X-List-Received-Date: Wed, 18 Jun 2008 13:12:07 -0000
 
-
---=-RxCBogIlFxfz9egncAZQ
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-El mar, 17-06-2008 a las 23:49 -0400, Pavel Roskin escribi=C3=B3:
-> On Wed, 2008-06-18 at 05:14 +0200, Javier Mart=C3=ADn wrote:
->=20
-> > ORIGINAL FILE: /boot/grub/core.img (28449 bytes in Ubuntu Hardy default=
-)
->=20
-> That's an already compressed file!  Please see my posts in the thread.
-> We should be testing compression on the data we are actually
-> compressing.
-Yeah, I noticed it _after_ posting and sent another message to the
-effect. I repeated the tests, now with an uncompressed image. For the
-"scientific method" guys wanting to repeat or extend the test, this is
-how the it was performed:
-
-/boot/grub$ cat kernel.img pc.mod fshelp.mod ext2.mod > ~/core.img
-/boot/grub$ cd
-~$ stat -c %s core.img
-40412	# Size of the uncompressed file (for later)
-~$ for n in {1..9}; do
-	lzop core.img -c -$n > ./core.$n.lzo
-	gzip core.img -c -$n > ./core.$n.gz
-	bzip2 core.img -c -k -$n > ./core.$n.bz2
-	lzma core.img -c -k -$n > ./core.$n.lzma
-done=20
-~$ for comp in lzo gz bz2 lzma; do
-	echo $comp
-	for n in {1..9}; do
-		echo $(stat -c %s ./core.$n.$comp)-$(dc -e "2 k 100 $(stat -c %
-s ./core.$n.$comp) 404.12 / - p")
-	done
-done
-
-For me, the results are:
-
-CL     LZO-%sav    GZIP-%sav  =EF=BB=BF BZIP2-%sav    LZMA-%sav
- 1   29391-27.3   =EF=BB=BF24171-40.2  =EF=BB=BF 22979-43.2   =EF=BB=BF2156=
-9-46.7
- 2   29279-27.6   =EF=BB=BF23913-40.9        x       =EF=BB=BF21567-46.7
- 3  *     x       =EF=BB=BF=EF=BB=BF23785-41.2        x       =EF=BB=BF2092=
-2-48.3
- 4        x       =EF=BB=BF23350-42.3        x            x
- 5        x       =EF=BB=BF23148-42.8        x       =EF=BB=BF20924-48.3
- 6        x      *=EF=BB=BF23074-43.0        x            x
- 7   =EF=BB=BF25250-37.6   =EF=BB=BF23071-43.0        x      *=EF=BB=BF    =
- x
- 8   =EF=BB=BF25163-37.8   =EF=BB=BF23045-43.0        x       =EF=BB=BF2092=
-9-48.3
- 9   25162-37.8   23035-43.0  *     x            x
-Where:
-* indicates the default compression level
-x indicates "same as above"
-The original file size was 40412 bytes
-
-I hope the results are a bit more useful this time. The "uncompressed
-chunk" of nearly 1KiB was not taken into account, i.e. the whole file
-was compressed by every algorithm. My conclusions are:
-* LZO is pretty bad unless we set the maximum compression level, which
-is not a problem because required memory and CPU is still nearly zero.
-Seemingly, grub-mkimage already compresses with high CLs because the
-core.img it generated with the same parameters than my cat'ed test image
-was 25928 bytes long, with the uncompressed part and the decompressor.
-* GZip is okay in its default compression level of -6, but, as LZO, we
-don't lose nearly anything in terms of CPU and memory by pushing it to
--9. The particular advantage of this algorithm is that is already
-implemented for this same purpose in the Linux kernel, so may be we
-could use copy-paste to some point and relieve us some work. We'd save
-up to 2 KiB in my test image, assuming similar decompressor size.
-* BZip2 is also fine - its results are immutable throughout the CLs, I
-suppose because the whole file fits in its -1 compression dictionary of
-100 KiB. I don't think we'd benefit a lot from this particular algorithm
-with files this small, and thus I prefer GZip over it.
-* LZMA is the king of compression, and so we gain more bytes for code,
-but at the cost of an implementation of unknown size - the C version of
-the decompressor in the coreboot project seemed to be a bit big, but
-maybe our local assembly gurus could tune it down. We'd save up to 4 KiB
-in my test image, assuming similar decompressor size.
-
-I hope I did not make any embarrassing mistakes this time :-)=20
-
-
---=-RxCBogIlFxfz9egncAZQ
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iQIVAwUASFj0KqSl+Fbdeo72AQIXNw/7BPSVoMpUj3x+J/IZfwKJgZvmcslFcGr3
-uWNJKroh/AA57Sqrn5gtRo1NEyuAZ7lYwc8r7ykEbyLGbsemaPwZWM9r2ETRfdwl
-yI/0A1FD8xQWsvZmKsGeGR3Jttmi7mpSU9UnSW62F05596V6ia6GGyCAvH6I5KqU
-or2eMnB4eKBr9PUVkcMa02sQd0VdwV3Ez91FyOiZ6NCdk83SlYvzDJHuJxbomDf1
-VynsRAcKPnq6xl7tyNU60Q5dxk62iShZs8SJH3kBIKJZdVNaDLZYyTqwhB5KFTMl
-m/2zuxao1XQEbG7/SEQgXl6HZbHxhQubamwT4nXHovcyKFjeHLZpqEWdzlzLtKjm
-93ZwJVVHbuVIZcfLdW6A17IM8md6zevliYue1rIRSL7DMSDcTBAHjtNYOmCs7auo
-1wjv29Q00Hfb1YOM+j+1azdnFZuAAtCIz8tVJvA6eXJkZLG85kOQE0ZtgJidpy7Q
-/tae9yEBqNYIOn/QSmRY4nCvYg3uu1dkLFOyWD0OyVos43ObafJn4vImDA3eQ/m1
-Kd+pm3/wLpmNYynkQUHj2W0SRh6TcvXaqXlcKikWlaFfsvDPEUA73SezaJBpR+i5
-pfFlQ764WemLZf5fYJcpCqhwUisARHEfdCqcjkXpTszRto+eF3eSPF4KBU5XiLZe
-N7CinOQ3si4=
-=h1oh
------END PGP SIGNATURE-----
-
---=-RxCBogIlFxfz9egncAZQ--
-
+T24gV2VkLCBKdW4gMTgsIDIwMDggYXQgNzo0MCBQTSwgSmF2aWVyIE1hcnTDrW4gPGxvcmRoYWJi
+aXRAZ21haWwuY29tPiB3cm90ZToKPiBFbCBtYXIsIDE3LTA2LTIwMDggYSBsYXMgMjM6NDkgLTA0
+MDAsIFBhdmVsIFJvc2tpbiBlc2NyaWJpw7M6Cj4+IE9uIFdlZCwgMjAwOC0wNi0xOCBhdCAwNTox
+NCArMDIwMCwgSmF2aWVyIE1hcnTDrW4gd3JvdGU6Cj4+Cj4+ID4gT1JJR0lOQUwgRklMRTogL2Jv
+b3QvZ3J1Yi9jb3JlLmltZyAoMjg0NDkgYnl0ZXMgaW4gVWJ1bnR1IEhhcmR5IGRlZmF1bHQpCj4+
+Cj4+IFRoYXQncyBhbiBhbHJlYWR5IGNvbXByZXNzZWQgZmlsZSEgIFBsZWFzZSBzZWUgbXkgcG9z
+dHMgaW4gdGhlIHRocmVhZC4KPj4gV2Ugc2hvdWxkIGJlIHRlc3RpbmcgY29tcHJlc3Npb24gb24g
+dGhlIGRhdGEgd2UgYXJlIGFjdHVhbGx5Cj4+IGNvbXByZXNzaW5nLgo+IFllYWgsIEkgbm90aWNl
+ZCBpdCBfYWZ0ZXJfIHBvc3RpbmcgYW5kIHNlbnQgYW5vdGhlciBtZXNzYWdlIHRvIHRoZQo+IGVm
+ZmVjdC4gSSByZXBlYXRlZCB0aGUgdGVzdHMsIG5vdyB3aXRoIGFuIHVuY29tcHJlc3NlZCBpbWFn
+ZS4gRm9yIHRoZQo+ICJzY2llbnRpZmljIG1ldGhvZCIgZ3V5cyB3YW50aW5nIHRvIHJlcGVhdCBv
+ciBleHRlbmQgdGhlIHRlc3QsIHRoaXMgaXMKPiBob3cgdGhlIGl0IHdhcyBwZXJmb3JtZWQ6Cj4K
+PiAvYm9vdC9ncnViJCBjYXQga2VybmVsLmltZyBwYy5tb2QgZnNoZWxwLm1vZCBleHQyLm1vZCA+
+IH4vY29yZS5pbWcKPiAvYm9vdC9ncnViJCBjZAo+IH4kIHN0YXQgLWMgJXMgY29yZS5pbWcKPiA0
+MDQxMiAgICMgU2l6ZSBvZiB0aGUgdW5jb21wcmVzc2VkIGZpbGUgKGZvciBsYXRlcikKPiB+JCBm
+b3IgbiBpbiB7MS4uOX07IGRvCj4gICAgICAgIGx6b3AgY29yZS5pbWcgLWMgLSRuID4gLi9jb3Jl
+LiRuLmx6bwo+ICAgICAgICBnemlwIGNvcmUuaW1nIC1jIC0kbiA+IC4vY29yZS4kbi5nego+ICAg
+ICAgICBiemlwMiBjb3JlLmltZyAtYyAtayAtJG4gPiAuL2NvcmUuJG4uYnoyCj4gICAgICAgIGx6
+bWEgY29yZS5pbWcgLWMgLWsgLSRuID4gLi9jb3JlLiRuLmx6bWEKPiBkb25lCj4gfiQgZm9yIGNv
+bXAgaW4gbHpvIGd6IGJ6MiBsem1hOyBkbwo+ICAgICAgICBlY2hvICRjb21wCj4gICAgICAgIGZv
+ciBuIGluIHsxLi45fTsgZG8KPiAgICAgICAgICAgICAgICBlY2hvICQoc3RhdCAtYyAlcyAuL2Nv
+cmUuJG4uJGNvbXApLSQoZGMgLWUgIjIgayAxMDAgJChzdGF0IC1jICUKPiBzIC4vY29yZS4kbi4k
+Y29tcCkgNDA0LjEyIC8gLSBwIikKPiAgICAgICAgZG9uZQo+IGRvbmUKPgo+IEZvciBtZSwgdGhl
+IHJlc3VsdHMgYXJlOgo+Cj4gQ0wgICAgIExaTy0lc2F2ICAgIEdaSVAtJXNhdiAg77u/IEJaSVAy
+LSVzYXYgICAgTFpNQS0lc2F2Cj4gIDEgICAyOTM5MS0yNy4zICAg77u/MjQxNzEtNDAuMiAg77u/
+IDIyOTc5LTQzLjIgICDvu78yMTU2OS00Ni43Cj4gIDIgICAyOTI3OS0yNy42ICAg77u/MjM5MTMt
+NDAuOSAgICAgICAgeCAgICAgICDvu78yMTU2Ny00Ni43Cj4gIDMgICogICAgIHggICAgICAg77u/
+77u/MjM3ODUtNDEuMiAgICAgICAgeCAgICAgICDvu78yMDkyMi00OC4zCj4gIDQgICAgICAgIHgg
+ICAgICAg77u/MjMzNTAtNDIuMyAgICAgICAgeCAgICAgICAgICAgIHgKPiAgNSAgICAgICAgeCAg
+ICAgICDvu78yMzE0OC00Mi44ICAgICAgICB4ICAgICAgIO+7vzIwOTI0LTQ4LjMKPiAgNiAgICAg
+ICAgeCAgICAgICrvu78yMzA3NC00My4wICAgICAgICB4ICAgICAgICAgICAgeAo+ICA3ICAg77u/
+MjUyNTAtMzcuNiAgIO+7vzIzMDcxLTQzLjAgICAgICAgIHggICAgICAq77u/ICAgICB4Cj4gIDgg
+ICDvu78yNTE2My0zNy44ICAg77u/MjMwNDUtNDMuMCAgICAgICAgeCAgICAgICDvu78yMDkyOS00
+OC4zCj4gIDkgICAyNTE2Mi0zNy44ICAgMjMwMzUtNDMuMCAgKiAgICAgeCAgICAgICAgICAgIHgK
+PiBXaGVyZToKPiAqIGluZGljYXRlcyB0aGUgZGVmYXVsdCBjb21wcmVzc2lvbiBsZXZlbAo+IHgg
+aW5kaWNhdGVzICJzYW1lIGFzIGFib3ZlIgo+IFRoZSBvcmlnaW5hbCBmaWxlIHNpemUgd2FzIDQw
+NDEyIGJ5dGVzCj4KPiBJIGhvcGUgdGhlIHJlc3VsdHMgYXJlIGEgYml0IG1vcmUgdXNlZnVsIHRo
+aXMgdGltZS4gVGhlICJ1bmNvbXByZXNzZWQKPiBjaHVuayIgb2YgbmVhcmx5IDFLaUIgd2FzIG5v
+dCB0YWtlbiBpbnRvIGFjY291bnQsIGkuZS4gdGhlIHdob2xlIGZpbGUKPiB3YXMgY29tcHJlc3Nl
+ZCBieSBldmVyeSBhbGdvcml0aG0uIE15IGNvbmNsdXNpb25zIGFyZToKPiAqIExaTyBpcyBwcmV0
+dHkgYmFkIHVubGVzcyB3ZSBzZXQgdGhlIG1heGltdW0gY29tcHJlc3Npb24gbGV2ZWwsIHdoaWNo
+Cj4gaXMgbm90IGEgcHJvYmxlbSBiZWNhdXNlIHJlcXVpcmVkIG1lbW9yeSBhbmQgQ1BVIGlzIHN0
+aWxsIG5lYXJseSB6ZXJvLgo+IFNlZW1pbmdseSwgZ3J1Yi1ta2ltYWdlIGFscmVhZHkgY29tcHJl
+c3NlcyB3aXRoIGhpZ2ggQ0xzIGJlY2F1c2UgdGhlCj4gY29yZS5pbWcgaXQgZ2VuZXJhdGVkIHdp
+dGggdGhlIHNhbWUgcGFyYW1ldGVycyB0aGFuIG15IGNhdCdlZCB0ZXN0IGltYWdlCj4gd2FzIDI1
+OTI4IGJ5dGVzIGxvbmcsIHdpdGggdGhlIHVuY29tcHJlc3NlZCBwYXJ0IGFuZCB0aGUgZGVjb21w
+cmVzc29yLgo+ICogR1ppcCBpcyBva2F5IGluIGl0cyBkZWZhdWx0IGNvbXByZXNzaW9uIGxldmVs
+IG9mIC02LCBidXQsIGFzIExaTywgd2UKPiBkb24ndCBsb3NlIG5lYXJseSBhbnl0aGluZyBpbiB0
+ZXJtcyBvZiBDUFUgYW5kIG1lbW9yeSBieSBwdXNoaW5nIGl0IHRvCj4gLTkuIFRoZSBwYXJ0aWN1
+bGFyIGFkdmFudGFnZSBvZiB0aGlzIGFsZ29yaXRobSBpcyB0aGF0IGlzIGFscmVhZHkKPiBpbXBs
+ZW1lbnRlZCBmb3IgdGhpcyBzYW1lIHB1cnBvc2UgaW4gdGhlIExpbnV4IGtlcm5lbCwgc28gbWF5
+IGJlIHdlCj4gY291bGQgdXNlIGNvcHktcGFzdGUgdG8gc29tZSBwb2ludCBhbmQgcmVsaWV2ZSB1
+cyBzb21lIHdvcmsuIFdlJ2Qgc2F2ZQo+IHVwIHRvIDIgS2lCIGluIG15IHRlc3QgaW1hZ2UsIGFz
+c3VtaW5nIHNpbWlsYXIgZGVjb21wcmVzc29yIHNpemUuCj4gKiBCWmlwMiBpcyBhbHNvIGZpbmUg
+LSBpdHMgcmVzdWx0cyBhcmUgaW1tdXRhYmxlIHRocm91Z2hvdXQgdGhlIENMcywgSQo+IHN1cHBv
+c2UgYmVjYXVzZSB0aGUgd2hvbGUgZmlsZSBmaXRzIGluIGl0cyAtMSBjb21wcmVzc2lvbiBkaWN0
+aW9uYXJ5IG9mCj4gMTAwIEtpQi4gSSBkb24ndCB0aGluayB3ZSdkIGJlbmVmaXQgYSBsb3QgZnJv
+bSB0aGlzIHBhcnRpY3VsYXIgYWxnb3JpdGhtCj4gd2l0aCBmaWxlcyB0aGlzIHNtYWxsLCBhbmQg
+dGh1cyBJIHByZWZlciBHWmlwIG92ZXIgaXQuCj4gKiBMWk1BIGlzIHRoZSBraW5nIG9mIGNvbXBy
+ZXNzaW9uLCBhbmQgc28gd2UgZ2FpbiBtb3JlIGJ5dGVzIGZvciBjb2RlLAo+IGJ1dCBhdCB0aGUg
+Y29zdCBvZiBhbiBpbXBsZW1lbnRhdGlvbiBvZiB1bmtub3duIHNpemUgLSB0aGUgQyB2ZXJzaW9u
+IG9mCj4gdGhlIGRlY29tcHJlc3NvciBpbiB0aGUgY29yZWJvb3QgcHJvamVjdCBzZWVtZWQgdG8g
+YmUgYSBiaXQgYmlnLCBidXQKPiBtYXliZSBvdXIgbG9jYWwgYXNzZW1ibHkgZ3VydXMgY291bGQg
+dHVuZSBpdCBkb3duLiBXZSdkIHNhdmUgdXAgdG8gNCBLaUIKPiBpbiBteSB0ZXN0IGltYWdlLCBh
+c3N1bWluZyBzaW1pbGFyIGRlY29tcHJlc3NvciBzaXplLgo+Cj4gSSBob3BlIEkgZGlkIG5vdCBt
+YWtlIGFueSBlbWJhcnJhc3NpbmcgbWlzdGFrZXMgdGhpcyB0aW1lIDotKQoKSGksCgpXZSBhbHNv
+IG5lZWQgdG8gY29uc2lkZXIgaG93IGNsb3NlIGl0J3MgdG8gdGhlIHVwcGVyIGxpbWl0LCAzMjI1
+NiwKd2hpY2ggaXMgdGhlIGF2YWlsYWJsZSBmcmVlIHNwYWNlIGluIHRoZSBtYnIuIFRvIGFjY2Vz
+cyBwYXJ0aXRpb24gd2l0aApsdm0gYW5kIHJhaWQgZW5hYmxlZCwgd2UgbmVlZCB0byB1c2U6Cgpi
+aW9zZGlzayBwYyBleHQyIGZzaGVscCBsdm0gcmFpZAoKSWYgeW91IHJlcnVuIHRoZSB0ZXN0IHVz
+aW5nIHRoZSBhYm92ZSBtb2R1bGVzLCB5b3Ugd2lsbCBub3RpY2UgdGhhdApiZXNpZGVzIGx6bWEs
+IG90aGVycyBhcmUgY2xvc2UgdG8gdGhlIHVwcGVyIGxpbWl0LgoKLS0gCkJlYW4K
 
 
