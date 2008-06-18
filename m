@@ -1,48 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K8qrq-00007J-8U
-	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 02:10:02 -0400
+	id 1K8r8U-0007AV-VC
+	for mharc-grub-devel@gnu.org; Wed, 18 Jun 2008 02:27:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K8qro-00006w-Rf
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 02:10:00 -0400
+	id 1K8r8T-00079u-3s
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 02:27:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K8qro-00006f-A9
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 02:10:00 -0400
-Received: from [199.232.76.173] (port=58118 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K8qro-00006c-6c
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 02:10:00 -0400
-Received: from gateway16.websitewelcome.com ([69.56.206.4]:32998)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1K8qrn-0003kQ-Jm
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 02:09:59 -0400
-Received: (qmail 22700 invoked from network); 18 Jun 2008 06:13:48 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway16.websitewelcome.com with SMTP; 18 Jun 2008 06:13:48 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:47667
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1K8qrf-0007ED-2B
-	for grub-devel@gnu.org; Wed, 18 Jun 2008 01:09:51 -0500
-Date: Tue, 17 Jun 2008 23:09:24 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: grub-devel@gnu.org
-Message-ID: <20080617230924.2486e547@gibibit.com>
-In-Reply-To: <1213747469.18428.14.camel@dv>
-References: <20080617105123.6547c227@gibibit.com>
-	<1213731972.31285.13.camel@dv>
-	<20080617130404.1e225725@gibibit.com>
-	<1213747469.18428.14.camel@dv>
-X-Mailer: Claws Mail 3.4.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] Fix grub-install to use prefix for modules dir
+	id 1K8r8R-00079h-HL
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 02:27:12 -0400
+Received: from [199.232.76.173] (port=34363 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K8r8R-00079e-D1
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 02:27:11 -0400
+Received: from ti-out-0910.google.com ([209.85.142.190]:50038)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1K8r8Q-0003B1-U8
+	for grub-devel@gnu.org; Wed, 18 Jun 2008 02:27:11 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so65530tia.10
+	for <grub-devel@gnu.org>; Tue, 17 Jun 2008 23:27:09 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=af1gl6dffwxg+b6ljPx+SP4gyn8h8dTAx+KPxQefNes=;
+	b=l0NkpDXOB5G6OTvMB0vI/vRfaH4a6HJ9VsBDIel0mFshYSOyCIOBhCqU1DNhbOzvRv
+	CNu/JipbZcMAE+rX0pzy5/wVw5stBSzKMApLgJOl2xMyDdu9JWsncYuhPA/U7zbO0mg7
+	x9uEVFCMOB2WCe1yadfsHrO21Bkw2HEPAf7J4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=UkRU9joeASvpAFxbAw/mKXASzPTcRPUxk4NVp1OG6c5SUC8wOPHmdopNmMCk7VbOyg
+	oCPNzsj8URlHMCRQJMxOIfTEm5YJCaF0Te5FCvhVf3m/QN/f9mXiSi9WIVX4CRuaV7aF
+	4I3dq7xTrC7eRL+6wWWdO5dUbLr2t4fpF/+P4=
+Received: by 10.110.20.17 with SMTP id 17mr146224tit.12.1213770429305;
+	Tue, 17 Jun 2008 23:27:09 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 17 Jun 2008 23:27:09 -0700 (PDT)
+Message-ID: <ca0f59980806172327k2eb5f06dqaa75633a2de3faad@mail.gmail.com>
+Date: Wed, 18 Jun 2008 14:27:09 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <48581F63.4070400@dholloway.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <200806171725.m5HHPQfx078913@shoebox.dholloway.com>
+	<48581F63.4070400@dholloway.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: efi platform and multiboot kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,109 +59,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jun 2008 06:10:01 -0000
+X-List-Received-Date: Wed, 18 Jun 2008 06:27:13 -0000
 
-On Tue, 17 Jun 2008 20:04:29 -0400
-Pavel Roskin <proski@gnu.org> wrote:
+On Wed, Jun 18, 2008 at 4:32 AM, David Holloway <daveh@dholloway.com> wrote:
+> I've just edumacated myself about how the platforms are defined.
+>
+> Let me get this straight, the efi platform does not yet support loading a
+> multiboot kernel?
+>
+> I'm working with embedded kernels here, not just Linux.
 
-> On Tue, 2008-06-17 at 13:04 -0700, Colin D Bennett wrote:
->=20
-> > I'm not sure.  All I know is that I did=20
-> >   ./configure --prefix=3D/home/cdb/bin/grub && make && make install,
-> > then I tried to do /home/cdb/bin/grub/bin/grub-install /media/sdc1
-> > and grub-mkimage was getting called with /usr/local/lib/something.
-> > Since I specified --prefix to configure, I expect grub never ever
-> > to refer to /usr/local.  This patch fixed my problem.
->=20
-> I think I know what you actually did:
->=20
-> ./configure
-> make
-> ./configure --prefix=3D/home/cdb/bin/grub
-> make
-> make install
->=20
-> "/usr/local" was hardcoded into grub-mkimage in the first run.  In the
-> second run, grub-mkimage wasn't rebuilt because it's not a script and
-> because config.h didn't change.
+Hi,
 
-You are probably right... sorry to bother you with my error.
+It's not difficult to add multiboot support, but the question is, can
+they support efi ? In linux, we can pass the efi system table using
+boot parameter, but there is no such thing in multiboot, so the kernel
+need to be able to access hardware directly after taking over.
 
-> We don't want wrong path to be hardcoded in grub-mkimage.  Working it
-> around in scripts would keep grub-mkimage incorrect.
->=20
-> I think the best solution would be to add Makefile to
-> the =EF=BB=BFgrub-mkimage.o dependencies.  GRUB_LIBDIR is written to Make=
-file
-> and =EF=BB=BFgrub-mkimage.c uses it.  Here's the patch (*.mk changes are =
-not
-> included):
->=20
-> diff --git a/conf/i386-efi.rmk b/conf/i386-efi.rmk
-> index 87626c2..311b6ab 100644
-> --- a/conf/i386-efi.rmk
-> +++ b/conf/i386-efi.rmk
-> @@ -17,6 +17,7 @@ sbin_UTILITIES =3D grub-mkdevicemap
->  # For grub-mkimage.
->  grub_mkimage_SOURCES =3D util/i386/efi/grub-mkimage.c util/misc.c \
->  	util/resolve.c
-> +util/i386/efi/grub-mkimage.c_DEPENDENCIES =3D Makefile
-> =20
->  # For grub-setup.
->  #grub_setup_SOURCES =3D util/i386/pc/grub-setup.c
-> util/biosdisk.c	\ diff --git a/conf/i386-ieee1275.rmk
-> b/conf/i386-ieee1275.rmk index ac2f45d..e4f2a66 100644
-> --- a/conf/i386-ieee1275.rmk
-> +++ b/conf/i386-ieee1275.rmk
-> @@ -50,6 +50,7 @@ endif
->  grub_mkimage_SOURCES =3D util/elf/grub-mkimage.c util/misc.c \
->  	util/resolve.c
->  grub_mkimage_LDFLAGS =3D $(LIBLZO)
-> +util/elf/grub-mkimage.c_DEPENDENCIES =3D Makefile
-> =20
->  # For grub-mkdevicemap.
->  grub_mkdevicemap_SOURCES =3D util/grub-mkdevicemap.c
-> util/misc.c		\ diff --git a/conf/i386-linuxbios.rmk
-> b/conf/i386-linuxbios.rmk index 31f03a9..d2546be 100644
-> --- a/conf/i386-linuxbios.rmk
-> +++ b/conf/i386-linuxbios.rmk
-> @@ -49,6 +49,7 @@ endif
->  grub_mkimage_SOURCES =3D util/elf/grub-mkimage.c util/misc.c \
->  	util/resolve.c
->  grub_mkimage_LDFLAGS =3D $(LIBLZO)
-> +util/elf/grub-mkimage.c_DEPENDENCIES =3D Makefile
-> =20
->  # For grub-mkdevicemap.
->  grub_mkdevicemap_SOURCES =3D util/grub-mkdevicemap.c
-> util/misc.c		\ diff --git a/conf/i386-pc.rmk
-> b/conf/i386-pc.rmk index a3f8467..7b7924f 100644
-> --- a/conf/i386-pc.rmk
-> +++ b/conf/i386-pc.rmk
-> @@ -76,6 +76,7 @@ grub_mkimage_SOURCES =3D util/i386/pc/grub-mkimage.c
-> util/misc.c \ util/resolve.c
->  grub_mkimage_CFLAGS =3D
-> -DGRUB_MEMORY_MACHINE_LINK_ADDR=3D$(GRUB_MEMORY_MACHINE_LINK_ADDR)
-> grub_mkimage_LDFLAGS =3D $(LIBLZO)
-> +util/i386/pc/grub-mkimage.c_DEPENDENCIES =3D Makefile=20
->  # For grub-setup.
->  util/i386/pc/grub-setup.c_DEPENDENCIES =3D grub_setup_init.h
-> diff --git a/conf/powerpc-ieee1275.rmk b/conf/powerpc-ieee1275.rmk
-> index 2c16bc1..51442c6 100644
-> --- a/conf/powerpc-ieee1275.rmk
-> +++ b/conf/powerpc-ieee1275.rmk
-> @@ -37,6 +37,7 @@ endif
->  # For grub-mkimage.
->  grub_mkimage_SOURCES =3D util/elf/grub-mkimage.c util/misc.c \
->          util/resolve.c=20
-> +util/elf/grub-mkimage.c_DEPENDENCIES =3D Makefile
-> =20
->  # For grub-mkdevicemap.
->  grub_mkdevicemap_SOURCES =3D util/grub-mkdevicemap.c
-> util/misc.c		\
-
-Sounds good to me!
-
-Thanks,
-Colin
+-- 
+Bean
 
 
