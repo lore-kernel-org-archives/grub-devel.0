@@ -1,38 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K9J89-0003CS-9R
-	for mharc-grub-devel@gnu.org; Thu, 19 Jun 2008 08:20:45 -0400
+	id 1K9J9Y-0003wT-0F
+	for mharc-grub-devel@gnu.org; Thu, 19 Jun 2008 08:22:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K9J87-0003Ar-3u
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 08:20:43 -0400
+	id 1K9J9W-0003vy-56
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 08:22:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K9J85-0003A7-7D
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 08:20:42 -0400
-Received: from [199.232.76.173] (port=49969 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K9J84-00039w-Sl
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 08:20:40 -0400
-Received: from aybabtu.com ([69.60.117.155]:52594)
+	id 1K9J9T-0003v8-LY
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 08:22:08 -0400
+Received: from [199.232.76.173] (port=50024 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K9J9T-0003v5-Gt
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 08:22:07 -0400
+Received: from aybabtu.com ([69.60.117.155]:52609)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K9J84-0002eH-RW
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 08:20:40 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K9J9T-0003I6-Gp
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 08:22:07 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1K9J5a-0004Wg-NP
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 14:18:07 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1K9J6u-0004Wo-Tv
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 14:19:29 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K9J7e-0002bx-U4
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 14:20:14 +0200
-Date: Thu, 19 Jun 2008 14:20:14 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1K9J8z-0002ce-Kf
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 14:21:37 +0200
+Date: Thu, 19 Jun 2008 14:21:37 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080619122014.GA9906@thorin>
-References: <20080616091535.GA17206@thorin> <20080618221502.GA24751@thorin>
-	<1213833412.5258.5.camel@dv> <200806190414.03881.okuji@enbug.org>
-	<1213843023.5258.54.camel@dv>
+Message-ID: <20080619122137.GB9906@thorin>
+References: <1213874531.10018.5.camel@localhost>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1213843023.5258.54.camel@dv>
+In-Reply-To: <1213874531.10018.5.camel@localhost>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -40,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [RFC] split floppy support off biosdisk
+Subject: Re: [PATCH] Small fix in i386 grub-setup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,22 +51,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Jun 2008 12:20:43 -0000
+X-List-Received-Date: Thu, 19 Jun 2008 12:22:10 -0000
 
-On Wed, Jun 18, 2008 at 10:37:03PM -0400, Pavel Roskin wrote:
-> On Thu, 2008-06-19 at 04:14 +0200, Yoshinori K. Okuji wrote:
-> 
-> > I took a look at lzma 4.32.6. All code in liblzmadec is licensed with LGPL 2.1 
-> > or any later version. So where is the problem?
-> 
-> Indeed, the "any later version" provision is there.  It wasn't mentioned
-> in the original discussion.  Then we are fine.
+On Thu, Jun 19, 2008 at 01:22:11PM +0200, Javier Martín wrote:
+> Hi there - I have found that a grub-setup in i386 recently got borked,
+> and now inserts the core.img filename twice in the path while looking
+> for it the second time: the program tried to find the file
+> "/boot/grubcore.img/core.img" which is obviously wrong. This is a fix,
+> or so I think - it seems the right thing given the function prototype
+> and it works for me.
 
-Maybe I didn't check in the right place.  Anyway, the matrix at:
-
-  http://www.gnu.org/licenses/gpl-faq.html#AllCompatibility
-
-seems to indicate LGPL 2.1 and GPL 3 are compatible.
+Thanks.  Please could you include a ChangeLog entry?
 
 -- 
 Robert Millan
