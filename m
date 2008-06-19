@@ -1,42 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K9KFT-0006In-9N
-	for mharc-grub-devel@gnu.org; Thu, 19 Jun 2008 09:32:23 -0400
+	id 1K9KK9-00048u-3u
+	for mharc-grub-devel@gnu.org; Thu, 19 Jun 2008 09:37:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K9KFR-0006HY-3E
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:32:21 -0400
+	id 1K9KK7-00046n-Et
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:37:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K9KFO-0006GZ-P6
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:32:19 -0400
-Received: from [199.232.76.173] (port=49010 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K9KFO-0006GG-Ev
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:32:18 -0400
-Received: from aybabtu.com ([69.60.117.155]:46923)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1K9KFO-0004KY-0h
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:32:18 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1K9KCo-0004gb-Mz
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 15:29:39 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1K9KEt-0001K1-7z
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 15:31:47 +0200
-Date: Thu, 19 Jun 2008 15:31:47 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080619133147.GA5018@thorin>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="y0ulUmNC+osPPQO6"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: [PATCH] add a counter in grub_dprintf
+	id 1K9KK5-00044z-Ov
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:37:11 -0400
+Received: from [199.232.76.173] (port=57842 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K9KK5-00044h-JA
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:37:09 -0400
+Received: from yx-out-1718.google.com ([74.125.44.158]:3398)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <lordhabbit@gmail.com>) id 1K9KK5-0006ka-6t
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:37:09 -0400
+Received: by yx-out-1718.google.com with SMTP id 34so120722yxf.66
+	for <grub-devel@gnu.org>; Thu, 19 Jun 2008 06:37:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:subject:from:to:in-reply-to
+	:references:content-type:date:message-id:mime-version:x-mailer;
+	bh=GAQFb+i3HkDFt2u4UAyr5wXI80LGzSoqep6zlc7XCMA=;
+	b=QnoJfDbWK8TcyEW178d2NG6KNEcmfYSQd5fbMNtPf2wB5ZKSJUy+dt7OU0c+DStBx0
+	0pO8Wa0R6GRnXdvdNo8yfO0+PJPO0wGFnMr5WI32H+1MrBXV2IgL2hz9ZG+hsyD6Fby6
+	nOkaFRXhBhGFMd41okff5ajSySzxpTgXCHdVQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=subject:from:to:in-reply-to:references:content-type:date:message-id
+	:mime-version:x-mailer;
+	b=hs5yb4u451vKxmhlXfwOapQm0j08DgmVPDeyPwW2Mgas3o2hrRH8rPb76YkS3XcyUE
+	yFuBoTFVNt/jqSKgrKMMvxGNzfJRJQep1Om/5/Uxm8NBKNhXqH1HyJa17zkwnl8Tft/u
+	YxCveh4JcSzzxno/QJk4N02oe/WY7QjpLHiO0=
+Received: by 10.151.46.3 with SMTP id y3mr3175701ybj.89.1213882618703;
+	Thu, 19 Jun 2008 06:36:58 -0700 (PDT)
+Received: from ?192.168.1.100? ( [213.37.137.93])
+	by mx.google.com with ESMTPS id o29sm1098795elf.14.2008.06.19.06.36.48
+	(version=SSLv3 cipher=RC4-MD5); Thu, 19 Jun 2008 06:36:55 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080619122137.GB9906@thorin>
+References: <1213874531.10018.5.camel@localhost> <20080619122137.GB9906@thorin>
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-4W+UF8Y7S6FeR4zAo5CC"
+Date: Thu, 19 Jun 2008 15:36:46 +0200
+Message-Id: <1213882606.10018.9.camel@localhost>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Small fix in i386 grub-setup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,86 +59,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Jun 2008 13:32:21 -0000
+X-List-Received-Date: Thu, 19 Jun 2008 13:37:11 -0000
 
 
---y0ulUmNC+osPPQO6
+--=-4W+UF8Y7S6FeR4zAo5CC
+Content-Type: multipart/mixed; boundary="=-v66gRn5iiMhaGJpWFP6j"
+
+
+--=-v66gRn5iiMhaGJpWFP6j
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+
+El jue, 19-06-2008 a las 14:21 +0200, Robert Millan escribi=C3=B3:
+> On Thu, Jun 19, 2008 at 01:22:11PM +0200, Javier Mart=C3=ADn wrote:
+> > Hi there - I have found that a grub-setup in i386 recently got borked,
+> > and now inserts the core.img filename twice in the path while looking
+> > for it the second time: the program tried to find the file
+> > "/boot/grubcore.img/core.img" which is obviously wrong. This is a fix,
+> > or so I think - it seems the right thing given the function prototype
+> > and it works for me.
+>=20
+> Thanks.  Please could you include a ChangeLog entry?
+>=20
+
+Erm, ok... I didn't know if I just had to write it here or include it in
+the patch, so I did the latter
+
+--=-v66gRn5iiMhaGJpWFP6j
+Content-Disposition: attachment; filename=grub_setup.diff
+Content-Type: text/x-patch; name=grub_setup.diff; charset=utf-8
+Content-Transfer-Encoding: base64
+
+SW5kZXg6IENoYW5nZUxvZw0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KUkNTIGZpbGU6IC9zb3VyY2VzL2dydWIvZ3J1
+YjIvQ2hhbmdlTG9nLHYNCnJldHJpZXZpbmcgcmV2aXNpb24gMS43MjcNCmRpZmYgLXUgLXIxLjcy
+NyBDaGFuZ2VMb2cNCi0tLSBDaGFuZ2VMb2cJMTkgSnVuIDIwMDggMTM6MDk6MTYgLTAwMDAJMS43
+MjcNCisrKyBDaGFuZ2VMb2cJMTkgSnVuIDIwMDggMTM6MzE6MzMgLTAwMDANCkBAIC0xLDMgKzEs
+OCBAQA0KKzIwMDgtMDYtMTkgIEphdmllciBNYXJ0w61uICA8bG9yZGhhYmJpdEBnbWFpbC5jb20+
+DQorDQorICAqIHV0aWwvaTM4Ni9wYy1ncnViLXNldHVwLmMgKHNldHVwKTogUmVtb3ZlIGxpdGVy
+YWwgImNvcmUuaW1nIiBpbiBhIGNhbGwgdG8NCisgIHJlc29sdmUgdGhlIGNvcmUgaW1hZ2UgbG9j
+YXRpb24gdGhhdCBlZmZlY3RpdmVseSBhcHBlbmRlZCB0aGUgbmFtZSB0d2ljZS4NCisNCiAyMDA4
+LTA2LTE5ICBSb2JlcnQgTWlsbGFuICA8cm1oQGF5YmFidHUuY29tPg0KIA0KIAkqIGNvbW1hbmRz
+L3NlYXJjaC5jIChzZWFyY2hfbGFiZWwsIHNlYXJjaF9mc191dWlkLCBzZWFyY2hfZmlsZSk6IFBy
+aW50DQpJbmRleDogdXRpbC9pMzg2L3BjL2dydWItc2V0dXAuYw0KPT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KUkNTIGZp
+bGU6IC9zb3VyY2VzL2dydWIvZ3J1YjIvdXRpbC9pMzg2L3BjL2dydWItc2V0dXAuYyx2DQpyZXRy
+aWV2aW5nIHJldmlzaW9uIDEuMzcNCmRpZmYgLXUgLXIxLjM3IGdydWItc2V0dXAuYw0KLS0tIHV0
+aWwvaTM4Ni9wYy9ncnViLXNldHVwLmMJMTggSnVuIDIwMDggMTc6MzU6MjYgLTAwMDAJMS4zNw0K
+KysrIHV0aWwvaTM4Ni9wYy9ncnViLXNldHVwLmMJMTkgSnVuIDIwMDggMTM6MzE6MzQgLTAwMDAN
+CkBAIC0zNjgsNyArMzY4LDcgQEANCiAgIA0KICAgLyogTWFrZSBzdXJlIHRoYXQgR1JVQiByZWFk
+cyB0aGUgaWRlbnRpY2FsIGltYWdlIGFzIHRoZSBPUy4gICovDQogICB0bXBfaW1nID0geG1hbGxv
+YyAoY29yZV9zaXplKTsNCi0gIGNvcmVfcGF0aCA9IGdydWJfdXRpbF9nZXRfcGF0aCAoREVGQVVM
+VF9ESVJFQ1RPUlkgImNvcmUuaW1nIiwgY29yZV9maWxlKTsNCisgIGNvcmVfcGF0aCA9IGdydWJf
+dXRpbF9nZXRfcGF0aCAoREVGQVVMVF9ESVJFQ1RPUlksIGNvcmVfZmlsZSk7DQogICANCiAgIC8q
+IEl0IGlzIGEgR29vZCBUaGluZyB0byBzeW5jIHR3byB0aW1lcy4gICovDQogICBzeW5jICgpOw0K
 
 
-How about adding a counter to grub_dprintf to make it easy to instrument
-GRUB and find which are the bottlenecks in boot time?
 
-Sidenote: perhaps it'd be a good idea to conditionalize all grub_dprintf
-calls with #ifdef DEBUG to obtain a smaller core.img.  It's not hard to
-ask a user to rebuild if dprintf is needed, and we can find non-ugly ways
-to do this without massive #ifdefs all over the code.
+--=-v66gRn5iiMhaGJpWFP6j--
 
--- 
-Robert Millan
+--=-4W+UF8Y7S6FeR4zAo5CC
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
+	digitalmente
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
 
---y0ulUmNC+osPPQO6
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="counter.diff"
+iQIVAwUASFpg7qSl+Fbdeo72AQJaUA//USQM7HJrrWITFJz1YCq37ZDove5bD2DE
+Umz1ltywAsLeyRfmu4GdeeaN5G5K/IlFX4AfB0JXd6IkuB4lZzUBStfS6mLe1Pin
+v5GbcjBpIlRw1AOhn4lTjZ4o40zXnfmtv4+ByF4RQgPapj8TlA3RaIgBYhXr/sAZ
+62NKpNLSpjHW5N7WDc41ndJ/AxBJgQuPj4iOGdFYS9KfeZvhjLDSuVmLLbtgUG7Z
+ZBBXjrX7cCtVmHXakm+Nit+/wsAurX8tFmfLTGneZntPz3TSYI0YgrYTYzI837+v
+fs3oKa+bZazTqYtckwysV28dTNBrPMrBtEpgk+gCWOZRLnjiC/qxlDNoXl35O230
+T/oX3VEcOcNvM/NheOGnPx9HzRUkxwi7iPZ2X4qVVXElqzBcE+2q4oV5vpQnALgK
+VsTARDUPEs+eDkODZ6CakuH43XNwI+3FnDKg/zAZvjIsUHsrL7XP2QIk9oJ5VTtP
+rZENVEtqElWMf+I92AdlJuNjjJNiyafWDKxzouEA/Mzm0rKiD6gSuUMPHJz5K49N
+hdXkv8F3PrNrFiPDj5HX4Q+mP+FgjfMuGNn3WIMqXAULFzRV1cDNlExv46ZJk6Io
+XAjNODqt/VbXhHHmQFbFgZnqgqw3DehqyP7BFwYs8juw0N5GB56t6PcKqPCYWRp6
+vTpibXyA40A=
+=VxAa
+-----END PGP SIGNATURE-----
 
-diff -x ChangeLog -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/include/grub/time.h ./include/grub/time.h
---- ../grub2/include/grub/time.h	2007-10-22 22:02:16.000000000 +0200
-+++ ./include/grub/time.h	2008-06-19 15:23:45.000000000 +0200
-@@ -23,6 +23,8 @@
- #include <grub/machine/time.h>
- #include <grub/cpu/time.h>
- 
-+extern grub_uint32_t grub_start_time;
-+
- void EXPORT_FUNC(grub_millisleep) (grub_uint32_t ms);
- void EXPORT_FUNC(grub_millisleep_generic) (grub_uint32_t ms);
- 
-diff -x ChangeLog -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/kern/main.c ./kern/main.c
---- ../grub2/kern/main.c	2008-02-10 18:05:10.000000000 +0100
-+++ ./kern/main.c	2008-06-19 15:19:45.000000000 +0200
-@@ -106,12 +106,15 @@ grub_load_normal_mode (void)
-   grub_print_error ();
- }
- 
-+grub_uint32_t grub_start_time;
-+
- /* The main routine.  */
- void
- grub_main (void)
- {
-   /* First of all, initialize the machine.  */
-   grub_machine_init ();
-+  grub_start_time = grub_get_rtc ();
- 
-   /* Hello.  */
-   grub_setcolorstate (GRUB_TERM_COLOR_HIGHLIGHT);
-diff -x ChangeLog -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/kern/misc.c ./kern/misc.c
---- ../grub2/kern/misc.c	2008-06-16 22:11:22.000000000 +0200
-+++ ./kern/misc.c	2008-06-19 15:26:40.000000000 +0200
-@@ -147,7 +147,15 @@ grub_real_dprintf (const char *file, con
-   
-   if (grub_strword (debug, "all") || grub_strword (debug, condition))
-     {
--      grub_printf ("%s:%d: ", file, line);
-+      grub_printf (
-+#ifndef GRUB_UTIL
-+		   "[%u] "
-+#endif
-+		   "%s:%d: ",
-+#ifndef GRUB_UTIL
-+		   grub_get_rtc () - grub_start_time,
-+#endif
-+		   file, line);
-       va_start (args, fmt);
-       grub_vprintf (fmt, args);
-       va_end (args);
+--=-4W+UF8Y7S6FeR4zAo5CC--
 
---y0ulUmNC+osPPQO6--
 
 
