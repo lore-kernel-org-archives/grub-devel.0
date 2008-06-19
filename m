@@ -1,48 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1K9KK9-00048u-3u
-	for mharc-grub-devel@gnu.org; Thu, 19 Jun 2008 09:37:13 -0400
+	id 1K9KSn-0001df-N6
+	for mharc-grub-devel@gnu.org; Thu, 19 Jun 2008 09:46:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1K9KK7-00046n-Et
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:37:11 -0400
+	id 1K9KSk-0001ar-C9
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:46:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1K9KK5-00044z-Ov
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:37:11 -0400
-Received: from [199.232.76.173] (port=57842 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1K9KK5-00044h-JA
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:37:09 -0400
-Received: from yx-out-1718.google.com ([74.125.44.158]:3398)
+	id 1K9KSi-0001YL-Gu
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:46:05 -0400
+Received: from [199.232.76.173] (port=53196 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1K9KSi-0001Y0-7a
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:46:04 -0400
+Received: from rv-out-0708.google.com ([209.85.198.243]:21632)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1K9KK5-0006ka-6t
-	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:37:09 -0400
-Received: by yx-out-1718.google.com with SMTP id 34so120722yxf.66
-	for <grub-devel@gnu.org>; Thu, 19 Jun 2008 06:37:08 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1K9KSh-0002nH-Kt
+	for grub-devel@gnu.org; Thu, 19 Jun 2008 09:46:03 -0400
+Received: by rv-out-0708.google.com with SMTP id k29so7231834rvb.6
+	for <grub-devel@gnu.org>; Thu, 19 Jun 2008 06:46:02 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:subject:from:to:in-reply-to
 	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=GAQFb+i3HkDFt2u4UAyr5wXI80LGzSoqep6zlc7XCMA=;
-	b=QnoJfDbWK8TcyEW178d2NG6KNEcmfYSQd5fbMNtPf2wB5ZKSJUy+dt7OU0c+DStBx0
-	0pO8Wa0R6GRnXdvdNo8yfO0+PJPO0wGFnMr5WI32H+1MrBXV2IgL2hz9ZG+hsyD6Fby6
-	nOkaFRXhBhGFMd41okff5ajSySzxpTgXCHdVQ=
+	bh=ysLDIptno2iR9faQi96SIrNjFRbvE3uOzGFhJ4cYtr0=;
+	b=fImYM6vTMOCKiTOQeoz8qnL12Kw2/TM9c0+hyEEGdB/Mw1Y6tb1zQbXJrnToqPEttw
+	Zn3Rrz1dMP/LlHji1PkwZZCzp8SwbdQo3FNz+spF4QSWVqVWK/eLUIYimIqMx+tHjvC6
+	SVbqpSk7rO5mlLrlXZajeBUhtzltany9TV3Yc=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=subject:from:to:in-reply-to:references:content-type:date:message-id
 	:mime-version:x-mailer;
-	b=hs5yb4u451vKxmhlXfwOapQm0j08DgmVPDeyPwW2Mgas3o2hrRH8rPb76YkS3XcyUE
-	yFuBoTFVNt/jqSKgrKMMvxGNzfJRJQep1Om/5/Uxm8NBKNhXqH1HyJa17zkwnl8Tft/u
-	YxCveh4JcSzzxno/QJk4N02oe/WY7QjpLHiO0=
-Received: by 10.151.46.3 with SMTP id y3mr3175701ybj.89.1213882618703;
-	Thu, 19 Jun 2008 06:36:58 -0700 (PDT)
+	b=q/d9EFL7/1wQA7aP8OSB+MESWKKu/4+2C6i22Phkvk1wVdrHaGkx+o+AKOAjNhdViu
+	7nCtHKKlGx26gkPy3lafLVsrc2Lfz7uL0KvP/73+K71d42pZRuCQvTKQ012Lx6KJeqR1
+	s0TgA2ICFwHPifQ/0LkMg8/i2GDyuyMY99Qn8=
+Received: by 10.140.127.13 with SMTP id z13mr6459778rvc.142.1213883162412;
+	Thu, 19 Jun 2008 06:46:02 -0700 (PDT)
 Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id o29sm1098795elf.14.2008.06.19.06.36.48
-	(version=SSLv3 cipher=RC4-MD5); Thu, 19 Jun 2008 06:36:55 -0700 (PDT)
+	by mx.google.com with ESMTPS id 27sm1000757wra.32.2008.06.19.06.46.00
+	(version=SSLv3 cipher=RC4-MD5); Thu, 19 Jun 2008 06:46:01 -0700 (PDT)
 From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 In-Reply-To: <20080619122137.GB9906@thorin>
 References: <1213874531.10018.5.camel@localhost> <20080619122137.GB9906@thorin>
 Content-Type: multipart/signed; micalg=pgp-sha1;
 	protocol="application/pgp-signature";
-	boundary="=-4W+UF8Y7S6FeR4zAo5CC"
-Date: Thu, 19 Jun 2008 15:36:46 +0200
-Message-Id: <1213882606.10018.9.camel@localhost>
+	boundary="=-X5kL6l9RZMN3xxhrqdPA"
+Date: Thu, 19 Jun 2008 15:46:07 +0200
+Message-Id: <1213883167.10018.11.camel@localhost>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.2 
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
@@ -59,14 +59,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Jun 2008 13:37:11 -0000
+X-List-Received-Date: Thu, 19 Jun 2008 13:46:06 -0000
 
 
---=-4W+UF8Y7S6FeR4zAo5CC
-Content-Type: multipart/mixed; boundary="=-v66gRn5iiMhaGJpWFP6j"
+--=-X5kL6l9RZMN3xxhrqdPA
+Content-Type: multipart/mixed; boundary="=-0L7823uVni8QrUyDANrj"
 
 
---=-v66gRn5iiMhaGJpWFP6j
+--=-0L7823uVni8QrUyDANrj
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
@@ -82,10 +82,10 @@ El jue, 19-06-2008 a las 14:21 +0200, Robert Millan escribi=C3=B3:
 > Thanks.  Please could you include a ChangeLog entry?
 >=20
 
-Erm, ok... I didn't know if I just had to write it here or include it in
-the patch, so I did the latter
+Oops. There's a small typo in my ChangeLog entry (pc-grub-setup.c
+instead of pc/grub-setup.c). It has been corrected in this version
 
---=-v66gRn5iiMhaGJpWFP6j
+--=-0L7823uVni8QrUyDANrj
 Content-Disposition: attachment; filename=grub_setup.diff
 Content-Type: text/x-patch; name=grub_setup.diff; charset=utf-8
 Content-Transfer-Encoding: base64
@@ -96,7 +96,7 @@ YjIvQ2hhbmdlTG9nLHYNCnJldHJpZXZpbmcgcmV2aXNpb24gMS43MjcNCmRpZmYgLXUgLXIxLjcy
 NyBDaGFuZ2VMb2cNCi0tLSBDaGFuZ2VMb2cJMTkgSnVuIDIwMDggMTM6MDk6MTYgLTAwMDAJMS43
 MjcNCisrKyBDaGFuZ2VMb2cJMTkgSnVuIDIwMDggMTM6MzE6MzMgLTAwMDANCkBAIC0xLDMgKzEs
 OCBAQA0KKzIwMDgtMDYtMTkgIEphdmllciBNYXJ0w61uICA8bG9yZGhhYmJpdEBnbWFpbC5jb20+
-DQorDQorICAqIHV0aWwvaTM4Ni9wYy1ncnViLXNldHVwLmMgKHNldHVwKTogUmVtb3ZlIGxpdGVy
+DQorDQorICAqIHV0aWwvaTM4Ni9wYy9ncnViLXNldHVwLmMgKHNldHVwKTogUmVtb3ZlIGxpdGVy
 YWwgImNvcmUuaW1nIiBpbiBhIGNhbGwgdG8NCisgIHJlc29sdmUgdGhlIGNvcmUgaW1hZ2UgbG9j
 YXRpb24gdGhhdCBlZmZlY3RpdmVseSBhcHBlbmRlZCB0aGUgbmFtZSB0d2ljZS4NCisNCiAyMDA4
 LTA2LTE5ICBSb2JlcnQgTWlsbGFuICA8cm1oQGF5YmFidHUuY29tPg0KIA0KIAkqIGNvbW1hbmRz
@@ -116,9 +116,9 @@ IEl0IGlzIGEgR29vZCBUaGluZyB0byBzeW5jIHR3byB0aW1lcy4gICovDQogICBzeW5jICgpOw0K
 
 
 
---=-v66gRn5iiMhaGJpWFP6j--
+--=-0L7823uVni8QrUyDANrj--
 
---=-4W+UF8Y7S6FeR4zAo5CC
+--=-X5kL6l9RZMN3xxhrqdPA
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
 	digitalmente
@@ -126,22 +126,22 @@ Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.6 (GNU/Linux)
 
-iQIVAwUASFpg7qSl+Fbdeo72AQJaUA//USQM7HJrrWITFJz1YCq37ZDove5bD2DE
-Umz1ltywAsLeyRfmu4GdeeaN5G5K/IlFX4AfB0JXd6IkuB4lZzUBStfS6mLe1Pin
-v5GbcjBpIlRw1AOhn4lTjZ4o40zXnfmtv4+ByF4RQgPapj8TlA3RaIgBYhXr/sAZ
-62NKpNLSpjHW5N7WDc41ndJ/AxBJgQuPj4iOGdFYS9KfeZvhjLDSuVmLLbtgUG7Z
-ZBBXjrX7cCtVmHXakm+Nit+/wsAurX8tFmfLTGneZntPz3TSYI0YgrYTYzI837+v
-fs3oKa+bZazTqYtckwysV28dTNBrPMrBtEpgk+gCWOZRLnjiC/qxlDNoXl35O230
-T/oX3VEcOcNvM/NheOGnPx9HzRUkxwi7iPZ2X4qVVXElqzBcE+2q4oV5vpQnALgK
-VsTARDUPEs+eDkODZ6CakuH43XNwI+3FnDKg/zAZvjIsUHsrL7XP2QIk9oJ5VTtP
-rZENVEtqElWMf+I92AdlJuNjjJNiyafWDKxzouEA/Mzm0rKiD6gSuUMPHJz5K49N
-hdXkv8F3PrNrFiPDj5HX4Q+mP+FgjfMuGNn3WIMqXAULFzRV1cDNlExv46ZJk6Io
-XAjNODqt/VbXhHHmQFbFgZnqgqw3DehqyP7BFwYs8juw0N5GB56t6PcKqPCYWRp6
-vTpibXyA40A=
-=VxAa
+iQIVAwUASFpjH6Sl+Fbdeo72AQLYtQ//Ztxc9mMCUTUxts42s2KlJZDcNxR3QhkU
+tBowdFLz/nxrbpn+Us0cTWDqcMbdgYis15AA/pJA3xNf4TFqeI9MQcQhbeu5itpR
+UiyAJRLhXs4wSSDW8rQrXKMdlkm9qUPkxSKoLMR+M0CCjNc6JDyMRE3CGsVT1jm0
+1DYR6RQF54lk+eeF5j32OYdDLZ+0hp1LZThz8N1L6reEWySTJdmmJaROGOjEfuuF
+MJRDb2JamNzAseCnJy3TjslT0yEC/9N6saiERRj8FgXehcpGVQsjzx2Zx7nDPdvz
+X7O0dkvpg8Q/e7r7Sl2ab4V8PK8g3pTjOEj5I+o6quqVNyQpR0P6rU51WaSqBn1I
+xA+YIc4Yk6BRVsX9oRxNSBhVuPs5E6BtrrgaRiLfaGQCIWzBmQnphptEQ66SAfCy
+av4YGMSUpVtmkWY2a/WJhNvFNP6nW2P7ZFDmflqQo9bFq+H4ht8e1ppuYKaSGaFH
+YPYW7Z0l2kKK8Sn4AFLe+ozdPeGZO4yYSBS+eES9Bq8x3YIdf5dfJ1fjlsU3rhKQ
+rMUoDGh8h5u7rkzaGq90rT7ReVMd6vFeJ9nqG1KmXAjNDb/Fq7GVljgj+rQjmjyC
+JLms7iefD22JXEJeBvoxD+HUihZEkJi8nfBBMkmki/xHRpWa8McM9EI7sugu9ifL
+hI5ptMjLyc4=
+=Cpah
 -----END PGP SIGNATURE-----
 
---=-4W+UF8Y7S6FeR4zAo5CC--
+--=-X5kL6l9RZMN3xxhrqdPA--
 
 
 
