@@ -1,35 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KAnxg-0003dn-U4
-	for mharc-grub-devel@gnu.org; Mon, 23 Jun 2008 11:28:08 -0400
+	id 1KAo5s-000818-Vt
+	for mharc-grub-devel@gnu.org; Mon, 23 Jun 2008 11:36:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KAnxf-0003dP-6h
-	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:28:07 -0400
+	id 1KAo5r-00080I-JZ
+	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:36:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KAnxd-0003cz-KP
-	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:28:06 -0400
-Received: from [199.232.76.173] (port=47311 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KAnxd-0003cw-Gv
-	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:28:05 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:42129
-	helo=kirsi2.rokki.sonera.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KAnxd-0002a3-Fc
-	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:28:05 -0400
-Received: from [127.0.0.1] (88.193.32.97) by kirsi2.rokki.sonera.fi (8.5.014)
-	id 4858893A00355B28 for grub-devel@gnu.org;
-	Mon, 23 Jun 2008 18:28:04 +0300
-Message-ID: <485FC10E.7080203@nic.fi>
-Date: Mon, 23 Jun 2008 18:28:14 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080623063655.068e5154@gibibit.com>	<ca0f59980806230715j50ff5f74g98be375e089d8016@mail.gmail.com>	<485FBDBD.1070003@nic.fi>
-	<ca0f59980806230825p41215aaan3f0c29902749fec@mail.gmail.com>
+	id 1KAo5q-0007z6-2N
+	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:36:35 -0400
+Received: from [199.232.76.173] (port=45483 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KAo5p-0007ym-Pv
+	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:36:33 -0400
+Received: from gateway04.websitewelcome.com ([67.18.125.4]:54910)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KAo5p-0006Uk-Rf
+	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:36:34 -0400
+Received: (qmail 15121 invoked from network); 23 Jun 2008 15:41:41 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway04.websitewelcome.com with SMTP; 23 Jun 2008 15:41:41 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:54052
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KAo5m-0002bk-BH
+	for grub-devel@gnu.org; Mon, 23 Jun 2008 10:36:30 -0500
+Date: Mon, 23 Jun 2008 08:36:30 -0700
+From: Colin D Bennett <colin@gibibit.com>
+To: grub-devel@gnu.org
+Message-ID: <20080623083630.6e51715b@gibibit.com>
 In-Reply-To: <ca0f59980806230825p41215aaan3f0c29902749fec@mail.gmail.com>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: Quoted-Printable
+References: <20080623063655.068e5154@gibibit.com>
+	<ca0f59980806230715j50ff5f74g98be375e089d8016@mail.gmail.com>
+	<485FBDBD.1070003@nic.fi>
+	<ca0f59980806230825p41215aaan3f0c29902749fec@mail.gmail.com>
+X-Mailer: Claws Mail 3.4.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
 Subject: Re: DEFLATE compression
 X-BeenThere: grub-devel@gnu.org
@@ -44,26 +55,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Jun 2008 15:28:07 -0000
+X-List-Received-Date: Mon, 23 Jun 2008 15:36:36 -0000
 
-Bean wrote:
-> On Mon, Jun 23, 2008 at 11:14 PM, Vesa J=E4=E4skel=E4inen <chaac@nic.fi=
+On Mon, 23 Jun 2008 23:25:13 +0800
+Bean <bean123ch@gmail.com> wrote:
+
+> On Mon, Jun 23, 2008 at 11:14 PM, Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac=
+@nic.fi>
 > wrote:
->> Hi Bean,
->>
->> Can you check the interface as you have previously worked with it? Thi=
-s
->> would free Colin to work on more important aspects.
+> > Hi Bean,
+> >
+> > Can you check the interface as you have previously worked with it?
+> > This would free Colin to work on more important aspects.
 >=20
 > Hi,
 >=20
 > Ok. But I have other things to fix at the moment, is this urgent ?
->=20
 
-Nope. Take your time. Uncompressed format is Ok for now, but later it=20
-should be compressed.
+It is not urgent.  I will defer implementing font compression until a
+later date, as it is not critical to the design or functionality: it is
+merely a nice optimization.
 
 Thanks,
-Vesa J=E4=E4skel=E4inen
+Colin
 
 
