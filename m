@@ -1,48 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KAo5s-000818-Vt
-	for mharc-grub-devel@gnu.org; Mon, 23 Jun 2008 11:36:37 -0400
+	id 1KAuAQ-0005M2-03
+	for mharc-grub-devel@gnu.org; Mon, 23 Jun 2008 18:05:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KAo5r-00080I-JZ
-	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:36:35 -0400
+	id 1KAuAN-0005L8-CX
+	for grub-devel@gnu.org; Mon, 23 Jun 2008 18:05:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KAo5q-0007z6-2N
-	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:36:35 -0400
-Received: from [199.232.76.173] (port=45483 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KAo5p-0007ym-Pv
-	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:36:33 -0400
-Received: from gateway04.websitewelcome.com ([67.18.125.4]:54910)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KAo5p-0006Uk-Rf
-	for grub-devel@gnu.org; Mon, 23 Jun 2008 11:36:34 -0400
-Received: (qmail 15121 invoked from network); 23 Jun 2008 15:41:41 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway04.websitewelcome.com with SMTP; 23 Jun 2008 15:41:41 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:54052
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KAo5m-0002bk-BH
-	for grub-devel@gnu.org; Mon, 23 Jun 2008 10:36:30 -0500
-Date: Mon, 23 Jun 2008 08:36:30 -0700
-From: Colin D Bennett <colin@gibibit.com>
+	id 1KAuAM-0005KY-6X
+	for grub-devel@gnu.org; Mon, 23 Jun 2008 18:05:38 -0400
+Received: from [199.232.76.173] (port=38538 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KAuAM-0005KQ-3J
+	for grub-devel@gnu.org; Mon, 23 Jun 2008 18:05:38 -0400
+Received: from mail10.copyleft.no ([195.159.105.140]:54713)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <trantorvega@gmail.com>) id 1KAuAL-0005Os-Fi
+	for grub-devel@gnu.org; Mon, 23 Jun 2008 18:05:37 -0400
+Received: from mail.mailgateway.no ([82.117.37.108])
+	by mail10.copyleft.no with esmtp (Exim 4.66 (FreeBSD))
+	(envelope-from <trantorvega@gmail.com>) id 1KAuAI-000MZS-OD
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 00:05:34 +0200
+Received: from host127-190-dynamic.8-87-r.retail.telecomitalia.it
+	([87.8.190.127] helo=[192.168.37.3])
+	by mail.mailgateway.no with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.60 (FreeBSD)) (envelope-from <trantorvega@gmail.com>)
+	id 1KAuAI-000Bg2-Do
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 00:05:34 +0200
+Message-ID: <48601E23.7040009@gmail.com>
+Date: Tue, 24 Jun 2008 00:05:23 +0200
+From: Fulvio Scapin <trantorvega@gmail.com>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080619)
+MIME-Version: 1.0
 To: grub-devel@gnu.org
-Message-ID: <20080623083630.6e51715b@gibibit.com>
-In-Reply-To: <ca0f59980806230825p41215aaan3f0c29902749fec@mail.gmail.com>
-References: <20080623063655.068e5154@gibibit.com>
-	<ca0f59980806230715j50ff5f74g98be375e089d8016@mail.gmail.com>
-	<485FBDBD.1070003@nic.fi>
-	<ca0f59980806230825p41215aaan3f0c29902749fec@mail.gmail.com>
-X-Mailer: Claws Mail 3.4.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: DEFLATE compression
+Content-Type: text/plain; charset=ISO-8859-15
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
+Subject: Grub2 usb stick boot error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,28 +47,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Jun 2008 15:36:36 -0000
+X-List-Received-Date: Mon, 23 Jun 2008 22:05:39 -0000
 
-On Mon, 23 Jun 2008 23:25:13 +0800
-Bean <bean123ch@gmail.com> wrote:
+I am having a problem using Grub2 to boot some bootable partition stored
+on a usb stick.
+Basically I am trying to fit several distros, all fat partitions made
+bootable with syslinux, on a usb stick and use grub2 to select and boot
+one of them.
+I should say that I come across two distinct cases, one using a GPT
+label and a much worse one employing the usual dos label.
+First I tried the gpt label cause I didn't relish the idea of using
+extended partitions. On a 8GB stick I create a BIOS Boot Partition,
+marked it with parted, and grub embedded itself in it with no problem.
+Then a second partition containing the configuration of grub, and
+further on several partitions containing distros, all fat16 bootable
+thanks to syslinux. I discovered, to my surprise, that grub allows me to
+boot only the third and fouth partition, while anyone beyond the fourth
+gives me boot error. I even created a fifth partition containing the
+exact same files of the fourth, and while the fourth boots, the fifth
+still doesn't.
+Then, on another stick, a 4GB one, I tried with a dos label. This time,
+after countless tries to get grub installed, and having succeeded, I
+discover that I can't boot any partition, even when having just two
+partitions, one with the configuration of grub and the other a bootable
+fat16 fs with a distro.
+I tried Grub legacy and it works fine. I tried chainloading Grub2 from
+Grub Legacy, just to make an attempt, and still no luck booting from Grub2.
+I have to specify the with booting one of the volumes I mean
+chainloading syslinux on it, doing a "chainloader +1" on the volume.
+The Grub 2 console works fine (it's brilliant by the way) but I can't
+chainload anything (with the GPT restricted exception detailed above. )
+I compiled and run grub2 (from cvs and from git) on a Gentoo system
+running on a Macbook, and tested the sticks on 2 common x86 machines and
+with qemu with the same results.
+I figuratively beating my head against the wall, so any help or comment
+would be greatly appreciated.
 
-> On Mon, Jun 23, 2008 at 11:14 PM, Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac=
-@nic.fi>
-> wrote:
-> > Hi Bean,
-> >
-> > Can you check the interface as you have previously worked with it?
-> > This would free Colin to work on more important aspects.
->=20
-> Hi,
->=20
-> Ok. But I have other things to fix at the moment, is this urgent ?
+P.S.
 
-It is not urgent.  I will defer implementing font compression until a
-later date, as it is not critical to the design or functionality: it is
-merely a nice optimization.
+I suppose I could just use Grub Legacy, but I just like Grub 2
+immensely, so I'll keep that solution as a last resort, or maybe
+chainload Grub2 from Grub Legacy at least to use the shell.
 
-Thanks,
-Colin
+Thanks in advance,
+Fulvio Scapin
 
 
