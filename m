@@ -1,52 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KB2PQ-0004al-Fj
-	for mharc-grub-devel@gnu.org; Tue, 24 Jun 2008 02:53:44 -0400
+	id 1KB81J-0006Z5-IW
+	for mharc-grub-devel@gnu.org; Tue, 24 Jun 2008 08:53:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KB2PP-0004YK-0n
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 02:53:43 -0400
+	id 1KB81H-0006Yo-KJ
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 08:53:11 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KB2PN-0004XY-6m
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 02:53:42 -0400
-Received: from [199.232.76.173] (port=48544 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KB2PN-0004XV-2I
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 02:53:41 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:16324)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <trantorvega@gmail.com>)
-	id 1KB2PM-0004fe-BS
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 02:53:40 -0400
-Received: from fk-out-0910.google.com ([209.85.128.190])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <trantorvega@gmail.com>) id 1KB2PK-0007qE-TY
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 02:53:39 -0400
-Received: by fk-out-0910.google.com with SMTP id 18so2685484fkq.10
-	for <grub-devel@gnu.org>; Mon, 23 Jun 2008 23:53:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:to:x-mailer
-	:message-id:from:date;
-	bh=Ai7jqI1mFj5kD6OW18d7VumJNQ59e5Gg98oZTO3F1tI=;
-	b=OEn2LYR1sDEJjijbF9A+LU+yW/Ey/3zqC9OfVxjhQagCc0dwPvccg2dKrfnh6/Jf+C
-	34shsfTdVDvNrm9+PTohmzhujg5DW3AU9Ps/XAhiW5ZqRp0lXwGm8zsHXpB9F9rEOheJ
-	SSH3D18XVyBxja+QDJBhPKOjWYg5YZWd6AT4Y=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:to:x-mailer:message-id:from:date;
-	b=sSPdKJQvRjGQtPvbO7pHi8wsYy3x9UO8hOJc0lUnLdAbNoWmj78ptLj+nFSS5FRRw/
-	X7c/d1dUmUqzTUTgubRpkH+TlKcAhwy1C8VN4pR7kFEWh6AzLo14alAjddfboBQ0+L26
-	/UDWbQ+W1KBGyP0mW9/T+2nBksw+ZXKxDPXi4=
-Received: by 10.78.194.8 with SMTP id r8mr3166061huf.88.1214290416960;
-	Mon, 23 Jun 2008 23:53:36 -0700 (PDT)
-Received: from ?217.201.128.196? ( [217.201.128.196])
-	by mx.google.com with ESMTPS id 24sm4240989huf.1.2008.06.23.23.53.33
-	(version=TLSv1/SSLv3 cipher=RC4-MD5);
-	Mon, 23 Jun 2008 23:53:36 -0700 (PDT)
-To: <grub-devel@gnu.org>
-X-Mailer: ChatterEmail+ for Treo 6xx/700p (3.0.18)
-Message-ID: <3297142549.1630776@smtp.gmail.com>
-From: trantorvega@gmail.com
-Date: Mon, 23 Jun 2008 23:53:36 -0700 (PDT)
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: Grub2 usb stick boot error
+	id 1KB81G-0006YY-J2
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 08:53:10 -0400
+Received: from [199.232.76.173] (port=59408 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KB81G-0006YV-Dx
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 08:53:10 -0400
+Received: from mta31.charter.net ([216.33.127.82]:53173)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KB81F-0008A1-Oz
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 08:53:10 -0400
+Received: from aarprv06.charter.net ([10.20.200.76]) by mta31.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080624125257.MZVE2641.mta31.charter.net@aarprv06.charter.net>
+	for <grub-devel@gnu.org>; Tue, 24 Jun 2008 08:52:57 -0400
+Received: from [192.168.0.102] (really [71.10.234.12])
+	by aarprv06.charter.net with ESMTP
+	id <20080624125257.VJBN3194.aarprv06.charter.net@[192.168.0.102]>
+	for <grub-devel@gnu.org>; Tue, 24 Jun 2008 08:52:57 -0400
+Message-ID: <4860EE1F.7000207@isaac.cedarswampstudios.org>
+Date: Tue, 24 Jun 2008 08:52:47 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
+MIME-Version: 1.0
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980806201004w5dbd072n7032dbb16d89cf2@mail.gmail.com>
+	<ca0f59980806211004wc7ebb31j405201e26833a657@mail.gmail.com>
+In-Reply-To: <ca0f59980806211004wc7ebb31j405201e26833a657@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
+Subject: Re: [PATCH] New x86_64 EFI patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,30 +48,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jun 2008 06:53:43 -0000
+X-List-Received-Date: Tue, 24 Jun 2008 12:53:12 -0000
 
+Bean wrote:
+> On Sat, Jun 21, 2008 at 1:04 AM, Bean <bean123ch@gmail.com> wrote:
+>> Hi,
+>>
+>> This new patch add the following function to the original x86_64 EFI patch:
+>>
+>> 1, Fix menu drawing problem
+>> It maps the unicode char to EFI char so that the rectangle box is
+>> showed properly
+>>
+>> 2, Handle command line option for chainloader command
+>>
+>> 3, Add new command appleloader
+>> The command is used to enable bios boot in apple's bootcamp, for example
+>>
+>> boot from legacy mbr:
+>> appleloader HD
+>> boot
+>>
+>> boot from legacy cd:
+>> appleloader CD
+>> boot
+>>
+>> boot from usb:
+>> appleloader USB
+>> boot
+>>
+>> The usb booting may not work in some machine.
+> 
+> Hi,
+> 
+> I also fix a few problem in the linux loader, now it can load both 686
+> and x86_64 kernel from 64-bit EFI firmware.
+> 
+> Would someone test it in 32-bit EFI ?
 
------Original Message-----
-From: Bean <bean123ch@gmail.com>
-Date: Tuesday, giu 24, 2008 5:46 am
-Subject: Re: Grub2 usb stick boot error
-To: "The development of GRUB 2" <grub-devel@gnu.org>Reply-To: The development of GRUB 2 <grub-devel@gnu.org>
+with just that patch against CVS, for me
 
+- linux then initrd doesn't run out of memory (that fix is still there). 
+  On the other hand, 'linux' with wrong parameters so I repeated the 
+command, did give me such an error.  In any case, trying again perfectly 
+and booting, gave me the same (as my last test with your EFI patches) 
+hanging on the GRUB terminal, not booting successfully.
 
+- appleloader always tells me "Model : Core Duo/Solo" and nothing else 
+(no matter whether I give it a parameter or not).  If I say "boot" 
+nothing happens, it just stays in GRUB prompt and I can enter more 
+commands.  (admittedly, I think I didn't *have* anything to boot in my 
+CD drive, USB or MBR)
 
->Hi,
->
->First, you can check the size of partition, for example, does the ones that doesn't boot cross any boundary, like 4G/2G ?
->
->Also, you mention it apply to qemu as well, how do you test it, can you produce a qemu image that illustrate the problem ?
->
->-- 
->Bean
->
->
-I'll check and prepare a qemu image within the day.
-Thanks
-
-
+-Isaac
 
 
