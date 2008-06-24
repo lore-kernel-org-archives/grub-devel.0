@@ -1,41 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KBGYW-0001RQ-Tw
-	for mharc-grub-devel@gnu.org; Tue, 24 Jun 2008 18:00:04 -0400
+	id 1KBHdv-0006MW-Q1
+	for mharc-grub-devel@gnu.org; Tue, 24 Jun 2008 19:09:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KBGYV-0001RC-1h
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 18:00:03 -0400
+	id 1KBHdu-0006Lu-4O
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 19:09:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KBGYQ-0001Q9-BY
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 18:00:02 -0400
-Received: from [199.232.76.173] (port=37839 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KBGYQ-0001Pz-75
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 17:59:58 -0400
-Received: from mta31.charter.net ([216.33.127.82]:46380)
+	id 1KBHds-0006Li-T8
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 19:09:41 -0400
+Received: from [199.232.76.173] (port=32821 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KBHds-0006Lf-MS
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 19:09:40 -0400
+Received: from fk-out-0910.google.com ([209.85.128.188]:44299)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KBGYO-00029o-Tl
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 17:59:57 -0400
-Received: from aarprv06.charter.net ([10.20.200.76]) by mta31.charter.net
-	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
-	id <20080624215927.EIMP2641.mta31.charter.net@aarprv06.charter.net>
-	for <grub-devel@gnu.org>; Tue, 24 Jun 2008 17:59:27 -0400
-Received: from [192.168.0.102] (really [71.10.234.12])
-	by aarprv06.charter.net with ESMTP
-	id <20080624215927.ZBHQ3194.aarprv06.charter.net@[192.168.0.102]>
-	for <grub-devel@gnu.org>; Tue, 24 Jun 2008 17:59:27 -0400
-Message-ID: <48616E3E.5010508@isaac.cedarswampstudios.org>
-Date: Tue, 24 Jun 2008 17:59:26 -0400
-From: Isaac Dupree <id@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
+	(envelope-from <trantorvega@gmail.com>) id 1KBHdr-0006VW-OA
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 19:09:40 -0400
+Received: by fk-out-0910.google.com with SMTP id 18so3010017fkq.10
+	for <grub-devel@gnu.org>; Tue, 24 Jun 2008 16:09:34 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type:references;
+	bh=SiTfvpivzewA9Ns81EzhVnMmxK5mjdVUJtSqw6Rjdrc=;
+	b=GeyalwT2/gB9NlE5lZerJ9c545JdgBbdplgMmPYtKt+pNUQ/CW8x8tHGuw0b6uCd94
+	JuqYrPnendllKu68UQdb7ipQe0ZUyzzoy63/a2+k/zNUbicI1Qd3wgzaQU9Tn+n62nhK
+	Mpqn7Z8EYHexC+J3OsuQyUTtWR28NTHFoFigE=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:references;
+	b=MJXgcfWQR3kexlUSbmaU/kfO70efAj6Ruy/bMu8SiF/BRHjhz8HmEZACVT2xc2IdP5
+	HjGea90wX1ugJPc24QCwZ9DSIeuf5rhUWcLnJeruV0T7mk8dp/r6adrkTvHZ7BNjEr7s
+	Wl62Hpe0Y07YhRbu33m5np6g70QdtJ7IITLsU=
+Received: by 10.78.167.12 with SMTP id p12mr3564663hue.89.1214348974136;
+	Tue, 24 Jun 2008 16:09:34 -0700 (PDT)
+Received: by 10.78.129.5 with HTTP; Tue, 24 Jun 2008 16:09:34 -0700 (PDT)
+Message-ID: <10d077c60806241609h355c09c4x458ba5a5876b01aa@mail.gmail.com>
+Date: Wed, 25 Jun 2008 01:09:34 +0200
+From: "Fulvio Scapin" <trantorvega@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <10d077c60806241337k444198dale41e1bf8edba9ae7@mail.gmail.com>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980806201004w5dbd072n7032dbb16d89cf2@mail.gmail.com>	<ca0f59980806211004wc7ebb31j405201e26833a657@mail.gmail.com>	<4860EE1F.7000207@isaac.cedarswampstudios.org>	<ca0f59980806240612l58f66821jb0225691f107c9ca@mail.gmail.com>	<48612762.1090808@isaac.cedarswampstudios.org>
-	<ca0f59980806241011p29238a9q5ea4a05c2f2a9467@mail.gmail.com>
-In-Reply-To: <ca0f59980806241011p29238a9q5ea4a05c2f2a9467@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Chzlrs: 0
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
-Subject: Re: [PATCH] New x86_64 EFI patch
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_28063_26688008.1214348974114"
+References: <48601E23.7040009@gmail.com>
+	<ca0f59980806232045sa001ae0xbfe2bc1f04819edd@mail.gmail.com>
+	<10d077c60806241337k444198dale41e1bf8edba9ae7@mail.gmail.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Grub2 usb stick boot error
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,60 +57,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jun 2008 22:00:03 -0000
+X-List-Received-Date: Tue, 24 Jun 2008 23:09:42 -0000
 
-Bean wrote:
->>> Also, you can try adding video=efifb to the command line, does it show
->>> kernel message ?
->> I'll try that soon, does it need any special customization of the kernel?
-> 
-> You can try the kernel I extract from Fedora's efidisk:
-> 
-> http://grub4dos.sourceforge.net/grub2/efi.rar
-> 
-> It's 2.6.25. But there is a small problem with this kernel, the screen
-> would scramble after some kernel output. This is caused by the agp
-> driver, not grub's fault.
+------=_Part_28063_26688008.1214348974114
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Results:
-Whatever linux kernel I pick, adding video=efifb to its commandline 
-causes grub to output a couple extra lines in response to `linux`:
-Video mode: 1280x800-32@59
-Video framebuffer: 80000000
+USB stick with dos label:
 
-Even with video=efifb, the Ubuntu kernel works no better.  But that 
-Fedora kernel you mentioned, does work:
-- with video=efifb, the penguin and kernel messages flash onto the 
-screen for a moment before the screen turns into gibberish.
-- without, the screen just turns into different gibberish, which is 
-still an improvement over the GRUB screen remaining there :-)
+Model: Kingston DataTraveler 2.0 (scsi)
+Disco /dev/sdf: 4006MB
+Dimensione del settore (logica/fisica): 512B/512B
+Tabella delle partizioni: msdos
 
-Of course, that Linux kernel doesn't bring me to anything *usable*... 
-but it shows that we're loading Linux and it's probably possible to work 
-in practice by compiling a new enough Linux with the right configs (and 
-maybe patches)
+Numero  Inizio  Fine    Dimensione  Tipo      File System  Flag
+ 1      31,7kB  55,1MB  55,1MB      primary   ext2
+ 2      55,1MB  185MB   130MB       primary   fat16        lba
+ 3      185MB   295MB   110MB       primary   fat16        lba
+ 4      295MB   4003MB  3708MB      extended
+ 5      295MB   405MB   110MB       logical   fat16        lba
 
 
->>>> - appleloader always tells me "Model : Core Duo/Solo" and nothing else
->>>> (no
->>>> matter whether I give it a parameter or not).  If I say "boot" nothing
->>>> happens, it just stays in GRUB prompt and I can enter more commands.
->>>>  (admittedly, I think I didn't *have* anything to boot in my CD drive,
->>>> USB
->>>> or MBR)
->>> The model is quite old, it's possible that it uses xom. Is there a
->>> /System/Library/CoreServices/xom.efi in the OSX partition ?
->> only one year old :)))
-> 
-> Interesting, according to refit, this should be an early 2006 model.
-> Refit does work, doesn't it ?
 
-refit doesn't tell *me* anything about the model when I'm in refit.  In 
-case what your appleloader says was confusing you, I actually have a 
-2.16 GHz Intel Core 2 Duo CPU (yes, 64-bit capable, I've just never used 
-it in that way).  I'm still running refit 0.9 though since I never yet 
-bothered to upgrade to 0.10 or 0.11, and since it works fine for me.
+2 and 5 with same data. The 2nd partition boots, the other doesn't.
 
--Isaac
+Same stick, new layout:
+Model: Kingston DataTraveler 2.0 (scsi)
+Disco /dev/sdf: 4006MB
+Dimensione del settore (logica/fisica): 512B/512B
+Tabella delle partizioni: msdos
+
+Numero  Inizio  Fine    Dimensione  Tipo      File System  Flag
+ 1      31,7kB  55,1MB  55,1MB      primary   ext2
+ 2      55,1MB  185MB   130MB       primary   fat16        lba
+ 3      185MB   398MB   213MB       extended
+ 5      185MB   398MB   213MB       logical   fat16        lba
+ 4      398MB   4003MB  3606MB      primary   fat32        lba
+
+This time 2,4 and 5 all can succeed to boot. All contain the same data.
+I confess I do not quite understand.
+In both cases above I chainloaded Grub 2 from Grub Legacy.
+
+------=_Part_28063_26688008.1214348974114
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+USB stick with dos label:<br><br>Model: Kingston DataTraveler 2.0 (scsi)<br>Disco /dev/sdf: 4006MB<br>Dimensione del settore (logica/fisica): 512B/512B<br>Tabella delle partizioni: msdos<br><br>Numero&nbsp; Inizio&nbsp; Fine&nbsp;&nbsp;&nbsp; Dimensione&nbsp; Tipo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; File System&nbsp; Flag<br>
+&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 31,7kB&nbsp; 55,1MB&nbsp; 55,1MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; primary&nbsp;&nbsp; ext2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br>&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 55,1MB&nbsp; 185MB&nbsp;&nbsp; 130MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; primary&nbsp;&nbsp; fat16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; lba <br>&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 185MB&nbsp;&nbsp; 295MB&nbsp;&nbsp; 110MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; primary&nbsp;&nbsp; fat16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; lba <br>&nbsp;4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 295MB&nbsp;&nbsp; 4003MB&nbsp; 3708MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; extended&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br>
+&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 295MB&nbsp;&nbsp; 405MB&nbsp;&nbsp; 110MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; logical&nbsp;&nbsp; fat16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; lba <br><br><br><br>2 and 5 with same data. The 2nd partition boots, the other doesn&#39;t.<br><br>Same stick, new layout:<br>Model: Kingston DataTraveler 2.0 (scsi)<br>
+Disco /dev/sdf: 4006MB<br>Dimensione del settore (logica/fisica): 512B/512B<br>Tabella delle partizioni: msdos<br><br>Numero&nbsp; Inizio&nbsp; Fine&nbsp;&nbsp;&nbsp; Dimensione&nbsp; Tipo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; File System&nbsp; Flag<br>&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 31,7kB&nbsp; 55,1MB&nbsp; 55,1MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; primary&nbsp;&nbsp; ext2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br>
+&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 55,1MB&nbsp; 185MB&nbsp;&nbsp; 130MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; primary&nbsp;&nbsp; fat16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; lba <br>&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 185MB&nbsp;&nbsp; 398MB&nbsp;&nbsp; 213MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; extended&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br>&nbsp;5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 185MB&nbsp;&nbsp; 398MB&nbsp;&nbsp; 213MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; logical&nbsp;&nbsp; fat16&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; lba <br>&nbsp;4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 398MB&nbsp;&nbsp; 4003MB&nbsp; 3606MB&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; primary&nbsp;&nbsp; fat32&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; lba <br>
+<br>This time 2,4 and 5 all can succeed to boot. All contain the same data.<br>I confess I do not quite understand.<br>In both cases above I chainloaded Grub 2 from Grub Legacy.<br><br>
+
+------=_Part_28063_26688008.1214348974114--
 
 
