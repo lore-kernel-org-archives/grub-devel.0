@@ -1,55 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KBC39-0001NW-2p
-	for mharc-grub-devel@gnu.org; Tue, 24 Jun 2008 13:11:23 -0400
+	id 1KBErP-0006gd-1B
+	for mharc-grub-devel@gnu.org; Tue, 24 Jun 2008 16:11:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KBC37-0001NB-PZ
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 13:11:21 -0400
+	id 1KBErN-0006gT-FU
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 16:11:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KBC36-0001Mf-CJ
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 13:11:21 -0400
-Received: from [199.232.76.173] (port=50977 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KBC36-0001Mc-8I
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 13:11:20 -0400
-Received: from ti-out-0910.google.com ([209.85.142.188]:63403)
+	id 1KBErJ-0006g6-As
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 16:11:24 -0400
+Received: from [199.232.76.173] (port=60062 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KBErJ-0006g3-7T
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 16:11:21 -0400
+Received: from ti-out-0910.google.com ([209.85.142.185]:29784)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KBC35-0008PS-F8
-	for grub-devel@gnu.org; Tue, 24 Jun 2008 13:11:19 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1412510tia.10
-	for <grub-devel@gnu.org>; Tue, 24 Jun 2008 10:11:17 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1KBErI-00040X-Bl
+	for grub-devel@gnu.org; Tue, 24 Jun 2008 16:11:20 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1452064tia.10
+	for <grub-devel@gnu.org>; Tue, 24 Jun 2008 13:11:18 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=TLy5pbFhVvoBDb5hpPMB7/+jBDS1CHb4No52Qjba1kY=;
-	b=LlpjWfRBCugQwVN+3QyHH/i+iA7PSjYFDvEIcqOpJGX+Bp/JgkRDDQi5GVeZXhrMKC
-	ASJvzy1hiY1/1yzJ9R3S8yPHaxPAWTx/hzZvP03LFAe37xvbnw4ghr0HygeYC6tNTWEA
-	cm5Xm0+C1hUjaegnEHFana01mUyPxtTedEfhE=
+	:subject:mime-version:content-type;
+	bh=PXje2BYogz9JVINW+t+7HQQvXjg7txrU3dz2au8RWM4=;
+	b=sUqXk6g0Tnab4qG2feiRagadab7d4wvGpc0iGmWY3yB7rtjLQvERf+Ogu3Q8M8iOk7
+	818Jj4uepnMWrWP11XpyiNwdVOkBXzjlRPBx2FX1ORc/regz2fqu1dJoR1M+o/TGLF2g
+	7ahPObZR8bpG7bnXctfxA0GX9XJRovRSh+fUk=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=j4eRGAKgRWUV1WV0HnDy5C3IV/x/T2Kg8+Jo01m/jwzehKBoT+Zp4vNz7yp46B8Rv3
-	co5S0e0ygdLToZ6XzG4P9YMxgSYtrPmnxSVF6oMFmRGmH5djzEqAE0F1rFk0rjInkG6K
-	CgzpU+s8YOTYMqe0w1URHtO+bbMs0+kUJzbXU=
-Received: by 10.110.15.9 with SMTP id 9mr7191094tio.44.1214327476802;
-	Tue, 24 Jun 2008 10:11:16 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Tue, 24 Jun 2008 10:11:16 -0700 (PDT)
-Message-ID: <ca0f59980806241011p29238a9q5ea4a05c2f2a9467@mail.gmail.com>
-Date: Wed, 25 Jun 2008 01:11:16 +0800
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=D/JHkTO1+9JQidYH0O5+XVkMoluax8NUxNzwLHe+Ek2KDzwc2eeQF0bPiWM3i7cQYd
+	+nEAdolmPOmGi5LMLrVP7fZY69cZ0uBTYPGLD1nAT/IH7JZAXGuVNfBfY2ajbhGMHzvp
+	rD1ZB8lpUSoqeT7dFuhXzD2F5ubHFBmTydeFI=
+Received: by 10.110.43.18 with SMTP id q18mr7335881tiq.57.1214338278374;
+	Tue, 24 Jun 2008 13:11:18 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 24 Jun 2008 13:11:18 -0700 (PDT)
+Message-ID: <ca0f59980806241311q5f5448a4i701772b76fab1299@mail.gmail.com>
+Date: Wed, 25 Jun 2008 04:11:18 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <48612762.1090808@isaac.cedarswampstudios.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980806201004w5dbd072n7032dbb16d89cf2@mail.gmail.com>
-	<ca0f59980806211004wc7ebb31j405201e26833a657@mail.gmail.com>
-	<4860EE1F.7000207@isaac.cedarswampstudios.org>
-	<ca0f59980806240612l58f66821jb0225691f107c9ca@mail.gmail.com>
-	<48612762.1090808@isaac.cedarswampstudios.org>
+Content-Type: multipart/mixed; boundary="----=_Part_5125_199409.1214338278353"
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] New x86_64 EFI patch
+Subject: [PATCH] Loading windows in macbook
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,60 +51,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Jun 2008 17:11:22 -0000
+X-List-Received-Date: Tue, 24 Jun 2008 20:11:25 -0000
 
-On Wed, Jun 25, 2008 at 12:57 AM, Isaac Dupree
-<id@isaac.cedarswampstudios.org> wrote:
-> Bean wrote:
->>>
->>> - linux then initrd doesn't run out of memory (that fix is still there).
->>>  On
->>> the other hand, 'linux' with wrong parameters so I repeated the command,
->>> did
->>> give me such an error.  In any case, trying again perfectly and booting,
->>> gave me the same (as my last test with your EFI patches) hanging on the
->>> GRUB
->>> terminal, not booting successfully.
->>>
->>
->> What's the kernel version ? Perhaps you need the latest 2.6.25 series.
->
-> oh, maybe. It's an Ubuntu kernel.
->> uname -a
-> Linux east 2.6.24-19-generic #1 SMP Wed Jun 18 14:43:41 UTC 2008 i686
-> GNU/Linux
->
->> Also, you can try adding video=efifb to the command line, does it show
->> kernel message ?
->
-> I'll try that soon, does it need any special customization of the kernel?
+------=_Part_5125_199409.1214338278353
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-You can try the kernel I extract from Fedora's efidisk:
+Hi,
 
-http://grub4dos.sourceforge.net/grub2/efi.rar
+This patch fix two problem that can cause problem for grub-pc in macbook.
 
-It's 2.6.25. But there is a small problem with this kernel, the screen
-would scramble after some kernel output. This is caused by the agp
-driver, not grub's fault.
+1, In grub-setup, we should skip the first 1024 bytes when comparing
+data, as it have previously made change to the buffer with
+install_dos_part and install_bsd_part, cause the comparison to fail.
+This problem is not showed if the loader can be embedded in mbr.
 
->
->>> - appleloader always tells me "Model : Core Duo/Solo" and nothing else
->>> (no
->>> matter whether I give it a parameter or not).  If I say "boot" nothing
->>> happens, it just stays in GRUB prompt and I can enter more commands.
->>>  (admittedly, I think I didn't *have* anything to boot in my CD drive,
->>> USB
->>> or MBR)
->>
->> The model is quite old, it's possible that it uses xom. Is there a
->> /System/Library/CoreServices/xom.efi in the OSX partition ?
->
-> only one year old :)))
+2. Macbook will halt if we disable a20, so I add a new option
+--keep-a20 to keep the a20 gate open.
 
-Interesting, according to refit, this should be an early 2006 model.
-Refit does work, doesn't it ?
+With this patch, you can chainload windows with the following command:
+
+set root=(hd0,4)
+chainloader --keep-a20 +1
+boot
 
 -- 
 Bean
+
+------=_Part_5125_199409.1214338278353
+Content-Type: text/x-diff; name=a20.diff
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fhuxjx5v0
+Content-Disposition: attachment; filename=a20.diff
+
+ZGlmZiAtLWdpdCBhL2luY2x1ZGUvZ3J1Yi9pMzg2L3BjL2NoYWlubG9hZGVyLmggYi9pbmNsdWRl
+L2dydWIvaTM4Ni9wYy9jaGFpbmxvYWRlci5oCmluZGV4IGMyOGE0MmQuLmI5YjY1YWQgMTAwNjQ0
+Ci0tLSBhL2luY2x1ZGUvZ3J1Yi9pMzg2L3BjL2NoYWlubG9hZGVyLmgKKysrIGIvaW5jbHVkZS9n
+cnViL2kzODYvcGMvY2hhaW5sb2FkZXIuaApAQCAtMjIsMTIgKzIyLDEwIEBACiAjaW5jbHVkZSA8
+Z3J1Yi9kbC5oPgogCiAvKiBDb21tb24gZnVuY3Rpb24gZm9yIG5vcm1hbCBhbmQgcmVzY3VlIG1v
+ZGUgY29tbWFuZHMuICovCi10eXBlZGVmIGVudW0KLSAgewotICAgIEdSVUJfQ0hBSU5MT0FERVJf
+Rk9SQ0UgPSAweDEKLSAgfSBncnViX2NoYWlubG9hZGVyX2ZsYWdzX3Q7CisjZGVmaW5lIEdSVUJf
+Q0hBSU5MT0FERVJfRk9SQ0UJCTB4MQorI2RlZmluZSBHUlVCX0NIQUlOTE9BREVSX0tFRVBfQTIw
+CTB4MgogCiB2b2lkIEVYUE9SVF9GVU5DKGdydWJfY2hhaW5sb2FkZXJfY21kKSAoY29uc3QgY2hh
+ciAqIGZpbGUsCi0JCQkJCWdydWJfY2hhaW5sb2FkZXJfZmxhZ3NfdCBmbGFncyk7CisJCQkJCWlu
+dCBmbGFncyk7CiAKICNlbmRpZiAvKiBHUlVCX0NIQUlOTE9BREVSX01BQ0hJTkVfSEVBREVSICov
+CmRpZmYgLS1naXQgYS9pbmNsdWRlL2dydWIvaTM4Ni9wYy9sb2FkZXIuaCBiL2luY2x1ZGUvZ3J1
+Yi9pMzg2L3BjL2xvYWRlci5oCmluZGV4IDNlMDMxNDEuLjI0MDVkYmIgMTAwNjQ0Ci0tLSBhL2lu
+Y2x1ZGUvZ3J1Yi9pMzg2L3BjL2xvYWRlci5oCisrKyBiL2luY2x1ZGUvZ3J1Yi9pMzg2L3BjL2xv
+YWRlci5oCkBAIC0yMyw2ICsyMyw2IEBACiAjaW5jbHVkZSA8Z3J1Yi9jcHUvbG9hZGVyLmg+CiAK
+IC8qIFRoaXMgaXMgYW4gYXNtIHBhcnQgb2YgdGhlIGNoYWlubG9hZGVyLiAgKi8KLXZvaWQgRVhQ
+T1JUX0ZVTkMoZ3J1Yl9jaGFpbmxvYWRlcl9yZWFsX2Jvb3QpIChpbnQgZHJpdmUsIHZvaWQgKnBh
+cnRfYWRkcikgX19hdHRyaWJ1dGVfXyAoKG5vcmV0dXJuKSk7Cit2b2lkIEVYUE9SVF9GVU5DKGdy
+dWJfY2hhaW5sb2FkZXJfcmVhbF9ib290KSAoaW50IGRyaXZlLCB2b2lkICpwYXJ0X2FkZHIsIGlu
+dCBrZWVwX2EyMCkgX19hdHRyaWJ1dGVfXyAoKG5vcmV0dXJuKSk7CiAKICNlbmRpZiAvKiAhIEdS
+VUJfTE9BREVSX01BQ0hJTkVfSEVBREVSICovCmRpZmYgLS1naXQgYS9rZXJuL2kzODYvcGMvc3Rh
+cnR1cC5TIGIva2Vybi9pMzg2L3BjL3N0YXJ0dXAuUwppbmRleCA5NTQyOTc4Li5lMGVkYWNjIDEw
+MDY0NAotLS0gYS9rZXJuL2kzODYvcGMvc3RhcnR1cC5TCisrKyBiL2tlcm4vaTM4Ni9wYy9zdGFy
+dHVwLlMKQEAgLTU5NCw3ICs1OTQsNyBAQCBGVU5DVElPTihncnViX2hhbHQpCiAJCiAJCiAvKgot
+ICogIHZvaWQgZ3J1Yl9jaGFpbmxvYWRlcl9yZWFsX2Jvb3QgKGludCBkcml2ZSwgdm9pZCAqcGFy
+dF9hZGRyKQorICogIHZvaWQgZ3J1Yl9jaGFpbmxvYWRlcl9yZWFsX2Jvb3QgKGludCBkcml2ZSwg
+dm9pZCAqcGFydF9hZGRyLCBpbnQga2VlcF9hMjApCiAgKgogICogIFRoaXMgc3RhcnRzIGFub3Ro
+ZXIgYm9vdCBsb2FkZXIuCiAgKi8KQEAgLTYwMiwxMyArNjAyLDE5IEBAIEZVTkNUSU9OKGdydWJf
+aGFsdCkKIEZVTkNUSU9OKGdydWJfY2hhaW5sb2FkZXJfcmVhbF9ib290KQogCXB1c2hsCSVlZHgK
+IAlwdXNobAklZWF4CisJcHVzaGwJJWVjeAogCiAJY2FsbAlFWFRfQyhncnViX2RsX3VubG9hZF9h
+bGwpCiAKKwlwb3BsCSVlY3gKKwlvcmwJJWVjeCwgJWVjeAorCWpuegkxZgorCiAJLyogVHVybiBv
+ZmYgR2F0ZSBBMjAgKi8KIAl4b3JsCSVlYXgsICVlYXgKIAljYWxsCUVYVF9DKGdydWJfZ2F0ZV9h
+MjApCiAKKzE6CiAJLyogc2V0IHVwIHRvIHBhc3MgYm9vdCBkcml2ZSAqLwogCXBvcGwJJWVkeAog
+CmRpZmYgLS1naXQgYS9sb2FkZXIvaTM4Ni9wYy9jaGFpbmxvYWRlci5jIGIvbG9hZGVyL2kzODYv
+cGMvY2hhaW5sb2FkZXIuYwppbmRleCA4MjVkYmIzLi5mZTJhOTMyIDEwMDY0NAotLS0gYS9sb2Fk
+ZXIvaTM4Ni9wYy9jaGFpbmxvYWRlci5jCisrKyBiL2xvYWRlci9pMzg2L3BjL2NoYWlubG9hZGVy
+LmMKQEAgLTM1LDExICszNSwxMiBAQAogc3RhdGljIGdydWJfZGxfdCBteV9tb2Q7CiBzdGF0aWMg
+aW50IGJvb3RfZHJpdmU7CiBzdGF0aWMgdm9pZCAqYm9vdF9wYXJ0X2FkZHI7CitzdGF0aWMgaW50
+IGtlZXBfYTIwOwogCiBzdGF0aWMgZ3J1Yl9lcnJfdAogZ3J1Yl9jaGFpbmxvYWRlcl9ib290ICh2
+b2lkKQogewotICBncnViX2NoYWlubG9hZGVyX3JlYWxfYm9vdCAoYm9vdF9kcml2ZSwgYm9vdF9w
+YXJ0X2FkZHIpOworICBncnViX2NoYWlubG9hZGVyX3JlYWxfYm9vdCAoYm9vdF9kcml2ZSwgYm9v
+dF9wYXJ0X2FkZHIsIGtlZXBfYTIwKTsKIAogICAvKiBOZXZlciByZWFjaCBoZXJlLiAgKi8KICAg
+cmV0dXJuIEdSVUJfRVJSX05PTkU7CkBAIC01Myw3ICs1NCw3IEBAIGdydWJfY2hhaW5sb2FkZXJf
+dW5sb2FkICh2b2lkKQogfQogCiB2b2lkCi1ncnViX2NoYWlubG9hZGVyX2NtZCAoY29uc3QgY2hh
+ciAqZmlsZW5hbWUsIGdydWJfY2hhaW5sb2FkZXJfZmxhZ3NfdCBmbGFncykKK2dydWJfY2hhaW5s
+b2FkZXJfY21kIChjb25zdCBjaGFyICpmaWxlbmFtZSwgaW50IGZsYWdzKQogewogICBncnViX2Zp
+bGVfdCBmaWxlID0gMDsKICAgZ3J1Yl91aW50MTZfdCBzaWduYXR1cmU7CkBAIC0xMTgsNiArMTE5
+LDcgQEAgZ3J1Yl9jaGFpbmxvYWRlcl9jbWQgKGNvbnN0IGNoYXIgKmZpbGVuYW1lLCBncnViX2No
+YWlubG9hZGVyX2ZsYWdzX3QgZmxhZ3MpCiAKICAgYm9vdF9kcml2ZSA9IGRyaXZlOwogICBib290
+X3BhcnRfYWRkciA9IHBhcnRfYWRkcjsKKyAga2VlcF9hMjAgPSAoKGZsYWdzICYgR1JVQl9DSEFJ
+TkxPQURFUl9LRUVQX0EyMCkgIT0gMCk7CiAgIAogICBncnViX2xvYWRlcl9zZXQgKGdydWJfY2hh
+aW5sb2FkZXJfYm9vdCwgZ3J1Yl9jaGFpbmxvYWRlcl91bmxvYWQsIDEpOwogICByZXR1cm47CkBA
+IC0xMzMsNyArMTM1LDcgQEAgZ3J1Yl9jaGFpbmxvYWRlcl9jbWQgKGNvbnN0IGNoYXIgKmZpbGVu
+YW1lLCBncnViX2NoYWlubG9hZGVyX2ZsYWdzX3QgZmxhZ3MpCiBzdGF0aWMgdm9pZAogZ3J1Yl9y
+ZXNjdWVfY21kX2NoYWlubG9hZGVyIChpbnQgYXJnYywgY2hhciAqYXJndltdKQogewotICBncnVi
+X2NoYWlubG9hZGVyX2ZsYWdzX3QgZmxhZ3MgPSAwOworICBpbnQgZmxhZ3MgPSAwOwogCiAgIGlm
+IChhcmdjID4gMCAmJiBncnViX3N0cmNtcCAoYXJndlswXSwgIi0tZm9yY2UiKSA9PSAwKQogICAg
+IHsKQEAgLTE0Miw2ICsxNDQsMTMgQEAgZ3J1Yl9yZXNjdWVfY21kX2NoYWlubG9hZGVyIChpbnQg
+YXJnYywgY2hhciAqYXJndltdKQogICAgICAgYXJndisrOwogICAgIH0KICAgCisgIGlmIChhcmdj
+ID4gMCAmJiBncnViX3N0cmNtcCAoYXJndlswXSwgIi0ta2VlcC1hMjAiKSA9PSAwKQorICAgIHsK
+KyAgICAgIGZsYWdzIHw9IEdSVUJfQ0hBSU5MT0FERVJfS0VFUF9BMjA7CisgICAgICBhcmdjLS07
+CisgICAgICBhcmd2Kys7CisgICAgfQorCiAgIGlmIChhcmdjID09IDApCiAgICAgZ3J1Yl9lcnJv
+ciAoR1JVQl9FUlJfQkFEX0FSR1VNRU5ULCAibm8gZmlsZSBzcGVjaWZpZWQiKTsKICAgZWxzZQpk
+aWZmIC0tZ2l0IGEvbG9hZGVyL2kzODYvcGMvY2hhaW5sb2FkZXJfbm9ybWFsLmMgYi9sb2FkZXIv
+aTM4Ni9wYy9jaGFpbmxvYWRlcl9ub3JtYWwuYwppbmRleCAxMDZjZDU2Li44YmFlMWEzIDEwMDY0
+NAotLS0gYS9sb2FkZXIvaTM4Ni9wYy9jaGFpbmxvYWRlcl9ub3JtYWwuYworKysgYi9sb2FkZXIv
+aTM4Ni9wYy9jaGFpbmxvYWRlcl9ub3JtYWwuYwpAQCAtMjUsNiArMjUsNyBAQAogc3RhdGljIGNv
+bnN0IHN0cnVjdCBncnViX2FyZ19vcHRpb24gb3B0aW9uc1tdID0KICAgewogICAgIHsiZm9yY2Ui
+LCAnZicsIDAsICJza2lwIGJvb3RzZWN0b3IgbWFnaWMgbnVtYmVyIHRlc3QiLCAwLCAwfSwKKyAg
+ICB7ImtlZXAtYTIwIiwgJ2snLCAwLCAia2VlcCBhMjAgZ2F0ZSBlbmFibGVkIiwgMCwgMH0sCiAg
+ICAgezAsIDAsIDAsIDAsIDAsIDB9CiAgIH07CiAKQEAgLTMyLDcgKzMzLDEzIEBAIHN0YXRpYyBn
+cnViX2Vycl90CiBjaGFpbmxvYWRlcl9jb21tYW5kIChzdHJ1Y3QgZ3J1Yl9hcmdfbGlzdCAqc3Rh
+dGUsCiAJCSAgICAgaW50IGFyZ2MsIGNoYXIgKiphcmdzKQogewotICBncnViX2NoYWlubG9hZGVy
+X2ZsYWdzX3QgZmxhZ3MgPSBzdGF0ZVswXS5zZXQgPyBHUlVCX0NIQUlOTE9BREVSX0ZPUkNFIDog
+MDsKKyAgaW50IGZsYWdzID0gMDsKKworICBpZiAoc3RhdGVbMF0uc2V0KQorICAgIGZsYWdzIHw9
+IEdSVUJfQ0hBSU5MT0FERVJfRk9SQ0U7CisKKyAgaWYgKHN0YXRlWzFdLnNldCkKKyAgICBmbGFn
+cyB8PSBHUlVCX0NIQUlOTE9BREVSX0tFRVBfQTIwOwogICAKICAgaWYgKGFyZ2MgPT0gMCkKICAg
+ICBncnViX2Vycm9yIChHUlVCX0VSUl9CQURfQVJHVU1FTlQsICJubyBmaWxlIHNwZWNpZmllZCIp
+OwpkaWZmIC0tZ2l0IGEvdXRpbC9pMzg2L3BjL2dydWItc2V0dXAuYyBiL3V0aWwvaTM4Ni9wYy9n
+cnViLXNldHVwLmMKaW5kZXggMDQzNDg0ZS4uZWNmMTY4MiAxMDA2NDQKLS0tIGEvdXRpbC9pMzg2
+L3BjL2dydWItc2V0dXAuYworKysgYi91dGlsL2kzODYvcGMvZ3J1Yi1zZXR1cC5jCkBAIC0zOTMs
+NyArMzkzLDcgQEAgc2V0dXAgKGNvbnN0IGNoYXIgKmRpciwKIAkJICAgIT0gKGdydWJfc3NpemVf
+dCkgY29yZV9zaXplKQogCSAgICBncnViX3V0aWxfaW5mbyAoInN1Y2NlZWRlZCBpbiBvcGVuaW5n
+IHRoZSBjb3JlIGltYWdlIGJ1dCBjYW5ub3QgcmVhZCAlZCBieXRlcyIsCiAJCQkgICAgKGludCkg
+Y29yZV9zaXplKTsKLQkgIGVsc2UgaWYgKG1lbWNtcCAoY29yZV9pbWcsIHRtcF9pbWcsIGNvcmVf
+c2l6ZSkgIT0gMCkKKwkgIGVsc2UgaWYgKG1lbWNtcCAoY29yZV9pbWcgKyAxMDI0LCB0bXBfaW1n
+ICsgMTAyNCwgY29yZV9zaXplIC0gMTAyNCkgIT0gMCkKIAkgICAgewogI2lmIDAKIAkgICAgICBG
+SUxFICpkdW1wOwo=
+------=_Part_5125_199409.1214338278353--
 
 
