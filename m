@@ -1,29 +1,29 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KBUSd-0000y0-82
-	for mharc-grub-devel@gnu.org; Wed, 25 Jun 2008 08:50:55 -0400
+	id 1KBUbV-0007Vl-2R
+	for mharc-grub-devel@gnu.org; Wed, 25 Jun 2008 09:00:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KBUSa-0000xe-Lw
-	for grub-devel@gnu.org; Wed, 25 Jun 2008 08:50:52 -0400
+	id 1KBUbU-0007VU-8q
+	for grub-devel@gnu.org; Wed, 25 Jun 2008 09:00:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KBUSV-0000xO-9A
-	for grub-devel@gnu.org; Wed, 25 Jun 2008 08:50:51 -0400
-Received: from [199.232.76.173] (port=45627 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KBUSV-0000xL-1Q
-	for grub-devel@gnu.org; Wed, 25 Jun 2008 08:50:47 -0400
-Received: from mta11.charter.net ([216.33.127.80]:57078)
+	id 1KBUbS-0007V7-Ej
+	for grub-devel@gnu.org; Wed, 25 Jun 2008 09:00:03 -0400
+Received: from [199.232.76.173] (port=34478 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KBUbS-0007V2-A2
+	for grub-devel@gnu.org; Wed, 25 Jun 2008 09:00:02 -0400
+Received: from mta31.charter.net ([216.33.127.82]:54458)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KBUSU-0001Yi-Tm
-	for grub-devel@gnu.org; Wed, 25 Jun 2008 08:50:47 -0400
-Received: from aarprv06.charter.net ([10.20.200.76]) by mta11.charter.net
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KBUbS-0003Mg-3w
+	for grub-devel@gnu.org; Wed, 25 Jun 2008 09:00:02 -0400
+Received: from aarprv06.charter.net ([10.20.200.76]) by mta31.charter.net
 	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
-	id <20080625125035.QPLX2622.mta11.charter.net@aarprv06.charter.net>
-	for <grub-devel@gnu.org>; Wed, 25 Jun 2008 08:50:35 -0400
+	id <20080625125948.RVUB2641.mta31.charter.net@aarprv06.charter.net>
+	for <grub-devel@gnu.org>; Wed, 25 Jun 2008 08:59:48 -0400
 Received: from [192.168.0.102] (really [71.10.234.12])
 	by aarprv06.charter.net with ESMTP
-	id <20080625125035.BLII3194.aarprv06.charter.net@[192.168.0.102]>
-	for <grub-devel@gnu.org>; Wed, 25 Jun 2008 08:50:35 -0400
-Message-ID: <48623F1B.4090801@isaac.cedarswampstudios.org>
-Date: Wed, 25 Jun 2008 08:50:35 -0400
+	id <20080625125948.BWRY3194.aarprv06.charter.net@[192.168.0.102]>
+	for <grub-devel@gnu.org>; Wed, 25 Jun 2008 08:59:48 -0400
+Message-ID: <4862413F.1020401@isaac.cedarswampstudios.org>
+Date: Wed, 25 Jun 2008 08:59:43 -0400
 From: Isaac Dupree <id@isaac.cedarswampstudios.org>
 User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
 MIME-Version: 1.0
@@ -48,21 +48,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Jun 2008 12:50:53 -0000
+X-List-Received-Date: Wed, 25 Jun 2008 13:00:04 -0000
 
 Bean wrote:
-> I take a look at 0.9 source, the handling is the same. Are you sure
-> you type the command exactly as it is ?
+> I'm using the 2.6.25 kernel from debian sid, it works fine. I think
+> ubuntu can use debian packages as well. To solve the screen problem,
+> you need the following command line:
 > 
-> appleloader HD
-> boot
+> video=efifb agp=off
+> 
+> If you're interested, you can also try amd64 kernel. You can use it on
+> 686 linux directly, no need to install a full amd64 system.
 
-what should I expect the result to be, given that refit is the only 
-thing that's ever touched my MBR since Apple's manufacturing? (so 
-there's a fake partition table created by refit's gptsync, and maybe 
-there's whatever you were saying about refit using hacks with the mbr to 
-boot grub-pc from my third partition, but I've never specifically 
-installed any bootloaders to this mbr)
+every time I've tried Ubuntu with a different kernel... it has problems. 
+  Ubuntu has a fancy initrd, modules, lots of patches, Upstart as init, 
+and who knows what assumptions about the boot process... but maybe.  I 
+could use the kernel from the Ubuntu development branch, if I had any 
+idea how to use APT to upgrade just a few specific things from an 
+unstable package-source and not my whole system (the kernel binary 
+obviously doesn't depend on system libraries, so it should be uniquely 
+easy to do this...).  Do you know about debians -- if that's possible?
 
 -Isaac
 
