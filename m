@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KBsi2-0005RX-36
-	for mharc-grub-devel@gnu.org; Thu, 26 Jun 2008 10:44:26 -0400
+	id 1KBsln-0000BY-NP
+	for mharc-grub-devel@gnu.org; Thu, 26 Jun 2008 10:48:19 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KBsi0-0005PB-5m
-	for grub-devel@gnu.org; Thu, 26 Jun 2008 10:44:24 -0400
+	id 1KBslm-00009g-N0
+	for grub-devel@gnu.org; Thu, 26 Jun 2008 10:48:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KBshy-0005Nl-LP
-	for grub-devel@gnu.org; Thu, 26 Jun 2008 10:44:23 -0400
-Received: from [199.232.76.173] (port=40471 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KBshy-0005NY-EU
-	for grub-devel@gnu.org; Thu, 26 Jun 2008 10:44:22 -0400
-Received: from smtp-vbr2.xs4all.nl ([194.109.24.22]:4293)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KBshx-00055m-Um
-	for grub-devel@gnu.org; Thu, 26 Jun 2008 10:44:22 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id m5QEiEjB030953
-	for <grub-devel@gnu.org>; Thu, 26 Jun 2008 16:44:15 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	id 1KBslj-00006i-TY
+	for grub-devel@gnu.org; Thu, 26 Jun 2008 10:48:18 -0400
+Received: from [199.232.76.173] (port=36795 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KBslj-00006f-Oo
+	for grub-devel@gnu.org; Thu, 26 Jun 2008 10:48:15 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:24921)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KBslj-0005j7-7q
+	for grub-devel@gnu.org; Thu, 26 Jun 2008 10:48:15 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 26 Jun 2008 10:48:14 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 2655D618F22
+	for <grub-devel@gnu.org>; Thu, 26 Jun 2008 10:48:14 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980806162027i4a034ecdld74f1b44cb7616cd@mail.gmail.com>
-	<87od60qlaj.fsf@xs4all.nl> <200806181954.57882.okuji@enbug.org>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 26 Jun 2008 16:51:42 +0200
-In-Reply-To: <200806181954.57882.okuji@enbug.org> (Yoshinori K. Okuji's
-	message of "Wed, 18 Jun 2008 19:54:57 +0200")
-Message-ID: <87k5gci70h.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: Switch to SVN ?
+In-Reply-To: <20080626142010.GD7511@thorin>
+References: <1214430514.11716.19.camel@dv>  <20080626142010.GD7511@thorin>
+Content-Type: text/plain
+Date: Thu, 26 Jun 2008 10:48:13 -0400
+Message-Id: <1214491693.30044.5.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Failure to embed core.img is fatal now
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,33 +45,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Jun 2008 14:44:24 -0000
+X-List-Received-Date: Thu, 26 Jun 2008 14:48:19 -0000
 
-"Yoshinori K. Okuji" <okuji@enbug.org> writes:
+On Thu, 2008-06-26 at 16:20 +0200, Robert Millan wrote:
+> On Wed, Jun 25, 2008 at 05:48:34PM -0400, Pavel Roskin wrote:
+> > 
+> > I'm also surprised that the code alternately uses dir and
+> > DEFAULT_DIRECTORY to calculate core_path.  core_path is calculated 3
+> > times in one function!  If dir and DEFAULT_DIRECTORY are used correctly,
+> > I suggest that two different variables are used for what is now called
+> > core_path.
+> 
+> Might be a remnant from when grub-setup mangled prefix?  I recently moved
+> this off grub-setup and into grub-install/grub-mkimage so that core.img had
+> the right prefix regardless on whether it was being loaded directly by a
+> multiboot loader or via grub-setup.
 
-> On Tuesday 17 June 2008 14:48:52 Marco Gerards wrote:
->> Hi,
->>
->> Bean <bean123ch@gmail.com> writes:
->> > It seems svn is available at savannah:
->> >
->> > https://savannah.gnu.org/forum/forum.php?forum_id=5340
->> >
->> > any plan to switch ?
->>
->> This seems like a good idea to me.  I put Okuji on the Cc, in case he
->> doesn't watch the list closely.  Okuji, what do you think?
->
-> Not bad.
+No, it's all old code, traced to years 2003-2004.  But it needs to be
+handled better because we need to move things around at this point.  If
+nothing else, it will make the code more readable and less prone to
+breakages.
 
-I have submitted a support request:
-https://savannah.gnu.org/support/?106422
+> Or maybe I'm completely out of context here.  In any case, please take into
+> account that modifications done to core.img by grub-setup have no effect if
+> core.img is being loaded directly.
 
-grub-devel@gnu.org is on the mail notification list.  Hopefully
-notification emails get through.
+I know.  That's why they are only written to disk if core.img is not
+embedded.
 
---
-Marco
+Anyway, I think there is a much simpler approach.  Changes to the memory
+image of core.img should be applied after the image is tested for
+readability.  Until then, they should be in temporary variables.
 
+-- 
+Regards,
+Pavel Roskin
 
 
