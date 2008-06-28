@@ -1,52 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KCSVx-0004Ws-9x
-	for mharc-grub-devel@gnu.org; Sat, 28 Jun 2008 00:58:21 -0400
+	id 1KCWRC-0007ms-9O
+	for mharc-grub-devel@gnu.org; Sat, 28 Jun 2008 05:09:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KCSVw-0004Wn-6R
-	for grub-devel@gnu.org; Sat, 28 Jun 2008 00:58:20 -0400
+	id 1KCWR4-0007k4-0i
+	for grub-devel@gnu.org; Sat, 28 Jun 2008 05:09:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KCSVv-0004WX-K5
-	for grub-devel@gnu.org; Sat, 28 Jun 2008 00:58:19 -0400
-Received: from [199.232.76.173] (port=44872 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KCSVv-0004WT-HG
-	for grub-devel@gnu.org; Sat, 28 Jun 2008 00:58:19 -0400
-Received: from po-out-1718.google.com ([72.14.252.159]:11869)
+	id 1KCWR1-0007jH-IL
+	for grub-devel@gnu.org; Sat, 28 Jun 2008 05:09:32 -0400
+Received: from [199.232.76.173] (port=57327 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KCWQz-0007j4-Rs
+	for grub-devel@gnu.org; Sat, 28 Jun 2008 05:09:30 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:34623
+	helo=kirsi1.rokki.sonera.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KCSVv-0006N9-9E
-	for grub-devel@gnu.org; Sat, 28 Jun 2008 00:58:19 -0400
-Received: by po-out-1718.google.com with SMTP id c31so1846304poi.1
-	for <grub-devel@gnu.org>; Fri, 27 Jun 2008 21:58:18 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=o0fJUqrhAEqCn0MThul7jUPLZoMEDFjtipzXcnVK4GY=;
-	b=RTCfUtqaO6en7EyytWxphBgkRkKfHx9Wa3/VrF0z7JnbqRMGQk8IB+T+2zFWltZECZ
-	3OXAgllE1ah9apJn3lQw5YzZtYw/Ka51glPQAJgW8hC4NNnFOOqAJHknAy2SsLEFp25V
-	U+sTwHuVcqVgfomoJ+9/TUBjLYEbRbPokx6Bo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=srP19VVet0TV0EeLknzOm7zF9PGMstxxh+SKAj7XEGfC1AEIXS8gHzb3ZxYvf7GgEp
-	vl5ErDBVlN4jmAi+WxfA8Dfv4MhJ/Tql/JwSRDDUj5DD5Lj7o2SM+bkOyfDRpIT4jGtQ
-	HdiinH3ApYHY6T1+yqILRyTv0Xau+OyD3QTvM=
-Received: by 10.110.84.2 with SMTP id h2mr2119444tib.47.1214629097383;
-	Fri, 27 Jun 2008 21:58:17 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 27 Jun 2008 21:58:17 -0700 (PDT)
-Message-ID: <ca0f59980806272158g1221d360o3c447bf459c4f8e4@mail.gmail.com>
-Date: Sat, 28 Jun 2008 12:58:17 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1214601899.9513.58.camel@dv>
+	(envelope-from <chaac@nic.fi>) id 1KCWQy-00036N-UQ
+	for grub-devel@gnu.org; Sat, 28 Jun 2008 05:09:29 -0400
+Received: from [127.0.0.1] (88.193.32.97) by kirsi1.rokki.sonera.fi (8.5.014)
+	id 483E837C015C30A7 for grub-devel@gnu.org;
+	Sat, 28 Jun 2008 12:09:21 +0300
+Message-ID: <4865FFC6.8070804@nic.fi>
+Date: Sat, 28 Jun 2008 12:09:26 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+To: The development of GRUB 2 <grub-devel@gnu.org>
 References: <1214601899.9513.58.camel@dv>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+In-Reply-To: <1214601899.9513.58.camel@dv>
+X-Enigmail-Version: 0.95.6
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
 Subject: Re: [RFC PATCH] Sector 2 of non-embedded core.img: write early or
-	patch later?
+ patch later?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,20 +44,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Jun 2008 04:58:20 -0000
+X-List-Received-Date: Sat, 28 Jun 2008 09:09:35 -0000
 
-On Sat, Jun 28, 2008 at 5:24 AM, Pavel Roskin <proski@gnu.org> wrote:
-> I tend to prefer the later ("write early") approach, but I'd like to see
-> some feedback before I commit it.
+Pavel Roskin wrote:
+> Hello!
+> 
+> We have a serious problem with installing onto partitions (e.g.
+> grub-install /dev/sda1) and drives with geometry that doesn't leave
+> enough space for core.img to be embedded before the first partition.
+> While it's not a desirable configuration, it should work, but it
+> doesn't.
+> 
+> Either we should write sector 2 before the core.img is checked for
+> readability or we should delay patching sector 2 in memory until the
+> verification is done.  Otherwise, the verification will fail.
+> 
+> Delayed patching changes nothing in terms of I/O but needs a longer
+> patch and won't scale well if we want to put more information into
+> sector 2, as we'll need to cache more data.
 
-Hi,
+Why not make a structure that holds every modification information that 
+needs to be done ("configuration block"). And then you provide core.img 
+and variable filled with configuration information to patch function 
+that modifies core.img properly. This way you only need to write this once.
 
-The problem of write early is that it changes the target image before
-verification is made, so if verification fails, the change remains.
-This is generally not a good practice, we should not touch core.img if
-it can't be embedded successfully.
-
--- 
-Bean
+With this you can either modify compare or patch two copies of the 
+images with same configuration information.
 
 
