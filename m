@@ -1,37 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KCWRC-0007ms-9O
-	for mharc-grub-devel@gnu.org; Sat, 28 Jun 2008 05:09:43 -0400
+	id 1KCY2H-00074e-24
+	for mharc-grub-devel@gnu.org; Sat, 28 Jun 2008 06:52:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KCWR4-0007k4-0i
-	for grub-devel@gnu.org; Sat, 28 Jun 2008 05:09:35 -0400
+	id 1KCY2F-00073R-EJ
+	for grub-devel@gnu.org; Sat, 28 Jun 2008 06:52:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KCWR1-0007jH-IL
-	for grub-devel@gnu.org; Sat, 28 Jun 2008 05:09:32 -0400
-Received: from [199.232.76.173] (port=57327 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KCWQz-0007j4-Rs
-	for grub-devel@gnu.org; Sat, 28 Jun 2008 05:09:30 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:34623
-	helo=kirsi1.rokki.sonera.fi)
+	id 1KCY2D-000735-NL
+	for grub-devel@gnu.org; Sat, 28 Jun 2008 06:52:02 -0400
+Received: from [199.232.76.173] (port=56673 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KCY2D-00072y-7i
+	for grub-devel@gnu.org; Sat, 28 Jun 2008 06:52:01 -0400
+Received: from mta31.charter.net ([216.33.127.82]:60713)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KCWQy-00036N-UQ
-	for grub-devel@gnu.org; Sat, 28 Jun 2008 05:09:29 -0400
-Received: from [127.0.0.1] (88.193.32.97) by kirsi1.rokki.sonera.fi (8.5.014)
-	id 483E837C015C30A7 for grub-devel@gnu.org;
-	Sat, 28 Jun 2008 12:09:21 +0300
-Message-ID: <4865FFC6.8070804@nic.fi>
-Date: Sat, 28 Jun 2008 12:09:26 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KCY2C-00073o-MN
+	for grub-devel@gnu.org; Sat, 28 Jun 2008 06:52:00 -0400
+Received: from aarprv04.charter.net ([10.20.200.74]) by mta31.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080628105151.WFKA2641.mta31.charter.net@aarprv04.charter.net>
+	for <grub-devel@gnu.org>; Sat, 28 Jun 2008 06:51:51 -0400
+Received: from [192.168.0.102] (really [71.10.234.12])
+	by aarprv04.charter.net with ESMTP
+	id <20080628105151.BTJ4495.aarprv04.charter.net@[192.168.0.102]>
+	for <grub-devel@gnu.org>; Sat, 28 Jun 2008 06:51:51 -0400
+Message-ID: <486617C1.3040705@isaac.cedarswampstudios.org>
+Date: Sat, 28 Jun 2008 06:51:45 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1214601899.9513.58.camel@dv>
-In-Reply-To: <1214601899.9513.58.camel@dv>
-X-Enigmail-Version: 0.95.6
+References: <ca0f59980806201004w5dbd072n7032dbb16d89cf2@mail.gmail.com>	<ca0f59980806211004wc7ebb31j405201e26833a657@mail.gmail.com>	<4860EE1F.7000207@isaac.cedarswampstudios.org>	<ca0f59980806240612l58f66821jb0225691f107c9ca@mail.gmail.com>	<48612762.1090808@isaac.cedarswampstudios.org>	<ca0f59980806241011p29238a9q5ea4a05c2f2a9467@mail.gmail.com>	<48616E3E.5010508@isaac.cedarswampstudios.org>	<ca0f59980806242349j376650a9h29920c2aed41b92f@mail.gmail.com>	<48623F1B.4090801@isaac.cedarswampstudios.org>
+	<ca0f59980806250654g5a19ecf7r21f0f3d4441ff3b6@mail.gmail.com>
+In-Reply-To: <ca0f59980806250654g5a19ecf7r21f0f3d4441ff3b6@mail.gmail.com>
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [RFC PATCH] Sector 2 of non-embedded core.img: write early or
- patch later?
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
+Subject: Re: [PATCH] New x86_64 EFI patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,31 +48,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 28 Jun 2008 09:09:35 -0000
+X-List-Received-Date: Sat, 28 Jun 2008 10:52:03 -0000
 
-Pavel Roskin wrote:
-> Hello!
+Bean wrote:
+> Perhaps command line is not passed to loader correctly, you can verify
+> it with the OSX loader:
 > 
-> We have a serious problem with installing onto partitions (e.g.
-> grub-install /dev/sda1) and drives with geometry that doesn't leave
-> enough space for core.img to be embedded before the first partition.
-> While it's not a desirable configuration, it should work, but it
-> doesn't.
+> set root=(hd0,2)
+> chainloader /System/Library/CoreServices/boot.efi -- -v
+> boot
 > 
-> Either we should write sector 2 before the core.img is checked for
-> readability or we should delay patching sector 2 in memory until the
-> verification is done.  Otherwise, the verification will fail.
-> 
-> Delayed patching changes nothing in terms of I/O but needs a longer
-> patch and won't scale well if we want to put more information into
-> sector 2, as we'll need to cache more data.
+> Please try this out, if parameter -v is passed to the loader, you will
+> see console screen before switching to GUI.
 
-Why not make a structure that holds every modification information that 
-needs to be done ("configuration block"). And then you provide core.img 
-and variable filled with configuration information to patch function 
-that modifies core.img properly. This way you only need to write this once.
+That 'chainloader' didn't work at all: It seems GRUB2 here isn't 
+understanding the HFS+(journaled) filesystem at all.  Neither in EFI nor 
+BIOS grub2 can I see anything on that partition, even though I have 
+module hfsplus loaded (I think - but lsmod in grub takes up more than 
+the whole screen, so I can't see them all - is there any way to get 
+around that?).
 
-With this you can either modify compare or patch two copies of the 
-images with same configuration information.
+Also I decided to play around and try a few other commands in grub2.
+cpuid (efi or pc) -- finishes instantly without outputting anything
+lspci (efi) -- hangs (but it works properly in pc)
+reboot (efi) -- hangs (but it works properly in pc)
+
+> 
+>> every time I've tried Ubuntu with a different kernel... it has problems.  Ubuntu has a fancy initrd, modules, lots of patches, Upstart as init, >and who knows what assumptions about the boot process... but maybe.  I could use the kernel from the Ubuntu development branch, if I >had any idea how to use APT to upgrade just a few specific things from an unstable package-source and not my whole system (the kernel >binary obviously doesn't depend on system libraries, so it should be uniquely easy to do this...).  Do you know about debians -- if that's >possible?
+> 
+> In debian, all I have to do is to add the sid line to
+> /etc/apt/source.list, apt-get update, then apt-get install
+> linux-image-xxx. Ubuntu is based on debian, the process should be
+> similar.
+
+yes it is similar (and I'd probably try and use the Ubuntu development 
+branch for the next release, "intrepid") : however, what bothers me is 
+that this seems to make the whole apt repo, not just the part I want, be 
+a first-class citizen; so that if it contains a newer version number of 
+any package on my system, it will install that if I ask to install the 
+package, or it will offer to upgrade to that version if it's already 
+installed (so I can't even begin to pick out which are the Ubuntu-stable 
+updates).  I hope I'm missing some option that lets me avoid this risky 
+nuisance, while still keeping tabs on the unstable linux-image packages?
+
+-Isaac
 
 
