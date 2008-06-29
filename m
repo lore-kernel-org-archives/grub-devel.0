@@ -1,46 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KCzdb-0004F8-9U
-	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 12:20:27 -0400
+	id 1KD0q9-0004s8-37
+	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 13:37:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KCzdZ-0004Ey-M5
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 12:20:25 -0400
+	id 1KD0q6-0004qA-TH
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:37:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KCzdY-0004Em-84
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 12:20:25 -0400
-Received: from [199.232.76.173] (port=50583 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KCzdY-0004Ej-2R
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 12:20:24 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:26481)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KCzdX-0001wk-TD
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 12:20:24 -0400
-Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 29 Jun 2008 12:20:22 -0400
-Received: from pool-71-175-120-181.phlapa.east.verizon.net
-	(pool-71-175-120-181.phlapa.east.verizon.net [71.175.120.181]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Sun, 29 Jun 2008
-	12:20:22 -0400
-Message-ID: <20080629122022.5zha25b52koogoko-cebfxv@webmail.spamcop.net>
-Date: Sun, 29 Jun 2008 12:20:22 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, Robert Millan
-	<rmh@aybabtu.com>
-References: <1214430514.11716.19.camel@dv> <20080626142010.GD7511@thorin>
-	<1214491693.30044.5.camel@dv> <1214499294.17243.2.camel@dv>
-	<20080629112704.GC2347@thorin>
-In-Reply-To: <20080629112704.GC2347@thorin>
+	id 1KD0q4-0004mt-LL
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:37:26 -0400
+Received: from [199.232.76.173] (port=54314 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KD0q4-0004jm-DV
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:37:24 -0400
+Received: from aybabtu.com ([69.60.117.155]:33766)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KD0q2-0001IX-Hk
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:37:22 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KD0mW-0001hA-AR
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 19:33:44 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KD0pV-0000WZ-3h
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 19:36:49 +0200
+Date: Sun, 29 Jun 2008 19:36:49 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080629173649.GA1982@thorin>
+References: <ca0f59980806241311q5f5448a4i701772b76fab1299@mail.gmail.com>
+	<20080626141354.GC7511@thorin>
+	<ca0f59980806260834v4dc34415r87b93647229f002c@mail.gmail.com>
+	<20080629112314.GB2347@thorin>
+	<ca0f59980806290443l608efdefq2782f90d316e5daf@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=UTF-8;
-	DelSp="Yes";
-	format="flowed"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 7bit
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980806290443l608efdefq2782f90d316e5daf@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: 
-Subject: Re: Failure to embed core.img is fatal now
+Subject: Re: macbook keyboard workaround (Re: [PATCH] Loading windows in
+	macbook)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,26 +56,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Jun 2008 16:20:25 -0000
+X-List-Received-Date: Sun, 29 Jun 2008 17:37:27 -0000
 
-Quoting Robert Millan <rmh@aybabtu.com>:
+On Sun, Jun 29, 2008 at 07:43:13PM +0800, Bean wrote:
+> >
+> > Strange.. does it work for you if you chainload it from GRUB Legacy?
+> 
+> Hi,
+> 
+> But grub legacy should have the keyboard issue as well, is there a
+> patch for it ?
 
-> On Thu, Jun 26, 2008 at 12:54:54PM -0400, Pavel Roskin wrote:
->> +	      dos_part = grub_cpu_to_le32 (root_dev->disk->partition->index);
->> +	      bsd_part = grub_cpu_to_le32 (-1);
->> [...]
->>    grub_util_info ("dos partition is %d, bsd partition is %d",
->> -		  grub_le_to_cpu32 (*install_dos_part),
->> -		  grub_le_to_cpu32 (*install_bsd_part));
->> +		  grub_le_to_cpu32 (dos_part), grub_le_to_cpu32 (bsd_part));
->
-> You're doing endian conversion twice.
+In the debian version we have this patch:
 
-Nice catch, thanks!  Anyway, the code is PC specific, so the  
-conversions do nothing.
+  http://svn.debian.org/viewsvn/pkg-grub/grub/trunk/debian/patches/intelmac.diff?rev=215&view=log
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
