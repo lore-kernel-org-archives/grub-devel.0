@@ -1,36 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KCwq5-0001xE-3f
-	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 09:21:09 -0400
+	id 1KCwsC-0003Hg-O7
+	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 09:23:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KCwq3-0001wm-5j
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 09:21:07 -0400
+	id 1KCwsB-0003FX-8q
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 09:23:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KCwq0-0001wa-NK
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 09:21:05 -0400
-Received: from [199.232.76.173] (port=60728 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KCwq0-0001wX-I2
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 09:21:04 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:41322
+	id 1KCws9-0003Ew-Sg
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 09:23:19 -0400
+Received: from [199.232.76.173] (port=60753 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KCws9-0003Er-My
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 09:23:17 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:41851
 	helo=jenni2.rokki.sonera.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KCwq0-0003ES-Cc
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 09:21:04 -0400
+	(envelope-from <chaac@nic.fi>) id 1KCws9-0003fC-HG
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 09:23:17 -0400
 Received: from [127.0.0.1] (88.193.32.97) by jenni2.rokki.sonera.fi (8.5.014)
-	id 483E832F0163AED4 for grub-devel@gnu.org;
-	Sun, 29 Jun 2008 16:21:00 +0300
-Message-ID: <48678C43.3060709@nic.fi>
-Date: Sun, 29 Jun 2008 16:21:07 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+	id 483E832F0163B1AD for grub-devel@gnu.org;
+	Sun, 29 Jun 2008 16:23:16 +0300
+Message-ID: <48678CCC.9050305@nic.fi>
+Date: Sun, 29 Jun 2008 16:23:24 +0300
+From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
 User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <90305c1d0806290529x3b2b3fbcg4e681074cd3bc178@mail.gmail.com>
-In-Reply-To: <90305c1d0806290529x3b2b3fbcg4e681074cd3bc178@mail.gmail.com>
+References: <1214601899.9513.58.camel@dv> <20080629112911.GD2347@thorin>
+In-Reply-To: <20080629112911.GD2347@thorin>
 X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: Quoted-Printable
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: New developer available :)
+Subject: Re: [RFC PATCH] Sector 2 of non-embedded core.img: write early or
+ patch later?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,31 +44,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Jun 2008 13:21:07 -0000
+X-List-Received-Date: Sun, 29 Jun 2008 13:23:19 -0000
 
-Collin Gregory wrote:
-> Hello everyone,
->=20
-> My name is Greg and i'm a french developper. I'm very interested in=20
-> helping for the grub 2 development. My skills are C++ , C and assembly,=
-=20
-> i'm using linux for 6 years now and i'm sure i can help, if you would=20
-> agree to !
->=20
-> I'm very interested in Video part of the project, can i do something or=
-=20
-> integrate a current team that works on it ?
+Robert Millan wrote:
+> On Fri, Jun 27, 2008 at 05:24:59PM -0400, Pavel Roskin wrote:
+>> Hello!
+>>
+>> We have a serious problem with installing onto partitions (e.g.
+>> grub-install /dev/sda1) and drives with geometry that doesn't leave
+>> enough space for core.img to be embedded before the first partition.
+>> While it's not a desirable configuration, it should work, but it
+>> doesn't.
+> 
+> Do we really want to support this?  I don't think there's any reliable way
+> to tell where filesystem metadata starts.  So unless we're talking about a
+> dedicated partition, this sounds like a no-go.
 
-Hi Collin,
-
-Colin Bennett is working under Google's Summer of Code 2008 program to=20
-create graphical menu for GRUB 2. So at least during GSoC 2008 duration=20
-I would not recommend working on the same thing.
-
-But anyway... What did you have in mind? Do you know vector graphics? Or=20
-do you have other platforms than x86-pcbios?
-
-Thanks,
-Vesa J=E4=E4skel=E4inen
+This also relates to problem with installing to MBR and there is no room 
+for embedding core.img there. I have been using USB stick where there is 
+not enough room for core.img what I want to store there. So only option 
+is to leave core.img to filesystem and install MBR.
 
 
