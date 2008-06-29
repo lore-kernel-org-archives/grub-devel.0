@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KD0rb-0005yH-PK
-	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 13:38:59 -0400
+	id 1KD0wq-00071B-7o
+	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 13:44:24 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KD0rZ-0005uc-1c
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:38:57 -0400
+	id 1KD0wn-00070K-6B
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:44:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KD0rX-0005t1-PR
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:38:55 -0400
-Received: from [199.232.76.173] (port=54350 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KD0rX-0005sy-MP
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:38:55 -0400
-Received: from aybabtu.com ([69.60.117.155]:33769)
+	id 1KD0wk-000708-Qo
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:44:19 -0400
+Received: from [199.232.76.173] (port=37719 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KD0wk-000705-L9
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:44:18 -0400
+Received: from aybabtu.com ([69.60.117.155]:35257)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KD0rX-0001S1-A7
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:38:55 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KD0wk-00026R-72
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:44:18 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KD0o1-0001hM-AU
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 19:35:17 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KD0tD-0001hh-OY
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 19:40:40 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KD0r0-0000XJ-Bm
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 19:38:22 +0200
-Date: Sun, 29 Jun 2008 19:38:22 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KD0wC-0000Zo-TW
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 19:43:44 +0200
+Date: Sun, 29 Jun 2008 19:43:44 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080629173822.GB1982@thorin>
-References: <1214601899.9513.58.camel@dv> <20080629112911.GD2347@thorin>
-	<48678CCC.9050305@nic.fi>
+Message-ID: <20080629174344.GC1982@thorin>
+References: <90305c1d0806290529x3b2b3fbcg4e681074cd3bc178@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <48678CCC.9050305@nic.fi>
+In-Reply-To: <90305c1d0806290529x3b2b3fbcg4e681074cd3bc178@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -39,8 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [RFC PATCH] Sector 2 of non-embedded core.img: write early or
-	patch later?
+Subject: Re: New developer available :)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,19 +51,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Jun 2008 17:38:57 -0000
+X-List-Received-Date: Sun, 29 Jun 2008 17:44:21 -0000
 
-On Sun, Jun 29, 2008 at 04:23:24PM +0300, Vesa Jääskeläinen wrote:
+On Sun, Jun 29, 2008 at 02:29:19PM +0200, Collin Gregory wrote:
+> Hello everyone,
 > 
-> This also relates to problem with installing to MBR and there is no room 
-> for embedding core.img there. I have been using USB stick where there is 
-> not enough room for core.img what I want to store there. So only option 
-> is to leave core.img to filesystem and install MBR.
+> My name is Greg and i'm a french developper. I'm very interested in helping
+> for the grub 2 development. My skills are C++ , C and assembly, i'm using
+> linux for 6 years now and i'm sure i can help, if you would agree to !
 
-But then you can add an empty partition (type 0x00) starting at sector 63,
-and grub-setup will overwrite it.
+Hi Collin,
 
-Or you could leave that region unpartitioned.
+Help is very welcome.  You can just go ahead, find something you can do
+to improve GRUB and do it.  But as Vesa said be careful if you want to work
+on graphics since this area is being actively worked on as part of GSoC.
+
+If you need ideas, you could check the list of proposals we made for this
+year's GSoC [1], or our bug tracking system for issues that need care [2].
+
+(but to get started with grub, I recommends something less boring than
+processing bugs)
+
+[1] http://www.gnu.org/software/grub/grub-soc.html
+[2] https://savannah.gnu.org/bugs/?group=grub
 
 -- 
 Robert Millan
