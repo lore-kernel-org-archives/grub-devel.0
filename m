@@ -1,39 +1,57 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KD0ws-00072M-JK
-	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 13:44:26 -0400
+	id 1KD18q-0007Yt-Fb
+	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 13:56:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KD0wq-00071b-Tj
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:44:24 -0400
+	id 1KD18o-0007Yn-Km
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:56:46 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KD0wp-00070h-6W
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:44:24 -0400
-Received: from [199.232.76.173] (port=37720 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KD0wp-00070a-19
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:44:23 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:57349
-	helo=kirsi2.rokki.sonera.fi)
+	id 1KD18o-0007YX-7r
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:56:46 -0400
+Received: from [199.232.76.173] (port=45786 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KD18o-0007YU-1u
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:56:46 -0400
+Received: from ag-out-0708.google.com ([72.14.246.249]:51216)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KD0wo-00026r-FV
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:44:22 -0400
-Received: from [127.0.0.1] (88.193.32.97) by kirsi2.rokki.sonera.fi (8.5.014)
-	id 4858893A00727AE8 for grub-devel@gnu.org;
-	Sun, 29 Jun 2008 20:44:20 +0300
-Message-ID: <4867C9FC.7000903@nic.fi>
-Date: Sun, 29 Jun 2008 20:44:28 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
+	(envelope-from <bean123ch@gmail.com>) id 1KD18n-0004wi-Jy
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 13:56:45 -0400
+Received: by ag-out-0708.google.com with SMTP id 31so5368037agc.10
+	for <grub-devel@gnu.org>; Sun, 29 Jun 2008 10:56:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=TJt1ch3b6ItWP244MTU14nO8y8y7dywCdfmbbToaSQg=;
+	b=OIKxG07ZePLp90u3LLV7RTB31M9RC7kAwcWvOPegvn3FhR5XjVK0jB0wTg8Dh5wmR+
+	B+nlJ5RPD+GZBU/JhjN07kuK0QapyWiaJf5Mxzoa8pN8aiYEkSB/mwrLIa74SM3C5k+y
+	L0QtzABBYtiICXnx/oSKeuqllTZe57zelENiI=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=sXy9UH5zmxbzMAUOLHErkCqXhcJUxZ0nYPfUz9mjRL5fKyOb97J0u+hJhuzOy4yOEA
+	8f4NL2OwyXCN7GFpanpcS8HsG+GQpknh+Rm9SGj6avill9hnodov7O8Gy8y/Rr6orQ/k
+	vIDHJyvdQOeSe6/Mn+sHhmK+ejoCtWXqhFRCc=
+Received: by 10.110.109.19 with SMTP id h19mr3792861tic.58.1214762204256;
+	Sun, 29 Jun 2008 10:56:44 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Sun, 29 Jun 2008 10:56:44 -0700 (PDT)
+Message-ID: <ca0f59980806291056nb0b474el7ef3a67ca5d7fc53@mail.gmail.com>
+Date: Mon, 30 Jun 2008 01:56:44 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080629173649.GA1982@thorin>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1214601899.9513.58.camel@dv>
-	<20080629112911.GD2347@thorin>	<48678CCC.9050305@nic.fi>
-	<20080629173822.GB1982@thorin>
-In-Reply-To: <20080629173822.GB1982@thorin>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [RFC PATCH] Sector 2 of non-embedded core.img: write early or
- patch later?
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <ca0f59980806241311q5f5448a4i701772b76fab1299@mail.gmail.com>
+	<20080626141354.GC7511@thorin>
+	<ca0f59980806260834v4dc34415r87b93647229f002c@mail.gmail.com>
+	<20080629112314.GB2347@thorin>
+	<ca0f59980806290443l608efdefq2782f90d316e5daf@mail.gmail.com>
+	<20080629173649.GA1982@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: macbook keyboard workaround (Re: [PATCH] Loading windows in
+	macbook)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,28 +64,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Jun 2008 17:44:25 -0000
+X-List-Received-Date: Sun, 29 Jun 2008 17:56:46 -0000
 
-Robert Millan wrote:
-> On Sun, Jun 29, 2008 at 04:23:24PM +0300, Vesa J=C3=A4=C3=A4skel=C3=A4i=
-nen wrote:
->> This also relates to problem with installing to MBR and there is no ro=
-om=20
->> for embedding core.img there. I have been using USB stick where there =
-is=20
->> not enough room for core.img what I want to store there. So only optio=
-n=20
->> is to leave core.img to filesystem and install MBR.
->=20
-> But then you can add an empty partition (type 0x00) starting at sector =
-63,
-> and grub-setup will overwrite it.
->=20
-> Or you could leave that region unpartitioned.
+On Mon, Jun 30, 2008 at 1:36 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Sun, Jun 29, 2008 at 07:43:13PM +0800, Bean wrote:
+>> >
+>> > Strange.. does it work for you if you chainload it from GRUB Legacy?
+>>
+>> Hi,
+>>
+>> But grub legacy should have the keyboard issue as well, is there a
+>> patch for it ?
+>
+> In the debian version we have this patch:
+>
+>  http://svn.debian.org/viewsvn/pkg-grub/grub/trunk/debian/patches/intelmac.diff?rev=215&view=log
 
-At least on my disks there is 32 KiB free space. But not ~50 KiB what my=20
-core.img requires.
+Hi,
 
+Oh, that patch uses busy waiting, is it good ?
 
+Anyway, I just try chainloading core.img from grub legacy, it's ok,
+the keyboard doesn't hang.
+
+-- 
+Bean
 
 
