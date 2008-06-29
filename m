@@ -1,55 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KCvJP-0002UK-QK
-	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 07:43:19 -0400
+	id 1KCw25-0001B9-17
+	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 08:29:29 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KCvJN-0002Ra-JN
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 07:43:17 -0400
+	id 1KCw22-000195-SV
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 08:29:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KCvJN-0002QT-0a
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 07:43:17 -0400
-Received: from [199.232.76.173] (port=35675 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KCvJM-0002Q2-LU
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 07:43:16 -0400
-Received: from po-out-1718.google.com ([72.14.252.155]:16561)
+	id 1KCw20-00017n-T0
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 08:29:26 -0400
+Received: from [199.232.76.173] (port=41282 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KCw20-00017e-NF
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 08:29:24 -0400
+Received: from wf-out-1314.google.com ([209.85.200.168]:20122)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KCvJM-0007gK-6z
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 07:43:16 -0400
-Received: by po-out-1718.google.com with SMTP id c31so2829406poi.1
-	for <grub-devel@gnu.org>; Sun, 29 Jun 2008 04:43:14 -0700 (PDT)
+	(envelope-from <collin.gregory@gmail.com>) id 1KCw20-0004rE-K9
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 08:29:24 -0400
+Received: by wf-out-1314.google.com with SMTP id 28so1093391wfc.24
+	for <grub-devel@gnu.org>; Sun, 29 Jun 2008 05:29:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=dmv1ha1qzOZFPoEwCU+eq1xEfYPMP99OgwdrOcxYrPk=;
-	b=j3uayUdpB/SHF5cTY+tNguw3/cReSuoVDq6Yu9t7HJgvbgZWxCTTBK6ySGMM68DQEe
-	knHSXwtCy5WTtQtkpeIpKxEJyOJAdUzhCvUgum0lzK0fzYlZfkbw5bJh+yMdQZLPJMUZ
-	TqacTBCXjOWzytK+P2L42Fr43BD6x7zF9SiwU=
+	:subject:mime-version:content-type;
+	bh=WeaEervxzlmHx+O52M+kHw5tuc0oGwG70PIbm7+nmMo=;
+	b=cM7/xIML/0oAsZjaluuk6H8RtdBvsPZeuiHCepPkdBPqjHPn18QyvK/+Gy5ZP7VcW7
+	eHl1+SMl92JP1BF7oOwtxuUF38ukieN1EDPLPETZ7O60oazaW5WtgqSeyHSXZlZaZNMz
+	dd2X4t9GZbJtebkPRLaORIHxgLW8srroejbXg=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=skBlzuVvyigwxQEmpSpoQ3q8QpRYmFDrt7qi8JVr41Zkqgniq2YNuM8FDJzkeI7M4y
-	6pg8Z8+rZDvQh8SWBsRAik5m9YPSqg9dX6kra4qU3ZPLCkAaweSVs9W+DtYf5ODYirbO
-	kTkQrxPDQV3Yd1kGFun740zsWHBYaxsVG8ptc=
-Received: by 10.110.31.5 with SMTP id e5mr3674724tie.1.1214739793411;
-	Sun, 29 Jun 2008 04:43:13 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sun, 29 Jun 2008 04:43:13 -0700 (PDT)
-Message-ID: <ca0f59980806290443l608efdefq2782f90d316e5daf@mail.gmail.com>
-Date: Sun, 29 Jun 2008 19:43:13 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080629112314.GB2347@thorin>
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=puZh64Whv04C8j0bzt6pzfdpFExB6ZbZVcFxrxf04jIV6ElYWTrufIZ2iz5vITsO9x
+	4umdY16Nv2yFUvqZAbbnIh0y5j0a2Qkvy0aJ67Ap7V53cPdxdgMlr0GVRwj5Z0KiqDXf
+	J4iGVDKdtO6PjUcCykYVz9LReybIjh+M4vZlQ=
+Received: by 10.142.180.11 with SMTP id c11mr1364143wff.159.1214742559709;
+	Sun, 29 Jun 2008 05:29:19 -0700 (PDT)
+Received: by 10.142.77.16 with HTTP; Sun, 29 Jun 2008 05:29:19 -0700 (PDT)
+Message-ID: <90305c1d0806290529x3b2b3fbcg4e681074cd3bc178@mail.gmail.com>
+Date: Sun, 29 Jun 2008 14:29:19 +0200
+From: "Collin Gregory" <collin.gregory@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980806241311q5f5448a4i701772b76fab1299@mail.gmail.com>
-	<20080626141354.GC7511@thorin>
-	<ca0f59980806260834v4dc34415r87b93647229f002c@mail.gmail.com>
-	<20080629112314.GB2347@thorin>
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_20728_2291204.1214742559696"
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: macbook keyboard workaround (Re: [PATCH] Loading windows in
-	macbook)
+Subject: New developer available :)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -62,39 +52,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Jun 2008 11:43:18 -0000
+X-List-Received-Date: Sun, 29 Jun 2008 12:29:27 -0000
 
-On Sun, Jun 29, 2008 at 7:23 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Thu, Jun 26, 2008 at 11:34:07PM +0800, Bean wrote:
->> On Thu, Jun 26, 2008 at 10:13 PM, Robert Millan <rmh@aybabtu.com> wrote:
->> > On Wed, Jun 25, 2008 at 04:11:18AM +0800, Bean wrote:
->> >> Hi,
->> >>
->> >> This patch fix two problem that can cause problem for grub-pc in macbook.
->> >
->> > Somewhat unrelated but, it just made me remember:
->> >
->> > I received reports that performing the keyboard workaround for macbook
->> > twice would hang GRUB.  This is typically done when chain-loading GRUB 2
->> > core.img from GRUB Legacy.
->> >
->> > Does this sound plausible?  Is the workaround in GRUB 2 meant to support
->> > system states in which it has already been performed?
->> >
->>
->> The keyboard patch for grub2 should not affect system state. It's
->> basically a polling mode read, with halt to prevent busy waiting.
->> Also, I have tried chainloading core.img from grub2, and it works
->> fine.
->
-> Strange.. does it work for you if you chainload it from GRUB Legacy?
+------=_Part_20728_2291204.1214742559696
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
-Hi,
+Hello everyone,
 
-But grub legacy should have the keyboard issue as well, is there a
-patch for it ?
+My name is Greg and i'm a french developper. I'm very interested in helping
+for the grub 2 development. My skills are C++ , C and assembly, i'm using
+linux for 6 years now and i'm sure i can help, if you would agree to !
 
--- 
-Bean
+I'm very interested in Video part of the project, can i do something or
+integrate a current team that works on it ?
+
+Regards to everyone,
+
+Gr=E9gory
+
+------=_Part_20728_2291204.1214742559696
+Content-Type: text/html; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+Hello everyone,<br><br>My name is Greg and i&#39;m a french developper. I&#=
+39;m very interested in helping for the grub 2 development. My skills are C=
+++ , C and assembly, i&#39;m using linux for 6 years now and i&#39;m sure i=
+ can help, if you would agree to ! <br>
+<br>I&#39;m very interested in Video part of the project, can i do somethin=
+g or integrate a current team that works on it ?<br><br>Regards to everyone=
+,<br><br>Gr=E9gory<br>
+
+------=_Part_20728_2291204.1214742559696--
 
 
