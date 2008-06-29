@@ -1,46 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KD40J-0000yk-5J
-	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 17:00:11 -0400
+	id 1KD48r-0003DP-6U
+	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 17:09:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KD40H-0000yM-K8
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 17:00:09 -0400
+	id 1KD48p-0003D0-97
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 17:08:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KD40F-0000v8-Qa
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 17:00:08 -0400
-Received: from [199.232.76.173] (port=52308 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KD40F-0000uw-GE
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 17:00:07 -0400
-Received: from main.gmane.org ([80.91.229.2]:52418 helo=ciao.gmane.org)
+	id 1KD48m-0003Bo-U6
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 17:08:58 -0400
+Received: from [199.232.76.173] (port=53529 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KD48m-0003Bk-OA
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 17:08:56 -0400
+Received: from aybabtu.com ([69.60.117.155]:55318)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1KD40F-0001Gl-CF
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 17:00:07 -0400
-Received: from root by ciao.gmane.org with local (Exim 4.43)
-	id 1KD40A-0004ck-Lm
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 21:00:02 +0000
-Received: from adsl-69-234-204-0.dsl.irvnca.pacbell.net ([69.234.204.0])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sun, 29 Jun 2008 21:00:02 +0000
-Received: from w41ter by adsl-69-234-204-0.dsl.irvnca.pacbell.net with local
-	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Sun, 29 Jun 2008 21:00:02 +0000
-X-Injected-Via-Gmane: http://gmane.org/
-To: grub-devel@gnu.org
-From: walt <w41ter@gmail.com>
-Date: Sun, 29 Jun 2008 13:43:31 -0700
-Message-ID: <g48s44$2kv$1@ger.gmane.org>
-References: <90305c1d0806290529x3b2b3fbcg4e681074cd3bc178@mail.gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: adsl-69-234-204-0.dsl.irvnca.pacbell.net
-User-Agent: Thunderbird/3.0a2pre (X11; 2008062908)
-In-Reply-To: <90305c1d0806290529x3b2b3fbcg4e681074cd3bc178@mail.gmail.com>
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: New developer available :)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KD48m-0002BT-QM
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 17:08:56 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KD45E-0002Po-AD
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 23:05:17 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KD47p-0007QG-24
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 23:07:57 +0200
+Date: Sun, 29 Jun 2008 23:07:57 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080629210756.GA24784@thorin>
+References: <ca0f59980806241311q5f5448a4i701772b76fab1299@mail.gmail.com>
+	<20080626141354.GC7511@thorin>
+	<ca0f59980806260834v4dc34415r87b93647229f002c@mail.gmail.com>
+	<20080629112314.GB2347@thorin>
+	<ca0f59980806290443l608efdefq2782f90d316e5daf@mail.gmail.com>
+	<20080629173649.GA1982@thorin>
+	<ca0f59980806291056nb0b474el7ef3a67ca5d7fc53@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980806291056nb0b474el7ef3a67ca5d7fc53@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: macbook keyboard workaround (Re: [PATCH] Loading windows in
+	macbook)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,22 +58,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Jun 2008 21:00:10 -0000
+X-List-Received-Date: Sun, 29 Jun 2008 21:08:59 -0000
 
-Collin Gregory wrote:
-> Hello everyone,
->
-> My name is Greg and i'm a french developper. I'm very interested in
-> helping for the grub 2 development. My skills are C++ , C and assembly,
-> i'm using linux for 6 years now and i'm sure i can help, if you would
-> agree to !...
+On Mon, Jun 30, 2008 at 01:56:44AM +0800, Bean wrote:
+> On Mon, Jun 30, 2008 at 1:36 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> > On Sun, Jun 29, 2008 at 07:43:13PM +0800, Bean wrote:
+> >> >
+> >> > Strange.. does it work for you if you chainload it from GRUB Legacy?
+> >>
+> >> Hi,
+> >>
+> >> But grub legacy should have the keyboard issue as well, is there a
+> >> patch for it ?
+> >
+> > In the debian version we have this patch:
+> >
+> >  http://svn.debian.org/viewsvn/pkg-grub/grub/trunk/debian/patches/intelmac.diff?rev=215&view=log
+> 
+> Hi,
+> 
+> Oh, that patch uses busy waiting, is it good ?
+> 
+> Anyway, I just try chainloading core.img from grub legacy, it's ok,
+> the keyboard doesn't hang.
 
-Hi Greg,
+So strange;  must have been a bogus report.  Sorry to have bothered.
 
-I have an idea for your consideration.  I'm using grub4dos because
-grub2 won't (yet) boot a floppy image or chainload Vista's bootmgr.
-If you would merge those functions from grub4dos into grub2 I'd be
-grateful.
+-- 
+Robert Millan
 
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
