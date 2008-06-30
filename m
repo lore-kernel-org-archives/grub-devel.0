@@ -1,39 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KDNG5-0007Rw-1s
-	for mharc-grub-devel@gnu.org; Mon, 30 Jun 2008 13:33:45 -0400
+	id 1KDPTz-0006qf-SF
+	for mharc-grub-devel@gnu.org; Mon, 30 Jun 2008 15:56:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KDNG3-0007Rr-2o
-	for grub-devel@gnu.org; Mon, 30 Jun 2008 13:33:43 -0400
+	id 1KDPTy-0006pp-BF
+	for grub-devel@gnu.org; Mon, 30 Jun 2008 15:56:14 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KDNG0-0007Rf-M1
-	for grub-devel@gnu.org; Mon, 30 Jun 2008 13:33:41 -0400
-Received: from [199.232.76.173] (port=48567 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KDNG0-0007Rc-IP
-	for grub-devel@gnu.org; Mon, 30 Jun 2008 13:33:40 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:40840
-	helo=jenni2.rokki.sonera.fi)
+	id 1KDPTx-0006pH-Pl
+	for grub-devel@gnu.org; Mon, 30 Jun 2008 15:56:13 -0400
+Received: from [199.232.76.173] (port=39716 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KDPTx-0006p5-Ag
+	for grub-devel@gnu.org; Mon, 30 Jun 2008 15:56:13 -0400
+Received: from fk-out-0910.google.com ([209.85.128.184]:39941)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KDNG0-0004FC-2L
-	for grub-devel@gnu.org; Mon, 30 Jun 2008 13:33:40 -0400
-Received: from [127.0.0.1] (88.193.32.97) by jenni2.rokki.sonera.fi (8.5.014)
-	id 483E832F016EBF65 for grub-devel@gnu.org;
-	Mon, 30 Jun 2008 20:33:34 +0300
-Message-ID: <486918F9.2050409@nic.fi>
-Date: Mon, 30 Jun 2008 20:33:45 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
+	(envelope-from <trantorvega@gmail.com>) id 1KDPTw-0004Pj-P9
+	for grub-devel@gnu.org; Mon, 30 Jun 2008 15:56:13 -0400
+Received: by fk-out-0910.google.com with SMTP id 18so1509903fkq.10
+	for <grub-devel@gnu.org>; Mon, 30 Jun 2008 12:56:09 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type:references;
+	bh=zWHL8LDuUSa2dAFYwZtdCd3RTNOoGB6NDRO0cNjRAVo=;
+	b=tPAaGLuO1zycnxzGbV3ppNVwqktFc7dXi7hQmuT7cH6yFCsesp06IVDwg7PrlHIDDO
+	y43iMDHT2wDhSezQ8uKsYF37PZ9AjYHH6gY6QWbx9Hh9p4KXhtXZZmFrOXo1sFvabCKE
+	2DKD4nI5ov5Vcssle/I+rVf9rbU0a+zihMvmM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:references;
+	b=GxHyeT9PptD8WiG8Y1ZSzLFpi1jPc0EAj7/FGrKwWKEQ7c0xubMYRVHTF+wlODKo0P
+	ChN7OpHSfZsAr9jJMY9oYUfx73JgpddQAwtUICP73pW5jKC8V9UjgnlpQ3vrHhVkEvfz
+	LNmD6R0NLSiBPvE6nU0us07mvrMm79l+VRFi0=
+Received: by 10.78.83.15 with SMTP id g15mr1441049hub.58.1214855769223;
+	Mon, 30 Jun 2008 12:56:09 -0700 (PDT)
+Received: by 10.78.132.19 with HTTP; Mon, 30 Jun 2008 12:56:08 -0700 (PDT)
+Message-ID: <10d077c60806301256l52a43f71x56f1f1fb5d5956a0@mail.gmail.com>
+Date: Mon, 30 Jun 2008 21:56:08 +0200
+From: "Fulvio Scapin" <trantorvega@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <891e76af0806291928r242db017wd0891a67f2301e68@mail.gmail.com>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080619133147.GA5018@thorin>	<485AA89A.5030404@isaac.cedarswampstudios.org>	<20080621141907.GC24465@thorin>
-	<1214058907.10018.39.camel@localhost>	<20080626140836.GB7511@thorin>
-	<1214493651.24653.10.camel@localhost>	<20080629112241.GA2347@thorin>
-	<1214846014.17554.6.camel@dv>
-In-Reply-To: <1214846014.17554.6.camel@dv>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] add a counter in grub_dprintf
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_16254_5854139.1214855769219"
+References: <891e76af0806291928r242db017wd0891a67f2301e68@mail.gmail.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Fix chainloding + Chainloading into logical partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,41 +55,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Jun 2008 17:33:43 -0000
+X-List-Received-Date: Mon, 30 Jun 2008 19:56:14 -0000
 
-Pavel Roskin wrote:
-> On Sun, 2008-06-29 at 13:22 +0200, Robert Millan wrote:
->> On Thu, Jun 26, 2008 at 05:20:51PM +0200, Javier Mart=EDn wrote:
->=20
->>> Whoops, sorry, I meant that grub_mkimage would create two core.img
->>> images, one per kernel.img version, and then grub_install would copy
->>> them as usual. Then grub_setup would embed/set up the normal core.img
->>> or the debug version based on a switch. What I propose is basically
->>> modifying grub_mkimage to allow choosing the kernel.img file used and
->>> then adding some lines to grub_install so that the two versions of
->>> core.img are generated (but only the selected is embedded).
->> Ah;  then it sounds fine, I guess.
->=20
-> Sorry for entering this discussion so late.  I can tell from my
-> experience that most debug code is only useful to debug once specific
-> problem.  Once the problem is fixed, the debug code is not needed.  If
-> another problem is found, then some new debug code should be written to
-> debug that problem.
->=20
-> Generic debug code may be useful to get information from users if only
-> they can reproduce the problem.  But even then, if may be better to add
-> a few lines to test certain assumptions rather than try to glean useful
-> pieces of information from a long generic log.
->=20
-> Adding a complicated mechanism for having debug and non-debug images
-> looks like an overkill to me.  It could create more problems than it
-> would fix.
+------=_Part_16254_5854139.1214855769219
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-One way to proceed here is to use debugger for the original benchmarking=20
-purpose.
+2008/6/30 Lucas Gadani <lgadani@gmail.com>:
 
-You would put timed breakpoints, when breakpoint is found, time would be=20
-recorded and then execution would be automatically continued. This can=20
-be almost fully external to the code being executed.
+> Hello,
+>
+> This is my first patch for GRUB, and I haven't found any coding
+> styles/formatting, nor developer documentation, so, if there's
+> something wrong, please, forgive me and point me to the right
+> direction.
+>
+> Current implementation of the chainloading code does not work, cause
+> it reads the partition table from the first sector of the root device,
+> and the root device does not contain partition information. I've
+> changed the way partition table are loaded, keeping a copy of the
+> partition entry in grub_partition_t structs data field, and just
+> loading this information in the correct address when chainloading.
+> I've also changed the logical partitions start address to point to the
+> actual disk sector, instead of pointing to the sector relative to the
+> beginning of the extended partition, so we can now boot into logical
+> partitions (for example, syslinux doesn't boot if the partition table
+> doesn't map to the correct disk sector).
+>
+> Any comments are appreciated.
+>
+> --
+> Lucas
+>
+Thank you so much for this. I've been having problem for weeks trying to
+boot some syslinux-bootable partitions on a usb stick. I knew of the problem
+but lacked the necessary knowledge to contribute myself. I've just begun to
+try the patched grub, but until now performs as expected.
+Something that might be related: I've created a stick with a GPT label, and
+I get partitions to boot using syslinux, or rather, they all boot until the
+fourth. The fifth and the following ones don't, even when I clone the
+contents of another partition which does boot.
+I suspect a similar problem to the one you've addressed.
+Thanks again for the effort.
+
+------=_Part_16254_5854139.1214855769219
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+<br><br><div class="gmail_quote">2008/6/30 Lucas Gadani &lt;<a href="mailto:lgadani@gmail.com">lgadani@gmail.com</a>&gt;:<br><blockquote class="gmail_quote" style="border-left: 1px solid rgb(204, 204, 204); margin: 0pt 0pt 0pt 0.8ex; padding-left: 1ex;">
+Hello,<br>
+<br>
+This is my first patch for GRUB, and I haven&#39;t found any coding<br>
+styles/formatting, nor developer documentation, so, if there&#39;s<br>
+something wrong, please, forgive me and point me to the right<br>
+direction.<br>
+<br>
+Current implementation of the chainloading code does not work, cause<br>
+it reads the partition table from the first sector of the root device,<br>
+and the root device does not contain partition information. I&#39;ve<br>
+changed the way partition table are loaded, keeping a copy of the<br>
+partition entry in grub_partition_t structs data field, and just<br>
+loading this information in the correct address when chainloading.<br>
+I&#39;ve also changed the logical partitions start address to point to the<br>
+actual disk sector, instead of pointing to the sector relative to the<br>
+beginning of the extended partition, so we can now boot into logical<br>
+partitions (for example, syslinux doesn&#39;t boot if the partition table<br>
+doesn&#39;t map to the correct disk sector).<br>
+<br>
+Any comments are appreciated.<br>
+<br>
+--<br>
+<font color="#888888">Lucas<br>
+</font></blockquote><div>Thank you so much for this. I&#39;ve been having problem for weeks trying to boot some syslinux-bootable partitions on a usb stick. I knew of the problem but lacked the necessary knowledge to contribute myself. I&#39;ve just begun to try the patched grub, but until now performs as expected.<br>
+Something that might be related: I&#39;ve created a stick with a GPT label, and I get partitions to boot using syslinux, or rather, they all boot until the fourth. The fifth and the following ones don&#39;t, even when I clone the contents of another partition which does boot.<br>
+I suspect a similar problem to the one you&#39;ve addressed.<br>Thanks again for the effort.<br><br></div></div>
+
+------=_Part_16254_5854139.1214855769219--
 
 
