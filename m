@@ -1,41 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KD6jk-00010C-3F
-	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 19:55:16 -0400
+	id 1KD8iT-0005sU-2k
+	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 22:02:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KD6ji-0000wu-0u
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 19:55:14 -0400
+	id 1KD8iR-0005rw-1s
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:02:03 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KD6jg-0000uH-MN
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 19:55:12 -0400
-Received: from [199.232.76.173] (port=45457 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KD6jg-0000u0-HC
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 19:55:12 -0400
-Received: from mta21.charter.net ([216.33.127.81]:33427)
+	id 1KD8iM-0005pD-98
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:02:02 -0400
+Received: from [199.232.76.173] (port=36096 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KD8iL-0005p7-St
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:01:57 -0400
+Received: from ug-out-1314.google.com ([66.249.92.175]:3798)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KD6jg-0001JW-6D
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 19:55:12 -0400
-Received: from aarprv04.charter.net ([10.20.200.74]) by mta21.charter.net
-	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
-	id <20080629235503.ZIWA23078.mta21.charter.net@aarprv04.charter.net>
-	for <grub-devel@gnu.org>; Sun, 29 Jun 2008 19:55:03 -0400
-Received: from [192.168.0.102] (really [71.10.234.12])
-	by aarprv04.charter.net with ESMTP
-	id <20080629235502.DNII4495.aarprv04.charter.net@[192.168.0.102]>
-	for <grub-devel@gnu.org>; Sun, 29 Jun 2008 19:55:02 -0400
-Message-ID: <486820D7.2030404@isaac.cedarswampstudios.org>
-Date: Sun, 29 Jun 2008 19:55:03 -0400
-From: Isaac Dupree <id@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
-MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980806201004w5dbd072n7032dbb16d89cf2@mail.gmail.com>	<4860EE1F.7000207@isaac.cedarswampstudios.org>	<ca0f59980806240612l58f66821jb0225691f107c9ca@mail.gmail.com>	<48612762.1090808@isaac.cedarswampstudios.org>	<ca0f59980806241011p29238a9q5ea4a05c2f2a9467@mail.gmail.com>	<48616E3E.5010508@isaac.cedarswampstudios.org>	<ca0f59980806242349j376650a9h29920c2aed41b92f@mail.gmail.com>	<48623F1B.4090801@isaac.cedarswampstudios.org>	<ca0f59980806250654g5a19ecf7r21f0f3d4441ff3b6@mail.gmail.com>	<486617C1.3040705@isaac.cedarswampstudios.org>
-	<ca0f59980806280455u3fb0afe9s40bc502339c21f89@mail.gmail.com>
-In-Reply-To: <ca0f59980806280455u3fb0afe9s40bc502339c21f89@mail.gmail.com>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Chzlrs: 0
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
-Subject: Re: [PATCH] New x86_64 EFI patch
+	(envelope-from <lordhabbit@gmail.com>) id 1KD8iL-0002fB-6a
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:01:57 -0400
+Received: by ug-out-1314.google.com with SMTP id l31so192343ugc.48
+	for <grub-devel@gnu.org>; Sun, 29 Jun 2008 19:01:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:subject:from:to:content-type
+	:date:message-id:mime-version:x-mailer;
+	bh=fLZX8MtIZYZOV8gadAcOM/H1VCXC/odOvMOho48fTdg=;
+	b=lt+n51msj3EaSRuPBIBltOHUDYZhyhRwIWwZ2NcR+qSQjGa7MqRGU4V0CCbMBHz8Cx
+	4y1nzFl+Xkgo0FEDdVu+MqcbBFY9cte3mhrC1pRfd/S6X0SWEF+xxo7//O+igPlS2AEV
+	dXz+vijiN5QEq50g7O244NrKtvoTOJD8xbGSA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=subject:from:to:content-type:date:message-id:mime-version:x-mailer;
+	b=tlIvXBJbqzAIs2Qk4mbBlY9pwAA0dlPOh3qrkL9GIlvowV7rPW0NCaV5kCeQzJKDME
+	F4wX4ydrw/ApbhsDIl0ORtQobxoB8wU/Rc6GyHPsuDDBS8pVfYozSWhPOy5fp8fZTb79
+	HHdqj47eZFZy6RDGkn7XrrHA6+B2pN/tYzCy0=
+Received: by 10.66.234.13 with SMTP id g13mr3472499ugh.68.1214791315841;
+	Sun, 29 Jun 2008 19:01:55 -0700 (PDT)
+Received: from ?192.168.1.100? ( [213.37.137.93])
+	by mx.google.com with ESMTPS id 28sm113171ugc.79.2008.06.29.18.58.34
+	(version=SSLv3 cipher=RC4-MD5); Sun, 29 Jun 2008 19:00:15 -0700 (PDT)
+From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+To: grub-devel@gnu.org
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature";
+	boundary="=-1uy9fDN6ouhNpm5Cd5GD"
+Date: Mon, 30 Jun 2008 03:58:34 +0200
+Message-Id: <1214791114.9353.4.camel@localhost>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: [PATCH] Small fix in grub-setup
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,55 +56,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 29 Jun 2008 23:55:14 -0000
+X-List-Received-Date: Mon, 30 Jun 2008 02:02:03 -0000
 
-Bean wrote:
-> I wonder if there is bug in the hfsplus module. You can check it out
-> with grub-fstest command:
-> 
-> sudo ./grub-fstest /dev/sda3 ls /
-> 
-> This would list the content of root directory.
 
-outputs nothing, just a blank line, for /dev/sda2 which is my hfsplus 
-(it works fine for fat16, ext3 partitions).
+--=-1uy9fDN6ouhNpm5Cd5GD
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-> You can also create a small hfs+ image and test it with grub-fstest,
-> if it does have problem, you can upload the image for me to test.
+Here goes a small fix to a grub-setup error that has driven /me crazy
+for the last 4 hours: in the recent split between core_path and
+core_path_dev, one occurrence of the former that should have been turned
+into the latter was not, thus making grub-setup spit lots of nonsensical
+(to me) "error: file not found" messages. I spent a big deal of time
+trying to debug the wrong piece of code, since I stubbornly thought that
+the error was in the "read-and-check" loop, while it really was later in
+the file... Sigh
 
-not sure how to create a hfs+ image... the one I have is many gigabytes 
-and came with the laptop (I just shrunk it to 30GB to fit my linuxes, is 
-all).  Does Linux or MacOSX provide a way to create a small HFSJ image? 
-  (also I could try going to MacOSX and turning off journalling and see 
-if it affects grub2's ability to read it at all, perhaps - although for 
-just reading, not writing, I doubt it makes a significant difference)
+The fix is so simple that I post it directly here. If a ChangeLog entry
+is necessary, I'd propose "complete core_path variable split" or
+something along that lines.
 
-> cpuid would check if cpuid exists and set return code, there is no output.
 
-oh, okay, then it's just the command's help description that was 
-confusing me
+Index: util/i386/pc/grub-setup.c
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+RCS file: /sources/grub/grub2/util/i386/pc/grub-setup.c,v
+retrieving revision 1.39
+diff -u -r1.39 grub-setup.c
+--- util/i386/pc/grub-setup.c   26 Jun 2008 15:29:32 -0000      1.39
++++ util/i386/pc/grub-setup.c   30 Jun 2008 01:53:00 -0000
+@@ -452,7 +452,7 @@
+     }
 
-> The result is lspci is a little strange. Is there any output before
-> hanging ?
+   /* Now read the core image to determine where the sectors are.  */
+-  file =3D grub_file_open (core_path);
++  file =3D grub_file_open (core_path_dev);
+   if (! file)
+     grub_util_error ("%s", grub_errmsg);
 
-no, I hit enter and never get back a prompt or any output
 
-> When you use video=efifb or video=vesafb. It enum pci to get
-> the frame buffer address, if it doesn't hang there, it shouldn't hang
-> here as well.
 
-odd, because that definitely didn't hang (when loading linux-2.6.25 that 
-is).
+--=-1uy9fDN6ouhNpm5Cd5GD
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
+	digitalmente
 
-> 
-> reboot could be a firmware related issue, I can check it out.
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.6 (GNU/Linux)
 
-okay, maybe it is
+iQIVAwUASGg9yqSl+Fbdeo72AQK5QRAAxCVhC+cRxR0nXlzAY7SbJAhRbT/ggS2q
+ECtuuqP82AskmHeyQ6MMRLlTE9yYJSNQyc1d6MsqwfbHlosVixQGf8toDWewwDfv
+85p58lZmu4YO/HVV7KYmWMkmMeAHj+roeNizBmMMQL6mwD+sRQHJHLpx13MaDdhH
+rhQLVNIXZMF3BbuwQ05XZl969h5GbaoymCZywI6mFgqJXX+nOr9SkWHG9hQ7AOJe
+KUZ1M1IUDWFx+KkNhiwI4csGajuQnP8Ll60j6N/+WILY8gFtWTSOc7p3XdZgeubK
+zZBGq3ueTswoLYaxmFLuaIvQqEe8BD0bnk455JUGx/rZCkpF3ucA+KN+Mp+cpta5
+mJjg07tvYW9dGgOXiLCLmeibWZ5dI0UeMP3JwrXCQbAE2820KCwUdpAtT93shDlb
+OQhG32LHhx2K2mKrhLwBOuHE0pMlXGeNlQ3r+XTT2oQMX0LyR0iho+/LRI/u4CW1
+FpE/CNopucmyxhK+y8V96hQSWPW7S4P553y+opiWV1TOeFE8UL8E75rf1ChE0dzx
+8lzHiqlRDbXi4pKsb6aDbjZr0+Wy/foymkDjJ9sKs55GzSSMWgPVytwChxsVfgOn
+AT4NPyt7X++G+V7WYefrl4LY3R3e5tYh8TWsOqt9eccXidDqPMGsQ1Q3zk5kzmdH
+iMDgj8ZBG8M=
+=oKej
+-----END PGP SIGNATURE-----
 
-> Oh btw, do you compile from source or use the binary version ?
+--=-1uy9fDN6ouhNpm5Cd5GD--
 
-I compile grub2 from source
-
--Isaac
 
 
