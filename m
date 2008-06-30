@@ -1,49 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KD8iT-0005sU-2k
-	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 22:02:05 -0400
+	id 1KD980-0001sP-V3
+	for mharc-grub-devel@gnu.org; Sun, 29 Jun 2008 22:28:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KD8iR-0005rw-1s
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:02:03 -0400
+	id 1KD97z-0001sK-B5
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:28:27 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KD8iM-0005pD-98
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:02:02 -0400
-Received: from [199.232.76.173] (port=36096 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KD8iL-0005p7-St
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:01:57 -0400
-Received: from ug-out-1314.google.com ([66.249.92.175]:3798)
+	id 1KD97x-0001s8-T5
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:28:26 -0400
+Received: from [199.232.76.173] (port=41294 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KD97x-0001s5-P3
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:28:25 -0400
+Received: from an-out-0708.google.com ([209.85.132.242]:55220)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KD8iL-0002fB-6a
-	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:01:57 -0400
-Received: by ug-out-1314.google.com with SMTP id l31so192343ugc.48
-	for <grub-devel@gnu.org>; Sun, 29 Jun 2008 19:01:56 -0700 (PDT)
+	(envelope-from <lgadani@gmail.com>) id 1KD97x-0005A5-J7
+	for grub-devel@gnu.org; Sun, 29 Jun 2008 22:28:25 -0400
+Received: by an-out-0708.google.com with SMTP id c38so205870ana.84
+	for <grub-devel@gnu.org>; Sun, 29 Jun 2008 19:28:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:content-type
-	:date:message-id:mime-version:x-mailer;
-	bh=fLZX8MtIZYZOV8gadAcOM/H1VCXC/odOvMOho48fTdg=;
-	b=lt+n51msj3EaSRuPBIBltOHUDYZhyhRwIWwZ2NcR+qSQjGa7MqRGU4V0CCbMBHz8Cx
-	4y1nzFl+Xkgo0FEDdVu+MqcbBFY9cte3mhrC1pRfd/S6X0SWEF+xxo7//O+igPlS2AEV
-	dXz+vijiN5QEq50g7O244NrKtvoTOJD8xbGSA=
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:mime-version:content-type;
+	bh=IpVNjH0UnbBnkOnOI8wJcmxOruhcfALu0XWqG54IjU8=;
+	b=VAp7wK1iBlcaPAfJaER4kg5ruaH88ViQUwK4ri9kwiHCK0TN36CIDvLAWu88v/4Z1k
+	bUS2U97b/9rwgH0iusK2dLAYYwbjrRiIWYq9UAXaCAfmHhC8+GSBRKH15c8vgzohjSPL
+	dKYhLWTfSRTjH6mCf50eigI8uzWOX1YRkPBtU=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:content-type:date:message-id:mime-version:x-mailer;
-	b=tlIvXBJbqzAIs2Qk4mbBlY9pwAA0dlPOh3qrkL9GIlvowV7rPW0NCaV5kCeQzJKDME
-	F4wX4ydrw/ApbhsDIl0ORtQobxoB8wU/Rc6GyHPsuDDBS8pVfYozSWhPOy5fp8fZTb79
-	HHdqj47eZFZy6RDGkn7XrrHA6+B2pN/tYzCy0=
-Received: by 10.66.234.13 with SMTP id g13mr3472499ugh.68.1214791315841;
-	Sun, 29 Jun 2008 19:01:55 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id 28sm113171ugc.79.2008.06.29.18.58.34
-	(version=SSLv3 cipher=RC4-MD5); Sun, 29 Jun 2008 19:00:15 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=QOmU9ljRYAhfqZE6Paap0fl/WVOOqysUAptfpDg705VcBuSF9dgv2Ov3AGTqKD8zN3
+	BqNmuVw7gK+SSAzuOXA0M2u/6YxiwqYXvht2tzW06Y2PFGy0jUjfO2v4rX/0rRlIuH4j
+	aakbCq9CWSYWZNwoG/MDdUVKYksIjjg0oYpMA=
+Received: by 10.100.31.3 with SMTP id e3mr3374138ane.64.1214792904329;
+	Sun, 29 Jun 2008 19:28:24 -0700 (PDT)
+Received: by 10.100.251.17 with HTTP; Sun, 29 Jun 2008 19:28:24 -0700 (PDT)
+Message-ID: <891e76af0806291928r242db017wd0891a67f2301e68@mail.gmail.com>
+Date: Mon, 30 Jun 2008 02:28:24 +0000
+From: "Lucas Gadani" <lgadani@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-1uy9fDN6ouhNpm5Cd5GD"
-Date: Mon, 30 Jun 2008 03:58:34 +0200
-Message-Id: <1214791114.9353.4.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_9386_27426026.1214792904320"
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [PATCH] Small fix in grub-setup
+Subject: [PATCH] Fix chainloding + Chainloading into logical partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,71 +52,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Jun 2008 02:02:03 -0000
+X-List-Received-Date: Mon, 30 Jun 2008 02:28:28 -0000
 
+------=_Part_9386_27426026.1214792904320
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
---=-1uy9fDN6ouhNpm5Cd5GD
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
+Hello,
 
-Here goes a small fix to a grub-setup error that has driven /me crazy
-for the last 4 hours: in the recent split between core_path and
-core_path_dev, one occurrence of the former that should have been turned
-into the latter was not, thus making grub-setup spit lots of nonsensical
-(to me) "error: file not found" messages. I spent a big deal of time
-trying to debug the wrong piece of code, since I stubbornly thought that
-the error was in the "read-and-check" loop, while it really was later in
-the file... Sigh
+This is my first patch for GRUB, and I haven't found any coding
+styles/formatting, nor developer documentation, so, if there's
+something wrong, please, forgive me and point me to the right
+direction.
 
-The fix is so simple that I post it directly here. If a ChangeLog entry
-is necessary, I'd propose "complete core_path variable split" or
-something along that lines.
+Current implementation of the chainloading code does not work, cause
+it reads the partition table from the first sector of the root device,
+and the root device does not contain partition information. I've
+changed the way partition table are loaded, keeping a copy of the
+partition entry in grub_partition_t structs data field, and just
+loading this information in the correct address when chainloading.
+I've also changed the logical partitions start address to point to the
+actual disk sector, instead of pointing to the sector relative to the
+beginning of the extended partition, so we can now boot into logical
+partitions (for example, syslinux doesn't boot if the partition table
+doesn't map to the correct disk sector).
 
+Any comments are appreciated.
 
-Index: util/i386/pc/grub-setup.c
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-RCS file: /sources/grub/grub2/util/i386/pc/grub-setup.c,v
-retrieving revision 1.39
-diff -u -r1.39 grub-setup.c
---- util/i386/pc/grub-setup.c   26 Jun 2008 15:29:32 -0000      1.39
-+++ util/i386/pc/grub-setup.c   30 Jun 2008 01:53:00 -0000
-@@ -452,7 +452,7 @@
-     }
+-- 
+Lucas
 
-   /* Now read the core image to determine where the sectors are.  */
--  file =3D grub_file_open (core_path);
-+  file =3D grub_file_open (core_path_dev);
-   if (! file)
-     grub_util_error ("%s", grub_errmsg);
+------=_Part_9386_27426026.1214792904320
+Content-Type: text/x-diff; name=chainloader.patch
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fi2faa1y0
+Content-Disposition: attachment; filename=chainloader.patch
 
-
-
---=-1uy9fDN6ouhNpm5Cd5GD
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iQIVAwUASGg9yqSl+Fbdeo72AQK5QRAAxCVhC+cRxR0nXlzAY7SbJAhRbT/ggS2q
-ECtuuqP82AskmHeyQ6MMRLlTE9yYJSNQyc1d6MsqwfbHlosVixQGf8toDWewwDfv
-85p58lZmu4YO/HVV7KYmWMkmMeAHj+roeNizBmMMQL6mwD+sRQHJHLpx13MaDdhH
-rhQLVNIXZMF3BbuwQ05XZl969h5GbaoymCZywI6mFgqJXX+nOr9SkWHG9hQ7AOJe
-KUZ1M1IUDWFx+KkNhiwI4csGajuQnP8Ll60j6N/+WILY8gFtWTSOc7p3XdZgeubK
-zZBGq3ueTswoLYaxmFLuaIvQqEe8BD0bnk455JUGx/rZCkpF3ucA+KN+Mp+cpta5
-mJjg07tvYW9dGgOXiLCLmeibWZ5dI0UeMP3JwrXCQbAE2820KCwUdpAtT93shDlb
-OQhG32LHhx2K2mKrhLwBOuHE0pMlXGeNlQ3r+XTT2oQMX0LyR0iho+/LRI/u4CW1
-FpE/CNopucmyxhK+y8V96hQSWPW7S4P553y+opiWV1TOeFE8UL8E75rf1ChE0dzx
-8lzHiqlRDbXi4pKsb6aDbjZr0+Wy/foymkDjJ9sKs55GzSSMWgPVytwChxsVfgOn
-AT4NPyt7X++G+V7WYefrl4LY3R3e5tYh8TWsOqt9eccXidDqPMGsQ1Q3zk5kzmdH
-iMDgj8ZBG8M=
-=oKej
------END PGP SIGNATURE-----
-
---=-1uy9fDN6ouhNpm5Cd5GD--
-
+ZGlmZiAtcnUgZ3J1YjIub3JnL2luY2x1ZGUvZ3J1Yi9wY19wYXJ0aXRpb24uaCBncnViMi9pbmNs
+dWRlL2dydWIvcGNfcGFydGl0aW9uLmgKLS0tIGdydWIyLm9yZy9pbmNsdWRlL2dydWIvcGNfcGFy
+dGl0aW9uLmgJMjAwNy0wNy0yMSAyMDozMjoyMi4wMDAwMDAwMDAgLTAzMDAKKysrIGdydWIyL2lu
+Y2x1ZGUvZ3J1Yi9wY19wYXJ0aXRpb24uaAkyMDA4LTA2LTI5IDIyOjEzOjM4LjAwMDAwMDAwMCAt
+MDMwMApAQCAtMTgyLDYgKzE4Miw5IEBACiAKICAgLyogVGhlIG9mZnNldCBvZiB0aGUgZXh0ZW5k
+ZWQgcGFydGl0aW9uLiAgKi8KICAgdW5zaWduZWQgbG9uZyBleHRfb2Zmc2V0OworCisgIC8qIFBh
+cnRpdGlvbiBlbnRyeS4gKi8KKyAgc3RydWN0IGdydWJfcGNfcGFydGl0aW9uX2VudHJ5IGU7CiB9
+OwogCiBzdGF0aWMgaW5saW5lIGludApkaWZmIC1ydSBncnViMi5vcmcvbG9hZGVyL2kzODYvcGMv
+Y2hhaW5sb2FkZXIuYyBncnViMi9sb2FkZXIvaTM4Ni9wYy9jaGFpbmxvYWRlci5jCi0tLSBncnVi
+Mi5vcmcvbG9hZGVyL2kzODYvcGMvY2hhaW5sb2FkZXIuYwkyMDA3LTA5LTAzIDE3OjEwOjE5LjAw
+MDAwMDAwMCAtMDMwMAorKysgZ3J1YjIvbG9hZGVyL2kzODYvcGMvY2hhaW5sb2FkZXIuYwkyMDA4
+LTA2LTI5IDIyOjUwOjUwLjAwMDAwMDAwMCAtMDMwMApAQCAtMzEsNiArMzEsNyBAQAogI2luY2x1
+ZGUgPGdydWIvbWFjaGluZS9tZW1vcnkuaD4KICNpbmNsdWRlIDxncnViL3Jlc2N1ZS5oPgogI2lu
+Y2x1ZGUgPGdydWIvZGwuaD4KKyNpbmNsdWRlIDxncnViL3BjX3BhcnRpdGlvbi5oPgogCiBzdGF0
+aWMgZ3J1Yl9kbF90IG15X21vZDsKIHN0YXRpYyBpbnQgYm9vdF9kcml2ZTsKQEAgLTEwMywxMCAr
+MTA0LDExIEBACiAKIAkgIGlmIChwKQogCSAgICB7Ci0JICAgICAgZ3J1Yl9kaXNrX3JlYWQgKGRp
+c2ssIHAtPm9mZnNldCwgNDQ2LCA2NCwKLQkJCSAgICAgIChjaGFyICopIEdSVUJfTUVNT1JZX01B
+Q0hJTkVfUEFSVF9UQUJMRV9BRERSKTsKLQkgICAgICBwYXJ0X2FkZHIgPSAodm9pZCAqKSAoR1JV
+Ql9NRU1PUllfTUFDSElORV9QQVJUX1RBQkxFX0FERFIKLQkJCQkgICAgKyAocC0+aW5kZXggPDwg
+NCkpOworCSAgICAgIHN0cnVjdCBncnViX3BjX3BhcnRpdGlvbiAqcGNkYXRhID0gcC0+ZGF0YTsK
+KwkgICAgICBncnViX21lbWNweSgodm9pZCAqKSBHUlVCX01FTU9SWV9NQUNISU5FX1BBUlRfVEFC
+TEVfQUREUiwKKwkJCSAgKHZvaWQgKikgJnBjZGF0YS0+ZSwKKwkJCSAgc2l6ZW9mKHN0cnVjdCBn
+cnViX3BjX3BhcnRpdGlvbl9lbnRyeSkpOworCSAgICAgIHBhcnRfYWRkciA9ICh2b2lkICopIChH
+UlVCX01FTU9SWV9NQUNISU5FX1BBUlRfVEFCTEVfQUREUik7CiAJICAgIH0KIAl9CiAKZGlmZiAt
+cnUgZ3J1YjIub3JnL3BhcnRtYXAvcGMuYyBncnViMi9wYXJ0bWFwL3BjLmMKLS0tIGdydWIyLm9y
+Zy9wYXJ0bWFwL3BjLmMJMjAwNy0wNy0yMSAyMDozMjozMC4wMDAwMDAwMDAgLTAzMDAKKysrIGdy
+dWIyL3BhcnRtYXAvcGMuYwkyMDA4LTA2LTI5IDIyOjU1OjUwLjAwMDAwMDAwMCAtMDMwMApAQCAt
+MTM1LDYgKzEzNSw4IEBACiAJICBwY2RhdGEuYnNkX3BhcnQgPSAtMTsKIAkgIHBjZGF0YS5kb3Nf
+dHlwZSA9IGUtPnR5cGU7CiAJICBwY2RhdGEuYnNkX3R5cGUgPSAtMTsKKwkgIGdydWJfbWVtY3B5
+KCZwY2RhdGEuZSwgZSwgc2l6ZW9mKHN0cnVjdCBncnViX3BjX3BhcnRpdGlvbl9lbnRyeSkpOwor
+CSAgcGNkYXRhLmUuc3RhcnQgPSBncnViX2NwdV90b19sZTMyKHAub2Zmc2V0ICsgZ3J1Yl9sZV90
+b19jcHUzMiAoZS0+c3RhcnQpKTsKIAogCSAgZ3J1Yl9kcHJpbnRmICgicGFydGl0aW9uIiwKIAkJ
+CSJwYXJ0aXRpb24gJWQ6IGZsYWcgMHgleCwgdHlwZSAweCV4LCBzdGFydCAweCVsbHgsIGxlbiAw
+eCVsbHhcbiIsCg==
+------=_Part_9386_27426026.1214792904320--
 
 
