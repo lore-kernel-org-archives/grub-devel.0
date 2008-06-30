@@ -1,38 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KDQfm-0005W9-Rh
-	for mharc-grub-devel@gnu.org; Mon, 30 Jun 2008 17:12:30 -0400
+	id 1KDROv-0003ql-5P
+	for mharc-grub-devel@gnu.org; Mon, 30 Jun 2008 17:59:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KDQfk-0005Vg-KK
-	for grub-devel@gnu.org; Mon, 30 Jun 2008 17:12:28 -0400
+	id 1KDROs-0003pi-G7
+	for grub-devel@gnu.org; Mon, 30 Jun 2008 17:59:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KDQfi-0005VU-7Z
-	for grub-devel@gnu.org; Mon, 30 Jun 2008 17:12:27 -0400
-Received: from [199.232.76.173] (port=56733 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KDQfi-0005VR-2P
-	for grub-devel@gnu.org; Mon, 30 Jun 2008 17:12:26 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:50015)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KDQfi-0007t4-24
-	for grub-devel@gnu.org; Mon, 30 Jun 2008 17:12:26 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 30 Jun 2008 17:12:24 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 94F9D618F22
-	for <grub-devel@gnu.org>; Mon, 30 Jun 2008 17:12:24 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1214791114.9353.4.camel@localhost>
-References: <1214791114.9353.4.camel@localhost>
-Content-Type: text/plain; charset=ISO-8859-1
-Date: Mon, 30 Jun 2008 17:12:23 -0400
-Message-Id: <1214860343.19717.3.camel@dv>
+	id 1KDROr-0003pP-36
+	for grub-devel@gnu.org; Mon, 30 Jun 2008 17:59:06 -0400
+Received: from [199.232.76.173] (port=44825 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KDROq-0003pK-SB
+	for grub-devel@gnu.org; Mon, 30 Jun 2008 17:59:04 -0400
+Received: from main.gmane.org ([80.91.229.2]:37570 helo=ciao.gmane.org)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
+	id 1KDROq-0006yg-Mk
+	for grub-devel@gnu.org; Mon, 30 Jun 2008 17:59:04 -0400
+Received: from list by ciao.gmane.org with local (Exim 4.43)
+	id 1KDROo-0001tD-Gg
+	for grub-devel@gnu.org; Mon, 30 Jun 2008 21:59:02 +0000
+Received: from adsl-69-234-204-55.dsl.irvnca.pacbell.net ([69.234.204.55])
+	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
+	id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Mon, 30 Jun 2008 21:59:02 +0000
+Received: from w41ter by adsl-69-234-204-55.dsl.irvnca.pacbell.net with local
+	(Gmexim 0.1 (Debian)) id 1AlnuQ-0007hv-00
+	for <grub-devel@gnu.org>; Mon, 30 Jun 2008 21:59:02 +0000
+X-Injected-Via-Gmane: http://gmane.org/
+To: grub-devel@gnu.org
+From: walt <w41ter@gmail.com>
+Date: Mon, 30 Jun 2008 14:59:43 -0700
+Message-ID: <g4bkuu$ii$1@ger.gmane.org>
+References: <90305c1d0806290529x3b2b3fbcg4e681074cd3bc178@mail.gmail.com>	<g48s44$2kv$1@ger.gmane.org>
+	<ca0f59980806292159v6bbadf33lb57e2a494b55cf09@mail.gmail.com>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Small fix in grub-setup
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Complaints-To: usenet@ger.gmane.org
+X-Gmane-NNTP-Posting-Host: adsl-69-234-204-55.dsl.irvnca.pacbell.net
+User-Agent: Thunderbird/3.0a2pre (X11; 2008063006)
+In-Reply-To: <ca0f59980806292159v6bbadf33lb57e2a494b55cf09@mail.gmail.com>
+Sender: news <news@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: New developer available :)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,32 +54,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Jun 2008 21:12:29 -0000
+X-List-Received-Date: Mon, 30 Jun 2008 21:59:07 -0000
 
-On Mon, 2008-06-30 at 03:58 +0200, Javier Martín wrote:
-> Here goes a small fix to a grub-setup error that has driven /me crazy
-> for the last 4 hours: in the recent split between core_path and
-> core_path_dev, one occurrence of the former that should have been turned
-> into the latter was not, thus making grub-setup spit lots of nonsensical
-> (to me) "error: file not found" messages. I spent a big deal of time
-> trying to debug the wrong piece of code, since I stubbornly thought that
-> the error was in the "read-and-check" loop, while it really was later in
-> the file... Sigh
+Bean wrote:
+> On Mon, Jun 30, 2008 at 4:43 AM, walt<w41ter@gmail.com>  wrote:
+>> ...I'm using grub4dos because
+>> grub2 won't (yet) boot a floppy image or chainload Vista's bootmgr.
 
-I understand you were trying to install GRUB to a non-default root.  I'm
-sorry for not testing that.
+> Hi,
+>
+> Well, you can actually achieve these function with some external
+> tools. Using memdisk, you can emulate a floppy/harddisk image, and
+> with loadbin, you can chainload ntldr/bootmgr/grldr/stage2, etc.
 
-> The fix is so simple that I post it directly here. If a ChangeLog entry
-> is necessary, I'd propose "complete core_path variable split" or
-> something along that lines.
+Hi Bean,
 
-Actually, it's a real bug, so ChangeLog shouldn't be worded like it's
-another cosmetic change like the original patch was meant to be.
+Have you tried booting a dos floppy image with memdisk lately?
 
-I've applied your patch.  Thank you!
+I just tried memdisk-3.52 on two different machines using both legacy
+and grub2, and nothing worked.  After printing several lines of info
+and some hex numbers it prints this:
 
--- 
-Regards,
-Pavel Roskin
+Loading boot sector...booting...
+Starting...
+
+and then the machine hangs forever, needing a hard reset to reboot.
+My test image was made from a fresh and tested floppy which I made
+using WinXP.
+
+Can anyone duplicate this?  Or not?
+
+Thanks!
+
 
 
