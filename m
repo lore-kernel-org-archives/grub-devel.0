@@ -1,54 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KDY3P-00027E-2K
-	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2008 01:05:23 -0400
+	id 1KDfs5-0004pV-AN
+	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2008 09:26:13 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KDY3J-00024i-Of
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 01:05:17 -0400
+	id 1KDfs2-0004pP-R9
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 09:26:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KDY3H-00023Y-UK
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 01:05:16 -0400
-Received: from [199.232.76.173] (port=34641 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KDY3H-00023N-PW
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 01:05:15 -0400
-Received: from po-out-1718.google.com ([72.14.252.152]:61199)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KDY3H-0006Fc-Bd
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 01:05:15 -0400
-Received: by po-out-1718.google.com with SMTP id c31so4465838poi.1
-	for <grub-devel@gnu.org>; Mon, 30 Jun 2008 22:05:14 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=5FQfuxjp5GclpQ59a1QE/bXsZqsAVkiJpDtc/8kKAdM=;
-	b=lPQqMKxt+qDymq3qv6bEiN8cYK5AH2VZW01qZk+WxjRQXcXJxwSpuWezFPA+QPhxCS
-	CvE8E25s7YefRPU1yQ6NuoZx00DYXRFf6u/lkqEgagEJD6vwvDAhy4AgFhoyBR78kjk6
-	yFVfSXUbQRrLLw261Fe9n9LyUkmundVazoGSY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=g81tUqDcRlT/tRobk+Uhk7pwWi2WyBkgF0obhNxo2K0Rkl/d3E6AttiAAT33Z8BkYO
-	mn/FhZv+iIibM56hBBx8bcVOkyhkA9HY12PX/sFITiUJ/iuPplmUzShuDLsXWoe8SgMI
-	Muu0VmWmYCUeTmgo1NA3orw+rbzF8Z1Tq9Fcg=
-Received: by 10.141.29.21 with SMTP id g21mr3182155rvj.225.1214888714244;
-	Mon, 30 Jun 2008 22:05:14 -0700 (PDT)
-Received: by 10.141.66.21 with HTTP; Mon, 30 Jun 2008 22:05:14 -0700 (PDT)
-Message-ID: <ca0f59980806302205h5adc64bvaa0572b451ef8d48@mail.gmail.com>
-Date: Tue, 1 Jul 2008 13:05:14 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <g4bkuu$ii$1@ger.gmane.org>
+	id 1KDfs1-0004pD-Ad
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 09:26:10 -0400
+Received: from [199.232.76.173] (port=46129 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KDfs1-0004pA-3X
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 09:26:09 -0400
+Received: from aybabtu.com ([69.60.117.155]:59946)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KDfs0-0001Ct-MD
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 09:26:08 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KDfoH-00038t-Fi
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 15:22:17 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KDfrQ-00059F-Gz
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 15:25:32 +0200
+Date: Tue, 1 Jul 2008 15:25:32 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20080701132532.GA19736@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="17pEHd4RhPHOinZp"
 Content-Disposition: inline
-References: <90305c1d0806290529x3b2b3fbcg4e681074cd3bc178@mail.gmail.com>
-	<g48s44$2kv$1@ger.gmane.org>
-	<ca0f59980806292159v6bbadf33lb57e2a494b55cf09@mail.gmail.com>
-	<g4bkuu$ii$1@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: New developer available :)
+Content-Transfer-Encoding: 8bit
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: [PATCH] pc & gpt partmap iterators don't abort when their hook
+	requests it
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,47 +50,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jul 2008 05:05:18 -0000
+X-List-Received-Date: Tue, 01 Jul 2008 13:26:11 -0000
 
-On Tue, Jul 1, 2008 at 5:59 AM, walt <w41ter@gmail.com> wrote:
-> Bean wrote:
->>
->> On Mon, Jun 30, 2008 at 4:43 AM, walt<w41ter@gmail.com>  wrote:
->>>
->>> ...I'm using grub4dos because
->>> grub2 won't (yet) boot a floppy image or chainload Vista's bootmgr.
->
->> Hi,
->>
->> Well, you can actually achieve these function with some external
->> tools. Using memdisk, you can emulate a floppy/harddisk image, and
->> with loadbin, you can chainload ntldr/bootmgr/grldr/stage2, etc.
->
-> Hi Bean,
->
-> Have you tried booting a dos floppy image with memdisk lately?
->
-> I just tried memdisk-3.52 on two different machines using both legacy
-> and grub2, and nothing worked.  After printing several lines of info
-> and some hex numbers it prints this:
->
-> Loading boot sector...booting...
-> Starting...
->
-> and then the machine hangs forever, needing a hard reset to reboot.
-> My test image was made from a fresh and tested floppy which I made
-> using WinXP.
->
-> Can anyone duplicate this?  Or not?
 
-Hi,
+--17pEHd4RhPHOinZp
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Perhaps you can try some older version as well, like 3.11 or so. Also,
-you can add raw or bigraw parameter to memdisk, it instructs memdisk
-to access memory directly instead of relying on int 15, which can be
-buggy in some machine.
+
+See ChangeLog for description.  I'd really like to receive some review on
+this one, since the code it touches is so fragile (although I tested it on a
+typical setup and it works).
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
+
+--17pEHd4RhPHOinZp
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="partmap_iterator_abortion.diff"
+
+2008-07-01  Robert Millan  <rmh@aybabtu.com>
+
+	This fixes a performance issue when pc & gpt partmap iterators
+	didn't abort iteration even after our hook found what it was
+	looking for (often causing expensive probes of non-existant drives).
+
+	The probe functions relied on previous buggy behaviour, since they
+	would rise an error when their own hook (find_func()) caused early
+	abortion of its iteration.
+
+	* kern/device.c (grub_device_open): Improve error message.
+
+	* partmap/pc.c (pc_partition_map_iterate): Abort parent iteration
+	when hook requests it, independently of grub_errno.
+	(pc_partition_map_probe): Do not fail when find_func() caused
+	early abortion of pc_partition_map_iterate().
+
+	* partmap/gpt.c (gpt_partition_map_iterate): Abort parent iteration
+	when hook requests it, independently of grub_errno.
+	(gpt_partition_map_probe): Do not fail when find_func() caused
+	early abortion of gpt_partition_map_iterate().
+
+diff -x debian -x ChangeLog -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/kern/device.c ./kern/device.c
+--- ../grub2/kern/device.c	2008-01-10 00:25:54.000000000 +0100
++++ ./kern/device.c	2008-06-30 14:15:19.000000000 +0200
+@@ -50,7 +50,7 @@ grub_device_open (const char *name)
+   disk = grub_disk_open (name);
+   if (! disk)
+     {
+-      grub_error (GRUB_ERR_BAD_DEVICE, "unknown device");
++      grub_error (GRUB_ERR_BAD_DEVICE, "unknown device %s", name);
+       goto fail;
+     }
+ 
+diff -x debian -x ChangeLog -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/partmap/gpt.c ./partmap/gpt.c
+--- ../grub2/partmap/gpt.c	2008-02-23 21:33:32.000000000 +0100
++++ ./partmap/gpt.c	2008-07-01 15:06:31.000000000 +0200
+@@ -102,7 +102,7 @@ gpt_partition_map_iterate (grub_disk_t d
+ 			i, part.start, part.len);
+ 
+ 	  if (hook (disk, &part))
+-	    return grub_errno;
++	    return 1;
+ 	}
+ 
+       last_offset += grub_le_to_cpu32 (gpt.partentry_size);
+@@ -150,8 +150,7 @@ gpt_partition_map_probe (grub_disk_t dis
+       return 0;
+     }
+ 
+-  if (gpt_partition_map_iterate (disk, find_func))
+-    goto fail;
++  gpt_partition_map_iterate (disk, find_func);
+ 
+   return p;
+ 
+diff -x debian -x ChangeLog -x configure -x config.h.in -x CVS -x '*~' -x '*.mk' -urp ../grub2/partmap/pc.c ./partmap/pc.c
+--- ../grub2/partmap/pc.c	2007-07-22 01:32:30.000000000 +0200
++++ ./partmap/pc.c	2008-07-01 15:06:03.000000000 +0200
+@@ -151,7 +151,7 @@ pc_partition_map_iterate (grub_disk_t di
+ 	      pcdata.dos_part++;
+ 	      
+ 	      if (hook (disk, &p))
+-		goto finish;
++		return 1;
+ 
+ 	      /* Check if this is a BSD partition.  */
+ 	      if (grub_pc_partition_is_bsd (e->type))
+@@ -255,8 +255,7 @@ pc_partition_map_probe (grub_disk_t disk
+     return 0;
+   
+   pcdata = p->data;
+-  if (pc_partition_map_iterate (disk, find_func))
+-    goto fail;
++  pc_partition_map_iterate (disk, find_func);
+ 
+   if (p->index < 0)
+     {
+
+--17pEHd4RhPHOinZp--
 
 
