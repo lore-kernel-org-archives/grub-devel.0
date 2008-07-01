@@ -1,43 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KDiIw-0001Pv-Rp
-	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2008 12:02:06 -0400
+	id 1KDiL0-0002DV-Gh
+	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2008 12:04:14 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KDiIt-0001PD-Bz
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 12:02:03 -0400
+	id 1KDiKz-0002CC-5K
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 12:04:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KDiIq-0001N0-Kk
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 12:02:02 -0400
-Received: from [199.232.76.173] (port=60542 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KDiIq-0001Mo-CS
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 12:02:00 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:37117)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KDiIp-0006TD-Ur
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 12:02:00 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 01 Jul 2008 12:01:58 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id E1A19618F22
-	for <grub-devel@gnu.org>; Tue,  1 Jul 2008 12:01:57 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KDiKx-0002Au-Jq
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 12:04:12 -0400
+Received: from [199.232.76.173] (port=32868 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KDiKx-0002Al-C9
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 12:04:11 -0400
+Received: from aybabtu.com ([69.60.117.155]:48685)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KDiKw-0006tP-SE
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 12:04:11 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KDiHE-0003eE-6e
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 18:00:20 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KDiKN-0001v5-Rb
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 18:03:35 +0200
+Date: Tue, 1 Jul 2008 18:03:35 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080701155906.GC6985@thorin>
-References: <20080619133147.GA5018@thorin>
-	<485AA89A.5030404@isaac.cedarswampstudios.org>
-	<20080621141907.GC24465@thorin> <1214058907.10018.39.camel@localhost>
-	<20080626140836.GB7511@thorin> <1214493651.24653.10.camel@localhost>
-	<20080629112241.GA2347@thorin> <1214846014.17554.6.camel@dv>
-	<20080701155906.GC6985@thorin>
-Content-Type: text/plain
-Date: Tue, 01 Jul 2008 12:01:57 -0400
-Message-Id: <1214928117.13432.3.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
-Content-Transfer-Encoding: 7bit
+Message-ID: <20080701160335.GE6985@thorin>
+References: <889404A5CBB14C15B464EDBB1AE338A8@fz>
+	<1214765178.6942.2.camel@localhost>
+	<ca0f59980806291217v7f0315dav2024532f1fd6c232@mail.gmail.com>
+	<1214769230.6942.11.camel@localhost>
+	<20080629211957.GD24784@thorin>
+	<1214794971.9353.32.camel@localhost>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1214794971.9353.32.camel@localhost>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] add a counter in grub_dprintf
+Subject: Re: grub-probe detects ext4 wronly as ext2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,21 +56,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jul 2008 16:02:04 -0000
+X-List-Received-Date: Tue, 01 Jul 2008 16:04:13 -0000
 
-On Tue, 2008-07-01 at 17:59 +0200, Robert Millan wrote:
-
-> > Adding a complicated mechanism for having debug and non-debug images
-> > looks like an overkill to me.  It could create more problems than it
-> > would fix.
+On Mon, Jun 30, 2008 at 05:02:50AM +0200, Javier Martín wrote:
 > 
-> But then, what do you suggest?  That we remove debug support altogether?
+> Here is the patch I was talking about, one step farther than I had first
+> envisioned, i.e. not just about ext4 but an (solid?) implementation of
+> "xenophobia" in the filesystem driver. This code checks the superblock
+> backwards-incompatible features bitfield against a predefined set of
+> features that we do support, and refuses to mount the filesystem if
+> there are any that we don't. In particular, this makes the driver reject
+> ext4 filesystems with the "extents" option enabled.
 
-Keep what we have unless we are under pressure to remove it.  Add new
-stuff only if it's likely to help debugging more than one bug.
+I like the idea, but it sounds a bit scary.  Is there possibility that
+GRUB (not grub-probe) refuses to access a filesystem that would otherwise
+be perfectly usable?
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
