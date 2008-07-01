@@ -1,52 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KDmmm-0003pv-4F
-	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2008 16:49:12 -0400
+	id 1KDnTU-0005gv-Rr
+	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2008 17:33:20 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KDmmk-0003p0-KO
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 16:49:10 -0400
+	id 1KDnTS-0005gR-JU
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 17:33:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KDmmf-0003ki-SW
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 16:49:10 -0400
-Received: from [199.232.76.173] (port=37281 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KDmmf-0003kQ-KB
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 16:49:05 -0400
-Received: from aybabtu.com ([69.60.117.155]:35225)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KDmmf-0005ds-Ne
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 16:49:06 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KDmii-0005AU-Sr
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 22:45:01 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KDmls-0001Ka-FW
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 22:48:16 +0200
-Date: Tue, 1 Jul 2008 22:48:16 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KDnTR-0005fT-RP
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 17:33:18 -0400
+Received: from [199.232.76.173] (port=57176 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KDnTR-0005fQ-Js
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 17:33:17 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:52217)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KDnTR-0005Ov-Ak
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 17:33:17 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 01 Jul 2008 17:33:16 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 19956618F22
+	for <grub-devel@gnu.org>; Tue,  1 Jul 2008 17:33:16 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080701204816.GA31206@thorin>
-References: <ca0f59980806291217v7f0315dav2024532f1fd6c232@mail.gmail.com>
-	<1214769230.6942.11.camel@localhost>
-	<20080629211957.GD24784@thorin>
-	<1214794971.9353.32.camel@localhost>
-	<4868C017.8040004@isaac.cedarswampstudios.org>
-	<1214827937.9353.43.camel@localhost>
-	<ca0f59980806300527u5ccf6967g30948d8ce6f0e6c1@mail.gmail.com>
-	<20080701160827.GF6985@thorin> <1214929545.13432.19.camel@dv>
-	<1214937759.9353.64.camel@localhost>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1214937759.9353.64.camel@localhost>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+In-Reply-To: <20080701172515.GA18122@thorin>
+References: <20080701172515.GA18122@thorin>
+Content-Type: text/plain
+Date: Tue, 01 Jul 2008 17:33:15 -0400
+Message-Id: <1214947995.15925.18.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub-probe detects ext4 wronly as ext2
+Subject: Re: SVN
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,24 +45,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jul 2008 20:49:10 -0000
+X-List-Received-Date: Tue, 01 Jul 2008 21:33:19 -0000
 
-On Tue, Jul 01, 2008 at 08:42:39PM +0200, Javier Martín wrote:
-> partition as "unrecognized" and then I had to specifically request it to
-> be mounted as ext2 with a possible --ignore-incompatible flag,
+On Tue, 2008-07-01 at 19:25 +0200, Robert Millan wrote:
+> Hi,
+> 
+> Not sure why grub-devel didn't receive the updates, as it was CCed.  Anyway,
+> SVN is enabled now.
+> 
+> See https://savannah.gnu.org/svn/?group=grub
+> 
+> and https://savannah.gnu.org/support/?106422
 
-A --ignore-incompatible flag doesn't sound like a nice thing to do;  it means
-we're passing our own problem to the user instead of solving it.
+I've changed git import to use the subversion repository.  This means
+that the git repository needs to be re-cloned or reset to the remote
+branch:
 
-Though, if non-essential stuff needs to be implemented, please take into
-account that we're really pressed for space in ext2.mod (and try to use a
-separate module for that).
+stg pop --all # if you have any patches applied
+git-reset origin/master
+stg push --all # apply the patches again
+
+Import from subversion is less CPU intensive, so it's scheduled to be
+run twice an hour (25 and 55 minutes after each hour), not once in two
+hours, as it was with CVS.  Also, there will be no 10 minute delay at
+the import time caused by the lack of atomic commits in CVS.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
