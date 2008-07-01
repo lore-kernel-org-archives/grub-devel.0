@@ -1,44 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KDl6O-0007Ek-LZ
-	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2008 15:01:20 -0400
+	id 1KDmmm-0003pv-4F
+	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2008 16:49:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KDl6M-0007E3-K7
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 15:01:18 -0400
+	id 1KDmmk-0003p0-KO
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 16:49:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KDl6K-0007DA-O8
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 15:01:18 -0400
-Received: from [199.232.76.173] (port=42008 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KDl6K-0007D6-Ht
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 15:01:16 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:64467)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KDl6K-0001qc-Ei
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 15:01:16 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 01 Jul 2008 15:01:14 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 28B02618F22
-	for <grub-devel@gnu.org>; Tue,  1 Jul 2008 15:01:14 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KDmmf-0003ki-SW
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 16:49:10 -0400
+Received: from [199.232.76.173] (port=37281 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KDmmf-0003kQ-KB
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 16:49:05 -0400
+Received: from aybabtu.com ([69.60.117.155]:35225)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KDmmf-0005ds-Ne
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 16:49:06 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KDmii-0005AU-Sr
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 22:45:01 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KDmls-0001Ka-FW
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 22:48:16 +0200
+Date: Tue, 1 Jul 2008 22:48:16 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1214937759.9353.64.camel@localhost>
-References: <889404A5CBB14C15B464EDBB1AE338A8@fz>
-	<1214765178.6942.2.camel@localhost>
-	<ca0f59980806291217v7f0315dav2024532f1fd6c232@mail.gmail.com>
-	<1214769230.6942.11.camel@localhost> <20080629211957.GD24784@thorin>
+Message-ID: <20080701204816.GA31206@thorin>
+References: <ca0f59980806291217v7f0315dav2024532f1fd6c232@mail.gmail.com>
+	<1214769230.6942.11.camel@localhost>
+	<20080629211957.GD24784@thorin>
 	<1214794971.9353.32.camel@localhost>
 	<4868C017.8040004@isaac.cedarswampstudios.org>
 	<1214827937.9353.43.camel@localhost>
 	<ca0f59980806300527u5ccf6967g30948d8ce6f0e6c1@mail.gmail.com>
-	<20080701160827.GF6985@thorin>  <1214929545.13432.19.camel@dv>
+	<20080701160827.GF6985@thorin> <1214929545.13432.19.camel@dv>
 	<1214937759.9353.64.camel@localhost>
-Content-Type: text/plain; charset=ISO-8859-1
-Date: Tue, 01 Jul 2008 15:01:13 -0400
-Message-Id: <1214938873.15925.4.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <1214937759.9353.64.camel@localhost>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
 Subject: Re: grub-probe detects ext4 wronly as ext2
@@ -54,39 +59,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Jul 2008 19:01:18 -0000
+X-List-Received-Date: Tue, 01 Jul 2008 20:49:10 -0000
 
-On Tue, 2008-07-01 at 20:42 +0200, Javier Mart�n wrote:
-
-> Well, what can I say about this: INCOMPAT_* flags are so for a reason,
-> and they are telling us "don't even try to read this filesystem if you
-> don't implement this". It's true that _maybe_ the files we need don't
-> have extents, or compression, or other incompatible things, but then
-> we'd have to strengthen _every other_ routine in the driver, like those
-> that read inodes, guarding them against format changes that we have
-> probably ignored bypassing the incompatible features check. From the POV
-> of correctness I'd prefer to have a single point of "failure" in the
-> mount routine.
-> 
-> Also, as a GRUB user I would find it quite strange that a filesystem
-> that is listed as recognized and whose files can be lsed would not let
-> me access a particular file because (insert unrecognized inode format
-> error here). I _would_ understand such errors if the system showed the
+On Tue, Jul 01, 2008 at 08:42:39PM +0200, Javier Martín wrote:
 > partition as "unrecognized" and then I had to specifically request it to
-> be mounted as ext2 with a possible --ignore-incompatible flag, because
-> then I would be knowingly doing something "risky", but the system should
-> not take such kind of decisions on its own unless the GRUB developers
-> _know_ about a particular flag and, after weighing the pros and cons,
-> specifically decide to ignore it (like the proposed patch does with
-> needs_recovery). However, doing that with possibly unknown future flags
-> is a no-go.
+> be mounted as ext2 with a possible --ignore-incompatible flag,
 
-OK, I wasn't arguing against your patch.  I just tried to explain why we
-can relax some criteria compared to what a filesystem driver in a kernel
-would do.  I actually agree with most of your arguments.
+A --ignore-incompatible flag doesn't sound like a nice thing to do;  it means
+we're passing our own problem to the user instead of solving it.
+
+Though, if non-essential stuff needs to be implemented, please take into
+account that we're really pressed for space in ext2.mod (and try to use a
+separate module for that).
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
