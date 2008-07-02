@@ -1,60 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KE2cL-0000Je-5K
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 09:43:29 -0400
+	id 1KE3FQ-0000td-JR
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 10:23:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KE2cF-0000Gg-JT
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 09:43:23 -0400
+	id 1KE3FP-0000su-Ag
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 10:23:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KE2by-00008k-Sh
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 09:43:21 -0400
-Received: from [199.232.76.173] (port=50326 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KE2by-00008S-Ii
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 09:43:06 -0400
-Received: from rv-out-0708.google.com ([209.85.198.246]:48045)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KE2bx-0008DA-Qr
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 09:43:06 -0400
-Received: by rv-out-0708.google.com with SMTP id k29so442208rvb.6
-	for <grub-devel@gnu.org>; Wed, 02 Jul 2008 06:43:00 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=SNlkKFSgvGtK1W8008wxV8bNWDCT8RIrvfdoDsFqvEg=;
-	b=VZXPHNxsgNb2jtuX4CtMMqtLlA23vQPKG8EbTRu8o8TTle+/YJ5ZJKUhAnrJDWycfA
-	5TrSQ7MHyQXgfTI+ATYF0P4A4bEipFk5fddljFjFDuAsoPTUyt5nfzpAfhA+AZ4gMXl7
-	rDQccKx3bP0qhcbSLObPCozXE5GEMCKBaTBI8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=pDl/11kyF46Z3X2GyNKcMR6mZ6TtqYsHbZz2hplWi2HBIHIRW6ieZdcRAF9+G0M00J
-	Qt8yBqo6MBqXeQWivV9/gyjRTkDLsIT+QtJKD1TCS5cjosKbo8WrvC3AoVOB4gHzIOM6
-	M5L/h09JudiVmeh40DTgDslgIEOGHEduW7ngE=
-Received: by 10.140.157.1 with SMTP id f1mr4379938rve.220.1215006180141;
-	Wed, 02 Jul 2008 06:43:00 -0700 (PDT)
-Received: by 10.141.66.21 with HTTP; Wed, 2 Jul 2008 06:43:00 -0700 (PDT)
-Message-ID: <ca0f59980807020643h49dd06d8yd297c5dc565b614f@mail.gmail.com>
-Date: Wed, 2 Jul 2008 21:43:00 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980806292205r7e7a000bs35c014e866471d92@mail.gmail.com>
+	id 1KE3FO-0000sV-CI
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 10:23:50 -0400
+Received: from [199.232.76.173] (port=57710 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KE3FO-0000sR-75
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 10:23:50 -0400
+Received: from aybabtu.com ([69.60.117.155]:43182)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KE3FN-00084k-FS
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 10:23:49 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KE3BO-0008HZ-CE
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 16:19:45 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KE3EL-0005ew-GP
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 16:22:45 +0200
+Date: Wed, 2 Jul 2008 16:22:45 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080702142245.GA21064@thorin>
+References: <20080629211957.GD24784@thorin>
+	<1214794971.9353.32.camel@localhost>
+	<4868C017.8040004@isaac.cedarswampstudios.org>
+	<1214827937.9353.43.camel@localhost>
+	<ca0f59980806300527u5ccf6967g30948d8ce6f0e6c1@mail.gmail.com>
+	<20080701160827.GF6985@thorin> <1214929545.13432.19.camel@dv>
+	<1214937759.9353.64.camel@localhost>
+	<20080701204816.GA31206@thorin>
+	<1214954927.9353.91.camel@localhost>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <ca0f59980806201004w5dbd072n7032dbb16d89cf2@mail.gmail.com>
-	<ca0f59980806241011p29238a9q5ea4a05c2f2a9467@mail.gmail.com>
-	<48616E3E.5010508@isaac.cedarswampstudios.org>
-	<ca0f59980806242349j376650a9h29920c2aed41b92f@mail.gmail.com>
-	<48623F1B.4090801@isaac.cedarswampstudios.org>
-	<ca0f59980806250654g5a19ecf7r21f0f3d4441ff3b6@mail.gmail.com>
-	<486617C1.3040705@isaac.cedarswampstudios.org>
-	<ca0f59980806280455u3fb0afe9s40bc502339c21f89@mail.gmail.com>
-	<486820D7.2030404@isaac.cedarswampstudios.org>
-	<ca0f59980806292205r7e7a000bs35c014e866471d92@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] New x86_64 EFI patch
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1214954927.9353.91.camel@localhost>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub-probe detects ext4 wronly as ext2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,16 +59,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2008 13:43:27 -0000
+X-List-Received-Date: Wed, 02 Jul 2008 14:23:51 -0000
 
-Hi,
+On Wed, Jul 02, 2008 at 01:28:47AM +0200, Javier Martín wrote:
+> > A --ignore-incompatible flag doesn't sound like a nice thing to do;  it means
+> > we're passing our own problem to the user instead of solving it.
+> We don't have any "problem" to pass to users: ext4 is not supported
 
-Any comment ?
+We don't have an urge to support ext4, but that doesn't mean we shouldn't
+consider it a problem.
 
-As this patch is quite large, it's getting more difficult to sync with
-HEAD. If there is no objection, I'd like to commit it soon.
+I think adding an interface for the user to choose in which way to deal with
+our limitations is a nasty thing.  I strongly object to that.
+
+> and
+> thus we do the Right Thing (tm) in patching our ext2 driver so that it
+> won't try to read a filesystem it cannot.
+
+That makes sense, with some caveats (see below).
+
+> However, given Pavel's and
+> others' objections, I suggested the addition of an user override to it.
+> Thus, the user will have to knowingly force the system to interpret the
+> filesystem with its current code, and accept any failures he might get,
+> instead of the current behaviour of having the FS mounted automatically
+> without checking incompatibilities (and then getting the errors anyway).
+
+I don't think this is necessary.  First, let's take for granted that our code
+is in every situation smart enough not to crash when a filesystem isn't
+readable (this should always be the case, since we might occasionaly be asked
+to read corrupt filesystems).  Then, what do flags mean?
+
+If a flag means "GRUB won't be able to access this filesystem at all", we could
+explicitly refuse to probe it, but then again our code must be graceful enough
+to cope with it without crashing anyway (see above), so maybe it's not worth to
+(depends on the time/size trade-off).
+
+If a flag means "access to the filesystem isn't deterministic, and grub-probe
+might be able to do things that real GRUB won't", then we're in a situation in
+which we'd like grub-probe to be conservative _but_ real GRUB to be
+best-effort.  I think this means an internal switch to tell fs probes whether
+to be conservative or not.  We could even use #ifdef GRUB_UTIL so the flag
+checking stuff doesn't make real GRUB fatter.
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
