@@ -1,42 +1,60 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KDzYH-0007db-7v
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 06:27:05 -0400
+	id 1KDzwu-00080u-6U
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 06:52:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KDzYE-0007bw-Gh
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:27:02 -0400
+	id 1KDzws-0007yt-Gk
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:52:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KDzYC-0007ag-4G
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:27:01 -0400
-Received: from [199.232.76.173] (port=55894 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KDzYB-0007aY-UV
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:27:00 -0400
-Received: from mta31.charter.net ([216.33.127.82]:64120)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KDzYB-0004lH-9j
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:26:59 -0400
-Received: from aarprv06.charter.net ([10.20.200.76]) by mta31.charter.net
-	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
-	id <20080702102655.LRUX2641.mta31.charter.net@aarprv06.charter.net>;
-	Wed, 2 Jul 2008 06:26:55 -0400
-Received: from [192.168.0.102] (really [71.10.234.12])
-	by aarprv06.charter.net with ESMTP
-	id <20080702102655.NTM3194.aarprv06.charter.net@[192.168.0.102]>;
-	Wed, 2 Jul 2008 06:26:55 -0400
-Message-ID: <486B57EF.2050300@isaac.cedarswampstudios.org>
-Date: Wed, 02 Jul 2008 06:26:55 -0400
-From: Isaac Dupree <id@isaac.cedarswampstudios.org>
-User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
+	id 1KDzwp-0007wP-40
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:52:29 -0400
+Received: from [199.232.76.173] (port=34843 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KDzwo-0007wJ-U2
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:52:26 -0400
+Received: from clegg.madduck.net ([193.242.105.96]:58368)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <madduck@piper.oerlikon.madduck.net>)
+	id 1KDzwo-0000sf-83
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:52:26 -0400
+Received: from wall.oerlikon.madduck.net (84-75-148-163.dclient.hispeed.ch
+	[84.75.148.163])
+	(using TLSv1 with cipher DHE-RSA-AES256-SHA (256/256 bits))
+	(Client CN "wall.oerlikon.madduck.net",
+	Issuer "CAcert Class 3 Root" (verified OK))
+	by clegg.madduck.net (postfix) with ESMTP id 95AB01D40A1;
+	Wed,  2 Jul 2008 12:52:18 +0200 (CEST)
+Received: from piper.oerlikon.madduck.net (piper.oerlikon.madduck.net
+	[192.168.14.3])
+	by wall.oerlikon.madduck.net (Postfix) with ESMTP id A29189F1EB;
+	Wed,  2 Jul 2008 12:52:17 +0200 (CEST)
+Received: by piper.oerlikon.madduck.net (Postfix, from userid 1000)
+	id 4B996C1530; Wed,  2 Jul 2008 12:52:17 +0200 (CEST)
+Date: Wed, 2 Jul 2008 12:52:17 +0200
+From: martin f krafft <madduck@madduck.net>
+To: grub developers mailing list <grub-devel@gnu.org>,
+	488840-forwarded@bugs.debian.org
+Message-ID: <20080702105217.GA23665@piper.oerlikon.madduck.net>
+Mail-Followup-To: grub developers mailing list <grub-devel@gnu.org>,
+	488840-forwarded@bugs.debian.org
+References: <20080701165537.GA7695@piper.oerlikon.madduck.net>
+	<20080701175607.GB26400@thorin>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1214964880.7362.17.camel@dv> <1214966028.9353.95.camel@localhost>
-	<20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
-In-Reply-To: <20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Chzlrs: 0
-X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
-Cc: =?ISO-8859-1?Q?Javier_Mart=EDn?= <lordhabbit@gmail.com>
-Subject: Re: Eliminating grub_size_t
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="y0ulUmNC+osPPQO6"
+Content-Disposition: inline
+In-Reply-To: <20080701175607.GB26400@thorin>
+X-Motto: Keep the good times rollin'
+X-OS: Debian GNU/Linux lenny/sid kernel 2.6.25-2-amd64 x86_64
+X-Spamtrap: madduck.bogus@madduck.net
+X-Subliminal-Message: debian/rules!
+User-Agent: Mutt/1.5.18 (2008-05-17)
+X-Virus-Scanned: ClamAV 0.93.1/7614/Wed Jul 2 11:53:18 2008 on
+	clegg.madduck.net
+X-Virus-Status: Clean
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: 
+Subject: Re: grub kernel flavours (feature proposal)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,28 +67,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2008 10:27:03 -0000
+X-List-Received-Date: Wed, 02 Jul 2008 10:52:30 -0000
 
->>> size_t has different size on 32-bit and 64-bit systems, but we should
->>> strive to make the userspace utilities work like the bootloader, so that
->>> possible problems can be detected early and debugged easily.
->> I didn't understand this. What do you mean with "US working like the
->> bootloader?"
-> 
-> I mean that if, say, GRUB fails to read reiserfs, I'd like to be able to 
-> reproduce the problem in grub-fstest even if I'm compiling it on x86_64.
 
-In this case, so we're producing a 32-bit, pc grub image.  To have a 
-similar effect in grub-fstest, we'd need to define grub_size_t to be a 
-32-bit quantity when compiling that too, am I right?  Is there any 
-reason not to just have grub-fstest try to imitate whatever the 
-bootloader image decides it needs?  So if some platform requires a 
-64-bit bootloader and we're running on 32-bits, we may need a 64-bit 
-grub_size_t in both places (well, this is maybe not likely to work 
-entirely, but GCC can generate the operations -- or we could just use 32 
-bit for grub-fstest then if we think it's the least-nonsensical thing to 
-do in that hypothetical situation).
+--y0ulUmNC+osPPQO6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
--Isaac
+also sprach Robert Millan <rmh@aybabtu.com> [2008.07.01.1956 +0200]:
+> The usual way to alter behaviour of our update-grub add-ons is to define
+> variables in /etc/default/grub.  However, what you want to do can result
+> in a quite complicated layout (I suppose we'll have to live with that).
+
+Isn't /etc/default/grub a Debian thing?
+
+> Also, note that we intend to support gettextization of "single-user"
+> someday..
+
+Okay, so two layers...
+
+--=20
+martin | http://madduck.net/ | http://two.sentenc.es/
+=20
+"africa is a nation..."
+                                                      - george w. bush
+=20
+spamtraps: madduck.bogus@madduck.net
+
+--y0ulUmNC+osPPQO6
+Content-Type: application/pgp-signature; name="digital_signature_gpg.asc"
+Content-Description: Digital signature (see http://martin-krafft.net/gpg/)
+Content-Disposition: inline
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v1.4.9 (GNU/Linux)
+
+iEYEARECAAYFAkhrXeAACgkQIgvIgzMMSnXeTQCdG80iWlL6nVE7iHTprmW3k9Yz
+KsMAn3jwnlH+HoO6XNlOD4xV0F6nXcY4
+=7zDQ
+-----END PGP SIGNATURE-----
+
+--y0ulUmNC+osPPQO6--
 
 
