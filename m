@@ -1,44 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KDpyu-0003m2-0Q
-	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2008 20:13:56 -0400
+	id 1KDrcS-0002og-5o
+	for mharc-grub-devel@gnu.org; Tue, 01 Jul 2008 21:58:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KDpyr-0003lX-N1
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 20:13:53 -0400
+	id 1KDrcQ-0002mr-Gt
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 21:58:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KDpyq-0003l8-CT
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 20:13:52 -0400
-Received: from [199.232.76.173] (port=41900 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KDpyq-0003l5-2m
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 20:13:52 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:2621)
+	id 1KDrcP-0002lK-8K
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 21:58:50 -0400
+Received: from [199.232.76.173] (port=53904 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KDrcP-0002lB-55
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 21:58:49 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:37734)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KDpyp-0000gD-OB
-	for grub-devel@gnu.org; Tue, 01 Jul 2008 20:13:51 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KDrcO-0001yt-Mk
+	for grub-devel@gnu.org; Tue, 01 Jul 2008 21:58:48 -0400
 Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 01 Jul 2008 20:13:51 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	by c60.cesmail.net with ESMTP; 01 Jul 2008 21:58:48 -0400
+Received: from dv.roinet.com (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 081EA618F22
-	for <grub-devel@gnu.org>; Tue,  1 Jul 2008 20:13:51 -0400 (EDT)
+	by relay.cesmail.net (Postfix) with ESMTP id 7CBF3618F22
+	for <grub-devel@gnu.org>; Tue,  1 Jul 2008 21:58:47 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080701171953.GA9105@thorin>
-References: <20080619133147.GA5018@thorin>
-	<485AA89A.5030404@isaac.cedarswampstudios.org>
-	<20080621141907.GC24465@thorin> <1214058907.10018.39.camel@localhost>
-	<20080626140836.GB7511@thorin> <1214493651.24653.10.camel@localhost>
-	<20080629112241.GA2347@thorin> <1214846014.17554.6.camel@dv>
-	<20080701155906.GC6985@thorin> <1214928117.13432.3.camel@dv>
-	<20080701171953.GA9105@thorin>
-Content-Type: text/plain
-Date: Tue, 01 Jul 2008 20:13:50 -0400
-Message-Id: <1214957630.7362.2.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+To: grub-devel@gnu.org
+Date: Tue, 01 Jul 2008 21:58:46 -0400
+Message-ID: <20080702015846.20065.88884.stgit@dv.roinet.com>
+User-Agent: StGIT/0.14.3.163.g06f9
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] add a counter in grub_dprintf
+Subject: [PATCH] Supply --build-id=none to ld if building modules
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,29 +43,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2008 00:13:54 -0000
+X-List-Received-Date: Wed, 02 Jul 2008 01:58:50 -0000
 
-On Tue, 2008-07-01 at 19:19 +0200, Robert Millan wrote:
-> On Tue, Jul 01, 2008 at 12:01:57PM -0400, Pavel Roskin wrote:
-> > On Tue, 2008-07-01 at 17:59 +0200, Robert Millan wrote:
-> > 
-> > > > Adding a complicated mechanism for having debug and non-debug images
-> > > > looks like an overkill to me.  It could create more problems than it
-> > > > would fix.
-> > > 
-> > > But then, what do you suggest?  That we remove debug support altogether?
-> > 
-> > Keep what we have unless we are under pressure to remove it.
-> 
-> We _are_ under pressure.  Some setups are too big for core.img to fit in
-> post-MBR region already.
+This doesn't make any difference to the compiled files, but suppresses
+linker warnings on systems where build ID is enabled by default, such as
+Fedora 9.
 
-Then parts of the debugging code that goes into core.img should be good
-candidates for removal.  However, we could probably start with lzma
-conversion (or did we pick gzip?)
+ChangeLog:
 
--- 
-Regards,
-Pavel Roskin
+	* Makefile.in (MODULE_LDFLAGS): New variable.
+	* aclocal.m4 (grub_PROG_LD_BUILD_ID_NONE): New macro.  Check if
+	the linker accepts --build-id=none.
+	* configure.ac: Call grub_PROG_LD_BUILD_ID_NONE.  Substitute
+	MODULE_LDFLAGS.
+	* genmk.rb: Use MODULE_LDFLAGS when linking modules.
+---
+
+ Makefile.in  |    1 +
+ aclocal.m4   |   20 ++++++++++++++++++++
+ configure.ac |    2 ++
+ genmk.rb     |    2 +-
+ 4 files changed, 24 insertions(+), 1 deletions(-)
+
+diff --git a/Makefile.in b/Makefile.in
+index c29c5fd..c255203 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -68,6 +68,7 @@ TARGET_CFLAGS = @TARGET_CFLAGS@
+ TARGET_CPPFLAGS = @TARGET_CPPFLAGS@ -I. -Iinclude -I$(srcdir)/include \
+ 	-Wall -W
+ TARGET_LDFLAGS = @TARGET_LDFLAGS@
++MODULE_LDFLAGS = @MODULE_LDFLAGS@
+ OBJCOPY = @OBJCOPY@
+ STRIP = @STRIP@
+ NM = @NM@
+diff --git a/aclocal.m4 b/aclocal.m4
+index fc67066..a673263 100644
+--- a/aclocal.m4
++++ b/aclocal.m4
+@@ -81,6 +81,26 @@ fi
+ ])
+ 
+ 
++dnl Supply --build-id=none to ld if building modules.
++dnl This suppresses warnings from ld on some systems
++AC_DEFUN(grub_PROG_LD_BUILD_ID_NONE,
++[AC_MSG_CHECKING([whether linker accepts --build-id=none])
++AC_CACHE_VAL(grub_cv_prog_ld_build_id_none,
++[save_LDFLAGS="$LDFLAGS"
++LDFLAGS="$LDFLAGS -Wl,--build-id=none"
++AC_TRY_LINK([], [],
++   grub_cv_prog_ld_build_id_none=yes,
++   grub_cv_prog_ld_build_id_none=no)
++LDFLAGS="$save_LDFLAGS"
++])
++AC_MSG_RESULT([$grub_cv_prog_ld_build_id_none])
++
++if test "x$grub_cv_prog_ld_build_id_none" = xyes; then
++  MODULE_LDFLAGS="$MODULE_LDFLAGS -Wl,--build-id=none"
++fi
++])
++
++
+ dnl Mass confusion!
+ dnl Older versions of GAS interpret `.code16' to mean ``generate 32-bit
+ dnl instructions, but implicitly insert addr32 and data32 bytes so
+diff --git a/configure.ac b/configure.ac
+index 5ec7a47..18049db 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -253,6 +253,7 @@ fi
+ AC_SUBST(TARGET_CFLAGS)
+ AC_SUBST(TARGET_CPPFLAGS)
+ AC_SUBST(TARGET_LDFLAGS)
++AC_SUBST(MODULE_LDFLAGS)
+ 
+ # Set them to their new values for the tests below.
+ CC="$TARGET_CC"
+@@ -262,6 +263,7 @@ LDFLAGS="$TARGET_LDFLAGS"
+ 
+ # Defined in aclocal.m4.
+ grub_PROG_OBJCOPY_ABSOLUTE
++grub_PROG_LD_BUILD_ID_NONE
+ grub_ASM_USCORE
+ if test "x$target_cpu" = xi386; then
+   grub_CHECK_START_SYMBOL
+diff --git a/genmk.rb b/genmk.rb
+index a2179fa..56dee5c 100644
+--- a/genmk.rb
++++ b/genmk.rb
+@@ -114,7 +114,7 @@ UNDSYMFILES += #{undsym}
+ 
+ #{@name}: #{pre_obj} #{mod_obj}
+ 	-rm -f $@
+-	$(TARGET_CC) $(#{prefix}_LDFLAGS) $(TARGET_LDFLAGS) -Wl,-r,-d -o $@ $^
++	$(TARGET_CC) $(#{prefix}_LDFLAGS) $(TARGET_LDFLAGS) $(MODULE_LDFLAGS) -Wl,-r,-d -o $@ $^
+ 	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
+ 
+ #{pre_obj}: $(#{prefix}_DEPENDENCIES) #{objs_str}
 
 
