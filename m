@@ -1,44 +1,60 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KDtpc-0003qw-Se
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 00:20:36 -0400
+	id 1KDww6-0007Sp-78
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 03:39:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KDtpa-0003pn-8s
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 00:20:34 -0400
+	id 1KDww5-0007Ri-49
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 03:39:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KDtpZ-0003oZ-72
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 00:20:33 -0400
-Received: from [199.232.76.173] (port=37146 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KDtpZ-0003oN-1s
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 00:20:33 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:61695)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KDtpZ-0007za-2k
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 00:20:33 -0400
-Received: from unknown (HELO delta2) ([192.168.1.50])
-	by c60.cesmail.net with ESMTP; 02 Jul 2008 00:20:31 -0400
-Received: from pool-71-175-118-78.phlapa.east.verizon.net
-	(pool-71-175-118-78.phlapa.east.verizon.net [71.175.118.78]) by
-	webmail.spamcop.net (Horde MIME library) with HTTP; Wed, 02 Jul 2008
-	00:20:31 -0400
-Message-ID: <20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
-Date: Wed, 02 Jul 2008 00:20:31 -0400
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>, Javier
-	=?iso-8859-1?b?TWFydO1u?= <lordhabbit@gmail.com>
-References: <1214964880.7362.17.camel@dv> <1214966028.9353.95.camel@localhost>
-In-Reply-To: <1214966028.9353.95.camel@localhost>
+	id 1KDww2-0007Pc-Sc
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 03:39:27 -0400
+Received: from [199.232.76.173] (port=32979 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KDww2-0007PQ-DU
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 03:39:26 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:19086)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1KDww2-0000Hu-Gs
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 03:39:26 -0400
+Received: from rv-out-0708.google.com ([209.85.198.241])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KDww0-0002JF-H4
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 03:39:24 -0400
+Received: by rv-out-0708.google.com with SMTP id k29so312739rvb.6
+	for <grub-devel@gnu.org>; Wed, 02 Jul 2008 00:39:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=y7B28EpUyG5vQSGh4sY3uo/UFCpgCXj47p34pUU/QNE=;
+	b=wtFTOWOD+1GAFKzptfM8enYTXtE+2U8fuvALCVNeOE/tSHzwUJEZDf+GDKPpOU/bFt
+	or14Bj/7ejJ1ql5ICnzDuqkdvpqdOLaTOKXykLgk9X0/tRQAxpZ7gqAQxhGAvtF89h34
+	dGxK46/NsTW5/H2OhAJTCjTQmGVR5UWu7NvYg=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=MIUb/58VwDQ1jj3BJcHQo1a3sawEAYD638WCrH0qQBruaGNmlNSrwAoeK2LcyCW62N
+	75FjnKc9Nlo5miUzhvfxqd15czTEF0gDgcppyUPyQtI54SEoUz5SYYoTF+WsqXikhPpj
+	+SjkRCZG3g4M4iATZiwcvWoMujdlnQBCTGDzE=
+Received: by 10.141.163.12 with SMTP id q12mr4194739rvo.190.1214984362185;
+	Wed, 02 Jul 2008 00:39:22 -0700 (PDT)
+Received: by 10.141.66.21 with HTTP; Wed, 2 Jul 2008 00:39:22 -0700 (PDT)
+Message-ID: <ca0f59980807020039y736e25f1v4f2eb3aeaff7df45@mail.gmail.com>
+Date: Wed, 2 Jul 2008 15:39:22 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080701155603.GB6985@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain;
-	charset=ISO-8859-1;
-	DelSp="Yes";
-	format="flowed"
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: 
-Subject: Re: Eliminating grub_size_t
+References: <ca0f59980806170844g2e67b35bt5f76b732ee170d2e@mail.gmail.com>
+	<20080617173900.GA21729@thorin>
+	<ca0f59980806171045y3da6fcf7k3919e1b91e1b4e3b@mail.gmail.com>
+	<ca0f59980806300308n7736b0b9ma97d6cc9d92771eb@mail.gmail.com>
+	<1214843022.16588.0.camel@dv> <20080701155603.GB6985@thorin>
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: [PATCH] Patch for the open hackware
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,51 +67,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2008 04:20:34 -0000
+X-List-Received-Date: Wed, 02 Jul 2008 07:39:29 -0000
 
-Quoting Javier Mart=EDn <lordhabbit@gmail.com>:
-
-> El mar, 01-07-2008 a las 22:14 -0400, Pavel Roskin escribi=F3:
->> Hello!
+On Tue, Jul 1, 2008 at 11:56 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Mon, Jun 30, 2008 at 12:23:42PM -0400, Pavel Roskin wrote:
+>> On Mon, 2008-06-30 at 18:08 +0800, Bean wrote:
 >>
->> I wonder if we would be better off without grub_size_t.  I cannot think
->> of any code that could use it legitimately.
+>> > If no one objects, I'd like to commit this soon.
 >>
->> The ordinary size_t is used to represent the result of sizeof, i.e. size
->> of a structure.  There is no need for grub to support data structures
->> exceeding 4 gigabytes.  If we want to support more memory, that's fine,
->> but that would involve other types that can hold the pointer values,
->> such as long.
-> I'm not sure if I'm getting you right. Are you suggesting that we "undo"
-> the someinteger->size_t conversion that caused so many headaches in many
-> 32->64 bit ports? Machine-dependant types like size_t and ptrdiff_t are
-> here to help us, not to haunt us. What is the exact problem with size_t
-> in GRUB right now? I agree that grub_size_t is redundant, though.
+>> No objection from me.  I was about to ask you to commit it.
+>
+> No objection either
 
-No real problem.  There are some warnings in fs/reiserfs.c about it.  =20
-But I think removing or redefining grub_size_t would be the cleanest =20
-solution.
+Committed.
 
->> size_t has different size on 32-bit and 64-bit systems, but we should
->> strive to make the userspace utilities work like the bootloader, so that
->> possible problems can be detected early and debugged easily.
-> I didn't understand this. What do you mean with "US working like the
-> bootloader?"
-
-I mean that if, say, GRUB fails to read reiserfs, I'd like to be able =20
-to reproduce the problem in grub-fstest even if I'm compiling it on =20
-x86_64.
-
->> Besides, we cannot even print size_t in grub_printf(), and I don't think
->> we should.
-> 1. that can be worked out
-> 2. why not?
-
-We want to save space, not to add code just for a good feeling that =20
-out printf is a s good as the one in glibc.
-
---=20
-Regards,
-Pavel Roskin
+-- 
+Bean
 
 
