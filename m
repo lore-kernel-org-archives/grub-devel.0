@@ -1,56 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KDwzn-0001do-Nu
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 03:43:19 -0400
+	id 1KDzYH-0007db-7v
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 06:27:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KDwzl-0001dU-JC
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 03:43:17 -0400
+	id 1KDzYE-0007bw-Gh
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:27:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KDwzj-0001dH-6A
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 03:43:16 -0400
-Received: from [199.232.76.173] (port=33030 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KDwzj-0001dE-11
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 03:43:15 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:19301)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1KDwzj-0000by-4v
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 03:43:15 -0400
-Received: from rv-out-0708.google.com ([209.85.198.243])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KDwzh-0002aI-Qg
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 03:43:14 -0400
-Received: by rv-out-0708.google.com with SMTP id k29so314187rvb.6
-	for <grub-devel@gnu.org>; Wed, 02 Jul 2008 00:43:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=2kEdpXjLgv557PFzUJqDIYCHBgERQBDaf7NLix1+tUk=;
-	b=Vh7BJsGlSkqb7N3Tbvly2xQ/4WQc6Ov+RealZBJnpL7fEvIngtdLCYYYAv6+Y9HDRY
-	FczLmC4ZRcjiNW6wE+uWpXmTw4BAHc0ZUy2RUmlLzHr2/95JNCMMS6PvL9Zmp9XgJ8is
-	LTK8fPiZjVwDVeSKJQ3+7LeSjIk69S+l+kiC0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=dq7rj67Donm8Os1sYk5Fwo25Q2MqwEFxjQ+JFtqPTgqOWGvZdNhgEJHcBqXjS/hYs0
-	PZB9PN2mQtYMlNxJuhOzuczzEJftfv/QBICnAB7Dxf4/ZR52pg/jiGlxkM7GeKoTMzRj
-	BHyEXjm3uENeGxT/dZ1SbSITHcWpSB206aK3o=
-Received: by 10.141.69.12 with SMTP id w12mr4186281rvk.273.1214984592285;
-	Wed, 02 Jul 2008 00:43:12 -0700 (PDT)
-Received: by 10.141.66.21 with HTTP; Wed, 2 Jul 2008 00:43:12 -0700 (PDT)
-Message-ID: <ca0f59980807020043t4cba20fdtd8a490c548e50ac7@mail.gmail.com>
-Date: Wed, 2 Jul 2008 15:43:12 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080701172515.GA18122@thorin>
+	id 1KDzYC-0007ag-4G
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:27:01 -0400
+Received: from [199.232.76.173] (port=55894 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KDzYB-0007aY-UV
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:27:00 -0400
+Received: from mta31.charter.net ([216.33.127.82]:64120)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KDzYB-0004lH-9j
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 06:26:59 -0400
+Received: from aarprv06.charter.net ([10.20.200.76]) by mta31.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080702102655.LRUX2641.mta31.charter.net@aarprv06.charter.net>;
+	Wed, 2 Jul 2008 06:26:55 -0400
+Received: from [192.168.0.102] (really [71.10.234.12])
+	by aarprv06.charter.net with ESMTP
+	id <20080702102655.NTM3194.aarprv06.charter.net@[192.168.0.102]>;
+	Wed, 2 Jul 2008 06:26:55 -0400
+Message-ID: <486B57EF.2050300@isaac.cedarswampstudios.org>
+Date: Wed, 02 Jul 2008 06:26:55 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1214964880.7362.17.camel@dv> <1214966028.9353.95.camel@localhost>
+	<20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
+In-Reply-To: <20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <20080701172515.GA18122@thorin>
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: SVN
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
+Cc: =?ISO-8859-1?Q?Javier_Mart=EDn?= <lordhabbit@gmail.com>
+Subject: Re: Eliminating grub_size_t
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -63,26 +49,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2008 07:43:17 -0000
+X-List-Received-Date: Wed, 02 Jul 2008 10:27:03 -0000
 
-On Wed, Jul 2, 2008 at 1:25 AM, Robert Millan <rmh@aybabtu.com> wrote:
->
-> Hi,
->
-> Not sure why grub-devel didn't receive the updates, as it was CCed.  Anyway,
-> SVN is enabled now.
->
-> See https://savannah.gnu.org/svn/?group=grub
->
-> and https://savannah.gnu.org/support/?106422
+>>> size_t has different size on 32-bit and 64-bit systems, but we should
+>>> strive to make the userspace utilities work like the bootloader, so that
+>>> possible problems can be detected early and debugged easily.
+>> I didn't understand this. What do you mean with "US working like the
+>> bootloader?"
+> 
+> I mean that if, say, GRUB fails to read reiserfs, I'd like to be able to 
+> reproduce the problem in grub-fstest even if I'm compiling it on x86_64.
 
-Hi,
+In this case, so we're producing a 32-bit, pc grub image.  To have a 
+similar effect in grub-fstest, we'd need to define grub_size_t to be a 
+32-bit quantity when compiling that too, am I right?  Is there any 
+reason not to just have grub-fstest try to imitate whatever the 
+bootloader image decides it needs?  So if some platform requires a 
+64-bit bootloader and we're running on 32-bits, we may need a 64-bit 
+grub_size_t in both places (well, this is maybe not likely to work 
+entirely, but GCC can generate the operations -- or we could just use 32 
+bit for grub-fstest then if we think it's the least-nonsensical thing to 
+do in that hypothetical situation).
 
-Nice, it's up and running now.
-
-But I have a small question, how to get email notification of svn commits ?
-
--- 
-Bean
+-Isaac
 
 
