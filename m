@@ -1,36 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KE6Tf-0000tY-1Z
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 13:50:47 -0400
+	id 1KE6Uk-0001YD-Ay
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 13:51:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KE6Td-0000tN-A4
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:50:45 -0400
+	id 1KE6Ui-0001Xs-K8
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:51:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KE6Tb-0000t7-BQ
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:50:44 -0400
-Received: from [199.232.76.173] (port=49693 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KE6Tb-0000t4-8H
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:50:43 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:51915
-	helo=kirsi1.rokki.sonera.fi)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KE6Ta-0002ZF-4g
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:50:42 -0400
-Received: from [127.0.0.1] (88.193.32.97) by kirsi1.rokki.sonera.fi (8.5.014)
-	id 483E837C01838C58 for grub-devel@gnu.org;
-	Wed, 2 Jul 2008 20:50:37 +0300
-Message-ID: <486BBFFC.3070907@nic.fi>
-Date: Wed, 02 Jul 2008 20:50:52 +0300
-From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
-MIME-Version: 1.0
+	id 1KE6Ug-0001Wh-V2
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:51:52 -0400
+Received: from [199.232.76.173] (port=49732 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KE6Ug-0001Wd-PD
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:51:50 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:11854)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KE6Ug-0002nN-Bh
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:51:50 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 02 Jul 2008 13:51:49 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 21C3E618F22
+	for <grub-devel@gnu.org>; Wed,  2 Jul 2008 13:51:49 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980807020639k4df0aa77r910560938b198284@mail.gmail.com>
-In-Reply-To: <ca0f59980807020639k4df0aa77r910560938b198284@mail.gmail.com>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [PATCH] LZMA support in i386-pc kernel
+In-Reply-To: <486BBEF1.6000105@nic.fi>
+References: <1214964880.7362.17.camel@dv> <1214966028.9353.95.camel@localhost>
+	<20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
+	<486BBEF1.6000105@nic.fi>
+Content-Type: text/plain; charset=ISO-8859-1
+Date: Wed, 02 Jul 2008 13:51:48 -0400
+Message-Id: <1215021108.29069.4.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+Content-Transfer-Encoding: 8bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Eliminating grub_size_t
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,46 +47,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2008 17:50:45 -0000
+X-List-Received-Date: Wed, 02 Jul 2008 17:51:53 -0000
 
-Bean wrote:
-> Hi,
+On Wed, 2008-07-02 at 20:46 +0300, Vesa Jääskeläinen wrote:
+
+> If reiserfs is using it in wrong place, fix the reiserfs. If you are 
+> reading some file system variable, then you should use grub_uintN_t to 
+> specify storage size in bits.
+
+OK, I'll have another look at the code.
+
+> size_t is usually used as common index or offset (or size) to some 
+> buffer. size_t is returned by sizeof(). It is meant to be optimal size 
+> for platform. Eg. on 64bit memory bus it is 64bit and on 32bit memory 
+> bus it is 32bit. What grub is doing here is just defining yet another 
+> type for the same thing.
 > 
-> This patch add support for lzma decompression. The assembly code
-> lzma_decode.S is manually optimized to reduce size. The result decoder
-> is tiny, only 416 bytes longer than the lzo version.
+> Google for size_t if you want to find out more about it.
 
-Not bad.
+I know what it is.  I believe int should be as good as size_t for most
+purposes is we are not working with very large structures or read
+gigabytes of data from files at once.
 
-> I also include lzma encode from the LZMA SDK. grub needs to use the
-> ANSI-C version of encoder, which is only present in the latest 4.58
-> beta. I can't find ready to use shared library in most distro.
-> Including the encoder/decoder has advantages as well. We don't need to
-> worry about the host os, and lzma encoder/decoder can be used in other
-> place, like font compression.
-
-We can load more complete decoder module after we can load modules and 
-leave more optimized version in boot code.
-
-> I use lzma as default, it's still possible to use the old lzo
-> compression, you just need to add --enable-lzo option when running
-> configure.
-> 
-> PS, here are some information about the lzma decoder:
-> 
-> properties: lc = 3 lp = 0 pb = 2
-> memory requirement for the decoder: 15980 bytes
-
-Can we probe for best values and then use always the best? Perhaps embed 
-them as constants to boot code?
-
-> Result of
-> ./grub-mkimage -o core.img biosdisk pc ext2 lvm raid
-> 
-> lzma version: 27,776 bytes
-> lzo version: 32,768 bytes
-
-Not bad. Not bad at all.
-
+-- 
+Regards,
+Pavel Roskin
 
 
