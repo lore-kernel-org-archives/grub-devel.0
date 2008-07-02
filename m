@@ -1,39 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KE0UR-0006Ox-A6
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 07:27:11 -0400
+	id 1KE2J8-0005jz-HM
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 09:23:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KE0UP-0006Nh-Qv
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 07:27:09 -0400
+	id 1KE2J6-0005jK-DU
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 09:23:36 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KE0UN-0006LS-C1
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 07:27:09 -0400
-Received: from [199.232.76.173] (port=33317 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KE0UN-0006LI-3D
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 07:27:07 -0400
-Received: from smtp-vbr5.xs4all.nl ([194.109.24.25]:2097)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KE0UM-0007Av-I1
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 07:27:06 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id m62BR2X6022500
-	for <grub-devel@gnu.org>; Wed, 2 Jul 2008 13:27:03 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	id 1KE2J4-0005iz-NJ
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 09:23:35 -0400
+Received: from [199.232.76.173] (port=56295 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KE2J4-0005iw-L2
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 09:23:34 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:35027)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KE2J4-0004lV-BB
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 09:23:34 -0400
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 02 Jul 2008 09:23:33 -0400
+Received: from pool-71-175-118-78.phlapa.east.verizon.net
+	(pool-71-175-118-78.phlapa.east.verizon.net [71.175.118.78]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Wed, 02 Jul 2008
+	09:23:33 -0400
+Message-ID: <20080702092333.dfxxd0pl008so448-cebfxv@webmail.spamcop.net>
+Date: Wed, 02 Jul 2008 09:23:33 -0400
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080701172515.GA18122@thorin>
-	<ca0f59980807020043t4cba20fdtd8a490c548e50ac7@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Wed, 02 Jul 2008 13:35:14 +0200
-In-Reply-To: <ca0f59980807020043t4cba20fdtd8a490c548e50ac7@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Wed, 2 Jul 2008 15:43:12 +0800")
-Message-ID: <87prpwldsd.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+References: <1214964880.7362.17.camel@dv> <1214966028.9353.95.camel@localhost>
+	<20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
+	<486B57EF.2050300@isaac.cedarswampstudios.org>
+In-Reply-To: <486B57EF.2050300@isaac.cedarswampstudios.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: SVN
+Content-Type: text/plain;
+	charset=ISO-8859-1;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Eliminating grub_size_t
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,21 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2008 11:27:10 -0000
+X-List-Received-Date: Wed, 02 Jul 2008 13:23:36 -0000
 
-Hi,
+Quoting Isaac Dupree <id@isaac.cedarswampstudios.org>:
 
-Bean <bean123ch@gmail.com> writes:
-
-> Nice, it's up and running now.
+>> I mean that if, say, GRUB fails to read reiserfs, I'd like to be  =20
+>> able to reproduce the problem in grub-fstest even if I'm compiling  =20
+>> it on x86_64.
 >
-> But I have a small question, how to get email notification of svn commits ?
+> In this case, so we're producing a 32-bit, pc grub image.  To have a
+> similar effect in grub-fstest, we'd need to define grub_size_t to be a
+> 32-bit quantity when compiling that too, am I right?  Is there any
+> reason not to just have grub-fstest try to imitate whatever the
+> bootloader image decides it needs?  So if some platform requires a
+> 64-bit bootloader and we're running on 32-bits, we may need a 64-bit
+> grub_size_t in both places (well, this is maybe not likely to work
+> entirely, but GCC can generate the operations -- or we could just use
+> 32 bit for grub-fstest then if we think it's the least-nonsensical
+> thing to do in that hypothetical situation).
 
-Do we have to request the savannah maintainers to enable this feature?
+I don't think we need 64-bit grub_size_t anywhere, even in 64-bit bootloader=
+s.
 
---
-Marco
-
-
+--=20
+Regards,
+Pavel Roskin
 
 
