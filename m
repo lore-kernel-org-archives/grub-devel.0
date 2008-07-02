@@ -1,40 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KE6Uk-0001YD-Ay
-	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 13:51:54 -0400
+	id 1KE72q-0004xH-IE
+	for mharc-grub-devel@gnu.org; Wed, 02 Jul 2008 14:27:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KE6Ui-0001Xs-K8
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:51:52 -0400
+	id 1KE72o-0004wC-LK
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 14:27:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KE6Ug-0001Wh-V2
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:51:52 -0400
-Received: from [199.232.76.173] (port=49732 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KE6Ug-0001Wd-PD
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:51:50 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:11854)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KE6Ug-0002nN-Bh
-	for grub-devel@gnu.org; Wed, 02 Jul 2008 13:51:50 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 02 Jul 2008 13:51:49 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 21C3E618F22
-	for <grub-devel@gnu.org>; Wed,  2 Jul 2008 13:51:49 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <486BBEF1.6000105@nic.fi>
-References: <1214964880.7362.17.camel@dv> <1214966028.9353.95.camel@localhost>
-	<20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
-	<486BBEF1.6000105@nic.fi>
+	id 1KE72m-0004vS-UY
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 14:27:06 -0400
+Received: from [199.232.76.173] (port=57763 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KE72m-0004vO-NJ
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 14:27:04 -0400
+Received: from rv-out-0708.google.com ([209.85.198.243]:19153)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KE72m-0000rg-Fs
+	for grub-devel@gnu.org; Wed, 02 Jul 2008 14:27:04 -0400
+Received: by rv-out-0708.google.com with SMTP id k29so553195rvb.6
+	for <grub-devel@gnu.org>; Wed, 02 Jul 2008 11:27:03 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=YJ3smaWJ4dwEi7VRfVbMFpLG5j0dkUhBCbaV1t5zeGo=;
+	b=jcfDlm1BDn0wvDK8jowIonhaQO3Y6DnKJNdBVD5c/g/fDDmferlMeXQvWa/fDL08uL
+	tUzIYh2pni3vVc595LQbbY3GT4ycImjGWVxzw/C6qPWLI5f/AoLhbUjYHu3RZeAfRw5D
+	eXLrHdsrW0f0R5YtM40euCaavXW7w0DEOeJn8=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=JFCdUaUH8mhyUnYr5Cb2bsyh39tCU3cObgedUxkXmNaQxEdI6KypLj5THlir2XIXoV
+	cRHm4GhFuFoK+CHmMJB4KgEIWk9I8N6NxGEJXxgKEApYvkPLsXJmwK46l6ik/e3fIm1c
+	rYqLjloN/sr4GhVCl7aKYsOad4nE3a90vmy4I=
+Received: by 10.141.194.11 with SMTP id w11mr4537261rvp.228.1215023222839;
+	Wed, 02 Jul 2008 11:27:02 -0700 (PDT)
+Received: by 10.141.66.21 with HTTP; Wed, 2 Jul 2008 11:27:02 -0700 (PDT)
+Message-ID: <ca0f59980807021127r5b9112dej8ac6882e222dcfbd@mail.gmail.com>
+Date: Thu, 3 Jul 2008 02:27:02 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <486BBFFC.3070907@nic.fi>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
-Date: Wed, 02 Jul 2008 13:51:48 -0400
-Message-Id: <1215021108.29069.4.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Eliminating grub_size_t
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+References: <ca0f59980807020639k4df0aa77r910560938b198284@mail.gmail.com>
+	<486BBFFC.3070907@nic.fi>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] LZMA support in i386-pc kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,30 +59,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Jul 2008 17:51:53 -0000
+X-List-Received-Date: Wed, 02 Jul 2008 18:27:06 -0000
 
-On Wed, 2008-07-02 at 20:46 +0300, Vesa J‰‰skel‰inen wrote:
+On Thu, Jul 3, 2008 at 1:50 AM, Vesa J=E4=E4skel=E4inen <chaac@nic.fi> wrot=
+e:
+>> properties: lc =3D 3 lp =3D 0 pb =3D 2
+>> memory requirement for the decoder: 15980 bytes
+>
+> Can we probe for best values and then use always the best? Perhaps embed
+> them as constants to boot code?
 
-> If reiserfs is using it in wrong place, fix the reiserfs. If you are 
-> reading some file system variable, then you should use grub_uintN_t to 
-> specify storage size in bits.
+Hi,
 
-OK, I'll have another look at the code.
+These are the default value of lzma, they are tricky to set, and not
+much can be gained by adjusting them anyway. Inside the boot code, I
+already use constant for these value, although it can also uses
+variable if macro FIXED_PROPS is not defined.
 
-> size_t is usually used as common index or offset (or size) to some 
-> buffer. size_t is returned by sizeof(). It is meant to be optimal size 
-> for platform. Eg. on 64bit memory bus it is 64bit and on 32bit memory 
-> bus it is 32bit. What grub is doing here is just defining yet another 
-> type for the same thing.
-> 
-> Google for size_t if you want to find out more about it.
-
-I know what it is.  I believe int should be as good as size_t for most
-purposes is we are not working with very large structures or read
-gigabytes of data from files at once.
-
--- 
-Regards,
-Pavel Roskin
+--=20
+Bean
 
 
