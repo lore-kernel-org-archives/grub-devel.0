@@ -1,38 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KETzt-0008QF-RO
-	for mharc-grub-devel@gnu.org; Thu, 03 Jul 2008 14:57:38 -0400
+	id 1KEU81-0001PT-00
+	for mharc-grub-devel@gnu.org; Thu, 03 Jul 2008 15:06:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KETzr-0008PS-MP
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:57:35 -0400
+	id 1KEU7y-0001Od-Qi
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 15:05:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KETzp-0008Or-QH
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:57:35 -0400
-Received: from [199.232.76.173] (port=59260 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KETzp-0008Oo-Jj
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:57:33 -0400
-Received: from smtp-vbr4.xs4all.nl ([194.109.24.24]:1745)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KETzp-0001bq-BP
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:57:33 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr4.xs4all.nl (8.13.8/8.13.8) with ESMTP id m63IvWUV005614
-	for <grub-devel@gnu.org>; Thu, 3 Jul 2008 20:57:32 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	id 1KEU7y-0001OE-8a
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 15:05:58 -0400
+Received: from [199.232.76.173] (port=47418 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KEU7x-0001O4-SQ
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 15:05:57 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:44423)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KEU7x-00033V-FB
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 15:05:57 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 03 Jul 2008 15:06:04 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id A4021618F22
+	for <grub-devel@gnu.org>; Thu,  3 Jul 2008 15:05:56 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080606162339.GA14162@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 03 Jul 2008 21:05:54 +0200
-In-Reply-To: <20080606162339.GA14162@thorin> (Robert Millan's message of "Fri, 
-	6 Jun 2008 18:23:39 +0200")
-Message-ID: <87prpu4wkt.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] disk/fs_uuid.c
+In-Reply-To: <871w2a6bkb.fsf@xs4all.nl>
+References: <1214964880.7362.17.camel@dv> <1214966028.9353.95.camel@localhost>
+	<20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
+	<486BBEF1.6000105@nic.fi> <1215021108.29069.4.camel@dv>
+	<87bq1e7so2.fsf@xs4all.nl> <1215109795.4585.17.camel@dv>
+	<871w2a6bkb.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Thu, 03 Jul 2008 15:05:55 -0400
+Message-Id: <1215111955.4585.49.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Eliminating grub_size_t
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,32 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jul 2008 18:57:35 -0000
+X-List-Received-Date: Thu, 03 Jul 2008 19:05:59 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+On Thu, 2008-07-03 at 20:56 +0200, Marco Gerards wrote:
+> Pavel Roskin <proski@gnu.org> writes:
 
-> This disk driver allows access to partitions that contain a filesystem with
-> known UUID via "(UUID=xxxxxxx)" syntax.
->
-> The iterator is unimplemented on purpose, because it makes the code smaller
-> and it isn't useful to waste time inspecting the same devices twice while
-> scanning for LVM / whatsoever.
->
-> Also note that as it currently stands it is highly inefficient.  I can't
-> understand why;  new UUIDs are searched everytime on each open() call, but
-> this shouldn't be much of an issue since we have a disk cache in kernel to
-> make that efficient.  At least, it isn't e.g. for grub_fs_probe() which is
-> called multiple times.
->
-> Even with this efficiency problem, since it doesn't interfere with anything
-> else I'm inclined to commit it, if nobody objects.
+> > I think I'll try to make grub_size_t 32-bit everywhere and see if it's
+> > going to make any difference or help discover some issues.
+> 
+> Please don't.  I'd rather stick to integers, such change will only
+> slow down GRUB with no gain.
 
-Why didn't you just extend the search command?  I think that would be
-favorable.
+Integers are 32-bit on all platforms we support.  Moreover, long is
+32-bit on all platforms we support except SPARC, which is basically on
+life support (I didn't look at the x86_64 EFI changes yet).
 
---
-Marco
+Anyway, I'd like to stop this thread until I have specific code.
+Otherwise, I have to explain what I mean instead of showing it.
 
-
+-- 
+Regards,
+Pavel Roskin
 
 
