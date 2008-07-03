@@ -1,41 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KETZB-0001yk-NU
-	for mharc-grub-devel@gnu.org; Thu, 03 Jul 2008 14:30:01 -0400
+	id 1KETaw-0002NQ-84
+	for mharc-grub-devel@gnu.org; Thu, 03 Jul 2008 14:31:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KETZ9-0001yK-JI
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:29:59 -0400
+	id 1KETav-0002NH-2a
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:31:49 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KETZ8-0001y7-8L
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:29:59 -0400
-Received: from [199.232.76.173] (port=60845 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KETZ8-0001xu-05
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:29:58 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:23654)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KETZ7-0005Bl-U3
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:29:58 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 03 Jul 2008 14:29:56 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id CC36C618F22
-	for <grub-devel@gnu.org>; Thu,  3 Jul 2008 14:29:56 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KETat-0002Mq-L2
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:31:48 -0400
+Received: from [199.232.76.173] (port=60891 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KETat-0002Mn-IM
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:31:47 -0400
+Received: from smtp-vbr11.xs4all.nl ([194.109.24.31]:1728)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1KETat-0005RN-Bc
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:31:47 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr11.xs4all.nl (8.13.8/8.13.8) with ESMTP id m63IVjp8062828
+	for <grub-devel@gnu.org>; Thu, 3 Jul 2008 20:31:46 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87bq1e7so2.fsf@xs4all.nl>
-References: <1214964880.7362.17.camel@dv> <1214966028.9353.95.camel@localhost>
-	<20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
-	<486BBEF1.6000105@nic.fi> <1215021108.29069.4.camel@dv>
-	<87bq1e7so2.fsf@xs4all.nl>
-Content-Type: text/plain
-Date: Thu, 03 Jul 2008 14:29:55 -0400
-Message-Id: <1215109795.4585.17.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Eliminating grub_size_t
+References: <ca0f59980806241311q5f5448a4i701772b76fab1299@mail.gmail.com>
+	<ca0f59980806300306i636b51ffk9906b37a510832f2@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Thu, 03 Jul 2008 20:40:07 +0200
+In-Reply-To: <ca0f59980806300306i636b51ffk9906b37a510832f2@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Mon, 30 Jun 2008 18:06:09 +0800")
+Message-ID: <87d4lu6cc8.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] Loading windows in macbook
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,26 +46,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jul 2008 18:29:59 -0000
+X-List-Received-Date: Thu, 03 Jul 2008 18:31:49 -0000
 
-On Thu, 2008-07-03 at 20:02 +0200, Marco Gerards wrote:
-> > I know what it is.  I believe int should be as good as size_t for most
-> > purposes is we are not working with very large structures or read
-> > gigabytes of data from files at once.
-> 
-> Perhaps, but it doesn't hurt either.  I think it is a good thing to
-> have a type such that it is clear what kind of variable is used.
+Hi,
 
-I mean, we can have the type, but make it 32-bit on all systems.
-Anyway, the warnings have been fixed.  In some cases, grub_size_t was
-used for offsets, which is wrong because we want to support large files
-on 32-bit systems.
+Bean <bean123ch@gmail.com> writes:
 
-I think I'll try to make grub_size_t 32-bit everywhere and see if it's
-going to make any difference or help discover some issues.
+> Oh, actually a20 of macbook can be disabled with fast a20 port 92.
+> However, the current a20 code do the keyboard controller test before
+> trying port 92, which cause it to hang. To fix it, I only need to
+> adjust the order of tests.
 
--- 
-Regards,
-Pavel Roskin
+What is the order you propose?  I wouldn't mind such a fix since the
+Intel Mac is quite popular, although changing this might break GRUB on
+other systems...
+
+--
+Marco
+
 
 
