@@ -1,39 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KETSB-0008Dr-Vn
-	for mharc-grub-devel@gnu.org; Thu, 03 Jul 2008 14:22:48 -0400
+	id 1KETZB-0001yk-NU
+	for mharc-grub-devel@gnu.org; Thu, 03 Jul 2008 14:30:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KETSA-0008DF-9k
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:22:46 -0400
+	id 1KETZ9-0001yK-JI
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:29:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KETS8-0008Ch-R5
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:22:45 -0400
-Received: from [199.232.76.173] (port=42572 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KETS8-0008Cd-J9
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:22:44 -0400
-Received: from smtp-vbr4.xs4all.nl ([194.109.24.24]:4210)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KETS8-0003xG-Bx
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:22:44 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr4.xs4all.nl (8.13.8/8.13.8) with ESMTP id m63IMhYK078499
-	for <grub-devel@gnu.org>; Thu, 3 Jul 2008 20:22:43 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
+	id 1KETZ8-0001y7-8L
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:29:59 -0400
+Received: from [199.232.76.173] (port=60845 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KETZ8-0001xu-05
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:29:58 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:23654)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KETZ7-0005Bl-U3
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 14:29:58 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 03 Jul 2008 14:29:56 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id CC36C618F22
+	for <grub-devel@gnu.org>; Thu,  3 Jul 2008 14:29:56 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080701132532.GA19736@thorin> <20080701153337.GA6154@thorin>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 03 Jul 2008 20:31:05 +0200
-In-Reply-To: <20080701153337.GA6154@thorin> (Robert Millan's message of "Tue, 
-	1 Jul 2008 17:33:37 +0200")
-Message-ID: <87hcb66cra.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] pc & gpt partmap iterators don't abort when their hook
-	requests it
+In-Reply-To: <87bq1e7so2.fsf@xs4all.nl>
+References: <1214964880.7362.17.camel@dv> <1214966028.9353.95.camel@localhost>
+	<20080702002031.7gkuoel14wg80c0k-cebfxv@webmail.spamcop.net>
+	<486BBEF1.6000105@nic.fi> <1215021108.29069.4.camel@dv>
+	<87bq1e7so2.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Thu, 03 Jul 2008 14:29:55 -0400
+Message-Id: <1215109795.4585.17.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Eliminating grub_size_t
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,27 +48,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Jul 2008 18:22:46 -0000
+X-List-Received-Date: Thu, 03 Jul 2008 18:29:59 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+On Thu, 2008-07-03 at 20:02 +0200, Marco Gerards wrote:
+> > I know what it is.  I believe int should be as good as size_t for most
+> > purposes is we are not working with very large structures or read
+> > gigabytes of data from files at once.
+> 
+> Perhaps, but it doesn't hurt either.  I think it is a good thing to
+> have a type such that it is clear what kind of variable is used.
 
-> On Tue, Jul 01, 2008 at 03:25:32PM +0200, Robert Millan wrote:
->> 
->> See ChangeLog for description.  I'd really like to receive some review on
->> this one, since the code it touches is so fragile (although I tested it on a
->> typical setup and it works).
->
-> Tough luck.  Inmediately after this I noticed it breaks grub-setup (I tested it
-> by loading core.img directly).
->
-> I found a few other callers that relied on the buggy behaviour.  Here's a new
-> patch.
+I mean, we can have the type, but make it 32-bit on all systems.
+Anyway, the warnings have been fixed.  In some cases, grub_size_t was
+used for offsets, which is wrong because we want to support large files
+on 32-bit systems.
 
-Thanks for fixing this.  I had a quick look and it looks sane at first
-sight.  Did you have a look at the other modules as well?
+I think I'll try to make grub_size_t 32-bit everywhere and see if it's
+going to make any difference or help discover some issues.
 
---
-Marco
-
+-- 
+Regards,
+Pavel Roskin
 
 
