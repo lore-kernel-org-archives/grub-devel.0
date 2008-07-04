@@ -1,47 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KEp3a-0006cV-VF
-	for mharc-grub-devel@gnu.org; Fri, 04 Jul 2008 13:26:51 -0400
+	id 1KEpZj-00043D-RK
+	for mharc-grub-devel@gnu.org; Fri, 04 Jul 2008 14:00:03 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KEp3Y-0006c0-Sl
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 13:26:48 -0400
+	id 1KEpZh-00042E-UQ
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:00:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KEp3Y-0006bm-8g
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 13:26:48 -0400
-Received: from [199.232.76.173] (port=33779 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KEp3Y-0006bj-5l
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 13:26:48 -0400
-Received: from gateway13.websitewelcome.com ([69.56.195.10]:56703)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KEp3X-00029P-OO
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 13:26:48 -0400
-Received: (qmail 19196 invoked from network); 4 Jul 2008 17:31:18 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway13.websitewelcome.com with SMTP; 4 Jul 2008 17:31:18 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:60513
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>)
-	id 1KEp3V-0002On-2J; Fri, 04 Jul 2008 12:26:45 -0500
-Date: Fri, 4 Jul 2008 10:26:16 -0700
-From: Colin D Bennett <colin@gibibit.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080704102616.6ce86238@gibibit.com>
-In-Reply-To: <878wwi6bqy.fsf@xs4all.nl>
-References: <20080623075438.5861e6d1@gibibit.com>
-	<878wwi6bqy.fsf@xs4all.nl>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/ASkKy6hjb7wk4PDB6=_j8TX";
-	protocol="application/pgp-signature"; micalg=PGP-SHA1
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: 
-Subject: Re: [RFC] High resolution time support using x86 TSC
+	id 1KEpZg-00040K-0v
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:00:01 -0400
+Received: from [199.232.76.173] (port=44492 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KEpZf-000405-Ff
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 13:59:59 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186]:7292)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KEpZe-0001Go-M9
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 13:59:59 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so122267tia.10
+	for <grub-devel@gnu.org>; Fri, 04 Jul 2008 10:59:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:mime-version:content-type;
+	bh=JgGR1HYsR7Ri0lu428Asko7j7Hfz624HuESSGJd4CGc=;
+	b=UsJE1m1yX6YxndDaXPoBNSUTAVHvrT6Qh3D0vFLQltjuymo6faFCN5w4bB9DMl0gdl
+	LKs22ICqyD0eAbnIUEapT3jBZR98p/ojiDFXck2c0BRSfDod2vRq3KTEGuNkYM1WkRJa
+	yfjTQk2Ef8qOgqJlMgK31hQtPn9UeoS9vFFcU=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type;
+	b=R7RInYqYLS1y2F9f8fL81FX+JlDnlnain3LDna7w2iJHT4DKXxQtuU8Z23WgckmkA1
+	0f8iClgJ2ufc+gpGVwfiPZRt0ILs63SHGjaAvxeST4LUV8KgEDtSga97e3URSGib5LQx
+	YqRyfFywyhDOadTXE0ifUHoxUm3S9m+R3BAhk=
+Received: by 10.110.10.11 with SMTP id 11mr365587tij.10.1215194396606;
+	Fri, 04 Jul 2008 10:59:56 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Fri, 4 Jul 2008 10:59:56 -0700 (PDT)
+Message-ID: <ca0f59980807041059u7fc01857tc225ab1bbd0df5e1@mail.gmail.com>
+Date: Sat, 5 Jul 2008 01:59:56 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_9026_21743529.1215194396603"
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: [PATCH] ext4 extent support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,176 +52,94 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jul 2008 17:26:49 -0000
+X-List-Received-Date: Fri, 04 Jul 2008 18:00:02 -0000
 
---Sig_/ASkKy6hjb7wk4PDB6=_j8TX
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+------=_Part_9026_21743529.1215194396603
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Hi Marco,
+Hi,
 
-On Thu, 03 Jul 2008 20:52:53 +0200
-Marco Gerards <mgerards@xs4all.nl> wrote:
+This patch add support for extents in ext4.
 
-> Hi Colin,
->=20
-> Colin D Bennett <colin@gibibit.com> writes:
->=20
-> > I have implemented high resolution time support (through the
-> > new grub_get_time_ms() function) using the RDTSC instruction
-> > available on Pentium and higher x86 CPUs.  The TSC value is simply
-> > a 64-bit block cycle counter that is zeroed at bootup, so
-> > grub_main() calls grub_time_init(), which is defined by each
-> > platform.  If a platform links to kern/i386/tsc.c, then the
-> > grub_time_init() function from tsc.c is used, which calibrates the
-> > TSC rate and absolute zero reference using the RTC.
-> What if TSC is not available?
+-- 
+Bean
 
-I updated the changelog entry to indicate that running on a 386 or 486
-will fail, since TSC is provided in Pentium+.  Do we support running on
-386 or 386?  Should I check for this?  If so, the code will have to
-change a bit, and be able to select between the generic implementation
-and the TSC implementation at runtime.
+------=_Part_9026_21743529.1215194396603
+Content-Type: text/x-diff; name=extent.diff
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fi93b82x0
+Content-Disposition: attachment; filename=extent.diff
 
-I think this would be best done letting the "grub_get_time_ms"
-implementation be selected by setting a function pointer in
-grub_machine_init() depending on the machine's capabilities.  I would
-have to significantly re-structure my patch, but it might be
-necessary (and could lead to more understandable code?).
-What do you think?
-
->...
-> > +	* kern/i386/pc/init.c (grub_millisleep): Likewise.
-> > +
-> > +	* kern/ieee1275/init.c (grub_millisleep): Don't define
-> > +	grub_millisleep() -- it just called
-> > grub_millisleep_generic() but now
-> > +	we just need to link with kern/generic/millisleep.c to use
-> > the generic
-> > +	implementation.
->=20
-> No need to mention how it has to be linked.  I just assume you made
-> this change already?
-
-Yes.  I removed that part of the changelog comment.
-
->...
-> > +	(grub_time_init): Define this required function. Does
-> > nothing since
-> > +	the generic RTC-based functions are used.
->=20
-> No need to mention what a function does.  Only describe the changes
-> you make.  Other information should go into the file itself as
-> comments, if it is important enough.  Here it is only noise...
-
-Ok.  I tried to clean this up.
-
-> > +	* kern/i386/linuxbios/init.c (grub_get_time_ms):
-> > +	Define grub_get_time_ms() to always return 0.  This should
-> > be fixed
-> > +	when RTC functionality is implemented.
-> > +	(grub_time_init): Define this required function as a
-> > no-op. Inserted
-> > +	a comment to remind us delete this function when proper
-> > time support=20
-> > +	is added to i386-linuxbios.
-> > +
-> > +	* kern/main.c (grub_main): Call grub_time_init() right
-> > after
-> > +	grub_machine_init().
->=20
-> I think this should go into grub_machine_init?  Why didn't you just
-> add it there?
-
-I commented on this in a separate message a few minutes ago.
-
-> > +grub_uint64_t
-> > +grub_get_time_ms (void)
-> > +{
-> > +  /* FIXME: Delete this function and link to `kern/i386/tsc.c'
-> > once RTC
-> > +   * is implemented.  See also comment below in grub_time_init().
-> > */
-> > +  return 0;
-> > +}
->=20
-> Please do not use comments with *'s on each line.
-
-Sorry, it was a habit of mine.  Fixed.
-
->...
-> > +void
-> > +grub_time_init (void)
-> > +{
-> > +  /* FIXME: Delete this function and link with `kern/i386/tsc.c'
-> > once RTC
-> > +   * is implemented.  Until then, this dummy function simply
-> > defines=20
-> > +   * grub_time_init(), which is called by grub_main() in
-> > `kern/main.c'.
-> > +   * Without RTC, TSC calibration will hang waiting for an RTC
-> > edge. */ +}
-> > +
->=20
-> Same here.  Can you explain what is going on here?
-
-Since grub_main() calls grub_time_init(), it must be defined.  However,
-we can't use the TSC implementation of grub_time_init() from
-kern/i386/tsc.c, since it will not be able to calibrate (it will hang)
-if the RTC always returns the same value, which the i386-linuxbios
-kernel does.
-
->...
-> > +/* Reference for TSC=3D0.  This defines the time since the epoch
->in=20
-> > + * milliseconds that TSC=3D0 refers to. */
-> > +static grub_uint64_t tsc_boot_time =3D 0;
->=20
-> Please do not use a * on each line for comments.  No need to set this
-> to zero explicitly.
-
-Ok.
-
->=20
-> > +/* TSC rate. TSC ticks per millisecond.=20
-> > + * Begin with default (incorrect) value of assuming a 1 GHz
-> > machine.
-> > + * grub_tsc_calibrate() must be called to set this properly. */
-> > +static grub_uint64_t tsc_ticks_per_ms =3D 1000000;
->=20
-> Same as above.
->=20
-> The value is not correct.  Why can't we just set it to 0?
-
-I figured that in case calibration was not done, we could at least fake
-partial functionality by going with an incorrect value.  However, I
-don't initialize tsc_boot_time, then there is no sense in initializing
-tsc_ticks_per_ms either, since without both of them set to a valid
-value, grub_get_time_ms() will not work.
-
-
-I just realize I should probably not have chopped up the patch above in
-my reply in an attempt to make it short. I hope I didn't make it too
-hard to follow. I'll send a new patch shortly for your comments -- it
-will include the minor changes you mentioned, but will not address the
-issue of supporting 386/486 machines (no TSC), as I discussed at the
-beginning of this message.  I await your comments regarding that point.
-
-Regards,
-Colin
-
---Sig_/ASkKy6hjb7wk4PDB6=_j8TX
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Disposition: attachment; filename=signature.asc
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v2.0.9 (GNU/Linux)
-
-iEYEARECAAYFAkhuXTsACgkQokx8fzcGbYfcKACcCVjEatlSQjOKobDEt+C3Yqza
-5IoAnjJOUSLU5yR9iLw65G7Uf0LT3CiE
-=UASU
------END PGP SIGNATURE-----
-
---Sig_/ASkKy6hjb7wk4PDB6=_j8TX--
+ZGlmZiAtLWdpdCBhL2ZzL2V4dDIuYyBiL2ZzL2V4dDIuYwppbmRleCAyMmZkMjcyLi4zNTE4ZGNm
+IDEwMDY0NAotLS0gYS9mcy9leHQyLmMKKysrIGIvZnMvZXh0Mi5jCkBAIC04Niw2ICs4Niw4IEBA
+CiAjZGVmaW5lIEVYVDNfSk9VUk5BTF9GTEFHX0RFTEVURUQJNAogI2RlZmluZSBFWFQzX0pPVVJO
+QUxfRkxBR19MQVNUX1RBRwk4CiAKKyNkZWZpbmUgRVhUNF9FWFRFTlRTX0ZMQUcJCTB4ODAwMDAK
+KwogLyogVGhlIGV4dDIgc3VwZXJibG9jay4gICovCiBzdHJ1Y3QgZ3J1Yl9leHQyX3NibG9jawog
+ewpAQCAtMjI2LDYgKzIyOCwzMyBAQCBzdHJ1Y3QgZ3J1Yl9leHQzX2pvdXJuYWxfc2Jsb2NrCiAg
+IGdydWJfdWludDMyX3Qgc3RhcnQ7CiB9OwogCisjZGVmaW5lIEVYVDRfRVhUX01BR0lDCQkweGYz
+MGEKKworc3RydWN0IGdydWJfZXh0NF9leHRlbnRfaGVhZGVyCit7CisgIGdydWJfdWludDE2X3Qg
+bWFnaWM7CisgIGdydWJfdWludDE2X3QgZW50cmllczsKKyAgZ3J1Yl91aW50MTZfdCBtYXg7Cisg
+IGdydWJfdWludDE2X3QgZGVwdGg7CisgIGdydWJfdWludDMyX3QgZ2VuZXJhdGlvbjsKK307CisK
+K3N0cnVjdCBncnViX2V4dDRfZXh0ZW50Cit7CisgIGdydWJfdWludDMyX3QgYmxvY2s7CisgIGdy
+dWJfdWludDE2X3QgbGVuOworICBncnViX3VpbnQxNl90IHN0YXJ0X2hpOworICBncnViX3VpbnQz
+Ml90IHN0YXJ0OworfTsKKworc3RydWN0IGdydWJfZXh0NF9leHRlbnRfaWR4Cit7CisgIGdydWJf
+dWludDMyX3QgYmxvY2s7CisgIGdydWJfdWludDMyX3QgbGVhZjsKKyAgZ3J1Yl91aW50MTZfdCBs
+ZWFmX2hpOworICBncnViX3VpbnQxNl90IHVudXNlZDsKK307CisKIHN0cnVjdCBncnViX2ZzaGVs
+cF9ub2RlCiB7CiAgIHN0cnVjdCBncnViX2V4dDJfZGF0YSAqZGF0YTsKQEAgLTI2Miw2ICsyOTEs
+NDYgQEAgZ3J1Yl9leHQyX2Jsb2NrZ3JvdXAgKHN0cnVjdCBncnViX2V4dDJfZGF0YSAqZGF0YSwg
+aW50IGdyb3VwLAogCQkJIHNpemVvZiAoc3RydWN0IGdydWJfZXh0Ml9ibG9ja19ncm91cCksIChj
+aGFyICopIGJsa2dycCk7CiB9CiAKK3N0YXRpYyBzdHJ1Y3QgZ3J1Yl9leHQ0X2V4dGVudF9oZWFk
+ZXIgKgorZ3J1Yl9leHQ0X2ZpbmRfbGVhZiAoc3RydWN0IGdydWJfZXh0Ml9kYXRhICpkYXRhLAor
+ICAgICAgICAgICAgICAgICAgICAgc3RydWN0IGdydWJfZXh0NF9leHRlbnRfaGVhZGVyICpleHRf
+YmxvY2ssCisgICAgICAgICAgICAgICAgICAgICBncnViX3VpbnQzMl90IGZpbGVibG9jaykKK3sK
+KyAgY2hhciBidWZbRVhUMl9CTE9DS19TSVpFKGRhdGEpXTsKKyAgc3RydWN0IGdydWJfZXh0NF9l
+eHRlbnRfaWR4ICppbmRleDsKKworICB3aGlsZSAoMSkKKyAgICB7CisgICAgICBpbnQgaTsKKyAg
+ICAgIGdydWJfZGlza19hZGRyX3QgYmxvY2s7CisKKyAgICAgIGluZGV4ID0gKHN0cnVjdCBncnVi
+X2V4dDRfZXh0ZW50X2lkeCAqKSAoZXh0X2Jsb2NrICsgMSk7CisKKyAgICAgIGlmIChncnViX2xl
+X3RvX2NwdTE2KGV4dF9ibG9jay0+bWFnaWMpICE9IEVYVDRfRVhUX01BR0lDKQorICAgICAgICBy
+ZXR1cm4gMDsKKworICAgICAgaWYgKGV4dF9ibG9jay0+ZGVwdGggPT0gMCkKKyAgICAgICAgcmV0
+dXJuIGV4dF9ibG9jazsKKworICAgICAgZm9yIChpID0gMDsgaSA8IGdydWJfbGVfdG9fY3B1MTYg
+KGV4dF9ibG9jay0+ZW50cmllcyk7IGkrKykKKyAgICAgICAgeworICAgICAgICAgIGlmIChmaWxl
+YmxvY2sgPCBncnViX2xlX3RvX2NwdTMyKGluZGV4W2ldLmJsb2NrKSkKKyAgICAgICAgICAgIGJy
+ZWFrOworICAgICAgICB9CisKKyAgICAgIGlmIChpID09IDApCisgICAgICAgIHJldHVybiAwOwor
+CisgICAgICBibG9jayA9IGdydWJfbGVfdG9fY3B1MTYgKGluZGV4W2ldLmxlYWZfaGkpOworICAg
+ICAgYmxvY2sgPSAoYmxvY2sgPDwgMzIpICsgZ3J1Yl9sZV90b19jcHUzMiAoaW5kZXhbaV0ubGVh
+Zik7CisgICAgICBpZiAoZ3J1Yl9kaXNrX3JlYWQgKGRhdGEtPmRpc2ssCisgICAgICAgICAgICAg
+ICAgICAgICAgICAgIGJsb2NrIDw8IExPRzJfRVhUMl9CTE9DS19TSVpFIChkYXRhKSwKKyAgICAg
+ICAgICAgICAgICAgICAgICAgICAgMCwgc2l6ZW9mIChidWYpLCBidWYpKQorICAgICAgICByZXR1
+cm4gMDsKKworICAgICAgZXh0X2Jsb2NrID0gKHN0cnVjdCBncnViX2V4dDRfZXh0ZW50X2hlYWRl
+ciAqKSBidWY7CisgICAgfQorfQogCiBzdGF0aWMgZ3J1Yl9kaXNrX2FkZHJfdAogZ3J1Yl9leHQy
+X3JlYWRfYmxvY2sgKGdydWJfZnNoZWxwX25vZGVfdCBub2RlLCBncnViX2Rpc2tfYWRkcl90IGZp
+bGVibG9jaykKQEAgLTI3Miw2ICszNDEsNDEgQEAgZ3J1Yl9leHQyX3JlYWRfYmxvY2sgKGdydWJf
+ZnNoZWxwX25vZGVfdCBub2RlLCBncnViX2Rpc2tfYWRkcl90IGZpbGVibG9jaykKICAgdW5zaWdu
+ZWQgaW50IGJsa3N6ID0gRVhUMl9CTE9DS19TSVpFIChkYXRhKTsKICAgaW50IGxvZzJfYmxrc3og
+PSBMT0cyX0VYVDJfQkxPQ0tfU0laRSAoZGF0YSk7CiAgIAorICBpZiAoaW5vZGUtPmZsYWdzICYg
+RVhUNF9FWFRFTlRTX0ZMQUcpCisgICAgeworICAgICAgc3RydWN0IGdydWJfZXh0NF9leHRlbnRf
+aGVhZGVyICpsZWFmOworICAgICAgc3RydWN0IGdydWJfZXh0NF9leHRlbnQgKmV4dDsKKyAgICAg
+IGludCBpOworCisgICAgICBsZWFmID0gZ3J1Yl9leHQ0X2ZpbmRfbGVhZiAoZGF0YSwKKyAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoc3RydWN0IGdydWJfZXh0NF9leHRlbnRfaGVh
+ZGVyICopIGlub2RlLT5ibG9ja3MuZGlyX2Jsb2NrcywKKyAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICBmaWxlYmxvY2spOworICAgICAgaWYgKCEgbGVhZikKKyAgICAgICAgeworICAg
+ICAgICAgIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GUywgImludmFsaWQgZXh0ZW50Iik7Cisg
+ICAgICAgICAgcmV0dXJuIC0xOworICAgICAgICB9CisKKyAgICAgIGV4dCA9IChzdHJ1Y3QgZ3J1
+Yl9leHQ0X2V4dGVudCAqKSAobGVhZiArIDEpOworICAgICAgZm9yIChpID0gMDsgaSA8IGdydWJf
+bGVfdG9fY3B1MTYgKGxlYWYtPmVudHJpZXMpOyBpKyspCisgICAgICAgIGlmICgoZmlsZWJsb2Nr
+ID49IGdydWJfbGVfdG9fY3B1MzIgKGV4dFtpXS5ibG9jaykpICYmCisgICAgICAgICAgICAoZmls
+ZWJsb2NrIDwgZ3J1Yl9sZV90b19jcHUzMiAoZXh0W2ldLmJsb2NrKSArCisgICAgICAgICAgICAg
+Z3J1Yl9sZV90b19jcHUxNiAoZXh0W2ldLmxlbikpICYmCisgICAgICAgICAgICAoKGdydWJfbGVf
+dG9fY3B1MTYgKGV4dFtpXS5sZW4pID4+IDE1KSA9PSAwKSkKKyAgICAgICAgICB7CisgICAgICAg
+ICAgICBncnViX2Rpc2tfYWRkcl90IHN0YXJ0OworCisgICAgICAgICAgICBzdGFydCA9IGdydWJf
+bGVfdG9fY3B1MTYgKGV4dFtpXS5zdGFydF9oaSk7CisgICAgICAgICAgICBzdGFydCA9IChzdGFy
+dCA8PCAzMikgKyBncnViX2xlX3RvX2NwdTMyIChleHRbaV0uc3RhcnQpOworICAgICAgICAgICAg
+cmV0dXJuIGZpbGVibG9jayAtIGdydWJfbGVfdG9fY3B1MzIgKGV4dFtpXS5ibG9jaykgKyBzdGFy
+dDsKKyAgICAgICAgICB9CisKKworCisgICAgICBncnViX3ByaW50ZiAoIkhIXG4iKTsKKyAgICAg
+IHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9OT1RfSU1QTEVNRU5URURfWUVULAorICAgICAg
+ICAgICAgICAgICAgICAgICAgICJleHQyZnMgZG9lc24ndCBzdXBwb3J0IGV4dGVudHMiKTsKKyAg
+ICB9CiAgIC8qIERpcmVjdCBibG9ja3MuICAqLwogICBpZiAoZmlsZWJsb2NrIDwgSU5ESVJFQ1Rf
+QkxPQ0tTKQogICAgIGJsa25yID0gZ3J1Yl9sZV90b19jcHUzMiAoaW5vZGUtPmJsb2Nrcy5kaXJf
+YmxvY2tzW2ZpbGVibG9ja10pOwo=
+------=_Part_9026_21743529.1215194396603--
 
 
