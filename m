@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KEa7i-0001oE-54
-	for mharc-grub-devel@gnu.org; Thu, 03 Jul 2008 21:30:06 -0400
+	id 1KEaAv-0003sR-Ml
+	for mharc-grub-devel@gnu.org; Thu, 03 Jul 2008 21:33:25 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KEa7g-0001mg-La
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 21:30:04 -0400
+	id 1KEaAu-0003s3-V3
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 21:33:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KEa7g-0001lz-2L
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 21:30:04 -0400
-Received: from [199.232.76.173] (port=60120 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KEa7f-0001lr-U4
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 21:30:03 -0400
-Received: from ug-out-1314.google.com ([66.249.92.168]:19776)
+	id 1KEaAt-0003qw-CV
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 21:33:24 -0400
+Received: from [199.232.76.173] (port=33099 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KEaAt-0003qt-9W
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 21:33:23 -0400
+Received: from wa-out-1112.google.com ([209.85.146.182]:22971)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KEa7f-0006J0-Mr
-	for grub-devel@gnu.org; Thu, 03 Jul 2008 21:30:04 -0400
-Received: by ug-out-1314.google.com with SMTP id l31so1048502ugc.48
-	for <grub-devel@gnu.org>; Thu, 03 Jul 2008 18:30:02 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1KEaAt-0006ll-7c
+	for grub-devel@gnu.org; Thu, 03 Jul 2008 21:33:23 -0400
+Received: by wa-out-1112.google.com with SMTP id m34so679013wag.10
+	for <grub-devel@gnu.org>; Thu, 03 Jul 2008 18:33:22 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:subject:from:to:in-reply-to
 	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=SoSx4/i9aIE6BLqggktGeZIgv9jGfO7NJ09kSlGmQBo=;
-	b=CeEGLAX9sB4dkjWXT2YsKihaF85pP0zMc8wOCc9Ejc3szSqvOO/8ggevwh7NBNSDf8
-	ugaz2gfH+zJWZY2XD8i2HS1v8rLkYwSyYGEUG/Hl+uCEYWzMbP9hixQLo0eD6q/xgWTT
-	qUUlhi3sb343WODbeHpJj0pFq+MNRvjPl571A=
+	bh=DuRfdJeDe7uqn5s/RJAkfMKE+4tUeKZwx71yVYRYALk=;
+	b=oiJIumuJVGhpshUdVxcBchFDgsxfqRSkYW5d2tsaJOA4z+EmENUCGScAUN67GYskyb
+	07ruhIb16D1F43DSJMQc0oBYWk6B66AnmtqLohUhZUFHbGho3c8DAp8ajdFLndkALi4C
+	Yr3FX6OK61kGSlc2IdBqEUWPsvdqyLFEAoLgQ=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=subject:from:to:in-reply-to:references:content-type:date:message-id
 	:mime-version:x-mailer;
-	b=QcYc+aEkoT9BDp2TrVXjXneaEj8GcVv0bM4WeP8iGSDa3KueG2+2xqMPSSvD1Mrul9
-	AmimvawQfPkef3nmyzt3/hPk27TbPR1KwOs7UATApzO1CD0PEBm887mQj9gTcGAf4tnM
-	e943VW3ngQyozTBVU146gXnDPV+m3F12k2H2k=
-Received: by 10.66.218.15 with SMTP id q15mr2134862ugg.77.1215135002318;
-	Thu, 03 Jul 2008 18:30:02 -0700 (PDT)
+	b=u0req28ojzWY/OdJhTmw4THMDT9wwU3BumhcIl4G2tzbzdMuhRLIpPqeBfKQFlU+/C
+	spSsilAtHExCwhoCXyge4L1ZGdeVHB0gkrCVpUBiZOL+Qx9dss9uxD9MTAVJ69puWrmM
+	lbYUlg143Lo9KcQaqjTj++cdgiqCZEW6UFzWo=
+Received: by 10.114.12.10 with SMTP id 10mr2132915wal.190.1215135201795;
+	Thu, 03 Jul 2008 18:33:21 -0700 (PDT)
 Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id j33sm1282126ugc.32.2008.07.03.18.30.00
-	(version=SSLv3 cipher=RC4-MD5); Thu, 03 Jul 2008 18:30:01 -0700 (PDT)
+	by mx.google.com with ESMTPS id g9sm1089307gvc.0.2008.07.03.18.32.32
+	(version=SSLv3 cipher=RC4-MD5); Thu, 03 Jul 2008 18:33:04 -0700 (PDT)
 From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
 In-Reply-To: <20080704000829.GE4074@thorin>
@@ -45,9 +45,9 @@ References: <ca0f59980806300527u5ccf6967g30948d8ce6f0e6c1@mail.gmail.com>
 	<1215104875.8123.23.camel@localhost>  <20080704000829.GE4074@thorin>
 Content-Type: multipart/signed; micalg=pgp-sha1;
 	protocol="application/pgp-signature";
-	boundary="=-yy7YFgu0ubS/N85tHMh+"
-Date: Fri, 04 Jul 2008 03:20:32 +0200
-Message-Id: <1215134432.26019.42.camel@localhost>
+	boundary="=-j71EYnq+e2EgVS1qEzlW"
+Date: Fri, 04 Jul 2008 03:32:43 +0200
+Message-Id: <1215135163.26019.44.camel@localhost>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.2 
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
@@ -64,150 +64,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jul 2008 01:30:04 -0000
+X-List-Received-Date: Fri, 04 Jul 2008 01:33:25 -0000
 
 
---=-yy7YFgu0ubS/N85tHMh+
-Content-Type: text/plain; charset=utf-8
+--=-j71EYnq+e2EgVS1qEzlW
+Content-Type: multipart/mixed; boundary="=-QRSsUsjJNi2g1uzvf2bX"
+
+
+--=-QRSsUsjJNi2g1uzvf2bX
+Content-Type: text/plain
 Content-Transfer-Encoding: quoted-printable
 
-El vie, 04-07-2008 a las 02:08 +0200, Robert Millan escribi=C3=B3:
-> On Thu, Jul 03, 2008 at 07:07:55PM +0200, Javier Mart=C3=ADn wrote:
-> > > The question here is whether we should increase complexity with inter=
-faces
-> > > that don't provide any usefulness to the user, just to make it easier=
- to
-> > > do potentially dangerous things.  If a user understands the implicati=
-ons
-> > > and really doesn't mind making her system bootability unreliable, the=
-n she
-> > > should have no problem modifiing the source to do it.
-> > The system bootability is already unreliable with the current code,
->=20
-> You mean because grub-probe is not conservative enough when determining w=
-hether
-> a filesystem can be accessed?  I think we agreed that this needs fixing.
-Indeed, grub-probe should adopt the most conservative stance possible so
-that real GRUB works on minimum assurances. However, I meant reliability
-was compromised because grub-probe, as currently used by grub-install on
-i386-pc, only checks the availability of the filesystem GRUB will boot
-from. Thus, if GRUB is installed on a normal ext2/fat/whatever partition
-and the OS kernel we will boot (or another file we want to use) is
-stored in an ext4 partition, the most likely output of our current
-scheme is an error from the ext2 driver (ranging from an error message
-to a crash), because in its current best-effort policy it ignored the
-"forbidden" signs in the superblock and tried to read the ext4 partition
-as ext2.
+And, after writing all that, I forgot to append the patch. Sigh.
 
->=20
-> > and
-> > as I already explained, it will be unreliable as long as the filesystem
-> > drivers use the "best-effort" politics you support.
->=20
-> If grub-probe says "you can't rely on this filesystem being readable by
-> GRUB", then we're bound to that.  You don't make it any more reliable by
-> adding user input into the equation.
-As I said, there are setups in which (the current use of) grub-probe
-does not add any reliability, because it just checks the GRUB boot
-partition, not those with the kernels we might load (and I'm not
-proposing instituting such checks).
 
->=20
-> When I talk about real GRUB being "best-effort", it's not reliability tha=
-t
-> is at stake here;  we already got that from grub-probe.  This is a minor
-> problem IMHO;  it's just about having read access to as many filesystems
-> as possible (other than the one we need for booting) vs not risking
-> corruption during data read.  I seriously think we're wasting our time
-> here.  Really, it's not worth it.  This whole discussion is not about how
-> we engineer a new feature or solve a bug, but about how we deal with a
-> _temporary_ limitation in our code.
-It is both a temporary limitation and a permanent one: the limitation of
-not being able to read ext4 extents and such is temporary indeed, but I
-already said why we cannot just ignore the "incompat" field. Today is
-ext4, tomorrow it will be something else. As I mentioned above, such
-flags are huge warning signs telling us not to dare enter the partition
-if we don't know what to do with them.
+--=-QRSsUsjJNi2g1uzvf2bX
+Content-Disposition: attachment; filename=ext4_unrecognized.patch
+Content-Transfer-Encoding: base64
+Content-Type: text/x-patch; name=ext4_unrecognized.patch; charset=utf-8
 
->=20
-> > I'm just proposing
-> > that we change the default politics in the bootloader to "nearly
-> > conservative" and then having an user-controllable option to enable
-> > "best-effort" behaviour. I've had GRUB since at least 2004, and I've
-> > done a few nasty things in its command line from the start; but only no=
-w
-> > I feel comfortable enough to modify its source, so don't assume that a
-> > knowledgeable/advanced user will be brave enough to modify the source o=
-f
-> > his _bootloader_ just like that. I don't understand why you're so
-> > adamant against sensible defaults AND the possibility of a rational,
-> > free choice.
->=20
-> Because it's a gratuitous increase in complexity of the user interface.  =
-It's
-> a choice about a bug, which is due to be fixed, and for which an informed
-> answer will always be the same.
-As I said before, we can fix the "ext4 compatibility not implemented"
-bug, we WILL eventually encounter _another_ "incompatible" feature, and
-then another... We can't be in par with the evolution of extN
-filesystems!
+SW5kZXg6IGZzL2V4dDIuYw0KPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PQ0KLS0tIGZzL2V4dDIuYwkocmV2aXNpw7NuOiAx
+Njg3KQ0KKysrIGZzL2V4dDIuYwkoY29waWEgZGUgdHJhYmFqbykNCkBAIC01MCw2ICs1MCw3IEBA
+DQogI2luY2x1ZGUgPGdydWIvZGwuaD4NCiAjaW5jbHVkZSA8Z3J1Yi90eXBlcy5oPg0KICNpbmNs
+dWRlIDxncnViL2ZzaGVscC5oPg0KKyNpbmNsdWRlIDxncnViL2Vudi5oPg0KIA0KIC8qIExvZzIg
+c2l6ZSBvZiBleHQyIGJsb2NrIGluIDUxMiBibG9ja3MuICAqLw0KICNkZWZpbmUgTE9HMl9FWFQy
+X0JMT0NLX1NJWkUoZGF0YSkJCQlcDQpAQCAtNzEsOCArNzIsNDIgQEANCiAgICAgICAgICA/IEVY
+VDJfR09PRF9PTERfSU5PREVfU0laRSBcDQogICAgICAgICAgOiBncnViX2xlX3RvX2NwdTE2IChk
+YXRhLT5zYmxvY2suaW5vZGVfc2l6ZSkpDQogDQotI2RlZmluZSBFWFQzX0ZFQVRVUkVfQ09NUEFU
+X0hBU19KT1VSTkFMCTB4MDAwNA0KKy8qIFN1cGVyYmxvY2sgZmlsZXN5c3RlbSBmZWF0dXJlIGZs
+YWdzIChSVyBjb21wYXRpYmxlKSAqLw0KKyNkZWZpbmUgRVhUMl9GRUFUVVJFX0NPTVBBVF9ESVJf
+UFJFQUxMT0MJMHgwMDAxDQorI2RlZmluZSBFWFQyX0ZFQVRVUkVfQ09NUEFUX0lNQUdJQ19JTk9E
+RVMJMHgwMDAyDQorI2RlZmluZSBFWFQzX0ZFQVRVUkVfQ09NUEFUX0hBU19KT1VSTkFMCQkweDAw
+MDQNCisjZGVmaW5lIEVYVDJfRkVBVFVSRV9DT01QQVRfRVhUX0FUVFIJCTB4MDAwOA0KKyNkZWZp
+bmUgRVhUMl9GRUFUVVJFX0NPTVBBVF9SRVNJWkVfSU5PREUJMHgwMDEwDQorI2RlZmluZSBFWFQy
+X0ZFQVRVUkVfQ09NUEFUX0RJUl9JTkRFWAkJMHgwMDIwDQorLyogU3VwZXJibG9jayBmaWxlc3lz
+dGVtIGZlYXR1cmUgZmxhZ3MgKFJPIGNvbXBhdGlibGUpICovDQorI2RlZmluZSBFWFQyX0ZFQVRV
+UkVfUk9fQ09NUEFUX1NQQVJTRV9TVVBFUgkweDAwMDENCisjZGVmaW5lIEVYVDJfRkVBVFVSRV9S
+T19DT01QQVRfTEFSR0VfRklMRQkweDAwMDINCisjZGVmaW5lIEVYVDJfRkVBVFVSRV9ST19DT01Q
+QVRfQlRSRUVfRElSCTB4MDAwNA0KKyNkZWZpbmUgRVhUNF9GRUFUVVJFX1JPX0NPTVBBVF9HRFRf
+Q1NVTQkJMHgwMDEwDQorI2RlZmluZSBFWFQ0X0ZFQVRVUkVfUk9fQ09NUEFUX0RJUl9OTElOSwkw
+eDAwMjANCisjZGVmaW5lIEVYVDRfRkVBVFVSRV9ST19DT01QQVRfRVhUUkFfSVNJWkUJMHgwMDQw
+DQorLyogU3VwZXJibG9jayBmaWxlc3lzdGVtIGZlYXR1cmUgZmxhZ3MgKGJhY2staW5jb21wYXRp
+YmxlKSAqLw0KKyNkZWZpbmUgRVhUMl9GRUFUVVJFX0lOQ09NUEFUX0NPTVBSRVNTSU9OCTB4MDAw
+MQ0KKyNkZWZpbmUgRVhUMl9GRUFUVVJFX0lOQ09NUEFUX0ZJTEVUWVBFCQkweDAwMDINCisjZGVm
+aW5lIEVYVDNfRkVBVFVSRV9JTkNPTVBBVF9SRUNPVkVSCQkweDAwMDQgLyogTmVlZHMgcmVjb3Zl
+cnkgKi8NCisjZGVmaW5lIEVYVDNfRkVBVFVSRV9JTkNPTVBBVF9KT1VSTkFMX0RFVgkweDAwMDgg
+LyogSm91cm5hbCBkZXZpY2UgKi8NCisjZGVmaW5lIEVYVDJfRkVBVFVSRV9JTkNPTVBBVF9NRVRB
+X0JHCQkweDAwMTANCisjZGVmaW5lIEVYVDRfRkVBVFVSRV9JTkNPTVBBVF9FWFRFTlRTCQkweDAw
+NDAgLyogZXh0ZW50cyBzdXBwb3J0ICovDQorI2RlZmluZSBFWFQ0X0ZFQVRVUkVfSU5DT01QQVRf
+NjRCSVQJCTB4MDA4MA0KKyNkZWZpbmUgRVhUNF9GRUFUVVJFX0lOQ09NUEFUX0ZMRVhfQkcJCTB4
+MDIwMA0KIA0KKy8qIFRoZSBzZXQgb2YgYmFjay1pbmNvbXBhdGlibGUgZmVhdHVyZXMgdGhpcyBk
+cml2ZXIgRE9FUyBzdXBwb3J0LiBBZGQgKE9SKQ0KKyAqIGZsYWdzIGhlcmUgYXMgdGhlIHJlbGF0
+ZWQgZmVhdHVyZXMgYXJlIGltcGxlbWVudGVkIGludG8gdGhlIGRyaXZlciAqLw0KKyNkZWZpbmUg
+RVhUMl9EUklWRVJfU1VQUE9SVEVEX0lOQ09NUEFUICggRVhUMl9GRUFUVVJFX0lOQ09NUEFUX0ZJ
+TEVUWVBFICkNCisvKiBUaGUgc2V0IG9mIGJhY2staW5jb21wYXRpYmxlIGZlYXR1cmVzIHRoaXMg
+ZHJpdmVyIERPRVMgTk9UIHN1cHBvcnQgYnV0IGFyZQ0KKyAqIGlnbm9yZWQgZm9yIHNvbWUgaGFj
+a2lzaCByZWFzb24uIEZsYWdzIGhlcmUgc2hvdWxkIGJlIGhlcmUgX3RlbXBvcmFyaWx5XyENCisg
+KiBSZW1lbWJlciB0aGF0IElOQ09NUEFUXyogZmVhdHVyZXMgYXJlIHNvIGZvciBhIHJlYXNvbiEg
+Ki8NCisjZGVmaW5lIEVYVDJfRFJJVkVSX0lHTk9SRURfSU5DT01QQVQgKCBFWFQzX0ZFQVRVUkVf
+SU5DT01QQVRfUkVDT1ZFUiApDQorDQorLyogU3RyaW5ncyBmb3IgdGhlIGRyaXZlciBlbnZpcm9u
+bWVudCBvcHRpb25zICovDQorI2RlZmluZSBFWFQyX0RSSVZFUl9FTlZPUFRfVkFSICJleHQyX29w
+dGlvbnMiDQorI2RlZmluZSBFWFQyX0RSSVZFUl9FTlZPUFRfSUdOT1JFSU5DT01QQVQgImlnbm9y
+ZV9pbmNvbXBhdGlibGUiDQorDQogI2RlZmluZSBFWFQzX0pPVVJOQUxfTUFHSUNfTlVNQkVSCTB4
+YzAzYjM5OThVDQogDQogI2RlZmluZSBFWFQzX0pPVVJOQUxfREVTQ1JJUFRPUl9CTE9DSwkxDQpA
+QCAtMzc5LDYgKzQxNCw3IEBADQogZ3J1Yl9leHQyX21vdW50IChncnViX2Rpc2tfdCBkaXNrKQ0K
+IHsNCiAgIHN0cnVjdCBncnViX2V4dDJfZGF0YSAqZGF0YTsNCisgIGNoYXIqIGVudl9vcHRpb25z
+ID0gZ3J1Yl9lbnZfZ2V0IChFWFQyX0RSSVZFUl9FTlZPUFRfVkFSKTsNCiANCiAgIGRhdGEgPSBn
+cnViX21hbGxvYyAoc2l6ZW9mIChzdHJ1Y3QgZ3J1Yl9leHQyX2RhdGEpKTsNCiAgIGlmICghZGF0
+YSkNCkBAIC0zOTQsNiArNDMwLDE0IEBADQogICBpZiAoZ3J1Yl9sZV90b19jcHUxNiAoZGF0YS0+
+c2Jsb2NrLm1hZ2ljKSAhPSBFWFQyX01BR0lDKQ0KICAgICBnb3RvIGZhaWw7DQogICANCisgIC8q
+IENoZWNrIHRoZSBGUyBkb2Vzbid0IGhhdmUgZmVhdHVyZSBiaXRzIGVuYWJsZWQgdGhhdCB3ZSBk
+b24ndCBzdXBwb3J0Lg0KKyAgICogSWdub3JlIHRoaXMgY2hlY2sgaWYgdGhlICJpZ25vcmVfaW5j
+b21wYXRpYmxlIiBlbnYuIG9wdGlvbiBpcyBzZXQgKi8NCisgIGlmICgwICE9IChncnViX2xlX3Rv
+X2NwdTMyIChkYXRhLT5zYmxvY2suZmVhdHVyZV9pbmNvbXBhdCkNCisgICAgICAgICYgfihFWFQy
+X0RSSVZFUl9TVVBQT1JURURfSU5DT01QQVQgfCBFWFQyX0RSSVZFUl9JR05PUkVEX0lOQ09NUEFU
+KSkNCisgICAgICAmJiAoMCA9PSBncnViX3N0cnN0ciAoZW52X29wdGlvbnMsIEVYVDJfRFJJVkVS
+X0VOVk9QVF9JR05PUkVJTkNPTVBBVCkpKQ0KKyAgICBnb3RvIGZhaWw7DQorICAgIA0KKyAgDQog
+ICBkYXRhLT5kaXNrID0gZGlzazsNCiANCiAgIGRhdGEtPmRpcm9wZW4uZGF0YSA9IGRhdGE7DQpA
+QCAtNDA5LDcgKzQ1Myw4IEBADQogICByZXR1cm4gZGF0YTsNCiANCiAgZmFpbDoNCi0gIGdydWJf
+ZXJyb3IgKEdSVUJfRVJSX0JBRF9GUywgIm5vdCBhbiBleHQyIGZpbGVzeXN0ZW0iKTsNCisgIGdy
+dWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GUywgIm5vdCBhbiBleHQyIGZpbGVzeXN0ZW0sIG9yIGlu
+Y29tcGF0aWJsZSINCisgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgImZlYXR1cmVzIGVu
+YWJsZWQgKGV4dGVudHMsIGV0Yy4pIik7DQogICBncnViX2ZyZWUgKGRhdGEpOw0KICAgcmV0dXJu
+IDA7DQogfQ0K
 
->=20
-> > > This looks like a more general problem.  I wonder if we should really=
- address
-> > > it at the filesystem level.  e.g. the filesystem could be perfectly f=
-ine but
-> > > the files in it went corrupt;  if the data you're reading is corrupt,=
- does it
-> > > matter at which point it was corrupted?
-> > It does, if the data on disk is not corrupted and our filesystem driver
-> > reads wrong data because in its "best-effort" trials to read the data i=
-t
-> > forfeits the "specification"-mandated behaviour of aborting on finding
-> > incompatible feature flags. We would be INTRODUCING errors in the data,
-> > instead of just reading erroneous data because of a crash or something
-> > like that.
->=20
-> When the problem is you've read corrupt data, and you have to handle this
-> gracefuly, it doesn't make any difference that it was your fault because
-> you violated a spec, it's still the same problem.
-Fine, then. Let's _not_ worry about automatically trying to read what we
-cannot, violating standards and such. After all, GRUB _is_ better than
-Internet Explorer. It _does_ make a difference because we can avoid it
-being our fault if we just obey the huge warning signs in the
-superblock! If the user specifically requests us to try and read the
-partition even though the superblock tells us not to, then we proceed
-and whatever happens is, at least in part, his fault, even though this
-does not completely exonerate us for not having a completely up-to-date
-filesystem driver.
 
-> > I'm finding this discussion increasingly unproductive
->=20
-> Hey, at least we agree on something :-)
->=20
-As I threatened in my last post, here is the full patch, with the
-incompatible features detection and the user override option, for a
-total of +168 bytes in i386. It works like this (test was on a QEMU VM,
-with GRUB booting from floppy and hda1 being an ext2 part turned ext4):
-	grub> ls (hd0,1)/
-	error: unknown filesystem
-	grub> set ext2_options=3Dignore_incompatible
-	grub> ls (hd0,1)/
-	lost+found/ grub/ Godfather.wav vmlinuz-2.6.24-16-server (&more)
-	grub> linux (hd0,1)/vmlinuz-2.6.24-16-server
-		[Linux-bzImage, setup=3D0x2a00, size=3D0x1e26d8]
-	grub> hexdump (hd0,1)/Godfather.wav
-	(shows 256 bytes of zeros instead of the actual contents)
-Of course, the new file (with extents) was the Godfather tune, while the
-kernel was an old extentless file. Trying to "play" the file crashed
-QEMU (I suspect that meant a triple fault happened in the simulation?)
+--=-QRSsUsjJNi2g1uzvf2bX--
 
-That was it. I will post no more in this thread. Do whatever you please
-with the patch - I'll just request some more people from the GRUB dev
-team to review the thing, instead of the tennis match we've had here
-(and I appreciate all matches, even the ones I lose).
-
---=-yy7YFgu0ubS/N85tHMh+
+--=-j71EYnq+e2EgVS1qEzlW
 Content-Type: application/pgp-signature; name=signature.asc
 Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
 	digitalmente
@@ -215,22 +160,22 @@ Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
 -----BEGIN PGP SIGNATURE-----
 Version: GnuPG v1.4.6 (GNU/Linux)
 
-iQIVAwUASG164KSl+Fbdeo72AQKd3BAAh4jFsLpNCtUPLopm4uX5CY4vH2aBQbmt
-/dAzL4vQykcwMT7SosjfaGUPip8AMbtmvYNe/vEgAPG9qsL+zEJCZBd4u7jMCgcJ
-Kk316RAoslBpOmaLHROQVGwfr5XF+RYdmFuSSkjx33CuFruSeRrY9fqBSmT9+WLx
-26sJgsI7LR4pzbC52cN2xi6rN0alrmCx291tpHsGqi+RSYsa1t1NnC2jGYbQCfEG
-/Nfaqxz1Bglta6T88BjCjuDRAvOTpyNtPNgcmaa7SVwrg9pwEZPSMvF1a6XAG8QA
-kjf94rhAzCFnKv+Xv5g7XwnbWLouTNsqesim2Nw7Smt4kJSVltxS5ddMUIkVGr8n
-V6Qb0+K7PGD76uQSjg+HA84D6eHZFW2Q20N0Vh1+ZP1XALNzC+xYztcu0IYbg+pg
-8AFXm0uPzE4/wZ4FfIXgQVyCwHxiy7jdfiw5U6AEslTAOHaVIoeqpQeN5nuPRIBC
-dBknS5+yz5IAVoK/0vchS86nmH7IuXGvo6nB/YvJp33K9qtM/zD+JQMgQ6xym0Z8
-X1eUVdjCKz75izCTqQvrYGiIQO1SVmIkpzyFYSgrHlv5olcGyTBNOOS060z33tJq
-PwIPT9luztVmxvMUZk36JDF31kZVMpX1ql/w2hUnts6uGGt5HBDtmhZ/sBHDWC0h
-03EiXj6dHlQ=
-=g7zu
+iQIVAwUASG19u6Sl+Fbdeo72AQKkWhAAuRjDeyo1yWsylCGH+iM2Ojq6g6/pUsZG
+3YtdGyN5c3J4OnsxzfGncfa7UIljSTMJfrjVSNiofjXXzc3Ky0eCRZAkBTAgwGer
+aNJT3yR7GafnSBmdBr3FCjwWC/wSHcu4FkcaWC8XyQ1Tc1uG9q/JxWjiz+ZJ96NC
+JS17wX3kobAvxlJ+InG1r9y4KHaOQDfDuDMjlZKLkAMA07TMVdEwxW3mGg4yhV2j
+H5l0hbhS09ZUTx9eibBuR0mPYBZgZc/Qtov4WSg/dH2R0z3+YseKooVERgNGmtbF
+OWfivzKLnMrh5jgEcgOio3UNggQDt+WRYcyYQ96+/N8k8SQn417PuLLpd08Hx5Zo
+aUckegcCz47vr6v9ToZCvu0QRsDpAwrI+NPxFvzr8bCAyo2sAaROaZA4Xw+aEVAY
+SxbrBqEPuAgJJEdTrqfAI2OOy8lzQsS+f+1vRoprYWANVunx5IocbjJ3II4PtgOs
+euVCakpQxDO1D2lTvLpVXRCgekgMvgEMVBK8n4NE9DEPBK0T+VD2NhgSiZpMPsOk
+BU+ktsTtJ5ScHCXiMgJVwErJC7fFToFEsQZAKUXSl4yN7efmAvHJc6xPFrswlgu+
+tgZwdxT51lmCORviW9dytEJrq1XqPbvaG7184vfo5ARYGpK0HCr28Wv2sumcPz9W
+97RT65RfRMI=
+=+JTn
 -----END PGP SIGNATURE-----
 
---=-yy7YFgu0ubS/N85tHMh+--
+--=-j71EYnq+e2EgVS1qEzlW--
 
 
 
