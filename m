@@ -1,45 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KEpZj-00043D-RK
-	for mharc-grub-devel@gnu.org; Fri, 04 Jul 2008 14:00:03 -0400
+	id 1KEq1R-0006Pt-Sn
+	for mharc-grub-devel@gnu.org; Fri, 04 Jul 2008 14:28:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KEpZh-00042E-UQ
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:00:02 -0400
+	id 1KEq1P-0006PO-A3
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:28:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KEpZg-00040K-0v
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:00:01 -0400
-Received: from [199.232.76.173] (port=44492 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KEpZf-000405-Ff
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 13:59:59 -0400
-Received: from ti-out-0910.google.com ([209.85.142.186]:7292)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KEpZe-0001Go-M9
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 13:59:59 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so122267tia.10
-	for <grub-devel@gnu.org>; Fri, 04 Jul 2008 10:59:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:mime-version:content-type;
-	bh=JgGR1HYsR7Ri0lu428Asko7j7Hfz624HuESSGJd4CGc=;
-	b=UsJE1m1yX6YxndDaXPoBNSUTAVHvrT6Qh3D0vFLQltjuymo6faFCN5w4bB9DMl0gdl
-	LKs22ICqyD0eAbnIUEapT3jBZR98p/ojiDFXck2c0BRSfDod2vRq3KTEGuNkYM1WkRJa
-	yfjTQk2Ef8qOgqJlMgK31hQtPn9UeoS9vFFcU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type;
-	b=R7RInYqYLS1y2F9f8fL81FX+JlDnlnain3LDna7w2iJHT4DKXxQtuU8Z23WgckmkA1
-	0f8iClgJ2ufc+gpGVwfiPZRt0ILs63SHGjaAvxeST4LUV8KgEDtSga97e3URSGib5LQx
-	YqRyfFywyhDOadTXE0ifUHoxUm3S9m+R3BAhk=
-Received: by 10.110.10.11 with SMTP id 11mr365587tij.10.1215194396606;
-	Fri, 04 Jul 2008 10:59:56 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 4 Jul 2008 10:59:56 -0700 (PDT)
-Message-ID: <ca0f59980807041059u7fc01857tc225ab1bbd0df5e1@mail.gmail.com>
-Date: Sat, 5 Jul 2008 01:59:56 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_9026_21743529.1215194396603"
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: [PATCH] ext4 extent support
+	id 1KEq1M-0006PC-PT
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:28:37 -0400
+Received: from [199.232.76.173] (port=43155 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KEq1M-0006P9-IA
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:28:36 -0400
+Received: from gateway14.websitewelcome.com ([67.18.82.11]:56694)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KEq1L-0006KG-V2
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:28:36 -0400
+Received: (qmail 15058 invoked from network); 4 Jul 2008 18:35:37 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway14.websitewelcome.com with SMTP; 4 Jul 2008 18:35:37 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:55806
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>)
+	id 1KEq1J-000178-2E; Fri, 04 Jul 2008 13:28:33 -0500
+Date: Fri, 4 Jul 2008 11:28:01 -0700
+From: Colin D Bennett <colin@gibibit.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080704112801.470827ea@gibibit.com>
+In-Reply-To: <878wwi6bqy.fsf@xs4all.nl>
+References: <20080623075438.5861e6d1@gibibit.com>
+	<878wwi6bqy.fsf@xs4all.nl>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/kScJyFxkacnbf5ITrD+jQlY";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: 
+Subject: Re: [RFC] TSC patch v2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,94 +54,636 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jul 2008 18:00:02 -0000
+X-List-Received-Date: Fri, 04 Jul 2008 18:28:39 -0000
 
-------=_Part_9026_21743529.1215194396603
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+--Sig_/kScJyFxkacnbf5ITrD+jQlY
+Content-Type: multipart/mixed; boundary="MP_/jRpWGjq50v14NWv0bWgKO=F"
+
+--MP_/jRpWGjq50v14NWv0bWgKO=F
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
 
-Hi,
+Here is an updated version of the TSC patch.
 
-This patch add support for extents in ext4.
+I addressed the issues in your comments with the exception of
+supporting x86 CPUs that don't have a TSC (386 and 486).
 
--- 
-Bean
+I eliminated the grub_time_init() function and the call to it in
+grub_main() in favor of having grub_machine_init() simply call
+grub_tsc_calibrate().  The i386-pc and i386-efi platforms use the TSC.
 
-------=_Part_9026_21743529.1215194396603
-Content-Type: text/x-diff; name=extent.diff
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fi93b82x0
-Content-Disposition: attachment; filename=extent.diff
+I also changed the grub_millisleep() generic function to use
+grub_get_time_ms() instead of grub_get_rtc() to achieve better
+precision when a higher resolution time function is available.
 
-ZGlmZiAtLWdpdCBhL2ZzL2V4dDIuYyBiL2ZzL2V4dDIuYwppbmRleCAyMmZkMjcyLi4zNTE4ZGNm
-IDEwMDY0NAotLS0gYS9mcy9leHQyLmMKKysrIGIvZnMvZXh0Mi5jCkBAIC04Niw2ICs4Niw4IEBA
-CiAjZGVmaW5lIEVYVDNfSk9VUk5BTF9GTEFHX0RFTEVURUQJNAogI2RlZmluZSBFWFQzX0pPVVJO
-QUxfRkxBR19MQVNUX1RBRwk4CiAKKyNkZWZpbmUgRVhUNF9FWFRFTlRTX0ZMQUcJCTB4ODAwMDAK
-KwogLyogVGhlIGV4dDIgc3VwZXJibG9jay4gICovCiBzdHJ1Y3QgZ3J1Yl9leHQyX3NibG9jawog
-ewpAQCAtMjI2LDYgKzIyOCwzMyBAQCBzdHJ1Y3QgZ3J1Yl9leHQzX2pvdXJuYWxfc2Jsb2NrCiAg
-IGdydWJfdWludDMyX3Qgc3RhcnQ7CiB9OwogCisjZGVmaW5lIEVYVDRfRVhUX01BR0lDCQkweGYz
-MGEKKworc3RydWN0IGdydWJfZXh0NF9leHRlbnRfaGVhZGVyCit7CisgIGdydWJfdWludDE2X3Qg
-bWFnaWM7CisgIGdydWJfdWludDE2X3QgZW50cmllczsKKyAgZ3J1Yl91aW50MTZfdCBtYXg7Cisg
-IGdydWJfdWludDE2X3QgZGVwdGg7CisgIGdydWJfdWludDMyX3QgZ2VuZXJhdGlvbjsKK307CisK
-K3N0cnVjdCBncnViX2V4dDRfZXh0ZW50Cit7CisgIGdydWJfdWludDMyX3QgYmxvY2s7CisgIGdy
-dWJfdWludDE2X3QgbGVuOworICBncnViX3VpbnQxNl90IHN0YXJ0X2hpOworICBncnViX3VpbnQz
-Ml90IHN0YXJ0OworfTsKKworc3RydWN0IGdydWJfZXh0NF9leHRlbnRfaWR4Cit7CisgIGdydWJf
-dWludDMyX3QgYmxvY2s7CisgIGdydWJfdWludDMyX3QgbGVhZjsKKyAgZ3J1Yl91aW50MTZfdCBs
-ZWFmX2hpOworICBncnViX3VpbnQxNl90IHVudXNlZDsKK307CisKIHN0cnVjdCBncnViX2ZzaGVs
-cF9ub2RlCiB7CiAgIHN0cnVjdCBncnViX2V4dDJfZGF0YSAqZGF0YTsKQEAgLTI2Miw2ICsyOTEs
-NDYgQEAgZ3J1Yl9leHQyX2Jsb2NrZ3JvdXAgKHN0cnVjdCBncnViX2V4dDJfZGF0YSAqZGF0YSwg
-aW50IGdyb3VwLAogCQkJIHNpemVvZiAoc3RydWN0IGdydWJfZXh0Ml9ibG9ja19ncm91cCksIChj
-aGFyICopIGJsa2dycCk7CiB9CiAKK3N0YXRpYyBzdHJ1Y3QgZ3J1Yl9leHQ0X2V4dGVudF9oZWFk
-ZXIgKgorZ3J1Yl9leHQ0X2ZpbmRfbGVhZiAoc3RydWN0IGdydWJfZXh0Ml9kYXRhICpkYXRhLAor
-ICAgICAgICAgICAgICAgICAgICAgc3RydWN0IGdydWJfZXh0NF9leHRlbnRfaGVhZGVyICpleHRf
-YmxvY2ssCisgICAgICAgICAgICAgICAgICAgICBncnViX3VpbnQzMl90IGZpbGVibG9jaykKK3sK
-KyAgY2hhciBidWZbRVhUMl9CTE9DS19TSVpFKGRhdGEpXTsKKyAgc3RydWN0IGdydWJfZXh0NF9l
-eHRlbnRfaWR4ICppbmRleDsKKworICB3aGlsZSAoMSkKKyAgICB7CisgICAgICBpbnQgaTsKKyAg
-ICAgIGdydWJfZGlza19hZGRyX3QgYmxvY2s7CisKKyAgICAgIGluZGV4ID0gKHN0cnVjdCBncnVi
-X2V4dDRfZXh0ZW50X2lkeCAqKSAoZXh0X2Jsb2NrICsgMSk7CisKKyAgICAgIGlmIChncnViX2xl
-X3RvX2NwdTE2KGV4dF9ibG9jay0+bWFnaWMpICE9IEVYVDRfRVhUX01BR0lDKQorICAgICAgICBy
-ZXR1cm4gMDsKKworICAgICAgaWYgKGV4dF9ibG9jay0+ZGVwdGggPT0gMCkKKyAgICAgICAgcmV0
-dXJuIGV4dF9ibG9jazsKKworICAgICAgZm9yIChpID0gMDsgaSA8IGdydWJfbGVfdG9fY3B1MTYg
-KGV4dF9ibG9jay0+ZW50cmllcyk7IGkrKykKKyAgICAgICAgeworICAgICAgICAgIGlmIChmaWxl
-YmxvY2sgPCBncnViX2xlX3RvX2NwdTMyKGluZGV4W2ldLmJsb2NrKSkKKyAgICAgICAgICAgIGJy
-ZWFrOworICAgICAgICB9CisKKyAgICAgIGlmIChpID09IDApCisgICAgICAgIHJldHVybiAwOwor
-CisgICAgICBibG9jayA9IGdydWJfbGVfdG9fY3B1MTYgKGluZGV4W2ldLmxlYWZfaGkpOworICAg
-ICAgYmxvY2sgPSAoYmxvY2sgPDwgMzIpICsgZ3J1Yl9sZV90b19jcHUzMiAoaW5kZXhbaV0ubGVh
-Zik7CisgICAgICBpZiAoZ3J1Yl9kaXNrX3JlYWQgKGRhdGEtPmRpc2ssCisgICAgICAgICAgICAg
-ICAgICAgICAgICAgIGJsb2NrIDw8IExPRzJfRVhUMl9CTE9DS19TSVpFIChkYXRhKSwKKyAgICAg
-ICAgICAgICAgICAgICAgICAgICAgMCwgc2l6ZW9mIChidWYpLCBidWYpKQorICAgICAgICByZXR1
-cm4gMDsKKworICAgICAgZXh0X2Jsb2NrID0gKHN0cnVjdCBncnViX2V4dDRfZXh0ZW50X2hlYWRl
-ciAqKSBidWY7CisgICAgfQorfQogCiBzdGF0aWMgZ3J1Yl9kaXNrX2FkZHJfdAogZ3J1Yl9leHQy
-X3JlYWRfYmxvY2sgKGdydWJfZnNoZWxwX25vZGVfdCBub2RlLCBncnViX2Rpc2tfYWRkcl90IGZp
-bGVibG9jaykKQEAgLTI3Miw2ICszNDEsNDEgQEAgZ3J1Yl9leHQyX3JlYWRfYmxvY2sgKGdydWJf
-ZnNoZWxwX25vZGVfdCBub2RlLCBncnViX2Rpc2tfYWRkcl90IGZpbGVibG9jaykKICAgdW5zaWdu
-ZWQgaW50IGJsa3N6ID0gRVhUMl9CTE9DS19TSVpFIChkYXRhKTsKICAgaW50IGxvZzJfYmxrc3og
-PSBMT0cyX0VYVDJfQkxPQ0tfU0laRSAoZGF0YSk7CiAgIAorICBpZiAoaW5vZGUtPmZsYWdzICYg
-RVhUNF9FWFRFTlRTX0ZMQUcpCisgICAgeworICAgICAgc3RydWN0IGdydWJfZXh0NF9leHRlbnRf
-aGVhZGVyICpsZWFmOworICAgICAgc3RydWN0IGdydWJfZXh0NF9leHRlbnQgKmV4dDsKKyAgICAg
-IGludCBpOworCisgICAgICBsZWFmID0gZ3J1Yl9leHQ0X2ZpbmRfbGVhZiAoZGF0YSwKKyAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAoc3RydWN0IGdydWJfZXh0NF9leHRlbnRfaGVh
-ZGVyICopIGlub2RlLT5ibG9ja3MuZGlyX2Jsb2NrcywKKyAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICBmaWxlYmxvY2spOworICAgICAgaWYgKCEgbGVhZikKKyAgICAgICAgeworICAg
-ICAgICAgIGdydWJfZXJyb3IgKEdSVUJfRVJSX0JBRF9GUywgImludmFsaWQgZXh0ZW50Iik7Cisg
-ICAgICAgICAgcmV0dXJuIC0xOworICAgICAgICB9CisKKyAgICAgIGV4dCA9IChzdHJ1Y3QgZ3J1
-Yl9leHQ0X2V4dGVudCAqKSAobGVhZiArIDEpOworICAgICAgZm9yIChpID0gMDsgaSA8IGdydWJf
-bGVfdG9fY3B1MTYgKGxlYWYtPmVudHJpZXMpOyBpKyspCisgICAgICAgIGlmICgoZmlsZWJsb2Nr
-ID49IGdydWJfbGVfdG9fY3B1MzIgKGV4dFtpXS5ibG9jaykpICYmCisgICAgICAgICAgICAoZmls
-ZWJsb2NrIDwgZ3J1Yl9sZV90b19jcHUzMiAoZXh0W2ldLmJsb2NrKSArCisgICAgICAgICAgICAg
-Z3J1Yl9sZV90b19jcHUxNiAoZXh0W2ldLmxlbikpICYmCisgICAgICAgICAgICAoKGdydWJfbGVf
-dG9fY3B1MTYgKGV4dFtpXS5sZW4pID4+IDE1KSA9PSAwKSkKKyAgICAgICAgICB7CisgICAgICAg
-ICAgICBncnViX2Rpc2tfYWRkcl90IHN0YXJ0OworCisgICAgICAgICAgICBzdGFydCA9IGdydWJf
-bGVfdG9fY3B1MTYgKGV4dFtpXS5zdGFydF9oaSk7CisgICAgICAgICAgICBzdGFydCA9IChzdGFy
-dCA8PCAzMikgKyBncnViX2xlX3RvX2NwdTMyIChleHRbaV0uc3RhcnQpOworICAgICAgICAgICAg
-cmV0dXJuIGZpbGVibG9jayAtIGdydWJfbGVfdG9fY3B1MzIgKGV4dFtpXS5ibG9jaykgKyBzdGFy
-dDsKKyAgICAgICAgICB9CisKKworCisgICAgICBncnViX3ByaW50ZiAoIkhIXG4iKTsKKyAgICAg
-IHJldHVybiBncnViX2Vycm9yIChHUlVCX0VSUl9OT1RfSU1QTEVNRU5URURfWUVULAorICAgICAg
-ICAgICAgICAgICAgICAgICAgICJleHQyZnMgZG9lc24ndCBzdXBwb3J0IGV4dGVudHMiKTsKKyAg
-ICB9CiAgIC8qIERpcmVjdCBibG9ja3MuICAqLwogICBpZiAoZmlsZWJsb2NrIDwgSU5ESVJFQ1Rf
-QkxPQ0tTKQogICAgIGJsa25yID0gZ3J1Yl9sZV90b19jcHUzMiAoaW5vZGUtPmJsb2Nrcy5kaXJf
-YmxvY2tzW2ZpbGVibG9ja10pOwo=
-------=_Part_9026_21743529.1215194396603--
+Please take a look at it and give me your comments when you have a
+chance.  Thanks!
+
+Regards,
+Colin
+
+--MP_/jRpWGjq50v14NWv0bWgKO=F
+Content-Type: text/x-patch; name=tsc_2008-07-04.patch
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment; filename=tsc_2008-07-04.patch
+
+=3D=3D=3D modified file 'ChangeLog'
+--- ChangeLog	2008-07-04 02:26:10 +0000
++++ ChangeLog	2008-07-04 18:08:36 +0000
+@@ -1,3 +1,70 @@
++2008-07-04  Colin D Bennett <colin@gibibit.com>
++
++	High resolution timer support.  Implemented for i386 CPU using TSC.
++	Extracted generic grub_millisleep() so it's linked in only as needed.
++	This requires a Pentium compatible CPU; currently the code does not
++	check for this (so it will fail on 386 and 486 machines).
++
++	* conf/i386-efi.rmk: Added TSC high resolution time module, link with
++	generic grub_millisleep() function.
++
++	* conf/i386-pc.rmk: Likewise.
++
++	* conf/sparc64-ieee1275.rmk: Add kern/generic/millisleep.c and
++	kern/generic/get_time_ms.c to kernel, to use generic time functions.
++
++	* conf/powerpc-ieee1275.rmk: Add kern/generic/millisleep.c to kernel,
++	to use generic grub_millisleep() function.
++
++	* conf/i386-linuxbios.rmk: Added kern/generic/get_time_ms.c to the
++	kernel.
++
++	* kern/generic/get_time_ms.c (grub_get_time_ms): New file.  Platform
++	independent implementation of grub_get_time_ms() using the RTC that
++	can be linked into a platform's kernel when it does not implement its
++	own specialized grub_get_time_ms() function.
++
++	* kern/generic/millisleep.c (grub_millisleep): New file.  Extracted
++	from grub_millisleep_generic() in kern/misc.c and renamed.  Changed it
++	to use grub_get_time_ms() instead of grub_get_rtc() for better
++	precision on when high resolution time is available.
++
++	* kern/misc.c (grub_millisleep_generic): Deleted.  Moved to
++	kern/generic/millisleep.c so that it is only included in the kernel
++	image when a platform does not define a specialized version.
++
++	* commands/sleep.c (grub_interruptible_millisleep): Uses
++	grub_get_time_ms() instead of grub_get_rtc() to stay in sync with
++	grub_millisleep() from kern/generic/millisleep.c.
++
++	* include/grub/i386/tsc.h (grub_get_tsc): New file.  Inline function
++	grub_get_tsc() uses x86 RDTSC instruction (available on Pentium+ CPUs)
++	to read the counter value for the TSC.
++	(grub_tsc_calibrate): Declare this function for grub_machine_init().
++
++	* kern/i386/tsc.c (grub_get_time_ms): x86 TSC support providing a high
++	resolution clock.
++	(grub_tsc_calibrate): New function to calibrate the TSC using RTC.
++
++	* include/grub/time.h (grub_get_time_ms): Added grub_get_time_ms()
++	function to return the current time in millseconds since the epoch.
++	This supports higher resolution time than grub_get_rtc() on some
++	platforms such as i386-pc, where the RTC has only about 1/18 s
++	precision but a higher precision timer such as the TSC is available.
++
++	* kern/i386/efi/init.c (grub_millisleep): Deleted.  Don't define
++	grub_millisleep() -- it just called grub_millisleep_generic() but now
++	it is linked to kern/generic/millisleep.c for the implementation.
++
++	* kern/sparc64/ieee1275/init.c (grub_millisleep): Deleted.
++
++	* kern/i386/pc/init.c (grub_machine_init): Call grub_tsc_calibrate().
++	(grub_millisleep): Deleted.
++
++	* kern/ieee1275/init.c (grub_millisleep): Deleted.
++	(grub_get_rtc): Now calls grub_get_time_ms(), which does the real
++	work.
++
+ 2008-07-04  Pavel Roskin  <proski@gnu.org>
+=20
+ 	* kern/i386/linuxbios/init.c (grub_machine_init): Cast addr to
+
+=3D=3D=3D modified file 'commands/sleep.c'
+--- commands/sleep.c	2008-05-16 20:55:29 +0000
++++ commands/sleep.c	2008-07-04 16:55:48 +0000
+@@ -43,15 +43,15 @@
+   grub_printf ("%d    ", n);
+ }
+=20
+-/* Based on grub_millisleep() from kern/misc.c.  */
++/* Based on grub_millisleep() from kern/generic/millisleep.c.  */
+ static int
+ grub_interruptible_millisleep (grub_uint32_t ms)
+ {
+-  grub_uint32_t end_at;
+- =20
+-  end_at =3D grub_get_rtc () + grub_div_roundup (ms * GRUB_TICKS_PER_SECON=
+D, 1000);
+- =20
+-  while (grub_get_rtc () < end_at)
++  grub_uint64_t start;
++
++  start =3D grub_get_time_ms ();
++
++  while (grub_get_time_ms () - start < ms)
+     if (grub_checkkey () >=3D 0 &&
+ 	GRUB_TERM_ASCII_CHAR (grub_getkey ()) =3D=3D GRUB_TERM_ESC)
+       return 1;
+
+=3D=3D=3D modified file 'conf/i386-efi.rmk'
+--- conf/i386-efi.rmk	2008-06-19 04:14:16 +0000
++++ conf/i386-efi.rmk	2008-07-03 04:19:16 +0000
+@@ -84,7 +84,9 @@
+ 	kern/misc.c kern/mm.c kern/loader.c kern/rescue.c kern/term.c \
+ 	kern/i386/dl.c kern/i386/efi/init.c kern/parser.c kern/partition.c \
+ 	kern/env.c symlist.c kern/efi/efi.c kern/efi/init.c kern/efi/mm.c \
+-	term/efi/console.c disk/efi/efidisk.c
++	term/efi/console.c disk/efi/efidisk.c \
++	kern/i386/tsc.c \
++	kern/generic/millisleep.c
+ kernel_mod_HEADERS =3D arg.h boot.h cache.h device.h disk.h dl.h elf.h elf=
+load.h \
+ 	env.h err.h file.h fs.h kernel.h loader.h misc.h mm.h net.h parser.h \
+ 	partition.h pc_partition.h rescue.h symbol.h term.h time.h types.h \
+
+=3D=3D=3D modified file 'conf/i386-linuxbios.rmk'
+--- conf/i386-linuxbios.rmk	2008-06-19 04:14:16 +0000
++++ conf/i386-linuxbios.rmk	2008-07-04 16:55:48 +0000
+@@ -18,6 +18,7 @@
+ 	kern/misc.c kern/mm.c kern/loader.c kern/rescue.c kern/term.c \
+ 	kern/i386/dl.c kern/parser.c kern/partition.c \
+ 	kern/env.c \
++	kern/generic/get_time_ms.c \
+ 	term/i386/pc/console.c \
+ 	term/i386/pc/at_keyboard.c term/i386/pc/vga_text.c \
+ 	symlist.c
+
+=3D=3D=3D modified file 'conf/i386-pc.rmk'
+--- conf/i386-pc.rmk	2008-06-19 04:14:16 +0000
++++ conf/i386-pc.rmk	2008-07-03 04:19:16 +0000
+@@ -43,6 +43,8 @@
+ 	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c \
+ 	kern/misc.c kern/mm.c kern/loader.c kern/rescue.c kern/term.c \
+ 	kern/i386/dl.c kern/i386/pc/init.c kern/parser.c kern/partition.c \
++	kern/i386/tsc.c \
++	kern/generic/millisleep.c \
+ 	kern/env.c \
+ 	term/i386/pc/console.c \
+ 	symlist.c
+
+=3D=3D=3D modified file 'conf/powerpc-ieee1275.rmk'
+--- conf/powerpc-ieee1275.rmk	2008-06-19 04:14:16 +0000
++++ conf/powerpc-ieee1275.rmk	2008-07-03 04:19:16 +0000
+@@ -85,6 +85,7 @@
+ 	kern/ieee1275/init.c term/ieee1275/ofconsole.c 		\
+ 	kern/ieee1275/openfw.c disk/ieee1275/ofdisk.c 		\
+ 	kern/parser.c kern/partition.c kern/env.c kern/powerpc/dl.c 	\
++	kern/generic/millisleep.c                                       \
+ 	symlist.c kern/powerpc/cache.S
+ kernel_elf_HEADERS =3D grub/powerpc/ieee1275/ieee1275.h
+ kernel_elf_CFLAGS =3D $(COMMON_CFLAGS)
+
+=3D=3D=3D modified file 'conf/sparc64-ieee1275.rmk'
+--- conf/sparc64-ieee1275.rmk	2008-06-19 00:04:59 +0000
++++ conf/sparc64-ieee1275.rmk	2008-07-03 04:19:16 +0000
+@@ -73,6 +73,7 @@
+ 	kern/rescue.c kern/term.c term/ieee1275/ofconsole.c \
+ 	kern/sparc64/ieee1275/openfw.c disk/ieee1275/ofdisk.c \
+ 	kern/partition.c kern/env.c kern/sparc64/dl.c symlist.c \
++	kern/generic/millisleep.c kern/generic/get_time_ms.c \
+ 	kern/sparc64/cache.S kern/parser.c
+ kernel_elf_HEADERS =3D grub/sparc64/ieee1275/ieee1275.h
+ kernel_elf_CFLAGS =3D $(COMMON_CFLAGS)
+
+=3D=3D=3D added file 'include/grub/i386/tsc.h'
+--- include/grub/i386/tsc.h	1970-01-01 00:00:00 +0000
++++ include/grub/i386/tsc.h	2008-07-04 17:55:21 +0000
+@@ -0,0 +1,43 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2008  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef KERNEL_CPU_TSC_HEADER
++#define KERNEL_CPU_TSC_HEADER	1
++
++#include <grub/types.h>
++
++/* Read the TSC value, which increments with each CPU clock cycle. */
++static __inline grub_uint64_t
++grub_get_tsc (void)
++{
++  grub_uint32_t lo, hi;
++
++  /* The CPUID instruction is a 'serializing' instruction, and
++     avoids out-of-order execution of the RDTSC instruction. */
++  __asm__ __volatile__ ("xorl %%eax, %%eax\n\t"
++                        "cpuid":::"%rax", "%rbx", "%rcx", "%rdx");
++  /* Read TSC value.  We cannot use "=3DA", since this would use
++     %rax on x86_64. */
++  __asm__ __volatile__ ("rdtsc":"=3Da" (lo), "=3Dd" (hi));
++
++  return (((grub_uint64_t) hi) << 32) | lo;
++}
++
++void grub_tsc_calibrate (void);
++
++#endif /* ! KERNEL_CPU_TSC_HEADER */
+
+=3D=3D=3D modified file 'include/grub/time.h'
+--- include/grub/time.h	2007-10-22 19:02:16 +0000
++++ include/grub/time.h	2008-07-03 04:19:16 +0000
+@@ -1,6 +1,6 @@
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2007  Free Software Foundation, Inc.
++ *  Copyright (C) 2007, 2008  Free Software Foundation, Inc.
+  *
+  *  GRUB is free software: you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -19,12 +19,13 @@
+ #ifndef KERNEL_TIME_HEADER
+ #define KERNEL_TIME_HEADER	1
+=20
++#include <grub/types.h>
+ #include <grub/symbol.h>
+ #include <grub/machine/time.h>
+ #include <grub/cpu/time.h>
+=20
+ void EXPORT_FUNC(grub_millisleep) (grub_uint32_t ms);
+-void EXPORT_FUNC(grub_millisleep_generic) (grub_uint32_t ms);
++grub_uint64_t EXPORT_FUNC(grub_get_time_ms) (void);
+=20
+ static __inline void
+ grub_sleep (grub_uint32_t s)
+
+=3D=3D=3D added directory 'kern/generic'
+=3D=3D=3D added file 'kern/generic/get_time_ms.c'
+--- kern/generic/get_time_ms.c	1970-01-01 00:00:00 +0000
++++ kern/generic/get_time_ms.c	2008-07-04 16:55:48 +0000
+@@ -0,0 +1,37 @@
++/* get_time_ms.c - generic time implementation -- using platform RTC.
++ * The generic implementation of these functions can be used for architect=
+ures
++ * or platforms that do not have a more specialized implementation. */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2008  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/time.h>
++#include <grub/misc.h>
++
++/* Calculate the time in milliseconds since the epoch based on the RTC. */
++grub_uint64_t
++grub_get_time_ms (void)
++{
++  /* By dimensional analysis:=20
++   =20
++      1000 ms   N rtc ticks       1 s
++      ------- * ----------- * ----------- =3D 1000*N/T ms
++        1 s          1        T rtc ticks
++   */
++  grub_uint64_t ticks_ms_per_sec =3D ((grub_uint64_t) 1000) * grub_get_rtc=
+ ();
++  return grub_divmod64 (ticks_ms_per_sec, GRUB_TICKS_PER_SECOND, 0);
++}
+
+=3D=3D=3D added file 'kern/generic/millisleep.c'
+--- kern/generic/millisleep.c	1970-01-01 00:00:00 +0000
++++ kern/generic/millisleep.c	2008-07-04 16:55:48 +0000
+@@ -0,0 +1,39 @@
++/* millisleep.c - generic millisleep function.
++ * The generic implementation of these functions can be used for architect=
+ures
++ * or platforms that do not have a more specialized implementation. */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 1999,2000,2001,2002,2003,2004,2005,2006,2007,2008  Free =
+Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/misc.h>
++#include <grub/time.h>
++
++void
++grub_millisleep (grub_uint32_t ms)
++{
++  grub_uint64_t start;
++
++  start =3D grub_get_time_ms ();
++
++  /* Instead of setting an end time and looping while the current time is=
+=20
++     less than that, comparing the elapsed sleep time with the desired sle=
+ep
++     time handles the (unlikely!) case that the timer would wrap around=20
++     during the sleep. */
++
++  while (grub_get_time_ms () - start < ms)
++    grub_cpu_idle ();
++}
+
+=3D=3D=3D modified file 'kern/i386/efi/init.c'
+--- kern/i386/efi/init.c	2007-10-22 18:59:33 +0000
++++ kern/i386/efi/init.c	2008-07-04 17:55:21 +0000
+@@ -25,18 +25,13 @@
+ #include <grub/cache.h>
+ #include <grub/kernel.h>
+ #include <grub/efi/efi.h>
+-#include <grub/time.h>
+-
+-void
+-grub_millisleep (grub_uint32_t ms)
+-{
+-  grub_millisleep_generic (ms);
+-}
++#include <grub/cpu/tsc.h>
+=20
+ void
+ grub_machine_init (void)
+ {
+   grub_efi_init ();
++  grub_tsc_calibrate ();
+ }
+=20
+ void
+
+=3D=3D=3D modified file 'kern/i386/pc/init.c'
+--- kern/i386/pc/init.c	2008-06-15 17:21:16 +0000
++++ kern/i386/pc/init.c	2008-07-04 18:03:26 +0000
+@@ -30,6 +30,7 @@
+ #include <grub/env.h>
+ #include <grub/cache.h>
+ #include <grub/time.h>
++#include <grub/cpu/tsc.h>
+=20
+ struct mem_region
+ {
+@@ -46,12 +47,6 @@
+ grub_size_t grub_os_area_size;
+ grub_size_t grub_lower_mem, grub_upper_mem;
+=20
+-void
+-grub_millisleep (grub_uint32_t ms)
+-{
+-  grub_millisleep_generic (ms);
+-}
+-
+ void=20
+ grub_arch_sync_caches (void *address __attribute__ ((unused)),
+ 		       grub_size_t len __attribute__ ((unused)))
+@@ -231,6 +226,8 @@
+  =20
+   if (! grub_os_area_addr)
+     grub_fatal ("no upper memory");
++
++  grub_tsc_calibrate ();
+ }
+=20
+ void
+
+=3D=3D=3D added file 'kern/i386/tsc.c'
+--- kern/i386/tsc.c	1970-01-01 00:00:00 +0000
++++ kern/i386/tsc.c	2008-07-04 17:55:21 +0000
+@@ -0,0 +1,89 @@
++/* kern/i386/tsc.c - x86 TSC time source implementation
++ * Requires Pentium or better x86 CPU that supports the RDTSC instruction.
++ * This module uses the RTC (via grub_get_rtc()) to calibrate the TSC to=20
++ * real time.
++ *
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2008  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/types.h>
++#include <grub/time.h>
++#include <grub/misc.h>
++#include <grub/i386/tsc.h>
++
++/* Calibrated reference for TSC=3D0.  This defines the time since the epoc=
+h in=20
++   milliseconds that TSC=3D0 refers to. */
++static grub_uint64_t tsc_boot_time;
++
++/* Calibrated TSC rate.  (In TSC ticks per millisecond.) */
++static grub_uint64_t tsc_ticks_per_ms;
++
++
++/* Declared in <grub/time.h>. */
++grub_uint64_t
++grub_get_time_ms (void)
++{
++  return tsc_boot_time + grub_divmod64 (grub_get_tsc (), tsc_ticks_per_ms,=
+ 0);
++}
++
++
++/* How many RTC ticks to use for calibration loop. (>=3D 1) */
++#define CALIBRATION_TICKS 2
++
++/* Calibrate the TSC based on the RTC.  */
++void
++grub_tsc_calibrate (void)
++{
++  /* First calbrate the TSC rate (relative, not absolute time). */
++  grub_uint64_t start_tsc;
++  grub_uint64_t end_tsc;
++  grub_uint32_t initial_tick;
++  grub_uint32_t start_tick;
++  grub_uint32_t end_tick;
++
++  /* Wait for the start of the next tick;
++     we'll base out timing off this edge. */
++  initial_tick =3D grub_get_rtc ();
++  do
++    {
++      start_tick =3D grub_get_rtc ();
++    }
++  while (start_tick =3D=3D initial_tick);
++  start_tsc =3D grub_get_tsc ();
++
++  /* Wait for the start of the next tick.  This will
++     be the end of the 1-tick period. */
++  do
++    {
++      end_tick =3D grub_get_rtc ();
++    }
++  while (end_tick - start_tick < CALIBRATION_TICKS);
++  end_tsc =3D grub_get_tsc ();
++
++  tsc_ticks_per_ms =3D
++    grub_divmod64 (grub_divmod64
++                   (end_tsc - start_tsc, end_tick - start_tick, 0)
++                   * GRUB_TICKS_PER_SECOND, 1000, 0);
++
++  /* Reference the TSC zero (boot time) to the epoch to=20
++     get an absolute real time reference. */
++  grub_uint64_t ms_since_boot =3D grub_divmod64 (end_tsc, tsc_ticks_per_ms=
+, 0);
++  grub_uint64_t mstime_now =3D grub_divmod64 ((grub_uint64_t) 1000 * end_t=
+ick,
++                                            GRUB_TICKS_PER_SECOND,
++                                            0);
++  tsc_boot_time =3D mstime_now - ms_since_boot;
++}
+
+=3D=3D=3D modified file 'kern/ieee1275/init.c'
+--- kern/ieee1275/init.c	2008-07-04 02:01:55 +0000
++++ kern/ieee1275/init.c	2008-07-04 18:06:56 +0000
+@@ -47,12 +47,6 @@
+ extern char _end[];
+=20
+ void
+-grub_millisleep (grub_uint32_t ms)
+-{
+-  grub_millisleep_generic (ms);
+-}
+-
+-void
+ grub_exit (void)
+ {
+   grub_ieee1275_exit ();
+@@ -260,8 +254,8 @@
+   grub_console_fini ();
+ }
+=20
+-grub_uint32_t
+-grub_get_rtc (void)
++grub_uint64_t
++grub_get_time_ms (void)
+ {
+   grub_uint32_t msecs =3D 0;
+=20
+@@ -270,6 +264,12 @@
+   return msecs;
+ }
+=20
++grub_uint32_t
++grub_get_rtc (void)
++{
++  return grub_get_time_ms ();
++}
++
+ grub_addr_t
+ grub_arch_modules_addr (void)
+ {
+
+=3D=3D=3D modified file 'kern/misc.c'
+--- kern/misc.c	2008-06-15 23:42:48 +0000
++++ kern/misc.c	2008-07-04 18:03:26 +0000
+@@ -23,7 +23,6 @@
+ #include <stdarg.h>
+ #include <grub/term.h>
+ #include <grub/env.h>
+-#include <grub/time.h>
+=20
+ void *
+ grub_memmove (void *dest, const void *src, grub_size_t n)
+@@ -1018,17 +1017,6 @@
+   return p - dest;
+ }
+=20
+-void
+-grub_millisleep_generic (grub_uint32_t ms)
+-{
+-  grub_uint32_t end_at;
+-
+-  end_at =3D grub_get_rtc () + grub_div_roundup (ms * GRUB_TICKS_PER_SECON=
+D, 1000);
+-
+-  while (grub_get_rtc () < end_at)
+-    grub_cpu_idle ();
+-}
+-
+ /* Abort GRUB. This function does not return.  */
+ void
+ grub_abort (void)
+
+=3D=3D=3D modified file 'kern/sparc64/ieee1275/init.c'
+--- kern/sparc64/ieee1275/init.c	2007-10-22 18:59:33 +0000
++++ kern/sparc64/ieee1275/init.c	2008-07-04 17:55:21 +0000
+@@ -66,12 +66,6 @@
+   /* Never reached.  */
+ }
+=20
+-void
+-grub_millisleep (grub_uint32_t ms)
+-{
+-  grub_millisleep_generic (ms);
+-}
+-
+ int
+ grub_ieee1275_test_flag (enum grub_ieee1275_flag flag)
+ {
+
+
+--MP_/jRpWGjq50v14NWv0bWgKO=F--
+
+--Sig_/kScJyFxkacnbf5ITrD+jQlY
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
+
+iEYEARECAAYFAkhua7cACgkQokx8fzcGbYe9bACggWRZecxohOkajDnXThXEshVb
+vXcAnAwJqUVlMsirbHsCz865fxTarMcA
+=V003
+-----END PGP SIGNATURE-----
+
+--Sig_/kScJyFxkacnbf5ITrD+jQlY--
 
 
