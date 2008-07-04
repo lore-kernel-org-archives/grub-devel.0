@@ -1,52 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KEqJg-0004bc-AZ
-	for mharc-grub-devel@gnu.org; Fri, 04 Jul 2008 14:47:32 -0400
+	id 1KEqTv-0007SG-Hz
+	for mharc-grub-devel@gnu.org; Fri, 04 Jul 2008 14:58:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KEqJe-0004Zf-D8
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:47:30 -0400
+	id 1KEqTt-0007R2-Ew
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:58:05 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KEqJc-0004Xz-UJ
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:47:30 -0400
-Received: from [199.232.76.173] (port=51744 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KEqJc-0004Xs-QU
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:47:28 -0400
-Received: from ti-out-0910.google.com ([209.85.142.184]:11202)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KEqJc-0000f7-ID
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:47:28 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so124294tia.10
-	for <grub-devel@gnu.org>; Fri, 04 Jul 2008 11:47:25 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=RoVYUaqrBiZkYhciLUP/RV83YKl8s07GHEgpKHGO8GQ=;
-	b=xeKFPWiWy0R0vqiYnGA/SrUO5ymhylOcOnnOYes0d7absBkrxJxwaRiFYvwAwyOHYC
-	kVKYP3w9+LUO/ogYpDepVPcAN30DVmsLKOqg40uXxwpNmRWlQ1SH73SONfHpTuHRVrRb
-	twBPF48aNp/0fNTO/5cN3v6wpzmQyGbuOe2c8=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=p6fYge/c9jzQV4zmmCp5sssvMEH4H8heU5M0S3oM63cQKkPUHXc3KZ6DQr0IarLzdk
-	gf1xl8LIpD7nxiYpwhN20ZgdeAFpX1y/QgLaNjJKCqfd+emUyjbzj/ec1olK85Q2yKEm
-	E+cKchNv7MnRvC22mpseODLV8QejT0mjUR+tE=
-Received: by 10.110.95.15 with SMTP id s15mr385110tib.45.1215197245172;
-	Fri, 04 Jul 2008 11:47:25 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 4 Jul 2008 11:47:25 -0700 (PDT)
-Message-ID: <ca0f59980807041147u645e60c3ia178ff144365b7f0@mail.gmail.com>
-Date: Sat, 5 Jul 2008 02:47:25 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080704183902.GA32625@thorin>
+	id 1KEqTs-0007Qq-1l
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:58:04 -0400
+Received: from [199.232.76.173] (port=45587 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KEqTr-0007Qn-SO
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:58:03 -0400
+Received: from aybabtu.com ([69.60.117.155]:60878)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KEqTr-00024D-I2
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 14:58:03 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KEqPo-0002Pn-MY
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 20:53:53 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KEqTD-0000Gc-48
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 20:57:23 +0200
+Date: Fri, 4 Jul 2008 20:57:23 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080704185723.GB32625@thorin>
+References: <20080701204816.GA31206@thorin>
+	<1214954927.9353.91.camel@localhost>
+	<20080702142245.GA21064@thorin>
+	<1215027160.9353.125.camel@localhost>
+	<20080703140211.GA19341@thorin>
+	<1215104875.8123.23.camel@localhost> <20080704000829.GE4074@thorin>
+	<1215135163.26019.44.camel@localhost>
+	<20080704142125.GC2663@thorin>
+	<1215182702.26019.130.camel@localhost>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-References: <ca0f59980807041059u7fc01857tc225ab1bbd0df5e1@mail.gmail.com>
-	<20080704183902.GA32625@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] ext4 extent support
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1215182702.26019.130.camel@localhost>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: grub-probe detects ext4 wronly as ext2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,24 +59,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jul 2008 18:47:30 -0000
+X-List-Received-Date: Fri, 04 Jul 2008 18:58:06 -0000
 
-On Sat, Jul 5, 2008 at 2:39 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sat, Jul 05, 2008 at 01:59:56AM +0800, Bean wrote:
->> Hi,
->>
->> This patch add support for extents in ext4.
->
-> Nice..  how big is the size increase?  I wonder if it would make sense to
-> to split it in a separate module using a hook or a build system hack.
->
-> Or maybe this is overkill..
+On Fri, Jul 04, 2008 at 04:45:02PM +0200, Javier Martín wrote:
+> 
+> By the way, I'm already using SVN (and thus svn diff) for this patch. Is
+> that right? Was the migration completed already?
 
-Hi,
+Yep.
 
-There is not much code, I think it's not necessary to split it.
+> +/* Superblock filesystem feature flags (RW compatible) */
+> +#define EXT2_FEATURE_COMPAT_DIR_PREALLOC	0x0001
+> +#define EXT2_FEATURE_COMPAT_IMAGIC_INODES	0x0002
+> +#define EXT3_FEATURE_COMPAT_HAS_JOURNAL		0x0004
+> +#define EXT2_FEATURE_COMPAT_EXT_ATTR		0x0008
+> +#define EXT2_FEATURE_COMPAT_RESIZE_INODE	0x0010
+> +#define EXT2_FEATURE_COMPAT_DIR_INDEX		0x0020
+> +/* Superblock filesystem feature flags (RO compatible) */
+> +#define EXT2_FEATURE_RO_COMPAT_SPARSE_SUPER	0x0001
+> +#define EXT2_FEATURE_RO_COMPAT_LARGE_FILE	0x0002
+> +#define EXT2_FEATURE_RO_COMPAT_BTREE_DIR	0x0004
+> +#define EXT4_FEATURE_RO_COMPAT_GDT_CSUM		0x0010
+> +#define EXT4_FEATURE_RO_COMPAT_DIR_NLINK	0x0020
+> +#define EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE	0x0040
+> +/* Superblock filesystem feature flags (back-incompatible) */
+> +#define EXT2_FEATURE_INCOMPAT_COMPRESSION	0x0001
+> +#define EXT2_FEATURE_INCOMPAT_FILETYPE		0x0002
+> +#define EXT3_FEATURE_INCOMPAT_RECOVER		0x0004 /* Needs recovery */
+> +#define EXT3_FEATURE_INCOMPAT_JOURNAL_DEV	0x0008 /* Journal device */
+> +#define EXT2_FEATURE_INCOMPAT_META_BG		0x0010
+> +#define EXT4_FEATURE_INCOMPAT_EXTENTS		0x0040 /* extents support */
+> +#define EXT4_FEATURE_INCOMPAT_64BIT		0x0080
+> +#define EXT4_FEATURE_INCOMPAT_FLEX_BG		0x0200
+
+I'd suggest making the "RW compatible" etc notes a bit more ellaborate to make
+it clear what they mean (I'm confused myself).
+ 
+> +/* The set of back-incompatible features this driver DOES support. Add (OR)
+> + * flags here as the related features are implemented into the driver */
+> +#define EXT2_DRIVER_SUPPORTED_INCOMPAT ( EXT2_FEATURE_INCOMPAT_FILETYPE )
+
+I suppose we'll want to have EXT4_FEATURE_INCOMPAT_EXTENTS here, now that it's
+been implemented (Bean just sent a patch, which will probably be merged first).
+
+> +/* The set of back-incompatible features this driver DOES NOT support but are
+> + * ignored for some hackish reason. Flags here should be here _temporarily_!
+> + * Remember that INCOMPAT_* features are so for a reason! */
+> +#define EXT2_DRIVER_IGNORED_INCOMPAT ( EXT3_FEATURE_INCOMPAT_RECOVER )
+
+Instead of this can we have an explanation of what EXT3_FEATURE_INCOMPAT_RECOVER
+is doing here?  I think the reason was that our code for this feature wasn't
+as mature as it should be, and it appears that not handling it brings better
+results in the short term.
+
+Maybe Pavel can ellaborate more, I think it was him who brought up this point.
+
+> +  /* Check the FS doesn't have feature bits enabled that we don't support. */
+> +  if (grub_le_to_cpu32 (data->sblock.feature_incompat)
+> +        & ~(EXT2_DRIVER_SUPPORTED_INCOMPAT | EXT2_DRIVER_IGNORED_INCOMPAT))
+> +    goto fail;
+> [...]
+>   fail:
+> -  grub_error (GRUB_ERR_BAD_FS, "not an ext2 filesystem");
+> +  grub_error (GRUB_ERR_BAD_FS, "not an ext2 filesystem, or incompatible"
+> +                               "features enabled");
+
+Since we know which one applies, why not tell grub_error about it?  We could
+leave the "not an ext2 filesystem" call unmodified and add another one for
+this particular error.
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
