@@ -1,53 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KFGeq-0001bT-BO
-	for mharc-grub-devel@gnu.org; Sat, 05 Jul 2008 18:55:08 -0400
+	id 1KFGm8-0004r1-D1
+	for mharc-grub-devel@gnu.org; Sat, 05 Jul 2008 19:02:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KFGeo-0001ZP-7Q
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 18:55:06 -0400
+	id 1KFGm6-0004qq-1E
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 19:02:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KFGem-0001X6-93
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 18:55:05 -0400
-Received: from [199.232.76.173] (port=59843 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KFGem-0001Wv-2o
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 18:55:04 -0400
-Received: from nf-out-0910.google.com ([64.233.182.185]:2671)
+	id 1KFGm3-0004qe-NT
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 19:02:36 -0400
+Received: from [199.232.76.173] (port=51127 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KFGm3-0004qb-HY
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 19:02:35 -0400
+Received: from mta11.charter.net ([216.33.127.80]:56315)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KFGel-0002Te-Mw
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 18:55:03 -0400
-Received: by nf-out-0910.google.com with SMTP id c7so451195nfi.26
-	for <grub-devel@gnu.org>; Sat, 05 Jul 2008 15:55:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=dfysGYveoM4j3OheM1s/q2wtz4cArZfBxZ2bZfoqfTc=;
-	b=vNPyQUOyTehob7HyXBX95H4bG+jWot6NnldLdxB60gDZGzZ15LhUpCEtrbfWlhgJN1
-	IPzHweajmzsaCrbxGBQM7AufpVZATGlnPEeFOMlgX++XQb5qr3GGeqil6SEaJ7B7F8cA
-	SHPpCLIeML6qveRDrm4vbyG2joJJkzsfOnUwQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=OwgG1S1+F0P/Tij53ucyKMTSKLCIMXf9zCQvWAxlXFRV7TquVJMu9iOeho3PrUbJ5F
-	GcSQPlU4705nG+pdKzRmbw7T4dIAU88SuJRh+qnZALbSSHC5dTxEr4XLNV1vIAELaVBi
-	5hAk1FkfROawF2xnTXpTdWKXqywlopzNEfxpM=
-Received: by 10.210.89.4 with SMTP id m4mr1622913ebb.120.1215298501646;
-	Sat, 05 Jul 2008 15:55:01 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id i6sm3287394gve.4.2008.07.05.15.54.59
-	(version=SSLv3 cipher=RC4-MD5); Sat, 05 Jul 2008 15:55:00 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KFGm3-0003SB-4e
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 19:02:35 -0400
+Received: from aarprv06.charter.net ([10.20.200.76]) by mta11.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080705230230.HGLF2622.mta11.charter.net@aarprv06.charter.net>
+	for <grub-devel@gnu.org>; Sat, 5 Jul 2008 19:02:30 -0400
+Received: from [192.168.0.104] (really [71.10.234.12])
+	by aarprv06.charter.net with ESMTP
+	id <20080705230230.RVCI3194.aarprv06.charter.net@[192.168.0.104]>
+	for <grub-devel@gnu.org>; Sat, 5 Jul 2008 19:02:30 -0400
+Message-ID: <486FFD84.5000607@isaac.cedarswampstudios.org>
+Date: Sat, 05 Jul 2008 19:02:28 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1215293427.17114.2.camel@dv>
-References: <1215264476.26019.160.camel@localhost>
-	<1215293427.17114.2.camel@dv>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-NTv2TGkw4wHckF1Q5MQV"
-Date: Sun, 06 Jul 2008 00:54:58 +0200
-Message-Id: <1215298499.26019.192.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Endianness macros capitalization
+References: <ca0f59980806201004w5dbd072n7032dbb16d89cf2@mail.gmail.com>	<48612762.1090808@isaac.cedarswampstudios.org>	<ca0f59980806241011p29238a9q5ea4a05c2f2a9467@mail.gmail.com>	<48616E3E.5010508@isaac.cedarswampstudios.org>	<ca0f59980806242349j376650a9h29920c2aed41b92f@mail.gmail.com>	<48623F1B.4090801@isaac.cedarswampstudios.org>	<ca0f59980806250654g5a19ecf7r21f0f3d4441ff3b6@mail.gmail.com>	<486617C1.3040705@isaac.cedarswampstudios.org>	<ca0f59980806280455u3fb0afe9s40bc502339c21f89@mail.gmail.com>	<486820D7.2030404@isaac.cedarswampstudios.org>
+	<ca0f59980806292205r7e7a000bs35c014e866471d92@mail.gmail.com>
+In-Reply-To: <ca0f59980806292205r7e7a000bs35c014e866471d92@mail.gmail.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
+Subject: Re: [PATCH] New x86_64 EFI patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,62 +48,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Jul 2008 22:55:07 -0000
+X-List-Received-Date: Sat, 05 Jul 2008 23:02:38 -0000
 
+Bean wrote:
+> Hi,
+> 
+> Perhaps you can also try the binary version at:
+> 
+> http://grub4dos.sourceforge.net/grub2/grub.efi.1
+> 
+> A friend of mine have tested in in 32-bit EFI firmware, there is no
+> problem for him.
 
---=-NTv2TGkw4wHckF1Q5MQV
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+It confuses me!  I could boot it from refit as EFI.  Then it claimed to 
+be GRUB 0.97.  The "help" looked slightly different that what I was 
+familiar with (but I've never used grub1 so I don't know...); and 
+`reboot` worked.  I didn't test more yet.. should I?
 
-El s=C3=A1b, 05-07-2008 a las 17:30 -0400, Pavel Roskin escribi=C3=B3:
-> They probably should be functions.  We may want to sparse annotate GRUB
-> one day, and then inline functions in the only way to go.
-Hmm... you mean changing this
-
-#define grub_swap_bytes16(x)	\
-({ \
-   grub_uint16_t _x =3D (x); \
-   (grub_uint16_t) ((_x << 8) | (_x >> 8)); \
-})
-
-...for this
-
-inline grub_uint16_t grub_swap_bytes16(uint16_t x)
-{
-  return (x << 8) | (x >> 8);
-}
-
-and such? The pro is that we get rid of the ugly hack in the macro
-version that ensures single evaluation, but a con is that we cannot
-_force_ any random compiler to inline anything, so we might end up with
-gross numbers of function calls.
-
-By the way, what is "sparse annotate"?
-
---=-NTv2TGkw4wHckF1Q5MQV
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iQIVAwUASG/7wqSl+Fbdeo72AQKBjw/8CZUmbtOhaG2GAnt6FByIN4NwQN/6O6eb
-WFgYj5pZHbRQBN35SOZeIrrqXxqTJ6h87Wj8VC2k+2AAArQfiTiBji/dFax2ZLe7
-ThgfM3jNuCqPBT61Gp1eStxFHF4VBUm3b7UKGNDBNC3kjDw2Y8bg9AfeP6EU0sfA
-epiZCfbtLwy4X9eJuh/4m0MjaXcjrUioW0OHxPntx5bb7VPz5FLt8h+4OSq8j9cW
-Mg99iznr0fo3fi6k+ldZU+ooLEm2eUqLLYF+OdOHsssix//fd0DlTzLEQJ6D1fvX
-Rq2HGXaPwnaUF2Zxmfg9msxmqMSDrUkvoLX9q8xcVFNY0hzztmeUdo/1yvO7JLSj
-+EbX0MaB8XEwnC0+0xDZXFVX0H98+jImcVl1iZLtRzp6LJ5UgwF0pbz/Aniggdo7
-ywF5sLj2mYxMjqnWYmuuolFhELSnQF/maFchctEj6He5pQOWheke0LJVOevrzjkW
-mLeXTKrBptIoyR0ztUDEdmSLKjanoaMs1aLFHnsnfe5h3iYjylNjCKUQNJvmz3/2
-+sW2X3NQ7cA4BsaaLWYWX+hV8qZoL/FKyqn/VYcCxDFcSbLVbJy27RH82K4XXK75
-WEgP0mnMlIZyk3xSB3WaFcGn6Ougb1DGbunv5W0nzpki7ue9/yKzoyqBQ5T7wcO7
-kDFwmHLZaXI=
-=mM33
------END PGP SIGNATURE-----
-
---=-NTv2TGkw4wHckF1Q5MQV--
-
+-Isaac
 
 
