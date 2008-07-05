@@ -1,59 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KFAdF-0006O5-3t
-	for mharc-grub-devel@gnu.org; Sat, 05 Jul 2008 12:29:05 -0400
+	id 1KFAgv-0008WV-R3
+	for mharc-grub-devel@gnu.org; Sat, 05 Jul 2008 12:32:53 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KFAdD-0006Mn-3K
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 12:29:03 -0400
+	id 1KFAgu-0008Ux-FS
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 12:32:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KFAdB-0006Lv-Fh
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 12:29:02 -0400
-Received: from [199.232.76.173] (port=33843 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KFAdB-0006Lq-4T
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 12:29:01 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:22175)
+	id 1KFAgt-0008U3-EQ
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 12:32:51 -0400
+Received: from [199.232.76.173] (port=34125 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KFAgt-0008Tz-99
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 12:32:51 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:22242)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <lordhabbit@gmail.com>)
-	id 1KFAdA-0000XT-As
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 12:29:00 -0400
-Received: from ik-out-1112.google.com ([66.249.90.180])
+	(Exim 4.60) (envelope-from <sam@robots.org.uk>) id 1KFAgs-000124-Uq
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 12:32:51 -0400
+Received: from crypt.ethx.net ([82.165.27.140])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KF7lR-0001Tw-LK
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 09:25:21 -0400
-Received: by ik-out-1112.google.com with SMTP id c21so704160ika.2
-	for <grub-devel@gnu.org>; Sat, 05 Jul 2008 06:25:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=oE0yCee213NZRQbmjWL1u6FOmcJrPgQSDMAvn9ws9i8=;
-	b=lC9M774ttIcLIHKZOFhuY67pJkNfsZrUDlsmmSeY6pC1LwU4s+iKhAg9bD4qOULGl/
-	LajC9vCE3dwZCkEeSYEV+95O0DcFNPz8yodzAyLhSpY6x85B2c6VxxF5uouNlwgD5MP+
-	ul/CIWZoqsF4V80K9f0dfhg61GU7EclAivoJM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=Wcv5dZw5erQ1FMsG6rPSxfk02imh7I4NfjuxMyBVXjyAkUjcQLIswGgXiPlT1JvazL
-	H4Xc8rt9OIw3fJMMlUwdIHKFKuD/VRHn04dYPDNvIocM6OglKU+Sink3agASN5ly+9cZ
-	UPkD7tirrfSf7x1xVzIT0IUfatcq7yMV/T1E8=
-Received: by 10.210.59.14 with SMTP id h14mr1255113eba.13.1215264316215;
-	Sat, 05 Jul 2008 06:25:16 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id y34sm2592990iky.10.2008.07.05.06.25.14
-	(version=SSLv3 cipher=RC4-MD5); Sat, 05 Jul 2008 06:25:15 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <093372862DBE4609B5E55A4C604737C8@fz>
-References: <ca0f59980807041059u7fc01857tc225ab1bbd0df5e1@mail.gmail.com>
-	<093372862DBE4609B5E55A4C604737C8@fz>
+	(envelope-from <sam@robots.org.uk>) id 1KF7NT-0007J1-Ck
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 09:00:35 -0400
+Received: from [78.146.80.228] (helo=xerces)
+	by crypt.ethx.net with esmtpsa (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.63) (envelope-from <sam@robots.org.uk>) id 1KF7NI-0005ZN-Q7
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 14:00:25 +0100
+Received: from sam by xerces with local (Exim 4.69)
+	(envelope-from <sam@robots.org.uk>) id 1KF7NH-0001Kn-DD
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 14:00:23 +0100
+From: Sam Morris <sam@robots.org.uk>
+To: grub-devel@gnu.org
+Message-ID: <pan.2008.07.05.12.32.03@robots.org.uk>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 Content-Type: multipart/signed; micalg=pgp-sha1;
 	protocol="application/pgp-signature";
-	boundary="=-j5p7sTsgqd0b+7yYMOjB"
-Date: Sat, 05 Jul 2008 15:25:43 +0200
-Message-Id: <1215264343.26019.156.camel@localhost>
-Mime-Version: 1.0
+	boundary="=-ZP+E3g5/3axxp97YmkqC"
+Date: Sat, 05 Jul 2008 14:00:23 +0100
 X-Mailer: Evolution 2.22.2 
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
+X-Spam-Bars: /
+X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 3)
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: [PATCH] ext4 extent support
+Subject: Found two disks with the same number 0?!?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -66,47 +51,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Jul 2008 16:29:03 -0000
+X-List-Received-Date: Sat, 05 Jul 2008 16:32:52 -0000
 
 
---=-j5p7sTsgqd0b+7yYMOjB
-Content-Type: text/plain; charset=utf-8
+--=-ZP+E3g5/3axxp97YmkqC
+Content-Type: text/plain
 Content-Transfer-Encoding: quoted-printable
 
-El s=C3=A1b, 05-07-2008 a las 11:39 +0200, Felix Zielcke escribi=C3=B3:
-> GRUB now works fine with 31 MB /boot ext4 with extent
-Wonderful!! Bean, you're awesome!
+On my raid1-using system, I get the following error at boot:
 
-> and flex_bg, though=20
-> flex_bg shouldn't make a difference on that small partiton
-I think flex_bg support is unimplemented right now (at least I didn't
-see it anywhere), but it "worked" because it's not being used? Just a
-guess
+  error: Found two disks with the number 0?!?
 
---=-j5p7sTsgqd0b+7yYMOjB
+Robert Millan suggested I apply a patch to print out the two disks with=20
+this problem; they are (hd1,2) and (hd3,2).
+
+If I comment out this check then I can boot normally. Robert things GRUB=20
+is being too conservative here; perhaps this check should be removed?
+
+Index: disk/raid.c
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+--- disk/raid.c	(revision 1691)
++++ disk/raid.c	(working copy)
+@@ -440,18 +440,6 @@
+=20
+ 	  return 0;
+ 	}
+- =20
+-      if (array->device[sb.this_disk.number] !=3D NULL)
+-	{
+-	  /* We found multiple devices with the same number. Again,
+-	     this shouldn't happen.*/
+-
+-	  grub_error (GRUB_ERR_BAD_NUMBER,
+-		      "Found two disks with the number %d?!?",
+-		      sb.this_disk.number);
+-
+-	  return 0;
+-	}
+     }
+=20
+   /* Add an array to the list if we didn't find any.  */
+
+
+--=20
+Sam Morris
+http://robots.org.uk/
+=20
+PGP key id 1024D/5EA01078
+3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
+
+--=-ZP+E3g5/3axxp97YmkqC
 Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
+Content-Description: This is a digitally signed message part
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
+Version: GnuPG v1.4.9 (GNU/Linux)
 
-iQIVAwUASG92VqSl+Fbdeo72AQK45g/+PBOMAHqOaSKVt5ejArVDQlDjyWRx/7u7
-+Kqm09bAZkWQ0NMLp7wdgiH42SL4v/cZqtHUHj03oFWD8+1CvUPRtYHrQCfwf6pr
-uVUVY1/frM6+8+qCZiUyxtkjpyfu2WBX0cBs4uLB2IurnjdqDdjM5QaQuDmyrS/6
-HWpmFlOXW0V5WWUmMg3QvVVBBvQMU6fgFuJmz8Xfe/PhjOLAwauvLw1eBPQ22JyC
-dhq98OV0zL0yFRyr4kRB7gEQ/HlmOaJIFwZcqoZsmq5emXqAOuNXShKMov4HhXM1
-6etzsGlqDAwX9/EC1+qJZQe2mrjDppVAccS+dlfQ6/fh1SI+OwdLjuXybMompat1
-mED6iB8tqI6vuk0XV3NwZdwGx5cndeX6QE1n8S8x2jNyQKbXfWxTFX4gwEWQxq9O
-DznmxN2v2W8RzXvEgNLyyt5EjcT68X9QZLbplhpud0W07jn59+C/NB+8vnS57BBW
-o4ZYrMy1F0KbYoS1KjvZyg6wKAvbQTIgzUKNcN6e/MUzBqzp/hfmU9fKaTVhow/X
-sFqUdWqTkT6IYGFRNOOWUg/TQAVoJL2UOsXeC+9eihEpXEwp69mkcd+KO7hU5UvT
-uXQ4Op/4gQjo3TOaWaCTf5sF21ZGzAM6LJHGhItIDAQ8FA7s1seFrm3EHUdQCs7+
-hs70ipxQoMA=
-=H3xK
+iEYEABECAAYFAkhvcGIACgkQshl/216gEHji2ACgwkTLl9oA89tkt2UCS5dcAJz1
+9M4AoLNpYx6QcStK4Mlrgl/3tjOI6vP/
+=X1dx
 -----END PGP SIGNATURE-----
 
---=-j5p7sTsgqd0b+7yYMOjB--
-
+--=-ZP+E3g5/3axxp97YmkqC--
 
 
