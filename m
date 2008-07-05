@@ -1,52 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KFBhr-0007U7-1k
-	for mharc-grub-devel@gnu.org; Sat, 05 Jul 2008 13:37:55 -0400
+	id 1KFBi5-0007cq-BV
+	for mharc-grub-devel@gnu.org; Sat, 05 Jul 2008 13:38:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KFBhm-0007Qo-Pl
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 13:37:50 -0400
+	id 1KFBi4-0007cN-4B
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 13:38:08 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KFBhk-0007Qc-Ee
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 13:37:49 -0400
-Received: from [199.232.76.173] (port=44869 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KFBhk-0007QY-9T
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 13:37:48 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:46804)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KFBhj-0003n1-Tq
-	for grub-devel@gnu.org; Sat, 05 Jul 2008 13:37:48 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so204646tia.10
-	for <grub-devel@gnu.org>; Sat, 05 Jul 2008 10:37:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=Ecy1OEGh5OZ9QQfy/mbyzV2q38oKnS7XZYHZJFzAIh8=;
-	b=D4W62/464L7fdWo2cw5OGrgd/SaUCdeg1s1vMPtQh8TG9BbbaTNAPOPtunJmhVPdlH
-	YiAZsJbZXGHJ0CI4nNoE9VoqRrAuN0zsa1DWLqa4oAmPRwjYm6ZW3TB940VjJ3/AFQhf
-	ePdY3UnqS6aW6FUDuJNig7QnwtOCaepwBKQj0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=IWA4NeB1ewHpnnppcX3sfcm8/TGwRQNDHmdULXaSciyIlq3PBBXHM4iaU+lTyNlXaA
-	jCm/ll1cLt6RF+zxXPY4Vbj6KM1Xx1WmpUsZWrInqy24W2UYlA2c0/67XnyLXJpxd5nv
-	1BDvZ7avrebSTK1BP3cMUd962/CQo/JtPmdf8=
-Received: by 10.110.70.5 with SMTP id s5mr1105940tia.21.1215279465763;
-	Sat, 05 Jul 2008 10:37:45 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sat, 5 Jul 2008 10:37:45 -0700 (PDT)
-Message-ID: <ca0f59980807051037r231ce7b7i9533f918d8d16620@mail.gmail.com>
-Date: Sun, 6 Jul 2008 01:37:45 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980807051032y3c76c2depefc882807eef358a@mail.gmail.com>
+	id 1KFBi2-0007bU-Et
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 13:38:07 -0400
+Received: from [199.232.76.173] (port=46921 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KFBi2-0007bO-65
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 13:38:06 -0400
+Received: from khepri.openbios.org ([80.190.231.112]:24819)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <stepan@coresystems.de>) id 1KFBi1-0003qz-Lf
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 13:38:06 -0400
+Received: from dslb-088-064-178-084.pools.arcor-ip.net ([88.64.178.84]
+	helo=[192.168.0.27])
+	by khepri.openbios.org with esmtpsa (TLSv1:AES256-SHA:256)
+	(Exim 4.69) (envelope-from <stepan@coresystems.de>)
+	id 1KFBhi-0003e0-AL
+	for grub-devel@gnu.org; Sat, 05 Jul 2008 19:37:46 +0200
+Message-ID: <486FB17C.7020705@coresystems.de>
+Date: Sat, 05 Jul 2008 19:38:04 +0200
+From: Stefan Reinauer <stepan@coresystems.de>
+Organization: coresystems GmbH
+User-Agent: Thunderbird 2.0.0.14 (Macintosh/20080421)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980807041946u5c7c174eqd1314ae05e475e43@mail.gmail.com>
-	<20080705121501.GB1647@thorin>
-	<ca0f59980807051032y3c76c2depefc882807eef358a@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <ca0f59980807041946u5c7c174eqd1314ae05e475e43@mail.gmail.com>	<20080705121501.GB1647@thorin>	<486FAA1C.8080006@coresystems.de>
+	<486FAF3D.1030708@nic.fi>
+In-Reply-To: <486FAF3D.1030708@nic.fi>
+X-Enigmail-Version: 0.95.6
+OpenPGP: id=3134D111
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Duff: Orig. Duff, Duff Lite, Duff Dry, Duff Dark,
+	Raspberry Duff, Lady Duff, Red Duff, Tartar Control Duff
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: Idea: elimination of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -60,29 +52,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 05 Jul 2008 17:37:50 -0000
+X-List-Received-Date: Sat, 05 Jul 2008 17:38:08 -0000
 
-On Sun, Jul 6, 2008 at 1:32 AM, Bean <bean123ch@gmail.com> wrote:
->>> About the duplicated commands, we can create a module minicmd to
->>> include the most basic command
->>
->> Then we can't have a rescue shell before heap is initialised and minicmd
->> is loaded.  Should we be concerned about this?
+Vesa Jääskeläinen wrote:
+> Stefan Reinauer wrote:
+>> Robert Millan wrote:
+>>>> About the duplicated commands, we can create a module minicmd to
+>>>> include the most basic command
+>>>>     
+>>> Then we can't have a rescue shell before heap is initialised and
+>>> minicmd
+>>> is loaded.  Should we be concerned about this?
+>>>   
+>> What would one use that rescue shell for?
 >
-> The rescue shell is still there. It's part of the line by line command scanner.
+> Idea of the rescue shell is load other modules in case grub itself
+> cannot find them. It provides thin layer of tools so user is able to
+> find them.
+>
+> Personally I would like to keep this functionality in core.img. 
+So, how is the "rescue shell" different that "grub itself". Why would it
+find modules that "grub itself" does not find?
 
-Hi,
+Stefan
 
-Here is another way to look at rescue/normal mode.
-
-rescue mode:
-basic console interface + line scanner
-
-normal mode:
-advanced console interface (history, completion) + script parser
-text menu interface + script parser
 
 -- 
-Bean
+coresystems GmbH • Brahmsstr. 16 • D-79104 Freiburg i. Br.
+      Tel.: +49 761 7668825 • Fax: +49 761 7664613
+Email: info@coresystems.de  • http://www.coresystems.de/
+Registergericht: Amtsgericht Freiburg • HRB 7656
+Geschäftsführer: Stefan Reinauer • Ust-IdNr.: DE245674866
+
 
 
