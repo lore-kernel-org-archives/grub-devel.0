@@ -1,37 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KEsCl-0006HG-7K
-	for mharc-grub-devel@gnu.org; Fri, 04 Jul 2008 16:48:31 -0400
+	id 1KExnh-0002Dl-NB
+	for mharc-grub-devel@gnu.org; Fri, 04 Jul 2008 22:47:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KEsCj-0006H3-NA
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 16:48:29 -0400
+	id 1KExng-0002DK-OC
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 22:47:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KEsCj-0006Gq-Ev
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 16:48:29 -0400
-Received: from [199.232.76.173] (port=51863 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KEsCj-0006Gl-3w
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 16:48:29 -0400
-Received: from mta-out.inet.fi ([195.156.147.13]:48470
-	helo=kirsi2.rokki.sonera.fi)
+	id 1KExnf-0002Ag-07
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 22:47:00 -0400
+Received: from [199.232.76.173] (port=38809 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KExne-0002AY-SQ
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 22:46:58 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191]:1305)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KEsCi-0001wP-Tl
-	for grub-devel@gnu.org; Fri, 04 Jul 2008 16:48:29 -0400
-Received: from [127.0.0.1] (88.193.32.97) by kirsi2.rokki.sonera.fi (8.5.014)
-	id 4869ED3A00264018 for grub-devel@gnu.org;
-	Fri, 4 Jul 2008 23:48:26 +0300
-Message-ID: <486E8C9E.9080107@nic.fi>
-Date: Fri, 04 Jul 2008 23:48:30 +0300
-From: =?UTF-8?B?VmVzYSBKw6TDpHNrZWzDpGluZW4=?= <chaac@nic.fi>
-User-Agent: Thunderbird 2.0.0.14 (Windows/20080421)
+	(envelope-from <bean123ch@gmail.com>) id 1KExne-0007Zc-8w
+	for grub-devel@gnu.org; Fri, 04 Jul 2008 22:46:58 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so141923tia.10
+	for <grub-devel@gnu.org>; Fri, 04 Jul 2008 19:46:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:mime-version:content-type:content-transfer-encoding
+	:content-disposition;
+	bh=SlOHVf8MR8ngVECR3Qz1WkQqRcBPpnyh0m7GyiYOVz0=;
+	b=d2EoCmGkQVqk0l2cl2iqkJweC9duuAqUEwM4+nwywAQhvudp5nPbgp7QyZ0hPR5Klk
+	dwewsmF4YI7/P77bXxOW3b/F9/pleDG/utk3W5qx4bP0YwJTGpT+Cogt+rzzjI6AzGsI
+	CbHRFX9Uy4UwTkNZaJ5H1Rpqr41ndblPQziGM=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:mime-version:content-type
+	:content-transfer-encoding:content-disposition;
+	b=NRRFjyg1UcXuC2S/1p8yqgfn5vfVHgtO5LTSfEr7+0/4oEhNHnch1vfC6TRL8H0k/j
+	fRRc0jKQLwn65WloDVS04Ad3EvHQB16Eb93/gtelAOL/XodkGn2rMQQmQftKKpJ3rw+2
+	uhFGIEAANKPoMJgqK7b/toH6IwOWuOSTJjbvU=
+Received: by 10.110.50.19 with SMTP id x19mr634358tix.36.1215226016246;
+	Fri, 04 Jul 2008 19:46:56 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Fri, 4 Jul 2008 19:46:56 -0700 (PDT)
+Message-ID: <ca0f59980807041946u5c7c174eqd1314ae05e475e43@mail.gmail.com>
+Date: Sat, 5 Jul 2008 10:46:56 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080623075438.5861e6d1@gibibit.com>	<878wwi6bqy.fsf@xs4all.nl>	<20080704112801.470827ea@gibibit.com>	<486E7EE7.6080509@nic.fi>
-	<20080704133829.11b5a75d@gibibit.com>
-In-Reply-To: <20080704133829.11b5a75d@gibibit.com>
-X-Enigmail-Version: 0.95.6
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: Quoted-Printable
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: [RFC] TSC patch v2
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Idea: elimination of the normal mode
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,65 +55,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jul 2008 20:48:29 -0000
+X-List-Received-Date: Sat, 05 Jul 2008 02:47:01 -0000
 
-Colin D Bennett wrote:
-> On Fri, 04 Jul 2008 22:49:59 +0300
-> Vesa J=C3=A4=C3=A4skel=C3=A4inen <chaac@nic.fi> wrote:
->=20
->> Hi Colin,
->>
->> Colin D Bennett wrote:
->>> Here is an updated version of the TSC patch.
->>>
->>> I addressed the issues in your comments with the exception of
->>> supporting x86 CPUs that don't have a TSC (386 and 486).
->>>
->>> I eliminated the grub_time_init() function and the call to it in
->>> grub_main() in favor of having grub_machine_init() simply call
->>> grub_tsc_calibrate().  The i386-pc and i386-efi platforms use the
->>> TSC.
->> Please still use grub_time_init(). Detect TSC, if it is there
->> calibrate and adapt for it. If it is not there, use RTC.
->=20
-> Should grub_time_init() be a CPU or machine independent function?
-> Should it use conditional compilation to be usable on different CPUs?
-> Or should grub_time_init() be specific to i386 kernels at this point?
-> (Since we don't have anything to initialize for non-TSC-supporting
-> platforms.)
+Hi,
 
-In your patch you just change call of grub_tsc_calibrate() to=20
-grub_time_init(). And in grub_time_init() you check cpuflags if tsc is=20
-available or not. If tsc is available you call grub_tsc_calibrate(). And=20
-if you are planning to use function pointers then you set proper=20
-function pointers accordingly.
+First of all, one of the annoying thing about normal mode is that we
+have two sets of command, one for rescue mode, one for normal mode.
+Take a closer look at them, they're very similar, expect for the
+argument options. If we move the option analyzer from normal.mod to
+kernel, then we can have one unified set of commands.
 
-> If grub_time_init() is specific to the i386 CPU, then grub_time_init()
-> should check whether the CPU has TSC support, and if so,
-> grub_tsc_calibrate() should be called, and calls to grub_get_time_ms()
-> should be directed to the TSC implementation.  If no TSC support is
-> available, then no calibration is done, and calls to grub_get_time_ms()
-> should be directed to the generic get_time_ms() implementation that
-> uses grub_get_rtc() to do its job.
+About the duplicated commands, we can create a module minicmd to
+include the most basic command, and allow for overwrite. So, there is
+a minimal ls command in minicmd which would be embedded in the kernel,
+but if we need the extra feature, we can load the external ls module.
 
-You can even make it something like:
+After resolving the problem of two command sets, I start to wonder if
+normal mode is necessary at all. In fact, its function can be
+separated into the following parts:
 
-- check for cpu flags (eg. detect method)
-- if tsc, set function pointers rtc (init=3Dtsc, getters=3Dtsc)
-- if no tsc set function pointers to rtc (init=3Drtc, getters=3Drtc)
-- call function pointer init
+Interface:
+We can support multiple interface. The kernel's interface is a console
+mode tty interface. Normal mode is the menu interface. But this is not
+the only option. For example, we can have a simple chooser. The
+different boot option is output line by line, and we can enter the
+number to choose them. This interface is very useful in terminal that
+doesn't support absulote cursor or graphic character. We can also have
+graphic interface, where the layout is completely decided by the
+module, not limited by interface of text mode.
 
-> I want to make sure that I clearly understand what you want, since I
-> have made major re-designs of the TSC support in GRUB in an attempt to
-> do what you want.  Just in the past couple of days I have spent about 8
-> hours getting the TSC patch where it is now. (I know that seems
-> like a lot since it's not that much code, but I am just beginning to ge=
-t
-> familiar with the GRUB kernel organization, so simple changes have been
-> taking me a long time.)
+Script engine:
+We can also support multiple script engines. In kernel, there is just
+the basic line scanner. The current normal mode engine is bash-like
+parser. We can add other engines in the future, csh-like or so.
 
-Sure... This is why it is good to discuss and design these things on=20
-mailing list :)
+Each engine would have a separate configuration file. The default is a
+line by line command list used by the kernel scanner. This look some
+like preset menu of grub legacy. From this file, we load modules that
+would bring us to normal environment. For example, it may look
+something like this:
 
+set rdir=/boot/grub
+search -s ${rdir}/grub.cfg
+insmod bash
+insmod text-menu
+
+This file would be embedded in the kernel, as root is yet to be
+defined. From this file, we set the root environment and load extra
+module. This would eliminate the need for static grub_prefix.
+
+-- 
+Bean
 
 
