@@ -1,60 +1,55 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KFLug-00077M-36
-	for mharc-grub-devel@gnu.org; Sun, 06 Jul 2008 00:31:50 -0400
+	id 1KFME1-00083t-Uc
+	for mharc-grub-devel@gnu.org; Sun, 06 Jul 2008 00:51:50 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KFLue-00077H-O6
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 00:31:48 -0400
+	id 1KFME0-00083j-Bq
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 00:51:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KFLud-000775-BY
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 00:31:47 -0400
-Received: from [199.232.76.173] (port=43971 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KFLud-000772-6X
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 00:31:47 -0400
-Received: from ag-out-0708.google.com ([72.14.246.244]:41750)
+	id 1KFMDy-00083X-H2
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 00:51:47 -0400
+Received: from [199.232.76.173] (port=53800 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KFMDy-00083U-Ds
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 00:51:46 -0400
+Received: from ti-out-0910.google.com ([209.85.142.184]:49565)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KFLud-0002g4-06
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 00:31:47 -0400
-Received: by ag-out-0708.google.com with SMTP id 31so10927721agc.10
-	for <grub-devel@gnu.org>; Sat, 05 Jul 2008 21:31:43 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1KFMDx-0004Si-PQ
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 00:51:46 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so228003tia.10
+	for <grub-devel@gnu.org>; Sat, 05 Jul 2008 21:51:43 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type
 	:content-transfer-encoding:content-disposition:references;
-	bh=L8e6nr/XeShufD6758XPHQmz7d9gOxbEeUoOFyHkVDg=;
-	b=aDvTskasCO6hgADWCU+StmoWWmi64fKMmXciMpzujknoBwHDfrAEQGOLDIGdCto+Fn
-	k7AQNvCPynETOU9Nisx+rvEQVw+3LR8naDPbYWtlIC4/TocbIWCTwgq1PV8BiTPiYrMZ
-	D7Xjykh78Do3Ow3aaKqhXSbwQd/skCvgjPKtM=
+	bh=1LNtfGoj4VP2IAOOfZz5XZ/yczVj1kSoTJhoYqTqlK8=;
+	b=cLSlrIvkgZM4yD+mgI+wGYI5kjgHqzMVRvGC3nE5IhrX/Xts1B+PlIU6bfLRPrxjyR
+	Xc7QKaq+7H4zusUC3Tj8DqC1YwiCHohBTcNkjzEVo9GLRWoJeVUoyNdVhjOGgulmWXWi
+	Cqn4eia5PDiV+EM4TX8ePUtfWaATY3EchvZBs=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
 	:references;
-	b=qK4Y8jxn3DEUs3aWNYwoJbnpZktfWAGdZs0TI5Am7OBCiuGYqF4MCBL6sTsDW4AHng
-	JB7CBvTZvqSKafHqXbE5A5voCLmv2YnFtExRhHRCJzvo29NhhV0DB42rXbh8iedFh6DC
-	xVd8wywRwp+/4+emB9J4AdLpS05mycXdy1mo8=
-Received: by 10.110.11.1 with SMTP id 1mr1429105tik.2.1215318702354;
-	Sat, 05 Jul 2008 21:31:42 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sat, 5 Jul 2008 21:31:42 -0700 (PDT)
-Message-ID: <ca0f59980807052131s5ecaabb6ge04e1a0299d4fab0@mail.gmail.com>
-Date: Sun, 6 Jul 2008 12:31:42 +0800
+	b=OiM2Hl6I6t7G30CnsLobYSOqE4JAX3fiDprpOGpGW8WQ9oICvACLK8JzCKFp7DoJfg
+	L/hhXnQ4YFHhaAMoPRYo7k1kjqByoKhAfnW3JrKASLk+izbTjyqp203HbUFMwmki9GT2
+	IjmpR1TGEGd7ARleGV++QeslOUL6tKjwZjUP0=
+Received: by 10.110.84.2 with SMTP id h2mr1440729tib.53.1215319903690;
+	Sat, 05 Jul 2008 21:51:43 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Sat, 5 Jul 2008 21:51:43 -0700 (PDT)
+Message-ID: <ca0f59980807052151k2d7612ffg7176ed5da1b7003e@mail.gmail.com>
+Date: Sun, 6 Jul 2008 12:51:43 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <486FFD84.5000607@isaac.cedarswampstudios.org>
+In-Reply-To: <1215281387.26019.165.camel@localhost>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-References: <ca0f59980806201004w5dbd072n7032dbb16d89cf2@mail.gmail.com>
-	<48616E3E.5010508@isaac.cedarswampstudios.org>
-	<ca0f59980806242349j376650a9h29920c2aed41b92f@mail.gmail.com>
-	<48623F1B.4090801@isaac.cedarswampstudios.org>
-	<ca0f59980806250654g5a19ecf7r21f0f3d4441ff3b6@mail.gmail.com>
-	<486617C1.3040705@isaac.cedarswampstudios.org>
-	<ca0f59980806280455u3fb0afe9s40bc502339c21f89@mail.gmail.com>
-	<486820D7.2030404@isaac.cedarswampstudios.org>
-	<ca0f59980806292205r7e7a000bs35c014e866471d92@mail.gmail.com>
-	<486FFD84.5000607@isaac.cedarswampstudios.org>
+References: <ca0f59980807041059u7fc01857tc225ab1bbd0df5e1@mail.gmail.com>
+	<093372862DBE4609B5E55A4C604737C8@fz>
+	<1215264343.26019.156.camel@localhost>
+	<262BB7DC1FC147F1B3D090FC721CCB00@fz>
+	<1215281387.26019.165.camel@localhost>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] New x86_64 EFI patch
+Subject: Re: [PATCH] ext4 extent support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -67,33 +62,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Jul 2008 04:31:49 -0000
+X-List-Received-Date: Sun, 06 Jul 2008 04:51:48 -0000
 
-On Sun, Jul 6, 2008 at 7:02 AM, Isaac Dupree
-<id@isaac.cedarswampstudios.org> wrote:
-> Bean wrote:
+On Sun, Jul 6, 2008 at 2:09 AM, Javier Mart=EDn <lordhabbit@gmail.com> wrot=
+e:
+> El s=E1b, 05-07-2008 a las 19:15 +0200, Felix Zielcke escribi=F3:
+>> From: "JavierMart=EDn" <lordhabbit@gmail.com>
+>> Sent: Saturday, July 05, 2008 3:25 PM
+>> To: "The development of GRUB 2" <grub-devel@gnu.org>
+>> Subject: Re: [PATCH] ext4 extent support
 >>
->> Hi,
+>> >I think flex_bg support is unimplemented right now (at least I didn't
+>> >see it anywhere), but it "worked" because it's not being used? Just a
+>> >guess
 >>
->> Perhaps you can also try the binary version at:
->>
->> http://grub4dos.sourceforge.net/grub2/grub.efi.1
->>
->> A friend of mine have tested in in 32-bit EFI firmware, there is no
->> problem for him.
->
-> It confuses me!  I could boot it from refit as EFI.  Then it claimed to be
-> GRUB 0.97.  The "help" looked slightly different that what I was familiar
-> with (but I've never used grub1 so I don't know...); and `reboot` worked.  I
-> didn't test more yet.. should I?
+>> I just checked.
+>> Kernel 2.6.26-rc8 has a bit code with flex_bg
+>> e2fsprogs 1.41WIP from Debian experimantel has a bit more code with flex
+>> (not much with flex_bg more flexbg or just _flex)
+>> But I don't know much C so I don't understand the code :)
+>> Anyway I think the most important ext4 support are extents, because you =
+can
+>> enable them by just remounting to ext4 as long as you don't use noextent=
+s
+>> mount option
+>> flex_bg can only be enabled by mkfs.ext4(dev) not afterwards with tune2f=
+s
+>> but it's default enabled in mke2fs.conf for ext4(dev)
+>> uninit_bg isn't enabled by default and can be enabled afterwards with
+>> tune2fs but resize2fs isn't currently working with it
+> I mean unimplemented in GRUB right now. IIrc, flex_bg relaxes some of
+> the rules governing the location of the metadata block groups or
+> something like that, so that they can be placed in "arbitrary"
+> locations.
 
 Hi,
 
-That's the fedora efi loader, have you used the right file ?
+I found the description of flex_bg:
 
-BTW, you need to rename it as grub.efi, refit can't find files with .1 suffix.
+This feature relaxes check restrictions on where each block groups meta dat=
+a is
+located within the storage media. This allows for the allocation of bitmaps=
+ or
+inode tables outside the block group boundaries in cases where bad blocks f=
+orces
+us to look for new blocks which the owning block group can not satisfy. Thi=
+s
+will also allow for new meta-data allocation schemes to improve performance=
+ and
+scalability.
 
--- 
+The reallocation only occurs when bad blocks force us to use another
+block group, which is quite rare. So we should silently ignore this
+flag.
+
+--=20
 Bean
 
 
