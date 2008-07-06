@@ -1,37 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KFZ3R-0008T3-RF
-	for mharc-grub-devel@gnu.org; Sun, 06 Jul 2008 14:33:45 -0400
+	id 1KFZ7f-0001Pg-RU
+	for mharc-grub-devel@gnu.org; Sun, 06 Jul 2008 14:38:07 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KFZ3Q-0008Sm-4i
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 14:33:44 -0400
+	id 1KFZ7e-0001On-66
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 14:38:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KFZ3P-0008SK-Dx
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 14:33:43 -0400
-Received: from [199.232.76.173] (port=49549 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KFZ3P-0008SH-9R
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 14:33:43 -0400
-Received: from aybabtu.com ([69.60.117.155]:42344)
+	id 1KFZ7c-0001MZ-Fe
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 14:38:05 -0400
+Received: from [199.232.76.173] (port=40696 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KFZ7c-0001MO-Bm
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 14:38:04 -0400
+Received: from aybabtu.com ([69.60.117.155]:41289)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KFZ3O-0007qY-TS
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 14:33:43 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KFZ7b-0008Mv-Sp
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 14:38:04 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KFYzA-0005TV-7A
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 20:29:20 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KFZ3M-0005Tg-Vt
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 20:33:41 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KFZ2l-0005mP-1A
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 20:33:03 +0200
-Date: Sun, 6 Jul 2008 20:33:03 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KFZ6y-0005ol-AZ
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 20:37:24 +0200
+Date: Sun, 6 Jul 2008 20:37:24 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080706183303.GB22023@thorin>
+Message-ID: <20080706183724.GC22023@thorin>
 References: <487002C8.3030307@isaac.cedarswampstudios.org>
-	<1215300915.17114.31.camel@dv>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1215300915.17114.31.camel@dv>
+In-Reply-To: <487002C8.3030307@isaac.cedarswampstudios.org>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -52,22 +51,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Jul 2008 18:33:44 -0000
+X-List-Received-Date: Sun, 06 Jul 2008 18:38:06 -0000
 
-On Sat, Jul 05, 2008 at 07:35:15PM -0400, Pavel Roskin wrote:
-> On Sat, 2008-07-05 at 19:24 -0400, Isaac Dupree wrote:
-> 
-> > .  Although, looking at the files, boot/i386/pc/boot.S outputs "GRUB " 
-> > and boot/i386/pc/diskboot.S outputs "Loading kernel", so the parts 
-> > actually mean different things: maybe it's important that it prints 
-> > "GRUB " first in case it never prints anything else?  perhaps there are 
-> > other possible code-paths?  In any case, then maybe it should say
-> > "GRUB Loading GRUB kernel", or, "GRUB Loading itself" :-)
-> 
-> Considering that diskboot.img is limited to 512 bytes,
+On Sat, Jul 05, 2008 at 07:24:56PM -0400, Isaac Dupree wrote:
+> I thought I remembered somewhere a discussion how the message
+> "GRUB Loading kernel"
+> is confusing, because it doesn't say what kernel it's loading, and grub 
+> loads lots of kernels
 
-But it currently fits, and we don't gain anything by saving space in that
-sector.
+I think this is not accurate.  GRUB loads payloads.  It doesn't care if they're
+a standalone OS like invaders.elf or the kernel part of an OS that resides on
+disk/network/whatever.
 
 -- 
 Robert Millan
