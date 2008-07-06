@@ -1,53 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KFb8z-0001dn-8W
-	for mharc-grub-devel@gnu.org; Sun, 06 Jul 2008 16:47:37 -0400
+	id 1KFcH7-0006za-4p
+	for mharc-grub-devel@gnu.org; Sun, 06 Jul 2008 18:00:05 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KFb8x-0001dR-R8
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 16:47:35 -0400
+	id 1KFcH4-0006yy-TI
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 18:00:02 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KFb8w-0001dA-5V
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 16:47:35 -0400
-Received: from [199.232.76.173] (port=39266 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KFb8w-0001d7-0Z
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 16:47:34 -0400
-Received: from wf-out-1314.google.com ([209.85.200.169]:46261)
+	id 1KFcH4-0006yk-FQ
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 18:00:02 -0400
+Received: from [199.232.76.173] (port=38607 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KFcH4-0006yh-2f
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 18:00:02 -0400
+Received: from mta31.charter.net ([216.33.127.82]:44615)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lgadani@gmail.com>) id 1KFb8v-0006Xq-PT
-	for grub-devel@gnu.org; Sun, 06 Jul 2008 16:47:33 -0400
-Received: by wf-out-1314.google.com with SMTP id 28so1847532wfc.24
-	for <grub-devel@gnu.org>; Sun, 06 Jul 2008 13:47:30 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:cc:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=w899BFRXIr/p4Y8OM3e4jcWzd04VIrOwdA7BgDJSWxA=;
-	b=XnyKWQ0PBBIW8hPUjtmMeh+glOEzQLJ5ifgInV5HQ/Ibm2CggC7Ky+G9yi0pj59X5z
-	Lh6RRVASYV/RtoZnQ/uoXwBdqY2+w4rzp2hvZ4tB2ciLZSsFrwj1r4yR+/IfMTc9xHCk
-	F+89VT/dc2zt8kZPrugxIx4isQkvQA58gZ9OE=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:cc:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=Yrclq5X6zDzxmE1ZJBcXDtbazBkcAoFOSLzMJO+VaP+1S3IHDiwNacWHweGbsvWpi2
-	qBFJT9Zyg673UJ/X/pIgntQlNjsV0Ufbezcnp9d2eQNVwadoTmEaH/zVL6/Mq4EVVHwF
-	WLOiI59qG7v25Qxx2JWIDtTBvQqbUfDQCQ+yw=
-Received: by 10.142.246.19 with SMTP id t19mr13013wfh.55.1215377250239;
-	Sun, 06 Jul 2008 13:47:30 -0700 (PDT)
-Received: by 10.142.157.10 with HTTP; Sun, 6 Jul 2008 13:47:30 -0700 (PDT)
-Message-ID: <891e76af0807061347l11946074r335341d8a272ead0@mail.gmail.com>
-Date: Sun, 6 Jul 2008 20:47:30 +0000
-From: "Lucas Gadani" <lgadani@gmail.com>
-To: "Robert Millan" <rmh@aybabtu.com>
-In-Reply-To: <20080706184147.GE22023@thorin>
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KFcH3-0007Ly-Th
+	for grub-devel@gnu.org; Sun, 06 Jul 2008 18:00:02 -0400
+Received: from aarprv04.charter.net ([10.20.200.74]) by mta31.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080706215958.USMK2641.mta31.charter.net@aarprv04.charter.net>
+	for <grub-devel@gnu.org>; Sun, 6 Jul 2008 17:59:58 -0400
+Received: from [192.168.0.104] (really [71.10.234.12])
+	by aarprv04.charter.net with ESMTP
+	id <20080706215958.EFLM3533.aarprv04.charter.net@[192.168.0.104]>
+	for <grub-devel@gnu.org>; Sun, 6 Jul 2008 17:59:58 -0400
+Message-ID: <4871405B.1040303@isaac.cedarswampstudios.org>
+Date: Sun, 06 Jul 2008 17:59:55 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <487002C8.3030307@isaac.cedarswampstudios.org>
+	<20080706183724.GC22023@thorin>
+In-Reply-To: <20080706183724.GC22023@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <891e76af0806291928r242db017wd0891a67f2301e68@mail.gmail.com>
-	<20080706184147.GE22023@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: [PATCH] Fix chainloding + Chainloading into logical partitions
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
+Subject: Re: "GRUB Loading kernel..." message
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,23 +48,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Jul 2008 20:47:36 -0000
+X-List-Received-Date: Sun, 06 Jul 2008 22:00:03 -0000
 
-On Sun, Jul 6, 2008 at 18:41, Robert Millan <rmh@aybabtu.com> wrote:
->
-> Looks like it increases pc.mod code to store information that is only useful
-> to the chainloader.  Is there a reason for not having the chainloader
-> retrieve it?  (note that for disk access we have a cache)
+Robert Millan wrote:
+> On Sat, Jul 05, 2008 at 07:24:56PM -0400, Isaac Dupree wrote:
+>> I thought I remembered somewhere a discussion how the message
+>> "GRUB Loading kernel"
+>> is confusing, because it doesn't say what kernel it's loading, and grub 
+>> loads lots of kernels
+> 
+> I think this is not accurate.  GRUB loads payloads.  It doesn't care if they're
+> a standalone OS like invaders.elf or the kernel part of an OS that resides on
+> disk/network/whatever.
 
-We would need to duplicate the code that iterates through the logical
-partitions in the chainloader or we can change
-pc_partition_map_iterate hook function to also receive
-grub_pc_partition (we can't use the pc_partition_map_iterate cause the
-hook function only receives a grub_disk_t and grub_partition_t, but
-not the grub_pc_partition that's necessary to reconstruct the
-partition info).
+okay, I'm getting pedantic, but that is very much from GRUB 
+point-of-view; GRUB certainly does load payloads, but from non-GRUB 
+point-of-view, those payloads are often also OS kernels.  So if you know 
+GRUB terminology, GRUB would never say it was loading a kernel when it 
+was loading a payload, because it neither knows nor cares whether anyone 
+else would call that payload a "kernel".  Rather convincing.  Although, 
+it would still be as accurate for a user to say that "GRUB is loading 
+linux kernel" as it would be, if I'm blindly eating food, for someone to 
+say I'm eating a banana.  But I don't care so much about philosophy, 
+just that "GRUB Loading kernel" confuses lots of people and it seems 
+we've found a just-as-good wording that doesn't :-)
 
--- 
-Lucas
+Anyway, any change of the message vs. GRUB Legacy means that we can tell 
+from the message whether it's GRUB1 or GRUB2 :-D
+
+should I send a patch to change the message from "Loading kernel" to 
+"Loading"?
+
+-Isaac
 
 
