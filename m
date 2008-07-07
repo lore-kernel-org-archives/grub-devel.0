@@ -1,39 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KFumx-00069y-IY
-	for mharc-grub-devel@gnu.org; Mon, 07 Jul 2008 13:46:11 -0400
+	id 1KFwLW-0000BZ-Dz
+	for mharc-grub-devel@gnu.org; Mon, 07 Jul 2008 15:25:58 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KFumw-00069t-PV
-	for grub-devel@gnu.org; Mon, 07 Jul 2008 13:46:10 -0400
+	id 1KFwLV-0000BJ-FJ
+	for grub-devel@gnu.org; Mon, 07 Jul 2008 15:25:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KFumv-00069h-Db
-	for grub-devel@gnu.org; Mon, 07 Jul 2008 13:46:10 -0400
-Received: from [199.232.76.173] (port=47594 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KFumv-00069e-6B
-	for grub-devel@gnu.org; Mon, 07 Jul 2008 13:46:09 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:40723)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KFumu-0001V2-P1
-	for grub-devel@gnu.org; Mon, 07 Jul 2008 13:46:08 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 07 Jul 2008 13:46:07 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 2FA3D618F22
-	for <grub-devel@gnu.org>; Mon,  7 Jul 2008 13:46:07 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KFwLT-0000B0-UC
+	for grub-devel@gnu.org; Mon, 07 Jul 2008 15:25:57 -0400
+Received: from [199.232.76.173] (port=35826 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KFwLT-0000Ax-Ow
+	for grub-devel@gnu.org; Mon, 07 Jul 2008 15:25:55 -0400
+Received: from mailout01.t-online.de ([194.25.134.80]:38175)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1KFwLS-0003PM-7t
+	for grub-devel@gnu.org; Mon, 07 Jul 2008 15:25:55 -0400
+Received: from fwd34.aul.t-online.de by mailout01.t-online.de with smtp 
+	id 1KFwLK-0006uy-04; Mon, 07 Jul 2008 21:25:46 +0200
+Received: from [10.3.2.2]
+	(JlpTk4ZLwhhF5fZiL+eX3DGIvBGY6346YpgO8m55othab9+gqpMqCDr4ekNFe7ZgS-@[217.235.244.50])
+	by fwd34.aul.t-online.de
+	with esmtp id 1KFwLE-1r3akq0; Mon, 7 Jul 2008 21:25:40 +0200
+Message-ID: <48726DB3.9000809@t-online.de>
+Date: Mon, 07 Jul 2008 21:25:39 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <ff9e3a9f234163f2d388c03bf7108457@192.168.3.3>
-References: <ca0f59980807070805y4230b97eiba833ee330c2cb7@mail.gmail.com>
-	<ff9e3a9f234163f2d388c03bf7108457@192.168.3.3>
-Content-Type: text/plain
-Date: Mon, 07 Jul 2008 13:46:05 -0400
-Message-Id: <1215452765.18837.5.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Still unable to install grub 2 on my lvm setup
+References: <1215264476.26019.160.camel@localhost>	<1215293427.17114.2.camel@dv>
+	<1215298499.26019.192.camel@localhost>	<20080706183042.GA22023@thorin>
+	<1215374534.26019.194.camel@localhost>
+In-Reply-To: <1215374534.26019.194.camel@localhost>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ID: JlpTk4ZLwhhF5fZiL+eX3DGIvBGY6346YpgO8m55othab9+gqpMqCDr4ekNFe7ZgS-
+X-TOI-MSGID: d22ea580-c20c-42d3-83e8-ccdadf0fe041
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: Endianness macros capitalization
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,29 +49,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Jul 2008 17:46:11 -0000
+X-List-Received-Date: Mon, 07 Jul 2008 19:25:57 -0000
 
-On Mon, 2008-07-07 at 19:26 +0200, jean-christophe.haessig@dianosis.org
-wrote:
-> On Mon, 7 Jul 2008 23:05:33 +0800, Bean <bean123ch@gmail.com> wrote:
-> 
-> > You need to use the lzma patch, which reduces the size of core.img.
-> 
-> Thanks for the suggestion, I'll give it a try... But I'd still like
-> to have an answer to the following question : where the hell does
-> grub want to store that image ? Looking at the lvm specs, there's
-> barely 1 or 2KiB of free space just after the boot sector. The lzma
-> algorithm might be very good at compression but I doubt it will be
-> enough...
+Javier Martín wrote:
+> El dom, 06-07-2008 a las 20:30 +0200, Robert Millan escribió:
+>   
+>> On Sun, Jul 06, 2008 at 12:54:58AM +0200, Javier Martín wrote:
+>>     
+>>> El sáb, 05-07-2008 a las 17:30 -0400, Pavel Roskin escribió:
+>>>       
+>>>> They probably should be functions.  We may want to sparse annotate GRUB
+>>>> one day, and then inline functions in the only way to go.
+>>>>         
+>>> Hmm... you mean changing this
+>>>
+>>> #define grub_swap_bytes16(x)	\
+>>> ({ \
+>>>    grub_uint16_t _x = (x); \
+>>>    (grub_uint16_t) ((_x << 8) | (_x >> 8)); \
+>>> })
+>>>
+>>> ...for this
+>>>
+>>> inline grub_uint16_t grub_swap_bytes16(uint16_t x)
+>>> {
+>>>   return (x << 8) | (x >> 8);
+>>> }
+>>>       
+>> I know I get to be annoying about this, but which of these two (plus the
+>> non-inline version) would result in _smaller_ code?
+>>
+>> Function calls on i386-pc are cheap (because we use the regparm hack), so
+>> maybe it'd work better using normal functions.
+>>
+>>     
 
-If the first partition starts on cylinder 0 (which is the most common),
-it starts on head 1.  All space on head 0, cylinder 0 is available.  The
-maximal number on sectors per track is 63, and that's what is normally
-used (old drives may use less sectors).  The first sector is the MBR.
-That gives 62 sectors available to the bootloader, i.e. 31k.
+Assembly code for grub_swap_bytes16 from Debian gcc 4.1.2-7:
 
--- 
-Regards,
-Pavel Roskin
+Macro or Inline: 4 bytes (minus possible additional benefit from 
+register level optimizations)
+
+66 c1 c0 08       rol    $0x8,%ax
+
+
+Function call:  11 bytes
+
+0f b7 c0          movzwl %ax,%eax
+e8 xx xx xx xx    call  grub_swap_bytes16
+0f b7 c0          movzwl %ax,%eax
+
+The break even is possibly at grub_swap_bytes64() :-)
+
+> If we are to take the space-saving route, the best we can do is turn
+> them to functions, maybe even _without_ the "inline" keyword, and GCC
+> will do what's best.
+>   
+>   
+
+How can this be accomplished for functions in include files?
+
+If non-inline functions are declared non-static in an include file, 
+duplicate symbols will result (Even with 'inline' you have to be careful 
+due to different inline modes).
+
+If declared static and GCC decides to emit a function instead of inline, 
+the code will be duplicated in all modules which use this function.
+
+AFAIK, GCC supports 'vague linkage' code (each put in an extra section 
+with '.linkonce' attribute) only for C++, but not for C. Or is there a 
+GCC specific function attribute to accomplish this?
+
+
+Christian
+
 
 
