@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KGSwq-0002yf-L0
-	for mharc-grub-devel@gnu.org; Wed, 09 Jul 2008 02:14:40 -0400
+	id 1KGTSg-0007QH-NS
+	for mharc-grub-devel@gnu.org; Wed, 09 Jul 2008 02:47:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KGSwn-0002ya-MV
-	for grub-devel@gnu.org; Wed, 09 Jul 2008 02:14:37 -0400
+	id 1KGTSf-0007P5-Ep
+	for grub-devel@gnu.org; Wed, 09 Jul 2008 02:47:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KGSwl-0002xk-9g
-	for grub-devel@gnu.org; Wed, 09 Jul 2008 02:14:36 -0400
-Received: from [199.232.76.173] (port=44374 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KGSwl-0002xZ-1t
-	for grub-devel@gnu.org; Wed, 09 Jul 2008 02:14:35 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:56162)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KGSwk-0005X3-Ri
-	for grub-devel@gnu.org; Wed, 09 Jul 2008 02:14:35 -0400
+	id 1KGTSd-0007Od-QX
+	for grub-devel@gnu.org; Wed, 09 Jul 2008 02:47:32 -0400
+Received: from [199.232.76.173] (port=42363 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KGTSd-0007Oa-LH
+	for grub-devel@gnu.org; Wed, 09 Jul 2008 02:47:31 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:26272)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KGTSc-0003HY-VT
+	for grub-devel@gnu.org; Wed, 09 Jul 2008 02:47:31 -0400
+Received: from c60.cesmail.net ([216.154.195.49])
+	by mx20.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <proski@gnu.org>) id 1KGTSc-0003DN-81
+	for grub-devel@gnu.org; Wed, 09 Jul 2008 02:47:30 -0400
 Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 09 Jul 2008 02:14:33 -0400
+	by c60.cesmail.net with ESMTP; 09 Jul 2008 02:47:29 -0400
 Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id BC713618F22
-	for <grub-devel@gnu.org>; Wed,  9 Jul 2008 02:14:33 -0400 (EDT)
+	by relay.cesmail.net (Postfix) with ESMTP id E915D618F22
+	for <grub-devel@gnu.org>; Wed,  9 Jul 2008 02:47:28 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200807080018.35215.okuji@enbug.org>
-References: <200807080018.35215.okuji@enbug.org>
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 09 Jul 2008 02:14:32 -0400
-Message-Id: <1215584072.31230.9.camel@dv>
+In-Reply-To: <4873AC32.3060004@t-online.de>
+References: <1215264476.26019.160.camel@localhost>
+	<1215293427.17114.2.camel@dv> <1215298499.26019.192.camel@localhost>
+	<20080706183042.GA22023@thorin> <1215374534.26019.194.camel@localhost>
+	<48726DB3.9000809@t-online.de>  <4873AC32.3060004@t-online.de>
+Content-Type: text/plain
+Date: Wed, 09 Jul 2008 02:47:27 -0400
+Message-Id: <1215586047.31230.27.camel@dv>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.2 (2.22.2-2.fc9) 
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: a bug in read
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Subject: Re: Endianness macros capitalization
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,51 +52,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Jul 2008 06:14:38 -0000
+X-List-Received-Date: Wed, 09 Jul 2008 06:47:33 -0000
 
-On Tue, 2008-07-08 at 00:18 +0200, Yoshinori K. Okuji wrote:
-> Hello,
-> 
-> I have noticed that read.c has a bug. In this line:
-> 
->   while ((line[i - 1] != '\n') && (line[i - 1] != '\r'))
-> 
-> LINE is not initialized yet at the first time, so this refers to a 
-> uninitialized location.
+On Tue, 2008-07-08 at 20:04 +0200, Christian Franke wrote:
 
-Thank you!  What's worse, i is 0, so we are reading outside the buffer.
-I think this patch should do what the code was meant to do:
+> With old gcc versions without the "rol" optimization, even the 16 bit 
+> swap should be a function:
 
-diff --git a/commands/read.c b/commands/read.c
-index 1995918..96519f8 100644
---- a/commands/read.c
-+++ b/commands/read.c
-@@ -30,15 +30,16 @@ grub_getline (void)
-   int i;
-   char *line;
-   char *tmp;
-+  char last = 0;
- 
-   i = 0;
-   line = grub_malloc (1 + i + sizeof('\0'));
-   if (! line)
-     return NULL;
- 
--  while ((line[i - 1] != '\n') && (line[i - 1] != '\r'))
-+  while ((last != '\n') && (last != '\r'))
-     {
--      line[i] = grub_getkey ();
-+      last = line[i] = grub_getkey ();
-       if (grub_isprint (line[i]))
- 	grub_putchar (line[i]);
-       i++;
+Or better yet, an asm statement.
 
+We should consider optimized assembly vs function call.  Even the 32-bit
+swap could be shorter:
 
-﻿We should test all grub utilities in Valgrind to find such problems.
+   a:   86 c4                   xchg   %al,%ah
+   c:   c1 c0 10                rol    $0x10,%eax
+   f:   86 c4                   xchg   %al,%ah
+  11:
 
-By the way, read is not a part of grub-emu.  We'll need to improve the
-build system to make such oversights less likely.  We also need "exit"
-in grub-emu, as "reboot" doesn't sound right.
+That's 7 bytes!  And if written properly, it could work with any of the
+registers that allow access to the lower two bytes (%eax, %ebx, %ecx and
+%edx), thus giving more flexibility to the optimizer.
 
 -- 
 Regards,
