@@ -1,54 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KGy4c-0003tY-RL
-	for mharc-grub-devel@gnu.org; Thu, 10 Jul 2008 11:28:46 -0400
+	id 1KGyAY-0006eD-I5
+	for mharc-grub-devel@gnu.org; Thu, 10 Jul 2008 11:34:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KGy4b-0003tR-EK
-	for grub-devel@gnu.org; Thu, 10 Jul 2008 11:28:45 -0400
+	id 1KGyAW-0006b2-Al
+	for grub-devel@gnu.org; Thu, 10 Jul 2008 11:34:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KGy4a-0003tF-FI
-	for grub-devel@gnu.org; Thu, 10 Jul 2008 11:28:44 -0400
-Received: from [199.232.76.173] (port=48711 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KGy4a-0003tC-Bp
-	for grub-devel@gnu.org; Thu, 10 Jul 2008 11:28:44 -0400
-Received: from ag-out-0708.google.com ([72.14.246.240]:63812)
+	id 1KGyAU-0006Xa-CU
+	for grub-devel@gnu.org; Thu, 10 Jul 2008 11:34:51 -0400
+Received: from [199.232.76.173] (port=49074 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KGyAU-0006XP-1Z
+	for grub-devel@gnu.org; Thu, 10 Jul 2008 11:34:50 -0400
+Received: from mta21.charter.net ([216.33.127.81]:37381)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KGy4a-000122-2L
-	for grub-devel@gnu.org; Thu, 10 Jul 2008 11:28:44 -0400
-Received: by ag-out-0708.google.com with SMTP id 31so10538agc.10
-	for <grub-devel@gnu.org>; Thu, 10 Jul 2008 08:28:41 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=VzCH+i7zKxDQJBy53TCZB4ecg7etQ2LoHC9Sx+LOcj8=;
-	b=B/FbcEp6CQiY5TIes9my10Dj1JJ6WxKBQ7gwV8J9mh9WXj0Co9HPjcExwlMMySI/qM
-	SskSEV6+JkJC4CYfXn++qz5ig2uaLkJi9TydU58Qlm1bNP7/RdxWOpZPEHqReY1lCRc+
-	GUHL1HDo6XYHY2Y08FeNY+I1CwLVGkV7gxPuo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=uF28bE5YmFGt8v416//DWPX6PajyYnOUd4CMlL4Q1o4iMml74riGPJAJnVz7WzMwqh
-	pfO0+0c//bUFzH+VcEcdQv0EBzwGx/4h2NzXzHoXpHB0xA8WNR4qk3slL4xofkB1n4vF
-	Cyd8LOrigPJT7CzangBJHo8TitjyJvFpgyLhU=
-Received: by 10.110.95.15 with SMTP id s15mr5414383tib.40.1215703720221;
-	Thu, 10 Jul 2008 08:28:40 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Thu, 10 Jul 2008 08:28:40 -0700 (PDT)
-Message-ID: <ca0f59980807100828s61d86f3cud5251010a1256d05@mail.gmail.com>
-Date: Thu, 10 Jul 2008 23:28:40 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <891e76af0807100708n662fc0e8xdd6201602798c9c7@mail.gmail.com>
+	(envelope-from <id@isaac.cedarswampstudios.org>) id 1KGyAT-0002Gr-Sc
+	for grub-devel@gnu.org; Thu, 10 Jul 2008 11:34:50 -0400
+Received: from aarprv06.charter.net ([10.20.200.76]) by mta21.charter.net
+	(InterMail vM.7.08.03.00 201-2186-126-20070710) with ESMTP
+	id <20080710153446.MGNX26743.mta21.charter.net@aarprv06.charter.net>
+	for <grub-devel@gnu.org>; Thu, 10 Jul 2008 11:34:46 -0400
+Received: from [192.168.0.104] (really [71.10.234.12])
+	by aarprv06.charter.net with ESMTP
+	id <20080710153445.KBZD3194.aarprv06.charter.net@[192.168.0.104]>
+	for <grub-devel@gnu.org>; Thu, 10 Jul 2008 11:34:45 -0400
+Message-ID: <48762C0A.9060201@isaac.cedarswampstudios.org>
+Date: Thu, 10 Jul 2008 11:34:34 -0400
+From: Isaac Dupree <id@isaac.cedarswampstudios.org>
+User-Agent: Thunderbird 2.0.0.14 (X11/20080505)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <891e76af0806291928r242db017wd0891a67f2301e68@mail.gmail.com>
-	<20080706184147.GE22023@thorin>
-	<891e76af0807061347l11946074r335341d8a272ead0@mail.gmail.com>
-	<891e76af0807100708n662fc0e8xdd6201602798c9c7@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fix chainloding + Chainloading into logical partitions
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="------------090608030603080502020409"
+X-Chzlrs: 0
+X-detected-kernel: by monty-python.gnu.org: Solaris 10 (1203?)
+Subject: [PATCH] GRUB Loading message
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,36 +44,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Jul 2008 15:28:45 -0000
+X-List-Received-Date: Thu, 10 Jul 2008 15:34:52 -0000
 
-On Thu, Jul 10, 2008 at 10:08 PM, Lucas Gadani <lgadani@gmail.com> wrote:
-> On Sun, Jul 6, 2008 at 5:47 PM, Lucas Gadani <lgadani@gmail.com> wrote:
->> On Sun, Jul 6, 2008 at 18:41, Robert Millan <rmh@aybabtu.com> wrote:
->>>
->>> Looks like it increases pc.mod code to store information that is only useful
->>> to the chainloader.  Is there a reason for not having the chainloader
->>> retrieve it?  (note that for disk access we have a cache)
->>
->> We would need to duplicate the code that iterates through the logical
->> partitions in the chainloader or we can change
->> pc_partition_map_iterate hook function to also receive
->> grub_pc_partition (we can't use the pc_partition_map_iterate cause the
->> hook function only receives a grub_disk_t and grub_partition_t, but
->> not the grub_pc_partition that's necessary to reconstruct the
->> partition info).
->
-> What would be the best patch to get accepted into grub? I'm willing to
-> code the patch, but first I'd like to know the best way to get
-> comitted to grub.
+This is a multi-part message in MIME format.
+--------------090608030603080502020409
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi,
+As per the "GRUB Loading kernel" discussion (interpreting silence as 
+"send a patch").  I guess I need to write a ChangeLog entry, is there 
+anything telling me how to do that?  I looked at other examples on this 
+list and wasn't sure how to apply them here.  Is there anything else I'm 
+missing?  I forgot to test that it does anything more than compile, is 
+there some way to test in an emulator (documented somewhere?  Maybe 
+QEMU, parted etc. work with a file as a whole set of partitions?)
 
-I don't know how many fields of partition table is actually used by
-syslinux. But from your code, I get the sense that only the start
-sector is used. If that's the case, there is no need to save the
-partition entry, we can just set the value in chainloader.
+-Isaac
 
--- 
-Bean
+--------------090608030603080502020409
+Content-Type: text/plain;
+ name="loading_message"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="loading_message"
+
+Index: grub2patching/boot/i386/pc/diskboot.S
+===================================================================
+--- grub2patching.orig/boot/i386/pc/diskboot.S	2008-07-10 11:16:18.000000000 -0400
++++ grub2patching/boot/i386/pc/diskboot.S	2008-07-10 11:17:23.000000000 -0400
+@@ -326,7 +326,7 @@
+ /* go here when you need to stop the machine hard after an error condition */
+ stop:	jmp	stop
+ 
+-notification_string:	.string "Loading kernel"
++notification_string:	.string "Loading"
+ 
+ notification_step:	.string "."
+ notification_done:	.string "\r\n"
+
+--------------090608030603080502020409--
 
 
