@@ -1,55 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KHD0l-0003Wq-4y
-	for mharc-grub-devel@gnu.org; Fri, 11 Jul 2008 03:25:47 -0400
+	id 1KHDFc-0001Gi-BF
+	for mharc-grub-devel@gnu.org; Fri, 11 Jul 2008 03:41:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KHD0j-0003WB-O9
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 03:25:45 -0400
+	id 1KHDFb-0001Fr-8D
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 03:41:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KHD0i-0003VL-Tn
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 03:25:45 -0400
-Received: from [199.232.76.173] (port=39992 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KHD0i-0003V5-Nc
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 03:25:44 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:42666)
+	id 1KHDFZ-0001Ff-Qd
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 03:41:06 -0400
+Received: from [199.232.76.173] (port=34355 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KHDFZ-0001Fc-O1
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 03:41:05 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:43336)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1KHD0i-0003Qh-Tj
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 03:25:45 -0400
-Received: from ag-out-0708.google.com ([72.14.246.245])
+	(Exim 4.60) (envelope-from <fzielcke@z-51.de>) id 1KHDFN-0004RL-4K
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 03:41:06 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KHD0h-0004e3-7e
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 03:25:43 -0400
-Received: by ag-out-0708.google.com with SMTP id 31so1549498agc.10
-	for <grub-devel@gnu.org>; Fri, 11 Jul 2008 00:25:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=cmk/XJs+vxKtnv08zV4DTIR5UfOA/bgEsjVzo2OhSEQ=;
-	b=nm4Qpl8RLu7tVkUZ9LA5kBukXumB4xU+VFI9acKOLaMMazGVzeO1m6aTS1/UPaEBIK
-	y8/Z5wan0jUJuQRJocoF462LesbGauRPMU/h/SYIk3w0Mle9/WnVxADD1X+aADYnUvTv
-	b7siU9AdT3dlpx/FiMQuZ2bTsdUJFn0SXYcgU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=apnO2J1W5/Ilqgpmlp87uAaLrKH97/Fkj5LDeR7DYx4kSDZrGNly/No78jZ/IYT1ov
-	ygjsSm2fSFVWREmDbwivVMSZh9ll+ZcRJjw/3JBup6O3oJYjxNo5cjtsuJZenQE7fmz8
-	gK6sa8KOUd9cgXiOD0Pt+nn8+5Q52WwDmw5Y4=
-Received: by 10.110.26.20 with SMTP id 20mr5747470tiz.23.1215761139731;
-	Fri, 11 Jul 2008 00:25:39 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 11 Jul 2008 00:25:39 -0700 (PDT)
-Message-ID: <ca0f59980807110025m3ad93c8at706dcde24131dd97@mail.gmail.com>
-Date: Fri, 11 Jul 2008 15:25:39 +0800
-From: Bean <bean123ch@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1KHDFH-0005pU-LY
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 03:40:51 -0400
+Received: from fz (e180050190.adsl.alicedsl.de [85.180.50.190])
+	by mrelayeu.kundenserver.de (node=mrelayeu0) with ESMTP (Nemesis)
+	id 0MKwh2-1KHDAK0f3U-00010Y; Fri, 11 Jul 2008 09:35:40 +0200
+Message-ID: <AE1B09919A134F0E9D76869E67654202@fz>
+From: "Felix Zielcke" <fzielcke@z-51.de>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <D3847051B34641FA9E3E67FBBDEF6C01@fz>
+References: <ca0f59980807041059u7fc01857tc225ab1bbd0df5e1@mail.gmail.com><D3847051B34641FA9E3E67FBBDEF6C01@fz>
+	<ca0f59980807110025m3ad93c8at706dcde24131dd97@mail.gmail.com>
+Date: Fri, 11 Jul 2008 09:35:32 +0200
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980807041059u7fc01857tc225ab1bbd0df5e1@mail.gmail.com>
-	<D3847051B34641FA9E3E67FBBDEF6C01@fz>
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
+Content-Type: multipart/mixed;
+	boundary="----=_NextPart_000_001F_01C8E339.76A6C0E0"
+X-Priority: 3
+X-MSMail-Priority: Normal
+Importance: Normal
+X-Mailer: Microsoft Windows Live Mail 12.0.1606
+X-MimeOLE: Produced By Microsoft MimeOLE V12.0.1606
+X-Provags-ID: V01U2FsdGVkX1+7dnA4qpzRBBZgaGQhNfTPMEeXabwaz5SlUpA
+	nmvppmlwtfLsJ3rEEjZk8/DC+YH4XtcRfsxlPdy+Lqomr0/kWX
+	fKepabynbJ5Gk4pUa/WIESw6PQ3VfGe
+X-detected-kernel: by mx20.gnu.org: Linux 2.6? (barebone, rare!)
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: [PATCH] ext4 extent support
 X-BeenThere: grub-devel@gnu.org
@@ -64,40 +53,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Jul 2008 07:25:45 -0000
+X-List-Received-Date: Fri, 11 Jul 2008 07:41:07 -0000
 
-On Fri, Jul 11, 2008 at 5:30 AM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> From: "Bean" <bean123ch@gmail.com>
-> Sent: Friday, July 04, 2008 7:59 PM
-> To: "The development of GRUB 2" <grub-devel@gnu.org>
-> Subject: [PATCH] ext4 extent support
->
->> Hi,
->>
->> This patch add support for extents in ext4.
->>
->> --
->> Bean
->>
->
-> Any news? Will it be committed soon?
-> Just saw that there's a commit on e2fsprogs 1.41 wich enables uninit_bg
-> enables for ext4 by default.
-> It would be very nice if grub would support that, too :)
->
-> huge_file,dir_nlink,extra_isize are enabled now, too but these are ROCOMPAT
-> features so no need to worry
->
-> Tytso wants to get e2fsprogs 1.41 into lenny [1]
-> Woudn' be that bad if grub would support ext4 on lenny
->
-> [1] http://lists.debian.org/debian-release/2008/07/msg00120.html
+Dies ist eine mehrteilige Nachricht im MIME-Format.
 
-Hi,
+------=_NextPart_000_001F_01C8E339.76A6C0E0
+Content-Type: text/plain;
+	format=flowed;
+	charset="iso-8859-1";
+	reply-type=original
+Content-Transfer-Encoding: 7bit
 
-Can you make a small test image with uninit_bg flag enabled ?
+From: "Bean" <bean123ch@gmail.com>
+Sent: Friday, July 11, 2008 9:25 AM
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+Subject: Re: [PATCH] ext4 extent support
 
--- 
-Bean
+> Hi,
+>
+> Can you make a small test image with uninit_bg flag enabled ?
+>
+> -- 
+> Bean
+
+Attached, i made it 30 MB big, because that's the size of the /boot I tested 
+with but that shouldn't matter
+Thanks for working on it, very nice :) 
+
+------=_NextPart_000_001F_01C8E339.76A6C0E0
+Content-Type: application/octet-stream;
+	name="ext4.img.bz2"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+	filename="ext4.img.bz2"
+
+QlpoOTFBWSZTWRsgxokAATp/////////////////////////////////////////////4AsfA+J8
+AAAAIfee+AAB55sBEASYAATAAAAAAAAABMAAAjB+qAAAAAAAmAACaMIyaMAABMATJgAAAAAAGFFJ
+pkGCYmjRgCYTIGg00wBMmE0wJkNGQ00aDTTQ0GB/+qqAmExDRpiMhpphGQxBkNNBkZMRkwJggwAA
+mGn/4/VVVDCU0NNADRo0ANDEGRo00AADQ3/6qqZNAD0g9+lU0ANABoGgAGgAMgxDJpoyA0MEZAAG
+QDQAABkNABEpU//8VSlQAAAAAAANAAAAAAAAAGgANAANAA0AZAAAAAGQAAaMgAAaAAAAz1Kam00m
+AE0xNNGAJ6TJgAEyZMAMhMEBoaMCNMAmI0wmE0xoTAmAgZGDQAIxPUGmAJgAhgBDATBGgiSiJqHp
+KeBNqHop5R6mZTBNqZommgPUAPUDT1DTBG03qoYIyPUeTUep7VAeoAep7QaoAMjQGmIxDBNMAmTT
+CYhkaAGnqPQmg9QLcbdWbhzPnQu3263mxyg2tjhhlMW42uFknWtrfuZO6XpkMvxbsL8EAL0AEMaN
+5maiZiAAGdhyM0syXq0RbxMe0R18VycVDPwFVzEARURyuHk7BREUT4sVFRVRysAAFQzkRBVFQrDQ
+pRvZnMJliC3LLiG8ae0uA4ZAwyJhkG/i53L4kmeur4fP0Ggme8RieJ0O7+K3rQ73otHyB5iji8lI
+A4AVJ5SUlpianDwTy9QUVJTVEpVSVVWV+WsLPMWlvmrhsur3hYGFiY2QcbjQZSBFmZ2hm5zS1NbY
+REEbef0OibB0un1Bjd1et12/sdlwcXJzJA4Ova7bo7dx3N3h5ent8fX7uv8BAkg78F4IKDNIcV6i
+BRFohExQ3xRZIIyNiwGh4wjAjQjo8Q+MGzDCxw2QbQNqG2DbhkBkN7Ys+OwxYa6CiiIouvY/1I4+
+Pj49oFtttto22222uNEbly5cuVmrKJ1btayqdW41uyt80VaczdU5q3VVVVd9222222zKqtZUarfK
+qsyqrKqs4rrbbbbbaqqqqqqqqqqqqqqqqqqqqqqqqqrKqtZVVmVVVVVVVVdl1ttttttVVVVVOu+e
+e3je3t7ebdVVVVVVVVVVVVqqqqqqqqqqqqqqqqqqqqqqbdVVlVVVVVVVVVcY1ttttttayqqqqqqq
+qqqqqqqpVVVVVVV1iq72ZVVmKqqsrmLKqqtWVVVVVVVVVVVVVVVVVVVVZlVVVVVVVVVVVVVVVVTq
+3WVVVVVVVVVVVVVVVVVVVVZlVVVVVVVVVVVVUAAAAAADiq5iqqqqqq4qqq5iqqqq+F1aqnNKrpVd
+KqqgDmKrmKrmKrrFVzFVzFVzFXfdWZVOYquYqulUAAAAAAAAAVUAAAAAAAAAAAAAdKoAAAAAAAAA
+AAAAqoA6VQAAAAAAAAAAAAAAAAAA4HSqAAAAAAAAAAAAAAAAASqAAAAAAAAAAAAAAAAAAAAAADiq
+c70qgAEqgCqgAAAAAAqqquKoAAC7nc7tZrNaVXWs1rWZms1rNaVQAAAssssstG9DfY45EyUSoDZB
+MsxFG5EALrBCyCot22hRcsxQNgxBVCyCIioosbjSGic1ZZIp1vsa0rPWN9u+vbXDgmULSna8D55t
+t/tA76PCwdTtXb2Ibm9X/pgDAGDBgwYMGBSlKUpSlU1ERERERESyoiIju0aWxpCs2bNntlPFwUpV
+nU8ojA0tTXQgAAAAAAADYCjpKWm+tP9vvUVNVV/j81lb+q79/yvsLGys7S1tre4ubq7vL2+v8DB/
+uFh4mLFY2PkZOV/svM/+bnZ+ho6Wnqautr7Gztbe5u72/wcPFx8lFy83P0as9R62vsbPs/m1t7m7
+vb39/2/8iYghMQQcUGABMKkBacZUC1tVXDihQ/D3fHf/f0/TaC/g6kAHYHZB2gB3T2Qd8Hgs4D/4
+PNBtgAAAAAAAAAAAAAAAAAAAAAAAAB3AAAzgJwwzvLHDGudzMzKqqqqqqqqqqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqqqqqqqqqqqqwAAAAAAAAAAAAAAAAAAAAAAAAAAAM4CsMM7yxw8rHkMczG+c5
+3Nzcru/P4Y3eZjfobu7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7AAAG5gAAAAA
+AAAAAAAAAAAAAAAAAAZwH2cfvYzjjnmZjm45uGOWPi+Lj+nOsJmZmZmZnPs+mZmZmZmZmZmZmZmZ
+mZmZmZmZmZmZmZmZmZmZmZnY8McNmywxyyw9vlhhmZVhl861pLYJJoVSA1BkQkPLMSoJJdiVBkGR
+CT3DErXNDWyaWoMgyDIM3AsyW4a+9XZLLNT0ssyWXZMLrsMcpdifrsUGdgTwAAAAAAAAAAdAAAAA
+AAAAAB8/lVVVVVYD3xuwAbrjvIAAaCGsiEgyDIMiEgyDIOkTYNONYGssNnrHCsGRZBkvxKgyeiyR
+VQLLChqASDIM1IUNQZDGgVBkGQZrWhqmvNTumBbFnR0hUGT9jEqDIMgad2lyxLYJIMmoCJUGQZBk
+zaSDAqkKjAqJIknrmBUPQxqD9kI1AZDjoNRy8Kj8SFRbJUAqqGRZBkGQZB0AVXpGJUGTp8cscPmY
+8DjnWbvGGGWOGZlhjllGkee9T6aIiIiIiIiI0n0sREar6iIiIiIiI1WIiNaiI1iIiI9pr2t7DERE
+RERERtsRERERERERERERERERERERERERvEREb7EfSj5+GGG95YY5ZDIMl+JUGQZPQRKgGqeLeLbN
+WhcpZBkGThwiVNbNWwLIMmVyGks3QViZ6ktgyDIhJiRKzdDUs0jWmYFs8WxK9gqV49iWQ3LA4BgY
+TAxGBl4HahVCGq0vXf5LVBNM+0pEYxR+WHo6VftMB0+hpN6Yons4Ch+l38KA0bAzm90AB7cIHNsB
+6piK6hiIZxiHkg840HCRPMsURURRffpBZL8pF23ydjRcmLOa/+LuSKcKEgNkGNEg
+
+------=_NextPart_000_001F_01C8E339.76A6C0E0--
+
 
 
