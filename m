@@ -1,43 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KHNKM-0000m2-F8
-	for mharc-grub-devel@gnu.org; Fri, 11 Jul 2008 14:26:42 -0400
+	id 1KHNQn-0002oZ-9q
+	for mharc-grub-devel@gnu.org; Fri, 11 Jul 2008 14:33:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KHNKK-0000kZ-EC
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 14:26:40 -0400
+	id 1KHNQj-0002lR-3E
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 14:33:17 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KHNKJ-0000kI-Pc
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 14:26:40 -0400
-Received: from [199.232.76.173] (port=37030 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KHNKJ-0000kF-LP
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 14:26:39 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:61152)
+	id 1KHNQh-0002jW-9L
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 14:33:15 -0400
+Received: from [199.232.76.173] (port=45192 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KHNQf-0002iV-O7
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 14:33:13 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:64191)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KHNKJ-0002cX-97
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 14:26:39 -0400
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KHNQe-0003ad-NE
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 14:33:13 -0400
 Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 11 Jul 2008 14:26:38 -0400
+	by c60.cesmail.net with ESMTP; 11 Jul 2008 14:33:11 -0400
 Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
 	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id E4B5B4F1869
-	for <grub-devel@gnu.org>; Fri, 11 Jul 2008 14:26:37 -0400 (EDT)
+	by relay.cesmail.net (Postfix) with ESMTP id 500CB4F1869
+	for <grub-devel@gnu.org>; Fri, 11 Jul 2008 14:33:11 -0400 (EDT)
 From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980807101220oa22ff4t3ef70b234f341e65@mail.gmail.com>
-References: <48762C0A.9060201@isaac.cedarswampstudios.org>
-	<20080710114900.jom7clri80oswosk-cebfxv@webmail.spamcop.net>
-	<4876323D.6020703@isaac.cedarswampstudios.org>
-	<ca0f59980807100931k683d60edpccc8ba80d231a7f4@mail.gmail.com>
-	<1215710980.5054.14.camel@rd>
-	<ca0f59980807101220oa22ff4t3ef70b234f341e65@mail.gmail.com>
+In-Reply-To: <48775E47.8010307@t-online.de>
+References: <1215264476.26019.160.camel@localhost>
+	<1215293427.17114.2.camel@dv> <1215298499.26019.192.camel@localhost>
+	<20080706183042.GA22023@thorin> <1215374534.26019.194.camel@localhost>
+	<48726DB3.9000809@t-online.de> <4873AC32.3060004@t-online.de>
+	<1215586047.31230.27.camel@dv> <1KGZ7b-1EcJsG0@fwd32.aul.t-online.de>
+	<1215626250.26246.9.camel@dv> <48766231.9050006@t-online.de>
+	<20080711045342.b0nyj58aduwo0co8-cebfxv@webmail.spamcop.net>
+	<20080711050758.mg9lg38ioksocosw-cebfxv@webmail.spamcop.net>
+	<48775E47.8010307@t-online.de>
 Content-Type: text/plain
-Date: Fri, 11 Jul 2008 14:26:37 -0400
-Message-Id: <1215800797.29731.16.camel@dv>
+Date: Fri, 11 Jul 2008 14:33:10 -0400
+Message-Id: <1215801190.30367.3.camel@dv>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
 Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] GRUB Loading message
+Subject: Re: Endianness macros capitalization
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,24 +53,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Jul 2008 18:26:40 -0000
+X-List-Received-Date: Fri, 11 Jul 2008 18:33:19 -0000
 
-On Fri, 2008-07-11 at 03:20 +0800, Bean wrote:
-> On Fri, Jul 11, 2008 at 1:29 AM, Pavel Roskin <proski@gnu.org> wrote:
-> > There is no such function.  Somebody could write a cron script that
-> > would check the Subversion repository and send messages for new commits.
-> > But such things is not my strong side.  I'll appreciate if somebody else
-> > does it.
+On Fri, 2008-07-11 at 15:21 +0200, Christian Franke wrote:
 
-> I google it a bit, it seems git can send email notification. There is
-> a script /usr/share/doc/git-core/contrib/hooks/post-receive-email, you
-> can copy it to the .git/hooks/post-receive. You also need to setup a
-> few variables using git-config.
+> Very nice optimization idea!
+> 
+> The practical advantage is probably limited by the fact that kernel.img 
+> and most of the modules typically included in a i386-pc core.img are not 
+> affected.
+> 
+> I attached a diff of "size *.mod" outputs for the test mentioned in my 
+> last mail. '-' original code, '+' grub_swap_*() replaced by dummies. 
+> Large savings potential is in afs.mod, hfs*.mod, and xfs.mod.
+...
+> -   4980	     40	     16	   5036	   13ac	xfs.mod
+> +   2924	     40	     16	   2980	    ba4	xfs.mod
 
-git can send notifications, but I would prefer that we use standard
-mechanisms and don't rely on the git mirror.  I don't have a server I
-can keep online at all times.  It may be OK for the git mirror, but I
-would hate to see notifications delayed because of that.
+It is a big deal for xfs users.  Even more so for gpt+raid+lvm+xfs
+users, who are against the wall :-)
 
 -- 
 Regards,
