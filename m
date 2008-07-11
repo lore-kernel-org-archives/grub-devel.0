@@ -1,53 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KHDod-0005u1-HY
-	for mharc-grub-devel@gnu.org; Fri, 11 Jul 2008 04:17:19 -0400
+	id 1KHEAN-00071c-5t
+	for mharc-grub-devel@gnu.org; Fri, 11 Jul 2008 04:39:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KHDoc-0005tU-B1
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:17:18 -0400
+	id 1KHEAK-0006zi-JI
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:39:44 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KHDoa-0005sX-JR
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:17:17 -0400
-Received: from [199.232.76.173] (port=59667 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KHDoa-0005sU-AW
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:17:16 -0400
-Received: from ti-out-0910.google.com ([209.85.142.189]:15670)
+	id 1KHEAI-0006yH-L5
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:39:43 -0400
+Received: from [199.232.76.173] (port=57030 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KHEAI-0006y4-6q
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:39:42 -0400
+Received: from moutng.kundenserver.de ([212.227.126.177]:49611)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KHDoX-0000oe-L3
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:17:14 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1547054tia.10
-	for <grub-devel@gnu.org>; Fri, 11 Jul 2008 01:17:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=Q0cryXD5RvdjKORky+bc8Z/nsI+VN1+uhOqJjnzO5Ls=;
-	b=ie1TK619TbhUZnLBnpo4A2cqf3UwdAYDi8qa0eR9MlicwFDTlWMJNBrVKS8uMcfHv8
-	ImejD4OqU10aTt3OsQbNAOXQNyp0wNVHhreISQhh4A0/cXr+eqRpsVfT+9xpgpqYbU+0
-	AKjx75v9NfdLbEt6S39CF58N1xc1ffcKr1tuU=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=YSoZcmEBw3fI6gTKpO2ZM+lETUkR/1FeN6msdacTrKb/ImJQwqxoO32SBkTRlu8vUK
-	8mgYkx/txLoUxKKEqRUsilHOmHhgPOAPaAvJhV5eAInUpNyvDwmkD384tE/HKDbtUjiq
-	r6fpX+dZtkFIOHks83gUZxsXDkakkkJsrJQoY=
-Received: by 10.110.93.12 with SMTP id q12mr5786640tib.16.1215764226409;
-	Fri, 11 Jul 2008 01:17:06 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 11 Jul 2008 01:17:06 -0700 (PDT)
-Message-ID: <ca0f59980807110117ycd1b586s5ed66d60e7e46e9f@mail.gmail.com>
-Date: Fri, 11 Jul 2008 16:17:06 +0800
-From: Bean <bean123ch@gmail.com>
+	(envelope-from <fzielcke@z-51.de>) id 1KHEAH-0004m3-Lb
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:39:42 -0400
+Received: from fz (e180050190.adsl.alicedsl.de [85.180.50.190])
+	by mrelayeu.kundenserver.de (node=mrelayeu0) with ESMTP (Nemesis)
+	id 0MKwh2-1KHEAG2wjC-0000xC; Fri, 11 Jul 2008 10:39:40 +0200
+Message-ID: <2A763A121BC1406BB029D5488C4E5A10@fz>
+From: "Felix Zielcke" <fzielcke@z-51.de>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <AE1B09919A134F0E9D76869E67654202@fz>
+References: <ca0f59980807041059u7fc01857tc225ab1bbd0df5e1@mail.gmail.com><D3847051B34641FA9E3E67FBBDEF6C01@fz><ca0f59980807110025m3ad93c8at706dcde24131dd97@mail.gmail.com><AE1B09919A134F0E9D76869E67654202@fz>
+	<ca0f59980807110117ycd1b586s5ed66d60e7e46e9f@mail.gmail.com>
+Date: Fri, 11 Jul 2008 10:39:33 +0200
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+Content-Type: text/plain; format=flowed; charset="iso-8859-1";
+	reply-type=original
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980807041059u7fc01857tc225ab1bbd0df5e1@mail.gmail.com>
-	<D3847051B34641FA9E3E67FBBDEF6C01@fz>
-	<ca0f59980807110025m3ad93c8at706dcde24131dd97@mail.gmail.com>
-	<AE1B09919A134F0E9D76869E67654202@fz>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+X-Priority: 3
+X-MSMail-Priority: Normal
+Importance: Normal
+X-Mailer: Microsoft Windows Live Mail 12.0.1606
+X-MimeOLE: Produced By Microsoft MimeOLE V12.0.1606
+X-Provags-ID: V01U2FsdGVkX1+Yl02DqJHauvOEry4qhbIeD9tOBOpMmVq9A5k
+	YrQm5iPGzu66oJx6z05QTB9/XCsO+CrwyHKJPvr/9zrDwQVGRL
+	zdEbgAOIWkaKNloNkOMhvO32L49A7JS
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
 Subject: Re: [PATCH] ext4 extent support
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -61,35 +49,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Jul 2008 08:17:18 -0000
+X-List-Received-Date: Fri, 11 Jul 2008 08:39:44 -0000
 
-On Fri, Jul 11, 2008 at 3:35 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> From: "Bean" <bean123ch@gmail.com>
-> Sent: Friday, July 11, 2008 9:25 AM
-> To: "The development of GRUB 2" <grub-devel@gnu.org>
-> Subject: Re: [PATCH] ext4 extent support
+From: "Bean" <bean123ch@gmail.com>
+Sent: Friday, July 11, 2008 10:17 AM
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+Subject: Re: [PATCH] ext4 extent support
+
+> Hi,
 >
->> Hi,
->>
->> Can you make a small test image with uninit_bg flag enabled ?
->>
->> --
->> Bean
+> Is the image empty ? Perhaps you can add a few files to it. Also, you
+> can use grub-fstest to check if grub can access it, For example:
 >
-> Attached, i made it 30 MB big, because that's the size of the /boot I tested
-> with but that shouldn't matter
-> Thanks for working on it, very nice :)
 
-Hi,
+Urm, yeah sorry, didn't think that it could be more helpful with files on it
+I copied now my /boot to it
+Seems like 1,9 MB is too big for the mailing list, message returned
+So i just uploaded to rapidshare
 
-Is the image empty ? Perhaps you can add a few files to it. Also, you
-can use grub-fstest to check if grub can access it, For example:
+http://rapidshare.com/files/128833892/ext4.img.bz2.html
 
-grub-fstest ext4.img ls /
-grub-fstest ext4.img ls /boot
-grub-fstest ext4.img hex /boot/grub.cfg
+But if you like i'll send it to you offlist
 
--- 
-Bean
+> grub-fstest ext4.img ls /
+> grub-fstest ext4.img ls /boot
+> grub-fstest ext4.img hex /boot/grub.cfg
+
+just with ext4.img it didn't worked, it complained about not using an
+absolute path
+
+# grub2/grub-fstest /root/ext4.img ls /
+lost+found/ grub/ System.map-2.6.26-rc9 config-2.6.26-rc9 vmlinuz-2.6.26-rc9
+# grub2/grub-fstest /root/ext4.img ls /grub/
+_linux.mod amiga.mod ascii.pff biosdisk.mod bitmap.mod cdboot.img [...]
+vbeinfo.mod video.mod
+# grub2/grub-fstest /root/ext4.img hex /grub/grub.cfg
+00000000  23 0a 23 20 44 4f 20 4e  4f 54 20 45 44 49 54 20  |#.# DO NOT EDIT
+|
+00000010  54 48 49 53 20 46 49 4c  45 0a 23 0a 23 20 49 74  |THIS FILE.#.#
+It|
+00000020  20 69 73 20 61 75 74 6f  6d 61 74 69 63 61 6c 6c  | is
+automaticall|
+[...]
+00000470  44 20 2f 65 74 63 2f 67  72 75 62 2e 64 2f 33 30  |D
+/etc/grub.d/30|
+00000480  5f 6f 73 2d 70 72 6f 62  65 72 20 23 23 23 0a     |_os-prober
+###.|
+# grub2/grub-fstest /root/ext4.img hex /vmlinuz-2.6.26-rc9
+grub-fstest: error: read error at offset 0.
+# grub2/grub-fstest /root/ext4.img ls /vmlinuz-2.6.26-rc9
+vmlinuz-2.6.26-rc9 
+
 
 
