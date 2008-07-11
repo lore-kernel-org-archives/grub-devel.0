@@ -1,42 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KHEAN-00071c-5t
-	for mharc-grub-devel@gnu.org; Fri, 11 Jul 2008 04:39:47 -0400
+	id 1KHENx-0004q7-Fk
+	for mharc-grub-devel@gnu.org; Fri, 11 Jul 2008 04:53:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KHEAK-0006zi-JI
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:39:44 -0400
+	id 1KHENv-0004pP-Hg
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:53:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KHEAI-0006yH-L5
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:39:43 -0400
-Received: from [199.232.76.173] (port=57030 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KHEAI-0006y4-6q
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:39:42 -0400
-Received: from moutng.kundenserver.de ([212.227.126.177]:49611)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KHEAH-0004m3-Lb
-	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:39:42 -0400
-Received: from fz (e180050190.adsl.alicedsl.de [85.180.50.190])
-	by mrelayeu.kundenserver.de (node=mrelayeu0) with ESMTP (Nemesis)
-	id 0MKwh2-1KHEAG2wjC-0000xC; Fri, 11 Jul 2008 10:39:40 +0200
-Message-ID: <2A763A121BC1406BB029D5488C4E5A10@fz>
-From: "Felix Zielcke" <fzielcke@z-51.de>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-References: <ca0f59980807041059u7fc01857tc225ab1bbd0df5e1@mail.gmail.com><D3847051B34641FA9E3E67FBBDEF6C01@fz><ca0f59980807110025m3ad93c8at706dcde24131dd97@mail.gmail.com><AE1B09919A134F0E9D76869E67654202@fz>
-	<ca0f59980807110117ycd1b586s5ed66d60e7e46e9f@mail.gmail.com>
-Date: Fri, 11 Jul 2008 10:39:33 +0200
+	id 1KHENt-0004oy-Su
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:53:47 -0400
+Received: from [199.232.76.173] (port=59199 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KHENt-0004os-OI
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:53:45 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:19250)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KHENs-0007F7-Co
+	for grub-devel@gnu.org; Fri, 11 Jul 2008 04:53:45 -0400
+Received: from unknown (HELO delta2) ([192.168.1.50])
+	by c60.cesmail.net with ESMTP; 11 Jul 2008 04:53:42 -0400
+Received: from pool-71-175-118-78.phlapa.east.verizon.net
+	(pool-71-175-118-78.phlapa.east.verizon.net [71.175.118.78]) by
+	webmail.spamcop.net (Horde MIME library) with HTTP; Fri, 11 Jul 2008
+	04:53:42 -0400
+Message-ID: <20080711045342.b0nyj58aduwo0co8-cebfxv@webmail.spamcop.net>
+Date: Fri, 11 Jul 2008 04:53:42 -0400
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <1215264476.26019.160.camel@localhost>
+	<1215293427.17114.2.camel@dv> <1215298499.26019.192.camel@localhost>
+	<20080706183042.GA22023@thorin> <1215374534.26019.194.camel@localhost>
+	<48726DB3.9000809@t-online.de> <4873AC32.3060004@t-online.de>
+	<1215586047.31230.27.camel@dv> <1KGZ7b-1EcJsG0@fwd32.aul.t-online.de>
+	<1215626250.26246.9.camel@dv> <48766231.9050006@t-online.de>
+In-Reply-To: <48766231.9050006@t-online.de>
 MIME-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="iso-8859-1";
-	reply-type=original
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-X-MSMail-Priority: Normal
-Importance: Normal
-X-Mailer: Microsoft Windows Live Mail 12.0.1606
-X-MimeOLE: Produced By Microsoft MimeOLE V12.0.1606
-X-Provags-ID: V01U2FsdGVkX1+Yl02DqJHauvOEry4qhbIeD9tOBOpMmVq9A5k
-	YrQm5iPGzu66oJx6z05QTB9/XCsO+CrwyHKJPvr/9zrDwQVGRL
-	zdEbgAOIWkaKNloNkOMhvO32L49A7JS
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] ext4 extent support
+Content-Type: text/plain;
+	charset=UTF-8;
+	DelSp="Yes";
+	format="flowed"
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Internet Messaging Program (IMP) H3 (4.1.4)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Endianness macros capitalization
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,56 +54,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Jul 2008 08:39:44 -0000
+X-List-Received-Date: Fri, 11 Jul 2008 08:53:47 -0000
 
-From: "Bean" <bean123ch@gmail.com>
-Sent: Friday, July 11, 2008 10:17 AM
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-Subject: Re: [PATCH] ext4 extent support
+Quoting Christian Franke <Christian.Franke@t-online.de>:
 
-> Hi,
->
-> Is the image empty ? Perhaps you can add a few files to it. Also, you
-> can use grub-fstest to check if grub can access it, For example:
->
+> #define grub_swap_bytes32(x) \
+> ({ \
+>   grub_uint32_t _x =3D (x), _y; \
+>   asm ( \
+>        "xchgb %b0,%h0\n" \
+>        "roll $0x10,%0\n" \
+>        "xchgb %b0,%h0\n" \
+>        : "=3Dq"(_y) : "0"(_x) \
+>    ); \
+>    _y; \
+> })
 
-Urm, yeah sorry, didn't think that it could be more helpful with files on it
-I copied now my /boot to it
-Seems like 1,9 MB is too big for the mailing list, message returned
-So i just uploaded to rapidshare
+Results are much better for the inline implementation with gcc 4.3.1 =20
+(Fedora development AKA Rawhide).
 
-http://rapidshare.com/files/128833892/ext4.img.bz2.html
+I tried the idea I suggested (let gcc use any register and optimize in =20
+the assembler).  The result was a true monstrosity, and it failed to =20
+beat your approach, where gcc is forced to use the first four =20
+registers.  The size of all modules together increased by 8 bytes.
 
-But if you like i'll send it to you offlist
+However, this code beats everything in my tests by a wide margin:
 
-> grub-fstest ext4.img ls /
-> grub-fstest ext4.img ls /boot
-> grub-fstest ext4.img hex /boot/grub.cfg
+#define grub_swap_lo(x) \
+({ \
+   grub_uint32_t _x =3D (x), _y; \
+   asm ( \
+        "xchgb %b0,%h0\n" \
+        : "=3Dq"(_y) : "0"(_x) \
+    ); \
+    _y; \
+})
+#define grub_swap_hi(x) \
+({ \
+   grub_uint32_t _x =3D (x), _y; \
+   asm ( \
+        "roll $0x10,%0\n" \
+        : "=3Dr"(_y) : "0"(_x) \
+    ); \
+    _y; \
+})
+#define grub_swap_bytes32(x) grub_swap_lo(grub_swap_hi(grub_swap_lo(x)))
 
-just with ext4.img it didn't worked, it complained about not using an
-absolute path
+It needs some cleanups to avoid warnings and use better names, but I =20
+think it should go in.  Telling gcc the little details really helps.
 
-# grub2/grub-fstest /root/ext4.img ls /
-lost+found/ grub/ System.map-2.6.26-rc9 config-2.6.26-rc9 vmlinuz-2.6.26-rc9
-# grub2/grub-fstest /root/ext4.img ls /grub/
-_linux.mod amiga.mod ascii.pff biosdisk.mod bitmap.mod cdboot.img [...]
-vbeinfo.mod video.mod
-# grub2/grub-fstest /root/ext4.img hex /grub/grub.cfg
-00000000  23 0a 23 20 44 4f 20 4e  4f 54 20 45 44 49 54 20  |#.# DO NOT EDIT
-|
-00000010  54 48 49 53 20 46 49 4c  45 0a 23 0a 23 20 49 74  |THIS FILE.#.#
-It|
-00000020  20 69 73 20 61 75 74 6f  6d 61 74 69 63 61 6c 6c  | is
-automaticall|
-[...]
-00000470  44 20 2f 65 74 63 2f 67  72 75 62 2e 64 2f 33 30  |D
-/etc/grub.d/30|
-00000480  5f 6f 73 2d 70 72 6f 62  65 72 20 23 23 23 0a     |_os-prober
-###.|
-# grub2/grub-fstest /root/ext4.img hex /vmlinuz-2.6.26-rc9
-grub-fstest: error: read error at offset 0.
-# grub2/grub-fstest /root/ext4.img ls /vmlinuz-2.6.26-rc9
-vmlinuz-2.6.26-rc9 
+Sum of module sizes ("du -b -S"):
 
+366976  original
+364988  "=3Dq", xchgb
+365460  "=3Dq", rolw $8,%w0
+365420  "=3Dr", rolw $8,%w0
+364996  monstrosity ("=3Dr", conditional xchgb/rolw)
+364728  "little details"
+
+With my compiler, everything beats the code we have.
+
+--=20
+Regards,
+Pavel Roskin
 
 
