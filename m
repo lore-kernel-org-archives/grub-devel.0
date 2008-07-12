@@ -1,45 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KHh0Y-0002rw-0W
-	for mharc-grub-devel@gnu.org; Sat, 12 Jul 2008 11:27:34 -0400
+	id 1KHh1x-00039i-6q
+	for mharc-grub-devel@gnu.org; Sat, 12 Jul 2008 11:29:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KHh0X-0002rr-4q
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:27:33 -0400
+	id 1KHh1w-00039d-1i
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:29:00 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KHh0W-0002re-Bi
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:27:32 -0400
-Received: from [199.232.76.173] (port=56951 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KHh0W-0002rb-9W
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:27:32 -0400
-Received: from aybabtu.com ([69.60.117.155]:59664)
+	id 1KHh1u-00039R-Aq
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:28:58 -0400
+Received: from [199.232.76.173] (port=56977 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KHh1u-00039O-7k
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:28:58 -0400
+Received: from aybabtu.com ([69.60.117.155]:49693)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KHh0W-0000fr-0w
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:27:32 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KHh1t-0000rZ-W8
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:28:58 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KHgvf-0003eJ-0R
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 17:22:32 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KHgx2-0003eQ-9B
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 17:23:58 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KHgzd-0001NY-OE
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 17:26:37 +0200
-Date: Sat, 12 Jul 2008 17:26:37 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KHh0y-0001OF-Qf
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 17:28:00 +0200
+Date: Sat, 12 Jul 2008 17:28:00 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080712152637.GA5235@thorin>
-References: <486617C1.3040705@isaac.cedarswampstudios.org>
-	<ca0f59980806280455u3fb0afe9s40bc502339c21f89@mail.gmail.com>
-	<486820D7.2030404@isaac.cedarswampstudios.org>
-	<ca0f59980806292205r7e7a000bs35c014e866471d92@mail.gmail.com>
-	<486FFD84.5000607@isaac.cedarswampstudios.org>
-	<ca0f59980807052131s5ecaabb6ge04e1a0299d4fab0@mail.gmail.com>
-	<487392C9.40208@isaac.cedarswampstudios.org>
-	<ca0f59980807080931j158f133dpe08c964bf8e806d1@mail.gmail.com>
-	<20080712144131.GE25455@thorin>
-	<ca0f59980807120816j1cc3dfaewe18960abfa20091f@mail.gmail.com>
+Message-ID: <20080712152800.GB5235@thorin>
+References: <pan.2008.07.05.12.32.03@robots.org.uk>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980807120816j1cc3dfaewe18960abfa20091f@mail.gmail.com>
+In-Reply-To: <pan.2008.07.05.12.32.03@robots.org.uk>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -47,7 +38,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] New x86_64 EFI patch
+Subject: Re: Found two disks with the same number 0?!?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,27 +51,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Jul 2008 15:27:33 -0000
+X-List-Received-Date: Sat, 12 Jul 2008 15:29:00 -0000
 
-On Sat, Jul 12, 2008 at 11:16:31PM +0800, Bean wrote:
-> On Sat, Jul 12, 2008 at 10:41 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> > On Wed, Jul 09, 2008 at 12:31:53AM +0800, Bean wrote:
-> >> > -- I tried passing video=intelfb to linux; it worked under grub2-pc but
-> >> > didn't improve anything under efi.
-> >>
-> >> intelfb doesn't work. The only way to see console in efi is to use
-> >> video=vesafb or video=efifb.
-> >
-> > How come?  I thought intelfb used the bare hardware.
+
+Any comments on this?  I'm inclined to remove the check (or disable it, or
+turn it into a warning), but I'd like to hear what everyone else thinks
+first.
+
+On Sat, Jul 05, 2008 at 12:32:05PM +0000, Sam Morris wrote:
+> On my raid1-using system, I get the following error at boot:
 > 
-> The video register in efi mode is not setup in the same way as bios.
-> There are two sets of register. In EFI, set A is completely zero,
-> while set B have non-zero value. But in bios mode, both set have
-> non-zero value. I guess this is because bios have text and graphic
-> mode, while efi only have graphic mode. (text mode in efi is emulated)
-
-But isn't intelfb supposed to access the hardware without any support
-from bios/vesa or efi?
+>   error: Found two disks with the number 0?!?
+> 
+> Robert Millan suggested I apply a patch to print out the two disks with 
+> this problem; they are (hd1,2) and (hd3,2).
+> 
+> If I comment out this check then I can boot normally. Robert things GRUB 
+> is being too conservative here; perhaps this check should be removed?
+> 
+> Index: disk/raid.c
+> ===================================================================
+> --- disk/raid.c	(revision 1691)
+> +++ disk/raid.c	(working copy)
+> @@ -440,18 +440,6 @@
+>  
+>  	  return 0;
+>  	}
+> -  
+> -      if (array->device[sb.this_disk.number] != NULL)
+> -	{
+> -	  /* We found multiple devices with the same number. Again,
+> -	     this shouldn't happen.*/
+> -
+> -	  grub_error (GRUB_ERR_BAD_NUMBER,
+> -		      "Found two disks with the number %d?!?",
+> -		      sb.this_disk.number);
+> -
+> -	  return 0;
+> -	}
+>      }
+>  
+>    /* Add an array to the list if we didn't find any.  */
+> 
+> 
+> -- 
+> Sam Morris
+> http://robots.org.uk/
+>  
+> PGP key id 1024D/5EA01078
+> 3412 EA18 1277 354B 991B  C869 B219 7FDB 5EA0 1078
+> 
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
 -- 
 Robert Millan
