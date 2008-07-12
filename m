@@ -1,53 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KHidN-0001oy-By
-	for mharc-grub-devel@gnu.org; Sat, 12 Jul 2008 13:11:45 -0400
+	id 1KHieA-0002JA-OF
+	for mharc-grub-devel@gnu.org; Sat, 12 Jul 2008 13:12:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KHidK-0001oe-Tf
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 13:11:42 -0400
+	id 1KHie9-0002If-2M
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 13:12:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KHidI-0001oO-5c
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 13:11:41 -0400
-Received: from [199.232.76.173] (port=57100 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KHidH-0001oL-U1
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 13:11:39 -0400
-Received: from aybabtu.com ([69.60.117.155]:40428)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KHidH-00009z-KS
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 13:11:39 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KHiYP-0003qM-AL
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 19:06:39 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KHicW-0007m8-I2
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 19:10:52 +0200
-Date: Sat, 12 Jul 2008 19:10:52 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080712171052.GA29804@thorin>
-References: <ca0f59980806280455u3fb0afe9s40bc502339c21f89@mail.gmail.com>
-	<486820D7.2030404@isaac.cedarswampstudios.org>
-	<ca0f59980806292205r7e7a000bs35c014e866471d92@mail.gmail.com>
-	<486FFD84.5000607@isaac.cedarswampstudios.org>
-	<ca0f59980807052131s5ecaabb6ge04e1a0299d4fab0@mail.gmail.com>
-	<487392C9.40208@isaac.cedarswampstudios.org>
-	<ca0f59980807080931j158f133dpe08c964bf8e806d1@mail.gmail.com>
-	<20080712144131.GE25455@thorin>
-	<ca0f59980807120816j1cc3dfaewe18960abfa20091f@mail.gmail.com>
-	<ca0f59980807120826x59b20111sb5c126a922ab60f@mail.gmail.com>
+	id 1KHie7-0002IK-LM
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 13:12:32 -0400
+Received: from [199.232.76.173] (port=57171 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KHie7-0002IH-JO
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 13:12:31 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:62029)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1KHie7-0000M3-6r
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 13:12:31 -0400
+Received: from fz (e180018113.adsl.alicedsl.de [85.180.18.113])
+	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
+	id 0ML2xA-1KHie61EHe-0003Vc; Sat, 12 Jul 2008 19:12:30 +0200
+Message-ID: <A5C7DF1D689D4982A6D8B1AE7227CF00@fz>
+From: "Felix Zielcke" <fzielcke@z-51.de>
+To: <grub-devel@gnu.org>
+Date: Sat, 12 Jul 2008 19:12:21 +0200
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ca0f59980807120826x59b20111sb5c126a922ab60f@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] New x86_64 EFI patch
+Content-Type: text/plain; format=flowed; charset="iso-8859-1";
+	reply-type=original
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+X-MSMail-Priority: Normal
+Importance: Normal
+X-Mailer: Microsoft Windows Live Mail 12.0.1606
+X-MimeOLE: Produced By Microsoft MimeOLE V12.0.1606
+X-Provags-ID: V01U2FsdGVkX19b+2oWv/TLDio118Ye4bWZ307Tc4hqCSGwMr9
+	xU+N6HipJM22lOOAZrTA6X6C7BJh+5YDU5JAZyWKTNRHQ/azSG
+	r/FipJHpZKBRrdPVezxQPkvGHYMHnw7
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Isn't the todo list on wiki a bit out of date?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,36 +47,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Jul 2008 17:11:43 -0000
+X-List-Received-Date: Sat, 12 Jul 2008 17:12:33 -0000
 
-On Sat, Jul 12, 2008 at 11:26:25PM +0800, Bean wrote:
-> On Sat, Jul 12, 2008 at 11:16 PM, Bean <bean123ch@gmail.com> wrote:
-> >> Can you be more specific?  I thought grub was completely agnostic about Linux
-> >> parameters.
-> >
-> > In the parameter passed to linux kernel, there are fields for video
-> > adapter information, for example, frame buffer address, line length,
-> > etc. Normally, we don't have to worry about it, but in the case of
-> > efi, we must fill it in, as kernel can't detect the information
-> > properly.
-> 
-> Hi,
-> 
-> BTW, it's the real mode part of Linux kernel that takes care of such
-> job. It gathers video information by querying vbe. But in efi, we skip
-> the real mode part and jump to protected mode directly, so we must
-> also provide kernel with similar information that would be setup by
-> the real mode part.
+Just looked at it and saw it says Reiser3, NTFS and HFS+ are unsupported, 
+but there are modules for them.
+Though I don't know if they work :)
+And it says "perhaps uuid support", isn't there now a fs_uuid module for 
+that?
+Maybe some other things should be updated, too 
 
-Ah, I suppose this explains why Linux crashes when we try to load it via
-grub-linuxbios (I reused the i386-pc loader when doing the port, unaware
-that this would be an issue).
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
 
 
