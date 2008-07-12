@@ -1,49 +1,31 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KHgzX-0002TD-P1
-	for mharc-grub-devel@gnu.org; Sat, 12 Jul 2008 11:26:31 -0400
+	id 1KHh0Y-0002rw-0W
+	for mharc-grub-devel@gnu.org; Sat, 12 Jul 2008 11:27:34 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KHgzV-0002Qx-Gz
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:26:29 -0400
+	id 1KHh0X-0002rr-4q
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:27:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KHgzU-0002Ph-06
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:26:29 -0400
-Received: from [199.232.76.173] (port=56923 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KHgzT-0002Pe-Qk
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:26:27 -0400
-Received: from ag-out-0708.google.com ([72.14.246.240]:63776)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KHgzT-0000V6-IN
-	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:26:27 -0400
-Received: by ag-out-0708.google.com with SMTP id 31so4596871agc.10
-	for <grub-devel@gnu.org>; Sat, 12 Jul 2008 08:26:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=bE9w9c0nrsMU24Amd8sVXTjcWVhBFhonRrPWISJ7xQc=;
-	b=PnqdVWPPsJBJNq3vj2bo1e4d7IshBWiyNaTxQN4cR37W33JSzk7MQONs4QtrNKzeue
-	iMo3EQs6bdYfmyl52et9ZjAAeFdHjqwjPqLA0NvrL11RH5ie3N3DXsicKOV54K8jPAe4
-	YA+FL6EB39P5Mf7r+IoZEg5hkVIwqMYn9Owfk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=Fpm1MWoiccX8W6Z6AzM12bwRmQ8Koch5+Qm+nVxazqiEq8KEdbjrULMw8eACQuz35i
-	zNyUgqdU/vqQyK/ONWrQVsWzyiWzUZUup8odDkeIodqB/KDIbNOclcg7u/a5E0kMzsF6
-	wE6b0kGwWEJAUKQY0Nh1KDVSto8Sm0xacZBpA=
-Received: by 10.110.68.4 with SMTP id q4mr7201571tia.41.1215876386046;
-	Sat, 12 Jul 2008 08:26:26 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sat, 12 Jul 2008 08:26:25 -0700 (PDT)
-Message-ID: <ca0f59980807120826x59b20111sb5c126a922ab60f@mail.gmail.com>
-Date: Sat, 12 Jul 2008 23:26:25 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980807120816j1cc3dfaewe18960abfa20091f@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <48623F1B.4090801@isaac.cedarswampstudios.org>
+	id 1KHh0W-0002re-Bi
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:27:32 -0400
+Received: from [199.232.76.173] (port=56951 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KHh0W-0002rb-9W
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:27:32 -0400
+Received: from aybabtu.com ([69.60.117.155]:59664)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KHh0W-0000fr-0w
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 11:27:32 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KHgvf-0003eJ-0R
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 17:22:32 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KHgzd-0001NY-OE
+	for grub-devel@gnu.org; Sat, 12 Jul 2008 17:26:37 +0200
+Date: Sat, 12 Jul 2008 17:26:37 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080712152637.GA5235@thorin>
+References: <486617C1.3040705@isaac.cedarswampstudios.org>
 	<ca0f59980806280455u3fb0afe9s40bc502339c21f89@mail.gmail.com>
 	<486820D7.2030404@isaac.cedarswampstudios.org>
 	<ca0f59980806292205r7e7a000bs35c014e866471d92@mail.gmail.com>
@@ -53,7 +35,18 @@ References: <48623F1B.4090801@isaac.cedarswampstudios.org>
 	<ca0f59980807080931j158f133dpe08c964bf8e806d1@mail.gmail.com>
 	<20080712144131.GE25455@thorin>
 	<ca0f59980807120816j1cc3dfaewe18960abfa20091f@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <ca0f59980807120816j1cc3dfaewe18960abfa20091f@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] New x86_64 EFI patch
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -67,27 +60,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Jul 2008 15:26:29 -0000
+X-List-Received-Date: Sat, 12 Jul 2008 15:27:33 -0000
 
-On Sat, Jul 12, 2008 at 11:16 PM, Bean <bean123ch@gmail.com> wrote:
->> Can you be more specific?  I thought grub was completely agnostic about Linux
->> parameters.
->
-> In the parameter passed to linux kernel, there are fields for video
-> adapter information, for example, frame buffer address, line length,
-> etc. Normally, we don't have to worry about it, but in the case of
-> efi, we must fill it in, as kernel can't detect the information
-> properly.
+On Sat, Jul 12, 2008 at 11:16:31PM +0800, Bean wrote:
+> On Sat, Jul 12, 2008 at 10:41 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> > On Wed, Jul 09, 2008 at 12:31:53AM +0800, Bean wrote:
+> >> > -- I tried passing video=intelfb to linux; it worked under grub2-pc but
+> >> > didn't improve anything under efi.
+> >>
+> >> intelfb doesn't work. The only way to see console in efi is to use
+> >> video=vesafb or video=efifb.
+> >
+> > How come?  I thought intelfb used the bare hardware.
+> 
+> The video register in efi mode is not setup in the same way as bios.
+> There are two sets of register. In EFI, set A is completely zero,
+> while set B have non-zero value. But in bios mode, both set have
+> non-zero value. I guess this is because bios have text and graphic
+> mode, while efi only have graphic mode. (text mode in efi is emulated)
 
-Hi,
-
-BTW, it's the real mode part of Linux kernel that takes care of such
-job. It gathers video information by querying vbe. But in efi, we skip
-the real mode part and jump to protected mode directly, so we must
-also provide kernel with similar information that would be setup by
-the real mode part.
+But isn't intelfb supposed to access the hardware without any support
+from bios/vesa or efi?
 
 -- 
-Bean
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
