@@ -1,49 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KIHbr-00085M-Ip
-	for mharc-grub-devel@gnu.org; Mon, 14 Jul 2008 02:32:31 -0400
+	id 1KINJQ-0007yA-55
+	for mharc-grub-devel@gnu.org; Mon, 14 Jul 2008 08:37:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KIHbq-000849-84
-	for grub-devel@gnu.org; Mon, 14 Jul 2008 02:32:30 -0400
+	id 1KINJO-0007wj-Re
+	for grub-devel@gnu.org; Mon, 14 Jul 2008 08:37:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KIHbm-00083x-UR
-	for grub-devel@gnu.org; Mon, 14 Jul 2008 02:32:29 -0400
-Received: from [199.232.76.173] (port=56862 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KIHbm-00083u-Qh
-	for grub-devel@gnu.org; Mon, 14 Jul 2008 02:32:26 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:2693)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60)
-	(envelope-from <prvs=lampersperger.andreas=0748e03cb@heidenhain.de>)
-	id 1KIHbm-0002ba-Av
-	for grub-devel@gnu.org; Mon, 14 Jul 2008 02:32:26 -0400
-Received: from mx02.jhcn.net ([194.25.102.130])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <prvs=lampersperger.andreas=0748e03cb@heidenhain.de>)
-	id 1KIHbg-0000bM-CZ
-	for grub-devel@gnu.org; Mon, 14 Jul 2008 02:32:20 -0400
-Content-Type: multipart/mixed; boundary="===============0062743962=="
-Received: from de01ex02.GLOBAL.JHCN.NET ([10.1.1.22]) by
-	de01ex03.GLOBAL.JHCN.NET with Microsoft SMTPSVC(6.0.3790.2499);
-	Mon, 14 Jul 2008 08:31:59 +0200
-X-MimeOLE: Produced By Microsoft Exchange V6.5
-MIME-Version: 1.0
-Date: Mon, 14 Jul 2008 08:32:00 +0200
-Message-ID: <7B9B6F61B189D94CA8CEE58A449BF3A903668BF1@de01ex02.GLOBAL.JHCN.NET>
-In-Reply-To: <20080712142707.GA25455@thorin>
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-Thread-Topic: [PATCH] Test for files with ls
-Thread-Index: AcjkK4pnECkNVH2nT8KXvozbtdDfMgBToZCw
-References: <7B9B6F61B189D94CA8CEE58A449BF3A903338727@de01ex02.GLOBAL.JHCN.NET>
-	<20080712142707.GA25455@thorin>
-From: Lampersperger Andreas <lampersperger.andreas@heidenhain.de>
-To: "Robert Millan" <rmh@aybabtu.com>
-X-OriginalArrivalTime: 14 Jul 2008 06:31:59.0543 (UTC)
-	FILETIME=[51C17470:01C8E57B]
-X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: RE: [PATCH] Test for files with ls
+	id 1KINJN-0007um-Bt
+	for grub-devel@gnu.org; Mon, 14 Jul 2008 08:37:50 -0400
+Received: from [199.232.76.173] (port=58307 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KINJN-0007uf-7r
+	for grub-devel@gnu.org; Mon, 14 Jul 2008 08:37:49 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:34164)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KINJM-0002el-Tb
+	for grub-devel@gnu.org; Mon, 14 Jul 2008 08:37:49 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 14 Jul 2008 08:37:47 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 022AB4F1869
+	for <grub-devel@gnu.org>; Mon, 14 Jul 2008 08:37:46 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <200807130354.44386.okuji@enbug.org>
+References: <200807130354.44386.okuji@enbug.org>
+Content-Type: text/plain
+Date: Mon, 14 Jul 2008 08:37:45 -0400
+Message-Id: <1216039065.9995.28.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: subversion repository structure
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -56,90 +45,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Jul 2008 06:32:30 -0000
+X-List-Received-Date: Mon, 14 Jul 2008 12:37:51 -0000
 
---===============0062743962==
-MIME-Version: 1.0
-Content-Class: urn:content-classes:message
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+On Sun, 2008-07-13 at 03:54 +0200, Yoshinori K. Okuji wrote:
+> Hello,
+> 
+> Thank all of you for making effort on moving the version control system to 
+> Subversion. I think this is a big improvement, and I like it.
+> 
+> Now, I would like to talk about the structure. Currently, it looks like this:
+> 
+> trunk/
+>       grub/
+>       grub2/
+> tags/
+>       release*/
+> branches/
+>       prepare*/
+> 
+> IMO, this is not very convenient. This means that, when we want to create, 
+> say, version 1.99, we would tag both grub and grub2. This does not sound good 
+> to me.
 
-Hello Robert,
+If you look into any directory under tags or branches, is will have
+either grub or grub2.  So not everything needs to be "tagged" (there is
+no real tagging in Subversion, just copying).
 
-My experience showed me that a 'source' - command is not allowed to
-fail. In my grub.cfg is a 'source'-command which includes a
-grub.cfg.gfx. If I delete the grub.cfg.gfx also the grub.cfg is rejected
-and grub boot's as if there were no grub.cfg at all.
+Anyway, the current layout is in disagreement with the standard
+Subversion practices.
 
-I tested this with GRUB 1.96
+> So, I think that this would be more appropriate:
+> 
+> grub/
+>       trunk/
+>       tags/
+>       branches/
+> grub2/
+>       trunk/
+>       tags/
+>       branches/
+> 
+> Since grub and grub2 are totally different, it would be better to segregate 
+> them completely this way.
+> 
+> What is your opinion?
 
-By
-Anreas
+I think grub should be a branch, e.g. grub-legacy.  It is our stable
+branch essentially.  Even if the code is different, the purpose is the
+same.
 
+And we should avoid having intermediate "grub" or "grub2" directories
+anywhere.
 
------Original Message-----
-From: grub-devel-bounces+lampersperger.andreas=3Dheidenhain.de@gnu.org
-[mailto:grub-devel-bounces+lampersperger.andreas=3Dheidenhain.de@gnu.org]=
+As for the git mirroring, please don't worry.  There were no complaints
+after the Subversion switchover, so I guess another fresh import won't
+be a big problem.
 
-On Behalf Of Robert Millan
-Sent: Saturday, July 12, 2008 4:27 PM
-To: The development of GRUB 2
-Subject: Re: [PATCH] Test for files with ls
-
-On Mon, Jul 07, 2008 at 09:46:58AM +0200, Lampersperger Andreas wrote:
-> Hi,
->=20
-> I have there a small patch to commands/ls.c, whichs makes the=20
-> ls-command return an error for non existing fils (as the bash ls=20
-> command).
->=20
-> With this patch, one can have in the grub.cfg files statements like:
->=20
-> if ls /boot/grub/grub.cfg.gfx ; then
->     source /boot/grub/grub.cfg.gfx
-> fi
-
-You don't need this kind of protection.  Your script is equivalent to:
-
-  source /boot/grub/grub.cfg.gfx
-
-because commands are (intentionaly) allowed to fail.  Is there another
-use case for your proposed change?  (if not, I think it's better not to
-add it; we don't need to implement every feature in coreutils/bash).
-
---
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call... if you are unable to speak?
-(as seen on /.)
-
-
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-http://lists.gnu.org/mailman/listinfo/grub-devel
-
-
---===============0062743962==
-Content-Type: text/plain; charset="utf-8"
-MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-
----------------------------------------------------------------------------=
-----------------------------
-Registergericht: Traunstein / Registry Court: HRB 275 =E2=80=93 Sitz / Head=
- Office: Traunreut
-Aufsichtsratsvorsitzender / Chairman of Supervisory Board: Rainer Burkhard
-Gesch=C3=A4ftsf=C3=BChrung / Management Board: Thomas Sesselmann (Vorsitzen=
-der / Chairman),
-Michael Grimm, Rainer Hagl, Matthias Fauser
-
-E-Mail Haftungsausschluss / E-Mail Disclaimer: http://www.heidenhain.de/dis=
-claimer
-
-
---===============0062743962==--
+-- 
+Regards,
+Pavel Roskin
 
 
