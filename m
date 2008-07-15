@@ -1,42 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KIpR2-0007PP-Q4
-	for mharc-grub-devel@gnu.org; Tue, 15 Jul 2008 14:39:36 -0400
+	id 1KIrfg-00033m-JI
+	for mharc-grub-devel@gnu.org; Tue, 15 Jul 2008 17:02:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KIpR0-0007P8-G5
-	for grub-devel@gnu.org; Tue, 15 Jul 2008 14:39:34 -0400
+	id 1KIrfe-00033M-Cb
+	for grub-devel@gnu.org; Tue, 15 Jul 2008 17:02:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KIpQy-0007Ow-1f
-	for grub-devel@gnu.org; Tue, 15 Jul 2008 14:39:33 -0400
-Received: from [199.232.76.173] (port=38100 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KIpQx-0007Ot-Qc
-	for grub-devel@gnu.org; Tue, 15 Jul 2008 14:39:31 -0400
-Received: from mailout06.t-online.de ([194.25.134.19]:47510)
+	id 1KIrfc-000331-Gv
+	for grub-devel@gnu.org; Tue, 15 Jul 2008 17:02:49 -0400
+Received: from [199.232.76.173] (port=56357 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KIrfc-00032y-Cu
+	for grub-devel@gnu.org; Tue, 15 Jul 2008 17:02:48 -0400
+Received: from ns39764.ovh.net ([91.121.25.85]:46175 helo=nexedi.com)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1KIpQx-0002QY-ER
-	for grub-devel@gnu.org; Tue, 15 Jul 2008 14:39:31 -0400
-Received: from fwd31.aul.t-online.de by mailout06.sul.t-online.de with smtp 
-	id 1KIpQv-00034c-04; Tue, 15 Jul 2008 20:39:29 +0200
-Received: from [10.3.2.2]
-	(rPhWUuZEQhm-ZvMagT-FoSN9C3hl0tTn2Hhg65w6D6UAUzYFRzW7GvGb3LY3kX3w2Z@[217.235.248.243])
-	by fwd31.aul.t-online.de
-	with esmtp id 1KIpQn-16lKG80; Tue, 15 Jul 2008 20:39:21 +0200
-Message-ID: <487CEED9.40206@t-online.de>
-Date: Tue, 15 Jul 2008 20:39:21 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
-MIME-Version: 1.0
+	(envelope-from <okuji@enbug.org>) id 1KIrfc-0002rE-0g
+	for grub-devel@gnu.org; Tue, 15 Jul 2008 17:02:48 -0400
+Received: from [10.8.0.46] (unknown [10.8.0.46])
+	by nexedi.com (Postfix) with ESMTP id 7769D3DC75
+	for <grub-devel@gnu.org>; Tue, 15 Jul 2008 23:08:24 +0200 (CEST)
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
+Organization: enbug.org
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1216040584.9995.52.camel@dv>
-	<487B84FC.7050700@t-online.de>	<20080715134913.GB24537@thorin>
-	<g5iefb$g0k$1@ger.gmane.org>
-In-Reply-To: <g5iefb$g0k$1@ger.gmane.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Date: Tue, 15 Jul 2008 23:02:44 +0200
+User-Agent: KMail/1.9.9
+References: <200807130354.44386.okuji@enbug.org> <1216039065.9995.28.camel@dv>
+In-Reply-To: <1216039065.9995.28.camel@dv>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-ID: rPhWUuZEQhm-ZvMagT-FoSN9C3hl0tTn2Hhg65w6D6UAUzYFRzW7GvGb3LY3kX3w2Z
-X-TOI-MSGID: e9622b70-7ff9-4cd3-aa73-30f8a2a41145
+Content-Disposition: inline
+Message-Id: <200807152302.44888.okuji@enbug.org>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Next release?
+Subject: Re: subversion repository structure
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,35 +44,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jul 2008 18:39:34 -0000
+X-List-Received-Date: Tue, 15 Jul 2008 21:02:50 -0000
 
-Patrick Georgi wrote:
-> Robert Millan schrieb:
->> On Mon, Jul 14, 2008 at 06:55:24PM +0200, Christian Franke wrote:
->>> The first (and last) grub package released in the Cygwin 
->>> distribution was based on grub codebase from 2008-03-26. My latest 
->>> reasonably tested merge is ~2 month old. If desired, I can merge & 
->>> test all remaining changes to current HEAD and post the patches for 
->>> review soon.
->>
->> Great!
->>
->> As for the loader issue, did you find a way to generate images in ELF 
->> format
->> from the Cygwin system?
-> I do all the time with an i386-elf cross compiler. the easiest way to 
-> generate one (in my experience) is to create a directory with symlinks 
-> to:
-> ...
+On Monday 14 July 2008 14:37:45 Pavel Roskin wrote:
+> On Sun, 2008-07-13 at 03:54 +0200, Yoshinori K. Okuji wrote:
+> > Hello,
+> >
+> > Thank all of you for making effort on moving the version control system
+> > to Subversion. I think this is a big improvement, and I like it.
+> >
+> > Now, I would like to talk about the structure. Currently, it looks like
+> > this:
+> >
+> > trunk/
+> >       grub/
+> >       grub2/
+> > tags/
+> >       release*/
+> > branches/
+> >       prepare*/
+> >
+> > IMO, this is not very convenient. This means that, when we want to
+> > create, say, version 1.99, we would tag both grub and grub2. This does
+> > not sound good to me.
+>
+> If you look into any directory under tags or branches, is will have
+> either grub or grub2.  So not everything needs to be "tagged" (there is
+> no real tagging in Subversion, just copying).
 
-The grub Cygwin package is targeted for (and already included in) the 
-official Cygwin distribution. This requires that the package can be 
-build with tools already included in the distro.
+Sure. My question is more related to human understanding.
 
-Using a ELF toolchain would be desirable, but is not an option unless 
-someone volunteers to maintain it.
+> Anyway, the current layout is in disagreement with the standard
+> Subversion practices.
+>
+> > So, I think that this would be more appropriate:
+> >
+> > grub/
+> >       trunk/
+> >       tags/
+> >       branches/
+> > grub2/
+> >       trunk/
+> >       tags/
+> >       branches/
+> >
+> > Since grub and grub2 are totally different, it would be better to
+> > segregate them completely this way.
+> >
+> > What is your opinion?
+>
+> I think grub should be a branch, e.g. grub-legacy.  It is our stable
+> branch essentially.  Even if the code is different, the purpose is the
+> same.
 
-Christian
+I don't agree on this. GRUB Legacy and GRUB 2 are developed fully 
+independently (if any). If we follow your way, the repository would look like 
+this:
 
+branches/
+  grub-legacy/
+  prepare_0_97/
+  prepare_0_98/
+  prepare_1_98/
+  prepare_1_99/
+  ...
+
+I feel that this has no logical structure. When we make a branch for GRUB 2, 
+we put it under branches, when we modify the "trunk" of GRUB Legacy, we do 
+under branches, when we make a branch for GRUB Legacy, we use branches...
+
+Regards,
+Okuji
 
 
