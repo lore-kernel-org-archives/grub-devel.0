@@ -1,39 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KIuJk-0001cz-E3
-	for mharc-grub-devel@gnu.org; Tue, 15 Jul 2008 19:52:24 -0400
+	id 1KIunB-0007Qz-9f
+	for mharc-grub-devel@gnu.org; Tue, 15 Jul 2008 20:22:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KIuJi-0001Zf-5R
-	for grub-devel@gnu.org; Tue, 15 Jul 2008 19:52:22 -0400
+	id 1KIun9-0007Ql-91
+	for grub-devel@gnu.org; Tue, 15 Jul 2008 20:22:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KIuJg-0001Xk-AI
-	for grub-devel@gnu.org; Tue, 15 Jul 2008 19:52:21 -0400
-Received: from [199.232.76.173] (port=51159 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KIuJg-0001Xe-34
-	for grub-devel@gnu.org; Tue, 15 Jul 2008 19:52:20 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:33178)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KIuJe-0002vm-K3
-	for grub-devel@gnu.org; Tue, 15 Jul 2008 19:52:19 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 15 Jul 2008 19:52:17 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id C48744F1869
-	for <grub-devel@gnu.org>; Tue, 15 Jul 2008 19:52:16 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KIun7-0007QV-Ob
+	for grub-devel@gnu.org; Tue, 15 Jul 2008 20:22:46 -0400
+Received: from [199.232.76.173] (port=60198 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KIun7-0007QL-K6
+	for grub-devel@gnu.org; Tue, 15 Jul 2008 20:22:45 -0400
+Received: from gw01.mail.saunalahti.fi ([195.197.172.115]:60769)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1KIun7-0007C7-Ab
+	for grub-devel@gnu.org; Tue, 15 Jul 2008 20:22:45 -0400
+Received: from capuccino.webmail.saunalahti.fi
+	(capuccino.webmail.saunalahti.fi [195.197.55.114])
+	by gw01.mail.saunalahti.fi (Postfix) with ESMTP id 322C0151982
+	for <grub-devel@gnu.org>; Wed, 16 Jul 2008 03:22:40 +0300 (EEST)
+Date: Wed, 16 Jul 2008 03:22:39 +0300 (EEST)
+From: chaac@nic.fi
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200807160132.18470.okuji@enbug.org>
-References: <1216040584.9995.52.camel@dv>
-	<200807160115.07363.okuji@enbug.org> <1216164117.9604.8.camel@dv>
-	<200807160132.18470.okuji@enbug.org>
-Content-Type: text/plain
-Date: Tue, 15 Jul 2008 19:52:15 -0400
-Message-Id: <1216165935.9604.26.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+Message-ID: <17353361.3151621216167760037.JavaMail.chaac@nic.fi>
+MIME-Version: 1.0
+Content-Type: text/plain; Charset=iso-8859-1; Format=Flowed
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Saunalahti webmail - http://saunalahti.fi
+X-Originating-IP: 220.98.90.220
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: Next release?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -47,41 +42,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jul 2008 23:52:22 -0000
+X-List-Received-Date: Wed, 16 Jul 2008 00:22:47 -0000
 
-On Wed, 2008-07-16 at 01:32 +0200, Yoshinori K. Okuji wrote:
-
-> If a boot drive is the same as a root drive, you are right. Otherwise we need 
-> to do so.
->
-> I think we have seen tons of examples with GRUB Legacy which may not be solved 
-> automatically in all cases. If one digs into the archive of bug-grub, I guess 
-> several cases would be found easily. With GRUB 2, we can avoid embedding BIOS 
-> drive numbers in many cases, using UUIDs or labels or files. But this does 
-> not always work, so I am afraid that we need to support device.map, even if 
+"Yoshinori K. Okuji" [okuji@enbug.org] kirjoitti:=20
+> I think we have seen tons of examples with GRUB Legacy which may not be s=
+olved=20
+> automatically in all cases. If one digs into the archive of bug-grub, I g=
+uess=20
+> several cases would be found easily. With GRUB 2, we can avoid embedding =
+BIOS=20
+> drive numbers in many cases, using UUIDs or labels or files. But this doe=
+s=20
+> not always work, so I am afraid that we need to support device.map, even =
+if=20
 > it is an evil necessity.
 
-That's a very advanced setup.  I actually cannot imagine why anyone
-would use different boot and root drives.  Well, maybe the boot drive
-has no partitions that GRUB or the host OS can access?  It's getting
-less likely these days.  Or maybe the boot drive is too small for GRUB?
-Anything bigger than a 360K floppy should be able to hold all GRUB
-modules.  Or maybe the boot drive is too slow?  It's hard for me to
-imagine a system that has hard drives but boots only from a floppy.
+Hi All,
 
-And let's not forget that dual drive installs are twice as prone to
-failure.  Either drive failure makes the system unbootable.
+Why not put those use cases that we want to support (eg. we are prepared fo=
+r or otherwise are aware of) to wiki so we all can see the cases, we do not=
+ forget them, and it is easier to talk about them.
 
-Now, suppose that we still want to support dual drive installs.  We
-should make sure is that it doesn't happen by accident.  Then it's a
-fair game to ask the user for an extra option to enable a 
-dual drive install, and that option could be the drive number.
+In those use cases there should be good details of hardware/bios/partition/=
+os configuration.
 
-Dual drive installs are also highly unportable, which means that UUIDs,
-labels and file search should be sufficient in most cases.
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
--- 
-Regards,
-Pavel Roskin
 
 
