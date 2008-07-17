@@ -1,45 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KJUzn-0006TY-Ax
-	for mharc-grub-devel@gnu.org; Thu, 17 Jul 2008 11:02:15 -0400
+	id 1KJVFp-0007V6-Lr
+	for mharc-grub-devel@gnu.org; Thu, 17 Jul 2008 11:18:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KJUzl-0006Rx-Bp
-	for grub-devel@gnu.org; Thu, 17 Jul 2008 11:02:13 -0400
+	id 1KJVFn-0007U0-T1
+	for grub-devel@gnu.org; Thu, 17 Jul 2008 11:18:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KJUzj-0006QZ-Ru
-	for grub-devel@gnu.org; Thu, 17 Jul 2008 11:02:12 -0400
-Received: from [199.232.76.173] (port=45713 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KJUzj-0006QS-G0
-	for grub-devel@gnu.org; Thu, 17 Jul 2008 11:02:11 -0400
-Received: from wr-out-0506.google.com ([64.233.184.235]:37102)
+	id 1KJVFm-0007Ta-EO
+	for grub-devel@gnu.org; Thu, 17 Jul 2008 11:18:47 -0400
+Received: from [199.232.76.173] (port=38113 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KJVFm-0007TQ-5v
+	for grub-devel@gnu.org; Thu, 17 Jul 2008 11:18:46 -0400
+Received: from ti-out-0910.google.com ([209.85.142.188]:37648)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KJUzi-0006Fj-Rx
-	for grub-devel@gnu.org; Thu, 17 Jul 2008 11:02:11 -0400
-Received: by wr-out-0506.google.com with SMTP id c30so4593907wra.14
-	for <grub-devel@gnu.org>; Thu, 17 Jul 2008 08:02:10 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1KJVFl-0004K5-F5
+	for grub-devel@gnu.org; Thu, 17 Jul 2008 11:18:46 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so3051146tia.10
+	for <grub-devel@gnu.org>; Thu, 17 Jul 2008 08:18:43 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=mF4EAT2KY4ziljmpuiqZQTe36SEaC+us/IbX8WGqQJU=;
-	b=uatwDNpFqQBEzvc4cH3TO9fG4we3y1v5l5BqY5m9KLzCUIDU5Wx4Z39ZZe3hEM04xU
-	hz4jMgfvQXiOSWAJOqeBeZHeWN2ppgM4aeGDX+3OzkOgHVXJeb5KMBvc4IWWm6R8Ny/i
-	/tIJbxosJdZss3iMvZDze9JTiNUn5pioWm3ik=
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=i8V6Q2PBY2Pat+5sp5SiTA2K00U0OkGDqal3oy1EvjI=;
+	b=mgk13KxWRTr5ZmIKQtjo6QKKdAPYHeIrr7s5gPRJi5yzAoP0+sfVbPovRg7G32Pdt5
+	pvwm+EnwNNTNb8n83efhyIbUlAA+szk80HXI1N3l0+c26yVEONsAbnXPbfovcgjOP/n4
+	XDeSA/12mGdHgTm2WKlPh/Dgk2VbjQIlIctMs=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=BOm8yOOnZAFrSBcEKlToTc/2h2wC8yZQ3S4mEg2vwZUnrWrTv2lCeDdTOjlJV0OHBK
-	F2iF2jPw44wGULYe2UJqz+xo4nGYkrII7ICDRwDV2jrY6ERn5JskoCJbR6eOZnp9w2RW
-	uPdB/Zq5y7q+RuumCyOxyxBlb2mXKDGYjWVvI=
-Received: by 10.90.73.17 with SMTP id v17mr3490937aga.87.1216306930143;
-	Thu, 17 Jul 2008 08:02:10 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id 3sm7911158hsw.13.2008.07.17.08.02.08
-	(version=SSLv3 cipher=RC4-MD5); Thu, 17 Jul 2008 08:02:09 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980807170250s4ce697aajd4966bcc7ddcc27b@mail.gmail.com>
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=WZY4rW/Cvk89NufE4KhBl14EbKV4Zmbi5P3rXJyOBVhzHRM5LHyUnjVlBHXe4heznt
+	WDffyCPWvCHMpq9iZ1z2u1OcVH8WVmn9wB5dbHIKL/xSjY1BFujdYUlMas5DEtzzZt7l
+	nLZanaB0HzANbXrZ+ymTLpOZC5lAmVD7+kN/U=
+Received: by 10.110.46.14 with SMTP id t14mr1329917tit.22.1216307923462;
+	Thu, 17 Jul 2008 08:18:43 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Thu, 17 Jul 2008 08:18:43 -0700 (PDT)
+Message-ID: <ca0f59980807170818y68148dcbl3699ad773e100281@mail.gmail.com>
+Date: Thu, 17 Jul 2008 23:18:43 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1216306949.21767.20.camel@localhost>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 References: <ca0f59980806280455u3fb0afe9s40bc502339c21f89@mail.gmail.com>
-	<486FFD84.5000607@isaac.cedarswampstudios.org>
-	<ca0f59980807052131s5ecaabb6ge04e1a0299d4fab0@mail.gmail.com>
 	<487392C9.40208@isaac.cedarswampstudios.org>
 	<ca0f59980807080931j158f133dpe08c964bf8e806d1@mail.gmail.com>
 	<20080712144131.GE25455@thorin>
@@ -48,13 +52,7 @@ References: <ca0f59980806280455u3fb0afe9s40bc502339c21f89@mail.gmail.com>
 	<20080712171052.GA29804@thorin>
 	<ca0f59980807121105u5bcf8c90n6a9229ca77013253@mail.gmail.com>
 	<ca0f59980807170250s4ce697aajd4966bcc7ddcc27b@mail.gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-bbv9j2D3qSfuGg92bZJ5"
-Date: Thu, 17 Jul 2008 17:02:29 +0200
-Message-Id: <1216306949.21767.20.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+	<1216306949.21767.20.camel@localhost>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: [PATCH] New x86_64 EFI patch
 X-BeenThere: grub-devel@gnu.org
@@ -69,66 +67,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Jul 2008 15:02:13 -0000
+X-List-Received-Date: Thu, 17 Jul 2008 15:18:48 -0000
 
+On Thu, Jul 17, 2008 at 11:02 PM, Javier Mart=EDn <lordhabbit@gmail.com> wr=
+ote:
+> El jue, 17-07-2008 a las 17:50 +0800, Bean escribi=F3:
+>> Committed.
+>>
+> Seemingly, the fact that there is now separate recognition for "x86_64"
+> machine types has borked the current build system in amd64 PCs:
+>
+> $ make
+> ./config.status --recheck
+> running CONFIG_SHELL=3D/bin/bash /bin/bash ../src/configure
+> --prefix=3D/home/javier/Proyectos/grub/build/out/  --no-create
+> --no-recursion
+> checking build system type... x86_64-unknown-linux-gnu
+> checking host system type... x86_64-unknown-linux-gnu
+> checking target system type... x86_64-unknown-linux-gnu
+> configure: error: unsupported machine type
+> make: *** [config.status] Error 1
+>
+> The current system would build bootloader files as i386-pc (with the
+> -m32 switch in gcc, which itself created the infamous "cannot find start
+> or _start" problem when a multilib version of gcc was not installed) and
+> helper files like grub-setup as amd64. This caused problems of its own,
+> like grub-emu (built as amd64) being unable to load any grub modules
+> (built as i386), but at least worked OOtB.
+>
+> I was able to correctly recompile if I reconfigured GRUB with
+> --target=3Di386-pc-linux-gnu (i386-pc alone was not recognized). Is this
+> the current way to go? I feel it should not be so, because it multiboot2
+> comes out with amd64 support, there should be an x86_64-pc grub2.
 
---=-bbv9j2D3qSfuGg92bZJ5
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-El jue, 17-07-2008 a las 17:50 +0800, Bean escribi=C3=B3:
-> Committed.
->=20
-Seemingly, the fact that there is now separate recognition for "x86_64"
-machine types has borked the current build system in amd64 PCs:
+To compile 32-bit efi:
 
-$ make
-./config.status --recheck
-running CONFIG_SHELL=3D/bin/bash /bin/bash ../src/configure
---prefix=3D/home/javier/Proyectos/grub/build/out/  --no-create
---no-recursion
-checking build system type... x86_64-unknown-linux-gnu
-checking host system type... x86_64-unknown-linux-gnu
-checking target system type... x86_64-unknown-linux-gnu
-configure: error: unsupported machine type
-make: *** [config.status] Error 1
+./configure --platform=3Defi --target=3Di386
 
-The current system would build bootloader files as i386-pc (with the
--m32 switch in gcc, which itself created the infamous "cannot find start
-or _start" problem when a multilib version of gcc was not installed) and
-helper files like grub-setup as amd64. This caused problems of its own,
-like grub-emu (built as amd64) being unable to load any grub modules
-(built as i386), but at least worked OOtB.
+To compile 64-bit efi:
 
-I was able to correctly recompile if I reconfigured GRUB with
---target=3Di386-pc-linux-gnu (i386-pc alone was not recognized). Is this
-the current way to go? I feel it should not be so, because it multiboot2
-comes out with amd64 support, there should be an x86_64-pc grub2.
+./configure --platform=3Defi --target=3Dx86_64
 
---=-bbv9j2D3qSfuGg92bZJ5
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
+This works in i386 and x86_64 host. If you don't use --target, it will
+build native image.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iQIVAwUASH9fBaSl+Fbdeo72AQJeVQ//XOMAx6SosYOncMMlZGBfwZHwJJg6Uo4T
-nvaWXu4BgnX85j0DeNVwJwuIIX0j4Vc5abNjfoV7csEgx+OgNVL2C0kIjiFLqYsy
-aGLPYN1z/6pfaY95EW/yczdJWnITNQFkCfuR9/Cyn7aS6qHvjqauEuMAdUozLAN6
-cgss4hRoJdW+fo4kr+dptx8yGv0JK2em933stwALSLoN3kG1VhdEcvTzO+AI0xbJ
-vIRkepQ42RyLCXZ5CjTxcftArKoJd1YfarIm2GOwPskcs5moupX8zD34kiwWQrZ7
-2ZVw7A7/qnPfmavmkZknUo0fhf9eaELK9vYWFwehy6Mzdy1Y5RxPTuuZokOgD+WU
-MX8yduUrE87JRNNqeknsA7OcOuM0kcwhVGZlO+IsREDWh924BJIcGQKTq/qZH75T
-aJnH0FMwsSsWlbjN7mMO4BxLyHHGpO103SJ9JWZn1Ds+LLJQhws9pl3hOx2OM6n7
-u2yBEPfspqRKnKb34Mr+c+oP4ZMlOQKJDFjN+DQi6Tw2Mbw907ZLo1TxcQFSuHU2
-rdVZIWqBUSpVUrs2peDYcL9xrVjyngsJTJSvcoIXD/j2jtcIjzxfuvBGE2qxH53p
-DQaaPFUhnrE6rSCYBP4NCWXF/1Fq4H/nl2LuuBrxxYmgazLwsVB+orfR/KW34A98
-+aXmP8+V6nU=
-=8hrh
------END PGP SIGNATURE-----
-
---=-bbv9j2D3qSfuGg92bZJ5--
-
+--=20
+Bean
 
 
