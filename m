@@ -1,57 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KJjMV-0005fq-Ng
-	for mharc-grub-devel@gnu.org; Fri, 18 Jul 2008 02:22:39 -0400
+	id 1KJmOI-0002Kh-Aj
+	for mharc-grub-devel@gnu.org; Fri, 18 Jul 2008 05:36:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KJjMT-0005fg-NK
-	for grub-devel@gnu.org; Fri, 18 Jul 2008 02:22:37 -0400
+	id 1KJmOF-0002KE-69
+	for grub-devel@gnu.org; Fri, 18 Jul 2008 05:36:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KJjMT-0005fN-3b
-	for grub-devel@gnu.org; Fri, 18 Jul 2008 02:22:37 -0400
-Received: from [199.232.76.173] (port=33385 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KJjMS-0005fK-UH
-	for grub-devel@gnu.org; Fri, 18 Jul 2008 02:22:36 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:33917)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <bean123ch@gmail.com>) id 1KJjMS-0008DA-A4
-	for grub-devel@gnu.org; Fri, 18 Jul 2008 02:22:36 -0400
-Received: from ti-out-0910.google.com ([209.85.142.191])
-	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KJjMR-0006nr-3Q
-	for grub-devel@gnu.org; Fri, 18 Jul 2008 02:22:35 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so176536tia.10
-	for <grub-devel@gnu.org>; Thu, 17 Jul 2008 23:22:32 -0700 (PDT)
+	id 1KJmOD-0002K2-II
+	for grub-devel@gnu.org; Fri, 18 Jul 2008 05:36:38 -0400
+Received: from [199.232.76.173] (port=56210 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KJmOD-0002Jx-82
+	for grub-devel@gnu.org; Fri, 18 Jul 2008 05:36:37 -0400
+Received: from ti-out-0910.google.com ([209.85.142.190]:14201)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KJmOC-0006E4-Ow
+	for grub-devel@gnu.org; Fri, 18 Jul 2008 05:36:37 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so223156tia.10
+	for <grub-devel@gnu.org>; Fri, 18 Jul 2008 02:36:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type
 	:content-transfer-encoding:content-disposition:references;
-	bh=hTDlE6j1+egrrL5HfBRyoWNqwJwav3QgWT5CGM50UMM=;
-	b=fBZwdGh1LFfsv6U1jWHnlKvVJuhd3v8PvVwsAZbgqK2rN3JyhNuB84cLemSuzrWy6f
-	4VgYU2MmySPTgJ4JhTE4OFvLwnGCWWg6yERTsS4QbWPFXMGoMppi4AEiuxlzyxi+vghd
-	IgsR9m7ztJcvEf4x2Kqv5YoB9VoDkUYXis0nU=
+	bh=oFKuWD+8so8Q91zlvKaNm2Isg3ILO8av8xQxHkJCYT4=;
+	b=XxJwKF+vwjtPwmDLc0ReQC+0e4dSzzjdWDPrpPqL6X8jGJIHjFdt0v10YfOeniikvo
+	bsXtUBKtYhGv7aXaToxdZydnt8C/090rBrVn0YhS4vaJ/iONSjVnCXUJSvgn8qg28F+i
+	dLf9A69od+QpBPSmA0yyBwj921oSCEuxklrIA=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
 	:references;
-	b=fLaA19UHyeXJvSHaU00e2PGHwJyGs7Admnbx06Mgo8e9EVfTGSMYAvm8dLyzruiyHi
-	xHYvwI0xe1vNvMzpsE4NE1U1XgaxpJOwU9ey5NefYMDuyZkd03Aq0EbKPCxvqixBetNi
-	8myvoHSlnpCvPuJJ2kSKXSfobCLhhfngjsjb4=
-Received: by 10.110.109.12 with SMTP id h12mr2246737tic.51.1216362151697;
-	Thu, 17 Jul 2008 23:22:31 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Thu, 17 Jul 2008 23:22:31 -0700 (PDT)
-Message-ID: <ca0f59980807172322t4eeac29fne9c65aaecfbe6aae@mail.gmail.com>
-Date: Fri, 18 Jul 2008 14:22:31 +0800
+	b=EZu4vUnU02pLgnDpOOZWpbxxPqLNQjRfVmW3WO1NLFjAI3w0bJu/i2uAtjpxQ4m39g
+	5qpid2UI7CmCpLbE3KPFXgxOdyH8URi7qhNHzwJ6ct2A1AwiSpCYgKP1dux/S1MPfcFT
+	bB/3WDij3KmnjYQeBWQ9SDF82DWJQHnggmdic=
+Received: by 10.110.70.5 with SMTP id s5mr2491557tia.27.1216373794799;
+	Fri, 18 Jul 2008 02:36:34 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Fri, 18 Jul 2008 02:36:34 -0700 (PDT)
+Message-ID: <ca0f59980807180236o7d4a3b21t7756e325ae27bef7@mail.gmail.com>
+Date: Fri, 18 Jul 2008 17:36:34 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980807172318w11441436md1d23c394a29de0c@mail.gmail.com>
+In-Reply-To: <ca0f59980807172322t4eeac29fne9c65aaecfbe6aae@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 References: <20080718013855.f0poewmohkwckcog-cebfxv@webmail.spamcop.net>
 	<ca0f59980807172318w11441436md1d23c394a29de0c@mail.gmail.com>
-X-detected-kernel: by mx20.gnu.org: Linux 2.6 (newer, 2)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+	<ca0f59980807172322t4eeac29fne9c65aaecfbe6aae@mail.gmail.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: Warnings in kern/dl.c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -65,61 +60,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Jul 2008 06:22:37 -0000
-
-On Fri, Jul 18, 2008 at 2:18 PM, Bean <bean123ch@gmail.com> wrote:
-> On Fri, Jul 18, 2008 at 1:38 PM, Pavel Roskin <proski@gnu.org> wrote:
->> Hello, Bean!
->>
->> I think this change from the x86_64 EFI patch should be reverted:
->>
->>        * kern/dl.c (GRUB_CPU_SIZEOF_VOID_P): Changed to
->>         GRUB_TARGET_SIZEOF_VOID_P.
->>
->> It causes warnings when compiling grub-emu on x64_64 for i386:
->>
->> kern/dl.c: In function 'grub_dl_resolve_symbols':
->> kern/dl.c:357: warning: cast from pointer to integer of different size
->> kern/dl.c:368: warning: cast from pointer to integer of different size
->> kern/dl.c:370: warning: cast to pointer from integer of different size
->> kern/dl.c:376: warning: cast from pointer to integer of different size
->> kern/dl.c:378: warning: cast to pointer from integer of different size
->> kern/dl.c:382: warning: cast to pointer from integer of different size
->> kern/dl.c:384: warning: cast to pointer from integer of different size
->> kern/dl.c:389: warning: cast from pointer to integer of different size
->>
->> I'm really close to eliminating all warnings, and such additions are not
->> making me happy.
->>
->> The warnings could be suppressed somehow, but I don't think it's the right
->> thing to do.  64-bit grub-emu cannot load 32-bit modules (and vice versa).
->>  64-bit grub-emu could load 64-bit modules in principle, although we don't
->> compile them.   We could compile special grub-emu modules, but I would not
->> spend any serious effort on it.
->>
->> Anyway, I would prefer that we compile support for loading 64-bit modules
->> and possibly catch some useful warnings relevant to 64-bit platforms (even
->> if our target is 32-bit).  It's better than to "implement"
->> cross-architecture loading of modules that would not work anyway by filling
->> the code with casts.  It's better than to tolerate several warnings.  Either
->> increases the risk that a real warning would be missed.
->
-> Hi,
->
-> This is used for cross complication. For example, when we compile
-> x86_64-efi in i386, the host system is i386, but target system is
-> 64-bit. I have been compiling the efi image using this method, there
-> is no problem.
->
-> As for grub-emu, does it matter if we can't load external modules ?
-> The import module are all static linked. Besides, some of the modules
-> depend on real mode component, so we can't load them anyway.
+X-List-Received-Date: Fri, 18 Jul 2008 09:36:39 -0000
 
 Hi,
 
-BTW, there is another way to solve this. For grub-emu, we define
-GRUB_TARGET_SIZEOF_VOID_P the same as GRUB_CPU_SIZEOF_VOID_P, doesn't
-that fix the problem ?
+I have another thought about this issue, it's actually caused by
+different working environment for the same file. For kern/dl.c, there
+are three modes:
+
+1. Target mode
+When it's used in boot environment, it's in target mode, for example, i386.
+
+2. Host mode
+When it's used in tools like grub-emu, it's in host mode, for example, x86_64.
+
+3. Cross mode
+When it's used in grub-mkimage, it's in cross mode. It runs in x86_64,
+but produce image that will be used in i386.
+
+For these three modes, we have only one controlling macro, GRUB_UTIL,
+so it can't cover all cases. To solve this, we can either:
+
+a. Add new macro, for example GRUB_CROSS or GRUB_MKIMAGE.
+
+or
+
+b. Drop one of the usage.
+
+But actually, host mode is not useful, we can't load external modules
+in grub-emu, so support 1 and 3 is enough.
+
+BTW, kern/dl.c has issue as well. For example, grub_dl_resolve_symbol
+returns void*. It should be Elf_Addr, so that it can expand to the
+correct type according to GRUB_TARGET_SIZEOF_VOID_P.
 
 -- 
 Bean
