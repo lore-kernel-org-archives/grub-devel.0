@@ -1,39 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKJ5I-0003kk-VP
-	for mharc-grub-devel@gnu.org; Sat, 19 Jul 2008 16:31:17 -0400
+	id 1KKJXd-0007Ww-PC
+	for mharc-grub-devel@gnu.org; Sat, 19 Jul 2008 17:00:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKJ5G-0003jA-AF
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 16:31:14 -0400
+	id 1KKJXc-0007Wr-Ax
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 17:00:32 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKJ5F-0003in-F2
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 16:31:14 -0400
-Received: from [199.232.76.173] (port=53084 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKJ5F-0003ic-9e
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 16:31:13 -0400
-Received: from ns39764.ovh.net ([91.121.25.85]:38928 helo=nexedi.com)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1KKJ5E-0006Ie-Vb
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 16:31:13 -0400
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id 6287D3D991
-	for <grub-devel@gnu.org>; Sat, 19 Jul 2008 22:37:06 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
+	id 1KKJXZ-0007Wf-WB
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 17:00:31 -0400
+Received: from [199.232.76.173] (port=34362 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKJXZ-0007Wc-PT
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 17:00:29 -0400
+Received: from aybabtu.com ([69.60.117.155]:43013)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KKJXZ-0004bP-CN
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 17:00:29 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KKJRz-0004wf-4h
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 22:54:43 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KKJWl-0003Pn-24
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 22:59:39 +0200
+Date: Sat, 19 Jul 2008 22:59:39 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sat, 19 Jul 2008 22:31:09 +0200
-User-Agent: KMail/1.9.9
-References: <20080717212227.GA11725@pina.cat>
-	<20080719103446.047a33e6@gibibit.com>
-	<20080719195809.GB10533@thorin>
-In-Reply-To: <20080719195809.GB10533@thorin>
+Message-ID: <20080719205939.GA13072@thorin>
+References: <1216040584.9995.52.camel@dv> <200807160132.18470.okuji@enbug.org>
+	<20080719150624.GD23778@thorin>
+	<200807192216.23882.okuji@enbug.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Message-Id: <200807192231.09515.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: menu loop (patch)
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <200807192216.23882.okuji@enbug.org>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: Next release?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,32 +53,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Jul 2008 20:31:15 -0000
+X-List-Received-Date: Sat, 19 Jul 2008 21:00:32 -0000
 
-On Saturday 19 July 2008 21:58:09 Robert Millan wrote:
-> On Sat, Jul 19, 2008 at 10:34:46AM -0700, Colin D Bennett wrote:
-> > [...]  We could support a setting such as "set menuwrap=1" which
-> > would enable this feature for users who care about it.
->
-> Isn't this a bit overkill?  The time spent adding this config option vastly
-> exceeds any time that could be saved by having or not having menu wrap.
->
-> > Actually my graphical menu currently *does* wrap around, I guess it
-> > seemed logical to me at the time I wrote the code!  8-)  As you can
-> > tell, I am not firmly set on either wrapping or not wrapping.
->
-> Same here..  my concern with taking arbitrary decisions is, when someone
-> comes later and asks to have it reverted, do we accept the request, and
-> otherwise what rationale do we give her? :-)
+On Sat, Jul 19, 2008 at 10:16:23PM +0200, Yoshinori K. Okuji wrote:
+> > Which cases are there that can't be fixed by using UUIDs?
+> 
+> In any case where UUIDs are not used.
+> 
+> I am totally against ripping off device.map. Pavel's idea is too idealistic, 
+> and that regresses the flexibility.
 
-Personally, I prefer no wrapping, because it is easier for me to use only 
-Up/Down arrow keys, yet locate entries easily. Since I am lazy, I don't want 
-to look for Home or End (some keyboards really suck for them!), so when I 
-just want to jump to somewhere near to the end, I only keep pushing Down, and 
-wait for the cursor to stop. And, this is consistent with Dired mode in 
-Emacs, Directory Listing in VIM, and, of course, with GRUB Legacy.
+I don't think having an approach that is based on guessing (plus, maybe, user
+input) is harmful, but at least we could try to rely less on it, so that it
+generates less trouble without having to remove it.
 
-Regards,
-Okuji
+-- 
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
