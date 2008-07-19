@@ -1,44 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKDPv-0004jG-TO
-	for mharc-grub-devel@gnu.org; Sat, 19 Jul 2008 10:28:11 -0400
+	id 1KKDSP-0000XD-GK
+	for mharc-grub-devel@gnu.org; Sat, 19 Jul 2008 10:30:45 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKDPt-0004eg-2o
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 10:28:09 -0400
+	id 1KKDSN-0000UH-Le
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 10:30:43 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKDPp-0004Xc-22
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 10:28:06 -0400
-Received: from [199.232.76.173] (port=56205 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKDPo-0004Wo-G5
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 10:28:04 -0400
-Received: from aybabtu.com ([69.60.117.155]:37242)
+	id 1KKDSM-0000St-TW
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 10:30:43 -0400
+Received: from [199.232.76.173] (port=57355 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKDSM-0000Sb-Lm
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 10:30:42 -0400
+Received: from aybabtu.com ([69.60.117.155]:33044)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KKDPo-0008LL-Q9
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 10:28:05 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KKDSM-0000ov-W4
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 10:30:43 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KKDKF-0003zM-Ch
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 16:22:20 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KKDMo-0003zX-17
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 16:24:58 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KKDOt-0006Fa-4S
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 16:27:07 +0200
-Date: Sat, 19 Jul 2008 16:27:07 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KKDRW-0006Go-Cz
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 16:29:50 +0200
+Date: Sat, 19 Jul 2008 16:29:50 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080719142707.GA23778@thorin>
-References: <20080703140211.GA19341@thorin>
-	<1215104875.8123.23.camel@localhost> <20080704000829.GE4074@thorin>
-	<1215135163.26019.44.camel@localhost>
-	<20080704142125.GC2663@thorin>
-	<1215182702.26019.130.camel@localhost>
-	<20080704185723.GB32625@thorin>
-	<1215204095.26019.142.camel@localhost>
-	<20080705120757.GA1647@thorin>
-	<1215282973.26019.183.camel@localhost>
+Message-ID: <20080719142950.GB23778@thorin>
+References: <ca0f59980806241311q5f5448a4i701772b76fab1299@mail.gmail.com>
+	<ca0f59980806300306i636b51ffk9906b37a510832f2@mail.gmail.com>
+	<87d4lu6cc8.fsf@xs4all.nl>
+	<ca0f59980807031142y78218dd6l2cfb14859dabfdb3@mail.gmail.com>
+	<87wsk24ww3.fsf@xs4all.nl>
+	<ca0f59980807162023j2ec3b8d3v19fda94502cf0c6a@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1215282973.26019.183.camel@localhost>
+In-Reply-To: <ca0f59980807162023j2ec3b8d3v19fda94502cf0c6a@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -46,7 +43,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub-probe detects ext4 wronly as ext2
+Subject: Re: [PATCH] Loading windows in macbook
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,32 +56,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Jul 2008 14:28:09 -0000
+X-List-Received-Date: Sat, 19 Jul 2008 14:30:43 -0000
 
-On Sat, Jul 05, 2008 at 08:36:13PM +0200, Javier Martín wrote:
-> > >    grub_disk_read (disk, 1 * 2, 0, sizeof (struct grub_ext2_sblock),
-> > >                    (char *) &data->sblock);
-> > >    if (grub_errno)
-> > > -    goto fail;
-> > > +    EXT2_DRIVER_MOUNT_FAIL("could not read the superblock")
-> > 
-> > This overrides the grub_errno and grub_errmsg provided by grub_disk_read and
-> > replaces them with values that hide the true problem.  If there was a disk
-> > read error, we really want to know about it from the lower layer.
-> Well, the old version did just the same (even worse, because the message
-> was generic). What would be the correct path of action here? I mean, how
-> can we propagate the error messages?
+On Thu, Jul 17, 2008 at 11:23:10AM +0800, Bean wrote:
+> 
+> Hi,
+> 
+> If no one objects, I'd commit this soon.
 
-It shouldn't call grub_error().
+Did you test in the situations:
 
->   fail:
-> -  grub_error (GRUB_ERR_BAD_FS, "not an ext2 filesystem");
-> +  if (!err_msg)
-> +    err_msg = "DEBUG: mount failed but no error message supplied!";
+  - core.img is load by grub legacy
+  - core.img is load by grub legacy with apple keyboard patch
+    (e.g. the version in debian)
+  - core.img is load by grub 2
 
-No need to check for consistency in your own code.  This might be a good
-practice in userland programs but here it's a waste of space.  Just make sure
-your code is correct.
+  ?
 
 -- 
 Robert Millan
