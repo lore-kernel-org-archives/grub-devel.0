@@ -1,34 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKKZi-0001Xx-Na
-	for mharc-grub-devel@gnu.org; Sat, 19 Jul 2008 18:06:46 -0400
+	id 1KKKfZ-0008E6-48
+	for mharc-grub-devel@gnu.org; Sat, 19 Jul 2008 18:12:49 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKKZh-0001Xn-GP
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 18:06:45 -0400
+	id 1KKKfX-0008Cx-PR
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 18:12:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKKZg-0001Xb-Q6
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 18:06:45 -0400
-Received: from [199.232.76.173] (port=41747 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKKZg-0001XY-Md
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 18:06:44 -0400
-Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:46944
+	id 1KKKfW-0008Bl-DU
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 18:12:46 -0400
+Received: from [199.232.76.173] (port=37335 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKKfW-0008Bi-8N
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 18:12:46 -0400
+Received: from 197.red-80-32-81.staticip.rima-tde.net ([80.32.81.197]:50619
 	helo=mail.pina.cat) by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <carles@pina.cat>) id 1KKKZf-0003Et-Uf
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 18:06:44 -0400
+	(envelope-from <carles@pina.cat>) id 1KKKfV-0004ea-KO
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 18:12:46 -0400
 Received: from pinux (unknown [192.168.0.111])
-	by mail.pina.cat (Postfix) with ESMTP id D6E33288F2FDE
-	for <grub-devel@gnu.org>; Sun, 20 Jul 2008 00:06:41 +0200 (CEST)
+	by mail.pina.cat (Postfix) with ESMTP id C68BB288F2FDE
+	for <grub-devel@gnu.org>; Sun, 20 Jul 2008 00:12:44 +0200 (CEST)
 Received: by pinux (Postfix, from userid 1000)
-	id 6470E9DF4C; Sun, 20 Jul 2008 00:06:40 +0200 (CEST)
-Date: Sun, 20 Jul 2008 00:06:40 +0200
+	id E199D198ED; Sun, 20 Jul 2008 00:12:43 +0200 (CEST)
+Date: Sun, 20 Jul 2008 00:12:43 +0200
 From: Carles Pina i Estany <carles@pina.cat>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080719220640.GA4419@pina.cat>
+Message-ID: <20080719221243.GB4419@pina.cat>
 References: <20080717212227.GA11725@pina.cat> <20080719154043.GG23778@thorin>
-	<20080719103446.047a33e6@gibibit.com>
+	<20080719172134.GA3760@pina.cat> <20080719195251.GA10533@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/mixed; boundary="3V7upXqbjpZ4EhLz"
 Content-Disposition: inline
-In-Reply-To: <20080719103446.047a33e6@gibibit.com>
+In-Reply-To: <20080719195251.GA10533@thorin>
 User-Agent: Mutt/1.5.18 (2008-05-17)
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
 Subject: Re: menu loop (patch)
@@ -44,68 +44,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Jul 2008 22:06:45 -0000
+X-List-Received-Date: Sat, 19 Jul 2008 22:12:48 -0000
 
 
-Hello,
+--3V7upXqbjpZ4EhLz
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Jul/19/2008, Colin D Bennett wrote:
-> On Sat, 19 Jul 2008 17:40:43 +0200
-> Robert Millan <rmh@aybabtu.com> wrote:
+
+Hi,
+
+On Jul/19/2008, Robert Millan wrote:
+> On Sat, Jul 19, 2008 at 07:21:34PM +0200, Carles Pina i Estany wrote:
+> > > I'm not sure if this is intentional.  Size is not important in this
+> > > part of the code, but in other UI menus (e.g. Iceweasel or GNOME) I
+> > 
+> > fast check in KDE: it's looping
+> > 
+> > Also, Iceweasel menus are looping here (maybe because it's executed
+> > in KDE and there is some GTK Widget with a different behaviour? I have
+> > no idea)
 > 
-> > On Thu, Jul 17, 2008 at 11:22:27PM +0200, Carles Pina i Estany wrote:
+> I think it depends on the type of menu.  Iceweasel's stored password list
+> doesn't loop, but pull-down menus do.  I'm not sure if there's a rationale
+> for this..
 
-> > > I'm a Grub user (thanks for your nice work!) and I always wanted to
-> > > have a menu that "loops". Like, if you press down and you are in
-> > > the last option it goes to the first one, and if you press up but
-> > > you are int he first option goes to the last.
+I have searched but I haven't found any UI guidelines talking about it.
+And as you said, it depends of the kind of the menu (menu like menu or
+stored password list).
 
-[...]
+I will keep searching/asking but I'm not sure if I will find something
+conclusive.
 
-> > What does everyone else think?
+> > > notice this is not done.  It could also be a nuissance for users who
+> > > want to go rapidly to the top or bottom (sure, they can use PgUp/PgDn,
+> > > but then aren't we making the behaviour of those keys inconsistent
+> > > with arrows?).
+> > 
+> > I would be glad to add some functionality for PgUp/PgDown and also for
+> > Home/End keys (I would do it today evening or tomorrow and send the
+> > patch).
 > 
-> I think that wrapping around the menu with the arrow keys *can* be
-> useful in some situations, but in general it seems like we should try
-> to be consistent with the common UI behavior that is expected, at
-> least by default.  We could support a setting such as "set menuwrap=1"
-> which would enable this feature for users who care about it.  Then the
-> users who don't care won't miss it, but the users who do care can
-> still have it by adding a single line to grub.cfg.
+> Actually, I just noticed we don't handle any of these.  Don't worry about
+> that.
 
-in one way, add an options for this looks a bit like "overkill" (as
-Robert said). In the other hand, I have my hopes that distributions
-would like it and (mainly) all of them would add this option by default
-:-) so could be a nice way to know what some people think.
+I've just had some minutes and I wanted to play with this (only Home and
+End keys). I attach the patch, nothing important but fun.
 
-> > Colin, does this affect your graphical menu work in some way?  I
-> > suppose the same situation applies the same way to the upcoming new
-> > menu.  Or perhaps this can be made more flexible and be toggled by
-> > some CSS magic?
-> 
-> This would be no problem at all; it's essentially identical to how the
-> text mode menu from normal.mod works.  It could go either way, and
-> certainly would be easy to make it a setting in the theme file (or more
-> likely in a user-configurable place such as grub.cfg (?) -- since we
-> might not expect most users to modify theme files but only choose which
-> one to use).
-> 
-> Actually my graphical menu currently *does* wrap around, I guess it
+If PgUp/PgDown is also wanted I will play with it (or somebody else).
 
-I'm new in this list and in Grub2 (I hvae not used, actually). Are you
-saying that there is some graphical menu that does wrap?
-I've read some opinions here against wrapping, but if the graphical ones
-do it, in my (non-experted) opinion would be nice to have the wrapping
-in text and graphic.
+(I agree that, nowadays and in laptops, Home and End keys are in some
+unexpected places :-( )
 
-> seemed logical to me at the time I wrote the code!  8-)  As you can
-> tell, I am not firmly set on either wrapping or not wrapping.
+Also, I would change the line 400 aprox. in file normal/menu.c:
 
-my workmate wanted it, i wanted and I've spoke with my brother and he
-really wanted. But maybe it's because brother-love :-) (this is not
-proving anything, of course)
+            case 14:
+by:
+	    case GRUB_TERM_DOWN:
+And case 16 by GRUB_TERM_UP
+
+This is defined in include/grub/term.h
+
+(I don't send a patch because is easy-easy and it's in the same zone
+than previous patch)
+
+Thanks,
 
 -- 
 Carles Pina i Estany		GPG id: 0x8CBDAE64
 	http://pinux.info	Manresa - Barcelona
+
+--3V7upXqbjpZ4EhLz
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="home_end.patch"
+
+Index: normal/menu.c
+===================================================================
+--- normal/menu.c	(revision 1718)
++++ normal/menu.c	(working copy)
+@@ -405,6 +405,22 @@
+ 	  
+ 	  switch (c)
+ 	    {
++            case GRUB_TERM_HOME:
++	       first=0;
++	       offset=0;
++	       print_entries (menu, first, offset);
++	       break;
++
++	    case GRUB_TERM_END:
++	      offset = menu->size - 1;
++	      if (offset > GRUB_TERM_NUM_ENTRIES - 1)
++		{
++                  first = offset - (GRUB_TERM_NUM_ENTRIES - 1);
++		  offset = GRUB_TERM_NUM_ENTRIES - 1;
++		}
++		print_entries (menu, first, offset);
++	      break;
++
+ 	    case 16:
+ 	    case '^':
+ 	      if (offset > 0)
+
+--3V7upXqbjpZ4EhLz--
 
 
