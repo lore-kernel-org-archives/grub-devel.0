@@ -1,44 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKEYz-0004Pl-Sl
-	for mharc-grub-devel@gnu.org; Sat, 19 Jul 2008 11:41:37 -0400
+	id 1KKEpM-0002dV-Dg
+	for mharc-grub-devel@gnu.org; Sat, 19 Jul 2008 11:58:32 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKEYx-0004OJ-RK
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 11:41:35 -0400
+	id 1KKEpL-0002d4-ON
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 11:58:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKEYw-0004Mz-1l
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 11:41:35 -0400
-Received: from [199.232.76.173] (port=44771 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKEYv-0004Ma-NT
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 11:41:33 -0400
-Received: from aybabtu.com ([69.60.117.155]:35258)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KKEYv-0006wb-CC
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 11:41:33 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KKETM-00049E-Mm
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 17:35:49 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KKEY7-00071t-A9
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 17:40:43 +0200
-Date: Sat, 19 Jul 2008 17:40:43 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080719154043.GG23778@thorin>
-References: <20080717212227.GA11725@pina.cat>
+	id 1KKEpK-0002c3-59
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 11:58:31 -0400
+Received: from [199.232.76.173] (port=55375 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKEpJ-0002bp-Tb
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 11:58:29 -0400
+Received: from an-out-0708.google.com ([209.85.132.247]:34167)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <gregg.drwho8@gmail.com>) id 1KKEpJ-0003FH-HI
+	for grub-devel@gnu.org; Sat, 19 Jul 2008 11:58:29 -0400
+Received: by an-out-0708.google.com with SMTP id c38so319639ana.84
+	for <grub-devel@gnu.org>; Sat, 19 Jul 2008 08:58:26 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=kLsL4FKydZJCRVZHx5UpWTbzCnq/K5TZle2oqypNrWs=;
+	b=s8YuSRjqzDJLe3U8qnhEUCjFKos8EQOK1BrfNyiB+ia2z1Kvhpvxa7SrmjZNhw2yp/
+	IzG85iA8LpztzEr/c3vMo4rDQGCDvy3ZbyfODJm83gpqbtM1T+ZQXO8M8acIJyv9uOfl
+	2NOUaIIQkzfWaFcy7p9d4McLrI8xyIj7HgZpw=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=oNsEZO1KL3kQWQ+3hRTyqWvv6h9U6dB8KpvIJng88ZdkW5bRAlAGup0wtv9h7KUJET
+	JOzdCWXc/mCrkZaQV8aI3w1g3aHI7DynnoFeZ7wK/GuvCPFURPdY+IHSblb+ANjMKUSv
+	J/KxpPOm41pZYQA76YLSToGO6QdXEqnCzxLsE=
+Received: by 10.100.177.15 with SMTP id z15mr973085ane.112.1216483106318;
+	Sat, 19 Jul 2008 08:58:26 -0700 (PDT)
+Received: by 10.100.164.20 with HTTP; Sat, 19 Jul 2008 08:58:26 -0700 (PDT)
+Message-ID: <18d205ed0807190858hca30664p257df8f635ffe187@mail.gmail.com>
+Date: Sat, 19 Jul 2008 11:58:26 -0400
+From: "Gregg Levine" <gregg.drwho8@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080719140642.GA23265@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080717212227.GA11725@pina.cat>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: menu loop (patch)
+References: <20080719140642.GA23265@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: bug-grub
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,52 +58,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 19 Jul 2008 15:41:36 -0000
+X-List-Received-Date: Sat, 19 Jul 2008 15:58:31 -0000
 
-On Thu, Jul 17, 2008 at 11:22:27PM +0200, Carles Pina i Estany wrote:
-> 
-> Hello,
+On Sat, Jul 19, 2008 at 10:06 AM, Robert Millan <rmh@aybabtu.com> wrote:
+>
+> Hi,
+>
+> Marco and I had an interesting discussion about bug-grub today:
+>
+> 15:54 < marco_g> nyu: Actually, I rarely look at the BTS
+> 15:54 < marco_g> The list is a better way to process patches, IMO.
+> 15:55 < nyu> marco_g: bug-grub is rotting
+> 15:55 < nyu> we should really consider a list merge
+> 15:55 < marco_g> nyu: What do you mean?
+> 15:55 < nyu> either that, or get rid of the BTS and bug-grub
+> 15:55 < marco_g> nyu: I do not oppose to the latter ;-)
+> 15:55 < nyu> marco_g: a BTS *is* useful
+> 15:56 < marco_g> nyu: I do not see any email when people post bugs for GRUB 2, is there a way to subscribe?
+> 15:56 < marco_g> That would make it more useful to me...
+> 15:57 < nyu> marco_g: they go to bug-grub
+> 15:57 < marco_g> Oh, I don't read bug-grub
+> 15:57 < marco_g> It's for GRUB Legacy as I see it.
+> 15:59 < nyu> marco_g: then let's dislodge GRUB Legacy from it
+> 16:00 < marco_g> nyu: Good idea, please propose it ;-)
+>
+> So this is my lazy way of I'm proposing that :-)
+>
+> What does everyone think?
+>
+> --
+> Robert Millan
 
-Carles!  Que n'és de petit el món ;-)
+Hello!
+Why I am inclined to think is that the Bug-Grub list should be allowed
+to continue for as long as there are available binary blobs and source
+code ones for the original Grub-Legacy. Currently that one is in a
+finally released state, as Grub2 hastens towards its first actual
+release.
 
-> I'm a Grub user (thanks for your nice work!) and I always wanted to have
-> a menu that "loops". Like, if you press down and you are in the last
-> option it goes to the first one, and if you press up but you are int he
-> first option goes to the last.
-> 
-> Attached comes a patch against revision 1718.
-> 
-> Of course, feel free to comment anything about it. I'm open to change,
-> fix, etc.
-> 
-> I also don't know if this functionality is not in Grub because you
-> thought that was better to not have this functionality. 
-> 
-> I've copied/change a few lines (after the patch, lines 425-428 are the
-> same than lines 347-350). I don't think that it's needed to refactor but
-> if you think so I can do it.
-
-I'm not sure if this is intentional.  Size is not important in this part of
-the code, but in other UI menus (e.g. Iceweasel or GNOME) I notice this is
-not done.  It could also be a nuissance for users who want to go rapidly to
-the top or bottom (sure, they can use PgUp/PgDn, but then aren't we making
-the behaviour of those keys inconsistent with arrows?).
-
-Also, if you (or anyone) can point to a "usability best practices" reference
-saying this has been carefuly analized and one of the options was found to be
-better, I think this would help us make a decision.
-
-What does everyone else think?
-
-Colin, does this affect your graphical menu work in some way?  I suppose the
-same situation applies the same way to the upcoming new menu.  Or perhaps
-this can be made more flexible and be toggled by some CSS magic?
-
--- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+An appropriate disclaimer of what list does what should be posted onto
+the basic website.
+-----
+Gregg C Levine gregg.drwho8@gmail.com
+"This signature was once found posting rude
+ messages in English in the Moscow subway."
 
 
