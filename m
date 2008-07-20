@@ -1,48 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKQUC-0001L3-5I
-	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 00:25:28 -0400
+	id 1KKSJ2-00088r-00
+	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 02:22:04 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKQUA-0001JO-8c
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 00:25:26 -0400
+	id 1KKSIz-00087B-G8
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 02:22:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKQU8-0001H2-He
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 00:25:25 -0400
-Received: from [199.232.76.173] (port=41705 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKQU8-0001Gt-ED
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 00:25:24 -0400
-Received: from gateway16.websitewelcome.com ([69.56.238.10]:46614)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KKQU8-0003T7-9p
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 00:25:24 -0400
-Received: (qmail 14607 invoked from network); 20 Jul 2008 04:31:07 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway16.websitewelcome.com with SMTP; 20 Jul 2008 04:31:07 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:48257
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>)
-	id 1KKQU2-00077f-Qi; Sat, 19 Jul 2008 23:25:18 -0500
-Date: Sat, 19 Jul 2008 21:24:53 -0700
-From: Colin D Bennett <colin@gibibit.com>
+	id 1KKSIx-000867-K0
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 02:22:00 -0400
+Received: from [199.232.76.173] (port=34298 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKSIx-000860-Db
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 02:21:59 -0400
+Received: from mx20.gnu.org ([199.232.41.8]:32596)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <chaac@nic.fi>) id 1KKSIw-0007eH-Sj
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 02:21:59 -0400
+Received: from gw01.mail.saunalahti.fi ([195.197.172.115])
+	by mx20.gnu.org with esmtp (Exim 4.60) (envelope-from <chaac@nic.fi>)
+	id 1KKSIt-0002E7-2p
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 02:21:55 -0400
+Received: from saimaza.webmail.saunalahti.fi (saimaza.webmail.saunalahti.fi
+	[195.197.55.116])
+	by gw01.mail.saunalahti.fi (Postfix) with ESMTP id 2C9821514FE
+	for <grub-devel@gnu.org>; Sun, 20 Jul 2008 09:21:48 +0300 (EEST)
+Date: Sun, 20 Jul 2008 09:21:47 +0300 (EEST)
+From: chaac@nic.fi
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080719212453.556a9061@gibibit.com>
-In-Reply-To: <20080719233155.GA16216@pina.cat>
-References: <20080717212227.GA11725@pina.cat> <20080719154043.GG23778@thorin>
-	<20080719172134.GA3760@pina.cat>
-	<48827823.6080801@isaac.cedarswampstudios.org>
-	<20080719233155.GA16216@pina.cat>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: carles@pina.cat
+Message-ID: <28468376.22461216534908749.JavaMail.chaac@nic.fi>
+MIME-Version: 1.0
+Content-Type: text/plain; Charset=iso-8859-1; Format=Flowed
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Saunalahti webmail - http://saunalahti.fi
+X-Originating-IP: 220.98.90.220
+X-detected-kernel: by mx20.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: menu loop (patch)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -56,37 +46,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jul 2008 04:25:26 -0000
+X-List-Received-Date: Sun, 20 Jul 2008 06:22:01 -0000
 
-On Sun, 20 Jul 2008 01:31:55 +0200
-Carles Pina i Estany <carles@pina.cat> wrote:
-
-> 
-> Hello,
-> 
-> On Jul/19/2008, Isaac Dupree wrote:
-> > Carles Pina i Estany wrote:
-> >> fast check in KDE: it's looping
-> >>
-> >> Also, Iceweasel menus are looping here (maybe because it's executed
-> >> in KDE and there is some GTK Widget with a different behaviour? I
-> >> have no idea)
+"Yoshinori K. Okuji" [okuji@enbug.org] kirjoitti:=20
+> On Saturday 19 July 2008 21:58:09 Robert Millan wrote:
+> > On Sat, Jul 19, 2008 at 10:34:46AM -0700, Colin D Bennett wrote:
+> > > [...]  We could support a setting such as "set menuwrap=3D1" which
+> > > would enable this feature for users who care about it.
 > >
-> > GTK menubar-menus are looping for me.  But I'm not sure about menus
-> > that consist of selecting from a list in a box (maybe some login
-> > window?).  I don't care personally, because my GRUB-lists are not
-> > terribly long... hmm, if you hold down a (arrow) key in GRUB, is
-> > there auto-repeat?
-> 
-> no, there isn't auto-repeat (this is what the patch that we are
-> talking does).
+> > Isn't this a bit overkill?  The time spent adding this config option va=
+stly
+> > exceeds any time that could be saved by having or not having menu wrap.
+> >
+> > > Actually my graphical menu currently *does* wrap around, I guess it
+> > > seemed logical to me at the time I wrote the code!  8-)  As you can
+> > > tell, I am not firmly set on either wrapping or not wrapping.
+> >
+> > Same here..  my concern with taking arbitrary decisions is, when someon=
+e
+> > comes later and asks to have it reverted, do we accept the request, and
+> > otherwise what rationale do we give her? :-)
+>=20
+> Personally, I prefer no wrapping, because it is easier for me to use only=
+=20
+> Up/Down arrow keys, yet locate entries easily. Since I am lazy, I don't w=
+ant=20
+> to look for Home or End (some keyboards really suck for them!), so when I=
+=20
+> just want to jump to somewhere near to the end, I only keep pushing Down,=
+ and=20
+> wait for the cursor to stop. And, this is consistent with Dired mode in=
+=20
+> Emacs, Directory Listing in VIM, and, of course, with GRUB Legacy.
 
-I think Isaac means: is there key-repeat functionality, and the answer
-is yes; the BIOS int 16h key functions supply the key auto-repeat
-functionality.  You are talking about "looping" around the menu when an
-attempt is made to go past the beginning or end.
+Hi All,
 
-Regards,
-Colin
+I also like no wrapping mode. But lets assume we have nice graphical menu w=
+ith "cylinder" of menu entries that roll when you press key up/down. In her=
+e it would be really convenient to have wraparound eg. user cant event thin=
+k any other way here. But this is something I would put into theme configur=
+ation file.
+
+Theme could be also loadable for text menu that describes colours and such.=
+ We could default to non-wrapping as that has been our way for long time. I=
+f user wants to override this in theme then they are free to do so.
+
+In every case I would prefer that home and end keys would go to always to s=
+tart and to end of the list. Page up/down would rely a bit for wrapping set=
+ting so they can clamp to list edges if needed.
+
+Thanks,
+Vesa J=E4=E4skel=E4inen
+
 
 
