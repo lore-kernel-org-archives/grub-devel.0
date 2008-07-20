@@ -1,52 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKfRs-0006ev-IT
-	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 16:24:04 -0400
+	id 1KKfSm-00085g-Sw
+	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 16:25:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKfRr-0006bj-0C
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:24:03 -0400
+	id 1KKfSl-00083E-DF
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:24:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKfRp-0006XV-7h
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:24:02 -0400
-Received: from [199.232.76.173] (port=57012 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKfRp-0006XE-2m
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:24:01 -0400
-Received: from ti-out-0910.google.com ([209.85.142.188]:35579)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KKfRo-0006PE-Nz
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:24:01 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so589719tia.10
-	for <grub-devel@gnu.org>; Sun, 20 Jul 2008 13:23:58 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=E+uQiGJuC4ed1bUPk9/W5671FV0WNIEXNSRTXmiJ6YU=;
-	b=EDEPlKdkuNa5Ehh1oQIw3VLGI041FuW9cGEHfel4uGiJRgYpf7i/QDBy/GTQvCT6QV
-	XAVLqYs5azPx1RMissLfflM6wxigIBwwdMxLvPGQsnIx9TlyamGiiLQVEMWUbR6n+/pp
-	G2w1RD8JvymVIcoLWcraZ3dAJvstwBsEMZJSM=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=khVuMjQNAflb2mDh53BuhZqGgNjsvtDLHKGLq/ZhDD/4jUqfwdLFay85EX2eCYjycy
-	ocQV794FTnrkdzY/m8nP4zzL8d1JC60v/7p6D4E+KuySlT7jlYcmYQLQ/rn6ADegnmIe
-	l38ZjTgsmEdKGteXucN0ETY/Y/Yu69NPPsmH4=
-Received: by 10.110.7.18 with SMTP id 18mr2832682tig.32.1216585437875;
-	Sun, 20 Jul 2008 13:23:57 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sun, 20 Jul 2008 13:23:57 -0700 (PDT)
-Message-ID: <ca0f59980807201323m72cd2765x8df9542a214da37c@mail.gmail.com>
-Date: Mon, 21 Jul 2008 04:23:57 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <873am4ias5.fsf@xs4all.nl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	id 1KKfSj-00080P-UE
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:24:59 -0400
+Received: from [199.232.76.173] (port=57026 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKfSj-00080G-QA
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:24:57 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:58316)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KKfSj-0006WG-QI
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:24:58 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 20 Jul 2008 16:24:54 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id EE6FF618F22
+	for <grub-devel@gnu.org>; Sun, 20 Jul 2008 16:24:53 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <87iqv0idwz.fsf@xs4all.nl>
+References: <20080703001716.13881.1754.stgit@dv.roinet.com>
+	<87lk0i6cxo.fsf@xs4all.nl> <1215118211.2734.8.camel@dv>
+	<871w2927ia.fsf@xs4all.nl>
+	<20080704130732.xtvmz0baecc04wc8-cebfxv@webmail.spamcop.net>
+	<87iqv0idwz.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Sun, 20 Jul 2008 16:24:52 -0400
+Message-Id: <1216585492.14762.9.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980807061729s1c0c0ea4se8558e1cac7f8ed6@mail.gmail.com>
-	<873am4ias5.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Idea: elimination of the normal mode (revised version)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Enable writing to ATA devices, fix several bugs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,178 +49,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jul 2008 20:24:03 -0000
+X-List-Received-Date: Sun, 20 Jul 2008 20:24:59 -0000
 
-On Mon, Jul 21, 2008 at 4:02 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> Hi,
->
-> Bean <bean123ch@gmail.com> writes:
->
->> First of all, we can still keep rescue and normal command. But instead
->> of depending on normal.mod, normal command depends on module arg,
->> which is an option parser. Also, these two type of commands are of the
->> same command set. In fact, module arg is implemented as a pre parser,
->> which goes through the list of arguments and extract the options. In
->> the case of rescue command, the pre parser field is null, which means
->> it wants to parse options itself.
->
-> pre parser?
+On Sun, 2008-07-20 at 20:55 +0200, Marco Gerards wrote:
+> Pavel Roskin <proski@gnu.org> writes:
 
-Maybe not the best word, the idea is that normal command is just like
-rescue command, except that it goes through an extra parser that
-convert options to grub_arg_list.
+> > I know.  That's why I'll write it from specifications or maybe I'll
+> > take it from the GNU/Hurd code.
+> 
+> Taking it from Specifications will be better.
+> 
+> I think the ATA driver of GNU Mach comes from Linux 2.0 or so.  So
+> that won't change anything for us ;(.
 
->
->> Then, I think of a new structure to represent all configurable
->> handlers of grub. Different types of handler have different fields,
->> but they all share a command header:
->
-> What is a handler and what are its responsibilities?
+I don't think choosing consistent names could be interpreted as a
+copyright violation (except by companies like SCO, but then all bets are
+off).
 
-Actually, handler is a genetic term. For terminal, there is grub_term.
-For video, there is grub_video_adapter. They're similar in operation.
-For example, there can have multiple objects, but only one is active,
-they all have basic field like init, fini, next, name. They can be
-handled by the same function. I also extend this concept to other
-objects, like script engine, console and menu interface.
-
->
->> struct grub_handler
->> {
->>   .next,
->>   .name,
->>   .init,
->>   .fini
->> };
->>
->> Same type of handlers are linked together. We first define an enum to
->> list all types. For example:
->>
->> enum {
->>   GRUB_HANDLER_INPUT,
->>   GRUB_HANDLER_OUTPUT,
->>   GRUB_HANDLER_CONSOLE,
->>   GRUB_HANDLER_MENU,
->>   GRUB_HANDLER_SCRIPT,
->>   GRUB_HANDLER_NUM
->> };
->>
->> Then, we define an array to point to the head of handler linked list:
->> grub_handler[GRUB_HANDLER_NUM];
->>
->> Head is the default selection. When we insert a new handler module, it
->> would automatically become the new default, although we can switch
->> back to old handler using a command.
->>
->> Here are more details about different handlers:
->>
->> input:
->> This is the input component of terminal:
->>
->> struct grub_handler_input
->> {
->>   .next,
->>   .name,
->>   .init,
->>   .fini,
->>   .checkkey,
->>   .getkey
->>   .flags,
->> };
->>
->> output:
->> This is the output component of terminal:
->>
->> struct grub_handler_output
->> {
->>   .next,
->>   .name,
->>   .init,
->>   .fini,
->>   .putchar,
->>   .getcharwidth,
->>   .getxy,
->>   .gotoxy,
->>   .cls,
->>   .setcolorstate,
->>   .setcursor,
->>   .flags,
->> };
->
-> Sometimes the input and output are tightly coupled.  How do you want
-> to handle this?
-
-Some module can export both input and output handler, like serial. But
-some only export input (like atkeyboard), or output (gfxterm).
-
->
->> console interface:
->> It represent the grub console, users type commands and execute them
->> line by line.
->>
->> struct grub_handler_console
->> {
->>   .next,
->>   .name,
->>   .init,
->>   .fini,
->>   .run
->> };
->>
->> menu interface:
->> It represent the menu, users select a menu item and execute it.
->>
->> struct grub_handler_menu
->> {
->>   .next,
->>   .name,
->>   .init,
->>   .fini,
->>   .run
->> };
->>
->> script engine:
->> It's responsible for parsing config file to get the menu list, and
->> execution of commands.
->>
->> struct grub_handler_script
->> {
->>   .next,
->>   .name,
->>   .init,
->>   .fini,
->>   .readconfig
->>   .getmenu
->>   .execute
->> };
->
-> What I had in mind was a twofold.  I wrote a parser part that actually
-> parses the script and code to manage the AST and to execute it.  It
-> would be easy to extend the current design with other languages.
-> Although I think we should not add more than one to SVN, otherwise it
-> will become bloated.
-
-Right, but actually, there are already two script engine existing. One
-is the normal bash-like parser, another is the command line scanner in
-the rescue mode.
-
->
->> The handlers are independent of each other. When they need something,
->> they called specific function of the default handler. For example, to
->> read a key from the console, we can use
->> grub_handler[GRUB_HANDLER_INPUT]->getkey. Also, to get the list of
->> items to be displayed on screen, the menu handler can call
->> grub_handler[GRUB_HANDLER_SCRIPT]->getmenu.
->
-> How does this differ from what we have now?  You can register all
-> kinds of objects and deregister them.
-
-Yes, handler is just objects, but they share common fields, so that we
-can handle them together, other than writing different code for
-different object.
-
+Anyway, if I ever have a chance to touch the GRUB ATA code again, I'll
+use FreeBSD as a reference.  Using specification is probably not the
+best idea because we need GRUB to work on the real life hardware, and we
+need to be prepared to handle known quirks in popular hardware.
 
 -- 
-Bean
+Regards,
+Pavel Roskin
 
 
