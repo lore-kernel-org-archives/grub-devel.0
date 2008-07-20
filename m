@@ -1,39 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKdz2-0002cB-Hn
-	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 14:50:12 -0400
+	id 1KKe1N-0003dn-AV
+	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 14:52:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKdz0-0002c4-Is
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 14:50:10 -0400
+	id 1KKe1L-0003dT-T1
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 14:52:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKdyz-0002br-Ew
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 14:50:09 -0400
-Received: from [199.232.76.173] (port=36532 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKdyz-0002bo-A7
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 14:50:09 -0400
-Received: from smtp-vbr13.xs4all.nl ([194.109.24.33]:2576)
+	id 1KKe1I-0003cF-EF
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 14:52:35 -0400
+Received: from [199.232.76.173] (port=36654 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKe1I-0003cC-8P
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 14:52:32 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:51362)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KKdyy-0002bA-Sf
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 14:50:09 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id m6KIo7ek063325
-	for <grub-devel@gnu.org>; Sun, 20 Jul 2008 20:50:08 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <20080702001046.7554.37059.stgit@dv.roinet.com>
-	<87tzf66d6w.fsf@xs4all.nl> <1215110887.4585.35.camel@dv>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sun, 20 Jul 2008 20:50:54 +0200
-In-Reply-To: <1215110887.4585.35.camel@dv> (Pavel Roskin's message of "Thu, 03
-	Jul 2008 14:48:07 -0400")
-Message-ID: <87prp8ie41.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <fzielcke@z-51.de>) id 1KKe1H-0003Lz-RD
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 14:52:32 -0400
+Received: from fz (e180026197.adsl.alicedsl.de [85.180.26.197])
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1KKe1G2vsF-0000tO; Sun, 20 Jul 2008 20:52:30 +0200
+Message-ID: <4BD4DF5CD2064035AC9DF15E29133A2D@fz>
+From: "Felix Zielcke" <fzielcke@z-51.de>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+References: <89CD688385DC46C0B8A1049A6C2B14F4@fz> <873am4ju9t.fsf@xs4all.nl>
+Date: Sun, 20 Jul 2008 20:52:13 +0200
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Fix warning in fs/xfs.c
+Content-Type: text/plain; format=flowed; charset="iso-8859-1";
+	reply-type=original
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+X-MSMail-Priority: Normal
+Importance: Normal
+X-Mailer: Microsoft Windows Live Mail 12.0.1606
+X-MimeOLE: Produced By Microsoft MimeOLE V12.0.1606
+X-Provags-ID: V01U2FsdGVkX18IPOZpJOH+20BHw/Dlxvtuqdf+JgG5W2cDk8a
+	TrNhtGCMRUl1vcUKs9h/5GAqa1zv2JCj8lczPEehHhwgpfhniB
+	l+bJW5TtiTfHj1AxbXmjb6LbnbkyRxk
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] make assumed terminal width on cmd help dynamic
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,60 +48,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jul 2008 18:50:10 -0000
+X-List-Received-Date: Sun, 20 Jul 2008 18:52:36 -0000
 
-Pavel Roskin <proski@gnu.org> writes:
+From: "Marco Gerards" <mgerards@xs4all.nl>
 
-> On Thu, 2008-07-03 at 20:21 +0200, Marco Gerards wrote:
->> Pavel Roskin <proski@gnu.org> writes:
->> 
->> > ChangeLog:
->> > 	* fs/xfs.c (struct grub_xfs_dir_header): Use names similar to
->> > 	those in Linux XFS code.  Provide a way to access 64-bit parent
->> > 	inode.
->> > 	(grub_xfs_iterate_dir): Use the new names.  Avoid reading past
->> > 	the end of struct grub_xfs_dir_header.
->> 
->> *please* do not look at Linux code or whatever *and* contribute to
->>  GRUB.  It might cause copyright troubles I will have to deal with :-/
->
-> I just tried to make names similar without copying any code.  But it's a
-> useful reminder.
+> 
+> It would be better to replace all users of TERM_WIDTH to use
+> GRUB_TERM_WIDTH, like you mentioned.  Only ugly thing is that this is
+> actually a function...
+> 
 
-What I meant is that even *looking* at code might cause problems.
-People can claim you have stolen their ideas.  That would essentially
-mean the same as copying code.  I just want to avoid such problems at
-beforehand.
+Here it is.
 
->> I do not see the advantage of this patch.  Can you please explain why
->> we need these name changes?
->
-> We were casting a pointer to a 32-bit integer to a pointer to a 64-bit
-> integer, which is bad, and gcc was emitting a warning about it.
 
-Right
+Felix Zielcke <fzielcke@z-51.de>
 
-> Worse yet, the 64-bit value was "sticking" beyond the end the structure
-> we were using to describe the header.
->
-> i4 and i8 are generally used by Linux XFS code to describe 32-bit and
-> 64-bit values if either can be used.  The "smallino" field was highly
-> misleading because it had to be negated.  It's the number of "big" (i8
-> or 64-bit) entries.  If it's 0, then the entries are "small".
->
-> So it was natural to call it "i8count".  And once it was "i8count", it
-> was natural to call the first value "count".
->
-> If you prefer another naming convention, let's rename the entries
-> according to it.  I was thinking having 2 32-bit integers "parent_hi"
-> and "parent_lo" or something like that.  Anyway, let's not use
-> "smallino" - "bigentries" would be better.
 
-What I suggest is that you pick the names yourself or from a standard,
-instead of from Linux code.
+	* commands/help.c: Include <grub/term.h>.
+	(TERM_WIDTH): Removed.  Updated all uses.
 
---
-Marco
 
+
+Index: commands/help.c
+===================================================================
+--- commands/help.c     (Revision 1723)
++++ commands/help.c     (Arbeitskopie)
+@@ -21,11 +21,8 @@
+ #include <grub/dl.h>
+ #include <grub/arg.h>
+ #include <grub/misc.h>
++#include <grub/term.h>
+
+-/* XXX: This has to be changed into a function so the screen can be
+-   optimally used.  */
+-#define TERM_WIDTH     80
+-
+ static grub_err_t
+ grub_cmd_help (struct grub_arg_list *state __attribute__ ((unused)), int argc,
+               char **args)
+@@ -43,16 +40,16 @@
+        {
+          if (cmd->flags & GRUB_COMMAND_FLAG_CMDLINE)
+            {
+-             char description[TERM_WIDTH / 2];
++             char description[GRUB_TERM_WIDTH / 2];
+              int desclen = grub_strlen (cmd->summary);
+
+-             /* Make a string with a length of TERM_WIDTH / 2 - 1 filled
++             /* Make a string with a length of GRUB_TERM_WIDTH / 2 - 1 filled
+                 with the description followed by spaces.  */
+-             grub_memset (description, ' ', TERM_WIDTH / 2 - 1);
+-             description[TERM_WIDTH / 2 - 1] = '\0';
++             grub_memset (description, ' ', GRUB_TERM_WIDTH / 2 - 1);
++             description[GRUB_TERM_WIDTH / 2 - 1] = '\0';
+              grub_memcpy (description, cmd->summary,
+-                          (desclen < TERM_WIDTH / 2 - 1
+-                           ? desclen : TERM_WIDTH / 2 - 1));
++                          (desclen < GRUB_TERM_WIDTH / 2 - 1
++                           ? desclen : GRUB_TERM_WIDTH / 2 - 1));
+
+              grub_printf ("%s%s", description, (cnt++) % 2 ? "\n" : " ");
+            } 
 
 
