@@ -1,37 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKfsw-0005ly-Vb
-	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 16:52:03 -0400
+	id 1KKftP-0005yC-PR
+	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 16:52:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKfsu-0005lU-F0
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:52:00 -0400
+	id 1KKftN-0005xE-Qk
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:52:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKfss-0005kq-H2
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:51:59 -0400
-Received: from [199.232.76.173] (port=52462 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKfss-0005kh-BD
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:51:58 -0400
-Received: from mailout01.t-online.de ([194.25.134.80]:52896)
+	id 1KKftM-0005wZ-OI
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:52:29 -0400
+Received: from [199.232.76.173] (port=52480 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKftM-0005wU-IW
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:52:28 -0400
+Received: from mailout05.t-online.de ([194.25.134.82]:41591)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1KKfsr-0001SP-Mo
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:51:58 -0400
-Received: from fwd30.aul.t-online.de by mailout01.t-online.de with smtp 
-	id 1KKfso-0003fN-00; Sun, 20 Jul 2008 22:51:54 +0200
+	(envelope-from <Christian.Franke@t-online.de>) id 1KKftM-0001XM-0Z
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 16:52:28 -0400
+Received: from fwd24.aul.t-online.de by mailout05.sul.t-online.de with smtp 
+	id 1KKftK-0002rn-00; Sun, 20 Jul 2008 22:52:26 +0200
 Received: from [10.3.2.2]
-	(Tz49AoZH8hJesaXEx9K4TBAGO6xOoPP1xyJeLkY9AdhG3LiCuF9WtR0MDMKIsmPQE1@[217.235.253.196])
-	by fwd30.aul.t-online.de
-	with esmtp id 1KKfsl-1TzPO40; Sun, 20 Jul 2008 22:51:51 +0200
-Message-ID: <4883A568.10709@t-online.de>
-Date: Sun, 20 Jul 2008 22:51:52 +0200
+	(Gcap2uZUYhHm+91MoK2oSNix5lQS4EWgYJ2vkn-maXBVDyX34Ps8ypf7eq8wjl3wOR@[217.235.253.196])
+	by fwd24.aul.t-online.de
+	with esmtp id 1KKftE-1j0UzI0; Sun, 20 Jul 2008 22:52:20 +0200
+Message-ID: <4883A585.6060306@t-online.de>
+Date: Sun, 20 Jul 2008 22:52:21 +0200
 From: Christian Franke <Christian.Franke@t-online.de>
 User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
 	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------080405010608070703010400"
-X-ID: Tz49AoZH8hJesaXEx9K4TBAGO6xOoPP1xyJeLkY9AdhG3LiCuF9WtR0MDMKIsmPQE1
-X-TOI-MSGID: 3cbcab70-f41a-4521-a065-77a21f6405c8
+Content-Type: multipart/mixed; boundary="------------020800010102070106030908"
+X-ID: Gcap2uZUYhHm+91MoK2oSNix5lQS4EWgYJ2vkn-maXBVDyX34Ps8ypf7eq8wjl3wOR
+X-TOI-MSGID: 3266a288-3ba9-4a4a-9b6b-440f9a6f1021
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] Kernel fixes for Cygwin
+Subject: [PATCH] Build fixes for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,234 +44,344 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jul 2008 20:52:00 -0000
+X-List-Received-Date: Sun, 20 Jul 2008 20:52:30 -0000
 
 This is a multi-part message in MIME format.
---------------080405010608070703010400
+--------------020800010102070106030908
 Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
 
-This adds Cygwin support to kernel sources. It handles the issues 
-introduced by PE->ELF conversion and adds support for HAVE_ASM_USCORE.
+This adds Cygwin support to the build system. It adds PE->ELF 
+conversion, a linker script and support for HAVE_ASM_USCORE.
 
 Christian
 
 2007-07-20	Christian Franke  <franke@computer.org>
 
-	* include/grub/dl.h: Remove .previous, gas supports this only
-	for ELF format.
+	* Makefile.in: Add autoconf replacements TARGET_IMG_LDSCRIPT,
+	TARGET_IMG_LDFLAGS, TARGET_MOD_COPY and EXEEXT.
 
-	* include/grub/symbol.h [__CYGWIN__] (#define FUNCTION/VARIABLE):
-	Remove .type, gas supports this only for ELF format.
+	* aclocal.m4 (grub_PROG_OBJCOPY_ABSOLUTE): Replace -Wl,-N by
+	TARGET_IMG_LDFLAGS_AC.
+	(grub_CHECK_STACK_ARG_PROBE): New function.
 
-	* kern/dl.c (grub_dl_resolve_symbols): Add check for grub_mod_init
-	and grub_mod_fini for symbols without a type. Handle HAVE_ASM_USCORE
-	case for these symbols.
-	(grub_dl_resolve_dependencies): Add check for trailing nullbytes
-	in symbol table. This fixes an infinite loop if table is zero filled.
+	* conf/i386-pc.rmk: Replace -Wl,-N by TARGET_IMG_LDFLAGS.
 
-	* kern/i386/dl.c [__CYGWIN__] (fix_pc_rel_relocation): New function
-	to fix bad PC relative relocation produced by objcopy.
-	[__CYGWIN__] (grub_arch_dl_relocate_symbols): Add fix of PC relative relocation.
-	(grub_arch_dl_relocate_symbols): Abort on unknown relocation type.
+	* conf/i386-pc-cygwin-ld-img.sc: New linker script.
+
+	* configure.ac: Add check for linker script "conf/${target}-img-ld.c"
+	to set TARGET_IMG_LD* accordingly.
+	Add check for Cygwin to set TARGET_MOD_OBJCOPY accordingly.
+	Add call to grub_CHECK_STACK_ARG_PROBE.
+	Use TARGET_IMG_LDFLAGS to check start, bss_start, end symbols.
+
+	* genkernsyms.sh.in: Handle HAVE_ASM_USCORE case.
+
+	* genmk.rb: Add TARGET_MOD_OBJCOPY step to convert native linker
+	output format to ELF.  Handle HAVE_ASM_USCORE case in strip command.
+	Add EXEEXT to CLEANFILES.
+
+	* gensymlist.sh.in: Handle HAVE_ASM_USCORE case.
 
 
 
---------------080405010608070703010400
+--------------020800010102070106030908
 Content-Type: text/x-diff;
- name="grub2-Cygwin-kern.patch"
+ name="grub2-Cygwin-build-2.patch"
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline;
- filename="grub2-Cygwin-kern.patch"
+ filename="grub2-Cygwin-build-2.patch"
 
-diff --git a/include/grub/dl.h b/include/grub/dl.h
-index b630c6f..3029f95 100644
---- a/include/grub/dl.h
-+++ b/include/grub/dl.h
-@@ -40,11 +40,12 @@ grub_##name##_fini (void) { grub_mod_fini (); } \
- static void \
- grub_mod_fini (void)
- 
-+/* Note: .previous not supported for non-ELF targets.  */
- #define GRUB_MOD_NAME(name)	\
--__asm__ (".section .modname,\"S\"\n.string \"" #name "\"\n.previous")
-+__asm__ (".section .modname\n.string \"" #name "\"\n")
- 
- #define GRUB_MOD_DEP(name)	\
--__asm__ (".section .moddeps,\"S\"\n.string \"" #name "\"\n.previous")
-+__asm__ (".section .moddeps\n.string \"" #name "\"\n")
- 
- struct grub_dl_segment
- {
-diff --git a/include/grub/symbol.h b/include/grub/symbol.h
-index aa0ea5a..72209d1 100644
---- a/include/grub/symbol.h
-+++ b/include/grub/symbol.h
-@@ -28,8 +28,14 @@
- # define EXT_C(sym)	sym
- #endif
- 
-+#ifndef __CYGWIN__
- #define FUNCTION(x)	.globl EXT_C(x) ; .type EXT_C(x), "function" ; EXT_C(x):
- #define VARIABLE(x)	.globl EXT_C(x) ; .type EXT_C(x), "object" ; EXT_C(x):
-+#else
-+/* .type not supported for non-ELF targets.  XXX: Check this in configure? */
-+#define FUNCTION(x)	.globl EXT_C(x) ; EXT_C(x):
-+#define VARIABLE(x)	.globl EXT_C(x) ; EXT_C(x):
-+#endif
- 
- /* Mark an exported symbol.  */
- #ifndef GRUB_SYMBOL_GENERATOR
-diff --git a/kern/dl.c b/kern/dl.c
-index c0d9f1d..7950c0d 100644
---- a/kern/dl.c
-+++ b/kern/dl.c
-@@ -53,6 +53,12 @@ typedef Elf64_Sym Elf_Sym;
- 
- #endif
- 
-+#ifdef HAVE_ASM_USCORE
-+# define SYM_USCORE "_"
-+#else
-+# define SYM_USCORE ""
-+#endif
+diff --git a/Makefile.in b/Makefile.in
+index 6f9474c..add81d5 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -68,7 +68,11 @@ TARGET_CFLAGS = @TARGET_CFLAGS@
+ TARGET_CPPFLAGS = @TARGET_CPPFLAGS@ -I. -Iinclude -I$(srcdir)/include \
+ 	-Wall -W
+ TARGET_LDFLAGS = @TARGET_LDFLAGS@
++TARGET_IMG_LDSCRIPT = @TARGET_IMG_LDSCRIPT@
++TARGET_IMG_LDFLAGS = @TARGET_IMG_LDFLAGS@
++TARGET_MOD_COPY = @TARGET_MOD_COPY@
+ MODULE_LDFLAGS = @MODULE_LDFLAGS@
++EXEEXT = @EXEEXT@
+ OBJCOPY = @OBJCOPY@
+ STRIP = @STRIP@
+ NM = @NM@
+diff --git a/aclocal.m4 b/aclocal.m4
+index b7cc0a2..ee6c4db 100644
+--- a/aclocal.m4
++++ b/aclocal.m4
+@@ -73,7 +73,7 @@ else
+ fi
+ grub_cv_prog_objcopy_absolute=yes
+ for link_addr in 2000 8000 7C00; do
+-  if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} ${LDFLAGS} -nostdlib -Wl,-N -Wl,-Ttext -Wl,$link_addr conftest.o -o conftest.exec]); then :
++  if AC_TRY_COMMAND([${CC-cc} ${CFLAGS} -nostdlib ${TARGET_IMG_LDFLAGS_AC} -Wl,-Ttext -Wl,$link_addr conftest.o -o conftest.exec]); then :
+   else
+     AC_MSG_ERROR([${CC-cc} cannot link at address $link_addr])
+   fi
+@@ -398,3 +398,19 @@ else
+   AC_MSG_RESULT([no])
+ [fi]
+ ])
 +
- 
- 
- struct grub_dl_list
-@@ -347,17 +353,31 @@ grub_dl_resolve_symbols (grub_dl_t mod, Elf_Ehdr *e)
-       unsigned char type = ELF_ST_TYPE (sym->st_info);
-       unsigned char bind = ELF_ST_BIND (sym->st_info);
-       const char *name = str + sym->st_name;
--      
-+      int check_mod_func = 0;
++dnl Check if the C compiler supports `-mstack-arg-probe' (Cygwin).
++AC_DEFUN(grub_CHECK_STACK_ARG_PROBE,[
++[# Smashing stack arg probe.
++sap_possible=yes]
++AC_MSG_CHECKING([whether `$CC' accepts `-mstack-arg-probe'])
++AC_LANG_CONFTEST([[void foo (void) { volatile char a[8]; a[3]; }]])
++[if eval "$ac_compile -S -mstack-arg-probe -o conftest.s" 2> /dev/null; then]
++  AC_MSG_RESULT([yes])
++  [# Should we clear up other files as well, having called `AC_LANG_CONFTEST'?
++  rm -f conftest.s
++else
++  sap_possible=no]
++  AC_MSG_RESULT([no])
++[fi]
++])
+diff --git a/conf/i386-pc-cygwin-img-ld.sc b/conf/i386-pc-cygwin-img-ld.sc
+new file mode 100644
+index 0000000..a41cac7
+--- /dev/null
++++ b/conf/i386-pc-cygwin-img-ld.sc
+@@ -0,0 +1,53 @@
++/* Linker script to create grub .img files on Cygwin.  */
 +
-       switch (type)
- 	{
- 	case STT_NOTYPE:
--	  /* Resolve a global symbol.  */
--	  if (sym->st_name != 0 && sym->st_shndx == 0)
-+	  if (sym->st_name != 0)
- 	    {
--	      sym->st_value = (Elf_Addr) grub_dl_resolve_symbol (name);
--	      if (! sym->st_value)
--		return grub_error (GRUB_ERR_BAD_MODULE,
--				   "the symbol `%s' not found", name);
-+	    if (sym->st_shndx == 0)
-+	      {
-+		/* Resolve a global symbol.  */
-+		sym->st_value = (Elf_Addr) grub_dl_resolve_symbol (name);
-+		if (! sym->st_value)
-+		  return grub_error (GRUB_ERR_BAD_MODULE,
-+				     "the symbol `%s' not found", name);
-+	      }
-+	    else
-+	      { /* Static functions and global variables have no type
-+		   if initial format was not ELF.  */
-+		sym->st_value += (Elf_Addr) grub_dl_get_section_addr (mod,
-+								      sym->st_shndx);
-+		if (bind == STB_LOCAL)
-+		  check_mod_func = 1;
-+		else if (grub_dl_register_symbol (name, (void *) sym->st_value, mod))
-+		  return grub_errno;
-+	      }
- 	    }
- 	  else
- 	    sym->st_value = 0;
-@@ -374,14 +394,10 @@ grub_dl_resolve_symbols (grub_dl_t mod, Elf_Ehdr *e)
- 	case STT_FUNC:
- 	  sym->st_value += (Elf_Addr) grub_dl_get_section_addr (mod,
- 								sym->st_shndx);
--	  if (bind != STB_LOCAL)
--	    if (grub_dl_register_symbol (name, (void *) sym->st_value, mod))
--	      return grub_errno;
--	  
--	  if (grub_strcmp (name, "grub_mod_init") == 0)
--	    mod->init = (void (*) (grub_dl_t)) sym->st_value;
--	  else if (grub_strcmp (name, "grub_mod_fini") == 0)
--	    mod->fini = (void (*) (void)) sym->st_value;
-+	  if (bind == STB_LOCAL)
-+	    check_mod_func = 1;
-+	  else if (grub_dl_register_symbol (name, (void *) sym->st_value, mod))
-+	    return grub_errno;
- 	  break;
- 
- 	case STT_SECTION:
-@@ -397,6 +413,13 @@ grub_dl_resolve_symbols (grub_dl_t mod, Elf_Ehdr *e)
- 	  return grub_error (GRUB_ERR_BAD_MODULE,
- 			     "unknown symbol type `%d'", (int) type);
- 	}
-+      if (check_mod_func)
-+        {
-+	  if (grub_strcmp (name, SYM_USCORE "grub_mod_init") == 0)
-+	    mod->init = (void (*) (grub_dl_t)) sym->st_value;
-+	  else if (grub_strcmp (name, SYM_USCORE "grub_mod_fini") == 0)
-+	    mod->fini = (void (*) (void)) sym->st_value;
-+        }
-     }
- 
-   return GRUB_ERR_NONE;
-@@ -454,7 +477,7 @@ grub_dl_resolve_dependencies (grub_dl_t mod, Elf_Ehdr *e)
- 	const char *name = (char *) e + s->sh_offset;
- 	const char *max = name + s->sh_size;
- 
--	while (name < max)
-+	while (name < max && *name) /* Segment may contain trailing 0.  */
- 	  {
- 	    grub_dl_t m;
- 	    grub_dl_dep_t dep;
-diff --git a/kern/i386/dl.c b/kern/i386/dl.c
-index e9e43e5..94d1510 100644
---- a/kern/i386/dl.c
-+++ b/kern/i386/dl.c
-@@ -37,6 +37,28 @@ grub_arch_dl_check_header (void *ehdr)
-   return GRUB_ERR_NONE;
- }
- 
-+#ifdef __CYGWIN__
-+/* Fix PC relative relocation.  Objcopy does not adjust
-+the addent when converting from pe-i386 to elf32-i386.  */
-+static int
-+fix_pc_rel_relocation (Elf32_Word *addr)
++SECTIONS
 +{
-+  /* To be safe, check instruction first.  */
-+  const unsigned char * pc = (const unsigned char *)addr - 1;
-+  if (!(*pc == 0xe8/*call*/ || *pc == 0xe9/*jmp*/))
-+    return grub_error (GRUB_ERR_BAD_MODULE, "unknown pc-relative instruction %02x", *pc);
-+  /* Check and adjust offset.  */
-+  if (*addr != (Elf32_Word)-4)
-+    {
-+      if (*addr != 0)
-+	return grub_error (GRUB_ERR_BAD_MODULE, "invalid pc-relative relocation base %lx",
-+			   (long)(*addr));
-+      *addr = (Elf32_Word)-4;
-+    }
-+  return GRUB_ERR_NONE;
++  .text :
++  {
++    start = . ;
++    *(.text)
++    etext = . ;
++  }
++  .data :
++  {
++    __data_start__ = . ;
++    *(.data)
++    __data_end__ = . ;
++  }
++  .rdata :
++  {
++    __rdata_start__ = . ;
++    *(.rdata)
++    __rdata_end__ = . ;
++  }
++  .pdata :
++  {
++    *(.pdata)
++    edata = . ;
++  }
++  .bss :
++  {
++    __bss_start__ = . ;
++    *(.bss)
++    __common_start__ = . ;
++    *(COMMON)
++    __bss_end__ = . ;
++  }
++  .edata :
++  {
++    *(.edata)
++    end = . ;
++  }
++  .stab :
++  {
++    *(.stab)
++  }
++  .stabstr :
++  {
++    *(.stabstr)
++  }
 +}
-+#endif
 +
- /* Relocate symbols.  */
- grub_err_t
- grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr)
-@@ -99,9 +121,17 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr)
- 		    break;
++ASSERT("__rdata_end__"=="edata", ".pdata not empty")
++ASSERT("__bss_end__"  =="end"  , ".edata not empty")
++
+diff --git a/conf/i386-pc.rmk b/conf/i386-pc.rmk
+index b677a96..84c0b7d 100644
+--- a/conf/i386-pc.rmk
++++ b/conf/i386-pc.rmk
+@@ -16,27 +16,27 @@ pkglib_IMAGES = boot.img diskboot.img kernel.img pxeboot.img lnxboot.img \
+ # For boot.img.
+ boot_img_SOURCES = boot/i386/pc/boot.S
+ boot_img_ASFLAGS = $(COMMON_ASFLAGS)
+-boot_img_LDFLAGS = $(COMMON_LDFLAGS) -Wl,-N,-Ttext,7C00
++boot_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,7C00
  
- 		  case R_386_PC32:
-+#ifdef __CYGWIN__
-+		    if (fix_pc_rel_relocation (addr))
-+		      return grub_errno;
-+#endif
- 		    *addr += (sym->st_value - (Elf32_Word) seg->addr
- 			      - rel->r_offset);
- 		    break;
+ # For pxeboot.img
+ pxeboot_img_SOURCES = boot/i386/pc/pxeboot.S
+ pxeboot_img_ASFLAGS = $(COMMON_ASFLAGS)
+-pxeboot_img_LDFLAGS = $(COMMON_LDFLAGS) -Wl,-N,-Ttext,7C00
++pxeboot_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,7C00
+ 
+ # For diskboot.img.
+ diskboot_img_SOURCES = boot/i386/pc/diskboot.S
+ diskboot_img_ASFLAGS = $(COMMON_ASFLAGS)
+-diskboot_img_LDFLAGS = $(COMMON_LDFLAGS) -Wl,-N,-Ttext,8000
++diskboot_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,8000
+ 
+ # For lnxboot.img.
+ lnxboot_img_SOURCES = boot/i386/pc/lnxboot.S
+ lnxboot_img_ASFLAGS = $(COMMON_ASFLAGS)
+-lnxboot_img_LDFLAGS = $(COMMON_LDFLAGS) -Wl,-N,-Ttext,6000
++lnxboot_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,6000
+ 
+ # For cdboot.img.
+ cdboot_img_SOURCES = boot/i386/pc/cdboot.S
+ cdboot_img_ASFLAGS = $(COMMON_ASFLAGS)
+-cdboot_img_LDFLAGS = $(COMMON_LDFLAGS) -Wl,-N,-Ttext,7C00
++cdboot_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,7C00
+ 
+ # For kernel.img.
+ kernel_img_SOURCES = kern/i386/pc/startup.S kern/main.c kern/device.c \
+@@ -53,7 +53,7 @@ kernel_img_HEADERS = arg.h boot.h cache.h device.h disk.h dl.h elf.h elfload.h \
+ 	machine/memory.h machine/loader.h machine/vga.h machine/vbe.h machine/kernel.h
+ kernel_img_CFLAGS = $(COMMON_CFLAGS)
+ kernel_img_ASFLAGS = $(COMMON_ASFLAGS)
+-kernel_img_LDFLAGS = $(COMMON_LDFLAGS) -Wl,-N,-Ttext,$(GRUB_MEMORY_MACHINE_LINK_ADDR) $(COMMON_CFLAGS)
++kernel_img_LDFLAGS = $(COMMON_LDFLAGS) $(TARGET_IMG_LDFLAGS) -Wl,-Ttext,$(GRUB_MEMORY_MACHINE_LINK_ADDR) $(COMMON_CFLAGS)
+ 
+ MOSTLYCLEANFILES += symlist.c kernel_syms.lst
+ DEFSYMFILES += kernel_syms.lst
+diff --git a/configure.ac b/configure.ac
+index 1d8bd08..0062901 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -188,6 +188,32 @@ AC_CHECK_FUNCS(posix_memalign memalign)
+ # Check for target programs.
+ #
+ 
 +
-+		  default:
-+		    return grub_error (GRUB_ERR_BAD_MODULE, "unknown relocation type %x.",
-+				       ELF32_R_TYPE (rel->r_info));
- 		  }
- 	      }
- 	  }
++# Use linker script if present, otherwise use builtin -N script.
++AC_MSG_CHECKING([for option to link raw image])
++if test -f "${srcdir}/conf/${target_cpu}-${platform}-${target_os}-img-ld.sc"; then
++  TARGET_IMG_LDSCRIPT='$(top_srcdir)'"/conf/${target_cpu}-${platform}-${target_os}-img-ld.sc"
++  TARGET_IMG_LDFLAGS="-Wl,-T${TARGET_IMG_LDSCRIPT}"
++  TARGET_IMG_LDFLAGS_AC="-Wl,-T${srcdir}/conf/${target_cpu}-${platform}-${target_os}-img-ld.sc"
++else
++  TARGET_IMG_LDSCRIPT=
++  TARGET_IMG_LDFLAGS='-Wl,-N'
++  TARGET_IMG_LDFLAGS_AC='-Wl,-N'
++fi
++AC_SUBST(TARGET_IMG_LDSCRIPT)
++AC_SUBST(TARGET_IMG_LDFLAGS)
++AC_MSG_RESULT([$TARGET_IMG_LDFLAGS_AC])
++
++# For platforms where ELF is not the default link format.
++AC_MSG_CHECKING([for command to convert module to ELF format])
++if test "$host_os" = cygwin; then
++  TARGET_MOD_COPY='$(OBJCOPY) -O elf32-i386'
++else
++  TARGET_MOD_COPY='cp -f'
++fi
++AC_SUBST(TARGET_MOD_COPY)
++AC_MSG_RESULT([$TARGET_MOD_COPY])
++
+ # For cross-compiling.
+ if test "x$target" != "x$host"; then
+   # XXX this depends on the implementation of autoconf!
+@@ -278,6 +304,12 @@ grub_CHECK_STACK_PROTECTOR
+ if test "x$ssp_possible" = xyes; then
+   TARGET_CFLAGS="$TARGET_CFLAGS -fno-stack-protector"
+ fi
++grub_CHECK_STACK_ARG_PROBE
++# Cygwin's GCC uses alloca() to probe the stackframe on static
++# stack allocations above some threshold.
++if test x"$sap_possible" = xyes; then
++  TARGET_CFLAGS="$TARGET_CFLAGS -mno-stack-arg-probe"
++fi
+ 
+ AC_SUBST(TARGET_CFLAGS)
+ AC_SUBST(TARGET_CPPFLAGS)
+@@ -296,9 +328,14 @@ grub_PROG_OBJCOPY_ABSOLUTE
+ grub_PROG_LD_BUILD_ID_NONE
+ grub_ASM_USCORE
+ if test "x$target_cpu" = xi386; then
++  if test ! -z "$TARGET_IMG_LDSCRIPT"; then
++    # Check symbols provided by linker script.
++    CFLAGS="$TARGET_CFLAGS -nostdlib $TARGET_IMG_LDFLAGS_AC -Wl,-Ttext,8000,--defsym,___main=0x8100"
++  fi
+   grub_CHECK_START_SYMBOL
+   grub_CHECK_BSS_START_SYMBOL
+   grub_CHECK_END_SYMBOL
++  CFLAGS="$TARGET_CFLAGS"
+   grub_I386_ASM_PREFIX_REQUIREMENT
+   grub_I386_ASM_ADDR32
+   grub_I386_ASM_ABSOLUTE_WITHOUT_ASTERISK
+diff --git a/genkernsyms.sh.in b/genkernsyms.sh.in
+index a5e1271..0df0bbf 100644
+--- a/genkernsyms.sh.in
++++ b/genkernsyms.sh.in
+@@ -16,9 +16,12 @@
+ : ${srcdir=@srcdir@}
+ : ${CC=@CC@}
+ 
++u=
++grep "^#define HAVE_ASM_USCORE" config.h >/dev/null 2>&1 && u="_"
++
+ $CC -DGRUB_SYMBOL_GENERATOR=1 -E -I. -Iinclude -I"$srcdir/include" $* \
+   | grep -v '^#' \
+   | sed -n \
+-        -e '/EXPORT_FUNC *([a-zA-Z0-9_]*)/{s/.*EXPORT_FUNC *(\([a-zA-Z0-9_]*\)).*/\1 kernel/;p;}' \
+-        -e '/EXPORT_VAR *([a-zA-Z0-9_]*)/{s/.*EXPORT_VAR *(\([a-zA-Z0-9_]*\)).*/\1 kernel/;p;}' \
++        -e '/EXPORT_FUNC *([a-zA-Z0-9_]*)/{s/.*EXPORT_FUNC *(\([a-zA-Z0-9_]*\)).*/'"$u"'\1 kernel/;p;}' \
++        -e '/EXPORT_VAR *([a-zA-Z0-9_]*)/{s/.*EXPORT_VAR *(\([a-zA-Z0-9_]*\)).*/'"$u"'\1 kernel/;p;}' \
+   | sort -u
+diff --git a/genmk.rb b/genmk.rb
+index 56dee5c..ba9b127 100644
+--- a/genmk.rb
++++ b/genmk.rb
+@@ -114,8 +114,10 @@ UNDSYMFILES += #{undsym}
+ 
+ #{@name}: #{pre_obj} #{mod_obj}
+ 	-rm -f $@
+-	$(TARGET_CC) $(#{prefix}_LDFLAGS) $(TARGET_LDFLAGS) $(MODULE_LDFLAGS) -Wl,-r,-d -o $@ $^
+-	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R .comment $@
++	$(TARGET_CC) $(#{prefix}_LDFLAGS) $(TARGET_LDFLAGS) $(MODULE_LDFLAGS) -Wl,-r,-d -o $@.tmp $^
++	$(TARGET_MOD_COPY) $@.tmp $@ || (rm -f $@.tmp; exit 1)
++	rm -f $@.tmp
++	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -K _grub_mod_init -K _grub_mod_fini -R .note -R .comment $@
+ 
+ #{pre_obj}: $(#{prefix}_DEPENDENCIES) #{objs_str}
+ 	-rm -f $@
+@@ -194,7 +196,7 @@ class Utility
+     deps = objs.collect {|obj| obj.suffix('d')}
+     deps_str = deps.join(' ');
+ 
+-    "CLEANFILES += #{@name} #{objs_str}
++    "CLEANFILES += #{@name}$(EXEEXT) #{objs_str}
+ MOSTLYCLEANFILES += #{deps_str}
+ 
+ #{@name}: $(#{prefix}_DEPENDENCIES) #{objs_str}
+diff --git a/gensymlist.sh.in b/gensymlist.sh.in
+index d8b9871..d9aa65c 100644
+--- a/gensymlist.sh.in
++++ b/gensymlist.sh.in
+@@ -16,6 +16,8 @@
+ : ${srcdir=@srcdir@}
+ : ${CC=@CC@}
+ 
++u=
++grep "^#define HAVE_ASM_USCORE" config.h >/dev/null 2>&1 && u="_"
+ 
+ cat <<EOF
+ /* This file is automatically generated by gensymlist.sh. DO NOT EDIT! */
+@@ -62,8 +64,8 @@ EOF
+ $CC -DGRUB_SYMBOL_GENERATOR=1 -E -I. -Iinclude -I"$srcdir/include" $* \
+   | grep -v '^#' \
+   | sed -n \
+-        -e '/EXPORT_FUNC *([a-zA-Z0-9_]*)/{s/.*EXPORT_FUNC *(\([a-zA-Z0-9_]*\)).*/      {"\1", \1},/;p;}' \
+-        -e '/EXPORT_VAR *([a-zA-Z0-9_]*)/{s/.*EXPORT_VAR *(\([a-zA-Z0-9_]*\)).*/      {"\1", \&\1},/;p;}' \
++        -e '/EXPORT_FUNC *([a-zA-Z0-9_]*)/{s/.*EXPORT_FUNC *(\([a-zA-Z0-9_]*\)).*/      {"'"$u"'\1", \1},/;p;}' \
++        -e '/EXPORT_VAR *([a-zA-Z0-9_]*)/{s/.*EXPORT_VAR *(\([a-zA-Z0-9_]*\)).*/      {"'"$u"'\1", \&\1},/;p;}' \
+   | sort -u
+ 
+ cat <<EOF
 
---------------080405010608070703010400--
+
+--------------020800010102070106030908--
 
 
