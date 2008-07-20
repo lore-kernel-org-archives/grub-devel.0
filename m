@@ -1,51 +1,49 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKPZ6-0007cp-Gk
-	for mharc-grub-devel@gnu.org; Sat, 19 Jul 2008 23:26:28 -0400
+	id 1KKQUC-0001L3-5I
+	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 00:25:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKPZ5-0007b1-3t
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 23:26:27 -0400
+	id 1KKQUA-0001JO-8c
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 00:25:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKPZ3-0007Yt-KY
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 23:26:26 -0400
-Received: from [199.232.76.173] (port=47923 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKPZ3-0007YX-ET
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 23:26:25 -0400
-Received: from ti-out-0910.google.com ([209.85.142.189]:35826)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KKPZ3-0000v4-7b
-	for grub-devel@gnu.org; Sat, 19 Jul 2008 23:26:25 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so512403tia.10
-	for <grub-devel@gnu.org>; Sat, 19 Jul 2008 20:26:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=UOKMz76lMSFxaupW9UV3N7EwoNlTIhTFGis1+G1EBgo=;
-	b=NQDxZkcmSP6jFHSJiXTmv6BFaCan4zTwbSNDJXAZ+kKyzqJGdlYUT0uaq735L/yGNr
-	Np2pSuWj2wKyRcqQMyMDPV/RyI2gdpUcd62VkiaJvpx56RfmC6PAmTYxaj3EslxB0Q82
-	EBFQl/Iryk9n1v/48QmHAbr2YowqkFxo2//9o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=psSjK4IGsIcpTY+UCr+PStkl5Gw6ow7iywuLqT1mngHuudnS4GjUxBeh9qfjDGwpzX
-	lRjGXccfv2YNJ4Jx3k9pRo3a27LVXOzTZ13g4pR/WuBFB8DuvgTMd9qED7rw1OTH359S
-	wy4BcVMHtWJVxsQAfFxJurr4tv2724wY8xVy4=
-Received: by 10.110.10.16 with SMTP id 16mr2040840tij.15.1216524383026;
-	Sat, 19 Jul 2008 20:26:23 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sat, 19 Jul 2008 20:26:22 -0700 (PDT)
-Message-ID: <ca0f59980807192026x33729088q678d813db1fd19b0@mail.gmail.com>
-Date: Sun, 20 Jul 2008 11:26:23 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080719230622.GA17043@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	id 1KKQU8-0001H2-He
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 00:25:25 -0400
+Received: from [199.232.76.173] (port=41705 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKQU8-0001Gt-ED
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 00:25:24 -0400
+Received: from gateway16.websitewelcome.com ([69.56.238.10]:46614)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KKQU8-0003T7-9p
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 00:25:24 -0400
+Received: (qmail 14607 invoked from network); 20 Jul 2008 04:31:07 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway16.websitewelcome.com with SMTP; 20 Jul 2008 04:31:07 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:48257
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>)
+	id 1KKQU2-00077f-Qi; Sat, 19 Jul 2008 23:25:18 -0500
+Date: Sat, 19 Jul 2008 21:24:53 -0700
+From: Colin D Bennett <colin@gibibit.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080719212453.556a9061@gibibit.com>
+In-Reply-To: <20080719233155.GA16216@pina.cat>
+References: <20080717212227.GA11725@pina.cat> <20080719154043.GG23778@thorin>
+	<20080719172134.GA3760@pina.cat>
+	<48827823.6080801@isaac.cedarswampstudios.org>
+	<20080719233155.GA16216@pina.cat>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <20080719230622.GA17043@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: loader modules jumping back to kernel
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: carles@pina.cat
+Subject: Re: menu loop (patch)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,25 +56,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jul 2008 03:26:27 -0000
+X-List-Received-Date: Sun, 20 Jul 2008 04:25:26 -0000
 
-On Sun, Jul 20, 2008 at 7:06 AM, Robert Millan <rmh@aybabtu.com> wrote:
->
-> Anyone recalls the reason our loaders had to jump back to kernel (startup.S) to
-> do the final part of the load?
->
-> IIRC this causes trouble when the loadee chose an address that precisely
-> overwrites the loader, which is garanteed to happen when GRUB is loading
-> itself, AFAICT.
+On Sun, 20 Jul 2008 01:31:55 +0200
+Carles Pina i Estany <carles@pina.cat> wrote:
 
-Hi,
+> 
+> Hello,
+> 
+> On Jul/19/2008, Isaac Dupree wrote:
+> > Carles Pina i Estany wrote:
+> >> fast check in KDE: it's looping
+> >>
+> >> Also, Iceweasel menus are looping here (maybe because it's executed
+> >> in KDE and there is some GTK Widget with a different behaviour? I
+> >> have no idea)
+> >
+> > GTK menubar-menus are looping for me.  But I'm not sure about menus
+> > that consist of selecting from a list in a box (maybe some login
+> > window?).  I don't care personally, because my GRUB-lists are not
+> > terribly long... hmm, if you hold down a (arrow) key in GRUB, is
+> > there auto-repeat?
+> 
+> no, there isn't auto-repeat (this is what the patch that we are
+> talking does).
 
-I think there is no appear reason for this other than to keep assembly
-code in a single place. IMO, a lot of stuff should be moved out of
-startup.S. For example, vbe functions are only used by vbe module,
-they should be placed alongside other vbe files.
+I think Isaac means: is there key-repeat functionality, and the answer
+is yes; the BIOS int 16h key functions supply the key auto-repeat
+functionality.  You are talking about "looping" around the menu when an
+attempt is made to go past the beginning or end.
 
--- 
-Bean
+Regards,
+Colin
 
 
