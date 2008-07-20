@@ -1,40 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKZGV-0004gR-Ie
-	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 09:47:55 -0400
+	id 1KKZM4-0006rV-In
+	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 09:53:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKZGT-0004ei-5V
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 09:47:53 -0400
+	id 1KKZM3-0006rD-Aq
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 09:53:39 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKZGQ-0004eR-OX
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 09:47:51 -0400
-Received: from [199.232.76.173] (port=50458 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKZGQ-0004eO-Lx
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 09:47:50 -0400
-Received: from moutng.kundenserver.de ([212.227.126.183]:64107)
+	id 1KKZM1-0006qv-90
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 09:53:38 -0400
+Received: from [199.232.76.173] (port=41151 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKZM1-0006qs-2i
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 09:53:37 -0400
+Received: from moutng.kundenserver.de ([212.227.126.174]:59512)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KKZGQ-00074v-7Y
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 09:47:50 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1KKZM0-0008SL-DA
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 09:53:36 -0400
 Received: from fz (e180026197.adsl.alicedsl.de [85.180.26.197])
-	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
-	id 0ML2xA-1KKZGP1B0i-0003Do; Sun, 20 Jul 2008 15:47:49 +0200
-Message-ID: <89CD688385DC46C0B8A1049A6C2B14F4@fz>
+	by mrelayeu.kundenserver.de (node=mrelayeu0) with ESMTP (Nemesis)
+	id 0MKwh2-1KKZLz0mbr-0000wy; Sun, 20 Jul 2008 15:53:35 +0200
+Message-ID: <F19FFBF4972D4CDBA1C58951338BA3D1@fz>
 From: "Felix Zielcke" <fzielcke@z-51.de>
-To: <grub-devel@gnu.org>
-Date: Sun, 20 Jul 2008 15:47:32 +0200
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+References: <89CD688385DC46C0B8A1049A6C2B14F4@fz>
+Date: Sun, 20 Jul 2008 15:53:18 +0200
 MIME-Version: 1.0
 Content-Type: text/plain; format=flowed; charset="iso-8859-1";
-	reply-type=original
+	reply-type=response
 Content-Transfer-Encoding: 7bit
 X-Priority: 3
 X-MSMail-Priority: Normal
 Importance: Normal
 X-Mailer: Microsoft Windows Live Mail 12.0.1606
 X-MimeOLE: Produced By Microsoft MimeOLE V12.0.1606
-X-Provags-ID: V01U2FsdGVkX188V/PsBQSbCViur5Gem/DMfOAiphwhEM0ew2k
-	DEKxq4iaw/EbMeruNfFfidLXVnqdvMmp1InOnBAcyXv7eEOqpD
-	0E74tVfGytESZ1jEMNTNli+VlsgTHus
+X-Provags-ID: V01U2FsdGVkX18Hm92xfrDEnDM3bKzt/cqVLfGntpo9gMyXi/a
+	Evfkyo+4qwwFe9d29QnmX2gDL4yEIiMKGW5eGVO4WVwc89+a2v
+	pVkqC410YjaWL8GGczqR9fSTFwpBwhA
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: [PATCH] make assumed terminal width on cmd help dynamic
+Subject: Re: [PATCH] make assumed terminal width on cmd help dynamic
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,34 +48,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jul 2008 13:47:53 -0000
+X-List-Received-Date: Sun, 20 Jul 2008 13:53:39 -0000
 
-Thanks to nyu and daChaac on IRC
-By default with gfxterm loaded and gfxmode set to 640*480 help command produces empty lines see [0]
-help command assumes a fixed width of 80 but gfxterm in 640*480 has only 77
-
-This is a patch to fix it.
-
-
-[0] http://img146.imageshack.us/my.php?image=otherlinux26xkernel64biao8.png
+From: "Felix Zielcke" <fzielcke@z-51.de>
+Sent: Sunday, July 20, 2008 3:47 PM
+To: <grub-devel@gnu.org>
+Subject: [PATCH] make assumed terminal width on cmd help dynamic
 
 
-* commands/help.c: changed assumed terminal width from 80 to dynamic
+> * commands/help.c: changed assumed terminal width from 80 to dynamic
 
-Index: commands/help.c
-===================================================================
---- commands/help.c     (Revision 1723)
-+++ commands/help.c     (Arbeitskopie)
-@@ -21,10 +21,11 @@
- #include <grub/dl.h>
- #include <grub/arg.h>
- #include <grub/misc.h>
-+#include <grub/term.h>
+* commands/help.c: it was using a fixed terminal width of 80. Made it dynamic
 
- /* XXX: This has to be changed into a function so the screen can be
-    optimally used.  */
--#define TERM_WIDTH     80
-+#define TERM_WIDTH     GRUB_TERM_WIDTH
- 
+Maybe still not perfect but at least better
+
+|15:51:43| <fzielcke> oh well i really should learn more english
+|15:51:49| <fzielcke> i think the changelog entry isn't that good
+
+Yes i'm a bit lazy :)
+
+Btw.
+
+|15:40:06| <fzielcke> that's cool I never bothered about grub then I started to use ext4 asked for it on grub-devel bean made a 
+patch
+|15:40:13| <fzielcke> and now i can give you even something back :) 
+
 
 
