@@ -1,36 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKUzX-0003zR-AE
-	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 05:14:07 -0400
+	id 1KKVio-0002Qv-Up
+	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 06:00:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKUzR-0003yZ-GJ
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 05:14:02 -0400
+	id 1KKVil-0002Ol-Mg
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:00:51 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKUzP-0003ws-Qf
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 05:14:00 -0400
-Received: from [199.232.76.173] (port=49504 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKUzN-0003wN-9Z
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 05:13:58 -0400
-Received: from ns39764.ovh.net ([91.121.25.85]:55619 helo=nexedi.com)
+	id 1KKVij-0002Ni-IH
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:00:50 -0400
+Received: from [199.232.76.173] (port=43703 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKVij-0002Na-Cp
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:00:49 -0400
+Received: from moutng.kundenserver.de ([212.227.126.179]:59308)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <okuji@enbug.org>) id 1KKUzM-0008GJ-Vb
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 05:13:57 -0400
-Received: from [10.8.0.46] (unknown [10.8.0.46])
-	by nexedi.com (Postfix) with ESMTP id A80203D97C
-	for <grub-devel@gnu.org>; Sun, 20 Jul 2008 11:19:52 +0200 (CEST)
-From: "Yoshinori K. Okuji" <okuji@enbug.org>
-Organization: enbug.org
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Sun, 20 Jul 2008 11:13:53 +0200
-User-Agent: KMail/1.9.9
+	(envelope-from <fzielcke@z-51.de>) id 1KKVii-0002ne-RM
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:00:49 -0400
+Received: from fz (e180026197.adsl.alicedsl.de [85.180.26.197])
+	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
+	id 0ML2xA-1KKVih1w6w-00039y; Sun, 20 Jul 2008 12:00:47 +0200
+Message-ID: <49CF20296C8F4EECBAC2C78372A160D9@fz>
+From: "Felix Zielcke" <fzielcke@z-51.de>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
 References: <2FD1E10F44294850B07E305EDDCB7402@fz>
-In-Reply-To: <2FD1E10F44294850B07E305EDDCB7402@fz>
+	<200807201113.53697.okuji@enbug.org>
+Date: Sun, 20 Jul 2008 12:00:29 +0200
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+Content-Type: text/plain; format=flowed; charset="iso-8859-1";
+	reply-type=original
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200807201113.53697.okuji@enbug.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+X-Priority: 3
+X-MSMail-Priority: Normal
+Importance: Normal
+X-Mailer: Microsoft Windows Live Mail 12.0.1606
+X-MimeOLE: Produced By Microsoft MimeOLE V12.0.1606
+X-Provags-ID: V01U2FsdGVkX1/2hEpBybWzqqwzk7xHcfHDdvDhhzYc625/WAM
+	V+RPqCZS8bJn3e98Kiifm7YCPzoktwjRzZnQ3oAa+jApn5QbOG
+	Q4h57XHMDXR20EOYQiK9uZMD1Ax3wh4
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
 Subject: Re: ReleasePlanning page on wiki
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -44,23 +49,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jul 2008 09:14:03 -0000
+X-List-Received-Date: Sun, 20 Jul 2008 10:00:52 -0000
 
-On Saturday 19 July 2008 23:18:48 Felix Zielcke wrote:
-> Just talked with Robert on IRC about it.
-> The ReleasePlanning page on wiki is "a bit" unmaintained
-> The estime date for 1.96 release is 2006-11-04 but it was actually released
-> 2008-02-03 and now you are even talking about 1.97 which isn't listed there
+From: "Yoshinori K. Okuji" <okuji@enbug.org>
 
-You are right. I made this page some years ago, because it had been useful to 
-set up some goals explicitly at the early development stage. Then, at a 
-point, I got inactive, and the page was outdated.
 
-> So I'll suggest to remove it, if nobody is able to keep it up to date
+> I will find a way to keep it up-to-date.
 
-I will find a way to keep it up-to-date.
+Thanks, it's surely interesting what things are planned for the next release and not just having that genereal todo list.
+but it just doesn't look good if the last entry is more then a year ago :)
 
-Regards,
-Okuji
+And thanks for doing something against these randompage/findpage spam pages on wiki.
+Totally forgot to tell somebody as I removed them.
+Just saw that on the recentchanges history
+MoinMoin >= 1.6 has text capchas but I don't know if that would help against this. 
 
 
