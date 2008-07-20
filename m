@@ -1,37 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKW5S-0006Yh-2R
-	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 06:24:18 -0400
+	id 1KKWCq-0000OC-AR
+	for mharc-grub-devel@gnu.org; Sun, 20 Jul 2008 06:31:56 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKW5Q-0006Xq-CU
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:24:16 -0400
+	id 1KKWCo-0000Mj-2X
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:31:54 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKW5P-0006X3-9b
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:24:15 -0400
-Received: from [199.232.76.173] (port=47883 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKW5O-0006Wq-UF
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:24:14 -0400
-Received: from smtp-vbr8.xs4all.nl ([194.109.24.28]:4691)
+	id 1KKWCm-0000KX-Cw
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:31:53 -0400
+Received: from [199.232.76.173] (port=59809 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKWCm-0000KS-7l
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:31:52 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:51681)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KKW5O-00008i-Gi
-	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:24:14 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id m6KAOALD054819
-	for <grub-devel@gnu.org>; Sun, 20 Jul 2008 12:24:11 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <E8D3AE204CEE4BAE98085B1E23B584F3@fz>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sun, 20 Jul 2008 12:24:55 +0200
-In-Reply-To: <E8D3AE204CEE4BAE98085B1E23B584F3@fz> (Felix Zielcke's message of
-	"Sun, 20 Jul 2008 12:08:48 +0200")
-Message-ID: <87ej5okg3s.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <fzielcke@z-51.de>) id 1KKWCl-0001ss-3P
+	for grub-devel@gnu.org; Sun, 20 Jul 2008 06:31:51 -0400
+Received: from fz (e180026197.adsl.alicedsl.de [85.180.26.197])
+	by mrelayeu.kundenserver.de (node=mrelayeu5) with ESMTP (Nemesis)
+	id 0ML25U-1KKWBW45ex-0000lv; Sun, 20 Jul 2008 12:30:35 +0200
+Message-ID: <D4B0FA26E97048F590F83B2EA62C626E@fz>
+From: "Felix Zielcke" <fzielcke@z-51.de>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+References: <E8D3AE204CEE4BAE98085B1E23B584F3@fz> <87ej5okg3s.fsf@xs4all.nl>
+Date: Sun, 20 Jul 2008 12:30:15 +0200
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Content-Type: text/plain; format=flowed; charset="iso-8859-1";
+	reply-type=original
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+X-MSMail-Priority: Normal
+Importance: Normal
+X-Mailer: Microsoft Windows Live Mail 12.0.1606
+X-MimeOLE: Produced By Microsoft MimeOLE V12.0.1606
+X-Provags-ID: V01U2FsdGVkX192YZlk0CbT3Yi5kqvV+NMQY5kXu/5fiTAMM1W
+	mkkz30YHl/ntsbPiMl/wgDZawS2CBWn5PCtR5AUBCaeD6DYhcu
+	43inga8Cpc8MX8bIIdyyYCKLSvFjouJ
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
 Subject: Re: I've a problem to compile i386 grub-emu
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -45,36 +48,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 20 Jul 2008 10:24:16 -0000
+X-List-Received-Date: Sun, 20 Jul 2008 10:31:54 -0000
 
-"Felix Zielcke" <fzielcke@z-51.de> writes:
+From: "Marco Gerards" <mgerards@xs4all.nl>
 
-> I have a x86_64 Kernel and want to have a 32bit grub-emu so modules are working.
-> Even in a 32bit chroot running a shell with linux32 so uname -m reports i686 I can't get it to compile
 
-You need to install ncurses and the -dev package.  Which distribution
-do you use?
-
-> Btw. make distclean didn't worked for my already used 64bit grub2 SVN directory I needed to do a clean checkout
->
->
-> # ./configure --enable-grub-emu
-> checking build system type... i686-pc-linux-gnu
-> checking host system type... i686-pc-linux-gnu
-> checking target system type... i686-pc-linux-gnu
->
-> # make grub-emu
-> cd . && autoheader
-> echo timestamp > ./stamp-h.in
-> gcc -Iutil -I./util -I. -Iinclude -I./include -Wall -W
-> -DGRUB_LIBDIR=\"/usr/local/lib/`echo grub/i386-pc | sed 's,x,x,'`\" -g
-> -O2 -DGRUB_UTIL=1  -MD -c -o grub_emu-util_console.o util/console.c
-> util/console.c: In function 'grub_ncurses_putchar':
-
-I wonder why this got through the autoconf test.
-
---
-Marco
-
+> You need to install ncurses and the -dev package.  Which distribution
+> do you use?
+> 
+debian unstable.
+I have libncurses5-dev installed
+I used debootstrap --variant=buildd that did it I think
+ 
 
 
