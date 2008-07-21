@@ -1,57 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKz6a-0001ph-Mx
-	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 13:23:24 -0400
+	id 1KKz9R-0006x3-PC
+	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 13:26:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKz6Y-0001mL-Dt
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 13:23:22 -0400
+	id 1KKz9O-0006s2-Pw
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 13:26:18 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKz6W-0001i3-Ib
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 13:23:21 -0400
-Received: from [199.232.76.173] (port=48185 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKz6V-0001hp-Vs
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 13:23:20 -0400
-Received: from ug-out-1314.google.com ([66.249.92.171]:2333)
+	id 1KKz9N-0006qW-Pb
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 13:26:18 -0400
+Received: from [199.232.76.173] (port=47553 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKz9N-0006qF-Jq
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 13:26:17 -0400
+Received: from smtp-vbr5.xs4all.nl ([194.109.24.25]:4179)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KKz6V-0007Jg-Fv
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 13:23:19 -0400
-Received: by ug-out-1314.google.com with SMTP id l31so306236ugc.48
-	for <grub-devel@gnu.org>; Mon, 21 Jul 2008 10:23:18 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=fsCnLqPaCUXiFjyckrle/oGrBiyJhT2q5Frcgos9A5c=;
-	b=FgNeqS+pEUnj4Wkz8Ey3y4ssU2WsHe8PjynGjbTh7D077MsyjhVCL+jmFYRq5yziN+
-	PEOq9dRrN4Mjzy7o5XXCkDuF+4kUEsVsFEUST8k/Nu4BikVLt0LDNBVN/OeoB1A1wDzF
-	CD1p4/P8E9EC8OrVEyCTJJGYgP58sU6OFmYHs=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=cpYZ8Cn7QTP4Q5VW6LFaRzrh4DOPWwR9JsSy0BuK6by0QIc9lUGDRqZliPqQQ+ItW2
-	0jAZiUS0Xp4FWd5miDsFzcb5fHNei84mc6uz0EaP0u9ckfPIt6O/FBWkALaZfK/TcFUh
-	E9ajfDopHvwcL2cyGqJuVbIuI7a1InByyF4I4=
-Received: by 10.67.118.2 with SMTP id v2mr1785258ugm.30.1216660998534;
-	Mon, 21 Jul 2008 10:23:18 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id u6sm8143876uge.8.2008.07.21.10.23.16
-	(version=SSLv3 cipher=RC4-MD5); Mon, 21 Jul 2008 10:23:17 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	(envelope-from <mgerards@xs4all.nl>) id 1KKz9N-0007mC-1J
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 13:26:17 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id m6LHQFVA076871
+	for <grub-devel@gnu.org>; Mon, 21 Jul 2008 19:26:16 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1216659806.3460.61.camel@dv>
-References: <4883A568.10709@t-online.de>
-	<ca0f59980807210002v479176bcm363e11aa52454f56@mail.gmail.com>
-	<ca0f59980807210025y21fa51dbjcadddb6a1d48fc29@mail.gmail.com>
-	<1KKshv-1kdy2C0@fwd33.aul.t-online.de>
-	<1216638178.8334.153.camel@localhost>  <1216655461.3460.28.camel@dv>
-	<1216659036.3033.10.camel@localhost>  <1216659806.3460.61.camel@dv>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-k4DCg7pFsuhYcjNNNpOr"
-Date: Mon, 21 Jul 2008 19:23:30 +0200
-Message-Id: <1216661010.3033.14.camel@localhost>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Kernel fixes for Cygwin
+References: <ca0f59980807061729s1c0c0ea4se8558e1cac7f8ed6@mail.gmail.com>
+	<873am4ias5.fsf@xs4all.nl>
+	<ca0f59980807201323m72cd2765x8df9542a214da37c@mail.gmail.com>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Mon, 21 Jul 2008 19:27:09 +0200
+In-Reply-To: <ca0f59980807201323m72cd2765x8df9542a214da37c@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Mon, 21 Jul 2008 04:23:57 +0800")
+Message-ID: <87mykbgnbm.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: Idea: elimination of the normal mode (revised version)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,53 +47,330 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jul 2008 17:23:22 -0000
+X-List-Received-Date: Mon, 21 Jul 2008 17:26:19 -0000
+
+Hi,
+
+Bean <bean123ch@gmail.com> writes:
+
+> On Mon, Jul 21, 2008 at 4:02 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
+>> Hi,
+>>
+>> Bean <bean123ch@gmail.com> writes:
+>>
+>>> First of all, we can still keep rescue and normal command. But instead
+>>> of depending on normal.mod, normal command depends on module arg,
+>>> which is an option parser. Also, these two type of commands are of the
+>>> same command set. In fact, module arg is implemented as a pre parser,
+>>> which goes through the list of arguments and extract the options. In
+>>> the case of rescue command, the pre parser field is null, which means
+>>> it wants to parse options itself.
+>>
+>> pre parser?
+>
+> Maybe not the best word, the idea is that normal command is just like
+> rescue command, except that it goes through an extra parser that
+> convert options to grub_arg_list.
+
+Sorry, but I still don't understand this.  Do you propose:
+svn move normal/arg.c kern/arg.c
+
+?
+
+If you propose a stripped down argument parser, how do arguments
+parsers differ amongst each other?  
+
+>>> Then, I think of a new structure to represent all configurable
+>>> handlers of grub. Different types of handler have different fields,
+>>> but they all share a command header:
+>>
+>> What is a handler and what are its responsibilities?
+>
+> Actually, handler is a genetic term. For terminal, there is grub_term.
+> For video, there is grub_video_adapter. They're similar in operation.
+> For example, there can have multiple objects, but only one is active,
+> they all have basic field like init, fini, next, name. They can be
+> handled by the same function. I also extend this concept to other
+> objects, like script engine, console and menu interface.
+
+Right...
+
+>>> struct grub_handler
+>>> {
+>>>   .next,
+>>>   .name,
+>>>   .init,
+>>>   .fini
+>>> };
+>>>
+>>> Same type of handlers are linked together. We first define an enum to
+>>> list all types. For example:
+>>>
+>>> enum {
+>>>   GRUB_HANDLER_INPUT,
+>>>   GRUB_HANDLER_OUTPUT,
+>>>   GRUB_HANDLER_CONSOLE,
+>>>   GRUB_HANDLER_MENU,
+>>>   GRUB_HANDLER_SCRIPT,
+>>>   GRUB_HANDLER_NUM
+>>> };
+
+Seems ok to me.
+
+Although what if we want additional handlers.  Like image readers or
+so?  We do not need to centralize this.  What about this:
+
+handler.c:
+
+grub_handler_t
+grub_handler_add (const char *name)
+{
+...
+}
+
+grub_err_t
+grub_handler_remove (const char *name)
+{
+ ...
+ if (module uses handler)
+   return grub_error (...);
+ ...
+}
+
+
+/* NAME is the name of the handler, HANDLER the handler struct.  */
+grub_err_t
+grub_handler_register (const char *name, grub_handler_t handler)
+{
+...
+}
 
 
---=-k4DCg7pFsuhYcjNNNpOr
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+/* NAME is the name of the handler, HANDLER the handler struct.  */
+grub_err_t
+grub_handler_deregister (const char *name, grub_handler_t handler)
+{
+...
+}
 
-El lun, 21-07-2008 a las 13:03 -0400, Pavel Roskin escribi=C3=B3:
-> On Mon, 2008-07-21 at 18:50 +0200, Javier Mart=C3=ADn wrote:
->=20
-> > Of course, another way to go could be to allow the bootloader part of
-> > GRUB to be built in PE format: it would "just" be a matter of writing
-> > the PE counterparts to kern/elf.c and abstracting kern/dl.c "a
-> > bit" (i.e. a lot of work). The downside to this, apart from the
-> > unspecified work required, is that Windows-built i386-pc-pe modules are
-> > no longer compatible with Linux-built i386-pc-elf. Not a showstopper,
-> > but might require a sober thinking. As I have a lot of free time right
-> > now, I'll try to think whether it's possible or not.
->=20
-> I think it's important to have a consistent format for modules.
-I thought that two hours ago, but now I find no advantage other than the
-sharing of modules between similar computers.
 
---=-k4DCg7pFsuhYcjNNNpOr
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
+/* HANDLER the handler struct.  Hook the hook function.  */
+grub_err_t
+grub_handler_register (grub_handler_t handler,
+                       int (*hook) (grub_handler_t handler))
+{
+...
+}
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
 
-iQIVAwUASITGEqSl+Fbdeo72AQLG8Q//eJLmFDa3dknXFEqy7ZVyDdeDeLE+sKw+
-EzKZuGwLXtuwA3JPe2cOssHH1QEca6JQle5vmegXLMdxVOuxk5TfyaPELr73sCEp
-MNIN+n6e/e3svtZOqDuDIq61DLyb8nEf2dAoZYlhS+jCt2//nJYX8idgfCkSs9G1
-0LuxBNPNOYwpT8ZS4239YOxfGoc1R5Q2xsJ++4IsZhgiB4ShqOX2YX1+dn8XO8nh
-5i0LxjjYkIoP5fews35pfmzquN3xuUkmsKoRlLDYhaINcvGrlGCu7nNWMGzFN445
-3G8EFCBWVGvKJkZ6mUqY/yZNIq79WOwjWHAxfV6sIy8Tq0xdiVRR4zt5WTayaSII
-SSNfec2Agc0wB99sA7CJsgKc4sZiNwTHzfy9lj+phcM3QrV0evHF04g52iB12a9e
-HEzg/UxFMUQIe3sbkj0BDffahOjLeGz3wmWn4HB/HJwh+h3qVrGnjcKnXOqiqHGt
-zd/RdZ/swR/9bz4oeydJdTQbsAmCSOvJet/qCc2WTzL5u4btU/2c7MTVA79Gf76b
-l/Vxm74UvzrR1AKAIZ2zpZd0jpYNaKcs2HoOfSE2CG6l7fKIYpyRukniD+mLkNCg
-h6UTReiZFN5DzPYRBHz5TN27/zc3YoQomSiG5p6mj6/DgpHNKHOSspJYTmuUlmZ3
-uPHP3ffZTo4=
-=i+q4
------END PGP SIGNATURE-----
+handler.h:
 
---=-k4DCg7pFsuhYcjNNNpOr--
+struct grub_handler
+{
+  struct grub_handler *next;
+  const char *name;
+};
+
+#define GRUB_CREATE_HANDLER_H(name, interfaces) \
+grub_err_t grub_##name##_register (struct grub_##name##_handler h);
+
+(same for the other functions)
+
+#define GRUB_CREATE_HANDLER_FUNCS(name, interfaces)      \
+grub_err_t                                               \
+grub_##name##_register (struct grub_##name##_handler h); \
+{                                                        \
+  grub_handler_register (name, &h->handler);
+}
+
+(same for other functions)
+
+
+So the handler framework is opaque to the user.  The user just works
+with this like it works now.  For example:
+
+foo.h:
+
+struct grub_foo
+{
+  /* This is *required*.  */
+  grub_handler_t handle;
+
+  /* Every FOO needs to foo.  */
+  int (*foo) (int bar);
+};
+
+GRUB_CREATE_HANDLER_T ("foo", struct grub_foo);
+
+this creates all prototypes
+
+foo.c:
+
+GRUB_CREATE_HANDLER ("foo", struct grub_foo);
+
+this creates functions that are very light and are mainly there to
+cast the structs back and forth so we can do type checking and get
+sane warnings and maximal cleaness.  Furthermore, users can now use:
+
+grub_foo_register (...);
+
+^^ Every foo can register itself
+
+grub_foo_iterate (...);
+
+^^ You can iterate over every foo
+
+The only "weird" thing is that when you register a handler, you have
+to know its name.  For example disk.c would do:
+
+ {
+   err = grub_handler_add ("disk");
+   ...
+ }
+
+
+So as a summary:
+
+grub_handler_add will be used to add new handler lists,
+grub_handler_remove will remove them
+
+grub_handler_register will register specific handlers (like disk
+handlers), a macro can be used to add a wrapper that passes along the
+name.  grub_handler_register can fill in the mandatory member "handle"
+such that later on the name is not required anymore.  Requiring
+strings only at register time is not very expensive.
+
+Sorry for the crappy code, but hopefully you get the idea, otherwise I
+can hack a bit or comment on your patches :-)
+
+>>> Then, we define an array to point to the head of handler linked list:
+>>> grub_handler[GRUB_HANDLER_NUM];
+
+Right.  Although what I proposed above you do not need an array, but
+you can register anything for free :-)
+
+>>> Head is the default selection. When we insert a new handler module, it
+>>> would automatically become the new default, although we can switch
+>>> back to old handler using a command.
+
+Are you sure this is the right way to go?  This needs more feedback
+from other people, I think...?
+
+>>> Here are more details about different handlers:
+>>>
+>>> input:
+>>> This is the input component of terminal:
+>>>
+>>> struct grub_handler_input
+>>> {
+>>>   .next,
+>>>   .name,
+>>>   .init,
+>>>   .fini,
+>>>   .checkkey,
+>>>   .getkey
+>>>   .flags,
+>>> };
+
+This is what we had, right?
+
+>>> output:
+>>> This is the output component of terminal:
+>>>
+>>> struct grub_handler_output
+>>> {
+>>>   .next,
+>>>   .name,
+>>>   .init,
+>>>   .fini,
+>>>   .putchar,
+>>>   .getcharwidth,
+>>>   .getxy,
+>>>   .gotoxy,
+>>>   .cls,
+>>>   .setcolorstate,
+>>>   .setcursor,
+>>>   .flags,
+>>> };
+>>
+>> Sometimes the input and output are tightly coupled.  How do you want
+>> to handle this?
+>
+> Some module can export both input and output handler, like serial. But
+> some only export input (like atkeyboard), or output (gfxterm).
+
+Okay...
+
+>>> console interface:
+>>> It represent the grub console, users type commands and execute them
+>>> line by line.
+>>>
+>>> struct grub_handler_console
+>>> {
+>>>   .next,
+>>>   .name,
+>>>   .init,
+>>>   .fini,
+>>>   .run
+>>> };
+>>>
+>>> menu interface:
+>>> It represent the menu, users select a menu item and execute it.
+>>>
+>>> struct grub_handler_menu
+>>> {
+>>>   .next,
+>>>   .name,
+>>>   .init,
+>>>   .fini,
+>>>   .run
+>>> };
+>>>
+>>> script engine:
+>>> It's responsible for parsing config file to get the menu list, and
+>>> execution of commands.
+>>>
+>>> struct grub_handler_script
+>>> {
+>>>   .next,
+>>>   .name,
+>>>   .init,
+>>>   .fini,
+>>>   .readconfig
+>>>   .getmenu
+>>>   .execute
+>>> };
+>>
+>> What I had in mind was a twofold.  I wrote a parser part that actually
+>> parses the script and code to manage the AST and to execute it.  It
+>> would be easy to extend the current design with other languages.
+>> Although I think we should not add more than one to SVN, otherwise it
+>> will become bloated.
+>
+> Right, but actually, there are already two script engine existing. One
+> is the normal bash-like parser, another is the command line scanner in
+> the rescue mode.
+
+Ah, right.
+
+>>> The handlers are independent of each other. When they need something,
+>>> they called specific function of the default handler. For example, to
+>>> read a key from the console, we can use
+>>> grub_handler[GRUB_HANDLER_INPUT]->getkey. Also, to get the list of
+>>> items to be displayed on screen, the menu handler can call
+>>> grub_handler[GRUB_HANDLER_SCRIPT]->getmenu.
+>>
+>> How does this differ from what we have now?  You can register all
+>> kinds of objects and deregister them.
+>
+> Yes, handler is just objects, but they share common fields, so that we
+> can handle them together, other than writing different code for
+> different object.
+
+Right, I agree with this.
+
+--
+Marco
 
 
 
