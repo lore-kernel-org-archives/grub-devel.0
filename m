@@ -1,42 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKxfI-0007qM-Vk
-	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 11:51:09 -0400
+	id 1KKxgN-0008Pa-GD
+	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 11:52:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKxfG-0007o4-AH
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:51:06 -0400
+	id 1KKxgL-0008Oy-FA
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:52:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKxfE-0007mx-JL
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:51:05 -0400
-Received: from [199.232.76.173] (port=36382 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKxfE-0007mn-Cc
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:51:04 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:39586)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KKxfD-0004HC-TJ
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:51:04 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 21 Jul 2008 11:51:02 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 24044618F22
-	for <grub-devel@gnu.org>; Mon, 21 Jul 2008 11:51:02 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KKxgI-0008Nd-Ko
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:52:12 -0400
+Received: from [199.232.76.173] (port=36445 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKxgI-0008NZ-2s
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:52:10 -0400
+Received: from smtp-vbr12.xs4all.nl ([194.109.24.32]:4147)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1KKxgH-0004ZK-Il
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:52:09 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id m6LFq7Vo067302
+	for <grub-devel@gnu.org>; Mon, 21 Jul 2008 17:52:08 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1216638178.8334.153.camel@localhost>
-References: <4883A568.10709@t-online.de>
-	<ca0f59980807210002v479176bcm363e11aa52454f56@mail.gmail.com>
-	<ca0f59980807210025y21fa51dbjcadddb6a1d48fc29@mail.gmail.com>
-	<1KKshv-1kdy2C0@fwd33.aul.t-online.de>
-	<1216638178.8334.153.camel@localhost>
-Content-Type: text/plain; charset=ISO-8859-1
-Date: Mon, 21 Jul 2008 11:51:01 -0400
-Message-Id: <1216655461.3460.28.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 8bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] Kernel fixes for Cygwin
+References: <20080703001716.13881.1754.stgit@dv.roinet.com>
+	<87lk0i6cxo.fsf@xs4all.nl> <1215118211.2734.8.camel@dv>
+	<871w2927ia.fsf@xs4all.nl>
+	<20080704130732.xtvmz0baecc04wc8-cebfxv@webmail.spamcop.net>
+	<87iqv0idwz.fsf@xs4all.nl> <1216585492.14762.9.camel@dv>
+	<87ej5n9zcq.fsf@xs4all.nl> <1216646384.8334.163.camel@localhost>
+	<87abgb9scl.fsf@xs4all.nl> <1216654885.3460.21.camel@dv>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Mon, 21 Jul 2008 17:53:01 +0200
+In-Reply-To: <1216654885.3460.21.camel@dv> (Pavel Roskin's message of "Mon, 21
+	Jul 2008 11:41:25 -0400")
+Message-ID: <87zlobgroi.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] Enable writing to ATA devices, fix several bugs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,33 +52,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jul 2008 15:51:06 -0000
+X-List-Received-Date: Mon, 21 Jul 2008 15:52:14 -0000
 
-On Mon, 2008-07-21 at 13:02 +0200, Javier Martín wrote:
-> El lun, 21-07-2008 a las 12:33 +0200, Christian Franke escribió:
-> > due to the complexity of PE, a stand-alone converter may likely be
-> > larger than the ~680 LoC converter I already offered here.
-> Why do we even consider a PE->ELF converter? I think the easier way to
-> go would have the people building GRUB in cygwin (not exactly newbies)
-> to have an i386-pc-elf "cross compiler" built first, then use that for
-> the bootloader programs and the normal gcc for tools. Even a "naked"
-> (i.e. libraryless) cross compiler would work, since the bootloader part
-> of GRUB is does not need libs (in C terminology, it's "freestanding").
-> That way, we are free from "objcopy bugs" or "BFD design limitations".
+Pavel Roskin <proski@gnu.org> writes:
 
-Well, if we want users to recompile their toolchain first, it's too much
-to ask.
+> On Mon, 2008-07-21 at 17:20 +0200, Marco Gerards wrote:
+>> Javier Mart=C3=ADn <lordhabbit@gmail.com> writes:
+>>=20
+>> > So what? =EF=BB=BFAren't both Linux and GRUB under the GPL? That _shou=
+ld_ mean
+>> > that we can look at their code and put it into GRUB ("create a
+>> > derivative work") either as-is or modified.
+>>=20
+>> For GRUB 2 we require copyright assignments.
+>
+> Also, Linux is under GPLv2 and GRUB is under GPLv3.  This means that
+> Linux developers could object that their code is restricted further than
+> GPLv2 allows, e.g. there are additional anti-DRM provisions that the
+> recipients of the GRUB code has to fulfill.
+>
+> That said, I cannot imagine that copying of variable names could be
+> treated as a copyright violation.  For instance, Wine reimplements
+> Windows API, and they just have to use the same names.
 
-Maybe we could treat ELF header like a multiboot header?  That means
-that we write the header fields in the assembly language, substitute the
-necessary variables and ask objcopy to make a raw binary that would
-actually be an ELF file?
+Please do not put words in my mouth, that is not what I said.  I said
+looking at Linux *code* should be avoided.  If you have a look at the
+ATA *code*, you might copy their algorithms or whatever.  I am asking
+you to be careful.  Looking at code might give you an idea about how
+to solve a problem, you might even implement this and legally... well,
+I am not sure when you violate copyright or when not.  I cannot tell
+if you looked at their code if you opened the files, study the
+variable names and how they are used.
 
-We could actually do it for all platforms, so that we won't depend on
-the object file format.
+--
+Marco
 
--- 
-Regards,
-Pavel Roskin
 
 
