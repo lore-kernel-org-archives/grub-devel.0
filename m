@@ -1,44 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KL1YC-00035s-MA
-	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 16:00:04 -0400
+	id 1KL29k-0005ds-BE
+	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 16:38:52 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KL1YA-00035W-W7
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 16:00:03 -0400
+	id 1KL29i-0005dO-7C
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 16:38:50 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KL1Y9-00034m-9M
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 16:00:02 -0400
-Received: from [199.232.76.173] (port=60331 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KL1Y9-00034g-1T
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 16:00:01 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:55836)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KL1Y8-0002r0-OK
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 16:00:00 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 21 Jul 2008 15:59:58 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id C379D618F22
-	for <grub-devel@gnu.org>; Mon, 21 Jul 2008 15:59:57 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1216661010.3033.14.camel@localhost>
-References: <4883A568.10709@t-online.de>
-	<ca0f59980807210002v479176bcm363e11aa52454f56@mail.gmail.com>
-	<ca0f59980807210025y21fa51dbjcadddb6a1d48fc29@mail.gmail.com>
-	<1KKshv-1kdy2C0@fwd33.aul.t-online.de>
-	<1216638178.8334.153.camel@localhost>  <1216655461.3460.28.camel@dv>
-	<1216659036.3033.10.camel@localhost>  <1216659806.3460.61.camel@dv>
-	<1216661010.3033.14.camel@localhost>
-Content-Type: text/plain; charset=ISO-8859-1
-Date: Mon, 21 Jul 2008 15:59:56 -0400
-Message-Id: <1216670396.11291.2.camel@dv>
+	id 1KL29g-0005dC-ON
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 16:38:49 -0400
+Received: from [199.232.76.173] (port=58917 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KL29g-0005d9-Ip
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 16:38:48 -0400
+Received: from mail.gmx.net ([213.165.64.20]:56706)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <dn.tlp@gmx.net>) id 1KL29g-00007A-Dg
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 16:38:48 -0400
+Received: (qmail invoked by alias); 21 Jul 2008 20:38:44 -0000
+Received: from p4FCC4224.dip.t-dialin.net (EHLO quad.peter.home) [79.204.66.36]
+	by mail.gmx.net (mp014) with SMTP; 21 Jul 2008 22:38:44 +0200
+X-Authenticated: #228032
+X-Provags-ID: V01U2FsdGVkX1+Y5uRNwzyYniQPRGJrmyQica7AJHNOMiCUH+zjbb
+	a9Mokm6Q1Xhywr
+Date: Mon, 21 Jul 2008 22:38:37 +0200
+From: Simon Peter <dn.tlp@gmx.net>
+To: Colin D Bennett <colin@gibibit.com>
+Message-Id: <20080721223837.46c3e052.dn.tlp@gmx.net>
+In-Reply-To: <20080721064824.5c5f840e@gibibit.com>
+References: <20080721014952.257d99d4.dn.tlp@gmx.net>
+	<20080721064824.5c5f840e@gibibit.com>
+X-Mailer: Sylpheed 2.5.0 (GTK+ 2.12.8; i486-pc-linux-gnu)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Y-GMX-Trusted: 0
+X-FuHaFi: 0.71
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] Kernel fixes for Cygwin
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Subject: Re: Strong Crypto Support for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,23 +49,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jul 2008 20:00:03 -0000
+X-List-Received-Date: Mon, 21 Jul 2008 20:38:50 -0000
 
-On Mon, 2008-07-21 at 19:23 +0200, Javier Martín wrote:
-> El lun, 21-07-2008 a las 13:03 -0400, Pavel Roskin escribió:
+> > What's missing to get my code into GRUB2 mainline?
+> I think you'll have to assign copyright to the FSF.
 
-> > I think it's important to have a consistent format for modules.
-> I thought that two hours ago, but now I find no advantage other than the
-> sharing of modules between similar computers.
+What part of it?
 
-Sharing modules is unsafe.
+I learned that Michael Gorven already replaced the problematic parts
+(RIPEMD and AES) with versions from libgcrypt. The rest of the code is
+all GPL3. Is it about the extra copyright line with my name in it?
 
-My concern is sharing the code.  If we use different formats, there are
-more place for bugs to hide or to appear.  There is more work to test
-changes that can affect module loading.
-
--- 
-Regards,
-Pavel Roskin
+Simon
 
 
