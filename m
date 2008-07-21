@@ -1,51 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKrbw-0000qs-EX
-	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 05:23:16 -0400
+	id 1KKsXE-0002uv-Fi
+	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 06:22:28 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKrbu-0000oa-C8
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 05:23:14 -0400
+	id 1KKsXB-0002s5-2f
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 06:22:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKrbn-0000hq-L3
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 05:23:13 -0400
-Received: from [199.232.76.173] (port=58956 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKrbn-0000ha-Br
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 05:23:07 -0400
-Received: from mammon.gorven.za.net ([78.46.253.195]:54112
-	helo=mail.gorven.za.net) by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <michael@gorven.za.net>) id 1KKrbm-0002KH-MD
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 05:23:07 -0400
-Received: from mail.gorven.za.net (localhost [127.0.0.1])
-	by mail.gorven.za.net (Postfix) with ESMTP id 980FAA172
-	for <grub-devel@gnu.org>; Mon, 21 Jul 2008 11:23:02 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha1; c=relaxed; d=gorven.za.net; h=from:to
-	:subject:date:references:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:message-id; s=alpha; bh=cAmojaZbpyCbg
-	2ZXgzmmGza5J+Q=; b=FDJYjsb7CXe6m9/ucOJCzy0HdgxSIo4GIhLUCUU+1DXZ2
-	b+1POJiRUPydzWzlRI8bB4PtwuHKV3Tp4Mgblpe0hiKUU9rpMq2xWMpEcj3E21KX
-	8hPnnikdK7y7HcZsJ8Nb8CH+HvGCCLIaGnY3Phu36qcaHm/45XEyaWvSzpab3o=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gorven.za.net; h=from:to:subject
-	:date:references:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:message-id; q=dns; s=alpha; b=sJGpqld
-	hvHhDcWMglVAY7TYQ/aokzxYO+M1F6hYXLFeKhOyG/sXRhBGSnGn1DQoPeyFxwOL
-	6DLeVSfG0g/Yq8bA48cKW05BUAOi+QIW/uJiKFFN23sKay/W/1uz5deUT1g0KiAS
-	ED23mUA8a4dvXOuq9Bcz+AbCdx8BWhcAbqNk=
-Received: from molech (unknown [196.41.29.54])
-	by mail.gorven.za.net (Postfix) with ESMTPSA id 556CDA567
-	for <grub-devel@gnu.org>; Mon, 21 Jul 2008 11:23:02 +0200 (CEST)
-From: Michael Gorven <michael@gorven.za.net>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 21 Jul 2008 11:22:53 +0200
-User-Agent: KMail/1.9.9
-References: <20080721014952.257d99d4.dn.tlp@gmx.net>
-In-Reply-To: <20080721014952.257d99d4.dn.tlp@gmx.net>
+	id 1KKsX8-0002qe-GL
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 06:22:24 -0400
+Received: from [199.232.76.173] (port=47387 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKsX6-0002qJ-Tr
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 06:22:21 -0400
+Received: from mailout02.t-online.de ([194.25.134.17]:54189)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1KKsX6-000578-1H
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 06:22:20 -0400
+Received: from fwd31.aul.t-online.de by mailout02.sul.t-online.de with smtp 
+	id 1KKsX3-0007Mo-00; Mon, 21 Jul 2008 12:22:17 +0200
+Received: from localhost
+	(TvlbYcZBYhdcs4j7VRsdSQGV0CwIjKeR8vZSjyCeDp1TtyFkUQWAH+engFV6bCXQ-J@[172.20.101.250])
+	by fwd31.aul.t-online.de
+	with esmtp id 1KKsWI-0oazw00; Mon, 21 Jul 2008 12:21:30 +0200
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart4148017.AZ4pE7FDsp";
-	protocol="application/pgp-signature"; micalg=pgp-sha1
+In-Reply-To: <ca0f59980807210002v479176bcm363e11aa52454f56@mail.gmail.com>
+References: <4883A568.10709@t-online.de>
+	<ca0f59980807210002v479176bcm363e11aa52454f56@mail.gmail.com>
+Date: Mon, 21 Jul 2008 12:21:30 +0200
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+X-UMS: email
+X-Mailer: TOI Kommunikationscenter V9-2-9
+From: "Christian Franke" <Christian.Franke@t-online.de>
+Content-Type: text/plain; charset="ISO-8859-1"
 Content-Transfer-Encoding: 7bit
-Message-Id: <200807211122.58744.michael@gorven.za.net>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 1)
-Subject: Re: Fw: Re: Strong Crypto Support for GRUB2
+Message-ID: <1KKsWI-0oazw00@fwd31.aul.t-online.de>
+X-ID: TvlbYcZBYhdcs4j7VRsdSQGV0CwIjKeR8vZSjyCeDp1TtyFkUQWAH+engFV6bCXQ-J@t-dialin.net
+X-TOI-MSGID: dd715491-e26c-4c2d-aa70-8ffd0269651a
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] Kernel fixes for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,58 +48,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jul 2008 09:23:15 -0000
+X-List-Received-Date: Mon, 21 Jul 2008 10:22:25 -0000
 
---nextPart4148017.AZ4pE7FDsp
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
+Bean wrote:
+> On Mon, Jul 21, 2008 at 4:51 AM, Christian Franke
+> <...> wrote:
+> > This adds Cygwin support to kernel sources. It handles the issues
+> > introduced by PE->ELF conversion and adds support for
+> > HAVE_ASM_USCORE.
+> > 
+> > Christian
+> > 
+> > 2007-07-20      Christian Franke  <franke@computer.org>
+> > 
+> > * include/grub/dl.h: Remove .previous, gas supports this only for
+> > ELF format.
+> > 
+> > * include/grub/symbol.h [__CYGWIN__] (#define FUNCTION/VARIABLE):
+> > Remove .type, gas supports this only for ELF format.
+> > 
+> > * kern/dl.c (grub_dl_resolve_symbols): Add check for grub_mod_init
+> > and grub_mod_fini for symbols without a type. Handle HAVE_ASM_USCORE
+> > case for these symbols.
+> > (grub_dl_resolve_dependencies): Add check for trailing nullbytes in
+> > symbol table. This fixes an infinite loop if table is zero filled.
+> > 
+> > * kern/i386/dl.c [__CYGWIN__] (fix_pc_rel_relocation): New function
+> > to fix bad PC relative relocation produced by objcopy.
+> > [__CYGWIN__] (grub_arch_dl_relocate_symbols): Add fix of PC relative
+> > relocation.
+> > (grub_arch_dl_relocate_symbols): Abort on unknown relocation type.
+> > 
+> 
+> Hi,
+> 
+> I'm not fond of fixing elf relocation bug in dl.c. ...
+> 
 
-On Monday 21 July 2008 01:49:52 Simon Peter wrote:
-> I'm still interested in getting strong crypto into grub mainline and
-> while it's still not in, I just saw you guys proposed this as a project
-> for Google's summer of code. Are you going to point students at the
-> code I already produced? Would be a shame if you have someone replicate
-> the work already done.
+Hi,
 
-Hi Simon
+I agree that kern/i386/dl.c:fix_pc_rel_relocation() is an ugly hack and
+shall be removed when a better solution is available.
 
-I've been working on a LUKS module[1] for GRUB, and have used your patch as=
- a=20
-starting point. I have added a few extra functions to the crypto module, an=
-d=20
-implemented CBC in the crypto module itself. I have also added a number of=
-=20
-ciphers and hashes[2]. I am still waiting for a proper review of my patch,=
-=20
-and for some license issues to be resolved. I think that my changes have=20
-broken the devmapper module, but I intend to implement that functionality i=
-n=20
-the LUKS module some time.
 
-Michael
+> ... First of all, this
+> is an objcopy bug, it may be changed in the future, ...
+> 
 
-[1] http://lists.gnu.org/archive/html/grub-devel/2008-05/msg00127.html
-[2] http://lists.gnu.org/archive/html/grub-devel/2008-05/msg00157.html
+My patch for objcopy was rejected upstream. According to binutils
+mailing list, this is not an objcopy bug, but a BFD design limitation:
+http://sourceware.org/ml/binutils/2007-10/msg00306.html
 
-=2D-=20
-http://michael.gorven.za.net
-PGP Key ID 6612FE85
-S/MIME Key ID D33AEB31
+So I don't expect a fix before time_t wraps around ...
 
---nextPart4148017.AZ4pE7FDsp
-Content-Type: application/pgp-signature; name=signature.asc 
-Content-Description: This is a digitally signed message part.
 
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
+> ... also, it makes
+> modules compiled by cygwin not compatible with those compiled by elf
+> gcc.
+> 
 
-iD8DBQBIhFVyO9SWvWYS/oURAmKHAJ0dvX7QmuEFxZ02es3PDgnhTM6rjwCfa2HW
-9boWIlPEeVjjW4R4vzjHXFw=
-=ALGN
------END PGP SIGNATURE-----
+The fix_pc_rel_relocation() works also with correct ELF files, because
+the (-4) fix is only applied if necessary.
 
---nextPart4148017.AZ4pE7FDsp--
+Supporting Modules compiled with ELF gcc would also require to handle
+the different syntax of C-Symbols (HAVE_ASM_USCORE or NOT).
+
+Actually my first version of supported this by aliasing symbols
+with/without underscore in kern/dl.c. It was tested with modules
+compiled with Linux gcc loaded by kernel.img compiled with Cygwin gcc
+and vice versa and all this *worked*.
+
+But according to a comment from Robert, this is possibly useless or not
+desired, see:
+http://lists.gnu.org/archive/html/grub-devel/2007-11/msg00152.html
+
+So I removed this (non?-)feature for now. Would be easy to re-add later.
+
+Christian
+
+
+
 
 
