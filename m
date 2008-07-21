@@ -1,46 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKvlC-0005To-91
-	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 09:49:06 -0400
+	id 1KKxAs-0002Cx-BQ
+	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 11:19:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKvlA-0005T4-5Q
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:49:04 -0400
+	id 1KKxAq-0002Bc-Ho
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:19:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKvl8-0005SW-3W
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:49:03 -0400
-Received: from [199.232.76.173] (port=51168 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKvl7-0005SR-UW
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:49:02 -0400
-Received: from gateway02.websitewelcome.com ([69.56.224.20]:35481)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <colin@gibibit.com>) id 1KKvl6-0004Vo-LP
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:49:01 -0400
-Received: (qmail 7598 invoked from network); 21 Jul 2008 14:01:34 -0000
-Received: from gator297.hostgator.com (74.53.228.114)
-	by gateway02.websitewelcome.com with SMTP; 21 Jul 2008 14:01:34 -0000
-Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:49934
-	helo=localhost)
-	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
-	(Exim 4.68) (envelope-from <colin@gibibit.com>)
-	id 1KKvl2-0004M3-G0; Mon, 21 Jul 2008 08:48:56 -0500
-Date: Mon, 21 Jul 2008 06:48:24 -0700
-From: Colin D Bennett <colin@gibibit.com>
+	id 1KKxAn-00028r-1N
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:19:39 -0400
+Received: from [199.232.76.173] (port=55188 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKxAm-00028h-Pu
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:19:36 -0400
+Received: from smtp-vbr5.xs4all.nl ([194.109.24.25]:4020)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1KKxAl-0005Y1-Rn
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 11:19:36 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id m6LFJX5Q083053
+	for <grub-devel@gnu.org>; Mon, 21 Jul 2008 17:19:33 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080721064824.5c5f840e@gibibit.com>
-In-Reply-To: <20080721014952.257d99d4.dn.tlp@gmx.net>
-References: <20080721014952.257d99d4.dn.tlp@gmx.net>
-X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - gator297.hostgator.com
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - gibibit.com
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Cc: dn.tlp@gmx.net
-Subject: Re: Strong Crypto Support for GRUB2
+References: <20080703001716.13881.1754.stgit@dv.roinet.com>
+	<87lk0i6cxo.fsf@xs4all.nl> <1215118211.2734.8.camel@dv>
+	<871w2927ia.fsf@xs4all.nl>
+	<20080704130732.xtvmz0baecc04wc8-cebfxv@webmail.spamcop.net>
+	<87iqv0idwz.fsf@xs4all.nl> <1216585492.14762.9.camel@dv>
+	<87ej5n9zcq.fsf@xs4all.nl> <1216646384.8334.163.camel@localhost>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Mon, 21 Jul 2008 17:20:26 +0200
+In-Reply-To: <1216646384.8334.163.camel@localhost> (Javier
+	=?iso-8859-1?Q?Mart=EDn's?= message of
+	"Mon, 21 Jul 2008 15:19:44 +0200")
+Message-ID: <87abgb9scl.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: [PATCH] Enable writing to ATA devices, fix several bugs
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,63 +52,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jul 2008 13:49:04 -0000
+X-List-Received-Date: Mon, 21 Jul 2008 15:19:40 -0000
 
-On Mon, 21 Jul 2008 01:49:52 +0200
-Simon Peter <dn.tlp@gmx.net> wrote:
+Javier Mart=C3=ADn <lordhabbit@gmail.com> writes:
 
-> Did the message below ever arrive on the list?
-> 
-> I'm still interested in getting strong crypto into grub mainline and
-> while it's still not in, I just saw you guys proposed this as a
-> project for Google's summer of code. Are you going to point students
-> at the code I already produced? Would be a shame if you have someone
-> replicate the work already done.
-> 
-> What's missing to get my code into GRUB2 mainline?
+> El lun, 21-07-2008 a las 14:49 +0200, Marco Gerards escribi=C3=B3:
+>> Pavel Roskin <proski@gnu.org> writes:
+>>=20
+>> > On Sun, 2008-07-20 at 20:55 +0200, Marco Gerards wrote:
+>> >> Pavel Roskin <proski@gnu.org> writes:
+>> >
+>> >> > I know.  That's why I'll write it from specifications or maybe I'll
+>> >> > take it from the GNU/Hurd code.
+>> >>=20
+>> >> Taking it from Specifications will be better.
+>> >>=20
+>> >> I think the ATA driver of GNU Mach comes from Linux 2.0 or so.  So
+>> >> that won't change anything for us ;(.
+>> >
+>> > I don't think choosing consistent names could be interpreted as a
+>> > copyright violation (except by companies like SCO, but then all bets a=
+re
+>> > off).
+>>=20
+>> No, you are right.  But it means that you have a look at the Linux ATA
+>> code.  If you copy Linux names into our code, people could claim that
+>> we looked at Linux and based our code on it.
+> So what? =EF=BB=BFAren't both Linux and GRUB under the GPL? That _should_=
+ mean
+> that we can look at their code and put it into GRUB ("create a
+> derivative work") either as-is or modified.
 
-I think you'll have to assign copyright to the FSF.
+For GRUB 2 we require copyright assignments.
+=20
+>> > Anyway, if I ever have a chance to touch the GRUB ATA code again, I'll
+>> > use FreeBSD as a reference.  Using specification is probably not the
+>> > best idea because we need GRUB to work on the real life hardware, and =
+we
+>> > need to be prepared to handle known quirks in popular hardware.
+>>=20
+>> We were talking about not looking at copyrighted code as a
+>> reference...  But looking at FreeBSD would be better than looking at
+>> Linux if we want to avoid possible copyright problems.
+> I still don't understand this: the GPL includes an irrevocable grant as
+> long as the license is obeyed. As for copyright problems, Linux has had
+> several clashes (SCO et al), but in each and every instance people has
+> raised against the attacker, defended Linux and won in court. I say it
+> "offers" quite good copyright shielding.
 
-Regards,
-Colin
+This isn't about licenses.  This is about copyright.
 
+--
+Marco
 
-> Thanks!
-> Simon
-> 
-> Begin forwarded message:
-> 
-> Date: Sun, 3 Feb 2008 18:25:47 +0100
-> From: Simon Peter <simon.peter@gmx.de>
-> To: The development of GRUB 2 <grub-devel@gnu.org>
-> Cc: Marco Gerards <mgerards@xs4all.nl>, Robert Millan
-> <rmh@aybabtu.com> Subject: Re: Strong Crypto Support for GRUB2
-> 
-> 
-> > Sorry for the *very* late reply.
-> 
-> Sorry for my late reply. I wasn't subscribed anymore (and I'm still
-> not) and only now I found out that you replied...
-> 
-> Attached is my patch against current CVS with the changes you proposed
-> incorporated.
-> 
-> I'd appreciate very much if you could review this complete patch
-> again. Sorry for any inconvenience with my first weird double-patch.
-> 
-> > > +int
-> > > +aes_self_test (int verbose)
-> > >  {
-> [...]
-> > > +	printf ("passed\n");
-> > Where does printf come from?
-> 
-> It's in a self-test routine that's actually never included in the GRUB
-> source. Shall I remove the whole thing?
-> 
-> Thanks!
-> Simon
-> 
-> 
 
 
