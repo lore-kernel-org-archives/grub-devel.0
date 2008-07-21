@@ -1,57 +1,46 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KKvIj-0006yo-KR
-	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 09:19:41 -0400
+	id 1KKvlC-0005To-91
+	for mharc-grub-devel@gnu.org; Mon, 21 Jul 2008 09:49:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KKvIi-0006yJ-1f
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:19:40 -0400
+	id 1KKvlA-0005T4-5Q
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:49:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KKvIe-0006ws-3a
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:19:39 -0400
-Received: from [199.232.76.173] (port=41653 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KKvId-0006wp-Vf
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:19:35 -0400
-Received: from ug-out-1314.google.com ([66.249.92.169]:22118)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KKvId-0006dG-H5
-	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:19:35 -0400
-Received: by ug-out-1314.google.com with SMTP id l31so262957ugc.48
-	for <grub-devel@gnu.org>; Mon, 21 Jul 2008 06:19:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:subject:from:to:in-reply-to
-	:references:content-type:date:message-id:mime-version:x-mailer;
-	bh=6yLQSFj+vCE+D2t+6S5zWIk4keaZBZ8I0mSvI+LWwDA=;
-	b=VxYz1eUrvtJHgsPWJfL8BPjxadcfxizOIGgyPBapa/ncXpDcLtE9rvzJORrL5u4v0p
-	Y0AJSMjkiCmtjrV0gPAoRpCCz76PctzSrPrJbyNHckdkhpGAgwYqKLtNKmk7F03w1y42
-	IYgf+OI3nfPkqPuposTeFIaWKmw+k2UH4lY1g=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=subject:from:to:in-reply-to:references:content-type:date:message-id
-	:mime-version:x-mailer;
-	b=p4AdfNerMkOv7ZVXOTQiH40EghyIH1GQYlzxVYpyGyiYV7qbFHysZm9zDJzPf6L/8H
-	eDckMmJMUUudpN7+57EdLVZQy9DZnsQ+EZo2F+IHMdRv6Pepdc0IeqNPfehpfMc54V8A
-	M91lKIQw3ZGsAq3N4W5Wlb1GOqDuZCNZA/TcE=
-Received: by 10.66.240.12 with SMTP id n12mr1615046ugh.39.1216646374441;
-	Mon, 21 Jul 2008 06:19:34 -0700 (PDT)
-Received: from ?192.168.1.100? ( [213.37.137.93])
-	by mx.google.com with ESMTPS id l33sm964133ugc.65.2008.07.21.06.19.32
-	(version=SSLv3 cipher=RC4-MD5); Mon, 21 Jul 2008 06:19:33 -0700 (PDT)
-From: Javier =?ISO-8859-1?Q?Mart=EDn?= <lordhabbit@gmail.com>
+	id 1KKvl8-0005SW-3W
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:49:03 -0400
+Received: from [199.232.76.173] (port=51168 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KKvl7-0005SR-UW
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:49:02 -0400
+Received: from gateway02.websitewelcome.com ([69.56.224.20]:35481)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KKvl6-0004Vo-LP
+	for grub-devel@gnu.org; Mon, 21 Jul 2008 09:49:01 -0400
+Received: (qmail 7598 invoked from network); 21 Jul 2008 14:01:34 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway02.websitewelcome.com with SMTP; 21 Jul 2008 14:01:34 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:49934
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>)
+	id 1KKvl2-0004M3-G0; Mon, 21 Jul 2008 08:48:56 -0500
+Date: Mon, 21 Jul 2008 06:48:24 -0700
+From: Colin D Bennett <colin@gibibit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87ej5n9zcq.fsf@xs4all.nl>
-References: <20080703001716.13881.1754.stgit@dv.roinet.com>
-	<87lk0i6cxo.fsf@xs4all.nl> <1215118211.2734.8.camel@dv>
-	<871w2927ia.fsf@xs4all.nl>
-	<20080704130732.xtvmz0baecc04wc8-cebfxv@webmail.spamcop.net>
-	<87iqv0idwz.fsf@xs4all.nl> <1216585492.14762.9.camel@dv>
-	<87ej5n9zcq.fsf@xs4all.nl>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-9kZ5IRMj/WV6d4ZaIPCi"
-Date: Mon, 21 Jul 2008 15:19:44 +0200
-Message-Id: <1216646384.8334.163.camel@localhost>
+Message-ID: <20080721064824.5c5f840e@gibibit.com>
+In-Reply-To: <20080721014952.257d99d4.dn.tlp@gmx.net>
+References: <20080721014952.257d99d4.dn.tlp@gmx.net>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Enable writing to ATA devices, fix several bugs
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Cc: dn.tlp@gmx.net
+Subject: Re: Strong Crypto Support for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,81 +53,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Jul 2008 13:19:40 -0000
+X-List-Received-Date: Mon, 21 Jul 2008 13:49:04 -0000
+
+On Mon, 21 Jul 2008 01:49:52 +0200
+Simon Peter <dn.tlp@gmx.net> wrote:
+
+> Did the message below ever arrive on the list?
+> 
+> I'm still interested in getting strong crypto into grub mainline and
+> while it's still not in, I just saw you guys proposed this as a
+> project for Google's summer of code. Are you going to point students
+> at the code I already produced? Would be a shame if you have someone
+> replicate the work already done.
+> 
+> What's missing to get my code into GRUB2 mainline?
+
+I think you'll have to assign copyright to the FSF.
+
+Regards,
+Colin
 
 
---=-9kZ5IRMj/WV6d4ZaIPCi
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-El lun, 21-07-2008 a las 14:49 +0200, Marco Gerards escribi=C3=B3:
-> Pavel Roskin <proski@gnu.org> writes:
->=20
-> > On Sun, 2008-07-20 at 20:55 +0200, Marco Gerards wrote:
-> >> Pavel Roskin <proski@gnu.org> writes:
-> >
-> >> > I know.  That's why I'll write it from specifications or maybe I'll
-> >> > take it from the GNU/Hurd code.
-> >>=20
-> >> Taking it from Specifications will be better.
-> >>=20
-> >> I think the ATA driver of GNU Mach comes from Linux 2.0 or so.  So
-> >> that won't change anything for us ;(.
-> >
-> > I don't think choosing consistent names could be interpreted as a
-> > copyright violation (except by companies like SCO, but then all bets ar=
-e
-> > off).
->=20
-> No, you are right.  But it means that you have a look at the Linux ATA
-> code.  If you copy Linux names into our code, people could claim that
-> we looked at Linux and based our code on it.
-So what? =EF=BB=BFAren't both Linux and GRUB under the GPL? That _should_ m=
-ean
-that we can look at their code and put it into GRUB ("create a
-derivative work") either as-is or modified.
->=20
-> > Anyway, if I ever have a chance to touch the GRUB ATA code again, I'll
-> > use FreeBSD as a reference.  Using specification is probably not the
-> > best idea because we need GRUB to work on the real life hardware, and w=
-e
-> > need to be prepared to handle known quirks in popular hardware.
->=20
-> We were talking about not looking at copyrighted code as a
-> reference...  But looking at FreeBSD would be better than looking at
-> Linux if we want to avoid possible copyright problems.
-I still don't understand this: the GPL includes an irrevocable grant as
-long as the license is obeyed. As for copyright problems, Linux has had
-several clashes (SCO et al), but in each and every instance people has
-raised against the attacker, defended Linux and won in court. I say it
-"offers" quite good copyright shielding.
-
-Habbit
-
---=-9kZ5IRMj/WV6d4ZaIPCi
-Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Esta parte del mensaje =?ISO-8859-1?Q?est=E1?= firmada
-	digitalmente
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.6 (GNU/Linux)
-
-iQIVAwUASISM8KSl+Fbdeo72AQLDkxAAt92qZxx47LhaW4lakfpLwAFZCbQ4AOc/
-iS6ar9Kcp71hWgHxT5jFRScKnMKloVVpAbImoWUdcJtD/YRgpzLbwdYZW8H01e2u
-AngmEI0TzTl4iYakAlV2rVDKRLwzjke1UHMir4VQYSougowIq/IOup7CVb6sXjIA
-n8bUMzjZcyEMLLl+yH7Toop1CGXnszy3eLELjZQrxXYMaUwNNU0Zl4aOXB/GQY/L
-y0QyffgrLUnC4kPRgM9xE4xng3fyHihqooEf5NDMI1oerStuC+lIHI3oCIYIp2ih
-2c15ev0b7avlajdWIfkLfxxT6Uj+zgm9gpS1LozJveH5VxB8s71iokHpY4d1Gny6
-NH+BlQI3gTiAKWjZYYKhfns8k63LF8gPt9moyxRQdrIQ+evsil0vlbk4clzBNGFN
-Sxu4UZL5B/V+4w9Jk1KlB6s1WeI1Dh/55FcZZju1iQnbKIa9mSbpkMsn1eMp5/Rr
-+9op1MA9U2E+lpRTprPZ9G8c3IWwcJulr7psAZoVluXKoeuEHTJFpX+GkuZSPL0U
-ujwiZ4lR9CCYXDwtO4OjNJXZr9+uixu1KWdgVuTm9WS4m1GWXVaWiPjy/I9zABXc
-HY1jiknxeUYogx2vUDEynf9Rodb7WnXOq1FtdS6PiTblm5NIypwp6oPxkCfOLow2
-vE7w8RfF6u0=
-=uwhO
------END PGP SIGNATURE-----
-
---=-9kZ5IRMj/WV6d4ZaIPCi--
-
+> Thanks!
+> Simon
+> 
+> Begin forwarded message:
+> 
+> Date: Sun, 3 Feb 2008 18:25:47 +0100
+> From: Simon Peter <simon.peter@gmx.de>
+> To: The development of GRUB 2 <grub-devel@gnu.org>
+> Cc: Marco Gerards <mgerards@xs4all.nl>, Robert Millan
+> <rmh@aybabtu.com> Subject: Re: Strong Crypto Support for GRUB2
+> 
+> 
+> > Sorry for the *very* late reply.
+> 
+> Sorry for my late reply. I wasn't subscribed anymore (and I'm still
+> not) and only now I found out that you replied...
+> 
+> Attached is my patch against current CVS with the changes you proposed
+> incorporated.
+> 
+> I'd appreciate very much if you could review this complete patch
+> again. Sorry for any inconvenience with my first weird double-patch.
+> 
+> > > +int
+> > > +aes_self_test (int verbose)
+> > >  {
+> [...]
+> > > +	printf ("passed\n");
+> > Where does printf come from?
+> 
+> It's in a self-test routine that's actually never included in the GRUB
+> source. Shall I remove the whole thing?
+> 
+> Thanks!
+> Simon
+> 
+> 
 
 
