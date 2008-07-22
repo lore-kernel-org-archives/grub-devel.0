@@ -1,44 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KLPbn-0000xZ-RD
-	for mharc-grub-devel@gnu.org; Tue, 22 Jul 2008 17:41:23 -0400
+	id 1KLPfI-000334-Gs
+	for mharc-grub-devel@gnu.org; Tue, 22 Jul 2008 17:45:00 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KLPbm-0000wg-K3
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 17:41:22 -0400
+	id 1KLPfH-00032y-PX
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 17:44:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KLPbi-0000tO-MJ
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 17:41:19 -0400
-Received: from [199.232.76.173] (port=55668 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KLPbh-0000tK-1X
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 17:41:17 -0400
-Received: from aybabtu.com ([69.60.117.155]:60472)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KLPbg-0007f4-NB
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 17:41:16 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KLPVn-00039w-7b
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 23:35:11 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KLPao-00043W-Dl
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 23:40:22 +0200
-Date: Tue, 22 Jul 2008 23:40:22 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KLPfF-00032m-9K
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 17:44:58 -0400
+Received: from [199.232.76.173] (port=45465 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KLPfF-00032j-6Q
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 17:44:57 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:10547)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KLPfF-00005F-0z
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 17:44:57 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 22 Jul 2008 17:44:55 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 00001618F22
+	for <grub-devel@gnu.org>; Tue, 22 Jul 2008 17:44:54 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080722214022.GD15111@thorin>
-References: <28468376.22461216534908749.JavaMail.chaac@nic.fi>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <28468376.22461216534908749.JavaMail.chaac@nic.fi>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+In-Reply-To: <20080722120632.7aa611ce@gibibit.com>
+References: <20080722084347.53863920@gibibit.com>
+	<1216752511.5029.4.camel@dv>  <20080722120632.7aa611ce@gibibit.com>
+Content-Type: text/plain
+Date: Tue, 22 Jul 2008 17:44:53 -0400
+Message-Id: <1216763094.5601.1.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: menu loop (patch)
+Subject: Re: [PATCH] File readahead buffering
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,20 +46,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jul 2008 21:41:23 -0000
+X-List-Received-Date: Tue, 22 Jul 2008 21:44:59 -0000
 
-On Sun, Jul 20, 2008 at 09:21:47AM +0300, chaac@nic.fi wrote:
+On Tue, 2008-07-22 at 12:06 -0700, Colin D Bennett wrote:
+
+> I agree that TGA is not, in general, a great choice for an image format
+> (unless it is faster to load a large background image -- a 1024x768 RGB
+> PNG file may take more time to decompress than a TGA image would take
+> to load -- although perhaps an uncompressed PNG file would be
+> comparable in speed to load).  However, I have not been able to load any
+> PNG images that I have tried to use. Something about the chunk type not
+> being supported.
+
+Strange.  It's working for me.  You may want to post that file to the
+list.
+
+> If the buffering is not done in the file I/O layer, then the font
+> loading, theme file loading, image file loading, etc. will all need to
+> do their own buffering, which IMHO is more error prone and makes those
+> modules use more code to handle low level I/O stuff, which detracts
+> from their specific purpose.
 > 
-> I also like no wrapping mode. But lets assume we have nice graphical menu 
-> with "cylinder" of menu entries that roll when you press key up/down.
+> Also, this is no small increase in speed, but from 10x to 100x increase
+> in performance for some cases where small sequential reads are
+> performed.
 
-Oh my god.  Tell me you're not planning to implement OpenGL in GRUB! ;-)
+OK, then you may have a case.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+Regards,
+Pavel Roskin
 
 
