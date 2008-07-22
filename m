@@ -1,40 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KLQ4A-0005fY-8W
-	for mharc-grub-devel@gnu.org; Tue, 22 Jul 2008 18:10:42 -0400
+	id 1KLQ7H-0007uU-OD
+	for mharc-grub-devel@gnu.org; Tue, 22 Jul 2008 18:13:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KLQ48-0005fP-LM
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 18:10:40 -0400
+	id 1KLQ7F-0007ti-US
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 18:13:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KLQ47-0005fB-5n
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 18:10:40 -0400
-Received: from [199.232.76.173] (port=44646 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KLQ46-0005f8-W2
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 18:10:39 -0400
-Received: from aybabtu.com ([69.60.117.155]:60907)
+	id 1KLQ7E-0007si-8X
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 18:13:53 -0400
+Received: from [199.232.76.173] (port=42077 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KLQ7E-0007sS-2M
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 18:13:52 -0400
+Received: from aybabtu.com ([69.60.117.155]:60908)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KLQ46-0003h7-RF
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 18:10:39 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KLQ7C-0004Bg-E5
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 18:13:51 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KLPyC-0003Bv-QO
-	for grub-devel@gnu.org; Wed, 23 Jul 2008 00:04:33 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
+	id 1KLQ1A-0003CG-W4; Wed, 23 Jul 2008 00:07:38 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KLQ3C-0004HQ-1t
-	for grub-devel@gnu.org; Wed, 23 Jul 2008 00:09:42 +0200
-Date: Wed, 23 Jul 2008 00:09:42 +0200
+	(envelope-from <rmh@aybabtu.com>)
+	id 1KLQ67-0004JY-2g; Wed, 23 Jul 2008 00:12:43 +0200
+Date: Wed, 23 Jul 2008 00:12:43 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080722220942.GC15825@thorin>
-References: <1216040584.9995.52.camel@dv> <200807160132.18470.okuji@enbug.org>
-	<20080719150624.GD23778@thorin>
-	<200807192216.23882.okuji@enbug.org>
-	<1216673313.11291.24.camel@dv> <20080722213747.GC15111@thorin>
-	<1216764101.5601.15.camel@dv>
+Message-ID: <20080722221243.GD15825@thorin>
+References: <20080721014952.257d99d4.dn.tlp@gmx.net>
+	<20080721064824.5c5f840e@gibibit.com>
+	<20080721223837.46c3e052.dn.tlp@gmx.net>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1216764101.5601.15.camel@dv>
+In-Reply-To: <20080721223837.46c3e052.dn.tlp@gmx.net>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -42,7 +40,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Next release?
+Cc: Colin D Bennett <colin@gibibit.com>
+Subject: Re: Strong Crypto Support for GRUB2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,28 +54,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jul 2008 22:10:40 -0000
+X-List-Received-Date: Tue, 22 Jul 2008 22:13:54 -0000
 
-On Tue, Jul 22, 2008 at 06:01:41PM -0400, Pavel Roskin wrote:
-> On Tue, 2008-07-22 at 23:37 +0200, Robert Millan wrote:
+On Mon, Jul 21, 2008 at 10:38:37PM +0200, Simon Peter wrote:
+> > > What's missing to get my code into GRUB2 mainline?
+> > I think you'll have to assign copyright to the FSF.
 > 
-> > > Suppose that we don't have device.map.  Then I don't need to add entries
-> > > for temporary devices.  Also, I won't be able to create a cross-drive
-> > > configuration by accident, simple because it won't be allowed by
-> > > default.
-> > 
-> > But we could have device.map _and_ a fallback mechanism for when there's
-> > no match (e.g. give it a "(dummy0)" drive).
-> > 
-> > I even STR I implemented that in some patch.
+> What part of it?
 > 
-> The problem was that the reliable information was called "dummy" and
-> used as fallback, whereas the unreliable information was used by
-> default.
+> I learned that Michael Gorven already replaced the problematic parts
+> (RIPEMD and AES) with versions from libgcrypt.
 
-None of it was intended to be reliable for anything.  It was simply a way of
-making GRUB non-util code handle system devices that haven't been registered
-in device.map, like a temporary USB disk.
+That sounds very good.  I think it was the stumbling block last time.
+
+I expect Marco or Okuji will contact you soon about copyright assignment.
+If they haven't already, you might want to mail them a reminder.
 
 -- 
 Robert Millan
