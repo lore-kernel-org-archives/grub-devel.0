@@ -1,44 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KLbLi-0001Vt-4P
-	for mharc-grub-devel@gnu.org; Wed, 23 Jul 2008 06:13:34 -0400
+	id 1KLfQ6-000199-F1
+	for mharc-grub-devel@gnu.org; Wed, 23 Jul 2008 10:34:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KLbLb-0001UW-Q7
-	for grub-devel@gnu.org; Wed, 23 Jul 2008 06:13:28 -0400
+	id 1KLfQ3-00016j-BB
+	for grub-devel@gnu.org; Wed, 23 Jul 2008 10:34:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KLbLX-0001Tn-E9
-	for grub-devel@gnu.org; Wed, 23 Jul 2008 06:13:26 -0400
-Received: from [199.232.76.173] (port=38380 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KLbLU-0001Tb-Nn
-	for grub-devel@gnu.org; Wed, 23 Jul 2008 06:13:21 -0400
-Received: from mx1.apinc.org ([88.191.250.15]:35059 helo=smtp.apinc.org)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <jean-christophe.haessig@dianosis.org>)
-	id 1KLbLT-0005qC-MC
-	for grub-devel@gnu.org; Wed, 23 Jul 2008 06:13:20 -0400
-Received: from mei67-1-81-56-34-227.fbx.proxad.net ([81.56.34.227]
-	helo=[192.168.0.19])
-	by smtp.apinc.org with esmtpsa (TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.63) (envelope-from <jean-christophe.haessig@dianosis.org>)
-	id 1KLanJ-0004M5-W9
-	for grub-devel@gnu.org; Wed, 23 Jul 2008 11:38:02 +0200
-From: Jean-Christophe Haessig <jean-christophe.haessig@dianosis.org>
+	id 1KLfQ2-00015N-7M
+	for grub-devel@gnu.org; Wed, 23 Jul 2008 10:34:18 -0400
+Received: from [199.232.76.173] (port=59453 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KLfQ1-000154-UR
+	for grub-devel@gnu.org; Wed, 23 Jul 2008 10:34:17 -0400
+Received: from gateway12.websitewelcome.com ([67.18.44.21]:42292)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KLfQ1-00022u-JU
+	for grub-devel@gnu.org; Wed, 23 Jul 2008 10:34:17 -0400
+Received: (qmail 6138 invoked from network); 23 Jul 2008 14:39:43 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway12.websitewelcome.com with SMTP; 23 Jul 2008 14:39:43 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:58302
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>)
+	id 1KLfPy-0006GJ-8e; Wed, 23 Jul 2008 09:34:14 -0500
+Date: Wed, 23 Jul 2008 07:33:32 -0700
+From: Colin D Bennett <colin@gibibit.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080722214749.GE15111@thorin>
-References: <1216488291.23098.37.camel@sycorax>
-	<1216566394.8334.10.camel@localhost>
-	<1216631588.10092.20.camel@sycorax> <20080722214749.GE15111@thorin>
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature";
-	boundary="=-emngSOxSfxg7ZL8i0ANt"
-Date: Wed, 23 Jul 2008 11:40:27 +0200
-Message-Id: <1216806027.3133.23.camel@sycorax>
+Message-ID: <20080723073332.66008014@gibibit.com>
+In-Reply-To: <ca0f59980807221905j5b7d9e2blec3b0bc473420667@mail.gmail.com>
+References: <20080722084347.53863920@gibibit.com> <1216752511.5029.4.camel@dv>
+	<20080722120632.7aa611ce@gibibit.com>
+	<ca0f59980807221905j5b7d9e2blec3b0bc473420667@mail.gmail.com>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.10; i686-pc-linux-gnu)
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-Scan-Signature: 15e453e5bdc9aade4c72e626fb3019ee
-X-auth-smtp-user: jean-christophe.haessig@dianosis.org 
-X-abuse-contact: apinc-admins@apinc.org
+Content-Type: multipart/signed; boundary="Sig_/BJZtmIY5Ikhq5ZkfSFmbgeU";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: Re: Putting core.img anywhere
+Cc: bean123ch@gmail.com
+Subject: Re: [PATCH] File readahead buffering
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,68 +55,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jul 2008 10:13:28 -0000
+X-List-Received-Date: Wed, 23 Jul 2008 14:34:19 -0000
 
-
---=-emngSOxSfxg7ZL8i0ANt
-Content-Type: text/plain; charset=utf-8
+--Sig_/BJZtmIY5Ikhq5ZkfSFmbgeU
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 
-Le mardi 22 juillet 2008 =C3=A0 23:47 +0200, Robert Millan a =C3=A9crit :
-> =20
-> > As I stated earlier my disks are not DOS-partitioned (e.g.
-> > pvcreate /dev/hda). I didn't want to have one useless level
+On Wed, 23 Jul 2008 10:05:36 +0800
+Bean <bean123ch@gmail.com> wrote:
+
+> On Wed, Jul 23, 2008 at 3:06 AM, Colin D Bennett <colin@gibibit.com>
+> wrote:
+> > On Tue, 22 Jul 2008 14:48:31 -0400
+> > Pavel Roskin <proski@gnu.org> wrote:
+> >
+> >> On Tue, 2008-07-22 at 08:43 -0700, Colin D Bennett wrote:
+> >> > This patch speeds up loading a TGA image on my test system from
+> >> > 29 seconds to approximately 1 second.
+> >> >
+> >> > I noticed that on my 1 GHz test system running from an IDE
+> >> > CompactFlash drive, loading a certain TGA image in GRUB takes
+> >> > about 29 seconds.
+> >>
+> >> I'm sorry for straying from your point, but maybe we should drop
+> >> TGA support.  It was the first image format for GRUB to support,
+> >> but now PNG is supported, and it should be better in all aspects.
+> >
+> > I agree that TGA is not, in general, a great choice for an image
+> > format (unless it is faster to load a large background image -- a
+> > 1024x768 RGB PNG file may take more time to decompress than a TGA
+> > image would take to load -- although perhaps an uncompressed PNG
+> > file would be comparable in speed to load).  However, I have not
+> > been able to load any PNG images that I have tried to use.
+> > Something about the chunk type not being supported.
+> >
 >=20
-> Turns out it wasn't as useless as you thought :-)
-
-heh :)
-
-> > since LVM already does the job (better).
+> Hi,
 >=20
-> LVM does the job of managing storage partitions, but not the "job" of res=
-erving
-> a gap for GRUB to use.
+> Please upload the png file that cause problem.
+>=20
+> Also note that png use DEFLATE compression. I write a decoder in png,
+> which may be a little slow. Perhaps I can import the decoder from
+> zlib, if copyright allows.
 
-LVM leaves some sectors at the beginning of the disk. This can be chosen
-at pvcreate time, AFAIK one can leave between 1 and 4 sectors before the
-LVM header. Which is sufficient since LILO does fine with such a setup,
-after all.=20
+Ok, after some more testing, I have found that if I create PNG images
+with ImageMagick or The GIMP, they work.  However, I have an image that
+I was trying to use as a GRUB background which is from a MythTV theme
+called Titivillus.  The PNG file from the MythTV theme doesn't load in
+GRUB.  I get the message "error: png: block type fixed not supported".
 
-> Furthermore, the scheme you propose looks overly complicated [1]
+The file is at=20
+http://gibibit.com/upload/bg-myth.png
+and ImageMagick's "identify -verbose" tells me it was created with
+Adobe ImageReady.
 
-Complicated ?? You must be kidding me ! A ten-year old would understand
-it. It is way more complicated to include filesystem support in a
-bootloader.
-In fact I thought about this scheme because one of the features of GRUB
-(compared to LILO) was to work without having to reinstall each time a
-kernel is altered. I included the random number chain scheme to keep the
-thing woking even if the core.img file was moved by accident. Random
-numbers were just here to minimize the risk of using a wrong block that
-just happens to have the correct value.=20
-But using a simple blocklist (just as LILO does) to locate the core.img
-would also work (and is quite less complicated), just a little less
-robust. I wonder why this isn't alredady possible, BTW.
+Since the free tools that I've tried seem to work fine, this is not a
+big deal to me, but perhaps before a widespread GRUB 2 release we might
+want to improve the PNG reader compatibility.
 
-> maybe [=E2=80=A6] switching to Coreboot [3]?
+Regards,
+Colin
 
-Coreboot is, indeed, interesting.
-
-JC
-
---=-emngSOxSfxg7ZL8i0ANt
+--Sig_/BJZtmIY5Ikhq5ZkfSFmbgeU
 Content-Type: application/pgp-signature; name=signature.asc
-Content-Description: Ceci est une partie de message
-	=?ISO-8859-1?Q?num=E9riquement?= =?ISO-8859-1?Q?_sign=E9e?=
+Content-Disposition: attachment; filename=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
+Version: GnuPG v2.0.9 (GNU/Linux)
 
-iEYEABECAAYFAkiG/IcACgkQv04Nz8dVki+B6wCcCoHI0sQFb+c1BJXxBSmBNeTy
-UuwAn3f7/78Wiryk8j/jToN+jBwcPy6y
-=fbaL
+iEYEARECAAYFAkiHQUEACgkQokx8fzcGbYeTEgCfbyynHRjcoduKExBVLAgbQ9Gc
+GzkAn0BTnrTkPQLiAMbOx6Gu7gJWMd13
+=Ke+a
 -----END PGP SIGNATURE-----
 
---=-emngSOxSfxg7ZL8i0ANt--
-
+--Sig_/BJZtmIY5Ikhq5ZkfSFmbgeU--
 
 
