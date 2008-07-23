@@ -1,45 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KLSJu-0001NV-9Q
-	for mharc-grub-devel@gnu.org; Tue, 22 Jul 2008 20:35:06 -0400
+	id 1KLTjb-0001YU-5q
+	for mharc-grub-devel@gnu.org; Tue, 22 Jul 2008 22:05:43 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KLSJs-0001NO-Cc
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 20:35:04 -0400
+	id 1KLTja-0001X5-1h
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 22:05:42 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KLSJo-0001Mx-QL
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 20:35:03 -0400
-Received: from [199.232.76.173] (port=40861 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KLSJo-0001Mu-L6
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 20:35:00 -0400
-Received: from aybabtu.com ([69.60.117.155]:48911)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KLSJo-0008EW-97
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 20:35:00 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KLSDu-0003c6-5m
-	for grub-devel@gnu.org; Wed, 23 Jul 2008 02:28:54 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KLSIs-0006w0-2t
-	for grub-devel@gnu.org; Wed, 23 Jul 2008 02:34:02 +0200
-Date: Wed, 23 Jul 2008 02:34:01 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080723003401.GA26581@thorin>
-References: <20080704135501.GA2612@thorin> <20080722222311.GA16860@thorin>
-	<1216766948.5601.36.camel@dv>
+	id 1KLTjY-0001Ur-01
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 22:05:41 -0400
+Received: from [199.232.76.173] (port=33475 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KLTjX-0001Um-Od
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 22:05:39 -0400
+Received: from ti-out-0910.google.com ([209.85.142.188]:39694)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KLTjW-0004mu-W7
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 22:05:39 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so951041tia.10
+	for <grub-devel@gnu.org>; Tue, 22 Jul 2008 19:05:37 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=/TM3UpiwhL5HE9yDPkkGbPR2fNEHFuKmDoXcY2nWsa0=;
+	b=uWi43dsj04HvUEQxRUvPDlq2abyzK/6Pa5MCUMlUwCcGf4zvuSoGAS5ei/J5rxO0vE
+	duDXnJVSSDn+v9W+9IIh2NAMUh/XiA92b2rh98Va3CL8XFmZgzLEh/jW8Td8qi3TokYc
+	Jetus8266t20ynLlq1tI4V6hRFHqRFUPFc44A=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=x37csBHWvb3kg2iLZXfM+T0tr7GFUOIwKH/0QllwOUNUMMtWqqK8ieVDF3T0kC0HzG
+	EaEBIeGaUgVFJgN2Mv6Xf/7w1AQV9476WnRoIVFSYI6SUxUNXun1RNiojj3TLEWYtcp+
+	cFZu6vvofmeTc77L1SkguLNQCnDrWzZDSJBBo=
+Received: by 10.110.14.12 with SMTP id 12mr5245351tin.31.1216778736967;
+	Tue, 22 Jul 2008 19:05:36 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 22 Jul 2008 19:05:36 -0700 (PDT)
+Message-ID: <ca0f59980807221905j5b7d9e2blec3b0bc473420667@mail.gmail.com>
+Date: Wed, 23 Jul 2008 10:05:36 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080722120632.7aa611ce@gibibit.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <1216766948.5601.36.camel@dv>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] avoid expensive load of all fonts
+References: <20080722084347.53863920@gibibit.com> <1216752511.5029.4.camel@dv>
+	<20080722120632.7aa611ce@gibibit.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] File readahead buffering
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,22 +59,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Jul 2008 00:35:04 -0000
+X-List-Received-Date: Wed, 23 Jul 2008 02:05:42 -0000
 
-On Tue, Jul 22, 2008 at 06:49:08PM -0400, Pavel Roskin wrote:
-> On Wed, 2008-07-23 at 00:23 +0200, Robert Millan wrote:
-> > > -	ruby $(srcdir)/util/unifont2pff.rb 0-127 $(UNIFONT_HEX) > $@
-> > > +	ruby $(srcdir)/util/unifont2pff.rb 0x0-0x7f $(UNICODE_ARROWS) $(UNICODE_LINES) $(UNIFONT_HEX) > $@
-> 
-> We should be able to use 0x20-0x7f.  I checked it and it seems to be OK.
+On Wed, Jul 23, 2008 at 3:06 AM, Colin D Bennett <colin@gibibit.com> wrote:
+> On Tue, 22 Jul 2008 14:48:31 -0400
+> Pavel Roskin <proski@gnu.org> wrote:
+>
+>> On Tue, 2008-07-22 at 08:43 -0700, Colin D Bennett wrote:
+>> > This patch speeds up loading a TGA image on my test system from 29
+>> > seconds to approximately 1 second.
+>> >
+>> > I noticed that on my 1 GHz test system running from an IDE
+>> > CompactFlash drive, loading a certain TGA image in GRUB takes about
+>> > 29 seconds.
+>>
+>> I'm sorry for straying from your point, but maybe we should drop TGA
+>> support.  It was the first image format for GRUB to support, but now
+>> PNG is supported, and it should be better in all aspects.
+>
+> I agree that TGA is not, in general, a great choice for an image format
+> (unless it is faster to load a large background image -- a 1024x768 RGB
+> PNG file may take more time to decompress than a TGA image would take
+> to load -- although perhaps an uncompressed PNG file would be
+> comparable in speed to load).  However, I have not been able to load any
+> PNG images that I have tried to use. Something about the chunk type not
+> being supported.
+>
 
-Fine with me.  A few milliseconds less :-)
+Hi,
+
+Please upload the png file that cause problem.
+
+Also note that png use DEFLATE compression. I write a decoder in png,
+which may be a little slow. Perhaps I can import the decoder from
+zlib, if copyright allows.
 
 -- 
-Robert Millan
-
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+Bean
 
 
