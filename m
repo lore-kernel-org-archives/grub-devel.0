@@ -1,40 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KLRku-00084D-LY
-	for mharc-grub-devel@gnu.org; Tue, 22 Jul 2008 19:58:56 -0400
+	id 1KLSJu-0001NV-9Q
+	for mharc-grub-devel@gnu.org; Tue, 22 Jul 2008 20:35:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KLRks-00083b-Ic
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 19:58:54 -0400
+	id 1KLSJs-0001NO-Cc
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 20:35:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KLRkr-00083P-2Q
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 19:58:54 -0400
-Received: from [199.232.76.173] (port=40794 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KLRkq-00083M-TD
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 19:58:52 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:5132)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KLRkq-0002vC-GQ
-	for grub-devel@gnu.org; Tue, 22 Jul 2008 19:58:52 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 22 Jul 2008 19:58:51 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id ECE2B618F22
-	for <grub-devel@gnu.org>; Tue, 22 Jul 2008 19:58:50 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KLSJo-0001Mx-QL
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 20:35:03 -0400
+Received: from [199.232.76.173] (port=40861 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KLSJo-0001Mu-L6
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 20:35:00 -0400
+Received: from aybabtu.com ([69.60.117.155]:48911)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KLSJo-0008EW-97
+	for grub-devel@gnu.org; Tue, 22 Jul 2008 20:35:00 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KLSDu-0003c6-5m
+	for grub-devel@gnu.org; Wed, 23 Jul 2008 02:28:54 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KLSIs-0006w0-2t
+	for grub-devel@gnu.org; Wed, 23 Jul 2008 02:34:02 +0200
+Date: Wed, 23 Jul 2008 02:34:01 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <3FA357AE49694559941A663191155DE2@fz>
-References: <20080722133416.GB5524@archvile>
-	<20080722095021.p15u40gtyc88csco-cebfxv@webmail.spamcop.net>
-	<3FA357AE49694559941A663191155DE2@fz>
-Content-Type: text/plain
-Date: Tue, 22 Jul 2008 19:58:49 -0400
-Message-Id: <1216771129.15050.13.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 7bit
+Message-ID: <20080723003401.GA26581@thorin>
+References: <20080704135501.GA2612@thorin> <20080722222311.GA16860@thorin>
+	<1216766948.5601.36.camel@dv>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <1216766948.5601.36.camel@dv>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: Issue with boot != root and chainloading
+Subject: Re: [PATCH] avoid expensive load of all fonts
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,39 +52,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jul 2008 23:58:55 -0000
+X-List-Received-Date: Wed, 23 Jul 2008 00:35:04 -0000
 
-On Tue, 2008-07-22 at 16:01 +0200, Felix Zielcke wrote:
-> From: "Pavel Roskin" <proski@gnu.org>
+On Tue, Jul 22, 2008 at 06:49:08PM -0400, Pavel Roskin wrote:
+> On Wed, 2008-07-23 at 00:23 +0200, Robert Millan wrote:
+> > > -	ruby $(srcdir)/util/unifont2pff.rb 0-127 $(UNIFONT_HEX) > $@
+> > > +	ruby $(srcdir)/util/unifont2pff.rb 0x0-0x7f $(UNICODE_ARROWS) $(UNICODE_LINES) $(UNIFONT_HEX) > $@
 > 
-> 
-> > I've seen that fd1 somewhere, but I don't remember where.  I guess  
-> > GRUB just defaults to that value if it cannot figure out the real  
-> > device number of the root device.
-> > 
-> 
-> Maybe this Debian bug ? :)
-> For the reporter fd0 wasn't in device.map
-> 
-> http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=467501 
+> We should be able to use 0x20-0x7f.  I checked it and it seems to be OK.
 
-That's it.  The "id" field doesn't represent the BIOS ID anymore.  It's
-just a sequential number now, perhaps the entry number in device.map,
-not counting invalid devices.  But it's written to a field where the
-bootloader expects to find a BIOS ID, such as 0x81 for the second hard
-drive.
-
-Although grub-setup correctly determines the name of the root device,
-such as (hd1,1), there is no code that translates "hd1" into 0x81.  That
-code was removed to allow drive names like "hd" without a number, used
-on PowerPC machines.
-
-That means that device.map support is already totally broken on i386-pc.
-So few people noticed it because cross-drive installs are uncommon, and
-single-drive installs rely on the boot drive supplied by BIOS.
+Fine with me.  A few milliseconds less :-)
 
 -- 
-Regards,
-Pavel Roskin
+Robert Millan
+
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
 
 
