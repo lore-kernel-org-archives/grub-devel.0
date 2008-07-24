@@ -1,37 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KLtY7-0004OH-6W
-	for mharc-grub-devel@gnu.org; Thu, 24 Jul 2008 01:39:35 -0400
+	id 1KLws7-0002tJ-La
+	for mharc-grub-devel@gnu.org; Thu, 24 Jul 2008 05:12:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KLtY4-0004Nr-Se
-	for grub-devel@gnu.org; Thu, 24 Jul 2008 01:39:32 -0400
+	id 1KLws4-0002qt-Vc
+	for grub-devel@gnu.org; Thu, 24 Jul 2008 05:12:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KLtY3-0004Nf-C4
-	for grub-devel@gnu.org; Thu, 24 Jul 2008 01:39:32 -0400
-Received: from [199.232.76.173] (port=55217 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KLtY3-0004Nc-38
-	for grub-devel@gnu.org; Thu, 24 Jul 2008 01:39:31 -0400
-Received: from mailout06.t-online.de ([194.25.134.19]:38240)
+	id 1KLws2-0002pP-Cv
+	for grub-devel@gnu.org; Thu, 24 Jul 2008 05:12:23 -0400
+Received: from [199.232.76.173] (port=45561 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KLws1-0002pD-R8
+	for grub-devel@gnu.org; Thu, 24 Jul 2008 05:12:22 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:52682)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <Christian.Franke@t-online.de>) id 1KLtY3-0003VN-04
-	for grub-devel@gnu.org; Thu, 24 Jul 2008 01:39:31 -0400
-Received: from fwd28.aul.t-online.de by mailout06.sul.t-online.de with smtp 
-	id 1KLtY1-0004J7-02; Thu, 24 Jul 2008 07:39:29 +0200
-Received: from [10.3.2.2]
-	(Z1VFCoZQoh7DzVLtwOD57T2nFX4gxV4SjZ1DhXgw+SARQQqTb73lVnFQz3FQGAQQHI@[217.235.206.20])
-	by fwd28.aul.t-online.de
-	with esmtp id 1KLtXw-2Ki7kW0; Thu, 24 Jul 2008 07:39:24 +0200
-Message-ID: <4888158C.1070506@t-online.de>
-Date: Thu, 24 Jul 2008 07:39:24 +0200
-From: Christian Franke <Christian.Franke@t-online.de>
-User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
-	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
+	(envelope-from <fzielcke@z-51.de>) id 1KLws2-0003ef-6P
+	for grub-devel@gnu.org; Thu, 24 Jul 2008 05:12:22 -0400
+Received: from fz (e180054151.adsl.alicedsl.de [85.180.54.151])
+	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
+	id 0ML21M-1KLwro3iOy-0000oP; Thu, 24 Jul 2008 11:12:09 +0200
+Message-ID: <97F32CEDDCD1427F86F100EA28B4A6B4@fz>
+From: "Felix Zielcke" <fzielcke@z-51.de>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+References: <20080722133416.GB5524@archvile><20080722095021.p15u40gtyc88csco-cebfxv@webmail.spamcop.net>
+	<3FA357AE49694559941A663191155DE2@fz>
+Date: Thu, 24 Jul 2008 11:12:10 +0200
 MIME-Version: 1.0
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="------------030900080405030304010103"
-X-ID: Z1VFCoZQoh7DzVLtwOD57T2nFX4gxV4SjZ1DhXgw+SARQQqTb73lVnFQz3FQGAQQHI
-X-TOI-MSGID: 3ab2ac43-9198-4916-8d30-6b24dcd1666f
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
-Subject: [PATCH] Abort grub-install if prefix cannot be determined
+Content-Type: text/plain; format=flowed; charset="iso-8859-1";
+	reply-type=response
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+X-MSMail-Priority: Normal
+Importance: Normal
+X-Mailer: Microsoft Windows Live Mail 12.0.1606
+X-MimeOLE: Produced By Microsoft MimeOLE V12.0.1606
+X-Provags-ID: V01U2FsdGVkX1/9aMSEo2Twj3IYu2ey7nDaBzyJeV+SQ2AR5RC
+	IVVUclweuC180EbRy/sHfN3g4GT0wsfye6aN1eDSIVkjHtEauf
+	BMEZt7s5SeL2OyelILbVDHn2DWBMfVH
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: Issue with boot != root and chainloading
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,70 +49,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jul 2008 05:39:33 -0000
+X-List-Received-Date: Thu, 24 Jul 2008 09:12:25 -0000
 
-This is a multi-part message in MIME format.
---------------030900080405030304010103
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
+From: "Felix Zielcke" <fzielcke@z-51.de>
+Sent: Tuesday, July 22, 2008 4:01 PM
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+Subject: Re: Issue with boot != root and chainloading
 
-grub-install does not check error return from 
-make_system_path_relative_to_its_root() fails.
+> From: "Pavel Roskin" <proski@gnu.org>
+>
+>
+>> I've seen that fd1 somewhere, but I don't remember where.  I guess  GRUB just defaults to that value if it cannot figure out the 
+>> real  device number of the root device.
+>>
+>
+> Maybe this Debian bug ? :)
+> For the reporter fd0 wasn't in device.map
+>
+> http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=467501
 
-BTW: Unlike the other scripts, grub-install does not 'set -e'. Is this 
-intentional or historic ?-)
+Seems like I have to reopen that bug.
+I just had grub2 failing with unknown device (fd1,1)
+I have Debian sid + experimental running in VMware with ext4
+Now that the 2.6.26-git* kernel has delayed allocation support and it's enabled by default
+I did the same as always when playing around with ext4 and grub
+Just rsync everything from sdb to sdc, poweroff, removed sdb and swaped sda and sdc in VMware,
+on boot changed boot order to it boots old grub from now hd1 (so the original system I used to copy my second)
+so that /dev/sda is now the new one.
+and then did grub-install /dev/sda,update-grub
+Just to make it clear I have 2 systems in VMware both with ext4, one I normally use and the other has only 609 MiB to copy the other 
+one while it's offline
+and as a rescue system if I need one :)
 
-Christian
+Then I wanted to rsync my bigger disk. So I added again a fresh sdc
+powered on and booted the first time from the new set up grub2 on the freshly rsync'ed disk.
+And it failed with that fd1,1
 
+Maybe I can find out more about it.
+I don't use anything special like LVM or software raid, only one partition /dev/sda1
+The only special thing is ext4 and now that 2.6.26-git11 kernel
 
-2008-07-24	Christian Franke  <franke@computer.org>	
-	
-	* util/i386/pc/grub-install.in: If `--debug' is specified,
-	pass `--verbose' to grub-setup.
-	Abort script if make_system_path_relative_to_its_root() fails.
+device.map only contains
+(hd0) /dev/sda 
 
-
-
---------------030900080405030304010103
-Content-Type: text/x-diff;
- name="grub-install-prefix.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline;
- filename="grub-install-prefix.patch"
-
-diff --git a/util/i386/pc/grub-install.in b/util/i386/pc/grub-install.in
-index 1b2bccb..d7966d5 100644
---- a/util/i386/pc/grub-install.in
-+++ b/util/i386/pc/grub-install.in
-@@ -127,8 +127,10 @@ if test "x$install_device" = x; then
- fi
- 
- # If the debugging feature is enabled, print commands.
-+setup_verbose=
- if test $debug = yes; then
-     set -x
-+    setup_verbose="--verbose"
- fi
- 
- # Initialize these directories here, since ROOTDIR was initialized.
-@@ -240,12 +242,12 @@ fi
- # The order in this list is critical.  Be careful when modifying it.
- modules="$modules $fs_module $partmap_module biosdisk $devabstraction_module"
- 
--$grub_mkimage --output=${grubdir}/core.img \
--    --prefix=${prefix_drive}`make_system_path_relative_to_its_root ${grubdir}`/ \
--    $modules || exit 1
-+grub_prefix="${prefix_drive}`make_system_path_relative_to_its_root ${grubdir}`" || exit 1
-+
-+$grub_mkimage --output=${grubdir}/core.img --prefix=${grub_prefix}/ $modules || exit 1
- 
- # Now perform the installation.
--$grub_setup --directory=${grubdir} --device-map=${device_map} \
-+$grub_setup ${setup_verbose} --directory=${grubdir} --device-map=${device_map} \
-     ${install_device} || exit 1
- 
- # Prompt the user to check if the device map is correct.
-
---------------030900080405030304010103--
 
 
