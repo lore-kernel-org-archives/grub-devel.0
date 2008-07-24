@@ -1,41 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KM4Sx-0007ee-0j
-	for mharc-grub-devel@gnu.org; Thu, 24 Jul 2008 13:18:59 -0400
+	id 1KM51L-0007Wl-70
+	for mharc-grub-devel@gnu.org; Thu, 24 Jul 2008 13:54:31 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KM4Sv-0007eV-FR
-	for grub-devel@gnu.org; Thu, 24 Jul 2008 13:18:57 -0400
+	id 1KM51J-0007WE-Gw
+	for grub-devel@gnu.org; Thu, 24 Jul 2008 13:54:29 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KM4St-0007dz-T1
-	for grub-devel@gnu.org; Thu, 24 Jul 2008 13:18:57 -0400
-Received: from [199.232.76.173] (port=34182 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KM4St-0007dw-Mu
-	for grub-devel@gnu.org; Thu, 24 Jul 2008 13:18:55 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:23664)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KM4St-00045t-Jk
-	for grub-devel@gnu.org; Thu, 24 Jul 2008 13:18:55 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 24 Jul 2008 13:18:54 -0400
-Received: from [192.168.0.101] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 152E2618F22
-	for <grub-devel@gnu.org>; Thu, 24 Jul 2008 13:18:54 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
+	id 1KM51H-0007Vh-2b
+	for grub-devel@gnu.org; Thu, 24 Jul 2008 13:54:28 -0400
+Received: from [199.232.76.173] (port=33266 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KM51G-0007Ve-Sc
+	for grub-devel@gnu.org; Thu, 24 Jul 2008 13:54:26 -0400
+Received: from mailout03.t-online.de ([194.25.134.81]:52875)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1KM51G-0002GY-CJ
+	for grub-devel@gnu.org; Thu, 24 Jul 2008 13:54:26 -0400
+Received: from fwd32.aul.t-online.de by mailout03.sul.t-online.de with smtp 
+	id 1KM51E-0001iW-00; Thu, 24 Jul 2008 19:54:24 +0200
+Received: from [10.3.2.2]
+	(bHKCD4Za8hwL9PmftHfHhS73VcO1qXsz8JhO6ZgNiRUDXEEF4BhjQ1BhAq9i-f6wCp@[217.235.230.88])
+	by fwd32.aul.t-online.de
+	with esmtp id 1KM50w-0I1Fi40; Thu, 24 Jul 2008 19:54:06 +0200
+Message-ID: <4888C1BE.1080408@t-online.de>
+Date: Thu, 24 Jul 2008 19:54:06 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
+MIME-Version: 1.0
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <5A50C2D990914B3F8A73A02D520E8DED@fz>
-References: <20080722133416.GB5524@archvile>
-	<20080722095021.p15u40gtyc88csco-cebfxv@webmail.spamcop.net>
-	<3FA357AE49694559941A663191155DE2@fz>
-	<5A50C2D990914B3F8A73A02D520E8DED@fz>
-Content-Type: text/plain
-Date: Thu, 24 Jul 2008 12:49:05 -0400
-Message-Id: <1216918145.22586.14.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+References: <4883322E.6040606@t-online.de> <20080722215200.GA15825@thorin>
+	<4886C543.4060303@t-online.de>
+In-Reply-To: <4886C543.4060303@t-online.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Issue with boot != root and chainloading
+X-ID: bHKCD4Za8hwL9PmftHfHhS73VcO1qXsz8JhO6ZgNiRUDXEEF4BhjQ1BhAq9i-f6wCp
+X-TOI-MSGID: e4cefbbc-bb45-4418-a720-87dccac86b2d
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] grub-probe -t prefix, fix update-grub_lib for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,33 +48,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Jul 2008 17:18:57 -0000
+X-List-Received-Date: Thu, 24 Jul 2008 17:54:29 -0000
 
-On Thu, 2008-07-24 at 13:00 +0200, Felix Zielcke wrote:
+Christian Franke wrote:
+> Robert Millan wrote:
+>> On Sun, Jul 20, 2008 at 02:40:14PM +0200, Christian Franke wrote:
+>>  
+>>> The shell function make_system_path_relative_to_its_root() does not 
+>>> work on Cygwin due to path mapping (e.g. /boot/grub/ is actually 
+>>> /cygwin/boot/grub).
+>>>
+>>> This patch adds '-t prefix' to grub-probe. It prints result from 
+>>> grub_get_prefix() which is already extended for Cygwin (svn rev 1584).
+>>> The result is used in make_system_path_relative_to_its_root(). This 
+>>> keeps the platform dependent code in getroot.c.
+>>>
+>>> Christian
+>>>
+>>> 2008-07-20    Christian Franke  <franke@computer.org>
+>>>
+>>>     * util/grub-probe.c (enum): Add PRINT PREFIX.
+>>>     (probe): Add PRINT_PREFIX, prints result of
+>>>     grub_get_prefix ().
+>>>     (usage): Add `prefix' to `-t' usage text.
+>>>     Add some '\n' to avoid excess long lines.
+>>>     (main): Add check for `-t prefix' option.
+>>>     
+>>
+>> This is different than the usual grub-probe usage in that it doesn't 
+>> operate
+>> on a device.  Perhaps it would make sense to add the functionality 
+>> you want in
+>> a separate utility?
+>>
+>>   
+>
+> OK, probably /usr/bin/grub-prefix ?
+>
+> Drawback: getroot.c contains also grub_guess_root_device() etc, so a 
+> grub-prefix program would require most of the objects grub-probe 
+> requires.
+>
+> Put grub_get_prefix() in a new util/getprefix.c ?
+>
+>
+> Or handle those platform dependencies in update-grub_lib.in itself. 
+> Can be done by a conditional call to 'cygpath' utility. This 
+> conditional must then be removed for the other platforms when 
+> generating update-grub_lib.
+>
 
-> Sorry for my third mail, I really should think more before writing :(
-> sdb needs to be in device.map else grub-install luckly complains about it.
+Any comment on this?
 
-grub-install always complains about device.map.  Even if it does a
-single-drive install and never relies on any information in device.map,
-it still asks the user to check if device.map is correct.  We should fix
-it.  Users should not be constantly bugged to check the whole
-device.map, only the entries GRUB was relying on, if any.
+The pe2elf converter and related patches from Bean, and my remaining 
+patches for Cygwin were committed today.
 
-Better yet, device.map should go away, but not everyone agrees with me.
+This 'prefix' fix is the last patch which is necessary of out of the box 
+Cygwin support in the next release, otherwise grub-install would not work.
 
-> But:
-> I just did grub-install /dev/sdb, changed boot order in BIOS so grub from sdb gets booted
-> unknown device fd0,1 
+Christian
 
-As I said, GRUB uses its internal ID instead of BIOS ID.  We need to fix
-it.  Until it's fixed, cross-device installs are broken, even if
-device.map is absolutely correct.
-
-Let's stop discussing symptoms and start talking about the cure.
-
--- 
-Regards,
-Pavel Roskin
 
 
