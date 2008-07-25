@@ -1,52 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KMRMg-0007rS-GW
-	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2008 13:46:02 -0400
+	id 1KMSEA-0004IP-Gp
+	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2008 14:41:18 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KMRMe-0007rH-QH
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 13:46:00 -0400
+	id 1KMSE8-0004Hv-GQ
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 14:41:16 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KMRMc-0007pj-F3
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 13:45:59 -0400
-Received: from [199.232.76.173] (port=55596 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KMRMc-0007pY-9A
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 13:45:58 -0400
-Received: from ti-out-0910.google.com ([209.85.142.184]:58061)
+	id 1KMSE3-0004H7-Da
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 14:41:15 -0400
+Received: from [199.232.76.173] (port=42341 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KMSE3-0004H4-Ak
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 14:41:11 -0400
+Received: from mailout09.t-online.de ([194.25.134.84]:41652)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KMRMb-0002ad-My
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 13:45:57 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1599134tia.10
-	for <grub-devel@gnu.org>; Fri, 25 Jul 2008 10:45:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=q1pi3nXs1+FynMz/qenxvc2/zanvhaOGhI9iyqCh6Aw=;
-	b=t/ydJdqarD9FTMREc42HEX6VGB3NBeHFjb+vBBlr4ggMjBs9XxdHobQeGUwC6G30Bm
-	96+1keGrfPFh01xYhKcgJpmiHG+fa1hq8cs2mCTwXAKF7w19sMBfXtl24CAaRFa7wbuc
-	3SZHdqgZqodWUnZrm7jfP3oy8E4UYHpUYvkWQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=Ygr3daxNKnCP3BxTWYskGpb1osFNXjYZKRn8b6RXvVCh33SETadYMR6aSSJwi4Z5Zk
-	TH7xrv1ocetYlM0P70ykKo7XBLruUPzFnXV0XeR/vguxpuphitWu4xwTpdjID6qum54I
-	oMoecqh09wdWCZXAVF/9v/BV5vOKjybrpcxVw=
-Received: by 10.110.68.4 with SMTP id q4mr2101748tia.41.1217007955520;
-	Fri, 25 Jul 2008 10:45:55 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 25 Jul 2008 10:45:55 -0700 (PDT)
-Message-ID: <ca0f59980807251045s13f8f1a6h1bb49b333df30878@mail.gmail.com>
-Date: Sat, 26 Jul 2008 01:45:55 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <200807251319.38699.Chris.Knadle@coredump.us>
+	(envelope-from <Christian.Franke@t-online.de>) id 1KMSE2-00043P-VY
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 14:41:11 -0400
+Received: from fwd25.aul.t-online.de by mailout09.sul.t-online.de with smtp 
+	id 1KMSE0-0003H4-04; Fri, 25 Jul 2008 20:41:08 +0200
+Received: from [10.3.2.2]
+	(TuSAawZE8hnaktJ1H1wVcieQ3RCwguyCvkwzxwOnMGzM4KiTBEMCZX7+63zM38cgVF@[217.235.233.157])
+	by fwd25.aul.t-online.de
+	with esmtp id 1KMSDr-0Q9IMC0; Fri, 25 Jul 2008 20:40:59 +0200
+Message-ID: <488A1E3C.7030108@t-online.de>
+Date: Fri, 25 Jul 2008 20:41:00 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <414717.45608.qm@web31604.mail.mud.yahoo.com>
+	<20080725081827.42534c83@gibibit.com>
+In-Reply-To: <20080725081827.42534c83@gibibit.com>
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980807250938k5632157l1ab12a89d1f74bab@mail.gmail.com>
-	<200807251319.38699.Chris.Knadle@coredump.us>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Misc patches for grub2
+X-ID: TuSAawZE8hnaktJ1H1wVcieQ3RCwguyCvkwzxwOnMGzM4KiTBEMCZX7+63zM38cgVF
+X-TOI-MSGID: 11c5f05b-00c1-4c30-b237-113eaafade17
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: Remove conf/*.mk from svn 
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,24 +48,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Jul 2008 17:46:00 -0000
+X-List-Received-Date: Fri, 25 Jul 2008 18:41:17 -0000
 
-On Sat, Jul 26, 2008 at 1:19 AM, Chris Knadle <Chris.Knadle@coredump.us> wrote:
-> On Friday 25 July 2008, Bean wrote:
->> 4. rename appleloader command to bootcamp
->>
->> The name appleloader may be a little confusing, bootcamp seems to be a
->> better choice.
+Colin D Bennett wrote:
+> On Thu, 24 Jul 2008 22:17:06 -0700 (PDT)
+> Viswesh S <...> wrote:
 >
->   Rather than patching all of the content from appleloader.c to bootcamp.c
-> you may want to consider doing a 'git-mv' to rename the file instead.
+>   
+>> I have modified the conf/common.mk accordingly as shown below.
+>>     
+>
+> GRUB developers,
+>
+> I think we should remove conf/*.mk from the Subversion repository.  If
+> people are going to be developing on GRUB and checking out svn
+> branches, then I think it's fine to require them to have Ruby.  For
+> released tarballs that we expect non-developers to use, we just need to
+> generate the *.mk files and include them in the tarball.
+>
+> What is the benefit of having conf/*.mk files in svn?  They cause lots
+> of merge conflicts: sure, the conflicts are easy to resolve by simply
+> choosing to take one of the revisions, but then that merge really has
+> not meaning, since it won't be in sync with your .rmk file until it's
+> once again regenerated and checked in.
+>
+> Removing the autogenerated .mk files would also eliminate problems new
+> developers like Viswesh and I have encountered -- we won't be tempted
+> to modify a non-versioned file like this.
+>
+>   
 
-Hi,
+I agree, the files generated by ./autogen.sh should be included in 
+tarball, but not in the repo.
+Additional prerequisites (autoconf, ruby) for builds from svn are IMO OK.
 
-Yes, i do use git-mv to rename files, but when i use git-diff to
-generate the patch, it looks like this.
+In my local grub2 git repo, these files are excluded:
+configure
+config.h.in
+stamp-h.in
+conf/*.mk
 
--- 
-Bean
+BTW: autogen.sh should "touch stamp-h.in" to be consistent with the 
+Makefile rule for config.h.in.
+
+Christian
+
 
 
