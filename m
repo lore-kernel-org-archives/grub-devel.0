@@ -1,52 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KMbOF-0003Rt-0t
-	for mharc-grub-devel@gnu.org; Sat, 26 Jul 2008 00:28:19 -0400
+	id 1KMfpv-0008OV-44
+	for mharc-grub-devel@gnu.org; Sat, 26 Jul 2008 05:13:11 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KMbOD-0003Rg-D9
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 00:28:17 -0400
+	id 1KMfpr-0008OL-M3
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 05:13:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KMbOB-0003Qx-ML
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 00:28:17 -0400
-Received: from [199.232.76.173] (port=40009 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KMbOB-0003Qq-Dt
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 00:28:15 -0400
-Received: from ti-out-0910.google.com ([209.85.142.190]:18957)
+	id 1KMfpq-0008Nj-0U
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 05:13:07 -0400
+Received: from [199.232.76.173] (port=53827 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KMfpp-0008NZ-PQ
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 05:13:05 -0400
+Received: from smtp-vbr8.xs4all.nl ([194.109.24.28]:2314)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KMbOB-0006cz-BU
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 00:28:15 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so1655869tia.10
-	for <grub-devel@gnu.org>; Fri, 25 Jul 2008 21:28:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=W1ScFxh5q0ubgMsevS7zeC/CTQtl6FpCK7HbIhZYGKc=;
-	b=pUelhglp2XHJWG/hNFFHGOILpOQ4Alxu4IhVaHO6CWHlvEwkSxvera3QcCbS7vvcjN
-	9vPKT4z33qb/eev4mJJBe2/X9jLujm3CS0aO+/jzrJcQcJ93dRAnMmzUhVeQ4z4dCMph
-	BG4gggXt/58EHRURrlJzH2NTiMKJ/RwRYOB28=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=ve+0feFOaUKutH3EJlJWG3mZ3Xb4FDobQOhtEAsGFdSo0uLlOYz2FH9qbLV90px99o
-	jxwRvGgMFpjYknw5wlqPoCakRjqZglIUMoDZzgqs9MfuLqNavTjUMquWx5HTzVt0OnFw
-	if+t4/DTzibxvhyRkjyYaiOwdpxEZAL1i4YhM=
-Received: by 10.110.92.8 with SMTP id p8mr2737448tib.25.1217046492103;
-	Fri, 25 Jul 2008 21:28:12 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 25 Jul 2008 21:28:12 -0700 (PDT)
-Message-ID: <ca0f59980807252128i2a479332ia725b04b42acb65b@mail.gmail.com>
-Date: Sat, 26 Jul 2008 12:28:12 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080725205339.GH18149@thorin>
+	(envelope-from <mgerards@xs4all.nl>) id 1KMfpp-0004Ko-AW
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 05:13:05 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id m6Q9D1BG010309;
+	Sat, 26 Jul 2008 11:13:01 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <89CD688385DC46C0B8A1049A6C2B14F4@fz> <873am4ju9t.fsf@xs4all.nl>
+	<4BD4DF5CD2064035AC9DF15E29133A2D@fz> <877ibgibqw.fsf@xs4all.nl>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Sat, 26 Jul 2008 11:14:30 +0200
+In-Reply-To: <877ibgibqw.fsf@xs4all.nl> (Marco Gerards's message of "Sun, 20
+	Jul 2008 21:41:59 +0200")
+Message-ID: <87sktxqa6h.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980807250938k5632157l1ab12a89d1f74bab@mail.gmail.com>
-	<20080725205339.GH18149@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Misc patches for grub2
+Content-Type: text/plain; charset=us-ascii
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Cc: 
+Subject: Re: [PATCH] make assumed terminal width on cmd help dynamic
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,25 +47,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Jul 2008 04:28:17 -0000
+X-List-Received-Date: Sat, 26 Jul 2008 09:13:08 -0000
 
-On Sat, Jul 26, 2008 at 4:53 AM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Sat, Jul 26, 2008 at 12:38:59AM +0800, Bean wrote:
->> 4. rename appleloader command to bootcamp
+Marco Gerards <mgerards@xs4all.nl> writes:
+
+>> Felix Zielcke <fzielcke@z-51.de>
 >>
->> The name appleloader may be a little confusing, bootcamp seems to be a
->> better choice.
+>>
+>> 	* commands/help.c: Include <grub/term.h>.
+>> 	(TERM_WIDTH): Removed.  Updated all uses.
 >
-> I'm not sure if this would comply with Apple trademarks.  What does this
-> command do?
+> I would say "Updated all users."  or perhaps even "Updated all
+> callers.".  English is not my native language, hopefully someone can
+> help us out ;-).
 
-Hi,
+If someone else wants to commit this patch, feel free to do so with
+the suggested change for the changelog entry.  Otherwise I will commit
+this patch on monday.
 
-It does the same thing as bootcamp, like loading legacy mbr, cd, etc.
-Also, It doesn't do it by itself, it calls a special efi image
-provided by the apple firmware.
+--
+Marco
 
--- 
-Bean
 
 
