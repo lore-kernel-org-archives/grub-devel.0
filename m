@@ -1,40 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KMfpv-0008OV-44
-	for mharc-grub-devel@gnu.org; Sat, 26 Jul 2008 05:13:11 -0400
+	id 1KMjH0-0004fv-Fu
+	for mharc-grub-devel@gnu.org; Sat, 26 Jul 2008 08:53:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KMfpr-0008OL-M3
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 05:13:07 -0400
+	id 1KMjGy-0004ek-JH
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 08:53:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KMfpq-0008Nj-0U
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 05:13:07 -0400
-Received: from [199.232.76.173] (port=53827 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KMfpp-0008NZ-PQ
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 05:13:05 -0400
-Received: from smtp-vbr8.xs4all.nl ([194.109.24.28]:2314)
+	id 1KMjGw-0004at-51
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 08:53:20 -0400
+Received: from [199.232.76.173] (port=34877 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KMjGv-0004aj-TG
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 08:53:17 -0400
+Received: from mailout11.t-online.de ([194.25.134.85]:56254)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KMfpp-0004Ko-AW
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 05:13:05 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id m6Q9D1BG010309;
-	Sat, 26 Jul 2008 11:13:01 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <89CD688385DC46C0B8A1049A6C2B14F4@fz> <873am4ju9t.fsf@xs4all.nl>
-	<4BD4DF5CD2064035AC9DF15E29133A2D@fz> <877ibgibqw.fsf@xs4all.nl>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Sat, 26 Jul 2008 11:14:30 +0200
-In-Reply-To: <877ibgibqw.fsf@xs4all.nl> (Marco Gerards's message of "Sun, 20
-	Jul 2008 21:41:59 +0200")
-Message-ID: <87sktxqa6h.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <Christian.Franke@t-online.de>) id 1KMjGv-0000AN-9Q
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 08:53:17 -0400
+Received: from fwd30.aul.t-online.de by mailout11.sul.t-online.de with smtp 
+	id 1KMjGs-0005qO-00; Sat, 26 Jul 2008 14:53:14 +0200
+Received: from [10.3.2.2]
+	(V+ROZyZa8hL8qHJJQMb8t5IVkWZC5BaBD7gTiCsmtZZvDOwFCUEPBJCO2jheWBFgej@[217.235.233.234])
+	by fwd30.aul.t-online.de
+	with esmtp id 1KMjGn-0mxnw80; Sat, 26 Jul 2008 14:53:09 +0200
+Message-ID: <488B1E37.5000101@t-online.de>
+Date: Sat, 26 Jul 2008 14:53:11 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Cc: 
-Subject: Re: [PATCH] make assumed terminal width on cmd help dynamic
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4888E3C5.9090707@t-online.de> <20080725204016.GD18149@thorin>
+In-Reply-To: <20080725204016.GD18149@thorin>
+Content-Type: multipart/mixed; boundary="------------030701010309020404080706"
+X-ID: V+ROZyZa8hL8qHJJQMb8t5IVkWZC5BaBD7gTiCsmtZZvDOwFCUEPBJCO2jheWBFgej
+X-TOI-MSGID: 5e4c9ceb-348f-44d3-930b-000aff69cce1
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] update-grub for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,26 +46,182 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Jul 2008 09:13:08 -0000
+X-List-Received-Date: Sat, 26 Jul 2008 12:53:20 -0000
 
-Marco Gerards <mgerards@xs4all.nl> writes:
+This is a multi-part message in MIME format.
+--------------030701010309020404080706
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
->> Felix Zielcke <fzielcke@z-51.de>
->>
->>
->> 	* commands/help.c: Include <grub/term.h>.
->> 	(TERM_WIDTH): Removed.  Updated all uses.
+Robert Millan wrote:
+> On Thu, Jul 24, 2008 at 10:19:17PM +0200, Christian Franke wrote:
+>   
+>> +  case "`uname 2>/dev/null`" in
+>> +    CYGWIN*)
+>>     
 >
-> I would say "Updated all users."  or perhaps even "Updated all
-> callers.".  English is not my native language, hopefully someone can
-> help us out ;-).
+> Could this be done at build time instead? (when generating update-grub
+> from update-grub.in)
+>
+>   
 
-If someone else wants to commit this patch, feel free to do so with
-the suggested change for the changelog entry.  Otherwise I will commit
-this patch on monday.
+Yes, of course. Some alternatives:
 
---
-Marco
+1.)
+The method used by AM_CONDITIONAL from GNU automake is simple and works 
+with config.status without any extra 'shell preprocessor'.
 
+Looks ugly, but may be OK if there are only few changes. See attached 
+patch for a working example.
+
+
+2.)
+Use some shell-preprocessor. A primitive version can be configured by 
+above method:
+
+update-grub.in:
+@ifdef CYGWIN
+...
+@else CYGWIN
+...
+@endif CYGWIN
+
+shellpp.sh.in:
+@CYGWIN_TRUE@  sed '/^@if CYGWIN/,/^@else CYGWIN/d;/^@endif CYGWIN/d'
+@CYGWIN_FALSE@ sed '/^@if CYGWIN/d;/^@else CYGWIN/,/^@endif CYGWIN/d'
+
+
+
+3.)
+Move platform specific code to functions in update-grub_lib, e.g. 
+'check_user_root()' in this case.
+
+Let 'update-grub_lib' include optional platform specific scripts (e.g. 
+'update-grub-_lib-i386-pc-cygwin'). The existence of the script can be 
+checked by configure. This script can then replace the default 
+implementations if necessary:
+
+Example:
+
+update-grub.in:
+
+check_user_root || exit 1
+
+
+update-grub-lib.in:
+
+check_user_root()
+{
+... default implementation, test EUID==0
+}
+
+platform_lib=@platform_lib@
+test -z "${platform_lib}" || . "${libdir}/${platform_lib}"
+
+
+update-grub-_lib-i386-pc-cygwin:
+
+check_user_root()
+{
+... Cygwin specific implementation ...
+}
+
+
+Any method would also help to implement 
+'make_system_path_relative_to_its_root()' without the need for 
+'grub-probe -t prefix'.
+
+Christian
+
+
+--------------030701010309020404080706
+Content-Type: text/x-diff;
+ name="grub2-update-Cygwin-2.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="grub2-update-Cygwin-2.patch"
+
+diff --git a/aclocal.m4 b/aclocal.m4
+index ee6c4db..8c44678 100644
+--- a/aclocal.m4
++++ b/aclocal.m4
+@@ -414,3 +414,17 @@ else
+   AC_MSG_RESULT([no])
+ [fi]
+ ])
++
++dnl Set conditional for target dependend sections in scripts.
++dnl Similar to AM_CONDITIONAL from GNU automake.
++AC_DEFUN([grub_CONDITIONAL],[
++AC_SUBST([$1_TRUE])
++AC_SUBST([$1_FALSE])
++if $2 ; then
++  $1_TRUE=
++  $1_FALSE="#"
++else
++  $1_TRUE="#"
++  $1_FALSE=
++fi
++])
+diff --git a/configure.ac b/configure.ac
+index 7a5938a..def656d 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -351,6 +351,9 @@ CPPFLAGS="$tmp_CPPFLAGS"
+ LDFLAGS="$tmp_LDFLAGS"
+ LIBS="$tmp_LIBS"
+ 
++# Set conditionals for target dependend sections in scripts.
++grub_CONDITIONAL(CYGWIN, [test "$target_os" = cygwin])
++
+ #
+ # Check for options.
+ #
+diff --git a/util/update-grub.in b/util/update-grub.in
+index c78444e..55aab75 100644
+--- a/util/update-grub.in
++++ b/util/update-grub.in
+@@ -73,8 +73,21 @@ if [ "x$EUID" = "x" ] ; then
+ fi
+ 
+ if [ "$EUID" != 0 ] ; then
+-  echo "$0: You must run this as root" >&2
+-  exit 1
++@CYGWIN_TRUE@  # Begin Cygwin specific.
++@CYGWIN_TRUE@  # Assume root if member of admin group.
++@CYGWIN_TRUE@  root=f
++@CYGWIN_TRUE@  for g in `id -G 2>/dev/null` ; do
++@CYGWIN_TRUE@    case $g in
++@CYGWIN_TRUE@      0|544) root=t ;;
++@CYGWIN_TRUE@    esac
++@CYGWIN_TRUE@  done
++@CYGWIN_TRUE@  if [ $root != t ] ; then
++@CYGWIN_TRUE@    echo "$0: You must have admin rights to run this" >&2
++@CYGWIN_TRUE@    exit 1
++@CYGWIN_TRUE@  fi
++@CYGWIN_TRUE@  # End Cygwin specific.
++@CYGWIN_FALSE@  echo "$0: You must run this as root" >&2
++@CYGWIN_FALSE@  exit 1
+ fi
+ 
+ set $grub_mkdevicemap dummy
+@@ -154,6 +167,7 @@ export GRUB_DEVICE GRUB_DEVICE_UUID GRUB_DEVICE_BOOT GRUB_DEVICE_BOOT_UUID GRUB_
+ # These are optional, user-defined variables.
+ export GRUB_DEFAULT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID
+ 
++rm -f ${grub_cfg}.new
+ exec > ${grub_cfg}.new
+ 
+ # Allow this to fail, since /boot/grub/ might need to be fatfs to support some
+@@ -187,6 +201,6 @@ for i in ${update_grub_dir}/* ; do
+ done
+ 
+ # none of the children aborted with error, install the new grub.cfg
+-mv ${grub_cfg}.new ${grub_cfg}
++mv -f ${grub_cfg}.new ${grub_cfg}
+ 
+ echo "done" >&2
+
+--------------030701010309020404080706--
 
 
