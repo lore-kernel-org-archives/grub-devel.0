@@ -1,44 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KMYHL-0001Di-JH
-	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2008 21:08:59 -0400
+	id 1KMbJf-00022R-0D
+	for mharc-grub-devel@gnu.org; Sat, 26 Jul 2008 00:23:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KMYHK-0001D3-8A
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 21:08:58 -0400
+	id 1KMbJd-000228-0t
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 00:23:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KMYHH-0001BZ-Qw
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 21:08:57 -0400
-Received: from [199.232.76.173] (port=50049 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KMYHH-0001B5-Au
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 21:08:55 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:60491)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KMYHH-0000Mf-2j
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 21:08:55 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 25 Jul 2008 21:08:57 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 4AD00618F22
-	for <grub-devel@gnu.org>; Fri, 25 Jul 2008 21:08:53 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080725221050.GA31179@thorin>
-References: <20080722133416.GB5524@archvile>
-	<20080722095021.p15u40gtyc88csco-cebfxv@webmail.spamcop.net>
-	<3FA357AE49694559941A663191155DE2@fz>
-	<5A50C2D990914B3F8A73A02D520E8DED@fz>
-	<1216918145.22586.14.camel@dv> <20080725210840.GA19505@thorin>
-	<1217022420.3957.3.camel@dv>  <20080725221050.GA31179@thorin>
-Content-Type: text/plain
-Date: Fri, 25 Jul 2008 21:08:52 -0400
-Message-Id: <1217034532.6376.13.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+	id 1KMbJa-00021D-NK
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 00:23:31 -0400
+Received: from [199.232.76.173] (port=60119 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KMbJa-000214-G0
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 00:23:30 -0400
+Received: from ti-out-0910.google.com ([209.85.142.187]:18687)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KMbJa-00066Q-0e
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 00:23:30 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so1655148tia.10
+	for <grub-devel@gnu.org>; Fri, 25 Jul 2008 21:23:24 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=i9iGoyi/ZlynXaoo/CDzmh8bEr55HP3vcgRImPfKsCg=;
+	b=ZGWZt23lkQyYDTzbwfjPLp5qKkDCsz9LBQ4IxFnSH9qNk33rGPW3vgBXw/7qZmNuQG
+	KTz6HRsq3O1tZirmvq6fUCml4I8026LRZ89scoWQINb790ufPC9jkfattRXZINnvUQH6
+	RmTBzva/OHGO31AcV6gnvVGJo8fK+CKlfOwhA=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=gek1gMKOCDKzfaLE7T3HExbbC+yq8vgNuGc5c1s0t/UzsZu3ODtqessjPRdXIEeWb6
+	qwKBqgHOEimWrjiU3QO2W9xIXWCPHB7cumBlcmceevgxxkcR8Si3Rw/t153PCZfbgHZk
+	qLe6C7sB2kBldO6/p4s4I1KdnextupG6ADZcs=
+Received: by 10.110.57.6 with SMTP id f6mr2721801tia.38.1217046204233;
+	Fri, 25 Jul 2008 21:23:24 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Fri, 25 Jul 2008 21:23:24 -0700 (PDT)
+Message-ID: <ca0f59980807252123n3e4d4ff7y18eeeb26cba5160d@mail.gmail.com>
+Date: Sat, 26 Jul 2008 12:23:24 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080725205123.GG18149@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] use UUIDs for cross-disk installs (Re: Issue with boot
-	!= root and chainloading)
+Content-Disposition: inline
+References: <ca0f59980807250028r1a1f7632ka14f3a21481092f2@mail.gmail.com>
+	<20080725205123.GG18149@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] Ignore case when opening files in FAT
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -51,30 +59,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Jul 2008 01:08:58 -0000
+X-List-Received-Date: Sat, 26 Jul 2008 04:23:33 -0000
 
-On Sat, 2008-07-26 at 00:10 +0200, Robert Millan wrote:
+On Sat, Jul 26, 2008 at 4:51 AM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Fri, Jul 25, 2008 at 03:28:45PM +0800, Bean wrote:
+>> Hi,
+>>
+>> As FAT is basically a case insensitive file system, we should ignore
+>> case when opening files.
+>
+> I don't agree with this.  FAT itself just stores names in ASCII, which
+> provides both cases.  It's up to the reader whether to be case sensitive
+> or not (btw I recall this was discussed before).
+>
+> IMHO, case unsensitivity is a bug.  It's only included in EFI for legacy
+> reasons.
 
-> See attached patch.  I'm afraid it doesn't make kernel smaller as promised;
-> I expected to get rid of make_install_device() in kernel, but later noticed
-> that this is still needed for non-cross installs.
+We also need to consider scripts, like update-grub. It retrieve
+pathname using host os. We need to be sure grub can read those
+pathname. Our fat driver uses the same scheme as linux, which convert
+all uppercase name to lowercase, but it doesn't match windows, which
+preserves them.
 
-I like your patch.  We should try to move more logic to scripts.
+Also, what's the drawback of this ? The linux drive also does the
+same, it lists files using lowercase, but you can open files in any
+case.
 
-As for single drive installs, we could also encode the prefix in the
-text form, like "(hd0,5)/boot/grub" and obsolete the numerical partition
-data.  That would make make_install_device() unnecessary.
+>
+>> For example, normally efi image would be placed in EFI/grub directory.
+>> After startup, the prefix would be set to something like
+>> (hd0,1)/EFI/grub/. But inside grub, it convert pathname to lowercase,
+>> EFI would become efi, so grub can't open it anymore.
+>
+> If the problem is that GRUB converts pathnames to lowercase, why not drop
+> that conversion and let filenames be of any case?
 
-The only problem is that we should avoid hardcoding the drive.  We need
-a notation for partitions on the boot or the current drive, perhaps by
-removing the drive name e.g. "(,5)/boot/grub"
-
-We could also use UUID for single-drive installs and fallback to the
-partition prefix only if UUID is unsupported or the user requests not to
-use UUID.  Then it won't be a big deal if we hardcode the drive.
+FAT can have long filename, which preserve case. The problem is when
+long filename is not used, in that case, it store them in 8.3 format,
+which uses all uppercase.
 
 -- 
-Regards,
-Pavel Roskin
+Bean
 
 
