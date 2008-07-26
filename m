@@ -1,46 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KMXJW-0000Vc-IX
-	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2008 20:07:10 -0400
+	id 1KMXbz-00007s-M8
+	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2008 20:26:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KMXJU-0000UK-G3
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:07:08 -0400
+	id 1KMXbx-00007n-F2
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:26:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KMXJS-0000SQ-AH
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:07:08 -0400
-Received: from [199.232.76.173] (port=33237 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KMXJS-0000SF-1B
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:07:06 -0400
-Received: from aybabtu.com ([69.60.117.155]:54713)
+	id 1KMXbu-00006P-Ub
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:26:12 -0400
+Received: from [199.232.76.173] (port=51228 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KMXbu-00006H-LS
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:26:10 -0400
+Received: from lethe.ofobscurity.com ([64.85.165.57]:33111)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KMXJR-0002Lc-Nc
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:07:05 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1KMXDE-0005vt-FF; Sat, 26 Jul 2008 02:00:40 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1KMXIY-0007c8-63; Sat, 26 Jul 2008 02:06:10 +0200
-Date: Sat, 26 Jul 2008 02:06:10 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: Chris Knadle <Chris.Knadle@coredump.us>
-Message-ID: <20080726000610.GA29219@thorin>
+	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
+	id 1KMXbu-00042W-ES
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:26:10 -0400
+Received: from user-160u3tu.cable.mindspring.com ([76.15.15.190]
+	helo=anan7.local) by lethe.ofobscurity.com with esmtpsa
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <Chris.Knadle@coredump.us>)
+	id 1KMXbk-0001Lv-E3; Fri, 25 Jul 2008 20:26:00 -0400
+From: Chris Knadle <Chris.Knadle@coredump.us>
+Organization: CoreDump.us
+To: Robert Millan <rmh@aybabtu.com>
+Date: Fri, 25 Jul 2008 20:25:37 -0400
+User-Agent: KMail/1.9.9
 References: <0DFB020F860A4320BA3DE2814B0CE305@fz>
-	<200807220210.20507.Chris.Knadle@coredump.us>
-	<20080725201516.GA17686@thorin>
 	<200807251936.25684.Chris.Knadle@coredump.us>
+	<20080726000610.GA29219@thorin>
+In-Reply-To: <20080726000610.GA29219@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <200807251936.25684.Chris.Knadle@coredump.us>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+Message-Id: <200807252025.37518.Chris.Knadle@coredump.us>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Cc: 475718@bugs.debian.org, grub-devel@gnu.org,
 	Felix Zielcke <fzielcke@z-51.de>
 Subject: Re: Bug#475718: Bug #475718 grub gets confused by hybrid apple/pc
@@ -57,31 +52,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Jul 2008 00:07:08 -0000
+X-List-Received-Date: Sat, 26 Jul 2008 00:26:14 -0000
 
-On Fri, Jul 25, 2008 at 07:36:25PM -0400, Chris Knadle wrote:
-> 
->    If you ask me, I think this unfortunately looks like a complex detection 
-> problem -- which I think is eventually going to start with a *successful* 
-> detection of the Apple partition (because Apple + PC partitions can 
-> co-exist), followed by somehow *rejecting* that based on not finding any 
-> Apple HFS+ partitions (avoiding scanning partition 0), re-detecting partmaps 
-> (avoiding the failed Apple detection), and then going from there.  :-/  I've 
-> been thinking about that problem.  No matter how I look at this issue, it's 
-> messy.
+On Friday 25 July 2008, Robert Millan wrote:
+> On Fri, Jul 25, 2008 at 07:36:25PM -0400, Chris Knadle wrote:
+> >    If you ask me, I think this unfortunately looks like a complex
+> > detection problem -- which I think is eventually going to start with a
+> > *successful* detection of the Apple partition (because Apple + PC
+> > partitions can co-exist), followed by somehow *rejecting* that based on
+> > not finding any Apple HFS+ partitions (avoiding scanning partition 0),
+> > re-detecting partmaps (avoiding the failed Apple detection), and then
+> > going from there.  :-/  I've been thinking about that problem.  No matter
+> > how I look at this issue, it's messy.
+>
+> It can't be so complicated;  your layout is properly detected on Linux,
+> isn't it?
 
-It can't be so complicated;  your layout is properly detected on Linux, isn't
-it?
+   Ah.  Yes I suppose that's true, and it gives me a thought -- I suspect it 
+may be due to the Linux kernel being built on the PC architecture.  I *think* 
+all of the Apple boxes that run a PC architecture use EFI and the GPT 
+partition scheme rather than the Apple one -- so it might be possible to 
+simply not include Apple detection based on a decision at compile time.  And 
+that's likely to be much easier to code.
 
-Maybe we just need to give preference to MSDOS partitions.
+> Maybe we just need to give preference to MSDOS partitions.
 
-Btw, adding grub-devel to CC.  Let's try to have discussions in upstream list..
+   Hmm.  If we do that, will that avoid the problem if the hybrid disk is in 
+an Apple?  [I haven't tested it.]
+
+> Btw, adding grub-devel to CC.  Let's try to have discussions in upstream
+> list..
+
+   Sounds good to me.
+
+   -- Chris
 
 -- 
-Robert Millan
 
-<GPLv2> I know my rights; I want my phone call!
-<DRM> What good is a phone call… if you are unable to speak?
-(as seen on /.)
+Chris Knadle
+Chris.Knadle@coredump.us
 
 
