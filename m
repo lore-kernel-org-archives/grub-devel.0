@@ -1,45 +1,44 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KMXbz-00007s-M8
-	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2008 20:26:15 -0400
+	id 1KMYHL-0001Di-JH
+	for mharc-grub-devel@gnu.org; Fri, 25 Jul 2008 21:08:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KMXbx-00007n-F2
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:26:13 -0400
+	id 1KMYHK-0001D3-8A
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 21:08:58 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KMXbu-00006P-Ub
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:26:12 -0400
-Received: from [199.232.76.173] (port=51228 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KMXbu-00006H-LS
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:26:10 -0400
-Received: from lethe.ofobscurity.com ([64.85.165.57]:33111)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
-	id 1KMXbu-00042W-ES
-	for grub-devel@gnu.org; Fri, 25 Jul 2008 20:26:10 -0400
-Received: from user-160u3tu.cable.mindspring.com ([76.15.15.190]
-	helo=anan7.local) by lethe.ofobscurity.com with esmtpsa
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <Chris.Knadle@coredump.us>)
-	id 1KMXbk-0001Lv-E3; Fri, 25 Jul 2008 20:26:00 -0400
-From: Chris Knadle <Chris.Knadle@coredump.us>
-Organization: CoreDump.us
-To: Robert Millan <rmh@aybabtu.com>
-Date: Fri, 25 Jul 2008 20:25:37 -0400
-User-Agent: KMail/1.9.9
-References: <0DFB020F860A4320BA3DE2814B0CE305@fz>
-	<200807251936.25684.Chris.Knadle@coredump.us>
-	<20080726000610.GA29219@thorin>
-In-Reply-To: <20080726000610.GA29219@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="utf-8"
+	id 1KMYHH-0001BZ-Qw
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 21:08:57 -0400
+Received: from [199.232.76.173] (port=50049 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KMYHH-0001B5-Au
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 21:08:55 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:60491)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KMYHH-0000Mf-2j
+	for grub-devel@gnu.org; Fri, 25 Jul 2008 21:08:55 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 25 Jul 2008 21:08:57 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 4AD00618F22
+	for <grub-devel@gnu.org>; Fri, 25 Jul 2008 21:08:53 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <20080725221050.GA31179@thorin>
+References: <20080722133416.GB5524@archvile>
+	<20080722095021.p15u40gtyc88csco-cebfxv@webmail.spamcop.net>
+	<3FA357AE49694559941A663191155DE2@fz>
+	<5A50C2D990914B3F8A73A02D520E8DED@fz>
+	<1216918145.22586.14.camel@dv> <20080725210840.GA19505@thorin>
+	<1217022420.3957.3.camel@dv>  <20080725221050.GA31179@thorin>
+Content-Type: text/plain
+Date: Fri, 25 Jul 2008 21:08:52 -0400
+Message-Id: <1217034532.6376.13.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <200807252025.37518.Chris.Knadle@coredump.us>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Cc: 475718@bugs.debian.org, grub-devel@gnu.org,
-	Felix Zielcke <fzielcke@z-51.de>
-Subject: Re: Bug#475718: Bug #475718 grub gets confused by hybrid apple/pc
-	partmap
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] use UUIDs for cross-disk installs (Re: Issue with boot
+	!= root and chainloading)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -52,44 +51,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Jul 2008 00:26:14 -0000
+X-List-Received-Date: Sat, 26 Jul 2008 01:08:58 -0000
 
-On Friday 25 July 2008, Robert Millan wrote:
-> On Fri, Jul 25, 2008 at 07:36:25PM -0400, Chris Knadle wrote:
-> >    If you ask me, I think this unfortunately looks like a complex
-> > detection problem -- which I think is eventually going to start with a
-> > *successful* detection of the Apple partition (because Apple + PC
-> > partitions can co-exist), followed by somehow *rejecting* that based on
-> > not finding any Apple HFS+ partitions (avoiding scanning partition 0),
-> > re-detecting partmaps (avoiding the failed Apple detection), and then
-> > going from there.  :-/  I've been thinking about that problem.  No matter
-> > how I look at this issue, it's messy.
->
-> It can't be so complicated;  your layout is properly detected on Linux,
-> isn't it?
+On Sat, 2008-07-26 at 00:10 +0200, Robert Millan wrote:
 
-   Ah.  Yes I suppose that's true, and it gives me a thought -- I suspect it 
-may be due to the Linux kernel being built on the PC architecture.  I *think* 
-all of the Apple boxes that run a PC architecture use EFI and the GPT 
-partition scheme rather than the Apple one -- so it might be possible to 
-simply not include Apple detection based on a decision at compile time.  And 
-that's likely to be much easier to code.
+> See attached patch.  I'm afraid it doesn't make kernel smaller as promised;
+> I expected to get rid of make_install_device() in kernel, but later noticed
+> that this is still needed for non-cross installs.
 
-> Maybe we just need to give preference to MSDOS partitions.
+I like your patch.  We should try to move more logic to scripts.
 
-   Hmm.  If we do that, will that avoid the problem if the hybrid disk is in 
-an Apple?  [I haven't tested it.]
+As for single drive installs, we could also encode the prefix in the
+text form, like "(hd0,5)/boot/grub" and obsolete the numerical partition
+data.  That would make make_install_device() unnecessary.
 
-> Btw, adding grub-devel to CC.  Let's try to have discussions in upstream
-> list..
+The only problem is that we should avoid hardcoding the drive.  We need
+a notation for partitions on the boot or the current drive, perhaps by
+removing the drive name e.g. "(,5)/boot/grub"
 
-   Sounds good to me.
-
-   -- Chris
+We could also use UUID for single-drive installs and fallback to the
+partition prefix only if UUID is unsupported or the user requests not to
+use UUID.  Then it won't be a big deal if we hardcode the drive.
 
 -- 
-
-Chris Knadle
-Chris.Knadle@coredump.us
+Regards,
+Pavel Roskin
 
 
