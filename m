@@ -1,57 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KMoHs-0006PU-0P
-	for mharc-grub-devel@gnu.org; Sat, 26 Jul 2008 14:14:36 -0400
+	id 1KMvUp-0001EC-I6
+	for mharc-grub-devel@gnu.org; Sat, 26 Jul 2008 21:56:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KMoHp-0006Nl-0p
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 14:14:33 -0400
+	id 1KMvUo-0001Ch-1v
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 21:56:26 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KMoHo-0006MF-1c
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 14:14:32 -0400
-Received: from [199.232.76.173] (port=39838 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KMoHn-0006M0-OE
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 14:14:31 -0400
-Received: from po-out-1718.google.com ([72.14.252.158]:43101)
+	id 1KMvUl-0001Ao-8r
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 21:56:25 -0400
+Received: from [199.232.76.173] (port=48587 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KMvUl-0001Ak-57
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 21:56:23 -0400
+Received: from wf-out-1314.google.com ([209.85.200.173]:16089)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KMoHn-0000MD-FD
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 14:14:31 -0400
-Received: by po-out-1718.google.com with SMTP id c31so7723731poi.1
-	for <grub-devel@gnu.org>; Sat, 26 Jul 2008 11:14:29 -0700 (PDT)
+	(envelope-from <dan.callahan@gmail.com>) id 1KMvUk-0007ns-Li
+	for grub-devel@gnu.org; Sat, 26 Jul 2008 21:56:23 -0400
+Received: by wf-out-1314.google.com with SMTP id 28so3265756wfc.24
+	for <grub-devel@gnu.org>; Sat, 26 Jul 2008 18:56:14 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=yaZFJ0Plvnx55HikR7xJ4ZvFsw11E2ctOiDJRoyqUF0=;
-	b=AfQBdJEuxUEUtDLhNjIH2XjhZ48LifqRx/QTC3v/YjdqAmPb6TSDAxLcOqWcU/k4cp
-	RtVGIkIEc1OkE+urJhBUMtjzo+FX7056Bk59a8/QGlM6eh+qUUtMRM665r5u9AETZdEj
-	Vg5xj7jn1uh+qm/ly7xwiC+yFz0fBchGajaP4=
+	:subject:mime-version:content-type:content-transfer-encoding
+	:content-disposition;
+	bh=ld8jo0AC+MKlyYenwUYGnmAHR+nyrucmr8YzAObKsbE=;
+	b=K07X9gww6cpvQxUXJAXupZoyxdMWay1+02vOSIQ6IMnfe/Rb+YUUP3G39S5Xb//Djm
+	Oasn6ByeIOaNnNjZIJdCGb7C4mQg2U+nuS3NvX7wcj83n5EexagyRbuId3gBh5xHoinl
+	C6mhzCVpbFQJ0Ky8Fm0MYRDJzYa9WRBA6Vg+c=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=GJLVZj7Xooi76XadnjK3bOJg1nWiBvWPX8yWQ4eyNtlViAeWdVkOTzqvZCwkwpdbIh
-	zhHfOlaTO90P+0/IJmtfmW4cx9ylReop89Ol3BjDfDWvE2hloSVWJEmQUUAXHLweaEBO
-	4hBr0Dlcb5P0zqybQm7W4oVe5OSF6LjoBu7gc=
-Received: by 10.110.43.20 with SMTP id q20mr3506499tiq.14.1217096068694;
-	Sat, 26 Jul 2008 11:14:28 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Sat, 26 Jul 2008 11:14:28 -0700 (PDT)
-Message-ID: <ca0f59980807261114sd202457nc11fe359165b4d7@mail.gmail.com>
-Date: Sun, 27 Jul 2008 02:14:28 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080726103251.686ea0ae@gibibit.com>
+	h=message-id:date:from:to:subject:mime-version:content-type
+	:content-transfer-encoding:content-disposition;
+	b=UXt06ntrQdjsM1fyRq1/c06LSQ4rTgQe75iaS6zaNLlAReWZGd8S5WnltPwaVTYrgU
+	wv1S/dYKLWyb9SQvQwqQJmESKUsWY8jak/cwlQNFUsnQg6ETsjy1jaSyIEIcI2wDR8o2
+	8yjYYC1g9wUIffM7GpYn9+w71oGEG+kFOhw2Y=
+Received: by 10.142.148.10 with SMTP id v10mr1082422wfd.303.1217123774103;
+	Sat, 26 Jul 2008 18:56:14 -0700 (PDT)
+Received: by 10.143.49.7 with HTTP; Sat, 26 Jul 2008 18:56:14 -0700 (PDT)
+Message-ID: <8d4ac6e00807261856p516c884eldb3ca1c1cda3b37b@mail.gmail.com>
+Date: Sat, 26 Jul 2008 20:56:14 -0500
+From: "Dan Callahan" <dan.callahan@gmail.com>
+To: grub-devel@gnu.org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 Content-Disposition: inline
-References: <20080722084347.53863920@gibibit.com> <1216752511.5029.4.camel@dv>
-	<20080722120632.7aa611ce@gibibit.com>
-	<ca0f59980807221905j5b7d9e2blec3b0bc473420667@mail.gmail.com>
-	<20080723073332.66008014@gibibit.com>
-	<20080723075603.4e28906c@gibibit.com>
-	<ca0f59980807240251m7c05e9ddtb03ca3defc8021d8@mail.gmail.com>
-	<20080726103251.686ea0ae@gibibit.com>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] File readahead buffering
+Subject: "Out of Partition" error on XFS still occuring
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,29 +55,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 Jul 2008 18:14:33 -0000
+X-List-Received-Date: Sun, 27 Jul 2008 01:56:26 -0000
 
-On Sun, Jul 27, 2008 at 1:32 AM, Colin D Bennett <colin@gibibit.com> wrote:
-> Hi Bean,
->
-> Thanks for the PNG fix!  I tested it and it fixes the problem.  8-)
-> I am now using PNG files in my testing and they are working great.
->
-> I'm also using my file I/O buffering patch and it helps performance
-> massively when loading images.  I hope that in using the file
-> buffering patch myself I can find any potential problems with it.
->
-> Regards,
-> Colin
->
+Hi, I seem to be able to recreate the xfs "out of partition" error
+using Debian's most recent grub-pc release, 1.96+20080724-2.
 
-Hi,
+This bug is being tracked at
+http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D436943 , and was
+first reported one year ago. A patch from Niels B=F6hm last month was
+thought to resolve it, but I'm still seeing the issue.
 
-Actually, you can solve this by reading trunks at at time. For
-example, you can write a wrapper for grub_file_read that prefetch 8192
-bytes.
+A dd copy of the offending filesystem is available at
+http://neoflux.net/tmp/xfs-boot.tar.gz (8.9 MB compressed, 243 MB
+uncompressed, link should remain active through August.)
 
--- 
-Bean
+Mounted as a loopback device in grub-emu, ls (device) detects that it
+is xfs, but ls (device)/ and ls (device)/grub fail with the out of
+partition error.
+
+Thanks,
+-Dan
 
 
