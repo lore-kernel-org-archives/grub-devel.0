@@ -1,38 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KN8We-0007Ih-PW
-	for mharc-grub-devel@gnu.org; Sun, 27 Jul 2008 11:51:12 -0400
+	id 1KN98c-0008QH-0c
+	for mharc-grub-devel@gnu.org; Sun, 27 Jul 2008 12:30:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KN8Wd-0007Ia-3Q
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 11:51:11 -0400
+	id 1KN98Z-0008Q5-Hj
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 12:30:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KN8Wb-0007IC-Cc
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 11:51:10 -0400
-Received: from [199.232.76.173] (port=51648 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KN8Wb-0007I2-5H
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 11:51:09 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:54768)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KN8Wa-0000lu-Jc
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 11:51:08 -0400
-Received: from [85.180.36.210] (e180036210.adsl.alicedsl.de [85.180.36.210])
-	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
-	id 0ML31I-1KN8WO0fVJ-0000bR; Sun, 27 Jul 2008 17:50:56 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KN98Y-0008Pt-4R
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 12:30:23 -0400
+Received: from [199.232.76.173] (port=49296 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KN98X-0008Pq-UJ
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 12:30:21 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:25507)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KN98X-00073M-AI
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 12:30:21 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 27 Jul 2008 12:30:19 -0400
+Received: from [192.168.1.225] (pool-71-185-138-248.phlapa.east.verizon.net
+	[71.185.138.248])
+	by relay.cesmail.net (Postfix) with ESMTP id 1A4F9618F22
+	for <grub-devel@gnu.org>; Sun, 27 Jul 2008 12:30:19 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080727130345.GA13448@thorin>
-References: <89CD688385DC46C0B8A1049A6C2B14F4@fz> <873am4ju9t.fsf@xs4all.nl>
-	<4BD4DF5CD2064035AC9DF15E29133A2D@fz> <877ibgibqw.fsf@xs4all.nl>
-	<87sktxqa6h.fsf@xs4all.nl>  <20080727130345.GA13448@thorin>
-Content-Type: multipart/mixed; boundary="=-fdffJSqYSC8mZERr9Wnj"
-Date: Sun, 27 Jul 2008 17:50:56 +0200
-Message-Id: <1217173856.15683.7.camel@fz-deb.local>
+In-Reply-To: <20080727121914.GA11242@thorin>
+References: <20080722133416.GB5524@archvile>
+	<20080722095021.p15u40gtyc88csco-cebfxv@webmail.spamcop.net>
+	<3FA357AE49694559941A663191155DE2@fz>
+	<5A50C2D990914B3F8A73A02D520E8DED@fz>
+	<1216918145.22586.14.camel@dv> <20080725210840.GA19505@thorin>
+	<1217022420.3957.3.camel@dv> <20080725221050.GA31179@thorin>
+	<1217034532.6376.13.camel@dv>  <20080727121914.GA11242@thorin>
+Content-Type: text/plain
+Date: Sun, 27 Jul 2008 12:29:43 -0400
+Message-Id: <1217176183.4029.20.camel@ct>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX19ESA0o7YBrU1w8i+SKEadDCnESSdA20Hva8fD
-	wBdMKe+2mGLwHEQA6huWUat1AoaoFCcZQIaz2/DkdVuMYRlPc0
-	kOlDPs/RHkm/IsthLY+8dbDIvHNvDxF
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] make assumed terminal width on cmd help dynamic
+X-Mailer: Evolution 2.23.4 (2.23.4-3.fc10) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] use UUIDs for cross-disk installs (Re: Issue with boot
+ != root and chainloading)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,59 +52,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jul 2008 15:51:11 -0000
+X-List-Received-Date: Sun, 27 Jul 2008 16:30:24 -0000
 
+On Sun, 2008-07-27 at 14:19 +0200, Robert Millan wrote:
 
---=-fdffJSqYSC8mZERr9Wnj
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Am Sonntag, den 27.07.2008, 15:03 +0200 schrieb Robert Millan:
-> Done.
+> > We could also use UUID for single-drive installs and fallback to the
+> > partition prefix only if UUID is unsupported or the user requests not to
+> > use UUID.  Then it won't be a big deal if we hardcode the drive.
 > 
+> Based on the rest of your mail I assume the goal you're pursuing here is
+> deleting make_install_device().  The problem I see is that if you fallback
+> when UUIDs are unsupported, you still need to have the code to handle the
+> fallback case, even if it's rarely used.
 
-Ok, the patch I sent you attached offlist, because the one I posted
-inline here onlist didn't work for you, had a missing #include
-"grub/term.h"
-Attached is a patch for it.
+You are right, I'm thinking how to get rid of make_install_device().  It
+looks wrong to me that we are converting binary data to text, which will
+be parsed back to the binary data.  If we want to keep the GRUB core
+aware of the textual device names, we should try to avoid the
+binary-to-text conversion.
 
-I don't know if you want to leave changelog untouched or want to remove
-the
- 
-Include <grub/term.h>.
+But it turns out that the binary format can represent something that the
+text format cannot, namely "partition N on the current drive".  I think
+it's an omission, since we have representation for files on the current
+partition (the drive and partition part is omitted).
 
-part from the committed part and add a new block above so everyone can
-see I did again a mistake :)
+I'm thinking of implementing grub-install for PowerPC.  It should work
+like yaboot because that's what it will likely replace.  In means that
+the hfs boot partition may be short and not mounted.  Then it would be
+better to put core.img there, perhaps with a wrapper script, and put all
+modules and grub.cfg to /boot/grub, which will be on a native mounted
+partition.  Thus it will be necessary to specify the root partition in
+core.img.  It would be nice to implement it in a platform independent
+way.
 
-I really hope I don't make again such a nasty little mistake.
+> OTOH, since UUIDs are supported in all major FSs we have, I don't think
+> it'd be such a big deal if we abort the install when they can't be probed.
+> 
+> But then, this would need to be carefuly discussed IMHO, as it's a more
+> radical change.
 
-Just in case you want a new changelog entry, but then please don't
-forgot to remove it from the existing one.
+I'm also concerned that UUID may not be unique.  For instance, a disk
+was cloned, and a filesystem of the clone was modified without changing
+the UUID.
 
-2008-07-27 Felix Zielcke <fzielcke@z-51.de>
-
-        * commands/help.c: Include <grub/term.h>.
-
-
---=-fdffJSqYSC8mZERr9Wnj
-Content-Disposition: attachment; filename=help_include.diff
-Content-Type: text/x-patch; name=help_include.diff; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-Index: commands/help.c
-===================================================================
---- commands/help.c	(Revision 1739)
-+++ commands/help.c	(Arbeitskopie)
-@@ -21,6 +21,7 @@
- #include <grub/dl.h>
- #include <grub/arg.h>
- #include <grub/misc.h>
-+#include <grub/term.h>
- 
- static grub_err_t
- grub_cmd_help (struct grub_arg_list *state __attribute__ ((unused)), int argc,
-
---=-fdffJSqYSC8mZERr9Wnj--
-
+-- 
+Regards,
+Pavel Roskin
 
 
