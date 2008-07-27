@@ -1,40 +1,50 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KNCOQ-0004D2-Jp
-	for mharc-grub-devel@gnu.org; Sun, 27 Jul 2008 15:58:58 -0400
+	id 1KNCdN-00006r-VM
+	for mharc-grub-devel@gnu.org; Sun, 27 Jul 2008 16:14:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KNCON-00049x-1o
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:58:55 -0400
+	id 1KNCdL-0008V2-6u
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 16:14:23 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KNCOG-00045P-Ox
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:58:53 -0400
-Received: from [199.232.76.173] (port=40121 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KNCOG-000450-6a
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:58:48 -0400
-Received: from moutng.kundenserver.de ([212.227.126.174]:49163)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KNCOF-0008Uk-Hn
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:58:48 -0400
-Received: from [85.180.36.210] (e180036210.adsl.alicedsl.de [85.180.36.210])
-	by mrelayeu.kundenserver.de (node=mrelayeu3) with ESMTP (Nemesis)
-	id 0MKxQS-1KNCJN091i-0001mX; Sun, 27 Jul 2008 21:53:45 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KNCdJ-0008SC-Bd
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 16:14:21 -0400
+Received: from [199.232.76.173] (port=48638 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KNCdJ-0008Rl-1r
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 16:14:21 -0400
+Received: from aybabtu.com ([69.60.117.155]:33338)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KNCdH-0002M0-Go
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 16:14:20 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KNCWp-0002jj-AY
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 22:07:40 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KNCcJ-0001QH-7a
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 22:13:19 +0200
+Date: Sun, 27 Jul 2008 22:13:19 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <200807251909.34724.Chris.Knadle@coredump.us>
-References: <200804131734.50447.Chris.Knadle@coredump.us>
-	<200807231647.42719.Chris.Knadle@coredump.us>
-	<20080725202718.GA18149@thorin>
-	<200807251909.34724.Chris.Knadle@coredump.us>
-Content-Type: text/plain
-Date: Sun, 27 Jul 2008 21:53:45 +0200
-Message-Id: <1217188425.15683.17.camel@fz-deb.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX18yaDtUraad6dUckeKHxO0Eezv/U66mhk7jRHU
-	Dmmf8/+TOpACE5ClcdLZim3s6rW9b/NPR3Py8zNH8zbneyDPdy
-	rPNdufGTvGDdNSoXDOp4NdZ8Trhg8w1
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: grub-probe fails to find PC partition due to Apple disklabel
+Message-ID: <20080727201319.GA5378@thorin>
+References: <5A50C2D990914B3F8A73A02D520E8DED@fz>
+	<1216918145.22586.14.camel@dv> <20080725210840.GA19505@thorin>
+	<1217022420.3957.3.camel@dv> <20080725221050.GA31179@thorin>
+	<1217034532.6376.13.camel@dv> <20080727121914.GA11242@thorin>
+	<1217176183.4029.20.camel@ct> <20080727183737.GB16393@thorin>
+	<20080727192857.GA7361@thorin>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="HcAYCG3uE/tztfnV"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20080727192857.GA7361@thorin>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] UUID boot on ieee1275 (Re: [PATCH] use UUIDs for
+	cross-disk installs (Re: Issue with boot != root and chainloading))
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,37 +57,253 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jul 2008 19:58:56 -0000
-
-Am Freitag, den 25.07.2008, 19:09 -0400 schrieb Chris Knadle:
+X-List-Received-Date: Sun, 27 Jul 2008 20:14:23 -0000
 
 
->    Just tested -- nope, grub-probe still can't find the device.
+--HcAYCG3uE/tztfnV
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-> So this:
+On Sun, Jul 27, 2008 at 09:28:58PM +0200, Robert Millan wrote:
+> On Sun, Jul 27, 2008 at 08:37:37PM +0200, Robert Millan wrote:
+> > I'm not satisfied with the current user interface of that script, but I
+> > couldn't think of any better way to do it back then.  If you can improve
+> > it that'd be much welcome.
+> > 
+> > Btw, I'm currently working on adding --prefix / uuid support to our
+> > ieee1275 ports.  I'll send a patch RSN.
 > 
->    kern/partition.c:106: Detecting apple_partition_map...
->    kern/disk.c:368: Reading `hd0'...
->    partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
->    kern/partition.c:112: apple_partition_map detection failed.
+> Here it is.  For powerpc it'd need some adjustment to start.S.  Unfortunately
+> my patch appears to uncover a memory corruption problem somewhere else, which
+> I haven't managed to track down yet.
 > 
-> means that this patch is trying to match the HFS magic number on the first 
-> sector of the drive, when that doesn't have a filesystem magic number at 
-> all.
+> But I'd still like to know if it works on other setups.
 
-kern/partition.c:117: pc_partition_map detection succeeded.
+OTOH, if --prefix is used to override prefix to a value that is not of
+the '(UUID=xxx)' form, it works just fine.
 
-Just after the snippet you wrote.
-So I think it should work.
-Maybe you didn't test this right?
-Wipe a disk, then make an apple partition, and then make msdos
-partitions and make a filesystem on it.
-Just like it probable was as you reported the bug initially.
+So I'm submitting a patch that implements --prefix, without having grub-install
+use it.  This is useful already (for manual installs), and I'd like to use that
+--prefix option for Coreboot later too.
 
-Btw. I just read the whole story again and I was wrong saying that
-grub-legacy won't have a fix for this.
-grub-legacy now uses grub-probe so if grub-probe works then both are
-fixed for you.
+-- 
+Robert Millan
 
+<GPLv2> I know my rights; I want my phone call!
+<DRM> What good is a phone call… if you are unable to speak?
+(as seen on /.)
+
+--HcAYCG3uE/tztfnV
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="ofw_uuid.diff"
+
+2008-07-27  Robert Millan  <rmh@aybabtu.com>
+
+	* kern/ieee1275/init.c (grub_machine_set_prefix): If `grub_prefix'
+	is non-empty, use it to set the `prefix' environment variable instead
+	of the usual approach.
+
+	* kern/i386/ieee1275/startup.S: Include `<grub/machine/kernel.h>'.
+	(start): Insert a data section, with `grub_prefix' variable.
+
+	* include/grub/powerpc/ieee1275/kernel.h [!ASM_FILE] (grub_prefix):
+	New variable reference.
+
+	* include/grub/i386/ieee1275/kernel.h (GRUB_KERNEL_MACHINE_PREFIX):
+	New macro.  Defines offset of `grub_prefix' within startup.S (relative
+	to `start').
+	(GRUB_KERNEL_MACHINE_DATA_END): New macro.  Defines the end of data
+	section within startup.S (relative to `start').
+
+	* util/elf/grub-mkimage.c (add_segments): Receive `prefix' parameter.
+	Overwrite grub_prefix with its contents, at the beginning of the
+	first segment.
+	(main): Understand -p|--prefix.
+
+Index: kern/ieee1275/init.c
+===================================================================
+--- kern/ieee1275/init.c	(revision 1734)
++++ kern/ieee1275/init.c	(working copy)
+@@ -84,6 +84,13 @@
+     /* We already set prefix in grub_machine_init().  */
+     return;
+ 
++  if (grub_prefix[0])
++    {
++      grub_env_set ("prefix", grub_prefix);
++      /* Prefix is hardcoded in kernel.elf.  */
++      return;
++    }
++
+   if (grub_ieee1275_get_property (grub_ieee1275_chosen, "bootpath", &bootpath,
+ 				  sizeof (bootpath), 0))
+     {
+Index: kern/i386/ieee1275/startup.S
+===================================================================
+--- kern/i386/ieee1275/startup.S	(revision 1734)
++++ kern/i386/ieee1275/startup.S	(working copy)
+@@ -19,6 +19,7 @@
+ #define ASM_FILE	1
+ 
+ #include <grub/symbol.h>
++#include <grub/machine/kernel.h>
+ #include <grub/machine/memory.h>
+ #include <grub/cpu/linux.h>
+ #include <multiboot.h>
+@@ -38,6 +39,24 @@
+ 
+ start:
+ _start:
++	jmp codestart
++
++	/*
++	 *  This is a special data area at a fixed offset from the beginning.
++	 */
++
++	. = EXT_C(start) + GRUB_KERNEL_MACHINE_PREFIX
++
++VARIABLE(grub_prefix)
++	/* to be filled by grub-mkimage */
++
++	/*
++	 *  Leave some breathing room for the prefix.
++	 */
++
++	. = EXT_C(start) + GRUB_KERNEL_MACHINE_DATA_END
++
++codestart:
+ 	movl %eax, EXT_C(grub_ieee1275_entry_fn)
+ 	jmp EXT_C(grub_main)
+ 
+Index: include/grub/powerpc/ieee1275/kernel.h
+===================================================================
+--- include/grub/powerpc/ieee1275/kernel.h	(revision 1734)
++++ include/grub/powerpc/ieee1275/kernel.h	(working copy)
+@@ -28,7 +28,15 @@
+    rewrite grub-mkimage to generate valid ELF files.  */
+ #define GRUB_MOD_GAP 0x8000
+ 
++#ifndef ASM_FILE
++
+ void EXPORT_FUNC (grub_reboot) (void);
+ void EXPORT_FUNC (grub_halt) (void);
+ 
++/* The prefix which points to the directory where GRUB modules and its
++   configuration file are located.  */
++extern char grub_prefix[];
++
++#endif
++
+ #endif /* ! GRUB_KERNEL_MACHINE_HEADER */
+Index: include/grub/i386/ieee1275/kernel.h
+===================================================================
+--- include/grub/i386/ieee1275/kernel.h	(revision 1734)
++++ include/grub/i386/ieee1275/kernel.h	(working copy)
+@@ -1 +1,4 @@
+ #include <grub/powerpc/ieee1275/kernel.h>
++
++#define GRUB_KERNEL_MACHINE_PREFIX	0x2
++#define GRUB_KERNEL_MACHINE_DATA_END	0x42
+Index: util/elf/grub-mkimage.c
+===================================================================
+--- util/elf/grub-mkimage.c	(revision 1734)
++++ util/elf/grub-mkimage.c	(working copy)
+@@ -158,7 +158,7 @@
+ }
+ 
+ void
+-add_segments (char *dir, FILE *out, int chrp, char *mods[])
++add_segments (char *dir, char *prefix, FILE *out, int chrp, char *mods[])
+ {
+   Elf32_Ehdr ehdr;
+   Elf32_Phdr *phdrs = NULL;
+@@ -166,7 +166,7 @@
+   FILE *in;
+   char *kernel_path;
+   grub_addr_t grub_end = 0;
+-  off_t offset;
++  off_t offset, first_segment;
+   int i, phdr_size;
+ 
+   /* Read ELF header.  */
+@@ -192,6 +192,8 @@
+   phdrs = xmalloc (phdr_size);
+   offset += ALIGN_UP (phdr_size, GRUB_TARGET_SIZEOF_LONG);
+ 
++  first_segment = offset;
++
+   /* Copy all existing segments.  */
+   for (i = 0; i < grub_target_to_host16 (ehdr.e_phnum); i++)
+     {
+@@ -272,6 +274,13 @@
+   /* Write ELF header.  */
+   grub_util_write_image_at (&ehdr, sizeof (ehdr), 0, out);
+ 
++  if (prefix)
++    {
++      if (GRUB_KERNEL_MACHINE_PREFIX + strlen (prefix) + 1 > GRUB_KERNEL_MACHINE_DATA_END)
++        grub_util_error ("prefix too long");
++      grub_util_write_image_at (prefix, strlen (prefix) + 1, first_segment + GRUB_KERNEL_MACHINE_PREFIX, out);
++    }
++
+   free (phdrs);
+   free (kernel_path);
+ }
+@@ -279,6 +288,7 @@
+ static struct option options[] =
+   {
+     {"directory", required_argument, 0, 'd'},
++    {"prefix", required_argument, 0, 'p'},
+     {"output", required_argument, 0, 'o'},
+     {"help", no_argument, 0, 'h'},
+     {"note", no_argument, 0, 'n'},
+@@ -299,6 +309,7 @@
+ Make a bootable image of GRUB.\n\
+ \n\
+ -d, --directory=DIR     use images and modules under DIR [default=%s]\n\
++-p, --prefix=DIR        set grub_prefix directory\n\
+ -o, --output=FILE       output a generated image to FILE\n\
+ -h, --help              display this message and exit\n\
+ -n, --note              add NOTE segment for CHRP Open Firmware\n\
+@@ -317,13 +328,14 @@
+   FILE *fp;
+   char *output = NULL;
+   char *dir = NULL;
++  char *prefix = NULL;
+   int chrp = 0;
+ 
+   progname = "grub-mkimage";
+ 
+   while (1)
+     {
+-      int c = getopt_long (argc, argv, "d:o:hVvn", options, 0);
++      int c = getopt_long (argc, argv, "d:p:o:hVvn", options, 0);
+       if (c == -1)
+ 	break;
+ 
+@@ -334,6 +346,11 @@
+ 	      free (dir);
+ 	    dir = xstrdup (optarg);
+ 	    break;
++	  case 'p':
++	    if (prefix)
++	      free (prefix);
++	    prefix = xstrdup (optarg);
++	    break;
+ 	  case 'h':
+ 	    usage (0);
+ 	    break;
+@@ -364,7 +381,7 @@
+   if (! fp)
+     grub_util_error ("cannot open %s", output);
+ 
+-  add_segments (dir ? : GRUB_LIBDIR, fp, chrp, argv + optind);
++  add_segments (dir ? : GRUB_LIBDIR, prefix, fp, chrp, argv + optind);
+ 
+   fclose (fp);
+ 
+
+--HcAYCG3uE/tztfnV--
 
 
