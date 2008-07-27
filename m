@@ -1,45 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KNCNJ-0003QZ-15
-	for mharc-grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:49 -0400
+	id 1KNCNL-0003T2-Rw
+	for mharc-grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:51 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KNCNG-0003ON-Ve
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:47 -0400
+	id 1KNCNI-0003QG-IS
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:48 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KNCNF-0003Mw-EJ
+	id 1KNCNG-0003Nq-Cf
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:47 -0400
+Received: from [199.232.76.173] (port=40069 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KNCNF-0003N8-J6
 	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:45 -0400
-Received: from [199.232.76.173] (port=40068 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KNCNE-0003MO-NE
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:44 -0400
-Received: from mx20.gnu.org ([199.232.41.8]:63438)
+Received: from mx20.gnu.org ([199.232.41.8]:63440)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KNCNE-0008JX-Ge
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:44 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KNCNF-0008Jh-7y
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:45 -0400
 Received: from aybabtu.com ([69.60.117.155])
 	by mx20.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <rmh@aybabtu.com>) id 1KNCND-0003Gj-IT
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:43 -0400
+	(envelope-from <rmh@aybabtu.com>) id 1KNCND-0003Gj-Up
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 15:57:44 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KNBpv-0002hp-Vd
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 21:23:20 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KNAsn-0002Xr-RI
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 20:22:14 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KNBvP-00026u-2T
-	for grub-devel@gnu.org; Sun, 27 Jul 2008 21:28:59 +0200
-Date: Sun, 27 Jul 2008 21:28:58 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KNAyH-0004HE-2z
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 20:27:53 +0200
+Date: Sun, 27 Jul 2008 20:27:53 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080727192857.GA7361@thorin>
-References: <3FA357AE49694559941A663191155DE2@fz>
+Message-ID: <20080727182753.GA16393@thorin>
+References: <20080722133416.GB5524@archvile>
+	<20080722095021.p15u40gtyc88csco-cebfxv@webmail.spamcop.net>
+	<3FA357AE49694559941A663191155DE2@fz>
 	<5A50C2D990914B3F8A73A02D520E8DED@fz>
 	<1216918145.22586.14.camel@dv> <20080725210840.GA19505@thorin>
 	<1217022420.3957.3.camel@dv> <20080725221050.GA31179@thorin>
-	<1217034532.6376.13.camel@dv> <20080727121914.GA11242@thorin>
-	<1217176183.4029.20.camel@ct> <20080727183737.GB16393@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20080727183737.GB16393@thorin>
+In-Reply-To: <20080725221050.GA31179@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -47,8 +47,8 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by mx20.gnu.org: Genre and OS details not recognized.
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: UUID boot on ieee1275 (Re: [PATCH] use UUIDs for cross-disk
-	installs (Re: Issue with boot != root and chainloading))
+Subject: Re: [PATCH] use UUIDs for cross-disk installs (Re: Issue with boot
+	!= root and chainloading)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,21 +61,132 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jul 2008 19:57:48 -0000
+X-List-Received-Date: Sun, 27 Jul 2008 19:57:49 -0000
 
-On Sun, Jul 27, 2008 at 08:37:37PM +0200, Robert Millan wrote:
-> I'm not satisfied with the current user interface of that script, but I
-> couldn't think of any better way to do it back then.  If you can improve
-> it that'd be much welcome.
+
+Aside from the discussion about removing / refurbishing make_install_device(),
+is everybody ok with what this patch does?
+
+If I don't hear any objections I'll commit it soon.
+
+On Sat, Jul 26, 2008 at 12:10:50AM +0200, Robert Millan wrote:
+> 2008-07-26  Robert Millan  <rmh@aybabtu.com>
 > 
-> Btw, I'm currently working on adding --prefix / uuid support to our
-> ieee1275 ports.  I'll send a patch RSN.
+> 	* include/grub/i386/pc/kernel.h (GRUB_KERNEL_MACHINE_DATA_END):
+> 	Increase from 0x50 to 0x60.
+> 	* util/i386/pc/grub-install.in: Detect cross-disk installs, and
+> 	use UUIDs to identify the root drive for them.  If that's not
+> 	possible, abort.
+> 	* util/i386/pc/grub-setup.c (setup): Do not special-case, or even
+> 	check, for cross-disk installs.
+> 
+> Index: include/grub/i386/pc/kernel.h
+> ===================================================================
+> --- include/grub/i386/pc/kernel.h	(revision 1733)
+> +++ include/grub/i386/pc/kernel.h	(working copy)
+> @@ -41,7 +41,7 @@
+>  #define GRUB_KERNEL_MACHINE_PREFIX		0x20
+>  
+>  /* End of the data section. */
+> -#define GRUB_KERNEL_MACHINE_DATA_END		0x50
+> +#define GRUB_KERNEL_MACHINE_DATA_END		0x60
+>  
+>  /* The size of the first region which won't be compressed.  */
+>  #if defined(ENABLE_LZO)
+> Index: util/i386/pc/grub-install.in
+> ===================================================================
+> --- util/i386/pc/grub-install.in	(revision 1733)
+> +++ util/i386/pc/grub-install.in	(working copy)
+> @@ -233,15 +233,34 @@
+>  # Device abstraction module, if any (lvm, raid).
+>  devabstraction_module=`$grub_probe --target=abstraction --device ${grub_device}`
+>  
+> +# The order in this list is critical.  Be careful when modifying it.
+> +modules="$modules $fs_module $partmap_module biosdisk $devabstraction_module"
+> +
+> +prefix_drive=
+>  if [ "x${devabstraction_module}" = "x" ] ; then
+> -    prefix_drive=
+> +    if echo "${install_device}" | grep -qx "(.*)" ; then
+> +      install_drive="${install_device}"
+> +    else
+> +      install_drive="`$grub_probe --target=drive --device ${install_device}`"
+> +    fi
+> +    grub_drive="`$grub_probe --target=drive --device ${grub_device}`"
+> +
+> +    # Strip partition number
+> +    install_drive="`echo ${install_drive} | sed -e s/,[0-9]*//g`"
+> +    grub_drive="`echo ${grub_drive} | sed -e s/,[0-9]*//g`"
+> +    if [ "x${grub_drive}" != "x${install_drive}" ] ; then
+> +        uuid="`$grub_probe --target=fs_uuid --device ${grub_device}`"
+> +        if [ "x${uuid}" = "x" ] ; then
+> +          echo "You attempted a cross-disk install, but the filesystem containing ${grubdir} does not support UUIDs." 1>&2
+> +          exit 1
+> +        fi
+> +        prefix_drive="(UUID=${uuid})"
+> +        modules="$modules fs_uuid"
+> +    fi
+>  else
+>      prefix_drive=`$grub_probe --target=drive --device ${grub_device}`
+>  fi
+>  
+> -# The order in this list is critical.  Be careful when modifying it.
+> -modules="$modules $fs_module $partmap_module biosdisk $devabstraction_module"
+> -
+>  grub_prefix="${prefix_drive}`make_system_path_relative_to_its_root ${grubdir}`" || exit 1
+>  
+>  $grub_mkimage --output=${grubdir}/core.img --prefix=${grub_prefix}/ $modules || exit 1
+> Index: util/i386/pc/grub-setup.c
+> ===================================================================
+> --- util/i386/pc/grub-setup.c	(revision 1733)
+> +++ util/i386/pc/grub-setup.c	(working copy)
+> @@ -339,18 +339,12 @@
+>  	  if (grub_disk_write (dest_dev->disk, embed_region.start, 0, core_size, core_img))
+>  	    grub_util_error ("%s", grub_errmsg);
+>  
+> -	  /* The boot image and the core image are on the same drive,
+> -	     so there is no need to specify the boot drive explicitly.  */
+> -	  *boot_drive = 0xff;
+> +	  /* FIXME: can this be skipped?  */
+> +	  *boot_drive = 0xFF;
+> +	  *root_drive = 0xFF;
+> +
+>  	  *kernel_sector = grub_cpu_to_le64 (embed_region.start);
+>  
+> -          /* If the root device is different from the destination device,
+> -             it is necessary to embed the root drive explicitly.  */
+> -          if (root_dev->disk->id != dest_dev->disk->id)
+> -            *root_drive = (grub_uint8_t) root_dev->disk->id;
+> -          else
+> -            *root_drive = 0xFF;
+> -
+>  	  /* Write the boot image onto the disk.  */
+>  	  if (grub_disk_write (dest_dev->disk, 0, 0, GRUB_DISK_SECTOR_SIZE,
+>  			       boot_img))
+> @@ -480,15 +474,8 @@
+>    
+>    *kernel_sector = grub_cpu_to_le64 (first_sector);
+>  
+> -  /* If the destination device is different from the root device,
+> -     it is necessary to embed the boot drive explicitly.  */
+> -  if (root_dev->disk->id != dest_dev->disk->id)
+> -    *boot_drive = (grub_uint8_t) root_dev->disk->id;
+> -  else
+> -    *boot_drive = 0xFF;
+> -
+> -  /* When the core image is not embedded, the root device always follows
+> -     the boot device.  */
+> +  /* FIXME: can this be skipped?  */
+> +  *boot_drive = 0xFF;
+>    *root_drive = 0xFF;
+>  
+>    *install_dos_part = grub_cpu_to_le32 (dos_part);
 
-Here it is.  For powerpc it'd need some adjustment to start.S.  Unfortunately
-my patch appears to uncover a memory corruption problem somewhere else, which
-I haven't managed to track down yet.
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
 
-But I'd still like to know if it works on other setups.
 
 -- 
 Robert Millan
