@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KMvUp-0001EC-I6
-	for mharc-grub-devel@gnu.org; Sat, 26 Jul 2008 21:56:27 -0400
+	id 1KMy0E-0003TS-HE
+	for mharc-grub-devel@gnu.org; Sun, 27 Jul 2008 00:37:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KMvUo-0001Ch-1v
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 21:56:26 -0400
+	id 1KMy0D-0003TE-DE
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 00:37:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KMvUl-0001Ao-8r
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 21:56:25 -0400
-Received: from [199.232.76.173] (port=48587 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KMvUl-0001Ak-57
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 21:56:23 -0400
-Received: from wf-out-1314.google.com ([209.85.200.173]:16089)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <dan.callahan@gmail.com>) id 1KMvUk-0007ns-Li
-	for grub-devel@gnu.org; Sat, 26 Jul 2008 21:56:23 -0400
-Received: by wf-out-1314.google.com with SMTP id 28so3265756wfc.24
-	for <grub-devel@gnu.org>; Sat, 26 Jul 2008 18:56:14 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:mime-version:content-type:content-transfer-encoding
-	:content-disposition;
-	bh=ld8jo0AC+MKlyYenwUYGnmAHR+nyrucmr8YzAObKsbE=;
-	b=K07X9gww6cpvQxUXJAXupZoyxdMWay1+02vOSIQ6IMnfe/Rb+YUUP3G39S5Xb//Djm
-	Oasn6ByeIOaNnNjZIJdCGb7C4mQg2U+nuS3NvX7wcj83n5EexagyRbuId3gBh5xHoinl
-	C6mhzCVpbFQJ0Ky8Fm0MYRDJzYa9WRBA6Vg+c=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:mime-version:content-type
-	:content-transfer-encoding:content-disposition;
-	b=UXt06ntrQdjsM1fyRq1/c06LSQ4rTgQe75iaS6zaNLlAReWZGd8S5WnltPwaVTYrgU
-	wv1S/dYKLWyb9SQvQwqQJmESKUsWY8jak/cwlQNFUsnQg6ETsjy1jaSyIEIcI2wDR8o2
-	8yjYYC1g9wUIffM7GpYn9+w71oGEG+kFOhw2Y=
-Received: by 10.142.148.10 with SMTP id v10mr1082422wfd.303.1217123774103;
-	Sat, 26 Jul 2008 18:56:14 -0700 (PDT)
-Received: by 10.143.49.7 with HTTP; Sat, 26 Jul 2008 18:56:14 -0700 (PDT)
-Message-ID: <8d4ac6e00807261856p516c884eldb3ca1c1cda3b37b@mail.gmail.com>
-Date: Sat, 26 Jul 2008 20:56:14 -0500
-From: "Dan Callahan" <dan.callahan@gmail.com>
-To: grub-devel@gnu.org
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: inline
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: "Out of Partition" error on XFS still occuring
+	id 1KMy0A-0003T2-U7
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 00:37:00 -0400
+Received: from [199.232.76.173] (port=43325 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KMy0A-0003Sz-NP
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 00:36:58 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:56663)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KMy0A-0005RB-Cj
+	for grub-devel@gnu.org; Sun, 27 Jul 2008 00:36:58 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 27 Jul 2008 00:36:57 -0400
+Received: from [192.168.1.225] (pool-71-185-138-248.phlapa.east.verizon.net
+	[71.185.138.248])
+	by relay.cesmail.net (Postfix) with ESMTP id D9678618F22
+	for <grub-devel@gnu.org>; Sun, 27 Jul 2008 00:36:56 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <200807251458.23483.Chris.Knadle@coredump.us>
+References: <ca0f59980807250938k5632157l1ab12a89d1f74bab@mail.gmail.com>
+	<200807251319.38699.Chris.Knadle@coredump.us>
+	<ca0f59980807251045s13f8f1a6h1bb49b333df30878@mail.gmail.com>
+	<200807251458.23483.Chris.Knadle@coredump.us>
+Content-Type: text/plain
+Date: Sun, 27 Jul 2008 00:36:43 -0400
+Message-Id: <1217133403.15984.4.camel@ct>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.23.4 (2.23.4-3.fc10) 
+Content-Transfer-Encoding: 7bit
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] Misc patches for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,25 +48,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 Jul 2008 01:56:26 -0000
+X-List-Received-Date: Sun, 27 Jul 2008 04:37:01 -0000
 
-Hi, I seem to be able to recreate the xfs "out of partition" error
-using Debian's most recent grub-pc release, 1.96+20080724-2.
+On Fri, 2008-07-25 at 14:58 -0400, Chris Knadle wrote:
+> On Friday 25 July 2008, Bean wrote:
+> > On Sat, Jul 26, 2008 at 1:19 AM, Chris Knadle <Chris.Knadle@coredump.us> 
+> wrote:
+> > > On Friday 25 July 2008, Bean wrote:
+> > >> 4. rename appleloader command to bootcamp
+> > >>
+> > >> The name appleloader may be a little confusing, bootcamp seems to be a
+> > >> better choice.
+> > >
+> > >   Rather than patching all of the content from appleloader.c to
+> > > bootcamp.c you may want to consider doing a 'git-mv' to rename the file
+> > > instead.
+> >
+> > Yes, i do use git-mv to rename files, but when i use git-diff to
+> > generate the patch, it looks like this.
+> 
+>    Oh...  Okay I think I understand why.  'git-diff -M' can detect the renames 
+> and just list them, but the 'patch' command can't use that to incorporate the 
+> renames, which is probably why the -M behavior isn't the default.  
+> 
+>    So...  nevermind.  ;-)
 
-This bug is being tracked at
-http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=3D436943 , and was
-first reported one year ago. A patch from Niels B=F6hm last month was
-thought to resolve it, but I'm still seeing the issue.
+Our main repository is in Subversion, so whoever applies the patch
+should use "svn move" to keep the contiguous file history.  Unlike git,
+which trusts the contents in the first place, Subversion is more
+sensitive to whatever users are telling it.
 
-A dd copy of the offending filesystem is available at
-http://neoflux.net/tmp/xfs-boot.tar.gz (8.9 MB compressed, 243 MB
-uncompressed, link should remain active through August.)
-
-Mounted as a loopback device in grub-emu, ls (device) detects that it
-is xfs, but ls (device)/ and ls (device)/grub fail with the out of
-partition error.
-
-Thanks,
--Dan
+-- 
+Regards,
+Pavel Roskin
 
 
