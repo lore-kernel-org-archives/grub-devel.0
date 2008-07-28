@@ -1,46 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KNX16-00080X-PA
-	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 14:00:16 -0400
+	id 1KNXf7-0004JT-CO
+	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 14:41:37 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KNX14-0007xE-VA
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 14:00:15 -0400
+	id 1KNXf5-0004Iq-Ln
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 14:41:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KNX13-0007tr-7h
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 14:00:14 -0400
-Received: from [199.232.76.173] (port=60384 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KNX13-0007th-4e
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 14:00:13 -0400
-Received: from aybabtu.com ([69.60.117.155]:52603)
+	id 1KNXf4-0004IF-HS
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 14:41:35 -0400
+Received: from [199.232.76.173] (port=46048 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KNXf4-0004I9-Bb
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 14:41:34 -0400
+Received: from lethe.ofobscurity.com ([64.85.165.57]:39157)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KNX13-0007v9-4E
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 14:00:13 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1KNWuX-00010j-AQ; Mon, 28 Jul 2008 19:53:29 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1KNX06-0001V1-1K; Mon, 28 Jul 2008 19:59:14 +0200
-Date: Mon, 28 Jul 2008 19:59:14 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: Colin D Bennett <colin@gibibit.com>
-Message-ID: <20080728175914.GA19973@thorin>
-References: <20080623075438.5861e6d1@gibibit.com> <878wwi6bqy.fsf@xs4all.nl>
-	<20080704112801.470827ea@gibibit.com> <87tzekiecu.fsf@xs4all.nl>
-	<20080728100533.19118c0b@gibibit.com>
+	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
+	id 1KNXf3-0007R9-Ot
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 14:41:34 -0400
+Received: from user-160u3tu.cable.mindspring.com ([76.15.15.190]
+	helo=anan7.local) by lethe.ofobscurity.com with esmtpsa
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <Chris.Knadle@coredump.us>) id 1KNXf0-0007qY-Cw
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 14:41:31 -0400
+From: Chris Knadle <Chris.Knadle@coredump.us>
+Organization: CoreDump.us
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Mon, 28 Jul 2008 14:41:29 -0400
+User-Agent: KMail/1.9.9
+References: <200804131734.50447.Chris.Knadle@coredump.us>
+	<200807251909.34724.Chris.Knadle@coredump.us>
+	<1217188425.15683.17.camel@fz-deb.local>
+In-Reply-To: <1217188425.15683.17.camel@fz-deb.local>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="3V7upXqbjpZ4EhLz"
-Content-Disposition: inline
-In-Reply-To: <20080728100533.19118c0b@gibibit.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Subject: Re: [PATCH] High resolution time/TSC patch v3
+Content-Type: Multipart/Mixed;
+  boundary="Boundary-00=_ZLhjIPtardJEx45"
+Message-Id: <200807281441.29191.Chris.Knadle@coredump.us>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: grub-probe fails to find PC partition due to Apple disklabel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -53,110 +47,551 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jul 2008 18:00:15 -0000
+X-List-Received-Date: Mon, 28 Jul 2008 18:41:36 -0000
 
-
---3V7upXqbjpZ4EhLz
-Content-Type: text/plain; charset=us-ascii
+--Boundary-00=_ZLhjIPtardJEx45
+Content-Type: text/plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 
-On Mon, Jul 28, 2008 at 10:05:33AM -0700, Colin D Bennett wrote:
-> Another updated TSC patch.  Now it detects TSC support for x86 CPUs at
-> runtime and selects either the TSC or RTC time source.  This way 386
-> and 486 CPUs without RDTSC instruction support are supported.
-> 
-> Robert Millan was interested in getting this patch merged for the
-> Coreboot port, so I decided to take another crack at it.
+On Sunday 27 July 2008, Felix Zielcke wrote:
+> Am Freitag, den 25.07.2008, 19:09 -0400 schrieb Chris Knadle:
+> >    Just tested -- nope, grub-probe still can't find the device.
+> >
+> > So this:
+> >
+> >    kern/partition.c:106: Detecting apple_partition_map...
+> >    kern/disk.c:368: Reading `hd0'...
+> >    partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+> >    kern/partition.c:112: apple_partition_map detection failed.
+> >
+> > means that this patch is trying to match the HFS magic number on the
+> > first sector of the drive, when that doesn't have a filesystem magic
+> > number at all.
+>
+> kern/partition.c:117: pc_partition_map detection succeeded.
+>
+> Just after the snippet you wrote.
+> So I think it should work.
+> Maybe you didn't test this right?
 
-Very nice.  Thanks for taking the time to send this.
+   I went back and looked at the bug report again.  Early on Robert suggested 
+removing Apple partition detection, after which 'grub-probe -d /dev/hde2' 
+succeeds (ext2).  [It's not in the bug report, but 'grub-probe -d /dev/hde3' 
+also succeeds (xfs)].  So I'm satisfied that at least the overall testing 
+method is fine.
 
-It needed some adjustments in order to build in Coreboot (see attached
-patch).
+   However on the last test I did make an error and left out the -d option to 
+grub-probe, and that's required for the grub-probe to succeed, so 
+unfortunately the output I posted is erroneous.
+   A new one is attached which has Robert's patch applied -- it does succeed 
+in finding the partition, but unfortunately we can't fix the problem this way 
+because I believe it makes Apple partition detection *always* fail.
 
-Unfortunately, on runtime the value returned is always 0.  I didn't think
-this would be related to firmware in some way, but it is.  Maybe some hardware
-needs to be initialized?  Or perhaps it's a QEMU bug.
+> Wipe a disk, then make an apple partition, and then make msdos
+> partitions and make a filesystem on it.
+> Just like it probable was as you reported the bug initially.
 
-> +static __inline int
-> +grub_cpu_is_cpuid_supported (void)
-> +{
-> +  grub_uint32_t id_supported;
-> +
-> +  __asm__ ("pushfl\n\t"
-> +           "popl %%eax             /* Get EFLAGS into EAX */\n\t"
-> +           "movl %%eax, %%ecx      /* Save original flags in ECX */\n\t"
-> +           "xorl $0x200000, %%eax  /* Flip ID bit in EFLAGS */\n\t"
-> +           "pushl %%eax            /* Store modified EFLAGS on stack */\n\t"
-> +           "popfl                  /* Replace current EFLAGS */\n\t"
-> +           "pushfl                 /* Read back the EFLAGS */\n\t"
-> +           "popl %%eax             /* Get EFLAGS into EAX */\n\t"
-> +           "xorl %%ecx, %%eax      /* Check if flag could be modified */\n\t"
-> +           : "=a" (id_supported)
-> +           : /* No inputs.  */
-> +           : /* Clobbered:  */ "%rcx");
-> +
-> +  return id_supported != 0;
-> +}
+   Duplicating the problem is fine, but I don't see how this changes the 
+testing method.  I'm probably willing to duplicate this on another system 
+later, although independent verification would probably be better.  Right now 
+I'm more interested in focusing on trying to remove Apple partmap detection 
+for the PC architecture, since we already know that will fix the problem.
 
-There's similar code in commands/i386/cpuid.c.  I'd suggest harmonizing them.
+> Btw. I just read the whole story again and I was wrong saying that
+> grub-legacy won't have a fix for this.
+> grub-legacy now uses grub-probe so if grub-probe works then both are
+> fixed for you.
 
-> +static __inline int
-> +grub_cpu_is_tsc_supported (void)
-> +{
-> +  if (! grub_cpu_is_cpuid_supported ())
-> +    return 0;
-> +
-> +  grub_uint32_t features;
-> +  __asm__ ("movl $1, %%eax\n\t"
-> +           "cpuid"
-> +           : "=d" (features)
-> +           : /* No inputs.  */
-> +           : /* Clobbered:  */ "%rax", "%rbx", "%rcx");
-> +  return (features & (1 << 4)) != 0;
-> +}
+   Right.
 
-Maybe the same would make sense here.  How about a generic "is_flag_supported"
-function?
+   -- Chris
 
 -- 
-Robert Millan
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Chris Knadle
+Chris.Knadle@coredump.us
 
---3V7upXqbjpZ4EhLz
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="coreboot.diff"
+--Boundary-00=_ZLhjIPtardJEx45
+Content-Type: text/plain;
+  charset="iso 8859-15";
+  name="apple-patch_partmap-detect.txt"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+	filename="apple-patch_partmap-detect.txt"
 
-diff -x .svn -x '*.mk' -ur grub2.old/conf/i386-coreboot.rmk grub2/conf/i386-coreboot.rmk
---- grub2.old/conf/i386-coreboot.rmk	2008-07-28 19:51:19.000000000 +0200
-+++ grub2/conf/i386-coreboot.rmk	2008-07-28 19:44:19.000000000 +0200
-@@ -16,7 +16,7 @@
- 	kern/main.c kern/device.c \
- 	kern/disk.c kern/dl.c kern/file.c kern/fs.c kern/err.c \
- 	kern/misc.c kern/mm.c kern/loader.c kern/rescue.c kern/term.c \
--	kern/time.c \
-+	kern/time.c kern/generic/rtc_get_time_ms.c kern/generic/millisleep.c \
- 	kern/i386/dl.c kern/parser.c kern/partition.c \
- 	kern/env.c \
- 	term/i386/pc/console.c \
-diff -x .svn -x '*.mk' -ur grub2.old/kern/i386/linuxbios/init.c grub2/kern/i386/linuxbios/init.c
---- grub2.old/kern/i386/linuxbios/init.c	2008-07-28 19:51:19.000000000 +0200
-+++ grub2/kern/i386/linuxbios/init.c	2008-07-28 19:44:02.000000000 +0200
-@@ -61,11 +61,6 @@
- }
- 
- void
--grub_millisleep (grub_uint32_t ms __attribute__ ((unused)))
--{
--}
--
--void
- grub_exit (void)
- {
-   grub_printf ("grub_exit() is not implemented.\n");
+# ./grub-probe -vv -d /dev/hde3 2>&1
 
---3V7upXqbjpZ4EhLz--
+kern/disk.c:220: Opening `hd0'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0'...
+grub-probe: info: opening the device `/dev/hde'
+kern/disk.c:368: Reading `hd0'...
+kern/disk.c:368: Reading `hd0'...
+kern/disk.c:368: Reading `hd0'...
+kern/disk.c:312: Closing `hd0'.
+kern/disk.c:220: Opening `hd0'...
+grub-probe: info: the size of hd0 is 312581808
+kern/partition.c:106: Detecting gpt_partition_map...
+kern/disk.c:368: Reading `hd0'...
+kern/partition.c:112: gpt_partition_map detection failed.
+kern/partition.c:106: Detecting apple_partition_map...
+kern/disk.c:368: Reading `hd0'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/partition.c:112: apple_partition_map detection failed.
+kern/partition.c:106: Detecting pc_partition_map...
+kern/disk.c:368: Reading `hd0'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+kern/partition.c:117: pc_partition_map detection succeeded.
+kern/disk.c:368: Reading `hd0'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+kern/disk.c:220: Opening `hd0,1'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,1'...
+kern/disk.c:368: Reading `hd0,1'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,1'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+kern/disk.c:368: Reading `hd0,1'...
+grub-probe: info: opening the device `/dev/hde1'
+grub-probe: info: opening the device `/dev/hde1'
+kern/disk.c:368: Reading `hd0,1'...
+grub-probe: info: opening the device `/dev/hde1'
+kern/disk.c:368: Reading `hd0,1'...
+kern/disk.c:368: Reading `hd0,1'...
+kern/disk.c:312: Closing `hd0,1'.
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+kern/disk.c:220: Opening `hd0,2'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,2'...
+kern/disk.c:368: Reading `hd0,2'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,2'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+kern/disk.c:368: Reading `hd0,2'...
+grub-probe: info: opening the device `/dev/hde2'
+grub-probe: info: opening the device `/dev/hde2'
+kern/disk.c:368: Reading `hd0,2'...
+grub-probe: info: opening the device `/dev/hde2'
+grub-probe: info: opening the device `/dev/hde2'
+kern/disk.c:368: Reading `hd0,2'...
+grub-probe: info: opening the device `/dev/hde2'
+grub-probe: info: opening the device `/dev/hde2'
+kern/disk.c:368: Reading `hd0,2'...
+grub-probe: info: opening the device `/dev/hde2'
+grub-probe: info: opening the device `/dev/hde2'
+kern/disk.c:312: Closing `hd0,2'.
+partmap/pc.c:143: partition 2: flag 0x0, type 0x83, start 0x4c92c06, len 0x274c3c5
+kern/disk.c:220: Opening `hd0,3'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,3'...
+kern/disk.c:368: Reading `hd0,3'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,3'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+partmap/pc.c:143: partition 2: flag 0x0, type 0x83, start 0x4c92c06, len 0x274c3c5
+kern/disk.c:368: Reading `hd0,3'...
+grub-probe: info: opening the device `/dev/hde3'
+grub-probe: info: opening the device `/dev/hde3'
+kern/disk.c:368: Reading `hd0,3'...
+grub-probe: info: opening the device `/dev/hde3'
+grub-probe: info: opening the device `/dev/hde3'
+kern/disk.c:368: Reading `hd0,3'...
+grub-probe: info: opening the device `/dev/hde3'
+kern/disk.c:368: Reading `hd0,3'...
+kern/disk.c:312: Closing `hd0,3'.
+partmap/pc.c:143: partition 3: flag 0x0, type 0x5, start 0x73defcb, len 0xb639af6
+kern/disk.c:368: Reading `hd0'...
+grub-probe: info: opening the device `/dev/hde'
+partmap/pc.c:143: partition 0: flag 0x0, type 0x82, start 0x73df00a, len 0x686ceb
+kern/disk.c:220: Opening `hd0,5'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,5'...
+kern/disk.c:368: Reading `hd0,5'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,5'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+partmap/pc.c:143: partition 2: flag 0x0, type 0x83, start 0x4c92c06, len 0x274c3c5
+partmap/pc.c:143: partition 3: flag 0x0, type 0x5, start 0x73defcb, len 0xb639af6
+kern/disk.c:368: Reading `hd0,5'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x82, start 0x73df00a, len 0x686ceb
+kern/disk.c:368: Reading `hd0,5'...
+grub-probe: info: opening the device `/dev/hde5'
+grub-probe: info: opening the device `/dev/hde5'
+kern/disk.c:368: Reading `hd0,5'...
+grub-probe: info: opening the device `/dev/hde5'
+grub-probe: info: opening the device `/dev/hde5'
+kern/disk.c:368: Reading `hd0,5'...
+grub-probe: info: opening the device `/dev/hde5'
+grub-probe: info: opening the device `/dev/hde5'
+kern/disk.c:368: Reading `hd0,5'...
+grub-probe: info: opening the device `/dev/hde5'
+grub-probe: info: opening the device `/dev/hde5'
+kern/disk.c:312: Closing `hd0,5'.
+partmap/pc.c:143: partition 1: flag 0x0, type 0x5, start 0x7a65cf5, len 0xafb2dcc
+partmap/pc.c:143: partition 2: flag 0x0, type 0x0, start 0x73defcb, len 0x0
+partmap/pc.c:143: partition 3: flag 0x0, type 0x0, start 0x73defcb, len 0x0
+kern/disk.c:368: Reading `hd0'...
+grub-probe: info: opening the device `/dev/hde'
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x7a65d34, len 0xafb2d8d
+kern/disk.c:220: Opening `hd0,6'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,6'...
+kern/disk.c:368: Reading `hd0,6'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,6'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+partmap/pc.c:143: partition 2: flag 0x0, type 0x83, start 0x4c92c06, len 0x274c3c5
+partmap/pc.c:143: partition 3: flag 0x0, type 0x5, start 0x73defcb, len 0xb639af6
+kern/disk.c:368: Reading `hd0,6'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x82, start 0x73df00a, len 0x686ceb
+partmap/pc.c:143: partition 1: flag 0x0, type 0x5, start 0x7a65cf5, len 0xafb2dcc
+partmap/pc.c:143: partition 2: flag 0x0, type 0x0, start 0x73defcb, len 0x0
+partmap/pc.c:143: partition 3: flag 0x0, type 0x0, start 0x73defcb, len 0x0
+kern/disk.c:368: Reading `hd0,6'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x7a65d34, len 0xafb2d8d
+kern/disk.c:368: Reading `hd0,6'...
+grub-probe: info: opening the device `/dev/hde6'
+grub-probe: info: opening the device `/dev/hde6'
+kern/disk.c:368: Reading `hd0,6'...
+grub-probe: info: opening the device `/dev/hde6'
+grub-probe: info: opening the device `/dev/hde6'
+kern/disk.c:368: Reading `hd0,6'...
+grub-probe: info: opening the device `/dev/hde6'
+grub-probe: info: opening the device `/dev/hde6'
+kern/disk.c:368: Reading `hd0,6'...
+grub-probe: info: opening the device `/dev/hde6'
+grub-probe: info: opening the device `/dev/hde6'
+kern/disk.c:312: Closing `hd0,6'.
+partmap/pc.c:143: partition 1: flag 0x0, type 0x0, start 0x7a65cf5, len 0x0
+partmap/pc.c:143: partition 2: flag 0x0, type 0x0, start 0x7a65cf5, len 0x0
+partmap/pc.c:143: partition 3: flag 0x0, type 0x0, start 0x7a65cf5, len 0x0
+kern/disk.c:312: Closing `hd0'.
+kern/disk.c:220: Opening `hd1'...
+grub-probe: info: the size of hd1 is 976773168
+kern/disk.c:368: Reading `hd1'...
+grub-probe: info: opening the device `/dev/hdg'
+kern/disk.c:368: Reading `hd1'...
+kern/disk.c:368: Reading `hd1'...
+kern/disk.c:368: Reading `hd1'...
+kern/disk.c:312: Closing `hd1'.
+kern/disk.c:220: Opening `hd1'...
+grub-probe: info: the size of hd1 is 976773168
+kern/partition.c:106: Detecting gpt_partition_map...
+kern/disk.c:368: Reading `hd1'...
+kern/partition.c:112: gpt_partition_map detection failed.
+kern/partition.c:106: Detecting apple_partition_map...
+kern/disk.c:368: Reading `hd1'...
+partmap/apple.c:129: bad magic (found 0x0; wanted 0x4552
+kern/partition.c:112: apple_partition_map detection failed.
+kern/partition.c:106: Detecting pc_partition_map...
+kern/disk.c:368: Reading `hd1'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+kern/partition.c:117: pc_partition_map detection succeeded.
+kern/disk.c:368: Reading `hd1'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+kern/disk.c:220: Opening `hd1,1'...
+grub-probe: info: the size of hd1 is 976773168
+kern/disk.c:368: Reading `hd1,1'...
+kern/disk.c:368: Reading `hd1,1'...
+partmap/apple.c:129: bad magic (found 0x0; wanted 0x4552
+kern/disk.c:368: Reading `hd1,1'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+kern/disk.c:368: Reading `hd1,1'...
+grub-probe: info: opening the device `/dev/hdg1'
+grub-probe: info: opening the device `/dev/hdg1'
+kern/disk.c:368: Reading `hd1,1'...
+grub-probe: info: opening the device `/dev/hdg1'
+kern/disk.c:368: Reading `hd1,1'...
+kern/disk.c:368: Reading `hd1,1'...
+kern/disk.c:312: Closing `hd1,1'.
+partmap/pc.c:143: partition 1: flag 0x0, type 0x0, start 0x0, len 0x0
+partmap/pc.c:143: partition 2: flag 0x0, type 0x0, start 0x0, len 0x0
+partmap/pc.c:143: partition 3: flag 0x0, type 0x0, start 0x0, len 0x0
+kern/disk.c:312: Closing `hd1'.
+kern/disk.c:220: Opening `hd2'...
+grub-probe: info: the size of hd2 is 976773168
+kern/disk.c:368: Reading `hd2'...
+grub-probe: info: opening the device `/dev/hdh'
+kern/disk.c:368: Reading `hd2'...
+kern/disk.c:368: Reading `hd2'...
+kern/disk.c:368: Reading `hd2'...
+kern/disk.c:312: Closing `hd2'.
+kern/disk.c:220: Opening `hd2'...
+grub-probe: info: the size of hd2 is 976773168
+kern/partition.c:106: Detecting gpt_partition_map...
+kern/disk.c:368: Reading `hd2'...
+kern/partition.c:112: gpt_partition_map detection failed.
+kern/partition.c:106: Detecting apple_partition_map...
+kern/disk.c:368: Reading `hd2'...
+partmap/apple.c:129: bad magic (found 0x0; wanted 0x4552
+kern/partition.c:112: apple_partition_map detection failed.
+kern/partition.c:106: Detecting pc_partition_map...
+kern/disk.c:368: Reading `hd2'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+kern/partition.c:117: pc_partition_map detection succeeded.
+kern/disk.c:368: Reading `hd2'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+kern/disk.c:220: Opening `hd2,1'...
+grub-probe: info: the size of hd2 is 976773168
+kern/disk.c:368: Reading `hd2,1'...
+kern/disk.c:368: Reading `hd2,1'...
+partmap/apple.c:129: bad magic (found 0x0; wanted 0x4552
+kern/disk.c:368: Reading `hd2,1'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+kern/disk.c:368: Reading `hd2,1'...
+grub-probe: info: opening the device `/dev/hdh1'
+grub-probe: info: opening the device `/dev/hdh1'
+kern/disk.c:368: Reading `hd2,1'...
+grub-probe: info: opening the device `/dev/hdh1'
+kern/disk.c:368: Reading `hd2,1'...
+kern/disk.c:368: Reading `hd2,1'...
+kern/disk.c:312: Closing `hd2,1'.
+partmap/pc.c:143: partition 1: flag 0x0, type 0x0, start 0x0, len 0x0
+partmap/pc.c:143: partition 2: flag 0x0, type 0x0, start 0x0, len 0x0
+partmap/pc.c:143: partition 3: flag 0x0, type 0x0, start 0x0, len 0x0
+kern/disk.c:312: Closing `hd2'.
+disk/raid.c:361: Scanning for RAID devices
+kern/disk.c:220: Opening `hd0'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0'...
+grub-probe: info: opening the device `/dev/hde'
+kern/disk.c:312: Closing `hd0'.
+kern/disk.c:220: Opening `hd0'...
+grub-probe: info: the size of hd0 is 312581808
+kern/partition.c:106: Detecting gpt_partition_map...
+kern/disk.c:368: Reading `hd0'...
+kern/partition.c:112: gpt_partition_map detection failed.
+kern/partition.c:106: Detecting apple_partition_map...
+kern/disk.c:368: Reading `hd0'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/partition.c:112: apple_partition_map detection failed.
+kern/partition.c:106: Detecting pc_partition_map...
+kern/disk.c:368: Reading `hd0'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+kern/partition.c:117: pc_partition_map detection succeeded.
+kern/disk.c:368: Reading `hd0'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+disk/raid.c:361: Scanning for RAID devices
+kern/disk.c:220: Opening `hd0,1'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,1'...
+kern/disk.c:368: Reading `hd0,1'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,1'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+kern/disk.c:368: Reading `hd0,1'...
+grub-probe: info: opening the device `/dev/hde1'
+grub-probe: info: opening the device `/dev/hde1'
+kern/disk.c:312: Closing `hd0,1'.
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+disk/raid.c:361: Scanning for RAID devices
+kern/disk.c:220: Opening `hd0,2'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,2'...
+kern/disk.c:368: Reading `hd0,2'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,2'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+kern/disk.c:368: Reading `hd0,2'...
+grub-probe: info: opening the device `/dev/hde2'
+grub-probe: info: opening the device `/dev/hde2'
+kern/disk.c:312: Closing `hd0,2'.
+partmap/pc.c:143: partition 2: flag 0x0, type 0x83, start 0x4c92c06, len 0x274c3c5
+disk/raid.c:361: Scanning for RAID devices
+kern/disk.c:220: Opening `hd0,3'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,3'...
+kern/disk.c:368: Reading `hd0,3'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,3'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+partmap/pc.c:143: partition 2: flag 0x0, type 0x83, start 0x4c92c06, len 0x274c3c5
+kern/disk.c:368: Reading `hd0,3'...
+grub-probe: info: opening the device `/dev/hde3'
+grub-probe: info: opening the device `/dev/hde3'
+kern/disk.c:312: Closing `hd0,3'.
+partmap/pc.c:143: partition 3: flag 0x0, type 0x5, start 0x73defcb, len 0xb639af6
+kern/disk.c:368: Reading `hd0'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x82, start 0x73df00a, len 0x686ceb
+disk/raid.c:361: Scanning for RAID devices
+kern/disk.c:220: Opening `hd0,5'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,5'...
+kern/disk.c:368: Reading `hd0,5'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,5'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+partmap/pc.c:143: partition 2: flag 0x0, type 0x83, start 0x4c92c06, len 0x274c3c5
+partmap/pc.c:143: partition 3: flag 0x0, type 0x5, start 0x73defcb, len 0xb639af6
+kern/disk.c:368: Reading `hd0,5'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x82, start 0x73df00a, len 0x686ceb
+kern/disk.c:368: Reading `hd0,5'...
+grub-probe: info: opening the device `/dev/hde5'
+grub-probe: info: opening the device `/dev/hde5'
+kern/disk.c:312: Closing `hd0,5'.
+partmap/pc.c:143: partition 1: flag 0x0, type 0x5, start 0x7a65cf5, len 0xafb2dcc
+partmap/pc.c:143: partition 2: flag 0x0, type 0x0, start 0x73defcb, len 0x0
+partmap/pc.c:143: partition 3: flag 0x0, type 0x0, start 0x73defcb, len 0x0
+kern/disk.c:368: Reading `hd0'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x7a65d34, len 0xafb2d8d
+disk/raid.c:361: Scanning for RAID devices
+kern/disk.c:220: Opening `hd0,6'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,6'...
+kern/disk.c:368: Reading `hd0,6'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,6'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+partmap/pc.c:143: partition 2: flag 0x0, type 0x83, start 0x4c92c06, len 0x274c3c5
+partmap/pc.c:143: partition 3: flag 0x0, type 0x5, start 0x73defcb, len 0xb639af6
+kern/disk.c:368: Reading `hd0,6'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x82, start 0x73df00a, len 0x686ceb
+partmap/pc.c:143: partition 1: flag 0x0, type 0x5, start 0x7a65cf5, len 0xafb2dcc
+partmap/pc.c:143: partition 2: flag 0x0, type 0x0, start 0x73defcb, len 0x0
+partmap/pc.c:143: partition 3: flag 0x0, type 0x0, start 0x73defcb, len 0x0
+kern/disk.c:368: Reading `hd0,6'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x7a65d34, len 0xafb2d8d
+kern/disk.c:368: Reading `hd0,6'...
+grub-probe: info: opening the device `/dev/hde6'
+grub-probe: info: opening the device `/dev/hde6'
+kern/disk.c:312: Closing `hd0,6'.
+partmap/pc.c:143: partition 1: flag 0x0, type 0x0, start 0x7a65cf5, len 0x0
+partmap/pc.c:143: partition 2: flag 0x0, type 0x0, start 0x7a65cf5, len 0x0
+partmap/pc.c:143: partition 3: flag 0x0, type 0x0, start 0x7a65cf5, len 0x0
+kern/disk.c:312: Closing `hd0'.
+disk/raid.c:361: Scanning for RAID devices
+kern/disk.c:220: Opening `hd1'...
+grub-probe: info: the size of hd1 is 976773168
+kern/disk.c:368: Reading `hd1'...
+grub-probe: info: opening the device `/dev/hdg'
+kern/disk.c:312: Closing `hd1'.
+kern/disk.c:220: Opening `hd1'...
+grub-probe: info: the size of hd1 is 976773168
+kern/partition.c:106: Detecting gpt_partition_map...
+kern/disk.c:368: Reading `hd1'...
+kern/partition.c:112: gpt_partition_map detection failed.
+kern/partition.c:106: Detecting apple_partition_map...
+kern/disk.c:368: Reading `hd1'...
+partmap/apple.c:129: bad magic (found 0x0; wanted 0x4552
+kern/partition.c:112: apple_partition_map detection failed.
+kern/partition.c:106: Detecting pc_partition_map...
+kern/disk.c:368: Reading `hd1'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+kern/partition.c:117: pc_partition_map detection succeeded.
+kern/disk.c:368: Reading `hd1'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+disk/raid.c:361: Scanning for RAID devices
+kern/disk.c:220: Opening `hd1,1'...
+grub-probe: info: the size of hd1 is 976773168
+kern/disk.c:368: Reading `hd1,1'...
+kern/disk.c:368: Reading `hd1,1'...
+partmap/apple.c:129: bad magic (found 0x0; wanted 0x4552
+kern/disk.c:368: Reading `hd1,1'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+kern/disk.c:368: Reading `hd1,1'...
+grub-probe: info: opening the device `/dev/hdg1'
+grub-probe: info: opening the device `/dev/hdg1'
+kern/disk.c:312: Closing `hd1,1'.
+partmap/pc.c:143: partition 1: flag 0x0, type 0x0, start 0x0, len 0x0
+partmap/pc.c:143: partition 2: flag 0x0, type 0x0, start 0x0, len 0x0
+partmap/pc.c:143: partition 3: flag 0x0, type 0x0, start 0x0, len 0x0
+kern/disk.c:312: Closing `hd1'.
+disk/raid.c:361: Scanning for RAID devices
+kern/disk.c:220: Opening `hd2'...
+grub-probe: info: the size of hd2 is 976773168
+kern/disk.c:368: Reading `hd2'...
+grub-probe: info: opening the device `/dev/hdh'
+kern/disk.c:312: Closing `hd2'.
+kern/disk.c:220: Opening `hd2'...
+grub-probe: info: the size of hd2 is 976773168
+kern/partition.c:106: Detecting gpt_partition_map...
+kern/disk.c:368: Reading `hd2'...
+kern/partition.c:112: gpt_partition_map detection failed.
+kern/partition.c:106: Detecting apple_partition_map...
+kern/disk.c:368: Reading `hd2'...
+partmap/apple.c:129: bad magic (found 0x0; wanted 0x4552
+kern/partition.c:112: apple_partition_map detection failed.
+kern/partition.c:106: Detecting pc_partition_map...
+kern/disk.c:368: Reading `hd2'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+kern/partition.c:117: pc_partition_map detection succeeded.
+kern/disk.c:368: Reading `hd2'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+disk/raid.c:361: Scanning for RAID devices
+kern/disk.c:220: Opening `hd2,1'...
+grub-probe: info: the size of hd2 is 976773168
+kern/disk.c:368: Reading `hd2,1'...
+kern/disk.c:368: Reading `hd2,1'...
+partmap/apple.c:129: bad magic (found 0x0; wanted 0x4552
+kern/disk.c:368: Reading `hd2,1'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x83, start 0x3f, len 0x3a384c02
+kern/disk.c:368: Reading `hd2,1'...
+grub-probe: info: opening the device `/dev/hdh1'
+grub-probe: info: opening the device `/dev/hdh1'
+kern/disk.c:312: Closing `hd2,1'.
+partmap/pc.c:143: partition 1: flag 0x0, type 0x0, start 0x0, len 0x0
+partmap/pc.c:143: partition 2: flag 0x0, type 0x0, start 0x0, len 0x0
+partmap/pc.c:143: partition 3: flag 0x0, type 0x0, start 0x0, len 0x0
+kern/disk.c:312: Closing `hd2'.
+grub-probe: info: /dev/hde3 starts from 80292870
+grub-probe: info: opening the device hd0
+kern/disk.c:220: Opening `hd0'...
+grub-probe: info: the size of hd0 is 312581808
+kern/partition.c:106: Detecting gpt_partition_map...
+kern/disk.c:368: Reading `hd0'...
+kern/partition.c:112: gpt_partition_map detection failed.
+kern/partition.c:106: Detecting apple_partition_map...
+kern/disk.c:368: Reading `hd0'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/partition.c:112: apple_partition_map detection failed.
+kern/partition.c:106: Detecting pc_partition_map...
+kern/disk.c:368: Reading `hd0'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+kern/partition.c:117: pc_partition_map detection succeeded.
+kern/disk.c:368: Reading `hd0'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+grub-probe: info: DOS partition 0 starts from 63
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+grub-probe: info: DOS partition 1 starts from 80084025
+partmap/pc.c:143: partition 2: flag 0x0, type 0x83, start 0x4c92c06, len 0x274c3c5
+grub-probe: info: DOS partition 2 starts from 80292870
+grub-probe: info: opening hd0,3
+kern/disk.c:220: Opening `hd0,3'...
+grub-probe: info: the size of hd0 is 312581808
+kern/disk.c:368: Reading `hd0,3'...
+kern/disk.c:368: Reading `hd0,3'...
+partmap/apple.c:129: bad magic (found 0xfc31; wanted 0x4552
+kern/disk.c:368: Reading `hd0,3'...
+partmap/pc.c:143: partition 0: flag 0x0, type 0x7, start 0x3f, len 0x4c5fbfa
+partmap/pc.c:143: partition 1: flag 0x80, type 0x83, start 0x4c5fc39, len 0x32fcd
+partmap/pc.c:143: partition 2: flag 0x0, type 0x83, start 0x4c92c06, len 0x274c3c5
+kern/fs.c:83: Detecting afs...
+kern/disk.c:368: Reading `hd0,3'...
+kern/disk.c:368: Reading `hd0,3'...
+kern/fs.c:89: afs detection failed.
+kern/fs.c:83: Detecting xfs...
+kern/disk.c:368: Reading `hd0,3'...
+grub-probe: info: opening the device `/dev/hde3'
+grub-probe: info: opening the device `/dev/hde3'
+kern/disk.c:368: Reading `hd0,3'...
+grub-probe: info: opening the device `/dev/hde3'
+kern/disk.c:368: Reading `hd0,3'...
+grub-probe: info: opening the device `/dev/hde3'
+grub-probe: info: opening the device `/dev/hde3'
+kern/disk.c:368: Reading `hd0,3'...
+xfs
+kern/disk.c:312: Closing `hd0,3'.
+
+--Boundary-00=_ZLhjIPtardJEx45--
 
 
