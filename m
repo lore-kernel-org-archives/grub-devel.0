@@ -1,41 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KNYLC-0003oD-1h
-	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 15:25:06 -0400
+	id 1KNa9t-00020K-Rh
+	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 17:21:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KNYLA-0003nz-He
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 15:25:04 -0400
+	id 1KNa9r-0001zm-JN
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 17:21:31 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KNYL8-0003ne-VO
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 15:25:04 -0400
-Received: from [199.232.76.173] (port=47486 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KNYL8-0003nb-Rl
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 15:25:02 -0400
-Received: from lethe.ofobscurity.com ([64.85.165.57]:48634)
+	id 1KNa9p-0001zU-Pq
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 17:21:30 -0400
+Received: from [199.232.76.173] (port=49720 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KNa9p-0001zR-NF
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 17:21:29 -0400
+Received: from aybabtu.com ([69.60.117.155]:44628)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
-	id 1KNYL8-0005yT-GN
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 15:25:02 -0400
-Received: from user-160u3tu.cable.mindspring.com ([76.15.15.190]
-	helo=anan7.local) by lethe.ofobscurity.com with esmtpsa
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <Chris.Knadle@coredump.us>) id 1KNYL6-0008CT-N5
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 15:25:00 -0400
-From: Chris Knadle <Chris.Knadle@coredump.us>
-Organization: CoreDump.us
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KNa9p-0006jc-Bt
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 17:21:29 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KNa3J-0002AX-UN
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 23:14:46 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KNa8o-00020K-Ci
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 23:20:26 +0200
+Date: Mon, 28 Jul 2008 23:20:26 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 28 Jul 2008 15:25:00 -0400
-User-Agent: KMail/1.9.9
+Message-ID: <20080728212026.GA7386@thorin>
 References: <200804131734.50447.Chris.Knadle@coredump.us>
 	<200807281441.29191.Chris.Knadle@coredump.us>
 	<1217271348.4016.80.camel@fz-deb.local>
-In-Reply-To: <1217271348.4016.80.camel@fz-deb.local>
+	<200807281525.00219.Chris.Knadle@coredump.us>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Type: text/plain;
-  charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <200807281525.00219.Chris.Knadle@coredump.us>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+In-Reply-To: <200807281525.00219.Chris.Knadle@coredump.us>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: grub-probe fails to find PC partition due to Apple disklabel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -49,42 +53,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jul 2008 19:25:04 -0000
+X-List-Received-Date: Mon, 28 Jul 2008 21:21:32 -0000
 
-On Monday 28 July 2008, Felix Zielcke wrote:
-> Am Montag, den 28.07.2008, 14:41 -0400 schrieb Chris Knadle:
-> >    However on the last test I did make an error and left out the -d
-> > option to grub-probe, and that's required for the grub-probe to succeed,
-> > so unfortunately the output I posted is erroneous.
-> >    A new one is attached which has Robert's patch applied -- it does
-> > succeed in finding the partition, but unfortunately we can't fix the
-> > problem this way because I believe it makes Apple partition detection
-> > *always* fail.
->
-> Urgs, yeah didn't see that.
-> You have to use -d if you give a device.
-> Why do you think that with this it will always fail?
+On Mon, Jul 28, 2008 at 03:25:00PM -0400, Chris Knadle wrote:
+> On Monday 28 July 2008, Felix Zielcke wrote:
+> > Am Montag, den 28.07.2008, 14:41 -0400 schrieb Chris Knadle:
+> > >    However on the last test I did make an error and left out the -d
+> > > option to grub-probe, and that's required for the grub-probe to succeed,
+> > > so unfortunately the output I posted is erroneous.
+> > >    A new one is attached which has Robert's patch applied -- it does
+> > > succeed in finding the partition, but unfortunately we can't fix the
+> > > problem this way because I believe it makes Apple partition detection
+> > > *always* fail.
+> >
+> > Urgs, yeah didn't see that.
+> > You have to use -d if you give a device.
+> > Why do you think that with this it will always fail?
+> 
+>    Because the test that the patch does is to check for an HFS+ filesystem 
+> magic number against the first 2 bytes on the drive, which contains a jump 
+> vector for the Grub stage1 binary.  i.e. in order for the test to pass, Grub 
+> has to be unbootable.
 
-   Because the test that the patch does is to check for an HFS+ filesystem 
-magic number against the first 2 bytes on the drive, which contains a jump 
-vector for the Grub stage1 binary.  i.e. in order for the test to pass, Grub 
-has to be unbootable.
+My check has nothing to do with HFS+, it's based on the header magic number
+(0x4552), which differs from the partition magic (0x504D) but also from the
+HFS+ magic (0x482B, 0x4858).
 
-> Maybe you can try this out? :)
-
-   I normally don't run Apple machines.  I have an old 400MHz iMac G3 (the 
-type that is housed inside of a monitor) available to me, but replacing the 
-hard disk requires a somewhat messy disassembly effort.  I also have an 
-external Firewire enclosure I could theoretically try this with, but I don't 
-know how I'd get the G3 to attempt to boot on it.
-   I'd much rather be looking at C code than spending the next two days 
-futzing with an old Apple box.  :-/
-
-   -- Chris
+Please could you test it against an apple partmap?
 
 -- 
+Robert Millan
 
-Chris Knadle
-Chris.Knadle@coredump.us
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
