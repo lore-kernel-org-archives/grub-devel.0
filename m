@@ -1,47 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KNbNB-0001Kn-Nl
-	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 18:39:21 -0400
+	id 1KNbRT-0003A7-0C
+	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 18:43:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KNbN9-0001Jk-TN
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:39:19 -0400
+	id 1KNbRR-00039V-Ne
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:43:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KNbN8-0001Is-Cp
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:39:19 -0400
-Received: from [199.232.76.173] (port=45365 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KNbN8-0001Il-2V
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:39:18 -0400
-Received: from aybabtu.com ([69.60.117.155]:49685)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KNbN7-0000Mr-NK
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:39:17 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KNbGc-0002cQ-6l
-	for grub-devel@gnu.org; Tue, 29 Jul 2008 00:32:34 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KNbM6-0005Fq-SI
-	for grub-devel@gnu.org; Tue, 29 Jul 2008 00:38:14 +0200
-Date: Tue, 29 Jul 2008 00:38:14 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KNbRP-00038S-RV
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:43:45 -0400
+Received: from [199.232.76.173] (port=41331 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KNbRP-00038M-MJ
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:43:43 -0400
+Received: from c60.cesmail.net ([216.154.195.49]:21002)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
+	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KNbRP-0000yq-53
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:43:43 -0400
+Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
+	by c60.cesmail.net with ESMTP; 28 Jul 2008 18:43:41 -0400
+Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
+	[72.92.88.10])
+	by relay.cesmail.net (Postfix) with ESMTP id 592B5618F22
+	for <grub-devel@gnu.org>; Mon, 28 Jul 2008 18:43:41 -0400 (EDT)
+From: Pavel Roskin <proski@gnu.org>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080728223814.GA20150@thorin>
-References: <200804131734.50447.Chris.Knadle@coredump.us>
-	<200807281441.29191.Chris.Knadle@coredump.us>
-	<1217271348.4016.80.camel@fz-deb.local>
-	<200807281525.00219.Chris.Knadle@coredump.us>
-	<20080728212026.GA7386@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20080728212026.GA7386@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
+In-Reply-To: <488CF69C.8060407@t-online.de>
+References: <414717.45608.qm@web31604.mail.mud.yahoo.com>
+	<20080725081827.42534c83@gibibit.com> <488A1E3C.7030108@t-online.de>
+	<1217143046.16601.43.camel@ct>  <488CF69C.8060407@t-online.de>
+Content-Type: text/plain
+Date: Mon, 28 Jul 2008 18:43:40 -0400
+Message-Id: <1217285020.32395.41.camel@dv>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
+Content-Transfer-Encoding: 7bit
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: grub-probe fails to find PC partition due to Apple disklabel
+Subject: Re: Remove conf/*.mk from svn
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,46 +47,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jul 2008 22:39:20 -0000
+X-List-Received-Date: Mon, 28 Jul 2008 22:43:46 -0000
 
-On Mon, Jul 28, 2008 at 11:20:26PM +0200, Robert Millan wrote:
-> On Mon, Jul 28, 2008 at 03:25:00PM -0400, Chris Knadle wrote:
-> > On Monday 28 July 2008, Felix Zielcke wrote:
-> > > Am Montag, den 28.07.2008, 14:41 -0400 schrieb Chris Knadle:
-> > > >    However on the last test I did make an error and left out the -d
-> > > > option to grub-probe, and that's required for the grub-probe to succeed,
-> > > > so unfortunately the output I posted is erroneous.
-> > > >    A new one is attached which has Robert's patch applied -- it does
-> > > > succeed in finding the partition, but unfortunately we can't fix the
-> > > > problem this way because I believe it makes Apple partition detection
-> > > > *always* fail.
-> > >
-> > > Urgs, yeah didn't see that.
-> > > You have to use -d if you give a device.
-> > > Why do you think that with this it will always fail?
-> > 
-> >    Because the test that the patch does is to check for an HFS+ filesystem 
-> > magic number against the first 2 bytes on the drive, which contains a jump 
-> > vector for the Grub stage1 binary.  i.e. in order for the test to pass, Grub 
-> > has to be unbootable.
+On Mon, 2008-07-28 at 00:28 +0200, Christian Franke wrote:
+> Pavel Roskin wrote:
+
+> > At least we should put a message into *.mk files that would make it
+> > clear that they are generated.
+> >
+> >   
 > 
-> My check has nothing to do with HFS+, it's based on the header magic number
-> (0x4552), which differs from the partition magic (0x504D) but also from the
-> HFS+ magic (0x482B, 0x4858).
+> Yes.
+
+Done.
+
+> For a release tarball, It IMO also makes sense to include 
+> util/parser.tab.c. It is platform-independent and rarely changed. This 
+> would remove bison from the list of prerequisites.
+
+It seems to me that gendistlist.sh should be rewritten from scratch.
+It's completely outdated.  It should sort its output in C locale for
+consistency.  It should be smart enough not to pick *.sh files for which
+*.sh.in exists.  It should include documentation and all C files barred
+known exceptions (symlist.c, grub_*_init.c, mod-*.c)
+
+Once gendistlist.sh is good enough to allow "make distcheck" to pass,
+then we can do little adjustments and decide what should or should not
+be in the distribution.
+
+> >> BTW: autogen.sh should "touch stamp-h.in" to be consistent with
+> the 
+> >> Makefile rule for config.h.in.
+> >>     
+> >
+> > What difference would it make?
+> >
+> >   
 > 
-> Please could you test it against an apple partmap?
+> 
+> $ patch < patch_changing_configure.ac_or_aclocal.m4
+> 
+> $ ./autogen.sh # runs autoheader etc.
+> 
+> $ ./configure
+> 
+> $ make # re-runs autoheader because stamp-h.in was not updated
 
-Actually, it was simple for me to test, since Parted supports apple/mac
-partition tables.  The test I added succeeds with the partition I created,
-so it must be good.
-
-I just checked that in.  Thanks a lot for the long & tedious debugging process.
+Thanks.  Fixed.
 
 -- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Regards,
+Pavel Roskin
 
 
