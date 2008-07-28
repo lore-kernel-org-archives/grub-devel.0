@@ -1,40 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KNbRT-0003A7-0C
-	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 18:43:47 -0400
+	id 1KNbm8-0002np-I2
+	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 19:05:08 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KNbRR-00039V-Ne
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:43:45 -0400
+	id 1KNbm7-0002nU-CL
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 19:05:07 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KNbRP-00038S-RV
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:43:45 -0400
-Received: from [199.232.76.173] (port=41331 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KNbRP-00038M-MJ
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:43:43 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:21002)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KNbRP-0000yq-53
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 18:43:43 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 28 Jul 2008 18:43:41 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 592B5618F22
-	for <grub-devel@gnu.org>; Mon, 28 Jul 2008 18:43:41 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <488CF69C.8060407@t-online.de>
-References: <414717.45608.qm@web31604.mail.mud.yahoo.com>
-	<20080725081827.42534c83@gibibit.com> <488A1E3C.7030108@t-online.de>
-	<1217143046.16601.43.camel@ct>  <488CF69C.8060407@t-online.de>
-Content-Type: text/plain
-Date: Mon, 28 Jul 2008 18:43:40 -0400
-Message-Id: <1217285020.32395.41.camel@dv>
+	id 1KNbm6-0002mc-Iq
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 19:05:07 -0400
+Received: from [199.232.76.173] (port=35072 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KNbm6-0002mL-Dl
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 19:05:06 -0400
+Received: from moutng.kundenserver.de ([212.227.126.187]:58094)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <fzielcke@z-51.de>) id 1KNbm5-0003Nt-QJ
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 19:05:06 -0400
+Received: from [85.180.47.73] (e180047073.adsl.alicedsl.de [85.180.47.73])
+	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
+	id 0ML2xA-1KNbm517mE-00050W; Tue, 29 Jul 2008 01:05:05 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Jul 2008 01:05:07 +0200
+Message-Id: <1217286307.4016.107.camel@fz-deb.local>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: Remove conf/*.mk from svn
+X-Mailer: Evolution 2.22.3.1 
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V01U2FsdGVkX1/vCYAPqmNlwio4CHVDfE4TZymESFK2ksnSJXG
+	3fHmtUz574Uue5hVwnAyr09o24+XpVKTbLYNWk9kJ7K+mllY4g
+	XjThr4hGJ81eQmHV0YOd7yszYyy8UrO
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: grub-probe crashes on a linux softraid 1 with one disk beginning
+	to sync
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,56 +43,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jul 2008 22:43:46 -0000
+X-List-Received-Date: Mon, 28 Jul 2008 23:05:07 -0000
 
-On Mon, 2008-07-28 at 00:28 +0200, Christian Franke wrote:
-> Pavel Roskin wrote:
+grub-probe --device-map=3D/boot/grub/device.map --target=3Dpartmap --device=
+ /dev/md0
+showed pc
+and then segfaulted
 
-> > At least we should put a message into *.mk files that would make it
-> > clear that they are generated.
-> >
-> >   
-> 
-> Yes.
+/dev/md0 is raid1 with 2 disks but the second was just added to it, so
+it's syncing
+I try to trace this down and maybe provide a patch but probable someone
+else here is better and faster on this then me :)
+Even as .tar.bz2 the 2 files are too big for the list so you'll find them a=
+t [0]
+in case you need.
 
-Done.
 
-> For a release tarball, It IMO also makes sense to include 
-> util/parser.tab.c. It is platform-independent and rarely changed. This 
-> would remove bison from the list of prerequisites.
+#0  0x00000000004015f9 in probe_partmap (disk=3D0x0)
+at /home/fz/grub/grub2-1.96+20080724/util/grub-probe.c:87
+87	  if (disk->partition =3D=3D NULL)
+(gdb) bt full
+#0  0x00000000004015f9 in probe_partmap (disk=3D0x0)
+at /home/fz/grub/grub2-1.96+20080724/util/grub-probe.c:87
+	name =3D 0x0
+	underscore =3D 0x7f7916e9ea86 "\203=3D\233=EF=BF=BD-"
+#1  0x00000000004018ac in probe (path=3D0x0, device_name=3D0x7fff1f399a42
+"/dev/md0") at /home/fz/grub/grub2-1.96+20080724/util/grub-probe.c:182
+	list =3D (grub_disk_memberlist_t) 0x1f341d0
+	tmp =3D (grub_disk_memberlist_t) 0x1f341d0
+	drive_name =3D 0x1f34080 "md0"
+	grub_path =3D 0x0
+	filebuf_via_grub =3D 0x0
+	filebuf_via_sys =3D 0x0
+	abstraction_type =3D 2
+	dev =3D (grub_device_t) 0x1f34190
+	fs =3D (grub_fs_t) 0x0
+#2  0x0000000000401d98 in main (argc=3D5, argv=3D0x7fff1f397888)
+at /home/fz/grub/grub2-1.96+20080724/util/grub-probe.c:370
+	dev_map =3D 0x1f34010 "/boot/grub/device.map"
+	argument =3D 0x7fff1f399a42 "/dev/md0"
 
-It seems to me that gendistlist.sh should be rewritten from scratch.
-It's completely outdated.  It should sort its output in C locale for
-consistency.  It should be smart enough not to pick *.sh files for which
-*.sh.in exists.  It should include documentation and all C files barred
-known exceptions (symlist.c, grub_*_init.c, mod-*.c)
+[0] http://rapidshare.com/files/133187302/coredump.tar.bz2.html
 
-Once gendistlist.sh is good enough to allow "make distcheck" to pass,
-then we can do little adjustments and decide what should or should not
-be in the distribution.
-
-> >> BTW: autogen.sh should "touch stamp-h.in" to be consistent with
-> the 
-> >> Makefile rule for config.h.in.
-> >>     
-> >
-> > What difference would it make?
-> >
-> >   
-> 
-> 
-> $ patch < patch_changing_configure.ac_or_aclocal.m4
-> 
-> $ ./autogen.sh # runs autoheader etc.
-> 
-> $ ./configure
-> 
-> $ make # re-runs autoheader because stamp-h.in was not updated
-
-Thanks.  Fixed.
-
--- 
-Regards,
-Pavel Roskin
 
 
