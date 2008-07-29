@@ -1,51 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KNnh4-00021d-6i
-	for mharc-grub-devel@gnu.org; Tue, 29 Jul 2008 07:48:42 -0400
+	id 1KNrJO-0000K0-Ny
+	for mharc-grub-devel@gnu.org; Tue, 29 Jul 2008 11:40:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KNnh2-00020w-Ty
-	for grub-devel@gnu.org; Tue, 29 Jul 2008 07:48:40 -0400
+	id 1KNrJM-0000Gd-TA
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 11:40:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KNnh0-0001zy-TR
-	for grub-devel@gnu.org; Tue, 29 Jul 2008 07:48:40 -0400
-Received: from [199.232.76.173] (port=49925 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KNnh0-0001zv-Mq
-	for grub-devel@gnu.org; Tue, 29 Jul 2008 07:48:38 -0400
-Received: from ti-out-0910.google.com ([209.85.142.186]:1437)
+	id 1KNrJK-0000Bv-U0
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 11:40:28 -0400
+Received: from [199.232.76.173] (port=60967 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KNrJK-0000BR-Mq
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 11:40:26 -0400
+Received: from mailout04.t-online.de ([194.25.134.18]:58884)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KNnh0-0007cX-5b
-	for grub-devel@gnu.org; Tue, 29 Jul 2008 07:48:38 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so2323611tia.10
-	for <grub-devel@gnu.org>; Tue, 29 Jul 2008 04:48:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=ZUwWyJjWzj2RVQj62+/5tPmkaf/CpqEx5a9R6FYmzuE=;
-	b=Y7sB9243kRMBlWWkiLM1co9fx42kJzOgprbvYLrgR/exUdN+Qaf5qgLTwjPJJTMMq3
-	HJra7olEkqZrj+pcHNz+UQrtVXqIpca+jzguI1+T2qd10u7vDV89Hlo7VWaU4zMpoRxZ
-	KUbsOlRXt1ORHQcqAuMhSQTirx1dQ93fO23CY=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=fUsRqds/yskhOYu0cn36trr0oMl2wwY4iwFGXIJF5lbGnG6j7q4YGbwf2U9ZfPqHu4
-	DPz1omtyMFxCrIZXjX+H56rd3vALNpO8cTBauQwwZLNx/RUIgAe7F/GDnnEfgc2Flx6P
-	O0iCfs2p/xCT/ANYvOnZglDfH74EYRGqTduGU=
-Received: by 10.110.16.13 with SMTP id 13mr7476088tip.24.1217332115106;
-	Tue, 29 Jul 2008 04:48:35 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Tue, 29 Jul 2008 04:48:35 -0700 (PDT)
-Message-ID: <ca0f59980807290448r1427f0f4t2c55c37cab21c17f@mail.gmail.com>
-Date: Tue, 29 Jul 2008 19:48:35 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1217239936.4016.14.camel@fz-deb.local>
+	(envelope-from <Christian.Franke@t-online.de>) id 1KNrJK-0006FM-Bl
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 11:40:26 -0400
+Received: from fwd27.aul.t-online.de by mailout04.sul.t-online.de with smtp 
+	id 1KNrJH-00012H-0B; Tue, 29 Jul 2008 17:40:23 +0200
+Received: from [10.3.2.2]
+	(rCnBt4ZlohNn9KRO0OTMQ1DqVeChwaC3Pv6cEC-4kWbHtJ5xtN9YeQ0l12mJs4igtU@[217.235.201.206])
+	by fwd27.aul.t-online.de
+	with esmtp id 1KNrJ7-0hXE4e0; Tue, 29 Jul 2008 17:40:13 +0200
+Message-ID: <488F39DE.4020406@t-online.de>
+Date: Tue, 29 Jul 2008 17:40:14 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4888E3C5.9090707@t-online.de>
+	<20080725204016.GD18149@thorin>	<488B1E37.5000101@t-online.de>
+	<1217138942.16601.6.camel@ct> <20080727123946.GC11242@thorin>
+In-Reply-To: <20080727123946.GC11242@thorin>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <1217239936.4016.14.camel@fz-deb.local>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: GRUB has a problem with a big grub.cfg
+X-ID: rCnBt4ZlohNn9KRO0OTMQ1DqVeChwaC3Pv6cEC-4kWbHtJ5xtN9YeQ0l12mJs4igtU
+X-TOI-MSGID: 01dde36c-a77e-4864-b413-87bc83652594
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] update-grub for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -58,65 +49,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jul 2008 11:48:41 -0000
+X-List-Received-Date: Tue, 29 Jul 2008 15:40:29 -0000
 
-On Mon, Jul 28, 2008 at 6:12 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
-> GRUB 2 has a problem with many kernel entrys in grub.cfg
-> This works fine for me with grub-emu but not real GRUB
+Robert Millan wrote:
+> On Sun, Jul 27, 2008 at 02:09:02AM -0400, Pavel Roskin wrote:
+>   
+>> On Sat, 2008-07-26 at 14:53 +0200, Christian Franke wrote:
+>>     
+>>> Robert Millan wrote:
+>>>       
+>>>> On Thu, Jul 24, 2008 at 10:19:17PM +0200, Christian Franke wrote:
+>>>>   
+>>>>         
+>>>>> +  case "`uname 2>/dev/null`" in
+>>>>> +    CYGWIN*)
+>>>>>     
+>>>>>           
+>>>> Could this be done at build time instead? (when generating update-grub
+>>>> from update-grub.in)
+>>>>
+>>>>   
+>>>>         
+>>> Yes, of course. Some alternatives:
+>>>       
+>> ...
+>>
+>> I think it's better to have the check at the run time than any of those
+>> alternatives.  If we have many OS specific checks, then we can think how
+>> to leave the relevant ones.  At this point, it's probably not worth the
+>> trouble.
+>>     
 >
-> I reproduced this now in qemu 0.9.1-5 from debian unstable
-> Attached is the floppy image i used and the kernel entrys i added to the
-> insmod lines generated by grub-mkrescue
+> Ok I don't mind.  It was just a suggestion.
 >
-> Welcome to GRUB!
->
-> free magic is broken at 0x7f17a00: 0x3d616776
->
-> I tried to find out how big grub.cfg exactly must be for it to fail, but
-> I couldn't
-> I deleted the entrys in little chunks and then after GRUB loaded the
-> menu fine I added again some, but it keep displaying the menu fine with
-> the new entrys added.
-> So something in GRUB's memory management seems to be a bit broken with a
-> big grub.cfg
->
-> But I still wonder why you need that much kernels and now with testing
-> in qemu I noticed that the reporter has the exact same menuentrys more
-> then once in grub.cfg
+>   
 
-Hi,
+For now, I committed the original version with the run time check.
 
-I have found the bug, it's caused by buffer overflown. In get_line
-(normal/main.c), if the string length is multiple of 64, the ending \0
-will overflow the buffer, this patch fix the problem:
+Christian
 
-diff --git a/normal/main.c b/normal/main.c
-index e5458fc..70f2f1d 100644
---- a/normal/main.c
-+++ b/normal/main.c
-@@ -97,9 +97,6 @@ get_line (grub_file_t file)
- 	}
-       else
- 	{
--	  if (c == '\n')
--	    break;
--
- 	  if (pos >= max_len)
- 	    {
- 	      char *old_cmdline = cmdline;
-@@ -112,6 +109,9 @@ get_line (grub_file_t file)
- 		}
- 	    }
-
-+	  if (c == '\n')
-+	    break;
-+
- 	  cmdline[pos++] = c;
- 	}
-     }
-
-
--- 
-Bean
 
 
