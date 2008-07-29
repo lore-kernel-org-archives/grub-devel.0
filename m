@@ -1,42 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KNeuK-0007cS-Kg
-	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:48 -0400
+	id 1KNnh4-00021d-6i
+	for mharc-grub-devel@gnu.org; Tue, 29 Jul 2008 07:48:42 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KNeuJ-0007c7-D5
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:47 -0400
+	id 1KNnh2-00020w-Ty
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 07:48:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KNeuH-0007bj-Uo
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:46 -0400
-Received: from [199.232.76.173] (port=49014 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KNeuH-0007bg-RY
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:45 -0400
-Received: from lethe.ofobscurity.com ([64.85.165.57]:36497)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
-	id 1KNeuH-00023N-DA
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:45 -0400
-Received: from user-160u3tu.cable.mindspring.com ([76.15.15.190]
-	helo=anan7.local) by lethe.ofobscurity.com with esmtpsa
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
-	(envelope-from <Chris.Knadle@coredump.us>) id 1KNeuD-0003xt-3s
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:41 -0400
-From: Chris Knadle <Chris.Knadle@coredump.us>
-Organization: CoreDump.us
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Date: Mon, 28 Jul 2008 22:25:40 -0400
-User-Agent: KMail/1.9.9
-References: <200804131734.50447.Chris.Knadle@coredump.us>
-	<200807281525.00219.Chris.Knadle@coredump.us>
-	<20080728212026.GA7386@thorin>
-In-Reply-To: <20080728212026.GA7386@thorin>
+	id 1KNnh0-0001zy-TR
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 07:48:40 -0400
+Received: from [199.232.76.173] (port=49925 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KNnh0-0001zv-Mq
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 07:48:38 -0400
+Received: from ti-out-0910.google.com ([209.85.142.186]:1437)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KNnh0-0007cX-5b
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 07:48:38 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so2323611tia.10
+	for <grub-devel@gnu.org>; Tue, 29 Jul 2008 04:48:35 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=ZUwWyJjWzj2RVQj62+/5tPmkaf/CpqEx5a9R6FYmzuE=;
+	b=Y7sB9243kRMBlWWkiLM1co9fx42kJzOgprbvYLrgR/exUdN+Qaf5qgLTwjPJJTMMq3
+	HJra7olEkqZrj+pcHNz+UQrtVXqIpca+jzguI1+T2qd10u7vDV89Hlo7VWaU4zMpoRxZ
+	KUbsOlRXt1ORHQcqAuMhSQTirx1dQ93fO23CY=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=fUsRqds/yskhOYu0cn36trr0oMl2wwY4iwFGXIJF5lbGnG6j7q4YGbwf2U9ZfPqHu4
+	DPz1omtyMFxCrIZXjX+H56rd3vALNpO8cTBauQwwZLNx/RUIgAe7F/GDnnEfgc2Flx6P
+	O0iCfs2p/xCT/ANYvOnZglDfH74EYRGqTduGU=
+Received: by 10.110.16.13 with SMTP id 13mr7476088tip.24.1217332115106;
+	Tue, 29 Jul 2008 04:48:35 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 29 Jul 2008 04:48:35 -0700 (PDT)
+Message-ID: <ca0f59980807290448r1427f0f4t2c55c37cab21c17f@mail.gmail.com>
+Date: Tue, 29 Jul 2008 19:48:35 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1217239936.4016.14.camel@fz-deb.local>
 MIME-Version: 1.0
-Content-Type: text/plain;
-  charset="iso-8859-1"
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-Message-Id: <200807282225.40514.Chris.Knadle@coredump.us>
+References: <1217239936.4016.14.camel@fz-deb.local>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: grub-probe fails to find PC partition due to Apple disklabel
+Subject: Re: GRUB has a problem with a big grub.cfg
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,49 +58,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jul 2008 02:25:47 -0000
+X-List-Received-Date: Tue, 29 Jul 2008 11:48:41 -0000
 
-On Monday 28 July 2008, Robert Millan wrote:
-> On Mon, Jul 28, 2008 at 03:25:00PM -0400, Chris Knadle wrote:
-> > On Monday 28 July 2008, Felix Zielcke wrote:
-> > > Am Montag, den 28.07.2008, 14:41 -0400 schrieb Chris Knadle:
-> > > >    However on the last test I did make an error and left out the -d
-> > > > option to grub-probe, and that's required for the grub-probe to
-> > > > succeed, so unfortunately the output I posted is erroneous.
-> > > >    A new one is attached which has Robert's patch applied -- it does
-> > > > succeed in finding the partition, but unfortunately we can't fix the
-> > > > problem this way because I believe it makes Apple partition detection
-> > > > *always* fail.
-> > >
-> > > Urgs, yeah didn't see that.
-> > > You have to use -d if you give a device.
-> > > Why do you think that with this it will always fail?
-> >
-> >    Because the test that the patch does is to check for an HFS+
-> > filesystem magic number against the first 2 bytes on the drive, which
-> > contains a jump vector for the Grub stage1 binary.  i.e. in order for the
-> > test to pass, Grub has to be unbootable.
+On Mon, Jul 28, 2008 at 6:12 PM, Felix Zielcke <fzielcke@z-51.de> wrote:
+> GRUB 2 has a problem with many kernel entrys in grub.cfg
+> This works fine for me with grub-emu but not real GRUB
 >
-> My check has nothing to do with HFS+, it's based on the header magic number
-> (0x4552), which differs from the partition magic (0x504D) but also from the
-> HFS+ magic (0x482B, 0x4858).
+> I reproduced this now in qemu 0.9.1-5 from debian unstable
+> Attached is the floppy image i used and the kernel entrys i added to the
+> insmod lines generated by grub-mkrescue
 >
-> Please could you test it against an apple partmap?
+> Welcome to GRUB!
+>
+> free magic is broken at 0x7f17a00: 0x3d616776
+>
+> I tried to find out how big grub.cfg exactly must be for it to fail, but
+> I couldn't
+> I deleted the entrys in little chunks and then after GRUB loaded the
+> menu fine I added again some, but it keep displaying the menu fine with
+> the new entrys added.
+> So something in GRUB's memory management seems to be a bit broken with a
+> big grub.cfg
+>
+> But I still wonder why you need that much kernels and now with testing
+> in qemu I noticed that the reporter has the exact same menuentrys more
+> then once in grub.cfg
 
-   I just tested this on the iMac with a different HD and installing Debian 
-Lenny Beta2 (since I couldn't find a download for Etch) -- took forever to do 
-but turns out it was worth it -- your patch WORKS!  :-)  Congratulations.
+Hi,
 
-   This also means I misunderstood several things.  I must have misread what 
-exactly the 0x4552 magic number pertained to.  Ugh.
+I have found the bug, it's caused by buffer overflown. In get_line
+(normal/main.c), if the string length is multiple of 64, the ending \0
+will overflow the buffer, this patch fix the problem:
 
-   Thanks very much for hanging in there and fixing this.
+diff --git a/normal/main.c b/normal/main.c
+index e5458fc..70f2f1d 100644
+--- a/normal/main.c
++++ b/normal/main.c
+@@ -97,9 +97,6 @@ get_line (grub_file_t file)
+ 	}
+       else
+ 	{
+-	  if (c == '\n')
+-	    break;
+-
+ 	  if (pos >= max_len)
+ 	    {
+ 	      char *old_cmdline = cmdline;
+@@ -112,6 +109,9 @@ get_line (grub_file_t file)
+ 		}
+ 	    }
 
-   -- Chris   
++	  if (c == '\n')
++	    break;
++
+ 	  cmdline[pos++] = c;
+ 	}
+     }
+
 
 -- 
-
-Chris Knadle
-Chris.Knadle@coredump.us
+Bean
 
 
