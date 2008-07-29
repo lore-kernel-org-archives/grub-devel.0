@@ -1,36 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KNbm8-0002np-I2
-	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 19:05:08 -0400
+	id 1KNeuK-0007cS-Kg
+	for mharc-grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:48 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KNbm7-0002nU-CL
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 19:05:07 -0400
+	id 1KNeuJ-0007c7-D5
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:47 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KNbm6-0002mc-Iq
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 19:05:07 -0400
-Received: from [199.232.76.173] (port=35072 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KNbm6-0002mL-Dl
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 19:05:06 -0400
-Received: from moutng.kundenserver.de ([212.227.126.187]:58094)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KNbm5-0003Nt-QJ
-	for grub-devel@gnu.org; Mon, 28 Jul 2008 19:05:06 -0400
-Received: from [85.180.47.73] (e180047073.adsl.alicedsl.de [85.180.47.73])
-	by mrelayeu.kundenserver.de (node=mrelayeu7) with ESMTP (Nemesis)
-	id 0ML2xA-1KNbm517mE-00050W; Tue, 29 Jul 2008 01:05:05 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 29 Jul 2008 01:05:07 +0200
-Message-Id: <1217286307.4016.107.camel@fz-deb.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V01U2FsdGVkX1/vCYAPqmNlwio4CHVDfE4TZymESFK2ksnSJXG
-	3fHmtUz574Uue5hVwnAyr09o24+XpVKTbLYNWk9kJ7K+mllY4g
-	XjThr4hGJ81eQmHV0YOd7yszYyy8UrO
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: grub-probe crashes on a linux softraid 1 with one disk beginning
-	to sync
+	id 1KNeuH-0007bj-Uo
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:46 -0400
+Received: from [199.232.76.173] (port=49014 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KNeuH-0007bg-RY
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:45 -0400
+Received: from lethe.ofobscurity.com ([64.85.165.57]:36497)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <Chris.Knadle@coredump.us>)
+	id 1KNeuH-00023N-DA
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:45 -0400
+Received: from user-160u3tu.cable.mindspring.com ([76.15.15.190]
+	helo=anan7.local) by lethe.ofobscurity.com with esmtpsa
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.63)
+	(envelope-from <Chris.Knadle@coredump.us>) id 1KNeuD-0003xt-3s
+	for grub-devel@gnu.org; Mon, 28 Jul 2008 22:25:41 -0400
+From: Chris Knadle <Chris.Knadle@coredump.us>
+Organization: CoreDump.us
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Mon, 28 Jul 2008 22:25:40 -0400
+User-Agent: KMail/1.9.9
+References: <200804131734.50447.Chris.Knadle@coredump.us>
+	<200807281525.00219.Chris.Knadle@coredump.us>
+	<20080728212026.GA7386@thorin>
+In-Reply-To: <20080728212026.GA7386@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain;
+  charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <200807282225.40514.Chris.Knadle@coredump.us>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: grub-probe fails to find PC partition due to Apple disklabel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -43,47 +49,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jul 2008 23:05:07 -0000
+X-List-Received-Date: Tue, 29 Jul 2008 02:25:47 -0000
 
-grub-probe --device-map=3D/boot/grub/device.map --target=3Dpartmap --device=
- /dev/md0
-showed pc
-and then segfaulted
+On Monday 28 July 2008, Robert Millan wrote:
+> On Mon, Jul 28, 2008 at 03:25:00PM -0400, Chris Knadle wrote:
+> > On Monday 28 July 2008, Felix Zielcke wrote:
+> > > Am Montag, den 28.07.2008, 14:41 -0400 schrieb Chris Knadle:
+> > > >    However on the last test I did make an error and left out the -d
+> > > > option to grub-probe, and that's required for the grub-probe to
+> > > > succeed, so unfortunately the output I posted is erroneous.
+> > > >    A new one is attached which has Robert's patch applied -- it does
+> > > > succeed in finding the partition, but unfortunately we can't fix the
+> > > > problem this way because I believe it makes Apple partition detection
+> > > > *always* fail.
+> > >
+> > > Urgs, yeah didn't see that.
+> > > You have to use -d if you give a device.
+> > > Why do you think that with this it will always fail?
+> >
+> >    Because the test that the patch does is to check for an HFS+
+> > filesystem magic number against the first 2 bytes on the drive, which
+> > contains a jump vector for the Grub stage1 binary.  i.e. in order for the
+> > test to pass, Grub has to be unbootable.
+>
+> My check has nothing to do with HFS+, it's based on the header magic number
+> (0x4552), which differs from the partition magic (0x504D) but also from the
+> HFS+ magic (0x482B, 0x4858).
+>
+> Please could you test it against an apple partmap?
 
-/dev/md0 is raid1 with 2 disks but the second was just added to it, so
-it's syncing
-I try to trace this down and maybe provide a patch but probable someone
-else here is better and faster on this then me :)
-Even as .tar.bz2 the 2 files are too big for the list so you'll find them a=
-t [0]
-in case you need.
+   I just tested this on the iMac with a different HD and installing Debian 
+Lenny Beta2 (since I couldn't find a download for Etch) -- took forever to do 
+but turns out it was worth it -- your patch WORKS!  :-)  Congratulations.
 
+   This also means I misunderstood several things.  I must have misread what 
+exactly the 0x4552 magic number pertained to.  Ugh.
 
-#0  0x00000000004015f9 in probe_partmap (disk=3D0x0)
-at /home/fz/grub/grub2-1.96+20080724/util/grub-probe.c:87
-87	  if (disk->partition =3D=3D NULL)
-(gdb) bt full
-#0  0x00000000004015f9 in probe_partmap (disk=3D0x0)
-at /home/fz/grub/grub2-1.96+20080724/util/grub-probe.c:87
-	name =3D 0x0
-	underscore =3D 0x7f7916e9ea86 "\203=3D\233=EF=BF=BD-"
-#1  0x00000000004018ac in probe (path=3D0x0, device_name=3D0x7fff1f399a42
-"/dev/md0") at /home/fz/grub/grub2-1.96+20080724/util/grub-probe.c:182
-	list =3D (grub_disk_memberlist_t) 0x1f341d0
-	tmp =3D (grub_disk_memberlist_t) 0x1f341d0
-	drive_name =3D 0x1f34080 "md0"
-	grub_path =3D 0x0
-	filebuf_via_grub =3D 0x0
-	filebuf_via_sys =3D 0x0
-	abstraction_type =3D 2
-	dev =3D (grub_device_t) 0x1f34190
-	fs =3D (grub_fs_t) 0x0
-#2  0x0000000000401d98 in main (argc=3D5, argv=3D0x7fff1f397888)
-at /home/fz/grub/grub2-1.96+20080724/util/grub-probe.c:370
-	dev_map =3D 0x1f34010 "/boot/grub/device.map"
-	argument =3D 0x7fff1f399a42 "/dev/md0"
+   Thanks very much for hanging in there and fixing this.
 
-[0] http://rapidshare.com/files/133187302/coredump.tar.bz2.html
+   -- Chris   
 
+-- 
+
+Chris Knadle
+Chris.Knadle@coredump.us
 
 
