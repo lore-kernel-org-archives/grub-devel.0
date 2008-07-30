@@ -1,34 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOGJB-00053l-GX
-	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 14:21:57 -0400
+	id 1KOGMk-0006Jl-U1
+	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 14:25:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOGJ9-00053G-F8
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:21:55 -0400
+	id 1KOGMh-0006JI-9g
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:25:35 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOGJ6-000534-0C
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:21:54 -0400
-Received: from [199.232.76.173] (port=41148 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOGJ5-000531-RY
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:21:51 -0400
-Received: from web31601.mail.mud.yahoo.com ([68.142.198.147]:41598)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <viswesh_vichu@yahoo.com>) id 1KOGJ5-0004BC-IC
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:21:51 -0400
-Received: (qmail 26890 invoked by uid 60001); 30 Jul 2008 18:21:50 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Message-ID;
-	b=edyu+xfNVyHHVOqPNcDHfy6bP2z/kktvk/3eiWAoV4TpuSzbmOtyG4HVX3EkyCCS0VEiHidcGMI8ofX99OIo0sYuKz410cIpOMVdH01Y54ZENf93gvQIzx6vhN5B1EQNHs0ZLpsMDYV4iAw89G9ga9OZlPKezvoMcmApSabIBh8=;
-Received: from [202.62.94.130] by web31601.mail.mud.yahoo.com via HTTP;
-	Wed, 30 Jul 2008 11:21:50 PDT
-X-Mailer: YahooMailRC/1042.48 YahooMailWebService/0.7.218
-Date: Wed, 30 Jul 2008 11:21:50 -0700 (PDT)
-From: Viswesh S <viswesh_vichu@yahoo.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
+	id 1KOGMe-0006J3-S4
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:25:33 -0400
+Received: from [199.232.76.173] (port=41265 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOGMe-0006Iz-Jc
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:25:32 -0400
+Received: from rv-out-0708.google.com ([209.85.198.240]:46739)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <lordhabbit@gmail.com>) id 1KOGMe-0004qm-AR
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:25:32 -0400
+Received: by rv-out-0708.google.com with SMTP id k29so137209rvb.6
+	for <grub-devel@gnu.org>; Wed, 30 Jul 2008 11:25:31 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=AgJ9CJDlWsx8W7PzRXJ/z8HESkehFvC+mtkj5hdxMA8=;
+	b=uit2EZ0/44H6WQcpNOQrN84FKBp639fHCGO5MmgAiZo4BCB/McXOs0RqWCJMT/xVSN
+	tmuv9EbBEh7nvcqr8xxKsrAqi1SirJgMuuNNSsaMX9yfmwy0nlJgFIfFmJHvVd/uZKf+
+	eI+126qAaSjKObB6Tz1qXQG++R/iSudxy7S0I=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=XxYBBjxF+4FF954Z0QlHSYKk0NtWqMfUND7OHROGusz+wgTJcXSbgUuP/2tlTIf82p
+	N0r++xot+Dd4eqQhxZWD53CNceYY7S5XQvWT/aiVCOEFJRstb/DIWBbtPqxeXUsAitBg
+	niuNgUZHCSydXGHXoLXWSRkgQLCunn9dEtfjM=
+Received: by 10.141.106.14 with SMTP id i14mr1935552rvm.152.1217442331394;
+	Wed, 30 Jul 2008 11:25:31 -0700 (PDT)
+Received: by 10.140.139.2 with HTTP; Wed, 30 Jul 2008 11:25:31 -0700 (PDT)
+Message-ID: <bda1cfca0807301125g4f86c39fvd8027d98fdfea445@mail.gmail.com>
+Date: Wed, 30 Jul 2008 20:25:31 +0200
+From: "=?UTF-8?Q?Javier_Mart=C3=ADn?=" <lordhabbit@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1217449002.13339.7.camel@localhost>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-1959483493-1217442110=:26395"
-Message-ID: <641957.26395.qm@web31601.mail.mud.yahoo.com>
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Re: Windows
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+Content-Disposition: inline
+References: <1217442556.13410.7.camel@localhost> <1217435737.27405.9.camel@dv>
+	<1217446618.13410.22.camel@localhost>
+	<bda1cfca0807301100h160559acyd8b14111076a06f3@mail.gmail.com>
+	<1217449002.13339.7.camel@localhost>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Is it possble to use /dev/disk/by-id/ in grub.conf?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,63 +61,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jul 2008 18:21:56 -0000
+X-List-Received-Date: Wed, 30 Jul 2008 18:25:35 -0000
 
---0-1959483493-1217442110=:26395
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-The problem is that, I am not able to boot windows by this configuration.=
-=0AI am getting the error=0A"A disk read Error Occurred"=0AIf I make the wi=
-ndows disk as the first boot device,then windows is coming up properly.=0AH=
-ence I feel this is something to do with the grub2 configuration which is m=
-issing.=0AIf any needs any information(about my machine) to configure grub2=
- for windows,please let me know.=0ARegards,=0AViswesh=0A=0A=0A=0A----- Orig=
-inal Message ----=0AFrom: Pavel Roskin <proski@gnu.org>=0ATo: The developme=
-nt of GRUB 2 <grub-devel@gnu.org>=0ASent: Wednesday, 30 July, 2008 11:39:56=
- PM=0ASubject: Re: Windows=0A=0AOn Wed, 2008-07-30 at 11:00 -0700, Viswesh =
-S wrote:=0A> menuentry "Windows" {=0A>=C2=A0 =C2=A0 chainloader (hd1,1)+1=
-=0A> }=0A>=C2=A0 =0A> Is all this is sufficient or is there anything else I=
- should add.=0A=0AI think you are better off describing the problem, not as=
-king others to=0Aguess what could be wrong without knowing what the problem=
- is.=0A=0A-- =0ARegards,=0APavel Roskin=0A=0A=0A___________________________=
-____________________=0AGrub-devel mailing list=0AGrub-devel@gnu.org=0Ahttp:=
-//lists.gnu.org/mailman/listinfo/grub-devel=0A=0A=0A=0A      Unlimited free=
-dom, unlimited storage. Get it now, on http://help.yahoo.com/l/in/yahoo/mai=
-l/yahoomail/tools/tools-08.html/
---0-1959483493-1217442110=:26395
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-<html><head><style type=3D"text/css"><!-- DIV {margin:0px;} --></style></he=
-ad><body><div style=3D"font-family:arial, helvetica, sans-serif;font-size:1=
-0pt"><P>The problem is that, I am not able to boot windows by this configur=
-ation.</P>=0A<P>&nbsp;</P>=0A<P>I am getting the error</P>=0A<P>&nbsp;</P>=
-=0A<P>"A disk read Error Occurred"</P>=0A<P>&nbsp;</P>=0A<P>If I make the w=
-indows disk as the first boot device,then windows is coming up properly.</P=
->=0A<P>&nbsp;</P>=0A<P>Hence I feel this is something to do with the grub2 =
-configuration which is missing.</P>=0A<P>&nbsp;</P>=0A<P>If any needs any i=
-nformation(about my machine) to configure grub2 for windows,please let me k=
-now.</P>=0A<P>&nbsp;</P>=0A<P>Regards,</P>=0A<P>&nbsp;</P>=0A<P>Viswesh</P>=
-=0A<DIV><BR></DIV>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: arial, hel=
-vetica, sans-serif"><BR>=0A<DIV style=3D"FONT-SIZE: 10pt; FONT-FAMILY: aria=
-l, helvetica, sans-serif">----- Original Message ----<BR>From: Pavel Roskin=
- &lt;proski@gnu.org&gt;<BR>To: The development of GRUB 2 &lt;grub-devel@gnu=
-.org&gt;<BR>Sent: Wednesday, 30 July, 2008 11:39:56 PM<BR>Subject: Re: Wind=
-ows<BR><BR>On Wed, 2008-07-30 at 11:00 -0700, Viswesh S wrote:<BR>&gt; menu=
-entry "Windows" {<BR>&gt;&nbsp; &nbsp; chainloader (hd1,1)+1<BR>&gt; }<BR>&=
-gt;&nbsp; <BR>&gt; Is all this is sufficient or is there anything else I sh=
-ould add.<BR><BR>I think you are better off describing the problem, not ask=
-ing others to<BR>guess what could be wrong without knowing what the problem=
- is.<BR><BR>-- <BR>Regards,<BR>Pavel Roskin<BR><BR><BR>____________________=
-___________________________<BR>Grub-devel mailing list<BR><A href=3D"mailto=
-:Grub-devel@gnu.org" ymailto=3D"mailto:Grub-devel@gnu.org">Grub-devel@gnu.o=
-rg</A><BR><A href=3D"http://lists.gnu.org/mailman/listinfo/grub-devel"
- target=3D_blank>http://lists.gnu.org/mailman/listinfo/grub-devel</A><BR></=
-DIV></DIV></div><br>=0A=0A=0A      <!--6--><hr size=3D1></hr> Add more frie=
-nds to your messenger and enjoy! <a href=3D"http://in.rd.yahoo.com/tagline_=
-messenger_6/*http://in.messenger.yahoo.com/invite/"> Invite them now.</a></=
-body></html>
---0-1959483493-1217442110=:26395--
+MjAwOC83LzMwIEFuaXJ1ZGRoYSA8bWFpbGluZ19saXN0QG9yYW5nZS5ubD46Cj4KPiBPbiBXZWQs
+IDIwMDgtMDctMzAgYXQgMjA6MDAgKzAyMDAsIEphdmllciBNYXJ0w61uIHdyb3RlOgo+Cj4+IElm
+IHlvdXIgcHJvYmxlbSBpcyB3aGF0IGRldmljZSBuYW1lIHRvIHBhc3MgdG8gdGhlIGtlcm5lbCBj
+b21tYW5kCj4+IGxpbmUsIHlvdSBjYW4gdXNlIGEgbGluZSBsaWtlOgo+PiAgICAgbGludXggL3Zt
+bGludXogcm9vdD1VVUlEPWRpc2t1dWlkaGVyZQo+PiBhbmQgdGhlIHNhbWUgd2l0aCBMQUJFTD0g
+aWYgeW91ciBpbml0cmQgc3VwcG9ydHMgdGhlbSAobGlrZSBVYnVudHUncwo+PiBkZWZhdWx0IGlu
+aXRyZCBvciBHZW50b28ncyBgZ2Vua2VybmVsJyBpbml0cmQpLgo+PiBJZiwgb24gdGhlIG90aGVy
+IGhhbmQsIHlvdXIgcHJvYmxlbSBpcyB3aGF0IGRldmljZSB0byB1c2UgaW4gR1JVQiwgSQo+PiB0
+aGluayB0aGVyZSBpcyBhIGBzZWFyY2gnIGNvbW1hbmQgeW91IGNhbiBpbnZlc3RpZ2F0ZS4KPj4K
+Pgo+IElmIEkgdW5kZXJzdGFuZCB5b3UgY29ycmVjdGx5IEkgaGF2ZSB0byBhZGQgdGhlIGZvbGxv
+d2luZyBsaW5lIHRvIG15Cj4gZ3J1Yi5jb25mOgo+Cj4+IHRpdGxlPUdlbnRvbyBMaW51eCAoMi42
+LjI1LWdlbnRvby1yNikKPj4gcm9vdCAoaGQwLDEpCj4+IGtlcm5lbCAvYm9vdC9rZXJuZWwtZ2Vu
+a2VybmVsLXg4Ni0yLjYuMjUtZ2VudG9vLXI2IHJvb3Q9L2Rldi9yYW0wIGluaXQ9L2xpbnV4cmMg
+cmFtZGlzaz04MTkyIHJlYWxfcm9vdD1MQUJFTD1teV9sYWJlbCB1ZGV2CgpPaCwgc29ycnksIEkg
+ZGlkbid0IHJlYWxpemUgeW91IHdlcmUgdGFsa2luZyBhYm91dCBHUlVCIExlZ2FjeSAodGhpcwps
+aXN0IGlzIG1vc3RseSBhYm91dCB0aGUgZGV2ZWxvcG1lbnQgb2YgR1JVQiAyKS4gSSB0aGluayB5
+b3UgYXJlCm1pc3Npbmcgc29tZSAiaW5pdHJkIiAoR1JVQjIpIG9yICJtb2R1bGUiIChHUlVCMT8p
+IGxpbmUgYWZ0ZXIgdGhlCiJsaW51eCIgKEdSVUIyKSBvciAia2VybmVsIiAoR1JVQjEpIGxpbmUg
+LSBhbmQgdGhlIGdlbmtlcm5lbCBsaW5lCnNob3VsZCBub3QgYmUgaW4gdGhlIEdSVUIgY29uZmln
+IGZpbGVzIGF0IGFsbC4gVGhlIGV4YWN0IGJvb3QKcGFyYW1ldGVycyBhbmQgY29uZmlndXJhdGlv
+biBzaG91bGQgYmUgaW4gdGhlIEdlbnRvbyBkb2N1bWVudGF0aW9uOiBpZgpJIHJlbWVtYmVyIG15
+IEdlbnRvbyB0aW1lcyBjb3JyZWN0bHksIHRoZSBIYW5kYm9vayBzaG91bGQgaGF2ZSBhbGwgdGhl
+CmluZm8geW91IG5lZWQuIElmIHlvdSBtYWlsIG1lIGEgbGluayB0byB0aGUgcG9zdCByZWxhdGVk
+IHRvIHRoaXMgaXNzdWUKaW4gdGhlIEdlbnRvbyBmb3J1bXMsIEkgY2FuIGFuc3dlciB5b3UgYmV0
+dGVyIHRoYW4gaW4gdGhpcyBsaXN0LgoKPj4gZ2Vua2VybmVsIC0taW5zdGFsbCAtLWJvb3Rsb2Fk
+ZXI9Z3J1YiAtLW1lbnVjb25maWcgLS1kaXNrbGFiZWwgYWxsCj4KPiBGdXJ0aGVybW9yZSBJIGhh
+dmUgdG8gYnVpbGQgZ2Vua2VybmVsIHdpdGggdGhlICItLWRpc2tsYWJlbCIgb3B0aW9uIHRvIG1h
+a2UgaXQgd29yayByaWdodD8KPgo+PiBnZW5rZXJuZWwgLS1pbnN0YWxsIC0tYm9vdGxvYWRlcj1n
+cnViIC0tbWVudWNvbmZpZyAtLWRpc2tsYWJlbCBhbGwKPgo+Cj4gVGhhbmtzLAo+Cj4gQW5pcnVk
+ZGhhCj4KPgo+Cj4KPiBfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fXwo+IEdydWItZGV2ZWwgbWFpbGluZyBsaXN0Cj4gR3J1Yi1kZXZlbEBnbnUub3JnCj4gaHR0
+cDovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCj4K
 
 
