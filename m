@@ -1,54 +1,51 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOGMk-0006Jl-U1
-	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 14:25:38 -0400
+	id 1KOGQf-0006mC-2P
+	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 14:29:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOGMh-0006JI-9g
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:25:35 -0400
+	id 1KOGQc-0006lH-Pw
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:29:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOGMe-0006J3-S4
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:25:33 -0400
-Received: from [199.232.76.173] (port=41265 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOGMe-0006Iz-Jc
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:25:32 -0400
-Received: from rv-out-0708.google.com ([209.85.198.240]:46739)
+	id 1KOGQa-0006kH-P9
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:29:37 -0400
+Received: from [199.232.76.173] (port=54235 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOGQa-0006kE-Ji
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:29:36 -0400
+Received: from rv-out-0708.google.com ([209.85.198.249]:47005)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KOGMe-0004qm-AR
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:25:32 -0400
-Received: by rv-out-0708.google.com with SMTP id k29so137209rvb.6
-	for <grub-devel@gnu.org>; Wed, 30 Jul 2008 11:25:31 -0700 (PDT)
+	(envelope-from <lordhabbit@gmail.com>) id 1KOGQa-00077J-A7
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:29:36 -0400
+Received: by rv-out-0708.google.com with SMTP id k29so138894rvb.6
+	for <grub-devel@gnu.org>; Wed, 30 Jul 2008 11:29:35 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
 	:subject:in-reply-to:mime-version:content-type
 	:content-transfer-encoding:content-disposition:references;
-	bh=AgJ9CJDlWsx8W7PzRXJ/z8HESkehFvC+mtkj5hdxMA8=;
-	b=uit2EZ0/44H6WQcpNOQrN84FKBp639fHCGO5MmgAiZo4BCB/McXOs0RqWCJMT/xVSN
-	tmuv9EbBEh7nvcqr8xxKsrAqi1SirJgMuuNNSsaMX9yfmwy0nlJgFIfFmJHvVd/uZKf+
-	eI+126qAaSjKObB6Tz1qXQG++R/iSudxy7S0I=
+	bh=X6Y5jkOWe/TnPL+IGe3jdJ26fz/yxdQKBz3BbDSa0hk=;
+	b=EvI79NNqNqli2Wt6IhwlLn19mESoZe8hhSRKJmW/mGnAAEPdTnyvvKoMLtZeFdmFo2
+	7YuTA8hyv0l8K1sIl2M0m6mSKaeLCOoSOjlTnPE2G9ViT2WMKXKmKhA/CrOfTy1vagBU
+	KeasUWmVgdNgq1wPKaaMrPhH3vm9dFgGvKYz8=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
 	:content-type:content-transfer-encoding:content-disposition
 	:references;
-	b=XxYBBjxF+4FF954Z0QlHSYKk0NtWqMfUND7OHROGusz+wgTJcXSbgUuP/2tlTIf82p
-	N0r++xot+Dd4eqQhxZWD53CNceYY7S5XQvWT/aiVCOEFJRstb/DIWBbtPqxeXUsAitBg
-	niuNgUZHCSydXGHXoLXWSRkgQLCunn9dEtfjM=
-Received: by 10.141.106.14 with SMTP id i14mr1935552rvm.152.1217442331394;
-	Wed, 30 Jul 2008 11:25:31 -0700 (PDT)
-Received: by 10.140.139.2 with HTTP; Wed, 30 Jul 2008 11:25:31 -0700 (PDT)
-Message-ID: <bda1cfca0807301125g4f86c39fvd8027d98fdfea445@mail.gmail.com>
-Date: Wed, 30 Jul 2008 20:25:31 +0200
+	b=Mz1jfP4KB6TnxzRhEDElAanUwbm+hhGtelqFeJrZaGvkPwQEHniHIGhUTBD2FwjR53
+	KOMq1+lBW3pZZxcFJWznpcBiUrpolH9w+gMChCcyOTKK3EDorOkjJMWvlg99IIrkrHuw
+	vjHMlr9iFa7q77CKf17dpkuvCl/Uf2b551Nx8=
+Received: by 10.141.203.7 with SMTP id f7mr4675811rvq.7.1217442574496;
+	Wed, 30 Jul 2008 11:29:34 -0700 (PDT)
+Received: by 10.140.139.2 with HTTP; Wed, 30 Jul 2008 11:29:34 -0700 (PDT)
+Message-ID: <bda1cfca0807301129mff809betb58e64b28ac99d66@mail.gmail.com>
+Date: Wed, 30 Jul 2008 20:29:34 +0200
 From: "=?UTF-8?Q?Javier_Mart=C3=ADn?=" <lordhabbit@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1217449002.13339.7.camel@localhost>
+In-Reply-To: <641957.26395.qm@web31601.mail.mud.yahoo.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
-References: <1217442556.13410.7.camel@localhost> <1217435737.27405.9.camel@dv>
-	<1217446618.13410.22.camel@localhost>
-	<bda1cfca0807301100h160559acyd8b14111076a06f3@mail.gmail.com>
-	<1217449002.13339.7.camel@localhost>
+References: <641957.26395.qm@web31601.mail.mud.yahoo.com>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Is it possble to use /dev/disk/by-id/ in grub.conf?
+Subject: Re: Windows
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,39 +58,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jul 2008 18:25:35 -0000
+X-List-Received-Date: Wed, 30 Jul 2008 18:29:39 -0000
 
-MjAwOC83LzMwIEFuaXJ1ZGRoYSA8bWFpbGluZ19saXN0QG9yYW5nZS5ubD46Cj4KPiBPbiBXZWQs
-IDIwMDgtMDctMzAgYXQgMjA6MDAgKzAyMDAsIEphdmllciBNYXJ0w61uIHdyb3RlOgo+Cj4+IElm
-IHlvdXIgcHJvYmxlbSBpcyB3aGF0IGRldmljZSBuYW1lIHRvIHBhc3MgdG8gdGhlIGtlcm5lbCBj
-b21tYW5kCj4+IGxpbmUsIHlvdSBjYW4gdXNlIGEgbGluZSBsaWtlOgo+PiAgICAgbGludXggL3Zt
-bGludXogcm9vdD1VVUlEPWRpc2t1dWlkaGVyZQo+PiBhbmQgdGhlIHNhbWUgd2l0aCBMQUJFTD0g
-aWYgeW91ciBpbml0cmQgc3VwcG9ydHMgdGhlbSAobGlrZSBVYnVudHUncwo+PiBkZWZhdWx0IGlu
-aXRyZCBvciBHZW50b28ncyBgZ2Vua2VybmVsJyBpbml0cmQpLgo+PiBJZiwgb24gdGhlIG90aGVy
-IGhhbmQsIHlvdXIgcHJvYmxlbSBpcyB3aGF0IGRldmljZSB0byB1c2UgaW4gR1JVQiwgSQo+PiB0
-aGluayB0aGVyZSBpcyBhIGBzZWFyY2gnIGNvbW1hbmQgeW91IGNhbiBpbnZlc3RpZ2F0ZS4KPj4K
-Pgo+IElmIEkgdW5kZXJzdGFuZCB5b3UgY29ycmVjdGx5IEkgaGF2ZSB0byBhZGQgdGhlIGZvbGxv
-d2luZyBsaW5lIHRvIG15Cj4gZ3J1Yi5jb25mOgo+Cj4+IHRpdGxlPUdlbnRvbyBMaW51eCAoMi42
-LjI1LWdlbnRvby1yNikKPj4gcm9vdCAoaGQwLDEpCj4+IGtlcm5lbCAvYm9vdC9rZXJuZWwtZ2Vu
-a2VybmVsLXg4Ni0yLjYuMjUtZ2VudG9vLXI2IHJvb3Q9L2Rldi9yYW0wIGluaXQ9L2xpbnV4cmMg
-cmFtZGlzaz04MTkyIHJlYWxfcm9vdD1MQUJFTD1teV9sYWJlbCB1ZGV2CgpPaCwgc29ycnksIEkg
-ZGlkbid0IHJlYWxpemUgeW91IHdlcmUgdGFsa2luZyBhYm91dCBHUlVCIExlZ2FjeSAodGhpcwps
-aXN0IGlzIG1vc3RseSBhYm91dCB0aGUgZGV2ZWxvcG1lbnQgb2YgR1JVQiAyKS4gSSB0aGluayB5
-b3UgYXJlCm1pc3Npbmcgc29tZSAiaW5pdHJkIiAoR1JVQjIpIG9yICJtb2R1bGUiIChHUlVCMT8p
-IGxpbmUgYWZ0ZXIgdGhlCiJsaW51eCIgKEdSVUIyKSBvciAia2VybmVsIiAoR1JVQjEpIGxpbmUg
-LSBhbmQgdGhlIGdlbmtlcm5lbCBsaW5lCnNob3VsZCBub3QgYmUgaW4gdGhlIEdSVUIgY29uZmln
-IGZpbGVzIGF0IGFsbC4gVGhlIGV4YWN0IGJvb3QKcGFyYW1ldGVycyBhbmQgY29uZmlndXJhdGlv
-biBzaG91bGQgYmUgaW4gdGhlIEdlbnRvbyBkb2N1bWVudGF0aW9uOiBpZgpJIHJlbWVtYmVyIG15
-IEdlbnRvbyB0aW1lcyBjb3JyZWN0bHksIHRoZSBIYW5kYm9vayBzaG91bGQgaGF2ZSBhbGwgdGhl
-CmluZm8geW91IG5lZWQuIElmIHlvdSBtYWlsIG1lIGEgbGluayB0byB0aGUgcG9zdCByZWxhdGVk
-IHRvIHRoaXMgaXNzdWUKaW4gdGhlIEdlbnRvbyBmb3J1bXMsIEkgY2FuIGFuc3dlciB5b3UgYmV0
-dGVyIHRoYW4gaW4gdGhpcyBsaXN0LgoKPj4gZ2Vua2VybmVsIC0taW5zdGFsbCAtLWJvb3Rsb2Fk
-ZXI9Z3J1YiAtLW1lbnVjb25maWcgLS1kaXNrbGFiZWwgYWxsCj4KPiBGdXJ0aGVybW9yZSBJIGhh
-dmUgdG8gYnVpbGQgZ2Vua2VybmVsIHdpdGggdGhlICItLWRpc2tsYWJlbCIgb3B0aW9uIHRvIG1h
-a2UgaXQgd29yayByaWdodD8KPgo+PiBnZW5rZXJuZWwgLS1pbnN0YWxsIC0tYm9vdGxvYWRlcj1n
-cnViIC0tbWVudWNvbmZpZyAtLWRpc2tsYWJlbCBhbGwKPgo+Cj4gVGhhbmtzLAo+Cj4gQW5pcnVk
-ZGhhCj4KPgo+Cj4KPiBfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fXwo+IEdydWItZGV2ZWwgbWFpbGluZyBsaXN0Cj4gR3J1Yi1kZXZlbEBnbnUub3JnCj4gaHR0
-cDovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsCj4K
+2008/7/30 Viswesh S <viswesh_vichu@yahoo.com>:
+> The problem is that, I am not able to boot windows by this configuration.
+>
+>
+>
+> I am getting the error
+>
+>
+>
+> "A disk read Error Occurred"
+>
+>
+>
+> If I make the windows disk as the first boot device,then windows is coming
+> up properly.
+Drivemap module to the rescue!! ^^
+Hoping to resurrect the discussion about it, I developed the module
+for just that purpose: I have a similar configuration, in which
+Windows refuses to boot if its drive is not "the first BIOS drive".
+
+In some cases and versions of Windows you can make it work without the
+drivemap module with:
+menuentry "Windows" {
+    set root=(hd1,1)
+    chainloader +1
+}
+But not all versions of NTLDR obey the "boot drive" parameter passed
+in DL: in GRUB legacy, this was solved by the "map" command which made
+Windows believed it was booting from the first BIOS drive by
+intercepting all BIOS I/O calls and mapping the drive numbers - the
+proposed "drivemap" module does the same in GRUB2, but it's not been
+accepted yet (ahem xD).
+
+>
+>
+>
+> Hence I feel this is something to do with the grub2 configuration which is
+> missing.
+>
+>
+>
+> If any needs any information(about my machine) to configure grub2 for
+> windows,please let me know.
+>
+>
+>
+> Regards,
+>
+>
+>
+> Viswesh
+>
+> ----- Original Message ----
+> From: Pavel Roskin <proski@gnu.org>
+> To: The development of GRUB 2 <grub-devel@gnu.org>
+> Sent: Wednesday, 30 July, 2008 11:39:56 PM
+> Subject: Re: Windows
+>
+> On Wed, 2008-07-30 at 11:00 -0700, Viswesh S wrote:
+>> menuentry "Windows" {
+>>    chainloader (hd1,1)+1
+>> }
+>>
+>> Is all this is sufficient or is there anything else I should add.
+>
+> I think you are better off describing the problem, not asking others to
+> guess what could be wrong without knowing what the problem is.
+>
+> --
+> Regards,
+> Pavel Roskin
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+> ________________________________
+> Add more friends to your messenger and enjoy! Invite them now.
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
 
 
