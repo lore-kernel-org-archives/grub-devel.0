@@ -1,38 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOFbk-0002Wh-9f
-	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 13:37:04 -0400
+	id 1KOFy2-0000yV-3s
+	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:06 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOFbh-0002Vd-JK
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 13:37:01 -0400
+	id 1KOFy0-0000x5-PH
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:04 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOFbg-0002VR-U8
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 13:37:01 -0400
-Received: from [199.232.76.173] (port=35816 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOFbg-0002VO-OJ
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 13:37:00 -0400
-Received: from smtp-4.orange.nl ([193.252.22.249]:42290)
+	id 1KOFxz-0000w8-5O
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:04 -0400
+Received: from [199.232.76.173] (port=55866 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOFxy-0000vv-Op
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:02 -0400
+Received: from moutng.kundenserver.de ([212.227.126.171]:50240)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mailing_list@orange.nl>) id 1KOFbg-00054E-D8
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 13:37:00 -0400
-Received: from me-wanadoo.net (localhost [127.0.0.1])
-	by mwinf6302.online.nl (SMTP Server) with ESMTP id 5C7867000086
-	for <grub-devel@gnu.org>; Wed, 30 Jul 2008 19:36:59 +0200 (CEST)
-Received: from [192.168.2.173] (s5590cf7b.adsl.wanadoo.nl [85.144.207.123])
-	by mwinf6302.online.nl (SMTP Server) with ESMTP id 2191F7000085
-	for <grub-devel@gnu.org>; Wed, 30 Jul 2008 19:36:59 +0200 (CEST)
-X-ME-UUID: 20080730173659137.2191F7000085@mwinf6302.online.nl
-From: Aniruddha <mailing_list@orange.nl>
+	(envelope-from <fzielcke@z-51.de>) id 1KOFxy-0000dE-7v
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:02 -0400
+Received: from [85.180.34.54] (e180034054.adsl.alicedsl.de [85.180.34.54])
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1KOFxr0gC3-0000dt; Wed, 30 Jul 2008 19:59:55 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
 To: grub-devel@gnu.org
-In-Reply-To: <1217435737.27405.9.camel@dv>
-References: <1217442556.13410.7.camel@localhost> <1217435737.27405.9.camel@dv>
 Content-Type: text/plain
-Date: Wed, 30 Jul 2008 21:36:58 +0200
-Message-Id: <1217446618.13410.22.camel@localhost>
+Date: Wed, 30 Jul 2008 19:59:57 +0200
+Message-Id: <1217440797.23034.7.camel@fz-deb.local>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.12.3 
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
-Subject: Re: Is it possble to use /dev/disk/by-id/ in grub.conf?
+X-Provags-ID: V01U2FsdGVkX1/+ifKCGwgFY7ZrqpeMUSGr3wrvroC/tZQC8tq
+	gnyT/4+I+LnSEjCtfDN3oP1iRmKEgb4cLEk9l4JhH0l3MKTzcp
+	AK210xgGn7eOPkbGVWHHb/8sEkP45G8
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Cc: 487565-forwarded@bugs.debian.org
+Subject: booting grub2's core.img from grub2 or grub-legacy leads to a
+	double prefix with mdraid
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,33 +44,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jul 2008 17:37:02 -0000
+X-List-Received-Date: Wed, 30 Jul 2008 18:00:05 -0000
 
-On Wed, 2008-07-30 at 12:35 -0400, Pavel Roskin wrote:
-> I believe disk IDs are not supported yet.  If you describe your problem
-> in more details, it may motivate somebody to add disk ID support.  Or
-> perhaps you are missing a simple solution possible with the current
-> code.
+The multiboot code in grub2's core.img seems to be not correctly
+working, if it's loaded from grub-legacy or grub2 when you use mdraid
 
-Thanks for your quick response. The problem is that udev keeps changing my harddrive names 
-at each boot. Normally my root partition resides on /dev/sdc2. However with each reboot 
-this name changes (the last three boots it changed from /dev/sdb2 to /dev/sdf2 to /dev/sdc2). 
+As I already posted on Debian bug #487565
+If the System is on a mdraid 1 so the core.img prefix is (md0)/boot/grub
+then loading it from grub-legacy it becomes to (hd0,1)/boot/grub/
 
-I solved this partially by changing the /dev/sdc2 entry in fstab with a /dev/disk/by-id/my_device_id
-entry. Unfortunately grub has still /dev/sdc2 configured as root partition. This means I have to guess every
-boot which partition-name the root partition resides. I do this by entering devices names (after 
-the error message that grub couldn't find my root partition). I start with /dev/sda2 trying each letter 
-(sdb2, sdc2, sdd2) until I find the root partition.
-
-In order to solve this problem I would like to set the /dev/disk/by-id/ parameter in my grub.conf.
-I hope that explains the problem clearly. Thanks in advance!
-
-Regards,
-
-Aniruddha
-
-
-
+But now I tried loading core.img from grub2 with multiboot command
+and this leads to (fd0,1,a)(md0)/boot/grub/
+I don't use any BSD partitions just plain old msdos on Linux
+The same core.img embed and loading directly with grub2 in MBR does work
+fine.
 
 
 
