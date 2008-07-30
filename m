@@ -1,34 +1,33 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOKxF-0003sc-GW
-	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 19:19:37 -0400
+	id 1KOL8b-0002XT-E4
+	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 19:31:21 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOKxE-0003sP-OZ
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 19:19:36 -0400
+	id 1KOL8a-0002WV-2D
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 19:31:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOKxC-0003s5-Tl
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 19:19:36 -0400
-Received: from [199.232.76.173] (port=36402 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOKxC-0003s2-OX
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 19:19:34 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:62995)
+	id 1KOL8Y-0002VX-Cd
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 19:31:19 -0400
+Received: from [199.232.76.173] (port=54230 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOL8Y-0002VR-7b
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 19:31:18 -0400
+Received: from mendel.bio.caltech.edu ([131.215.12.38]:63769)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KOKxC-0002ar-Bw
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 19:19:34 -0400
-Received: from [85.180.34.54] (e180034054.adsl.alicedsl.de [85.180.34.54])
-	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
-	id 0ML31I-1KOKx12KJY-0000oI; Thu, 31 Jul 2008 01:19:23 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="=-Ob78cVMoet40zjF7fbMz"
-Date: Thu, 31 Jul 2008 01:19:25 +0200
-Message-Id: <1217459965.26275.14.camel@fz-deb.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX1+ktHKIbwfxlPq/L5Ttua+1sw3PDJOXLXqzqkA
-	Y6cZc+8n7cSp69JeSwG2IDUKG+HeUdceOmIIWNMdhdPnu9j+rr
-	RGICcQmZA3IleNiDXCXWs8RqeDI9zUx
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: [PATCH] skip over invalid BSD partitions
+	(envelope-from <mathog@caltech.edu>) id 1KOL8X-00044m-LH
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 19:31:17 -0400
+Received: from nobody by mendel.bio.caltech.edu with local (Exim 4.63)
+	(envelope-from <mathog@caltech.edu>)
+	id 1KOL8X-0001t0-2M; Wed, 30 Jul 2008 16:31:17 -0700
+From: "David Mathog" <mathog@caltech.edu>
+To: Colin D Bennett <colin@gibibit.com>,<grub-devel@gnu.org>
+X-Mailer: NeoMail 1.24
+X-IPAddress: 131.215.12.39
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Message-Id: <E1KOL8X-0001t0-2M@mendel.bio.caltech.edu>
+Date: Wed, 30 Jul 2008 16:31:17 -0700
+X-detected-kernel: by monty-python.gnu.org: Solaris 8 (1)
+Cc: 
+Subject: Re: Set the menu choice for next reboot without access to conf file?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,67 +40,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jul 2008 23:19:37 -0000
+X-List-Received-Date: Wed, 30 Jul 2008 23:31:20 -0000
 
+Colin D Bennett wrote:
 
---=-Ob78cVMoet40zjF7fbMz
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+> On Wed, 30 Jul 2008 15:25:11 -0700
+> "David Mathog" <mathog@caltech.edu> wrote:
+> 
+> > We have some systems which are remotely administered and dual boot
+> > linux and Windows.  Under linux there is access to the grub config
+> > file, but under Windows there is not.  The default grub menu option
+> > boots Windows. 
+> > 
+> > On linux
+> > 
+> >   grub-set-default 1
+> > 
+> > will tell grub to use the 2nd menu option (and so boot linux instead
+> > of Windows)) only for the next boot, so long as the grub config file
+> > is appropriately configured with "default saved".
+> > 
+> > If this command were applied from Windows would "grub-set-default"
+> > require access to the grub config file, or does grub-set-default just
+> > store an integer somewhere in the MBR, or elsewhere in the first disk
+> > track?
+> 
+> Are you using GRUB 2 or GRUB legacy (0.9x)?
 
-On invalid BSD partitions partmap/pc.c stops with reading the partitons,
-so grub doestn't know anything about the ones behind it.
-Attached patch fixes this and displays also the partition number not
-only the invalid magic it encounters
+Grub legacy.  I would consider going to Grub 2 if it provided a way to
+"reboot <menu option #>" easily from both Linux and Windows, without
+Windows requiring access to the config file.
 
-2008-07-31  Felix Zielcke  <fzielcke@z-51.de>
+Thanks,
 
-        * partmap/pc.c (pc_partition_map_iterate): Skip over invalid BSD partitions
-	or if there's no space for the disk label and print the partition number on a 
-	invalid magic
-
---=-Ob78cVMoet40zjF7fbMz
-Content-Disposition: attachment; filename=skip_invalid_bsd_parts.diff
-Content-Type: text/x-patch; name=skip_invalid_bsd_parts.diff; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-
-Index: partmap/pc.c
-===================================================================
---- partmap/pc.c	(Revision 1753)
-+++ partmap/pc.c	(Arbeitskopie)
-@@ -160,9 +160,11 @@
- 		{
- 		  /* Check if the BSD label is within the DOS partition.  */
- 		  if (p.len <= GRUB_PC_PARTITION_BSD_LABEL_SECTOR)
--		    return grub_error (GRUB_ERR_BAD_PART_TABLE,
--				       "no space for disk label");
--
-+		    {
-+		      grub_error (GRUB_ERR_BAD_PART_TABLE,
-+				  "no space for disk label");
-+		      continue;
-+		    }
- 		  /* Read the BSD label.  */
- 		  if (grub_disk_read (&raw,
- 				      (p.start
-@@ -175,10 +177,12 @@
- 		  /* Check if it is valid.  */
- 		  if (label.magic
- 		      != grub_cpu_to_le32 (GRUB_PC_PARTITION_BSD_LABEL_MAGIC))
--		    return grub_error (GRUB_ERR_BAD_PART_TABLE,
--				       "invalid disk label magic 0x%x",
--				       label.magic);
--
-+		    {
-+		      grub_error (GRUB_ERR_BAD_PART_TABLE,
-+				  "invalid disk label magic 0x%x on partition %d",
-+				  label.magic,p.index);
-+		      continue;
-+		    }
- 		  for (pcdata.bsd_part = 0;
- 		       pcdata.bsd_part < grub_cpu_to_le16 (label.num_partitions);
- 		       pcdata.bsd_part++)
-
---=-Ob78cVMoet40zjF7fbMz--
-
+David Mathog
+mathog@caltech.edu
+Manager, Sequence Analysis Facility, Biology Division, Caltech
 
 
