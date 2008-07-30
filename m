@@ -1,41 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KNvgc-0004gP-TH
-	for mharc-grub-devel@gnu.org; Tue, 29 Jul 2008 16:20:47 -0400
+	id 1KO2fr-0002FQ-G5
+	for mharc-grub-devel@gnu.org; Tue, 29 Jul 2008 23:48:27 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KNvga-0004cE-UN
-	for grub-devel@gnu.org; Tue, 29 Jul 2008 16:20:44 -0400
+	id 1KO2fp-0002DE-2t
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 23:48:25 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KNvga-0004aU-3u
-	for grub-devel@gnu.org; Tue, 29 Jul 2008 16:20:44 -0400
-Received: from [199.232.76.173] (port=56191 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KNvga-0004a9-0L
-	for grub-devel@gnu.org; Tue, 29 Jul 2008 16:20:44 -0400
-Received: from moutng.kundenserver.de ([212.227.126.171]:53422)
+	id 1KO2fm-0002AS-T1
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 23:48:24 -0400
+Received: from [199.232.76.173] (port=42803 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KO2fm-0002A1-LN
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 23:48:22 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191]:15863)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KNvgZ-00036P-JX
-	for grub-devel@gnu.org; Tue, 29 Jul 2008 16:20:43 -0400
-Received: from fz (e180016111.adsl.alicedsl.de [85.180.16.111])
-	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
-	id 0ML29c-1KNvgL3lCM-0000yO; Tue, 29 Jul 2008 22:20:30 +0200
-Message-ID: <D9B3B157382F47568EF6B303B6E162D2@fz>
-From: "Felix Zielcke" <fzielcke@z-51.de>
+	(envelope-from <bean123ch@gmail.com>) id 1KO2fm-0000d1-KQ
+	for grub-devel@gnu.org; Tue, 29 Jul 2008 23:48:22 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so48226tia.10
+	for <grub-devel@gnu.org>; Tue, 29 Jul 2008 20:48:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=Yzra3xgbXAIGVeJG0qbiw7ptjHrue6MP3sytVkDWE2o=;
+	b=SluX8WuCxmqjYSrbukM9GCHocIMFYRyRHW8KsmkfKayNvUtFShJFngbboh9hWOIy20
+	MKmtvIFvNQ0EcB3sV2JiDpl1PDw0Bkc5Ufe9b+z4gcE9vkF8i1QSNcAqE7UZlWlIQjlo
+	nFc6tC4gar0iqg+ARHoYLUYhqkdapcjb8cSM4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=B0VfAD47YOqbEIe2RzgZwy8ANNRsAGaf29BPD071ZY/gvAJwwsTLPtrY7Mh3LLfWKh
+	vMzE/hN51hQgqfznRfvQOCdtj3qFDiJICeLxpiUi/I8iYhhhhNp9GHjul165gFoedoSO
+	yLIU+lwmY2Gf4zDnRYjLmPJsuPXR+xR3sqdww=
+Received: by 10.110.47.17 with SMTP id u17mr8130070tiu.46.1217389699995;
+	Tue, 29 Jul 2008 20:48:19 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 29 Jul 2008 20:48:19 -0700 (PDT)
+Message-ID: <ca0f59980807292048h4144a455p8781d96f92ea6e6b@mail.gmail.com>
+Date: Wed, 30 Jul 2008 11:48:19 +0800
+From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-References: <1217286307.4016.107.camel@fz-deb.local>
-Date: Tue, 29 Jul 2008 22:20:29 +0200
+In-Reply-To: <ca0f59980807272208h1bdbf756y6e68c84b0b6fa0f6@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; format=flowed; charset="UTF-8"; reply-type=original
+Content-Type: text/plain; charset=ISO-8859-1
 Content-Transfer-Encoding: 7bit
-X-Priority: 3
-X-MSMail-Priority: Normal
-Importance: Normal
-X-Mailer: Microsoft Windows Live Mail 12.0.1606
-X-MimeOLE: Produced By Microsoft MimeOLE V12.0.1606
-X-Provags-ID: V01U2FsdGVkX180ZdnOTSzqYOw1xZUz0ia9eCWkXGud0IXJkUp
-	jbTPsp84x/WXmSY/99lzAlVS/2lWUSY1gi16bj961ME1pFN9W9
-	LRctQ4CJlOz+jKXLFK7MDzDRPfEVCMN
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: [PATCH] show an error instead of segfaulting on grub-probe -t
-	partmap on a unsynced raid
+Content-Disposition: inline
+References: <ca0f59980807271052o18cfc7f4x57b12a4bd32a087e@mail.gmail.com>
+	<20080727212509.GA24358@thorin>
+	<ca0f59980807272208h1bdbf756y6e68c84b0b6fa0f6@mail.gmail.com>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: [PATCH] buffered file read
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,38 +60,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jul 2008 20:20:45 -0000
+X-List-Received-Date: Wed, 30 Jul 2008 03:48:25 -0000
 
->#0  0x00000000004015f9 in probe_partmap (disk=0x0)
->at /home/fz/grub/grub2-1.96+20080724/util/grub-probe.c:87
->87   if (disk->partition == NULL)
+On Mon, Jul 28, 2008 at 1:08 PM, Bean <bean123ch@gmail.com> wrote:
+> Hi,
+>
+> I have added a buffer length parameter to grub_buffile_open:
+>
+> grub_file_t grub_buffile_open (const char *name, int size);
+>
+> size < 0: Load the whole file.
+> size = 0: Use default buffer size (8192 bytes)
+> size > 0: Custom buffer size = size
+>
+> The upper limit is 1m, if size > 1m, we set it to 1m.
+>
+> 2008-07-28  Bean  <bean123ch@gmail.com>
+>
+>        * conf/common.rmk (pkglib_MODULES): Add bufio.mod.
+>        (bufio_mod_SOURCES): New macro.
+>        (bufio_mod_CFLAGS): Likewise.
+>        (bufio_mod_LDFLAGS): Likewise.
+>
+>        * include/grub/bufio.h: New file.
+>
+>        * io/bufio.c: Likewise.
+>
+>        * video/png.c (grub_video_reader_png): Use grub_buffile_open to open
+>        file.
+>
+>        * video/jpeg.c (grub_video_reader_jpeg): Likewise.
+>
+>        * video/tga.c (grub_video_reader_tga): Likewise.
+>
+>        * font/manager.c (add_font): Likewise.
 
+Hi,
 
-This is really a good way to get more into this coding and debugging C stuff in general and especially, into grub2's code.
+If no one objects, I'd commit this patch soon.
 
-As far as I could find out now (more with trying it out then reading the code) grub itself can handle a raid1
-with one missing device or an unsynced one.
-Here's a patch which print an error on "grub-probe -t partmap /" instead of segfaulting.
-I have to find out why "grub-probe -t fs /" fails with one missing device but succeeds with an unsynced one.
-First I thought I let it continue and just print out a warning, but there's no grub_util_warn() and probable anyway better
-to reject installing grub on a not fully synced raid.
-
-Please comment :)
-
-
-Index: util/grub-probe.c
-===================================================================
---- util/grub-probe.c   (Revision 1747)
-+++ util/grub-probe.c   (Arbeitskopie)
-@@ -179,6 +179,8 @@
-        list = dev->disk->dev->memberlist (dev->disk);
-       while (list)
-        {
-+         if (! list->disk)
-+           grub_util_error ("At least one underlying device for %s is missing.",dev->disk->name);
-          probe_partmap (list->disk);
-          tmp = list->next;
-          free (list);
- 
+-- 
+Bean
 
 
