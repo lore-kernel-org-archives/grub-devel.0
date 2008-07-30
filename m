@@ -1,34 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOFyW-0001Af-K2
-	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:36 -0400
+	id 1KOFyY-0001BF-Sm
+	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOFyV-0001AZ-HL
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:35 -0400
+	id 1KOFyX-0001B6-KO
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOFyU-0001AL-99
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:35 -0400
-Received: from [199.232.76.173] (port=55879 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOFyU-0001AI-1o
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:34 -0400
-Received: from web31608.mail.mud.yahoo.com ([68.142.198.154]:40913)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <viswesh_vichu@yahoo.com>) id 1KOFyT-0000hS-Fy
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:33 -0400
-Received: (qmail 26651 invoked by uid 60001); 30 Jul 2008 18:00:31 -0000
-DomainKey-Signature: a=rsa-sha1; q=dns; c=nofws; s=s1024; d=yahoo.com;
-	h=Received:X-Mailer:Date:From:Subject:To:MIME-Version:Content-Type:Message-ID;
-	b=F55yjGzzc/Fu4VqWuKVC3hm4gXyyu3sJEnQjEUGpWtP60zDrTF4079kePf+VQyOdR4BQ9KJAOHHcXKvcTQc5qjeOSfEXXhvsOqTNeJ/6T5O1ddIygPRONq5fg6sa1d6e7T09ErxVB5kmOXSeOvcrdnJjpr9HWIPgnGGl0y7xGts=;
-Received: from [202.62.94.130] by web31608.mail.mud.yahoo.com via HTTP;
-	Wed, 30 Jul 2008 11:00:30 PDT
-X-Mailer: YahooMailRC/1042.48 YahooMailWebService/0.7.218
-Date: Wed, 30 Jul 2008 11:00:30 -0700 (PDT)
-From: Viswesh S <viswesh_vichu@yahoo.com>
-To: grub-devel@gnu.org
+	id 1KOFyW-0001Ai-PX
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:37 -0400
+Received: from [199.232.76.173] (port=55880 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOFyW-0001Ae-Je
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:36 -0400
+Received: from py-out-1112.google.com ([64.233.166.178]:15779)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <lordhabbit@gmail.com>) id 1KOFyW-0000hq-5C
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:36 -0400
+Received: by py-out-1112.google.com with SMTP id p76so90723pyb.1
+	for <grub-devel@gnu.org>; Wed, 30 Jul 2008 11:00:35 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=ccStp89f/atukwW+V8Cn0yK6lEQMl7LoofMXPL1UFRQ=;
+	b=m1yH0sQfNhVDKIrZIXpCkKPJCqE/JrcRWKMpUpgoQ3Gu93GQYkDb8msjyEE/iVJ/pp
+	/20RsDMQiKOeH1q2320hgAuwdZhrk+4TZdSXc5/gx+zFMZxeBZyPEVPu98Fhh6cGT1Oa
+	tGoGz5PoezqyhLbnTu/8xXUYpw8M9Ea+gYxUQ=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=EnzYHZ4PRoZ97mhfVcRyt8y3sI6TlZSdD9EbsZsJY9ens1Q4DfAxOyXCgJHQ6KeaAY
+	x1aq9LkcCOnTnangCJdwmO4o/HBmbCpV7CdipXHNIW9WP2H10a0yu65uiSeN+n8IGy8t
+	3tMCBDf0L2e12xPEi2bLG6TnrmiJOhsJqxGsA=
+Received: by 10.141.83.15 with SMTP id k15mr4636653rvl.74.1217440834653;
+	Wed, 30 Jul 2008 11:00:34 -0700 (PDT)
+Received: by 10.140.139.2 with HTTP; Wed, 30 Jul 2008 11:00:34 -0700 (PDT)
+Message-ID: <bda1cfca0807301100h160559acyd8b14111076a06f3@mail.gmail.com>
+Date: Wed, 30 Jul 2008 20:00:34 +0200
+From: "=?UTF-8?Q?Javier_Mart=C3=ADn?=" <lordhabbit@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <1217446618.13410.22.camel@localhost>
 MIME-Version: 1.0
-Content-Type: multipart/alternative; boundary="0-963941299-1217440830=:26585"
-Message-ID: <261342.26585.qm@web31608.mail.mud.yahoo.com>
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 6.x (1)
-Subject: Windows
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <1217442556.13410.7.camel@localhost> <1217435737.27405.9.camel@dv>
+	<1217446618.13410.22.camel@localhost>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: Is it possble to use /dev/disk/by-id/ in grub.conf?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -41,109 +59,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jul 2008 18:00:35 -0000
+X-List-Received-Date: Wed, 30 Jul 2008 18:00:37 -0000
 
---0-963941299-1217440830=:26585
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+2008/7/30 Aniruddha <mailing_list@orange.nl>:
+> On Wed, 2008-07-30 at 12:35 -0400, Pavel Roskin wrote:
+>> I believe disk IDs are not supported yet.  If you describe your problem
+>> in more details, it may motivate somebody to add disk ID support.  Or
+>> perhaps you are missing a simple solution possible with the current
+>> code.
+>
+> Thanks for your quick response. The problem is that udev keeps changing my harddrive names
+> at each boot. Normally my root partition resides on /dev/sdc2. However with each reboot
+> this name changes (the last three boots it changed from /dev/sdb2 to /dev/sdf2 to /dev/sdc2).
+>
+> I solved this partially by changing the /dev/sdc2 entry in fstab with a /dev/disk/by-id/my_device_id
+> entry. Unfortunately grub has still /dev/sdc2 configured as root partition. This means I have to guess every
+> boot which partition-name the root partition resides. I do this by entering devices names (after
+> the error message that grub couldn't find my root partition). I start with /dev/sda2 trying each letter
+> (sdb2, sdc2, sdd2) until I find the root partition.
+If your problem is what device name to pass to the kernel command
+line, you can use a line like:
+    linux /vmlinuz root=UUID=diskuuidhere
+and the same with LABEL= if your initrd supports them (like Ubuntu's
+default initrd or Gentoo's `genkernel' initrd).
+If, on the other hand, your problem is what device to use in GRUB, I
+think there is a `search' command you can investigate.
 
-Hi,=0AWith grub2,what are the things I should take care,=C2=A0if I have ano=
-ther hard disk (ide , primary) with windows.=0AMy initial boot device is a =
-sata one with linux.=0AThis is my device map =0A(hd0)=C2=A0=C2=A0 /dev/sda=
-=0A(hd1)=C2=A0=C2=A0 /dev/hda=0A=0AMy fdisk=0ADisk /dev/sda: 160.0 GB, 1600=
-41885696 bytes=0A255 heads, 63 sectors/track, 19457 cylinders=0AUnits =3D c=
-ylinders of 16065 * 512 =3D 8225280 bytes=0A=C2=A0=C2=A0 Device Boot=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 Start=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 End=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Blocks=C2=A0=C2=A0 Id=C2=A0 System=0A=
-/dev/sda1=C2=A0=C2=A0 *=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 1=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 3647=C2=A0=C2=A0=C2=
-=A0 29294496=C2=A0=C2=A0 83=C2=A0 Linux=0A/dev/sda2=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 3648=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 4133=C2=A0=C2=A0=C2=A0=C2=A0 3903795=C2=A0=C2=A0 82=C2=A0 L=
-inux swap / Solaris=0A/dev/sda3=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 4134=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 10322=C2=
-=A0=C2=A0=C2=A0 49713142+=C2=A0 83=C2=A0 Linux=0A/dev/sda4=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 10323=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 19457=C2=A0=C2=A0=C2=A0 73376887+=C2=A0=C2=A0 5=C2=A0 Extended=
-=0A/dev/sda5=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 10=
-323=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 19457=C2=A0=C2=A0=C2=A0 73376856=C2=
-=A0=C2=A0 83=C2=A0 Linux=0ADisk /dev/hda: 160.0 GB, 160041885696 bytes=0A25=
-5 heads, 63 sectors/track, 19457 cylinders=0AUnits =3D cylinders of 16065 *=
- 512 =3D 8225280 bytes=0A=C2=A0=C2=A0 Device Boot=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 Start=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 End=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 Blocks=C2=A0=C2=A0 Id=C2=A0 System=0A/dev/hda1=C2=A0=
-=C2=A0 *=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 1=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 9729=C2=A0=C2=A0=C2=A0 78148161=C2=
-=A0=C2=A0=C2=A0 7=C2=A0 HPFS/NTFS=0A/dev/hda2=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 9730=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 19458=C2=A0=C2=A0=C2=A0 78140416=C2=A0=C2=A0=C2=A0 7=C2=A0 HPFS/NTFS=0A=
-=0AThis is my grub.cfg for windows=0Amenuentry "GNU/Linux, linux 2.6.15-51-=
-amd64-k8" {=0A=C2=A0=C2=A0=C2=A0 linux=C2=A0=C2=A0 (hd0,1)/boot/vmlinuz-2.6=
-.15-51-amd64-k8 root=3D/dev/sda1 ro=0A=C2=A0=C2=A0=C2=A0 initrd=C2=A0 (hd0,=
-1)/boot/initrd.img-2.6.15-51-amd64-k8=0A}=0Amenuentry "GNU/Linux, linux 2.6=
-.15-51-amd64-k8 (single-user mode)" {=0A=C2=A0=C2=A0=C2=A0 linux=C2=A0=C2=
-=A0 (hd0,1)/boot/vmlinuz-2.6.15-51-amd64-k8 root=3D/dev/sda1 ro single=0A=
-=C2=A0=C2=A0=C2=A0 initrd=C2=A0 (hd0,1)/boot/initrd.img-2.6.15-51-amd64-k8=
-=0A}=0Amenuentry "Windows" {=0A=C2=A0=C2=A0=C2=A0 chainloader (hd1,1)+1=0A}=
-=0AIs all this is sufficient or is there anything else I should add.=0AVisw=
-esh=0A=0A=0A      Connect with friends all over the world. Get Yahoo! India=
- Messenger at http://in.messenger.yahoo.com/?wm=3Dn/
---0-963941299-1217440830=:26585
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-<html><head><style type=3D"text/css"><!-- DIV {margin:0px;} --></style></he=
-ad><body><div style=3D"font-family:arial, helvetica, sans-serif;font-size:1=
-0pt"><DIV>Hi,</DIV>=0A<DIV>&nbsp;</DIV>=0A<DIV>With grub2,what are the thin=
-gs I should take care,&nbsp;if I have another hard disk (ide , primary) wit=
-h windows.</DIV>=0A<DIV>&nbsp;</DIV>=0A<DIV>My initial boot device is a sat=
-a one with linux.</DIV>=0A<DIV>&nbsp;</DIV>=0A<DIV>This is my device map </=
-DIV>=0A<DIV>&nbsp;</DIV>=0A<DIV>(hd0)&nbsp;&nbsp; /dev/sda<BR>(hd1)&nbsp;&n=
-bsp; /dev/hda<BR></DIV>=0A<DIV>My fdisk</DIV>=0A<DIV>&nbsp;</DIV>=0A<DIV>Di=
-sk /dev/sda: 160.0 GB, 160041885696 bytes<BR>255 heads, 63 sectors/track, 1=
-9457 cylinders<BR>Units =3D cylinders of 16065 * 512 =3D 8225280 bytes</DIV=
->=0A<DIV>&nbsp;&nbsp; Device Boot&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Start&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; End&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-; Blocks&nbsp;&nbsp; Id&nbsp; System<BR>/dev/sda1&nbsp;&nbsp; *&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1&nbsp;&nbsp;&nbsp;&nbsp;&=
-nbsp;&nbsp;&nbsp; 3647&nbsp;&nbsp;&nbsp; 29294496&nbsp;&nbsp; 83&nbsp; Linu=
-x<BR>/dev/sda2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
-nbsp; 3648&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4133&nbsp;&nbsp;&nbsp;=
-&nbsp; 3903795&nbsp;&nbsp; 82&nbsp; Linux swap / Solaris<BR>/dev/sda3&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 4134&nbsp;&nbs=
-p;&nbsp;&nbsp;&nbsp;&nbsp; 10322&nbsp;&nbsp;&nbsp; 49713142+&nbsp; 83&nbsp;=
- Linux<BR>/dev/sda4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
-bsp; 10323&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 19457&nbsp;&nbsp;&nbsp; 7337=
-6887+&nbsp;&nbsp; 5&nbsp;
- Extended<BR>/dev/sda5&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
-;&nbsp; 10323&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 19457&nbsp;&nbsp;&nbsp; 7=
-3376856&nbsp;&nbsp; 83&nbsp; Linux</DIV>=0A<DIV>&nbsp;</DIV>=0A<DIV>Disk /d=
-ev/hda: 160.0 GB, 160041885696 bytes<BR>255 heads, 63 sectors/track, 19457 =
-cylinders<BR>Units =3D cylinders of 16065 * 512 =3D 8225280 bytes</DIV>=0A<=
-DIV>&nbsp;&nbsp; Device Boot&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Start&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; End&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Blo=
-cks&nbsp;&nbsp; Id&nbsp; System<BR>/dev/hda1&nbsp;&nbsp; *&nbsp;&nbsp;&nbsp=
-;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp; 9729&nbsp;&nbsp;&nbsp; 78148161&nbsp;&nbsp;&nbsp; 7&nbsp; HPFS=
-/NTFS<BR>/dev/hda2&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nb=
-sp;&nbsp; 9730&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 19458&nbsp;&nbsp;&nbsp; =
-78140416&nbsp;&nbsp;&nbsp; 7&nbsp; HPFS/NTFS<BR></DIV>=0A<DIV>&nbsp;</DIV>=
-=0A<DIV>This is my grub.cfg for windows</DIV>=0A<DIV>&nbsp;</DIV>=0A<DIV>me=
-nuentry "GNU/Linux, linux 2.6.15-51-amd64-k8" {<BR>&nbsp;&nbsp;&nbsp; linux=
-&nbsp;&nbsp; (hd0,1)/boot/vmlinuz-2.6.15-51-amd64-k8 root=3D/dev/sda1 ro<BR=
->&nbsp;&nbsp;&nbsp; initrd&nbsp; (hd0,1)/boot/initrd.img-2.6.15-51-amd64-k8=
-<BR>}<BR>menuentry "GNU/Linux, linux 2.6.15-51-amd64-k8 (single-user mode)"=
- {<BR>&nbsp;&nbsp;&nbsp; linux&nbsp;&nbsp; (hd0,1)/boot/vmlinuz-2.6.15-51-a=
-md64-k8 root=3D/dev/sda1 ro single<BR>&nbsp;&nbsp;&nbsp; initrd&nbsp; (hd0,=
-1)/boot/initrd.img-2.6.15-51-amd64-k8<BR>}<BR>menuentry "Windows" {<BR>&nbs=
-p;&nbsp;&nbsp; chainloader (hd1,1)+1<BR>}</DIV>=0A<DIV>&nbsp;</DIV>=0A<DIV>=
-Is all this is sufficient or is there anything else I should add.</DIV>=0A<=
-DIV>&nbsp;</DIV>=0A<DIV>Viswesh</DIV>=0A<DIV>&nbsp;</DIV>=0A<DIV>&nbsp;</DI=
-V>=0A<DIV>&nbsp;</DIV>=0A<DIV>&nbsp;</DIV>=0A<DIV>&nbsp;</DIV></div><br>=0A=
-=0A=0A=0A      <!--2--><hr size=3D1></hr> Unlimited freedom, unlimited stor=
-age. <a href=3D"http://in.rd.yahoo.com/tagline_mail_2/*http://help.yahoo.co=
-m/l/in/yahoo/mail/yahoomail/tools/tools-08.html/">Get it now</a></body></ht=
-ml>
---0-963941299-1217440830=:26585--
+>
+> In order to solve this problem I would like to set the /dev/disk/by-id/ parameter in my grub.conf.
+> I hope that explains the problem clearly. Thanks in advance!
+>
+> Regards,
+>
+> Aniruddha
+>
+>
+>
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
 
