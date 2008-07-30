@@ -1,52 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOFyY-0001BF-Sm
-	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:38 -0400
+	id 1KOG2Y-00028H-W3
+	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 14:04:47 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOFyX-0001B6-KO
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:37 -0400
+	id 1KOG2X-00027z-5P
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:04:45 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOFyW-0001Ai-PX
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:37 -0400
-Received: from [199.232.76.173] (port=55880 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOFyW-0001Ae-Je
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:36 -0400
-Received: from py-out-1112.google.com ([64.233.166.178]:15779)
+	id 1KOG2V-00027b-Nq
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:04:44 -0400
+Received: from [199.232.76.173] (port=59087 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOG2V-00027Y-Jr
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:04:43 -0400
+Received: from moutng.kundenserver.de ([212.227.126.174]:57471)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <lordhabbit@gmail.com>) id 1KOFyW-0000hq-5C
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:00:36 -0400
-Received: by py-out-1112.google.com with SMTP id p76so90723pyb.1
-	for <grub-devel@gnu.org>; Wed, 30 Jul 2008 11:00:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=ccStp89f/atukwW+V8Cn0yK6lEQMl7LoofMXPL1UFRQ=;
-	b=m1yH0sQfNhVDKIrZIXpCkKPJCqE/JrcRWKMpUpgoQ3Gu93GQYkDb8msjyEE/iVJ/pp
-	/20RsDMQiKOeH1q2320hgAuwdZhrk+4TZdSXc5/gx+zFMZxeBZyPEVPu98Fhh6cGT1Oa
-	tGoGz5PoezqyhLbnTu/8xXUYpw8M9Ea+gYxUQ=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=EnzYHZ4PRoZ97mhfVcRyt8y3sI6TlZSdD9EbsZsJY9ens1Q4DfAxOyXCgJHQ6KeaAY
-	x1aq9LkcCOnTnangCJdwmO4o/HBmbCpV7CdipXHNIW9WP2H10a0yu65uiSeN+n8IGy8t
-	3tMCBDf0L2e12xPEi2bLG6TnrmiJOhsJqxGsA=
-Received: by 10.141.83.15 with SMTP id k15mr4636653rvl.74.1217440834653;
-	Wed, 30 Jul 2008 11:00:34 -0700 (PDT)
-Received: by 10.140.139.2 with HTTP; Wed, 30 Jul 2008 11:00:34 -0700 (PDT)
-Message-ID: <bda1cfca0807301100h160559acyd8b14111076a06f3@mail.gmail.com>
-Date: Wed, 30 Jul 2008 20:00:34 +0200
-From: "=?UTF-8?Q?Javier_Mart=C3=ADn?=" <lordhabbit@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1217446618.13410.22.camel@localhost>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+	(envelope-from <fzielcke@z-51.de>) id 1KOG2V-0001LL-2a
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 14:04:43 -0400
+Received: from [85.180.34.54] (e180034054.adsl.alicedsl.de [85.180.34.54])
+	by mrelayeu.kundenserver.de (node=mrelayeu4) with ESMTP (Nemesis)
+	id 0ML21M-1KOG2U0c8v-0000jQ; Wed, 30 Jul 2008 20:04:42 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1217440797.23034.7.camel@fz-deb.local>
+References: <1217440797.23034.7.camel@fz-deb.local>
+Content-Type: text/plain
+Date: Wed, 30 Jul 2008 20:04:43 +0200
+Message-Id: <1217441083.23034.9.camel@fz-deb.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <1217442556.13410.7.camel@localhost> <1217435737.27405.9.camel@dv>
-	<1217446618.13410.22.camel@localhost>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: Is it possble to use /dev/disk/by-id/ in grub.conf?
+X-Provags-ID: V01U2FsdGVkX18EMaX5rR6bawXoqzdadX+5HjsvbyLU7/xcs40
+	8eXo96Pxpl68Km6gllwfGbgsLbvuOkcIQdZV0gBn43V2QfvSXx
+	wJVP2QhSkIMoP362pOtoSPwanwJHI/W
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: booting grub2's core.img from grub2 or grub-legacy leads to a
+	double prefix with mdraid
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -59,49 +45,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jul 2008 18:00:37 -0000
+X-List-Received-Date: Wed, 30 Jul 2008 18:04:45 -0000
 
-2008/7/30 Aniruddha <mailing_list@orange.nl>:
-> On Wed, 2008-07-30 at 12:35 -0400, Pavel Roskin wrote:
->> I believe disk IDs are not supported yet.  If you describe your problem
->> in more details, it may motivate somebody to add disk ID support.  Or
->> perhaps you are missing a simple solution possible with the current
->> code.
->
-> Thanks for your quick response. The problem is that udev keeps changing my harddrive names
-> at each boot. Normally my root partition resides on /dev/sdc2. However with each reboot
-> this name changes (the last three boots it changed from /dev/sdb2 to /dev/sdf2 to /dev/sdc2).
->
-> I solved this partially by changing the /dev/sdc2 entry in fstab with a /dev/disk/by-id/my_device_id
-> entry. Unfortunately grub has still /dev/sdc2 configured as root partition. This means I have to guess every
-> boot which partition-name the root partition resides. I do this by entering devices names (after
-> the error message that grub couldn't find my root partition). I start with /dev/sda2 trying each letter
-> (sdb2, sdc2, sdd2) until I find the root partition.
-If your problem is what device name to pass to the kernel command
-line, you can use a line like:
-    linux /vmlinuz root=UUID=diskuuidhere
-and the same with LABEL= if your initrd supports them (like Ubuntu's
-default initrd or Gentoo's `genkernel' initrd).
-If, on the other hand, your problem is what device to use in GRUB, I
-think there is a `search' command you can investigate.
+Am Mittwoch, den 30.07.2008, 19:59 +0200 schrieb Felix Zielcke:
 
->
-> In order to solve this problem I would like to set the /dev/disk/by-id/ parameter in my grub.conf.
-> I hope that explains the problem clearly. Thanks in advance!
->
-> Regards,
->
-> Aniruddha
->
->
->
->
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
->
+> If the System is on a mdraid 1 so the core.img prefix is (md0)/boot/grub
+> then loading it from grub-legacy it becomes to (hd0,1)/boot/grub/
+
+Urgs, sorry I meant (hd0,1)(md0)/boot/grub
+
 
 
