@@ -1,40 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KODKs-0002EL-8c
-	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 11:11:30 -0400
+	id 1KOEYI-0004b8-D4
+	for mharc-grub-devel@gnu.org; Wed, 30 Jul 2008 12:29:26 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KODKq-0002CV-3b
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 11:11:28 -0400
+	id 1KOEYF-0004YY-V7
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 12:29:24 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KODKp-0002BZ-7h
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 11:11:27 -0400
-Received: from [199.232.76.173] (port=49221 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KODKo-0002B5-Mr
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 11:11:26 -0400
-Received: from moutng.kundenserver.de ([212.227.126.174]:64573)
+	id 1KOEYD-0004V6-Ng
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 12:29:22 -0400
+Received: from [199.232.76.173] (port=58017 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOEYC-0004Uk-LM
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 12:29:20 -0400
+Received: from smtp-2.orange.nl ([193.252.22.242]:15908)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KODKn-0007D5-NR
-	for grub-devel@gnu.org; Wed, 30 Jul 2008 11:11:26 -0400
-Received: from [85.180.34.54] (e180034054.adsl.alicedsl.de [85.180.34.54])
-	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
-	id 0ML29c-1KODKl0zXm-0000tY; Wed, 30 Jul 2008 17:11:23 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1217417950.6234.6.camel@fz-deb.local>
-References: <1217286307.4016.107.camel@fz-deb.local>
-	<D9B3B157382F47568EF6B303B6E162D2@fz> <20080730103708.GA17771@thorin>
-	<1217417950.6234.6.camel@fz-deb.local>
+	(envelope-from <mailing_list@orange.nl>) id 1KOEYB-0002at-IJ
+	for grub-devel@gnu.org; Wed, 30 Jul 2008 12:29:19 -0400
+Received: from me-wanadoo.net (localhost [127.0.0.1])
+	by mwinf6112.online.nl (SMTP Server) with ESMTP id 900111C00085
+	for <grub-devel@gnu.org>; Wed, 30 Jul 2008 18:29:16 +0200 (CEST)
+Received: from [192.168.2.173] (s5590cf7b.adsl.wanadoo.nl [85.144.207.123])
+	by mwinf6112.online.nl (SMTP Server) with ESMTP id 553B81C00084
+	for <grub-devel@gnu.org>; Wed, 30 Jul 2008 18:29:16 +0200 (CEST)
+X-ME-UUID: 20080730162916349.553B81C00084@mwinf6112.online.nl
+From: Aniruddha <mailing_list@orange.nl>
+To: grub-devel@gnu.org
 Content-Type: text/plain
-Date: Wed, 30 Jul 2008 17:11:24 +0200
-Message-Id: <1217430684.6234.14.camel@fz-deb.local>
+Date: Wed, 30 Jul 2008 20:29:16 +0200
+Message-Id: <1217442556.13410.7.camel@localhost>
 Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
+X-Mailer: Evolution 2.12.3 
 Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX19UvmjSIPb3dT7xtuNCkUglQGxPInK645wOA15
-	iTHteX0aw+ULRzN2BGAz3PQ+AIsLRkm4kdU/14GDwkSo7dmQVm
-	BHPSXr5hI7QRmIoEnBOlMR/WCwKLadb
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] show an error instead of segfaulting on grub-probe -t
-	partmap on a unsynced raid
+X-detected-kernel: by monty-python.gnu.org: Linux 2.4-2.6
+Subject: Is it possble to use /dev/disk/by-id/ in grub.conf?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,75 +43,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 Jul 2008 15:11:28 -0000
+X-List-Received-Date: Wed, 30 Jul 2008 16:29:24 -0000
 
-Am Mittwoch, den 30.07.2008, 13:39 +0200 schrieb Felix Zielcke:
+Hi,
 
->         for (i = 0; i < array->total_devs; i++)
->           {
->             if (array->device[i])
-> 
-> 
+First of all my apologies if this is the wrong medium to post my
+question, this was most appropriate medium I could find. 
 
-Above code isn't correct either, as you can see on my mail before
-in my testing case device[0] is 0x0 and device[1] is the working one.
+I wonder  if it is possible (and if so how) to to define a (real_)root
+device in grub.conf for a /dev/disk/by-id/. I know it's possible for
+uuid but uuid also keeps renaming my harddrives whereas /dev/disk/by-id
+works fine. Thanks in advance!
 
-I don't think now that on RAID 1 there's a need for a warning/error on
-not fully synced mdraid
+Regards,
 
-Here's a patch which fixes this, if this is ok I'll have to think about
-the changelog.
-
-Please comment.
-
-Index: disk/raid.c
-===================================================================
---- disk/raid.c	(Revision 1753)
-+++ disk/raid.c	(Arbeitskopie)
-@@ -75,8 +75,10 @@
-   grub_disk_memberlist_t list = NULL, tmp;
-   unsigned int i;
-   
--  for (i = 0; i < array->total_devs; i++)
-+  for (i = 0; i < GRUB_RAID_MAX_DEVICES; i++)
-     {
-+      if (! array->device[i])
-+      	continue;
-       tmp = grub_malloc (sizeof (*tmp));
-       tmp->disk = array->device[i];
-       tmp->next = list;
-@@ -213,7 +215,7 @@
-       {
- 	unsigned int i = 0;
- 	
--	for (i = 0; i < array->total_devs; i++)
-+	for (i = 0; i < GRUB_RAID_MAX_DEVICES; i++)
- 	  {
- 	    if (array->device[i])
- 	      {
-Index: include/grub/raid.h
-===================================================================
---- include/grub/raid.h	(Revision 1753)
-+++ include/grub/raid.h	(Arbeitskopie)
-@@ -22,6 +22,8 @@
- 
- #include <grub/types.h>
- 
-+#define GRUB_RAID_MAX_DEVICES 32
-+
- struct grub_raid_array
- {
-   int number;              /* The device number, taken from md_minor so
-we
-@@ -37,7 +39,7 @@
-   char *name;              /* That will be "md<number>". */
-   grub_uint64_t disk_size; /* Size of an individual disk, in 512 byte
- 			      sectors. */
--  grub_disk_t device[32];  /* Array of total_devs devices. */          
-+  grub_disk_t device[GRUB_RAID_MAX_DEVICES];  /* Array of total_devs
-devices. */          
-   struct grub_raid_array *next;
- };
+Aniruddha
 
 
 
