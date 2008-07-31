@@ -1,39 +1,35 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOetR-0003sN-Ph
-	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 16:37:01 -0400
+	id 1KOf5O-0004yH-28
+	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 16:49:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOetP-0003sE-VE
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:36:59 -0400
+	id 1KOf5N-0004xR-4e
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:49:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOetP-0003s2-Df
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:36:59 -0400
-Received: from [199.232.76.173] (port=36221 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOetP-0003rz-8b
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:36:59 -0400
-Received: from aybabtu.com ([69.60.117.155]:56452)
+	id 1KOf5M-0004wj-Jf
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:49:20 -0400
+Received: from [199.232.76.173] (port=38968 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOf5M-0004wY-3a
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:49:20 -0400
+Received: from aybabtu.com ([69.60.117.155]:37536)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KOetP-0002FO-9x
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:36:59 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KOf5L-0003zW-Sq
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:49:20 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
-	id 1KOemV-0005UA-RJ; Thu, 31 Jul 2008 22:29:52 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KOeyX-0005Ux-4y
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 22:42:18 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>)
-	id 1KOesK-0006ON-UK; Thu, 31 Jul 2008 22:35:52 +0200
-Date: Thu, 31 Jul 2008 22:35:52 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KOf4M-0006tK-Tb
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 22:48:18 +0200
+Date: Thu, 31 Jul 2008 22:48:18 +0200
 From: Robert Millan <rmh@aybabtu.com>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080731203552.GA24552@thorin>
-References: <20080623075438.5861e6d1@gibibit.com> <878wwi6bqy.fsf@xs4all.nl>
-	<20080704112801.470827ea@gibibit.com> <87tzekiecu.fsf@xs4all.nl>
-	<20080728100533.19118c0b@gibibit.com>
-	<873alpkh1s.fsf@xs4all.nl> <20080731192455.GA12672@thorin>
-	<87k5f1izql.fsf@xs4all.nl>
+To: grub-devel@gnu.org
+Message-ID: <20080731204818.GA26465@thorin>
+References: <20071014134818.GA26460@thorin>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <87k5f1izql.fsf@xs4all.nl>
+In-Reply-To: <20071014134818.GA26460@thorin>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,8 +37,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Cc: Colin D Bennett <colin@gibibit.com>
-Subject: Re: [PATCH] High resolution time/TSC patch v3
+Subject: Re: [PATCH] access phdr header entries like an array
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,31 +50,173 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jul 2008 20:37:00 -0000
+X-List-Received-Date: Thu, 31 Jul 2008 20:49:21 -0000
 
-On Thu, Jul 31, 2008 at 10:07:46PM +0200, Marco Gerards wrote:
-> Robert Millan <rmh@aybabtu.com> writes:
-> 
-> > On Thu, Jul 31, 2008 at 09:08:31PM +0200, Marco Gerards wrote:
-> >> Colin D Bennett <colin@gibibit.com> writes:
-> >> 
-> >> > Another updated TSC patch.  Now it detects TSC support for x86 CPUs at
-> >> > runtime and selects either the TSC or RTC time source.  This way 386
-> >> > and 486 CPUs without RDTSC instruction support are supported.
-> >> >
-> >> > Robert Millan was interested in getting this patch merged for the
-> >> > Coreboot port, so I decided to take another crack at it.
-> >> >
-> >> > Comments are welcome!
-> >> 
-> >> Great!  Did you have a look at Roberts comment that it does not work
-> >> in Qemu?  This is the most important testing ground for many of us...
-> >
-> > No no, I said it doesn't work on Coreboot.
-> 
-> Coreboot in Qemu?
 
-Yep
+Committed.
+
+On Sun, Oct 14, 2007 at 03:48:18PM +0200, Robert Millan wrote:
+> 
+> This patch makes it easier and more intuitive to access entries in the phdr
+> header as if it were a C array.  It has otherwise no effect on the current
+> code (other than saving some space for an awkward reason), but is needed to
+> implement the ability to load segments at an arbitrary address, distinguishing
+> the relative offset rather than their absolute requested address.
+> 
+> I have the code for all the dance, including the ability to relocate the
+> payload later on, but I've chosen to split it up for revision tracking
+> purposes (besides, the rest needs quite a bit of cleanup yet ;-)).
+> 
+> I've checked there are no regressions (at least with invaders).  If there are
+> no objections in a few days I'll check it in.
+> 
+> -- 
+> Robert Millan
+> 
+> <GPLv2> I know my rights; I want my phone call!
+> <DRM> What use is a phone call, if you are unable to speak?
+> (as seen on /.)
+
+> 2007-10-14  Robert Millan  <rmh@aybabtu.com>
+> 
+> 	* loader/i386/pc/multiboot.c (grub_multiboot_load_elf32): When loading
+> 	ELF segments, use a macro for arbitrarily accessing any of them instead
+> 	of preparing a pointer that allows access to one at a time.
+> 	(grub_multiboot_load_elf64): Likewise.
+> 
+> diff -ur grub2/loader/i386/pc/multiboot.c grub2.phdr_array/loader/i386/pc/multiboot.c
+> --- grub2/loader/i386/pc/multiboot.c	2007-07-25 21:29:24.000000000 +0200
+> +++ grub2.phdr_array/loader/i386/pc/multiboot.c	2007-10-14 15:32:37.000000000 +0200
+> @@ -94,7 +94,7 @@
+>  grub_multiboot_load_elf32 (grub_file_t file, void *buffer)
+>  {
+>    Elf32_Ehdr *ehdr = (Elf32_Ehdr *) buffer;
+> -  Elf32_Phdr *phdr;
+> +  void *phdr_base;
+>    int i;
+>  
+>    if (ehdr->e_ident[EI_CLASS] != ELFCLASS32)
+> @@ -112,35 +112,38 @@
+>    
+>    entry = ehdr->e_entry;
+>    
+> +  phdr_base = (void *) buffer + ehdr->e_phoff;
+> +#define phdr(i)		((Elf32_Phdr *) (phdr_base + (i) * ehdr->e_phentsize))
+> +
+>    /* Load every loadable segment in memory.  */
+>    for (i = 0; i < ehdr->e_phnum; i++)
+>      {
+> -      phdr = (Elf32_Phdr *) ((char *) buffer + ehdr->e_phoff
+> -			     + i * ehdr->e_phentsize);
+> -      if (phdr->p_type == PT_LOAD)
+> +      if (phdr(i)->p_type == PT_LOAD)
+>          {
+>            /* The segment should fit in the area reserved for the OS.  */
+> -          if ((phdr->p_paddr < grub_os_area_addr)
+> -              || (phdr->p_paddr + phdr->p_memsz
+> +          if ((phdr(i)->p_paddr < grub_os_area_addr)
+> +              || (phdr(i)->p_paddr + phdr(i)->p_memsz
+>  		  > grub_os_area_addr + grub_os_area_size))
+>  	    return grub_error (GRUB_ERR_BAD_OS,
+>  			       "segment doesn't fit in memory reserved for the OS");
+>  
+> -          if (grub_file_seek (file, (grub_off_t) phdr->p_offset)
+> +          if (grub_file_seek (file, (grub_off_t) phdr(i)->p_offset)
+>  	      == (grub_off_t) -1)
+>  	    return grub_error (GRUB_ERR_BAD_OS,
+>  			       "invalid offset in program header");
+>  	  
+> -          if (grub_file_read (file, (void *) phdr->p_paddr, phdr->p_filesz)
+> -              != (grub_ssize_t) phdr->p_filesz)
+> +          if (grub_file_read (file, (void *) phdr(i)->p_paddr, phdr(i)->p_filesz)
+> +              != (grub_ssize_t) phdr(i)->p_filesz)
+>  	    return grub_error (GRUB_ERR_BAD_OS,
+>  			       "couldn't read segment from file");
+>  
+> -          if (phdr->p_filesz < phdr->p_memsz)
+> -            grub_memset ((char *) phdr->p_paddr + phdr->p_filesz, 0,
+> -			 phdr->p_memsz - phdr->p_filesz);
+> +          if (phdr(i)->p_filesz < phdr(i)->p_memsz)
+> +            grub_memset ((char *) phdr(i)->p_paddr + phdr(i)->p_filesz, 0,
+> +			 phdr(i)->p_memsz - phdr(i)->p_filesz);
+>          }
+>      }
+> +
+> +#undef phdr
+>    
+>    return grub_errno;
+>  }
+> @@ -158,7 +161,7 @@
+>  grub_multiboot_load_elf64 (grub_file_t file, void *buffer)
+>  {
+>    Elf64_Ehdr *ehdr = (Elf64_Ehdr *) buffer;
+> -  Elf64_Phdr *phdr;
+> +  void *phdr_base;
+>    int i;
+>  
+>    if (ehdr->e_ident[EI_CLASS] != ELFCLASS64)
+> @@ -186,39 +189,42 @@
+>  
+>    entry = ehdr->e_entry;
+>  
+> +  phdr_base = (void *) buffer + ehdr->e_phoff;
+> +#define phdr(i)		((Elf64_Phdr *) (phdr_base + (i) * ehdr->e_phentsize))
+> +
+>    /* Load every loadable segment in memory.  */
+>    for (i = 0; i < ehdr->e_phnum; i++)
+>      {
+> -      phdr = (Elf64_Phdr *) ((char *) buffer + ehdr->e_phoff
+> -			     + i * ehdr->e_phentsize);
+> -      if (phdr->p_type == PT_LOAD)
+> +      if (phdr(i)->p_type == PT_LOAD)
+>          {
+>            /* The segment should fit in the area reserved for the OS.  */
+> -          if ((phdr->p_paddr < (grub_uint64_t) grub_os_area_addr)
+> -              || (phdr->p_paddr + phdr->p_memsz
+> +          if ((phdr(i)->p_paddr < (grub_uint64_t) grub_os_area_addr)
+> +              || (phdr(i)->p_paddr + phdr(i)->p_memsz
+>  		  > ((grub_uint64_t) grub_os_area_addr
+>  		     + (grub_uint64_t) grub_os_area_size)))
+>  	    return grub_error (GRUB_ERR_BAD_OS,
+>  			       "segment doesn't fit in memory reserved for the OS");
+>  	  
+> -	  if (grub_file_seek (file, (grub_off_t) phdr->p_offset)
+> +	  if (grub_file_seek (file, (grub_off_t) phdr(i)->p_offset)
+>  	      == (grub_off_t) -1)
+>  	    return grub_error (GRUB_ERR_BAD_OS,
+>  			       "invalid offset in program header");
+>  
+> -	  if (grub_file_read (file, (void *) ((grub_uint32_t) phdr->p_paddr),
+> -			      phdr->p_filesz)
+> -              != (grub_ssize_t) phdr->p_filesz)
+> +	  if (grub_file_read (file, (void *) ((grub_uint32_t) phdr(i)->p_paddr),
+> +			      phdr(i)->p_filesz)
+> +              != (grub_ssize_t) phdr(i)->p_filesz)
+>  	    return grub_error (GRUB_ERR_BAD_OS,
+>  			       "couldn't read segment from file");
+>  	  
+> -          if (phdr->p_filesz < phdr->p_memsz)
+> -	    grub_memset (((char *) ((grub_uint32_t) phdr->p_paddr)
+> -			  + phdr->p_filesz),
+> +          if (phdr(i)->p_filesz < phdr(i)->p_memsz)
+> +	    grub_memset (((char *) ((grub_uint32_t) phdr(i)->p_paddr)
+> +			  + phdr(i)->p_filesz),
+>  			 0,
+> -			 phdr->p_memsz - phdr->p_filesz);
+> +			 phdr(i)->p_memsz - phdr(i)->p_filesz);
+>          }
+>      }
+> +
+> +#undef phdr
+>    
+>    return grub_errno;
+>  }
+
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> http://lists.gnu.org/mailman/listinfo/grub-devel
+
 
 -- 
 Robert Millan
