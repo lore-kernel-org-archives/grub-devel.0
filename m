@@ -1,34 +1,52 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOYck-00050m-4s
-	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 09:55:22 -0400
+	id 1KOYeE-0006Il-WD
+	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 09:56:55 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOYch-0004wh-KM
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:55:19 -0400
+	id 1KOYeD-0006HM-6J
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:56:53 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOYcf-0004uc-Vs
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:55:19 -0400
-Received: from [199.232.76.173] (port=51668 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOYcf-0004uJ-Pc
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:55:17 -0400
-Received: from gw02.mail.saunalahti.fi ([195.197.172.116]:53709)
-	by monty-python.gnu.org with esmtps
-	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
-	(envelope-from <chaac@nic.fi>) id 1KOYcf-0002Nh-2n
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:55:17 -0400
-Received: from saimaza.webmail.saunalahti.fi (saimaza.webmail.saunalahti.fi
-	[195.197.55.116])
-	by gw02.mail.saunalahti.fi (Postfix) with ESMTP id 15DE6139485
-	for <grub-devel@gnu.org>; Thu, 31 Jul 2008 16:55:11 +0300 (EEST)
-Date: Thu, 31 Jul 2008 16:55:11 +0300 (EEST)
-From: chaac@nic.fi
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <23656916.573861217512511895.JavaMail.chaac@nic.fi>
+	id 1KOYeB-0006FS-L4
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:56:52 -0400
+Received: from [199.232.76.173] (port=52093 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOYeB-0006FB-8w
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:56:51 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191]:2572)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KOYeA-0002dz-EA
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:56:50 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so152881tia.10
+	for <grub-devel@gnu.org>; Thu, 31 Jul 2008 06:56:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=nFLAUiaDYnzohW9YAETy08C4x3weMz1Lm+yoHl4mu3k=;
+	b=WQan33ydW9VzAPqWYwxLjiR/cOvtwQK6+PkSiahq3XShC+BdBgr/jFU82rZz2FVmD/
+	ep+N48l2UzLt2WarX9jNIU3bwaY9Ae9zX2w8xN1B1xHLHJ4cZ6HDsXwXNinmEgVm0xvy
+	8D7wQ/VOhSsfI/vPaLsjTLUDv3IqJdUPK23W0=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=JqzRlPu20Yv5eo3RnGJBdmUDrphl/aLXEufoxv/WSRwpY37mfx1Fo4RrdbK/Jp+NhN
+	W3L/+pPHD1bL5Bbo/dXRVsWjrEHBtYMYE7Vswq8HdEZi+37kxAHjaMGtOaN2I/bCuzvT
+	A0jZtfN86h/8S/dPVMk90OWW/S3v1CxoliDOk=
+Received: by 10.110.15.9 with SMTP id 9mr8412172tio.50.1217512607899;
+	Thu, 31 Jul 2008 06:56:47 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Thu, 31 Jul 2008 06:56:47 -0700 (PDT)
+Message-ID: <ca0f59980807310656y2e4892d3q52a8576200823576@mail.gmail.com>
+Date: Thu, 31 Jul 2008 21:56:47 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <20080731112249.GA27093@thorin>
 MIME-Version: 1.0
-Content-Type: text/plain; Charset=iso-8859-1; Format=Flowed
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Saunalahti webmail - http://saunalahti.fi
-X-Originating-IP: 118.6.251.117
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <ca0f59980807301420q683f8a1dh43bd3c06beb33ce5@mail.gmail.com>
+	<ca0f59980807310046i1a9485fehcc1c32e6cffb970f@mail.gmail.com>
+	<20080731112249.GA27093@thorin>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
 Subject: Re: [PATCH] Move assembly code out of the kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -42,85 +60,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jul 2008 13:55:20 -0000
+X-List-Received-Date: Thu, 31 Jul 2008 13:56:53 -0000
 
-Bean [bean123ch@gmail.com] kirjoitti:=20
-> Hi,
->=20
-> Currently, most assembly code are in startup.S. This is normally used
-> to ensure that the function address are below 1m, which is required if
-> it would switch to real mode and call bios services. However, this
-> make the kernel larger. For example, the biosdisk functions are only
-> used by biodisk module, they should not be placed inside the kernel.
->=20
-> This patch support splitting such code from startup.S. For example, we
-> create a new module biosdisk_stub.mod for assembly code of biosdisk.
-> Instead of call prot_to_real and real_to_prot, we call
-> grub_call_real_stub to enter real mode. grub_call_real_stub would copy
-> the code to real mode and do the mode switch.
->=20
-> To avoid unnecessary memory transfer, grub_call_real_stub would not
-> erase the real mode stub when it's done, so that it can be used
-> directly next time. When the stub area is full, it zero it out and
-> start anew. The area uses a simple verification method so that the old
-> mapping is invalidated, the code would need be copied again on their
-> next use.
->=20
-> The patch shows how to do it for the biosdisk module, here is the new
-> grub_biosdisk_rw_int13_extensions function.
->=20
-> REAL_STUB_START(grub_biosdisk_rw_int13_extensions)
-> =09movb=09%dh, %ah
-> =09movw=09%cx, %ds
-> =09int=09$0x13=09=09/* do the operation */
-> =09movb=09%ah, %dl=09/* save return value */
-> =09lret
-> REAL_STUB_END(grub_biosdisk_rw_int13_extensions)
->=20
-> FUNCTION(grub_biosdisk_rw_int13_extensions)
-> =09pushl=09%ebp
-> =09pushl=09%esi
->=20
-> =09/* compute the address of disk_address_packet */
-> =09movw=09%cx, %si
-> =09xorw=09%cx, %cx
-> =09shrl=09$4, %ecx=09/* save the segment to cx */
->=20
-> =09/* ah */
-> =09movb=09%al, %dh
->=20
-> =09leal=09grub_biosdisk_rw_int13_extensions_stub, %eax
-> =09call=09EXT_C(grub_call_real_stub)
->=20
-> =09movb=09%dl, %al=09/* return value in %eax */
->=20
-> =09popl=09%esi
-> =09popl=09%ebp
->=20
-> =09ret
->=20
-> Real mode code is enclosed between REAL_STUB_START and REAL_STUB_END,
-> no need to use .code16 and .code32 as it's handled by the macro. In
-> the main function, use
->=20
-> =09leal=09grub_biosdisk_rw_int13_extensions_stub, %eax
-> =09call=09EXT_C(grub_call_real_stub)
->=20
-> to invoke grub_call_real_stub. grub_biosdisk_rw_int13_extensions_stub
-> is defined in the REAL_STUB_START macro.
->=20
-> This same method can be applied to loaders, vbe, etc. In fact, almost
-> all function behind grub_call_real_stub can be moved out of startup.S.
+On Thu, Jul 31, 2008 at 7:22 PM, Robert Millan <rmh@aybabtu.com> wrote:
+> On Thu, Jul 31, 2008 at 03:46:47PM +0800, Bean wrote:
+>> diff --git a/include/grub/symbol.h b/include/grub/symbol.h
+>> index e951490..eef966f 100644
+>> --- a/include/grub/symbol.h
+>> +++ b/include/grub/symbol.h
+>> @@ -43,4 +43,13 @@
+>>  # define EXPORT_VAR(x)       x
+>>  #endif /* ! GRUB_SYMBOL_GENERATOR */
+>>
+>> +#define REAL_STUB_START(x)   x ## _stub: ; \
+>> +     .long   x ## _start ; \
+>> +     .long   x ## _end - x ## _start ; \
+>> +x ## _start: ; \
+>> +     .code16
+>> +
+>> +#define REAL_STUB_END(x)     .code32 ; \
+>> +x ## _end:
+>
+> Shouldn't this be in an i386/pc/ subdir?
 
-I have made generic function that does basically the same thing for bios se=
-rvice 0x10 (video). In that modification you prepare registers structure th=
-at will be configured during real mode switching. I am yet to commit it for=
- review, but I think it would be more generic way to do this. When I come b=
-ack from my holiday I will commit the code for review.
+Oh, perhaps I can move them to include/i386/pc/kernel.h
 
-So please wait a bit before committing this :)
+>
+>> + * On entry, %eax should points to a structure that specifies the code/data to
+>> + * be copied:
+>> + *
+>> + *   offset 0: address of code/data
+>> + *   offset 4: size of code/data
+>> + *
+>> + * grub_copy_real_stub fetches the address from offset 0, if it's not below 1M or
+>> + * properly aligned, it copies it to a reserved area and updates the address at
+>> + * offset 0, so that it don't need to do it again the next time.
+>> + *
+>> + * Currently, the reserved area for stub code/data is 0x80000 - 0x88000. It
+>> + * should be big enough for assembly code.
+>
+> I wonder if this could be made simpler.  For example, by having a function
+> that just calls "int" in real mode.  Then callers could use inline assembly
+> to put parameters in appropiate registers and reading results from appropiate
+> registers.  Would this be faster than copiing hooks?
 
-Thanks,
-Vesa J=E4=E4skel=E4inen
+INT sounds good, but it can't cover all cases. For example, it can't
+pass parameter using stack, or call a far pointer. Besides, we still
+need the stub area to store data.
+
+-- 
+Bean
 
 
