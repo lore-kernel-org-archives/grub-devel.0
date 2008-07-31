@@ -1,42 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOeO6-0000dC-EI
-	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 16:04:38 -0400
+	id 1KOePf-0002AW-2U
+	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 16:06:15 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOeO5-0000bW-Au
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:04:37 -0400
+	id 1KOePd-000283-8Y
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:06:13 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOeO0-0000VW-IX
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:04:36 -0400
-Received: from [199.232.76.173] (port=43956 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOeO0-0000VA-93
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:04:32 -0400
-Received: from smtp-vbr10.xs4all.nl ([194.109.24.30]:1754)
+	id 1KOePb-000265-Gi
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:06:12 -0400
+Received: from [199.232.76.173] (port=58558 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOePb-00025v-BW
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:06:11 -0400
+Received: from smtp-vbr2.xs4all.nl ([194.109.24.22]:2084)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KOeNz-0007K6-Ro
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:04:32 -0400
+	(envelope-from <mgerards@xs4all.nl>) id 1KOePb-0007Va-21
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:06:11 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr10.xs4all.nl (8.13.8/8.13.8) with ESMTP id m6VK4R8c036745
-	for <grub-devel@gnu.org>; Thu, 31 Jul 2008 22:04:29 +0200 (CEST)
+	by smtp-vbr2.xs4all.nl (8.13.8/8.13.8) with ESMTP id m6VK5b28031238;
+	Thu, 31 Jul 2008 22:05:39 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980807271052o18cfc7f4x57b12a4bd32a087e@mail.gmail.com>
-	<20080727212509.GA24358@thorin>
-	<ca0f59980807272208h1bdbf756y6e68c84b0b6fa0f6@mail.gmail.com>
-	<87vdylj202.fsf@xs4all.nl>
-	<ca0f59980807311220h2722eb77l56f128421d94b20@mail.gmail.com>
+To: Robert Millan <rmh@aybabtu.com>
+References: <20080623075438.5861e6d1@gibibit.com> <878wwi6bqy.fsf@xs4all.nl>
+	<20080704112801.470827ea@gibibit.com> <87tzekiecu.fsf@xs4all.nl>
+	<20080728100533.19118c0b@gibibit.com> <873alpkh1s.fsf@xs4all.nl>
+	<20080731192455.GA12672@thorin>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Thu, 31 Jul 2008 22:06:36 +0200
-In-Reply-To: <ca0f59980807311220h2722eb77l56f128421d94b20@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Fri, 1 Aug 2008 03:20:12 +0800")
-Message-ID: <87r699izsj.fsf@xs4all.nl>
+Date: Thu, 31 Jul 2008 22:07:46 +0200
+In-Reply-To: <20080731192455.GA12672@thorin> (Robert Millan's message of "Thu, 
+	31 Jul 2008 21:24:55 +0200")
+Message-ID: <87k5f1izql.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] buffered file read
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	Colin D Bennett <colin@gibibit.com>
+Subject: Re: [PATCH] High resolution time/TSC patch v3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,63 +50,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jul 2008 20:04:37 -0000
+X-List-Received-Date: Thu, 31 Jul 2008 20:06:13 -0000
 
-Bean <bean123ch@gmail.com> writes:
+Robert Millan <rmh@aybabtu.com> writes:
 
-> On Fri, Aug 1, 2008 at 3:18 AM, Marco Gerards <mgerards@xs4all.nl> wrote:
->> Hi Bean,
->>
->> Bean <bean123ch@gmail.com> writes:
->>
->>> I have added a buffer length parameter to grub_buffile_open:
->>>
->>> grub_file_t grub_buffile_open (const char *name, int size);
->>>
->>> size < 0: Load the whole file.
->>> size = 0: Use default buffer size (8192 bytes)
->>> size > 0: Custom buffer size = size
->>>
->>> The upper limit is 1m, if size > 1m, we set it to 1m.
->>>
->>> 2008-07-28  Bean  <bean123ch@gmail.com>
->>>
->>>       * conf/common.rmk (pkglib_MODULES): Add bufio.mod.
->>>       (bufio_mod_SOURCES): New macro.
->>>       (bufio_mod_CFLAGS): Likewise.
->>>       (bufio_mod_LDFLAGS): Likewise.
->>>
->>>       * include/grub/bufio.h: New file.
->>>
->>>       * io/bufio.c: Likewise.
->>>
->>>       * video/png.c (grub_video_reader_png): Use grub_buffile_open to open
->>>       file.
->>>
->>>       * video/jpeg.c (grub_video_reader_jpeg): Likewise.
->>>
->>>       * video/tga.c (grub_video_reader_tga): Likewise.
->>>
->>>       * font/manager.c (add_font): Likewise.
->>
->> Please mention it when you include <include/grub/bufio.h>.  The same
->> for when you remove <include/grub/file.h>.
->>
->> Otherwise it seems good for inclusion :-)
+> On Thu, Jul 31, 2008 at 09:08:31PM +0200, Marco Gerards wrote:
+>> Colin D Bennett <colin@gibibit.com> writes:
+>> 
+>> > Another updated TSC patch.  Now it detects TSC support for x86 CPUs at
+>> > runtime and selects either the TSC or RTC time source.  This way 386
+>> > and 486 CPUs without RDTSC instruction support are supported.
+>> >
+>> > Robert Millan was interested in getting this patch merged for the
+>> > Coreboot port, so I decided to take another crack at it.
+>> >
+>> > Comments are welcome!
+>> 
+>> Great!  Did you have a look at Roberts comment that it does not work
+>> in Qemu?  This is the most important testing ground for many of us...
 >
-> Hi,
->
-> Oh, how the changelog would be like ?
+> No no, I said it doesn't work on Coreboot.
 
-Specifically or generally?  Generally something like:
-
-         * fs/foo.c: Include <grub/bar.h>.
-         (baz): New function.
-....
+Coreboot in Qemu?
 
 --
 Marco
-
 
 
 
