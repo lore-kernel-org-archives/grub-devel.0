@@ -1,53 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOYeE-0006Il-WD
-	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 09:56:55 -0400
+	id 1KOaBe-0001OR-CO
+	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 11:35:30 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOYeD-0006HM-6J
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:56:53 -0400
+	id 1KOaBc-0001NR-Jv
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 11:35:28 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOYeB-0006FS-L4
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:56:52 -0400
-Received: from [199.232.76.173] (port=52093 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOYeB-0006FB-8w
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:56:51 -0400
-Received: from ti-out-0910.google.com ([209.85.142.191]:2572)
+	id 1KOaBa-0001MI-LD
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 11:35:27 -0400
+Received: from [199.232.76.173] (port=40973 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOaBa-0001M8-5Y
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 11:35:26 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:61274)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KOYeA-0002dz-EA
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:56:50 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so152881tia.10
-	for <grub-devel@gnu.org>; Thu, 31 Jul 2008 06:56:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=nFLAUiaDYnzohW9YAETy08C4x3weMz1Lm+yoHl4mu3k=;
-	b=WQan33ydW9VzAPqWYwxLjiR/cOvtwQK6+PkSiahq3XShC+BdBgr/jFU82rZz2FVmD/
-	ep+N48l2UzLt2WarX9jNIU3bwaY9Ae9zX2w8xN1B1xHLHJ4cZ6HDsXwXNinmEgVm0xvy
-	8D7wQ/VOhSsfI/vPaLsjTLUDv3IqJdUPK23W0=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=JqzRlPu20Yv5eo3RnGJBdmUDrphl/aLXEufoxv/WSRwpY37mfx1Fo4RrdbK/Jp+NhN
-	W3L/+pPHD1bL5Bbo/dXRVsWjrEHBtYMYE7Vswq8HdEZi+37kxAHjaMGtOaN2I/bCuzvT
-	A0jZtfN86h/8S/dPVMk90OWW/S3v1CxoliDOk=
-Received: by 10.110.15.9 with SMTP id 9mr8412172tio.50.1217512607899;
-	Thu, 31 Jul 2008 06:56:47 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Thu, 31 Jul 2008 06:56:47 -0700 (PDT)
-Message-ID: <ca0f59980807310656y2e4892d3q52a8576200823576@mail.gmail.com>
-Date: Thu, 31 Jul 2008 21:56:47 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <20080731112249.GA27093@thorin>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980807301420q683f8a1dh43bd3c06beb33ce5@mail.gmail.com>
-	<ca0f59980807310046i1a9485fehcc1c32e6cffb970f@mail.gmail.com>
-	<20080731112249.GA27093@thorin>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Move assembly code out of the kernel
+	(envelope-from <fzielcke@z-51.de>) id 1KOaBY-00089Z-5S
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 11:35:24 -0400
+Received: from [85.180.26.68] (e180026068.adsl.alicedsl.de [85.180.26.68])
+	by mrelayeu.kundenserver.de (node=mrelayeu1) with ESMTP (Nemesis)
+	id 0MKwpI-1KOaBX0QLu-0001n0; Thu, 31 Jul 2008 17:35:23 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/mixed; boundary="=-32scdMnwbAg7rC039ulj"
+Date: Thu, 31 Jul 2008 17:35:26 +0200
+Message-Id: <1217518526.3641.33.camel@fz-deb.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX1/DwB3SLMcOp+O3ezO0gX+8jAPTmmHHmDNo3oj
+	eBlG0LWa8qrH5x4/65p1GZBVffixed6Ngr7JuxWSa12tA/wIQJ
+	fapPzXRFFBRAXdbES/yd8jLnilz2Qa5
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: [PATCH] add support for GRUB_GFXMODE variable
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -60,55 +41,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jul 2008 13:56:53 -0000
+X-List-Received-Date: Thu, 31 Jul 2008 15:35:29 -0000
 
-On Thu, Jul 31, 2008 at 7:22 PM, Robert Millan <rmh@aybabtu.com> wrote:
-> On Thu, Jul 31, 2008 at 03:46:47PM +0800, Bean wrote:
->> diff --git a/include/grub/symbol.h b/include/grub/symbol.h
->> index e951490..eef966f 100644
->> --- a/include/grub/symbol.h
->> +++ b/include/grub/symbol.h
->> @@ -43,4 +43,13 @@
->>  # define EXPORT_VAR(x)       x
->>  #endif /* ! GRUB_SYMBOL_GENERATOR */
->>
->> +#define REAL_STUB_START(x)   x ## _stub: ; \
->> +     .long   x ## _start ; \
->> +     .long   x ## _end - x ## _start ; \
->> +x ## _start: ; \
->> +     .code16
->> +
->> +#define REAL_STUB_END(x)     .code32 ; \
->> +x ## _end:
->
-> Shouldn't this be in an i386/pc/ subdir?
 
-Oh, perhaps I can move them to include/i386/pc/kernel.h
+--=-32scdMnwbAg7rC039ulj
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
->
->> + * On entry, %eax should points to a structure that specifies the code/data to
->> + * be copied:
->> + *
->> + *   offset 0: address of code/data
->> + *   offset 4: size of code/data
->> + *
->> + * grub_copy_real_stub fetches the address from offset 0, if it's not below 1M or
->> + * properly aligned, it copies it to a reserved area and updates the address at
->> + * offset 0, so that it don't need to do it again the next time.
->> + *
->> + * Currently, the reserved area for stub code/data is 0x80000 - 0x88000. It
->> + * should be big enough for assembly code.
->
-> I wonder if this could be made simpler.  For example, by having a function
-> that just calls "int" in real mode.  Then callers could use inline assembly
-> to put parameters in appropiate registers and reading results from appropiate
-> registers.  Would this be faster than copiing hooks?
+Here's a patch to add a GRUB_GFXMODE variable for update-grub
+to set the gfxmode. 
 
-INT sounds good, but it can't cover all cases. For example, it can't
-pass parameter using stack, or call a far pointer. Besides, we still
-need the stub area to store data.
 
--- 
-Bean
+2008-07-31  Felix Zielcke  <fzielcke@z-51.de>
+        
+	* util/update-grub.in (GRUB_GFXMODE): Export variable.
+	* util/grub.d/00_header.in: Allow the administrator to change default 
+	gfxmode via ${GRUB_GFXMODE}.
+
+
+--=-32scdMnwbAg7rC039ulj
+Content-Disposition: attachment; filename=gfxmode.diff
+Content-Type: text/x-patch; name=gfxmode.diff; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Index: util/grub.d/00_header.in
+===================================================================
+--- util/grub.d/00_header.in	(Revision 1754)
++++ util/grub.d/00_header.in	(Arbeitskopie)
+@@ -31,6 +31,7 @@
+ 
+ if [ "x${GRUB_DEFAULT}" = "x" ] ; then GRUB_DEFAULT=0 ; fi
+ if [ "x${GRUB_TIMEOUT}" = "x" ] ; then GRUB_TIMEOUT=5 ; fi
++if [ "x${GRUB_GFXMODE}" = "x" ] ; then GRUB_GFXMODE=640x480 ; fi
+ 
+ cat << EOF
+ set default=${GRUB_DEFAULT}
+@@ -43,7 +44,7 @@
+     prepare_grub_to_access_device `${grub_probe} --target=device ${GRUB_FONT_PATH}`
+     cat << EOF
+ if font `make_system_path_relative_to_its_root ${GRUB_FONT_PATH}` ; then
+-  set gfxmode=640x480
++  set gfxmode=${GRUB_GFXMODE}
+   insmod gfxterm
+   insmod vbe
+   terminal gfxterm
+Index: util/update-grub.in
+===================================================================
+--- util/update-grub.in	(Revision 1754)
++++ util/update-grub.in	(Arbeitskopie)
+@@ -164,7 +164,7 @@
+ export GRUB_DEVICE GRUB_DEVICE_UUID GRUB_DEVICE_BOOT GRUB_DEVICE_BOOT_UUID GRUB_FS GRUB_FONT_PATH GRUB_PRELOAD_MODULES
+ 
+ # These are optional, user-defined variables.
+-export GRUB_DEFAULT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID
++export GRUB_DEFAULT GRUB_TIMEOUT GRUB_DISTRIBUTOR GRUB_CMDLINE_LINUX GRUB_CMDLINE_LINUX_DEFAULT GRUB_TERMINAL GRUB_SERIAL_COMMAND GRUB_DISABLE_LINUX_UUID GRUB_GFXMODE
+ 
+ rm -f ${grub_cfg}.new
+ exec > ${grub_cfg}.new
+
+--=-32scdMnwbAg7rC039ulj--
+
 
 
