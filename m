@@ -1,43 +1,40 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOf5O-0004yH-28
-	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 16:49:22 -0400
+	id 1KOflJ-0007tE-8v
+	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 17:32:41 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOf5N-0004xR-4e
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:49:21 -0400
+	id 1KOflI-0007r7-5N
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 17:32:40 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOf5M-0004wj-Jf
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:49:20 -0400
-Received: from [199.232.76.173] (port=38968 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOf5M-0004wY-3a
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:49:20 -0400
-Received: from aybabtu.com ([69.60.117.155]:37536)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KOf5L-0003zW-Sq
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 16:49:20 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KOeyX-0005Ux-4y
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 22:42:18 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KOf4M-0006tK-Tb
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 22:48:18 +0200
-Date: Thu, 31 Jul 2008 22:48:18 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080731204818.GA26465@thorin>
-References: <20071014134818.GA26460@thorin>
+	id 1KOflG-0007nl-Kz
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 17:32:39 -0400
+Received: from [199.232.76.173] (port=48830 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOflG-0007nS-Be
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 17:32:38 -0400
+Received: from mailout06.t-online.de ([194.25.134.19]:52243)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <Christian.Franke@t-online.de>) id 1KOflG-0000cY-4Q
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 17:32:38 -0400
+Received: from fwd34.aul.t-online.de by mailout06.sul.t-online.de with smtp 
+	id 1KOflD-0004d7-00; Thu, 31 Jul 2008 23:32:35 +0200
+Received: from [10.3.2.2]
+	(ZCSqvyZ6ZhmjMyCf2gH+ZPD8us5ISFjMN+S7qFOqVSZsAVnnSYX09zsKv4s2w3QQrH@[217.235.223.65])
+	by fwd34.aul.t-online.de
+	with esmtp id 1KOfl0-2FRReC0; Thu, 31 Jul 2008 23:32:22 +0200
+Message-ID: <48922F66.4050803@t-online.de>
+Date: Thu, 31 Jul 2008 23:32:22 +0200
+From: Christian Franke <Christian.Franke@t-online.de>
+User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US;
+	rv:1.8.1.11) Gecko/20071128 SeaMonkey/1.1.7
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20071014134818.GA26460@thorin>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] access phdr header entries like an array
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <4888E3C5.9090707@t-online.de> <4888E868.10404@t-online.de>
+	<20080725204222.GE18149@thorin>
+In-Reply-To: <20080725204222.GE18149@thorin>
+Content-Type: multipart/mixed; boundary="------------080100030609000403050507"
+X-ID: ZCSqvyZ6ZhmjMyCf2gH+ZPD8us5ISFjMN+S7qFOqVSZsAVnnSYX09zsKv4s2w3QQrH
+X-TOI-MSGID: ea08f144-c72f-4ff4-8baa-9c237d609d71
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: [PATCH] update-grub for Cygwin
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -50,179 +47,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jul 2008 20:49:21 -0000
+X-List-Received-Date: Thu, 31 Jul 2008 21:32:40 -0000
+
+This is a multi-part message in MIME format.
+--------------080100030609000403050507
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+Robert Millan wrote:
+> On Thu, Jul 24, 2008 at 10:39:04PM +0200, Christian Franke wrote:
+>   
+>> +
+>> +d="`${grub_probe} -t drive "$p" 2>/dev/null`" || exit 0
+>>     
+>
+> Please avoid reliing on '-t drive'.  It's based on device.map which just
+> contains guesswork.
+>
+> prepare_grub_to_access_device() is a much better option.
+>
+>   
+
+Yes. Thanks for the info. New version below.
+
+Christian
+
+2008-07-31  Christian Franke  <franke@computer.org>
+
+    * conf/common.rmk: Add `10_cygwin' to `update-grub_SCRIPTS'.
+    * util/grub.d/10_cygwin.in: New file.
 
 
-Committed.
 
-On Sun, Oct 14, 2007 at 03:48:18PM +0200, Robert Millan wrote:
-> 
-> This patch makes it easier and more intuitive to access entries in the phdr
-> header as if it were a C array.  It has otherwise no effect on the current
-> code (other than saving some space for an awkward reason), but is needed to
-> implement the ability to load segments at an arbitrary address, distinguishing
-> the relative offset rather than their absolute requested address.
-> 
-> I have the code for all the dance, including the ability to relocate the
-> payload later on, but I've chosen to split it up for revision tracking
-> purposes (besides, the rest needs quite a bit of cleanup yet ;-)).
-> 
-> I've checked there are no regressions (at least with invaders).  If there are
-> no objections in a few days I'll check it in.
-> 
-> -- 
-> Robert Millan
-> 
-> <GPLv2> I know my rights; I want my phone call!
-> <DRM> What use is a phone call, if you are unable to speak?
-> (as seen on /.)
+--------------080100030609000403050507
+Content-Type: text/x-diff;
+ name="grub2-10_cygwin-2.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline;
+ filename="grub2-10_cygwin-2.patch"
 
-> 2007-10-14  Robert Millan  <rmh@aybabtu.com>
-> 
-> 	* loader/i386/pc/multiboot.c (grub_multiboot_load_elf32): When loading
-> 	ELF segments, use a macro for arbitrarily accessing any of them instead
-> 	of preparing a pointer that allows access to one at a time.
-> 	(grub_multiboot_load_elf64): Likewise.
-> 
-> diff -ur grub2/loader/i386/pc/multiboot.c grub2.phdr_array/loader/i386/pc/multiboot.c
-> --- grub2/loader/i386/pc/multiboot.c	2007-07-25 21:29:24.000000000 +0200
-> +++ grub2.phdr_array/loader/i386/pc/multiboot.c	2007-10-14 15:32:37.000000000 +0200
-> @@ -94,7 +94,7 @@
->  grub_multiboot_load_elf32 (grub_file_t file, void *buffer)
->  {
->    Elf32_Ehdr *ehdr = (Elf32_Ehdr *) buffer;
-> -  Elf32_Phdr *phdr;
-> +  void *phdr_base;
->    int i;
->  
->    if (ehdr->e_ident[EI_CLASS] != ELFCLASS32)
-> @@ -112,35 +112,38 @@
->    
->    entry = ehdr->e_entry;
->    
-> +  phdr_base = (void *) buffer + ehdr->e_phoff;
-> +#define phdr(i)		((Elf32_Phdr *) (phdr_base + (i) * ehdr->e_phentsize))
-> +
->    /* Load every loadable segment in memory.  */
->    for (i = 0; i < ehdr->e_phnum; i++)
->      {
-> -      phdr = (Elf32_Phdr *) ((char *) buffer + ehdr->e_phoff
-> -			     + i * ehdr->e_phentsize);
-> -      if (phdr->p_type == PT_LOAD)
-> +      if (phdr(i)->p_type == PT_LOAD)
->          {
->            /* The segment should fit in the area reserved for the OS.  */
-> -          if ((phdr->p_paddr < grub_os_area_addr)
-> -              || (phdr->p_paddr + phdr->p_memsz
-> +          if ((phdr(i)->p_paddr < grub_os_area_addr)
-> +              || (phdr(i)->p_paddr + phdr(i)->p_memsz
->  		  > grub_os_area_addr + grub_os_area_size))
->  	    return grub_error (GRUB_ERR_BAD_OS,
->  			       "segment doesn't fit in memory reserved for the OS");
->  
-> -          if (grub_file_seek (file, (grub_off_t) phdr->p_offset)
-> +          if (grub_file_seek (file, (grub_off_t) phdr(i)->p_offset)
->  	      == (grub_off_t) -1)
->  	    return grub_error (GRUB_ERR_BAD_OS,
->  			       "invalid offset in program header");
->  	  
-> -          if (grub_file_read (file, (void *) phdr->p_paddr, phdr->p_filesz)
-> -              != (grub_ssize_t) phdr->p_filesz)
-> +          if (grub_file_read (file, (void *) phdr(i)->p_paddr, phdr(i)->p_filesz)
-> +              != (grub_ssize_t) phdr(i)->p_filesz)
->  	    return grub_error (GRUB_ERR_BAD_OS,
->  			       "couldn't read segment from file");
->  
-> -          if (phdr->p_filesz < phdr->p_memsz)
-> -            grub_memset ((char *) phdr->p_paddr + phdr->p_filesz, 0,
-> -			 phdr->p_memsz - phdr->p_filesz);
-> +          if (phdr(i)->p_filesz < phdr(i)->p_memsz)
-> +            grub_memset ((char *) phdr(i)->p_paddr + phdr(i)->p_filesz, 0,
-> +			 phdr(i)->p_memsz - phdr(i)->p_filesz);
->          }
->      }
-> +
-> +#undef phdr
->    
->    return grub_errno;
->  }
-> @@ -158,7 +161,7 @@
->  grub_multiboot_load_elf64 (grub_file_t file, void *buffer)
->  {
->    Elf64_Ehdr *ehdr = (Elf64_Ehdr *) buffer;
-> -  Elf64_Phdr *phdr;
-> +  void *phdr_base;
->    int i;
->  
->    if (ehdr->e_ident[EI_CLASS] != ELFCLASS64)
-> @@ -186,39 +189,42 @@
->  
->    entry = ehdr->e_entry;
->  
-> +  phdr_base = (void *) buffer + ehdr->e_phoff;
-> +#define phdr(i)		((Elf64_Phdr *) (phdr_base + (i) * ehdr->e_phentsize))
-> +
->    /* Load every loadable segment in memory.  */
->    for (i = 0; i < ehdr->e_phnum; i++)
->      {
-> -      phdr = (Elf64_Phdr *) ((char *) buffer + ehdr->e_phoff
-> -			     + i * ehdr->e_phentsize);
-> -      if (phdr->p_type == PT_LOAD)
-> +      if (phdr(i)->p_type == PT_LOAD)
->          {
->            /* The segment should fit in the area reserved for the OS.  */
-> -          if ((phdr->p_paddr < (grub_uint64_t) grub_os_area_addr)
-> -              || (phdr->p_paddr + phdr->p_memsz
-> +          if ((phdr(i)->p_paddr < (grub_uint64_t) grub_os_area_addr)
-> +              || (phdr(i)->p_paddr + phdr(i)->p_memsz
->  		  > ((grub_uint64_t) grub_os_area_addr
->  		     + (grub_uint64_t) grub_os_area_size)))
->  	    return grub_error (GRUB_ERR_BAD_OS,
->  			       "segment doesn't fit in memory reserved for the OS");
->  	  
-> -	  if (grub_file_seek (file, (grub_off_t) phdr->p_offset)
-> +	  if (grub_file_seek (file, (grub_off_t) phdr(i)->p_offset)
->  	      == (grub_off_t) -1)
->  	    return grub_error (GRUB_ERR_BAD_OS,
->  			       "invalid offset in program header");
->  
-> -	  if (grub_file_read (file, (void *) ((grub_uint32_t) phdr->p_paddr),
-> -			      phdr->p_filesz)
-> -              != (grub_ssize_t) phdr->p_filesz)
-> +	  if (grub_file_read (file, (void *) ((grub_uint32_t) phdr(i)->p_paddr),
-> +			      phdr(i)->p_filesz)
-> +              != (grub_ssize_t) phdr(i)->p_filesz)
->  	    return grub_error (GRUB_ERR_BAD_OS,
->  			       "couldn't read segment from file");
->  	  
-> -          if (phdr->p_filesz < phdr->p_memsz)
-> -	    grub_memset (((char *) ((grub_uint32_t) phdr->p_paddr)
-> -			  + phdr->p_filesz),
-> +          if (phdr(i)->p_filesz < phdr(i)->p_memsz)
-> +	    grub_memset (((char *) ((grub_uint32_t) phdr(i)->p_paddr)
-> +			  + phdr(i)->p_filesz),
->  			 0,
-> -			 phdr->p_memsz - phdr->p_filesz);
-> +			 phdr(i)->p_memsz - phdr(i)->p_filesz);
->          }
->      }
-> +
-> +#undef phdr
->    
->    return grub_errno;
->  }
+diff --git a/conf/common.rmk b/conf/common.rmk
+index 7db0b2a..0f74f1a 100644
+--- a/conf/common.rmk
++++ b/conf/common.rmk
+@@ -120,7 +120,7 @@ CLEANFILES += update-grub_lib
+ %: util/grub.d/%.in config.status
+ 	./config.status --file=$@:$<
+ 	chmod +x $@
+-update-grub_SCRIPTS = 00_header 10_linux 10_hurd 30_os-prober 40_custom
++update-grub_SCRIPTS = 00_header 10_cygwin 10_linux 10_hurd 30_os-prober 40_custom
+ CLEANFILES += $(update-grub_SCRIPTS)
+ 
+ update-grub_DATA += util/grub.d/README
+diff --git a/util/grub.d/10_cygwin.in b/util/grub.d/10_cygwin.in
+new file mode 100644
+index 0000000..7dee6c1
+--- /dev/null
++++ b/util/grub.d/10_cygwin.in
+@@ -0,0 +1,52 @@
++#! /bin/sh -e
++
++# update-grub helper script.
++# Copyright (C) 2008  Free Software Foundation, Inc.
++#
++# GRUB is free software: you can redistribute it and/or modify
++# it under the terms of the GNU General Public License as published by
++# the Free Software Foundation, either version 3 of the License, or
++# (at your option) any later version.
++#
++# GRUB is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++
++prefix=@prefix@
++exec_prefix=@exec_prefix@
++libdir=@libdir@
++. ${libdir}/grub/update-grub_lib
++
++case "`uname 2>/dev/null`" in
++  CYGWIN_NT-5.0) OS="Windows 2000" ;;
++  CYGWIN_NT-5.1) OS="Windows XP"   ;;
++  CYGWIN_NT-5.2) OS="Windows 2003" ;;
++  CYGWIN*)       OS="Windows"      ;;
++  *) exit 0 ;;
++esac
++
++case "$SYSTEMDRIVE" in
++  [A-Za-z]:) ;;
++  *) exit 0  ;;
++esac
++
++test -f "$SYSTEMDRIVE"/ntldr || exit 0
++
++sysdev=`${grub_probe} -t device "$SYSTEMDRIVE"/ 2>/dev/null` || exit 0
++
++echo "Found $OS on $SYSTEMDRIVE/ ($sysdev)" >&2
++cat << EOF
++menuentry "$OS" {
++EOF
++
++prepare_grub_to_access_device "$sysdev" | sed 's,^,\t,'
++
++cat << EOF
++	chainloader +1
++}
++EOF
++
 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> http://lists.gnu.org/mailman/listinfo/grub-devel
-
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--------------080100030609000403050507--
 
 
