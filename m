@@ -1,43 +1,34 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOWGO-0002wV-1Y
-	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 07:24:08 -0400
+	id 1KOYck-00050m-4s
+	for mharc-grub-devel@gnu.org; Thu, 31 Jul 2008 09:55:22 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOWGL-0002ua-SF
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 07:24:05 -0400
+	id 1KOYch-0004wh-KM
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:55:19 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOWGJ-0002tO-Un
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 07:24:05 -0400
-Received: from [199.232.76.173] (port=53057 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOWGJ-0002tJ-Pg
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 07:24:03 -0400
-Received: from aybabtu.com ([69.60.117.155]:36199)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KOWGJ-0004Vv-Ah
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 07:24:03 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KOW9P-0003xt-N4
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 13:16:58 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KOWF7-00075M-W2
-	for grub-devel@gnu.org; Thu, 31 Jul 2008 13:22:50 +0200
-Date: Thu, 31 Jul 2008 13:22:49 +0200
-From: Robert Millan <rmh@aybabtu.com>
+	id 1KOYcf-0004uc-Vs
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:55:19 -0400
+Received: from [199.232.76.173] (port=51668 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOYcf-0004uJ-Pc
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:55:17 -0400
+Received: from gw02.mail.saunalahti.fi ([195.197.172.116]:53709)
+	by monty-python.gnu.org with esmtps
+	(TLS-1.0:DHE_RSA_AES_256_CBC_SHA1:32) (Exim 4.60)
+	(envelope-from <chaac@nic.fi>) id 1KOYcf-0002Nh-2n
+	for grub-devel@gnu.org; Thu, 31 Jul 2008 09:55:17 -0400
+Received: from saimaza.webmail.saunalahti.fi (saimaza.webmail.saunalahti.fi
+	[195.197.55.116])
+	by gw02.mail.saunalahti.fi (Postfix) with ESMTP id 15DE6139485
+	for <grub-devel@gnu.org>; Thu, 31 Jul 2008 16:55:11 +0300 (EEST)
+Date: Thu, 31 Jul 2008 16:55:11 +0300 (EEST)
+From: chaac@nic.fi
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080731112249.GA27093@thorin>
-References: <ca0f59980807301420q683f8a1dh43bd3c06beb33ce5@mail.gmail.com>
-	<ca0f59980807310046i1a9485fehcc1c32e6cffb970f@mail.gmail.com>
+Message-ID: <23656916.573861217512511895.JavaMail.chaac@nic.fi>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ca0f59980807310046i1a9485fehcc1c32e6cffb970f@mail.gmail.com>
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
+Content-Type: text/plain; Charset=iso-8859-1; Format=Flowed
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Saunalahti webmail - http://saunalahti.fi
+X-Originating-IP: 118.6.251.117
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
 Subject: Re: [PATCH] Move assembly code out of the kernel
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -51,51 +42,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Jul 2008 11:24:06 -0000
+X-List-Received-Date: Thu, 31 Jul 2008 13:55:20 -0000
 
-On Thu, Jul 31, 2008 at 03:46:47PM +0800, Bean wrote:
-> diff --git a/include/grub/symbol.h b/include/grub/symbol.h
-> index e951490..eef966f 100644
-> --- a/include/grub/symbol.h
-> +++ b/include/grub/symbol.h
-> @@ -43,4 +43,13 @@
->  # define EXPORT_VAR(x)	x
->  #endif /* ! GRUB_SYMBOL_GENERATOR */
->  
-> +#define REAL_STUB_START(x)	x ## _stub: ; \
-> +	.long	x ## _start ; \
-> +	.long	x ## _end - x ## _start ; \
-> +x ## _start: ; \
-> +	.code16
-> +
-> +#define REAL_STUB_END(x)	.code32 ; \
-> +x ## _end:
+Bean [bean123ch@gmail.com] kirjoitti:=20
+> Hi,
+>=20
+> Currently, most assembly code are in startup.S. This is normally used
+> to ensure that the function address are below 1m, which is required if
+> it would switch to real mode and call bios services. However, this
+> make the kernel larger. For example, the biosdisk functions are only
+> used by biodisk module, they should not be placed inside the kernel.
+>=20
+> This patch support splitting such code from startup.S. For example, we
+> create a new module biosdisk_stub.mod for assembly code of biosdisk.
+> Instead of call prot_to_real and real_to_prot, we call
+> grub_call_real_stub to enter real mode. grub_call_real_stub would copy
+> the code to real mode and do the mode switch.
+>=20
+> To avoid unnecessary memory transfer, grub_call_real_stub would not
+> erase the real mode stub when it's done, so that it can be used
+> directly next time. When the stub area is full, it zero it out and
+> start anew. The area uses a simple verification method so that the old
+> mapping is invalidated, the code would need be copied again on their
+> next use.
+>=20
+> The patch shows how to do it for the biosdisk module, here is the new
+> grub_biosdisk_rw_int13_extensions function.
+>=20
+> REAL_STUB_START(grub_biosdisk_rw_int13_extensions)
+> =09movb=09%dh, %ah
+> =09movw=09%cx, %ds
+> =09int=09$0x13=09=09/* do the operation */
+> =09movb=09%ah, %dl=09/* save return value */
+> =09lret
+> REAL_STUB_END(grub_biosdisk_rw_int13_extensions)
+>=20
+> FUNCTION(grub_biosdisk_rw_int13_extensions)
+> =09pushl=09%ebp
+> =09pushl=09%esi
+>=20
+> =09/* compute the address of disk_address_packet */
+> =09movw=09%cx, %si
+> =09xorw=09%cx, %cx
+> =09shrl=09$4, %ecx=09/* save the segment to cx */
+>=20
+> =09/* ah */
+> =09movb=09%al, %dh
+>=20
+> =09leal=09grub_biosdisk_rw_int13_extensions_stub, %eax
+> =09call=09EXT_C(grub_call_real_stub)
+>=20
+> =09movb=09%dl, %al=09/* return value in %eax */
+>=20
+> =09popl=09%esi
+> =09popl=09%ebp
+>=20
+> =09ret
+>=20
+> Real mode code is enclosed between REAL_STUB_START and REAL_STUB_END,
+> no need to use .code16 and .code32 as it's handled by the macro. In
+> the main function, use
+>=20
+> =09leal=09grub_biosdisk_rw_int13_extensions_stub, %eax
+> =09call=09EXT_C(grub_call_real_stub)
+>=20
+> to invoke grub_call_real_stub. grub_biosdisk_rw_int13_extensions_stub
+> is defined in the REAL_STUB_START macro.
+>=20
+> This same method can be applied to loaders, vbe, etc. In fact, almost
+> all function behind grub_call_real_stub can be moved out of startup.S.
 
-Shouldn't this be in an i386/pc/ subdir?
+I have made generic function that does basically the same thing for bios se=
+rvice 0x10 (video). In that modification you prepare registers structure th=
+at will be configured during real mode switching. I am yet to commit it for=
+ review, but I think it would be more generic way to do this. When I come b=
+ack from my holiday I will commit the code for review.
 
-> + * On entry, %eax should points to a structure that specifies the code/data to
-> + * be copied:
-> + *
-> + *   offset 0: address of code/data
-> + *   offset 4: size of code/data
-> + *
-> + * grub_copy_real_stub fetches the address from offset 0, if it's not below 1M or
-> + * properly aligned, it copies it to a reserved area and updates the address at
-> + * offset 0, so that it don't need to do it again the next time.
-> + *
-> + * Currently, the reserved area for stub code/data is 0x80000 - 0x88000. It
-> + * should be big enough for assembly code.
+So please wait a bit before committing this :)
 
-I wonder if this could be made simpler.  For example, by having a function
-that just calls "int" in real mode.  Then callers could use inline assembly
-to put parameters in appropiate registers and reading results from appropiate
-registers.  Would this be faster than copiing hooks?
-
--- 
-Robert Millan
-
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
