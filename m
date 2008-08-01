@@ -1,39 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOupM-0008Ri-IT
-	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 09:37:52 -0400
+	id 1KOuwp-0002fV-KB
+	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 09:45:35 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOupK-0008PL-K6
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 09:37:50 -0400
+	id 1KOuwn-0002cu-OW
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 09:45:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOupJ-0008Nd-I9
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 09:37:49 -0400
-Received: from [199.232.76.173] (port=38131 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOupJ-0008NS-Bu
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 09:37:49 -0400
-Received: from aybabtu.com ([69.60.117.155]:55849)
+	id 1KOuwn-0002bg-5a
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 09:45:33 -0400
+Received: from [199.232.76.173] (port=36227 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOuwm-0002bX-Up
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 09:45:33 -0400
+Received: from aybabtu.com ([69.60.117.155]:38381)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KOupI-0004zQ-Vn
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 09:37:49 -0400
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KOuwl-0006ZJ-VU
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 09:45:32 -0400
 Received: from [192.168.10.10] (helo=thorin)
 	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KOuiQ-00085X-Ls
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 15:30:42 +0200
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KOupt-00085s-Cl
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 15:38:25 +0200
 Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KOuoK-0003lR-4o
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 15:36:48 +0200
-Date: Fri, 1 Aug 2008 15:36:48 +0200
+	(envelope-from <rmh@aybabtu.com>) id 1KOuvk-0003qM-6U
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 15:44:28 +0200
+Date: Fri, 1 Aug 2008 15:44:28 +0200
 From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Message-ID: <20080801133648.GA14359@thorin>
-References: <1217286307.4016.107.camel@fz-deb.local>
-	<D9B3B157382F47568EF6B303B6E162D2@fz>
-	<20080730103708.GA17771@thorin>
-	<1217417950.6234.6.camel@fz-deb.local>
-	<1217430684.6234.14.camel@fz-deb.local>
+Message-ID: <20080801134428.GB14359@thorin>
+References: <g6tj0h$aa7$2@ger.gmane.org>
+	<ca0f59980807312123t1c1093b3t1a5839b8b533c925@mail.gmail.com>
+	<4892907B.8020204@coresystems.de>
+	<ca0f59980807312134m62633b2bqce0be310acd1d4de@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1217430684.6234.14.camel@fz-deb.local>
+In-Reply-To: <ca0f59980807312134m62633b2bqce0be310acd1d4de@mail.gmail.com>
 Organization: free as in freedom
 X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
 	www.mozilla.com/thunderbird
@@ -41,8 +40,7 @@ X-Debbugs-No-Ack: true
 User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: Re: [PATCH] show an error instead of segfaulting on grub-probe -t
-	partmap on a unsynced raid
+Subject: Re: slight oddity in script parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,24 +53,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Aug 2008 13:37:51 -0000
+X-List-Received-Date: Fri, 01 Aug 2008 13:45:34 -0000
 
-On Wed, Jul 30, 2008 at 05:11:24PM +0200, Felix Zielcke wrote:
-> Index: disk/raid.c
-> ===================================================================
-> --- disk/raid.c	(Revision 1753)
-> +++ disk/raid.c	(Arbeitskopie)
-> @@ -75,8 +75,10 @@
->    grub_disk_memberlist_t list = NULL, tmp;
->    unsigned int i;
->    
-> -  for (i = 0; i < array->total_devs; i++)
-> +  for (i = 0; i < GRUB_RAID_MAX_DEVICES; i++)
+On Fri, Aug 01, 2008 at 12:34:20PM +0800, Bean wrote:
+> 
+> Hi,
+> 
+> In theory, it should be handled by the lexer. but actually, it's not
+> so easy. lexer already has some issue, adding new handling would not
+> help.
 
-The existing code is confusing.  What is total_devs for?  If we need to
-iterate up to 32, sounds like this variable is pointless?
+I'm not familiar with this part of GRUB.  But based on what you say, I think
+before we venture into significant redesign of the parser we'd have to evaluate
+what do we gain with it.
 
-If it's useless, it should be removed (but maybe it isn't!).
+If it's just to support \ in comments, I think it's not worth the hassle to
+implement and later debug any problems it creates.
 
 -- 
 Robert Millan
