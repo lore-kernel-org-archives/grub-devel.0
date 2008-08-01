@@ -1,37 +1,45 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOsC5-0002l6-C4
-	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 06:49:09 -0400
+	id 1KOsu4-0007S3-NF
+	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 07:34:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOsC2-0002hh-Qz
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:49:06 -0400
+	id 1KOsu2-0007Rd-EM
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 07:34:34 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOsC1-0002gO-0s
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:49:06 -0400
-Received: from [199.232.76.173] (port=49380 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOsBz-0002gB-P4
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:49:04 -0400
-Received: from moutng.kundenserver.de ([212.227.126.186]:50731)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KOsBz-000756-70
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:49:03 -0400
-Received: from [85.180.15.149] (e180015149.adsl.alicedsl.de [85.180.15.149])
-	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
-	id 0ML29c-1KOsBn2gRb-0000vU; Fri, 01 Aug 2008 12:48:51 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KOstn-0007OR-Mv
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 07:34:33 -0400
+Received: from [199.232.76.173] (port=46141 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOstm-0007OO-9f
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 07:34:18 -0400
+Received: from aybabtu.com ([69.60.117.155]:46470)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KOstk-0005ub-Fc
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 07:34:18 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KOsll-0007kR-GG
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 13:26:01 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KOsre-0002AR-Ma
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 13:32:06 +0200
+Date: Fri, 1 Aug 2008 13:32:06 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <877ib1hvce.fsf@xs4all.nl>
-References: <1217459965.26275.14.camel@fz-deb.local> <877ib1hvce.fsf@xs4all.nl>
-Content-Type: text/plain
-Date: Fri, 01 Aug 2008 12:48:55 +0200
-Message-Id: <1217587735.3495.10.camel@fz-deb.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-Content-Transfer-Encoding: 7bit
-X-Provags-ID: V01U2FsdGVkX1+tWWn2vUffUXaaMYerLDh3Tlu0Sl9EMCM5hpd
-	diHqQ9oH/XaPkRZ7zIh3PPvJuJXomsOobpeDgYPxbADUmIEg7X
-	WihJ8rUdIXvuwvV9sJzN7rAn7PS0jKT
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] skip over invalid BSD partitions
+Message-ID: <20080801113206.GA8259@thorin>
+References: <ca0f59980807300950t5e155c9dw29ab517bab9bdab0@mail.gmail.com>
+	<ca0f59980807312046m664cad71s98e3aa9edd506795@mail.gmail.com>
+	<1217562763.19448.8.camel@dv>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1217562763.19448.8.camel@dv>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: Re: [PATCH] PXE support for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,36 +52,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Aug 2008 10:49:07 -0000
+X-List-Received-Date: Fri, 01 Aug 2008 11:34:34 -0000
 
-Am Freitag, den 01.08.2008, 12:40 +0200 schrieb Marco Gerards:
-
-> When does this occur?
+On Thu, Jul 31, 2008 at 11:52:43PM -0400, Pavel Roskin wrote:
+> On Fri, 2008-08-01 at 11:46 +0800, Bean wrote:
+> > On Thu, Jul 31, 2008 at 12:50 AM, Bean <bean123ch@gmail.com> wrote:
+> > > Hi,
+> > >
+> > > This patch add the (pxe) device that can be used to load files using
+> > > the pxe service. It also add a user land command pxe that can be used
+> > > to show pxe information as well as set some parameter.
+> > >
+> > > To create a pxe boot image:
+> > >
+> > > ./grub-mkimage -d . -o core.img pxe
+> > > cat pxeboot.img core.img > g2pxe
 > 
-That's the Debian bugreport for it:
+> Perhaps it should be a separate script?  Or maybe it should be an option
+> for grub-mkimage?
 
-http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=478238
+You mean for pxeboot.img?  Note we have this file in svn already.  His code
+just adds 'pxe' module AFAICS.
 
-It's very easy to reproduce.
-I never used any *BSD flavour just Linux so I even didn't know about
-these BSD subpartitions or whatever these are.
-I made a new partition table with Linux fdisk
-Set the first partition to type 0x6a for OpenBSD
-then the second one to type 0x83 for Linux
-formated 2. with ext2
-tested it with grub-probe and grub-emu 
-It failed to detect it because the for() stops reading further
-partitions if the BSD one is invalid.
+> At least it should be documented.  Users who want to
+> use PXE should be able to figure it out easily.
 
+Agreed.  Maybe in the wiki?
 
-> 
-> If you continue as no error occured, why do you throw an error?
-> 
+-- 
+Robert Millan
 
-I thought it would be a good idea to give the user a warning that
-something is wrong with that partition which has a BSD type.
-At least the return is wrong see above.
-
-
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
