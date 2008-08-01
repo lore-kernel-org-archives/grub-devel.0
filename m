@@ -1,37 +1,47 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOxzv-00058v-Dr
-	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 13:00:59 -0400
+	id 1KP3OL-00057m-9T
+	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 18:46:33 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOxzt-00058N-JR
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 13:00:57 -0400
+	id 1KP3OI-00056r-LK
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 18:46:30 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOxzs-00057h-7b
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 13:00:57 -0400
-Received: from [199.232.76.173] (port=52795 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOxzs-00057X-0j
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 13:00:56 -0400
-Received: from moutng.kundenserver.de ([212.227.126.188]:55701)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KOxzr-00007n-EY
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 13:00:55 -0400
-Received: from [85.180.39.34] (e180039034.adsl.alicedsl.de [85.180.39.34])
-	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
-	id 0ML31I-1KOxzq2PfC-0000ws; Fri, 01 Aug 2008 19:00:54 +0200
-From: Felix Zielcke <fzielcke@z-51.de>
+	id 1KP3OI-00056G-0t
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 18:46:30 -0400
+Received: from [199.232.76.173] (port=40418 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KP3OH-000569-PR
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 18:46:29 -0400
+Received: from aybabtu.com ([69.60.117.155]:39030)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KP3OH-0008ID-9V
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 18:46:29 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>)
+	id 1KP3HL-00015O-7Y; Sat, 02 Aug 2008 00:39:20 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>)
+	id 1KP3NA-0003I7-Sa; Sat, 02 Aug 2008 00:45:20 +0200
+Date: Sat, 2 Aug 2008 00:45:20 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <1217603381.4354.9.camel@fz-deb.local>
-References: <1217445082.23034.22.camel@fz-deb.local>
-	<20080801131201.GB12405@thorin> <1217603381.4354.9.camel@fz-deb.local>
-Content-Type: multipart/mixed; boundary="=-9kKGljhlvSXzT13BE8k3"
-Date: Fri, 01 Aug 2008 19:00:57 +0200
-Message-Id: <1217610057.4354.22.camel@fz-deb.local>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX1/TiTYEvJPHrJ+OHASDedEStZEtIHtxZfnF9nr
-	hDKlE41PRc2FD48RaUP4BUVND+YJByt7OgMjL1ndjfscS1oP+z
-	w6C7AuzWBcyVwt9BXkYDVZpRvqjfLz7
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] Add support for /dev/md/N style mdraid devices
+Message-ID: <20080801224520.GA12392@thorin>
+References: <20080719230622.GA17043@thorin>
+	<200807201109.03173.okuji@enbug.org>
+	<20080727213949.GA24562@thorin> <20080730191510.GA18619@thorin>
+	<20080731234530.GA18681@thorin> <20080801161606.GA31439@thorin>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="jI8keyz6grp/JLjh"
+Content-Disposition: inline
+In-Reply-To: <20080801161606.GA31439@thorin>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Cc: "Yoshinori K. Okuji" <okuji@enbug.org>
+Subject: Re: loadee relocation (Re: loader modules jumping back to kernel)
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -44,83 +54,256 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Aug 2008 17:00:57 -0000
+X-List-Received-Date: Fri, 01 Aug 2008 22:46:30 -0000
 
 
---=-9kKGljhlvSXzT13BE8k3
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+--jI8keyz6grp/JLjh
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Am Freitag, den 01.08.2008, 17:09 +0200 schrieb Felix Zielcke:
+On Fri, Aug 01, 2008 at 06:16:06PM +0200, Robert Millan wrote:
+> On Fri, Aug 01, 2008 at 01:45:30AM +0200, Robert Millan wrote:
+> > 
+> >   - What to do about physical_entry_addr now?  My patch currently discards
+> >     it, which I suppose is not what we want.
+> 
+> Fixed after some discussion with Bean on IRC.  This version of the patch
+> should handle physical_entry_addr fine.
 
-> Maybe there's a way to make it even better so please comment all of you
-> grub-devels :)
+Then again, I still got spurious crashes when trying my code with:
+ftp://ftp.netbsd.org/pub/NetBSD-daily/netbsd-4/200807310002Z/i386/binary/kernel/netbsd-GENERIC.gz
 
-Thanks to Robert who suggested asprintf
+In case someone is curious, the problems that made me spend all day debugging
+are:
 
-I hope the #define _GNU_SOURCE which is needed for it isn't a problem,
-you use anyway gcc specific extentions and GRUB is a GNU project :)
+  grub_multiboot_payload_entry_offset was defined with a 64-bit type but
+  allocated with ".long 0" in loader.S, resulting in the first 4 bytes of
+  grub_multiboot_real_boot being fucked up occasionally.
 
-I hadn't yet an idea how to solve that md_dNNpNN case with it, so I just
-moved the xmalloc() call down to that.
+  %edi was off-by-one in the backward relocator, which was not usually a
+  problem for invaders (what harm can one byte do?) but broke netbsd.
 
-Please comment which way you mostly like.
+Lessons learned: gdb is your friend, and is definitely worth the hassle
+of setting up for use in QEMU/GRUB.
 
---=-9kKGljhlvSXzT13BE8k3
-Content-Disposition: attachment; filename=asprintf.diff
-Content-Type: text/x-patch; name=asprintf.diff; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+-- 
+Robert Millan
 
-Index: util/getroot.c
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
+
+--jI8keyz6grp/JLjh
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="relocate_payload.diff"
+
+2008-08-01  Robert Millan  <rmh@aybabtu.com>
+
+	* loader/i386/pc/multiboot.c (playground, forward_relocator)
+	(backward_relocator): New variables.  Used to allocate and relocate
+	the payload, respectively.
+	(grub_multiboot_load_elf32): Load into heap instead of requested
+	address, install the appropiate relocator code in each bound of
+	the payload, and set the entry point such that
+	grub_multiboot_real_boot() will jump to one of them.
+
+	* kern/i386/loader.S (grub_multiboot_payload_size)
+	(grub_multiboot_payload_orig, grub_multiboot_payload_dest)
+	(grub_multiboot_payload_entry_offset): New variables.
+	(grub_multiboot_real_boot): Set cpu context to what the relocator
+	expects, and jump to the relocator instead of the payload.
+
+	* include/grub/i386/pc/loader.h (grub_multiboot_payload_size)
+	(grub_multiboot_payload_orig, grub_multiboot_payload_dest)
+	(grub_multiboot_payload_entry_offset): Export.
+
+Index: kern/i386/loader.S
 ===================================================================
---- util/getroot.c	(Revision 1757)
-+++ util/getroot.c	(Arbeitskopie)
-@@ -17,6 +17,7 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+--- kern/i386/loader.S	(revision 1758)
++++ kern/i386/loader.S	(working copy)
+@@ -123,6 +123,15 @@
+  * This starts the multiboot kernel.
   */
  
-+#define _GNU_SOURCE
- #include <sys/stat.h>
- #include <unistd.h>
- #include <string.h>
-@@ -407,17 +408,16 @@
-   switch (grub_util_get_dev_abstraction (os_dev))
-     {
-     case GRUB_DEV_ABSTRACTION_LVM:
--      grub_dev = xmalloc (strlen (os_dev) - 12 + 1);
- 
--      strcpy (grub_dev, os_dev + 12);
--
-+      asprintf(&grub_dev,"%s",os_dev + strlen("/dev/mapper/") -1);
-       break;
- 
-     case GRUB_DEV_ABSTRACTION_RAID:
--      grub_dev = xmalloc (20);
- 
-       if (os_dev[7] == '_' && os_dev[8] == 'd')
- 	{
-+	  grub_dev = xmalloc (20);
++VARIABLE(grub_multiboot_payload_size)
++	.long	0
++VARIABLE(grub_multiboot_payload_orig)
++	.long	0
++VARIABLE(grub_multiboot_payload_dest)
++	.long	0
++VARIABLE(grub_multiboot_payload_entry_offset)
++	.long	0
 +
- 	  const char *p;
+ FUNCTION(grub_multiboot_real_boot)
+ 	/* Push the entry address on the stack.  */
+ 	pushl	%eax
+@@ -136,11 +145,16 @@
+ 	/* Interrupts should be disabled.  */
+ 	cli
  
- 	  /* This a partitionable RAID device of the form /dev/md_dNNpMM. */
-@@ -457,9 +457,12 @@
- 	}
-       else if (os_dev[7] >= '0' && os_dev[7] <= '9')
- 	{
--	  memcpy (grub_dev, os_dev + 5, 7);
--	  grub_dev[7] = '\0';
-+	  asprintf(&grub_dev,"md%s",os_dev + sizeof("/dev/md") -1);
- 	}
-+      else if (os_dev[7] == '/' && os_dev[8] >= '0' && os_dev[8] <= '9')
-+	{
-+	  asprintf(&grub_dev,"md%s",os_dev + sizeof("/dev/md/") -1);
-+	}
-       else
- 	grub_util_error ("Unknown kind of RAID device `%s'", os_dev);
+-	/* Move the magic value into eax and jump to the kernel.  */
+-	movl	$MULTIBOOT_MAGIC2,%eax
+-	popl	%ecx
+-	jmp 	*%ecx
+-
++	/* Where do we copy what from.  */
++	movl	EXT_C(grub_multiboot_payload_size), %ecx
++	movl	EXT_C(grub_multiboot_payload_orig), %esi
++	movl	EXT_C(grub_multiboot_payload_dest), %edi
++	movl	EXT_C(grub_multiboot_payload_entry_offset), %eax
++			
++	/* Jump to the relocator.  */
++	popl	%edx
++	jmp 	*%edx
++	
+ /*
+  * This starts the multiboot 2 kernel.
+  */
+Index: include/grub/i386/pc/loader.h
+===================================================================
+--- include/grub/i386/pc/loader.h	(revision 1758)
++++ include/grub/i386/pc/loader.h	(working copy)
+@@ -25,4 +25,9 @@
+ /* This is an asm part of the chainloader.  */
+ void EXPORT_FUNC(grub_chainloader_real_boot) (int drive, void *part_addr) __attribute__ ((noreturn));
  
++extern grub_addr_t EXPORT_VAR(grub_multiboot_payload_orig);
++extern grub_addr_t EXPORT_VAR(grub_multiboot_payload_dest);
++extern grub_size_t EXPORT_VAR(grub_multiboot_payload_size);
++extern grub_uint32_t EXPORT_VAR(grub_multiboot_payload_entry_offset);
++
+ #endif /* ! GRUB_LOADER_MACHINE_HEADER */
+Index: loader/i386/pc/multiboot.c
+===================================================================
+--- loader/i386/pc/multiboot.c	(revision 1758)
++++ loader/i386/pc/multiboot.c	(working copy)
+@@ -50,6 +50,33 @@
+ static struct grub_multiboot_info *mbi;
+ static grub_addr_t entry;
+ 
++static char *playground = NULL;
++
++static grub_uint8_t forward_relocator[] =
++{
++  0xfc,				/* cld */
++  0x89, 0xf2,			/* movl %esi, %edx */
++  0xf3, 0xa4,			/* rep movsb */
++  0x01, 0xc2,			/* addl %eax, %edx */
++  0xb8, 0x02, 0xb0, 0xad, 0x2b,	/* movl $MULTIBOOT_MAGIC2, %eax */
++  0xff, 0xe2,			/* jmp *%edx */
++};
++
++static grub_uint8_t backward_relocator[] =
++{
++  0xfd,				/* std */
++  0x01, 0xce,			/* addl %ecx, %esi */
++  0x01, 0xcf,			/* addl %ecx, %edi */
++				/* backward movsb is implicitly off-by-one.  compensate that. */
++  0x41,				/* incl %ecx */
++  0xf3, 0xa4,			/* rep movsb */
++				/* same problem again. */
++  0x47,				/* incl %edi */
++  0x01, 0xc7,			/* addl %eax, %edi */
++  0xb8, 0x02, 0xb0, 0xad, 0x2b,	/* movl $MULTIBOOT_MAGIC2, %eax */
++  0xff, 0xe7,			/* jmp *%edi */
++};
++
+ static grub_err_t
+ grub_multiboot_boot (void)
+ {
+@@ -99,6 +126,7 @@
+   Elf32_Ehdr *ehdr = (Elf32_Ehdr *) buffer;
+   char *phdr_base;
+   grub_addr_t physical_entry_addr = 0;
++  int lowest_segment = 0, highest_segment = 0;
+   int i;
+ 
+   if (ehdr->e_ident[EI_CLASS] != ELFCLASS32)
+@@ -114,50 +142,62 @@
+   if (ehdr->e_phoff + ehdr->e_phnum * ehdr->e_phentsize > MULTIBOOT_SEARCH)
+     return grub_error (GRUB_ERR_BAD_OS, "program header at a too high offset");
+ 
+-  entry = ehdr->e_entry;
+-
+   phdr_base = (char *) buffer + ehdr->e_phoff;
+ #define phdr(i)			((Elf32_Phdr *) (phdr_base + (i) * ehdr->e_phentsize))
+ 
++  for (i = 0; i < ehdr->e_phnum; i++)
++    if (phdr(i)->p_type == PT_LOAD)
++      {
++	if (phdr(i)->p_paddr < phdr(lowest_segment)->p_paddr)
++	  lowest_segment = i;
++	if (phdr(i)->p_paddr > phdr(highest_segment)->p_paddr)
++	  highest_segment = i;
++      }
++  grub_multiboot_payload_size = (phdr(highest_segment)->p_paddr + phdr(highest_segment)->p_memsz) - phdr(lowest_segment)->p_paddr;
++  grub_multiboot_payload_dest = phdr(lowest_segment)->p_paddr;
++
++  if (playground)
++    grub_free (playground);
++  playground = grub_malloc (sizeof (forward_relocator) + grub_multiboot_payload_size + sizeof (backward_relocator));
++  if (! playground)
++    return grub_errno;
++
++  grub_multiboot_payload_orig = playground + sizeof (forward_relocator);
++
++  grub_memmove (playground, forward_relocator, sizeof (forward_relocator));
++  grub_memmove (grub_multiboot_payload_orig + grub_multiboot_payload_size, backward_relocator, sizeof (backward_relocator));
++
+   /* Load every loadable segment in memory.  */
+   for (i = 0; i < ehdr->e_phnum; i++)
+     {
+       if (phdr(i)->p_type == PT_LOAD)
+         {
+-          /* The segment should fit in the area reserved for the OS.  */
+-          if (phdr(i)->p_paddr < grub_os_area_addr)
+-	    return grub_error (GRUB_ERR_BAD_OS,
+-			       "segment doesn't fit in memory reserved for the OS (0x%lx < 0x%lx)",
+-			       phdr(i)->p_paddr, grub_os_area_addr);
+-          if (phdr(i)->p_paddr + phdr(i)->p_memsz > grub_os_area_addr + grub_os_area_size)
+-	    return grub_error (GRUB_ERR_BAD_OS,
+-			       "segment doesn't fit in memory reserved for the OS (0x%lx > 0x%lx)",
+-			       phdr(i)->p_paddr + phdr(i)->p_memsz,
+-			       grub_os_area_addr + grub_os_area_size);
++	  char *load_this_module_at = grub_multiboot_payload_orig + (phdr(i)->p_paddr - phdr(0)->p_paddr);
+ 
+-          if (grub_file_seek (file, (grub_off_t) phdr(i)->p_offset)
++	  if (grub_file_seek (file, (grub_off_t) phdr(i)->p_offset)
+ 	      == (grub_off_t) -1)
+ 	    return grub_error (GRUB_ERR_BAD_OS,
+ 			       "invalid offset in program header");
+ 
+-          if (grub_file_read (file, (void *) phdr(i)->p_paddr, phdr(i)->p_filesz)
++          if (grub_file_read (file, load_this_module_at, phdr(i)->p_filesz)
+               != (grub_ssize_t) phdr(i)->p_filesz)
+ 	    return grub_error (GRUB_ERR_BAD_OS,
+ 			       "couldn't read segment from file");
+ 
+           if (phdr(i)->p_filesz < phdr(i)->p_memsz)
+-            grub_memset ((char *) phdr(i)->p_paddr + phdr(i)->p_filesz, 0,
++            grub_memset (load_this_module_at + phdr(i)->p_filesz, 0,
+ 			 phdr(i)->p_memsz - phdr(i)->p_filesz);
+-
+-          if ((entry >= phdr(i)->p_vaddr) &&
+-	      (entry < phdr(i)->p_vaddr + phdr(i)->p_memsz))
+-	    physical_entry_addr = entry + phdr(i)->p_paddr - phdr(i)->p_vaddr;
+         }
+     }
++
++  grub_multiboot_payload_entry_offset = ehdr->e_entry - phdr(lowest_segment)->p_vaddr;
++
+ #undef phdr
+ 
+-  if (physical_entry_addr)
+-    entry = physical_entry_addr;
++  if (grub_multiboot_payload_dest >= grub_multiboot_payload_orig)
++    entry = (grub_addr_t) playground;
++  else
++    entry = (grub_addr_t) grub_multiboot_payload_orig + grub_multiboot_payload_size;
+ 
+   return grub_errno;
+ }
 
---=-9kKGljhlvSXzT13BE8k3--
-
+--jI8keyz6grp/JLjh--
 
 
