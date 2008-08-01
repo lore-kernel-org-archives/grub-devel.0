@@ -1,48 +1,54 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOxow-00065Y-Rj
-	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 12:49:38 -0400
+	id 1KOxye-0004XO-Ep
+	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 12:59:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOxov-00063M-05
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:49:37 -0400
+	id 1KOxyc-0004WV-3W
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:59:38 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOxot-00061O-6k
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:49:36 -0400
-Received: from [199.232.76.173] (port=41325 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOxos-000612-Q4
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:49:34 -0400
-Received: from ti-out-0910.google.com ([209.85.142.184]:31244)
+	id 1KOxyZ-0004VD-KT
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:59:37 -0400
+Received: from [199.232.76.173] (port=54599 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOxyZ-0004V8-AZ
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:59:35 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191]:34421)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KOxor-00073p-T9
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:49:34 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so276428tia.10
-	for <grub-devel@gnu.org>; Fri, 01 Aug 2008 09:49:31 -0700 (PDT)
+	(envelope-from <bean123ch@gmail.com>) id 1KOxyY-0008Mx-Lu
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:59:35 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so276892tia.10
+	for <grub-devel@gnu.org>; Fri, 01 Aug 2008 09:59:32 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
 	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type:references;
-	bh=vqDA8knfBYztkxaeQL42fmWunr5GmFh41XyU6O9S/78=;
-	b=PGcknHGmHFuMuCZQv2p8098G4vk/KpqOPBTqrWE0K5XlvdkE3VwbBUyoUI/2ziJYk6
-	uj6R36mvS8iayvzrWWHC5Bkort0xXXIhIRED8MA1J/j87Itk32ZN1IFPudnhwNYkhftY
-	t0habqWJbwgvWXz5slxIvKZ3flxGgwLlQ/TLc=
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=4GvNEWROyNkRfs/eBgPeO5WRw4fQVNiJc5MfeHYJ1A8=;
+	b=h0nTgZEQsbgYtwRa9zhtNabns76C3N/K+d8qUWRILIIuFWD6k3lXoThXXUr9uU/PEd
+	ql8mG9kykimEc8GQLSQPGBsbD4JyLvqj7L/9VG0GsS51sGJwJtoN+fgl1h3KNSP5rCqi
+	G8qJm8x1yBR0a9ZST53GB7Tq3UQ8LeEGNKKrw=
 DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
 	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:references;
-	b=n0DzJtrAKqG+3VPFdOVj5UTJdMAgOaWniPc2Gps9+YGVk07IzwcFrILkWMGFmTFAgG
-	kJ5n1Bw/jRyGgOUl8WOevTn8KDTdT5JgQw0iDFWoDS9IYevU8Cgo2ke7itjLqUgHn3rL
-	SCBjpnWGET3uhPhjcJFOXMch5TqWf0+yLmdOg=
-Received: by 10.110.15.19 with SMTP id 19mr8679333tio.42.1217609370773;
-	Fri, 01 Aug 2008 09:49:30 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 1 Aug 2008 09:49:30 -0700 (PDT)
-Message-ID: <ca0f59980808010949w1dd071d8i73c853e0ef6a4fe4@mail.gmail.com>
-Date: Sat, 2 Aug 2008 00:49:30 +0800
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=XcsFjZW5eQFZsK4aJYAmYyQ//z7WDVxXAexVFOfKTi4k7MapOKziptDQYPU5jaHNBb
+	DTRZVZVDSew6IQmAD5qgvPUc1jEWsGGL2UOWVSb0ivBxEitk5Y2vZjWokB+C4caG/5Xp
+	CcS0MLMfRVIGdcK9uG+UIEIDME1CU6mNsOtHc=
+Received: by 10.110.16.13 with SMTP id 13mr8706508tip.24.1217609972712;
+	Fri, 01 Aug 2008 09:59:32 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Fri, 1 Aug 2008 09:59:32 -0700 (PDT)
+Message-ID: <ca0f59980808010959j723e657eq67beab9faca49cab@mail.gmail.com>
+Date: Sat, 2 Aug 2008 00:59:32 +0800
 From: Bean <bean123ch@gmail.com>
 To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <g6tios$aa7$1@ger.gmane.org>
+In-Reply-To: <1217607690.13107.2.camel@dv>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_22801_26541432.1217609370625"
-References: <g6tios$aa7$1@ger.gmane.org>
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <ca0f59980807300950t5e155c9dw29ab517bab9bdab0@mail.gmail.com>
+	<ca0f59980807312046m664cad71s98e3aa9edd506795@mail.gmail.com>
+	<1217562763.19448.8.camel@dv> <20080801113206.GA8259@thorin>
+	<1217607690.13107.2.camel@dv>
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: two bugs in configfile parser
+Subject: Re: [PATCH] PXE support for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,66 +61,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Aug 2008 16:49:37 -0000
+X-List-Received-Date: Fri, 01 Aug 2008 16:59:38 -0000
 
-------=_Part_22801_26541432.1217609370625
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-On Fri, Aug 1, 2008 at 7:44 AM, Patrick Georgi <patrick@georgi-clan.de> wrote:
-> Hi,
+On Sat, Aug 2, 2008 at 12:21 AM, Pavel Roskin <proski@gnu.org> wrote:
+> On Fri, 2008-08-01 at 13:32 +0200, Robert Millan wrote:
+>> On Thu, Jul 31, 2008 at 11:52:43PM -0400, Pavel Roskin wrote:
+>> > On Fri, 2008-08-01 at 11:46 +0800, Bean wrote:
+>> > > On Thu, Jul 31, 2008 at 12:50 AM, Bean <bean123ch@gmail.com> wrote:
+>> > > > Hi,
+>> > > >
+>> > > > This patch add the (pxe) device that can be used to load files using
+>> > > > the pxe service. It also add a user land command pxe that can be used
+>> > > > to show pxe information as well as set some parameter.
+>> > > >
+>> > > > To create a pxe boot image:
+>> > > >
+>> > > > ./grub-mkimage -d . -o core.img pxe
+>> > > > cat pxeboot.img core.img > g2pxe
+>> >
+>> > Perhaps it should be a separate script?  Or maybe it should be an option
+>> > for grub-mkimage?
+>>
+>> You mean for pxeboot.img?  Note we have this file in svn already.  His code
+>> just adds 'pxe' module AFAICS.
 >
-> given the following grub.cfg (simplified test case):
->
-> menuentry "test" {
-> if test "a" = "a" ; then
->  echo foo
-> fi
-> }
->
-> I have some issues. To reproduce, load grub with that file, enter the editor
-> on the menu item, run it with ctrl-x.
-> Two things can happen (I have some local patches which lead to one happening
-> slightly more often than the other, so it seems to be quite sensitive to
-> $whatever):
->
->  1. it crashes on malloc magic problems. It seems to be related to the
-> leading spaces on "echo foo". If I remove them, it works. I guess, they're
-> skipped at some place, and after that, the string should be grub_free()d.
-> grub's mm doesn't support that.
->
->  2. it corrupts the text once it finishes. After removing the leading
-> spaces, it runs correctly and returns to the editor. Unfortunately, starting
-> with "  echo foo", the text is corrupted. Another run (with all those
-> garbage strings) ends in malloc magic error.
->
-> That code runs fine if executed directly from the menu.
+> I mean that the second line is impossible to guess or get from
+> grub-mkimage documentation.  If I was to make a PXE image, I would need
+> to go to the list archives to find out how to make it.  But I'm not
+> experienced with network boot.  Maybe it's obvious for others, I don't
+> know.
 
 Hi,
 
-Ok, I've found the bug. In editor_getline (normal/menu_entry.c), it
-should return a string allocated with grub_strdup, instead of the
-original one, as the result will be release in the lexer once it's
-done.
+This kind of usage have been around for some time. In grub legacy, it
+generates pxe image by catenating pxeloader and pre_stage2.
+pxeboot.img is basiclly identical to pxeloader.S, and pre_stage2 and
+core.img loaded at the same address, so it can conclude pxe image can
+be built by combining pxeboot.img and core.img. But I agree that
+perhaps not many people know about it, it's a good idea to write some
+doc in the wiki.
 
+BTW, any comment on the content of the patch ?
 
 -- 
 Bean
-
-------=_Part_22801_26541432.1217609370625
-Content-Type: text/x-diff; name=getline.diff
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_fjd126ab0
-Content-Disposition: attachment; filename=getline.diff
-
-ZGlmZiAtLWdpdCBhL25vcm1hbC9tZW51X2VudHJ5LmMgYi9ub3JtYWwvbWVudV9lbnRyeS5jCmlu
-ZGV4IDVmYWVlZjAuLjhhMTA2ZjIgMTAwNjQ0Ci0tLSBhL25vcm1hbC9tZW51X2VudHJ5LmMKKysr
-IGIvbm9ybWFsL21lbnVfZW50cnkuYwpAQCAtOTk2LDcgKzk5Niw3IEBAIHJ1biAoc3RydWN0IHNj
-cmVlbiAqc2NyZWVuKQogICAgICAgbGluZXAtPmxlbiA9IHAgLSBsaW5lcC0+YnVmOwogICAgICAg
-Zm9yIChwID0gbGluZXAtPmJ1ZjsgZ3J1Yl9pc3NwYWNlICgqcCk7IHArKykKIAk7Ci0gICAgICAq
-bGluZSA9IHA7CisgICAgICAqbGluZSA9IGdydWJfc3RyZHVwIChwKTsKICAgICAgIGN1cnJsaW5l
-Kys7CiAgICAgICByZXR1cm4gMDsKICAgICB9Cg==
-------=_Part_22801_26541432.1217609370625--
 
 
