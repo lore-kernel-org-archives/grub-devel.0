@@ -1,57 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOsBu-0002bm-Jh
-	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 06:48:58 -0400
+	id 1KOsC5-0002l6-C4
+	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 06:49:09 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOsBt-0002aF-FM
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:48:57 -0400
+	id 1KOsC2-0002hh-Qz
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:49:06 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOsBr-0002Y4-Hf
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:48:56 -0400
-Received: from [199.232.76.173] (port=49373 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOsBr-0002Xs-EF
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:48:55 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:46139)
+	id 1KOsC1-0002gO-0s
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:49:06 -0400
+Received: from [199.232.76.173] (port=49380 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOsBz-0002gB-P4
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:49:04 -0400
+Received: from moutng.kundenserver.de ([212.227.126.186]:50731)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KOsBq-00075W-UZ
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:48:55 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so249990tia.10
-	for <grub-devel@gnu.org>; Fri, 01 Aug 2008 03:48:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=6effNlQJyVD3a7qZmZFL3vyut3oCI8sV1L4zcCFHUaU=;
-	b=Pid8MpnMg/OGZ2ngTmQxE1/sa4xKud5n1f2aukpJ3DYngA1npcG5CL+Z/hy4G0VT6x
-	XyqiE3yC+iVXdJXWpv6wpg+gTw67lrbA7pgzdjwCwOcf2aHtZtNejwI6E2hO21bu0Eh6
-	6JVR8fnMOOiBr27TZQBXRlz2XMld3sUFUVDPk=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=p4ZVC9R1pXPcRGEsv60Vs64ffi92D3Z6Bb2ToJlT5tKnmczl69JGDghXtEocGzUEa+
-	Q8741cSmlvZRS3nzqFQpaR28/4Nk3ttIQdtQbFPFJeTCwURB4EB6L4IJeX/scWec4qzB
-	h8ewXrtjvjtNQ355/2AJCgQzL6ogcp3XjdSRg=
-Received: by 10.110.84.2 with SMTP id h2mr8632175tib.53.1217587733113;
-	Fri, 01 Aug 2008 03:48:53 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 1 Aug 2008 03:48:53 -0700 (PDT)
-Message-ID: <ca0f59980808010348pa8618fbo6cd4b37de82faf46@mail.gmail.com>
-Date: Fri, 1 Aug 2008 18:48:53 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <87bq0dhvom.fsf@xs4all.nl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
+	(envelope-from <fzielcke@z-51.de>) id 1KOsBz-000756-70
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 06:49:03 -0400
+Received: from [85.180.15.149] (e180015149.adsl.alicedsl.de [85.180.15.149])
+	by mrelayeu.kundenserver.de (node=mrelayeu6) with ESMTP (Nemesis)
+	id 0ML29c-1KOsBn2gRb-0000vU; Fri, 01 Aug 2008 12:48:51 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <877ib1hvce.fsf@xs4all.nl>
+References: <1217459965.26275.14.camel@fz-deb.local> <877ib1hvce.fsf@xs4all.nl>
+Content-Type: text/plain
+Date: Fri, 01 Aug 2008 12:48:55 +0200
+Message-Id: <1217587735.3495.10.camel@fz-deb.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
 Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <g6tj0h$aa7$2@ger.gmane.org>
-	<ca0f59980807312123t1c1093b3t1a5839b8b533c925@mail.gmail.com>
-	<4892907B.8020204@coresystems.de>
-	<ca0f59980807312134m62633b2bqce0be310acd1d4de@mail.gmail.com>
-	<4892943F.1080000@coresystems.de>
-	<ca0f59980807312147s38536842p64f37d6f9c8ac138@mail.gmail.com>
-	<87bq0dhvom.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: slight oddity in script parser
+X-Provags-ID: V01U2FsdGVkX1+tWWn2vUffUXaaMYerLDh3Tlu0Sl9EMCM5hpd
+	diHqQ9oH/XaPkRZ7zIh3PPvJuJXomsOobpeDgYPxbADUmIEg7X
+	WihJ8rUdIXvuwvV9sJzN7rAn7PS0jKT
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] skip over invalid BSD partitions
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -64,26 +44,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Aug 2008 10:48:57 -0000
+X-List-Received-Date: Fri, 01 Aug 2008 10:49:07 -0000
 
-On Fri, Aug 1, 2008 at 6:32 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> Hi,
->
-> Bean <bean123ch@gmail.com> writes:
->
->> Perhaps we should use automatic tool to generate the lexer, like using
->> bison for the parser. But I recall that Marco encounter some issue
->> with flex, but I can't remember what it's now.
->
-> You are right.  I am not happy with the current lexer and would prefer
-> a generated lexer like flex.  Unfortunately, flex depends on a POSIX
-> environment.
+Am Freitag, den 01.08.2008, 12:40 +0200 schrieb Marco Gerards:
 
-Hi,
+> When does this occur?
+> 
+That's the Debian bugreport for it:
 
-Which POSIX feature does it use ? Can it be configured using option ?
+http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=478238
 
--- 
-Bean
+It's very easy to reproduce.
+I never used any *BSD flavour just Linux so I even didn't know about
+these BSD subpartitions or whatever these are.
+I made a new partition table with Linux fdisk
+Set the first partition to type 0x6a for OpenBSD
+then the second one to type 0x83 for Linux
+formated 2. with ext2
+tested it with grub-probe and grub-emu 
+It failed to detect it because the for() stops reading further
+partitions if the BSD one is invalid.
+
+
+> 
+> If you continue as no error occured, why do you throw an error?
+> 
+
+I thought it would be a good idea to give the user a warning that
+something is wrong with that partition which has a BSD type.
+At least the return is wrong see above.
+
+
 
 
