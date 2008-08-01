@@ -1,54 +1,37 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOxye-0004XO-Ep
-	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 12:59:40 -0400
+	id 1KOxzv-00058v-Dr
+	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 13:00:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOxyc-0004WV-3W
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:59:38 -0400
+	id 1KOxzt-00058N-JR
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 13:00:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOxyZ-0004VD-KT
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:59:37 -0400
-Received: from [199.232.76.173] (port=54599 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOxyZ-0004V8-AZ
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:59:35 -0400
-Received: from ti-out-0910.google.com ([209.85.142.191]:34421)
+	id 1KOxzs-00057h-7b
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 13:00:57 -0400
+Received: from [199.232.76.173] (port=52795 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOxzs-00057X-0j
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 13:00:56 -0400
+Received: from moutng.kundenserver.de ([212.227.126.188]:55701)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KOxyY-0008Mx-Lu
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:59:35 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so276892tia.10
-	for <grub-devel@gnu.org>; Fri, 01 Aug 2008 09:59:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=4GvNEWROyNkRfs/eBgPeO5WRw4fQVNiJc5MfeHYJ1A8=;
-	b=h0nTgZEQsbgYtwRa9zhtNabns76C3N/K+d8qUWRILIIuFWD6k3lXoThXXUr9uU/PEd
-	ql8mG9kykimEc8GQLSQPGBsbD4JyLvqj7L/9VG0GsS51sGJwJtoN+fgl1h3KNSP5rCqi
-	G8qJm8x1yBR0a9ZST53GB7Tq3UQ8LeEGNKKrw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=XcsFjZW5eQFZsK4aJYAmYyQ//z7WDVxXAexVFOfKTi4k7MapOKziptDQYPU5jaHNBb
-	DTRZVZVDSew6IQmAD5qgvPUc1jEWsGGL2UOWVSb0ivBxEitk5Y2vZjWokB+C4caG/5Xp
-	CcS0MLMfRVIGdcK9uG+UIEIDME1CU6mNsOtHc=
-Received: by 10.110.16.13 with SMTP id 13mr8706508tip.24.1217609972712;
-	Fri, 01 Aug 2008 09:59:32 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 1 Aug 2008 09:59:32 -0700 (PDT)
-Message-ID: <ca0f59980808010959j723e657eq67beab9faca49cab@mail.gmail.com>
-Date: Sat, 2 Aug 2008 00:59:32 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <1217607690.13107.2.camel@dv>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980807300950t5e155c9dw29ab517bab9bdab0@mail.gmail.com>
-	<ca0f59980807312046m664cad71s98e3aa9edd506795@mail.gmail.com>
-	<1217562763.19448.8.camel@dv> <20080801113206.GA8259@thorin>
-	<1217607690.13107.2.camel@dv>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] PXE support for grub2
+	(envelope-from <fzielcke@z-51.de>) id 1KOxzr-00007n-EY
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 13:00:55 -0400
+Received: from [85.180.39.34] (e180039034.adsl.alicedsl.de [85.180.39.34])
+	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
+	id 0ML31I-1KOxzq2PfC-0000ws; Fri, 01 Aug 2008 19:00:54 +0200
+From: Felix Zielcke <fzielcke@z-51.de>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+In-Reply-To: <1217603381.4354.9.camel@fz-deb.local>
+References: <1217445082.23034.22.camel@fz-deb.local>
+	<20080801131201.GB12405@thorin> <1217603381.4354.9.camel@fz-deb.local>
+Content-Type: multipart/mixed; boundary="=-9kKGljhlvSXzT13BE8k3"
+Date: Fri, 01 Aug 2008 19:00:57 +0200
+Message-Id: <1217610057.4354.22.camel@fz-deb.local>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.22.3.1 
+X-Provags-ID: V01U2FsdGVkX1/TiTYEvJPHrJ+OHASDedEStZEtIHtxZfnF9nr
+	hDKlE41PRc2FD48RaUP4BUVND+YJByt7OgMjL1ndjfscS1oP+z
+	w6C7AuzWBcyVwt9BXkYDVZpRvqjfLz7
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
+Subject: Re: [PATCH] Add support for /dev/md/N style mdraid devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,49 +44,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Aug 2008 16:59:38 -0000
+X-List-Received-Date: Fri, 01 Aug 2008 17:00:57 -0000
 
-On Sat, Aug 2, 2008 at 12:21 AM, Pavel Roskin <proski@gnu.org> wrote:
-> On Fri, 2008-08-01 at 13:32 +0200, Robert Millan wrote:
->> On Thu, Jul 31, 2008 at 11:52:43PM -0400, Pavel Roskin wrote:
->> > On Fri, 2008-08-01 at 11:46 +0800, Bean wrote:
->> > > On Thu, Jul 31, 2008 at 12:50 AM, Bean <bean123ch@gmail.com> wrote:
->> > > > Hi,
->> > > >
->> > > > This patch add the (pxe) device that can be used to load files using
->> > > > the pxe service. It also add a user land command pxe that can be used
->> > > > to show pxe information as well as set some parameter.
->> > > >
->> > > > To create a pxe boot image:
->> > > >
->> > > > ./grub-mkimage -d . -o core.img pxe
->> > > > cat pxeboot.img core.img > g2pxe
->> >
->> > Perhaps it should be a separate script?  Or maybe it should be an option
->> > for grub-mkimage?
->>
->> You mean for pxeboot.img?  Note we have this file in svn already.  His code
->> just adds 'pxe' module AFAICS.
->
-> I mean that the second line is impossible to guess or get from
-> grub-mkimage documentation.  If I was to make a PXE image, I would need
-> to go to the list archives to find out how to make it.  But I'm not
-> experienced with network boot.  Maybe it's obvious for others, I don't
-> know.
 
-Hi,
+--=-9kKGljhlvSXzT13BE8k3
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-This kind of usage have been around for some time. In grub legacy, it
-generates pxe image by catenating pxeloader and pre_stage2.
-pxeboot.img is basiclly identical to pxeloader.S, and pre_stage2 and
-core.img loaded at the same address, so it can conclude pxe image can
-be built by combining pxeboot.img and core.img. But I agree that
-perhaps not many people know about it, it's a good idea to write some
-doc in the wiki.
+Am Freitag, den 01.08.2008, 17:09 +0200 schrieb Felix Zielcke:
 
-BTW, any comment on the content of the patch ?
+> Maybe there's a way to make it even better so please comment all of you
+> grub-devels :)
 
--- 
-Bean
+Thanks to Robert who suggested asprintf
+
+I hope the #define _GNU_SOURCE which is needed for it isn't a problem,
+you use anyway gcc specific extentions and GRUB is a GNU project :)
+
+I hadn't yet an idea how to solve that md_dNNpNN case with it, so I just
+moved the xmalloc() call down to that.
+
+Please comment which way you mostly like.
+
+--=-9kKGljhlvSXzT13BE8k3
+Content-Disposition: attachment; filename=asprintf.diff
+Content-Type: text/x-patch; name=asprintf.diff; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Index: util/getroot.c
+===================================================================
+--- util/getroot.c	(Revision 1757)
++++ util/getroot.c	(Arbeitskopie)
+@@ -17,6 +17,7 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#define _GNU_SOURCE
+ #include <sys/stat.h>
+ #include <unistd.h>
+ #include <string.h>
+@@ -407,17 +408,16 @@
+   switch (grub_util_get_dev_abstraction (os_dev))
+     {
+     case GRUB_DEV_ABSTRACTION_LVM:
+-      grub_dev = xmalloc (strlen (os_dev) - 12 + 1);
+ 
+-      strcpy (grub_dev, os_dev + 12);
+-
++      asprintf(&grub_dev,"%s",os_dev + strlen("/dev/mapper/") -1);
+       break;
+ 
+     case GRUB_DEV_ABSTRACTION_RAID:
+-      grub_dev = xmalloc (20);
+ 
+       if (os_dev[7] == '_' && os_dev[8] == 'd')
+ 	{
++	  grub_dev = xmalloc (20);
++
+ 	  const char *p;
+ 
+ 	  /* This a partitionable RAID device of the form /dev/md_dNNpMM. */
+@@ -457,9 +457,12 @@
+ 	}
+       else if (os_dev[7] >= '0' && os_dev[7] <= '9')
+ 	{
+-	  memcpy (grub_dev, os_dev + 5, 7);
+-	  grub_dev[7] = '\0';
++	  asprintf(&grub_dev,"md%s",os_dev + sizeof("/dev/md") -1);
+ 	}
++      else if (os_dev[7] == '/' && os_dev[8] >= '0' && os_dev[8] <= '9')
++	{
++	  asprintf(&grub_dev,"md%s",os_dev + sizeof("/dev/md/") -1);
++	}
+       else
+ 	grub_util_error ("Unknown kind of RAID device `%s'", os_dev);
+ 
+
+--=-9kKGljhlvSXzT13BE8k3--
+
 
 
