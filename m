@@ -1,47 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOvRF-0005sS-TX
-	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 10:17:01 -0400
+	id 1KOvwZ-0004vZ-NL
+	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 10:49:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOvRD-0005rb-Rx
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:16:59 -0400
+	id 1KOvwX-0004sp-MH
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:49:21 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOvRC-0005r4-Ra
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:16:59 -0400
-Received: from [199.232.76.173] (port=34353 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOvRC-0005qz-JR
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:16:58 -0400
-Received: from main.gmane.org ([80.91.229.2]:58600 helo=ciao.gmane.org)
+	id 1KOvwW-0004rY-Rm
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:49:21 -0400
+Received: from [199.232.76.173] (port=46014 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOvwW-0004rC-Dx
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:49:20 -0400
+Received: from aybabtu.com ([69.60.117.155]:57561)
 	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <gcbgd-grub-devel@m.gmane.org>)
-	id 1KOvRC-0003yv-6z
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:16:58 -0400
-Received: from list by ciao.gmane.org with local (Exim 4.43)
-	id 1KOvR9-0000VV-VD
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 14:16:55 +0000
-Received: from cable-78-34-225-230.netcologne.de ([78.34.225.230])
-	by main.gmane.org with esmtp (Gmexim 0.1 (Debian))
-	id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Fri, 01 Aug 2008 14:16:55 +0000
-Received: from patrick by cable-78-34-225-230.netcologne.de with local (Gmexim
-	0.1 (Debian)) id 1AlnuQ-0007hv-00
-	for <grub-devel@gnu.org>; Fri, 01 Aug 2008 14:16:55 +0000
-X-Injected-Via-Gmane: http://gmane.org/
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KOvwW-00024s-7Q
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:49:20 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KOvpd-0008G6-2S
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 16:42:13 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KOvvW-0004ad-Qy
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 16:48:18 +0200
+Date: Fri, 1 Aug 2008 16:48:18 +0200
+From: Robert Millan <rmh@aybabtu.com>
 To: grub-devel@gnu.org
-From: Patrick Georgi <patrick@georgi-clan.de>
-Date: Fri, 01 Aug 2008 16:17:11 +0200
-Message-ID: <g6v5sf$ktf$1@ger.gmane.org>
-References: <g6tj0h$aa7$2@ger.gmane.org>	<ca0f59980807312123t1c1093b3t1a5839b8b533c925@mail.gmail.com>	<4892907B.8020204@coresystems.de>	<ca0f59980807312134m62633b2bqce0be310acd1d4de@mail.gmail.com>
-	<20080801134428.GB14359@thorin>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Complaints-To: usenet@ger.gmane.org
-X-Gmane-NNTP-Posting-Host: cable-78-34-225-230.netcologne.de
-User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
-In-Reply-To: <20080801134428.GB14359@thorin>
-Sender: news <news@ger.gmane.org>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6, seldom 2.4 (older, 4)
-Subject: Re: slight oddity in script parser
+Message-ID: <20080801144818.GA17609@thorin>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
+Subject: rename grub to grub-legacy ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -54,20 +48,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Aug 2008 14:17:00 -0000
-
-Robert Millan schrieb:
-> If it's just to support \ in comments, I think it's not worth the hassle to
-> implement and later debug any problems it creates.
-There's also the "comments that don't start at the beginning of the 
-line" thing, and it might be that one of the issues in my other mail 
-(leading spaces within if/then/else trigger malloc magic failure) is 
-related to it. Couldn't pinpoint it yet.
-The text corruption thing probably has its roots in the parser, too.
+X-List-Received-Date: Fri, 01 Aug 2008 14:49:22 -0000
 
 
-Regards,
-Patrick Georgi
+Hi,
 
+What would you think of renaming grub to grub-legacy in SVN ?
+
+I think it'd help send a strong message that we consider this a legacy branch
+and is not open for further development.
+
+-- 
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
