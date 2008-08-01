@@ -1,41 +1,38 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOvwZ-0004vZ-NL
-	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 10:49:23 -0400
+	id 1KOwEG-0007rE-47
+	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 11:07:40 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOvwX-0004sp-MH
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:49:21 -0400
+	id 1KOwED-0007pv-M5
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 11:07:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOvwW-0004rY-Rm
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:49:21 -0400
-Received: from [199.232.76.173] (port=46014 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOvwW-0004rC-Dx
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:49:20 -0400
-Received: from aybabtu.com ([69.60.117.155]:57561)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KOvwW-00024s-7Q
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 10:49:20 -0400
-Received: from [192.168.10.10] (helo=thorin)
-	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KOvpd-0008G6-2S
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 16:42:13 +0200
-Received: from rmh by thorin with local (Exim 4.63)
-	(envelope-from <rmh@aybabtu.com>) id 1KOvvW-0004ad-Qy
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 16:48:18 +0200
-Date: Fri, 1 Aug 2008 16:48:18 +0200
-From: Robert Millan <rmh@aybabtu.com>
-To: grub-devel@gnu.org
-Message-ID: <20080801144818.GA17609@thorin>
+	id 1KOwEC-0007om-5a
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 11:07:37 -0400
+Received: from [199.232.76.173] (port=52269 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOwEB-0007oi-Sy
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 11:07:35 -0400
+Received: from smtp-vbr5.xs4all.nl ([194.109.24.25]:3250)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <mgerards@xs4all.nl>) id 1KOwEB-00072v-C4
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 11:07:35 -0400
+Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
+	[145.99.174.249])
+	by smtp-vbr5.xs4all.nl (8.13.8/8.13.8) with ESMTP id m71F7Vh5094880
+	for <grub-devel@gnu.org>; Fri, 1 Aug 2008 17:07:33 +0200 (CEST)
+	(envelope-from mgerards@xs4all.nl)
+From: Marco Gerards <mgerards@xs4all.nl>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <20080801144818.GA17609@thorin>
+Mail-Copies-To: mgerards@xs4all.nl
+Date: Fri, 01 Aug 2008 17:09:41 +0200
+In-Reply-To: <20080801144818.GA17609@thorin> (Robert Millan's message of "Fri, 
+	1 Aug 2008 16:48:18 +0200")
+Message-ID: <873aloixfu.fsf@xs4all.nl>
+User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Organization: free as in freedom
-X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
-	www.mozilla.com/thunderbird
-X-Debbugs-No-Ack: true
-User-Agent: Mutt/1.5.13 (2006-08-11)
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: rename grub to grub-legacy ?
+X-Virus-Scanned: by XS4ALL Virus Scanner
+X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
+Subject: Re: rename grub to grub-legacy ?
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -48,21 +45,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Aug 2008 14:49:22 -0000
-
+X-List-Received-Date: Fri, 01 Aug 2008 15:07:38 -0000
 
 Hi,
 
-What would you think of renaming grub to grub-legacy in SVN ?
+Robert Millan <rmh@aybabtu.com> writes:
 
-I think it'd help send a strong message that we consider this a legacy branch
-and is not open for further development.
+> What would you think of renaming grub to grub-legacy in SVN ?
+>
+> I think it'd help send a strong message that we consider this a legacy branch
+> and is not open for further development.
 
--- 
-Robert Millan
+This is fine for me.  Can you do this assuming Okuji and other
+developers do not have strong objections?
 
-  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
-  how) you may access your data; but nobody's threatening your freedom: we
-  still allow you to remove your data and not access it at all."
+--
+Marco
+
 
 
