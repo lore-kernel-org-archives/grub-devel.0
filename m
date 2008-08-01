@@ -1,40 +1,48 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KOxNr-0002Mg-6J
-	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 12:21:39 -0400
+	id 1KOxow-00065Y-Rj
+	for mharc-grub-devel@gnu.org; Fri, 01 Aug 2008 12:49:38 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KOxNp-0002Km-Sz
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:21:37 -0400
+	id 1KOxov-00063M-05
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:49:37 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KOxNo-0002Ht-2y
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:21:37 -0400
-Received: from [199.232.76.173] (port=50777 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KOxNn-0002Hc-R9
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:21:35 -0400
-Received: from c60.cesmail.net ([216.154.195.49]:56927)
-	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_ARCFOUR_SHA1:16)
-	(Exim 4.60) (envelope-from <proski@gnu.org>) id 1KOxNn-0002tV-EL
-	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:21:35 -0400
-Received: from unknown (HELO relay.cesmail.net) ([192.168.1.81])
-	by c60.cesmail.net with ESMTP; 01 Aug 2008 12:21:31 -0400
-Received: from [192.168.0.21] (static-72-92-88-10.phlapa.fios.verizon.net
-	[72.92.88.10])
-	by relay.cesmail.net (Postfix) with ESMTP id 39798618F22
-	for <grub-devel@gnu.org>; Fri,  1 Aug 2008 12:21:31 -0400 (EDT)
-From: Pavel Roskin <proski@gnu.org>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <20080801113206.GA8259@thorin>
-References: <ca0f59980807300950t5e155c9dw29ab517bab9bdab0@mail.gmail.com>
-	<ca0f59980807312046m664cad71s98e3aa9edd506795@mail.gmail.com>
-	<1217562763.19448.8.camel@dv>  <20080801113206.GA8259@thorin>
-Content-Type: text/plain
-Date: Fri, 01 Aug 2008 12:21:30 -0400
-Message-Id: <1217607690.13107.2.camel@dv>
-Mime-Version: 1.0
-X-Mailer: Evolution 2.22.3.1 (2.22.3.1-1.fc9) 
-Content-Transfer-Encoding: 7bit
-X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
-	recognized.
-Subject: Re: [PATCH] PXE support for grub2
+	id 1KOxot-00061O-6k
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:49:36 -0400
+Received: from [199.232.76.173] (port=41325 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KOxos-000612-Q4
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:49:34 -0400
+Received: from ti-out-0910.google.com ([209.85.142.184]:31244)
+	by monty-python.gnu.org with esmtp (Exim 4.60)
+	(envelope-from <bean123ch@gmail.com>) id 1KOxor-00073p-T9
+	for grub-devel@gnu.org; Fri, 01 Aug 2008 12:49:34 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so276428tia.10
+	for <grub-devel@gnu.org>; Fri, 01 Aug 2008 09:49:31 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type:references;
+	bh=vqDA8knfBYztkxaeQL42fmWunr5GmFh41XyU6O9S/78=;
+	b=PGcknHGmHFuMuCZQv2p8098G4vk/KpqOPBTqrWE0K5XlvdkE3VwbBUyoUI/2ziJYk6
+	uj6R36mvS8iayvzrWWHC5Bkort0xXXIhIRED8MA1J/j87Itk32ZN1IFPudnhwNYkhftY
+	t0habqWJbwgvWXz5slxIvKZ3flxGgwLlQ/TLc=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:references;
+	b=n0DzJtrAKqG+3VPFdOVj5UTJdMAgOaWniPc2Gps9+YGVk07IzwcFrILkWMGFmTFAgG
+	kJ5n1Bw/jRyGgOUl8WOevTn8KDTdT5JgQw0iDFWoDS9IYevU8Cgo2ke7itjLqUgHn3rL
+	SCBjpnWGET3uhPhjcJFOXMch5TqWf0+yLmdOg=
+Received: by 10.110.15.19 with SMTP id 19mr8679333tio.42.1217609370773;
+	Fri, 01 Aug 2008 09:49:30 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Fri, 1 Aug 2008 09:49:30 -0700 (PDT)
+Message-ID: <ca0f59980808010949w1dd071d8i73c853e0ef6a4fe4@mail.gmail.com>
+Date: Sat, 2 Aug 2008 00:49:30 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <g6tios$aa7$1@ger.gmane.org>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; 
+	boundary="----=_Part_22801_26541432.1217609370625"
+References: <g6tios$aa7$1@ger.gmane.org>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: two bugs in configfile parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -47,44 +55,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Aug 2008 16:21:38 -0000
+X-List-Received-Date: Fri, 01 Aug 2008 16:49:37 -0000
 
-On Fri, 2008-08-01 at 13:32 +0200, Robert Millan wrote:
-> On Thu, Jul 31, 2008 at 11:52:43PM -0400, Pavel Roskin wrote:
-> > On Fri, 2008-08-01 at 11:46 +0800, Bean wrote:
-> > > On Thu, Jul 31, 2008 at 12:50 AM, Bean <bean123ch@gmail.com> wrote:
-> > > > Hi,
-> > > >
-> > > > This patch add the (pxe) device that can be used to load files using
-> > > > the pxe service. It also add a user land command pxe that can be used
-> > > > to show pxe information as well as set some parameter.
-> > > >
-> > > > To create a pxe boot image:
-> > > >
-> > > > ./grub-mkimage -d . -o core.img pxe
-> > > > cat pxeboot.img core.img > g2pxe
-> > 
-> > Perhaps it should be a separate script?  Or maybe it should be an option
-> > for grub-mkimage?
-> 
-> You mean for pxeboot.img?  Note we have this file in svn already.  His code
-> just adds 'pxe' module AFAICS.
+------=_Part_22801_26541432.1217609370625
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-I mean that the second line is impossible to guess or get from
-grub-mkimage documentation.  If I was to make a PXE image, I would need
-to go to the list archives to find out how to make it.  But I'm not
-experienced with network boot.  Maybe it's obvious for others, I don't
-know.
+On Fri, Aug 1, 2008 at 7:44 AM, Patrick Georgi <patrick@georgi-clan.de> wrote:
+> Hi,
+>
+> given the following grub.cfg (simplified test case):
+>
+> menuentry "test" {
+> if test "a" = "a" ; then
+>  echo foo
+> fi
+> }
+>
+> I have some issues. To reproduce, load grub with that file, enter the editor
+> on the menu item, run it with ctrl-x.
+> Two things can happen (I have some local patches which lead to one happening
+> slightly more often than the other, so it seems to be quite sensitive to
+> $whatever):
+>
+>  1. it crashes on malloc magic problems. It seems to be related to the
+> leading spaces on "echo foo". If I remove them, it works. I guess, they're
+> skipped at some place, and after that, the string should be grub_free()d.
+> grub's mm doesn't support that.
+>
+>  2. it corrupts the text once it finishes. After removing the leading
+> spaces, it runs correctly and returns to the editor. Unfortunately, starting
+> with "  echo foo", the text is corrupted. Another run (with all those
+> garbage strings) ends in malloc magic error.
+>
+> That code runs fine if executed directly from the menu.
 
-> > At least it should be documented.  Users who want to
-> > use PXE should be able to figure it out easily.
-> 
-> Agreed.  Maybe in the wiki?
+Hi,
 
-Maybe.  But eventually the GRUB releases should be self-contained.
+Ok, I've found the bug. In editor_getline (normal/menu_entry.c), it
+should return a string allocated with grub_strdup, instead of the
+original one, as the result will be release in the lexer once it's
+done.
+
 
 -- 
-Regards,
-Pavel Roskin
+Bean
+
+------=_Part_22801_26541432.1217609370625
+Content-Type: text/x-diff; name=getline.diff
+Content-Transfer-Encoding: base64
+X-Attachment-Id: f_fjd126ab0
+Content-Disposition: attachment; filename=getline.diff
+
+ZGlmZiAtLWdpdCBhL25vcm1hbC9tZW51X2VudHJ5LmMgYi9ub3JtYWwvbWVudV9lbnRyeS5jCmlu
+ZGV4IDVmYWVlZjAuLjhhMTA2ZjIgMTAwNjQ0Ci0tLSBhL25vcm1hbC9tZW51X2VudHJ5LmMKKysr
+IGIvbm9ybWFsL21lbnVfZW50cnkuYwpAQCAtOTk2LDcgKzk5Niw3IEBAIHJ1biAoc3RydWN0IHNj
+cmVlbiAqc2NyZWVuKQogICAgICAgbGluZXAtPmxlbiA9IHAgLSBsaW5lcC0+YnVmOwogICAgICAg
+Zm9yIChwID0gbGluZXAtPmJ1ZjsgZ3J1Yl9pc3NwYWNlICgqcCk7IHArKykKIAk7Ci0gICAgICAq
+bGluZSA9IHA7CisgICAgICAqbGluZSA9IGdydWJfc3RyZHVwIChwKTsKICAgICAgIGN1cnJsaW5l
+Kys7CiAgICAgICByZXR1cm4gMDsKICAgICB9Cg==
+------=_Part_22801_26541432.1217609370625--
 
 
