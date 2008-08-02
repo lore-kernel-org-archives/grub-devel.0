@@ -1,54 +1,42 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KP8p5-00033O-HE
-	for mharc-grub-devel@gnu.org; Sat, 02 Aug 2008 00:34:31 -0400
+	id 1KPEg4-0007rB-Ee
+	for mharc-grub-devel@gnu.org; Sat, 02 Aug 2008 06:49:36 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KP8p3-00032H-Vh
-	for grub-devel@gnu.org; Sat, 02 Aug 2008 00:34:30 -0400
+	id 1KPEg1-0007n7-9J
+	for grub-devel@gnu.org; Sat, 02 Aug 2008 06:49:33 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KP8p3-00031o-Gt
-	for grub-devel@gnu.org; Sat, 02 Aug 2008 00:34:29 -0400
-Received: from [199.232.76.173] (port=51512 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KP8p3-00031g-Ca
-	for grub-devel@gnu.org; Sat, 02 Aug 2008 00:34:29 -0400
-Received: from ti-out-0910.google.com ([209.85.142.189]:58804)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KP8p3-0003MX-1Q
-	for grub-devel@gnu.org; Sat, 02 Aug 2008 00:34:29 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so301834tia.10
-	for <grub-devel@gnu.org>; Fri, 01 Aug 2008 21:34:27 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=IsiEHj5qMQTV/66tcWOpcPSYXqiZm052dHd4T4K1Zuw=;
-	b=G1lRnaXWQdVIWxM/vfMfcEO36pzceyeO6YhZR2jfo2x+Bi5ERABrqEPObv6UrAuVX+
-	c7mhrxXuP30hkCvMz3l9aadBCbYNb5Px0bzRgEFNlVt+NJhzbKixNCtoGvBX6WMvMsPX
-	E/Q5BTXxvBEoxohFKLNVV73bC0U5cGJP/EvNo=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=I/yZ8BQVwFiT5JZKDEtNaMuJ3qe7A0oLU3cmKBDy+JzxW2JHDNRKsLK6lHjvFhh/fc
-	7M77IGxNHlJggEanFWtWJNh9tW8p/KRc0OhLmgvcIWKz6RtQ/NxreE5bqKaJWJY9lw9C
-	823NSGwPe5UCdhpk5YsOBJfUUrit6jKv8rmVg=
-Received: by 10.110.14.12 with SMTP id 12mr8760972tin.31.1217651666693;
-	Fri, 01 Aug 2008 21:34:26 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Fri, 1 Aug 2008 21:34:26 -0700 (PDT)
-Message-ID: <ca0f59980808012134r1dc2479dj39ac8544c95f0609@mail.gmail.com>
-Date: Sat, 2 Aug 2008 12:34:26 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <ca0f59980808010959j723e657eq67beab9faca49cab@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+	id 1KPEg0-0007li-AT
+	for grub-devel@gnu.org; Sat, 02 Aug 2008 06:49:32 -0400
+Received: from [199.232.76.173] (port=40046 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KPEfz-0007lD-Nu
+	for grub-devel@gnu.org; Sat, 02 Aug 2008 06:49:32 -0400
+Received: from aybabtu.com ([69.60.117.155]:42504)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KPEfy-0004xI-UZ
+	for grub-devel@gnu.org; Sat, 02 Aug 2008 06:49:31 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KPEZ0-0002wd-JB
+	for grub-devel@gnu.org; Sat, 02 Aug 2008 12:42:19 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KPEey-00031Q-Mu
+	for grub-devel@gnu.org; Sat, 02 Aug 2008 12:48:28 +0200
+Date: Sat, 2 Aug 2008 12:48:28 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <20080802104828.GA11358@thorin>
 References: <ca0f59980807300950t5e155c9dw29ab517bab9bdab0@mail.gmail.com>
-	<ca0f59980807312046m664cad71s98e3aa9edd506795@mail.gmail.com>
-	<1217562763.19448.8.camel@dv> <20080801113206.GA8259@thorin>
-	<1217607690.13107.2.camel@dv>
-	<ca0f59980808010959j723e657eq67beab9faca49cab@mail.gmail.com>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ca0f59980807300950t5e155c9dw29ab517bab9bdab0@mail.gmail.com>
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
+X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
+	recognized.
 Subject: Re: [PATCH] PXE support for grub2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
@@ -62,25 +50,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Aug 2008 04:34:30 -0000
+X-List-Received-Date: Sat, 02 Aug 2008 10:49:33 -0000
 
-On Sat, Aug 2, 2008 at 12:59 AM, Bean <bean123ch@gmail.com> > Hi,
->
-> This kind of usage have been around for some time. In grub legacy, it
-> generates pxe image by catenating pxeloader and pre_stage2.
-> pxeboot.img is basiclly identical to pxeloader.S, and pre_stage2 and
-> core.img loaded at the same address, so it can conclude pxe image can
-> be built by combining pxeboot.img and core.img. But I agree that
-> perhaps not many people know about it, it's a good idea to write some
-> doc in the wiki.
->
-> BTW, any comment on the content of the patch ?
+On Thu, Jul 31, 2008 at 12:50:22AM +0800, Bean wrote:
+> +#if 1
+> +#define GRUB_PXE_BOOTP_DHCPVEND	1024	/* DHCP extended vendor field size */
+> +#else
+> +#define GRUB_PXE_BOOTP_DHCPVEND	312	/* DHCP standard vendor field size */
+> +#endif
 
-Hi,
+A comment would be helpful to explain the 'if 1' option.
 
-If there is no objection, I'd commit it soon.
+> --- a/kern/i386/pc/init.c
+> +++ b/kern/i386/pc/init.c
+> @@ -71,14 +71,19 @@ make_install_device (void)
+>        if (grub_root_drive == 0xFF)
+>          grub_root_drive = grub_boot_drive;
+>        
+> -      grub_sprintf (dev, "(%cd%u", (grub_root_drive & 0x80) ? 'h' : 'f',
+> -                    grub_root_drive & 0x7f);
+> +      if (grub_root_drive == 0x7F)
+> +        grub_strcpy (dev, "(pxe");
+> +      else
+> +        {
+> +          grub_sprintf (dev, "(%cd%u", (grub_root_drive & 0x80) ? 'h' : 'f',
+> +                        grub_root_drive & 0x7f);
+>        
+> -      if (grub_install_dos_part >= 0)
+> -	grub_sprintf (dev + grub_strlen (dev), ",%u", grub_install_dos_part + 1);
+> +          if (grub_install_dos_part >= 0)
+> +	    grub_sprintf (dev + grub_strlen (dev), ",%u", grub_install_dos_part + 1);
+>        
+> -      if (grub_install_bsd_part >= 0)
+> -	grub_sprintf (dev + grub_strlen (dev), ",%c", grub_install_bsd_part + 'a');
+> +          if (grub_install_bsd_part >= 0)
+> +	    grub_sprintf (dev + grub_strlen (dev), ",%c", grub_install_bsd_part + 'a');
+> +	}
+>        
+>        grub_sprintf (dev + grub_strlen (dev), ")%s", grub_prefix);
+>        grub_strcpy (grub_prefix, dev);
+
+Can we avoid this?  I wish make_install_device() was reduced and eventually
+disappeared.
+
+Since we already know at install time that the boot drive will be 0x7f, why not
+just set the drive via grub-mkimage --prefix?
+
+> --- a/kern/i386/pc/startup.S
+> +++ b/kern/i386/pc/startup.S
+> @@ -2053,3 +2053,102 @@ FUNCTION(grub_vbe_bios_set_palette_data)
+>  	popl	%ebx
+>  	popl	%ebp
+>  	ret
+> +
+> +
+> +pxe_rm_entry:
+> +	.long	0
+> +
+> +/*
+> + * struct grub_pxenv *grub_pxe_scan (void);
+> + */
+> +FUNCTION(grub_pxe_scan)
+
+Could these go in a module?  If they're only used by disk/i386/pc/pxe.c,
+maybe they could be merged with that?
 
 -- 
-Bean
+Robert Millan
+
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
 
