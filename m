@@ -1,38 +1,53 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQJrE-0002pe-3a
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 06:33:36 -0400
+	id 1KQJry-00031D-Sy
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 06:34:23 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQJr9-0002oJ-PZ
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:33:32 -0400
+	id 1KQJrv-000300-NK
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:34:20 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQJr8-0002md-Bb
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:33:30 -0400
-Received: from [199.232.76.173] (port=48368 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQJr7-0002mQ-W3
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:33:30 -0400
-Received: from smtp-vbr8.xs4all.nl ([194.109.24.28]:1683)
+	id 1KQJrs-0002z7-TG
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:34:18 -0400
+Received: from [199.232.76.173] (port=48380 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQJrs-0002yr-3U
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:34:16 -0400
+Received: from ti-out-0910.google.com ([209.85.142.191]:63687)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KQJr7-0007c4-Gs
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:33:29 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr8.xs4all.nl (8.13.8/8.13.8) with ESMTP id m75AXShn069791
-	for <grub-devel@gnu.org>; Tue, 5 Aug 2008 12:33:28 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <ca0f59980807250938k5632157l1ab12a89d1f74bab@mail.gmail.com>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 05 Aug 2008 12:36:06 +0200
-In-Reply-To: <ca0f59980807250938k5632157l1ab12a89d1f74bab@mail.gmail.com>
-	(bean123ch@gmail.com's message of "Sat, 26 Jul 2008 00:38:59 +0800")
-Message-ID: <87wsivg355.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <bean123ch@gmail.com>) id 1KQJrr-0007lw-BV
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:34:15 -0400
+Received: by ti-out-0910.google.com with SMTP id u5so677868tia.10
+	for <grub-devel@gnu.org>; Tue, 05 Aug 2008 03:34:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
+	h=domainkey-signature:received:received:message-id:date:from:to
+	:subject:in-reply-to:mime-version:content-type
+	:content-transfer-encoding:content-disposition:references;
+	bh=yX8MEcZD9PI3Xb2/QtmRGFrfWwropglcU44IahUvWko=;
+	b=R4j9hoDmTGamUqYYzYp8PRwsSQec5L+S8YwzESrxGVhfomqzchFuOB4+EqcGeyuSKe
+	ZOXRy6CmVcfZVezm+pUvKqV/8TZB4j0s4zjuaERjrEIbcs5sVZuCd4xXCcWbG8yjZyLJ
+	hkOEMHpO93kJivhnv9FE8mTHhifaqPR2cKMY4=
+DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
+	h=message-id:date:from:to:subject:in-reply-to:mime-version
+	:content-type:content-transfer-encoding:content-disposition
+	:references;
+	b=RP3a0drBPKSqWbIibr2xngfk1SgfL2pqyXQuyzrEsPUBkk83Ad6BJ5Xbm0Gchi/XiU
+	zWTHmB6oKFrTq8iNAbZd8nr1anaRYLussdXhh3INYlChNEHGM4zZybe2tR/1nHUfQW35
+	xVr3Z59tUprmq3hsDOhppyhjGcse4jnS3VIHg=
+Received: by 10.110.10.16 with SMTP id 16mr778960tij.15.1217932453277;
+	Tue, 05 Aug 2008 03:34:13 -0700 (PDT)
+Received: by 10.110.16.5 with HTTP; Tue, 5 Aug 2008 03:34:13 -0700 (PDT)
+Message-ID: <ca0f59980808050334s7f19fc46oc9c6e52ef5774c24@mail.gmail.com>
+Date: Tue, 5 Aug 2008 18:34:13 +0800
+From: Bean <bean123ch@gmail.com>
+To: "The development of GRUB 2" <grub-devel@gnu.org>
+In-Reply-To: <87fxpjhik7.fsf@xs4all.nl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] Misc patches for grub2
+Content-Type: text/plain; charset=ISO-8859-1
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+References: <g6tios$aa7$1@ger.gmane.org>
+	<ca0f59980808010949w1dd071d8i73c853e0ef6a4fe4@mail.gmail.com>
+	<87fxpjhik7.fsf@xs4all.nl>
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
+Subject: Re: two bugs in configfile parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -45,58 +60,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 10:33:32 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 10:34:21 -0000
 
-Hi,
-
-Bean <bean123ch@gmail.com> writes:
-
-> This is a collection of miscellaneous patches, it includes:
-
-Please do not collect patches.  Independant changes can better go into
-independant patches.  Mails like this are easily overseen and so are
-important changes made by such patch.
-
-> 1, move util/envblk.c to lib/envblk.c
+On Tue, Aug 5, 2008 at 6:17 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
+> Hi,
 >
-> As envblk.c is used by module loadenv and tool grub-editenv, I think
-> it's better to move it to lib directory.
-
-
-For some reason I have some doubts about lib/.  But I do not have a
-better name in mind either.  What does belong in there?  Do you happen
-to have other names in mind as a suggestion? :-)
-
-> 2. seperate hexdump function, and move it to lib/hexdump.c
+> Bean <bean123ch@gmail.com> writes:
 >
-> hexdump module consists of two parts, one is hexdump function, the
-> other is user land command. I move the hexdump function to lib, as
-> it's also used in other place, for example grub-fstest.
-
-Same here :-)
-
-> 3. add new command crc
+>> Ok, I've found the bug. In editor_getline (normal/menu_entry.c), it
+>> should return a string allocated with grub_strdup, instead of the
+>> original one, as the result will be release in the lexer once it's
+>> done.
 >
-> Just like hexdump, this module is split into two parts, lib/crc.c for
-> the crc function, commands/crc.c for the user land command that
-> calculate the crc checksum of selected file.
+> The patch looks fine.  You can commit it, if you didn't do this
+> already.
 
-If it is for users, it should go into util/
+Oh, I have committed it.
 
-When and how is it used?
-
-> 4. rename appleloader command to bootcamp
->
-> The name appleloader may be a little confusing, bootcamp seems to be a
-> better choice.
-
-How about legacyloader or even legacy?  Isn't that what it does
-without actually using possibly trademarked names people are afraid of
-using?
-
---
-Marco
-
-
+-- 
+Bean
 
 
