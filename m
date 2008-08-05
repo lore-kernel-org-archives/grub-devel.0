@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQMRK-0001gv-Oj
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 09:19:02 -0400
+	id 1KQMic-0002fw-L7
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 09:36:54 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQMRJ-0001gi-Vh
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 09:19:02 -0400
+	id 1KQMia-0002be-MD
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 09:36:52 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQMRI-0001gJ-MM
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 09:19:01 -0400
-Received: from [199.232.76.173] (port=45065 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQMRI-0001gF-ET
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 09:19:00 -0400
-Received: from moutng.kundenserver.de ([212.227.126.174]:63463)
+	id 1KQMiY-0002Ww-PT
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 09:36:52 -0400
+Received: from [199.232.76.173] (port=34822 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQMiY-0002Wm-KM
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 09:36:50 -0400
+Received: from moutng.kundenserver.de ([212.227.126.183]:53989)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <fzielcke@z-51.de>) id 1KQMRH-0004Jb-OY
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 09:19:00 -0400
+	(envelope-from <fzielcke@z-51.de>) id 1KQMiX-0001DQ-MY
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 09:36:50 -0400
 Received: from [85.180.54.43] (e180054043.adsl.alicedsl.de [85.180.54.43])
-	by mrelayeu.kundenserver.de (node=mrelayeu8) with ESMTP (Nemesis)
-	id 0ML31I-1KQMRH0m5S-0000pK; Tue, 05 Aug 2008 15:18:59 +0200
+	by mrelayeu.kundenserver.de (node=mrelayeu2) with ESMTP (Nemesis)
+	id 0MKwtQ-1KQMiW1jDg-0000jD; Tue, 05 Aug 2008 15:36:48 +0200
 From: Felix Zielcke <fzielcke@z-51.de>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-In-Reply-To: <87d4knehfs.fsf@xs4all.nl>
-References: <1217459965.26275.14.camel@fz-deb.local>
-	<877ib1hvce.fsf@xs4all.nl> <20080801130222.GA12405@thorin>
-	<87k5evhimz.fsf@xs4all.nl> <1217933393.7116.1.camel@fz.local>
-	<1217936298.14245.0.camel@fz.local>  <87d4knehfs.fsf@xs4all.nl>
-Content-Type: multipart/mixed; boundary="=-FfIBqePRZYzvmAdLMWw7"
-Date: Tue, 05 Aug 2008 15:19:06 +0200
-Message-Id: <1217942346.20134.1.camel@fz.local>
+In-Reply-To: <1217941437.14610.17.camel@fz.local>
+References: <1217445082.23034.22.camel@fz-deb.local>
+	<20080801131201.GB12405@thorin> <1217603381.4354.9.camel@fz-deb.local>
+	<1217610057.4354.22.camel@fz-deb.local>  <8763qfhibv.fsf@xs4all.nl>
+	<1217941437.14610.17.camel@fz.local>
+Content-Type: multipart/mixed; boundary="=-BMYbgyiBZa7C4i9OZsyB"
+Date: Tue, 05 Aug 2008 15:36:55 +0200
+Message-Id: <1217943415.20298.6.camel@fz.local>
 Mime-Version: 1.0
 X-Mailer: Evolution 2.22.3.1 
-X-Provags-ID: V01U2FsdGVkX1/iZXZB6LR+hH1xFUhnSzs/aBIcDHQxSIPbVY/
-	mKB7oqqnOtkPnDwYfvitBH6wECxBA4aju1rjntPE+piBl80VVy
-	cHuAkjuix6jb+1VwCWQtCJ6SkfuxPUQ
+X-Provags-ID: V01U2FsdGVkX18jK3xS2Aa8LBfviFEVPW/I1aLqToOGB3JvAij
+	tad1+TS90nLjrcJ5rgADh+tzirpHJ8OtCWnq48ZkzpeyfMRcs4
+	tccn1bMb/md8rvuCJ4WJHFBhtAmzefn
 X-detected-kernel: by monty-python.gnu.org: Linux 2.6? (barebone, rare!)
-Subject: Re: [PATCH] skip over invalid BSD partitions
+Subject: Re: [PATCH] Add support for /dev/md/N style mdraid devices
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,80 +46,143 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 13:19:02 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 13:36:53 -0000
 
 
---=-FfIBqePRZYzvmAdLMWw7
+--=-BMYbgyiBZa7C4i9OZsyB
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-Am Dienstag, den 05.08.2008, 15:10 +0200 schrieb Marco Gerards:
-> Felix Zielcke <fzielcke87@googlemail.com> writes:
-> 
-> > 2008-08-05  Felix Zielcke  <fzielcke@z-51.de>
-> >
-> > 	* partmap/pc.c (pc_partition_map_iterate): Do not abort on an invalid BSD
-> > 	magic or if there's no space left, use grub_dprintf to issue a warning.
-> 
-> Looks fine.
-Hurray.
+Am Dienstag, den 05.08.2008, 15:03 +0200 schrieb Felix Zielcke:
 
-> > +		    {
-> > +		      grub_dprintf ("partition",
-> > +				    "invalid disk label magic 0x%x on partition %d\n"
-> > +				    label.magic, p.index);
-> > +		      continue;
-> > +		    }
 > 
-> Isn't a comma missing after the second string?  I am surprised that
-> this compiles.  Or am I missing something?
-> 
-You're right, shame on me I notice to missing spaces but not a missing
-comma.
-Attached.
+> I moved it now to include/util/misc.h so in the future it can be used
+> for all utils.
 
---=-FfIBqePRZYzvmAdLMWw7
-Content-Disposition: attachment; filename=skip_invalid_bsd_parts.diff
-Content-Type: text/x-patch; name=skip_invalid_bsd_parts.diff; charset=UTF-8
+I just recompiled it with an 'svn up' before and a full compile is
+broken with that way.
+I just include config.h now which defines this.
+
+
+
+2008-08-05  Felix Zielcke  <fzielcke@z-51.de>
+
+        * util/getroot.c: Include <config.h>.
+        (grub_util_get_grub_dev): Rewritten.
+
+--=-BMYbgyiBZa7C4i9OZsyB
+Content-Disposition: attachment; filename=asprintf.diff
+Content-Type: text/x-patch; name=asprintf.diff; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Index: partmap/pc.c
+Index: util/getroot.c
 ===================================================================
---- partmap/pc.c	(Revision 1770)
-+++ partmap/pc.c	(Arbeitskopie)
-@@ -160,9 +160,10 @@
- 		{
- 		  /* Check if the BSD label is within the DOS partition.  */
- 		  if (p.len <= GRUB_PC_PARTITION_BSD_LABEL_SECTOR)
--		    return grub_error (GRUB_ERR_BAD_PART_TABLE,
--				       "no space for disk label");
+--- util/getroot.c	(Revision 1777)
++++ util/getroot.c	(Arbeitskopie)
+@@ -17,6 +17,7 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
++#include <config.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+ #include <string.h>
+@@ -406,67 +407,40 @@
+ 
+   switch (grub_util_get_dev_abstraction (os_dev))
+     {
+-    case GRUB_DEV_ABSTRACTION_LVM:
+-      grub_dev = xmalloc (strlen (os_dev) - 12 + 1);
++      case GRUB_DEV_ABSTRACTION_LVM:
+ 
+-      strcpy (grub_dev, os_dev + 12);
++        asprintf (&grub_dev, "%s", os_dev + sizeof ("/dev/mapper/") -1);
++        break;
+ 
+-      break;
++      case GRUB_DEV_ABSTRACTION_RAID:
+ 
+-    case GRUB_DEV_ABSTRACTION_RAID:
+-      grub_dev = xmalloc (20);
++        if (os_dev[7] == '_' && os_dev[8] == 'd')
++	  {
++	    /* This a partitionable RAID device of the form /dev/md_dNNpMM. */
+ 
+-      if (os_dev[7] == '_' && os_dev[8] == 'd')
+-	{
+-	  const char *p;
++	    char *p;
+ 
+-	  /* This a partitionable RAID device of the form /dev/md_dNNpMM. */
+-	  int i;
++	    p = strchr (os_dev, 'p');
++	    if (p)
++	      *p = ',';
+ 
+-	  grub_dev[0] = 'm';
+-	  grub_dev[1] = 'd';
+-	  i = 2;
+-	  
+-	  p = os_dev + 9;
+-	  while (*p >= '0' && *p <= '9')
+-	    {
+-	      grub_dev[i] = *p;
+-	      i++;
+-	      p++;
+-	    }
++	    asprintf (grub_dev, "md%s", os_dev + sizeof ("/dev/md_d") -1);
++	  }
++        else if (os_dev[7] >= '0' && os_dev[7] <= '9')
++	  {
++	    asprintf (&grub_dev, "md%s", os_dev + sizeof ("/dev/md") -1);
++	  }
++        else if (os_dev[7] == '/' && os_dev[8] >= '0' && os_dev[8] <= '9')
++	  {
++	    asprintf (&grub_dev, "md%s", os_dev + sizeof ("/dev/md/") -1);
++	  }
++        else
++	  grub_util_error ("Unknown kind of RAID device `%s'", os_dev);
+ 
+-	  if (*p == '\0')
+-	    grub_dev[i] = '\0';
+-	  else if (*p == 'p')
+-	    {
+-	      p++;
+-	      grub_dev[i] = ',';
+-	      i++;
++        break;
+ 
+-	      while (*p >= '0' && *p <= '9')
+-		{
+-		  grub_dev[i] = *p;
+-		  i++;
+-		  p++;
+-		}
 -
-+		    {
-+		      grub_dprintf ("partition", "no space for disk label\n");
-+		      continue;
-+		    }
- 		  /* Read the BSD label.  */
- 		  if (grub_disk_read (&raw,
- 				      (p.start
-@@ -175,10 +176,12 @@
- 		  /* Check if it is valid.  */
- 		  if (label.magic
- 		      != grub_cpu_to_le32 (GRUB_PC_PARTITION_BSD_LABEL_MAGIC))
--		    return grub_error (GRUB_ERR_BAD_PART_TABLE,
--				       "invalid disk label magic 0x%x",
--				       label.magic);
+-	      grub_dev[i] = '\0';
+-	    }
+-	  else
+-	    grub_util_error ("Unknown kind of RAID device `%s'", os_dev);
+-	}
+-      else if (os_dev[7] >= '0' && os_dev[7] <= '9')
+-	{
+-	  memcpy (grub_dev, os_dev + 5, 7);
+-	  grub_dev[7] = '\0';
+-	}
+-      else
+-	grub_util_error ("Unknown kind of RAID device `%s'", os_dev);
 -
-+		    {
-+		      grub_dprintf ("partition",
-+				    "invalid disk label magic 0x%x on partition %d\n",
-+				    label.magic, p.index);
-+		      continue;
-+		    }
- 		  for (pcdata.bsd_part = 0;
- 		       pcdata.bsd_part < grub_cpu_to_le16 (label.num_partitions);
- 		       pcdata.bsd_part++)
+-      break;
+-
+-    default:  /* GRUB_DEV_ABSTRACTION_NONE */
+-      grub_dev = grub_util_biosdisk_get_grub_dev (os_dev);
++      default:  /* GRUB_DEV_ABSTRACTION_NONE */
++        grub_dev = grub_util_biosdisk_get_grub_dev (os_dev);
+     }
+ 
+   return grub_dev;
 
---=-FfIBqePRZYzvmAdLMWw7--
+--=-BMYbgyiBZa7C4i9OZsyB--
 
 
 
