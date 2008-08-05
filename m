@@ -1,48 +1,41 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQVG3-0006ZY-HV
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 18:43:59 -0400
+	id 1KQWNm-0002UV-Mj
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 19:56:02 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQVFz-0006U2-JO
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 18:43:55 -0400
+	id 1KQWNl-0002UP-8m
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 19:56:01 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQVFy-0006T7-SM
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 18:43:55 -0400
-Received: from [199.232.76.173] (port=51596 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQVFy-0006Ss-Mr
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 18:43:54 -0400
-Received: from relay00.pair.com ([209.68.5.9]:3163)
-	by monty-python.gnu.org with smtp (Exim 4.60)
-	(envelope-from <dkg@fifthhorseman.net>) id 1KQVFy-0007t1-6Y
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 18:43:54 -0400
-Received: (qmail 27865 invoked from network); 5 Aug 2008 22:43:51 -0000
-Received: from unknown (HELO squeak.fifthhorseman.net) (unknown)
-	by unknown with SMTP; 5 Aug 2008 22:43:51 -0000
-X-pair-Authenticated: 216.254.116.241
-Received: by squeak.fifthhorseman.net (Postfix, from userid 1000)
-	id 8F26B2CF84; Tue,  5 Aug 2008 18:43:50 -0400 (EDT)
-To: Grub 2 Development List <grub-devel@gnu.org>
-From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
-Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAAXNSR0IArs4c6QAAABtQTFRF
-	Y3MvEhIOLCUeRzkvZU5Bk3FgqG5iwpN+3KuY6yKk5wAAAAF0Uk5TAEDm2GYAAAHtSURBVDjLZZNB
-	lqIwEIbTOnMA4hzABHqvSdg7JPTa90zkAi1uZzEYbwDH7j+QKGJtgPqq6q9UBUIIWUuWzYx/kmgr
-	MfdnNE9gnkBDSgKazgCnjO4iqFLx6cHodvL/EhlqsQfIsiiyoqEUZQA0RkzgIxYPynTsI4pEv5TG
-	yLya1Rr9hfP3YfDOjsXkCPBKVR38IF3FYMVYaw9g3ASGzu4RuDmkjDoBpDw0FkADfM7BMAF/wvfu
-	CRrvJ78/IYMkkJVuAv0chG2UTdToPU6yeYCneO8cy4onMMY1w3hyqVhsiugwWs5ljXAhJWdZ3Mea
-	Yc0YYO07Z5yze3qIi5JsE/zO951V1lXqGFer9B9T6gbg1pX/6+orAfNdWNRw1963F3upmn8J2MKZ
-	88Vd/fXWthft0vWxAOfWAwTrjE2gU9K1fgRDAH8T+C1EDXAGuAOU+gEqEabbQiPMSqWLiCMKlcDg
-	T+rwAEQUAdz7Nqy2ePrJKnf+FgAkqlkCIZsag73eIG/5cQ6wEEzLKudt/gKyUmPwArPXcwnsPRec
-	55zzotq+gD3nAtGC5+JFmwhamK/22+j8VRs/jzItJmsWEliv0iDGLCSCuhxtv1uAiqLZ0PBxAdYU
-	veZS5GRpiOeS8+0bWAEAvvnJmgd7T5hq8WdPP/xqtePvshO+AAAAAElFTkSuQmCC
-Date: Tue, 05 Aug 2008 18:43:43 -0400
-Message-ID: <87tzdzjd5s.fsf@squeak.fifthhorseman.net>
-User-Agent: Gnus/5.11 (Gnus v5.11) Emacs/22.2 (gnu/linux)
+	id 1KQWNj-0002UD-Nn
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 19:56:00 -0400
+Received: from [199.232.76.173] (port=43831 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQWNj-0002UA-I3
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 19:55:59 -0400
+Received: from aybabtu.com ([69.60.117.155]:38161)
+	by monty-python.gnu.org with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.60) (envelope-from <rmh@aybabtu.com>) id 1KQWNj-0008Tl-1o
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 19:55:59 -0400
+Received: from [192.168.10.10] (helo=thorin)
+	by aybabtu.com with esmtps (TLS-1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.69) (envelope-from <rmh@aybabtu.com>) id 1KQWGN-0003FZ-QS
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 01:48:24 +0200
+Received: from rmh by thorin with local (Exim 4.63)
+	(envelope-from <rmh@aybabtu.com>) id 1KQWMc-0001wo-ML
+	for grub-devel@gnu.org; Wed, 06 Aug 2008 01:54:50 +0200
+Date: Wed, 6 Aug 2008 01:54:50 +0200
+From: Robert Millan <rmh@aybabtu.com>
+To: grub-devel@gnu.org
+Message-ID: <20080805235450.GA7453@thorin>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="=-=-=";
-	micalg=pgp-sha1; protocol="application/pgp-signature"
+Content-Type: multipart/mixed; boundary="bp/iNruPH9dso1Pn"
+Content-Disposition: inline
+Organization: free as in freedom
+X-Message-Flag: Worried about Outlook viruses? Switch to Thunderbird!
+	www.mozilla.com/thunderbird
+X-Debbugs-No-Ack: true
+User-Agent: Mutt/1.5.13 (2006-08-11)
 X-detected-kernel: by monty-python.gnu.org: Genre and OS details not
 	recognized.
-Subject: grub-ieee1275 on powerpc says "DEFAULT CATCH!" and then drops me
-	into Open Firmware
+Subject: [PATCH] use grub_get_time_ms() instead of grub_get_rtc()
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -55,85 +48,167 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 22:43:55 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 23:56:01 -0000
 
---=-=-=
-Content-Transfer-Encoding: quoted-printable
 
-Hey folks--
+--bp/iNruPH9dso1Pn
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-I'm trying to create a grub-based rescue USB stick for PowerPC
-machines.
 
-I've successfully gotten one machine to boot to this device, and grub
-can see both the USB disk itself and the onboard (ide) HD.
+This replaces usage of grub_get_rtc() with grub_get_time_ms() in a few places
+throurough the code.  Aside from the gained precision, it also permits that
+functionality to work on Coreboot.
 
-However, when i try to load a linux kernel from either disk, i get an
-error:
+-- 
+Robert Millan
 
-grub> linux (hd)/boot/vmlinux-2.6.25-2-powerpc
-DEFAULT CATCH!, code=3D300 at %SRR0: 00013ae4 %SRR1: 00003030
+  The DRM opt-in fallacy: "Your data belongs to us. We will decide when (and
+  how) you may access your data; but nobody's threatening your freedom: we
+  still allow you to remove your data and not access it at all."
 
-(this is from my scribbled notes, not from a serial console,
-unfortunately).
+--bp/iNruPH9dso1Pn
+Content-Type: text/x-diff; charset=us-ascii
+Content-Disposition: attachment; filename="get_time_ms.diff"
 
-at this point, i get dropped to openfirmware, but it's in a
-sufficiently weird state that even "mac-boot" doesn't work for me.  If
-i reboot the machine, i can boot normally (via ofboot/yaboot
-combination off of onboard disk).
+2008-08-06  Robert Millan  <rmh@aybabtu.com>
 
-This is with 1.96+20080724-5 and the kernel from debian lenny.
+	* kern/disk.c: Replace `<grub/machine/time.h>' with `<grub/time.h>'.
+	(grub_last_time): Change type to grub_uint64_t.
+	(grub_disk_open): Migrate code from to using grub_get_time_ms().
+	(grub_disk_close): Likewise.
 
-The machine in question is an old iBook (clamshell model) with 96M of
-RAM, described by lshw as:
+	* normal/menu.c: Replace `<grub/machine/time.h>' with `<grub/time.h>'.
+	(run_menu): Migrate code from to using grub_get_time_ms().
 
-    product: iBook (first generation)
-    vendor: Copyright 1983-1999 Apple Computer, Inc. All Rights Reserved
+	* util/misc.c (grub_get_time_ms): New function.
 
-Any thoughts about what i might need to do to get grub to boot a linux
-kernel properly?  Should i try to load something different from grub?
+Index: kern/disk.c
+===================================================================
+--- kern/disk.c	(revision 1780)
++++ kern/disk.c	(working copy)
+@@ -22,13 +22,13 @@
+ #include <grub/types.h>
+ #include <grub/partition.h>
+ #include <grub/misc.h>
+-#include <grub/machine/time.h>
++#include <grub/time.h>
+ #include <grub/file.h>
+ 
+ #define	GRUB_CACHE_TIMEOUT	2
+ 
+ /* The last time the disk was used.  */
+-static unsigned long grub_last_time = 0;
++static grub_uint64_t grub_last_time = 0;
+ 
+ 
+ /* Disk cache.  */
+@@ -215,7 +215,7 @@
+   grub_disk_t disk;
+   grub_disk_dev_t dev;
+   char *raw = (char *) name;
+-  unsigned long current_time;
++  grub_uint64_t current_time;
+ 
+   grub_dprintf ("disk", "Opening `%s'...\n", name);
+ 
+@@ -280,10 +280,10 @@
+ 
+   /* The cache will be invalidated about 2 seconds after a device was
+      closed.  */
+-  current_time = grub_get_rtc ();
++  current_time = grub_get_time_ms ();
+ 
+   if (current_time > (grub_last_time
+-		      + GRUB_CACHE_TIMEOUT * GRUB_TICKS_PER_SECOND))
++		      + GRUB_CACHE_TIMEOUT * 1000))
+     grub_disk_cache_invalidate_all ();
+   
+   grub_last_time = current_time;
+@@ -315,7 +315,7 @@
+     (disk->dev->close) (disk);
+ 
+   /* Reset the timer.  */
+-  grub_last_time = grub_get_rtc ();
++  grub_last_time = grub_get_time_ms ();
+ 
+   grub_free (disk->partition);
+   grub_free ((void *) disk->name);
+Index: normal/menu.c
+===================================================================
+--- normal/menu.c	(revision 1780)
++++ normal/menu.c	(working copy)
+@@ -21,7 +21,7 @@
+ #include <grub/misc.h>
+ #include <grub/loader.h>
+ #include <grub/mm.h>
+-#include <grub/machine/time.h>
++#include <grub/time.h>
+ #include <grub/env.h>
+ #include <grub/script.h>
+ 
+@@ -326,7 +326,7 @@
+ run_menu (grub_menu_t menu, int nested)
+ {
+   int first, offset;
+-  unsigned long saved_time;
++  grub_uint64_t saved_time;
+   int default_entry;
+   int timeout;
+   
+@@ -351,7 +351,7 @@
+     }
+ 
+   /* Initialize the time.  */
+-  saved_time = grub_get_rtc ();
++  saved_time = grub_get_time_ms ();
+ 
+  refresh:
+   grub_setcursor (0);
+@@ -371,10 +371,10 @@
+       
+       if (timeout > 0)
+ 	{
+-	  unsigned long current_time;
++	  grub_uint64_t current_time;
+ 
+-	  current_time = grub_get_rtc ();
+-	  if (current_time - saved_time >= GRUB_TICKS_PER_SECOND)
++	  current_time = grub_get_time_ms ();
++	  if (current_time - saved_time >= 1000)
+ 	    {
+ 	      timeout--;
+ 	      set_timeout (timeout);
+Index: util/misc.c
+===================================================================
+--- util/misc.c	(revision 1780)
++++ util/misc.c	(working copy)
+@@ -33,6 +33,7 @@
+ #include <grub/util/misc.h>
+ #include <grub/mm.h>
+ #include <grub/term.h>
++#include <grub/time.h>
+ #include <grub/machine/time.h>
+ 
+ /* Include malloc.h, only if memalign is available. It is known that
+@@ -284,6 +285,16 @@
+ 	     * GRUB_TICKS_PER_SECOND / 1000000));
+ }
+ 
++grub_uint64_t
++grub_get_time_ms (void)
++{
++  struct timeval tv;
++
++  gettimeofday (&tv, 0);
++  
++  return (tv.tv_sec * 1000 + tv.tv_usec / 1000);
++}
++
+ void 
+ grub_arch_sync_caches (void *address __attribute__ ((unused)),
+ 		       grub_size_t len __attribute__ ((unused)))
 
-Regards,
-
-        --dkg
-
-0 clam:~# cat /proc/cpuinfo=20
-processor	: 0
-cpu		: 740/750
-temperature 	: 54-56 C (uncalibrated)
-clock		: 299.999997MHz
-revision	: 131.0 (pvr 0008 8300)
-bogomips	: 33.15
-timebase	: 16644650
-platform	: PowerMac
-machine		: PowerBook2,1
-motherboard	: PowerBook2,1 MacRISC Power Macintosh
-detected as	: 64 (iBook (first generation))
-pmac flags	: 0000000d
-L2 cache	: 512K unified
-pmac-generation	: NewWorld
-0 clam:~#=20
-
---=-=-=
-Content-Type: application/pgp-signature
-
------BEGIN PGP SIGNATURE-----
-Version: GnuPG v1.4.9 (GNU/Linux)
-
-iQIVAwUBSJjXn8zS7ZTSFznpAQLeag//X9yfqxq2dQWChPBLNFmkFPaKndFxOp6A
-KxJCZbZo1MJAnjWYIBz3dQVuXvgtfvKdYqfzGn+RhPbl9zocmr4q5bc5U4pS/KYR
-epQddW0U/QOp915q3YqzRxHKvA8Fryp867Gw1+5sU9mKIUYEbdU38ya5p9TAB9QZ
-uW+RHuoZTWBD4KVJ1WgWZydURpKEgFxCDDo30ALE0D5aKVPaz9AvV3rsNEHdpqXA
-rH5Mn190KvA3oO1+vM5UkBThjlq1eDtkvU0cfO7rx53yc0DQELhE4pmQ0J4cbVKo
-chRHpfucXjjccne40qhogEzptWHM44oHQXv0Vy+DHCeDY9XHGU0QWcTUhOsy08Rf
-4QljmqPYq8Czu6Tn9uhtDrThXgdshAMUK1Zv97vvrA8+INOuWFYp9jfdMjuYLweh
-2BDSXAWYKVao+7RpqJsY4nA1SffiwcA89bZ9Y6sYHaMrwIEsWsrvQ/7AQ5avvAIQ
-/Uwpt0J5bIoGZYEj/J0UkovP/IA5yHFAsB0ZwX7I5rPIMw2FMopdaVNS0VCc5SIE
-btdL9hhMZJtdNysO8L87dsT+n2WEy7ziUPExHpGNLba3AdGvQVcpPCQPA1GYiAgk
-5hIvCKZ8qj7BddL+Qwsd+UgSeIMYwI6Dg3/IMQxWDxIV9tlU2Fhnz0Q+6c9/qSFw
-aJrQcPAgY4g=
-=Elf5
------END PGP SIGNATURE-----
---=-=-=--
+--bp/iNruPH9dso1Pn--
 
 
