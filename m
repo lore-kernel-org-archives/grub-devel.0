@@ -1,39 +1,39 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQJXo-0006lZ-CF
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 06:13:32 -0400
+	id 1KQJZQ-0007RR-QV
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 06:15:12 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQJXl-0006jQ-Cz
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:13:29 -0400
+	id 1KQJZO-0007Po-5f
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:15:10 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQJXj-0006iW-KO
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:13:28 -0400
-Received: from [199.232.76.173] (port=54311 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQJXj-0006iL-E8
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:13:27 -0400
-Received: from smtp-vbr1.xs4all.nl ([194.109.24.21]:1911)
+	id 1KQJZM-0007P2-21
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:15:09 -0400
+Received: from [199.232.76.173] (port=54370 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQJZL-0007Ot-N5
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:15:07 -0400
+Received: from smtp-vbr13.xs4all.nl ([194.109.24.33]:2924)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KQJXj-0004f2-71
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:13:27 -0400
+	(envelope-from <mgerards@xs4all.nl>) id 1KQJZL-0004tx-AR
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 06:15:07 -0400
 Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
 	[145.99.174.249])
-	by smtp-vbr1.xs4all.nl (8.13.8/8.13.8) with ESMTP id m75ADPNf049098
-	for <grub-devel@gnu.org>; Tue, 5 Aug 2008 12:13:26 +0200 (CEST)
+	by smtp-vbr13.xs4all.nl (8.13.8/8.13.8) with ESMTP id m75AF5BJ064303
+	for <grub-devel@gnu.org>; Tue, 5 Aug 2008 12:15:06 +0200 (CEST)
 	(envelope-from mgerards@xs4all.nl)
 From: Marco Gerards <mgerards@xs4all.nl>
 To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1217459965.26275.14.camel@fz-deb.local>
-	<877ib1hvce.fsf@xs4all.nl> <20080801130222.GA12405@thorin>
+References: <g6tios$aa7$1@ger.gmane.org>
+	<ca0f59980808010949w1dd071d8i73c853e0ef6a4fe4@mail.gmail.com>
 Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 05 Aug 2008 12:16:04 +0200
-In-Reply-To: <20080801130222.GA12405@thorin> (Robert Millan's message of "Fri, 
-	1 Aug 2008 15:02:22 +0200")
-Message-ID: <87k5evhimz.fsf@xs4all.nl>
+Date: Tue, 05 Aug 2008 12:17:44 +0200
+In-Reply-To: <ca0f59980808010949w1dd071d8i73c853e0ef6a4fe4@mail.gmail.com>
+	(bean123ch@gmail.com's message of "Sat, 2 Aug 2008 00:49:30 +0800")
+Message-ID: <87fxpjhik7.fsf@xs4all.nl>
 User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 X-Virus-Scanned: by XS4ALL Virus Scanner
 X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] skip over invalid BSD partitions
+Subject: Re: two bugs in configfile parser
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -46,28 +46,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 10:13:29 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 10:15:11 -0000
 
-Robert Millan <rmh@aybabtu.com> writes:
+Hi,
 
-> On Fri, Aug 01, 2008 at 12:40:17PM +0200, Marco Gerards wrote:
->> > -		    return grub_error (GRUB_ERR_BAD_PART_TABLE,
->> > -				       "no space for disk label");
->> > -
->> > +		    {
->> > +		      grub_error (GRUB_ERR_BAD_PART_TABLE,
->> > +				  "no space for disk label");
->> > +		      continue;
->> > +		    }
->> 
->> If you continue as no error occured, why do you throw an error?
->
-> Uhm nobody's going to handle this error.  The caller will simply see that
-> some partitions are not processed.
->
-> How about using grub_dprintf instead?
+Bean <bean123ch@gmail.com> writes:
 
-Agreed.
+> Ok, I've found the bug. In editor_getline (normal/menu_entry.c), it
+> should return a string allocated with grub_strdup, instead of the
+> original one, as the result will be release in the lexer once it's
+> done.
+
+The patch looks fine.  You can commit it, if you didn't do this
+already.
 
 --
 Marco
