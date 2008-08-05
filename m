@@ -1,54 +1,43 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQNOF-0002jv-IJ
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:55 -0400
+	id 1KQNlX-0003kZ-Is
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 10:43:59 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQNOD-0002go-4i
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:53 -0400
+	id 1KQNlV-0003iV-Qj
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:43:57 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQNOC-0002fr-Co
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:52 -0400
-Received: from [199.232.76.173] (port=41290 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQNOC-0002fj-7r
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:52 -0400
-Received: from ti-out-0910.google.com ([209.85.142.185]:31057)
-	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <bean123ch@gmail.com>) id 1KQNOB-000400-OX
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:19:52 -0400
-Received: by ti-out-0910.google.com with SMTP id u5so719379tia.10
-	for <grub-devel@gnu.org>; Tue, 05 Aug 2008 07:19:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=gamma;
-	h=domainkey-signature:received:received:message-id:date:from:to
-	:subject:in-reply-to:mime-version:content-type
-	:content-transfer-encoding:content-disposition:references;
-	bh=vWkJZqHRdVLoLQLmxAJi0Sruli1330c9C5AQyJDnLZ0=;
-	b=O9olz0F4WxWRV3DPvmpa06s/WvnsprdNLmZGwySjHtlNAg1uRcJHJRa6iAWrnqwLcI
-	qIWU+VS4DLoN3h0Mui7i3pBTlX+unKgjpqd6bdh2A/iMHg9GRihVhN1JfnapnzMTQ8Mp
-	K0iI7nJq/0gZE5LWKt69ZQLrjMD5vOvRY/FQw=
-DomainKey-Signature: a=rsa-sha1; c=nofws; d=gmail.com; s=gamma;
-	h=message-id:date:from:to:subject:in-reply-to:mime-version
-	:content-type:content-transfer-encoding:content-disposition
-	:references;
-	b=AIjbJ97J9ip5gWh1OVavzXBNQzkjfeMDeo7wVVy7E/cOurnDs/TcIA8f2VGax6cVH/
-	PW7FpfXFLUJZrEjWjk+EhitoOX/aFpxx9nKsrHD6cwVNl0W9MI8BLDcfcxLpAnvyO1E0
-	fK6TpElmdLXFGWKJ1Ddnwf4skWd7YcdF31qu0=
-Received: by 10.110.15.19 with SMTP id 19mr1043811tio.42.1217945990843;
-	Tue, 05 Aug 2008 07:19:50 -0700 (PDT)
-Received: by 10.110.16.5 with HTTP; Tue, 5 Aug 2008 07:19:50 -0700 (PDT)
-Message-ID: <ca0f59980808050719g1de9896du4b68c94c2ac4a108@mail.gmail.com>
-Date: Tue, 5 Aug 2008 22:19:50 +0800
-From: Bean <bean123ch@gmail.com>
-To: "The development of GRUB 2" <grub-devel@gnu.org>
-In-Reply-To: <878wvbg22m.fsf@xs4all.nl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-References: <ca0f59980808012133w43d18603t905e91f25ee64ccf@mail.gmail.com>
-	<87od47hior.fsf@xs4all.nl>
-	<ca0f59980808050332h2bb361d0xa5e77f95724c5e12@mail.gmail.com>
-	<878wvbg22m.fsf@xs4all.nl>
-X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 2)
-Subject: Re: [PATCH] Fix color problem the grub-emu
+	id 1KQNlU-0003gM-6U
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:43:57 -0400
+Received: from [199.232.76.173] (port=37098 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQNlT-0003fl-Kl
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:43:55 -0400
+Received: from gateway10.websitewelcome.com ([67.18.10.8]:48949)
+	by monty-python.gnu.org with smtp (Exim 4.60)
+	(envelope-from <colin@gibibit.com>) id 1KQNlS-0000Dl-Om
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 10:43:55 -0400
+Received: (qmail 6728 invoked from network); 5 Aug 2008 14:50:49 -0000
+Received: from gator297.hostgator.com (74.53.228.114)
+	by gateway10.websitewelcome.com with SMTP; 5 Aug 2008 14:50:49 -0000
+Received: from c-67-185-142-228.hsd1.wa.comcast.net ([67.185.142.228]:43889
+	helo=localhost)
+	by gator297.hostgator.com with esmtpsa (TLSv1:AES128-SHA:128)
+	(Exim 4.68) (envelope-from <colin@gibibit.com>) id 1KQNlN-0006Zb-It
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 09:43:49 -0500
+Date: Tue, 5 Aug 2008 07:42:29 -0700
+From: Colin D Bennett <colin@gibibit.com>
+To: grub-devel@gnu.org
+Message-ID: <20080805074229.3e5862c5@gibibit.com>
+X-Mailer: Claws Mail 3.5.0 (GTK+ 2.12.11; i686-pc-linux-gnu)
+Mime-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/dX8uIfiaCAOm_=MZIcBtSnj";
+	protocol="application/pgp-signature"; micalg=PGP-SHA1
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator297.hostgator.com
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - gibibit.com
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: [PATCH][RFC] gdb support in GRUB build system
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -61,67 +50,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 14:19:53 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 14:43:58 -0000
 
-On Tue, Aug 5, 2008 at 6:59 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
-> Bean <bean123ch@gmail.com> writes:
->
->> On Tue, Aug 5, 2008 at 6:15 PM, Marco Gerards <mgerards@xs4all.nl> wrote:
->>> Hi,
->>>
->>> Bean <bean123ch@gmail.com> writes:
->>>
->>>> Currently, the color handling in grub-emu is broken, sometimes you see
->>>> nothing on screen. This patch fix it, now variable menu_color_normal
->>>> and menu_color_highlight works properly in grub-emu.
->>>>
->>>> 2008-08-02  Bean  <bean123ch@gmail.com>
->>>>
->>>>       * util/console.c (grub_console_cur_color): New variable.
->>>>       (grub_console_standard_color): Likewise.
->>>>       (grub_console_normal_color): Likewise.
->>>>       (grub_console_highlight_color): Likewise.
->>>>       (color_map): Likewise.
->>>>       (use_color): Likewise.
->>>>       (NUM_COLORS): New macro.
->>>>       (grub_ncurses_setcolorstate): Handle color properly.
->>>>       (grub_ncurses_setcolor): Don't change color here, just remember the
->>>>       settings, color will be set in grub_ncurses_setcolorstate.
->>>>       (grub_ncurses_getcolor): New function.
->>>>       (grub_ncurses_init): Initialize color pairs.
->>>>       (grub_term grub_ncurses_term): New member grub_ncurses_getcolor.
->>>
->>> This should be:
->>>
->>>        (grub_ncurses_term): New member grub_ncurses_getcolor.
->>>
->>>> --
->>>> Bean
->>>>
->>>> diff --git a/util/console.c b/util/console.c
->>>> index 8c9401c..53fc5d0 100644
->>>> --- a/util/console.c
->>>> +++ b/util/console.c
->>>> @@ -41,6 +41,28 @@
->>>>
->>>>  static int grub_console_attr = A_NORMAL;
->>>>
->>>> +grub_uint8_t grub_console_cur_color = 7;
->>>
->>> Any reason why this is not static?
->>
->> Hi,
->>
->> This files include <grub/i386/pc/console.h>, which define
->> grub_console_cur_color as global variable. Although grub-emu doesn't
->> use this variable itself, but if I define it as static, it will
->> generate a warning message.
->
-> Ah, ok :-)
+--Sig_/dX8uIfiaCAOm_=MZIcBtSnj
+Content-Type: multipart/mixed; boundary="MP_/WbjhLpolESSetH=sBuKwPcz"
 
-Committed.
+--MP_/WbjhLpolESSetH=sBuKwPcz
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
 
--- 
-Bean
+I following the GRUB 2 gdb debugging instructions this week and I was
+successful in using QEMU and gdb to debug GRUB.  I wondered if we could
+make this a bit easier -- primarily by making GRUB's build system
+generate the '.elf' files with full symbol info without requiring a
+patch.  Attached is a patch against GRUB 2 trunk (this is the one
+from the GRUB 2 debugging guide, just fixed to apply on the latest
+GRUB sources).
+
+We could make it a 'configure' option like '--enable-debug' or
+something, but it seems like minimal overhead to generate the .elf
+files for gdb in addition to "real" GRUB files.
+
+Let me know what you all think.  Thanks!
+
+Regards,
+Colin
+
+--MP_/WbjhLpolESSetH=sBuKwPcz
+Content-Type: text/x-patch; name=grub-gdb.patch
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: attachment; filename=grub-gdb.patch
+
+=3D=3D=3D modified file 'genmk.rb'
+--- genmk.rb	2008-07-28 21:35:40 +0000
++++ genmk.rb	2008-08-05 14:36:06 +0000
+@@ -101,10 +101,11 @@
+     mod_obj =3D mod_src.suffix('o')
+     defsym =3D 'def-' + @name.suffix('lst')
+     undsym =3D 'und-' + @name.suffix('lst')
++    exec =3D @name.suffix('elf')
+     mod_name =3D File.basename(@name, '.mod')
+     symbolic_name =3D mod_name.sub(/\.[^\.]*$/, '')
+    =20
+-    "CLEANFILES +=3D #{@name} #{mod_obj} #{mod_src} #{pre_obj} #{objs_str}=
+ #{undsym}
++    "CLEANFILES +=3D #{@name} #{mod_obj} #{mod_src} #{pre_obj} #{objs_str}=
+ #{undsym} #{exec}
+ ifneq ($(#{prefix}_EXPORTS),no)
+ CLEANFILES +=3D #{defsym}
+ DEFSYMFILES +=3D #{defsym}
+@@ -112,11 +113,14 @@
+ MOSTLYCLEANFILES +=3D #{deps_str}
+ UNDSYMFILES +=3D #{undsym}
+=20
+-#{@name}: #{pre_obj} #{mod_obj} $(TARGET_OBJ2ELF)
++#{@name}: #{exec}
++	-rm -f $@
++	$(OBJCOPY) --strip-unneeded -K grub_mod_init -K grub_mod_fini -R .note -R=
+ .comment $^ $@
++
++#{exec}: #{pre_obj} #{mod_obj} $(TARGET_OBJ2ELF)
+ 	-rm -f $@
+ 	$(TARGET_CC) $(#{prefix}_LDFLAGS) $(TARGET_LDFLAGS) $(MODULE_LDFLAGS) -Wl=
+,-r,-d -o $@ #{pre_obj} #{mod_obj}
+ 	if test ! -z $(TARGET_OBJ2ELF); then ./$(TARGET_OBJ2ELF) $@ || (rm -f $@;=
+ exit 1); fi
+-	$(STRIP) --strip-unneeded -K grub_mod_init -K grub_mod_fini -K _grub_mod_=
+init -K _grub_mod_fini -R .note -R .comment $@
+=20
+ #{pre_obj}: $(#{prefix}_DEPENDENCIES) #{objs_str}
+ 	-rm -f $@
+
+=3D=3D=3D modified file 'kern/main.c'
+--- kern/main.c	2008-08-04 21:54:06 +0000
++++ kern/main.c	2008-08-05 14:36:06 +0000
+@@ -122,6 +122,9 @@
+   grub_print_error ();
+ }
+=20
++void
++main (void) __attribute__ ((alias("grub_main")));
++
+ /* The main routine.  */
+ void
+ grub_main (void)
+
+
+--MP_/WbjhLpolESSetH=sBuKwPcz--
+
+--Sig_/dX8uIfiaCAOm_=MZIcBtSnj
+Content-Type: application/pgp-signature; name=signature.asc
+Content-Disposition: attachment; filename=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+Version: GnuPG v2.0.9 (GNU/Linux)
+
+iEYEARECAAYFAkiYZtwACgkQokx8fzcGbYfa6ACeJOjlLtV425CIeNCKf6lEoQcR
+50wAn2aSuXE6Ds7oYgj1MMl0XwDx1N7U
+=dFMC
+-----END PGP SIGNATURE-----
+
+--Sig_/dX8uIfiaCAOm_=MZIcBtSnj--
 
 
