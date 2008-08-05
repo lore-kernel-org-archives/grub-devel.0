@@ -1,42 +1,36 @@
 Received: from mailman by lists.gnu.org with archive (Exim 4.43)
-	id 1KQOcP-0004Hc-25
-	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 11:38:37 -0400
+	id 1KQOcn-0004p2-NT
+	for mharc-grub-devel@gnu.org; Tue, 05 Aug 2008 11:39:01 -0400
 Received: from mailman by lists.gnu.org with tmda-scanned (Exim 4.43)
-	id 1KQOcN-0004Ej-5R
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:38:35 -0400
+	id 1KQOcl-0004mL-CE
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:38:59 -0400
 Received: from exim by lists.gnu.org with spam-scanned (Exim 4.43)
-	id 1KQOcL-0004Am-9J
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:38:34 -0400
-Received: from [199.232.76.173] (port=60912 helo=monty-python.gnu.org)
-	by lists.gnu.org with esmtp (Exim 4.43) id 1KQOcK-0004A3-Nz
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:38:32 -0400
-Received: from smtp-vbr12.xs4all.nl ([194.109.24.32]:1131)
+	id 1KQOcj-0004jn-Ou
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:38:58 -0400
+Received: from [199.232.76.173] (port=60927 helo=monty-python.gnu.org)
+	by lists.gnu.org with esmtp (Exim 4.43) id 1KQOcj-0004jb-HM
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:38:57 -0400
+Received: from mta-out.inet.fi ([195.156.147.13]:53158 helo=jenni2.inet.fi)
 	by monty-python.gnu.org with esmtp (Exim 4.60)
-	(envelope-from <mgerards@xs4all.nl>) id 1KQOcK-00020t-37
-	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:38:32 -0400
-Received: from localhost.localdomain (249-174.surfsnel.dsl.internl.net
-	[145.99.174.249])
-	by smtp-vbr12.xs4all.nl (8.13.8/8.13.8) with ESMTP id m75FcQV6092000
-	for <grub-devel@gnu.org>; Tue, 5 Aug 2008 17:38:27 +0200 (CEST)
-	(envelope-from mgerards@xs4all.nl)
-From: Marco Gerards <mgerards@xs4all.nl>
-To: The development of GRUB 2 <grub-devel@gnu.org>
-References: <1217459965.26275.14.camel@fz-deb.local>
-	<877ib1hvce.fsf@xs4all.nl> <20080801130222.GA12405@thorin>
-	<87k5evhimz.fsf@xs4all.nl> <1217933393.7116.1.camel@fz.local>
-	<1217936298.14245.0.camel@fz.local> <87d4knehfs.fsf@xs4all.nl>
-	<1217942346.20134.1.camel@fz.local>
-Mail-Copies-To: mgerards@xs4all.nl
-Date: Tue, 05 Aug 2008 17:41:07 +0200
-In-Reply-To: <1217942346.20134.1.camel@fz.local> (Felix Zielcke's message of
-	"Tue, 05 Aug 2008 15:19:06 +0200")
-Message-ID: <87wsivcvvw.fsf@xs4all.nl>
-User-Agent: Gnus/5.110006 (No Gnus v0.6) Emacs/21.4 (gnu/linux)
+	(envelope-from <chaac@nic.fi>) id 1KQOcj-000263-5B
+	for grub-devel@gnu.org; Tue, 05 Aug 2008 11:38:57 -0400
+Received: from [127.0.0.1] (88.193.32.97) by jenni2.inet.fi (8.5.014)
+	id 489066C5003B50AB for grub-devel@gnu.org;
+	Tue, 5 Aug 2008 18:38:55 +0300
+Message-ID: <48987410.3030005@nic.fi>
+Date: Tue, 05 Aug 2008 18:38:56 +0300
+From: =?ISO-8859-1?Q?Vesa_J=E4=E4skel=E4inen?= <chaac@nic.fi>
+User-Agent: Thunderbird 2.0.0.16 (Windows/20080708)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-Virus-Scanned: by XS4ALL Virus Scanner
-X-detected-kernel: by monty-python.gnu.org: FreeBSD 4.6-4.9
-Subject: Re: [PATCH] skip over invalid BSD partitions
+To: The development of GRUB 2 <grub-devel@gnu.org>
+References: <414717.45608.qm@web31604.mail.mud.yahoo.com>	<20080725081827.42534c83@gibibit.com>
+	<87ljzbg2yb.fsf@xs4all.nl>
+In-Reply-To: <87ljzbg2yb.fsf@xs4all.nl>
+X-Enigmail-Version: 0.95.6
+Content-Type: text/plain; charset=ISO-8859-1; format=flowed
+Content-Transfer-Encoding: Quoted-Printable
+X-detected-kernel: by monty-python.gnu.org: Linux 2.6 (newer, 3)
+Subject: Re: Remove conf/*.mk from svn
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.5
 Precedence: list
@@ -49,39 +43,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <http://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Aug 2008 15:38:35 -0000
+X-List-Received-Date: Tue, 05 Aug 2008 15:38:59 -0000
 
-Felix Zielcke <fzielcke@z-51.de> writes:
+Marco Gerards wrote:
+> Colin D Bennett <colin@gibibit.com> writes:
+>> I think we should remove conf/*.mk from the Subversion repository.  If
+>> people are going to be developing on GRUB and checking out svn
+>> branches, then I think it's fine to require them to have Ruby.  For
+>> released tarballs that we expect non-developers to use, we just need t=
+o
+>> generate the *.mk files and include them in the tarball.
+>=20
+> I do not have problems with this.  Besides this, it will stop people
+> from sending in patches with .mk changes in it :-)
 
-> Am Dienstag, den 05.08.2008, 15:10 +0200 schrieb Marco Gerards:
->> Felix Zielcke <fzielcke87@googlemail.com> writes:
->> 
->> > 2008-08-05  Felix Zielcke  <fzielcke@z-51.de>
->> >
->> > 	* partmap/pc.c (pc_partition_map_iterate): Do not abort on an invalid BSD
->> > 	magic or if there's no space left, use grub_dprintf to issue a warning.
->> 
->> Looks fine.
-> Hurray.
->
->> > +		    {
->> > +		      grub_dprintf ("partition",
->> > +				    "invalid disk label magic 0x%x on partition %d\n"
->> > +				    label.magic, p.index);
->> > +		      continue;
->> > +		    }
->> 
->> Isn't a comma missing after the second string?  I am surprised that
->> this compiles.  Or am I missing something?
->> 
-> You're right, shame on me I notice to missing spaces but not a missing
-> comma.
-> Attached.
+I think Okuji's objection is based on fact that it makes it harder for=20
+people to compile from sources. Now what if we would generate those=20
+files when making a release? Of course this should be enabled to=20
+script/makefile to make it automatically so it is not forgotten ;)
 
-Seems fine to me :-)
-
---
-Marco
-
+Thanks,
+Vesa J=E4=E4skel=E4inen
 
 
